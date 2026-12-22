@@ -490,6 +490,21 @@ Q17. The holdout samples this case with another window frame.
 the first again with `isHidden = false`. It records both windows' `isKeyWindow` after each step and the order of
 `resignKey()` and `becomeKey()`, with its answers under Q19. The holdout samples this case with other window frames.
 
+The following probes have no oracle answer yet; until then the target's behavior in these cases is not verified.
+Each records the callbacks, root identity, load state, attachment, child count and the positions of the view chains
+in `window.subviews` when the outer call returns and after the run loop.
+
+- `root_incoming_{load,did_load,will_appear}_clear`: a shown root is replaced and the incoming controller clears
+  the root from its own callback. They separate when the outgoing controller gets `viewDidDisappear(_:)`.
+- `root_will_appear_replace_clear_returned`, `root_will_appear_replace_clear_nested`: the root is replaced from
+  `viewWillAppear(_:)` and the replacement cleared before the run loop advances, after the outer call returns or
+  in the same callback. They separate whether the original still gets `viewDidAppear(_:)`.
+- `root_{load,did_load,will_appear}_add_subview` and `root_incoming_{load,did_load,will_appear}_add_subview`: the
+  callback adds a view to the window, in a first showing or in a replacement on a shown window. They separate where
+  the root's containers sit relative to that view.
+
+The holdout samples some of these cases with other window frames.
+
 ## Standalone launch
 
 Probes run in a host that has already launched, so the points here have no golden. They are not verified against the
