@@ -54,7 +54,7 @@ open class UIGraphicsImageRendererFormat: UIGraphicsRendererFormat {
         get { preferredRange == .automatic || preferredRange == .extended }
         set { preferredRange = newValue ? .extended : .standard }
     }
-    // Memo U1 and U4.
+    // False as recorded: docs/spec/UIKit/UIGraphicsImageRenderer.md U1 and U4.
     open var supportsHighDynamicRange: Bool { false }
 
     // No trait collection here carries a display scale or gamut, and unset traits
