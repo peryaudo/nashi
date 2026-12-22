@@ -1,0 +1,68 @@
+{
+  "probe": "CoreGraphics/BlendModes/pigeon_behind_railing",
+  "records": [
+    {
+      "key": "screen destination 40 source 80",
+      "kind": "sample",
+      "value": [0.4, 0.494118, 0.592157, 0.4]
+    },
+    {
+      "key": "screen destination 40 source 30",
+      "kind": "sample",
+      "value": [0.4, 0.435294, 0.470588, 0.4]
+    },
+    {
+      "key": "screen destination 90 source 80",
+      "kind": "sample",
+      "value": [0.901961, 0.937255, 0.972549, 0.901961]
+    },
+    {
+      "key": "screen destination 90 source 30",
+      "kind": "sample",
+      "value": [0.901961, 0.913725, 0.92549, 0.901961]
+    },
+    {
+      "key": "destinationAtop destination 40 source 80",
+      "kind": "sample",
+      "value": [0.4, 0.305882, 0.207843, 0.4]
+    },
+    {
+      "key": "destinationAtop destination 40 source 30",
+      "kind": "sample",
+      "value": [0.4, 0.364706, 0.329412, 0.4]
+    },
+    {
+      "key": "destinationAtop destination 90 source 80",
+      "kind": "sample",
+      "value": [0.901961, 0.866667, 0.831373, 0.901961]
+    },
+    {
+      "key": "destinationAtop destination 90 source 30",
+      "kind": "sample",
+      "value": [0.901961, 0.890196, 0.87451, 0.901961]
+    },
+    {
+      "key": "hue destination 40 source 80",
+      "kind": "sample",
+      "value": [0.4, 0.494118, 0.592157, 0.4]
+    },
+    {
+      "key": "hue destination 40 source 30",
+      "kind": "sample",
+      "value": [0.4, 0.435294, 0.470588, 0.4]
+    },
+    {
+      "key": "hue destination 90 source 80",
+      "kind": "sample",
+      "value": [0.901961, 0.937255, 0.972549, 0.901961]
+    },
+    {
+      "key": "hue destination 90 source 30",
+      "kind": "sample",
+      "value": [0.901961, 0.913725, 0.92549, 0.901961]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "bb57361a65724d78ff0f6e554a45a6a88ea965c451e39c2a386ab144a45d9c4e"
+}

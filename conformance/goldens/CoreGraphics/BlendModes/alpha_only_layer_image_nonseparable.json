@@ -1,0 +1,128 @@
+{
+  "probe": "CoreGraphics/BlendModes/alpha_only_layer_image_nonseparable",
+  "records": [
+    {
+      "key": "hue destination 25 tiled",
+      "kind": "sample",
+      "value": [0.25098, 0.6]
+    },
+    {
+      "key": "hue destination 25 single",
+      "kind": "sample",
+      "value": [0.25098, 0.517647]
+    },
+    {
+      "key": "hue destination 50 tiled",
+      "kind": "sample",
+      "value": [0.501961, 0.6]
+    },
+    {
+      "key": "hue destination 50 single",
+      "kind": "sample",
+      "value": [0.501961, 0.678431]
+    },
+    {
+      "key": "hue destination 75 tiled",
+      "kind": "sample",
+      "value": [0.74902, 0.6]
+    },
+    {
+      "key": "hue destination 75 single",
+      "kind": "sample",
+      "value": [0.74902, 0.835294]
+    },
+    {
+      "key": "saturation destination 25 tiled",
+      "kind": "sample",
+      "value": [0.25098, 0.6]
+    },
+    {
+      "key": "saturation destination 25 single",
+      "kind": "sample",
+      "value": [0.25098, 0.517647]
+    },
+    {
+      "key": "saturation destination 50 tiled",
+      "kind": "sample",
+      "value": [0.501961, 0.6]
+    },
+    {
+      "key": "saturation destination 50 single",
+      "kind": "sample",
+      "value": [0.501961, 0.678431]
+    },
+    {
+      "key": "saturation destination 75 tiled",
+      "kind": "sample",
+      "value": [0.74902, 0.6]
+    },
+    {
+      "key": "saturation destination 75 single",
+      "kind": "sample",
+      "value": [0.74902, 0.835294]
+    },
+    {
+      "key": "color destination 25 tiled",
+      "kind": "sample",
+      "value": [0.25098, 0.6]
+    },
+    {
+      "key": "color destination 25 single",
+      "kind": "sample",
+      "value": [0.25098, 0.517647]
+    },
+    {
+      "key": "color destination 50 tiled",
+      "kind": "sample",
+      "value": [0.501961, 0.6]
+    },
+    {
+      "key": "color destination 50 single",
+      "kind": "sample",
+      "value": [0.501961, 0.678431]
+    },
+    {
+      "key": "color destination 75 tiled",
+      "kind": "sample",
+      "value": [0.74902, 0.6]
+    },
+    {
+      "key": "color destination 75 single",
+      "kind": "sample",
+      "value": [0.74902, 0.835294]
+    },
+    {
+      "key": "luminosity destination 25 tiled",
+      "kind": "sample",
+      "value": [0.25098, 0.6]
+    },
+    {
+      "key": "luminosity destination 25 single",
+      "kind": "sample",
+      "value": [0.25098, 0.517647]
+    },
+    {
+      "key": "luminosity destination 50 tiled",
+      "kind": "sample",
+      "value": [0.501961, 0.6]
+    },
+    {
+      "key": "luminosity destination 50 single",
+      "kind": "sample",
+      "value": [0.501961, 0.678431]
+    },
+    {
+      "key": "luminosity destination 75 tiled",
+      "kind": "sample",
+      "value": [0.74902, 0.6]
+    },
+    {
+      "key": "luminosity destination 75 single",
+      "kind": "sample",
+      "value": [0.74902, 0.835294]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2c5338e30e5fa26425aa9fe6ec8eb371fea56dfbddc10c08bc90f03368e26445"
+}

@@ -1,0 +1,338 @@
+{
+  "probe": "CoreGraphics/BlendModes/alpha_only_layer_end_clip_compositing",
+  "records": [
+    {
+      "key": "clear destination 25 source 100",
+      "kind": "sample",
+      "value": [0.25098, 0.129412, 0.0, 0.25098]
+    },
+    {
+      "key": "clear destination 25 source 60",
+      "kind": "sample",
+      "value": [0.25098, 0.176471, 0.101961, 0.25098]
+    },
+    {
+      "key": "clear destination 50 source 100",
+      "kind": "sample",
+      "value": [0.501961, 0.254902, 0.0, 0.501961]
+    },
+    {
+      "key": "clear destination 50 source 60",
+      "kind": "sample",
+      "value": [0.501961, 0.352941, 0.203922, 0.501961]
+    },
+    {
+      "key": "clear destination 75 source 100",
+      "kind": "sample",
+      "value": [0.74902, 0.376471, 0.0, 0.74902]
+    },
+    {
+      "key": "clear destination 75 source 60",
+      "kind": "sample",
+      "value": [0.74902, 0.529412, 0.301961, 0.74902]
+    },
+    {
+      "key": "sourceIn destination 25 source 100",
+      "kind": "sample",
+      "value": [0.25098, 0.25098, 0.25098, 0.25098]
+    },
+    {
+      "key": "sourceIn destination 25 source 60",
+      "kind": "sample",
+      "value": [0.25098, 0.25098, 0.25098, 0.25098]
+    },
+    {
+      "key": "sourceIn destination 50 source 100",
+      "kind": "sample",
+      "value": [0.501961, 0.501961, 0.501961, 0.501961]
+    },
+    {
+      "key": "sourceIn destination 50 source 60",
+      "kind": "sample",
+      "value": [0.501961, 0.501961, 0.501961, 0.501961]
+    },
+    {
+      "key": "sourceIn destination 75 source 100",
+      "kind": "sample",
+      "value": [0.74902, 0.74902, 0.74902, 0.74902]
+    },
+    {
+      "key": "sourceIn destination 75 source 60",
+      "kind": "sample",
+      "value": [0.74902, 0.74902, 0.74902, 0.74902]
+    },
+    {
+      "key": "sourceOut destination 25 source 100",
+      "kind": "sample",
+      "value": [0.25098, 0.129412, 0.0, 0.25098]
+    },
+    {
+      "key": "sourceOut destination 25 source 60",
+      "kind": "sample",
+      "value": [0.25098, 0.176471, 0.101961, 0.25098]
+    },
+    {
+      "key": "sourceOut destination 50 source 100",
+      "kind": "sample",
+      "value": [0.501961, 0.254902, 0.0, 0.501961]
+    },
+    {
+      "key": "sourceOut destination 50 source 60",
+      "kind": "sample",
+      "value": [0.501961, 0.352941, 0.203922, 0.501961]
+    },
+    {
+      "key": "sourceOut destination 75 source 100",
+      "kind": "sample",
+      "value": [0.74902, 0.376471, 0.0, 0.74902]
+    },
+    {
+      "key": "sourceOut destination 75 source 60",
+      "kind": "sample",
+      "value": [0.74902, 0.529412, 0.301961, 0.74902]
+    },
+    {
+      "key": "sourceAtop destination 25 source 100",
+      "kind": "sample",
+      "value": [0.25098, 0.341176, 0.435294, 0.25098]
+    },
+    {
+      "key": "sourceAtop destination 25 source 60",
+      "kind": "sample",
+      "value": [0.25098, 0.305882, 0.364706, 0.25098]
+    },
+    {
+      "key": "sourceAtop destination 50 source 100",
+      "kind": "sample",
+      "value": [0.501961, 0.623529, 0.74902, 0.501961]
+    },
+    {
+      "key": "sourceAtop destination 50 source 60",
+      "kind": "sample",
+      "value": [0.501961, 0.576471, 0.65098, 0.501961]
+    },
+    {
+      "key": "sourceAtop destination 75 source 100",
+      "kind": "sample",
+      "value": [0.74902, 0.843137, 0.933333, 0.74902]
+    },
+    {
+      "key": "sourceAtop destination 75 source 60",
+      "kind": "sample",
+      "value": [0.74902, 0.803922, 0.858824, 0.74902]
+    },
+    {
+      "key": "destinationOver destination 25 source 100",
+      "kind": "sample",
+      "value": [0.25098, 0.25098, 0.25098, 0.25098]
+    },
+    {
+      "key": "destinationOver destination 25 source 60",
+      "kind": "sample",
+      "value": [0.25098, 0.25098, 0.25098, 0.25098]
+    },
+    {
+      "key": "destinationOver destination 50 source 100",
+      "kind": "sample",
+      "value": [0.501961, 0.501961, 0.501961, 0.501961]
+    },
+    {
+      "key": "destinationOver destination 50 source 60",
+      "kind": "sample",
+      "value": [0.501961, 0.501961, 0.501961, 0.501961]
+    },
+    {
+      "key": "destinationOver destination 75 source 100",
+      "kind": "sample",
+      "value": [0.74902, 0.74902, 0.74902, 0.74902]
+    },
+    {
+      "key": "destinationOver destination 75 source 60",
+      "kind": "sample",
+      "value": [0.74902, 0.74902, 0.74902, 0.74902]
+    },
+    {
+      "key": "destinationIn destination 25 source 100",
+      "kind": "sample",
+      "value": [0.25098, 0.156863, 0.066667, 0.25098]
+    },
+    {
+      "key": "destinationIn destination 25 source 60",
+      "kind": "sample",
+      "value": [0.25098, 0.196078, 0.141176, 0.25098]
+    },
+    {
+      "key": "destinationIn destination 50 source 100",
+      "kind": "sample",
+      "value": [0.501961, 0.376471, 0.254902, 0.501961]
+    },
+    {
+      "key": "destinationIn destination 50 source 60",
+      "kind": "sample",
+      "value": [0.501961, 0.427451, 0.352941, 0.501961]
+    },
+    {
+      "key": "destinationIn destination 75 source 100",
+      "kind": "sample",
+      "value": [0.74902, 0.658824, 0.564706, 0.74902]
+    },
+    {
+      "key": "destinationIn destination 75 source 60",
+      "kind": "sample",
+      "value": [0.74902, 0.694118, 0.635294, 0.74902]
+    },
+    {
+      "key": "destinationOut destination 25 source 100",
+      "kind": "sample",
+      "value": [0.25098, 0.223529, 0.188235, 0.25098]
+    },
+    {
+      "key": "destinationOut destination 25 source 60",
+      "kind": "sample",
+      "value": [0.25098, 0.235294, 0.215686, 0.25098]
+    },
+    {
+      "key": "destinationOut destination 50 source 100",
+      "kind": "sample",
+      "value": [0.501961, 0.380392, 0.25098, 0.501961]
+    },
+    {
+      "key": "destinationOut destination 50 source 60",
+      "kind": "sample",
+      "value": [0.501961, 0.427451, 0.352941, 0.501961]
+    },
+    {
+      "key": "destinationOut destination 75 source 100",
+      "kind": "sample",
+      "value": [0.74902, 0.470588, 0.188235, 0.74902]
+    },
+    {
+      "key": "destinationOut destination 75 source 60",
+      "kind": "sample",
+      "value": [0.74902, 0.588235, 0.415686, 0.74902]
+    },
+    {
+      "key": "destinationAtop destination 25 source 100",
+      "kind": "sample",
+      "value": [0.25098, 0.156863, 0.066667, 0.25098]
+    },
+    {
+      "key": "destinationAtop destination 25 source 60",
+      "kind": "sample",
+      "value": [0.25098, 0.196078, 0.141176, 0.25098]
+    },
+    {
+      "key": "destinationAtop destination 50 source 100",
+      "kind": "sample",
+      "value": [0.501961, 0.376471, 0.254902, 0.501961]
+    },
+    {
+      "key": "destinationAtop destination 50 source 60",
+      "kind": "sample",
+      "value": [0.501961, 0.427451, 0.352941, 0.501961]
+    },
+    {
+      "key": "destinationAtop destination 75 source 100",
+      "kind": "sample",
+      "value": [0.74902, 0.658824, 0.564706, 0.74902]
+    },
+    {
+      "key": "destinationAtop destination 75 source 60",
+      "kind": "sample",
+      "value": [0.74902, 0.694118, 0.635294, 0.74902]
+    },
+    {
+      "key": "xor destination 25 source 100",
+      "kind": "sample",
+      "value": [0.25098, 0.223529, 0.188235, 0.25098]
+    },
+    {
+      "key": "xor destination 25 source 60",
+      "kind": "sample",
+      "value": [0.25098, 0.235294, 0.215686, 0.25098]
+    },
+    {
+      "key": "xor destination 50 source 100",
+      "kind": "sample",
+      "value": [0.501961, 0.380392, 0.25098, 0.501961]
+    },
+    {
+      "key": "xor destination 50 source 60",
+      "kind": "sample",
+      "value": [0.501961, 0.427451, 0.352941, 0.501961]
+    },
+    {
+      "key": "xor destination 75 source 100",
+      "kind": "sample",
+      "value": [0.74902, 0.470588, 0.188235, 0.74902]
+    },
+    {
+      "key": "xor destination 75 source 60",
+      "kind": "sample",
+      "value": [0.74902, 0.588235, 0.415686, 0.74902]
+    },
+    {
+      "key": "plusDarker destination 25 source 100",
+      "kind": "sample",
+      "value": [0.25098, 0.376471, 0.501961, 0.25098]
+    },
+    {
+      "key": "plusDarker destination 25 source 60",
+      "kind": "sample",
+      "value": [0.25098, 0.329412, 0.403922, 0.25098]
+    },
+    {
+      "key": "plusDarker destination 50 source 100",
+      "kind": "sample",
+      "value": [0.501961, 0.752941, 1.0, 0.501961]
+    },
+    {
+      "key": "plusDarker destination 50 source 60",
+      "kind": "sample",
+      "value": [0.501961, 0.654902, 0.803922, 0.501961]
+    },
+    {
+      "key": "plusDarker destination 75 source 100",
+      "kind": "sample",
+      "value": [0.74902, 1.0, 1.0, 0.74902]
+    },
+    {
+      "key": "plusDarker destination 75 source 60",
+      "kind": "sample",
+      "value": [0.74902, 0.972549, 1.0, 0.74902]
+    },
+    {
+      "key": "plusLighter destination 25 source 100",
+      "kind": "sample",
+      "value": [0.25098, 0.376471, 0.501961, 0.25098]
+    },
+    {
+      "key": "plusLighter destination 25 source 60",
+      "kind": "sample",
+      "value": [0.25098, 0.329412, 0.403922, 0.25098]
+    },
+    {
+      "key": "plusLighter destination 50 source 100",
+      "kind": "sample",
+      "value": [0.501961, 0.752941, 1.0, 0.501961]
+    },
+    {
+      "key": "plusLighter destination 50 source 60",
+      "kind": "sample",
+      "value": [0.501961, 0.654902, 0.803922, 0.501961]
+    },
+    {
+      "key": "plusLighter destination 75 source 100",
+      "kind": "sample",
+      "value": [0.74902, 1.0, 1.0, 0.74902]
+    },
+    {
+      "key": "plusLighter destination 75 source 60",
+      "kind": "sample",
+      "value": [0.74902, 0.972549, 1.0, 0.74902]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7d616c8729cd9e54288a32240eaf1a0f7c4ceb6cf6d9e095ac0a54a2ad2af61f"
+}

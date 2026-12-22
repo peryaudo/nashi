@@ -1,0 +1,68 @@
+{
+  "probe": "CoreGraphics/BlendModes/rabbit_behind_lattice",
+  "records": [
+    {
+      "key": "lighten destination 40 tiled",
+      "kind": "sample",
+      "value": [0.4, 0.34902]
+    },
+    {
+      "key": "lighten destination 40 single",
+      "kind": "sample",
+      "value": [0.4, 0.447059]
+    },
+    {
+      "key": "lighten destination 90 tiled",
+      "kind": "sample",
+      "value": [0.901961, 0.34902]
+    },
+    {
+      "key": "lighten destination 90 single",
+      "kind": "sample",
+      "value": [0.901961, 0.905882]
+    },
+    {
+      "key": "sourceIn destination 40 tiled",
+      "kind": "sample",
+      "value": [0.4, 0.34902]
+    },
+    {
+      "key": "sourceIn destination 40 single",
+      "kind": "sample",
+      "value": [0.4, 0.34902]
+    },
+    {
+      "key": "sourceIn destination 90 tiled",
+      "kind": "sample",
+      "value": [0.901961, 0.34902]
+    },
+    {
+      "key": "sourceIn destination 90 single",
+      "kind": "sample",
+      "value": [0.901961, 0.34902]
+    },
+    {
+      "key": "color destination 40 tiled",
+      "kind": "sample",
+      "value": [0.4, 0.34902]
+    },
+    {
+      "key": "color destination 40 single",
+      "kind": "sample",
+      "value": [0.4, 0.447059]
+    },
+    {
+      "key": "color destination 90 tiled",
+      "kind": "sample",
+      "value": [0.901961, 0.34902]
+    },
+    {
+      "key": "color destination 90 single",
+      "kind": "sample",
+      "value": [0.901961, 0.905882]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a004c1a81b4681792aa37b7116d0ed906371589e02ef7370e08afe82fcc6b0e9"
+}
