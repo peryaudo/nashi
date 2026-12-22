@@ -3,11 +3,16 @@
 import CoreGraphics
 internal import CNashiImageCodecs
 internal import FoundationEssentials
+internal import Synchronization
 
-/// A source's bytes, which its partial images read again after each update.
-final class ImageSourceData {
-    var bytes: CFData
-    init(_ bytes: CFData) { self.bytes = bytes }
+/// A source's bytes, which its partial images read again after each update, on any thread.
+final class ImageSourceData: Sendable {
+    private let storage: Mutex<CFData>
+    init(_ bytes: CFData) { storage = Mutex(bytes) }
+    var bytes: CFData {
+        get { storage.withLock { $0 } }
+        set { storage.withLock { $0 = newValue } }
+    }
 }
 
 /// Whether the data states an 8-bit RGB PNG without a transparency chunk.
@@ -18,32 +23,37 @@ func isOpaqueRGBPNG(_ data: CFData) -> Bool {
 }
 
 /// The pixels of one partial image, decoded from the source's current data.
-private final class PartialImage {
-    let source: ImageSourceData
-    let type: CFString
-    let width: Int
-    let height: Int
-    private var decodedCount = -1
-    private var pixels: CFData
+private final class PartialImage: Sendable {
+    private struct Decoded {
+        var count: Int
+        var pixels: CFData
+    }
+    private let source: ImageSourceData
+    private let type: CFString
+    private let width: Int
+    private let height: Int
+    private let decoded: Mutex<Decoded>
 
-    init(source: ImageSourceData, type: CFString, width: Int, height: Int, pixels: CFData) {
+    init(source: ImageSourceData, type: CFString, width: Int, height: Int, count: Int, pixels: CFData) {
         self.source = source
         self.type = type
         self.width = width
         self.height = height
-        self.pixels = pixels
-        decodedCount = source.bytes.count
+        decoded = Mutex(Decoded(count: count, pixels: pixels))
     }
 
     /// Data of another size or format leaves the last pixels.
     func current() -> CFData {
-        if source.bytes.count != decodedCount {
-            decodedCount = source.bytes.count
-            if let new = partialPixels(source.bytes, type: type), new.width == width, new.height == height {
-                pixels = new.pixels
+        decoded.withLock { decoded in
+            let bytes = source.bytes
+            if bytes.count != decoded.count {
+                decoded.count = bytes.count
+                if let new = partialPixels(bytes, type: type), new.width == width, new.height == height {
+                    decoded.pixels = new.pixels
+                }
             }
+            return decoded.pixels
         }
-        return pixels
     }
 }
 
@@ -100,10 +110,11 @@ private func partialPixels(_ data: CFData, type: CFString) -> (width: Int, heigh
 }
 
 func partialSourceImage(_ source: ImageSourceData, type: CFString?) -> CGImage? {
-    guard let type, let first = partialPixels(source.bytes, type: type),
+    let bytes = source.bytes
+    guard let type, let first = partialPixels(bytes, type: type),
           let space = CGColorSpace(name: CGColorSpace.sRGB) else { return nil }
     let partial = PartialImage(source: source, type: type, width: first.width, height: first.height,
-                               pixels: first.pixels)
+                               count: bytes.count, pixels: first.pixels)
     var callbacks = CGDataProviderDirectCallbacks(
         version: 0, getBytePointer: nil, releaseBytePointer: nil,
         getBytesAtPosition: { info, buffer, position, count in
