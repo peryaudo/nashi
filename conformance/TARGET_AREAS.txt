@@ -176,3 +176,4 @@ CoreGraphics/CGPath
 CoreGraphics/PathDerived
 Foundation/NotificationCenterMessages
 QuartzCore/LayerContents
+UIKit/UIBezierPath

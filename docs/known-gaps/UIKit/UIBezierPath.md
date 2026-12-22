@@ -7,319 +7,90 @@
   have unavailable inventory entries. The two selector compile probes now compile the renamed
   spellings.
 
-- 2026-12-19 (baseline) `make conform FILTER=UIKit/UIBezierPath` printed
-  `UIKit/UIBezierPath: public 0/307 PASS (307 FAIL)` and
-  `conform: 0/307 PASS (307 FAIL); not everything passes`.
-  The Linux baseline lacks UIKit, including UIBezierPath and UIRectCorner, and
-  therefore cannot build these probes. The later `area UIKit/UIBezierPath` item
-  owes all 307 failures, with the renderer and drawing prerequisites supplied by
-  their respective areas. No TRAP or NO_GOLDEN results. Every public probe below
-  (relative to UIKit/UIBezierPath) is FAIL.
+## On the Nashi target (2026-12-22)
 
-  - `addClip_without_context`
-  - `add_arc_aligned`
-  - `add_arc_closed`
-  - `add_arc_elsewhere`
-  - `add_arc_empty`
-  - `append_attributes`
-  - `append_empty`
-  - `append_rect`
-  - `append_self`
-  - `apply_attributes`
-  - `apply_empty`
-  - `apply_rotation`
-  - `apply_scale`
-  - `apply_singular`
-  - `apply_translation`
-  - `arc_backward_false`
-  - `arc_backward_true`
-  - `arc_equal_false`
-  - `arc_equal_true`
-  - `arc_extra_turn_false`
-  - `arc_extra_turn_true`
-  - `arc_full_backward_false`
-  - `arc_full_backward_true`
-  - `arc_full_false`
-  - `arc_full_true`
-  - `arc_negative_angle_false`
-  - `arc_negative_angle_true`
-  - `arc_quarter_false`
-  - `arc_quarter_true`
-  - `arc_radius_negative`
-  - `arc_radius_zero`
-  - `arc_three_quarters_false`
-  - `arc_three_quarters_true`
-  - `arc_two_turns_false`
-  - `arc_two_turns_true`
-  - `attribute_flatness`
-  - `attribute_lineCapStyle`
-  - `attribute_lineJoinStyle`
-  - `attribute_lineWidth`
-  - `attribute_miterLimit`
-  - `attribute_usesEvenOddFillRule`
-  - `bounds_controls`
-  - `bounds_distant_move`
-  - `bounds_empty`
-  - `bounds_horizontal`
-  - `bounds_move`
-  - `cgpath_initializer`
-  - `cgpath_set_empty`
-  - `cgpath_setter`
-  - `cgpath_snapshot`
-  - `clip_empty_restricted`
-  - `clip_intersection`
-  - `clip_nested_even`
-  - `clip_nested_winding`
-  - `clip_open`
-  - `clip_rect`
-  - `clip_restored`
-  - `close_already_at_origin`
-  - `close_empty`
-  - `close_move`
-  - `close_normal`
-  - `close_twice`
-  - `compile_UIBezierPath_addArc_withCenter_radius_startAngle_endAngle_clockwise`
-  - `compile_UIBezierPath_addClip`
-  - `compile_UIBezierPath_addCurve_to_controlPoint1_controlPoint2`
-  - `compile_UIBezierPath_addLine_to`
-  - `compile_UIBezierPath_addQuadCurve_to_controlPoint`
-  - `compile_UIBezierPath_append`
-  - `compile_UIBezierPath_apply`
-  - `compile_UIBezierPath_bounds`
-  - `compile_UIBezierPath_cgPath`
-  - `compile_UIBezierPath_close`
-  - `compile_UIBezierPath_contains`
-  - `compile_UIBezierPath_currentPoint`
-  - `compile_UIBezierPath_fill`
-  - `compile_UIBezierPath_fill_with_alpha`
-  - `compile_UIBezierPath_flatness`
-  - `compile_UIBezierPath_getLineDash_count_phase`
-  - `compile_UIBezierPath_init`
-  - `compile_UIBezierPath_init_arcCenter_radius_startAngle_endAngle_clockwise`
-  - `compile_UIBezierPath_init_cgPath`
-  - `compile_UIBezierPath_init_coder`
-  - `compile_UIBezierPath_init_ovalIn`
-  - `compile_UIBezierPath_init_rect`
-  - `compile_UIBezierPath_init_roundedRect_byRoundingCorners_cornerRadii`
-  - `compile_UIBezierPath_init_roundedRect_cornerRadius`
-  - `compile_UIBezierPath_init_selector_CGPath`
-  - `compile_UIBezierPath_init_selector_ovalInRect`
-  - `compile_UIBezierPath_isEmpty`
-  - `compile_UIBezierPath_lineCapStyle`
-  - `compile_UIBezierPath_lineJoinStyle`
-  - `compile_UIBezierPath_lineWidth`
-  - `compile_UIBezierPath_miterLimit`
-  - `compile_UIBezierPath_move_to`
-  - `compile_UIBezierPath_removeAllPoints`
-  - `compile_UIBezierPath_reversing`
-  - `compile_UIBezierPath_setLineDash_count_phase`
-  - `compile_UIBezierPath_stroke`
-  - `compile_UIBezierPath_stroke_with_alpha`
-  - `compile_UIBezierPath_usesEvenOddFillRule`
-  - `compile_UIRectCorner_allCorners`
-  - `compile_UIRectCorner_bottomLeft`
-  - `compile_UIRectCorner_bottomRight`
-  - `compile_UIRectCorner_init_rawValue`
-  - `compile_UIRectCorner_topLeft`
-  - `compile_UIRectCorner_topRight`
-  - `compile_conformances_UIBezierPath`
-  - `compile_conformances_UIBezierPath_coding`
-  - `compile_conformances_UIRectCorner`
-  - `compile_type_UIBezierPath`
-  - `compile_type_UIRectCorner`
-  - `contains_closed`
-  - `contains_empty`
-  - `contains_mixed`
-  - `contains_nested_even_odd`
-  - `contains_nested_reversed`
-  - `contains_nested_winding`
-  - `contains_open`
-  - `contains_rect_edges`
-  - `context_path_addClip`
-  - `context_path_fill`
-  - `copy_independence`
-  - `corner_values`
-  - `corners_all`
-  - `corners_bottom_left`
-  - `corners_bottom_right`
-  - `corners_clamp`
-  - `corners_diagonal`
-  - `corners_diagonal_oversized_120`
-  - `corners_diagonal_oversized_36`
-  - `corners_diagonal_oversized_55`
-  - `corners_negative`
-  - `corners_none`
-  - `corners_same_side_oversized_120`
-  - `corners_same_side_oversized_36`
-  - `corners_same_side_oversized_55`
-  - `corners_single_oversized_120`
-  - `corners_single_oversized_36`
-  - `corners_single_oversized_55`
-  - `corners_three_oversized_120`
-  - `corners_three_oversized_36`
-  - `corners_three_oversized_55`
-  - `corners_top_left`
-  - `corners_top_right`
-  - `corners_unequal`
-  - `corners_zero_x`
-  - `corners_zero_y`
-  - `cubic_after_close`
-  - `cubic_empty`
-  - `cubic_normal`
-  - `dash_clear`
-  - `dash_clear_phase`
-  - `dash_default`
-  - `dash_even`
-  - `dash_large_phase`
-  - `dash_negative_phase`
-  - `dash_odd`
-  - `defaults_arc`
-  - `defaults_cgpath`
-  - `defaults_corners`
-  - `defaults_empty`
-  - `defaults_oval`
-  - `defaults_rect`
-  - `defaults_rounded`
-  - `equality_hash`
-  - `fill_blend_copy_0_5_0_5`
-  - `fill_blend_copy_0_5_1`
-  - `fill_blend_copy_1_5_0_5`
-  - `fill_blend_copy_1_5_1`
-  - `fill_blend_copy_neg0_5_0_5`
-  - `fill_blend_copy_neg0_5_1`
-  - `fill_blend_normal_0_5_0_5`
-  - `fill_blend_normal_0_5_1`
-  - `fill_blend_normal_1_5_0_5`
-  - `fill_blend_normal_1_5_1`
-  - `fill_blend_normal_neg0_5_0_5`
-  - `fill_blend_normal_neg0_5_1`
-  - `fill_context_alpha_false`
-  - `fill_context_alpha_true`
-  - `fill_context_copy`
-  - `fill_nested_false`
-  - `fill_nested_true`
-  - `fill_open_triangle`
-  - `fill_restores_blend_and_color`
-  - `fill_restores_context`
-  - `fill_width`
-  - `fill_without_context`
-  - `line_after_close`
-  - `line_empty`
-  - `line_normal`
-  - `move_trailing`
-  - `move_twice`
-  - `oval_negative`
-  - `oval_normal`
-  - `oval_square`
-  - `oval_zero_width`
-  - `quad_after_close`
-  - `quad_empty`
-  - `quad_normal`
-  - `rect_negative`
-  - `rect_normal`
-  - `rect_null`
-  - `rect_zero`
-  - `rect_zero_width`
-  - `remove_all`
-  - `remove_empty`
-  - `remove_then_rebuild`
-  - `renderer_control`
-  - `reverse_after_close`
-  - `reverse_attributes`
-  - `reverse_curves`
-  - `reverse_empty`
-  - `reverse_mixed`
-  - `reverse_move`
-  - `reverse_polyline`
-  - `reverse_rect`
-  - `rounded_negative_radius`
-  - `rounded_negative_size`
-  - `rounded_normal`
-  - `rounded_oblong_15`
-  - `rounded_oblong_19`
-  - `rounded_oblong_20`
-  - `rounded_oblong_25`
-  - `rounded_oblong_30`
-  - `rounded_oblong_35`
-  - `rounded_oblong_40`
-  - `rounded_oblong_60`
-  - `rounded_oblong_65`
-  - `rounded_oblong_66`
-  - `rounded_oblong_90`
-  - `rounded_square_10`
-  - `rounded_square_25`
-  - `rounded_square_30`
-  - `rounded_square_31`
-  - `rounded_square_32`
-  - `rounded_square_32_5`
-  - `rounded_square_33`
-  - `rounded_square_34`
-  - `rounded_square_35`
-  - `rounded_square_40`
-  - `rounded_square_49`
-  - `rounded_square_50`
-  - `rounded_square_51`
-  - `rounded_square_80`
-  - `rounded_square_size_200_ratio_31`
-  - `rounded_square_size_200_ratio_32`
-  - `rounded_square_size_200_ratio_32_5`
-  - `rounded_square_size_200_ratio_33`
-  - `rounded_square_size_200_ratio_34`
-  - `rounded_square_size_50_ratio_31`
-  - `rounded_square_size_50_ratio_32`
-  - `rounded_square_size_50_ratio_32_5`
-  - `rounded_square_size_50_ratio_33`
-  - `rounded_square_size_50_ratio_34`
-  - `rounded_tall_15`
-  - `rounded_tall_19`
-  - `rounded_tall_20`
-  - `rounded_tall_25`
-  - `rounded_tall_30`
-  - `rounded_tall_35`
-  - `rounded_tall_40`
-  - `rounded_tall_60`
-  - `rounded_tall_65`
-  - `rounded_tall_66`
-  - `rounded_tall_90`
-  - `rounded_zero`
-  - `stroke_blend_copy_0_5_0_5`
-  - `stroke_blend_copy_0_5_1`
-  - `stroke_blend_copy_1_5_0_5`
-  - `stroke_blend_copy_1_5_1`
-  - `stroke_blend_copy_neg0_5_0_5`
-  - `stroke_blend_copy_neg0_5_1`
-  - `stroke_blend_normal_0_5_0_5`
-  - `stroke_blend_normal_0_5_1`
-  - `stroke_blend_normal_1_5_0_5`
-  - `stroke_blend_normal_1_5_1`
-  - `stroke_blend_normal_neg0_5_0_5`
-  - `stroke_blend_normal_neg0_5_1`
-  - `stroke_cap_butt`
-  - `stroke_cap_round`
-  - `stroke_cap_square`
-  - `stroke_crossing`
-  - `stroke_dash_corner`
-  - `stroke_dash_odd`
-  - `stroke_dash_phase_0`
-  - `stroke_dash_phase_15`
-  - `stroke_dash_subpaths`
-  - `stroke_join_bevel`
-  - `stroke_join_miter`
-  - `stroke_join_round`
-  - `stroke_miter_limit_10`
-  - `stroke_miter_limit_3`
-  - `stroke_miter_limit_4`
-  - `stroke_overrides_context`
-  - `stroke_overrides_dash`
-  - `stroke_restores_blend_and_color`
-  - `stroke_restores_context`
-  - `stroke_transformed`
-  - `stroke_width_negative`
-  - `stroke_width_zero`
-  - `stroke_without_context`
-  - `stroke_zero_close_butt`
-  - `stroke_zero_close_round`
-  - `stroke_zero_close_square`
-  - `stroke_zero_line_butt`
-  - `stroke_zero_line_round`
-  - `stroke_zero_line_square`
+`make conform FILTER=UIKit/UIBezierPath` printed `UIKit/UIBezierPath: public 236/307 PASS (71 FAIL)`.
+
+The 71 failures draw through `UIGraphicsImageRenderer` and are all `build_error`:
+`value of type 'UIColor' has no member 'setFill'`. They wait for `UIColor.setFill()` and `setStroke()`
+(absent from `api-docs/UIKit.json`) with the renderer on the target. Behind that, `stroke()` and
+`stroke(with:alpha:)` trap with `nashiUnimplemented` while there is a current context, because the
+target's `CGContext` does not stroke; `fill`, `addClip` and drawing without a context are
+implemented but no probe verifies drawing with one.
+
+`init(coder:)`, `encode(with:)` and `supportsSecureCoding` are `nashiUnimplemented`, as are
+`setLineDash` with a negative count or a nil pattern with a positive count.
+
+Probes left failing (relative to `UIKit/UIBezierPath/`):
+
+- `clip_empty_restricted`
+- `clip_intersection`
+- `clip_nested_even`
+- `clip_nested_winding`
+- `clip_open`
+- `clip_rect`
+- `clip_restored`
+- `context_path_addClip`
+- `context_path_fill`
+- `fill_blend_copy_0_5_0_5`
+- `fill_blend_copy_0_5_1`
+- `fill_blend_copy_1_5_0_5`
+- `fill_blend_copy_1_5_1`
+- `fill_blend_copy_neg0_5_0_5`
+- `fill_blend_copy_neg0_5_1`
+- `fill_blend_normal_0_5_0_5`
+- `fill_blend_normal_0_5_1`
+- `fill_blend_normal_1_5_0_5`
+- `fill_blend_normal_1_5_1`
+- `fill_blend_normal_neg0_5_0_5`
+- `fill_blend_normal_neg0_5_1`
+- `fill_context_alpha_false`
+- `fill_context_alpha_true`
+- `fill_context_copy`
+- `fill_nested_false`
+- `fill_nested_true`
+- `fill_open_triangle`
+- `fill_restores_blend_and_color`
+- `fill_restores_context`
+- `fill_width`
+- `renderer_control`
+- `stroke_blend_copy_0_5_0_5`
+- `stroke_blend_copy_0_5_1`
+- `stroke_blend_copy_1_5_0_5`
+- `stroke_blend_copy_1_5_1`
+- `stroke_blend_copy_neg0_5_0_5`
+- `stroke_blend_copy_neg0_5_1`
+- `stroke_blend_normal_0_5_0_5`
+- `stroke_blend_normal_0_5_1`
+- `stroke_blend_normal_1_5_0_5`
+- `stroke_blend_normal_1_5_1`
+- `stroke_blend_normal_neg0_5_0_5`
+- `stroke_blend_normal_neg0_5_1`
+- `stroke_cap_butt`
+- `stroke_cap_round`
+- `stroke_cap_square`
+- `stroke_crossing`
+- `stroke_dash_corner`
+- `stroke_dash_odd`
+- `stroke_dash_phase_0`
+- `stroke_dash_phase_15`
+- `stroke_dash_subpaths`
+- `stroke_join_bevel`
+- `stroke_join_miter`
+- `stroke_join_round`
+- `stroke_miter_limit_10`
+- `stroke_miter_limit_3`
+- `stroke_miter_limit_4`
+- `stroke_overrides_context`
+- `stroke_overrides_dash`
+- `stroke_restores_blend_and_color`
+- `stroke_restores_context`
+- `stroke_transformed`
+- `stroke_width_negative`
+- `stroke_width_zero`
+- `stroke_zero_close_butt`
+- `stroke_zero_close_round`
+- `stroke_zero_close_square`
+- `stroke_zero_line_butt`
+- `stroke_zero_line_round`
+- `stroke_zero_line_square`

@@ -1,7 +1,7 @@
 <!-- SPDX-License-Identifier: Apache-2.0 -->
 # UIKit/UIBezierPath
 
-Spec memo for `UIBezierPath` (PROMPT.md §7.6 step 2, a baseline area: nothing under `Sources/`).
+Spec memo for `UIBezierPath`, implemented in `Sources/UIKit/UIBezierPath*.swift` over `CGPath`.
 Statements under "Documented behavior" are own-words summaries of the cited pages.
 Public oracle observations are summarized below. Where they differ from the documentation,
 the recorded observations govern.
@@ -439,6 +439,26 @@ The sample rows confirm the intended top-down orientation and channel order.
 - Q52. `fill_without_context`, `stroke_without_context`,
   `addClip_without_context` all record return.
 
+## Rounded rectangles
+
+The model behind the elements of Q4–Q8, with the multipliers read from the public `rounded_*` and
+`corners_*` goldens. `w`, `h` are the rectangle's signed size and `r` the radius (the width of
+`cornerRadii`). Corners are drawn top right, bottom right, bottom left, top left, between a move and a
+final line to the same point on the top side.
+
+- A side is *collapsed* when it has `n > 0` rounded corners and `1.528665 r > length / n`. Its
+  corners then use the middle of the side.
+- A rounded corner with neither side collapsed reaches `1.528665 r` along each and is three cubics
+  in proportion to `r` (`rounded_normal`, `corners_single_oversized_36`).
+- With one side collapsed it is in proportion to `R = min(w, h) / 2` instead, except that the
+  full side is still joined at `1.528665 r` from the corner (`rounded_oblong_20`, `rounded_tall_40`).
+- With both collapsed it is one quarter circle of radius `R` if all four corners are rounded
+  (`rounded_square_33`, `corners_clamp`) and of radius `0.93124985 R` if not
+  (`corners_single_oversized_120`, `corners_same_side_oversized_120`, `corners_three_oversized_55`).
+- An unrounded corner is one line, or five elements of no length when a side it touches is collapsed.
+- A set holding two opposite corners draws all four rounded when `2r > w` and `2r > h`
+  (`corners_diagonal_oversized_120`, `corners_three_oversized_120`).
+
 ## Not probed
 
 Each is "Unspecified: confirm with a probe"; the inputs named would settle it.
@@ -451,6 +471,13 @@ Each is "Unspecified: confirm with a probe"; the inputs named would settle it.
 - `description` and `debugDescription`.
 - The behavior of a subclass that overrides a member.
 - Use from more than one thread.
+- Rounded rectangles: a corner set with both sides collapsed and not all four rounded in any
+  rectangle other than 160 by 80 (whether the arc stays `0.93124985 R`); the radius at which two
+  opposite corners round all four (diagonal radii 56...119 in 160 by 80); one collapsed side that is
+  the longer one (100 by 90, the two top corners, radius 40); a partial corner set with a negative
+  size; a null or infinite rectangle.
+- `==` between paths of equal geometry whose attributes or dash differ. Nashi compares both.
+- `append(_:)` to a path that ends in a lone move. `move(to:)` with a non-finite point.
 
 ## Holdout coverage
 
