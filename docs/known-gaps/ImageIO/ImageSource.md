@@ -82,6 +82,13 @@ Open: `CGImageSourceUpdateDataProvider(_:_:_:)` is not declared on the target, s
 does not compile. It waits for an `api-docs` entry and its compile probe
 (`tools/api-docs-check` asks for both), and for a behavior probe.
 
+Its behavior is not verified against the oracle. The item's goal speaks of "the update
+functions" but adds no probe, so whether to take this member up, despite the 2026-12-18
+scope note below, is for the planner. The behavior probe would feed an incremental PNG
+and JPEG source a `CGDataProvider(data:)` of half the file with final false, then of the
+whole file with final true, and also call it on a source that is not incremental. After
+each call it records type, count, both statuses, FileSize and whether an image comes back.
+
 ## Further specification scope
 
 `IO` is https://developer.apple.com/documentation/imageio. None of the names below has an
