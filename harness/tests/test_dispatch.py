@@ -418,7 +418,7 @@ class Scratch(ScratchDirectory):
         write(os.path.join(self.root, "conformance/probes/Foundation/Demo/p.swift"), "// probe\n")
         write(Path(self.root, "conformance/holdout/.keep"), "")
         write(os.path.join(self.root, "BACKLOG.md"), "# Backlog\n\n%s\n" % LINE)
-        write(os.path.join(self.root, ".gitignore"), ".build/\nharness/state/\n.worktrees/\nscenario.json\n/conformance/holdout/.holdout-names-*.txt\n")
+        write(os.path.join(self.root, ".gitignore"), ".build/\n__pycache__/\nharness/state/\n.worktrees/\nscenario.json\n/conformance/holdout/.holdout-names-*.txt\n")
         git(self.root, "add", "-A")
         git(self.root, "commit", "-q", "-m", "first")
         self.scenario({})
