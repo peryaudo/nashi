@@ -181,6 +181,23 @@ final class BlendCoreTests: XCTestCase {
         }
     }
 
+    func testAlphaOnlyLayerEnd() {
+        // BlendModes/alpha_only_layer_end_ probes: destination byte 128, layer
+        // alpha 255 and 153, and the recorded bytes, to one byte.
+        let cases: [(BlendOperation, Double, Double)] = [
+            (.clear, 0, 52), (.sourceIn, 128, 128), (.sourceOut, 0, 52), (.sourceAtop, 191, 166),
+            (.destinationIn, 65, 90), (.xor, 64, 90), (.plusLighter, 255, 205), (.multiply, 191, 166),
+        ]
+        for (mode, opaque, translucent) in cases {
+            for (layer, expected) in [(255.0, opaque), (153.0, translucent)] {
+                let result = mode.endAlphaOnlyLayer(layer: layer / 255, destination: 128.0 / 255)
+                XCTAssertEqual(result * 255, expected, accuracy: 1, "\(mode) layer \(layer)")
+            }
+            XCTAssertEqual(mode.endAlphaOnlyLayer(layer: 0, destination: 128.0 / 255), 128.0 / 255,
+                           accuracy: 1e-12, "\(mode) transparent layer")
+        }
+    }
+
     func testCoverageAndAlphaLimits() {
         let source = BlendPixel(0.5, 0, 0, 0.5)
         let destination = BlendPixel(0, 0.5, 0, 0.5)

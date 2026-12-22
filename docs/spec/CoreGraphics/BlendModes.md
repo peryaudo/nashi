@@ -6,7 +6,7 @@ transparency layers. The compositing is implemented in `Sources/CoreGraphics` (`
 `BitmapContext.swift`).
 Documentation statements are own-words summaries of the cited pages.
 
-State of this memo (2026-12-22): oracle goldens exist for 341 public probes. The observations below cite the public golden names in `conformance/goldens/CoreGraphics/BlendModes/` unless another area is named.
+State of this memo (2026-12-22): oracle goldens exist for 350 public probes. The observations below cite the public golden names in `conformance/goldens/CoreGraphics/BlendModes/` unless another area is named.
 
 The public golden `bounded_group_composite` records identical samples for a layer
 bounded by a rectangle and a layer under an equivalent outer clip, with copy mode
@@ -598,16 +598,13 @@ destinationAtop and xor, the color formula with the destination byte as `D`,
 `Da = 1`, and the source alpha as `S`; 0 for clear; and the alpha of the color
 composite for the separable, nonseparable and plus modes.
 
-## Awaiting goldens
-
-These public probes have no golden yet. Each name ends in `separable`, `nonseparable` or
-`compositing`, and together they cover every mode but normal and copy on an alpha-only context.
-
-- `alpha_only_layer_inside_` draws under the mode inside a transparency layer and
-  `alpha_only_layer_end_` ends a layer under it, with the drawing of `gray_layer_inside_hue` and
-  `gray_layer_end_hue`. Nashi ends the process as unimplemented in these cases.
-- `alpha_only_coverage_` fills a band with a half-covered column directly. Nashi uses each mode's
-  coverage rule there.
+The `alpha_only_coverage_` probes show the same coverage rules as color bitmaps
+at a half-covered pixel. The `alpha_only_layer_inside_` probes show that drawing
+inside a layer follows the alpha-only rule above on the layer's alpha. The
+`alpha_only_layer_end_` probes record something else for ending a layer under a
+mode: with `D` the destination byte, `X` the alpha-only rule applied to source
+alpha `D` over `D`, and `a` the layer's alpha, the result is `D + (X - D) a`
+within one byte. Pixels the layer left transparent keep `D` under every mode.
 
 ## How the probes record
 
@@ -645,6 +642,11 @@ mode each, the tiled image draw, the group under a partly covering clip and a gr
 
 Unspecified: confirm with a probe. Each point names the inputs that would settle it.
 
+- **Images and nested layers on alpha-only bitmaps.** Drawing an image in a layer there, and
+  ending a layer into another layer, under modes other than normal and copy end the process as
+  unimplemented. An image in the `alpha_only_layer_inside_` drawing, and the
+  `alpha_only_layer_end_` drawing inside an outer layer, would settle them. Ending a layer
+  under global alpha or a partly covering clip is also unobserved there.
 - **The other separable and Porter-Duff modes on gray bitmaps.** Nashi applies the color
   formulas to the gray component as observed for multiply, difference and sourceIn. The
   `gray_multiply` operands under the remaining modes would settle them.

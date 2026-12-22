@@ -315,12 +315,6 @@ public final class CGContext: Hashable {
         return drawingPixelBytes == 2 ? [0, 3] : [0]
     }
 
-    // Layers on alpha-only bitmaps are unobserved under the other modes.
-    private func requireSupported(_ mode: BlendOperation, _ operation: String, endingLayer: Bool = false) {
-        guard mode != .normal && mode != .copy && storedAlphaInfo == .alphaOnly else { return }
-        guard !endingLayer && layers.isEmpty else { nashiUnimplemented(operation) }
-    }
-
     // A gray bitmap with an alpha byte, skipped or not, and its layers have their
     // own result under the nonseparable modes.
     private func composesGrayAlpha(_ mode: BlendOperation) -> Bool { mode.isNonseparable && bitsPerPixel == 16 }
@@ -416,7 +410,6 @@ public final class CGContext: Hashable {
         let mode = clear ? .copy : blendOperation
         let alpha = clear ? 0 : paint.alpha * state.alpha
         if mode != .normal && mode != .copy {
-            requireSupported(mode, "CGContext.fill(_:)")
             func byte(_ value: CGFloat) -> Double { Double((value * alpha * 255).rounded()) / 255 }
             let source = BlendPixel(byte(paint.red), byte(paint.green), byte(paint.blue), byte(1))
             let channels = drawingChannels
@@ -426,7 +419,7 @@ public final class CGContext: Hashable {
                     let amount = Self.coverageProduct(coverage[index], state.clip?[index] ?? 255)
                     guard amount != 0 else { continue }
                     composite(at: row * drawingStride + x * drawingPixelBytes, channels: channels) {
-                        if drawingAlphaInfo == .alphaOnly {
+                        if alphaInfo == .alphaOnly {
                             var result = $0
                             result.w = mode.compositeAlphaOnly(source: source.w, destination: $0.w,
                                                                coverage: Double(amount) / 255)
@@ -665,7 +658,10 @@ public final class CGContext: Hashable {
         let pixelBytes = drawingPixelBytes
         let channels = drawingChannels
         let mode = blendOperation
-        requireSupported(mode, "CGContext.endTransparencyLayer()", endingLayer: true)
+        // Ending a nested layer is unobserved on an alpha-only bitmap.
+        if mode != .normal && mode != .copy && storedAlphaInfo == .alphaOnly && !layers.isEmpty {
+            nashiUnimplemented("CGContext.endTransparencyLayer()")
+        }
         for row in 0..<pixelHeight {
             for x in 0..<pixelWidth {
                 var coverage = state.clip?[row * pixelWidth + x] ?? 255
@@ -680,6 +676,11 @@ public final class CGContext: Hashable {
                     var group = BlendPixel.zero
                     for channel in 0..<4 { group[channel] = Double(scaled(channel)) / 255 }
                     composite(at: target, channels: channels) {
+                        if alphaInfo == .alphaOnly {
+                            var result = $0
+                            result.w = mode.endAlphaOnlyLayer(layer: group.w, destination: $0.w)
+                            return result
+                        }
                         if composesGrayAlpha(mode) {
                             return BlendOperation.compositeNonseparableGrayAlpha(source: group, destination: $0, coverage: 1)
                         }

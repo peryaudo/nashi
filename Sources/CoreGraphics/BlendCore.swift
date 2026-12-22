@@ -39,6 +39,13 @@ enum BlendOperation: Int32, CaseIterable {
         }
     }
 
+    // Ending a layer on an alpha-only bitmap records the destination byte
+    // composited with itself, mixed in by the layer's alpha.
+    func endAlphaOnlyLayer(layer: Double, destination: Double) -> Double {
+        let composed = compositeAlphaOnly(source: destination, destination: destination, coverage: 1)
+        return destination + (composed - destination) * layer
+    }
+
     // What all four nonseparable modes record on a premultiplied 8-bit gray bitmap
     // with an alpha byte, the gray held in the color channels (memo, gray bitmaps).
     static func compositeNonseparableGrayAlpha(source: BlendPixel, destination: BlendPixel,
