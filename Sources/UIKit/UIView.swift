@@ -1221,12 +1221,20 @@ open class UIWindow: UIView {
         set { nashiUnimplemented("UIWindow.windowLevel") }
     }
 
-    internal private(set) static weak var keyWindow: UIWindow?
+    internal private(set) static weak var keyWindow: UIWindow? { didSet { updateKeyboard() } }
+    // The software keyboard is up while the key window's first responder takes text input.
+    private static var keyboardIsUp = false
+    fileprivate static func updateKeyboard() {
+        let up = keyWindow?.focusedResponder is any UIKeyInput
+        guard up != keyboardIsUp else { return }
+        keyboardIsUp = up
+        NotificationCenter.default.post(name: NSNotification.Name("NashiKeyboardDidChange"), object: nil)
+    }
     private var hiddenWhileKey = false
     private struct Shown { weak var window: UIWindow? }
     // Back to front: the window shown last is last.
     private static var shownWindows: [Shown] = []
-    internal weak var focusedResponder: UIResponder?
+    internal weak var focusedResponder: UIResponder? { didSet { Self.updateKeyboard() } }
     private var controller: UIViewController?
     private var presentedController: UIViewController?
     private var presentationContainer: UIView?
@@ -1524,6 +1532,10 @@ open class UIWindow: UIView {
                     touch.currentPhase = .ended
                 }
                 hit?.touchesEnded([touch], with: event)
+                // TextInput D12: a tap focuses a field.
+                if let field = hit as? UITextField, field.bounds.contains(touch.location(in: field)) {
+                    _ = field.becomeFirstResponder()
+                }
             }
         default: nashiUnimplemented("UIWindow.sendEvent(_:)")
         }
@@ -1805,3 +1817,18 @@ internal final class WindowPresentationView: UIView {}
 private final class WindowResponder: UIResponder {
     override var next: UIResponder? { UIApplication.shared }
 }
+
+// The keyboard's frame in the screen's coordinates, for SwiftUI's safe area. Its height
+// was observed on the 402 by 874 point screen only.
+@_silgen_name("_NashiKeyboardFrame")
+@usableFromInline
+@MainActor
+func nashiKeyboardFrame() -> CGRect {
+    let screen = UIScreen.main.bounds
+    return CGRect(x: screen.minX, y: screen.maxY - 335, width: screen.width, height: 335)
+}
+
+@_silgen_name("_NashiKeyboardIsUp")
+@usableFromInline
+@MainActor
+func nashiKeyboardIsUp() -> Bool { UIWindow.keyWindow?.focusedResponder is any UIKeyInput }

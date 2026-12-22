@@ -657,6 +657,118 @@ UIApplicationMain(CommandLine.argc, CommandLine.unsafeArgv, nil, NSStringFromCla
             finally:
                 os.kill(pid, signal.SIGTERM)
 
+    def test_keyboard_safe_area(self):
+        with tempfile.TemporaryDirectory(prefix="nashi-keyboard-area-") as scratch:
+            package = self.make_package(scratch)
+            (package / "Sources/MinimalApp/main.swift").write_text(r"""// SPDX-License-Identifier: Apache-2.0
+import Foundation
+import Glibc
+import UIKit
+import SwiftUI
+
+struct Span: View {
+    let name: String
+    var body: some View {
+        GeometryReader { proxy in
+            let frame = proxy.frame(in: .global)
+            let _ = report("span:\(name)|\(Int(frame.minY))|\(Int(frame.maxY))|\(Int(proxy.safeAreaInsets.bottom))")
+            Color.clear
+        }
+    }
+}
+
+@MainActor func report(_ line: String) {
+    let reading = line + "\n"
+    _ = reading.withCString { Glibc.write(1, $0, reading.utf8.count) }
+}
+
+struct Root: View {
+    @State var query = ""
+    var body: some View {
+        NavigationStack {
+            List { Text("Fig") }.navigationTitle("Grove").searchable(text: $query)
+        }
+        .overlay(Span(name: "plain"))
+        .overlay(Span(name: "keyboard").ignoresSafeArea(.keyboard))
+        .overlay(Span(name: "container").ignoresSafeArea(.container))
+        .overlay(Span(name: "all").ignoresSafeArea())
+        .overlay(Span(name: "outerKeyboard").ignoresSafeArea(.container).ignoresSafeArea(.keyboard))
+        .overlay(Span(name: "outerContainer").ignoresSafeArea(.keyboard).ignoresSafeArea(.container))
+    }
+}
+
+class ResignTarget: UIView {}
+class RemoveTarget: UIView {}
+class GroveDelegate: UIResponder, UIApplicationDelegate {
+    var window: UIWindow?
+    let field = UITextField(frame: CGRect(x: 120, y: 4, width: 200, height: 30))
+    @objc func resign() {
+        func focused(in view: UIView) -> UIView? {
+            view.isFirstResponder ? view : view.subviews.lazy.compactMap { focused(in: $0) }.first
+        }
+        if let window { _ = focused(in: window)?.resignFirstResponder() }
+    }
+    @objc func remove() { field.removeFromSuperview() }
+    func application(_ application: UIApplication, didFinishLaunchingWithOptions options: [UIApplication.LaunchOptionsKey: Any]?) -> Bool {
+        let window = UIWindow(frame: UIScreen.main.bounds)
+        window.rootViewController = UIHostingController(rootView: Root())
+        self.window = window
+        window.makeKeyAndVisible()
+        let resignTarget = ResignTarget(frame: CGRect(x: 4, y: 4, width: 40, height: 20))
+        resignTarget.addGestureRecognizer(UITapGestureRecognizer(target: self, action: #selector(resign)))
+        let removeTarget = RemoveTarget(frame: CGRect(x: 60, y: 4, width: 40, height: 20))
+        removeTarget.addGestureRecognizer(UITapGestureRecognizer(target: self, action: #selector(remove)))
+        window.addSubview(resignTarget)
+        window.addSubview(removeTarget)
+        window.addSubview(field)
+        return true
+    }
+}
+UIApplicationMain(CommandLine.argc, CommandLine.unsafeArgv, nil, NSStringFromClass(GroveDelegate.self))
+""")
+
+            def command(*arguments):
+                result = subprocess.run([REPOSITORY / "nashi", *arguments, "--json"], cwd=package,
+                                        capture_output=True, text=True, timeout=120)
+                self.assertEqual(result.returncode, 0, result.stderr)
+                return json.loads(result.stdout)
+
+            command("build")
+            session = command("run")["session"]
+            directory = package / ".nashi/sessions" / session
+            pid = int((directory / "pid").read_text())
+
+            def spans():
+                command("tree")
+                latest = {}
+                for line in (directory / "output.log").read_text().splitlines():
+                    if line.startswith("span:"):
+                        name, *values = line[len("span:"):].split("|")
+                        latest[name] = [int(value) for value in values]
+                return latest
+
+            # Top, bottom and bottom inset of each reader on the 402 by 874 point screen.
+            resting = {"plain": [62, 840, 34], "keyboard": [62, 840, 34], "container": [0, 874, 0],
+                       "all": [0, 874, 0], "outerKeyboard": [0, 874, 0], "outerContainer": [0, 874, 0]}
+            raised = {"plain": [62, 539, 335], "keyboard": [62, 840, 34], "container": [0, 539, 335],
+                      "all": [0, 874, 0], "outerKeyboard": [0, 874, 0], "outerContainer": [0, 874, 0]}
+            try:
+                self.assertEqual(spans(), resting)
+                command("tap", "type=UITextField")
+                self.assertEqual(spans(), raised)
+                command("tap", "type=ResignTarget")
+                self.assertEqual(spans(), resting)
+                command("tap", "type=NavigationSearchFieldContent")
+                self.assertEqual(spans(), raised)
+                command("tap", "type=ResignTarget")
+                self.assertEqual(spans(), resting)
+                command("tap", "type=UITextField")
+                self.assertEqual(spans(), raised)
+                command("tap", "type=RemoveTarget")
+                self.assertEqual(spans(), resting)
+            finally:
+                os.kill(pid, signal.SIGTERM)
+
     def test_presented_search_layout(self):
         with tempfile.TemporaryDirectory(prefix="nashi-search-presented-") as scratch:
             package = self.make_package(scratch)

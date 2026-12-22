@@ -1141,6 +1141,21 @@ extension GeometryReader: LayoutView {
 @_silgen_name("_NashiSetLayerGaussianBlur")
 private func nashiSetLayerGaussianBlur(_ layer: CALayer, _ radius: CGFloat, _ opaque: Bool)
 
+// The safe area of hosted content: the container's, and the keyboard's while it is up.
+private struct SafeArea {
+    let frame: CGRect
+    let container: UIEdgeInsets
+    let keyboard: CGFloat
+
+    // Content that ends at or above the keyboard is inset by it; content that reaches
+    // past its top has ignored it.
+    func insets(endingAt maxY: CGFloat) -> UIEdgeInsets {
+        var insets = container
+        if keyboard > container.bottom && maxY <= frame.maxY - keyboard { insets.bottom = keyboard }
+        return insets
+    }
+}
+
 @MainActor internal final class ViewEngine {
     weak var host: HostingView?
     weak var controller: UIViewController?
@@ -1288,12 +1303,40 @@ private func nashiSetLayerGaussianBlur(_ layer: CALayer, _ radius: CGFloat, _ op
         return CGSize(width: aligned(fitted(contentProposal(proposal.width, inset: horizontal), ideal: 10) + horizontal), height: aligned(total + vertical))
     }
 
+    // The regions that the content being drawn has already ignored at the bottom.
+    fileprivate var ignoredBottomRegions = SafeAreaRegions()
+
+    // The height of `frame`, in window coordinates, that the keyboard covers.
+    func keyboardOverlap(_ frame: CGRect) -> CGFloat {
+        guard nashiKeyboardIsUp(), let window = host?.window else { return 0 }
+        let top = nashiKeyboardFrame().minY - window.frame.minY
+        return max(0, min(frame.height, frame.maxY - top))
+    }
+
+    fileprivate func safeArea(of host: UIView) -> SafeArea {
+        let device = detachedSheetInsets ?? host.safeAreaInsets
+        let frame = navigationRegion?.frame ?? host.convert(host.bounds, to: host.window)
+        var container = navigationRegion?.insets ?? device
+        var keyboard = keyboardOverlap(frame)
+        // A navigation region already ends above the keyboard, unless it ignores it.
+        if let region = navigationRegion, keyboard > device.bottom {
+            if region.insets.bottom >= keyboard {
+                keyboard = region.insets.bottom
+                container.bottom = device.bottom
+            } else {
+                keyboard = 0
+            }
+        }
+        return SafeArea(frame: frame, container: container, keyboard: keyboard)
+    }
+
     // GeometryProxy memo: a measured container inherits the margins of the
     // safe region along the edges it meets. Content inside the region has none.
     fileprivate func geometryInsets(for rect: CGRect, environment: EnvironmentValues) -> EdgeInsets {
         guard let host else { return EdgeInsets() }
-        let frame = navigationRegion?.frame ?? host.convert(host.bounds, to: host.window)
-        let insets = navigationRegion?.insets ?? detachedSheetInsets ?? host.safeAreaInsets
+        let area = safeArea(of: host)
+        let frame = area.frame
+        let insets = area.insets(endingAt: rect.maxY)
         let top = rect.minY == frame.minY + insets.top ? insets.top : 0
         let bottom = rect.maxY == frame.maxY - insets.bottom ? insets.bottom : 0
         let left = rect.minX == frame.minX + insets.left ? insets.left : 0
@@ -1730,7 +1773,10 @@ private final class UnresolvedBlurLayer: CALayer {
         super.init(frame: UIScreen.main.bounds)
         backgroundColor = .white
         engine.host = self
+        NotificationCenter.default.addObserver(self, selector: #selector(keyboardDidChange),
+                                               name: NSNotification.Name("NashiKeyboardDidChange"), object: nil)
     }
+    @objc private func keyboardDidChange() { engine.invalidate() }
     required init?(coder: NSCoder) { nashiUnimplemented("HostingView.init(coder:)") }
     override func hitTest(_ point: CGPoint, with event: UIEvent?) -> UIView? {
         let hit = super.hitTest(point, with: event)
@@ -1790,9 +1836,10 @@ private final class UnresolvedBlurLayer: CALayer {
     override func layoutSubviews() {
         guard let window else { return }
         let safe = safeAreaInsets
+        let bottom = max(safe.bottom, engine.keyboardOverlap(convert(bounds, to: window)))
         let rect = CGRect(x: safe.left, y: safe.top,
                           width: max(0, bounds.width - safe.left - safe.right),
-                          height: max(0, bounds.height - safe.top - safe.bottom))
+                          height: max(0, bounds.height - safe.top - bottom))
         engine.render(root, in: convert(rect, to: window))
     }
 }
@@ -1909,22 +1956,31 @@ internal nonisolated struct LayoutModifierView<Content: View>: View, LayoutView,
             })
         case let .safe(regions, edges):
             return ViewLayout(count: child.count, options: child.options, sizing: child.size, spacer: child.spacer, zeroSpacingEdges: child.zeroSpacingEdges, textSpacing: child.textSpacing, draw: { rect, proposal in
-                guard regions.contains(.container), let host = engine.host, host.window != nil || engine.detachedSheetInsets != nil else { return child.render(in: rect, proposal: proposal) }
-                let bounds = engine.navigationRegion?.frame ?? host.convert(host.bounds, to: host.window)
-                let safe = engine.navigationRegion?.insets ?? engine.detachedSheetInsets ?? host.safeAreaInsets
+                guard let host = engine.host, host.window != nil || engine.detachedSheetInsets != nil else { return child.render(in: rect, proposal: proposal) }
+                let area = engine.safeArea(of: host)
+                let container = regions.contains(.container)
+                guard container || regions.contains(.keyboard) && area.keyboard > area.container.bottom else { return child.render(in: rect, proposal: proposal) }
+                let bounds = area.frame
+                let safe = area.container
                 var expanded = rect
-                if edges.contains(.top), rect.minY <= bounds.minY + safe.top {
+                if container, edges.contains(.top), rect.minY <= bounds.minY + safe.top {
                     expanded.origin.y = bounds.minY
                     expanded.size.height += rect.minY - bounds.minY
                 }
-                if edges.contains(.bottom), rect.maxY >= bounds.maxY - safe.bottom {
-                    expanded.size.height = bounds.maxY - expanded.minY
+                let outer = engine.ignoredBottomRegions
+                defer { engine.ignoredBottomRegions = outer }
+                if edges.contains(.bottom), rect.maxY >= bounds.maxY - area.insets(endingAt: rect.maxY).bottom {
+                    engine.ignoredBottomRegions.formUnion(regions)
+                    let ignored = engine.ignoredBottomRegions
+                    let kept = max(ignored.contains(.container) ? 0 : safe.bottom, ignored.contains(.keyboard) ? 0 : area.keyboard)
+                    let maxY = kept > 0 ? max(rect.maxY, bounds.maxY - kept) : bounds.maxY
+                    expanded.size.height = maxY - expanded.minY
                 }
-                if edges.contains(.leading), rect.minX <= bounds.minX + safe.left {
+                if container, edges.contains(.leading), rect.minX <= bounds.minX + safe.left {
                     expanded.origin.x = bounds.minX
                     expanded.size.width += rect.minX - bounds.minX
                 }
-                if edges.contains(.trailing), rect.maxX >= bounds.maxX - safe.right {
+                if container, edges.contains(.trailing), rect.maxX >= bounds.maxX - safe.right {
                     expanded.size.width = bounds.maxX - expanded.minX
                 }
                 return child.render(in: placed(child.size(expanded.size), in: expanded, alignment: .center, environment: environment))
@@ -1992,7 +2048,7 @@ internal nonisolated struct StyleLayoutView<Content: View, Style: ShapeStyle>: V
             if inFront { nashiUnimplemented("View.overlay(_:ignoresSafeAreaEdges:)") }
             nashiUnimplemented("View.background(_:ignoresSafeAreaEdges:)")
         }
-        return LayeredLayoutView(content: content, background: color.ignoresSafeArea(.container, edges: edges), alignment: .center, inFront: inFront)
+        return LayeredLayoutView(content: content, background: color.ignoresSafeArea(edges: edges), alignment: .center, inFront: inFront)
             .layout(engine: engine, node: node, environment: environment, revision: revision)
     }
 }
@@ -2641,8 +2697,10 @@ internal nonisolated struct ListLayoutView<Content: View>: View, LayoutView {
             CGSize(width: idealDimension(offer.width), height: idealDimension(offer.height))
         }, draw: { rect, _ in
             guard let host = engine.host, !HiddenLayout.active else { return [:] }
-            let safe = engine.navigationRegion?.insets ?? host.safeAreaInsets
-            let bounds = engine.navigationRegion?.frame ?? host.convert(host.bounds, to: host.window)
+            var safe = engine.navigationRegion?.insets ?? host.safeAreaInsets
+            let area = engine.safeArea(of: host)
+            if area.keyboard > area.container.bottom { safe.bottom = area.insets(endingAt: rect.maxY).bottom }
+            let bounds = area.frame
             let top = rect.minY <= bounds.minY + safe.top ? safe.top : 0
             let bottom = rect.maxY >= bounds.maxY - safe.bottom ? safe.bottom : 0
             let viewport = CGRect(x: rect.minX, y: rect.minY - top, width: rect.width, height: rect.height + top + bottom)
@@ -3760,8 +3818,6 @@ private struct NavigationScreenIdentity: Hashable {
     static let presentedMargin: CGFloat = 12
     // The capsule and the gap between it and the keyboard under a presented search.
     static let presentedSpan: CGFloat = height + presentedMargin
-    // Observed on the 402 by 874 point screen only.
-    static let keyboardHeight: CGFloat = 335
     private static let textStart: CGFloat = 124 / 3
 
     private let field = NavigationSearchFieldContent(frame: .zero)
@@ -3903,6 +3959,15 @@ private struct NavigationScreenIdentity: Hashable {
         return UIImage(cgImage: image, scale: 3, orientation: .up)
     }
 }
+
+// Internal Swift ABI entry points defined in UIKit/UIView.swift.
+@_silgen_name("_NashiKeyboardFrame")
+@MainActor
+private func nashiKeyboardFrame() -> CGRect
+
+@_silgen_name("_NashiKeyboardIsUp")
+@MainActor
+private func nashiKeyboardIsUp() -> Bool
 
 // Internal Swift ABI entry points defined in UIKit's navigation implementation.
 @_silgen_name("_NashiMakeNavigationLabel")
@@ -4306,8 +4371,10 @@ internal nonisolated struct NavigationStackView<Root: View>: View, LayoutView {
             let hostFrame = engine.host.map { $0.convert($0.bounds, to: $0.window) } ?? rect
             let safeTop = hostFrame.minY + safe.top
             let safeBottom = hostFrame.maxY - safe.bottom
+            let keyboard = engine.keyboardOverlap(hostFrame)
             let frameTop = rect.minY <= safeTop ? min(rect.minY, hostFrame.minY) : rect.minY
-            let frameBottom = rect.maxY >= safeBottom ? max(rect.maxY, hostFrame.maxY) : rect.maxY
+            // Content that ends at the keyboard or below the container's safe area reaches the screen's edge.
+            let frameBottom = rect.maxY >= min(safeBottom, hostFrame.maxY - keyboard) ? max(rect.maxY, hostFrame.maxY) : rect.maxY
             let contentTop = max(rect.minY, safeTop)
             let contentBottom = max(contentTop, min(rect.maxY, safeBottom))
             let top = contentTop - frameTop
@@ -4318,7 +4385,7 @@ internal nonisolated struct NavigationStackView<Root: View>: View, LayoutView {
             let barFrame = CGRect(x: rect.minX, y: contentTop + clearance, width: rect.width, height: min(contentHeight - clearance, barHeight))
             var searchInset = screen.search == nil ? 0 : NavigationSearchView.additionalInset
             if presentsSearch, let window = engine.host?.window {
-                let fieldTop = window.bounds.maxY - NavigationSearchView.keyboardHeight - NavigationSearchView.presentedSpan
+                let fieldTop = window.bounds.maxY - nashiKeyboardFrame().height - NavigationSearchView.presentedSpan
                 searchInset = max(searchInset, contentBottom - (fieldTop - NavigationSearchView.topMargin))
             }
             let region = CGRect(x: rect.minX, y: barFrame.maxY, width: rect.width, height: max(0, contentBottom - barFrame.maxY - searchInset))

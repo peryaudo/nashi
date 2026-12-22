@@ -14,8 +14,7 @@ The target applies P1–P6 of the memo. `tools/app-scenario clean-architecture-s
   tree give the rule for its length under a presented search, so the resting rule is kept. A recording of presented search with lists of several lengths would settle it.
 - What the image of the hidden button below the screen (P5) draws is unknown; the target shows no image there.
 - The `accessibility` entries the comparison names for the overlay controls.
-- The overlay controls, which already differ in the step `launch`. The keyboard also moves them in the recording (by 301 points: the safe area's bottom becomes the
-  keyboard's 335 points). The target has no keyboard safe area for content, here or for any other focused field, so their positions differ by that shift as well.
+- The overlay controls, which already differ in the step `launch`. The keyboard's safe area moves them ([KeyboardSafeArea](../../spec/SwiftUI/KeyboardSafeArea.md)).
 
 Not verified: keyboard height, capsule margins and material span on another screen size or orientation; the drawing of the close cross, the insertion point's blink and
 the material; editing views of a `UITextField` outside search (none are added); `searchable` without a navigation stack; scrolling a presented list.
