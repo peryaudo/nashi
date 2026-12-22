@@ -44,6 +44,9 @@ PATTERN_OPTIONS = {"-e", "--regexp", "-f", "--file"}
 RG_SHORT_SWITCHES = frozenset(".0abcFhHiIlLnoNpqPsSuUvVwxz")
 GREP_SHORT_SWITCHES = frozenset("abchHiIlLnOoqrsRuvVwxzZEFGPyU")
 GOLDEN_PATH = re.compile(r"(^|/)conformance/(goldens/|(?:PASSING|VARYING)\.txt$|STATUS\.json$|quarantine\.txt$)")
+# Oracle recordings of an item's own test app (harness/app-recordings.md).
+RECORDING_PATH = re.compile(r"^Tests/(?:.*/)?(?:recorded-trees|(?:[^/]*\.)?recorded-launch)\.json$", re.I)
+RECORDING_MESSAGE = "only the flow writes the oracle's recordings of a test app (harness/app-recordings.md, PROMPT.md §2.3 item 3)."
 PROBE_PATH = re.compile(r"(^|/)conformance/(probes|holdout|regressions)/")
 # Rules reserved for the planner and console, and what a worker edits only in an item worktree whose id
 # is under harness/ (slug harness_*), the items harness/land lets change a judge.
@@ -1184,6 +1187,7 @@ def check_bash(event, role):
     write_rules = [
         (False, IMAGE_PATH, image_message),
         (False, GOLDEN_PATH, "goldens and judge outputs are written only by the oracle daemon and the comparator, never by hand (PROMPT.md §2.3 item 3)."),
+        (True, RECORDING_PATH, RECORDING_MESSAGE),
         (True, PROBE_PATH if is_implementer(role) else None, "implementers must not change probes; fix the implementation (PROMPT.md §2.3 item 3)."),
         (True, None if role in PRIVILEGED_ROLES else RULES_PROTECTED, RULES_MESSAGE),
         (True, None if role in PRIVILEGED_ROLES else HARNESS_PROTECTED, HARNESS_MESSAGE),
@@ -1355,6 +1359,8 @@ def check_write(event, role, path):
         deny("image files must not be written into conformance/ or docs/ (PROMPT.md §7.8).")
     if GOLDEN_PATH.search(r):
         deny("goldens and judge outputs are written only by the oracle daemon and the comparator, never by hand (PROMPT.md §2.3 item 3).")
+    if RECORDING_PATH.search(r):
+        deny(RECORDING_MESSAGE)
     if is_implementer(role) and PROBE_PATH.search(r):
         deny("implementers must not change probes; fix the implementation (PROMPT.md §2.3 item 3).")
     if os.path.basename(r) == "AGENTS.md":

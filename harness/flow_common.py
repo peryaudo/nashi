@@ -549,6 +549,16 @@ class ItemStart:
                 and before == self.steps.branch_tip(self.wt)):
             self.stuck("")
 
+    def records_apps(self):
+        return self.kind in ("fix", "area") and not self.args.get("baseline")
+
+    def app_recording_guidance(self):
+        """harness/app-recordings.md, version 1."""
+        return (f"If the goal needs the oracle's recordings of a test app, write Tests/app-recordings/{self.slug}.json "
+                "as harness/app-recordings.md says and commit it with the app. The flow records after your step and "
+                "hands you the committed paths, so put what waits for them in open, not unmet. Make no oracle "
+                "request and never edit a recording.")
+
     def implement(self, task, phase="Work"):
         self.enter(phase)
         given = frozenset(self.work_probe_numbers - self.disputes.keys())
@@ -565,6 +575,8 @@ class ItemStart:
             task += "\nThis is a baseline repair. Write nothing under Sources/."
         elif phase == "Work":
             task += "\n" + "\n".join((PUBLIC_PROBE_GOAL, KNOWN_GAP_CASES, KNOWN_GAP_IMPLEMENTER))
+        if phase == "Work" and self.records_apps():
+            task += "\n" + self.app_recording_guidance()
         task += "\n" + OBSERVATION_GUIDANCE
         numbers = finding_number_task(RAISED_AGAIN, given)
         task += "\n" + numbers
@@ -821,7 +833,7 @@ CHECK_OWNERS = {
     (r"python3 harness/tests/test_(?:api_docs_merge|lines_merge|appends_merge|adr_number|adr_purpose|long_run"
      r"|next_work|oracle_goldens|findings_holdout|holdout_names_check|r2_exists|quarantined_probe_repair"
      r"|thirdparty_similarity|dispatch|profiler|role_handoffs|flaky_tests|flaky_loop|build_tools_silent)\.py"): "implementer",
-    r"python3 -B harness/tests/test_(?:api_docs_check|module_cache|check|fuzz_flow|in_parts)\.py": "implementer",
+    r"python3 -B harness/tests/test_(?:api_docs_check|module_cache|check|fuzz_flow|in_parts|app_recording)\.py": "implementer",
     CHECK_SCRIPT: _script_mode_owner,
 }
 

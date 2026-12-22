@@ -321,6 +321,11 @@ second must-fix review when the owners left the branch unchanged.
 With a changed branch, a new goal point returns to its owner within
 the usual round limits. A review without a goal finding clears the streak.
 
+## Recordings of a test app
+
+A `fix` or `area` item can have the flow record a test app of its own at the
+oracle; see [app recordings](app-recordings.md).
+
 ## Role handoffs (ADR-0153 and ADR-0154)
 
 The run retains earlier handoffs for each role. The implementer gets the

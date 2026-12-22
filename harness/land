@@ -46,7 +46,7 @@ def dirty_paths(root, item, status):
         sys.exit("land: pretool.py is missing or not a regular file")
     rules = runpy.run_path(hook)
     blocked = [rules["GOLDEN_PATH"], rules["PROBE_PATH"], rules["RULES_PROTECTED"],
-               rules["IMAGE_PATH"], re.compile(r"^api-docs/|(^|/)AGENTS\.md$")]
+               rules["RECORDING_PATH"], rules["IMAGE_PATH"], re.compile(r"^api-docs/|(^|/)AGENTS\.md$")]
     if not item.startswith("harness/"):
         blocked.append(rules["HARNESS_PROTECTED"])
 

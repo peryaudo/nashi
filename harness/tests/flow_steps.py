@@ -42,6 +42,9 @@ class Steps:
     def completed(self, phase, directory, points, work_result):
         pass
 
+    def app_recording_requested(self, directory, slug):
+        return False
+
     def branch_changes(self, directory, paths):
         return False
 

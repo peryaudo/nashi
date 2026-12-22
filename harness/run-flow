@@ -38,7 +38,8 @@ ROUND_LIMITS = {
     "Spec and probes": ("NASHI_FLOW_SPEC_AND_PROBES_LIMIT", 50),
     "agent starts": ("NASHI_FLOW_AGENT_LIMIT", 200),
 }
-PROTECTED = re.compile(r"conformance/(?:(?:probes|holdout|goldens|regressions)/|(?:PASSING\.txt|STATUS\.json|quarantine\.txt)\Z)")
+PROTECTED = re.compile(r"conformance/(?:(?:probes|holdout|goldens|regressions)/|(?:PASSING\.txt|STATUS\.json|quarantine\.txt)\Z)"
+                       r"|Tests/(?:.*/)?(?:recorded-trees|(?:[^/]*\.)?recorded-launch)\.json\Z")
 RULES = re.compile(r"harness/|tools/|\.claude/|(?:Makefile|Package\.swift|PROMPT\.md|CLAUDE\.md)\Z")
 
 
@@ -946,6 +947,11 @@ class Driver:
         with ThreadPoolExecutor(max_workers=len(tasks)) as pool:
             futures = [pool.submit(task) for task in tasks]
             return [future.result() for future in futures]
+
+    def app_recording_requested(self, directory, slug):
+        """Whether the item's worktree names test-app recordings (harness/app-recordings.md)."""
+        # Any entry counts: the step reports one it cannot read.
+        return os.path.lexists(ROOT / directory / "Tests/app-recordings" / f"{slug}.json")
 
     def resolve_rebase(self, item, report):
         return self.rebase_owners.resolve(self, ROOT, item, Stuck, report)

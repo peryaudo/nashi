@@ -1,0 +1,243 @@
+#!/usr/bin/env python3
+# SPDX-License-Identifier: Apache-2.0
+"""harness/app-recording <milestone> <item-id>
+
+The flow's app-recording step (harness/app-recordings.md, version 1). Run at the root of an item
+worktree: ask the oracle for the recordings the item's request file names, with the worktree's
+harness/oracle-request, and commit each response as the daemon returned it. Prints one JSON line.
+"""
+import hashlib
+import json
+import os
+import re
+import stat
+import subprocess
+import sys
+from pathlib import Path
+
+sys.dont_write_bytecode = True
+
+from flow_common import compact, parse_json
+
+VERSION = 1
+REFUSAL_LIMIT = 2
+MAX_REQUEST = 64 * 1024
+MAX_ERROR = 8000
+TRAILER = "App-Recording-Input"
+SOURCE = re.compile(r"Tests(?:/[A-Za-z0-9_-]+)+")
+
+
+class Invalid(Exception):
+    """Something the worker can repair; handed to it like a refusal."""
+
+
+class Failed(Exception):
+    """The machinery failed."""
+
+
+def git(*args, data=None):
+    done = subprocess.run(["git", *args], input=data, capture_output=True)
+    if done.returncode:
+        raise Failed(f"git {args[0]} failed (exit {done.returncode}): "
+                     + done.stderr.decode(errors="replace").strip()[-1000:])
+    return done.stdout
+
+
+def mode(path):
+    try:
+        return os.lstat(path).st_mode
+    except (FileNotFoundError, NotADirectoryError):
+        return None
+
+
+def real_directories(path):
+    """Refuse a symlink or other non-directory among the existing components."""
+    for index in range(1, len(Path(path).parts) + 1):
+        part = Path(*Path(path).parts[:index])
+        found = mode(part)
+        if found is not None and not stat.S_ISDIR(found):
+            raise Invalid(f"{part} must be a real directory")
+
+
+def request_file(slug):
+    return f"Tests/app-recordings/{slug}.json"
+
+
+def read_request(path):
+    """[(recording entry, oracle-request arguments, output path)] and the source; None without a request."""
+    real_directories(os.path.dirname(path))
+    found = mode(path)
+    if found is None:
+        return None
+    if not stat.S_ISREG(found):
+        raise Invalid(f"{path} must be a regular file")
+    with open(path, "rb") as stream:
+        data = stream.read(MAX_REQUEST + 1)
+    if len(data) > MAX_REQUEST:
+        raise Invalid(f"{path} is longer than {MAX_REQUEST} bytes")
+    try:
+        document = parse_json(data.decode("utf-8"))
+    except (ValueError, RecursionError) as error:
+        raise Invalid(f"{path} is not valid JSON: {error}") from error
+    if (not isinstance(document, dict) or set(document) != {"version", "source", "recordings"}
+            or type(document["version"]) is not int or document["version"] != VERSION):
+        raise Invalid(f"{path} must hold version {VERSION}, source and recordings, and nothing else")
+    source = document["source"]
+    if (not isinstance(source, str) or not SOURCE.fullmatch(source)
+            or source.split("/")[1] == "app-recordings"):
+        raise Invalid(f"{path}: source must be a directory under Tests/ with names of letters, digits, _ and -")
+    real_directories(source)
+    if mode(source) is None:
+        raise Invalid(f"{path}: {source} is not there")
+    entries = document["recordings"]
+    if not isinstance(entries, list) or not entries:
+        raise Invalid(f"{path}: recordings must be a nonempty list")
+    wanted, kinds = [], set()
+    for entry in entries:
+        kind = entry.get("kind") if isinstance(entry, dict) else None
+        if kind == "app-scenario" and set(entry) <= {"kind", "steps"}:
+            steps = entry.get("steps")
+            if "steps" in entry and (type(steps) is not int or not 1 <= steps <= 30):
+                raise Invalid(f"{path}: steps must be an integer from 1 to 30")
+            arguments = ["--source-directory", source] + (["--steps", str(steps)] if steps else [])
+            output = f"{source}/recorded-trees.json"
+        elif kind == "app-launch" and set(entry) == {"kind"}:
+            # Never inside the launched directory: its fingerprint covers every file in it.
+            nested = mode(f"{source}/src")
+            if nested is not None and not stat.S_ISDIR(nested):
+                raise Invalid(f"{source}/src must be a real directory")
+            arguments = ["--app-source", source if nested is None else f"{source}/src"]
+            output = f"{source}.recorded-launch.json" if nested is None else f"{source}/recorded-launch.json"
+        else:
+            raise Invalid(f'{path}: a recording is {{"kind": "app-launch"}} or '
+                          '{"kind": "app-scenario"} with an optional "steps"')
+        if kind in kinds:
+            raise Invalid(f"{path}: {kind} is named twice")
+        kinds.add(kind)
+        found = mode(output)
+        if found is not None and not stat.S_ISREG(found):
+            raise Invalid(f"{output} must be a regular file or absent")
+        wanted.append((entry, ["--kind", kind, *arguments], output))
+    return source, wanted
+
+
+def input_key(source, entry, outputs):
+    """What a recording was made from: the committed source without the recordings, and the entry."""
+    listing = git("ls-tree", "-r", "-z", "--full-tree", "HEAD", "--", source)
+    kept = [line for line in listing.split(b"\0")
+            if line and os.fsdecode(line.partition(b"\t")[2]) not in outputs]
+    return hashlib.sha256(b"\0".join(kept) + b"\0" + compact(entry).encode()).hexdigest()
+
+
+def current(output, key):
+    """Whether the committed file is the one this step recorded from the same input."""
+    if mode(output) is None or git("status", "--porcelain", "--untracked-files=all", "--", output):
+        return False
+    said = git("log", "-1", f"--format=%(trailers:key={TRAILER},valueonly)", "HEAD", "--", output)
+    return said.decode(errors="replace").strip() == key
+
+
+def ask(arguments, kind):
+    """The daemon's response bytes, or Invalid with its refusal; None if the oracle did not answer."""
+    done = subprocess.run(["harness/oracle-request", *arguments], capture_output=True)
+    if done.returncode == 6:
+        return None
+    try:
+        result = parse_json(done.stdout.decode("utf-8"))
+    except (ValueError, RecursionError):
+        result = None
+    if isinstance(result, dict) and result.get("kind") == kind:
+        if done.returncode == 0 and result.get("ok") is True:
+            return done.stdout
+        error = result.get("error")
+        # Exit 3 says that the pin and the Mac disagree, which no worker can repair.
+        if done.returncode in (2, 4) and result.get("ok") is False and isinstance(error, str) and error:
+            raise Invalid(f"the oracle daemon refused the {kind} request (exit {done.returncode}): {error}")
+    raise Failed(f"harness/oracle-request --kind {kind} gave no usable answer (exit {done.returncode}): "
+                 + (done.stderr or done.stdout).decode(errors="replace").strip()[-2000:])
+
+
+def commit(milestone, output, data, key):
+    fd = os.open(output, os.O_WRONLY | os.O_CREAT | os.O_TRUNC | os.O_NOFOLLOW, 0o644)
+    with os.fdopen(fd, "wb") as stream:
+        stream.write(data)
+    # -f: an ignore rule must not keep a recording out of the branch.
+    git("add", "-f", "--", output)
+    message = (f"[M{milestone}][conformance] Record an app for the oracle\n\n"
+               f"The oracle daemon's response, as returned, in\n{output}.\n\n{TRAILER}: {key}\n")
+    git("commit", "-q", "-F", "-", "--", output, data=message.encode())
+
+
+def count_refusal(item):
+    """The item's refusals including this one, kept across its runs."""
+    state = os.environ.get("NASHI_STATE_DIR")
+    if not state:
+        common = os.fsdecode(git("rev-parse", "--path-format=absolute", "--git-common-dir")).rstrip("\n")
+        state = os.path.join(os.path.dirname(common), "harness", "state")
+    path = Path(state, "app-recording-refusals", item.replace("/", "_"))
+    path.parent.mkdir(parents=True, exist_ok=True)
+    count = 0
+    found = mode(path)
+    if found is not None:
+        text = path.read_text() if stat.S_ISREG(found) else ""
+        if not re.fullmatch(r"[0-9]{1,6}\n", text):
+            raise Failed(f"invalid refusal count: {path}")
+        count = int(text)
+    path.write_text(f"{count + 1}\n")
+    return count + 1
+
+
+def record(milestone, item):
+    top = os.fsdecode(git("rev-parse", "--show-toplevel")).rstrip("\n")
+    os.chdir(top)
+    branch = git("symbolic-ref", "--short", "HEAD").decode().strip()
+    if not branch.startswith("item/"):
+        raise Failed(f"{top} is on {branch}, not an item branch")
+    path = request_file(item.replace("/", "_"))
+    request = read_request(path)
+    if request is None:
+        return dict(status="none")
+    source, wanted = request
+    outputs = {f"{source}/recorded-trees.json", f"{source}/recorded-launch.json"}
+    status = git("status", "--porcelain", "--no-renames", "-z", "--untracked-files=all", "--", path, source)
+    # An output an interrupted run left is recorded again.
+    dirty = [name for line in status.split(b"\0") if line and (name := os.fsdecode(line[3:])) not in outputs]
+    if dirty:
+        raise Invalid("commit these before the flow records the app: " + ", ".join(dirty[:10]))
+    if not git("ls-files", "--", path) or not git("ls-files", "--", source):
+        raise Invalid(f"{path} and the files of {source} must be committed")
+    recorded = []
+    for entry, arguments, output in wanted:
+        key = input_key(source, entry, outputs)
+        if current(output, key):
+            continue
+        data = ask(arguments, entry["kind"])
+        if data is None:
+            return dict(status="waiting", paths=recorded)
+        commit(milestone, output, data, key)
+        recorded.append(output)
+    return dict(status="recorded" if recorded else "current", paths=[output for _, _, output in wanted])
+
+
+def main(argv):
+    if len(argv) != 2 or not re.fullmatch(r"[0-9]+", argv[0]) or not re.fullmatch(r"[A-Za-z0-9_./-]+", argv[1]):
+        print("usage: harness/app-recording <milestone number> <item id>", file=sys.stderr)
+        return 2
+    try:
+        try:
+            report = record(*argv)
+        except Invalid as error:
+            text = str(error)
+            if len(text) > MAX_ERROR:
+                text = "..." + text[-MAX_ERROR:]
+            count = count_refusal(argv[1])
+            report = dict(status="refused", error=text, final=count > REFUSAL_LIMIT)
+    except (Failed, OSError, UnicodeError) as error:
+        print(f"app-recording: {error}", file=sys.stderr)
+        return 1
+    print(compact(report))
+    return 1 if report["status"] == "refused" else 0
+
+
+if __name__ == "__main__":
+    sys.exit(main(sys.argv[1:]))

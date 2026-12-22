@@ -1113,6 +1113,31 @@ class Item(ItemStart):
             else:
                 self.defect(f"invalid status from harness/land: {compact(status)}")
 
+    def record_apps(self):
+        """Return the next implementer task after the app-recording step, or None."""
+        if not self.records_apps() or not self.steps.app_recording_requested(self.wt, self.slug):
+            return None
+        ran = self.run(self.wt, f"../../harness/app-recording {self.milestone} {self.item}", True)
+        report = parsed(ran) or {}
+        status, code = report.get("status"), (ran or {}).get("exit")
+        paths = report.get("paths")
+        listed = isinstance(paths, list) and all(text(path) for path in paths)
+        if code == 0 and (status == "none" or status == "current" and listed):
+            return None
+        if code == 0 and status == "recorded" and listed and paths:
+            return ("The flow committed the oracle's recordings of the item's test app at:\n" + "\n".join(paths)
+                    + "\nRead them, finish what of the item's goal they decide, and commit. Never edit them.")
+        if code == 0 and status == "waiting" and listed:
+            self.finish("waiting-for-oracle", "the app recording is waiting for the oracle")
+        error, final = text(report.get("error")), report.get("final")
+        if code == 1 and status == "refused" and error and type(final) is bool:
+            if final:
+                self.stuck("the app recording was refused a third time: " + error)
+            return (f"The flow could not record the item's test app:\n{error}\n"
+                    f"Repair the app or Tests/app-recordings/{self.slug}.json in the item worktree and commit.")
+        tail = utf16_tail(ran["tail"]) if ran else "no answer"
+        self.defect(f"harness/app-recording gave no valid result (exit {code}): {tail}")
+
     def cycle(self):
         self.reviews = 0
         self.previous_goal_findings = set()
@@ -1164,6 +1189,10 @@ class Item(ItemStart):
                     continue
             if work:
                 if task := self.check_fuzz_regressions():
+                    probes = []
+                    continue
+                if task := self.record_apps():
+                    self.last_judge = task
                     probes = []
                     continue
                 self.completed("Work")
