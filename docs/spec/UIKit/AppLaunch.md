@@ -363,6 +363,10 @@ The following answers are from the public goldens in `conformance/goldens/UIKit/
   no second willAppear or isAppearing: layout and didAppear complete in the destination.
 - Q16/Q19, window changes from loading and layout callbacks
   (`{load,did_load,will_layout,did_layout}_*_nested`): the interrupted presentation still completes with didAppear.
+- Q17, clearing an appeared root outside every callback (`root_outside_clear_shown`, `root_outside_clear_hidden`):
+  willDisappear and the detachment come before the setter returns and didDisappear after the run loop. Hiding the
+  window first brings no callback and keeps the view attached; clearing the root then leaves the window without
+  children.
 - Q20–Q21: `first_view_read`, `inspect_unloaded_view`, `load_if_needed_twice` confirm lazy loading
   happens once and inspection does not load.
 - Q22–Q24: `assign_unloaded_view` and `direct_load_view` show assignment and direct load do not
@@ -397,6 +401,9 @@ The following answers are from the public goldens in `conformance/goldens/UIKit/
 - A principal class that is also the delegate (D3): a standalone app that names one subclass of `UIApplication` for both.
 - A delegate or principal class name that does not exist: the same app with such a name; it may end the process.
 - Rotation, other devices, a second screen, and assigning `screen`.
+- An appeared root of a hidden window replaced by another one, outside every callback. The target leaves the window
+  without the old containers, as after a clear. A probe would record the callbacks and the hierarchy at return and
+  after the run loop.
 - A window hidden and shown again after its root completed its first appearance while visible. Record the appearance
   log and hierarchy after each transition.
 - Changing a loaded root's view while it is installed. Record the final hierarchy and callback order.
@@ -468,9 +475,7 @@ hierarchy snapshots only after the run loop, so that a snapshot does not drive t
 The holdout samples some of these cases with other window frames.
 
 `root_outside_clear_shown` and `root_outside_clear_hidden` set the appeared root to nil outside every callback,
-in a shown window and after hiding it. They record the controller's and view's callbacks when the setter
-returns and again after the run loop, to tell whether `viewDidDisappear(_:)` is synchronous. They have no oracle
-answer yet; until then the target's timing there is not verified. The holdout samples these cases with other
+in a shown window and after hiding it, with their answers under Q17. The holdout samples these cases with other
 window frames.
 
 ## Standalone launch

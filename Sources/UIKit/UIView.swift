@@ -1364,7 +1364,6 @@ open class UIWindow: UIView {
         let wasRemoving = removingRoot
         removingRoot = true
         defer { removingRoot = wasRemoving }
-        let wasHidden = isHidden
         let wasSource = previous.rootPresentationWindow === self
         previous.dismissPresentationsForRootReplacement()
         if interrupted { previous.forwardIsAppearing(false) }
@@ -1391,7 +1390,8 @@ open class UIWindow: UIView {
         if presentationGeneration != generation, let nested = presentedController, appearancePending {
             nestedRootAppearances.append(nested)
         }
-        if !wasHidden && isHidden {
+        // A hidden window keeps no container for a root it no longer presents.
+        if isHidden {
             outer?.removeFromSuperview()
             presentationContainer = nil
             contentContainer = nil
