@@ -109,6 +109,39 @@ final class BlendCoreTests: XCTestCase {
         }
     }
 
+    func testClippingModesScaleTheQuantizedSourceByCoverage() {
+        let source = BlendPixel(184, 61, 122, 204) / 255
+        let destination = BlendPixel(134, 96, 163, 191) / 255
+        // BlendModes/fractional_coverage_six_modes, the colorBurn edge at coverage 127/255.
+        let burned = BlendOperation.colorBurn.composite(source: source, destination: destination,
+                                                        coverage: 127.0 / 255, levels: 255)
+        XCTAssertEqual((burned * 255).rounded(.toNearestOrAwayFromZero), .init(155, 12, 171, 217))
+        let lighter = BlendOperation.plusLighter.composite(source: source, destination: destination,
+                                                          coverage: 127.0 / 255, levels: 255)
+        XCTAssertEqual((lighter * 255).rounded(.toNearestOrAwayFromZero), .init(226, 126, 224, 255))
+    }
+
+    func testNonseparableByteArithmetic() {
+        // BlendModes/luminosity_alpha_grid, the first sample, to one byte; exact
+        // arithmetic in floating point is two bytes off in red.
+        let result = BlendOperation.luminosity.composite(
+            source: .init(145, 107, 122, 153) / 255, destination: .init(13, 230, 179, 255) / 255, levels: 255)
+        for (channel, expected) in [59.0, 245, 201, 255].enumerated() {
+            XCTAssertEqual((result[channel] * 255).rounded(), expected, accuracy: 1, "channel \(channel)")
+        }
+    }
+
+    func testClippedGroupSourceKeepsTheUncoveredDestination() {
+        let source = BlendPixel(0.25, 0, 0, 0.25)
+        let destination = BlendPixel(0, 0.5, 0, 0.5)
+        assertPixel(BlendOperation.copy.composite(clippedSource: source, destination: destination,
+                                                  coverage: 0.5, levels: 255),
+                    .init(0.25, 0.25, 0, 0.5), "copy")
+        assertPixel(BlendOperation.destinationOver.composite(clippedSource: source, destination: destination,
+                                                             coverage: 0.5, levels: 255),
+                    .init(0.125, 0.5, 0, 0.625), "destinationOver")
+    }
+
     func testCoverageAndAlphaLimits() {
         let source = BlendPixel(0.5, 0, 0, 0.5)
         let destination = BlendPixel(0, 0.5, 0, 0.5)

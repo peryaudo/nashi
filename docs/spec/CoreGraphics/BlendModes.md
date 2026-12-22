@@ -2,7 +2,8 @@
 # CoreGraphics/BlendModes
 
 Spec memo for compositing in a bitmap `CGContext`: the blend modes, the global alpha and
-transparency layers (PROMPT.md §7.6 step 2, a baseline area: nothing under `Sources/`).
+transparency layers. The compositing is implemented in `Sources/CoreGraphics` (`BlendCore.swift`,
+`BitmapContext.swift`).
 Documentation statements are own-words summaries of the cited pages.
 
 State of this memo (2026-12-20): oracle goldens exist for 295 public probes. The observations below cite the public golden names in `conformance/goldens/CoreGraphics/BlendModes/` unless another area is named.
@@ -288,6 +289,15 @@ their 60 samples. With the simpler unrounded overlap calculation
 the respective maxima are 51, 43, 1 and 1 bytes. The exact integer
 arithmetic and tie rounding beyond these samples remain unspecified.
 
+**Arithmetic used.** The nonseparable modes composite in bytes: the overlap
+colors and alpha are rounded to the nearest byte, luminance weights are
+(77,151,28)/256 and luminance is not rounded, saturation components are rounded
+to nearest, the gamut adjustment's offset from the luminance is rounded up, the
+overlap term is rounded down and the remaining term to nearest. With these steps
+the public nonseparable goldens, `luminosity_alpha_grid` and
+`hue_luminance_bytes` among them, match within the comparison tolerance; a few
+samples still differ by 2 bytes, so the exact arithmetic remains unspecified.
+
 ### Byte-ramp comparisons
 
 For every mode, `m_byte_ramp` records 240 triples of samples, with
@@ -430,7 +440,11 @@ plusDarker, colorDodge and colorBurn, every edge channel is within two bytes of
 the scaled-source prediction, while at least one channel differs from both the
 interpolation prediction and the recorded-sample mean by more than two bytes.
 The measured modes therefore support different coverage rules at these operands
-and global alpha. Exact intermediate rounding remains unspecified.
+and global alpha. The `colorBurn` edge fits a scaled source rounded to the
+nearest byte before the mode is applied; the other exact intermediate rounding
+remains unspecified. The six modes clear, copy, sourceIn, sourceOut,
+destinationIn and destinationAtop interpolate. The formulas of the remaining
+modes are linear in the source, so both rules give them the same result.
 
 **U12.** In the noneSkipLast format, the center's stored RGBA-sized bytes are
 as follows, even though the fourth byte has no declared alpha semantics.
@@ -568,6 +582,18 @@ clipping, isolation and group reach with alternate drawing inputs.
 ## Not probed
 
 Unspecified: confirm with a probe. Each point names the inputs that would settle it.
+
+- **Images under a blend mode.** Nashi applies the fill's formulas and coverage rule to each
+  image pixel. A translucent image drawn over pair V under multiply, plusDarker and sourceIn,
+  at a half-covered edge and inside it, would settle it.
+- **A group composite under a partly covering clip.** Nashi scales nothing again: the group's
+  content already carries the clip, and the six interpolating modes keep the uncovered part of
+  the destination. An antialiased elliptical or half-pixel clip set before the layer, ended
+  under multiply, copy and colorDodge, would settle it.
+- **Gray bitmaps.** Modes other than normal and copy (unknown raw values count as normal) end
+  the process as unimplemented on a bitmap that is not four bytes per pixel. A gray and a
+  gray-alpha context with multiply, difference and sourceIn, opaque and translucent, would
+  settle them.
 
 - **Other context formats.** Whether the modes blend the stored components of the context's own
   color space, or convert to RGB and back. Pair V, opaque and at (Da, Sa) = (0.5, 0.6), in a gray,

@@ -52,6 +52,8 @@ public final class CGContext: Hashable {
 
     private struct TransparencyLayer {
         let storage: UnsafeMutableRawPointer
+        // The layer rectangle's coverage, which also bounds the group composite.
+        var mask: [UInt8]?
     }
 
     var state = State()
@@ -261,10 +263,6 @@ public final class CGContext: Hashable {
     public func setAllowsAntialiasing(_ allowsAntialiasing: Bool) { self.allowsAntialiasing = allowsAntialiasing }
     public func setAlpha(_ alpha: CGFloat) { state.alpha = Self.clamp(alpha) }
     public func setBlendMode(_ mode: CGBlendMode) { state.blend = mode }
-    // Image drawing composites every mode; paths and layers only these two.
-    private func requirePathBlendMode() {
-        guard state.blend == .normal || state.blend == .copy else { nashiUnimplemented("CGContext.setBlendMode(_:)") }
-    }
     public func fill(_ rect: CGRect) { fill([rect]) }
     public func fill(_ rects: [CGRect]) { drawRectangles(rects, clear: false) }
     public func clear(_ rect: CGRect) { drawRectangles([rect], clear: true) }
@@ -304,6 +302,33 @@ public final class CGContext: Hashable {
     private func drawRectangles(_ rects: [CGRect], clear: Bool) {
         beginPath()
         draw(rectangles(rects), rule: .winding, clear: clear, pathFill: false)
+    }
+
+    private var blendOperation: BlendOperation { BlendOperation(blendModeRawValue: state.blend.rawValue) }
+
+    // The RGBA channel that each byte of a drawing destination's pixel stores.
+    private var drawingChannels: [Int] {
+        let first = drawingAlphaInfo.rawValue == 2 || drawingAlphaInfo.rawValue == 6
+        let order = first ? [3, 0, 1, 2] : [0, 1, 2, 3]
+        if drawingPixelBytes == 4 { return drawingLittleEndian ? Array(order.reversed()) : order }
+        if drawingAlphaInfo.rawValue == 7 { return [3] }
+        return drawingPixelBytes == 2 ? [0, 3] : [0]
+    }
+
+    // Modes other than normal and copy are only observed on four-byte bitmaps.
+    private func requireColorBitmap(_ operation: String) {
+        guard storedBitsPerPixel == 32 else { nashiUnimplemented(operation) }
+    }
+
+    // The destination pixel at `offset` as premultiplied RGBA, and its store.
+    private func composite(at offset: Int, channels: [Int], _ body: (BlendPixel) -> BlendPixel) {
+        let bytes = drawingStorage.advanced(by: offset).assumingMemoryBound(to: UInt8.self)
+        var destination = BlendPixel.zero
+        for (index, channel) in channels.enumerated() { destination[channel] = Double(bytes[index]) / 255 }
+        let result = body(destination)
+        for (index, channel) in channels.enumerated() {
+            bytes[index] = UInt8(clamping: Int((result[channel] * 255).rounded()))
+        }
     }
 
     // Hierarchy rendering composites colours before rounding to the output byte.
@@ -352,7 +377,6 @@ public final class CGContext: Hashable {
     func draw(_ shape: PathCore, rule: CGPathFillRule, clear: Bool, pathFill: Bool = true,
               paint: Paint? = nil) {
         guard !shape.elements.isEmpty else { return }
-        if !clear { requirePathBlendMode() }
         var paint = paint ?? state.fill
         if deferred && storedBitsPerComponent == 8 && !clear {
             // A component outside the unit range (beyond conversion error) makes
@@ -368,12 +392,34 @@ public final class CGContext: Hashable {
         painted = true
         let coverage = rasterCoverage(shape.finiteContours, rule: rule, pathFill: pathFill)
         if storedBitsPerComponent == 16 && layers.isEmpty {
+            guard clear || state.blend == .normal || state.blend == .copy else {
+                nashiUnimplemented("CGContext.setBlendMode(_:)")
+            }
             compositeHalfFloat(coverage, paint: paint, clear: clear)
             return
         }
         if nashiHierarchyCompositing && !clear && state.blend == .normal && paint.alpha < 1
             && drawingAlphaInfo == (drawingLittleEndian ? .premultipliedFirst : .premultipliedLast) {
             compositeHierarchyFill(coverage, paint: paint)
+            return
+        }
+        let mode = clear ? .copy : blendOperation
+        let alpha = clear ? 0 : paint.alpha * state.alpha
+        if mode != .normal && mode != .copy {
+            requireColorBitmap("CGContext.fill(_:)")
+            func byte(_ value: CGFloat) -> Double { Double((value * alpha * 255).rounded()) / 255 }
+            let source = BlendPixel(byte(paint.red), byte(paint.green), byte(paint.blue), byte(1))
+            let channels = drawingChannels
+            for row in 0..<pixelHeight {
+                for x in 0..<pixelWidth {
+                    let index = row * pixelWidth + x
+                    let amount = Self.coverageProduct(coverage[index], state.clip?[index] ?? 255)
+                    guard amount != 0 else { continue }
+                    composite(at: row * drawingStride + x * 4, channels: channels) {
+                        mode.composite(source: source, destination: $0, coverage: Double(amount) / 255, levels: 255)
+                    }
+                }
+            }
             return
         }
         guard let w = Int32(exactly: pixelWidth), let h = Int32(exactly: pixelHeight),
@@ -389,7 +435,6 @@ public final class CGContext: Hashable {
         } else {
             format = first ? PIXMAN_b8g8r8a8 : PIXMAN_a8b8g8r8
         }
-        let alpha = clear ? 0 : paint.alpha * state.alpha
         func channel(_ value: CGFloat) -> UInt16 { UInt16((value * alpha * 255).rounded()) * 257 }
         var color = pixman_color_t(red: channel(paint.red), green: channel(paint.green),
                                   blue: channel(paint.blue), alpha: channel(1))
@@ -403,7 +448,7 @@ public final class CGContext: Hashable {
         guard monochrome || (source != nil && destination != nil) else {
             nashiUnimplemented(clear ? "CGContext.clear(_:)" : "CGContext.fill(_:)")
         }
-        let operation = clear || state.blend == .copy ? PIXMAN_OP_SRC : PIXMAN_OP_OVER
+        let operation = mode == .copy ? PIXMAN_OP_SRC : PIXMAN_OP_OVER
         let pixelBytes = drawingPixelBytes
         let alphaOnly = drawingAlphaInfo.rawValue == 7
         let sourceGray = UInt8(color.red >> 8)
@@ -566,12 +611,24 @@ public final class CGContext: Hashable {
     }
 
     public func beginTransparencyLayer(auxiliaryInfo: CFDictionary?) {
-        guard storedBitsPerComponent == 8 else {
-            nashiUnimplemented("CGContext.beginTransparencyLayer(auxiliaryInfo:)")
-        }
+        beginLayer("CGContext.beginTransparencyLayer(auxiliaryInfo:)")
+    }
+
+    public func beginTransparencyLayer(in rect: CGRect, auxiliaryInfo: CFDictionary?) {
+        beginLayer("CGContext.beginTransparencyLayer(in:auxiliaryInfo:)")
+        guard !rect.isInfinite else { return }
+        // A null or empty rectangle bounds the layer to nothing.
+        let shape = rect.isNull || rect.isEmpty ? PathCore() : rectangles([rect], clippedToViewport: false)
+        let coverage = rasterCoverage(shape.finiteContours, rule: .winding, pathFill: false)
+        layers[layers.count - 1].mask = coverage
+        intersectClip(shape, bounds: shape.finiteContours.controlBounds, rule: .winding)
+    }
+
+    private func beginLayer(_ operation: String) {
+        guard storedBitsPerComponent == 8 else { nashiUnimplemented(operation) }
         let (pixels, overflow) = pixelWidth.multipliedReportingOverflow(by: pixelHeight)
         guard !overflow, pixels <= Int.max / 4, let buffer = calloc(pixels, 4) else {
-            nashiUnimplemented("CGContext.beginTransparencyLayer(auxiliaryInfo:)")
+            nashiUnimplemented(operation)
         }
         layers.append(TransparencyLayer(storage: buffer))
         saveGState()
@@ -583,32 +640,35 @@ public final class CGContext: Hashable {
         guard let layer = layers.popLast() else { return }
         defer { free(layer.storage) }
         restoreGState()
-        requirePathBlendMode()
         let source = layer.storage.assumingMemoryBound(to: UInt8.self)
         let destination = drawingStorage.assumingMemoryBound(to: UInt8.self)
         let pixelBytes = drawingPixelBytes
-        let first = drawingAlphaInfo.rawValue == 2 || drawingAlphaInfo.rawValue == 6
-        let order = first ? [3, 0, 1, 2] : [0, 1, 2, 3]
-        let channels: [Int]
-        if pixelBytes == 4 {
-            channels = drawingLittleEndian ? Array(order.reversed()) : order
-        } else if drawingAlphaInfo.rawValue == 7 {
-            channels = [3]
-        } else {
-            channels = pixelBytes == 2 ? [0, 3] : [0]
-        }
+        let channels = drawingChannels
+        let mode = blendOperation
+        if mode != .normal && mode != .copy { requireColorBitmap("CGContext.endTransparencyLayer()") }
         for row in 0..<pixelHeight {
             for x in 0..<pixelWidth {
-                let coverage = state.clip?[row * pixelWidth + x] ?? 255
+                var coverage = state.clip?[row * pixelWidth + x] ?? 255
+                if let mask = layer.mask { coverage = Self.coverageProduct(coverage, mask[row * pixelWidth + x]) }
                 guard coverage != 0 else { continue }
                 let offset = (row * pixelWidth + x) * 4
                 let target = row * drawingStride + x * pixelBytes
-                let alpha = Int((CGFloat(source[offset + 3]) * state.alpha).rounded())
-                let complement = state.blend == .copy ? 255 - Int(coverage) : 255 - alpha
+                func scaled(_ channel: Int) -> Int {
+                    Int((CGFloat(source[offset + channel]) * state.alpha).rounded())
+                }
+                if mode != .normal && mode != .copy {
+                    var group = BlendPixel.zero
+                    for channel in 0..<4 { group[channel] = Double(scaled(channel)) / 255 }
+                    composite(at: target, channels: channels) {
+                        mode.composite(clippedSource: group, destination: $0,
+                                       coverage: Double(coverage) / 255, levels: 255)
+                    }
+                    continue
+                }
+                let complement = mode == .copy ? 255 - Int(coverage) : 255 - scaled(3)
                 for (index, channel) in channels.enumerated() {
-                    let value = Int((CGFloat(source[offset + channel]) * state.alpha).rounded())
                     let behind = (Int(destination[target + index]) * complement + 127) / 255
-                    destination[target + index] = UInt8(clamping: value + behind)
+                    destination[target + index] = UInt8(clamping: scaled(channel) + behind)
                 }
             }
         }
@@ -1201,6 +1261,7 @@ public struct CGBlendMode: RawRepresentable, Hashable, Sendable, BitwiseCopyable
     public let rawValue: Int32
     public init?(rawValue: Int32) { self.rawValue = rawValue }
 
+    // The complete named domain (BlendModes memo U1); other raw values draw as normal.
     public static let normal = Self(rawValue: 0)!
     public static let multiply = Self(rawValue: 1)!
     public static let screen = Self(rawValue: 2)!

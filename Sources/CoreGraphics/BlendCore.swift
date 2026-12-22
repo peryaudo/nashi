@@ -16,14 +16,40 @@ enum BlendOperation: Int32, CaseIterable {
         self = Self(rawValue: blendModeRawValue) ?? .normal
     }
 
-    // Coverage interpolates between the original destination and the composite.
-    // Global alpha scales the source before the mode is applied.
-    func composite(source: BlendPixel, destination: BlendPixel,
-                   coverage: Double = 1, globalAlpha: Double = 1) -> BlendPixel {
+    // These modes interpolate by coverage between the destination and the
+    // composite; the others scale the source by it (memo, fractional coverage).
+    private var interpolatesCoverage: Bool {
+        switch self {
+        case .clear, .copy, .sourceIn, .sourceOut, .destinationIn, .destinationAtop: true
+        default: false
+        }
+    }
+
+    // Global alpha scales the source before the mode is applied. `levels` is the
+    // destination's largest component value: the covered source and the
+    // nonseparable modes' arithmetic are quantized to it (memo U4); nil is exact.
+    func composite(source: BlendPixel, destination: BlendPixel, coverage: Double = 1,
+                   globalAlpha: Double = 1, levels: Double? = nil) -> BlendPixel {
         let k = Self.unit(coverage)
         if k == 0 { return destination }
-        let s = source * Self.unit(globalAlpha)
-        let d = destination
+        var s = source * Self.unit(globalAlpha)
+        if !interpolatesCoverage && k < 1 {
+            s *= k
+            if let levels { s = (s * levels).rounded(.toNearestOrAwayFromZero) / levels }
+        }
+        let result = full(source: s, destination: destination, levels: levels)
+        return interpolatesCoverage ? destination * (1 - k) + result * k : result
+    }
+
+    // A group whose content was already clipped, so that its source carries the
+    // clip's coverage.
+    func composite(clippedSource source: BlendPixel, destination: BlendPixel,
+                   coverage: Double, levels: Double) -> BlendPixel {
+        let result = full(source: source, destination: destination, levels: levels)
+        return interpolatesCoverage ? result + destination * (1 - Self.unit(coverage)) : result
+    }
+
+    private func full(source s: BlendPixel, destination d: BlendPixel, levels: Double?) -> BlendPixel {
         let sa = s.w
         let da = d.w
         let result: BlendPixel
@@ -46,9 +72,9 @@ enum BlendOperation: Int32, CaseIterable {
             let alpha = min(1, sa + da)
             result = Self.clipped(s + d + BlendPixel(repeating: alpha - sa - da), alpha: alpha)
         default:
-            result = artistic(source: s, destination: d)
+            result = artistic(source: s, destination: d, levels: levels)
         }
-        return d * (1 - k) + result * k
+        return result
     }
 
     private static func unit(_ value: Double) -> Double {
@@ -60,7 +86,7 @@ enum BlendOperation: Int32, CaseIterable {
                    min(alpha, max(0, pixel.z)), alpha)
     }
 
-    private func artistic(source: BlendPixel, destination: BlendPixel) -> BlendPixel {
+    private func artistic(source: BlendPixel, destination: BlendPixel, levels: Double?) -> BlendPixel {
         let sa = source.w
         let da = destination.w
         if sa == 0 { return destination }
@@ -72,16 +98,71 @@ enum BlendOperation: Int32, CaseIterable {
         let d = SIMD3(destination.x, destination.y, destination.z) / da
         let rgb: SIMD3<Double>
         switch self {
-        case .hue: rgb = Self.setLuminance(Self.setSaturation(s, Self.saturation(d)), Self.luminance(d))
-        case .saturation: rgb = Self.setLuminance(Self.setSaturation(d, Self.saturation(s)), Self.luminance(d))
-        case .color: rgb = Self.setLuminance(s, Self.luminance(d))
-        case .luminosity: rgb = Self.setLuminance(d, Self.luminance(s))
+        case .hue, .saturation, .color, .luminosity:
+            if let levels {
+                return quantizedNonseparable(source: source, destination: destination, base: base,
+                                             alpha: alpha, levels: levels)
+            }
+            rgb = nonseparable(s, d, weights: SIMD3(0.3, 0.59, 0.11), limit: 1,
+                               saturationRounding: { $0 }, clipRounding: { $0 })
         default:
             rgb = SIMD3(component(d.x, s.x), component(d.y, s.y), component(d.z, s.z))
         }
         // Dodge and burn can exceed the component range before the composite
         // is clipped. See the translucent byte ramps in the memo (U4).
         return Self.clipped(base + BlendPixel(rgb.x, rgb.y, rgb.z, 0) * overlap, alpha: alpha)
+    }
+
+    // The integer-like steps that fit the nonseparable goldens (memo U4): the
+    // overlap colors and saturation round to the nearest level, the gamut
+    // adjustment rounds up and the overlap term rounds down.
+    private func quantizedNonseparable(source: BlendPixel, destination: BlendPixel, base: BlendPixel,
+                                       alpha: Double, levels: Double) -> BlendPixel {
+        func overlapColor(_ color: BlendPixel, _ other: Double) -> SIMD3<Double> {
+            SIMD3((color.x * other * levels).rounded(), (color.y * other * levels).rounded(),
+                  (color.z * other * levels).rounded())
+        }
+        let overlap = (source.w * destination.w * levels).rounded()
+        let rgb = nonseparable(overlapColor(source, destination.w), overlapColor(destination, source.w),
+                               weights: SIMD3(77, 151, 28) / 256, limit: overlap,
+                               saturationRounding: { $0.rounded() }, clipRounding: { $0.rounded(.up) })
+        let sum = (base * levels).rounded(.toNearestOrAwayFromZero) + BlendPixel(rgb.x.rounded(.down), rgb.y.rounded(.down),
+                                                         rgb.z.rounded(.down), 0)
+        return Self.clipped(sum / levels, alpha: alpha)
+    }
+
+    // `s` and `d` are colors with components in 0...limit.
+    private func nonseparable(_ s: SIMD3<Double>, _ d: SIMD3<Double>, weights: SIMD3<Double>,
+                              limit: Double, saturationRounding: (Double) -> Double,
+                              clipRounding: (Double) -> Double) -> SIMD3<Double> {
+        func luminance(_ rgb: SIMD3<Double>) -> Double { (rgb * weights).sum() }
+        func setSaturation(_ rgb: SIMD3<Double>, from other: SIMD3<Double>) -> SIMD3<Double> {
+            let low = rgb.min(), span = rgb.max() - low, target = other.max() - other.min()
+            if span == 0 { return .zero }
+            let scaled = (rgb - SIMD3(repeating: low)) * target / span
+            return SIMD3(saturationRounding(scaled.x), saturationRounding(scaled.y),
+                         saturationRounding(scaled.z))
+        }
+        func setLuminance(_ rgb: SIMD3<Double>, from other: SIMD3<Double>) -> SIMD3<Double> {
+            let target = luminance(other)
+            var color = rgb + SIMD3(repeating: target - luminance(rgb))
+            let low = color.min(), high = color.max()
+            func compress(toward bound: Double, extreme: Double) {
+                for i in 0..<3 {
+                    color[i] = target + clipRounding((color[i] - target) * (bound - target) / (extreme - target))
+                }
+            }
+            if low < 0 && target != low { compress(toward: 0, extreme: low) }
+            if high > limit && high != target { compress(toward: limit, extreme: high) }
+            return color
+        }
+        switch self {
+        case .hue: return setLuminance(setSaturation(s, from: d), from: d)
+        case .saturation: return setLuminance(setSaturation(d, from: s), from: d)
+        case .color: return setLuminance(s, from: d)
+        case .luminosity: return setLuminance(d, from: s)
+        default: preconditionFailure("Expected a nonseparable blend mode")
+        }
     }
 
     private func component(_ d: Double, _ s: Double) -> Double {
@@ -103,33 +184,5 @@ enum BlendOperation: Int32, CaseIterable {
 
     private static func hardLight(source s: Double, destination d: Double) -> Double {
         s <= 0.5 ? 2 * d * s : 1 - 2 * (1 - d) * (1 - s)
-    }
-
-    private static func luminance(_ rgb: SIMD3<Double>) -> Double {
-        0.3 * rgb.x + 0.59 * rgb.y + 0.11 * rgb.z
-    }
-
-    private static func saturation(_ rgb: SIMD3<Double>) -> Double {
-        max(rgb.x, rgb.y, rgb.z) - min(rgb.x, rgb.y, rgb.z)
-    }
-
-    private static func setSaturation(_ rgb: SIMD3<Double>, _ target: Double) -> SIMD3<Double> {
-        let span = saturation(rgb)
-        if span == 0 { return .zero }
-        return (rgb - SIMD3(repeating: min(rgb.x, rgb.y, rgb.z))) * (target / span)
-    }
-
-    private static func setLuminance(_ rgb: SIMD3<Double>, _ target: Double) -> SIMD3<Double> {
-        let gray = SIMD3<Double>(repeating: target)
-        var color = rgb + SIMD3(repeating: target - luminance(rgb))
-        let low = min(color.x, color.y, color.z)
-        if low < 0 {
-            color = gray + (color - gray) * (target / (target - low))
-        }
-        let high = max(color.x, color.y, color.z)
-        if high > 1 {
-            color = gray + (color - gray) * ((1 - target) / (high - target))
-        }
-        return color
     }
 }
