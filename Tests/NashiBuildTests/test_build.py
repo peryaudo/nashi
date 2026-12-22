@@ -924,6 +924,7 @@ UIApplicationMain(CommandLine.argc, CommandLine.unsafeArgv, nil, NSStringFromCla
                 self.assertLess(carets(frames)[0], 120)
                 assert_presented(every, carets(frames)[0])
                 command("tap", "24,14")
+                command("tree")  # answered once the tap has been handled
                 self.assertIn("report:Med|true|true", (directory / "output.log").read_text().splitlines())
 
                 command("tap", "366,503")
@@ -934,6 +935,7 @@ UIApplicationMain(CommandLine.argc, CommandLine.unsafeArgv, nil, NSStringFromCla
                 self.assertEqual(titles, ["Orchard", "Orchard"])
                 self.assertNotIn([354.7, 492.7, 22.7, 21.3], frames)
                 command("tap", "24,14")
+                command("tree")  # answered once the tap has been handled
                 self.assertIn("report:|false|false", (directory / "output.log").read_text().splitlines())
             finally:
                 os.kill(pid, signal.SIGTERM)
