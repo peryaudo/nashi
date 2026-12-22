@@ -37,6 +37,7 @@ REVIEW = {
     'properties': { 'findings': { 'type': 'array', 'items': { 'type': 'object', 'properties': {
         'file': { 'type': 'string' }, 'line': { 'type': 'integer' }, 'problem': { 'type': 'string' }, 'mustFix': { 'type': 'boolean' }, 'where': { 'type': 'string', 'enum': FINDING_LOCATIONS },
         'gaps': { 'type': 'string', 'description': 'the gaps file of a finding the closed probe set bars' },
+        'gap': { 'type': 'string', 'description': 'with gaps: the unverified behavior, public, without holdout names, source or values' },
     }, 'required': ['file', 'problem', 'mustFix', 'where'] } } },
     'required': ['findings'],
 }
@@ -94,6 +95,8 @@ def review_error(answer):
             return f"findings[{index}].line must be an integer"
         if "gaps" in finding and not (isinstance(finding["gaps"], str) and GAPS_FILE.fullmatch(finding["gaps"])):
             return f"findings[{index}].gaps must be docs/known-gaps/<Module>/<Area>.md"
+        if "gaps" in finding and not (isinstance(finding.get("gap"), str) and finding["gap"].strip()):
+            return f"findings[{index}].gap must state what is unverified"
 
 
 class History:

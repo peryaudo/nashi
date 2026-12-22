@@ -1488,11 +1488,12 @@ class TheReviewerWritesTheFindingsByItsWriteToolTest(unittest.TestCase):
 
 GAPS = "docs/known-gaps/Foundation/NSSet.md"
 NEW_PROBE = {"file": "Sources/Foundation/NSSet.swift", "line": 7, "problem": "an empty set\nhas no probe",
-             "mustFix": False, "where": "probe", "gaps": GAPS}
+             "mustFix": False, "where": "probe", "gaps": GAPS,
+             "gap": "NSSet.count of an empty set\nis not recorded"}
 REPAIR = {"file": "conformance/probes/Foundation/NSSet/public_one.swift", "line": 1,
           "problem": "the probe leaves a default set", "mustFix": True, "where": "probe"}
-RECORDED = ("- A review finding on the probes at `Sources/Foundation/NSSet.swift`:7 is open, "
-            "not verified against the oracle.")
+RECORDED = ("- Review finding open, not verified against the oracle: `Sources/Foundation/NSSet.swift`:7: "
+            "NSSet.count of an empty set is not recorded")
 
 
 class GapsSteps(ReviewSteps):
@@ -1609,27 +1610,41 @@ class BoundOfTheReviewTest(Scratch):
         earlier = "<!-- SPDX-License-Identifier: Apache-2.0 -->\n# Foundation/NSSet\n\n- An earlier gap.\n"
         write(os.path.join(self.wt, GAPS), earlier)
         self.commit(GAPS)
-        held = dict(NEW_PROBE, problem="fails %s" % SECRET)
+        held = dict(NEW_PROBE, problem="fails %s" % SECRET, gap="NSSet.member of an absent value")
+        leaking = dict(held, gap="see %s" % SECRET)
         for _ in range(2):
-            ran = self.record([NEW_PROBE, held, REPAIR])
+            ran = self.record([NEW_PROBE, held, leaking, REPAIR])
             self.assertEqual(ran.returncode, 0, ran.stderr)
             self.assertEqual(json.loads(ran.stdout)["paths"], [GAPS])
-        self.assertEqual(self.gaps(), earlier + RECORDED + "\n- A review finding that names a holdout probe "
-                         "is open, not verified against the oracle.\n")
+        withheld = "- A review finding that names a holdout probe is open, not verified against the oracle"
+        self.assertEqual(self.gaps(), earlier + RECORDED + "\n" + withheld
+                         + ": NSSet.member of an absent value\n" + withheld + ".\n")
         self.assertNotIn(SECRET, ran.stdout + ran.stderr)
         self.assertEqual(len(git(self.wt, "log", "--format=%s", "--", GAPS).split("\n")), 3)
 
-    def test_the_record_takes_no_text_of_a_probe_finding(self):
-        quoted = "the sealed probe expects 41977 after\nthe second insert"
-        findings = [dict(NEW_PROBE, problem=quoted), dict(NEW_PROBE, line=8, where="code"),
-                    dict(NEW_PROBE, line=9, where="other")]
+    def test_the_record_takes_the_statement_and_never_the_problem(self):
+        quoted = "the sealed probe expects 41977 after the second insert"
+        findings = [dict(NEW_PROBE, problem=quoted, where=where, gap="%s: the second insert" % where)
+                    for where in ("probe", "code", "other")]
         ran = self.record(findings)
         self.assertEqual(ran.returncode, 0, ran.stderr)
         self.assertNotIn("41977", ran.stdout + ran.stderr + git(self.wt, "log", "-p", "--", GAPS))
-        public = "- Review finding open, not verified against the oracle: `Sources/Foundation/NSSet.swift`:%d: "
+        public = "- Review finding open, not verified against the oracle: `Sources/Foundation/NSSet.swift`:7: "
         self.assertEqual(self.gaps(), "<!-- SPDX-License-Identifier: Apache-2.0 -->\n# Foundation/NSSet\n\n"
-                         + "".join(line + "\n" for line in (RECORDED, public % 8 + "an empty set has no probe",
-                                                             public % 9 + "an empty set has no probe")))
+                         + "".join(public + "%s: the second insert\n" % where for where in ("probe", "code", "other")))
+
+    def test_a_marked_finding_without_a_statement_is_refused(self):
+        review_error = runpy.run_path(os.path.join(WORKFLOWS, "fix.py"))["review_error"]
+        self.assertIsNone(review_error(dict(findings=[NEW_PROBE])))
+        for gap in (None, " \n", 3):
+            with self.subTest(gap=gap):
+                finding = dict(NEW_PROBE, gap=gap)
+                if gap is None:
+                    del finding["gap"]
+                self.assertIn("findings[0].gap", review_error(dict(findings=[finding])))
+                ran = self.record([finding])
+                self.assertEqual(ran.returncode, 2, ran.stderr)
+                self.assertFalse(os.path.exists(os.path.join(self.wt, GAPS)))
 
     def test_the_record_refuses_what_it_cannot_write_safely(self):
         outside = os.path.join(self.root, "outside.md")

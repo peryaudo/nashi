@@ -1743,5 +1743,5 @@ expression is compiled in Foundation to reuse the overlay's locale-aware search.
 
 - Purpose: keep a closed probe set (PROMPT.md §7.6, ADR-0276) without a goal saying so, and keep the findings it bars.
 - Situation: the flow cannot tell from a finding's text whether it needs a new probe, findings that are not must-fix are dropped, and a resumed run counts its reviews from one.
-- Decision: the reviewer marks such a finding with `gaps`, the gaps file. In a closed set the flow treats it as not must-fix and `harness/findings-holdout` writes it there and commits it. The driver keeps each item's completed review rounds in `harness/state/reviews/`. The probe author is told that the set is closed.
+- Decision: the reviewer marks such a finding with `gaps`, the gaps file, and states in `gap` what stays unverified, the only text of the finding that is written there. In a closed set the flow treats it as not must-fix and `harness/findings-holdout` writes it there and commits it. The driver keeps each item's completed review rounds in `harness/state/reviews/`. The probe author is told that the set is closed.
 - Rejected: an implementer step to write the finding (it sends the item back); a mechanical check of the probes an author adds (a goal may name probes in words no tool reads).

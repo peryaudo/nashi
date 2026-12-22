@@ -21,10 +21,10 @@ with the .swift suffix that is not a regular file (a symlink, directory, FIFO) o
 hidden.
 
 With --record-gaps, the step of a review of an item whose probe set is closed (PROMPT.md §7.6,
-"Bound of the review"): after the same checks, it appends each finding with a `gaps` key to that
-file as open, commits the gaps files and prints {"digest": <digest>, "paths": [<gaps files>]}, as
+"Bound of the review"): after the same checks, it appends the `gap` statement of each finding with a
+`gaps` key to that file as open, commits the gaps files and prints {"digest": <digest>, "paths": [<gaps files>]}, as
 harness/review-findings.md states. It also exits 2 on a `gaps` value that is not
-docs/known-gaps/<Module>/<Area>.md, on a gaps file or directory that is not a regular file or
+docs/known-gaps/<Module>/<Area>.md or has no `gap` statement, on a gaps file or directory that is not a regular file or
 directory or differs from an entry only by case, outside an item branch, and on a git failure.
 """
 import errno
@@ -96,14 +96,16 @@ def git(top, *args, exits=(0,)):
     return ran
 
 
-def entry(finding, held):
-    if held:
-        return "- A review finding that names a holdout probe is %s." % OPEN
-    where = "`%s`" % finding["file"] + (":%d" % finding["line"] if "line" in finding else "")
-    # Only code and other findings are free of holdout source and values (nashi-reviewer.md).
-    if finding.get("where") not in ("code", "other"):
-        return " ".join(("- A review finding on the probes at %s is %s." % (where, OPEN)).split())
-    return " ".join(("- Review finding %s: %s: %s" % (OPEN, where, finding["problem"])).split())
+def entry(finding, names):
+    """The public line of a finding: its place and `gap` statement, never its problem, which may
+    quote a holdout probe's source or values."""
+    stated = "" if names.named(finding["gap"]) else ": " + finding["gap"]
+    if any(names.named(text) for text in strings(finding)):
+        line = "- A review finding that names a holdout probe is %s%s" % (OPEN, stated or ".")
+    else:
+        where = "`%s`" % finding["file"] + (":%d" % finding["line"] if "line" in finding else "")
+        line = "- Review finding %s: %s%s" % (OPEN, where, stated)
+    return " ".join(line.split())
 
 
 def checked(top, path):
@@ -160,11 +162,10 @@ def record_gaps(top, names, findings, milestone):
             path = finding["gaps"]
             if not isinstance(path, str) or not GAPS_FILE.fullmatch(path) or names.named(path):
                 fail("a gaps value is not docs/known-gaps/<Module>/<Area>.md")
-            if (not isinstance(finding.get("file"), str) or not isinstance(finding.get("problem"), str)
-                    or type(finding.get("line", 0)) is not int):
-                fail("a finding with a gaps value has no file and problem text")
-            held = any(names.named(text) for text in strings(finding))
-            files.setdefault(path, []).append(entry(finding, held))
+            if (not isinstance(finding.get("file"), str) or not isinstance(finding.get("gap"), str)
+                    or not finding["gap"].strip() or type(finding.get("line", 0)) is not int):
+                fail("a finding with a gaps value has no file and gap statement")
+            files.setdefault(path, []).append(entry(finding, names))
         for path, lines in files.items():
             append(top, path, lines)
     except (OSError, UnicodeError) as error:
