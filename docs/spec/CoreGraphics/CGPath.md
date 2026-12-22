@@ -736,6 +736,11 @@ Boxes
   solution or a subdivision.
 - U43. A curve with no extreme inside, a straight curve with a control beyond its end, and a curve in the
   second subpath. Ellipse and rounded rectangle: is `boundingBoxOfPath` the given rectangle exactly?
+  A quadratic written as a cubic leaves only rounding noise, or zero, in the leading
+  coefficient of each coordinate's derivative, depending on the order of the arithmetic.
+  `bounds_cubic_raised_quadratic` uses move (4, 4), end (8, 8) and the raised control 397 on
+  both axes, and `_negated` negates every point. Both record both boxes and their bits, so
+  that a lost or misplaced extremum of the path box shows against the control box.
 - U44. Boxes of a line (zero height), of a path whose last subpath is a move, and of a rotated rectangle.
 
 Containment
