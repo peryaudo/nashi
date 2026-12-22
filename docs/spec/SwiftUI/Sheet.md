@@ -125,6 +125,18 @@ Read from this:
 - U1. A state change of the presenter that the closure captures, made while the sheet is shown: whether the closure and the content's `body` run again (count after settle) and whether the content's frames follow.
 - U2. The presenter's `body` count after each step: whether a presentation or dismissal alone, with no state read by the presenter, makes it run again.
 
+### Drawing
+
+No page gives the sheet's corner shape or dimming (D7), and no recording holds either: the layers of the sheet's subtree in [trees] have a corner radius of 0 or a non-finite one where private views shape
+themselves. Only pixels of the window, drawn by `drawHierarchy(in:afterScreenUpdates:)` as the pixel probes of SwiftUI/EnvironmentTraits do, can answer these. Plain opaque sRGB colors over the whole
+presenter and the whole sheet, in the light and the dark style:
+
+- W1. Whether the drawing shows cut corners at the top and at the bottom of the sheet, and if so the radius and the curve (circular or continuous) at each of the four corners.
+- W2. The color of the presenter in the uncovered strip above the sheet, and of what shows through the cut corners. Two presenter channel values give the color and the alpha of a dimming layer.
+- W3. Whether the strip is uniform (a shadow of the sheet would vary it with the height) and whether the presenter is drawn scaled or moved there.
+- W4. Whether the sheet's own color is unchanged inside it.
+- W5. Whether after the dismissal every one of these points has the presenter's color as before the presentation.
+
 ## Probe coverage
 
 The compile probe checks the omitted callback, an explicit nil callback with multiple builder children, and an explicit callback. The public behavioral probes mount in a visible window and record the window tree, controller existence, style and frame, local and outer preference frames, body counts, environment readings, and the binding and lifecycle journal after each settled step. Animations are disabled for the duration of each scenario and restored afterward, so these records describe the settled presentation rather than the transition.
