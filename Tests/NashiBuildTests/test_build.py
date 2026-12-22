@@ -694,6 +694,8 @@ struct Root: View {
         .overlay(Span(name: "all").ignoresSafeArea())
         .overlay(Span(name: "outerKeyboard").ignoresSafeArea(.container).ignoresSafeArea(.keyboard))
         .overlay(Span(name: "outerContainer").ignoresSafeArea(.keyboard).ignoresSafeArea(.container))
+        .overlay(Span(name: "fixed").frame(height: 10).ignoresSafeArea(), alignment: .bottom)
+        .overlay(Span(name: "fixedKeyboard").frame(height: 10).ignoresSafeArea(.keyboard), alignment: .bottom)
     }
 }
 
@@ -749,9 +751,11 @@ UIApplicationMain(CommandLine.argc, CommandLine.unsafeArgv, nil, NSStringFromCla
 
             # Top, bottom and bottom inset of each reader on the 402 by 874 point screen.
             resting = {"plain": [62, 840, 34], "keyboard": [62, 840, 34], "container": [0, 874, 0],
-                       "all": [0, 874, 0], "outerKeyboard": [0, 874, 0], "outerContainer": [0, 874, 0]}
+                       "all": [0, 874, 0], "outerKeyboard": [0, 874, 0], "outerContainer": [0, 874, 0],
+                       "fixed": [830, 840, 34], "fixedKeyboard": [830, 840, 34]}
             raised = {"plain": [62, 539, 335], "keyboard": [62, 840, 34], "container": [0, 539, 335],
-                      "all": [0, 874, 0], "outerKeyboard": [0, 874, 0], "outerContainer": [0, 874, 0]}
+                      "all": [0, 874, 0], "outerKeyboard": [0, 840, 34], "outerContainer": [0, 840, 34],
+                      "fixed": [529, 539, 335], "fixedKeyboard": [529, 539, 335]}
             try:
                 self.assertEqual(spans(), resting)
                 command("tap", "type=UITextField")

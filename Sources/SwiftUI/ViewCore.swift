@@ -1303,9 +1303,6 @@ private struct SafeArea {
         return CGSize(width: aligned(fitted(contentProposal(proposal.width, inset: horizontal), ideal: 10) + horizontal), height: aligned(total + vertical))
     }
 
-    // The regions that the content being drawn has already ignored at the bottom.
-    fileprivate var ignoredBottomRegions = SafeAreaRegions()
-
     // The height of `frame`, in window coordinates, that the keyboard covers.
     func keyboardOverlap(_ frame: CGRect) -> CGFloat {
         guard nashiKeyboardIsUp(), let window = host?.window else { return 0 }
@@ -1967,12 +1964,11 @@ internal nonisolated struct LayoutModifierView<Content: View>: View, LayoutView,
                     expanded.origin.y = bounds.minY
                     expanded.size.height += rect.minY - bounds.minY
                 }
-                let outer = engine.ignoredBottomRegions
-                defer { engine.ignoredBottomRegions = outer }
-                if edges.contains(.bottom), rect.maxY >= bounds.maxY - area.insets(endingAt: rect.maxY).bottom {
-                    engine.ignoredBottomRegions.formUnion(regions)
-                    let ignored = engine.ignoredBottomRegions
-                    let kept = max(ignored.contains(.container) ? 0 : safe.bottom, ignored.contains(.keyboard) ? 0 : area.keyboard)
+                // Under a keyboard the bottom moves only for a modifier that names its region.
+                let covered = area.keyboard > safe.bottom
+                if edges.contains(.bottom), !covered || regions.contains(.keyboard),
+                   rect.maxY >= bounds.maxY - area.insets(endingAt: rect.maxY).bottom {
+                    let kept = container ? 0 : safe.bottom
                     let maxY = kept > 0 ? max(rect.maxY, bounds.maxY - kept) : bounds.maxY
                     expanded.size.height = maxY - expanded.minY
                 }
@@ -1983,7 +1979,12 @@ internal nonisolated struct LayoutModifierView<Content: View>: View, LayoutView,
                 if container, edges.contains(.trailing), rect.maxX >= bounds.maxX - safe.right {
                     expanded.size.width = bounds.maxX - expanded.minX
                 }
-                return child.render(in: placed(child.size(expanded.size), in: expanded, alignment: .center, environment: environment))
+                // A view takes the larger area in the dimensions it grows in, and stays where it is in the others.
+                let size = child.size(expanded.size)
+                let resting = child.size(rect.size)
+                let x = size.width == resting.width ? rect.midX : expanded.midX
+                let y = size.height == resting.height ? rect.midY : expanded.midY
+                return child.render(in: CGRect(x: x - size.width / 2, y: y - size.height / 2, width: size.width, height: size.height))
             })
         }
     }
