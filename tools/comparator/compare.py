@@ -215,10 +215,13 @@ def compare_nodes(golden, actual, path, out, key_rule, app_labels=False, common_
         return
     classes = [[n["class"] for n, _ in nodes] for nodes in (golden, actual)]
     if len(golden) != len(actual) or (common_front and classes[0] != classes[1]):
-        out.append("%s: expected nodes %s, got %s" % (path, show(classes[0]), show(classes[1])))
+        difference = "%s: expected nodes %s, got %s" % (path, show(classes[0]), show(classes[1]))
         if not common_front:
+            out.append(difference)
             return
         front = next((i for i, (g, a) in enumerate(zip(*classes)) if g != a), min(map(len, classes)))
+        pair = [show(names[front]) if front < len(names) else "no node" for names in classes]
+        out.append("%s; first differing at [%d]: expected %s, got %s" % (difference, front, *pair))
         golden, actual = golden[:front], actual[:front]
     for index, ((g, g_hoisted), (a, a_hoisted)) in enumerate(zip(golden, actual)):
         here = "%s[%d]" % (path, index)

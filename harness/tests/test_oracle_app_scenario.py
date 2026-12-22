@@ -201,10 +201,11 @@ class ScenarioTests(unittest.TestCase):
             for index, old, new in ((0, 0, 5), (1, 0, 6), (2, 10, 17)))))
 
     def test_differing_class_sequences_do_not_hide_the_common_front(self):
-        for names, got in (
-                (("UIView",), '["UIView"]'),
-                (("UIView", "UIImageView", "UIView"), '["UIView", "UIImageView", "UIView"]'),
-                (("UIView", "UIImageView"), '["UIView", "UIImageView"]')):
+        for names, got, pair in (
+                (("UIView",), '["UIView"]', 'expected "UILabel", got no node'),
+                (("UIView", "UIImageView", "UIView"), '["UIView", "UIImageView", "UIView"]',
+                 'expected "UILabel", got "UIImageView"'),
+                (("UIView", "UIImageView"), '["UIView", "UIImageView"]', 'expected "UILabel", got "UIImageView"')):
             with self.subTest(names=names):
                 expected = self.views("UIView", "UILabel")
                 actual = self.views(*names)
@@ -212,8 +213,19 @@ class ScenarioTests(unittest.TestCase):
                 for child in actual["children"][1:]:
                     child["frame"][2] = 99
                 self.assertEqual(self.compare_replay(expected, actual), (1,
-                    f'launch: FAIL: tree[0].children: expected nodes ["UIView", "UILabel"], got {got}\n'
+                    f'launch: FAIL: tree[0].children: expected nodes ["UIView", "UILabel"], got {got}; first differing at [1]: {pair}\n'
                     "launch: FAIL: tree[0].children[0].frame[2]: expected 10, got 17\n"))
+
+    def test_a_late_class_difference_in_a_long_list_is_named(self):
+        expected = self.views(*["UIView"] * 30)
+        for actual, pair in (
+                (self.views(*["UIView"] * 25, "UIImageView", *["UIView"] * 4), 'expected "UIView", got "UIImageView"'),
+                (self.views(*["UIView"] * 31), 'expected no node, got "UIView"')):
+            index = 25 if len(actual["children"]) == 30 else 30
+            with self.subTest(index=index):
+                result, output = self.compare_replay(expected, actual)
+                self.assertEqual((result, len(output.splitlines())), (1, 1))
+                self.assertTrue(output.endswith(f"; first differing at [{index}]: {pair}\n"), output)
 
     def test_the_probe_judge_compares_no_child_of_unequal_lists(self):
         compare = runpy.run_path(str(ROOT / "tools/app-scenario"))["compare"]
