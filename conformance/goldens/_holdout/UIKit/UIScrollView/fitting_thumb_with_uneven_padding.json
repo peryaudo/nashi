@@ -1,0 +1,136 @@
+{
+  "probe": "UIKit/UIScrollView/fitting_thumb_with_uneven_padding",
+  "records": [
+    {
+      "key": "lowUntouchedIndicator",
+      "kind": "geometry",
+      "value": [
+        [396.0, 740.0, 3.0, 7.0]
+      ]
+    },
+    {
+      "key": "lowUntouchedBounds",
+      "kind": "geometry",
+      "value": [0.0, -62.0, 402.0, 874.0]
+    },
+    {
+      "key": "lowUntouchedContentSize",
+      "kind": "geometry",
+      "value": [402.0, 60.0]
+    },
+    {
+      "key": "lowUntouchedInset",
+      "kind": "geometry",
+      "value": [0.0, 0.0, 0.0, 0.0]
+    },
+    {
+      "key": "lowUntouchedAdjusted",
+      "kind": "geometry",
+      "value": [62.0, 0.0, 34.0, 0.0]
+    },
+    {
+      "key": "lowUntouchedSafeArea",
+      "kind": "geometry",
+      "value": [62.0, 0.0, 34.0, 0.0]
+    },
+    {
+      "key": "lowNudgedIndicator",
+      "kind": "geometry",
+      "value": [
+        [396.0, 721.0, 3.0, 26.0]
+      ]
+    },
+    {
+      "key": "lowNudgedBounds",
+      "kind": "geometry",
+      "value": [0.0, -62.0, 402.0, 874.0]
+    },
+    {
+      "key": "lowNudgedContentSize",
+      "kind": "geometry",
+      "value": [402.0, 60.0]
+    },
+    {
+      "key": "lowNudgedInset",
+      "kind": "geometry",
+      "value": [0.0, 0.0, 0.0, 0.0]
+    },
+    {
+      "key": "lowNudgedAdjusted",
+      "kind": "geometry",
+      "value": [62.0, 0.0, 34.0, 0.0]
+    },
+    {
+      "key": "lowNudgedSafeArea",
+      "kind": "geometry",
+      "value": [62.0, 0.0, 34.0, 0.0]
+    },
+    {
+      "key": "mixedUntouchedIndicator",
+      "kind": "geometry",
+      "value": [
+        [396.0, 291.0, 3.0, 426.0]
+      ]
+    },
+    {
+      "key": "mixedUntouchedBounds",
+      "kind": "geometry",
+      "value": [0.0, -92.0, 402.0, 874.0]
+    },
+    {
+      "key": "mixedUntouchedContentSize",
+      "kind": "geometry",
+      "value": [402.0, 260.0]
+    },
+    {
+      "key": "mixedUntouchedInset",
+      "kind": "geometry",
+      "value": [30.0, 0.0, 170.0, 0.0]
+    },
+    {
+      "key": "mixedUntouchedAdjusted",
+      "kind": "geometry",
+      "value": [92.0, 0.0, 204.0, 0.0]
+    },
+    {
+      "key": "mixedUntouchedSafeArea",
+      "kind": "geometry",
+      "value": [62.0, 0.0, 34.0, 0.0]
+    },
+    {
+      "key": "mixedNudgedIndicator",
+      "kind": "geometry",
+      "value": [
+        [396.0, 291.0, 3.0, 426.0]
+      ]
+    },
+    {
+      "key": "mixedNudgedBounds",
+      "kind": "geometry",
+      "value": [0.0, -92.0, 402.0, 874.0]
+    },
+    {
+      "key": "mixedNudgedContentSize",
+      "kind": "geometry",
+      "value": [402.0, 260.0]
+    },
+    {
+      "key": "mixedNudgedInset",
+      "kind": "geometry",
+      "value": [30.0, 0.0, 170.0, 0.0]
+    },
+    {
+      "key": "mixedNudgedAdjusted",
+      "kind": "geometry",
+      "value": [92.0, 0.0, 204.0, 0.0]
+    },
+    {
+      "key": "mixedNudgedSafeArea",
+      "kind": "geometry",
+      "value": [62.0, 0.0, 34.0, 0.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c88caf432cb4da7ff0fbb1b8915681baac66d3cb044582373a2ce037e4fe76b8"
+}

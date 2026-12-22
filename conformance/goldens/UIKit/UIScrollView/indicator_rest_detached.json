@@ -1,0 +1,72 @@
+{
+  "probe": "UIKit/UIScrollView/indicator_rest_detached",
+  "records": [
+    {
+      "key": "untouchedIndicator",
+      "kind": "geometry",
+      "value": [
+        [194.0, 283.0, 3.0, 274.0]
+      ]
+    },
+    {
+      "key": "untouchedBounds",
+      "kind": "geometry",
+      "value": [0.0, -40.0, 200.0, 600.0]
+    },
+    {
+      "key": "untouchedContentSize",
+      "kind": "geometry",
+      "value": [200.0, 150.0]
+    },
+    {
+      "key": "untouchedInset",
+      "kind": "geometry",
+      "value": [40.0, 0.0, 90.0, 0.0]
+    },
+    {
+      "key": "untouchedAdjusted",
+      "kind": "geometry",
+      "value": [40.0, 0.0, 90.0, 0.0]
+    },
+    {
+      "key": "untouchedSafeArea",
+      "kind": "geometry",
+      "value": [0.0, 0.0, 0.0, 0.0]
+    },
+    {
+      "key": "nudgedIndicator",
+      "kind": "geometry",
+      "value": [
+        [194.0, 283.0, 3.0, 274.0]
+      ]
+    },
+    {
+      "key": "nudgedBounds",
+      "kind": "geometry",
+      "value": [0.0, -40.0, 200.0, 600.0]
+    },
+    {
+      "key": "nudgedContentSize",
+      "kind": "geometry",
+      "value": [200.0, 150.0]
+    },
+    {
+      "key": "nudgedInset",
+      "kind": "geometry",
+      "value": [40.0, 0.0, 90.0, 0.0]
+    },
+    {
+      "key": "nudgedAdjusted",
+      "kind": "geometry",
+      "value": [40.0, 0.0, 90.0, 0.0]
+    },
+    {
+      "key": "nudgedSafeArea",
+      "kind": "geometry",
+      "value": [0.0, 0.0, 0.0, 0.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7257ed6e1649c80073b8fb9117078f48d2fb959a47ae9002e20e3190480a4120"
+}

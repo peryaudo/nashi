@@ -1,0 +1,232 @@
+{
+  "probe": "UIKit/UIScrollView/indicator_rest_resize",
+  "records": [
+    {
+      "key": "startIndicator",
+      "kind": "geometry",
+      "value": [
+        [396.0, 740.0, 3.0, 7.0]
+      ]
+    },
+    {
+      "key": "startBounds",
+      "kind": "geometry",
+      "value": [0.0, -62.0, 402.0, 874.0]
+    },
+    {
+      "key": "startContentSize",
+      "kind": "geometry",
+      "value": [402.0, 0.0]
+    },
+    {
+      "key": "startInset",
+      "kind": "geometry",
+      "value": [0.0, 0.0, 0.0, 0.0]
+    },
+    {
+      "key": "startAdjusted",
+      "kind": "geometry",
+      "value": [62.0, 0.0, 34.0, 0.0]
+    },
+    {
+      "key": "startSafeArea",
+      "kind": "geometry",
+      "value": [62.0, 0.0, 34.0, 0.0]
+    },
+    {
+      "key": "firstImmediateIndicator",
+      "kind": "geometry",
+      "value": [
+        [396.0, 740.0, 3.0, 7.0]
+      ]
+    },
+    {
+      "key": "firstImmediateBounds",
+      "kind": "geometry",
+      "value": [0.0, -62.0, 402.0, 874.0]
+    },
+    {
+      "key": "firstImmediateContentSize",
+      "kind": "geometry",
+      "value": [402.0, 100.0]
+    },
+    {
+      "key": "firstImmediateInset",
+      "kind": "geometry",
+      "value": [0.0, 0.0, 0.0, 0.0]
+    },
+    {
+      "key": "firstImmediateAdjusted",
+      "kind": "geometry",
+      "value": [62.0, 0.0, 34.0, 0.0]
+    },
+    {
+      "key": "firstImmediateSafeArea",
+      "kind": "geometry",
+      "value": [62.0, 0.0, 34.0, 0.0]
+    },
+    {
+      "key": "firstLaidIndicator",
+      "kind": "geometry",
+      "value": [
+        [396.0, 740.0, 3.0, 7.0]
+      ]
+    },
+    {
+      "key": "firstLaidBounds",
+      "kind": "geometry",
+      "value": [0.0, -62.0, 402.0, 874.0]
+    },
+    {
+      "key": "firstLaidContentSize",
+      "kind": "geometry",
+      "value": [402.0, 100.0]
+    },
+    {
+      "key": "firstLaidInset",
+      "kind": "geometry",
+      "value": [0.0, 0.0, 0.0, 0.0]
+    },
+    {
+      "key": "firstLaidAdjusted",
+      "kind": "geometry",
+      "value": [62.0, 0.0, 34.0, 0.0]
+    },
+    {
+      "key": "firstLaidSafeArea",
+      "kind": "geometry",
+      "value": [62.0, 0.0, 34.0, 0.0]
+    },
+    {
+      "key": "secondImmediateIndicator",
+      "kind": "geometry",
+      "value": [
+        [396.0, 740.0, 3.0, 7.0]
+      ]
+    },
+    {
+      "key": "secondImmediateBounds",
+      "kind": "geometry",
+      "value": [0.0, -62.0, 402.0, 874.0]
+    },
+    {
+      "key": "secondImmediateContentSize",
+      "kind": "geometry",
+      "value": [402.0, 300.0]
+    },
+    {
+      "key": "secondImmediateInset",
+      "kind": "geometry",
+      "value": [0.0, 0.0, 0.0, 0.0]
+    },
+    {
+      "key": "secondImmediateAdjusted",
+      "kind": "geometry",
+      "value": [62.0, 0.0, 34.0, 0.0]
+    },
+    {
+      "key": "secondImmediateSafeArea",
+      "kind": "geometry",
+      "value": [62.0, 0.0, 34.0, 0.0]
+    },
+    {
+      "key": "secondLaidIndicator",
+      "kind": "geometry",
+      "value": [
+        [396.0, 740.0, 3.0, 7.0]
+      ]
+    },
+    {
+      "key": "secondLaidBounds",
+      "kind": "geometry",
+      "value": [0.0, -62.0, 402.0, 874.0]
+    },
+    {
+      "key": "secondLaidContentSize",
+      "kind": "geometry",
+      "value": [402.0, 300.0]
+    },
+    {
+      "key": "secondLaidInset",
+      "kind": "geometry",
+      "value": [0.0, 0.0, 0.0, 0.0]
+    },
+    {
+      "key": "secondLaidAdjusted",
+      "kind": "geometry",
+      "value": [62.0, 0.0, 34.0, 0.0]
+    },
+    {
+      "key": "secondLaidSafeArea",
+      "kind": "geometry",
+      "value": [62.0, 0.0, 34.0, 0.0]
+    },
+    {
+      "key": "bottomImmediateIndicator",
+      "kind": "geometry",
+      "value": [
+        [396.0, 740.0, 3.0, 7.0]
+      ]
+    },
+    {
+      "key": "bottomImmediateBounds",
+      "kind": "geometry",
+      "value": [0.0, -62.0, 402.0, 874.0]
+    },
+    {
+      "key": "bottomImmediateContentSize",
+      "kind": "geometry",
+      "value": [402.0, 300.0]
+    },
+    {
+      "key": "bottomImmediateInset",
+      "kind": "geometry",
+      "value": [0.0, 0.0, 200.0, 0.0]
+    },
+    {
+      "key": "bottomImmediateAdjusted",
+      "kind": "geometry",
+      "value": [62.0, 0.0, 234.0, 0.0]
+    },
+    {
+      "key": "bottomImmediateSafeArea",
+      "kind": "geometry",
+      "value": [62.0, 0.0, 34.0, 0.0]
+    },
+    {
+      "key": "bottomLaidIndicator",
+      "kind": "geometry",
+      "value": [
+        [396.0, 740.0, 3.0, 7.0]
+      ]
+    },
+    {
+      "key": "bottomLaidBounds",
+      "kind": "geometry",
+      "value": [0.0, -62.0, 402.0, 874.0]
+    },
+    {
+      "key": "bottomLaidContentSize",
+      "kind": "geometry",
+      "value": [402.0, 300.0]
+    },
+    {
+      "key": "bottomLaidInset",
+      "kind": "geometry",
+      "value": [0.0, 0.0, 200.0, 0.0]
+    },
+    {
+      "key": "bottomLaidAdjusted",
+      "kind": "geometry",
+      "value": [62.0, 0.0, 234.0, 0.0]
+    },
+    {
+      "key": "bottomLaidSafeArea",
+      "kind": "geometry",
+      "value": [62.0, 0.0, 34.0, 0.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2a7a6f9edb888c631a60137a7d5e30c4f5aa0509d69efeaf47490b1e7828b7e5"
+}

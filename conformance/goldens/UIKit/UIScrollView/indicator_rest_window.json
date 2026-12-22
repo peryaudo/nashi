@@ -1,0 +1,328 @@
+{
+  "probe": "UIKit/UIScrollView/indicator_rest_window",
+  "records": [
+    {
+      "key": "emptyUntouchedIndicator",
+      "kind": "geometry",
+      "value": [
+        [396.0, 740.0, 3.0, 7.0]
+      ]
+    },
+    {
+      "key": "emptyUntouchedBounds",
+      "kind": "geometry",
+      "value": [0.0, -62.0, 402.0, 874.0]
+    },
+    {
+      "key": "emptyUntouchedContentSize",
+      "kind": "geometry",
+      "value": [402.0, 0.0]
+    },
+    {
+      "key": "emptyUntouchedInset",
+      "kind": "geometry",
+      "value": [0.0, 0.0, 0.0, 0.0]
+    },
+    {
+      "key": "emptyUntouchedAdjusted",
+      "kind": "geometry",
+      "value": [62.0, 0.0, 34.0, 0.0]
+    },
+    {
+      "key": "emptyUntouchedSafeArea",
+      "kind": "geometry",
+      "value": [62.0, 0.0, 34.0, 0.0]
+    },
+    {
+      "key": "emptyNudgedIndicator",
+      "kind": "geometry",
+      "value": [
+        [396.0, 740.0, 3.0, 7.0]
+      ]
+    },
+    {
+      "key": "emptyNudgedBounds",
+      "kind": "geometry",
+      "value": [0.0, -62.0, 402.0, 874.0]
+    },
+    {
+      "key": "emptyNudgedContentSize",
+      "kind": "geometry",
+      "value": [402.0, 0.0]
+    },
+    {
+      "key": "emptyNudgedInset",
+      "kind": "geometry",
+      "value": [0.0, 0.0, 0.0, 0.0]
+    },
+    {
+      "key": "emptyNudgedAdjusted",
+      "kind": "geometry",
+      "value": [62.0, 0.0, 34.0, 0.0]
+    },
+    {
+      "key": "emptyNudgedSafeArea",
+      "kind": "geometry",
+      "value": [62.0, 0.0, 34.0, 0.0]
+    },
+    {
+      "key": "shortUntouchedIndicator",
+      "kind": "geometry",
+      "value": [
+        [396.0, 740.0, 3.0, 7.0]
+      ]
+    },
+    {
+      "key": "shortUntouchedBounds",
+      "kind": "geometry",
+      "value": [0.0, -62.0, 402.0, 874.0]
+    },
+    {
+      "key": "shortUntouchedContentSize",
+      "kind": "geometry",
+      "value": [402.0, 100.0]
+    },
+    {
+      "key": "shortUntouchedInset",
+      "kind": "geometry",
+      "value": [0.0, 0.0, 0.0, 0.0]
+    },
+    {
+      "key": "shortUntouchedAdjusted",
+      "kind": "geometry",
+      "value": [62.0, 0.0, 34.0, 0.0]
+    },
+    {
+      "key": "shortUntouchedSafeArea",
+      "kind": "geometry",
+      "value": [62.0, 0.0, 34.0, 0.0]
+    },
+    {
+      "key": "shortNudgedIndicator",
+      "kind": "geometry",
+      "value": [
+        [396.0, 681.0, 3.0, 66.0]
+      ]
+    },
+    {
+      "key": "shortNudgedBounds",
+      "kind": "geometry",
+      "value": [0.0, -62.0, 402.0, 874.0]
+    },
+    {
+      "key": "shortNudgedContentSize",
+      "kind": "geometry",
+      "value": [402.0, 100.0]
+    },
+    {
+      "key": "shortNudgedInset",
+      "kind": "geometry",
+      "value": [0.0, 0.0, 0.0, 0.0]
+    },
+    {
+      "key": "shortNudgedAdjusted",
+      "kind": "geometry",
+      "value": [62.0, 0.0, 34.0, 0.0]
+    },
+    {
+      "key": "shortNudgedSafeArea",
+      "kind": "geometry",
+      "value": [62.0, 0.0, 34.0, 0.0]
+    },
+    {
+      "key": "middleUntouchedIndicator",
+      "kind": "geometry",
+      "value": [
+        [396.0, 740.0, 3.0, 7.0]
+      ]
+    },
+    {
+      "key": "middleUntouchedBounds",
+      "kind": "geometry",
+      "value": [0.0, -62.0, 402.0, 874.0]
+    },
+    {
+      "key": "middleUntouchedContentSize",
+      "kind": "geometry",
+      "value": [402.0, 400.0]
+    },
+    {
+      "key": "middleUntouchedInset",
+      "kind": "geometry",
+      "value": [0.0, 0.0, 0.0, 0.0]
+    },
+    {
+      "key": "middleUntouchedAdjusted",
+      "kind": "geometry",
+      "value": [62.0, 0.0, 34.0, 0.0]
+    },
+    {
+      "key": "middleUntouchedSafeArea",
+      "kind": "geometry",
+      "value": [62.0, 0.0, 34.0, 0.0]
+    },
+    {
+      "key": "middleNudgedIndicator",
+      "kind": "geometry",
+      "value": [
+        [396.0, 381.0, 3.0, 366.0]
+      ]
+    },
+    {
+      "key": "middleNudgedBounds",
+      "kind": "geometry",
+      "value": [0.0, -62.0, 402.0, 874.0]
+    },
+    {
+      "key": "middleNudgedContentSize",
+      "kind": "geometry",
+      "value": [402.0, 400.0]
+    },
+    {
+      "key": "middleNudgedInset",
+      "kind": "geometry",
+      "value": [0.0, 0.0, 0.0, 0.0]
+    },
+    {
+      "key": "middleNudgedAdjusted",
+      "kind": "geometry",
+      "value": [62.0, 0.0, 34.0, 0.0]
+    },
+    {
+      "key": "middleNudgedSafeArea",
+      "kind": "geometry",
+      "value": [62.0, 0.0, 34.0, 0.0]
+    },
+    {
+      "key": "tallUntouchedIndicator",
+      "kind": "geometry",
+      "value": [
+        [396.0, 740.0, 3.0, 7.0]
+      ]
+    },
+    {
+      "key": "tallUntouchedBounds",
+      "kind": "geometry",
+      "value": [0.0, -62.0, 402.0, 874.0]
+    },
+    {
+      "key": "tallUntouchedContentSize",
+      "kind": "geometry",
+      "value": [402.0, 700.0]
+    },
+    {
+      "key": "tallUntouchedInset",
+      "kind": "geometry",
+      "value": [0.0, 0.0, 0.0, 0.0]
+    },
+    {
+      "key": "tallUntouchedAdjusted",
+      "kind": "geometry",
+      "value": [62.0, 0.0, 34.0, 0.0]
+    },
+    {
+      "key": "tallUntouchedSafeArea",
+      "kind": "geometry",
+      "value": [62.0, 0.0, 34.0, 0.0]
+    },
+    {
+      "key": "tallNudgedIndicator",
+      "kind": "geometry",
+      "value": [
+        [396.0, 81.0, 3.0, 666.0]
+      ]
+    },
+    {
+      "key": "tallNudgedBounds",
+      "kind": "geometry",
+      "value": [0.0, -62.0, 402.0, 874.0]
+    },
+    {
+      "key": "tallNudgedContentSize",
+      "kind": "geometry",
+      "value": [402.0, 700.0]
+    },
+    {
+      "key": "tallNudgedInset",
+      "kind": "geometry",
+      "value": [0.0, 0.0, 0.0, 0.0]
+    },
+    {
+      "key": "tallNudgedAdjusted",
+      "kind": "geometry",
+      "value": [62.0, 0.0, 34.0, 0.0]
+    },
+    {
+      "key": "tallNudgedSafeArea",
+      "kind": "geometry",
+      "value": [62.0, 0.0, 34.0, 0.0]
+    },
+    {
+      "key": "insetUntouchedIndicator",
+      "kind": "geometry",
+      "value": [
+        [396.0, 81.0, 3.0, 566.0]
+      ]
+    },
+    {
+      "key": "insetUntouchedBounds",
+      "kind": "geometry",
+      "value": [0.0, -162.0, 402.0, 874.0]
+    },
+    {
+      "key": "insetUntouchedContentSize",
+      "kind": "geometry",
+      "value": [402.0, 200.0]
+    },
+    {
+      "key": "insetUntouchedInset",
+      "kind": "geometry",
+      "value": [100.0, 0.0, 300.0, 0.0]
+    },
+    {
+      "key": "insetUntouchedAdjusted",
+      "kind": "geometry",
+      "value": [162.0, 0.0, 334.0, 0.0]
+    },
+    {
+      "key": "insetUntouchedSafeArea",
+      "kind": "geometry",
+      "value": [62.0, 0.0, 34.0, 0.0]
+    },
+    {
+      "key": "insetNudgedIndicator",
+      "kind": "geometry",
+      "value": [
+        [396.0, 81.0, 3.0, 566.0]
+      ]
+    },
+    {
+      "key": "insetNudgedBounds",
+      "kind": "geometry",
+      "value": [0.0, -162.0, 402.0, 874.0]
+    },
+    {
+      "key": "insetNudgedContentSize",
+      "kind": "geometry",
+      "value": [402.0, 200.0]
+    },
+    {
+      "key": "insetNudgedInset",
+      "kind": "geometry",
+      "value": [100.0, 0.0, 300.0, 0.0]
+    },
+    {
+      "key": "insetNudgedAdjusted",
+      "kind": "geometry",
+      "value": [162.0, 0.0, 334.0, 0.0]
+    },
+    {
+      "key": "insetNudgedSafeArea",
+      "kind": "geometry",
+      "value": [62.0, 0.0, 34.0, 0.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7bb7be1f4f9ee1b0a7c228f61a16954947bf1cf0918bc76a9b4fd989ebfd2d86"
+}
