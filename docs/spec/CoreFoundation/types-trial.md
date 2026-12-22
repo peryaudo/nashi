@@ -2,8 +2,9 @@
 
 A trial for ADR-0266 and ADR-0282: how the Core Foundation type names get one
 home, and whether they stay aliases of value types or become reference types.
-Two designs were built in the item's worktree for `x86_64-nashi-linux-gnu` and
-judged against the public goldens. Nothing under `Sources/` is changed by the
+Three designs were built in the item's worktree for
+`x86_64-nashi-linux-gnu` and judged against the public goldens: the aliases, and
+two forms of a module below `CoreGraphics` with reference types. Nothing under `Sources/` is changed by the
 trial. Tree measured: main at 63ffef6e05, 2026-12-22.
 
 ## What the oracle records
@@ -34,40 +35,53 @@ twice with different types, no `CFMutableData`.
 (`CoreGraphics` cannot name it) and four functions (`CFGetTypeID`,
 `CFBooleanGetTypeID`, `CFDataGetLength`, `CFDataGetBytePtr`).
 
-**B, reference types below `CoreGraphics`.** A module `CoreFoundation` with a C
-header declaring `CFStringRef`, `CFDataRef`, `CFMutableDataRef`, `CFURLRef`,
-`CFArrayRef` and `CFDictionaryRef` as pointers to opaque structs marked
-`objc_bridge` with the Foundation class, a small Objective-C file with the
-functions, which answer by messaging the object, and a Swift overlay that
-declares `_CFObject: Hashable`. `CoreGraphics` exports it again. `NSData` and
-`NSMutableData` are declared in an Objective-C header and implemented with
-`@objc @implementation` in Swift.
+B and C share a module `CoreFoundation` below `CoreGraphics`, which exports it
+again: a C header, a small Objective-C file whose functions answer by messaging
+the object, and a Swift overlay. In both a `CF` reference and the Foundation
+object made from it are one object. They differ in what the type is.
 
-## What the compiler does with a bridged C type
+**B, imported Core Foundation types.** The header declares `CFStringRef`,
+`CFDataRef`, `CFMutableDataRef`, `CFURLRef`, `CFArrayRef`, `CFDictionaryRef`
+and `CFAttributedStringRef` as pointers to opaque structs marked `objc_bridge`
+with the Foundation class, and the overlay declares `_CFObject: Hashable`. The
+compiler imports each as a class of its own and bridges it with that class.
+`NSData`, `NSMutableData`, `NSAttributedString` and `NSMutableAttributedString`,
+which are Swift classes today, are declared in Objective-C headers and
+implemented with `@objc @implementation`, coding included.
+
+**C, root classes of Core Foundation that Foundation's classes subclass.** The
+header declares Objective-C classes `CFStringRef`, `CFDataRef`, `CFURLRef`,
+`CFArrayRef`, `CFDictionaryRef` and `CFAttributedStringRef` (Swift names without
+`Ref`). `NSString`, `NSURL`, `NSArray` and `NSDictionary` name them as their
+superclass in their headers; the Swift classes `NSData` and `NSAttributedString`
+subclass them. `CFMutableData` is a Swift alias of `CFData`. Nothing is ported.
+Classes written in Swift in `CoreFoundation` were not tried: the Objective-C
+headers of `NSString` and the other three would have to name them as superclass.
+
+## What the compiler does
 
 Measured with single files against Nashi's compiler.
 
 | Case | Result |
 |---|---|
-| `as` between a bridged type and a class declared in an Objective-C header, both directions | accepted |
+| `as` between an `objc_bridge` type and a class declared in an Objective-C header, both directions | accepted |
 | the same through `String`, `URL`, `Array`, `Dictionary`, whose classes have such headers | accepted |
-| the bridged class is a Swift class (`NSData`, `NSMutableData`, `NSAttributedString` today), or only forward-declared | rejected |
-| the bridged class is an Objective-C superclass of the Swift class | only toward the Core Foundation type |
+| the `objc_bridge` class is a Swift class (`NSData`, `NSAttributedString` today), or only forward-declared | rejected |
 | class declared in a header, implemented with `@objc @implementation`, subclassed in Swift | works, including an override |
 | the bridged type in a module that does not declare the class | works |
-| `String(reflecting:)` of the type | `__C.TFDataRef` for a trial `TFDataRef`, the recorded form |
-| `Equatable` and `Hashable` | given by a `_CFObject` protocol of the module named `CoreFoundation` |
-| `Sendable` | given by `swift_attr("@Sendable")` on the typedef |
+| a subclass of a Core Foundation class (C) to that class, from `String`, `Data`, `URL`, arrays, dictionaries too | `as` accepted |
+| a Core Foundation class (C) back to `String`, `Data` or `URL` | `as` rejected, `as?` and `as!` accepted |
+| `String(reflecting:)` of an `objc_bridge` type | `__C.TFDataRef` for a trial `TFDataRef`, the recorded form |
+| `Equatable` and `Hashable` of an `objc_bridge` type | given by a `_CFObject` protocol of the module named `CoreFoundation` |
+| `Sendable` of an `objc_bridge` type | given by `swift_attr("@Sendable")` on the typedef |
 
-No compiler change is needed for a class that a header declares. It is needed,
-or a port is, for the classes Nashi writes in Swift.
+No compiler change is needed for any design.
 
-**The coding obstacle.** `NSData` conforms to `NSSecureCoding`, whose
-`init?(coder:)` must be a `required` initializer of the class itself. Under
-`@objc @implementation` that initializer must be in the header, and the header
-cannot name `NSCoder`, a Swift class of `FoundationEssentials`: `@class NSCoder`
-did not resolve to it, with or without an `external_source_symbol` attribute.
-B was therefore built **without `NSCoding` on `NSData` and `NSMutableData`**.
+**Coding under B.** `init?(coder:)` of a header-declared class must be in its
+header, which has to name `NSCoder`, a Swift class of `FoundationEssentials`.
+The tree already does this for `NSIndexPath`: `Foundation/NSCoder.h` declares
+`NSCoder` with `swift_bridge`, and a protocol in the class's header makes the
+initializer required. `NSData` and `NSAttributedString` take the same form.
 
 ## Results on the probes that name a Core Foundation type
 
@@ -77,35 +91,35 @@ B was therefore built **without `NSCoding` on `NSData` and `NSMutableData`**.
 `CFStringBuiltInEncodings`. All were built for the target, whether or not their
 area is in `conformance/TARGET_AREAS.txt`. "c" is compiled, "p" is passed.
 
-| Module | probes | main c / p | A c / p | B c / p |
-|---|---:|---:|---:|---:|
-| Combine | 3 | 0 / 0 | 0 / 0 | 0 / 0 |
-| CoreGraphics | 759 | 466 / 336 | 468 / 338 | 468 / 343 |
-| CoreText | 98 | 98 / 98 | 98 / 97 | 98 / 98 |
-| Foundation | 1 | 1 / 1 | 1 / 1 | 1 / 1 |
-| ImageIO | 1061 | 350 / 258 | 636 / 267 | 639 / 270 |
-| QuartzCore | 125 | 125 / 123 | 125 / 123 | 125 / 123 |
-| SwiftUI | 105 | 105 / 88 | 105 / 88 | 105 / 88 |
-| UIKit | 236 | 219 / 130 | 219 / 130 | 219 / 130 |
-| **All** | 2388 | **1364 / 1034** | **1652 / 1044** | **1655 / 1053** |
+| Module | probes | main c / p | A c / p | B c / p | C c / p |
+|---|---:|---:|---:|---:|---:|
+| Combine | 3 | 0 / 0 | 0 / 0 | 0 / 0 | 0 / 0 |
+| CoreGraphics | 759 | 466 / 336 | 468 / 338 | 468 / 343 | 217 / 121 |
+| CoreText | 98 | 98 / 98 | 98 / 97 | 98 / 98 | 39 / 39 |
+| Foundation | 1 | 1 / 1 | 1 / 1 | 1 / 1 | 1 / 1 |
+| ImageIO | 1061 | 350 / 258 | 636 / 267 | 639 / 270 | 359 / 175 |
+| QuartzCore | 125 | 125 / 123 | 125 / 123 | 125 / 123 | 125 / 123 |
+| SwiftUI | 105 | 105 / 88 | 105 / 88 | 105 / 88 | 104 / 87 |
+| UIKit | 236 | 219 / 130 | 219 / 130 | 219 / 130 | 173 / 96 |
+| **All** | 2388 | **1364 / 1034** | **1652 / 1044** | **1655 / 1053** | **1018 / 642** |
 
-Of these probes B passes every one that A passes, and nine more. Most of what does not
-compile in any design lacks an API of its area (`CGImageDestination`, masks,
-gradients), not a type. Most of what compiles and does not pass ends in
-`nashiUnimplemented`.
+Of these probes B passes every one that A passes, and nine more. C loses most of
+its probes at compile time, to `as Data`, `as String` and `as String?`. Most of
+what does not compile under A and B lacks an API of its area
+(`CGImageDestination`, masks, gradients), not a type. Most of what compiles and
+does not pass under A and B ends in `nashiUnimplemented`.
 
 ### Reflected class names and the mutable provider
 
-| Probe | main | A | B |
-|---|---|---|---|
-| `reflected_CFData`, `reflected_CFURL`, `reflect_CFString` | fail (`Foundation.Data`, `Foundation.URL`, `Swift.String`) | fail, same | pass |
-| `provider_mutable_true`, `provider_mutable_false` | fail (the copy keeps 1) | fail | pass |
+| Probe | main | A | B | C |
+|---|---|---|---|---|
+| `reflected_CFData`, `reflected_CFURL`, `reflect_CFString` | fail (`Foundation.Data`, `Foundation.URL`, `Swift.String`) | fail, same | pass | fail (`CFDataRef`, `CFURLRef`, `CFStringRef`, no `__C.`) |
+| `provider_mutable_true`, `provider_mutable_false` | fail (the copy keeps 1) | fail, same | pass | do not compile (`$0 as Data`) |
 
 No design changes the names of Core Graphics and ImageIO classes (`CGColor`,
 `CGColorSpace`, `CGImage`, `CGDataProvider`, `CGImageSource`): their probes
-still fail, since those are Swift classes of Nashi. The same technique, a type
-declared in a header, is what their recorded `__C.…Ref` names point to; it was
-not tried.
+still fail, since those are Swift classes of Nashi. A type declared in a header,
+as in B, is what their recorded `__C.…Ref` names point to; it was not tried.
 
 ## What it costs in the modules above
 
@@ -118,78 +132,84 @@ the target.
 |---|---:|---:|---:|
 | main | 47,487 | | |
 | A | 47,496 | 1 | 10 |
-| B as built | 47,336 | 167 | 16 |
+| B | 47,502 | 1 | 16 |
+| C | 46,653 | 835 | 1 |
 
 A loses `CoreText/LineMeasure/object_equality`: two equal `[AnyHashable]` arrays
 of lines hash differently, where `NSArray` did not.
 
-B's 167 are all in `Foundation`, in `ValueClasses` (25), `PropertyList` (20),
-`NSCoding` (18), `NSAttributedString` (17), `IndexPath` (14), `URLRequest` (11),
-the formatters, calendar and time zone areas and `NSItemProvider` among others.
-The causes read in the diagnostics come from the trial's simplification of
-`NSData`: no coding (archives and `copy`/`encode` members missing, some probes
-end in signal 4), initializers that moved to extensions are no longer
-inherited, and one stubbed `NSItemProvider` path. A finished B has to remove
-all of them.
+B's one loss was in `Foundation/ValueClasses`: `NSMutableData` did not inherit
+the initializer of `NSData` that takes a deallocator while it sat in an
+extension. It was then declared in the header, and the 1,351 probes of
+`Foundation/Data` and `Foundation/ValueClasses` were run again with none lost.
+The full set was not run again after that change.
+
+C loses 756 probes to a rejected `as` from a Core Foundation type, and 79 to the
+added superclass: keyed archives and property lists list the classes of an
+object, and now list `CFURLRef`, `CFDictionaryRef` and the others.
 
 ### Changed lines
 
-| Part | A (added / removed) | B (added / removed) |
-|---|---:|---:|
-| `CoreGraphics` | 22 / 0 | 77 / 65 |
-| `CoreText` | 1 / 22 | 10 / 29 |
-| `ImageIO` | 0 / 4 | 125 / 126 |
-| `UIKit` | none | 5 / 3 |
-| `Foundation` | none | 172 / 289 |
-| build (`build-frameworks`) | 2 / 0 | 11 / 2 |
-| new files | about 30 lines | about 130 lines |
+Added / removed.
 
-In B:
+| Part | A | B | C |
+|---|---:|---:|---:|
+| `CoreGraphics` | 22 / 0 | 77 / 65 | 77 / 65 |
+| `CoreText` | 1 / 22 | 12 / 36 | 12 / 36 |
+| `ImageIO` | 0 / 4 | 125 / 126 | 125 / 126 |
+| `UIKit` | none | 5 / 3 | 5 / 3 |
+| `Foundation`, existing files | none | 252 / 215 | 13 / 9 |
+| build (`build-frameworks`) | 2 / 0 | 11 / 2 | 11 / 2 |
+| new files | 26 lines | 138 lines | 117 lines |
+
+In B and C:
 
 - `CoreGraphics` is below `Foundation`, so it converts at its boundary with
   Core Foundation functions, and makes `NSData` and `NSString` objects by
   looking the class up at run time. A provider reads its `CFData` again at
   each read, which copies.
-- `ImageIO`, `CoreText` and `UIKit` import `Foundation` and convert with `as`
-  at their boundaries.
-- Client code changes as on Apple's platforms: a string literal or a `String`
-  is no longer a `CFString` without `as`.
-- `NSData`'s members that have no header declaration moved to extensions and
-  can no longer be overridden. Declaring them all in the header is the rest of
-  the port.
-- `NSAttributedString` was **not** ported. `CFAttributedString` stayed an alias
-  of the class in `CoreText`. The same port applies (279 and 131 lines in two
-  files, coding and subclass overrides included) and was not measured.
+- `ImageIO`, `CoreText` and `UIKit` import `Foundation` and convert at their
+  boundaries, with `as` in B and `as!` in C.
+- A string literal or a `String` is no longer a `CFString` without `as`.
+- `Foundation/Bridge/StandardLibrary.m` already defines `CFGetTypeID`; the
+  new module defines it too. A product keeps one.
+
+In B only:
+
+- The members of `NSData` and `NSAttributedString` that have no selector (those
+  taking a block or a `URL`) moved to
+  extensions and can no longer be overridden.
+
+In C only:
+
+- Source that Apple's compiler takes, `cfData as Data`, does not compile.
+- Every Foundation string, data, URL, array, dictionary and attributed string
+  has a superclass that it has not on the simulator.
+- The classes are not `Sendable`: the annotation makes every Swift subclass
+  restate the conformance.
 
 In A, `CFDataGetBytePtr` of a `Data` has no pointer that stays valid; the trial
 kept a copy of every value it was asked about, which no product can do.
 
 ## Not built, not measured
 
-- A compiler change by which the importer finds a Swift `@objc` class for an
-  `objc_bridge` name. It would need no port of `NSData` or
-  `NSAttributedString`, so no coding obstacle. Whether it works and what a
-  toolchain job costs for it are unverified.
-- Declaring `NSCoder` and `NSCoding` in Objective-C headers, the other way past
-  the coding obstacle.
-- `CFNumber`, `CFBoolean`, the other container functions, `CFSTR`-like
+- `CFNumber`, `CFBoolean`, `CFSet`, the other container functions, `CFSTR`-like
   constants, memory management (`Unmanaged` beyond what `CoreText` has).
+- Core Graphics, Core Text and ImageIO types as imported types.
 - aarch64.
 
 ## Recommendation
 
-1. **The home is a module `CoreFoundation` below `CoreGraphics` with imported
-   reference types** (B's shape). Only it gives the recorded names and the
-   recorded mutable provider, and it passes no less than the aliases on the
-   probes that name the types. Aliases cannot be made to give either.
-2. **Do not land B with the port.** First establish the compiler change: a
-   header of `CoreFoundation` then bridges to Nashi's Swift classes as they
-   are. If it cannot be done, the port needs `NSCoder` and `NSCoding` in
-   headers first, and then `NSData`, `NSMutableData`, `NSAttributedString` and
-   `NSMutableAttributedString` whole, with no probe lost.
-   `CoreGraphics/CFDataBridge` depends on this step.
-3. **Until then keep aliases, with one home** (A): move `CFArray`, `CFTypeID`,
-   `CFIndex` and `CFRange` into `CoreGraphics` and add the module of ADR-0282.
-   Those declarations are what B later replaces; the module's users do not
-   change. Choose `CFArray = [AnyHashable]`; `[Any]` loses eight conformance
-   probes.
+1. **Take B: a module `CoreFoundation` below `CoreGraphics` with imported
+   reference types.** It alone gives the recorded names and the recorded mutable
+   provider, keeps `as` in both directions, passes the most probes of both sets,
+   and needs no compiler change.
+2. **Do not take C**, although it ports nothing: it rejects source that compiles
+   on Apple's platforms and changes the class chain that archives record.
+3. `CoreGraphics/CFDataBridge` can be B's `NSData` part with the module. A
+   product still has to finish what the trial simplified: one definition of
+   each function, the module's inventory, and tests of the ported classes
+   beyond their probes.
+4. If the planner wants `import CoreFoundation` before that, A's module is a
+   small step that B later replaces; with it `CFArray` is `[AnyHashable]`
+   (`[Any]` loses eight conformance probes).
