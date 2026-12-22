@@ -17,5 +17,12 @@ func probe_CoreGraphics_Stroke_u44_quad_wide_closed(_ r: Recorder) {
         return (0..<4).map { Double(bytes[offset + $0]) / 255 }
     }
     r.record("pixels", pixels, as: .sample)
+    let outline = (55...61).flatMap { y in
+        (60...66).map { x in
+            let offset = (c.height - 1 - y) * c.bytesPerRow + x * 4
+            return (0..<4).map { Double(bytes[offset + $0]) / 255 }
+        }
+    }
+    r.record("outline", outline, as: .sample)
     withExtendedLifetime(c) {}
 }

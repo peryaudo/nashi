@@ -130,8 +130,9 @@ Painting
   `premultipliedLast`; a sample is the four stored bytes of a pixel, each divided by 255, recorded
   with the kind `.sample`. The first row in memory is the topmost (its U1). User space has y upward.
 - The center of a sampled pixel keeps at least 1.5 points from every edge of **every** candidate
-  outline, not just of the expected one. The widths below (8 to 32) are chosen for that. The only
-  exceptions are U2 and U3, whose lines are thinner than that distance.
+  outline, not just of the expected one. The widths below (8 to 40) are chosen for that. The
+  exceptions are U2 and U3, whose lines are thinner than that distance, and in U44 the sample
+  (62,58) and the pixel block around it, which record a partly covered outline.
 - Each probe takes samples inside and outside. Colors have unequal red, green and blue.
 - Positions below are offsets in points: `S` is the start of a line that runs to the right, `V` a
   vertex, `w` the line width. The author places them so that the samples fall on pixel centers (or
@@ -400,7 +401,10 @@ Curves tighter than the stroke
   crossing segment (`u44_quad_wide_*`, `u44_cubic_wide_*`). All six samples near
   each curve are painted, open, closed and crossed in either direction, at the
   color's own alpha except one: (62,58) of the closed quadratic has alpha
-  122/255 (`u44_quad_wide_closed`), a partly covered pixel.
+  122/255 (`u44_quad_wide_closed`), a partly covered pixel on an outline
+  inside the stroke. The same probe records every pixel of x 60...66,
+  y 55...61 around it (key `outline`, rows from y 55 upward, x ascending)
+  to state that outline's shape; those answers have no golden yet.
 
 ## Not probed
 
