@@ -116,8 +116,7 @@ no `r.clock`, `ProbeRunLoop`, `r.snapshot`, `r.samples`, or `r.screenshot` to co
   the current run loop in the default mode. `turn` never waits; the other two let real time pass
   inside the run loop, so record what happened and never how long it took. `passes` is 0...10,000
   and a timeout or duration is 0...1 second (the default timeout is 0.5); anything else, NaN
-  included, stops the probe. On Linux either lasts longer by the time a thread of the process
-  waited for a CPU, at most three times what was asked for in all (harness/run-priority.md).
+  included, stops the probe.
 
 ## API for hosts
 

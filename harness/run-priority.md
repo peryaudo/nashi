@@ -2,8 +2,8 @@
 
 The first app's items are not to be slowed by the others (ADR-0279). `tools/dispatch`,
 `tools/next-work`, `tools/load` and `harness/oracle-daemon` follow this document;
-`harness/tests/test_run_priority.py`, `test_next_work.py`, `test_dispatch.py`
-(`LoadTest`, `FirstAppDispatchTest`) and `ProbeRunLoopTests` test it.
+`harness/tests/test_run_priority.py`, `test_next_work.py` and `test_dispatch.py`
+(`LoadTest`, `FirstAppDispatchTest`) test it.
 
 ## Whose item it is
 
@@ -61,8 +61,9 @@ with 0.2 ms of work each and 49 ms with 2 ms (6 ms and 14 ms at nice 0).
 | Limit | Where | Verdict |
 |---|---|---|
 | one probe, 30 s (was 10) | `runner.DEFAULT_TIMEOUT`, the self-check's probes included | raised: past it a probe is `timeout` and fails |
-| a probe's run-loop wait, 0 to 1 s, most often 40 to 60 ms | `ProbeRunLoop.run(until:timeout:)` and `run(for:)` | would not hold: the wait records less and the probe fails. On Linux a run is now longer by the time a thread of the process waited for a CPU, by at most twice what was asked for. `turn` does not wait |
-| a probe's own wait for work on another thread, 80 ms to 10 s | `DispatchSemaphore`, `DispatchGroup` and `NSCondition` waits in probes | holds for what they wait for, a callback or a block: the shortest is 80 ms against the 18 ms above. Those that must run out do so at either priority |
+| a probe's run-loop wait for something that must happen, up to 1 s, most often 40 to 60 ms | `ProbeRunLoop.run(until:timeout:)` and `run(for:)` | does not hold for certain: the shortest are under the 49 ms above. Not raised here: see "Waits inside probes" |
+| a probe's window that must close before an event, the same calls | as above; `Combine/FoundationIntegration/*_dated_future` waits 75 ms for work due in 200 ms | holds where the event lies further past the window than a late wake-up, as the 125 ms there does against the 49 ms above; a narrower gap does not hold for certain. A longer wait would make these fail, so no host lengthens one |
+| a probe's own wait for work on another thread, 80 ms to 10 s | `DispatchSemaphore`, `DispatchGroup` and `NSCondition` waits in probes | holds where something must happen: they wait for a callback or a block, and the shortest is 80 ms against the 18 ms above. Where a wait must run out before an event, the verdict of the window above |
 | one oracle cache discard, 360 s (was 120) in the broker, 390 s (was 130) for its caller; 600 s unsupervised | `agent-run` `DISCARD_SECONDS`, `conform` `SUPERVISED_FORGET_TIMEOUT` and `FORGET_TIMEOUT` | the first two raised: a discard takes 12 s on a quiet machine, too near 120 s on a full one at the lower priority. 600 s holds |
 | git reading history for the judge, 120 s | `judge.py` | holds: it is a part of the discard's 12 s, or less |
 | one host launch, its probes' time and 90 s (was 30) | `Runner.launch_allowance` | raised: past it the probe running is `timeout` |
@@ -78,5 +79,15 @@ with 0.2 ms of work each and 49 ms with 2 ms (6 ms and 14 ms at nice 0).
 | the end of a cancelled run, 2 s and 15 s | `run_reaper.py`, `dispatch` | holds: they only signal and collect processes |
 | waiting for the oracle, 300 to 7,200 s | `oracle-request` | does not depend on this machine's CPU |
 | a lock of a build slot, 5 s | `runner.SLOT_WAIT` | holds: it covers a `fork` before its `exec` |
+
+## Waits inside probes
+
+A probe waits in real time both for what must happen and for what must not have happened
+yet, and its host cannot tell the two apart. Lengthening every wait saves the first and
+breaks the second, so no wait is lengthened; only the probe can say which it means. On
+2026-12-21, at a load of 46 to 60 on 32 CPUs and at nice 5, every public probe on
+`conformance/PASSING.txt` of `Foundation/URLSession`, `Foundation/Threading`,
+`Foundation/Progress`, `Foundation/RunLoop` and `Combine/FoundationIntegration` passed.
+That is one run of five areas, not a bound.
 
 A flaky result from any of these is handled as every flaky test is (PROMPT.md §4.2).
