@@ -62,8 +62,8 @@ memo's Not probed list and the probe sources. Each needs a new probe.
 - Thumbnail option combinations on a PNG and a JPEG: IfAbsent false alone with a
   maximum, Always false alone with a maximum (the target makes the thumbnail for one
   false make option), Always true with a maximum at and above the size (above it the
-  target redraws), a maximum of 0.5 (the target gives nil), and unequal DPI without a
-  maximum.
+  target redraws), a maximum of 0.5 (the target takes it as no maximum), and unequal
+  DPI without a maximum.
 - Incremental sources that are not final, fed a JPEG, a gray PNG, an RGBA PNG and a
   palette PNG, whole and cut inside the image data: the whole dictionary at index 0,
   the image layout and the provider rows.
