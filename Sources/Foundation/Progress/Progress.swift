@@ -96,16 +96,8 @@ private struct ProgressRatio: Sendable {
         return Self(n, d)
     }
 
-    var clampedToUnit: Self {
-        if let terms {
-            if terms.numerator < 0 { return .zero }
-            if terms.numerator > terms.denominator {
-                return Self(terms.denominator, terms.denominator)
-            }
-            return self
-        }
-        if value <= 0 { return .zero }
-        return value >= 1 ? .one : self
+    var flooredAtZero: Self {
+        value < 0 ? .zero : self
     }
 
     func fittingCountRange(signed: Bool = false) -> Self {
@@ -278,13 +270,25 @@ open class Progress: NSObject, @unchecked Sendable {
             precondition(child.parentLink == nil)
             child.parentLink = ParentLink(parent: self, portion: inUnitCount)
             children.append(child)
-            let state = child.countState
+            let state = child.attachmentCounts.map {
+                Counts(total: $0.total, completed: $0.completed, partial: .zero)
+            } ?? child.countState
             return child.scheduleParentUpdate(state, finishes: state.finished)
         }
         update?.apply()
         let (cancelled, paused) = Self.treeLock.held { (self.cancelled, self.paused) }
         if cancelled { child.cancel() }
         if paused { child.pause() }
+    }
+
+    /// The counts a new parent takes in place of this progress's own, if a subclass has any.
+    internal var attachmentCounts: (total: Int64, completed: Int64)? { nil }
+
+    /// One more completed unit, for a progress that has counts.
+    internal func completeUnit() {
+        changeCounts {
+            if $0.total != 0 || $0.completed != 0 { $0.completed &+= 1 }
+        }
     }
 
     public func performAsCurrent<ReturnType>(withPendingUnitCount unitCount: Int64, using work: () throws -> ReturnType) rethrows -> ReturnType {
@@ -402,7 +406,9 @@ open class Progress: NSObject, @unchecked Sendable {
 
     private func contribution(_ ratio: ProgressRatio, portion: Int64) -> WeightedContribution {
         guard portion != 0 else { return WeightedContribution(ratio: .zero, total: total) }
-        let units = ratio.clampedToUnit.multiplied(by: ProgressRatio(Int128(portion)))
+        // A child past its total is remembered whole, though a finished child's share is
+        // credited as units (the probe TaskProgress/body_missing_declared_length).
+        let units = ratio.flooredAtZero.multiplied(by: ProgressRatio(Int128(portion)))
         let fraction = total > 0 ? units.multiplied(by: ProgressRatio(1, Int128(total))).fittingCountRange() : units
         return WeightedContribution(ratio: fraction, total: total)
     }

@@ -40,11 +40,17 @@ open class URLSessionTask: NSObject, NSCopying, ProgressReporting, @unchecked Se
         var taskDescription: String?
         var priority: Float = URLSessionTask.defaultPriority
         var incremental = true
+        var deliveries: Int64 = 0
+        var transferred = false
+        var cancelRequested = false
+        var paused = false
     }
 
     internal let status = Mutex(Status())
     internal var owner: URLSession?
     internal var transfer: SessionTransfer?
+    private let progressLock = NSRecursiveLock()
+    private let storedProgress = Mutex<URLSessionTaskProgress?>(nil)
 
     open internal(set) var taskIdentifier = 0
     open internal(set) var originalRequest: URLRequest?
@@ -57,7 +63,27 @@ open class URLSessionTask: NSObject, NSCopying, ProgressReporting, @unchecked Se
     open var countOfBytesExpectedToReceive: Int64 { response?.expectedContentLength ?? 0 }
     open var state: State { status.withLock { $0.state } }
     open var error: (any Error)? { status.withLock { $0.error } }
-    open var progress: Progress { nashiUnimplemented("URLSessionTask.progress") }
+    @available(*, noasync)
+    private func makeProgress() -> URLSessionTaskProgress {
+        progressLock.lock()
+        defer { progressLock.unlock() }
+        if let made = storedProgress.withLock({ $0 }) { return made }
+        let made = URLSessionTaskProgress(self)
+        storedProgress.withLock { $0 = made }
+        let state = status.withLock { $0 }
+        made.update(state)
+        if state.cancelRequested { made.taskCancelled() }
+        if state.paused { made.taskSuspended() }
+        return made
+    }
+
+    open var progress: Progress { makeProgress() }
+
+    internal func updateProgress() {
+        progressLock.lock()
+        defer { progressLock.unlock() }
+        storedProgress.withLock { $0 }?.update(status.withLock { $0 })
+    }
 
     open var priority: Float {
         get { status.withLock { $0.priority } }
@@ -109,29 +135,57 @@ open class URLSessionTask: NSObject, NSCopying, ProgressReporting, @unchecked Se
             guard value.suspensionCount == 0 else { return false }
             let knowsResponseLength = value.response.map { $0.expectedContentLength >= 0 } ?? false
             if (!value.started || knowsResponseLength) && !value.awaitingResponseDisposition { value.state = .running }
+            value.paused = false
             return true
         }
         if shouldResume {
+            storedProgress.withLock { $0 }?.taskResumed()
             owner.work.async { transfer.resume(self) }
         }
     }
 
     open func suspend() {
+        if suspendTransfer() { storedProgress.withLock { $0 }?.taskSuspended() }
+    }
+
+    @discardableResult
+    internal func suspendTransfer() -> Bool {
         status.withLock {
-            guard !$0.invalidUploadResume, $0.state == .running || $0.state == .suspended else { return }
+            guard !$0.invalidUploadResume, $0.state == .running || $0.state == .suspended else { return false }
             $0.suspensionCount += 1
             $0.state = .suspended
+            $0.paused = true
+            return true
         }
     }
 
     open func cancel() {
-        guard let owner, let transfer else { return }
+        if cancelTransfer() { storedProgress.withLock { $0 }?.taskCancelled() }
+    }
+
+    @discardableResult
+    internal func cancelTransfer() -> Bool {
+        guard let owner, let transfer else { return false }
         let shouldCancel = status.withLock {
             guard !$0.invalidUploadResume, $0.state != .completed && $0.state != .canceling else { return false }
             $0.state = .canceling
+            $0.cancelRequested = true
             return true
         }
         if shouldCancel { owner.work.async { transfer.cancel(self) } }
+        return shouldCancel
+    }
+
+    // A resumed progress leaves its task running, also while no response has arrived
+    // (the probe progress_pause_and_resume).
+    internal func resumeFromProgress() {
+        resume()
+        owner?.work.async {
+            self.status.withLock {
+                if $0.started && $0.suspensionCount == 0 && $0.state == .suspended
+                    && !$0.awaitingResponseDisposition { $0.state = .running }
+            }
+        }
     }
 
     open func copy(with zone: NSZone? = nil) -> Any { self }

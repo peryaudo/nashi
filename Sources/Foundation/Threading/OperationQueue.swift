@@ -62,6 +62,7 @@ open class OperationQueue: NSObject, ProgressReporting, @unchecked Sendable {
     private var storedMaxCount = OperationQueue.defaultMaxConcurrentOperationCount
     private var suspended = false
     private var storedName: String?
+    private var storedProgress: Progress?
     private var storedQualityOfService: QualityOfService = .default
     private var storedUnderlyingQueue: DispatchQueue?
     private let isMain: Bool
@@ -85,7 +86,19 @@ open class OperationQueue: NSObject, ProgressReporting, @unchecked Sendable {
     }
 
     @objc(mainQueue)
-    open var progress: Progress { nashiUnimplemented("OperationQueue.progress") }
+    open var progress: Progress {
+        operationLock.held {
+            if let storedProgress { return storedProgress }
+            let made = Progress.discreteProgress(totalUnitCount: 0)
+            storedProgress = made
+            return made
+        }
+    }
+
+    /// An operation this queue holds has returned from `main()`.
+    internal func operationRan() {
+        operationLock.held { storedProgress }?.completeUnit()
+    }
 
     open class var main: OperationQueue { mainQueue }
 

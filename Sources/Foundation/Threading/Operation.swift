@@ -61,6 +61,7 @@ open class Operation: NSObject, @unchecked Sendable {
         operationLock.unlock()
         if runs {
             main()
+            queue?.operationRan()
         }
         finish()
     }

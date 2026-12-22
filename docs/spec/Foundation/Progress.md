@@ -419,7 +419,9 @@ are exercised by the repaired probes.
   `compile_Progress_finishedChildTotalDecreases` record a further credit when
   a finished child's fraction increases. `compile_Progress_grandchildFinishesTwice`
   records the credit propagating through both ancestors after a grandchild rewinds
-  and finishes again. The parent contribution stays capped at one.
+  and finishes again. The parent contribution stays capped at one. The share
+  remembered for a child past its total is not capped
+  (`Foundation/TaskProgress/body_missing_declared_length`).
 - Q5–Q8: `implicit_two_children` contradicts D15's equal-share description:
   the first child receives the portion and the second receives none.
   `current_nested` and `current_second_thread` establish a per-thread stack.

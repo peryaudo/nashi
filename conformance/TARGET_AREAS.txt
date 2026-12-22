@@ -180,3 +180,4 @@ UIKit/UIBezierPath
 Foundation/URLSessionChallenges
 CoreGraphics/ColorSpaces
 CoreGraphics/Stroke
+Foundation/TaskProgress

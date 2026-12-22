@@ -257,7 +257,7 @@ internal final class SessionTransfer: @unchecked Sendable {
                 bytes.append(data)
                 undelivered.append(data)
                 if handler != nil {
-                    task.status.withLock { $0.received += Int64(data.count) }
+                    record(data, task: task)
                 } else {
                     scheduleDataDelivery()
                 }
@@ -278,10 +278,22 @@ internal final class SessionTransfer: @unchecked Sendable {
         if pending.isEmpty { pending = [] }
     }
 
+    private func record(_ data: Data, task: URLSessionTask) {
+        task.status.withLock {
+            $0.received += Int64(data.count)
+            $0.deliveries += 1
+        }
+        task.updateProgress()
+    }
+
     private func hasDeliverableData(for task: URLSessionTask) -> Bool {
         let expectedLength = task.countOfBytesExpectedToReceive
-        return handler == nil && !undelivered.isEmpty && expectedLength >= 0
-            && Int64(bytes.count) >= expectedLength
+        // A body of a declared type is passed on as it arrives (the probes of
+        // Foundation/TaskProgress). One without waits for its advertised length
+        // (URLSession/suspend_resume_between_chunks).
+        let declaresType = (task.response as? HTTPURLResponse)?.value(forHTTPHeaderField: "Content-Type") != nil
+        return handler == nil && !undelivered.isEmpty
+            && (declaresType || expectedLength >= 0 && Int64(bytes.count) >= expectedLength)
             && (task is URLSessionDownloadTask || task.prefersIncrementalDelivery)
     }
 
@@ -299,6 +311,7 @@ internal final class SessionTransfer: @unchecked Sendable {
     private func received(_ incoming: URLResponse, policy: URLCache.StoragePolicy, task: URLSessionTask) {
         let response = incoming.sessionCopy()
         task.status.withLock { $0.response = response }
+        task.updateProgress()
         self.policy = policy
         guard handler == nil, let dataTask = task as? URLSessionDataTask,
               let receive = (task.delegate as? any URLSessionDataDelegate)?
@@ -363,7 +376,7 @@ internal final class SessionTransfer: @unchecked Sendable {
         guard !undelivered.isEmpty, handler == nil else { return }
         let data = undelivered
         undelivered = Data()
-        task.status.withLock { $0.received += Int64(data.count) }
+        record(data, task: task)
         if let download = task as? URLSessionDownloadTask {
             let write = (task.delegate as? any URLSessionDownloadDelegate)?
                 .urlSession(_:downloadTask:didWriteData:totalBytesWritten:totalBytesExpectedToWrite:)
@@ -428,6 +441,8 @@ internal final class SessionTransfer: @unchecked Sendable {
             complete(task, error: error)
             return
         }
+        task.status.withLock { $0.transferred = true }
+        task.updateProgress()
         if handler == nil {
             downloadFile = file
             let target = (task.delegate as? any URLSessionDownloadDelegate)
@@ -516,9 +531,11 @@ internal final class SessionTransfer: @unchecked Sendable {
             if $0.state == .canceling && (error as? URLError)?.code != .cancelled { return false }
             $0.error = error
             $0.state = .completed
+            if error == nil { $0.transferred = true }
             return true
         }
         guard completed else { return }
+        task.updateProgress()
         originalTask?.status.withLock { $0.state = .completed; $0.error = error }
         let finishedLoader = loader
         loader = nil
