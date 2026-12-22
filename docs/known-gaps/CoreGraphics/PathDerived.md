@@ -9,7 +9,9 @@
 ## Waiting for the set operations
 
 These members are declared with `nashiUnimplemented`, and so are the components of contours that
-cross, overlap or share a side, which need normalizing.
+cross, overlap or share a side, which need normalizing. The ways to get them are compared in
+`docs/spec/CoreGraphics/path-sets-trial.md`, which also found that the line members' goldens need
+`CGPath.contains(_:using:)` to answer false for a point on an open line, where the target answers true.
 
 - `CGPath.componentsSeparated(using:)`: `components_crossing`, `components_overlap`, `components_side`.
 - `CGPath.intersection(_:using:)`: `compile_CGPath_intersection_using`, `set_intersection_circles`, `set_intersection_clockwise`, `set_intersection_contained`, `set_intersection_corner`, `set_intersection_disjoint`, `set_intersection_empty_left`, `set_intersection_empty_right`, `set_intersection_equal`, `set_intersection_half_plane`, `set_intersection_inside`, `set_intersection_line`, `set_intersection_move`, `set_intersection_nested_evenOdd`, `set_intersection_nested_reverse_evenOdd`, `set_intersection_nested_reverse_winding`, `set_intersection_nested_winding`, `set_intersection_open`, `set_intersection_overlap`, `set_intersection_partial_side`, `set_intersection_reverse`, `set_intersection_same_object`, `set_intersection_scale_large`, `set_intersection_scale_small`, `set_intersection_side`.
