@@ -1,0 +1,23 @@
+{
+  "probe": "CoreFoundation/Basics/type_id_swift_classes",
+  "records": [
+    {
+      "key": "same_class",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "two_classes",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "swift_class_and_nsobject",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8b839728300b94abaa4815da536a8c1c0e16c479b84e58cd050f022e10ebadbf"
+}

@@ -1,0 +1,18 @@
+{
+  "probe": "CoreFoundation/Basics/saffron_glacier_tambourine",
+  "records": [
+    {
+      "key": "parent_and_child",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "child_and_object_subclass",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "562eeedc66953eed45dc59b78dcbaca56c2f04c76b87738ac61981912b8db14c"
+}
