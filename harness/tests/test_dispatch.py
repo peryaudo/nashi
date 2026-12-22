@@ -6209,6 +6209,29 @@ exit 129
                 self.assertNotIn(os.path.basename(HELD), reason)
                 self.assertNotIn("too-early", reason)
 
+    def test_rebase_starts_no_background_maintenance_that_could_write_the_trace(self):
+        wt = Path(self.root, ".worktrees/Foundation_Demo")
+        git(self.root, "commit", "-qm", "advance main", "--", "BACKLOG.md")
+        # Two packs over a limit of one make every automatic gc run its hook, which ends it.
+        git(self.root, "repack", "-dq")
+        write(Path(self.root, "Sources/other.txt"), "other\n")
+        git(self.root, "add", "--", "Sources/other.txt")
+        git(self.root, "commit", "-qm", "advance main again", "--", "Sources/other.txt")
+        git(self.root, "repack", "-dq")
+        git(self.root, "config", "gc.autoPackLimit", "1")
+        seen = Path(self.root, ".git/maintenance")
+        write(Path(self.root, ".git/hooks/pre-auto-gc"),
+              f"#!/bin/sh\necho \"trace=$GIT_TRACE2_EVENT\" >> {shlex.quote(str(seen))}\nexit 1\n", 0o755)
+        subprocess.run(["git", "-C", self.root, "gc", "--auto"], check=True, capture_output=True, timeout=HANG_LIMIT)
+        self.assertEqual(seen.read_text(), "trace=\n")
+        # Git runs maintenance after a rebase that finds the branch up to date, as a landing's second one does.
+        for _ in range(2):
+            ran = subprocess.run(["harness/preland-lints", "--rebase-only", ITEM], cwd=self.root, env=scratch_env(),
+                                 capture_output=True, text=True, timeout=HANG_LIMIT)
+            self.assertEqual((ran.returncode, ran.stderr), (0, ""), ran.stdout)
+            self.assertEqual(git(wt, "merge-base", "HEAD", "main"), git(self.root, "rev-parse", "main"))
+        self.assertNotIn("nashi-rebase-", seen.read_text())
+
     def test_rebase_held_index_lock_reports_error_and_preserves_the_lock(self):
         wt = Path(self.root, ".worktrees/Foundation_Demo")
         git(self.root, "commit", "-qm", "advance main", "--", "BACKLOG.md")

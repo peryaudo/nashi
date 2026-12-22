@@ -164,7 +164,9 @@ def replay(wt, command, options, trace, owned):
     env = dict(os.environ, LC_ALL="C", GIT_TRACE2_EVENT=trace, GIT_EDITOR="true",
                NASHI_REBASE_DRIVER_REPAIR="1" if owned else "0")
     while True:
-        argv = ["git", "-C", wt, "-c", "rerere.enabled=false", "rebase", *options, command]
+        # Automatic maintenance outlives the rebase and would go on writing the trace of our directory.
+        argv = ["git", "-C", wt, "-c", "rerere.enabled=false", "-c", "maintenance.auto=false", "-c", "gc.auto=0",
+                "rebase", *options, command]
         Path(trace).unlink(missing_ok=True)
         done = subprocess.run(argv, capture_output=True, env=env)
         if not done.returncode:
@@ -217,7 +219,7 @@ def rebase(root, wt, item, *, continuing=False):
         # Even a cleanly applied backlog change must be removed before replaying the next commit.
         helper = shlex.quote(str(Path(root) / "harness/land"))
         options += ["--force-rebase", "--exec", f"{helper} --strip-replayed-backlog"]
-    with tempfile.TemporaryDirectory(prefix="nashi-rebase-") as temp:
+    with tempfile.TemporaryDirectory(prefix="nashi-rebase-", ignore_cleanup_errors=True) as temp:
         trace = os.path.join(temp, "trace")
         owned = os.environ.get("NASHI_REBASE_OWNERS") == "1"
         command, done, stderr, already_running, unmerged, failure = replay(wt, command, options, trace, owned)
