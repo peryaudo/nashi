@@ -462,17 +462,10 @@ final line to the same point on the top side.
   (`corners_single_oversized_120`, `corners_same_side_oversized_120`, `corners_three_oversized_55`,
   `corners_single_200x120_150`, `corners_single_80x160_150`, `corners_same_side_120x120_150`).
 - An unrounded corner is one line, or five elements of no length when a side it touches is collapsed.
-- A set holding two opposite corners draws all four rounded at large radii. The goldens show it at
-  `r = 120` in 160 by 80 (`corners_diagonal_oversized_120`, `corners_three_oversized_120`) and not at
-  `r = 100` there, nor at `r = 110` in 200 by 60 (`corners_diagonal_160x80_100`,
-  `corners_diagonal_200x60_110`). The threshold used here, `1.528665 r > w` and `1.528665 r > h`, is an
-  inference from the collapse rule that fits these; no golden pins it yet.
-
-## Asked, no golden yet
-
-The threshold above, one radius on each side of the predicted value (top right and bottom left):
-`corners_diagonal_160x80_104` and `_105`, `corners_diagonal_200x60_130` and `_131`, and the tall
-`corners_diagonal_80x160_104` and `_105`.
+- A set holding two opposite corners draws all four rounded when `1.528665 r > w` and
+  `1.528665 r > h`. It does not at radius 104 and does at 105 in 160 by 80 and in 80 by 160
+  (`corners_diagonal_160x80_104`, `_105`, `corners_diagonal_80x160_104`, `_105`), and likewise at
+  130 and 131 in 200 by 60 (`corners_diagonal_200x60_130`, `_131`).
 
 ## Not probed
 
@@ -486,10 +479,7 @@ Each is "Unspecified: confirm with a probe"; the inputs named would settle it.
 - `description` and `debugDescription`.
 - The behavior of a subclass that overrides a member.
 - Use from more than one thread.
-- Rounded rectangles: the exact radius at which two opposite corners round all four. The goldens
-  put it above 100 and at most 120 in 160 by 80; `1.528665 r > w` puts it at 105, which radii 104
-  and 105 would confirm. Also a partial corner set with a negative size, and a null or infinite
-  rectangle.
+- Rounded rectangles: a partial corner set with a negative size; a null or infinite rectangle.
 - `append(_:)` to a path that ends in a lone move. `move(to:)` with a non-finite point.
 
 ## Holdout coverage
