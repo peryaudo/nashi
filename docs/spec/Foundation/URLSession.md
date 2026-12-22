@@ -505,9 +505,15 @@ search summary) says the first 512 bytes are held except for JSON. The `text/htm
 that JSON is not the only exception. Nashi passes a body typed JSON, HTML or octet-stream on as it
 arrives and holds any other until 512 bytes or its advertised length have arrived.
 
-Not probed: every other declared type, which Nashi holds (1 byte of each would settle it);
-`image/png` at 512 bytes; and a response that is not an `HTTPURLResponse`, which Nashi treats as a
-body without the header.
+Awaiting an oracle answer: `delegate_data_type_sweep` sends 1 byte typed `text/css`, `text/csv`,
+`text/xml`, `application/xml`, `application/pdf`, `application/javascript`, `application/zip`,
+`image/jpeg`, `image/svg+xml`, `audio/mpeg`, `video/mp4`, `multipart/mixed`, the unknown
+`application/x-nashi`, and `text/plain` with `X-Content-Type-Options: nosniff`, with
+`application/octet-stream` as a control, all without `Content-Length`. Nashi holds all but the
+control; none of that is confirmed until the answer.
+
+Not probed: any further declared type, which Nashi also holds; `image/png` at 512 bytes; and a
+response that is not an `HTTPURLResponse`, which Nashi treats as a body without the header.
 
 ## Not probed
 
