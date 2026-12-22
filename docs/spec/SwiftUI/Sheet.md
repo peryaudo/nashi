@@ -160,9 +160,30 @@ The public goldens now record these answers:
 
 A binding change without any observable dependency in the presenter and changes to the window size while presented remain unprobed. The former `navigation_bar_content` probe was quarantined after three inconsistent oracle runs. The oracle report recorded only the disagreement, with no golden or individual run records retained in the worktree. Consequently the varying fields cannot be attributed from the available oracle evidence. The replacement `navigation_bar_geometry` has a golden from the matching oracle runs required by §7.2. In this toolbar-specific scenario, body evaluation counts, shared lifecycle event ordering, environment and outer preferences, window subview details and the full hierarchy snapshot remain unprobed. Those broader observations remain in the ordinary sheet probes. The navigation bar frame in a titled sheet remains recorded by [trees].
 
-`EnvironmentValues.accessibilityEnabled` in a presented sheet is open. [trees] shows a switch bound to it on in the sheet of the step `flag`, and no golden says whether the sheet or an earlier reading of the
-window's accessibility elements makes it true. Probes would settle it by recording the value in a root view, a sheet's content and a pushed view, before and after that reading. Until then the target passes on the
-inherited value.
+`EnvironmentValues.accessibilityEnabled` in a presented sheet has no golden yet (see "Accessibility probes"). [trees] shows a switch bound to it on in the sheet of the step `flag`. Until the oracle answers, the
+target passes on the inherited value.
+
+## Accessibility probes
+
+Three public probes record the value read by a view at the hosting root, at the root of a `NavigationStack`, in a pushed view and in a sheet's content. Each records it immediately after each step and after settling,
+with every `body` reading and every `onChange` call. "Reading" below means a walk of the window's views and accessibility elements that reads `isAccessibilityElement`, `accessibilityElements`,
+`accessibilityElementCount()` and `accessibilityElement(at:)`.
+
+| Public scenarios | What they separate |
+|---|---|
+| `accessibility_before_any_read` | A push, then a sheet, shown before the probe reads anything, so a value the presentation sets differs from one that reading turns on. Then reading with the sheet up and with a view pushed. |
+| `accessibility_read_then_sheet` | Reading first, then presenting and dismissing a sheet. |
+| `accessibility_read_then_push` | Reading first, then pushing and popping a view. |
+
+The holdout coverage in SwiftUI/Sheet (under `conformance/holdout/`) repeats reading first, followed by both kinds of presentation in another order.
+
+Limits of the observation, none of which the oracle can remove:
+
+- A probe cannot start from a process in which nothing has read accessibility. The oracle host runs its snapshot self-test at every launch, before the first probe, and that test reads `isAccessibilityElement`
+  and `accessibilityElements` of its own plain views.
+- The probes of a launch run in one process, in id order. `accessibility_before_any_read` sorts before every other probe of this area, so it follows no other probe of the area in a run of the area. The first value
+  in the other scenarios can depend on the walks that ran before them, if a walk has a lasting effect. No probe can undo such an effect.
+- The target's `UIKit` declares `isAccessibilityElement` but not the other three members, so these probes build on the target only once it declares them.
 
 ## Ended the process
 
