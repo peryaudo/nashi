@@ -478,6 +478,11 @@ The holdout samples some of these cases with other window frames.
 in a shown window and after hiding it, with their answers under Q17. The holdout samples these cases with other
 window frames.
 
+`root_outside_replace_hidden` assigns another controller, outside every callback, to a window hidden after its root
+completed its appearance. It records both controllers' and views' callbacks, load state, attachment and the window's
+child count when the setter returns, after the run loop, and after the window is shown again. It has no oracle answer
+yet; until then the target's behavior there is not verified. The holdout samples this case with another window frame.
+
 ## Standalone launch
 
 Probes run in a host that has already launched, so the points here have no golden. They are not verified against the
