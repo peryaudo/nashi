@@ -1,0 +1,88 @@
+{
+  "probe": "Foundation/URLSession/delegate_data_untyped_threshold",
+  "records": [
+    {
+      "key": "short511DeclaredArrivedBeforeEnd",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "short511DeclaredBytesBeforeEnd",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "short511DeclaredCompleted",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "short511DeclaredBytesAtEnd",
+      "kind": "value",
+      "value": 611
+    },
+    {
+      "key": "short511UndeclaredArrivedBeforeEnd",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "short511UndeclaredBytesBeforeEnd",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "short511UndeclaredCompleted",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "short511UndeclaredBytesAtEnd",
+      "kind": "value",
+      "value": 611
+    },
+    {
+      "key": "full512DeclaredArrivedBeforeEnd",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "full512DeclaredBytesBeforeEnd",
+      "kind": "value",
+      "value": 512
+    },
+    {
+      "key": "full512DeclaredCompleted",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "full512DeclaredBytesAtEnd",
+      "kind": "value",
+      "value": 612
+    },
+    {
+      "key": "full512UndeclaredArrivedBeforeEnd",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "full512UndeclaredBytesBeforeEnd",
+      "kind": "value",
+      "value": 512
+    },
+    {
+      "key": "full512UndeclaredCompleted",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "full512UndeclaredBytesAtEnd",
+      "kind": "value",
+      "value": 612
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "db4551aaf43f14e121ba1e9451427fdfc38ed037e9b1f3893613f646892975c3"
+}

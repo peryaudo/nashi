@@ -1,0 +1,48 @@
+{
+  "probe": "Foundation/URLSession/delegate_data_plain_text_byte",
+  "records": [
+    {
+      "key": "plainByteDeclaredArrivedBeforeEnd",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "plainByteDeclaredBytesBeforeEnd",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "plainByteDeclaredCompleted",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "plainByteDeclaredBytesAtEnd",
+      "kind": "value",
+      "value": 101
+    },
+    {
+      "key": "plainByteUndeclaredArrivedBeforeEnd",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "plainByteUndeclaredBytesBeforeEnd",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "plainByteUndeclaredCompleted",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "plainByteUndeclaredBytesAtEnd",
+      "kind": "value",
+      "value": 101
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f6e20151d285ccd949cdb087084b778455a22d4c0c2b3a6652069c64f205753d"
+}
