@@ -100,8 +100,8 @@ return and nothing else here uses, `UNNotificationSetting`, `UNAlertStyle`, `UNS
   the fresh state and answered within the bounded wait with false and no error. Settings also answered,
   and authorization remained `notDetermined`. Thus the empty request is answered independently of a person's
   authorization decision, unlike the nonempty request in Q6. D6 does not describe this empty-options outcome.
-  `zz_request_z_empty_timing` records that the empty-options completion arrives and runs off the main thread,
-  with the caller on the main thread. As in Q3, its order against the call's return is not recorded.
+  `zz_request_z_empty_timing` asks for the completion's arrival and thread, but its golden records neither: it read
+  `before` 2 (authorized), so `attempted` is false and no request was made.
 - Q8. `authorization_status_raw_cases` gives 0 through 4 in order: notDetermined, denied, authorized, provisional, ephemeral.
   `notification_setting_raw_cases`, `alert_style_raw_cases` and `show_previews_setting_raw_cases` give 0 through 2 in
   the case order in their respective declarations. The corresponding four `*_raw_init` probes record preservation
