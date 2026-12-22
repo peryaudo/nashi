@@ -7,3 +7,4 @@
 - `arc_radius_nan`, `arc_radius_infinite`, `relative_radius_nan`, and
   `relative_radius_infinite`: non-finite radii retain the recorded NaN elements, but the control
   and path box sizes and origins still differ. These are permitted non-finite gaps in this item.
+  They are the only public probes of the area that fail on the target.

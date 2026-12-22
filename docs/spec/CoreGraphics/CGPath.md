@@ -484,6 +484,9 @@ Equality (hashes agreed in every pair found equal)
   and closing it preserves equality (`equality_rectangle_triangle_subpath`). The same
   answers hold after a single quadratic in the second subpath
   (`equality_rectangle_quadratic_subpath`).
+- Not equal: a rectangle turned by π/6, through either builder or a transformed mutable copy,
+  against its own reported points drawn by hand. None of the three is recognized by `isRect`
+  (`equality_oblique_rectangle`).
 - Not equal: another start corner, the other direction, no close, one more final move, a straight
   curve for a line (`equality_start`, `equality_direction`, `equality_open`, `equality_final_move`,
   `equality_straight_curve`).
@@ -532,6 +535,7 @@ To compare the recordings with; none is an oracle answer.
   enclose an area, even if it has not been closed. Reflection preserves construction
   information for equality but disables recognition while its orientation is negative.
   Two exact reflections restore recognition (`recognition_reflection_roundtrip`).
+  Oblique rotation also preserves it for equality (`equality_oblique_rectangle`).
 - The constructed ellipse can use a unit-circle template whose center is computed from the
   transformed minimum corner and the transformed half extents. This explains why
   `ellipse_rotation_control_points` distinguishes construction from a pointwise transform.
@@ -747,7 +751,7 @@ Containment
   (50, 75), and (84.375, 56.25), the exact values of the cubic arch of U42 at parameters
   1/4, 1/2, and 3/4. Each coordinate is exactly representable in binary. The same points
   are tested on the reversed curve to distinguish direction-dependent boundary behavior.
-  The oracle answer is pending.
+  All three points are included under both rules on both curves (`containment_cubic_boundary`).
 - U49. The transform: the path (100, 0, 10, 10), point (5, 5), translation (100, 0): true if the point
   moves. A scale and rotation; a singular transform.
 - U50. A point with NaN or infinity.
@@ -799,7 +803,8 @@ Equality
   corners by hand, preserving their order and closure. It records recognition, equality
   with that hand-drawn path, and hash agreement when equal. Reading the coordinates
   from each transformed path avoids differences caused by independent arithmetic.
-  The oracle answer is pending.
+  None of the three paths is recognized or equals its hand-drawn counterpart
+  (`equality_oblique_rectangle`).
 - U55. Different: start corner, direction, closed or not, one extra final move, line against straight curve.
 - U56. Tolerance: one coordinate apart by one step, by 1e-12, 1e-9, 1e-6 and 1e-3; `0.0` against `-0.0`;
   NaN against NaN in two paths, and in one path compared with itself. Use a cubic with a NaN
@@ -812,6 +817,10 @@ Equality
 - Changing a path from within its own `apply`, and reading an element's points after the callback:
   nothing documents either, and the answer could depend on memory.
 - Use from several threads.
+- Equality of a builder rectangle under a shear or a singular transform with its reported points
+  drawn by hand: Nashi keeps them distinct, as under the oblique rotation. `isRect` after a copy
+  through an oblique rotation and back: Nashi answers false. Comparing each, as
+  `equality_oblique_rectangle` does, would settle them.
 - A path reached through `as? CGMutablePath`: the cast between such types is decided by the compiler.
 
 ## Holdout coverage

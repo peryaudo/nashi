@@ -8,5 +8,6 @@
 
 - `CoreGraphics/CGPathInventory/compile_CGPath_typeID` — FAIL (`build_error`,
   `no such module 'CoreGraphics'`). The probe awaits the target declarations
-  of `CGPath.typeID` and `CFTypeID`. It remains enabled and is owed by the
-  later `CoreGraphics/CGPathOnTarget` item.
+  of `CGPath.typeID` and `CFTypeID`. It remains enabled.
+  `CoreGraphics/CGPathOnTarget` implements the value side only: the probe
+  imports `CoreFoundation`, a module the target lacks.
