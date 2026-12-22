@@ -31,7 +31,7 @@ the spec memo.
 
 ## Unimplemented
 
-- Source color spaces other than device RGB, sRGB, device gray, generic gray
+- Source color spaces other than device RGB, sRGB, extended sRGB, Display P3, device gray, generic gray
   gamma 2.2 and RGB indexed palettes; CMYK and generic RGB need color
   conversion (`ImageIO/ImageSource/decode_jpeg_cmyk`,
   `jpeg_cmyk_drawn_ramps`).

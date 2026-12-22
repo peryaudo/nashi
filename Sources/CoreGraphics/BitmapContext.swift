@@ -65,18 +65,18 @@ public final class CGContext: Hashable {
     private var layers: [TransparencyLayer] = []
     private var storage: UnsafeMutableRawPointer
     private var ownsStorage: Bool
-    private let pixelWidth: Int
-    private let pixelHeight: Int
+    let pixelWidth: Int
+    let pixelHeight: Int
     private var storedBitsPerComponent: Int
     private var storedBitsPerPixel: Int
     private var storedBytesPerRow: Int
-    private var storedColorSpace: CGColorSpace?
+    private(set) var storedColorSpace: CGColorSpace?
     private var storedBitmapInfo: CGBitmapInfo
     private var storedAlphaInfo: CGImageAlphaInfo
     // A renderer context that picks its image format from what is drawn
     // (UIGraphicsImageRenderer memo U30). It reports no bitmap.
-    private var deferred = false
-    private var painted = false
+    private(set) var deferred = false
+    var painted = false
     public var width: Int { deferred ? 0 : pixelWidth }
     public var height: Int { deferred ? 0 : pixelHeight }
     public var bitsPerComponent: Int { deferred ? 0 : storedBitsPerComponent }

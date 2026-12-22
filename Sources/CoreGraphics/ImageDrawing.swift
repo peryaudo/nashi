@@ -63,10 +63,17 @@ private struct ImagePixels {
     private let little: Bool
     private let table: [UInt8]?
     private let decode: [(Double, Double)]?
+    private let halfFloat: Bool
+    private let fromP3: Bool
+    private let toP3: Bool
+    // A half-float or Display P3 source can hold colors outside sRGB.
+    var hasWideRange: Bool { halfFloat || fromP3 }
 
     // nil for a layout, color space or decode array that is not implemented.
-    init?(_ image: CGImage, paint: SIMD4<Double>) {
+    init?(_ image: CGImage, paint: SIMD4<Double>, toP3: Bool) {
         self.image = image
+        self.toP3 = toP3
+        halfFloat = image.bitmapInfo.contains(.floatComponents) && image.bitsPerComponent == 16
         self.paint = paint
         let cropped = image.croppedBits
         guard let bytes = (cropped?.provider ?? image.dataProvider)?.data else { return nil }
@@ -75,9 +82,11 @@ private struct ImagePixels {
         bitOffset = cropped?.offset ?? 0
 
         var table: [UInt8]?
+        var fromP3 = false
         if let space = image.colorSpace {
             guard let sampleSpace = space.model == .indexed ? space.baseColorSpace : space,
                   sampleSpace == CGColorSpaceCreateDeviceRGB() || sampleSpace.name == CGColorSpace.sRGB ||
+                  sampleSpace.name == CGColorSpace.extendedSRGB || sampleSpace.name == CGColorSpace.displayP3 ||
                   (space.model != .indexed && (sampleSpace == CGColorSpaceCreateDeviceGray() ||
                    sampleSpace.name == CGColorSpace.genericGrayGamma2_2)) else { return nil }
             if space.model == .indexed {
@@ -86,10 +95,12 @@ private struct ImagePixels {
                 table = entries
             }
             colorants = space.model == .rgb ? 3 : 1
+            fromP3 = sampleSpace.name == CGColorSpace.displayP3
         } else {
             colorants = 1
         }
         self.table = table
+        self.fromP3 = fromP3
 
         let bits = image.bitsPerComponent
         let order = image.bitmapInfo.rawValue & 0x7000
@@ -168,7 +179,10 @@ private struct ImagePixels {
         }
         let value = word(start / 8 + index * bits / 8, bits / 8)
         if image.bitmapInfo.contains(.floatComponents) {
-            return Self.unit(bits == 16 ? Double(Float16(bitPattern: UInt16(value))) : Double(Float(bitPattern: value)))
+            guard bits == 16 else { return Self.unit(Double(Float(bitPattern: value))) }
+            // Extended values stay until the color is converted.
+            let half = Double(Float16(bitPattern: UInt16(value)))
+            return half.isFinite ? half : Self.unit(half)
         }
         return Double(value) / 65535
     }
@@ -204,7 +218,7 @@ private struct ImagePixels {
         let hasAlpha = (1...4).contains(kind)
         let first = kind == 2 || kind == 4 || kind == 6
         let premultiplied = kind == 1 || kind == 2
-        let alpha = hasAlpha ? component(x, y, first ? 0 : components - 1) : 1
+        let alpha = hasAlpha ? Self.unit(component(x, y, first ? 0 : components - 1)) : 1
         let start = first ? 1 : 0
         var reads = hasAlpha ? 1 : 0
         var color: SIMD3<Double>
@@ -232,6 +246,13 @@ private struct ImagePixels {
             if premultiplied { color *= alpha }
         }
         if !premultiplied { color *= alpha }
+        if halfFloat || fromP3 != toP3 {
+            // The premultiplied values convert, then stay within alpha
+            // (UIGraphicsImageRenderer memo U33).
+            let converted = CGColor.nashiConvertRGB([color.x, color.y, color.z], fromP3: fromP3, toP3: toP3)
+            color = SIMD3(min(alpha, max(0, converted[0])), min(alpha, max(0, converted[1])),
+                          min(alpha, max(0, converted[2])))
+        }
         return (SIMD4(color.x, color.y, color.z, alpha), reads)
     }
 }
@@ -268,14 +289,18 @@ extension CGContext {
             : SIMD4(Double(fill.red) * alphaState, Double(fill.green) * alphaState,
                     Double(fill.blue) * alphaState, alphaState)
         // Layer contents are observed with 8- and 16-bit samples, and 8-bit masks.
-        let layerSamples = image.decode == nil && !image.bitmapInfo.contains(.floatComponents) &&
+        let layerSamples = image.decode == nil &&
+            (!image.bitmapInfo.contains(.floatComponents) || image.bitsPerComponent == 16) &&
             (image.isMask ? image.bitsPerComponent == 8 && image.bitsPerPixel == 8
                           : [8, 16].contains(image.bitsPerComponent))
         guard drawingPixelBytes == 4, !forLayer || layerSamples,
-              let source = ImagePixels(image, paint: paint),
-              let w = Int32(exactly: width), let h = Int32(exactly: height),
+              let source = ImagePixels(image, paint: paint,
+                                       toP3: storedColorSpace?.name == CGColorSpace.displayP3),
+              // A deferred bitmap would have to take the source's range.
+              !(deferred && source.hasWideRange),
+              let w = Int32(exactly: pixelWidth), let h = Int32(exactly: pixelHeight),
               let stride = Int32(exactly: drawingStride),
-              width <= 16_384 else {
+              pixelWidth <= 16_384 else {
             nashiUnimplemented(api)
         }
         // U7: quality none never interpolates. The other qualities share the
@@ -315,6 +340,7 @@ extension CGContext {
         let inverse = ctm.inverted()
         let coverage = byTiling ? nil : rasterCoverage(rectangles([rect]).finiteContours, rule: .winding, pathFill: false)
         if byTiling { beginPath() }
+        painted = true
 
         func decodePixel(_ x: Int, _ y: Int) -> SIMD4<Double> {
             let (value, reads) = source.pixel(x, y)
@@ -462,8 +488,8 @@ extension CGContext {
         if filtered && ![.default, .low, .medium, .high].contains(interpolationQuality) {
             nashiUnimplemented("CGContext.interpolationQuality")
         }
-        var horizontalFilters = [ImageAxisFilter?](repeating: nil, count: filtered && cacheAxes ? (directAxes ? width : height) : 0)
-        var verticalFilters = [ImageAxisFilter?](repeating: nil, count: filtered && cacheAxes ? (directAxes ? height : width) : 0)
+        var horizontalFilters = [ImageAxisFilter?](repeating: nil, count: filtered && cacheAxes ? (directAxes ? pixelWidth : pixelHeight) : 0)
+        var verticalFilters = [ImageAxisFilter?](repeating: nil, count: filtered && cacheAxes ? (directAxes ? pixelHeight : pixelWidth) : 0)
         var horizontalScratch = ImageAxisFilter()
         var verticalScratch = ImageAxisFilter()
 
@@ -528,15 +554,15 @@ extension CGContext {
             ? (destinationFirst ? [2, 1, 0, 3] : [3, 2, 1, 0])
             : (destinationFirst ? [1, 2, 3, 0] : [0, 1, 2, 3])
         let bitmap = drawingStorage.assumingMemoryBound(to: UInt8.self)
-        var pixels = [UInt32](repeating: 0, count: width)
-        var maskPixels = [UInt32](repeating: 0, count: width)
-        for row in 0..<height {
-            for column in 0..<width {
-                let amount = Self.coverageProduct(coverage?[row*width+column] ?? 255,
-                                                  state.clip?[row*width+column] ?? 255)
+        var pixels = [UInt32](repeating: 0, count: pixelWidth)
+        var maskPixels = [UInt32](repeating: 0, count: pixelWidth)
+        for row in 0..<pixelHeight {
+            for column in 0..<pixelWidth {
+                let amount = Self.coverageProduct(coverage?[row*pixelWidth+column] ?? 255,
+                                                  state.clip?[row*pixelWidth+column] ?? 255)
                 maskPixels[column] = UInt32(amount) << 24
                 guard amount != 0 else { pixels[column] = 0; continue }
-                let point = CGPoint(x: CGFloat(column)+0.5, y: CGFloat(height-row)-0.5).applying(inverse)
+                let point = CGPoint(x: CGFloat(column)+0.5, y: CGFloat(pixelHeight-row)-0.5).applying(inverse)
                 var u = (point.x-rect.minX)/rect.width
                 var v = (rect.maxY-point.y)/rect.height
                 if byTiling { u -= floor(u); v -= floor(v) }
