@@ -106,3 +106,5 @@ open, not verified against the oracle: a probe finishes within one second (PROMP
 the field is first read, as in the scenario log, can be missed by these probes.
 
 A change under a presented field with no toolbar button on the screen is not probed; the target keeps the larger image there.
+
+- Review finding open, not verified against the oracle: `Sources/UIKit/SessionSnapshot.swift`:11: When the accessibility client arrives in an app whose screen keeps changing between reads, or in a session that never reads the tree: on the target `EnvironmentValues.accessibilityEnabled` stays false there.
