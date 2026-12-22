@@ -6,7 +6,7 @@ transparency layers. The compositing is implemented in `Sources/CoreGraphics` (`
 `BitmapContext.swift`).
 Documentation statements are own-words summaries of the cited pages.
 
-State of this memo (2026-12-21): oracle goldens exist for 307 public probes. The observations below cite the public golden names in `conformance/goldens/CoreGraphics/BlendModes/` unless another area is named.
+State of this memo (2026-12-21): oracle goldens exist for 317 public probes. The observations below cite the public golden names in `conformance/goldens/CoreGraphics/BlendModes/` unless another area is named.
 
 The public golden `bounded_group_composite` records identical samples for a layer
 bounded by a rectangle and a layer under an equivalent outer clip, with copy mode
@@ -566,17 +566,18 @@ copy keeps the uncovered half of the backdrop, also for an empty layer.
 alpha) and `gray_alpha_multiply`, `gray_alpha_difference` and
 `gray_alpha_sourceIn` (premultiplied last) agree within one byte with the color
 formulas applied to the gray component, a bitmap without alpha being opaque.
+Without alpha, `gray_hue`, `gray_saturation`, `gray_color` and `gray_luminosity`
+agree with the nonseparable formulas on three equal components: the first three
+keep the destination's gray and luminosity takes the source's.
 
-## Awaiting goldens
+With premultiplied alpha, `gray_alpha_hue`, `gray_alpha_saturation`,
+`gray_alpha_color` and `gray_alpha_luminosity` record one result, not those
+formulas: over (102,128) the opaque source gives (44,129), the translucent one
+(67,180). `R = S Da + D (1 - Sa)` with alpha `Da + Da (1 - Sa)` agrees within one
+byte. The single destination alpha does not determine this rule (below).
 
-These public probes have no golden yet.
-
-- `image_tiling_normal` and `image_tiling_copy` repeat the `image_tiling_multiply` drawing under
-  normal and copy. Nashi applies the clip's coverage twice to a tiled image under every mode,
-  which is so far observed under multiply, plusDarker and sourceIn only.
-- `gray_hue`, `gray_saturation`, `gray_color`, `gray_luminosity` and their `gray_alpha_`
-  counterparts fill the gray probes' operands under the four nonseparable modes. These end the
-  process as unimplemented in Nashi on gray bitmaps.
+`image_tiling_normal` and `image_tiling_copy` record the quarter-coverage edge of
+the tiled image under normal and copy too.
 
 ## How the probes record
 
@@ -614,6 +615,11 @@ mode each, the tiled image draw, the group under a partly covering clip and a gr
 
 Unspecified: confirm with a probe. Each point names the inputs that would settle it.
 
+- **Nonseparable modes on gray with alpha.** The rule above rests on destination alpha 128/255.
+  `gray_alpha_hue` with destination alpha 0, 0.25, 0.75 and 1, and with a half-covered column
+  of the fill, would settle the alpha, the clamp and the coverage, which Nashi interpolates.
+  A gray bitmap with skipped alpha, and a transparency layer on any gray bitmap, drawn into or
+  ended under these modes, are unobserved and end the process as unimplemented.
 - **Modes on alpha-only bitmaps.** Every mode but normal and copy ends the process as
   unimplemented there. The `gray_multiply` operands in an alpha-only context, under each mode,
   would settle them.

@@ -16,6 +16,26 @@ enum BlendOperation: Int32, CaseIterable {
         self = Self(rawValue: blendModeRawValue) ?? .normal
     }
 
+    var isNonseparable: Bool {
+        switch self {
+        case .hue, .saturation, .color, .luminosity: true
+        default: false
+        }
+    }
+
+    // What all four nonseparable modes record on a premultiplied gray bitmap with
+    // alpha, the gray held in the color channels (memo, gray bitmaps). Coverage
+    // interpolates, since no golden has a partly covered pixel.
+    static func compositeNonseparableGrayAlpha(source: BlendPixel, destination: BlendPixel,
+                                               coverage: Double) -> BlendPixel {
+        let k = unit(coverage)
+        if k == 0 || source.w == 0 { return destination }
+        var term = source * destination.w
+        term.w = destination.w
+        let result = pointwiseMin(term + destination * (1 - source.w), BlendPixel(repeating: 1))
+        return destination * (1 - k) + result * k
+    }
+
     // These modes interpolate by coverage between the destination and the
     // composite; the others scale the source by it (memo, fractional coverage).
     private var interpolatesCoverage: Bool {

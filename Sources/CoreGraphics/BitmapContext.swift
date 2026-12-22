@@ -315,15 +315,15 @@ public final class CGContext: Hashable {
         return drawingPixelBytes == 2 ? [0, 3] : [0]
     }
 
-    // Gray bitmaps composite their one color component like a channel of color;
-    // the nonseparable modes and alpha-only bitmaps are unobserved there.
-    private func requireSupported(_ mode: BlendOperation, _ operation: String) {
-        switch mode {
-        case .normal, .copy: return
-        case .hue, .saturation, .color, .luminosity:
-            guard storedBitsPerPixel == 32 else { nashiUnimplemented(operation) }
-        default:
-            guard storedAlphaInfo != .alphaOnly else { nashiUnimplemented(operation) }
+    // Gray bitmaps composite their one color component like a channel of color.
+    // Alpha-only bitmaps are unobserved, and so are the nonseparable modes on gray
+    // with skipped alpha, in a layer or ending one.
+    private func requireSupported(_ mode: BlendOperation, _ operation: String, endingLayer: Bool = false) {
+        guard mode != .normal && mode != .copy else { return }
+        guard storedAlphaInfo != .alphaOnly else { nashiUnimplemented(operation) }
+        guard !mode.isNonseparable || storedBitsPerPixel == 32 ||
+              (!endingLayer && layers.isEmpty && (storedAlphaInfo == .none || storedAlphaInfo == .premultipliedLast)) else {
+            nashiUnimplemented(operation)
         }
     }
 
@@ -428,7 +428,11 @@ public final class CGContext: Hashable {
                     let amount = Self.coverageProduct(coverage[index], state.clip?[index] ?? 255)
                     guard amount != 0 else { continue }
                     composite(at: row * drawingStride + x * drawingPixelBytes, channels: channels) {
-                        mode.composite(source: source, destination: $0, coverage: Double(amount) / 255, levels: 255)
+                        if mode.isNonseparable && drawingPixelBytes == 2 {
+                            return BlendOperation.compositeNonseparableGrayAlpha(
+                                source: source, destination: $0, coverage: Double(amount) / 255)
+                        }
+                        return mode.composite(source: source, destination: $0, coverage: Double(amount) / 255, levels: 255)
                     }
                 }
             }
@@ -657,7 +661,7 @@ public final class CGContext: Hashable {
         let pixelBytes = drawingPixelBytes
         let channels = drawingChannels
         let mode = blendOperation
-        requireSupported(mode, "CGContext.endTransparencyLayer()")
+        requireSupported(mode, "CGContext.endTransparencyLayer()", endingLayer: true)
         for row in 0..<pixelHeight {
             for x in 0..<pixelWidth {
                 var coverage = state.clip?[row * pixelWidth + x] ?? 255

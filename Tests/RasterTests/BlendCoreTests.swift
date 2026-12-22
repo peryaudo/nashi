@@ -142,6 +142,19 @@ final class BlendCoreTests: XCTestCase {
                     .init(0.125, 0.5, 0, 0.625), "destinationOver")
     }
 
+    func testNonseparableGrayAlpha() {
+        let source = BlendPixel(0.25, 0.25, 0.25, 0.5)
+        let destination = BlendPixel(0.5, 0.5, 0.5, 0.5)
+        // Source color times destination alpha, and destination alpha, each over
+        // the destination at the source's transparency.
+        assertPixel(BlendOperation.compositeNonseparableGrayAlpha(source: source, destination: destination, coverage: 1),
+                    .init(0.375, 0.375, 0.375, 0.75), "full coverage")
+        assertPixel(BlendOperation.compositeNonseparableGrayAlpha(source: source, destination: destination, coverage: 0.5),
+                    .init(0.4375, 0.4375, 0.4375, 0.625), "half coverage")
+        assertPixel(BlendOperation.compositeNonseparableGrayAlpha(source: .zero, destination: destination, coverage: 1),
+                    destination, "transparent source")
+    }
+
     func testCoverageAndAlphaLimits() {
         let source = BlendPixel(0.5, 0, 0, 0.5)
         let destination = BlendPixel(0, 0.5, 0, 0.5)
