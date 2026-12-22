@@ -11,15 +11,16 @@ Unattributed member references excluded: 716367.
 | Module | Attributed references | Top 95% references | Implemented references | Reference share | Implemented rows | Row share |
 |---|---:|---:|---:|---:|---:|---:|
 | Combine | 3070 | 2921 | 2872 | 98.3% | 26/28 | 92.8% |
+| CoreFoundation | 22 | 21 | 21 | 100.0% | 7/7 | 100.0% |
 | CoreGraphics | 15200 | 14476 | 14476 | 100.0% | 15/15 | 100.0% |
 | CoreText | 53 | 51 | 45 | 88.2% | 3/6 | 50.0% |
 | Dispatch | 0 | 0 | 0 | N/A | 0/0 | N/A |
-| Foundation | 76342 | 72530 | 72530 | 100.0% | 190/190 | 100.0% |
+| Foundation | 76348 | 72558 | 72558 | 100.0% | 191/191 | 100.0% |
 | ImageIO | 171 | 163 | 105 | 64.4% | 14/20 | 70.0% |
 | QuartzCore | 47 | 45 | 45 | 100.0% | 4/4 | 100.0% |
 | SwiftData | 447 | 425 | 389 | 91.5% | 15/21 | 71.4% |
 | SwiftUI | 73540 | 69891 | 17672 | 25.2% | 25/98 | 25.5% |
-| UIKit | 28625 | 27197 | 16898 | 62.1% | 68/170 | 40.0% |
+| UIKit | 28625 | 27197 | 17476 | 64.2% | 84/170 | 49.4% |
 | UserNotifications | 404 | 384 | 247 | 64.3% | 6/13 | 46.1% |
 
 ## Combine
@@ -30,6 +31,12 @@ Unimplemented rows in the top 95% (2).
 |---|---|---:|---|
 | Publishers.Notification | types | 38 | No area: no api-docs entry |
 | Publishers.Notification.dataUpdated | members | 11 | No area: no api-docs entry |
+
+## CoreFoundation
+
+Unimplemented rows in the top 95% (0).
+
+None.
 
 ## CoreGraphics
 
@@ -173,7 +180,7 @@ Unimplemented rows in the top 95% (73).
 
 ## UIKit
 
-Unimplemented rows in the top 95% (102).
+Unimplemented rows in the top 95% (86).
 
 | Reference | Kind | Count | Cause |
 |---|---|---:|---|
@@ -198,7 +205,6 @@ Unimplemented rows in the top 95% (102).
 | UIScreen | types | 137 | UIKit/UIScreen: area is not listed in conformance/TARGET_AREAS.txt |
 | UIScene | types | 129 | UIKit/UIScene: area is not listed in conformance/TARGET_AREAS.txt |
 | UIScreen.main | members | 126 | UIKit/UIScreen: area is not listed in conformance/TARGET_AREAS.txt |
-| UIBezierPath | types | 116 | UIKit/UIBezierPath: its compile probe UIKit/UIBezierPath/compile_type_UIBezierPath is not listed in conformance/PASSING.txt |
 | UIView.animate(withDuration:) | members | 114 | UIKit/UIView: an unimplemented trap names UIView.animate(withDuration:animations:)<br>UIKit/UIView: an unimplemented trap names UIView.animate(withDuration:animations:completion:)<br>UIKit/UIView: an unimplemented trap names UIView.animate(withDuration:delay:options:animations:completion:)<br>UIKit/UIView: an unimplemented trap names UIView.animate(withDuration:delay:usingSpringWithDamping:initialSpringVelocity:options:animations:completion:) |
 | UIImpactFeedbackGenerator | types | 101 | UIKit/UIImpactFeedbackGenerator: area is not listed in conformance/TARGET_AREAS.txt |
 | UIImpactFeedbackGenerator.init(style:) | members | 95 | UIKit/UIImpactFeedbackGenerator: an unimplemented trap names UIImpactFeedbackGenerator.init(style:)<br>UIKit/UIImpactFeedbackGenerator: area is not listed in conformance/TARGET_AREAS.txt |
@@ -206,15 +212,12 @@ Unimplemented rows in the top 95% (102).
 | UIControl.Event | types | 76 | No area: no api-docs entry |
 | UIBarButtonItem.init(image:style:target:action:) | members | 74 | No area: no api-docs entry |
 | UIEvent | types | 70 | UIKit/UIEvent: area is not listed in conformance/TARGET_AREAS.txt |
-| UIGraphicsImageRenderer | types | 69 | UIKit/UIGraphicsImageRenderer: its compile probe UIKit/UIGraphicsImageRenderer/compile_type_UIGraphicsImageRenderer is not listed in conformance/PASSING.txt |
 | UITouch | types | 63 | UIKit/UITouch: area is not listed in conformance/TARGET_AREAS.txt |
 | UIUserInterfaceStyle | types | 62 | UIKit/UITraitCollection: area is not listed in conformance/TARGET_AREAS.txt<br>UIKit/UITraitCollection: its compile probe UIKit/TraitStyleInventory/compile_type_UIUserInterfaceStyle is not listed in conformance/PASSING.txt |
 | UIGestureRecognizerDelegate | types | 61 | UIKit/UIGestureRecognizerDelegate: area is not listed in conformance/TARGET_AREAS.txt |
 | UIApplication.didEnterBackgroundNotification | members | 60 | No area: no api-docs entry |
 | UIBarButtonItem.init(barButtonSystemItem:target:action:) | members | 59 | No area: no api-docs entry |
-| UIBezierPath.init(roundedRect:cornerRadius:) | members | 58 | UIKit/UIBezierPath: its compile probe UIKit/UIBezierPath/compile_UIBezierPath_init_roundedRect_cornerRadius is not listed in conformance/PASSING.txt |
 | UIApplication.willEnterForegroundNotification | members | 57 | No area: no api-docs entry |
-| UIGraphicsImageRenderer.init(size:) | members | 50 | UIKit/UIGraphicsImageRenderer: its compile probe UIKit/UIGraphicsImageRenderer/compile_UIGraphicsImageRenderer_init_size is not listed in conformance/PASSING.txt |
 | UINavigationBarAppearance | types | 45 | UIKit/UINavigationBarAppearance: area is not listed in conformance/TARGET_AREAS.txt |
 | UITextFieldDelegate | types | 44 | UIKit/UITextFieldDelegate: area is not listed in conformance/TARGET_AREAS.txt |
 | UIView.animate(withDuration:delay:options:) | members | 44 | UIKit/UIView: an unimplemented trap names UIView.animate(withDuration:delay:options:animations:completion:)<br>UIKit/UIView: an unimplemented trap names UIView.animate(withDuration:delay:usingSpringWithDamping:initialSpringVelocity:options:animations:completion:) |
@@ -234,15 +237,9 @@ Unimplemented rows in the top 95% (102).
 | UIView.animate(withDuration:delay:options:animations:completion:) | members | 33 | UIKit/UIView: an unimplemented trap names UIView.animate(withDuration:delay:options:animations:completion:) |
 | UIImage.init(contentsOfFile:) | members | 32 | UIKit/UIImage: an unimplemented trap names UIImage.init(contentsOfFile:) |
 | UIScene.ConnectionOptions | types | 32 | UIKit/UIScene: area is not listed in conformance/TARGET_AREAS.txt |
-| UIGraphicsEndImageContext | types | 31 | UIKit/UIGraphicsImageRenderer: its compile probe UIKit/UIGraphicsImageRenderer/compile_UIGraphicsEndImageContext is not listed in conformance/PASSING.txt |
-| UIGraphicsEndImageContext.init() | members | 31 | UIKit/UIGraphicsImageRenderer: its compile probe UIKit/UIGraphicsImageRenderer/compile_UIGraphicsEndImageContext is not listed in conformance/PASSING.txt |
-| UIGraphicsGetImageFromCurrentImageContext | types | 31 | UIKit/UIGraphicsImageRenderer: its compile probe UIKit/UIGraphicsImageRenderer/compile_UIGraphicsGetImageFromCurrentImageContext is not listed in conformance/PASSING.txt |
-| UIGraphicsGetImageFromCurrentImageContext.init() | members | 31 | UIKit/UIGraphicsImageRenderer: its compile probe UIKit/UIGraphicsImageRenderer/compile_UIGraphicsGetImageFromCurrentImageContext is not listed in conformance/PASSING.txt |
 | UIApplication.willResignActiveNotification | members | 30 | UIKit/UIApplication: area is not listed in conformance/TARGET_AREAS.txt |
 | UISceneConfiguration | types | 30 | UIKit/UISceneConfiguration: area is not listed in conformance/TARGET_AREAS.txt |
 | UIView.animate(withDuration:animations:completion:) | members | 29 | UIKit/UIView: an unimplemented trap names UIView.animate(withDuration:animations:completion:) |
-| UIGraphicsBeginImageContextWithOptions | types | 26 | UIKit/UIGraphicsImageRenderer: its compile probe UIKit/UIGraphicsImageRenderer/compile_UIGraphicsBeginImageContextWithOptions is not listed in conformance/PASSING.txt |
-| UIGraphicsBeginImageContextWithOptions.init(_:_:_:) | members | 26 | UIKit/UIGraphicsImageRenderer: its compile probe UIKit/UIGraphicsImageRenderer/compile_UIGraphicsBeginImageContextWithOptions is not listed in conformance/PASSING.txt |
 | UIResponder.keyboardWillHideNotification | members | 26 | UIKit/UIResponder: area is not listed in conformance/TARGET_AREAS.txt |
 | UIView.performWithoutAnimation() | members | 26 | UIKit/UIView: an unimplemented trap names UIView.performWithoutAnimation(_:) |
 | UIApplication.openSettingsURLString | members | 25 | UIKit/UIApplication: an unimplemented trap names UIApplication.openSettingsURLString<br>UIKit/UIApplication: area is not listed in conformance/TARGET_AREAS.txt |
@@ -251,7 +248,6 @@ Unimplemented rows in the top 95% (102).
 | UIScrollView.init() | members | 24 | UIKit/UIScrollView: an unimplemented trap names UIScrollView.init(coder:) |
 | UIApplicationDelegate | types | 23 | UIKit/UIApplicationDelegate: area is not listed in conformance/TARGET_AREAS.txt |
 | UITraitCollection.init(userInterfaceStyle:) | members | 23 | UIKit/UITraitCollection: area is not listed in conformance/TARGET_AREAS.txt<br>UIKit/UITraitCollection: its compile probe UIKit/TraitStyleInventory/compile_UITraitCollection_init_userInterfaceStyle is not listed in conformance/PASSING.txt |
-| UIBezierPath.init(rect:) | members | 22 | UIKit/UIBezierPath: its compile probe UIKit/UIBezierPath/compile_UIBezierPath_init_rect is not listed in conformance/PASSING.txt |
 | UIControl.State | types | 21 | No area: no api-docs entry |
 | UIView.animate(withDuration:delay:options:animations:) | members | 21 | UIKit/UIView: an unimplemented trap names UIView.animate(withDuration:delay:options:animations:completion:)<br>UIKit/UIView: an unimplemented trap names UIView.animate(withDuration:delay:usingSpringWithDamping:initialSpringVelocity:options:animations:completion:) |
 | UIImage.init(imageLiteralResourceName:) | members | 20 | UIKit/UIImage: an unimplemented trap names UIImage.init(imageLiteralResourceName:) |
@@ -259,19 +255,14 @@ Unimplemented rows in the top 95% (102).
 | UITextField.lens | members | 20 | No area: no api-docs entry |
 | UIWindowSceneDelegate | types | 20 | UIKit/UIWindowSceneDelegate: area is not listed in conformance/TARGET_AREAS.txt |
 | UIBarButtonItem.lens | members | 19 | No area: no api-docs entry |
-| UIGraphicsGetCurrentContext | types | 19 | UIKit/UIGraphicsImageRenderer: its compile probe UIKit/UIGraphicsImageRenderer/compile_UIGraphicsGetCurrentContext is not listed in conformance/PASSING.txt |
-| UIGraphicsGetCurrentContext.init() | members | 19 | UIKit/UIGraphicsImageRenderer: its compile probe UIKit/UIGraphicsImageRenderer/compile_UIGraphicsGetCurrentContext is not listed in conformance/PASSING.txt |
 | UINotificationFeedbackGenerator.init() | members | 19 | UIKit/UINotificationFeedbackGenerator: an unimplemented trap names UINotificationFeedbackGenerator.init()<br>UIKit/UINotificationFeedbackGenerator: area is not listed in conformance/TARGET_AREAS.txt |
 | UIImage.SymbolConfiguration.init(weight:) | members | 18 | No area: no api-docs entry |
 | UITextAutocapitalizationType | types | 18 | UIKit/UITextAutocapitalizationType: area is not listed in conformance/TARGET_AREAS.txt |
 | UIBackgroundFetchResult | types | 17 | UIKit/UIBackgroundFetchResult: area is not listed in conformance/TARGET_AREAS.txt |
-| UIBezierPath.init() | members | 17 | UIKit/UIBezierPath: its compile probe UIKit/UIBezierPath/compile_UIBezierPath_init is not listed in conformance/PASSING.txt |
 | UIImage.SymbolConfiguration.init(pointSize:weight:) | members | 17 | No area: no api-docs entry |
 | UIOpenURLContext | types | 17 | UIKit/UIOpenURLContext: area is not listed in conformance/TARGET_AREAS.txt |
 | UITextView.init() | members | 17 | UIKit/UITextView: an unimplemented trap names UITextView.init(coder:)<br>UIKit/UITextView: an unimplemented trap names UITextView.init(frame:)<br>UIKit/UITextView: area is not listed in conformance/TARGET_AREAS.txt |
 | UIControl.Event.editingChanged | members | 16 | No area: no api-docs entry |
-| UIGraphicsImageRenderer.init(size:format:) | members | 16 | UIKit/UIGraphicsImageRenderer: its compile probe UIKit/UIGraphicsImageRenderer/compile_UIGraphicsImageRenderer_init_size_format is not listed in conformance/PASSING.txt |
-| UIGraphicsImageRendererFormat | types | 16 | UIKit/UIGraphicsImageRenderer: its compile probe UIKit/UIGraphicsImageRenderer/compile_type_UIGraphicsImageRendererFormat is not listed in conformance/PASSING.txt |
 | UIImage.SymbolConfiguration.init(paletteColors:) | members | 16 | No area: no api-docs entry |
 | UIImage.init(named:in:with:) | members | 16 | UIKit/UIImage: an unimplemented trap names UIImage.init(named:in:with:) |
 | UINavigationControllerDelegate | types | 16 | UIKit/UINavigationControllerDelegate: area is not listed in conformance/TARGET_AREAS.txt |
