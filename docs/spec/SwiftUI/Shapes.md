@@ -191,6 +191,10 @@ The public goldens record the answers above.
   The custom shape records its local path rectangle at mount and on the
   changed style, and no new path rectangle on the equal-input update.
 
+`path_contains_earlier_open` (awaiting the oracle) asks `Path.contains(_:eoFill:)` about an open
+triangle followed by a move and a rectangle, to see whether it omits the earlier closing edge as
+[CGPath](../CoreGraphics/CGPath.md) records for `CGPath.contains`.
+
 ## Not probed: hit testing
 
 No probe can deliver a touch in the oracle's host app ([TouchEvents](../UIKit/TouchEvents.md), [Controls](Controls.md)). A probe of the modifier sees the layout only. What would settle the rest is a real tap from outside of the process, by XCUITest, with a counter on
