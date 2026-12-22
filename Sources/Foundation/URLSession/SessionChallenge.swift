@@ -71,8 +71,6 @@ internal struct ChallengeClientThread: @unchecked Sendable {
     /// A delegate's answer, other than cancellation, which is the task's.
     func answer(_ challenge: URLAuthenticationChallenge, disposition: URLSession.AuthChallengeDisposition,
                 credential: URLCredential?) {
-        // No sender call was recorded for a challenge with both (memo, U2).
-        if challenge.failureResponse != nil && challenge.error != nil { return }
         switch disposition {
         case .useCredential:
             if let credential {
@@ -92,16 +90,24 @@ internal struct ChallengeClientThread: @unchecked Sendable {
 
     private func use(_ credential: URLCredential, for challenge: URLAuthenticationChallenge) {
         let credential = credential.instanceCopy()
-        loop.perform { challenge.sender?.use(credential, for: challenge) }
+        tell(about: challenge) { $0.use(credential, for: challenge) }
     }
 
     private func performDefaultHandling(_ challenge: URLAuthenticationChallenge) {
-        loop.perform {
-            guard let sender = challenge.sender else { return }
+        tell(about: challenge) { sender in
             guard let perform = sender.performDefaultHandling else {
                 preconditionFailure("The challenge's sender has to implement performDefaultHandling(for:)")
             }
             perform(challenge)
+        }
+    }
+
+    /// The sender of a challenge with a failure response is told nothing (memo, U2).
+    private func tell(about challenge: URLAuthenticationChallenge,
+                      _ call: @escaping @Sendable (any URLAuthenticationChallengeSender) -> Void) {
+        guard challenge.failureResponse == nil else { return }
+        loop.perform {
+            if let sender = challenge.sender { call(sender) }
         }
     }
 }

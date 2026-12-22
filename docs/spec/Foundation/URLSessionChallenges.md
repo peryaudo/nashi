@@ -105,9 +105,14 @@ Delivery
   `previousFailureCount`, the failure response's status and the error's domain and code are the
   protocol's, and the response is another object. `sender` is not `nil`, and neither the
   protocol's object nor of its class. Without a proposed credential it stays `nil`.
-  (`given_challenge_all_fields`, `given_challenge_without_proposed`) For a challenge with both a
-  failure response and an error, `given_challenge_all_fields` records no sender call although the
-  delegate answered `useCredential`; the load succeeds.
+  (`given_challenge_all_fields`, `given_challenge_without_proposed`)
+- A challenge with a `failureResponse` gets no sender call, and the load the protocol completes
+  succeeds. This holds for `useCredential` with and without a credential,
+  `performDefaultHandling` and `rejectProtectionSpace` with and without a proposed credential,
+  and a delegate with no challenge method. An `error` without a response changes nothing:
+  `useCredential` calls `use(_:for:)`. (`single_failure_field_use_credential`,
+  `failed_attempt_other_answers`, `given_challenge_all_fields`) The sender calls under U3 to U16
+  are for challenges without a failure response.
 
 Answers to the sender. A sender call gets the protocol's challenge instance, on the thread that
 made the client call.
@@ -194,12 +199,13 @@ sender show that call for both of these answers without a proposed credential, a
 
 ## Not probed
 
-- A challenge with a failure response and no error, or an error and no failure response. Nashi
-  calls the sender, as documented (D3, D5); only both together suppress it (U2). The inputs that
-  would settle it are each alone, with each disposition, with and without a delegate method.
-- With both a failure response and an error: dispositions other than `useCredential`, and the
-  default handling of a delegate that has no method. Nashi calls no sender method for any
-  delegate's answer but cancellation, and applies U8 without a delegate method.
+- A challenge with a `failureResponse` under `cancelAuthenticationChallenge`: Nashi cancels the
+  task as in U5. `cancelAuthenticationChallenge` with such a challenge and the task's error would
+  settle it.
+- A challenge with a `failureResponse` and a proposed credential, and a delegate with no
+  challenge method: Nashi calls no sender method, as with every other answer for such a challenge.
+- A challenge with only an `error` under answers other than `useCredential` with a credential:
+  Nashi answers it as a challenge without one.
 - A delegate with both forms of one method: Nashi calls the completion-handler form.
 - A delegate that uses the given challenge's `sender` (D7): Nashi stops with
   `nashiUnimplemented`.
