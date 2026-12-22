@@ -479,6 +479,11 @@ Remaining questions beyond the observations above; each point names inputs that 
   1000 composites as under `normal`, as `CoreGraphics/BlendModes/invalid_mode_*` record for other
   drawing. Inputs: an opaque and a translucent image over an opaque and a translucent backdrop,
   sampled inside and outside the rectangle.
+- **Unnamed qualities.** Which filter an enlarged or reduced draw takes under the raw value -1, 5
+  or 100. Inputs: the sources of the first point, recorded as whole rows.
+- **Layer images outside the observed cases.** `CALayer.render(in:)` of a layer's contents into a
+  context under `multiply` or `sourceIn` over an opaque backdrop, and of a blurred layer through a
+  context scaled by 2 or translated by half a point, recorded as whole rows.
 - **Blend modes into skip-alpha bitmaps.** What an image drawn under a mode other than `normal` and
   `copy` gives in a `noneSkipFirst` or `noneSkipLast` context, and so whether the unused fourth byte
   counts as destination alpha. Inputs: an opaque and a translucent image under `multiply`,
