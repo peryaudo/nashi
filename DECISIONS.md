@@ -1693,3 +1693,10 @@ expression is compiled in Foundation to reuse the overlay's locale-aware search.
 - Decision: `Foundation` declares `CFArray = NSArray`; `CoreText` and `ImageIO` show that declaration and drop their own. `CoreGraphics` lies below `Foundation` and cannot name the type, so its initializer is generic over a `Sequence` and checks that each element is a `CGColor`.
 - Rejected: `CFArray = [AnyHashable]` in `CoreGraphics` (the goldens of `CoreText/LineMeasure/object_equality` record equal hashes for equal arrays of lines that hash differently); the initializer in `Foundation` (the inventory and area of the member are `CoreGraphics`').
 - Cost: a caller can also pass a Swift array without the cast, which iOS refuses to compile.
+
+## ADR-0293 — The callbacks of `CGPattern` are plain Swift function types
+
+- Purpose: record why the two type aliases differ from `api-docs/CoreGraphics.json`, which gives `@convention(c)` from the compiler diagnostics of `CoreGraphics/Patterns`.
+- Situation: on Linux a function type with a Swift class parameter cannot be `@convention(c)` (no Objective-C interop). `@convention(thin)` compiles, but the toolchain's IR generation aborts on a thin callback whose body holds a large value such as `CGAffineTransform`.
+- Decision: both aliases are ordinary function types. `CGPatternCallbacks` keeps the code pointer alone, so it is `BitwiseCopyable` as on iOS; a closure with captures, which iOS rejects at compile time, traps when stored.
+- Rejected: a C type in place of `CGContext` (the callback calls the class's members); thin functions (compiler abort).

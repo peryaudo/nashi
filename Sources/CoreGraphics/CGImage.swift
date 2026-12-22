@@ -62,6 +62,8 @@ public final class CGImage: Hashable, @unchecked Sendable {
         return provider.length.map { $0 >= prefix + row } ?? true
     }
     public convenience init?(width: Int, height: Int, bitsPerComponent: Int, bitsPerPixel: Int, bytesPerRow: Int, space: CGColorSpace, bitmapInfo: CGBitmapInfo, provider: CGDataProvider, decode: UnsafePointer<CGFloat>?, shouldInterpolate: Bool, intent: CGColorRenderingIntent) {
+        // An image in a pattern space is not observed.
+        if space.model == .pattern { nashiUnimplemented("CGImage.init(width:height:bitsPerComponent:bitsPerPixel:bytesPerRow:space:bitmapInfo:provider:decode:shouldInterpolate:intent:)") }
         let alpha = bitmapInfo.rawValue & 31
         let format = bitmapInfo.rawValue & 983040
         let components = space.numberOfComponents + (alpha == 0 ? 0 : 1)
@@ -110,6 +112,7 @@ public final class CGImage: Hashable, @unchecked Sendable {
         return result
     }
     public func copy(colorSpace: CGColorSpace) -> CGImage? {
+        if colorSpace.model == .pattern { nashiUnimplemented("CGImage.copy(colorSpace:)") }
         guard !isMask, colorSpace.numberOfComponents == self.colorSpace?.numberOfComponents else { return nil }
         if colorSpace == self.colorSpace { return self }
         let result = duplicate(space: colorSpace, width: width, height: height, stride: bytesPerRow, provider: dataProvider!)

@@ -14913,6 +14913,28 @@
       "url": "https://developer.apple.com/documentation/corefoundation/cfindex",
       "area": "CoreGraphics/CGColor",
       "compileProbe": "CoreText/LineMeasure/compile_typealias_CFIndex"
+    },
+    {
+      "name": "CGPattern.==(_:_:)",
+      "kind": "operator",
+      "declaration": "static func == (lhs: CGPattern, rhs: CGPattern) -> Bool",
+      "requirementOf": "Equatable",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swift/equatable/==(_:_:)",
+      "area": "CoreGraphics/Patterns",
+      "compileProbe": "CoreGraphics/Patterns/compile_conformances_CGPattern"
+    },
+    {
+      "name": "CGPattern.hash(into:)",
+      "kind": "method",
+      "declaration": "func hash(into hasher: inout Hasher)",
+      "requirementOf": "Hashable",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swift/hashable/hash(into:)",
+      "area": "CoreGraphics/Patterns",
+      "compileProbe": "CoreGraphics/Patterns/compile_conformances_CGPattern"
     }
   ]
 }

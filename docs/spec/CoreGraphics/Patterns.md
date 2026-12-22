@@ -2,8 +2,8 @@
 # CoreGraphics/Patterns
 
 Spec memo for `CGPattern`, its callbacks and tiling modes, and the members of `CGContext`,
-`CGColorSpace` and `CGColor` that paint with one (PROMPT.md §7.6 step 2, a baseline area: nothing
-under `Sources/`). Documentation statements are own-words summaries of the cited pages. The public oracle goldens are recorded below.
+`CGColorSpace` and `CGColor` that paint with one (PROMPT.md §7.6 step 2; implemented in
+`Sources/CoreGraphics/Pattern.swift`). Documentation statements are own-words summaries of the cited pages. The public oracle goldens are recorded below.
 
 ## Sources
 
@@ -39,9 +39,9 @@ from [BlendModes.md](BlendModes.md), and of colors from [CGColor.md](CGColor.md)
 
 ## Scope
 
-The 29 entries of `api-docs/CoreGraphics.json` with `"area": "CoreGraphics/Patterns"`: `CGPattern`,
+The 31 entries of `api-docs/CoreGraphics.json` with `"area": "CoreGraphics/Patterns"`: `CGPattern`,
 `CGPatternTiling` and `CGPatternCallbacks` with all the members their pages list, the two callback
-type aliases, `CGColorSpace.init(patternBaseSpace:)`,
+type aliases, the `==` and `hash(into:)` of `CGPattern`, `CGColorSpace.init(patternBaseSpace:)`,
 `CGColor.init(patternSpace:pattern:components:)` and `CGColor.pattern`.
 
 This area also specifies the behavior of five methods of `CGContext` (`setFillPattern`,
@@ -71,7 +71,7 @@ their data through `info`. The U3 oracle compiler diagnostics establish that bot
 are C-convention function pointers, as now recorded in the API inventory.
 Components and callbacks are passed as pointers (`&callbacks`, an array).
 
-**Compile probes.** Each of the 29 Patterns entries names its probe in `compileProbe`; the conformances
+**Compile probes.** Each of the 31 Patterns entries names its probe in `compileProbe`; the conformances
 of a type share the probe `compile_conformances_<Type>`. The five additional `compile_CGContext_*`
 probes here exercise the methods whose entries name compile probes in `CoreGraphics/CGContext`.
 
@@ -373,6 +373,20 @@ are zero. These results describe the observed inputs.
   even though the separately created patterns themselves compare unequal (U7)
   (`color_copy_alpha_colored`, `color_copy_alpha_stencil`, `color_equality`, `pattern_equality`).
 
+## How Nashi paints a pattern
+
+Inferred from the observations above; only what they show is established.
+
+- One cell is drawn by the callback and repeated on the device lattice. The cell is one period,
+  from the bounds' origin, the larger of the bounds and the step on each axis (U10, U13).
+- In both constant-spacing modes the step vectors are rounded to whole pixels and the cell is
+  distorted to match; the ten-pixel period and the 206/255 pixel of U14–U16 are what this gives for a
+  step of 10.4. In `noDistortion` the cell keeps its size and each position is rounded.
+- The lattice of one paint is composited as one group with the pattern's and the context's alpha,
+  clip and blend mode (U29, U35, U37).
+- A stencil's cell starts in the stencil color (U31, U40); the line width of the painting context
+  reaches the cell (U37); a pattern set inside a cell takes the cell's space as its default space (U41).
+
 ## Not probed
 
 The following questions remain outside the recorded answers; the inputs named would settle them.
@@ -390,6 +404,15 @@ The following questions remain outside the recorded answers; the inputs named wo
 - CMYK, Lab, extended and wide-gamut base spaces: U31 in each, after `CoreGraphics/ColorSpaces`.
 - Text, images used as masks, and shadows painted with or over a pattern: they belong to areas that come later.
 - Drawing with one pattern from several threads.
+
+- The rounding of the steps under a rotation or shear, and the positions `noDistortion` picks:
+  whole bitmaps of a turned lattice with steps of 10.4.
+- A fractional lattice origin (a phase of (0.5, 0.5), a translation of 0.25): whether abutting cells
+  show a seam; whole rows of alpha.
+- Which callback settings besides the line width reach the cell: cap, join, dash, antialiasing.
+- A pattern in a UIKit renderer context or a layer's background color: where its lattice starts.
+- `baseColorSpace`, `supportsOutput` and `isWideGamutRGB` of a pattern space; a pattern space with no
+  pattern under `copy`.
 
 No answer of this area is a table over a domain that must be recorded whole; the raw values of U1 are
 complete with the three cases and the three unnamed numbers.

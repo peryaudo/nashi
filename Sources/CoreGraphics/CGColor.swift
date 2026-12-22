@@ -7,6 +7,7 @@ internal import NashiRuntime
 public final class CGColor: @unchecked Sendable, Hashable {
     private let space: CGColorSpace
     private let values: [CGFloat]
+    public let pattern: CGPattern?
 
     private static func clamp(_ value: CGFloat) -> CGFloat {
         if value < 0 { return 0 }
@@ -14,8 +15,9 @@ public final class CGColor: @unchecked Sendable, Hashable {
         return value
     }
 
-    private init(space: CGColorSpace, values: [CGFloat], clamp: Bool = true) {
+    private init(space: CGColorSpace, values: [CGFloat], clamp: Bool = true, pattern: CGPattern? = nil) {
         self.space = space
+        self.pattern = pattern
         self.values = clamp ? Self.stored(values, in: space) : values
     }
 
@@ -40,7 +42,26 @@ public final class CGColor: @unchecked Sendable, Hashable {
         }
     }
 
+    // U57: a space that does not suit the pattern is replaced by one that does,
+    // a gray one for a stencil, which is then black.
+    public convenience init?(patternSpace space: CGColorSpace, pattern: CGPattern,
+                             components: UnsafePointer<CGFloat>) {
+        guard space.model == .pattern else { return nil }
+        if pattern.isColored {
+            let own = space.baseColorSpace == nil ? space : CGColorSpace(patternBaseSpace: nil)!
+            self.init(space: own, values: [Self.clamp(components[0])], clamp: false, pattern: pattern)
+        } else if let base = space.baseColorSpace {
+            let values = Array(UnsafeBufferPointer(start: components, count: base.numberOfComponents + 1))
+            self.init(space: space, values: Self.stored(values, in: base), clamp: false, pattern: pattern)
+        } else {
+            self.init(space: CGColorSpace(patternBaseSpace: CGColorSpaceCreateDeviceGray())!,
+                      values: [0, 1], clamp: false, pattern: pattern)
+        }
+    }
+
     public convenience init?(colorSpace space: CGColorSpace, components: UnsafePointer<CGFloat>) {
+        // A color of a pattern space without a pattern is not observed.
+        if space.model == .pattern { nashiUnimplemented("CGColor.init(colorSpace:components:)") }
         self.init(space: space, values: Array(UnsafeBufferPointer(start: components, count: space.numberOfComponents + 1)))
     }
 
@@ -69,7 +90,7 @@ public final class CGColor: @unchecked Sendable, Hashable {
 
     public func copy(alpha: CGFloat) -> CGColor? {
         if alpha == self.alpha { return self }
-        return CGColor(space: space, values: Array(values.dropLast()) + [alpha], clamp: false)
+        return CGColor(space: space, values: Array(values.dropLast()) + [alpha], clamp: false, pattern: pattern)
     }
 
     private static func linear(_ value: Double, gray: Bool) -> Double {

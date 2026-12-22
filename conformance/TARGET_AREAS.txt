@@ -187,3 +187,4 @@ CoreFoundation/Basics
 CoreGraphics/BlendModes
 CoreGraphics/ClipMasks
 CoreGraphics/Gradients
+CoreGraphics/Patterns

@@ -314,7 +314,9 @@ extension CGContext {
         let plainSource = image.decode == nil && !image.bitmapInfo.contains(.floatComponents) &&
             (sampleSpace == CGColorSpaceCreateDeviceRGB() || sampleSpace?.name == CGColorSpace.sRGB ||
              sampleSpace == CGColorSpaceCreateDeviceGray() || sampleSpace?.name == CGColorSpace.genericGrayGamma2_2)
-        guard drawingPixelBytes == 4 || drawsGray, !forLayer || layerSamples && !drawsGray,
+        // A mask painted in a pattern is not observed.
+        guard !(image.isMask && !forLayer && fill.patternSpace != nil),
+              drawingPixelBytes == 4 || drawsGray, !forLayer || layerSamples && !drawsGray,
               !drawsGray || plainSource && [8, 16].contains(image.bitsPerComponent),
               let source = ImagePixels(image, paint: paint,
                                        toP3: storedColorSpace?.name == CGColorSpace.displayP3),

@@ -126,11 +126,13 @@ public final class CGColorSpace: @unchecked Sendable, Hashable, SharedInstanceIn
         case derived(Definition, Variant)   // an unnamed variant of a system space
         case indexed(base: CGColorSpace, table: [UInt8])
         case profile([UInt8])               // from any other ICC profile
+        case pattern(base: CGColorSpace?)
     }
 
     private enum Identity: Hashable {
         case system(String), recreatedLab(String), derived(String, Variant)
         case indexed(CGColorSpace, [UInt8]), profile([UInt8])
+        case pattern(CGColorSpace?)
     }
 
     // How CGColor treats components outside the unit range.
@@ -162,6 +164,7 @@ public final class CGColorSpace: @unchecked Sendable, Hashable, SharedInstanceIn
 
     public convenience init?(indexedBaseSpace baseSpace: CGColorSpace, last lastIndex: Int, colorTable: UnsafePointer<UInt8>) {
         guard baseSpace.model != .indexed, (0...255).contains(lastIndex) else { return nil }
+        if baseSpace.model == .pattern { nashiUnimplemented("CGColorSpace.init(indexedBaseSpace:last:colorTable:)") }
         let table = Array(UnsafeBufferPointer(start: colorTable, count: (lastIndex + 1) * baseSpace.numberOfComponents))
         self.init(.indexed(base: baseSpace, table: table), model: .indexed)
     }
@@ -186,12 +189,22 @@ public final class CGColorSpace: @unchecked Sendable, Hashable, SharedInstanceIn
         self.init(iccData: data)
     }
 
+    // U56: a pattern space cannot be the base of another.
+    public convenience init?(patternBaseSpace baseSpace: CGColorSpace?) {
+        guard baseSpace?.model != .pattern else { return nil }
+        self.init(.pattern(base: baseSpace), model: .pattern)
+    }
+
     public var name: CFString? {
-        if case .system(let definition) = kind { return definition.name }
-        return nil
+        switch kind {
+        case .system(let definition): return definition.name
+        case .pattern(nil): return "kCGColorSpaceColoredPattern"
+        default: return nil
+        }
     }
 
     public var numberOfComponents: Int {
+        if case .pattern(let base) = kind { return base?.numberOfComponents ?? 0 }
         switch model {
         case .rgb, .lab, .XYZ: return 3
         case .cmyk: return 4
@@ -200,8 +213,11 @@ public final class CGColorSpace: @unchecked Sendable, Hashable, SharedInstanceIn
     }
 
     public var baseColorSpace: CGColorSpace? {
-        if case .indexed(let base, _) = kind { return base }
-        return nil
+        switch kind {
+        case .indexed(let base, _): return base
+        case .pattern(let base): return base
+        default: return nil
+        }
     }
 
     public var colorTable: [UInt8]? {
@@ -217,7 +233,7 @@ public final class CGColorSpace: @unchecked Sendable, Hashable, SharedInstanceIn
             bytes = ICCProfile.bytes(of: definition)
         case .recreated(let definition): bytes = ICCProfile.bytes(of: definition)
         case .derived: nashiUnimplemented("CGColorSpace.copyICCData()")
-        case .indexed: return nil
+        case .indexed, .pattern: return nil
         case .profile(let profile): bytes = profile
         }
         return Data(bytes: bytes, count: bytes.count)
@@ -229,7 +245,7 @@ public final class CGColorSpace: @unchecked Sendable, Hashable, SharedInstanceIn
         switch kind {
         case .system, .recreated, .derived: return true
         case .indexed: return false
-        case .profile: nashiUnimplemented("CGColorSpace.supportsOutput")
+        case .profile, .pattern: nashiUnimplemented("CGColorSpace.supportsOutput")
         }
     }
 
@@ -240,7 +256,7 @@ public final class CGColorSpace: @unchecked Sendable, Hashable, SharedInstanceIn
         case .derived(let definition, let variant):
             return definition.wide || variant != .linearized && model == .rgb
         case .indexed: return false
-        case .profile: nashiUnimplemented("CGColorSpace.isWideGamutRGB")
+        case .profile, .pattern: nashiUnimplemented("CGColorSpace.isWideGamutRGB")
         }
     }
 
@@ -251,7 +267,7 @@ public final class CGColorSpace: @unchecked Sendable, Hashable, SharedInstanceIn
         case .indexed(let base, _):
             base.requireStandardBase(member)
             return nil
-        case .profile: nashiUnimplemented(member)
+        case .profile, .pattern: nashiUnimplemented(member)
         }
     }
 
@@ -275,7 +291,7 @@ public final class CGColorSpace: @unchecked Sendable, Hashable, SharedInstanceIn
         case .indexed(let base, _):
             base.requireStandardBase("CGColorSpaceUsesExtendedRange")
             return false
-        case .profile: nashiUnimplemented("CGColorSpaceUsesExtendedRange")
+        case .profile, .pattern: nashiUnimplemented("CGColorSpaceUsesExtendedRange")
         }
     }
 
@@ -283,7 +299,7 @@ public final class CGColorSpace: @unchecked Sendable, Hashable, SharedInstanceIn
         switch kind {
         case .profile: return .unknown
         case .system(let definition) where definition.transfer != nil: return .unknown
-        case .indexed: return .unit
+        case .indexed, .pattern: return .unit
         case .system, .recreated, .derived: return usesExtendedRange ? .unbounded : .unit
         }
     }
@@ -293,14 +309,14 @@ public final class CGColorSpace: @unchecked Sendable, Hashable, SharedInstanceIn
         switch kind {
         case .system(let definition): return definition.converts
         case .recreated(let definition): return definition.converts
-        case .derived, .indexed, .profile: return false
+        case .derived, .indexed, .profile, .pattern: return false
         }
     }
 
     var isLinear: Bool {
         switch kind {
         case .system(let definition), .recreated(let definition): return definition.linear
-        case .derived, .indexed, .profile: return false
+        case .derived, .indexed, .profile, .pattern: return false
         }
     }
 
@@ -309,7 +325,7 @@ public final class CGColorSpace: @unchecked Sendable, Hashable, SharedInstanceIn
         switch kind {
         case .system(let system): definition = system
         case .indexed: return nil
-        case .recreated, .derived, .profile: nashiUnimplemented(member)
+        case .recreated, .derived, .profile, .pattern: nashiUnimplemented(member)
         }
         let family = definition.family
         if family == .none { return nil }
@@ -328,7 +344,7 @@ public final class CGColorSpace: @unchecked Sendable, Hashable, SharedInstanceIn
         switch kind {
         case .system(let definition): return definition.standard.map(Self.system) ?? self
         case .recreated, .indexed, .derived(_, .linearized): return self
-        case .derived, .profile: nashiUnimplemented("CGColorSpaceCreateCopyWithStandardRange")
+        case .derived, .profile, .pattern: nashiUnimplemented("CGColorSpaceCreateCopyWithStandardRange")
         }
     }
 
@@ -341,6 +357,7 @@ public final class CGColorSpace: @unchecked Sendable, Hashable, SharedInstanceIn
         case .derived(let definition, let variant): return .derived(definition.name, variant)
         case .indexed(let base, let table): return .indexed(base, table)
         case .profile(let bytes): return .profile(bytes)
+        case .pattern(let base): return .pattern(base)
         }
     }
 

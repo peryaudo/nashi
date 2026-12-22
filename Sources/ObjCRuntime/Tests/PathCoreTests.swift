@@ -21,6 +21,20 @@ final class PathCoreTests: FrameworkTestCase {
         }
     }
 
+    func testBitmapPatterns() throws {
+        let target = try frameworks()
+        let programs = URL(fileURLWithPath: #filePath).deletingLastPathComponent().appendingPathComponent("Programs")
+        let program = try target.program("Patterns", in: programs)
+        try expectChecks(12, of: program)
+        try expectUnimplemented("CGPatternCallbacks.drawPattern", of: program, reaching: "capturing-draw")
+        try expectUnimplemented("CGPatternCallbacks.releaseInfo", of: program, reaching: "capturing-release")
+        for argument in ["nan-bounds", "infinite-bounds", "nan-matrix", "nan-step", "infinite-step",
+                         "tiny-step", "huge-cell", "nan-phase"] {
+            try expectUnimplemented("CGContext.setFillPattern(_:colorComponents:)", of: program,
+                                    reaching: argument)
+        }
+    }
+
     func testPathArithmetic() throws {
         let target = try frameworks()
         let work = try target.fresh("path-core")

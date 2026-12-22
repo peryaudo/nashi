@@ -5,14 +5,14 @@ internal import NashiRuntime
 
 extension CGContext {
     public func setStrokeColor(_ color: CGColor) {
-        state.stroke = paint(color, api: "CGContext.setStrokeColor(_:)")
+        replaceStroke(paint(color, api: "CGContext.setStrokeColor(_:)"))
     }
     public func setStrokeColor(gray: CGFloat, alpha: CGFloat) {
-        state.stroke = paint(gray: gray, alpha: alpha)
+        replaceStroke(paint(gray: gray, alpha: alpha))
     }
     public func setStrokeColor(red: CGFloat, green: CGFloat, blue: CGFloat, alpha: CGFloat) {
-        state.stroke = paint(red: red, green: green, blue: blue, alpha: alpha,
-                             api: "CGContext.setStrokeColor(red:green:blue:alpha:)")
+        replaceStroke(paint(red: red, green: green, blue: blue, alpha: alpha,
+                            api: "CGContext.setStrokeColor(red:green:blue:alpha:)"))
     }
 
     // Read by UIKit, whose renderer contexts stroke inside a rectangle.

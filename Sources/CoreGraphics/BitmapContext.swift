@@ -29,6 +29,9 @@ public final class CGContext: Hashable {
         var green: CGFloat = 0
         var blue: CGFloat = 0
         var alpha: CGFloat = 1
+        // Set while the current color space is a pattern space.
+        var patternSpace: CGColorSpace?
+        var pattern: CGPattern?
     }
 
     struct State {
@@ -49,9 +52,10 @@ public final class CGContext: Hashable {
         var imageClip: ImageClip?
         // ImageDrawing U3: the value is kept in a signed byte.
         var interpolationQuality: Int8 = 0
+        var patternPhase = CGSize.zero
     }
 
-    private struct TransparencyLayer {
+    struct TransparencyLayer {
         let storage: UnsafeMutableRawPointer
         // The layer rectangle's coverage, which also bounds the group composite.
         var mask: [UInt8]?
@@ -65,12 +69,14 @@ public final class CGContext: Hashable {
     private var unboundedPathRectangles: [UnboundedRectangle] = []
     var hasUnboundedPathRectangles: Bool { !unboundedPathRectangles.isEmpty }
     private var stack: [State] = []
-    private var layers: [TransparencyLayer] = []
+    var layers: [TransparencyLayer] = []
+    // The default user space, where the pattern matrix maps to.
+    var patternBase = CGAffineTransform.identity
     private var storage: UnsafeMutableRawPointer
     private var ownsStorage: Bool
     let pixelWidth: Int
     let pixelHeight: Int
-    private var storedBitsPerComponent: Int
+    private(set) var storedBitsPerComponent: Int
     private var storedBitsPerPixel: Int
     private var storedBytesPerRow: Int
     private(set) var storedColorSpace: CGColorSpace?
@@ -215,17 +221,18 @@ public final class CGContext: Hashable {
     }
 
     public func setFillColor(_ color: CGColor) {
-        state.fill = paint(color, api: "CGContext.setFillColor(_:)")
+        replaceFill(paint(color, api: "CGContext.setFillColor(_:)"))
     }
     public func setFillColor(gray: CGFloat, alpha: CGFloat) {
-        state.fill = paint(gray: gray, alpha: alpha)
+        replaceFill(paint(gray: gray, alpha: alpha))
     }
     public func setFillColor(red: CGFloat, green: CGFloat, blue: CGFloat, alpha: CGFloat) {
-        state.fill = paint(red: red, green: green, blue: blue, alpha: alpha,
-                           api: "CGContext.setFillColor(red:green:blue:alpha:)")
+        replaceFill(paint(red: red, green: green, blue: blue, alpha: alpha,
+                          api: "CGContext.setFillColor(red:green:blue:alpha:)"))
     }
     // A deferred or half-float bitmap keeps components outside the unit range.
     func paint(_ color: CGColor, api: String) -> Paint {
+        if color.colorSpace?.model == .pattern { return patternPaint(color, api: api) }
         let space = keepsExtendedColors ? CGColorSpace(name: CGColorSpace.extendedSRGB) : storedColorSpace
         guard let destination = space,
               let converted = color.converted(to: destination, intent: .defaultIntent, options: nil),
@@ -418,6 +425,10 @@ public final class CGContext: Hashable {
         }
         painted = true
         let coverage = rasterCoverage(shape.finiteContours, rule: rule, pathFill: pathFill)
+        if paint.patternSpace != nil && !clear {
+            drawPattern(paint, coverage: coverage)
+            return
+        }
         if storedBitsPerComponent == 16 && layers.isEmpty {
             guard clear || state.blend == .normal || state.blend == .copy else {
                 nashiUnimplemented("CGContext.setBlendMode(_:)")
@@ -681,7 +692,13 @@ public final class CGContext: Hashable {
         fillPath()
     }
     public func saveGState() { stack.append(state) }
-    public func restoreGState() { if let saved = stack.popLast() { state = saved } }
+    public func restoreGState() {
+        guard let saved = stack.popLast() else { return }
+        // As in replaceFill, a released pattern's callback finds the state written.
+        let old = state
+        state = saved
+        withExtendedLifetime(old) {}
+    }
     public func translateBy(x tx: CGFloat, y ty: CGFloat) { concatenate(CGAffineTransform(translationX: tx, y: ty)) }
     public func scaleBy(x sx: CGFloat, y sy: CGFloat) { concatenate(CGAffineTransform(scaleX: sx, y: sy)) }
     public func rotate(by angle: CGFloat) { concatenate(CGAffineTransform(rotationAngle: angle)) }
