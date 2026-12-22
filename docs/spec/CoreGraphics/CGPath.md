@@ -407,6 +407,9 @@ Boxes (U42–U44)
 - A quadratic written as a cubic keeps its extremum: for x and y controls 4, 266, 267.333..., 8
   the path box starts at 4 and has width bits `4068b029e71ec5ba`, against a control box of width
   263.333..., and the negated curve mirrors it (`bounds_cubic_raised_quadratic`, `_negated`).
+- Cubics whose leading derivative coefficient is about 1e-12 to 1e-4 of the linear one keep the
+  extremum near their middle; the goldens hold the path-box bits
+  (`bounds_cubic_leading_ratio_1e12`, `_1e10`, `_1e8`, `_1e6`, `_1e4`).
 - Both boxes include a final move, and a horizontal line has zero-height boxes
   (`bounds_final_move`, `bounds_horizontal_line`). The untransformed ellipse and rounded
   rectangle have the input box to sampled precision. The rotated rectangle has the
@@ -528,11 +531,10 @@ To compare the recordings with; none is an oracle answer.
   point. The observed cutoff lies between 1e-8 and 1e-7 radians. Sweeps below
   a quarter use a non-quarter cubic even 1e-9 below it.
 - Extremes of a curve: where the derivative of a coordinate is zero inside the segment.
-  The derivative can be formed from successive differences of the control points; evaluate the
-  resulting polynomial at its roots. The exact extent in `bounds_cubic_two_extrema` constrains
-  both root and polynomial evaluation rounding. Where the leading coefficient is rounding noise,
-  non-cancelling roots and repeated linear interpolation `p + t * (q - p)` account for the bits of
-  `bounds_cubic_raised_quadratic` and its negation, and of `arc_axis_crossing`.
+  The power form `((a t + b) t + c) t + d` with `c = 3 (p1 - p0)`, `b = 3 (p2 - p1) - c` and
+  `a = p3 - p0 - c - b`, the derivative's roots as `q / A` and `C / q`, and fused evaluation of both
+  coordinates at every root account for the path-box bits of the cubics recorded here, among them
+  `bounds_cubic_two_extrema`, the raised quadratics and the `bounds_cubic_leading_ratio_*` family.
 - Tangent arcs can place their cubic controls relative to their individual tangent endpoints.
   The quarter handle constant and the half-angle expression for partial sweeps account for the
   recorded control bits of `tangent_right_angle` and `tangent_obtuse`. Normalizing a rounded
@@ -846,10 +848,6 @@ Equality
 - Equality of a builder rectangle under a singular transform with its reported points drawn by
   hand: Nashi keeps them distinct, as under the oblique rotation. Comparing them, as
   `equality_sheared_rectangle` does, would settle it.
-- Where `boundingBoxOfPath` changes from the polynomial form to interpolation as the leading
-  derivative coefficient shrinks: Nashi takes it as noise up to the square root of one unit of
-  rounding times the next coefficient. Path boxes with bits for cubics whose ratio of the two
-  lies between 1e-12 and 1e-4 would settle it.
 - A path reached through `as? CGMutablePath`: the cast between such types is decided by the compiler.
 
 ## Holdout coverage
