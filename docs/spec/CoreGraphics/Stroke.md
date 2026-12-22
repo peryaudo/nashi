@@ -387,12 +387,18 @@ Curves tighter than the stroke
 - U44. A half circle of radius 6 from `addArc`, a quadratic and a cubic curve
   whose tightest radius of curvature is about 3.6 and 5.1, each at width 24.
   Open, each paints a sampled point below the curve, on the far side of its
-  center of curvature. Closed with `closePath()`, or crossed by a vertical
-  segment of a second subpath, samples there covered by both are clear, the
-  same for either direction of the segment (`u44_arc_*`, `u44_quad_*`,
-  `u44_cubic_*`). This is consistent with one nonzero-winding outline in which
-  the normal's sweep keeps its sign: it cancels what it crosses, in another
-  subpath too, unlike the straight overlaps of U9.
+  center of curvature (`u44_arc_open`, `u44_quad_open`, `u44_cubic_open`).
+  For the arc, closed with `closePath()` or crossed by a vertical segment of a
+  second subpath, the sample (66,62), which the open arc paints and the other
+  part also covers, is clear, for either direction of the segment
+  (`u44_arc_closed`, `u44_arc_crossed_up`, `u44_arc_crossed_down`). The
+  quadratic and cubic show no such clearing: closed, every sample near the
+  curve is painted (`u44_quad_closed`, `u44_cubic_closed`); crossed, samples
+  under the segment are painted in both directions and the clear samples near
+  the curve lie outside it (`u44_quad_crossed_*`, `u44_cubic_crossed_*`).
+  Width-40 probes sample their swept-back lobe under the closing line and the
+  crossing segment (`u44_quad_wide_*`, `u44_cubic_wide_*`); they have no golden
+  yet, so whether a Bézier sweep cancels there is open.
 
 ## Not probed
 
@@ -410,7 +416,8 @@ The inputs named below would settle the remaining questions.
 - A dash of no length with square caps paints a square that follows the path's direction
   (`u25_zero_first_square`); a segment of no length added to the path paints the rotated one (U18).
 - Along a curve the outline is what the normal sweeps, with its sign (U22, U44); straight
-  segments, their joins and the caps have positive orientation.
+  segments, their joins and the caps have positive orientation. Where a Bézier sweep
+  turns back this awaits the goldens named in U44.
 - Non-finite widths, miter limits, dash phases and lengths, and a dash pattern whose period
   overflows, trap with `nashiUnimplemented`. Not probed.
 
@@ -435,6 +442,6 @@ Public behavior probes use the `uNN_` prefix corresponding to U1–U44 above:
 | U39–U41 | Open fill-and-stroke, nested outlines in all five modes with separate fill/stroke references, and the enum raw values, round trips and unnamed input checks. |
 | U42 | Four corners of direct rectangles with both stroke overloads, three joins and a low miter limit. |
 | U43 | Explicit-width rectangle path clearing and painting for ordinary, null, negative-size, flat and point rectangles, plus zero and negative explicit widths. |
-| U44 | Arc, quadratic and cubic strokes tighter than half the width: open, closed, and crossed by a segment in each direction. |
+| U44 | Arc, quadratic and cubic strokes tighter than half the width: open, closed, and crossed by a segment in each direction; wider quadratic and cubic strokes sampled in the swept-back lobe. |
 
 The holdout set samples cap and join extents, dash phases, direct rectangular and elliptical outlines, nested outlines in the drawing modes, a miter near the default limit, overlapping narrow ellipses, and tight curves with other inputs. Its individual files are under `conformance/holdout/`.
