@@ -1,0 +1,56 @@
+{
+  "probe": "SwiftUI/SystemFont/arriving_search_seen_button_later_rows_field",
+  "records": [
+    {
+      "key": "afterFieldCount",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "afterFieldFrames",
+      "kind": "geometry",
+      "value": [
+        [33.0, 803.0, 336.0, 38.0]
+      ]
+    },
+    {
+      "key": "afterSearchImageCount",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "afterSearchImageFrames",
+      "kind": "geometry",
+      "value": [
+        [13.0, 9.333333, 20.333333, 18.666667]
+      ]
+    },
+    {
+      "key": "afterSearchImageBounds",
+      "kind": "geometry",
+      "value": [
+        [0.0, 0.0, 20.333333, 18.666667]
+      ]
+    },
+    {
+      "key": "afterSearchImageWindowFrames",
+      "kind": "geometry",
+      "value": [
+        [46.0, 812.333333, 20.333333, 18.666667]
+      ]
+    },
+    {
+      "key": "afterSearchImageHidden",
+      "kind": "value",
+      "value": [false]
+    },
+    {
+      "key": "afterSearchImageAlpha",
+      "kind": "value",
+      "value": [1.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "95bac13bdff58f4c647ec72a7df40b6484d404c98a8bd4b6704b5296ed91629f"
+}

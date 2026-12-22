@@ -1,0 +1,31 @@
+{
+  "probe": "SwiftUI/SystemFont/arriving_search_seen_button_empty_list_material",
+  "records": [
+    {
+      "key": "arrivedOtherImageCount",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "arrivedOtherImageFrames",
+      "kind": "geometry",
+      "value": [
+        [-120.0, -166.0, 642.0, 332.0],
+        [-120.0, 4.8, 642.0, 272.0]
+      ]
+    },
+    {
+      "key": "arrivedOtherImageHidden",
+      "kind": "value",
+      "value": [false, false]
+    },
+    {
+      "key": "arrivedOtherImageAlpha",
+      "kind": "value",
+      "value": [0.01, 0.01]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f05303b30bbf0fc40e2702cb9e1b88af3038553bc98236634a76318fa4b7c319"
+}

@@ -1,0 +1,33 @@
+{
+  "probe": "SwiftUI/SystemFont/arriving_search_seen_button_order_of_appearance",
+  "records": [
+    {
+      "key": "screenUp",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "buttonAppeared",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "buttonAppearedBeforeList",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "listAppeared",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "rowsAppeared",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "67da58f70971e9e55569ff3ad6badb493c87883d099de1f20982b75ecf639066"
+}

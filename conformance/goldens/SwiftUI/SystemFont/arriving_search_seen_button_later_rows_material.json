@@ -1,0 +1,31 @@
+{
+  "probe": "SwiftUI/SystemFont/arriving_search_seen_button_later_rows_material",
+  "records": [
+    {
+      "key": "afterOtherImageCount",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "afterOtherImageFrames",
+      "kind": "geometry",
+      "value": [
+        [-120.0, -166.0, 642.0, 332.0],
+        [-120.0, 4.8, 642.0, 272.0]
+      ]
+    },
+    {
+      "key": "afterOtherImageHidden",
+      "kind": "value",
+      "value": [false, false]
+    },
+    {
+      "key": "afterOtherImageAlpha",
+      "kind": "value",
+      "value": [0.01, 0.01]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "129763696d62e0ac192980e6722483983cad0318a3baf2491437e8e72d9603b0"
+}
