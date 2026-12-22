@@ -237,6 +237,11 @@ A toolbar item with content shows the upper image, frame (-120, -166, 642, 332) 
 
 ## Probe coverage
 
+The public `SwiftUI/SystemFont/arriving_search_*` and `SwiftData/Query/delivery_after_actor_*` probes, with their holdout samples and goldens, were
+added in answer to findings of the LaunchBarGeometry item, although its goal says that no probe is added or changed. The rules above for a field
+that arrives late and for the upper material image rest on the `arriving_search_*` goldens. The probes have goldens and are not discarded or
+quarantined, so they stay; whether the clause of the goal is amended is for the planner.
+
 The mounted public cases record the titled list without modifiers and with each modifier, the search modifier on the stack, untitled and fixed-color roots, explicit automatic placement, a custom prompt, and a list outside a navigation container. Empty builder, explicit empty view and counted empty content distinguish the toolbar cases. The complete chain and its reordered form cover the first screen. Separate UIKit walks observe search and refresh controls by their public types. Each mount records binding writes, refresh calls, counts, geometry preferences, public navigation bar frames and the structural snapshot at rest. The oracle results are summarized above. The UIKit declarations have compile probes in `UIKit/UIRefreshControl`, `UIKit/UISearchBar`, `UIKit/UISearchTextField` and `UIKit/UITextField`; the existing `UIKit/UIScrollView` compile probe covers `refreshControl`. The new compile probes reference typed getters, setters, methods and initializers without executing them.
 
 ### System-font and strict geometry coverage after the width finding
