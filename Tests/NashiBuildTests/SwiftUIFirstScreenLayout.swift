@@ -44,12 +44,22 @@ private extension View {
         touchedListIndicator()
         searchPlaceholderPixels()
         sectionCardPixels()
+        sectionCardPixelsAfterRemoval()
         toolbarButtonShapePixels()
     }
 
-    /// The colors of the window's drawing at points of the window.
+    /// The colors of the window's drawing at points of the window, drawn once at one pixel a point.
     private static func drawing(_ window: UIWindow, at points: [CGPoint]) -> [[Int]] {
-        points.map { pixels(window, in: CGRect(origin: $0, size: CGSize(width: 1, height: 1))).first! }
+        let width = Int(window.bounds.width), height = Int(window.bounds.height)
+        let context = CGContext(data: nil, width: width, height: height, bitsPerComponent: 8, bytesPerRow: width * 4,
+                                space: CGColorSpaceCreateDeviceRGB(), bitmapInfo: CGImageAlphaInfo.premultipliedLast.rawValue)!
+        context.translateBy(x: 0, y: CGFloat(height))
+        context.scaleBy(x: 1, y: -1)
+        window.layer.render(in: context)
+        let data = context.data!.assumingMemoryBound(to: UInt8.self)
+        return points.map { point in
+            (0..<4).map { Int(data[(Int(point.y) * width + Int(point.x)) * 4 + $0]) }
+        }
     }
 
     private static func sectionCardPixels() {
@@ -93,6 +103,38 @@ private extension View {
         }
     }
 
+    private static func sectionCardPixelsAfterRemoval() {
+        let ground = [242, 242, 247, 255], fill = [32, 104, 196, 255]
+        let read = Measurements()
+        func list(_ values: [Int]) -> some View {
+            List {
+                ForEach(values, id: \.self) { value in
+                    Color.clear.frame(height: 40).measured("\(value)").background {
+                        Color(UIColor(red: 32/255, green: 104/255, blue: 196/255, alpha: 1)).padding(-40)
+                    }
+                }
+            }.onPreferenceChange(Frames.self) { read.frames = $0 }
+        }
+        for remaining in [[2, 3], [1, 2]] {
+            mounted(list([1, 2, 3])) { host, window in
+                let top = read.frames["1"]!.first!.minY - 15
+                read.frames = [:]
+                host.rootView = list(remaining)
+                window.layoutIfNeeded()
+                // Two rows of 70 points from where the card began, and the place of the removed third.
+                let card = CGRect(x: 16, y: top, width: window.bounds.width - 32, height: 140)
+                let outside = drawing(window, at: [
+                    CGPoint(x: card.minX + 5, y: card.minY + 5), CGPoint(x: card.maxX - 6, y: card.minY + 5),
+                    CGPoint(x: card.minX + 5, y: card.maxY - 6), CGPoint(x: card.maxX - 6, y: card.maxY - 6),
+                    CGPoint(x: card.midX, y: card.maxY + 10), CGPoint(x: card.minX + 1, y: card.maxY + 68)])
+                precondition(outside.allSatisfy { $0 == ground }, "after removal to \(remaining): \(outside)")
+                let inside = drawing(window, at: [
+                    CGPoint(x: card.minX + 10, y: card.minY + 10), CGPoint(x: card.maxX - 11, y: card.maxY - 11)])
+                precondition(inside.allSatisfy { $0 == fill }, "the card after removal to \(remaining): \(inside)")
+            }
+        }
+    }
+
     private static func toolbarButtonShapePixels() {
         let shapeColor = [251, 251, 255, 255], ground = [242, 242, 247, 255]
         func content<Item: View>(_ item: Item) -> some View {
@@ -123,6 +165,25 @@ private extension View {
         }
         inspect(content(Button(action: {}) { Text("Plant") }), shaped: true)
         inspect(content(Text("Plant")), shaped: false)
+        // A text too narrow to fill the item's capsule: the shape is that capsule, 44 wide around it.
+        mounted(content(Button(action: {}) { Text("A") })) { host, window in
+            let bar = descendants(host.view, of: UINavigationBar.self).first!
+            let item = everyView(bar).first {
+                String(describing: type(of: $0)) == "NavigationToolbarHostingView"
+            }!
+            let text = item.convert(item.bounds, to: window)
+            precondition(text.width < 16, "the title is not narrow: \(text.width)")
+            let shape = CGRect(x: text.midX - 22, y: text.midY - 22, width: 44, height: 44)
+            let inside = drawing(window, at: [
+                CGPoint(x: shape.minX + 2, y: shape.midY), CGPoint(x: shape.maxX - 3, y: shape.midY),
+                CGPoint(x: shape.midX, y: shape.minY + 2), CGPoint(x: shape.midX, y: shape.maxY - 3)])
+            precondition(inside.allSatisfy { $0 == shapeColor }, "behind the narrow button: \(inside)")
+            let outside = drawing(window, at: [
+                CGPoint(x: shape.minX - 2, y: shape.midY), CGPoint(x: shape.maxX + 2, y: shape.midY),
+                CGPoint(x: shape.minX + 4, y: shape.minY + 4), CGPoint(x: shape.maxX - 5, y: shape.minY + 4),
+                CGPoint(x: shape.minX + 4, y: shape.maxY - 5), CGPoint(x: shape.maxX - 5, y: shape.maxY - 5)])
+            precondition(outside.allSatisfy { $0 == ground }, "around the narrow button: \(outside)")
+        }
     }
 
     private static func fittingListIndicator() {

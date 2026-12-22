@@ -295,4 +295,5 @@ and record where the card color starts at its corners.
 The target clips the first and the last row of a section by the continuous corner of `UIBezierPath(roundedRect:byRoundingCorners:cornerRadii:)`
 with radius 26, chosen by fitting that curve to the recorded profile: it agrees on the diagonal and to 0.333333 points from the thirteenth pixel
 line on, and differs by up to 3.333333 points along the edge on the first lines, where the curve runs nearly along the edge. The inner corners
-and the grouped style stay square.
+and the grouped style stay square. The backing the target keeps for a removed row paints nothing, so
+that it does not show around its section's card; what iOS paints there after a removal is not observed.

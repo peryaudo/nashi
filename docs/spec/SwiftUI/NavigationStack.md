@@ -388,6 +388,7 @@ goldens record no traits at all: accessibility is not active in the probe host.
   darkens the surroundings. Over the painted background its middle is (255, 220, 173), so the fill depends on what is behind it.
 
 The target draws, behind the only toolbar item of a screen when it is a `Button<Text>` in the light appearance, a capsule of (251, 251, 255),
-44 high, 28 points wider than the text and ending 10 points after it: with the content 10 points around the text, as the toolbar's button
-layout takes it, that is 4 points around the content, and 115.333333 wide for a text of 87.333333. The capsule is a layer, so the view tree
-is unchanged. `toolbar_short_button_drawing` ("A") is quarantined: three oracle runs did not agree.
+44 high, ending where the item's capsule of the layout ends (10 points after a text of at least 24 points) and as wide as that capsule,
+which is at least 44, or 28 points wider than the text if that is more: with the content 10 points around the text, as the toolbar's button
+layout takes it, that is 4 points around the content, and 115.333333 wide for a text of 87.333333. A narrow title's shape is the layout's
+capsule, 44 wide around the text; no golden records a narrow title. The capsule is a layer, so the view tree is unchanged. `toolbar_short_button_drawing` ("A") is quarantined: three oracle runs did not agree.

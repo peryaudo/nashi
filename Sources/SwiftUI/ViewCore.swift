@@ -2805,6 +2805,8 @@ extension Section: LayoutView where Parent: View, Content: View, Footer: View {
     let content: CGRect
     // The corners of its section's card that this row holds.
     var corners: UIRectCorner = []
+    // The backing of a removed row: it stays in the tree and paints nothing.
+    var retired = false
 }
 
 internal nonisolated struct ListLayoutView<Content: View>: View, LayoutView {
@@ -3088,7 +3090,7 @@ internal nonisolated struct ListLayoutView<Content: View>: View, LayoutView {
             @MainActor func render(_ cell: ListCell, header: Bool) {
                 let container = decoration(cell.frame, on: scroll)
                 // A removed row keeps its cell, hidden (search_transition_binding_update).
-                container.isHidden = cell.layout.rowIdentity.map(removedIDs.contains) ?? false
+                container.isHidden = cell.retired
                 if !grouped && !header {
                     // Each end of a card is clipped by its own pair of corners,
                     // so that a card of one row keeps the whole curve at both (List memo).
@@ -3131,7 +3133,6 @@ internal nonisolated struct ListLayoutView<Content: View>: View, LayoutView {
                     merge(&preferences, values)
                 }
             }
-            var removedIDs: Set<ObjectIdentifier> = []
             let activeIDs = Set(rows.compactMap { $0.layout.rowIdentity })
             let dataIDs = Set(scroll.dataRowOrder)
             let removed = scroll.mountedRowOrder.filter { !dataIDs.contains($0) && !activeIDs.contains($0) }
@@ -3139,8 +3140,7 @@ internal nonisolated struct ListLayoutView<Content: View>: View, LayoutView {
             for id in removed.prefix(newBackings) { scroll.backingFrames.removeValue(forKey: id) }
             for id in removed.dropFirst(newBackings) {
                 if let frame = scroll.backingFrames[id] {
-                    removedIDs.insert(id)
-                    rows.append(ListCell(layout: ViewLayout(rowIdentity: id), frame: frame, content: .zero))
+                    rows.append(ListCell(layout: ViewLayout(rowIdentity: id), frame: frame, content: .zero, retired: true))
                 }
             }
             for row in rows {
@@ -3765,14 +3765,16 @@ private struct NavigationScreenIdentity: Hashable {
     private var buttonShape: CALayer?
 
     // The shape behind a text button (NavigationStack memo, "The shape behind a text button"):
-    // its content, ten points around the text and 36 high, lies four points inside it, and it
-    // ends ten points after the text. A layer, so that it adds no view to the tree.
-    func showsButtonShape(_ shows: Bool) {
+    // it ends where the item's capsule of the layout ends and is at least as wide, and four
+    // points outside a content of ten points around the text. A layer adds no view to the tree.
+    func showsButtonShape(_ capsuleWidth: CGFloat?) {
         buttonShape?.removeFromSuperlayer()
         buttonShape = nil
-        guard shows else { return }
+        guard let capsuleWidth else { return }
+        let trailing = (capsuleWidth + bounds.width) / 2
+        let width = max(capsuleWidth, bounds.width + 28)
         let shape = CALayer()
-        shape.frame = CGRect(x: -18, y: (bounds.height - 44) / 2, width: bounds.width + 28, height: 44)
+        shape.frame = CGRect(x: trailing - width, y: (bounds.height - 44) / 2, width: width, height: 44)
         shape.cornerRadius = 22
         shape.backgroundColor = UIColor(red: 251/255, green: 251/255, blue: 1, alpha: 1).cgColor
         layer.insertSublayer(shape, at: 0)
@@ -4751,8 +4753,9 @@ internal nonisolated struct NavigationStackView<Root: View>: View, LayoutView {
                         merge(&preferences, layout.render(in: frame))
                         engine.drawingView = oldDrawingView
                         // Only a single text button's shape is recorded, in the light appearance.
-                        itemView.showsButtonShape(screens[index].toolbar.count == 1 && item.input.view is Button<Text>
-                            && item.input.environment.colorScheme == .light && layout.count > 0)
+                        let shaped = screens[index].toolbar.count == 1 && item.input.view is Button<Text>
+                            && item.input.environment.colorScheme == .light && layout.count > 0
+                        itemView.showsButtonShape(shaped ? capsuleWidth : nil)
                     } else {
                         let render = { HiddenLayout.$active.withValue(true) { layout.render(in: frame) } }
                         let value = index == 0 || mount.presentedScreens.contains(key) ? render() : engine.measureUnpresentedScreen(render)
