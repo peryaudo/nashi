@@ -636,6 +636,17 @@ straight-alpha RGBA image. All agree within one byte with:
   quarter as for other tiled draws, the plus modes give `min(1, D + A / 4)` and
   the others interpolate from `D` to that value.
 
+## Awaiting goldens
+
+These public probes have no golden yet.
+
+- `alpha_only_layer_orders_separable`, `alpha_only_layer_orders_nonseparable` and
+  `alpha_only_layer_orders_compositing` repeat the `alpha_only_layer_formats_` drawing with opaque
+  RGB pixels (skipped alpha first or last, and three bytes), alpha-first pixels, premultiplied
+  and straight, and 32-bit little-endian ones. Nashi ends the process as unimplemented for alpha
+  first, skipped alpha and opaque RGB images here. They decide whether such a layout contributes
+  its red or its alpha.
+
 ## How the probes record
 
 As in `CoreGraphics/BitmapContext`: RGBA, 8 bits, device RGB, `premultipliedLast` unless the probe is
@@ -672,11 +683,11 @@ mode each, the tiled image draw, the group under a partly covering clip and a gr
 
 Unspecified: confirm with a probe. Each point names the inputs that would settle it.
 
-- **Other image layouts in a layer on alpha-only bitmaps.** Alpha first, skipped alpha,
-  opaque or indexed RGB and straight-alpha gray images end the process as unimplemented under
-  modes other than normal and copy; the `alpha_only_layer_formats_` drawing with each would
-  settle them. A partly covered draw of a gray or straight-alpha image is unobserved; Nashi
-  uses the untiled and tiled rules above with `v = A`.
+- **Other images in a layer on alpha-only bitmaps.** Indexed and straight-alpha gray images end
+  the process as unimplemented under modes other than normal and copy; the
+  `alpha_only_layer_formats_` drawing with each would settle them. A partly covered draw of a
+  gray or straight-alpha image is unobserved; Nashi uses the untiled and tiled rules above with
+  `v = A`.
 - **The other separable and Porter-Duff modes on gray bitmaps.** Nashi applies the color
   formulas to the gray component as observed for multiply, difference and sourceIn. The
   `gray_multiply` operands under the remaining modes would settle them.
