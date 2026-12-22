@@ -1,7 +1,8 @@
 // SPDX-License-Identifier: Apache-2.0
 
 // Draws a shading whose function is finite only within 0...1 and has no domain,
-// and prints pixels before, within and after its ramp.
+// and prints pixels before, within and after its ramp. With the argument
+// `shadow` it draws under a shadow, which ends the process.
 import CoreGraphics
 
 var callbacks = CGFunctionCallbacks(version: 0, evaluate: { _, input, output in
@@ -20,6 +21,9 @@ for extends in [false, true] {
     let context = CGContext(data: nil, width: 64, height: 64, bitsPerComponent: 8, bytesPerRow: 256,
                             space: CGColorSpaceCreateDeviceRGB(),
                             bitmapInfo: CGImageAlphaInfo.premultipliedLast.rawValue)!
+    if CommandLine.arguments.dropFirst().first == "shadow" {
+        context.setShadow(offset: CGSize(width: 2, height: 2), blur: 0)
+    }
     context.drawShading(shading)
     let bytes = context.data!.assumingMemoryBound(to: UInt8.self)
     for x in [4, 32, 60] {

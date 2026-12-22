@@ -2,6 +2,7 @@
 
 // Functions and shadings, and their drawing, from docs/spec/CoreGraphics/Shading.md.
 internal import NashiRuntime
+internal import Synchronization
 
 public typealias CGFunctionEvaluateCallback =
     @convention(c) (UnsafeMutableRawPointer?, UnsafePointer<CGFloat>, UnsafeMutablePointer<CGFloat>) -> Void
@@ -95,7 +96,7 @@ public final class CGShading: Hashable {
     }
 
     // A drawing's colors stay in use while the context that evaluated them lives.
-    private struct Kept {
+    private struct Kept: @unchecked Sendable {
         weak var context: CGContext?
         let space: CGColorSpace
         let colors: ShadingColors
@@ -105,7 +106,9 @@ public final class CGShading: Hashable {
     private let space: CGColorSpace
     private let function: CGFunction
     private let extensions: GradientExtensions
-    private var kept: Kept?
+    // Contexts on different threads may draw one shading. The lock is never held
+    // while a callback or a context's deinitializer can run.
+    private let kept = Mutex<Kept?>(nil)
     public let contentHeadroom: Float
 
     public static var typeID: CFTypeID { UInt(bitPattern: ObjectIdentifier(CGShading.self)) }
@@ -173,7 +176,7 @@ public final class CGShading: Hashable {
         guard let destination = context.storedColorSpace else { nashiUnimplemented(member) }
         // Device RGB and sRGB share their colors.
         let key = destination == CGColorSpaceCreateDeviceRGB() ? CGColorSpace(name: CGColorSpace.sRGB)! : destination
-        if let kept, kept.context != nil, kept.space == key { return kept.colors }
+        if let last = kept.withLock({ $0 }), last.context != nil, last.space == key { return last.colors }
         let cells = RampCells(length: length)
         let domain = function.domain
         guard cells.count <= Self.cellLimit, domain.map({ $0[0].isFinite && $0[1].isFinite && $0[0] <= $0[1] }) ?? true
@@ -193,7 +196,8 @@ public final class CGShading: Hashable {
         if !values[values.count - 1].allSatisfy(\.isFinite) { values[values.count - 1] = value(1) }
         values.append(atStart)
         let colors = ShadingColors(cells: cells, values: values)
-        kept = Kept(context: context, space: key, colors: colors)
+        let latest = Kept(context: context, space: key, colors: colors)
+        kept.withLock { $0 = latest }
         return colors
     }
 
@@ -207,6 +211,8 @@ public final class CGShading: Hashable {
             context.rampLength(from: start, radius: startRadius, to: end, radius: endRadius)
         }
         guard length.isFinite else { return }
+        // The shadow of a shading is not determined.
+        guard context.state.shadow == nil else { nashiUnimplemented("CGContext.setShadow(offset:blur:color:)") }
         // The tone mapping of a higher headroom, and half-float bitmaps, are not determined.
         guard contentHeadroom <= 1, function.domainDimension == 1,
               function.rangeDimension == space.numberOfComponents + 1,

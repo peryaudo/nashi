@@ -387,6 +387,8 @@ Nashi's own traps for what is not determined; no oracle run ended a process here
   blend mode other than normal and copy.
 - `CGShading.init`: a space whose model is not RGB or monochrome, or whose component range is unknown.
 - `CGContext.makeImage()` of a 32-bit floating-point bitmap.
+- `CGContext.setShadow(offset:blur:color:)`: a shading drawn while a shadow is set, and a fill into a
+  32-bit floating-point bitmap under a shadow.
 
 ## Not probed
 

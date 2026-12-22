@@ -41,5 +41,9 @@ final class ShadingTests: XCTestCase {
 
             """)
         XCTAssertEqual(ended.errors, "")
+        let shadowed = try execute([executable.path, "shadow"])
+        XCTAssertTrue(shadowed.signalled, shadowed.everything)
+        XCTAssertEqual(shadowed.output, "")
+        XCTAssertTrue(shadowed.errors.contains("CGContext.setShadow(offset:blur:color:)"), shadowed.everything)
     }
 }
