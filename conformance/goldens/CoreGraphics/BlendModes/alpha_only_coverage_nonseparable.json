@@ -1,0 +1,80 @@
+{
+  "probe": "CoreGraphics/BlendModes/alpha_only_coverage_nonseparable",
+  "records": [
+    {
+      "key": "hue alphaOnly opaque",
+      "kind": "sample",
+      "value": [
+        [0.501961],
+        [0.74902],
+        [1.0]
+      ]
+    },
+    {
+      "key": "hue alphaOnly translucent",
+      "kind": "sample",
+      "value": [
+        [0.501961],
+        [0.65098],
+        [0.8]
+      ]
+    },
+    {
+      "key": "saturation alphaOnly opaque",
+      "kind": "sample",
+      "value": [
+        [0.501961],
+        [0.74902],
+        [1.0]
+      ]
+    },
+    {
+      "key": "saturation alphaOnly translucent",
+      "kind": "sample",
+      "value": [
+        [0.501961],
+        [0.65098],
+        [0.8]
+      ]
+    },
+    {
+      "key": "color alphaOnly opaque",
+      "kind": "sample",
+      "value": [
+        [0.501961],
+        [0.74902],
+        [1.0]
+      ]
+    },
+    {
+      "key": "color alphaOnly translucent",
+      "kind": "sample",
+      "value": [
+        [0.501961],
+        [0.65098],
+        [0.8]
+      ]
+    },
+    {
+      "key": "luminosity alphaOnly opaque",
+      "kind": "sample",
+      "value": [
+        [0.501961],
+        [0.74902],
+        [1.0]
+      ]
+    },
+    {
+      "key": "luminosity alphaOnly translucent",
+      "kind": "sample",
+      "value": [
+        [0.501961],
+        [0.65098],
+        [0.8]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "5fc8ca857426ef55be128b9721ecce00c4f6b08b8ee6e932f8a9bf7550f8142d"
+}

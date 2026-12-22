@@ -1,0 +1,72 @@
+{
+  "probe": "CoreGraphics/BlendModes/alpha_only_layer_end_nonseparable",
+  "records": [
+    {
+      "key": "hue alphaOnly opaque",
+      "kind": "sample",
+      "value": [
+        [0.501961],
+        [0.74902]
+      ]
+    },
+    {
+      "key": "hue alphaOnly translucent",
+      "kind": "sample",
+      "value": [
+        [0.501961],
+        [0.65098]
+      ]
+    },
+    {
+      "key": "saturation alphaOnly opaque",
+      "kind": "sample",
+      "value": [
+        [0.501961],
+        [0.74902]
+      ]
+    },
+    {
+      "key": "saturation alphaOnly translucent",
+      "kind": "sample",
+      "value": [
+        [0.501961],
+        [0.65098]
+      ]
+    },
+    {
+      "key": "color alphaOnly opaque",
+      "kind": "sample",
+      "value": [
+        [0.501961],
+        [0.74902]
+      ]
+    },
+    {
+      "key": "color alphaOnly translucent",
+      "kind": "sample",
+      "value": [
+        [0.501961],
+        [0.65098]
+      ]
+    },
+    {
+      "key": "luminosity alphaOnly opaque",
+      "kind": "sample",
+      "value": [
+        [0.501961],
+        [0.74902]
+      ]
+    },
+    {
+      "key": "luminosity alphaOnly translucent",
+      "kind": "sample",
+      "value": [
+        [0.501961],
+        [0.65098]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "4a8a6bfddcb87f12ec9fa7004c6afa92b0a5e4bdbb9e3ac1321adf7871654fad"
+}

@@ -1,0 +1,62 @@
+{
+  "probe": "CoreGraphics/BlendModes/lizard_across_sill",
+  "records": [
+    {
+      "key": "darken alphaOnly opaque",
+      "kind": "sample",
+      "value": [
+        [0.701961],
+        [0.847059],
+        [1.0]
+      ]
+    },
+    {
+      "key": "darken alphaOnly translucent",
+      "kind": "sample",
+      "value": [
+        [0.701961],
+        [0.745098],
+        [0.788235]
+      ]
+    },
+    {
+      "key": "destinationAtop alphaOnly opaque",
+      "kind": "sample",
+      "value": [
+        [0.701961],
+        [0.701961],
+        [0.701961]
+      ]
+    },
+    {
+      "key": "destinationAtop alphaOnly translucent",
+      "kind": "sample",
+      "value": [
+        [0.701961],
+        [0.458824],
+        [0.215686]
+      ]
+    },
+    {
+      "key": "luminosity alphaOnly opaque",
+      "kind": "sample",
+      "value": [
+        [0.701961],
+        [0.847059],
+        [1.0]
+      ]
+    },
+    {
+      "key": "luminosity alphaOnly translucent",
+      "kind": "sample",
+      "value": [
+        [0.701961],
+        [0.745098],
+        [0.788235]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "02b76a1ed4e7ad71edb7533746e8397e40840648cc708dbe60b1b2faae411ebe"
+}

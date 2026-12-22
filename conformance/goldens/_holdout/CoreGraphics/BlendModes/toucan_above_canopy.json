@@ -1,0 +1,56 @@
+{
+  "probe": "CoreGraphics/BlendModes/toucan_above_canopy",
+  "records": [
+    {
+      "key": "exclusion alphaOnly opaque",
+      "kind": "sample",
+      "value": [
+        [0.701961],
+        [0.909804]
+      ]
+    },
+    {
+      "key": "exclusion alphaOnly translucent",
+      "kind": "sample",
+      "value": [
+        [0.701961],
+        [0.764706]
+      ]
+    },
+    {
+      "key": "destinationIn alphaOnly opaque",
+      "kind": "sample",
+      "value": [
+        [0.701961],
+        [0.494118]
+      ]
+    },
+    {
+      "key": "destinationIn alphaOnly translucent",
+      "kind": "sample",
+      "value": [
+        [0.701961],
+        [0.639216]
+      ]
+    },
+    {
+      "key": "hue alphaOnly opaque",
+      "kind": "sample",
+      "value": [
+        [0.701961],
+        [0.909804]
+      ]
+    },
+    {
+      "key": "hue alphaOnly translucent",
+      "kind": "sample",
+      "value": [
+        [0.701961],
+        [0.764706]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "19f9885d6841f1feb7b637df1d71de6840c8729e4889b84a114f54b61f322f3e"
+}

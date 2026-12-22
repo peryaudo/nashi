@@ -1,0 +1,206 @@
+{
+  "probe": "CoreGraphics/BlendModes/alpha_only_coverage_compositing",
+  "records": [
+    {
+      "key": "clear alphaOnly opaque",
+      "kind": "sample",
+      "value": [
+        [0.501961],
+        [0.254902],
+        [0.0]
+      ]
+    },
+    {
+      "key": "clear alphaOnly translucent",
+      "kind": "sample",
+      "value": [
+        [0.501961],
+        [0.254902],
+        [0.0]
+      ]
+    },
+    {
+      "key": "sourceIn alphaOnly opaque",
+      "kind": "sample",
+      "value": [
+        [0.501961],
+        [0.74902],
+        [1.0]
+      ]
+    },
+    {
+      "key": "sourceIn alphaOnly translucent",
+      "kind": "sample",
+      "value": [
+        [0.501961],
+        [0.552941],
+        [0.6]
+      ]
+    },
+    {
+      "key": "sourceOut alphaOnly opaque",
+      "kind": "sample",
+      "value": [
+        [0.501961],
+        [0.254902],
+        [0.0]
+      ]
+    },
+    {
+      "key": "sourceOut alphaOnly translucent",
+      "kind": "sample",
+      "value": [
+        [0.501961],
+        [0.254902],
+        [0.0]
+      ]
+    },
+    {
+      "key": "sourceAtop alphaOnly opaque",
+      "kind": "sample",
+      "value": [
+        [0.501961],
+        [0.74902],
+        [1.0]
+      ]
+    },
+    {
+      "key": "sourceAtop alphaOnly translucent",
+      "kind": "sample",
+      "value": [
+        [0.501961],
+        [0.65098],
+        [0.8]
+      ]
+    },
+    {
+      "key": "destinationOver alphaOnly opaque",
+      "kind": "sample",
+      "value": [
+        [0.501961],
+        [0.501961],
+        [0.501961]
+      ]
+    },
+    {
+      "key": "destinationOver alphaOnly translucent",
+      "kind": "sample",
+      "value": [
+        [0.501961],
+        [0.501961],
+        [0.501961]
+      ]
+    },
+    {
+      "key": "destinationIn alphaOnly opaque",
+      "kind": "sample",
+      "value": [
+        [0.501961],
+        [0.501961],
+        [0.501961]
+      ]
+    },
+    {
+      "key": "destinationIn alphaOnly translucent",
+      "kind": "sample",
+      "value": [
+        [0.501961],
+        [0.403922],
+        [0.301961]
+      ]
+    },
+    {
+      "key": "destinationOut alphaOnly opaque",
+      "kind": "sample",
+      "value": [
+        [0.501961],
+        [0.254902],
+        [0.0]
+      ]
+    },
+    {
+      "key": "destinationOut alphaOnly translucent",
+      "kind": "sample",
+      "value": [
+        [0.501961],
+        [0.352941],
+        [0.203922]
+      ]
+    },
+    {
+      "key": "destinationAtop alphaOnly opaque",
+      "kind": "sample",
+      "value": [
+        [0.501961],
+        [0.501961],
+        [0.501961]
+      ]
+    },
+    {
+      "key": "destinationAtop alphaOnly translucent",
+      "kind": "sample",
+      "value": [
+        [0.501961],
+        [0.403922],
+        [0.301961]
+      ]
+    },
+    {
+      "key": "xor alphaOnly opaque",
+      "kind": "sample",
+      "value": [
+        [0.501961],
+        [0.254902],
+        [0.0]
+      ]
+    },
+    {
+      "key": "xor alphaOnly translucent",
+      "kind": "sample",
+      "value": [
+        [0.501961],
+        [0.352941],
+        [0.203922]
+      ]
+    },
+    {
+      "key": "plusDarker alphaOnly opaque",
+      "kind": "sample",
+      "value": [
+        [0.501961],
+        [1.0],
+        [1.0]
+      ]
+    },
+    {
+      "key": "plusDarker alphaOnly translucent",
+      "kind": "sample",
+      "value": [
+        [0.501961],
+        [0.803922],
+        [1.0]
+      ]
+    },
+    {
+      "key": "plusLighter alphaOnly opaque",
+      "kind": "sample",
+      "value": [
+        [0.501961],
+        [1.0],
+        [1.0]
+      ]
+    },
+    {
+      "key": "plusLighter alphaOnly translucent",
+      "kind": "sample",
+      "value": [
+        [0.501961],
+        [0.803922],
+        [1.0]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d94adb21b28388c77618705c20f7bd85206d2ed3ac999a661a7ffd2cc945b587"
+}

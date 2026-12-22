@@ -1,0 +1,56 @@
+{
+  "probe": "CoreGraphics/BlendModes/gibbon_below_canopy",
+  "records": [
+    {
+      "key": "overlay alphaOnly opaque",
+      "kind": "sample",
+      "value": [
+        [0.701961],
+        [1.0]
+      ]
+    },
+    {
+      "key": "overlay alphaOnly translucent",
+      "kind": "sample",
+      "value": [
+        [0.701961],
+        [0.788235]
+      ]
+    },
+    {
+      "key": "sourceOut alphaOnly opaque",
+      "kind": "sample",
+      "value": [
+        [0.701961],
+        [0.0]
+      ]
+    },
+    {
+      "key": "sourceOut alphaOnly translucent",
+      "kind": "sample",
+      "value": [
+        [0.701961],
+        [0.0]
+      ]
+    },
+    {
+      "key": "color alphaOnly opaque",
+      "kind": "sample",
+      "value": [
+        [0.701961],
+        [1.0]
+      ]
+    },
+    {
+      "key": "color alphaOnly translucent",
+      "kind": "sample",
+      "value": [
+        [0.701961],
+        [0.788235]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d4961b2353cee8b82fc6bbde0dbb30d37d73c680f7afaf216c1c5cd751599a36"
+}
