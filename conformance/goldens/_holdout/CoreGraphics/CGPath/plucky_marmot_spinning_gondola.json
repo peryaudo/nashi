@@ -1,0 +1,18 @@
+{
+  "probe": "CoreGraphics/CGPath/plucky_marmot_spinning_gondola",
+  "records": [
+    {
+      "key": "controlBox",
+      "kind": "value",
+      "value": [-50.652468, -68.93894, 66.239559, 147.011295]
+    },
+    {
+      "key": "pathBox",
+      "kind": "value",
+      "value": [-49.90245, -50.693169, 64.739522, 110.519753]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "224f662496cae6a94ed2ec914406b6e91ec5d87f13d36ec11753b475b7f39ad2"
+}
