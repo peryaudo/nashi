@@ -1,0 +1,12 @@
+{
+ "result": 1,
+ "ok": true,
+ "exit": 0,
+ "source_sha256": "a325cde5c4bf72afe8f0c8bab2e1af6ea0f1d4f1752cf2e219a40d4e072a3535",
+ "oracle_env_sha256": "549b181107a6e0b776acf2bdf61b64b39a1ec3e628b39c5e1d201efaa4bcfcd4",
+ "lines": [
+  "{\"emptyLabel\":{\"frame\":[0,0,0,0],\"hidden\":false,\"isElement\":false,\"label\":null,\"rootFrame\":[20,240,150,24],\"traits\":\"0\",\"value\":null},\"image\":{\"frame\":[0,0,0,0],\"hidden\":false,\"isElement\":false,\"label\":null,\"rootFrame\":[20,300,100,30],\"traits\":\"0\",\"value\":null},\"ordinaryLabel\":{\"frame\":[0,0,0,0],\"hidden\":false,\"isElement\":false,\"label\":null,\"rootFrame\":[20,210,150,24],\"traits\":\"0\",\"value\":null},\"plainView\":{\"frame\":[0,0,0,0],\"hidden\":false,\"isElement\":false,\"label\":null,\"rootFrame\":[20,270,150,24],\"traits\":\"0\",\"value\":null},\"slider\":{\"frame\":[0,0,0,0],\"hidden\":false,\"isElement\":false,\"label\":null,\"rootFrame\":[210,250,150,30],\"traits\":\"0\",\"value\":null},\"SwiftUI large\":[{\"fontSize\":34,\"frame\":[0,0,0,0],\"hidden\":false,\"isElement\":false,\"label\":null,\"rootFrame\":[15.999999999999986,417.66666666666669,203.33333333333331,40.666666666666686],\"traits\":\"0\",\"value\":null},{\"fontSize\":17,\"frame\":[0,0,0,0],\"hidden\":false,\"isElement\":false,\"label\":null,\"rootFrame\":[149.66666666666666,386.66666666666669,102.33333333333334,20.666666666666686],\"traits\":\"0\",\"value\":null}],\"switch\":{\"frame\":[0,0,0,0],\"hidden\":false,\"isElement\":false,\"label\":null,\"rootFrame\":[210,210,63,28],\"traits\":\"0\",\"value\":null},\"UIKit inline\":[{\"fontSize\":17,\"frame\":[0,0,0,0],\"hidden\":false,\"isElement\":false,\"label\":null,\"rootFrame\":[158.33333333333334,73.666666666666657,85.333333333333343,20.666666666666671],\"traits\":\"0\",\"value\":null}],\"UIKit large\":[{\"fontSize\":34,\"frame\":[0,0,0,0],\"hidden\":false,\"isElement\":false,\"label\":null,\"rootFrame\":[15.999999999999986,167.66666666666669,164.33333333333331,40.666666666666657],\"traits\":\"0\",\"value\":null},{\"fontSize\":17,\"frame\":[0,0,0,0],\"hidden\":false,\"isElement\":false,\"label\":null,\"rootFrame\":[159.33333333333334,136.66666666666666,83,20.666666666666657],\"traits\":\"0\",\"value\":null}],\"window\":[0,0,402,874]}"
+ ],
+ "id": "001797918249277-f7beed26",
+ "kind": "app-launch"
+}
