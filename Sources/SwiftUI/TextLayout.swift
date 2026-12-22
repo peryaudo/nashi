@@ -20,6 +20,10 @@ extension Font {
             "headline": .headline, "body": .body, "subheadline": .subheadline,
             "callout": .callout, "footnote": .footnote, "caption": .caption1, "caption2": .caption2
         ]
+        let weights: [Weight: UIFont.Weight] = [.light: .light, .regular: .regular, .semibold: .semibold, .bold: .bold]
+        if isSystem, let fixedSize {
+            return UIFont.systemFont(ofSize: fixedSize, weight: weights[explicitWeight ?? (emphasis ? .bold : .regular)]!)
+        }
         let base: UIFont
         if let fixedSize {
             base = UIFont(name: name, size: fixedSize) ?? UIFont.systemFont(ofSize: fixedSize)
@@ -35,7 +39,6 @@ extension Font {
             return base
         }
         if let explicitWeight {
-            let weights: [Weight: UIFont.Weight] = [.light: .light, .regular: .regular, .semibold: .semibold, .bold: .bold]
             return UIFont.systemFont(ofSize: base.pointSize, weight: weights[explicitWeight]!)
         }
         if emphasis, let descriptor = base.fontDescriptor.withSymbolicTraits(.traitBold) {
@@ -46,7 +49,7 @@ extension Font {
 
     internal func resolved(_ sizeCategory: ContentSizeCategory = .large) -> (font: UIFont, face: FontFace) {
         let font = resolvedUIFont(sizeCategory)
-        if fixedSize != nil, FontRegistry.shared.lookup(name) != nil,
+        if !isSystem, fixedSize != nil, FontRegistry.shared.lookup(name) != nil,
            let face = FontRegistry.shared.lookup(font.fontName) {
             return (font, face)
         }
@@ -59,6 +62,22 @@ extension EnvironmentValues {
     /// A dynamic color as it looks in this environment's color scheme.
     internal func resolved(_ color: UIColor) -> UIColor {
         color.resolvedColor(with: UITraitCollection(userInterfaceStyle: colorScheme == .dark ? .dark : .light))
+    }
+
+    /// The color of a shape that is given no paint of its own.
+    internal var shapeColor: UIColor { foregroundPaint == nil ? .black : foregroundColor() }
+
+    /// The color of content drawn in its own style over the environment's, else in the level its place gives.
+    internal func foregroundColor(own: ForegroundPaint? = nil) -> UIColor {
+        let outer = foregroundPaint
+        switch own?.over(outer) ?? outer ?? .level(0) {
+        case .red: return resolved(.systemRed)
+        case let .fixed(color): return resolved(color)
+        case let .level(level):
+            // A list's header starts one label level below other content.
+            let levels: [UIColor] = [.label, .secondaryLabel, .tertiaryLabel]
+            return resolved(levels[level + (self[ListHeaderKey.self] ? 1 : 0)])
+        }
     }
 }
 
@@ -187,7 +206,7 @@ extension Text {
     }
 
     @MainActor internal static func image(_ text: String, font: UIFont, face: FontFace, rect: CGRect,
-                                          visible: CGRect, environment: EnvironmentValues) -> UIImage? {
+                                          visible: CGRect, color: UIColor, environment: EnvironmentValues) -> UIImage? {
         guard !text.isEmpty, !visible.isEmpty else { return nil }
         let scale = UIScreen.main.scale
         guard let width = Int(exactly: (visible.width * scale).rounded(.up)),
@@ -197,7 +216,7 @@ extension Text {
         let layout = layout(text, font: font, face: face, proposal: rect.size,
                             alignment: environment.multilineTextAlignment, direction: environment.layoutDirection)
         context.scaleBy(x: scale, y: scale)
-        context.setFillColor(environment.resolved(environment[ListHeaderKey.self] ? .secondaryLabel : .label).cgColor)
+        context.setFillColor(color.cgColor)
         let fallback = font.fontDescriptor.symbolicTraits.contains(.traitBold) ? SystemFontFaces.bold : SystemFontFaces.regular
         for (line, frame) in layout.lines {
             var x = rect.minX - visible.minX + frame.minX

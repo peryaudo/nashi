@@ -1590,6 +1590,7 @@ private struct SafeArea {
         if let text = view as? Text {
             let content = text.resolvedContent(in: environment)
             let resolved = text.resolvedFont(in: environment)
+            let color = environment.foregroundColor(own: text.foreground)
             return ViewLayout(count: 1, options: [PickerOption(title: content)], sizing: {
                 Text.measure(content, font: resolved.font, face: resolved.face, proposal: $0,
                              alignment: environment.multilineTextAlignment, direction: environment.layoutDirection)
@@ -1598,7 +1599,7 @@ private struct SafeArea {
                 if environment.isButtonLabel { requireNoTint(environment) }
                 if !content.isEmpty { self.recordRowTextFrame?(rect) }
                 let visible = window.bounds.contains(rect) ? rect : rect.intersection(window.bounds)
-                if let image = Text.image(content, font: resolved.font, face: resolved.face, rect: rect, visible: visible, environment: environment) {
+                if let image = Text.image(content, font: resolved.font, face: resolved.face, rect: rect, visible: visible, color: color, environment: environment) {
                     self.drawImage(image, in: visible)
                 }
                 return [:]
@@ -3425,8 +3426,8 @@ private func interfaceStyle(_ environment: EnvironmentValues) -> UITraitCollecti
 
 /// A shape without a fill or a stroke takes the foreground color (Shapes D13), which in the label of
 /// an enabled button is the tint (Shapes `pixels_button_foreground`).
-private func foregroundPaint(_ environment: EnvironmentValues) -> ShapePaint {
-    var color: UIColor? = UIColor(white: environment.colorScheme == .dark ? 1 : 0, alpha: 1)
+@MainActor private func foregroundPaint(_ environment: EnvironmentValues) -> ShapePaint {
+    var color: UIColor? = environment.shapeColor
     if environment.isButtonLabel && environment.isEnabled {
         // A tint without a value is a color that has no resolution yet.
         let tint = environment.tint.map(\.color) ?? UIColor.systemBlue
@@ -3454,6 +3455,7 @@ internal nonisolated struct PaintedShape<S: Shape, Paint: ShapeStyle>: View, Lay
     var body: Never { nashiUnimplemented("PrimitiveView.body") }
     @MainActor fileprivate func layout(engine: ViewEngine, node: ViewNode, environment: EnvironmentValues, revision: Int) -> ViewLayout {
         let operation = stroke.map { ShapeOperation.stroke($0) } ?? .fill(fill!)
+        // A style that is no color, a hierarchical one among them, has no paint and traps when drawn.
         let painted = (paint as? Color).map {
             ShapePaint(operation: operation, color: $0.color.map(environment.resolved))
         }

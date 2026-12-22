@@ -334,8 +334,13 @@ The goldens of the `list_header_*` probes, recorded after the questions above, a
 - The app's settings (`list_header_settings_*`): a font or foreground set on the header's `Text` or on the list replaces the default.
 - Plain style: rows and headers begin 16 points from the side, a header has 22 points before it, the first included, and 10 around its text as in the inset grouped style; the background is white.
 
-The target gives the header text the headline font and `secondaryLabel` where the app set no font. The `.primary`, `.secondary` and foreground cases wait for `foregroundStyle`, which has no `api-docs`
-entry yet ([gaps](../../known-gaps/SwiftUI/List.md#section-header-text-and-styles-m14)). The color scheme of a window's content follows `UIWindow.overrideUserInterfaceStyle`.
+The target follows these: a header's text is in the headline font and one label level below other content, a font or foreground of the app replaces the default, and `.red` is `systemRed`. The color
+scheme of a window's content follows `UIWindow.overrideUserInterfaceStyle`. `foregroundStyle(_:)` also colors a shape that is given no paint.
+
+### Ended the process
+
+- `Font.system(size:weight:design:)` with a size that is not finite or not above zero, or with a design other than the default.
+- `foregroundStyle(_:)` with a style other than a `Color`, `.primary` or `.secondary`; `.secondary` over a color set around it; `fill(_:style:)` with a hierarchical style.
 
 Not probed, with what the target does:
 
@@ -343,4 +348,7 @@ Not probed, with what the target does:
 - The separators at a section's edges in the plain style: none. A snapshot of a plain list would settle it.
 - The row background in the dark style: `systemBackground` in the plain style, `secondarySystemGroupedBackground` otherwise. A sample point of a dark row would settle it.
 - A header of a section nested in a section, which is an ordinary row: it keeps the header's font and color. A recording of its text would settle it.
+- `.secondary` outside a list header: `secondaryLabel`, one level below the label as in a header. A sample point of such a text would settle it.
+- `.primary` over a color set around it: that color. A sample point of such a text would settle it.
+- `.red` in the dark style: the dark `systemRed`. A dark sample point of red text would settle it.
 

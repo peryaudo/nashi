@@ -373,8 +373,15 @@ public struct EnvironmentValues: CustomStringConvertible {
         public static var semibold: Weight { Weight(value: 1) }
         public static var bold: Weight { Weight(value: 2) }
     }
+    public enum Design: Equatable, Hashable, Sendable {
+        case `default`
+        case serif
+        case rounded
+        case monospaced
+    }
     @usableFromInline internal var name: String
     @usableFromInline internal var fixedSize: CGFloat?
+    @usableFromInline internal var isSystem = false
     @usableFromInline internal var emphasis = false
     @usableFromInline internal var explicitWeight: Weight?
     public static var largeTitle: Font { Font(name: "largeTitle") }
@@ -389,6 +396,12 @@ public struct EnvironmentValues: CustomStringConvertible {
     public static var caption: Font { Font(name: "caption") }
     public static var caption2: Font { Font(name: "caption2") }
     public static func custom(_ name: String, fixedSize: CGFloat) -> Font { Font(name: name, fixedSize: fixedSize) }
+    public static func system(size: CGFloat, weight: Font.Weight? = nil, design: Font.Design? = nil) -> Font {
+        guard size.isFinite, size > 0, design == nil || design == .default else {
+            nashiUnimplemented("Font.system(size:weight:design:)")
+        }
+        return Font(name: "", fixedSize: size, isSystem: true, explicitWeight: weight)
+    }
     public func bold() -> Font {
         var result = self
         result.emphasis = true
@@ -912,6 +925,58 @@ public nonisolated protocol Shape: Sendable, Animatable, View {
 
 public protocol ShapeStyle : Sendable {}
 
+@frozen public struct HierarchicalShapeStyle: ShapeStyle, BitwiseCopyable, Sendable {
+    @usableFromInline internal let level: Int
+}
+
+extension ShapeStyle where Self == HierarchicalShapeStyle {
+    public static var primary: HierarchicalShapeStyle { HierarchicalShapeStyle(level: 0) }
+    public static var secondary: HierarchicalShapeStyle { HierarchicalShapeStyle(level: 1) }
+}
+
+extension ShapeStyle where Self == Color {
+    public static var red: Color { Color.red }
+}
+
+/// What a foreground style asks for, before the view it colors is known.
+@usableFromInline internal enum ForegroundPaint: Hashable, Sendable {
+    case red
+    case fixed(UIColor)
+    case level(Int)
+
+    init(_ style: some ShapeStyle) {
+        if let color = style as? Color {
+            self = color.color.map(ForegroundPaint.fixed) ?? .red
+        } else if let style = style as? HierarchicalShapeStyle {
+            self = .level(style.level)
+        } else {
+            nashiUnimplemented("View.foregroundStyle(_:)")
+        }
+    }
+
+    /// A level refers to the hierarchy of the style around it; only the first level of a color is known.
+    func over(_ outer: ForegroundPaint?) -> ForegroundPaint {
+        guard case let .level(level) = self else { return self }
+        switch outer {
+        case nil, .level: return self
+        case let .some(color):
+            guard level == 0 else { nashiUnimplemented("ShapeStyle.secondary of a color") }
+            return color
+        }
+    }
+}
+
+private enum ForegroundPaintKey: EnvironmentKey {
+    static let defaultValue: ForegroundPaint? = nil
+}
+
+extension EnvironmentValues {
+    internal var foregroundPaint: ForegroundPaint? {
+        get { self[ForegroundPaintKey.self] }
+        set { self[ForegroundPaintKey.self] = newValue }
+    }
+}
+
 public nonisolated struct Slider<Label, ValueLabel>: View where Label : View, ValueLabel : View {
     public nonisolated init<V>(value: Binding<V>, in bounds: ClosedRange<V> = 0...1, onEditingChanged: @escaping (Bool) -> Void = { _ in }) where V : BinaryFloatingPoint, V.Stride : BinaryFloatingPoint, Label == EmptyView, ValueLabel == EmptyView { self.init(value: value, in: bounds, step: nil, onEditingChanged: onEditingChanged) }
     public nonisolated init<V>(value: Binding<V>, in bounds: ClosedRange<V>, step: V.Stride = 1, onEditingChanged: @escaping (Bool) -> Void = { _ in }) where V : BinaryFloatingPoint, V.Stride : BinaryFloatingPoint, Label == EmptyView, ValueLabel == EmptyView { self.init(value: value, in: bounds, step: Optional(step), onEditingChanged: onEditingChanged) }
@@ -982,6 +1047,7 @@ public struct StackNavigationViewStyle: NavigationViewStyle {
     @usableFromInline internal var selectedFont: Font?? = nil
     @usableFromInline internal var emphasis = false
     @usableFromInline internal var weight: Font.Weight? = nil
+    @usableFromInline internal var foreground: ForegroundPaint? = nil
     @_disfavoredOverload public init<S>(_ content: S) where S: StringProtocol { self.init(verbatim: String(content)) }
     public init(verbatim content: String) {
         self.content = content
@@ -999,6 +1065,12 @@ public struct StackNavigationViewStyle: NavigationViewStyle {
         guard !emphasis, weight == nil else { return self }
         var result = self
         result.emphasis = true
+        return result
+    }
+    public nonisolated func foregroundStyle<S>(_ style: S) -> Text where S : ShapeStyle {
+        guard foreground == nil else { return self }
+        var result = self
+        result.foreground = ForegroundPaint(style)
         return result
     }
     public nonisolated func font(_ font: Font?) -> Text {
@@ -1172,6 +1244,10 @@ public extension View {
     nonisolated func equatable() -> EquatableView<Self> where Self : Equatable { EquatableView(content: self) }
     nonisolated func flipsForRightToLeftLayoutDirection(_ enabled: Bool) -> some View { AppearanceEffectView(content: self, effect: .flips(enabled)) }
     nonisolated func font(_ font: Font?) -> some View { environment(\.font, font) }
+    nonisolated func foregroundStyle<S>(_ style: S) -> some View where S : ShapeStyle {
+        let paint = ForegroundPaint(style)
+        return transformEnvironment(\.foregroundPaint) { $0 = paint.over($0) }
+    }
     nonisolated func frame(width: CGFloat? = nil, height: CGFloat? = nil, alignment: Alignment = .center) -> some View { LayoutModifierView(content: self, operation: .frame(AxisConstraint(fixed: width), AxisConstraint(fixed: height), alignment)) }
     nonisolated func frame(minWidth: CGFloat? = nil, idealWidth: CGFloat? = nil, maxWidth: CGFloat? = nil, minHeight: CGFloat? = nil, idealHeight: CGFloat? = nil, maxHeight: CGFloat? = nil, alignment: Alignment = .center) -> some View { LayoutModifierView(content: self, operation: .frame(AxisConstraint(minimum: minWidth, ideal: idealWidth, maximum: maxWidth), AxisConstraint(minimum: minHeight, ideal: idealHeight, maximum: maxHeight), alignment)) }
     nonisolated func hidden() -> some View { LayoutModifierView(content: self, operation: .hidden) }

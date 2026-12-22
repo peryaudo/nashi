@@ -2411,6 +2411,12 @@ precondition(germanSize.width > englishSize.width)
                                NASHI_SYSTEM_FONT_BOLD=str(REPOSITORY / "conformance/fonts/LiberationSans-Bold.ttf"))
             run = subprocess.run([executable], env=environment, capture_output=True, text=True, timeout=120)
             self.assertEqual(run.returncode, 0, run.stderr)
+            for case, member in (("system-size", "Font.system(size:weight:design:)"),
+                                 ("system-design", "Font.system(size:weight:design:)"),
+                                 ("secondary-of-color", "ShapeStyle.secondary of a color")):
+                trapped = subprocess.run([executable, case], env=environment, capture_output=True, text=True, timeout=30)
+                self.assertLess(trapped.returncode, 0, case)
+                self.assertIn(f"unimplemented API reached: {member} (declared at", trapped.stderr, case)
 
     def test_swiftui_overlay_control_frames(self):
         with tempfile.TemporaryDirectory(prefix="nashi-overlay-control-frames-") as scratch:

@@ -55,6 +55,17 @@ private struct Screen {
 
 @main @MainActor struct ListHeaderText {
     static func main() {
+        // Each of these ends the process; the Python test runs them one at a time.
+        switch CommandLine.arguments.dropFirst().first {
+        case "system-size": _ = Font.system(size: .nan)
+        case "system-design": _ = Font.system(size: 17, design: .serif)
+        case "secondary-of-color": _ = screen(VStack { Text("Marsh").foregroundStyle(.secondary) }.foregroundStyle(.red))
+        case nil: checks()
+        default: preconditionFailure("unknown case")
+        }
+    }
+
+    private static func checks() {
         for dark in [false, true] {
             defaults(.insetGrouped, dark: dark, background: dark ? [0, 0, 0] : [242, 242, 247],
                      header: dark ? [141, 141, 147] : [133, 133, 139], row: dark ? [28, 28, 30] : [255, 255, 255])
@@ -63,6 +74,7 @@ private struct Screen {
         }
         appFont()
         outsideList()
+        appForeground()
     }
 
     private static func screen<V: View>(_ root: V, dark: Bool = false) -> Screen {
@@ -137,6 +149,59 @@ private struct Screen {
         }.font(.title))
         precondition(result.frames["inherited"]!.size == result.frames["title"]!.size, "The app's inherited font wins")
         precondition(result.frames["own"]!.size == result.frames["footnote"]!.size, "The header text's own font wins")
+    }
+
+    private static func appForeground() {
+        let title = "Marsh Quail"
+        let red = [255, 56, 60], secondary = [133, 133, 139], tertiary = [187, 187, 193]
+        let own = screen(List {
+            Section {
+                Text(verbatim: title).measured("row")
+            } header: {
+                Text(verbatim: title).foregroundStyle(.red).measured("red")
+            }
+            Section {
+                Text(verbatim: title).foregroundStyle(.secondary).measured("rowSecondary")
+            } header: {
+                Text(verbatim: title).foregroundStyle(.primary).measured("primary")
+            }
+            Section {
+                Rectangle().frame(width: 40, height: 20).foregroundStyle(.red).measured("shape")
+            } header: {
+                Text(verbatim: title).foregroundStyle(.secondary).measured("secondary")
+            }
+        })
+        near(own.ink("red"), red, "The header text's own color")
+        near(own.ink("primary"), secondary, "Primary in a header is the header's color")
+        near(own.ink("secondary"), tertiary, "Secondary in a header is one level below")
+        near(own.ink("row"), [0, 0, 0], "A row without a style")
+        near(own.ink("rowSecondary"), [138, 138, 142], "Secondary in a row is the secondary label")
+        near(own.ink("shape"), red, "A shape takes the foreground style")
+
+        let inherited = screen(List {
+            Section(title) {
+                Text(verbatim: title).foregroundStyle(Color(UIColor.blue)).measured("row")
+            }
+            Section {
+                Text(verbatim: title).measured("redRow")
+            } header: {
+                Text(verbatim: title).measured("header")
+            }
+        }.foregroundStyle(.red))
+        near(inherited.ink("header"), red, "The app's inherited color wins in a header")
+        near(inherited.ink("redRow"), red, "The inherited color reaches rows")
+        near(inherited.ink("row"), [0, 0, 255], "A text's own color wins over the inherited one")
+
+        let fonts = screen(VStack {
+            Text(verbatim: title).font(.system(size: 17, weight: .semibold)).measured("system")
+            Text(verbatim: title).font(.headline).measured("headline")
+            Text(verbatim: title).font(.system(size: 17)).measured("regular")
+            Text(verbatim: title).font(.body).measured("body")
+            Text(verbatim: title).font(.system(size: 34)).measured("large")
+        })
+        precondition(fonts.frames["system"]!.size == fonts.frames["headline"]!.size, "A semibold system font of 17 points")
+        precondition(fonts.frames["regular"]!.size == fonts.frames["body"]!.size, "A system font is regular by default")
+        precondition(fonts.frames["large"]!.height > 1.8 * fonts.frames["body"]!.height, "The system font has the size asked for")
     }
 
     private static func outsideList() {
