@@ -1,8 +1,8 @@
 <!-- SPDX-License-Identifier: Apache-2.0 -->
 # ImageIO/ImageDestination
 
-Spec memo for `CGImageDestination` writing PNG and JPEG (PROMPT.md §7.6 step 2, a baseline area:
-nothing under `Sources/`). Documentation summaries are in our own words. The public oracle goldens are committed.
+Spec memo for `CGImageDestination` writing PNG and JPEG (PROMPT.md §7.6 step 2, a baseline area
+when written, before `Sources/ImageIO/ImageDestination.swift`). Documentation summaries are in our own words. The public oracle goldens are committed.
 Observations below cite their probe names. What is cited from `ImageIO/ImageSource` is in the goldens of that area.
 
 ## Sources
@@ -423,7 +423,11 @@ Nothing above decides these; each is the writer's own.
 - A PNG with an Author or a Copyright text and no IPTC records, added from a source with another value
   for that key.
 - What the oracle's file holds for an image mask (`png_layout_mask` names a gray profile,
-  `png_layout_gray_alpha` does not): the chunks of the written PNG.
+  `png_layout_gray_alpha` does not): the chunk types and the `iCCP`, `gAMA` and `cHRM` bodies of the
+  written PNG.
+- What the oracle's PNG carries the IPTC Byline and CopyrightNotice in: the chunk types and text
+  keywords of a PNG written with an Author and a Copyright text.
+- A floating-point orientation given with an explicit type, other than 6 (`_double` probes).
 
 The item that brings the area to the target adds and changes no probe, so these points stay open for a
 probe item. Until the oracle answers them, what the writer does there is its own choice (above) and
