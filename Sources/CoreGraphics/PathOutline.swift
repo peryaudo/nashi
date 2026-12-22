@@ -222,23 +222,25 @@ extension PathCore {
         for subpath in finiteContours.subpaths {
             let segments = Self.segments(subpath)
             var index = initial
-            var remaining = pattern[index] - offset
-            // A dash of no length that starts a subpath is given 2^-16 (U22).
+            // Every dash of no length is given 2^-16, and the gap after it
+            // is shorter by as much (U22).
             var borrowed: CGFloat = 0
-            if remaining == 0 && index.isMultiple(of: 2) {
+            func length(of index: Int) -> CGFloat {
+                if !index.isMultiple(of: 2) {
+                    defer { borrowed = 0 }
+                    return max(0, pattern[index] - borrowed)
+                }
+                if pattern[index] > 0 { return pattern[index] }
                 borrowed = 1 / 65536
-                remaining = borrowed
+                return borrowed
             }
+            var remaining = offset > 0 ? pattern[index] - offset : length(of: index)
             var painting = false
-            func advance(at point: CGPoint) {
+            func advance() {
                 while remaining == 0 {
-                    if index.isMultiple(of: 2) && !painting {
-                        result.elements += [.move(point), .line(point)]
-                    }
                     painting = false
                     index = (index + 1) % pattern.count
-                    remaining = max(0, pattern[index] - borrowed)
-                    borrowed = 0
+                    remaining = length(of: index)
                 }
             }
             for (number, segment) in segments.enumerated() {
@@ -266,7 +268,7 @@ extension PathCore {
                     t = u
                     remaining -= step
                     // A boundary at the end of the subpath starts nothing.
-                    if position < length || number + 1 < segments.count { advance(at: curve.value(at: u)) }
+                    if position < length || number + 1 < segments.count { advance() }
                 }
             }
         }

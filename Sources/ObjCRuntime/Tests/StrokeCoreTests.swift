@@ -28,4 +28,18 @@ final class StrokeCoreTests: FrameworkTestCase {
             XCTAssertTrue(invalid.signalled && invalid.status != 0, "expected a precondition trap for \(argument)")
         }
     }
+
+    func testDerivedZeroDashes() throws {
+        let target = try frameworks()
+        let work = try target.fresh("path-derived")
+        let source = URL(fileURLWithPath: #filePath).deletingLastPathComponent()
+            .appendingPathComponent("Programs/PathDerived/main.swift")
+        let program = work.appendingPathComponent("path-derived")
+        let command = [target.flags.swiftc, "-target", target.flags.triple] + target.flags.swiftc_flags
+            + [source.path] + target.flags.link_flags + ["-o", program.path]
+        let ended = try execute(command, in: work)
+        XCTAssertTrue(ended.silentSuccess, "status \(ended.status)\n\(ended.everything)")
+        guard ended.silentSuccess else { return }
+        try expectChecks(11, of: program)
+    }
 }

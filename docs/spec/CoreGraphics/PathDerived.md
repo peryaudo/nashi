@@ -590,8 +590,9 @@ Read from the goldens named above; where they stop, the choice is Nashi's and is
 - A stroked or dashed copy is not `isEmpty` without elements (`outline_degenerate_empty_butt`,
   `pattern_degenerate_empty`), and unequal to a built path with the same elements
   (`pattern_lengths_empty`).
-- Dashes keep lines and curves as such (`pattern_cubic`, `pattern_circle`). A dash of no length at a
-  subpath's start is 2^-16 long, the gap after it shorter by as much (`pattern_lengths_zero_dash`).
+- Dashes keep lines and curves as such (`pattern_cubic`, `pattern_circle`). Every dash of no
+  length is 2^-16 long, the gap after it shorter by as much (`pattern_lengths_zero_dash`, whose five
+  dashes of [0, 20] each end .000015 past their start).
 - Flattening (U58–U60): a curve of degree d becomes n chords at equal parameter steps, n the least
   power of two with n² · |threshold| ≥ d(d−1)/8 · M, M the longest second difference of the
   control points. A NaN or infinite threshold gives n = 1, zero gives n = 2^17
