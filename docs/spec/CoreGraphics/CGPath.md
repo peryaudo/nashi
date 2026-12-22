@@ -484,8 +484,8 @@ Arcs in fuzz cases
   to 2π counterclockwise (`arc_box_sheared_zero_turn`) and clockwise (`s98.json`). Turns given as
   starting at π/2, π or 2π report the box of their points (`arc_box_sheared_quarter_start_turn`,
   `arc_box_sheared_half_start_turn`, `arc_box_sheared_later_start_turn`).
-  Awaiting the oracle: whether `addRelativeArc` with a delta of 2π or -2π from angle 0 reports it
-  too (`relative_box_sheared_forward_turn`, `relative_box_sheared_backward_turn`).
+  `addRelativeArc` with a delta of 2π or -2π from angle 0 reports the box of its points too
+  (`relative_box_sheared_forward_turn`, `relative_box_sheared_backward_turn`).
 - The two ends of an earlier open quadratic follow the upper-end reading: a point level with its
   lower end is outside, one level with its upper end inside (`containment_earlier_quadratic_levels`).
 
@@ -893,9 +893,6 @@ Equality
   hand: Nashi keeps them distinct, as under the oblique rotation. Comparing them, as
   `equality_sheared_rectangle` does, would settle it.
 - A path reached through `as? CGMutablePath`: the cast between such types is decided by the compiler.
-- `boundingBox` of a lone `addRelativeArc` of one full turn from angle 0 under a shear. Nashi
-  transforms the box, as for `addArc`. A delta of 2π and of -2π would settle it.
-
 ## Holdout coverage
 
 The alternate inputs exercise moves and consecutive moves, lines and curves,
