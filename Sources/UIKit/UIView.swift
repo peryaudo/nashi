@@ -1399,6 +1399,8 @@ open class UIWindow: UIView {
         guard presentedController === root else { return }
         appearancePending = false
         appearanceReady = false
+        // This window's own outgoing roots no longer have an appearance to finish them.
+        scheduleRootCompletion()
     }
     open var screen: UIScreen = .main
     open var isKeyWindow: Bool { Self.keyWindow === self }
@@ -1562,7 +1564,7 @@ open class UIWindow: UIView {
         presentationContainer = outer
         outer.removeFromSuperview()
         guard isPresenting(controller, generation) else { return }
-        let indexBeforeLoading = subviews.count
+        let viewsBeforeLoading = subviews
         let priorPreparation = preparingRoot
         let priorLoading = loadingRoot
         preparingRoot = controller
@@ -1575,12 +1577,12 @@ open class UIWindow: UIView {
         loadingRoot = priorLoading
         guard isPresenting(controller, generation) else {
             // Q17: a root changed while loading leaves an empty presentation container.
-            insertSubview(outer, at: indexBeforeLoading)
+            insert(outer, belowViewsAddedSince: viewsBeforeLoading)
             reattachCurrentRoot()
             return
         }
         // Views a loading callback added to the window stay below the root; later ones stay above.
-        let insertionIndex = subviews.count
+        let viewsAfterLoading = subviews
         let inner = contentContainer ?? WindowPresentationView(frame: outer.bounds)
         contentContainer = inner
         if inner.superview == nil { outer.addSubview(inner) }
@@ -1596,7 +1598,7 @@ open class UIWindow: UIView {
         }
         refreshSafeArea()
         // The outer container must still attach if a callback installed another root.
-        insertSubview(outer, at: insertionIndex)
+        insert(outer, belowViewsAddedSince: viewsAfterLoading)
         if transferring { source?.releaseTransferredRoot(controller, continuingAppearance: continuingAppearance) }
         if retainedRootAppearances.contains(where: { $0 === controller }) {
             if presentedController == nil { scheduleRootCompletion() }
@@ -1619,6 +1621,14 @@ open class UIWindow: UIView {
                     }
                 }
             }
+        }
+    }
+    // A view's place is relative to views only: the window's own sublayers stay below the root.
+    private func insert(_ container: UIView, belowViewsAddedSince earlier: [UIView]) {
+        if let added = subviews.first(where: { view in !earlier.contains { $0 === view } }) {
+            insertSubview(container, belowSubview: added)
+        } else {
+            addSubview(container)
         }
     }
     private func reattachCurrentRoot() {

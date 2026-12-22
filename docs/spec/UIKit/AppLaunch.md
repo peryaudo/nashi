@@ -420,6 +420,11 @@ The following answers are from the public goldens in `conformance/goldens/UIKit/
 - Rotation, other devices, a second screen, and assigning `screen`.
 - A window never made key, shown while no window of the app is key. The target leaves it not key. A probe would need
   to know that the probe host has no key window then.
+- A layer the app adds to `window.layer` before the root is shown. The target puts the root's containers above it.
+  A probe would record the order of `window.layer.sublayers` against the root's chain.
+- A visible window takes over, from another root's `viewWillDisappear(_:)`, the controller that window is replacing.
+  When the second window was itself replacing a root, the target still gives that root its didDisappear after the run
+  loop. A probe would record the callbacks of all the controllers after the run loop.
 - Changing a loaded root's view while it is installed. Record the final hierarchy and callback order.
 - `init(coder:)` and `encode(with:)` of a view controller: archiving a plain controller and reading it back.
 
