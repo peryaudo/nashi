@@ -1,0 +1,53 @@
+{
+  "probe": "Foundation/Progress/over_total_child_raised_total",
+  "records": [
+    {
+      "key": "overTotalCompleted",
+      "kind": "value",
+      "value": 11
+    },
+    {
+      "key": "overTotalFraction",
+      "kind": "value",
+      "value": 0.55
+    },
+    {
+      "key": "overTotalChildFraction",
+      "kind": "value",
+      "value": 2.5
+    },
+    {
+      "key": "raisedCompleted",
+      "kind": "value",
+      "value": 11
+    },
+    {
+      "key": "raisedFraction",
+      "kind": "value",
+      "value": 0.0
+    },
+    {
+      "key": "raisedChildFraction",
+      "kind": "value",
+      "value": 0.5
+    },
+    {
+      "key": "refinishedCompleted",
+      "kind": "value",
+      "value": 19
+    },
+    {
+      "key": "refinishedFraction",
+      "kind": "value",
+      "value": 0.0
+    },
+    {
+      "key": "refinishedChildFraction",
+      "kind": "value",
+      "value": 1.0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2e987cbd3f13d47ca0c2ae4fa893ea9f0d3adeab09abca6686a454b4dd2dc5a5"
+}

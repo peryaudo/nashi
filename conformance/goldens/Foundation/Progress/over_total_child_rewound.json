@@ -1,0 +1,53 @@
+{
+  "probe": "Foundation/Progress/over_total_child_rewound",
+  "records": [
+    {
+      "key": "overTotalCompleted",
+      "kind": "value",
+      "value": 11
+    },
+    {
+      "key": "overTotalFraction",
+      "kind": "value",
+      "value": 0.55
+    },
+    {
+      "key": "overTotalChildFraction",
+      "kind": "value",
+      "value": 2.5
+    },
+    {
+      "key": "rewoundCompleted",
+      "kind": "value",
+      "value": 11
+    },
+    {
+      "key": "rewoundFraction",
+      "kind": "value",
+      "value": 0.0
+    },
+    {
+      "key": "rewoundChildFraction",
+      "kind": "value",
+      "value": 0.25
+    },
+    {
+      "key": "refinishedCompleted",
+      "kind": "value",
+      "value": 19
+    },
+    {
+      "key": "refinishedFraction",
+      "kind": "value",
+      "value": 0.0
+    },
+    {
+      "key": "refinishedChildFraction",
+      "kind": "value",
+      "value": 1.0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7e252e63a0a2b1b3c79874750c84f84902439b97e5c1bad4e05f6c7515929cc6"
+}
