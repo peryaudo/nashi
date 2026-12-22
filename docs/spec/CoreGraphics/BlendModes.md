@@ -585,6 +585,19 @@ before this rule.
 `image_tiling_normal` and `image_tiling_copy` record the quarter-coverage edge of
 the tiled image under normal and copy too.
 
+## Awaiting goldens
+
+These public probes have no golden yet. All use the gray probes' operands with opaque and
+translucent sources. Nashi ends the process as unimplemented in every one of these cases.
+
+- `alpha_only_separable`, `alpha_only_nonseparable` and `alpha_only_compositing` fill an
+  alpha-only context under every mode but normal and copy.
+- `gray_skip_hue`, `gray_skip_saturation`, `gray_skip_color` and `gray_skip_luminosity` fill a
+  gray bitmap with skipped alpha.
+- For each of the four nonseparable modes, `gray_layer_inside_` draws under the mode inside a
+  transparency layer and `gray_layer_end_` ends a layer under it, on gray bitmaps without alpha,
+  with premultiplied alpha and with skipped alpha.
+
 ## How the probes record
 
 As in `CoreGraphics/BitmapContext`: RGBA, 8 bits, device RGB, `premultipliedLast` unless the probe is
@@ -621,12 +634,6 @@ mode each, the tiled image draw, the group under a partly covering clip and a gr
 
 Unspecified: confirm with a probe. Each point names the inputs that would settle it.
 
-- **Other gray layouts under the nonseparable modes.** A gray bitmap with skipped alpha, and a
-  transparency layer on any gray bitmap, drawn into or ended under these modes, are unobserved
-  and end the process as unimplemented.
-- **Modes on alpha-only bitmaps.** Every mode but normal and copy ends the process as
-  unimplemented there. The `gray_multiply` operands in an alpha-only context, under each mode,
-  would settle them.
 - **The other separable and Porter-Duff modes on gray bitmaps.** Nashi applies the color
   formulas to the gray component as observed for multiply, difference and sourceIn. The
   `gray_multiply` operands under the remaining modes would settle them.
