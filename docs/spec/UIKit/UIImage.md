@@ -426,9 +426,10 @@ Resizable images
   y=160–181 excludes each of those predictions. The source region and
   the assignment of the insets to the stored axes for quarter turns
   remain open (see Not probed).
-  Those predictions cut the whole stored region by stored or unturned insets. Turning the region
-  first and then cutting by the displayed insets fits every sample of `caps_scaled_axes` and
-  `caps_transformed` (the target; see "Target implementation slice").
+  Those predictions cut the stored half-size region 112×96. Insets that are not turned with the
+  image, on a region of 96 stored columns and 112 stored rows (`size`), fit all the intervals
+  above, and at image scale 1 a region of 192 columns and 224 rows fits them too (see "Target
+  implementation slice").
 - U40. `caps_native_draw`: both point and rectangle forms at native size
   have the same sampled content. `caps_enlarged_draw`: the two rectangle
   overloads have matching samples for each mode, distinct from plain stretch.
@@ -519,12 +520,15 @@ call's blend mode and alpha (U16, U17, U21). A tinted image draws the tint throu
 negative or non-finite rectangle draws nothing (U22), and so does a call without a context (U23).
 A pattern is tiled from the user space's origin (U25).
 
-A resizable image is turned first and cut after: the insets are those of the displayed sides. In
-stretch mode with zero insets it draws as a plain image, in tile mode it tiles whole (U36). With
-insets, a destination with fewer device pixels per point than the image's scale takes only that
-many source pixels per point, counted from the stored origin, and cuts those. This is the
-candidate of U37; with it the goldens of U34–U41 all match the target, the quarter turns of U39
-included. In a destination too small for both caps the leading cap keeps its size and the
+A resizable image with insets is cut along the stored image's axes and then turned: `left` and
+`right` insets cut stored columns, `top` and `bottom` stored rows, whatever the orientation. The
+region cut starts at the stored origin and is as wide and high as `size`, laid on those axes, so
+that a quarter turn has the width on the stored columns and the height on the stored rows; where it
+ends past the image, the edge pixel stands there. Where the context has fewer device pixels per
+point than the image's scale, the region is taken at the context's pixels per point (the candidate
+of U37). The goldens of U34–U41 match the target except one sample of `caps_scaled_axes`, which the
+target filters between two bands (known gaps). With zero insets, tile mode tiles the whole stored
+image (U36). In a destination too small for both caps the leading cap keeps its size and the
 trailing one takes what is left (U38). An inset that is negative or NaN counts as 0, and one
 beyond the image as what remains of the side.
 
@@ -550,14 +554,16 @@ No public golden for this area records a process ending.
   and orientation is not recorded. The target retains the supplied orientation and uses unswapped
   dimensions for an unrecognized value.
 - `resizableImage(withCapInsets:)`: the probes of U33–U41 stand as they are and this area adds no
-  further one. One rule fits their samples ("Target implementation slice"): turn the image, then
-  cut, taking the source region of U37 from the stored origin. The samples give intervals, so
-  they do not establish it; the inputs named are what would.
+  further one. The rule of "Target implementation slice" fits their intervals, which do not
+  establish it; the inputs named are what would.
   - The source region where image scale and context scale differ (U37, U39): image and renderer
     scales 1, 2 and 3 in all pairs, an image of many narrow numbered bands on both axes, and one
     asymmetric inset varied at a time.
-  - The caps of turned images: `down` and the four mirrored orientations were not drawn with caps.
-    It would take the same band image in every orientation with one nonzero inset at a time.
+  - The caps of turned images: `down` and the four mirrored orientations were not drawn with caps,
+    and `left` and `right` only in stretch mode. It would take the same band image in every
+    orientation, in both modes, with one nonzero inset at a time.
+  - How a stretched part is filtered: samples every destination pixel across one band boundary of
+    a stretched center, at image scales 1 and 2.
   - Placement of the caps in an undersized destination: the exact change between leading and
     trailing caps, whether the trailing cap is clipped or scaled (U38), and unequal, scaled or
     rotated caps. It would take caps with stripes of distinct colors in the 96×80 destination.

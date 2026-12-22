@@ -682,9 +682,10 @@ final class UIKitImportTests: XCTestCase {
         XCTAssertTrue(ran.silentSuccess, ran.everything)
     }
 
-    // UIImage.md D9 with D17: an image is turned first and cut into its parts after,
+    // UIImage.md D9 with U39: a capped image is cut along its stored axes, over a region
+    // as large as `size`, and then turned,
     // and cap insets that are not finite or negative count as 0 or the whole side.
-    func testImageDrawingTurnsBeforeCuttingAndBoundsItsInsets() throws {
+    func testImageDrawingCutsStoredAxesAndBoundsItsInsets() throws {
         let build = try ModuleBuild.made()
         let source = """
             import Foundation
@@ -704,35 +705,52 @@ final class UIKitImportTests: XCTestCase {
                                provider: CGDataProvider(data: Data(bytes))!, decode: nil,
                                shouldInterpolate: false, intent: .defaultIntent)!
             }
-            func drawn(_ draw: () -> Void) -> [UInt8] {
-                let ctx = CGContext(data: nil, width: 16, height: 12, bitsPerComponent: 8,
-                                    bytesPerRow: 64, space: CGColorSpaceCreateDeviceRGB(),
+            func drawn(_ width: Int = 16, _ height: Int = 12, _ draw: () -> Void) -> [UInt8] {
+                let ctx = CGContext(data: nil, width: width, height: height, bitsPerComponent: 8,
+                                    bytesPerRow: width * 4, space: CGColorSpaceCreateDeviceRGB(),
                                     bitmapInfo: CGImageAlphaInfo.premultipliedLast.rawValue)!
-                ctx.translateBy(x: 0, y: 12)
+                ctx.translateBy(x: 0, y: CGFloat(height))
                 ctx.scaleBy(x: 1, y: -1)
                 ctx.interpolationQuality = .none
                 UIGraphicsPushContext(ctx)
                 draw()
                 UIGraphicsPopContext()
-                return [UInt8](UnsafeRawBufferPointer(start: ctx.data!, count: 64 * 12))
+                return [UInt8](UnsafeRawBufferPointer(start: ctx.data!, count: width * height * 4))
             }
-            // The stored pixel that D9 puts at (x, y) of the displayed image.
-            let turns: [(UIImage.Orientation, (Int, Int) -> (Int, Int))] = [
-                (.up, { x, y in (x, y) }), (.down, { x, y in (w - 1 - x, h - 1 - y) }),
-                (.left, { x, y in (w - 1 - y, x) }), (.right, { x, y in (y, h - 1 - x) }),
-                (.upMirrored, { x, y in (w - 1 - x, y) }), (.downMirrored, { x, y in (x, h - 1 - y) }),
-                (.leftMirrored, { x, y in (y, x) }), (.rightMirrored, { x, y in (w - 1 - y, h - 1 - x) })
+            // The pixel of a w by h grid that D9 puts at (x, y) of the turned one.
+            let turns: [(UIImage.Orientation, (Int, Int, Int, Int) -> (Int, Int))] = [
+                (.up, { x, y, w, h in (x, y) }), (.down, { x, y, w, h in (w - 1 - x, h - 1 - y) }),
+                (.left, { x, y, w, h in (w - 1 - y, x) }), (.right, { x, y, w, h in (y, h - 1 - x) }),
+                (.upMirrored, { x, y, w, h in (w - 1 - x, y) }), (.downMirrored, { x, y, w, h in (x, h - 1 - y) }),
+                (.leftMirrored, { x, y, w, h in (y, x) }), (.rightMirrored, { x, y, w, h in (w - 1 - y, h - 1 - x) })
             ]
             let caps = UIEdgeInsets(top: 1, left: 1, bottom: 1, right: 2)
             let rect = CGRect(x: 1, y: 1, width: 13, height: 10)
             for (orientation, stored) in turns {
                 let turned = UIImage(cgImage: image(w, h, { ($0, $1) }), scale: 1, orientation: orientation)
                 let size = turned.size
-                let upright = UIImage(cgImage: image(Int(size.width), Int(size.height), stored))
+                let swapped = size.width != CGFloat(w)
+                let sw = swapped ? 10 : 13, sh = swapped ? 13 : 10
+                // As large as `size` from the stored origin, the edge pixel standing past the image.
+                let region = UIImage(cgImage: image(Int(size.width), Int(size.height),
+                                                    { (min($0, w - 1), min($1, h - 1)) }))
                 for mode: UIImage.ResizingMode in [.tile, .stretch] {
-                    let expected = drawn { upright.resizableImage(withCapInsets: caps, resizingMode: mode).draw(in: rect) }
-                    let actual = drawn { turned.resizableImage(withCapInsets: caps, resizingMode: mode).draw(in: rect) }
-                    precondition(actual == expected && actual.contains { $0 != 0 }, "orientation \\(orientation.rawValue)")
+                    let flat = drawn(sw, sh) {
+                        region.resizableImage(withCapInsets: caps, resizingMode: mode)
+                            .draw(in: CGRect(x: 0, y: 0, width: sw, height: sh))
+                    }
+                    var expected: [UInt8] = []
+                    for y in 0..<10 {
+                        for x in 0..<13 {
+                            let (column, row) = stored(x, y, sw, sh)
+                            expected += flat[(row * sw + column) * 4 ..< (row * sw + column) * 4 + 4]
+                        }
+                    }
+                    let actual = drawn(13, 10) {
+                        turned.resizableImage(withCapInsets: caps, resizingMode: mode)
+                            .draw(in: CGRect(x: 0, y: 0, width: 13, height: 10))
+                    }
+                    precondition(actual == expected && actual.contains { $0 != 0 }, "orientation \\(orientation.rawValue) \\(mode.rawValue)")
                 }
             }
             let plain = UIImage(cgImage: image(w, h, { ($0, $1) }))

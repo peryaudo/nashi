@@ -49,8 +49,18 @@ The two asynchronous preparation forms are also transcribed and probed. Oracle r
 `001797767881306-45606a48` rejected all six alternate initializer spellings as renamed. Their entries
 were removed and their probes repaired to reference the current initializer signatures directly.
 
-One public compile probe remains failing because its signature type is missing. It remains
-unskipped and unedited: `compile_UIImage_init_resource` — DeveloperToolsSupport's ImageResource.
+These nine public compile probes remain failing because their signature types or protocols are
+missing. They remain unskipped and unedited.
+
+- `compile_UIImage_ciImage` — CoreImage's CIImage.
+- `compile_UIImage_init_ciImage` — CoreImage's CIImage.
+- `compile_UIImage_init_ciImage_scale_orientation` — CoreImage's CIImage.
+- `compile_UIImage_init_CIImage_legacy` — CoreImage's CIImage.
+- `compile_UIImage_init_CIImage_scale_orientation_legacy` — CoreImage's CIImage.
+- `compile_UIImage_init_resource` — DeveloperToolsSupport's ImageResource.
+- `compile_UIImage_imageAsset` — UIKit's UIImageAsset.
+- `compile_UIImage_conforms_UIItemProviderPresentationSizeProviding` — UIKit's presentation-size protocol.
+- `compile_UIImage_conforms_UIAccessibilityIdentification` — UIKit's accessibility identification protocol.
 
 The Foundation reading, writing and coding protocols are available, and UIImage declares their
 required witnesses. `compile_UIImage_conforms_JournalingSuggestionAsset` passes by recording the
@@ -65,7 +75,15 @@ absence of the JournalingSuggestions module, also observed in oracle request
 The target implements the construction, attribute, resizing, tint copy and drawing APIs. Encoding
 is partial. The public probes below are unedited and unskipped. The target judge
 (`make conform FILTER=UIKit/UIImage`) reported `public 240/268 PASS (18 FAIL, 10 TRAP)`. IDs are
-relative to `UIKit/UIImage/`. Besides `compile_UIImage_init_resource` above, these remain.
+relative to `UIKit/UIImage/`. Besides the nine compile probes above, these remain.
+
+### One sample of a stretched part is between two source pixels
+
+`caps_scaled_axes`, record `vertical_3_2.0`, seventh sample (128, 181) of a `right` image of
+scale 2: the oracle records red 0.427451, the pure color of the next band; the target gives
+0.415686, a blend of the two bands. The target's band boundary lies at y=180, inside the oracle's
+interval 160–181, and its filter of an enlarged image reaches 1.5 pixels past it. The goldens do
+not say how a stretched part is filtered. Every other sample of the probe matches.
 
 ### A PNG cut inside its data draws opaque
 
@@ -114,8 +132,9 @@ These trap or are undefined by the goldens; none has a public probe.
   interpolated, traps in `CGContext.draw(_:in:byTiling:)`.
 
 - Open, not established by the goldens: how a resizable image is cut where image and context
-  scale differ, when turned, or when the destination is smaller than its caps. The memo's "Not
-  probed" names the inputs.
+  scale differ, when `down` or mirrored, how it tiles when turned, how its stretched parts are
+  filtered, and where the destination is smaller than its caps. The memo's "Not probed" names the
+  inputs.
 - Review finding open, not verified against the oracle: `Sources/UIKit/UIImage.swift`:186: Open, not verified against the oracle: UIImage(data:) and UIImage(data:scale:) with GIF or WebP data, still or animated: size, images, duration, the pixels of cgImage, and imageOrientation for a WebP with an Exif orientation. The target returns the first composed frame as a still image with orientation up.
 - Review finding open, not verified against the oracle: `Sources/CoreGraphics/ImageDrawing.swift`:644: UIImage.draw(in:) of a resizable image with a part drawn smaller than its source in a context whose interpolationQuality is .none: which source pixels are sampled.
 - Review finding open, not verified against the oracle: `Sources/UIKit/UIImage+Drawing.swift`:11: UIImage.drawAsPattern(in:) of an image made with resizableImage(withCapInsets:resizingMode:): whether caps and resizing mode affect the pattern.

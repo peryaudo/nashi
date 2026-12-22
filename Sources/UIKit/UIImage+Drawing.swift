@@ -84,27 +84,26 @@ extension UIImage {
         return stored
     }
 
-    // The nine parts (D17–D18), cut in displayed order along each stored axis.
+    // The nine parts (D17–D18), cut along the stored axes and turned with them.
     private func nashiDrawParts(_ image: CGImage, in target: CGRect, context: CGContext) {
-        let (a, b, c, d) = nashiOrientationAxes
-        let caps = capInsets, swapped = a == 0
-        let horizontal = (lead: caps.left, trail: caps.right)
-        let vertical = (lead: caps.top, trail: caps.bottom)
+        let caps = capInsets
+        // U37, U39: with insets, the source is as wide and high as `size`, laid
+        // on the stored axes from their origin, turned image or not.
+        let region = caps == .zero ? nil : size
         let ctm = context.ctm
-        func axis(pixels: Int, length: CGFloat, deviceScale: CGFloat, reversed: Bool,
+        func axis(pixels: Int, extent: CGFloat?, length: CGFloat, deviceScale: CGFloat,
                   insets: (lead: CGFloat, trail: CGFloat)) -> ((CGFloat) -> LayerImageAxisSample)? {
-            // U37, U39: with caps, a context coarser than the image takes only
-            // that many source pixels per point, from the stored origin.
-            let perPoint = caps == .zero ? scale : min(scale, deviceScale)
-            let extent = CGFloat(pixels) / scale
-            guard perPoint > 0, perPoint.isFinite, extent > 0 else { return nil }
+            // A context coarser than the image takes only that many source pixels per point.
+            let perPoint = region == nil ? scale : min(scale, deviceScale)
+            let extent = extent ?? CGFloat(pixels) / scale
+            guard perPoint > 0, perPoint.isFinite, extent > 0, extent.isFinite else { return nil }
             let lead = insets.lead > 0 ? min(insets.lead, extent) : 0
             let trail = insets.trail > 0 ? min(insets.trail, extent - lead) : 0
             // U38: the leading cap keeps its size in a destination too small for both.
             let leading = min(lead, length), trailing = min(trail, length - leading)
             let tiles = resizingMode == .tile
             return { fraction in
-                let position = (reversed ? 1 - fraction : fraction) * length
+                let position = fraction * length
                 let low: CGFloat, high: CGFloat, source: CGFloat, ratio: CGFloat
                 if position < leading {
                     (low, high, source, ratio) = (0, lead, position, 1)
@@ -122,21 +121,19 @@ extension UIImage {
                         (source, ratio) = (low + offset * center / room, room / center)
                     }
                 }
-                let start = (reversed ? extent - high : low) * perPoint
-                let end = (reversed ? extent - low : high) * perPoint
-                let first = max(0, min(pixels - 1, Int((start + 1e-7).rounded(.down))))
-                let last = max(first + 1, min(pixels, Int((end - 1e-7).rounded(.up))))
-                let coordinate = (reversed ? extent - source : source) * perPoint - CGFloat(first)
-                return LayerImageAxisSample(coordinate: coordinate, offset: first, count: last - first,
-                                            deviceScale: ratio * deviceScale / perPoint)
+                // The region can end past the image, whose edge pixel then stands there.
+                let first = max(0, min(pixels - 1, Int((low * perPoint + 1e-7).rounded(.down))))
+                let last = max(first + 1, min(pixels, Int((high * perPoint - 1e-7).rounded(.up))))
+                return LayerImageAxisSample(coordinate: source * perPoint - CGFloat(first), offset: first,
+                                            count: last - first, deviceScale: ratio * deviceScale / perPoint)
             }
         }
-        guard let x = axis(pixels: image.width, length: target.width,
+        guard let x = axis(pixels: image.width, extent: region?.width, length: target.width,
                            deviceScale: (ctm.a * ctm.a + ctm.b * ctm.b).squareRoot(),
-                           reversed: a < 0 || b < 0, insets: swapped ? vertical : horizontal),
-              let y = axis(pixels: image.height, length: target.height,
+                           insets: (caps.left, caps.right)),
+              let y = axis(pixels: image.height, extent: region?.height, length: target.height,
                            deviceScale: (ctm.c * ctm.c + ctm.d * ctm.d).squareRoot(),
-                           reversed: c < 0 || d < 0, insets: swapped ? horizontal : vertical) else { return }
+                           insets: (caps.top, caps.bottom)) else { return }
         context.drawMappedImage(image, in: target) { u, v in (x(u), y(v), false) }
     }
 }
