@@ -2,7 +2,7 @@
 # CoreGraphics/Shading
 
 Spec memo for `CGShading`, `CGFunction` with its callback table, and `CGContext.drawShading(_:)`
-(PROMPT.md §7.6 step 2, a baseline area: nothing under `Sources/`). Documentation statements are
+(implemented in `Sources/CoreGraphics/CGShading.swift`). Documentation statements are
 own-words summaries of the cited pages. The oracle has recorded 207 public goldens. The numbered observations below describe their coverage.
 
 ## Sources
@@ -362,8 +362,41 @@ extendStart, the reverse of the single-bit suffixes in Gradients.
   samples exactly match Gradients/`headroom_paint` and
   Gradients/`headroom_paint_default`, respectively.
 
+## What Nashi does
+
+From the observations above; each choice the goldens do not decide is listed under "Not probed".
+
+- A ramp is cut into the cells of Gradients.md U15, counted from its device length. The colors are
+  the function's outputs at the cell centers, at the centers of one cell beyond each end (the color
+  of that extension) and at parameter 0. The domain maps and clips the parameter, so a domain gives
+  its bounds at the ends and no domain goes slightly beyond them (U17–U19).
+- The colors are kept while the context that evaluated them lives, for destinations of the same
+  space, with device RGB and sRGB counted as one (U20/U22).
+- Negative radii act as their absolute values (`negative_start`, `negative_end`), as in Gradients.md U27.
+- A 32-bit floating-point bitmap is made only in extended sRGB, premultiplied last, little endian
+  (U26). Fills and shadings draw into it under normal and copy.
+
+### Ended the process
+
+Nashi's own traps for what is not determined; no oracle run ended a process here.
+
+- `drawShading(_:)`: a content headroom above 1; other than one input; other than one output per
+  color component and one for alpha; a domain that is reversed or not finite; an output that is not
+  finite; a ramp of more than 1048576 cells; a half-float destination; in a 32-bit destination, a
+  blend mode other than normal and copy.
+- `CGShading.init`: a space whose model is not RGB or monochrome, or whose component range is unknown.
+- `CGContext.makeImage()` of a 32-bit floating-point bitmap.
+
 ## Not probed
 
+- A reversed domain: `reversed_domain_drawing` shows the domain's first bound in the start extension
+  and the second everywhere else, which no one clipping rule that the other goldens allow gives.
+  Whole bitmaps of drawings whose callback returns its input, for domains [1, 0] and [0.75, 0.25],
+  would settle it.
+- How long evaluated colors are kept when a second context has drawn with them and the first is
+  released; and what a destination of another length samples while they are kept (Nashi uses the
+  kept cells).
+- NaN or infinite geometry paints nothing and a non-finite headroom gives `nil`, as for a gradient.
 - Drawing a shading whose function has too few
   outputs or another number of inputs, if U14 or U15 makes one: each may read memory nobody wrote or end the
   process. One drawing per case would settle it.

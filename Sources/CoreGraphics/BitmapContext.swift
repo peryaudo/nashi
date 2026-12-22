@@ -108,15 +108,16 @@ public final class CGContext: Hashable {
         let rgb = space == CGColorSpaceCreateDeviceRGB() || space.name == CGColorSpace.sRGB
             || space.name == CGColorSpace.displayP3
         let gray = space == CGColorSpaceCreateDeviceGray()
-        guard bitsPerComponent == 8, rgb || gray, alpha.rawValue <= 7,
-              [UInt32(0), 4096, 8192, 12288, 16384].contains(order) else {
+        let float = Self.isFloatFormat(bitsPerComponent: bitsPerComponent, space: space, bitmapInfo: bitmapInfo)
+        guard float || bitsPerComponent == 8 && (rgb || gray) && alpha.rawValue <= 7
+                && [UInt32(0), 4096, 8192, 12288, 16384].contains(order) else {
             nashiUnimplemented("CGContext.init(data:width:height:bitsPerComponent:bytesPerRow:space:bitmapInfo:)")
         }
         let rgbFormat = rgb && [UInt32(1), 2, 5, 6].contains(alpha.rawValue)
             && (order == 0 || order == 8192 || order == CGBitmapInfo.byteOrder32Big.rawValue)
         let grayFormat = gray && [UInt32(0), 1, 5, 7].contains(alpha.rawValue) && order == 0
-        guard rgbFormat || grayFormat, data == nil || bytesPerRow != 0 else { return nil }
-        let pixelBytes = rgb ? 4 : (alpha.rawValue == 0 || alpha.rawValue == 7 ? 1 : 2)
+        guard rgbFormat || grayFormat || float, data == nil || bytesPerRow != 0 else { return nil }
+        let pixelBytes = float ? 16 : rgb ? 4 : (alpha.rawValue == 0 || alpha.rawValue == 7 ? 1 : 2)
         let (minimum, overflow) = width.multipliedReportingOverflow(by: pixelBytes)
         guard !overflow, minimum <= Int.max - 31 else { return nil }
         let stride = bytesPerRow == 0 && data == nil ? (minimum + 31) & ~31 : bytesPerRow
@@ -178,7 +179,7 @@ public final class CGContext: Hashable {
     }
 
     // Whether fill colors keep components outside the unit range.
-    private var keepsExtendedColors: Bool { deferred || storedBitsPerComponent == 16 }
+    private var keepsExtendedColors: Bool { deferred || storedBitsPerComponent > 8 }
 
     deinit {
         for layer in layers { free(layer.storage) }
@@ -398,11 +399,12 @@ public final class CGContext: Hashable {
         }
     }
 
-    private func compositeHalfFloat(_ coverage: [UInt8], paint: Paint, clear: Bool) {
+    private func compositeFloat<Component: BinaryFloatingPoint>(_: Component.Type, _ coverage: [UInt8],
+                                                               paint: Paint, clear: Bool) {
         let alpha = clear ? 0 : paint.alpha * state.alpha
         let source = [paint.red * alpha, paint.green * alpha, paint.blue * alpha, alpha]
         for y in 0..<pixelHeight {
-            let row = storage.advanced(by: y * storedBytesPerRow).assumingMemoryBound(to: Float16.self)
+            let row = storage.advanced(by: y * storedBytesPerRow).assumingMemoryBound(to: Component.self)
             for x in 0..<pixelWidth {
                 let index = y * pixelWidth + x
                 let amount = CGFloat(Self.coverageProduct(coverage[index], state.clip?[index] ?? 255)) / 255
@@ -410,7 +412,7 @@ public final class CGContext: Hashable {
                 let kept = 1 - amount * (clear || state.blend == .copy ? 1 : alpha)
                 for channel in 0..<4 {
                     let value = source[channel] * amount + CGFloat(row[x * 4 + channel]) * kept
-                    row[x * 4 + channel] = Float16(Double(value))
+                    row[x * 4 + channel] = Component(Double(value))
                 }
             }
         }
@@ -435,10 +437,12 @@ public final class CGContext: Hashable {
         let coverage = rasterCoverage(shape.finiteContours, rule: rule, pathFill: pathFill)
         if paint.patternSpace != nil && !clear {
             guard state.shadow == nil else { nashiUnimplemented("CGContext.setShadow(offset:blur:color:)") }
+            guard storedBitsPerComponent != 32 else { nashiUnimplemented("CGContext.setFillColor(_:)") }
             drawPattern(paint, coverage: coverage)
             return
         }
         if state.shadow != nil {
+            guard storedBitsPerComponent != 32 else { nashiUnimplemented("CGContext.setShadow(offset:blur:color:)") }
             castShadow(of: shape, rule: rule, clear: clear, pathFill: pathFill, alpha: paint.alpha)
         }
         compositeCoverage(coverage, paint: paint, clear: clear)
@@ -446,11 +450,15 @@ public final class CGContext: Hashable {
 
     // Composites a paint over the pixels that a mask and the clip cover.
     func compositeCoverage(_ coverage: [UInt8], paint: Paint, clear: Bool) {
-        if storedBitsPerComponent == 16 && layers.isEmpty {
+        if storedBitsPerComponent > 8 && layers.isEmpty {
             guard clear || state.blend == .normal || state.blend == .copy else {
                 nashiUnimplemented("CGContext.setBlendMode(_:)")
             }
-            compositeHalfFloat(coverage, paint: paint, clear: clear)
+            if storedBitsPerComponent == 16 {
+                compositeFloat(Float16.self, coverage, paint: paint, clear: clear)
+            } else {
+                compositeFloat(Float.self, coverage, paint: paint, clear: clear)
+            }
             return
         }
         if nashiHierarchyCompositing && !clear && state.blend == .normal && paint.alpha < 1
@@ -1529,6 +1537,8 @@ public struct CGBitmapInfo: OptionSet, Sendable, BitwiseCopyable,
 public extension CGContext {
     func makeImage() -> CGImage? {
         if deferred && !painted { return blankImage() }
+        // The image of a 32-bit floating-point bitmap is not determined.
+        guard storedBitsPerComponent != 32 else { nashiUnimplemented("CGContext.makeImage()") }
         let bytes = Data(bytes: storage, count: storedBytesPerRow * pixelHeight)
         guard let provider = CGDataProvider(data: bytes) else { return nil }
         if storedAlphaInfo == .alphaOnly {

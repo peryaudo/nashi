@@ -189,3 +189,4 @@ CoreGraphics/ClipMasks
 CoreGraphics/Gradients
 CoreGraphics/Patterns
 CoreGraphics/Shadows
+CoreGraphics/Shading
