@@ -1,0 +1,195 @@
+{
+  "probe": "UIKit/AppLaunch/tawny_ibis_ledger",
+  "records": [
+    {
+      "key": "returnedEvents",
+      "kind": "value",
+      "value": ["original.loadView", "original.didLoad", "original.content.willAttach", "original.content.didAttach", "original.willAppear", "first.become.enter", "first.become", "mutation.begin", "original.isAppearing", "original.willDisappear", "original.content.willDetach", "original.content.didDetach", "mutation.end", "first.become.exit"]
+    },
+    {
+      "key": "returnedStates",
+      "kind": "value",
+      "value": [
+        [false, false, true, false, false, false, false, true, false, false, false, true, false, false, true, false, false, false],
+        [false, false, true, false, false, false, false, true, false, false, false, true, false, false, true, false, false, false],
+        [false, false, true, false, false, false, false, true, false, false, false, true, false, false, true, false, false, false],
+        [false, false, true, false, false, false, false, true, false, false, false, true, false, false, true, true, false, false],
+        [false, false, true, false, false, false, false, true, false, false, false, true, false, false, true, true, false, false],
+        [false, true, true, false, false, true, false, true, false, false, false, true, false, false, true, true, false, false],
+        [false, true, true, false, false, true, false, true, false, false, false, true, false, false, true, true, false, false],
+        [false, true, true, false, false, true, false, true, false, false, false, true, false, false, true, true, false, false],
+        [false, true, true, false, false, true, false, true, false, false, false, true, false, false, true, true, false, false],
+        [false, true, true, false, false, true, false, true, false, false, false, true, false, false, true, true, false, false],
+        [false, true, true, false, false, true, false, true, false, false, false, true, false, false, true, true, false, false],
+        [false, true, true, false, false, false, false, true, false, false, false, true, false, false, true, false, false, false],
+        [false, true, false, false, true, false, false, true, false, false, false, true, false, false, true, false, false, false],
+        [false, true, false, false, true, false, false, true, false, false, false, true, false, false, true, false, false, false]
+      ]
+    },
+    {
+      "key": "returnedState",
+      "kind": "value",
+      "value": [false, true, false, false, true, false, false, true, false, false, false, true, false, false, true, false, false, false]
+    },
+    {
+      "key": "returnedShape",
+      "kind": "value",
+      "value": [
+        [1, 0],
+        [-1, 0, -1],
+        [-1, 0, -1]
+      ]
+    },
+    {
+      "key": "returnedMutation",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "settledEvents",
+      "kind": "value",
+      "value": ["original.loadView", "original.didLoad", "original.content.willAttach", "original.content.didAttach", "original.willAppear", "first.become.enter", "first.become", "mutation.begin", "original.isAppearing", "original.willDisappear", "original.content.willDetach", "original.content.didDetach", "mutation.end", "first.become.exit", "original.didDisappear"]
+    },
+    {
+      "key": "settledStates",
+      "kind": "value",
+      "value": [
+        [false, false, true, false, false, false, false, true, false, false, false, true, false, false, true, false, false, false],
+        [false, false, true, false, false, false, false, true, false, false, false, true, false, false, true, false, false, false],
+        [false, false, true, false, false, false, false, true, false, false, false, true, false, false, true, false, false, false],
+        [false, false, true, false, false, false, false, true, false, false, false, true, false, false, true, true, false, false],
+        [false, false, true, false, false, false, false, true, false, false, false, true, false, false, true, true, false, false],
+        [false, true, true, false, false, true, false, true, false, false, false, true, false, false, true, true, false, false],
+        [false, true, true, false, false, true, false, true, false, false, false, true, false, false, true, true, false, false],
+        [false, true, true, false, false, true, false, true, false, false, false, true, false, false, true, true, false, false],
+        [false, true, true, false, false, true, false, true, false, false, false, true, false, false, true, true, false, false],
+        [false, true, true, false, false, true, false, true, false, false, false, true, false, false, true, true, false, false],
+        [false, true, true, false, false, true, false, true, false, false, false, true, false, false, true, true, false, false],
+        [false, true, true, false, false, false, false, true, false, false, false, true, false, false, true, false, false, false],
+        [false, true, false, false, true, false, false, true, false, false, false, true, false, false, true, false, false, false],
+        [false, true, false, false, true, false, false, true, false, false, false, true, false, false, true, false, false, false],
+        [false, true, false, false, true, false, false, true, false, false, false, true, false, false, true, false, false, false]
+      ]
+    },
+    {
+      "key": "settledState",
+      "kind": "value",
+      "value": [false, true, false, false, true, false, false, true, false, false, false, true, false, false, true, false, false, false]
+    },
+    {
+      "key": "settledShape",
+      "kind": "value",
+      "value": [
+        [1, 0],
+        [-1, 0, -1],
+        [-1, 0, -1]
+      ]
+    },
+    {
+      "key": "settledMutation",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "mutationShapes",
+      "kind": "value",
+      "value": [
+        [
+          [1, 0],
+          [0, 3, 0],
+          [-1, 0, -1]
+        ],
+        [
+          [1, 0],
+          [-1, 0, -1],
+          [-1, 0, -1]
+        ]
+      ]
+    },
+    {
+      "key": "settledHierarchy0",
+      "kind": "snapshot",
+      "value": {
+        "alpha": 1.0,
+        "backgroundColor": null,
+        "bounds": [0.0, 0.0, 111.0, 163.0],
+        "children": [
+          {
+            "alpha": 1.0,
+            "backgroundColor": null,
+            "bounds": [0.0, 0.0, 111.0, 163.0],
+            "children": [
+              {
+                "alpha": 1.0,
+                "backgroundColor": null,
+                "bounds": [0.0, 0.0, 111.0, 163.0],
+                "children": [],
+                "class": "<private>",
+                "frame": [0.0, 0.0, 111.0, 163.0],
+                "isHidden": false,
+                "layer": {
+                  "bounds": [0.0, 0.0, 111.0, 163.0],
+                  "cornerRadius": 0.0,
+                  "opacity": 1.0,
+                  "position": [55.5, 81.5],
+                  "transform": [1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0]
+                },
+                "rootFrame": [0.0, 0.0, 111.0, 163.0],
+                "tintColor": [0.0, 0.533333, 1.0, 1.0]
+              }
+            ],
+            "class": "<private>",
+            "frame": [0.0, 0.0, 111.0, 163.0],
+            "isHidden": false,
+            "layer": {
+              "bounds": [0.0, 0.0, 111.0, 163.0],
+              "cornerRadius": 0.0,
+              "opacity": 1.0,
+              "position": [55.5, 81.5],
+              "transform": [1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0]
+            },
+            "rootFrame": [0.0, 0.0, 111.0, 163.0],
+            "tintColor": [0.0, 0.533333, 1.0, 1.0]
+          }
+        ],
+        "class": "<private>",
+        "frame": [19.0, 23.0, 111.0, 163.0],
+        "isHidden": false,
+        "layer": {
+          "bounds": [0.0, 0.0, 111.0, 163.0],
+          "cornerRadius": 0.0,
+          "opacity": 1.0,
+          "position": [74.5, 104.5],
+          "transform": [1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0]
+        },
+        "rootFrame": [0.0, 0.0, 111.0, 163.0],
+        "tintColor": null
+      }
+    },
+    {
+      "key": "settledHierarchy1",
+      "kind": "snapshot",
+      "value": {
+        "alpha": 1.0,
+        "backgroundColor": null,
+        "bounds": [0.0, 0.0, 157.0, 211.0],
+        "children": [],
+        "class": "<private>",
+        "frame": [29.0, 31.0, 157.0, 211.0],
+        "isHidden": true,
+        "layer": {
+          "bounds": [0.0, 0.0, 157.0, 211.0],
+          "cornerRadius": 0.0,
+          "opacity": 1.0,
+          "position": [107.5, 136.5],
+          "transform": [1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0]
+        },
+        "rootFrame": [0.0, 0.0, 157.0, 211.0],
+        "tintColor": null
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "6d9d3dd45b0186f9b9506fb25720f3104f7d02de73d527f4a09ba1355c14b176"
+}

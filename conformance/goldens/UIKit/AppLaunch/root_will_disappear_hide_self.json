@@ -1,0 +1,149 @@
+{
+  "probe": "UIKit/AppLaunch/root_will_disappear_hide_self",
+  "records": [
+    {
+      "key": "returnedEvents",
+      "kind": "value",
+      "value": ["original.willDisappear", "mutation.begin", "first.resign.enter", "first.resign", "first.resign.exit", "mutation.end", "original.content.willDetach", "original.content.didDetach"]
+    },
+    {
+      "key": "returnedStates",
+      "kind": "value",
+      "value": [
+        [false, true, true, false, false, false, true, false, false, true, false, false, false, false, true, false, false, false, true, true, false, false, false, false],
+        [false, true, true, false, false, false, true, false, false, true, false, false, false, false, true, false, false, false, true, true, false, false, false, false],
+        [true, false, true, false, false, false, true, false, false, true, false, false, false, false, true, false, false, false, true, true, false, false, false, false],
+        [true, false, true, false, false, false, true, false, false, true, false, false, false, false, true, false, false, false, true, true, false, false, false, false],
+        [true, false, true, false, false, false, true, false, false, true, false, false, false, false, true, false, false, false, true, true, false, false, false, false],
+        [true, false, true, false, false, false, true, false, false, true, false, false, false, false, true, false, false, false, true, true, false, false, false, false],
+        [true, false, true, false, false, false, true, false, false, true, false, false, false, false, true, false, false, false, true, true, false, false, false, false],
+        [true, false, true, false, false, false, false, false, false, true, false, false, false, false, true, false, false, false, true, false, false, false, false, false]
+      ]
+    },
+    {
+      "key": "returnedState",
+      "kind": "value",
+      "value": [true, false, false, false, true, false, false, false, false, true, false, false, false, false, true, false, false, false, true, false, false, false, false, false]
+    },
+    {
+      "key": "returnedShape",
+      "kind": "value",
+      "value": [
+        [0, 0],
+        [-1, 0, -1],
+        [-1, 0, -1],
+        [-1, 0, -1]
+      ]
+    },
+    {
+      "key": "returnedMutation",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "settledEvents",
+      "kind": "value",
+      "value": ["original.willDisappear", "mutation.begin", "first.resign.enter", "first.resign", "first.resign.exit", "mutation.end", "original.content.willDetach", "original.content.didDetach", "original.didDisappear"]
+    },
+    {
+      "key": "settledStates",
+      "kind": "value",
+      "value": [
+        [false, true, true, false, false, false, true, false, false, true, false, false, false, false, true, false, false, false, true, true, false, false, false, false],
+        [false, true, true, false, false, false, true, false, false, true, false, false, false, false, true, false, false, false, true, true, false, false, false, false],
+        [true, false, true, false, false, false, true, false, false, true, false, false, false, false, true, false, false, false, true, true, false, false, false, false],
+        [true, false, true, false, false, false, true, false, false, true, false, false, false, false, true, false, false, false, true, true, false, false, false, false],
+        [true, false, true, false, false, false, true, false, false, true, false, false, false, false, true, false, false, false, true, true, false, false, false, false],
+        [true, false, true, false, false, false, true, false, false, true, false, false, false, false, true, false, false, false, true, true, false, false, false, false],
+        [true, false, true, false, false, false, true, false, false, true, false, false, false, false, true, false, false, false, true, true, false, false, false, false],
+        [true, false, true, false, false, false, false, false, false, true, false, false, false, false, true, false, false, false, true, false, false, false, false, false],
+        [true, false, false, false, true, false, false, false, false, true, false, false, false, false, true, false, false, false, true, false, false, false, false, false]
+      ]
+    },
+    {
+      "key": "settledState",
+      "kind": "value",
+      "value": [true, false, false, false, true, false, false, false, false, true, false, false, false, false, true, false, false, false, true, false, false, false, false, false]
+    },
+    {
+      "key": "settledShape",
+      "kind": "value",
+      "value": [
+        [0, 0],
+        [-1, 0, -1],
+        [-1, 0, -1],
+        [-1, 0, -1]
+      ]
+    },
+    {
+      "key": "settledMutation",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "mutationShapes",
+      "kind": "value",
+      "value": [
+        [
+          [1, 0],
+          [0, 3, 0],
+          [-1, 0, -1],
+          [-1, 0, -1]
+        ],
+        [
+          [1, 0],
+          [0, 3, 0],
+          [-1, 0, -1],
+          [-1, 0, -1]
+        ]
+      ]
+    },
+    {
+      "key": "settledHierarchy0",
+      "kind": "snapshot",
+      "value": {
+        "alpha": 1.0,
+        "backgroundColor": null,
+        "bounds": [0.0, 0.0, 129.0, 181.0],
+        "children": [],
+        "class": "<private>",
+        "frame": [3.0, 7.0, 129.0, 181.0],
+        "isHidden": true,
+        "layer": {
+          "bounds": [0.0, 0.0, 129.0, 181.0],
+          "cornerRadius": 0.0,
+          "opacity": 1.0,
+          "position": [67.5, 97.5],
+          "transform": [1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0]
+        },
+        "rootFrame": [0.0, 0.0, 129.0, 181.0],
+        "tintColor": null
+      }
+    },
+    {
+      "key": "settledHierarchy1",
+      "kind": "snapshot",
+      "value": {
+        "alpha": 1.0,
+        "backgroundColor": null,
+        "bounds": [0.0, 0.0, 143.0, 197.0],
+        "children": [],
+        "class": "<private>",
+        "frame": [13.0, 17.0, 143.0, 197.0],
+        "isHidden": true,
+        "layer": {
+          "bounds": [0.0, 0.0, 143.0, 197.0],
+          "cornerRadius": 0.0,
+          "opacity": 1.0,
+          "position": [84.5, 115.5],
+          "transform": [1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0]
+        },
+        "rootFrame": [0.0, 0.0, 143.0, 197.0],
+        "tintColor": null
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "4fc587f0701535ecfcfbba46508e8b2e6cb8a0bfd291a1542ca2174bb7392a32"
+}
