@@ -15,7 +15,8 @@
           "fixtures": [0],
           "changed": false,
           "match": [
-            {"classes": ["UISearchTextField"], "width": [1, 1000], "height": [1, 1000], "region": [0, 0, 1, 1]}
+            {"width": [335.5, 336.5], "height": [37.5, 38.5], "region": [0, 0, 1, 1]},
+            {"width": [369.5, 370.5], "height": [51.5, 52.5], "region": [0, 0, 1, 1]}
           ]
         }
       }

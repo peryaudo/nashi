@@ -1,2 +1,2 @@
 {"version": 1, "source": "Tests/LaunchOrderApp",
- "recordings": [{"kind": "app-scenario", "steps": 1}, {"kind": "app-launch"}]}
+ "recordings": [{"kind": "app-launch"}, {"kind": "app-scenario", "steps": 1}]}
