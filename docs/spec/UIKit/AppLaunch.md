@@ -380,6 +380,14 @@ The following answers are from the public goldens in `conformance/goldens/UIKit/
 - A window hidden and shown again after its root completed its first appearance while visible. Record the appearance
   log and hierarchy after each transition.
 - Changing a loaded root's view while it is installed. Record the final hierarchy and callback order.
+- Changes from inside callbacks that no probe separates. The target takes what its general paths give there,
+  which is not verified. Each needs the ordered callbacks, root identity, visibility, key state, attachment and
+  hierarchy, at return and after the run loop, with the change made once:
+  - replacing, removing and moving the root (to a hidden and to a visible window) from `becomeKey()` and `resignKey()`;
+  - moving the root to such a window from `loadView()`, `viewDidLoad()`, `viewWillLayoutSubviews()` and
+    `viewDidLayoutSubviews()`;
+  - hiding this window, showing or keying the other one and repeating `makeKeyAndVisible()` from those four callbacks;
+  - each root and window change from `viewWillDisappear(_:)` and `viewDidDisappear(_:)`.
 - `init(coder:)` and `encode(with:)` of a view controller: archiving a plain controller and reading it back.
 
 ## Probe coverage
