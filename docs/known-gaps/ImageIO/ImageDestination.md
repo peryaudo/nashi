@@ -86,3 +86,4 @@ Each needs a changed or new probe and an oracle answer. The item's goal admits n
   `kCGImageDestinationOptimizeColorForSharing` true: the read-back `ProfileName` and drawn samples.
   The `_sharing_p3_true` probes add a `CGImage`, not a frame of a source.
 - Review finding open, not verified against the oracle: `Sources/ImageIO/InheritedMetadata.swift`:54: CGImageDestinationAddImageFromSource with a source that has no TIFF resolution and a properties argument giving XResolution and YResolution in the TIFF dictionary, to PNG and to JPEG: whether the written file states that resolution.
+- Review finding open, not verified against the oracle: `Sources/ImageIO/InheritedMetadata.swift`:195: CGImageDestinationAddImageFromSource from a JPEG with non-ICC APP2 segments (a multi-picture MPF index) to JPEG: which of them, and which further images, the written file holds.
