@@ -44,8 +44,8 @@ At most the probes of the first review round cover these. Such probes may fail o
 Of `tools/app-scenario clean-architecture-swiftui`, `country` matches, `back` is in [Searchable](Searchable.md#the-first-apps-later-steps), and these remain:
 
 - `flag`: the last switch of the sheet's environment-override panel is on in the recording, bound to a copy of `EnvironmentValues.accessibilityEnabled` made in `onAppear` around a `NavigationStack`.
-  The app's scenario has not been compared again
-  ([memo](../../spec/SwiftUI/Sheet.md#under-an-accessibility-client)).
+  The test app's sheet of the same shape copies false in the simulator, as the target does, so what turns the switch on is not established
+  and the target's is expected off; the app's scenario has not been compared again ([memo](../../spec/SwiftUI/Sheet.md#under-an-accessibility-client)).
 - `flag` and `close`: the pushed list's hidden scroll indicator records frame y = 265.333333, height 543.666667 once the
   sheet has been up; the target keeps y = 802, height 7. No rule for this length is established.
 

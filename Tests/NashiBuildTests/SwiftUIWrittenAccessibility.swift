@@ -38,7 +38,9 @@ private struct Copying: View {
     @State private var copy: Bool?
 
     var body: some View {
-        Text("Sheet")
+        NavigationStack {
+            Text("Sheet").modifier(Reading(name: "stacked"))
+        }
             .onAppear { copy = enabled }
             .onChange(of: copy) { _, next in log("copy \(String(describing: next))") }
     }

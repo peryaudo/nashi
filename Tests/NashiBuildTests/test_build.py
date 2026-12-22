@@ -2442,6 +2442,7 @@ precondition(germanSize.width > englishSize.width)
                                                 "change false", "change true", "change false", "change true"], log)
             self.assertEqual(readings("pushed"), ["appear false", "change true"], log)
             self.assertEqual(readings("sheet"), ["appear false", "change true"], log)
+            self.assertEqual(readings("stacked"), ["appear false", "change true"], log)
             self.assertEqual(readings("copy"), ["Optional(false)"], log)
 
     def test_swiftui_launch_order(self):

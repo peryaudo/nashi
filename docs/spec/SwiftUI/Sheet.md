@@ -198,7 +198,8 @@ below `environment(\.accessibilityEnabled, false)`, with a reader outside that w
 - The reader outside the write appears with false and changes to true, during the launch; so does the root below the write.
 - A view pushed below the write appears with false and changes to true. The root appears with true after the pop.
 - The content of a sheet presented from below the write appears with false, a copy of the value into `@State` in its `onAppear` is false and stays false, and the content then changes to true.
-- When that sheet is presented, and again when it is dismissed, the presenter below the write changes to false and back to true.
+- A second sheet holds a `NavigationStack`, with the copy made in an `onAppear` around the stack. Its readers inside and around the stack appear with false, the copy is false, and both then change to true.
+- When either sheet is presented, and again when it is dismissed, the presenter below the write changes to false and back to true.
 - Below the root that writes nothing, the root, a pushed view and a sheet's content appear with true.
 
 So of the two candidate rules, the client's value wins over a write; the log does not show a sheet failing to take the presenter's value. The written value is read only by content being installed, and
@@ -211,6 +212,8 @@ launch and at a presentation differs.
 
 Not probed, with the input that would settle each:
 
+- Why the last switch of the first app's sheet is on in [trees]: it is bound to a copy made in an `onAppear` around a `NavigationStack`, and the same shape copies false above. That app differs in writing
+  the value from `@State` and in presenting from a pushed view: a sheet of each kind, logging its copy.
 - The covered screens of a presenter at a presentation or dismissal (the target's read the write as the visible one does): a sheet presented from a pushed view, with a reader on the root.
 - Other content installed later, such as a branch of an `if` or a list row (the target's reads the client's value at once): each inserted below the write, logging its appearance.
 - A write of true without a client's change, and several hosting controllers: the same log under each.
