@@ -459,6 +459,22 @@ final line to the same point on the top side.
 - A set holding two opposite corners draws all four rounded when `2r > w` and `2r > h`
   (`corners_diagonal_oversized_120`, `corners_three_oversized_120`).
 
+## Asked, no golden yet
+
+The statements of "Rounded rectangles" above do not cover these until the oracle answers.
+
+- A corner set with both sides collapsed and not all four rounded, beyond 160 by 80, radius 150:
+  `corners_single_<size>_150` (top right) and `corners_same_side_<size>_150` (the two left corners)
+  for 200x120, 120x120 and 80x160. Each records the elements, from which the ratio of the arc radius
+  to half the shorter side follows.
+- The radius at which two opposite corners (top right, bottom left) draw all four rounded:
+  `corners_diagonal_160x80_<r>` at 60, 70, 81, 90, 100 and `corners_diagonal_200x60_<r>` at 40, 90, 110.
+- A collapsed longer side beside an uncollapsed shorter one: `corners_long_side_100x90_40`.
+- Whether `==` sees a difference in one attribute between paths of equal geometry (Nashi compares
+  them all): `equality_lineWidth`, `equality_lineCapStyle`, `equality_lineJoinStyle`,
+  `equality_miterLimit`, `equality_flatness`, `equality_usesEvenOddFillRule`, `equality_dash`,
+  and, between two dashed paths, `equality_dash_pattern` and `equality_dash_phase`.
+
 ## Not probed
 
 Each is "Unspecified: confirm with a probe"; the inputs named would settle it.
@@ -471,18 +487,14 @@ Each is "Unspecified: confirm with a probe"; the inputs named would settle it.
 - `description` and `debugDescription`.
 - The behavior of a subclass that overrides a member.
 - Use from more than one thread.
-- Rounded rectangles: a corner set with both sides collapsed and not all four rounded in any
-  rectangle other than 160 by 80 (whether the arc stays `0.93124985 R`); the radius at which two
-  opposite corners round all four (diagonal radii 56...119 in 160 by 80); one collapsed side that is
-  the longer one (100 by 90, the two top corners, radius 40); a partial corner set with a negative
-  size; a null or infinite rectangle.
-- `==` between paths of equal geometry whose attributes or dash differ. Nashi compares both.
+- Rounded rectangles: a partial corner set with a negative size; a null or infinite rectangle.
 - `append(_:)` to a path that ends in a lone move. `move(to:)` with a non-finite point.
 
 ## Holdout coverage
 
 The holdout samples shape construction, arc sweeps and connections, path building,
 clearing, append, reversal, transforms, copying, bounds and Core Graphics path assignment,
-containment, attribute storage, dash retrieval, and renderer fill, stroke and clipping.
+containment, attribute storage, dash retrieval, partial-corner rounded rectangles with large radii,
+equality under differing attributes, and renderer fill, stroke and clipping.
 Each behavior has a public counterpart. The protected sources are under
 `conformance/holdout/`.
