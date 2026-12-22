@@ -606,6 +606,17 @@ mode: with `D` the destination byte, `X` the alpha-only rule applied to source
 alpha `D` over `D`, and `a` the layer's alpha, the result is `D + (X - D) a`
 within one byte. Pixels the layer left transparent keep `D` under every mode.
 
+## Awaiting goldens
+
+These public probes have no golden yet. The alpha-only rules above rest on destination byte 128.
+Each name ends in `separable`, `nonseparable` or `compositing`, over destination alphas 0, 0.25,
+0.5, 0.75 and 1 with source alphas 1 and 0.6.
+
+- `alpha_only_range_` fills directly.
+- `alpha_only_layer_end_range_` ends a layer under the mode, at global alpha 1 and 0.5.
+- `alpha_only_layer_end_nested_` does the same inside an outer layer that holds the destination.
+  Nashi ends the process as unimplemented here.
+
 ## How the probes record
 
 As in `CoreGraphics/BitmapContext`: RGBA, 8 bits, device RGB, `premultipliedLast` unless the probe is
@@ -642,11 +653,10 @@ mode each, the tiled image draw, the group under a partly covering clip and a gr
 
 Unspecified: confirm with a probe. Each point names the inputs that would settle it.
 
-- **Images and nested layers on alpha-only bitmaps.** Drawing an image in a layer there, and
-  ending a layer into another layer, under modes other than normal and copy end the process as
-  unimplemented. An image in the `alpha_only_layer_inside_` drawing, and the
-  `alpha_only_layer_end_` drawing inside an outer layer, would settle them. Ending a layer
-  under global alpha or a partly covering clip is also unobserved there.
+- **Images and clips with layers on alpha-only bitmaps.** Drawing an image in a layer there
+  under modes other than normal and copy ends the process as unimplemented; an image in the
+  `alpha_only_layer_inside_` drawing would settle it. Ending a layer under a partly covering
+  clip is also unobserved.
 - **The other separable and Porter-Duff modes on gray bitmaps.** Nashi applies the color
   formulas to the gray component as observed for multiply, difference and sourceIn. The
   `gray_multiply` operands under the remaining modes would settle them.
