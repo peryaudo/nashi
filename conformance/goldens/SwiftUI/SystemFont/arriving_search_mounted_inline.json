@@ -1,0 +1,85 @@
+{
+  "probe": "SwiftUI/SystemFont/arriving_search_mounted_inline",
+  "records": [
+    {
+      "key": "afterFieldCount",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "afterFieldFrames",
+      "kind": "geometry",
+      "value": [
+        [33.0, 803.0, 336.0, 38.0]
+      ]
+    },
+    {
+      "key": "afterSearchImageCount",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "afterSearchImageFrames",
+      "kind": "geometry",
+      "value": [
+        [13.0, 9.0, 20.666667, 19.333333]
+      ]
+    },
+    {
+      "key": "afterSearchImageBounds",
+      "kind": "geometry",
+      "value": [
+        [0.0, 0.0, 20.666667, 19.333333]
+      ]
+    },
+    {
+      "key": "afterSearchImageWindowFrames",
+      "kind": "geometry",
+      "value": [
+        [46.0, 812.0, 20.666667, 19.333333]
+      ]
+    },
+    {
+      "key": "afterSearchImageHidden",
+      "kind": "value",
+      "value": [false]
+    },
+    {
+      "key": "afterOtherImageCount",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "afterOtherImageFrames",
+      "kind": "geometry",
+      "value": [
+        [0.0, 0.0, 0.0, 0.0],
+        [-120.0, 4.8, 642.0, 272.0]
+      ]
+    },
+    {
+      "key": "afterOtherImageBounds",
+      "kind": "geometry",
+      "value": [
+        [0.0, 0.0, 0.0, 0.0],
+        [0.0, 0.0, 642.0, 272.0]
+      ]
+    },
+    {
+      "key": "afterOtherImageWindowFrames",
+      "kind": "geometry",
+      "value": [
+        [0.0, 0.0, 0.0, 0.0],
+        [-120.0, 738.0, 642.0, 272.0]
+      ]
+    },
+    {
+      "key": "afterOtherImageHidden",
+      "kind": "value",
+      "value": [true, false]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a74cab34b53f74609df2a8f00d2a85405e889aa4a3b62a1a2b165237797d1f32"
+}
