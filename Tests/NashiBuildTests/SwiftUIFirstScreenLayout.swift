@@ -45,6 +45,7 @@ private extension View {
         searchPlaceholderPixels()
         sectionCardPixels()
         sectionCardPixelsAfterRemoval()
+        sectionCardPixelsByRowHeight()
         toolbarButtonShapePixels()
     }
 
@@ -135,6 +136,38 @@ private extension View {
                 let inside = drawing(window, at: [
                     CGPoint(x: card.minX + 10, y: card.minY + 10), CGPoint(x: card.maxX - 11, y: card.maxY - 11)])
                 precondition(inside.allSatisfy { $0 == fill }, "the card after removal to \(remaining): \(inside)")
+            }
+        }
+    }
+
+    private static func sectionCardPixelsByRowHeight() {
+        let ground = [242, 242, 247, 255], fill = [32, 104, 196, 255]
+        let read = Measurements()
+        // Content of 14 points makes the shortest row, 52 high; 100 points a row of 130, whole at both ends.
+        // The numbers are how far down, in pixels at three a point, the card begins in its first two pixel columns.
+        for (height, row, begins) in [(14.0, 52.0, [69, 63]), (100.0, 130.0, [92, 73])] {
+            read.frames = [:]
+            let list = List {
+                Color.clear.frame(height: height).measured("row").background {
+                    Color(UIColor(red: 32/255, green: 104/255, blue: 196/255, alpha: 1)).padding(-70)
+                }
+            }.onPreferenceChange(Frames.self) { read.frames = $0 }
+            mounted(list) { _, window in
+                let top = read.frames["row"]!.first!.midY - row / 2
+                for bottom in [false, true] {
+                    // A strip three pixels wide and 40 points long, in from the card's left corner.
+                    let strip = pixels(window, in: CGRect(x: 16, y: bottom ? top + row - 40 : top, width: 1, height: 40))
+                    for (column, first) in begins.enumerated() {
+                        func color(_ line: Int) -> [Int] { strip[(bottom ? 119 - line : line) * 3 + column] }
+                        func isCard(_ line: Int) -> Bool {
+                            let distance = { (other: [Int]) in zip(color(line), other).reduce(0) { $0 + abs($1.0 - $1.1) } }
+                            return distance(fill) < distance(ground)
+                        }
+                        let found = (0..<120).first(where: isCard)
+                        precondition(found == first,
+                                     "a row of \(row), column \(column), bottom \(bottom): \(String(describing: found))")
+                    }
+                }
             }
         }
     }

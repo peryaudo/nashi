@@ -2799,39 +2799,58 @@ extension Section: LayoutView where Parent: View, Content: View, Footer: View {
     }
 }
 
-// The outline of a section card's corner, from the golden of `SwiftUI/List/card_corner_profile` (List memo, "The section
-// card's corners"): for each pixel line in from the card's edge, at three pixels a point, how many pixels further in the
-// card begins along it. From the line after the last of these it begins at the edge.
+// The corner of a section card as a rule of its row's size, three cubic curves whose points are fitted to the goldens of
+// `SwiftUI/List/card_corner_profile` and `card_corner_row_heights` (List memo, "The section card's corners").
 private enum SectionCardCorner {
-    static let insets: [CGFloat] = [
-        92, 73, 64, 59, 55, 51, 48, 46, 43, 41, 39, 37, 36, 34, 33, 31, 30, 29, 28, 26, 25,
-        24, 23, 22, 21, 20, 19, 19, 18, 17, 16, 15, 15, 14, 13, 13, 12, 11, 11, 10, 10, 9,
-        9, 8, 8, 7, 7, 7, 6, 6, 5, 5, 5, 5, 4, 4, 4, 3, 3, 3, 3, 3, 2,
-        2, 2, 2, 2, 2, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1
+    static let radius: CGFloat = 26
+    // From the side edge to the top edge of a row tall enough for the whole curve: (in from the side, down from the top),
+    // in radii.
+    static let points: [(CGFloat, CGFloat)] = [
+        (0, 1.540898), (0, 1.524044), (0, 0.873396), (0.048427, 0.748849), (0.105646, 0.408097),
+        (0.408097, 0.105646), (0.748849, 0.048427), (0.873396, 0), (1.524044, 0), (1.540898, 0),
     ]
-    // The distance along an edge at which the curve meets it, past the last recorded line's 92 pixels.
-    static let reach: CGFloat = 119
+    // How far each of the first seven moves for each point by which half the row is shorter than the curve.
+    static let shortening: [(CGFloat, CGFloat)] = [
+        (-0.3563, 2.6327), (0.1539, 0.2671), (-0.1124, 0.5161), (-0.0481, 0.0693),
+        (0.0219, -0.0487), (0.0318, -0.0069), (0.001, -0.0001),
+    ]
+
+    // The corner of a row of this size, from its top edge to its side.
+    static func curve(_ size: CGSize) -> [CGPoint] {
+        let short = max(0, points[0].1 * radius - size.height / 2)
+        let controls = points.enumerated().map { index, point in
+            let move = index < shortening.count ? shortening[index] : (0, 0)
+            return CGPoint(x: point.0 * radius + move.0 * short, y: point.1 * radius + move.1 * short)
+        }
+        var result: [CGPoint] = []
+        for first in [0, 3, 6] {
+            for step in 0...32 {
+                let t = CGFloat(step) / 32, u = 1 - t
+                let weights = [u * u * u, 3 * u * u * t, 3 * u * t * t, t * t * t]
+                let point = weights.enumerated().reduce(CGPoint.zero) { sum, weight in
+                    CGPoint(x: sum.x + weight.element * controls[first + weight.offset].x,
+                            y: sum.y + weight.element * controls[first + weight.offset].y)
+                }
+                // Each end of a side keeps to its half of the row.
+                result.append(CGPoint(x: min(max(0, point.x), size.width / 2), y: min(max(0, point.y), size.height / 2)))
+            }
+        }
+        return result.reversed()
+    }
 
     // The outline of `rect` with the given corners rounded and the others square.
     static func outline(_ rect: CGRect, corners: UIRectCorner) -> CGPath {
         let path = CGMutablePath()
+        let rounded = curve(rect.size)
         // In drawing order, with whether the outline reaches the corner along its top or bottom edge.
         let order: [(corner: UIRectCorner, right: Bool, bottom: Bool, alongEdgeFirst: Bool)] = [
             (.topLeft, false, false, false), (.topRight, true, false, true),
             (.bottomRight, true, true, false), (.bottomLeft, false, true, true)]
         for entry in order {
-            // In pixels along the top or bottom edge and in from it.
-            var points: [(CGFloat, CGFloat)] = [(0, 0)]
-            if corners.contains(entry.corner) {
-                points = [(reach, 0)]
-                // Through the middle of each line, so that a pixel is more than half covered from the recorded one on.
-                points += insets.enumerated().map { ($0.element, CGFloat($0.offset) + 0.5) }
-                points.append((0, CGFloat(insets.count) + 0.5))
-            }
-            for (across, down) in entry.alongEdgeFirst ? points : points.reversed() {
-                let x = min(across / 3, rect.width / 2), y = min(down / 3, rect.height / 2)
-                let point = CGPoint(x: entry.right ? rect.maxX - x : rect.minX + x,
-                                    y: entry.bottom ? rect.maxY - y : rect.minY + y)
+            let points = corners.contains(entry.corner) ? rounded : [.zero]
+            for inward in entry.alongEdgeFirst ? points : points.reversed() {
+                let point = CGPoint(x: entry.right ? rect.maxX - inward.x : rect.minX + inward.x,
+                                    y: entry.bottom ? rect.maxY - inward.y : rect.minY + inward.y)
                 if path.isEmpty { path.move(to: point) } else { path.addLine(to: point) }
             }
         }

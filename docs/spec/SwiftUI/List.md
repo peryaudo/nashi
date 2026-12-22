@@ -283,22 +283,20 @@ or overlay, and right-to-left separator placement remain unverified.
 ## The section card's corners
 
 `card_corner_profile` and `card_corner_clips_fill` draw a two-section default-style list (three rows, then one, each 370 by 70) offscreen
-and record where the card color starts at its corners. `card_after_leading_removal` and `card_after_trailing_removal` draw a card after its
-first or last row is removed.
+and record where the card color starts at its corners; `card_corner_row_heights` records the same for rows 52, 64, 74, 120 and 130 high.
+`card_after_leading_removal` and `card_after_trailing_removal` draw a card after its first or last row is removed.
 
-- The four outer corners of both sections have one profile: a card of one row is rounded as the ends of a card of three are.
-- Between two rows of a section the corners are square.
+- The four outer corners of a card have one profile, whether its section has one row or several. Between two rows the corners are square.
 - A fill that reaches beyond its row is cut at the card's sides and by the same corner profile.
 - After a removal the remaining card is rounded at both ends, and nothing is painted where the removed last row ended.
-- On the diagonal the card starts 7.666667 points in. Along the edges the profile starts at 30.666667 points on the first pixel row and 28 on
-  the first pixel column; the rows and the columns describe one staircase of pixels.
+- The profile depends on the row's height. On the rows 120 and 130 high it is symmetric and begins 30.666667 points from the corner on the
+  first pixel line along either edge. Along the side edge it begins 29.333333 points down on a row 74 high, 28 on 70, 25.666667 on 64 and 23
+  on 52, while along the top edge the first pixel line keeps 30.666667. On the diagonal it starts 7.666667 points in at every height.
 - No view of the window carries a corner radius for it; the only one is the scroll indicator's 1.5.
 
-The target clips every row of the default style to its bounds, without the outer corners where the row begins or ends its section. The corner
-is the recorded profile of `card_corner_profile`, one point of the outline for each of its 84 pixel lines that start inside the card. It is
-held in points at three pixels a point, and rows of other heights and widths use it too; the grouped style stays square. The backing the
-target keeps for a removed row paints nothing.
-
-### The corner over row heights (to be observed)
-
-`card_corner_row_heights` records the corner profiles of one-row sections 52, 64, 74 and 130 points high and of a section of two rows (64 and 120), so that the height of the row and that of the card can be told apart. A row is no lower than 52 points with the default settings (`minimum_height`), so no 44-point card is asked for; the lowest one here has 14 points of content.
+The target clips every row of the default style to its bounds, without the outer corners where the row begins or ends its section. A corner
+is three cubic curves of radius 26 from the side edge to the top edge. A row whose half height is shorter than the curve's 1.540898 radii
+moves the first seven control points, each in proportion to the shortfall. The points and the proportions are fitted to the recordings above
+(`SectionCardCorner` in `Sources/SwiftUI/ViewCore.swift`), and with them every recorded line of the six heights is reproduced at three pixels
+a point. No page or public source gives the curve, so it is a model of these recordings, not Apple's definition. The grouped style stays
+square, and the backing the target keeps for a removed row paints nothing.
