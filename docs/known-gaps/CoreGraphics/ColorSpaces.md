@@ -37,6 +37,22 @@ and `identical` lists and a nil `name`: the `guard let` took the null as present
 `base_copy_variant_*` record `present=false` for the same result and pass. On the target the
 comparisons end by signal 11 when they read the null result.
 
+## Indexed spaces over an HDR or extended-range base (no public probe)
+
+No golden records these members of an indexed space over a base other than sRGB and Display P3
+(`indexed_traits_sRGB`, `indexed_traits_displayP3`); the goldens `indexed_base_*` record that such
+bases are accepted, but none of these members.
+
+- Over a base with a transfer function or extended range (for example `itur_2100_PQ`,
+  `itur_2100_HLG`, `extendedSRGB`, `extendedLinearSRGB`, `genericXYZ`), the target ends with
+  `nashiUnimplemented` in `isHDR()`, `CGColorSpaceUsesITUR_2100TF`, `CGColorSpaceIsPQBased`,
+  `CGColorSpaceIsHLGBased` and `CGColorSpaceUsesExtendedRange`.
+- Over these bases, as over every base, `isWideGamutRGB` and `supportsOutput` give false, which the
+  oracle has shown over sRGB and Display P3 only.
+
+Recording all seven members over each HDR and extended-range base would settle both. The item adds
+no probe, so this is left to a later one.
+
 2026-12-19 (spec): these members have a documentation page under
 https://developer.apple.com/documentation/coregraphics/cgcolorspace and no `api-docs` entry, since the
 area does not cover them (`docs/spec/CoreGraphics/ColorSpaces.md`, "Scope"):
