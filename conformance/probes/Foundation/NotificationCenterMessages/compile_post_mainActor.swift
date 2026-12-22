@@ -12,7 +12,7 @@ private struct Mm: NotificationCenter.MainActorMessage {
 
 func probe_Foundation_NotificationCenterMessages_compile_post_mainActor(_ r: Recorder) {
     if #available(iOS 26.0, *) {
-        let _ = { @MainActor (c: NotificationCenter) in c.post(Mm()) }
+        let _ = { @MainActor (c: NotificationCenter) -> Void in c.post(Mm()) }
         r.record("compiled", true)
     }
 }

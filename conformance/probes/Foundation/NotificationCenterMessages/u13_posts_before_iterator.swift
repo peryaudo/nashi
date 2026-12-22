@@ -46,7 +46,7 @@ func probe_Foundation_NotificationCenterMessages_u13_posts_before_iterator(_ r: 
             center.post(Am(value: 1))
             var iterator = messages.makeAsyncIterator()
             center.post(Am(value: 2))
-            while let message = await iterator.next() { tally.add("got", message.value) }
+            while let message = await iterator.next(isolation: nil) { tally.add("got", message.value) }
             tally.add("ended")
         }
         ProbeRunLoop.run(for: 0.2)

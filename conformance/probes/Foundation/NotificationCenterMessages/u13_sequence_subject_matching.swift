@@ -50,19 +50,19 @@ func probe_Foundation_NotificationCenterMessages_u13_sequence_subject_matching(_
             Task.detached {
                 var iterator = ofA.makeAsyncIterator()
                 tally.add("ready")
-                while let message = await iterator.next() { tally.add("a", message.value) }
+                while let message = await iterator.next(isolation: nil) { tally.add("a", message.value) }
                 tally.add("ended")
             },
             Task.detached {
                 var iterator = ofType.makeAsyncIterator()
                 tally.add("ready")
-                while let message = await iterator.next() { tally.add("type", message.value) }
+                while let message = await iterator.next(isolation: nil) { tally.add("type", message.value) }
                 tally.add("ended")
             },
             Task.detached {
                 var iterator = ofAny.makeAsyncIterator()
                 tally.add("ready")
-                while let message = await iterator.next() { tally.add("any", message.value) }
+                while let message = await iterator.next(isolation: nil) { tally.add("any", message.value) }
                 tally.add("ended")
             },
         ]

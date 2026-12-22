@@ -46,7 +46,7 @@ func probe_Foundation_NotificationCenterMessages_u13_cancel_ends_waiting_iterati
         let consumer = Task.detached {
             var iterator = messages.makeAsyncIterator()
             tally.add("ready")
-            while let message = await iterator.next() { tally.add("got", message.value) }
+            while let message = await iterator.next(isolation: nil) { tally.add("got", message.value) }
             tally.add("ended")
         }
         ProbeRunLoop.run(until: { tally.count("ready") == 1 }, timeout: 0.3)

@@ -45,7 +45,7 @@ func probe_Foundation_NotificationCenterMessages_u13_buffer_default_size(_ r: Re
         let consumer = Task.detached {
             var iterator = messages.makeAsyncIterator()
             for value in 1...11 { center.post(Am(value: value)) }
-            while let message = await iterator.next() { tally.add("got", message.value) }
+            while let message = await iterator.next(isolation: nil) { tally.add("got", message.value) }
             tally.add("ended")
         }
         ProbeRunLoop.run(for: 0.2)

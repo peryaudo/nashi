@@ -51,12 +51,12 @@ func probe_Foundation_NotificationCenterMessages_u16_own_identifier_in_every_ove
             Task.detached {
                 var iterator = instance.makeAsyncIterator()
                 tally.add("ready")
-                while await iterator.next() != nil { tally.add("sequenceInstance") }
+                while await iterator.next(isolation: nil) != nil { tally.add("sequenceInstance") }
             },
             Task.detached {
                 var iterator = type.makeAsyncIterator()
                 tally.add("ready")
-                while await iterator.next() != nil { tally.add("sequenceType") }
+                while await iterator.next(isolation: nil) != nil { tally.add("sequenceType") }
             },
         ]
         ProbeRunLoop.run(until: { tally.count("ready") == 2 }, timeout: 0.3)

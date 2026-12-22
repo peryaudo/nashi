@@ -17,9 +17,11 @@ private final class Tally: @unchecked Sendable {
     func sorted(_ key: String) -> [Int] { list(key).sorted() }
 }
 
+private final class Box: @unchecked Sendable {}
+
 @available(iOS 26.0, *)
 private struct Note: NotificationCenter.AsyncMessage {
-    typealias Subject = Int
+    typealias Subject = Box
     var value = 0
     static var name: Notification.Name { Notification.Name("probe.NCM.held.backlog") }
     nonisolated(unsafe) static var made = 0
@@ -43,7 +45,7 @@ func probe_Foundation_NotificationCenterMessages_bounded_backlog_of_three_after_
         let consumer = Task.detached {
             var iterator = messages.makeAsyncIterator()
             for value in 20...26 { center.post(Note(value: value)) }
-            while let message = await iterator.next() { tally.add("got", message.value) }
+            while let message = await iterator.next(isolation: nil) { tally.add("got", message.value) }
             tally.add("ended")
         }
         ProbeRunLoop.run(for: 0.2)

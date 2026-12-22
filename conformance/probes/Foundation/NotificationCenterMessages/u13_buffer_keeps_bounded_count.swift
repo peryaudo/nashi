@@ -47,13 +47,13 @@ func probe_Foundation_NotificationCenterMessages_u13_buffer_keeps_bounded_count(
             Task.detached {
                 var iterator = one.makeAsyncIterator()
                 tally.add("ready")
-                while let message = await iterator.next() { tally.add("one", message.value) }
+                while let message = await iterator.next(isolation: nil) { tally.add("one", message.value) }
                 tally.add("ended")
             },
             Task.detached {
                 var iterator = two.makeAsyncIterator()
                 tally.add("ready")
-                while let message = await iterator.next() { tally.add("two", message.value) }
+                while let message = await iterator.next(isolation: nil) { tally.add("two", message.value) }
                 tally.add("ended")
             },
         ]
