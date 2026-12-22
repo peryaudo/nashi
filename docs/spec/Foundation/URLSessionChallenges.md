@@ -171,7 +171,11 @@ name), each disposition with and without a credential on a task-level and a sess
 the answers that need only the required methods also with a sender that
 lacks the optional methods (U3 to U7), the defaults (U8), task delegates
 (U10), the `async` forms (U11), completion-handler tasks (U12), and late answers, a second
-challenge and the two cancellations (U13 to U16). The holdout samples delivery, the given
+challenge and the two cancellations (U13 to U16). Two
+probes vary the failure fields: `single_failure_field_use_credential` answers `useCredential`
+for a challenge with only a `failureResponse` and one with only an `error`, and
+`failed_attempt_other_answers` gives a challenge with both the other answers and a delegate with
+no challenge method. The holdout samples delivery, the given
 challenge, the dispositions, the short sender, the defaults, task delegates, the `async` forms,
 late answers and repeated challenges, cancellation and completion-handler tasks with other inputs.
 
