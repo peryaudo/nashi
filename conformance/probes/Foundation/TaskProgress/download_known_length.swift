@@ -155,7 +155,8 @@ func probe_Foundation_TaskProgress_download_known_length(_ r: Recorder) {
     note_download_known_length(r, "created", progress)
     guard let feed = begin_download_known_length(task) else { r.record("started", false); session.invalidateAndCancel(); return }
     feed.respond(2000)
-    ProbeRunLoop.run(for: 0.02)
+    r.record("responseArrived",
+             ProbeRunLoop.run(until: { progress.completedUnitCount != 0 }, timeout: 0.3))
     note_download_known_length(r, "afterResponse", progress)
     feed.send(500)
     r.record("chunk1Arrived", await_download_known_length(watch.delivered))

@@ -155,7 +155,8 @@ func probe_Foundation_TaskProgress_fetched_file_tally(_ r: Recorder) {
     note_fetched_file_tally(r, "created", progress)
     guard let feed = begin_fetched_file_tally(task) else { r.record("started", false); session.invalidateAndCancel(); return }
     feed.respond(3200)
-    ProbeRunLoop.run(for: 0.02)
+    r.record("responseArrived",
+             ProbeRunLoop.run(until: { progress.completedUnitCount != 0 }, timeout: 0.3))
     note_fetched_file_tally(r, "afterResponse", progress)
     feed.send(800)
     r.record("chunk1Arrived", await_fetched_file_tally(watch.delivered))
