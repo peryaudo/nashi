@@ -2,25 +2,18 @@
   "probe": "SwiftUI/List/card_corner_profile",
   "records": [
     {
-      "key": "cellCount",
+      "key": "rowCount",
       "kind": "value",
       "value": 4
     },
     {
-      "key": "cellFrames",
+      "key": "rowFrames",
       "kind": "geometry",
       "value": [
-        [16.0, 97.0, 370.0, 70.0],
-        [16.0, 167.0, 370.0, 70.0],
-        [16.0, 237.0, 370.0, 70.0],
-        [16.0, 342.0, 370.0, 70.0]
-      ]
-    },
-    {
-      "key": "roundedViews",
-      "kind": "geometry",
-      "value": [
-        [396.0, 802.0, 3.0, 7.0, 1.5, 0.0]
+        [32.0, 112.0, 338.0, 40.0],
+        [32.0, 182.0, 338.0, 40.0],
+        [32.0, 252.0, 338.0, 40.0],
+        [32.0, 357.0, 338.0, 40.0]
       ]
     },
     {
@@ -115,5 +108,5 @@
   ],
   "schema": 1,
   "screenshots": [],
-  "source_sha256": "05fe46049292f8616fe64c679a9e817ae21a95534cc6f5858a691682376f6aec"
+  "source_sha256": "5e06a684d535bd65d8b4b43a30f9ae34ee5cfc3d29555c253d2f2563f9149492"
 }

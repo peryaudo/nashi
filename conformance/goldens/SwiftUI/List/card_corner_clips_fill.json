@@ -2,25 +2,18 @@
   "probe": "SwiftUI/List/card_corner_clips_fill",
   "records": [
     {
-      "key": "cellCount",
+      "key": "rowCount",
       "kind": "value",
       "value": 4
     },
     {
-      "key": "cellFrames",
+      "key": "rowFrames",
       "kind": "geometry",
       "value": [
-        [16.0, 97.0, 370.0, 70.0],
-        [16.0, 167.0, 370.0, 70.0],
-        [16.0, 237.0, 370.0, 70.0],
-        [16.0, 342.0, 370.0, 70.0]
-      ]
-    },
-    {
-      "key": "roundedViews",
-      "kind": "geometry",
-      "value": [
-        [396.0, 802.0, 3.0, 7.0, 1.5, 0.0]
+        [32.0, 112.0, 338.0, 40.0],
+        [32.0, 182.0, 338.0, 40.0],
+        [32.0, 252.0, 338.0, 40.0],
+        [32.0, 357.0, 338.0, 40.0]
       ]
     },
     {
@@ -115,5 +108,5 @@
   ],
   "schema": 1,
   "screenshots": [],
-  "source_sha256": "2770788af1caaaa28f80a60eefac2699502c214d1788f5be904c530807088df8"
+  "source_sha256": "b65e1921f6a549c7cd19466ff7ced621638f79b0341705d3b865726070b03f7b"
 }

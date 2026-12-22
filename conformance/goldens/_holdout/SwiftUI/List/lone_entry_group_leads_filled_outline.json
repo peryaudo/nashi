@@ -2,24 +2,17 @@
   "probe": "SwiftUI/List/lone_entry_group_leads_filled_outline",
   "records": [
     {
-      "key": "cellCount",
+      "key": "rowCount",
       "kind": "value",
       "value": 3
     },
     {
-      "key": "cellFrames",
+      "key": "rowFrames",
       "kind": "geometry",
       "value": [
-        [16.0, 97.0, 370.0, 96.0],
-        [16.0, 228.0, 370.0, 60.0],
-        [16.0, 288.0, 370.0, 104.0]
-      ]
-    },
-    {
-      "key": "roundedViews",
-      "kind": "geometry",
-      "value": [
-        [396.0, 802.0, 3.0, 7.0, 1.5, 0.0]
+        [32.0, 112.0, 338.0, 66.0],
+        [32.0, 243.0, 338.0, 30.0],
+        [32.0, 303.0, 338.0, 74.0]
       ]
     },
     {
@@ -114,5 +107,5 @@
   ],
   "schema": 1,
   "screenshots": [],
-  "source_sha256": "5a2adfb384c36e62e4afed53d9e16aeb8219b40e0119a4f270d44d4e5884afc3"
+  "source_sha256": "7933b873d3e4029d3a3d61c36680f312c28f7c36b632328caa707961ba864b93"
 }
