@@ -250,6 +250,11 @@ list. Each line is the time in milliseconds since the app's initializer and a st
 sampled each 1/60 second when it changes and 100 ms after each step. The request file
 [SwiftUI_LaunchOrderRecording.json](../../../Tests/app-recordings/SwiftUI_LaunchOrderRecording.json) asks for both recordings of the app.
 
+A second view behind the content logs `EnvironmentValues.accessibilityEnabled`, at first and at each change, to test whether the arrival of the test
+runner's accessibility client is what makes the image smaller. The request file
+[SwiftUI_MagnifierUnderClient.json](../../../Tests/app-recordings/SwiftUI_MagnifierUnderClient.json) asks for both recordings again. The times below are
+those of the recordings before this line was added. The target, which serves no client to a standalone launch, logs `false` once.
+
 **What makes the magnifier small in a standalone launch.** In the oracle's standalone launch (`app-launch`,
 [recorded-launch.json](../../../Tests/LaunchOrderApp/recorded-launch.json)) the field is presented with its rows already in the list and the larger
 image, 20.666667 x 19.333333. The settings answer arrives, the toolbar button appears under the presented field, and the image becomes 20.333333 x

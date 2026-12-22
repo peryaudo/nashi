@@ -114,6 +114,17 @@ struct TreeQuery: View {
     }
 }
 
+// Logs the environment's accessibility value, at first and at each change. A view of its own, so that the
+// screen does not depend on the value.
+struct AccessibilityLog: View {
+    @Environment(\.accessibilityEnabled) private var enabled
+
+    var body: some View {
+        Color.clear
+            .onChange(of: enabled, initial: true) { LaunchLog.step("accessibility enabled is \(enabled)") }
+    }
+}
+
 // The answer of the settings, kept so that a view that subscribes late still gets it.
 @MainActor
 enum Permission {
@@ -156,6 +167,7 @@ struct TreesScreen: View {
         NavigationStack {
             content
                 .background { TreeQuery(trees: $trees) }
+                .background { AccessibilityLog() }
                 .onChange(of: trees.count) {
                     LaunchLog.step("rows changed to \(trees.count)")
                 }
