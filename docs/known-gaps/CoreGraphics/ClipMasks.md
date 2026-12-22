@@ -50,3 +50,5 @@ Bound of the review), so each of these waits for a later probe and oracle reques
   process. Open: a crop of a 4x3 image with an 8x6 mask and with a 2x2 mask.
 - Other behavior taken without an observation: the memo's "Not probed" names the inputs
   that would settle each.
+- Review finding open, not verified against the oracle: `Sources/CoreGraphics/ImageMasking.swift`:90: `CGImage.masking(_:)` and `CGContext.clip(to:mask:)` with a gray mask whose alphaInfo is noneSkipFirst (16-bit pixels, padding byte first): the target takes the coverage from the padding byte.
+- Review finding open, not verified against the oracle: `Sources/CoreGraphics/ImageMasking.swift`:303: `CGContext.clip(to:mask:)` followed by a transparency layer, with `interpolationQuality` changed inside the layer before it ends: which quality scales the mask that was set before the layer.
