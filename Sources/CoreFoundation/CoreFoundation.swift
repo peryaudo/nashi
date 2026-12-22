@@ -14,14 +14,14 @@ public import FoundationEssentials
 internal import NashiRuntime
 internal import Synchronization
 
-/// The types an object can be told to be of. The numbers are Nashi's own; only their equality
+/// The types of the values that several classes stand for. The numbers are Nashi's own; only their equality
 /// means anything (docs/spec/CoreFoundation/Basics.md).
 private enum ObjectType: CFTypeID {
     case string = 1, number, boolean, data, array, dictionary, url, attributedString
 }
 
 public func CFGetTypeID(_ cf: CFTypeRef!) -> CFTypeID {
-    let object: AnyObject? = cf
+    guard let object: AnyObject = cf else { nashiUnimplemented("CFGetTypeID") }
     let type: ObjectType
     switch object {
     case is NSString: type = .string
@@ -32,9 +32,19 @@ public func CFGetTypeID(_ cf: CFTypeRef!) -> CFTypeID {
     case is NSDictionary: type = .dictionary
     case is NSURL: type = .url
     case is NSAttributedString: type = .attributedString
-    default: nashiUnimplemented("CFGetTypeID")
+    // A mutable path is of the path's type.
+    case is CGPath: return UInt(bitPattern: ObjectIdentifier(CGPath.self))
+    // Any other class is a type of its own, numbered as CGImageSourceGetTypeID() numbers it.
+    default: return UInt(bitPattern: ObjectIdentifier(Swift.type(of: object)))
     }
     return type.rawValue
+}
+
+/// `data as CFData` is an object on iOS and a value here (ADR-0266).
+@_disfavoredOverload
+public func CFGetTypeID(_ cf: CFData!) -> CFTypeID {
+    guard let cf else { nashiUnimplemented("CFGetTypeID") }
+    return CFGetTypeID(cf as AnyObject)
 }
 
 public func CFBooleanGetTypeID() -> CFTypeID {

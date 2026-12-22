@@ -62,8 +62,8 @@ when `CFGetTypeID(number) == CFBooleanGetTypeID()`, and as a JSON number otherwi
   value, not only during the call. Existing probes call it on the value of `CGDataProvider.data` and read
   through the pointer afterwards. A pointer obtained inside a `withUnsafeBytes` closure does not satisfy
   this by itself: it is only promised for the closure's duration.
-- Since `CFData` is a value type here, a `CFData` passed to `CFGetTypeID` without `as CFTypeRef`
-  compiles with Apple's SDK but not on the target. `CoreFoundation/TypesTrial` decides the types.
+- A `CFData` passed to `CFGetTypeID` without `as CFTypeRef` compiles with Apple's SDK and must on the
+  target. `CoreFoundation/TypesTrial` decides the types.
 
 ## Unspecified, answered by the oracle
 
@@ -93,7 +93,11 @@ Each name is a probe of `conformance/probes/CoreFoundation/Basics/`.
 ## The target's answers
 
 - The type numbers are Nashi's own. `CFGetTypeID` tells strings, numbers, Booleans, data, arrays,
-  dictionaries, URLs and attributed strings apart and ends the process for any other object.
+  dictionaries, URLs and attributed strings apart. A path and a mutable path share one number. Any other
+  object has a number of its class, the one `CGImageSourceGetTypeID()` answers for an image source
+  (`ImageIO/ImageSource/source_identity`).
+- `CFData` is a value here, so `CFGetTypeID` also takes one directly, as `data as CFData` is written for
+  Apple's SDK.
 - A data value of no more bytes than the value's own size may hold them inside itself, where no pointer
   outlives the call. `CFDataGetBytePtr` keeps one copy of each such content for the life of the process;
   longer data gives the pointer to its storage.
@@ -103,4 +107,6 @@ Each name is a probe of `conformance/probes/CoreFoundation/Basics/`.
 
 - A nil argument: the signatures allow writing it, and no source here states what happens. The target ends
   the process.
-- The identifier of an object of another class than those above. The target ends the process.
+- Whether two classes that are no Core Foundation types share a number, and whether a path and a mutable
+  path do: `CFGetTypeID` of instances of two `NSObject` subclasses, and of a `CGPath` and a `CGMutablePath`,
+  would settle it.

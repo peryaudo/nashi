@@ -10,9 +10,6 @@ the types.
 | `byte_pointer_of_empty` | `mutable_nil`: an empty `NSMutableData` becomes an empty `Data`, whose pointer is nil. |
 | `mutable_data_held_then_appended` | `after_length`, `after_bytes`: the value does not see a later append. |
 
-A `CFData` passed to `CFGetTypeID` without `as CFTypeRef` compiles with Apple's SDK but not on the target,
-for the same reason.
-
 ## Probes of other areas that import these functions
 
 Measured 2026-12-22 by building each area for the target. Areas that `conformance/TARGET_AREAS.txt` does not
@@ -31,8 +28,5 @@ that import `CoreFoundation`, scoped or whole.
 | `CoreGraphics/Patterns` | 206 | 0 | 0 | `CGPattern` |
 | `CoreGraphics/Shading` | 207 | 1 | 0 | `CGShading` and `CGFunction` |
 | `ImageIO/ImageDestination` | 390 | 0 | 0 | `CGImageDestination` |
-| `ImageIO/ImageSource` | 288 | 287 | 10 | the source's count, property and thumbnail functions |
+| `ImageIO/ImageSource` | 288 | 288 | 11 | the source's count, property and thumbnail functions |
 | `UIKit/UIImageView` | 32 | 31 | 31 | `contentHuggingPriority` |
-
-The one `ImageIO/ImageSource` probe that does not build, `source_identity`, passes a `CFData` to
-`CFGetTypeID` without `as CFTypeRef`.
