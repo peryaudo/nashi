@@ -298,3 +298,7 @@ The target clips every row of the default style to its bounds, without the outer
 is the recorded profile of `card_corner_profile`, one point of the outline for each of its 84 pixel lines that start inside the card. It is
 held in points at three pixels a point, and rows of other heights and widths use it too; the grouped style stays square. The backing the
 target keeps for a removed row paints nothing.
+
+### The corner over row heights (to be observed)
+
+`card_corner_row_heights` records the corner profiles of one-row sections 52, 64, 74 and 130 points high and of a section of two rows (64 and 120), so that the height of the row and that of the card can be told apart. A row is no lower than 52 points with the default settings (`minimum_height`), so no 44-point card is asked for; the lowest one here has 14 points of content.

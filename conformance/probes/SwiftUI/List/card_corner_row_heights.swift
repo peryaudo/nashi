@@ -1,0 +1,204 @@
+// SPDX-License-Identifier: Apache-2.0
+import Foundation
+import UIKit
+import SwiftUI
+import CoreGraphics
+import ProbeKit
+
+// Pixels of an offscreen hierarchy drawing at three pixels per point.
+private struct Canvas {
+    let width: Int
+    let height: Int
+    let stride: Int
+    let bytes: [UInt8]
+
+    func at(_ x: Int, _ y: Int) -> [Int] {
+        guard x >= 0, x < width, y >= 0, y < height else { return [0, 0, 0, 0] }
+        let offset = y * stride + x * 4
+        return [Int(bytes[offset]), Int(bytes[offset + 1]), Int(bytes[offset + 2]), Int(bytes[offset + 3])]
+    }
+
+    func unit(_ x: Int, _ y: Int) -> [Double] { at(x, y).map { Double($0) / 255 } }
+}
+
+private func distance(_ a: [Int], _ b: [Int]) -> Int {
+    abs(a[0] - b[0]) + abs(a[1] - b[1]) + abs(a[2] - b[2])
+}
+
+@MainActor
+private func draw(_ view: UIView) -> Canvas? {
+    let format = UIGraphicsImageRendererFormat()
+    format.scale = 3
+    format.opaque = false
+    format.preferredRange = .standard
+    let size = view.bounds.size
+    let output = UIGraphicsImageRenderer(size: size, format: format).image { _ in
+        view.drawHierarchy(in: view.bounds, afterScreenUpdates: true)
+    }
+    let width = Int(size.width) * 3
+    let height = Int(size.height) * 3
+    guard let image = output.cgImage,
+          let context = CGContext(data: nil, width: width, height: height, bitsPerComponent: 8,
+                                  bytesPerRow: 0, space: CGColorSpace(name: CGColorSpace.sRGB)!,
+                                  bitmapInfo: CGImageAlphaInfo.premultipliedLast.rawValue),
+          let data = context.data else { return nil }
+    context.setBlendMode(.copy)
+    context.draw(image, in: CGRect(x: 0, y: 0, width: width, height: height))
+    let stride = context.bytesPerRow
+    let pointer = data.assumingMemoryBound(to: UInt8.self)
+    let bytes = Array(UnsafeBufferPointer(start: pointer, count: stride * height))
+    withExtendedLifetime(context) {}
+    return Canvas(width: width, height: height, stride: stride, bytes: bytes)
+}
+
+@MainActor
+private func descendants(_ view: UIView) -> [UIView] {
+    [view] + view.subviews.flatMap { descendants($0) }
+}
+
+@MainActor
+private func box(_ view: UIView, in window: UIWindow) -> [Double] {
+    let rect = view.convert(view.bounds, to: window)
+    return [Double(rect.minX), Double(rect.minY), Double(rect.width), Double(rect.height)]
+}
+
+@MainActor
+private func present<V: View>(_ root: V, inspect: (UIWindow) -> Void) {
+    let host = UIHostingController(rootView: root.environment(\.locale, Locale(identifier: "en_US")))
+    let originals = UIApplication.shared.connectedScenes.compactMap { ($0 as? UIWindowScene)?.keyWindow }
+    let original = originals.count == 1 ? originals.first : nil
+    let window = UIWindow(frame: UIScreen.main.bounds)
+    let animations = UIView.areAnimationsEnabled
+    UIView.setAnimationsEnabled(false)
+    defer {
+        window.isHidden = true
+        window.rootViewController = nil
+        original?.makeKey()
+        UIView.setAnimationsEnabled(animations)
+    }
+    window.rootViewController = host
+    window.makeKeyAndVisible()
+    window.layoutIfNeeded()
+    ProbeRunLoop.run(for: 0.15)
+    window.layoutIfNeeded()
+    inspect(window)
+}
+
+// For one corner of a cell: how far in from the cell's edge the card color starts, in points,
+// for each pixel row, each pixel column and the diagonal, out to 40 points.
+private func corner(_ canvas: Canvas, cell: [Double], right: Bool, bottom: Bool,
+                    card: [Int], ground: [Int]) -> [String: [Double]] {
+    let originX = Int(((right ? cell[0] + cell[2] : cell[0]) * 3).rounded())
+    let originY = Int(((bottom ? cell[1] + cell[3] : cell[1]) * 3).rounded())
+    func covered(_ u: Int, _ v: Int) -> Bool {
+        let pixel = canvas.at(right ? originX - 1 - u : originX + u, bottom ? originY - 1 - v : originY + v)
+        return distance(pixel, card) < distance(pixel, ground)
+    }
+    func first(_ test: (Int) -> Bool) -> Double {
+        for step in -30..<150 where test(step) { return Double(step) / 3 }
+        return -100
+    }
+    return ["rows": (0..<120).map { k in first { covered($0, k) } },
+            "columns": (0..<120).map { k in first { covered(k, $0) } },
+            "diagonal": [first { covered($0, $0) }]]
+}
+
+@MainActor
+private func inspectCard(_ r: Recorder, _ window: UIWindow, _ journal: Journal,
+                         corners: [(String, Int, Bool, Bool)], expected: Int) {
+    let rows = journal.frames.keys.sorted().compactMap { journal.frames[$0] }
+    r.record("rowCount", rows.count)
+    r.record("rowFrames", rows, as: rows.isEmpty ? .value : .geometry)
+    let cells = rows.map(cellRect)
+    guard cells.count == expected, let canvas = draw(window) else {
+        r.record("sampled", false)
+        return
+    }
+    // The ground is read in the empty lower part of the list, left of where cards stand.
+    let ground = canvas.at(12, 1800)
+    r.record("groundColor", canvas.unit(12, 1800), as: .sample)
+    for (name, index, right, bottom) in corners {
+        let cell = cells[index]
+        let x = Int((cell[0] + 100) * 3)
+        let y = Int((cell[1] + cell[3] / 2) * 3)
+        r.record(name + "CardColor", canvas.unit(x, y), as: .sample)
+        r.record(name, corner(canvas, cell: cell, right: right, bottom: bottom,
+                              card: canvas.at(x, y), ground: ground), as: .geometry)
+    }
+}
+
+private struct Frames: PreferenceKey {
+    static let defaultValue: [Int: [Double]] = [:]
+    static func reduce(value: inout [Int: [Double]], nextValue: () -> [Int: [Double]]) {
+        value.merge(nextValue(), uniquingKeysWith: { _, new in new })
+    }
+}
+
+@MainActor
+private final class Journal {
+    var frames: [Int: [Double]] = [:]
+    var remove: (() -> Void)?
+}
+
+private struct Measured<Content: View>: View {
+    let journal: Journal
+    let id: Int
+    let content: Content
+    var body: some View {
+        content
+            .background {
+                GeometryReader { proxy in
+                    let rect = proxy.frame(in: .global)
+                    Color.clear.preference(key: Frames.self, value: [id: [
+                        Double(rect.minX), Double(rect.minY), Double(rect.width), Double(rect.height)
+                    ]])
+                }
+            }
+            .onPreferenceChange(Frames.self) { [journal] found in
+                MainActor.assumeIsolated {
+                    for (key, value) in found { journal.frames[key] = value }
+                }
+            }
+    }
+}
+
+// The row's cell around a content frame: the default insets, and at least 52 points high.
+private func cellRect(_ content: [Double]) -> [Double] {
+    let height = max(52, content[3] + 30)
+    return [content[0] - 16, content[1] + (content[3] - height) / 2, content[2] + 32, height]
+}
+
+private struct Row: View {
+    let height: CGFloat
+    var body: some View { Color.clear.frame(height: height) }
+}
+
+@MainActor
+func probe_SwiftUI_List_card_corner_row_heights(_ r: Recorder) {
+    let journal = Journal()
+    present(List {
+        Section {
+            Measured(journal: journal, id: 0, content: Row(height: 14))
+        }
+        Section {
+            Measured(journal: journal, id: 1, content: Row(height: 34))
+        }
+        Section {
+            Measured(journal: journal, id: 2, content: Row(height: 44))
+        }
+        Section {
+            Measured(journal: journal, id: 3, content: Row(height: 100))
+        }
+        Section {
+            Measured(journal: journal, id: 4, content: Row(height: 34))
+            Measured(journal: journal, id: 5, content: Row(height: 90))
+        }
+    }) { window in
+        inspectCard(r, window, journal, corners: [
+            ("minimumTopLeft", 0, false, false), ("minimumBottomRight", 0, true, true),
+            ("lowTopLeft", 1, false, false), ("lowBottomRight", 1, true, true),
+            ("middleTopLeft", 2, false, false), ("middleBottomRight", 2, true, true),
+            ("tallTopLeft", 3, false, false), ("tallBottomRight", 3, true, true),
+            ("pairTopLeft", 4, false, false), ("pairBottomRight", 5, true, true)], expected: 6)
+    }
+}
