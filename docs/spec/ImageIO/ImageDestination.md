@@ -404,6 +404,11 @@ Nothing above decides these; each is the writer's own.
 - Images whose sizes differ after the second, or whose layouts differ, in one PNG sequence.
 - A loop count set between the first and the second image.
 - The sample depth of a 16-bit frame in a PNG sequence, which traps here.
+- The quantization tables (DQT) and sampling factors of a JPEG at qualities 0, 0.1, 0.5, 1 and
+  without one. The goldens do not give them, so why samples at quality 0 differ here by more than
+  2/255 (known gaps) is not settled.
+- Adding from a source that has orientation and resolution with a null value for the whole TIFF,
+  JFIF or Exif dictionary. U18 covers null for a property and for nested resolution keys only.
 - The quantization tables behind a quality: the DQT segments of a JPEG written at 0, 0.1, 0.5, 1 and
   without a quality.
 - A null in place of the TIFF, JFIF or Exif dictionary of an image added from a source, and what a
