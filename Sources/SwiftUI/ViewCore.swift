@@ -3221,6 +3221,8 @@ extension Slider: LayoutView {
             guard !HiddenLayout.active else { return [:] }
             let slider = UISlider(frame: .zero)
             slider.value = Float(fraction)
+            // docs/spec/UIKit/AccessibilityBasics.md, D2: the hosted slider is no element.
+            slider.isAccessibilityElement = false
             engine.drawControl(slider, in: rect)
             let inset = min(18.5, rect.width / 2)
             let travel = max(0, rect.width - 2 * inset)

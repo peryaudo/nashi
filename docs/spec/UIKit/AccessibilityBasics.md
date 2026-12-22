@@ -186,6 +186,10 @@ The hosted search field draws the prompt and the query in one label. It reads el
 not while it shows a query: [tree] holds a "Search" entry with traits 64 on the prompt at launch, and in the search
 step only the field's entry (value "Canada"), "Clear text" and "Close".
 
+The `UISlider` a SwiftUI `Slider` hosts is no element: [tree] holds no entry on it at `0/0/0/3/0` in any step, nor at
+`1/1/1/0/0/3/0` in the flag step, while the switches beside it carry one. That slider is 10 points wide under a
+transparent wrapper; no recording separates those conditions from the hosting.
+
 ## Not probed
 
 Under an accessibility client, each of these needs another standalone recording of the five properties:
@@ -193,6 +197,7 @@ Under an accessibility client, each of these needs another standalone recording 
 - A slider value that is not a whole percentage. Nashi rounds to the nearest percent; record 0.126 and 0.125 of 0...1,
   another range, and an empty range, where Nashi reads a nil value.
 - A label with nil text, and a title that is empty.
+- A SwiftUI `Slider` of an ordinary width, visible: the runner's tree and the app's read of its `UISlider`.
 - The title label inside a back button, and the status label of a hosted refresh control. No recording holds either;
   Nashi reads them as any other label.
 - A `UIControl` or `UIButton` other than the switch and slider, a text field, a search bar, a refresh control and a

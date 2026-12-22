@@ -13,6 +13,9 @@ under the scenario runner (memo, "Under an accessibility client").
   controls, disabled controls, images and hidden or transformed views.
 - No recording holds the title label inside a back button or the status label of a hosted refresh control; the target
   reads them as any other label.
+- The first app's `UISlider` at `0/0/0/3/0` (every step) and `1/1/1/0/0/3/0` (flag step) holds no `accessibility`
+  entry, unlike the fixture's UIKit slider. The target gives no entry on any slider a SwiftUI `Slider` hosts. Whether
+  the hosting, the 10-point width or the transparent wrapper decides it is not recorded.
 - The recordings hold one launch each way. Which part of the runner activates the properties is unknown; the target
   activates them for every session.
 - The target's title frames differ from the recorded ones in width, as its test fonts and title metrics do. The
