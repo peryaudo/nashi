@@ -122,3 +122,5 @@ via injected touches, including a back tap from each, plus external updates thro
 reading the path in its body and returning from a displayed unresolved path element with a trailing unpresented element.
 The selected target test passed with zero failures. These cases have no tap observations on the oracle. The other target-only tap
 cases remain unverified.
+
+- Review finding open, not verified against the oracle: `Sources/SwiftUI/ViewCore.swift`:3742: The width and position of the shape behind a navigation bar text button whose title is narrower than 16 points, such as Button(action:label:) with Text("A") in a ToolbarItem.
