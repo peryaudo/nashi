@@ -54,6 +54,39 @@ class HandoffSteps(Steps):
         return super().command(directory, command)
 
 
+class LandingSteps(HandoffSteps):
+    """A landing that fails on `units`, all of them the item's."""
+
+    def __init__(self, implementers, authors, reviews, lands, units):
+        super().__init__(implementers, authors, reviews, lands)
+        self.units = units
+
+    def command(self, directory, command):
+        if command.startswith("../../harness/check-signature "):
+            reply = json.dumps(dict(units=self.units))
+        elif command.startswith("NASHI_CHECK_OUTPUT="):
+            reply = json.dumps(dict(item=self.units, main=[], varying=[]))
+        else:
+            return super().command(directory, command)
+        return dict(exit=0, json=reply, output=reply, tail=reply)
+
+    def keep_signature(self, judge, step):
+        pass
+
+    def landing_holdouts(self, directory, judge):
+        return {}
+
+    def patch_id(self, directory):
+        # Every implementer step commits a repair.
+        return str(sum(e["type"] == "nashi-implementer" for e in self.events))
+
+    def step_output(self, judge):
+        return Path(judge)
+
+    def repair_units(self, units):
+        return compact(units)
+
+
 def work(summary="Committed.", **fields):
     return dict(summary=summary, **fields)
 
@@ -231,6 +264,22 @@ class RoleHandoffs(unittest.TestCase):
         self.assertIn(diagnostic, [event for event in self.events
                                    if event["type"] == "nashi-implementer"][-1]["handoff"])
         self.assert_exchange(probe_repair, 1, FINDING, REFUSAL)
+
+    def test_implementer_finding_of_a_landing_repair_is_bound_in_a_closed_set(self):
+        units = [["tools/lint-integrity", "lint-integrity: docs/spec/Foundation/Demo.md: stale"],
+                 ["tools/conform --goldens", "a golden is missing"]]
+        failed = dict(status="check-failed", output="check.out")
+        for findings in ([FINDING], []):
+            with self.subTest(findings=findings):
+                steps = LandingSteps([work(), work(probeFindings=findings), work()],
+                                     [work(REFUSAL)], [{"findings": []}], [failed], units)
+                run = steps.run(dict(id="Foundation/Demo", kind="fix", milestone=4, goal="Demo"))
+                self.assertEqual(run["result"]["status"], "landed", run["result"])
+                author, = [e["prompt"] for e in run["events"] if e["type"] == "nashi-probe-author"]
+                self.assertIn("(repair, add, or say why not)", author)
+                self.assertIn(units[1][1], author)
+                self.assertEqual("The probe set of this item is closed" in author, bool(findings))
+                self.assertEqual("holds for the findings numbered [2]." in author, bool(findings))
 
     def test_repeated_finding_requires_one_nonblank_explanation(self):
         for reasons in ([], [42], [" "], ["First line.\nSecond line."], [DISPUTE, NEXT], DISPUTE):

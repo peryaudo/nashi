@@ -419,18 +419,23 @@ class Item(ItemStart):
         return task, summary
 
     def probes(self, findings, task=None, *, warn=False, given=None, landing=False,
-               earlier=(), refresh=(), holdouts=None, review_holdouts=()):
+               earlier=(), refresh=(), holdouts=None, review_holdouts=(), judged=0):
+        """Hand `findings` to the probe author. The first `judged` are check failures, not findings."""
         warning = "\n" + REPEAT if warn else ""
         first = self.next_probe_number
         self.next_probe_number += len(findings)
         current = {number: finding if isinstance(finding, str) else compact(finding)
                    for number, finding in enumerate(findings, first)}
-        closed = not landing and self.probes_closed()
-        verbs = "repair or say why not" if closed else "repair, add, or say why not"
+        # A closed set bounds findings; a check failure may still need a probe added.
+        bound = list(current)[judged:] if self.probes_closed() else []
+        verbs = "repair or say why not" if bound and not judged else "repair, add, or say why not"
         prompt = (f"Answer these findings in the probes or the spec memo of the item ({verbs}), and commit. "
                                "Return every Module/Area needing an oracle request in areas.\n"
                                + compact(findings) + f"\nCurrent finding numbers in order: {compact(list(current))}." + warning)
-        if closed:
+        if bound:
+            if judged:
+                prompt += (f"\nThe bound below holds for the findings numbered {compact(bound)}. "
+                           "The other entries are check failures, which it does not cover.")
             prompt += CLOSED_SET
         withheld = {number: finding.identity for number, finding in current.items()
                     if isinstance(finding, WithheldFinding)}
@@ -980,7 +985,7 @@ class Item(ItemStart):
                 probe_tasks.append("Update the probes for the spec repair described in this task.")
             task = self.probes(probe_tasks + findings, task, given=given, landing=True,
                                earlier=earlier, refresh=[self.item] if area_flow and spec else (),
-                               holdouts=holdouts)
+                               holdouts=holdouts, judged=len(probe_tasks))
         if preland_task is None:
             self.answered_checks.update(map(tuple, ordinary))
         for _, probes in holdouts.values():

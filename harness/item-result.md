@@ -149,7 +149,8 @@ missing file means no completed review; any other unreadable content stops the r
 
 In a closed set a finding that holds `gaps` goes to no owner and is recorded in that file
 ([review findings](review-findings.md)). The probe author's tasks for review and implementer
-findings say that the set is closed.
+findings say that the set is closed, those of a landing repair included. A check failure in the
+same task is not a finding, and the bound does not cover it.
 
 ## Rebase kept branches before the first build
 
