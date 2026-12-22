@@ -149,7 +149,7 @@ open class UIColor: NSObject, NSCopying, @unchecked Sendable {
         }
     }
 
-    // The components' luminance under the D50-adapted sRGB weights, at 0.8 of the alpha
+    // The components' luminance under the sRGB weights for a D50 white, at 0.8 of the alpha
     // (docs/spec/UIKit/UIViewController.md, "Tint behind a sheet").
     // A dynamic color stays dynamic; its dark variant, not observed, is left as it is.
     internal var dimmedTint: UIColor {
