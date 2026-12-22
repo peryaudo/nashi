@@ -6,7 +6,7 @@ transparency layers. The compositing is implemented in `Sources/CoreGraphics` (`
 `BitmapContext.swift`).
 Documentation statements are own-words summaries of the cited pages.
 
-State of this memo (2026-12-22): oracle goldens exist for 377 public probes. The observations below cite the public golden names in `conformance/goldens/CoreGraphics/BlendModes/` unless another area is named.
+State of this memo (2026-12-22): oracle goldens exist for 380 public probes. The observations below cite the public golden names in `conformance/goldens/CoreGraphics/BlendModes/` unless another area is named.
 
 The public golden `bounded_group_composite` records identical samples for a layer
 bounded by a rectangle and a layer under an equivalent outer clip, with copy mode
@@ -620,17 +620,21 @@ half covered by the clip, the layer's alpha carrying the coverage.
 
 **Images in a layer on an alpha-only bitmap.** The `alpha_only_layer_image_`,
 `alpha_only_layer_pixels_`, `alpha_only_layer_formats_`,
-`alpha_only_layer_orders_` and `alpha_only_layer_coverage_image_` probes record
-one-pixel images under each mode. Let `A` be the image's alpha, 1 for an opaque
-image, and `v` be:
+`alpha_only_layer_orders_`, `alpha_only_layer_words_` and
+`alpha_only_layer_coverage_image_` probes record one-pixel images under each
+mode. Let `A` be the image's alpha, 1 for an opaque image, except that a 16-bit
+premultiplied-last RGB image takes `A` from its red component. Let `v` be:
 
-- the red component for a premultiplied-last RGB image;
+- the red component for a premultiplied-last RGB image, 8 bits in the default
+  byte order or 16 bits in either;
 - the blue component, the first byte in memory, for a 32-bit little-endian
   premultiplied-first image;
 - `A` otherwise: a gray image (opaque or premultiplied), a straight-alpha RGB
   image (alpha last or first), a premultiplied-first image in the default byte
   order, and an opaque RGB image (skipped alpha first or last, three bytes, and
-  32-bit little-endian with skipped alpha first).
+  32-bit little-endian with skipped alpha first), and also a 32-bit
+  little-endian premultiplied-last or straight-alpha image and a 16-bit
+  straight-alpha (alpha last) or opaque image.
 
 All agree within one byte with:
 
@@ -645,15 +649,11 @@ All agree within one byte with:
   quarter as for other tiled draws, the plus modes give `min(1, D + A / 4)` and
   the others interpolate from `D` to that value.
 
-## Awaiting goldens
-
-These public probes have no golden yet.
-
-- `alpha_only_layer_words_separable`, `alpha_only_layer_words_nonseparable` and
-  `alpha_only_layer_words_compositing` repeat the `alpha_only_layer_orders_` drawing with 32-bit
-  little-endian premultiplied-last and straight-alpha RGB images and with 16-bit-per-component
-  RGB images in both byte orders, the bytes of each pixel all different. Nashi ends the process as
-  unimplemented for them. They show which byte each layout contributes.
+A 16-bit premultiplied-first image, in either byte order, follows neither rule
+(`alpha_only_layer_words_`): a single draw leaves `D` under every mode, and a
+tiled one gives what a transparent source gives under the alpha-only rule, 0
+for clear, sourceIn, sourceOut, destinationIn and destinationAtop, and `D` for
+the other modes.
 
 ## How the probes record
 
@@ -691,12 +691,13 @@ mode each, the tiled image draw, the group under a partly covering clip and a gr
 
 Unspecified: confirm with a probe. Each point names the inputs that would settle it.
 
-- **Other images in a layer on alpha-only bitmaps.** Indexed images, straight-alpha gray and
-  little-endian gray images, and images of 5 or 32 bits per component end the process as
-  unimplemented under modes other than normal and copy; the `alpha_only_layer_orders_` drawing
-  with each would settle them. A partly covered draw is observed for premultiplied-last RGB
-  images only; for the others Nashi uses the untiled and tiled rules above with the `v` of their
-  layout.
+- **Other images in a layer on alpha-only bitmaps.** Indexed and straight-alpha gray images,
+  little-endian gray images, 16-bit gray images, 16-bit straight-alpha-first and skipped-alpha-first
+  RGB images, 16-bit RGB images without a 16-bit byte order, and images of other component depths
+  end the process as unimplemented under modes other than normal and copy; the
+  `alpha_only_layer_words_` drawing with each would settle them. A partly covered draw is observed
+  for 8-bit premultiplied-last RGB images only; for the others Nashi uses the rules above with the
+  `v` and `A` of their layout.
 - **The other separable and Porter-Duff modes on gray bitmaps.** Nashi applies the color
   formulas to the gray component as observed for multiply, difference and sourceIn. The
   `gray_multiply` operands under the remaining modes would settle them.
