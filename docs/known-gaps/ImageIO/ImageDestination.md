@@ -79,3 +79,9 @@ Each needs a changed or new probe and an oracle answer. The item's goal admits n
   would say what carries the IPTC `Byline` and `CopyrightNotice`.
 - Review finding open, not verified against the oracle: `Sources/ImageIO/ImageDestination.swift`:145: CGImageDestinationFinalize of a PNG sequence whose images have the same size but different color spaces (sRGB and Display P3): the colors of the later frames.
 - Review finding open, not verified against the oracle: `Sources/ImageIO/ImageDestination.swift`:490: kCGImageDestinationImageMaxPixelSize with very large values (tens of thousands and above) on a small image: whether finalize succeeds and what size is written.
+- `CGImageDestinationAddImageFromSource` with each frame of an animated PNG, a GIF and a WebP source
+  added to a PNG destination: the finalize result and the container and frame property dictionaries
+  of the written file, delays and loop count included. The target traps for these sources.
+- `CGImageDestinationAddImageFromSource` from a Display P3 JPEG to JPEG with
+  `kCGImageDestinationOptimizeColorForSharing` true: the read-back `ProfileName` and drawn samples.
+  The `_sharing_p3_true` probes add a `CGImage`, not a frame of a source.
