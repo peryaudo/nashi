@@ -105,9 +105,11 @@ extension UIImage {
             return { fraction in
                 let position = fraction * length
                 let low: CGFloat, high: CGFloat, source: CGFloat, ratio: CGFloat
-                if position < leading {
+                // A partly covered pixel at the far edge asks for position == length,
+                // which belongs to the last part that has any room.
+                if position < leading || leading >= length {
                     (low, high, source, ratio) = (0, lead, position, 1)
-                } else if position >= length - trailing {
+                } else if trailing > 0 && position >= length - trailing {
                     (low, high, ratio) = (extent - trail, extent, trailing / trail)
                     source = low + (position - (length - trailing)) / ratio
                 } else {
@@ -116,7 +118,8 @@ extension UIImage {
                     if center <= 0 {
                         (source, ratio) = (low, 1)
                     } else if tiles {
-                        (source, ratio) = (low + offset.truncatingRemainder(dividingBy: center), 1)
+                        let within = offset.truncatingRemainder(dividingBy: center)
+                        (source, ratio) = (low + (within == 0 && position >= length ? center : within), 1)
                     } else {
                         (source, ratio) = (low + offset * center / room, room / center)
                     }

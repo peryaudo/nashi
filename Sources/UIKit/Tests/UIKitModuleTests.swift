@@ -769,6 +769,33 @@ final class UIKitImportTests: XCTestCase {
             }
             precondition(drawn { plain.draw(at: CGPoint(x: CGFloat.infinity, y: 0)) } == blank)
             precondition(drawn { plain.draw(in: rect) } != blank)
+            // A far edge inside a pixel: that pixel takes the part that ends there.
+            func edge(_ insets: UIEdgeInsets, _ mode: UIImage.ResizingMode, x: CGFloat, width: CGFloat,
+                      column: Int, _ line: UInt = #line) {
+                let resizable = plain.resizableImage(withCapInsets: insets, resizingMode: mode)
+                let pixels = drawn { resizable.draw(in: CGRect(x: x, y: 0, width: width, height: 4)) }
+                let last = Int((x + width).rounded(.down))
+                let offset = (16 + last) * 4
+                let red = Int(pixels[offset]), alpha = Int(pixels[offset + 3])
+                precondition(alpha > 0 && alpha < 255 && abs(red * 255 / alpha - (20 + column * 30)) <= 3,
+                             "line \\(line): \\(red) \\(alpha)")
+                for quality: CGInterpolationQuality in [.none, .default] {
+                    let turned = drawn {
+                        let context = UIGraphicsGetCurrentContext()!
+                        context.interpolationQuality = quality
+                        context.translateBy(x: 8, y: 1)
+                        context.rotate(by: 0.3)
+                        resizable.draw(in: CGRect(x: 0, y: 0, width: width, height: 4.25))
+                    }
+                    precondition(turned != blank, "line \\(line)")
+                }
+            }
+            let noRight = UIEdgeInsets(top: 0, left: 2, bottom: 0, right: 0)
+            edge(noRight, .stretch, x: 0, width: 10.25, column: 5)
+            edge(.zero, .tile, x: 0, width: 10.25, column: 4)
+            edge(.zero, .tile, x: 0.25, width: 12, column: 5)
+            edge(noRight, .tile, x: 0.25, width: 10, column: 5)
+            edge(UIEdgeInsets(top: 0, left: 4, bottom: 0, right: 2), .stretch, x: 0, width: 3.25, column: 3)
             """
         let compiled = try build.compile(source, name: "image-drawing", with: build.flags)
         XCTAssertTrue(compiled.ended.silentSuccess, compiled.ended.everything)
