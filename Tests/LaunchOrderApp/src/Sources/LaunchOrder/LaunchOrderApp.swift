@@ -110,7 +110,7 @@ struct TreeQuery: View {
 
     var body: some View {
         Color.clear
-            .onChange(of: found, initial: true) { trees = found.sorted { $0.name < $1.name } }
+            .onChange(of: found) { trees = found.sorted { $0.name < $1.name } }
     }
 }
 
@@ -155,6 +155,10 @@ struct TreesScreen: View {
     var body: some View {
         NavigationStack {
             content
+                .background { TreeQuery(trees: $trees) }
+                .onChange(of: trees.count) {
+                    LaunchLog.step("rows changed to \(trees.count)")
+                }
                 .navigationTitle("Trees")
                 .toolbar {
                     ToolbarItem {
@@ -186,10 +190,6 @@ struct TreesScreen: View {
             Text(tree.name)
         }
         .searchable(text: $searchText)
-        .background { TreeQuery(trees: $trees) }
-        .onChange(of: trees.count) {
-            LaunchLog.step("rows changed to \(trees.count)")
-        }
     }
 
     private func load() async {

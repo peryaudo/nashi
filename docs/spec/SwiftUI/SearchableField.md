@@ -242,28 +242,28 @@ image.
 
 [Tests/LaunchOrderApp](../../../Tests/LaunchOrderApp/src/Sources/LaunchOrder/LaunchOrderApp.swift) is an app of the project's own with this order of
 work. A scene delegate asks `notificationSettings()` when the scene becomes active and publishes the answer through a current-value subject; a
-toolbar button shows unless the status is authorized. A progress view stands while a `URLSession` request, answered by the app's own
-`URLProtocol` (under the oracle's scenario runner, by a fixture of the same bytes), and a write by a `@ModelActor` run. Then a searchable list appears, whose rows a `@Query` in a child view in its background puts into the
-parent's state. Each line is the time in milliseconds since the app's initializer and a step; the image size is that of the search field's image,
+toolbar button shows unless the status is authorized. A `@Query` in a view behind the whole content of the navigation stack, there from the first body
+on, hands its rows to the screen's state in `onChange` without `initial`. A progress view stands while a `URLSession` request, answered by the app's own
+`URLProtocol` (under the oracle's scenario runner, by a fixture of the same bytes), and a write by a `@ModelActor` run; then a flag shows the searchable
+list. Each line is the time in milliseconds since the app's initializer and a step; the image size is that of the search field's image,
 sampled each 1/60 second when it changes and 100 ms after each step. The request file
 [SwiftUI_LaunchOrderRecording.json](../../../Tests/app-recordings/SwiftUI_LaunchOrderRecording.json) asks for both recordings of the app.
 
-The target's log of one launch (times vary from run to run; the ten later requests each took under 0.1 ms):
+The target's log of one launch (times vary from run to run; the ten later requests each took about 0.1 ms or less):
 
 | ms | Step | Image 100 ms later |
 |---|---|---|
-| 11.4 | the scene became active | no search field |
-| 11.8 | settings requested | no search field |
-| 88.7 | settings arrived, status 0 (not determined) | 20.333333 x 18.666667 |
-| 99.6 | the button appeared | 20.333333 x 18.666667 |
-| 112.3 | the write ended | 20.333333 x 18.666667 |
-| 112.9 | first body with the list, 0 rows | 20.333333 x 18.666667 |
-| 149.4 | the rows changed to 6 | 20.333333 x 18.666667 |
+| 13.2 | the scene became active | no search field |
+| 13.6 | settings requested | no search field |
+| 120.8 | settings arrived, status 0 (not determined) | 20.333333 x 18.666667 |
+| 129.2 | the button appeared | 20.333333 x 18.666667 |
+| 144.7 | the write ended | 20.333333 x 18.666667 |
+| 145.4 | first body with the list, 0 rows | 20.333333 x 18.666667 |
+| 177.4 | the rows changed to 6 | 20.333333 x 18.666667 |
 
-The poll first found the image at 213.2 ms, already 20.333333 x 18.666667. The view's own `onReceive` of `UIScene.didActivateNotification` logged nothing: the
-target posts the notification before that subscription exists.
+The poll first found the image at 239.5 ms, already 20.333333 x 18.666667. The view's own `onReceive` of `UIScene.didActivateNotification` logged nothing.
 
-The oracle's log of the same source is not recorded yet, so which step differs first is open.
+The oracle's log of this source is not recorded yet, so which step differs first is open.
 
 ## Not probed
 
