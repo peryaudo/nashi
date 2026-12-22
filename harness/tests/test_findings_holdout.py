@@ -43,6 +43,9 @@ HOOK = os.path.join(ROOT, ".claude", "hooks", "pretool.py")
 REVIEWER = os.path.join(ROOT, ".claude", "agents", "nashi-reviewer.md")
 ITEM = os.path.join(HARNESS, "item")
 FINDINGS_FILE = "conformance/holdout/.review-findings.json"
+# The refusals provoked here are no worker's: in a worker's session the hook would add each of them
+# to the dispatcher's events.
+os.environ.pop("NASHI_AGENT_SESSION", None)
 OPEN_POINTS_DIR = "conformance/goldens/_holdout/.open-points"
 TARGET_AREAS = "conformance/TARGET_AREAS.txt"
 LIST_HEAD = "# The areas built for the target.\n\n"
