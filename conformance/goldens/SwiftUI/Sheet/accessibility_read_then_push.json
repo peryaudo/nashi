@@ -333,9 +333,29 @@
       "key": "writes",
       "kind": "value",
       "value": []
+    },
+    {
+      "key": "plainElementsIsNil",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "plainElementsLength",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "plainElementCount",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "plainFirstElementIsNil",
+      "kind": "value",
+      "value": true
     }
   ],
   "schema": 1,
   "screenshots": [],
-  "source_sha256": "577b116ebde3a525e2f11e125fef5d7f93e956cfb348c72600718d92e715bf14"
+  "source_sha256": "0154836132725c08d996cdb63dc26cd896e49a5aa8cb55c8c12fd8c574810808"
 }

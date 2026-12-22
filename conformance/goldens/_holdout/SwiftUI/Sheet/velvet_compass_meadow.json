@@ -399,9 +399,29 @@
       "key": "writes",
       "kind": "value",
       "value": [true, false, false]
+    },
+    {
+      "key": "plainElementsIsNil",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "plainElementsLength",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "plainElementCount",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "plainFirstElementIsNil",
+      "kind": "value",
+      "value": true
     }
   ],
   "schema": 1,
   "screenshots": [],
-  "source_sha256": "387c5a817a96590e1ca9680d613cf2b531a792693771d9c26f9d2bc85e823e7d"
+  "source_sha256": "1d0348f29bbd131c1a32682cb552059c9d628332e678e2a664c018c7e1cfc13c"
 }
