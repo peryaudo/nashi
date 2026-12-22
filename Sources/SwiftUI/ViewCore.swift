@@ -2504,6 +2504,7 @@ extension Section: LayoutView where Parent: View, Content: View, Footer: View {
     var insets = UIEdgeInsets.zero
     weak var engine: ViewEngine?
     var hasLaidOut = false
+    var installedUnderExpandedTitle = false
     var updating = false
     var indicatorFrame: CGRect?
     var usesScreenIndicatorClearance = false
@@ -2841,6 +2842,7 @@ internal nonisolated struct ListLayoutView<Content: View>: View, LayoutView {
             let height = sections.isEmpty ? 0 : y + 20
             scroll.contentSize = CGSize(width: viewport.width, height: height)
             if !scroll.hasLaidOut {
+                scroll.installedUnderExpandedTitle = engine.navigationRegion?.replacesNonScrollingTitle == true
                 scroll.contentOffset = CGPoint(x: 0, y: -top)
                 scroll.hasLaidOut = true
             }
@@ -2972,8 +2974,13 @@ internal nonisolated struct ListLayoutView<Content: View>: View, LayoutView {
                 material.isUserInteractionEnabled = false
                 scroll.addSubview(material)
                 let scrollable = scroll.contentSize.height + top + bottom > viewport.height
-                let toolbarUnderTitle = region.title != nil && engine.navigationScreen?.hasToolbarItem == true
-                addNavigationMaterial(to: material, height: 170.8, atBottom: false, includesImage: scrollable || toolbarUnderTitle)
+                // On the stack's first screen a toolbar item shows the upper image of a short list;
+                // elsewhere only a searchable list that replaced the screen's content shows it.
+                let isFirstScreen = engine.navigationMount.map { $0.presentsRootScreen && $0.presentation == 1 } ?? false
+                let shortListImage = region.title != nil && (isFirstScreen
+                    ? engine.navigationScreen?.hasToolbarItem == true
+                    : scroll.installedUnderExpandedTitle && engine.navigationScreen?.search != nil)
+                addNavigationMaterial(to: material, height: 170.8, atBottom: false, includesImage: scrollable || shortListImage)
                 if engine.navigationScreen?.search != nil {
                     addNavigationMaterial(to: material, height: region.insets.bottom + 54.8, atBottom: true, includesImage: true)
                 }

@@ -220,7 +220,8 @@ arrived before the list does, so the app's field keeps the larger image there. T
 A toolbar item with content shows the upper image, frame (-120, -166, 642, 332) and alpha 0.01, on a large-title list too short to scroll:
 `arriving_search_list_toolbar_item`, `arriving_search_list_all_features` (also while its list is empty) and the mounted-first
 `first_screen_links_*` with a toolbar button. Without one the image is hidden with a zero frame, also after the list replaced other content
-(`arriving_search_large_list`, `list_late_rows`). The target follows this, which also gives the launch recording's image.
+(`arriving_search_large_list`, `list_late_rows`). The target follows this on a stack's first screen, which also gives the launch recording's
+image.
 
 ## Not probed
 
@@ -235,7 +236,8 @@ A toolbar item with content shows the upper image, frame (-120, -166, 642, 332) 
 - A field that the screen covers and shows again after its content changed.
 
   In all these cases the target keeps the larger image.
-- A toolbar item on a short list of an inline-title screen. The target keeps the upper image hidden.
+- A toolbar item on a short list of an inline-title screen, of a pushed screen, or of the first screen after a return from a pushed one. The
+  target keeps the upper image hidden, except on a searchable list that replaced the screen's content.
 - The navigation list's top and bottom material region dimensions and opacity as the list becomes scrolled or the hosting window is resized. The at-rest snapshots establish the pinned screen's regions only. In particular the indicator length for arbitrary row heights remain unprobed.
 
 ## Probe coverage

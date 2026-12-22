@@ -2594,7 +2594,8 @@ final class SwiftUIAppSceneTests: XCTestCase {
     }
 
     // What no golden records keeps the larger image: rows or a button that come back, several
-    // buttons, a screen without a large title, a pushed screen and a return to the root.
+    // buttons, a screen without a large title, a pushed screen and a return to the root. A toolbar
+    // item shows the upper material image of a short list on the first screen alone.
     func testSceneSearchMagnifierKeepsSizeOutsideRecordedArrivals() throws {
         let build = try ModuleBuild.made()
         let flags = try Flags.read(repository.appendingPathComponent(".build/nashi-target"))
@@ -2616,6 +2617,8 @@ final class SwiftUIAppSceneTests: XCTestCase {
                 case "covered": [(0, 0, 0), (0, 0, 1), (2, 0, 1)]
                 case "returned": [(0, 0, 0), (0, 0, 1), (2, 0, 1), (2, 0, 0)]
                 case "pushedShared": [(2, 0, 0), (2, 0, 1)]
+                case "pushedList": [(2, 0, 0), (2, 0, 1)]
+                case "returnedButton": [(2, 1, 0), (2, 1, 1), (2, 1, 0)]
                 default: preconditionFailure(kind)
                 }
             }
@@ -2641,6 +2644,13 @@ final class SwiftUIAppSceneTests: XCTestCase {
                     if let image = view as? UIImageView { return inside && image.image != nil ? [image] : [] }
                     return view.subviews.flatMap { images($0, inField: inside) }
                 }
+                func upper(_ view: UIView) -> Int {
+                    let size = CGSize(width: window.bounds.width + 240, height: 332)
+                    let own = view is UIImageView && !view.isHidden && view.frame.size == size ? 1 : 0
+                    return view.subviews.reduce(own) { $0 + upper($1) }
+                }
+                let shown = ["button", "buttonAgain", "buttons"].contains(kind) ? 1 : 0
+                precondition(upper(window) == shown, "upper \(upper(window))")
                 let found = images(window, inField: false)
                 precondition(found.count == 1, "images \(found.count)")
                 let compact = ["rows", "button"].contains(kind)
@@ -2663,7 +2673,11 @@ final class SwiftUIAppSceneTests: XCTestCase {
                         .toolbar { ToolbarItem { if buttons > 0 { Button(action: {}, label: { Text("One") }) } } }
                         .toolbar { ToolbarItem { if buttons > 1 { Button(action: {}, label: { Text("Two") }) } } }
                         .navigationDestination(for: Int.self) { _ in
-                            if shared {
+                            if kind == "pushedList" {
+                                List { Color.clear.frame(height: 44) }
+                                    .toolbar { ToolbarItem { Button(action: {}, label: { Text("Done") }) } }
+                                    .searchable(text: $other).navigationTitle("Entry")
+                            } else if shared {
                                 Color.clear.navigationTitle("Entry")
                                     .toolbar { ToolbarItem { Button(action: {}, label: { Text("Done") }) } }
                             } else {
@@ -2709,7 +2723,7 @@ final class SwiftUIAppSceneTests: XCTestCase {
         XCTAssertTrue(compiled.ended.silentSuccess, compiled.ended.everything)
         let fonts = repository.appendingPathComponent("ThirdParty/liberation-fonts")
         for kind in ["rows", "untitledRows", "rowsAgain", "button", "untitledButton", "buttonAgain", "buttons",
-                     "covered", "returned", "pushedShared"] {
+                     "covered", "returned", "pushedShared", "pushedList", "returnedButton"] {
             let ran = try execute(["/usr/bin/env",
                                    "NASHI_SYSTEM_FONT_REGULAR=\(fonts.appendingPathComponent("LiberationSans-Regular.ttf").path)",
                                    "NASHI_SYSTEM_FONT_BOLD=\(fonts.appendingPathComponent("LiberationSans-Bold.ttf").path)",

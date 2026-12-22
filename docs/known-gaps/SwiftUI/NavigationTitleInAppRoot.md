@@ -18,9 +18,11 @@ content; later recordings contradict that.
 
 ## Not verified against the oracle
 
-- A toolbar item on a short list with an inline title, and returning from a
-  pushed destination to a short list with a toolbar. Record both edge material
-  groups.
+- A toolbar item on a short list with an inline title, on a pushed screen with a
+  large title, and on the first screen after returning from a pushed
+  destination. The goldens show the upper image for a first screen alone; in
+  these cases the target keeps it hidden, except on a searchable list that
+  replaced the screen's content. Record both edge material groups.
 - The geometry at other screen sizes, nonzero horizontal safe-area insets,
   and the appearance of the material during scrolling. Material rendering and
   exact system-font widths remain open.
