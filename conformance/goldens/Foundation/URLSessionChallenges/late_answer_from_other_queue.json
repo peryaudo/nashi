@@ -70,9 +70,169 @@
       "key": "defaultLater.bytes",
       "kind": "value",
       "value": 2
+    },
+    {
+      "key": "ownQueueTask.delegate",
+      "kind": "value",
+      "value": ["session-delegate taskMethod onDelegateQueue=true onMainThread=false"]
+    },
+    {
+      "key": "ownQueueTask.sender",
+      "kind": "value",
+      "value": ["use user=delegate isDelegateInstance=false isProposedInstance=false sameChallenge=true onClientThread=true"]
+    },
+    {
+      "key": "ownQueueTask.completion",
+      "kind": "value",
+      "value": "success"
+    },
+    {
+      "key": "ownQueueTask.bytes",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "ownQueueSession.delegate",
+      "kind": "value",
+      "value": ["session-delegate sessionMethod onDelegateQueue=true onMainThread=false"]
+    },
+    {
+      "key": "ownQueueSession.sender",
+      "kind": "value",
+      "value": ["use user=delegate isDelegateInstance=false isProposedInstance=false sameChallenge=true onClientThread=true"]
+    },
+    {
+      "key": "ownQueueSession.completion",
+      "kind": "value",
+      "value": "success"
+    },
+    {
+      "key": "ownQueueSession.bytes",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "mainQueueTask.delegate",
+      "kind": "value",
+      "value": ["session-delegate taskMethod onDelegateQueue=true onMainThread=true"]
+    },
+    {
+      "key": "mainQueueTask.sender",
+      "kind": "value",
+      "value": ["use user=delegate isDelegateInstance=false isProposedInstance=false sameChallenge=true onClientThread=true"]
+    },
+    {
+      "key": "mainQueueTask.completion",
+      "kind": "value",
+      "value": "success"
+    },
+    {
+      "key": "mainQueueTask.bytes",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "mainQueueSession.delegate",
+      "kind": "value",
+      "value": ["session-delegate sessionMethod onDelegateQueue=true onMainThread=true"]
+    },
+    {
+      "key": "mainQueueSession.sender",
+      "kind": "value",
+      "value": ["use user=delegate isDelegateInstance=false isProposedInstance=false sameChallenge=true onClientThread=true"]
+    },
+    {
+      "key": "mainQueueSession.completion",
+      "kind": "value",
+      "value": "success"
+    },
+    {
+      "key": "mainQueueSession.bytes",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "ownQueueAsyncTask.delegate",
+      "kind": "value",
+      "value": ["session-delegate asyncTaskMethod onDelegateQueue=false onMainThread=false"]
+    },
+    {
+      "key": "ownQueueAsyncTask.sender",
+      "kind": "value",
+      "value": ["use user=delegate isDelegateInstance=false isProposedInstance=false sameChallenge=true onClientThread=true"]
+    },
+    {
+      "key": "ownQueueAsyncTask.completion",
+      "kind": "value",
+      "value": "success"
+    },
+    {
+      "key": "ownQueueAsyncTask.bytes",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "ownQueueAsyncSession.delegate",
+      "kind": "value",
+      "value": ["session-delegate asyncSessionMethod onDelegateQueue=false onMainThread=false"]
+    },
+    {
+      "key": "ownQueueAsyncSession.sender",
+      "kind": "value",
+      "value": ["use user=delegate isDelegateInstance=false isProposedInstance=false sameChallenge=true onClientThread=true"]
+    },
+    {
+      "key": "ownQueueAsyncSession.completion",
+      "kind": "value",
+      "value": "success"
+    },
+    {
+      "key": "ownQueueAsyncSession.bytes",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "mainQueueAsyncTask.delegate",
+      "kind": "value",
+      "value": ["session-delegate asyncTaskMethod onDelegateQueue=false onMainThread=false"]
+    },
+    {
+      "key": "mainQueueAsyncTask.sender",
+      "kind": "value",
+      "value": ["use user=delegate isDelegateInstance=false isProposedInstance=false sameChallenge=true onClientThread=true"]
+    },
+    {
+      "key": "mainQueueAsyncTask.completion",
+      "kind": "value",
+      "value": "success"
+    },
+    {
+      "key": "mainQueueAsyncTask.bytes",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "mainQueueAsyncSession.delegate",
+      "kind": "value",
+      "value": ["session-delegate asyncSessionMethod onDelegateQueue=false onMainThread=false"]
+    },
+    {
+      "key": "mainQueueAsyncSession.sender",
+      "kind": "value",
+      "value": ["use user=delegate isDelegateInstance=false isProposedInstance=false sameChallenge=true onClientThread=true"]
+    },
+    {
+      "key": "mainQueueAsyncSession.completion",
+      "kind": "value",
+      "value": "success"
+    },
+    {
+      "key": "mainQueueAsyncSession.bytes",
+      "kind": "value",
+      "value": 2
     }
   ],
   "schema": 1,
   "screenshots": [],
-  "source_sha256": "711c2c917ac14ee5a3e2113446641fe0207da9f2b3310301718b7bc90395c75f"
+  "source_sha256": "b65f4732927f55404c145da6b019143279a54ba0adb849de1a32bcb56cb7868b"
 }
