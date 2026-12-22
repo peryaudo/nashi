@@ -656,6 +656,12 @@ extension PathCore {
             guard discriminant.isFinite else { return nil }
             guard discriminant >= 0 else { return [] }
             let root = CGFloat(sqrt(Double(discriminant)))
+            // Past half the digits lost to cancellation, as when `a` is rounding noise,
+            // add terms of one sign instead. An extremum's error is quadratic in the root's.
+            if abs(a * c) <= b * b * CGFloat(sqrt(Double(CGFloat.ulpOfOne))) {
+                let q = -(b + (b < 0 ? -root : root))
+                return [q / a, c / q]
+            }
             return [(-b - root) / a, (-b + root) / a]
         }
         guard let xr = roots(x.a, x.b, x.c), let yr = roots(y.a, y.b, y.c) else {

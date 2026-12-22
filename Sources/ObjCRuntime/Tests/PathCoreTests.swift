@@ -7,7 +7,7 @@ final class PathCoreTests: FrameworkTestCase {
     func testBitmapPathCoverage() throws {
         let target = try frameworks()
         let programs = URL(fileURLWithPath: #filePath).deletingLastPathComponent().appendingPathComponent("Programs")
-        try expectChecks(16, of: target.program("BitmapPathCoverage", in: programs))
+        try expectChecks(18, of: target.program("BitmapPathCoverage", in: programs))
     }
 
     func testPathArithmetic() throws {

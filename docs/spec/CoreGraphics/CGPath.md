@@ -832,6 +832,9 @@ Equality
 - Equality of a builder rectangle under a singular transform with its reported points drawn by
   hand: Nashi keeps them distinct, as under the oblique rotation. Comparing them, as
   `equality_sheared_rectangle` does, would settle it.
+- `boundingBoxOfPath` of a cubic whose leading derivative coefficient is rounding noise, as for a
+  quadratic written as a cubic: Nashi finds the extremum by a root formula that does not cancel.
+  The box of x controls 4, 266, 267.333..., 8, with bits, would settle the rounding.
 - A path reached through `as? CGMutablePath`: the cast between such types is decided by the compiler.
 
 ## Holdout coverage

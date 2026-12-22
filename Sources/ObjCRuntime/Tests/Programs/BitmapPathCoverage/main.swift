@@ -101,4 +101,18 @@ manyLines.addLine(to: CGPoint(x: 0, y: 64))
 manyLines.closePath()
 manyLines.fillPath()
 check(pixels(manyLines) == pixels(reference), "oversized single contour fills correctly")
+// A quadratic written as a cubic leaves rounding noise in the leading coefficient.
+for sign in [CGFloat(1), -1] {
+    let start = 4 * sign, control = 397 * sign, end = 8 * sign
+    let raised = CGMutablePath()
+    raised.move(to: CGPoint(x: start, y: start))
+    let first = start + 2 * (control - start) / 3, second = end + 2 * (control - end) / 3
+    raised.addCurve(to: CGPoint(x: end, y: end), control1: CGPoint(x: first, y: first),
+                    control2: CGPoint(x: second, y: second))
+    let box = raised.boundingBoxOfPath
+    let extreme = sign * (4 + 393.0 * 393.0 / 782.0)
+    let low = min(start, extreme, end), high = max(start, extreme, end)
+    check(abs(box.minX - low) < 1e-9 && abs(box.maxX - high) < 1e-9 &&
+          abs(box.minY - low) < 1e-9 && abs(box.maxY - high) < 1e-9, "raised quadratic path bounds")
+}
 print("checks: \(checks)")
