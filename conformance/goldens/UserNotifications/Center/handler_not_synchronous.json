@@ -1,0 +1,18 @@
+{
+  "probe": "UserNotifications/Center/handler_not_synchronous",
+  "records": [
+    {
+      "key": "handler_finished",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "gate_opened_after_return",
+      "kind": "value",
+      "value": "yes"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "0f1e8b74dcaa31b6086abf079800ee8a725294567c3e7c27400bbe92844d371f"
+}

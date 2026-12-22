@@ -1,0 +1,18 @@
+{
+  "probe": "UserNotifications/Center/zz_request_z_empty_not_synchronous",
+  "records": [
+    {
+      "key": "handler_finished",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "gate_opened_after_return",
+      "kind": "value",
+      "value": "yes"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c87afb649f87befbc1825fb9f4a562839beb62182483a82599a3994bc7202d39"
+}
