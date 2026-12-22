@@ -238,7 +238,7 @@ The `pixels_*` probes record what the oracle draws:
 
 From the documentation alone: a fill is antialiased unless the style says otherwise (D21), and the path's coordinates start at the view's corner, rounded to the nearest pixel.
 
-The drawing into one pixel per point darkens or lightens some samples about 1.5 points inside a painted edge by up to 5/255 (`pixels_right_to_left`, `pixels_state_updates`, `pixels_stroke_dashes`, `pixels_stroke_joins`). The target draws each layer straight into the bitmap and does not reproduce this.
+The drawing into one pixel per point darkened or lightened some samples about 1.5 points inside a painted edge by up to 5/255, so those samples of `pixels_right_to_left`, `pixels_state_updates`, `pixels_stroke_dashes` and `pixels_stroke_joins` were moved 3 points from every edge. The moved samples have no golden yet. The target draws each layer straight into the bitmap and does not reproduce the resampling.
 
 ## Ended the process
 

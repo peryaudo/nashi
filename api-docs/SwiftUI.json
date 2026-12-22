@@ -15275,6 +15275,24 @@
       "url": "https://developer.apple.com/documentation/swiftui/geometryproxy/safeareainsets",
       "area": "SwiftUI/GeometryProxy",
       "compileProbe": "SwiftUI/NavigationStack/compile_geometry_proxy_insets"
+    },
+    {
+      "name": "View.tint(_:)",
+      "kind": "method",
+      "declaration": "nonisolated func tint(_ tint: Color?) -> some View",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/view/tint(_:)",
+      "area": "SwiftUI/View",
+      "compileProbe": "SwiftUI/Shapes/pixels_tinted_foreground"
     }
   ]
 }

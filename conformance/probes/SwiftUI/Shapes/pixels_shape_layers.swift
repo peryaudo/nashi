@@ -121,7 +121,7 @@ func probe_SwiftUI_Shapes_pixels_shape_layers(_ r: Recorder) {
         }
         HStack(spacing: 40) {
             blue.frame(width: 90, height: 90)
-                .overlay { Rectangle().stroke(green, style: StrokeStyle(lineWidth: 10)) }
+                .overlay(Rectangle().stroke(green, style: StrokeStyle(lineWidth: 10)), alignment: .center)
                 .measured("overlay")
             ZStack {
                 Rectangle().fill(blue)

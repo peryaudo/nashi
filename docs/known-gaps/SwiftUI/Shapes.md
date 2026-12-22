@@ -27,8 +27,8 @@ The entries of `Path`, `Shape`, `InsettableShape`, `RoundedRectangle` and `Anima
 
 ## Public probes left failing
 
-- `pixels_shape_layers` calls `View.overlay(alignment:content:)` and `pixels_tinted_foreground` calls `View.tint(_:)`. Neither has an api-docs entry, so the target does not declare them.
-- `pixels_right_to_left`, `pixels_state_updates`, `pixels_stroke_dashes` and `pixels_stroke_joins` each have samples about 1.5 points from a painted edge that read the oracle's resampling to one pixel per point, off by 3/255 to 5/255. Their other samples match.
+- `pixels_tinted_foreground` calls `View.tint(_:)` (the `Color` form, under `SwiftUI/View` in the api-docs). Until the target declares it and applies it, the probe waits.
+- The samples of `pixels_right_to_left`, `pixels_state_updates`, `pixels_stroke_dashes` and `pixels_stroke_joins` that were moved away from the oracle's resampling, and `pixels_shape_layers` with the other form of `overlay`, are not yet verified against the oracle.
 
 ## Drawing
 

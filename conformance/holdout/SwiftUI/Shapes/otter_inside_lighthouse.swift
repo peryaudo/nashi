@@ -37,7 +37,8 @@ private func paint(_ red: CGFloat, _ green: CGFloat, _ blue: CGFloat, _ alpha: C
 // Each point is relative to the top left of every measured cell, in points.
 @MainActor
 private func capturePixels(_ r: Recorder, _ label: String, _ view: UIView,
-                           cells: [String], frames: [String: [Double]], points: [(Int, Int)]) {
+                           cells: [String], frames: [String: [Double]], points: [(Int, Int)],
+                           moved: [String: [(Int, Int)]]) {
     let format = UIGraphicsImageRendererFormat()
     format.scale = 1
     format.opaque = false
@@ -64,7 +65,7 @@ private func capturePixels(_ r: Recorder, _ label: String, _ view: UIView,
             r.record(label + "Missing_" + name, true)
             continue
         }
-        let values = points.map { dx, dy -> [Double] in
+        let values = (moved[name] ?? points).map { dx, dy -> [Double] in
             let x = Int(frame[0].rounded(.down)) + dx
             let y = Int(frame[1].rounded(.down)) + dy
             guard x >= 0, x < width, y >= 0, y < height else { return [] }
@@ -78,7 +79,8 @@ private func capturePixels(_ r: Recorder, _ label: String, _ view: UIView,
 
 @MainActor
 private func observe<V: View>(_ r: Recorder, _ root: V, journal: Journal = Journal(),
-                              cells: [String], points: [(Int, Int)], steps: Int = 0) {
+                              cells: [String], points: [(Int, Int)], moved: [String: [(Int, Int)]] = [:],
+                              steps: Int = 0) {
     let host = UIHostingController(rootView: root
         .environment(\.locale, Locale(identifier: "en_US"))
         .onPreferenceChange(Frames.self) { journal.frames = $0 })
@@ -99,7 +101,8 @@ private func observe<V: View>(_ r: Recorder, _ root: V, journal: Journal = Journ
         let label = "step" + String(step)
         r.record(label + "Frames", journal.frames, as: .geometry)
         r.snapshotCurrent(label + "Tree", host.view)
-        capturePixels(r, label, host.view, cells: cells, frames: journal.frames, points: points)
+        capturePixels(r, label, host.view, cells: cells, frames: journal.frames,
+                      points: points, moved: moved)
     }
 }
 
@@ -124,7 +127,7 @@ private struct Root: View {
             Trailing().fill(dynamic).frame(width: 90, height: 60)
                 .environment(\.layoutDirection, .rightToLeft)
                 .measured("mirrored")
-            Rectangle().stroke(dynamic, style: StrokeStyle(lineWidth: changed ? 20 : 6))
+            Rectangle().stroke(dynamic, style: StrokeStyle(lineWidth: changed ? 22 : 8))
                 .frame(width: 90, height: 60)
                 .environment(\.colorScheme, changed ? .dark : .light)
                 .measured("stroked")
@@ -143,5 +146,7 @@ func probe_SwiftUI_Shapes_otter_inside_lighthouse(_ r: Recorder) {
     observe(r, Root(journal: journal), journal: journal,
             cells: ["mirrored", "stroked", "behind", "pressed"],
             points: [(1, 30), (7, 30), (12, 30), (45, 30), (77, 30), (-7, 30)],
+            moved: ["mirrored": [(3, 30), (7, 30), (12, 30), (45, 30), (77, 30), (-7, 30)],
+                    "stroked": [(0, 30), (7, 30), (14, 30), (45, 30), (75, 30), (-8, 30)]],
             steps: 1)
 }

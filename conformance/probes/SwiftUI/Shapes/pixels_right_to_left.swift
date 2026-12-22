@@ -37,7 +37,8 @@ private func paint(_ red: CGFloat, _ green: CGFloat, _ blue: CGFloat, _ alpha: C
 // Each point is relative to the top left of every measured cell, in points.
 @MainActor
 private func capturePixels(_ r: Recorder, _ label: String, _ view: UIView,
-                           cells: [String], frames: [String: [Double]], points: [(Int, Int)]) {
+                           cells: [String], frames: [String: [Double]], points: [(Int, Int)],
+                           moved: [String: [(Int, Int)]]) {
     let format = UIGraphicsImageRendererFormat()
     format.scale = 1
     format.opaque = false
@@ -64,7 +65,7 @@ private func capturePixels(_ r: Recorder, _ label: String, _ view: UIView,
             r.record(label + "Missing_" + name, true)
             continue
         }
-        let values = points.map { dx, dy -> [Double] in
+        let values = (moved[name] ?? points).map { dx, dy -> [Double] in
             let x = Int(frame[0].rounded(.down)) + dx
             let y = Int(frame[1].rounded(.down)) + dy
             guard x >= 0, x < width, y >= 0, y < height else { return [] }
@@ -78,7 +79,8 @@ private func capturePixels(_ r: Recorder, _ label: String, _ view: UIView,
 
 @MainActor
 private func observe<V: View>(_ r: Recorder, _ root: V, journal: Journal = Journal(),
-                              cells: [String], points: [(Int, Int)], steps: Int = 0) {
+                              cells: [String], points: [(Int, Int)], moved: [String: [(Int, Int)]] = [:],
+                              steps: Int = 0) {
     let host = UIHostingController(rootView: root
         .environment(\.locale, Locale(identifier: "en_US"))
         .onPreferenceChange(Frames.self) { journal.frames = $0 })
@@ -99,7 +101,8 @@ private func observe<V: View>(_ r: Recorder, _ root: V, journal: Journal = Journ
         let label = "step" + String(step)
         r.record(label + "Frames", journal.frames, as: .geometry)
         r.snapshotCurrent(label + "Tree", host.view)
-        capturePixels(r, label, host.view, cells: cells, frames: journal.frames, points: points)
+        capturePixels(r, label, host.view, cells: cells, frames: journal.frames,
+                      points: points, moved: moved)
     }
 }
 
@@ -133,5 +136,6 @@ func probe_SwiftUI_Shapes_pixels_right_to_left(_ r: Recorder) {
     observe(r, root, cells: ["naturalPath", "naturalCustom", "naturalStroke",
                              "mirroredPath", "mirroredCustom", "mirroredStroke"],
             points: [(8, 45), (13, 45), (18, 18), (42, 45), (50, 18), (50, 45), (56, 45),
-                     (64, 45), (82, 18), (92, 45), (97, 45)])
+                     (64, 45), (82, 18), (92, 45), (97, 45)],
+            moved: ["mirroredStroke": [(8, 45), (13, 45), (18, 18), (42, 45), (50, 18), (50, 45), (56, 45), (64, 45), (82, 18), (92, 45), (95, 45)]])
 }
