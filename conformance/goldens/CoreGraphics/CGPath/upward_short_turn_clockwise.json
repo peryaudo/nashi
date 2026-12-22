@@ -1,0 +1,28 @@
+{
+  "probe": "CoreGraphics/CGPath/upward_short_turn_clockwise",
+  "records": [
+    {
+      "key": "elements",
+      "kind": "value",
+      "value": [
+        {
+          "points": [
+            [-35.0, 35.464102]
+          ],
+          "type": 0
+        },
+        {
+          "points": [
+            [-34.697268, 35.289319],
+            [-34.418753, 35.075607],
+            [-34.171573, 34.828427]
+          ],
+          "type": 3
+        }
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "35e7cbb825071c89b332ae57618c9007452109c690f8deeeec51ffb55887f3f8"
+}
