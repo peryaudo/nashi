@@ -231,3 +231,4 @@ that one member before it passes.
 - `png_header`
 - `png_scale_density`
 - `png_template_tint_caps`
+- Review finding open, not verified against the oracle: `Sources/UIKit/UIImage.swift`:186: Open, not verified against the oracle: UIImage(data:) and UIImage(data:scale:) with GIF or WebP data, still or animated: size, images, duration, the pixels of cgImage, and imageOrientation for a WebP with an Exif orientation. The target returns the first composed frame as a still image with orientation up.

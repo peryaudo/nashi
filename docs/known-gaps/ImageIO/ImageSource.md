@@ -478,3 +478,4 @@ show so far.
 - F, the PNG reduction filter: single impulses of several amplitudes at every
   position modulo the factor, edges included, in rows and in columns, at factors
   2 to 16, with widths and heights of mixed parity to separate the pass order.
+- Review finding open, not verified against the oracle: `Sources/ImageIO/GIFAnimation.swift`:150: Open, not verified against the oracle: CGImageSourceCreateImageAtIndex on a GIF whose first or a later frame rectangle extends beyond the logical screen (image size and samples). The target keeps the screen size and clips the frame.
