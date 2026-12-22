@@ -13,7 +13,8 @@
   | `nine_parts_pixel_tiny_pixel_center_default` | vertical, 16, green | 0.313725 | 0.349020 |
 
 - These trap with `nashiUnimplemented`, for lack of an observation: `display()` on a layer of class
-  `CALayer` itself (other than an image view's), a backing store whose size is not a whole number of
+  `CALayer` itself (other than an image view's) or of a subclass whose `draw(in:)` reaches the base
+  one and draws nothing, `display()` on flipped geometry or below it, a backing store whose size is not a whole number of
   pixels or empty, scaled layer images at interpolation `.low` or `.medium`, reduced ones at `.none`,
   unequal fixed parts of a center rectangle that do not fit, `render(in:)` below flipped geometry, a border together with a corner
   radius, `convert(_:to:)` and `convert(_:from:)` across flipped geometry, a center rectangle with a

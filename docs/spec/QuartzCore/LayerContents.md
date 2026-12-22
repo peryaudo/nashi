@@ -468,14 +468,16 @@ probe added now would fail there.
   `contents` (as a `CGImage`, row 0 first) with their size would settle it, at whole, fractional and empty
   bounds.
 - `display()` on a plain `CALayer`, on a subclass that does not override `draw(in:)`, on empty bounds
-  and on bounds of a fraction of a pixel (the target traps on the plain layer and on both kinds of
-  bounds); reading `contents` afterwards would settle each. For the two
+  and on bounds of a fraction of a pixel (the target traps on the plain layer, on a subclass that reaches the
+  base `draw(in:)` and draws nothing, and on both kinds of bounds); reading `contents` afterwards would settle each. For the two
   layers without drawing of their own, do it with `isOpaque` both ways and record `render(in:)` too.
 - Neighbors sampled at the edge of a `contentsRect` (the target reads the whole image): a crop of a
   two-color ramp, cropped in its middle and magnified, with every pixel recorded.
 - Unequal fixed parts of a center rectangle that do not fit (the target traps; equal ones it shrinks to meet at the midpoint):
   a 64×64 image with center (0.125, 0.125, 0.25, 0.25) in a 24×16 layer, with full center traces.
 - Reduction at interpolation `.none`, and scaling at `.low` and `.medium` (the target traps on all): the images of U22 and U23, magnified and reduced, under each quality, with full traces.
+- `display()` of a layer that is flipped or lies below flipped geometry (the target traps): a layer
+  filling one corner, with the pixels of `contents` recorded.
 - Flipped geometry under `render(in:)` of a sublayer alone (the target traps when a layer above the
   receiver is flipped).
 - `convert(_:to:)` and `convert(_:from:)` across a superlayer whose `isGeometryFlipped` is true: the

@@ -288,11 +288,16 @@ open class CALayer: NSObject, NSSecureCoding {
         }
         // What a plain layer without a delegate keeps in contents is not observed.
         guard type(of: self) != CALayer.self else { nashiUnimplemented("CALayer.display()") }
+        // Nor is the orientation of the drawing context below flipped geometry.
+        if ancestry.contains(where: { $0.isGeometryFlipped }) {
+            nashiUnimplemented("CALayer.isGeometryFlipped")
+        }
         displayPending = false
         drawBackingStore()
     }
     // The default draws nothing: https://developer.apple.com/documentation/quartzcore/calayer/draw(in:)
-    open func draw(in ctx: CGContext) {}
+    open func draw(in ctx: CGContext) { reachedBaseDraw = true }
+    private var reachedBaseDraw = false
 
     // LayerContents U33: the drawn pixels become contents; an opaque layer has no alpha.
     private func drawBackingStore() {
@@ -308,7 +313,15 @@ open class CALayer: NSObject, NSSecureCoding {
         context.translateBy(x: 0, y: height)
         context.scaleBy(x: contentsScale, y: -contentsScale)
         context.translateBy(x: -bounds.minX, y: -bounds.minY)
+        let outer = reachedBaseDraw
+        reachedBaseDraw = false
         draw(in: context)
+        // A subclass that leaves drawing to the base is as unobserved as a plain layer.
+        let blank = context.data.map { data in
+            UnsafeRawBufferPointer(start: data, count: context.bytesPerRow * context.height).allSatisfy { $0 == 0 }
+        } ?? true
+        if reachedBaseDraw && blank { nashiUnimplemented("CALayer.display()") }
+        reachedBaseDraw = outer
         guard let image = context.makeImage() else { nashiUnimplemented("CALayer.display()") }
         contents = image
     }
