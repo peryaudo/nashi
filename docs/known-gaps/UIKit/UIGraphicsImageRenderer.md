@@ -47,3 +47,26 @@ Encoders.
   target (0.376471, 0.290196, 0.823529). Half-alpha sample: oracle (0.898039, 0.615686, 0.709804)
   nontransparent and (0.388235, 0.105882, 0.2) opaque; target (0.929412, 0.662745, 0.752941) and
   (0.427451, 0.160784, 0.25098).
+
+## Open, not verified against the oracle (2026-12-22)
+
+Each of these needs a new probe. This `fix` item's probe set is closed (PROMPT.md §7.6, ADR-0276;
+the goal adds and changes no probe), so none has a golden. What the target does where the memo
+states a choice is under "Choices the target makes" there.
+
+- `UIColor.set()`, `setFill()` and `setStroke()` have no entry in `api-docs/UIKit.json` and no
+  compile probe, so the target does not declare them and `stack_colors` and `stack_stroke_colors` do
+  not build. The entries belong to the area `UIKit/UIColor`.
+- `clip(to:)` with a negative height, alone or with a negative width: no golden has samples inside
+  and outside the standardized rectangle. The recorded case is a negative width (`clip_rect_negative`).
+  The target leaves the clip for a negative height too.
+- `jpegData` at qualities 0.1, 0.8, 0.9 and 0.99: the sampling factors are not recorded, and the
+  quantization tables are recorded at no quality. The target's chroma sampling and quality mapping
+  are choices.
+- `pngData`: the bytes of `eXIf`, `pHYs` and `iCCP`, and the header and chunks for a closure that
+  draws nothing, are not recorded.
+- Automatic range: the image format after a fill with an extended sRGB component just outside 0...1
+  (1.001, -0.001), and after a closure that only calls `cgContext.clear`, is not recorded.
+- A renderer inside `UIGraphicsBeginImageContext`: whether the outer context is current after
+  `renderer.image` when its closure calls `UIGraphicsPopContext()` or `UIGraphicsEndImageContext()`
+  is not recorded.
