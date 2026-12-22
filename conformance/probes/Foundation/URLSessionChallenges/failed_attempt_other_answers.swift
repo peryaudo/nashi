@@ -347,4 +347,10 @@ func probe_Foundation_URLSessionChallenges_failed_attempt_other_answers(_ r: Rec
     noMethod.withResponse = true
     noMethod.withError = true
     load_failed_attempt_other_answers(r, "noMethod", noMethod, delegate: Plain_failed_attempt_other_answers(noMethod))
+    let cancelled = Run_failed_attempt_other_answers()
+    cancelled.withResponse = true
+    cancelled.withError = true
+    cancelled.disposition = .cancelAuthenticationChallenge
+    cancelled.passCredential = false
+    load_failed_attempt_other_answers(r, "cancelled", cancelled, delegate: Both_failed_attempt_other_answers(cancelled))
 }
