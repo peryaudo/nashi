@@ -304,6 +304,51 @@ dictionaries, layouts and sample values.
   `properties_png_odd_subsample_2`, and factor 4 gives 11 × 7 in
   `properties_jpeg_odd_subsample_4`. The container dictionary is unchanged.
 
+### PNG and JPEG dictionaries
+
+- U50. An image's dictionary holds PixelWidth, PixelHeight, Depth (the bits per
+  sample of the file, 1 for `properties_png_mono` and 8 for a palette) and
+  ColorModel. HasAlpha is present, and true, for gray with alpha, RGBA, a
+  `tRNS` chunk (`properties_png_{gray,rgb}_trns`, `_palette_transparency`) and
+  an animated PNG of RGB frames (`properties_png_sequence_10`). IsIndexed is
+  present for an opaque palette (`properties_png_palette`) and absent for one
+  with transparency. `{PNG}` always holds InterlaceType.
+- U51. ProfileName of a JPEG without an ICC profile is `sRGB IEC61966-2.1`,
+  `Generic Gray Gamma 2.2 Profile` or `Generic CMYK Profile` by its color model
+  (`properties_jpeg`, `_gray`, `_cmyk`). `{JFIF}` holds JFIFVersion [1,0,1],
+  DensityUnit and the densities, and IsProgressive only when true
+  (`properties_jpeg_progressive`); a file without the marker has no `{JFIF}`.
+- U52. JFIF density unit 1 gives DPI equal to the densities and unit 2 gives
+  them times 2.54 in single precision; unit 0 gives no DPI
+  (`properties_jpeg_density_0` to `_2`). A TIFF resolution in inches replaces
+  the JFIF one (`properties_jpeg_conflicting_density`). PNG `pHYs` with unit 1
+  gives X/YPixelsPerMeter and DPI rounded to whole dots, and with unit 0 gives
+  PixelAspectRatio, Y over X (`properties_png_phys_70`, `_71`).
+- U53. Exif IFD0 gives `{TIFF}` Orientation, XResolution, YResolution,
+  ResolutionUnit and ImageDescription, the last copied to `{IPTC}`
+  Caption/Abstract; the Exif IFD gives `{Exif}` ColorSpace, the two dimensions,
+  ComponentsConfiguration, and ExifVersion "0232" as [2,3,2] and
+  FlashPixVersion "0100" as [1,0] (`properties_jpeg_exif_thumbnail`). The
+  orientation is also a top-level key, 0 and 9 reading as 1
+  (`properties_jpeg_orientation_*`, `properties_png_orientation_*`, from
+  `eXIf`). A dictionary without entries is absent.
+- U54. `gAMA` 0.45455 names the sRGB profile (`properties_png_gama_69`), `cHRM`
+  alone does not (`_chrm_72`), and an `sRGB` chunk gives sRGBIntent, the sRGB
+  gamma and chromaticities and the name (`_srgb_73` to `_76`). An opaque
+  palette without these chunks has the name too (`_palette`); other PNGs
+  without them have none.
+- U55. PNG text `Title`, `Author`, `Description`, `Copyright`, `Software`,
+  `Disclaimer`, `Warning`, `Source` and `Comment` appear in `{PNG}` under these
+  keys; `Creation Time` and an unknown keyword do not appear
+  (`properties_png_text_77` to `_87`). Title is also `{IPTC}` ObjectName,
+  Description `{IPTC}` Caption/Abstract, Copyright `{TIFF}` Copyright and
+  Comment `{Exif}` UserComment. `iTXt` is read as UTF-8 (`_itxt_88`).
+- U56. The dictionary of an image is empty when its header cannot be read: a
+  PNG cut inside `IHDR`, with a wrong header CRC or a zero width
+  (`png_header`, `png_wrong_header_crc`, `png_zero_width`) and a JPEG cut
+  before its scan (`jpeg_middle`). A wrong CRC of the pixels does not matter
+  (`png_wrong_pixel_crc`).
+
 ### Images
 
 - U24. The `decode_*` goldens retain per-format layout and both pixel
@@ -503,8 +548,27 @@ dictionaries, layouts and sample values.
   color space, provider and drawn samples, would settle whether each is
   applied.
 - JPEG with 12 bits or arithmetic coding, lossless JPEG.
-- Exif keys beyond those in Scope, GPS, IPTC, maker notes and XMP: a JPEG with one tag each, its
-  dictionary recorded whole.
+- Exif and TIFF tags beyond those of U53, GPS, IPTC records of the file, maker notes, XMP and
+  JPEG comments; the target leaves them out. A JPEG with one tag or segment each, its dictionary
+  recorded whole, would settle them.
+- ProfileName with an embedded ICC profile (JPEG APP2, PNG `iCCP`) or a PNG `cICP` chunk; the
+  target leaves it out. An sRGB and a Display P3 profile in a JPEG and a PNG would settle it.
+- ProfileName of a PNG with another gamma than 0.45455, of a gray PNG with `sRGB` or `gAMA`, of
+  `gAMA` with other chromaticities, and of a palette with `gAMA` or `cHRM` alone: the target leaves
+  it out in the first three and names sRGB only where U54 does. One PNG each would settle them.
+- `pHYs` 2835 and 1000 pixels per meter (rounding of DPI), a zero density, unit 0 with equal values,
+  and another unit. A TIFF ResolutionUnit of 1 or 3 or none: the target gives no DPI from it. PNG
+  `pHYs` against `eXIf` resolutions: the target prefers the latter.
+- JFIF 1.00 and 1.02, and Exif versions other than 0232 and 0100: the target splits the digits as
+  in U51 and U53. Orientations above 9: the target reads them as 1.
+- `zTXt` and compressed `iTXt` (read, up to 8 000 000 bytes), a repeated keyword (the last wins),
+  text after the image data (not read), `tIME` (no ModificationTime), and the source keys of a
+  PNG `eXIf` against the same keys from text (`eXIf` wins).
+- Depth of a palette of fewer than 8 bits (the target gives the file's), and the dictionaries of an
+  animated PNG that is gray, indexed or has a separate default image (the delays follow the frame
+  that the image at that index comes from; the container lists every animation frame).
+- The subsample factor with a 16-bit or opaque indexed PNG, an animated PNG, or a factor larger
+  than the image: the target keeps the size of the image that the factor gives.
 - APNG with a separate default image followed by a partial second frame:
   sample outside that frame at indices zero and one with the preceding
   frame using each disposal operation. The target composites encoded
@@ -753,10 +817,9 @@ U1 establishes UIKit import visibility. The target re-exports ImageIO from
 UIKit. Source identity and default image caching follow U6 and U31; the status
 and orientation raw representations follow U2 and U4.
 
-The target has no CoreFoundation module for the remaining probes' CFData and
-CFBoolean accessors, although CoreGraphics represents CFData with Data. The
-independent decode provider probes and numerical follow-ups use Data directly.
-Image drawing for RGB, gray and indexed images uses the target bitmap
+`Properties.swift` builds the PNG and JPEG dictionaries (U50–U56): PNG chunks
+are read there, JPEG markers through libjpeg-turbo, and the TIFF directories of
+Exif data by a small reader that `UIImage`'s orientation shares. Image drawing for RGB, gray and indexed images uses the target bitmap
 compositing path. CMYK color conversion remains unimplemented. These dependencies and the remaining image
 source behaviors are recorded in the area's known-gaps file.
 
@@ -802,7 +865,7 @@ implementation as recorded above. Animated PNG composition, CMYK drawing,
 and exact PNG/JPEG subsampling and JPEG inverse-transform rounding remain
 tracked in `docs/known-gaps/ImageIO/ImageSource.md`, together with the
 CoreFoundation-importing probes and the remaining GIF, WebP, thumbnail,
-property and incremental operations. The area is registered in
+GIF and WebP property and incremental operations. The area is registered in
 `conformance/TARGET_AREAS.txt`.
 
 GIF records are read with giflib and composed in `GIFAnimation.swift`; WebP

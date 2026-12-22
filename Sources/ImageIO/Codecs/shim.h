@@ -534,42 +534,16 @@ static inline int nashi_source_jpeg(const unsigned char *bytes, size_t size, Nas
     return 1;
 }
 
-// Read the single inline SHORT Orientation entry in the primary Exif IFD.
-static inline unsigned nashi_exif_orientation(const unsigned char *bytes, size_t size) {
-    if (size < 8) return 0;
-    int little = !memcmp(bytes, "II", 2);
-    if (!little && memcmp(bytes, "MM", 2)) return 0;
-    #define EXIF16(p) (little ? ((unsigned)(p)[0] | ((unsigned)(p)[1] << 8)) : nashi_be16(p))
-    #define EXIF32(p) (little ? ((uint32_t)EXIF16(p) | ((uint32_t)EXIF16((p)+2) << 16)) : nashi_be32(p))
-    if (EXIF16(bytes+2) != 42) return 0;
-    size_t offset = EXIF32(bytes+4);
-    if (offset > size || size-offset < 2) return 0;
-    unsigned count = EXIF16(bytes+offset);
-    offset += 2;
-    if (count > (size-offset)/12) return 0;
-    for (unsigned i = 0; i < count; ++i) {
-        const unsigned char *entry = bytes+offset+12*i;
-        if (EXIF16(entry) == 0x112 && EXIF16(entry+2) == 3 && EXIF32(entry+4) == 1)
-            return EXIF16(entry+8);
-    }
-    #undef EXIF16
-    #undef EXIF32
-    return 0;
-}
+typedef struct {
+    unsigned width, height, precision, gray, cmyk, progressive, icc;
+    unsigned jfif, major, minor, unit, x_density, y_density;
+    unsigned char *exif;
+    size_t exif_size;
+} NashiJPEGHeader;
 
-static inline unsigned nashi_png_orientation(const unsigned char *bytes, size_t size) {
-    for (size_t offset = 8; offset <= size && size-offset >= 12;) {
-        size_t length = nashi_be32(bytes+offset);
-        if (length > size-offset-12) break;
-        if (!memcmp(bytes+offset+4, "eXIf", 4))
-            return nashi_exif_orientation(bytes+offset+8, length);
-        if (!memcmp(bytes+offset+4, "IEND", 4)) break;
-        offset += length+12;
-    }
-    return 0;
-}
-
-static inline unsigned nashi_jpeg_orientation(const unsigned char *bytes, size_t size) {
+// What a JPEG's markers before its first scan say. `exif` is the TIFF structure of the
+// first Exif segment; the caller frees it with nashi_source_free.
+static inline int nashi_jpeg_header(const unsigned char *bytes, size_t size, NashiJPEGHeader *out) {
     struct jpeg_decompress_struct *jpeg = calloc(1, sizeof(*jpeg));
     if (!jpeg) return 0;
     NashiJPEGError error;
@@ -587,18 +561,49 @@ static inline unsigned nashi_jpeg_orientation(const unsigned char *bytes, size_t
     jpeg_create_decompress(jpeg);
     jpeg_mem_src(jpeg, bytes, size);
     jpeg_save_markers(jpeg, JPEG_APP0+1, 0xffff);
+    jpeg_save_markers(jpeg, JPEG_APP0+2, 0xffff);
     jpeg_read_header(jpeg, TRUE);
-    unsigned orientation = 0;
+    out->width = jpeg->image_width;
+    out->height = jpeg->image_height;
+    out->precision = jpeg->data_precision;
+    out->gray = jpeg->jpeg_color_space == JCS_GRAYSCALE;
+    out->cmyk = jpeg->jpeg_color_space == JCS_CMYK || jpeg->jpeg_color_space == JCS_YCCK;
+    out->progressive = jpeg->progressive_mode != 0;
+    out->jfif = jpeg->saw_JFIF_marker != 0;
+    out->major = jpeg->JFIF_major_version;
+    out->minor = jpeg->JFIF_minor_version;
+    out->unit = jpeg->density_unit;
+    out->x_density = jpeg->X_density;
+    out->y_density = jpeg->Y_density;
     for (jpeg_saved_marker_ptr marker = jpeg->marker_list; marker; marker = marker->next) {
-        if (marker->marker == JPEG_APP0+1 && marker->data_length >= 6 &&
-            !memcmp(marker->data, "Exif\0\0", 6)) {
-            orientation = nashi_exif_orientation(marker->data+6, marker->data_length-6);
-            break;
+        if (marker->marker == JPEG_APP0+2 && marker->data_length >= 12 &&
+            !memcmp(marker->data, "ICC_PROFILE", 12)) {
+            out->icc = 1;
+        } else if (!out->exif && marker->marker == JPEG_APP0+1 && marker->data_length > 6 &&
+                   !memcmp(marker->data, "Exif\0\0", 6)) {
+            out->exif = malloc(marker->data_length-6);
+            if (!out->exif) nashi_jpeg_error((j_common_ptr)jpeg);
+            out->exif_size = marker->data_length-6;
+            memcpy(out->exif, marker->data+6, out->exif_size);
         }
     }
     jpeg_destroy_decompress(jpeg);
     free(jpeg);
-    return orientation;
+    return 1;
+}
+
+// A compressed PNG text, or NULL if it is damaged or longer than `limit`.
+// The caller frees it with nashi_source_free.
+static inline unsigned char *nashi_inflate(const unsigned char *bytes, size_t size, size_t limit,
+                                           size_t *length) {
+    unsigned char *result = malloc(limit);
+    uLongf written = limit;
+    if (!result || uncompress(result, &written, bytes, size) != Z_OK) {
+        free(result);
+        return NULL;
+    }
+    *length = written;
+    return result;
 }
 
 // Encoders for UIKit's PNG and JPEG data. Pixels are tightly packed rows of

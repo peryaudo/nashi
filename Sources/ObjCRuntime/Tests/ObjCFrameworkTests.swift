@@ -190,6 +190,11 @@ final class FrameworkBuildTests: FrameworkTestCase {
         }
     }
 
+    func testImageSourcePropertiesDropWhatTheyCannotRead() throws {
+        let program = try frameworks().program("SourceProperties", in: runtimePrograms)
+        try expectChecks(10, of: program)
+    }
+
     func testBuildHoldsTheModulesTheirLibrariesAndTheFlags() throws {
         let frameworks = try frameworks()
         let built = frameworks.built

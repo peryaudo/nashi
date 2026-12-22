@@ -226,16 +226,26 @@ public func CGImageSourceCopyTypeIdentifiers() -> CFArray {
     ]
 }
 public func CGImageSourceCopyProperties(_ source: CGImageSource, _ options: CFDictionary?) -> CFDictionary? {
-    guard let type = source.type else { return nil }
-    // U21–U22: animated PNG has container metadata beyond FileSize.
-    guard type == "public.jpeg" || type == "public.mpo-image" || (type == "public.png" && PNGAnimation(source.data) == nil) else {
-        nashiUnimplemented("CGImageSourceCopyProperties")
+    switch source.type {
+    case nil: return nil
+    case "public.png": return sourceContainerProperties(source.data, type: "public.png")
+    case "public.jpeg", "public.mpo-image": return sourceContainerProperties(source.data, type: "public.jpeg")
+    default: nashiUnimplemented("CGImageSourceCopyProperties")
     }
-    return [kCGImagePropertyFileSize: source.data.count]
 }
 public func CGImageSourceCopyPropertiesAtIndex(_ source: CGImageSource, _ index: Int, _ options: CFDictionary?) -> CFDictionary? {
     guard index >= 0 && index < CGImageSourceGetCount(source) else { return nil }
-    nashiUnimplemented("CGImageSourceCopyPropertiesAtIndex")
+    guard let type = source.type, type == "public.png" || type == "public.jpeg" else {
+        nashiUnimplemented("CGImageSourceCopyPropertiesAtIndex")
+    }
+    return sourceImageProperties(source.data, type: type, index: index, factor: subsampleFactor(options, type: type))
+}
+
+// U29: the factor is a power of two, at most eight for JPEG.
+private func subsampleFactor(_ options: CFDictionary?, type: CFString?) -> Int {
+    let requested = options?[kCGImageSourceSubsampleFactor] as? Int ?? 1
+    let factor = requested < 2 ? 1 : 1 << (Int.bitWidth - 1 - requested.leadingZeroBitCount)
+    return type == "public.jpeg" ? min(8, factor) : factor
 }
 public func CGImageSourceCreateThumbnailAtIndex(_ source: CGImageSource, _ index: Int, _ options: CFDictionary?) -> CGImage? {
     guard index >= 0 && index < CGImageSourceGetCount(source) else { return nil }
@@ -244,10 +254,8 @@ public func CGImageSourceCreateThumbnailAtIndex(_ source: CGImageSource, _ index
 public func CGImageSourceCreateImageAtIndex(_ source: CGImageSource, _ index: Int, _ options: CFDictionary?) -> CGImage? {
     guard index >= 0 && index < CGImageSourceGetCount(source) else { return nil }
     let shouldCache = options?[kCGImageSourceShouldCache] as? Bool ?? true
-    let requested = options?[kCGImageSourceSubsampleFactor] as? Int ?? 1
-    let factor = requested < 2 ? 1 : 1 << (Int.bitWidth - 1 - requested.leadingZeroBitCount)
     // U29: GIF and WebP are not subsampled.
-    let supportedFactor = source.animation != nil ? 1 : source.type == "public.jpeg" ? min(8, factor) : factor
+    let supportedFactor = source.animation != nil ? 1 : subsampleFactor(options, type: source.type)
     if shouldCache, let cached = source.cached[index]?[supportedFactor] { return cached }
     let image: CGImage?
     if source.type == "public.png", let animation = PNGAnimation(source.data) {
@@ -331,14 +339,7 @@ func sourceCanvasImage(_ canvas: CFData, width: Int, height: Int, opaque: Bool) 
 
 // Shared metadata lookup for UIKit's PNG and JPEG initialization (UIImage memo U7).
 package func nashiImageSourceOrientation(_ source: CGImageSource) -> UInt32 {
-    source.data.withUnsafeBytes { bytes in
-        let base = bytes.bindMemory(to: UInt8.self).baseAddress
-        switch source.type {
-        case "public.png": return nashi_png_orientation(base, bytes.count)
-        case "public.jpeg": return nashi_jpeg_orientation(base, bytes.count)
-        default: return 0
-        }
-    }
+    UInt32(sourceExifOrientation(source.data, type: source.type))
 }
 
 // UIImage accepts JPEGs whose scan data ends early (UIImage memo U8).

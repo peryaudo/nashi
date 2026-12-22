@@ -13,10 +13,13 @@ struct PNGAnimation {
         let y: Int
         let disposal: UInt8
         let blend: UInt8
+        /// Seconds, as the frame control states them.
+        let delay: Double
         var compressed: [CFData] = []
     }
     let width: Int
     let height: Int
+    let loopCount: Int
     private let header: CFData
     private let sharedChunks: CFData
     private let separateDefault: Bool
@@ -34,6 +37,7 @@ struct PNGAnimation {
         var shared = CFData()
         var frames: [Frame] = []
         var animated = false
+        var loopCount = 0
         var sawImageData = false
         var separateDefault = false
         chunks: while offset <= data.count - 12 {
@@ -47,11 +51,16 @@ struct PNGAnimation {
                 header = body
             case "acTL":
                 animated = length == 8
+                if animated { loopCount = Self.integer(body, 4) }
             case "fcTL":
                 guard animated, length == 26 else { return nil }
+                // U20: a denominator of zero counts hundredths of a second.
+                let numerator = Int(body[20]) << 8 | Int(body[21])
+                let denominator = Int(body[22]) << 8 | Int(body[23])
                 frames.append(Frame(width: Self.integer(body, 4), height: Self.integer(body, 8),
                                     x: Self.integer(body, 12), y: Self.integer(body, 16),
-                                    disposal: body[24], blend: body[25]))
+                                    disposal: body[24], blend: body[25],
+                                    delay: Double(numerator) / Double(denominator == 0 ? 100 : denominator)))
             case "IDAT":
                 sawImageData = true
                 if frames.isEmpty { separateDefault = true }
@@ -75,6 +84,7 @@ struct PNGAnimation {
         }) else { return nil }
         width = canvasWidth
         height = canvasHeight
+        self.loopCount = loopCount
         self.header = header
         sharedChunks = shared
         self.frames = frames
@@ -107,12 +117,16 @@ struct PNGAnimation {
         return data
     }
 
+    // U27: when the default image is separate, index zero selects
+    // the second animation frame if there is one. Other indices retain
+    // their encoded animation index.
+    func frameIndex(_ index: Int) -> Int {
+        separateDefault ? max(index, min(1, frames.count - 1)) : index
+    }
+
     func image(at index: Int) -> CGImage? {
         guard frames.indices.contains(index) else { return nil }
-        // U27: when the default image is separate, index zero selects
-        // the second animation frame if there is one. Other indices retain
-        // their encoded animation index.
-        let frameIndex = separateDefault ? max(index, min(1, frames.count - 1)) : index
+        let frameIndex = frameIndex(index)
         let (row, rowOverflow) = width.multipliedReportingOverflow(by: 4)
         let (size, sizeOverflow) = row.multipliedReportingOverflow(by: height)
         guard !rowOverflow, !sizeOverflow else { return nil }
