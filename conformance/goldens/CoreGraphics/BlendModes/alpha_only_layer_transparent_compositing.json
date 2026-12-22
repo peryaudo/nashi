@@ -1,0 +1,668 @@
+{
+  "probe": "CoreGraphics/BlendModes/alpha_only_layer_transparent_compositing",
+  "records": [
+    {
+      "key": "clear clear premultiplied destination 25 single",
+      "kind": "sample",
+      "value": [0.25098, 0.0]
+    },
+    {
+      "key": "clear clear premultiplied destination 25 tiled",
+      "kind": "sample",
+      "value": [0.25098, 0.0]
+    },
+    {
+      "key": "clear clear premultiplied destination 50 single",
+      "kind": "sample",
+      "value": [0.501961, 0.0]
+    },
+    {
+      "key": "clear clear premultiplied destination 50 tiled",
+      "kind": "sample",
+      "value": [0.501961, 0.0]
+    },
+    {
+      "key": "clear clear premultiplied destination 75 single",
+      "kind": "sample",
+      "value": [0.74902, 0.0]
+    },
+    {
+      "key": "clear clear premultiplied destination 75 tiled",
+      "kind": "sample",
+      "value": [0.74902, 0.0]
+    },
+    {
+      "key": "sourceIn clear premultiplied destination 25 single",
+      "kind": "sample",
+      "value": [0.25098, 0.0]
+    },
+    {
+      "key": "sourceIn clear premultiplied destination 25 tiled",
+      "kind": "sample",
+      "value": [0.25098, 0.0]
+    },
+    {
+      "key": "sourceIn clear premultiplied destination 50 single",
+      "kind": "sample",
+      "value": [0.501961, 0.0]
+    },
+    {
+      "key": "sourceIn clear premultiplied destination 50 tiled",
+      "kind": "sample",
+      "value": [0.501961, 0.0]
+    },
+    {
+      "key": "sourceIn clear premultiplied destination 75 single",
+      "kind": "sample",
+      "value": [0.74902, 0.0]
+    },
+    {
+      "key": "sourceIn clear premultiplied destination 75 tiled",
+      "kind": "sample",
+      "value": [0.74902, 0.0]
+    },
+    {
+      "key": "sourceOut clear premultiplied destination 25 single",
+      "kind": "sample",
+      "value": [0.25098, 0.0]
+    },
+    {
+      "key": "sourceOut clear premultiplied destination 25 tiled",
+      "kind": "sample",
+      "value": [0.25098, 0.0]
+    },
+    {
+      "key": "sourceOut clear premultiplied destination 50 single",
+      "kind": "sample",
+      "value": [0.501961, 0.0]
+    },
+    {
+      "key": "sourceOut clear premultiplied destination 50 tiled",
+      "kind": "sample",
+      "value": [0.501961, 0.0]
+    },
+    {
+      "key": "sourceOut clear premultiplied destination 75 single",
+      "kind": "sample",
+      "value": [0.74902, 0.0]
+    },
+    {
+      "key": "sourceOut clear premultiplied destination 75 tiled",
+      "kind": "sample",
+      "value": [0.74902, 0.0]
+    },
+    {
+      "key": "sourceAtop clear premultiplied destination 25 single",
+      "kind": "sample",
+      "value": [0.25098, 0.25098]
+    },
+    {
+      "key": "sourceAtop clear premultiplied destination 25 tiled",
+      "kind": "sample",
+      "value": [0.25098, 0.0]
+    },
+    {
+      "key": "sourceAtop clear premultiplied destination 50 single",
+      "kind": "sample",
+      "value": [0.501961, 0.501961]
+    },
+    {
+      "key": "sourceAtop clear premultiplied destination 50 tiled",
+      "kind": "sample",
+      "value": [0.501961, 0.0]
+    },
+    {
+      "key": "sourceAtop clear premultiplied destination 75 single",
+      "kind": "sample",
+      "value": [0.74902, 0.74902]
+    },
+    {
+      "key": "sourceAtop clear premultiplied destination 75 tiled",
+      "kind": "sample",
+      "value": [0.74902, 0.0]
+    },
+    {
+      "key": "destinationOver clear premultiplied destination 25 single",
+      "kind": "sample",
+      "value": [0.25098, 0.25098]
+    },
+    {
+      "key": "destinationOver clear premultiplied destination 25 tiled",
+      "kind": "sample",
+      "value": [0.25098, 0.25098]
+    },
+    {
+      "key": "destinationOver clear premultiplied destination 50 single",
+      "kind": "sample",
+      "value": [0.501961, 0.501961]
+    },
+    {
+      "key": "destinationOver clear premultiplied destination 50 tiled",
+      "kind": "sample",
+      "value": [0.501961, 0.501961]
+    },
+    {
+      "key": "destinationOver clear premultiplied destination 75 single",
+      "kind": "sample",
+      "value": [0.74902, 0.74902]
+    },
+    {
+      "key": "destinationOver clear premultiplied destination 75 tiled",
+      "kind": "sample",
+      "value": [0.74902, 0.74902]
+    },
+    {
+      "key": "destinationIn clear premultiplied destination 25 single",
+      "kind": "sample",
+      "value": [0.25098, 0.0]
+    },
+    {
+      "key": "destinationIn clear premultiplied destination 25 tiled",
+      "kind": "sample",
+      "value": [0.25098, 0.25098]
+    },
+    {
+      "key": "destinationIn clear premultiplied destination 50 single",
+      "kind": "sample",
+      "value": [0.501961, 0.0]
+    },
+    {
+      "key": "destinationIn clear premultiplied destination 50 tiled",
+      "kind": "sample",
+      "value": [0.501961, 0.501961]
+    },
+    {
+      "key": "destinationIn clear premultiplied destination 75 single",
+      "kind": "sample",
+      "value": [0.74902, 0.0]
+    },
+    {
+      "key": "destinationIn clear premultiplied destination 75 tiled",
+      "kind": "sample",
+      "value": [0.74902, 0.74902]
+    },
+    {
+      "key": "destinationOut clear premultiplied destination 25 single",
+      "kind": "sample",
+      "value": [0.25098, 0.25098]
+    },
+    {
+      "key": "destinationOut clear premultiplied destination 25 tiled",
+      "kind": "sample",
+      "value": [0.25098, 0.0]
+    },
+    {
+      "key": "destinationOut clear premultiplied destination 50 single",
+      "kind": "sample",
+      "value": [0.501961, 0.501961]
+    },
+    {
+      "key": "destinationOut clear premultiplied destination 50 tiled",
+      "kind": "sample",
+      "value": [0.501961, 0.0]
+    },
+    {
+      "key": "destinationOut clear premultiplied destination 75 single",
+      "kind": "sample",
+      "value": [0.74902, 0.74902]
+    },
+    {
+      "key": "destinationOut clear premultiplied destination 75 tiled",
+      "kind": "sample",
+      "value": [0.74902, 0.0]
+    },
+    {
+      "key": "destinationAtop clear premultiplied destination 25 single",
+      "kind": "sample",
+      "value": [0.25098, 0.0]
+    },
+    {
+      "key": "destinationAtop clear premultiplied destination 25 tiled",
+      "kind": "sample",
+      "value": [0.25098, 0.25098]
+    },
+    {
+      "key": "destinationAtop clear premultiplied destination 50 single",
+      "kind": "sample",
+      "value": [0.501961, 0.0]
+    },
+    {
+      "key": "destinationAtop clear premultiplied destination 50 tiled",
+      "kind": "sample",
+      "value": [0.501961, 0.501961]
+    },
+    {
+      "key": "destinationAtop clear premultiplied destination 75 single",
+      "kind": "sample",
+      "value": [0.74902, 0.0]
+    },
+    {
+      "key": "destinationAtop clear premultiplied destination 75 tiled",
+      "kind": "sample",
+      "value": [0.74902, 0.74902]
+    },
+    {
+      "key": "xor clear premultiplied destination 25 single",
+      "kind": "sample",
+      "value": [0.25098, 0.25098]
+    },
+    {
+      "key": "xor clear premultiplied destination 25 tiled",
+      "kind": "sample",
+      "value": [0.25098, 0.0]
+    },
+    {
+      "key": "xor clear premultiplied destination 50 single",
+      "kind": "sample",
+      "value": [0.501961, 0.501961]
+    },
+    {
+      "key": "xor clear premultiplied destination 50 tiled",
+      "kind": "sample",
+      "value": [0.501961, 0.0]
+    },
+    {
+      "key": "xor clear premultiplied destination 75 single",
+      "kind": "sample",
+      "value": [0.74902, 0.74902]
+    },
+    {
+      "key": "xor clear premultiplied destination 75 tiled",
+      "kind": "sample",
+      "value": [0.74902, 0.0]
+    },
+    {
+      "key": "plusDarker clear premultiplied destination 25 single",
+      "kind": "sample",
+      "value": [0.25098, 0.25098]
+    },
+    {
+      "key": "plusDarker clear premultiplied destination 25 tiled",
+      "kind": "sample",
+      "value": [0.25098, 0.25098]
+    },
+    {
+      "key": "plusDarker clear premultiplied destination 50 single",
+      "kind": "sample",
+      "value": [0.501961, 0.501961]
+    },
+    {
+      "key": "plusDarker clear premultiplied destination 50 tiled",
+      "kind": "sample",
+      "value": [0.501961, 0.501961]
+    },
+    {
+      "key": "plusDarker clear premultiplied destination 75 single",
+      "kind": "sample",
+      "value": [0.74902, 0.74902]
+    },
+    {
+      "key": "plusDarker clear premultiplied destination 75 tiled",
+      "kind": "sample",
+      "value": [0.74902, 0.74902]
+    },
+    {
+      "key": "plusLighter clear premultiplied destination 25 single",
+      "kind": "sample",
+      "value": [0.25098, 0.25098]
+    },
+    {
+      "key": "plusLighter clear premultiplied destination 25 tiled",
+      "kind": "sample",
+      "value": [0.25098, 0.25098]
+    },
+    {
+      "key": "plusLighter clear premultiplied destination 50 single",
+      "kind": "sample",
+      "value": [0.501961, 0.501961]
+    },
+    {
+      "key": "plusLighter clear premultiplied destination 50 tiled",
+      "kind": "sample",
+      "value": [0.501961, 0.501961]
+    },
+    {
+      "key": "plusLighter clear premultiplied destination 75 single",
+      "kind": "sample",
+      "value": [0.74902, 0.74902]
+    },
+    {
+      "key": "plusLighter clear premultiplied destination 75 tiled",
+      "kind": "sample",
+      "value": [0.74902, 0.74902]
+    },
+    {
+      "key": "clear clear straight destination 25 single",
+      "kind": "sample",
+      "value": [0.25098, 0.0]
+    },
+    {
+      "key": "clear clear straight destination 25 tiled",
+      "kind": "sample",
+      "value": [0.25098, 0.0]
+    },
+    {
+      "key": "clear clear straight destination 50 single",
+      "kind": "sample",
+      "value": [0.501961, 0.0]
+    },
+    {
+      "key": "clear clear straight destination 50 tiled",
+      "kind": "sample",
+      "value": [0.501961, 0.0]
+    },
+    {
+      "key": "clear clear straight destination 75 single",
+      "kind": "sample",
+      "value": [0.74902, 0.0]
+    },
+    {
+      "key": "clear clear straight destination 75 tiled",
+      "kind": "sample",
+      "value": [0.74902, 0.0]
+    },
+    {
+      "key": "sourceIn clear straight destination 25 single",
+      "kind": "sample",
+      "value": [0.25098, 0.0]
+    },
+    {
+      "key": "sourceIn clear straight destination 25 tiled",
+      "kind": "sample",
+      "value": [0.25098, 0.0]
+    },
+    {
+      "key": "sourceIn clear straight destination 50 single",
+      "kind": "sample",
+      "value": [0.501961, 0.0]
+    },
+    {
+      "key": "sourceIn clear straight destination 50 tiled",
+      "kind": "sample",
+      "value": [0.501961, 0.0]
+    },
+    {
+      "key": "sourceIn clear straight destination 75 single",
+      "kind": "sample",
+      "value": [0.74902, 0.0]
+    },
+    {
+      "key": "sourceIn clear straight destination 75 tiled",
+      "kind": "sample",
+      "value": [0.74902, 0.0]
+    },
+    {
+      "key": "sourceOut clear straight destination 25 single",
+      "kind": "sample",
+      "value": [0.25098, 0.0]
+    },
+    {
+      "key": "sourceOut clear straight destination 25 tiled",
+      "kind": "sample",
+      "value": [0.25098, 0.0]
+    },
+    {
+      "key": "sourceOut clear straight destination 50 single",
+      "kind": "sample",
+      "value": [0.501961, 0.0]
+    },
+    {
+      "key": "sourceOut clear straight destination 50 tiled",
+      "kind": "sample",
+      "value": [0.501961, 0.0]
+    },
+    {
+      "key": "sourceOut clear straight destination 75 single",
+      "kind": "sample",
+      "value": [0.74902, 0.0]
+    },
+    {
+      "key": "sourceOut clear straight destination 75 tiled",
+      "kind": "sample",
+      "value": [0.74902, 0.0]
+    },
+    {
+      "key": "sourceAtop clear straight destination 25 single",
+      "kind": "sample",
+      "value": [0.25098, 0.25098]
+    },
+    {
+      "key": "sourceAtop clear straight destination 25 tiled",
+      "kind": "sample",
+      "value": [0.25098, 0.0]
+    },
+    {
+      "key": "sourceAtop clear straight destination 50 single",
+      "kind": "sample",
+      "value": [0.501961, 0.501961]
+    },
+    {
+      "key": "sourceAtop clear straight destination 50 tiled",
+      "kind": "sample",
+      "value": [0.501961, 0.0]
+    },
+    {
+      "key": "sourceAtop clear straight destination 75 single",
+      "kind": "sample",
+      "value": [0.74902, 0.74902]
+    },
+    {
+      "key": "sourceAtop clear straight destination 75 tiled",
+      "kind": "sample",
+      "value": [0.74902, 0.0]
+    },
+    {
+      "key": "destinationOver clear straight destination 25 single",
+      "kind": "sample",
+      "value": [0.25098, 0.25098]
+    },
+    {
+      "key": "destinationOver clear straight destination 25 tiled",
+      "kind": "sample",
+      "value": [0.25098, 0.25098]
+    },
+    {
+      "key": "destinationOver clear straight destination 50 single",
+      "kind": "sample",
+      "value": [0.501961, 0.501961]
+    },
+    {
+      "key": "destinationOver clear straight destination 50 tiled",
+      "kind": "sample",
+      "value": [0.501961, 0.501961]
+    },
+    {
+      "key": "destinationOver clear straight destination 75 single",
+      "kind": "sample",
+      "value": [0.74902, 0.74902]
+    },
+    {
+      "key": "destinationOver clear straight destination 75 tiled",
+      "kind": "sample",
+      "value": [0.74902, 0.74902]
+    },
+    {
+      "key": "destinationIn clear straight destination 25 single",
+      "kind": "sample",
+      "value": [0.25098, 0.0]
+    },
+    {
+      "key": "destinationIn clear straight destination 25 tiled",
+      "kind": "sample",
+      "value": [0.25098, 0.25098]
+    },
+    {
+      "key": "destinationIn clear straight destination 50 single",
+      "kind": "sample",
+      "value": [0.501961, 0.0]
+    },
+    {
+      "key": "destinationIn clear straight destination 50 tiled",
+      "kind": "sample",
+      "value": [0.501961, 0.501961]
+    },
+    {
+      "key": "destinationIn clear straight destination 75 single",
+      "kind": "sample",
+      "value": [0.74902, 0.0]
+    },
+    {
+      "key": "destinationIn clear straight destination 75 tiled",
+      "kind": "sample",
+      "value": [0.74902, 0.74902]
+    },
+    {
+      "key": "destinationOut clear straight destination 25 single",
+      "kind": "sample",
+      "value": [0.25098, 0.25098]
+    },
+    {
+      "key": "destinationOut clear straight destination 25 tiled",
+      "kind": "sample",
+      "value": [0.25098, 0.0]
+    },
+    {
+      "key": "destinationOut clear straight destination 50 single",
+      "kind": "sample",
+      "value": [0.501961, 0.501961]
+    },
+    {
+      "key": "destinationOut clear straight destination 50 tiled",
+      "kind": "sample",
+      "value": [0.501961, 0.0]
+    },
+    {
+      "key": "destinationOut clear straight destination 75 single",
+      "kind": "sample",
+      "value": [0.74902, 0.74902]
+    },
+    {
+      "key": "destinationOut clear straight destination 75 tiled",
+      "kind": "sample",
+      "value": [0.74902, 0.0]
+    },
+    {
+      "key": "destinationAtop clear straight destination 25 single",
+      "kind": "sample",
+      "value": [0.25098, 0.0]
+    },
+    {
+      "key": "destinationAtop clear straight destination 25 tiled",
+      "kind": "sample",
+      "value": [0.25098, 0.25098]
+    },
+    {
+      "key": "destinationAtop clear straight destination 50 single",
+      "kind": "sample",
+      "value": [0.501961, 0.0]
+    },
+    {
+      "key": "destinationAtop clear straight destination 50 tiled",
+      "kind": "sample",
+      "value": [0.501961, 0.501961]
+    },
+    {
+      "key": "destinationAtop clear straight destination 75 single",
+      "kind": "sample",
+      "value": [0.74902, 0.0]
+    },
+    {
+      "key": "destinationAtop clear straight destination 75 tiled",
+      "kind": "sample",
+      "value": [0.74902, 0.74902]
+    },
+    {
+      "key": "xor clear straight destination 25 single",
+      "kind": "sample",
+      "value": [0.25098, 0.25098]
+    },
+    {
+      "key": "xor clear straight destination 25 tiled",
+      "kind": "sample",
+      "value": [0.25098, 0.0]
+    },
+    {
+      "key": "xor clear straight destination 50 single",
+      "kind": "sample",
+      "value": [0.501961, 0.501961]
+    },
+    {
+      "key": "xor clear straight destination 50 tiled",
+      "kind": "sample",
+      "value": [0.501961, 0.0]
+    },
+    {
+      "key": "xor clear straight destination 75 single",
+      "kind": "sample",
+      "value": [0.74902, 0.74902]
+    },
+    {
+      "key": "xor clear straight destination 75 tiled",
+      "kind": "sample",
+      "value": [0.74902, 0.0]
+    },
+    {
+      "key": "plusDarker clear straight destination 25 single",
+      "kind": "sample",
+      "value": [0.25098, 0.25098]
+    },
+    {
+      "key": "plusDarker clear straight destination 25 tiled",
+      "kind": "sample",
+      "value": [0.25098, 0.25098]
+    },
+    {
+      "key": "plusDarker clear straight destination 50 single",
+      "kind": "sample",
+      "value": [0.501961, 0.501961]
+    },
+    {
+      "key": "plusDarker clear straight destination 50 tiled",
+      "kind": "sample",
+      "value": [0.501961, 0.501961]
+    },
+    {
+      "key": "plusDarker clear straight destination 75 single",
+      "kind": "sample",
+      "value": [0.74902, 0.74902]
+    },
+    {
+      "key": "plusDarker clear straight destination 75 tiled",
+      "kind": "sample",
+      "value": [0.74902, 0.74902]
+    },
+    {
+      "key": "plusLighter clear straight destination 25 single",
+      "kind": "sample",
+      "value": [0.25098, 0.25098]
+    },
+    {
+      "key": "plusLighter clear straight destination 25 tiled",
+      "kind": "sample",
+      "value": [0.25098, 0.25098]
+    },
+    {
+      "key": "plusLighter clear straight destination 50 single",
+      "kind": "sample",
+      "value": [0.501961, 0.501961]
+    },
+    {
+      "key": "plusLighter clear straight destination 50 tiled",
+      "kind": "sample",
+      "value": [0.501961, 0.501961]
+    },
+    {
+      "key": "plusLighter clear straight destination 75 single",
+      "kind": "sample",
+      "value": [0.74902, 0.74902]
+    },
+    {
+      "key": "plusLighter clear straight destination 75 tiled",
+      "kind": "sample",
+      "value": [0.74902, 0.74902]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "bb51f6b7327f887972a7213d9742f9686584647c4549df5adb450caa71593a29"
+}

@@ -1,0 +1,248 @@
+{
+  "probe": "CoreGraphics/BlendModes/alpha_only_layer_transparent_nonseparable",
+  "records": [
+    {
+      "key": "hue clear premultiplied destination 25 single",
+      "kind": "sample",
+      "value": [0.25098, 0.25098]
+    },
+    {
+      "key": "hue clear premultiplied destination 25 tiled",
+      "kind": "sample",
+      "value": [0.25098, 0.0]
+    },
+    {
+      "key": "hue clear premultiplied destination 50 single",
+      "kind": "sample",
+      "value": [0.501961, 0.501961]
+    },
+    {
+      "key": "hue clear premultiplied destination 50 tiled",
+      "kind": "sample",
+      "value": [0.501961, 0.0]
+    },
+    {
+      "key": "hue clear premultiplied destination 75 single",
+      "kind": "sample",
+      "value": [0.74902, 0.74902]
+    },
+    {
+      "key": "hue clear premultiplied destination 75 tiled",
+      "kind": "sample",
+      "value": [0.74902, 0.0]
+    },
+    {
+      "key": "saturation clear premultiplied destination 25 single",
+      "kind": "sample",
+      "value": [0.25098, 0.25098]
+    },
+    {
+      "key": "saturation clear premultiplied destination 25 tiled",
+      "kind": "sample",
+      "value": [0.25098, 0.0]
+    },
+    {
+      "key": "saturation clear premultiplied destination 50 single",
+      "kind": "sample",
+      "value": [0.501961, 0.501961]
+    },
+    {
+      "key": "saturation clear premultiplied destination 50 tiled",
+      "kind": "sample",
+      "value": [0.501961, 0.0]
+    },
+    {
+      "key": "saturation clear premultiplied destination 75 single",
+      "kind": "sample",
+      "value": [0.74902, 0.74902]
+    },
+    {
+      "key": "saturation clear premultiplied destination 75 tiled",
+      "kind": "sample",
+      "value": [0.74902, 0.0]
+    },
+    {
+      "key": "color clear premultiplied destination 25 single",
+      "kind": "sample",
+      "value": [0.25098, 0.25098]
+    },
+    {
+      "key": "color clear premultiplied destination 25 tiled",
+      "kind": "sample",
+      "value": [0.25098, 0.0]
+    },
+    {
+      "key": "color clear premultiplied destination 50 single",
+      "kind": "sample",
+      "value": [0.501961, 0.501961]
+    },
+    {
+      "key": "color clear premultiplied destination 50 tiled",
+      "kind": "sample",
+      "value": [0.501961, 0.0]
+    },
+    {
+      "key": "color clear premultiplied destination 75 single",
+      "kind": "sample",
+      "value": [0.74902, 0.74902]
+    },
+    {
+      "key": "color clear premultiplied destination 75 tiled",
+      "kind": "sample",
+      "value": [0.74902, 0.0]
+    },
+    {
+      "key": "luminosity clear premultiplied destination 25 single",
+      "kind": "sample",
+      "value": [0.25098, 0.25098]
+    },
+    {
+      "key": "luminosity clear premultiplied destination 25 tiled",
+      "kind": "sample",
+      "value": [0.25098, 0.0]
+    },
+    {
+      "key": "luminosity clear premultiplied destination 50 single",
+      "kind": "sample",
+      "value": [0.501961, 0.501961]
+    },
+    {
+      "key": "luminosity clear premultiplied destination 50 tiled",
+      "kind": "sample",
+      "value": [0.501961, 0.0]
+    },
+    {
+      "key": "luminosity clear premultiplied destination 75 single",
+      "kind": "sample",
+      "value": [0.74902, 0.74902]
+    },
+    {
+      "key": "luminosity clear premultiplied destination 75 tiled",
+      "kind": "sample",
+      "value": [0.74902, 0.0]
+    },
+    {
+      "key": "hue clear straight destination 25 single",
+      "kind": "sample",
+      "value": [0.25098, 0.25098]
+    },
+    {
+      "key": "hue clear straight destination 25 tiled",
+      "kind": "sample",
+      "value": [0.25098, 0.0]
+    },
+    {
+      "key": "hue clear straight destination 50 single",
+      "kind": "sample",
+      "value": [0.501961, 0.501961]
+    },
+    {
+      "key": "hue clear straight destination 50 tiled",
+      "kind": "sample",
+      "value": [0.501961, 0.0]
+    },
+    {
+      "key": "hue clear straight destination 75 single",
+      "kind": "sample",
+      "value": [0.74902, 0.74902]
+    },
+    {
+      "key": "hue clear straight destination 75 tiled",
+      "kind": "sample",
+      "value": [0.74902, 0.0]
+    },
+    {
+      "key": "saturation clear straight destination 25 single",
+      "kind": "sample",
+      "value": [0.25098, 0.25098]
+    },
+    {
+      "key": "saturation clear straight destination 25 tiled",
+      "kind": "sample",
+      "value": [0.25098, 0.0]
+    },
+    {
+      "key": "saturation clear straight destination 50 single",
+      "kind": "sample",
+      "value": [0.501961, 0.501961]
+    },
+    {
+      "key": "saturation clear straight destination 50 tiled",
+      "kind": "sample",
+      "value": [0.501961, 0.0]
+    },
+    {
+      "key": "saturation clear straight destination 75 single",
+      "kind": "sample",
+      "value": [0.74902, 0.74902]
+    },
+    {
+      "key": "saturation clear straight destination 75 tiled",
+      "kind": "sample",
+      "value": [0.74902, 0.0]
+    },
+    {
+      "key": "color clear straight destination 25 single",
+      "kind": "sample",
+      "value": [0.25098, 0.25098]
+    },
+    {
+      "key": "color clear straight destination 25 tiled",
+      "kind": "sample",
+      "value": [0.25098, 0.0]
+    },
+    {
+      "key": "color clear straight destination 50 single",
+      "kind": "sample",
+      "value": [0.501961, 0.501961]
+    },
+    {
+      "key": "color clear straight destination 50 tiled",
+      "kind": "sample",
+      "value": [0.501961, 0.0]
+    },
+    {
+      "key": "color clear straight destination 75 single",
+      "kind": "sample",
+      "value": [0.74902, 0.74902]
+    },
+    {
+      "key": "color clear straight destination 75 tiled",
+      "kind": "sample",
+      "value": [0.74902, 0.0]
+    },
+    {
+      "key": "luminosity clear straight destination 25 single",
+      "kind": "sample",
+      "value": [0.25098, 0.25098]
+    },
+    {
+      "key": "luminosity clear straight destination 25 tiled",
+      "kind": "sample",
+      "value": [0.25098, 0.0]
+    },
+    {
+      "key": "luminosity clear straight destination 50 single",
+      "kind": "sample",
+      "value": [0.501961, 0.501961]
+    },
+    {
+      "key": "luminosity clear straight destination 50 tiled",
+      "kind": "sample",
+      "value": [0.501961, 0.0]
+    },
+    {
+      "key": "luminosity clear straight destination 75 single",
+      "kind": "sample",
+      "value": [0.74902, 0.74902]
+    },
+    {
+      "key": "luminosity clear straight destination 75 tiled",
+      "kind": "sample",
+      "value": [0.74902, 0.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "244b7dd3eae98166888500fe383f2d06ec0756e79403c1897f514d489dbbbd4f"
+}

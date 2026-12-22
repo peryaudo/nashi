@@ -1,0 +1,128 @@
+{
+  "probe": "CoreGraphics/BlendModes/dunlin_across_mudflat",
+  "records": [
+    {
+      "key": "exclusion hollow destination 40 single",
+      "kind": "sample",
+      "value": [0.4, 0.4]
+    },
+    {
+      "key": "exclusion hollow destination 40 tiled",
+      "kind": "sample",
+      "value": [0.4, 0.0]
+    },
+    {
+      "key": "exclusion hollow destination 90 single",
+      "kind": "sample",
+      "value": [0.901961, 0.901961]
+    },
+    {
+      "key": "exclusion hollow destination 90 tiled",
+      "kind": "sample",
+      "value": [0.901961, 0.0]
+    },
+    {
+      "key": "sourceAtop hollow destination 40 single",
+      "kind": "sample",
+      "value": [0.4, 0.4]
+    },
+    {
+      "key": "sourceAtop hollow destination 40 tiled",
+      "kind": "sample",
+      "value": [0.4, 0.0]
+    },
+    {
+      "key": "sourceAtop hollow destination 90 single",
+      "kind": "sample",
+      "value": [0.901961, 0.901961]
+    },
+    {
+      "key": "sourceAtop hollow destination 90 tiled",
+      "kind": "sample",
+      "value": [0.901961, 0.0]
+    },
+    {
+      "key": "saturation hollow destination 40 single",
+      "kind": "sample",
+      "value": [0.4, 0.4]
+    },
+    {
+      "key": "saturation hollow destination 40 tiled",
+      "kind": "sample",
+      "value": [0.4, 0.0]
+    },
+    {
+      "key": "saturation hollow destination 90 single",
+      "kind": "sample",
+      "value": [0.901961, 0.901961]
+    },
+    {
+      "key": "saturation hollow destination 90 tiled",
+      "kind": "sample",
+      "value": [0.901961, 0.0]
+    },
+    {
+      "key": "exclusion vacant destination 40 single",
+      "kind": "sample",
+      "value": [0.4, 0.4]
+    },
+    {
+      "key": "exclusion vacant destination 40 tiled",
+      "kind": "sample",
+      "value": [0.4, 0.0]
+    },
+    {
+      "key": "exclusion vacant destination 90 single",
+      "kind": "sample",
+      "value": [0.901961, 0.901961]
+    },
+    {
+      "key": "exclusion vacant destination 90 tiled",
+      "kind": "sample",
+      "value": [0.901961, 0.0]
+    },
+    {
+      "key": "sourceAtop vacant destination 40 single",
+      "kind": "sample",
+      "value": [0.4, 0.4]
+    },
+    {
+      "key": "sourceAtop vacant destination 40 tiled",
+      "kind": "sample",
+      "value": [0.4, 0.0]
+    },
+    {
+      "key": "sourceAtop vacant destination 90 single",
+      "kind": "sample",
+      "value": [0.901961, 0.901961]
+    },
+    {
+      "key": "sourceAtop vacant destination 90 tiled",
+      "kind": "sample",
+      "value": [0.901961, 0.0]
+    },
+    {
+      "key": "saturation vacant destination 40 single",
+      "kind": "sample",
+      "value": [0.4, 0.4]
+    },
+    {
+      "key": "saturation vacant destination 40 tiled",
+      "kind": "sample",
+      "value": [0.4, 0.0]
+    },
+    {
+      "key": "saturation vacant destination 90 single",
+      "kind": "sample",
+      "value": [0.901961, 0.901961]
+    },
+    {
+      "key": "saturation vacant destination 90 tiled",
+      "kind": "sample",
+      "value": [0.901961, 0.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a15378ba4f1f82a50d203d5d2998548ffa7474294830556a31aa2228cc10592b"
+}
