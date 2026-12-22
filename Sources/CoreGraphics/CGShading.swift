@@ -183,12 +183,15 @@ public final class CGShading: Hashable {
             if let domain {
                 input = min(domain[1], max(domain[0], domain[0] + input * (domain[1] - domain[0])))
             }
-            let output = function(input)
-            guard output.allSatisfy(\.isFinite) else { nashiUnimplemented(member) }
-            return output
+            return function(input)
         }
         var values = (0...Int(cells.count) + 1).map { value(cells.center(ofCell: Double($0))) }
-        values.append(value(0))
+        let atStart = value(0)
+        // Where the function has no finite color beyond an end, the extension
+        // takes the color at the boundary.
+        if !values[0].allSatisfy(\.isFinite) { values[0] = atStart }
+        if !values[values.count - 1].allSatisfy(\.isFinite) { values[values.count - 1] = value(1) }
+        values.append(atStart)
         let colors = ShadingColors(cells: cells, values: values)
         kept = Kept(context: context, space: key, colors: colors)
         return colors
@@ -223,16 +226,21 @@ public final class CGShading: Hashable {
             guard let t, extensions.location(t) != nil else { return nil }
             return t
         }
+        func color(_ t: Double) -> [CGFloat] {
+            let value = colors[t]
+            guard value.allSatisfy(\.isFinite) else { nashiUnimplemented(member) }
+            return value
+        }
         if context.drawingPixelBytes == 16 {
             context.paintFloatComponents(member: member) { point in
-                parameter(point).map { context.rampColor(colors[$0], in: space, member: member) }
+                parameter(point).map { context.rampColor(color($0), in: space, member: member) }
             }
             return
         }
         var sources: [[CGFloat]: BlendPixel] = [:]
         context.paintSources { point in
             guard let t = parameter(point) else { return nil }
-            let value = colors[t]
+            let value = color(t)
             if let known = sources[value] { return known }
             let source = context.pixel(value, in: space, member: member)
             sources[value] = source

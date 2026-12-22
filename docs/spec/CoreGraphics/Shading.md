@@ -369,7 +369,8 @@ From the observations above; each choice the goldens do not decide is listed und
 - A ramp is cut into the cells of Gradients.md U15, counted from its device length. The colors are
   the function's outputs at the cell centers, at the centers of one cell beyond each end (the color
   of that extension) and at parameter 0. The domain maps and clips the parameter, so a domain gives
-  its bounds at the ends and no domain goes slightly beyond them (U17–U19).
+  its bounds at the ends and no domain goes slightly beyond them (U17–U19). Where the function has
+  no finite color at the cell beyond an end, that extension takes the color at the boundary (D13).
 - The colors are kept while the context that evaluated them lives, for destinations of the same
   space, with device RGB and sRGB counted as one (U20/U22).
 - Negative radii act as their absolute values (`negative_start`, `negative_end`), as in Gradients.md U27.
@@ -382,7 +383,7 @@ Nashi's own traps for what is not determined; no oracle run ended a process here
 
 - `drawShading(_:)`: a content headroom above 1; other than one input; other than one output per
   color component and one for alpha; a domain that is reversed or not finite; an output that is not
-  finite; a ramp of more than 1048576 cells; a half-float destination; in a 32-bit destination, a
+  finite for a color a pixel takes; a ramp of more than 1048576 cells; a half-float destination; in a 32-bit destination, a
   blend mode other than normal and copy.
 - `CGShading.init`: a space whose model is not RGB or monochrome, or whose component range is unknown.
 - `CGContext.makeImage()` of a 32-bit floating-point bitmap.
