@@ -39,6 +39,11 @@ At most the probes of the first review round cover these. Such probes may fail o
 
 - The large-title row in the first app's `flag` recording in [first-app-trees.md](../../first-app-trees.md) has frame (0, 132, 402, 52) and remains unverified on the target.
 
+## Drawing
+
+- Open, not verified against the oracle: the corners, the dimming and the state after dismissal. The `drawn_*` probes of the [memo](../../spec/SwiftUI/Sheet.md#drawing) have no goldens yet. Where the
+  offscreen drawing turns out not to show the corner or the dimming, that part stays undrawn.
+
 ## The first app's pushed screens
 
 Of `tools/app-scenario clean-architecture-swiftui`, `country` matches, `back` is in [Searchable](Searchable.md#the-first-apps-later-steps), and these remain:

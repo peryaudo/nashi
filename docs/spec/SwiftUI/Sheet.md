@@ -137,6 +137,18 @@ presenter and the whole sheet, in the light and the dark style:
 - W4. Whether the sheet's own color is unchanged inside it.
 - W5. Whether after the dismissal every one of these points has the presenter's color as before the presentation.
 
+Seven public probes draw the whole window at three pixels per point, with a presenter of sRGB (1, 0.5, 0) and a sheet of (0, 0.25, 0.75), both ignoring the safe area. They have no goldens yet.
+
+| Public scenarios | Open points |
+|---|---|
+| `drawn_corners_light`, `drawn_corners_dark` | W1 and the cut-through part of W2 |
+| `drawn_behind_light`, `drawn_behind_dark` | W2–W4: the strip above the sheet and five points inside it |
+| `drawn_dismissed_light`, `drawn_dismissed_dark` | W5: the same points before the presentation and after the dismissal |
+| `drawn_mask_control` | Whether the drawing keeps the masks of views with a known corner radius of 38, circular and continuous |
+
+For the cut, a probe walks pixel by pixel from each corner and records the distance at which the color first is nearer to the sheet's than to the corner pixel's: along the diagonal (the distance on each axis) and along the lines 1, 4, 8 and 16 points inside both edges.
+It does this instead of recording colors at fixed places on the cut, so that no anti-aliased pixel is compared by color. 0 means the corner pixel already shows the sheet, -1 that no such pixel was found. The holdout samples use other colors.
+
 ## Probe coverage
 
 The compile probe checks the omitted callback, an explicit nil callback with multiple builder children, and an explicit callback. The public behavioral probes mount in a visible window and record the window tree, controller existence, style and frame, local and outer preference frames, body counts, environment readings, and the binding and lifecycle journal after each settled step. Animations are disabled for the duration of each scenario and restored afterward, so these records describe the settled presentation rather than the transition.
