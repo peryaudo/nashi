@@ -207,15 +207,22 @@ Each names the public probe under `Foundation/TaskProgress` that shows it.
 - The number and order of key-value observing notifications: the counts at controlled points are
   what the probes compare.
 - Background sessions, redirects, authentication challenges and `.becomeDownload`.
-- U11: `progress.cancel()` on a task (quarantined). Nashi cancels the task.
-- A body without a length in 100 or more deliveries. Nashi counts one hundredth of the receiving
-  part for each and holds it below finished until the load ends. One probe with 150 deliveries,
-  reading the counts after the 1st, 99th and 120th, would settle it.
-- What makes a chunk reach the delegate before the end. Nashi passes it on when the response
-  declares a `Content-Type`. A 1-byte chunk with the header and a 600-byte chunk without it,
-  each read before the end, would tell the header from the size.
-- A completed upload or download task, or a failed task, added to a parent late. Nashi gives a
-  completed upload its sending share (95), and a failed task's progress as it stands.
+- U11: `progress.cancel()` on a task. The probe was quarantined because three oracle runs did not
+  agree, and it is discarded. Nashi cancels the task.
+
+## Awaiting an oracle answer
+
+These probes have no golden for their present source.
+
+- `data_many_deliveries`: a body without a length in 150 deliveries, read after the 1st, 99th,
+  100th, 120th and 150th and after completion. Nashi counts one hundredth of the receiving part for
+  each delivery and holds it below finished until the load ends.
+- `parent_adds_completed_task`: a completed data, upload and download task and a failed data task,
+  each added to a parent after its end, with the child's own counts read just before. Until it is
+  answered, the U16 answer above covers the data task only.
+- `Foundation/URLSession/delegate_data_before_end`: whether a 1-byte chunk with a `Content-Type`
+  and a 600-byte chunk without one, each with and without `Content-Length`, reach the delegate
+  before the load ends.
 
 ## Probes
 

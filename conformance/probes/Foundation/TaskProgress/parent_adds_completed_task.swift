@@ -147,19 +147,52 @@ private func begin_parent_adds_completed_task(_ task: URLSessionTask) -> Feed_pa
     return Feed_parent_adds_completed_task.current
 }
 
+private func key_parent_adds_completed_task(_ prefix: String, _ name: String) -> String {
+    prefix.isEmpty ? name : prefix + name.prefix(1).uppercased() + name.dropFirst()
+}
+
 func probe_Foundation_TaskProgress_parent_adds_completed_task(_ r: Recorder) {
-    let watch = Watch_parent_adds_completed_task()
-    let session = session_parent_adds_completed_task(watch)
-    let task = session.dataTask(with: url_parent_adds_completed_task())
-    guard let feed = begin_parent_adds_completed_task(task) else { r.record("started", false); session.invalidateAndCancel(); return }
-    feed.respond(1400)
-    r.record("responseArrived", await_parent_adds_completed_task(watch.responded))
-    feed.send(1400)
-    r.record("chunkArrived", await_parent_adds_completed_task(watch.delivered))
-    feed.finish()
-    r.record("completionArrived", await_parent_adds_completed_task(watch.completed, 600))
-    let parent = Progress.discreteProgress(totalUnitCount: 8)
-    parent.addChild(task.progress, withPendingUnitCount: 3)
-    note_parent_adds_completed_task(r, "parent", parent)
-    session.invalidateAndCancel()
+    var held: [Progress] = []
+    for label in ["data", "upload", "download", "failed"] {
+        // The data transfer keeps the unprefixed keys.
+        let prefix = label == "data" ? "" : label
+        let watch = Watch_parent_adds_completed_task()
+        let session = session_parent_adds_completed_task(watch)
+        let task: URLSessionTask
+        if label == "upload" {
+            var request = URLRequest(url: url_parent_adds_completed_task())
+            request.httpMethod = "POST"
+            task = session.uploadTask(with: request, from: Data(count: 300))
+        } else if label == "download" {
+            task = session.downloadTask(with: url_parent_adds_completed_task())
+        } else {
+            task = session.dataTask(with: url_parent_adds_completed_task())
+        }
+        let progress = task.progress
+        held.append(progress)
+        guard let feed = begin_parent_adds_completed_task(task) else {
+            r.record(label + "Started", false)
+            session.invalidateAndCancel()
+            continue
+        }
+        feed.respond(1400)
+        if label == "download" {
+            ProbeRunLoop.run(for: 0.02)
+        } else {
+            r.record(key_parent_adds_completed_task(prefix, "responseArrived"),
+                     await_parent_adds_completed_task(watch.responded, 150))
+        }
+        let size = label == "failed" ? 600 : 1400
+        feed.send(size)
+        r.record(key_parent_adds_completed_task(prefix, "chunkArrived"),
+                 await_parent_adds_completed_task(watch.delivered, 150))
+        if label == "failed" { feed.fail() } else { feed.finish() }
+        r.record(key_parent_adds_completed_task(prefix, "completionArrived"),
+                 await_parent_adds_completed_task(watch.completed, 200))
+        note_parent_adds_completed_task(r, label + "ChildBeforeAdding", progress)
+        let parent = Progress.discreteProgress(totalUnitCount: 8)
+        parent.addChild(progress, withPendingUnitCount: 3)
+        note_parent_adds_completed_task(r, key_parent_adds_completed_task(prefix, "parent"), parent)
+        session.invalidateAndCancel()
+    }
 }
