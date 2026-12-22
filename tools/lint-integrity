@@ -64,10 +64,12 @@ its probe, so the probes that hold the names keep them until they are next rewri
 holdout is told by its area only. Files git does not track are not read; harness/land lands none.
 """
 import ast
+import contextlib
 from collections import Counter
 import hashlib
 import importlib.machinery
 import importlib.util
+import io
 import json
 import os
 import re
@@ -188,6 +190,10 @@ class CannotCheck(Exception):
     pass
 
 
+class SyntaxFault(CannotCheck):
+    """A Swift file does not parse: a violation of that file, though it stops the checks after it."""
+
+
 def walk(top, suffixes=None):
     return walk_under(ROOT, top, suffixes)
 
@@ -226,6 +232,9 @@ def swift_decls(root, paths):
     tool = os.path.join(BUILT[0].name, "swift-decls")
     done = subprocess.run([tool] + paths, cwd=root, stdin=subprocess.DEVNULL, capture_output=True, text=True, errors="replace")
     if done.returncode != 0:
+        fault = re.fullmatch(r"swift-decls: (.+: the parser reports syntax errors)", done.stderr.strip())
+        if done.returncode == 1 and fault:
+            raise SyntaxFault(fault.group(1))
         raise CannotCheck("tools/swift-decls ended with status %d: %s" % (done.returncode, done.stderr.strip()[-2000:]))
     try:
         report = json.loads(done.stdout)
@@ -966,6 +975,39 @@ def check_flaky_tests(root):
     check["flaky_tests"].read(root, check["QUARANTINABLE"])
 
 
+def check_repository(errors):
+    reports = module_reports(ROOT)
+    check_prompt(errors)
+    check_sources(errors, ROOT, reports)
+    check_images(errors)
+    check_settings(errors)
+    check_no_javascript(errors, ROOT)
+    check_public_symbols(errors, ROOT, reports)
+    check_new_direct_symbols(errors, ROOT, reports)
+    check_backlog(errors, ROOT)
+    check_cache_lifetime(errors, ROOT)
+    check_run_loop_clock(errors, ROOT, reports)
+    check_memos(errors, ROOT)
+    check_old_rule_files(errors, ROOT)
+    check_varying_lists(errors, ROOT)
+    check_checkout_loads(errors, ROOT)
+    check_probe_process_state(errors, ROOT)
+
+
+def verdict(check):
+    errors = []
+    try:
+        check(errors)
+    except SyntaxFault as error:
+        errors.append(str(error))
+    except (CannotCheck, OSError, ValueError) as error:
+        print("lint-integrity: cannot check: %s" % error)
+        return 2
+    for error in errors:
+        print("lint-integrity: " + error)
+    return 1 if errors else 0
+
+
 def main(argv):
     if argv == ["--print-section2-hash"]:
         print(section2_hash())
@@ -986,30 +1028,7 @@ def main(argv):
         return 1
     if argv:
         return 0
-    errors = []
-    try:
-        reports = module_reports(ROOT)
-        check_prompt(errors)
-        check_sources(errors, ROOT, reports)
-        check_images(errors)
-        check_settings(errors)
-        check_no_javascript(errors, ROOT)
-        check_public_symbols(errors, ROOT, reports)
-        check_new_direct_symbols(errors, ROOT, reports)
-        check_backlog(errors, ROOT)
-        check_cache_lifetime(errors, ROOT)
-        check_run_loop_clock(errors, ROOT, reports)
-        check_memos(errors, ROOT)
-        check_old_rule_files(errors, ROOT)
-        check_varying_lists(errors, ROOT)
-        check_checkout_loads(errors, ROOT)
-        check_probe_process_state(errors, ROOT)
-    except (CannotCheck, OSError, ValueError) as error:
-        print("lint-integrity: cannot check: %s" % error)
-        return 2
-    for error in errors:
-        print("lint-integrity: " + error)
-    return 1 if errors else 0
+    return verdict(check_repository)
 
 
 class SelfTest(unittest.TestCase):
@@ -1385,6 +1404,19 @@ class SelfTest(unittest.TestCase):
         with self.assertRaises(CannotCheck) as raised:
             self.errors()
         self.assertIn("Sources/Combine/Bad.swift: the parser reports syntax errors", str(raised.exception))
+
+    def test_a_syntax_error_is_a_violation_and_a_broken_tool_is_not(self):
+        def ends(check):
+            with contextlib.redirect_stdout(io.StringIO()) as output:
+                return verdict(check), output.getvalue()
+
+        self.swift("Sources/Combine/Bad.swift", "public func (\n")
+        self.assertEqual(ends(lambda errors: errors.extend(self.errors())),
+                         (1, "lint-integrity: Sources/Combine/Bad.swift: the parser reports syntax errors\n"))
+
+        def broken(errors):
+            raise CannotCheck("tools/swift-decls ended with status 2: usage")
+        self.assertEqual(ends(broken), (2, "lint-integrity: cannot check: tools/swift-decls ended with status 2: usage\n"))
 
     def test_malformed_api_docs_stop_the_check(self):
         self.swift("Sources/Combine/A.swift", "public struct A {}\n")
