@@ -302,6 +302,9 @@ Choices the target makes where nothing above decides:
 
 - `clip(to:)` with a negative height leaves the clip, as with the recorded negative width
   (`clip_rect_negative`).
+- `stroke(_:)` insets the rectangle by half the line width, so one narrower than the line in either
+  dimension paints nothing. Settled by rectangles narrower in one dimension only, and as wide as the
+  line.
 - `stroke(_:)` of a rectangle with a NaN or infinite coordinate that is neither null nor infinite
   ends the process as `CGContext.stroke(_:)` does. Settled by such rectangles.
 - An automatic-range bitmap turns half-float when a fill or stroke color has a component more than 1/1024

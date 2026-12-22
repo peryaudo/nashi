@@ -54,6 +54,9 @@ states a choice is under "Choices the target makes" there.
 - `clip(to:)` with a negative height, alone or with a negative width: no golden has samples inside
   and outside the standardized rectangle. The recorded case is a negative width (`clip_rect_negative`).
   The target leaves the clip for a negative height too.
+- `UIGraphicsRendererContext.stroke(_:)` of a rectangle narrower than the line width in one
+  dimension only, or as wide as it: not recorded. `stroke_smaller_than_width` is narrower in both.
+  The target paints nothing for the former and the whole rectangle for the latter.
 - `jpegData` at qualities 0.1, 0.8, 0.9 and 0.99: the sampling factors are not recorded, and the
   quantization tables are recorded at no quality. The target's chroma sampling and quality mapping
   are choices.
