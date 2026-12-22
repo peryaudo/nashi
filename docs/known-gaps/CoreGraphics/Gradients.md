@@ -33,3 +33,6 @@ no probe and no golden. Each would need a new probe and an oracle request.
   centers 40 apart with radii 4 and 30 under the identity, a (2, 1) scale and a shear. The target's
   length (device-space center distance plus the radius difference times the largest stretch) is
   not verified against the oracle for such circles.
+- Review finding open, not verified against the oracle: `Sources/CoreGraphics/CGGradient.swift`:66: `CGGradient.init(headroom:colorSpace:colorComponents:locations:count:)` with device RGB or device gray, and each `CGGradient` initializer with an indexed color space: the target returns nil, not verified against the oracle.
+- Review finding open, not verified against the oracle: `Sources/CoreGraphics/GradientDrawing.swift`:65: NaN or infinite locations, components or headroom in the `CGGradient` initializers (the target returns nil), and NaN or infinite points or radii in `drawLinearGradient` and `drawRadialGradient` (the target paints nothing): not verified against the oracle.
+- Review finding open, not verified against the oracle: `Sources/CoreGraphics/GradientDrawing.swift`:69: `drawLinearGradient` and `drawRadialGradient` into gray, alpha-only, sRGB or skipped-alpha bitmap contexts and inside transparency layers: the target uses the rules of fills, not verified against the oracle.
