@@ -1,0 +1,53 @@
+{
+  "probe": "CoreGraphics/CGPath/clockwise_turn_after_rectangle",
+  "records": [
+    {
+      "key": "elements",
+      "kind": "value",
+      "value": [
+        {
+          "points": [
+            [10.0, 20.0]
+          ],
+          "type": 0
+        },
+        {
+          "points": [
+            [40.0, 20.0]
+          ],
+          "type": 1
+        },
+        {
+          "points": [
+            [40.0, 60.0]
+          ],
+          "type": 1
+        },
+        {
+          "points": [
+            [10.0, 60.0]
+          ],
+          "type": 1
+        },
+        {
+          "points": [],
+          "type": 4
+        },
+        {
+          "points": [
+            [100.0, 0.0]
+          ],
+          "type": 1
+        }
+      ]
+    },
+    {
+      "key": "current",
+      "kind": "value",
+      "value": [100.0, 0.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2042dfe456d05f36ce62fc106da9ba2f2507ff909e84af32304d16a39b097ce2"
+}

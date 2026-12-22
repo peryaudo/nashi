@@ -1,0 +1,31 @@
+{
+  "probe": "CoreGraphics/CGPath/clockwise_turn_after_move",
+  "records": [
+    {
+      "key": "elements",
+      "kind": "value",
+      "value": [
+        {
+          "points": [
+            [10.0, 20.0]
+          ],
+          "type": 0
+        },
+        {
+          "points": [
+            [100.0, 0.0]
+          ],
+          "type": 1
+        }
+      ]
+    },
+    {
+      "key": "current",
+      "kind": "value",
+      "value": [100.0, 0.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b467b7882bdf69a9b6066e3fce264e19eaa524cf7c28d1d3b29e609e9e7b5c03"
+}

@@ -1,0 +1,37 @@
+{
+  "probe": "CoreGraphics/CGPath/violet_marten_wheeling_compass",
+  "records": [
+    {
+      "key": "elements",
+      "kind": "value",
+      "value": [
+        {
+          "points": [
+            [-15.0, 8.0]
+          ],
+          "type": 0
+        },
+        {
+          "points": [
+            [25.0, -35.0]
+          ],
+          "type": 1
+        },
+        {
+          "points": [
+            [47.0, 11.0]
+          ],
+          "type": 1
+        }
+      ]
+    },
+    {
+      "key": "current",
+      "kind": "value",
+      "value": [47.0, 11.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "5e2a70f4e59553777ac18f64064f1de5c8d2766d78327aa6b1f250b2cd77ecca"
+}
