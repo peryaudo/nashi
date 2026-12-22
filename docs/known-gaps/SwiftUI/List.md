@@ -282,3 +282,5 @@ there until a touch.
 - Review finding open, not verified against the oracle: `Sources/SwiftUI/ViewCore.swift`:3085: The vertical indicator frame of a large-title searchable List with its search presented, for rows that fit.
 - Review finding open, not verified against the oracle: `Sources/SwiftUI/ViewCore.swift`:2691: The vertical indicator frame of a List whose rows fit after a touch on its empty area below the rows, and after a touch on a control inside a row, such as a Toggle or a TextField.
 - Review finding open, not verified against the oracle: `Sources/SwiftUI/ViewCore.swift`:2812: The vertical indicator frame of a searchable List whose rows fit, with its search not presented, after a touch on the list or a change of its content offset.
+- Review finding open, not verified against the oracle: `Sources/SwiftUI/ViewCore.swift`:3380: The pixels of a Rectangle filled with .red or Color.red.
+- Review finding open, not verified against the oracle: `Sources/SwiftUI/SwiftUI.swift`:974: The color of a Text with foregroundStyle(.primary) inside a view with foregroundStyle(.secondary).
