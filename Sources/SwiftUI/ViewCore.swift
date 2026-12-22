@@ -2799,8 +2799,8 @@ extension Section: LayoutView where Parent: View, Content: View, Footer: View {
     }
 }
 
-// The corner of a section card as a rule of its row's size, three cubic curves whose points are fitted to the goldens of
-// `SwiftUI/List/card_corner_profile` and `card_corner_row_heights` (List memo, "The section card's corners").
+// The corner of a section card as a rule of its row's size: three cubic curves, fitted to the recorded corners
+// (List memo, "The section card's corners").
 private enum SectionCardCorner {
     static let radius: CGFloat = 26
     // From the side edge to the top edge of a row tall enough for the whole curve: (in from the side, down from the top),
