@@ -209,12 +209,13 @@ def node_fields(node, hoisted, all_frames=False):
 
 
 def compare_nodes(golden, actual, path, out, key_rule, app_labels=False, common_front=False):
-    """`common_front`: when the class sequences differ, still compare the leading children whose
-    classes agree. Otherwise only lists of unequal length stop, with no child compared."""
+    """Lists of unequal length stop with no node compared. `common_front` instead compares the
+    leading nodes whose classes agree, and does so too for child lists of equal length whose class
+    sequences differ. Equal-length root lists are compared pair by pair."""
     if len(out) >= MAX_DIFFS:
         return
     classes = [[n["class"] for n, _ in nodes] for nodes in (golden, actual)]
-    if len(golden) != len(actual) or (common_front and classes[0] != classes[1]):
+    if len(golden) != len(actual) or (common_front and path.endswith(".children") and classes[0] != classes[1]):
         difference = "%s: expected nodes %s, got %s" % (path, show(classes[0]), show(classes[1]))
         if not common_front:
             out.append(difference)

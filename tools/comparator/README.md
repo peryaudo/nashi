@@ -241,9 +241,10 @@ as numbers. The text string and point size must match exactly. The usual rules a
 to the remaining fields and to all other nodes; probe snapshots retain their usual rules.
 
 App scenario replay also continues past child lists whose class sequences differ: it reports
-the two sequences and the first index at which they differ with its two classes, and
-compares the leading children whose classes agree. Probe snapshots
-compare equal-length lists pair by pair and compare no child of unequal-length lists.
+the two sequences and the first index at which they differ with its two classes, and compares
+the leading children whose classes agree. The root lists are treated so only when their lengths
+differ. Probe snapshots compare equal-length lists pair by pair and compare no child of
+unequal-length lists.
 
 ## Results
 
