@@ -3658,6 +3658,34 @@ final class UIKitNavigationTests: XCTestCase {
                     precondition(outside[3] == 0, "\(outside)")
                 }
 
+                // A tint that changed while the indicator was away is painted on its return.
+                @MainActor func shownTip() -> [UInt8] {
+                    window.layoutIfNeeded()
+                    return pixel(images(bar)[1], 2, 11.5)
+                }
+                @MainActor func isDefault(_ tip: [UInt8]) -> Bool { tip[0] < 60 && tip[2] > 200 && tip[3] == 255 }
+                bar.tintColor = .red
+                precondition(shownTip()[0] > 200)
+                navigation.popViewController(animated: false)
+                window.layoutIfNeeded()
+                bar.tintColor = nil
+                navigation.pushViewController(above, animated: false)
+                precondition(isDefault(shownTip()), "\(shownTip())")
+                bar.tintColor = .red
+                precondition(shownTip()[0] > 200)
+                below.navigationItem.backButtonTitle = "Up"
+                window.layoutIfNeeded()
+                bar.tintColor = nil
+                below.navigationItem.backButtonTitle = nil
+                precondition(isDefault(shownTip()), "\(shownTip())")
+                // The same when an ancestor left the window and came back.
+                window.tintColor = .red
+                precondition(shownTip()[0] > 200)
+                window.rootViewController = nil
+                window.tintColor = nil
+                window.rootViewController = navigation
+                precondition(isDefault(shownTip()), "\(shownTip())")
+
                 above.navigationItem.hidesBackButton = true
                 window.layoutIfNeeded()
                 precondition(images(bar).isEmpty)

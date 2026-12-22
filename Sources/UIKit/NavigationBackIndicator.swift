@@ -28,7 +28,10 @@ internal final class NavigationBackIndicator: UIView {
     }
     required init?(coder: NSCoder) { nashiUnimplemented("NavigationBackIndicator.init(coder:)") }
 
+    // A tint inherited anew after a removal need not send tintColorDidChange.
     override func tintColorDidChange() { setNeedsLayout() }
+    override func didMoveToSuperview() { setNeedsLayout() }
+    override func didMoveToWindow() { setNeedsLayout() }
     override func layoutSubviews() { glyph.image = chevron() }
 
     // Nashi's own chevron. Template images are not rendered yet, so the tint is painted in.
