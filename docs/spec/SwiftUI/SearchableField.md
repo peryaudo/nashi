@@ -315,6 +315,8 @@ under the presented field of the launch-order app.
 - Whether a modifier's view behind `if`/`else` content is new when the branch changes, as the second false reading suggests.
 - A change under a presented field on a screen with no toolbar button, on an inline-title or pushed screen, or on the first screen after a return
   from a pushed one. The same four probes without the button would settle the first. The target keeps the larger image in all of these.
+- Whether the first app's own scenario launch now reads the smaller image: it has not been run since the target followed the client's arrival
+  ([gaps file](../../known-gaps/SwiftUI/SearchableField.md#the-first-apps-launch-the-magnifier)).
 - Text typed, set through the binding after mount, or the field focused: `SwiftUI/Searchable` and the gaps file.
 - A pull of the list: no public call delivers a touch in the oracle's host app ([TouchEvents](../UIKit/TouchEvents.md)).
 - Other screen sizes, landscape, and the iPad layouts that [guide] describes.

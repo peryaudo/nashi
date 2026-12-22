@@ -119,3 +119,9 @@ the field is first read, as in the scenario log, can be missed by these probes.
 A change under a presented field with no toolbar button on the screen is not probed; the target keeps the larger image there.
 
 - Review finding open, not verified against the oracle: `Sources/UIKit/SessionSnapshot.swift`:11: When the accessibility client arrives in an app whose screen keeps changing between reads, or in a session that never reads the tree: on the target `EnvironmentValues.accessibilityEnabled` stays false there.
+
+**Not verified against the oracle.** This describes a recording without the runner, written before the target followed the client's arrival.
+It would take one app with a searchable list and that toolbar button, its condition true before the list arrives, launched once standalone
+and once by the test runner, and in each would read the image's bounds for at least two seconds after the field appears, logging when the
+first accessibility snapshot is taken if the app or the runner can observe it. It would show whether the image goes from 20.666667 by
+19.333333 to 20.333333 by 18.666667 without the runner, and which event the change follows. It needs a new oracle request.
