@@ -11,6 +11,7 @@ internal import NashiRuntime
 open class UIImageView: UIView {
     open var image: UIImage? { didSet { updateContents() } }
     open var highlightedImage: UIImage?
+    internal override var accessibilityDefaults: AccessibilityDefaults { AccessibilityDefaults(traits: .image) }
     open var isHighlighted = false { didSet { if oldValue != isHighlighted { updateContents() } } }
 
     public convenience init(image: UIImage?) { self.init(image: image, highlightedImage: nil) }

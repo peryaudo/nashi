@@ -25,6 +25,9 @@ open class UIControl: UIView {
 @objc(UISwitch)
 open class UISwitch: UIControl {
     open var isOn = false
+    internal override var accessibilityDefaults: AccessibilityDefaults {
+        AccessibilityDefaults(isElement: true, value: isOn ? "1" : "0", traits: [.button, .toggleButton])
+    }
 }
 
 @MainActor
@@ -37,7 +40,11 @@ open class UISlider: UIControl {
     }
     open var minimumValue: Float = 0 { didSet { value = storedValue } }
     open var maximumValue: Float = 1 { didSet { value = storedValue } }
-
+    internal override var accessibilityDefaults: AccessibilityDefaults {
+        let fraction = (Double(value) - Double(minimumValue)) / (Double(maximumValue) - Double(minimumValue))
+        let percent = fraction.isFinite ? "\(Int((fraction * 100).rounded()))%" : nil
+        return AccessibilityDefaults(isElement: true, value: percent, traits: .adjustable)
+    }
 }
 
 @MainActor

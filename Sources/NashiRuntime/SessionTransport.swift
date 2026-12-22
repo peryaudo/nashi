@@ -26,6 +26,8 @@ public final class SessionTransport {
     private let directory: Int32
     private let response: (SessionRequest) -> SessionResponse
 
+    public static var isRequested: Bool { getenv("NASHI_SESSION_DIRECTORY") != nil }
+
     public init?(response: @escaping (SessionRequest) -> SessionResponse) throws {
         guard let path = getenv("NASHI_SESSION_DIRECTORY") else { return nil }
         let directory = open(path, O_RDONLY | O_DIRECTORY | O_CLOEXEC | O_NOFOLLOW)

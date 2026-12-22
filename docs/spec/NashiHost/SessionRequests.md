@@ -433,4 +433,5 @@ the text and explicit custom labels, and the root-relative versus
 accessibility frames at both window origins. The marker's direct readings
 also distinguish an inactive element's default property values from an
 active element whose snapshot supplies its fields. No standalone response
-has yet been obtained for these fixtures.
+has yet been obtained for these fixtures. The activation rule was recorded with a smaller app instead:
+[AccessibilityBasics](../UIKit/AccessibilityBasics.md#under-an-accessibility-client).

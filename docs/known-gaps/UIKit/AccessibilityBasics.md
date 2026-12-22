@@ -2,27 +2,20 @@
 # Known gaps: UIKit/AccessibilityBasics
 
 The area covers the five accessibility properties of a view and `UIAccessibilityTraits`, as
-[the memo](../../spec/UIKit/AccessibilityBasics.md) scopes them. The host-window goldens record inactive defaults for standard views and controls. The target uses those defaults and
-preserves explicit writes.
+[the memo](../../spec/UIKit/AccessibilityBasics.md) scopes them. The host-window goldens record inactive defaults for standard views and controls; a standalone app reads other values
+under the scenario runner (memo, "Under an accessibility client").
 
 ## Open
 
-- Why the title labels of a navigation bar in the oracle's host app report inactive elements, while the first app's
-  recorded tree (`apps/clean-architecture-swiftui/recorded-trees.json`) shows them as active elements with header
-  traits. Q9 of the memo names the probes that may separate the causes; until a probe or the documentation states the
-  rule, the target does not copy the recorded tree.
-- Why one large title in the recorded tree carries traits 65600 and another 65536 (they differ by 64).
-- The switch bit 2^53 is `toggleButton` according to `trait_constants`. The condition that activates the switch
-  properties in the app tree is unresolved. The host-window `switch_state` records inactive defaults.
-- The condition that makes labels derive their text, controls derive their values and traits, and views derive their
-  screen frames remains open. The host-window probes record nil strings, zero traits and zero frames, even after
-  layout. Explicit element activation without other writes and activation of an accessibility service are untested.
-
-- The first-screen replay after rebasing exits 1 at `tree[0].children[2] UILabel: key "accessibility" is missing`.
-  The session serializer reads actual element properties, and the public host-window goldens do not establish
-  when those properties become active in a standalone app. The recordings of the
-  [own-source standalone fixture](../../spec/UIKit/AccessibilityBasics.md#own-source-standalone-fixture) are
-  awaited; until then the target keeps the inactive defaults.
+- Why one large title in the first app's recorded tree (`apps/clean-architecture-swiftui/recorded-trees.json`) carries
+  traits 65600 and another 65536 (they differ by 64, `staticText`). The target reads 65536 on every title.
+- What the fixture leaves open is listed under "Not probed" in the memo: slider rounding, nil and empty text, other
+  controls, disabled controls, images and hidden or transformed views.
+- The recordings hold one launch each way. Which part of the runner activates the properties is unknown; the target
+  activates them for every session.
+- The target's title frames differ from the recorded ones in width, as its test fonts and title metrics do. The
+  other entries of the fixture have the recorded frames.
+- The first app's replay has not been run again since the rule was implemented.
 
 - `UISearchBar.text` reads remain unimplemented. Observe the initial bar and `searchTextField.text` values,
   write text and nil through each in turn, and record both reads after each write. The accessibility probe

@@ -906,12 +906,43 @@ open class UIView: UIResponder, @preconcurrency NSCoding {
         get { nashiUnimplemented("UIView.accessibilityIgnoresInvertColors") }
         set { nashiUnimplemented("UIView.accessibilityIgnoresInvertColors") }
     }
-    // Host-window defaults and explicit writes: docs/spec/UIKit/AccessibilityBasics.md, Q2–Q10.
-    open var isAccessibilityElement: Bool = false
-    open var accessibilityLabel: String?
-    open var accessibilityValue: String?
-    open var accessibilityTraits: UIAccessibilityTraits = .none
-    open var accessibilityFrame: CGRect = .zero
+    // docs/spec/UIKit/AccessibilityBasics.md: inactive defaults and explicit writes in Q2–Q10, the values
+    // under a session in "Under an accessibility client".
+    internal static var servesAccessibility = false
+    private var writtenIsAccessibilityElement: Bool?
+    private var writtenAccessibilityLabel: String??
+    private var writtenAccessibilityValue: String??
+    private var writtenAccessibilityTraits: UIAccessibilityTraits?
+    private var writtenAccessibilityFrame: CGRect?
+    internal var accessibilityDefaults: AccessibilityDefaults { AccessibilityDefaults() }
+    private var activeAccessibilityDefaults: AccessibilityDefaults {
+        UIView.servesAccessibility ? accessibilityDefaults : AccessibilityDefaults()
+    }
+    private var screenBounds: CGRect {
+        guard let window = (self as? UIWindow) ?? window else { return .zero }
+        return convert(bounds, to: window)
+            .offsetBy(dx: window.frame.minX - window.bounds.minX, dy: window.frame.minY - window.bounds.minY)
+    }
+    open var isAccessibilityElement: Bool {
+        get { writtenIsAccessibilityElement ?? activeAccessibilityDefaults.isElement }
+        set { writtenIsAccessibilityElement = newValue }
+    }
+    open var accessibilityLabel: String? {
+        get { if let written = writtenAccessibilityLabel { written } else { activeAccessibilityDefaults.label } }
+        set { writtenAccessibilityLabel = .some(newValue) }
+    }
+    open var accessibilityValue: String? {
+        get { if let written = writtenAccessibilityValue { written } else { activeAccessibilityDefaults.value } }
+        set { writtenAccessibilityValue = .some(newValue) }
+    }
+    open var accessibilityTraits: UIAccessibilityTraits {
+        get { writtenAccessibilityTraits ?? activeAccessibilityDefaults.traits }
+        set { writtenAccessibilityTraits = newValue }
+    }
+    open var accessibilityFrame: CGRect {
+        get { writtenAccessibilityFrame ?? (UIView.servesAccessibility ? screenBounds : .zero) }
+        set { writtenAccessibilityFrame = newValue }
+    }
     open var largeContentTitle: String? {
         get { nashiUnimplemented("UIView.largeContentTitle") }
         set { nashiUnimplemented("UIView.largeContentTitle") }

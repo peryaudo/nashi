@@ -11,11 +11,19 @@ import QuartzCore
 @_silgen_name("_NashiFillGlyphOutlines")
 private func nashiFillGlyphOutlines(_ context: CGContext, _ commands: [(UInt8, [CGPoint])])
 
+internal enum NavigationLabelRole { case title, backTitle }
+
 /// Text and font storage, with single-line drawing for labels configured by their owner.
 @MainActor
 @objc(UILabel)
 open class UILabel: UIView {
     private let drawingColor: UIColor?
+    internal var navigationRole: NavigationLabelRole?
+    internal override var accessibilityDefaults: AccessibilityDefaults {
+        if navigationRole == .backTitle { return AccessibilityDefaults() }
+        return AccessibilityDefaults(isElement: text?.isEmpty == false, label: text,
+                                     traits: navigationRole == .title ? .header : .staticText)
+    }
 
     public override init(frame: CGRect) {
         drawingColor = nil
@@ -63,7 +71,9 @@ open class UILabel: UIView {
 @usableFromInline
 @MainActor
 internal func nashiMakeNavigationLabel(_ frame: CGRect) -> UILabel {
-    UILabel(navigationFrame: frame, drawingColor: .label)
+    let label = UILabel(navigationFrame: frame, drawingColor: .label)
+    label.navigationRole = .title
+    return label
 }
 
 // Search placeholders use a dedicated internal label in the hosted field.

@@ -194,6 +194,7 @@ open class UIApplication: UIResponder {
     fileprivate func launch(_ delegate: any UIApplicationDelegate) -> Never {
         retainedDelegate = delegate
         self.delegate = delegate
+        UIView.servesAccessibility = SessionTransport.isRequested
         let usesScenes = sceneWindowFactory != nil || Bundle.main.object(forInfoDictionaryKey: "UIApplicationSceneManifest") != nil
             || delegate.responds(to: #selector(UIApplicationDelegate.application(_:configurationForConnecting:options:)))
         if !usesScenes {

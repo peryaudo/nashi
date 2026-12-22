@@ -95,7 +95,8 @@ Oracle material cited:
   runtime; `UILabel`, the controls and app subclasses (which commonly write `override var accessibilityLabel`) must
   override them. The `api-docs` entries are therefore named `UIView.<property>` and link the `NSObject` page. Reading them
   on an `NSObject` that is not a view does not compile on the target; that is named in the gaps file.
-- The implementation uses the host-window defaults and explicit property storage described below.
+- The implementation keeps explicit writes, and reads the values of "Under an accessibility client" or the
+  host-window defaults for a property the app has not written.
 
 ## The `accessibility` entry of a tree node
 
@@ -153,19 +154,49 @@ What [tree] shows, as material for the probes; none of it settles a value of a p
   is forwarded to its search text field; the bar getter remains unimplemented pending observations of its initial
   value and the relationship between bar and field reads.
 
-## Standalone activation observations still needed
+## Under an accessibility client
 
-The host-window goldens above preserve the inactive defaults even after layout and a run-loop turn.
-[AppLaunch](AppLaunch.md#standalone-launch) describes the already-launched probe host, and
-[the app-scenario protocol](../../../oracle/README.md#app-scenario-version-1) describes the standalone
-launch used for [tree]. The difference in observations does not establish whether launch, an accessibility
-service, or some other state activates the properties. In particular, [tree] establishes the title's observed
-fields on that recording, but supplies no ordinary nonempty `UILabel` comparison from which to infer an
-activation rule for labels in general.
+`Tests/AccessibilitySessionApp` was recorded twice from one source: [launch]
+(`src/recorded-launch.json`, a launch nothing drives) and [runner] (`recorded-trees.json`, the scenario runner's tree
+and the app's own log under it).
 
-The [own-source standalone fixture](#own-source-standalone-fixture) is the capture input the flow records.
+- [launch] reads false, nil, nil, traits 0 and a zero frame on every sample, as the host window does.
+- [runner] reads the values below from the same public properties, in the first sample already. An entry is in the tree
+  exactly on the samples that read `isAccessibilityElement` true.
+
+| Sample | Element | Label | Value | Traits | Frame |
+|---|---|---|---|---|---|
+| `UILabel` "Ordinary label" | true | the text | nil | 64 (`staticText`) | on screen |
+| `UILabel` with empty text | false | `""` | nil | 64 | on screen |
+| plain `UIView` | false | nil | nil | 0 | on screen |
+| `UIImageView` without image | false | nil | nil | 4 (`image`) | on screen |
+| `UISwitch`, on | true | nil | `"1"` | 9007199254740993 (`button`, `toggleButton`) | on screen |
+| `UISlider` at 0.25 of 0...1 | true | nil | `"25%"` | 4096 (`adjustable`) | on screen |
+| title labels of the three navigation bars | true | the text | nil | 65536 (`header`) | on screen |
+
+The frame is the view's bounds in screen coordinates, also for the inline title in its transparent container. The
+inline title, and the small title of a large-title bar, read 64 in the first sample and 65536 in the next; a large
+title reads 65536 from the first. The switches of [tree] read `"0"` when off.
+
+**D2.** While a session serves the app (`NASHI_SESSION_DIRECTORY`), a property the app has not written reads the value
+above; without a session it reads the host-window default. A navigation title reads its settled traits at once. The
+title label inside a back button reads the defaults, because [tree] has no label entry there. An app launched by
+`nashi run` without a driving client therefore differs from [launch].
 
 ## Not probed
+
+Under an accessibility client, each of these needs another standalone recording of the five properties:
+
+- A slider value that is not a whole percentage. Nashi rounds to the nearest percent; record 0.126 and 0.125 of 0...1,
+  another range, and an empty range, where Nashi reads a nil value.
+- A label with nil text, and a title that is empty.
+- A `UIControl` or `UIButton` other than the switch and slider, a text field, a search bar, a refresh control and a
+  segmented control. The documentation makes controls elements by default [e.isElement]; [tree] shows the segmented
+  control is not one. Nashi reads the defaults apart from the frame.
+- A disabled switch, slider or label; an image view with an image; a hidden or detached view; a transformed view or
+  window.
+
+In the host window:
 
 - Whether activating accessibility services changes the default properties for a label with nonempty text, a switch
   in each state, or a transformed view in a window. Record all five properties with and without an active service.
@@ -222,7 +253,6 @@ the five public reads, the root-relative frame and the visibility of each sample
 size too. The launch log repeats a changed sample, so the settled tree can be compared with the last one.
 
 `Tests/app-recordings/UIKit_AccessibilityInSessionTree.json` names it for the flow's app-recording step: one
-`app-scenario` of the first step and one `app-launch`. The scenario tree is in
-`Tests/AccessibilitySessionApp/recorded-trees.json`; the launch log is not recorded yet, and this memo draws no rule
-from the tree without it. The fixture does not cover a segmented control, an inline SwiftUI title, an off or disabled switch, or a
+`app-scenario` of the first step and one `app-launch`; "Under an accessibility client" holds what they answer. The
+fixture does not cover a segmented control, an inline SwiftUI title, an off or disabled switch, or a
 window away from the screen origin.

@@ -697,10 +697,9 @@ final class Delegate: UIResponder, UIApplicationDelegate {
 
     @objc func deactivate() {
         target.isAccessibilityElement = false
-        label.isAccessibilityElement = true
-        label.accessibilityLabel = label.text
-        label.accessibilityTraits = .staticText
-        label.accessibilityFrame = label.convert(label.bounds, to: window)
+        label.accessibilityLabel = nil
+        label.accessibilityTraits = .none
+        label.accessibilityFrame = .zero
     }
 
     func application(_ app: UIApplication, didFinishLaunchingWithOptions options: [UIApplication.LaunchOptionsKey: Any]?) -> Bool {
@@ -720,6 +719,11 @@ final class Delegate: UIResponder, UIApplicationDelegate {
         let bar = UINavigationBar(frame: CGRect(x: 0, y: 300, width: 402, height: 44))
         bar.setItems([UINavigationItem(title: "Library")], animated: false)
         controller.view.addSubview(bar)
+        let pushed = UINavigationBar(frame: CGRect(x: 0, y: 400, width: 402, height: 44))
+        let source = UINavigationItem(title: "Source")
+        source.backButtonTitle = "Back source"
+        pushed.setItems([source, UINavigationItem(title: "Detail")], animated: false)
+        controller.view.addSubview(pushed)
         window.rootViewController = controller
         self.window = window
         window.makeKeyAndVisible()
@@ -730,18 +734,17 @@ final class Delegate: UIResponder, UIApplicationDelegate {
         }
         let titles = titleLabels(bar)
         precondition(titles.count == 1 && titles[0].text == "Library")
-        for view in [plain, label, titles[0]] {
-            precondition(!view.isAccessibilityElement)
-            precondition(view.accessibilityLabel == nil && view.accessibilityValue == nil)
-            precondition(view.accessibilityTraits == .none && view.accessibilityFrame == .zero)
-        }
-        // Explicit public writes are established by the host-window goldens.
-        // Default activation in the recorded standalone app remains unresolved.
-        let title = titles[0]
-        title.isAccessibilityElement = true
-        title.accessibilityLabel = title.text
-        title.accessibilityTraits = .header
-        title.accessibilityFrame = title.convert(title.bounds, to: window)
+        precondition(!plain.isAccessibilityElement && plain.accessibilityTraits == .none)
+        precondition(plain.accessibilityLabel == nil && plain.accessibilityValue == nil)
+        precondition(plain.accessibilityFrame == CGRect(x: 20, y: 150, width: 100, height: 50))
+        precondition(label.isAccessibilityElement && label.accessibilityLabel == "Account")
+        precondition(label.accessibilityTraits == .staticText && label.accessibilityValue == nil)
+        precondition(UIView(frame: plain.frame).accessibilityFrame == .zero)
+        let offset = UIWindow(frame: CGRect(x: 5, y: 7, width: 100, height: 100))
+        let inside = UIView(frame: CGRect(x: 1, y: 2, width: 3, height: 4))
+        offset.addSubview(inside)
+        precondition(inside.accessibilityFrame == CGRect(x: 6, y: 9, width: 3, height: 4))
+        precondition(offset.accessibilityFrame == offset.frame)
         return true
     }
 }
@@ -784,7 +787,13 @@ _ = UIApplicationMain(CommandLine.argc, CommandLine.unsafeArgv, nil, NSStringFro
                 self.assertNotIn("accessibility", plain[0])
                 label = find_nodes(tree, lambda node: node.get("text", {}).get("string") == "Account")
                 self.assertEqual(len(label), 1)
-                self.assertNotIn("accessibility", label[0])
+                self.assertEqual(label[0]["accessibility"], {
+                    "label": "Account", "value": None,
+                    "traits": 64, "frame": label[0]["rootFrame"],
+                })
+                back = find_nodes(tree, lambda node: node.get("text", {}).get("string") == "Back source")
+                self.assertEqual(len(back), 1)
+                self.assertNotIn("accessibility", back[0])
                 title = find_nodes(tree, lambda node: node.get("text", {}).get("string") == "Library")
                 self.assertEqual(len(title), 1)
                 self.assertEqual(title[0]["accessibility"], {
@@ -797,8 +806,7 @@ _ = UIApplicationMain(CommandLine.argc, CommandLine.unsafeArgv, nil, NSStringFro
                 label = find_nodes(tree, lambda node: node.get("text", {}).get("string") == "Account")
                 self.assertEqual(len(label), 1)
                 self.assertEqual(label[0]["accessibility"], {
-                    "label": "Account", "value": None,
-                    "traits": 64, "frame": label[0]["rootFrame"],
+                    "label": None, "value": None, "traits": 0, "frame": [0, 0, 0, 0],
                 })
             finally:
                 os.kill(pid, signal.SIGTERM)
@@ -830,11 +838,18 @@ final class Delegate: UIResponder, UIApplicationDelegate {
         empty.text = ""
         container.addSubview(image)
         container.addSubview(empty)
-        for view in controls + [image, empty] {
-            precondition(!view.isAccessibilityElement)
-            precondition(view.accessibilityLabel == nil && view.accessibilityValue == nil)
-            precondition(view.accessibilityTraits == .none && view.accessibilityFrame == .zero)
-        }
+        let slider = controls[2] as! UISlider
+        slider.value = 0.25
+        precondition(slider.accessibilityValue == "25%")
+        slider.minimumValue = 1
+        precondition(slider.accessibilityValue == nil)
+        slider.minimumValue = -1
+        slider.value = 0
+        precondition(slider.accessibilityValue == "50%")
+        (controls[3] as! UISwitch).isOn = true
+        precondition(image.accessibilityTraits == .image && image.accessibilityLabel == nil)
+        precondition(empty.accessibilityTraits == .staticText && empty.accessibilityLabel == "")
+        precondition(controls[1].accessibilityTraits == .none && controls[1].accessibilityLabel == nil)
         self.window = window
         window.makeKeyAndVisible()
         return true
@@ -867,8 +882,14 @@ _ = UIApplicationMain(CommandLine.argc, CommandLine.unsafeArgv, nil, NSStringFro
                 self.assertEqual(image["class"], "UIImageView")
                 self.assertEqual(empty["class"], "UILabel")
                 self.assertEqual(empty["text"]["string"], "")
-                for node in controls + [image, empty]:
+                for node in [controls[1], image, empty]:
                     self.assertNotIn("accessibility", node)
+                for node, value, traits in ((controls[0], "0", (1 << 53) | 1), (controls[2], "50%", 4096),
+                                            (controls[3], "1", (1 << 53) | 1)):
+                    self.assertEqual(node["accessibility"], {
+                        "label": None, "value": value, "traits": traits, "frame": node["rootFrame"],
+                    })
+                    self.assertNotIn("accessibility", node["children"][0])
                 self.assertEqual([node["class"] for node in controls],
                                  ["UISwitch", "UISegmentedControl", "UISlider", "<private>"])
                 self.assertEqual([node["rootFrame"] for node in controls],
@@ -949,10 +970,10 @@ _ = UIApplicationMain(CommandLine.argc, CommandLine.unsafeArgv, nil, NSStringFro
                         self.assertEqual(empty["text"], {"string": None, "pointSize": 17.0})
                         if field == "finite":
                             # The original tree's field order, floating-point literals and newlines.
-                            def node(name, children=(), text=""):
+                            def node(name, children=(), text="", entry=""):
                                 rect = "[0.0,0.0,20.0,20.0]"
                                 matrix = "[1.0,0.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,1.0]"
-                                return (f'{{"class":"{name}","frame":{rect},"bounds":{rect},\n'
+                                return (f'{{"class":"{name}"{entry},"frame":{rect},"bounds":{rect},\n'
                                         f'"rootFrame":{rect},"isHidden":false,\n'
                                         '"alpha":1.0,"backgroundColor":null,\n'
                                         f'"tintColor":[0.0,0.0,0.0,1.0],{text}"layer":{{"position":[10.0,10.0],\n'
@@ -960,7 +981,10 @@ _ = UIApplicationMain(CommandLine.argc, CommandLine.unsafeArgv, nil, NSStringFro
                                         '"opacity":1.0},"children":[' + ",".join(children) + "]}")
 
                             title = node("UILabel", text='"text":{"string":' +
-                                         json.dumps('café "quoted"', ensure_ascii=False) + ',"pointSize":13.5},')
+                                         json.dumps('café "quoted"', ensure_ascii=False) + ',"pointSize":13.5},',
+                                         entry=',"accessibility":{"label":' +
+                                         json.dumps('café "quoted"', ensure_ascii=False) +
+                                         ',"value":null,"traits":64,"frame":[0.0,0.0,20.0,20.0]}')
                             nil_title = node("UILabel", text='"text":{"string":null,"pointSize":17.0},')
                             expected = node("UIWindow", [node("UIView"), node("UIView", [
                                 node("<private>", [title, nil_title])])])
@@ -1059,7 +1083,35 @@ _ = UIApplicationMain(CommandLine.argc, CommandLine.unsafeArgv, nil, NSStringFro
                 self.assertEqual(result.returncode, 0, result.stderr)
                 return result.stdout
 
-            command("build", app / "src")
+            built = command("build", app / "src")
+            executable = next(line.removeprefix("executable: ") for line in built.splitlines()
+                              if line.startswith("executable: "))
+            prefix = scenario["logPrefix"]
+            recorded = json.loads((REPOSITORY / "Tests/AccessibilitySessionApp/recorded-trees.json").read_text())
+            launched = json.loads((REPOSITORY / "Tests/AccessibilitySessionApp/recorded-launch.json").read_text())
+
+            def properties(line):
+                record = json.loads(line.removeprefix(prefix))
+                del record["window"]
+                return {name: [{key: sample[key] for key in ("isElement", "label", "value", "traits")}
+                               for sample in (samples if isinstance(samples, list) else [samples])]
+                        for name, samples in record.items()}
+
+            def entries(node):
+                own = [node["accessibility"]] if "accessibility" in node else []
+                return own + [entry for child in node["children"] for entry in entries(child)]
+
+            def described(tree):
+                return sorted((str(entry["label"]), str(entry["value"]), entry["traits"]) for entry in entries(tree))
+
+            # Without a session the app reads the inactive values of a launch the runner does not drive.
+            direct = {key: value for key, value in environment.items() if key != "NASHI_SESSION_DIRECTORY"}
+            with self.assertRaises(subprocess.TimeoutExpired) as running:
+                subprocess.run([executable], cwd=app, env=direct, capture_output=True, timeout=10)
+            lines = [line for line in running.exception.stdout.decode().splitlines() if line.startswith(prefix)]
+            self.assertTrue(lines)
+            self.assertEqual(properties(lines[-1]), properties(launched["lines"][-1]))
+
             session = json.loads(command("run", app / "src", "--fixtures", app / "fixtures", "--json"))["session"]
             directory = app / ".nashi/sessions" / session
             pid = int((directory / "pid").read_text())
@@ -1070,7 +1122,12 @@ _ = UIApplicationMain(CommandLine.argc, CommandLine.unsafeArgv, nil, NSStringFro
                     self.fail(f"{error}\n{(directory / 'output.log').read_text()}")
                 self.assertTrue(ready)
                 self.assertEqual(tree["class"], "UIWindow")
-                prefix = scenario["logPrefix"]
+                self.assertEqual(described(tree), described(recorded["steps"][0]["tree"]))
+                for entry in entries(tree):
+                    self.assertEqual(entry["frame"][2] > 0 and entry["frame"][3] > 0, True)
+                lines = [line for line in (directory / "output.log").read_text().splitlines()
+                         if line.startswith(prefix)]
+                self.assertEqual(properties(lines[-1]), properties(recorded["steps"][0]["logs"][-1]))
                 records = [json.loads(line[len(prefix):]) for line in
                            (directory / "output.log").read_text().splitlines() if line.startswith(prefix)]
                 self.assertTrue(records)
