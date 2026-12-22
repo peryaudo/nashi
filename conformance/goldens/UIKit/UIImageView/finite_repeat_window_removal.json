@@ -1,0 +1,53 @@
+{
+  "probe": "UIKit/UIImageView/finite_repeat_window_removal",
+  "records": [
+    {
+      "key": "atOnce_start",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "afterTurn_start",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "atOnce_removed",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "afterTurn_turned",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "afterTurn_removed",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "atOnce_early",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "afterTurn_early",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "atOnce_late",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "afterTurn_late",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "267fb7f181193a8cebbc998a1fb98259c5725185478ce02fdbf5a7d6fd064137"
+}

@@ -1,0 +1,68 @@
+{
+  "probe": "UIKit/UIImageView/lantern_gravel_otter",
+  "records": [
+    {
+      "key": "single_other_before",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "single_other_after",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "single_empty_before",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "single_empty_after",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "single_nil_before",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "single_nil_after",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "blank_other_before",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "blank_other_after",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "blank_empty_before",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "blank_empty_after",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "blank_nil_before",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "blank_nil_after",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "bb19dcad30c9d0b141bb2c1af847f7bde7ea3aef9cf3cf4a96771004633652a9"
+}

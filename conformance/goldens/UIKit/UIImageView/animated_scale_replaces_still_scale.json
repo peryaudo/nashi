@@ -1,0 +1,308 @@
+{
+  "probe": "UIKit/UIImageView/animated_scale_replaces_still_scale",
+  "records": [
+    {
+      "key": "twoTwoTwo_detached_prior",
+      "kind": "value",
+      "value": 2.0
+    },
+    {
+      "key": "twoTwoTwo_detached_prior_turn",
+      "kind": "value",
+      "value": 2.0
+    },
+    {
+      "key": "twoTwoTwo_detached_animated",
+      "kind": "value",
+      "value": 2.0
+    },
+    {
+      "key": "twoTwoTwo_detached_animated_turn",
+      "kind": "value",
+      "value": 2.0
+    },
+    {
+      "key": "twoTwoTwo_detached_next",
+      "kind": "value",
+      "value": 2.0
+    },
+    {
+      "key": "twoTwoTwo_detached_next_turn",
+      "kind": "value",
+      "value": 2.0
+    },
+    {
+      "key": "twoTwoTwo_shown_prior",
+      "kind": "value",
+      "value": 2.0
+    },
+    {
+      "key": "twoTwoTwo_shown_prior_turn",
+      "kind": "value",
+      "value": 2.0
+    },
+    {
+      "key": "twoTwoTwo_shown_animated",
+      "kind": "value",
+      "value": 2.0
+    },
+    {
+      "key": "twoTwoTwo_shown_animated_turn",
+      "kind": "value",
+      "value": 2.0
+    },
+    {
+      "key": "twoTwoTwo_shown_next",
+      "kind": "value",
+      "value": 2.0
+    },
+    {
+      "key": "twoTwoTwo_shown_next_turn",
+      "kind": "value",
+      "value": 2.0
+    },
+    {
+      "key": "twoTwoOne_detached_prior",
+      "kind": "value",
+      "value": 2.0
+    },
+    {
+      "key": "twoTwoOne_detached_prior_turn",
+      "kind": "value",
+      "value": 2.0
+    },
+    {
+      "key": "twoTwoOne_detached_animated",
+      "kind": "value",
+      "value": 2.0
+    },
+    {
+      "key": "twoTwoOne_detached_animated_turn",
+      "kind": "value",
+      "value": 2.0
+    },
+    {
+      "key": "twoTwoOne_detached_next",
+      "kind": "value",
+      "value": 1.0
+    },
+    {
+      "key": "twoTwoOne_detached_next_turn",
+      "kind": "value",
+      "value": 1.0
+    },
+    {
+      "key": "twoTwoOne_shown_prior",
+      "kind": "value",
+      "value": 2.0
+    },
+    {
+      "key": "twoTwoOne_shown_prior_turn",
+      "kind": "value",
+      "value": 2.0
+    },
+    {
+      "key": "twoTwoOne_shown_animated",
+      "kind": "value",
+      "value": 2.0
+    },
+    {
+      "key": "twoTwoOne_shown_animated_turn",
+      "kind": "value",
+      "value": 2.0
+    },
+    {
+      "key": "twoTwoOne_shown_next",
+      "kind": "value",
+      "value": 1.0
+    },
+    {
+      "key": "twoTwoOne_shown_next_turn",
+      "kind": "value",
+      "value": 1.0
+    },
+    {
+      "key": "oneTwoTwo_detached_prior",
+      "kind": "value",
+      "value": 1.0
+    },
+    {
+      "key": "oneTwoTwo_detached_prior_turn",
+      "kind": "value",
+      "value": 1.0
+    },
+    {
+      "key": "oneTwoTwo_detached_animated",
+      "kind": "value",
+      "value": 1.0
+    },
+    {
+      "key": "oneTwoTwo_detached_animated_turn",
+      "kind": "value",
+      "value": 1.0
+    },
+    {
+      "key": "oneTwoTwo_detached_next",
+      "kind": "value",
+      "value": 2.0
+    },
+    {
+      "key": "oneTwoTwo_detached_next_turn",
+      "kind": "value",
+      "value": 2.0
+    },
+    {
+      "key": "oneTwoTwo_shown_prior",
+      "kind": "value",
+      "value": 1.0
+    },
+    {
+      "key": "oneTwoTwo_shown_prior_turn",
+      "kind": "value",
+      "value": 1.0
+    },
+    {
+      "key": "oneTwoTwo_shown_animated",
+      "kind": "value",
+      "value": 1.0
+    },
+    {
+      "key": "oneTwoTwo_shown_animated_turn",
+      "kind": "value",
+      "value": 1.0
+    },
+    {
+      "key": "oneTwoTwo_shown_next",
+      "kind": "value",
+      "value": 2.0
+    },
+    {
+      "key": "oneTwoTwo_shown_next_turn",
+      "kind": "value",
+      "value": 2.0
+    },
+    {
+      "key": "threeTwoThree_detached_prior",
+      "kind": "value",
+      "value": 3.0
+    },
+    {
+      "key": "threeTwoThree_detached_prior_turn",
+      "kind": "value",
+      "value": 3.0
+    },
+    {
+      "key": "threeTwoThree_detached_animated",
+      "kind": "value",
+      "value": 3.0
+    },
+    {
+      "key": "threeTwoThree_detached_animated_turn",
+      "kind": "value",
+      "value": 3.0
+    },
+    {
+      "key": "threeTwoThree_detached_next",
+      "kind": "value",
+      "value": 3.0
+    },
+    {
+      "key": "threeTwoThree_detached_next_turn",
+      "kind": "value",
+      "value": 3.0
+    },
+    {
+      "key": "threeTwoThree_shown_prior",
+      "kind": "value",
+      "value": 3.0
+    },
+    {
+      "key": "threeTwoThree_shown_prior_turn",
+      "kind": "value",
+      "value": 3.0
+    },
+    {
+      "key": "threeTwoThree_shown_animated",
+      "kind": "value",
+      "value": 3.0
+    },
+    {
+      "key": "threeTwoThree_shown_animated_turn",
+      "kind": "value",
+      "value": 3.0
+    },
+    {
+      "key": "threeTwoThree_shown_next",
+      "kind": "value",
+      "value": 3.0
+    },
+    {
+      "key": "threeTwoThree_shown_next_turn",
+      "kind": "value",
+      "value": 3.0
+    },
+    {
+      "key": "twoOneTwo_detached_prior",
+      "kind": "value",
+      "value": 2.0
+    },
+    {
+      "key": "twoOneTwo_detached_prior_turn",
+      "kind": "value",
+      "value": 2.0
+    },
+    {
+      "key": "twoOneTwo_detached_animated",
+      "kind": "value",
+      "value": 2.0
+    },
+    {
+      "key": "twoOneTwo_detached_animated_turn",
+      "kind": "value",
+      "value": 2.0
+    },
+    {
+      "key": "twoOneTwo_detached_next",
+      "kind": "value",
+      "value": 2.0
+    },
+    {
+      "key": "twoOneTwo_detached_next_turn",
+      "kind": "value",
+      "value": 2.0
+    },
+    {
+      "key": "twoOneTwo_shown_prior",
+      "kind": "value",
+      "value": 2.0
+    },
+    {
+      "key": "twoOneTwo_shown_prior_turn",
+      "kind": "value",
+      "value": 2.0
+    },
+    {
+      "key": "twoOneTwo_shown_animated",
+      "kind": "value",
+      "value": 2.0
+    },
+    {
+      "key": "twoOneTwo_shown_animated_turn",
+      "kind": "value",
+      "value": 2.0
+    },
+    {
+      "key": "twoOneTwo_shown_next",
+      "kind": "value",
+      "value": 2.0
+    },
+    {
+      "key": "twoOneTwo_shown_next_turn",
+      "kind": "value",
+      "value": 2.0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "860df9a6ccbc95092c3c2b5b92def6ab03af81f192a4c181a3fdec15332631e2"
+}

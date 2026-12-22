@@ -1,0 +1,68 @@
+{
+  "probe": "UIKit/UIImageView/animation_change_ordinary_while_highlighted",
+  "records": [
+    {
+      "key": "unset_other_before",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "unset_other_after",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "unset_empty_before",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "unset_empty_after",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "unset_nil_before",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "unset_nil_after",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "set_other_before",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "set_other_after",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "set_empty_before",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "set_empty_after",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "set_nil_before",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "set_nil_after",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "9ae7427075479dbc7b0a9702d5ab3f539ec0bbb898a51cb0bd10a7937ca6d343"
+}

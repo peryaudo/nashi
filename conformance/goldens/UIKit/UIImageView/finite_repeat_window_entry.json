@@ -1,0 +1,28 @@
+{
+  "probe": "UIKit/UIImageView/finite_repeat_window_entry",
+  "records": [
+    {
+      "key": "entering_start",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "entering_added",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "entering_early",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "entering_late",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "59d1bd3a3601bd692e47811ac0e5c495180e6ca0e1d58deb07f7fd8e252f9366"
+}
