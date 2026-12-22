@@ -492,25 +492,22 @@ What a data delegate receives before the load ends, with and without a longer `C
 
 - `delegate_data_before_end`: 1 byte typed `application/octet-stream` arrives, and so do 600 bytes
   without a `Content-Type`.
+- `delegate_data_declared_byte_types`: 1 byte typed `application/json` or `text/html` arrives;
+  1 byte typed `image/png` is held.
+- `delegate_data_plain_text_byte` and `delegate_data_plain_text_block`: typed `text/plain`, 1 byte
+  is held and 512 bytes arrive.
 - `delegate_data_untyped_threshold`: without the header 511 bytes are held and 512 arrive.
-- `delegate_data_plain_text_byte`: 1 byte typed `text/plain` is held.
 - `suspend_resume_between_chunks` and its `_without_length` variant: 1 byte without the header is
   held.
 
 A developer's report on Apple's forums (https://developer.apple.com/forums/thread/64875, seen as a
-search summary) says the first 512 bytes are held except for JSON, and a comment there adds
-`application/octet-stream`. Nashi passes a body of those two declared types on as it arrives and
-holds any other until 512 bytes or its advertised length have arrived.
+search summary) says the first 512 bytes are held except for JSON. The `text/html` record shows
+that JSON is not the only exception. Nashi passes a body typed JSON, HTML or octet-stream on as it
+arrives and holds any other until 512 bytes or its advertised length have arrived.
 
-Awaiting an oracle answer, each with and without a longer `Content-Length`:
-
-- `delegate_data_declared_byte_types`: whether 1 byte typed `application/json`, `text/html` or
-  `image/png` arrives. Nashi passes JSON on at once on the forum report alone and holds the other
-  two; neither is confirmed.
-- `delegate_data_plain_text_block`: whether 512 bytes typed `text/plain` arrive.
-
-Not probed: a response that is not an `HTTPURLResponse`, which Nashi treats as a body without the
-header.
+Not probed: every other declared type, which Nashi holds (1 byte of each would settle it);
+`image/png` at 512 bytes; and a response that is not an `HTTPURLResponse`, which Nashi treats as a
+body without the header.
 
 ## Not probed
 

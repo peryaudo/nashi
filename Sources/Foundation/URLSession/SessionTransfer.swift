@@ -293,7 +293,7 @@ internal final class SessionTransfer: @unchecked Sendable {
         // end").
         let response = task.response as? HTTPURLResponse
         let passesAtOnce = response?.value(forHTTPHeaderField: "Content-Type") != nil
-            && ["application/json", "application/octet-stream"].contains(response?.mimeType?.lowercased())
+            && ["application/json", "application/octet-stream", "text/html"].contains(response?.mimeType?.lowercased())
         return handler == nil && !undelivered.isEmpty
             && (passesAtOnce || bytes.count >= 512
                 || expectedLength >= 0 && Int64(bytes.count) >= expectedLength)
