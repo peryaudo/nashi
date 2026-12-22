@@ -236,6 +236,9 @@ width rule for all inputs. See [NavigationStack](../../spec/SwiftUI/NavigationSt
   `navigationBarTitleDisplayMode(_:)` nor its `NavigationBarItem.TitleDisplayMode`, which belong to another area.
 - Review finding open, not verified against the oracle: `conformance/probes/SwiftUI/SystemFont/arriving_search_seen_button_empty_list_material.swift`:63: The bounds and window-coordinate frames of the image views outside the search field are not recorded for an empty searchable List that replaces a ProgressView after a conditional toolbar button was seen, neither while the list is empty nor after its rows arrive.
 
+`arriving_search_seen_button_then_content_state` does not build on the target: it uses `Color.blue`, which `api-docs/SwiftUI.json` does not
+list (PROMPT.md R13). `Color(UIColor.blue)` would serve. See [the SearchableField gaps](SearchableField.md).
+
 ## Verdict depends on which probes share the host process (runner)
 
 The oracle app declares the two BIZ UDGothic files of `oracle/ORACLE_ENV.json`
