@@ -2514,7 +2514,8 @@ extension Section: LayoutView where Parent: View, Content: View, Footer: View {
     var dataRowFrames: [ObjectIdentifier: CGRect] = [:]
     var visibleRowIDs: Set<ObjectIdentifier> = []
     var scrollRevision = 0
-    var rowCount = 0
+    var hasHadRows = false
+    var emptyUnderField: Int?
     var renderedScrollRevision = 0
 
     override var adjustedContentInset: UIEdgeInsets { insets }
@@ -2690,10 +2691,19 @@ internal nonisolated struct ListLayoutView<Content: View>: View, LayoutView {
             // An unmeasured insertion above the viewport uses the minimum
             // estimate rather than the measured height at its leading visible row.
             let dataRows = sections.flatMap(\.rows)
-            if scroll.hasLaidOut && scroll.rowCount == 0 && !dataRows.isEmpty && engine.navigationScreen?.search != nil {
-                engine.navigationMount?.searchView.capsule.useCompactMagnifier()
+            if let mount = engine.navigationMount {
+                // The first rows of a list that was empty under a presented field compact its image.
+                if dataRows.isEmpty {
+                    let underField = engine.navigationScreen?.search != nil && mount.searchView.superview != nil
+                    scroll.emptyUnderField = underField ? mount.presentation : nil
+                } else {
+                    if !scroll.hasHadRows && scroll.emptyUnderField == mount.presentation
+                        && mount.presentsRootScreen && engine.navigationRegion?.hasLargeTitle == true {
+                        mount.searchView.capsule.useCompactMagnifier()
+                    }
+                    scroll.hasHadRows = true
+                }
             }
-            scroll.rowCount = dataRows.count
             let previousIDs = Set(scroll.dataRowOrder)
             let firstVisible = scroll.dataRowOrder.first {
                 guard let frame = scroll.dataRowFrames[$0] else { return false }
@@ -3526,10 +3536,10 @@ private struct NavigationScreenIdentity: Hashable {
 
     required init?(coder: NSCoder) { nashiUnimplemented("NavigationSearchRegion.init(coder:)") }
 
-    func configure(_ search: SearchConfiguration, replacingContent: Bool, hasToolbarItem: Bool) {
+    func configure(_ search: SearchConfiguration, turnsCompact: Bool) {
         capsule.frame = CGRect(x: NavigationSearchView.edgeMargin, y: NavigationSearchView.topMargin,
                                width: max(0, bounds.width - 2 * NavigationSearchView.edgeMargin), height: NavigationSearchView.height)
-        capsule.configure(search, replacingContent: replacingContent, hasToolbarItem: hasToolbarItem)
+        capsule.configure(search, turnsCompact: turnsCompact)
     }
 }
 
@@ -3557,7 +3567,6 @@ private struct NavigationScreenIdentity: Hashable {
     private var clearAccessory: NavigationSearchClearAccessory?
     private var previousQuery: String?
     private var usesCompactMagnifier = false
-    private var hadToolbarItem = false
 
     override init(frame: CGRect) {
         super.init(frame: frame)
@@ -3575,19 +3584,16 @@ private struct NavigationScreenIdentity: Hashable {
 
     required init?(coder: NSCoder) { nashiUnimplemented("NavigationSearchView.init(coder:)") }
 
-    func configure(_ search: SearchConfiguration, replacingContent: Bool, hasToolbarItem: Bool) {
+    func configure(_ search: SearchConfiguration, turnsCompact: Bool) {
         let value = search.text.wrappedValue
         if field.session !== search.session {
             clearAccessory?.removeFromSuperview()
             clearAccessory = nil
             previousQuery = nil
             usesCompactMagnifier = false
-        } else if replacingContent || (hasToolbarItem && !hadToolbarItem) {
-            // A presented field turns compact when a list replaces the content above it,
-            // or when the screen gains a toolbar item.
+        } else if turnsCompact {
             useCompactMagnifier()
         }
-        hadToolbarItem = hasToolbarItem
         field.session = search.session
         search.session.present(field: field, query: value)
         if field.text != value { field.text = value }
@@ -3787,6 +3793,12 @@ private func nashiMakeHostedNavigationController(_ bar: UINavigationBar) -> UINa
     var preferences: [AnyHashable: Preferences] = [:]
     var didInstall = false
     var initialRevision: Int?
+    var visibleScreen: AnyHashable?
+    // Counts the changes of the visible screen: what was seen before one says nothing after it.
+    var presentation = 0
+    var presentsRootScreen: Bool { visibleScreen == AnyHashable(0) }
+    var fieldAwaitingItem: Int?
+    var screensWithItem: Set<AnyHashable> = []
     var screenRevisions: [AnyHashable: Int] = [:]
     var screenGeometry: [AnyHashable: NavigationScreenGeometry] = [:]
     var presentedScreens: Set<AnyHashable> = []
@@ -4094,6 +4106,16 @@ internal nonisolated struct NavigationStackView<Root: View>: View, LayoutView {
             let visibleRegion = NavigationRegion(frame: frame, insets: UIEdgeInsets(top: top + clearance + barFrame.height, left: 0, bottom: bottom + searchInset, right: 0), hasLargeTitle: largeTitle, title: scrollingTitle, replacesNonScrollingTitle: replacesNonScrollingTitle)
             engine.navigationRegion = visibleRegion
             if let host = engine.host, let owner = engine.controller, !HiddenLayout.active {
+                let staysOnScreen = mount.visibleScreen == screenKeys.last
+                if !staysOnScreen {
+                    mount.visibleScreen = screenKeys.last
+                    mount.presentation += 1
+                }
+                let itemCount = screen.toolbar.count { $0.layout.count > 0 }
+                let firstButtonArrives = itemCount == 1 && mount.fieldAwaitingItem == mount.presentation
+                    && !mount.screensWithItem.contains(screenKeys.last!)
+                if itemCount > 0 { mount.screensWithItem.insert(screenKeys.last!) }
+                mount.screensWithItem.formIntersection(screenKeys)
                 let navigation = mount.controller
                 let attaching = navigation.parent !== owner
                 if attaching { owner.addChild(navigation) }
@@ -4140,9 +4162,17 @@ internal nonisolated struct NavigationStackView<Root: View>: View, LayoutView {
                     let searchView = mount.searchView
                     if searchView.superview !== navigation.view { navigation.view.addSubview(searchView) }
                     searchView.frame = navigation.view.convert(searchFrame, from: host.window)
-                    searchView.configure(search, replacingContent: replacesNonScrollingTitle, hasToolbarItem: screen.hasToolbarItem)
+                    // A presented field turns compact when a list replaces the content above it
+                    // or its first button appears, on a large-title root.
+                    let turnsCompact = mount.presentsRootScreen && largeTitle
+                        && ((replacesNonScrollingTitle && staysOnScreen) || firstButtonArrives)
+                    searchView.configure(search, turnsCompact: turnsCompact)
+                    mount.fieldAwaitingItem = itemCount == 0 ? mount.presentation : nil
                     engine.searchInputRegions.append(searchView)
-                } else { mount.searchView.removeFromSuperview() }
+                } else {
+                    mount.searchView.removeFromSuperview()
+                    mount.fieldAwaitingItem = nil
+                }
             }
             for index in screenKeys.dropLast().indices where mount.preferences[screenKeys[index]] == nil {
                 engine.navigationScreen = screens[index]

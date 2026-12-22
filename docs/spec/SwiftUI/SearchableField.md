@@ -205,11 +205,11 @@ stack. A field that arrives with its list keeps frame (13, 9, 20.666667, 19.3333
 non-scrolling view (`large_fixed`) and one mounted first (`mounted_large`, `mounted_inline`). Its image changes to (13, 9.333333, 20.333333,
 18.666667) once it is on screen and either a list replaces the content above it (`outside_modifier`, where `searchable` is outside that
 content) or rows arrive in its empty list (`list_late_rows`, `list_all_features`). `search_transition_key_clear_prompt` records the same size
-after a change of the query. The target follows both cases, the first on a large-title screen.
+after a change of the query. The target follows both cases on a large-title root, the second for the first rows only.
 
 A toolbar button that appears once the field is on screen also shrinks the image: `list_late_toolbar_button` and
 `list_all_features_late_button` record the larger one before the button and (13, 9.333333, 20.333333, 18.666667) after it, while
-`list_all_features_rows_present`, with the button from the start, keeps the larger one. The target follows this.
+`list_all_features_rows_present`, with the button from the start, keeps the larger one. The target follows this for the first button of a large-title root.
 
 The `launch` step of `apps/clean-architecture-swiftui/recorded-trees.json` records the smaller image. The app shows its toolbar button from a
 permission state that arrives on its own, so the recording agrees with a button that appears after the field. On the target that state has
@@ -227,11 +227,14 @@ A toolbar item with content shows the upper image, frame (-120, -166, 642, 332) 
 - Text typed, set through the binding after mount, or the field focused: `SwiftUI/Searchable` and the gaps file.
 - A pull of the list: no public call delivers a touch in the oracle's host app ([TouchEvents](../UIKit/TouchEvents.md)).
 - Other screen sizes, landscape, and the iPad layouts that [guide] describes.
-- A field on an inline-title screen that is presented before a list replaces the content above it. The target keeps the larger image.
-- A presented list that already has rows and gains more, or loses all and gains them again. The target shrinks the image only when an empty
-  list gets rows.
-- A presented field whose toolbar button disappears and appears again, and one on a screen with several toolbar items. The target shrinks the
-  image whenever the screen goes from no item to some.
+- A field on a screen without a large title, or on a pushed screen, that sees a list replace its content, its first rows or its first button.
+- A presented list that already has rows and gains more, or loses all and gains them again, and one whose first rows arrive while its screen
+  is covered.
+- A presented field whose toolbar button disappears and appears again, one on a screen that gains several toolbar items at once, and one under
+  which a push puts a screen with a toolbar item.
+- A field that the screen covers and shows again after its content changed.
+
+  In all these cases the target keeps the larger image.
 - A toolbar item on a short list of an inline-title screen. The target keeps the upper image hidden.
 - The navigation list's top and bottom material region dimensions and opacity as the list becomes scrolled or the hosting window is resized. The at-rest snapshots establish the pinned screen's regions only. In particular the indicator length for arbitrary row heights remain unprobed.
 

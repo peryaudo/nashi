@@ -224,4 +224,10 @@ delivers the app's permission state and its loaded data is not settled by any so
 ([observations](../../spec/SwiftUI/SearchableField.md#the-magnifier-of-a-field-that-arrives-late)).
 
 The `accessibility` entries are still missing. The large title's label is 159 points wide against 155.333333 and the inline title's 79.666667
-against 77.666667, which come from the substitute font. The overlay controls are not affected by this repair; their state is given above.
+against 77.666667, which come from the substitute font.
+
+The goldens record the smaller search image only for a large-title root: a list replacing the content above the presented field, the first
+rows of its empty list, or its first toolbar button. In the other cases listed under
+[Not probed](../../spec/SwiftUI/SearchableField.md#not-probed) the target keeps the larger image, and what iOS shows is open: an inline-title
+or pushed screen, rows or a button that disappear and come back, several buttons arriving at once, a push under a shared field, and rows or
+content that change while the screen is covered. The overlay controls are not affected by this repair; their state is given above.

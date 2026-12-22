@@ -2593,6 +2593,133 @@ final class SwiftUIAppSceneTests: XCTestCase {
         }
     }
 
+    // What no golden records keeps the larger image: rows or a button that come back, several
+    // buttons, a screen without a large title, a pushed screen and a return to the root.
+    func testSceneSearchMagnifierKeepsSizeOutsideRecordedArrivals() throws {
+        let build = try ModuleBuild.made()
+        let flags = try Flags.read(repository.appendingPathComponent(".build/nashi-target"))
+        let source = #"""
+            import SwiftUI
+            import UIKit
+            import Foundation
+
+            // Rows of the root list, toolbar buttons and pushed screens.
+            typealias Stage = (rows: Int, buttons: Int, depth: Int)
+
+            func stages(_ kind: String) -> [Stage] {
+                switch kind {
+                case "rows", "untitledRows": [(0, 0, 0), (2, 0, 0)]
+                case "rowsAgain": [(2, 0, 0), (0, 0, 0), (2, 0, 0)]
+                case "button", "untitledButton": [(2, 0, 0), (2, 1, 0)]
+                case "buttonAgain": [(2, 1, 0), (2, 0, 0), (2, 1, 0)]
+                case "buttons": [(2, 0, 0), (2, 2, 0)]
+                case "covered": [(0, 0, 0), (0, 0, 1), (2, 0, 1)]
+                case "returned": [(0, 0, 0), (0, 0, 1), (2, 0, 1), (2, 0, 0)]
+                case "pushedShared": [(2, 0, 0), (2, 0, 1)]
+                default: preconditionFailure(kind)
+                }
+            }
+
+            @MainActor var apply: ((Stage) -> Void)?
+
+            @MainActor func verify(_ kind: String) {
+                let scene = UIApplication.shared.connectedScenes.first as! UIWindowScene
+                let window = scene.keyWindow!
+                func settle() {
+                    for _ in 0..<5 {
+                        RunLoop.main.run(until: Date().addingTimeInterval(0.05))
+                        window.layoutIfNeeded()
+                    }
+                }
+                settle()
+                for stage in stages(kind).dropFirst() {
+                    apply!(stage)
+                    settle()
+                }
+                func images(_ view: UIView, inField: Bool) -> [UIImageView] {
+                    let inside = inField || view is UISearchTextField
+                    if let image = view as? UIImageView { return inside && image.image != nil ? [image] : [] }
+                    return view.subviews.flatMap { images($0, inField: inside) }
+                }
+                let found = images(window, inField: false)
+                precondition(found.count == 1, "images \(found.count)")
+                let compact = ["rows", "button"].contains(kind)
+                let width: Double = compact ? 61.0 / 3 : 62.0 / 3
+                precondition(abs(Double(found[0].frame.width) - width) < 0.001, "magnifier \(found[0].frame)")
+                print("magnifier verified")
+                exit(0)
+            }
+
+            struct Ledger: View {
+                let kind: String
+                @State var rows: Int
+                @State var buttons: Int
+                @State var path = NavigationPath()
+                @State var query = ""
+                @State var other = ""
+                var shared: Bool { kind == "pushedShared" }
+                var list: some View {
+                    List { ForEach(0..<rows, id: \.self) { _ in Color.clear.frame(height: 44) } }
+                        .toolbar { ToolbarItem { if buttons > 0 { Button(action: {}, label: { Text("One") }) } } }
+                        .toolbar { ToolbarItem { if buttons > 1 { Button(action: {}, label: { Text("Two") }) } } }
+                        .navigationDestination(for: Int.self) { _ in
+                            if shared {
+                                Color.clear.navigationTitle("Entry")
+                                    .toolbar { ToolbarItem { Button(action: {}, label: { Text("Done") }) } }
+                            } else {
+                                Color.clear.searchable(text: $other).navigationTitle("Entry")
+                            }
+                        }
+                }
+                @ViewBuilder var root: some View {
+                    if kind.hasPrefix("untitled") {
+                        list.searchable(text: $query)
+                    } else if shared {
+                        list.navigationTitle("Ledger")
+                    } else {
+                        list.searchable(text: $query).navigationTitle("Ledger")
+                    }
+                }
+                var body: some View {
+                    let _ = (apply = { stage in
+                        rows = stage.rows
+                        buttons = stage.buttons
+                        if stage.depth > path.count { path.append(1) }
+                        if stage.depth < path.count { path.removeLast() }
+                    })
+                    if shared {
+                        NavigationStack(path: $path) { root }.searchable(text: $query)
+                    } else {
+                        NavigationStack(path: $path) { root }
+                    }
+                }
+            }
+
+            @main @MainActor struct Demo: App {
+                var body: some Scene {
+                    WindowGroup {
+                        let kind = CommandLine.arguments[1]
+                        let _ = RunLoop.main.perform { MainActor.assumeIsolated { verify(kind) } }
+                        Ledger(kind: kind, rows: stages(kind)[0].rows, buttons: stages(kind)[0].buttons)
+                    }
+                }
+            }
+            """#
+        let compiled = try build.compile(source, name: "swiftui-kept-magnifier", with: flags, parseAsLibrary: true)
+        XCTAssertTrue(compiled.ended.silentSuccess, compiled.ended.everything)
+        let fonts = repository.appendingPathComponent("ThirdParty/liberation-fonts")
+        for kind in ["rows", "untitledRows", "rowsAgain", "button", "untitledButton", "buttonAgain", "buttons",
+                     "covered", "returned", "pushedShared"] {
+            let ran = try execute(["/usr/bin/env",
+                                   "NASHI_SYSTEM_FONT_REGULAR=\(fonts.appendingPathComponent("LiberationSans-Regular.ttf").path)",
+                                   "NASHI_SYSTEM_FONT_BOLD=\(fonts.appendingPathComponent("LiberationSans-Bold.ttf").path)",
+                                   compiled.program.path, kind], seconds: 10)
+            XCTAssertEqual(ran.status, 0, "\(kind): \(ran.everything)")
+            XCTAssertFalse(ran.signalled, "\(kind): \(ran.everything)")
+            XCTAssertEqual(ran.output, "magnifier verified\n", kind)
+        }
+    }
+
     func testSceneNavigationLargeTitleRendersInsideLabel() throws {
         let build = try ModuleBuild.made()
         let flags = try Flags.read(repository.appendingPathComponent(".build/nashi-target"))
