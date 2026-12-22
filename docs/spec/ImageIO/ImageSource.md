@@ -475,12 +475,56 @@ dictionaries, layouts and sample values.
   `_large`, `_negative` and `_positive`, a sample that differs from the rounded exact transform is
   above it, with exact fractions from about 0.427 rounding up, but equal fractions do not all round
   alike. The three transforms of libjpeg-turbo and fixed-point matrix, AAN and Loeffler variants
-  were each compared with these records and `jpeg_gray_ac_unit`; none reproduces all five. Blocks
-  with one coefficient at many magnitudes, and with two coefficients, would constrain it further.
+  were each compared with these records and `jpeg_gray_ac_unit`; none reproduces all five.
 - APNG composition after earlier requests. In `frame_order_png_over`, frame 2 requested after
   frames 0 and 1 has one more red level than frame 2 requested first, at a sample its rectangle
-  leaves untouched. Partial frames over several colors and alphas, each index requested from a fresh
-  source and after each shorter sequence of earlier indices, would settle the rule.
+  leaves untouched.
+- The GenericCMYK to sRGB transform, the quantization of CMYK drawing, the scaled JPEG inverse
+  transform and the PNG reduction filter. The table gives each probe that shows one of these or
+  one of the two points above, and the list under it the observation that would settle the rule.
+
+| Probe | Where (first difference) | Oracle records | Target gives | Observation that would settle the rule |
+| --- | --- | --- | --- | --- |
+| `frame_order_png_over` | `sequential_2_provider`, sample 5, red | 135 | 134 | A |
+| `decode_jpeg_cmyk` | `image_drawn`, first sample | (0.733333, 0.27451, 0.282353, 1) | trap in `CGContext.draw(_:in:byTiling:)` | B and C |
+| `jpeg_cmyk_conversion_ramps` | `rgb_0` | (1, 0.998662, 0.996269, 1) | trap in `CGColor.converted(to:intent:options:)` | B |
+| `jpeg_cmyk_drawn_ramps` | `drawn`, first pixel | (255, 255, 254, 255) | trap in `CGContext.draw(_:in:byTiling:)` | B and C |
+| `jpeg_gray_ac_half_dc` | row 0, byte 59 | 122 | 121 | D |
+| `jpeg_gray_ac_large` | row 0, byte 8 | 106 | 105 | D |
+| `jpeg_gray_ac_negative` | row 0, byte 38 | 130 | 129 | D |
+| `jpeg_gray_ac_positive` | row 0, byte 33 | 130 | 129 | D |
+| `subsample_jpeg_alternating_even_rows` | factor 2, row 0, byte 8 | 124 | 123 | E |
+| `subsample_jpeg_alternating_odd_rows` | factor 2, row 0, byte 8 | 124 | 123 | E |
+| `subsample_jpeg_gradient_even_rows` | factor 1, row 2, byte 32 | 65 | 66 | D, then E |
+| `subsample_jpeg_gradient_odd_rows` | factor 1, row 0, byte 12 | 23 | 22 | D, then E |
+| `subsample_jpeg_impulse_even_rows` | factor 1, row 1, byte 20 | 1 | 0 | D, then E |
+| `subsample_jpeg_impulse_odd_rows` | factor 1, row 1, byte 20 | 1 | 0 | D, then E |
+| `subsample_jpeg_odd_4` | `image_provider`, sample 0, red | 207 | 206 | E |
+| `subsample_png_alternating_even_rows` | factor 16, row 0, byte 0 | 130 | 128 | F |
+| `subsample_png_alternating_odd_rows` | factor 2, row 9, byte 1 | 127 | 128 | F |
+| `subsample_png_gradient_even_rows` | factor 2, row 2, byte 42 | 118 | 117 | F |
+| `subsample_png_gradient_odd_rows` | factor 2, row 7, byte 18 | 105 | 106 | F |
+| `subsample_png_16` | `image_provider`, samples 0 and 1, blue | 80 and 86 | 79 and 87 | F |
+
+- A, APNG composition after earlier requests: partial over frames of several
+  colors and alphas, each index requested from a fresh source and after each
+  shorter sequence of earlier indices.
+- B, the CMYK transform: the ramps cover only some lines of a four-component
+  space. A published rule or a freely licensed CMYK profile has to match every
+  `rgb_n` record; conversions of mixed inputs away from the ramps would then
+  test it. Sampling Apple's profile densely enough to replace it would copy an
+  Apple asset (PROMPT.md §2.1.8), so no recording of that kind is asked for.
+- C, the quantization of CMYK drawing: constant CMYK blocks whose converted
+  components lie on either side of byte boundaries, converted and drawn.
+- D, the full-scale inverse transform: grayscale blocks with one coefficient at
+  many magnitudes and with two coefficients, including samples near 0 and 255.
+- E, the scaled JPEG inverse transform: the D blocks in grayscale at factors 2,
+  4 and 8, at even and odd dimensions, then the same blocks in one color
+  component at a time.
+- F, the PNG reduction filter: single impulses of several amplitudes at every
+  position modulo the factor, edges included, in rows and in columns, at factors
+  2 to 16, with widths and heights of mixed parity to separate the pass order.
+
 ## Follow-up oracle observations
 
 - U24: `jpeg_ycbcr_rounding` uses a quality-100, 4:4:4 JPEG with
