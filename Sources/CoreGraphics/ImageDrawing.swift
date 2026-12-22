@@ -293,7 +293,15 @@ extension CGContext {
             (!image.bitmapInfo.contains(.floatComponents) || image.bitsPerComponent == 16) &&
             (image.isMask ? image.bitsPerComponent == 8 && image.bitsPerPixel == 8
                           : [8, 16].contains(image.bitsPerComponent))
-        guard drawingPixelBytes == 4, !forLayer || layerSamples,
+        // Into gray pixels, and under the other modes into a layer on an alpha-only
+        // bitmap, images are observed with plain device or sRGB sources only.
+        let space = image.colorSpace
+        let sampleSpace = space?.model == .indexed ? space?.baseColorSpace : space
+        let plainSource = image.decode == nil && !image.bitmapInfo.contains(.floatComponents) &&
+            (sampleSpace == CGColorSpaceCreateDeviceRGB() || sampleSpace?.name == CGColorSpace.sRGB ||
+             sampleSpace == CGColorSpaceCreateDeviceGray() || sampleSpace?.name == CGColorSpace.genericGrayGamma2_2)
+        guard drawingPixelBytes == 4 || drawsGray, !forLayer || layerSamples && !drawsGray,
+              !drawsGray || plainSource && [8, 16].contains(image.bitsPerComponent),
               let source = ImagePixels(image, paint: paint,
                                        toP3: storedColorSpace?.name == CGColorSpace.displayP3),
               // A deferred bitmap would have to take the source's range.
@@ -338,7 +346,9 @@ extension CGContext {
         let nearestX = wholeReduction(horizontalScale, aligned: aligned)
         let nearestY = wholeReduction(verticalScale, aligned: aligned)
         let inverse = ctm.inverted()
-        let coverage = byTiling ? nil : rasterCoverage(rectangles([rect]).finiteContours, rule: .winding, pathFill: false)
+        // A tiled draw fills the clip, whose coverage then applies again
+        // (BlendModes/image_tiling_multiply).
+        let coverage = byTiling ? state.clip : rasterCoverage(rectangles([rect]).finiteContours, rule: .winding, pathFill: false)
         if byTiling { beginPath() }
         painted = true
 
@@ -529,31 +539,64 @@ extension CGContext {
             return max(0, min(limit - 1, Int((position - 1e-7).rounded(.up)) - 1))
         }
 
-        let destinationFirst = drawingAlphaInfo.rawValue == 2 || drawingAlphaInfo.rawValue == 6
-        let format = drawingLittleEndian
-            ? (destinationFirst ? PIXMAN_a8r8g8b8 : PIXMAN_r8g8b8a8)
-            : (destinationFirst ? PIXMAN_b8g8r8a8 : PIXMAN_a8b8g8r8)
-        guard let destination = pixman_image_create_bits(format, w, h,
-                drawingStorage.assumingMemoryBound(to: UInt32.self), stride) else {
-            nashiUnimplemented(api)
+        if state.blend != .normal && state.blend != .copy,
+           forLayer || BlendOperation(rawValue: state.blend.rawValue) == nil {
+            nashiUnimplemented("CGContext.setBlendMode(_:)")
         }
-        defer { pixman_image_unref(destination) }
-        // Pixman composites normal and copy; the other modes take BlendCore,
-        // which needs the destination's byte order.
-        var blend: BlendOperation?
-        if state.blend != .normal && state.blend != .copy {
-            // Whether the unused byte of a skip-alpha bitmap counts as alpha is not observed.
-            guard !forLayer, let operation = BlendOperation(rawValue: state.blend.rawValue),
-                  drawingAlphaInfo != .noneSkipFirst, drawingAlphaInfo != .noneSkipLast else {
-                nashiUnimplemented("CGContext.setBlendMode(_:)")
+        let mode = blendOperation
+        // Gray pixels, and every mode but normal and copy, composite one at a
+        // time; the rest go through pixman a row at a time.
+        let composesPixels = drawingPixelBytes != 4 || mode != .normal && mode != .copy
+        var destination: OpaquePointer?
+        if !composesPixels {
+            let destinationFirst = drawingAlphaInfo.rawValue == 2 || drawingAlphaInfo.rawValue == 6
+            let format = drawingLittleEndian
+                ? (destinationFirst ? PIXMAN_a8r8g8b8 : PIXMAN_r8g8b8a8)
+                : (destinationFirst ? PIXMAN_b8g8r8a8 : PIXMAN_a8b8g8r8)
+            guard let created = pixman_image_create_bits(format, w, h,
+                    drawingStorage.assumingMemoryBound(to: UInt32.self), stride) else {
+                nashiUnimplemented(api)
             }
-            blend = operation
+            destination = created
         }
-        // The byte of a destination pixel that holds each of R, G, B and A.
-        let channels = drawingLittleEndian
-            ? (destinationFirst ? [2, 1, 0, 3] : [3, 2, 1, 0])
-            : (destinationFirst ? [1, 2, 3, 0] : [0, 1, 2, 3])
-        let bitmap = drawingStorage.assumingMemoryBound(to: UInt8.self)
+        defer { if let destination { pixman_image_unref(destination) } }
+        let channels = drawingChannels
+        let skips = drawingSkipsAlpha
+        let applied = skips ? mode.onSkippedAlpha : mode
+        // A gray bitmap and its layers hold gray; other images are converted.
+        let graySpace = drawsGray && space?.model != .monochrome ? colorSpace : nil
+        // Under the other modes an image in a layer on an alpha-only bitmap is
+        // observed for these layouts, which differ in the components that give
+        // its value and alpha (BlendModes/alpha_only_layer_words_ and _orders_).
+        let alphaOnlyBlend = alphaInfo == .alphaOnly && composesPixels
+        let kind = image.alphaInfo.rawValue
+        let byteOrder = image.bitmapInfo.rawValue & 0x7000
+        let little32 = byteOrder == CGBitmapInfo.byteOrder32Little.rawValue && image.bitsPerPixel == 32
+        let redLast = space?.model == .rgb && kind == 1 && !little32
+        let valueChannel = redLast ? 0 : space?.model == .rgb && kind == 2 && little32 ? 2 : 3
+        let alphaChannel = redLast && image.bitsPerComponent == 16 ? 0 : 3
+        let transparentSource = image.bitsPerComponent == 16 && kind == 2
+        var partlyCovered = false
+        if alphaOnlyBlend {
+            let bigEndian = byteOrder == 0 || byteOrder == CGBitmapInfo.byteOrder32Big.rawValue
+            let wordOrder = byteOrder == CGBitmapInfo.byteOrder16Big.rawValue ||
+                byteOrder == CGBitmapInfo.byteOrder16Little.rawValue
+            let observed: Bool
+            switch (space?.model, image.bitsPerComponent) {
+            case (.rgb, 8): observed = (0...6).contains(kind) && (bigEndian || little32)
+            case (.rgb, 16): observed = [0, 1, 2, 3, 5].contains(kind) && wordOrder
+            case (.monochrome, 8): observed = [0, 1, 3].contains(kind) && bigEndian
+            default: observed = false
+            }
+            guard observed, plainSource else { nashiUnimplemented(api) }
+            // A single draw of a transparent source leaves the layer as it is;
+            // a tiled one composites it.
+            if transparentSource && !byTiling { return }
+            partlyCovered = (0..<pixelWidth * pixelHeight).contains {
+                let amount = Self.coverageProduct(coverage?[$0] ?? 255, state.clip?[$0] ?? 255)
+                return amount != 0 && amount != 255
+            }
+        }
         var pixels = [UInt32](repeating: 0, count: pixelWidth)
         var maskPixels = [UInt32](repeating: 0, count: pixelWidth)
         for row in 0..<pixelHeight {
@@ -601,15 +644,40 @@ extension CGContext {
                 } else {
                     rgba = sample(nearestIndex(x, image.width), nearestIndex(y, image.height))
                 }
-                if let blend {
-                    let offset = row*drawingStride + column*4
-                    var behind = BlendPixel.zero
-                    for c in 0..<4 { behind[c] = Double(bitmap[offset + channels[c]]) / 255 }
-                    let result = blend.composite(source: rgba, destination: behind,
-                                                 coverage: Double(amount) / 255,
-                                                 globalAlpha: Double(state.alpha))
-                    for c in 0..<4 {
-                        bitmap[offset + channels[c]] = UInt8((Self.clamp(CGFloat(result[c]))*255).rounded())
+                if let graySpace, rgba.w > 0 {
+                    let color = CGColor(colorSpace: sampleSpace!, components: [
+                        CGFloat(rgba.x / rgba.w), CGFloat(rgba.y / rgba.w), CGFloat(rgba.z / rgba.w), 1])!
+                    let gray = Double(color.converted(to: graySpace, intent: .defaultIntent, options: nil)!.components![0])
+                    rgba = SIMD4(gray * rgba.w, gray * rgba.w, gray * rgba.w, rgba.w)
+                }
+                if composesPixels {
+                    guard let applied else { continue }
+                    var input = BlendPixel.zero
+                    for c in 0..<4 { input[c] = Double((Self.clamp(CGFloat(rgba[c])*state.alpha)*255).rounded()) / 255 }
+                    composite(at: row * drawingStride + column * drawingPixelBytes, channels: channels,
+                              skippedByte: skips ? applied.compositesSkippedByte : nil) {
+                        if alphaInfo == .alphaOnly {
+                            var result = $0
+                            result.w = transparentSource
+                                ? mode.compositeAlphaOnly(source: 0, destination: $0.w, coverage: Double(amount) / 255)
+                                : mode.compositeAlphaOnlyImage(
+                                    value: input[valueChannel], alpha: input[alphaChannel], destination: $0.w,
+                                    coverage: Double(amount) / 255, tiled: byTiling, partial: partlyCovered)
+                            return result
+                        }
+                        if composesGrayAlpha(applied) {
+                            return BlendOperation.compositeNonseparableGrayAlpha(
+                                source: input, destination: $0, coverage: Double(amount) / 255)
+                        }
+                        if drawsGray && !applied.isNonseparable {
+                            if applied == .destinationAtop && bitsPerPixel == 16 && !byTiling {
+                                return BlendOperation.compositeWrappedDestinationAtop(
+                                    source: input, destination: $0, coverage: amount)
+                            }
+                            return applied.compositeGray(source: input, destination: $0, coverage: amount,
+                                                         hasAlphaByte: bitsPerPixel == 16)
+                        }
+                        return applied.composite(source: input, destination: $0, coverage: Double(amount) / 255, levels: 255)
                     }
                     continue
                 }
@@ -619,7 +687,7 @@ extension CGContext {
                 }
                 pixels[column] = packed
             }
-            if blend != nil { continue }
+            guard let destination else { continue }
             pixels.withUnsafeMutableBufferPointer { colors in
                 maskPixels.withUnsafeMutableBufferPointer { masks in
                     guard let source = pixman_image_create_bits(PIXMAN_a8b8g8r8, w, 1, colors.baseAddress, w*4),

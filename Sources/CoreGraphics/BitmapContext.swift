@@ -304,10 +304,10 @@ public final class CGContext: Hashable {
         draw(rectangles(rects), rule: .winding, clear: clear, pathFill: false)
     }
 
-    private var blendOperation: BlendOperation { BlendOperation(blendModeRawValue: state.blend.rawValue) }
+    var blendOperation: BlendOperation { BlendOperation(blendModeRawValue: state.blend.rawValue) }
 
     // The RGBA channel that each byte of a drawing destination's pixel stores.
-    private var drawingChannels: [Int] {
+    var drawingChannels: [Int] {
         let first = drawingAlphaInfo.rawValue == 2 || drawingAlphaInfo.rawValue == 6
         let order = first ? [3, 0, 1, 2] : [0, 1, 2, 3]
         if drawingPixelBytes == 4 { return drawingLittleEndian ? Array(order.reversed()) : order }
@@ -317,18 +317,18 @@ public final class CGContext: Hashable {
 
     // A gray bitmap with an alpha byte, skipped or not, and its layers have their
     // own result under the nonseparable modes.
-    private func composesGrayAlpha(_ mode: BlendOperation) -> Bool { mode.isNonseparable && bitsPerPixel == 16 }
+    func composesGrayAlpha(_ mode: BlendOperation) -> Bool { mode.isNonseparable && bitsPerPixel == 16 }
 
     // A gray bitmap and its layers composite in their own byte arithmetic.
-    private var drawsGray: Bool { alphaInfo != .alphaOnly && colorSpace?.model == .monochrome && bitsPerComponent == 8 }
+    var drawsGray: Bool { alphaInfo != .alphaOnly && colorSpace?.model == .monochrome && bitsPerComponent == 8 }
 
-    private var drawingSkipsAlpha: Bool { drawingAlphaInfo == .noneSkipLast || drawingAlphaInfo == .noneSkipFirst }
+    var drawingSkipsAlpha: Bool { drawingAlphaInfo == .noneSkipLast || drawingAlphaInfo == .noneSkipFirst }
 
     // The destination pixel at `offset` as premultiplied RGBA, and its store.
     // `skippedByte` is given for a bitmap that skips its alpha byte: the colors
     // composite over an opaque pixel, and it tells whether the alpha composites
     // over the stored byte.
-    private func composite(at offset: Int, channels: [Int], skippedByte: Bool? = nil,
+    func composite(at offset: Int, channels: [Int], skippedByte: Bool? = nil,
                            _ body: (BlendPixel) -> BlendPixel) {
         let bytes = drawingStorage.advanced(by: offset).assumingMemoryBound(to: UInt8.self)
         // A bitmap that stores no alpha is opaque.

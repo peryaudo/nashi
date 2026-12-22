@@ -761,9 +761,10 @@ Unspecified: confirm with a probe. Each point names the inputs that would settle
   `alpha_only_layer_words_` drawing with each would settle them.
 - **Gray wrapping and byte cases without a golden.** The wrapping fills on a premultiplied-first
   gray bitmap, which Nashi does not wrap, and destinationAtop of an image of several pixels.
-- **Scaled images under quality none.** Nashi draws enlargements on device axes, of whole factors on
-  the pixel grid or of a one-pixel image; other mappings end the process as unimplemented.
-  See [ImageDrawing](ImageDrawing.md#not-probed).
+- **Other images into gray bitmaps.** Image masks, floating-point components, decode arrays, color
+  spaces other than device or named gray and RGB and their indexed forms, and component depths other
+  than 8 and 16 end the process as unimplemented, as does `CALayer.render(in:)` into a gray bitmap.
+  A `gray_layer_image_` drawing with each would settle them.
 - **Other context formats.** Whether the modes blend the stored components of the context's own
   color space, or convert to RGB and back. Pair V, opaque and at (Da, Sa) = (0.5, 0.6), in a gray,
   a CMYK and a Display P3 context, for multiply, difference, hue and luminosity: the two answers
