@@ -3419,11 +3419,11 @@
       "trap": 0
      },
      "public": {
-      "fail": 1,
+      "fail": 0,
       "no_golden": 0,
-      "pass": 94,
+      "pass": 97,
       "quarantined": 0,
-      "total": 95,
+      "total": 97,
       "trap": 0
      }
     },
@@ -3439,7 +3439,7 @@
      }
     }
    },
-   "fail": 1,
+   "fail": 0,
    "holdout": {
     "fail": 0,
     "no_golden": 0,
@@ -3449,18 +3449,18 @@
     "trap": 0
    },
    "no_golden": 0,
-   "pass": 149,
+   "pass": 152,
    "quarantined": 0,
-   "total": 150,
+   "total": 152,
    "trap": 0
   }
  },
  "total": {
-  "fail": 5794,
+  "fail": 5793,
   "no_golden": 0,
-  "pass": 45844,
+  "pass": 45847,
   "quarantined": 2,
-  "total": 51808,
+  "total": 51810,
   "trap": 168
  }
 }
