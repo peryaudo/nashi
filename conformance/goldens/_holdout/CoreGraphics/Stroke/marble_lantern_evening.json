@@ -1,0 +1,17 @@
+{
+  "probe": "CoreGraphics/Stroke/marble_lantern_evening",
+  "records": [
+    {
+      "key": "pixels",
+      "kind": "sample",
+      "value": [
+        [0.8, 0.301961, 0.101961, 1.0],
+        [0.8, 0.301961, 0.101961, 1.0],
+        [0.0, 0.0, 0.0, 0.0]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "39211650bdfe26181ec531a525238c508bb5651de234595ca1192913522ad06d"
+}
