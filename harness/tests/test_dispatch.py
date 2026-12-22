@@ -7380,23 +7380,36 @@ class DispatcherWatchTest(Scratch):
     def test_rebase_task_read_forms_pass_both_hooks_for_every_owner(self):
         owners = self.load_script("harness/rebase_owners.py")
         worktree = Path(self.root, ".worktrees", ITEM.replace("/", "_"))
-        path = "api-docs/Assigned File.json"
         ours, theirs = Path(self.root, "ours"), Path(self.root, "theirs")
-        for file in (worktree / path, ours, theirs):
-            write(file, "<<<<<<< ours\n=======\n>>>>>>> theirs\n")
-        forms = [line.strip() for line in owners.rebase_read_help().splitlines() if line.startswith("  ")]
-        self.assertGreater(len(forms), 0)
-        for role in owners.ROLES:
-            for hook in ("pretool.py", "codex.py"):
-                for form in forms:
-                    command = (form.replace("<path>", shlex.quote(path))
-                               .replace("<ours>", shlex.quote(str(ours)))
-                               .replace("<theirs>", shlex.quote(str(theirs))))
-                    with self.subTest(role=role, hook=hook, command=command):
-                        result = self.worker_hook(command, hook=hook, role=role, cwd=worktree,
-                                                  NASHI_REBASE_PATHS=json.dumps([path]),
-                                                  NASHI_REBASE_INPUTS=json.dumps([str(ours), str(theirs)]))
-                        self.assertEqual(result.returncode, 0, result.stderr)
+        for file in (ours, theirs):
+            write(file, "fixture\n")
+        snapshots = [shlex.join([*command, str(ours), str(theirs)]) for command in (["cmp"], ["diff", "-u"])]
+        # The second set has a first path, the third set all paths, that only searches and sed can name.
+        for owned in (["api-docs/Assigned File.json", "api-docs/It's+second.json"],
+                      ["api-docs/A [b] (c).json", "api-docs/plain.json"],
+                      ["api-docs/only [bracketed].json"]):
+            for path in owned:
+                write(worktree / path, "<<<<<<< ours\n=======\n>>>>>>> theirs\n")
+            text = owners.rebase_read_help(owned)
+            commands = [line[2:] for line in text.splitlines() if line.startswith("  ")]
+            self.assertNotIn("<path>", text)
+            programs = {shlex.split(command)[0] for command in commands}
+            plain = any("[" not in path for path in owned)
+            self.assertEqual(programs, {"grep", "rg", "sed"} | (
+                {"cat", "head", "tail", "nl", "wc", "stat", "cmp", "diff", "git"} if plain else set()))
+            for role in owners.ROLES:
+                for hook in ("pretool.py", "codex.py"):
+                    for command in commands:
+                        with self.subTest(role=role, hook=hook, command=command):
+                            result = self.worker_hook(command, hook=hook, role=role, cwd=worktree,
+                                                      NASHI_REBASE_PATHS=json.dumps(owned))
+                            self.assertEqual(result.returncode, 0, result.stderr)
+                    for command in snapshots:
+                        with self.subTest(role=role, hook=hook, command=command):
+                            result = self.worker_hook(command, hook=hook, role=role, cwd=worktree,
+                                                      NASHI_REBASE_PATHS=json.dumps(owned),
+                                                      NASHI_REBASE_INPUTS=json.dumps([str(ours), str(theirs)]))
+                            self.assertEqual(result.returncode, 0, result.stderr)
         self.assertEqual(self.events(), [])
 
     def test_rebase_refusal_ends_with_one_admitted_command_on_named_assigned_path(self):

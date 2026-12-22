@@ -1,9 +1,11 @@
 # SPDX-License-Identifier: Apache-2.0
 """Resolve flow-owned Git rebase stops (harness/item-result.md, version 1)."""
+import importlib.util
 import os
 import re
 import stat
 import subprocess
+import sys
 import tempfile
 from pathlib import Path
 
@@ -20,26 +22,23 @@ DRIVERS = ("api-docs-merge", "lines-merge", "appends-merge")
 NOTICES = {"NOTICE", "THIRD_PARTY_NOTICES.md", "NOTES_FOR_HUMAN.md", "DECISIONS.md"}
 
 
-REBASE_READ_FORMS = (
-    "cat <path>", "head -n 10 <path>", "tail -n 10 <path>", "nl -ba <path>",
-    "wc <path>", "stat <path>", "cmp <ours> <theirs>", "diff -u <ours> <theirs>",
-    "grep -n '^<<<<<<<' <path>",
-    "rg -n '^(<<<<<<<|=======|>>>>>>>)' <path>",
-    "rg -n -F '<<<<<<<' <path>", "grep -n -A 2 '<<<<<<<' <path>",
-    "rg -n -B 2 '=======' <path>", "rg -n -C 2 '>>>>>>>' <path>",
-    "sed -n 638,647p <path>",
-    "git status --short -- <path>", "git diff -- <path>", "git ls-files --stage -- <path>",
-    "git show :1:<path>", "git show :2:<path>", "git show :3:<path>",
-    "git diff --no-ext-diff --no-textconv :2:<path> :3:<path>",
-)
-
-
-def rebase_read_help():
-    commands = "\n".join("  " + command for command in REBASE_READ_FORMS)
-    return ("Use one command at a time. Replace <path> with an assigned path. "
-            "Use two assigned files or the merge driver snapshots for <ours> and <theirs>. "
-            "Quote file paths that contain spaces. Read using these forms (adjust counts and patterns as needed):\n"
-            + commands + "\n")
+def rebase_read_help(owned):
+    """The examples come from the hook, which holds them beside the rules that admit them."""
+    hook = Path(__file__).resolve().parents[1] / ".claude/hooks/pretool.py"
+    spec = importlib.util.spec_from_file_location("nashi_pretool", hook)
+    rules = importlib.util.module_from_spec(spec)
+    # The hook extends sys.path and turns off bytecode files for its own process, not the flow's.
+    path, bytecode = list(sys.path), sys.dont_write_bytecode
+    try:
+        sys.dont_write_bytecode = True
+        spec.loader.exec_module(rules)
+    finally:
+        sys.path[:], sys.dont_write_bytecode = path, bytecode
+    commands = "".join("  " + command + "\n" for command in rules.rebase_read_examples(owned))
+    return ("Use one command at a time. Read with a quoted search pattern, a literal sed range or "
+            "these other forms, naming only the files assigned to you (adjust files, counts and "
+            "patterns as needed; the merge driver snapshots named below are also readable):\n"
+            + commands)
 
 
 def judged(path):
@@ -295,7 +294,7 @@ def resolve(driver, root, item, error, report):
                 task = (f"Resolve this rebase stop for commit {head}. Your paths are {compact(owned)}. "
                         "Keep both sides' intent. Touch only these paths. Leave the resolutions unstaged. "
                         f"Run file commands from {worktree}. "
-                        + rebase_read_help()
+                        + rebase_read_help(owned)
                         + "Use the edit tools or explicit paths with cp, rm, tee or file redirection "
                         "for edits. "
                         "To take a whole side, use git checkout or git restore with --ours or "
