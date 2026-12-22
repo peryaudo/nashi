@@ -148,6 +148,15 @@ The remaining entries keep their probes in `SwiftData/FirstAppInventory` and `Sw
 - The moments of autosave beyond what Q9 shows: an insert with autosave on and records of `hasChanges` after turns, after a layout and after the window is hidden.
 - `Scene.modelContainer(_:)` at run time: a launched `WindowGroup` whose root view has a query. `SwiftUI/AppScene` covers launching.
 
+## Delivery order around an awaited writer
+
+Which of the query's results and a `@State` flag a body sees first is Unspecified: confirm with a probe — a view starts a task that awaits a
+`@ModelActor` inserting two models and saving, then sets the flag. A body may see the flag with zero results first, or only with two; a
+searchable `List` mounted by the flag may then first appear with zero rows or with two. The public `delivery_after_actor_*` probes log every body
+evaluation's flag and result count in order: `flag` and `flag_detached` in a plain view, `search_list` and `search_list_detached` also log the
+list's and the rows' appearances. The detached forms make the actor off the main actor. These were added after the second review round; their
+recordings are pending. The holdout samples this behavior with other data.
+
 ## Probe coverage
 
 The first public set observes Q1–Q25. The hosting-controller probes record the cumulative body log and count at first layout, after turns, and after layout and further turns. The action that copies a query's array into parent state also records its calls separately. The context-identity case leaves the container's default autosave setting in place without writing data. Except for that case, store-backed probes disable autosave and save explicitly where needed. The two unmounted cases ask whether the call or mount ends the process; the empty mounted container provides the bounding case.
