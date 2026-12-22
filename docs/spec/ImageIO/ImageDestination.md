@@ -396,7 +396,6 @@ Nothing above decides these; each is the writer's own.
 - Use from several threads.
 - Output that cannot be written for lack of space or rights: a destination on a read-only place in
   the sandbox.
-
 - The resampling filter of a maximum pixel size: a gradient at sizes below and above the image's.
 - Two and more images with a count of 0 or -1, in both formats.
 - A thumbnail of images of other sizes and shapes than 640 x 480, one smaller than 160 among them.
@@ -409,10 +408,7 @@ Nothing above decides these; each is the writer's own.
   2/255 (known gaps) is not settled.
 - Adding from a source that has orientation and resolution with a null value for the whole TIFF,
   JFIF or Exif dictionary. U18 covers null for a property and for nested resolution keys only.
-- The quantization tables behind a quality: the DQT segments of a JPEG written at 0, 0.1, 0.5, 1 and
-  without a quality.
-- A null in place of the TIFF, JFIF or Exif dictionary of an image added from a source, and what a
-  source's GPS, XMP and camera entries become.
+- What a source's GPS, XMP and camera entries become in the written file.
 
 The item that brings the area to the target adds and changes no probe, so these points stay open for a
 probe item. Until the oracle answers them, what the writer does there is its own choice (above) and
