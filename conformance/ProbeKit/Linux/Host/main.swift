@@ -62,6 +62,43 @@ private func monotonicNanoseconds() -> UInt64 {
     return UInt64(now.tv_sec) * 1_000_000_000 + UInt64(now.tv_nsec)
 }
 
+/// The first 511 bytes of a file the kernel makes on reading, as text; nil where it cannot be read.
+private func kernelText(_ path: String) -> String? {
+    let descriptor = open(path, O_RDONLY | O_CLOEXEC)
+    guard descriptor >= 0 else {
+        return nil
+    }
+    defer { close(descriptor) }
+    var bytes = [UInt8](repeating: 0, count: 511)
+    let count = bytes.withUnsafeMutableBytes { read(descriptor, $0.baseAddress, $0.count) }
+    return count > 0 ? String(decoding: bytes[..<count], as: UTF8.self) : nil
+}
+
+/// What the kernel says of the main thread, the one a probe runs on: the thread that leads the
+/// process, whose figures are those of `/proc/self`.
+private struct MainThread {
+    /// Nanoseconds it has run, and nanoseconds it has stood runnable without a processor, up to
+    /// the last time it was given one.
+    var ran: UInt64
+    var waited: UInt64
+
+    /// Nil where the kernel keeps no such figures; it then has none or gives zeros.
+    static func figures() -> MainThread? {
+        let words = kernelText("/proc/self/schedstat")?.split(separator: " ")
+        guard let words, words.count == 3, let ran = UInt64(words[0]), let waited = UInt64(words[1]), ran > 0 else {
+            return nil
+        }
+        return MainThread(ran: ran, waited: waited)
+    }
+
+    /// Whether it is running or waiting for a processor: state `R` of `/proc/self/stat`, the word
+    /// after the name in parentheses.
+    static var runnable: Bool {
+        let text = kernelText("/proc/self/stat")
+        return text?.split(separator: ")").last?.split(separator: " ").first == "R"
+    }
+}
+
 private func refuse(_ message: String) -> Never {
     say(message)
     exit(HostStatus.refused)
@@ -69,7 +106,7 @@ private func refuse(_ message: String) -> Never {
 
 /// What one launch is asked to do, in the format of the section "Plan".
 struct HostPlan {
-    static let version = 1
+    static let version = 2
     static let longestTimeoutMilliseconds = 600_000
 
     struct Entry {
@@ -197,11 +234,23 @@ final class HostJournal: @unchecked Sendable {
     }
 }
 
-/// Ends the process when a probe runs past its time. The probe runs on the main thread and may
-/// never return, so the watch is kept on a thread of its own.
+/// Ends the process when a probe runs past its time (`../README.md`, "The time of a probe"). The
+/// probe runs on the main thread and may never return, so the watch is kept on a thread of its own.
 final class HostWatchdog: @unchecked Sendable {
+    /// The wall-clock time after which a probe ends whatever it waited for.
+    static let wallBoundSeconds: UInt64 = 600
+
+    private struct Watch {
+        var id: String
+        var limit: UInt64
+        var began: UInt64
+        var waitedBefore: UInt64?
+        /// The time the main thread had run at the last look after the limit's wall-clock time.
+        var ranAtLastLook: UInt64?
+    }
+
     private let lock = ProbeLock()
-    private var current: (id: String, deadline: UInt64)?
+    private var current: Watch?
     private let journal: HostJournal
 
     init(journal: HostJournal) {
@@ -216,8 +265,9 @@ final class HostWatchdog: @unchecked Sendable {
     }
 
     func arm(id: String, milliseconds: Int) {
+        let waited = MainThread.figures()?.waited
         lock.lock()
-        current = (id, monotonicNanoseconds() + UInt64(milliseconds) * 1_000_000)
+        current = Watch(id: id, limit: UInt64(milliseconds) * 1_000_000, began: monotonicNanoseconds(), waitedBefore: waited)
         lock.unlock()
     }
 
@@ -231,12 +281,40 @@ final class HostWatchdog: @unchecked Sendable {
         while true {
             usleep(10_000)
             lock.lock()
-            if let current, monotonicNanoseconds() > current.deadline {
-                journal.write("timeout \(current.id)")
-                _exit(HostStatus.timeout)
+            if var watch = current {
+                look(&watch)
+                current = watch
             }
             lock.unlock()
         }
+    }
+
+    /// Ends the process if the probe is past its limit or the wall-clock bound.
+    private func look(_ watch: inout Watch) {
+        let wall = monotonicNanoseconds() - watch.began
+        guard wall > watch.limit else {
+            return
+        }
+        let figures = MainThread.figures()
+        var waiting: UInt64 = 0
+        if let figures, let before = watch.waitedBefore, figures.waited > before {
+            waiting = min(figures.waited - before, wall)
+        }
+        // The kernel adds a wait to its figure when the wait ends: a thread that may be in one,
+        // runnable and not seen to run since the look before, is judged at a later look.
+        let ranBefore = watch.ranAtLastLook
+        watch.ranAtLastLook = figures?.ran
+        let counted = wall - waiting
+        if wall <= HostWatchdog.wallBoundSeconds * 1_000_000_000 {
+            guard counted > watch.limit else {
+                return
+            }
+            if let figures, MainThread.runnable, ranBefore == nil || ranBefore == figures.ran {
+                return
+            }
+        }
+        journal.write("timeout \(watch.id) \(counted / 1_000_000) \(waiting / 1_000_000)")
+        _exit(HostStatus.timeout)
     }
 }
 

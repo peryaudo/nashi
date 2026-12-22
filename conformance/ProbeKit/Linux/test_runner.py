@@ -226,7 +226,7 @@ TOKEN, BEHAVIORS, ROOT = "@TOKEN@", json.loads(r"""@BEHAVIORS@"""), "@ROOT@"
 mode = open(os.path.join(ROOT, "host.mode")).read().strip() if os.path.exists(os.path.join(ROOT, "host.mode")) else ""
 plan, out = sys.argv[1], sys.argv[2]
 lines = open(plan).read().split("\n")
-assert lines[0] == "plan 1" and lines[-1] == "", lines
+assert lines[0] == "plan 2" and lines[-1] == "", lines
 fields = dict(line.split(" ", 1) for line in lines[1:-1] if not line.startswith(("probe ", "class ")))
 probes = [line.split(" ")[1:] for line in lines if line.startswith("probe ")]
 with open(os.path.join(ROOT, "host.launches"), "a") as f:
@@ -311,8 +311,18 @@ for index, (identifier, digest) in enumerate(probes):
     if behavior == "exit0":
         sys.exit(0)
     if behavior in ("timeout", "self-timeout"):
+        note("timeout %s 30010 2500" % identifier)
+        os._exit(70)
+    if behavior == "past-the-bound":
+        note("timeout %s 1500 598600" % identifier)
+        os._exit(70)
+    if behavior == "no-times":
         note("timeout " + identifier)
         os._exit(70)
+    if behavior == "waits-long":
+        # Longer than the time its probe may run and the launch allowance, and within the bound.
+        time.sleep(1.5)
+        behavior = "ok"
     if behavior == "hang":
         time.sleep(1000)
     if behavior == "marker-then-ok":
@@ -550,12 +560,34 @@ class Documents(RunnerCase):
         self.tree.probe("Mod/Area/a_hangs", "hang")
         self.tree.probe("Mod/Area/b_fine")
         made = self.tree.new_runner()
-        made.launch_allowance = 0.3
+        made.launch_allowance, made.wall_bound = 0.3, 0.2
         made.run(timeout=0.2).close()
         document = self.tree.document("Mod/Area/a_hangs")
         self.assertEqual(document["status"], "timeout")
         self.assertIn("was killed", document["detail"])
         self.assertNotIn("status", self.tree.document("Mod/Area/b_fine"))
+
+    def test_no_host_is_killed_before_the_wall_clock_bound_of_a_probe(self):
+        self.tree.probe("Mod/Area/a_waits", "waits-long")
+        made = self.tree.new_runner()
+        made.launch_allowance, made.wall_bound = 0.3, 30.0
+        made.run(timeout=0.2).close()
+        self.assertNotIn("status", self.tree.document("Mod/Area/a_waits"))
+
+    def test_a_timeout_gives_the_counted_and_the_waiting_time(self):
+        self.tree.probe("Mod/Area/a_late", "timeout")
+        self.tree.probe("Mod/Area/b_bound", "past-the-bound")
+        self.tree.run(timeout=5)
+        late = self.tree.document("Mod/Area/a_late")
+        self.assertEqual((late["status"], late["detail"]), ("timeout", "the probe ran longer than 5 seconds: "
+                         "30.010 seconds counted, 2.500 seconds more waiting for a processor"))
+        bound = self.tree.document("Mod/Area/b_bound")
+        self.assertEqual((bound["status"], bound["detail"]), ("timeout", "the probe passed the wall-clock bound of 600 seconds: "
+                         "1.500 seconds counted, 598.600 seconds more waiting for a processor"))
+
+    def test_a_timeout_line_without_its_times_does_not_fit_the_journal(self):
+        self.tree.probe("Mod/Area/a_late", "no-times")
+        self.assertIn("does not fit the plan", self.tree.stop(self, runner.FAILED))
 
     def test_more_probes_than_one_plan_holds_all_run(self):
         names = ["p%d" % index for index in range(5)]
@@ -593,7 +625,7 @@ class Launch(RunnerCase):
         self.tree.run(timeout=2.5)
         self.assertEqual(self.tree.launches()[-1]["SWIFT_DETERMINISTIC_HASHING"], "1")
         launch = self.tree.launches()[-1]
-        self.assertEqual(launch["plan"][0], "plan 1")
+        self.assertEqual(launch["plan"][0], "plan 2")
         self.assertRegex(launch["plan"][1], r"\Astage [0-9a-f]{64}\Z")
         self.assertEqual(launch["plan"][2:4], ["timeout_ms 2500", "timezone Asia/Tokyo"])
         self.assertEqual(launch["plan"][4:6], ["class Inner", "class UIView"])
@@ -661,7 +693,7 @@ class Launch(RunnerCase):
             os.path.exists(self.tree.path("host.launches")) and os.unlink(self.tree.path("host.launches"))
             self.tree.run(timeout=timeout)
             launches = self.tree.launches()
-            self.assertEqual([launch["plan"][2] for launch in launches], ["timeout_ms 30000"] * 4 + ["timeout_ms 300", stated])
+            self.assertEqual([launch["plan"][2] for launch in launches], ["timeout_ms 10000"] * 4 + ["timeout_ms 300", stated])
             self.assertNotIn("status", self.tree.document("Mod/Area/fine"))
 
     def test_the_host_runs_under_the_limiter(self):
@@ -2125,7 +2157,7 @@ class Command(unittest.TestCase):
                     told = (arguments, fixture)
                     status, errors, calls, tree = self.call(arguments, "session", **fixture)
                     self.assertEqual(calls[0], ("root", tree.root), told)
-                    self.assertEqual(calls[1], ("run", {"prefix": prefix, "kinds": kinds, "timeout": 2.0 if "--timeout" in arguments else 30.0}), told)
+                    self.assertEqual(calls[1], ("run", {"prefix": prefix, "kinds": kinds, "timeout": 2.0 if "--timeout" in arguments else 10.0}), told)
                     self.assertEqual(calls[2], ("judge", tree.path("results"), case[column], mode), told)
                     self.assertEqual(calls[3:], [("close",)], told)
                     # Only the run that would have written and did not says that it kept the record.

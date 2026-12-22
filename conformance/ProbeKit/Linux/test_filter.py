@@ -379,7 +379,7 @@ class Filtered(CommandCase):
                 del self.calls[:]
                 status, out, errors = self.conform(*arguments)
                 self.assertEqual(status, 0, out + errors)
-                self.assertEqual(self.runs(), [{"prefix": arguments[1].rstrip("/"), "kinds": kinds, "timeout": 30.0}])
+                self.assertEqual(self.runs(), [{"prefix": arguments[1].rstrip("/"), "kinds": kinds, "timeout": 10.0}])
                 self.assertEqual(self.last_build(), expected)
 
     def test_the_runs_of_every_probe_still_build_every_probe(self):
@@ -417,7 +417,7 @@ class Filtered(CommandCase):
         del self.calls[:]
         status, out, errors = self.conform(*self.GATE)
         self.assertEqual(status, 1, out + errors)
-        self.assertEqual(self.runs(), [{"prefix": None, "kinds": BOTH, "timeout": 30.0}])
+        self.assertEqual(self.runs(), [{"prefix": None, "kinds": BOTH, "timeout": 10.0}])
         self.assertIn("GATE the ratchet is violated in: Else/Area", out)
         self.assertIn("conform: gate closed", out)
         self.assertNotIn("conform: gate open", out)
@@ -425,7 +425,7 @@ class Filtered(CommandCase):
         del self.calls[:]
         status, out, errors = self.conform("--ratchet")
         self.assertEqual(status, 1, out + errors)
-        self.assertEqual(self.runs(), [{"prefix": None, "kinds": BOTH, "timeout": 30.0}])
+        self.assertEqual(self.runs(), [{"prefix": None, "kinds": BOTH, "timeout": 10.0}])
         self.assertIn("RATCHET Else/Area/three is listed in PASSING.txt and is now FAIL", out)
         self.assertIn("RATCHET a holdout probe of Else/Area that passed no longer passes", out)
         self.assertIn("conform: ratchet violated (5 probes listed)", out)
@@ -489,7 +489,7 @@ class Filtered(CommandCase):
                 del self.calls[:]
                 status, out, errors = conform(*self.GATE)
                 self.assertEqual(status, 0, out + errors)
-                self.assertEqual(self.runs(), [{"prefix": None, "kinds": BOTH, "timeout": 30.0}])
+                self.assertEqual(self.runs(), [{"prefix": None, "kinds": BOTH, "timeout": 10.0}])
                 self.assertEqual(self.last_build(), (["Else/Area/three", "Mod/Area/one", "Mod/Area/two"], 2))
                 self.assertIn("conform: gate open\n", out)
                 document = json.loads(conform("--gate", "--" + HELD, "--filter", "Mod/Area/", "--json")[1])

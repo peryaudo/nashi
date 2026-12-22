@@ -27,7 +27,7 @@ import threading
 import time
 import traceback
 
-PLAN_VERSION = 1
+PLAN_VERSION = 2
 RESULT_SCHEMA = 1
 TABLE_FORMAT = 2
 CACHE_VERSION = 3
@@ -45,6 +45,7 @@ MODULE_NAME = re.compile(r"[A-Za-z][A-Za-z0-9_]*\Z")
 CLASS_NAME = re.compile(r"[A-Za-z_][A-Za-z0-9_.]*\Z")
 TIMEZONE = re.compile(r"[A-Za-z0-9_+/-]{1,255}\Z")
 DIGEST = re.compile(r"[0-9a-f]{64}\Z")
+TIME = re.compile(r"[0-9]{1,15}\Z")
 TRAP_MARKER = "nashi: unimplemented API reached: "
 TRAP_END = " (declared at "
 SELF_MODULE = "ProbeKitSelfTest"
@@ -60,7 +61,10 @@ MAX_FILE = 16 * 1024 * 1024
 MAX_LOG = 1024 * 1024
 MAX_DETAIL = 4000
 MAX_TIMEOUT = 600.0
-DEFAULT_TIMEOUT = 30.0
+DEFAULT_TIMEOUT = 10.0
+# The wall-clock time after which the host ends a probe whatever it waited for, as
+# HostWatchdog.wallBoundSeconds of Host/main.swift states it (README.md, "The time of a probe").
+WALL_BOUND = 600.0
 # Set by tools/conform for the judges' own tests, which never build or run the repository's probes.
 SELFTEST = "NASHI_CONFORM_SELFTEST"
 # Set by harness/merge-request to a value of its own for the judges of one attempt: a run that
@@ -738,6 +742,7 @@ class Runner:
     repetitions = 1
     requested_areas = frozenset()
     launch_allowance = 90.0
+    wall_bound = WALL_BOUND
     self_timeout = 0.3
     # The time each of the other probes of the self-check may run, whatever --timeout says.
     self_check_timeout = DEFAULT_TIMEOUT
@@ -2146,9 +2151,7 @@ class Runner:
                         process.wait()
                         raise
                 try:
-                    process.wait(timeout * len(batch) + self.launch_allowance)
-                except subprocess.TimeoutExpired:
-                    killed = True
+                    killed = not self.wait_for_host(process, os.path.join(directory, "out", "journal.txt"))
                 finally:
                     # Whatever the probes left running goes with the host.
                     try:
@@ -2166,6 +2169,32 @@ class Runner:
             f.seek(max(0, os.path.getsize(log_path) - MAX_LOG))
             log = f.read().decode("utf-8", "replace")
         return directory, status, killed, log
+
+    def wait_for_host(self, process, journal):
+        """Waits for the host to end, for as long as its journal goes on growing: False when
+        nothing was added to it for the wall-clock bound of a probe and the launch allowance."""
+        size, since = None, time.monotonic()
+        while True:
+            try:
+                process.wait(min(0.1, self.launch_allowance))
+                return True
+            except subprocess.TimeoutExpired:
+                pass
+            try:
+                now = os.lstat(journal).st_size
+            except FileNotFoundError:
+                now = None
+            if now != size:
+                size, since = now, time.monotonic()
+            elif time.monotonic() - since > self.wall_bound + self.launch_allowance:
+                return False
+
+    def timeout_detail(self, timeout, counted, waiting):
+        """What the host's line `timeout` says, in words. `counted` and `waiting` are its
+        milliseconds."""
+        passed = "the probe ran longer than %g seconds" % timeout if counted >= round(timeout * 1000) \
+            else "the probe passed the wall-clock bound of %g seconds" % self.wall_bound
+        return "%s: %.3f seconds counted, %.3f seconds more waiting for a processor" % (passed, counted / 1000, waiting / 1000)
 
     def launch_once(self, batch, token, timeout, timezone, classes, parts, strict=False):
         """One launch of the host for `batch`. Settles the probes the launch got to and returns
@@ -2198,7 +2227,9 @@ class Runner:
         settled, current, ended = 0, None, False
         for event in events:
             expected = batch[settled] if settled < len(batch) else None
-            if ended or (event != ("end",) and (len(event) != 2 or expected is None or event[1] != expected.id)):
+            words = 4 if event[0] == "timeout" else 2
+            if ended or (event != ("end",) and (len(event) != words or expected is None or event[1] != expected.id
+                                                or not all(TIME.match(word) for word in event[2:]))):
                 raise misfit
             if event == ("end",):
                 if current is not None or expected is not None or status != 0:
@@ -2215,7 +2246,7 @@ class Runner:
                 current.settle("ok", document=document)
                 current, settled = None, settled + 1
             elif event[0] == "timeout" and current is not None and status == HOST_TIMEOUT:
-                current.settle("timeout", "the probe ran longer than %g seconds" % timeout)
+                current.settle("timeout", self.timeout_detail(timeout, int(event[2]), int(event[3])))
                 current, settled = None, settled + 1
                 ended = True
             elif event[0] == "missing" and current is None:
@@ -2226,7 +2257,8 @@ class Runner:
             output = since_start(log, current.id)
             trap = None if killed or status == 0 else trap_name(output)
             if killed:
-                current.settle("timeout", "the host did not end the probe after %g seconds and was killed" % timeout)
+                current.settle("timeout", "the host added nothing to its journal for %g seconds and was killed; it says no "
+                               "counted or waiting time" % (self.wall_bound + self.launch_allowance))
             elif settled > 0:
                 if strict:
                     raise misfit

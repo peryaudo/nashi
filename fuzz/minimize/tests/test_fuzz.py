@@ -953,7 +953,7 @@ FUZZ_HOST = '''
                 sys.stderr.write("Fatal error: nashi: unimplemented API reached: Publisher.fake() (declared at Combine/Fake.swift:3)\\n")
                 die(signal.SIGILL)
             if "hang" in kinds:
-                note("timeout " + identifier)
+                note("timeout %s 60010 0" % identifier)
                 os._exit(70)
             if mode == "drop-case" and case is given["cases"][0]:
                 continue

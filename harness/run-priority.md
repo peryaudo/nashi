@@ -60,13 +60,14 @@ with 0.2 ms of work each and 49 ms with 2 ms (6 ms and 14 ms at nice 0).
 
 | Limit | Where | Verdict |
 |---|---|---|
-| one probe, 30 s (was 10) | `runner.DEFAULT_TIMEOUT`, the self-check's probes included | raised: past it a probe is `timeout` and fails |
+| one probe, 10 s | `runner.DEFAULT_TIMEOUT`, the self-check's probes included | holds: the time its main thread waits for a processor, which is what a lower priority adds, is not counted (`conformance/ProbeKit/Linux/README.md`, "The time of a probe"; ADR-0281) |
 | a probe's run-loop wait for something that must happen, up to 1 s, most often 40 to 60 ms | `ProbeRunLoop.run(until:timeout:)` and `run(for:)` | does not hold for certain: the shortest are under the 49 ms above. Not raised here: see "Waits inside probes" |
 | a probe's window that must close before an event, the same calls | as above; `Combine/FoundationIntegration/*_dated_future` waits 75 ms for work due in 200 ms | holds where the event lies further past the window than a late wake-up, as the 125 ms there does against the 49 ms above; a narrower gap does not hold for certain. A longer wait would make these fail, so no host lengthens one |
 | a probe's own wait for work on another thread, 80 ms to 10 s | `DispatchSemaphore`, `DispatchGroup` and `NSCondition` waits in probes | holds where something must happen: they wait for a callback or a block, and the shortest is 80 ms against the 18 ms above. Where a wait must run out before an event, the verdict of the window above |
 | one oracle cache discard, 360 s (was 120) in the broker, 390 s (was 130) for its caller; 600 s unsupervised | `agent-run` `DISCARD_SECONDS`, `conform` `SUPERVISED_FORGET_TIMEOUT` and `FORGET_TIMEOUT` | the first two raised: a discard takes 12 s on a quiet machine, too near 120 s on a full one at the lower priority. 600 s holds |
 | git reading history for the judge, 120 s | `judge.py` | holds: it is a part of the discard's 12 s, or less |
-| one host launch, its probes' time and 90 s (was 30) | `Runner.launch_allowance` | raised: past it the probe running is `timeout` |
+| one probe by the wall clock, 600 s | `HostWatchdog.wallBoundSeconds`, `runner.WALL_BOUND` | holds: sixty times the counted limit |
+| a host whose journal does not grow, the wall-clock bound and 90 s (was 30) | `runner.WALL_BOUND`, `Runner.launch_allowance` | holds: past it the probe running is `timeout` |
 | one fuzz batch, 360 s (was 120) | `fuzzlinux.DEFAULT_TIMEOUT` | raised: past it the batch fails the fuzzer's check |
 | finding probes that do not compile, 3,600 s | `runner.MAX_BUILD_SECONDS` | holds: builds take minutes, and it is met only where many probes fail to compile |
 | type-check, 4,000 s; `swift package`, 300 s; git, 60 and 300 s; `harness/limited --limits`, 60 s | `conform`, `runner.py`, `judge.py` | holds: minutes at most for the first, seconds for the others |

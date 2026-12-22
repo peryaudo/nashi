@@ -202,7 +202,8 @@ daemon and run the ones it is about to judge, so that a verdict is always about 
 is. Under --filter only the probes under the filter are built and run, with the holdout's when
 --holdout is given, so a run in one area waits for no other (conformance/ProbeKit/Linux/README.md,
 "Filters"); a run without a filter, --ratchet, --gate, and --verify-judges take every probe.
---timeout is the time one probe may run, in seconds.
+--timeout is the time one probe may run, in seconds, not counting its waits for a processor (README.md there,
+"The time of a probe").
 
 Results are PASS, FAIL, NO_GOLDEN, QUARANTINED, TRAP. Holdout probes are reported only as counts
 per area (§7.4). Exit codes: 0 everything judged passes, 1 something does not, 2 the request or

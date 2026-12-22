@@ -15,7 +15,7 @@ the one in the docstring of `tools/gen-registry`, format 2; the build is asked o
 
 | Convention | Sections | Version |
 |---|---|---|
-| Host protocol | "Plan", "Journal", "Output", "Exit statuses of the host" | `plan` 1 |
+| Host protocol | "Plan", "Journal", "Output", "Exit statuses of the host" | `plan` 2 |
 
 ## Files
 
@@ -34,6 +34,7 @@ the one in the docstring of `tools/gen-registry`, format 2; the build is asked o
 | `test_settles.py` | the same for the type-check after a failed build ("The type-check after a failed build"): a run in parts with 1,000 probes that do not compile and a build that names about five a failed build, from nothing, after a change of the package and from the shared record, at once as serially, probes whose errors only the builds find with one type-check a part, a failed job of few primary sources with its outputs among its arguments, and frontends that fail, are ended, or are of no source of the stage |
 | `test_build_daemon.py` | runs the tests of tools/build itself that start no compiler (`tools/build --self-test`): the three steps of a build and its answer ("Builds that are ended"). Those that build with Nashi's compilers are run by the daemon itself, as a part of the second step of the first good build of its life |
 | `target.py` | the third step of a build: ProbeKit's core, a stage of the self-probes, and the host for the Nashi target, and the self-probes run in that host ("The Nashi target"). Started by tools/build alone |
+| `test_watchdog.py` | tests of the time the real host counts for a probe ("The time of a probe"): the host built with the toolchain, and probes that are busy, sleep or are blocked on a processor busy processes keep them off; run by `tools/conform --selftest`, and so by `make check` |
 | `test_target.py` | tests of `target.py` against stand-ins for Nashi's compiler and for the host it writes; run by `tools/conform --selftest`, and so by `make check` |
 
 ## When it runs
@@ -679,7 +680,7 @@ session.
 | none | the probe ran to its end: the bytes the host wrote, unchanged | |
 | `trap` | the host died in the probe, at the head of a launch, after `nashiUnimplemented` printed its report; `trap` is the API it names | what the host and the probe printed from the probe's start on |
 | `crash` | the host ended in the probe, at the head of a launch, in any other way, an exit with any status included | how it ended, and the same |
-| `timeout` | the probe ran longer than `--timeout` (default 30 seconds, at most 600) | |
+| `timeout` | the probe ran longer than `--timeout` (default 10 seconds, at most 600; "The time of a probe") | which limit was passed, and the counted and the waiting time |
 | `build_error` | the probe does not compile | the compiler's diagnostics |
 
 Every document other than the host's own is `{"detail", "probe", "schema", "source_sha256",
@@ -737,7 +738,7 @@ and a dependency of `ProbeStage`, and records their names: `Combine`), `run_loop
 while the probe drives the run loop, on the main thread), `trap` (status `trap`, naming its API),
 `crash` (status `crash`, with its message and with the line it printed on standard output
 before), and `timeout` (status `timeout`, launched alone with 0.3 seconds). `crash` and `trap`
-each lead a launch. The others may run 30 seconds each, whatever `--timeout` says, and in these
+each lead a launch. The others may run 10 seconds each, whatever `--timeout` says, and in these
 launches a host that ends anywhere but in the first probe has a journal that does not fit.
 Anything else ends the run with status 3. `make check` reaches this through
 `tools/conform --ratchet`.
@@ -748,7 +749,7 @@ Anything else ends the run with status 3. `make check` reaches this through
 ended by a newline:
 
 ```
-plan 1
+plan 2
 stage <token>
 timeout_ms <whole milliseconds, 1...600000>
 timezone <identifier>
@@ -792,7 +793,7 @@ printed on standard error after `ProbeHost: `.
 | `stop environment` | after `env` when the time zone is not the plan's; the host then exits with status 65. Only this line says so: status 65 without it is not the host's |
 | `start <id>` | before a probe runs |
 | `done <id>` | after the probe's document is written |
-| `timeout <id>` | when the probe ran longer than `timeout_ms`; the host then exits with status 70 |
+| `timeout <id> <counted> <waiting>` | when the probe passed `timeout_ms` or the wall-clock bound ("The time of a probe"), with both times in whole milliseconds; the host then exits with status 70. The counted time is at least `timeout_ms` exactly when that limit was passed |
 | `missing <id>` | in place of `start` and `done`, when the table has no such probe |
 | `end` | after the last probe; the host then exits with status 0 |
 
@@ -800,8 +801,27 @@ Probes run in the plan's order, one at a time, on the main actor, each started f
 loop, which the host turns without waiting between probes (`ProbeStart` of ProbeKit; a host built
 without ProbeKit's run-loop set calls each probe directly, "The Nashi target"). A journal whose last line is a
 `start` is that of a host that ended in that probe, and one whose last line is a `done` that of
-a host that ended between two probes ("What a run does", step 7). `runner.py` also ends a host that has not
-ended after the time its probes may take and 90 seconds more; the probe it was in is a `timeout`.
+a host that ended between two probes ("What a run does", step 7).
+
+## The time of a probe
+
+The limit of a probe, `timeout_ms` (10 seconds unless `--timeout` says otherwise), is of its
+counted time: the wall-clock time since it began, less the time the host's main thread, which runs
+it, stood runnable without a processor since then (the second field of `/proc/self/schedstat`).
+So a probe on a loaded machine has the time it has on an idle one. Time the thread sleeps or is
+blocked counts, so a hang and a probe that waits too long end as on an idle machine, and so does
+the time its other threads wait for a processor meanwhile. The kernel adds a wait to its figure
+when the wait ends: past the limit, a thread that is runnable and has not run since the watchdog
+last looked (10 ms before) is judged at a later look. Where the kernel gives no figure (the file
+cannot be read, or states no time run), the wall clock alone counts.
+
+Whatever it waited for, a probe ends at 600 seconds of wall-clock time, the longest limit a plan
+may state (`HostWatchdog.wallBoundSeconds`, `runner.WALL_BOUND`). The timeout's message states
+which of the two was passed, the counted time, and the waiting time. A host that gets no processor
+for its watchdog either is ended by `runner.py`, when nothing was added to its journal for that
+bound and 90 seconds more; the probe it was in is a `timeout`, without the two times, which only
+the host knows. `runner.py` ends no host for its time before that, however many probes its plan
+holds.
 
 ## Output
 
