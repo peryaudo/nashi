@@ -468,3 +468,17 @@ SwiftUI `isEnabled` environment value. Its disabled tap behavior is exercised
 by the target-only `testHostedFormControlBindingsByTouch` test (see
 [SessionRequests](../NashiHost/SessionRequests.md)). Standalone element
 activation remains open in [AccessibilityBasics](../../known-gaps/UIKit/AccessibilityBasics.md).
+
+## Probes of the panel rows, container opacity and narrow controls
+
+Not yet answered by the oracle. All controls are read through `UISwitch`, `UISlider` and `UISegmentedControl` found below the hosting view, ordered by their place in the window.
+
+- Spacing of rows: `SwiftUI/SystemFont/panel_rows_default_spacing_wide` mounts, in a `VStack` with default spacing at width 360, a toggle with a footnote-bold text label, a text
+  beside a segmented picker, a text beside a slider and two more such toggles, each padded 8 points at the sides. `panel_rows_default_spacing_overlay` mounts the same stack in
+  the bottom-trailing overlay of a 44-point view and records the hierarchy too. `default_spacing_pairs_footnote` and `default_spacing_pairs_title` record the frames of adjacent
+  pairs: two toggles (text label, then color label), two text rows, a text row above a bare slider, a bare slider above a toggle, and a text row above a toggle. The title font
+  makes a text line higher than the controls.
+- Opacity: `SwiftUI/FormControls/opacity_zero_container_controls`, `opacity_nested_halves_controls` and `opacity_zero_then_animation_controls` record the structural snapshot of a
+  toggle, a segmented picker and a slider below a faded container, and each control's alpha and `superview?.alpha`.
+- Narrow controls: `slider_narrower_than_thumb` (widths 0, 10, 18 and 30 at values 0, 0.5 and 1) and `picker_narrower_than_segments` (widths 6 and 10 with two and three options)
+  record the snapshot and the frames, hidden flags and alphas of the `UIView` and `UIImageView` descendants relative to each control.
