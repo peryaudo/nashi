@@ -126,8 +126,8 @@ internal final class NotificationRegistration {
 open class NotificationCenter: NSObject, @unchecked Sendable {
     // Read and written with NotificationLock held.
     private var registrations: [NotificationRegistration] = []
-    /// How many registrations of typed messages this center has made.
-    private var messageRegistrations = 0
+    /// How many block-based and typed registrations this center has made.
+    private var tokenRegistrations = 0
 
     /// Ends the given registrations, which are released by the caller after the lock is.
     private func remove(_ ended: [NotificationRegistration]) {
@@ -143,8 +143,9 @@ open class NotificationCenter: NSObject, @unchecked Sendable {
         }
     }
 
-    /// A registration for typed messages, numbered from 1 on each center. Unlike a
-    /// block-based one it does not hold its center; `removeMessageRegistration` ends it.
+    /// A registration for typed messages, numbered among those of this center that have a
+    /// token. Unlike a block-based one it does not hold its center;
+    /// `removeMessageRegistration` ends it.
     internal func addMessageRegistration(
         name: NSNotification.Name, sender: Any?, block: @escaping @Sendable (Notification) -> Void
     ) -> (number: Int, registration: NotificationRegistration) {
@@ -153,8 +154,8 @@ open class NotificationCenter: NSObject, @unchecked Sendable {
                                                     receiver: .block(receiver, nil), observer: nil)
         let number = NotificationLock.held {
             registrations.append(registration)
-            messageRegistrations += 1
-            return messageRegistrations
+            tokenRegistrations += 1
+            return tokenRegistrations
         }
         return (number, registration)
     }
@@ -181,7 +182,10 @@ open class NotificationCenter: NSObject, @unchecked Sendable {
     open func addObserver(forName name: NSNotification.Name?, object obj: Any?, queue: OperationQueue?, using block: @escaping @Sendable (Notification) -> Void) -> any NSObjectProtocol {
         let token = NotificationBlockObserver(center: self, block: block)
         let registration = NotificationRegistration(name: name, sender: obj, receiver: .block(token, queue), observer: nil)
-        NotificationLock.held { registrations.append(registration) }
+        NotificationLock.held {
+            registrations.append(registration)
+            tokenRegistrations += 1
+        }
         return token
     }
 

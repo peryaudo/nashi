@@ -156,14 +156,17 @@ The probe that shows each answer is named; all are public.
   or during a delivery ends it once; on another center it does nothing
   (`u10_*`).
 - U11. Copies are equal; two tokens of one center differ; the first tokens of two centers are
-  equal, and removal changes no equality (`u11_token_equality`).
+  equal, and removal changes no equality (`u11_token_equality`). A block observer made before
+  takes a number: the next typed token differs from the first of a new center
+  (`u11_first_token_after_block_observer`).
 - U12. A token does not keep its center, nor a registration its subject; dropping or removing
-  the token releases the observer (`u12_*`).
+  the token releases the observer (`u12_*`). A held sequence keeps its center
+  (`u12_held_sequence_and_center_lifetime`).
 - U13. A sequence observes from `makeAsyncIterator`; with the default size and eleven posts the
   last ten arrive; cancellation ends a waiting `next` and the observation
   (`u13_posts_before_iterator`, `u13_buffer_default_size`, `u13_cancel_ends_waiting_iteration`,
-  `u13_sequence_subject_matching`). Sizes 1 and 2 are not answered yet: the first probe of them
-  did not agree between runs and was discarded; [OSS] keeps the newest.
+  `u13_sequence_subject_matching`). Of three messages posted before the first `next()`, size 1
+  keeps the last and size 2 the last two (`u13_small_buffers_filled_before_first_next`).
 - U14. The names are `NSUbiquityIdentityDidChangeNotification`,
   `NSProcessInfoPowerStateDidChangeNotification` and
   `NSProcessInfoThermalStateDidChangeNotification`. Each `makeMessage` gives a message whatever
@@ -171,17 +174,8 @@ The probe that shows each answer is named; all are public.
 - U15, U16. The three messages and a probe's own identifier work end to end in every overload
   (`u15_*`, `u16_own_identifier_in_every_overload`).
 
-Asked and not answered yet:
-
-- Whether the first typed token of a center that already has a block observer equals that of a
-  new center (`u11_first_token_after_block_observer`). Nashi counts the typed registrations of
-  each center, sequences included.
-- Whether a held sequence keeps its center alive (`u12_held_sequence_and_center_lifetime`).
-  Nashi's does.
-- Whether a delivery posted before the removal of its token, to an observer that has not started,
-  still runs (`u10_async_removal_before_observer_starts`). Nashi runs it.
-- What sizes 1 and 2 keep of three messages posted before the first `next()`
-  (`u13_small_buffers_filled_before_first_next`).
+A delivery posted before the removal of its token still runs an observer that had not started
+(`u10_async_removal_before_observer_starts`).
 
 ## Boundaries and interactions of each symbol
 
@@ -208,6 +202,9 @@ Asked and not answered yet:
 
 ## Not probed
 
+- Whether a selector-based registration takes a token number, as a block-based one does. Nashi
+  counts the block-based and the typed ones. To settle: the first typed token of a center with a
+  selector-based observer against the first of a new center.
 - A post off the main actor that reaches a `MainActorMessage` observer (from [OSS] the process is
   expected to end). To settle: one `Notification` post from a background thread with one such
   observer; the bounding probe is the same post from the main thread. Nashi ends the process
