@@ -61,7 +61,6 @@ line is gone. A completed milestone is one line under "Completed milestones". Ot
 
 ## M6 Foundation gaps
 
-- [ ] area Foundation/TaskProgress -- `URLSessionTask.progress` and `OperationQueue.progress` are declared and work, with the conformances of `URLSessionTask` and `OperationQueue` to `ProgressReporting`: the units a data, upload and download task count, with and without a known length, through completion, failure and cancellation, a queue's count with `totalUnitCount` set and unset, and both as children of a parent `Progress`; probes drive the tasks through a custom `URLProtocol` that needs no network, at most forty public ones. Entries of members of a type the item does not transcribe whole are filed under the area that owns the type, so that `tools/api-docs-check --check` passes unchanged.
 
 ## M10 Later milestones, behind the first app's first screen (ADR-0278)
 
