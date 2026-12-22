@@ -81,7 +81,7 @@ public func CFDataGetLength(_ theData: CFData!) -> CFIndex {
 
 /// Copies of the bytes that a data value may hold inside itself, one for each content, never
 /// freed: a pointer to them stays valid however long the caller holds the value.
-private let shortContents = Mutex<[Data: UInt]>([:])
+private let shortContents = Mutex<[[UInt8]: UInt]>([:])
 
 public func CFDataGetBytePtr(_ theData: CFData!) -> UnsafePointer<UInt8>! {
     guard let theData else { nashiUnimplemented("CFDataGetBytePtr") }
@@ -92,14 +92,16 @@ public func CFDataGetBytePtr(_ theData: CFData!) -> UnsafePointer<UInt8>! {
     if theData.count > MemoryLayout<Data>.size {
         return theData.withUnsafeBytes { $0.bindMemory(to: UInt8.self).baseAddress }
     }
+    // A key of its own: a short `Data` may be a slice that keeps a larger buffer alive.
+    let bytes = [UInt8](theData)
     let address = shortContents.withLock { contents in
-        if let address = contents[theData] {
+        if let address = contents[bytes] {
             return address
         }
-        let copy = UnsafeMutablePointer<UInt8>.allocate(capacity: theData.count)
-        theData.copyBytes(to: copy, count: theData.count)
+        let copy = UnsafeMutablePointer<UInt8>.allocate(capacity: bytes.count)
+        copy.initialize(from: bytes, count: bytes.count)
         let address = UInt(bitPattern: copy)
-        contents[theData] = address
+        contents[bytes] = address
         return address
     }
     return UnsafePointer(bitPattern: address)

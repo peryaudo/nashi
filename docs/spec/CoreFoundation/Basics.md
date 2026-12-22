@@ -125,8 +125,8 @@ Each name is a probe of `conformance/probes/CoreFoundation/Basics/`.
 - `CFData` is a value here, so `CFGetTypeID` also takes one directly, as `data as CFData` is written for
   Apple's SDK.
 - A data value of no more bytes than the value's own size may hold them inside itself, where no pointer
-  outlives the call. `CFDataGetBytePtr` keeps one copy of each such content for the life of the process;
-  longer data gives the pointer to its storage.
+  outlives the call. `CFDataGetBytePtr` keeps one copy of each such content for the life of the process,
+  and nothing of a larger buffer a short slice is part of; longer data gives the pointer to its storage.
 - `CFData` is a value type: it keeps neither the identity of an `NSMutableData` (U8, U6).
 
 ## Not probed

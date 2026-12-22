@@ -77,6 +77,11 @@ final class ValueTypesTests: XCTestCase {
         try expectChecks(5, of: try FrameworkBuild.made().program("GeometryValues", in: valueTypePrograms))
     }
 
+    /// The bytes `CFDataGetBytePtr` keeps for a short part of a buffer do not keep the buffer.
+    func testTheBytePointerOfAShortSliceDoesNotKeepItsBuffer() throws {
+        try expectChecks(2, of: try FrameworkBuild.made().program("DataBytePointer", in: valueTypePrograms, linkOptions: ["-lCoreFoundation"]))
+    }
+
     /// The modules are built with library evolution, so a client that deploys to an earlier iOS
     /// version than the one they were built for compiles against them, and the availability of
     /// a declaration that states its iOS version itself is checked as on iOS.
