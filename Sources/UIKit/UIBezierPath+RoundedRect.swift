@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: Apache-2.0
 
-// The rounded rectangle of UIBezierPath, fitted to the goldens of docs/spec/UIKit/UIBezierPath.md
+// The rounded rectangle of UIBezierPath, as docs/spec/UIKit/UIBezierPath.md models it
 // ("Rounded rectangles"). The multipliers are the recorded distances divided by the radius.
 import CoreGraphics
 

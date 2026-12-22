@@ -77,6 +77,9 @@ documented member and conformance, and the option set `UIRectCorner`, whole.
   and `compileProbe: null`. The probes `compile_UIBezierPath_init_selector_CGPath` and
   `compile_UIBezierPath_init_selector_ovalInRect` now compile `init(cgPath:)` and `init(ovalIn:)`,
   respectively.
+- The inventory also lists the protocol requirements the declarations spell out: `copy(with:)`,
+  `encode(with:)`, `supportsSecureCoding`, `isEqual(_:)` and `UIRectCorner.rawValue`, each with the
+  page of its protocol's requirement.
 - `CGLineCap` and `CGLineJoin` belong to `CoreGraphics/Stroke`; `CGPath`, its elements and
   `applyWithBlock(_:)` to `CoreGraphics/CGPath`; `CGBlendMode` to
   `CoreGraphics/BlendModes`; the renderer and its format to `UIKit/UIGraphicsImageRenderer`;
