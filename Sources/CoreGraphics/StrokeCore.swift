@@ -151,7 +151,6 @@ extension PathCore {
                 while position < length {
                     let step = min(remaining, length - position)
                     let next = position + step
-                    precondition(next > position, "Dash length is below coordinate precision")
                     let start = a + delta * (position / length)
                     let end = next == length ? b : a + delta * (next / length)
                     if index.isMultiple(of: 2) {
@@ -169,7 +168,7 @@ extension PathCore {
     }
 }
 
-private extension CGPoint {
+extension CGPoint {
     static func + (a: CGPoint, b: CGPoint) -> CGPoint { CGPoint(x: a.x + b.x, y: a.y + b.y) }
     static func - (a: CGPoint, b: CGPoint) -> CGPoint { CGPoint(x: a.x - b.x, y: a.y - b.y) }
     static func * (a: CGPoint, b: CGFloat) -> CGPoint { CGPoint(x: a.x * b, y: a.y * b) }

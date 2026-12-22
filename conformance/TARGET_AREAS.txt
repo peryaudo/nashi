@@ -173,3 +173,4 @@ SwiftUI/SearchableField
 SwiftUI/Sheet
 UIKit/AccessibilityBasics
 CoreGraphics/CGPath
+CoreGraphics/PathDerived

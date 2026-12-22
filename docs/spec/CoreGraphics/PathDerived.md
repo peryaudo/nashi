@@ -2,7 +2,7 @@
 # CoreGraphics/PathDerived
 
 Spec memo for the paths `CGPath` derives from a path: the transformed, stroked and dashed copies,
-and the operations added in iOS 16 (PROMPT.md §7.6, a baseline area: nothing under `Sources/`).
+and the operations added in iOS 16 (PROMPT.md §7.6). The target implements the copies, flattening and components (see "Implemented rules").
 "Documented behavior" is an own-words summary of the cited pages. "Candidate rules" is Nashi's own
 derivation, evaluated against the public oracle recordings below.
 
@@ -576,6 +576,30 @@ quadratic, cubic, close. The goldens retain the full numerical records.
   and the result records before and after later mutations agree.
   `independence_{stroke,union}`.
 
+## Implemented rules
+
+Read from the goldens named above; where they stop, the choice is Nashi's and is listed under
+"Not probed".
+
+- Stroke outline (U3–U9, U15): per subpath, the left offset of the segments forward, the end cap, the
+  left offset of the reversed segments, the start cap, close. A closed subpath gives two contours;
+  the second begins before the closing join. An inner join is a line to the next offset's start,
+  through the vertex when a segment is shorter than half the width times the tangent of half the
+  turn (`outline_wide_rect`). At a reversal only the backward side takes the join.
+- A segment of no length gives the dot of U12; zero-length cap lines stay (`outline_width_zero`).
+- A stroked or dashed copy is not `isEmpty` without elements (`outline_degenerate_empty_butt`,
+  `pattern_degenerate_empty`), and unequal to a built path with the same elements
+  (`pattern_lengths_empty`).
+- Dashes keep lines and curves as such (`pattern_cubic`, `pattern_circle`). A dash of no length at a
+  subpath's start is 2^-16 long, the gap after it shorter by as much (`pattern_lengths_zero_dash`).
+- Flattening (U58–U60): a curve of degree d becomes n chords at equal parameter steps, n the least
+  power of two with n² · |threshold| ≥ d(d−1)/8 · M, M the longest second difference of the
+  control points. A NaN or infinite threshold gives n = 1, zero gives n = 2^17
+  (`flatten_threshold_zero`). A recognized rectangle stays one, without the builder's equality.
+- Components (U55–U57): contours that bound a filled region, outlines with positive area starting
+  at the rightmost, then highest vertex, holes reversed from the leftmost, then lowest; collinear
+  lines joined; deeper outlines first, then higher, then further left.
+
 ## Ended the process
 
 No recorded golden reports a process ending. The discarded infinite-phase dash
@@ -594,6 +618,14 @@ stands for its input only.
 - Paths with very many elements, very long dash patterns, and thresholds above 0 and below 1e-3: their
   cost is not bounded by anything documented.
 - Whether SwiftUI's `Path` operations give the same results: that belongs to SwiftUI.
+- Offset curves beyond U10: the target's subdivision is its own.
+- Stroking with a cap or join that has no name, and dashing a segment into more than 2^20 periods:
+  the target traps as unimplemented. An infinite dash phase gives the path as it is.
+- The most chords for a positive threshold: the target stops at 2^17 per curve, as for zero.
+- `copy(using:)` with an infinite transform: only NaN is recorded to give nil.
+- Components: the start vertex of an outline that is not a rectangle or triangle, the order of
+  several holes and of components beyond the arrangements of U55–U57, and contours that touch a
+  side at one point.
 - Infinite dash phase on a 100-point line with lengths [30,10]: the oracle timed out,
   so the probe was discarded. No numerical result is recorded.
 - The exact continuous maximum deviation of each original Bézier from the

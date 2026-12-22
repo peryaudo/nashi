@@ -149,14 +149,14 @@ struct PathCore {
         }
     }
 
-    private struct Subpath {
+    struct Subpath {
         var start: CGPoint
         var curves: [Bezier] = []
         var closed = false
         var end: CGPoint { curves.last?.points.last ?? start }
     }
 
-    private var subpaths: [Subpath] {
+    var subpaths: [Subpath] {
         var result: [Subpath] = []
         var current: Subpath?
         for element in elements {
@@ -235,7 +235,7 @@ struct PathCore {
     }
 }
 
-private struct Bezier {
+struct Bezier {
     var points: [CGPoint]
 
     init(points: [CGPoint]) {
@@ -243,7 +243,7 @@ private struct Bezier {
         self.points = points
     }
 
-    private func split(at t: CGFloat) -> (Bezier, Bezier) {
+    func split(at t: CGFloat) -> (Bezier, Bezier) {
         var level = points
         var left = [level[0]], right = [level.last!]
         while level.count > 1 {
@@ -256,7 +256,7 @@ private struct Bezier {
         return (Bezier(points: left), Bezier(points: right.reversed()))
     }
 
-    private func value(at t: CGFloat) -> CGPoint { split(at: t).0.points.last! }
+    func value(at t: CGFloat) -> CGPoint { split(at: t).0.points.last! }
 
     // Roots of the derivative, with its coefficients scaled to avoid overflow
     // in the discriminant. Only extrema strictly within the segment matter.

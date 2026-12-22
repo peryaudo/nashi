@@ -3,347 +3,40 @@
 
 - 2026-12-19 (spec) The C functions that derive a path (`CGPathCreateCopyByStrokingPath`, `CGPathCreateCopyByDashingPath`, `CGPathCreateCopyByUnioningPath`, `CGPathIntersectsPath` and the others cited in `docs/spec/CoreGraphics/PathDerived.md`, "Sources") have no `api-docs` entry: their pages show an Objective-C declaration only, and the thirteen members of `CGPath` cover what they do.
 
-- 2026-12-19 (Linux baseline) `make conform FILTER=CoreGraphics/PathDerived` exited 2, reporting public 0/342 PASS (342 FAIL). The build diagnostics report `no such module 'CoreGraphics'`. All of the following public probes await the Linux CoreGraphics module and its CGPath derived-path APIs. They remain enabled.
+- 2026-12-21 (target build) `make conform FILTER=CoreGraphics/PathDerived` judges the area on the
+  target: public 133/344 PASS, 7 FAIL, 204 TRAP. Every probe not passing is named below.
 
-  - `clip_lineIntersection_circle`
-  - `clip_lineIntersection_closed`
-  - `clip_lineIntersection_closed_inside`
-  - `clip_lineIntersection_closed_outside`
-  - `clip_lineIntersection_corner`
-  - `clip_lineIntersection_cross`
-  - `clip_lineIntersection_empty_left`
-  - `clip_lineIntersection_empty_right`
-  - `clip_lineIntersection_extended_side`
-  - `clip_lineIntersection_inside`
-  - `clip_lineIntersection_mask_circle`
-  - `clip_lineIntersection_mask_line`
-  - `clip_lineIntersection_move`
-  - `clip_lineIntersection_nested_evenOdd`
-  - `clip_lineIntersection_nested_winding`
-  - `clip_lineIntersection_outside`
-  - `clip_lineIntersection_quadratic`
-  - `clip_lineIntersection_repeat`
-  - `clip_lineIntersection_reverse`
-  - `clip_lineIntersection_self_crossing`
-  - `clip_lineIntersection_side`
-  - `clip_lineSubtracting_circle`
-  - `clip_lineSubtracting_closed`
-  - `clip_lineSubtracting_closed_inside`
-  - `clip_lineSubtracting_closed_outside`
-  - `clip_lineSubtracting_corner`
-  - `clip_lineSubtracting_cross`
-  - `clip_lineSubtracting_empty_left`
-  - `clip_lineSubtracting_empty_right`
-  - `clip_lineSubtracting_extended_side`
-  - `clip_lineSubtracting_inside`
-  - `clip_lineSubtracting_mask_circle`
-  - `clip_lineSubtracting_mask_line`
-  - `clip_lineSubtracting_move`
-  - `clip_lineSubtracting_nested_evenOdd`
-  - `clip_lineSubtracting_nested_winding`
-  - `clip_lineSubtracting_outside`
-  - `clip_lineSubtracting_quadratic`
-  - `clip_lineSubtracting_repeat`
-  - `clip_lineSubtracting_reverse`
-  - `clip_lineSubtracting_self_crossing`
-  - `clip_lineSubtracting_side`
-  - `compile_CGPath_componentsSeparated_using`
-  - `compile_CGPath_copy_dashingWithPhase_lengths_transform`
-  - `compile_CGPath_copy_strokingWithWidth_lineCap_lineJoin_miterLimit_transform`
-  - `compile_CGPath_copy_using`
-  - `compile_CGPath_flattened_threshold`
-  - `compile_CGPath_intersection_using`
-  - `compile_CGPath_intersects_using`
-  - `compile_CGPath_lineIntersection_using`
-  - `compile_CGPath_lineSubtracting_using`
-  - `compile_CGPath_normalized_using`
-  - `compile_CGPath_subtracting_using`
-  - `compile_CGPath_symmetricDifference_using`
-  - `compile_CGPath_union_using`
-  - `components_circles`
-  - `components_corner`
-  - `components_crossing`
-  - `components_disjoint`
-  - `components_empty`
-  - `components_island`
-  - `components_line`
-  - `components_move`
-  - `components_nested_opposite_evenOdd`
-  - `components_nested_opposite_winding`
-  - `components_nested_same_evenOdd`
-  - `components_nested_same_winding`
-  - `components_overlap`
-  - `components_side`
-  - `components_single`
-  - `flatten_circle_hundredth`
-  - `flatten_circle_one`
-  - `flatten_circle_ten`
-  - `flatten_circle_tenth`
-  - `flatten_cubic_one`
-  - `flatten_cubic_tenth`
-  - `flatten_empty`
-  - `flatten_move`
-  - `flatten_open`
-  - `flatten_quadratic_one`
-  - `flatten_quadratic_tenth`
-  - `flatten_small_circle`
-  - `flatten_square`
-  - `flatten_straight`
-  - `flatten_threshold_infinite`
-  - `flatten_threshold_nan`
-  - `flatten_threshold_negative`
-  - `flatten_threshold_zero`
-  - `independence_stroke`
-  - `independence_union`
-  - `meeting_across`
-  - `meeting_both_empty`
-  - `meeting_box_overlap`
-  - `meeting_contained`
-  - `meeting_corner`
-  - `meeting_crossing_lines`
-  - `meeting_disjoint`
-  - `meeting_empty`
-  - `meeting_equal`
-  - `meeting_hole_evenOdd`
-  - `meeting_hole_winding`
-  - `meeting_inside_line`
-  - `meeting_move`
-  - `meeting_overlap`
-  - `meeting_side`
-  - `meeting_tolerance_micro`
-  - `meeting_tolerance_milli`
-  - `meeting_tolerance_nano`
-  - `normalize_clockwise`
-  - `normalize_crossing`
-  - `normalize_curve_circle`
-  - `normalize_curve_crossing_cubic`
-  - `normalize_curve_quadratic`
-  - `normalize_degenerate_empty`
-  - `normalize_degenerate_line`
-  - `normalize_degenerate_move`
-  - `normalize_degenerate_reversal`
-  - `normalize_degenerate_zero_width`
-  - `normalize_equal_evenOdd`
-  - `normalize_equal_winding`
-  - `normalize_extra`
-  - `normalize_nested_opposite_evenOdd`
-  - `normalize_nested_opposite_winding`
-  - `normalize_nested_same_evenOdd`
-  - `normalize_nested_same_winding`
-  - `normalize_open`
-  - `normalize_overlap_evenOdd`
-  - `normalize_overlap_winding`
-  - `normalize_rect`
-  - `normalize_stability_crossing`
-  - `normalize_stability_star`
-  - `normalize_star_evenOdd`
-  - `normalize_star_winding`
-  - `outline_cap_butt`
-  - `outline_cap_round`
-  - `outline_cap_square`
-  - `outline_curve_circle`
-  - `outline_curve_cubic`
-  - `outline_curve_cusp`
-  - `outline_curve_quadratic`
-  - `outline_degenerate_closed_move_butt`
-  - `outline_degenerate_closed_move_round`
-  - `outline_degenerate_closed_move_square`
-  - `outline_degenerate_empty_butt`
-  - `outline_degenerate_empty_round`
-  - `outline_degenerate_empty_square`
-  - `outline_degenerate_move_butt`
-  - `outline_degenerate_move_round`
-  - `outline_degenerate_move_square`
-  - `outline_degenerate_zero_butt`
-  - `outline_degenerate_zero_round`
-  - `outline_degenerate_zero_square`
-  - `outline_exact_limit_above`
-  - `outline_exact_limit_below`
-  - `outline_exact_limit_equal`
-  - `outline_join_bevel`
-  - `outline_join_miter`
-  - `outline_join_round`
-  - `outline_limit_above`
-  - `outline_limit_below`
-  - `outline_limit_negative`
-  - `outline_limit_zero`
-  - `outline_reversal_bevel`
-  - `outline_reversal_miter`
-  - `outline_reversal_round`
-  - `outline_self_crossing`
-  - `outline_square_closed`
-  - `outline_square_rect`
-  - `outline_square_returned`
-  - `outline_subpath_crossing`
-  - `outline_subpath_order`
-  - `outline_transform_horizontal`
-  - `outline_transform_singular`
-  - `outline_transform_translation`
-  - `outline_transform_vertical`
-  - `outline_wide_ellipse`
-  - `outline_wide_rect`
-  - `outline_width_infinite`
-  - `outline_width_nan`
-  - `outline_width_negative`
-  - `outline_width_small`
-  - `outline_width_zero`
-  - `pattern_circle`
-  - `pattern_closed`
-  - `pattern_corner`
-  - `pattern_cubic`
-  - `pattern_dash_end`
-  - `pattern_degenerate_empty`
-  - `pattern_degenerate_move`
-  - `pattern_degenerate_zero`
-  - `pattern_gap_end`
-  - `pattern_gap_start`
-  - `pattern_lengths_all_zero`
-  - `pattern_lengths_empty`
-  - `pattern_lengths_infinite_dash`
-  - `pattern_lengths_infinite_gap`
-  - `pattern_lengths_nan`
-  - `pattern_lengths_negative_dash`
-  - `pattern_lengths_negative_gap`
-  - `pattern_lengths_odd`
-  - `pattern_lengths_single`
-  - `pattern_lengths_zero_dash`
-  - `pattern_lengths_zero_gap`
-  - `pattern_long_closed`
-  - `pattern_outline_corner_butt`
-  - `pattern_outline_corner_round`
-  - `pattern_outline_corner_square`
-  - `pattern_outline_line_butt`
-  - `pattern_outline_line_round`
-  - `pattern_outline_line_square`
-  - `pattern_phase_boundary`
-  - `pattern_phase_five`
-  - `pattern_phase_gap`
-  - `pattern_phase_large`
-  - `pattern_phase_nan`
-  - `pattern_phase_negative`
-  - `pattern_phase_period`
-  - `pattern_regular`
-  - `pattern_subpaths`
-  - `pattern_transform`
-  - `set_intersection_circles`
-  - `set_intersection_clockwise`
-  - `set_intersection_contained`
-  - `set_intersection_corner`
-  - `set_intersection_disjoint`
-  - `set_intersection_empty_left`
-  - `set_intersection_empty_right`
-  - `set_intersection_equal`
-  - `set_intersection_half_plane`
-  - `set_intersection_inside`
-  - `set_intersection_line`
-  - `set_intersection_move`
-  - `set_intersection_nested_evenOdd`
-  - `set_intersection_nested_reverse_evenOdd`
-  - `set_intersection_nested_reverse_winding`
-  - `set_intersection_nested_winding`
-  - `set_intersection_open`
-  - `set_intersection_overlap`
-  - `set_intersection_partial_side`
-  - `set_intersection_reverse`
-  - `set_intersection_same_object`
-  - `set_intersection_scale_large`
-  - `set_intersection_scale_small`
-  - `set_intersection_side`
-  - `set_subtracting_circles`
-  - `set_subtracting_clockwise`
-  - `set_subtracting_contained`
-  - `set_subtracting_corner`
-  - `set_subtracting_disjoint`
-  - `set_subtracting_empty_left`
-  - `set_subtracting_empty_right`
-  - `set_subtracting_equal`
-  - `set_subtracting_half_plane`
-  - `set_subtracting_inside`
-  - `set_subtracting_line`
-  - `set_subtracting_move`
-  - `set_subtracting_nested_evenOdd`
-  - `set_subtracting_nested_reverse_evenOdd`
-  - `set_subtracting_nested_reverse_winding`
-  - `set_subtracting_nested_winding`
-  - `set_subtracting_open`
-  - `set_subtracting_overlap`
-  - `set_subtracting_partial_side`
-  - `set_subtracting_reverse`
-  - `set_subtracting_same_object`
-  - `set_subtracting_scale_large`
-  - `set_subtracting_scale_small`
-  - `set_subtracting_side`
-  - `set_subtracting_sliver_micro`
-  - `set_subtracting_sliver_milli`
-  - `set_subtracting_sliver_nano`
-  - `set_subtracting_sliver_tenth`
-  - `set_symmetricDifference_circles`
-  - `set_symmetricDifference_clockwise`
-  - `set_symmetricDifference_contained`
-  - `set_symmetricDifference_corner`
-  - `set_symmetricDifference_disjoint`
-  - `set_symmetricDifference_empty_left`
-  - `set_symmetricDifference_empty_right`
-  - `set_symmetricDifference_equal`
-  - `set_symmetricDifference_half_plane`
-  - `set_symmetricDifference_inside`
-  - `set_symmetricDifference_line`
-  - `set_symmetricDifference_move`
-  - `set_symmetricDifference_nested_evenOdd`
-  - `set_symmetricDifference_nested_reverse_evenOdd`
-  - `set_symmetricDifference_nested_reverse_winding`
-  - `set_symmetricDifference_nested_winding`
-  - `set_symmetricDifference_open`
-  - `set_symmetricDifference_overlap`
-  - `set_symmetricDifference_partial_side`
-  - `set_symmetricDifference_reverse`
-  - `set_symmetricDifference_same_object`
-  - `set_symmetricDifference_scale_large`
-  - `set_symmetricDifference_scale_small`
-  - `set_symmetricDifference_side`
-  - `set_union_circles`
-  - `set_union_clockwise`
-  - `set_union_contained`
-  - `set_union_corner`
-  - `set_union_disjoint`
-  - `set_union_empty_left`
-  - `set_union_empty_right`
-  - `set_union_equal`
-  - `set_union_half_plane`
-  - `set_union_infinite`
-  - `set_union_inside`
-  - `set_union_line`
-  - `set_union_move`
-  - `set_union_nan`
-  - `set_union_nested_evenOdd`
-  - `set_union_nested_reverse_evenOdd`
-  - `set_union_nested_reverse_winding`
-  - `set_union_nested_winding`
-  - `set_union_null`
-  - `set_union_open`
-  - `set_union_overlap`
-  - `set_union_partial_side`
-  - `set_union_reverse`
-  - `set_union_same_object`
-  - `set_union_scale_large`
-  - `set_union_scale_small`
-  - `set_union_side`
-  - `set_union_sliver_micro`
-  - `set_union_sliver_milli`
-  - `set_union_sliver_nano`
-  - `set_union_sliver_tenth`
-  - `transform_circle_identity`
-  - `transform_circle_nil`
-  - `transform_circle_rotation`
-  - `transform_circle_singular`
-  - `transform_empty_identity`
-  - `transform_empty_nil`
-  - `transform_empty_rotation`
-  - `transform_empty_singular`
-  - `transform_independence`
-  - `transform_infinite`
-  - `transform_nan`
-  - `transform_rectangle_identity`
-  - `transform_rectangle_nil`
-  - `transform_rectangle_rotation`
-  - `transform_rectangle_singular`
+## Waiting for the set operations
+
+These members are declared with `nashiUnimplemented`, and so are the components of contours that
+cross, overlap or share a side, which need normalizing.
+
+- `CGPath.componentsSeparated(using:)`: `components_crossing`, `components_overlap`, `components_side`.
+- `CGPath.intersection(_:using:)`: `compile_CGPath_intersection_using`, `set_intersection_circles`, `set_intersection_clockwise`, `set_intersection_contained`, `set_intersection_corner`, `set_intersection_disjoint`, `set_intersection_empty_left`, `set_intersection_empty_right`, `set_intersection_equal`, `set_intersection_half_plane`, `set_intersection_inside`, `set_intersection_line`, `set_intersection_move`, `set_intersection_nested_evenOdd`, `set_intersection_nested_reverse_evenOdd`, `set_intersection_nested_reverse_winding`, `set_intersection_nested_winding`, `set_intersection_open`, `set_intersection_overlap`, `set_intersection_partial_side`, `set_intersection_reverse`, `set_intersection_same_object`, `set_intersection_scale_large`, `set_intersection_scale_small`, `set_intersection_side`.
+- `CGPath.intersects(_:using:)`: `compile_CGPath_intersects_using`, `meeting_across`, `meeting_both_empty`, `meeting_box_overlap`, `meeting_contained`, `meeting_corner`, `meeting_crossing_lines`, `meeting_disjoint`, `meeting_empty`, `meeting_equal`, `meeting_hole_evenOdd`, `meeting_hole_winding`, `meeting_inside_line`, `meeting_move`, `meeting_overlap`, `meeting_side`, `meeting_tolerance_micro`, `meeting_tolerance_milli`, `meeting_tolerance_nano`.
+- `CGPath.lineIntersection(_:using:)`: `clip_lineIntersection_circle`, `clip_lineIntersection_closed`, `clip_lineIntersection_closed_inside`, `clip_lineIntersection_closed_outside`, `clip_lineIntersection_corner`, `clip_lineIntersection_cross`, `clip_lineIntersection_empty_left`, `clip_lineIntersection_empty_right`, `clip_lineIntersection_extended_side`, `clip_lineIntersection_inside`, `clip_lineIntersection_mask_circle`, `clip_lineIntersection_mask_line`, `clip_lineIntersection_move`, `clip_lineIntersection_nested_evenOdd`, `clip_lineIntersection_nested_winding`, `clip_lineIntersection_outside`, `clip_lineIntersection_quadratic`, `clip_lineIntersection_repeat`, `clip_lineIntersection_reverse`, `clip_lineIntersection_self_crossing`, `clip_lineIntersection_side`, `compile_CGPath_lineIntersection_using`.
+- `CGPath.lineSubtracting(_:using:)`: `clip_lineSubtracting_circle`, `clip_lineSubtracting_closed`, `clip_lineSubtracting_closed_inside`, `clip_lineSubtracting_closed_outside`, `clip_lineSubtracting_corner`, `clip_lineSubtracting_cross`, `clip_lineSubtracting_empty_left`, `clip_lineSubtracting_empty_right`, `clip_lineSubtracting_extended_side`, `clip_lineSubtracting_inside`, `clip_lineSubtracting_mask_circle`, `clip_lineSubtracting_mask_line`, `clip_lineSubtracting_move`, `clip_lineSubtracting_nested_evenOdd`, `clip_lineSubtracting_nested_winding`, `clip_lineSubtracting_outside`, `clip_lineSubtracting_quadratic`, `clip_lineSubtracting_repeat`, `clip_lineSubtracting_reverse`, `clip_lineSubtracting_self_crossing`, `clip_lineSubtracting_side`, `compile_CGPath_lineSubtracting_using`.
+- `CGPath.normalized(using:)`: `compile_CGPath_normalized_using`, `normalize_clockwise`, `normalize_crossing`, `normalize_curve_circle`, `normalize_curve_crossing_cubic`, `normalize_curve_quadratic`, `normalize_degenerate_empty`, `normalize_degenerate_line`, `normalize_degenerate_move`, `normalize_degenerate_reversal`, `normalize_degenerate_zero_width`, `normalize_equal_evenOdd`, `normalize_equal_winding`, `normalize_extra`, `normalize_nested_opposite_evenOdd`, `normalize_nested_opposite_winding`, `normalize_nested_same_evenOdd`, `normalize_nested_same_winding`, `normalize_open`, `normalize_overlap_evenOdd`, `normalize_overlap_winding`, `normalize_rect`, `normalize_stability_crossing`, `normalize_stability_star`, `normalize_star_evenOdd`, `normalize_star_winding`.
+- `CGPath.subtracting(_:using:)`: `compile_CGPath_subtracting_using`, `set_subtracting_circles`, `set_subtracting_clockwise`, `set_subtracting_contained`, `set_subtracting_corner`, `set_subtracting_disjoint`, `set_subtracting_empty_left`, `set_subtracting_empty_right`, `set_subtracting_equal`, `set_subtracting_half_plane`, `set_subtracting_inside`, `set_subtracting_line`, `set_subtracting_move`, `set_subtracting_nested_evenOdd`, `set_subtracting_nested_reverse_evenOdd`, `set_subtracting_nested_reverse_winding`, `set_subtracting_nested_winding`, `set_subtracting_open`, `set_subtracting_overlap`, `set_subtracting_partial_side`, `set_subtracting_reverse`, `set_subtracting_same_object`, `set_subtracting_scale_large`, `set_subtracting_scale_small`, `set_subtracting_side`, `set_subtracting_sliver_micro`, `set_subtracting_sliver_milli`, `set_subtracting_sliver_nano`, `set_subtracting_sliver_tenth`.
+- `CGPath.symmetricDifference(_:using:)`: `compile_CGPath_symmetricDifference_using`, `set_symmetricDifference_circles`, `set_symmetricDifference_clockwise`, `set_symmetricDifference_contained`, `set_symmetricDifference_corner`, `set_symmetricDifference_disjoint`, `set_symmetricDifference_empty_left`, `set_symmetricDifference_empty_right`, `set_symmetricDifference_equal`, `set_symmetricDifference_half_plane`, `set_symmetricDifference_inside`, `set_symmetricDifference_line`, `set_symmetricDifference_move`, `set_symmetricDifference_nested_evenOdd`, `set_symmetricDifference_nested_reverse_evenOdd`, `set_symmetricDifference_nested_reverse_winding`, `set_symmetricDifference_nested_winding`, `set_symmetricDifference_open`, `set_symmetricDifference_overlap`, `set_symmetricDifference_partial_side`, `set_symmetricDifference_reverse`, `set_symmetricDifference_same_object`, `set_symmetricDifference_scale_large`, `set_symmetricDifference_scale_small`, `set_symmetricDifference_side`.
+- `CGPath.union(_:using:)`: `compile_CGPath_union_using`, `independence_union`, `set_union_circles`, `set_union_clockwise`, `set_union_contained`, `set_union_corner`, `set_union_disjoint`, `set_union_empty_left`, `set_union_empty_right`, `set_union_equal`, `set_union_half_plane`, `set_union_infinite`, `set_union_inside`, `set_union_line`, `set_union_move`, `set_union_nan`, `set_union_nested_evenOdd`, `set_union_nested_reverse_evenOdd`, `set_union_nested_reverse_winding`, `set_union_nested_winding`, `set_union_null`, `set_union_open`, `set_union_overlap`, `set_union_partial_side`, `set_union_reverse`, `set_union_same_object`, `set_union_scale_large`, `set_union_scale_small`, `set_union_side`, `set_union_sliver_micro`, `set_union_sliver_milli`, `set_union_sliver_nano`, `set_union_sliver_tenth`.
+
+## Values that differ
+
+Each line gives what the oracle records and what the target gives.
+
+- `outline_curve_cusp`: box height 82.401882, target 82.071068. How an offset curve is subdivided
+  is not determined: the goldens of U10 give counts and boxes of four curves only. The target
+  offsets one cubic per cubic (two per quadratic) and halves where that strays by more than a
+  sixteenth of the width.
+- `pattern_circle`: first box value -99.038681, target -99.005666. `pattern_cubic`: control box
+  height 75.049736, target 75.0. Apple's measure of arc length is not determined (U27); the target
+  measures the true length.
+- `pattern_closed`, `pattern_corner`: (15, 2), (35, 2) and (55, 2) are recorded inside the dashed
+  path, target outside. The recorded elements agree; the difference is in `CGPath.contains(_:using:)`
+  on several open subpaths, which the target closes each. Which subpaths Apple closes is not settled
+  by these two goldens.
+- `transform_circle_rotation`, `transform_rectangle_rotation`: rotated coordinates differ in their
+  last bits (for example `404d7e80b5843455` recorded, `404d7e80b5843453` on the target). The target
+  uses the point transform of `mutableCopy(using:)`; no single order of fused and separate
+  operations tried gives all recorded bits.

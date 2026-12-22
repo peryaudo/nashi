@@ -998,11 +998,14 @@ extension CGPathElementType: RawRepresentable {
 public typealias CGPathApplyBlock = (UnsafePointer<CGPathElement>) -> Void
 
 public class CGPath: Hashable {
-    fileprivate var core = PathCore()
+    var core = PathCore()
+    // A stroked or dashed copy is not empty even without elements, and is
+    // unequal to a built path with the same ones (PathDerived U12, U21, U26).
+    var isStroked = false
     fileprivate var unboundedRectangles: [UnboundedRectangle] = []
     fileprivate var boundPoints: [CGPoint] = []
-    fileprivate var rectangleDescriptor: (bounds: CGRect, positiveOrientation: Bool)?
-    fileprivate var rectangleStarts: [Int] = []
+    var rectangleDescriptor: (bounds: CGRect, positiveOrientation: Bool)?
+    var rectangleStarts: [Int] = []
     fileprivate var recognizedRect: CGRect? {
         guard let rectangleDescriptor, rectangleDescriptor.positiveOrientation else { return nil }
         return rectangleDescriptor.bounds
@@ -1010,9 +1013,9 @@ public class CGPath: Hashable {
     fileprivate var exactShapeBounds: CGRect?
     fileprivate var shapeControlBounds: CGRect?
     fileprivate var arcEnd: CGPoint?
-    fileprivate init() {}
+    init() {}
 
-    public var isEmpty: Bool { core.elements.isEmpty }
+    public var isEmpty: Bool { core.elements.isEmpty && !isStroked }
     public var currentPoint: CGPoint {
         if let arcEnd { return arcEnd }
         if core.elements.last == .close { return subpathStart }
@@ -1025,6 +1028,7 @@ public class CGPath: Hashable {
         return .zero
     }
     fileprivate func invalidateShape() {
+        isStroked = false
         rectangleDescriptor = nil
         exactShapeBounds = nil
         shapeControlBounds = nil
@@ -1058,7 +1062,7 @@ public class CGPath: Hashable {
     }
     private func appendShape(_ shape: PathCore, rect: CGRect, transform: CGAffineTransform,
                              applyTransform: Bool = true, transformedShape: PathCore? = nil) {
-        let wasEmpty = isEmpty
+        let wasEmpty = core.elements.isEmpty
         invalidateShape()
         if case .move = core.elements.last { core.elements.removeLast() }
         let transformed = transformedShape ?? (applyTransform ? shape.applying(transform) : shape)
@@ -1116,7 +1120,12 @@ public class CGPath: Hashable {
                       height: abs(horizontal.height) + abs(vertical.height))
     }
     // Rectangles of infinite extent report the bounds of their finite points.
+    // The points of an outline stroked at a non-finite width count in neither box.
+    private var isUnplaced: Bool {
+        isStroked && core.elements.contains { $0.pointList.contains { !$0.x.isFinite || !$0.y.isFinite } }
+    }
     public var boundingBox: CGRect {
+        if isUnplaced { return bounds(applying: .identity) }
         if !unboundedRectangles.isEmpty { return bounds(applying: .identity) }
         if let shapeControlBounds { return shapeControlBounds }
         if let exactShapeBounds, !exactShapeBounds.isNull || core.elements.first?.pointList.first?.x == .infinity {
@@ -1125,6 +1134,7 @@ public class CGPath: Hashable {
         return PathCore.pointBounds(boundPoints + core.elements.flatMap { $0.pointList })
     }
     public var boundingBoxOfPath: CGRect {
+        if isUnplaced { return core.finiteContours.curveBounds }
         if !unboundedRectangles.isEmpty { return core.finiteContours.curveBounds }
         if let exactShapeBounds, !exactShapeBounds.isNull || core.elements.first?.pointList.first?.x == .infinity {
             return exactShapeBounds
@@ -1192,7 +1202,8 @@ public class CGPath: Hashable {
         core.finiteContours.contains(point.applying(transform), rule: rule == .winding ? .winding : .evenOdd,
                                      includingBoundary: true)
     }
-    fileprivate func transfer(to result: CGPath, transform: CGAffineTransform?) {
+    func transfer(to result: CGPath, transform: CGAffineTransform?) {
+        result.isStroked = isStroked
         result.core = transform.map { core.applying($0) } ?? core
         result.boundPoints = transform.map { t in boundPoints.map { $0.applying(t) } } ?? boundPoints
         result.unboundedRectangles = transform.map { t in unboundedRectangles.map { $0.applying(t) } } ?? unboundedRectangles
@@ -1231,6 +1242,7 @@ public class CGPath: Hashable {
     }
     public static func == (lhs: CGPath, rhs: CGPath) -> Bool {
         if lhs === rhs { return true }
+        guard lhs.isStroked == rhs.isStroked else { return false }
         guard lhs.core.elements == rhs.core.elements else { return false }
         if lhs.rectangleStarts == rhs.rectangleStarts && lhs.recognizedRect == rhs.recognizedRect {
             return true
@@ -1272,21 +1284,21 @@ public final class CGMutablePath: CGPath {
     }
     public func addLine(to point: CGPoint, transform: CGAffineTransform = .identity) {
         let p = point.applying(transform)
-        guard !isEmpty, p.x.isFinite && p.y.isFinite else { return }
+        guard !core.elements.isEmpty, p.x.isFinite && p.y.isFinite else { return }
         appendElement(.line(p))
     }
     public func addQuadCurve(to point: CGPoint, control: CGPoint, transform: CGAffineTransform = .identity) {
         let p = point.applying(transform)
-        guard !isEmpty, p.x.isFinite && p.y.isFinite else { return }
+        guard !core.elements.isEmpty, p.x.isFinite && p.y.isFinite else { return }
         appendElement(.quad(control: control.applying(transform), end: p))
     }
     public func addCurve(to point: CGPoint, control1: CGPoint, control2: CGPoint, transform: CGAffineTransform = .identity) {
         let p = point.applying(transform)
-        guard !isEmpty, p.x.isFinite && p.y.isFinite else { return }
+        guard !core.elements.isEmpty, p.x.isFinite && p.y.isFinite else { return }
         appendElement(.cubic(control1: control1.applying(transform), control2: control2.applying(transform), end: p))
     }
     public func closeSubpath() {
-        guard !isEmpty, core.elements.last != .close else { return }
+        guard !core.elements.isEmpty, core.elements.last != .close else { return }
         appendElement(.close)
     }
     public func addLines(between points: [CGPoint], transform: CGAffineTransform = .identity) {
@@ -1297,10 +1309,10 @@ public final class CGMutablePath: CGPath {
         for point in points.dropFirst() { addLine(to: point, transform: transform) }
     }
     public func addPath(_ path: CGPath, transform: CGAffineTransform = .identity) {
-        guard !path.isEmpty else { return }
+        guard !path.core.elements.isEmpty else { return }
         let snapshot = CGPath()
         path.transfer(to: snapshot, transform: transform)
-        let wasEmpty = isEmpty
+        let wasEmpty = core.elements.isEmpty
         invalidateShape()
         if snapshot.core.elements.count > 1, case .move = core.elements.last { core.elements.removeLast() }
         let offset = core.elements.count
@@ -1335,7 +1347,7 @@ public final class CGMutablePath: CGPath {
         let shape = PathCore.valueArc(center: center, radiusX: radius, radiusY: radius,
                                       start: startAngle, sweep: delta.isNaN ? 0 : delta)
         guard let first = shape.elements.first?.pointList.first else { return }
-        appendElement(isEmpty ? .move(first.applying(transform)) : .line(first.applying(transform)))
+        appendElement(core.elements.isEmpty ? .move(first.applying(transform)) : .line(first.applying(transform)))
         core.elements += shape.elements.dropFirst().map { $0.applying(transform) }
         if delta.isFinite {
             arcEnd = CGPoint(x: center.x + radius * CGFloat(cos(Double(startAngle + delta))),
@@ -1360,7 +1372,7 @@ public final class CGMutablePath: CGPath {
     }
     public func addArc(tangent1End t1: CGPoint, tangent2End t2: CGPoint, radius: CGFloat,
                        transform: CGAffineTransform = .identity) {
-        guard !isEmpty else { return }
+        guard !core.elements.isEmpty else { return }
         let start = currentPoint.applying(transform.inverted())
         if start == t1 {
             addLine(to: t1, transform: transform)
