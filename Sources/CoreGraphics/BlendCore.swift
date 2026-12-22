@@ -39,6 +39,23 @@ enum BlendOperation: Int32, CaseIterable {
         }
     }
 
+    // A wholly covered image pixel drawn in a layer on an alpha-only bitmap under a
+    // mode other than normal and copy: the record takes the image's alpha in some
+    // modes and its red component in others, and a tiled draw differs (memo,
+    // images in a layer on an alpha-only bitmap).
+    func compositeAlphaOnlyImage(red: Double, alpha: Double, destination d: Double, tiled: Bool) -> Double {
+        switch self {
+        case .clear, .sourceOut: return 0
+        case .sourceIn: return alpha
+        case .sourceAtop: return tiled ? alpha : alpha + d * (1 - alpha)
+        case .destinationOver: return d
+        case .destinationIn, .destinationAtop: return tiled ? d : d * red
+        case .destinationOut, .xor: return tiled ? 0 : d * (1 - red)
+        case .plusDarker, .plusLighter: return min(1, d + (tiled ? alpha : red))
+        default: return tiled ? alpha : red + d * (1 - red)
+        }
+    }
+
     // Ending a layer on an alpha-only bitmap records the destination byte,
     // scaled by the global alpha, composited over that byte and mixed in by the
     // layer's own alpha. The plus modes limit the sum only after that mix.

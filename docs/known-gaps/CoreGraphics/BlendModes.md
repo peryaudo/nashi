@@ -1,15 +1,9 @@
 <!-- SPDX-License-Identifier: Apache-2.0 -->
 # CoreGraphics/BlendModes gaps
 
-The area is judged on the Nashi target. Three public probes still differ; they stay
-unskipped:
+The area is judged on the Nashi target, and no public probe is left failing.
 
-- `alpha_only_layer_image_compositing`
-- `alpha_only_layer_image_separable`
-- `alpha_only_layer_image_nonseparable`
-
-Each draws an image in a transparency layer on an alpha-only bitmap, which ends the process as
-unimplemented under modes other than normal and copy. Their one image pixel does not determine
-which of its values the result takes ([spec memo](../../spec/CoreGraphics/BlendModes.md#not-probed)).
-
-Other behavior that no golden covers is listed under "Not probed" in the same memo.
+Behavior that no golden covers is listed under "Not probed" in the
+[spec memo](../../spec/CoreGraphics/BlendModes.md#not-probed). On an alpha-only bitmap, a partly
+covered pixel of an image drawn in a layer ends the process as unimplemented under modes other
+than normal and copy.

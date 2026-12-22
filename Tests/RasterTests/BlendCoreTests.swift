@@ -221,6 +221,24 @@ final class BlendCoreTests: XCTestCase {
         }
     }
 
+    func testAlphaOnlyImagePixels() {
+        // BlendModes/alpha_only_layer_pixels_ probes: pixel (20,200,30,204) over
+        // destination byte 64, tiled and single, to one byte.
+        let cases: [(BlendOperation, Double, Double)] = [
+            (.clear, 0, 0), (.sourceIn, 204, 204), (.sourceOut, 0, 0), (.sourceAtop, 204, 216),
+            (.destinationOver, 64, 64), (.destinationIn, 64, 6), (.destinationOut, 0, 59),
+            (.destinationAtop, 64, 6), (.xor, 0, 59), (.plusDarker, 255, 84), (.plusLighter, 255, 84),
+            (.multiply, 204, 78), (.hue, 204, 78),
+        ]
+        for (mode, tiled, single) in cases {
+            for (isTiled, expected) in [(true, tiled), (false, single)] {
+                let result = mode.compositeAlphaOnlyImage(red: 20.0 / 255, alpha: 204.0 / 255,
+                                                          destination: 64.0 / 255, tiled: isTiled)
+                XCTAssertEqual(result * 255, expected, accuracy: 1, "\(mode) tiled \(isTiled)")
+            }
+        }
+    }
+
     func testCoverageAndAlphaLimits() {
         let source = BlendPixel(0.5, 0, 0, 0.5)
         let destination = BlendPixel(0, 0.5, 0, 0.5)

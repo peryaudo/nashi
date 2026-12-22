@@ -6,7 +6,7 @@ transparency layers. The compositing is implemented in `Sources/CoreGraphics` (`
 `BitmapContext.swift`).
 Documentation statements are own-words summaries of the cited pages.
 
-State of this memo (2026-12-22): oracle goldens exist for 365 public probes. The observations below cite the public golden names in `conformance/goldens/CoreGraphics/BlendModes/` unless another area is named.
+State of this memo (2026-12-22): oracle goldens exist for 368 public probes. The observations below cite the public golden names in `conformance/goldens/CoreGraphics/BlendModes/` unless another area is named.
 
 The public golden `bounded_group_composite` records identical samples for a layer
 bounded by a rectangle and a layer under an equivalent outer clip, with copy mode
@@ -618,27 +618,22 @@ layer follows the same rule.
 The `alpha_only_layer_end_clip_` probes show the layer-end rule at both columns
 half covered by the clip, the layer's alpha carrying the coverage.
 
-**Images in a layer on an alpha-only bitmap.** `alpha_only_layer_image_` draws
-one pixel, (91,42,122) with alpha 153, under each mode. With `D` the destination
-byte and `A = 153/255`, the tiled draw records 0 for clear, sourceOut,
-destinationOut and xor; `D` for destinationOver, destinationIn and
-destinationAtop; `A` for sourceIn, sourceAtop, the separable and nonseparable
-modes; and `min(1, D + A)` for the plus modes. The untiled draw records 0 for
-clear and sourceOut, `D` for destinationOver, `A` for sourceIn and `D + A (1 - D)`
-for sourceAtop. With `v = 91/255` it records `D v` for destinationIn and
-destinationAtop, `D (1 - v)` for destinationOut and xor, `min(1, D + v)` for the
-plus modes and `D + v (1 - D)` for the separable and nonseparable modes. `v` is
-both this pixel's red component and about `A` squared, so these samples do not
-say which it is. Nashi ends the process as unimplemented here.
+**Images in a layer on an alpha-only bitmap.** `alpha_only_layer_image_` and
+`alpha_only_layer_pixels_` draw one premultiplied RGBA pixel under each mode:
+(91,42,122,153), (20,200,30,204), (200,20,30,204) and (20,30,40,102). With `D`
+the destination byte, `A` the pixel's alpha and `v` its red component, all
+normalized, the samples agree within one byte with:
 
-## Awaiting goldens
-
-These public probes have no golden yet.
-
-- `alpha_only_layer_pixels_separable`, `alpha_only_layer_pixels_nonseparable` and
-  `alpha_only_layer_pixels_compositing` repeat the `alpha_only_layer_image_` drawing, tiled and
-  untiled, with the premultiplied pixels (20,200,30,204), (200,20,30,204) and (20,30,40,102).
-  They separate which image value reaches the result.
+| Mode | Tiled | Untiled |
+|---|---|---|
+| clear, sourceOut | 0 | 0 |
+| sourceIn | A | A |
+| sourceAtop | A | A + D (1 - A) |
+| destinationOver | D | D |
+| destinationIn, destinationAtop | D | D v |
+| destinationOut, xor | 0 | D (1 - v) |
+| plusDarker, plusLighter | min(1, D + A) | min(1, D + v) |
+| separable and nonseparable | A | v + D (1 - v) |
 
 ## How the probes record
 
@@ -676,6 +671,11 @@ mode each, the tiled image draw, the group under a partly covering clip and a gr
 
 Unspecified: confirm with a probe. Each point names the inputs that would settle it.
 
+- **Other image draws in a layer on alpha-only bitmaps.** A partly covered pixel ends the
+  process as unimplemented under modes other than normal and copy; the `alpha_only_layer_pixels_`
+  drawing into a half-pixel rectangle would settle it. Nashi takes `v` from the red component
+  as converted to premultiplied RGB for every image format; a gray image and a straight-alpha
+  image in that drawing would settle it.
 - **The other separable and Porter-Duff modes on gray bitmaps.** Nashi applies the color
   formulas to the gray component as observed for multiply, difference and sourceIn. The
   `gray_multiply` operands under the remaining modes would settle them.
