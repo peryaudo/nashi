@@ -570,6 +570,28 @@ normalized premultiplied RGBA bytes as the other drawing probes.
 `fractional_coverage_six_modes` records the same four pixels for each of its
 six modes at global alpha 0.8, with the operands described above.
 
+## Awaiting goldens
+
+These public probes have no golden yet. What Nashi does for each is an assumption until the
+oracle answers.
+
+- **Images under a blend mode.** `image_tiling_multiply`, `image_tiling_plusDarker` and
+  `image_tiling_sourceIn` draw a translucent one-pixel image over pair V at alpha 0.5, both
+  tiled under a half-pixel clip and untiled into a half-pixel rectangle, and sample both
+  half-covered columns, the interior and the untouched backdrop. Nashi applies the fill's
+  formulas and coverage rule to each image pixel.
+- **A group composite under a partly covering clip.** `layer_partial_clip_multiply`,
+  `layer_partial_clip_copy` and `layer_partial_clip_colorDodge` set a half-pixel rectangular clip
+  and then the mode, and end a painted and an empty translucent-backdrop layer. Nashi applies no
+  further coverage to the group, and the six interpolating modes keep the uncovered part of the
+  destination. An elliptical clip is not probed: its edge coverage belongs to
+  `CoreGraphics/EdgeCoverage`.
+- **Gray bitmaps.** `gray_multiply`, `gray_difference`, `gray_sourceIn` (no alpha) and
+  `gray_alpha_multiply`, `gray_alpha_difference`, `gray_alpha_sourceIn` (premultiplied last)
+  record the stored components after opaque and translucent fills. Modes other than normal and
+  copy (unknown raw values count as normal) end the process as unimplemented in Nashi on a bitmap
+  that is not four bytes per pixel.
+
 ## Holdout coverage
 
 The holdout repeats each mode with alternate color pairs and source/backdrop alphas,
@@ -577,23 +599,12 @@ including opaque and transparent backdrops. It repeats the group composite with
 non-unit global alpha and both opaque and translucent layer content for every mode.
 It repeats selected other group composites,
 global-alpha comparisons, layer alpha and mode reset, nesting, bounded layers,
-clipping, isolation and group reach with alternate drawing inputs.
+clipping, isolation and group reach with alternate drawing inputs. It also repeats, for one
+mode each, the tiled image draw, the group under a partly covering clip and a gray-alpha fill.
 
 ## Not probed
 
 Unspecified: confirm with a probe. Each point names the inputs that would settle it.
-
-- **Images under a blend mode.** Nashi applies the fill's formulas and coverage rule to each
-  image pixel. A translucent image drawn over pair V under multiply, plusDarker and sourceIn,
-  at a half-covered edge and inside it, would settle it.
-- **A group composite under a partly covering clip.** Nashi scales nothing again: the group's
-  content already carries the clip, and the six interpolating modes keep the uncovered part of
-  the destination. An antialiased elliptical or half-pixel clip set before the layer, ended
-  under multiply, copy and colorDodge, would settle it.
-- **Gray bitmaps.** Modes other than normal and copy (unknown raw values count as normal) end
-  the process as unimplemented on a bitmap that is not four bytes per pixel. A gray and a
-  gray-alpha context with multiply, difference and sourceIn, opaque and translucent, would
-  settle them.
 
 - **Other context formats.** Whether the modes blend the stored components of the context's own
   color space, or convert to RGB and back. Pair V, opaque and at (Da, Sa) = (0.5, 0.6), in a gray,
