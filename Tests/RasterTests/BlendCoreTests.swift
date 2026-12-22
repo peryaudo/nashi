@@ -143,14 +143,23 @@ final class BlendCoreTests: XCTestCase {
     }
 
     func testNonseparableGrayAlpha() {
-        let source = BlendPixel(0.25, 0.25, 0.25, 0.5)
+        // BlendModes/gray_alpha_range_hue: stored destination and source bytes,
+        // coverage, and the recorded gray and alpha, to one byte.
+        let cases: [(Double, Double, Double, Double, Double, Double, Double)] = [
+            (102, 128, 89, 255, 255, 44, 129),
+            (204, 255, 89, 255, 255, 0, 3),
+            (204, 255, 89, 255, 127, 102, 130),
+            (51, 64, 54, 153, 255, 60, 218),
+            (0, 0, 54, 153, 255, 54, 153),
+        ]
+        for (dg, da, sg, sa, coverage, gray, alpha) in cases {
+            let result = BlendOperation.compositeNonseparableGrayAlpha(
+                source: BlendPixel(sg, sg, sg, sa) / 255, destination: BlendPixel(dg, dg, dg, da) / 255,
+                coverage: coverage / 255) * 255
+            XCTAssertEqual(result.x, gray, accuracy: 1, "gray over \(dg), \(da) at \(coverage)")
+            XCTAssertEqual(result.w, alpha, accuracy: 1, "alpha over \(dg), \(da) at \(coverage)")
+        }
         let destination = BlendPixel(0.5, 0.5, 0.5, 0.5)
-        // Source color times destination alpha, and destination alpha, each over
-        // the destination at the source's transparency.
-        assertPixel(BlendOperation.compositeNonseparableGrayAlpha(source: source, destination: destination, coverage: 1),
-                    .init(0.375, 0.375, 0.375, 0.75), "full coverage")
-        assertPixel(BlendOperation.compositeNonseparableGrayAlpha(source: source, destination: destination, coverage: 0.5),
-                    .init(0.4375, 0.4375, 0.4375, 0.625), "half coverage")
         assertPixel(BlendOperation.compositeNonseparableGrayAlpha(source: .zero, destination: destination, coverage: 1),
                     destination, "transparent source")
     }
