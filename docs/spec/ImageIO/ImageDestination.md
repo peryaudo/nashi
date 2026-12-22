@@ -401,6 +401,10 @@ Nothing above decides these; each is the writer's own.
 - A loop count set between the first and the second image.
 - The sample depth of a 16-bit frame in a PNG sequence, which traps here.
 
+The item that brings the area to the target adds and changes no probe, so these points stay open for a
+probe item. Until the oracle answers them, what the writer does there is its own choice (above) and
+is not shown to match.
+
 ## Probe coverage
 
 The holdout covers ordinary PNG and JPEG read-back, sequences and missing frames, empty

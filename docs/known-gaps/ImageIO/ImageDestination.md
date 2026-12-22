@@ -62,6 +62,13 @@ sets.
 
 ### Probes that wait for CoreFoundation
 
+The import serves the recording helper's test for Booleans, and a test of the `NSNumber`'s `objCType`
+against `c` could take its place; `identity` also compares `CFGetTypeID` of a destination with
+`CGImageDestinationGetTypeID()`, which has no such substitute. The item that brought the area to the
+target adds and changes no probe, so the rewrite is left to a probe item, which needs a fresh oracle
+answer for every rewritten probe. Those that read properties back would still fail afterwards, until
+`ImageIO/ImageSource` reads them.
+
 `identity`, `jpeg_after_final_add`, `jpeg_after_final_add_readback`, `jpeg_after_final_set`,
 `jpeg_after_final_set_readback`, `jpeg_alpha_alpha`, `jpeg_alpha_default`, `jpeg_alpha_gray`,
 `jpeg_alpha_rgb`, `jpeg_context_mutation`, `jpeg_date_exif`, `jpeg_date_invalid`, `jpeg_date_iso_local`,
