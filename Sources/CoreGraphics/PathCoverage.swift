@@ -147,13 +147,13 @@ extension PathCore {
         return ys.reversed().flatMap { y in xs.map { UInt8(Int($0) * Int(y) / 255) } }
     }
 
-    enum ScanQuantization { case nearest, truncate, truncateFixedPoint }
+    enum ScanQuantization { case nearest, truncate, fixedPoint }
 
     private struct ScanEdge: Hashable {
-        let x0: Double
-        let y0: Double
-        let x1: Double
-        let y1: Double
+        let x0: Int
+        let y0: Int
+        let x1: Int
+        let y1: Int
     }
 
     // A tile with more vertices than FT_Outline can represent may still have
@@ -164,13 +164,10 @@ extension PathCore {
     private func denseCoverage(left: Int, bottom: Int, width: Int, height: Int,
                                rule: CGPathFillRule, quantization: ScanQuantization, units: Int) -> [UInt8] {
         var edges: [ScanEdge: Int] = [:]
-        func gridCoordinate(_ value: CGFloat) -> Double {
-            let scaled = Double(value) * Double(units)
-            return quantization == .truncateFixedPoint ? scaled : scaled.rounded()
-        }
         for polyline in flattened(tolerance: 1 / CGFloat(units)) {
             let vertices = polyline.points.map {
-                (x: gridCoordinate($0.x - CGFloat(left)), y: gridCoordinate($0.y - CGFloat(bottom)))
+                (x: Int((($0.x - CGFloat(left)) * CGFloat(units)).rounded()),
+                 y: Int((($0.y - CGFloat(bottom)) * CGFloat(units)).rounded()))
             }
             guard var a = vertices.last else { continue }
             for b in vertices {
@@ -186,9 +183,7 @@ extension PathCore {
         var starts: [Int: [ScanEdge]] = [:]
         var ends: [Int: [ScanEdge]] = [:]
         for (edge, winding) in edges where winding != 0 {
-            let limit = Double(height * units)
-            let first = Int(max(0, min(limit, (edge.y0 - 0.5).rounded(.up))))
-            let last = Int(max(0, min(limit, (edge.y1 - 0.5).rounded(.up))))
+            let first = max(0, edge.y0), last = min(height * units, edge.y1)
             if first < last {
                 starts[first, default: []].append(edge)
                 ends[last, default: []].append(edge)
@@ -204,7 +199,7 @@ extension PathCore {
                 for edge in starts[subrow] ?? [] { active.insert(edge) }
                 let y = Double(subrow) + 0.5
                 let crossings = active.map { edge in
-                    let x = edge.x0 + (y - edge.y0) * (edge.x1 - edge.x0) / (edge.y1 - edge.y0)
+                    let x = Double(edge.x0) + (y - Double(edge.y0)) * Double(edge.x1 - edge.x0) / Double(edge.y1 - edge.y0)
                     return (x: x, winding: edges[edge]!)
                 }.sorted { $0.x < $1.x }
                 var winding = 0
@@ -237,7 +232,7 @@ extension PathCore {
                 switch quantization {
                 case .nearest: byte = (fraction * 255).rounded()
                 case .truncate: byte = (fraction * 255).rounded(.down)
-                case .truncateFixedPoint: byte = (fraction * 256).rounded(.down)
+                case .fixedPoint: byte = (fraction * 256).rounded()
                 }
                 bitmap[(height - row - 1) * width + column] = UInt8(clamping: Int(byte))
             }
@@ -331,12 +326,11 @@ extension PathCore {
         // 26.6 grid to reproduce the area coverage observed in U6. Render on a
         // finer grid and average its coverage back to device pixels. Keep the
         // raster tiles bounded independently of this scale.
-        let linear = original.tags.allSatisfy { $0 == 1 }
-        let scale = quantization == nil && linear ? 16 : 1
+        let scale = quantization == nil && original.tags.allSatisfy({ $0 == 1 }) ? 16 : 1
         let units = 64 * scale
         let tileSize = scale == 1 ? 16_384 : 2_048 / scale
         var leftmost = 0, rightmost = width, bottommost = 0, topmost = height
-        if linear {
+        if scale > 1 {
             // Clamp extrema before converting to Int, even for paths with
             // coordinates much larger than the viewport.
             let minX = original.points.map(\.x).min()!

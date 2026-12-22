@@ -350,34 +350,15 @@ Each is "Unspecified: confirm with a probe"; the inputs named would settle it.
 - Color objects in color spaces outside the tested generic, device, sRGB, and extended RGB/gray
   families, or fills into destination spaces beyond DeviceRGB, DeviceGray and sRGB. Draw colors
   whose components differ from their converted components and record the stored integer bytes.
-- The conversion of nonfinite path segments into raster edges. For the shifted finite-axis
-  and scaled cases of `clip_infinite_extent_sizes`, the dimension and origin controls below
-  establish dependence on both the current clip extent and the absolute device coordinates.
-  The extreme controls give distinct parallel far vertices. Compare instead with a finite
-  triangle sharing one extreme vertex, at signed magnitudes 2^16 through 2^24 on the same
-  bounded bitmap. Both nonfinite far vertices in the stored rectangle have the same coordinates.
-  This would test conversion to a common finite saturation point.
-- The finite linear-edge arithmetic. In the extreme controls, absolute and
-  relative paths with almost identical slopes begin giving identical maps at
-  exponents around 19–21. Compare finite paths with small coordinates and
-  explicit slopes `1 ± 2^-k` for k = 12 through 20 against the corresponding
-  extreme absolute paths. Record complete alpha maps to distinguish edge slope
-  quantization from loss of precision while clipping extreme vertices.
-- The projection extent with a fractional or nonrectangular prior clip. The
-  origin and boundary controls use integral rectangles. Repeat the infinite-width
-  and infinite-height cases with a prior rectangle translated by (0.25, 0.5)
-  and with a prior nonfinite path whose reported bounds exclude covered pixels.
-  Record bounds and complete alpha maps to distinguish the reported clip rectangle
-  from the extent of its raster mask.
-- The endpoint displacement and coverage rule for the drifting rays. The boundary
-  golden comparisons below establish eighth-grid displacements for most cases.
-  Four controls project a ray beyond the side through which that ray first exits
-  the prior clip. Compare those cases with a finite ray through its first boundary
-  intersection, perturbing that intersection's other coordinate by ±1/16 and ±1/8
-  device points and extending the adjusted ray beyond the clip so its other corner
-  remains inside the finite path when appropriate. Record complete alpha
-  maps. The rule selecting additional one-eighth displacements at points already
-  on the eighth grid remains unresolved.
+- The rule by which the oracle moves the diagonal edge of a clip with one
+  infinite extent is open. It depends on the current clip extent and the absolute
+  device coordinates (`clip_infinite_extent_dimensions`, `_origins`). A large
+  common finite vertex reproduces only some cases (`_shared_width`,
+  `_shared_height`), and short finite paths of matching slope give the same maps as
+  distant endpoints in all but one case (`_slopes_width`, `_slopes_height`). The
+  boundary and extreme controls did not determine it either. Finite linear-edge
+  coverage also differs from the oracle by one byte in some pixels of these
+  controls; that difference does not depend on nonfinite input.
 - The path copied by `CGContext.path` at a singular or nonfinite CTM. The current target
   returns nil when the inverse user-space transform is unavailable. Record path presence
   and elements after adding a finite rectangle before applying zero scale or a NaN translation.
@@ -531,7 +512,7 @@ rasterization and edge quantization.
   opaque and half-covered pixels on a descending diagonal despite some
   lying outside the reported bounds. The current implementation extends
   the finite edge diagonally in the direction of the infinite extent and
-  integrates coverage on the scanline grid, assigning half coverage byte 128
+  integrates coverage on the scanline grid, rounding half coverage to 128
   as recorded in these samples.
 
 - `clip_infinite_extent_coverage` records complete alpha maps and clip bounds
@@ -541,9 +522,8 @@ rasterization and edge quantization.
   always retain exactly parallel edges. The immutable builder
   instead gives an axis-aligned unbounded rectangle. All three report the
   nominal unbounded rectangle intersected with the bitmap. Fractional identity
-  maps are consistent with a 256-unit scale for the diagonal strips and
-  truncation on a 255-unit scale for the immutable rectangle. The finer
-  controls below distinguish truncation from rounding for linear edge coverage.
+  maps are consistent with rounding coverage on a 256-unit scale for the
+  diagonal strips and truncating on a 255-unit scale for the immutable rectangle.
 - Under the tested nonidentity CTMs, the context and immutable builder give
   identical maps and nominal bounds. The finite edge follows the transform,
   but the direction of the unbounded edges changes with the signs of the
@@ -758,17 +738,9 @@ The following public controls give finer endpoint comparisons.
   For the finite control maps, a comparison of exact polygon pixel areas with
   the recorded bytes gives 1,185 differing pixels across all 1,300 maps when
   truncating coverage times 256, compared with 13,775 when rounding times 256.
-  All differences for the truncation comparison are one byte. This establishes
-  truncation as the closer linear-edge area rule while leaving edge arithmetic
-  and the last coverage byte unresolved.
-  The target projects unbounded rays to the pixel extent of the prior clip,
-  rounds the other coordinate at their first boundary intersection to the nearest
-  eighth, and extends through that point to a common projection side. Linear
-  nonrectangular clips use the existing scanline accumulation with truncation
-  on the 256-unit scale. The scanline keeps finite vertex coordinates at their
-  available precision so clipping a distant finite point does not first erase
-  a small slope difference by rounding to the native 26.6 grid. The additional
-  eighth-grid shifts remain unresolved.
+  All differences for the truncation comparison are one byte. Neither is exact.
+  The eighth-grid endpoint rounding and the truncation each account for only part
+  of the observations, so the target uses neither.
 - `clip_infinite_extent_extreme_width` and `clip_infinite_extent_extreme_height`
   compare the infinite clips with extreme finite quadrilaterals for every integer
   exponent 16 through 24. They repeat both prior clip extents and five cases from
@@ -789,7 +761,7 @@ The following public controls give finer endpoint comparisons.
   The stable diagonal cases have matching relative controls. The extreme
   quadrilaterals retain distinct far vertices and parallel edges, whereas the
   nonfinite rectangle element lists contain identical far vertices. A finite
-  path with a common extreme vertex remains an untested comparison.
+  path with a common extreme vertex is compared by the shared-vertex controls below.
   For finite paths, increasing the magnitude eventually makes absolute and
   relative maps identical even when the geometric slope differs. For example,
   the height-16 integral identity absolute maps differ from their relative
@@ -838,13 +810,16 @@ The following additional public controls have oracle goldens; their answers foll
   paired rectangular controls distinguish projection using reported bounds from
   projection using the extent of covered pixels in the prior raster mask.
 
-The target run with the boundary projection and linear coverage changes reports
-228/241 PASS (13 FAIL). The six new probes fail on either the unresolved extra
-eighth-grid shifts or finite-edge coverage bytes. With the goldens of the six
-shared-vertex, slope and prior-clip controls above, the run reports 228/247
-PASS (19 FAIL); all 19 are `clip_infinite_extent_*` probes. Regression checks of
-`CoreGraphics/EdgeCoverage` report the previously recorded 36/56 PASS (20 FAIL)
-with none of its passing-list probes failing.
+The target's rules for these clips are those the element and construction controls
+record: the stored far-point coordinates select an axis-aligned or diagonal ray,
+and the ray keeps that nominal direction. The sizes control adds one rule. In
+`32_high_corner_mutable` and `64_high_corner_mutable` the reported bounds are null
+while the alpha map is not empty, so null reported bounds do not remove coverage.
+Finite edges use the target's linear edge coverage.
+
+The public run reports 228/247 PASS (19 FAIL); all 19 are `clip_infinite_extent_*`
+probes. `CoreGraphics/EdgeCoverage` reports 36/56 PASS (20 FAIL) with none of its
+passing-list probes failing.
 
 Answers recorded by these controls:
 

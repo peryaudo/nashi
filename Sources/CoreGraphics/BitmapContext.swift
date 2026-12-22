@@ -737,22 +737,12 @@ public final class CGContext: Hashable {
         UInt8(Int(a) * Int(b) / 255)
     }
     private func rasterCoverage(_ shape: PathCore, rule: CGPathFillRule, pathFill: Bool,
-                                quantization: PathCore.ScanQuantization? = nil,
-                                polygonClip: Bool = false) -> [UInt8] {
+                                quantization: PathCore.ScanQuantization? = nil) -> [UInt8] {
         if quantization == nil, let rectangle = shape.rectangularCoverage(width: width, height: height,
                                                                           pathFill: pathFill, antialias: antialias) {
             return rectangle
         }
-        // The finite boundary controls record coverage on a 256-unit scale
-        // with truncation for most linear-edge pixels.
-        let linearClip = polygonClip && quantization == nil && shape.elements.allSatisfy {
-            switch $0 {
-            case .move, .line, .close: return true
-            case .quad, .cubic: return false
-            }
-        }
-        let scanQuantization = quantization ?? (linearClip ? .truncateFixedPoint : nil)
-        let mask = shape.coverage(width: width, height: height, rule: rule, quantization: scanQuantization)
+        let mask = shape.coverage(width: width, height: height, rule: rule, quantization: quantization)
         return antialias ? mask : mask.map { $0 == 0 ? 0 : 255 }
     }
     private static func interpolate(_ a: UInt8, _ b: UInt8, _ amount: UInt8) -> UInt8 {
@@ -882,7 +872,6 @@ public final class CGContext: Hashable {
         var shape = currentPath
         var bounds = pathBounds
         var quantization: PathCore.ScanQuantization?
-        let projectionBounds = unboundedPathRectangles.isEmpty ? deviceBounds : rasterClipExtent
         for entry in unboundedPathRectangles {
             let rect = entry.rect, transform = entry.transform
             if rect.size.width == -.infinity || rect.size.height == -.infinity {
@@ -910,8 +899,9 @@ public final class CGContext: Hashable {
                 reported = maxX >= minX && maxY >= minY
                     ? CGRect(x: minX, y: minY, width: maxX - minX, height: maxY - minY).intersection(deviceBounds) : .null
             }
-            guard !reported.isNull else { continue }
-            bounds = bounds.union(reported)
+            // Null reported bounds do not remove coverage: the mutable
+            // high-corner controls of BitmapContext paint outside them.
+            if !reported.isNull { bounds = bounds.union(reported) }
             // BitmapContext's element and coverage observations associate an
             // axis-aligned ray with a finite secondary coordinate and diagonal
             // rays with nonfinite coordinates. Exact edge slopes remain open.
@@ -922,44 +912,12 @@ public final class CGContext: Hashable {
                 if quantization == nil { quantization = .truncate }
             } else {
                 direction = CGPoint(x: far.x == .infinity ? 1 : -1, y: far.y == .infinity ? 1 : -1)
-                quantization = .truncateFixedPoint
+                quantization = .fixedPoint
             }
-            let verticalProjection = horizontal ? direction.y != 0 : direction.x == 0
-            let xBoundary = direction.x < 0 ? projectionBounds.minX : projectionBounds.maxX
-            let yBoundary = direction.y < 0 ? projectionBounds.minY : projectionBounds.maxY
-            let boundary = verticalProjection ? yBoundary : xBoundary
-            // Boundary controls establish nearest-eighth rounding of the
-            // other coordinate at the first exit for the half-grid cases.
-            func projected(_ point: CGPoint) -> CGPoint {
-                let xDistance = direction.x == 0 ? .infinity : (xBoundary - point.x) / direction.x
-                let yDistance = direction.y == 0 ? .infinity : (yBoundary - point.y) / direction.y
-                let firstDistance = min(xDistance, yDistance)
-                var ray = direction
-                if !rectangular && firstDistance > 0 && firstDistance.isFinite {
-                    if xDistance < yDistance {
-                        let y = point.y + direction.y * firstDistance
-                        let rounded = y.ulp < 0.125 ? (y * 8).rounded(.toNearestOrEven) / 8 : y
-                        ray.y = (rounded - point.y) / firstDistance
-                    } else {
-                        let x = point.x + direction.x * firstDistance
-                        let rounded = x.ulp < 0.125 ? (x * 8).rounded(.toNearestOrEven) / 8 : x
-                        ray.x = (rounded - point.x) / firstDistance
-                    }
-                }
-                // Extend through that intersection to a common projection
-                // side so a corner between the two ray exits stays covered.
-                let nominal = verticalProjection ? direction.y : direction.x
-                let adjusted = verticalProjection ? ray.y : ray.x
-                if !ray.x.isFinite || !ray.y.isFinite || adjusted * nominal <= 0 { ray = direction }
-                let component = verticalProjection ? ray.y : ray.x
-                let coordinate = verticalProjection ? point.y : point.x
-                let distance = max(0, (boundary - coordinate) / component)
-                guard distance > 0 else { return point }
-                return verticalProjection
-                    ? CGPoint(x: point.x + ray.x * distance, y: boundary)
-                    : CGPoint(x: boundary, y: point.y + ray.y * distance)
-            }
-            let farFirst = projected(first), farSecond = projected(second)
+            let distance = 2 * max(abs(first.x), abs(first.y), abs(second.x), abs(second.y), CGFloat(width), CGFloat(height)) + 1
+            let offset = CGPoint(x: direction.x * distance, y: direction.y * distance)
+            let farFirst = CGPoint(x: first.x + offset.x, y: first.y + offset.y)
+            let farSecond = CGPoint(x: second.x + offset.x, y: second.y + offset.y)
             let points = horizontal ? [first, farFirst, farSecond, second] : [first, second, farSecond, farFirst]
             shape.elements.append(.move(points[0]))
             shape.elements += points.dropFirst().map { .line($0) }
@@ -971,27 +929,12 @@ public final class CGContext: Hashable {
     }
     private func intersectClip(_ shape: PathCore, bounds: CGRect, rule: CGPathFillRule, quantization: PathCore.ScanQuantization? = nil) {
         let finiteShape = shape.finiteContours
-        var mask = rasterCoverage(finiteShape, rule: rule, pathFill: false, quantization: quantization, polygonClip: true)
+        var mask = rasterCoverage(finiteShape, rule: rule, pathFill: false, quantization: quantization)
         if let old = state.clip {
             for i in mask.indices { mask[i] = Self.coverageProduct(mask[i], old[i]) }
         }
         state.clip = mask
         state.clipBounds = (state.clipBounds ?? deviceBounds).intersection(bounds)
-    }
-    private var rasterClipExtent: CGRect {
-        guard let mask = state.clip else { return deviceBounds }
-        // Reported clip bounds can exclude covered pixels of a nonfinite path.
-        // Project rays to the actual pixel extent of the prior clip instead.
-        var left = width, right = 0, bottom = height, top = 0
-        for (index, alpha) in mask.enumerated() where alpha != 0 {
-            let x = index % width, y = height - index / width - 1
-            left = min(left, x)
-            right = max(right, x + 1)
-            bottom = min(bottom, y)
-            top = max(top, y + 1)
-        }
-        guard left < right, bottom < top else { return deviceBounds }
-        return CGRect(x: left, y: bottom, width: right - left, height: top - bottom)
     }
     public func resetClip() { state.clip = nil; state.clipBounds = nil }
     public func beginPath() { currentPath = PathCore(); pathBounds = .null; unboundedPathRectangles = [] }
