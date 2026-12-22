@@ -45,14 +45,9 @@
       "key": "provider",
       "kind": "value",
       "value": "provider"
-    },
-    {
-      "key": "gradient",
-      "kind": "value",
-      "value": "gradient"
     }
   ],
   "schema": 1,
   "screenshots": [],
-  "source_sha256": "5901811a329139ca3c0a2065e66dc719d5c243b1ac784f03c7093b4d8d987297"
+  "source_sha256": "55bbe97cbc569413b4e667450f903b6d3aabb4a4367fbbc3dc2bd32ec8f95a14"
 }

@@ -1,0 +1,13 @@
+{
+  "probe": "CoreFoundation/Basics/type_id_gradient_kind",
+  "records": [
+    {
+      "key": "gradient",
+      "kind": "value",
+      "value": "gradient"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7852054d62c8443caaeafb5c04b5f0be1b8ce13ee5b367c806df92881c927fa3"
+}
