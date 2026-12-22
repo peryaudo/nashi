@@ -515,6 +515,12 @@ in `window.subviews` when the outer call returns and after the run loop.
 
 The holdout samples some of these cases with other window frames.
 
+`root_will_disappear_replace_clear_returned` replaces a shown root, assigns a third controller from the outgoing
+root's `viewWillDisappear(_:)`, and sets the root to nil after the outer assignment returns, before the run loop
+advances. It records all three controllers' callbacks to tell whether the third still gets `viewDidAppear(_:)`. It has
+no oracle answer yet; until then the target's behavior there is not verified. The holdout samples this case with
+another window frame.
+
 ## Standalone launch
 
 Probes run in a host that has already launched, so the points here have no golden. They are not verified against the
