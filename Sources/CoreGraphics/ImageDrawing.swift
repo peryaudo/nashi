@@ -458,7 +458,7 @@ extension CGContext {
         let swappedAxes = inverse.a == 0 && inverse.d == 0
         let cacheAxes = directAxes || swappedAxes
         let filtered = interpolates && (sourceMap != nil || reduceX || reduceY || !unitMapping)
-        // No golden filters an image under an unnamed quality.
+        // Filtering an image under an unnamed quality is not observed.
         if filtered && ![.default, .low, .medium, .high].contains(interpolationQuality) {
             nashiUnimplemented("CGContext.interpolationQuality")
         }
