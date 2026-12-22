@@ -496,6 +496,10 @@ private final class StandIn {
             (modules.appendingPathComponent("CoreGraphics/Stand.swift"),
              "public typealias CGFloat = Double\n"
              + "public struct CGPoint { public var x, y: CGFloat; public init(x: CGFloat, y: CGFloat) { self.x = x; self.y = y }; public static var zero: CGPoint { CGPoint(x: 0, y: 0) } }\n"),
+            // The C interface to Clipper2 that CoreGraphics is linked with.
+            (modules.appendingPathComponent("CoreGraphics/Clipper/module.modulemap"), "module CNashiClipper { header \"shim.h\" }\n"),
+            (modules.appendingPathComponent("CoreGraphics/Clipper/shim.h"), "int stand_clip(void);\n"),
+            (modules.appendingPathComponent("CoreGraphics/Clipper/shim.cpp"), "extern \"C\" {\n#include \"shim.h\"\n}\nint stand_clip(void) { return 0; }\n"),
             (modules.appendingPathComponent("ImageIO/include/ImageIO.modulemap"), "module ImageIO { header \"ImageIO/Stand.h\" }\n"),
             (modules.appendingPathComponent("ImageIO/include/ImageIO/Stand.h"), "int stand_image(void);\n"),
             (modules.appendingPathComponent("ImageIO/Stand.swift"), "let standImageCount = 1\n"),
