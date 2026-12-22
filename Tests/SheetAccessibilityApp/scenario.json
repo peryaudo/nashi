@@ -1,0 +1,18 @@
+{
+  "version": 1,
+  "project": "MinimalApp.xcodeproj",
+  "target": "MinimalApp",
+  "fixtures": [],
+  "logPrefix": "NASHI_LAUNCH: ",
+  "steps": [
+    {"id": "launch", "action": "launch", "wait": {"snapshot": {"fixtures": [], "changed": false}}},
+    {"id": "push", "action": "tap", "element": {"type": "button", "label": "Push"}, "point": [0.5, 0.75],
+      "wait": {"snapshot": {"fixtures": [], "changed": true}}},
+    {"id": "back", "action": "tap", "element": {"type": "button", "label": "Home"}, "point": [0.095, 0.096],
+      "wait": {"snapshot": {"fixtures": [], "changed": true}}},
+    {"id": "sheet", "action": "tap", "element": {"type": "button", "label": "Show sheet"}, "point": [0.5, 0.3],
+      "wait": {"snapshot": {"fixtures": [], "changed": true}}},
+    {"id": "close", "action": "tap", "element": {"type": "button", "label": "Close"}, "point": [0.5, 0.5],
+      "wait": {"snapshot": {"fixtures": [], "changed": true}}}
+  ]
+}

@@ -47,10 +47,16 @@ step `search` left out, since the target does not yet take the text there
 
 - The title labels' widths of the replacement font (`UILabel` frames), and the `accessibility` entries.
 - `flag`: the last switch of the sheet's environment-override panel is on in the recording and off on the target. The
-  panel binds `EnvironmentValues.accessibilityEnabled`; the root's panel records it off. Neither documentation nor a
-  golden says why a sheet's content reads true, so the target keeps the inherited value.
+  panel binds `EnvironmentValues.accessibilityEnabled`; the root's panel records it off. The probe goldens read false in a sheet in the probe host
+  ([memo](../../spec/SwiftUI/Sheet.md#accessibility-probes)), and what makes it true under the scenario runner is not established, so the target keeps the inherited value.
 - `flag` and `close`: the pushed list's hidden scroll indicator records frame y = 265.333333, height 543.666667 once the
   sheet has been up; the target keeps y = 802, height 7. No rule for this length is established.
+
+## Accessibility probes
+
+`accessibility_before_any_read`, `accessibility_read_then_sheet` and `accessibility_read_then_push` do not build on the target. Their walk of the window reads `isAccessibilityElement`, `accessibilityElements`,
+`accessibilityElementCount()` and `accessibilityElement(at:)` on `NSObject`. The target declares only the first, on `UIView`, `api-docs/UIKit.json` has no entry for the other three, and the container members
+are outside UIKit/AccessibilityBasics. The values their goldens record (false everywhere) are what the target gives, checked by the unit test `test_swiftui_accessibility_environment`.
 
 ## Resolved quarantine
 
