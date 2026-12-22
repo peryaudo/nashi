@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 # SPDX-License-Identifier: Apache-2.0
 """Scenario format and live contract (oracle/README.md)."""
+import base64
 import copy
 import json
 import os
@@ -14,6 +15,8 @@ import subprocess
 import sys
 import tempfile
 import tarfile
+import threading
+import time
 import unittest
 from unittest.mock import Mock, patch
 
@@ -652,6 +655,75 @@ fi
             for invalid in (None, True, 0, -1, 1.5, "1", 7, 31):
                 self.assertEqual(daemon.job_app_scenario(dict(job, steps=invalid))["exit"], 2)
             remote.assert_not_called()
+
+    def test_screenshots_are_opt_in_and_leave_only_their_keys(self):
+        request = load("scenario_request", ROOT / "harness/oracle-request")
+        daemon = load("scenario_daemon", ROOT / "harness/oracle-daemon")
+        name = ["--app", "clean-architecture-swiftui", "--steps", "1"]
+        args = request.arguments(["--kind", "app-scenario", *name, "--screenshots"])
+        job = dict(request.app_job_fields(args, str(ROOT)), id="test", kind="app-scenario", probes=[])
+        self.assertIs(job["screenshots"], True)
+        plain = request.app_job_fields(request.arguments(["--kind", "app-scenario", *name]), str(ROOT))
+        self.assertNotIn("screenshots", plain)
+        with redirect_stderr(io.StringIO()), self.assertRaises(SystemExit):
+            request.arguments(["--kind", "env", "--screenshots"])
+        path = "apps/clean-architecture-swiftui/scenario.json"
+        digest = app_scenario.run.sha256((ROOT / path).read_bytes())
+        image = b"\x89PNG\r\n\x1a\nbody"
+
+        def snapshot(run, worktree, archive_path, synced):
+            with tarfile.open(archive_path, "w") as archive:
+                archive.add(ROOT / path, arcname=path)
+            return {path: digest, "oracle/ORACLE_ENV.json": "env"}
+
+        def ask(job, shot):
+            step = {"id": "launch", "tree": snapshot_node("UIWindow", [])}
+            if shot is not None:
+                step["screenshot"] = base64.b64encode(shot).decode()
+            report = {"result": 1, "exit": 0, "ok": True, "schema": app_scenario.run.RESULT_SCHEMA,
+                      "scenario_sha256": digest, "oracle_env_sha256": "env", "unmatched_requests": [], "steps": [step]}
+            remote.side_effect = [(0, b"", ""), (0, b"", ""), (0, json.dumps(report).encode(), "")]
+            return daemon.job_app_scenario(job)
+
+        with patch.object(daemon, "asking_worktree", return_value=str(ROOT)), \
+                patch.object(daemon, "snapshot", side_effect=snapshot), patch.object(daemon, "reached"), \
+                patch.object(daemon, "upload") as upload, patch.object(daemon, "remote_raw") as remote:
+            result = ask(job, image)
+            self.assertTrue(result["ok"], result)
+            self.assertTrue(remote.call_args.args[0].endswith("--steps 1 --screenshots"))
+            key = result["steps"][0]["screenshot"]
+            self.assertRegex(key, r"\Ashots/mac/env/apps/clean-architecture-swiftui/[0-9a-f]{64}/launch\.png\Z")
+            self.assertEqual(upload.call_args.args[:2], (image, key))
+            upload.reset_mock()
+            self.assertEqual(ask(job, None)["exit"], 4)
+            self.assertEqual(ask(job, b"not an image")["exit"], 4)
+            self.assertEqual(ask(dict(job, screenshots=False), image)["exit"], 4)
+            self.assertTrue(ask(dict(job, screenshots=False), None)["ok"])
+            self.assertEqual(daemon.job_app_scenario(dict(job, screenshots="yes"))["exit"], 2)
+            upload.assert_not_called()
+
+    def test_the_mac_answers_a_screenshot_request_with_simctl(self):
+        def simctl(argv, timeout):
+            self.assertEqual(argv[:5], ["xcrun", "simctl", "io", "device", "screenshot"])
+            Path(argv[-1]).write_bytes(b"image")
+            return 0, "", ""
+
+        for tool, name, held in ((simctl, "shot-0.png", "image"),
+                                 (Mock(return_value=(1, "", "no device")), "shot-error.txt", "no device")):
+            with tempfile.TemporaryDirectory() as tmp, patch.object(app_scenario.run, "tool", side_effect=tool):
+                exchange, done = Path(tmp), threading.Event()
+                thread = threading.Thread(target=app_scenario.take_screenshots,
+                                                       args=(exchange, "device", done))
+                thread.start()
+                try:
+                    (exchange / "shot-request-0").touch()
+                    deadline = time.monotonic() + HANG_LIMIT
+                    while not (exchange / name).exists() and time.monotonic() < deadline:
+                        time.sleep(0.01)
+                finally:
+                    done.set()
+                    thread.join()
+                self.assertIn(held, (exchange / name).read_text())
 
     def test_checkout_daemon_receives_prefix_on_direct_request_and_retry(self):
         request = load("scenario_checkout_request", ROOT / "harness/oracle-request")

@@ -326,7 +326,7 @@ table above with "the batch has a document" for "every probe has a golden": 0 fo
 
 ## Not here yet
 
-- The whole-screen capture with `xcrun simctl io` and the scenario screenshots of §7.8.
+- The whole-screen capture with `xcrun simctl io` of a probe (§7.8); an app scenario has it.
 - No fuzz batch has run against the Mac yet: the tests run it against the stand-ins named below.
 - Nothing here has run against the Mac: the tests run the daemon against a stand-in `ssh` that
   runs the same commands on Linux, and against the stand-ins of `oracle/OracleHost/pytests`.
@@ -341,6 +341,13 @@ The daemon sends the app directory's scenario,
 fixtures and source tree (excluding hidden files), the pinned environment,
 ProbeKit and its public class lists, and the scenario runner. The source must
 already exist at `apps/<name>/src` (use `tools/clone-apps <name>`).
+`--screenshots` adds the optional boolean `screenshots` field. When true, the
+Mac runner captures the simulator's screen with `xcrun simctl io` once each
+step's snapshot is accepted, and the daemon puts the PNG into the bucket and
+its key into the step's `screenshot`:
+`shots/mac/<oracle_env_sha256>/<scenario directory>/<sha256 of the inputs>/<step id>.png`.
+Neither the Mac nor the result keeps the image (PROMPT.md §7.8). Without the
+flag no step has `screenshot`; recordings are made without it.
 For generated test apps, `--fixture` adds the optional boolean `fixture` field
 to the job. When true, the request, daemon, and Mac runner use
 `.build/app-scenarios/<name>` in place of `apps/<name>`. The same manifest

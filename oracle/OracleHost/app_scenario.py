@@ -1,6 +1,7 @@
 # SPDX-License-Identifier: Apache-2.0
 """App scenario version 1 (oracle/README.md)."""
 import argparse
+import base64
 import json
 import math
 import os
@@ -9,6 +10,7 @@ import plistlib
 import re
 import shutil
 import sys
+import threading
 import uuid
 import xml.etree.ElementTree as ET
 
@@ -344,7 +346,22 @@ def failure_diagnostics(exchange, crashes, target, message):
             + diagnostic(lambda: failed_wait_snapshot(exchange)) + message)
 
 
-def execute(root, work, app_name, pin, limit=None, *, fixture=False, source_directory=None):
+def take_screenshots(exchange, udid, done):
+    """Answers the test's shot-request-<step> files with the simulator's screen until `done` is set."""
+    index = 0
+    while not done.wait(0.05):
+        if not (exchange / ("shot-request-%d" % index)).exists():
+            continue
+        partial = exchange / "shot-partial.png"
+        status, _, err = run.tool(["xcrun", "simctl", "io", udid, "screenshot", "--type=png", str(partial)], timeout=60)
+        if status != 0:
+            (exchange / "shot-error.txt").write_text("simctl io screenshot failed (%s): %s" % (status, run.shorten(err)))
+            return
+        os.replace(partial, exchange / ("shot-%d.png" % index))
+        index += 1
+
+
+def execute(root, work, app_name, pin, limit=None, *, fixture=False, source_directory=None, screenshots=False):
     directory = root / run.scenario_directory(app_name, fixture, source_directory)
     doc, data = manifest(directory)
     if limit is not None and (type(limit) is not int or not 1 <= limit <= len(doc["steps"])):
@@ -374,6 +391,11 @@ def execute(root, work, app_name, pin, limit=None, *, fixture=False, source_dire
     import app_tree
     app_tree.uninstall_if_present(udid, BUNDLE_ID)
     existing_crashes = crash_paths(doc["target"])
+    done = threading.Event()
+    photographer = threading.Thread(target=take_screenshots, args=(exchange, udid, done), daemon=True)
+    if screenshots:
+        (exchange / "screenshots").touch()
+        photographer.start()
     try:
         command(["xcodebuild", "-project", project, "-scheme", "NashiScenario", "-destination",
                  "platform=iOS Simulator,id=" + udid, "-derivedDataPath", work / "derived",
@@ -396,6 +418,8 @@ def execute(root, work, app_name, pin, limit=None, *, fixture=False, source_dire
             record = {"id": step["id"], "tree": value}
             if "logPrefix" in doc:
                 record["logs"] = log_lines(exchange / ("log-%d.txt" % index), doc["logPrefix"])
+            if screenshots:
+                record["screenshot"] = base64.b64encode((exchange / ("shot-%d.png" % index)).read_bytes()).decode()
             snapshots.append(record)
         return snapshots, run.sha256(data), unmatched_requests(exchange)
     except (run.Stop, ValueError) as error:
@@ -406,6 +430,11 @@ def execute(root, work, app_name, pin, limit=None, *, fixture=False, source_dire
                                          doc["target"], message + "\nServed fixtures: " + json.dumps(served))
         raise run.Stop(error.status if isinstance(error, run.Stop) else run.EXIT_FAILED, diagnostic) from error
     finally:
+        done.set()
+        if screenshots:
+            photographer.join()
+            for path in exchange.glob("shot-*.png"):
+                path.unlink()  # The Mac keeps no screenshot (PROMPT.md §7.8).
         app_tree.uninstall_if_present(udid, BUNDLE_ID)
 
 
@@ -417,6 +446,7 @@ def main(argv):
     parser.add_argument("--source-directory")
     parser.add_argument("--fixture", action="store_true")
     parser.add_argument("--steps", type=int, choices=range(1, 31))
+    parser.add_argument("--screenshots", action="store_true")
     args = parser.parse_args(argv)
     result = {"result": 1, "ok": False}
     try:
@@ -426,7 +456,8 @@ def main(argv):
         differences = run.environment_differences(str(root), pin)
         if differences:
             raise run.Stop(run.EXIT_ENVIRONMENT, "\n".join(differences))
-        steps, scenario_digest, unmatched = execute(root, work, args.app, pin, args.steps, fixture=args.fixture, source_directory=args.source_directory)
+        steps, scenario_digest, unmatched = execute(root, work, args.app, pin, args.steps, fixture=args.fixture, source_directory=args.source_directory,
+                                                    screenshots=args.screenshots)
         result.update(ok=True, exit=0, schema=run.RESULT_SCHEMA, oracle_env_sha256=digest,
                       scenario_sha256=scenario_digest, steps=steps, unmatched_requests=unmatched)
     except run.Stop as error:

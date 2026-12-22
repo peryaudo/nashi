@@ -258,6 +258,20 @@ final class ScenarioTests: XCTestCase {
                 XCTFail("\(step.id): app is no longer foreground")
                 return
             }
+            if FileManager.default.fileExists(atPath: directory.appendingPathComponent("screenshots").path) {
+                try Data().write(to: directory.appendingPathComponent("shot-request-\(index)"), options: .atomic)
+                let shot = directory.appendingPathComponent("shot-\(index).png")
+                let failure = directory.appendingPathComponent("shot-error.txt")
+                let deadline = Date().addingTimeInterval(70)
+                while !FileManager.default.fileExists(atPath: shot.path) {
+                    guard Date() < deadline, !FileManager.default.fileExists(atPath: failure.path) else {
+                        let reason = (try? String(contentsOf: failure, encoding: .utf8)) ?? "no answer"
+                        XCTFail("\(step.id): no screenshot: \(reason)")
+                        return
+                    }
+                    Thread.sleep(forTimeInterval: 0.05)
+                }
+            }
             previous = captured.structure
             if FileManager.default.fileExists(atPath: actionDiagnostic.path) {
                 try FileManager.default.removeItem(at: actionDiagnostic)

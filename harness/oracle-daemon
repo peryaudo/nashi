@@ -34,6 +34,7 @@ oracle/README.md states the job, the result, the cache, and what is done on the 
       For an unquarantined probe, first check the queue and the last cached answer for
       this source (oracle/README.md, "Cache"). Exit 2 without removal on refusal.
 """
+import base64
 import fcntl
 import glob
 import hashlib
@@ -1091,6 +1092,27 @@ def check_app_node(node, path="tree"):
         check_app_node(child, "%s.children[%d]" % (path, index))
 
 
+def store_scenario_screenshots(run, report, relative, digests, wanted, scratch):
+    """Replaces the PNG of each step by its key in the bucket (PROMPT.md §7.8)."""
+    if any(("screenshot" in step) is not wanted for step in report["steps"]):
+        raise ValueError("the scenario report does not hold the screenshots that were asked for")
+    if not wanted:
+        return
+    inputs = sorted((path, digest) for path, digest in digests.items() if path.startswith(relative + "/"))
+    prefix = "shots/mac/%s/%s/%s/" % (report["oracle_env_sha256"], relative, run.sha256(json.dumps(inputs).encode()))
+    bodies = []
+    for step in report["steps"]:
+        if not re.fullmatch(r"[A-Za-z0-9_-]+", step["id"]):
+            raise ValueError("a step id cannot name a screenshot: " + step["id"])
+        body = base64.b64decode(step["screenshot"], validate=True)
+        if not body.startswith(b"\x89PNG\r\n\x1a\n") or len(body) > MAX_SHOT:
+            raise ValueError("the screenshot of step %s is not a PNG of at most %d bytes" % (step["id"], MAX_SHOT))
+        bodies.append(body)
+    for step, body in zip(report["steps"], bodies):
+        step["screenshot"] = prefix + step["id"] + ".png"
+        upload(body, step["screenshot"], scratch)
+
+
 def job_app_scenario(job):
     """App scenario version 1, oracle/README.md."""
     run = run_module()
@@ -1105,6 +1127,9 @@ def job_app_scenario(job):
         fixture = job.get("fixture", False)
         if type(fixture) is not bool:
             raise Refused(EXIT_UNUSABLE, "invalid app-scenario fixture flag")
+        screenshots = job.get("screenshots", False)
+        if type(screenshots) is not bool:
+            raise Refused(EXIT_UNUSABLE, "invalid app-scenario screenshot flag")
         try:
             if "source_directory" in job and not isinstance(job["source_directory"], str):
                 raise ValueError("invalid scenario source directory")
@@ -1129,6 +1154,7 @@ def job_app_scenario(job):
             selected = manifest["steps"][:limit]
             step_option = "" if limit is None else " --steps %d" % limit
             fixture_option = " --fixture" if fixture else ""
+            screenshot_option = " --screenshots" if screenshots else ""
             status, _, err = remote_raw(REMOTE_BUSY, timeout=60)
             reached()
             if status == BUSY_STATUS:
@@ -1141,7 +1167,8 @@ def job_app_scenario(job):
                 raise Refused(EXIT_FAILED, "sending the scenario inputs failed: %s" % err)
             status, out, err = remote_raw(
                 "echo $$ > run.pid && exec python3 tree/oracle/OracleHost/run.py --app-scenario "
-                "--root tree --work work/app-scenario " + app_option + step_option + fixture_option, timeout=1800, timeout_fails=True)
+                "--root tree --work work/app-scenario " + app_option + step_option + fixture_option + screenshot_option,
+                timeout=1800, timeout_fails=True)
             report = run.strict_json(out, "the app-scenario report")
             if (not isinstance(report, dict) or type(report.get("result")) is not int or report["result"] != 1
                     or type(report.get("exit")) is not int or report["exit"] != status or status not in (0, 2, 3, 4)
@@ -1163,6 +1190,7 @@ def job_app_scenario(job):
                         not isinstance(request, dict) or set(request) != {"method", "url"}
                         or not all(isinstance(value, str) for value in request.values()) for request in unmatched)):
                     raise ValueError("scenario report has invalid unmatched requests")
+                store_scenario_screenshots(run, report, relative, digests, screenshots, scratch)
             elif not isinstance(report.get("error"), str) or not report["error"]:
                 raise ValueError("the scenario failure has no diagnostic")
             return report

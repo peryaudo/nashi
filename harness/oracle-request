@@ -169,6 +169,8 @@ def app_job_fields(args, worktree):
             fields["fixture"] = True
         if args.steps is not None:
             fields["steps"] = args.steps
+        if args.screenshots:
+            fields["screenshots"] = True
     return fields
 
 
@@ -250,6 +252,8 @@ def arguments(argv=None):
     parser.add_argument("--source-directory")
     parser.add_argument("--fixture", action="store_true", help="use an app under .build/app-scenarios")
     parser.add_argument("--steps", type=int, choices=range(1, 31))
+    parser.add_argument("--screenshots", action="store_true",
+                        help="store the simulator's screen after each app-scenario step in the bucket")
     parser.add_argument("--checkout-daemon", action="store_true",
                         help="validate app-tree using this checkout's daemon under the shared oracle lock")
     parser.add_argument("--timeout", type=seconds)
@@ -282,6 +286,8 @@ def arguments(argv=None):
         parser.error("--fixture requires --kind app-scenario")
     if args.steps is not None and args.kind != "app-scenario":
         parser.error("--steps requires --kind app-scenario")
+    if args.screenshots and args.kind != "app-scenario":
+        parser.error("--screenshots requires --kind app-scenario")
     if args.app is not None and args.kind != "app-scenario":
         parser.error("--app requires --kind app-scenario")
     if args.area is not None:
