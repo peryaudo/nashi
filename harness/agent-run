@@ -600,7 +600,9 @@ def output_buffer():
                      encoding="utf-8", errors="replace")
 
 
-def run_session(command, task, role, cleanup, deadline, listener=None, *, scratch=None, diagnostics=None, pass_fds=(), allow_start=True):
+def run_session(command, task, role, cleanup, deadline, listener=None, *, scratch=None, diagnostics=None, pass_fds=(), allow_start=True, ended=None):
+    """(the completed session, what reap_session returns first and second). A list given as
+    `ended` receives the third."""
     enable_subreaper()
     if time.monotonic() >= deadline:
         raise subprocess.TimeoutExpired(command, STEP_CAP_S)
@@ -649,7 +651,9 @@ def run_session(command, task, role, cleanup, deadline, listener=None, *, scratc
                     child.kill()
                     child.wait()
                     cleanup["terminated_session"] = True
-                results, waited, ended = reap_session(role, cleanup, deadline, lambda: stopped, diagnostics)
+                results, waited, left = reap_session(role, cleanup, deadline, lambda: stopped, diagnostics)
+                if ended is not None:
+                    ended.extend(left)
                 if waited is not None:
                     cleanup.setdefault("descendant_waits", []).append(waited)
             # harness/agent-step.md: preserve the original stream bytes for the flow's exit record.
@@ -665,7 +669,7 @@ def run_session(command, task, role, cleanup, deadline, listener=None, *, scratc
             done = subprocess.CompletedProcess(command, child.returncode, stdout.read(), stderr.read())
             if cleanup.get("terminated_session") or cleanup.get("terminated_descendants"):
                 raise subprocess.TimeoutExpired(command, STEP_CAP_S, output=done.stdout, stderr=done.stderr)
-            return done, results, waited, ended
+            return done, results, waited
     finally:
         for sig, handler in previous.items():
             signal.signal(sig, handler)
@@ -857,8 +861,9 @@ def run_claude(role, front, schema, task, cleanup, deadline, saved_session=None,
         command = claude_command(role, front, schema, session)
         with ExitStack() as resources:
             listener = resources.enter_context(broker_socket())[1] if role == "probe-author" else None
-            done, results, waited, ended = run_session(command, prompt, role, cleanup, deadline, listener,
-                                                       allow_start=False)
+            ended = []
+            done, results, waited = run_session(command, prompt, role, cleanup, deadline, listener,
+                                                allow_start=False, ended=ended)
         answer, reason, record = claude_answer(done, schema)
         reported_session = record.get("session")
         different_session = reported_session is not None and reported_session != session
@@ -1037,8 +1042,9 @@ def run_codex(role, front, body, schema, task, cleanup, deadline, saved_session=
                 fd = final_answer.fileno()
                 command = codex_command(role, front, schema_file, f"/proc/self/fd/{fd}", session,
                                         cwd=str(scratch or ROOT), listener=listener)
-                done, results, waited, ended = run_session(command, prompt, role, cleanup, deadline, listener,
-                                                           scratch=scratch, pass_fds=(fd,))
+                ended = []
+                done, results, waited = run_session(command, prompt, role, cleanup, deadline, listener,
+                                                    scratch=scratch, pass_fds=(fd,), ended=ended)
                 answer, reason, record = codex_answer(done, f"/proc/self/fd/{fd}", schema)
             if saved_session is not None:
                 check_stored_session("Codex", saved_session, done, answer, reason, record, waited)
@@ -1237,7 +1243,7 @@ def run_long_run_check(scratch):
                                 listener=listener)
         cleanup = {}
         try:
-            done, _, _, _ = run_session(command, task, role, cleanup, time.monotonic() + min(STEP_CAP_S, 200),
+            done, _, _ = run_session(command, task, role, cleanup, time.monotonic() + min(STEP_CAP_S, 200),
                                      listener, scratch=scratch, diagnostics=diagnostics)
         except subprocess.TimeoutExpired as error:
             reason = ("Codex left descendants running past the session deadline"
