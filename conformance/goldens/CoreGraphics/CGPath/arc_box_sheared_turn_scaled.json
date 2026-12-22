@@ -1,0 +1,18 @@
+{
+  "probe": "CoreGraphics/CGPath/arc_box_sheared_turn_scaled",
+  "records": [
+    {
+      "key": "controlBox",
+      "kind": "value",
+      "value": [-260.0, -360.0, 600.0, 600.0]
+    },
+    {
+      "key": "pathBox",
+      "kind": "value",
+      "value": [-183.65578, -360.0, 447.311561, 600.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2da2cc61567e3a7af9f1c97f13204b2100663913f39c1a61a28e4402908637d6"
+}

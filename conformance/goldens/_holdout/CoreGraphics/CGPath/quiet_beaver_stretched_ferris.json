@@ -1,0 +1,18 @@
+{
+  "probe": "CoreGraphics/CGPath/quiet_beaver_stretched_ferris",
+  "records": [
+    {
+      "key": "controlBox",
+      "kind": "value",
+      "value": [-34.25, -56.0, 70.0, 320.0]
+    },
+    {
+      "key": "pathBox",
+      "kind": "value",
+      "value": [-24.251471, -56.0, 50.002943, 320.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "54a6f4e6cfc7d87bb56076c0cf3b7ce6bbdca204d35c34f353679d528c14ffff"
+}
