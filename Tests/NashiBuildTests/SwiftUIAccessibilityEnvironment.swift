@@ -33,9 +33,55 @@ private struct Owner: View {
     }
 }
 
+private struct Holder: View {
+    @State private var held = 0
+    let readings: Readings
+    var body: some View {
+        _ = held
+        readings.values["holder", default: []].append(false)
+        return Color.clear
+    }
+}
+
+private struct Installed<Content: View>: View {
+    let content: Content
+    @State private var shown = false
+    @State private var path: [Int] = []
+    let present: (@escaping () -> Void) -> Void
+    var body: some View {
+        present { shown = true }
+        return NavigationStack(path: $path) { content.navigationDestination(for: Int.self) { _ in EmptyView() } }
+            .sheet(isPresented: $shown) { EmptyView() }
+    }
+}
+
+// docs/spec/SwiftUI/Sheet.md, "Evaluations at installation".
+@MainActor private func evaluations(_ name: String, _ content: some View, readings: Readings) -> [Int] {
+    var show: (() -> Void)?
+    let window = UIWindow(frame: UIScreen.main.bounds)
+    window.rootViewController = UIHostingController(rootView: Installed(content: content) { show = $0 })
+    window.makeKeyAndVisible()
+    defer { window.isHidden = true; window.rootViewController = nil }
+    func settle() -> Int {
+        for _ in 0..<5 {
+            window.layoutIfNeeded()
+            RunLoop.main.run(until: Date(timeIntervalSinceNow: 0.02))
+        }
+        return readings.values[name]?.count ?? 0
+    }
+    let mounted = settle()
+    show?()
+    return [mounted, settle()]
+}
+
 // docs/spec/SwiftUI/Sheet.md, "Accessibility probes": neither a push nor a sheet turns the value on.
 @main @MainActor struct AccessibilityEnvironment {
     static func main() {
+        let installed = Readings()
+        let stateless = evaluations("plain", Reader(name: "plain", readings: installed), readings: installed)
+        precondition(stateless == [1, 1], "a view without state: \(stateless)")
+        let stateful = evaluations("holder", Holder(readings: installed), readings: installed)
+        precondition(stateful == [2, 3], "a view with state: \(stateful)")
         let readings = Readings()
         let window = UIWindow(frame: UIScreen.main.bounds)
         window.rootViewController = UIHostingController(rootView: Owner(readings: readings))
@@ -60,6 +106,11 @@ private struct Owner: View {
         readings.present?(true)
         settle()
         expect(["root", "pushed", "sheet"])
+        let plain = UIView()
+        precondition(plain.accessibilityElements == nil && plain.accessibilityElementCount() == 0)
+        for index in [Int.min, -1, 0, Int.max] { precondition(plain.accessibilityElement(at: index) == nil) }
+        plain.accessibilityElements = nil
+        precondition(plain.accessibilityElements == nil)
         readings.present?(false)
         settle()
         expect(["root", "pushed", "sheet"])

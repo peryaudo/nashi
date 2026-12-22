@@ -686,6 +686,11 @@ extension Environment: MountProperty {
         if previous != nil { dirty = true }
         else { for child in children.values { child.refreshNavigationContent() } }
     }
+    // docs/spec/SwiftUI/Sheet.md, "Evaluations at installation".
+    fileprivate func refreshInstalledContent() {
+        if previous != nil { if !states.isEmpty { dirty = true } }
+        else { for child in children.values { child.refreshInstalledContent() } }
+    }
     fileprivate var navigationBodyRevision: Int {
         guard geometry == nil else { return -1 }
         return visited.reduce(previous == nil ? -1 : bodyRevision) { max($0, children[$1]?.navigationBodyRevision ?? -1) }
@@ -4580,7 +4585,7 @@ internal nonisolated struct NavigationStackView<Root: View>: View, LayoutView {
                     }
                 }
                 if refreshRoot, let root = node.children[0] {
-                    root.refreshNavigationContent()
+                    root.refreshInstalledContent()
                     engine.invalidate()
                 }
             }
@@ -4669,7 +4674,7 @@ internal nonisolated struct SheetView<Presenter: View, Content: View>: View, Lay
         let presenterNode = node.child(0)
         if node.inputRevision >= 0 && node.inputRevision != revision && !node.hasComparedInputs {
             node.hasComparedInputs = true
-            presenterNode.refreshNavigationContent()
+            presenterNode.refreshInstalledContent()
         }
         node.inputRevision = revision
         if engine.isRendering, let owner = engine.controller, owner.viewIfLoaded?.window != nil {

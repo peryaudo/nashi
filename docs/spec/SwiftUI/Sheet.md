@@ -158,7 +158,7 @@ The public goldens now record these answers:
 
 ## Not probed
 
-A binding change without any observable dependency in the presenter and changes to the window size while presented remain unprobed. The former `navigation_bar_content` probe was quarantined after three inconsistent oracle runs. The oracle report recorded only the disagreement, with no golden or individual run records retained in the worktree. Consequently the varying fields cannot be attributed from the available oracle evidence. The replacement `navigation_bar_geometry` has a golden from the matching oracle runs required by §7.2. In this toolbar-specific scenario, body evaluation counts, shared lifecycle event ordering, environment and outer preferences, window subview details and the full hierarchy snapshot remain unprobed. Those broader observations remain in the ordinary sheet probes. The navigation bar frame in a titled sheet remains recorded by [trees].
+Which property of a view decides the extra evaluation at installation is open: views that differ in one of `@State`, `@StateObject`, an environment read or a published preference, with their counts, would settle it. A binding change without any observable dependency in the presenter and changes to the window size while presented remain unprobed. The former `navigation_bar_content` probe was quarantined after three inconsistent oracle runs. The oracle report recorded only the disagreement, with no golden or individual run records retained in the worktree. Consequently the varying fields cannot be attributed from the available oracle evidence. The replacement `navigation_bar_geometry` has a golden from the matching oracle runs required by §7.2. In this toolbar-specific scenario, body evaluation counts, shared lifecycle event ordering, environment and outer preferences, window subview details and the full hierarchy snapshot remain unprobed. Those broader observations remain in the ordinary sheet probes. The navigation bar frame in a titled sheet remains recorded by [trees].
 
 `EnvironmentValues.accessibilityEnabled` in the oracle's probe host is false everywhere (see "Accessibility probes"). [trees], recorded under the scenario runner, shows a switch bound to it on in the sheet of the
 step `flag`; which part of that setting makes it true is open. `Tests/SheetAccessibilityApp` logs the value under the same runner at a root view, in a pushed view and in a sheet, and its recording settles it.
@@ -181,7 +181,8 @@ The holdout coverage in SwiftUI/Sheet (under `conformance/holdout/`) repeats rea
 
 In all three public goldens the value is false at every reading of every view, before and after a presentation, a push, a dismissal or a reading of the accessibility elements, and no `onChange` call is recorded.
 So in the probe host neither a sheet, a push nor that reading turns the value on. An earlier form of the walk, which also read the four members of elements that are not views, gave the same values (the
-goldens recorded for that form on 2026-12-22). The answers of the plain view await the oracle.
+goldens recorded for that form on 2026-12-22). The plain view answers no list, a count of 0 and
+no element at index 0 in all three goldens.
 
 Limits of the observation, none of which a probe can remove:
 
@@ -190,6 +191,12 @@ Limits of the observation, none of which a probe can remove:
 - The probes of a launch run in one process, in id order. `accessibility_before_any_read` sorts before every other probe of this area, so it follows no other probe of the area in a run of the area. The first value
   in the other scenarios can depend on the walks that ran before them, if a walk has a lasting effect. No probe can undo such an effect.
 - The probes' reading does not ask elements that are not views for their own members: the target declares the four on `UIView` only ([AccessibilityBasics](../UIKit/AccessibilityBasics.md), D1).
+
+## Evaluations at installation
+
+A `NavigationStack` with a bound path and a registered destination evaluates its root content once more when it is installed, and a sheet's presenter once more at its first update. The recordings show this for
+views that store `@State` (the roots of the older sheet probes; `array_bound_round_trip` and `push_untitled` of SwiftUI/NavigationStack). The readers of the three accessibility probes store none and are evaluated
+once. No source says which property of a view decides this. The target refreshes only a view that stores `@State`.
 
 ## Ended the process
 

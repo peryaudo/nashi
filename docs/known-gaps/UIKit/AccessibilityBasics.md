@@ -102,6 +102,11 @@ rows stay open: they have no public view type to derive their properties from, a
 - The five properties are `NSObject` members on iOS. Nashi declares them on `UIView` (memo D1), so reading them on an
   object that is not a view (an `NSObject`, a `UIBarButtonItem`, a `UIAccessibilityElement`) does not compile on the target.
 
+## Element lists
+
+- `accessibilityElements`, `accessibilityElementCount()` and `accessibilityElement(at:)` answer as recorded for a new view. Writing a list, and reading these of a view that lists its own elements, end the process.
+  What a hosting view answers is not established; the target answers as for a new view.
+
 ## Not declared, outside the area
 
 - The `UIAccessibility` namespace: notifications and their posting (`post(notification:argument:)`, the

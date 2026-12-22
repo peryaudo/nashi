@@ -1026,6 +1026,26 @@ open class UIView: UIResponder, @preconcurrency NSCoding {
         get { writtenAccessibilityFrame ?? (UIView.servesAccessibility ? screenRect(bounds) : .zero) }
         set { writtenAccessibilityFrame = newValue }
     }
+    // docs/spec/UIKit/AccessibilityBasics.md: what a new view answers. A written list and the list of a view
+    // that has elements of its own are not specified.
+    private func requireNoElements(_ member: String) {
+        if listedAccessibilityElements != nil { nashiUnimplemented(member) }
+    }
+    open var accessibilityElements: [Any]? {
+        get {
+            requireNoElements("UIView.accessibilityElements")
+            return nil
+        }
+        set { if newValue != nil { nashiUnimplemented("UIView.accessibilityElements") } }
+    }
+    open func accessibilityElementCount() -> Int {
+        requireNoElements("UIView.accessibilityElementCount()")
+        return 0
+    }
+    open func accessibilityElement(at index: Int) -> Any? {
+        requireNoElements("UIView.accessibilityElement(at:)")
+        return nil
+    }
     open var largeContentTitle: String? {
         get { nashiUnimplemented("UIView.largeContentTitle") }
         set { nashiUnimplemented("UIView.largeContentTitle") }

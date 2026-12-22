@@ -54,9 +54,8 @@ step `search` left out, since the target does not yet take the text there
 
 ## Accessibility probes
 
-`accessibility_before_any_read`, `accessibility_read_then_sheet` and `accessibility_read_then_push` read the four members of a `UIView`. They build on the target once it declares `accessibilityElements`,
-`accessibilityElementCount()` and `accessibilityElement(at:)` as `api-docs/UIKit.json` lists them. The goldens of their earlier form record false everywhere, which the unit test
-`test_swiftui_accessibility_environment` checks on the target. The goldens of the present form await the oracle.
+The three `accessibility_*` probes pass. Not established, and named in [the memo](../../spec/SwiftUI/Sheet.md#evaluations-at-installation): which views a stack's or a sheet's installation evaluates again. The
+target does so for a view that stores `@State`; a view that stores only other dynamic properties is not recorded.
 
 ## Resolved quarantine
 
