@@ -90,7 +90,7 @@ for a minimized sequence too.
 The generator makes no clockwise `pathArc` whose end exceeds a start other than 0
 by whole turns: it turns such an arc counterclockwise. On the simulator a
 clockwise arc from -5π/3 to π/3 ends the process with the assertion
-`start >= end` in path-subpath-arc.cc (seeds 238 and 804 before the exclusion).
+`start >= end` (seeds 238 and 804 before the exclusion).
 
 The legs of a tangent arc are relative: the first tangent point is the current
 point, taken back through `t`, plus the first leg, and the second is that point

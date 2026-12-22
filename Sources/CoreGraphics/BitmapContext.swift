@@ -1022,6 +1022,8 @@ public class CGPath: Hashable {
     fileprivate var exactShapeBounds: CGRect?
     fileprivate var shapeControlBounds: CGRect?
     fileprivate var arcEnd: CGPoint?
+    // The box a lone full turn reports, which outlasts a close and a translation.
+    fileprivate var fullTurnBounds: CGRect?
     init() {}
 
     public var isEmpty: Bool { core.elements.isEmpty && !isStroked }
@@ -1041,6 +1043,7 @@ public class CGPath: Hashable {
         rectangleDescriptor = nil
         exactShapeBounds = nil
         shapeControlBounds = nil
+        fullTurnBounds = nil
         arcEnd = nil
     }
     fileprivate func appendElement(_ element: PathCore.Element) {
@@ -1137,6 +1140,7 @@ public class CGPath: Hashable {
         if isUnplaced { return bounds(applying: .identity) }
         if !unboundedRectangles.isEmpty { return bounds(applying: .identity) }
         if let shapeControlBounds { return shapeControlBounds }
+        if let fullTurnBounds { return fullTurnBounds }
         if let exactShapeBounds, !exactShapeBounds.isNull || core.elements.first?.pointList.first?.x == .infinity {
             return exactShapeBounds
         }
@@ -1217,6 +1221,10 @@ public class CGPath: Hashable {
         result.boundPoints = transform.map { t in boundPoints.map { $0.applying(t) } } ?? boundPoints
         result.unboundedRectangles = transform.map { t in unboundedRectangles.map { $0.applying(t) } } ?? unboundedRectangles
         result.arcEnd = arcEnd.map { p in transform.map { p.applying($0) } ?? p }
+        let t = transform ?? .identity
+        if t.a == 1, t.b == 0, t.c == 0, t.d == 1 {
+            result.fullTurnBounds = fullTurnBounds?.offsetBy(dx: t.tx, dy: t.ty)
+        }
         if let t = transform {
             if t.isIdentity { result.shapeControlBounds = shapeControlBounds }
             else if let exactShapeBounds, !exactShapeBounds.isNull {
@@ -1308,7 +1316,9 @@ public final class CGMutablePath: CGPath {
     }
     public func closeSubpath() {
         guard !core.elements.isEmpty, core.elements.last != .close else { return }
+        let bounds = fullTurnBounds
         appendElement(.close)
+        fullTurnBounds = bounds
     }
     public func addLines(between points: [CGPoint], transform: CGAffineTransform = .identity) {
         guard let first = points.first else { return }
@@ -1334,6 +1344,7 @@ public final class CGMutablePath: CGPath {
             rectangleDescriptor = snapshot.rectangleDescriptor
             exactShapeBounds = snapshot.exactShapeBounds
             shapeControlBounds = snapshot.shapeControlBounds
+            fullTurnBounds = snapshot.fullTurnBounds
         }
     }
     public func addRect(_ rect: CGRect, transform: CGAffineTransform = .identity) {
@@ -1355,7 +1366,7 @@ public final class CGMutablePath: CGPath {
         addSweep(center: center, radius: radius, startAngle: startAngle, delta: delta, transform: transform,
                  transformsFullTurnBox: false)
     }
-    // addArc given a start of 0 asks for the transformed box, whatever angle it then sweeps from.
+    // addArc from 0 to 2 pi asks for the transformed box, whatever angle it then sweeps from.
     private func addSweep(center: CGPoint, radius: CGFloat, startAngle: CGFloat, delta: CGFloat,
                           transform: CGAffineTransform, transformsFullTurnBox: Bool) {
         guard startAngle.isFinite, !delta.isInfinite else { return }
@@ -1365,11 +1376,11 @@ public final class CGMutablePath: CGPath {
         let wasEmpty = core.elements.isEmpty
         appendElement(core.elements.isEmpty ? .move(first.applying(transform)) : .line(first.applying(transform)))
         core.elements += shape.elements.dropFirst().map { $0.applying(transform) }
-        // Such a full turn, alone on a path, reports the transformed box of its untransformed points.
+        // That full turn, alone on a path, reports the transformed box of its untransformed points.
         let points = shape.elements.flatMap(\.pointList)
-        if wasEmpty, transformsFullTurnBox, abs(delta) == 2 * .pi, [transform.a, transform.b, transform.c, transform.d, transform.tx, transform.ty].allSatisfy(\.isFinite),
+        if wasEmpty, transformsFullTurnBox, [transform.a, transform.b, transform.c, transform.d, transform.tx, transform.ty].allSatisfy(\.isFinite),
            points.allSatisfy({ $0.x.isFinite && $0.y.isFinite }) {
-            shapeControlBounds = Self.shapeBounds(PathCore.pointBounds(points), transform: transform)
+            fullTurnBounds = Self.shapeBounds(PathCore.pointBounds(points), transform: transform)
         }
         if delta.isFinite {
             arcEnd = CGPoint(x: center.x + radius * CGFloat(cos(Double(startAngle + delta))),
@@ -1392,7 +1403,7 @@ public final class CGMutablePath: CGPath {
             }
         }
         addSweep(center: center, radius: radius, startAngle: start, delta: delta, transform: transform,
-                 transformsFullTurnBox: startAngle == 0)
+                 transformsFullTurnBox: startAngle == 0 && endAngle == 2 * .pi)
     }
     public func addArc(tangent1End t1: CGPoint, tangent2End t2: CGPoint, radius: CGFloat,
                        transform: CGAffineTransform = .identity) {

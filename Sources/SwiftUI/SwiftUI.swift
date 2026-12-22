@@ -726,6 +726,23 @@ extension NavigationViewStyle where Self == StackNavigationViewStyle {
         addRect(rect)
         rectangleBounds = CGRect(origin: rect.origin, size: CGSize(width: rect.width, height: rect.height))
     }
+    public mutating func move(to end: CGPoint) {
+        guard end.x.isFinite && end.y.isFinite else { nashiUnimplemented("Path.move(to:)") }
+        append(.move(to: end))
+    }
+    public mutating func addLine(to end: CGPoint) {
+        guard !elements.isEmpty, end.x.isFinite && end.y.isFinite else { nashiUnimplemented("Path.addLine(to:)") }
+        append(.line(to: end))
+    }
+    private mutating func append(_ element: Element) {
+        representation = .elements
+        rectangleBounds = nil
+        roundedBounds = nil
+        elements.append(element)
+    }
+    public func contains(_ p: CGPoint, eoFill: Bool = false) -> Bool {
+        containsForHitTesting(p, evenOdd: eoFill)
+    }
     public mutating func addRect(_ rect: CGRect, transform: CGAffineTransform = .identity) {
         let points = [
             CGPoint(x: rect.minX, y: rect.minY), CGPoint(x: rect.maxX, y: rect.minY),

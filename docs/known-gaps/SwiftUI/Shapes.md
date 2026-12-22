@@ -15,8 +15,8 @@ https://developer.apple.com/documentation/swiftui/shape.
 
 ## Not named by the goal
 
-- `Path`: building by `move(to:)`, `addLine(to:)`, `addLines(_:)`, `addCurve`, `addQuadCurve`, `addArc`, `addRelativeArc`, `addEllipse`, `addRects`, `addPath`, `closeSubpath()`; `addRoundedRect` with uneven corners
-  (`RectangleCornerRadii`); `init(ellipseIn:)` and the forms of `init(roundedRect:...)`; `contains(_:eoFill:)`; `applying(_:)`, `offsetBy(dx:dy:)`, `strokedPath(_:)`; `normalized(eoFill:)` and the set operations.
+- `Path`: building by `addLines(_:)`, `addCurve`, `addQuadCurve`, `addArc`, `addRelativeArc`, `addEllipse`, `addRects`, `addPath`, `closeSubpath()`; `addRoundedRect` with uneven corners
+  (`RectangleCornerRadii`); `init(ellipseIn:)` and the forms of `init(roundedRect:...)`; `applying(_:)`, `offsetBy(dx:dy:)`, `strokedPath(_:)`; `normalized(eoFill:)` and the set operations.
 - `Shape`: `sizeThatFits(_:)` as a requirement, with `ProposedViewSize`; `role`, `layoutDirectionBehavior`; `fill(style:)`, and `fill(_:style:)` of iOS 17.0; `stroke(_:lineWidth:)`, `stroke(lineWidth:)`, `stroke(style:)` and the forms
   with `antialiased`; `size`, `scale`, `rotation`, `offset`, `transform` and their types; the set operations. A shape of the app that implements one of the requirements compiles on the target, but its implementation is not called.
 - `InsettableShape.strokeBorder` in its four forms.
@@ -30,11 +30,6 @@ The entries of `Path`, `Shape`, `InsettableShape`, `RoundedRectangle` and `Anima
 
 The region in which a tap counts under `contentShape(_:eoFill:)`. No probe can deliver a touch in the oracle's host app ([TouchEvents](../UIKit/TouchEvents.md)). The memo's section "Not probed: hit testing" lists the points that
 would tell.
-
-## Waiting for `SwiftUI/Path`
-
-The public probe `path_contains_earlier_open` does not compile on the target: `Path.move(to:)`, `Path.addLine(to:)` and `Path.contains(_:eoFill:)` belong to `SwiftUI/Path`, and are not declared. The compile
-probe `compile_path_containment_members` waits for the same three members. Its golden has every open subpath closed, as the target's hit testing does.
 
 ## Beyond the bound of the item
 

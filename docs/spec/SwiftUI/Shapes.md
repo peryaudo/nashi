@@ -204,6 +204,10 @@ under `SwiftUI/Path`, with `compile_path_containment_members`
 starts a subpath, a line continues it, and `contains` answers under the nonzero rule, or the
 even-odd rule with `eoFill`.
 
+Not probed for these members: a point on an edge (Nashi answers as its hit testing does); two moves in
+a row (Nashi keeps both); a line on an empty path and a move or line to a non-finite point (Nashi
+traps). `forEach` after each, and `contains` at an edge's middle and at a corner, would settle them.
+
 ## Not probed: hit testing
 
 No probe can deliver a touch in the oracle's host app ([TouchEvents](../UIKit/TouchEvents.md), [Controls](Controls.md)). A probe of the modifier sees the layout only. What would settle the rest is a real tap from outside of the process, by XCUITest, with a counter on

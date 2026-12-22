@@ -483,8 +483,8 @@ Arcs in fuzz cases
   from π/3 report the box of their transformed control points too
   (`relative_box_sheared_three_quarters`, `relative_box_sheared_double_turn`,
   `arc_box_sheared_offset_turn`).
-- A full turn alone reports the transformed box when the start angle given is 0: `addArc` from 0
-  to 2π counterclockwise (`arc_box_sheared_zero_turn`) and clockwise (`s98.json`). Turns given as
+- A full turn alone reports the transformed box when `addArc` is given the angles 0 and 2π:
+  counterclockwise (`arc_box_sheared_zero_turn`) and clockwise (`s98.json`). Turns given as
   starting at π/2, π or 2π report the box of their points (`arc_box_sheared_quarter_start_turn`,
   `arc_box_sheared_half_start_turn`, `arc_box_sheared_later_start_turn`).
   `addRelativeArc` with a delta of 2π or -2π from angle 0 reports the box of its points too
@@ -493,12 +493,13 @@ Arcs in fuzz cases
   point is the arc's start (`clockwise_turn_after_move`, `clockwise_turn_after_line`,
   `clockwise_turn_after_rectangle`). `CGContext.addArc` after a move does the same
   (`BitmapContext/context_clockwise_turn_after_move`).
-  Awaiting the oracle, about a center off the origin: the box of a full turn under a rotation
-  (`arc_box_rotated_turn`), of a clockwise turn from 0 to -2π (`arc_box_sheared_negative_turn`),
-  and after a close, a following line or `mutableCopy(using:)` (`arc_box_sheared_turn_closed`,
-  `arc_box_sheared_turn_line`, `arc_box_sheared_turn_copy`).
-- Awaiting the oracle: how small an excess over a quarter turn a tangent arc keeps as a second
-  cubic (`tangent_excess_1e12`, `tangent_excess_1e9`, `tangent_excess_1e7`, `tangent_excess_1e4`).
+  About a center off the origin, a full turn under a rotation reports the transformed box
+  (`arc_box_rotated_turn`), and so does a sheared one after a close (`arc_box_sheared_turn_closed`)
+  and after `mutableCopy(using:)` with a translation, moved with it (`arc_box_sheared_turn_copy`).
+  A clockwise turn from 0 to -2π and a full turn that a line follows report the box of their points
+  (`arc_box_sheared_negative_turn`, `arc_box_sheared_turn_line`).
+- A tangent arc that turns more than a quarter by 1e-12 or 1e-9 is one cubic, and by 1e-7 or 1e-4
+  two (`tangent_excess_1e12`, `tangent_excess_1e9`, `tangent_excess_1e7`, `tangent_excess_1e4`).
 - The two ends of an earlier open quadratic follow the upper-end reading: a point level with its
   lower end is outside, one level with its upper end inside (`containment_earlier_quadratic_levels`).
 
@@ -901,12 +902,11 @@ Equality
 
 - `CGMutablePath.addArc(center:radius:startAngle:endAngle:clockwise:)` with center (-37, 32),
   radius 4, `startAngle` -20π/12, `endAngle` 4π/12 and `clockwise` true, on an empty path and on a
-  path holding only a move, stops the oracle host at the assertion `start >= end` in
-  path-subpath-arc.cc. The differential fuzz run met the same assertion in seeds 238 and 804.
+  path holding only a move, stops the oracle host at the assertion `start >= end`. The differential fuzz run met the same assertion in seeds 238 and 804.
 - No general precondition can be given: the crash is observed for these operands only. A clockwise
   turn from 0 to 2π returns (`clockwise_turn_after_move`).
 - Nearest inputs: the same arc ending at 3π/12 (`upward_short_turn_clockwise`, recorded) and the
-  same operands counterclockwise (`upward_turn_counterclockwise`, awaiting the oracle).
+  same operands counterclockwise (`upward_turn_counterclockwise`, recorded with four cubics).
 - Nashi draws the full circle onto an empty path and the joining line otherwise, and the fuzz
   generator makes no such arc.
 
@@ -919,6 +919,8 @@ Equality
   hand: Nashi keeps them distinct, as under the oblique rotation. Comparing them, as
   `equality_sheared_rectangle` does, would settle it.
 - A path reached through `as? CGMutablePath`: the cast between such types is decided by the compiler.
+- The box of a full turn after `mutableCopy(using:)` with a transform that is not a translation:
+  Nashi takes the points. A sheared full turn copied under a scale would settle it.
 
 ## Holdout coverage
 
