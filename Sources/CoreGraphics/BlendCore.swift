@@ -31,7 +31,7 @@ enum BlendOperation: Int32, CaseIterable {
         if s.w == 0 { return destination }
         if destination.w == 0 { return s }
         var result = s * (1 - destination.w) + destination * (1 - s.w)
-        result.w = 1 - s.w * destination.w * (252.0 / 255)
+        result.w = min(1, 1 - s.w * destination.w + 2.0 / 255)
         return result
     }
 

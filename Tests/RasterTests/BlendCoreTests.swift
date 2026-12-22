@@ -151,6 +151,8 @@ final class BlendCoreTests: XCTestCase {
             (204, 255, 89, 255, 127, 102, 130),
             (51, 64, 54, 153, 255, 60, 218),
             (0, 0, 54, 153, 255, 54, 153),
+            // BlendModes/gray_alpha_faint_hue, destination 100 source 5.
+            (204, 255, 4, 13, 255, 193, 244),
         ]
         for (dg, da, sg, sa, coverage, gray, alpha) in cases {
             let result = BlendOperation.compositeNonseparableGrayAlpha(

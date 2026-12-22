@@ -6,7 +6,7 @@ transparency layers. The compositing is implemented in `Sources/CoreGraphics` (`
 `BitmapContext.swift`).
 Documentation statements are own-words summaries of the cited pages.
 
-State of this memo (2026-12-22): oracle goldens exist for 321 public probes. The observations below cite the public golden names in `conformance/goldens/CoreGraphics/BlendModes/` unless another area is named.
+State of this memo (2026-12-22): oracle goldens exist for 326 public probes. The observations below cite the public golden names in `conformance/goldens/CoreGraphics/BlendModes/` unless another area is named.
 
 The public golden `bounded_group_composite` records identical samples for a layer
 bounded by a rectangle and a layer under an equivalent outer clip, with copy mode
@@ -572,26 +572,18 @@ keep the destination's gray and luminosity takes the source's.
 
 With premultiplied alpha the four modes record one result, not those formulas
 (`gray_alpha_hue`, `gray_alpha_saturation`, `gray_alpha_color`,
-`gray_alpha_luminosity`, and the `gray_alpha_range_` probe of each mode, over
-destination alphas 0 to 1). Over a destination that is not transparent they agree
-within one byte with `R = S (1 - Da) + D (1 - Sa)` and alpha
-`1 - (252/255) Sa Da`; over a transparent one the source is stored. The factor is
-a fit to those samples, not a known arithmetic. At the half-covered column the
-source is scaled by the coverage before this rule.
+`gray_alpha_luminosity`, and the `gray_alpha_range_` and `gray_alpha_faint_`
+probe of each mode). Over a destination that is not transparent they agree within
+one byte with `R = S (1 - Da) + D (1 - Sa)` and alpha
+`min(1, 1 - Sa Da + 2/255)`; over a transparent one the source is stored.
+`gray_alpha_other_grays_hue` shows the same with a second pair of grays. The
+`2/255` is a fit to those samples, not a known arithmetic. A transparent source
+leaves the destination, although the alpha of a source of alpha 13/255 is already
+244/255 or more. At the half-covered column the source is scaled by the coverage
+before this rule.
 
 `image_tiling_normal` and `image_tiling_copy` record the quarter-coverage edge of
 the tiled image under normal and copy too.
-
-## Awaiting goldens
-
-These public probes have no golden yet.
-
-- `gray_alpha_faint_hue`, `gray_alpha_faint_saturation`, `gray_alpha_faint_color` and
-  `gray_alpha_faint_luminosity` fill the gray probes' operands with source alphas 0, 0.05 and 0.25
-  over destination alphas 0.5 and 1. `gray_alpha_other_grays_hue` repeats them, and source alphas
-  0.6 and 1, with destination gray 0.3 and source gray 0.85. The fitted rule's alpha tends to 1 as
-  the source fades, while Nashi leaves the destination for a transparent source; these decide
-  which holds and whether the rule depends on the grays.
 
 ## How the probes record
 
