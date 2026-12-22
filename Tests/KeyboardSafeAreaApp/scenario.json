@@ -1,0 +1,14 @@
+{
+  "version": 1,
+  "project": "MinimalApp.xcodeproj",
+  "target": "MinimalApp",
+  "fixtures": [],
+  "steps": [
+    {"id": "launch", "action": "launch", "wait": {"snapshot": {"fixtures": [], "changed": false,
+      "match": [{"classes": ["UIView"], "width": [40, 40], "height": [10, 10], "region": [0, 0, 1, 1]}]}}},
+    {"id": "focus", "action": "tap", "element": {"type": "textField"},
+      "wait": {"snapshot": {"fixtures": [], "changed": true}}},
+    {"id": "dismiss", "action": "tap", "element": {"type": "button", "label": "Done"},
+      "wait": {"snapshot": {"fixtures": [], "changed": true}}}
+  ]
+}
