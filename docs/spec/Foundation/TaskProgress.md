@@ -157,3 +157,15 @@ For every point, "counts" means `totalUnitCount`, `completedUnitCount`, `fractio
 - The number and order of key-value observing notifications: the counts at controlled points are
   what the probes compare.
 - Background sessions, redirects, authentication challenges and `.becomeDownload`.
+
+## Probes
+
+Public probes, under `conformance/probes/Foundation/TaskProgress/`, step a `URLProtocol` of the
+scheme `nashi-taskprogress` from the probe thread and read the counts inside the delegate calls and
+after bounded waits. Each records whether the awaited event arrived, so that an event that never
+comes is an observation and not a stop. They cover U1 to U27 and have one compile probe per entry.
+
+The holdout set samples, with other sizes, known-length data, upload and download transfers, a
+failed transfer, tasks as children of a parent, and queue counts with a total, including more
+operations than the total, cancelled operations and a queue under a parent. See
+`conformance/holdout/`.
