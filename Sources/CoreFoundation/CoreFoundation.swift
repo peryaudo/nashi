@@ -17,7 +17,14 @@ internal import Synchronization
 /// The types of the values that several classes stand for. The numbers are Nashi's own; only their equality
 /// means anything (docs/spec/CoreFoundation/Basics.md).
 private enum ObjectType: CFTypeID {
-    case string = 1, number, boolean, data, array, dictionary, url, attributedString
+    case string = 1, number, boolean, data, array, dictionary, url, attributedString, object
+}
+
+/// The other classes of Foundation that are Core Foundation types (CFNull and the toll-free bridged
+/// ones): each is a type with its subclasses.
+private var otherBridgedClasses: [AnyClass] {
+    [NSCalendar.self, NSCharacterSet.self, NSDate.self, NSError.self, NSLocale.self, NSNull.self,
+     NSSet.self, NSTimeZone.self, Timer.self, InputStream.self, OutputStream.self]
 }
 
 public func CFGetTypeID(_ cf: CFTypeRef!) -> CFTypeID {
@@ -34,7 +41,14 @@ public func CFGetTypeID(_ cf: CFTypeRef!) -> CFTypeID {
     case is NSAttributedString: type = .attributedString
     // A mutable path is of the path's type.
     case is CGPath: return UInt(bitPattern: ObjectIdentifier(CGPath.self))
-    // Any other class is a type of its own, numbered as CGImageSourceGetTypeID() numbers it.
+    // Objects that are of no Core Foundation type share one number.
+    case let other as NSObject:
+        if let bridged = otherBridgedClasses.first(where: { other.isKind(of: $0) }) {
+            return UInt(bitPattern: ObjectIdentifier(bridged))
+        }
+        type = .object
+    // The Core Foundation types that are Swift classes, numbered as CGImageSourceGetTypeID() numbers
+    // an image source.
     default: return UInt(bitPattern: ObjectIdentifier(Swift.type(of: object)))
     }
     return type.rawValue

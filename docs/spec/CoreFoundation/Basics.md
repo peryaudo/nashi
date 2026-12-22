@@ -89,19 +89,18 @@ Each name is a probe of `conformance/probes/CoreFoundation/Basics/`.
   (`byte_pointer_same_address`, `byte_pointer_after_return`).
 - U8. A `CFData` made from an `NSMutableData` shows what is appended afterwards
   (`mutable_data_held_then_appended`).
-
-Open until the oracle answers these probes:
-
-- U9. Whether a `CGPath` and a `CGMutablePath` share an identifier (`type_id_path_and_mutable_path`).
-- U10. Whether instances of two `NSObject` subclasses, or of a subclass and `NSObject`, share an identifier
+- U9. A `CGPath` and a `CGMutablePath` share an identifier, which is not that of data
+  (`type_id_path_and_mutable_path`).
+- U10. Instances of two `NSObject` subclasses, and of a subclass and `NSObject`, share an identifier
   (`type_id_object_subclasses`).
 
 ## The target's answers
 
 - The type numbers are Nashi's own. `CFGetTypeID` tells strings, numbers, Booleans, data, arrays,
-  dictionaries, URLs and attributed strings apart. A path and a mutable path share one number. Any other
-  object has a number of its class, the one `CGImageSourceGetTypeID()` answers for an image source
-  (`ImageIO/ImageSource/source_identity`).
+  dictionaries, URLs and attributed strings apart. Null, calendars, character sets, dates, errors,
+  locales, sets, time zones, timers and streams, Core Foundation types too, each have a number that their subclasses share. Every other `NSObject` has one common number (U10). A path and a mutable path share one (U9).
+  An object of a class that does not descend from `NSObject` has a number of its class, which for an image
+  source is the one `CGImageSourceGetTypeID()` answers (`ImageIO/ImageSource/source_identity`).
 - `CFData` is a value here, so `CFGetTypeID` also takes one directly, as `data as CFData` is written for
   Apple's SDK.
 - A data value of no more bytes than the value's own size may hold them inside itself, where no pointer
@@ -113,3 +112,5 @@ Open until the oracle answers these probes:
 
 - A nil argument: the signatures allow writing it, and no source here states what happens. The target ends
   the process.
+- Whether an instance of a Swift class that does not descend from `NSObject` has the common number of U10:
+  `CFGetTypeID` of instances of two such classes and of `NSObject` would settle it.
