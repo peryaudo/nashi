@@ -90,4 +90,14 @@ breaks the second, so no wait is lengthened; only the probe can say which it mea
 `Foundation/Progress`, `Foundation/RunLoop` and `Combine/FoundationIntegration` passed.
 That is one run of five areas, not a bound.
 
+The probes' short fixed windows, `run(for:)` under 100 ms, were left as they are. In the
+public probes of `Combine/FoundationIntegration`, `Combine/Future`,
+`Combine/URLSessionPublisher` and `Foundation/RunLoop` they mostly guard what must not
+have happened yet, or wait for work the probe's own thread does. Most others are in UI
+and `SwiftData/Query` probes, which record what has happened after a settle and often
+have no event to wait for. Those are not guaranteed: a thread kept off the processor for
+a whole window records the event as missing. The 49 ms above is a handoff between
+processes and does not measure that case. Replacing the windows would mean a new oracle
+record for each probe changed, and no listed probe has been seen to fail from them.
+
 A flaky result from any of these is handled as every flaky test is (PROMPT.md §4.2).
