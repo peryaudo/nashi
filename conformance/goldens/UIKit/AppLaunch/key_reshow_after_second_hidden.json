@@ -1,0 +1,213 @@
+{
+  "probe": "UIKit/AppLaunch/key_reshow_after_second_hidden",
+  "records": [
+    {
+      "key": "showFirstReturnedKey",
+      "kind": "value",
+      "value": [true, false]
+    },
+    {
+      "key": "showFirstReturnedHidden",
+      "kind": "value",
+      "value": [false, true]
+    },
+    {
+      "key": "showFirstReturnedEvents",
+      "kind": "value",
+      "value": ["first.become.enter", "first.become.exit"]
+    },
+    {
+      "key": "showFirstReturnedEventKeys",
+      "kind": "value",
+      "value": [
+        [true, false],
+        [true, false]
+      ]
+    },
+    {
+      "key": "showFirstSettledKey",
+      "kind": "value",
+      "value": [true, false]
+    },
+    {
+      "key": "showFirstSettledEvents",
+      "kind": "value",
+      "value": ["first.become.enter", "first.become.exit"]
+    },
+    {
+      "key": "showFirstSettledEventKeys",
+      "kind": "value",
+      "value": [
+        [true, false],
+        [true, false]
+      ]
+    },
+    {
+      "key": "hideFirstReturnedKey",
+      "kind": "value",
+      "value": [false, false]
+    },
+    {
+      "key": "hideFirstReturnedHidden",
+      "kind": "value",
+      "value": [true, true]
+    },
+    {
+      "key": "hideFirstReturnedEvents",
+      "kind": "value",
+      "value": ["first.resign.enter", "first.resign.exit"]
+    },
+    {
+      "key": "hideFirstReturnedEventKeys",
+      "kind": "value",
+      "value": [
+        [false, false],
+        [false, false]
+      ]
+    },
+    {
+      "key": "hideFirstSettledKey",
+      "kind": "value",
+      "value": [false, false]
+    },
+    {
+      "key": "hideFirstSettledEvents",
+      "kind": "value",
+      "value": ["first.resign.enter", "first.resign.exit"]
+    },
+    {
+      "key": "hideFirstSettledEventKeys",
+      "kind": "value",
+      "value": [
+        [false, false],
+        [false, false]
+      ]
+    },
+    {
+      "key": "showSecondReturnedKey",
+      "kind": "value",
+      "value": [false, true]
+    },
+    {
+      "key": "showSecondReturnedHidden",
+      "kind": "value",
+      "value": [true, false]
+    },
+    {
+      "key": "showSecondReturnedEvents",
+      "kind": "value",
+      "value": ["second.become.enter", "second.become.exit"]
+    },
+    {
+      "key": "showSecondReturnedEventKeys",
+      "kind": "value",
+      "value": [
+        [false, true],
+        [false, true]
+      ]
+    },
+    {
+      "key": "showSecondSettledKey",
+      "kind": "value",
+      "value": [false, true]
+    },
+    {
+      "key": "showSecondSettledEvents",
+      "kind": "value",
+      "value": ["second.become.enter", "second.become.exit"]
+    },
+    {
+      "key": "showSecondSettledEventKeys",
+      "kind": "value",
+      "value": [
+        [false, true],
+        [false, true]
+      ]
+    },
+    {
+      "key": "hideSecondReturnedKey",
+      "kind": "value",
+      "value": [false, false]
+    },
+    {
+      "key": "hideSecondReturnedHidden",
+      "kind": "value",
+      "value": [true, true]
+    },
+    {
+      "key": "hideSecondReturnedEvents",
+      "kind": "value",
+      "value": ["second.resign.enter", "second.resign.exit"]
+    },
+    {
+      "key": "hideSecondReturnedEventKeys",
+      "kind": "value",
+      "value": [
+        [false, false],
+        [false, false]
+      ]
+    },
+    {
+      "key": "hideSecondSettledKey",
+      "kind": "value",
+      "value": [false, false]
+    },
+    {
+      "key": "hideSecondSettledEvents",
+      "kind": "value",
+      "value": ["second.resign.enter", "second.resign.exit"]
+    },
+    {
+      "key": "hideSecondSettledEventKeys",
+      "kind": "value",
+      "value": [
+        [false, false],
+        [false, false]
+      ]
+    },
+    {
+      "key": "showFirstAgainReturnedKey",
+      "kind": "value",
+      "value": [true, false]
+    },
+    {
+      "key": "showFirstAgainReturnedHidden",
+      "kind": "value",
+      "value": [false, true]
+    },
+    {
+      "key": "showFirstAgainReturnedEvents",
+      "kind": "value",
+      "value": ["first.become.enter", "first.become.exit"]
+    },
+    {
+      "key": "showFirstAgainReturnedEventKeys",
+      "kind": "value",
+      "value": [
+        [true, false],
+        [true, false]
+      ]
+    },
+    {
+      "key": "showFirstAgainSettledKey",
+      "kind": "value",
+      "value": [true, false]
+    },
+    {
+      "key": "showFirstAgainSettledEvents",
+      "kind": "value",
+      "value": ["first.become.enter", "first.become.exit"]
+    },
+    {
+      "key": "showFirstAgainSettledEventKeys",
+      "kind": "value",
+      "value": [
+        [true, false],
+        [true, false]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b7d6d1c32d48c311d145f47983160a16a74104daf06c253d041b1e7a2cdb8677"
+}
