@@ -3592,4 +3592,103 @@ final class UIKitNavigationTests: XCTestCase {
         let ended = try execute([program.path])
         XCTAssertTrue(ended.silentSuccess, ended.everything)
     }
+
+    func testNavigationBackButtonHasTheRecordedImageViews() throws {
+        let build = try ModuleBuild.made()
+        var flags = build.flags
+        flags.swiftc_flags += ["-package-name", "NashiUI"]
+        let source = #"""
+            import UIKit
+            import CoreGraphics
+            import Foundation
+
+            @MainActor func images(_ view: UIView) -> [UIImageView] {
+                (view as? UIImageView).map { [$0] } ?? view.subviews.flatMap(images)
+            }
+            @MainActor func near(_ a: CGRect, _ x: CGFloat, _ y: CGFloat, _ w: CGFloat, _ h: CGFloat) -> Bool {
+                abs(a.minX - x) < 0.001 && abs(a.minY - y) < 0.001 && abs(a.width - w) < 0.001 && abs(a.height - h) < 0.001
+            }
+            /// The red, green, blue and alpha of one pixel of the view's rendering, in points from its top left.
+            @MainActor func pixel(_ view: UIView, _ x: CGFloat, _ y: CGFloat) -> [UInt8] {
+                let width = Int((view.bounds.width * 3).rounded()), height = Int((view.bounds.height * 3).rounded())
+                let context = CGContext(data: nil, width: width, height: height, bitsPerComponent: 8,
+                    bytesPerRow: width * 4, space: CGColorSpaceCreateDeviceRGB(),
+                    bitmapInfo: CGImageAlphaInfo.premultipliedLast.rawValue)!
+                context.translateBy(x: 0, y: CGFloat(height))
+                context.scaleBy(x: 3, y: -3)
+                view.layer.render(in: context)
+                let offset = (Int(y * 3) * width + Int(x * 3)) * 4
+                return (0..<4).map { context.data!.load(fromByteOffset: offset + $0, as: UInt8.self) }
+            }
+            @MainActor func verify(title: String?, large: Bool) {
+                let below = UIViewController()
+                below.title = title
+                let above = UIViewController()
+                above.title = title.map { $0 + " detail" }
+                let navigation = UINavigationController(rootViewController: below)
+                navigation.navigationBar.prefersLargeTitles = large
+                let window = UIWindow(frame: UIScreen.main.bounds)
+                window.rootViewController = navigation
+                window.makeKeyAndVisible()
+                defer { window.isHidden = true; window.rootViewController = nil }
+                let bar = navigation.navigationBar
+                window.layoutIfNeeded()
+                precondition(images(bar).isEmpty)
+                navigation.pushViewController(above, animated: false)
+                window.layoutIfNeeded()
+                let found = images(bar)
+                precondition(found.count == 2)
+                let unseen = found[0], shown = found[1]
+                precondition(near(unseen.frame, 0, 25.0 / 3, 59.0 / 3, 28) && unseen.tintColor == .white)
+                precondition(unseen.superview!.isHidden && !unseen.isHidden)
+                let edge = unseen.superview!.subviews[1]
+                precondition(type(of: edge) == UIView.self && near(edge.frame, 44, 0, 0, 44))
+                precondition(near(shown.frame, 41.0 / 3, 0, 49.0 / 3, 23))
+                precondition(near(shown.superview!.frame, 0, 32.0 / 3, 44, 23) && !shown.superview!.isHidden)
+                let button = shown.superview!.superview!.superview!
+                precondition(near(button.frame, 16, 0, 44, 44))
+                precondition(bar.hitTest(CGPoint(x: 38, y: 22), with: nil) === button)
+
+                // The chevron points to the leading edge and takes the inherited tint.
+                for (color, channel) in [(UIColor.red, 0), (UIColor.green, 1)] {
+                    bar.tintColor = color
+                    window.layoutIfNeeded()
+                    let tip = pixel(shown, 2, 11.5), outside = pixel(shown, 14, 11.5)
+                    precondition(tip[channel] > 200 && tip[1 - channel] < 60 && tip[3] == 255, "\(tip)")
+                    precondition(outside[3] == 0, "\(outside)")
+                }
+
+                above.navigationItem.hidesBackButton = true
+                window.layoutIfNeeded()
+                precondition(images(bar).isEmpty)
+                above.navigationItem.hidesBackButton = false
+                window.layoutIfNeeded()
+                precondition(images(bar).count == 2)
+                // Beside a back title the indicator's place is not recorded.
+                below.navigationItem.backButtonTitle = "Up"
+                window.layoutIfNeeded()
+                precondition(images(bar).isEmpty)
+                below.navigationItem.backButtonDisplayMode = .minimal
+                window.layoutIfNeeded()
+                precondition(images(bar).count == 2)
+                navigation.popViewController(animated: false)
+                window.layoutIfNeeded()
+                precondition(images(bar).isEmpty)
+            }
+            MainActor.assumeIsolated {
+                verify(title: "Shelf", large: false)
+                verify(title: nil, large: false)
+                verify(title: "Shelf", large: true)
+            }
+            """#
+        let (compiled, program) = try build.compile(source, name: "navigation-back-indicator", with: flags)
+        XCTAssertTrue(compiled.silentSuccess, compiled.everything)
+        guard compiled.silentSuccess else { return }
+        let fonts = repository.appendingPathComponent("ThirdParty/liberation-fonts")
+        let ended = try execute(["/usr/bin/env",
+            "NASHI_SYSTEM_FONT_REGULAR=\(fonts.appendingPathComponent("LiberationSans-Regular.ttf").path)",
+            "NASHI_SYSTEM_FONT_BOLD=\(fonts.appendingPathComponent("LiberationSans-Bold.ttf").path)",
+            program.path])
+        XCTAssertTrue(ended.silentSuccess, ended.everything)
+    }
 }

@@ -16,11 +16,12 @@ open class UINavigationBar: UIView {
     private let backButton = NavigationBackButton(frame: .zero)
     private var titleContainers: [UIView] = []
     private var backTitleContainer: UIView?
+    private let backIndicator = NavigationBackIndicator(frame: CGRect(x: 0, y: 0, width: 44, height: 44))
     public override init(frame: CGRect) {
         super.init(frame: frame)
         addSubview(content)
-        content.addSubview(backButton)
         content.addSubview(foreground)
+        content.addSubview(backButton)
         foreground.isUserInteractionEnabled = false
         backButton.bar = self
         backButton.isHidden = true
@@ -34,6 +35,12 @@ open class UINavigationBar: UIView {
         backTitleContainer = nil
         let backWidth = layoutBackTitle()
         backButton.frame = CGRect(x: horizontalMargin, y: 0, width: backWidth, height: 44)
+        // Where the indicator stands beside a back title is not recorded.
+        if showsBackButton && backTitleContainer == nil {
+            backButton.addSubview(backIndicator)
+        } else {
+            backIndicator.removeFromSuperview()
+        }
         for container in titleContainers { container.removeFromSuperview() }
         titleContainers.removeAll()
         guard let item = topItem else { return }
@@ -43,7 +50,6 @@ open class UINavigationBar: UIView {
         let largeInline = prefersLargeTitles && stack.count == 1 && item.largeTitleDisplayMode == .inline
         if usesLargeTitle || largeInline { addTitle(title.isEmpty ? " " : title, size: 34, large: true) }
         if !largeInline && !title.isEmpty { addTitle(title, size: 17, large: false) }
-        content.insertSubview(backButton, belowSubview: foreground)
     }
     // The oracle records 16-point margins at the pinned screen width,
     // and 20-point margins when the window is wider (N35).

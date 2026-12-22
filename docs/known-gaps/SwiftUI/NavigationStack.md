@@ -43,7 +43,7 @@ The entries of the types named here that exist are under `SwiftUI/<Type>`, which
 - The inline title while content scrolls. The bar is UIKit's, so its inline title stays transparent under a large title,
   as at rest; the fade to it on scrolling is not implemented or recorded.
 - The frames during a push or a pop. Probes record the state at rest.
-- The glass of the bar and of its items, and the back indicator, as in [UINavigationController](../UIKit/UINavigationController.md).
+- The glass of the bar and of its items, and the shape of the back indicator, as in [UINavigationController](../UIKit/UINavigationController.md).
 
 ## Beyond the bound of the item
 
@@ -54,15 +54,16 @@ These get at most the probes that the first review round holds, and those may fa
 
 ## Public check differences
 
-The revised probes all compile. The final verbose public target judge reported **33/81 PASS, 48 FAIL**, with no crashes or timeouts.
-The previously missing snapshot text fields are now recorded by the target recorder. The remaining reported differences are title
-font geometry, structural snapshot decoration and hidden bar labels. The judge limits the number of differences printed per probe.
+With the back indicator's views the public target judge reports **39/81 PASS, 42 FAIL**. No probe differs in a back-button node any
+more. What remains is the title widths of the replacement font and the retained hidden label.
+
+The earlier result was 33/81. The judge limits the number of differences printed per probe unless run verbosely.
 The adjacent UIKit/UINavigationController, SwiftUI/ViewCore and SwiftUI/List reruns retained their documented baselines of 347/360,
 234/235 and 58/62 passing respectively, with the same failing probe names.
 
 The revised `repeat_element` records the two separately mutated heights of 40 and 50, then height 40 again after popping the
 second instance. The target result records the same frames, including the unchanged covered root frame. The remaining failures
-for this probe are title widths, back-indicator structure and the extra hidden label. In `stack_below_sibling`, the supported setup
+for this probe are title widths and the extra hidden label. In `stack_below_sibling`, the supported setup
 color builds and both recordings give a bar at [0, 272, 402, 106] and root at [0, 378, 402, 462]. Its title snapshot still differs.
 The preceding screen's appearance and disappearance in `conditional_destination`, and the departing item's frame and disappearance
 order in `toolbar_destination`, no longer appear among the reported differences. The sibling disappearance order also agrees.
@@ -85,15 +86,14 @@ and `title_toggle` (183.666667 versus 183.333333). The bounded stack's large tit
 
 ### Pushed-screen structure and retained bar labels
 
-The oracle records the back indicator's public UIImageView and UIView descendants. The target has a working back action and its
-bar and title descendants, but lacks those additional image and decoration views. On untitled pushed screens the public node
-sequence is `[UIView, UIImageView, UIView, UIImageView]` in the oracle and `[UIView]` on the target. Inline titled screens have a
-leading UILabel in both sequences, and large titled screens have two. In addition to the title-snapshot probes listed above, this
-is reported by:
+The back indicator's public views agree (`destination_environment`, `destination_outside_stack`, `push_untitled`,
+`push_without_root_title`, `sibling_destinations` and `value_link` pass; `initial_multiple` and `initial_single` differ in title
+widths only). The retained hidden label still differs:
 
-- `destination_environment`, `destination_outside_stack`, `initial_multiple`, `initial_single`, `push_untitled`, `push_without_root_title`, `sibling_destinations`, `value_link`.
 - `conditional_destination`, `destination_below_registration`, `destination_inside_destination`: after a path or registration update the oracle records one bar label and the target records none.
 - `destination_capture_revision`, `owner_root_revision`, `pop_multiple`, `replace_equal`, `replace_last`, `replace_middle`, `replace_same_count`, `state_when_middle_changes`, `state_when_value_changes`: following the recorded updates the oracle has three bar labels and the target has two. The extra label has empty text, a 17-point font, zero height and is hidden in the oracle.
+- `mixed_types`: in `step1Tree` and `step2Tree` the target's retained label is a plain `UILabel` and so a node of the snapshot. The
+  oracle counts it among the bar's labels but records no node for it.
 
 The same hidden-label difference is reported by the already-listed title-snapshot probes `missing_destination` (one label versus none),
 `push_three_turns`, `repeat_element`, and `state_after_round_trip` (three versus two). The cache's insertion and retention conditions
@@ -101,8 +101,7 @@ on subsequent settled observations remain open in the memo. No probe supplies a 
 
 ### List snapshot structure
 
-`titled_list`: the oracle's public snapshot sequence is UIView, UILabel, UIView, UIView, UIImageView, UIView, UILabel, UIView.
-The target reports UIView, UIView, UILabel, UIView. The measured row frame and bar title values do not have reported differences.
+`titled_list`: the node sequence agrees with the oracle's; the large and inline title widths differ.
 
 The target-only test `SwiftUIAppSceneTests.testHostedNavigationLinkAndBackTap` exercises the bound path and direct destinations
 via injected touches, including a back tap from each, plus external updates through a projected state binding without the owner

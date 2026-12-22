@@ -33,8 +33,17 @@ An entry named here has no specified behavior: it is inventory. "Traps" means `n
   `backIndicatorTransitionMaskImage`, `shadowImage`.
 - Declared and unimplemented: `barStyle`, `titleVerticalPositionAdjustment(for:)`, `backgroundImage(for:)`,
   `backgroundImage(for:barMetrics:)` and the setter of each of the three methods.
-- The glass look of the bar and its button, and the effect at the edge of scrolled content, are not drawn. The title and explicit back-title labels expose text, font and frames but do not rasterize glyphs. The back indicator is not drawn; its hit region and tap-to-pop behavior are implemented.
+- The glass look of the bar and its button, and the effect at the edge of scrolled content, are not drawn. The explicit back-title label exposes text, font and frame but does not rasterize glyphs.
 - `UIViewController.extendedLayoutIncludesOpaqueBars` traps and `edgesForExtendedLayout` is not declared; the content always extends under the bar.
+
+## Back indicator
+
+- A back button without a text has the views the oracle records (memo, N36). A button that shows a back title has no image view: no
+  observation places the indicator beside a text, so none is drawn there either.
+- The chevron is Nashi's own path. Its shape and pixels are compared with no observation. The image is painted in the tint as an
+  ordinary image, since `CALayer` does not render template contents; the oracle's `image` and `renderingMode` are not recorded.
+- The hidden image view has no image. Its white tint and the white view beside it are fixed; no dark-style observation exists.
+- The indicator is not mirrored for right-to-left layout.
 
 ## Items beyond title and back button
 
@@ -84,11 +93,8 @@ traps. Single-line navigation title drawing is implemented. Ordinary label drawi
 
 ## Structural snapshots
 
-- `snapshot_pushed_back`: the oracle records the subtree of the back button, with two image views: one of 19 2/3 by 28 points under a hidden
-  ancestor, and the visible one of 16 1/3 by 23 points inside the 44-by-44 button. The target has no `UIImageView` (`UIKit/UIImageViewOnTarget`)
-  and does not draw the indicator, so the probe fails there.
-- At the time of this item, ProbeKit on the target did not record label text in snapshots. The titled and untitled-large probes therefore
-  snapshot the content’s subtree only, and the `value_*` and `labels_*` probes compare the labels as values. SwiftUI/NavigationStack
+- At the time the first probes were written, ProbeKit on the target did not record label text in snapshots. The titled and untitled-large probes therefore
+  snapshot the content's subtree only, and the `value_*` and `labels_*` probes compare the labels as values. SwiftUI/NavigationStack
   subsequently enabled recording the supported UILabel text and font properties on the target. The existing UIKit probes retain their original coverage.
 
 ## What the advance widths of the system font decide
@@ -143,6 +149,9 @@ not declare, so these two fail there, as do the compile probes listed in the nex
 These twelve stay failing in this item: the types are not declared here.
 
 ## Public conformance
+
+With the back indicator's views the public judge reports 348/360 PASS: `snapshot_pushed_back` passes, and the twelve compile probes
+named above remain. The paragraphs below record the earlier results.
 
 After declaring the seven bar types, `make build` completed with zero errors and warnings. The public navigation judge reported
 347/360 PASS and 13 FAIL. All 39 new compile probes and the 31 previously failing compile probes for the newly declared types pass.

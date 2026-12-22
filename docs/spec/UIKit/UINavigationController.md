@@ -320,8 +320,8 @@ Each as a probe of its own, since the process may end. If it does, only that fac
 - Read model values, never `presentation()`, and no intermediate value of an animation.
 - The bar's private subviews have no documented structure. Nothing may depend on a private class name; N30 to N35 use public types only.
 - A snapshot leaves nodes of private classes out of the comparison but keeps their public descendants. `UILabel` and `UIImageView` have entries,
-  so on the oracle the labels and any image of the back button are nodes of the record. On the target ProbeKit records neither a
-  label's text nor accessibility, and there is no `UIImageView`. So keep snapshots without labels or a back button apart from those with
+  so on the oracle the labels and any image of the back button are nodes of the record. When these probes were written the target
+  recorded no label text and had no `UIImageView`, so the snapshots without labels or a back button are apart from those with
   them; the values of N30 to N35 are what compares the titles and the button.
 - Whether the glyphs of the title are drawn is not asked: no probe samples pixels of the bar.
 - `isNavigationBarHidden`, the toolbar members, `prompt`, `titleView` and the subtitles trap on the target; no behavior probe touches them.
@@ -331,6 +331,9 @@ Each as a probe of its own, since the process may end. If it does, only that fac
 - The raw values of `UIBarMetrics`, `UIBarPosition`, `UIBarStyle` and `UIBehavioralStyle`, and which case `landscapePhone`,
   `landscapePhonePrompt` and `blackOpaque` equal. No rule generates them, so whoever implements a type must record its domain whole:
   `rawValue` of every case and deprecated name, and `init(rawValue:)` one below the least and one above the greatest value.
+- The nodes of a back button that shows a text: a snapshot of B over A with A's `backButtonTitle` set would settle them. The image
+  views' `image`, its rendering mode and the chevron's shape, and the white tint under a dark interface style: reading `image?.size`,
+  `image?.renderingMode` and the snapshot in dark style would.
 - The behavior of the trapping members that name the seven declared types, their defaults included.
 - A tap on the back button, a swipe back, and the menu of a long press (D26). Only a person's touch settles them.
 - Two or more windows, rotation, and any device but the pinned one.
@@ -452,6 +455,11 @@ show the nearest valid raw values (0 and 3) with the same title and record the l
   destination is the actual top controller, since the earlier oracle result had only B on the stack. The completion flag exposes any timeout.
   The intermediate attachment and appearance observations remain covered by the nonanimated probes. The new goldens confirm completion. Push and show send isAppearing and layout before didDisappear and didAppear. Pop back to an already laid-out controller sends no additional layout callbacks. `replace_animated` records the departing controller receiving didMove(toParent:) with a non-nil parent before willDisappear and reporting isMovingFromParent false during both disappearance callbacks, then didMove(toParent:) with nil. This is the animated replacement of a displayed controller when an existing controller becomes the top, distinct from the prefix pop in `pop_animated` and nonanimated `replace_stack`.
 - N28: the subview scroll cases explicitly set the scroll view's frame to the controller's bounds. They no longer assign an autoresizing mask; their new goldens confirm the same navigation content insets for both short and tall scroll subviews.
+- N36, back button: `snapshot_pushed_back`, and the pushed screens of `SwiftUI/NavigationStack` (`push_untitled`, `value_link`,
+  `initial_multiple`, untitled, titled and under a large title), record below a 44-by-44 back button without a text, after the bar's
+  plain `UIView` of 402 by 54 points: under a hidden ancestor an image view at (0, 8 1/3) of 19 2/3 by 28 points with a white tint and a
+  white view at (44, 0) of 0 by 44; then, in a 44-by-23 container at y 10 2/3, an image view at x 13 2/3 of 16 1/3 by 23 points with the
+  inherited tint. A root records none of them. No snapshot records a back button with a text, and none records an image or its shape.
 - N36: separate public value probes repeat the snapshot setups for titled, untitled-large and popped roots and record the label values. The original
   structural snapshots remain intact, including their label nodes and text fields. The target snapshot recorder's missing text support is a known gap.
 - N32 and N1: leading whitespace, an embedded newline and whitespace-only titles have distinct label probes. For both title and back-button
