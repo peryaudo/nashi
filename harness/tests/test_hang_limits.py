@@ -44,98 +44,98 @@ ENVIRONMENT = re.compile(r"NASHI_\w*(CAP_S|TIMEOUT|DEADLINE|PATIENCE|LONG_RUN_LI
 UNREAD = re.compile(r"(timeout|deadline|seconds)\s*=\s*\d|(monotonic|time)\(\)\s*\+\s*\d")
 
 
-def called(node):
+def called(syntax):
     """The last name of what a call calls, or None."""
-    if isinstance(node, ast.Call):
-        function = node.func
+    if isinstance(syntax, ast.Call):
+        function = syntax.func
         return function.attr if isinstance(function, ast.Attribute) else getattr(function, "id", None)
     return None
 
 
-def shared(node):
+def shared(syntax):
     """Whether an expression is at least HANG_LIMIT: it, or a sum or product with it, or its string."""
-    if isinstance(node, ast.Name):
-        return node.id == "HANG_LIMIT"
-    if isinstance(node, ast.BinOp) and isinstance(node.op, (ast.Add, ast.Mult)):
-        return shared(node.left) or shared(node.right)
-    return called(node) == "str" and len(node.args) == 1 and shared(node.args[0])
+    if isinstance(syntax, ast.Name):
+        return syntax.id == "HANG_LIMIT"
+    if isinstance(syntax, ast.BinOp) and isinstance(syntax.op, (ast.Add, ast.Mult)):
+        return shared(syntax.left) or shared(syntax.right)
+    return called(syntax) == "str" and len(syntax.args) == 1 and shared(syntax.args[0])
 
 
-def numeric(node):
+def numeric(syntax):
     """Whether an expression holds a number and is not the shared constant."""
-    if node is None or shared(node):
+    if syntax is None or shared(syntax):
         return False
     return any(isinstance(part, ast.Constant) and (type(part.value) in (int, float) or isinstance(part.value, str) and NUMBER.match(part.value))
-               for part in ast.walk(node))
+               for part in ast.walk(syntax))
 
 
-def clock(node):
-    return any(called(part) in CLOCKS for part in ast.walk(node))
+def clock(syntax):
+    return any(called(part) in CLOCKS for part in ast.walk(syntax))
 
 
-def elapsed(node):
-    return any(getattr(part, "attr", getattr(part, "id", None)) == "elapsed" for part in ast.walk(node)) \
-        or any(isinstance(part, ast.BinOp) and isinstance(part.op, ast.Sub) and clock(part) for part in ast.walk(node))
+def elapsed(syntax):
+    return any(getattr(part, "attr", getattr(part, "id", None)) == "elapsed" for part in ast.walk(syntax)) \
+        or any(isinstance(part, ast.BinOp) and isinstance(part.op, ast.Sub) and clock(part) for part in ast.walk(syntax))
 
 
-def limits(node):
-    """The numeric limits this one node states, as (node holding the number, what it is)."""
-    if isinstance(node, ast.Call):
-        name = called(node) or ""
-        for keyword in node.keywords:
+def limits(syntax):
+    """The numeric limits this one syntax states, as (syntax holding the number, what it is)."""
+    if isinstance(syntax, ast.Call):
+        name = called(syntax) or ""
+        for keyword in syntax.keywords:
             if keyword.arg and (NAMED.search(keyword.arg) or ENVIRONMENT.match(keyword.arg) or WAITS.search(name) and PARAMETER.search(keyword.arg)) and numeric(keyword.value):
                 yield keyword.value, "%s=" % keyword.arg
         if WAITS.search(name):
-            for argument in node.args:
+            for argument in syntax.args:
                 if isinstance(argument, (ast.Constant, ast.UnaryOp, ast.BinOp)) and numeric(argument) \
                         and not any(isinstance(getattr(part, "value", None), str) for part in ast.walk(argument)):
                     yield argument, "%s()" % name
-        if name == "select" and len(node.args) == 4 and numeric(node.args[3]):
-            yield node.args[3], "select()"
-        if name == "sleep" and len(node.args) == 1 and isinstance(node.args[0], ast.Constant) \
-                and type(node.args[0].value) in (int, float) and node.args[0].value >= LIFETIME:
-            yield node.args[0], "a child's lifetime"
-        if name in ("assertLess", "assertLessEqual", "assertGreater", "assertGreaterEqual") and len(node.args) >= 2:
-            for one, other in (node.args[:2], node.args[1::-1]):
+        if name == "select" and len(syntax.args) == 4 and numeric(syntax.args[3]):
+            yield syntax.args[3], "select()"
+        if name == "sleep" and len(syntax.args) == 1 and isinstance(syntax.args[0], ast.Constant) \
+                and type(syntax.args[0].value) in (int, float) and syntax.args[0].value >= LIFETIME:
+            yield syntax.args[0], "a child's lifetime"
+        if name in ("assertLess", "assertLessEqual", "assertGreater", "assertGreaterEqual") and len(syntax.args) >= 2:
+            for one, other in (syntax.args[:2], syntax.args[1::-1]):
                 if elapsed(one) and numeric(other):
                     yield other, "%s of a duration" % name
         # patch.object(module, "COMMAND_TIMEOUT", 1)
-        if name == "object" and len(node.args) == 3 and isinstance(node.args[1], ast.Constant) \
-                and NAMED.search(str(node.args[1].value)) and numeric(node.args[2]):
-            yield node.args[2], "a replaced limit"
-    elif isinstance(node, (ast.FunctionDef, ast.AsyncFunctionDef, ast.Lambda)):
-        arguments = node.args
+        if name == "object" and len(syntax.args) == 3 and isinstance(syntax.args[1], ast.Constant) \
+                and NAMED.search(str(syntax.args[1].value)) and numeric(syntax.args[2]):
+            yield syntax.args[2], "a replaced limit"
+    elif isinstance(syntax, (ast.FunctionDef, ast.AsyncFunctionDef, ast.Lambda)):
+        arguments = syntax.args
         positional = arguments.posonlyargs + arguments.args
         pairs = list(zip(positional[len(positional) - len(arguments.defaults):], arguments.defaults))
         for argument, default in pairs + list(zip(arguments.kwonlyargs, arguments.kw_defaults)):
             if PARAMETER.search(argument.arg) and numeric(default):
                 yield default, "default of %s" % argument.arg
-    elif isinstance(node, ast.Dict):
-        for key, value in zip(node.keys, node.values):
+    elif isinstance(syntax, ast.Dict):
+        for key, value in zip(syntax.keys, syntax.values):
             if isinstance(key, ast.Constant) and ENVIRONMENT.match(str(key.value)) and numeric(value):
                 yield value, str(key.value)
-    elif isinstance(node, (ast.Assign, ast.AnnAssign)):
-        for target in node.targets if isinstance(node, ast.Assign) else [node.target]:
+    elif isinstance(syntax, (ast.Assign, ast.AnnAssign)):
+        for target in syntax.targets if isinstance(syntax, ast.Assign) else [syntax.target]:
             name = getattr(target, "attr", getattr(target, "id", ""))
             if isinstance(target, ast.Subscript) and isinstance(target.slice, ast.Constant):
                 name = str(target.slice.value)
-            if (NAMED.search(name) or ENVIRONMENT.match(name) or name == "HANG_LIMIT") and numeric(node.value):
-                yield node.value, "%s =" % name
-    elif isinstance(node, ast.BinOp) and isinstance(node.op, ast.Add):
-        for one, other in ((node.left, node.right), (node.right, node.left)):
+            if (NAMED.search(name) or ENVIRONMENT.match(name) or name == "HANG_LIMIT") and numeric(syntax.value):
+                yield syntax.value, "%s =" % name
+    elif isinstance(syntax, ast.BinOp) and isinstance(syntax.op, ast.Add):
+        for one, other in ((syntax.left, syntax.right), (syntax.right, syntax.left)):
             if clock(one) and numeric(other):
                 yield other, "a time to poll until"
-    elif isinstance(node, ast.Compare):
-        sides = [node.left, *node.comparators]
+    elif isinstance(syntax, ast.Compare):
+        sides = [syntax.left, *syntax.comparators]
         for one, other in zip(sides, sides[1:]):
             for measured, bound in ((one, other), (other, one)):
-                if isinstance(node.ops[0], (ast.Lt, ast.LtE, ast.Gt, ast.GtE)) and elapsed(measured) and numeric(bound):
+                if isinstance(syntax.ops[0], (ast.Lt, ast.LtE, ast.Gt, ast.GtE)) and elapsed(measured) and numeric(bound):
                     yield bound, "a bound on a duration"
-    elif isinstance(node, ast.For) and called(node.iter) == "range" and any(called(part) == "sleep" for part in ast.walk(node)):
-        if any(numeric(argument) for argument in node.iter.args):
-            yield node.iter, "a polling loop's rounds"
-    if isinstance(node, (ast.List, ast.Tuple, ast.Call)):
-        elements = node.args if isinstance(node, ast.Call) else node.elts
+    elif isinstance(syntax, ast.For) and called(syntax.iter) == "range" and any(called(part) == "sleep" for part in ast.walk(syntax)):
+        if any(numeric(argument) for argument in syntax.iter.args):
+            yield syntax.iter, "a polling loop's rounds"
+    if isinstance(syntax, (ast.List, ast.Tuple, ast.Call)):
+        elements = syntax.args if isinstance(syntax, ast.Call) else syntax.elts
         words = [element.value if isinstance(element, ast.Constant) else None for element in elements]
         for at, element in enumerate(elements):
             if at and words[at - 1] == "--timeout" and numeric(element):
@@ -146,13 +146,13 @@ def limits(node):
                 yield element, "a child's lifetime"
 
 
-def code_in(node):
-    """The text of a string or f-string node with its placeholders made names, or None."""
-    if isinstance(node, ast.Constant) and isinstance(node.value, str):
-        return re.sub(r"%(\(\w+\))?[-#0 +]*\d*(\.\d+)?[sdrif]", "_F_", node.value)
-    if isinstance(node, ast.JoinedStr):
+def code_in(syntax):
+    """The text of a string or f-string syntax with its placeholders made names, or None."""
+    if isinstance(syntax, ast.Constant) and isinstance(syntax.value, str):
+        return re.sub(r"%(\(\w+\))?[-#0 +]*\d*(\.\d+)?[sdrif]", "_F_", syntax.value)
+    if isinstance(syntax, ast.JoinedStr):
         return "".join(part.value if isinstance(part, ast.Constant) else
-                       "HANG_LIMIT" if shared(part.value) else "_F_" for part in node.values)
+                       "HANG_LIMIT" if shared(part.value) else "_F_" for part in syntax.values)
     return None
 
 
@@ -172,17 +172,17 @@ def read(source):
         return any(line in comments for line in range(first, last + 1))
 
     def look(tree, where, said, held):
-        """The limits of a tree. where() gives a node's lines of the file, said() whether one of
+        """The limits of a tree. where() gives a syntax's lines of the file, said() whether one of
         its own lines carries a mark, and held ends what is reported of a string's code."""
-        inside = {id(part) for node in ast.walk(tree) if isinstance(node, ast.JoinedStr) for part in node.values}
-        for node in ast.walk(tree):
-            for value, what in limits(node):
+        inside = {id(part) for syntax in ast.walk(tree) if isinstance(syntax, ast.JoinedStr) for part in syntax.values}
+        for syntax in ast.walk(tree):
+            for value, what in limits(syntax):
                 if not said(value) and not marked(*where(value)):
                     found.append((where(value)[0], what + held))
-            text = None if id(node) in inside else code_in(node)
+            text = None if id(syntax) in inside else code_in(syntax)
             if text is None:
                 continue
-            first, last = where(node)
+            first, last = where(syntax)
             lines = text.split("\n")
             try:
                 child = parsed(textwrap.dedent(text))
@@ -190,14 +190,14 @@ def read(source):
                 for at, line in enumerate(lines):
                     slept = SHELL_SLEEP.search(line)
                     if (UNREAD.search(line) or slept and int(slept[1]) >= LIFETIME) and not MARK.search(line) \
-                            and not said(node) and not marked(first, last):
+                            and not said(syntax) and not marked(first, last):
                         found.append((min(first + at, last), "in a string that is not read as Python"))
                 continue
             look(child, lambda part, first=first, last=last: (min(first + part.lineno - 1, last), last),
                  lambda part, lines=lines: any(MARK.search(line) for line in lines[part.lineno - 1:part.end_lineno]),
                  ", in a string")
 
-    look(parsed(source), lambda node: (node.lineno, node.end_lineno), lambda node: False, "")
+    look(parsed(source), lambda syntax: (syntax.lineno, syntax.end_lineno), lambda syntax: False, "")
     return sorted(set(found))
 
 
