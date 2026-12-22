@@ -1,0 +1,339 @@
+{
+  "probe": "SwiftUI/Sheet/accessibility_read_then_sheet",
+  "records": [
+    {
+      "key": "mountedImmediateValues",
+      "kind": "value",
+      "value": {
+        "host": false,
+        "root": false
+      }
+    },
+    {
+      "key": "mountedImmediateReadings",
+      "kind": "value",
+      "value": {
+        "host": [false],
+        "root": [false]
+      }
+    },
+    {
+      "key": "mountedImmediateChanges",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "mountedImmediatePresented",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "mountedValues",
+      "kind": "value",
+      "value": {
+        "host": false,
+        "root": false
+      }
+    },
+    {
+      "key": "mountedReadings",
+      "kind": "value",
+      "value": {
+        "host": [false],
+        "root": [false]
+      }
+    },
+    {
+      "key": "mountedChanges",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "mountedPresented",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "rootReadImmediateValues",
+      "kind": "value",
+      "value": {
+        "host": false,
+        "root": false
+      }
+    },
+    {
+      "key": "rootReadImmediateReadings",
+      "kind": "value",
+      "value": {
+        "host": [false],
+        "root": [false]
+      }
+    },
+    {
+      "key": "rootReadImmediateChanges",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "rootReadImmediatePresented",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "rootReadValues",
+      "kind": "value",
+      "value": {
+        "host": false,
+        "root": false
+      }
+    },
+    {
+      "key": "rootReadReadings",
+      "kind": "value",
+      "value": {
+        "host": [false],
+        "root": [false]
+      }
+    },
+    {
+      "key": "rootReadChanges",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "rootReadPresented",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "sheetImmediateValues",
+      "kind": "value",
+      "value": {
+        "host": false,
+        "root": false
+      }
+    },
+    {
+      "key": "sheetImmediateReadings",
+      "kind": "value",
+      "value": {
+        "host": [false],
+        "root": [false]
+      }
+    },
+    {
+      "key": "sheetImmediateChanges",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "sheetImmediatePresented",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "sheetValues",
+      "kind": "value",
+      "value": {
+        "host": false,
+        "root": false,
+        "sheet": false
+      }
+    },
+    {
+      "key": "sheetReadings",
+      "kind": "value",
+      "value": {
+        "host": [false],
+        "root": [false],
+        "sheet": [false]
+      }
+    },
+    {
+      "key": "sheetChanges",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "sheetPresented",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "sheetReadImmediateValues",
+      "kind": "value",
+      "value": {
+        "host": false,
+        "root": false,
+        "sheet": false
+      }
+    },
+    {
+      "key": "sheetReadImmediateReadings",
+      "kind": "value",
+      "value": {
+        "host": [false],
+        "root": [false],
+        "sheet": [false]
+      }
+    },
+    {
+      "key": "sheetReadImmediateChanges",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "sheetReadImmediatePresented",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "sheetReadValues",
+      "kind": "value",
+      "value": {
+        "host": false,
+        "root": false,
+        "sheet": false
+      }
+    },
+    {
+      "key": "sheetReadReadings",
+      "kind": "value",
+      "value": {
+        "host": [false],
+        "root": [false],
+        "sheet": [false]
+      }
+    },
+    {
+      "key": "sheetReadChanges",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "sheetReadPresented",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "dismissedImmediateValues",
+      "kind": "value",
+      "value": {
+        "host": false,
+        "root": false,
+        "sheet": false
+      }
+    },
+    {
+      "key": "dismissedImmediateReadings",
+      "kind": "value",
+      "value": {
+        "host": [false],
+        "root": [false],
+        "sheet": [false]
+      }
+    },
+    {
+      "key": "dismissedImmediateChanges",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "dismissedImmediatePresented",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "dismissedValues",
+      "kind": "value",
+      "value": {
+        "host": false,
+        "root": false,
+        "sheet": false
+      }
+    },
+    {
+      "key": "dismissedReadings",
+      "kind": "value",
+      "value": {
+        "host": [false],
+        "root": [false],
+        "sheet": [false]
+      }
+    },
+    {
+      "key": "dismissedChanges",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "dismissedPresented",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "dismissedReadImmediateValues",
+      "kind": "value",
+      "value": {
+        "host": false,
+        "root": false,
+        "sheet": false
+      }
+    },
+    {
+      "key": "dismissedReadImmediateReadings",
+      "kind": "value",
+      "value": {
+        "host": [false],
+        "root": [false],
+        "sheet": [false]
+      }
+    },
+    {
+      "key": "dismissedReadImmediateChanges",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "dismissedReadImmediatePresented",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "dismissedReadValues",
+      "kind": "value",
+      "value": {
+        "host": false,
+        "root": false,
+        "sheet": false
+      }
+    },
+    {
+      "key": "dismissedReadReadings",
+      "kind": "value",
+      "value": {
+        "host": [false],
+        "root": [false],
+        "sheet": [false]
+      }
+    },
+    {
+      "key": "dismissedReadChanges",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "dismissedReadPresented",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "writes",
+      "kind": "value",
+      "value": [true, false, false]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a5549748cf9d760259727b125192553c329e98120e6d76be55cb87dc87f2f403"
+}

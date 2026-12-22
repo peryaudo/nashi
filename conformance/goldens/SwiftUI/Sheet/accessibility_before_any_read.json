@@ -1,0 +1,655 @@
+{
+  "probe": "SwiftUI/Sheet/accessibility_before_any_read",
+  "records": [
+    {
+      "key": "mountedImmediateValues",
+      "kind": "value",
+      "value": {
+        "host": false,
+        "root": false
+      }
+    },
+    {
+      "key": "mountedImmediateReadings",
+      "kind": "value",
+      "value": {
+        "host": [false],
+        "root": [false]
+      }
+    },
+    {
+      "key": "mountedImmediateChanges",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "mountedImmediatePresented",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "mountedValues",
+      "kind": "value",
+      "value": {
+        "host": false,
+        "root": false
+      }
+    },
+    {
+      "key": "mountedReadings",
+      "kind": "value",
+      "value": {
+        "host": [false],
+        "root": [false]
+      }
+    },
+    {
+      "key": "mountedChanges",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "mountedPresented",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "pushedImmediateValues",
+      "kind": "value",
+      "value": {
+        "host": false,
+        "pushed": false,
+        "root": false
+      }
+    },
+    {
+      "key": "pushedImmediateReadings",
+      "kind": "value",
+      "value": {
+        "host": [false],
+        "pushed": [false],
+        "root": [false]
+      }
+    },
+    {
+      "key": "pushedImmediateChanges",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "pushedImmediatePresented",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "pushedValues",
+      "kind": "value",
+      "value": {
+        "host": false,
+        "pushed": false,
+        "root": false
+      }
+    },
+    {
+      "key": "pushedReadings",
+      "kind": "value",
+      "value": {
+        "host": [false],
+        "pushed": [false],
+        "root": [false]
+      }
+    },
+    {
+      "key": "pushedChanges",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "pushedPresented",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "poppedImmediateValues",
+      "kind": "value",
+      "value": {
+        "host": false,
+        "pushed": false,
+        "root": false
+      }
+    },
+    {
+      "key": "poppedImmediateReadings",
+      "kind": "value",
+      "value": {
+        "host": [false],
+        "pushed": [false],
+        "root": [false]
+      }
+    },
+    {
+      "key": "poppedImmediateChanges",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "poppedImmediatePresented",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "poppedValues",
+      "kind": "value",
+      "value": {
+        "host": false,
+        "pushed": false,
+        "root": false
+      }
+    },
+    {
+      "key": "poppedReadings",
+      "kind": "value",
+      "value": {
+        "host": [false],
+        "pushed": [false],
+        "root": [false]
+      }
+    },
+    {
+      "key": "poppedChanges",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "poppedPresented",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "sheetImmediateValues",
+      "kind": "value",
+      "value": {
+        "host": false,
+        "pushed": false,
+        "root": false
+      }
+    },
+    {
+      "key": "sheetImmediateReadings",
+      "kind": "value",
+      "value": {
+        "host": [false],
+        "pushed": [false],
+        "root": [false]
+      }
+    },
+    {
+      "key": "sheetImmediateChanges",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "sheetImmediatePresented",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "sheetValues",
+      "kind": "value",
+      "value": {
+        "host": false,
+        "pushed": false,
+        "root": false,
+        "sheet": false
+      }
+    },
+    {
+      "key": "sheetReadings",
+      "kind": "value",
+      "value": {
+        "host": [false],
+        "pushed": [false],
+        "root": [false],
+        "sheet": [false]
+      }
+    },
+    {
+      "key": "sheetChanges",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "sheetPresented",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "sheetDismissedImmediateValues",
+      "kind": "value",
+      "value": {
+        "host": false,
+        "pushed": false,
+        "root": false,
+        "sheet": false
+      }
+    },
+    {
+      "key": "sheetDismissedImmediateReadings",
+      "kind": "value",
+      "value": {
+        "host": [false],
+        "pushed": [false],
+        "root": [false],
+        "sheet": [false]
+      }
+    },
+    {
+      "key": "sheetDismissedImmediateChanges",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "sheetDismissedImmediatePresented",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "sheetDismissedValues",
+      "kind": "value",
+      "value": {
+        "host": false,
+        "pushed": false,
+        "root": false,
+        "sheet": false
+      }
+    },
+    {
+      "key": "sheetDismissedReadings",
+      "kind": "value",
+      "value": {
+        "host": [false],
+        "pushed": [false],
+        "root": [false],
+        "sheet": [false]
+      }
+    },
+    {
+      "key": "sheetDismissedChanges",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "sheetDismissedPresented",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "sheetAgainImmediateValues",
+      "kind": "value",
+      "value": {
+        "host": false,
+        "pushed": false,
+        "root": false,
+        "sheet": false
+      }
+    },
+    {
+      "key": "sheetAgainImmediateReadings",
+      "kind": "value",
+      "value": {
+        "host": [false],
+        "pushed": [false],
+        "root": [false],
+        "sheet": [false]
+      }
+    },
+    {
+      "key": "sheetAgainImmediateChanges",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "sheetAgainImmediatePresented",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "sheetAgainValues",
+      "kind": "value",
+      "value": {
+        "host": false,
+        "pushed": false,
+        "root": false,
+        "sheet": false
+      }
+    },
+    {
+      "key": "sheetAgainReadings",
+      "kind": "value",
+      "value": {
+        "host": [false],
+        "pushed": [false],
+        "root": [false],
+        "sheet": [false, false]
+      }
+    },
+    {
+      "key": "sheetAgainChanges",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "sheetAgainPresented",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "sheetReadImmediateValues",
+      "kind": "value",
+      "value": {
+        "host": false,
+        "pushed": false,
+        "root": false,
+        "sheet": false
+      }
+    },
+    {
+      "key": "sheetReadImmediateReadings",
+      "kind": "value",
+      "value": {
+        "host": [false],
+        "pushed": [false],
+        "root": [false],
+        "sheet": [false, false]
+      }
+    },
+    {
+      "key": "sheetReadImmediateChanges",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "sheetReadImmediatePresented",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "sheetReadValues",
+      "kind": "value",
+      "value": {
+        "host": false,
+        "pushed": false,
+        "root": false,
+        "sheet": false
+      }
+    },
+    {
+      "key": "sheetReadReadings",
+      "kind": "value",
+      "value": {
+        "host": [false],
+        "pushed": [false],
+        "root": [false],
+        "sheet": [false, false]
+      }
+    },
+    {
+      "key": "sheetReadChanges",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "sheetReadPresented",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "sheetReadDismissedImmediateValues",
+      "kind": "value",
+      "value": {
+        "host": false,
+        "pushed": false,
+        "root": false,
+        "sheet": false
+      }
+    },
+    {
+      "key": "sheetReadDismissedImmediateReadings",
+      "kind": "value",
+      "value": {
+        "host": [false],
+        "pushed": [false],
+        "root": [false],
+        "sheet": [false, false]
+      }
+    },
+    {
+      "key": "sheetReadDismissedImmediateChanges",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "sheetReadDismissedImmediatePresented",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "sheetReadDismissedValues",
+      "kind": "value",
+      "value": {
+        "host": false,
+        "pushed": false,
+        "root": false,
+        "sheet": false
+      }
+    },
+    {
+      "key": "sheetReadDismissedReadings",
+      "kind": "value",
+      "value": {
+        "host": [false],
+        "pushed": [false],
+        "root": [false],
+        "sheet": [false, false]
+      }
+    },
+    {
+      "key": "sheetReadDismissedChanges",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "sheetReadDismissedPresented",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "pushedLaterImmediateValues",
+      "kind": "value",
+      "value": {
+        "host": false,
+        "pushed": false,
+        "root": false,
+        "sheet": false
+      }
+    },
+    {
+      "key": "pushedLaterImmediateReadings",
+      "kind": "value",
+      "value": {
+        "host": [false],
+        "pushed": [false, false],
+        "root": [false],
+        "sheet": [false, false]
+      }
+    },
+    {
+      "key": "pushedLaterImmediateChanges",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "pushedLaterImmediatePresented",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "pushedLaterValues",
+      "kind": "value",
+      "value": {
+        "host": false,
+        "pushed": false,
+        "root": false,
+        "sheet": false
+      }
+    },
+    {
+      "key": "pushedLaterReadings",
+      "kind": "value",
+      "value": {
+        "host": [false],
+        "pushed": [false, false],
+        "root": [false],
+        "sheet": [false, false]
+      }
+    },
+    {
+      "key": "pushedLaterChanges",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "pushedLaterPresented",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "pushedReadImmediateValues",
+      "kind": "value",
+      "value": {
+        "host": false,
+        "pushed": false,
+        "root": false,
+        "sheet": false
+      }
+    },
+    {
+      "key": "pushedReadImmediateReadings",
+      "kind": "value",
+      "value": {
+        "host": [false],
+        "pushed": [false, false],
+        "root": [false],
+        "sheet": [false, false]
+      }
+    },
+    {
+      "key": "pushedReadImmediateChanges",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "pushedReadImmediatePresented",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "pushedReadValues",
+      "kind": "value",
+      "value": {
+        "host": false,
+        "pushed": false,
+        "root": false,
+        "sheet": false
+      }
+    },
+    {
+      "key": "pushedReadReadings",
+      "kind": "value",
+      "value": {
+        "host": [false],
+        "pushed": [false, false],
+        "root": [false],
+        "sheet": [false, false]
+      }
+    },
+    {
+      "key": "pushedReadChanges",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "pushedReadPresented",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "poppedReadImmediateValues",
+      "kind": "value",
+      "value": {
+        "host": false,
+        "pushed": false,
+        "root": false,
+        "sheet": false
+      }
+    },
+    {
+      "key": "poppedReadImmediateReadings",
+      "kind": "value",
+      "value": {
+        "host": [false],
+        "pushed": [false, false],
+        "root": [false],
+        "sheet": [false, false]
+      }
+    },
+    {
+      "key": "poppedReadImmediateChanges",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "poppedReadImmediatePresented",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "poppedReadValues",
+      "kind": "value",
+      "value": {
+        "host": false,
+        "pushed": false,
+        "root": false,
+        "sheet": false
+      }
+    },
+    {
+      "key": "poppedReadReadings",
+      "kind": "value",
+      "value": {
+        "host": [false],
+        "pushed": [false, false],
+        "root": [false],
+        "sheet": [false, false]
+      }
+    },
+    {
+      "key": "poppedReadChanges",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "poppedReadPresented",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "writes",
+      "kind": "value",
+      "value": [true, false, false, true, false, false]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "026a624c8af27e333ddfbc94b32b9b5e6f9786ba961c310d295830831dbcb88b"
+}

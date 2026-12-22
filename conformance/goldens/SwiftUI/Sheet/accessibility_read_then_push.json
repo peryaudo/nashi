@@ -1,0 +1,341 @@
+{
+  "probe": "SwiftUI/Sheet/accessibility_read_then_push",
+  "records": [
+    {
+      "key": "mountedImmediateValues",
+      "kind": "value",
+      "value": {
+        "host": false,
+        "root": false
+      }
+    },
+    {
+      "key": "mountedImmediateReadings",
+      "kind": "value",
+      "value": {
+        "host": [false],
+        "root": [false]
+      }
+    },
+    {
+      "key": "mountedImmediateChanges",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "mountedImmediatePresented",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "mountedValues",
+      "kind": "value",
+      "value": {
+        "host": false,
+        "root": false
+      }
+    },
+    {
+      "key": "mountedReadings",
+      "kind": "value",
+      "value": {
+        "host": [false],
+        "root": [false]
+      }
+    },
+    {
+      "key": "mountedChanges",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "mountedPresented",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "rootReadImmediateValues",
+      "kind": "value",
+      "value": {
+        "host": false,
+        "root": false
+      }
+    },
+    {
+      "key": "rootReadImmediateReadings",
+      "kind": "value",
+      "value": {
+        "host": [false],
+        "root": [false]
+      }
+    },
+    {
+      "key": "rootReadImmediateChanges",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "rootReadImmediatePresented",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "rootReadValues",
+      "kind": "value",
+      "value": {
+        "host": false,
+        "root": false
+      }
+    },
+    {
+      "key": "rootReadReadings",
+      "kind": "value",
+      "value": {
+        "host": [false],
+        "root": [false]
+      }
+    },
+    {
+      "key": "rootReadChanges",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "rootReadPresented",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "pushedImmediateValues",
+      "kind": "value",
+      "value": {
+        "host": false,
+        "pushed": false,
+        "root": false
+      }
+    },
+    {
+      "key": "pushedImmediateReadings",
+      "kind": "value",
+      "value": {
+        "host": [false],
+        "pushed": [false],
+        "root": [false]
+      }
+    },
+    {
+      "key": "pushedImmediateChanges",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "pushedImmediatePresented",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "pushedValues",
+      "kind": "value",
+      "value": {
+        "host": false,
+        "pushed": false,
+        "root": false
+      }
+    },
+    {
+      "key": "pushedReadings",
+      "kind": "value",
+      "value": {
+        "host": [false],
+        "pushed": [false],
+        "root": [false]
+      }
+    },
+    {
+      "key": "pushedChanges",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "pushedPresented",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "pushedReadImmediateValues",
+      "kind": "value",
+      "value": {
+        "host": false,
+        "pushed": false,
+        "root": false
+      }
+    },
+    {
+      "key": "pushedReadImmediateReadings",
+      "kind": "value",
+      "value": {
+        "host": [false],
+        "pushed": [false],
+        "root": [false]
+      }
+    },
+    {
+      "key": "pushedReadImmediateChanges",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "pushedReadImmediatePresented",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "pushedReadValues",
+      "kind": "value",
+      "value": {
+        "host": false,
+        "pushed": false,
+        "root": false
+      }
+    },
+    {
+      "key": "pushedReadReadings",
+      "kind": "value",
+      "value": {
+        "host": [false],
+        "pushed": [false],
+        "root": [false]
+      }
+    },
+    {
+      "key": "pushedReadChanges",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "pushedReadPresented",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "poppedImmediateValues",
+      "kind": "value",
+      "value": {
+        "host": false,
+        "pushed": false,
+        "root": false
+      }
+    },
+    {
+      "key": "poppedImmediateReadings",
+      "kind": "value",
+      "value": {
+        "host": [false],
+        "pushed": [false],
+        "root": [false]
+      }
+    },
+    {
+      "key": "poppedImmediateChanges",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "poppedImmediatePresented",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "poppedValues",
+      "kind": "value",
+      "value": {
+        "host": false,
+        "pushed": false,
+        "root": false
+      }
+    },
+    {
+      "key": "poppedReadings",
+      "kind": "value",
+      "value": {
+        "host": [false],
+        "pushed": [false],
+        "root": [false]
+      }
+    },
+    {
+      "key": "poppedChanges",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "poppedPresented",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "poppedReadImmediateValues",
+      "kind": "value",
+      "value": {
+        "host": false,
+        "pushed": false,
+        "root": false
+      }
+    },
+    {
+      "key": "poppedReadImmediateReadings",
+      "kind": "value",
+      "value": {
+        "host": [false],
+        "pushed": [false],
+        "root": [false]
+      }
+    },
+    {
+      "key": "poppedReadImmediateChanges",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "poppedReadImmediatePresented",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "poppedReadValues",
+      "kind": "value",
+      "value": {
+        "host": false,
+        "pushed": false,
+        "root": false
+      }
+    },
+    {
+      "key": "poppedReadReadings",
+      "kind": "value",
+      "value": {
+        "host": [false],
+        "pushed": [false],
+        "root": [false]
+      }
+    },
+    {
+      "key": "poppedReadChanges",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "poppedReadPresented",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "writes",
+      "kind": "value",
+      "value": []
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "577b116ebde3a525e2f11e125fef5d7f93e956cfb348c72600718d92e715bf14"
+}
