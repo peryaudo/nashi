@@ -62,4 +62,3 @@ line is gone. A completed milestone is one line under "Completed milestones". Ot
 
 ## M6 Harness
 
-- [ ] fix harness/hook-tests-own-state -- No test under `harness/tests/` that runs `.claude/hooks/pretool.py`, directly or through another program, writes a refusal into the event record of the checkout or of the item that runs it: each gives the hook a state directory of its own, as `Guard` in `harness/tests/test_app_recording.py` does not, and a test shows with a session, an item and a state directory set in the environment, as a worker has them, that the event file there stays as it was; what the tests assert about refusals stays.
