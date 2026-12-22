@@ -37,3 +37,5 @@ that import `CoreFoundation`, scoped or whole.
 | `ImageIO/ImageDestination` | 390 | 0 | 0 | `CGImageDestination` |
 | `ImageIO/ImageSource` | 288 | 288 | 11 | the source's count, property and thumbnail functions |
 | `UIKit/UIImageView` | 32 | 31 | 31 | `contentHuggingPriority` |
+
+- Review finding open, not verified against the oracle: `Sources/CoreFoundation/CoreFoundation.swift`:65: CFGetTypeID given a value typed CFString, CFDictionary or CFURL directly, without `as CFTypeRef`: whether it compiles on the target.
