@@ -76,3 +76,5 @@ Each needs a changed or new probe and an oracle answer. The item's goal admits n
   `gAMA` and `cHRM`. They would say why only the mask reads back a `ProfileName`.
 - PNG written with an Author and a Copyright text: the chunk types and the text chunk keywords. They
   would say what carries the IPTC `Byline` and `CopyrightNotice`.
+- Review finding open, not verified against the oracle: `Sources/ImageIO/ImageDestination.swift`:145: CGImageDestinationFinalize of a PNG sequence whose images have the same size but different color spaces (sRGB and Display P3): the colors of the later frames.
+- Review finding open, not verified against the oracle: `Sources/ImageIO/ImageDestination.swift`:490: kCGImageDestinationImageMaxPixelSize with very large values (tens of thousands and above) on a small image: whether finalize succeeds and what size is written.
