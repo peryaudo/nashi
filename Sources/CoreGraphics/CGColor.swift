@@ -211,7 +211,9 @@ public final class CGColor: @unchecked Sendable, Hashable {
         }
         let fromP3 = space.name == CGColorSpace.displayP3
         let toP3 = destination.name == CGColorSpace.displayP3
+        // A conversion into linear generic RGB from another space is not recorded.
         guard space.converts || fromP3, destination.converts || toP3,
+              destination != CGColorSpace.linearGenericRGB,
               [CGColorSpaceModel.rgb, .monochrome].contains(space.model),
               [CGColorSpaceModel.rgb, .monochrome].contains(destination.model) else {
             nashiUnimplemented("CGColor.converted(to:intent:options:)")
@@ -248,7 +250,7 @@ public final class CGColor: @unchecked Sendable, Hashable {
         if fromP3 { channels = Self.apply(Self.p3ToSRGB, channels) }
         if sourceGray && !destinationGray {
             channels = Array(repeating: channels[0], count: 3)
-        } else if space == CGColorSpace.genericRGB && !destinationGray {
+        } else if space == CGColorSpace.linearGenericRGB || space == CGColorSpace.genericRGB && !destinationGray {
             channels = Self.fromGenericRGB(channels)
         }
         if space == CGColorSpace.genericRGB && destinationGray {

@@ -156,11 +156,22 @@ last three rows) and the largest difference relative to the oracle's value.
 | `linear_rgb_to_generic_rgb_red` | 17 | `2.outputBits` | `3fcb0be780000000` | `3fcb0be760000000` | 1e-07 |
 | `linear_srgb_decode` | 116 | `0.outputBits` | `3faa0c6dc0000000` | `3faa0c6de0000000` | 4e-07 |
 
+## Linear generic RGB
+
+`kCGColorSpaceGenericRGBLinear` converts as a source: its components go through the generic RGB
+matrix with no transfer curve. One golden records it, `icc_color_roundtrip_2` of
+`CoreGraphics/ColorSpaces`, for (0.2, 0.4, 0.6, 1) into sRGB: the oracle gives (0.479634, 0.666693,
+0.798431, 1.0) and this rule about (0.47909, 0.66708, 0.79830, 1.0), inside the 1/255 tolerance of a
+color but with other digits. That probe still fails on the target, at its later `acescgLinear` and
+`adobeRGB1998` conversions.
+
 ## Open: not recorded
 
-- `kCGColorSpaceGenericRGBLinear` as a source or destination: no golden converts to or from it, and
-  the target traps. A probe would convert primaries, mixed colors and a ramp below 1/32 between it and
-  generic RGB, sRGB and extended linear sRGB.
+- `kCGColorSpaceGenericRGBLinear` into other destinations than sRGB, gray ones included: the target
+  applies the matrix and then the destination's rule. A probe would convert primaries, mixed colors
+  and a ramp below 1/32 into generic RGB, gray spaces and extended linear sRGB; the last would also
+  give the space's own matrix.
+- `kCGColorSpaceGenericRGBLinear` as the destination of another space: the target traps.
 - The bounded `kCGColorSpaceLinearSRGB` and `kCGColorSpaceLinearGray`: no golden converts to or from
   them. The target applies the rules of their extended spaces and clips to 0 to 1. A probe would
   convert components inside and outside that range both ways.

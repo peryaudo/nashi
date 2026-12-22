@@ -803,3 +803,12 @@ powers through a `Float` logarithm and exponential (base 2 and e), `powf` and a 
 power, on a divided, multiplied or fused offset and scale, leave at least one value 2.6e-6 off.
 Later statements here that name `docs/known-gaps.md` for this area mean
 `docs/known-gaps/CoreGraphics/CGColor.md`.
+
+`kCGColorSpaceGenericRGBLinear` has generic RGB's colorimetry with a linear transfer function
+(`docs/spec/CoreGraphics/ColorSpaces.md`). As a source it goes through the generic RGB matrix.
+`CoreGraphics/ColorSpaces/icc_color_roundtrip_2` records its conversion of (0.2, 0.4, 0.6, 1) into
+sRGB, which this agrees with to the tolerance for colors and not in every digit.
+
+Not probed: that source into any destination but sRGB, and any other source into it. Primaries,
+mixed colors and a low ramp into generic RGB, gray and extended linear spaces, and into linear
+generic RGB from them, would settle both.

@@ -104,7 +104,7 @@ private struct Definition {
             space("DCIP3") { $0.wide = true },
             space("ROMMRGB") { $0.wide = true },
             space("GenericRGB") { $0.profileVersion = 2; $0.converts = true },
-            space("GenericRGBLinear") { $0.profileVersion = 2 },
+            space("GenericRGBLinear") { $0.linear = true; $0.profileVersion = 2; $0.converts = true },
             space("GenericGray", .monochrome) { $0.profileVersion = 2; $0.converts = true },
             space("GenericCMYK", .cmyk, .none) { $0.profileVersion = 2 },
             space("GenericXYZ", .XYZ, .none) { $0.extended = true; $0.profileVersion = 2 },
@@ -153,6 +153,7 @@ public final class CGColorSpace: @unchecked Sendable, Hashable, SharedInstanceIn
     fileprivate static let deviceCMYK = system("kCGColorSpaceDeviceCMYK")
     static let genericRGB = system("kCGColorSpaceGenericRGB")
     static let genericGray = system("kCGColorSpaceGenericGray")
+    static let linearGenericRGB = system("kCGColorSpaceGenericRGBLinear")
 
     public convenience init?(name: CFString) {
         guard let space = Self.systemSpaces[name] else { return nil }
