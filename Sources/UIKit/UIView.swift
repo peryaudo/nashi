@@ -93,6 +93,7 @@ open class UIView: UIResponder, @preconcurrency NSCoding {
     }
     private let backingLayer: CALayer
     private var ownTint: UIColor?
+    private var ownTintAdjustment = UIView.TintAdjustmentMode.automatic
     private var layoutPending = true
     private var cachedSubviews: [UIView]?
     private weak var attachedWindow: UIWindow?
@@ -301,9 +302,21 @@ open class UIView: UIResponder, @preconcurrency NSCoding {
     open var tintColor: UIColor! {
         get {
             if reportsNilTint { return nil }
+            // The adjustment mode dims once, whether or not a sheet also covers the view.
+            if tintAdjustmentMode == .dimmed {
+                guard let color = undimmedTint else { return nil }
+                return Self.adjustmentDimmed(color)
+            }
             if let ownTint { return isTintDimmed ? dimmed(ownTint) : ownTint }
-            if let parent = superview, let inherited = parent.tintColor {
-                return dimsTintForSheet && !parent.isTintDimmed ? dimmed(inherited) : inherited
+            if let parent = superview {
+                // A child that leaves a dimmed mode reads the color below the parent's dimming.
+                if parent.tintAdjustmentMode == .dimmed {
+                    let color = parent.undimmedTint ?? Self.defaultTint
+                    return isTintDimmed ? dimmed(color) : color
+                }
+                if let inherited = parent.tintColor {
+                    return dimsTintForSheet && !parent.isTintDimmed ? dimmed(inherited) : inherited
+                }
             }
             if superview == nil && self is UIWindow { return nil }
             return isTintDimmed ? dimmed(Self.defaultTint) : Self.defaultTint
@@ -317,6 +330,23 @@ open class UIView: UIResponder, @preconcurrency NSCoding {
     private func notifySubtreeTintChange() {
         tintColorDidChange()
         for child in subviews { child.notifySubtreeTintChange() }
+    }
+    private var undimmedTint: UIColor? {
+        if reportsNilTint { return nil }
+        if let ownTint { return ownTint }
+        if let superview { return superview.undimmedTint }
+        return self is UIWindow ? nil : Self.defaultTint
+    }
+    // UIImageView Q27: the gray of the color, at four fifths of its alpha.
+    private static func adjustmentDimmed(_ color: UIColor) -> UIColor {
+        guard let space = CGColorSpace(name: CGColorSpace.genericGrayGamma2_2),
+              let gray = color.cgColor.converted(to: space, intent: .defaultIntent, options: nil)?.components,
+              gray.count == 2 else { nashiUnimplemented("UIView.tintColor dimmed") }
+        return UIColor(white: gray[0], alpha: gray[1] * 0.8)
+    }
+    private func notifyTintAdjustmentChange() {
+        tintColorDidChange()
+        for child in subviews where child.ownTintAdjustment == .automatic { child.notifyTintAdjustmentChange() }
     }
     private func notifyTintChange() {
         tintColorDidChange()
@@ -636,8 +666,15 @@ open class UIView: UIResponder, @preconcurrency NSCoding {
         }
     }
     open var tintAdjustmentMode: UIView.TintAdjustmentMode {
-        get { nashiUnimplemented("UIView.tintAdjustmentMode") }
-        set { nashiUnimplemented("UIView.tintAdjustmentMode") }
+        get {
+            if ownTintAdjustment != .automatic { return ownTintAdjustment }
+            return superview?.tintAdjustmentMode ?? .normal
+        }
+        set {
+            let previous = tintAdjustmentMode
+            ownTintAdjustment = newValue
+            if previous != tintAdjustmentMode { notifyTintAdjustmentChange() }
+        }
     }
     private var clearsContext = true
     open var clearsContextBeforeDrawing: Bool {
@@ -916,6 +953,7 @@ open class UIView: UIResponder, @preconcurrency NSCoding {
         }
         if afterUpdates { layoutIfNeeded() }
         guard !bounds.isEmpty else { nashiUnimplemented("UIView.drawHierarchy(in:afterScreenUpdates:)") }
+        requireStillImages()
         context.saveGState()
         context.translateBy(x: rect.minX, y: rect.minY)
         context.scaleBy(x: rect.width / bounds.width, y: rect.height / bounds.height)
@@ -923,6 +961,14 @@ open class UIView: UIResponder, @preconcurrency NSCoding {
         layer.render(in: context)
         context.restoreGState()
         return true
+    }
+    // UIImageView Q36: rendering a layer shows its model values, not the frames on screen.
+    internal func requireStillImages() {
+        guard !isHidden else { return }
+        if let image = self as? UIImageView, image.showsAnimationFrames {
+            nashiUnimplemented("UIImageView animation playback")
+        }
+        for child in subviews { child.requireStillImages() }
     }
     open func endEditing(_ force: Bool) -> Bool { nashiUnimplemented("UIView.endEditing(_:)") }
     open var accessibilityIgnoresInvertColors: Bool {

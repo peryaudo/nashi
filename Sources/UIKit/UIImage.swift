@@ -63,7 +63,15 @@ open class UIImage: NSObject, NSSecureCoding, NSItemProviderReading, NSItemProvi
     open class func object(withItemProviderData data: Data, typeIdentifier: String) throws -> Self { nashiUnimplemented("UIImage.object(withItemProviderData:typeIdentifier:)") }
     open func loadData(withTypeIdentifier typeIdentifier: String, forItemProviderCompletionHandler completionHandler: @escaping @Sendable (Data?, (any Error)?) -> Void) -> Progress? { nashiUnimplemented("UIImage.loadData(withTypeIdentifier:forItemProviderCompletionHandler:)") }
     open class func animatedImageNamed(_ name: String, duration: TimeInterval) -> UIImage? { nashiUnimplemented("UIImage.animatedImageNamed(_:duration:)") }
-    open class func animatedImage(with images: [UIImage], duration: TimeInterval) -> UIImage? { nashiUnimplemented("UIImage.animatedImage(with:duration:)") }
+    open class func animatedImage(with images: [UIImage], duration: TimeInterval) -> UIImage? {
+        guard let first = images.first, first.frames == nil else { nashiUnimplemented("UIImage.animatedImage(with:duration:)") }
+        let image = UIImage(backing: first.backing, scale: first.storedScale, orientation: first.orientation, mode: first.mode, alignment: first.alignment, caps: first.storedCaps, resizingMode: first.storedResizingMode)
+        image.nashiTint = first.nashiTint
+        image.frames = images
+        // UIImageView.md Q37: a duration of zero stands for 1/30 of a second per image.
+        image.frameDuration = duration > 0 ? duration : TimeInterval(images.count) / 30
+        return image
+    }
     open class func animatedResizableImageNamed(_ name: String, capInsets: UIEdgeInsets, duration: TimeInterval) -> UIImage? { nashiUnimplemented("UIImage.animatedResizableImageNamed(_:capInsets:duration:)") }
     open class func animatedResizableImageNamed(_ name: String, capInsets: UIEdgeInsets, resizingMode: ResizingMode, duration: TimeInterval) -> UIImage? { nashiUnimplemented("UIImage.animatedResizableImageNamed(_:capInsets:resizingMode:duration:)") }
     open func preparingForDisplay() -> UIImage? { nashiUnimplemented("UIImage.preparingForDisplay()") }
@@ -98,6 +106,11 @@ open class UIImage: NSObject, NSSecureCoding, NSItemProviderReading, NSItemProvi
     private let alignment: UIEdgeInsets
     private let storedCaps: UIEdgeInsets
     private let storedResizingMode: ResizingMode
+    // UIImageView.md Q28: a tinted image keeps its backing and is tinted when drawn.
+    private(set) var nashiTint: UIColor?
+    // UIImageView.md Q37: an animated image keeps its frames and shows the first.
+    private var frames: [UIImage]?
+    private var frameDuration: TimeInterval = 0
 
     public override init() {
         backing = nil
@@ -201,10 +214,10 @@ open class UIImage: NSObject, NSSecureCoding, NSItemProviderReading, NSItemProvi
     open var capInsets: UIEdgeInsets { storedCaps }
     open var resizingMode: ResizingMode { storedResizingMode }
     open var alignmentRectInsets: UIEdgeInsets { alignment }
-    // docs/spec/UIKit/UIImage.md, D29 and U10: supported bitmap images have no animations.
-    open var images: [UIImage]? { nil }
-    // docs/spec/UIKit/UIImage.md, D29 and U10.
-    open var duration: TimeInterval { 0 }
+    // UIImage.md, D29 and U10; UIImageView.md Q37.
+    open var images: [UIImage]? { frames }
+    // UIImage.md, D29 and U10; UIImageView.md Q37.
+    open var duration: TimeInterval { frameDuration }
     // docs/spec/UIKit/UIImage.md, D29 and U10: bitmap rather than symbol backing.
     open var isSymbolImage: Bool { false }
     // docs/spec/UIKit/UIImage.md, U2 and U10.
@@ -216,10 +229,22 @@ open class UIImage: NSObject, NSSecureCoding, NSItemProviderReading, NSItemProvi
 
     open override func isEqual(_ object: Any?) -> Bool {
         guard let other = object as? UIImage else { return false }
-        return self === other || (backing === other.backing && storedScale == other.storedScale && orientation == other.orientation && mode == other.mode && alignment == other.alignment && storedCaps == other.storedCaps && storedResizingMode == other.storedResizingMode)
+        return self === other || (backing === other.backing && storedScale == other.storedScale && orientation == other.orientation && mode == other.mode && alignment == other.alignment && storedCaps == other.storedCaps && storedResizingMode == other.storedResizingMode && nashiTint == other.nashiTint && frameDuration == other.frameDuration && frames == other.frames)
     }
 
     open override var hash: Int { backing.map { ObjectIdentifier($0).hashValue } ?? 0 }
+
+    private func derived(_ member: String, orientation: Orientation? = nil, mode: RenderingMode? = nil,
+                         alignment: UIEdgeInsets? = nil, caps: UIEdgeInsets? = nil,
+                         resizingMode: ResizingMode? = nil) -> UIImage {
+        // What a copy of an animated image keeps of its frames has not been observed.
+        guard frames == nil else { nashiUnimplemented(member) }
+        let image = UIImage(backing: backing, scale: storedScale, orientation: orientation ?? self.orientation,
+                            mode: mode ?? self.mode, alignment: alignment ?? self.alignment,
+                            caps: caps ?? storedCaps, resizingMode: resizingMode ?? storedResizingMode)
+        image.nashiTint = nashiTint
+        return image
+    }
 
     open var imageRendererFormat: UIGraphicsImageRendererFormat {
         let opaque: Bool
@@ -231,21 +256,29 @@ open class UIImage: NSObject, NSSecureCoding, NSItemProviderReading, NSItemProvi
     }
     open func withRenderingMode(_ renderingMode: RenderingMode) -> UIImage {
         if mode == renderingMode { return self }
-        return UIImage(backing: backing, scale: storedScale, orientation: orientation, mode: renderingMode, alignment: alignment, caps: storedCaps, resizingMode: storedResizingMode)
+        return derived("UIImage.withRenderingMode(_:)", mode: renderingMode)
     }
-    open func withTintColor(_ color: UIColor) -> UIImage { nashiUnimplemented("UIImage.withTintColor(_:)") }
-    open func withTintColor(_ color: UIColor, renderingMode: RenderingMode) -> UIImage { nashiUnimplemented("UIImage.withTintColor(_:renderingMode:)") }
+    // UIImage.md D15; UIImageView.md Q28.
+    open func withTintColor(_ color: UIColor) -> UIImage {
+        let image = derived("UIImage.withTintColor(_:)")
+        image.nashiTint = color
+        return image
+    }
+    open func withTintColor(_ color: UIColor, renderingMode: RenderingMode) -> UIImage {
+        let image = derived("UIImage.withTintColor(_:renderingMode:)", mode: renderingMode)
+        image.nashiTint = color
+        return image
+    }
     open func resizableImage(withCapInsets capInsets: UIEdgeInsets) -> UIImage { resizableImage(withCapInsets: capInsets, resizingMode: .tile) }
     open func resizableImage(withCapInsets capInsets: UIEdgeInsets, resizingMode: ResizingMode) -> UIImage {
-        UIImage(backing: backing, scale: storedScale, orientation: orientation, mode: mode,
-                alignment: alignment, caps: capInsets, resizingMode: resizingMode)
+        derived("UIImage.resizableImage(withCapInsets:resizingMode:)", caps: capInsets, resizingMode: resizingMode)
     }
     open func withAlignmentRectInsets(_ alignmentInsets: UIEdgeInsets) -> UIImage {
-        UIImage(backing: backing, scale: storedScale, orientation: orientation, mode: mode, alignment: alignmentInsets, caps: storedCaps, resizingMode: storedResizingMode)
+        derived("UIImage.withAlignmentRectInsets(_:)", alignment: alignmentInsets)
     }
     open func withHorizontallyFlippedOrientation() -> UIImage {
         let flipped = Orientation(rawValue: orientation.rawValue ^ 4)!
-        return UIImage(backing: backing, scale: storedScale, orientation: flipped, mode: mode, alignment: alignment, caps: storedCaps, resizingMode: storedResizingMode)
+        return derived("UIImage.withHorizontallyFlippedOrientation()", orientation: flipped)
     }
     open func draw(at point: CGPoint) { nashiUnimplemented("UIImage.draw(at:)") }
     open func draw(at point: CGPoint, blendMode: CGBlendMode, alpha: CGFloat) { nashiUnimplemented("UIImage.draw(at:blendMode:alpha:)") }

@@ -477,7 +477,7 @@ relying solely on the layer renderer.
 
 The public compile and behavior goldens are committed for the simulator, including the
 additional observations in Q8, Q11, Q14, Q33, Q34 and Q37. The target judge reported
-100/135 PASS, with 19 FAIL and 16 TRAP, as detailed in the known-gaps memo.
+116/135 PASS, with 19 FAIL, as detailed in the known-gaps memo.
 Both dynamic range property compile probes pass with unimplemented accessors; neither
 records a runtime range value.
 
@@ -616,8 +616,51 @@ of a band in a zero-center image are unsupported.
   simulator's internal arithmetic. The target judge passed all three signed sweeps,
   both earlier impulse probes, `reduction_filtering` and `reduction_mixed_alpha`.
 
+### Tinting on the target
+
+- A template takes the view's tint when it is drawn and the layer keeps the image's own
+  CGImage (Q24–Q26, `tint_samples_alwaysTemplate`, `shown_window_template`). The tint
+  replaces the color of each pixel, and its alpha multiplies the image's.
+- An image from `withTintColor` keeps its CGImage and its tint ([UIImage](UIImage.md)
+  U28–U32). An image view draws that tint, except for a template, which takes the view's
+  tint instead (Q28, `tinted_copy`). This differs from what drawing the image gives
+  ([UIImage](UIImage.md) U28).
+- A dimmed tint is read as the gray of the color in gamma 2.2 gray, the conversion of
+  `CoreGraphics/CGColor`, at four fifths of its alpha. `tint_samples_alwaysTemplate`
+  records one input, (0.2, 0.4, 0.8, 0.5), as premultiplied gray 42/255 at alpha 102/255.
+  That the rule holds for other colors is an inference.
+- `tintAdjustmentMode` reads the inherited mode while automatic, and normal at the top
+  [Vtint]. A change calls `tintColorDidChange()`.
+
+### Animation on the target
+
+- Q34–Q35: `startAnimating()` starts when the array for the highlight state is not nil,
+  even when empty. Highlighted, that is `highlightedAnimationImages`, or the ordinary
+  array when both highlighted properties are nil (D6). Setting either array, the duration
+  or the repeat count, and a change of highlight, stop the animation.
+- Q36 (`animation_model_pixels`) contradicts D4 and D7 for the model layer: it keeps the
+  still image before, during and after the animation, and `render(in:)` draws that.
+  The target draws no frames. `drawHierarchy` and the session screenshot trap when a
+  visible image view would be showing frames that differ from its layer.
+- A finite repeat count ends the animation after that many durations on the run loop's
+  timers [count] [run].
+- Q37: an animated image keeps its frames, reports duration 1/30 per frame for a
+  duration of zero, and otherwise reads as its first frame.
+
 ### Not probed
 
+- Dimmed tints other than the one above: opaque primaries, black and white under
+  `.dimmed`, read through `tintColor` and as template samples, would settle the rule.
+- Which array `startAnimating()` uses when highlighted with `highlightedImage` set and
+  only `animationImages` (the target does not start); whether setting
+  `highlightedAnimationImages`, or a property to the value it has, stops an animation.
+  Each takes one `isAnimating` reading.
+- `isAnimating` after a finite repeat count has run out: a probe turning the run loop
+  past `animationRepeatCount` durations.
+- An animated image with frames that differ: its `cgImage`, `scale` and `renderingMode`,
+  and the view's layer contents. The target gives the first frame's. A negative or
+  non-finite duration (the target takes a duration that is not positive as zero), an empty
+  array of frames (the target traps), and copies of an animated image (the target traps).
 - Interpolated reduction to a destination axis smaller than two pixels (which the
   target rejects).
 - A resizable image in a view smaller than its caps, or caps on an oriented image.

@@ -275,7 +275,7 @@ open class CALayer: NSObject, NSSecureCoding {
     }
     package var contentsOrientation = CGAffineTransform.identity
     package var contentsSwapsAxes = false
-    package var contentsUsesTemplate = false
+    package var contentsTint: (() -> CGColor)?
     package var contentsCapInsets = CGRect.zero
     package var contentsCapCenter: CGRect?
     package var displaysAssignedContents = false
@@ -471,7 +471,7 @@ open class CALayer: NSObject, NSSecureCoding {
     }
 
     private func renderContents(in ctx: CGContext) {
-        guard let image = contents as? CGImage,
+        guard var image = contents as? CGImage,
               bounds.width.isFinite, bounds.height.isFinite, !bounds.isEmpty else { return }
         let unit = CGRect(x: 0, y: 0, width: 1, height: 1)
         // LayerContents U13, U14, U17: empty crop or zero scale is clear;
@@ -483,10 +483,11 @@ open class CALayer: NSObject, NSSecureCoding {
         // crop and center rectangles choose the parts.
         let crop = contentsRect.standardized
         let parts = caps == .zero && (crop != unit || contentsCenter != unit)
-        guard !contentsUsesTemplate, parts || (crop == unit && contentsCenter == (contentsCapCenter ?? unit)),
+        guard parts || (crop == unit && contentsCenter == (contentsCapCenter ?? unit)),
               !parts || (contentsOrientation.isIdentity && !contentsSwapsAxes),
               [crop.minX, crop.minY, crop.width, crop.height].allSatisfy({ $0.isFinite })
         else { nashiUnimplemented("CALayer.render(in:)") }
+        if let contentsTint { image = nashiTintedImage(image, color: contentsTint()) }
         let scale = contentsScale < 0 ? 1 : contentsScale
         var size = CGSize(width: crop.width * CGFloat(image.width) / scale,
                           height: crop.height * CGFloat(image.height) / scale)

@@ -7,46 +7,33 @@ https://developer.apple.com/documentation/uikit/uiimageview lists (read 2026-12-
 
 ## Target run
 
-The area is on the target. On 2026-12-20 `make build` succeeded with zero errors and
-warnings. With the refreshed probes and goldens, `make conform FILTER=UIKit/UIImageView`
-exited 2 and reported `100/135 PASS (19 FAIL, 16 TRAP)`.
-The following nonpassing probes are grouped
-by the actual target result, with oracle answers cited from the area memo.
+The area is on the target. On 2026-12-22 `make build` succeeded with zero errors and
+warnings, and `make conform FILTER=UIKit/UIImageView` reported `116/135 PASS (19 FAIL)`.
+The nonpassing probes follow, grouped by cause. Oracle answers are cited from the area memo.
 
-### Deferred animation
+### Probes that import CoreFoundation
 
-`UIImage.animatedImage(with:duration:)` traps on the target:
+The target has no CoreFoundation module. These probes import it unconditionally, to test
+`layer.contents` with `CFGetTypeID`; the passing layer recorders guard the import with
+`#if canImport(Darwin)` and use `as? CGImage` elsewhere.
 
-- `animated_distinct_frame_values`
-- `animated_image_values`
+- `animated_image_in_window`
+- `animation_model_pixels`
+- `cap_template`
+- `shown_window_template`
+- `tint_samples_alwaysOriginal`
+- `tint_samples_alwaysTemplate`
+- `tint_samples_automatic`
 
-The oracle preserves the animated image identity and reports a still view's values, with
-32×16 sizing (Q37). The distinct-frame probe also records both frame identities and durations
-1 and 0.066667.
+The behavior they record is implemented (memo, "Tinting on the target" and "Animation on
+the target"); the unit test `testImageViewTintsTemplatesAndTracksAnimationState` holds the
+tint values and the animation state.
 
-The animation lifecycle APIs `UIImageView.startAnimating()`, `stopAnimating()` and
-`isAnimating` trap as unimplemented:
+### Not matched
 
-- `animation_change_array`
-- `animation_change_duration`
-- `animation_change_highlight`
-- `animation_change_image`
-- `animation_change_repeat`
-- `animation_size_selection`
-- `animation_sizes`
-- `animation_start_stop`
-- `highlighted_animation`
-- `shown_window_animation`
-- `window_animation_array_states`
-
-The oracle reports true after starting with a selected array, including an empty one, and
-false after stopping. Changing array, duration, repeat or highlight stops animation; changing
-the still image does not. The first applicable array image determines sizing (Q8, Q34–Q35).
-The target implements property storage and sizing, but has no animation playback.
-
-`animated_image_in_window` and `animation_model_pixels` fail to compile because their layer
-recorders import the absent CoreFoundation module. Oracle Q36–Q37 records the model image
-and contents identity before, during and after animation, and animated UIImage view values.
+- Animation frames are not drawn. The model layer keeps the still image (Q36), and no
+  probe observes on-screen playback. `drawHierarchy` and the session screenshot trap when
+  frames that differ from the layer would show.
 
 ### Symbol and range declarations
 
@@ -70,21 +57,8 @@ and fails the warning-free module build. Both `compile_UIImageView_imageDynamicR
 remain deferred.
 
 `mode_sizes` records 32×16 for all modes and after symbol configuration (Q8). The target
-cannot compile `UIImage.SymbolConfiguration(pointSize:)`.
-
-### Tint and hierarchy rendering
-
-- `cap_template`, `shown_window_template`, `tint_samples_alwaysTemplate`,
-  `tint_samples_alwaysOriginal`, `tint_samples_automatic`: target compilation fails at
-  `import CoreFoundation`. The oracle records original CGImage identity and center for
-  cap images, tint multiplied by template alpha, and unchanged automatic/original colors
-  (Q24–Q29).
-- `highlight_template`: oracle uses blue tint on highlighted T (Q29); target traps in
-  `CALayer.render(in:)` for template contents.
-- `tinted_copy`: oracle records red original and blue template pixels with preserved
-  alpha (Q28); target traps in `UIImage.withTintColor(_:renderingMode:)`.
-- `hierarchy_tint_highlight`: oracle records unchanged highlighted A and tinted template
-  pixels (Q21, Q26); target traps in `UIGraphicsImageRenderer.init(size:format:)`.
+cannot compile `UIImage.SymbolConfiguration(pointSize:)`: `api-docs/UIKit.json` lists the
+class and none of its initializers.
 
 ### Missing prerequisites in other areas
 
@@ -104,19 +78,6 @@ cannot compile `UIImage.SymbolConfiguration(pointSize:)`.
 - `defaults`: Q2 records the empty view and layer defaults, including priorities. The
   corrected recorder compiles its image type checks but the target lacks the layout priority
   type and `contentHuggingPriority(for:)` and `contentCompressionResistancePriority(for:)`.
-
-The corrected `fractional_filtering` probe passed before the review fixes. The earlier clear
-pixels came from an image view whose convenience initializer did not publish the image to
-its layer. The recorder sets the view frame before rendering on both platforms. The initializer
-now explicitly updates layer contents, independent of property observers.
-
-The corrected ordinary layer recorders now compile and pass, including image assignment,
-content modes, cap insets, all eight orientations and highlight transitions. All thirteen
-mode sample probes, the five scaled mode sample probes, fractional magnification, overflow,
-ordinary highlight and sizing probes passed, as did `highlight_replacement`. Both
-reduction impulse probes, the three signed impulse probes, `reduction_filtering`,
-and `reduction_mixed_alpha` also passed.
-Non-finite animation-duration value probes also passed.
 
 ## Entries without specified behavior
 
@@ -148,14 +109,14 @@ types of the Symbols framework.
   on-screen playback undecided.
 - State restoration, accessibility traits and Interface Builder attributes, which the class page describes.
 
-## Open for UIKit/UIImageViewRemainder
+## Behavior without an observation
 
-- Exact coefficient rounding and phase boundaries of the bitmap reduction filter beyond the
-  signed impulse and mixed scaling observations in Q13.
-- Interpolated reductions to less than two destination pixels, which the target rejects.
-- Zero-width cap centers at outer source edges, reduction of zero-center bands, fractional or
-  overlapping source caps, and oriented cap placement. The current implementation's supported
-  cap geometry and natural-scale roundoff handling are described in the target cap boundary
-  section of the spec memo.
-- The animation and tint layer recorders that import CoreFoundation can use the conditional
-  CGImage cast already used by the ordinary layer recorders when their coverage is revisited.
+- Reduction filter: coefficient rounding and phase boundaries are inferred from the Q13
+  impulse, periodic and mixed scaling goldens. No golden separates further candidates.
+- Interpolated reduction of an axis to less than two destination pixels traps: the
+  inferred model aligns the first and last pixel centers, which needs two, and no golden
+  records such a reduction.
+- Caps: a zero-width center at an outer source edge, reduction of a zero-center image,
+  overlapping, negative or fractional source-pixel caps, and caps on an oriented image
+  trap. No golden records their pixels.
+- The cases under "Not probed" in the memo for tint and animation.

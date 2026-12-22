@@ -12,7 +12,14 @@ open class UIImageView: UIView {
     open var image: UIImage? { didSet { updateContents() } }
     open var highlightedImage: UIImage?
     internal override var accessibilityDefaults: AccessibilityDefaults { AccessibilityDefaults(traits: .image) }
-    open var isHighlighted = false { didSet { if oldValue != isHighlighted { updateContents() } } }
+    open var isHighlighted = false {
+        didSet {
+            if oldValue != isHighlighted {
+                endAnimation()
+                updateContents()
+            }
+        }
+    }
 
     public convenience init(image: UIImage?) { self.init(image: image, highlightedImage: nil) }
     public convenience init(image: UIImage?, highlightedImage: UIImage?) {
@@ -25,7 +32,7 @@ open class UIImageView: UIView {
     private func updateContents() {
         let shown = isHighlighted ? highlightedImage ?? image : image
         layer.contents = shown?.cgImage
-        layer.contentsUsesTemplate = shown?.renderingMode == .alwaysTemplate
+        updateTint(shown)
         layer.isOpaque = shown?.cgImage == nil
         if let shown, shown.cgImage != nil {
             layer.contentsScale = shown.scale
@@ -60,15 +67,67 @@ open class UIImageView: UIView {
         }
     }
 
+    // UIImageView Q24–Q28: a template takes the view's tint of the moment it is
+    // drawn, even when the image carries its own; any other image keeps its own.
+    private func updateTint(_ shown: UIImage?) {
+        if shown?.renderingMode == .alwaysTemplate {
+            layer.contentsTint = { [weak self] in
+                nonisolated(unsafe) var color: CGColor?
+                MainActor.assumeIsolated { color = self?.tintColor?.cgColor }
+                guard let color else { nashiUnimplemented("UIImageView.tintColor") }
+                return color
+            }
+        } else if let tint = shown?.nashiTint {
+            layer.contentsTint = { tint.cgColor }
+        } else {
+            layer.contentsTint = nil
+        }
+    }
+
     internal var sizingImage: UIImage? { animationImages?.first ?? highlightedAnimationImages?.first ?? image ?? highlightedImage }
 
-    open var animationImages: [UIImage]?
-    open var highlightedAnimationImages: [UIImage]?
-    open var animationDuration: TimeInterval = 0
-    open var animationRepeatCount: Int = 0
-    open var isAnimating: Bool { nashiUnimplemented("UIImageView.isAnimating") }
-    open func startAnimating() { nashiUnimplemented("UIImageView.startAnimating()") }
-    open func stopAnimating() { nashiUnimplemented("UIImageView.stopAnimating()") }
+    // UIImageView Q32–Q36: a change of the arrays, the timing or the highlight
+    // stops the animation; the layer keeps the still image throughout.
+    open var animationImages: [UIImage]? { didSet { endAnimation() } }
+    open var highlightedAnimationImages: [UIImage]? { didSet { endAnimation() } }
+    open var animationDuration: TimeInterval = 0 { didSet { endAnimation() } }
+    open var animationRepeatCount: Int = 0 { didSet { endAnimation() } }
+    open private(set) var isAnimating = false
+    private var animationEnd: Timer?
+
+    // D4–D6: the array that the highlight state shows.
+    private var selectedAnimationImages: [UIImage]? {
+        guard isHighlighted else { return animationImages }
+        return highlightedAnimationImages ?? (highlightedImage == nil ? animationImages : nil)
+    }
+
+    open func startAnimating() {
+        guard let images = selectedAnimationImages else { return }
+        endAnimation()
+        isAnimating = true
+        guard animationRepeatCount > 0, !images.isEmpty else { return }
+        let cycle = animationDuration > 0 ? animationDuration : TimeInterval(images.count) / 30
+        let total = cycle * TimeInterval(animationRepeatCount)
+        guard total.isFinite else { return }
+        let timer = Timer(timeInterval: total, repeats: false) { [weak self] _ in
+            MainActor.assumeIsolated { self?.endAnimation() }
+        }
+        RunLoop.main.add(timer, forMode: .common)
+        animationEnd = timer
+    }
+    open func stopAnimating() { endAnimation() }
+    private func endAnimation() {
+        animationEnd?.invalidate()
+        animationEnd = nil
+        isAnimating = false
+    }
+    /// Whether the screen would show frames that the layer does not hold.
+    internal var showsAnimationFrames: Bool {
+        if isAnimating { return selectedAnimationImages?.isEmpty == false }
+        let shown = isHighlighted ? highlightedImage ?? image : image
+        return shown?.images?.contains { $0.cgImage !== shown?.cgImage } == true
+    }
+
     open var adjustsImageSizeForAccessibilityContentSizeCategory: Bool {
         get { nashiUnimplemented("UIImageView.adjustsImageSizeForAccessibilityContentSizeCategory") }
         set { nashiUnimplemented("UIImageView.adjustsImageSizeForAccessibilityContentSizeCategory") }

@@ -504,7 +504,9 @@ from Exif to UIKit orientation. The data initializer uses ImageIO's decoder, inc
 format support and limitations. For truncated JPEG input it additionally accepts the EOF-related
 scan warning, as in U8. Rendering mode copies, mirrored orientation and alignment insets preserve
 the backing (U13–U14, U26, U53–U54). The image renderer format uses the backing alpha format and
-scale (U49). Drawing, tinting, resizing and encoding operations are outside this slice.
+scale (U49). `withTintColor` keeps the backing and records the tint, which image views draw
+([UIImageView](UIImageView.md) Q28). `animatedImage(with:duration:)` keeps its frames
+([UIImageView](UIImageView.md) Q37). Drawing and encoding operations are outside this slice.
 
 ## Ended the process
 

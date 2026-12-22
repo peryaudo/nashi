@@ -1574,6 +1574,8 @@ private func nashiSetLayerGaussianBlur(_ layer: CALayer, _ radius: CGFloat, _ op
 
     fileprivate func drawImage(_ image: UIImage, in rect: CGRect) {
         guard !HiddenLayout.active, let host else { return }
+        // A SwiftUI template takes the foreground style, which this view does not carry.
+        guard image.renderingMode != .alwaysTemplate else { nashiUnimplemented("Image(uiImage:) template rendering") }
         let layer = UIImageView(image: image).layer
         let destination = drawingView ?? host
         layer.frame = destination.convert(rect, from: host.window)

@@ -20,7 +20,7 @@ remains outside the M6 construction slice.
   `traitCollection`.
 - Files: `init(contentsOfFile:)`.
 - Core Image: `init(ciImage:)`, `init(ciImage:scale:orientation:)`, `ciImage`.
-- Animations: `animatedImage(with:duration:)`, `animatedImageNamed(_:duration:)`,
+- Animations: `animatedImageNamed(_:duration:)`,
   `animatedResizableImageNamed(_:capInsets:duration:)`,
   `animatedResizableImageNamed(_:capInsets:resizingMode:duration:)`.
 - Preparation and thumbnails: `preparingForDisplay()`, `prepareForDisplay(completionHandler:)`,
@@ -72,10 +72,10 @@ absence of the JournalingSuggestions module, also observed in oracle request
 
 ## M6 target slice
 
-The target implements the construction and attribute APIs. Drawing, tinting, resizing and
+The target implements the construction, attribute, resizing and tint copy APIs. Drawing and
 encoding await their later implementations. The remaining public probes below are unedited and
 unskipped. The target judge (`make conform FILTER=UIKit/UIImage`) reported
-`public 166/268 PASS (21 FAIL, 81 TRAP)`. The truncated JPEG probe now reaches
+`public 168/268 PASS (23 FAIL, 77 TRAP)`. The truncated JPEG probe now reaches
 the unimplemented renderer initializer, as do the other mixed decode/drawing probes.
 IDs are relative to `UIKit/UIImage/`.
 

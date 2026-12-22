@@ -649,6 +649,79 @@ final class UIKitImportTests: XCTestCase {
         XCTAssertTrue(ran.silentSuccess, ran.everything)
     }
 
+    // UIImageView Q24–Q28 and Q33–Q37.
+    func testImageViewTintsTemplatesAndTracksAnimationState() throws {
+        let build = try ModuleBuild.made()
+        let source = """
+            import Foundation
+            import UIKit
+            @MainActor func verify() {
+                let data = Data([255, 0, 0, 255, 0, 51, 0, 51])
+                let image = CGImage(width: 2, height: 1, bitsPerComponent: 8, bitsPerPixel: 32,
+                                    bytesPerRow: 8, space: CGColorSpaceCreateDeviceRGB(),
+                                    bitmapInfo: CGBitmapInfo(rawValue: CGImageAlphaInfo.premultipliedLast.rawValue),
+                                    provider: CGDataProvider(data: data)!, decode: nil,
+                                    shouldInterpolate: false, intent: .defaultIntent)!
+                let bitmap = UIImage(cgImage: image)
+                let ctx = CGContext(data: nil, width: 2, height: 1, bitsPerComponent: 8,
+                                    bytesPerRow: 8, space: CGColorSpaceCreateDeviceRGB(),
+                                    bitmapInfo: CGImageAlphaInfo.premultipliedLast.rawValue)!
+                let pixels = ctx.data!.assumingMemoryBound(to: UInt8.self)
+                let view = UIImageView(image: bitmap.withRenderingMode(.alwaysTemplate))
+                func expect(_ expected: [UInt8], _ line: UInt = #line) {
+                    ctx.clear(CGRect(x: 0, y: 0, width: 2, height: 1))
+                    view.layer.render(in: ctx)
+                    let actual = Array(UnsafeBufferPointer(start: pixels, count: 8))
+                    precondition(actual == expected, "line \\(line): \\(actual)")
+                }
+                let tint = UIColor(red: 0.2, green: 0.4, blue: 0.8, alpha: 1)
+                view.tintColor = tint
+                expect([51, 102, 204, 255, 10, 20, 41, 51])
+                view.tintColor = tint.withAlphaComponent(0.5)
+                expect([26, 51, 102, 128, 5, 10, 20, 26])
+                view.tintAdjustmentMode = .dimmed
+                expect([42, 42, 42, 102, 8, 8, 8, 20])
+                view.tintAdjustmentMode = .automatic
+                view.tintColor = .blue
+                view.image = bitmap.withTintColor(.red, renderingMode: .alwaysOriginal)
+                expect([255, 0, 0, 255, 51, 0, 0, 51])
+                view.image = bitmap.withTintColor(.red, renderingMode: .alwaysTemplate)
+                expect([0, 0, 255, 255, 0, 0, 51, 51])
+                precondition(view.image!.cgImage === image)
+
+                let still = view.layer.contents as! CGImage
+                view.animationImages = [bitmap]
+                view.startAnimating()
+                precondition(view.isAnimating && view.layer.contents as! CGImage === still)
+                view.image = bitmap
+                precondition(view.isAnimating)
+                view.animationDuration = 1
+                precondition(!view.isAnimating)
+                view.animationImages = nil
+                view.startAnimating()
+                precondition(!view.isAnimating)
+                view.animationImages = [bitmap]
+                view.animationDuration = 0.02
+                view.animationRepeatCount = 2
+                view.startAnimating()
+                precondition(view.isAnimating)
+                RunLoop.main.run(until: Date(timeIntervalSinceNow: 0.2))
+                precondition(!view.isAnimating)
+
+                let animated = UIImage.animatedImage(with: [bitmap, bitmap], duration: 0)!
+                precondition(animated.duration == 2.0 / 30 && animated.images!.count == 2)
+                let player = UIImageView(image: animated)
+                precondition(!player.isAnimating && player.image === animated)
+                precondition(player.layer.contents as! CGImage === image)
+            }
+            MainActor.assumeIsolated { verify() }
+            """
+        let compiled = try build.compile(source, name: "image-view-tint-animation", with: build.flags)
+        XCTAssertTrue(compiled.ended.silentSuccess, compiled.ended.everything)
+        let ran = try execute([compiled.program.path])
+        XCTAssertTrue(ran.silentSuccess, ran.everything)
+    }
+
     func testImageViewZeroCapCenterStretchesBoundaryPixel() throws {
         let build = try ModuleBuild.made()
         let source = """
