@@ -508,10 +508,14 @@ The simulator contradicts a developer's report on Apple's forums
 bytes are held for every type but JSON. Nashi holds the cases held above until 512 bytes or the
 advertised length have arrived, and passes any other declared type on as it arrives.
 
-Not probed: image types other than PNG, JPEG and SVG (1 byte of `image/gif`, `image/webp`,
-`image/heic`, `image/tiff` and `image/bmp` would settle them); `nosniff` on a body without the
-header or typed as an image; 512 bytes of an image type; and a response that is not an
-`HTTPURLResponse`, which Nashi treats as a body without the header.
+Awaiting an oracle answer: `delegate_data_image_and_nosniff` sends 1 byte typed `image/gif`,
+`image/webp`, `image/heic`, `image/tiff` and `image/bmp`, and an untyped body and an `image/png`
+body each with `X-Content-Type-Options: nosniff`, with `application/octet-stream` as a control, all
+without `Content-Length`. Nashi passes the five image types at once and holds both `nosniff` cases;
+none of that is confirmed until the answer.
+
+Not probed: 512 bytes of an image type, and a response that is not an `HTTPURLResponse`, which
+Nashi treats as a body without the header.
 
 ## Not probed
 
