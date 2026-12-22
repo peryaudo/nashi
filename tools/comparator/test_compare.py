@@ -1,11 +1,15 @@
 # SPDX-License-Identifier: Apache-2.0
 """Tests of the comparison rules (PROMPT.md §7.3). Every tolerance is tested on both sides of its
 limit, so loosening or tightening a rule makes a test fail."""
+import contextlib
 import copy
+import io
 import json
 import os
+import runpy
 import sys
 import unittest
+from unittest import mock
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import compare  # noqa: E402
@@ -724,6 +728,107 @@ class PrivateNodes(Base):
         self.snap(golden, private([]), same=False)
         self.snap(golden, node("UIView", children=[private([])]), same=False)
         self.snap(golden, private([node("UIView", rootFrame=[0, 0, 10, 10], children=[private([])])]), same=False)
+
+
+class AppTrees(unittest.TestCase):
+    """The comparison `tools/app-scenario` makes of an app's tree, driven through its replay."""
+
+    def node(self, name, children=(), **fields):
+        return dict({"class": name, "frame": [0, 0, 100, 40], "bounds": [0, 0, 100, 40], "rootFrame": [0, 0, 100, 40],
+                     "isHidden": False, "alpha": 1.0, "children": list(children)}, **fields)
+
+    def replay(self, golden, actual):
+        runner = runpy.run_path(os.path.join(os.path.dirname(__file__), "..", "app-scenario"))
+        step = {"id": "launch", "action": "launch", "wait": {}}
+        output = io.StringIO()
+        with mock.patch.dict(runner["replay_steps"].__globals__, {"capture": mock.Mock(return_value=(raw(json.dumps(actual)), True))}), \
+                contextlib.redirect_stdout(output):
+            status = runner["replay_steps"](mock.Mock(), [step], [{"tree": raw(json.dumps(golden))}])
+        lines = output.getvalue().splitlines()
+        self.assertEqual(status, 0 if lines == ["launch: PASS"] else 1)
+        return [] if status == 0 else [line.replace("launch: FAIL: ", "", 1) for line in lines]
+
+    def under(self, *views):
+        """A window holding a button beneath the given <private> views, outermost first."""
+        inner = self.node("UIButton")
+        for fields in reversed(views):
+            inner = self.node("<private>", [inner], **fields)
+        return self.node("UIWindow", [inner])
+
+    def shown(self, expected, got):
+        return ["tree[0].children[0]: UIButton shows through its <private> views: expected alpha %s, got %s" % (expected, got)]
+
+    def test_a_control_visible_on_one_side_only_differs(self):
+        for unseen in ({"alpha": 0.0}, {"isHidden": True}, {"alpha": 0}):
+            with self.subTest(unseen=unseen):
+                differences = self.replay(self.under(unseen), self.under({}))
+                self.assertEqual(len(differences), 1, differences)
+                self.assertRegex(differences[0], r"^tree\[0\]\.children\[0\]: UIButton .*: expected alpha 0(\.0+)?, got 1(\.0+)?$")
+                differences = self.replay(self.under({}), self.under(unseen))
+                self.assertRegex(differences[0], r": expected alpha 1(\.0+)?, got 0(\.0+)?$")
+                self.assertEqual(self.replay(self.under(unseen), self.under({"isHidden": True})), [])
+
+    def test_the_products_of_the_dropped_views_are_compared_and_nothing_of_their_nesting(self):
+        half = {"alpha": 0.5}
+        self.assertEqual(self.replay(self.under(half, half), self.under({"alpha": 0.25})), [])
+        self.assertEqual(self.replay(self.under(), self.under({}, {})), [])
+        self.assertEqual(self.replay(self.under({"alpha": 0.5}), self.under({"alpha": 0.5000001})), [])
+        self.assertEqual(self.replay(self.under(half), self.under({"alpha": 0.500002})), self.shown("0.5", "0.500002"))
+        self.assertEqual(self.replay(self.under(half, half), self.under(half)), self.shown("0.25", "0.5"))
+
+    def test_the_product_starts_again_at_a_public_node_and_applies_at_the_root(self):
+        def tree(alpha):
+            public = self.node("UIView", [self.node("<private>", [self.node("UIButton")])])
+            return self.node("<private>", [self.node("UIWindow", [public])], alpha=alpha)
+        self.assertEqual(self.replay(tree(0.5), tree(1.0)),
+                         ["tree[0]: UIWindow shows through its <private> views: expected alpha 0.5, got 1.0"])
+
+    def test_a_non_finite_alpha_matches_only_the_same_product(self):
+        for special in ("NaN", "+Infinity", "-Infinity"):
+            for other in ("NaN", "+Infinity", "-Infinity", 1.0):
+                with self.subTest(special=special, other=other):
+                    differences = self.replay(self.under({"alpha": special}), self.under({"alpha": other}))
+                    self.assertEqual(differences, [] if special == other else self.shown(special, "1.0" if other == 1.0 else other))
+        self.assertEqual(self.replay(self.under({"alpha": "+Infinity"}, {"alpha": 0.0}), self.under({"alpha": "NaN"})), [])
+
+    def test_a_dropped_view_without_visibility_is_malformed(self):
+        for fields in ({"alpha": None}, {"alpha": "1"}, {"alpha": [1]}, {"alpha": True}, {"isHidden": 0}):
+            with self.subTest(fields=fields), self.assertRaises(Exception) as raised:
+                self.replay(self.under({}), self.under(fields))
+            # tools/app-scenario imports the comparator under its package name, with its own classes.
+            self.assertEqual((type(raised.exception).__name__, str(raised.exception)),
+                             ("Malformed", 'result: a <private> node of an app\'s tree needs "isHidden" and "alpha"'))
+
+    def test_a_product_beyond_the_comparable_range_stops_the_replay(self):
+        text = json.dumps(self.under(*[{"alpha": "HUGE"}] * 3)).replace('"HUGE"', "1e400")
+        runner = runpy.run_path(os.path.join(os.path.dirname(__file__), "..", "app-scenario"))
+        step = {"id": "launch", "action": "launch", "wait": {}}
+        with mock.patch.dict(runner["replay_steps"].__globals__, {"capture": mock.Mock(return_value=(raw(text), True))}), \
+                self.assertRaises(compare.decimal.Overflow) as raised:
+            runner["replay_steps"](mock.Mock(), [step], [{"tree": raw(text)}])
+        output = io.StringIO()
+        with mock.patch.dict(runner["main"].__globals__, {"replay": mock.Mock(side_effect=raised.exception)}), \
+                mock.patch.object(sys, "argv", ["app-scenario", "--fixture", "name"]), contextlib.redirect_stderr(output):
+            self.assertEqual(runner["main"](), 1)
+        self.assertTrue(output.getvalue().startswith("app-scenario: "), output.getvalue())
+
+    def test_a_label_is_allowed_its_layer_width(self):
+        def tree(width):
+            label = self.node("UILabel", text={"string": "Title", "pointSize": 17.0},
+                              layer={"bounds": [0, 0, width, 40], "position": [50, 20], "opacity": 1.0})
+            return self.node("UIWindow", [label])
+        self.assertEqual(self.replay(tree(100), tree(105)), [])
+        self.assertEqual(self.replay(tree(100), tree(106)),
+                         ["tree[0].children[0] UILabel.layer.bounds[2]: expected 100, got 106"])
+
+    def test_every_difference_of_an_app_tree_is_listed(self):
+        def tree(alpha):
+            return self.node("UIWindow", [self.node("UIView", alpha=alpha) for _ in range(50)])
+        self.assertEqual(self.replay(tree(1.0), tree(0.5)),
+                         ["tree[0].children[%d].alpha: expected 1.0, got 0.5" % i for i in range(50)])
+        many = [self.node("UIWindow", [self.node("UIView", **{"extra%02d" % i: i for i in range(30)})]) for _ in range(2)]
+        many[1]["children"][0] = self.node("UIView", **{"extra%02d" % i: i + 1 for i in range(30)})
+        self.assertEqual(len(self.replay(*many)), 30)
 
 
 class IntegersUnderATolerance(Base):

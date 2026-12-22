@@ -178,7 +178,8 @@ class ScenarioTests(unittest.TestCase):
         for field, key, value, diagnostic in (
                 ("text", "string", "Other", 'text.string: expected "Example", got "Other"'),
                 ("text", "pointSize", 17.000001, "text.pointSize: expected 17.0, got 17.000001"),
-                ("layer", "bounds", [0, 0, 105, 40], "layer.bounds[2]: expected 100, got 105"),
+                ("layer", "bounds", [0, 0, 105.000001, 40], "layer.bounds[2]: expected 100, got 105.000001"),
+                ("layer", "position", [55, 20], "layer.position[0]: expected 50, got 55"),
                 ("accessibility", "label", "Other", 'accessibility.label: expected "Example", got "Other"')):
             with self.subTest(field=field, key=key):
                 actual = copy.deepcopy(expected)

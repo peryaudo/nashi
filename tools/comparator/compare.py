@@ -23,6 +23,8 @@ SCALES = (1, 2, 3)
 SCHEMA = 1
 SIZE_KEYS = frozenset(("width", "height", "size"))
 MAX_DIFFS = 20
+# A snapshot records a non-finite alpha as one of these strings (conformance/ProbeKit/README.md).
+NONFINITE = {"NaN": float("nan"), "+Infinity": float("inf"), "-Infinity": float("-inf")}
 # A finite Double is below 1.8e308 and a 64-bit integer has at most 20 digits, so no number
 # ProbeKit writes comes near these bounds; a literal beyond them is never converted.
 MAX_NUMBER_LENGTH = 64
@@ -119,8 +121,6 @@ def walk(golden, actual, path, out, rule=GENERIC, key_rule=None, path_rules=None
     """Structural comparison. `rule` applies to every number at or below this point; while it is
     GENERIC, `key_rule(key)` may select a tolerance for everything stored under an object key.
     `path_rules` overrides the rule at individual fields of an app label."""
-    if len(out) >= MAX_DIFFS:
-        return
     if is_number(golden) and is_number(actual):
         if not numbers_match(golden, actual, rule):
             out.append("%s: expected %s, got %s" % (path, show(golden), show(actual)))
@@ -182,17 +182,38 @@ def check_node(node, side):
         raise Malformed("%s: \"children\" of a snapshot node must be an array" % side)
 
 
-def effective(nodes, side, hoisted=False):
+def show_through(shown, node, side):
+    """`shown` times what a view lets through of what lies beneath it: its alpha, 0 if hidden.
+    The result is a Decimal, or a float once a factor is not finite."""
+    hidden, alpha = node.get("isHidden"), node.get("alpha")
+    if type(hidden) is not bool or not (is_number(alpha) or type(alpha) is str and alpha in NONFINITE):
+        raise Malformed("%s: a <private> node of an app's tree needs \"isHidden\" and \"alpha\"" % side)
+    factor = 0 if hidden else NONFINITE[alpha] if type(alpha) is str else alpha
+    if type(shown) is float or type(factor) is float:
+        return float(shown) * float(factor)
+    return CONTEXT.multiply(shown, factor)
+
+
+def product_name(shown):
+    if type(shown) is not float:
+        short = CONTEXT.normalize(Decimal(shown))
+        return show(short if short.as_tuple().exponent < 0 else short.quantize(Decimal("0.1"), context=CONTEXT))
+    return next(name for name, value in NONFINITE.items() if str(value) == str(shown))
+
+
+def effective(nodes, side, app_tree, hoisted=False, shown=Decimal(1)):
     """The public nodes of a child list. A <private> node is replaced by its own effective
     children, which are marked as hoisted: their frames are compared in the common coordinate
-    system defined by ProbeKit's schema."""
+    system defined by ProbeKit's schema. In an app's tree each node also carries the product
+    of `show_through` over the <private> nodes dropped above it."""
     result = []
     for node in nodes:
         check_node(node, side)
         if node["class"] == PRIVATE:
-            result.extend(effective(node.get("children", []), side, True))
+            below = show_through(shown, node, side) if app_tree else shown
+            result.extend(effective(node.get("children", []), side, app_tree, True, below))
         else:
-            result.append((node, hoisted))
+            result.append((node, hoisted, shown))
     return result
 
 
@@ -208,45 +229,52 @@ def node_fields(node, hoisted, all_frames=False):
     return fields
 
 
-def compare_nodes(golden, actual, path, out, key_rule, app_labels=False, common_front=False):
-    """Lists of unequal length stop with no node compared. `common_front` instead compares the
+def compare_nodes(golden, actual, path, out, key_rule, app_tree):
+    """Lists of unequal length stop with no node compared. An app's tree instead compares the
     leading nodes whose classes agree, and does so too for child lists of equal length whose class
     sequences differ. Equal-length root lists are compared pair by pair."""
-    if len(out) >= MAX_DIFFS:
-        return
-    classes = [[n["class"] for n, _ in nodes] for nodes in (golden, actual)]
-    if len(golden) != len(actual) or (common_front and path.endswith(".children") and classes[0] != classes[1]):
+    classes = [[n["class"] for n, _, _ in nodes] for nodes in (golden, actual)]
+    if len(golden) != len(actual) or (app_tree and path.endswith(".children") and classes[0] != classes[1]):
         difference = "%s: expected nodes %s, got %s" % (path, show(classes[0]), show(classes[1]))
-        if not common_front:
+        if not app_tree:
             out.append(difference)
             return
         front = next((i for i, (g, a) in enumerate(zip(*classes)) if g != a), min(map(len, classes)))
         pair = [show(names[front]) if front < len(names) else "no node" for names in classes]
         out.append("%s; first differing at [%d]: expected %s, got %s" % (difference, front, *pair))
         golden, actual = golden[:front], actual[:front]
-    for index, ((g, g_hoisted), (a, a_hoisted)) in enumerate(zip(golden, actual)):
+    for index, ((g, g_hoisted, g_shown), (a, a_hoisted, a_shown)) in enumerate(zip(golden, actual)):
         here = "%s[%d]" % (path, index)
         hoisted = g_hoisted or a_hoisted
         if hoisted and "rootFrame" not in g:
             raise Malformed("golden: %s lies beneath a <private> node and needs \"rootFrame\"" % here)
-        label = app_labels and g["class"] == a["class"] == "UILabel" and "text" in g and "text" in a
+        label = app_tree and g["class"] == a["class"] == "UILabel" and "text" in g and "text" in a
         path_rules = None
         if label:
             here += " UILabel"
             path_rules = {field: APP_LABEL_FRAME for field in ("frame", "bounds", "rootFrame")}
             path_rules["accessibility"] = {"frame": APP_LABEL_FRAME}
+            path_rules["layer"] = {"bounds": APP_LABEL_FRAME}
             path_rules["text"] = {"pointSize": absolute(Decimal(0))}
+        products = (g_shown, a_shown)
+        if not (product_name(g_shown) == product_name(a_shown) if float in map(type, products)
+                else numbers_match(g_shown, a_shown, GENERIC)):
+            out.append("%s: %s shows through its <private> views: expected alpha %s, got %s"
+                       % (here, g["class"], *map(product_name, products)))
         walk(node_fields(g, hoisted, label), node_fields(a, hoisted, label), here, out,
              GENERIC, key_rule, path_rules)
-        compare_nodes(effective(g.get("children", []), "golden"), effective(a.get("children", []), "result"),
-                      here + ".children", out, key_rule, app_labels, common_front)
+        compare_nodes(effective(g.get("children", []), "golden", app_tree),
+                      effective(a.get("children", []), "result", app_tree),
+                      here + ".children", out, key_rule, app_tree)
 
 
-def compare_snapshot(golden, actual, path, out, pixel, *, app_labels=False, common_front=False):
+def compare_snapshot(golden, actual, path, out, pixel, *, app_tree=False):
+    """Appends every difference to `out`. `app_tree` selects the rules of an app's tree
+    (tools/comparator/README.md), which a probe snapshot does not have."""
     roots = []
     for value, side in ((golden, "golden"), (actual, "result")):
-        roots.append(effective(value if type(value) is list else [value], side))
-    compare_nodes(roots[0], roots[1], path, out, snapshot_key_rule(pixel), app_labels, common_front)
+        roots.append(effective(value if type(value) is list else [value], side, app_tree))
+    compare_nodes(roots[0], roots[1], path, out, snapshot_key_rule(pixel), app_tree)
 
 
 def text_lines(value, side):

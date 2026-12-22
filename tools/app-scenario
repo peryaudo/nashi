@@ -210,7 +210,7 @@ def replay_steps(command, steps, recordings, read_logs=None):
             raise ValueError(f"{step['id']}: {error}") from error
         previous = structure(tree)
         differences = []
-        compare.compare_snapshot(recorded["tree"], tree, "tree", differences, pixel, app_labels=True, common_front=True)
+        compare.compare_snapshot(recorded["tree"], tree, "tree", differences, pixel, app_tree=True)
         if read_logs is not None:
             actual_logs = read_logs()
             if actual_logs != recorded["logs"]:
@@ -314,7 +314,8 @@ def main():
             for part in Path(relative).parts:
                 parent = directory(parent / part)
         return replay(ROOT / relative, args.steps)
-    except (OSError, ValueError, KeyError, TypeError, compare.Malformed, subprocess.TimeoutExpired) as error:
+    except (OSError, ValueError, KeyError, TypeError, compare.Malformed, compare.decimal.DecimalException,
+            subprocess.TimeoutExpired) as error:
         print(f"app-scenario: {error}", file=sys.stderr)
         return 1
 

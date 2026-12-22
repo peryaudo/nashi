@@ -233,18 +233,25 @@ node it is compared under is compared by `rootFrame` (the window frame, or root 
 detached hierarchy, which it must then carry) instead of `frame`, and its `layer.position` is not compared.
 Elsewhere `rootFrame` is ignored.
 
-App scenario replay selects the label exception in ADR-0275. For paired `UILabel` nodes
-carrying `text`, it compares all three of `frame`, `bounds` and `rootFrame`, as well as
-`accessibility.frame`, with a per-component limit of max(5% of the absolute recorded
-component, 2 points). Integer and decimal spellings of these coordinates are treated
-as numbers. The text string and point size must match exactly. The usual rules apply
-to the remaining fields and to all other nodes; probe snapshots retain their usual rules.
+The comparison of an app's tree (`tools/app-scenario`) differs from that of a probe snapshot in
+four ways.
 
-App scenario replay also continues past child lists whose class sequences differ: it reports
-the two sequences and the first index at which they differ with its two classes, and compares
-the leading children whose classes agree. The root lists are treated so only when their lengths
-differ. Probe snapshots compare equal-length lists pair by pair and compare no child of
-unequal-length lists.
+- Labels (ADR-0275): for paired `UILabel` nodes carrying `text`, `frame`, `bounds`, `rootFrame`,
+  `layer.bounds` and `accessibility.frame` have a per-component limit of max(5% of the absolute
+  recorded component, 2 points). Integer and decimal spellings of these coordinates are treated
+  as numbers. The text string and point size must match exactly. The usual rules apply to the
+  remaining fields and to all other nodes.
+- Visibility under dropped views: each pair of public nodes also has, on each side, the product of
+  `alpha` (0 where `isHidden`) over the `<private>` nodes between the node and its nearest public
+  ancestor (1 if there is none). The two products are judged as `alpha` is, and a difference names
+  the node and both. A non-finite `alpha` enters the product by IEEE 754 arithmetic and the two
+  products then match only if both are the same of `NaN`, `+Infinity` and `-Infinity`. A
+  `<private>` node without a boolean `isHidden` and an `alpha` is malformed.
+- Unequal child lists: where class sequences differ, the replay reports the two sequences and the
+  first index at which they differ with its two classes, and compares the leading children whose
+  classes agree. The root lists are treated so only when their lengths differ. Probe snapshots
+  compare equal-length lists pair by pair and compare no child of unequal-length lists.
+- Every difference is listed. A probe's comparison against its golden lists the first 20.
 
 ## Results
 
