@@ -122,8 +122,17 @@ a cut file the simulator keeps when drawing, and the decoder belongs to `ImageIO
 ### Files, thumbnails and right-to-left copies
 
 No public golden records `init(contentsOfFile:)`, the preparation and thumbnail methods or
-`imageFlippedForRightToLeftLayoutDirection()`. The target's choices are in "Target implementation
-slice" of the memo, and are open, not verified against the oracle. Besides those:
+`imageFlippedForRightToLeftLayoutDirection()` yet. The target's choices are in "Target
+implementation slice" of the memo, and are open, not verified against the oracle. Two parts have no
+probe, because the item's goal does not name them (inputs in the memo's "Not probed"):
+
+- `preparingForDisplay()`: object and `cgImage` identity, `renderingMode`, `capInsets`, format and
+  samples for PNG and JPEG images, and the answer for `UIImage()`. Open, not verified against the
+  oracle.
+- `imageFlippedForRightToLeftLayoutDirection()`: identity, the flag and its copies, equality,
+  `cgImage`, orientation and drawing. Open, not verified against the oracle.
+
+Besides those:
 
 - A thumbnail of a wide-color image is made in sRGB, and one of more than 16384 pixels on an axis,
   or of an animated image, traps.

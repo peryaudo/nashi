@@ -555,7 +555,8 @@ trailing one takes what is left (U38). An inset that is negative or NaN counts a
 beyond the image as what remains of the side.
 
 Files, preparation, thumbnails and right-to-left copies. No golden records these members yet;
-where D30–D33 leave a choice, the target takes the one below ("Not probed" names the inputs).
+where D30–D33 leave a choice, the target takes the one below ("Probe coverage" and "Not probed"
+name the inputs).
 `init(contentsOfFile:)` reads exactly the given path, adding no extension and looking for no
 `@2x` or `@3x` sibling; a file name that ends in `@2x` or `@3x` before its extension gives scale 2
 or 3, any other scale 1; orientation and failures are those of `init(data:)`. The image keeps what
@@ -604,18 +605,18 @@ No public golden for this area records a process ending.
   - Placement of the caps in an undersized destination: the exact change between leading and
     trailing caps, whether the trailing cap is clipped or scaled (U38), and unequal, scaled or
     rotated caps. It would take caps with stripes of distinct colors in the 96×80 destination.
-- Files (D30): PNG and JPEG files named `n.png`, `n@2x.png`, `n@3x.png`, each alone and all three
-  together, loaded with and without the extension: size, scale, orientation and samples. Also a
-  missing and a damaged file, and a file name with `@1x`, `@4x` or `@2X`.
-- Preparation (D31): attributes, samples, `cgImage` identity and object identity of the prepared
-  image of a turned, scaled PNG and JPEG image; nil or not for `UIImage()`; the thread
-  (`Thread.isMainThread`) of the completion handler and whether it runs before the call returns.
-- Thumbnails (D32): `size`, `scale`, `imageOrientation`, `cgImage` width, height and format, and
-  samples, of a 40×24 image of scale 1 and 2, up and turned, at a larger size, a smaller size of
-  another aspect ratio, a fractional size, the equal size, `.zero`, and a zero and a negative side;
-  the handler's thread.
-- Right-to-left (D33): object identity, the flag after `withRenderingMode(_:)` and
-  `withHorizontallyFlippedOrientation()`, `isEqual(_:)` of the copy and its source, and drawing it.
+- Files, further inputs (D30): an image loaded from a file and read again after the file changes,
+  and names with a suffix other than `@1x`, `@2x`, `@3x`, `@4x` and `@2X`.
+- Preparation (D31), no probe: object identity, `cgImage` identity, `renderingMode`, the
+  `capInsets` of a resizable source, `cgImage` format and samples of the prepared image of a
+  turned, scaled PNG and JPEG image, and nil or not for `UIImage()`. It would take those two images
+  and an empty one. `by_preparing_for_display` records only nil or not, size, scale and orientation.
+- Thumbnails (D32), further inputs: a zero height alone, a negative height in a public probe, a
+  wide-color, translucent or animated source, and more than 16384 pixels on an axis.
+- Right-to-left (D33), no probe: object identity with the source and on a second application, the
+  flag, also after `withRenderingMode(_:)` and `withHorizontallyFlippedOrientation()`,
+  `isEqual(_:)` of the copy and its source, `cgImage` identity, orientation and samples of
+  `draw(at:)`. It would take one bitmap image and its copy.
 - U48: encoding a genuine non-mask CGImage with alphaInfo.alphaOnly.
   The direct gray-space CGImage initializer returned nil in the initial
   UIImage oracle run. The optional nil-space CGContext initializer followed
@@ -658,3 +659,16 @@ CGImage and data initializers, orientation, point and rectangle drawing,
 blend modes, rendering mode and tint, resizable images, PNG and JPEG
 encoding, equality, alignment insets and horizontal flipping. These behaviors
 are represented in the public set as well.
+
+Files, thumbnails and completions (no goldens yet). The `file_*` probes write PNG and JPEG files
+`n.png`, `n@2x.png`, `n@3x.png` (and `.jpg`) of 10×8, 24×16 and 36×24 pixels, alone and all three
+together, and load each of the three names with and without the extension. Others load names with
+`@1x`, `@4x` and `@2X`, a missing file, a directory, the empty path, a cut and a header-damaged
+PNG and JPEG, and a JPEG with Exif orientation 6. The `thumbnail_*` probes take a 40×24 bitmap of
+scale 1 and 2, up and right-oriented, at a larger, a smaller, a fractional and the equal size, and
+`.zero`, a zero width and a negative width each in its own probe. The `prepare_*_thread` probes
+record the thread of a completion handler called from the main thread and whether it can run after
+the call returns; the `by_preparing_*` probes record the `async` results.
+
+The holdout set also covers, with other inputs, file names and scale for PNG and JPEG, damaged
+JPEG data, thumbnails of a smaller and of a negative size, and the thumbnail completion handler.
