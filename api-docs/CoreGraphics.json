@@ -6417,6 +6417,28 @@
       "membersTranscribed": true
     },
     {
+      "name": "CGGradient.==(_:_:)",
+      "kind": "operator",
+      "declaration": "static func == (lhs: CGGradient, rhs: CGGradient) -> Bool",
+      "requirementOf": "Equatable",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swift/equatable/==(_:_:)",
+      "area": "CoreGraphics/Gradients",
+      "compileProbe": "CoreGraphics/Gradients/compile_conformances_CGGradient"
+    },
+    {
+      "name": "CGGradient.hash(into:)",
+      "kind": "method",
+      "declaration": "func hash(into hasher: inout Hasher)",
+      "requirementOf": "Hashable",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swift/hashable/hash(into:)",
+      "area": "CoreGraphics/Gradients",
+      "compileProbe": "CoreGraphics/Gradients/compile_conformances_CGGradient"
+    },
+    {
       "name": "CGGradient:Equatable",
       "kind": "conformance",
       "declaration": "extension CGGradient : Equatable",

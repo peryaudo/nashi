@@ -1,11 +1,10 @@
 // SPDX-License-Identifier: Apache-2.0
 public import CoreGraphics
 @_exported import typealias CoreGraphics.CFTypeID
+@_exported import typealias Foundation.CFArray
 internal import CNashiImageCodecs
 internal import NashiRuntime
 public import FoundationEssentials
-
-public typealias CFArray = [AnyHashable]
 
 extension CGImageSourceStatus: RawRepresentable {
     public init?(rawValue: Int32) {

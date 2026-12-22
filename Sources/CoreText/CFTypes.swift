@@ -2,7 +2,7 @@
 
 import Foundation
 
-public typealias CFArray = NSArray
+@_exported import typealias Foundation.CFArray
 public typealias CFAttributedString = NSAttributedString
 
 @frozen

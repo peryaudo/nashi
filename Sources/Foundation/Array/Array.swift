@@ -19,6 +19,9 @@ internal import NashiRuntime
 /// https://developer.apple.com/documentation/foundation/comparator (D42).
 public typealias Comparator = (Any, Any) -> ComparisonResult
 
+/// The one declaration of the name; CoreText and ImageIO show it.
+public typealias CFArray = NSArray
+
 extension NSArray {
     /// D10: the objects of the other array as they are, without a conversion through Array.
     @nonobjc

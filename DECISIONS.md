@@ -1685,3 +1685,11 @@ expression is compiled in Foundation to reuse the overlay's locale-aware search.
 - Lines: the clause about review findings and new probes leaves the goals of six lines that are not at work, since PROMPT.md §7.6 and the flow hold it; lines at work keep theirs, because a changed goal starts them again. Ids that have landed leave the `after=` lists of waiting lines, and empty headings go.
 - Rejected: a check by a tool of goals against capabilities (what went wrong was a different fact each time, and reading is what finds it).
 - Not verified: the grouping by cause is mine; that the landing of `SwiftUI/FirstScreenDrawing` failed for that reason too, which is likely; that the recorded refusals of the `Write` tool come from the same test.
+
+## ADR-0292 — `CFArray` has its one declaration in Foundation, as `NSArray`
+
+- Purpose: `CGGradient(colorsSpace:colors:locations:)` takes a `CFArray`, so the name has to exist for a file that imports `CoreGraphics` and `Foundation`, with one declaration (ADR-0266).
+- Situation: `CoreText` declared `CFArray = NSArray` and `ImageIO` `CFArray = [AnyHashable]`; neither is visible to such a file, and a third declaration would make the name ambiguous.
+- Decision: `Foundation` declares `CFArray = NSArray`; `CoreText` and `ImageIO` show that declaration and drop their own. `CoreGraphics` lies below `Foundation` and cannot name the type, so its initializer is generic over a `Sequence` and checks that each element is a `CGColor`.
+- Rejected: `CFArray = [AnyHashable]` in `CoreGraphics` (the goldens of `CoreText/LineMeasure/object_equality` record equal hashes for equal arrays of lines that hash differently); the initializer in `Foundation` (the inventory and area of the member are `CoreGraphics`').
+- Cost: a caller can also pass a Swift array without the cast, which iOS refuses to compile.

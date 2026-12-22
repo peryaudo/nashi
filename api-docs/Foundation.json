@@ -18947,6 +18947,24 @@
       "compileProbe": "Foundation/NSArray/compile_class_NSArray"
     },
     {
+      "name": "CFArray",
+      "kind": "typealias",
+      "declaration": "typealias CFArray = NSArray",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/corefoundation/cfarray",
+      "area": "Foundation/NSArray",
+      "compileProbe": "CoreText/LineMeasure/compile_type_CFArray"
+    },
+    {
       "name": "NSArray.count",
       "kind": "property",
       "declaration": "var count: Int { get }",

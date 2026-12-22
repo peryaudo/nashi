@@ -543,6 +543,17 @@ when outside 0...1 it needs the corresponding extension option.
 
 Each needs further oracle observation; the inputs named would settle it.
 
+Choices Nashi makes where nothing above decides:
+
+- U15. A parameter less than 1/512 of a cell above a boundary takes the lower cell (`N*t` is
+  cut to a multiple of 1/512 first), a value inside the bracket seen at lengths 24, 48 and 128.
+- U15. The length of a radial gradient is the device-space distance between the centers plus the
+  radius difference times the largest stretch of the transform. Eccentric circles of several
+  lengths, under a shear, would settle it.
+- U14. A headroom initializer gives `nil` for every space without extended range, and an indexed
+  space gives `nil` from each initializer.
+- Pixels are sampled at their centers and are covered whole, so only the clip is antialiased.
+
 - U15. The exact grid transition for fractional device-space lengths:
   black-to-white linear and radial strips at lengths between 238 and 239
   and between 254 and 255, with all interior samples recorded.
