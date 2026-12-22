@@ -297,7 +297,13 @@ private final class EnvironmentEntry<Value>: StoredEnvironmentValue {
 public struct EnvironmentValues: CustomStringConvertible {
     private var values: [ObjectIdentifier: any StoredEnvironmentValue] = [:]
     public init() {}
-    public var accessibilityEnabled = false
+    // docs/spec/SwiftUI/Sheet.md, "Under an accessibility client": the app's write wins over the client.
+    internal var servesAccessibilityClient = false
+    private var writtenAccessibilityEnabled: Bool?
+    public var accessibilityEnabled: Bool {
+        get { writtenAccessibilityEnabled ?? servesAccessibilityClient }
+        set { writtenAccessibilityEnabled = newValue }
+    }
     public var colorScheme: ColorScheme = .light
     public var isEnabled = true
     public var layoutDirection: LayoutDirection = .leftToRight
@@ -317,6 +323,7 @@ public struct EnvironmentValues: CustomStringConvertible {
     }
     internal func sameAssignments(as other: Self, structural: Bool) -> Bool {
         guard isEnabled == other.isEnabled, accessibilityEnabled == other.accessibilityEnabled, colorScheme == other.colorScheme,
+              servesAccessibilityClient == other.servesAccessibilityClient,
               layoutDirection == other.layoutDirection, locale == other.locale, sizeCategory == other.sizeCategory,
               font == other.font, multilineTextAlignment == other.multilineTextAlignment,
               values.count == other.values.count else { return false }

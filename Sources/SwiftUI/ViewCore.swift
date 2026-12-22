@@ -1349,9 +1349,28 @@ private struct SafeArea {
 
     fileprivate var inheritedEnvironment: EnvironmentValues?
     fileprivate var detachedSheetInsets: UIEdgeInsets?
+    // The client of a session is there from the first settled mount on, for every host.
+    private static var accessibilityClientAttached = false
+    private static var enginesBeforeClient: [WeakEngine] = []
+    private func attachAccessibilityClient() {
+        guard !Self.accessibilityClientAttached, host?.window != nil, nashiServesAccessibility() else { return }
+        Self.enginesBeforeClient.append(WeakEngine(self))
+        // After the mount's own deliveries, so that it appears without the client.
+        RunLoop.main.perform {
+            MainActor.assumeIsolated {
+                Self.accessibilityClientAttached = true
+                for engine in Self.enginesBeforeClient { engine.value?.invalidate() }
+                Self.enginesBeforeClient.removeAll()
+            }
+        }
+    }
     func rootEnvironment(mounted: Bool = false) -> EnvironmentValues {
-        if let inheritedEnvironment { return inheritedEnvironment }
+        if var environment = inheritedEnvironment {
+            environment.servesAccessibilityClient = Self.accessibilityClientAttached
+            return environment
+        }
         var environment = EnvironmentValues()
+        environment.servesAccessibilityClient = Self.accessibilityClientAttached
         if mounted || host?.window != nil { environment.locale = .current }
         return environment
     }
@@ -1417,6 +1436,7 @@ private struct SafeArea {
             }
         } while renderRequested && passes < passBudget
         if renderRequested { invalidate() }
+        attachAccessibilityClient()
     }
 
     private func finish(_ node: ViewNode, measuring: Bool = false) {
@@ -4641,6 +4661,15 @@ extension NavigationView: LayoutView {
                                    automaticStyle: !environment[NavigationStackStyleKey.self])
             .layout(engine: engine, node: node, environment: environment, revision: revision)
     }
+}
+
+@_silgen_name("_NashiServesAccessibility")
+@MainActor
+private func nashiServesAccessibility() -> Bool
+
+@MainActor private struct WeakEngine {
+    weak var value: ViewEngine?
+    init(_ value: ViewEngine) { self.value = value }
 }
 
 @_silgen_name("_NashiConfigureHostedSheet")

@@ -70,6 +70,11 @@ open class UISegmentedControl: UIControl {
 }
 
 // Nashi-owned Swift ABI entry points for the hosted controls in SwiftUI.
+@_silgen_name("_NashiServesAccessibility")
+@usableFromInline
+@MainActor
+internal func nashiServesAccessibility() -> Bool { UIView.servesAccessibility }
+
 @_silgen_name("_NashiConfigureHostedSwitch")
 @usableFromInline
 @MainActor

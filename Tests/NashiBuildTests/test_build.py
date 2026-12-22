@@ -2266,6 +2266,36 @@ precondition(germanSize.width > englishSize.width)
             run = subprocess.run([executable], env=environment, capture_output=True, text=True, timeout=10)
             self.assertEqual(run.returncode, 0, run.stderr)
 
+    def test_swiftui_accessibility_client(self):
+        with tempfile.TemporaryDirectory(prefix="nashi-accessibility-client-") as scratch:
+            executable = Path(scratch) / "accessibility-client"
+            flags = json.loads((REPOSITORY / ".build/nashi-target/flags.json").read_bytes())
+            compiled = subprocess.run(
+                [flags["swiftc"], "-target", flags["triple"], "-swift-version", "6",
+                 "-parse-as-library", *flags["swiftc_flags"],
+                 str(HERE / "SwiftUIAccessibilityClient.swift"),
+                 *flags["link_flags"], "-o", str(executable)],
+                capture_output=True, text=True, timeout=120)
+            self.assertEqual(compiled.returncode, 0, compiled.stderr)
+            environment = dict(os.environ,
+                               NASHI_SYSTEM_FONT_REGULAR=str(REPOSITORY / "conformance/fonts/LiberationSans-Regular.ttf"),
+                               NASHI_SYSTEM_FONT_BOLD=str(REPOSITORY / "conformance/fonts/LiberationSans-Bold.ttf"))
+
+            def command(*args):
+                result = subprocess.run([REPOSITORY / "nashi", *args], cwd=scratch, env=environment,
+                                        capture_output=True, text=True, timeout=30)
+                self.assertEqual(result.returncode, 0, result.stderr)
+                return result.stdout
+
+            command("install", "accessibility-client", executable)
+            session = command("run", "accessibility-client", "--wait").strip()
+            log = (Path(scratch) / ".nashi/sessions" / session / "output.log").read_text()
+            lines = [line for line in log.splitlines() if line.startswith("reading ")]
+            # The mount's two readers appear in either order; everything after them is in sequence.
+            self.assertEqual(sorted(lines[:2]), ["reading root appear false", "reading written appear false"], log)
+            self.assertEqual(lines[2:], ["reading root change true", "reading pushed appear true",
+                                         "reading sheet appear true"], log)
+
     def test_swiftui_shape_body_references(self):
         with tempfile.TemporaryDirectory(prefix="nashi-shape-body-") as scratch:
             source = Path(scratch) / "ShapeBody.swift"

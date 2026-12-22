@@ -46,13 +46,15 @@ step `search` left out, since the target does not yet take the text there
 ([Searchable](Searchable.md#the-first-apps-later-steps)). Apart from what `launch` already reports, these remain:
 
 - The title labels' widths of the replacement font (`UILabel` frames), and the `accessibility` entries.
-- `flag`: the last switch of the sheet's environment-override panel is on in the recording and off on the target. The
-  panel binds `EnvironmentValues.accessibilityEnabled`; the root's panel records it off. The probe goldens read false in a sheet in the probe host
-  ([memo](../../spec/SwiftUI/Sheet.md#accessibility-probes)), and what makes it true under the scenario runner is not established, so the target keeps the inherited value.
+- `flag`: the last switch of the sheet's environment-override panel is on in the recording, bound to `EnvironmentValues.accessibilityEnabled`. The target now turns that value on in a session
+  ([memo](../../spec/SwiftUI/Sheet.md#under-an-accessibility-client)); the app's scenario has not been compared again.
 - `flag` and `close`: the pushed list's hidden scroll indicator records frame y = 265.333333, height 543.666667 once the
   sheet has been up; the target keeps y = 802, height 7. No rule for this length is established.
 
 ## Accessibility probes
+
+`Tests/SheetAccessibilityApp` has no `Package.swift`, which workers may not create, so `tools/app-scenario --source-directory` cannot run it (`nashi run` needs the manifest). Its logged lines were compared by hand
+through `nashi install` and `nashi run`, and matched the recording at every step. Its trees have not been compared.
 
 The three `accessibility_*` probes pass. Not established, and named in [the memo](../../spec/SwiftUI/Sheet.md#evaluations-at-installation): which views a stack's or a sheet's installation evaluates again. The
 target does so for a view that stores `@State`; a view that stores only other dynamic properties is not recorded.

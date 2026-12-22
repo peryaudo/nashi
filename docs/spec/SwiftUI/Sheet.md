@@ -158,11 +158,9 @@ The public goldens now record these answers:
 
 ## Not probed
 
-Which property of a view decides the extra evaluation at installation is open: views that differ in one of `@State`, `@StateObject`, an environment read or a published preference, with their counts, would settle it. A binding change without any observable dependency in the presenter and changes to the window size while presented remain unprobed. The former `navigation_bar_content` probe was quarantined after three inconsistent oracle runs. The oracle report recorded only the disagreement, with no golden or individual run records retained in the worktree. Consequently the varying fields cannot be attributed from the available oracle evidence. The replacement `navigation_bar_geometry` has a golden from the matching oracle runs required by §7.2. In this toolbar-specific scenario, body evaluation counts, shared lifecycle event ordering, environment and outer preferences, window subview details and the full hierarchy snapshot remain unprobed. Those broader observations remain in the ordinary sheet probes. The navigation bar frame in a titled sheet remains recorded by [trees].
+Under a client, these are open: a sheet that is presented at launch, several hosts at launch, the value of a new `EnvironmentValues()`, a value the app writes, and a client that attaches or leaves later. A recording of a test app that logs each would settle them. Which property of a view decides the extra evaluation at installation is open: views that differ in one of `@State`, `@StateObject`, an environment read or a published preference, with their counts, would settle it. A binding change without any observable dependency in the presenter and changes to the window size while presented remain unprobed. The former `navigation_bar_content` probe was quarantined after three inconsistent oracle runs. The oracle report recorded only the disagreement, with no golden or individual run records retained in the worktree. Consequently the varying fields cannot be attributed from the available oracle evidence. The replacement `navigation_bar_geometry` has a golden from the matching oracle runs required by §7.2. In this toolbar-specific scenario, body evaluation counts, shared lifecycle event ordering, environment and outer preferences, window subview details and the full hierarchy snapshot remain unprobed. Those broader observations remain in the ordinary sheet probes. The navigation bar frame in a titled sheet remains recorded by [trees].
 
-`EnvironmentValues.accessibilityEnabled` in the oracle's probe host is false everywhere (see "Accessibility probes"). [trees], recorded under the scenario runner, shows a switch bound to it on in the sheet of the
-step `flag`; which part of that setting makes it true is open. `Tests/SheetAccessibilityApp` logs the value under the same runner at a root view, in a pushed view and in a sheet, and its recording settles it.
-Until then the target passes on the inherited value.
+`EnvironmentValues.accessibilityEnabled` does not depend on the sheet: see "Accessibility probes" and "Under an accessibility client".
 
 ## Accessibility probes
 
@@ -191,6 +189,18 @@ Limits of the observation, none of which a probe can remove:
 - The probes of a launch run in one process, in id order. `accessibility_before_any_read` sorts before every other probe of this area, so it follows no other probe of the area in a run of the area. The first value
   in the other scenarios can depend on the walks that ran before them, if a walk has a lasting effect. No probe can undo such an effect.
 - The probes' reading does not ask elements that are not views for their own members: the target declares the four on `UIView` only ([AccessibilityBasics](../UIKit/AccessibilityBasics.md), D1).
+
+## Under an accessibility client
+
+The scenario runner is an accessibility client. `Tests/SheetAccessibilityApp/recorded-trees.json`, the oracle's recording of that app under it, logs the value as follows:
+
+- the root view appears with false and then changes to true, during the launch;
+- a pushed view appears with true, and the root appears again with true after the pop;
+- a sheet's content appears with true.
+
+So the client turns the value on for every view, and reading the window's elements from inside the app (the probes) does not. This accounts for the switch that is on in the sheet of the step `flag` in [trees].
+The target takes a session for that client: a host's first mount reads the default false, and every host reads true from the next turn of the run loop on. A value the app writes wins over it. The unit test
+`test_swiftui_accessibility_client` checks this.
 
 ## Evaluations at installation
 
