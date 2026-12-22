@@ -25,15 +25,10 @@ https://developer.apple.com/documentation/swiftui/shape.
 
 The entries of `Path`, `Shape`, `InsettableShape`, `RoundedRectangle` and `Animatable` are under `SwiftUI/<Type>`, which are not target areas, with `membersTranscribed` false. What is missing stays so until these areas are queued.
 
-## Public probes left failing
-
-- `pixels_tinted_foreground` calls `View.tint(_:)` (the `Color` form, under `SwiftUI/View` in the api-docs). Until the target declares it and applies it, the probe waits.
-- The samples of `pixels_right_to_left`, `pixels_state_updates`, `pixels_stroke_dashes` and `pixels_stroke_joins` that were moved away from the oracle's resampling, and `pixels_shape_layers` with the other form of `overlay`, are not yet verified against the oracle.
-
 ## Drawing
 
 - Only `Color` paints. Another `ShapeStyle` stops with a diagnostic, as does `Color.red`.
-- A tint set by `View.tint(_:)` is not declared. Text in a button's label is not tinted, unlike its unfilled shapes.
+- `View.tint(_:)` colors only the unfilled shapes of a button's label. With a tint set, text in a button's label, `Toggle`, `Slider`, `Picker`, `ProgressView` and `NavigationLink` stop with a diagnostic. Without one, text in a button's label is drawn in the foreground color.
 - A dynamic color sees the interface style of the environment's color scheme and no other trait of the hierarchy.
 - `UIView.overrideUserInterfaceStyle` takes `unspecified` and `light`; `dark` stops with a diagnostic.
 - A fill or stroke that is wider or taller than the window is drawn only where the window shows it at the time of layout.

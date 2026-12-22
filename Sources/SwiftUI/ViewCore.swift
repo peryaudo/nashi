@@ -1591,6 +1591,7 @@ private struct SafeArea {
                              alignment: environment.multilineTextAlignment, direction: environment.layoutDirection)
             }, rowIdentity: isBuildingList ? ObjectIdentifier(node) : nil, textSpacing: TextSpacing(font: resolved.font, scale: UIScreen.main.scale), draw: { rect, _ in
                 guard !HiddenLayout.active, let host = self.host, let window = host.window else { return [:] }
+                if environment.isButtonLabel { requireNoTint(environment) }
                 if !content.isEmpty { self.recordRowTextFrame?(rect) }
                 let visible = window.bounds.contains(rect) ? rect : rect.intersection(window.bounds)
                 if let image = Text.image(content, font: resolved.font, face: resolved.face, rect: rect, visible: visible, environment: environment) {
@@ -2508,7 +2509,8 @@ extension EquatableView: LayoutView {
 internal nonisolated struct CircularIndicator: View, LayoutView {
     var body: Never { nashiUnimplemented("PrimitiveView.body") }
     @MainActor fileprivate func layout(engine: ViewEngine, node: ViewNode, environment: EnvironmentValues, revision: Int) -> ViewLayout {
-        ViewLayout(count: 1, sizing: { _ in CGSize(width: 20, height: 20) }, draw: { rect, _ in
+        requireNoTint(environment)
+        return ViewLayout(count: 1, sizing: { _ in CGSize(width: 20, height: 20) }, draw: { rect, _ in
             engine.drawIndicator(in: rect)
             return [:]
         })
@@ -3363,6 +3365,11 @@ internal nonisolated struct ListLayoutView<Content: View>: View, LayoutView {
     }
 }
 
+/// A shape in a button's label is all that takes a tint so far.
+@MainActor private func requireNoTint(_ environment: EnvironmentValues) {
+    guard environment.tint == nil else { nashiUnimplemented("View.tint(_:)") }
+}
+
 /// How a shape view paints its path. A color without a value is one that has no resolution yet.
 private struct ShapePaint {
     let operation: ShapeOperation
@@ -3395,9 +3402,12 @@ private func interfaceStyle(_ environment: EnvironmentValues) -> UITraitCollecti
 /// A shape without a fill or a stroke takes the foreground color (Shapes D13), which in the label of
 /// an enabled button is the tint (Shapes `pixels_button_foreground`).
 private func foregroundPaint(_ environment: EnvironmentValues) -> ShapePaint {
-    let color = environment.isButtonLabel && environment.isEnabled
-        ? UIColor.systemBlue.resolvedColor(with: interfaceStyle(environment))
-        : UIColor(white: environment.colorScheme == .dark ? 1 : 0, alpha: 1)
+    var color: UIColor? = UIColor(white: environment.colorScheme == .dark ? 1 : 0, alpha: 1)
+    if environment.isButtonLabel && environment.isEnabled {
+        // A tint without a value is a color that has no resolution yet.
+        let tint = environment.tint.map(\.color) ?? UIColor.systemBlue
+        color = tint?.resolvedColor(with: interfaceStyle(environment))
+    }
     return ShapePaint(operation: .fill(FillStyle()), color: color)
 }
 
@@ -3545,6 +3555,7 @@ extension Divider: LayoutView {
 
 extension Toggle: LayoutView {
     @MainActor fileprivate func layout(engine: ViewEngine, node: ViewNode, environment: EnvironmentValues, revision: Int) -> ViewLayout {
+        requireNoTint(environment)
         let value = EvaluationContext.evaluate(on: node) { isOn.wrappedValue }
         var label = engine.build(label, node: node.child(0), environment: environment, revision: revision)
         if let members = label.members {
@@ -3609,6 +3620,7 @@ private struct FormDragRegion {
 
 extension Slider: LayoutView {
     @MainActor fileprivate func layout(engine: ViewEngine, node: ViewNode, environment: EnvironmentValues, revision: Int) -> ViewLayout {
+        requireNoTint(environment)
         let fraction = EvaluationContext.evaluate(on: node) { readFraction() }
         return ViewLayout(count: 1, sizing: { CGSize(width: formWidth($0.width, ideal: 0), height: 31) }, draw: { rect, _ in
             guard !HiddenLayout.active else { return [:] }
@@ -3644,6 +3656,7 @@ extension Slider: LayoutView {
 
 extension Picker: LayoutView {
     @MainActor fileprivate func layout(engine: ViewEngine, node: ViewNode, environment: EnvironmentValues, revision: Int) -> ViewLayout {
+        requireNoTint(environment)
         guard environment[SegmentedPickerStyleKey.self] else { nashiUnimplemented("Picker.body") }
         let options = engine.build(content, node: node.child(0), environment: environment, revision: revision).options
         let selectedValue = EvaluationContext.evaluate(on: node) { selection.wrappedValue }
@@ -4555,6 +4568,7 @@ internal nonisolated struct NavigationLinkView<Label: View>: View, LayoutView {
     let target: NavigationTarget?
     var body: Never { nashiUnimplemented("PrimitiveView.body") }
     @MainActor fileprivate func layout(engine: ViewEngine, node: ViewNode, environment: EnvironmentValues, revision: Int) -> ViewLayout {
+        requireNoTint(environment)
         let mount = engine.navigationMount
         engine.navigationScreen?.hasLink = true
         var labelEnvironment = environment

@@ -322,6 +322,7 @@ public struct EnvironmentValues: CustomStringConvertible {
     public var multilineTextAlignment: TextAlignment = .leading
     /// Whether the view is in a button's label, whose unpainted shapes take the tint.
     internal var isButtonLabel = false
+    internal var tint: Color? = nil
     public subscript<K>(key: K.Type) -> K.Value where K : EnvironmentKey {
         get {
             guard let stored = values[ObjectIdentifier(key)] else {
@@ -338,6 +339,7 @@ public struct EnvironmentValues: CustomStringConvertible {
               holdsAccessibilityWrites == other.holdsAccessibilityWrites,
               layoutDirection == other.layoutDirection, locale == other.locale, sizeCategory == other.sizeCategory,
               font == other.font, multilineTextAlignment == other.multilineTextAlignment, isButtonLabel == other.isButtonLabel,
+              tint.map(\.color) == other.tint.map(\.color),
               values.count == other.values.count else { return false }
         return values.allSatisfy { key, value in
             guard let otherValue = other.values[key] else { return false }
@@ -1147,6 +1149,7 @@ public extension View {
     nonisolated func background<V>(alignment: Alignment = .center, @ViewBuilder content: () -> V) -> some View where V : View { LayeredLayoutView(content: self, background: content(), alignment: alignment) }
     nonisolated func blur(radius: CGFloat, opaque: Bool = false) -> some View { BlurLayoutView(content: self, radius: radius, opaque: opaque) }
     nonisolated func colorScheme(_ colorScheme: ColorScheme) -> some View { environment(\.colorScheme, colorScheme) }
+    nonisolated func tint(_ tint: Color?) -> some View { environment(\.tint, tint) }
     nonisolated func contentShape<S>(_ shape: S, eoFill: Bool = false) -> some View where S : Shape { ContentShapeLayoutView(content: self, shape: shape, eoFill: eoFill) }
     nonisolated func disabled(_ disabled: Bool) -> some View { AppearanceEffectView(content: self, effect: .disabled(disabled)) }
     nonisolated func environment<V>(_ keyPath: WritableKeyPath<EnvironmentValues, V>, _ value: V) -> some View { EnvironmentValueView(content: self, keyPath: keyPath, value: value) }

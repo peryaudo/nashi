@@ -2348,6 +2348,9 @@ precondition(germanSize.width > englishSize.width)
                  *flags["link_flags"], "-o", str(executable)],
                 capture_output=True, text=True, timeout=120)
             self.assertEqual(compiled.returncode, 0, compiled.stderr)
+            fonts = dict(os.environ,
+                         NASHI_SYSTEM_FONT_REGULAR=str(REPOSITORY / "conformance/fonts/LiberationSans-Regular.ttf"),
+                         NASHI_SYSTEM_FONT_BOLD=str(REPOSITORY / "conformance/fonts/LiberationSans-Bold.ttf"))
             for section in ("fills", "strokes", "composition", "wide-curves", "buttons", "styles",
                             "updates", "mirroring"):
                 with self.subTest(section):
@@ -2360,9 +2363,13 @@ precondition(germanSize.width > englishSize.width)
                     ("nan-limit", "Shape.stroke(_:style:)"),
                     ("nan-path", "Shape.fill(_:style:)"),
                     ("other-style", "Shape.fill(_:style:)"),
-                    ("unresolved-color", "Color.red resolution")):
+                    ("unresolved-color", "Color.red resolution"),
+                    ("unresolved-tint", "Color.red resolution"),
+                    ("tinted-text", "View.tint(_:)"),
+                    ("tinted-progress", "View.tint(_:)")):
                 with self.subTest(given):
-                    run = subprocess.run([executable, given], capture_output=True, text=True, timeout=30)
+                    run = subprocess.run([executable, given], env=fonts, capture_output=True, text=True,
+                                         timeout=30)
                     self.assertNotEqual(run.returncode, 0)
                     self.assertIn(f'unimplemented API reached: {diagnostic} (', run.stderr)
 

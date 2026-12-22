@@ -188,11 +188,19 @@ private let clear: Pixel = [0, 0, 0, 0]
             Button(action: {}) { Nested() }.tile("label")
             Button(action: {}) { Nested().fill(Color(red)) }.tile("filled")
             Button(action: {}) { Nested() }.disabled(true).tile("disabled")
+            Button(action: {}) { Nested() }.tint(Color(red)).tile("tinted")
+            Button(action: {}) { Nested() }.tint(Color(red)).tint(nil).tile("outer")
+            Button(action: {}) { Nested() }.tint(nil).tint(Color(red)).tile("reset")
+            Nested().tint(Color(red)).tile("plain")
         }
         mounted(tiles) { pixel, _ in
             expect(pixel("label", 20, 30), [0, 136, 255, 255], "an unpainted shape takes the tint")
             expect(pixel("filled", 20, 30), ink, "a fill keeps its color")
             expect(pixel("disabled", 20, 30), [0, 0, 0, 255], "a disabled button does not tint")
+            expect(pixel("tinted", 20, 30), ink, "the button's tint")
+            expect(pixel("outer", 20, 30), ink, "the inner tint wins over nil outside it")
+            expect(pixel("reset", 20, 30), [0, 136, 255, 255], "nil inside restores the accent")
+            expect(pixel("plain", 20, 30), [0, 0, 0, 255], "a tint leaves a plain shape")
         }
     }
 
@@ -263,6 +271,9 @@ private let clear: Pixel = [0, 0, 0, 0]
         case "nan-path": AnyView(Path(CGRect(x: 0, y: CGFloat.nan, width: 10, height: 10)).fill(Color(red)).tile("t"))
         case "other-style": AnyView(Nested().fill(OtherStyle()).tile("t"))
         case "unresolved-color": AnyView(Nested().fill(Color.red).tile("t"))
+        case "unresolved-tint": AnyView(Button(action: {}) { Nested() }.tint(Color.red).tile("t"))
+        case "tinted-text": AnyView(Button(action: {}) { Text("a") }.tint(Color(red)).tile("t"))
+        case "tinted-progress": AnyView(ProgressView().tint(Color(red)).tile("t"))
         default: preconditionFailure("unknown input " + input)
         }
         mounted(view) { _, _ in }
