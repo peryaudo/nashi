@@ -72,8 +72,19 @@ extension PathCore {
 
         for contour in finiteContours.flattened(tolerance: tolerance) {
             var points: [CGPoint] = []
-            for point in contour.points where points.last != point { points.append(point) }
-            if contour.closed && points.count > 1 && points.last == points.first { points.removeLast() }
+            var smooth: [Bool] = []
+            for (index, point) in contour.points.enumerated() {
+                if points.last != point {
+                    points.append(point)
+                    smooth.append(contour.smooth.contains(index))
+                } else if contour.smooth.contains(index) {
+                    smooth[smooth.count - 1] = true
+                }
+            }
+            if contour.closed && points.count > 1 && points.last == points.first {
+                points.removeLast()
+                smooth.removeLast()
+            }
             guard let first = points.first else { continue }
             if points.count == 1 {
                 // A move alone has no stroke. A zero-length segment or
@@ -90,13 +101,29 @@ extension PathCore {
             }
             let ends = Array(points.dropFirst()) + (contour.closed ? [first] : [])
             let directions = zip(points, ends).map { a, b in (b - a).unit }
+            // Along a curve the line is what its normal sweeps, so a radius
+            // of curvature below half the width leaves a hole (Stroke U22).
+            func isSmooth(_ index: Int) -> Bool {
+                guard smooth[index], contour.closed || (index > 0 && index < directions.count) else { return false }
+                let a = directions[(index + directions.count - 1) % directions.count], b = directions[index]
+                return a.x * b.x + a.y * b.y > 0
+            }
+            func normal(at point: Int, segment: Int) -> CGPoint {
+                guard isSmooth(point) else { return directions[segment].left * radius }
+                let previous = directions[(point + directions.count - 1) % directions.count]
+                return (previous + directions[point]).unit.left * radius
+            }
             for (index, direction) in directions.enumerated() {
-                let a = points[index], b = ends[index], normal = direction.left * radius
-                polygon([a - normal, b - normal, b + normal, a + normal])
-                if index > 0 { corner(a, incoming: directions[index - 1], outgoing: direction) }
+                let a = points[index], b = ends[index]
+                let start = normal(at: index, segment: index)
+                let end = normal(at: (index + 1) % points.count, segment: index)
+                polygon([a - start, b - end, b + end, a + start])
+                if index > 0 && !isSmooth(index) {
+                    corner(a, incoming: directions[index - 1], outgoing: direction)
+                }
             }
             if contour.closed {
-                corner(first, incoming: directions.last!, outgoing: directions[0])
+                if !isSmooth(0) { corner(first, incoming: directions.last!, outgoing: directions[0]) }
             } else {
                 endCap(first, direction: directions[0] * -1)
                 endCap(points.last!, direction: directions.last!)
@@ -105,11 +132,33 @@ extension PathCore {
         return result
     }
 
+    // The outline of this path's dashed stroke. A square cap on a dash of no
+    // length follows the direction of the path (Stroke U25).
+    func strokedDashes(lengths: [CGFloat], phase: CGFloat, width: CGFloat, cap: CGLineCap,
+                       join: CGLineJoin, miterLimit: CGFloat, tolerance: CGFloat) -> PathCore {
+        var squares = PathCore()
+        let radius = width / 2
+        let square: (CGPoint, CGPoint) -> Void = { p, direction in
+            let along = direction * radius, across = direction.left * radius
+            squares.elements += [.move(p - along - across), .line(p + along - across),
+                                 .line(p + along + across), .line(p - along + across), .close]
+        }
+        let dashes = dashed(lengths: lengths, phase: phase, tolerance: tolerance,
+                            zeroDash: cap == .square && width > 0 ? square : nil)
+        var result = dashes.stroked(width: width, cap: cap, join: join,
+                                    miterLimit: miterLimit, tolerance: tolerance)
+        result.elements += squares.elements
+        return result
+    }
+
     // Cut each flattened contour independently, retaining vertices inside
     // a painted interval so subsequent stroking joins them. A non-solid dashed closed
     // contour keeps open ends at its seam, even if one interval traverses
     // the entire perimeter (Stroke U30 and PathDerived U24).
-    func dashed(lengths: [CGFloat], phase: CGFloat, tolerance: CGFloat = 1 / 64) -> PathCore {
+    // A given `zeroDash` takes each dash of no length, with the path's
+    // direction there, in place of a zero-length segment in the result.
+    func dashed(lengths: [CGFloat], phase: CGFloat, tolerance: CGFloat = 1 / 64,
+                zeroDash: ((CGPoint, CGPoint) -> Void)? = nil) -> PathCore {
         precondition(phase.isFinite && tolerance.isFinite && tolerance > 0)
         precondition(lengths.allSatisfy { $0.isFinite && $0 >= 0 })
         guard !lengths.isEmpty else { return self }
@@ -131,10 +180,11 @@ extension PathCore {
             var index = initial
             var remaining = pattern[index] - offset
             var painting = false
-            func advance(at point: CGPoint) {
+            func advance(at point: CGPoint, direction: CGPoint) {
                 while remaining == 0 {
                     if index.isMultiple(of: 2) && !painting {
-                        result.elements += [.move(point), .line(point)]
+                        if let zeroDash { zeroDash(point, direction) }
+                        else { result.elements += [.move(point), .line(point)] }
                     }
                     index = (index + 1) % pattern.count
                     remaining = pattern[index]
@@ -147,7 +197,7 @@ extension PathCore {
                 precondition(length.isFinite)
                 guard length > 0 else { continue }
                 var position: CGFloat = 0
-                advance(at: a)
+                advance(at: a, direction: delta.unit)
                 while position < length {
                     let step = min(remaining, length - position)
                     let next = position + step
@@ -161,7 +211,7 @@ extension PathCore {
                     }
                     position = next
                     remaining -= step
-                    advance(at: end)
+                    advance(at: end, direction: delta.unit)
                 }
             }
         }

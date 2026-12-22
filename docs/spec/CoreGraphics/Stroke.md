@@ -1,8 +1,8 @@
 <!-- SPDX-License-Identifier: Apache-2.0 -->
 # CoreGraphics/Stroke
 
-Spec memo for stroking in a bitmap `CGContext` (PROMPT.md §7.6 step 2, a baseline area: nothing
-under `Sources/`). Documentation statements are own-words summaries of the cited pages.
+Spec memo for stroking in a bitmap `CGContext` (PROMPT.md §7.6 step 2, a baseline area; stroking is
+implemented on the target by `Sources/CoreGraphics/BitmapStroke.swift`). Documentation statements are own-words summaries of the cited pages.
 
 State of this memo (2026-12-18): the public oracle goldens record U1–U43 below.
 Facts cited as `CoreGraphics/BitmapContext` U*n* are oracle answers recorded in
@@ -384,6 +384,15 @@ The inputs named below would settle the remaining questions.
   whole bitmaps as in `CoreGraphics/EdgeCoverage` would settle it.
 - Strokes of Bézier curves and arcs added to the context, cusps and tight curves among them.
 - Drawing from more than one thread.
+
+## Choices of the implementation
+
+- A dash of no length with square caps paints a square that follows the path's direction
+  (`u25_zero_first_square`); a segment of no length added to the path paints the rotated one (U18).
+- Along a curve the outline is what the normal sweeps, so that an ellipse narrower than the line
+  width leaves its center clear (`u22_strokeellipse_small`); corners between straight segments get
+  the join. Not probed: overlapping strokes of several such curves, and dashed ones.
+- Non-finite widths, miter limits, dash phases and lengths leave the earlier value. Not probed.
 
 ## Probe coverage
 

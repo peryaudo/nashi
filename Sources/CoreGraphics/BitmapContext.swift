@@ -74,13 +74,24 @@ public final class CGContext: Hashable {
     package private(set) var imageWeightComputations = 0
     package private(set) var imageComponentConversions = 0
 
-    private struct State {
-        var shouldAntialias = true
-        var transform = CGAffineTransform.identity
+    struct Paint {
         var red: CGFloat = 0
         var green: CGFloat = 0
         var blue: CGFloat = 0
-        var colorAlpha: CGFloat = 1
+        var alpha: CGFloat = 1
+    }
+
+    struct State {
+        var shouldAntialias = true
+        var transform = CGAffineTransform.identity
+        var fill = Paint()
+        var stroke = Paint()
+        var lineWidth: CGFloat = 1
+        var lineCap = CGLineCap.butt
+        var lineJoin = CGLineJoin.miter
+        var miterLimit: CGFloat = 10
+        var dashLengths: [CGFloat] = []
+        var dashPhase: CGFloat = 0
         var alpha: CGFloat = 1
         var blend = CGBlendMode.normal
         var clip: [UInt8]?
@@ -92,12 +103,13 @@ public final class CGContext: Hashable {
         let storage: UnsafeMutableRawPointer
     }
 
-    private var state = State()
+    var state = State()
     private var allowsAntialiasing = true
     private var antialias: Bool { state.shouldAntialias && allowsAntialiasing }
-    private var currentPath = PathCore()
+    private(set) var currentPath = PathCore()
     private var pathBounds = CGRect.null
     private var unboundedPathRectangles: [UnboundedRectangle] = []
+    var hasUnboundedPathRectangles: Bool { !unboundedPathRectangles.isEmpty }
     private var stack: [State] = []
     private var layers: [TransparencyLayer] = []
     private let storage: UnsafeMutableRawPointer
@@ -191,37 +203,40 @@ public final class CGContext: Hashable {
     }
 
     public func setFillColor(_ color: CGColor) {
+        state.fill = paint(color, api: "CGContext.setFillColor(_:)")
+    }
+    public func setFillColor(gray: CGFloat, alpha: CGFloat) {
+        state.fill = paint(gray: gray, alpha: alpha)
+    }
+    public func setFillColor(red: CGFloat, green: CGFloat, blue: CGFloat, alpha: CGFloat) {
+        state.fill = paint(red: red, green: green, blue: blue, alpha: alpha)
+    }
+    func paint(_ color: CGColor, api: String) -> Paint {
         guard let destination = colorSpace,
               let converted = color.converted(to: destination, intent: .defaultIntent, options: nil),
               let components = converted.components else {
-            nashiUnimplemented("CGContext.setFillColor(_:)")
+            nashiUnimplemented(api)
         }
-        if destination.model == .monochrome {
-            setFillColor(gray: components[0], alpha: converted.alpha)
-        } else {
-            setFillColor(red: components[0], green: components[1], blue: components[2], alpha: converted.alpha)
-        }
+        return destination.model == .monochrome
+            ? paint(gray: components[0], alpha: converted.alpha)
+            : paint(red: components[0], green: components[1], blue: components[2], alpha: converted.alpha)
     }
-    public func setFillColor(gray: CGFloat, alpha: CGFloat) {
+    func paint(gray: CGFloat, alpha: CGFloat) -> Paint {
         let component = Self.clamp(gray)
-        state.red = component
-        state.green = component
-        state.blue = component
-        state.colorAlpha = Self.clamp(alpha)
+        return Paint(red: component, green: component, blue: component, alpha: Self.clamp(alpha))
     }
-    public func setFillColor(red: CGFloat, green: CGFloat, blue: CGFloat, alpha: CGFloat) {
-        state.red = Self.clamp(red)
-        state.green = Self.clamp(green)
-        state.blue = Self.clamp(blue)
-        state.colorAlpha = Self.clamp(alpha)
+    func paint(red: CGFloat, green: CGFloat, blue: CGFloat, alpha: CGFloat) -> Paint {
+        var result = Paint(red: Self.clamp(red), green: Self.clamp(green), blue: Self.clamp(blue),
+                           alpha: Self.clamp(alpha))
         if let space = colorSpace, space.model == .monochrome {
             let color = CGColor(colorSpace: CGColorSpaceCreateDeviceRGB(),
-                                components: [state.red, state.green, state.blue, 1])!
+                                components: [result.red, result.green, result.blue, 1])!
             let gray = color.converted(to: space, intent: .defaultIntent, options: nil)!.components![0]
-            state.red = Self.clamp(gray)
-            state.green = state.red
-            state.blue = state.red
+            result.red = Self.clamp(gray)
+            result.green = result.red
+            result.blue = result.red
         }
+        return result
     }
     public func setShouldAntialias(_ shouldAntialias: Bool) { state.shouldAntialias = shouldAntialias }
     public func setAllowsAntialiasing(_ allowsAntialiasing: Bool) { self.allowsAntialiasing = allowsAntialiasing }
@@ -234,11 +249,11 @@ public final class CGContext: Hashable {
     public func fill(_ rects: [CGRect]) { drawRectangles(rects, clear: false) }
     public func clear(_ rect: CGRect) { drawRectangles([rect], clear: true) }
 
-    private var finiteTransform: Bool {
+    var finiteTransform: Bool {
         [ctm.a, ctm.b, ctm.c, ctm.d, ctm.tx, ctm.ty].allSatisfy { $0.isFinite }
     }
     private var transformDeterminant: CGFloat { (-ctm.b * ctm.c).addingProduct(ctm.a, ctm.d) }
-    private var validTransform: Bool {
+    var validTransform: Bool {
         finiteTransform && transformDeterminant.isFinite && transformDeterminant != 0
     }
 
@@ -274,9 +289,9 @@ public final class CGContext: Hashable {
     // Hierarchy rendering composites colours before rounding to the output byte.
     fileprivate var nashiHierarchyCompositing = false
 
-    private func compositeHierarchyFill(_ coverage: [UInt8]) {
-        let alpha = CGFloat(Float16(state.colorAlpha)) * state.alpha
-        let premultiplied = [state.red, state.green, state.blue].map { CGFloat(Float16(Float16($0) * Float16(alpha))) }
+    private func compositeHierarchyFill(_ coverage: [UInt8], paint: Paint) {
+        let alpha = CGFloat(Float16(paint.alpha)) * state.alpha
+        let premultiplied = [paint.red, paint.green, paint.blue].map { CGFloat(Float16(Float16($0) * Float16(alpha))) }
         let bytes = drawingStorage.assumingMemoryBound(to: UInt8.self)
         for y in 0..<height {
             for x in 0..<width {
@@ -295,11 +310,13 @@ public final class CGContext: Hashable {
         }
     }
 
-    private func draw(_ shape: PathCore, rule: CGPathFillRule, clear: Bool, pathFill: Bool = true) {
+    func draw(_ shape: PathCore, rule: CGPathFillRule, clear: Bool, pathFill: Bool = true,
+              paint: Paint? = nil) {
         guard !shape.elements.isEmpty else { return }
+        let paint = paint ?? state.fill
         let coverage = rasterCoverage(shape.finiteContours, rule: rule, pathFill: pathFill)
-        if nashiHierarchyCompositing && !clear && state.blend == .normal && !drawingLittleEndian && drawingAlphaInfo == .premultipliedLast && state.colorAlpha < 1 {
-            compositeHierarchyFill(coverage)
+        if nashiHierarchyCompositing && !clear && state.blend == .normal && !drawingLittleEndian && drawingAlphaInfo == .premultipliedLast && paint.alpha < 1 {
+            compositeHierarchyFill(coverage, paint: paint)
             return
         }
         guard let w = Int32(exactly: width), let h = Int32(exactly: height),
@@ -315,10 +332,10 @@ public final class CGContext: Hashable {
         } else {
             format = first ? PIXMAN_b8g8r8a8 : PIXMAN_a8b8g8r8
         }
-        let alpha = clear ? 0 : state.colorAlpha * state.alpha
+        let alpha = clear ? 0 : paint.alpha * state.alpha
         func channel(_ value: CGFloat) -> UInt16 { UInt16((value * alpha * 255).rounded()) * 257 }
-        var color = pixman_color_t(red: channel(state.red), green: channel(state.green),
-                                  blue: channel(state.blue), alpha: channel(1))
+        var color = pixman_color_t(red: channel(paint.red), green: channel(paint.green),
+                                  blue: channel(paint.blue), alpha: channel(1))
         let destination = monochrome ? nil
             : pixman_image_create_bits(format, w, h, drawingStorage.assumingMemoryBound(to: UInt32.self), stride)
         let source = monochrome ? nil : pixman_image_create_solid_fill(&color)

@@ -38,6 +38,8 @@ struct PathCore {
     struct Polyline {
         var points: [CGPoint]
         var closed: Bool
+        // Indices of points where the outline is a curve without a corner.
+        var smooth: Set<Int> = []
     }
 
     var elements: [Element] = []
@@ -213,8 +215,20 @@ struct PathCore {
         precondition(tolerance.isFinite && tolerance > 0)
         return subpaths.map { subpath in
             var points = [subpath.start]
-            for curve in subpath.curves { curve.flatten(tolerance: tolerance, near: region, into: &points) }
-            return Polyline(points: points, closed: subpath.closed)
+            var smooth: Set<Int> = []
+            var previous: Bezier?
+            for curve in subpath.curves {
+                if previous?.continuesSmoothly(into: curve) == true { smooth.insert(points.count - 1) }
+                let first = points.count
+                curve.flatten(tolerance: tolerance, near: region, into: &points)
+                if curve.points.count > 2 { smooth.formUnion(first..<(points.count - 1)) }
+                previous = curve
+            }
+            if subpath.closed, subpath.end == subpath.start, let first = subpath.curves.first,
+               previous?.continuesSmoothly(into: first) == true {
+                smooth.insert(0)
+            }
+            return Polyline(points: points, closed: subpath.closed, smooth: smooth)
         }
     }
 
@@ -241,6 +255,17 @@ struct Bezier {
     init(points: [CGPoint]) {
         precondition(points.allSatisfy { $0.x.isFinite && $0.y.isFinite })
         self.points = points
+    }
+
+    // Two curves whose tangents have the same direction where they meet.
+    func continuesSmoothly(into next: Bezier) -> Bool {
+        guard points.count > 2, next.points.count > 2,
+              let end = points.last, let before = points.last(where: { $0 != end }),
+              let after = next.points.first(where: { $0 != next.points[0] }) else { return false }
+        let a = CGPoint(x: end.x - before.x, y: end.y - before.y)
+        let b = CGPoint(x: after.x - next.points[0].x, y: after.y - next.points[0].y)
+        let lengths = CGFloat(hypot(Double(a.x), Double(a.y)) * hypot(Double(b.x), Double(b.y)))
+        return abs(a.x * b.y - a.y * b.x) <= lengths / 1_000_000 && a.x * b.x + a.y * b.y > 0
     }
 
     func split(at t: CGFloat) -> (Bezier, Bezier) {
