@@ -56,6 +56,7 @@ No WWDC session or Apple OSS was used.
   this challenge so that the next protection space is offered to the delegate. [Disp, Art]
 - D5. The client answers the protocol on the thread that called `urlProtocol(_:didReceive:)`. It
   may add a default credential to the challenge it passes on when the protocol gave none. [P-recv]
+  The simulator contradicts the first sentence: see U18.
 - D6. `urlProtocol(_:didCancel:)` tells the client that a challenge was cancelled. [P-canc]
 - D7. With `URLSession` the challenge's `sender` is for information only; a delegate must answer
   through the completion handler, not through the sender. [Sender]
@@ -115,7 +116,7 @@ Delivery
   are for challenges without a failure response.
 
 Answers to the sender. A sender call gets the protocol's challenge instance, on the thread that
-made the client call.
+ran `startLoading()` (U18).
 
 - U3. `useCredential` with a credential calls `use(_:for:)` with a copy of it. With `nil` it calls
   `performDefaultHandling(for:)`, with or without a proposed credential.
@@ -159,7 +160,7 @@ Task delegates and forms
 Timing
 
 - U13. While the handler is held the task stays running and the sender is not called. An answer
-  from another queue calls the sender on the client's thread. (`late_answer_from_other_queue`)
+  from another queue calls the sender on the protocol's loading thread. (`late_answer_from_other_queue`)
 - U14. A second challenge asks the delegate again, with the failure count and proposed credential
   the protocol gave it; a `useCredential` answer to the first changes neither.
   (`second_challenge_after_answer`)
@@ -168,17 +169,17 @@ Timing
 - U16. `task.cancel()` with a challenge unanswered completes the task with -999; neither it nor a
   later answer calls the sender. (`task_cancel_while_held`)
 
-## Unspecified: waiting for the oracle
+Queues and threads
 
-- U17. The queue and thread of a challenge method when the app supplies the delegate queue: its
-  own serial queue or `OperationQueue.main`, for the session method, the task method and both
-  `async` forms. The `onDelegateQueue` and `onMainThread` facts of the cases named
-  `ownQueue...` and `mainQueue...` in `late_answer_from_other_queue`.
-- U18. A protocol that calls `urlProtocol(_:didReceive:)` from a block on a global dispatch
-  queue: whether and on which thread the sender is called while that thread stays taken and runs
-  no run loop, while it runs its run loop, and by the default when the delegate has no challenge
-  method. The cases named `queue...` in `use_password_credential`; `onClientThread` there is
-  the dispatch queue's thread and `onLoadingThread` the thread of `startLoading()`.
+- U17. With a delegate queue of the app's, a serial queue of its own or `OperationQueue.main`,
+  the completion-handler session and task methods run on that queue. The `async` forms do not:
+  neither `OperationQueue.current` is the queue nor is it the main thread. The sender is called on
+  the loading thread in all of them. (`ownQueue...` and `mainQueue...` in
+  `late_answer_from_other_queue`)
+- U18. A protocol that calls `urlProtocol(_:didReceive:)` from a block on a global dispatch queue
+  has its sender called on the thread of `startLoading()`, not on the calling thread, both while
+  that thread stays taken and while it runs its run loop, and also by the default without a
+  delegate method. (`queue...` in `use_password_credential`) This contradicts D5.
 
 ## Probe coverage
 

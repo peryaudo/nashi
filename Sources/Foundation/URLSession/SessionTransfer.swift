@@ -84,7 +84,7 @@ internal final class SessionTransfer: @unchecked Sendable {
         case failure(any Error)
         case redirect(URLRequest, URLResponse)
         case cached(CachedURLResponse)
-        case challenge(URLAuthenticationChallenge, ChallengeClientThread)
+        case challenge(URLAuthenticationChallenge)
     }
 
     private let session: URLSession
@@ -271,8 +271,8 @@ internal final class SessionTransfer: @unchecked Sendable {
             case .cached(let cached):
                 received(cached.response, policy: .notAllowed, task: task)
                 pending.insert(contentsOf: [.data(cached.data), .finish], at: pending.startIndex)
-            case .challenge(let challenge, let thread):
-                received(challenge, on: thread, task: task)
+            case .challenge(let challenge):
+                received(challenge, task: task)
             }
         }
         if pending.isEmpty { pending = [] }
@@ -484,13 +484,13 @@ internal final class SessionTransfer: @unchecked Sendable {
         }
     }
 
-    private func received(_ challenge: URLAuthenticationChallenge, on thread: ChallengeClientThread,
-                          task: URLSessionTask) {
+    private func received(_ challenge: URLAuthenticationChallenge, task: URLSessionTask) {
+        let reply = ChallengeReply(thread: session.protocolThread)
         let answering = client
         let delegate = ChallengeDelegate(for: challenge.protectionSpace, task: task,
                                          session: session.delegate)
         guard let delegate else {
-            thread.answerByDefault(challenge)
+            reply.answerByDefault(challenge)
             return
         }
         let given = challenge.delegateCopy()
@@ -503,7 +503,7 @@ internal final class SessionTransfer: @unchecked Sendable {
                 if disposition == .cancelAuthenticationChallenge {
                     task.cancel()
                 } else {
-                    thread.answer(challenge, disposition: disposition, credential: credential)
+                    reply.answer(challenge, disposition: disposition, credential: credential)
                 }
             }
         }
@@ -599,7 +599,7 @@ private final class SessionProtocolClient: NSObject, URLProtocolClient, @uncheck
     }
 
     func urlProtocol(_ loader: URLProtocol, didReceive challenge: URLAuthenticationChallenge) {
-        transfer?.submit(.challenge(challenge, ChallengeClientThread()), from: self)
+        transfer?.submit(.challenge(challenge), from: self)
     }
 
     // A delegate that answers afterwards still reaches the sender, and it is asked nothing

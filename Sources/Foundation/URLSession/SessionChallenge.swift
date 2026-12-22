@@ -38,6 +38,11 @@ internal final class ProtocolThread: @unchecked Sendable {
         self.loop.perform { loop.value.remove(port.value, forMode: .default) }
     }
 
+    /// Runs `body` on the thread once it is free.
+    func perform(_ body: @escaping @Sendable () -> Void) {
+        loop.perform(body)
+    }
+
     /// Runs `body` on the thread and returns when it has run.
     func sync(_ body: @escaping () -> Void) {
         let done = DispatchSemaphore(value: 0)
@@ -55,9 +60,10 @@ private struct UncheckedBox<Value>: @unchecked Sendable {
     init(_ value: Value) { self.value = value }
 }
 
-/// The run loop of the thread that sent a challenge, where its sender is answered.
-internal struct ChallengeClientThread: @unchecked Sendable {
-    private let loop = RunLoop.current
+/// Answers a challenge's sender on the protocol's loading thread, whichever thread sent the
+/// challenge (memo, U18).
+internal struct ChallengeReply: Sendable {
+    let thread: ProtocolThread
 
     /// What the sender is told when no delegate decides (memo, U8).
     func answerByDefault(_ challenge: URLAuthenticationChallenge) {
@@ -106,7 +112,7 @@ internal struct ChallengeClientThread: @unchecked Sendable {
     private func tell(about challenge: URLAuthenticationChallenge,
                       _ call: @escaping @Sendable (any URLAuthenticationChallengeSender) -> Void) {
         guard challenge.failureResponse == nil else { return }
-        loop.perform {
+        thread.perform {
             if let sender = challenge.sender { call(sender) }
         }
     }
