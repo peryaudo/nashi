@@ -94,6 +94,11 @@ Each name is a probe of `conformance/probes/CoreFoundation/Basics/`.
 - U10. Instances of two `NSObject` subclasses, and of a subclass and `NSObject`, share an identifier
   (`type_id_object_subclasses`).
 
+Open until the oracle answers this probe:
+
+- U11. Whether instances of two Swift classes that do not descend from `NSObject` share an identifier, with
+  each other and with `NSObject` (`type_id_swift_classes`).
+
 ## The target's answers
 
 - The type numbers are Nashi's own. `CFGetTypeID` tells strings, numbers, Booleans, data, arrays,
@@ -112,5 +117,3 @@ Each name is a probe of `conformance/probes/CoreFoundation/Basics/`.
 
 - A nil argument: the signatures allow writing it, and no source here states what happens. The target ends
   the process.
-- Whether an instance of a Swift class that does not descend from `NSObject` has the common number of U10:
-  `CFGetTypeID` of instances of two such classes and of `NSObject` would settle it.
