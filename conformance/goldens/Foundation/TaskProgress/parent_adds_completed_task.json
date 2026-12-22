@@ -17,12 +17,129 @@
       "value": true
     },
     {
+      "key": "dataChildBeforeAdding",
+      "kind": "value",
+      "value": {
+        "completed": 100,
+        "finished": true,
+        "fraction": 1.0,
+        "indeterminate": false,
+        "total": 100
+      }
+    },
+    {
       "key": "parent",
+      "kind": "value",
+      "value": {
+        "completed": 3,
+        "finished": false,
+        "fraction": 0.375,
+        "indeterminate": false,
+        "total": 8
+      }
+    },
+    {
+      "key": "uploadResponseArrived",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "uploadChunkArrived",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "uploadCompletionArrived",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "uploadChildBeforeAdding",
+      "kind": "value",
+      "value": {
+        "completed": 100,
+        "finished": true,
+        "fraction": 1.0,
+        "indeterminate": false,
+        "total": 100
+      }
+    },
+    {
+      "key": "uploadParent",
+      "kind": "value",
+      "value": {
+        "completed": 3,
+        "finished": false,
+        "fraction": 0.375,
+        "indeterminate": false,
+        "total": 8
+      }
+    },
+    {
+      "key": "downloadChunkArrived",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "downloadCompletionArrived",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "downloadChildBeforeAdding",
+      "kind": "value",
+      "value": {
+        "completed": 100,
+        "finished": true,
+        "fraction": 1.0,
+        "indeterminate": false,
+        "total": 100
+      }
+    },
+    {
+      "key": "downloadParent",
+      "kind": "value",
+      "value": {
+        "completed": 3,
+        "finished": false,
+        "fraction": 0.375,
+        "indeterminate": false,
+        "total": 8
+      }
+    },
+    {
+      "key": "failedResponseArrived",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "failedChunkArrived",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "failedCompletionArrived",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "failedChildBeforeAdding",
+      "kind": "value",
+      "value": {
+        "completed": 5,
+        "finished": false,
+        "fraction": 0.457143,
+        "indeterminate": false,
+        "total": 100
+      }
+    },
+    {
+      "key": "failedParent",
       "kind": "value",
       "value": {
         "completed": 0,
         "finished": false,
-        "fraction": 0.01875,
+        "fraction": 0.171429,
         "indeterminate": false,
         "total": 8
       }
@@ -30,5 +147,5 @@
   ],
   "schema": 1,
   "screenshots": [],
-  "source_sha256": "de0a08fbdba87b0d88575fb26b33be4984e5e9d40ca7a6330c3f1a4b95c03ccc"
+  "source_sha256": "f9c4244eff2e0a0888853a5328719ba2112af37078a2a5370c0e4bcb364ec103"
 }
