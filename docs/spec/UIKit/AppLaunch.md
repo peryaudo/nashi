@@ -391,6 +391,9 @@ The following answers are from the public goldens in `conformance/goldens/UIKit/
   lays out first; then the taking window's old root gets didDisappear, the taken one isAppearing and didAppear without
   layout callbacks, and the replacement didAppear. The same probe's first showing of two windows in one turn shows the
   window shown second laying out first, while didAppear follows showing order.
+- Q15, two windows whose roots appear in one turn (`layout_order_two_key_shows`, `layout_order_key_then_visible`):
+  the window shown second lays out first, though created earlier, and whether it was made key or only shown;
+  didAppear follows showing order.
 - Q20–Q21: `first_view_read`, `inspect_unloaded_view`, `load_if_needed_twice` confirm lazy loading
   happens once and inspection does not load.
 - Q22–Q24: `assign_unloaded_view` and `direct_load_view` show assignment and direct load do not
@@ -427,10 +430,6 @@ The following answers are from the public goldens in `conformance/goldens/UIKit/
 - Rotation, other devices, a second screen, and assigning `screen`.
 - A window never made key, shown while no window of the app is key. The target leaves it not key. A probe would need
   to know that the probe host has no key window then.
-- The layout order of two windows whose roots appear in one turn when showing order, creation order and key status
-  differ from each other. The target lays out the window shown later first. A probe would show the later-created window
-  first, with the earlier one made key or not, and record both controllers' callbacks without a snapshot before the run
-  loop.
 - Changing a loaded root's view while it is installed. Record the final hierarchy and callback order.
 - `init(coder:)` and `encode(with:)` of a view controller: archiving a plain controller and reading it back.
 
@@ -539,8 +538,7 @@ are under Q12 and Q17. The holdout samples these cases with other window frames.
 `layout_order_two_key_shows` and `layout_order_key_then_visible` show the later-created of two windows first and the
 earlier one second in the same turn, the second by `makeKeyAndVisible()` or by `isHidden = false`. They record both
 roots' appearance and layout callbacks after the run loop, with no snapshot, to separate showing order from creation
-order and key status. They have no oracle answer yet; until then the target's order there is not verified. The holdout
-samples one of these cases with other window frames.
+order and key status, with their answers under Q15. The holdout samples one of these cases with other window frames.
 
 ## Standalone launch
 
