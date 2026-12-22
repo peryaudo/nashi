@@ -71,7 +71,7 @@ extension UIView: @preconcurrency NashiLayerViewDrawing {
         // DrawRect Q38: a redraw that draws nothing keeps the last image, except
         // that a clearing, nonopaque view loses it and stays marked.
         if !nashiViewDrew(context), background == nil, previous != nil {
-            guard clearsContextBeforeDrawing && !opaque else { return false }
+            guard clearsContext && !opaque else { return false }
             nashiBacking = nil
             layer.contents = nil
             return true

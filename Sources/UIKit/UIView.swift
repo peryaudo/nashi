@@ -717,12 +717,9 @@ open class UIView: UIResponder, @preconcurrency NSCoding {
         for child in subviews { child.layoutIfNeeded() }
     }
 
-    // Views whose content this framework gives them have their own drawing state.
-    private var sharesViewDrawingState: Bool {
-        if nashiDrawsContent { return true }
-        return !(self is UILabel || self is UIControl || self is UINavigationBar || self is UIScrollView
-                 || self is UIWindow || self is UISearchBar || self is UIRefreshControl)
-    }
+    // The drawing state is observed for plain views and the app's subclasses of
+    // them; an image view keeps its own.
+    private var sharesViewDrawingState: Bool { self is UIImageView || nashiIsPlainView }
     // A plain view or an app's subclass of it: no class of these frameworks lies
     // between its own and UIView, so none draws content of its own.
     package var nashiIsPlainView: Bool {
@@ -763,7 +760,7 @@ open class UIView: UIResponder, @preconcurrency NSCoding {
             if previous != tintAdjustmentMode { notifyTintAdjustmentChange() }
         }
     }
-    private var clearsContext = true
+    internal private(set) var clearsContext = true
     open var clearsContextBeforeDrawing: Bool {
         get {
             guard sharesViewDrawingState else { nashiUnimplemented("UIView.clearsContextBeforeDrawing") }
@@ -1000,11 +997,11 @@ open class UIView: UIResponder, @preconcurrency NSCoding {
     }
     // UIImageView Q11 and Q40, DrawRect Q10.
     open func setNeedsDisplay() {
-        guard sharesViewDrawingState else { nashiUnimplemented("UIView.setNeedsDisplay()") }
+        guard nashiDrawsContent || sharesViewDrawingState else { nashiUnimplemented("UIView.setNeedsDisplay()") }
         layer.setNeedsDisplay()
     }
     open func setNeedsDisplay(_ rect: CGRect) {
-        guard sharesViewDrawingState else { nashiUnimplemented("UIView.setNeedsDisplay(_:)") }
+        guard nashiDrawsContent || sharesViewDrawingState else { nashiUnimplemented("UIView.setNeedsDisplay(_:)") }
         layer.setNeedsDisplay(rect)
     }
     private var imageViewScale: CGFloat = 1

@@ -48,6 +48,9 @@ These need a new probe; the target's behavior is in the memo under "Not probed".
 - `contentScaleFactor` of a view without `draw(_:)` in a window: reading it traps unless it was
   assigned.
 - A `UILabel` subclass that overrides `draw(_:)`: displaying it traps.
+- The drawing properties of a framework view's subclass (`isOpaque`, `contentMode`,
+  `clearsContextBeforeDrawing`, `contentScaleFactor`): reading or setting them traps, also when it
+  overrides `draw(_:)`.
 - A background color under content that does not cover the bounds after a resize.
 - A redraw that only clears, and a redraw that draws nothing over a background color.
 - A second drawing of an opaque view with a background color, without rendering between.

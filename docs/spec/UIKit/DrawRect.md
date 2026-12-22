@@ -438,6 +438,9 @@ The following inputs remain outside the recorded answers.
   `UIScrollView`, the bars, `UIWindow`) and of their subclasses. The target traps in
   `draw(_:)`, also when an override calls `super`, and in `display()` of a view that does not
   override it. Input: `draw(_:)` and `layer.display()` with the contents read after, on each.
+- `isOpaque`, `contentMode`, `clearsContextBeforeDrawing` and `contentScaleFactor` of those views and
+  their subclasses, also of one that overrides `draw(_:)`. The target traps on them; marking such a
+  subclass with `setNeedsDisplay` works. Input: the four values of each before and after a display.
 - A background color beside content that does not cover the bounds. The target fills the bounds with
   the color there. Input: samples after a resize under `center` with a translucent background.
 - What counts as a redraw that draws nothing (Q38). The target counts drawing calls, so a redraw

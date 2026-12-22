@@ -5458,9 +5458,11 @@ final class UIKitNavigationTests: XCTestCase {
         let build = try ModuleBuild.made()
         let source = #"""
             import UIKit
+            import Foundation
 
             final class Card: UIView {}
             final class Caption: UILabel {}
+            final class Drawn: UILabel { override func draw(_ rect: CGRect) {} }
             MainActor.assumeIsolated {
                 let frame = CGRect(x: 0, y: 0, width: 20, height: 10)
                 for view in [UIView(frame: frame), Card(frame: frame)] {
@@ -5471,6 +5473,21 @@ final class UIKitNavigationTests: XCTestCase {
                 }
                 let view: UIView = CommandLine.arguments[1] == "control" ? UIControl(frame: frame)
                     : CommandLine.arguments[1] == "subclass" ? Caption(frame: frame) : UILabel(frame: frame)
+                if CommandLine.arguments[1] == "drawing" {
+                    let drawn = Drawn(frame: frame)
+                    drawn.setNeedsDisplay()
+                    drawn.setNeedsDisplay(frame)
+                    print("marked")
+                    fflush(stdout)
+                    switch CommandLine.arguments[2] {
+                    case "opaque": _ = drawn.isOpaque
+                    case "mode": _ = drawn.contentMode
+                    case "scale": _ = drawn.contentScaleFactor
+                    default: _ = drawn.clearsContextBeforeDrawing
+                    }
+                    print(" survived")
+                    return
+                }
                 print("made", terminator: "")
                 if CommandLine.arguments[2] == "draw" { view.draw(frame) } else { view.layer.display() }
                 print(" survived")
@@ -5480,12 +5497,21 @@ final class UIKitNavigationTests: XCTestCase {
         XCTAssertTrue(compiled.silentSuccess, compiled.everything)
         guard compiled.silentSuccess else { return }
         let fonts = repository.appendingPathComponent("ThirdParty/liberation-fonts")
+        let font = ["/usr/bin/env",
+            "NASHI_SYSTEM_FONT_REGULAR=\(fonts.appendingPathComponent("LiberationSans-Regular.ttf").path)",
+            "NASHI_SYSTEM_FONT_BOLD=\(fonts.appendingPathComponent("LiberationSans-Bold.ttf").path)"]
+        // A drawing subclass may be marked, but its properties stay unobserved.
+        for (property, trap) in [("opaque", "UIView.isOpaque"), ("mode", "UIView.contentMode"),
+                                 ("scale", "UIView.contentScaleFactor"), ("clears", "UIView.clearsContextBeforeDrawing")] {
+            let ended = try execute(font + [program.path, "drawing", property])
+            XCTAssertTrue(ended.signalled || ended.status != 0, "\(property): \(ended.everything)")
+            XCTAssertTrue(ended.output.contains("marked"), "\(property): \(ended.everything)")
+            XCTAssertTrue(ended.errors.contains(trap), "\(property): \(ended.everything)")
+            XCTAssertFalse(ended.output.contains("survived"), property)
+        }
         for kind in ["label", "subclass", "control"] {
             for (call, trap) in [("draw", "UIView.draw(_:)"), ("display", "CALayer.display()")] {
-                let ended = try execute(["/usr/bin/env",
-                    "NASHI_SYSTEM_FONT_REGULAR=\(fonts.appendingPathComponent("LiberationSans-Regular.ttf").path)",
-                    "NASHI_SYSTEM_FONT_BOLD=\(fonts.appendingPathComponent("LiberationSans-Bold.ttf").path)",
-                    program.path, kind, call])
+                let ended = try execute(font + [program.path, kind, call])
                 XCTAssertTrue(ended.signalled || ended.status != 0, "\(kind) \(call): \(ended.everything)")
                 XCTAssertTrue(ended.errors.contains(trap), "\(kind) \(call): \(ended.everything)")
                 XCTAssertFalse(ended.output.contains("survived"), "\(kind) \(call)")
