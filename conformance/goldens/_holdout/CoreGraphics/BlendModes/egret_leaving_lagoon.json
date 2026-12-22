@@ -1,0 +1,40 @@
+{
+  "probe": "CoreGraphics/BlendModes/egret_leaving_lagoon",
+  "records": [
+    {
+      "key": "saturation premultipliedLast opaque",
+      "kind": "sample",
+      "value": [
+        [0.176471, 0.701961],
+        [0.266667, 0.305882]
+      ]
+    },
+    {
+      "key": "saturation premultipliedLast translucent",
+      "kind": "sample",
+      "value": [
+        [0.176471, 0.701961],
+        [0.211765, 0.72549]
+      ]
+    },
+    {
+      "key": "saturation noneSkipLast opaque",
+      "kind": "sample",
+      "value": [
+        [0.25098, 1.0],
+        [0.0, 0.011765]
+      ]
+    },
+    {
+      "key": "saturation noneSkipLast translucent",
+      "kind": "sample",
+      "value": [
+        [0.25098, 1.0],
+        [0.14902, 0.607843]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e8a6253233ec73ebb1d292da04653cbc2acfd728d38a5ad7ebd83b00b1cb5b10"
+}

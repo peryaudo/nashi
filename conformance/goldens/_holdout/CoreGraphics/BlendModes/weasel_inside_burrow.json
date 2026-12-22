@@ -1,0 +1,40 @@
+{
+  "probe": "CoreGraphics/BlendModes/weasel_inside_burrow",
+  "records": [
+    {
+      "key": "color none opaque",
+      "kind": "sample",
+      "value": [
+        [0.176471],
+        [0.447059]
+      ]
+    },
+    {
+      "key": "color none translucent",
+      "kind": "sample",
+      "value": [
+        [0.176471],
+        [0.282353]
+      ]
+    },
+    {
+      "key": "color premultipliedLast opaque",
+      "kind": "sample",
+      "value": [
+        [0.176471, 0.701961],
+        [0.270588, 0.305882]
+      ]
+    },
+    {
+      "key": "color premultipliedLast translucent",
+      "kind": "sample",
+      "value": [
+        [0.176471, 0.701961],
+        [0.211765, 0.72549]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e00a94602514499f4fcf0e710e63e0cdad730141e9aac23aed08c90b89c0f222"
+}

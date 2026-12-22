@@ -1,0 +1,56 @@
+{
+  "probe": "CoreGraphics/BlendModes/beaver_across_weir",
+  "records": [
+    {
+      "key": "screen alphaOnly opaque",
+      "kind": "sample",
+      "value": [
+        [0.701961],
+        [1.0]
+      ]
+    },
+    {
+      "key": "screen alphaOnly translucent",
+      "kind": "sample",
+      "value": [
+        [0.701961],
+        [0.788235]
+      ]
+    },
+    {
+      "key": "destinationOut alphaOnly opaque",
+      "kind": "sample",
+      "value": [
+        [0.701961],
+        [0.0]
+      ]
+    },
+    {
+      "key": "destinationOut alphaOnly translucent",
+      "kind": "sample",
+      "value": [
+        [0.701961],
+        [0.490196]
+      ]
+    },
+    {
+      "key": "hue alphaOnly opaque",
+      "kind": "sample",
+      "value": [
+        [0.701961],
+        [1.0]
+      ]
+    },
+    {
+      "key": "hue alphaOnly translucent",
+      "kind": "sample",
+      "value": [
+        [0.701961],
+        [0.788235]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2379a5a0b76b167cc63e82c9616fd8934721825ddd00c57b3b85f128ad3f014e"
+}

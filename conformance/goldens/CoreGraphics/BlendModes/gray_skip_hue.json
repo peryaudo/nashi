@@ -1,0 +1,24 @@
+{
+  "probe": "CoreGraphics/BlendModes/gray_skip_hue",
+  "records": [
+    {
+      "key": "hue noneSkipLast opaque",
+      "kind": "sample",
+      "value": [
+        [0.8, 1.0],
+        [0.0, 0.011765]
+      ]
+    },
+    {
+      "key": "hue noneSkipLast translucent",
+      "kind": "sample",
+      "value": [
+        [0.8, 1.0],
+        [0.321569, 0.407843]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "6b26556f9845dfee9e80368df3d4427dcc8e292212d3e412104fa02e0becdb16"
+}

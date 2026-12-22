@@ -1,0 +1,24 @@
+{
+  "probe": "CoreGraphics/BlendModes/gray_skip_saturation",
+  "records": [
+    {
+      "key": "saturation noneSkipLast opaque",
+      "kind": "sample",
+      "value": [
+        [0.8, 1.0],
+        [0.0, 0.011765]
+      ]
+    },
+    {
+      "key": "saturation noneSkipLast translucent",
+      "kind": "sample",
+      "value": [
+        [0.8, 1.0],
+        [0.321569, 0.407843]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d7a4fdef457e0bb728b1d1428cd609f9f83f3ae978dbd6ec83efaba75b2d9970"
+}

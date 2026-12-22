@@ -1,0 +1,24 @@
+{
+  "probe": "CoreGraphics/BlendModes/stork_over_chimney",
+  "records": [
+    {
+      "key": "luminosity noneSkipLast opaque",
+      "kind": "sample",
+      "value": [
+        [0.2, 1.0],
+        [0.0, 0.011765]
+      ]
+    },
+    {
+      "key": "luminosity noneSkipLast translucent",
+      "kind": "sample",
+      "value": [
+        [0.2, 1.0],
+        [0.117647, 0.607843]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "23c21af0553edddba5307c8a7b094524144067cd72c0c6a31a97cbc4ced35c91"
+}

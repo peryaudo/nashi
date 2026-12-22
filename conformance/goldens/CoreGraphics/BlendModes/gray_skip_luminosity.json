@@ -1,0 +1,24 @@
+{
+  "probe": "CoreGraphics/BlendModes/gray_skip_luminosity",
+  "records": [
+    {
+      "key": "luminosity noneSkipLast opaque",
+      "kind": "sample",
+      "value": [
+        [0.8, 1.0],
+        [0.0, 0.011765]
+      ]
+    },
+    {
+      "key": "luminosity noneSkipLast translucent",
+      "kind": "sample",
+      "value": [
+        [0.8, 1.0],
+        [0.321569, 0.407843]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "af64dee17304425919502420f1ae38b6e26460fccf5055f9e9538a24598125a3"
+}

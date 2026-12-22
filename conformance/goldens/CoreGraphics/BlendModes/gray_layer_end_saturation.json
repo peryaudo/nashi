@@ -1,0 +1,56 @@
+{
+  "probe": "CoreGraphics/BlendModes/gray_layer_end_saturation",
+  "records": [
+    {
+      "key": "saturation none opaque",
+      "kind": "sample",
+      "value": [
+        [0.8],
+        [0.8]
+      ]
+    },
+    {
+      "key": "saturation none translucent",
+      "kind": "sample",
+      "value": [
+        [0.8],
+        [0.8]
+      ]
+    },
+    {
+      "key": "saturation premultipliedLast opaque",
+      "kind": "sample",
+      "value": [
+        [0.4, 0.501961],
+        [0.172549, 0.505882]
+      ]
+    },
+    {
+      "key": "saturation premultipliedLast translucent",
+      "kind": "sample",
+      "value": [
+        [0.4, 0.501961],
+        [0.262745, 0.705882]
+      ]
+    },
+    {
+      "key": "saturation noneSkipLast opaque",
+      "kind": "sample",
+      "value": [
+        [0.8, 1.0],
+        [0.0, 0.011765]
+      ]
+    },
+    {
+      "key": "saturation noneSkipLast translucent",
+      "kind": "sample",
+      "value": [
+        [0.8, 1.0],
+        [0.321569, 0.407843]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "085002921df71104c8a60c886e26954b714871dfed151dc404deac2d456acb89"
+}

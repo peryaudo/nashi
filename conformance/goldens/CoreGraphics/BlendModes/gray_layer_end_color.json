@@ -1,0 +1,56 @@
+{
+  "probe": "CoreGraphics/BlendModes/gray_layer_end_color",
+  "records": [
+    {
+      "key": "color none opaque",
+      "kind": "sample",
+      "value": [
+        [0.8],
+        [0.8]
+      ]
+    },
+    {
+      "key": "color none translucent",
+      "kind": "sample",
+      "value": [
+        [0.8],
+        [0.8]
+      ]
+    },
+    {
+      "key": "color premultipliedLast opaque",
+      "kind": "sample",
+      "value": [
+        [0.4, 0.501961],
+        [0.172549, 0.505882]
+      ]
+    },
+    {
+      "key": "color premultipliedLast translucent",
+      "kind": "sample",
+      "value": [
+        [0.4, 0.501961],
+        [0.262745, 0.705882]
+      ]
+    },
+    {
+      "key": "color noneSkipLast opaque",
+      "kind": "sample",
+      "value": [
+        [0.8, 1.0],
+        [0.0, 0.011765]
+      ]
+    },
+    {
+      "key": "color noneSkipLast translucent",
+      "kind": "sample",
+      "value": [
+        [0.8, 1.0],
+        [0.317647, 0.407843]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "3bd04aa85525d67a75c396c1680ebedf1a73dfac54700d56393872d444fcff64"
+}
