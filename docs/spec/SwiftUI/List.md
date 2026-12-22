@@ -280,6 +280,19 @@ when there is no text. Section boundary lines retain their full width.
 Multiple independent text alignments in a single row, text in a background
 or overlay, and right-to-left separator placement remain unverified.
 
-## The section card's corners (to be observed)
+## The section card's corners
 
-No golden or recorded tree gives the card's corner radius, corner shape or clipping. Two probes draw a two-section default-style list (three rows, then one) with `drawHierarchy(in:afterScreenUpdates:)` at three pixels per point and record, at the outer corners of both sections and at the corners between two rows, where the card color starts along each pixel row, each pixel column and the diagonal out to 40 points, with the cell frames and the views that have a corner radius: `card_corner_profile` with clear rows, and `card_corner_clips_fill` with rows whose opaque fill reaches 40 points beyond the row's content on every side. The second tells whether the card or the cell cuts that fill. Whether the offscreen drawing shows the rounding is itself part of the observation.
+`card_corner_profile` and `card_corner_clips_fill` draw a two-section default-style list (three rows, then one, each 370 by 70) offscreen
+and record where the card color starts at its corners.
+
+- The four outer corners of both sections have one profile: a card of one row is rounded as the ends of a card of three are.
+- Between two rows of a section the corners are square.
+- A fill that reaches beyond its row is cut by the same profile.
+- On the diagonal the card starts 7.666667 points in. Along the edges the profile starts at 30.666667 points on the first pixel row and 28 on
+  the first pixel column.
+- No view of the window carries a corner radius for it; the only one is the scroll indicator's 1.5.
+
+The target clips the first and the last row of a section by the continuous corner of `UIBezierPath(roundedRect:byRoundingCorners:cornerRadii:)`
+with radius 26, chosen by fitting that curve to the recorded profile: it agrees on the diagonal and to 0.333333 points from the thirteenth pixel
+line on, and differs by up to 3.333333 points along the edge on the first lines, where the curve runs nearly along the edge. The inner corners
+and the grouped style stay square.

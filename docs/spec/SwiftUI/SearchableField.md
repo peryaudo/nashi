@@ -314,7 +314,8 @@ An empty field draws its prompt. The color is `UIColor.placeholderText`, documen
 (https://developer.apple.com/documentation/uikit/uicolor/placeholdertext), with the value the public probe
 `UIKit/UIColor/semantic_foreground_resolution` records. Which color the system's search field uses is not recorded.
 
-`SwiftUI/SystemFont/search_prompt_drawing` asks for the drawn prompt's color and position: it draws the window offscreen and records the field's frame, its labels and their colors, the inked rows of each pixel column inside the field, the inked bounds, the darkest pixel, the colors beside the text and the field's middle pixel row.
+`SwiftUI/SystemFont/search_prompt_drawing` asks for the drawn prompt's color and position: it draws the window offscreen and records the field's frame, its labels and their colors, the inked rows of each pixel column inside the field, the inked bounds, the darkest pixel, the colors beside the text and the field's middle pixel row. It is quarantined, because three
+oracle runs did not agree, so the color and position stay unrecorded.
 
 ## Not probed
 

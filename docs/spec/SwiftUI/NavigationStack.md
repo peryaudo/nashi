@@ -377,6 +377,17 @@ screen has the header and static text traits (raw value 65600; steps `country`, 
 inline title have the header trait alone (65536). The target adds static text to the scrolling title of a pushed list. The `navigation_title_accessibility_*`
 goldens record no traits at all: accessibility is not active in the probe host.
 
-## The shape behind a text button in the bar (to be observed)
+## The shape behind a text button in the bar
 
-The recorded app tree gives one size of the shape and no color. `SwiftUI/SystemFont/toolbar_short_button_drawing` ("A") and `toolbar_long_button_drawing` ("Allow Push") draw the bar offscreen over a grouped list and over an opaque color, with and without the button, and record the outline of the pixels that differ, pixel lines across the trailing part of the bar, and the frames and corner radii of the bar's views. If only the glyphs differ, the offscreen drawing does not show the background shape.
+`toolbar_long_button_drawing` draws the bar offscreen with and without `Button("Allow Push")`, over a grouped list and over the color
+(0.82, 0.36, 0.11). The offscreen drawing shows the shape.
+
+- The bar's views of the shape are 115.333333 by 44 at (270.666667, 62), with a corner radius of 22 on one of them; the content in it is
+  4 points inside on every side.
+- Over the grouped background (242, 242, 247) the shape's middle is (251, 251, 255) with a lighter rim about a point wide, and a soft shadow
+  darkens the surroundings. Over the painted background its middle is (255, 220, 173), so the fill depends on what is behind it.
+
+The target draws, behind the only toolbar item of a screen when it is a `Button<Text>` in the light appearance, a capsule of (251, 251, 255),
+44 high, 28 points wider than the text and ending 10 points after it: with the content 10 points around the text, as the toolbar's button
+layout takes it, that is 4 points around the content, and 115.333333 wide for a text of 87.333333. The capsule is a layer, so the view tree
+is unchanged. `toolbar_short_button_drawing` ("A") is quarantined: three oracle runs did not agree.

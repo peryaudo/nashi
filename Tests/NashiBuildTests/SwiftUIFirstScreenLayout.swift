@@ -43,6 +43,86 @@ private extension View {
         fittingListIndicator()
         touchedListIndicator()
         searchPlaceholderPixels()
+        sectionCardPixels()
+        toolbarButtonShapePixels()
+    }
+
+    /// The colors of the window's drawing at points of the window.
+    private static func drawing(_ window: UIWindow, at points: [CGPoint]) -> [[Int]] {
+        points.map { pixels(window, in: CGRect(origin: $0, size: CGSize(width: 1, height: 1))).first! }
+    }
+
+    private static func sectionCardPixels() {
+        let ground = [242, 242, 247, 255], fill = [32, 104, 196, 255]
+        let read = Measurements()
+        @MainActor func row(_ key: String) -> some View {
+            Color.clear.frame(height: 40).measured(key).background {
+                Color(UIColor(red: 32/255, green: 104/255, blue: 196/255, alpha: 1)).padding(-40)
+            }
+        }
+        let list = List {
+            Section { row("top"); row("bottom") }
+            Section { row("alone") }
+        }
+        @MainActor func inspect<V: View>(_ root: V, check: @MainActor (UIWindow, [CGRect]) -> Void) {
+            read.frames = [:]
+            mounted(root.onPreferenceChange(Frames.self) { read.frames = $0 }) { _, window in
+                // A row of 40 points of content is 70 high and has 16 points of margin.
+                let cards = ["top", "bottom", "alone"].map { key in
+                    CGRect(x: 16, y: read.frames[key]!.first!.minY - 15, width: window.bounds.width - 32, height: 70)
+                }
+                check(window, cards)
+            }
+        }
+        inspect(list) { window, rows in
+            let (top, bottom, alone) = (rows[0], rows[1], rows[2])
+            let outside = drawing(window, at: [
+                CGPoint(x: top.minX + 5, y: top.minY + 5), CGPoint(x: top.maxX - 6, y: top.minY + 5),
+                CGPoint(x: bottom.minX + 5, y: bottom.maxY - 6), CGPoint(x: bottom.maxX - 6, y: bottom.maxY - 6),
+                CGPoint(x: alone.minX + 5, y: alone.minY + 5), CGPoint(x: alone.maxX - 6, y: alone.maxY - 6)])
+            precondition(outside.allSatisfy { $0 == ground }, "a card's corner is not clipped: \(outside)")
+            let inside = drawing(window, at: [
+                CGPoint(x: top.minX + 10, y: top.minY + 10), CGPoint(x: alone.maxX - 11, y: alone.maxY - 11),
+                CGPoint(x: top.minX + 1, y: top.minY + 45), CGPoint(x: top.minX + 1, y: top.maxY - 3),
+                CGPoint(x: bottom.minX + 1, y: bottom.minY + 3), CGPoint(x: top.midX, y: top.minY + 1)])
+            precondition(inside.allSatisfy { $0 == fill }, "a card is clipped where it is square: \(inside)")
+        }
+        inspect(list.listStyle(GroupedListStyle())) { window, rows in
+            let corner = drawing(window, at: [CGPoint(x: 1, y: rows[0].minY + 3)])
+            precondition(corner == [fill], "a grouped section has a rounded corner: \(corner)")
+        }
+    }
+
+    private static func toolbarButtonShapePixels() {
+        let shapeColor = [251, 251, 255, 255], ground = [242, 242, 247, 255]
+        func content<Item: View>(_ item: Item) -> some View {
+            NavigationStack {
+                List { Text("Oak") }.navigationTitle("Grove").toolbar { ToolbarItem { item } }
+            }
+        }
+        @MainActor func inspect<V: View>(_ root: V, shaped: Bool) {
+            mounted(root) { host, window in
+                let bar = descendants(host.view, of: UINavigationBar.self).first!
+                // The item's view has the frame of its text.
+                let item = everyView(bar).first {
+                    String(describing: type(of: $0)) == "NavigationToolbarHostingView"
+                }!
+                let text = item.convert(item.bounds, to: window)
+                // Ten points after the text, 28 wider than the text, 44 high.
+                let shape = CGRect(x: text.maxX + 10 - (text.width + 28), y: text.midY - 22, width: text.width + 28, height: 44)
+                let inside = drawing(window, at: [
+                    CGPoint(x: shape.minX + 3, y: shape.midY), CGPoint(x: shape.maxX - 4, y: shape.midY),
+                    CGPoint(x: shape.midX, y: shape.minY + 2), CGPoint(x: shape.midX, y: shape.maxY - 3)])
+                let outside = drawing(window, at: [
+                    CGPoint(x: shape.minX - 2, y: shape.midY), CGPoint(x: shape.maxX + 2, y: shape.midY),
+                    CGPoint(x: shape.midX, y: shape.minY - 2), CGPoint(x: shape.minX + 3, y: shape.minY + 3),
+                    CGPoint(x: shape.maxX - 4, y: shape.maxY - 4)])
+                precondition(inside.allSatisfy { $0 == (shaped ? shapeColor : ground) }, "behind the button: \(inside)")
+                precondition(outside.allSatisfy { $0 == ground }, "around the button: \(outside)")
+            }
+        }
+        inspect(content(Button(action: {}) { Text("Plant") }), shaped: true)
+        inspect(content(Text("Plant")), shaped: false)
     }
 
     private static func fittingListIndicator() {
@@ -142,6 +222,10 @@ private extension View {
 
     private static func descendants<T: UIView>(_ root: UIView, of type: T.Type) -> [T] {
         (root as? T).map { [$0] } ?? root.subviews.flatMap { descendants($0, of: type) }
+    }
+
+    private static func everyView(_ root: UIView) -> [UIView] {
+        [root] + root.subviews.flatMap { everyView($0) }
     }
 
     private static func groupModifiers() {

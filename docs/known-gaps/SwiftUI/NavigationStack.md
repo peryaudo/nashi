@@ -52,9 +52,12 @@ The entries of the types named here that exist are under `SwiftUI/<Type>`, which
 - The frames during a push or a pop. Probes record the state at rest.
 - The glass of the bar and of its items, and the shape of the back indicator, as in [UINavigationController](../UIKit/UINavigationController.md).
 
-- The background shape behind a text button in the bar is not drawn. The first app's recorded tree has a private view of corner radius 22
-  and frame (270.67, 62, 115.33, 44) around the button's content of frame (274.67, 66, 107.33, 36), and no color for it. Whether the
-  simulator's offscreen drawing shows it is not observed.
+- The shape behind a text button ([memo](../../spec/SwiftUI/NavigationStack.md#the-shape-behind-a-text-button-in-the-bar)) is one color:
+  the dependence on the backdrop (255, 220, 173 over the probe's painted color), the lighter rim and the shadow are not drawn. It is left
+  out in the dark appearance, for several items, and for a button whose label is not a plain `Text`; none of these is observed.
+- In the recorded drawing the glyphs lie about in the middle of the shape. The target's text ends 10 points before the shape's trailing edge
+  and begins 18 points after its leading edge, so it lies 4 points right of the middle; SwiftUI's `Text` paints no glyphs there yet
+  ([Text](Text.md)).
 
 ## Beyond the bound of the item
 

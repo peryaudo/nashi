@@ -1171,6 +1171,9 @@ extension GeometryReader: LayoutView {
 @_silgen_name("_NashiSetLayerGaussianBlur")
 private func nashiSetLayerGaussianBlur(_ layer: CALayer, _ radius: CGFloat, _ opaque: Bool)
 
+@_silgen_name("_NashiSetLayerClipPaths")
+private func nashiSetLayerClipPaths(_ layer: CALayer, _ paths: [CGPath])
+
 // The safe area of hosted content: the container's, and the keyboard's while it is up.
 private struct SafeArea {
     let frame: CGRect
@@ -2800,6 +2803,8 @@ extension Section: LayoutView where Parent: View, Content: View, Footer: View {
     let layout: ViewLayout
     let frame: CGRect
     let content: CGRect
+    // The corners of its section's card that this row holds.
+    var corners: UIRectCorner = []
 }
 
 internal nonisolated struct ListLayoutView<Content: View>: View, LayoutView {
@@ -3033,12 +3038,15 @@ internal nonisolated struct ListLayoutView<Content: View>: View, LayoutView {
                     let alignedY = alignPixel(y)
                     let frame = CGRect(x: margin, y: alignedY, width: max(0, viewport.width - 2 * margin), height: height)
                     let x = leading + min(0, (width - size.width)/2)
+                    var corners: UIRectCorner = []
+                    if rowIndex == 0 { corners.formUnion([.topLeft, .topRight]) }
+                    if rowIndex == section.rows.count - 1 { corners.formUnion([.bottomLeft, .bottomRight]) }
                     if let id = entry.rowIdentity { dataFrames[id] = frame }
                     if row.deferredRow == nil {
                         entry.deferredRow?.node.listMeasuredFrame = frame
-                        rows.append(ListCell(layout: row, frame: frame, content: CGRect(x: x, y: alignedY + (height - size.height)/2, width: size.width, height: size.height)))
+                        rows.append(ListCell(layout: row, frame: frame, content: CGRect(x: x, y: alignedY + (height - size.height)/2, width: size.width, height: size.height), corners: corners))
                     } else if let cached = row.deferredRow?.node.listMeasuredFrame {
-                        rows.append(ListCell(layout: row, frame: cached, content: .zero))
+                        rows.append(ListCell(layout: row, frame: cached, content: .zero, corners: corners))
                     }
                     y += height
                     if rowIndex < section.rows.count - 1 {
@@ -3081,6 +3089,15 @@ internal nonisolated struct ListLayoutView<Content: View>: View, LayoutView {
                 let container = decoration(cell.frame, on: scroll)
                 // A removed row keeps its cell, hidden (search_transition_binding_update).
                 container.isHidden = cell.layout.rowIdentity.map(removedIDs.contains) ?? false
+                if !grouped && !header {
+                    // Each end of a card is clipped by its own pair of corners,
+                    // so that a card of one row keeps the whole curve at both (List memo).
+                    let pairs: [UIRectCorner] = [[.topLeft, .topRight], [.bottomLeft, .bottomRight]]
+                    nashiSetLayerClipPaths(container.layer, pairs.filter { cell.corners.contains($0) }.map {
+                        UIBezierPath(roundedRect: container.bounds, byRoundingCorners: $0,
+                                     cornerRadii: CGSize(width: 26, height: 26)).cgPath
+                    })
+                }
                 if !header {
                     let backing = decoration(container.bounds, on: container)
                     let white = UIView(frame: backing.bounds)
@@ -3744,7 +3761,24 @@ private struct NavigationScreenIdentity: Hashable {
 }
 
 @MainActor private final class NavigationHostingContentView: UIView {}
-@MainActor private final class NavigationToolbarHostingView: UIView {}
+@MainActor private final class NavigationToolbarHostingView: UIView {
+    private var buttonShape: CALayer?
+
+    // The shape behind a text button (NavigationStack memo, "The shape behind a text button"):
+    // its content, ten points around the text and 36 high, lies four points inside it, and it
+    // ends ten points after the text. A layer, so that it adds no view to the tree.
+    func showsButtonShape(_ shows: Bool) {
+        buttonShape?.removeFromSuperlayer()
+        buttonShape = nil
+        guard shows else { return }
+        let shape = CALayer()
+        shape.frame = CGRect(x: -18, y: (bounds.height - 44) / 2, width: bounds.width + 28, height: 44)
+        shape.cornerRadius = 22
+        shape.backgroundColor = UIColor(red: 251/255, green: 251/255, blue: 1, alpha: 1).cgColor
+        layer.insertSublayer(shape, at: 0)
+        buttonShape = shape
+    }
+}
 @MainActor private final class NavigationSearchFieldContent: UISearchTextField {
     weak var session: SearchSession?
 
@@ -4716,6 +4750,9 @@ internal nonisolated struct NavigationStackView<Root: View>: View, LayoutView {
                         engine.drawingView = itemView
                         merge(&preferences, layout.render(in: frame))
                         engine.drawingView = oldDrawingView
+                        // Only a single text button's shape is recorded, in the light appearance.
+                        itemView.showsButtonShape(screens[index].toolbar.count == 1 && item.input.view is Button<Text>
+                            && item.input.environment.colorScheme == .light && layout.count > 0)
                     } else {
                         let render = { HiddenLayout.$active.withValue(true) { layout.render(in: frame) } }
                         let value = index == 0 || mount.presentedScreens.contains(key) ? render() : engine.measureUnpresentedScreen(render)

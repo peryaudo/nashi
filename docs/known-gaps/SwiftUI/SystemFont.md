@@ -264,3 +264,10 @@ holdout fails for the same reason is inferred and was not observed.
 The repair belongs to the runner: the host registers the two files before the
 first probe, as the oracle app's launch does. No framework state is wrong
 (registration with process scope is meant to last), so `Sources/` is unchanged.
+
+## The toolbar button's drawing
+
+- `toolbar_long_button_drawing` does not build: the target declares no `Button.init(_:action:)` with a title string. It also records the
+  frames of the system's private bar views and the pixels of a material and its shadow, which the target does not have
+  (see [NavigationStack](NavigationStack.md)).
+- `toolbar_short_button_drawing` and `search_prompt_drawing` are quarantined.
