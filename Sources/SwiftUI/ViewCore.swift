@@ -469,7 +469,7 @@ internal protocol MountProperty {
             readers = readers.filter { $0.value.value != nil }
             return readers.values.compactMap { $0.value }
         }
-        for reader in targets { reader.invalidate() }
+        for reader in targets { reader.inputChanged() }
     }
 
     @MainActor func attach(to node: ViewNode) {
@@ -657,7 +657,7 @@ extension Environment: MountProperty {
                     (storage as? any ExternalMountStorage)?.observedChange()
                 }
                 needsInstallationRefresh = true
-                invalidate()
+                inputChanged()
             }
         } else {
             RunLoop.main.perform { [weak self] in self?.invalidateObservedProperty() }
@@ -667,13 +667,24 @@ extension Environment: MountProperty {
     // the main queue runs this block, and the update with it, ahead of that task.
     nonisolated func deliverExternalChange() {
         if Thread.isMainThread {
-            invalidate()
+            inputChanged()
         } else {
             DispatchQueue.main.async { [weak self] in
                 MainActor.assumeIsolated {
-                    self?.invalidate()
+                    self?.inputChanged()
                     self?.engine?.host?.window?.layoutIfNeeded()
                 }
+            }
+        }
+    }
+    // A change of state or of an observed value, as against the target's own reevaluations.
+    nonisolated func inputChanged() {
+        if Thread.isMainThread {
+            MainActor.assumeIsolated { engine?.changePending = true }
+            invalidate()
+        } else {
+            RunLoop.main.perform { [weak self] in
+                MainActor.assumeIsolated { self?.inputChanged() }
             }
         }
     }
@@ -1228,6 +1239,9 @@ private struct SafeArea {
     private var hasRendered = false
     private var renderRequested = false
     private var requestedFrame: CGRect?
+    // Whether state or the environment changed since the last pass, and before the pass under way.
+    fileprivate var changePending = false
+    private(set) var passFollowsChange = false
     private var preferenceActions: [() -> Void] = []
     private var updateActions: [() -> Void] = []
     private var listUpdateActions: [() -> Void] = []
@@ -1395,6 +1409,7 @@ private struct SafeArea {
                 Self.accessibilityClientAttached = true
                 for engine in Self.enginesBeforeClient {
                     engine.value?.holdsAccessibilityWrites = false
+                    engine.value?.changePending = true
                     engine.value?.invalidate()
                 }
                 Self.enginesBeforeClient.removeAll()
@@ -1432,6 +1447,8 @@ private struct SafeArea {
             passes += 1
             renderRequested = false
             requestedFrame = nil
+            passFollowsChange = changePending
+            changePending = false
             if let refreshRoot {
                 refreshRoot()
                 currentView = host?.root ?? currentView
@@ -1474,6 +1491,7 @@ private struct SafeArea {
                 currentFrame = requestedFrame ?? currentFrame
             }
         } while renderRequested && passes < passBudget
+        passFollowsChange = false
         if renderRequested { invalidate() }
         releaseAccessibilityWrites()
         attachAccessibilityClient()
@@ -1828,7 +1846,13 @@ private final class UnresolvedBlurLayer: CALayer {
 
 @MainActor internal final class HostingView: UIView {
     let engine: ViewEngine
-    var root: any View { didSet { engine.rootRevision = engine.nextRevision(); engine.invalidate() } }
+    var root: any View {
+        didSet {
+            engine.rootRevision = engine.nextRevision()
+            engine.changePending = true
+            engine.invalidate()
+        }
+    }
     init(root: any View, engine: ViewEngine) {
         self.engine = engine
         self.root = root
@@ -4182,6 +4206,7 @@ private func nashiMakeHostedNavigationController(_ bar: UINavigationBar) -> UINa
     var presentation = 0
     var presentsRootScreen: Bool { visibleScreen == AnyHashable(0) }
     var fieldAwaitingItem: Int?
+    var fieldBesideItem: Int?
     var screensWithItem: Set<AnyHashable> = []
     var screenRevisions: [AnyHashable: Int] = [:]
     var screenGeometry: [AnyHashable: NavigationScreenGeometry] = [:]
@@ -4583,17 +4608,21 @@ internal nonisolated struct NavigationStackView<Root: View>: View, LayoutView {
                     let searchView = mount.searchView
                     if searchView.superview !== navigation.view { navigation.view.addSubview(searchView) }
                     searchView.frame = navigation.view.convert(searchFrame, from: host.window)
-                    // A presented field turns compact when a list replaces the content above it
-                    // or its first button appears, on a large-title root.
+                    // A presented field turns compact when a list replaces the content above it,
+                    // its first button appears, or its screen changes beside a button, on a large-title root.
+                    let changesBesideItem = engine.passFollowsChange && itemCount > 0
+                        && mount.fieldBesideItem == mount.presentation
                     let turnsCompact = mount.presentsRootScreen && largeTitle
-                        && ((replacesNonScrollingTitle && staysOnScreen) || firstButtonArrives)
+                        && ((replacesNonScrollingTitle && staysOnScreen) || firstButtonArrives || changesBesideItem)
                     searchView.configure(search, turnsCompact: turnsCompact)
                     if search.session.isSuspended { engine.enqueueDelivery { searchView.resume() } }
                     mount.fieldAwaitingItem = itemCount == 0 ? mount.presentation : nil
+                    mount.fieldBesideItem = itemCount > 0 ? mount.presentation : nil
                     engine.searchInputRegions.append(searchView)
                 } else {
                     mount.searchView.removeFromSuperview()
                     mount.fieldAwaitingItem = nil
+                    mount.fieldBesideItem = nil
                 }
             }
             for index in screenKeys.dropLast().indices where mount.preferences[screenKeys[index]] == nil {

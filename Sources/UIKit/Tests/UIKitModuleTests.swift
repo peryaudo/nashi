@@ -3474,6 +3474,135 @@ final class SwiftUIAppSceneTests: XCTestCase {
         }
     }
 
+    // A change under a presented field with a button beside it turns the larger image compact,
+    // whatever reads the changed value. Without a button the image keeps its size.
+    func testSceneSearchMagnifierTurnsCompactAfterChangeBesideButton() throws {
+        let build = try ModuleBuild.made()
+        let flags = try Flags.read(repository.appendingPathComponent(".build/nashi-target"))
+        let source = #"""
+            import SwiftUI
+            import UIKit
+            import Foundation
+
+            private struct DepthKey: EnvironmentKey { static let defaultValue = 0 }
+            extension EnvironmentValues {
+                var depth: Int {
+                    get { self[DepthKey.self] }
+                    set { self[DepthKey.self] = newValue }
+                }
+            }
+
+            @MainActor final class Steps {
+                var show: (() -> Void)?
+                var change: (() -> Void)?
+            }
+
+            @MainActor let steps = Steps()
+            let kind = CommandLine.arguments[1]
+
+            @MainActor func verify() {
+                let scene = UIApplication.shared.connectedScenes.first as! UIWindowScene
+                let window = scene.keyWindow!
+                func settle() {
+                    for _ in 0..<5 {
+                        RunLoop.main.run(until: Date().addingTimeInterval(0.05))
+                        window.layoutIfNeeded()
+                    }
+                }
+                func images(_ view: UIView, inField: Bool) -> [UIImageView] {
+                    let inside = inField || view is UISearchTextField
+                    if let image = view as? UIImageView { return inside && image.image != nil ? [image] : [] }
+                    return view.subviews.flatMap { images($0, inField: inside) }
+                }
+                func expect(_ width: Double) {
+                    let found = images(window, inField: false)
+                    precondition(found.count == 1, "images \(found.count)")
+                    precondition(abs(Double(found[0].frame.width) - width) < 0.001, "magnifier \(found[0].frame)")
+                }
+                settle()
+                steps.show!()
+                settle()
+                expect(62.0 / 3)
+                steps.change!()
+                settle()
+                expect(kind.hasPrefix("bare") ? 62.0 / 3 : 61.0 / 3)
+                print("magnifier verified")
+                exit(0)
+            }
+
+            struct Tint: View {
+                @Environment(\.depth) var depth
+                var body: some View { Text("Pin \(depth)") }
+            }
+
+            struct Shelf: View {
+                @State var loaded = false
+                @State var mark = 0
+                @State var shade = 0
+                @State var query = ""
+                var body: some View {
+                    let _ = (steps.show = { loaded = true })
+                    let _ = {
+                        if kind.hasSuffix("toolbarState") { steps.change = { mark = 1 } }
+                        if kind.hasSuffix("rowState") { steps.change = { shade = 1 } }
+                    }()
+                    NavigationStack {
+                        content
+                            .toolbar {
+                                ToolbarItem {
+                                    if !kind.hasPrefix("bare") {
+                                        Button(action: {}, label: { if mark == 0 { Tint() } else { Text("Done") } })
+                                    }
+                                }
+                            }
+                            .navigationTitle("Shelf")
+                    }
+                }
+                @ViewBuilder var content: some View {
+                    if loaded {
+                        List {
+                            ForEach(0..<3, id: \.self) { _ in
+                                (shade == 0 ? Color.clear : Color.red).frame(height: 60)
+                            }
+                        }
+                        .searchable(text: $query)
+                    } else {
+                        ProgressView()
+                    }
+                }
+            }
+
+            struct Outside: View {
+                @State var depth = 0
+                var body: some View {
+                    let _ = { if kind.hasSuffix("environment") { steps.change = { depth = 1 } } }()
+                    Shelf().environment(\.depth, depth)
+                }
+            }
+
+            @main @MainActor struct Demo: App {
+                var body: some Scene {
+                    WindowGroup {
+                        let _ = RunLoop.main.perform { MainActor.assumeIsolated { verify() } }
+                        Outside()
+                    }
+                }
+            }
+            """#
+        let compiled = try build.compile(source, name: "swiftui-change-beside-button", with: flags, parseAsLibrary: true)
+        XCTAssertTrue(compiled.ended.silentSuccess, compiled.ended.everything)
+        let fonts = repository.appendingPathComponent("ThirdParty/liberation-fonts")
+        for kind in ["environment", "toolbarState", "rowState", "bare-environment", "bare-rowState"] {
+            let ran = try execute(["/usr/bin/env",
+                                   "NASHI_SYSTEM_FONT_REGULAR=\(fonts.appendingPathComponent("LiberationSans-Regular.ttf").path)",
+                                   "NASHI_SYSTEM_FONT_BOLD=\(fonts.appendingPathComponent("LiberationSans-Bold.ttf").path)",
+                                   compiled.program.path, kind], seconds: 20)
+            XCTAssertEqual(ran.status, 0, "\(kind): \(ran.everything)")
+            XCTAssertFalse(ran.signalled, "\(kind): \(ran.everything)")
+            XCTAssertEqual(ran.output, "magnifier verified\n", kind)
+        }
+    }
+
     // A button that is on the screen before the searchable list, or comes in the same update, is
     // no arrival under the field: the larger image stays until rows reach an empty list.
     func testSceneSearchMagnifierKeepsSizeForButtonBeforeList() throws {
