@@ -513,8 +513,10 @@ extension CGContext {
             }
             blend = operation
         }
-        let order = destinationFirst ? [3, 0, 1, 2] : [0, 1, 2, 3]
-        let channels = drawingLittleEndian ? Array(order.reversed()) : order
+        // The byte of a destination pixel that holds each of R, G, B and A.
+        let channels = drawingLittleEndian
+            ? (destinationFirst ? [2, 1, 0, 3] : [3, 2, 1, 0])
+            : (destinationFirst ? [1, 2, 3, 0] : [0, 1, 2, 3])
         let bitmap = drawingStorage.assumingMemoryBound(to: UInt8.self)
         var pixels = [UInt32](repeating: 0, count: width)
         var maskPixels = [UInt32](repeating: 0, count: width)

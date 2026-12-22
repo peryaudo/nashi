@@ -601,6 +601,39 @@ final class UIKitImportTests: XCTestCase {
         XCTAssertTrue(ran.silentSuccess, ran.everything)
     }
 
+    func testImageBlendModeFollowsDestinationByteOrder() throws {
+        let build = try ModuleBuild.made()
+        let source = """
+            import Foundation
+            import CoreGraphics
+            let image = CGImage(width: 1, height: 1, bitsPerComponent: 8, bitsPerPixel: 32,
+                                bytesPerRow: 4, space: CGColorSpaceCreateDeviceRGB(),
+                                bitmapInfo: CGBitmapInfo(rawValue: CGImageAlphaInfo.premultipliedLast.rawValue),
+                                provider: CGDataProvider(data: Data([128, 64, 32, 192]))!, decode: nil,
+                                shouldInterpolate: false, intent: .defaultIntent)!
+            let last = CGImageAlphaInfo.premultipliedLast.rawValue
+            let first = CGImageAlphaInfo.premultipliedFirst.rawValue
+            let little = CGBitmapInfo.byteOrder32Little.rawValue
+            // The byte that holds each of R, G, B and A.
+            let layouts: [(UInt32, [Int])] = [(last, [0, 1, 2, 3]), (first, [1, 2, 3, 0]),
+                                              (last | little, [3, 2, 1, 0]), (first | little, [2, 1, 0, 3])]
+            for (info, offsets) in layouts {
+                let ctx = CGContext(data: nil, width: 1, height: 1, bitsPerComponent: 8, bytesPerRow: 4,
+                                    space: CGColorSpaceCreateDeviceRGB(), bitmapInfo: info)!
+                let bytes = ctx.data!.assumingMemoryBound(to: UInt8.self)
+                for (channel, value) in [200, 100, 50, 255].enumerated() { bytes[offsets[channel]] = UInt8(value) }
+                ctx.setBlendMode(.multiply)
+                ctx.draw(image, in: CGRect(x: 0, y: 0, width: 1, height: 1))
+                let result = offsets.map { bytes[$0] }
+                precondition(result == [150, 50, 19, 255], "layout \\(info): \\(result)")
+            }
+            """
+        let compiled = try build.compile(source, name: "image-blend-order", with: build.flags)
+        XCTAssertTrue(compiled.ended.silentSuccess, compiled.ended.everything)
+        let ran = try execute([compiled.program.path])
+        XCTAssertTrue(ran.silentSuccess, ran.everything)
+    }
+
     func testBitmapLayerUsesUprightContentsAndImageInitializerInstallsContents() throws {
         let build = try ModuleBuild.made()
         let source = """
