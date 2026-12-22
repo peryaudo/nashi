@@ -177,6 +177,10 @@ The probe that shows each answer is named; all are public.
 A delivery posted before the removal of its token still runs an observer that had not started
 (`u10_async_removal_before_observer_starts`).
 
+Asked and not answered yet: whether a selector-based registration takes a token number, as a
+block-based one does (`u11_first_token_after_selector_observer`). Nashi counts the block-based
+and the typed ones.
+
 ## Boundaries and interactions of each symbol
 
 | Symbol | Boundaries | Meets |
@@ -202,9 +206,6 @@ A delivery posted before the removal of its token still runs an observer that ha
 
 ## Not probed
 
-- Whether a selector-based registration takes a token number, as a block-based one does. Nashi
-  counts the block-based and the typed ones. To settle: the first typed token of a center with a
-  selector-based observer against the first of a new center.
 - A post off the main actor that reaches a `MainActorMessage` observer (from [OSS] the process is
   expected to end). To settle: one `Notification` post from a background thread with one such
   observer; the bounding probe is the same post from the main thread. Nashi ends the process
