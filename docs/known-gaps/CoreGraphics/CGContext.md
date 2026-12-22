@@ -40,3 +40,6 @@ have no API entry yet.
 | `setFont` | `CGFont` |
 | `setTextDrawingMode` | `CGTextDrawingMode` |
 | `showGlyphs_at` | `CGGlyph` |
+
+- Review finding open, not verified against the oracle: `Sources/CoreGraphics/ContextInventory.swift`:42: CGContext.typeID, CGImage.typeID and CGDataProvider.typeID: whether each equals CFGetTypeID of an instance of its type and differs from the other types' numbers.
+- Review finding open, not verified against the oracle: `Sources/CoreGraphics/ContextInventory.swift`:21: CGContext(data:width:height:bitsPerComponent:bytesPerRow:space:bitmapInfo:) with a CGBitmapInfo and a non-nil color space: whether it accepts, rejects and lays out formats as the UInt32 initializer does.
