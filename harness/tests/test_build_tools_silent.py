@@ -162,11 +162,16 @@ class CoreGraphicsDependencyTests(unittest.TestCase):
                 tool.chmod(0o755)
             foundation = scratch / "Foundation"
             foundation.mkdir()
+            shaper = scratch / "tools/build-harfbuzz"
+            shaper.parent.mkdir()
+            flags = {"swiftc_flags": ["stand-in-compile"], "link_flags": ["-lstand-in"]}
+            shaper.write_text("#!/bin/sh\necho " + shlex.quote(json.dumps(flags)) + "\n")
+            shaper.chmod(0o755)
             commands = []
 
             # Drive the real framework build planner and its Swift compile command.
-            # Substitute the unrelated framework builds and capture compiler invocations.
-            with patch.dict(build.__globals__, official_unicode=lambda _: None,
+            # Substitute the unrelated framework builds and the shaper's, and capture compiler invocations.
+            with patch.dict(build.__globals__, ROOT=str(scratch), official_unicode=lambda _: None,
                             derived_sources=lambda _: {module: [] for module in build.__globals__["DERIVED_MODULES"]},
                             allowed_threads=lambda: 1, stage_headers=lambda *_: None,
                             build_objc4=lambda *_: None, value_types=lambda *_: [],
@@ -174,6 +179,12 @@ class CoreGraphicsDependencyTests(unittest.TestCase):
                             run=lambda command, timeout: commands.append(command)):
                 build(str(scratch / "out"), str(compiler), 120, str(ROOT / "ThirdParty"),
                       None, str(foundation), None, str(ROOT / "Sources"))
+
+            shaped = [invocation for invocation in commands
+                      if ("-module-name", "NashiFontBackend") in zip(invocation, invocation[1:])]
+            self.assertEqual(len(shaped), 1)
+            self.assertIn("stand-in-compile", shaped[0])
+            self.assertIn("-lstand-in", shaped[0])
 
             graphics = [command for command in commands
                         if ("-module-name", "CoreGraphics") in zip(command, command[1:])]

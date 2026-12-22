@@ -7,9 +7,10 @@ The lint jobs start at once and run beside everything else; the build comes firs
 modules the change affects, public and holdout (tools/conform --changed), with the smoke list
 conformance/SMOKE.txt when a foundational path changed. The self-tests of a tool run when the
 change touches the tools (TOOL_PATHS) and with FULL=1; the similarity work-budget test also
-runs when Sources/ or ThirdParty/ changes; the unit tests run when the change touches
-what the package's tests build or read (UNIT_PATHS) and with FULL=1. Fuzz self-checks run after
-the build for changes under fuzz/ or to tools/conform, and with FULL=1. The live app scenario
+runs when Sources/ or ThirdParty/ changes, the api-docs merge driver's test when api-docs/ changes
+and the silent build tools' test when Sources/ObjCRuntime/build-frameworks changes; the unit
+tests run when the change touches what the package's tests build or read (UNIT_PATHS) and with
+FULL=1. Fuzz self-checks run after the build for changes under fuzz/ or to tools/conform, and with FULL=1. The live app scenario
 runs in its own phase after the other checks, including API usage. Any number of
 runs may execute at once, one in each worktree. Prints the seconds and the machine's CPU
 utilization of each phase, and writes them to .build/check-phases.json, which harness/land reads.
@@ -64,6 +65,12 @@ TOOL_PATHS = re.compile(r"(tools/|harness/|\.claude/|Makefile|conformance/ProbeK
 UNIT_PATHS = re.compile(r"(Sources/|Tests/|nashi$|ThirdParty/|toolchain/|conformance/ProbeKit/|oracle/OracleHost/|tools/api-usage/"
                         r"|tools/swift-decls/|tools/build$|tools/app-scenario$|tools/check$|harness/env\.sh$|Package\.(swift|resolved)$)")
 SIMILARITY_TEST = "python3 harness/tests/test_thirdparty_similarity.py"
+API_DOCS_MERGE_TEST = "python3 harness/tests/test_api_docs_merge.py"
+BUILD_TOOLS_SILENT_TEST = "python3 harness/tests/test_build_tools_silent.py"
+# The tool tests that also run for what they read or drive outside TOOL_PATHS.
+INPUT_TESTS = ((SIMILARITY_TEST, re.compile(r"(?:Sources|ThirdParty)/")),
+               (API_DOCS_MERGE_TEST, re.compile(r"api-docs/")),
+               (BUILD_TOOLS_SILENT_TEST, re.compile(r"Sources/ObjCRuntime/build-frameworks$")))
 APP_SCENARIO_PATHS = re.compile(r"(?:harness/tests/(?:test_oracle_app_scenario|minimal_scenario)\.py$|tools/app-scenario$|oracle/OracleHost/(?:app_scenario\.py$|Sources/AppScenario/)|apps/clean-architecture-swiftui/)")
 APP_LAUNCH_LIVE = "python3 harness/tests/test_oracle_app_launch.py --live"
 APP_LAUNCH_PATHS = re.compile(r"(?:harness/oracle-(?:daemon|request)$|harness/tests/test_oracle_app_launch\.py$|tools/app-launch-log$|oracle/OracleHost/(?:app_launch\.py$|run\.py$))")
@@ -73,11 +80,11 @@ APP_TREE_PATHS = re.compile(r"(?:harness/oracle-(?:daemon|request)$|harness/test
                             r"conformance/ProbeKit/Sources/|Tests/NashiBuildTests/MinimalApp/)")
 TOOL_TESTS = ["python3 harness/tests/test_oracle_app_launch.py", "python3 harness/tests/test_oracle_app_scenario.py", "python3 -B tools/api-usage/Tests/test_coverage.py", "python3 -B harness/tests/test_api_docs_check.py",
               "tools/gen-registry --self-test", "tools/clone-apps --self-test", "conformance/ProbeKit/check-suites --self-test",
-              "python3 harness/tests/test_api_docs_merge.py", "python3 harness/tests/test_lines_merge.py", "python3 harness/tests/test_appends_merge.py", "python3 harness/tests/test_adr_number.py", "python3 harness/tests/test_adr_purpose.py", "python3 harness/tests/test_long_run.py", "python3 harness/tests/test_next_work.py", "python3 harness/tests/test_run_priority.py", "python3 harness/tests/test_oracle_goldens.py", "python3 harness/tests/test_oracle_app_tree.py", "python3 harness/tests/test_findings_holdout.py", "python3 harness/tests/test_holdout_names_check.py", "python3 harness/tests/test_r2_exists.py", "python3 harness/tests/test_quarantined_probe_repair.py", SIMILARITY_TEST, "python3 harness/tests/test_dispatch.py", "python3 harness/tests/test_profiler.py",
+              API_DOCS_MERGE_TEST, "python3 harness/tests/test_lines_merge.py", "python3 harness/tests/test_appends_merge.py", "python3 harness/tests/test_adr_number.py", "python3 harness/tests/test_adr_purpose.py", "python3 harness/tests/test_long_run.py", "python3 harness/tests/test_next_work.py", "python3 harness/tests/test_run_priority.py", "python3 harness/tests/test_oracle_goldens.py", "python3 harness/tests/test_oracle_app_tree.py", "python3 harness/tests/test_findings_holdout.py", "python3 harness/tests/test_holdout_names_check.py", "python3 harness/tests/test_r2_exists.py", "python3 harness/tests/test_quarantined_probe_repair.py", SIMILARITY_TEST, "python3 harness/tests/test_dispatch.py", "python3 harness/tests/test_profiler.py",
               "python3 harness/tests/test_role_handoffs.py", "python3 -B harness/tests/test_app_recording.py", "python3 harness/tests/test_flaky_tests.py", "python3 harness/tests/test_flaky_loop.py",
               "python3 -B harness/tests/test_module_cache.py", "python3 -B harness/tests/test_hang_limits.py",
               "python3 -B harness/tests/test_check.py", "python3 -B harness/tests/test_fuzz_flow.py",
-              "python3 harness/tests/test_build_tools_silent.py", "python3 -B harness/tests/test_in_parts.py",
+              BUILD_TOOLS_SILENT_TEST, "python3 -B harness/tests/test_in_parts.py",
               "python3 oracle/OracleHost/pytests/test_run.py", "tools/conform --selftest"]
 TOOLCHAIN_TESTS = ["python3 toolchain/tests/test_fetch.py", "python3 toolchain/tests/test_build.py", "python3 toolchain/acceptance/runner-tests/test_run.py"]
 FUZZ_TESTS = "python3 -B -m unittest discover -s fuzz/minimize/tests"
@@ -135,9 +142,7 @@ def tool_tests(changed, full):
         live.append(APP_SCENARIO_LIVE)
     if full or any(TOOL_PATHS.match(path) for path in changed):
         return TOOL_TESTS + live
-    if any(path.startswith(("Sources/", "ThirdParty/")) for path in changed):
-        return [SIMILARITY_TEST] + live
-    return live
+    return [command for command, inputs in INPUT_TESTS if any(inputs.match(path) for path in changed)] + live
 
 
 def fuzz_checks(root, changed, full):

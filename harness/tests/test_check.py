@@ -72,6 +72,26 @@ class CheckOwners(unittest.TestCase):
         self.assertEqual(select(["docs/README.md"], False).count(command), 0)
         self.assertEqual(select([], True).count(command), 1)
 
+    def test_a_tool_test_runs_for_a_change_of_its_input_alone(self):
+        select = CHECK["tool_tests"]
+        merge = "python3 harness/tests/test_api_docs_merge.py"
+        silent = "python3 harness/tests/test_build_tools_silent.py"
+        similarity = "python3 harness/tests/test_thirdparty_similarity.py"
+        frameworks = "Sources/ObjCRuntime/build-frameworks"
+        self.assertEqual(select(["api-docs/Foundation.json"], False), [merge])
+        self.assertEqual(select([frameworks], False), [similarity, silent])
+        self.assertEqual(select(["api-docs/UIKit.json", frameworks], False), [similarity, merge, silent])
+        for path in ("docs/api-docs/Foundation.json", "api-docs-notes.md"):
+            with self.subTest(path=path):
+                self.assertEqual(select([path], False), [])
+        for path in ("Sources/ObjCRuntime/build-frameworks-notes", "Sources/ObjCRuntime/Runtime.swift"):
+            with self.subTest(path=path):
+                self.assertEqual(select([path], False), [similarity])
+        for paths, full in ((["api-docs/Foundation.json", frameworks, "tools/check"], False), ([], True)):
+            with self.subTest(paths=paths, full=full):
+                selected = select(paths, full)
+                self.assertEqual((selected.count(merge), selected.count(silent)), (1, 1))
+
     def test_app_tree_changes_run_the_live_oracle_judge(self):
         app_tree_judge = CHECK["APP_TREE_LIVE"]
         plan_checks = CHECK["tool_tests"]
