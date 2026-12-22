@@ -75,6 +75,13 @@ memo's Not probed list and the probe sources. Each needs a new probe.
 - `CGImageSourceUpdateData` with a final update shorter than an earlier one that was
   not final: type, count, both statuses and FileSize.
 
+## Update through a data provider
+
+Open: `CGImageSourceUpdateDataProvider(_:_:_:)` is not declared on the target, so only
+`CGImageSourceUpdateData` feeds an incremental source and app source that uses the other
+does not compile. It waits for an `api-docs` entry and its compile probe
+(`tools/api-docs-check` asks for both), and for a behavior probe.
+
 ## Further specification scope
 
 `IO` is https://developer.apple.com/documentation/imageio. None of the names below has an
