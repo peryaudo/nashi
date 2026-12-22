@@ -1,0 +1,168 @@
+{
+  "probe": "Foundation/URLSession/delegate_data_image_and_nosniff",
+  "records": [
+    {
+      "key": "controlSent",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "controlArrivedBeforeEnd",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "gifSent",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "gifArrivedBeforeEnd",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "webpSent",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "webpArrivedBeforeEnd",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "heicSent",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "heicArrivedBeforeEnd",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "tiffSent",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "tiffArrivedBeforeEnd",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "bmpSent",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "bmpArrivedBeforeEnd",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "untypedNosniffSent",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "untypedNosniffArrivedBeforeEnd",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "pngNosniffSent",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "pngNosniffArrivedBeforeEnd",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "controlCompleted",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "controlBytesAtEnd",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "gifCompleted",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "gifBytesAtEnd",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "webpCompleted",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "webpBytesAtEnd",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "heicCompleted",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "heicBytesAtEnd",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "tiffCompleted",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "tiffBytesAtEnd",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "bmpCompleted",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "bmpBytesAtEnd",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "untypedNosniffCompleted",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "untypedNosniffBytesAtEnd",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "pngNosniffCompleted",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "pngNosniffBytesAtEnd",
+      "kind": "value",
+      "value": 1
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ea76192a864e78273b9f1589b3611acdcad370d2a45b89d9615d076f5d53c48a"
+}
