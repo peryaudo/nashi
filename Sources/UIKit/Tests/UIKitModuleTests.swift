@@ -2203,6 +2203,70 @@ final class SwiftUIAppSceneTests: XCTestCase {
         XCTAssertTrue(ended.silentSuccess, ended.everything)
     }
 
+    func testStackRowsTakeTheirDefaultSpacingFromTheirText() throws {
+        let build = try ModuleBuild.made()
+        var flags = try Flags.read(repository.appendingPathComponent(".build/nashi-target"))
+        flags.swiftc_flags += ["-package-name", "NashiUI"]
+        let source = """
+            import SwiftUI
+            import UIKit
+            import Foundation
+            struct Frames: PreferenceKey {
+                static let defaultValue: [Int: CGRect] = [:]
+                static func reduce(value: inout [Int: CGRect], nextValue: () -> [Int: CGRect]) {
+                    value.merge(nextValue()) { $1 }
+                }
+            }
+            extension View {
+                func measured(_ key: Int) -> some View {
+                    background { GeometryReader { Color.clear.preference(key: Frames.self, value: [key: $0.frame(in: .global)]) } }
+                }
+            }
+            @MainActor final class Read { var frames: [Int: CGRect] = [:] }
+            @MainActor func verify() {
+                for font in [Font.footnote, Font.title] {
+                    let read = Read()
+                    func text(_ string: String) -> Text { Text(string).font(font) }
+                    let root = VStack {
+                        Group {
+                            Toggle(isOn: .constant(false)) { text("Sync") }.measured(0)
+                            HStack { text("Unit"); Spacer(minLength: 8); Slider(value: .constant(0.5), in: 0...1) }.measured(1)
+                            HStack { text("Gain"); Spacer(); Slider(value: .constant(0.5), in: 0...1) }.measured(2)
+                            Color(UIColor.red).frame(height: 9).measured(3)
+                            Toggle(isOn: .constant(true)) { text("Loop") }.measured(4)
+                            Toggle(isOn: .constant(false)) { text("Mute") }.measured(5)
+                        }.padding(.horizontal, 5)
+                    }.frame(width: 300).onPreferenceChange(Frames.self) { read.frames = $0 }
+                    let host = UIHostingController(rootView: root)
+                    let window = UIWindow(frame: UIScreen.main.bounds)
+                    window.rootViewController = host
+                    window.makeKeyAndVisible()
+                    window.layoutIfNeeded()
+                    RunLoop.main.run(until: Date(timeIntervalSinceNow: 0.02))
+                    let gaps = (0..<5).map { read.frames[$0 + 1]!.minY - read.frames[$0]!.maxY }
+                    // FormControls, "Rows that contain text": the distances above and below the text.
+                    let footnote = font == .footnote
+                    let above = footnote ? 4.802409 : 10.420573, below = footnote ? 8.020671 : 17.352214
+                    for (gap, expected) in zip(gaps, [above, below, below, 8, 8]) {
+                        precondition(abs(gap - expected) < 0.001, "\\(gaps)")
+                    }
+                    window.isHidden = true
+                    window.rootViewController = nil
+                }
+            }
+            MainActor.assumeIsolated { verify() }
+            """
+        let (compiled, program) = try build.compile(source, name: "swiftui-row-spacing", with: flags)
+        XCTAssertTrue(compiled.silentSuccess, compiled.everything)
+        guard compiled.silentSuccess else { return }
+        let fonts = repository.appendingPathComponent("ThirdParty/liberation-fonts")
+        let ended = try execute(["/usr/bin/env",
+                                 "NASHI_SYSTEM_FONT_REGULAR=\(fonts.appendingPathComponent("LiberationSans-Regular.ttf").path)",
+                                 "NASHI_SYSTEM_FONT_BOLD=\(fonts.appendingPathComponent("LiberationSans-Bold.ttf").path)",
+                                 program.path])
+        XCTAssertTrue(ended.silentSuccess, ended.everything)
+    }
+
     func testSegmentedPickerStyleReachesDeferredGeometryContent() throws {
         let build = try ModuleBuild.made()
         var flags = try Flags.read(repository.appendingPathComponent(".build/nashi-target"))

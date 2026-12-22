@@ -94,18 +94,17 @@ on a target-side tap.
 ## Open first-screen overlay geometry
 
 The controls of the first app's overlay panel have the recorded x coordinates, sizes, alpha, private containers, thumb, filled track and
-`accessibilityElements`. `tools/app-scenario clean-architecture-swiftui --steps 0` still reports their y coordinates: the switches stand at
-724, 838 and 874 on the target against 727.666667, 837.333333 and 873.333333 (the segmented control, at 760 against 760.333333, and the
-slider, at 799 against 798.666667, are within a pixel). The cause is the default spacing of rows that contain text: the recording's
-control tops are 32.666667, 38.333333, 38.666667 and 36 points apart, the target's 36, 39, 39 and 36. The target gives 8 points between a
-toggle and a row and between rows, since no golden says what spacing a row takes from a text inside it or how a toggle's text label
-takes part. Open, not verified against the oracle: the global frames of each row, label and control of a `VStack` (default spacing) of a
-`Toggle` with a footnote-bold text label, an `HStack` of text, `Spacer(minLength: 8)` and segmented `Picker`, an `HStack` of text,
-`Spacer` and `Slider`, and two more such toggles. The `control_overlay_*` probes of `SwiftUI/SystemFont` set the spacing to 8 and do not
-reach this.
+`accessibilityElements`. `tools/app-scenario clean-architecture-swiftui --steps 0` still reports the y coordinates of the three switches:
+727, 838 and 874 on the target against 727.666667, 837.333333 and 873.333333. The cause: the app fixes the panel at `sizeCategory`
+`.medium`, and the target's fonts do not follow `sizeCategory` ([EnvironmentTraits](../../spec/SwiftUI/EnvironmentTraits.md)), so its
+rows are spaced for a 13-point footnote and not a 12-point one. The recorded control tops, 32.666667, 38.333333, 38.666667 and 36
+points apart, are those of the spacing rule at 12 points. At the default size the probes `panel_rows_default_spacing_wide` and
+`_overlay` of `SwiftUI/SystemFont` record the same vertical positions as the target's.
 
 `opacity(_:)` fades the hosted controls and the progress indicator. The UIKit views of a `List`, a navigation container or a search
 field below a faded container stay opaque.
+
+`opacity_zero_then_animation_controls` is quarantined: the oracle's runs did not agree.
 
 The rule that a `VStack` or `HStack` keeps its proposal across the axis rests on that launch tree alone; no probe isolates it. See
 [Layout](../../spec/SwiftUI/Layout.md#recorded-by-the-first-apps-launch-tree) and the overlay observations in

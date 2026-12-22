@@ -226,3 +226,15 @@ width rule for all inputs. See [NavigationStack](../../spec/SwiftUI/NavigationSt
 
 - `arriving_search_inline_list` and `arriving_search_mounted_inline` do not build: the target declares neither
   `navigationBarTitleDisplayMode(_:)` nor its `NavigationBarItem.TitleDisplayMode`, which belong to another area.
+
+## Rows of a form panel
+
+The four probes of the default spacing of rows fail:
+
+- `panel_rows_default_spacing_wide`: only the widths of two text labels differ, by the substitute face's advances.
+- `panel_rows_default_spacing_overlay`: the controls' y positions agree. A text offered 10 points reports 10 on the oracle and the widest
+  character, 8, on the target, which leaves the picker and the slider 12 wide for 10; a text offered no width has no size on the oracle
+  and one line's height on the target. Both wait for text truncation ([Text](Text.md)).
+- `default_spacing_pairs_footnote`, `default_spacing_pairs_title`: they do not build, since they call `lineLimit(1)`, which is not
+  declared ([Text](Text.md)).
+

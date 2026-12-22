@@ -861,10 +861,18 @@ private struct PreferenceValue {
 }
 private typealias Preferences = [ObjectIdentifier: PreferenceValue]
 
+/// The default distances a view with text asks of its vertical neighbors.
 private struct TextSpacing {
-    let leading: CGFloat
+    // Between two texts. A row that contains text is not a text and has none.
+    let leading: CGFloat?
     let above: CGFloat
     let below: CGFloat
+
+    /// A horizontal stack takes the widest distances of the texts in it (SwiftUI/SystemFont default_spacing_*).
+    init?(row children: [TextSpacing]) {
+        guard let above = children.map(\.above).max(), let below = children.map(\.below).max() else { return nil }
+        (leading, self.above, self.below) = (nil, above, below)
+    }
 
     init(font: UIFont, scale: CGFloat) {
         leading = font.leading
@@ -1872,7 +1880,7 @@ internal nonisolated struct LayoutModifierView<Content: View>: View, LayoutView,
                 ViewLayout(count: child.count, sizing: { offer in
                     let size = child.size(CGSize(width: max(0, offer.width - horizontal), height: max(0, offer.height - vertical)))
                     return CGSize(width: max(0, size.width + horizontal), height: max(0, size.height + vertical))
-                }, draw: { rect, proposal in
+                }, textSpacing: insets.top == 0 && insets.bottom == 0 ? child.textSpacing : nil, draw: { rect, proposal in
                     child.render(in: CGRect(x: rect.minX + left, y: rect.minY + insets.top,
                                             width: max(0, rect.width - horizontal), height: max(0, rect.height - vertical)),
                                  proposal: CGSize(width: max(0, proposal.width - horizontal), height: max(0, proposal.height - vertical)))
@@ -2033,14 +2041,12 @@ private enum dividerAxis {
         let after = children[index + 1].zeroSpacingEdges.contains(firstEdge)
         if before || after { return 0 }
         if axis == false {
-            switch (children[index].textSpacing, children[index + 1].textSpacing) {
-            case (_?, let next?):
+            let previous = children[index].textSpacing, next = children[index + 1].textSpacing
+            if previous?.leading != nil, let leading = next?.leading {
                 let scale = UIScreen.main.scale
-                return max(0, (next.leading * scale).rounded(.up) / scale)
-            case (let previous?, nil): return max(0, previous.below)
-            case (nil, let next?): return max(0, next.above)
-            case (nil, nil): break
+                return max(0, (leading * scale).rounded(.up) / scale)
             }
+            if let distance = [previous?.below, next?.above].compactMap({ $0 }).max() { return max(0, distance) }
         }
         return 8
     }
@@ -2092,7 +2098,8 @@ private enum dividerAxis {
         }
         return (result, offers, make(result.map(main).reduce(gapTotal, +), result.map(cross).max() ?? 0))
     }
-    return ViewLayout(count: 1, sizing: { sizes($0).2 }, zeroSpacingEdges: zeroSpacingEdges, draw: { rect, proposal in
+    let textSpacing = axis == true ? TextSpacing(row: children.compactMap(\.textSpacing)) : nil
+    return ViewLayout(count: 1, sizing: { sizes($0).2 }, zeroSpacingEdges: zeroSpacingEdges, textSpacing: textSpacing, draw: { rect, proposal in
         var offer = rect.size
         if axis == true, proposal.height < offer.height { offer.height = proposal.height }
         if axis == false, proposal.width < offer.width { offer.width = proposal.width }
@@ -3263,9 +3270,14 @@ extension Slider: LayoutView {
             let travel = max(0, rect.width - 2 * inset)
             let thumb = CGRect(x: rect.minX + offset, y: rect.midY - 12, width: 2 * inset, height: 24)
             _ = formPart(in: slider, frame: CGRect(x: 0, y: 21.5, width: rect.width, height: 3))
-            let track = formPart(in: slider, frame: CGRect(x: 0, y: 12.5, width: rect.width, height: 6), radius: 3)
+            let radius: CGFloat = rect.width > 0 ? 3 : 0
+            let track = formPart(in: slider, frame: CGRect(x: 0, y: 12.5, width: rect.width, height: 6), radius: radius)
             _ = formPart(in: track, frame: track.bounds, color: UIColor(white: 0, alpha: 0.1))
-            _ = formPart(in: track, frame: CGRect(x: 0, y: 0, width: max(0, inset + offset), height: 6), color: slider.tintColor, radius: 3)
+            // The filled part ends at the thumb's center, but is empty at the minimum and whole at the maximum.
+            // In a slider without width it is as high as the value (FormControls slider_narrower_than_thumb).
+            let filled = rect.width == 0 || fraction == 0 ? 0 : fraction == 1 ? rect.width : max(0, inset + offset)
+            let filledHeight = rect.width > 0 ? 6 : 6 * fraction
+            _ = formPart(in: track, frame: CGRect(x: 0, y: 6 - filledHeight, width: filled, height: filledHeight), color: slider.tintColor, radius: radius)
             formThumb(in: slider, frame: CGRect(x: offset.rounded(), y: 4, width: 2 * inset, height: 24))
             engine.dragRegions.append(FormDragRegion(thumb: thumb, editing: editing, move: { point in
                 guard travel > 0 else { return }
@@ -3323,9 +3335,10 @@ extension Picker: LayoutView {
                 separator.alpha = index == options.count - 1 ? 0 : 1
                 image.addSubview(separator)
                 separator.addSubview(UIImageView(frame: separator.bounds))
-                // A segment narrower than both margins keeps the mark's leading margin.
+                // A segment narrower than both margins is marked whole (FormControls picker_narrower_than_segments).
                 if index == selected {
-                    selectedFrame = CGRect(x: frame.minX + 2, y: 2, width: max(0, frame.width - 4), height: frame.height - 4)
+                    let inner = frame.insetBy(dx: 2, dy: 2)
+                    selectedFrame = inner.isNull ? frame : inner
                 }
                 let segment = frame.offsetBy(dx: rect.minX, dy: rect.minY)
                 engine.tapRegions.append(.init(node: ObjectIdentifier(node.child(index + 1)), rect: segment, count: 1, action: .button {

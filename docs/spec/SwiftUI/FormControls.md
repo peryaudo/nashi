@@ -260,15 +260,50 @@ records these; the unit tests named below hold them on the target.
   container, nested opacities multiplying. `animation(_:)` after it changes nothing at rest.
   (`testOpacityFadesHostedControlsAndNarrowSliderKeepsItsThumb`, `test_session_tree_faded_hosted_controls`)
 - A slider 10 points wide keeps the 37 by 24 thumb. With W = 10 and p = 3/11 the thumb is at x = -7 and the filled track is 11.136363
-  wide: p (W - 37) to a whole point and 18.5 + p (W - 37), as at the recorded wider widths.
+  wide: p (W - 37) to a whole point and 18.5 + p (W - 37), as at the recorded wider widths. The ends of the range are under
+  "Narrow controls".
 - A segmented control lists one element for each segment in `accessibilityElements`: the title as label, an empty value, traits `button`,
   with `selected` added on the selected one, and the segment's frame on the screen. The segments of a 10-point control are 3, 3 and 4
   wide. The session tree writes the list; the ProbeKit host on the target does not record it. The members are not declared.
 
-Not probed: a filled track whose formula is negative (a width below 18.5 with a value near the upper bound) is given width 0; the mark
-of a selected segment narrower than 4 points is given width 0 at 2 points from the segment's leading edge. Settled by slider frames at
-widths 0, 10 and 18 with values 0, 0.5 and 1, and a segmented control of width 6 with two options. Not probed either: `opacity(_:)` on a
-container of a `List` or a navigation container, whose own UIKit views the target does not fade.
+## Rows that contain text
+
+`SwiftUI/SystemFont/panel_rows_default_spacing_wide` and `_overlay` record the default spacing of a `VStack` of rows; the unit test
+`testStackRowsTakeTheirDefaultSpacingFromTheirText` holds the same distances on the target, and the pairs
+`default_spacing_pairs_footnote` and `_title` record them by twos (their setup does not build on the target).
+
+- A text asks for a distance above and below it: below = pointSize * (3731 2/3) / 2048 minus the line height rounded up to the pixel,
+  above = below - (ascender - capHeight), as beside a color ([Text](Text.md), L9). Footnote: 4.802409 and 8.020671. Title: 10.420573
+  and 17.352214.
+- An `HStack` passes on the distances of its text, at its own edges, however high the row is. Horizontal padding keeps them.
+- Between two neighbors the gap is the larger of the distances they ask for, and 8 points when neither asks. So a toggle above a row is
+  4.802409 from it, a row above anything is 8.020671, and a toggle, whose text label asks for nothing, is 8 from a toggle or a slider.
+
+Not probed: two texts of different fonts in one row (the target takes the larger of each distance), a row beside a `Text` (the same
+rule), vertical padding around a text or row (the target drops the distances), and a row made by a `ZStack` or a `VStack` (it asks for
+nothing). Settled by frames of a row with a footnote and a title text above and below a color, a `Text` above and below a row, and a row
+padded at the top.
+
+## Faded containers and narrow controls
+
+`opacity_zero_container_controls` and `opacity_nested_halves_controls` record the private view above each control with alpha 0, and 0.25
+for two nested halves, and the control with alpha 1. `opacity_zero_then_animation_controls` is quarantined: three oracle runs did not
+agree; the unit tests show the same result for `animation(_:)` on the target.
+
+`slider_narrower_than_thumb` (widths 0, 10, 18 and 30 at values 0, 0.5 and 1):
+
+- The thumb keeps 37 by 24, at p (W - 37) to a whole point.
+- The filled track is empty at p = 0 and W wide at p = 1. Between the ends it is 18.5 + p (W - 37), which the probe (p = 0.5) and the
+  launch tree (p = 3/11, above) record.
+- Without width the two track views have no corner radius, and the filled part is 6p high at the bottom of the track.
+
+`picker_narrower_than_segments`: the mark of a selected segment is the segment less 2 points on each side where the segment is 4 points
+wide or wider (the launch tree records 4), and the whole segment where it is 2 or 3.
+
+Not probed: the ends of the range on a slider wider than the thumb (the target applies the rule of the narrow ones); values between the
+ends on a narrow slider where the formula is negative (width 0) or on a slider without width (width 0); settled by the filled track at
+values 0 and 1 of a slider 200 wide, and at 0.25 and 0.75 of widths 0 and 10. Not probed either: `opacity(_:)` on a container of a `List`
+or a navigation container, whose own UIKit views the target does not fade.
 
 ## Unspecified: remaining or additional cases
 
@@ -447,10 +482,9 @@ recorded x of 345.666667. The y coordinates on the target are 724, 760, 799,
 838 and 874, against the recorded 727.666667, 760.333333, 798.666667,
 837.333333 and 873.333333.
 
-Not probed: the vertical spacing between rows that contain text beside or
-inside a control. With one-line labels and rows of 28 and 31 points, the
-recorded distances imply gaps near 5, 7, 7.7 and 8 points. The labels' frames
-are not in the tree, so the tree does not decide row heights or a spacing rule.
+The launch tree has no label frames. The spacing between these rows is answered by probes, under "Rows that contain text". The panel
+is fixed at `sizeCategory` `.medium`, where the recorded distances are those of a 12-point footnote; the target's fonts do not follow
+`sizeCategory`.
 
 ### Switch accessibility fields
 
@@ -471,7 +505,7 @@ activation remains open in [AccessibilityBasics](../../known-gaps/UIKit/Accessib
 
 ## Probes of the panel rows, container opacity and narrow controls
 
-Not yet answered by the oracle. All controls are read through `UISwitch`, `UISlider` and `UISegmentedControl` found below the hosting view, ordered by their place in the window.
+The answers are under "Rows that contain text" and "Faded containers and narrow controls". All controls are read through `UISwitch`, `UISlider` and `UISegmentedControl` found below the hosting view, ordered by their place in the window.
 
 - Spacing of rows: `SwiftUI/SystemFont/panel_rows_default_spacing_wide` mounts, in a `VStack` with default spacing at width 360, a toggle with a footnote-bold text label, a text
   beside a segmented picker, a text beside a slider and two more such toggles, each padded 8 points at the sides. `panel_rows_default_spacing_overlay` mounts the same stack in
