@@ -9,9 +9,12 @@ internal import NashiRuntime
 @_silgen_name("_NashiFillGlyphOutlines")
 private func nashiFillGlyphOutlines(_ context: CGContext, _ commands: [(UInt8, [CGPoint])])
 
+@_silgen_name("_NashiPreferredFont")
+private func nashiPreferredFont(forTextStyle style: UIFont.TextStyle, category: Int) -> UIFont
+
 // Font and localization resolution are deferred until the view is placed in its environment.
 extension Font {
-    private func resolvedUIFont() -> UIFont {
+    private func resolvedUIFont(_ sizeCategory: ContentSizeCategory) -> UIFont {
         let styles: [String: UIFont.TextStyle] = [
             "largeTitle": .largeTitle, "title": .title1, "title2": .title2, "title3": .title3,
             "headline": .headline, "body": .body, "subheadline": .subheadline,
@@ -21,7 +24,8 @@ extension Font {
         if let fixedSize {
             base = UIFont(name: name, size: fixedSize) ?? UIFont.systemFont(ofSize: fixedSize)
         } else {
-            base = UIFont.preferredFont(forTextStyle: styles[name]!)
+            base = nashiPreferredFont(forTextStyle: styles[name]!,
+                                      category: ContentSizeCategory.allCases.firstIndex(of: sizeCategory)!)
         }
         if fixedSize != nil {
             if emphasis || explicitWeight == .bold || explicitWeight == .semibold,
@@ -40,8 +44,8 @@ extension Font {
         return base
     }
 
-    internal func resolved() -> (font: UIFont, face: FontFace) {
-        let font = resolvedUIFont()
+    internal func resolved(_ sizeCategory: ContentSizeCategory = .large) -> (font: UIFont, face: FontFace) {
+        let font = resolvedUIFont(sizeCategory)
         if fixedSize != nil, FontRegistry.shared.lookup(name) != nil,
            let face = FontRegistry.shared.lookup(font.fontName) {
             return (font, face)
@@ -66,7 +70,7 @@ extension Text {
         var font = (selectedFont ?? environment.font) ?? .body
         if emphasis { font = font.bold() }
         if let weight { font = font.weight(weight) }
-        return font.resolved()
+        return font.resolved(environment.sizeCategory)
     }
 
     @MainActor internal static func measure(_ text: String, font: UIFont, face: FontFace, proposal: CGSize,

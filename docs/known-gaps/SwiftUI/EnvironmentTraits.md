@@ -9,7 +9,8 @@ the name has no declaration on the target. "Declared" here means that it traps w
 - `preferredColorScheme(_:)`: the value it sends up to the enclosing presentation and back down
   (https://developer.apple.com/documentation/swiftui/view/preferredcolorscheme(_:)). The package does not reach it on its first screen.
 - The effect of a content size category on fonts: text sizes and line heights under `environment(\.sizeCategory, _)` for each of the twelve
-  categories and each text style. No rule generates that table; it would have to be recorded whole (R68).
+  categories and each text style are not recorded. SwiftUI's text styles follow the table of the Human Interface Guidelines
+  ([UIFontTextStyles](../../spec/UIKit/UIFontTextStyles.md#content-size-categories)).
 - The pixels of a blur beyond what the area's probes measure (B7 of the memo). The goal asks Nashi to draw a blur of a positive radius with a
   Gaussian filter of its own. The difference of its pixels from the oracle's is recorded here, per probe, with the measured values; it is
   never called matching and no tolerance absorbs it.

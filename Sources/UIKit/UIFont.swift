@@ -13,16 +13,20 @@ open class UIFont: NSObject, NSCopying, NSSecureCoding, @unchecked Sendable {
     internal let face: FontFace
     internal let isSystem: Bool
     internal let style: TextStyle?
+    /// The content size category the style was resolved for.
+    internal let category: Int
     internal let boldFactory: Bool
     private let isNavigationFont: Bool
 
     private init(size: CGFloat, weight: Weight, face: FontFace, isSystem: Bool,
-                 style: TextStyle? = nil, boldFactory: Bool = false, isNavigationFont: Bool = false) {
+                 style: TextStyle? = nil, category: Int = TextStyle.largeCategory,
+                 boldFactory: Bool = false, isNavigationFont: Bool = false) {
         self.face = face
         self.isSystem = isSystem
         self.size = size
         self.weight = weight
         self.style = style
+        self.category = category
         self.boldFactory = boldFactory
         self.isNavigationFont = isNavigationFont
         super.init()
@@ -36,7 +40,7 @@ open class UIFont: NSObject, NSCopying, NSSecureCoding, @unchecked Sendable {
     public convenience init(descriptor: UIFontDescriptor, size pointSize: CGFloat) {
         let font = descriptor.font
         self.init(size: pointSize > 0 ? pointSize : font.pointSize,
-                  weight: font.weight, face: font.face, isSystem: font.isSystem, style: font.style, boldFactory: font.boldFactory, isNavigationFont: font.isNavigationFont)
+                  weight: font.weight, face: font.face, isSystem: font.isSystem, style: font.style, category: font.category, boldFactory: font.boldFactory, isNavigationFont: font.isNavigationFont)
     }
     public required init?(coder: NSCoder) { nashiUnimplemented("UIFont.init(coder:)") }
 
@@ -62,7 +66,7 @@ open class UIFont: NSObject, NSCopying, NSSecureCoding, @unchecked Sendable {
     open class func boldSystemFont(ofSize fontSize: CGFloat) -> UIFont { system(size: fontSize >= 0 ? fontSize : 12, weight: .semibold, boldFactory: true) }
 
     internal static func system(size: CGFloat, weight: Weight, style: TextStyle? = nil,
-                                boldFactory: Bool = false, italic: Bool = false, isNavigationFont: Bool = false) -> UIFont {
+                                category: Int = TextStyle.largeCategory, boldFactory: Bool = false, italic: Bool = false, isNavigationFont: Bool = false) -> UIFont {
         let effectiveWeight = weight.clampedToSystemRange
         let face: FontFace
         if italic {
@@ -70,7 +74,7 @@ open class UIFont: NSObject, NSCopying, NSSecureCoding, @unchecked Sendable {
         } else {
             face = effectiveWeight >= .semibold ? SystemFontFaces.bold : SystemFontFaces.regular
         }
-        return UIFont(size: size, weight: effectiveWeight, face: face, isSystem: true, style: style, boldFactory: boldFactory, isNavigationFont: isNavigationFont)
+        return UIFont(size: size, weight: effectiveWeight, face: face, isSystem: true, style: style, category: category, boldFactory: boldFactory, isNavigationFont: isNavigationFont)
     }
     // Navigation labels use a distinct font configuration (N35 descriptor observations).
     internal static func navigationFont(ofSize size: CGFloat, weight: Weight) -> UIFont {
@@ -120,7 +124,7 @@ open class UIFont: NSObject, NSCopying, NSSecureCoding, @unchecked Sendable {
             newWeight = weight >= .semibold ? .regular : weight
         }
         if newWeight == weight && italic == traits.contains(.traitItalic) { return self }
-        return Self.system(size: size, weight: newWeight, style: style, italic: italic, isNavigationFont: isNavigationFont)
+        return Self.system(size: size, weight: newWeight, style: style, category: category, italic: italic, isNavigationFont: isNavigationFont)
     }
 
     open class func italicSystemFont(ofSize fontSize: CGFloat) -> UIFont { nashiUnimplemented("UIFont.italicSystemFont(ofSize:)") }
@@ -132,7 +136,7 @@ open class UIFont: NSObject, NSCopying, NSSecureCoding, @unchecked Sendable {
     }
     open func withSize(_ fontSize: CGFloat) -> UIFont {
         return UIFont(size: fontSize > 0 ? fontSize : pointSize, weight: weight,
-                      face: face, isSystem: isSystem, style: style, boldFactory: boldFactory, isNavigationFont: isNavigationFont)
+                      face: face, isSystem: isSystem, style: style, category: category, boldFactory: boldFactory, isNavigationFont: isNavigationFont)
     }
 
     open class var familyNames: [String] { nashiUnimplemented("UIFont.familyNames") }
@@ -163,7 +167,7 @@ open class UIFont: NSObject, NSCopying, NSSecureCoding, @unchecked Sendable {
     }
     open var leading: CGFloat {
         if !isSystem { return face.leading * scale }
-        guard let metrics = style?.metricsAtDefaultSize else { return 0 * pointSize }
+        guard let metrics = style?.metrics(category: category) else { return 0 * pointSize }
         return metrics.leading * pointSize / metrics.size
     }
     open var capHeight: CGFloat {
@@ -193,7 +197,7 @@ open class UIFont: NSObject, NSCopying, NSSecureCoding, @unchecked Sendable {
     open func copy(with zone: NSZone? = nil) -> Any { self }
     open override func isEqual(_ object: Any?) -> Bool {
         guard let other = object as? UIFont else { return false }
-        return size == other.size && face.postScript == other.face.postScript && isSystem == other.isSystem && weight == other.weight && style == other.style && boldFactory == other.boldFactory && isNavigationFont == other.isNavigationFont
+        return size == other.size && face.postScript == other.face.postScript && isSystem == other.isSystem && weight == other.weight && style == other.style && category == other.category && boldFactory == other.boldFactory && isNavigationFont == other.isNavigationFont
     }
     open override var hash: Int {
         var hasher = Hasher()
@@ -202,6 +206,7 @@ open class UIFont: NSObject, NSCopying, NSSecureCoding, @unchecked Sendable {
         hasher.combine(isSystem)
         hasher.combine(weight)
         hasher.combine(style)
+        hasher.combine(category)
         hasher.combine(boldFactory)
         hasher.combine(isNavigationFont)
         return hasher.finalize()

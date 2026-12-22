@@ -125,8 +125,9 @@ The pages describe a later SDK than the pinned oracle (Xcode 26.3, iOS 26.2); th
 ## Not probed
 
 - `preferredColorScheme(_:)`: it acts on the enclosing presentation [pref.cs]; the goal names it as a gap.
-- The effect of `ContentSizeCategory` set through `environment(\.sizeCategory, _)` on fonts and text sizes: the inputs that would settle it are
-  each of the twelve categories against each text style, which is a table no rule generates and must be recorded whole (R68). Gaps file.
+- The effect of `ContentSizeCategory` set through `environment(\.sizeCategory, _)` on fonts and text sizes is not recorded. Text styles
+  follow the Human Interface Guidelines' table ([UIFontTextStyles](../UIKit/UIFontTextStyles.md#content-size-categories)); each of the
+  twelve categories against each text style would confirm it.
 - The appearance of the host app: the oracle runs the simulator in its default style; a dark host would need a change of the simulator's
   setting, which the probes do not make.
 - `colorSchemeContrast`, asset catalogue colours, and the `Color` system colours such as `.primary` (their pixels beneath a scheme).

@@ -89,3 +89,14 @@ The strict cases now collect public search and refresh control frames alongside 
 - `resting_first_screen_chain`, `resting_first_screen_reordered`
 
 The remaining three SystemFont failures predate these resting snapshots and are recorded in [SystemFont.md](SystemFont.md).
+
+## The first app's launch: the magnifier (open)
+
+`tools/app-scenario clean-architecture-swiftui --steps 0` still reports the image in the search field: the oracle records 20.333333 by
+18.666667, the target gives 20.666667 by 19.333333. The recorded size is that of a toolbar button that appears once the field is on screen
+(`SwiftUI/SystemFont/arriving_search_list_late_toolbar_button`). The app's button appears when the answer of
+`UNUserNotificationCenter.notificationSettings()` arrives, and its list when a fixture load and a SwiftData write have ended. On the target
+the answer comes first (about 130 ms against 260 ms after the first appearance), so the button is there with the field. No golden records
+the order of a system service's answer and an app's own work, and a delay chosen to reverse it would be a value fitted to this app.
+Settled by a probe that records, at launch, the order of that answer and of the end of a task that writes through a `@ModelActor`, or by the
+image of a field whose conditional toolbar button is already true when its list arrives.

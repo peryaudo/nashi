@@ -2385,6 +2385,80 @@ final class SwiftUIAppSceneTests: XCTestCase {
         XCTAssertTrue(ended.silentSuccess, ended.everything)
     }
 
+    // SwiftUI text styles follow `sizeCategory` (the HIG's Dynamic Type sizes), and a layered
+    // stack of one view asks the default distances that view asks (FormControls, "Rows that contain text").
+    func testTextStylesFollowSizeCategoryAndASingleLayerKeepsItsSpacing() throws {
+        let build = try ModuleBuild.made()
+        var flags = try Flags.read(repository.appendingPathComponent(".build/nashi-target"))
+        flags.swiftc_flags += ["-package-name", "NashiUI"]
+        let source = """
+            import SwiftUI
+            import UIKit
+            import Foundation
+            struct Frames: PreferenceKey {
+                static let defaultValue: [Int: CGRect] = [:]
+                static func reduce(value: inout [Int: CGRect], nextValue: () -> [Int: CGRect]) {
+                    value.merge(nextValue()) { $1 }
+                }
+            }
+            extension View {
+                func measured(_ key: Int) -> some View {
+                    background { GeometryReader { Color.clear.preference(key: Frames.self, value: [key: $0.frame(in: .global)]) } }
+                }
+            }
+            @MainActor final class Read { var frames: [Int: CGRect] = [:] }
+            @MainActor func frames<V: View>(_ root: V) -> [Int: CGRect] {
+                let read = Read()
+                let window = UIWindow(frame: UIScreen.main.bounds)
+                window.rootViewController = UIHostingController(rootView: root.onPreferenceChange(Frames.self) { read.frames = $0 })
+                window.makeKeyAndVisible()
+                window.layoutIfNeeded()
+                RunLoop.main.run(until: Date(timeIntervalSinceNow: 0.02))
+                window.isHidden = true
+                window.rootViewController = nil
+                return read.frames
+            }
+            @MainActor func verify() {
+                // Line heights are the point size times 2444/2048, rounded up to a third of a point.
+                for (category, style, height) in [(ContentSizeCategory.extraSmall, Font.body, 17.0),
+                                                  (.medium, .footnote, 14.333333), (.large, .footnote, 15.666667),
+                                                  (.large, .body, 20.333333),
+                                                  (.accessibilityExtraExtraExtraLarge, .body, 63.333333),
+                                                  (.accessibilityExtraExtraExtraLarge, .footnote, 52.666667)] {
+                    let found = frames(Text("Ag").font(style).measured(0).environment(\\.sizeCategory, category))
+                    precondition(abs(found[0]!.height - height) < 0.001, "\\(category) \\(found)")
+                }
+                let found = frames(VStack {
+                    Group {
+                        Toggle(isOn: .constant(false)) { Text("Sync").font(.footnote) }.measured(0)
+                        ZStack { HStack { Text("Gain").font(.footnote); Spacer(); Slider(value: .constant(0.5), in: 0...1) } }.measured(1)
+                        Toggle(isOn: .constant(true)) { Text("Loop").font(.footnote) }.measured(2)
+                        ZStack {
+                            Color(UIColor.red).frame(height: 9)
+                            Text("Two").font(.footnote)
+                        }.measured(3)
+                        Toggle(isOn: .constant(true)) { Text("Mute").font(.footnote) }.measured(4)
+                    }
+                }.frame(width: 300).environment(\\.sizeCategory, .medium))
+                let gaps = (0..<4).map { found[$0 + 1]!.minY - found[$0]!.maxY }
+                // A 12-point footnote asks 4.561198 above and 7.531901 below; two layers ask nothing.
+                for (gap, expected) in zip(gaps, [4.561198, 7.531901, 8, 8]) {
+                    precondition(abs(gap - expected) < 0.001, "\\(gaps)")
+                }
+            }
+            MainActor.assumeIsolated { verify() }
+            """
+        let (compiled, program) = try build.compile(source, name: "swiftui-size-category", with: flags)
+        XCTAssertTrue(compiled.silentSuccess, compiled.everything)
+        guard compiled.silentSuccess else { return }
+        let fonts = repository.appendingPathComponent("ThirdParty/liberation-fonts")
+        let ended = try execute(["/usr/bin/env",
+                                 "NASHI_SYSTEM_FONT_REGULAR=\(fonts.appendingPathComponent("LiberationSans-Regular.ttf").path)",
+                                 "NASHI_SYSTEM_FONT_BOLD=\(fonts.appendingPathComponent("LiberationSans-Bold.ttf").path)",
+                                 program.path])
+        XCTAssertTrue(ended.silentSuccess, ended.everything)
+    }
+
     func testSegmentedPickerStyleReachesDeferredGeometryContent() throws {
         let build = try ModuleBuild.made()
         var flags = try Flags.read(repository.appendingPathComponent(".build/nashi-target"))

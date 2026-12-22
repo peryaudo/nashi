@@ -483,3 +483,16 @@ and no width is corrected for a string or a golden.
   regular. They report the intermediate bit 14 throughout the recorded
   conversions. The implementation applies the same conversion rules
   to either descriptor path.
+
+## Content size categories
+
+The Human Interface Guidelines give the point size and the line height (their "leading") of each text style in all twelve content size
+categories for iOS: https://developer.apple.com/design/human-interface-guidelines/typography (read 2026-12-22). The `Large` rows agree with
+the recorded default sizes, and their line heights less the system font's ascender and descender give the recorded `leading` values, so the
+target derives `leading` for the other categories the same way. SwiftUI's text styles follow the `sizeCategory` environment value by this
+table; `Sources/UIKit/UIFontSizeCategories.swift` holds it whole. `extraLargeTitle` and `extraLargeTitle2` have no row for iOS and trap
+outside `large`.
+
+Not probed: the metrics of a text style in any category but `large`, settled by `Text` frames and by
+`preferredFont(forTextStyle:compatibleWith:)` for each category; and whether the titles of a segmented control follow SwiftUI's
+`sizeCategory` (on the target they keep the `large` footnote), settled by the ideal width of a picker under two categories.

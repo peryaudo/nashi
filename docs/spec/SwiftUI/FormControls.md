@@ -284,7 +284,8 @@ records these; the unit tests named below hold them on the target.
 
 Not probed: two texts of different fonts in one row (the target takes the larger of each distance and of the leadings), a row with a
 control beside a `Text` (the target takes the larger of the two distances), vertical padding around a text or row (the target drops the
-distances), and a row made by a `ZStack` or a `VStack` (it asks for nothing). Settled by frames of a row with a footnote and a title text
+distances), a `ZStack` of several views and a row made by a `VStack` (they ask for nothing). A `ZStack` of one view asks what that view asks,
+which the app's launch tree shows for a row and no probe records. Settled by frames of a row with a footnote and a title text
 above and below a color, a `Text` above and below a row with a slider, and a row padded at the top.
 
 ## Faded containers and narrow controls
@@ -489,8 +490,10 @@ recorded x of 345.666667. The y coordinates on the target are 724, 760, 799,
 837.333333 and 873.333333.
 
 The launch tree has no label frames. The spacing between these rows is answered by probes, under "Rows that contain text". The panel
-is fixed at `sizeCategory` `.medium`, where the recorded distances are those of a 12-point footnote; the target's fonts do not follow
-`sizeCategory`.
+is fixed at `sizeCategory` `.medium`, whose footnote is 12 points (the table of
+[UIFontTextStyles](../UIKit/UIFontTextStyles.md#content-size-categories)). With its distances, 4.561198 above and 7.531901 below a row, and with the
+slider's row, which the app wraps in a `ZStack`, asking what its one `HStack` asks, the rows' offsets are 0, 32.561198, 71.093099, 109.625 and 145.625.
+Rounded to pixels from the recorded first row these are the five recorded y coordinates, and the target's equal them.
 
 ### Switch accessibility fields
 

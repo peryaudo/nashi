@@ -2098,8 +2098,10 @@ private enum dividerAxis {
         }
         return (result, offers, make(result.map(main).reduce(gapTotal, +), result.map(cross).max() ?? 0))
     }
+    // A layered stack of one view asks what that view asks (FormControls memo, "Rows that contain text").
     let textSpacing = axis == true ? TextSpacing(row: children.compactMap(\.textSpacing),
-                                                  onlyTexts: children.allSatisfy { $0.spacer || $0.textSpacing?.leading != nil }) : nil
+                                                  onlyTexts: children.allSatisfy { $0.spacer || $0.textSpacing?.leading != nil })
+        : axis == nil && children.count == 1 ? children[0].textSpacing : nil
     return ViewLayout(count: 1, sizing: { sizes($0).2 }, zeroSpacingEdges: zeroSpacingEdges, textSpacing: textSpacing, draw: { rect, proposal in
         var offer = rect.size
         if axis == true, proposal.height < offer.height { offer.height = proposal.height }
