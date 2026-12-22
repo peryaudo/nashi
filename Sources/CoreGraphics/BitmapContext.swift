@@ -319,8 +319,14 @@ public final class CGContext: Hashable {
     // own result under the nonseparable modes.
     private func composesGrayAlpha(_ mode: BlendOperation) -> Bool { mode.isNonseparable && bitsPerPixel == 16 }
 
+    private var drawingSkipsAlpha: Bool { drawingAlphaInfo == .noneSkipLast || drawingAlphaInfo == .noneSkipFirst }
+
     // The destination pixel at `offset` as premultiplied RGBA, and its store.
-    private func composite(at offset: Int, channels: [Int], _ body: (BlendPixel) -> BlendPixel) {
+    // `skippedByte` is given for a bitmap that skips its alpha byte: the colors
+    // composite over an opaque pixel, and it tells whether the alpha composites
+    // over the stored byte.
+    private func composite(at offset: Int, channels: [Int], skippedByte: Bool? = nil,
+                           _ body: (BlendPixel) -> BlendPixel) {
         let bytes = drawingStorage.advanced(by: offset).assumingMemoryBound(to: UInt8.self)
         // A bitmap that stores no alpha is opaque.
         var destination = BlendPixel(0, 0, 0, 1)
@@ -329,7 +335,10 @@ public final class CGContext: Hashable {
             destination.y = destination.x
             destination.z = destination.x
         }
-        let result = body(destination)
+        var opaque = destination
+        if skippedByte != nil { opaque.w = 1 }
+        var result = body(opaque)
+        if skippedByte == true { result.w = body(destination).w }
         for (index, channel) in channels.enumerated() {
             bytes[index] = UInt8(clamping: Int((result[channel] * 255).rounded()))
         }
@@ -410,6 +419,8 @@ public final class CGContext: Hashable {
         let mode = clear ? .copy : blendOperation
         let alpha = clear ? 0 : paint.alpha * state.alpha
         if mode != .normal && mode != .copy {
+            let skips = drawingSkipsAlpha
+            guard let mode = skips ? mode.onSkippedAlpha : mode else { return }
             func byte(_ value: CGFloat) -> Double { Double((value * alpha * 255).rounded()) / 255 }
             let source = BlendPixel(byte(paint.red), byte(paint.green), byte(paint.blue), byte(1))
             let channels = drawingChannels
@@ -418,7 +429,8 @@ public final class CGContext: Hashable {
                     let index = row * pixelWidth + x
                     let amount = Self.coverageProduct(coverage[index], state.clip?[index] ?? 255)
                     guard amount != 0 else { continue }
-                    composite(at: row * drawingStride + x * drawingPixelBytes, channels: channels) {
+                    composite(at: row * drawingStride + x * drawingPixelBytes, channels: channels,
+                              skippedByte: skips ? mode.compositesSkippedByte : nil) {
                         if alphaInfo == .alphaOnly {
                             var result = $0
                             result.w = mode.compositeAlphaOnly(source: source.w, destination: $0.w,
@@ -657,7 +669,11 @@ public final class CGContext: Hashable {
         let destination = drawingStorage.assumingMemoryBound(to: UInt8.self)
         let pixelBytes = drawingPixelBytes
         let channels = drawingChannels
-        let mode = blendOperation
+        let skips = drawingSkipsAlpha
+        guard let mode = skips ? blendOperation.onSkippedAlpha : blendOperation else { return }
+        let gray = pixelBytes == 2
+        // Ending a layer under normal makes an RGB bitmap's skipped byte opaque.
+        let skippedByte = skips ? mode.compositesSkippedByte && (gray || mode != .normal) : nil
         for row in 0..<pixelHeight {
             for x in 0..<pixelWidth {
                 var coverage = state.clip?[row * pixelWidth + x] ?? 255
@@ -668,10 +684,11 @@ public final class CGContext: Hashable {
                 func scaled(_ channel: Int) -> Int {
                     Int((CGFloat(source[offset + channel]) * state.alpha).rounded())
                 }
-                if mode != .normal && mode != .copy {
+                if blendOperation != .normal && blendOperation != .copy {
                     var group = BlendPixel.zero
                     for channel in 0..<4 { group[channel] = Double(scaled(channel)) / 255 }
-                    composite(at: target, channels: channels) {
+                    if skips && group.w == 0 && mode.leavesSkippedByte(underTransparentGroupOnGray: gray) { continue }
+                    composite(at: target, channels: channels, skippedByte: skippedByte) {
                         if alphaInfo == .alphaOnly {
                             var result = $0
                             result.w = mode.endAlphaOnlyLayer(layer: Double(source[offset + 3]) / 255,
@@ -690,6 +707,7 @@ public final class CGContext: Hashable {
                 for (index, channel) in channels.enumerated() {
                     let behind = (Int(destination[target + index]) * complement + 127) / 255
                     destination[target + index] = UInt8(clamping: scaled(channel) + behind)
+                    if channel == 3 && skips && !gray && mode == .normal { destination[target + index] = 255 }
                 }
             }
         }

@@ -71,6 +71,41 @@ enum BlendOperation: Int32, CaseIterable {
         return destination + (composed - destination) * layer
     }
 
+    // A bitmap whose alpha byte is skipped composites as an opaque one, which
+    // changes the operation performed; nil leaves the pixels
+    // (memo, skipped alpha).
+    var onSkippedAlpha: BlendOperation? {
+        switch self {
+        case .sourceIn: .copy
+        case .sourceOut: .clear
+        case .sourceAtop: .normal
+        case .destinationOver: nil
+        case .destinationAtop: .destinationIn
+        case .xor: .destinationOut
+        default: self
+        }
+    }
+
+    // Whether the performed operation composites the skipped byte as the
+    // destination alpha. The others record the alpha of an opaque destination.
+    var compositesSkippedByte: Bool {
+        switch self {
+        case .normal, .copy, .clear, .destinationIn, .destinationOut, .plusLighter: true
+        default: false
+        }
+    }
+
+    // Whether a transparent group pixel leaves a skipped byte as it is when a
+    // layer ends on a gray or an RGB bitmap (memo, skipped alpha).
+    func leavesSkippedByte(underTransparentGroupOnGray gray: Bool) -> Bool {
+        switch self {
+        case .hue, .saturation, .color, .luminosity: true
+        case .multiply, .screen, .overlay, .darken, .lighten, .colorDodge, .colorBurn,
+             .softLight, .hardLight, .difference, .exclusion: gray
+        default: false
+        }
+    }
+
     // What all four nonseparable modes record on a premultiplied 8-bit gray bitmap
     // with an alpha byte, the gray held in the color channels (memo, gray bitmaps).
     static func compositeNonseparableGrayAlpha(source: BlendPixel, destination: BlendPixel,

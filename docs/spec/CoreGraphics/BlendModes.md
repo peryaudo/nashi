@@ -6,7 +6,7 @@ transparency layers. The compositing is implemented in `Sources/CoreGraphics` (`
 `BitmapContext.swift`).
 Documentation statements are own-words summaries of the cited pages.
 
-State of this memo (2026-12-22): oracle goldens exist for 383 public probes. The observations below cite the public golden names in `conformance/goldens/CoreGraphics/BlendModes/` unless another area is named.
+State of this memo (2026-12-22): oracle goldens exist for 401 public probes. The observations below cite the public golden names in `conformance/goldens/CoreGraphics/BlendModes/` unless another area is named.
 
 The public golden `bounded_group_composite` records identical samples for a layer
 bounded by a rectangle and a layer under an equivalent outer clip, with copy mode
@@ -585,12 +585,49 @@ before this rule.
 `image_tiling_normal` and `image_tiling_copy` record the quarter-coverage edge of
 the tiled image under normal and copy too.
 
-**Skipped alpha and layers on gray.** The `gray_skip_` probe of each
-nonseparable mode records the premultiplied rule above over a destination first
-filled with alpha 1, whose skipped byte is 255; it cannot tell a stored-byte `Da`
-from an opaque destination (`skip_byte_destination_` below). `gray_layer_inside_` and `gray_layer_end_` probes show that a layer follows
+**Layers on gray.** `gray_layer_inside_` and `gray_layer_end_` probes show that a layer follows
 its context: on a gray bitmap with an alpha byte, drawing inside the layer and
-ending it use that rule, and without alpha both use the color formulas.
+ending it use the gray rules above, and without alpha both use the color formulas.
+
+**Skipped alpha.** `skip_byte_destination_` records every stored byte of gray and
+RGB bitmaps with skipped alpha, over unpainted, cleared and caller-supplied
+skipped bytes, by fills and layer ends. The colors composite over an opaque
+pixel. The mode performed is the one an opaque destination reduces it to:
+sourceIn is copy, sourceOut clear, sourceAtop normal, destinationAtop
+destinationIn and xor destinationOut, and destinationOver leaves every byte.
+With `K` the stored skipped byte and `Sa` the source alpha, the byte then
+records, coverage applied as for the mode:
+
+- `Sa + K (1 - Sa)` for normal, `Sa` for copy, 0 for clear, `K Sa` for
+  destinationIn, `K (1 - Sa)` for destinationOut, `min(1, Sa + K)` for
+  plusLighter;
+- 1 for plusDarker and the separable modes, and for the nonseparable modes on RGB;
+- the gray-alpha alpha above, with `Da = 1`, for the nonseparable modes on gray.
+
+Ending a layer differs in two ways. On an RGB bitmap, normal (and so sourceAtop)
+makes the byte 1. Where the group is transparent, the nonseparable modes leave
+the byte, and so do the separable modes on gray.
+
+**Images on gray.** The `gray_layer_image_` probes draw one-pixel images directly
+and in a layer on gray bitmaps without alpha, with alpha and with skipped alpha.
+An RGB image records the gray that the same color converts to
+(`CGColor.converted(to:)`), and composites by the fill's rules, the nonseparable
+gray-alpha rule included. Two groups of records differ from that (Nashi's values
+fail there):
+
+- destinationAtop on a gray bitmap with alpha records bytes, such as color above
+  alpha, that no rule here explains;
+- colorDodge and colorBurn at a half-covered pixel differ by 2 or 3 bytes.
+
+**Gray fills under every mode.** `gray_every_mode_opaque_` and
+`gray_every_mode_alpha_` agree with the color formulas and coverage rules except:
+
+- on a gray bitmap with alpha, plusDarker, plusLighter, colorBurn and exclusion
+  record other values (color above alpha, an alpha near `1 - Sa Da`);
+- some half-covered pixels differ by 2 bytes or more: multiply and sourceIn over
+  half alpha, colorDodge with and without alpha, hardLight.
+
+No rule is derived from these: two color pairs per mode do not determine one.
 
 **Alpha-only bitmaps.** `alpha_only_compositing`, `alpha_only_separable` and
 `alpha_only_nonseparable` record the stored byte, within one byte of: for
@@ -630,7 +667,7 @@ premultiplied-last RGB image takes `A` from its red component. Let `v` be:
   byte order or 16 bits in either;
 - the blue component, the first byte in memory, for a 32-bit little-endian
   premultiplied-first image;
-- `A` otherwise: a gray image (opaque or premultiplied), a straight-alpha RGB
+- `A` otherwise: a gray image (opaque, premultiplied or straight-alpha last), a straight-alpha RGB
   image (alpha last or first), a premultiplied-first image in the default byte
   order, and an opaque RGB image (skipped alpha first or last, three bytes, and
   32-bit little-endian with skipped alpha first), and also a 32-bit
@@ -659,25 +696,6 @@ A 16-bit premultiplied-first image, in either byte order, follows neither rule
 tiled one gives what a transparent source gives under the alpha-only rule, 0
 for clear, sourceIn, sourceOut, destinationIn and destinationAtop, and `D` for
 the other modes.
-
-## Awaiting goldens
-
-These public probes have no golden yet. Names ending in `separable`, `compositing` or
-`nonseparable` split the modes; `normal` is with the separable and `copy` with the compositing ones
-where they are included.
-
-- `skip_byte_destination_` blends onto gray and RGB bitmaps with skipped alpha, last or first,
-  that are unpainted, cleared, or hold caller-supplied skipped bytes 0, 100 and 200, by fills and
-  layer ends. Nashi reads the skipped byte as `Da`; these decide it.
-- `gray_every_mode_opaque_` and `gray_every_mode_alpha_` fill under every mode on gray bitmaps
-  without and with alpha, with a half-covered column. Nashi applies the color formulas and
-  coverage rules to the modes without an earlier golden there.
-- `alpha_only_layer_coverage_layouts_` and `alpha_only_layer_coverage_words_` draw the other 8-bit
-  and the 16-bit image layouts at partly covered pixels in an alpha-only layer. Nashi extrapolates
-  the `v`, `A` and coverage rules of the observed layouts to them.
-- `gray_layer_image_` draws images, directly and inside a layer, on gray bitmaps with alpha, with
-  skipped alpha and without alpha. The statement that drawing inside such a layer follows the
-  context's rule rests on fills only.
 
 ## How the probes record
 
@@ -715,13 +733,20 @@ mode each, the tiled image draw, the group under a partly covering clip and a gr
 
 Unspecified: confirm with a probe. Each point names the inputs that would settle it.
 
-- **Other images in a layer on alpha-only bitmaps.** Indexed and straight-alpha gray images,
+- **Other images in a layer on alpha-only bitmaps.** Indexed and straight-alpha-first gray images,
   little-endian gray images, 16-bit gray images, 16-bit straight-alpha-first and skipped-alpha-first
   RGB images, 16-bit RGB images without a 16-bit byte order, and images of other component depths
   end the process as unimplemented under modes other than normal and copy; the
   `alpha_only_layer_words_` drawing with each would settle them.
-- **Scaled images under quality none.** Nashi takes the source pixel at each mapped pixel
-  center. Fractional factors are listed in [ImageDrawing](ImageDrawing.md#not-probed).
+- **Scaled images under quality none.** Nashi draws whole enlargements on device axes, on the
+  pixel grid or of a one-pixel image; other mappings end the process as unimplemented.
+  See [ImageDrawing](ImageDrawing.md#not-probed).
+- **Gray bitmaps with alpha under plusDarker, plusLighter, colorBurn and exclusion, and images under
+  destinationAtop.** The `gray_alpha_range_` drawing with each of these modes, and the same with a
+  half-covered column and at layer ends, would determine them.
+- **Partial coverage on gray.** Fills and one-pixel images at coverages of 1/8 to 7/8 under
+  multiply, sourceIn, colorDodge, colorBurn and hardLight over a range of destination and source
+  bytes, with and without alpha.
 - **Other context formats.** Whether the modes blend the stored components of the context's own
   color space, or convert to RGB and back. Pair V, opaque and at (Da, Sa) = (0.5, 0.6), in a gray,
   a CMYK and a Display P3 context, for multiply, difference, hue and luminosity: the two answers
