@@ -1209,7 +1209,7 @@ public class CGPath: Hashable {
     public func contains(_ point: CGPoint, using rule: CGPathFillRule = .winding,
                          transform: CGAffineTransform = .identity) -> Bool {
         core.finiteContours.contains(point.applying(transform), rule: rule == .winding ? .winding : .evenOdd,
-                                     includingBoundary: true)
+                                     includingBoundary: true, closingOnlyLast: true)
     }
     func transfer(to result: CGPath, transform: CGAffineTransform?) {
         result.isStroked = isStroked

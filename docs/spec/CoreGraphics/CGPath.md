@@ -129,6 +129,7 @@ Asking
   pointer [isRect].
 - `contains` is true where filling would paint under the rule, nonzero winding by default [cont].
   The transform applies to the point, not to the path [cont] [cCont].
+  The simulator contradicts the first statement for some paths with several subpaths (below).
 
 Copies and equality
 - `copy()` and `mutableCopy()` give a new path; `mutableCopy(using:)` a transformed one [copy].
@@ -444,6 +445,12 @@ Containment (U45–U50)
   both sampled points (`containment_transform_translation`, `containment_transform_scale`,
   `containment_transform_rotation`, `containment_transform_singular`). Both rules exclude
   the tested non-finite points (`containment_nan`, `containment_infinite`).
+- `contains` does not close every open subpath as a fill does. In the recorded cases an open
+  subpath followed by a move gets no closing edge, under either rule, whether it is a line,
+  a curve or an arc, or the subpath that continues after a close
+  (`conformance/regressions/CoreGraphics/s9.json`, `s10.json`, `s11.json`, `s33.json`,
+  `s51.json`, `s55.json`). The rule that the last subpath of the path is closed rests on the
+  single open subpath of `containment_open_triangle`.
 
 Copies (U51–U53)
 - All six combinations of empty, immutable and mutable paths with `copy()` and
@@ -849,6 +856,12 @@ Equality
   hand: Nashi keeps them distinct, as under the oblique rotation. Comparing them, as
   `equality_sheared_rectangle` does, would settle it.
 - A path reached through `as? CGMutablePath`: the cast between such types is decided by the compiler.
+- `contains` with a last subpath that is open, has a segment and follows another subpath:
+  Nashi closes it to its own start. Settled by two open triangles apart from each other,
+  and by an open line followed by an open triangle, sampled inside each under both rules.
+- `contains` at a point on the chord that would close an earlier open subpath, and at the
+  point of a lone move that another subpath follows. Nashi excludes the first and includes
+  the second. Settled by the middle of that chord and by the lone point, under both rules.
 
 ## Holdout coverage
 

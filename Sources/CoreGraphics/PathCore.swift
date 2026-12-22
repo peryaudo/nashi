@@ -232,15 +232,22 @@ struct PathCore {
         }
     }
 
-    func contains(_ point: CGPoint, rule: FillRule, includingBoundary: Bool = false) -> Bool {
+    // Filling implicitly closes every open subpath; CGPath's containment
+    // query closes only the last one.
+    func contains(_ point: CGPoint, rule: FillRule, includingBoundary: Bool = false,
+                  closingOnlyLast: Bool = false) -> Bool {
         guard point.x.isFinite && point.y.isFinite else { return false }
         var winding = 0
-        for subpath in subpaths {
+        let subpaths = subpaths
+        for (index, subpath) in subpaths.enumerated() {
             for curve in subpath.curves {
                 if includingBoundary && curve.onBoundary(point) { return true }
                 winding += curve.crossings(at: point)
             }
-            // Filling implicitly closes open subpaths as well.
+            // A lone move keeps its degenerate edge, and so contains itself.
+            if closingOnlyLast && !subpath.closed && !subpath.curves.isEmpty && index != subpaths.count - 1 {
+                continue
+            }
             let closing = Bezier(points: [subpath.end, subpath.start])
             if includingBoundary && closing.onBoundary(point) { return true }
             winding += closing.crossings(at: point)
