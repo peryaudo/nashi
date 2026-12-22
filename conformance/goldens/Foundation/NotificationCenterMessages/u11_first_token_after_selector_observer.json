@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NotificationCenterMessages/u11_first_token_after_selector_observer",
+  "records": [
+    {
+      "key": "firstTypedTokensEqual",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "32fabd87fd3c99410f6523766c31fe4b9010e27e22e57899130926053daf70e0"
+}
