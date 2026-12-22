@@ -582,6 +582,17 @@ source is scaled by the coverage before this rule.
 `image_tiling_normal` and `image_tiling_copy` record the quarter-coverage edge of
 the tiled image under normal and copy too.
 
+## Awaiting goldens
+
+These public probes have no golden yet.
+
+- `gray_alpha_faint_hue`, `gray_alpha_faint_saturation`, `gray_alpha_faint_color` and
+  `gray_alpha_faint_luminosity` fill the gray probes' operands with source alphas 0, 0.05 and 0.25
+  over destination alphas 0.5 and 1. `gray_alpha_other_grays_hue` repeats them, and source alphas
+  0.6 and 1, with destination gray 0.3 and source gray 0.85. The fitted rule's alpha tends to 1 as
+  the source fades, while Nashi leaves the destination for a transparent source; these decide
+  which holds and whether the rule depends on the grays.
+
 ## How the probes record
 
 As in `CoreGraphics/BitmapContext`: RGBA, 8 bits, device RGB, `premultipliedLast` unless the probe is
@@ -618,11 +629,6 @@ mode each, the tiled image draw, the group under a partly covering clip and a gr
 
 Unspecified: confirm with a probe. Each point names the inputs that would settle it.
 
-- **Transparent and faint sources on gray with alpha.** The rule for the nonseparable modes
-  rests on source alphas 1 and 0.6. Nashi leaves the destination for a transparent source,
-  though the rule's alpha tends to 1 as the source fades. `gray_alpha_range_hue` with source
-  alphas 0, 0.05 and 0.25 would settle it, as would a second source and destination gray the
-  color formula.
 - **Other gray layouts under the nonseparable modes.** A gray bitmap with skipped alpha, and a
   transparency layer on any gray bitmap, drawn into or ended under these modes, are unobserved
   and end the process as unimplemented.
