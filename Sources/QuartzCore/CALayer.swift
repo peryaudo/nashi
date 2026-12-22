@@ -837,6 +837,13 @@ open class CALayer: NSObject, NSSecureCoding {
         ctx.translateBy(x: bounds.minX - CGFloat(padding), y: bounds.minY - CGFloat(padding))
         ctx.translateBy(x: 0, y: CGFloat(height))
         ctx.scaleBy(x: 1, y: -1)
+        // Resampling a blur computed at one pixel per point is not observed.
+        let m = ctx.ctm
+        guard abs(m.a) == 1 && m.b == 0 && m.c == 0 && abs(m.d) == 1
+                || m.a == 0 && abs(m.b) == 1 && abs(m.c) == 1 && m.d == 0,
+              m.tx == m.tx.rounded(), m.ty == m.ty.rounded() else {
+            nashiUnimplemented("View.blur(radius:opaque:) raster scale")
+        }
         ctx.draw(image, in: CGRect(x: 0, y: 0, width: width, height: height))
         ctx.restoreGState()
     }

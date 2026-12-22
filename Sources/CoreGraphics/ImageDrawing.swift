@@ -261,11 +261,12 @@ extension CGContext {
               rect.size.width.isFinite, rect.size.height.isFinite else { return }
         let rect = rect.standardized
         guard !rect.isEmpty else { return }
-        let alphaState = Double(state.colorAlpha)
+        let fill = state.fill
+        let alphaState = Double(fill.alpha)
         // LayerContents U29: a layer draws a mask as white with the inverse coverage.
         let paint = forLayer ? SIMD4<Double>(repeating: 1)
-            : SIMD4(Double(state.red) * alphaState, Double(state.green) * alphaState,
-                    Double(state.blue) * alphaState, alphaState)
+            : SIMD4(Double(fill.red) * alphaState, Double(fill.green) * alphaState,
+                    Double(fill.blue) * alphaState, alphaState)
         // Layer contents are observed with 8- and 16-bit samples, and 8-bit masks.
         let layerSamples = image.decode == nil && !image.bitmapInfo.contains(.floatComponents) &&
             (image.isMask ? image.bitsPerComponent == 8 && image.bitsPerPixel == 8
@@ -300,8 +301,8 @@ extension CGContext {
         if forLayer && !interpolates && sourceMap == nil && (reduces(horizontalScale) || reduces(verticalScale)) {
             nashiUnimplemented("CGContext.interpolationQuality")
         }
-        let reduceX = interpolates && image.shouldInterpolate && horizontalScale < 1
-        let reduceY = interpolates && image.shouldInterpolate && verticalScale < 1
+        let reduceX = interpolates && image.shouldInterpolate && reduces(horizontalScale)
+        let reduceY = interpolates && image.shouldInterpolate && reduces(verticalScale)
         // UIImageView Q13: whole-factor reductions of an image that is not to be
         // interpolated choose the source pixel at the mapped center on aligned axes.
         func wholeReduction(_ scale: CGFloat, aligned: Bool) -> Bool {
@@ -452,6 +453,10 @@ extension CGContext {
         let swappedAxes = inverse.a == 0 && inverse.d == 0
         let cacheAxes = directAxes || swappedAxes
         let filtered = interpolates && (sourceMap != nil || reduceX || reduceY || !unitMapping)
+        // No golden filters an image under an unnamed quality.
+        if filtered && ![.default, .low, .medium, .high].contains(interpolationQuality) {
+            nashiUnimplemented("CGContext.interpolationQuality")
+        }
         var horizontalFilters = [ImageAxisFilter?](repeating: nil, count: filtered && cacheAxes ? (directAxes ? width : height) : 0)
         var verticalFilters = [ImageAxisFilter?](repeating: nil, count: filtered && cacheAxes ? (directAxes ? height : width) : 0)
         var horizontalScratch = ImageAxisFilter()
@@ -507,7 +512,7 @@ extension CGContext {
         var blend: BlendOperation?
         if state.blend != .normal && state.blend != .copy {
             // Whether the unused byte of a skip-alpha bitmap counts as alpha is not observed.
-            guard let operation = BlendOperation(rawValue: state.blend.rawValue),
+            guard !forLayer, let operation = BlendOperation(rawValue: state.blend.rawValue),
                   drawingAlphaInfo != .noneSkipFirst, drawingAlphaInfo != .noneSkipLast else {
                 nashiUnimplemented("CGContext.setBlendMode(_:)")
             }
@@ -546,10 +551,10 @@ extension CGContext {
                     }
                     if filtered {
                         let horizontalFilter = prepare(horizontal,
-                            reducing: image.shouldInterpolate && horizontal.deviceScale < 1,
+                            reducing: image.shouldInterpolate && reduces(horizontal.deviceScale),
                             index: directAxes ? column : row, cache: &horizontalFilters, scratch: &horizontalScratch)
                         let verticalFilter = prepare(vertical,
-                            reducing: image.shouldInterpolate && vertical.deviceScale < 1,
+                            reducing: image.shouldInterpolate && reduces(vertical.deviceScale),
                             index: directAxes ? row : column, cache: &verticalFilters, scratch: &verticalScratch)
                         if sourceMap != nil || reduceX || reduceY {
                             rgba = weightedSample(horizontalFilter, verticalFilter, aligned: mappedAligned)

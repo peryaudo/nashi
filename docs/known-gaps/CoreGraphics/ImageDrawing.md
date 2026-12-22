@@ -22,6 +22,8 @@ the spec memo.
 - Interpolated reduction: the filter is the one `UIKit/UIImageView` Q13 shows
   through layer rendering at the default quality. No golden records it for
   `draw(_:in:byTiling:)`, for another quality, under rotation or for tiles.
+- Edges of a drawn image and origins between pixels: the target covers the
+  destination rectangle as a fill does. No golden decides this.
 - The filters clamp their taps at the edges of the image, also between tiles.
   No golden records an interpolated seam.
 
@@ -34,11 +36,14 @@ the spec memo.
 - Destinations without four bytes per pixel.
 - Decode arrays on indexed images, and pairs with equal or non-finite bounds.
 - Interpolated reduction of an image to less than two device pixels on an axis.
+- Filtered drawing under an unnamed `CGInterpolationQuality` raw value.
+- A blurred layer rendered through anything but a whole-pixel unit mapping.
+- Layer contents rendered under blend modes other than `normal` and `copy`.
 - Sample layouts without a probe: 8-bit little-endian 16-bit words, and byte
   orders that do not fit the component size.
 - Paths and transparency layers under blend modes other than `normal` and
-  `copy` (`CoreGraphics/BlendModes`); images draw under all named modes into
-  bitmaps with an alpha component.
+  `copy` (`CoreGraphics/BlendModes`); `draw(_:in:byTiling:)` draws under all named
+  modes into bitmaps with an alpha component.
 - Images under blend modes other than `normal` and `copy` into `noneSkipFirst`
   and `noneSkipLast` bitmaps. The `CoreGraphics/BlendModes` `*_no_alpha`
   goldens fill over an opaque backdrop, so they do not show whether the unused
