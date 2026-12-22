@@ -1,0 +1,3248 @@
+{
+  "probe": "CoreGraphics/BlendModes/gray_layer_image_nonseparable",
+  "records": [
+    {
+      "key": "hue rgb translucent none layer single",
+      "kind": "sample",
+      "value": [
+        [0.4],
+        [0.52549],
+        [0.52549]
+      ]
+    },
+    {
+      "key": "hue rgb translucent none layer tiled",
+      "kind": "sample",
+      "value": [
+        [0.4],
+        [0.52549],
+        [0.52549]
+      ]
+    },
+    {
+      "key": "hue rgb translucent none layer half rectangle",
+      "kind": "sample",
+      "value": [
+        [0.4],
+        [0.466667],
+        [0.52549]
+      ]
+    },
+    {
+      "key": "hue rgb translucent none direct single",
+      "kind": "sample",
+      "value": [
+        [0.4],
+        [0.4],
+        [0.4]
+      ]
+    },
+    {
+      "key": "hue rgb translucent none direct tiled",
+      "kind": "sample",
+      "value": [
+        [0.4],
+        [0.4],
+        [0.4]
+      ]
+    },
+    {
+      "key": "hue rgb translucent none direct half rectangle",
+      "kind": "sample",
+      "value": [
+        [0.4],
+        [0.4],
+        [0.4]
+      ]
+    },
+    {
+      "key": "hue rgb translucent premultipliedLast layer single",
+      "kind": "sample",
+      "value": [
+        [0.4, 0.501961],
+        [0.286275, 0.705882],
+        [0.286275, 0.705882]
+      ]
+    },
+    {
+      "key": "hue rgb translucent premultipliedLast layer tiled",
+      "kind": "sample",
+      "value": [
+        [0.4, 0.501961],
+        [0.286275, 0.705882],
+        [0.286275, 0.705882]
+      ]
+    },
+    {
+      "key": "hue rgb translucent premultipliedLast layer half rectangle",
+      "kind": "sample",
+      "value": [
+        [0.4, 0.501961],
+        [0.341176, 0.854902],
+        [0.286275, 0.705882]
+      ]
+    },
+    {
+      "key": "hue rgb translucent premultipliedLast direct single",
+      "kind": "sample",
+      "value": [
+        [0.4, 0.501961],
+        [0.286275, 0.705882],
+        [0.286275, 0.705882]
+      ]
+    },
+    {
+      "key": "hue rgb translucent premultipliedLast direct tiled",
+      "kind": "sample",
+      "value": [
+        [0.4, 0.501961],
+        [0.286275, 0.705882],
+        [0.286275, 0.705882]
+      ]
+    },
+    {
+      "key": "hue rgb translucent premultipliedLast direct half rectangle",
+      "kind": "sample",
+      "value": [
+        [0.4, 0.501961],
+        [0.341176, 0.854902],
+        [0.286275, 0.705882]
+      ]
+    },
+    {
+      "key": "hue rgb translucent noneSkipLast layer single",
+      "kind": "sample",
+      "value": [
+        [0.4, 0.501961],
+        [0.286275, 0.705882],
+        [0.286275, 0.705882]
+      ]
+    },
+    {
+      "key": "hue rgb translucent noneSkipLast layer tiled",
+      "kind": "sample",
+      "value": [
+        [0.4, 0.501961],
+        [0.286275, 0.705882],
+        [0.286275, 0.705882]
+      ]
+    },
+    {
+      "key": "hue rgb translucent noneSkipLast layer half rectangle",
+      "kind": "sample",
+      "value": [
+        [0.4, 0.501961],
+        [0.341176, 0.854902],
+        [0.286275, 0.705882]
+      ]
+    },
+    {
+      "key": "hue rgb translucent noneSkipLast direct single",
+      "kind": "sample",
+      "value": [
+        [0.4, 0.501961],
+        [0.160784, 0.407843],
+        [0.160784, 0.407843]
+      ]
+    },
+    {
+      "key": "hue rgb translucent noneSkipLast direct tiled",
+      "kind": "sample",
+      "value": [
+        [0.4, 0.501961],
+        [0.160784, 0.407843],
+        [0.160784, 0.407843]
+      ]
+    },
+    {
+      "key": "hue rgb translucent noneSkipLast direct half rectangle",
+      "kind": "sample",
+      "value": [
+        [0.4, 0.501961],
+        [0.278431, 0.709804],
+        [0.160784, 0.407843]
+      ]
+    },
+    {
+      "key": "saturation rgb translucent none layer single",
+      "kind": "sample",
+      "value": [
+        [0.4],
+        [0.52549],
+        [0.52549]
+      ]
+    },
+    {
+      "key": "saturation rgb translucent none layer tiled",
+      "kind": "sample",
+      "value": [
+        [0.4],
+        [0.52549],
+        [0.52549]
+      ]
+    },
+    {
+      "key": "saturation rgb translucent none layer half rectangle",
+      "kind": "sample",
+      "value": [
+        [0.4],
+        [0.466667],
+        [0.52549]
+      ]
+    },
+    {
+      "key": "saturation rgb translucent none direct single",
+      "kind": "sample",
+      "value": [
+        [0.4],
+        [0.4],
+        [0.4]
+      ]
+    },
+    {
+      "key": "saturation rgb translucent none direct tiled",
+      "kind": "sample",
+      "value": [
+        [0.4],
+        [0.4],
+        [0.4]
+      ]
+    },
+    {
+      "key": "saturation rgb translucent none direct half rectangle",
+      "kind": "sample",
+      "value": [
+        [0.4],
+        [0.4],
+        [0.4]
+      ]
+    },
+    {
+      "key": "saturation rgb translucent premultipliedLast layer single",
+      "kind": "sample",
+      "value": [
+        [0.4, 0.501961],
+        [0.286275, 0.705882],
+        [0.286275, 0.705882]
+      ]
+    },
+    {
+      "key": "saturation rgb translucent premultipliedLast layer tiled",
+      "kind": "sample",
+      "value": [
+        [0.4, 0.501961],
+        [0.286275, 0.705882],
+        [0.286275, 0.705882]
+      ]
+    },
+    {
+      "key": "saturation rgb translucent premultipliedLast layer half rectangle",
+      "kind": "sample",
+      "value": [
+        [0.4, 0.501961],
+        [0.341176, 0.854902],
+        [0.286275, 0.705882]
+      ]
+    },
+    {
+      "key": "saturation rgb translucent premultipliedLast direct single",
+      "kind": "sample",
+      "value": [
+        [0.4, 0.501961],
+        [0.286275, 0.705882],
+        [0.286275, 0.705882]
+      ]
+    },
+    {
+      "key": "saturation rgb translucent premultipliedLast direct tiled",
+      "kind": "sample",
+      "value": [
+        [0.4, 0.501961],
+        [0.286275, 0.705882],
+        [0.286275, 0.705882]
+      ]
+    },
+    {
+      "key": "saturation rgb translucent premultipliedLast direct half rectangle",
+      "kind": "sample",
+      "value": [
+        [0.4, 0.501961],
+        [0.341176, 0.854902],
+        [0.286275, 0.705882]
+      ]
+    },
+    {
+      "key": "saturation rgb translucent noneSkipLast layer single",
+      "kind": "sample",
+      "value": [
+        [0.4, 0.501961],
+        [0.286275, 0.705882],
+        [0.286275, 0.705882]
+      ]
+    },
+    {
+      "key": "saturation rgb translucent noneSkipLast layer tiled",
+      "kind": "sample",
+      "value": [
+        [0.4, 0.501961],
+        [0.286275, 0.705882],
+        [0.286275, 0.705882]
+      ]
+    },
+    {
+      "key": "saturation rgb translucent noneSkipLast layer half rectangle",
+      "kind": "sample",
+      "value": [
+        [0.4, 0.501961],
+        [0.341176, 0.854902],
+        [0.286275, 0.705882]
+      ]
+    },
+    {
+      "key": "saturation rgb translucent noneSkipLast direct single",
+      "kind": "sample",
+      "value": [
+        [0.4, 0.501961],
+        [0.160784, 0.407843],
+        [0.160784, 0.407843]
+      ]
+    },
+    {
+      "key": "saturation rgb translucent noneSkipLast direct tiled",
+      "kind": "sample",
+      "value": [
+        [0.4, 0.501961],
+        [0.160784, 0.407843],
+        [0.160784, 0.407843]
+      ]
+    },
+    {
+      "key": "saturation rgb translucent noneSkipLast direct half rectangle",
+      "kind": "sample",
+      "value": [
+        [0.4, 0.501961],
+        [0.278431, 0.709804],
+        [0.160784, 0.407843]
+      ]
+    },
+    {
+      "key": "color rgb translucent none layer single",
+      "kind": "sample",
+      "value": [
+        [0.4],
+        [0.52549],
+        [0.52549]
+      ]
+    },
+    {
+      "key": "color rgb translucent none layer tiled",
+      "kind": "sample",
+      "value": [
+        [0.4],
+        [0.52549],
+        [0.52549]
+      ]
+    },
+    {
+      "key": "color rgb translucent none layer half rectangle",
+      "kind": "sample",
+      "value": [
+        [0.4],
+        [0.466667],
+        [0.52549]
+      ]
+    },
+    {
+      "key": "color rgb translucent none direct single",
+      "kind": "sample",
+      "value": [
+        [0.4],
+        [0.4],
+        [0.4]
+      ]
+    },
+    {
+      "key": "color rgb translucent none direct tiled",
+      "kind": "sample",
+      "value": [
+        [0.4],
+        [0.4],
+        [0.4]
+      ]
+    },
+    {
+      "key": "color rgb translucent none direct half rectangle",
+      "kind": "sample",
+      "value": [
+        [0.4],
+        [0.4],
+        [0.4]
+      ]
+    },
+    {
+      "key": "color rgb translucent premultipliedLast layer single",
+      "kind": "sample",
+      "value": [
+        [0.4, 0.501961],
+        [0.286275, 0.705882],
+        [0.286275, 0.705882]
+      ]
+    },
+    {
+      "key": "color rgb translucent premultipliedLast layer tiled",
+      "kind": "sample",
+      "value": [
+        [0.4, 0.501961],
+        [0.286275, 0.705882],
+        [0.286275, 0.705882]
+      ]
+    },
+    {
+      "key": "color rgb translucent premultipliedLast layer half rectangle",
+      "kind": "sample",
+      "value": [
+        [0.4, 0.501961],
+        [0.341176, 0.854902],
+        [0.286275, 0.705882]
+      ]
+    },
+    {
+      "key": "color rgb translucent premultipliedLast direct single",
+      "kind": "sample",
+      "value": [
+        [0.4, 0.501961],
+        [0.286275, 0.705882],
+        [0.286275, 0.705882]
+      ]
+    },
+    {
+      "key": "color rgb translucent premultipliedLast direct tiled",
+      "kind": "sample",
+      "value": [
+        [0.4, 0.501961],
+        [0.286275, 0.705882],
+        [0.286275, 0.705882]
+      ]
+    },
+    {
+      "key": "color rgb translucent premultipliedLast direct half rectangle",
+      "kind": "sample",
+      "value": [
+        [0.4, 0.501961],
+        [0.341176, 0.854902],
+        [0.286275, 0.705882]
+      ]
+    },
+    {
+      "key": "color rgb translucent noneSkipLast layer single",
+      "kind": "sample",
+      "value": [
+        [0.4, 0.501961],
+        [0.286275, 0.705882],
+        [0.286275, 0.705882]
+      ]
+    },
+    {
+      "key": "color rgb translucent noneSkipLast layer tiled",
+      "kind": "sample",
+      "value": [
+        [0.4, 0.501961],
+        [0.286275, 0.705882],
+        [0.286275, 0.705882]
+      ]
+    },
+    {
+      "key": "color rgb translucent noneSkipLast layer half rectangle",
+      "kind": "sample",
+      "value": [
+        [0.4, 0.501961],
+        [0.341176, 0.854902],
+        [0.286275, 0.705882]
+      ]
+    },
+    {
+      "key": "color rgb translucent noneSkipLast direct single",
+      "kind": "sample",
+      "value": [
+        [0.4, 0.501961],
+        [0.160784, 0.407843],
+        [0.160784, 0.407843]
+      ]
+    },
+    {
+      "key": "color rgb translucent noneSkipLast direct tiled",
+      "kind": "sample",
+      "value": [
+        [0.4, 0.501961],
+        [0.160784, 0.407843],
+        [0.160784, 0.407843]
+      ]
+    },
+    {
+      "key": "color rgb translucent noneSkipLast direct half rectangle",
+      "kind": "sample",
+      "value": [
+        [0.4, 0.501961],
+        [0.278431, 0.709804],
+        [0.160784, 0.407843]
+      ]
+    },
+    {
+      "key": "luminosity rgb translucent none layer single",
+      "kind": "sample",
+      "value": [
+        [0.4],
+        [0.415686],
+        [0.415686]
+      ]
+    },
+    {
+      "key": "luminosity rgb translucent none layer tiled",
+      "kind": "sample",
+      "value": [
+        [0.4],
+        [0.415686],
+        [0.415686]
+      ]
+    },
+    {
+      "key": "luminosity rgb translucent none layer half rectangle",
+      "kind": "sample",
+      "value": [
+        [0.4],
+        [0.411765],
+        [0.415686]
+      ]
+    },
+    {
+      "key": "luminosity rgb translucent none direct single",
+      "kind": "sample",
+      "value": [
+        [0.4],
+        [0.415686],
+        [0.415686]
+      ]
+    },
+    {
+      "key": "luminosity rgb translucent none direct tiled",
+      "kind": "sample",
+      "value": [
+        [0.4],
+        [0.415686],
+        [0.415686]
+      ]
+    },
+    {
+      "key": "luminosity rgb translucent none direct half rectangle",
+      "kind": "sample",
+      "value": [
+        [0.4],
+        [0.407843],
+        [0.415686]
+      ]
+    },
+    {
+      "key": "luminosity rgb translucent premultipliedLast layer single",
+      "kind": "sample",
+      "value": [
+        [0.4, 0.501961],
+        [0.286275, 0.705882],
+        [0.286275, 0.705882]
+      ]
+    },
+    {
+      "key": "luminosity rgb translucent premultipliedLast layer tiled",
+      "kind": "sample",
+      "value": [
+        [0.4, 0.501961],
+        [0.286275, 0.705882],
+        [0.286275, 0.705882]
+      ]
+    },
+    {
+      "key": "luminosity rgb translucent premultipliedLast layer half rectangle",
+      "kind": "sample",
+      "value": [
+        [0.4, 0.501961],
+        [0.341176, 0.854902],
+        [0.286275, 0.705882]
+      ]
+    },
+    {
+      "key": "luminosity rgb translucent premultipliedLast direct single",
+      "kind": "sample",
+      "value": [
+        [0.4, 0.501961],
+        [0.286275, 0.705882],
+        [0.286275, 0.705882]
+      ]
+    },
+    {
+      "key": "luminosity rgb translucent premultipliedLast direct tiled",
+      "kind": "sample",
+      "value": [
+        [0.4, 0.501961],
+        [0.286275, 0.705882],
+        [0.286275, 0.705882]
+      ]
+    },
+    {
+      "key": "luminosity rgb translucent premultipliedLast direct half rectangle",
+      "kind": "sample",
+      "value": [
+        [0.4, 0.501961],
+        [0.341176, 0.854902],
+        [0.286275, 0.705882]
+      ]
+    },
+    {
+      "key": "luminosity rgb translucent noneSkipLast layer single",
+      "kind": "sample",
+      "value": [
+        [0.4, 0.501961],
+        [0.286275, 0.705882],
+        [0.286275, 0.705882]
+      ]
+    },
+    {
+      "key": "luminosity rgb translucent noneSkipLast layer tiled",
+      "kind": "sample",
+      "value": [
+        [0.4, 0.501961],
+        [0.286275, 0.705882],
+        [0.286275, 0.705882]
+      ]
+    },
+    {
+      "key": "luminosity rgb translucent noneSkipLast layer half rectangle",
+      "kind": "sample",
+      "value": [
+        [0.4, 0.501961],
+        [0.341176, 0.854902],
+        [0.286275, 0.705882]
+      ]
+    },
+    {
+      "key": "luminosity rgb translucent noneSkipLast direct single",
+      "kind": "sample",
+      "value": [
+        [0.4, 0.501961],
+        [0.160784, 0.407843],
+        [0.160784, 0.407843]
+      ]
+    },
+    {
+      "key": "luminosity rgb translucent noneSkipLast direct tiled",
+      "kind": "sample",
+      "value": [
+        [0.4, 0.501961],
+        [0.160784, 0.407843],
+        [0.160784, 0.407843]
+      ]
+    },
+    {
+      "key": "luminosity rgb translucent noneSkipLast direct half rectangle",
+      "kind": "sample",
+      "value": [
+        [0.4, 0.501961],
+        [0.278431, 0.709804],
+        [0.160784, 0.407843]
+      ]
+    },
+    {
+      "key": "hue rgb opaque none layer single",
+      "kind": "sample",
+      "value": [
+        [0.4],
+        [0.607843],
+        [0.607843]
+      ]
+    },
+    {
+      "key": "hue rgb opaque none layer tiled",
+      "kind": "sample",
+      "value": [
+        [0.4],
+        [0.607843],
+        [0.607843]
+      ]
+    },
+    {
+      "key": "hue rgb opaque none layer half rectangle",
+      "kind": "sample",
+      "value": [
+        [0.4],
+        [0.505882],
+        [0.607843]
+      ]
+    },
+    {
+      "key": "hue rgb opaque none direct single",
+      "kind": "sample",
+      "value": [
+        [0.4],
+        [0.4],
+        [0.4]
+      ]
+    },
+    {
+      "key": "hue rgb opaque none direct tiled",
+      "kind": "sample",
+      "value": [
+        [0.4],
+        [0.4],
+        [0.4]
+      ]
+    },
+    {
+      "key": "hue rgb opaque none direct half rectangle",
+      "kind": "sample",
+      "value": [
+        [0.4],
+        [0.4],
+        [0.4]
+      ]
+    },
+    {
+      "key": "hue rgb opaque premultipliedLast layer single",
+      "kind": "sample",
+      "value": [
+        [0.4, 0.501961],
+        [0.207843, 0.505882],
+        [0.207843, 0.505882]
+      ]
+    },
+    {
+      "key": "hue rgb opaque premultipliedLast layer tiled",
+      "kind": "sample",
+      "value": [
+        [0.4, 0.501961],
+        [0.207843, 0.505882],
+        [0.207843, 0.505882]
+      ]
+    },
+    {
+      "key": "hue rgb opaque premultipliedLast layer half rectangle",
+      "kind": "sample",
+      "value": [
+        [0.4, 0.501961],
+        [0.301961, 0.756863],
+        [0.207843, 0.505882]
+      ]
+    },
+    {
+      "key": "hue rgb opaque premultipliedLast direct single",
+      "kind": "sample",
+      "value": [
+        [0.4, 0.501961],
+        [0.207843, 0.505882],
+        [0.207843, 0.505882]
+      ]
+    },
+    {
+      "key": "hue rgb opaque premultipliedLast direct tiled",
+      "kind": "sample",
+      "value": [
+        [0.4, 0.501961],
+        [0.207843, 0.505882],
+        [0.207843, 0.505882]
+      ]
+    },
+    {
+      "key": "hue rgb opaque premultipliedLast direct half rectangle",
+      "kind": "sample",
+      "value": [
+        [0.4, 0.501961],
+        [0.301961, 0.756863],
+        [0.207843, 0.505882]
+      ]
+    },
+    {
+      "key": "hue rgb opaque noneSkipLast layer single",
+      "kind": "sample",
+      "value": [
+        [0.4, 0.501961],
+        [0.207843, 0.505882],
+        [0.207843, 0.505882]
+      ]
+    },
+    {
+      "key": "hue rgb opaque noneSkipLast layer tiled",
+      "kind": "sample",
+      "value": [
+        [0.4, 0.501961],
+        [0.207843, 0.505882],
+        [0.207843, 0.505882]
+      ]
+    },
+    {
+      "key": "hue rgb opaque noneSkipLast layer half rectangle",
+      "kind": "sample",
+      "value": [
+        [0.4, 0.501961],
+        [0.301961, 0.756863],
+        [0.207843, 0.505882]
+      ]
+    },
+    {
+      "key": "hue rgb opaque noneSkipLast direct single",
+      "kind": "sample",
+      "value": [
+        [0.4, 0.501961],
+        [0.0, 0.011765],
+        [0.0, 0.011765]
+      ]
+    },
+    {
+      "key": "hue rgb opaque noneSkipLast direct tiled",
+      "kind": "sample",
+      "value": [
+        [0.4, 0.501961],
+        [0.0, 0.011765],
+        [0.0, 0.011765]
+      ]
+    },
+    {
+      "key": "hue rgb opaque noneSkipLast direct half rectangle",
+      "kind": "sample",
+      "value": [
+        [0.4, 0.501961],
+        [0.2, 0.509804],
+        [0.0, 0.011765]
+      ]
+    },
+    {
+      "key": "saturation rgb opaque none layer single",
+      "kind": "sample",
+      "value": [
+        [0.4],
+        [0.607843],
+        [0.607843]
+      ]
+    },
+    {
+      "key": "saturation rgb opaque none layer tiled",
+      "kind": "sample",
+      "value": [
+        [0.4],
+        [0.607843],
+        [0.607843]
+      ]
+    },
+    {
+      "key": "saturation rgb opaque none layer half rectangle",
+      "kind": "sample",
+      "value": [
+        [0.4],
+        [0.505882],
+        [0.607843]
+      ]
+    },
+    {
+      "key": "saturation rgb opaque none direct single",
+      "kind": "sample",
+      "value": [
+        [0.4],
+        [0.4],
+        [0.4]
+      ]
+    },
+    {
+      "key": "saturation rgb opaque none direct tiled",
+      "kind": "sample",
+      "value": [
+        [0.4],
+        [0.4],
+        [0.4]
+      ]
+    },
+    {
+      "key": "saturation rgb opaque none direct half rectangle",
+      "kind": "sample",
+      "value": [
+        [0.4],
+        [0.4],
+        [0.4]
+      ]
+    },
+    {
+      "key": "saturation rgb opaque premultipliedLast layer single",
+      "kind": "sample",
+      "value": [
+        [0.4, 0.501961],
+        [0.207843, 0.505882],
+        [0.207843, 0.505882]
+      ]
+    },
+    {
+      "key": "saturation rgb opaque premultipliedLast layer tiled",
+      "kind": "sample",
+      "value": [
+        [0.4, 0.501961],
+        [0.207843, 0.505882],
+        [0.207843, 0.505882]
+      ]
+    },
+    {
+      "key": "saturation rgb opaque premultipliedLast layer half rectangle",
+      "kind": "sample",
+      "value": [
+        [0.4, 0.501961],
+        [0.301961, 0.756863],
+        [0.207843, 0.505882]
+      ]
+    },
+    {
+      "key": "saturation rgb opaque premultipliedLast direct single",
+      "kind": "sample",
+      "value": [
+        [0.4, 0.501961],
+        [0.207843, 0.505882],
+        [0.207843, 0.505882]
+      ]
+    },
+    {
+      "key": "saturation rgb opaque premultipliedLast direct tiled",
+      "kind": "sample",
+      "value": [
+        [0.4, 0.501961],
+        [0.207843, 0.505882],
+        [0.207843, 0.505882]
+      ]
+    },
+    {
+      "key": "saturation rgb opaque premultipliedLast direct half rectangle",
+      "kind": "sample",
+      "value": [
+        [0.4, 0.501961],
+        [0.301961, 0.756863],
+        [0.207843, 0.505882]
+      ]
+    },
+    {
+      "key": "saturation rgb opaque noneSkipLast layer single",
+      "kind": "sample",
+      "value": [
+        [0.4, 0.501961],
+        [0.207843, 0.505882],
+        [0.207843, 0.505882]
+      ]
+    },
+    {
+      "key": "saturation rgb opaque noneSkipLast layer tiled",
+      "kind": "sample",
+      "value": [
+        [0.4, 0.501961],
+        [0.207843, 0.505882],
+        [0.207843, 0.505882]
+      ]
+    },
+    {
+      "key": "saturation rgb opaque noneSkipLast layer half rectangle",
+      "kind": "sample",
+      "value": [
+        [0.4, 0.501961],
+        [0.301961, 0.756863],
+        [0.207843, 0.505882]
+      ]
+    },
+    {
+      "key": "saturation rgb opaque noneSkipLast direct single",
+      "kind": "sample",
+      "value": [
+        [0.4, 0.501961],
+        [0.0, 0.011765],
+        [0.0, 0.011765]
+      ]
+    },
+    {
+      "key": "saturation rgb opaque noneSkipLast direct tiled",
+      "kind": "sample",
+      "value": [
+        [0.4, 0.501961],
+        [0.0, 0.011765],
+        [0.0, 0.011765]
+      ]
+    },
+    {
+      "key": "saturation rgb opaque noneSkipLast direct half rectangle",
+      "kind": "sample",
+      "value": [
+        [0.4, 0.501961],
+        [0.2, 0.509804],
+        [0.0, 0.011765]
+      ]
+    },
+    {
+      "key": "color rgb opaque none layer single",
+      "kind": "sample",
+      "value": [
+        [0.4],
+        [0.607843],
+        [0.607843]
+      ]
+    },
+    {
+      "key": "color rgb opaque none layer tiled",
+      "kind": "sample",
+      "value": [
+        [0.4],
+        [0.607843],
+        [0.607843]
+      ]
+    },
+    {
+      "key": "color rgb opaque none layer half rectangle",
+      "kind": "sample",
+      "value": [
+        [0.4],
+        [0.505882],
+        [0.607843]
+      ]
+    },
+    {
+      "key": "color rgb opaque none direct single",
+      "kind": "sample",
+      "value": [
+        [0.4],
+        [0.4],
+        [0.4]
+      ]
+    },
+    {
+      "key": "color rgb opaque none direct tiled",
+      "kind": "sample",
+      "value": [
+        [0.4],
+        [0.4],
+        [0.4]
+      ]
+    },
+    {
+      "key": "color rgb opaque none direct half rectangle",
+      "kind": "sample",
+      "value": [
+        [0.4],
+        [0.4],
+        [0.4]
+      ]
+    },
+    {
+      "key": "color rgb opaque premultipliedLast layer single",
+      "kind": "sample",
+      "value": [
+        [0.4, 0.501961],
+        [0.207843, 0.505882],
+        [0.207843, 0.505882]
+      ]
+    },
+    {
+      "key": "color rgb opaque premultipliedLast layer tiled",
+      "kind": "sample",
+      "value": [
+        [0.4, 0.501961],
+        [0.207843, 0.505882],
+        [0.207843, 0.505882]
+      ]
+    },
+    {
+      "key": "color rgb opaque premultipliedLast layer half rectangle",
+      "kind": "sample",
+      "value": [
+        [0.4, 0.501961],
+        [0.301961, 0.756863],
+        [0.207843, 0.505882]
+      ]
+    },
+    {
+      "key": "color rgb opaque premultipliedLast direct single",
+      "kind": "sample",
+      "value": [
+        [0.4, 0.501961],
+        [0.207843, 0.505882],
+        [0.207843, 0.505882]
+      ]
+    },
+    {
+      "key": "color rgb opaque premultipliedLast direct tiled",
+      "kind": "sample",
+      "value": [
+        [0.4, 0.501961],
+        [0.207843, 0.505882],
+        [0.207843, 0.505882]
+      ]
+    },
+    {
+      "key": "color rgb opaque premultipliedLast direct half rectangle",
+      "kind": "sample",
+      "value": [
+        [0.4, 0.501961],
+        [0.301961, 0.756863],
+        [0.207843, 0.505882]
+      ]
+    },
+    {
+      "key": "color rgb opaque noneSkipLast layer single",
+      "kind": "sample",
+      "value": [
+        [0.4, 0.501961],
+        [0.207843, 0.505882],
+        [0.207843, 0.505882]
+      ]
+    },
+    {
+      "key": "color rgb opaque noneSkipLast layer tiled",
+      "kind": "sample",
+      "value": [
+        [0.4, 0.501961],
+        [0.207843, 0.505882],
+        [0.207843, 0.505882]
+      ]
+    },
+    {
+      "key": "color rgb opaque noneSkipLast layer half rectangle",
+      "kind": "sample",
+      "value": [
+        [0.4, 0.501961],
+        [0.301961, 0.756863],
+        [0.207843, 0.505882]
+      ]
+    },
+    {
+      "key": "color rgb opaque noneSkipLast direct single",
+      "kind": "sample",
+      "value": [
+        [0.4, 0.501961],
+        [0.0, 0.011765],
+        [0.0, 0.011765]
+      ]
+    },
+    {
+      "key": "color rgb opaque noneSkipLast direct tiled",
+      "kind": "sample",
+      "value": [
+        [0.4, 0.501961],
+        [0.0, 0.011765],
+        [0.0, 0.011765]
+      ]
+    },
+    {
+      "key": "color rgb opaque noneSkipLast direct half rectangle",
+      "kind": "sample",
+      "value": [
+        [0.4, 0.501961],
+        [0.2, 0.509804],
+        [0.0, 0.011765]
+      ]
+    },
+    {
+      "key": "luminosity rgb opaque none layer single",
+      "kind": "sample",
+      "value": [
+        [0.4],
+        [0.419608],
+        [0.419608]
+      ]
+    },
+    {
+      "key": "luminosity rgb opaque none layer tiled",
+      "kind": "sample",
+      "value": [
+        [0.4],
+        [0.419608],
+        [0.419608]
+      ]
+    },
+    {
+      "key": "luminosity rgb opaque none layer half rectangle",
+      "kind": "sample",
+      "value": [
+        [0.4],
+        [0.411765],
+        [0.419608]
+      ]
+    },
+    {
+      "key": "luminosity rgb opaque none direct single",
+      "kind": "sample",
+      "value": [
+        [0.4],
+        [0.419608],
+        [0.419608]
+      ]
+    },
+    {
+      "key": "luminosity rgb opaque none direct tiled",
+      "kind": "sample",
+      "value": [
+        [0.4],
+        [0.419608],
+        [0.419608]
+      ]
+    },
+    {
+      "key": "luminosity rgb opaque none direct half rectangle",
+      "kind": "sample",
+      "value": [
+        [0.4],
+        [0.411765],
+        [0.419608]
+      ]
+    },
+    {
+      "key": "luminosity rgb opaque premultipliedLast layer single",
+      "kind": "sample",
+      "value": [
+        [0.4, 0.501961],
+        [0.207843, 0.505882],
+        [0.207843, 0.505882]
+      ]
+    },
+    {
+      "key": "luminosity rgb opaque premultipliedLast layer tiled",
+      "kind": "sample",
+      "value": [
+        [0.4, 0.501961],
+        [0.207843, 0.505882],
+        [0.207843, 0.505882]
+      ]
+    },
+    {
+      "key": "luminosity rgb opaque premultipliedLast layer half rectangle",
+      "kind": "sample",
+      "value": [
+        [0.4, 0.501961],
+        [0.301961, 0.756863],
+        [0.207843, 0.505882]
+      ]
+    },
+    {
+      "key": "luminosity rgb opaque premultipliedLast direct single",
+      "kind": "sample",
+      "value": [
+        [0.4, 0.501961],
+        [0.207843, 0.505882],
+        [0.207843, 0.505882]
+      ]
+    },
+    {
+      "key": "luminosity rgb opaque premultipliedLast direct tiled",
+      "kind": "sample",
+      "value": [
+        [0.4, 0.501961],
+        [0.207843, 0.505882],
+        [0.207843, 0.505882]
+      ]
+    },
+    {
+      "key": "luminosity rgb opaque premultipliedLast direct half rectangle",
+      "kind": "sample",
+      "value": [
+        [0.4, 0.501961],
+        [0.301961, 0.756863],
+        [0.207843, 0.505882]
+      ]
+    },
+    {
+      "key": "luminosity rgb opaque noneSkipLast layer single",
+      "kind": "sample",
+      "value": [
+        [0.4, 0.501961],
+        [0.207843, 0.505882],
+        [0.207843, 0.505882]
+      ]
+    },
+    {
+      "key": "luminosity rgb opaque noneSkipLast layer tiled",
+      "kind": "sample",
+      "value": [
+        [0.4, 0.501961],
+        [0.207843, 0.505882],
+        [0.207843, 0.505882]
+      ]
+    },
+    {
+      "key": "luminosity rgb opaque noneSkipLast layer half rectangle",
+      "kind": "sample",
+      "value": [
+        [0.4, 0.501961],
+        [0.301961, 0.756863],
+        [0.207843, 0.505882]
+      ]
+    },
+    {
+      "key": "luminosity rgb opaque noneSkipLast direct single",
+      "kind": "sample",
+      "value": [
+        [0.4, 0.501961],
+        [0.0, 0.011765],
+        [0.0, 0.011765]
+      ]
+    },
+    {
+      "key": "luminosity rgb opaque noneSkipLast direct tiled",
+      "kind": "sample",
+      "value": [
+        [0.4, 0.501961],
+        [0.0, 0.011765],
+        [0.0, 0.011765]
+      ]
+    },
+    {
+      "key": "luminosity rgb opaque noneSkipLast direct half rectangle",
+      "kind": "sample",
+      "value": [
+        [0.4, 0.501961],
+        [0.2, 0.509804],
+        [0.0, 0.011765]
+      ]
+    },
+    {
+      "key": "hue rgb straight none layer single",
+      "kind": "sample",
+      "value": [
+        [0.4],
+        [0.741176],
+        [0.741176]
+      ]
+    },
+    {
+      "key": "hue rgb straight none layer tiled",
+      "kind": "sample",
+      "value": [
+        [0.4],
+        [0.741176],
+        [0.741176]
+      ]
+    },
+    {
+      "key": "hue rgb straight none layer half rectangle",
+      "kind": "sample",
+      "value": [
+        [0.4],
+        [0.572549],
+        [0.741176]
+      ]
+    },
+    {
+      "key": "hue rgb straight none direct single",
+      "kind": "sample",
+      "value": [
+        [0.4],
+        [0.4],
+        [0.4]
+      ]
+    },
+    {
+      "key": "hue rgb straight none direct tiled",
+      "kind": "sample",
+      "value": [
+        [0.4],
+        [0.4],
+        [0.4]
+      ]
+    },
+    {
+      "key": "hue rgb straight none direct half rectangle",
+      "kind": "sample",
+      "value": [
+        [0.4],
+        [0.4],
+        [0.4]
+      ]
+    },
+    {
+      "key": "hue rgb straight premultipliedLast layer single",
+      "kind": "sample",
+      "value": [
+        [0.4, 0.501961],
+        [0.415686, 0.603922],
+        [0.415686, 0.603922]
+      ]
+    },
+    {
+      "key": "hue rgb straight premultipliedLast layer tiled",
+      "kind": "sample",
+      "value": [
+        [0.4, 0.501961],
+        [0.415686, 0.603922],
+        [0.415686, 0.603922]
+      ]
+    },
+    {
+      "key": "hue rgb straight premultipliedLast layer half rectangle",
+      "kind": "sample",
+      "value": [
+        [0.4, 0.501961],
+        [0.407843, 0.807843],
+        [0.415686, 0.603922]
+      ]
+    },
+    {
+      "key": "hue rgb straight premultipliedLast direct single",
+      "kind": "sample",
+      "value": [
+        [0.4, 0.501961],
+        [0.415686, 0.603922],
+        [0.415686, 0.603922]
+      ]
+    },
+    {
+      "key": "hue rgb straight premultipliedLast direct tiled",
+      "kind": "sample",
+      "value": [
+        [0.4, 0.501961],
+        [0.415686, 0.603922],
+        [0.415686, 0.603922]
+      ]
+    },
+    {
+      "key": "hue rgb straight premultipliedLast direct half rectangle",
+      "kind": "sample",
+      "value": [
+        [0.4, 0.501961],
+        [0.407843, 0.807843],
+        [0.415686, 0.603922]
+      ]
+    },
+    {
+      "key": "hue rgb straight noneSkipLast layer single",
+      "kind": "sample",
+      "value": [
+        [0.4, 0.501961],
+        [0.415686, 0.603922],
+        [0.415686, 0.603922]
+      ]
+    },
+    {
+      "key": "hue rgb straight noneSkipLast layer tiled",
+      "kind": "sample",
+      "value": [
+        [0.4, 0.501961],
+        [0.415686, 0.603922],
+        [0.415686, 0.603922]
+      ]
+    },
+    {
+      "key": "hue rgb straight noneSkipLast layer half rectangle",
+      "kind": "sample",
+      "value": [
+        [0.4, 0.501961],
+        [0.407843, 0.807843],
+        [0.415686, 0.603922]
+      ]
+    },
+    {
+      "key": "hue rgb straight noneSkipLast direct single",
+      "kind": "sample",
+      "value": [
+        [0.4, 0.501961],
+        [0.078431, 0.207843],
+        [0.078431, 0.207843]
+      ]
+    },
+    {
+      "key": "hue rgb straight noneSkipLast direct tiled",
+      "kind": "sample",
+      "value": [
+        [0.4, 0.501961],
+        [0.078431, 0.207843],
+        [0.078431, 0.207843]
+      ]
+    },
+    {
+      "key": "hue rgb straight noneSkipLast direct half rectangle",
+      "kind": "sample",
+      "value": [
+        [0.4, 0.501961],
+        [0.239216, 0.611765],
+        [0.078431, 0.207843]
+      ]
+    },
+    {
+      "key": "saturation rgb straight none layer single",
+      "kind": "sample",
+      "value": [
+        [0.4],
+        [0.741176],
+        [0.741176]
+      ]
+    },
+    {
+      "key": "saturation rgb straight none layer tiled",
+      "kind": "sample",
+      "value": [
+        [0.4],
+        [0.741176],
+        [0.741176]
+      ]
+    },
+    {
+      "key": "saturation rgb straight none layer half rectangle",
+      "kind": "sample",
+      "value": [
+        [0.4],
+        [0.572549],
+        [0.741176]
+      ]
+    },
+    {
+      "key": "saturation rgb straight none direct single",
+      "kind": "sample",
+      "value": [
+        [0.4],
+        [0.4],
+        [0.4]
+      ]
+    },
+    {
+      "key": "saturation rgb straight none direct tiled",
+      "kind": "sample",
+      "value": [
+        [0.4],
+        [0.4],
+        [0.4]
+      ]
+    },
+    {
+      "key": "saturation rgb straight none direct half rectangle",
+      "kind": "sample",
+      "value": [
+        [0.4],
+        [0.4],
+        [0.4]
+      ]
+    },
+    {
+      "key": "saturation rgb straight premultipliedLast layer single",
+      "kind": "sample",
+      "value": [
+        [0.4, 0.501961],
+        [0.415686, 0.603922],
+        [0.415686, 0.603922]
+      ]
+    },
+    {
+      "key": "saturation rgb straight premultipliedLast layer tiled",
+      "kind": "sample",
+      "value": [
+        [0.4, 0.501961],
+        [0.415686, 0.603922],
+        [0.415686, 0.603922]
+      ]
+    },
+    {
+      "key": "saturation rgb straight premultipliedLast layer half rectangle",
+      "kind": "sample",
+      "value": [
+        [0.4, 0.501961],
+        [0.407843, 0.807843],
+        [0.415686, 0.603922]
+      ]
+    },
+    {
+      "key": "saturation rgb straight premultipliedLast direct single",
+      "kind": "sample",
+      "value": [
+        [0.4, 0.501961],
+        [0.415686, 0.603922],
+        [0.415686, 0.603922]
+      ]
+    },
+    {
+      "key": "saturation rgb straight premultipliedLast direct tiled",
+      "kind": "sample",
+      "value": [
+        [0.4, 0.501961],
+        [0.415686, 0.603922],
+        [0.415686, 0.603922]
+      ]
+    },
+    {
+      "key": "saturation rgb straight premultipliedLast direct half rectangle",
+      "kind": "sample",
+      "value": [
+        [0.4, 0.501961],
+        [0.407843, 0.807843],
+        [0.415686, 0.603922]
+      ]
+    },
+    {
+      "key": "saturation rgb straight noneSkipLast layer single",
+      "kind": "sample",
+      "value": [
+        [0.4, 0.501961],
+        [0.415686, 0.603922],
+        [0.415686, 0.603922]
+      ]
+    },
+    {
+      "key": "saturation rgb straight noneSkipLast layer tiled",
+      "kind": "sample",
+      "value": [
+        [0.4, 0.501961],
+        [0.415686, 0.603922],
+        [0.415686, 0.603922]
+      ]
+    },
+    {
+      "key": "saturation rgb straight noneSkipLast layer half rectangle",
+      "kind": "sample",
+      "value": [
+        [0.4, 0.501961],
+        [0.407843, 0.807843],
+        [0.415686, 0.603922]
+      ]
+    },
+    {
+      "key": "saturation rgb straight noneSkipLast direct single",
+      "kind": "sample",
+      "value": [
+        [0.4, 0.501961],
+        [0.078431, 0.207843],
+        [0.078431, 0.207843]
+      ]
+    },
+    {
+      "key": "saturation rgb straight noneSkipLast direct tiled",
+      "kind": "sample",
+      "value": [
+        [0.4, 0.501961],
+        [0.078431, 0.207843],
+        [0.078431, 0.207843]
+      ]
+    },
+    {
+      "key": "saturation rgb straight noneSkipLast direct half rectangle",
+      "kind": "sample",
+      "value": [
+        [0.4, 0.501961],
+        [0.239216, 0.611765],
+        [0.078431, 0.207843]
+      ]
+    },
+    {
+      "key": "color rgb straight none layer single",
+      "kind": "sample",
+      "value": [
+        [0.4],
+        [0.741176],
+        [0.741176]
+      ]
+    },
+    {
+      "key": "color rgb straight none layer tiled",
+      "kind": "sample",
+      "value": [
+        [0.4],
+        [0.741176],
+        [0.741176]
+      ]
+    },
+    {
+      "key": "color rgb straight none layer half rectangle",
+      "kind": "sample",
+      "value": [
+        [0.4],
+        [0.572549],
+        [0.741176]
+      ]
+    },
+    {
+      "key": "color rgb straight none direct single",
+      "kind": "sample",
+      "value": [
+        [0.4],
+        [0.4],
+        [0.4]
+      ]
+    },
+    {
+      "key": "color rgb straight none direct tiled",
+      "kind": "sample",
+      "value": [
+        [0.4],
+        [0.4],
+        [0.4]
+      ]
+    },
+    {
+      "key": "color rgb straight none direct half rectangle",
+      "kind": "sample",
+      "value": [
+        [0.4],
+        [0.4],
+        [0.4]
+      ]
+    },
+    {
+      "key": "color rgb straight premultipliedLast layer single",
+      "kind": "sample",
+      "value": [
+        [0.4, 0.501961],
+        [0.415686, 0.603922],
+        [0.415686, 0.603922]
+      ]
+    },
+    {
+      "key": "color rgb straight premultipliedLast layer tiled",
+      "kind": "sample",
+      "value": [
+        [0.4, 0.501961],
+        [0.415686, 0.603922],
+        [0.415686, 0.603922]
+      ]
+    },
+    {
+      "key": "color rgb straight premultipliedLast layer half rectangle",
+      "kind": "sample",
+      "value": [
+        [0.4, 0.501961],
+        [0.407843, 0.807843],
+        [0.415686, 0.603922]
+      ]
+    },
+    {
+      "key": "color rgb straight premultipliedLast direct single",
+      "kind": "sample",
+      "value": [
+        [0.4, 0.501961],
+        [0.415686, 0.603922],
+        [0.415686, 0.603922]
+      ]
+    },
+    {
+      "key": "color rgb straight premultipliedLast direct tiled",
+      "kind": "sample",
+      "value": [
+        [0.4, 0.501961],
+        [0.415686, 0.603922],
+        [0.415686, 0.603922]
+      ]
+    },
+    {
+      "key": "color rgb straight premultipliedLast direct half rectangle",
+      "kind": "sample",
+      "value": [
+        [0.4, 0.501961],
+        [0.407843, 0.807843],
+        [0.415686, 0.603922]
+      ]
+    },
+    {
+      "key": "color rgb straight noneSkipLast layer single",
+      "kind": "sample",
+      "value": [
+        [0.4, 0.501961],
+        [0.415686, 0.603922],
+        [0.415686, 0.603922]
+      ]
+    },
+    {
+      "key": "color rgb straight noneSkipLast layer tiled",
+      "kind": "sample",
+      "value": [
+        [0.4, 0.501961],
+        [0.415686, 0.603922],
+        [0.415686, 0.603922]
+      ]
+    },
+    {
+      "key": "color rgb straight noneSkipLast layer half rectangle",
+      "kind": "sample",
+      "value": [
+        [0.4, 0.501961],
+        [0.407843, 0.807843],
+        [0.415686, 0.603922]
+      ]
+    },
+    {
+      "key": "color rgb straight noneSkipLast direct single",
+      "kind": "sample",
+      "value": [
+        [0.4, 0.501961],
+        [0.082353, 0.207843],
+        [0.082353, 0.207843]
+      ]
+    },
+    {
+      "key": "color rgb straight noneSkipLast direct tiled",
+      "kind": "sample",
+      "value": [
+        [0.4, 0.501961],
+        [0.082353, 0.207843],
+        [0.082353, 0.207843]
+      ]
+    },
+    {
+      "key": "color rgb straight noneSkipLast direct half rectangle",
+      "kind": "sample",
+      "value": [
+        [0.4, 0.501961],
+        [0.239216, 0.611765],
+        [0.082353, 0.207843]
+      ]
+    },
+    {
+      "key": "luminosity rgb straight none layer single",
+      "kind": "sample",
+      "value": [
+        [0.4],
+        [0.760784],
+        [0.760784]
+      ]
+    },
+    {
+      "key": "luminosity rgb straight none layer tiled",
+      "kind": "sample",
+      "value": [
+        [0.4],
+        [0.760784],
+        [0.760784]
+      ]
+    },
+    {
+      "key": "luminosity rgb straight none layer half rectangle",
+      "kind": "sample",
+      "value": [
+        [0.4],
+        [0.584314],
+        [0.760784]
+      ]
+    },
+    {
+      "key": "luminosity rgb straight none direct single",
+      "kind": "sample",
+      "value": [
+        [0.4],
+        [0.756863],
+        [0.756863]
+      ]
+    },
+    {
+      "key": "luminosity rgb straight none direct tiled",
+      "kind": "sample",
+      "value": [
+        [0.4],
+        [0.756863],
+        [0.756863]
+      ]
+    },
+    {
+      "key": "luminosity rgb straight none direct half rectangle",
+      "kind": "sample",
+      "value": [
+        [0.4],
+        [0.580392],
+        [0.756863]
+      ]
+    },
+    {
+      "key": "luminosity rgb straight premultipliedLast layer single",
+      "kind": "sample",
+      "value": [
+        [0.4, 0.501961],
+        [0.415686, 0.603922],
+        [0.415686, 0.603922]
+      ]
+    },
+    {
+      "key": "luminosity rgb straight premultipliedLast layer tiled",
+      "kind": "sample",
+      "value": [
+        [0.4, 0.501961],
+        [0.415686, 0.603922],
+        [0.415686, 0.603922]
+      ]
+    },
+    {
+      "key": "luminosity rgb straight premultipliedLast layer half rectangle",
+      "kind": "sample",
+      "value": [
+        [0.4, 0.501961],
+        [0.407843, 0.807843],
+        [0.415686, 0.603922]
+      ]
+    },
+    {
+      "key": "luminosity rgb straight premultipliedLast direct single",
+      "kind": "sample",
+      "value": [
+        [0.4, 0.501961],
+        [0.415686, 0.603922],
+        [0.415686, 0.603922]
+      ]
+    },
+    {
+      "key": "luminosity rgb straight premultipliedLast direct tiled",
+      "kind": "sample",
+      "value": [
+        [0.4, 0.501961],
+        [0.415686, 0.603922],
+        [0.415686, 0.603922]
+      ]
+    },
+    {
+      "key": "luminosity rgb straight premultipliedLast direct half rectangle",
+      "kind": "sample",
+      "value": [
+        [0.4, 0.501961],
+        [0.407843, 0.807843],
+        [0.415686, 0.603922]
+      ]
+    },
+    {
+      "key": "luminosity rgb straight noneSkipLast layer single",
+      "kind": "sample",
+      "value": [
+        [0.4, 0.501961],
+        [0.415686, 0.603922],
+        [0.415686, 0.603922]
+      ]
+    },
+    {
+      "key": "luminosity rgb straight noneSkipLast layer tiled",
+      "kind": "sample",
+      "value": [
+        [0.4, 0.501961],
+        [0.415686, 0.603922],
+        [0.415686, 0.603922]
+      ]
+    },
+    {
+      "key": "luminosity rgb straight noneSkipLast layer half rectangle",
+      "kind": "sample",
+      "value": [
+        [0.4, 0.501961],
+        [0.407843, 0.807843],
+        [0.415686, 0.603922]
+      ]
+    },
+    {
+      "key": "luminosity rgb straight noneSkipLast direct single",
+      "kind": "sample",
+      "value": [
+        [0.4, 0.501961],
+        [0.078431, 0.207843],
+        [0.078431, 0.207843]
+      ]
+    },
+    {
+      "key": "luminosity rgb straight noneSkipLast direct tiled",
+      "kind": "sample",
+      "value": [
+        [0.4, 0.501961],
+        [0.078431, 0.207843],
+        [0.078431, 0.207843]
+      ]
+    },
+    {
+      "key": "luminosity rgb straight noneSkipLast direct half rectangle",
+      "kind": "sample",
+      "value": [
+        [0.4, 0.501961],
+        [0.239216, 0.611765],
+        [0.078431, 0.207843]
+      ]
+    },
+    {
+      "key": "hue gray opaque none layer single",
+      "kind": "sample",
+      "value": [
+        [0.4],
+        [0.517647],
+        [0.517647]
+      ]
+    },
+    {
+      "key": "hue gray opaque none layer tiled",
+      "kind": "sample",
+      "value": [
+        [0.4],
+        [0.517647],
+        [0.517647]
+      ]
+    },
+    {
+      "key": "hue gray opaque none layer half rectangle",
+      "kind": "sample",
+      "value": [
+        [0.4],
+        [0.458824],
+        [0.517647]
+      ]
+    },
+    {
+      "key": "hue gray opaque none direct single",
+      "kind": "sample",
+      "value": [
+        [0.4],
+        [0.4],
+        [0.4]
+      ]
+    },
+    {
+      "key": "hue gray opaque none direct tiled",
+      "kind": "sample",
+      "value": [
+        [0.4],
+        [0.4],
+        [0.4]
+      ]
+    },
+    {
+      "key": "hue gray opaque none direct half rectangle",
+      "kind": "sample",
+      "value": [
+        [0.4],
+        [0.4],
+        [0.4]
+      ]
+    },
+    {
+      "key": "hue gray opaque premultipliedLast layer single",
+      "kind": "sample",
+      "value": [
+        [0.4, 0.501961],
+        [0.117647, 0.505882],
+        [0.117647, 0.505882]
+      ]
+    },
+    {
+      "key": "hue gray opaque premultipliedLast layer tiled",
+      "kind": "sample",
+      "value": [
+        [0.4, 0.501961],
+        [0.117647, 0.505882],
+        [0.117647, 0.505882]
+      ]
+    },
+    {
+      "key": "hue gray opaque premultipliedLast layer half rectangle",
+      "kind": "sample",
+      "value": [
+        [0.4, 0.501961],
+        [0.254902, 0.756863],
+        [0.117647, 0.505882]
+      ]
+    },
+    {
+      "key": "hue gray opaque premultipliedLast direct single",
+      "kind": "sample",
+      "value": [
+        [0.4, 0.501961],
+        [0.117647, 0.505882],
+        [0.117647, 0.505882]
+      ]
+    },
+    {
+      "key": "hue gray opaque premultipliedLast direct tiled",
+      "kind": "sample",
+      "value": [
+        [0.4, 0.501961],
+        [0.117647, 0.505882],
+        [0.117647, 0.505882]
+      ]
+    },
+    {
+      "key": "hue gray opaque premultipliedLast direct half rectangle",
+      "kind": "sample",
+      "value": [
+        [0.4, 0.501961],
+        [0.254902, 0.756863],
+        [0.117647, 0.505882]
+      ]
+    },
+    {
+      "key": "hue gray opaque noneSkipLast layer single",
+      "kind": "sample",
+      "value": [
+        [0.4, 0.501961],
+        [0.117647, 0.505882],
+        [0.117647, 0.505882]
+      ]
+    },
+    {
+      "key": "hue gray opaque noneSkipLast layer tiled",
+      "kind": "sample",
+      "value": [
+        [0.4, 0.501961],
+        [0.117647, 0.505882],
+        [0.117647, 0.505882]
+      ]
+    },
+    {
+      "key": "hue gray opaque noneSkipLast layer half rectangle",
+      "kind": "sample",
+      "value": [
+        [0.4, 0.501961],
+        [0.254902, 0.756863],
+        [0.117647, 0.505882]
+      ]
+    },
+    {
+      "key": "hue gray opaque noneSkipLast direct single",
+      "kind": "sample",
+      "value": [
+        [0.4, 0.501961],
+        [0.0, 0.011765],
+        [0.0, 0.011765]
+      ]
+    },
+    {
+      "key": "hue gray opaque noneSkipLast direct tiled",
+      "kind": "sample",
+      "value": [
+        [0.4, 0.501961],
+        [0.0, 0.011765],
+        [0.0, 0.011765]
+      ]
+    },
+    {
+      "key": "hue gray opaque noneSkipLast direct half rectangle",
+      "kind": "sample",
+      "value": [
+        [0.4, 0.501961],
+        [0.2, 0.509804],
+        [0.0, 0.011765]
+      ]
+    },
+    {
+      "key": "saturation gray opaque none layer single",
+      "kind": "sample",
+      "value": [
+        [0.4],
+        [0.517647],
+        [0.517647]
+      ]
+    },
+    {
+      "key": "saturation gray opaque none layer tiled",
+      "kind": "sample",
+      "value": [
+        [0.4],
+        [0.517647],
+        [0.517647]
+      ]
+    },
+    {
+      "key": "saturation gray opaque none layer half rectangle",
+      "kind": "sample",
+      "value": [
+        [0.4],
+        [0.458824],
+        [0.517647]
+      ]
+    },
+    {
+      "key": "saturation gray opaque none direct single",
+      "kind": "sample",
+      "value": [
+        [0.4],
+        [0.4],
+        [0.4]
+      ]
+    },
+    {
+      "key": "saturation gray opaque none direct tiled",
+      "kind": "sample",
+      "value": [
+        [0.4],
+        [0.4],
+        [0.4]
+      ]
+    },
+    {
+      "key": "saturation gray opaque none direct half rectangle",
+      "kind": "sample",
+      "value": [
+        [0.4],
+        [0.4],
+        [0.4]
+      ]
+    },
+    {
+      "key": "saturation gray opaque premultipliedLast layer single",
+      "kind": "sample",
+      "value": [
+        [0.4, 0.501961],
+        [0.117647, 0.505882],
+        [0.117647, 0.505882]
+      ]
+    },
+    {
+      "key": "saturation gray opaque premultipliedLast layer tiled",
+      "kind": "sample",
+      "value": [
+        [0.4, 0.501961],
+        [0.117647, 0.505882],
+        [0.117647, 0.505882]
+      ]
+    },
+    {
+      "key": "saturation gray opaque premultipliedLast layer half rectangle",
+      "kind": "sample",
+      "value": [
+        [0.4, 0.501961],
+        [0.254902, 0.756863],
+        [0.117647, 0.505882]
+      ]
+    },
+    {
+      "key": "saturation gray opaque premultipliedLast direct single",
+      "kind": "sample",
+      "value": [
+        [0.4, 0.501961],
+        [0.117647, 0.505882],
+        [0.117647, 0.505882]
+      ]
+    },
+    {
+      "key": "saturation gray opaque premultipliedLast direct tiled",
+      "kind": "sample",
+      "value": [
+        [0.4, 0.501961],
+        [0.117647, 0.505882],
+        [0.117647, 0.505882]
+      ]
+    },
+    {
+      "key": "saturation gray opaque premultipliedLast direct half rectangle",
+      "kind": "sample",
+      "value": [
+        [0.4, 0.501961],
+        [0.254902, 0.756863],
+        [0.117647, 0.505882]
+      ]
+    },
+    {
+      "key": "saturation gray opaque noneSkipLast layer single",
+      "kind": "sample",
+      "value": [
+        [0.4, 0.501961],
+        [0.117647, 0.505882],
+        [0.117647, 0.505882]
+      ]
+    },
+    {
+      "key": "saturation gray opaque noneSkipLast layer tiled",
+      "kind": "sample",
+      "value": [
+        [0.4, 0.501961],
+        [0.117647, 0.505882],
+        [0.117647, 0.505882]
+      ]
+    },
+    {
+      "key": "saturation gray opaque noneSkipLast layer half rectangle",
+      "kind": "sample",
+      "value": [
+        [0.4, 0.501961],
+        [0.254902, 0.756863],
+        [0.117647, 0.505882]
+      ]
+    },
+    {
+      "key": "saturation gray opaque noneSkipLast direct single",
+      "kind": "sample",
+      "value": [
+        [0.4, 0.501961],
+        [0.0, 0.011765],
+        [0.0, 0.011765]
+      ]
+    },
+    {
+      "key": "saturation gray opaque noneSkipLast direct tiled",
+      "kind": "sample",
+      "value": [
+        [0.4, 0.501961],
+        [0.0, 0.011765],
+        [0.0, 0.011765]
+      ]
+    },
+    {
+      "key": "saturation gray opaque noneSkipLast direct half rectangle",
+      "kind": "sample",
+      "value": [
+        [0.4, 0.501961],
+        [0.2, 0.509804],
+        [0.0, 0.011765]
+      ]
+    },
+    {
+      "key": "color gray opaque none layer single",
+      "kind": "sample",
+      "value": [
+        [0.4],
+        [0.517647],
+        [0.517647]
+      ]
+    },
+    {
+      "key": "color gray opaque none layer tiled",
+      "kind": "sample",
+      "value": [
+        [0.4],
+        [0.517647],
+        [0.517647]
+      ]
+    },
+    {
+      "key": "color gray opaque none layer half rectangle",
+      "kind": "sample",
+      "value": [
+        [0.4],
+        [0.458824],
+        [0.517647]
+      ]
+    },
+    {
+      "key": "color gray opaque none direct single",
+      "kind": "sample",
+      "value": [
+        [0.4],
+        [0.4],
+        [0.4]
+      ]
+    },
+    {
+      "key": "color gray opaque none direct tiled",
+      "kind": "sample",
+      "value": [
+        [0.4],
+        [0.4],
+        [0.4]
+      ]
+    },
+    {
+      "key": "color gray opaque none direct half rectangle",
+      "kind": "sample",
+      "value": [
+        [0.4],
+        [0.4],
+        [0.4]
+      ]
+    },
+    {
+      "key": "color gray opaque premultipliedLast layer single",
+      "kind": "sample",
+      "value": [
+        [0.4, 0.501961],
+        [0.117647, 0.505882],
+        [0.117647, 0.505882]
+      ]
+    },
+    {
+      "key": "color gray opaque premultipliedLast layer tiled",
+      "kind": "sample",
+      "value": [
+        [0.4, 0.501961],
+        [0.117647, 0.505882],
+        [0.117647, 0.505882]
+      ]
+    },
+    {
+      "key": "color gray opaque premultipliedLast layer half rectangle",
+      "kind": "sample",
+      "value": [
+        [0.4, 0.501961],
+        [0.254902, 0.756863],
+        [0.117647, 0.505882]
+      ]
+    },
+    {
+      "key": "color gray opaque premultipliedLast direct single",
+      "kind": "sample",
+      "value": [
+        [0.4, 0.501961],
+        [0.117647, 0.505882],
+        [0.117647, 0.505882]
+      ]
+    },
+    {
+      "key": "color gray opaque premultipliedLast direct tiled",
+      "kind": "sample",
+      "value": [
+        [0.4, 0.501961],
+        [0.117647, 0.505882],
+        [0.117647, 0.505882]
+      ]
+    },
+    {
+      "key": "color gray opaque premultipliedLast direct half rectangle",
+      "kind": "sample",
+      "value": [
+        [0.4, 0.501961],
+        [0.254902, 0.756863],
+        [0.117647, 0.505882]
+      ]
+    },
+    {
+      "key": "color gray opaque noneSkipLast layer single",
+      "kind": "sample",
+      "value": [
+        [0.4, 0.501961],
+        [0.117647, 0.505882],
+        [0.117647, 0.505882]
+      ]
+    },
+    {
+      "key": "color gray opaque noneSkipLast layer tiled",
+      "kind": "sample",
+      "value": [
+        [0.4, 0.501961],
+        [0.117647, 0.505882],
+        [0.117647, 0.505882]
+      ]
+    },
+    {
+      "key": "color gray opaque noneSkipLast layer half rectangle",
+      "kind": "sample",
+      "value": [
+        [0.4, 0.501961],
+        [0.254902, 0.756863],
+        [0.117647, 0.505882]
+      ]
+    },
+    {
+      "key": "color gray opaque noneSkipLast direct single",
+      "kind": "sample",
+      "value": [
+        [0.4, 0.501961],
+        [0.0, 0.011765],
+        [0.0, 0.011765]
+      ]
+    },
+    {
+      "key": "color gray opaque noneSkipLast direct tiled",
+      "kind": "sample",
+      "value": [
+        [0.4, 0.501961],
+        [0.0, 0.011765],
+        [0.0, 0.011765]
+      ]
+    },
+    {
+      "key": "color gray opaque noneSkipLast direct half rectangle",
+      "kind": "sample",
+      "value": [
+        [0.4, 0.501961],
+        [0.2, 0.509804],
+        [0.0, 0.011765]
+      ]
+    },
+    {
+      "key": "luminosity gray opaque none layer single",
+      "kind": "sample",
+      "value": [
+        [0.4],
+        [0.235294],
+        [0.235294]
+      ]
+    },
+    {
+      "key": "luminosity gray opaque none layer tiled",
+      "kind": "sample",
+      "value": [
+        [0.4],
+        [0.235294],
+        [0.235294]
+      ]
+    },
+    {
+      "key": "luminosity gray opaque none layer half rectangle",
+      "kind": "sample",
+      "value": [
+        [0.4],
+        [0.317647],
+        [0.235294]
+      ]
+    },
+    {
+      "key": "luminosity gray opaque none direct single",
+      "kind": "sample",
+      "value": [
+        [0.4],
+        [0.235294],
+        [0.235294]
+      ]
+    },
+    {
+      "key": "luminosity gray opaque none direct tiled",
+      "kind": "sample",
+      "value": [
+        [0.4],
+        [0.235294],
+        [0.235294]
+      ]
+    },
+    {
+      "key": "luminosity gray opaque none direct half rectangle",
+      "kind": "sample",
+      "value": [
+        [0.4],
+        [0.317647],
+        [0.235294]
+      ]
+    },
+    {
+      "key": "luminosity gray opaque premultipliedLast layer single",
+      "kind": "sample",
+      "value": [
+        [0.4, 0.501961],
+        [0.117647, 0.505882],
+        [0.117647, 0.505882]
+      ]
+    },
+    {
+      "key": "luminosity gray opaque premultipliedLast layer tiled",
+      "kind": "sample",
+      "value": [
+        [0.4, 0.501961],
+        [0.117647, 0.505882],
+        [0.117647, 0.505882]
+      ]
+    },
+    {
+      "key": "luminosity gray opaque premultipliedLast layer half rectangle",
+      "kind": "sample",
+      "value": [
+        [0.4, 0.501961],
+        [0.254902, 0.756863],
+        [0.117647, 0.505882]
+      ]
+    },
+    {
+      "key": "luminosity gray opaque premultipliedLast direct single",
+      "kind": "sample",
+      "value": [
+        [0.4, 0.501961],
+        [0.117647, 0.505882],
+        [0.117647, 0.505882]
+      ]
+    },
+    {
+      "key": "luminosity gray opaque premultipliedLast direct tiled",
+      "kind": "sample",
+      "value": [
+        [0.4, 0.501961],
+        [0.117647, 0.505882],
+        [0.117647, 0.505882]
+      ]
+    },
+    {
+      "key": "luminosity gray opaque premultipliedLast direct half rectangle",
+      "kind": "sample",
+      "value": [
+        [0.4, 0.501961],
+        [0.254902, 0.756863],
+        [0.117647, 0.505882]
+      ]
+    },
+    {
+      "key": "luminosity gray opaque noneSkipLast layer single",
+      "kind": "sample",
+      "value": [
+        [0.4, 0.501961],
+        [0.117647, 0.505882],
+        [0.117647, 0.505882]
+      ]
+    },
+    {
+      "key": "luminosity gray opaque noneSkipLast layer tiled",
+      "kind": "sample",
+      "value": [
+        [0.4, 0.501961],
+        [0.117647, 0.505882],
+        [0.117647, 0.505882]
+      ]
+    },
+    {
+      "key": "luminosity gray opaque noneSkipLast layer half rectangle",
+      "kind": "sample",
+      "value": [
+        [0.4, 0.501961],
+        [0.254902, 0.756863],
+        [0.117647, 0.505882]
+      ]
+    },
+    {
+      "key": "luminosity gray opaque noneSkipLast direct single",
+      "kind": "sample",
+      "value": [
+        [0.4, 0.501961],
+        [0.0, 0.011765],
+        [0.0, 0.011765]
+      ]
+    },
+    {
+      "key": "luminosity gray opaque noneSkipLast direct tiled",
+      "kind": "sample",
+      "value": [
+        [0.4, 0.501961],
+        [0.0, 0.011765],
+        [0.0, 0.011765]
+      ]
+    },
+    {
+      "key": "luminosity gray opaque noneSkipLast direct half rectangle",
+      "kind": "sample",
+      "value": [
+        [0.4, 0.501961],
+        [0.2, 0.509804],
+        [0.0, 0.011765]
+      ]
+    },
+    {
+      "key": "hue gray translucent none layer single",
+      "kind": "sample",
+      "value": [
+        [0.4],
+        [0.478431],
+        [0.478431]
+      ]
+    },
+    {
+      "key": "hue gray translucent none layer tiled",
+      "kind": "sample",
+      "value": [
+        [0.4],
+        [0.478431],
+        [0.478431]
+      ]
+    },
+    {
+      "key": "hue gray translucent none layer half rectangle",
+      "kind": "sample",
+      "value": [
+        [0.4],
+        [0.439216],
+        [0.478431]
+      ]
+    },
+    {
+      "key": "hue gray translucent none direct single",
+      "kind": "sample",
+      "value": [
+        [0.4],
+        [0.4],
+        [0.4]
+      ]
+    },
+    {
+      "key": "hue gray translucent none direct tiled",
+      "kind": "sample",
+      "value": [
+        [0.4],
+        [0.4],
+        [0.4]
+      ]
+    },
+    {
+      "key": "hue gray translucent none direct half rectangle",
+      "kind": "sample",
+      "value": [
+        [0.4],
+        [0.4],
+        [0.4]
+      ]
+    },
+    {
+      "key": "hue gray translucent premultipliedLast layer single",
+      "kind": "sample",
+      "value": [
+        [0.4, 0.501961],
+        [0.156863, 0.603922],
+        [0.156863, 0.603922]
+      ]
+    },
+    {
+      "key": "hue gray translucent premultipliedLast layer tiled",
+      "kind": "sample",
+      "value": [
+        [0.4, 0.501961],
+        [0.156863, 0.603922],
+        [0.156863, 0.603922]
+      ]
+    },
+    {
+      "key": "hue gray translucent premultipliedLast layer half rectangle",
+      "kind": "sample",
+      "value": [
+        [0.4, 0.501961],
+        [0.278431, 0.807843],
+        [0.156863, 0.603922]
+      ]
+    },
+    {
+      "key": "hue gray translucent premultipliedLast direct single",
+      "kind": "sample",
+      "value": [
+        [0.4, 0.501961],
+        [0.156863, 0.603922],
+        [0.156863, 0.603922]
+      ]
+    },
+    {
+      "key": "hue gray translucent premultipliedLast direct tiled",
+      "kind": "sample",
+      "value": [
+        [0.4, 0.501961],
+        [0.156863, 0.603922],
+        [0.156863, 0.603922]
+      ]
+    },
+    {
+      "key": "hue gray translucent premultipliedLast direct half rectangle",
+      "kind": "sample",
+      "value": [
+        [0.4, 0.501961],
+        [0.278431, 0.807843],
+        [0.156863, 0.603922]
+      ]
+    },
+    {
+      "key": "hue gray translucent noneSkipLast layer single",
+      "kind": "sample",
+      "value": [
+        [0.4, 0.501961],
+        [0.156863, 0.603922],
+        [0.156863, 0.603922]
+      ]
+    },
+    {
+      "key": "hue gray translucent noneSkipLast layer tiled",
+      "kind": "sample",
+      "value": [
+        [0.4, 0.501961],
+        [0.156863, 0.603922],
+        [0.156863, 0.603922]
+      ]
+    },
+    {
+      "key": "hue gray translucent noneSkipLast layer half rectangle",
+      "kind": "sample",
+      "value": [
+        [0.4, 0.501961],
+        [0.278431, 0.807843],
+        [0.156863, 0.603922]
+      ]
+    },
+    {
+      "key": "hue gray translucent noneSkipLast direct single",
+      "kind": "sample",
+      "value": [
+        [0.4, 0.501961],
+        [0.078431, 0.207843],
+        [0.078431, 0.207843]
+      ]
+    },
+    {
+      "key": "hue gray translucent noneSkipLast direct tiled",
+      "kind": "sample",
+      "value": [
+        [0.4, 0.501961],
+        [0.078431, 0.207843],
+        [0.078431, 0.207843]
+      ]
+    },
+    {
+      "key": "hue gray translucent noneSkipLast direct half rectangle",
+      "kind": "sample",
+      "value": [
+        [0.4, 0.501961],
+        [0.239216, 0.611765],
+        [0.078431, 0.207843]
+      ]
+    },
+    {
+      "key": "saturation gray translucent none layer single",
+      "kind": "sample",
+      "value": [
+        [0.4],
+        [0.478431],
+        [0.478431]
+      ]
+    },
+    {
+      "key": "saturation gray translucent none layer tiled",
+      "kind": "sample",
+      "value": [
+        [0.4],
+        [0.478431],
+        [0.478431]
+      ]
+    },
+    {
+      "key": "saturation gray translucent none layer half rectangle",
+      "kind": "sample",
+      "value": [
+        [0.4],
+        [0.439216],
+        [0.478431]
+      ]
+    },
+    {
+      "key": "saturation gray translucent none direct single",
+      "kind": "sample",
+      "value": [
+        [0.4],
+        [0.4],
+        [0.4]
+      ]
+    },
+    {
+      "key": "saturation gray translucent none direct tiled",
+      "kind": "sample",
+      "value": [
+        [0.4],
+        [0.4],
+        [0.4]
+      ]
+    },
+    {
+      "key": "saturation gray translucent none direct half rectangle",
+      "kind": "sample",
+      "value": [
+        [0.4],
+        [0.4],
+        [0.4]
+      ]
+    },
+    {
+      "key": "saturation gray translucent premultipliedLast layer single",
+      "kind": "sample",
+      "value": [
+        [0.4, 0.501961],
+        [0.156863, 0.603922],
+        [0.156863, 0.603922]
+      ]
+    },
+    {
+      "key": "saturation gray translucent premultipliedLast layer tiled",
+      "kind": "sample",
+      "value": [
+        [0.4, 0.501961],
+        [0.156863, 0.603922],
+        [0.156863, 0.603922]
+      ]
+    },
+    {
+      "key": "saturation gray translucent premultipliedLast layer half rectangle",
+      "kind": "sample",
+      "value": [
+        [0.4, 0.501961],
+        [0.278431, 0.807843],
+        [0.156863, 0.603922]
+      ]
+    },
+    {
+      "key": "saturation gray translucent premultipliedLast direct single",
+      "kind": "sample",
+      "value": [
+        [0.4, 0.501961],
+        [0.156863, 0.603922],
+        [0.156863, 0.603922]
+      ]
+    },
+    {
+      "key": "saturation gray translucent premultipliedLast direct tiled",
+      "kind": "sample",
+      "value": [
+        [0.4, 0.501961],
+        [0.156863, 0.603922],
+        [0.156863, 0.603922]
+      ]
+    },
+    {
+      "key": "saturation gray translucent premultipliedLast direct half rectangle",
+      "kind": "sample",
+      "value": [
+        [0.4, 0.501961],
+        [0.278431, 0.807843],
+        [0.156863, 0.603922]
+      ]
+    },
+    {
+      "key": "saturation gray translucent noneSkipLast layer single",
+      "kind": "sample",
+      "value": [
+        [0.4, 0.501961],
+        [0.156863, 0.603922],
+        [0.156863, 0.603922]
+      ]
+    },
+    {
+      "key": "saturation gray translucent noneSkipLast layer tiled",
+      "kind": "sample",
+      "value": [
+        [0.4, 0.501961],
+        [0.156863, 0.603922],
+        [0.156863, 0.603922]
+      ]
+    },
+    {
+      "key": "saturation gray translucent noneSkipLast layer half rectangle",
+      "kind": "sample",
+      "value": [
+        [0.4, 0.501961],
+        [0.278431, 0.807843],
+        [0.156863, 0.603922]
+      ]
+    },
+    {
+      "key": "saturation gray translucent noneSkipLast direct single",
+      "kind": "sample",
+      "value": [
+        [0.4, 0.501961],
+        [0.078431, 0.207843],
+        [0.078431, 0.207843]
+      ]
+    },
+    {
+      "key": "saturation gray translucent noneSkipLast direct tiled",
+      "kind": "sample",
+      "value": [
+        [0.4, 0.501961],
+        [0.078431, 0.207843],
+        [0.078431, 0.207843]
+      ]
+    },
+    {
+      "key": "saturation gray translucent noneSkipLast direct half rectangle",
+      "kind": "sample",
+      "value": [
+        [0.4, 0.501961],
+        [0.239216, 0.611765],
+        [0.078431, 0.207843]
+      ]
+    },
+    {
+      "key": "color gray translucent none layer single",
+      "kind": "sample",
+      "value": [
+        [0.4],
+        [0.478431],
+        [0.478431]
+      ]
+    },
+    {
+      "key": "color gray translucent none layer tiled",
+      "kind": "sample",
+      "value": [
+        [0.4],
+        [0.478431],
+        [0.478431]
+      ]
+    },
+    {
+      "key": "color gray translucent none layer half rectangle",
+      "kind": "sample",
+      "value": [
+        [0.4],
+        [0.439216],
+        [0.478431]
+      ]
+    },
+    {
+      "key": "color gray translucent none direct single",
+      "kind": "sample",
+      "value": [
+        [0.4],
+        [0.4],
+        [0.4]
+      ]
+    },
+    {
+      "key": "color gray translucent none direct tiled",
+      "kind": "sample",
+      "value": [
+        [0.4],
+        [0.4],
+        [0.4]
+      ]
+    },
+    {
+      "key": "color gray translucent none direct half rectangle",
+      "kind": "sample",
+      "value": [
+        [0.4],
+        [0.4],
+        [0.4]
+      ]
+    },
+    {
+      "key": "color gray translucent premultipliedLast layer single",
+      "kind": "sample",
+      "value": [
+        [0.4, 0.501961],
+        [0.156863, 0.603922],
+        [0.156863, 0.603922]
+      ]
+    },
+    {
+      "key": "color gray translucent premultipliedLast layer tiled",
+      "kind": "sample",
+      "value": [
+        [0.4, 0.501961],
+        [0.156863, 0.603922],
+        [0.156863, 0.603922]
+      ]
+    },
+    {
+      "key": "color gray translucent premultipliedLast layer half rectangle",
+      "kind": "sample",
+      "value": [
+        [0.4, 0.501961],
+        [0.278431, 0.807843],
+        [0.156863, 0.603922]
+      ]
+    },
+    {
+      "key": "color gray translucent premultipliedLast direct single",
+      "kind": "sample",
+      "value": [
+        [0.4, 0.501961],
+        [0.156863, 0.603922],
+        [0.156863, 0.603922]
+      ]
+    },
+    {
+      "key": "color gray translucent premultipliedLast direct tiled",
+      "kind": "sample",
+      "value": [
+        [0.4, 0.501961],
+        [0.156863, 0.603922],
+        [0.156863, 0.603922]
+      ]
+    },
+    {
+      "key": "color gray translucent premultipliedLast direct half rectangle",
+      "kind": "sample",
+      "value": [
+        [0.4, 0.501961],
+        [0.278431, 0.807843],
+        [0.156863, 0.603922]
+      ]
+    },
+    {
+      "key": "color gray translucent noneSkipLast layer single",
+      "kind": "sample",
+      "value": [
+        [0.4, 0.501961],
+        [0.156863, 0.603922],
+        [0.156863, 0.603922]
+      ]
+    },
+    {
+      "key": "color gray translucent noneSkipLast layer tiled",
+      "kind": "sample",
+      "value": [
+        [0.4, 0.501961],
+        [0.156863, 0.603922],
+        [0.156863, 0.603922]
+      ]
+    },
+    {
+      "key": "color gray translucent noneSkipLast layer half rectangle",
+      "kind": "sample",
+      "value": [
+        [0.4, 0.501961],
+        [0.278431, 0.807843],
+        [0.156863, 0.603922]
+      ]
+    },
+    {
+      "key": "color gray translucent noneSkipLast direct single",
+      "kind": "sample",
+      "value": [
+        [0.4, 0.501961],
+        [0.078431, 0.207843],
+        [0.078431, 0.207843]
+      ]
+    },
+    {
+      "key": "color gray translucent noneSkipLast direct tiled",
+      "kind": "sample",
+      "value": [
+        [0.4, 0.501961],
+        [0.078431, 0.207843],
+        [0.078431, 0.207843]
+      ]
+    },
+    {
+      "key": "color gray translucent noneSkipLast direct half rectangle",
+      "kind": "sample",
+      "value": [
+        [0.4, 0.501961],
+        [0.239216, 0.611765],
+        [0.078431, 0.207843]
+      ]
+    },
+    {
+      "key": "luminosity gray translucent none layer single",
+      "kind": "sample",
+      "value": [
+        [0.4],
+        [0.235294],
+        [0.235294]
+      ]
+    },
+    {
+      "key": "luminosity gray translucent none layer tiled",
+      "kind": "sample",
+      "value": [
+        [0.4],
+        [0.235294],
+        [0.235294]
+      ]
+    },
+    {
+      "key": "luminosity gray translucent none layer half rectangle",
+      "kind": "sample",
+      "value": [
+        [0.4],
+        [0.317647],
+        [0.235294]
+      ]
+    },
+    {
+      "key": "luminosity gray translucent none direct single",
+      "kind": "sample",
+      "value": [
+        [0.4],
+        [0.235294],
+        [0.235294]
+      ]
+    },
+    {
+      "key": "luminosity gray translucent none direct tiled",
+      "kind": "sample",
+      "value": [
+        [0.4],
+        [0.235294],
+        [0.235294]
+      ]
+    },
+    {
+      "key": "luminosity gray translucent none direct half rectangle",
+      "kind": "sample",
+      "value": [
+        [0.4],
+        [0.317647],
+        [0.235294]
+      ]
+    },
+    {
+      "key": "luminosity gray translucent premultipliedLast layer single",
+      "kind": "sample",
+      "value": [
+        [0.4, 0.501961],
+        [0.156863, 0.603922],
+        [0.156863, 0.603922]
+      ]
+    },
+    {
+      "key": "luminosity gray translucent premultipliedLast layer tiled",
+      "kind": "sample",
+      "value": [
+        [0.4, 0.501961],
+        [0.156863, 0.603922],
+        [0.156863, 0.603922]
+      ]
+    },
+    {
+      "key": "luminosity gray translucent premultipliedLast layer half rectangle",
+      "kind": "sample",
+      "value": [
+        [0.4, 0.501961],
+        [0.278431, 0.807843],
+        [0.156863, 0.603922]
+      ]
+    },
+    {
+      "key": "luminosity gray translucent premultipliedLast direct single",
+      "kind": "sample",
+      "value": [
+        [0.4, 0.501961],
+        [0.156863, 0.603922],
+        [0.156863, 0.603922]
+      ]
+    },
+    {
+      "key": "luminosity gray translucent premultipliedLast direct tiled",
+      "kind": "sample",
+      "value": [
+        [0.4, 0.501961],
+        [0.156863, 0.603922],
+        [0.156863, 0.603922]
+      ]
+    },
+    {
+      "key": "luminosity gray translucent premultipliedLast direct half rectangle",
+      "kind": "sample",
+      "value": [
+        [0.4, 0.501961],
+        [0.278431, 0.807843],
+        [0.156863, 0.603922]
+      ]
+    },
+    {
+      "key": "luminosity gray translucent noneSkipLast layer single",
+      "kind": "sample",
+      "value": [
+        [0.4, 0.501961],
+        [0.156863, 0.603922],
+        [0.156863, 0.603922]
+      ]
+    },
+    {
+      "key": "luminosity gray translucent noneSkipLast layer tiled",
+      "kind": "sample",
+      "value": [
+        [0.4, 0.501961],
+        [0.156863, 0.603922],
+        [0.156863, 0.603922]
+      ]
+    },
+    {
+      "key": "luminosity gray translucent noneSkipLast layer half rectangle",
+      "kind": "sample",
+      "value": [
+        [0.4, 0.501961],
+        [0.278431, 0.807843],
+        [0.156863, 0.603922]
+      ]
+    },
+    {
+      "key": "luminosity gray translucent noneSkipLast direct single",
+      "kind": "sample",
+      "value": [
+        [0.4, 0.501961],
+        [0.078431, 0.207843],
+        [0.078431, 0.207843]
+      ]
+    },
+    {
+      "key": "luminosity gray translucent noneSkipLast direct tiled",
+      "kind": "sample",
+      "value": [
+        [0.4, 0.501961],
+        [0.078431, 0.207843],
+        [0.078431, 0.207843]
+      ]
+    },
+    {
+      "key": "luminosity gray translucent noneSkipLast direct half rectangle",
+      "kind": "sample",
+      "value": [
+        [0.4, 0.501961],
+        [0.239216, 0.611765],
+        [0.078431, 0.207843]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "0e22df649e276745f500a14cc157deb995b965d041bfb7db7885124c968c2e1c"
+}

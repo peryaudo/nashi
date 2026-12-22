@@ -1,0 +1,188 @@
+{
+  "probe": "CoreGraphics/BlendModes/linnet_on_gorse",
+  "records": [
+    {
+      "key": "screen destination 60 70 source 15 100",
+      "kind": "sample",
+      "value": [
+        [0.419608, 0.701961],
+        [0.458824, 0.847059],
+        [0.505882, 1.0]
+      ]
+    },
+    {
+      "key": "screen destination 60 70 source 15 40",
+      "kind": "sample",
+      "value": [
+        [0.419608, 0.701961],
+        [0.435294, 0.756863],
+        [0.45098, 0.819608]
+      ]
+    },
+    {
+      "key": "screen destination 30 70 source 70 100",
+      "kind": "sample",
+      "value": [
+        [0.211765, 0.701961],
+        [0.486275, 0.847059],
+        [0.764706, 1.0]
+      ]
+    },
+    {
+      "key": "screen destination 30 70 source 70 40",
+      "kind": "sample",
+      "value": [
+        [0.211765, 0.701961],
+        [0.317647, 0.756863],
+        [0.427451, 0.819608]
+      ]
+    },
+    {
+      "key": "colorBurn destination 60 70 source 15 100",
+      "kind": "sample",
+      "value": [
+        [0.419608, 0.701961],
+        [0.729412, 0.85098],
+        [0.67451, 0.701961]
+      ]
+    },
+    {
+      "key": "colorBurn destination 60 70 source 15 40",
+      "kind": "sample",
+      "value": [
+        [0.419608, 0.701961],
+        [0.486275, 0.878431],
+        [0.760784, 0.878431]
+      ]
+    },
+    {
+      "key": "colorBurn destination 30 70 source 70 100",
+      "kind": "sample",
+      "value": [
+        [0.211765, 0.701961],
+        [0.541176, 0.85098],
+        [0.301961, 0.701961]
+      ]
+    },
+    {
+      "key": "colorBurn destination 30 70 source 70 40",
+      "kind": "sample",
+      "value": [
+        [0.211765, 0.701961],
+        [0.0, 0.878431],
+        [0.47451, 0.878431]
+      ]
+    },
+    {
+      "key": "destinationOver destination 60 70 source 15 100",
+      "kind": "sample",
+      "value": [
+        [0.419608, 0.701961],
+        [0.439216, 0.847059],
+        [0.462745, 1.0]
+      ]
+    },
+    {
+      "key": "destinationOver destination 60 70 source 15 40",
+      "kind": "sample",
+      "value": [
+        [0.419608, 0.701961],
+        [0.427451, 0.756863],
+        [0.435294, 0.819608]
+      ]
+    },
+    {
+      "key": "destinationOver destination 30 70 source 70 100",
+      "kind": "sample",
+      "value": [
+        [0.211765, 0.701961],
+        [0.313725, 0.847059],
+        [0.419608, 1.0]
+      ]
+    },
+    {
+      "key": "destinationOver destination 30 70 source 70 40",
+      "kind": "sample",
+      "value": [
+        [0.211765, 0.701961],
+        [0.25098, 0.756863],
+        [0.294118, 0.819608]
+      ]
+    },
+    {
+      "key": "plusDarker destination 60 70 source 15 100",
+      "kind": "sample",
+      "value": [
+        [0.419608, 0.701961],
+        [0.062745, 1.0],
+        [0.270588, 0.705882]
+      ]
+    },
+    {
+      "key": "plusDarker destination 60 70 source 15 40",
+      "kind": "sample",
+      "value": [
+        [0.419608, 0.701961],
+        [0.556863, 1.0],
+        [0.054902, 1.0]
+      ]
+    },
+    {
+      "key": "plusDarker destination 30 70 source 70 100",
+      "kind": "sample",
+      "value": [
+        [0.211765, 0.701961],
+        [0.0, 1.0],
+        [0.709804, 0.705882]
+      ]
+    },
+    {
+      "key": "plusDarker destination 30 70 source 70 40",
+      "kind": "sample",
+      "value": [
+        [0.211765, 0.701961],
+        [0.129412, 1.0],
+        [0.0, 1.0]
+      ]
+    },
+    {
+      "key": "exclusion destination 60 70 source 15 100",
+      "kind": "sample",
+      "value": [
+        [0.419608, 0.701961],
+        [0.556863, 0.85098],
+        [0.556863, 0.701961]
+      ]
+    },
+    {
+      "key": "exclusion destination 60 70 source 15 40",
+      "kind": "sample",
+      "value": [
+        [0.419608, 0.701961],
+        [0.490196, 0.878431],
+        [0.568627, 0.878431]
+      ]
+    },
+    {
+      "key": "exclusion destination 30 70 source 70 100",
+      "kind": "sample",
+      "value": [
+        [0.211765, 0.701961],
+        [0.67451, 0.85098],
+        [0.384314, 0.701961]
+      ]
+    },
+    {
+      "key": "exclusion destination 30 70 source 70 40",
+      "kind": "sample",
+      "value": [
+        [0.211765, 0.701961],
+        [0.337255, 0.878431],
+        [0.627451, 0.878431]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "6d3f0f251b6d83f42cfa19d74a350e5b3f0a327a906fa4aa5297f7cd8d62c83f"
+}

@@ -1,0 +1,278 @@
+{
+  "probe": "CoreGraphics/BlendModes/siskin_under_bracken",
+  "records": [
+    {
+      "key": "darken swapped destination 40 single rectangle",
+      "kind": "sample",
+      "value": [0.4, 0.482353, 0.564706, 0.482353]
+    },
+    {
+      "key": "darken swapped destination 40 single clip",
+      "kind": "sample",
+      "value": [0.4, 0.482353, 0.564706, 0.482353]
+    },
+    {
+      "key": "darken swapped destination 40 tiled clip",
+      "kind": "sample",
+      "value": [0.4, 0.447059, 0.6, 0.447059]
+    },
+    {
+      "key": "darken swapped destination 90 single rectangle",
+      "kind": "sample",
+      "value": [0.901961, 0.913725, 0.92549, 0.913725]
+    },
+    {
+      "key": "darken swapped destination 90 single clip",
+      "kind": "sample",
+      "value": [0.901961, 0.913725, 0.92549, 0.913725]
+    },
+    {
+      "key": "darken swapped destination 90 tiled clip",
+      "kind": "sample",
+      "value": [0.901961, 0.823529, 0.6, 0.823529]
+    },
+    {
+      "key": "xor swapped destination 40 single rectangle",
+      "kind": "sample",
+      "value": [0.4, 0.345098, 0.290196, 0.345098]
+    },
+    {
+      "key": "xor swapped destination 40 single clip",
+      "kind": "sample",
+      "value": [0.4, 0.345098, 0.290196, 0.345098]
+    },
+    {
+      "key": "xor swapped destination 40 tiled clip",
+      "kind": "sample",
+      "value": [0.4, 0.301961, 0.0, 0.301961]
+    },
+    {
+      "key": "xor swapped destination 90 single rectangle",
+      "kind": "sample",
+      "value": [0.901961, 0.776471, 0.654902, 0.776471]
+    },
+    {
+      "key": "xor swapped destination 90 single clip",
+      "kind": "sample",
+      "value": [0.901961, 0.776471, 0.654902, 0.776471]
+    },
+    {
+      "key": "xor swapped destination 90 tiled clip",
+      "kind": "sample",
+      "value": [0.901961, 0.682353, 0.0, 0.682353]
+    },
+    {
+      "key": "color swapped destination 40 single rectangle",
+      "kind": "sample",
+      "value": [0.4, 0.482353, 0.564706, 0.482353]
+    },
+    {
+      "key": "color swapped destination 40 single clip",
+      "kind": "sample",
+      "value": [0.4, 0.482353, 0.564706, 0.482353]
+    },
+    {
+      "key": "color swapped destination 40 tiled clip",
+      "kind": "sample",
+      "value": [0.4, 0.447059, 0.6, 0.447059]
+    },
+    {
+      "key": "color swapped destination 90 single rectangle",
+      "kind": "sample",
+      "value": [0.901961, 0.913725, 0.92549, 0.913725]
+    },
+    {
+      "key": "color swapped destination 90 single clip",
+      "kind": "sample",
+      "value": [0.901961, 0.913725, 0.92549, 0.913725]
+    },
+    {
+      "key": "color swapped destination 90 tiled clip",
+      "kind": "sample",
+      "value": [0.901961, 0.823529, 0.6, 0.823529]
+    },
+    {
+      "key": "darken ash destination 40 single rectangle",
+      "kind": "sample",
+      "value": [0.4, 0.611765, 0.819608, 0.611765]
+    },
+    {
+      "key": "darken ash destination 40 single clip",
+      "kind": "sample",
+      "value": [0.4, 0.611765, 0.819608, 0.611765]
+    },
+    {
+      "key": "darken ash destination 40 tiled clip",
+      "kind": "sample",
+      "value": [0.4, 0.47451, 0.701961, 0.47451]
+    },
+    {
+      "key": "darken ash destination 90 single rectangle",
+      "kind": "sample",
+      "value": [0.901961, 0.933333, 0.968627, 0.933333]
+    },
+    {
+      "key": "darken ash destination 90 single clip",
+      "kind": "sample",
+      "value": [0.901961, 0.933333, 0.968627, 0.933333]
+    },
+    {
+      "key": "darken ash destination 90 tiled clip",
+      "kind": "sample",
+      "value": [0.901961, 0.85098, 0.701961, 0.85098]
+    },
+    {
+      "key": "xor ash destination 40 single rectangle",
+      "kind": "sample",
+      "value": [0.4, 0.258824, 0.121569, 0.258824]
+    },
+    {
+      "key": "xor ash destination 40 single clip",
+      "kind": "sample",
+      "value": [0.4, 0.258824, 0.121569, 0.258824]
+    },
+    {
+      "key": "xor ash destination 40 tiled clip",
+      "kind": "sample",
+      "value": [0.4, 0.301961, 0.0, 0.301961]
+    },
+    {
+      "key": "xor ash destination 90 single rectangle",
+      "kind": "sample",
+      "value": [0.901961, 0.580392, 0.270588, 0.580392]
+    },
+    {
+      "key": "xor ash destination 90 single clip",
+      "kind": "sample",
+      "value": [0.901961, 0.580392, 0.270588, 0.580392]
+    },
+    {
+      "key": "xor ash destination 90 tiled clip",
+      "kind": "sample",
+      "value": [0.901961, 0.682353, 0.0, 0.682353]
+    },
+    {
+      "key": "color ash destination 40 single rectangle",
+      "kind": "sample",
+      "value": [0.4, 0.611765, 0.819608, 0.611765]
+    },
+    {
+      "key": "color ash destination 40 single clip",
+      "kind": "sample",
+      "value": [0.4, 0.611765, 0.819608, 0.611765]
+    },
+    {
+      "key": "color ash destination 40 tiled clip",
+      "kind": "sample",
+      "value": [0.4, 0.47451, 0.701961, 0.47451]
+    },
+    {
+      "key": "color ash destination 90 single rectangle",
+      "kind": "sample",
+      "value": [0.901961, 0.933333, 0.968627, 0.933333]
+    },
+    {
+      "key": "color ash destination 90 single clip",
+      "kind": "sample",
+      "value": [0.901961, 0.933333, 0.968627, 0.933333]
+    },
+    {
+      "key": "color ash destination 90 tiled clip",
+      "kind": "sample",
+      "value": [0.901961, 0.85098, 0.701961, 0.85098]
+    },
+    {
+      "key": "darken deep destination 40 single rectangle",
+      "kind": "sample",
+      "value": [0.4, 0.470588, 0.541176, 0.470588]
+    },
+    {
+      "key": "darken deep destination 40 single clip",
+      "kind": "sample",
+      "value": [0.4, 0.470588, 0.541176, 0.470588]
+    },
+    {
+      "key": "darken deep destination 40 tiled clip",
+      "kind": "sample",
+      "value": [0.4, 0.356863, 0.235294, 0.356863]
+    },
+    {
+      "key": "darken deep destination 90 single rectangle",
+      "kind": "sample",
+      "value": [0.901961, 0.909804, 0.921569, 0.909804]
+    },
+    {
+      "key": "darken deep destination 90 single clip",
+      "kind": "sample",
+      "value": [0.901961, 0.909804, 0.921569, 0.909804]
+    },
+    {
+      "key": "darken deep destination 90 tiled clip",
+      "kind": "sample",
+      "value": [0.901961, 0.737255, 0.235294, 0.737255]
+    },
+    {
+      "key": "xor deep destination 40 single rectangle",
+      "kind": "sample",
+      "value": [0.4, 0.352941, 0.305882, 0.352941]
+    },
+    {
+      "key": "xor deep destination 40 single clip",
+      "kind": "sample",
+      "value": [0.4, 0.352941, 0.305882, 0.352941]
+    },
+    {
+      "key": "xor deep destination 40 tiled clip",
+      "kind": "sample",
+      "value": [0.4, 0.301961, 0.0, 0.301961]
+    },
+    {
+      "key": "xor deep destination 90 single rectangle",
+      "kind": "sample",
+      "value": [0.901961, 0.792157, 0.690196, 0.792157]
+    },
+    {
+      "key": "xor deep destination 90 single clip",
+      "kind": "sample",
+      "value": [0.901961, 0.792157, 0.690196, 0.792157]
+    },
+    {
+      "key": "xor deep destination 90 tiled clip",
+      "kind": "sample",
+      "value": [0.901961, 0.682353, 0.0, 0.682353]
+    },
+    {
+      "key": "color deep destination 40 single rectangle",
+      "kind": "sample",
+      "value": [0.4, 0.470588, 0.541176, 0.470588]
+    },
+    {
+      "key": "color deep destination 40 single clip",
+      "kind": "sample",
+      "value": [0.4, 0.470588, 0.541176, 0.470588]
+    },
+    {
+      "key": "color deep destination 40 tiled clip",
+      "kind": "sample",
+      "value": [0.4, 0.356863, 0.235294, 0.356863]
+    },
+    {
+      "key": "color deep destination 90 single rectangle",
+      "kind": "sample",
+      "value": [0.901961, 0.909804, 0.921569, 0.909804]
+    },
+    {
+      "key": "color deep destination 90 single clip",
+      "kind": "sample",
+      "value": [0.901961, 0.909804, 0.921569, 0.909804]
+    },
+    {
+      "key": "color deep destination 90 tiled clip",
+      "kind": "sample",
+      "value": [0.901961, 0.737255, 0.235294, 0.737255]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b83ebf1095622ee0c270c739d5e301b09b9c9c0610f7814ecd3abdbc26aae70d"
+}

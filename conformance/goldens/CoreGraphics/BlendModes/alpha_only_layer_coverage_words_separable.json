@@ -1,0 +1,2648 @@
+{
+  "probe": "CoreGraphics/BlendModes/alpha_only_layer_coverage_words_separable",
+  "records": [
+    {
+      "key": "multiply wide big last destination 25 single rectangle",
+      "kind": "sample",
+      "value": [0.25098, 0.305882, 0.364706, 0.305882]
+    },
+    {
+      "key": "multiply wide big last destination 25 single clip",
+      "kind": "sample",
+      "value": [0.25098, 0.305882, 0.364706, 0.305882]
+    },
+    {
+      "key": "multiply wide big last destination 25 tiled clip",
+      "kind": "sample",
+      "value": [0.25098, 0.227451, 0.156863, 0.227451]
+    },
+    {
+      "key": "multiply wide big last destination 75 single rectangle",
+      "kind": "sample",
+      "value": [0.74902, 0.768627, 0.788235, 0.768627]
+    },
+    {
+      "key": "multiply wide big last destination 75 single clip",
+      "kind": "sample",
+      "value": [0.74902, 0.768627, 0.788235, 0.768627]
+    },
+    {
+      "key": "multiply wide big last destination 75 tiled clip",
+      "kind": "sample",
+      "value": [0.74902, 0.6, 0.156863, 0.6]
+    },
+    {
+      "key": "screen wide big last destination 25 single rectangle",
+      "kind": "sample",
+      "value": [0.25098, 0.305882, 0.364706, 0.305882]
+    },
+    {
+      "key": "screen wide big last destination 25 single clip",
+      "kind": "sample",
+      "value": [0.25098, 0.305882, 0.364706, 0.305882]
+    },
+    {
+      "key": "screen wide big last destination 25 tiled clip",
+      "kind": "sample",
+      "value": [0.25098, 0.227451, 0.156863, 0.227451]
+    },
+    {
+      "key": "screen wide big last destination 75 single rectangle",
+      "kind": "sample",
+      "value": [0.74902, 0.768627, 0.788235, 0.768627]
+    },
+    {
+      "key": "screen wide big last destination 75 single clip",
+      "kind": "sample",
+      "value": [0.74902, 0.768627, 0.788235, 0.768627]
+    },
+    {
+      "key": "screen wide big last destination 75 tiled clip",
+      "kind": "sample",
+      "value": [0.74902, 0.6, 0.156863, 0.6]
+    },
+    {
+      "key": "overlay wide big last destination 25 single rectangle",
+      "kind": "sample",
+      "value": [0.25098, 0.305882, 0.364706, 0.305882]
+    },
+    {
+      "key": "overlay wide big last destination 25 single clip",
+      "kind": "sample",
+      "value": [0.25098, 0.305882, 0.364706, 0.305882]
+    },
+    {
+      "key": "overlay wide big last destination 25 tiled clip",
+      "kind": "sample",
+      "value": [0.25098, 0.227451, 0.156863, 0.227451]
+    },
+    {
+      "key": "overlay wide big last destination 75 single rectangle",
+      "kind": "sample",
+      "value": [0.74902, 0.768627, 0.788235, 0.768627]
+    },
+    {
+      "key": "overlay wide big last destination 75 single clip",
+      "kind": "sample",
+      "value": [0.74902, 0.768627, 0.788235, 0.768627]
+    },
+    {
+      "key": "overlay wide big last destination 75 tiled clip",
+      "kind": "sample",
+      "value": [0.74902, 0.6, 0.156863, 0.6]
+    },
+    {
+      "key": "darken wide big last destination 25 single rectangle",
+      "kind": "sample",
+      "value": [0.25098, 0.305882, 0.364706, 0.305882]
+    },
+    {
+      "key": "darken wide big last destination 25 single clip",
+      "kind": "sample",
+      "value": [0.25098, 0.305882, 0.364706, 0.305882]
+    },
+    {
+      "key": "darken wide big last destination 25 tiled clip",
+      "kind": "sample",
+      "value": [0.25098, 0.227451, 0.156863, 0.227451]
+    },
+    {
+      "key": "darken wide big last destination 75 single rectangle",
+      "kind": "sample",
+      "value": [0.74902, 0.768627, 0.788235, 0.768627]
+    },
+    {
+      "key": "darken wide big last destination 75 single clip",
+      "kind": "sample",
+      "value": [0.74902, 0.768627, 0.788235, 0.768627]
+    },
+    {
+      "key": "darken wide big last destination 75 tiled clip",
+      "kind": "sample",
+      "value": [0.74902, 0.6, 0.156863, 0.6]
+    },
+    {
+      "key": "lighten wide big last destination 25 single rectangle",
+      "kind": "sample",
+      "value": [0.25098, 0.305882, 0.364706, 0.305882]
+    },
+    {
+      "key": "lighten wide big last destination 25 single clip",
+      "kind": "sample",
+      "value": [0.25098, 0.305882, 0.364706, 0.305882]
+    },
+    {
+      "key": "lighten wide big last destination 25 tiled clip",
+      "kind": "sample",
+      "value": [0.25098, 0.227451, 0.156863, 0.227451]
+    },
+    {
+      "key": "lighten wide big last destination 75 single rectangle",
+      "kind": "sample",
+      "value": [0.74902, 0.768627, 0.788235, 0.768627]
+    },
+    {
+      "key": "lighten wide big last destination 75 single clip",
+      "kind": "sample",
+      "value": [0.74902, 0.768627, 0.788235, 0.768627]
+    },
+    {
+      "key": "lighten wide big last destination 75 tiled clip",
+      "kind": "sample",
+      "value": [0.74902, 0.6, 0.156863, 0.6]
+    },
+    {
+      "key": "colorDodge wide big last destination 25 single rectangle",
+      "kind": "sample",
+      "value": [0.25098, 0.305882, 0.364706, 0.305882]
+    },
+    {
+      "key": "colorDodge wide big last destination 25 single clip",
+      "kind": "sample",
+      "value": [0.25098, 0.305882, 0.364706, 0.305882]
+    },
+    {
+      "key": "colorDodge wide big last destination 25 tiled clip",
+      "kind": "sample",
+      "value": [0.25098, 0.227451, 0.156863, 0.227451]
+    },
+    {
+      "key": "colorDodge wide big last destination 75 single rectangle",
+      "kind": "sample",
+      "value": [0.74902, 0.768627, 0.788235, 0.768627]
+    },
+    {
+      "key": "colorDodge wide big last destination 75 single clip",
+      "kind": "sample",
+      "value": [0.74902, 0.768627, 0.788235, 0.768627]
+    },
+    {
+      "key": "colorDodge wide big last destination 75 tiled clip",
+      "kind": "sample",
+      "value": [0.74902, 0.6, 0.156863, 0.6]
+    },
+    {
+      "key": "colorBurn wide big last destination 25 single rectangle",
+      "kind": "sample",
+      "value": [0.25098, 0.305882, 0.364706, 0.305882]
+    },
+    {
+      "key": "colorBurn wide big last destination 25 single clip",
+      "kind": "sample",
+      "value": [0.25098, 0.305882, 0.364706, 0.305882]
+    },
+    {
+      "key": "colorBurn wide big last destination 25 tiled clip",
+      "kind": "sample",
+      "value": [0.25098, 0.227451, 0.156863, 0.227451]
+    },
+    {
+      "key": "colorBurn wide big last destination 75 single rectangle",
+      "kind": "sample",
+      "value": [0.74902, 0.768627, 0.788235, 0.768627]
+    },
+    {
+      "key": "colorBurn wide big last destination 75 single clip",
+      "kind": "sample",
+      "value": [0.74902, 0.768627, 0.788235, 0.768627]
+    },
+    {
+      "key": "colorBurn wide big last destination 75 tiled clip",
+      "kind": "sample",
+      "value": [0.74902, 0.6, 0.156863, 0.6]
+    },
+    {
+      "key": "softLight wide big last destination 25 single rectangle",
+      "kind": "sample",
+      "value": [0.25098, 0.305882, 0.364706, 0.305882]
+    },
+    {
+      "key": "softLight wide big last destination 25 single clip",
+      "kind": "sample",
+      "value": [0.25098, 0.305882, 0.364706, 0.305882]
+    },
+    {
+      "key": "softLight wide big last destination 25 tiled clip",
+      "kind": "sample",
+      "value": [0.25098, 0.227451, 0.156863, 0.227451]
+    },
+    {
+      "key": "softLight wide big last destination 75 single rectangle",
+      "kind": "sample",
+      "value": [0.74902, 0.768627, 0.788235, 0.768627]
+    },
+    {
+      "key": "softLight wide big last destination 75 single clip",
+      "kind": "sample",
+      "value": [0.74902, 0.768627, 0.788235, 0.768627]
+    },
+    {
+      "key": "softLight wide big last destination 75 tiled clip",
+      "kind": "sample",
+      "value": [0.74902, 0.6, 0.156863, 0.6]
+    },
+    {
+      "key": "hardLight wide big last destination 25 single rectangle",
+      "kind": "sample",
+      "value": [0.25098, 0.305882, 0.364706, 0.305882]
+    },
+    {
+      "key": "hardLight wide big last destination 25 single clip",
+      "kind": "sample",
+      "value": [0.25098, 0.305882, 0.364706, 0.305882]
+    },
+    {
+      "key": "hardLight wide big last destination 25 tiled clip",
+      "kind": "sample",
+      "value": [0.25098, 0.227451, 0.156863, 0.227451]
+    },
+    {
+      "key": "hardLight wide big last destination 75 single rectangle",
+      "kind": "sample",
+      "value": [0.74902, 0.768627, 0.788235, 0.768627]
+    },
+    {
+      "key": "hardLight wide big last destination 75 single clip",
+      "kind": "sample",
+      "value": [0.74902, 0.768627, 0.788235, 0.768627]
+    },
+    {
+      "key": "hardLight wide big last destination 75 tiled clip",
+      "kind": "sample",
+      "value": [0.74902, 0.6, 0.156863, 0.6]
+    },
+    {
+      "key": "difference wide big last destination 25 single rectangle",
+      "kind": "sample",
+      "value": [0.25098, 0.305882, 0.364706, 0.305882]
+    },
+    {
+      "key": "difference wide big last destination 25 single clip",
+      "kind": "sample",
+      "value": [0.25098, 0.305882, 0.364706, 0.305882]
+    },
+    {
+      "key": "difference wide big last destination 25 tiled clip",
+      "kind": "sample",
+      "value": [0.25098, 0.227451, 0.156863, 0.227451]
+    },
+    {
+      "key": "difference wide big last destination 75 single rectangle",
+      "kind": "sample",
+      "value": [0.74902, 0.768627, 0.788235, 0.768627]
+    },
+    {
+      "key": "difference wide big last destination 75 single clip",
+      "kind": "sample",
+      "value": [0.74902, 0.768627, 0.788235, 0.768627]
+    },
+    {
+      "key": "difference wide big last destination 75 tiled clip",
+      "kind": "sample",
+      "value": [0.74902, 0.6, 0.156863, 0.6]
+    },
+    {
+      "key": "exclusion wide big last destination 25 single rectangle",
+      "kind": "sample",
+      "value": [0.25098, 0.305882, 0.364706, 0.305882]
+    },
+    {
+      "key": "exclusion wide big last destination 25 single clip",
+      "kind": "sample",
+      "value": [0.25098, 0.305882, 0.364706, 0.305882]
+    },
+    {
+      "key": "exclusion wide big last destination 25 tiled clip",
+      "kind": "sample",
+      "value": [0.25098, 0.227451, 0.156863, 0.227451]
+    },
+    {
+      "key": "exclusion wide big last destination 75 single rectangle",
+      "kind": "sample",
+      "value": [0.74902, 0.768627, 0.788235, 0.768627]
+    },
+    {
+      "key": "exclusion wide big last destination 75 single clip",
+      "kind": "sample",
+      "value": [0.74902, 0.768627, 0.788235, 0.768627]
+    },
+    {
+      "key": "exclusion wide big last destination 75 tiled clip",
+      "kind": "sample",
+      "value": [0.74902, 0.6, 0.156863, 0.6]
+    },
+    {
+      "key": "multiply wide little last destination 25 single rectangle",
+      "kind": "sample",
+      "value": [0.25098, 0.305882, 0.364706, 0.305882]
+    },
+    {
+      "key": "multiply wide little last destination 25 single clip",
+      "kind": "sample",
+      "value": [0.25098, 0.305882, 0.364706, 0.305882]
+    },
+    {
+      "key": "multiply wide little last destination 25 tiled clip",
+      "kind": "sample",
+      "value": [0.25098, 0.227451, 0.156863, 0.227451]
+    },
+    {
+      "key": "multiply wide little last destination 75 single rectangle",
+      "kind": "sample",
+      "value": [0.74902, 0.768627, 0.788235, 0.768627]
+    },
+    {
+      "key": "multiply wide little last destination 75 single clip",
+      "kind": "sample",
+      "value": [0.74902, 0.768627, 0.788235, 0.768627]
+    },
+    {
+      "key": "multiply wide little last destination 75 tiled clip",
+      "kind": "sample",
+      "value": [0.74902, 0.6, 0.156863, 0.6]
+    },
+    {
+      "key": "screen wide little last destination 25 single rectangle",
+      "kind": "sample",
+      "value": [0.25098, 0.305882, 0.364706, 0.305882]
+    },
+    {
+      "key": "screen wide little last destination 25 single clip",
+      "kind": "sample",
+      "value": [0.25098, 0.305882, 0.364706, 0.305882]
+    },
+    {
+      "key": "screen wide little last destination 25 tiled clip",
+      "kind": "sample",
+      "value": [0.25098, 0.227451, 0.156863, 0.227451]
+    },
+    {
+      "key": "screen wide little last destination 75 single rectangle",
+      "kind": "sample",
+      "value": [0.74902, 0.768627, 0.788235, 0.768627]
+    },
+    {
+      "key": "screen wide little last destination 75 single clip",
+      "kind": "sample",
+      "value": [0.74902, 0.768627, 0.788235, 0.768627]
+    },
+    {
+      "key": "screen wide little last destination 75 tiled clip",
+      "kind": "sample",
+      "value": [0.74902, 0.6, 0.156863, 0.6]
+    },
+    {
+      "key": "overlay wide little last destination 25 single rectangle",
+      "kind": "sample",
+      "value": [0.25098, 0.305882, 0.364706, 0.305882]
+    },
+    {
+      "key": "overlay wide little last destination 25 single clip",
+      "kind": "sample",
+      "value": [0.25098, 0.305882, 0.364706, 0.305882]
+    },
+    {
+      "key": "overlay wide little last destination 25 tiled clip",
+      "kind": "sample",
+      "value": [0.25098, 0.227451, 0.156863, 0.227451]
+    },
+    {
+      "key": "overlay wide little last destination 75 single rectangle",
+      "kind": "sample",
+      "value": [0.74902, 0.768627, 0.788235, 0.768627]
+    },
+    {
+      "key": "overlay wide little last destination 75 single clip",
+      "kind": "sample",
+      "value": [0.74902, 0.768627, 0.788235, 0.768627]
+    },
+    {
+      "key": "overlay wide little last destination 75 tiled clip",
+      "kind": "sample",
+      "value": [0.74902, 0.6, 0.156863, 0.6]
+    },
+    {
+      "key": "darken wide little last destination 25 single rectangle",
+      "kind": "sample",
+      "value": [0.25098, 0.305882, 0.364706, 0.305882]
+    },
+    {
+      "key": "darken wide little last destination 25 single clip",
+      "kind": "sample",
+      "value": [0.25098, 0.305882, 0.364706, 0.305882]
+    },
+    {
+      "key": "darken wide little last destination 25 tiled clip",
+      "kind": "sample",
+      "value": [0.25098, 0.227451, 0.156863, 0.227451]
+    },
+    {
+      "key": "darken wide little last destination 75 single rectangle",
+      "kind": "sample",
+      "value": [0.74902, 0.768627, 0.788235, 0.768627]
+    },
+    {
+      "key": "darken wide little last destination 75 single clip",
+      "kind": "sample",
+      "value": [0.74902, 0.768627, 0.788235, 0.768627]
+    },
+    {
+      "key": "darken wide little last destination 75 tiled clip",
+      "kind": "sample",
+      "value": [0.74902, 0.6, 0.156863, 0.6]
+    },
+    {
+      "key": "lighten wide little last destination 25 single rectangle",
+      "kind": "sample",
+      "value": [0.25098, 0.305882, 0.364706, 0.305882]
+    },
+    {
+      "key": "lighten wide little last destination 25 single clip",
+      "kind": "sample",
+      "value": [0.25098, 0.305882, 0.364706, 0.305882]
+    },
+    {
+      "key": "lighten wide little last destination 25 tiled clip",
+      "kind": "sample",
+      "value": [0.25098, 0.227451, 0.156863, 0.227451]
+    },
+    {
+      "key": "lighten wide little last destination 75 single rectangle",
+      "kind": "sample",
+      "value": [0.74902, 0.768627, 0.788235, 0.768627]
+    },
+    {
+      "key": "lighten wide little last destination 75 single clip",
+      "kind": "sample",
+      "value": [0.74902, 0.768627, 0.788235, 0.768627]
+    },
+    {
+      "key": "lighten wide little last destination 75 tiled clip",
+      "kind": "sample",
+      "value": [0.74902, 0.6, 0.156863, 0.6]
+    },
+    {
+      "key": "colorDodge wide little last destination 25 single rectangle",
+      "kind": "sample",
+      "value": [0.25098, 0.305882, 0.364706, 0.305882]
+    },
+    {
+      "key": "colorDodge wide little last destination 25 single clip",
+      "kind": "sample",
+      "value": [0.25098, 0.305882, 0.364706, 0.305882]
+    },
+    {
+      "key": "colorDodge wide little last destination 25 tiled clip",
+      "kind": "sample",
+      "value": [0.25098, 0.227451, 0.156863, 0.227451]
+    },
+    {
+      "key": "colorDodge wide little last destination 75 single rectangle",
+      "kind": "sample",
+      "value": [0.74902, 0.768627, 0.788235, 0.768627]
+    },
+    {
+      "key": "colorDodge wide little last destination 75 single clip",
+      "kind": "sample",
+      "value": [0.74902, 0.768627, 0.788235, 0.768627]
+    },
+    {
+      "key": "colorDodge wide little last destination 75 tiled clip",
+      "kind": "sample",
+      "value": [0.74902, 0.6, 0.156863, 0.6]
+    },
+    {
+      "key": "colorBurn wide little last destination 25 single rectangle",
+      "kind": "sample",
+      "value": [0.25098, 0.305882, 0.364706, 0.305882]
+    },
+    {
+      "key": "colorBurn wide little last destination 25 single clip",
+      "kind": "sample",
+      "value": [0.25098, 0.305882, 0.364706, 0.305882]
+    },
+    {
+      "key": "colorBurn wide little last destination 25 tiled clip",
+      "kind": "sample",
+      "value": [0.25098, 0.227451, 0.156863, 0.227451]
+    },
+    {
+      "key": "colorBurn wide little last destination 75 single rectangle",
+      "kind": "sample",
+      "value": [0.74902, 0.768627, 0.788235, 0.768627]
+    },
+    {
+      "key": "colorBurn wide little last destination 75 single clip",
+      "kind": "sample",
+      "value": [0.74902, 0.768627, 0.788235, 0.768627]
+    },
+    {
+      "key": "colorBurn wide little last destination 75 tiled clip",
+      "kind": "sample",
+      "value": [0.74902, 0.6, 0.156863, 0.6]
+    },
+    {
+      "key": "softLight wide little last destination 25 single rectangle",
+      "kind": "sample",
+      "value": [0.25098, 0.305882, 0.364706, 0.305882]
+    },
+    {
+      "key": "softLight wide little last destination 25 single clip",
+      "kind": "sample",
+      "value": [0.25098, 0.305882, 0.364706, 0.305882]
+    },
+    {
+      "key": "softLight wide little last destination 25 tiled clip",
+      "kind": "sample",
+      "value": [0.25098, 0.227451, 0.156863, 0.227451]
+    },
+    {
+      "key": "softLight wide little last destination 75 single rectangle",
+      "kind": "sample",
+      "value": [0.74902, 0.768627, 0.788235, 0.768627]
+    },
+    {
+      "key": "softLight wide little last destination 75 single clip",
+      "kind": "sample",
+      "value": [0.74902, 0.768627, 0.788235, 0.768627]
+    },
+    {
+      "key": "softLight wide little last destination 75 tiled clip",
+      "kind": "sample",
+      "value": [0.74902, 0.6, 0.156863, 0.6]
+    },
+    {
+      "key": "hardLight wide little last destination 25 single rectangle",
+      "kind": "sample",
+      "value": [0.25098, 0.305882, 0.364706, 0.305882]
+    },
+    {
+      "key": "hardLight wide little last destination 25 single clip",
+      "kind": "sample",
+      "value": [0.25098, 0.305882, 0.364706, 0.305882]
+    },
+    {
+      "key": "hardLight wide little last destination 25 tiled clip",
+      "kind": "sample",
+      "value": [0.25098, 0.227451, 0.156863, 0.227451]
+    },
+    {
+      "key": "hardLight wide little last destination 75 single rectangle",
+      "kind": "sample",
+      "value": [0.74902, 0.768627, 0.788235, 0.768627]
+    },
+    {
+      "key": "hardLight wide little last destination 75 single clip",
+      "kind": "sample",
+      "value": [0.74902, 0.768627, 0.788235, 0.768627]
+    },
+    {
+      "key": "hardLight wide little last destination 75 tiled clip",
+      "kind": "sample",
+      "value": [0.74902, 0.6, 0.156863, 0.6]
+    },
+    {
+      "key": "difference wide little last destination 25 single rectangle",
+      "kind": "sample",
+      "value": [0.25098, 0.305882, 0.364706, 0.305882]
+    },
+    {
+      "key": "difference wide little last destination 25 single clip",
+      "kind": "sample",
+      "value": [0.25098, 0.305882, 0.364706, 0.305882]
+    },
+    {
+      "key": "difference wide little last destination 25 tiled clip",
+      "kind": "sample",
+      "value": [0.25098, 0.227451, 0.156863, 0.227451]
+    },
+    {
+      "key": "difference wide little last destination 75 single rectangle",
+      "kind": "sample",
+      "value": [0.74902, 0.768627, 0.788235, 0.768627]
+    },
+    {
+      "key": "difference wide little last destination 75 single clip",
+      "kind": "sample",
+      "value": [0.74902, 0.768627, 0.788235, 0.768627]
+    },
+    {
+      "key": "difference wide little last destination 75 tiled clip",
+      "kind": "sample",
+      "value": [0.74902, 0.6, 0.156863, 0.6]
+    },
+    {
+      "key": "exclusion wide little last destination 25 single rectangle",
+      "kind": "sample",
+      "value": [0.25098, 0.305882, 0.364706, 0.305882]
+    },
+    {
+      "key": "exclusion wide little last destination 25 single clip",
+      "kind": "sample",
+      "value": [0.25098, 0.305882, 0.364706, 0.305882]
+    },
+    {
+      "key": "exclusion wide little last destination 25 tiled clip",
+      "kind": "sample",
+      "value": [0.25098, 0.227451, 0.156863, 0.227451]
+    },
+    {
+      "key": "exclusion wide little last destination 75 single rectangle",
+      "kind": "sample",
+      "value": [0.74902, 0.768627, 0.788235, 0.768627]
+    },
+    {
+      "key": "exclusion wide little last destination 75 single clip",
+      "kind": "sample",
+      "value": [0.74902, 0.768627, 0.788235, 0.768627]
+    },
+    {
+      "key": "exclusion wide little last destination 75 tiled clip",
+      "kind": "sample",
+      "value": [0.74902, 0.6, 0.156863, 0.6]
+    },
+    {
+      "key": "multiply wide big straight destination 25 single rectangle",
+      "kind": "sample",
+      "value": [0.25098, 0.572549, 0.894118, 0.572549]
+    },
+    {
+      "key": "multiply wide big straight destination 25 single clip",
+      "kind": "sample",
+      "value": [0.25098, 0.572549, 0.894118, 0.572549]
+    },
+    {
+      "key": "multiply wide big straight destination 25 tiled clip",
+      "kind": "sample",
+      "value": [0.25098, 0.4, 0.862745, 0.4]
+    },
+    {
+      "key": "multiply wide big straight destination 75 single rectangle",
+      "kind": "sample",
+      "value": [0.74902, 0.854902, 0.964706, 0.854902]
+    },
+    {
+      "key": "multiply wide big straight destination 75 single clip",
+      "kind": "sample",
+      "value": [0.74902, 0.854902, 0.964706, 0.854902]
+    },
+    {
+      "key": "multiply wide big straight destination 75 tiled clip",
+      "kind": "sample",
+      "value": [0.74902, 0.776471, 0.862745, 0.776471]
+    },
+    {
+      "key": "screen wide big straight destination 25 single rectangle",
+      "kind": "sample",
+      "value": [0.25098, 0.572549, 0.894118, 0.572549]
+    },
+    {
+      "key": "screen wide big straight destination 25 single clip",
+      "kind": "sample",
+      "value": [0.25098, 0.572549, 0.894118, 0.572549]
+    },
+    {
+      "key": "screen wide big straight destination 25 tiled clip",
+      "kind": "sample",
+      "value": [0.25098, 0.4, 0.862745, 0.4]
+    },
+    {
+      "key": "screen wide big straight destination 75 single rectangle",
+      "kind": "sample",
+      "value": [0.74902, 0.854902, 0.964706, 0.854902]
+    },
+    {
+      "key": "screen wide big straight destination 75 single clip",
+      "kind": "sample",
+      "value": [0.74902, 0.854902, 0.964706, 0.854902]
+    },
+    {
+      "key": "screen wide big straight destination 75 tiled clip",
+      "kind": "sample",
+      "value": [0.74902, 0.776471, 0.862745, 0.776471]
+    },
+    {
+      "key": "overlay wide big straight destination 25 single rectangle",
+      "kind": "sample",
+      "value": [0.25098, 0.572549, 0.894118, 0.572549]
+    },
+    {
+      "key": "overlay wide big straight destination 25 single clip",
+      "kind": "sample",
+      "value": [0.25098, 0.572549, 0.894118, 0.572549]
+    },
+    {
+      "key": "overlay wide big straight destination 25 tiled clip",
+      "kind": "sample",
+      "value": [0.25098, 0.4, 0.862745, 0.4]
+    },
+    {
+      "key": "overlay wide big straight destination 75 single rectangle",
+      "kind": "sample",
+      "value": [0.74902, 0.854902, 0.964706, 0.854902]
+    },
+    {
+      "key": "overlay wide big straight destination 75 single clip",
+      "kind": "sample",
+      "value": [0.74902, 0.854902, 0.964706, 0.854902]
+    },
+    {
+      "key": "overlay wide big straight destination 75 tiled clip",
+      "kind": "sample",
+      "value": [0.74902, 0.776471, 0.862745, 0.776471]
+    },
+    {
+      "key": "darken wide big straight destination 25 single rectangle",
+      "kind": "sample",
+      "value": [0.25098, 0.572549, 0.894118, 0.572549]
+    },
+    {
+      "key": "darken wide big straight destination 25 single clip",
+      "kind": "sample",
+      "value": [0.25098, 0.572549, 0.894118, 0.572549]
+    },
+    {
+      "key": "darken wide big straight destination 25 tiled clip",
+      "kind": "sample",
+      "value": [0.25098, 0.4, 0.862745, 0.4]
+    },
+    {
+      "key": "darken wide big straight destination 75 single rectangle",
+      "kind": "sample",
+      "value": [0.74902, 0.854902, 0.964706, 0.854902]
+    },
+    {
+      "key": "darken wide big straight destination 75 single clip",
+      "kind": "sample",
+      "value": [0.74902, 0.854902, 0.964706, 0.854902]
+    },
+    {
+      "key": "darken wide big straight destination 75 tiled clip",
+      "kind": "sample",
+      "value": [0.74902, 0.776471, 0.862745, 0.776471]
+    },
+    {
+      "key": "lighten wide big straight destination 25 single rectangle",
+      "kind": "sample",
+      "value": [0.25098, 0.572549, 0.894118, 0.572549]
+    },
+    {
+      "key": "lighten wide big straight destination 25 single clip",
+      "kind": "sample",
+      "value": [0.25098, 0.572549, 0.894118, 0.572549]
+    },
+    {
+      "key": "lighten wide big straight destination 25 tiled clip",
+      "kind": "sample",
+      "value": [0.25098, 0.4, 0.862745, 0.4]
+    },
+    {
+      "key": "lighten wide big straight destination 75 single rectangle",
+      "kind": "sample",
+      "value": [0.74902, 0.854902, 0.964706, 0.854902]
+    },
+    {
+      "key": "lighten wide big straight destination 75 single clip",
+      "kind": "sample",
+      "value": [0.74902, 0.854902, 0.964706, 0.854902]
+    },
+    {
+      "key": "lighten wide big straight destination 75 tiled clip",
+      "kind": "sample",
+      "value": [0.74902, 0.776471, 0.862745, 0.776471]
+    },
+    {
+      "key": "colorDodge wide big straight destination 25 single rectangle",
+      "kind": "sample",
+      "value": [0.25098, 0.572549, 0.894118, 0.572549]
+    },
+    {
+      "key": "colorDodge wide big straight destination 25 single clip",
+      "kind": "sample",
+      "value": [0.25098, 0.572549, 0.894118, 0.572549]
+    },
+    {
+      "key": "colorDodge wide big straight destination 25 tiled clip",
+      "kind": "sample",
+      "value": [0.25098, 0.4, 0.862745, 0.4]
+    },
+    {
+      "key": "colorDodge wide big straight destination 75 single rectangle",
+      "kind": "sample",
+      "value": [0.74902, 0.854902, 0.964706, 0.854902]
+    },
+    {
+      "key": "colorDodge wide big straight destination 75 single clip",
+      "kind": "sample",
+      "value": [0.74902, 0.854902, 0.964706, 0.854902]
+    },
+    {
+      "key": "colorDodge wide big straight destination 75 tiled clip",
+      "kind": "sample",
+      "value": [0.74902, 0.776471, 0.862745, 0.776471]
+    },
+    {
+      "key": "colorBurn wide big straight destination 25 single rectangle",
+      "kind": "sample",
+      "value": [0.25098, 0.572549, 0.894118, 0.572549]
+    },
+    {
+      "key": "colorBurn wide big straight destination 25 single clip",
+      "kind": "sample",
+      "value": [0.25098, 0.572549, 0.894118, 0.572549]
+    },
+    {
+      "key": "colorBurn wide big straight destination 25 tiled clip",
+      "kind": "sample",
+      "value": [0.25098, 0.4, 0.862745, 0.4]
+    },
+    {
+      "key": "colorBurn wide big straight destination 75 single rectangle",
+      "kind": "sample",
+      "value": [0.74902, 0.854902, 0.964706, 0.854902]
+    },
+    {
+      "key": "colorBurn wide big straight destination 75 single clip",
+      "kind": "sample",
+      "value": [0.74902, 0.854902, 0.964706, 0.854902]
+    },
+    {
+      "key": "colorBurn wide big straight destination 75 tiled clip",
+      "kind": "sample",
+      "value": [0.74902, 0.776471, 0.862745, 0.776471]
+    },
+    {
+      "key": "softLight wide big straight destination 25 single rectangle",
+      "kind": "sample",
+      "value": [0.25098, 0.572549, 0.894118, 0.572549]
+    },
+    {
+      "key": "softLight wide big straight destination 25 single clip",
+      "kind": "sample",
+      "value": [0.25098, 0.572549, 0.894118, 0.572549]
+    },
+    {
+      "key": "softLight wide big straight destination 25 tiled clip",
+      "kind": "sample",
+      "value": [0.25098, 0.4, 0.862745, 0.4]
+    },
+    {
+      "key": "softLight wide big straight destination 75 single rectangle",
+      "kind": "sample",
+      "value": [0.74902, 0.854902, 0.964706, 0.854902]
+    },
+    {
+      "key": "softLight wide big straight destination 75 single clip",
+      "kind": "sample",
+      "value": [0.74902, 0.854902, 0.964706, 0.854902]
+    },
+    {
+      "key": "softLight wide big straight destination 75 tiled clip",
+      "kind": "sample",
+      "value": [0.74902, 0.776471, 0.862745, 0.776471]
+    },
+    {
+      "key": "hardLight wide big straight destination 25 single rectangle",
+      "kind": "sample",
+      "value": [0.25098, 0.572549, 0.894118, 0.572549]
+    },
+    {
+      "key": "hardLight wide big straight destination 25 single clip",
+      "kind": "sample",
+      "value": [0.25098, 0.572549, 0.894118, 0.572549]
+    },
+    {
+      "key": "hardLight wide big straight destination 25 tiled clip",
+      "kind": "sample",
+      "value": [0.25098, 0.4, 0.862745, 0.4]
+    },
+    {
+      "key": "hardLight wide big straight destination 75 single rectangle",
+      "kind": "sample",
+      "value": [0.74902, 0.854902, 0.964706, 0.854902]
+    },
+    {
+      "key": "hardLight wide big straight destination 75 single clip",
+      "kind": "sample",
+      "value": [0.74902, 0.854902, 0.964706, 0.854902]
+    },
+    {
+      "key": "hardLight wide big straight destination 75 tiled clip",
+      "kind": "sample",
+      "value": [0.74902, 0.776471, 0.862745, 0.776471]
+    },
+    {
+      "key": "difference wide big straight destination 25 single rectangle",
+      "kind": "sample",
+      "value": [0.25098, 0.572549, 0.894118, 0.572549]
+    },
+    {
+      "key": "difference wide big straight destination 25 single clip",
+      "kind": "sample",
+      "value": [0.25098, 0.572549, 0.894118, 0.572549]
+    },
+    {
+      "key": "difference wide big straight destination 25 tiled clip",
+      "kind": "sample",
+      "value": [0.25098, 0.4, 0.862745, 0.4]
+    },
+    {
+      "key": "difference wide big straight destination 75 single rectangle",
+      "kind": "sample",
+      "value": [0.74902, 0.854902, 0.964706, 0.854902]
+    },
+    {
+      "key": "difference wide big straight destination 75 single clip",
+      "kind": "sample",
+      "value": [0.74902, 0.854902, 0.964706, 0.854902]
+    },
+    {
+      "key": "difference wide big straight destination 75 tiled clip",
+      "kind": "sample",
+      "value": [0.74902, 0.776471, 0.862745, 0.776471]
+    },
+    {
+      "key": "exclusion wide big straight destination 25 single rectangle",
+      "kind": "sample",
+      "value": [0.25098, 0.572549, 0.894118, 0.572549]
+    },
+    {
+      "key": "exclusion wide big straight destination 25 single clip",
+      "kind": "sample",
+      "value": [0.25098, 0.572549, 0.894118, 0.572549]
+    },
+    {
+      "key": "exclusion wide big straight destination 25 tiled clip",
+      "kind": "sample",
+      "value": [0.25098, 0.4, 0.862745, 0.4]
+    },
+    {
+      "key": "exclusion wide big straight destination 75 single rectangle",
+      "kind": "sample",
+      "value": [0.74902, 0.854902, 0.964706, 0.854902]
+    },
+    {
+      "key": "exclusion wide big straight destination 75 single clip",
+      "kind": "sample",
+      "value": [0.74902, 0.854902, 0.964706, 0.854902]
+    },
+    {
+      "key": "exclusion wide big straight destination 75 tiled clip",
+      "kind": "sample",
+      "value": [0.74902, 0.776471, 0.862745, 0.776471]
+    },
+    {
+      "key": "multiply wide little straight destination 25 single rectangle",
+      "kind": "sample",
+      "value": [0.25098, 0.572549, 0.894118, 0.572549]
+    },
+    {
+      "key": "multiply wide little straight destination 25 single clip",
+      "kind": "sample",
+      "value": [0.25098, 0.572549, 0.894118, 0.572549]
+    },
+    {
+      "key": "multiply wide little straight destination 25 tiled clip",
+      "kind": "sample",
+      "value": [0.25098, 0.4, 0.862745, 0.4]
+    },
+    {
+      "key": "multiply wide little straight destination 75 single rectangle",
+      "kind": "sample",
+      "value": [0.74902, 0.854902, 0.964706, 0.854902]
+    },
+    {
+      "key": "multiply wide little straight destination 75 single clip",
+      "kind": "sample",
+      "value": [0.74902, 0.854902, 0.964706, 0.854902]
+    },
+    {
+      "key": "multiply wide little straight destination 75 tiled clip",
+      "kind": "sample",
+      "value": [0.74902, 0.776471, 0.862745, 0.776471]
+    },
+    {
+      "key": "screen wide little straight destination 25 single rectangle",
+      "kind": "sample",
+      "value": [0.25098, 0.572549, 0.894118, 0.572549]
+    },
+    {
+      "key": "screen wide little straight destination 25 single clip",
+      "kind": "sample",
+      "value": [0.25098, 0.572549, 0.894118, 0.572549]
+    },
+    {
+      "key": "screen wide little straight destination 25 tiled clip",
+      "kind": "sample",
+      "value": [0.25098, 0.4, 0.862745, 0.4]
+    },
+    {
+      "key": "screen wide little straight destination 75 single rectangle",
+      "kind": "sample",
+      "value": [0.74902, 0.854902, 0.964706, 0.854902]
+    },
+    {
+      "key": "screen wide little straight destination 75 single clip",
+      "kind": "sample",
+      "value": [0.74902, 0.854902, 0.964706, 0.854902]
+    },
+    {
+      "key": "screen wide little straight destination 75 tiled clip",
+      "kind": "sample",
+      "value": [0.74902, 0.776471, 0.862745, 0.776471]
+    },
+    {
+      "key": "overlay wide little straight destination 25 single rectangle",
+      "kind": "sample",
+      "value": [0.25098, 0.572549, 0.894118, 0.572549]
+    },
+    {
+      "key": "overlay wide little straight destination 25 single clip",
+      "kind": "sample",
+      "value": [0.25098, 0.572549, 0.894118, 0.572549]
+    },
+    {
+      "key": "overlay wide little straight destination 25 tiled clip",
+      "kind": "sample",
+      "value": [0.25098, 0.4, 0.862745, 0.4]
+    },
+    {
+      "key": "overlay wide little straight destination 75 single rectangle",
+      "kind": "sample",
+      "value": [0.74902, 0.854902, 0.964706, 0.854902]
+    },
+    {
+      "key": "overlay wide little straight destination 75 single clip",
+      "kind": "sample",
+      "value": [0.74902, 0.854902, 0.964706, 0.854902]
+    },
+    {
+      "key": "overlay wide little straight destination 75 tiled clip",
+      "kind": "sample",
+      "value": [0.74902, 0.776471, 0.862745, 0.776471]
+    },
+    {
+      "key": "darken wide little straight destination 25 single rectangle",
+      "kind": "sample",
+      "value": [0.25098, 0.572549, 0.894118, 0.572549]
+    },
+    {
+      "key": "darken wide little straight destination 25 single clip",
+      "kind": "sample",
+      "value": [0.25098, 0.572549, 0.894118, 0.572549]
+    },
+    {
+      "key": "darken wide little straight destination 25 tiled clip",
+      "kind": "sample",
+      "value": [0.25098, 0.4, 0.862745, 0.4]
+    },
+    {
+      "key": "darken wide little straight destination 75 single rectangle",
+      "kind": "sample",
+      "value": [0.74902, 0.854902, 0.964706, 0.854902]
+    },
+    {
+      "key": "darken wide little straight destination 75 single clip",
+      "kind": "sample",
+      "value": [0.74902, 0.854902, 0.964706, 0.854902]
+    },
+    {
+      "key": "darken wide little straight destination 75 tiled clip",
+      "kind": "sample",
+      "value": [0.74902, 0.776471, 0.862745, 0.776471]
+    },
+    {
+      "key": "lighten wide little straight destination 25 single rectangle",
+      "kind": "sample",
+      "value": [0.25098, 0.572549, 0.894118, 0.572549]
+    },
+    {
+      "key": "lighten wide little straight destination 25 single clip",
+      "kind": "sample",
+      "value": [0.25098, 0.572549, 0.894118, 0.572549]
+    },
+    {
+      "key": "lighten wide little straight destination 25 tiled clip",
+      "kind": "sample",
+      "value": [0.25098, 0.4, 0.862745, 0.4]
+    },
+    {
+      "key": "lighten wide little straight destination 75 single rectangle",
+      "kind": "sample",
+      "value": [0.74902, 0.854902, 0.964706, 0.854902]
+    },
+    {
+      "key": "lighten wide little straight destination 75 single clip",
+      "kind": "sample",
+      "value": [0.74902, 0.854902, 0.964706, 0.854902]
+    },
+    {
+      "key": "lighten wide little straight destination 75 tiled clip",
+      "kind": "sample",
+      "value": [0.74902, 0.776471, 0.862745, 0.776471]
+    },
+    {
+      "key": "colorDodge wide little straight destination 25 single rectangle",
+      "kind": "sample",
+      "value": [0.25098, 0.572549, 0.894118, 0.572549]
+    },
+    {
+      "key": "colorDodge wide little straight destination 25 single clip",
+      "kind": "sample",
+      "value": [0.25098, 0.572549, 0.894118, 0.572549]
+    },
+    {
+      "key": "colorDodge wide little straight destination 25 tiled clip",
+      "kind": "sample",
+      "value": [0.25098, 0.4, 0.862745, 0.4]
+    },
+    {
+      "key": "colorDodge wide little straight destination 75 single rectangle",
+      "kind": "sample",
+      "value": [0.74902, 0.854902, 0.964706, 0.854902]
+    },
+    {
+      "key": "colorDodge wide little straight destination 75 single clip",
+      "kind": "sample",
+      "value": [0.74902, 0.854902, 0.964706, 0.854902]
+    },
+    {
+      "key": "colorDodge wide little straight destination 75 tiled clip",
+      "kind": "sample",
+      "value": [0.74902, 0.776471, 0.862745, 0.776471]
+    },
+    {
+      "key": "colorBurn wide little straight destination 25 single rectangle",
+      "kind": "sample",
+      "value": [0.25098, 0.572549, 0.894118, 0.572549]
+    },
+    {
+      "key": "colorBurn wide little straight destination 25 single clip",
+      "kind": "sample",
+      "value": [0.25098, 0.572549, 0.894118, 0.572549]
+    },
+    {
+      "key": "colorBurn wide little straight destination 25 tiled clip",
+      "kind": "sample",
+      "value": [0.25098, 0.4, 0.862745, 0.4]
+    },
+    {
+      "key": "colorBurn wide little straight destination 75 single rectangle",
+      "kind": "sample",
+      "value": [0.74902, 0.854902, 0.964706, 0.854902]
+    },
+    {
+      "key": "colorBurn wide little straight destination 75 single clip",
+      "kind": "sample",
+      "value": [0.74902, 0.854902, 0.964706, 0.854902]
+    },
+    {
+      "key": "colorBurn wide little straight destination 75 tiled clip",
+      "kind": "sample",
+      "value": [0.74902, 0.776471, 0.862745, 0.776471]
+    },
+    {
+      "key": "softLight wide little straight destination 25 single rectangle",
+      "kind": "sample",
+      "value": [0.25098, 0.572549, 0.894118, 0.572549]
+    },
+    {
+      "key": "softLight wide little straight destination 25 single clip",
+      "kind": "sample",
+      "value": [0.25098, 0.572549, 0.894118, 0.572549]
+    },
+    {
+      "key": "softLight wide little straight destination 25 tiled clip",
+      "kind": "sample",
+      "value": [0.25098, 0.4, 0.862745, 0.4]
+    },
+    {
+      "key": "softLight wide little straight destination 75 single rectangle",
+      "kind": "sample",
+      "value": [0.74902, 0.854902, 0.964706, 0.854902]
+    },
+    {
+      "key": "softLight wide little straight destination 75 single clip",
+      "kind": "sample",
+      "value": [0.74902, 0.854902, 0.964706, 0.854902]
+    },
+    {
+      "key": "softLight wide little straight destination 75 tiled clip",
+      "kind": "sample",
+      "value": [0.74902, 0.776471, 0.862745, 0.776471]
+    },
+    {
+      "key": "hardLight wide little straight destination 25 single rectangle",
+      "kind": "sample",
+      "value": [0.25098, 0.572549, 0.894118, 0.572549]
+    },
+    {
+      "key": "hardLight wide little straight destination 25 single clip",
+      "kind": "sample",
+      "value": [0.25098, 0.572549, 0.894118, 0.572549]
+    },
+    {
+      "key": "hardLight wide little straight destination 25 tiled clip",
+      "kind": "sample",
+      "value": [0.25098, 0.4, 0.862745, 0.4]
+    },
+    {
+      "key": "hardLight wide little straight destination 75 single rectangle",
+      "kind": "sample",
+      "value": [0.74902, 0.854902, 0.964706, 0.854902]
+    },
+    {
+      "key": "hardLight wide little straight destination 75 single clip",
+      "kind": "sample",
+      "value": [0.74902, 0.854902, 0.964706, 0.854902]
+    },
+    {
+      "key": "hardLight wide little straight destination 75 tiled clip",
+      "kind": "sample",
+      "value": [0.74902, 0.776471, 0.862745, 0.776471]
+    },
+    {
+      "key": "difference wide little straight destination 25 single rectangle",
+      "kind": "sample",
+      "value": [0.25098, 0.572549, 0.894118, 0.572549]
+    },
+    {
+      "key": "difference wide little straight destination 25 single clip",
+      "kind": "sample",
+      "value": [0.25098, 0.572549, 0.894118, 0.572549]
+    },
+    {
+      "key": "difference wide little straight destination 25 tiled clip",
+      "kind": "sample",
+      "value": [0.25098, 0.4, 0.862745, 0.4]
+    },
+    {
+      "key": "difference wide little straight destination 75 single rectangle",
+      "kind": "sample",
+      "value": [0.74902, 0.854902, 0.964706, 0.854902]
+    },
+    {
+      "key": "difference wide little straight destination 75 single clip",
+      "kind": "sample",
+      "value": [0.74902, 0.854902, 0.964706, 0.854902]
+    },
+    {
+      "key": "difference wide little straight destination 75 tiled clip",
+      "kind": "sample",
+      "value": [0.74902, 0.776471, 0.862745, 0.776471]
+    },
+    {
+      "key": "exclusion wide little straight destination 25 single rectangle",
+      "kind": "sample",
+      "value": [0.25098, 0.572549, 0.894118, 0.572549]
+    },
+    {
+      "key": "exclusion wide little straight destination 25 single clip",
+      "kind": "sample",
+      "value": [0.25098, 0.572549, 0.894118, 0.572549]
+    },
+    {
+      "key": "exclusion wide little straight destination 25 tiled clip",
+      "kind": "sample",
+      "value": [0.25098, 0.4, 0.862745, 0.4]
+    },
+    {
+      "key": "exclusion wide little straight destination 75 single rectangle",
+      "kind": "sample",
+      "value": [0.74902, 0.854902, 0.964706, 0.854902]
+    },
+    {
+      "key": "exclusion wide little straight destination 75 single clip",
+      "kind": "sample",
+      "value": [0.74902, 0.854902, 0.964706, 0.854902]
+    },
+    {
+      "key": "exclusion wide little straight destination 75 tiled clip",
+      "kind": "sample",
+      "value": [0.74902, 0.776471, 0.862745, 0.776471]
+    },
+    {
+      "key": "multiply wide big first destination 25 single rectangle",
+      "kind": "sample",
+      "value": [0.25098, 0.25098, 0.25098, 0.25098]
+    },
+    {
+      "key": "multiply wide big first destination 25 single clip",
+      "kind": "sample",
+      "value": [0.25098, 0.25098, 0.25098, 0.25098]
+    },
+    {
+      "key": "multiply wide big first destination 25 tiled clip",
+      "kind": "sample",
+      "value": [0.25098, 0.25098, 0.25098, 0.25098]
+    },
+    {
+      "key": "multiply wide big first destination 75 single rectangle",
+      "kind": "sample",
+      "value": [0.74902, 0.74902, 0.74902, 0.74902]
+    },
+    {
+      "key": "multiply wide big first destination 75 single clip",
+      "kind": "sample",
+      "value": [0.74902, 0.74902, 0.74902, 0.74902]
+    },
+    {
+      "key": "multiply wide big first destination 75 tiled clip",
+      "kind": "sample",
+      "value": [0.74902, 0.74902, 0.74902, 0.74902]
+    },
+    {
+      "key": "screen wide big first destination 25 single rectangle",
+      "kind": "sample",
+      "value": [0.25098, 0.25098, 0.25098, 0.25098]
+    },
+    {
+      "key": "screen wide big first destination 25 single clip",
+      "kind": "sample",
+      "value": [0.25098, 0.25098, 0.25098, 0.25098]
+    },
+    {
+      "key": "screen wide big first destination 25 tiled clip",
+      "kind": "sample",
+      "value": [0.25098, 0.25098, 0.25098, 0.25098]
+    },
+    {
+      "key": "screen wide big first destination 75 single rectangle",
+      "kind": "sample",
+      "value": [0.74902, 0.74902, 0.74902, 0.74902]
+    },
+    {
+      "key": "screen wide big first destination 75 single clip",
+      "kind": "sample",
+      "value": [0.74902, 0.74902, 0.74902, 0.74902]
+    },
+    {
+      "key": "screen wide big first destination 75 tiled clip",
+      "kind": "sample",
+      "value": [0.74902, 0.74902, 0.74902, 0.74902]
+    },
+    {
+      "key": "overlay wide big first destination 25 single rectangle",
+      "kind": "sample",
+      "value": [0.25098, 0.25098, 0.25098, 0.25098]
+    },
+    {
+      "key": "overlay wide big first destination 25 single clip",
+      "kind": "sample",
+      "value": [0.25098, 0.25098, 0.25098, 0.25098]
+    },
+    {
+      "key": "overlay wide big first destination 25 tiled clip",
+      "kind": "sample",
+      "value": [0.25098, 0.25098, 0.25098, 0.25098]
+    },
+    {
+      "key": "overlay wide big first destination 75 single rectangle",
+      "kind": "sample",
+      "value": [0.74902, 0.74902, 0.74902, 0.74902]
+    },
+    {
+      "key": "overlay wide big first destination 75 single clip",
+      "kind": "sample",
+      "value": [0.74902, 0.74902, 0.74902, 0.74902]
+    },
+    {
+      "key": "overlay wide big first destination 75 tiled clip",
+      "kind": "sample",
+      "value": [0.74902, 0.74902, 0.74902, 0.74902]
+    },
+    {
+      "key": "darken wide big first destination 25 single rectangle",
+      "kind": "sample",
+      "value": [0.25098, 0.25098, 0.25098, 0.25098]
+    },
+    {
+      "key": "darken wide big first destination 25 single clip",
+      "kind": "sample",
+      "value": [0.25098, 0.25098, 0.25098, 0.25098]
+    },
+    {
+      "key": "darken wide big first destination 25 tiled clip",
+      "kind": "sample",
+      "value": [0.25098, 0.25098, 0.25098, 0.25098]
+    },
+    {
+      "key": "darken wide big first destination 75 single rectangle",
+      "kind": "sample",
+      "value": [0.74902, 0.74902, 0.74902, 0.74902]
+    },
+    {
+      "key": "darken wide big first destination 75 single clip",
+      "kind": "sample",
+      "value": [0.74902, 0.74902, 0.74902, 0.74902]
+    },
+    {
+      "key": "darken wide big first destination 75 tiled clip",
+      "kind": "sample",
+      "value": [0.74902, 0.74902, 0.74902, 0.74902]
+    },
+    {
+      "key": "lighten wide big first destination 25 single rectangle",
+      "kind": "sample",
+      "value": [0.25098, 0.25098, 0.25098, 0.25098]
+    },
+    {
+      "key": "lighten wide big first destination 25 single clip",
+      "kind": "sample",
+      "value": [0.25098, 0.25098, 0.25098, 0.25098]
+    },
+    {
+      "key": "lighten wide big first destination 25 tiled clip",
+      "kind": "sample",
+      "value": [0.25098, 0.25098, 0.25098, 0.25098]
+    },
+    {
+      "key": "lighten wide big first destination 75 single rectangle",
+      "kind": "sample",
+      "value": [0.74902, 0.74902, 0.74902, 0.74902]
+    },
+    {
+      "key": "lighten wide big first destination 75 single clip",
+      "kind": "sample",
+      "value": [0.74902, 0.74902, 0.74902, 0.74902]
+    },
+    {
+      "key": "lighten wide big first destination 75 tiled clip",
+      "kind": "sample",
+      "value": [0.74902, 0.74902, 0.74902, 0.74902]
+    },
+    {
+      "key": "colorDodge wide big first destination 25 single rectangle",
+      "kind": "sample",
+      "value": [0.25098, 0.25098, 0.25098, 0.25098]
+    },
+    {
+      "key": "colorDodge wide big first destination 25 single clip",
+      "kind": "sample",
+      "value": [0.25098, 0.25098, 0.25098, 0.25098]
+    },
+    {
+      "key": "colorDodge wide big first destination 25 tiled clip",
+      "kind": "sample",
+      "value": [0.25098, 0.25098, 0.25098, 0.25098]
+    },
+    {
+      "key": "colorDodge wide big first destination 75 single rectangle",
+      "kind": "sample",
+      "value": [0.74902, 0.74902, 0.74902, 0.74902]
+    },
+    {
+      "key": "colorDodge wide big first destination 75 single clip",
+      "kind": "sample",
+      "value": [0.74902, 0.74902, 0.74902, 0.74902]
+    },
+    {
+      "key": "colorDodge wide big first destination 75 tiled clip",
+      "kind": "sample",
+      "value": [0.74902, 0.74902, 0.74902, 0.74902]
+    },
+    {
+      "key": "colorBurn wide big first destination 25 single rectangle",
+      "kind": "sample",
+      "value": [0.25098, 0.25098, 0.25098, 0.25098]
+    },
+    {
+      "key": "colorBurn wide big first destination 25 single clip",
+      "kind": "sample",
+      "value": [0.25098, 0.25098, 0.25098, 0.25098]
+    },
+    {
+      "key": "colorBurn wide big first destination 25 tiled clip",
+      "kind": "sample",
+      "value": [0.25098, 0.25098, 0.25098, 0.25098]
+    },
+    {
+      "key": "colorBurn wide big first destination 75 single rectangle",
+      "kind": "sample",
+      "value": [0.74902, 0.74902, 0.74902, 0.74902]
+    },
+    {
+      "key": "colorBurn wide big first destination 75 single clip",
+      "kind": "sample",
+      "value": [0.74902, 0.74902, 0.74902, 0.74902]
+    },
+    {
+      "key": "colorBurn wide big first destination 75 tiled clip",
+      "kind": "sample",
+      "value": [0.74902, 0.74902, 0.74902, 0.74902]
+    },
+    {
+      "key": "softLight wide big first destination 25 single rectangle",
+      "kind": "sample",
+      "value": [0.25098, 0.25098, 0.25098, 0.25098]
+    },
+    {
+      "key": "softLight wide big first destination 25 single clip",
+      "kind": "sample",
+      "value": [0.25098, 0.25098, 0.25098, 0.25098]
+    },
+    {
+      "key": "softLight wide big first destination 25 tiled clip",
+      "kind": "sample",
+      "value": [0.25098, 0.25098, 0.25098, 0.25098]
+    },
+    {
+      "key": "softLight wide big first destination 75 single rectangle",
+      "kind": "sample",
+      "value": [0.74902, 0.74902, 0.74902, 0.74902]
+    },
+    {
+      "key": "softLight wide big first destination 75 single clip",
+      "kind": "sample",
+      "value": [0.74902, 0.74902, 0.74902, 0.74902]
+    },
+    {
+      "key": "softLight wide big first destination 75 tiled clip",
+      "kind": "sample",
+      "value": [0.74902, 0.74902, 0.74902, 0.74902]
+    },
+    {
+      "key": "hardLight wide big first destination 25 single rectangle",
+      "kind": "sample",
+      "value": [0.25098, 0.25098, 0.25098, 0.25098]
+    },
+    {
+      "key": "hardLight wide big first destination 25 single clip",
+      "kind": "sample",
+      "value": [0.25098, 0.25098, 0.25098, 0.25098]
+    },
+    {
+      "key": "hardLight wide big first destination 25 tiled clip",
+      "kind": "sample",
+      "value": [0.25098, 0.25098, 0.25098, 0.25098]
+    },
+    {
+      "key": "hardLight wide big first destination 75 single rectangle",
+      "kind": "sample",
+      "value": [0.74902, 0.74902, 0.74902, 0.74902]
+    },
+    {
+      "key": "hardLight wide big first destination 75 single clip",
+      "kind": "sample",
+      "value": [0.74902, 0.74902, 0.74902, 0.74902]
+    },
+    {
+      "key": "hardLight wide big first destination 75 tiled clip",
+      "kind": "sample",
+      "value": [0.74902, 0.74902, 0.74902, 0.74902]
+    },
+    {
+      "key": "difference wide big first destination 25 single rectangle",
+      "kind": "sample",
+      "value": [0.25098, 0.25098, 0.25098, 0.25098]
+    },
+    {
+      "key": "difference wide big first destination 25 single clip",
+      "kind": "sample",
+      "value": [0.25098, 0.25098, 0.25098, 0.25098]
+    },
+    {
+      "key": "difference wide big first destination 25 tiled clip",
+      "kind": "sample",
+      "value": [0.25098, 0.25098, 0.25098, 0.25098]
+    },
+    {
+      "key": "difference wide big first destination 75 single rectangle",
+      "kind": "sample",
+      "value": [0.74902, 0.74902, 0.74902, 0.74902]
+    },
+    {
+      "key": "difference wide big first destination 75 single clip",
+      "kind": "sample",
+      "value": [0.74902, 0.74902, 0.74902, 0.74902]
+    },
+    {
+      "key": "difference wide big first destination 75 tiled clip",
+      "kind": "sample",
+      "value": [0.74902, 0.74902, 0.74902, 0.74902]
+    },
+    {
+      "key": "exclusion wide big first destination 25 single rectangle",
+      "kind": "sample",
+      "value": [0.25098, 0.25098, 0.25098, 0.25098]
+    },
+    {
+      "key": "exclusion wide big first destination 25 single clip",
+      "kind": "sample",
+      "value": [0.25098, 0.25098, 0.25098, 0.25098]
+    },
+    {
+      "key": "exclusion wide big first destination 25 tiled clip",
+      "kind": "sample",
+      "value": [0.25098, 0.25098, 0.25098, 0.25098]
+    },
+    {
+      "key": "exclusion wide big first destination 75 single rectangle",
+      "kind": "sample",
+      "value": [0.74902, 0.74902, 0.74902, 0.74902]
+    },
+    {
+      "key": "exclusion wide big first destination 75 single clip",
+      "kind": "sample",
+      "value": [0.74902, 0.74902, 0.74902, 0.74902]
+    },
+    {
+      "key": "exclusion wide big first destination 75 tiled clip",
+      "kind": "sample",
+      "value": [0.74902, 0.74902, 0.74902, 0.74902]
+    },
+    {
+      "key": "multiply wide little first destination 25 single rectangle",
+      "kind": "sample",
+      "value": [0.25098, 0.25098, 0.25098, 0.25098]
+    },
+    {
+      "key": "multiply wide little first destination 25 single clip",
+      "kind": "sample",
+      "value": [0.25098, 0.25098, 0.25098, 0.25098]
+    },
+    {
+      "key": "multiply wide little first destination 25 tiled clip",
+      "kind": "sample",
+      "value": [0.25098, 0.25098, 0.25098, 0.25098]
+    },
+    {
+      "key": "multiply wide little first destination 75 single rectangle",
+      "kind": "sample",
+      "value": [0.74902, 0.74902, 0.74902, 0.74902]
+    },
+    {
+      "key": "multiply wide little first destination 75 single clip",
+      "kind": "sample",
+      "value": [0.74902, 0.74902, 0.74902, 0.74902]
+    },
+    {
+      "key": "multiply wide little first destination 75 tiled clip",
+      "kind": "sample",
+      "value": [0.74902, 0.74902, 0.74902, 0.74902]
+    },
+    {
+      "key": "screen wide little first destination 25 single rectangle",
+      "kind": "sample",
+      "value": [0.25098, 0.25098, 0.25098, 0.25098]
+    },
+    {
+      "key": "screen wide little first destination 25 single clip",
+      "kind": "sample",
+      "value": [0.25098, 0.25098, 0.25098, 0.25098]
+    },
+    {
+      "key": "screen wide little first destination 25 tiled clip",
+      "kind": "sample",
+      "value": [0.25098, 0.25098, 0.25098, 0.25098]
+    },
+    {
+      "key": "screen wide little first destination 75 single rectangle",
+      "kind": "sample",
+      "value": [0.74902, 0.74902, 0.74902, 0.74902]
+    },
+    {
+      "key": "screen wide little first destination 75 single clip",
+      "kind": "sample",
+      "value": [0.74902, 0.74902, 0.74902, 0.74902]
+    },
+    {
+      "key": "screen wide little first destination 75 tiled clip",
+      "kind": "sample",
+      "value": [0.74902, 0.74902, 0.74902, 0.74902]
+    },
+    {
+      "key": "overlay wide little first destination 25 single rectangle",
+      "kind": "sample",
+      "value": [0.25098, 0.25098, 0.25098, 0.25098]
+    },
+    {
+      "key": "overlay wide little first destination 25 single clip",
+      "kind": "sample",
+      "value": [0.25098, 0.25098, 0.25098, 0.25098]
+    },
+    {
+      "key": "overlay wide little first destination 25 tiled clip",
+      "kind": "sample",
+      "value": [0.25098, 0.25098, 0.25098, 0.25098]
+    },
+    {
+      "key": "overlay wide little first destination 75 single rectangle",
+      "kind": "sample",
+      "value": [0.74902, 0.74902, 0.74902, 0.74902]
+    },
+    {
+      "key": "overlay wide little first destination 75 single clip",
+      "kind": "sample",
+      "value": [0.74902, 0.74902, 0.74902, 0.74902]
+    },
+    {
+      "key": "overlay wide little first destination 75 tiled clip",
+      "kind": "sample",
+      "value": [0.74902, 0.74902, 0.74902, 0.74902]
+    },
+    {
+      "key": "darken wide little first destination 25 single rectangle",
+      "kind": "sample",
+      "value": [0.25098, 0.25098, 0.25098, 0.25098]
+    },
+    {
+      "key": "darken wide little first destination 25 single clip",
+      "kind": "sample",
+      "value": [0.25098, 0.25098, 0.25098, 0.25098]
+    },
+    {
+      "key": "darken wide little first destination 25 tiled clip",
+      "kind": "sample",
+      "value": [0.25098, 0.25098, 0.25098, 0.25098]
+    },
+    {
+      "key": "darken wide little first destination 75 single rectangle",
+      "kind": "sample",
+      "value": [0.74902, 0.74902, 0.74902, 0.74902]
+    },
+    {
+      "key": "darken wide little first destination 75 single clip",
+      "kind": "sample",
+      "value": [0.74902, 0.74902, 0.74902, 0.74902]
+    },
+    {
+      "key": "darken wide little first destination 75 tiled clip",
+      "kind": "sample",
+      "value": [0.74902, 0.74902, 0.74902, 0.74902]
+    },
+    {
+      "key": "lighten wide little first destination 25 single rectangle",
+      "kind": "sample",
+      "value": [0.25098, 0.25098, 0.25098, 0.25098]
+    },
+    {
+      "key": "lighten wide little first destination 25 single clip",
+      "kind": "sample",
+      "value": [0.25098, 0.25098, 0.25098, 0.25098]
+    },
+    {
+      "key": "lighten wide little first destination 25 tiled clip",
+      "kind": "sample",
+      "value": [0.25098, 0.25098, 0.25098, 0.25098]
+    },
+    {
+      "key": "lighten wide little first destination 75 single rectangle",
+      "kind": "sample",
+      "value": [0.74902, 0.74902, 0.74902, 0.74902]
+    },
+    {
+      "key": "lighten wide little first destination 75 single clip",
+      "kind": "sample",
+      "value": [0.74902, 0.74902, 0.74902, 0.74902]
+    },
+    {
+      "key": "lighten wide little first destination 75 tiled clip",
+      "kind": "sample",
+      "value": [0.74902, 0.74902, 0.74902, 0.74902]
+    },
+    {
+      "key": "colorDodge wide little first destination 25 single rectangle",
+      "kind": "sample",
+      "value": [0.25098, 0.25098, 0.25098, 0.25098]
+    },
+    {
+      "key": "colorDodge wide little first destination 25 single clip",
+      "kind": "sample",
+      "value": [0.25098, 0.25098, 0.25098, 0.25098]
+    },
+    {
+      "key": "colorDodge wide little first destination 25 tiled clip",
+      "kind": "sample",
+      "value": [0.25098, 0.25098, 0.25098, 0.25098]
+    },
+    {
+      "key": "colorDodge wide little first destination 75 single rectangle",
+      "kind": "sample",
+      "value": [0.74902, 0.74902, 0.74902, 0.74902]
+    },
+    {
+      "key": "colorDodge wide little first destination 75 single clip",
+      "kind": "sample",
+      "value": [0.74902, 0.74902, 0.74902, 0.74902]
+    },
+    {
+      "key": "colorDodge wide little first destination 75 tiled clip",
+      "kind": "sample",
+      "value": [0.74902, 0.74902, 0.74902, 0.74902]
+    },
+    {
+      "key": "colorBurn wide little first destination 25 single rectangle",
+      "kind": "sample",
+      "value": [0.25098, 0.25098, 0.25098, 0.25098]
+    },
+    {
+      "key": "colorBurn wide little first destination 25 single clip",
+      "kind": "sample",
+      "value": [0.25098, 0.25098, 0.25098, 0.25098]
+    },
+    {
+      "key": "colorBurn wide little first destination 25 tiled clip",
+      "kind": "sample",
+      "value": [0.25098, 0.25098, 0.25098, 0.25098]
+    },
+    {
+      "key": "colorBurn wide little first destination 75 single rectangle",
+      "kind": "sample",
+      "value": [0.74902, 0.74902, 0.74902, 0.74902]
+    },
+    {
+      "key": "colorBurn wide little first destination 75 single clip",
+      "kind": "sample",
+      "value": [0.74902, 0.74902, 0.74902, 0.74902]
+    },
+    {
+      "key": "colorBurn wide little first destination 75 tiled clip",
+      "kind": "sample",
+      "value": [0.74902, 0.74902, 0.74902, 0.74902]
+    },
+    {
+      "key": "softLight wide little first destination 25 single rectangle",
+      "kind": "sample",
+      "value": [0.25098, 0.25098, 0.25098, 0.25098]
+    },
+    {
+      "key": "softLight wide little first destination 25 single clip",
+      "kind": "sample",
+      "value": [0.25098, 0.25098, 0.25098, 0.25098]
+    },
+    {
+      "key": "softLight wide little first destination 25 tiled clip",
+      "kind": "sample",
+      "value": [0.25098, 0.25098, 0.25098, 0.25098]
+    },
+    {
+      "key": "softLight wide little first destination 75 single rectangle",
+      "kind": "sample",
+      "value": [0.74902, 0.74902, 0.74902, 0.74902]
+    },
+    {
+      "key": "softLight wide little first destination 75 single clip",
+      "kind": "sample",
+      "value": [0.74902, 0.74902, 0.74902, 0.74902]
+    },
+    {
+      "key": "softLight wide little first destination 75 tiled clip",
+      "kind": "sample",
+      "value": [0.74902, 0.74902, 0.74902, 0.74902]
+    },
+    {
+      "key": "hardLight wide little first destination 25 single rectangle",
+      "kind": "sample",
+      "value": [0.25098, 0.25098, 0.25098, 0.25098]
+    },
+    {
+      "key": "hardLight wide little first destination 25 single clip",
+      "kind": "sample",
+      "value": [0.25098, 0.25098, 0.25098, 0.25098]
+    },
+    {
+      "key": "hardLight wide little first destination 25 tiled clip",
+      "kind": "sample",
+      "value": [0.25098, 0.25098, 0.25098, 0.25098]
+    },
+    {
+      "key": "hardLight wide little first destination 75 single rectangle",
+      "kind": "sample",
+      "value": [0.74902, 0.74902, 0.74902, 0.74902]
+    },
+    {
+      "key": "hardLight wide little first destination 75 single clip",
+      "kind": "sample",
+      "value": [0.74902, 0.74902, 0.74902, 0.74902]
+    },
+    {
+      "key": "hardLight wide little first destination 75 tiled clip",
+      "kind": "sample",
+      "value": [0.74902, 0.74902, 0.74902, 0.74902]
+    },
+    {
+      "key": "difference wide little first destination 25 single rectangle",
+      "kind": "sample",
+      "value": [0.25098, 0.25098, 0.25098, 0.25098]
+    },
+    {
+      "key": "difference wide little first destination 25 single clip",
+      "kind": "sample",
+      "value": [0.25098, 0.25098, 0.25098, 0.25098]
+    },
+    {
+      "key": "difference wide little first destination 25 tiled clip",
+      "kind": "sample",
+      "value": [0.25098, 0.25098, 0.25098, 0.25098]
+    },
+    {
+      "key": "difference wide little first destination 75 single rectangle",
+      "kind": "sample",
+      "value": [0.74902, 0.74902, 0.74902, 0.74902]
+    },
+    {
+      "key": "difference wide little first destination 75 single clip",
+      "kind": "sample",
+      "value": [0.74902, 0.74902, 0.74902, 0.74902]
+    },
+    {
+      "key": "difference wide little first destination 75 tiled clip",
+      "kind": "sample",
+      "value": [0.74902, 0.74902, 0.74902, 0.74902]
+    },
+    {
+      "key": "exclusion wide little first destination 25 single rectangle",
+      "kind": "sample",
+      "value": [0.25098, 0.25098, 0.25098, 0.25098]
+    },
+    {
+      "key": "exclusion wide little first destination 25 single clip",
+      "kind": "sample",
+      "value": [0.25098, 0.25098, 0.25098, 0.25098]
+    },
+    {
+      "key": "exclusion wide little first destination 25 tiled clip",
+      "kind": "sample",
+      "value": [0.25098, 0.25098, 0.25098, 0.25098]
+    },
+    {
+      "key": "exclusion wide little first destination 75 single rectangle",
+      "kind": "sample",
+      "value": [0.74902, 0.74902, 0.74902, 0.74902]
+    },
+    {
+      "key": "exclusion wide little first destination 75 single clip",
+      "kind": "sample",
+      "value": [0.74902, 0.74902, 0.74902, 0.74902]
+    },
+    {
+      "key": "exclusion wide little first destination 75 tiled clip",
+      "kind": "sample",
+      "value": [0.74902, 0.74902, 0.74902, 0.74902]
+    },
+    {
+      "key": "multiply wide big skip destination 25 single rectangle",
+      "kind": "sample",
+      "value": [0.25098, 0.623529, 1.0, 0.623529]
+    },
+    {
+      "key": "multiply wide big skip destination 25 single clip",
+      "kind": "sample",
+      "value": [0.25098, 0.623529, 1.0, 0.623529]
+    },
+    {
+      "key": "multiply wide big skip destination 25 tiled clip",
+      "kind": "sample",
+      "value": [0.25098, 0.435294, 1.0, 0.435294]
+    },
+    {
+      "key": "multiply wide big skip destination 75 single rectangle",
+      "kind": "sample",
+      "value": [0.74902, 0.870588, 1.0, 0.870588]
+    },
+    {
+      "key": "multiply wide big skip destination 75 single clip",
+      "kind": "sample",
+      "value": [0.74902, 0.870588, 1.0, 0.870588]
+    },
+    {
+      "key": "multiply wide big skip destination 75 tiled clip",
+      "kind": "sample",
+      "value": [0.74902, 0.807843, 1.0, 0.807843]
+    },
+    {
+      "key": "screen wide big skip destination 25 single rectangle",
+      "kind": "sample",
+      "value": [0.25098, 0.623529, 1.0, 0.623529]
+    },
+    {
+      "key": "screen wide big skip destination 25 single clip",
+      "kind": "sample",
+      "value": [0.25098, 0.623529, 1.0, 0.623529]
+    },
+    {
+      "key": "screen wide big skip destination 25 tiled clip",
+      "kind": "sample",
+      "value": [0.25098, 0.435294, 1.0, 0.435294]
+    },
+    {
+      "key": "screen wide big skip destination 75 single rectangle",
+      "kind": "sample",
+      "value": [0.74902, 0.870588, 1.0, 0.870588]
+    },
+    {
+      "key": "screen wide big skip destination 75 single clip",
+      "kind": "sample",
+      "value": [0.74902, 0.870588, 1.0, 0.870588]
+    },
+    {
+      "key": "screen wide big skip destination 75 tiled clip",
+      "kind": "sample",
+      "value": [0.74902, 0.807843, 1.0, 0.807843]
+    },
+    {
+      "key": "overlay wide big skip destination 25 single rectangle",
+      "kind": "sample",
+      "value": [0.25098, 0.623529, 1.0, 0.623529]
+    },
+    {
+      "key": "overlay wide big skip destination 25 single clip",
+      "kind": "sample",
+      "value": [0.25098, 0.623529, 1.0, 0.623529]
+    },
+    {
+      "key": "overlay wide big skip destination 25 tiled clip",
+      "kind": "sample",
+      "value": [0.25098, 0.435294, 1.0, 0.435294]
+    },
+    {
+      "key": "overlay wide big skip destination 75 single rectangle",
+      "kind": "sample",
+      "value": [0.74902, 0.870588, 1.0, 0.870588]
+    },
+    {
+      "key": "overlay wide big skip destination 75 single clip",
+      "kind": "sample",
+      "value": [0.74902, 0.870588, 1.0, 0.870588]
+    },
+    {
+      "key": "overlay wide big skip destination 75 tiled clip",
+      "kind": "sample",
+      "value": [0.74902, 0.807843, 1.0, 0.807843]
+    },
+    {
+      "key": "darken wide big skip destination 25 single rectangle",
+      "kind": "sample",
+      "value": [0.25098, 0.623529, 1.0, 0.623529]
+    },
+    {
+      "key": "darken wide big skip destination 25 single clip",
+      "kind": "sample",
+      "value": [0.25098, 0.623529, 1.0, 0.623529]
+    },
+    {
+      "key": "darken wide big skip destination 25 tiled clip",
+      "kind": "sample",
+      "value": [0.25098, 0.435294, 1.0, 0.435294]
+    },
+    {
+      "key": "darken wide big skip destination 75 single rectangle",
+      "kind": "sample",
+      "value": [0.74902, 0.870588, 1.0, 0.870588]
+    },
+    {
+      "key": "darken wide big skip destination 75 single clip",
+      "kind": "sample",
+      "value": [0.74902, 0.870588, 1.0, 0.870588]
+    },
+    {
+      "key": "darken wide big skip destination 75 tiled clip",
+      "kind": "sample",
+      "value": [0.74902, 0.807843, 1.0, 0.807843]
+    },
+    {
+      "key": "lighten wide big skip destination 25 single rectangle",
+      "kind": "sample",
+      "value": [0.25098, 0.623529, 1.0, 0.623529]
+    },
+    {
+      "key": "lighten wide big skip destination 25 single clip",
+      "kind": "sample",
+      "value": [0.25098, 0.623529, 1.0, 0.623529]
+    },
+    {
+      "key": "lighten wide big skip destination 25 tiled clip",
+      "kind": "sample",
+      "value": [0.25098, 0.435294, 1.0, 0.435294]
+    },
+    {
+      "key": "lighten wide big skip destination 75 single rectangle",
+      "kind": "sample",
+      "value": [0.74902, 0.870588, 1.0, 0.870588]
+    },
+    {
+      "key": "lighten wide big skip destination 75 single clip",
+      "kind": "sample",
+      "value": [0.74902, 0.870588, 1.0, 0.870588]
+    },
+    {
+      "key": "lighten wide big skip destination 75 tiled clip",
+      "kind": "sample",
+      "value": [0.74902, 0.807843, 1.0, 0.807843]
+    },
+    {
+      "key": "colorDodge wide big skip destination 25 single rectangle",
+      "kind": "sample",
+      "value": [0.25098, 0.623529, 1.0, 0.623529]
+    },
+    {
+      "key": "colorDodge wide big skip destination 25 single clip",
+      "kind": "sample",
+      "value": [0.25098, 0.623529, 1.0, 0.623529]
+    },
+    {
+      "key": "colorDodge wide big skip destination 25 tiled clip",
+      "kind": "sample",
+      "value": [0.25098, 0.435294, 1.0, 0.435294]
+    },
+    {
+      "key": "colorDodge wide big skip destination 75 single rectangle",
+      "kind": "sample",
+      "value": [0.74902, 0.870588, 1.0, 0.870588]
+    },
+    {
+      "key": "colorDodge wide big skip destination 75 single clip",
+      "kind": "sample",
+      "value": [0.74902, 0.870588, 1.0, 0.870588]
+    },
+    {
+      "key": "colorDodge wide big skip destination 75 tiled clip",
+      "kind": "sample",
+      "value": [0.74902, 0.807843, 1.0, 0.807843]
+    },
+    {
+      "key": "colorBurn wide big skip destination 25 single rectangle",
+      "kind": "sample",
+      "value": [0.25098, 0.623529, 1.0, 0.623529]
+    },
+    {
+      "key": "colorBurn wide big skip destination 25 single clip",
+      "kind": "sample",
+      "value": [0.25098, 0.623529, 1.0, 0.623529]
+    },
+    {
+      "key": "colorBurn wide big skip destination 25 tiled clip",
+      "kind": "sample",
+      "value": [0.25098, 0.435294, 1.0, 0.435294]
+    },
+    {
+      "key": "colorBurn wide big skip destination 75 single rectangle",
+      "kind": "sample",
+      "value": [0.74902, 0.870588, 1.0, 0.870588]
+    },
+    {
+      "key": "colorBurn wide big skip destination 75 single clip",
+      "kind": "sample",
+      "value": [0.74902, 0.870588, 1.0, 0.870588]
+    },
+    {
+      "key": "colorBurn wide big skip destination 75 tiled clip",
+      "kind": "sample",
+      "value": [0.74902, 0.807843, 1.0, 0.807843]
+    },
+    {
+      "key": "softLight wide big skip destination 25 single rectangle",
+      "kind": "sample",
+      "value": [0.25098, 0.623529, 1.0, 0.623529]
+    },
+    {
+      "key": "softLight wide big skip destination 25 single clip",
+      "kind": "sample",
+      "value": [0.25098, 0.623529, 1.0, 0.623529]
+    },
+    {
+      "key": "softLight wide big skip destination 25 tiled clip",
+      "kind": "sample",
+      "value": [0.25098, 0.435294, 1.0, 0.435294]
+    },
+    {
+      "key": "softLight wide big skip destination 75 single rectangle",
+      "kind": "sample",
+      "value": [0.74902, 0.870588, 1.0, 0.870588]
+    },
+    {
+      "key": "softLight wide big skip destination 75 single clip",
+      "kind": "sample",
+      "value": [0.74902, 0.870588, 1.0, 0.870588]
+    },
+    {
+      "key": "softLight wide big skip destination 75 tiled clip",
+      "kind": "sample",
+      "value": [0.74902, 0.807843, 1.0, 0.807843]
+    },
+    {
+      "key": "hardLight wide big skip destination 25 single rectangle",
+      "kind": "sample",
+      "value": [0.25098, 0.623529, 1.0, 0.623529]
+    },
+    {
+      "key": "hardLight wide big skip destination 25 single clip",
+      "kind": "sample",
+      "value": [0.25098, 0.623529, 1.0, 0.623529]
+    },
+    {
+      "key": "hardLight wide big skip destination 25 tiled clip",
+      "kind": "sample",
+      "value": [0.25098, 0.435294, 1.0, 0.435294]
+    },
+    {
+      "key": "hardLight wide big skip destination 75 single rectangle",
+      "kind": "sample",
+      "value": [0.74902, 0.870588, 1.0, 0.870588]
+    },
+    {
+      "key": "hardLight wide big skip destination 75 single clip",
+      "kind": "sample",
+      "value": [0.74902, 0.870588, 1.0, 0.870588]
+    },
+    {
+      "key": "hardLight wide big skip destination 75 tiled clip",
+      "kind": "sample",
+      "value": [0.74902, 0.807843, 1.0, 0.807843]
+    },
+    {
+      "key": "difference wide big skip destination 25 single rectangle",
+      "kind": "sample",
+      "value": [0.25098, 0.623529, 1.0, 0.623529]
+    },
+    {
+      "key": "difference wide big skip destination 25 single clip",
+      "kind": "sample",
+      "value": [0.25098, 0.623529, 1.0, 0.623529]
+    },
+    {
+      "key": "difference wide big skip destination 25 tiled clip",
+      "kind": "sample",
+      "value": [0.25098, 0.435294, 1.0, 0.435294]
+    },
+    {
+      "key": "difference wide big skip destination 75 single rectangle",
+      "kind": "sample",
+      "value": [0.74902, 0.870588, 1.0, 0.870588]
+    },
+    {
+      "key": "difference wide big skip destination 75 single clip",
+      "kind": "sample",
+      "value": [0.74902, 0.870588, 1.0, 0.870588]
+    },
+    {
+      "key": "difference wide big skip destination 75 tiled clip",
+      "kind": "sample",
+      "value": [0.74902, 0.807843, 1.0, 0.807843]
+    },
+    {
+      "key": "exclusion wide big skip destination 25 single rectangle",
+      "kind": "sample",
+      "value": [0.25098, 0.623529, 1.0, 0.623529]
+    },
+    {
+      "key": "exclusion wide big skip destination 25 single clip",
+      "kind": "sample",
+      "value": [0.25098, 0.623529, 1.0, 0.623529]
+    },
+    {
+      "key": "exclusion wide big skip destination 25 tiled clip",
+      "kind": "sample",
+      "value": [0.25098, 0.435294, 1.0, 0.435294]
+    },
+    {
+      "key": "exclusion wide big skip destination 75 single rectangle",
+      "kind": "sample",
+      "value": [0.74902, 0.870588, 1.0, 0.870588]
+    },
+    {
+      "key": "exclusion wide big skip destination 75 single clip",
+      "kind": "sample",
+      "value": [0.74902, 0.870588, 1.0, 0.870588]
+    },
+    {
+      "key": "exclusion wide big skip destination 75 tiled clip",
+      "kind": "sample",
+      "value": [0.74902, 0.807843, 1.0, 0.807843]
+    },
+    {
+      "key": "multiply wide little packed destination 25 single rectangle",
+      "kind": "sample",
+      "value": [0.25098, 0.623529, 1.0, 0.623529]
+    },
+    {
+      "key": "multiply wide little packed destination 25 single clip",
+      "kind": "sample",
+      "value": [0.25098, 0.623529, 1.0, 0.623529]
+    },
+    {
+      "key": "multiply wide little packed destination 25 tiled clip",
+      "kind": "sample",
+      "value": [0.25098, 0.435294, 1.0, 0.435294]
+    },
+    {
+      "key": "multiply wide little packed destination 75 single rectangle",
+      "kind": "sample",
+      "value": [0.74902, 0.870588, 1.0, 0.870588]
+    },
+    {
+      "key": "multiply wide little packed destination 75 single clip",
+      "kind": "sample",
+      "value": [0.74902, 0.870588, 1.0, 0.870588]
+    },
+    {
+      "key": "multiply wide little packed destination 75 tiled clip",
+      "kind": "sample",
+      "value": [0.74902, 0.807843, 1.0, 0.807843]
+    },
+    {
+      "key": "screen wide little packed destination 25 single rectangle",
+      "kind": "sample",
+      "value": [0.25098, 0.623529, 1.0, 0.623529]
+    },
+    {
+      "key": "screen wide little packed destination 25 single clip",
+      "kind": "sample",
+      "value": [0.25098, 0.623529, 1.0, 0.623529]
+    },
+    {
+      "key": "screen wide little packed destination 25 tiled clip",
+      "kind": "sample",
+      "value": [0.25098, 0.435294, 1.0, 0.435294]
+    },
+    {
+      "key": "screen wide little packed destination 75 single rectangle",
+      "kind": "sample",
+      "value": [0.74902, 0.870588, 1.0, 0.870588]
+    },
+    {
+      "key": "screen wide little packed destination 75 single clip",
+      "kind": "sample",
+      "value": [0.74902, 0.870588, 1.0, 0.870588]
+    },
+    {
+      "key": "screen wide little packed destination 75 tiled clip",
+      "kind": "sample",
+      "value": [0.74902, 0.807843, 1.0, 0.807843]
+    },
+    {
+      "key": "overlay wide little packed destination 25 single rectangle",
+      "kind": "sample",
+      "value": [0.25098, 0.623529, 1.0, 0.623529]
+    },
+    {
+      "key": "overlay wide little packed destination 25 single clip",
+      "kind": "sample",
+      "value": [0.25098, 0.623529, 1.0, 0.623529]
+    },
+    {
+      "key": "overlay wide little packed destination 25 tiled clip",
+      "kind": "sample",
+      "value": [0.25098, 0.435294, 1.0, 0.435294]
+    },
+    {
+      "key": "overlay wide little packed destination 75 single rectangle",
+      "kind": "sample",
+      "value": [0.74902, 0.870588, 1.0, 0.870588]
+    },
+    {
+      "key": "overlay wide little packed destination 75 single clip",
+      "kind": "sample",
+      "value": [0.74902, 0.870588, 1.0, 0.870588]
+    },
+    {
+      "key": "overlay wide little packed destination 75 tiled clip",
+      "kind": "sample",
+      "value": [0.74902, 0.807843, 1.0, 0.807843]
+    },
+    {
+      "key": "darken wide little packed destination 25 single rectangle",
+      "kind": "sample",
+      "value": [0.25098, 0.623529, 1.0, 0.623529]
+    },
+    {
+      "key": "darken wide little packed destination 25 single clip",
+      "kind": "sample",
+      "value": [0.25098, 0.623529, 1.0, 0.623529]
+    },
+    {
+      "key": "darken wide little packed destination 25 tiled clip",
+      "kind": "sample",
+      "value": [0.25098, 0.435294, 1.0, 0.435294]
+    },
+    {
+      "key": "darken wide little packed destination 75 single rectangle",
+      "kind": "sample",
+      "value": [0.74902, 0.870588, 1.0, 0.870588]
+    },
+    {
+      "key": "darken wide little packed destination 75 single clip",
+      "kind": "sample",
+      "value": [0.74902, 0.870588, 1.0, 0.870588]
+    },
+    {
+      "key": "darken wide little packed destination 75 tiled clip",
+      "kind": "sample",
+      "value": [0.74902, 0.807843, 1.0, 0.807843]
+    },
+    {
+      "key": "lighten wide little packed destination 25 single rectangle",
+      "kind": "sample",
+      "value": [0.25098, 0.623529, 1.0, 0.623529]
+    },
+    {
+      "key": "lighten wide little packed destination 25 single clip",
+      "kind": "sample",
+      "value": [0.25098, 0.623529, 1.0, 0.623529]
+    },
+    {
+      "key": "lighten wide little packed destination 25 tiled clip",
+      "kind": "sample",
+      "value": [0.25098, 0.435294, 1.0, 0.435294]
+    },
+    {
+      "key": "lighten wide little packed destination 75 single rectangle",
+      "kind": "sample",
+      "value": [0.74902, 0.870588, 1.0, 0.870588]
+    },
+    {
+      "key": "lighten wide little packed destination 75 single clip",
+      "kind": "sample",
+      "value": [0.74902, 0.870588, 1.0, 0.870588]
+    },
+    {
+      "key": "lighten wide little packed destination 75 tiled clip",
+      "kind": "sample",
+      "value": [0.74902, 0.807843, 1.0, 0.807843]
+    },
+    {
+      "key": "colorDodge wide little packed destination 25 single rectangle",
+      "kind": "sample",
+      "value": [0.25098, 0.623529, 1.0, 0.623529]
+    },
+    {
+      "key": "colorDodge wide little packed destination 25 single clip",
+      "kind": "sample",
+      "value": [0.25098, 0.623529, 1.0, 0.623529]
+    },
+    {
+      "key": "colorDodge wide little packed destination 25 tiled clip",
+      "kind": "sample",
+      "value": [0.25098, 0.435294, 1.0, 0.435294]
+    },
+    {
+      "key": "colorDodge wide little packed destination 75 single rectangle",
+      "kind": "sample",
+      "value": [0.74902, 0.870588, 1.0, 0.870588]
+    },
+    {
+      "key": "colorDodge wide little packed destination 75 single clip",
+      "kind": "sample",
+      "value": [0.74902, 0.870588, 1.0, 0.870588]
+    },
+    {
+      "key": "colorDodge wide little packed destination 75 tiled clip",
+      "kind": "sample",
+      "value": [0.74902, 0.807843, 1.0, 0.807843]
+    },
+    {
+      "key": "colorBurn wide little packed destination 25 single rectangle",
+      "kind": "sample",
+      "value": [0.25098, 0.623529, 1.0, 0.623529]
+    },
+    {
+      "key": "colorBurn wide little packed destination 25 single clip",
+      "kind": "sample",
+      "value": [0.25098, 0.623529, 1.0, 0.623529]
+    },
+    {
+      "key": "colorBurn wide little packed destination 25 tiled clip",
+      "kind": "sample",
+      "value": [0.25098, 0.435294, 1.0, 0.435294]
+    },
+    {
+      "key": "colorBurn wide little packed destination 75 single rectangle",
+      "kind": "sample",
+      "value": [0.74902, 0.870588, 1.0, 0.870588]
+    },
+    {
+      "key": "colorBurn wide little packed destination 75 single clip",
+      "kind": "sample",
+      "value": [0.74902, 0.870588, 1.0, 0.870588]
+    },
+    {
+      "key": "colorBurn wide little packed destination 75 tiled clip",
+      "kind": "sample",
+      "value": [0.74902, 0.807843, 1.0, 0.807843]
+    },
+    {
+      "key": "softLight wide little packed destination 25 single rectangle",
+      "kind": "sample",
+      "value": [0.25098, 0.623529, 1.0, 0.623529]
+    },
+    {
+      "key": "softLight wide little packed destination 25 single clip",
+      "kind": "sample",
+      "value": [0.25098, 0.623529, 1.0, 0.623529]
+    },
+    {
+      "key": "softLight wide little packed destination 25 tiled clip",
+      "kind": "sample",
+      "value": [0.25098, 0.435294, 1.0, 0.435294]
+    },
+    {
+      "key": "softLight wide little packed destination 75 single rectangle",
+      "kind": "sample",
+      "value": [0.74902, 0.870588, 1.0, 0.870588]
+    },
+    {
+      "key": "softLight wide little packed destination 75 single clip",
+      "kind": "sample",
+      "value": [0.74902, 0.870588, 1.0, 0.870588]
+    },
+    {
+      "key": "softLight wide little packed destination 75 tiled clip",
+      "kind": "sample",
+      "value": [0.74902, 0.807843, 1.0, 0.807843]
+    },
+    {
+      "key": "hardLight wide little packed destination 25 single rectangle",
+      "kind": "sample",
+      "value": [0.25098, 0.623529, 1.0, 0.623529]
+    },
+    {
+      "key": "hardLight wide little packed destination 25 single clip",
+      "kind": "sample",
+      "value": [0.25098, 0.623529, 1.0, 0.623529]
+    },
+    {
+      "key": "hardLight wide little packed destination 25 tiled clip",
+      "kind": "sample",
+      "value": [0.25098, 0.435294, 1.0, 0.435294]
+    },
+    {
+      "key": "hardLight wide little packed destination 75 single rectangle",
+      "kind": "sample",
+      "value": [0.74902, 0.870588, 1.0, 0.870588]
+    },
+    {
+      "key": "hardLight wide little packed destination 75 single clip",
+      "kind": "sample",
+      "value": [0.74902, 0.870588, 1.0, 0.870588]
+    },
+    {
+      "key": "hardLight wide little packed destination 75 tiled clip",
+      "kind": "sample",
+      "value": [0.74902, 0.807843, 1.0, 0.807843]
+    },
+    {
+      "key": "difference wide little packed destination 25 single rectangle",
+      "kind": "sample",
+      "value": [0.25098, 0.623529, 1.0, 0.623529]
+    },
+    {
+      "key": "difference wide little packed destination 25 single clip",
+      "kind": "sample",
+      "value": [0.25098, 0.623529, 1.0, 0.623529]
+    },
+    {
+      "key": "difference wide little packed destination 25 tiled clip",
+      "kind": "sample",
+      "value": [0.25098, 0.435294, 1.0, 0.435294]
+    },
+    {
+      "key": "difference wide little packed destination 75 single rectangle",
+      "kind": "sample",
+      "value": [0.74902, 0.870588, 1.0, 0.870588]
+    },
+    {
+      "key": "difference wide little packed destination 75 single clip",
+      "kind": "sample",
+      "value": [0.74902, 0.870588, 1.0, 0.870588]
+    },
+    {
+      "key": "difference wide little packed destination 75 tiled clip",
+      "kind": "sample",
+      "value": [0.74902, 0.807843, 1.0, 0.807843]
+    },
+    {
+      "key": "exclusion wide little packed destination 25 single rectangle",
+      "kind": "sample",
+      "value": [0.25098, 0.623529, 1.0, 0.623529]
+    },
+    {
+      "key": "exclusion wide little packed destination 25 single clip",
+      "kind": "sample",
+      "value": [0.25098, 0.623529, 1.0, 0.623529]
+    },
+    {
+      "key": "exclusion wide little packed destination 25 tiled clip",
+      "kind": "sample",
+      "value": [0.25098, 0.435294, 1.0, 0.435294]
+    },
+    {
+      "key": "exclusion wide little packed destination 75 single rectangle",
+      "kind": "sample",
+      "value": [0.74902, 0.870588, 1.0, 0.870588]
+    },
+    {
+      "key": "exclusion wide little packed destination 75 single clip",
+      "kind": "sample",
+      "value": [0.74902, 0.870588, 1.0, 0.870588]
+    },
+    {
+      "key": "exclusion wide little packed destination 75 tiled clip",
+      "kind": "sample",
+      "value": [0.74902, 0.807843, 1.0, 0.807843]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ba7beb295615db93bc0561e09596a6bba114fa0636031310e8bfc70a2f780028"
+}

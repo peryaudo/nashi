@@ -1,0 +1,1160 @@
+{
+  "probe": "CoreGraphics/BlendModes/magpie_over_thistle",
+  "records": [
+    {
+      "key": "overlay gray last new fill source 100",
+      "kind": "sample",
+      "value": [
+        [0.0, 0.0],
+        [0.0, 1.0]
+      ]
+    },
+    {
+      "key": "overlay gray last new fill source 40",
+      "kind": "sample",
+      "value": [
+        [0.0, 0.0],
+        [0.0, 1.0]
+      ]
+    },
+    {
+      "key": "overlay gray last new layer end source 100",
+      "kind": "sample",
+      "value": [
+        [0.0, 0.0],
+        [0.0, 1.0]
+      ]
+    },
+    {
+      "key": "overlay gray last new layer end source 40",
+      "kind": "sample",
+      "value": [
+        [0.0, 0.0],
+        [0.0, 1.0]
+      ]
+    },
+    {
+      "key": "overlay gray last cleared fill source 100",
+      "kind": "sample",
+      "value": [
+        [0.0, 0.0],
+        [0.0, 1.0]
+      ]
+    },
+    {
+      "key": "overlay gray last cleared fill source 40",
+      "kind": "sample",
+      "value": [
+        [0.0, 0.0],
+        [0.0, 1.0]
+      ]
+    },
+    {
+      "key": "overlay gray last cleared layer end source 100",
+      "kind": "sample",
+      "value": [
+        [0.0, 0.0],
+        [0.0, 1.0]
+      ]
+    },
+    {
+      "key": "overlay gray last cleared layer end source 40",
+      "kind": "sample",
+      "value": [
+        [0.0, 0.0],
+        [0.0, 1.0]
+      ]
+    },
+    {
+      "key": "overlay gray last 60 fill source 100",
+      "kind": "sample",
+      "value": [
+        [0.156863, 0.235294],
+        [0.25098, 1.0]
+      ]
+    },
+    {
+      "key": "overlay gray last 60 fill source 40",
+      "kind": "sample",
+      "value": [
+        [0.156863, 0.235294],
+        [0.192157, 1.0]
+      ]
+    },
+    {
+      "key": "overlay gray last 60 layer end source 100",
+      "kind": "sample",
+      "value": [
+        [0.156863, 0.235294],
+        [0.25098, 1.0]
+      ]
+    },
+    {
+      "key": "overlay gray last 60 layer end source 40",
+      "kind": "sample",
+      "value": [
+        [0.156863, 0.235294],
+        [0.192157, 1.0]
+      ]
+    },
+    {
+      "key": "overlay gray last 160 fill source 100",
+      "kind": "sample",
+      "value": [
+        [0.156863, 0.627451],
+        [0.25098, 1.0]
+      ]
+    },
+    {
+      "key": "overlay gray last 160 fill source 40",
+      "kind": "sample",
+      "value": [
+        [0.156863, 0.627451],
+        [0.192157, 1.0]
+      ]
+    },
+    {
+      "key": "overlay gray last 160 layer end source 100",
+      "kind": "sample",
+      "value": [
+        [0.156863, 0.627451],
+        [0.25098, 1.0]
+      ]
+    },
+    {
+      "key": "overlay gray last 160 layer end source 40",
+      "kind": "sample",
+      "value": [
+        [0.156863, 0.627451],
+        [0.192157, 1.0]
+      ]
+    },
+    {
+      "key": "overlay rgb last new fill source 100",
+      "kind": "sample",
+      "value": [
+        [0.0, 0.0, 0.0, 0.0],
+        [0.0, 0.0, 0.0, 1.0]
+      ]
+    },
+    {
+      "key": "overlay rgb last new fill source 40",
+      "kind": "sample",
+      "value": [
+        [0.0, 0.0, 0.0, 0.0],
+        [0.0, 0.0, 0.0, 1.0]
+      ]
+    },
+    {
+      "key": "overlay rgb last new layer end source 100",
+      "kind": "sample",
+      "value": [
+        [0.0, 0.0, 0.0, 1.0],
+        [0.0, 0.0, 0.0, 1.0]
+      ]
+    },
+    {
+      "key": "overlay rgb last new layer end source 40",
+      "kind": "sample",
+      "value": [
+        [0.0, 0.0, 0.0, 1.0],
+        [0.0, 0.0, 0.0, 1.0]
+      ]
+    },
+    {
+      "key": "overlay rgb last cleared fill source 100",
+      "kind": "sample",
+      "value": [
+        [0.0, 0.0, 0.0, 0.0],
+        [0.0, 0.0, 0.0, 1.0]
+      ]
+    },
+    {
+      "key": "overlay rgb last cleared fill source 40",
+      "kind": "sample",
+      "value": [
+        [0.0, 0.0, 0.0, 0.0],
+        [0.0, 0.0, 0.0, 1.0]
+      ]
+    },
+    {
+      "key": "overlay rgb last cleared layer end source 100",
+      "kind": "sample",
+      "value": [
+        [0.0, 0.0, 0.0, 1.0],
+        [0.0, 0.0, 0.0, 1.0]
+      ]
+    },
+    {
+      "key": "overlay rgb last cleared layer end source 40",
+      "kind": "sample",
+      "value": [
+        [0.0, 0.0, 0.0, 1.0],
+        [0.0, 0.0, 0.0, 1.0]
+      ]
+    },
+    {
+      "key": "overlay rgb last 60 fill source 100",
+      "kind": "sample",
+      "value": [
+        [0.470588, 0.117647, 0.27451, 0.235294],
+        [0.188235, 0.176471, 0.219608, 1.0]
+      ]
+    },
+    {
+      "key": "overlay rgb last 60 fill source 40",
+      "kind": "sample",
+      "value": [
+        [0.470588, 0.117647, 0.27451, 0.235294],
+        [0.356863, 0.141176, 0.254902, 1.0]
+      ]
+    },
+    {
+      "key": "overlay rgb last 60 layer end source 100",
+      "kind": "sample",
+      "value": [
+        [0.470588, 0.117647, 0.27451, 1.0],
+        [0.188235, 0.176471, 0.219608, 1.0]
+      ]
+    },
+    {
+      "key": "overlay rgb last 60 layer end source 40",
+      "kind": "sample",
+      "value": [
+        [0.470588, 0.117647, 0.27451, 1.0],
+        [0.356863, 0.141176, 0.254902, 1.0]
+      ]
+    },
+    {
+      "key": "overlay rgb last 160 fill source 100",
+      "kind": "sample",
+      "value": [
+        [0.470588, 0.117647, 0.27451, 0.627451],
+        [0.188235, 0.176471, 0.219608, 1.0]
+      ]
+    },
+    {
+      "key": "overlay rgb last 160 fill source 40",
+      "kind": "sample",
+      "value": [
+        [0.470588, 0.117647, 0.27451, 0.627451],
+        [0.356863, 0.141176, 0.254902, 1.0]
+      ]
+    },
+    {
+      "key": "overlay rgb last 160 layer end source 100",
+      "kind": "sample",
+      "value": [
+        [0.470588, 0.117647, 0.27451, 1.0],
+        [0.188235, 0.176471, 0.219608, 1.0]
+      ]
+    },
+    {
+      "key": "overlay rgb last 160 layer end source 40",
+      "kind": "sample",
+      "value": [
+        [0.470588, 0.117647, 0.27451, 1.0],
+        [0.356863, 0.141176, 0.254902, 1.0]
+      ]
+    },
+    {
+      "key": "overlay rgb first new fill source 100",
+      "kind": "sample",
+      "value": [
+        [0.0, 0.0, 0.0, 0.0],
+        [1.0, 0.0, 0.0, 0.0]
+      ]
+    },
+    {
+      "key": "overlay rgb first new fill source 40",
+      "kind": "sample",
+      "value": [
+        [0.0, 0.0, 0.0, 0.0],
+        [1.0, 0.0, 0.0, 0.0]
+      ]
+    },
+    {
+      "key": "overlay rgb first new layer end source 100",
+      "kind": "sample",
+      "value": [
+        [1.0, 0.0, 0.0, 0.0],
+        [1.0, 0.0, 0.0, 0.0]
+      ]
+    },
+    {
+      "key": "overlay rgb first new layer end source 40",
+      "kind": "sample",
+      "value": [
+        [1.0, 0.0, 0.0, 0.0],
+        [1.0, 0.0, 0.0, 0.0]
+      ]
+    },
+    {
+      "key": "overlay rgb first cleared fill source 100",
+      "kind": "sample",
+      "value": [
+        [0.0, 0.0, 0.0, 0.0],
+        [1.0, 0.0, 0.0, 0.0]
+      ]
+    },
+    {
+      "key": "overlay rgb first cleared fill source 40",
+      "kind": "sample",
+      "value": [
+        [0.0, 0.0, 0.0, 0.0],
+        [1.0, 0.0, 0.0, 0.0]
+      ]
+    },
+    {
+      "key": "overlay rgb first cleared layer end source 100",
+      "kind": "sample",
+      "value": [
+        [1.0, 0.0, 0.0, 0.0],
+        [1.0, 0.0, 0.0, 0.0]
+      ]
+    },
+    {
+      "key": "overlay rgb first cleared layer end source 40",
+      "kind": "sample",
+      "value": [
+        [1.0, 0.0, 0.0, 0.0],
+        [1.0, 0.0, 0.0, 0.0]
+      ]
+    },
+    {
+      "key": "overlay rgb first 60 fill source 100",
+      "kind": "sample",
+      "value": [
+        [0.235294, 0.470588, 0.117647, 0.27451],
+        [1.0, 0.188235, 0.176471, 0.219608]
+      ]
+    },
+    {
+      "key": "overlay rgb first 60 fill source 40",
+      "kind": "sample",
+      "value": [
+        [0.235294, 0.470588, 0.117647, 0.27451],
+        [1.0, 0.356863, 0.141176, 0.254902]
+      ]
+    },
+    {
+      "key": "overlay rgb first 60 layer end source 100",
+      "kind": "sample",
+      "value": [
+        [1.0, 0.470588, 0.117647, 0.27451],
+        [1.0, 0.188235, 0.176471, 0.219608]
+      ]
+    },
+    {
+      "key": "overlay rgb first 60 layer end source 40",
+      "kind": "sample",
+      "value": [
+        [1.0, 0.470588, 0.117647, 0.27451],
+        [1.0, 0.356863, 0.141176, 0.254902]
+      ]
+    },
+    {
+      "key": "overlay rgb first 160 fill source 100",
+      "kind": "sample",
+      "value": [
+        [0.627451, 0.470588, 0.117647, 0.27451],
+        [1.0, 0.188235, 0.176471, 0.219608]
+      ]
+    },
+    {
+      "key": "overlay rgb first 160 fill source 40",
+      "kind": "sample",
+      "value": [
+        [0.627451, 0.470588, 0.117647, 0.27451],
+        [1.0, 0.356863, 0.141176, 0.254902]
+      ]
+    },
+    {
+      "key": "overlay rgb first 160 layer end source 100",
+      "kind": "sample",
+      "value": [
+        [1.0, 0.470588, 0.117647, 0.27451],
+        [1.0, 0.188235, 0.176471, 0.219608]
+      ]
+    },
+    {
+      "key": "overlay rgb first 160 layer end source 40",
+      "kind": "sample",
+      "value": [
+        [1.0, 0.470588, 0.117647, 0.27451],
+        [1.0, 0.356863, 0.141176, 0.254902]
+      ]
+    },
+    {
+      "key": "destinationAtop gray last new fill source 100",
+      "kind": "sample",
+      "value": [
+        [0.0, 0.0],
+        [0.0, 0.0]
+      ]
+    },
+    {
+      "key": "destinationAtop gray last new fill source 40",
+      "kind": "sample",
+      "value": [
+        [0.0, 0.0],
+        [0.0, 0.0]
+      ]
+    },
+    {
+      "key": "destinationAtop gray last new layer end source 100",
+      "kind": "sample",
+      "value": [
+        [0.0, 0.0],
+        [0.0, 0.0]
+      ]
+    },
+    {
+      "key": "destinationAtop gray last new layer end source 40",
+      "kind": "sample",
+      "value": [
+        [0.0, 0.0],
+        [0.0, 0.0]
+      ]
+    },
+    {
+      "key": "destinationAtop gray last cleared fill source 100",
+      "kind": "sample",
+      "value": [
+        [0.0, 0.0],
+        [0.0, 0.0]
+      ]
+    },
+    {
+      "key": "destinationAtop gray last cleared fill source 40",
+      "kind": "sample",
+      "value": [
+        [0.0, 0.0],
+        [0.0, 0.0]
+      ]
+    },
+    {
+      "key": "destinationAtop gray last cleared layer end source 100",
+      "kind": "sample",
+      "value": [
+        [0.0, 0.0],
+        [0.0, 0.0]
+      ]
+    },
+    {
+      "key": "destinationAtop gray last cleared layer end source 40",
+      "kind": "sample",
+      "value": [
+        [0.0, 0.0],
+        [0.0, 0.0]
+      ]
+    },
+    {
+      "key": "destinationAtop gray last 60 fill source 100",
+      "kind": "sample",
+      "value": [
+        [0.156863, 0.235294],
+        [0.156863, 0.235294]
+      ]
+    },
+    {
+      "key": "destinationAtop gray last 60 fill source 40",
+      "kind": "sample",
+      "value": [
+        [0.156863, 0.235294],
+        [0.062745, 0.094118]
+      ]
+    },
+    {
+      "key": "destinationAtop gray last 60 layer end source 100",
+      "kind": "sample",
+      "value": [
+        [0.0, 0.0],
+        [0.156863, 0.235294]
+      ]
+    },
+    {
+      "key": "destinationAtop gray last 60 layer end source 40",
+      "kind": "sample",
+      "value": [
+        [0.0, 0.0],
+        [0.062745, 0.094118]
+      ]
+    },
+    {
+      "key": "destinationAtop gray last 160 fill source 100",
+      "kind": "sample",
+      "value": [
+        [0.156863, 0.627451],
+        [0.156863, 0.627451]
+      ]
+    },
+    {
+      "key": "destinationAtop gray last 160 fill source 40",
+      "kind": "sample",
+      "value": [
+        [0.156863, 0.627451],
+        [0.062745, 0.25098]
+      ]
+    },
+    {
+      "key": "destinationAtop gray last 160 layer end source 100",
+      "kind": "sample",
+      "value": [
+        [0.0, 0.0],
+        [0.156863, 0.627451]
+      ]
+    },
+    {
+      "key": "destinationAtop gray last 160 layer end source 40",
+      "kind": "sample",
+      "value": [
+        [0.0, 0.0],
+        [0.062745, 0.25098]
+      ]
+    },
+    {
+      "key": "destinationAtop rgb last new fill source 100",
+      "kind": "sample",
+      "value": [
+        [0.0, 0.0, 0.0, 0.0],
+        [0.0, 0.0, 0.0, 0.0]
+      ]
+    },
+    {
+      "key": "destinationAtop rgb last new fill source 40",
+      "kind": "sample",
+      "value": [
+        [0.0, 0.0, 0.0, 0.0],
+        [0.0, 0.0, 0.0, 0.0]
+      ]
+    },
+    {
+      "key": "destinationAtop rgb last new layer end source 100",
+      "kind": "sample",
+      "value": [
+        [0.0, 0.0, 0.0, 0.0],
+        [0.0, 0.0, 0.0, 0.0]
+      ]
+    },
+    {
+      "key": "destinationAtop rgb last new layer end source 40",
+      "kind": "sample",
+      "value": [
+        [0.0, 0.0, 0.0, 0.0],
+        [0.0, 0.0, 0.0, 0.0]
+      ]
+    },
+    {
+      "key": "destinationAtop rgb last cleared fill source 100",
+      "kind": "sample",
+      "value": [
+        [0.0, 0.0, 0.0, 0.0],
+        [0.0, 0.0, 0.0, 0.0]
+      ]
+    },
+    {
+      "key": "destinationAtop rgb last cleared fill source 40",
+      "kind": "sample",
+      "value": [
+        [0.0, 0.0, 0.0, 0.0],
+        [0.0, 0.0, 0.0, 0.0]
+      ]
+    },
+    {
+      "key": "destinationAtop rgb last cleared layer end source 100",
+      "kind": "sample",
+      "value": [
+        [0.0, 0.0, 0.0, 0.0],
+        [0.0, 0.0, 0.0, 0.0]
+      ]
+    },
+    {
+      "key": "destinationAtop rgb last cleared layer end source 40",
+      "kind": "sample",
+      "value": [
+        [0.0, 0.0, 0.0, 0.0],
+        [0.0, 0.0, 0.0, 0.0]
+      ]
+    },
+    {
+      "key": "destinationAtop rgb last 60 fill source 100",
+      "kind": "sample",
+      "value": [
+        [0.470588, 0.117647, 0.27451, 0.235294],
+        [0.470588, 0.117647, 0.27451, 0.235294]
+      ]
+    },
+    {
+      "key": "destinationAtop rgb last 60 fill source 40",
+      "kind": "sample",
+      "value": [
+        [0.470588, 0.117647, 0.27451, 0.235294],
+        [0.188235, 0.047059, 0.109804, 0.094118]
+      ]
+    },
+    {
+      "key": "destinationAtop rgb last 60 layer end source 100",
+      "kind": "sample",
+      "value": [
+        [0.0, 0.0, 0.0, 0.0],
+        [0.470588, 0.117647, 0.27451, 0.235294]
+      ]
+    },
+    {
+      "key": "destinationAtop rgb last 60 layer end source 40",
+      "kind": "sample",
+      "value": [
+        [0.0, 0.0, 0.0, 0.0],
+        [0.188235, 0.047059, 0.109804, 0.094118]
+      ]
+    },
+    {
+      "key": "destinationAtop rgb last 160 fill source 100",
+      "kind": "sample",
+      "value": [
+        [0.470588, 0.117647, 0.27451, 0.627451],
+        [0.470588, 0.117647, 0.27451, 0.627451]
+      ]
+    },
+    {
+      "key": "destinationAtop rgb last 160 fill source 40",
+      "kind": "sample",
+      "value": [
+        [0.470588, 0.117647, 0.27451, 0.627451],
+        [0.188235, 0.047059, 0.109804, 0.25098]
+      ]
+    },
+    {
+      "key": "destinationAtop rgb last 160 layer end source 100",
+      "kind": "sample",
+      "value": [
+        [0.0, 0.0, 0.0, 0.0],
+        [0.470588, 0.117647, 0.27451, 0.627451]
+      ]
+    },
+    {
+      "key": "destinationAtop rgb last 160 layer end source 40",
+      "kind": "sample",
+      "value": [
+        [0.0, 0.0, 0.0, 0.0],
+        [0.188235, 0.047059, 0.109804, 0.25098]
+      ]
+    },
+    {
+      "key": "destinationAtop rgb first new fill source 100",
+      "kind": "sample",
+      "value": [
+        [0.0, 0.0, 0.0, 0.0],
+        [0.0, 0.0, 0.0, 0.0]
+      ]
+    },
+    {
+      "key": "destinationAtop rgb first new fill source 40",
+      "kind": "sample",
+      "value": [
+        [0.0, 0.0, 0.0, 0.0],
+        [0.0, 0.0, 0.0, 0.0]
+      ]
+    },
+    {
+      "key": "destinationAtop rgb first new layer end source 100",
+      "kind": "sample",
+      "value": [
+        [0.0, 0.0, 0.0, 0.0],
+        [0.0, 0.0, 0.0, 0.0]
+      ]
+    },
+    {
+      "key": "destinationAtop rgb first new layer end source 40",
+      "kind": "sample",
+      "value": [
+        [0.0, 0.0, 0.0, 0.0],
+        [0.0, 0.0, 0.0, 0.0]
+      ]
+    },
+    {
+      "key": "destinationAtop rgb first cleared fill source 100",
+      "kind": "sample",
+      "value": [
+        [0.0, 0.0, 0.0, 0.0],
+        [0.0, 0.0, 0.0, 0.0]
+      ]
+    },
+    {
+      "key": "destinationAtop rgb first cleared fill source 40",
+      "kind": "sample",
+      "value": [
+        [0.0, 0.0, 0.0, 0.0],
+        [0.0, 0.0, 0.0, 0.0]
+      ]
+    },
+    {
+      "key": "destinationAtop rgb first cleared layer end source 100",
+      "kind": "sample",
+      "value": [
+        [0.0, 0.0, 0.0, 0.0],
+        [0.0, 0.0, 0.0, 0.0]
+      ]
+    },
+    {
+      "key": "destinationAtop rgb first cleared layer end source 40",
+      "kind": "sample",
+      "value": [
+        [0.0, 0.0, 0.0, 0.0],
+        [0.0, 0.0, 0.0, 0.0]
+      ]
+    },
+    {
+      "key": "destinationAtop rgb first 60 fill source 100",
+      "kind": "sample",
+      "value": [
+        [0.235294, 0.470588, 0.117647, 0.27451],
+        [0.235294, 0.470588, 0.117647, 0.27451]
+      ]
+    },
+    {
+      "key": "destinationAtop rgb first 60 fill source 40",
+      "kind": "sample",
+      "value": [
+        [0.235294, 0.470588, 0.117647, 0.27451],
+        [0.094118, 0.188235, 0.047059, 0.109804]
+      ]
+    },
+    {
+      "key": "destinationAtop rgb first 60 layer end source 100",
+      "kind": "sample",
+      "value": [
+        [0.0, 0.0, 0.0, 0.0],
+        [0.235294, 0.470588, 0.117647, 0.27451]
+      ]
+    },
+    {
+      "key": "destinationAtop rgb first 60 layer end source 40",
+      "kind": "sample",
+      "value": [
+        [0.0, 0.0, 0.0, 0.0],
+        [0.094118, 0.188235, 0.047059, 0.109804]
+      ]
+    },
+    {
+      "key": "destinationAtop rgb first 160 fill source 100",
+      "kind": "sample",
+      "value": [
+        [0.627451, 0.470588, 0.117647, 0.27451],
+        [0.627451, 0.470588, 0.117647, 0.27451]
+      ]
+    },
+    {
+      "key": "destinationAtop rgb first 160 fill source 40",
+      "kind": "sample",
+      "value": [
+        [0.627451, 0.470588, 0.117647, 0.27451],
+        [0.25098, 0.188235, 0.047059, 0.109804]
+      ]
+    },
+    {
+      "key": "destinationAtop rgb first 160 layer end source 100",
+      "kind": "sample",
+      "value": [
+        [0.0, 0.0, 0.0, 0.0],
+        [0.627451, 0.470588, 0.117647, 0.27451]
+      ]
+    },
+    {
+      "key": "destinationAtop rgb first 160 layer end source 40",
+      "kind": "sample",
+      "value": [
+        [0.0, 0.0, 0.0, 0.0],
+        [0.25098, 0.188235, 0.047059, 0.109804]
+      ]
+    },
+    {
+      "key": "saturation gray last new fill source 100",
+      "kind": "sample",
+      "value": [
+        [0.0, 0.0],
+        [0.0, 0.011765]
+      ]
+    },
+    {
+      "key": "saturation gray last new fill source 40",
+      "kind": "sample",
+      "value": [
+        [0.0, 0.0],
+        [0.0, 0.607843]
+      ]
+    },
+    {
+      "key": "saturation gray last new layer end source 100",
+      "kind": "sample",
+      "value": [
+        [0.0, 0.0],
+        [0.0, 0.011765]
+      ]
+    },
+    {
+      "key": "saturation gray last new layer end source 40",
+      "kind": "sample",
+      "value": [
+        [0.0, 0.0],
+        [0.0, 0.607843]
+      ]
+    },
+    {
+      "key": "saturation gray last cleared fill source 100",
+      "kind": "sample",
+      "value": [
+        [0.0, 0.0],
+        [0.0, 0.011765]
+      ]
+    },
+    {
+      "key": "saturation gray last cleared fill source 40",
+      "kind": "sample",
+      "value": [
+        [0.0, 0.0],
+        [0.0, 0.607843]
+      ]
+    },
+    {
+      "key": "saturation gray last cleared layer end source 100",
+      "kind": "sample",
+      "value": [
+        [0.0, 0.0],
+        [0.0, 0.011765]
+      ]
+    },
+    {
+      "key": "saturation gray last cleared layer end source 40",
+      "kind": "sample",
+      "value": [
+        [0.0, 0.0],
+        [0.0, 0.607843]
+      ]
+    },
+    {
+      "key": "saturation gray last 60 fill source 100",
+      "kind": "sample",
+      "value": [
+        [0.156863, 0.235294],
+        [0.0, 0.011765]
+      ]
+    },
+    {
+      "key": "saturation gray last 60 fill source 40",
+      "kind": "sample",
+      "value": [
+        [0.156863, 0.235294],
+        [0.094118, 0.607843]
+      ]
+    },
+    {
+      "key": "saturation gray last 60 layer end source 100",
+      "kind": "sample",
+      "value": [
+        [0.156863, 0.235294],
+        [0.0, 0.011765]
+      ]
+    },
+    {
+      "key": "saturation gray last 60 layer end source 40",
+      "kind": "sample",
+      "value": [
+        [0.156863, 0.235294],
+        [0.094118, 0.607843]
+      ]
+    },
+    {
+      "key": "saturation gray last 160 fill source 100",
+      "kind": "sample",
+      "value": [
+        [0.156863, 0.627451],
+        [0.0, 0.011765]
+      ]
+    },
+    {
+      "key": "saturation gray last 160 fill source 40",
+      "kind": "sample",
+      "value": [
+        [0.156863, 0.627451],
+        [0.094118, 0.607843]
+      ]
+    },
+    {
+      "key": "saturation gray last 160 layer end source 100",
+      "kind": "sample",
+      "value": [
+        [0.156863, 0.627451],
+        [0.0, 0.011765]
+      ]
+    },
+    {
+      "key": "saturation gray last 160 layer end source 40",
+      "kind": "sample",
+      "value": [
+        [0.156863, 0.627451],
+        [0.094118, 0.607843]
+      ]
+    },
+    {
+      "key": "saturation rgb last new fill source 100",
+      "kind": "sample",
+      "value": [
+        [0.0, 0.0, 0.0, 0.0],
+        [0.0, 0.0, 0.0, 1.0]
+      ]
+    },
+    {
+      "key": "saturation rgb last new fill source 40",
+      "kind": "sample",
+      "value": [
+        [0.0, 0.0, 0.0, 0.0],
+        [0.0, 0.0, 0.0, 1.0]
+      ]
+    },
+    {
+      "key": "saturation rgb last new layer end source 100",
+      "kind": "sample",
+      "value": [
+        [0.0, 0.0, 0.0, 0.0],
+        [0.0, 0.0, 0.0, 1.0]
+      ]
+    },
+    {
+      "key": "saturation rgb last new layer end source 40",
+      "kind": "sample",
+      "value": [
+        [0.0, 0.0, 0.0, 0.0],
+        [0.0, 0.0, 0.0, 1.0]
+      ]
+    },
+    {
+      "key": "saturation rgb last cleared fill source 100",
+      "kind": "sample",
+      "value": [
+        [0.0, 0.0, 0.0, 0.0],
+        [0.0, 0.0, 0.0, 1.0]
+      ]
+    },
+    {
+      "key": "saturation rgb last cleared fill source 40",
+      "kind": "sample",
+      "value": [
+        [0.0, 0.0, 0.0, 0.0],
+        [0.0, 0.0, 0.0, 1.0]
+      ]
+    },
+    {
+      "key": "saturation rgb last cleared layer end source 100",
+      "kind": "sample",
+      "value": [
+        [0.0, 0.0, 0.0, 0.0],
+        [0.0, 0.0, 0.0, 1.0]
+      ]
+    },
+    {
+      "key": "saturation rgb last cleared layer end source 40",
+      "kind": "sample",
+      "value": [
+        [0.0, 0.0, 0.0, 0.0],
+        [0.0, 0.0, 0.0, 1.0]
+      ]
+    },
+    {
+      "key": "saturation rgb last 60 fill source 100",
+      "kind": "sample",
+      "value": [
+        [0.470588, 0.117647, 0.27451, 0.235294],
+        [0.6, 0.05098, 0.294118, 1.0]
+      ]
+    },
+    {
+      "key": "saturation rgb last 60 fill source 40",
+      "kind": "sample",
+      "value": [
+        [0.470588, 0.117647, 0.27451, 0.235294],
+        [0.52549, 0.090196, 0.282353, 1.0]
+      ]
+    },
+    {
+      "key": "saturation rgb last 60 layer end source 100",
+      "kind": "sample",
+      "value": [
+        [0.470588, 0.117647, 0.27451, 0.235294],
+        [0.6, 0.05098, 0.294118, 1.0]
+      ]
+    },
+    {
+      "key": "saturation rgb last 60 layer end source 40",
+      "kind": "sample",
+      "value": [
+        [0.470588, 0.117647, 0.27451, 0.235294],
+        [0.52549, 0.090196, 0.282353, 1.0]
+      ]
+    },
+    {
+      "key": "saturation rgb last 160 fill source 100",
+      "kind": "sample",
+      "value": [
+        [0.470588, 0.117647, 0.27451, 0.627451],
+        [0.6, 0.05098, 0.294118, 1.0]
+      ]
+    },
+    {
+      "key": "saturation rgb last 160 fill source 40",
+      "kind": "sample",
+      "value": [
+        [0.470588, 0.117647, 0.27451, 0.627451],
+        [0.52549, 0.090196, 0.282353, 1.0]
+      ]
+    },
+    {
+      "key": "saturation rgb last 160 layer end source 100",
+      "kind": "sample",
+      "value": [
+        [0.470588, 0.117647, 0.27451, 0.627451],
+        [0.6, 0.05098, 0.294118, 1.0]
+      ]
+    },
+    {
+      "key": "saturation rgb last 160 layer end source 40",
+      "kind": "sample",
+      "value": [
+        [0.470588, 0.117647, 0.27451, 0.627451],
+        [0.52549, 0.090196, 0.282353, 1.0]
+      ]
+    },
+    {
+      "key": "saturation rgb first new fill source 100",
+      "kind": "sample",
+      "value": [
+        [0.0, 0.0, 0.0, 0.0],
+        [1.0, 0.0, 0.0, 0.0]
+      ]
+    },
+    {
+      "key": "saturation rgb first new fill source 40",
+      "kind": "sample",
+      "value": [
+        [0.0, 0.0, 0.0, 0.0],
+        [1.0, 0.0, 0.0, 0.0]
+      ]
+    },
+    {
+      "key": "saturation rgb first new layer end source 100",
+      "kind": "sample",
+      "value": [
+        [0.0, 0.0, 0.0, 0.0],
+        [1.0, 0.0, 0.0, 0.0]
+      ]
+    },
+    {
+      "key": "saturation rgb first new layer end source 40",
+      "kind": "sample",
+      "value": [
+        [0.0, 0.0, 0.0, 0.0],
+        [1.0, 0.0, 0.0, 0.0]
+      ]
+    },
+    {
+      "key": "saturation rgb first cleared fill source 100",
+      "kind": "sample",
+      "value": [
+        [0.0, 0.0, 0.0, 0.0],
+        [1.0, 0.0, 0.0, 0.0]
+      ]
+    },
+    {
+      "key": "saturation rgb first cleared fill source 40",
+      "kind": "sample",
+      "value": [
+        [0.0, 0.0, 0.0, 0.0],
+        [1.0, 0.0, 0.0, 0.0]
+      ]
+    },
+    {
+      "key": "saturation rgb first cleared layer end source 100",
+      "kind": "sample",
+      "value": [
+        [0.0, 0.0, 0.0, 0.0],
+        [1.0, 0.0, 0.0, 0.0]
+      ]
+    },
+    {
+      "key": "saturation rgb first cleared layer end source 40",
+      "kind": "sample",
+      "value": [
+        [0.0, 0.0, 0.0, 0.0],
+        [1.0, 0.0, 0.0, 0.0]
+      ]
+    },
+    {
+      "key": "saturation rgb first 60 fill source 100",
+      "kind": "sample",
+      "value": [
+        [0.235294, 0.470588, 0.117647, 0.27451],
+        [1.0, 0.6, 0.05098, 0.294118]
+      ]
+    },
+    {
+      "key": "saturation rgb first 60 fill source 40",
+      "kind": "sample",
+      "value": [
+        [0.235294, 0.470588, 0.117647, 0.27451],
+        [1.0, 0.52549, 0.090196, 0.282353]
+      ]
+    },
+    {
+      "key": "saturation rgb first 60 layer end source 100",
+      "kind": "sample",
+      "value": [
+        [0.235294, 0.470588, 0.117647, 0.27451],
+        [1.0, 0.6, 0.05098, 0.294118]
+      ]
+    },
+    {
+      "key": "saturation rgb first 60 layer end source 40",
+      "kind": "sample",
+      "value": [
+        [0.235294, 0.470588, 0.117647, 0.27451],
+        [1.0, 0.52549, 0.090196, 0.282353]
+      ]
+    },
+    {
+      "key": "saturation rgb first 160 fill source 100",
+      "kind": "sample",
+      "value": [
+        [0.627451, 0.470588, 0.117647, 0.27451],
+        [1.0, 0.6, 0.05098, 0.294118]
+      ]
+    },
+    {
+      "key": "saturation rgb first 160 fill source 40",
+      "kind": "sample",
+      "value": [
+        [0.627451, 0.470588, 0.117647, 0.27451],
+        [1.0, 0.52549, 0.090196, 0.282353]
+      ]
+    },
+    {
+      "key": "saturation rgb first 160 layer end source 100",
+      "kind": "sample",
+      "value": [
+        [0.627451, 0.470588, 0.117647, 0.27451],
+        [1.0, 0.6, 0.05098, 0.294118]
+      ]
+    },
+    {
+      "key": "saturation rgb first 160 layer end source 40",
+      "kind": "sample",
+      "value": [
+        [0.627451, 0.470588, 0.117647, 0.27451],
+        [1.0, 0.52549, 0.090196, 0.282353]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "37436e4b3d95e1abb596581577a55cc9ef43246b5de3bac879e0fe3b34bc84e4"
+}
