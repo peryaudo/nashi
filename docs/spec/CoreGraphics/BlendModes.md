@@ -6,7 +6,7 @@ transparency layers. The compositing is implemented in `Sources/CoreGraphics` (`
 `BitmapContext.swift`).
 Documentation statements are own-words summaries of the cited pages.
 
-State of this memo (2026-12-22): oracle goldens exist for 368 public probes. The observations below cite the public golden names in `conformance/goldens/CoreGraphics/BlendModes/` unless another area is named.
+State of this memo (2026-12-22): oracle goldens exist for 374 public probes. The observations below cite the public golden names in `conformance/goldens/CoreGraphics/BlendModes/` unless another area is named.
 
 The public golden `bounded_group_composite` records identical samples for a layer
 bounded by a rectangle and a layer under an equivalent outer clip, with copy mode
@@ -618,34 +618,23 @@ layer follows the same rule.
 The `alpha_only_layer_end_clip_` probes show the layer-end rule at both columns
 half covered by the clip, the layer's alpha carrying the coverage.
 
-**Images in a layer on an alpha-only bitmap.** `alpha_only_layer_image_` and
-`alpha_only_layer_pixels_` draw one premultiplied RGBA pixel under each mode:
-(91,42,122,153), (20,200,30,204), (200,20,30,204) and (20,30,40,102). With `D`
-the destination byte, `A` the pixel's alpha and `v` its red component, all
-normalized, the samples agree within one byte with:
+**Images in a layer on an alpha-only bitmap.** The `alpha_only_layer_image_`,
+`alpha_only_layer_pixels_`, `alpha_only_layer_formats_` and
+`alpha_only_layer_coverage_image_` probes record one-pixel images under each
+mode. Let `A` be the image's alpha, and `v` its red component for a
+premultiplied RGB image, or `A` for a gray image (opaque or premultiplied) and a
+straight-alpha RGBA image. All agree within one byte with:
 
-| Mode | Tiled | Untiled |
-|---|---|---|
-| clear, sourceOut | 0 | 0 |
-| sourceIn | A | A |
-| sourceAtop | A | A + D (1 - A) |
-| destinationOver | D | D |
-| destinationIn, destinationAtop | D | D v |
-| destinationOut, xor | 0 | D (1 - v) |
-| plusDarker, plusLighter | min(1, D + A) | min(1, D + v) |
-| separable and nonseparable | A | v + D (1 - v) |
-
-## Awaiting goldens
-
-These public probes have no golden yet. Each name ends in `separable`, `nonseparable` or
-`compositing`, in the layer of the `alpha_only_layer_pixels_` drawing.
-
-- `alpha_only_layer_coverage_image_` draws premultiplied pixels into a half-pixel rectangle and,
-  tiled and untiled, under a half-pixel clip. Nashi ends the process as unimplemented at a partly
-  covered pixel.
-- `alpha_only_layer_formats_` draws gray images, opaque and with premultiplied alpha, and
-  straight-alpha RGBA images. Nashi takes `v` from the red component as converted to premultiplied
-  RGB for every format, which these decide.
+- Untiled: the alpha-only rule above with source alpha `v`, coverage included.
+  But where no pixel of the draw is partly covered, sourceIn gives `A` and
+  sourceAtop `A + D (1 - A)`. A half-pixel rectangle and a half-pixel clip both
+  take `v` in those two modes, at whole pixels too.
+- Tiled: a wholly covered pixel gets 0 for clear, sourceOut, destinationOut and
+  xor; `D` for destinationOver, destinationIn and destinationAtop; `A` for
+  sourceIn, sourceAtop and the separable and nonseparable modes; and
+  `min(1, D + A)` for the plus modes. At the half-pixel clip's edge, covered a
+  quarter as for other tiled draws, the plus modes give `min(1, D + A / 4)` and
+  the others interpolate from `D` to that value.
 
 ## How the probes record
 
@@ -683,6 +672,11 @@ mode each, the tiled image draw, the group under a partly covering clip and a gr
 
 Unspecified: confirm with a probe. Each point names the inputs that would settle it.
 
+- **Other image layouts in a layer on alpha-only bitmaps.** Alpha first, skipped alpha,
+  opaque or indexed RGB and straight-alpha gray images end the process as unimplemented under
+  modes other than normal and copy; the `alpha_only_layer_formats_` drawing with each would
+  settle them. A partly covered draw of a gray or straight-alpha image is unobserved; Nashi
+  uses the untiled and tiled rules above with `v = A`.
 - **The other separable and Porter-Duff modes on gray bitmaps.** Nashi applies the color
   formulas to the gray component as observed for multiply, difference and sourceIn. The
   `gray_multiply` operands under the remaining modes would settle them.

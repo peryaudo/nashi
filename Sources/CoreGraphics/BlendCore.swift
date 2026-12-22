@@ -39,21 +39,26 @@ enum BlendOperation: Int32, CaseIterable {
         }
     }
 
-    // A wholly covered image pixel drawn in a layer on an alpha-only bitmap under a
-    // mode other than normal and copy: the record takes the image's alpha in some
-    // modes and its red component in others, and a tiled draw differs (memo,
-    // images in a layer on an alpha-only bitmap).
-    func compositeAlphaOnlyImage(red: Double, alpha: Double, destination d: Double, tiled: Bool) -> Double {
-        switch self {
-        case .clear, .sourceOut: return 0
-        case .sourceIn: return alpha
-        case .sourceAtop: return tiled ? alpha : alpha + d * (1 - alpha)
-        case .destinationOver: return d
-        case .destinationIn, .destinationAtop: return tiled ? d : d * red
-        case .destinationOut, .xor: return tiled ? 0 : d * (1 - red)
-        case .plusDarker, .plusLighter: return min(1, d + (tiled ? alpha : red))
-        default: return tiled ? alpha : red + d * (1 - red)
+    // An image pixel drawn in a layer on an alpha-only bitmap under a mode other than
+    // normal and copy (memo, images in a layer on an alpha-only bitmap). `value`
+    // is the source alpha an untiled draw composites; `partial` says that the
+    // draw has a partly covered pixel anywhere.
+    func compositeAlphaOnlyImage(value: Double, alpha: Double, destination d: Double,
+                                 coverage: Double, tiled: Bool, partial: Bool) -> Double {
+        if tiled {
+            let k = Self.unit(coverage)
+            let whole: Double
+            switch self {
+            case .plusDarker, .plusLighter: return min(1, d + alpha * k)
+            case .clear, .sourceOut, .destinationOut, .xor: whole = 0
+            case .destinationOver, .destinationIn, .destinationAtop: whole = d
+            default: whole = alpha
+            }
+            return d + (whole - d) * k
         }
+        if !partial && self == .sourceIn { return alpha }
+        if !partial && self == .sourceAtop { return alpha + d * (1 - alpha) }
+        return compositeAlphaOnly(source: value, destination: d, coverage: coverage)
     }
 
     // Ending a layer on an alpha-only bitmap records the destination byte,

@@ -232,9 +232,30 @@ final class BlendCoreTests: XCTestCase {
         ]
         for (mode, tiled, single) in cases {
             for (isTiled, expected) in [(true, tiled), (false, single)] {
-                let result = mode.compositeAlphaOnlyImage(red: 20.0 / 255, alpha: 204.0 / 255,
-                                                          destination: 64.0 / 255, tiled: isTiled)
+                let result = mode.compositeAlphaOnlyImage(value: 20.0 / 255, alpha: 204.0 / 255,
+                                                          destination: 64.0 / 255, coverage: 1,
+                                                          tiled: isTiled, partial: false)
                 XCTAssertEqual(result * 255, expected, accuracy: 1, "\(mode) tiled \(isTiled)")
+            }
+        }
+    }
+
+    func testPartlyCoveredAlphaOnlyImagePixels() {
+        // BlendModes/alpha_only_layer_coverage_image_ probes, "red low" over
+        // destination byte 64: the half-covered and inner bytes of an untiled
+        // draw, and of a tiled one whose edge is covered a quarter.
+        let cases: [(BlendOperation, Double, Double, Double, Double)] = [
+            (.clear, 33, 0, 49, 0), (.sourceIn, 42, 20, 98, 204), (.sourceAtop, 71, 78, 98, 204),
+            (.destinationIn, 34, 6, 64, 64), (.destinationOut, 61, 59, 49, 0),
+            (.plusLighter, 74, 84, 115, 255), (.multiply, 71, 78, 98, 204),
+        ]
+        for (mode, edge, inner, tiledEdge, tiledInner) in cases {
+            for (tiled, coverage, expected) in [(false, 127.0, edge), (false, 255, inner),
+                                                (true, 63, tiledEdge), (true, 255, tiledInner)] {
+                let result = mode.compositeAlphaOnlyImage(value: 20.0 / 255, alpha: 204.0 / 255,
+                                                          destination: 64.0 / 255, coverage: coverage / 255,
+                                                          tiled: tiled, partial: true)
+                XCTAssertEqual(result * 255, expected, accuracy: 1, "\(mode) tiled \(tiled) at \(coverage)")
             }
         }
     }
