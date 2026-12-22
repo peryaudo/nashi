@@ -1,15 +1,14 @@
 # SPDX-License-Identifier: Apache-2.0
 """Resolve flow-owned Git rebase stops (harness/item-result.md, version 1)."""
-import importlib.util
 import os
 import re
 import stat
 import subprocess
-import sys
 import tempfile
 from pathlib import Path
 
 from flow_common import AREA, HoldoutAnswer, compact, parsed, work_error
+from rebase_forms import rebase_read_examples
 
 ROLES = ("spec-author", "probe-author", "implementer")
 GOLDEN_AREA = re.compile(r"conformance/goldens/(?:_holdout/)?(" + AREA + r")/")
@@ -23,18 +22,7 @@ NOTICES = {"NOTICE", "THIRD_PARTY_NOTICES.md", "NOTES_FOR_HUMAN.md", "DECISIONS.
 
 
 def rebase_read_help(owned):
-    """The examples come from the hook, which holds them beside the rules that admit them."""
-    hook = Path(__file__).resolve().parents[1] / ".claude/hooks/pretool.py"
-    spec = importlib.util.spec_from_file_location("nashi_pretool", hook)
-    rules = importlib.util.module_from_spec(spec)
-    # The hook extends sys.path and turns off bytecode files for its own process, not the flow's.
-    path, bytecode = list(sys.path), sys.dont_write_bytecode
-    try:
-        sys.dont_write_bytecode = True
-        spec.loader.exec_module(rules)
-    finally:
-        sys.path[:], sys.dont_write_bytecode = path, bytecode
-    commands = "".join("  " + command + "\n" for command in rules.rebase_read_examples(owned))
+    commands = "".join("  " + command + "\n" for command in rebase_read_examples(owned))
     return ("Use one command at a time. Read with a quoted search pattern, a literal sed range or "
             "these other forms, naming only the files assigned to you (adjust files, counts and "
             "patterns as needed; the merge driver snapshots named below are also readable):\n"

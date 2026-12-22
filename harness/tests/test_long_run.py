@@ -913,7 +913,7 @@ class CodexSessionCheckTest(unittest.TestCase):
         self.repo = Path(temp.name)
         self.sessions = self.repo / "test-sessions"
         for path in ("harness/agent-run", "harness/long-run", "harness/long_run_client.py",
-                     "harness/long_run_worker.py", "harness/checkout_env.py", "harness/flow_common.py", "harness/flows/fix.py",
+                     "harness/long_run_worker.py", "harness/checkout_env.py", "harness/rebase_forms.py", "harness/flow_common.py", "harness/flows/fix.py",
                      ".claude/hooks/codex.py", ".claude/hooks/pretool.py", "CLAUDE.md"):
             target = self.repo / path
             target.parent.mkdir(parents=True, exist_ok=True)

@@ -23,6 +23,7 @@ from urllib.parse import unquote, urlsplit
 sys.dont_write_bytecode = True
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "harness"))
 from checkout_env import may_read_transcripts, transcript_roots
+from rebase_forms import REBASE_CONTEXT_OPTIONS, REBASE_FIXED_OPTIONS, REBASE_SHELL_SYNTAX
 
 ROOT = os.path.realpath(os.environ.get("CLAUDE_PROJECT_DIR") or os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", ".."))
 
@@ -507,38 +508,6 @@ def check_rebase_git(args, cwd):
 
 REBASE_QUOTED_WORD = r"""(?:'[^']*'|"[^"\x24\x60\\]*")"""
 REBASE_PATH_WORD = r"(?:[a-zA-Z0-9_./+@%-]|" + REBASE_QUOTED_WORD + r")+"
-
-
-REBASE_FIXED_OPTIONS = ("-F", "--fixed-strings")
-REBASE_CONTEXT_OPTIONS = ("-A", "-B", "-C", "--after-context", "--before-context", "--context")
-# What the flow's rebase task shows its worker: one example of each form the rules here admit.
-REBASE_SEARCH_EXAMPLES = (
-    "grep -n '^<<<<<<<' {path}", "rg -n '^(<<<<<<<|=======|>>>>>>>)' {path}",
-    "rg -n -F '<<<<<<<' {path}", "grep -n -A 2 '<<<<<<<' {path}",
-    "rg -n -B 2 '=======' {path}", "rg -n -C 2 '>>>>>>>' {path}", "sed -n 638,647p {path}",
-)
-REBASE_FILE_EXAMPLES = (
-    "cat {path}", "head -n 10 {path}", "tail -n 10 {path}", "nl -ba {path}", "wc {path}", "stat {path}",
-    "cmp {path} {other}", "diff -u {path} {other}",
-    "git status --short -- {path}", "git diff -- {path}", "git ls-files --stage -- {path}",
-    "git show :1:{path}", "git show :2:{path}", "git show :3:{path}",
-    "git diff --no-ext-diff --no-textconv :2:{path} :3:{path}",
-)
-# Refused anywhere in a file command, quoted or not; a search or sed range admits them when quoted.
-REBASE_SHELL_SYNTAX = r"[;&|()$\x60*?\[\]{}~\\#\r]"
-
-
-def rebase_read_examples(paths):
-    """The example commands for the assigned paths, each one the rules of a resolution admit."""
-    lines = [path for path in paths if "\n" not in path and "\r" not in path]
-    plain = [path for path in lines if not re.search(REBASE_SHELL_SYNTAX, path)]
-    examples = []
-    if lines:
-        examples += [form.format(path=shlex.quote(lines[0])) for form in REBASE_SEARCH_EXAMPLES]
-    if plain:
-        first, last = shlex.quote(plain[0]), shlex.quote(plain[-1])
-        examples += [form.format(path=first, other=last) for form in REBASE_FILE_EXAMPLES]
-    return examples
 
 
 def check_rebase_search(tokens, cwd):
