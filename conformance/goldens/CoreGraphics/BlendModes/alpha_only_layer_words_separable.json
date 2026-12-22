@@ -1,0 +1,4628 @@
+{
+  "probe": "CoreGraphics/BlendModes/alpha_only_layer_words_separable",
+  "records": [
+    {
+      "key": "multiply little last low destination 25 single",
+      "kind": "sample",
+      "value": [0.25098, 0.92549]
+    },
+    {
+      "key": "multiply little last low destination 25 tiled",
+      "kind": "sample",
+      "value": [0.25098, 0.901961]
+    },
+    {
+      "key": "multiply little last low destination 50 single",
+      "kind": "sample",
+      "value": [0.501961, 0.94902]
+    },
+    {
+      "key": "multiply little last low destination 50 tiled",
+      "kind": "sample",
+      "value": [0.501961, 0.901961]
+    },
+    {
+      "key": "multiply little last low destination 75 single",
+      "kind": "sample",
+      "value": [0.74902, 0.972549]
+    },
+    {
+      "key": "multiply little last low destination 75 tiled",
+      "kind": "sample",
+      "value": [0.74902, 0.901961]
+    },
+    {
+      "key": "screen little last low destination 25 single",
+      "kind": "sample",
+      "value": [0.25098, 0.92549]
+    },
+    {
+      "key": "screen little last low destination 25 tiled",
+      "kind": "sample",
+      "value": [0.25098, 0.901961]
+    },
+    {
+      "key": "screen little last low destination 50 single",
+      "kind": "sample",
+      "value": [0.501961, 0.94902]
+    },
+    {
+      "key": "screen little last low destination 50 tiled",
+      "kind": "sample",
+      "value": [0.501961, 0.901961]
+    },
+    {
+      "key": "screen little last low destination 75 single",
+      "kind": "sample",
+      "value": [0.74902, 0.972549]
+    },
+    {
+      "key": "screen little last low destination 75 tiled",
+      "kind": "sample",
+      "value": [0.74902, 0.901961]
+    },
+    {
+      "key": "overlay little last low destination 25 single",
+      "kind": "sample",
+      "value": [0.25098, 0.92549]
+    },
+    {
+      "key": "overlay little last low destination 25 tiled",
+      "kind": "sample",
+      "value": [0.25098, 0.901961]
+    },
+    {
+      "key": "overlay little last low destination 50 single",
+      "kind": "sample",
+      "value": [0.501961, 0.94902]
+    },
+    {
+      "key": "overlay little last low destination 50 tiled",
+      "kind": "sample",
+      "value": [0.501961, 0.901961]
+    },
+    {
+      "key": "overlay little last low destination 75 single",
+      "kind": "sample",
+      "value": [0.74902, 0.972549]
+    },
+    {
+      "key": "overlay little last low destination 75 tiled",
+      "kind": "sample",
+      "value": [0.74902, 0.901961]
+    },
+    {
+      "key": "darken little last low destination 25 single",
+      "kind": "sample",
+      "value": [0.25098, 0.92549]
+    },
+    {
+      "key": "darken little last low destination 25 tiled",
+      "kind": "sample",
+      "value": [0.25098, 0.901961]
+    },
+    {
+      "key": "darken little last low destination 50 single",
+      "kind": "sample",
+      "value": [0.501961, 0.94902]
+    },
+    {
+      "key": "darken little last low destination 50 tiled",
+      "kind": "sample",
+      "value": [0.501961, 0.901961]
+    },
+    {
+      "key": "darken little last low destination 75 single",
+      "kind": "sample",
+      "value": [0.74902, 0.972549]
+    },
+    {
+      "key": "darken little last low destination 75 tiled",
+      "kind": "sample",
+      "value": [0.74902, 0.901961]
+    },
+    {
+      "key": "lighten little last low destination 25 single",
+      "kind": "sample",
+      "value": [0.25098, 0.92549]
+    },
+    {
+      "key": "lighten little last low destination 25 tiled",
+      "kind": "sample",
+      "value": [0.25098, 0.901961]
+    },
+    {
+      "key": "lighten little last low destination 50 single",
+      "kind": "sample",
+      "value": [0.501961, 0.94902]
+    },
+    {
+      "key": "lighten little last low destination 50 tiled",
+      "kind": "sample",
+      "value": [0.501961, 0.901961]
+    },
+    {
+      "key": "lighten little last low destination 75 single",
+      "kind": "sample",
+      "value": [0.74902, 0.972549]
+    },
+    {
+      "key": "lighten little last low destination 75 tiled",
+      "kind": "sample",
+      "value": [0.74902, 0.901961]
+    },
+    {
+      "key": "colorDodge little last low destination 25 single",
+      "kind": "sample",
+      "value": [0.25098, 0.92549]
+    },
+    {
+      "key": "colorDodge little last low destination 25 tiled",
+      "kind": "sample",
+      "value": [0.25098, 0.901961]
+    },
+    {
+      "key": "colorDodge little last low destination 50 single",
+      "kind": "sample",
+      "value": [0.501961, 0.94902]
+    },
+    {
+      "key": "colorDodge little last low destination 50 tiled",
+      "kind": "sample",
+      "value": [0.501961, 0.901961]
+    },
+    {
+      "key": "colorDodge little last low destination 75 single",
+      "kind": "sample",
+      "value": [0.74902, 0.972549]
+    },
+    {
+      "key": "colorDodge little last low destination 75 tiled",
+      "kind": "sample",
+      "value": [0.74902, 0.901961]
+    },
+    {
+      "key": "colorBurn little last low destination 25 single",
+      "kind": "sample",
+      "value": [0.25098, 0.92549]
+    },
+    {
+      "key": "colorBurn little last low destination 25 tiled",
+      "kind": "sample",
+      "value": [0.25098, 0.901961]
+    },
+    {
+      "key": "colorBurn little last low destination 50 single",
+      "kind": "sample",
+      "value": [0.501961, 0.94902]
+    },
+    {
+      "key": "colorBurn little last low destination 50 tiled",
+      "kind": "sample",
+      "value": [0.501961, 0.901961]
+    },
+    {
+      "key": "colorBurn little last low destination 75 single",
+      "kind": "sample",
+      "value": [0.74902, 0.972549]
+    },
+    {
+      "key": "colorBurn little last low destination 75 tiled",
+      "kind": "sample",
+      "value": [0.74902, 0.901961]
+    },
+    {
+      "key": "softLight little last low destination 25 single",
+      "kind": "sample",
+      "value": [0.25098, 0.92549]
+    },
+    {
+      "key": "softLight little last low destination 25 tiled",
+      "kind": "sample",
+      "value": [0.25098, 0.901961]
+    },
+    {
+      "key": "softLight little last low destination 50 single",
+      "kind": "sample",
+      "value": [0.501961, 0.94902]
+    },
+    {
+      "key": "softLight little last low destination 50 tiled",
+      "kind": "sample",
+      "value": [0.501961, 0.901961]
+    },
+    {
+      "key": "softLight little last low destination 75 single",
+      "kind": "sample",
+      "value": [0.74902, 0.972549]
+    },
+    {
+      "key": "softLight little last low destination 75 tiled",
+      "kind": "sample",
+      "value": [0.74902, 0.901961]
+    },
+    {
+      "key": "hardLight little last low destination 25 single",
+      "kind": "sample",
+      "value": [0.25098, 0.92549]
+    },
+    {
+      "key": "hardLight little last low destination 25 tiled",
+      "kind": "sample",
+      "value": [0.25098, 0.901961]
+    },
+    {
+      "key": "hardLight little last low destination 50 single",
+      "kind": "sample",
+      "value": [0.501961, 0.94902]
+    },
+    {
+      "key": "hardLight little last low destination 50 tiled",
+      "kind": "sample",
+      "value": [0.501961, 0.901961]
+    },
+    {
+      "key": "hardLight little last low destination 75 single",
+      "kind": "sample",
+      "value": [0.74902, 0.972549]
+    },
+    {
+      "key": "hardLight little last low destination 75 tiled",
+      "kind": "sample",
+      "value": [0.74902, 0.901961]
+    },
+    {
+      "key": "difference little last low destination 25 single",
+      "kind": "sample",
+      "value": [0.25098, 0.92549]
+    },
+    {
+      "key": "difference little last low destination 25 tiled",
+      "kind": "sample",
+      "value": [0.25098, 0.901961]
+    },
+    {
+      "key": "difference little last low destination 50 single",
+      "kind": "sample",
+      "value": [0.501961, 0.94902]
+    },
+    {
+      "key": "difference little last low destination 50 tiled",
+      "kind": "sample",
+      "value": [0.501961, 0.901961]
+    },
+    {
+      "key": "difference little last low destination 75 single",
+      "kind": "sample",
+      "value": [0.74902, 0.972549]
+    },
+    {
+      "key": "difference little last low destination 75 tiled",
+      "kind": "sample",
+      "value": [0.74902, 0.901961]
+    },
+    {
+      "key": "exclusion little last low destination 25 single",
+      "kind": "sample",
+      "value": [0.25098, 0.92549]
+    },
+    {
+      "key": "exclusion little last low destination 25 tiled",
+      "kind": "sample",
+      "value": [0.25098, 0.901961]
+    },
+    {
+      "key": "exclusion little last low destination 50 single",
+      "kind": "sample",
+      "value": [0.501961, 0.94902]
+    },
+    {
+      "key": "exclusion little last low destination 50 tiled",
+      "kind": "sample",
+      "value": [0.501961, 0.901961]
+    },
+    {
+      "key": "exclusion little last low destination 75 single",
+      "kind": "sample",
+      "value": [0.74902, 0.972549]
+    },
+    {
+      "key": "exclusion little last low destination 75 tiled",
+      "kind": "sample",
+      "value": [0.74902, 0.901961]
+    },
+    {
+      "key": "multiply little last high destination 25 single",
+      "kind": "sample",
+      "value": [0.25098, 0.835294]
+    },
+    {
+      "key": "multiply little last high destination 25 tiled",
+      "kind": "sample",
+      "value": [0.25098, 0.784314]
+    },
+    {
+      "key": "multiply little last high destination 50 single",
+      "kind": "sample",
+      "value": [0.501961, 0.890196]
+    },
+    {
+      "key": "multiply little last high destination 50 tiled",
+      "kind": "sample",
+      "value": [0.501961, 0.784314]
+    },
+    {
+      "key": "multiply little last high destination 75 single",
+      "kind": "sample",
+      "value": [0.74902, 0.945098]
+    },
+    {
+      "key": "multiply little last high destination 75 tiled",
+      "kind": "sample",
+      "value": [0.74902, 0.784314]
+    },
+    {
+      "key": "screen little last high destination 25 single",
+      "kind": "sample",
+      "value": [0.25098, 0.835294]
+    },
+    {
+      "key": "screen little last high destination 25 tiled",
+      "kind": "sample",
+      "value": [0.25098, 0.784314]
+    },
+    {
+      "key": "screen little last high destination 50 single",
+      "kind": "sample",
+      "value": [0.501961, 0.890196]
+    },
+    {
+      "key": "screen little last high destination 50 tiled",
+      "kind": "sample",
+      "value": [0.501961, 0.784314]
+    },
+    {
+      "key": "screen little last high destination 75 single",
+      "kind": "sample",
+      "value": [0.74902, 0.945098]
+    },
+    {
+      "key": "screen little last high destination 75 tiled",
+      "kind": "sample",
+      "value": [0.74902, 0.784314]
+    },
+    {
+      "key": "overlay little last high destination 25 single",
+      "kind": "sample",
+      "value": [0.25098, 0.835294]
+    },
+    {
+      "key": "overlay little last high destination 25 tiled",
+      "kind": "sample",
+      "value": [0.25098, 0.784314]
+    },
+    {
+      "key": "overlay little last high destination 50 single",
+      "kind": "sample",
+      "value": [0.501961, 0.890196]
+    },
+    {
+      "key": "overlay little last high destination 50 tiled",
+      "kind": "sample",
+      "value": [0.501961, 0.784314]
+    },
+    {
+      "key": "overlay little last high destination 75 single",
+      "kind": "sample",
+      "value": [0.74902, 0.945098]
+    },
+    {
+      "key": "overlay little last high destination 75 tiled",
+      "kind": "sample",
+      "value": [0.74902, 0.784314]
+    },
+    {
+      "key": "darken little last high destination 25 single",
+      "kind": "sample",
+      "value": [0.25098, 0.835294]
+    },
+    {
+      "key": "darken little last high destination 25 tiled",
+      "kind": "sample",
+      "value": [0.25098, 0.784314]
+    },
+    {
+      "key": "darken little last high destination 50 single",
+      "kind": "sample",
+      "value": [0.501961, 0.890196]
+    },
+    {
+      "key": "darken little last high destination 50 tiled",
+      "kind": "sample",
+      "value": [0.501961, 0.784314]
+    },
+    {
+      "key": "darken little last high destination 75 single",
+      "kind": "sample",
+      "value": [0.74902, 0.945098]
+    },
+    {
+      "key": "darken little last high destination 75 tiled",
+      "kind": "sample",
+      "value": [0.74902, 0.784314]
+    },
+    {
+      "key": "lighten little last high destination 25 single",
+      "kind": "sample",
+      "value": [0.25098, 0.835294]
+    },
+    {
+      "key": "lighten little last high destination 25 tiled",
+      "kind": "sample",
+      "value": [0.25098, 0.784314]
+    },
+    {
+      "key": "lighten little last high destination 50 single",
+      "kind": "sample",
+      "value": [0.501961, 0.890196]
+    },
+    {
+      "key": "lighten little last high destination 50 tiled",
+      "kind": "sample",
+      "value": [0.501961, 0.784314]
+    },
+    {
+      "key": "lighten little last high destination 75 single",
+      "kind": "sample",
+      "value": [0.74902, 0.945098]
+    },
+    {
+      "key": "lighten little last high destination 75 tiled",
+      "kind": "sample",
+      "value": [0.74902, 0.784314]
+    },
+    {
+      "key": "colorDodge little last high destination 25 single",
+      "kind": "sample",
+      "value": [0.25098, 0.835294]
+    },
+    {
+      "key": "colorDodge little last high destination 25 tiled",
+      "kind": "sample",
+      "value": [0.25098, 0.784314]
+    },
+    {
+      "key": "colorDodge little last high destination 50 single",
+      "kind": "sample",
+      "value": [0.501961, 0.890196]
+    },
+    {
+      "key": "colorDodge little last high destination 50 tiled",
+      "kind": "sample",
+      "value": [0.501961, 0.784314]
+    },
+    {
+      "key": "colorDodge little last high destination 75 single",
+      "kind": "sample",
+      "value": [0.74902, 0.945098]
+    },
+    {
+      "key": "colorDodge little last high destination 75 tiled",
+      "kind": "sample",
+      "value": [0.74902, 0.784314]
+    },
+    {
+      "key": "colorBurn little last high destination 25 single",
+      "kind": "sample",
+      "value": [0.25098, 0.835294]
+    },
+    {
+      "key": "colorBurn little last high destination 25 tiled",
+      "kind": "sample",
+      "value": [0.25098, 0.784314]
+    },
+    {
+      "key": "colorBurn little last high destination 50 single",
+      "kind": "sample",
+      "value": [0.501961, 0.890196]
+    },
+    {
+      "key": "colorBurn little last high destination 50 tiled",
+      "kind": "sample",
+      "value": [0.501961, 0.784314]
+    },
+    {
+      "key": "colorBurn little last high destination 75 single",
+      "kind": "sample",
+      "value": [0.74902, 0.945098]
+    },
+    {
+      "key": "colorBurn little last high destination 75 tiled",
+      "kind": "sample",
+      "value": [0.74902, 0.784314]
+    },
+    {
+      "key": "softLight little last high destination 25 single",
+      "kind": "sample",
+      "value": [0.25098, 0.835294]
+    },
+    {
+      "key": "softLight little last high destination 25 tiled",
+      "kind": "sample",
+      "value": [0.25098, 0.784314]
+    },
+    {
+      "key": "softLight little last high destination 50 single",
+      "kind": "sample",
+      "value": [0.501961, 0.890196]
+    },
+    {
+      "key": "softLight little last high destination 50 tiled",
+      "kind": "sample",
+      "value": [0.501961, 0.784314]
+    },
+    {
+      "key": "softLight little last high destination 75 single",
+      "kind": "sample",
+      "value": [0.74902, 0.945098]
+    },
+    {
+      "key": "softLight little last high destination 75 tiled",
+      "kind": "sample",
+      "value": [0.74902, 0.784314]
+    },
+    {
+      "key": "hardLight little last high destination 25 single",
+      "kind": "sample",
+      "value": [0.25098, 0.835294]
+    },
+    {
+      "key": "hardLight little last high destination 25 tiled",
+      "kind": "sample",
+      "value": [0.25098, 0.784314]
+    },
+    {
+      "key": "hardLight little last high destination 50 single",
+      "kind": "sample",
+      "value": [0.501961, 0.890196]
+    },
+    {
+      "key": "hardLight little last high destination 50 tiled",
+      "kind": "sample",
+      "value": [0.501961, 0.784314]
+    },
+    {
+      "key": "hardLight little last high destination 75 single",
+      "kind": "sample",
+      "value": [0.74902, 0.945098]
+    },
+    {
+      "key": "hardLight little last high destination 75 tiled",
+      "kind": "sample",
+      "value": [0.74902, 0.784314]
+    },
+    {
+      "key": "difference little last high destination 25 single",
+      "kind": "sample",
+      "value": [0.25098, 0.835294]
+    },
+    {
+      "key": "difference little last high destination 25 tiled",
+      "kind": "sample",
+      "value": [0.25098, 0.784314]
+    },
+    {
+      "key": "difference little last high destination 50 single",
+      "kind": "sample",
+      "value": [0.501961, 0.890196]
+    },
+    {
+      "key": "difference little last high destination 50 tiled",
+      "kind": "sample",
+      "value": [0.501961, 0.784314]
+    },
+    {
+      "key": "difference little last high destination 75 single",
+      "kind": "sample",
+      "value": [0.74902, 0.945098]
+    },
+    {
+      "key": "difference little last high destination 75 tiled",
+      "kind": "sample",
+      "value": [0.74902, 0.784314]
+    },
+    {
+      "key": "exclusion little last high destination 25 single",
+      "kind": "sample",
+      "value": [0.25098, 0.835294]
+    },
+    {
+      "key": "exclusion little last high destination 25 tiled",
+      "kind": "sample",
+      "value": [0.25098, 0.784314]
+    },
+    {
+      "key": "exclusion little last high destination 50 single",
+      "kind": "sample",
+      "value": [0.501961, 0.890196]
+    },
+    {
+      "key": "exclusion little last high destination 50 tiled",
+      "kind": "sample",
+      "value": [0.501961, 0.784314]
+    },
+    {
+      "key": "exclusion little last high destination 75 single",
+      "kind": "sample",
+      "value": [0.74902, 0.945098]
+    },
+    {
+      "key": "exclusion little last high destination 75 tiled",
+      "kind": "sample",
+      "value": [0.74902, 0.784314]
+    },
+    {
+      "key": "multiply little straight last destination 25 single",
+      "kind": "sample",
+      "value": [0.25098, 0.513725]
+    },
+    {
+      "key": "multiply little straight last destination 25 tiled",
+      "kind": "sample",
+      "value": [0.25098, 0.352941]
+    },
+    {
+      "key": "multiply little straight last destination 50 single",
+      "kind": "sample",
+      "value": [0.501961, 0.67451]
+    },
+    {
+      "key": "multiply little straight last destination 50 tiled",
+      "kind": "sample",
+      "value": [0.501961, 0.352941]
+    },
+    {
+      "key": "multiply little straight last destination 75 single",
+      "kind": "sample",
+      "value": [0.74902, 0.835294]
+    },
+    {
+      "key": "multiply little straight last destination 75 tiled",
+      "kind": "sample",
+      "value": [0.74902, 0.352941]
+    },
+    {
+      "key": "screen little straight last destination 25 single",
+      "kind": "sample",
+      "value": [0.25098, 0.513725]
+    },
+    {
+      "key": "screen little straight last destination 25 tiled",
+      "kind": "sample",
+      "value": [0.25098, 0.352941]
+    },
+    {
+      "key": "screen little straight last destination 50 single",
+      "kind": "sample",
+      "value": [0.501961, 0.67451]
+    },
+    {
+      "key": "screen little straight last destination 50 tiled",
+      "kind": "sample",
+      "value": [0.501961, 0.352941]
+    },
+    {
+      "key": "screen little straight last destination 75 single",
+      "kind": "sample",
+      "value": [0.74902, 0.835294]
+    },
+    {
+      "key": "screen little straight last destination 75 tiled",
+      "kind": "sample",
+      "value": [0.74902, 0.352941]
+    },
+    {
+      "key": "overlay little straight last destination 25 single",
+      "kind": "sample",
+      "value": [0.25098, 0.513725]
+    },
+    {
+      "key": "overlay little straight last destination 25 tiled",
+      "kind": "sample",
+      "value": [0.25098, 0.352941]
+    },
+    {
+      "key": "overlay little straight last destination 50 single",
+      "kind": "sample",
+      "value": [0.501961, 0.67451]
+    },
+    {
+      "key": "overlay little straight last destination 50 tiled",
+      "kind": "sample",
+      "value": [0.501961, 0.352941]
+    },
+    {
+      "key": "overlay little straight last destination 75 single",
+      "kind": "sample",
+      "value": [0.74902, 0.835294]
+    },
+    {
+      "key": "overlay little straight last destination 75 tiled",
+      "kind": "sample",
+      "value": [0.74902, 0.352941]
+    },
+    {
+      "key": "darken little straight last destination 25 single",
+      "kind": "sample",
+      "value": [0.25098, 0.513725]
+    },
+    {
+      "key": "darken little straight last destination 25 tiled",
+      "kind": "sample",
+      "value": [0.25098, 0.352941]
+    },
+    {
+      "key": "darken little straight last destination 50 single",
+      "kind": "sample",
+      "value": [0.501961, 0.67451]
+    },
+    {
+      "key": "darken little straight last destination 50 tiled",
+      "kind": "sample",
+      "value": [0.501961, 0.352941]
+    },
+    {
+      "key": "darken little straight last destination 75 single",
+      "kind": "sample",
+      "value": [0.74902, 0.835294]
+    },
+    {
+      "key": "darken little straight last destination 75 tiled",
+      "kind": "sample",
+      "value": [0.74902, 0.352941]
+    },
+    {
+      "key": "lighten little straight last destination 25 single",
+      "kind": "sample",
+      "value": [0.25098, 0.513725]
+    },
+    {
+      "key": "lighten little straight last destination 25 tiled",
+      "kind": "sample",
+      "value": [0.25098, 0.352941]
+    },
+    {
+      "key": "lighten little straight last destination 50 single",
+      "kind": "sample",
+      "value": [0.501961, 0.67451]
+    },
+    {
+      "key": "lighten little straight last destination 50 tiled",
+      "kind": "sample",
+      "value": [0.501961, 0.352941]
+    },
+    {
+      "key": "lighten little straight last destination 75 single",
+      "kind": "sample",
+      "value": [0.74902, 0.835294]
+    },
+    {
+      "key": "lighten little straight last destination 75 tiled",
+      "kind": "sample",
+      "value": [0.74902, 0.352941]
+    },
+    {
+      "key": "colorDodge little straight last destination 25 single",
+      "kind": "sample",
+      "value": [0.25098, 0.513725]
+    },
+    {
+      "key": "colorDodge little straight last destination 25 tiled",
+      "kind": "sample",
+      "value": [0.25098, 0.352941]
+    },
+    {
+      "key": "colorDodge little straight last destination 50 single",
+      "kind": "sample",
+      "value": [0.501961, 0.67451]
+    },
+    {
+      "key": "colorDodge little straight last destination 50 tiled",
+      "kind": "sample",
+      "value": [0.501961, 0.352941]
+    },
+    {
+      "key": "colorDodge little straight last destination 75 single",
+      "kind": "sample",
+      "value": [0.74902, 0.835294]
+    },
+    {
+      "key": "colorDodge little straight last destination 75 tiled",
+      "kind": "sample",
+      "value": [0.74902, 0.352941]
+    },
+    {
+      "key": "colorBurn little straight last destination 25 single",
+      "kind": "sample",
+      "value": [0.25098, 0.513725]
+    },
+    {
+      "key": "colorBurn little straight last destination 25 tiled",
+      "kind": "sample",
+      "value": [0.25098, 0.352941]
+    },
+    {
+      "key": "colorBurn little straight last destination 50 single",
+      "kind": "sample",
+      "value": [0.501961, 0.67451]
+    },
+    {
+      "key": "colorBurn little straight last destination 50 tiled",
+      "kind": "sample",
+      "value": [0.501961, 0.352941]
+    },
+    {
+      "key": "colorBurn little straight last destination 75 single",
+      "kind": "sample",
+      "value": [0.74902, 0.835294]
+    },
+    {
+      "key": "colorBurn little straight last destination 75 tiled",
+      "kind": "sample",
+      "value": [0.74902, 0.352941]
+    },
+    {
+      "key": "softLight little straight last destination 25 single",
+      "kind": "sample",
+      "value": [0.25098, 0.513725]
+    },
+    {
+      "key": "softLight little straight last destination 25 tiled",
+      "kind": "sample",
+      "value": [0.25098, 0.352941]
+    },
+    {
+      "key": "softLight little straight last destination 50 single",
+      "kind": "sample",
+      "value": [0.501961, 0.67451]
+    },
+    {
+      "key": "softLight little straight last destination 50 tiled",
+      "kind": "sample",
+      "value": [0.501961, 0.352941]
+    },
+    {
+      "key": "softLight little straight last destination 75 single",
+      "kind": "sample",
+      "value": [0.74902, 0.835294]
+    },
+    {
+      "key": "softLight little straight last destination 75 tiled",
+      "kind": "sample",
+      "value": [0.74902, 0.352941]
+    },
+    {
+      "key": "hardLight little straight last destination 25 single",
+      "kind": "sample",
+      "value": [0.25098, 0.513725]
+    },
+    {
+      "key": "hardLight little straight last destination 25 tiled",
+      "kind": "sample",
+      "value": [0.25098, 0.352941]
+    },
+    {
+      "key": "hardLight little straight last destination 50 single",
+      "kind": "sample",
+      "value": [0.501961, 0.67451]
+    },
+    {
+      "key": "hardLight little straight last destination 50 tiled",
+      "kind": "sample",
+      "value": [0.501961, 0.352941]
+    },
+    {
+      "key": "hardLight little straight last destination 75 single",
+      "kind": "sample",
+      "value": [0.74902, 0.835294]
+    },
+    {
+      "key": "hardLight little straight last destination 75 tiled",
+      "kind": "sample",
+      "value": [0.74902, 0.352941]
+    },
+    {
+      "key": "difference little straight last destination 25 single",
+      "kind": "sample",
+      "value": [0.25098, 0.513725]
+    },
+    {
+      "key": "difference little straight last destination 25 tiled",
+      "kind": "sample",
+      "value": [0.25098, 0.352941]
+    },
+    {
+      "key": "difference little straight last destination 50 single",
+      "kind": "sample",
+      "value": [0.501961, 0.67451]
+    },
+    {
+      "key": "difference little straight last destination 50 tiled",
+      "kind": "sample",
+      "value": [0.501961, 0.352941]
+    },
+    {
+      "key": "difference little straight last destination 75 single",
+      "kind": "sample",
+      "value": [0.74902, 0.835294]
+    },
+    {
+      "key": "difference little straight last destination 75 tiled",
+      "kind": "sample",
+      "value": [0.74902, 0.352941]
+    },
+    {
+      "key": "exclusion little straight last destination 25 single",
+      "kind": "sample",
+      "value": [0.25098, 0.513725]
+    },
+    {
+      "key": "exclusion little straight last destination 25 tiled",
+      "kind": "sample",
+      "value": [0.25098, 0.352941]
+    },
+    {
+      "key": "exclusion little straight last destination 50 single",
+      "kind": "sample",
+      "value": [0.501961, 0.67451]
+    },
+    {
+      "key": "exclusion little straight last destination 50 tiled",
+      "kind": "sample",
+      "value": [0.501961, 0.352941]
+    },
+    {
+      "key": "exclusion little straight last destination 75 single",
+      "kind": "sample",
+      "value": [0.74902, 0.835294]
+    },
+    {
+      "key": "exclusion little straight last destination 75 tiled",
+      "kind": "sample",
+      "value": [0.74902, 0.352941]
+    },
+    {
+      "key": "multiply little straight first destination 25 single",
+      "kind": "sample",
+      "value": [0.25098, 0.92549]
+    },
+    {
+      "key": "multiply little straight first destination 25 tiled",
+      "kind": "sample",
+      "value": [0.25098, 0.901961]
+    },
+    {
+      "key": "multiply little straight first destination 50 single",
+      "kind": "sample",
+      "value": [0.501961, 0.94902]
+    },
+    {
+      "key": "multiply little straight first destination 50 tiled",
+      "kind": "sample",
+      "value": [0.501961, 0.901961]
+    },
+    {
+      "key": "multiply little straight first destination 75 single",
+      "kind": "sample",
+      "value": [0.74902, 0.972549]
+    },
+    {
+      "key": "multiply little straight first destination 75 tiled",
+      "kind": "sample",
+      "value": [0.74902, 0.901961]
+    },
+    {
+      "key": "screen little straight first destination 25 single",
+      "kind": "sample",
+      "value": [0.25098, 0.92549]
+    },
+    {
+      "key": "screen little straight first destination 25 tiled",
+      "kind": "sample",
+      "value": [0.25098, 0.901961]
+    },
+    {
+      "key": "screen little straight first destination 50 single",
+      "kind": "sample",
+      "value": [0.501961, 0.94902]
+    },
+    {
+      "key": "screen little straight first destination 50 tiled",
+      "kind": "sample",
+      "value": [0.501961, 0.901961]
+    },
+    {
+      "key": "screen little straight first destination 75 single",
+      "kind": "sample",
+      "value": [0.74902, 0.972549]
+    },
+    {
+      "key": "screen little straight first destination 75 tiled",
+      "kind": "sample",
+      "value": [0.74902, 0.901961]
+    },
+    {
+      "key": "overlay little straight first destination 25 single",
+      "kind": "sample",
+      "value": [0.25098, 0.92549]
+    },
+    {
+      "key": "overlay little straight first destination 25 tiled",
+      "kind": "sample",
+      "value": [0.25098, 0.901961]
+    },
+    {
+      "key": "overlay little straight first destination 50 single",
+      "kind": "sample",
+      "value": [0.501961, 0.94902]
+    },
+    {
+      "key": "overlay little straight first destination 50 tiled",
+      "kind": "sample",
+      "value": [0.501961, 0.901961]
+    },
+    {
+      "key": "overlay little straight first destination 75 single",
+      "kind": "sample",
+      "value": [0.74902, 0.972549]
+    },
+    {
+      "key": "overlay little straight first destination 75 tiled",
+      "kind": "sample",
+      "value": [0.74902, 0.901961]
+    },
+    {
+      "key": "darken little straight first destination 25 single",
+      "kind": "sample",
+      "value": [0.25098, 0.92549]
+    },
+    {
+      "key": "darken little straight first destination 25 tiled",
+      "kind": "sample",
+      "value": [0.25098, 0.901961]
+    },
+    {
+      "key": "darken little straight first destination 50 single",
+      "kind": "sample",
+      "value": [0.501961, 0.94902]
+    },
+    {
+      "key": "darken little straight first destination 50 tiled",
+      "kind": "sample",
+      "value": [0.501961, 0.901961]
+    },
+    {
+      "key": "darken little straight first destination 75 single",
+      "kind": "sample",
+      "value": [0.74902, 0.972549]
+    },
+    {
+      "key": "darken little straight first destination 75 tiled",
+      "kind": "sample",
+      "value": [0.74902, 0.901961]
+    },
+    {
+      "key": "lighten little straight first destination 25 single",
+      "kind": "sample",
+      "value": [0.25098, 0.92549]
+    },
+    {
+      "key": "lighten little straight first destination 25 tiled",
+      "kind": "sample",
+      "value": [0.25098, 0.901961]
+    },
+    {
+      "key": "lighten little straight first destination 50 single",
+      "kind": "sample",
+      "value": [0.501961, 0.94902]
+    },
+    {
+      "key": "lighten little straight first destination 50 tiled",
+      "kind": "sample",
+      "value": [0.501961, 0.901961]
+    },
+    {
+      "key": "lighten little straight first destination 75 single",
+      "kind": "sample",
+      "value": [0.74902, 0.972549]
+    },
+    {
+      "key": "lighten little straight first destination 75 tiled",
+      "kind": "sample",
+      "value": [0.74902, 0.901961]
+    },
+    {
+      "key": "colorDodge little straight first destination 25 single",
+      "kind": "sample",
+      "value": [0.25098, 0.92549]
+    },
+    {
+      "key": "colorDodge little straight first destination 25 tiled",
+      "kind": "sample",
+      "value": [0.25098, 0.901961]
+    },
+    {
+      "key": "colorDodge little straight first destination 50 single",
+      "kind": "sample",
+      "value": [0.501961, 0.94902]
+    },
+    {
+      "key": "colorDodge little straight first destination 50 tiled",
+      "kind": "sample",
+      "value": [0.501961, 0.901961]
+    },
+    {
+      "key": "colorDodge little straight first destination 75 single",
+      "kind": "sample",
+      "value": [0.74902, 0.972549]
+    },
+    {
+      "key": "colorDodge little straight first destination 75 tiled",
+      "kind": "sample",
+      "value": [0.74902, 0.901961]
+    },
+    {
+      "key": "colorBurn little straight first destination 25 single",
+      "kind": "sample",
+      "value": [0.25098, 0.92549]
+    },
+    {
+      "key": "colorBurn little straight first destination 25 tiled",
+      "kind": "sample",
+      "value": [0.25098, 0.901961]
+    },
+    {
+      "key": "colorBurn little straight first destination 50 single",
+      "kind": "sample",
+      "value": [0.501961, 0.94902]
+    },
+    {
+      "key": "colorBurn little straight first destination 50 tiled",
+      "kind": "sample",
+      "value": [0.501961, 0.901961]
+    },
+    {
+      "key": "colorBurn little straight first destination 75 single",
+      "kind": "sample",
+      "value": [0.74902, 0.972549]
+    },
+    {
+      "key": "colorBurn little straight first destination 75 tiled",
+      "kind": "sample",
+      "value": [0.74902, 0.901961]
+    },
+    {
+      "key": "softLight little straight first destination 25 single",
+      "kind": "sample",
+      "value": [0.25098, 0.92549]
+    },
+    {
+      "key": "softLight little straight first destination 25 tiled",
+      "kind": "sample",
+      "value": [0.25098, 0.901961]
+    },
+    {
+      "key": "softLight little straight first destination 50 single",
+      "kind": "sample",
+      "value": [0.501961, 0.94902]
+    },
+    {
+      "key": "softLight little straight first destination 50 tiled",
+      "kind": "sample",
+      "value": [0.501961, 0.901961]
+    },
+    {
+      "key": "softLight little straight first destination 75 single",
+      "kind": "sample",
+      "value": [0.74902, 0.972549]
+    },
+    {
+      "key": "softLight little straight first destination 75 tiled",
+      "kind": "sample",
+      "value": [0.74902, 0.901961]
+    },
+    {
+      "key": "hardLight little straight first destination 25 single",
+      "kind": "sample",
+      "value": [0.25098, 0.92549]
+    },
+    {
+      "key": "hardLight little straight first destination 25 tiled",
+      "kind": "sample",
+      "value": [0.25098, 0.901961]
+    },
+    {
+      "key": "hardLight little straight first destination 50 single",
+      "kind": "sample",
+      "value": [0.501961, 0.94902]
+    },
+    {
+      "key": "hardLight little straight first destination 50 tiled",
+      "kind": "sample",
+      "value": [0.501961, 0.901961]
+    },
+    {
+      "key": "hardLight little straight first destination 75 single",
+      "kind": "sample",
+      "value": [0.74902, 0.972549]
+    },
+    {
+      "key": "hardLight little straight first destination 75 tiled",
+      "kind": "sample",
+      "value": [0.74902, 0.901961]
+    },
+    {
+      "key": "difference little straight first destination 25 single",
+      "kind": "sample",
+      "value": [0.25098, 0.92549]
+    },
+    {
+      "key": "difference little straight first destination 25 tiled",
+      "kind": "sample",
+      "value": [0.25098, 0.901961]
+    },
+    {
+      "key": "difference little straight first destination 50 single",
+      "kind": "sample",
+      "value": [0.501961, 0.94902]
+    },
+    {
+      "key": "difference little straight first destination 50 tiled",
+      "kind": "sample",
+      "value": [0.501961, 0.901961]
+    },
+    {
+      "key": "difference little straight first destination 75 single",
+      "kind": "sample",
+      "value": [0.74902, 0.972549]
+    },
+    {
+      "key": "difference little straight first destination 75 tiled",
+      "kind": "sample",
+      "value": [0.74902, 0.901961]
+    },
+    {
+      "key": "exclusion little straight first destination 25 single",
+      "kind": "sample",
+      "value": [0.25098, 0.92549]
+    },
+    {
+      "key": "exclusion little straight first destination 25 tiled",
+      "kind": "sample",
+      "value": [0.25098, 0.901961]
+    },
+    {
+      "key": "exclusion little straight first destination 50 single",
+      "kind": "sample",
+      "value": [0.501961, 0.94902]
+    },
+    {
+      "key": "exclusion little straight first destination 50 tiled",
+      "kind": "sample",
+      "value": [0.501961, 0.901961]
+    },
+    {
+      "key": "exclusion little straight first destination 75 single",
+      "kind": "sample",
+      "value": [0.74902, 0.972549]
+    },
+    {
+      "key": "exclusion little straight first destination 75 tiled",
+      "kind": "sample",
+      "value": [0.74902, 0.901961]
+    },
+    {
+      "key": "multiply wide big last destination 25 single",
+      "kind": "sample",
+      "value": [0.25098, 0.364706]
+    },
+    {
+      "key": "multiply wide big last destination 25 tiled",
+      "kind": "sample",
+      "value": [0.25098, 0.156863]
+    },
+    {
+      "key": "multiply wide big last destination 50 single",
+      "kind": "sample",
+      "value": [0.501961, 0.576471]
+    },
+    {
+      "key": "multiply wide big last destination 50 tiled",
+      "kind": "sample",
+      "value": [0.501961, 0.156863]
+    },
+    {
+      "key": "multiply wide big last destination 75 single",
+      "kind": "sample",
+      "value": [0.74902, 0.788235]
+    },
+    {
+      "key": "multiply wide big last destination 75 tiled",
+      "kind": "sample",
+      "value": [0.74902, 0.156863]
+    },
+    {
+      "key": "screen wide big last destination 25 single",
+      "kind": "sample",
+      "value": [0.25098, 0.364706]
+    },
+    {
+      "key": "screen wide big last destination 25 tiled",
+      "kind": "sample",
+      "value": [0.25098, 0.156863]
+    },
+    {
+      "key": "screen wide big last destination 50 single",
+      "kind": "sample",
+      "value": [0.501961, 0.576471]
+    },
+    {
+      "key": "screen wide big last destination 50 tiled",
+      "kind": "sample",
+      "value": [0.501961, 0.156863]
+    },
+    {
+      "key": "screen wide big last destination 75 single",
+      "kind": "sample",
+      "value": [0.74902, 0.788235]
+    },
+    {
+      "key": "screen wide big last destination 75 tiled",
+      "kind": "sample",
+      "value": [0.74902, 0.156863]
+    },
+    {
+      "key": "overlay wide big last destination 25 single",
+      "kind": "sample",
+      "value": [0.25098, 0.364706]
+    },
+    {
+      "key": "overlay wide big last destination 25 tiled",
+      "kind": "sample",
+      "value": [0.25098, 0.156863]
+    },
+    {
+      "key": "overlay wide big last destination 50 single",
+      "kind": "sample",
+      "value": [0.501961, 0.576471]
+    },
+    {
+      "key": "overlay wide big last destination 50 tiled",
+      "kind": "sample",
+      "value": [0.501961, 0.156863]
+    },
+    {
+      "key": "overlay wide big last destination 75 single",
+      "kind": "sample",
+      "value": [0.74902, 0.788235]
+    },
+    {
+      "key": "overlay wide big last destination 75 tiled",
+      "kind": "sample",
+      "value": [0.74902, 0.156863]
+    },
+    {
+      "key": "darken wide big last destination 25 single",
+      "kind": "sample",
+      "value": [0.25098, 0.364706]
+    },
+    {
+      "key": "darken wide big last destination 25 tiled",
+      "kind": "sample",
+      "value": [0.25098, 0.156863]
+    },
+    {
+      "key": "darken wide big last destination 50 single",
+      "kind": "sample",
+      "value": [0.501961, 0.576471]
+    },
+    {
+      "key": "darken wide big last destination 50 tiled",
+      "kind": "sample",
+      "value": [0.501961, 0.156863]
+    },
+    {
+      "key": "darken wide big last destination 75 single",
+      "kind": "sample",
+      "value": [0.74902, 0.788235]
+    },
+    {
+      "key": "darken wide big last destination 75 tiled",
+      "kind": "sample",
+      "value": [0.74902, 0.156863]
+    },
+    {
+      "key": "lighten wide big last destination 25 single",
+      "kind": "sample",
+      "value": [0.25098, 0.364706]
+    },
+    {
+      "key": "lighten wide big last destination 25 tiled",
+      "kind": "sample",
+      "value": [0.25098, 0.156863]
+    },
+    {
+      "key": "lighten wide big last destination 50 single",
+      "kind": "sample",
+      "value": [0.501961, 0.576471]
+    },
+    {
+      "key": "lighten wide big last destination 50 tiled",
+      "kind": "sample",
+      "value": [0.501961, 0.156863]
+    },
+    {
+      "key": "lighten wide big last destination 75 single",
+      "kind": "sample",
+      "value": [0.74902, 0.788235]
+    },
+    {
+      "key": "lighten wide big last destination 75 tiled",
+      "kind": "sample",
+      "value": [0.74902, 0.156863]
+    },
+    {
+      "key": "colorDodge wide big last destination 25 single",
+      "kind": "sample",
+      "value": [0.25098, 0.364706]
+    },
+    {
+      "key": "colorDodge wide big last destination 25 tiled",
+      "kind": "sample",
+      "value": [0.25098, 0.156863]
+    },
+    {
+      "key": "colorDodge wide big last destination 50 single",
+      "kind": "sample",
+      "value": [0.501961, 0.576471]
+    },
+    {
+      "key": "colorDodge wide big last destination 50 tiled",
+      "kind": "sample",
+      "value": [0.501961, 0.156863]
+    },
+    {
+      "key": "colorDodge wide big last destination 75 single",
+      "kind": "sample",
+      "value": [0.74902, 0.788235]
+    },
+    {
+      "key": "colorDodge wide big last destination 75 tiled",
+      "kind": "sample",
+      "value": [0.74902, 0.156863]
+    },
+    {
+      "key": "colorBurn wide big last destination 25 single",
+      "kind": "sample",
+      "value": [0.25098, 0.364706]
+    },
+    {
+      "key": "colorBurn wide big last destination 25 tiled",
+      "kind": "sample",
+      "value": [0.25098, 0.156863]
+    },
+    {
+      "key": "colorBurn wide big last destination 50 single",
+      "kind": "sample",
+      "value": [0.501961, 0.576471]
+    },
+    {
+      "key": "colorBurn wide big last destination 50 tiled",
+      "kind": "sample",
+      "value": [0.501961, 0.156863]
+    },
+    {
+      "key": "colorBurn wide big last destination 75 single",
+      "kind": "sample",
+      "value": [0.74902, 0.788235]
+    },
+    {
+      "key": "colorBurn wide big last destination 75 tiled",
+      "kind": "sample",
+      "value": [0.74902, 0.156863]
+    },
+    {
+      "key": "softLight wide big last destination 25 single",
+      "kind": "sample",
+      "value": [0.25098, 0.364706]
+    },
+    {
+      "key": "softLight wide big last destination 25 tiled",
+      "kind": "sample",
+      "value": [0.25098, 0.156863]
+    },
+    {
+      "key": "softLight wide big last destination 50 single",
+      "kind": "sample",
+      "value": [0.501961, 0.576471]
+    },
+    {
+      "key": "softLight wide big last destination 50 tiled",
+      "kind": "sample",
+      "value": [0.501961, 0.156863]
+    },
+    {
+      "key": "softLight wide big last destination 75 single",
+      "kind": "sample",
+      "value": [0.74902, 0.788235]
+    },
+    {
+      "key": "softLight wide big last destination 75 tiled",
+      "kind": "sample",
+      "value": [0.74902, 0.156863]
+    },
+    {
+      "key": "hardLight wide big last destination 25 single",
+      "kind": "sample",
+      "value": [0.25098, 0.364706]
+    },
+    {
+      "key": "hardLight wide big last destination 25 tiled",
+      "kind": "sample",
+      "value": [0.25098, 0.156863]
+    },
+    {
+      "key": "hardLight wide big last destination 50 single",
+      "kind": "sample",
+      "value": [0.501961, 0.576471]
+    },
+    {
+      "key": "hardLight wide big last destination 50 tiled",
+      "kind": "sample",
+      "value": [0.501961, 0.156863]
+    },
+    {
+      "key": "hardLight wide big last destination 75 single",
+      "kind": "sample",
+      "value": [0.74902, 0.788235]
+    },
+    {
+      "key": "hardLight wide big last destination 75 tiled",
+      "kind": "sample",
+      "value": [0.74902, 0.156863]
+    },
+    {
+      "key": "difference wide big last destination 25 single",
+      "kind": "sample",
+      "value": [0.25098, 0.364706]
+    },
+    {
+      "key": "difference wide big last destination 25 tiled",
+      "kind": "sample",
+      "value": [0.25098, 0.156863]
+    },
+    {
+      "key": "difference wide big last destination 50 single",
+      "kind": "sample",
+      "value": [0.501961, 0.576471]
+    },
+    {
+      "key": "difference wide big last destination 50 tiled",
+      "kind": "sample",
+      "value": [0.501961, 0.156863]
+    },
+    {
+      "key": "difference wide big last destination 75 single",
+      "kind": "sample",
+      "value": [0.74902, 0.788235]
+    },
+    {
+      "key": "difference wide big last destination 75 tiled",
+      "kind": "sample",
+      "value": [0.74902, 0.156863]
+    },
+    {
+      "key": "exclusion wide big last destination 25 single",
+      "kind": "sample",
+      "value": [0.25098, 0.364706]
+    },
+    {
+      "key": "exclusion wide big last destination 25 tiled",
+      "kind": "sample",
+      "value": [0.25098, 0.156863]
+    },
+    {
+      "key": "exclusion wide big last destination 50 single",
+      "kind": "sample",
+      "value": [0.501961, 0.576471]
+    },
+    {
+      "key": "exclusion wide big last destination 50 tiled",
+      "kind": "sample",
+      "value": [0.501961, 0.156863]
+    },
+    {
+      "key": "exclusion wide big last destination 75 single",
+      "kind": "sample",
+      "value": [0.74902, 0.788235]
+    },
+    {
+      "key": "exclusion wide big last destination 75 tiled",
+      "kind": "sample",
+      "value": [0.74902, 0.156863]
+    },
+    {
+      "key": "multiply wide little last destination 25 single",
+      "kind": "sample",
+      "value": [0.25098, 0.364706]
+    },
+    {
+      "key": "multiply wide little last destination 25 tiled",
+      "kind": "sample",
+      "value": [0.25098, 0.156863]
+    },
+    {
+      "key": "multiply wide little last destination 50 single",
+      "kind": "sample",
+      "value": [0.501961, 0.576471]
+    },
+    {
+      "key": "multiply wide little last destination 50 tiled",
+      "kind": "sample",
+      "value": [0.501961, 0.156863]
+    },
+    {
+      "key": "multiply wide little last destination 75 single",
+      "kind": "sample",
+      "value": [0.74902, 0.788235]
+    },
+    {
+      "key": "multiply wide little last destination 75 tiled",
+      "kind": "sample",
+      "value": [0.74902, 0.156863]
+    },
+    {
+      "key": "screen wide little last destination 25 single",
+      "kind": "sample",
+      "value": [0.25098, 0.364706]
+    },
+    {
+      "key": "screen wide little last destination 25 tiled",
+      "kind": "sample",
+      "value": [0.25098, 0.156863]
+    },
+    {
+      "key": "screen wide little last destination 50 single",
+      "kind": "sample",
+      "value": [0.501961, 0.576471]
+    },
+    {
+      "key": "screen wide little last destination 50 tiled",
+      "kind": "sample",
+      "value": [0.501961, 0.156863]
+    },
+    {
+      "key": "screen wide little last destination 75 single",
+      "kind": "sample",
+      "value": [0.74902, 0.788235]
+    },
+    {
+      "key": "screen wide little last destination 75 tiled",
+      "kind": "sample",
+      "value": [0.74902, 0.156863]
+    },
+    {
+      "key": "overlay wide little last destination 25 single",
+      "kind": "sample",
+      "value": [0.25098, 0.364706]
+    },
+    {
+      "key": "overlay wide little last destination 25 tiled",
+      "kind": "sample",
+      "value": [0.25098, 0.156863]
+    },
+    {
+      "key": "overlay wide little last destination 50 single",
+      "kind": "sample",
+      "value": [0.501961, 0.576471]
+    },
+    {
+      "key": "overlay wide little last destination 50 tiled",
+      "kind": "sample",
+      "value": [0.501961, 0.156863]
+    },
+    {
+      "key": "overlay wide little last destination 75 single",
+      "kind": "sample",
+      "value": [0.74902, 0.788235]
+    },
+    {
+      "key": "overlay wide little last destination 75 tiled",
+      "kind": "sample",
+      "value": [0.74902, 0.156863]
+    },
+    {
+      "key": "darken wide little last destination 25 single",
+      "kind": "sample",
+      "value": [0.25098, 0.364706]
+    },
+    {
+      "key": "darken wide little last destination 25 tiled",
+      "kind": "sample",
+      "value": [0.25098, 0.156863]
+    },
+    {
+      "key": "darken wide little last destination 50 single",
+      "kind": "sample",
+      "value": [0.501961, 0.576471]
+    },
+    {
+      "key": "darken wide little last destination 50 tiled",
+      "kind": "sample",
+      "value": [0.501961, 0.156863]
+    },
+    {
+      "key": "darken wide little last destination 75 single",
+      "kind": "sample",
+      "value": [0.74902, 0.788235]
+    },
+    {
+      "key": "darken wide little last destination 75 tiled",
+      "kind": "sample",
+      "value": [0.74902, 0.156863]
+    },
+    {
+      "key": "lighten wide little last destination 25 single",
+      "kind": "sample",
+      "value": [0.25098, 0.364706]
+    },
+    {
+      "key": "lighten wide little last destination 25 tiled",
+      "kind": "sample",
+      "value": [0.25098, 0.156863]
+    },
+    {
+      "key": "lighten wide little last destination 50 single",
+      "kind": "sample",
+      "value": [0.501961, 0.576471]
+    },
+    {
+      "key": "lighten wide little last destination 50 tiled",
+      "kind": "sample",
+      "value": [0.501961, 0.156863]
+    },
+    {
+      "key": "lighten wide little last destination 75 single",
+      "kind": "sample",
+      "value": [0.74902, 0.788235]
+    },
+    {
+      "key": "lighten wide little last destination 75 tiled",
+      "kind": "sample",
+      "value": [0.74902, 0.156863]
+    },
+    {
+      "key": "colorDodge wide little last destination 25 single",
+      "kind": "sample",
+      "value": [0.25098, 0.364706]
+    },
+    {
+      "key": "colorDodge wide little last destination 25 tiled",
+      "kind": "sample",
+      "value": [0.25098, 0.156863]
+    },
+    {
+      "key": "colorDodge wide little last destination 50 single",
+      "kind": "sample",
+      "value": [0.501961, 0.576471]
+    },
+    {
+      "key": "colorDodge wide little last destination 50 tiled",
+      "kind": "sample",
+      "value": [0.501961, 0.156863]
+    },
+    {
+      "key": "colorDodge wide little last destination 75 single",
+      "kind": "sample",
+      "value": [0.74902, 0.788235]
+    },
+    {
+      "key": "colorDodge wide little last destination 75 tiled",
+      "kind": "sample",
+      "value": [0.74902, 0.156863]
+    },
+    {
+      "key": "colorBurn wide little last destination 25 single",
+      "kind": "sample",
+      "value": [0.25098, 0.364706]
+    },
+    {
+      "key": "colorBurn wide little last destination 25 tiled",
+      "kind": "sample",
+      "value": [0.25098, 0.156863]
+    },
+    {
+      "key": "colorBurn wide little last destination 50 single",
+      "kind": "sample",
+      "value": [0.501961, 0.576471]
+    },
+    {
+      "key": "colorBurn wide little last destination 50 tiled",
+      "kind": "sample",
+      "value": [0.501961, 0.156863]
+    },
+    {
+      "key": "colorBurn wide little last destination 75 single",
+      "kind": "sample",
+      "value": [0.74902, 0.788235]
+    },
+    {
+      "key": "colorBurn wide little last destination 75 tiled",
+      "kind": "sample",
+      "value": [0.74902, 0.156863]
+    },
+    {
+      "key": "softLight wide little last destination 25 single",
+      "kind": "sample",
+      "value": [0.25098, 0.364706]
+    },
+    {
+      "key": "softLight wide little last destination 25 tiled",
+      "kind": "sample",
+      "value": [0.25098, 0.156863]
+    },
+    {
+      "key": "softLight wide little last destination 50 single",
+      "kind": "sample",
+      "value": [0.501961, 0.576471]
+    },
+    {
+      "key": "softLight wide little last destination 50 tiled",
+      "kind": "sample",
+      "value": [0.501961, 0.156863]
+    },
+    {
+      "key": "softLight wide little last destination 75 single",
+      "kind": "sample",
+      "value": [0.74902, 0.788235]
+    },
+    {
+      "key": "softLight wide little last destination 75 tiled",
+      "kind": "sample",
+      "value": [0.74902, 0.156863]
+    },
+    {
+      "key": "hardLight wide little last destination 25 single",
+      "kind": "sample",
+      "value": [0.25098, 0.364706]
+    },
+    {
+      "key": "hardLight wide little last destination 25 tiled",
+      "kind": "sample",
+      "value": [0.25098, 0.156863]
+    },
+    {
+      "key": "hardLight wide little last destination 50 single",
+      "kind": "sample",
+      "value": [0.501961, 0.576471]
+    },
+    {
+      "key": "hardLight wide little last destination 50 tiled",
+      "kind": "sample",
+      "value": [0.501961, 0.156863]
+    },
+    {
+      "key": "hardLight wide little last destination 75 single",
+      "kind": "sample",
+      "value": [0.74902, 0.788235]
+    },
+    {
+      "key": "hardLight wide little last destination 75 tiled",
+      "kind": "sample",
+      "value": [0.74902, 0.156863]
+    },
+    {
+      "key": "difference wide little last destination 25 single",
+      "kind": "sample",
+      "value": [0.25098, 0.364706]
+    },
+    {
+      "key": "difference wide little last destination 25 tiled",
+      "kind": "sample",
+      "value": [0.25098, 0.156863]
+    },
+    {
+      "key": "difference wide little last destination 50 single",
+      "kind": "sample",
+      "value": [0.501961, 0.576471]
+    },
+    {
+      "key": "difference wide little last destination 50 tiled",
+      "kind": "sample",
+      "value": [0.501961, 0.156863]
+    },
+    {
+      "key": "difference wide little last destination 75 single",
+      "kind": "sample",
+      "value": [0.74902, 0.788235]
+    },
+    {
+      "key": "difference wide little last destination 75 tiled",
+      "kind": "sample",
+      "value": [0.74902, 0.156863]
+    },
+    {
+      "key": "exclusion wide little last destination 25 single",
+      "kind": "sample",
+      "value": [0.25098, 0.364706]
+    },
+    {
+      "key": "exclusion wide little last destination 25 tiled",
+      "kind": "sample",
+      "value": [0.25098, 0.156863]
+    },
+    {
+      "key": "exclusion wide little last destination 50 single",
+      "kind": "sample",
+      "value": [0.501961, 0.576471]
+    },
+    {
+      "key": "exclusion wide little last destination 50 tiled",
+      "kind": "sample",
+      "value": [0.501961, 0.156863]
+    },
+    {
+      "key": "exclusion wide little last destination 75 single",
+      "kind": "sample",
+      "value": [0.74902, 0.788235]
+    },
+    {
+      "key": "exclusion wide little last destination 75 tiled",
+      "kind": "sample",
+      "value": [0.74902, 0.156863]
+    },
+    {
+      "key": "multiply wide big straight last destination 25 single",
+      "kind": "sample",
+      "value": [0.25098, 0.894118]
+    },
+    {
+      "key": "multiply wide big straight last destination 25 tiled",
+      "kind": "sample",
+      "value": [0.25098, 0.862745]
+    },
+    {
+      "key": "multiply wide big straight last destination 50 single",
+      "kind": "sample",
+      "value": [0.501961, 0.929412]
+    },
+    {
+      "key": "multiply wide big straight last destination 50 tiled",
+      "kind": "sample",
+      "value": [0.501961, 0.862745]
+    },
+    {
+      "key": "multiply wide big straight last destination 75 single",
+      "kind": "sample",
+      "value": [0.74902, 0.964706]
+    },
+    {
+      "key": "multiply wide big straight last destination 75 tiled",
+      "kind": "sample",
+      "value": [0.74902, 0.862745]
+    },
+    {
+      "key": "screen wide big straight last destination 25 single",
+      "kind": "sample",
+      "value": [0.25098, 0.894118]
+    },
+    {
+      "key": "screen wide big straight last destination 25 tiled",
+      "kind": "sample",
+      "value": [0.25098, 0.862745]
+    },
+    {
+      "key": "screen wide big straight last destination 50 single",
+      "kind": "sample",
+      "value": [0.501961, 0.929412]
+    },
+    {
+      "key": "screen wide big straight last destination 50 tiled",
+      "kind": "sample",
+      "value": [0.501961, 0.862745]
+    },
+    {
+      "key": "screen wide big straight last destination 75 single",
+      "kind": "sample",
+      "value": [0.74902, 0.964706]
+    },
+    {
+      "key": "screen wide big straight last destination 75 tiled",
+      "kind": "sample",
+      "value": [0.74902, 0.862745]
+    },
+    {
+      "key": "overlay wide big straight last destination 25 single",
+      "kind": "sample",
+      "value": [0.25098, 0.894118]
+    },
+    {
+      "key": "overlay wide big straight last destination 25 tiled",
+      "kind": "sample",
+      "value": [0.25098, 0.862745]
+    },
+    {
+      "key": "overlay wide big straight last destination 50 single",
+      "kind": "sample",
+      "value": [0.501961, 0.929412]
+    },
+    {
+      "key": "overlay wide big straight last destination 50 tiled",
+      "kind": "sample",
+      "value": [0.501961, 0.862745]
+    },
+    {
+      "key": "overlay wide big straight last destination 75 single",
+      "kind": "sample",
+      "value": [0.74902, 0.964706]
+    },
+    {
+      "key": "overlay wide big straight last destination 75 tiled",
+      "kind": "sample",
+      "value": [0.74902, 0.862745]
+    },
+    {
+      "key": "darken wide big straight last destination 25 single",
+      "kind": "sample",
+      "value": [0.25098, 0.894118]
+    },
+    {
+      "key": "darken wide big straight last destination 25 tiled",
+      "kind": "sample",
+      "value": [0.25098, 0.862745]
+    },
+    {
+      "key": "darken wide big straight last destination 50 single",
+      "kind": "sample",
+      "value": [0.501961, 0.929412]
+    },
+    {
+      "key": "darken wide big straight last destination 50 tiled",
+      "kind": "sample",
+      "value": [0.501961, 0.862745]
+    },
+    {
+      "key": "darken wide big straight last destination 75 single",
+      "kind": "sample",
+      "value": [0.74902, 0.964706]
+    },
+    {
+      "key": "darken wide big straight last destination 75 tiled",
+      "kind": "sample",
+      "value": [0.74902, 0.862745]
+    },
+    {
+      "key": "lighten wide big straight last destination 25 single",
+      "kind": "sample",
+      "value": [0.25098, 0.894118]
+    },
+    {
+      "key": "lighten wide big straight last destination 25 tiled",
+      "kind": "sample",
+      "value": [0.25098, 0.862745]
+    },
+    {
+      "key": "lighten wide big straight last destination 50 single",
+      "kind": "sample",
+      "value": [0.501961, 0.929412]
+    },
+    {
+      "key": "lighten wide big straight last destination 50 tiled",
+      "kind": "sample",
+      "value": [0.501961, 0.862745]
+    },
+    {
+      "key": "lighten wide big straight last destination 75 single",
+      "kind": "sample",
+      "value": [0.74902, 0.964706]
+    },
+    {
+      "key": "lighten wide big straight last destination 75 tiled",
+      "kind": "sample",
+      "value": [0.74902, 0.862745]
+    },
+    {
+      "key": "colorDodge wide big straight last destination 25 single",
+      "kind": "sample",
+      "value": [0.25098, 0.894118]
+    },
+    {
+      "key": "colorDodge wide big straight last destination 25 tiled",
+      "kind": "sample",
+      "value": [0.25098, 0.862745]
+    },
+    {
+      "key": "colorDodge wide big straight last destination 50 single",
+      "kind": "sample",
+      "value": [0.501961, 0.929412]
+    },
+    {
+      "key": "colorDodge wide big straight last destination 50 tiled",
+      "kind": "sample",
+      "value": [0.501961, 0.862745]
+    },
+    {
+      "key": "colorDodge wide big straight last destination 75 single",
+      "kind": "sample",
+      "value": [0.74902, 0.964706]
+    },
+    {
+      "key": "colorDodge wide big straight last destination 75 tiled",
+      "kind": "sample",
+      "value": [0.74902, 0.862745]
+    },
+    {
+      "key": "colorBurn wide big straight last destination 25 single",
+      "kind": "sample",
+      "value": [0.25098, 0.894118]
+    },
+    {
+      "key": "colorBurn wide big straight last destination 25 tiled",
+      "kind": "sample",
+      "value": [0.25098, 0.862745]
+    },
+    {
+      "key": "colorBurn wide big straight last destination 50 single",
+      "kind": "sample",
+      "value": [0.501961, 0.929412]
+    },
+    {
+      "key": "colorBurn wide big straight last destination 50 tiled",
+      "kind": "sample",
+      "value": [0.501961, 0.862745]
+    },
+    {
+      "key": "colorBurn wide big straight last destination 75 single",
+      "kind": "sample",
+      "value": [0.74902, 0.964706]
+    },
+    {
+      "key": "colorBurn wide big straight last destination 75 tiled",
+      "kind": "sample",
+      "value": [0.74902, 0.862745]
+    },
+    {
+      "key": "softLight wide big straight last destination 25 single",
+      "kind": "sample",
+      "value": [0.25098, 0.894118]
+    },
+    {
+      "key": "softLight wide big straight last destination 25 tiled",
+      "kind": "sample",
+      "value": [0.25098, 0.862745]
+    },
+    {
+      "key": "softLight wide big straight last destination 50 single",
+      "kind": "sample",
+      "value": [0.501961, 0.929412]
+    },
+    {
+      "key": "softLight wide big straight last destination 50 tiled",
+      "kind": "sample",
+      "value": [0.501961, 0.862745]
+    },
+    {
+      "key": "softLight wide big straight last destination 75 single",
+      "kind": "sample",
+      "value": [0.74902, 0.964706]
+    },
+    {
+      "key": "softLight wide big straight last destination 75 tiled",
+      "kind": "sample",
+      "value": [0.74902, 0.862745]
+    },
+    {
+      "key": "hardLight wide big straight last destination 25 single",
+      "kind": "sample",
+      "value": [0.25098, 0.894118]
+    },
+    {
+      "key": "hardLight wide big straight last destination 25 tiled",
+      "kind": "sample",
+      "value": [0.25098, 0.862745]
+    },
+    {
+      "key": "hardLight wide big straight last destination 50 single",
+      "kind": "sample",
+      "value": [0.501961, 0.929412]
+    },
+    {
+      "key": "hardLight wide big straight last destination 50 tiled",
+      "kind": "sample",
+      "value": [0.501961, 0.862745]
+    },
+    {
+      "key": "hardLight wide big straight last destination 75 single",
+      "kind": "sample",
+      "value": [0.74902, 0.964706]
+    },
+    {
+      "key": "hardLight wide big straight last destination 75 tiled",
+      "kind": "sample",
+      "value": [0.74902, 0.862745]
+    },
+    {
+      "key": "difference wide big straight last destination 25 single",
+      "kind": "sample",
+      "value": [0.25098, 0.894118]
+    },
+    {
+      "key": "difference wide big straight last destination 25 tiled",
+      "kind": "sample",
+      "value": [0.25098, 0.862745]
+    },
+    {
+      "key": "difference wide big straight last destination 50 single",
+      "kind": "sample",
+      "value": [0.501961, 0.929412]
+    },
+    {
+      "key": "difference wide big straight last destination 50 tiled",
+      "kind": "sample",
+      "value": [0.501961, 0.862745]
+    },
+    {
+      "key": "difference wide big straight last destination 75 single",
+      "kind": "sample",
+      "value": [0.74902, 0.964706]
+    },
+    {
+      "key": "difference wide big straight last destination 75 tiled",
+      "kind": "sample",
+      "value": [0.74902, 0.862745]
+    },
+    {
+      "key": "exclusion wide big straight last destination 25 single",
+      "kind": "sample",
+      "value": [0.25098, 0.894118]
+    },
+    {
+      "key": "exclusion wide big straight last destination 25 tiled",
+      "kind": "sample",
+      "value": [0.25098, 0.862745]
+    },
+    {
+      "key": "exclusion wide big straight last destination 50 single",
+      "kind": "sample",
+      "value": [0.501961, 0.929412]
+    },
+    {
+      "key": "exclusion wide big straight last destination 50 tiled",
+      "kind": "sample",
+      "value": [0.501961, 0.862745]
+    },
+    {
+      "key": "exclusion wide big straight last destination 75 single",
+      "kind": "sample",
+      "value": [0.74902, 0.964706]
+    },
+    {
+      "key": "exclusion wide big straight last destination 75 tiled",
+      "kind": "sample",
+      "value": [0.74902, 0.862745]
+    },
+    {
+      "key": "multiply wide little straight last destination 25 single",
+      "kind": "sample",
+      "value": [0.25098, 0.894118]
+    },
+    {
+      "key": "multiply wide little straight last destination 25 tiled",
+      "kind": "sample",
+      "value": [0.25098, 0.862745]
+    },
+    {
+      "key": "multiply wide little straight last destination 50 single",
+      "kind": "sample",
+      "value": [0.501961, 0.929412]
+    },
+    {
+      "key": "multiply wide little straight last destination 50 tiled",
+      "kind": "sample",
+      "value": [0.501961, 0.862745]
+    },
+    {
+      "key": "multiply wide little straight last destination 75 single",
+      "kind": "sample",
+      "value": [0.74902, 0.964706]
+    },
+    {
+      "key": "multiply wide little straight last destination 75 tiled",
+      "kind": "sample",
+      "value": [0.74902, 0.862745]
+    },
+    {
+      "key": "screen wide little straight last destination 25 single",
+      "kind": "sample",
+      "value": [0.25098, 0.894118]
+    },
+    {
+      "key": "screen wide little straight last destination 25 tiled",
+      "kind": "sample",
+      "value": [0.25098, 0.862745]
+    },
+    {
+      "key": "screen wide little straight last destination 50 single",
+      "kind": "sample",
+      "value": [0.501961, 0.929412]
+    },
+    {
+      "key": "screen wide little straight last destination 50 tiled",
+      "kind": "sample",
+      "value": [0.501961, 0.862745]
+    },
+    {
+      "key": "screen wide little straight last destination 75 single",
+      "kind": "sample",
+      "value": [0.74902, 0.964706]
+    },
+    {
+      "key": "screen wide little straight last destination 75 tiled",
+      "kind": "sample",
+      "value": [0.74902, 0.862745]
+    },
+    {
+      "key": "overlay wide little straight last destination 25 single",
+      "kind": "sample",
+      "value": [0.25098, 0.894118]
+    },
+    {
+      "key": "overlay wide little straight last destination 25 tiled",
+      "kind": "sample",
+      "value": [0.25098, 0.862745]
+    },
+    {
+      "key": "overlay wide little straight last destination 50 single",
+      "kind": "sample",
+      "value": [0.501961, 0.929412]
+    },
+    {
+      "key": "overlay wide little straight last destination 50 tiled",
+      "kind": "sample",
+      "value": [0.501961, 0.862745]
+    },
+    {
+      "key": "overlay wide little straight last destination 75 single",
+      "kind": "sample",
+      "value": [0.74902, 0.964706]
+    },
+    {
+      "key": "overlay wide little straight last destination 75 tiled",
+      "kind": "sample",
+      "value": [0.74902, 0.862745]
+    },
+    {
+      "key": "darken wide little straight last destination 25 single",
+      "kind": "sample",
+      "value": [0.25098, 0.894118]
+    },
+    {
+      "key": "darken wide little straight last destination 25 tiled",
+      "kind": "sample",
+      "value": [0.25098, 0.862745]
+    },
+    {
+      "key": "darken wide little straight last destination 50 single",
+      "kind": "sample",
+      "value": [0.501961, 0.929412]
+    },
+    {
+      "key": "darken wide little straight last destination 50 tiled",
+      "kind": "sample",
+      "value": [0.501961, 0.862745]
+    },
+    {
+      "key": "darken wide little straight last destination 75 single",
+      "kind": "sample",
+      "value": [0.74902, 0.964706]
+    },
+    {
+      "key": "darken wide little straight last destination 75 tiled",
+      "kind": "sample",
+      "value": [0.74902, 0.862745]
+    },
+    {
+      "key": "lighten wide little straight last destination 25 single",
+      "kind": "sample",
+      "value": [0.25098, 0.894118]
+    },
+    {
+      "key": "lighten wide little straight last destination 25 tiled",
+      "kind": "sample",
+      "value": [0.25098, 0.862745]
+    },
+    {
+      "key": "lighten wide little straight last destination 50 single",
+      "kind": "sample",
+      "value": [0.501961, 0.929412]
+    },
+    {
+      "key": "lighten wide little straight last destination 50 tiled",
+      "kind": "sample",
+      "value": [0.501961, 0.862745]
+    },
+    {
+      "key": "lighten wide little straight last destination 75 single",
+      "kind": "sample",
+      "value": [0.74902, 0.964706]
+    },
+    {
+      "key": "lighten wide little straight last destination 75 tiled",
+      "kind": "sample",
+      "value": [0.74902, 0.862745]
+    },
+    {
+      "key": "colorDodge wide little straight last destination 25 single",
+      "kind": "sample",
+      "value": [0.25098, 0.894118]
+    },
+    {
+      "key": "colorDodge wide little straight last destination 25 tiled",
+      "kind": "sample",
+      "value": [0.25098, 0.862745]
+    },
+    {
+      "key": "colorDodge wide little straight last destination 50 single",
+      "kind": "sample",
+      "value": [0.501961, 0.929412]
+    },
+    {
+      "key": "colorDodge wide little straight last destination 50 tiled",
+      "kind": "sample",
+      "value": [0.501961, 0.862745]
+    },
+    {
+      "key": "colorDodge wide little straight last destination 75 single",
+      "kind": "sample",
+      "value": [0.74902, 0.964706]
+    },
+    {
+      "key": "colorDodge wide little straight last destination 75 tiled",
+      "kind": "sample",
+      "value": [0.74902, 0.862745]
+    },
+    {
+      "key": "colorBurn wide little straight last destination 25 single",
+      "kind": "sample",
+      "value": [0.25098, 0.894118]
+    },
+    {
+      "key": "colorBurn wide little straight last destination 25 tiled",
+      "kind": "sample",
+      "value": [0.25098, 0.862745]
+    },
+    {
+      "key": "colorBurn wide little straight last destination 50 single",
+      "kind": "sample",
+      "value": [0.501961, 0.929412]
+    },
+    {
+      "key": "colorBurn wide little straight last destination 50 tiled",
+      "kind": "sample",
+      "value": [0.501961, 0.862745]
+    },
+    {
+      "key": "colorBurn wide little straight last destination 75 single",
+      "kind": "sample",
+      "value": [0.74902, 0.964706]
+    },
+    {
+      "key": "colorBurn wide little straight last destination 75 tiled",
+      "kind": "sample",
+      "value": [0.74902, 0.862745]
+    },
+    {
+      "key": "softLight wide little straight last destination 25 single",
+      "kind": "sample",
+      "value": [0.25098, 0.894118]
+    },
+    {
+      "key": "softLight wide little straight last destination 25 tiled",
+      "kind": "sample",
+      "value": [0.25098, 0.862745]
+    },
+    {
+      "key": "softLight wide little straight last destination 50 single",
+      "kind": "sample",
+      "value": [0.501961, 0.929412]
+    },
+    {
+      "key": "softLight wide little straight last destination 50 tiled",
+      "kind": "sample",
+      "value": [0.501961, 0.862745]
+    },
+    {
+      "key": "softLight wide little straight last destination 75 single",
+      "kind": "sample",
+      "value": [0.74902, 0.964706]
+    },
+    {
+      "key": "softLight wide little straight last destination 75 tiled",
+      "kind": "sample",
+      "value": [0.74902, 0.862745]
+    },
+    {
+      "key": "hardLight wide little straight last destination 25 single",
+      "kind": "sample",
+      "value": [0.25098, 0.894118]
+    },
+    {
+      "key": "hardLight wide little straight last destination 25 tiled",
+      "kind": "sample",
+      "value": [0.25098, 0.862745]
+    },
+    {
+      "key": "hardLight wide little straight last destination 50 single",
+      "kind": "sample",
+      "value": [0.501961, 0.929412]
+    },
+    {
+      "key": "hardLight wide little straight last destination 50 tiled",
+      "kind": "sample",
+      "value": [0.501961, 0.862745]
+    },
+    {
+      "key": "hardLight wide little straight last destination 75 single",
+      "kind": "sample",
+      "value": [0.74902, 0.964706]
+    },
+    {
+      "key": "hardLight wide little straight last destination 75 tiled",
+      "kind": "sample",
+      "value": [0.74902, 0.862745]
+    },
+    {
+      "key": "difference wide little straight last destination 25 single",
+      "kind": "sample",
+      "value": [0.25098, 0.894118]
+    },
+    {
+      "key": "difference wide little straight last destination 25 tiled",
+      "kind": "sample",
+      "value": [0.25098, 0.862745]
+    },
+    {
+      "key": "difference wide little straight last destination 50 single",
+      "kind": "sample",
+      "value": [0.501961, 0.929412]
+    },
+    {
+      "key": "difference wide little straight last destination 50 tiled",
+      "kind": "sample",
+      "value": [0.501961, 0.862745]
+    },
+    {
+      "key": "difference wide little straight last destination 75 single",
+      "kind": "sample",
+      "value": [0.74902, 0.964706]
+    },
+    {
+      "key": "difference wide little straight last destination 75 tiled",
+      "kind": "sample",
+      "value": [0.74902, 0.862745]
+    },
+    {
+      "key": "exclusion wide little straight last destination 25 single",
+      "kind": "sample",
+      "value": [0.25098, 0.894118]
+    },
+    {
+      "key": "exclusion wide little straight last destination 25 tiled",
+      "kind": "sample",
+      "value": [0.25098, 0.862745]
+    },
+    {
+      "key": "exclusion wide little straight last destination 50 single",
+      "kind": "sample",
+      "value": [0.501961, 0.929412]
+    },
+    {
+      "key": "exclusion wide little straight last destination 50 tiled",
+      "kind": "sample",
+      "value": [0.501961, 0.862745]
+    },
+    {
+      "key": "exclusion wide little straight last destination 75 single",
+      "kind": "sample",
+      "value": [0.74902, 0.964706]
+    },
+    {
+      "key": "exclusion wide little straight last destination 75 tiled",
+      "kind": "sample",
+      "value": [0.74902, 0.862745]
+    },
+    {
+      "key": "multiply wide big first destination 25 single",
+      "kind": "sample",
+      "value": [0.25098, 0.25098]
+    },
+    {
+      "key": "multiply wide big first destination 25 tiled",
+      "kind": "sample",
+      "value": [0.25098, 0.25098]
+    },
+    {
+      "key": "multiply wide big first destination 50 single",
+      "kind": "sample",
+      "value": [0.501961, 0.501961]
+    },
+    {
+      "key": "multiply wide big first destination 50 tiled",
+      "kind": "sample",
+      "value": [0.501961, 0.501961]
+    },
+    {
+      "key": "multiply wide big first destination 75 single",
+      "kind": "sample",
+      "value": [0.74902, 0.74902]
+    },
+    {
+      "key": "multiply wide big first destination 75 tiled",
+      "kind": "sample",
+      "value": [0.74902, 0.74902]
+    },
+    {
+      "key": "screen wide big first destination 25 single",
+      "kind": "sample",
+      "value": [0.25098, 0.25098]
+    },
+    {
+      "key": "screen wide big first destination 25 tiled",
+      "kind": "sample",
+      "value": [0.25098, 0.25098]
+    },
+    {
+      "key": "screen wide big first destination 50 single",
+      "kind": "sample",
+      "value": [0.501961, 0.501961]
+    },
+    {
+      "key": "screen wide big first destination 50 tiled",
+      "kind": "sample",
+      "value": [0.501961, 0.501961]
+    },
+    {
+      "key": "screen wide big first destination 75 single",
+      "kind": "sample",
+      "value": [0.74902, 0.74902]
+    },
+    {
+      "key": "screen wide big first destination 75 tiled",
+      "kind": "sample",
+      "value": [0.74902, 0.74902]
+    },
+    {
+      "key": "overlay wide big first destination 25 single",
+      "kind": "sample",
+      "value": [0.25098, 0.25098]
+    },
+    {
+      "key": "overlay wide big first destination 25 tiled",
+      "kind": "sample",
+      "value": [0.25098, 0.25098]
+    },
+    {
+      "key": "overlay wide big first destination 50 single",
+      "kind": "sample",
+      "value": [0.501961, 0.501961]
+    },
+    {
+      "key": "overlay wide big first destination 50 tiled",
+      "kind": "sample",
+      "value": [0.501961, 0.501961]
+    },
+    {
+      "key": "overlay wide big first destination 75 single",
+      "kind": "sample",
+      "value": [0.74902, 0.74902]
+    },
+    {
+      "key": "overlay wide big first destination 75 tiled",
+      "kind": "sample",
+      "value": [0.74902, 0.74902]
+    },
+    {
+      "key": "darken wide big first destination 25 single",
+      "kind": "sample",
+      "value": [0.25098, 0.25098]
+    },
+    {
+      "key": "darken wide big first destination 25 tiled",
+      "kind": "sample",
+      "value": [0.25098, 0.25098]
+    },
+    {
+      "key": "darken wide big first destination 50 single",
+      "kind": "sample",
+      "value": [0.501961, 0.501961]
+    },
+    {
+      "key": "darken wide big first destination 50 tiled",
+      "kind": "sample",
+      "value": [0.501961, 0.501961]
+    },
+    {
+      "key": "darken wide big first destination 75 single",
+      "kind": "sample",
+      "value": [0.74902, 0.74902]
+    },
+    {
+      "key": "darken wide big first destination 75 tiled",
+      "kind": "sample",
+      "value": [0.74902, 0.74902]
+    },
+    {
+      "key": "lighten wide big first destination 25 single",
+      "kind": "sample",
+      "value": [0.25098, 0.25098]
+    },
+    {
+      "key": "lighten wide big first destination 25 tiled",
+      "kind": "sample",
+      "value": [0.25098, 0.25098]
+    },
+    {
+      "key": "lighten wide big first destination 50 single",
+      "kind": "sample",
+      "value": [0.501961, 0.501961]
+    },
+    {
+      "key": "lighten wide big first destination 50 tiled",
+      "kind": "sample",
+      "value": [0.501961, 0.501961]
+    },
+    {
+      "key": "lighten wide big first destination 75 single",
+      "kind": "sample",
+      "value": [0.74902, 0.74902]
+    },
+    {
+      "key": "lighten wide big first destination 75 tiled",
+      "kind": "sample",
+      "value": [0.74902, 0.74902]
+    },
+    {
+      "key": "colorDodge wide big first destination 25 single",
+      "kind": "sample",
+      "value": [0.25098, 0.25098]
+    },
+    {
+      "key": "colorDodge wide big first destination 25 tiled",
+      "kind": "sample",
+      "value": [0.25098, 0.25098]
+    },
+    {
+      "key": "colorDodge wide big first destination 50 single",
+      "kind": "sample",
+      "value": [0.501961, 0.501961]
+    },
+    {
+      "key": "colorDodge wide big first destination 50 tiled",
+      "kind": "sample",
+      "value": [0.501961, 0.501961]
+    },
+    {
+      "key": "colorDodge wide big first destination 75 single",
+      "kind": "sample",
+      "value": [0.74902, 0.74902]
+    },
+    {
+      "key": "colorDodge wide big first destination 75 tiled",
+      "kind": "sample",
+      "value": [0.74902, 0.74902]
+    },
+    {
+      "key": "colorBurn wide big first destination 25 single",
+      "kind": "sample",
+      "value": [0.25098, 0.25098]
+    },
+    {
+      "key": "colorBurn wide big first destination 25 tiled",
+      "kind": "sample",
+      "value": [0.25098, 0.25098]
+    },
+    {
+      "key": "colorBurn wide big first destination 50 single",
+      "kind": "sample",
+      "value": [0.501961, 0.501961]
+    },
+    {
+      "key": "colorBurn wide big first destination 50 tiled",
+      "kind": "sample",
+      "value": [0.501961, 0.501961]
+    },
+    {
+      "key": "colorBurn wide big first destination 75 single",
+      "kind": "sample",
+      "value": [0.74902, 0.74902]
+    },
+    {
+      "key": "colorBurn wide big first destination 75 tiled",
+      "kind": "sample",
+      "value": [0.74902, 0.74902]
+    },
+    {
+      "key": "softLight wide big first destination 25 single",
+      "kind": "sample",
+      "value": [0.25098, 0.25098]
+    },
+    {
+      "key": "softLight wide big first destination 25 tiled",
+      "kind": "sample",
+      "value": [0.25098, 0.25098]
+    },
+    {
+      "key": "softLight wide big first destination 50 single",
+      "kind": "sample",
+      "value": [0.501961, 0.501961]
+    },
+    {
+      "key": "softLight wide big first destination 50 tiled",
+      "kind": "sample",
+      "value": [0.501961, 0.501961]
+    },
+    {
+      "key": "softLight wide big first destination 75 single",
+      "kind": "sample",
+      "value": [0.74902, 0.74902]
+    },
+    {
+      "key": "softLight wide big first destination 75 tiled",
+      "kind": "sample",
+      "value": [0.74902, 0.74902]
+    },
+    {
+      "key": "hardLight wide big first destination 25 single",
+      "kind": "sample",
+      "value": [0.25098, 0.25098]
+    },
+    {
+      "key": "hardLight wide big first destination 25 tiled",
+      "kind": "sample",
+      "value": [0.25098, 0.25098]
+    },
+    {
+      "key": "hardLight wide big first destination 50 single",
+      "kind": "sample",
+      "value": [0.501961, 0.501961]
+    },
+    {
+      "key": "hardLight wide big first destination 50 tiled",
+      "kind": "sample",
+      "value": [0.501961, 0.501961]
+    },
+    {
+      "key": "hardLight wide big first destination 75 single",
+      "kind": "sample",
+      "value": [0.74902, 0.74902]
+    },
+    {
+      "key": "hardLight wide big first destination 75 tiled",
+      "kind": "sample",
+      "value": [0.74902, 0.74902]
+    },
+    {
+      "key": "difference wide big first destination 25 single",
+      "kind": "sample",
+      "value": [0.25098, 0.25098]
+    },
+    {
+      "key": "difference wide big first destination 25 tiled",
+      "kind": "sample",
+      "value": [0.25098, 0.25098]
+    },
+    {
+      "key": "difference wide big first destination 50 single",
+      "kind": "sample",
+      "value": [0.501961, 0.501961]
+    },
+    {
+      "key": "difference wide big first destination 50 tiled",
+      "kind": "sample",
+      "value": [0.501961, 0.501961]
+    },
+    {
+      "key": "difference wide big first destination 75 single",
+      "kind": "sample",
+      "value": [0.74902, 0.74902]
+    },
+    {
+      "key": "difference wide big first destination 75 tiled",
+      "kind": "sample",
+      "value": [0.74902, 0.74902]
+    },
+    {
+      "key": "exclusion wide big first destination 25 single",
+      "kind": "sample",
+      "value": [0.25098, 0.25098]
+    },
+    {
+      "key": "exclusion wide big first destination 25 tiled",
+      "kind": "sample",
+      "value": [0.25098, 0.25098]
+    },
+    {
+      "key": "exclusion wide big first destination 50 single",
+      "kind": "sample",
+      "value": [0.501961, 0.501961]
+    },
+    {
+      "key": "exclusion wide big first destination 50 tiled",
+      "kind": "sample",
+      "value": [0.501961, 0.501961]
+    },
+    {
+      "key": "exclusion wide big first destination 75 single",
+      "kind": "sample",
+      "value": [0.74902, 0.74902]
+    },
+    {
+      "key": "exclusion wide big first destination 75 tiled",
+      "kind": "sample",
+      "value": [0.74902, 0.74902]
+    },
+    {
+      "key": "multiply wide little first destination 25 single",
+      "kind": "sample",
+      "value": [0.25098, 0.25098]
+    },
+    {
+      "key": "multiply wide little first destination 25 tiled",
+      "kind": "sample",
+      "value": [0.25098, 0.25098]
+    },
+    {
+      "key": "multiply wide little first destination 50 single",
+      "kind": "sample",
+      "value": [0.501961, 0.501961]
+    },
+    {
+      "key": "multiply wide little first destination 50 tiled",
+      "kind": "sample",
+      "value": [0.501961, 0.501961]
+    },
+    {
+      "key": "multiply wide little first destination 75 single",
+      "kind": "sample",
+      "value": [0.74902, 0.74902]
+    },
+    {
+      "key": "multiply wide little first destination 75 tiled",
+      "kind": "sample",
+      "value": [0.74902, 0.74902]
+    },
+    {
+      "key": "screen wide little first destination 25 single",
+      "kind": "sample",
+      "value": [0.25098, 0.25098]
+    },
+    {
+      "key": "screen wide little first destination 25 tiled",
+      "kind": "sample",
+      "value": [0.25098, 0.25098]
+    },
+    {
+      "key": "screen wide little first destination 50 single",
+      "kind": "sample",
+      "value": [0.501961, 0.501961]
+    },
+    {
+      "key": "screen wide little first destination 50 tiled",
+      "kind": "sample",
+      "value": [0.501961, 0.501961]
+    },
+    {
+      "key": "screen wide little first destination 75 single",
+      "kind": "sample",
+      "value": [0.74902, 0.74902]
+    },
+    {
+      "key": "screen wide little first destination 75 tiled",
+      "kind": "sample",
+      "value": [0.74902, 0.74902]
+    },
+    {
+      "key": "overlay wide little first destination 25 single",
+      "kind": "sample",
+      "value": [0.25098, 0.25098]
+    },
+    {
+      "key": "overlay wide little first destination 25 tiled",
+      "kind": "sample",
+      "value": [0.25098, 0.25098]
+    },
+    {
+      "key": "overlay wide little first destination 50 single",
+      "kind": "sample",
+      "value": [0.501961, 0.501961]
+    },
+    {
+      "key": "overlay wide little first destination 50 tiled",
+      "kind": "sample",
+      "value": [0.501961, 0.501961]
+    },
+    {
+      "key": "overlay wide little first destination 75 single",
+      "kind": "sample",
+      "value": [0.74902, 0.74902]
+    },
+    {
+      "key": "overlay wide little first destination 75 tiled",
+      "kind": "sample",
+      "value": [0.74902, 0.74902]
+    },
+    {
+      "key": "darken wide little first destination 25 single",
+      "kind": "sample",
+      "value": [0.25098, 0.25098]
+    },
+    {
+      "key": "darken wide little first destination 25 tiled",
+      "kind": "sample",
+      "value": [0.25098, 0.25098]
+    },
+    {
+      "key": "darken wide little first destination 50 single",
+      "kind": "sample",
+      "value": [0.501961, 0.501961]
+    },
+    {
+      "key": "darken wide little first destination 50 tiled",
+      "kind": "sample",
+      "value": [0.501961, 0.501961]
+    },
+    {
+      "key": "darken wide little first destination 75 single",
+      "kind": "sample",
+      "value": [0.74902, 0.74902]
+    },
+    {
+      "key": "darken wide little first destination 75 tiled",
+      "kind": "sample",
+      "value": [0.74902, 0.74902]
+    },
+    {
+      "key": "lighten wide little first destination 25 single",
+      "kind": "sample",
+      "value": [0.25098, 0.25098]
+    },
+    {
+      "key": "lighten wide little first destination 25 tiled",
+      "kind": "sample",
+      "value": [0.25098, 0.25098]
+    },
+    {
+      "key": "lighten wide little first destination 50 single",
+      "kind": "sample",
+      "value": [0.501961, 0.501961]
+    },
+    {
+      "key": "lighten wide little first destination 50 tiled",
+      "kind": "sample",
+      "value": [0.501961, 0.501961]
+    },
+    {
+      "key": "lighten wide little first destination 75 single",
+      "kind": "sample",
+      "value": [0.74902, 0.74902]
+    },
+    {
+      "key": "lighten wide little first destination 75 tiled",
+      "kind": "sample",
+      "value": [0.74902, 0.74902]
+    },
+    {
+      "key": "colorDodge wide little first destination 25 single",
+      "kind": "sample",
+      "value": [0.25098, 0.25098]
+    },
+    {
+      "key": "colorDodge wide little first destination 25 tiled",
+      "kind": "sample",
+      "value": [0.25098, 0.25098]
+    },
+    {
+      "key": "colorDodge wide little first destination 50 single",
+      "kind": "sample",
+      "value": [0.501961, 0.501961]
+    },
+    {
+      "key": "colorDodge wide little first destination 50 tiled",
+      "kind": "sample",
+      "value": [0.501961, 0.501961]
+    },
+    {
+      "key": "colorDodge wide little first destination 75 single",
+      "kind": "sample",
+      "value": [0.74902, 0.74902]
+    },
+    {
+      "key": "colorDodge wide little first destination 75 tiled",
+      "kind": "sample",
+      "value": [0.74902, 0.74902]
+    },
+    {
+      "key": "colorBurn wide little first destination 25 single",
+      "kind": "sample",
+      "value": [0.25098, 0.25098]
+    },
+    {
+      "key": "colorBurn wide little first destination 25 tiled",
+      "kind": "sample",
+      "value": [0.25098, 0.25098]
+    },
+    {
+      "key": "colorBurn wide little first destination 50 single",
+      "kind": "sample",
+      "value": [0.501961, 0.501961]
+    },
+    {
+      "key": "colorBurn wide little first destination 50 tiled",
+      "kind": "sample",
+      "value": [0.501961, 0.501961]
+    },
+    {
+      "key": "colorBurn wide little first destination 75 single",
+      "kind": "sample",
+      "value": [0.74902, 0.74902]
+    },
+    {
+      "key": "colorBurn wide little first destination 75 tiled",
+      "kind": "sample",
+      "value": [0.74902, 0.74902]
+    },
+    {
+      "key": "softLight wide little first destination 25 single",
+      "kind": "sample",
+      "value": [0.25098, 0.25098]
+    },
+    {
+      "key": "softLight wide little first destination 25 tiled",
+      "kind": "sample",
+      "value": [0.25098, 0.25098]
+    },
+    {
+      "key": "softLight wide little first destination 50 single",
+      "kind": "sample",
+      "value": [0.501961, 0.501961]
+    },
+    {
+      "key": "softLight wide little first destination 50 tiled",
+      "kind": "sample",
+      "value": [0.501961, 0.501961]
+    },
+    {
+      "key": "softLight wide little first destination 75 single",
+      "kind": "sample",
+      "value": [0.74902, 0.74902]
+    },
+    {
+      "key": "softLight wide little first destination 75 tiled",
+      "kind": "sample",
+      "value": [0.74902, 0.74902]
+    },
+    {
+      "key": "hardLight wide little first destination 25 single",
+      "kind": "sample",
+      "value": [0.25098, 0.25098]
+    },
+    {
+      "key": "hardLight wide little first destination 25 tiled",
+      "kind": "sample",
+      "value": [0.25098, 0.25098]
+    },
+    {
+      "key": "hardLight wide little first destination 50 single",
+      "kind": "sample",
+      "value": [0.501961, 0.501961]
+    },
+    {
+      "key": "hardLight wide little first destination 50 tiled",
+      "kind": "sample",
+      "value": [0.501961, 0.501961]
+    },
+    {
+      "key": "hardLight wide little first destination 75 single",
+      "kind": "sample",
+      "value": [0.74902, 0.74902]
+    },
+    {
+      "key": "hardLight wide little first destination 75 tiled",
+      "kind": "sample",
+      "value": [0.74902, 0.74902]
+    },
+    {
+      "key": "difference wide little first destination 25 single",
+      "kind": "sample",
+      "value": [0.25098, 0.25098]
+    },
+    {
+      "key": "difference wide little first destination 25 tiled",
+      "kind": "sample",
+      "value": [0.25098, 0.25098]
+    },
+    {
+      "key": "difference wide little first destination 50 single",
+      "kind": "sample",
+      "value": [0.501961, 0.501961]
+    },
+    {
+      "key": "difference wide little first destination 50 tiled",
+      "kind": "sample",
+      "value": [0.501961, 0.501961]
+    },
+    {
+      "key": "difference wide little first destination 75 single",
+      "kind": "sample",
+      "value": [0.74902, 0.74902]
+    },
+    {
+      "key": "difference wide little first destination 75 tiled",
+      "kind": "sample",
+      "value": [0.74902, 0.74902]
+    },
+    {
+      "key": "exclusion wide little first destination 25 single",
+      "kind": "sample",
+      "value": [0.25098, 0.25098]
+    },
+    {
+      "key": "exclusion wide little first destination 25 tiled",
+      "kind": "sample",
+      "value": [0.25098, 0.25098]
+    },
+    {
+      "key": "exclusion wide little first destination 50 single",
+      "kind": "sample",
+      "value": [0.501961, 0.501961]
+    },
+    {
+      "key": "exclusion wide little first destination 50 tiled",
+      "kind": "sample",
+      "value": [0.501961, 0.501961]
+    },
+    {
+      "key": "exclusion wide little first destination 75 single",
+      "kind": "sample",
+      "value": [0.74902, 0.74902]
+    },
+    {
+      "key": "exclusion wide little first destination 75 tiled",
+      "kind": "sample",
+      "value": [0.74902, 0.74902]
+    },
+    {
+      "key": "multiply wide big skip destination 25 single",
+      "kind": "sample",
+      "value": [0.25098, 1.0]
+    },
+    {
+      "key": "multiply wide big skip destination 25 tiled",
+      "kind": "sample",
+      "value": [0.25098, 1.0]
+    },
+    {
+      "key": "multiply wide big skip destination 50 single",
+      "kind": "sample",
+      "value": [0.501961, 1.0]
+    },
+    {
+      "key": "multiply wide big skip destination 50 tiled",
+      "kind": "sample",
+      "value": [0.501961, 1.0]
+    },
+    {
+      "key": "multiply wide big skip destination 75 single",
+      "kind": "sample",
+      "value": [0.74902, 1.0]
+    },
+    {
+      "key": "multiply wide big skip destination 75 tiled",
+      "kind": "sample",
+      "value": [0.74902, 1.0]
+    },
+    {
+      "key": "screen wide big skip destination 25 single",
+      "kind": "sample",
+      "value": [0.25098, 1.0]
+    },
+    {
+      "key": "screen wide big skip destination 25 tiled",
+      "kind": "sample",
+      "value": [0.25098, 1.0]
+    },
+    {
+      "key": "screen wide big skip destination 50 single",
+      "kind": "sample",
+      "value": [0.501961, 1.0]
+    },
+    {
+      "key": "screen wide big skip destination 50 tiled",
+      "kind": "sample",
+      "value": [0.501961, 1.0]
+    },
+    {
+      "key": "screen wide big skip destination 75 single",
+      "kind": "sample",
+      "value": [0.74902, 1.0]
+    },
+    {
+      "key": "screen wide big skip destination 75 tiled",
+      "kind": "sample",
+      "value": [0.74902, 1.0]
+    },
+    {
+      "key": "overlay wide big skip destination 25 single",
+      "kind": "sample",
+      "value": [0.25098, 1.0]
+    },
+    {
+      "key": "overlay wide big skip destination 25 tiled",
+      "kind": "sample",
+      "value": [0.25098, 1.0]
+    },
+    {
+      "key": "overlay wide big skip destination 50 single",
+      "kind": "sample",
+      "value": [0.501961, 1.0]
+    },
+    {
+      "key": "overlay wide big skip destination 50 tiled",
+      "kind": "sample",
+      "value": [0.501961, 1.0]
+    },
+    {
+      "key": "overlay wide big skip destination 75 single",
+      "kind": "sample",
+      "value": [0.74902, 1.0]
+    },
+    {
+      "key": "overlay wide big skip destination 75 tiled",
+      "kind": "sample",
+      "value": [0.74902, 1.0]
+    },
+    {
+      "key": "darken wide big skip destination 25 single",
+      "kind": "sample",
+      "value": [0.25098, 1.0]
+    },
+    {
+      "key": "darken wide big skip destination 25 tiled",
+      "kind": "sample",
+      "value": [0.25098, 1.0]
+    },
+    {
+      "key": "darken wide big skip destination 50 single",
+      "kind": "sample",
+      "value": [0.501961, 1.0]
+    },
+    {
+      "key": "darken wide big skip destination 50 tiled",
+      "kind": "sample",
+      "value": [0.501961, 1.0]
+    },
+    {
+      "key": "darken wide big skip destination 75 single",
+      "kind": "sample",
+      "value": [0.74902, 1.0]
+    },
+    {
+      "key": "darken wide big skip destination 75 tiled",
+      "kind": "sample",
+      "value": [0.74902, 1.0]
+    },
+    {
+      "key": "lighten wide big skip destination 25 single",
+      "kind": "sample",
+      "value": [0.25098, 1.0]
+    },
+    {
+      "key": "lighten wide big skip destination 25 tiled",
+      "kind": "sample",
+      "value": [0.25098, 1.0]
+    },
+    {
+      "key": "lighten wide big skip destination 50 single",
+      "kind": "sample",
+      "value": [0.501961, 1.0]
+    },
+    {
+      "key": "lighten wide big skip destination 50 tiled",
+      "kind": "sample",
+      "value": [0.501961, 1.0]
+    },
+    {
+      "key": "lighten wide big skip destination 75 single",
+      "kind": "sample",
+      "value": [0.74902, 1.0]
+    },
+    {
+      "key": "lighten wide big skip destination 75 tiled",
+      "kind": "sample",
+      "value": [0.74902, 1.0]
+    },
+    {
+      "key": "colorDodge wide big skip destination 25 single",
+      "kind": "sample",
+      "value": [0.25098, 1.0]
+    },
+    {
+      "key": "colorDodge wide big skip destination 25 tiled",
+      "kind": "sample",
+      "value": [0.25098, 1.0]
+    },
+    {
+      "key": "colorDodge wide big skip destination 50 single",
+      "kind": "sample",
+      "value": [0.501961, 1.0]
+    },
+    {
+      "key": "colorDodge wide big skip destination 50 tiled",
+      "kind": "sample",
+      "value": [0.501961, 1.0]
+    },
+    {
+      "key": "colorDodge wide big skip destination 75 single",
+      "kind": "sample",
+      "value": [0.74902, 1.0]
+    },
+    {
+      "key": "colorDodge wide big skip destination 75 tiled",
+      "kind": "sample",
+      "value": [0.74902, 1.0]
+    },
+    {
+      "key": "colorBurn wide big skip destination 25 single",
+      "kind": "sample",
+      "value": [0.25098, 1.0]
+    },
+    {
+      "key": "colorBurn wide big skip destination 25 tiled",
+      "kind": "sample",
+      "value": [0.25098, 1.0]
+    },
+    {
+      "key": "colorBurn wide big skip destination 50 single",
+      "kind": "sample",
+      "value": [0.501961, 1.0]
+    },
+    {
+      "key": "colorBurn wide big skip destination 50 tiled",
+      "kind": "sample",
+      "value": [0.501961, 1.0]
+    },
+    {
+      "key": "colorBurn wide big skip destination 75 single",
+      "kind": "sample",
+      "value": [0.74902, 1.0]
+    },
+    {
+      "key": "colorBurn wide big skip destination 75 tiled",
+      "kind": "sample",
+      "value": [0.74902, 1.0]
+    },
+    {
+      "key": "softLight wide big skip destination 25 single",
+      "kind": "sample",
+      "value": [0.25098, 1.0]
+    },
+    {
+      "key": "softLight wide big skip destination 25 tiled",
+      "kind": "sample",
+      "value": [0.25098, 1.0]
+    },
+    {
+      "key": "softLight wide big skip destination 50 single",
+      "kind": "sample",
+      "value": [0.501961, 1.0]
+    },
+    {
+      "key": "softLight wide big skip destination 50 tiled",
+      "kind": "sample",
+      "value": [0.501961, 1.0]
+    },
+    {
+      "key": "softLight wide big skip destination 75 single",
+      "kind": "sample",
+      "value": [0.74902, 1.0]
+    },
+    {
+      "key": "softLight wide big skip destination 75 tiled",
+      "kind": "sample",
+      "value": [0.74902, 1.0]
+    },
+    {
+      "key": "hardLight wide big skip destination 25 single",
+      "kind": "sample",
+      "value": [0.25098, 1.0]
+    },
+    {
+      "key": "hardLight wide big skip destination 25 tiled",
+      "kind": "sample",
+      "value": [0.25098, 1.0]
+    },
+    {
+      "key": "hardLight wide big skip destination 50 single",
+      "kind": "sample",
+      "value": [0.501961, 1.0]
+    },
+    {
+      "key": "hardLight wide big skip destination 50 tiled",
+      "kind": "sample",
+      "value": [0.501961, 1.0]
+    },
+    {
+      "key": "hardLight wide big skip destination 75 single",
+      "kind": "sample",
+      "value": [0.74902, 1.0]
+    },
+    {
+      "key": "hardLight wide big skip destination 75 tiled",
+      "kind": "sample",
+      "value": [0.74902, 1.0]
+    },
+    {
+      "key": "difference wide big skip destination 25 single",
+      "kind": "sample",
+      "value": [0.25098, 1.0]
+    },
+    {
+      "key": "difference wide big skip destination 25 tiled",
+      "kind": "sample",
+      "value": [0.25098, 1.0]
+    },
+    {
+      "key": "difference wide big skip destination 50 single",
+      "kind": "sample",
+      "value": [0.501961, 1.0]
+    },
+    {
+      "key": "difference wide big skip destination 50 tiled",
+      "kind": "sample",
+      "value": [0.501961, 1.0]
+    },
+    {
+      "key": "difference wide big skip destination 75 single",
+      "kind": "sample",
+      "value": [0.74902, 1.0]
+    },
+    {
+      "key": "difference wide big skip destination 75 tiled",
+      "kind": "sample",
+      "value": [0.74902, 1.0]
+    },
+    {
+      "key": "exclusion wide big skip destination 25 single",
+      "kind": "sample",
+      "value": [0.25098, 1.0]
+    },
+    {
+      "key": "exclusion wide big skip destination 25 tiled",
+      "kind": "sample",
+      "value": [0.25098, 1.0]
+    },
+    {
+      "key": "exclusion wide big skip destination 50 single",
+      "kind": "sample",
+      "value": [0.501961, 1.0]
+    },
+    {
+      "key": "exclusion wide big skip destination 50 tiled",
+      "kind": "sample",
+      "value": [0.501961, 1.0]
+    },
+    {
+      "key": "exclusion wide big skip destination 75 single",
+      "kind": "sample",
+      "value": [0.74902, 1.0]
+    },
+    {
+      "key": "exclusion wide big skip destination 75 tiled",
+      "kind": "sample",
+      "value": [0.74902, 1.0]
+    },
+    {
+      "key": "multiply wide little skip destination 25 single",
+      "kind": "sample",
+      "value": [0.25098, 1.0]
+    },
+    {
+      "key": "multiply wide little skip destination 25 tiled",
+      "kind": "sample",
+      "value": [0.25098, 1.0]
+    },
+    {
+      "key": "multiply wide little skip destination 50 single",
+      "kind": "sample",
+      "value": [0.501961, 1.0]
+    },
+    {
+      "key": "multiply wide little skip destination 50 tiled",
+      "kind": "sample",
+      "value": [0.501961, 1.0]
+    },
+    {
+      "key": "multiply wide little skip destination 75 single",
+      "kind": "sample",
+      "value": [0.74902, 1.0]
+    },
+    {
+      "key": "multiply wide little skip destination 75 tiled",
+      "kind": "sample",
+      "value": [0.74902, 1.0]
+    },
+    {
+      "key": "screen wide little skip destination 25 single",
+      "kind": "sample",
+      "value": [0.25098, 1.0]
+    },
+    {
+      "key": "screen wide little skip destination 25 tiled",
+      "kind": "sample",
+      "value": [0.25098, 1.0]
+    },
+    {
+      "key": "screen wide little skip destination 50 single",
+      "kind": "sample",
+      "value": [0.501961, 1.0]
+    },
+    {
+      "key": "screen wide little skip destination 50 tiled",
+      "kind": "sample",
+      "value": [0.501961, 1.0]
+    },
+    {
+      "key": "screen wide little skip destination 75 single",
+      "kind": "sample",
+      "value": [0.74902, 1.0]
+    },
+    {
+      "key": "screen wide little skip destination 75 tiled",
+      "kind": "sample",
+      "value": [0.74902, 1.0]
+    },
+    {
+      "key": "overlay wide little skip destination 25 single",
+      "kind": "sample",
+      "value": [0.25098, 1.0]
+    },
+    {
+      "key": "overlay wide little skip destination 25 tiled",
+      "kind": "sample",
+      "value": [0.25098, 1.0]
+    },
+    {
+      "key": "overlay wide little skip destination 50 single",
+      "kind": "sample",
+      "value": [0.501961, 1.0]
+    },
+    {
+      "key": "overlay wide little skip destination 50 tiled",
+      "kind": "sample",
+      "value": [0.501961, 1.0]
+    },
+    {
+      "key": "overlay wide little skip destination 75 single",
+      "kind": "sample",
+      "value": [0.74902, 1.0]
+    },
+    {
+      "key": "overlay wide little skip destination 75 tiled",
+      "kind": "sample",
+      "value": [0.74902, 1.0]
+    },
+    {
+      "key": "darken wide little skip destination 25 single",
+      "kind": "sample",
+      "value": [0.25098, 1.0]
+    },
+    {
+      "key": "darken wide little skip destination 25 tiled",
+      "kind": "sample",
+      "value": [0.25098, 1.0]
+    },
+    {
+      "key": "darken wide little skip destination 50 single",
+      "kind": "sample",
+      "value": [0.501961, 1.0]
+    },
+    {
+      "key": "darken wide little skip destination 50 tiled",
+      "kind": "sample",
+      "value": [0.501961, 1.0]
+    },
+    {
+      "key": "darken wide little skip destination 75 single",
+      "kind": "sample",
+      "value": [0.74902, 1.0]
+    },
+    {
+      "key": "darken wide little skip destination 75 tiled",
+      "kind": "sample",
+      "value": [0.74902, 1.0]
+    },
+    {
+      "key": "lighten wide little skip destination 25 single",
+      "kind": "sample",
+      "value": [0.25098, 1.0]
+    },
+    {
+      "key": "lighten wide little skip destination 25 tiled",
+      "kind": "sample",
+      "value": [0.25098, 1.0]
+    },
+    {
+      "key": "lighten wide little skip destination 50 single",
+      "kind": "sample",
+      "value": [0.501961, 1.0]
+    },
+    {
+      "key": "lighten wide little skip destination 50 tiled",
+      "kind": "sample",
+      "value": [0.501961, 1.0]
+    },
+    {
+      "key": "lighten wide little skip destination 75 single",
+      "kind": "sample",
+      "value": [0.74902, 1.0]
+    },
+    {
+      "key": "lighten wide little skip destination 75 tiled",
+      "kind": "sample",
+      "value": [0.74902, 1.0]
+    },
+    {
+      "key": "colorDodge wide little skip destination 25 single",
+      "kind": "sample",
+      "value": [0.25098, 1.0]
+    },
+    {
+      "key": "colorDodge wide little skip destination 25 tiled",
+      "kind": "sample",
+      "value": [0.25098, 1.0]
+    },
+    {
+      "key": "colorDodge wide little skip destination 50 single",
+      "kind": "sample",
+      "value": [0.501961, 1.0]
+    },
+    {
+      "key": "colorDodge wide little skip destination 50 tiled",
+      "kind": "sample",
+      "value": [0.501961, 1.0]
+    },
+    {
+      "key": "colorDodge wide little skip destination 75 single",
+      "kind": "sample",
+      "value": [0.74902, 1.0]
+    },
+    {
+      "key": "colorDodge wide little skip destination 75 tiled",
+      "kind": "sample",
+      "value": [0.74902, 1.0]
+    },
+    {
+      "key": "colorBurn wide little skip destination 25 single",
+      "kind": "sample",
+      "value": [0.25098, 1.0]
+    },
+    {
+      "key": "colorBurn wide little skip destination 25 tiled",
+      "kind": "sample",
+      "value": [0.25098, 1.0]
+    },
+    {
+      "key": "colorBurn wide little skip destination 50 single",
+      "kind": "sample",
+      "value": [0.501961, 1.0]
+    },
+    {
+      "key": "colorBurn wide little skip destination 50 tiled",
+      "kind": "sample",
+      "value": [0.501961, 1.0]
+    },
+    {
+      "key": "colorBurn wide little skip destination 75 single",
+      "kind": "sample",
+      "value": [0.74902, 1.0]
+    },
+    {
+      "key": "colorBurn wide little skip destination 75 tiled",
+      "kind": "sample",
+      "value": [0.74902, 1.0]
+    },
+    {
+      "key": "softLight wide little skip destination 25 single",
+      "kind": "sample",
+      "value": [0.25098, 1.0]
+    },
+    {
+      "key": "softLight wide little skip destination 25 tiled",
+      "kind": "sample",
+      "value": [0.25098, 1.0]
+    },
+    {
+      "key": "softLight wide little skip destination 50 single",
+      "kind": "sample",
+      "value": [0.501961, 1.0]
+    },
+    {
+      "key": "softLight wide little skip destination 50 tiled",
+      "kind": "sample",
+      "value": [0.501961, 1.0]
+    },
+    {
+      "key": "softLight wide little skip destination 75 single",
+      "kind": "sample",
+      "value": [0.74902, 1.0]
+    },
+    {
+      "key": "softLight wide little skip destination 75 tiled",
+      "kind": "sample",
+      "value": [0.74902, 1.0]
+    },
+    {
+      "key": "hardLight wide little skip destination 25 single",
+      "kind": "sample",
+      "value": [0.25098, 1.0]
+    },
+    {
+      "key": "hardLight wide little skip destination 25 tiled",
+      "kind": "sample",
+      "value": [0.25098, 1.0]
+    },
+    {
+      "key": "hardLight wide little skip destination 50 single",
+      "kind": "sample",
+      "value": [0.501961, 1.0]
+    },
+    {
+      "key": "hardLight wide little skip destination 50 tiled",
+      "kind": "sample",
+      "value": [0.501961, 1.0]
+    },
+    {
+      "key": "hardLight wide little skip destination 75 single",
+      "kind": "sample",
+      "value": [0.74902, 1.0]
+    },
+    {
+      "key": "hardLight wide little skip destination 75 tiled",
+      "kind": "sample",
+      "value": [0.74902, 1.0]
+    },
+    {
+      "key": "difference wide little skip destination 25 single",
+      "kind": "sample",
+      "value": [0.25098, 1.0]
+    },
+    {
+      "key": "difference wide little skip destination 25 tiled",
+      "kind": "sample",
+      "value": [0.25098, 1.0]
+    },
+    {
+      "key": "difference wide little skip destination 50 single",
+      "kind": "sample",
+      "value": [0.501961, 1.0]
+    },
+    {
+      "key": "difference wide little skip destination 50 tiled",
+      "kind": "sample",
+      "value": [0.501961, 1.0]
+    },
+    {
+      "key": "difference wide little skip destination 75 single",
+      "kind": "sample",
+      "value": [0.74902, 1.0]
+    },
+    {
+      "key": "difference wide little skip destination 75 tiled",
+      "kind": "sample",
+      "value": [0.74902, 1.0]
+    },
+    {
+      "key": "exclusion wide little skip destination 25 single",
+      "kind": "sample",
+      "value": [0.25098, 1.0]
+    },
+    {
+      "key": "exclusion wide little skip destination 25 tiled",
+      "kind": "sample",
+      "value": [0.25098, 1.0]
+    },
+    {
+      "key": "exclusion wide little skip destination 50 single",
+      "kind": "sample",
+      "value": [0.501961, 1.0]
+    },
+    {
+      "key": "exclusion wide little skip destination 50 tiled",
+      "kind": "sample",
+      "value": [0.501961, 1.0]
+    },
+    {
+      "key": "exclusion wide little skip destination 75 single",
+      "kind": "sample",
+      "value": [0.74902, 1.0]
+    },
+    {
+      "key": "exclusion wide little skip destination 75 tiled",
+      "kind": "sample",
+      "value": [0.74902, 1.0]
+    },
+    {
+      "key": "multiply wide big packed destination 25 single",
+      "kind": "sample",
+      "value": [0.25098, 1.0]
+    },
+    {
+      "key": "multiply wide big packed destination 25 tiled",
+      "kind": "sample",
+      "value": [0.25098, 1.0]
+    },
+    {
+      "key": "multiply wide big packed destination 50 single",
+      "kind": "sample",
+      "value": [0.501961, 1.0]
+    },
+    {
+      "key": "multiply wide big packed destination 50 tiled",
+      "kind": "sample",
+      "value": [0.501961, 1.0]
+    },
+    {
+      "key": "multiply wide big packed destination 75 single",
+      "kind": "sample",
+      "value": [0.74902, 1.0]
+    },
+    {
+      "key": "multiply wide big packed destination 75 tiled",
+      "kind": "sample",
+      "value": [0.74902, 1.0]
+    },
+    {
+      "key": "screen wide big packed destination 25 single",
+      "kind": "sample",
+      "value": [0.25098, 1.0]
+    },
+    {
+      "key": "screen wide big packed destination 25 tiled",
+      "kind": "sample",
+      "value": [0.25098, 1.0]
+    },
+    {
+      "key": "screen wide big packed destination 50 single",
+      "kind": "sample",
+      "value": [0.501961, 1.0]
+    },
+    {
+      "key": "screen wide big packed destination 50 tiled",
+      "kind": "sample",
+      "value": [0.501961, 1.0]
+    },
+    {
+      "key": "screen wide big packed destination 75 single",
+      "kind": "sample",
+      "value": [0.74902, 1.0]
+    },
+    {
+      "key": "screen wide big packed destination 75 tiled",
+      "kind": "sample",
+      "value": [0.74902, 1.0]
+    },
+    {
+      "key": "overlay wide big packed destination 25 single",
+      "kind": "sample",
+      "value": [0.25098, 1.0]
+    },
+    {
+      "key": "overlay wide big packed destination 25 tiled",
+      "kind": "sample",
+      "value": [0.25098, 1.0]
+    },
+    {
+      "key": "overlay wide big packed destination 50 single",
+      "kind": "sample",
+      "value": [0.501961, 1.0]
+    },
+    {
+      "key": "overlay wide big packed destination 50 tiled",
+      "kind": "sample",
+      "value": [0.501961, 1.0]
+    },
+    {
+      "key": "overlay wide big packed destination 75 single",
+      "kind": "sample",
+      "value": [0.74902, 1.0]
+    },
+    {
+      "key": "overlay wide big packed destination 75 tiled",
+      "kind": "sample",
+      "value": [0.74902, 1.0]
+    },
+    {
+      "key": "darken wide big packed destination 25 single",
+      "kind": "sample",
+      "value": [0.25098, 1.0]
+    },
+    {
+      "key": "darken wide big packed destination 25 tiled",
+      "kind": "sample",
+      "value": [0.25098, 1.0]
+    },
+    {
+      "key": "darken wide big packed destination 50 single",
+      "kind": "sample",
+      "value": [0.501961, 1.0]
+    },
+    {
+      "key": "darken wide big packed destination 50 tiled",
+      "kind": "sample",
+      "value": [0.501961, 1.0]
+    },
+    {
+      "key": "darken wide big packed destination 75 single",
+      "kind": "sample",
+      "value": [0.74902, 1.0]
+    },
+    {
+      "key": "darken wide big packed destination 75 tiled",
+      "kind": "sample",
+      "value": [0.74902, 1.0]
+    },
+    {
+      "key": "lighten wide big packed destination 25 single",
+      "kind": "sample",
+      "value": [0.25098, 1.0]
+    },
+    {
+      "key": "lighten wide big packed destination 25 tiled",
+      "kind": "sample",
+      "value": [0.25098, 1.0]
+    },
+    {
+      "key": "lighten wide big packed destination 50 single",
+      "kind": "sample",
+      "value": [0.501961, 1.0]
+    },
+    {
+      "key": "lighten wide big packed destination 50 tiled",
+      "kind": "sample",
+      "value": [0.501961, 1.0]
+    },
+    {
+      "key": "lighten wide big packed destination 75 single",
+      "kind": "sample",
+      "value": [0.74902, 1.0]
+    },
+    {
+      "key": "lighten wide big packed destination 75 tiled",
+      "kind": "sample",
+      "value": [0.74902, 1.0]
+    },
+    {
+      "key": "colorDodge wide big packed destination 25 single",
+      "kind": "sample",
+      "value": [0.25098, 1.0]
+    },
+    {
+      "key": "colorDodge wide big packed destination 25 tiled",
+      "kind": "sample",
+      "value": [0.25098, 1.0]
+    },
+    {
+      "key": "colorDodge wide big packed destination 50 single",
+      "kind": "sample",
+      "value": [0.501961, 1.0]
+    },
+    {
+      "key": "colorDodge wide big packed destination 50 tiled",
+      "kind": "sample",
+      "value": [0.501961, 1.0]
+    },
+    {
+      "key": "colorDodge wide big packed destination 75 single",
+      "kind": "sample",
+      "value": [0.74902, 1.0]
+    },
+    {
+      "key": "colorDodge wide big packed destination 75 tiled",
+      "kind": "sample",
+      "value": [0.74902, 1.0]
+    },
+    {
+      "key": "colorBurn wide big packed destination 25 single",
+      "kind": "sample",
+      "value": [0.25098, 1.0]
+    },
+    {
+      "key": "colorBurn wide big packed destination 25 tiled",
+      "kind": "sample",
+      "value": [0.25098, 1.0]
+    },
+    {
+      "key": "colorBurn wide big packed destination 50 single",
+      "kind": "sample",
+      "value": [0.501961, 1.0]
+    },
+    {
+      "key": "colorBurn wide big packed destination 50 tiled",
+      "kind": "sample",
+      "value": [0.501961, 1.0]
+    },
+    {
+      "key": "colorBurn wide big packed destination 75 single",
+      "kind": "sample",
+      "value": [0.74902, 1.0]
+    },
+    {
+      "key": "colorBurn wide big packed destination 75 tiled",
+      "kind": "sample",
+      "value": [0.74902, 1.0]
+    },
+    {
+      "key": "softLight wide big packed destination 25 single",
+      "kind": "sample",
+      "value": [0.25098, 1.0]
+    },
+    {
+      "key": "softLight wide big packed destination 25 tiled",
+      "kind": "sample",
+      "value": [0.25098, 1.0]
+    },
+    {
+      "key": "softLight wide big packed destination 50 single",
+      "kind": "sample",
+      "value": [0.501961, 1.0]
+    },
+    {
+      "key": "softLight wide big packed destination 50 tiled",
+      "kind": "sample",
+      "value": [0.501961, 1.0]
+    },
+    {
+      "key": "softLight wide big packed destination 75 single",
+      "kind": "sample",
+      "value": [0.74902, 1.0]
+    },
+    {
+      "key": "softLight wide big packed destination 75 tiled",
+      "kind": "sample",
+      "value": [0.74902, 1.0]
+    },
+    {
+      "key": "hardLight wide big packed destination 25 single",
+      "kind": "sample",
+      "value": [0.25098, 1.0]
+    },
+    {
+      "key": "hardLight wide big packed destination 25 tiled",
+      "kind": "sample",
+      "value": [0.25098, 1.0]
+    },
+    {
+      "key": "hardLight wide big packed destination 50 single",
+      "kind": "sample",
+      "value": [0.501961, 1.0]
+    },
+    {
+      "key": "hardLight wide big packed destination 50 tiled",
+      "kind": "sample",
+      "value": [0.501961, 1.0]
+    },
+    {
+      "key": "hardLight wide big packed destination 75 single",
+      "kind": "sample",
+      "value": [0.74902, 1.0]
+    },
+    {
+      "key": "hardLight wide big packed destination 75 tiled",
+      "kind": "sample",
+      "value": [0.74902, 1.0]
+    },
+    {
+      "key": "difference wide big packed destination 25 single",
+      "kind": "sample",
+      "value": [0.25098, 1.0]
+    },
+    {
+      "key": "difference wide big packed destination 25 tiled",
+      "kind": "sample",
+      "value": [0.25098, 1.0]
+    },
+    {
+      "key": "difference wide big packed destination 50 single",
+      "kind": "sample",
+      "value": [0.501961, 1.0]
+    },
+    {
+      "key": "difference wide big packed destination 50 tiled",
+      "kind": "sample",
+      "value": [0.501961, 1.0]
+    },
+    {
+      "key": "difference wide big packed destination 75 single",
+      "kind": "sample",
+      "value": [0.74902, 1.0]
+    },
+    {
+      "key": "difference wide big packed destination 75 tiled",
+      "kind": "sample",
+      "value": [0.74902, 1.0]
+    },
+    {
+      "key": "exclusion wide big packed destination 25 single",
+      "kind": "sample",
+      "value": [0.25098, 1.0]
+    },
+    {
+      "key": "exclusion wide big packed destination 25 tiled",
+      "kind": "sample",
+      "value": [0.25098, 1.0]
+    },
+    {
+      "key": "exclusion wide big packed destination 50 single",
+      "kind": "sample",
+      "value": [0.501961, 1.0]
+    },
+    {
+      "key": "exclusion wide big packed destination 50 tiled",
+      "kind": "sample",
+      "value": [0.501961, 1.0]
+    },
+    {
+      "key": "exclusion wide big packed destination 75 single",
+      "kind": "sample",
+      "value": [0.74902, 1.0]
+    },
+    {
+      "key": "exclusion wide big packed destination 75 tiled",
+      "kind": "sample",
+      "value": [0.74902, 1.0]
+    },
+    {
+      "key": "multiply wide little packed destination 25 single",
+      "kind": "sample",
+      "value": [0.25098, 1.0]
+    },
+    {
+      "key": "multiply wide little packed destination 25 tiled",
+      "kind": "sample",
+      "value": [0.25098, 1.0]
+    },
+    {
+      "key": "multiply wide little packed destination 50 single",
+      "kind": "sample",
+      "value": [0.501961, 1.0]
+    },
+    {
+      "key": "multiply wide little packed destination 50 tiled",
+      "kind": "sample",
+      "value": [0.501961, 1.0]
+    },
+    {
+      "key": "multiply wide little packed destination 75 single",
+      "kind": "sample",
+      "value": [0.74902, 1.0]
+    },
+    {
+      "key": "multiply wide little packed destination 75 tiled",
+      "kind": "sample",
+      "value": [0.74902, 1.0]
+    },
+    {
+      "key": "screen wide little packed destination 25 single",
+      "kind": "sample",
+      "value": [0.25098, 1.0]
+    },
+    {
+      "key": "screen wide little packed destination 25 tiled",
+      "kind": "sample",
+      "value": [0.25098, 1.0]
+    },
+    {
+      "key": "screen wide little packed destination 50 single",
+      "kind": "sample",
+      "value": [0.501961, 1.0]
+    },
+    {
+      "key": "screen wide little packed destination 50 tiled",
+      "kind": "sample",
+      "value": [0.501961, 1.0]
+    },
+    {
+      "key": "screen wide little packed destination 75 single",
+      "kind": "sample",
+      "value": [0.74902, 1.0]
+    },
+    {
+      "key": "screen wide little packed destination 75 tiled",
+      "kind": "sample",
+      "value": [0.74902, 1.0]
+    },
+    {
+      "key": "overlay wide little packed destination 25 single",
+      "kind": "sample",
+      "value": [0.25098, 1.0]
+    },
+    {
+      "key": "overlay wide little packed destination 25 tiled",
+      "kind": "sample",
+      "value": [0.25098, 1.0]
+    },
+    {
+      "key": "overlay wide little packed destination 50 single",
+      "kind": "sample",
+      "value": [0.501961, 1.0]
+    },
+    {
+      "key": "overlay wide little packed destination 50 tiled",
+      "kind": "sample",
+      "value": [0.501961, 1.0]
+    },
+    {
+      "key": "overlay wide little packed destination 75 single",
+      "kind": "sample",
+      "value": [0.74902, 1.0]
+    },
+    {
+      "key": "overlay wide little packed destination 75 tiled",
+      "kind": "sample",
+      "value": [0.74902, 1.0]
+    },
+    {
+      "key": "darken wide little packed destination 25 single",
+      "kind": "sample",
+      "value": [0.25098, 1.0]
+    },
+    {
+      "key": "darken wide little packed destination 25 tiled",
+      "kind": "sample",
+      "value": [0.25098, 1.0]
+    },
+    {
+      "key": "darken wide little packed destination 50 single",
+      "kind": "sample",
+      "value": [0.501961, 1.0]
+    },
+    {
+      "key": "darken wide little packed destination 50 tiled",
+      "kind": "sample",
+      "value": [0.501961, 1.0]
+    },
+    {
+      "key": "darken wide little packed destination 75 single",
+      "kind": "sample",
+      "value": [0.74902, 1.0]
+    },
+    {
+      "key": "darken wide little packed destination 75 tiled",
+      "kind": "sample",
+      "value": [0.74902, 1.0]
+    },
+    {
+      "key": "lighten wide little packed destination 25 single",
+      "kind": "sample",
+      "value": [0.25098, 1.0]
+    },
+    {
+      "key": "lighten wide little packed destination 25 tiled",
+      "kind": "sample",
+      "value": [0.25098, 1.0]
+    },
+    {
+      "key": "lighten wide little packed destination 50 single",
+      "kind": "sample",
+      "value": [0.501961, 1.0]
+    },
+    {
+      "key": "lighten wide little packed destination 50 tiled",
+      "kind": "sample",
+      "value": [0.501961, 1.0]
+    },
+    {
+      "key": "lighten wide little packed destination 75 single",
+      "kind": "sample",
+      "value": [0.74902, 1.0]
+    },
+    {
+      "key": "lighten wide little packed destination 75 tiled",
+      "kind": "sample",
+      "value": [0.74902, 1.0]
+    },
+    {
+      "key": "colorDodge wide little packed destination 25 single",
+      "kind": "sample",
+      "value": [0.25098, 1.0]
+    },
+    {
+      "key": "colorDodge wide little packed destination 25 tiled",
+      "kind": "sample",
+      "value": [0.25098, 1.0]
+    },
+    {
+      "key": "colorDodge wide little packed destination 50 single",
+      "kind": "sample",
+      "value": [0.501961, 1.0]
+    },
+    {
+      "key": "colorDodge wide little packed destination 50 tiled",
+      "kind": "sample",
+      "value": [0.501961, 1.0]
+    },
+    {
+      "key": "colorDodge wide little packed destination 75 single",
+      "kind": "sample",
+      "value": [0.74902, 1.0]
+    },
+    {
+      "key": "colorDodge wide little packed destination 75 tiled",
+      "kind": "sample",
+      "value": [0.74902, 1.0]
+    },
+    {
+      "key": "colorBurn wide little packed destination 25 single",
+      "kind": "sample",
+      "value": [0.25098, 1.0]
+    },
+    {
+      "key": "colorBurn wide little packed destination 25 tiled",
+      "kind": "sample",
+      "value": [0.25098, 1.0]
+    },
+    {
+      "key": "colorBurn wide little packed destination 50 single",
+      "kind": "sample",
+      "value": [0.501961, 1.0]
+    },
+    {
+      "key": "colorBurn wide little packed destination 50 tiled",
+      "kind": "sample",
+      "value": [0.501961, 1.0]
+    },
+    {
+      "key": "colorBurn wide little packed destination 75 single",
+      "kind": "sample",
+      "value": [0.74902, 1.0]
+    },
+    {
+      "key": "colorBurn wide little packed destination 75 tiled",
+      "kind": "sample",
+      "value": [0.74902, 1.0]
+    },
+    {
+      "key": "softLight wide little packed destination 25 single",
+      "kind": "sample",
+      "value": [0.25098, 1.0]
+    },
+    {
+      "key": "softLight wide little packed destination 25 tiled",
+      "kind": "sample",
+      "value": [0.25098, 1.0]
+    },
+    {
+      "key": "softLight wide little packed destination 50 single",
+      "kind": "sample",
+      "value": [0.501961, 1.0]
+    },
+    {
+      "key": "softLight wide little packed destination 50 tiled",
+      "kind": "sample",
+      "value": [0.501961, 1.0]
+    },
+    {
+      "key": "softLight wide little packed destination 75 single",
+      "kind": "sample",
+      "value": [0.74902, 1.0]
+    },
+    {
+      "key": "softLight wide little packed destination 75 tiled",
+      "kind": "sample",
+      "value": [0.74902, 1.0]
+    },
+    {
+      "key": "hardLight wide little packed destination 25 single",
+      "kind": "sample",
+      "value": [0.25098, 1.0]
+    },
+    {
+      "key": "hardLight wide little packed destination 25 tiled",
+      "kind": "sample",
+      "value": [0.25098, 1.0]
+    },
+    {
+      "key": "hardLight wide little packed destination 50 single",
+      "kind": "sample",
+      "value": [0.501961, 1.0]
+    },
+    {
+      "key": "hardLight wide little packed destination 50 tiled",
+      "kind": "sample",
+      "value": [0.501961, 1.0]
+    },
+    {
+      "key": "hardLight wide little packed destination 75 single",
+      "kind": "sample",
+      "value": [0.74902, 1.0]
+    },
+    {
+      "key": "hardLight wide little packed destination 75 tiled",
+      "kind": "sample",
+      "value": [0.74902, 1.0]
+    },
+    {
+      "key": "difference wide little packed destination 25 single",
+      "kind": "sample",
+      "value": [0.25098, 1.0]
+    },
+    {
+      "key": "difference wide little packed destination 25 tiled",
+      "kind": "sample",
+      "value": [0.25098, 1.0]
+    },
+    {
+      "key": "difference wide little packed destination 50 single",
+      "kind": "sample",
+      "value": [0.501961, 1.0]
+    },
+    {
+      "key": "difference wide little packed destination 50 tiled",
+      "kind": "sample",
+      "value": [0.501961, 1.0]
+    },
+    {
+      "key": "difference wide little packed destination 75 single",
+      "kind": "sample",
+      "value": [0.74902, 1.0]
+    },
+    {
+      "key": "difference wide little packed destination 75 tiled",
+      "kind": "sample",
+      "value": [0.74902, 1.0]
+    },
+    {
+      "key": "exclusion wide little packed destination 25 single",
+      "kind": "sample",
+      "value": [0.25098, 1.0]
+    },
+    {
+      "key": "exclusion wide little packed destination 25 tiled",
+      "kind": "sample",
+      "value": [0.25098, 1.0]
+    },
+    {
+      "key": "exclusion wide little packed destination 50 single",
+      "kind": "sample",
+      "value": [0.501961, 1.0]
+    },
+    {
+      "key": "exclusion wide little packed destination 50 tiled",
+      "kind": "sample",
+      "value": [0.501961, 1.0]
+    },
+    {
+      "key": "exclusion wide little packed destination 75 single",
+      "kind": "sample",
+      "value": [0.74902, 1.0]
+    },
+    {
+      "key": "exclusion wide little packed destination 75 tiled",
+      "kind": "sample",
+      "value": [0.74902, 1.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b8e5e7d16c86eef09e6b0ddd6ae3d8cd643c4ad04c327d05976c43916574f2c4"
+}

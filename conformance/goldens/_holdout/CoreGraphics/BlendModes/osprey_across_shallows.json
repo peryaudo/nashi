@@ -1,0 +1,128 @@
+{
+  "probe": "CoreGraphics/BlendModes/osprey_across_shallows",
+  "records": [
+    {
+      "key": "exclusion swapped destination 40 single",
+      "kind": "sample",
+      "value": [0.4, 0.847059]
+    },
+    {
+      "key": "exclusion swapped destination 40 tiled",
+      "kind": "sample",
+      "value": [0.4, 0.745098]
+    },
+    {
+      "key": "exclusion swapped destination 90 single",
+      "kind": "sample",
+      "value": [0.901961, 0.972549]
+    },
+    {
+      "key": "exclusion swapped destination 90 tiled",
+      "kind": "sample",
+      "value": [0.901961, 0.745098]
+    },
+    {
+      "key": "sourceAtop swapped destination 40 single",
+      "kind": "sample",
+      "value": [0.4, 0.847059]
+    },
+    {
+      "key": "sourceAtop swapped destination 40 tiled",
+      "kind": "sample",
+      "value": [0.4, 0.745098]
+    },
+    {
+      "key": "sourceAtop swapped destination 90 single",
+      "kind": "sample",
+      "value": [0.901961, 0.972549]
+    },
+    {
+      "key": "sourceAtop swapped destination 90 tiled",
+      "kind": "sample",
+      "value": [0.901961, 0.745098]
+    },
+    {
+      "key": "saturation swapped destination 40 single",
+      "kind": "sample",
+      "value": [0.4, 0.847059]
+    },
+    {
+      "key": "saturation swapped destination 40 tiled",
+      "kind": "sample",
+      "value": [0.4, 0.745098]
+    },
+    {
+      "key": "saturation swapped destination 90 single",
+      "kind": "sample",
+      "value": [0.901961, 0.972549]
+    },
+    {
+      "key": "saturation swapped destination 90 tiled",
+      "kind": "sample",
+      "value": [0.901961, 0.745098]
+    },
+    {
+      "key": "exclusion deep destination 40 single",
+      "kind": "sample",
+      "value": [0.4, 0.541176]
+    },
+    {
+      "key": "exclusion deep destination 40 tiled",
+      "kind": "sample",
+      "value": [0.4, 0.235294]
+    },
+    {
+      "key": "exclusion deep destination 90 single",
+      "kind": "sample",
+      "value": [0.901961, 0.921569]
+    },
+    {
+      "key": "exclusion deep destination 90 tiled",
+      "kind": "sample",
+      "value": [0.901961, 0.235294]
+    },
+    {
+      "key": "sourceAtop deep destination 40 single",
+      "kind": "sample",
+      "value": [0.4, 0.541176]
+    },
+    {
+      "key": "sourceAtop deep destination 40 tiled",
+      "kind": "sample",
+      "value": [0.4, 0.235294]
+    },
+    {
+      "key": "sourceAtop deep destination 90 single",
+      "kind": "sample",
+      "value": [0.901961, 0.921569]
+    },
+    {
+      "key": "sourceAtop deep destination 90 tiled",
+      "kind": "sample",
+      "value": [0.901961, 0.235294]
+    },
+    {
+      "key": "saturation deep destination 40 single",
+      "kind": "sample",
+      "value": [0.4, 0.541176]
+    },
+    {
+      "key": "saturation deep destination 40 tiled",
+      "kind": "sample",
+      "value": [0.4, 0.235294]
+    },
+    {
+      "key": "saturation deep destination 90 single",
+      "kind": "sample",
+      "value": [0.901961, 0.921569]
+    },
+    {
+      "key": "saturation deep destination 90 tiled",
+      "kind": "sample",
+      "value": [0.901961, 0.235294]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "55d35e463ffc126dabce164ba99753540bcc4bfcf7f40cbf0471bf9b277c01ae"
+}
