@@ -250,10 +250,13 @@ list. Each line is the time in milliseconds since the app's initializer and a st
 sampled each 1/60 second when it changes and 100 ms after each step. The request file
 [SwiftUI_LaunchOrderRecording.json](../../../Tests/app-recordings/SwiftUI_LaunchOrderRecording.json) asks for both recordings of the app.
 
-**What makes the magnifier small.** In the oracle's standalone launch (`app-launch`,
+**What makes the magnifier small in a standalone launch.** In the oracle's standalone launch (`app-launch`,
 [recorded-launch.json](../../../Tests/LaunchOrderApp/recorded-launch.json)) the field is presented with its rows already in the list and the larger
 image, 20.666667 x 19.333333. The settings answer arrives, the toolbar button appears under the presented field, and the image becomes 20.333333 x
-18.666667, which it keeps. This is the rule above for a button that appears once the field is on screen.
+18.666667, which it keeps. This agrees with the rule above for a button that appears once the field is on screen. It does not explain the
+scenario log, below.
+
+**The target ends with a different image from both oracle logs**: 20.666667 x 19.333333, where the oracle has 20.333333 x 18.666667 in both.
 
 The oracle's two logs and the target's, in milliseconds since the app's initializer. "Scenario" is the same app launched by the UI test runner
 (`app-scenario`, [recorded-trees.json](../../../Tests/LaunchOrderApp/recorded-trees.json)).
@@ -280,16 +283,20 @@ Ten later requests of the settings took 0.8 to 2.2 ms each on the oracle and at 
 - A SwiftUI app's root view has appeared and subscribed before the scene becomes active: it receives `UIScene.didActivateNotification`. Before this,
   the target posted the notification before the view existed.
 
-**The first step at which the logs still differ** is the activation: in the standalone launch it comes after the load has ended and the list has been
-evaluated (209.5 against 133.0), on the target before the load (23.7 against 78.1). This is not a rule of order, since under the test runner the
-oracle too activates first; the target's order is that of the scenario log. So in the target's launch the button is there before the list, and the
-field keeps the larger image, as under "A button seen before the list arrives". Nothing is delayed to change that.
+**Against the standalone log** the first step at which the target differs is the activation: there it comes after the load has ended and the list
+has been evaluated (209.5 against 133.0), on the target before the load (23.7 against 78.1). This is not a rule of order, since under the test runner
+the oracle too activates first. So in the target's launch the button is there before the list, not after the field.
+
+**Against the scenario log**, whose order of the app's steps the target has, the first step at which they differ is the image becoming smaller: the
+scenario reads it at 1866.9 ms, the target never. Both have the button before the list and both first read the larger image, so this is not one
+system answering sooner, and the rule of "A button seen before the list arrives" accounts for the first reading only. The recordings do not say what
+makes the image smaller then, or whether it is a rule the target must follow. The target has no such change and keeps the larger image.
 
 ## Not probed
 
 - Why the image of the scenario launch becomes smaller about one second after the field is first read, with the button there before the list and no
-  step of the app in between. A standalone launch with the settings answered before the load ends, read for two seconds, would tell whether the test
-  runner causes it.
+  step of the app in between: the difference from the target named above. A standalone launch with the settings answered before the load ends, read
+  for two seconds, would tell whether the test runner causes it.
 - Text typed, set through the binding after mount, or the field focused: `SwiftUI/Searchable` and the gaps file.
 - A pull of the list: no public call delivers a touch in the oracle's host app ([TouchEvents](../UIKit/TouchEvents.md)).
 - Other screen sizes, landscape, and the iPad layouts that [guide] describes.

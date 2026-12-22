@@ -100,3 +100,9 @@ the answer comes first (about 130 ms against 260 ms after the first appearance),
 the order of a system service's answer and an app's own work, and a delay chosen to reverse it would be a value fitted to this app.
 Settled by a probe that records, at launch, the order of that answer and of the end of a task that writes through a `@ModelActor`, or by the
 image of a field whose conditional toolbar button is already true when its list arrives.
+
+`Tests/LaunchOrderApp` records an app of this structure ([memo](../../spec/SwiftUI/SearchableField.md#the-launch-of-a-list-that-is-loaded-written-and-then-queried)).
+In the oracle's standalone launch the button appears under the presented field. Under the UI test runner it appears before the list, as on the
+target, and the image still becomes smaller about one second after it is first read, with no step of the app in between. The target keeps the
+larger image there and so ends with a different image from both oracle logs. Settled by a standalone launch of an app whose button is there
+before its list, with the image read for two seconds.
