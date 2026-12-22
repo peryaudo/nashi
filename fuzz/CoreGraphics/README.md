@@ -1,14 +1,17 @@
 <!-- SPDX-License-Identifier: Apache-2.0 -->
-# CoreGraphics geometry differential fuzzer
+# CoreGraphics differential fuzzer: geometry and path construction
 
 See the [shared format and commands](../minimize/README.md).
 Run the Linux side for seeds 0 through 999 with
 `tools/conform --fuzz CoreGraphics --seeds 0 1000`.
 The differential command is `fuzz/CoreGraphics/run --seeds 0 999`.
 
-The generator uses SplitMix64 independently for every seed. Each operation
-has fresh operands and no dependency on prior operations, so removal of any
-operation preserves a runnable case. The format 1 operation objects contain
+The generator uses SplitMix64 independently for every seed. A case is its 24
+geometry operations followed by a path sequence, drawn from a second stream of
+the seed so that it does not change the geometry operations. Each geometry
+operation has fresh operands and no dependency on prior operations. A path
+operation works on the case's path, which starts empty, and is valid on any
+path, so removal of any operation preserves a runnable case. The format 1 operation objects contain
 `op` and `values`, an array of finite decimal strings. Strings retain the
 small magnitudes through ProbeKit's six-place output rounding. Generated
 coefficients include zero, negative zero, positive and negative fractions and
@@ -53,6 +56,46 @@ behavior are established by the public probes and observations in
 | pointApply | 8 | CGPoint.applying | 100% |
 | sizeApply | 8 | CGSize.applying | 100% |
 | rectApply | 10 | CGRect.applying | 100% |
+
+## Path sequences
+
+A sequence starts with a move, rectangle or arc, adds up to three operations,
+asks a query (one case in four), adds up to three more and ends with a query.
+`t` is a six-value transform: the identity half the time, else a translation,
+scale, reflection, quarter turn, rotation by 30 degrees or shear.
+
+| Operation | Operands | API |
+|---|---|---|
+| pathMove, pathLine | x, y, `t` | move(to:), addLine(to:) |
+| pathQuad | control, end, `t` | addQuadCurve |
+| pathCubic | control1, control2, end, `t` | addCurve |
+| pathClose | none | closeSubpath |
+| pathRect | x, y, width, height, `t` | addRect |
+| pathArc | center, radius, start, end, clockwise (0 or 1), `t` | addArc |
+| pathRelativeArc | center, radius, start, delta, `t` | addRelativeArc |
+| pathTangentArc | first leg, second leg, radius, `t` | addArc(tangent1End:tangent2End:) |
+| pathTransform | `t` | replaces the path with mutableCopy(using:) |
+| pathQuery | six points | applyWithBlock, isEmpty, currentPoint, boundingBox, boundingBoxOfPath, contains |
+
+A building operation records the current point. A query records the elements
+(type raw value, then coordinates), `isEmpty`, `currentPoint`, both boxes, and
+for each point the answers of both fill rules, winding first. A point closer
+than one unit to an edge of the fill (open subpaths closed, curves cut into 64
+chords of the reported elements) records `"near"` instead, so containment is
+never compared at an edge. The interpreter decides this at run time, so it holds
+for a minimized sequence too.
+
+The legs of a tangent arc are relative: the first tangent point is the current
+point, taken back through `t`, plus the first leg, and the second is that point
+plus the second leg. The generator turns the second leg by 45, 90 or 135 degrees
+from the first, which keeps the lines away from collinear.
+
+Coordinates are integers from -100 through 100 (query points -70 through 70),
+radii 1 through 60, angles multiples of pi/12 (start and end within two turns
+either way, delta too). The interpreter refuses a path operand beyond 1e6 in
+magnitude, an angle beyond 100, and a direction other than 0 or 1.
+
+## Refusals and exclusions
 
 The input decoder refuses missing and nonfinite operands, incorrect arities,
 unknown operations and invalid or duplicate case identifiers before executing

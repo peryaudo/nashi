@@ -1,5 +1,10 @@
 # SPDX-License-Identifier: Apache-2.0
 """Self-check of the format 1 CoreGraphics generator and interpreter."""
+import copy
+import hashlib
+import json
+
+import fuzzlib
 
 OPERATIONS = {
     "point": 4, "size": 4, "vector": 4, "rect": 8, "integerConstruct": 4,
@@ -10,6 +15,15 @@ OPERATIONS = {
     "transformComponents": 6, "transformDecompose": 6, "pointApply": 8,
     "sizeApply": 8, "rectApply": 10,
 }
+
+PATH_OPERATIONS = {
+    "pathMove": 8, "pathLine": 8, "pathQuad": 10, "pathCubic": 12, "pathClose": 0,
+    "pathRect": 10, "pathArc": 12, "pathRelativeArc": 11, "pathTangentArc": 11,
+    "pathTransform": 6, "pathQuery": 12,
+}
+# The geometry operations of seeds 0...999, as they were before path sequences
+# were added to the cases; they stay what they were.
+GEOMETRY_SHA256 = "5a773af0482d9c584eb88ae965f8b7b0209480d7833fb3eba19954e71ab3c0df"
 
 
 def batch(ops):
@@ -35,6 +49,31 @@ FIXED = [
     (op("integerConstruct", [-3, 0, 7, -2]), [[-3, 0], [-3, 0], [-3, 0], [-3, 0, 7, -2]]),
     (op("pointApply", [1e-150, 0, 1, 0, 0, 1, 0, 0]), [[1.636695, -499], 0]),
 ]
+# Expectations of the CGPath spec memo: rectangles (U14), containment and its
+# boundary (U45-U50), boxes of curves (U42).
+IDENTITY = [1, 0, 0, 1, 0, 0]
+SQUARE = op("pathRect", [0, 0, 10, 10] + IDENTITY)
+SQUARE_ELEMENTS = [[0, 0, 0], [1, 10, 0], [1, 10, 10], [1, 0, 10], [4]]
+PATH_FIXED = [
+    (SQUARE, [0, 0]),
+    (op("pathQuery", [5, 5, 20, 5, 10, 5, 5, 0.5, 5, 9, -3, -3]),
+     [SQUARE_ELEMENTS, False, [0, 0], [0, 0, 10, 10], [0, 0, 10, 10],
+      [[True, True], [False, False], "near", "near", [True, True], [False, False]]]),
+    (SQUARE, [0, 0]),
+    (op("pathQuery", [5, 5] * 6),
+     [SQUARE_ELEMENTS * 2, False, [0, 0], [0, 0, 10, 10], [0, 0, 10, 10], [[True, False]] * 6]),
+    (op("pathTransform", [2, 0, 0, 2, 1, 1]), [1, 1]),
+    (op("pathMove", [0, 0] + IDENTITY), [0, 0]),
+    (op("pathQuad", [50, 100, 100, 0] + IDENTITY), [100, 0]),
+    (op("pathClose", []), [0, 0]),
+]
+CURVE = [
+    (op("pathMove", [0, 0] + IDENTITY), [0, 0]),
+    (op("pathQuad", [50, 100, 100, 0] + IDENTITY), [100, 0]),
+    (op("pathQuery", [50, 25, 50, 75] * 3),
+     [[[0, 0, 0], [2, 50, 100, 100, 0]], False, [100, 0], [0, 0, 100, 100], [0, 0, 100, 50],
+      [[True, True], [False, False]] * 3]),
+]
 TASKS = [
     {"seeds": (0, 1000)}, {"seeds": (31, 20)},
     {"batch": batch([operation for operation, _ in FIXED])},
@@ -48,7 +87,16 @@ TASKS = [
         op("integerConstruct", [0.5, 0, 0, 0]),
         op("integerConstruct", [1e150, 0, 0, 0]),
         op("unknown", []),
+        op("pathMove", [0, 0]),
+        op("pathLine", ["NaN", 0] + IDENTITY),
+        op("pathLine", [1e7, 0] + IDENTITY),
+        op("pathArc", [0, 0, 1, 0, 1e5, 0] + IDENTITY),
+        op("pathRelativeArc", [0, 0, 1, 0, 1e5] + IDENTITY),
+        op("pathArc", [0, 0, 1, 0, 1, 2] + IDENTITY),
     )
+] + [
+    {"batch": batch([operation for operation, _ in PATH_FIXED])},
+    {"batch": batch([operation for operation, _ in CURVE])},
 ]
 
 
@@ -63,12 +111,21 @@ def verify(answers):
     if len(generated["cases"]) != 1000 or len(outcomes) != 1000:
         yield "expected 1000 generated and executed cases"
     domain = {name: set() for name in OPERATIONS}
+    path_names, path_results, element_types = set(), [], set()
     for case in generated["cases"]:
         names = [operation["op"] for operation in case["ops"]]
-        if len(names) != len(OPERATIONS) or set(names) != set(OPERATIONS):
+        geometry, drawing = names[:len(OPERATIONS)], names[len(OPERATIONS):]
+        if len(geometry) != len(OPERATIONS) or set(geometry) != set(OPERATIONS):
             yield f"{case['id']}: operation coverage differs from README"
             continue
-        for operation in case["ops"]:
+        if not drawing or drawing[-1] != "pathQuery" or not set(drawing) <= set(PATH_OPERATIONS):
+            yield f"{case['id']}: the path sequence differs from README"
+            continue
+        path_names.update(drawing)
+        for operation in case["ops"][len(OPERATIONS):]:
+            if len(operation["values"]) != PATH_OPERATIONS[operation["op"]]:
+                yield f"{operation['op']}: incorrect generated operand count"
+        for operation in case["ops"][:len(OPERATIONS)]:
             name = operation["op"]
             numbers = [float(value) for value in operation["values"]]
             if len(numbers) != OPERATIONS[name]:
@@ -79,6 +136,24 @@ def verify(answers):
             yield f"{case['id']}: interpreter did not finish"
         elif [entry["op"] for entry in outcome["record"]["value"]] != names:
             yield f"{case['id']}: missing or reordered operation results"
+        else:
+            for entry in outcome["record"]["value"]:
+                if entry["op"] == "pathQuery":
+                    element_types.update(element[0] for element in entry["value"][0])
+                    path_results += entry["value"][5]
+    geometry_ops = [case["ops"][:len(OPERATIONS)] for case in generated["cases"]]
+    encoded = json.dumps(geometry_ops, separators=(",", ":"), sort_keys=True).encode()
+    if hashlib.sha256(encoded).hexdigest() != GEOMETRY_SHA256:
+        yield "the geometry operations of seeds 0...999 changed"
+    if path_names != set(PATH_OPERATIONS):
+        yield "not every path operation was generated"
+    if element_types != {0, 1, 2, 3, 4}:
+        yield "not every element type was recorded"
+    for wanted in ([True, True], [False, False], [True, False]):
+        if wanted not in path_results:
+            yield f"no contained point had the answers {wanted}"
+    if path_results.count("near") * 10 > len(path_results):
+        yield "more than a tenth of the points lay near an edge"
     for name, numbers in domain.items():
         if 0 not in numbers or not any(n < 0 for n in numbers) or not any(n > 0 for n in numbers):
             yield f"{name}: missing zero, negative or positive operands"
@@ -94,6 +169,18 @@ def verify(answers):
     empty = answers[3][1].get("fixed", {})
     if empty.get("status") != "ok" or empty["record"]["value"] != []:
         yield "empty case did not record an empty result"
-    for _, outcome in answers[4:]:
+    for _, outcome in answers[4:-2]:
         if not outcome or "refused" not in outcome:
             yield "malformed operation was not refused"
+    for (_, outcomes), sequence, label in zip(answers[-2:], (PATH_FIXED, CURVE), ("rectangle", "curve")):
+        outcome = outcomes.get("fixed", {})
+        expected = [{"op": operation["op"], "value": value} for operation, value in sequence]
+        if outcome.get("status") != "ok" or outcome["record"]["value"] != expected:
+            yield f"the fixed {label} path gave incorrect results"
+            continue
+        # A difference planted in a recorded element is found.
+        planted = copy.deepcopy(outcome)
+        query = next(entry for entry in planted["record"]["value"] if entry["op"] == "pathQuery")
+        query["value"][0][1][1] += 0.001
+        if fuzzlib.differences(outcome, outcome) or not fuzzlib.differences(outcome, planted):
+            yield f"the planted difference in the {label} path was not found"

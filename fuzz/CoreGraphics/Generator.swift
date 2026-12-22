@@ -64,6 +64,62 @@ private func geometryCase(_ seed: Int) -> [[String: Any]] {
     }
 }
 
+// A path sequence has its own random stream, so the geometry operations of a
+// seed do not depend on it. Every operation is usable without the others.
+private func pathCase(_ seed: Int) -> [[String: Any]] {
+    var random = GeometryRandom(state: UInt64(seed) ^ 0xA076_1D64_78BD_642F)
+
+    func number() -> String { String(random.pick(Array(-100...100))) }
+    func numbers(_ count: Int) -> [String] { (0..<count).map { _ in number() } }
+    func angle(_ limit: Int) -> String { String(Double(random.pick(Array(-limit...limit))) * Double.pi / 12) }
+    func transform() -> [String] {
+        let matrices: [[Double]] = [
+            [1, 0, 0, 1, 12, -7], [2, 0, 0, 0.5, 0, 0], [-1, 0, 0, 1, 0, 0], [0, 1, -1, 0, 5, 9],
+            [0.8660254037844386, 0.5, -0.5, 0.8660254037844386, 3, 4], [1, 0, 0.5, 1, 0, 0],
+        ]
+        let identity: [Double] = [1, 0, 0, 1, 0, 0]
+        return random.pick([identity, identity, identity, identity, identity, identity] + matrices).map { String($0) }
+    }
+    func radius() -> String { String(random.pick(Array(1...60))) }
+    func extent() -> String { String(random.pick([-80, -35, -10, 5, 20, 45, 90])) }
+
+    func build(_ name: String) -> [String: Any] {
+        var values: [String]
+        switch name {
+        case "pathMove", "pathLine": values = numbers(2) + transform()
+        case "pathQuad": values = numbers(4) + transform()
+        case "pathCubic": values = numbers(6) + transform()
+        case "pathRect": values = numbers(2) + [extent(), extent()] + transform()
+        case "pathArc": values = numbers(2) + [radius(), angle(24), angle(24), random.pick(["0", "1"])] + transform()
+        case "pathRelativeArc": values = numbers(2) + [radius(), angle(24), angle(24)] + transform()
+        case "pathTangentArc":
+            var a = random.pick(Array(-60...60))
+            let b = random.pick(Array(-60...60))
+            if a == 0 && b == 0 { a = 1 }
+            // The second leg is turned by 45, 90 or 135 degrees, never along the first.
+            let turned = random.pick([(-b, a), (b, -a), (a - b, a + b), (a + b, b - a), (-a - b, a - b), (b - a, -a - b)])
+            values = [a, b, turned.0, turned.1].map { String($0) } + [radius()] + transform()
+        case "pathTransform": values = transform()
+        default: values = []
+        }
+        return ["op": name, "values": values]
+    }
+    func query() -> [String: Any] {
+        ["op": "pathQuery", "values": (0..<12).map { _ in String(random.pick(Array(-70...70))) }]
+    }
+
+    let drawing = [
+        "pathMove", "pathLine", "pathLine", "pathQuad", "pathCubic", "pathClose", "pathRect",
+        "pathArc", "pathRelativeArc", "pathTangentArc", "pathTransform",
+    ]
+    var operations = [build(random.pick(["pathMove", "pathMove", "pathMove", "pathRect", "pathArc"]))]
+    for _ in 0..<random.pick([1, 2, 3]) { operations.append(build(random.pick(drawing))) }
+    if random.pick([true, false, false, false]) { operations.append(query()) }
+    for _ in 0..<random.pick([1, 2, 3]) { operations.append(build(random.pick(drawing))) }
+    operations.append(query())
+    return operations
+}
+
 func probe_CoreGraphics_Fuzz_Generator(_ r: Recorder) {
     guard let path = ProcessInfo.processInfo.environment["NASHI_PROBE_INPUT"],
           let attributes = try? FileManager.default.attributesOfItem(atPath: path),
@@ -78,6 +134,6 @@ func probe_CoreGraphics_Fuzz_Generator(_ r: Recorder) {
     let range = request.generate
     r.record("fuzz", ["format": 1, "module": "CoreGraphics", "generated": range.count])
     for seed in range.start..<(range.start + range.count) {
-        r.record("case s\(seed)", ["id": "s\(seed)", "ops": geometryCase(seed)])
+        r.record("case s\(seed)", ["id": "s\(seed)", "ops": geometryCase(seed) + pathCase(seed)])
     }
 }

@@ -30,6 +30,7 @@ Linux probe runner in `conformance/ProbeKit/Linux/README.md`.
 | `fuzzlinux.py` | the Linux side, for `tools/conform`: the fuzzer built as probes of the stage, the regression cases, the self-check |
 | `minimize` | the minimizer's command |
 | `tests/test_fuzz.py` | tests of all of it against stand-ins; run by `tools/conform --ratchet` before the self-checks, and so by `make check` in a full run |
+| `tests/test_coregraphics.py` | a difference planted in a CoreGraphics path sequence is found and minimized; run with `test_fuzz.py` |
 | `../<Module>/run` | the fuzz run of one module |
 | `../<Module>/check.py` | the self-check of one module's fuzzer ("Self-check") |
 
