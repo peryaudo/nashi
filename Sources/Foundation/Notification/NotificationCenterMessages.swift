@@ -43,19 +43,11 @@ extension NotificationCenter {
     /// number, on whichever center.
     public struct ObservationToken: Hashable, Sendable {
         fileprivate let observation: MessageObservation
-
-        public static func == (left: Self, right: Self) -> Bool {
-            left.observation.number == right.observation.number
-        }
-
-        public func hash(into hasher: inout Hasher) {
-            hasher.combine(observation.number)
-        }
     }
 }
 
 /// One registration of a typed message, ended when the last token of it is released.
-private final class MessageObservation: @unchecked Sendable {
+private final class MessageObservation: Hashable, @unchecked Sendable {
     weak var center: NotificationCenter?
     let number: Int
     private let registration: NotificationRegistration
@@ -64,6 +56,14 @@ private final class MessageObservation: @unchecked Sendable {
         self.center = center
         self.number = number
         self.registration = registration
+    }
+
+    static func == (left: MessageObservation, right: MessageObservation) -> Bool {
+        left.number == right.number
+    }
+
+    func hash(into hasher: inout Hasher) {
+        hasher.combine(number)
     }
 
     func end() {
@@ -199,6 +199,7 @@ extension NotificationCenter.MainActorMessage {
     }
 
     @MainActor public static func makeMessage(_ notification: Notification) -> Self? {
+        // https://developer.apple.com/documentation/foundation/notificationcenter/mainactormessage/makemessage(_:)
         nil
     }
 
@@ -214,6 +215,7 @@ extension NotificationCenter.AsyncMessage {
     }
 
     public static func makeMessage(_ notification: Notification) -> Self? {
+        // https://developer.apple.com/documentation/foundation/notificationcenter/asyncmessage/makemessage(_:)
         nil
     }
 
