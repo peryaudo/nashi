@@ -207,11 +207,13 @@ non-scrolling view (`large_fixed`) and one mounted first (`mounted_large`, `moun
 content) or rows arrive in its empty list (`list_late_rows`, `list_all_features`). `search_transition_key_clear_prompt` records the same size
 after a change of the query. The target follows both cases, the first on a large-title screen.
 
-The `launch` step of `apps/clean-architecture-swiftui/recorded-trees.json` records the smaller image, the size a field takes when its rows
-arrive late. That app loads through a model actor and a query, and `SwiftData/Query/delivery_after_actor_search_list` records that such results reach
-the body before the flag that mounts the list, so its list first appears with rows. Late rows therefore do not explain its size, and what does
-is Unspecified: confirm with a probe — a combination of the app's features with rows present when the list arrives, or content that changes
-after that, such as a toolbar button appearing later. The target keeps the larger image there.
+A toolbar button that appears once the field is on screen also shrinks the image: `list_late_toolbar_button` and
+`list_all_features_late_button` record the larger one before the button and (13, 9.333333, 20.333333, 18.666667) after it, while
+`list_all_features_rows_present`, with the button from the start, keeps the larger one. The target follows this.
+
+The `launch` step of `apps/clean-architecture-swiftui/recorded-trees.json` records the smaller image. The app shows its toolbar button from a
+permission state that arrives on its own, so the recording agrees with a button that appears after the field. On the target that state has
+arrived before the list does, so the app's field keeps the larger image there. The order of the two on iOS is not recorded.
 
 ### Upper material image of a short list
 
@@ -219,12 +221,6 @@ A toolbar item with content shows the upper image, frame (-120, -166, 642, 332) 
 `arriving_search_list_toolbar_item`, `arriving_search_list_all_features` (also while its list is empty) and the mounted-first
 `first_screen_links_*` with a toolbar button. Without one the image is hidden with a zero frame, also after the list replaced other content
 (`arriving_search_large_list`, `list_late_rows`). The target follows this, which also gives the launch recording's image.
-
-Whether a field whose list arrives with rows keeps the larger image in the app's combination is Unspecified: confirm with a probe.
-`arriving_search_list_all_features_rows_present` is `list_all_features` with its two rows present when the list arrives;
-`list_late_toolbar_button` shows a toolbar button after the list with rows and its field are on screen; `list_all_features_late_button` does both
-on the combined list. The latter two also record the images before the button appears (`arrived`). Their recordings are pending. The holdout samples
-these with other inputs.
 
 ## Not probed
 
@@ -234,6 +230,8 @@ these with other inputs.
 - A field on an inline-title screen that is presented before a list replaces the content above it. The target keeps the larger image.
 - A presented list that already has rows and gains more, or loses all and gains them again. The target shrinks the image only when an empty
   list gets rows.
+- A presented field whose toolbar button disappears and appears again, and one on a screen with several toolbar items. The target shrinks the
+  image whenever the screen goes from no item to some.
 - A toolbar item on a short list of an inline-title screen. The target keeps the upper image hidden.
 - The navigation list's top and bottom material region dimensions and opacity as the list becomes scrolled or the hosting window is resized. The at-rest snapshots establish the pinned screen's regions only. In particular the indicator length for arbitrary row heights remain unprobed.
 

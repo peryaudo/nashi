@@ -2962,7 +2962,7 @@ internal nonisolated struct ListLayoutView<Content: View>: View, LayoutView {
                 material.isUserInteractionEnabled = false
                 scroll.addSubview(material)
                 let scrollable = scroll.contentSize.height + top + bottom > viewport.height
-                let toolbarUnderTitle = region.title != nil && engine.navigationScreen?.toolbar.contains { $0.layout.count > 0 } == true
+                let toolbarUnderTitle = region.title != nil && engine.navigationScreen?.hasToolbarItem == true
                 addNavigationMaterial(to: material, height: 170.8, atBottom: false, includesImage: scrollable || toolbarUnderTitle)
                 if engine.navigationScreen?.search != nil {
                     addNavigationMaterial(to: material, height: region.insets.bottom + 54.8, atBottom: true, includesImage: true)
@@ -3355,6 +3355,7 @@ extension Button: NavigationToolbarButton {}
     var hasLink = false
     var registrations: [ObjectIdentifier: NavigationRegistration] = [:]
     var toolbar: [NavigationToolbarLayout] = []
+    var hasToolbarItem: Bool { toolbar.contains { $0.layout.count > 0 } }
 }
 
 internal enum SearchActiveKey: EnvironmentKey {
@@ -3525,10 +3526,10 @@ private struct NavigationScreenIdentity: Hashable {
 
     required init?(coder: NSCoder) { nashiUnimplemented("NavigationSearchRegion.init(coder:)") }
 
-    func configure(_ search: SearchConfiguration, replacingContent: Bool) {
+    func configure(_ search: SearchConfiguration, replacingContent: Bool, hasToolbarItem: Bool) {
         capsule.frame = CGRect(x: NavigationSearchView.edgeMargin, y: NavigationSearchView.topMargin,
                                width: max(0, bounds.width - 2 * NavigationSearchView.edgeMargin), height: NavigationSearchView.height)
-        capsule.configure(search, replacingContent: replacingContent)
+        capsule.configure(search, replacingContent: replacingContent, hasToolbarItem: hasToolbarItem)
     }
 }
 
@@ -3556,6 +3557,7 @@ private struct NavigationScreenIdentity: Hashable {
     private var clearAccessory: NavigationSearchClearAccessory?
     private var previousQuery: String?
     private var usesCompactMagnifier = false
+    private var hadToolbarItem = false
 
     override init(frame: CGRect) {
         super.init(frame: frame)
@@ -3573,17 +3575,19 @@ private struct NavigationScreenIdentity: Hashable {
 
     required init?(coder: NSCoder) { nashiUnimplemented("NavigationSearchView.init(coder:)") }
 
-    func configure(_ search: SearchConfiguration, replacingContent: Bool) {
+    func configure(_ search: SearchConfiguration, replacingContent: Bool, hasToolbarItem: Bool) {
         let value = search.text.wrappedValue
         if field.session !== search.session {
             clearAccessory?.removeFromSuperview()
             clearAccessory = nil
             previousQuery = nil
             usesCompactMagnifier = false
-        } else if replacingContent {
-            // A presented field turns compact when a list replaces the content above it.
+        } else if replacingContent || (hasToolbarItem && !hadToolbarItem) {
+            // A presented field turns compact when a list replaces the content above it,
+            // or when the screen gains a toolbar item.
             useCompactMagnifier()
         }
+        hadToolbarItem = hasToolbarItem
         field.session = search.session
         search.session.present(field: field, query: value)
         if field.text != value { field.text = value }
@@ -4136,7 +4140,7 @@ internal nonisolated struct NavigationStackView<Root: View>: View, LayoutView {
                     let searchView = mount.searchView
                     if searchView.superview !== navigation.view { navigation.view.addSubview(searchView) }
                     searchView.frame = navigation.view.convert(searchFrame, from: host.window)
-                    searchView.configure(search, replacingContent: replacesNonScrollingTitle)
+                    searchView.configure(search, replacingContent: replacesNonScrollingTitle, hasToolbarItem: screen.hasToolbarItem)
                     engine.searchInputRegions.append(searchView)
                 } else { mount.searchView.removeFromSuperview() }
             }
