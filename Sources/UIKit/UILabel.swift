@@ -11,18 +11,15 @@ import QuartzCore
 @_silgen_name("_NashiFillGlyphOutlines")
 private func nashiFillGlyphOutlines(_ context: CGContext, _ commands: [(UInt8, [CGPoint])])
 
-internal enum NavigationLabelRole { case title, backTitle }
-
 /// Text and font storage, with single-line drawing for labels configured by their owner.
 @MainActor
 @objc(UILabel)
 open class UILabel: UIView {
     private let drawingColor: UIColor?
-    internal var navigationRole: NavigationLabelRole?
+    internal var isNavigationTitle = false
     internal override var accessibilityDefaults: AccessibilityDefaults {
-        if navigationRole == .backTitle { return AccessibilityDefaults() }
         return AccessibilityDefaults(isElement: text?.isEmpty == false, label: text,
-                                     traits: navigationRole == .title ? .header : .staticText)
+                                     traits: isNavigationTitle ? .header : .staticText)
     }
 
     public override init(frame: CGRect) {
@@ -72,18 +69,31 @@ open class UILabel: UIView {
 @MainActor
 internal func nashiMakeNavigationLabel(_ frame: CGRect) -> UILabel {
     let label = UILabel(navigationFrame: frame, drawingColor: .label)
-    label.navigationRole = .title
+    label.isNavigationTitle = true
     return label
 }
 
-// Search placeholders use a dedicated internal label in the hosted field.
-@MainActor private final class SearchPlaceholderLabel: UILabel {}
+// Search placeholders use a dedicated internal label in the hosted field. Showing the query, it is no element:
+// docs/spec/UIKit/AccessibilityBasics.md, D2.
+@MainActor private final class SearchPlaceholderLabel: UILabel {
+    var showsQuery = false
+    override var accessibilityDefaults: AccessibilityDefaults {
+        showsQuery ? AccessibilityDefaults() : super.accessibilityDefaults
+    }
+}
 
 @_silgen_name("_NashiMakeSearchLabel")
 @usableFromInline
 @MainActor
 internal func nashiMakeSearchLabel(_ frame: CGRect) -> UILabel {
     SearchPlaceholderLabel(navigationFrame: frame)
+}
+
+@_silgen_name("_NashiSetSearchLabelShowsQuery")
+@usableFromInline
+@MainActor
+internal func nashiSetSearchLabelShowsQuery(_ label: UILabel, _ showsQuery: Bool) {
+    (label as? SearchPlaceholderLabel)?.showsQuery = showsQuery
 }
 
 @_silgen_name("_NashiMakeRefreshStatusLabel")

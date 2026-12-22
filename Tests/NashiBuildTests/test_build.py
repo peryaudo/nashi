@@ -633,13 +633,21 @@ UIApplicationMain(CommandLine.argc, CommandLine.unsafeArgv, nil, NSStringFromCla
                 self.assertTrue(readings)
                 return readings[-1]
 
+            def labeled(node, label):
+                own = [node["accessibility"]["traits"]] if node.get("accessibility", {}).get("label") == label else []
+                return own + [traits for child in node["children"] for traits in labeled(child, label)]
+
             try:
                 self.assertEqual(state(), "search-state:false||Apple,Apricot,Cherry")
+                self.assertEqual(labeled(command("tree"), "Search"), [64])
                 command("tap", "type=NavigationSearchFieldContent")
                 focused = state()
                 command("type", "ap")
                 self.assertEqual(focused, "search-state:true||Apple,Apricot,Cherry")
                 self.assertEqual(state(), "search-state:true|ap|Apple,Apricot")
+                searching = command("tree")
+                self.assertEqual(labeled(searching, "ap"), [])
+                self.assertEqual(labeled(searching, "Search"), [])
                 command("tap", "type=DismissTarget")
                 self.assertEqual(state(), "search-state:false||Apple,Apricot,Cherry")
                 self.assertIn("search-field:ap|true", log.read_text().splitlines())
@@ -793,7 +801,8 @@ _ = UIApplicationMain(CommandLine.argc, CommandLine.unsafeArgv, nil, NSStringFro
                 })
                 back = find_nodes(tree, lambda node: node.get("text", {}).get("string") == "Back source")
                 self.assertEqual(len(back), 1)
-                self.assertNotIn("accessibility", back[0])
+                self.assertEqual(back[0]["accessibility"]["label"], "Back source")
+                self.assertEqual(back[0]["accessibility"]["traits"], 64)
                 title = find_nodes(tree, lambda node: node.get("text", {}).get("string") == "Library")
                 self.assertEqual(len(title), 1)
                 self.assertEqual(title[0]["accessibility"], {
@@ -1097,12 +1106,33 @@ _ = UIApplicationMain(CommandLine.argc, CommandLine.unsafeArgv, nil, NSStringFro
                                for sample in (samples if isinstance(samples, list) else [samples])]
                         for name, samples in record.items()}
 
+            def frames(line):
+                record = json.loads(line.removeprefix(prefix))
+                del record["window"]
+                return {name: [(sample.get("fontSize"), sample["frame"])
+                               for sample in (samples if isinstance(samples, list) else [samples])]
+                        for name, samples in record.items()}
+
             def entries(node):
-                own = [node["accessibility"]] if "accessibility" in node else []
+                # A node is named by its class and, for a label, its text and font size.
+                text = node.get("text", {})
+                key = (node["class"], str(text.get("string")), text.get("pointSize", 0))
+                own = [(key, node)] if "accessibility" in node else []
                 return own + [entry for child in node["children"] for entry in entries(child)]
 
-            def described(tree):
-                return sorted((str(entry["label"]), str(entry["value"]), entry["traits"]) for entry in entries(tree))
+            def assert_frame(actual, expected, title_size):
+                actual, expected = [float(v) for v in actual], [float(v) for v in expected]
+                # Title widths follow the fonts: a large title keeps its leading edge, a centred one its centre.
+                if title_size is None:
+                    for component, value in zip(actual, expected):
+                        self.assertAlmostEqual(component, value, delta=1e-5)
+                    return
+                self.assertAlmostEqual(actual[1], expected[1], delta=1e-5)
+                self.assertAlmostEqual(actual[3], expected[3], delta=1e-5)
+                if title_size == 34:
+                    self.assertAlmostEqual(actual[0], expected[0], delta=1e-5)
+                else:
+                    self.assertAlmostEqual(actual[0] + actual[2] / 2, expected[0] + expected[2] / 2, delta=1 / 3)
 
             # Without a session the app reads the inactive values of a launch the runner does not drive.
             direct = {key: value for key, value in environment.items() if key != "NASHI_SESSION_DIRECTORY"}
@@ -1111,6 +1141,9 @@ _ = UIApplicationMain(CommandLine.argc, CommandLine.unsafeArgv, nil, NSStringFro
             lines = [line for line in running.exception.stdout.decode().splitlines() if line.startswith(prefix)]
             self.assertTrue(lines)
             self.assertEqual(properties(lines[-1]), properties(launched["lines"][-1]))
+            self.assertEqual({name: [frame for _, frame in samples] for name, samples in frames(lines[-1]).items()},
+                             {name: [frame for _, frame in samples]
+                              for name, samples in frames(launched["lines"][-1]).items()})
 
             session = json.loads(command("run", app / "src", "--fixtures", app / "fixtures", "--json"))["session"]
             directory = app / ".nashi/sessions" / session
@@ -1122,12 +1155,28 @@ _ = UIApplicationMain(CommandLine.argc, CommandLine.unsafeArgv, nil, NSStringFro
                     self.fail(f"{error}\n{(directory / 'output.log').read_text()}")
                 self.assertTrue(ready)
                 self.assertEqual(tree["class"], "UIWindow")
-                self.assertEqual(described(tree), described(recorded["steps"][0]["tree"]))
-                for entry in entries(tree):
-                    self.assertEqual(entry["frame"][2] > 0 and entry["frame"][3] > 0, True)
+                actual = sorted(entries(tree), key=lambda entry: entry[0])
+                expected = sorted(entries(recorded["steps"][0]["tree"]), key=lambda entry: entry[0])
+                self.assertEqual([key for key, _ in actual], [key for key, _ in expected])
+                self.assertEqual(len({key for key, _ in actual}), len(actual))
+                for (key, node), (_, oracle) in zip(actual, expected):
+                    with self.subTest(node=key):
+                        entry, wanted = node["accessibility"], oracle["accessibility"]
+                        for name in ("label", "value", "traits"):
+                            self.assertEqual(entry[name], wanted[name])
+                        self.assertEqual(entry["frame"], node["rootFrame"])
+                        title = key[0] == "UILabel" and key[1] != "Ordinary label"
+                        assert_frame(entry["frame"], wanted["frame"], key[2] if title else None)
                 lines = [line for line in (directory / "output.log").read_text().splitlines()
                          if line.startswith(prefix)]
                 self.assertEqual(properties(lines[-1]), properties(recorded["steps"][0]["logs"][-1]))
+                read, wanted = frames(lines[-1]), frames(recorded["steps"][0]["logs"][-1])
+                self.assertEqual(read.keys(), wanted.keys())
+                for name in read:
+                    for (size, frame), (wanted_size, wanted_frame) in zip(read[name], wanted[name], strict=True):
+                        with self.subTest(sample=name, size=size):
+                            self.assertEqual(size, wanted_size)
+                            assert_frame(frame, wanted_frame, size)
                 records = [json.loads(line[len(prefix):]) for line in
                            (directory / "output.log").read_text().splitlines() if line.startswith(prefix)]
                 self.assertTrue(records)

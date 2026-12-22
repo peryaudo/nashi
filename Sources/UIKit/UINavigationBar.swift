@@ -77,7 +77,6 @@ open class UINavigationBar: UIView {
         container.isUserInteractionEnabled = false
         let label = UILabel(navigationFrame: CGRect(x: 0, y: 6, width: width, height: 61 / 3))
         label.backgroundColor = .clear
-        label.navigationRole = .backTitle
         label.text = title
         label.font = font
         label.isUserInteractionEnabled = false
@@ -113,7 +112,7 @@ open class UINavigationBar: UIView {
         if !large && usesLargeTitle { container.alpha = 0 }
         let label = UILabel(navigationFrame: frame.offsetBy(dx: -containerFrame.minX, dy: -containerFrame.minY),
                             drawingColor: .label)
-        label.navigationRole = .title
+        label.isNavigationTitle = true
         label.backgroundColor = .clear
         label.text = title
         label.font = font

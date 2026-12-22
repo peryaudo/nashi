@@ -179,9 +179,12 @@ inline title, and the small title of a large-title bar, read 64 in the first sam
 title reads 65536 from the first. The switches of [tree] read `"0"` when off.
 
 **D2.** While a session serves the app (`NASHI_SESSION_DIRECTORY`), a property the app has not written reads the value
-above; without a session it reads the host-window default. A navigation title reads its settled traits at once. The
-title label inside a back button reads the defaults, because [tree] has no label entry there. An app launched by
-`nashi run` without a driving client therefore differs from [launch].
+above; without a session it reads the host-window default. A navigation title reads its settled traits at once. An
+app launched by `nashi run` without a driving client therefore differs from [launch].
+
+The hosted search field draws the prompt and the query in one label. It reads element while it shows the prompt and
+not while it shows a query: [tree] holds a "Search" entry with traits 64 on the prompt at launch, and in the search
+step only the field's entry (value "Canada"), "Clear text" and "Close".
 
 ## Not probed
 
@@ -190,6 +193,8 @@ Under an accessibility client, each of these needs another standalone recording 
 - A slider value that is not a whole percentage. Nashi rounds to the nearest percent; record 0.126 and 0.125 of 0...1,
   another range, and an empty range, where Nashi reads a nil value.
 - A label with nil text, and a title that is empty.
+- The title label inside a back button, and the status label of a hosted refresh control. No recording holds either;
+  Nashi reads them as any other label.
 - A `UIControl` or `UIButton` other than the switch and slider, a text field, a search bar, a refresh control and a
   segmented control. The documentation makes controls elements by default [e.isElement]; [tree] shows the segmented
   control is not one. Nashi reads the defaults apart from the frame.

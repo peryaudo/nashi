@@ -3581,6 +3581,7 @@ private struct NavigationScreenIdentity: Hashable {
         if field.text != value { field.text = value }
         field.placeholder = search.prompt.isEmpty ? nil : search.prompt
         label.text = value.isEmpty ? search.prompt : value
+        nashiSetSearchLabelShowsQuery(label, !value.isEmpty)
         field.frame = bounds.insetBy(dx: 5, dy: 5)
         // The compact accessories follow the first change of the query.
         if let previousQuery, previousQuery != value { usesCompactMagnifier = true }
@@ -3662,6 +3663,10 @@ private func nashiMakeNavigationLabel(_ frame: CGRect) -> UILabel
 @_silgen_name("_NashiMakeSearchLabel")
 @MainActor
 private func nashiMakeSearchLabel(_ frame: CGRect) -> UILabel
+
+@_silgen_name("_NashiSetSearchLabelShowsQuery")
+@MainActor
+private func nashiSetSearchLabelShowsQuery(_ label: UILabel, _ showsQuery: Bool)
 
 @_silgen_name("_NashiMakeRefreshStatusLabel")
 @MainActor

@@ -11,6 +11,8 @@ under the scenario runner (memo, "Under an accessibility client").
   traits 65600 and another 65536 (they differ by 64, `staticText`). The target reads 65536 on every title.
 - What the fixture leaves open is listed under "Not probed" in the memo: slider rounding, nil and empty text, other
   controls, disabled controls, images and hidden or transformed views.
+- No recording holds the title label inside a back button or the status label of a hosted refresh control; the target
+  reads them as any other label.
 - The recordings hold one launch each way. Which part of the runner activates the properties is unknown; the target
   activates them for every session.
 - The target's title frames differ from the recorded ones in width, as its test fonts and title metrics do. The
