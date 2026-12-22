@@ -3540,6 +3540,7 @@ extension Button: NavigationToolbarButton {}
 }
 
 @MainActor private final class NavigationScreen {
+    var isPushed = false
     var title: String?
     var defersRootBar = false
     var legacy = false
@@ -4401,6 +4402,7 @@ internal nonisolated struct NavigationStackView<Root: View>: View, LayoutView {
         func build(_ view: any View, key: AnyHashable) -> ViewLayout {
             let screen = NavigationScreen()
             screen.legacy = legacy
+            screen.isPushed = !screens.isEmpty
             screen.defersRootBar = automaticStyle && screens.isEmpty && mount.initialRevision == revision
             screen.search = environment[SearchConfigurationKey.self]
             screens.append(screen)
@@ -4409,7 +4411,12 @@ internal nonisolated struct NavigationStackView<Root: View>: View, LayoutView {
             engine.navigationScreen = screen
             let childNode = node.child(key)
             var screenEnvironment = environment
-            if mount.holdsAccessibilityWrites(of: key, environment: environment, engine: engine) { screenEnvironment.holdsAccessibilityWrites = true }
+            // A presentation reads the write again in the root screen only.
+            if mount.holdsAccessibilityWrites(of: key, environment: environment, engine: engine) {
+                screenEnvironment.holdsAccessibilityWrites = true
+            } else if screen.isPushed {
+                screenEnvironment.holdsAccessibilityWrites = false
+            }
             let layout = engine.build(view, node: childNode, environment: screenEnvironment, revision: revision)
             let bodyRevision = childNode.navigationBodyRevision
             if let previous = mount.screenRevisions[key], previous != bodyRevision { mount.preferences.removeValue(forKey: key) }
@@ -4775,12 +4782,23 @@ private func nashiConfigureHostedSheet(_ controller: UIViewController)
     let controller: UIHostingController<AnyView>
     var revision: Int
     var dismissing = false
+    private let fromScreen: Bool
+    let fromPushedScreen: Bool
 
-    init(content: AnyView, environment: EnvironmentValues, revision: Int) {
-        self.revision = revision
+    // A sheet presented from inside a navigation screen does not take the presenter's write.
+    func inherit(_ environment: EnvironmentValues) {
+        var environment = environment
+        if fromScreen { environment.dropAccessibilityWrite() }
         engine.inheritedEnvironment = environment
+    }
+
+    init(content: AnyView, environment: EnvironmentValues, revision: Int, screen: NavigationScreen?) {
+        self.revision = revision
+        fromScreen = screen != nil
+        fromPushedScreen = screen?.isPushed == true
         controller = UIHostingController(rootView: content, engine: engine)
         controller.modalPresentationStyle = .formSheet
+        inherit(environment)
         nashiConfigureHostedSheet(controller)
     }
 }
@@ -4805,11 +4823,12 @@ internal nonisolated struct SheetView<Presenter: View, Content: View>: View, Lay
                 if let mount = node.sheet {
                     if !mount.dismissing && mount.revision != revision {
                         mount.revision = revision
-                        mount.engine.inheritedEnvironment = environment
+                        mount.inherit(environment)
                         mount.controller.rootView = AnyView(content())
                     }
                 } else if owner.presentedViewController == nil {
-                    let mount = SheetMount(content: AnyView(content()), environment: environment, revision: revision)
+                    let mount = SheetMount(content: AnyView(content()), environment: environment, revision: revision,
+                                           screen: engine.navigationScreen)
                     node.sheet = mount
                     node.removal = { [weak mount] in mount?.controller.dismiss(animated: false) }
                     engine.enqueueUpdate {
@@ -4834,7 +4853,7 @@ internal nonisolated struct SheetView<Presenter: View, Content: View>: View, Lay
                             mount.engine.render(host.root, in: rect)
                         }
                         for action in mount.engine.root.transferNavigationAppearance() { action() }
-                        engine.holdAccessibilityWrites()
+                        if !mount.fromPushedScreen { engine.holdAccessibilityWrites() }
                         engine.invalidate()
                     }
                 }

@@ -43,16 +43,15 @@ At most the probes of the first review round cover these. Such probes may fail o
 
 Of `tools/app-scenario clean-architecture-swiftui`, `country` matches, `back` is in [Searchable](Searchable.md#the-first-apps-later-steps), and these remain:
 
-- `flag`: the last switch of the sheet's environment-override panel is on in the recording, bound to a copy of `EnvironmentValues.accessibilityEnabled` made in `onAppear` around a `NavigationStack`.
-  The test app's sheet of the same shape copies false in the simulator, as the target does, so what turns the switch on is not established
-  and the target's is expected off; the app's scenario has not been compared again ([memo](../../spec/SwiftUI/Sheet.md#under-an-accessibility-client)).
+- `flag`: the last switch of the sheet's environment-override panel is on in the recording, bound to a copy of `EnvironmentValues.accessibilityEnabled` made in `onAppear`. The target copies true in the test
+  app's sheet of that shape ([memo](../../spec/SwiftUI/Sheet.md#under-an-accessibility-client)); the first app's scenario has not been compared again.
 - `flag` and `close`: the pushed list's hidden scroll indicator records frame y = 265.333333, height 543.666667 once the
   sheet has been up; the target keeps y = 802, height 7. No rule for this length is established.
 
 ## Accessibility probes
 
 `Tests/SheetAccessibilityApp` has no `Package.swift`, which workers may not create, so `tools/app-scenario --source-directory` cannot run it (`nashi run` needs the manifest). Its logged lines were compared by hand
-through `nashi install` and `nashi run`: the lines match the recording, in another order between views at the launch and at a presentation. Its trees have not been compared.
+through `nashi install` and `nashi run`: each reader's lines match the recording; the order between readers differs in places. Its trees have not been compared.
 
 The three `accessibility_*` probes pass. Not established, and named in [the memo](../../spec/SwiftUI/Sheet.md#evaluations-at-installation): which views a stack's or a sheet's installation evaluates again. The
 target does so for a view that stores `@State`; a view that stores only other dynamic properties is not recorded.

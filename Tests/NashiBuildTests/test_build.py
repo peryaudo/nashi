@@ -2445,6 +2445,44 @@ precondition(germanSize.width > englishSize.width)
             self.assertEqual(readings("stacked"), ["appear false", "change true"], log)
             self.assertEqual(readings("copy"), ["Optional(false)"], log)
 
+    def test_swiftui_screen_sheet_accessibility(self):
+        with tempfile.TemporaryDirectory(prefix="nashi-screen-sheet-accessibility-") as scratch:
+            executable = Path(scratch) / "screen-sheet-accessibility"
+            flags = json.loads((REPOSITORY / ".build/nashi-target/flags.json").read_bytes())
+            compiled = subprocess.run(
+                [flags["swiftc"], "-target", flags["triple"], "-swift-version", "6",
+                 "-parse-as-library", *flags["swiftc_flags"],
+                 str(HERE / "SwiftUIScreenSheetAccessibility.swift"),
+                 *flags["link_flags"], "-o", str(executable)],
+                capture_output=True, text=True, timeout=120)
+            self.assertEqual(compiled.returncode, 0, compiled.stderr)
+            environment = dict(os.environ,
+                               NASHI_SYSTEM_FONT_REGULAR=str(REPOSITORY / "conformance/fonts/LiberationSans-Regular.ttf"),
+                               NASHI_SYSTEM_FONT_BOLD=str(REPOSITORY / "conformance/fonts/LiberationSans-Bold.ttf"))
+
+            def command(*args):
+                result = subprocess.run([REPOSITORY / "nashi", *args], cwd=scratch, env=environment,
+                                        capture_output=True, text=True, timeout=30)
+                self.assertEqual(result.returncode, 0, result.stderr)
+                return result.stdout
+
+            command("install", "screen-sheet-accessibility", executable)
+            session = command("run", "screen-sheet-accessibility", "--wait").strip()
+            log = (Path(scratch) / ".nashi/sessions" / session / "output.log").read_text()
+
+            def readings(name):
+                prefix = f"reading {name} "
+                return [line.removeprefix(prefix) for line in log.splitlines() if line.startswith(prefix)]
+
+            # A sheet from inside a screen takes the client's value, though a write in its content
+            # is read at installation. Only the root screen reads the presenter's write again.
+            self.assertEqual(readings("from-root"), ["appear true"], log)
+            self.assertEqual(readings("from-pushed"), ["appear true"], log)
+            self.assertEqual(readings("inner"), ["appear false", "change true"], log)
+            self.assertEqual(readings("pushed"), ["appear false", "change true"], log)
+            self.assertEqual(readings("root"), ["appear false", "change true"]
+                             + ["change false", "change true"] * 3, log)
+
     def test_swiftui_launch_order(self):
         with tempfile.TemporaryDirectory(prefix="nashi-launch-order-") as scratch:
             executable = Path(scratch) / "launch-order"

@@ -193,28 +193,44 @@ Limits of the observation, none of which a probe can remove:
 ## Under an accessibility client
 
 The scenario runner is an accessibility client. `Tests/SheetAccessibilityApp/recorded-trees.json`, the oracle's recording of that app under it, logs the value as follows. The app starts on a root
-below `environment(\.accessibilityEnabled, false)`, with a reader outside that write, and then swaps in a root that writes nothing.
+below `environment(\.accessibilityEnabled, false)`, with a reader outside that write, swaps in a root that writes nothing, and then one below a modifier that writes `false` from `@State`
+and whose sheet carries the same kind of modifier.
+
+Views below a write:
 
 - The reader outside the write appears with false and changes to true, during the launch; so does the root below the write.
 - A view pushed below the write appears with false and changes to true. The root appears with true after the pop.
-- The content of a sheet presented from below the write appears with false, a copy of the value into `@State` in its `onAppear` is false and stays false, and the content then changes to true.
-- A second sheet holds a `NavigationStack`, with the copy made in an `onAppear` around the stack. Its readers inside and around the stack appear with false, the copy is false, and both then change to true.
-- When either sheet is presented, and again when it is dismissed, the presenter below the write changes to false and back to true.
-- Below the root that writes nothing, the root, a pushed view and a sheet's content appear with true.
 
-So of the two candidate rules, the client's value wins over a write; the log does not show a sheet failing to take the presenter's value. The written value is read only by content being installed, and
-again by a sheet's presenter at the presentation and the dismissal. Reading the window's elements from inside the app (the probes) does not turn the value on.
+Sheets attached to the `NavigationStack` itself, under the literal write:
+
+- The content appears with false and then changes to true. A copy of the value into `@State` in its `onAppear` is false and stays false.
+- So it is for a sheet that holds a `NavigationStack`, inside the stack and around it.
+
+Sheets attached to a view inside a screen of the stack (the root screen or a pushed one, under the literal write or the one from `@State`):
+
+- The content appears with true, and a copy made in its `onAppear` is true.
+- A sheet's content that writes from `@State` itself copies true above its write, and the view below that write appears with false and changes to true.
+
+The presenter at a presentation:
+
+- The root screen below the write changes to false and back to true when a sheet is presented and, for a sheet attached to it or to the stack, again when it is dismissed.
+- A pushed view that presents a sheet records no change. The root screen it covers changes to false and back to true once.
+
+Below the root that writes nothing, the root, a pushed view and a sheet's content appear with true.
+
+So the client's value wins over a write once content is installed, and a sheet presented from inside a navigation screen does not take the presenter's written value, while one attached to the stack does.
+Reading the window's elements from inside the app (the probes) does not turn the value on. The last switch of the first app's sheet in [trees] is the second case: that sheet is presented from a pushed view,
+and its modifier copies the value in `onAppear`; the root's modifier copies at launch, before the client, and its switch is off.
 
 The target takes a session for that client: a host's first mount reads the default false, and every host reads the client's true from the next turn of the run loop on, whatever the app wrote. A host's
-first mount, a newly installed navigation screen, and a sheet's presenter at the presentation and the dismissal read what the app wrote until the next turn. The unit tests
-`test_swiftui_accessibility_client` and `test_swiftui_written_accessibility` check this. The target's lines for the recorded app are the recorded ones; the order of lines from different views at the
-launch and at a presentation differs.
+first mount, a newly installed navigation screen, and the root screen at a presentation or dismissal read what the app wrote until the next turn. A sheet presented from inside a screen is handed no write.
+The unit tests `test_swiftui_accessibility_client`, `test_swiftui_written_accessibility` and `test_swiftui_screen_sheet_accessibility` check this. For each reader of the recorded app the target reads the
+recorded values in the recorded order; the order of lines between readers differs in places.
 
 Not probed, with the input that would settle each:
 
-- Why the last switch of the first app's sheet is on in [trees]: it is bound to a copy made in an `onAppear` around a `NavigationStack`, and the same shape copies false above. That app differs in writing
-  the value from `@State` and in presenting from a pushed view: a sheet of each kind, logging its copy.
-- The covered screens of a presenter at a presentation or dismissal (the target's read the write as the visible one does): a sheet presented from a pushed view, with a reader on the root.
+- A sheet presented under a write with no `NavigationStack` around the presenting view (the target's takes the write), from a sheet, or from a tab: the same copy and readings in each.
+- A sheet attached to the stack while a view is pushed: the readings of the pushed view and of both sheets.
 - Other content installed later, such as a branch of an `if` or a list row (the target's reads the client's value at once): each inserted below the write, logging its appearance.
 - A write of true without a client's change, and several hosting controllers: the same log under each.
 

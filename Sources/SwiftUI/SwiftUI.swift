@@ -309,6 +309,10 @@ public struct EnvironmentValues: CustomStringConvertible {
         }
         set { writtenAccessibilityEnabled = newValue }
     }
+    // What a presentation hands on when it takes the client's value in place of the app's.
+    internal mutating func dropAccessibilityWrite() {
+        if servesAccessibilityClient { writtenAccessibilityEnabled = nil }
+    }
     public var colorScheme: ColorScheme = .light
     public var isEnabled = true
     public var layoutDirection: LayoutDirection = .leftToRight
