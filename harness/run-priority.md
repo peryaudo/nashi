@@ -2,8 +2,8 @@
 
 The first app's items are not to be slowed by the others (ADR-0279). `tools/dispatch`,
 `tools/next-work`, `tools/load` and `harness/oracle-daemon` follow this document;
-`harness/tests/test_run_priority.py`, `test_next_work.py` and `test_dispatch.py`
-(`LoadTest`, `FirstAppDispatchTest`) test it.
+`harness/tests/test_run_priority.py`, `test_next_work.py`, `test_dispatch.py`
+(`LoadTest`, `FirstAppDispatchTest`) and `ProbeRunLoopTests` test it.
 
 ## Whose item it is
 
@@ -50,12 +50,21 @@ A thread at the lower priority gets at least 335/1024 of what it would get at ni
 beside the same threads, so work on a full machine takes at most about 3.1 times as long
 as the same work did before this rule. A limit holds if three times its usual duration on
 a full machine stays within it. Where that was not clear and passing the limit fails a
-test, the limit is raised. None of the durations below was measured at the lower
-priority on a full machine.
+test, the limit is raised. The verdicts rest on that bound and on the figures below; the
+limits' own durations were not measured one by one.
+
+A short wait is not covered by the bound: it is lost when the thread is not scheduled in
+time. Measured on 2026-12-21 at a load of 60 on 32 CPUs, on one CPU shared with three busy
+loops of normal priority, 300 handoffs between two processes took at nice 5 at most 18 ms
+with 0.2 ms of work each and 49 ms with 2 ms (6 ms and 14 ms at nice 0).
 
 | Limit | Where | Verdict |
 |---|---|---|
 | one probe, 30 s (was 10) | `runner.DEFAULT_TIMEOUT`, the self-check's probes included | raised: past it a probe is `timeout` and fails |
+| a probe's run-loop wait, 0 to 1 s, most often 40 to 60 ms | `ProbeRunLoop.run(until:timeout:)` and `run(for:)` | would not hold: the wait records less and the probe fails. On Linux a run is now longer by the time a thread of the process waited for a CPU, by at most twice what was asked for. `turn` does not wait |
+| a probe's own wait for work on another thread, 80 ms to 10 s | `DispatchSemaphore`, `DispatchGroup` and `NSCondition` waits in probes | holds for what they wait for, a callback or a block: the shortest is 80 ms against the 18 ms above. Those that must run out do so at either priority |
+| one oracle cache discard, 360 s (was 120) in the broker, 390 s (was 130) for its caller; 600 s unsupervised | `agent-run` `DISCARD_SECONDS`, `conform` `SUPERVISED_FORGET_TIMEOUT` and `FORGET_TIMEOUT` | the first two raised: a discard takes 12 s on a quiet machine, too near 120 s on a full one at the lower priority. 600 s holds |
+| git reading history for the judge, 120 s | `judge.py` | holds: it is a part of the discard's 12 s, or less |
 | one host launch, its probes' time and 90 s (was 30) | `Runner.launch_allowance` | raised: past it the probe running is `timeout` |
 | one fuzz batch, 360 s (was 120) | `fuzzlinux.DEFAULT_TIMEOUT` | raised: past it the batch fails the fuzzer's check |
 | finding probes that do not compile, 3,600 s | `runner.MAX_BUILD_SECONDS` | holds: builds take minutes, and it is met only where many probes fail to compile |

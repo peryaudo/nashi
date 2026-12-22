@@ -285,6 +285,50 @@ final class VirtualClockTests: XCTestCase {
 }
 
 final class ProbeRunLoopTests: XCTestCase {
+    // The time a run gets back for waiting on a CPU (harness/run-priority.md).
+    private func seconds(limit: TimeInterval, starved: TimeInterval) -> TimeInterval {
+        let began = Date()
+        XCTAssertFalse(ProbeRunLoop.drive(until: { false }, limit: limit, starved: { _ in starved }))
+        return Date().timeIntervalSince(began)
+    }
+
+    func testARunLastsLongerByTheTimeAThreadWaitedForACPU() {
+        XCTAssertGreaterThanOrEqual(seconds(limit: 0.2, starved: 0.3), 0.5)
+    }
+
+    func testTheCreditEndsAtItsMultipleOfTheTimeAskedFor() {
+        let took = seconds(limit: 0.1, starved: 100)
+        XCTAssertGreaterThanOrEqual(took, 0.3)
+        XCTAssertLessThan(took, 10)
+    }
+
+    func testAZeroTimeoutStillChecksOnceAndEnds() {
+        var checks = 0
+        XCTAssertFalse(ProbeRunLoop.drive(until: { checks += 1; return false }, limit: 0, starved: { _ in 100 }))
+        XCTAssertEqual(checks, 1)
+    }
+
+    #if os(Linux)
+    func testThreadsThatShareCPUsAreSeenToWaitForOne() {
+        let before = ProbeRunLoop.runQueueWaits()
+        XCTAssertFalse(before.isEmpty)
+        let count = 2 * ProcessInfo.processInfo.activeProcessorCount
+        let ended = DispatchSemaphore(value: 0)
+        let stop = Date(timeIntervalSinceNow: 0.3)
+        for _ in 0..<count {
+            Thread.detachNewThread {
+                while Date() < stop {}
+                ended.signal()
+            }
+        }
+        // Read while the threads still exist: a thread that has ended is no longer listed.
+        Thread.sleep(forTimeInterval: 0.25)
+        let waited = ProbeRunLoop.longestWait(since: before)
+        for _ in 0..<count { XCTAssertEqual(ended.wait(timeout: .now() + 60), .success) }
+        XCTAssertGreaterThan(waited, 0.01)
+    }
+    #endif
+
     func testCountsAndTimesOutsideTheirRangeAreRejected() {
         XCTAssertEqual(try ProbeRunLoop.checked(passes: 0), 0)
         XCTAssertEqual(try ProbeRunLoop.checked(passes: ProbeRunLoop.passLimit), 10_000)

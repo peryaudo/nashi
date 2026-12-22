@@ -269,7 +269,7 @@ runpy.run_path(conform, run_name='__main__')
                 client.sendall(json.dumps(["discard-cache", "M/A/p"]).encode())
                 runner["serve_long_run"](listener, "probe-author", time.monotonic() + left, False)
                 self.assertEqual(json.loads(client.recv(4096)), [0, "", ""])
-        self.assertAlmostEqual(given[0], 120, delta=5)
+        self.assertAlmostEqual(given[0], 360, delta=5)
         self.assertAlmostEqual(given[1], 30, delta=5)
         with open(os.path.join(REPO, "tools", "conform")) as tool:
             waits = int(re.search(r"^SUPERVISED_FORGET_TIMEOUT = ([0-9]+)", tool.read(), re.M)[1])

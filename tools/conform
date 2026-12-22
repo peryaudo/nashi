@@ -531,7 +531,7 @@ def judge_modules(root, modules, holdout, results, write, target_areas=frozenset
 
 DISCARD_FAILED = 5
 FORGET_TIMEOUT = 600
-SUPERVISED_FORGET_TIMEOUT = 130  # more than DISCARD_SECONDS of harness/agent-run
+SUPERVISED_FORGET_TIMEOUT = 390  # more than DISCARD_SECONDS of harness/agent-run
 # Only these fixed refusals from the daemon or broker are safe to relay.
 FORGET_REFUSALS = {
     "an oracle request for the probe or its area is outstanding",

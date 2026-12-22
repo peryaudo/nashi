@@ -1,6 +1,9 @@
 // SPDX-License-Identifier: Apache-2.0
 
 import Foundation
+#if os(Linux)
+import Glibc
+#endif
 
 /// Drives the current thread's run loop explicitly, which is how a probe lets timers, sources, and
 /// queued blocks of the frameworks under test run (PROMPT.md §7.1).
@@ -9,6 +12,10 @@ import Foundation
 /// loop, bounded by the one second a probe may take; they read the time only to know when to
 /// stop. A probe must record what happened, never how long it took.
 ///
+/// A probe host can run at a lower CPU priority than its neighbours (harness/run-priority.md). On
+/// Linux, a run therefore lasts longer by the time a thread of the process spent ready to run with
+/// no CPU since it began, by at most `starvationCredit` times what was asked for.
+///
 /// A count or a time outside the stated range, or one that is not a number, stops the probe.
 public enum ProbeRunLoop {
     /// The most passes one call of `turn` may make.
@@ -16,6 +23,9 @@ public enum ProbeRunLoop {
 
     /// The longest a run may last, in seconds: the time one probe may take.
     public static let longestRun: TimeInterval = 1
+
+    /// The most a wait for a CPU adds to a run, in times its timeout or duration.
+    static let starvationCredit = 2.0
 
     /// Runs the run loop for `passes` passes in the default mode without waiting: each pass handles
     /// what is ready at that moment and returns. `passes` is 0...`passLimit`.
@@ -55,18 +65,54 @@ public enum ProbeRunLoop {
         return seconds
     }
 
-    private static func drive(until condition: () -> Bool, limit: TimeInterval) -> Bool {
+    /// The seconds each thread of the process has spent ready to run with no CPU, by thread;
+    /// empty where the system does not say, which leaves every run as long as asked for.
+    static func runQueueWaits() -> [String: TimeInterval] {
+        var waits: [String: TimeInterval] = [:]
+        #if os(Linux)
+        guard let threads = opendir("/proc/self/task") else { return waits }
+        defer { closedir(threads) }
+        while let entry = readdir(threads) {
+            let thread = withUnsafeBytes(of: entry.pointee.d_name) {
+                String(decoding: $0.prefix(while: { $0 != 0 }), as: UTF8.self)
+            }
+            guard thread.first != ".", let file = fopen("/proc/self/task/\(thread)/schedstat", "r") else { continue }
+            defer { fclose(file) }
+            var line = [CChar](repeating: 0, count: 128)
+            guard fgets(&line, 128, file) != nil else { continue }
+            // Time on a CPU, time waiting for one (both in nanoseconds), and the number of turns.
+            let fields = line.prefix(while: { $0 != 0 }).split(whereSeparator: { $0 == 32 || $0 == 10 })
+            if fields.count == 3, let waited = UInt64(String(decoding: fields[1].map { UInt8(bitPattern: $0) }, as: UTF8.self)) {
+                waits[thread] = Double(waited) / 1e9
+            }
+        }
+        #endif
+        return waits
+    }
+
+    /// The longest any one thread has waited for a CPU since `before` was read.
+    static func longestWait(since before: [String: TimeInterval]) -> TimeInterval {
+        runQueueWaits().reduce(0) { max($0, $1.value - (before[$1.key] ?? 0)) }
+    }
+
+    static func drive(until condition: () -> Bool, limit: TimeInterval,
+                      starved: (([String: TimeInterval]) -> TimeInterval) = longestWait(since:)) -> Bool {
         // A run loop with nothing attached returns at once instead of waiting. This timer never
         // fires; it only gives the run loop something to wait on.
         let keepAlive = Timer(fire: Date.distantFuture, interval: 0, repeats: false) { _ in }
         RunLoop.current.add(keepAlive, forMode: .default)
         defer { keepAlive.invalidate() }
+        let before = runQueueWaits()
         let deadline = Date(timeIntervalSinceNow: limit)
         while true {
             if condition() { return true }
             let now = Date()
-            if now >= deadline { return false }
-            _ = RunLoop.current.run(mode: .default, before: min(deadline, now.addingTimeInterval(0.01)))
+            var end = deadline
+            if now >= deadline {
+                end += min(max(0, starved(before)), starvationCredit * limit)
+                if now >= end { return false }
+            }
+            _ = RunLoop.current.run(mode: .default, before: min(end, now.addingTimeInterval(0.01)))
         }
     }
 }

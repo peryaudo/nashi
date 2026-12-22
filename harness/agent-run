@@ -514,7 +514,7 @@ def await_long_run_start(child, deadline):
 
 # A discard reads the history of the passing lists and every cached answer: 12 s on a quiet machine.
 # tools/conform waits a little longer (SUPERVISED_FORGET_TIMEOUT), so that it hears of a timeout here.
-DISCARD_SECONDS = 120
+DISCARD_SECONDS = 360
 
 
 def discard_cache(request, role, deadline, scratch):
