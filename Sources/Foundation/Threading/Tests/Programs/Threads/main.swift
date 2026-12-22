@@ -477,6 +477,10 @@ do {
     named.name = nil
     check(named.name == "", "a name set to nil is the empty string")
 
+    check(named.responds(to: NSSelectorFromString("progress")) && !named.responds(to: NSSelectorFromString("mainQueue")),
+          "the progress of a queue answers to its own name")
+    check((OperationQueue.self as AnyObject).responds(to: NSSelectorFromString("mainQueue")), "the main queue answers to its name")
+
     let empty = BlockOperation()
     check(empty.executionBlocks.isEmpty, "an operation without blocks has none")
 }

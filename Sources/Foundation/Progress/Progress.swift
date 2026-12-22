@@ -214,10 +214,16 @@ open class Progress: NSObject, @unchecked Sendable {
         super.init()
         if let parent = parentProgressOrNil {
             precondition(Self.current() === parent)
-            if let frame = Self.frame, !frame.claimed {
-                frame.claimed = true
-                parent.addChild(self, withPendingUnitCount: frame.pending)
-            }
+            joinCurrent()
+        }
+    }
+
+    /// Becomes the child of the calling thread's current progress, for the units it offers,
+    /// if no child has taken them yet.
+    internal func joinCurrent() {
+        if let frame = Self.frame, !frame.claimed {
+            frame.claimed = true
+            frame.progress.addChild(self, withPendingUnitCount: frame.pending)
         }
     }
 

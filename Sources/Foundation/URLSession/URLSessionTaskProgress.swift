@@ -11,19 +11,19 @@ internal final class URLSessionTaskProgress: Progress, @unchecked Sendable {
     private let send = Progress.discreteProgress(totalUnitCount: 1)
     private let receive = Progress.discreteProgress(totalUnitCount: 100)
 
-    @available(*, noasync)
+    /// A progress without a parent: nothing outside can see it before `joinCurrent()`.
     init(_ task: URLSessionTask) {
         self.task = task
         sendShare = task is URLSessionUploadTask ? 95 : 5
-        super.init(parent: Progress.current(), userInfo: nil)
+        super.init(parent: nil, userInfo: nil)
         totalUnitCount = 100
         kind = .file
         addChild(send, withPendingUnitCount: sendShare)
         addChild(receive, withPendingUnitCount: 100 - sendShare)
     }
 
-    /// Brings the two parts up to what the task has seen. The caller holds the task's
-    /// progress lock, so that an older state never follows a newer one.
+    /// Brings the two parts up to what the task has seen. Once the progress is published,
+    /// only the session's work queue calls this, so an older state never follows a newer one.
     func update(_ state: URLSessionTask.Status) {
         guard state.response != nil || state.transferred else { return }
         send.completedUnitCount = 1

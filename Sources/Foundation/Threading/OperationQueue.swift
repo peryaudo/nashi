@@ -85,7 +85,7 @@ open class OperationQueue: NSObject, ProgressReporting, @unchecked Sendable {
         storedName = "NSOperationQueue 0x\(address)"
     }
 
-    @objc(mainQueue)
+    @objc(progress)
     open var progress: Progress {
         operationLock.held {
             if let storedProgress { return storedProgress }
@@ -100,6 +100,7 @@ open class OperationQueue: NSObject, ProgressReporting, @unchecked Sendable {
         operationLock.held { storedProgress }?.completeUnit()
     }
 
+    @objc(mainQueue)
     open class var main: OperationQueue { mainQueue }
 
     /// D53: the queue whose operation the calling thread runs; on the main thread outside one,

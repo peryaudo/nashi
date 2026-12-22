@@ -223,4 +223,48 @@ do {
           "two-child completion recovered from denominator-product overflow")
 }
 
+// Answers a request with three bytes of an expected three.
+private final class ThreeBytes: URLProtocol {
+    override class func canInit(with request: URLRequest) -> Bool { true }
+    override class func canonicalRequest(for request: URLRequest) -> URLRequest { request }
+    override func startLoading() {
+        let response = URLResponse(url: request.url!, mimeType: nil, expectedContentLength: 3, textEncodingName: nil)
+        client?.urlProtocol(self, didReceive: response, cacheStoragePolicy: .notAllowed)
+        client?.urlProtocol(self, didLoad: Data([1, 2, 3]))
+        client?.urlProtocolDidFinishLoading(self)
+    }
+    override func stopLoading() {}
+}
+
+private final class Flag: @unchecked Sendable {
+    var observed = false
+    var blocked = false
+}
+
+do {
+    let configuration = URLSessionConfiguration.ephemeral
+    configuration.protocolClasses = [ThreeBytes.self]
+    let session = URLSession(configuration: configuration)
+    let done = DispatchSemaphore(value: 0)
+    let task = session.dataTask(with: URL(string: "nashi-test://three")!) { _, _, _ in done.signal() }
+    let flag = Flag()
+    let observer = Observer { _, _ in
+        guard !flag.blocked else { return }
+        flag.observed = true
+        let read = DispatchSemaphore(value: 0)
+        DispatchQueue.global().async {
+            _ = task.progress
+            read.signal()
+        }
+        flag.blocked = read.wait(timeout: .now() + 2) != .success
+    }
+    let progress = task.progress
+    progress.addObserver(observer, forKeyPath: "fractionCompleted", options: [], context: nil)
+    task.resume()
+    check(done.wait(timeout: .now() + 5) == .success && flag.observed && !flag.blocked,
+          "task.progress is readable while an observer of it runs")
+    progress.removeObserver(observer, forKeyPath: "fractionCompleted")
+    session.invalidateAndCancel()
+}
+
 print("checks: \(checks)")

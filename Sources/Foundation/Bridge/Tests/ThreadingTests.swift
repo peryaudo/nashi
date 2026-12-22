@@ -15,9 +15,9 @@ private let threadPrograms = repository.appendingPathComponent("Sources/Foundati
 final class ThreadingTests: XCTestCase {
     /// Locks under load, conditions, the priority scale and the property on a running thread,
     /// `Thread.exit()`, stack sizes, service levels, queue priorities, block operations,
-    /// priority order and barriers, and the queue's name.
+    /// priority order and barriers, the queue's name and the queue's selectors.
     func testLocksThreadsOperationsAndQueues() throws {
-        try expectChecks(68, of: try FrameworkBuild.made().program("Threads", in: threadPrograms))
+        try expectChecks(70, of: try FrameworkBuild.made().program("Threads", in: threadPrograms))
     }
 
     /// An unlock by a thread that does not hold the lock is reported and leaves the lock held

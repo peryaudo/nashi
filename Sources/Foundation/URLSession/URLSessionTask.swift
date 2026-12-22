@@ -49,7 +49,6 @@ open class URLSessionTask: NSObject, NSCopying, ProgressReporting, @unchecked Se
     internal let status = Mutex(Status())
     internal var owner: URLSession?
     internal var transfer: SessionTransfer?
-    private let progressLock = NSRecursiveLock()
     private let storedProgress = Mutex<URLSessionTaskProgress?>(nil)
 
     open internal(set) var taskIdentifier = 0
@@ -63,25 +62,31 @@ open class URLSessionTask: NSObject, NSCopying, ProgressReporting, @unchecked Se
     open var countOfBytesExpectedToReceive: Int64 { response?.expectedContentLength ?? 0 }
     open var state: State { status.withLock { $0.state } }
     open var error: (any Error)? { status.withLock { $0.error } }
+    // No lock is held while Progress is called: its setters and a parent run observers.
     @available(*, noasync)
     private func makeProgress() -> URLSessionTaskProgress {
-        progressLock.lock()
-        defer { progressLock.unlock() }
         if let made = storedProgress.withLock({ $0 }) { return made }
         let made = URLSessionTaskProgress(self)
-        storedProgress.withLock { $0 = made }
+        made.update(status.withLock { $0 })
+        let kept = storedProgress.withLock { stored in
+            if let stored { return stored }
+            stored = made
+            return made
+        }
+        guard kept === made else { return kept }
+        made.joinCurrent()
         let state = status.withLock { $0 }
-        made.update(state)
         if state.cancelRequested { made.taskCancelled() }
         if state.paused { made.taskSuspended() }
+        // The transfer may have moved on before the progress was there to be told.
+        owner?.work.async { self.updateProgress() }
         return made
     }
 
     open var progress: Progress { makeProgress() }
 
+    /// Called on the session's work queue only.
     internal func updateProgress() {
-        progressLock.lock()
-        defer { progressLock.unlock() }
         storedProgress.withLock { $0 }?.update(status.withLock { $0 })
     }
 
