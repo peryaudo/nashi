@@ -1,0 +1,128 @@
+{
+  "probe": "Foundation/URLSessionChallenges/failed_attempt_other_answers",
+  "records": [
+    {
+      "key": "defaultPlain.delegate",
+      "kind": "value",
+      "value": ["session-delegate taskMethod onDelegateQueue=false"]
+    },
+    {
+      "key": "defaultPlain.sender",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "defaultPlain.completion",
+      "kind": "value",
+      "value": "success"
+    },
+    {
+      "key": "defaultPlain.bytes",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "defaultOffered.delegate",
+      "kind": "value",
+      "value": ["session-delegate taskMethod onDelegateQueue=false"]
+    },
+    {
+      "key": "defaultOffered.sender",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "defaultOffered.completion",
+      "kind": "value",
+      "value": "success"
+    },
+    {
+      "key": "defaultOffered.bytes",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "rejectPlain.delegate",
+      "kind": "value",
+      "value": ["session-delegate taskMethod onDelegateQueue=false"]
+    },
+    {
+      "key": "rejectPlain.sender",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "rejectPlain.completion",
+      "kind": "value",
+      "value": "success"
+    },
+    {
+      "key": "rejectPlain.bytes",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "rejectOffered.delegate",
+      "kind": "value",
+      "value": ["session-delegate taskMethod onDelegateQueue=false"]
+    },
+    {
+      "key": "rejectOffered.sender",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "rejectOffered.completion",
+      "kind": "value",
+      "value": "success"
+    },
+    {
+      "key": "rejectOffered.bytes",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "useNil.delegate",
+      "kind": "value",
+      "value": ["session-delegate taskMethod onDelegateQueue=false"]
+    },
+    {
+      "key": "useNil.sender",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "useNil.completion",
+      "kind": "value",
+      "value": "success"
+    },
+    {
+      "key": "useNil.bytes",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "noMethod.delegate",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "noMethod.sender",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "noMethod.completion",
+      "kind": "value",
+      "value": "success"
+    },
+    {
+      "key": "noMethod.bytes",
+      "kind": "value",
+      "value": 2
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ab5018d507b1e4bcf13fd91f6cb32d3dd32b70f2efc0373e8a89c0275ebba13a"
+}
