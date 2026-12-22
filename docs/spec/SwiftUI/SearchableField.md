@@ -215,6 +215,18 @@ The `launch` step of `apps/clean-architecture-swiftui/recorded-trees.json` recor
 permission state that arrives on its own, so the recording agrees with a button that appears after the field. On the target that state has
 arrived before the list does, so the app's field keeps the larger image there. The order of the two on iOS is not recorded.
 
+### A button seen before the list arrives
+
+Unspecified until the oracle records it: the size of the image when a large-title stack shows a progress view, a conditional toolbar button
+appears there or in the update that brings the list, and the searchable list then replaces the progress view. Candidates: the larger image
+(13, 9, 20.666667, 19.333333), as when the button is there from the start, or the smaller one (13, 9.333333, 20.333333, 18.666667), as when
+it appears after the field. Four public probes under `SwiftUI/SystemFont` separate the order and the rows:
+`arriving_search_list_after_seen_button` and `arriving_search_empty_list_after_seen_button` wait for the button's label before the list
+replaces the progress view; `arriving_search_list_with_new_button` and `arriving_search_empty_list_with_new_button` turn both on in one
+update. The `empty` ones record when the list has appeared and again after two rows have been added. Each step is waited for by an
+`onAppear`, followed by three main run-loop turns with layout, not by a duration; the recorded value of each wait says whether its event came.
+The holdout samples two of these four behaviors with other rows and titles. No golden is recorded yet.
+
 ### Upper material image of a short list
 
 A toolbar item with content shows the upper image, frame (-120, -166, 642, 332) and alpha 0.01, on a large-title list too short to scroll:
