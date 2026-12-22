@@ -391,9 +391,6 @@ The following answers are from the public goldens in `conformance/goldens/UIKit/
 
 ## Not probed
 
-- A shown window's appeared root set to nil outside every callback: whether didDisappear comes before the setter
-  returns. The target delivers it after the run loop, as the recorded changes from callbacks do. A probe would log the
-  callbacks at return and after the run loop.
 - A launch for a URL, an activity, a notification or a shortcut, and the launch options it brings. A standalone app
   launched with a URL would settle the first.
 - A main nib file, `UIMainStoryboardFile`, and a nil delegate class without either.
@@ -469,6 +466,12 @@ hierarchy snapshots only after the run loop, so that a snapshot does not drive t
   this window, and showing or keying the other one.
 
 The holdout samples some of these cases with other window frames.
+
+`root_outside_clear_shown` and `root_outside_clear_hidden` set the appeared root to nil outside every callback,
+in a shown window and after hiding it. They record the controller's and view's callbacks when the setter
+returns and again after the run loop, to tell whether `viewDidDisappear(_:)` is synchronous. They have no oracle
+answer yet; until then the target's timing there is not verified. The holdout samples these cases with other
+window frames.
 
 ## Standalone launch
 
