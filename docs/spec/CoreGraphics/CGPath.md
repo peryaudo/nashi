@@ -479,10 +479,10 @@ Arcs in fuzz cases
 - Under the same shear a lone arc of three quarter turns, one of two turns and one full turn
   from π/3 report the box of their transformed control points too
   (`relative_box_sheared_three_quarters`, `relative_box_sheared_double_turn`,
-  `arc_box_sheared_offset_turn`). The transformed box is recorded only for one full turn that
-  starts at angle 0: `addArc` clockwise from 0 to 2π (`s98.json`).
-  Awaiting the oracle: which starting angles of a full turn report it, asked from 0, π/2, π and
-  2π (`arc_box_sheared_zero_turn`, `arc_box_sheared_quarter_start_turn`,
+  `arc_box_sheared_offset_turn`).
+- A full turn alone reports the transformed box when the start angle given is 0: `addArc` from 0
+  to 2π counterclockwise (`arc_box_sheared_zero_turn`) and clockwise (`s98.json`). Turns given as
+  starting at π/2, π or 2π report the box of their points (`arc_box_sheared_quarter_start_turn`,
   `arc_box_sheared_half_start_turn`, `arc_box_sheared_later_start_turn`).
 - The two ends of an earlier open quadratic follow the upper-end reading: a point level with its
   lower end is outside, one level with its upper end inside (`containment_earlier_quadratic_levels`).
@@ -891,9 +891,8 @@ Equality
   hand: Nashi keeps them distinct, as under the oblique rotation. Comparing them, as
   `equality_sheared_rectangle` does, would settle it.
 - A path reached through `as? CGMutablePath`: the cast between such types is decided by the compiler.
-- `boundingBox` of a lone full turn under a shear that starts at another multiple of π/2, or at a
-  multiple of 2π. Nashi takes the points for π/2 and the like and transforms the box for any whole
-  number of turns. Full turns from π/2, π and 2π, counterclockwise from 0, would settle it.
+- `boundingBox` of a lone `addRelativeArc` of one full turn from angle 0 under a shear. Nashi
+  transforms the box, as for `addArc`. A delta of 2π and of -2π would settle it.
 
 ## Holdout coverage
 
