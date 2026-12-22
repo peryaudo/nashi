@@ -215,7 +215,9 @@ completion. The request takes no command or path from the session.
 `harness/agent-run --check-long-run` uses direct Codex shell tools and the
 active sandbox setting. It requires a
 successful start and a later completed wait in Codex's tool events, backed
-by the run's files. On failure it reports socket ownership and mode and the
+by the run's files. While the implementer's definition does not name
+`harness: codex` it starts no session and prints `works` with that reason.
+On failure it reports socket ownership and mode and the
 supervised launch's exit status or terminating signal, with its stderr.
 Dispatcher preflight refuses a failed check and prints a warning for an
 undetermined check.

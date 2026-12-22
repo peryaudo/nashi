@@ -215,6 +215,24 @@ if Path(sys.argv[0]).name == "agent-run":
 """
 
 
+# harness/agent-run itself, reading the role definitions of the given directory.
+AGENT_RUN_WITH_DEFINITIONS = """
+from importlib.machinery import SourceFileLoader
+from importlib.util import module_from_spec, spec_from_loader
+import os
+import sys
+
+script, agents = sys.argv[1:3]
+sys.path.insert(0, os.path.dirname(script))
+loader = SourceFileLoader("agent_run", script)
+module = module_from_spec(spec_from_loader("agent_run", loader))
+loader.exec_module(module)
+module.AGENTS = agents
+sys.argv = [script, *sys.argv[3:]]
+sys.exit(module.main())
+"""
+
+
 class LongRunTest(unittest.TestCase):
     def setUp(self):
         self.tmp = tempfile.TemporaryDirectory()
@@ -584,6 +602,16 @@ class AgentLongRunTest(unittest.TestCase):
             fake = root / "codex"
             fake.write_text(FAKE_CODEX)
             fake.chmod(0o755)
+            # The real definition may name the other harness; no real session may start from here.
+            claude = root / "claude"
+            claude.write_text("#!/bin/sh\necho 'test_long_run: claude was started' >&2\nexit 1\n")
+            claude.chmod(0o755)
+            agents = root / "agents"
+            agents.mkdir()
+            (agents / "nashi-implementer.md").write_text(
+                "---\nmodel: test-implementer-model\nharness: codex\n---\nTest definition.\n")
+            agent_run = root / "agent-run"
+            agent_run.write_text(AGENT_RUN_WITH_DEFINITIONS)
             if case == "subdirectory":
                 repo = Path(item_temp.name)
                 subprocess.run(["git", "init", "-q", "--separate-git-dir", root / "git", repo], check=True)
@@ -625,7 +653,8 @@ class AgentLongRunTest(unittest.TestCase):
             # never writes to it, so only agent-run's deadline can end that run.
             gate = os.open(release, os.O_RDWR)
             try:
-                done = subprocess.run([os.path.join(HARNESS, "agent-run"), "implementer"],
+                done = subprocess.run([sys.executable, agent_run, os.path.join(HARNESS, "agent-run"), agents,
+                                       "implementer"],
                                       input="test a long command", capture_output=True,
                                       env=env, text=True, timeout=210)
             finally:
@@ -946,6 +975,14 @@ class CodexSessionCheckTest(unittest.TestCase):
                 self.assertIn(reason, answer["reason"])
         self.assertEqual(self.sessions.read_text().splitlines(), ["session"] * 12)
         self.assertEqual(list((self.repo / ".harness").iterdir()), [])
+
+    def test_no_codex_session_is_started_for_an_implementer_of_another_harness(self):
+        definition = self.repo / ".claude/agents/nashi-implementer.md"
+        definition.write_text("---\nmodel: test-implementer-model\n---\nTest definition.\n")
+        code, answer = self.check("fails")
+        self.assertEqual((code, answer["status"]), (0, "works"), answer)
+        self.assertIn("no Codex session was started", answer["reason"])
+        self.assertFalse(self.sessions.exists())
 
     def test_sandbox_preflight_requires_the_detached_run_to_survive(self):
         for case, code, detail in (

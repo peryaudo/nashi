@@ -1131,7 +1131,11 @@ def long_run_verdict():
 
 
 def check_long_run():
-    status, reason = long_run_verdict()
+    front, _ = definition("implementer")
+    if front.get("harness", "claude") == "codex":
+        status, reason = long_run_verdict()
+    else:  # as in preflight
+        status, reason = "works", "the implementer does not run in Codex: no Codex session was started"
     print(json.dumps(dict(status=status, reason=reason)))
     return CHECK_EXIT[status]
 
