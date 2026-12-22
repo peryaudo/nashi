@@ -152,10 +152,9 @@ open class UIBezierPath: NSObject, NSCopying, NSSecureCoding {
 
     private var fillRule: CGPathFillRule { usesEvenOddFillRule ? .evenOdd : .winding }
 
-    // The image renderer's bitmap is the only current context the target has; without one,
-    // drawing returns (memo Q52).
+    // Drawing goes to the current context; without one it returns (memo Q52).
     private func draw(_ body: (CGContext) -> Void) {
-        guard let context = UIGraphicsImageRenderer.currentBitmap else { return }
+        guard let context = UIGraphicsGetCurrentContext() else { return }
         context.saveGState()
         defer { context.restoreGState() }
         body(context)
@@ -185,7 +184,7 @@ open class UIBezierPath: NSObject, NSCopying, NSSecureCoding {
     }
 
     open func addClip() {
-        guard let context = UIGraphicsImageRenderer.currentBitmap else { return }
+        guard let context = UIGraphicsGetCurrentContext() else { return }
         context.addPath(path)
         context.clip(using: fillRule)
     }

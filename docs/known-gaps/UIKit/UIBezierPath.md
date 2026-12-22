@@ -9,63 +9,31 @@
 
 ## On the Nashi target (2026-12-22)
 
-`make conform FILTER=UIKit/UIBezierPath` printed `UIKit/UIBezierPath: public 266/337 PASS (71 FAIL)`.
+`make conform FILTER=UIKit/UIBezierPath` printed
+`UIKit/UIBezierPath: public 295/337 PASS (5 FAIL, 37 TRAP)`.
 
-The 71 failures draw through `UIGraphicsImageRenderer` and are all `build_error`:
-`value of type 'UIColor' has no member 'setFill'`. They wait for `UIColor.setFill()` and `setStroke()`
-(absent from `api-docs/UIKit.json`) with the renderer on the target. Behind that, `stroke()` and
-`stroke(with:alpha:)` trap with `nashiUnimplemented` while there is a current context, because the
-target's `CGContext` does not stroke; `fill`, `addClip` and drawing without a context are
-implemented but no probe verifies drawing with one.
+The 42 probes below wait for the backlog line `CoreGraphics/StrokeOnTarget`: the target's
+`CGContext` does not stroke. `UIBezierPath.stroke()` and `stroke(with:alpha:)` trap with
+`nashiUnimplemented` while there is a current context, and are written when it has landed.
 
 `init(coder:)`, `encode(with:)` and `supportsSecureCoding` are `nashiUnimplemented`, as are
 `setLineDash` with a negative count or a nil pattern with a positive count.
 
-Probes left failing (relative to `UIKit/UIBezierPath/`):
+Probe IDs are relative to `UIKit/UIBezierPath/`.
 
-- `clip_empty_restricted`
-- `clip_intersection`
-- `clip_nested_even`
-- `clip_nested_winding`
-- `clip_open`
-- `clip_rect`
-- `clip_restored`
-- `context_path_addClip`
-- `context_path_fill`
-- `fill_blend_copy_0_5_0_5`
-- `fill_blend_copy_0_5_1`
-- `fill_blend_copy_1_5_0_5`
-- `fill_blend_copy_1_5_1`
-- `fill_blend_copy_neg0_5_0_5`
-- `fill_blend_copy_neg0_5_1`
-- `fill_blend_normal_0_5_0_5`
-- `fill_blend_normal_0_5_1`
-- `fill_blend_normal_1_5_0_5`
-- `fill_blend_normal_1_5_1`
-- `fill_blend_normal_neg0_5_0_5`
-- `fill_blend_normal_neg0_5_1`
-- `fill_context_alpha_false`
-- `fill_context_alpha_true`
-- `fill_context_copy`
-- `fill_nested_false`
-- `fill_nested_true`
-- `fill_open_triangle`
+Build error at `CGContext.strokePath()`:
+
 - `fill_restores_blend_and_color`
+- `stroke_restores_blend_and_color`
+
+Build error at `CGContext.setLineDash`:
+
 - `fill_restores_context`
-- `fill_width`
-- `renderer_control`
-- `stroke_blend_copy_0_5_0_5`
-- `stroke_blend_copy_0_5_1`
-- `stroke_blend_copy_1_5_0_5`
-- `stroke_blend_copy_1_5_1`
-- `stroke_blend_copy_neg0_5_0_5`
-- `stroke_blend_copy_neg0_5_1`
-- `stroke_blend_normal_0_5_0_5`
-- `stroke_blend_normal_0_5_1`
-- `stroke_blend_normal_1_5_0_5`
-- `stroke_blend_normal_1_5_1`
-- `stroke_blend_normal_neg0_5_0_5`
-- `stroke_blend_normal_neg0_5_1`
+- `stroke_overrides_dash`
+- `stroke_restores_context`
+
+Trap at `UIBezierPath.stroke()`:
+
 - `stroke_cap_butt`
 - `stroke_cap_round`
 - `stroke_cap_square`
@@ -82,9 +50,6 @@ Probes left failing (relative to `UIKit/UIBezierPath/`):
 - `stroke_miter_limit_3`
 - `stroke_miter_limit_4`
 - `stroke_overrides_context`
-- `stroke_overrides_dash`
-- `stroke_restores_blend_and_color`
-- `stroke_restores_context`
 - `stroke_transformed`
 - `stroke_width_negative`
 - `stroke_width_zero`
@@ -94,3 +59,18 @@ Probes left failing (relative to `UIKit/UIBezierPath/`):
 - `stroke_zero_line_butt`
 - `stroke_zero_line_round`
 - `stroke_zero_line_square`
+
+Trap at `UIBezierPath.stroke(with:alpha:)`:
+
+- `stroke_blend_copy_0_5_0_5`
+- `stroke_blend_copy_0_5_1`
+- `stroke_blend_copy_1_5_0_5`
+- `stroke_blend_copy_1_5_1`
+- `stroke_blend_copy_neg0_5_0_5`
+- `stroke_blend_copy_neg0_5_1`
+- `stroke_blend_normal_0_5_0_5`
+- `stroke_blend_normal_0_5_1`
+- `stroke_blend_normal_1_5_0_5`
+- `stroke_blend_normal_1_5_1`
+- `stroke_blend_normal_neg0_5_0_5`
+- `stroke_blend_normal_neg0_5_1`
