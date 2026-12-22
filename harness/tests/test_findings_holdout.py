@@ -1491,8 +1491,8 @@ NEW_PROBE = {"file": "Sources/Foundation/NSSet.swift", "line": 7, "problem": "an
              "mustFix": False, "where": "probe", "gaps": GAPS}
 REPAIR = {"file": "conformance/probes/Foundation/NSSet/public_one.swift", "line": 1,
           "problem": "the probe leaves a default set", "mustFix": True, "where": "probe"}
-RECORDED = ("- Review finding open, not verified against the oracle: `Sources/Foundation/NSSet.swift`:7: "
-            "an empty set has no probe")
+RECORDED = ("- A review finding on the probes at `Sources/Foundation/NSSet.swift`:7 is open, "
+            "not verified against the oracle.")
 
 
 class GapsSteps(ReviewSteps):
@@ -1618,6 +1618,18 @@ class BoundOfTheReviewTest(Scratch):
                          "is open, not verified against the oracle.\n")
         self.assertNotIn(SECRET, ran.stdout + ran.stderr)
         self.assertEqual(len(git(self.wt, "log", "--format=%s", "--", GAPS).split("\n")), 3)
+
+    def test_the_record_takes_no_text_of_a_probe_finding(self):
+        quoted = "the sealed probe expects 41977 after\nthe second insert"
+        findings = [dict(NEW_PROBE, problem=quoted), dict(NEW_PROBE, line=8, where="code"),
+                    dict(NEW_PROBE, line=9, where="other")]
+        ran = self.record(findings)
+        self.assertEqual(ran.returncode, 0, ran.stderr)
+        self.assertNotIn("41977", ran.stdout + ran.stderr + git(self.wt, "log", "-p", "--", GAPS))
+        public = "- Review finding open, not verified against the oracle: `Sources/Foundation/NSSet.swift`:%d: "
+        self.assertEqual(self.gaps(), "<!-- SPDX-License-Identifier: Apache-2.0 -->\n# Foundation/NSSet\n\n"
+                         + "".join(line + "\n" for line in (RECORDED, public % 8 + "an empty set has no probe",
+                                                             public % 9 + "an empty set has no probe")))
 
     def test_the_record_refuses_what_it_cannot_write_safely(self):
         outside = os.path.join(self.root, "outside.md")

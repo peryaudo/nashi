@@ -34,7 +34,9 @@ When the set is closed and a finding holds `gaps`, the flow runs
 `../../harness/findings-holdout <digest> --record-gaps <milestone>` in the item worktree. It checks the file and digest
 as below, and appends one line for each such finding to the named gaps file: `- Review finding open,
 not verified against the oracle: ` followed by the finding's file, line and problem, on one line. A
-finding that names a holdout probe is recorded only as such a finding, without its file or text. A
+finding whose `where` is neither `code` nor `other` may quote a holdout probe's source or values
+without naming it, so its line gives only its file and line, without its problem. A finding that
+names a holdout probe is recorded only as such a finding, without its file or text. A
 line already there is not added again. A new file starts with the SPDX comment and `# <Module>/<Area>`.
 It commits those files, prints `{"digest": "<16 hex>", "paths": [...]}` and exits 0, or exits 2 with
 a diagnostic.
