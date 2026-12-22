@@ -282,22 +282,19 @@ or overlay, and right-to-left separator placement remain unverified.
 
 ## The section card's corners
 
-`card_corner_profile` and `card_corner_clips_fill` draw a two-section default-style list (three rows, then one, each 370 by 70; the probes take each row's frame from `GeometryReader` and add the 16 and 15 points of its insets) offscreen
-and record where the card color starts at its corners.
+`card_corner_profile` and `card_corner_clips_fill` draw a two-section default-style list (three rows, then one, each 370 by 70) offscreen
+and record where the card color starts at its corners. `card_after_leading_removal` and `card_after_trailing_removal` draw a card after its
+first or last row is removed.
 
 - The four outer corners of both sections have one profile: a card of one row is rounded as the ends of a card of three are.
 - Between two rows of a section the corners are square.
-- A fill that reaches beyond its row is cut by the same profile.
+- A fill that reaches beyond its row is cut at the card's sides and by the same corner profile.
+- After a removal the remaining card is rounded at both ends, and nothing is painted where the removed last row ended.
 - On the diagonal the card starts 7.666667 points in. Along the edges the profile starts at 30.666667 points on the first pixel row and 28 on
-  the first pixel column.
+  the first pixel column; the rows and the columns describe one staircase of pixels.
 - No view of the window carries a corner radius for it; the only one is the scroll indicator's 1.5.
 
-The target clips the first and the last row of a section by the continuous corner of `UIBezierPath(roundedRect:byRoundingCorners:cornerRadii:)`
-with radius 26, chosen by fitting that curve to the recorded profile: it agrees on the diagonal and to 0.333333 points from the thirteenth pixel
-line on, and differs by up to 3.333333 points along the edge on the first lines, where the curve runs nearly along the edge. The inner corners
-and the grouped style stay square. The backing the target keeps for a removed row paints nothing, so
-that it does not show around its section's card; what iOS paints there after a removal is not observed.
-
-### After rows are removed (to be observed)
-
-`card_after_leading_removal` and `card_after_trailing_removal` mount one section of three filled rows (40, 50 and 60 points of content), remove the first or the last, draw the window offscreen and record the colors 4 and 14 points in from the new card's corners, inside it, and on both sides of where the removed row's lower edge was.
+The target clips every row of the default style to its bounds, without the outer corners where the row begins or ends its section. The corner
+is the recorded profile of `card_corner_profile`, one point of the outline for each of its 84 pixel lines that start inside the card. It is
+held in points at three pixels a point, and rows of other heights and widths use it too; the grouped style stays square. The backing the
+target keeps for a removed row paints nothing.

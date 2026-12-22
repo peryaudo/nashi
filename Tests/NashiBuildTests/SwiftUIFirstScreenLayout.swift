@@ -71,7 +71,7 @@ private extension View {
             }
         }
         let list = List {
-            Section { row("top"); row("bottom") }
+            Section { row("top"); row("middle"); row("bottom") }
             Section { row("alone") }
         }
         @MainActor func inspect<V: View>(_ root: V, check: @MainActor (UIWindow, [CGRect]) -> Void) {
@@ -91,6 +91,10 @@ private extension View {
                 CGPoint(x: bottom.minX + 5, y: bottom.maxY - 6), CGPoint(x: bottom.maxX - 6, y: bottom.maxY - 6),
                 CGPoint(x: alone.minX + 5, y: alone.minY + 5), CGPoint(x: alone.maxX - 6, y: alone.maxY - 6)])
             precondition(outside.allSatisfy { $0 == ground }, "a card's corner is not clipped: \(outside)")
+            // A row between the ends cuts its oversized fill at the card's sides too.
+            let beside = drawing(window, at: [
+                CGPoint(x: top.minX - 5, y: top.maxY + 35), CGPoint(x: top.maxX + 4, y: top.maxY + 35)])
+            precondition(beside.allSatisfy { $0 == ground }, "a middle row paints beside its card: \(beside)")
             let inside = drawing(window, at: [
                 CGPoint(x: top.minX + 10, y: top.minY + 10), CGPoint(x: alone.maxX - 11, y: alone.maxY - 11),
                 CGPoint(x: top.minX + 1, y: top.minY + 45), CGPoint(x: top.minX + 1, y: top.maxY - 3),

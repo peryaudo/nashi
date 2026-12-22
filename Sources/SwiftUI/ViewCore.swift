@@ -1171,8 +1171,8 @@ extension GeometryReader: LayoutView {
 @_silgen_name("_NashiSetLayerGaussianBlur")
 private func nashiSetLayerGaussianBlur(_ layer: CALayer, _ radius: CGFloat, _ opaque: Bool)
 
-@_silgen_name("_NashiSetLayerClipPaths")
-private func nashiSetLayerClipPaths(_ layer: CALayer, _ paths: [CGPath])
+@_silgen_name("_NashiSetLayerClipPath")
+private func nashiSetLayerClipPath(_ layer: CALayer, _ path: CGPath)
 
 // The safe area of hosted content: the container's, and the keyboard's while it is up.
 private struct SafeArea {
@@ -2799,6 +2799,47 @@ extension Section: LayoutView where Parent: View, Content: View, Footer: View {
     }
 }
 
+// The outline of a section card's corner, from the golden of `SwiftUI/List/card_corner_profile` (List memo, "The section
+// card's corners"): for each pixel line in from the card's edge, at three pixels a point, how many pixels further in the
+// card begins along it. From the line after the last of these it begins at the edge.
+private enum SectionCardCorner {
+    static let insets: [CGFloat] = [
+        92, 73, 64, 59, 55, 51, 48, 46, 43, 41, 39, 37, 36, 34, 33, 31, 30, 29, 28, 26, 25,
+        24, 23, 22, 21, 20, 19, 19, 18, 17, 16, 15, 15, 14, 13, 13, 12, 11, 11, 10, 10, 9,
+        9, 8, 8, 7, 7, 7, 6, 6, 5, 5, 5, 5, 4, 4, 4, 3, 3, 3, 3, 3, 2,
+        2, 2, 2, 2, 2, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1
+    ]
+    // The distance along an edge at which the curve meets it, past the last recorded line's 92 pixels.
+    static let reach: CGFloat = 119
+
+    // The outline of `rect` with the given corners rounded and the others square.
+    static func outline(_ rect: CGRect, corners: UIRectCorner) -> CGPath {
+        let path = CGMutablePath()
+        // In drawing order, with whether the outline reaches the corner along its top or bottom edge.
+        let order: [(corner: UIRectCorner, right: Bool, bottom: Bool, alongEdgeFirst: Bool)] = [
+            (.topLeft, false, false, false), (.topRight, true, false, true),
+            (.bottomRight, true, true, false), (.bottomLeft, false, true, true)]
+        for entry in order {
+            // In pixels along the top or bottom edge and in from it.
+            var points: [(CGFloat, CGFloat)] = [(0, 0)]
+            if corners.contains(entry.corner) {
+                points = [(reach, 0)]
+                // Through the middle of each line, so that a pixel is more than half covered from the recorded one on.
+                points += insets.enumerated().map { ($0.element, CGFloat($0.offset) + 0.5) }
+                points.append((0, CGFloat(insets.count) + 0.5))
+            }
+            for (across, down) in entry.alongEdgeFirst ? points : points.reversed() {
+                let x = min(across / 3, rect.width / 2), y = min(down / 3, rect.height / 2)
+                let point = CGPoint(x: entry.right ? rect.maxX - x : rect.minX + x,
+                                    y: entry.bottom ? rect.maxY - y : rect.minY + y)
+                if path.isEmpty { path.move(to: point) } else { path.addLine(to: point) }
+            }
+        }
+        path.closeSubpath()
+        return path
+    }
+}
+
 @MainActor private struct ListCell {
     let layout: ViewLayout
     let frame: CGRect
@@ -3092,13 +3133,8 @@ internal nonisolated struct ListLayoutView<Content: View>: View, LayoutView {
                 // A removed row keeps its cell, hidden (search_transition_binding_update).
                 container.isHidden = cell.retired
                 if !grouped && !header {
-                    // Each end of a card is clipped by its own pair of corners,
-                    // so that a card of one row keeps the whole curve at both (List memo).
-                    let pairs: [UIRectCorner] = [[.topLeft, .topRight], [.bottomLeft, .bottomRight]]
-                    nashiSetLayerClipPaths(container.layer, pairs.filter { cell.corners.contains($0) }.map {
-                        UIBezierPath(roundedRect: container.bounds, byRoundingCorners: $0,
-                                     cornerRadii: CGSize(width: 26, height: 26)).cgPath
-                    })
+                    // A card cuts what its rows draw, at its sides and its rounded ends (List memo).
+                    nashiSetLayerClipPath(container.layer, SectionCardCorner.outline(container.bounds, corners: cell.corners))
                 }
                 if !header {
                     let backing = decoration(container.bounds, on: container)

@@ -790,8 +790,8 @@ open class CALayer: NSObject, NSSecureCoding {
     }
 
     fileprivate var nashiGaussianBlur: CGFloat = 0
-    // Clips of the layer and its sublayers that no public property of the layer shows.
-    fileprivate var nashiClipPaths: [CGPath] = []
+    // A clip of the layer and its sublayers that no public property of the layer shows.
+    fileprivate var nashiClipPath: CGPath?
     fileprivate var nashiBlurOpaque = false
 
     private func renderBlur(in ctx: CGContext) {
@@ -882,7 +882,7 @@ open class CALayer: NSObject, NSSecureCoding {
 
     private func renderComposed(in ctx: CGContext) {
         if masksToBounds && cornerRadius <= 0 { ctx.clip(to: bounds) }
-        for path in nashiClipPaths {
+        if let path = nashiClipPath {
             ctx.beginPath()
             ctx.addPath(path)
             ctx.clip()
@@ -926,10 +926,10 @@ open class CALayer: NSObject, NSSecureCoding {
 }
 
 // Internal Swift ABI entry point for SwiftUI's list cards.
-@_silgen_name("_NashiSetLayerClipPaths")
+@_silgen_name("_NashiSetLayerClipPath")
 @usableFromInline
-internal func nashiSetLayerClipPaths(_ layer: CALayer, _ paths: [CGPath]) {
-    layer.nashiClipPaths = paths
+internal func nashiSetLayerClipPath(_ layer: CALayer, _ path: CGPath) {
+    layer.nashiClipPath = path
 }
 
 // Internal Swift ABI entry point for SwiftUI's blur groups.
