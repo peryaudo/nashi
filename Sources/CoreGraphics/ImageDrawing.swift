@@ -24,7 +24,8 @@ package struct LayerImageAxisSample {
 
 // Each returned axis depends only on its corresponding coordinate. Alignment
 // may depend on both coordinates.
-package typealias LayerImageSourceMap = (CGFloat, CGFloat) -> (LayerImageAxisSample, LayerImageAxisSample, Bool)
+// A missing axis sample lies outside the image and draws nothing.
+package typealias LayerImageSourceMap = (CGFloat, CGFloat) -> (LayerImageAxisSample?, LayerImageAxisSample?, Bool)
 
 // U1: the raw domain is open.
 extension CGInterpolationQuality: RawRepresentable {
@@ -242,16 +243,17 @@ extension CGContext {
     }
 
     public func draw(_ image: CGImage, in rect: CGRect, byTiling: Bool = false) {
-        drawImage(image, in: rect, byTiling: byTiling, sourceMap: nil, api: "CGContext.draw(_:in:byTiling:)")
+        drawImage(image, in: rect, byTiling: byTiling, forLayer: false)
     }
 
     package func drawLayerImage(_ image: CGImage, in rect: CGRect,
                                 sourceMap: LayerImageSourceMap? = nil) {
-        drawImage(image, in: rect, byTiling: false, sourceMap: sourceMap, api: "CALayer.render(in:)")
+        drawImage(image, in: rect, byTiling: false, forLayer: true, sourceMap: sourceMap)
     }
 
-    private func drawImage(_ image: CGImage, in rect: CGRect, byTiling: Bool,
-                           sourceMap: LayerImageSourceMap?, api: String) {
+    private func drawImage(_ image: CGImage, in rect: CGRect, byTiling: Bool, forLayer: Bool,
+                           sourceMap: LayerImageSourceMap? = nil) {
+        let api = forLayer ? "CALayer.render(in:)" : "CGContext.draw(_:in:byTiling:)"
         imageWeightComputations = 0
         imageComponentConversions = 0
         guard validTransform, !rect.isNull, !rect.isInfinite,
@@ -260,9 +262,16 @@ extension CGContext {
         let rect = rect.standardized
         guard !rect.isEmpty else { return }
         let alphaState = Double(state.colorAlpha)
-        let paint = SIMD4(Double(state.red) * alphaState, Double(state.green) * alphaState,
-                          Double(state.blue) * alphaState, alphaState)
-        guard drawingPixelBytes == 4, let source = ImagePixels(image, paint: paint),
+        // LayerContents U29: a layer draws a mask as white with the inverse coverage.
+        let paint = forLayer ? SIMD4<Double>(repeating: 1)
+            : SIMD4(Double(state.red) * alphaState, Double(state.green) * alphaState,
+                    Double(state.blue) * alphaState, alphaState)
+        // Layer contents are observed with 8- and 16-bit samples, and 8-bit masks.
+        let layerSamples = image.decode == nil && !image.bitmapInfo.contains(.floatComponents) &&
+            (image.isMask ? image.bitsPerComponent == 8 && image.bitsPerPixel == 8
+                          : [8, 16].contains(image.bitsPerComponent))
+        guard drawingPixelBytes == 4, !forLayer || layerSamples,
+              let source = ImagePixels(image, paint: paint),
               let w = Int32(exactly: width), let h = Int32(exactly: height),
               let stride = Int32(exactly: drawingStride),
               width <= 16_384 else {
@@ -279,8 +288,18 @@ extension CGContext {
         let aligned = origin.x == origin.x.rounded() && origin.y == origin.y.rounded()
         let unitMapping = aligned && ((abs(a) == 1 && b == 0 && c == 0 && abs(d) == 1) ||
                                       (a == 0 && abs(b) == 1 && abs(c) == 1 && d == 0))
+        // LayerContents U22: a layer at `.low` or `.medium` is observed only unscaled.
+        if forLayer && (sourceMap != nil || !unitMapping) &&
+            (interpolationQuality == .low || interpolationQuality == .medium) {
+            nashiUnimplemented("CGContext.interpolationQuality")
+        }
         let horizontalScale = (a * a + b * b).squareRoot()
         let verticalScale = (c * c + d * d).squareRoot()
+        // A layer's reduction at `.none` is not observed. With a source map each part has its own scale.
+        func reduces(_ scale: CGFloat) -> Bool { scale < 1 - 1e-9 }
+        if forLayer && !interpolates && sourceMap == nil && (reduces(horizontalScale) || reduces(verticalScale)) {
+            nashiUnimplemented("CGContext.interpolationQuality")
+        }
         let reduceX = interpolates && image.shouldInterpolate && horizontalScale < 1
         let reduceY = interpolates && image.shouldInterpolate && verticalScale < 1
         // UIImageView Q13: whole-factor reductions of an image that is not to be
@@ -456,6 +475,24 @@ extension CGContext {
             coordinate > 0 ? Int(min(coordinate, CGFloat(count - 1))) : 0
         }
 
+        // The axis samples at a point of the rectangle, or nil outside a mapped image.
+        func axes(_ u: CGFloat, _ v: CGFloat) -> (LayerImageAxisSample, LayerImageAxisSample, Bool)? {
+            guard let sourceMap else {
+                return (LayerImageAxisSample(coordinate: u*CGFloat(image.width), offset: 0, count: image.width, deviceScale: horizontalScale),
+                        LayerImageAxisSample(coordinate: v*CGFloat(image.height), offset: 0, count: image.height, deviceScale: verticalScale),
+                        false)
+            }
+            let mapped = sourceMap(u, v)
+            guard let horizontal = mapped.0, let vertical = mapped.1 else { return nil }
+            return (horizontal, vertical, mapped.2)
+        }
+
+        // LayerContents U21: a boundary between two pixels of a layer takes the lower one.
+        func lowerIndex(_ axis: LayerImageAxisSample, _ limit: Int) -> Int {
+            let position = CGFloat(axis.offset) + axis.coordinate
+            return max(0, min(limit - 1, Int((position - 1e-7).rounded(.up)) - 1))
+        }
+
         let destinationFirst = drawingAlphaInfo.rawValue == 2 || drawingAlphaInfo.rawValue == 6
         let format = drawingLittleEndian
             ? (destinationFirst ? PIXMAN_a8r8g8b8 : PIXMAN_r8g8b8a8)
@@ -497,32 +534,30 @@ extension CGContext {
                 let y = byTiling ? v*CGFloat(image.height)
                     : (rect.maxY-point.y)*CGFloat(image.height)/rect.height
                 var rgba: SIMD4<Double>
-                if filtered {
-                    let horizontal: LayerImageAxisSample
-                    let vertical: LayerImageAxisSample
-                    let mappedAligned: Bool
-                    if let sourceMap {
-                        (horizontal, vertical, mappedAligned) = sourceMap(u, v)
-                    } else {
-                        horizontal = LayerImageAxisSample(coordinate: u*CGFloat(image.width), offset: 0, count: image.width, deviceScale: horizontalScale)
-                        vertical = LayerImageAxisSample(coordinate: v*CGFloat(image.height), offset: 0, count: image.height, deviceScale: verticalScale)
-                        mappedAligned = false
+                if filtered || forLayer && (sourceMap != nil || !unitMapping) {
+                    guard let (horizontal, vertical, mappedAligned) = axes(u, v) else {
+                        pixels[column] = 0
+                        maskPixels[column] = 0
+                        continue
                     }
-                    let horizontalFilter = prepare(horizontal,
-                        reducing: image.shouldInterpolate && horizontal.deviceScale < 1,
-                        index: directAxes ? column : row, cache: &horizontalFilters, scratch: &horizontalScratch)
-                    let verticalFilter = prepare(vertical,
-                        reducing: image.shouldInterpolate && vertical.deviceScale < 1,
-                        index: directAxes ? row : column, cache: &verticalFilters, scratch: &verticalScratch)
-                    if sourceMap != nil || reduceX || reduceY {
-                        rgba = weightedSample(horizontalFilter, verticalFilter, aligned: mappedAligned)
+                    if filtered {
+                        let horizontalFilter = prepare(horizontal,
+                            reducing: image.shouldInterpolate && horizontal.deviceScale < 1,
+                            index: directAxes ? column : row, cache: &horizontalFilters, scratch: &horizontalScratch)
+                        let verticalFilter = prepare(vertical,
+                            reducing: image.shouldInterpolate && vertical.deviceScale < 1,
+                            index: directAxes ? row : column, cache: &verticalFilters, scratch: &verticalScratch)
+                        if sourceMap != nil || reduceX || reduceY {
+                            rgba = weightedSample(horizontalFilter, verticalFilter, aligned: mappedAligned)
+                        } else {
+                            rgba = filteredSample(horizontalFilter, verticalFilter)
+                        }
                     } else {
-                        rgba = filteredSample(horizontalFilter, verticalFilter)
+                        if reduces(horizontal.deviceScale) || reduces(vertical.deviceScale) {
+                            nashiUnimplemented("CGContext.interpolationQuality")
+                        }
+                        rgba = sample(lowerIndex(horizontal, image.width), lowerIndex(vertical, image.height))
                     }
-                } else if let sourceMap {
-                    let (horizontal, vertical, _) = sourceMap(u, v)
-                    rgba = sample(horizontal.offset + nearestIndex(horizontal.coordinate, horizontal.count),
-                                  vertical.offset + nearestIndex(vertical.coordinate, vertical.count))
                 } else {
                     rgba = sample(nearestIndex(x, image.width), nearestIndex(y, image.height))
                 }

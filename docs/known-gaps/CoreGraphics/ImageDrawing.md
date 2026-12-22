@@ -16,8 +16,9 @@ Open, not verified against the oracle: the probes of this `fix` item are a close
 set (ADR-0276). The inputs that would settle each point are under "Not probed" in
 the spec memo.
 
-- `.low` and `.medium` under scaling are drawn with the filter of `.default`
-  and `.high`. The goldens record them at equal size only.
+- `.low` and `.medium` under scaling are drawn by `draw(_:in:byTiling:)` with
+  the filter of `.default` and `.high`. The goldens record them at equal size
+  only. Layer rendering traps on them (`QuartzCore/LayerContents`).
 - Interpolated reduction: the filter is the one `UIKit/UIImageView` Q13 shows
   through layer rendering at the default quality. No golden records it for
   `draw(_:in:byTiling:)`, for another quality, under rotation or for tiles.

@@ -446,7 +446,8 @@ by 255 and rounded. These observations apply to the inputs of the questions abov
 enlarge with the phase staircase of `QuartzCore/LayerContents/interpolation_linear_high` and
 `magnification_linear`, which agrees with the two points of `interpolation_default_false` and
 `interpolation_high_false`, and reduce as `UIKit/UIImageView` Q13 records for layer rendering.
-[iq] lets a context support fewer levels than it names, so `low` and `medium` use the same filters.
+[iq] lets a context support fewer levels than it names, so `low` and `medium` use the same filters in `draw(_:in:byTiling:)`. Layer rendering keeps the
+rules and traps of the LayerContents memo.
 
 ## Ended the process
 
