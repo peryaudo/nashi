@@ -13,6 +13,9 @@ Probe IDs are relative to `UIKit/UIGraphicsImageRenderer/`.
 Strokes. `UIGraphicsRendererContext.stroke(_:)` and `stroke(_:blendMode:)` are
 `nashiUnimplemented`, and `CGContext` declares no `stroke`, `setLineJoin` or `setLineDash`.
 The oracle records the strokes' samples (memo U23–U26 and U50); the target gives none.
+All of these probes, and `stack_stroke_colors`, wait for the backlog line
+`CoreGraphics/StrokeOnTarget`. The renderer context's two stroke methods draw with it and are
+written when it has landed.
 
 - Trap at `c.stroke(rect)`: `entry_colors_false`, `entry_colors_true`, `pending_path`,
   `stroke_global_alpha`, `stroke_implicit_copy`, `stroke_implicit_normal`, `stroke_placement`,
@@ -22,14 +25,14 @@ The oracle records the strokes' samples (memo U23–U26 and U50); the target giv
 - Build error at `setLineJoin`: `stroke_combined_settings`, `stroke_dash_phase`,
   `stroke_join_settings`. At `setLineDash`: `stroke_dash_settings`.
 
-Blend modes. Build error at `CGBlendMode.multiply`, which `CoreGraphics/BlendModes` adds:
+Blend modes. Build error at `CGBlendMode.multiply`, which the backlog line
+`CoreGraphics/BlendModesOnTarget` adds:
 `fill_explicit_mode`, `fill_explicit_state`, `stroke_explicit_mode`, `stroke_explicit_state`.
 
 Other areas' members.
 
-- `stack_colors`, `stack_stroke_colors`: build error at `UIColor.setFill()`, `set()` and
-  `setStroke()`, which have no `api-docs` entry. The oracle records each call changing the
-  current context only (U44, U49).
+- `stack_stroke_colors`: build error at `CGContext.stroke(_:)`
+  (`CoreGraphics/StrokeOnTarget`, above).
 - `trait_formats`: build error at `UIDisplayGamut`, `UITraitCollection(traitsFrom:)`,
   `init(displayScale:)` and `init(displayGamut:)`, which `UIKit/UITraitCollection` does not declare.
   The oracle records scale 1, 2, 3 retained and unset 3; range automatic, standard, extended for
@@ -54,9 +57,6 @@ Each of these needs a new probe. This `fix` item's probe set is closed (PROMPT.m
 the goal adds and changes no probe), so none has a golden. What the target does where the memo
 states a choice is under "Choices the target makes" there.
 
-- `UIColor.set()`, `setFill()` and `setStroke()` have no entry in `api-docs/UIKit.json` and no
-  compile probe, so the target does not declare them and `stack_colors` and `stack_stroke_colors` do
-  not build. The entries belong to the area `UIKit/UIColor`.
 - `clip(to:)` with a negative height, alone or with a negative width: no golden has samples inside
   and outside the standardized rectangle. The recorded case is a negative width (`clip_rect_negative`).
   The target leaves the clip for a negative height too.

@@ -257,6 +257,15 @@ open class UIColor: NSObject, NSCopying, @unchecked Sendable {
         return true
     }
 
+    // docs/spec/UIKit/UIGraphicsImageRenderer.md, D18, U44 and U49: these change
+    // the current context, and without one there is nothing to change.
+    public func setFill() { UIGraphicsGetCurrentContext()?.setFillColor(cgColor) }
+    public func setStroke() { UIGraphicsGetCurrentContext()?.setStrokeColor(cgColor) }
+    public func set() {
+        setFill()
+        setStroke()
+    }
+
     open func withAlphaComponent(_ alpha: CGFloat) -> UIColor {
         if dynamicProvider != nil { nashiUnimplemented("UIColor.withAlphaComponent for dynamic colors") }
         let color = cgColor

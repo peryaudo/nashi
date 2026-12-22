@@ -37221,6 +37221,57 @@
       "url": "https://developer.apple.com/documentation/foundation/nscopying/copy(with:)",
       "area": "UIKit/UIGraphicsImageRenderer",
       "compileProbe": "UIKit/UIGraphicsImageRenderer/compile_conformances_UIGraphicsRendererFormat"
+    },
+    {
+      "name": "UIColor.set()",
+      "kind": "method",
+      "declaration": "func set()",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "tvOS": null,
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uicolor/set()",
+      "area": "UIKit/UIColor",
+      "compileProbe": "UIKit/UIGraphicsImageRenderer/stack_colors"
+    },
+    {
+      "name": "UIColor.setFill()",
+      "kind": "method",
+      "declaration": "func setFill()",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "tvOS": null,
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uicolor/setfill()",
+      "area": "UIKit/UIColor",
+      "compileProbe": "UIKit/UIGraphicsImageRenderer/stack_colors"
+    },
+    {
+      "name": "UIColor.setStroke()",
+      "kind": "method",
+      "declaration": "func setStroke()",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "tvOS": null,
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uicolor/setstroke()",
+      "area": "UIKit/UIColor",
+      "compileProbe": "UIKit/UIGraphicsImageRenderer/stack_stroke_colors"
     }
   ]
 }

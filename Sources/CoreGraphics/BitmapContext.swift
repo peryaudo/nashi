@@ -469,7 +469,7 @@ public final class CGContext: Hashable {
             let bitmapRow = drawingStorage.advanced(by: row * drawingStride).assumingMemoryBound(to: UInt8.self)
             var start: Int?
             var runCoverage: UInt8 = 0
-            for x in 0...width {
+            for x in 0...pixelWidth {
                 let amount: UInt8 = x < pixelWidth ? Self.coverageProduct(coverage[row * pixelWidth + x], state.clip?[row * pixelWidth + x] ?? 255) : 0
                 let covered = amount != 0
                 if amount == runCoverage { continue }

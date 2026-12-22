@@ -2022,6 +2022,48 @@ final class SwiftUIAppSceneTests: XCTestCase {
         XCTAssertTrue(render.everything.contains("nashi: unimplemented API reached: View.blur(radius:opaque:) (declared at "), render.everything)
     }
 
+    func testDefaultRendererFormatPaintsWhatIsDrawn() throws {
+        let build = try ModuleBuild.made()
+        let flags = try Flags.read(repository.appendingPathComponent(".build/nashi-target"))
+        let source = """
+            import UIKit
+            @MainActor func verify() {
+                for opaque in [false, true] {
+                    let format = UIGraphicsImageRendererFormat()
+                    format.scale = 1
+                    format.opaque = opaque
+                    let image = UIGraphicsImageRenderer(size: CGSize(width: 16, height: 4), format: format).image { c in
+                        UIColor(red: 1, green: 0, blue: 0, alpha: 1).setFill()
+                        c.fill(CGRect(x: 0, y: 0, width: 4, height: 4))
+                        c.cgContext.setFillColor(red: 0, green: 1, blue: 0, alpha: 1)
+                        c.cgContext.fill(CGRect(x: 4, y: 0, width: 4, height: 4))
+                        c.cgContext.setFillColor(red: 0, green: 0, blue: 1, alpha: 1)
+                        c.cgContext.addRect(CGRect(x: 8, y: 0, width: 4, height: 4))
+                        c.cgContext.fillPath()
+                    }
+                    let cg = image.cgImage!
+                    let read = CGContext(data: nil, width: 16, height: 4, bitsPerComponent: 8, bytesPerRow: 0,
+                                         space: CGColorSpace(name: CGColorSpace.sRGB)!,
+                                         bitmapInfo: CGImageAlphaInfo.premultipliedLast.rawValue)!
+                    read.draw(cg, in: CGRect(x: 0, y: 0, width: 16, height: 4))
+                    let bytes = read.data!.assumingMemoryBound(to: UInt8.self)
+                    let untouched: [UInt8] = [0, 0, 0, opaque ? 255 : 0]
+                    let expected: [[UInt8]] = [[255, 0, 0, 255], [0, 255, 0, 255], [0, 0, 255, 255], untouched]
+                    for (column, rgba) in expected.enumerated() {
+                        let offset = 2 * read.bytesPerRow + (column * 4 + 2) * 4
+                        precondition((0..<4).map { bytes[offset + $0] } == rgba, "column \\(column), opaque \\(opaque)")
+                    }
+                }
+            }
+            MainActor.assumeIsolated { verify() }
+            """
+        let (compiled, program) = try build.compile(source, name: "default-renderer-paints", with: flags)
+        XCTAssertTrue(compiled.silentSuccess, compiled.everything)
+        guard compiled.silentSuccess else { return }
+        let result = try execute([program.path])
+        XCTAssertTrue(result.silentSuccess, result.everything)
+    }
+
     func testDrawHierarchyReportsUnsupportedContextAndBounds() throws {
         let build = try ModuleBuild.made()
         let flags = try Flags.read(repository.appendingPathComponent(".build/nashi-target"))

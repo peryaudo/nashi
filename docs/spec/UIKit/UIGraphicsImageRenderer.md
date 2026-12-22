@@ -310,6 +310,8 @@ Choices the target makes where nothing above decides:
 - `jpegData` samples chroma 4:4:4 at quality 1 and 4:2:0 below it, and maps the quality linearly
   onto libjpeg's. Settled by the frame headers at qualities such as 0.8, 0.9 and 0.99.
 - `pngData` and `jpegData` of a bitmap with nothing drawn keep it gray.
+- `UIColor.set()`, `setFill()` and `setStroke()` with no current context change nothing. Settled by
+  calling each with the stack empty and recording that the process goes on.
 - Traps (`nashiUnimplemented`): a range raw value outside -1...2 at rendering, a side over 2^20
   pixels, an image drawn from a half-float or Display P3 source into an automatic bitmap, and
   `allowsImageOutput`, `context(with:)` and `prepare(_:with:)` of the base `UIGraphicsRenderer`.
