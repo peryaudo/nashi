@@ -19,6 +19,7 @@ that import `CoreFoundation`, scoped or whole.
 | Area | Import it | Build | Pass | Most of the rest waits for |
 |---|---|---|---|---|
 | `Combine/FoundationIntegration` | 3 | 0 | 0 | `CFStringCreateWithCString` |
+| `CoreFoundation/Basics` | 33 | 33 | 31 | the two probes above |
 | `CoreGraphics/BlendModes` | 2 | 1 | 1 | a `CoreGraphics` call signature |
 | `CoreGraphics/CGContext` | 82 | 9 | 9 | `CGContext` members and types |
 | `CoreGraphics/CGImageInventory` | 53 | 18 | 18 | `CGImageComponentInfo` and other `CGImage` members |
