@@ -162,14 +162,26 @@ The probe that shows each answer is named; all are public.
 - U13. A sequence observes from `makeAsyncIterator`; with the default size and eleven posts the
   last ten arrive; cancellation ends a waiting `next` and the observation
   (`u13_posts_before_iterator`, `u13_buffer_default_size`, `u13_cancel_ends_waiting_iteration`,
-  `u13_sequence_subject_matching`). Sizes 1 and 2 have no golden:
-  `u13_buffer_keeps_bounded_count` is quarantined; [OSS] keeps the newest.
+  `u13_sequence_subject_matching`). Sizes 1 and 2 are not answered yet: the first probe of them
+  did not agree between runs and was discarded; [OSS] keeps the newest.
 - U14. The names are `NSUbiquityIdentityDidChangeNotification`,
   `NSProcessInfoPowerStateDidChangeNotification` and
   `NSProcessInfoThermalStateDidChangeNotification`. Each `makeMessage` gives a message whatever
   the object and dictionary; each `makeNotification` holds the name alone (`u14_*`).
 - U15, U16. The three messages and a probe's own identifier work end to end in every overload
   (`u15_*`, `u16_own_identifier_in_every_overload`).
+
+Asked and not answered yet:
+
+- Whether the first typed token of a center that already has a block observer equals that of a
+  new center (`u11_first_token_after_block_observer`). Nashi counts the typed registrations of
+  each center, sequences included.
+- Whether a held sequence keeps its center alive (`u12_held_sequence_and_center_lifetime`).
+  Nashi's does.
+- Whether a delivery posted before the removal of its token, to an observer that has not started,
+  still runs (`u10_async_removal_before_observer_starts`). Nashi runs it.
+- What sizes 1 and 2 keep of three messages posted before the first `next()`
+  (`u13_small_buffers_filled_before_first_next`).
 
 ## Boundaries and interactions of each symbol
 
@@ -196,13 +208,6 @@ The probe that shows each answer is named; all are public.
 
 ## Not probed
 
-- Which registrations a token's number counts. Nashi counts the typed registrations of each
-  center, sequences included. To settle: whether the first token of a center that already has a
-  block observer equals the first token of a new center.
-- Whether a sequence keeps its center alive. Nashi's does. To settle: a weak reference to a
-  center of one's own after `messages(for:)`, with the sequence still held.
-- Whether a delivery already handed to an asynchronous observer runs when the token is removed
-  before the observer starts. Nashi runs it.
 - A post off the main actor that reaches a `MainActorMessage` observer (from [OSS] the process is
   expected to end). To settle: one `Notification` post from a background thread with one such
   observer; the bounding probe is the same post from the main thread. Nashi ends the process
