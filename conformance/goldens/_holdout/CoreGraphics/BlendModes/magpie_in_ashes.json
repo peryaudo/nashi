@@ -1,0 +1,24 @@
+{
+  "probe": "CoreGraphics/BlendModes/magpie_in_ashes",
+  "records": [
+    {
+      "key": "opaque",
+      "kind": "sample",
+      "value": [
+        [0.188235, 0.74902],
+        [0.713725, 1.0]
+      ]
+    },
+    {
+      "key": "translucent",
+      "kind": "sample",
+      "value": [
+        [0.188235, 0.74902],
+        [0.396078, 0.847059]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "508e11f7d2e3067bb14ddf5ffca710b982c1ca0f351655d7f37cec9abc224259"
+}

@@ -1,0 +1,24 @@
+{
+  "probe": "CoreGraphics/BlendModes/gray_alpha_difference",
+  "records": [
+    {
+      "key": "opaque",
+      "kind": "sample",
+      "value": [
+        [0.4, 0.501961],
+        [0.396078, 1.0]
+      ]
+    },
+    {
+      "key": "translucent",
+      "kind": "sample",
+      "value": [
+        [0.4, 0.501961],
+        [0.396078, 0.8]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "34642685dce46e9fb1a28c740cdfedffa9bc2f0329fedb32cbc80c377090a876"
+}

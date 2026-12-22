@@ -1,0 +1,24 @@
+{
+  "probe": "CoreGraphics/BlendModes/gray_alpha_multiply",
+  "records": [
+    {
+      "key": "opaque",
+      "kind": "sample",
+      "value": [
+        [0.4, 0.501961],
+        [0.309804, 1.0]
+      ]
+    },
+    {
+      "key": "translucent",
+      "kind": "sample",
+      "value": [
+        [0.4, 0.501961],
+        [0.34902, 0.8]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "fbad426fcdec503324a21ca1d83f2e54e4743c43f563c5df81ffe32600def86c"
+}
