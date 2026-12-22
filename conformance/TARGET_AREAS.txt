@@ -188,3 +188,4 @@ CoreGraphics/BlendModes
 CoreGraphics/ClipMasks
 CoreGraphics/Gradients
 CoreGraphics/Patterns
+CoreGraphics/Shadows

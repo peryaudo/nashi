@@ -280,8 +280,8 @@ extension CGContext {
         drawImage(image, in: rect, byTiling: false, forLayer: false, sourceMap: sourceMap)
     }
 
-    private func drawImage(_ image: CGImage, in rect: CGRect, byTiling: Bool, forLayer: Bool,
-                           sourceMap: LayerImageSourceMap? = nil) {
+    func drawImage(_ image: CGImage, in rect: CGRect, byTiling: Bool, forLayer: Bool,
+                   sourceMap: LayerImageSourceMap? = nil) {
         let api = forLayer ? "CALayer.render(in:)" : "CGContext.draw(_:in:byTiling:)"
         imageWeightComputations = 0
         imageComponentConversions = 0
@@ -558,6 +558,9 @@ extension CGContext {
         if state.blend != .normal && state.blend != .copy,
            forLayer || BlendOperation(rawValue: state.blend.rawValue) == nil {
             nashiUnimplemented("CGContext.setBlendMode(_:)")
+        }
+        if state.shadow != nil {
+            castImageShadow(of: image, in: rect, byTiling: byTiling, forLayer: forLayer, sourceMap: sourceMap)
         }
         let mode = blendOperation
         // Gray pixels, and every mode but normal and copy, composite one at a

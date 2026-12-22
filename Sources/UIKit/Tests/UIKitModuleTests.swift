@@ -2372,6 +2372,90 @@ final class SwiftUIAppSceneTests: XCTestCase {
         XCTAssertTrue(result.silentSuccess, result.everything)
     }
 
+    // docs/spec/CoreGraphics/Shadows.md: what the area's probes do not reach.
+    func testShadowsOfFarAndOffBitmapObjectsAndTheirTraps() throws {
+        let build = try ModuleBuild.made()
+        let flags = try Flags.read(repository.appendingPathComponent(".build/nashi-target"))
+        let source = """
+            import UIKit
+            func context() -> CGContext {
+                CGContext(data: nil, width: 32, height: 32, bitsPerComponent: 8, bytesPerRow: 128,
+                          space: CGColorSpaceCreateDeviceRGB(),
+                          bitmapInfo: CGImageAlphaInfo.premultipliedLast.rawValue)!
+            }
+            func alpha(_ c: CGContext, _ x: Int, _ y: Int) -> UInt8 {
+                c.data!.assumingMemoryBound(to: UInt8.self)[(31 - y) * 128 + x * 4 + 3]
+            }
+            @MainActor func verify() {
+                let square = CGRect(x: 4, y: 4, width: 8, height: 8)
+                let black = CGColor(colorSpace: CGColorSpaceCreateDeviceRGB(), components: [0, 0, 0, 1])!
+                let source = context()
+                source.fill(square)
+                let image = source.makeImage()!
+                for offset in [CGFloat(1e300), -1e300, CGFloat.greatestFiniteMagnitude] {
+                    let c = context()
+                    c.setShadow(offset: CGSize(width: offset, height: offset), blur: 4, color: black)
+                    c.fill(square)
+                    c.draw(image, in: CGRect(x: 0, y: 0, width: 32, height: 32))
+                    c.beginTransparencyLayer(auxiliaryInfo: nil)
+                    c.fill(square)
+                    c.endTransparencyLayer()
+                    precondition(alpha(c, 6, 6) == 255 && alpha(c, 24, 24) == 0, "far \\(offset)")
+                    c.fill(CGRect.infinite)
+                    precondition(alpha(c, 24, 24) == 255, "infinite \\(offset)")
+                }
+                // Objects wholly off the bitmap cast into it, by every way of drawing.
+                for way in 0..<5 {
+                    let c = context()
+                    c.setShadow(offset: CGSize(width: 40, height: 0), blur: 0, color: black)
+                    let outside = CGRect(x: -36, y: 4, width: 8, height: 8)
+                    switch way {
+                    case 0: c.fill(outside)
+                    case 1: c.addRect(outside); c.fillPath()
+                    case 2: c.setLineWidth(8); c.stroke(outside)
+                    case 3: c.draw(image, in: CGRect(x: -40, y: 0, width: 32, height: 32))
+                    default: c.fill([outside, outside.offsetBy(dx: 0, dy: 16)])
+                    }
+                    precondition(alpha(c, 8, 8) == 255, "outside \\(way)")
+                }
+                // A blurred layer and a blurred image have the profile of a blurred fill.
+                var rows: [[UInt8]] = []
+                for way in 0..<3 {
+                    let c = context()
+                    c.setShadow(offset: CGSize(width: 16, height: 0), blur: 4, color: black)
+                    if way == 0 { c.fill(square) }
+                    if way == 1 { c.draw(image, in: CGRect(x: 0, y: 0, width: 32, height: 32)) }
+                    if way == 2 {
+                        c.beginTransparencyLayer(auxiliaryInfo: nil)
+                        c.fill(square)
+                        c.endTransparencyLayer()
+                    }
+                    rows.append((14..<32).map { alpha(c, $0, 8) })
+                }
+                precondition(rows[0] == rows[1] && rows[0] == rows[2], "rows \\(rows)")
+                precondition(rows[0].first == 0 && rows[0].contains { $0 > 0 && $0 < 128 }, "blur \\(rows[0])")
+                let renderer = CommandLine.arguments[1] == "renderer"
+                if renderer {
+                    _ = UIGraphicsImageRenderer(size: square.size).image { c in
+                        c.cgContext.setShadow(offset: .zero, blur: 0)
+                    }
+                } else {
+                    context().setShadow(offset: .zero, blur: 1000)
+                    context().setShadow(offset: .zero, blur: 1001)
+                }
+            }
+            MainActor.assumeIsolated { verify() }
+            """
+        let (compiled, program) = try build.compile(source, name: "shadows", with: flags)
+        XCTAssertTrue(compiled.silentSuccess, compiled.everything)
+        guard compiled.silentSuccess else { return }
+        for mode in ["large-blur", "renderer"] {
+            let result = try execute([program.path, mode])
+            XCTAssertTrue(result.signalled, result.everything)
+            XCTAssertTrue(result.everything.contains("nashi: unimplemented API reached: CGContext.setShadow(offset:blur:color:) (declared at "), result.everything)
+        }
+    }
+
     func testDrawHierarchyReportsUnsupportedContextAndBounds() throws {
         let build = try ModuleBuild.made()
         let flags = try Flags.read(repository.appendingPathComponent(".build/nashi-target"))

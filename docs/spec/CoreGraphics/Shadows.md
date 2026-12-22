@@ -2,9 +2,9 @@
 # CoreGraphics/Shadows
 
 Spec memo for shadows in a bitmap `CGContext` (PROMPT.md §7.6 step 2, a baseline area: nothing
-under `Sources/`). Documentation statements are own-words summaries of the cited pages.
+under `Sources/` then). Documentation statements are own-words summaries of the cited pages.
 
-State of this memo (2026-12-19): all 186 public probes have oracle goldens. The questions below
+State of this memo (2026-12-22): all 186 public probes have oracle goldens. The questions below
 describe the inputs and alternatives; the oracle observations give the answers and cite the
 public goldens by basename under `conformance/goldens/CoreGraphics/Shadows/`.
 Facts cited as `BitmapContext` U*n* or `BlendModes` U*n* are oracle answers recorded in
@@ -384,6 +384,27 @@ them without replacing any measured point.
   respectively. The rows change at every tested blur, so they furnish no evidence of a
   fixed maximum through 1000. M13 below retains a nonzero signal at 1000 using a larger rectangle.
 
+## Implementation
+
+`Sources/CoreGraphics/BitmapShadow.swift` draws a shadow before its object, each composited by
+the context's blend mode and clip.
+
+- The shadow color is converted to the bitmap's color space when it is set. Its alpha is
+  multiplied by the paint's and the global alpha, and the product taken to bytes; an image or a
+  layer group casts by its own alpha bytes (U5, U17, U19).
+- A finite blur below 0.5 reaches no pixel; any other reaches `ceil(blur)` pixels on each side
+  (U20, U26, M9).
+- The filter is a Gaussian with standard deviation half that reach, cut off at it. This is a
+  chosen filter, not an established one: M1–M12 pass with it, and M13 differs by up to 5 bytes
+  ([gaps](../../known-gaps/CoreGraphics/Shadows.md)).
+
+## Ended the process
+
+`setShadow` with a color of positive alpha, in a context made by `UIGraphicsImageRenderer`, ends
+the process whatever the offset and blur; so does `setShadow(offset:blur:color:)` with such a
+color, a finite offset and a finite blur above 1000. These are limits of the implementation, not
+observations of the oracle.
+
 ## Probe coverage
 
 Both public compile goldens record `compiles: true` for the overloads named in Scope.
@@ -544,6 +565,17 @@ Each is "Unspecified: confirm with a probe"; the inputs named would settle it.
   (U24): M11 establishes the tested offsets on both axes.
 - The behavior beyond blur 1000 (U28): M13 measures up to 1000; larger blur values and a
   correspondingly larger rectangle would test a maximum beyond that range.
+- The reach of a blur between 0.25 and 0.5 and between the other steps of M9: M1 with 0.3, 0.4,
+  1.1, 2.1 and 6.
+- A non-finite offset together with a non-finite blur, with `nil` or with no earlier shadow, and
+  non-finite values given to the plain method: the layout of U27 for each. The implementation
+  takes `nil` first, then keeps the earlier shadow for the offset.
+- A layer whose content lies outside the bitmap or clip, or whose rectangle is smaller than the
+  shadow's displacement: U19 with such content and rectangle. The implementation casts from what
+  the layer's bitmap holds and clips the shadow by the context's clip.
+- The shadow of a tiled image: `u17_opaque` drawn with `byTiling: true` under a clip. The
+  implementation casts from the unclipped tiling.
+- Shadows in a context of `UIGraphicsImageRenderer`: U2 and M1 in one at scales 1 and 2.
 
 - Shadows of text, gradients, shadings and patterns: Apart with each of them clipped to the object's rectangle, and
   whether the clip then hides the shadow.

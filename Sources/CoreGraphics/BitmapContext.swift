@@ -53,6 +53,7 @@ public final class CGContext: Hashable {
         // ImageDrawing U3: the value is kept in a signed byte.
         var interpolationQuality: Int8 = 0
         var patternPhase = CGSize.zero
+        var shadow: Shadow?
     }
 
     struct TransparencyLayer {
@@ -86,6 +87,7 @@ public final class CGContext: Hashable {
     // (UIGraphicsImageRenderer memo U30). It reports no bitmap.
     private(set) var deferred = false
     var painted = false
+    private(set) var hasRendererBase = false
     public var width: Int { deferred ? 0 : pixelWidth }
     public var height: Int { deferred ? 0 : pixelHeight }
     public var bitsPerComponent: Int { deferred ? 0 : storedBitsPerComponent }
@@ -145,6 +147,7 @@ public final class CGContext: Hashable {
         guard let context = CGContext(data: nil, width: width, height: height, bitsPerComponent: 8,
                                       bytesPerRow: 0, space: CGColorSpace(name: CGColorSpace.sRGB)!,
                                       bitmapInfo: alpha.rawValue | order) else { return nil }
+        context.hasRendererBase = true
         context.deferred = range == .deferred
         if range == .extended { context.widen() }
         return context
@@ -295,10 +298,10 @@ public final class CGContext: Hashable {
 
     func rectangles(_ rects: [CGRect], clippedToViewport: Bool = true) -> PathCore {
         guard clippedToViewport ? validTransform : finiteTransform else { return PathCore() }
-        let viewport = validTransform ? deviceBounds.applying(ctm.inverted()) : deviceBounds
+        let viewport = validTransform ? castingBounds.applying(ctm.inverted()) : castingBounds
         var result = PathCore()
         for rect in rects {
-            if rect.isInfinite && validTransform { return PathCore.rectangle(deviceBounds) }
+            if rect.isInfinite && validTransform { return PathCore.rectangle(castingBounds) }
             guard rect.origin.x.isFinite, rect.origin.y.isFinite,
                   !rect.size.width.isNaN, !rect.size.height.isNaN,
                   rect.size.width != -.infinity, rect.size.height != -.infinity else { continue }
@@ -430,9 +433,18 @@ public final class CGContext: Hashable {
         painted = true
         let coverage = rasterCoverage(shape.finiteContours, rule: rule, pathFill: pathFill)
         if paint.patternSpace != nil && !clear {
+            guard state.shadow == nil else { nashiUnimplemented("CGContext.setShadow(offset:blur:color:)") }
             drawPattern(paint, coverage: coverage)
             return
         }
+        if state.shadow != nil {
+            castShadow(of: shape, rule: rule, clear: clear, pathFill: pathFill, alpha: paint.alpha)
+        }
+        compositeCoverage(coverage, paint: paint, clear: clear)
+    }
+
+    // Composites a paint over the pixels that a mask and the clip cover.
+    func compositeCoverage(_ coverage: [UInt8], paint: Paint, clear: Bool) {
         if storedBitsPerComponent == 16 && layers.isEmpty {
             guard clear || state.blend == .normal || state.blend == .copy else {
                 nashiUnimplemented("CGContext.setBlendMode(_:)")
@@ -591,12 +603,14 @@ public final class CGContext: Hashable {
         UInt8(Int(a) * Int(b) / 255)
     }
     func rasterCoverage(_ shape: PathCore, rule: CGPathFillRule, pathFill: Bool,
-                                quantization: PathCore.ScanQuantization? = nil) -> [UInt8] {
-        if quantization == nil, let rectangle = shape.rectangularCoverage(width: pixelWidth, height: pixelHeight,
+                                quantization: PathCore.ScanQuantization? = nil,
+                                size: (width: Int, height: Int)? = nil) -> [UInt8] {
+        let size = size ?? (width: pixelWidth, height: pixelHeight)
+        if quantization == nil, let rectangle = shape.rectangularCoverage(width: size.width, height: size.height,
                                                                           pathFill: pathFill, antialias: antialias) {
             return rectangle
         }
-        let mask = shape.coverage(width: pixelWidth, height: pixelHeight, rule: rule, quantization: quantization)
+        let mask = shape.coverage(width: size.width, height: size.height, rule: rule, quantization: quantization)
         return antialias ? mask : mask.map { $0 == 0 ? 0 : 255 }
     }
     private static func interpolate(_ a: UInt8, _ b: UInt8, _ amount: UInt8) -> UInt8 {
@@ -744,6 +758,7 @@ public final class CGContext: Hashable {
         suspendImageClip()
         state.alpha = 1
         state.blend = .normal
+        state.shadow = nil
     }
 
     public func endTransparencyLayer() {
@@ -751,6 +766,7 @@ public final class CGContext: Hashable {
         defer { free(layer.storage) }
         restoreGState()
         maskLayer(layer.storage)
+        castLayerShadow(of: layer.storage)
         let source = layer.storage.assumingMemoryBound(to: UInt8.self)
         let destination = drawingStorage.assumingMemoryBound(to: UInt8.self)
         let pixelBytes = drawingPixelBytes

@@ -1,78 +1,35 @@
 <!-- SPDX-License-Identifier: Apache-2.0 -->
-# CoreGraphics/Shadows
+# CoreGraphics/Shadows gaps
 
-- 2026-12-19 (baseline): `make conform FILTER=CoreGraphics/Shadows` reported
-  `public 0/186 PASS (186 FAIL)` (exit 2 from make; no TRAP results).
-  All 186 public probes listed below have result FAIL and await CoreGraphics
-  on Linux (build_error, `no such module 'CoreGraphics'`). They require
-  the bitmap CGContext and the two setShadow overloads; the drawing cases
-  additionally require their respective fill, stroke, image, blend, clip
-  and transparency-layer APIs. The blurred probes are measurements, as
-  described in the spec memo.
+The area is judged on the Nashi target: 173 of its 186 public probes pass.
 
-  `compile_CGContext_setShadow_offset_blur`, `compile_CGContext_setShadow_offset_blur_color`, `m1_blur_0`,
-  `m1_blur_1`, `m1_blur_10`, `m1_blur_100`,
-  `m1_blur_1000`, `m1_blur_16`, `m1_blur_2`,
-  `m1_blur_3`, `m1_blur_4`, `m1_blur_5`,
-  `m1_blur_500`, `m1_blur_64`, `m1_blur_8`,
-  `m1_blur_negative_4`, `m2_impulse_2`, `m2_impulse_4`,
-  `m2_impulse_8`, `m3_corner_10`, `m3_corner_4`,
-  `m4_scale_4_36`, `m4_scale_4_72`, `m4_scale_8_36`,
-  `m4_scale_8_72`, `m5_colored`, `m5_half`,
-  `m5_plain`, `m6_fractional_0`, `m6_fractional_4`,
-  `m7_line`, `m8_image`, `m8_rect`,
-  `u10_nested`, `u10_restore_initial`, `u10_restore_plain`,
-  `u10_unmatched`, `u11_nil`, `u11_nil_then_colored`,
-  `u11_nil_then_plain`, `u11_plain`, `u11_transparent`,
-  `u12_gray`, `u12_opaque`, `u12_srgb`,
-  `u13_array_forward`, `u13_array_reverse`, `u13_separate_forward`,
-  `u13_separate_reverse`, `u14_hole`, `u15_crossing`,
-  `u15_line`, `u15_rect`, `u15_scaled_line`,
-  `u16_half`, `u16_opaque`, `u17_enlarged`,
-  `u17_global`, `u17_half_alpha`, `u17_half_mask`,
-  `u17_opaque`, `u17_plain`, `u17_scaled`,
-  `u18_clear`, `u18_empty_path`, `u18_zero_width`,
-  `u19_alpha`, `u19_clipped_layer`, `u19_inside_shadow`,
-  `u19_layer`, `u19_restored`, `u19_scale_inside`,
-  `u19_scale_outside`, `u19_separate`, `u1_initial`,
-  `u1_plain`, `u1_plain_ground`, `u26_replacement`,
-  `u27_infinite_blur`, `u27_infinite_offset`, `u27_nan_blur`,
-  `u27_nan_offset`, `u2_left_down`, `u2_left_up`,
-  `u2_right_down`, `u2_right_up`, `u3_colored_mirrored`,
-  `u3_colored_rotated`, `u3_colored_scaled`, `u3_colored_translated`,
-  `u3_plain_mirrored`, `u3_plain_rotated`, `u3_plain_scaled`,
-  `u3_plain_translated`, `u4_colored_before_scale`, `u4_colored_undo_scale`,
-  `u4_plain_before_scale`, `u4_plain_undo_scale`, `u5_alpha_before`,
-  `u5_object_half_global_half`, `u5_object_half_global_opaque`, `u5_object_opaque_global_half`,
-  `u5_object_opaque_global_opaque`, `u7_coincident`, `u7_reference`,
-  `u8_clear`, `u8_copy`, `u8_destinationOver`,
-  `u8_multiply`, `u8_normal`, `u8_sourceIn`,
-  `u8_xor`, `u9_clip_before`, `u9_clip_left`,
-  `u9_clip_right`, `u9_outside_bitmap`.
+## Failing: large blurs
 
-  The 70 follow-up probes also have result FAIL and await the same module and APIs:
+The 13 probes of M13 are measurements of a blurred shadow. The target filters with a Gaussian cut
+off at the radius, its standard deviation half of it ([spec memo](../../spec/CoreGraphics/Shadows.md#implementation)).
+At these radii it gives more than the oracle by more than the tolerance of one byte. Nothing is
+fitted to these values. The table gives the alpha bytes at the first index of the largest
+difference in each record.
 
-  `m10_impulse_blur_0_5`, `m10_impulse_blur_4_5`, `m10_impulse_color`,
-  `m10_impulse_global`, `m10_impulse_mixed`, `m10_impulse_object`,
-  `m10_impulse_opaque`, `m10_mask_both_opaque`, `m10_mask_color`,
-  `m10_mask_global`, `m10_mask_mixed`, `m10_mask_opaque`,
-  `m11_fractional_negative_0_25_blur_0`, `m11_fractional_negative_0_25_blur_4`, `m11_fractional_negative_0_5_blur_0`,
-  `m11_fractional_negative_0_5_blur_4`, `m11_fractional_negative_0_75_blur_0`, `m11_fractional_negative_0_75_blur_4`,
-  `m11_fractional_positive_0_25_blur_0`, `m11_fractional_positive_0_25_blur_4`, `m11_fractional_positive_0_5_blur_0`,
-  `m11_fractional_positive_0_5_blur_4`, `m11_fractional_positive_0_75_blur_0`, `m11_fractional_positive_0_75_blur_4`,
-  `m12_rectangle_0`, `m12_rectangle_1_5`, `m12_rectangle_4`,
-  `m12_rectangle_8`, `m12_stroke_0`, `m12_stroke_1_5`,
-  `m12_stroke_4`, `m12_stroke_8`, `m13_large_blur_100`,
-  `m13_large_blur_1000`, `m13_large_blur_112`, `m13_large_blur_128`,
-  `m13_large_blur_160`, `m13_large_blur_192`, `m13_large_blur_256`,
-  `m13_large_blur_48`, `m13_large_blur_500`, `m13_large_blur_64`,
-  `m13_large_blur_72`, `m13_large_blur_80`, `m13_large_blur_96`,
-  `m9_fractional_blur_0_25`, `m9_fractional_blur_0_5`, `m9_fractional_blur_0_75`,
-  `m9_fractional_blur_1_25`, `m9_fractional_blur_1_5`, `m9_fractional_blur_1_75`,
-  `m9_fractional_blur_2_5`, `m9_fractional_blur_3_5`, `m9_fractional_blur_4_5`,
-  `m9_fractional_blur_5_5`, `m9_fractional_blur_8_5`, `m9_fractional_blur_scaled`,
-  `m9_fractional_blur_unscaled`, `u12_gray_0`, `u12_gray_0_5`,
-  `u12_gray_0_75`, `u27_prior_infinite_blur`, `u27_prior_infinite_x`,
-  `u27_prior_infinite_y`, `u27_prior_nan_blur`, `u27_prior_nan_x`,
-  `u27_prior_nan_y`, `u27_prior_negative_infinite_blur`, `u27_prior_negative_infinite_x`,
-  `u27_prior_negative_infinite_y`.
+| Probe | Row: index, oracle, target | Row samples off by more than 1 (of 736) | Column: index, oracle, target | Column samples off by more than 1 (of 512) |
+|---|---|---:|---|---:|
+| `m13_large_blur_48` | 161: 197, 199 | 188 | 73: 167, 169 | 324 |
+| `m13_large_blur_64` | 146: 134, 136 | 212 | 73: 157, 159 | 314 |
+| `m13_large_blur_72` | 144: 127, 129 | 226 | 70: 145, 147 | 328 |
+| `m13_large_blur_80` | 191: 227, 230 | 258 | 128: 244, 247 | 334 |
+| `m13_large_blur_96` | 233: 249, 253 | 276 | 131: 236, 240 | 406 |
+| `m13_large_blur_100` | 189: 210, 213 | 274 | 129: 233, 236 | 352 |
+| `m13_large_blur_112` | 197: 212, 216 | 304 | 123: 219, 223 | 422 |
+| `m13_large_blur_128` | 251: 244, 249 | 342 | 134: 220, 225 | 472 |
+| `m13_large_blur_160` | 165: 152, 156 | 376 | 223: 233, 238 | 448 |
+| `m13_large_blur_192` | 233: 204, 209 | 424 | 189: 197, 202 | 482 |
+| `m13_large_blur_256` | 249: 159, 164 | 487 | 200: 154, 159 | 508 |
+| `m13_large_blur_500` | 35: 38, 41 | 598 | 219: 58, 61 | 470 |
+| `m13_large_blur_1000` | 61: 14, 16 | 187 | 42: 14, 16 | 114 |
+
+## Not covered by a golden
+
+The cases are under "Not probed" in the [spec memo](../../spec/CoreGraphics/Shadows.md#not-probed).
+The process ends as unimplemented for `setShadow` with a color in a context made by
+`UIGraphicsImageRenderer`, whose base space is UIKit's, and for a finite blur above 1000. A layer's
+own bitmap is that of the context, so what is drawn in a layer outside the bitmap casts no shadow.
