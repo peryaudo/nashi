@@ -191,3 +191,65 @@ static inline int nashi_encode_jpeg(const unsigned char *pixels, uint32_t width,
     free(size);
     return 1;
 }
+
+/* The coefficients of `source` under the density and markers of `options`. Returns 0 on failure. */
+static inline int nashi_transcode_jpeg(const unsigned char *source, size_t source_size,
+                                       const NashiJPEGOptions *options, NashiEncoded *out) {
+    struct jpeg_decompress_struct *input = calloc(1, sizeof(*input));
+    struct jpeg_compress_struct *jpeg = calloc(1, sizeof(*jpeg));
+    unsigned char **buffer = calloc(1, sizeof(*buffer));
+    unsigned long *size = calloc(1, sizeof(*size));
+    if (!input || !jpeg || !buffer || !size) {
+        free(input);
+        free(jpeg);
+        free(buffer);
+        free(size);
+        return 0;
+    }
+    NashiJPEGEncodeError error;
+    input->err = jpeg->err = jpeg_std_error(&error.base);
+    error.base.error_exit = nashi_jpeg_encode_error;
+    error.base.emit_message = nashi_jpeg_encode_message;
+    if (setjmp(error.jump)) {
+        jpeg_destroy_compress(jpeg);
+        jpeg_destroy_decompress(input);
+        free(*buffer);
+        free(input);
+        free(jpeg);
+        free(buffer);
+        free(size);
+        return 0;
+    }
+    jpeg_create_decompress(input);
+    jpeg_create_compress(jpeg);
+    jpeg_mem_src(input, source, source_size);
+    jpeg_save_markers(input, JPEG_APP0 + 2, 0xffff); /* the color profile */
+    jpeg_read_header(input, TRUE);
+    jvirt_barray_ptr *coefficients = jpeg_read_coefficients(input);
+    jpeg_mem_dest(jpeg, buffer, size);
+    jpeg_copy_critical_parameters(input, jpeg);
+    jpeg->JFIF_major_version = 1;
+    jpeg->JFIF_minor_version = 1;
+    jpeg->density_unit = 0;
+    jpeg->X_density = (UINT16)options->density_x;
+    jpeg->Y_density = (UINT16)options->density_y;
+    if (options->progressive) jpeg_simple_progression(jpeg);
+    jpeg_write_coefficients(jpeg, coefficients);
+    if (options->exif_size)
+        jpeg_write_marker(jpeg, JPEG_APP0 + 1, options->exif, (unsigned)options->exif_size);
+    for (jpeg_saved_marker_ptr marker = input->marker_list; marker; marker = marker->next)
+        jpeg_write_marker(jpeg, marker->marker, marker->data, marker->data_length);
+    if (options->iptc_size)
+        jpeg_write_marker(jpeg, JPEG_APP0 + 13, options->iptc, (unsigned)options->iptc_size);
+    jpeg_finish_compress(jpeg);
+    jpeg_finish_decompress(input);
+    jpeg_destroy_compress(jpeg);
+    jpeg_destroy_decompress(input);
+    out->bytes = *buffer;
+    out->size = out->capacity = *size;
+    free(input);
+    free(jpeg);
+    free(buffer);
+    free(size);
+    return 1;
+}

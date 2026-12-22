@@ -33,17 +33,26 @@
 `Foundation.NSMutableData`.
 
 The 390 probes listed at the end import `CFGetTypeID` and `CFBooleanGetTypeID` from the module
-`CoreFoundation`, which the target lacks, and do not build. Those that read properties back also wait
-for `CGImageSourceCopyProperties` and `CGImageSourceCopyPropertiesAtIndex`, which are unimplemented
-for what they read (area `ImageIO/ImageSource`). Scratch copies of 36 of them, without that import
-and the property reading, gave on the target these differences from the oracle's pixels:
+`CoreFoundation`, which the target lacks, and do not build. So the oracle judges nothing on the target
+of what they read back: properties, several images, finalizing and the failures. How the target gets
+the module is the queued item `CoreFoundation/TypesTrial` (BACKLOG.md), to which
+`ImageIO/DecodeRemainder` leaves the source's probes of this kind too. Those that read properties back
+also wait for `CGImageSourceCopyProperties` and `CGImageSourceCopyPropertiesAtIndex`, which are
+unimplemented for what they read (area `ImageIO/ImageSource`).
 
-- `jpeg_quality_0_0`: the fourth sample is (234,170,39) on the oracle and (232,168,35) here. The
-  quantization behind a quality is libjpeg-turbo's, and the goldens do not give the oracle's.
-- `png_physical`: the first drawn sample is (215,37,78,255) on the oracle and (210,35,70,255) here:
-  the source does not apply a PNG's gamma and chromaticities.
+Scratch copies of the pixel probes, without that import and the property reading, gave on the target
+these differences from the oracle's drawn samples (the second, third or fourth of the four):
 
-The other samples, and the PNG provider bytes and layouts looked at, agreed (JPEG within 2/255).
+| Probe | Oracle | Target |
+|---|---|---|
+| `jpeg_quality_0_0`, `jpeg_quality_minus1_0` | (26,78,223), (234,170,39) | (27,79,224), (232,168,35) |
+| `jpeg_to_jpeg_quality` (quality 0.1) | (26,78,223), (234,170,39) | (26,82,221), (231,172,34) |
+| `png_physical` | (215,37,78,255) first | (210,35,70,255) first |
+
+The first two exceed the tolerance of 2/255: the quantization behind a quality is libjpeg-turbo's, and
+no golden records the oracle's tables. `png_physical` differs because the source does not apply a PNG's
+gamma and chromaticities. The `sameProviderPixels` records of all 36 `*_to_*` probes that write an
+image agreed, as did the other samples and the PNG provider bytes and layouts looked at.
 
 What the code shows will still differ once those probes build:
 
@@ -52,8 +61,10 @@ What the code shows will still differ once those probes build:
 - `*_sharing_p3_*`, `*_layout_p3`: `CGColorSpace.displayP3` is not declared (`CoreGraphics/ColorSpaces`).
 - `*_layout_cmyk`: `CGColorSpaceCreateDeviceCMYK` is not declared. A PNG of a CMYK image also needs a
   conversion to sRGB, which traps: the oracle records (184,114,117).
-- `png_to_*`, `jpeg_to_*`: `CGImageDestinationAddImageFromSource` traps for a source with metadata,
-  which waits for reading a source's properties.
+
+`CGImageDestinationAddImageFromSource` traps for a source that says more than the destination writes:
+GPS, XMP, compressed PNG text, comments, other Exif, TIFF, IPTC and PNG text entries, and calibration
+without an sRGB chunk.
 
 Not written, and trapping: GIF, TIFF and the other types of the supported list; images in other color
 spaces than sRGB, device RGB, the two grays and, for JPEG, generic CMYK, or with floating-point or

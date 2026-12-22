@@ -75,6 +75,43 @@ private let destinationProgram = #"""
         print("source", CGImageDestinationFinalize(copy), data.length > 0)
     }
 
+    // A source's properties are taken over, and a JPEG's pixels are kept unless a quality is asked for.
+    let original = write("public.jpeg", [image([40, 180, 90], .none, width: 17, height: 9)],
+        [kCGImagePropertyOrientation: 6, kCGImagePropertyDPIWidth: 144, kCGImagePropertyDPIHeight: 72,
+         kCGImagePropertyPNGDictionary: [kCGImagePropertyPNGAuthor: "Writer"],
+         kCGImageDestinationLossyCompressionQuality: 0.0]).1
+    let gradient = write("public.jpeg", [CGImage(width: 64, height: 64, bitsPerComponent: 8, bitsPerPixel: 24,
+        bytesPerRow: 192, space: CGColorSpace(name: CGColorSpace.sRGB)!, bitmapInfo: CGBitmapInfo(rawValue: 0),
+        provider: CGDataProvider(data: Data((0..<12288).map { UInt8(($0 * 37) % 251) }) as CFData)!, decode: nil,
+        shouldInterpolate: false, intent: .defaultIntent)!], [kCGImageDestinationLossyCompressionQuality: 0.0]).1
+    func pixels(_ data: Data) -> Data {
+        CGImageSourceCreateImageAtIndex(CGImageSourceCreateWithData(data as CFData, nil)!, 0, nil)!.dataProvider!.data!
+    }
+    func copy(_ data: Data, to type: String, _ properties: [String: Any]? = nil) -> Data {
+        let result = NSMutableData()
+        let copy = CGImageDestinationCreateWithData(result as CFMutableData, type, 1, nil)!
+        CGImageDestinationAddImageFromSource(copy, CGImageSourceCreateWithData(data as CFData, nil)!, 0, properties)
+        precondition(CGImageDestinationFinalize(copy))
+        return result as Data
+    }
+    print("kept", pixels(copy(gradient, to: "public.jpeg")) == pixels(gradient),
+          pixels(copy(gradient, to: "public.png")) == pixels(gradient),
+          pixels(copy(gradient, to: "public.jpeg", [kCGImageDestinationLossyCompressionQuality: 0.1])) == pixels(gradient))
+    let inherited = copy(original, to: "public.jpeg", [kCGImagePropertyOrientation: NSNull()])
+    print("inherited", after("MM\0*\0\0\0\u{8}", inherited, 12) ?? [], after("JFIF\0", inherited, 7) ?? [],
+          after("Writer", inherited, 1) != nil)
+    let overridden = copy(original, to: "public.png", [kCGImagePropertyDPIWidth: 300, kCGImagePropertyDPIHeight: 150])
+    print("overridden", after("pHYs", overridden, 9) ?? [], after("tEXtAuthor\0", overridden, 6) ?? [])
+
+    // Images written in different sizes leave only the first.
+    let uneven = NSMutableData()
+    let both = CGImageDestinationCreateWithData(uneven as CFMutableData, "public.png", 2, nil)!
+    CGImageDestinationAddImage(both, opaque, [kCGImageDestinationImageMaxPixelSize: 24])
+    CGImageDestinationAddImage(both, opaque, nil)
+    let finalized = CGImageDestinationFinalize(both)
+    print("uneven", finalized, CGImageSourceGetCount(CGImageSourceCreateWithData(uneven as CFData, nil)!),
+          first(uneven as Data).size)
+
     let animation = write("public.png", [opaque, image([25, 80, 220], .none)])
     let frames = CGImageSourceCreateWithData(animation.1 as CFData, nil)!
     print("frames", animation.0, CGImageSourceGetCount(frames), first(animation.1, 1).pixel)
@@ -128,6 +165,10 @@ final class ImageDestinationTests: XCTestCase {
             twice true true true false 0
             source true true
             source false false
+            kept true true false
+            inherited [0, 5, 1, 18, 0, 3, 0, 0, 0, 1, 0, 6] [1, 1, 0, 0, 144, 0, 72] true
+            overridden [0, 0, 46, 35, 0, 0, 23, 18, 1] [87, 114, 105, 116, 101, 114]
+            uneven true 1 [24, 16]
             frames true 2 [25, 80, 220, 255]
             delay [0, 100, 3, 232]
             pHYs [0, 0, 46, 35, 0, 0, 23, 18, 1]

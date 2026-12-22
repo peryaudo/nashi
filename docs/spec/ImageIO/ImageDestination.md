@@ -383,6 +383,10 @@ Nothing above decides these; each is the writer's own.
 - Resizing to a maximum pixel size averages the area under each pixel.
 - A thumbnail's longer side is 160, or the image's when that is shorter (U32 gives one size).
 - A count of zero or less sets no limit (U6 adds one image only).
+- From a source: orientation, resolution, the PNG text entries and progressive coding are taken over,
+  read from PNG chunks, Exif, JFIF and IPTC; anything else traps. A JPEG copied to JPEG keeps its
+  coefficients unless a quality, a maximum pixel size or a thumbnail is asked for (U17). A null removes
+  its value, except that a null PNG dictionary removes nothing (U18).
 
 ## Not probed
 
@@ -400,6 +404,10 @@ Nothing above decides these; each is the writer's own.
 - Images whose sizes differ after the second, or whose layouts differ, in one PNG sequence.
 - A loop count set between the first and the second image.
 - The sample depth of a 16-bit frame in a PNG sequence, which traps here.
+- The quantization tables behind a quality: the DQT segments of a JPEG written at 0, 0.1, 0.5, 1 and
+  without a quality.
+- A null in place of the TIFF, JFIF or Exif dictionary of an image added from a source, and what a
+  source's GPS, XMP and camera entries become.
 
 The item that brings the area to the target adds and changes no probe, so these points stay open for a
 probe item. Until the oracle answers them, what the writer does there is its own choice (above) and
