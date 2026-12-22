@@ -267,7 +267,7 @@ enum BlendOperation: Int32, CaseIterable {
         }
     }
 
-    private func component(_ d: Double, _ s: Double) -> Double {
+    func component(_ d: Double, _ s: Double) -> Double {
         switch self {
         case .multiply: return d * s
         case .screen: return d + s - d * s

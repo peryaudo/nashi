@@ -6,7 +6,7 @@ transparency layers. The compositing is implemented in `Sources/CoreGraphics` (`
 `BitmapContext.swift`).
 Documentation statements are own-words summaries of the cited pages.
 
-State of this memo (2026-12-22): oracle goldens exist for 401 public probes. The observations below cite the public golden names in `conformance/goldens/CoreGraphics/BlendModes/` unless another area is named.
+State of this memo (2026-12-22): oracle goldens exist for 412 public probes. The observations below cite the public golden names in `conformance/goldens/CoreGraphics/BlendModes/` unless another area is named.
 
 The public golden `bounded_group_composite` records identical samples for a layer
 bounded by a rectangle and a layer under an equivalent outer clip, with copy mode
@@ -611,23 +611,41 @@ the byte, and so do the separable modes on gray.
 **Images on gray.** The `gray_layer_image_` probes draw one-pixel images directly
 and in a layer on gray bitmaps without alpha, with alpha and with skipped alpha.
 An RGB image records the gray that the same color converts to
-(`CGColor.converted(to:)`), and composites by the fill's rules, the nonseparable
-gray-alpha rule included. Two groups of records differ from that (Nashi's values
-fail there):
+(`CGColor.converted(to:)`) and composites by the fill's rules, except under
+destinationAtop, below.
 
-- destinationAtop on a gray bitmap with alpha records bytes, such as color above
-  alpha, that no rule here explains;
-- colorDodge and colorBurn at a half-covered pixel differ by 2 or 3 bytes.
+**Gray byte arithmetic.** `gray_every_mode_`, `gray_edge_eighths_` and
+`gray_layer_image_` agree within one byte with the following, on bytes, every
+quotient truncated. A pixel's coverage `c` is the covered fraction times 255,
+truncated (223, 191, ... 31 for left edges at 1/8 to 7/8).
 
-**Gray fills under every mode.** `gray_every_mode_opaque_` and
-`gray_every_mode_alpha_` agree with the color formulas and coverage rules except:
+- clear, copy, sourceIn, sourceOut, destinationIn and destinationAtop compose the
+  whole source, then take `D (255 - c) / 255 + R c / 255`.
+- The other modes first scale the source: `S c / 255`, rounded down on a bitmap
+  with an alpha byte and up on one without.
+- A separable mode records `(S (255 - Da) + D (255 - Sa) + B Sa Da) / 255`, `B`
+  the blend of the unpremultiplied grays, and alpha `(255 Sa + 255 Da - Sa Da) / 255`.
+  colorBurn's `B` is not limited below; the sum is.
+- With an alpha byte, hardLight takes its darkening half for `2 S <= Sa + 1`,
+  where a sum of 256 records 0.
 
-- on a gray bitmap with alpha, plusDarker, plusLighter, colorBurn and exclusion
-  record other values (color above alpha, an alpha near `1 - Sa Da`);
-- some half-covered pixels differ by 2 bytes or more: multiply and sourceIn over
-  half alpha, colorDodge with and without alpha, hardLight.
+**Wrapping fills on gray with alpha.** Fills of a premultiplied gray bitmap under
+plusDarker, plusLighter, colorBurn and exclusion (`gray_alpha_full_range_`,
+`gray_every_mode_alpha_`, `gray_edge_eighths_colorBurn`) use, for both source
+bytes, the low byte of `S c` in place of the covered source: a wholly covered
+source is negated modulo 256. Call these `n` and `m`. A zero `m` leaves the
+pixel; over a transparent one `n, m` are stored. Otherwise plusLighter adds and
+limits to 255; plusDarker records alpha `a = min(255, m + Da)` and gray
+`(a - min(255, ((m - n) & 255) + Da - D)) & 255`; exclusion records
+`n + D - 2 n D / 255` and colorBurn the separable formula, both with alpha
+`m + Da - m Da / 255`, rounded to nearest. Layer ends under these modes, and
+image draws, do not wrap. plusDarker, plusLighter and exclusion are observed at
+full and half coverage, colorBurn at every eighth.
 
-No rule is derived from these: two color pairs per mode do not determine one.
+**destinationAtop images on gray with alpha.** `gray_image_destinationAtop_`
+probes, direct and in a layer, record for gray and alpha alike
+`R = -(D Sa + S (255 - Da)) & 255`, then `-(D (255 - c) + R c) & 255`. A tiled
+draw composites by the ordinary formula (`gray_layer_image_compositing`).
 
 **Alpha-only bitmaps.** `alpha_only_compositing`, `alpha_only_separable` and
 `alpha_only_nonseparable` record the stored byte, within one byte of: for
@@ -697,19 +715,6 @@ tiled one gives what a transparent source gives under the alpha-only rule, 0
 for clear, sourceIn, sourceOut, destinationIn and destinationAtop, and `D` for
 the other modes.
 
-## Awaiting goldens
-
-These public probes have no golden yet.
-
-- `gray_alpha_full_range_plusDarker`, `_plusLighter`, `_colorBurn` and `_exclusion` fill and end
-  layers over destination and source grays and alphas including 0 and 1, on gray bitmaps with
-  alpha, with a half-covered column. They are to determine the rule of those modes there.
-- `gray_image_destinationAtop_direct` and `_layer` draw one-pixel premultiplied gray images over
-  a range of destination and source bytes, at a whole and a half-covered pixel.
-- `gray_edge_eighths_multiply`, `_sourceIn`, `_colorDodge`, `_colorBurn` and `_hardLight` record
-  the edge column of fills and one-pixel images whose left edge is 1/8 to 7/8 of a pixel in, on
-  gray bitmaps with and without alpha. They are to fix the byte arithmetic of partial coverage.
-
 ## How the probes record
 
 As in `CoreGraphics/BitmapContext`: RGBA, 8 bits, device RGB, `premultipliedLast` unless the probe is
@@ -751,8 +756,13 @@ Unspecified: confirm with a probe. Each point names the inputs that would settle
   RGB images, 16-bit RGB images without a 16-bit byte order, and images of other component depths
   end the process as unimplemented under modes other than normal and copy; the
   `alpha_only_layer_words_` drawing with each would settle them.
-- **Scaled images under quality none.** Nashi draws whole enlargements on device axes, on the
-  pixel grid or of a one-pixel image; other mappings end the process as unimplemented.
+- **Gray wrapping and byte cases without a golden.** Fills under the four wrapping modes inside a
+  layer, on a premultiplied-first gray bitmap, and (all but colorBurn) at coverages other than half;
+  destinationAtop of an image of several pixels. Nashi wraps only direct fills of premultiplied-last
+  bitmaps. The `gray_alpha_full_range_` drawing inside a layer and at eighth-pixel edges would
+  settle them.
+- **Scaled images under quality none.** Nashi draws enlargements on device axes, of whole factors on
+  the pixel grid or of a one-pixel image; other mappings end the process as unimplemented.
   See [ImageDrawing](ImageDrawing.md#not-probed).
 - **Other context formats.** Whether the modes blend the stored components of the context's own
   color space, or convert to RGB and back. Pair V, opaque and at (Da, Sa) = (0.5, 0.6), in a gray,

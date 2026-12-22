@@ -1,16 +1,7 @@
 <!-- SPDX-License-Identifier: Apache-2.0 -->
 # CoreGraphics/BlendModes gaps
 
-The area is judged on the Nashi target. Five public probes are left failing, on gray bitmaps:
-
-- `gray_every_mode_alpha_compositing` and `gray_every_mode_alpha_separable`: plusDarker,
-  plusLighter, colorBurn and exclusion over a gray bitmap with alpha follow no derived rule, and
-  some half-covered pixels differ by 2 bytes or more.
-- `gray_every_mode_opaque_separable`: colorDodge at a half-covered pixel.
-- `gray_layer_image_compositing`: images under destinationAtop on a gray bitmap with alpha.
-- `gray_layer_image_separable`: colorDodge and colorBurn at a half-covered pixel.
-
-Each waits for goldens that determine the rule (the memo's "Not probed").
+The area is judged on the Nashi target, and no public probe is left failing.
 
 Behavior that no golden covers is listed under "Not probed" in the
 [spec memo](../../spec/CoreGraphics/BlendModes.md#not-probed). On an alpha-only bitmap, an image

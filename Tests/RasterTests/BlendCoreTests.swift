@@ -240,6 +240,31 @@ final class BlendCoreTests: XCTestCase {
         }
     }
 
+    func testGrayByteArithmetic() {
+        func pixel(_ gray: Double, _ alpha: Double) -> BlendPixel { BlendPixel(gray, gray, gray, alpha) / 255 }
+        // A wholly covered wrapping fill negates the source modulo 256.
+        assertPixel(BlendOperation.plusLighter.compositeWrappedGrayFill(
+            source: pixel(0, 64), destination: pixel(0, 0), coverage: 255), pixel(0, 192), "wrap")
+        assertPixel(BlendOperation.plusLighter.compositeWrappedGrayFill(
+            source: pixel(13, 64), destination: pixel(0, 0), coverage: 127), pixel(115, 192), "half wrap")
+        // Hard light one level past the middle wraps only with an alpha byte.
+        assertPixel(BlendOperation.hardLight.compositeGray(
+            source: pixel(128, 255), destination: pixel(255, 255), coverage: 255, hasAlphaByte: true),
+            pixel(0, 255), "hard light with alpha")
+        assertPixel(BlendOperation.hardLight.compositeGray(
+            source: pixel(128, 255), destination: pixel(255, 255), coverage: 255, hasAlphaByte: false),
+            pixel(255, 255), "hard light without alpha")
+        // The covered source rounds up without an alpha byte.
+        assertPixel(BlendOperation.normal.compositeGray(
+            source: pixel(54, 153), destination: pixel(0, 0), coverage: 127, hasAlphaByte: true),
+            pixel(26, 76), "rounded down")
+        assertPixel(BlendOperation.normal.compositeGray(
+            source: pixel(54, 153), destination: pixel(0, 0), coverage: 127, hasAlphaByte: false),
+            pixel(27, 77), "rounded up")
+        assertPixel(BlendOperation.compositeWrappedDestinationAtop(
+            source: pixel(38, 153), destination: pixel(0, 64), coverage: 255), pixel(166, 153), "destination atop")
+    }
+
     func testPartlyCoveredAlphaOnlyImagePixels() {
         // BlendModes/alpha_only_layer_coverage_image_ probes, "red low" over
         // destination byte 64: the half-covered and inner bytes of an untiled

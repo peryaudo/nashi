@@ -319,6 +319,9 @@ public final class CGContext: Hashable {
     // own result under the nonseparable modes.
     private func composesGrayAlpha(_ mode: BlendOperation) -> Bool { mode.isNonseparable && bitsPerPixel == 16 }
 
+    // A gray bitmap and its layers composite in their own byte arithmetic.
+    private var drawsGray: Bool { alphaInfo != .alphaOnly && colorSpace?.model == .monochrome && bitsPerComponent == 8 }
+
     private var drawingSkipsAlpha: Bool { drawingAlphaInfo == .noneSkipLast || drawingAlphaInfo == .noneSkipFirst }
 
     // The destination pixel at `offset` as premultiplied RGBA, and its store.
@@ -418,7 +421,8 @@ public final class CGContext: Hashable {
         }
         let mode = clear ? .copy : blendOperation
         let alpha = clear ? 0 : paint.alpha * state.alpha
-        if mode != .normal && mode != .copy {
+        // A layer on a gray bitmap truncates covered pixels under every mode.
+        if mode != .normal && mode != .copy || drawsGray && !layers.isEmpty {
             let skips = drawingSkipsAlpha
             guard let mode = skips ? mode.onSkippedAlpha : mode else { return }
             func byte(_ value: CGFloat) -> Double { Double((value * alpha * 255).rounded()) / 255 }
@@ -440,6 +444,13 @@ public final class CGContext: Hashable {
                         if composesGrayAlpha(mode) {
                             return BlendOperation.compositeNonseparableGrayAlpha(
                                 source: source, destination: $0, coverage: Double(amount) / 255)
+                        }
+                        if drawsGray && !mode.isNonseparable {
+                            if mode.wrapsGrayAlphaFill && layers.isEmpty && alphaInfo == .premultipliedLast {
+                                return mode.compositeWrappedGrayFill(source: source, destination: $0, coverage: amount)
+                            }
+                            return mode.compositeGray(source: source, destination: $0, coverage: amount,
+                                                      hasAlphaByte: bitsPerPixel == 16)
                         }
                         return mode.composite(source: source, destination: $0, coverage: Double(amount) / 255, levels: 255)
                     }
@@ -697,6 +708,10 @@ public final class CGContext: Hashable {
                         }
                         if composesGrayAlpha(mode) {
                             return BlendOperation.compositeNonseparableGrayAlpha(source: group, destination: $0, coverage: 1)
+                        }
+                        if drawsGray && !mode.isNonseparable {
+                            return mode.compositeGray(clippedSource: group, destination: $0, coverage: coverage,
+                                                      hasAlphaByte: bitsPerPixel == 16)
                         }
                         return mode.composite(clippedSource: group, destination: $0,
                                        coverage: Double(coverage) / 255, levels: 255)
