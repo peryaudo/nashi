@@ -631,6 +631,15 @@ plus modes and `D + v (1 - D)` for the separable and nonseparable modes. `v` is
 both this pixel's red component and about `A` squared, so these samples do not
 say which it is. Nashi ends the process as unimplemented here.
 
+## Awaiting goldens
+
+These public probes have no golden yet.
+
+- `alpha_only_layer_pixels_separable`, `alpha_only_layer_pixels_nonseparable` and
+  `alpha_only_layer_pixels_compositing` repeat the `alpha_only_layer_image_` drawing, tiled and
+  untiled, with the premultiplied pixels (20,200,30,204), (200,20,30,204) and (20,30,40,102).
+  They separate which image value reaches the result.
+
 ## How the probes record
 
 As in `CoreGraphics/BitmapContext`: RGBA, 8 bits, device RGB, `premultipliedLast` unless the probe is
@@ -667,9 +676,6 @@ mode each, the tiled image draw, the group under a partly covering clip and a gr
 
 Unspecified: confirm with a probe. Each point names the inputs that would settle it.
 
-- **Which image values reach an alpha-only layer.** One pixel cannot separate its red, gray and
-  alpha. The `alpha_only_layer_image_` drawing with the pixels (20,200,30,204), (200,20,30,204)
-  and (20,30,40,102), tiled and untiled, would settle it.
 - **The other separable and Porter-Duff modes on gray bitmaps.** Nashi applies the color
   formulas to the gray component as observed for multiply, difference and sourceIn. The
   `gray_multiply` operands under the remaining modes would settle them.
