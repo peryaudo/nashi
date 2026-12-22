@@ -598,6 +598,17 @@ destinationAtop and xor, the color formula with the destination byte as `D`,
 `Da = 1`, and the source alpha as `S`; 0 for clear; and the alpha of the color
 composite for the separable, nonseparable and plus modes.
 
+## Awaiting goldens
+
+These public probes have no golden yet. Each name ends in `separable`, `nonseparable` or
+`compositing`, and together they cover every mode but normal and copy on an alpha-only context.
+
+- `alpha_only_layer_inside_` draws under the mode inside a transparency layer and
+  `alpha_only_layer_end_` ends a layer under it, with the drawing of `gray_layer_inside_hue` and
+  `gray_layer_end_hue`. Nashi ends the process as unimplemented in these cases.
+- `alpha_only_coverage_` fills a band with a half-covered column directly. Nashi uses each mode's
+  coverage rule there.
+
 ## How the probes record
 
 As in `CoreGraphics/BitmapContext`: RGBA, 8 bits, device RGB, `premultipliedLast` unless the probe is
@@ -634,11 +645,6 @@ mode each, the tiled image draw, the group under a partly covering clip and a gr
 
 Unspecified: confirm with a probe. Each point names the inputs that would settle it.
 
-- **Layers and partial coverage on alpha-only bitmaps.** Modes other than normal and copy end
-  the process as unimplemented when drawn inside a layer or ending one there. At a partly
-  covered pixel Nashi uses each mode's coverage rule. The `gray_layer_inside_hue` and
-  `gray_layer_end_hue` drawing and a half-covered column, in an alpha-only context under each
-  mode, would settle them.
 - **The other separable and Porter-Duff modes on gray bitmaps.** Nashi applies the color
   formulas to the gray component as observed for multiply, difference and sourceIn. The
   `gray_multiply` operands under the remaining modes would settle them.
