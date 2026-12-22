@@ -212,10 +212,10 @@ A toolbar button that appears once the field is on screen also shrinks the image
 `list_all_features_rows_present`, with the button from the start, keeps the larger one. The target follows this for the first button of a large-title root.
 
 The `launch` step of `apps/clean-architecture-swiftui/recorded-trees.json` records the smaller image. The app shows its toolbar button from a
-permission state that arrives on its own, so the recording agrees with a button that appears after the field. On the target that state has
-arrived before the list does, so the app's field keeps the larger image there. With the button first, the rule below also
-gives the larger image for rows that arrive with the list. The order in an app of the same structure is recorded under
-"The launch of a list that is loaded, written and then queried".
+permission state that arrives on its own. On the target that state has arrived before the list does, so the app's field keeps the larger image
+there, and the rule below gives the larger image for rows that arrive with the list too. An app of the same structure, recorded under
+"The launch of a list that is loaded, written and then queried", shows that under the UI test runner the button also comes before the list, so
+a button that appears after the field does not explain the recording there.
 
 ### A button seen before the list arrives
 
