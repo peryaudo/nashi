@@ -657,6 +657,122 @@ UIApplicationMain(CommandLine.argc, CommandLine.unsafeArgv, nil, NSStringFromCla
             finally:
                 os.kill(pid, signal.SIGTERM)
 
+    def test_presented_search_layout(self):
+        with tempfile.TemporaryDirectory(prefix="nashi-search-presented-") as scratch:
+            package = self.make_package(scratch)
+            (package / "Sources/MinimalApp/main.swift").write_text(r"""// SPDX-License-Identifier: Apache-2.0
+import Foundation
+import Glibc
+import UIKit
+import SwiftUI
+
+struct Root: View {
+    @State var query = ""
+    var body: some View {
+        NavigationStack {
+            List(["Plum", "Quince", "Medlar"].filter { query.isEmpty || $0.contains(query) }, id: \.self) {
+                Text($0)
+            }
+            .navigationTitle("Orchard")
+            .searchable(text: $query)
+            .toolbar { ToolbarItem { Button(action: {}, label: { Text("Sort") }) } }
+        }
+    }
+}
+
+class ReportTarget: UIView {}
+class OrchardDelegate: UIResponder, UIApplicationDelegate {
+    var window: UIWindow?
+    @objc func report() {
+        func fields(in view: UIView) -> [UISearchTextField] {
+            (view as? UISearchTextField).map { [$0] } ?? view.subviews.flatMap { fields(in: $0) }
+        }
+        guard let window, let field = fields(in: window).first else { return }
+        let drawn = field.subviews.contains { ($0 as? UILabel)?.layer.contents != nil }
+        let reading = "report:\(field.text ?? "")|\(field.isFirstResponder)|\(drawn)\n"
+        _ = reading.withCString { Glibc.write(1, $0, reading.utf8.count) }
+    }
+    func application(_ application: UIApplication, didFinishLaunchingWithOptions options: [UIApplication.LaunchOptionsKey: Any]?) -> Bool {
+        let window = UIWindow(frame: UIScreen.main.bounds)
+        window.rootViewController = UIHostingController(rootView: Root())
+        self.window = window
+        window.makeKeyAndVisible()
+        let target = ReportTarget(frame: CGRect(x: 4, y: 4, width: 40, height: 20))
+        target.addGestureRecognizer(UITapGestureRecognizer(target: self, action: #selector(report)))
+        window.addSubview(target)
+        return true
+    }
+}
+UIApplicationMain(CommandLine.argc, CommandLine.unsafeArgv, nil, NSStringFromClass(OrchardDelegate.self))
+""")
+
+            def command(*arguments):
+                result = subprocess.run([REPOSITORY / "nashi", *arguments, "--json"], cwd=package,
+                                        capture_output=True, text=True, timeout=120)
+                self.assertEqual(result.returncode, 0, result.stderr)
+                return json.loads(result.stdout)
+
+            command("build")
+            session = command("run")["session"]
+            directory = package / ".nashi/sessions" / session
+            pid = int((directory / "pid").read_text())
+
+            def nodes(node, shown=1.0):
+                yield node, shown
+                below = 0.0 if node["isHidden"] else shown * node["alpha"]
+                for child in node["children"]:
+                    yield from nodes(child, below)
+
+            def rounded(node):
+                return [round(value, 1) for value in node["rootFrame"]]
+
+            def observe():
+                tree = command("tree")
+                all_nodes = list(nodes(tree))
+                rows = [(rounded(node), shown > 0) for node, shown in all_nodes
+                        if node["class"] == "UIView" and node["backgroundColor"] == [1.0, 1.0, 1.0, 1.0]
+                        and round(node["rootFrame"][2]) == 370]
+                titles = [node["text"]["string"] for node, shown in all_nodes
+                          if node["class"] == "UILabel" and node["text"]["string"] == "Orchard"]
+                frames = [rounded(node) for node, shown in all_nodes if shown > 0]
+                return rows, titles, frames
+
+            try:
+                rows, titles, frames = observe()
+                self.assertEqual(sorted(rows), [([16.0, 168.0, 370.0, 52.0], True), ([16.0, 220.0, 370.0, 52.0], True),
+                                        ([16.0, 272.0, 370.0, 52.0], True)])
+                self.assertEqual(titles, ["Orchard", "Orchard"])
+                self.assertNotIn([17.0, 484.0, 308.0, 38.0], frames)
+
+                command("tap", "117,822")
+                command("type", "Med")
+                rows, titles, frames = observe()
+                self.assertEqual([row for row in rows if row[1]], [([16.0, 97.0, 370.0, 52.0], True)])
+                self.assertEqual(sorted(row for row in rows if not row[1]),
+                                 [([16.0, 97.0, 370.0, 52.0], False), ([16.0, 149.0, 370.0, 52.0], False)])
+                self.assertEqual(titles, [])
+                # The close image, the clear image and the material under the field.
+                self.assertIn([354.7, 492.7, 22.7, 21.3], frames)
+                self.assertIn([290.7, 493.7, 19.7, 19.0], frames)
+                self.assertIn([0.0, 414.2, 402.0, 189.6], frames)
+                carets = [frame for frame in frames if frame[1:] == [492.0, 2.0, 22.0]]
+                self.assertEqual(len(carets), 1)
+                self.assertGreater(carets[0][0], 58.3)
+                self.assertLess(carets[0][0], 120)
+                command("tap", "24,14")
+                self.assertIn("report:Med|true|true", (directory / "output.log").read_text().splitlines())
+
+                command("tap", "366,503")
+                rows, titles, frames = observe()
+                self.assertEqual(sorted(rows), [([16.0, 168.0, 370.0, 52.0], True), ([16.0, 220.0, 370.0, 52.0], True),
+                                        ([16.0, 272.0, 370.0, 52.0], True)])
+                self.assertEqual(titles, ["Orchard", "Orchard"])
+                self.assertNotIn([354.7, 492.7, 22.7, 21.3], frames)
+                command("tap", "24,14")
+                self.assertIn("report:|false|false", (directory / "output.log").read_text().splitlines())
+            finally:
+                os.kill(pid, signal.SIGTERM)
+
     def test_running_app_tree_matches_oracle(self):
         fixture = HERE / "fixtures/001797679586372-f1a257b6.json"
         comparator = runpy.run_path(str(REPOSITORY / "tools/comparator/compare.py"))

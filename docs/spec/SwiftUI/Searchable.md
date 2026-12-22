@@ -154,6 +154,26 @@ The target-only `BuildTests.test_searchable_session_typing` checks these outcome
 The `LocalizedStringResource` overload is not declared; see the gaps file. Compile probes for the new entries are named in `api-docs/SwiftUI.json` under
 `SwiftUI/Searchable/` (`compile_DismissSearchAction`, `compile_environment_search`, `compile_searchable_prompts`).
 
+## Presented search
+
+What the screen shows while the field is focused is recorded by one oracle observation: the step `search` of `apps/clean-architecture-swiftui/recorded-trees.json` (a
+titled `List` with `searchable(text:)` in a `NavigationStack`, a toolbar item, 402 by 874 points; the field is tapped and a word typed). It is not a probe of this area.
+No documentation page read above gives this geometry. The target applies it to any focused search field of a hosted navigation screen:
+
+- P1. The navigation bar, both titles and the toolbar items are gone. The list's top inset is the safe area's 62 points, so an inset-grouped list without a header starts
+  35 points below it (y 97).
+- P2. The keyboard takes 335 points from the bottom of the window. The field's capsule is 48 points high, 12 points above the keyboard and 12 from the leading edge; a round
+  48-point close button follows it, 12 points apart and 12 from the trailing edge. The field is inset 5 points in the capsule. The list's bottom inset ends 10 points above
+  the capsule.
+- P3. The lower material region starts 64.8 points above the capsule, as at rest, and ends 64.8 points below the keyboard's top; its image starts 4.8 points into it and is
+  centred on its end. The upper material region is gone.
+- P4. The field holds the compact magnifier, a 2 by 22 insertion point after the text (text origin 124/3, y 8), two hidden selection ends at the text origin and an empty
+  anchor 3 points below the insertion point; the clear image keeps its place from the trailing edge.
+- P5. A hidden bar with one 45-point button lies below the screen. What it is for is unknown.
+- P6. A row removed by the filter keeps its cell, hidden. This also shows in `SwiftUI/SystemFont/search_transition_binding_update`, without a presented search.
+
+The close button calls the dismissal of D9 (clear the text, resign the field), which [isSearching] describes for the user's cancel.
+
 ## Oracle answers
 
 The public goldens in Searchable record the following answers.
@@ -206,5 +226,7 @@ The six isolated body-count probes were subsequently discarded under ADR-0075 an
 - Typed text, focus by touch, the cancel button and `dismissSearch` during interaction: the oracle's host app cannot drive them (U1–U5 only on the target).
 - A binding whose setter rewrites the value it receives (for example to upper case) so that the field and the state may keep feeding each other; at most the probes the first
   review round holds, named in the gaps file.
+- Presented search on another screen size or orientation, without a `NavigationStack`, or with a list long enough to scroll: the recorded tree of P1–P5 settles one screen.
+  A probe would need to focus the field, which the oracle's host app cannot; an app scenario with those inputs would settle them.
 - Very long text, text with newlines, and non-printing characters; other screen sizes and orientations; iPad and Mac layouts.
 - The intermediate preference values during the list shell and row appearances in the revised `state_on_appear` sequence, as distinct from its recorded event-log snapshots. The probe set is closed.

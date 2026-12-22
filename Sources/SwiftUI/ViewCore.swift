@@ -1739,7 +1739,7 @@ private final class UnresolvedBlurLayer: CALayer {
         guard hit === self else { return hit }
         for region in engine.searchInputRegions.reversed() {
             if let input = region.hitTest(region.convert(point, from: self), with: event),
-               input is NavigationSearchFieldContent {
+               input is NavigationSearchFieldContent || input is NavigationSearchCloseButton {
                 return input
             }
         }
@@ -2536,6 +2536,7 @@ extension Section: LayoutView where Parent: View, Content: View, Footer: View {
     var hasHadRows = false
     var emptyUnderField: Int?
     var renderedScrollRevision = 0
+    var presentsSearch = false
 
     override var adjustedContentInset: UIEdgeInsets { insets }
 
@@ -2579,8 +2580,8 @@ extension Section: LayoutView where Parent: View, Content: View, Footer: View {
 }
 
 // Material drawing is pending. Preserve the resting list edge-effect view geometry.
-@MainActor private func addNavigationMaterial(to parent: UIView, height: CGFloat, atBottom: Bool, includesImage: Bool) {
-    let region = ListDecoration(frame: CGRect(x: 0, y: atBottom ? parent.bounds.height - height : 0,
+@MainActor private func addNavigationMaterial(to parent: UIView, height: CGFloat, atBottom: Bool, includesImage: Bool, top: CGFloat? = nil) {
+    let region = ListDecoration(frame: CGRect(x: 0, y: top ?? (atBottom ? parent.bounds.height - height : 0),
                                                width: parent.bounds.width, height: height))
     region.alpha = 0
     region.isUserInteractionEnabled = false
@@ -2590,7 +2591,8 @@ extension Section: LayoutView where Parent: View, Content: View, Footer: View {
     overlay.alpha = 0
     overlay.backgroundColor = .black
     region.addSubview(overlay)
-    let imageHeight: CGFloat = atBottom ? 272 : 332
+    // The lower image starts 4.8 points into its region and is centred on the region's end.
+    let imageHeight: CGFloat = atBottom ? 2 * (height - 4.8) : 332
     let imageCenter = atBottom ? height : 0
     let imageFrame = CGRect(x: -120, y: imageCenter - imageHeight / 2,
                             width: region.bounds.width + 240, height: imageHeight)
@@ -2654,7 +2656,13 @@ internal nonisolated struct ListLayoutView<Content: View>: View, LayoutView {
             engine.listContainers.append(wrapper)
             wrapper.addSubview(scroll)
             scroll.frame = wrapper.bounds
+            let presentsSearch = engine.navigationScreen?.search?.session.active == true
+            // A list at its top stays there when presenting or ending search moves the top inset.
+            let followsTop = scroll.hasLaidOut && scroll.presentsSearch != presentsSearch
+                && scroll.contentOffset.y == -scroll.insets.top
+            scroll.presentsSearch = presentsSearch
             scroll.insets = UIEdgeInsets(top: top, left: 0, bottom: bottom, right: 0)
+            if followsTop { scroll.contentOffset = CGPoint(x: 0, y: -top) }
             if engine.navigationScreen?.defersSearchRowPresentation == true && !scroll.hasLaidOut {
                 engine.invalidate()
                 return [:]
@@ -2885,6 +2893,8 @@ internal nonisolated struct ListLayoutView<Content: View>: View, LayoutView {
             let rtl = environment.layoutDirection == .rightToLeft
             @MainActor func render(_ cell: ListCell, header: Bool) {
                 let container = decoration(cell.frame, on: scroll)
+                // A removed row keeps its cell, hidden (search_transition_binding_update).
+                container.isHidden = cell.layout.rowIdentity.map(removedIDs.contains) ?? false
                 if !header {
                     let backing = decoration(container.bounds, on: container)
                     let white = UIView(frame: backing.bounds)
@@ -2918,6 +2928,7 @@ internal nonisolated struct ListLayoutView<Content: View>: View, LayoutView {
                     merge(&preferences, values)
                 }
             }
+            var removedIDs: Set<ObjectIdentifier> = []
             let activeIDs = Set(rows.compactMap { $0.layout.rowIdentity })
             let dataIDs = Set(scroll.dataRowOrder)
             let removed = scroll.mountedRowOrder.filter { !dataIDs.contains($0) && !activeIDs.contains($0) }
@@ -2925,6 +2936,7 @@ internal nonisolated struct ListLayoutView<Content: View>: View, LayoutView {
             for id in removed.prefix(newBackings) { scroll.backingFrames.removeValue(forKey: id) }
             for id in removed.dropFirst(newBackings) {
                 if let frame = scroll.backingFrames[id] {
+                    removedIDs.insert(id)
                     rows.append(ListCell(layout: ViewLayout(rowIdentity: id), frame: frame, content: .zero))
                 }
             }
@@ -2987,7 +2999,7 @@ internal nonisolated struct ListLayoutView<Content: View>: View, LayoutView {
             }
             merge(&ordered, preferences)
             preferences = ordered
-            if let region = engine.navigationRegion, engine.navigationMount?.bar.superview != nil {
+            if let region = engine.navigationRegion, engine.navigationMount?.bar.superview != nil || presentsSearch {
                 let material = ListDecoration(frame: scroll.bounds)
                 material.isUserInteractionEnabled = false
                 scroll.addSubview(material)
@@ -2998,9 +3010,15 @@ internal nonisolated struct ListLayoutView<Content: View>: View, LayoutView {
                 let shortListImage = region.title != nil && (isFirstScreen
                     ? engine.navigationScreen?.hasToolbarItem == true
                     : scroll.installedUnderExpandedTitle)
-                addNavigationMaterial(to: material, height: 170.8, atBottom: false, includesImage: scrollable || shortListImage)
+                if !presentsSearch {
+                    addNavigationMaterial(to: material, height: 170.8, atBottom: false, includesImage: scrollable || shortListImage)
+                }
                 if engine.navigationScreen?.search != nil {
-                    addNavigationMaterial(to: material, height: region.insets.bottom + 54.8, atBottom: true, includesImage: true)
+                    // The region starts 64.8 points above the field's capsule. At rest it ends with
+                    // the screen; under a presented field it ends 64.8 points below the keyboard's top.
+                    let top = viewport.height - region.insets.bottom - 54.8
+                    let height = presentsSearch ? NavigationSearchView.presentedSpan + 2 * 64.8 : region.insets.bottom + 54.8
+                    addNavigationMaterial(to: material, height: height, atBottom: true, includesImage: true, top: top)
                 }
             }
             if scroll.refreshAction != nil {
@@ -3568,6 +3586,8 @@ private struct NavigationScreenIdentity: Hashable {
 }
 @MainActor private final class NavigationSearchRegion: UIView {
     let capsule = NavigationSearchView(frame: .zero)
+    private var closeButton: NavigationSearchCloseButton?
+    private var offscreenBar: NavigationSearchOffscreenBar?
 
     override init(frame: CGRect) {
         super.init(frame: frame)
@@ -3577,9 +3597,140 @@ private struct NavigationScreenIdentity: Hashable {
     required init?(coder: NSCoder) { nashiUnimplemented("NavigationSearchRegion.init(coder:)") }
 
     func configure(_ search: SearchConfiguration, turnsCompact: Bool) {
-        capsule.frame = CGRect(x: NavigationSearchView.edgeMargin, y: NavigationSearchView.topMargin,
-                               width: max(0, bounds.width - 2 * NavigationSearchView.edgeMargin), height: NavigationSearchView.height)
+        let presented = search.session.active
+        let margin = presented ? NavigationSearchView.presentedMargin : NavigationSearchView.edgeMargin
+        let closeSpan = presented ? NavigationSearchView.presentedMargin + NavigationSearchView.height : 0
+        capsule.frame = CGRect(x: margin, y: NavigationSearchView.topMargin,
+                               width: max(0, bounds.width - 2 * margin - closeSpan), height: NavigationSearchView.height)
         capsule.configure(search, turnsCompact: turnsCompact)
+        guard presented else {
+            closeButton?.superview?.removeFromSuperview()
+            closeButton = nil
+            offscreenBar?.removeFromSuperview()
+            offscreenBar = nil
+            return
+        }
+        // The recorded presented tree keeps a hidden bar with one button below the screen.
+        if offscreenBar == nil {
+            let bar = NavigationSearchOffscreenBar(frame: .zero)
+            insertSubview(bar, at: 0)
+            offscreenBar = bar
+        }
+        offscreenBar?.frame = CGRect(x: 16, y: bounds.height, width: max(0, bounds.width - 32), height: 54)
+        offscreenBar?.button.frame = CGRect(x: max(0, bounds.width - 32) - 45, y: 5, width: 45, height: 45)
+        if closeButton == nil {
+            let circle = NavigationSearchCloseCapsule(frame: .zero)
+            circle.backgroundColor = .white
+            circle.layer.cornerRadius = NavigationSearchView.height / 2
+            let button = NavigationSearchCloseButton(frame: CGRect(x: 5, y: 5, width: 38, height: 38))
+            circle.addSubview(button)
+            addSubview(circle)
+            closeButton = button
+        }
+        closeButton?.session = search.session
+        closeButton?.superview?.frame = CGRect(x: bounds.width - NavigationSearchView.presentedMargin - NavigationSearchView.height,
+                                               y: NavigationSearchView.topMargin,
+                                               width: NavigationSearchView.height, height: NavigationSearchView.height)
+    }
+}
+
+@MainActor private final class NavigationSearchOffscreenBar: UIView {
+    let button = UIView(frame: .zero)
+
+    override init(frame: CGRect) {
+        super.init(frame: frame)
+        isHidden = true
+        button.addSubview(UIImageView(frame: CGRect(x: CGFloat(34) / 3, y: CGFloat(35) / 3, width: CGFloat(67) / 3, height: 21)))
+        addSubview(button)
+    }
+
+    required init?(coder: NSCoder) { nashiUnimplemented("NavigationSearchOffscreenBar.init(coder:)") }
+}
+
+@MainActor private final class NavigationSearchCloseCapsule: UIView {}
+
+// One end of a collapsed selection: a bar and its knob, both hidden.
+@MainActor private final class NavigationSearchSelectionHandle: UIView {
+    override init(frame: CGRect) {
+        super.init(frame: frame)
+        isHidden = true
+        let color = UIColor(red: 20 / 255, green: 111 / 255, blue: 225 / 255, alpha: 1)
+        let bar = UIView(frame: CGRect(x: 0, y: 0, width: 2, height: 0))
+        let knob = UIView(frame: CGRect(x: -7.25, y: -13.5, width: 16.5, height: 16.5))
+        knob.layer.cornerRadius = 8.25
+        for view in [bar, knob] {
+            view.backgroundColor = color
+            view.tintColor = color
+            addSubview(view)
+        }
+    }
+
+    required init?(coder: NSCoder) { nashiUnimplemented("NavigationSearchSelectionHandle.init(coder:)") }
+}
+
+@MainActor private final class NavigationSearchCloseButton: UIView {
+    weak var session: SearchSession?
+    private let imageView = UIImageView(frame: CGRect(x: CGFloat(23) / 3, y: CGFloat(26) / 3,
+                                                      width: CGFloat(68) / 3, height: CGFloat(64) / 3))
+
+    override init(frame: CGRect) {
+        super.init(frame: frame)
+        imageView.image = Self.closeImage()
+        imageView.isUserInteractionEnabled = false
+        addSubview(imageView)
+    }
+
+    required init?(coder: NSCoder) { nashiUnimplemented("NavigationSearchCloseButton.init(coder:)") }
+
+    override func touchesEnded(_ touches: Set<UITouch>, with event: UIEvent?) {
+        if !touches.isEmpty { session?.dismiss() }
+    }
+
+    private static func closeImage() -> UIImage? {
+        // A cross drawn locally at the recorded image's extent.
+        guard let context = CGContext(data: nil, width: 68, height: 64, bitsPerComponent: 8, bytesPerRow: 0,
+                                      space: CGColorSpaceCreateDeviceRGB(), bitmapInfo: CGImageAlphaInfo.premultipliedLast.rawValue) else { return nil }
+        context.scaleBy(x: 3, y: 3)
+        context.setFillColor(gray: 0, alpha: 1)
+        for (start, end) in [(CGPoint(x: 4, y: 3), CGPoint(x: 18, y: 17)), (CGPoint(x: 18, y: 3), CGPoint(x: 4, y: 17))] {
+            context.move(to: CGPoint(x: start.x, y: start.y + 1))
+            context.addLine(to: CGPoint(x: start.x + (end.x > start.x ? 1 : -1), y: start.y))
+            context.addLine(to: CGPoint(x: end.x, y: end.y - 1))
+            context.addLine(to: CGPoint(x: end.x - (end.x > start.x ? 1 : -1), y: end.y))
+            context.closePath()
+            context.fillPath()
+        }
+        guard let image = context.makeImage() else { return nil }
+        return UIImage(cgImage: image, scale: 3, orientation: .up)
+    }
+}
+
+// What a focused search field adds: the insertion point, the two ends of a collapsed selection
+// and an empty anchor below the insertion point (docs/spec/SwiftUI/Searchable.md, "Presented search").
+@MainActor private final class NavigationSearchEditingView: UIView {
+    private let caret = UIView(frame: .zero)
+    private let handles = [NavigationSearchSelectionHandle(frame: .zero), NavigationSearchSelectionHandle(frame: .zero)]
+    private let anchor = UIView(frame: .zero)
+
+    override init(frame: CGRect) {
+        super.init(frame: frame)
+        isUserInteractionEnabled = false
+        caret.backgroundColor = UIColor(red: 0, green: 136 / 255, blue: 1, alpha: 1)
+        addSubview(caret)
+        for handle in handles { addSubview(handle) }
+        let hidden = UIView(frame: .zero)
+        hidden.isHidden = true
+        anchor.addSubview(hidden)
+        addSubview(anchor)
+    }
+
+    required init?(coder: NSCoder) { nashiUnimplemented("NavigationSearchEditingView.init(coder:)") }
+
+    func place(textStart: CGFloat, textWidth: CGFloat) {
+        let end = textStart + textWidth
+        caret.frame = CGRect(x: end, y: 8, width: 2, height: 22)
+        for handle in handles { handle.frame = CGRect(x: textStart, y: 0, width: 0, height: 0) }
+        anchor.frame = CGRect(x: end + 1, y: 33, width: 0, height: 0)
     }
 }
 
@@ -3600,6 +3751,12 @@ private struct NavigationScreenIdentity: Hashable {
     static let edgeMargin: CGFloat = 28
     static let topMargin: CGFloat = 10
     static let additionalInset: CGFloat = 52
+    static let presentedMargin: CGFloat = 12
+    // The capsule and the gap between it and the keyboard under a presented search.
+    static let presentedSpan: CGFloat = height + presentedMargin
+    // Observed on the 402 by 874 point screen only.
+    static let keyboardHeight: CGFloat = 335
+    private static let textStart: CGFloat = 124 / 3
 
     private let field = NavigationSearchFieldContent(frame: .zero)
     private let icon = UIImageView(frame: .zero)
@@ -3607,6 +3764,7 @@ private struct NavigationScreenIdentity: Hashable {
     private var clearAccessory: NavigationSearchClearAccessory?
     private var previousQuery: String?
     private var usesCompactMagnifier = false
+    private var editing: NavigationSearchEditingView?
 
     override init(frame: CGRect) {
         super.init(frame: frame)
@@ -3641,8 +3799,8 @@ private struct NavigationScreenIdentity: Hashable {
         label.text = value.isEmpty ? search.prompt : value
         nashiSetSearchLabelShowsQuery(label, !value.isEmpty)
         field.frame = bounds.insetBy(dx: 5, dy: 5)
-        // The compact accessories also follow the first change of the query.
-        if let previousQuery, previousQuery != value { usesCompactMagnifier = true }
+        // The compact accessories also follow the first change of the query and a presented search.
+        if search.session.active || previousQuery.map({ $0 != value }) == true { usesCompactMagnifier = true }
         layoutMagnifier()
         if !value.isEmpty, clearAccessory == nil {
             let accessory = NavigationSearchClearAccessory(frame: .zero)
@@ -3665,6 +3823,24 @@ private struct NavigationScreenIdentity: Hashable {
         let trailing = clearAccessory?.frame.minX ?? field.bounds.width
         let width = min(max(0, trailing - 42), ceil(measured.width * scale) / scale)
         label.frame = CGRect(x: 42, y: 9, width: width, height: 61 / 3)
+        configureEditing(presented: search.session.active, value: value)
+    }
+
+    private func configureEditing(presented: Bool, value: String) {
+        guard presented else {
+            editing?.removeFromSuperview()
+            editing = nil
+            return
+        }
+        let view = editing ?? NavigationSearchEditingView(frame: .zero)
+        editing = view
+        if view.superview !== field, let index = field.subviews.firstIndex(of: label) {
+            field.insertSubview(view, at: index + 1)
+        }
+        view.frame = field.bounds
+        let scale = UIScreen.main.scale
+        let measured = (value as NSString).size(withAttributes: [.font: label.font!]).width
+        view.place(textStart: Self.textStart, textWidth: (measured * scale).rounded() / scale)
     }
 
     func useCompactMagnifier() {
@@ -4112,7 +4288,9 @@ internal nonisolated struct NavigationStackView<Root: View>: View, LayoutView {
         let hasBack = screens.count > 1
         let hasTitle = !(screen.title ?? "").isEmpty
         let largeTitle = screen.defersRootBar || (hasTitle && !(screens[0].title ?? "").isEmpty)
-        let barHeight: CGFloat = largeTitle ? 106 : (hasTitle || hasBack || !screen.toolbar.isEmpty || screen.search != nil ? 54 : 0)
+        // A presented search hides the bar and lifts the field above the keyboard.
+        let presentsSearch = screen.search?.session.active == true
+        let barHeight: CGFloat = presentsSearch ? 0 : largeTitle ? 106 : (hasTitle || hasBack || !screen.toolbar.isEmpty || screen.search != nil ? 54 : 0)
         let refreshRoot = !mount.didInstall && path != nil && (!screens[0].registrations.isEmpty || screens[0].hasLink || !mount.path.isEmpty)
         let layout = visible
         return ViewLayout(count: 1, sizing: { offer in
@@ -4132,7 +4310,11 @@ internal nonisolated struct NavigationStackView<Root: View>: View, LayoutView {
             let contentHeight = contentBottom - contentTop
             let clearance = barHeight > 0 ? min(contentHeight, max(0, (engine.inheritedEnvironment == nil ? 10 : 16) - top)) : 0
             let barFrame = CGRect(x: rect.minX, y: contentTop + clearance, width: rect.width, height: min(contentHeight - clearance, barHeight))
-            let searchInset = screen.search == nil ? 0 : NavigationSearchView.additionalInset
+            var searchInset = screen.search == nil ? 0 : NavigationSearchView.additionalInset
+            if presentsSearch, let window = engine.host?.window {
+                let fieldTop = window.bounds.maxY - NavigationSearchView.keyboardHeight - NavigationSearchView.presentedSpan
+                searchInset = max(searchInset, contentBottom - (fieldTop - NavigationSearchView.topMargin))
+            }
             let region = CGRect(x: rect.minX, y: barFrame.maxY, width: rect.width, height: max(0, contentBottom - barFrame.maxY - searchInset))
             let oldDrawingView = engine.drawingView
             let oldRegion = engine.navigationRegion
@@ -4140,10 +4322,10 @@ internal nonisolated struct NavigationStackView<Root: View>: View, LayoutView {
             let oldScreen = engine.navigationScreen
             engine.navigationMount = mount
             defer { engine.navigationMount = oldMount; engine.navigationScreen = oldScreen }
-            let scrollingTitle = largeTitle && layout.isScrollingList ? screen.title : nil
+            let scrollingTitle = largeTitle && !presentsSearch && layout.isScrollingList ? screen.title : nil
             let priorRegion = mount.screenGeometry[screenKeys.last!]?.safeRegion
             let replacesNonScrollingTitle = scrollingTitle != nil && priorRegion?.hasLargeTitle == true && priorRegion?.title == nil
-            let visibleRegion = NavigationRegion(frame: frame, insets: UIEdgeInsets(top: top + clearance + barFrame.height, left: 0, bottom: bottom + searchInset, right: 0), hasLargeTitle: largeTitle, title: scrollingTitle, replacesNonScrollingTitle: replacesNonScrollingTitle)
+            let visibleRegion = NavigationRegion(frame: frame, insets: UIEdgeInsets(top: top + clearance + barFrame.height, left: 0, bottom: bottom + searchInset, right: 0), hasLargeTitle: largeTitle && !presentsSearch, title: scrollingTitle, replacesNonScrollingTitle: replacesNonScrollingTitle)
             engine.navigationRegion = visibleRegion
             if let host = engine.host, let owner = engine.controller, !HiddenLayout.active {
                 let staysOnScreen = mount.visibleScreen == screenKeys.last

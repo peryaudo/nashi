@@ -5,6 +5,22 @@ The behavior this area covers is in [the memo](../../spec/SwiftUI/Searchable.md)
 what the field and the content show then. The field at rest is in [SearchableField](SearchableField.md). The following is not covered. "Declared" means the name exists on the
 target and traps when used; otherwise it has no declaration. Pages read 2026-12-20 under https://developer.apple.com/documentation/swiftui; the page `search` lists them.
 
+## Presented search (the step `search` of the first app's scenario)
+
+The target applies P1–P6 of the memo. `tools/app-scenario clean-architecture-swiftui --steps 1` still reports these for the step `search`:
+
+- Text widths of the replacement font: the insertion point is at x 118 and the anchor below it at x 119; the recording has 115.333 and 116.333.
+- The vertical scroll indicator of the hidden track: the recording has it 229 points high at y 237, the target 7 points at y 459. Neither the goldens nor the one recorded
+  tree give the rule for its length under a presented search, so the resting rule is kept. A recording of presented search with lists of several lengths would settle it.
+- The image of the hidden button below the screen (P5) has layer position (11.167, 10.5) in the recording, against a frame at (11.333, 11.667); the target's position is
+  the frame's centre. What that image draws is unknown; the target shows no image there.
+- The `accessibility` entries the comparison names for the overlay controls.
+- The overlay controls, which already differ in the step `launch`. The keyboard also moves them in the recording (by 301 points: the safe area's bottom becomes the
+  keyboard's 335 points). The target has no keyboard safe area for content, here or for any other focused field, so their positions differ by that shift as well.
+
+Not verified: keyboard height, capsule margins and material span on another screen size or orientation; the drawing of the close cross, the insertion point's blink and
+the material; editing views of a `UITextField` outside search (none are added); `searchable` without a navigation stack; scrolling a presented list.
+
 ## Not verified against the oracle
 
 - Text typed into the field through `nashi type`, focus by a tap, and `dismissSearch` while the user interacts (memo U1–U5). The oracle's host app cannot focus the field or
@@ -28,7 +44,7 @@ target and traps when used; otherwise it has no declaration. Pages read 2026-12-
 - `searchable(text:isPresented:placement:prompt:)`: presenting and dismissing search from a `Bool` binding.
 - `onSubmit(of: .search)` and submission of the query; `searchPresentationToolbarBehavior(_:)`, `SearchPresentationToolbarBehavior`, the find navigator
   (`findNavigator(isPresented:)`, `findDisabled(_:)`, `replaceDisabled(_:)`, `FindContext`).
-- The cancel button, the keyboard, the clear-image tap action and the layout of the active field (where the capsule moves while focused). The resting clear-image geometry is modeled from the SystemFont transitions.
+- The keyboard itself (nothing is drawn in its place) and the clear-image tap action. The resting clear-image geometry is modeled from the SystemFont transitions.
 - Search in a `NavigationSplitView`, in a `TabView`'s search tab, on iPad and Mac.
 
 ## Feedback and degenerate input

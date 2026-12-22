@@ -15,7 +15,12 @@ private func nashiFillGlyphOutlines(_ context: CGContext, _ commands: [(UInt8, [
 @MainActor
 @objc(UILabel)
 open class UILabel: UIView {
-    private let drawingColor: UIColor?
+    fileprivate var drawingColor: UIColor? {
+        didSet {
+            if drawingColor == nil { layer.contents = nil }
+            setNeedsLayout()
+        }
+    }
     internal var isNavigationTitle = false
     internal override var accessibilityDefaults: AccessibilityDefaults {
         return AccessibilityDefaults(isElement: text?.isEmpty == false, label: text,
@@ -93,7 +98,9 @@ internal func nashiMakeSearchLabel(_ frame: CGRect) -> UILabel {
 @usableFromInline
 @MainActor
 internal func nashiSetSearchLabelShowsQuery(_ label: UILabel, _ showsQuery: Bool) {
-    (label as? SearchPlaceholderLabel)?.showsQuery = showsQuery
+    guard let label = label as? SearchPlaceholderLabel, label.showsQuery != showsQuery else { return }
+    label.showsQuery = showsQuery
+    label.drawingColor = showsQuery ? .label : nil
 }
 
 @_silgen_name("_NashiMakeRefreshStatusLabel")
