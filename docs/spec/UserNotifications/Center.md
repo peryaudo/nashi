@@ -89,7 +89,8 @@ return and nothing else here uses, `UNNotificationSetting`, `UNAlertStyle`, `UNS
   whether the callback runs before or after the call returns: the two events are on different threads and nothing
   orders them, so the answer depends on scheduling. `handler_not_synchronous` asks instead whether the call returns
   without waiting for the callback: the callback waits, for a bounded time, for a gate that the caller opens only
-  after the call has returned, and the probe records whether the callback finished and found the gate opened.
+  after the call has returned. It records that the callback finished and found the gate opened, so the call returns
+  without waiting for it.
   `handler_order` records callback order 0, 1, 2 for three successive calls.
 - Q4. `fresh_settings` records all fifteen properties: authorization is `notDetermined`, alert style is `none`,
   previews are `always`, and `providesAppNotificationSettings` is false. All eleven notification settings are
@@ -105,8 +106,9 @@ return and nothing else here uses, `UNNotificationSetting`, `UNAlertStyle`, `UNS
   `zz_request_z_empty_timing` records only the completion's arrival and thread, which do not use the authorization
   status, so the probe neither reads nor records it: the oracle's device was once found authorized (status 2),
   and a golden that records the status holds what the device had stored.
-  `zz_request_z_empty_not_synchronous` asks, with the same gate as `handler_not_synchronous`, whether the empty
-  request returns without waiting for its completion; it reads and records no status either.
+  `zz_request_z_empty_not_synchronous`, with the same gate as `handler_not_synchronous`, records that the
+  completion finished and found the gate opened: the empty request returns without waiting for it. It reads and
+  records no status either.
 - Q8. `authorization_status_raw_cases` gives 0 through 4 in order: notDetermined, denied, authorized, provisional, ephemeral.
   `notification_setting_raw_cases`, `alert_style_raw_cases` and `show_previews_setting_raw_cases` give 0 through 2 in
   the case order in their respective declarations. The corresponding four `*_raw_init` probes record preservation
@@ -146,8 +148,7 @@ return and nothing else here uses, `UNNotificationSetting`, `UNAlertStyle`, `UNS
 
 ### Probe coverage
 
-The public probes cover Q1–Q9, with goldens for all but `handler_not_synchronous` and
-`zz_request_z_empty_not_synchronous`, which await an oracle run.
+The public probes and goldens cover Q1–Q9.
 Both settings forms record the properties individually; a separate probe compares settings object identity,
 equality and hashes. The holdout covers shared-object identity, delegate replacement and clearing, callback order,
 settings equality, numeric raw-value initialization and option combinations.
