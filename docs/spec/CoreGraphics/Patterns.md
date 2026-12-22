@@ -384,6 +384,8 @@ Inferred from the observations above; only what they show is established.
   step of 10.4. In `noDistortion` the cell keeps its size and each position is rounded.
 - The lattice of one paint is composited as one group with the pattern's and the context's alpha,
   clip and blend mode (U29, U35, U37).
+  The group is first multiplied by the coverage of the painted shape and of the clip, so partly
+  covered pixels are antialiased as under a solid fill.
 - A stencil's cell starts in the stencil color (U31, U40); the line width of the painting context
   reaches the cell (U37); a pattern set inside a cell takes the cell's space as its default space (U41).
 

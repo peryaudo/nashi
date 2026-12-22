@@ -75,6 +75,38 @@ for (space, alpha, name) in [(CGColorSpaceCreateDeviceRGB(), CGImageAlphaInfo.pr
     check(pixels(tiled) == pixels(solid), "\(name) bitmap")
 }
 
+// Partly covered pixels, of a shape and of a clip, are antialiased as under a
+// solid fill, within the rounding of compositing.
+for (space, name) in [(CGColorSpaceCreateDeviceRGB(), "rgb"), (CGColorSpaceCreateDeviceGray(), "gray")] {
+    for (mode, modeName) in [(CGBlendMode.normal, "normal"), (.copy, "copy")] {
+        for alpha in [CGFloat(1), 0.5] {
+            func draw(_ c: CGContext, patterned: Bool) {
+                c.setFillColor(red: 0.1, green: 0.3, blue: 0.8, alpha: 1)
+                c.fill(whole)
+                c.addEllipse(in: CGRect(x: 1.5, y: 1.5, width: 29, height: 29))
+                c.clip()
+                c.setBlendMode(mode)
+                if patterned {
+                    c.setFillColorSpace(CGColorSpace(patternBaseSpace: nil)!)
+                    c.setFillPattern(pattern(), colorComponents: [alpha])
+                } else {
+                    c.setFillColor(red: 0.9, green: 0.2, blue: 0.1, alpha: alpha)
+                }
+                c.fill(CGRect(x: 0.25, y: 3.5, width: 20.5, height: 17.25))
+                c.move(to: CGPoint(x: 2, y: 30))
+                c.addLine(to: CGPoint(x: 31, y: 11.5))
+                c.addLine(to: CGPoint(x: 25, y: 31))
+                c.fillPath()
+            }
+            let tiled = context(space), solid = context(space)
+            draw(tiled, patterned: true)
+            draw(solid, patterned: false)
+            let worst = zip(pixels(tiled), pixels(solid)).map { abs(Int($0) - Int($1)) }.max()!
+            check(worst <= 1, "\(name) \(modeName) \(alpha) antialiasing differs by \(worst)")
+        }
+    }
+}
+
 // A NaN component is clamped to zero, as NaN color components are.
 let invisible = context()
 paint(invisible, pattern(), alpha: .nan)

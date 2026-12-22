@@ -174,6 +174,16 @@ extension CGContext {
         // The half-float bitmap composites no group.
         guard storedBitsPerComponent == 8 else { nashiUnimplemented(api) }
         guard let group = patternGroup(pattern, paint: paint, api: api) else { return }
+        // Drawing into a layer is clipped as it is drawn, and ending the layer
+        // counts on that: the group gets the shape's and the clip's coverage.
+        let bytes = group.assumingMemoryBound(to: UInt8.self)
+        for index in coverage.indices {
+            let amount = Self.coverageProduct(coverage[index], state.clip?[index] ?? 255)
+            guard amount != 255 else { continue }
+            for channel in index * 4..<index * 4 + 4 {
+                bytes[channel] = Self.coverageProduct(bytes[channel], amount)
+            }
+        }
         saveGState()
         state.alpha *= paint.alpha
         layers.append(TransparencyLayer(storage: group, mask: coverage))

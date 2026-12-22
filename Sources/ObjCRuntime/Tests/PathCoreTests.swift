@@ -25,7 +25,7 @@ final class PathCoreTests: FrameworkTestCase {
         let target = try frameworks()
         let programs = URL(fileURLWithPath: #filePath).deletingLastPathComponent().appendingPathComponent("Programs")
         let program = try target.program("Patterns", in: programs)
-        try expectChecks(12, of: program)
+        try expectChecks(20, of: program)
         try expectUnimplemented("CGPatternCallbacks.drawPattern", of: program, reaching: "capturing-draw")
         try expectUnimplemented("CGPatternCallbacks.releaseInfo", of: program, reaching: "capturing-release")
         for argument in ["nan-bounds", "infinite-bounds", "nan-matrix", "nan-step", "infinite-step",
