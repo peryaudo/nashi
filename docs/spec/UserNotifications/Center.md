@@ -85,7 +85,9 @@ return and nothing else here uses, `UNNotificationSetting`, `UNAlertStyle`, `UNS
 - Q1. `current_identity` and `current_background` record identity and equality on repeated calls and on a background thread.
 - Q2. `a_delegate_initial`, `delegate_assignment`, `delegate_clear` and `delegate_weak` record an initially nil delegate,
   identity after assignment, nil after clearing, and release followed by nil when the last strong reference goes away.
-- Q3. `handler_timing` records that the settings callback runs after the call returns and off the main thread.
+- Q3. `handler_timing` records that the settings callback arrives and runs off the main thread. It does not record
+  whether the callback runs before or after the call returns: the two events are on different threads and nothing
+  orders them, so the answer depends on scheduling.
   `handler_order` records callback order 0, 1, 2 for three successive calls.
 - Q4. `fresh_settings` records all fifteen properties: authorization is `notDetermined`, alert style is `none`,
   previews are `always`, and `providesAppNotificationSettings` is false. All eleven notification settings are
@@ -98,8 +100,8 @@ return and nothing else here uses, `UNNotificationSetting`, `UNAlertStyle`, `UNS
   the fresh state and answered within the bounded wait with false and no error. Settings also answered,
   and authorization remained `notDetermined`. Thus the empty request is answered independently of a person's
   authorization decision, unlike the nonempty request in Q6. D6 does not describe this empty-options outcome.
-  `zz_request_z_empty_timing` records that the empty-options completion answered after the call returned and off
-  the main thread, with the caller on the main thread.
+  `zz_request_z_empty_timing` records that the empty-options completion arrives and runs off the main thread,
+  with the caller on the main thread. As in Q3, its order against the call's return is not recorded.
 - Q8. `authorization_status_raw_cases` gives 0 through 4 in order: notDetermined, denied, authorized, provisional, ephemeral.
   `notification_setting_raw_cases`, `alert_style_raw_cases` and `show_previews_setting_raw_cases` give 0 through 2 in
   the case order in their respective declarations. The corresponding four `*_raw_init` probes record preservation
@@ -126,7 +128,8 @@ return and nothing else here uses, `UNNotificationSetting`, `UNAlertStyle`, `UNS
   to avoid asking from an already answered state. The Q7 outcome goldens establish that an empty request leaves
   authorization undetermined, so the timing probe can also ask it safely from that state.
 - A prompt may stay on the screen over the host, and may make the application inactive for the probes that follow in the same
-  launch. The total bounded run-loop waits in Q6 and Q7 are less than one second. No probe reads
+  launch. The run-loop waits in `zz_request_z_empty_timing` end when the callback arrives; their ten-second bounds
+  are reached only if it does not. The other waits in Q6 and Q7 total less than one second. No probe reads
   the application's state or takes a screenshot after a request. Whether a prompt is shown cannot be read through a public
   API of the app, so it is not recorded.
 - The pending task of Q6 outlives its probe. It must not touch the recorder after the probe has returned: it writes to a box under

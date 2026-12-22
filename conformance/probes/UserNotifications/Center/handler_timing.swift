@@ -24,16 +24,15 @@ private final class Box<Value: Sendable>: @unchecked Sendable {
 
 @MainActor
 func probe_UserNotifications_Center_handler_timing(_ r: Recorder) {
-    let state = Box((returned: false, beforeReturn: Optional<Bool>.none, mainThread: Optional<Bool>.none))
+    let state = Box((answered: false, mainThread: Optional<Bool>.none))
     UNUserNotificationCenter.current().getNotificationSettings { _ in
         state.update {
-            $0.beforeReturn = !$0.returned
+            $0.answered = true
             $0.mainThread = Thread.isMainThread
         }
     }
-    state.update { $0.returned = true }
-    ProbeRunLoop.run(until: { state.read().beforeReturn != nil }, timeout: 0.5)
+    ProbeRunLoop.run(until: { state.read().answered }, timeout: 10)
     let value = state.read()
-    r.record("beforeReturn", value.beforeReturn)
+    r.record("answered", value.answered)
     r.record("mainThread", value.mainThread)
 }
