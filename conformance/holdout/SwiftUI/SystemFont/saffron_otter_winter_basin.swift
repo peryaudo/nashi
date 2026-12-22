@@ -174,7 +174,7 @@ func probe_SwiftUI_SystemFont_saffron_otter_winter_basin(_ r: Recorder) {
         Section {
             Text(verbatim: "One").measured("first")
         } header: {
-            Text(verbatim: title).font(.title2).foregroundStyle(.blue).measured("textHeader")
+            Text(verbatim: title).font(.title2).foregroundStyle(Color(UIColor(red: 0.1, green: 0.35, blue: 0.8, alpha: 1))).measured("textHeader")
         }
     }
     .listStyle(PlainListStyle())
@@ -197,5 +197,5 @@ func probe_SwiftUI_SystemFont_saffron_otter_winter_basin(_ r: Recorder) {
         header(r, prefix + "TextHeader", view, frames, after: "first", before: "second", safeTop: safeTop, dark: false)
     }
     observe(r, "listFont", sections.font(.title2), dark: false, height: 360, read: read)
-    observe(r, "listColor", sections.foregroundStyle(.blue), dark: false, height: 360, read: read)
+    observe(r, "listColor", sections.foregroundStyle(Color(UIColor(red: 0.1, green: 0.35, blue: 0.8, alpha: 1))), dark: false, height: 360, read: read)
 }
