@@ -2,8 +2,7 @@
 # ImageIO/ImageSource
 
 The public probes that do not pass on the target, by what they wait for. PNG and JPEG
-property dictionaries (memo U50–U56) match their goldens, apart from the incremental
-records below.
+property dictionaries (memo U50–U56) match their goldens.
 
 ## Reflected class names
 
@@ -77,17 +76,17 @@ memo's Not probed list and the probe sources. Each needs a new probe.
 
 ## Update through a data provider
 
-Open: `CGImageSourceUpdateDataProvider(_:_:_:)` is not declared on the target, so only
-`CGImageSourceUpdateData` feeds an incremental source and app source that uses the other
-does not compile. It waits for an `api-docs` entry and its compile probe
-(`tools/api-docs-check` asks for both), and for a behavior probe.
+`CGImageSourceUpdateDataProvider(_:_:_:)` stays undeclared on the target: it is outside the
+item `ImageIO/ThumbnailsAndIncremental`. Only `CGImageSourceUpdateData` feeds an
+incremental source, and app source that uses the other does not compile. It waits for an
+`api-docs` entry and its compile probe (`tools/api-docs-check` asks for both), and for a
+behavior probe.
 
-Its behavior is not verified against the oracle. The item's goal speaks of "the update
-functions" but adds no probe, so whether to take this member up, despite the 2026-12-18
-scope note below, is for the planner. The behavior probe would feed an incremental PNG
-and JPEG source a `CGDataProvider(data:)` of half the file with final false, then of the
-whole file with final true, and also call it on a source that is not incremental. After
-each call it records type, count, both statuses, FileSize and whether an image comes back.
+Its behavior is not verified against the oracle. The behavior probe would feed an
+incremental PNG and JPEG source a `CGDataProvider(data:)` of half the file with final
+false, then of the whole file with final true, and also call it on a source that is not
+incremental. After each call it records type, count, both statuses, FileSize and whether
+an image comes back.
 
 ## Further specification scope
 
