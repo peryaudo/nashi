@@ -1197,6 +1197,12 @@ private struct SafeArea {
     private var colorLayers: [CALayer] = []
     private var indicatorViews: [IndicatorContainer] = []
     fileprivate var listContainers: [UIView] = []
+    /// Tells the list drawn under `point` of the window of a touch; its rows are drawn outside its scroll view.
+    fileprivate func touchList(at point: CGPoint) {
+        for container in listContainers {
+            for case let list as ListScrollContainer in container.subviews { list.touched(at: point) }
+        }
+    }
     fileprivate var isBuildingList = false
     fileprivate var isDiscoveringListRows = false
     fileprivate var isMeasuringListRow = false
@@ -1872,6 +1878,7 @@ private final class UnresolvedBlurLayer: CALayer {
     override func touchesBegan(_ touches: Set<UITouch>, with event: UIEvent?) {
         guard let touch = touches.first else { return }
         let point = touch.location(in: window)
+        engine.touchList(at: point)
         dragging = engine.dragRegions.first { $0.thumb.contains(point) }
         if let dragging { dragging.editing(true); return }
         pressed = engine.tapRegions.first { $0.contains(point) }
@@ -2717,6 +2724,14 @@ extension Section: LayoutView where Parent: View, Content: View, Footer: View {
             || last.overflows && !now.overflows {
             updateIndicator(for: contentOffset)
         }
+    }
+
+    /// S31: a touch in the part of the list that nothing insets gives fitting content's indicator its length.
+    func touched(at point: CGPoint) {
+        guard !contentOverflows,
+              bounds.inset(by: insets).contains(convert(point, from: window)) else { return }
+        updateIndicator(for: contentOffset)
+        engine?.invalidate()
     }
 
     fileprivate func updateIndicator(for offset: CGPoint) {

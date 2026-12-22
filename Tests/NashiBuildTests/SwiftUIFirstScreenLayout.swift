@@ -11,6 +11,12 @@ private struct Frames: PreferenceKey {
     }
 }
 
+private final class PlacedTouch: UITouch {
+    private let point: CGPoint
+    init(_ point: CGPoint) { self.point = point; super.init() }
+    override func location(in view: UIView?) -> CGPoint { point }
+}
+
 @MainActor private final class Measurements {
     var frames: [String: [CGRect]] = [:]
 }
@@ -35,6 +41,7 @@ private extension View {
         switchFillTransitions()
         collectionLinkText()
         fittingListIndicator()
+        touchedListIndicator()
     }
 
     private static func fittingListIndicator() {
@@ -54,6 +61,29 @@ private extension View {
             precondition(inset.bottom > 250)
             // Without a large title the track is padded by the insets, so the content alone has a share.
             precondition(length() == scroll().contentSize.height - 6)
+        }
+    }
+
+    private static func touchedListIndicator() {
+        mounted(NavigationStack { List { Text("Alder"); Text("Hazel") }.navigationTitle("Trees") }) { host, window in
+            let scroll = descendants(host.view, of: UIScrollView.self)[0]
+            @MainActor func length() -> CGFloat {
+                let marks = scroll.subviews.filter { $0.frame.width == 3 }
+                precondition(marks.count == 1)
+                return marks[0].frame.height
+            }
+            window.layoutIfNeeded()
+            precondition(length() == 7)
+            // A touch over the rows reaches the hosting view, which tells the list under it; one in
+            // the area a bar covers does not.
+            host.view.touchesBegan([PlacedTouch(CGPoint(x: 200, y: 20))], with: nil)
+            window.layoutIfNeeded()
+            precondition(length() == 7)
+            host.view.touchesBegan([PlacedTouch(CGPoint(x: 200, y: 400))], with: nil)
+            window.layoutIfNeeded()
+            let inset = scroll.adjustedContentInset
+            // A large title is 52 points of the top inset; the lower padding is at least 62.
+            precondition(length() == scroll.contentSize.height + 52 + inset.bottom - max(inset.bottom, 62) - 6)
         }
     }
 

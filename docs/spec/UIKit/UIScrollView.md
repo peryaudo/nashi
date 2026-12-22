@@ -297,13 +297,20 @@ Indicator length of content that fits
   its second scroll view included, is established by a probe.
 - The recorded trees `apps/clean-architecture-swiftui/recorded-trees.json` show 229 in step `search` and 139 in `back`,
   and 543 2/3 in `flag` and `close`, after a sheet opened by a tap in the list, where `indicator_sheet` shows no change.
-  The app `Tests/HiddenIndicatorApp` asks which of the touch and the presented sheet takes the new frame.
+- A touch takes the new frame, not the sheet (`Tests/HiddenIndicatorApp/recorded-trees.json`). A pushed large-title list
+  with fitting rows has a 24-point frame in step `push`, 234 1/3 in `touch`, after a tap on a row that does nothing, and
+  the same in `open` and `close`, around a sheet opened from the toolbar. Its root list shows 7 in `launch`.
 
 A list also takes a new frame when its content stops overflowing: step `search` of the app shows the length of the
 filtered content after the unfiltered list overflowed. With a large title and no search the list's track is padded by
 the top inset less the title's 52 points (step `flag` of the app).
 
-Not probed, and settled by the inputs named: the horizontal indicator of fitting content with track padding (a detached
+Not modeled: the 24 points of the recording app's step `push`; the model keeps 7 until a touch. No probe or goal step
+reads it.
+
+Not probed, and settled by the inputs named: a touch on a list whose content overflows, or on a plain scroll view whose
+content fits (a recorded tap in each), where the model takes no new frame; whether the frame is taken when the touch
+begins or ends (a recording that holds the touch down), where the model takes it at the start; the horizontal indicator of fitting content with track padding (a detached
 or windowed view with fitting width and horizontal safe-area padding), where the model applies the vertical rule; and a
 plain scroll view whose content starts or stops overflowing without an offset change (the S30 steps with heights above
 and below the viewport), where the model takes a new frame at layout.

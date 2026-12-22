@@ -242,6 +242,6 @@ reports 61/67 with one quarantined. Beside the four scrolling probes above, one 
 | `indicator_search` | Quarantined, without a golden. Its first recording counted two scroll views while the search is presented, the target has one, and what the second one is stays open, so none is made up. |
 | `indicator_sheet` | The probe names `NavigationBarItem.TitleDisplayMode` through `navigationBarTitleDisplayMode(.large)`, which the target does not declare. |
 
-A sheet opened by a tap in the list gives the covered list's indicator a new frame in the app's recorded trees (step
-`flag`), where `indicator_sheet` records none; the target gives 7 points until the recording of
-`Tests/HiddenIndicatorApp` tells which event does it.
+A touch in a list whose rows fit gives its indicator a new frame (`Tests/HiddenIndicatorApp/recorded-trees.json`,
+step `touch`). The same recording shows 24 points in step `push`, right after the list is pushed; the target keeps 7
+there until a touch.
