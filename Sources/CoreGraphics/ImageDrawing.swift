@@ -506,7 +506,9 @@ extension CGContext {
         // which needs the destination's byte order.
         var blend: BlendOperation?
         if state.blend != .normal && state.blend != .copy {
-            guard let operation = BlendOperation(rawValue: state.blend.rawValue) else {
+            // Whether the unused byte of a skip-alpha bitmap counts as alpha is not observed.
+            guard let operation = BlendOperation(rawValue: state.blend.rawValue),
+                  drawingAlphaInfo != .noneSkipFirst, drawingAlphaInfo != .noneSkipLast else {
                 nashiUnimplemented("CGContext.setBlendMode(_:)")
             }
             blend = operation

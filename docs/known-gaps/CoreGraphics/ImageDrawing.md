@@ -37,7 +37,13 @@ the spec memo.
 - Sample layouts without a probe: 8-bit little-endian 16-bit words, and byte
   orders that do not fit the component size.
 - Paths and transparency layers under blend modes other than `normal` and
-  `copy` (`CoreGraphics/BlendModes`); images draw under all named modes.
+  `copy` (`CoreGraphics/BlendModes`); images draw under all named modes into
+  bitmaps with an alpha component.
+- Images under blend modes other than `normal` and `copy` into `noneSkipFirst`
+  and `noneSkipLast` bitmaps. The `CoreGraphics/BlendModes` `*_no_alpha`
+  goldens fill over an opaque backdrop, so they do not show whether the unused
+  byte, 0 in a new bitmap, counts as destination alpha. Open, not verified
+  against the oracle (ADR-0276).
 - Drawing an image under a blend mode with an unnamed raw value. The
   `CoreGraphics/BlendModes` goldens `invalid_mode_*` record drawing as normal,
   but none of this area draws an image under one. Open, not verified against the
