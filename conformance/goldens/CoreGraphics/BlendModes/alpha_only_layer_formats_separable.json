@@ -1,0 +1,1988 @@
+{
+  "probe": "CoreGraphics/BlendModes/alpha_only_layer_formats_separable",
+  "records": [
+    {
+      "key": "multiply gray opaque destination 25 single",
+      "kind": "sample",
+      "value": [0.25098, 1.0]
+    },
+    {
+      "key": "multiply gray opaque destination 25 tiled",
+      "kind": "sample",
+      "value": [0.25098, 1.0]
+    },
+    {
+      "key": "multiply gray opaque destination 50 single",
+      "kind": "sample",
+      "value": [0.501961, 1.0]
+    },
+    {
+      "key": "multiply gray opaque destination 50 tiled",
+      "kind": "sample",
+      "value": [0.501961, 1.0]
+    },
+    {
+      "key": "multiply gray opaque destination 75 single",
+      "kind": "sample",
+      "value": [0.74902, 1.0]
+    },
+    {
+      "key": "multiply gray opaque destination 75 tiled",
+      "kind": "sample",
+      "value": [0.74902, 1.0]
+    },
+    {
+      "key": "screen gray opaque destination 25 single",
+      "kind": "sample",
+      "value": [0.25098, 1.0]
+    },
+    {
+      "key": "screen gray opaque destination 25 tiled",
+      "kind": "sample",
+      "value": [0.25098, 1.0]
+    },
+    {
+      "key": "screen gray opaque destination 50 single",
+      "kind": "sample",
+      "value": [0.501961, 1.0]
+    },
+    {
+      "key": "screen gray opaque destination 50 tiled",
+      "kind": "sample",
+      "value": [0.501961, 1.0]
+    },
+    {
+      "key": "screen gray opaque destination 75 single",
+      "kind": "sample",
+      "value": [0.74902, 1.0]
+    },
+    {
+      "key": "screen gray opaque destination 75 tiled",
+      "kind": "sample",
+      "value": [0.74902, 1.0]
+    },
+    {
+      "key": "overlay gray opaque destination 25 single",
+      "kind": "sample",
+      "value": [0.25098, 1.0]
+    },
+    {
+      "key": "overlay gray opaque destination 25 tiled",
+      "kind": "sample",
+      "value": [0.25098, 1.0]
+    },
+    {
+      "key": "overlay gray opaque destination 50 single",
+      "kind": "sample",
+      "value": [0.501961, 1.0]
+    },
+    {
+      "key": "overlay gray opaque destination 50 tiled",
+      "kind": "sample",
+      "value": [0.501961, 1.0]
+    },
+    {
+      "key": "overlay gray opaque destination 75 single",
+      "kind": "sample",
+      "value": [0.74902, 1.0]
+    },
+    {
+      "key": "overlay gray opaque destination 75 tiled",
+      "kind": "sample",
+      "value": [0.74902, 1.0]
+    },
+    {
+      "key": "darken gray opaque destination 25 single",
+      "kind": "sample",
+      "value": [0.25098, 1.0]
+    },
+    {
+      "key": "darken gray opaque destination 25 tiled",
+      "kind": "sample",
+      "value": [0.25098, 1.0]
+    },
+    {
+      "key": "darken gray opaque destination 50 single",
+      "kind": "sample",
+      "value": [0.501961, 1.0]
+    },
+    {
+      "key": "darken gray opaque destination 50 tiled",
+      "kind": "sample",
+      "value": [0.501961, 1.0]
+    },
+    {
+      "key": "darken gray opaque destination 75 single",
+      "kind": "sample",
+      "value": [0.74902, 1.0]
+    },
+    {
+      "key": "darken gray opaque destination 75 tiled",
+      "kind": "sample",
+      "value": [0.74902, 1.0]
+    },
+    {
+      "key": "lighten gray opaque destination 25 single",
+      "kind": "sample",
+      "value": [0.25098, 1.0]
+    },
+    {
+      "key": "lighten gray opaque destination 25 tiled",
+      "kind": "sample",
+      "value": [0.25098, 1.0]
+    },
+    {
+      "key": "lighten gray opaque destination 50 single",
+      "kind": "sample",
+      "value": [0.501961, 1.0]
+    },
+    {
+      "key": "lighten gray opaque destination 50 tiled",
+      "kind": "sample",
+      "value": [0.501961, 1.0]
+    },
+    {
+      "key": "lighten gray opaque destination 75 single",
+      "kind": "sample",
+      "value": [0.74902, 1.0]
+    },
+    {
+      "key": "lighten gray opaque destination 75 tiled",
+      "kind": "sample",
+      "value": [0.74902, 1.0]
+    },
+    {
+      "key": "colorDodge gray opaque destination 25 single",
+      "kind": "sample",
+      "value": [0.25098, 1.0]
+    },
+    {
+      "key": "colorDodge gray opaque destination 25 tiled",
+      "kind": "sample",
+      "value": [0.25098, 1.0]
+    },
+    {
+      "key": "colorDodge gray opaque destination 50 single",
+      "kind": "sample",
+      "value": [0.501961, 1.0]
+    },
+    {
+      "key": "colorDodge gray opaque destination 50 tiled",
+      "kind": "sample",
+      "value": [0.501961, 1.0]
+    },
+    {
+      "key": "colorDodge gray opaque destination 75 single",
+      "kind": "sample",
+      "value": [0.74902, 1.0]
+    },
+    {
+      "key": "colorDodge gray opaque destination 75 tiled",
+      "kind": "sample",
+      "value": [0.74902, 1.0]
+    },
+    {
+      "key": "colorBurn gray opaque destination 25 single",
+      "kind": "sample",
+      "value": [0.25098, 1.0]
+    },
+    {
+      "key": "colorBurn gray opaque destination 25 tiled",
+      "kind": "sample",
+      "value": [0.25098, 1.0]
+    },
+    {
+      "key": "colorBurn gray opaque destination 50 single",
+      "kind": "sample",
+      "value": [0.501961, 1.0]
+    },
+    {
+      "key": "colorBurn gray opaque destination 50 tiled",
+      "kind": "sample",
+      "value": [0.501961, 1.0]
+    },
+    {
+      "key": "colorBurn gray opaque destination 75 single",
+      "kind": "sample",
+      "value": [0.74902, 1.0]
+    },
+    {
+      "key": "colorBurn gray opaque destination 75 tiled",
+      "kind": "sample",
+      "value": [0.74902, 1.0]
+    },
+    {
+      "key": "softLight gray opaque destination 25 single",
+      "kind": "sample",
+      "value": [0.25098, 1.0]
+    },
+    {
+      "key": "softLight gray opaque destination 25 tiled",
+      "kind": "sample",
+      "value": [0.25098, 1.0]
+    },
+    {
+      "key": "softLight gray opaque destination 50 single",
+      "kind": "sample",
+      "value": [0.501961, 1.0]
+    },
+    {
+      "key": "softLight gray opaque destination 50 tiled",
+      "kind": "sample",
+      "value": [0.501961, 1.0]
+    },
+    {
+      "key": "softLight gray opaque destination 75 single",
+      "kind": "sample",
+      "value": [0.74902, 1.0]
+    },
+    {
+      "key": "softLight gray opaque destination 75 tiled",
+      "kind": "sample",
+      "value": [0.74902, 1.0]
+    },
+    {
+      "key": "hardLight gray opaque destination 25 single",
+      "kind": "sample",
+      "value": [0.25098, 1.0]
+    },
+    {
+      "key": "hardLight gray opaque destination 25 tiled",
+      "kind": "sample",
+      "value": [0.25098, 1.0]
+    },
+    {
+      "key": "hardLight gray opaque destination 50 single",
+      "kind": "sample",
+      "value": [0.501961, 1.0]
+    },
+    {
+      "key": "hardLight gray opaque destination 50 tiled",
+      "kind": "sample",
+      "value": [0.501961, 1.0]
+    },
+    {
+      "key": "hardLight gray opaque destination 75 single",
+      "kind": "sample",
+      "value": [0.74902, 1.0]
+    },
+    {
+      "key": "hardLight gray opaque destination 75 tiled",
+      "kind": "sample",
+      "value": [0.74902, 1.0]
+    },
+    {
+      "key": "difference gray opaque destination 25 single",
+      "kind": "sample",
+      "value": [0.25098, 1.0]
+    },
+    {
+      "key": "difference gray opaque destination 25 tiled",
+      "kind": "sample",
+      "value": [0.25098, 1.0]
+    },
+    {
+      "key": "difference gray opaque destination 50 single",
+      "kind": "sample",
+      "value": [0.501961, 1.0]
+    },
+    {
+      "key": "difference gray opaque destination 50 tiled",
+      "kind": "sample",
+      "value": [0.501961, 1.0]
+    },
+    {
+      "key": "difference gray opaque destination 75 single",
+      "kind": "sample",
+      "value": [0.74902, 1.0]
+    },
+    {
+      "key": "difference gray opaque destination 75 tiled",
+      "kind": "sample",
+      "value": [0.74902, 1.0]
+    },
+    {
+      "key": "exclusion gray opaque destination 25 single",
+      "kind": "sample",
+      "value": [0.25098, 1.0]
+    },
+    {
+      "key": "exclusion gray opaque destination 25 tiled",
+      "kind": "sample",
+      "value": [0.25098, 1.0]
+    },
+    {
+      "key": "exclusion gray opaque destination 50 single",
+      "kind": "sample",
+      "value": [0.501961, 1.0]
+    },
+    {
+      "key": "exclusion gray opaque destination 50 tiled",
+      "kind": "sample",
+      "value": [0.501961, 1.0]
+    },
+    {
+      "key": "exclusion gray opaque destination 75 single",
+      "kind": "sample",
+      "value": [0.74902, 1.0]
+    },
+    {
+      "key": "exclusion gray opaque destination 75 tiled",
+      "kind": "sample",
+      "value": [0.74902, 1.0]
+    },
+    {
+      "key": "multiply gray low destination 25 single",
+      "kind": "sample",
+      "value": [0.25098, 0.847059]
+    },
+    {
+      "key": "multiply gray low destination 25 tiled",
+      "kind": "sample",
+      "value": [0.25098, 0.8]
+    },
+    {
+      "key": "multiply gray low destination 50 single",
+      "kind": "sample",
+      "value": [0.501961, 0.898039]
+    },
+    {
+      "key": "multiply gray low destination 50 tiled",
+      "kind": "sample",
+      "value": [0.501961, 0.8]
+    },
+    {
+      "key": "multiply gray low destination 75 single",
+      "kind": "sample",
+      "value": [0.74902, 0.94902]
+    },
+    {
+      "key": "multiply gray low destination 75 tiled",
+      "kind": "sample",
+      "value": [0.74902, 0.8]
+    },
+    {
+      "key": "screen gray low destination 25 single",
+      "kind": "sample",
+      "value": [0.25098, 0.847059]
+    },
+    {
+      "key": "screen gray low destination 25 tiled",
+      "kind": "sample",
+      "value": [0.25098, 0.8]
+    },
+    {
+      "key": "screen gray low destination 50 single",
+      "kind": "sample",
+      "value": [0.501961, 0.898039]
+    },
+    {
+      "key": "screen gray low destination 50 tiled",
+      "kind": "sample",
+      "value": [0.501961, 0.8]
+    },
+    {
+      "key": "screen gray low destination 75 single",
+      "kind": "sample",
+      "value": [0.74902, 0.94902]
+    },
+    {
+      "key": "screen gray low destination 75 tiled",
+      "kind": "sample",
+      "value": [0.74902, 0.8]
+    },
+    {
+      "key": "overlay gray low destination 25 single",
+      "kind": "sample",
+      "value": [0.25098, 0.847059]
+    },
+    {
+      "key": "overlay gray low destination 25 tiled",
+      "kind": "sample",
+      "value": [0.25098, 0.8]
+    },
+    {
+      "key": "overlay gray low destination 50 single",
+      "kind": "sample",
+      "value": [0.501961, 0.898039]
+    },
+    {
+      "key": "overlay gray low destination 50 tiled",
+      "kind": "sample",
+      "value": [0.501961, 0.8]
+    },
+    {
+      "key": "overlay gray low destination 75 single",
+      "kind": "sample",
+      "value": [0.74902, 0.94902]
+    },
+    {
+      "key": "overlay gray low destination 75 tiled",
+      "kind": "sample",
+      "value": [0.74902, 0.8]
+    },
+    {
+      "key": "darken gray low destination 25 single",
+      "kind": "sample",
+      "value": [0.25098, 0.847059]
+    },
+    {
+      "key": "darken gray low destination 25 tiled",
+      "kind": "sample",
+      "value": [0.25098, 0.8]
+    },
+    {
+      "key": "darken gray low destination 50 single",
+      "kind": "sample",
+      "value": [0.501961, 0.898039]
+    },
+    {
+      "key": "darken gray low destination 50 tiled",
+      "kind": "sample",
+      "value": [0.501961, 0.8]
+    },
+    {
+      "key": "darken gray low destination 75 single",
+      "kind": "sample",
+      "value": [0.74902, 0.94902]
+    },
+    {
+      "key": "darken gray low destination 75 tiled",
+      "kind": "sample",
+      "value": [0.74902, 0.8]
+    },
+    {
+      "key": "lighten gray low destination 25 single",
+      "kind": "sample",
+      "value": [0.25098, 0.847059]
+    },
+    {
+      "key": "lighten gray low destination 25 tiled",
+      "kind": "sample",
+      "value": [0.25098, 0.8]
+    },
+    {
+      "key": "lighten gray low destination 50 single",
+      "kind": "sample",
+      "value": [0.501961, 0.898039]
+    },
+    {
+      "key": "lighten gray low destination 50 tiled",
+      "kind": "sample",
+      "value": [0.501961, 0.8]
+    },
+    {
+      "key": "lighten gray low destination 75 single",
+      "kind": "sample",
+      "value": [0.74902, 0.94902]
+    },
+    {
+      "key": "lighten gray low destination 75 tiled",
+      "kind": "sample",
+      "value": [0.74902, 0.8]
+    },
+    {
+      "key": "colorDodge gray low destination 25 single",
+      "kind": "sample",
+      "value": [0.25098, 0.847059]
+    },
+    {
+      "key": "colorDodge gray low destination 25 tiled",
+      "kind": "sample",
+      "value": [0.25098, 0.8]
+    },
+    {
+      "key": "colorDodge gray low destination 50 single",
+      "kind": "sample",
+      "value": [0.501961, 0.898039]
+    },
+    {
+      "key": "colorDodge gray low destination 50 tiled",
+      "kind": "sample",
+      "value": [0.501961, 0.8]
+    },
+    {
+      "key": "colorDodge gray low destination 75 single",
+      "kind": "sample",
+      "value": [0.74902, 0.94902]
+    },
+    {
+      "key": "colorDodge gray low destination 75 tiled",
+      "kind": "sample",
+      "value": [0.74902, 0.8]
+    },
+    {
+      "key": "colorBurn gray low destination 25 single",
+      "kind": "sample",
+      "value": [0.25098, 0.847059]
+    },
+    {
+      "key": "colorBurn gray low destination 25 tiled",
+      "kind": "sample",
+      "value": [0.25098, 0.8]
+    },
+    {
+      "key": "colorBurn gray low destination 50 single",
+      "kind": "sample",
+      "value": [0.501961, 0.898039]
+    },
+    {
+      "key": "colorBurn gray low destination 50 tiled",
+      "kind": "sample",
+      "value": [0.501961, 0.8]
+    },
+    {
+      "key": "colorBurn gray low destination 75 single",
+      "kind": "sample",
+      "value": [0.74902, 0.94902]
+    },
+    {
+      "key": "colorBurn gray low destination 75 tiled",
+      "kind": "sample",
+      "value": [0.74902, 0.8]
+    },
+    {
+      "key": "softLight gray low destination 25 single",
+      "kind": "sample",
+      "value": [0.25098, 0.847059]
+    },
+    {
+      "key": "softLight gray low destination 25 tiled",
+      "kind": "sample",
+      "value": [0.25098, 0.8]
+    },
+    {
+      "key": "softLight gray low destination 50 single",
+      "kind": "sample",
+      "value": [0.501961, 0.898039]
+    },
+    {
+      "key": "softLight gray low destination 50 tiled",
+      "kind": "sample",
+      "value": [0.501961, 0.8]
+    },
+    {
+      "key": "softLight gray low destination 75 single",
+      "kind": "sample",
+      "value": [0.74902, 0.94902]
+    },
+    {
+      "key": "softLight gray low destination 75 tiled",
+      "kind": "sample",
+      "value": [0.74902, 0.8]
+    },
+    {
+      "key": "hardLight gray low destination 25 single",
+      "kind": "sample",
+      "value": [0.25098, 0.847059]
+    },
+    {
+      "key": "hardLight gray low destination 25 tiled",
+      "kind": "sample",
+      "value": [0.25098, 0.8]
+    },
+    {
+      "key": "hardLight gray low destination 50 single",
+      "kind": "sample",
+      "value": [0.501961, 0.898039]
+    },
+    {
+      "key": "hardLight gray low destination 50 tiled",
+      "kind": "sample",
+      "value": [0.501961, 0.8]
+    },
+    {
+      "key": "hardLight gray low destination 75 single",
+      "kind": "sample",
+      "value": [0.74902, 0.94902]
+    },
+    {
+      "key": "hardLight gray low destination 75 tiled",
+      "kind": "sample",
+      "value": [0.74902, 0.8]
+    },
+    {
+      "key": "difference gray low destination 25 single",
+      "kind": "sample",
+      "value": [0.25098, 0.847059]
+    },
+    {
+      "key": "difference gray low destination 25 tiled",
+      "kind": "sample",
+      "value": [0.25098, 0.8]
+    },
+    {
+      "key": "difference gray low destination 50 single",
+      "kind": "sample",
+      "value": [0.501961, 0.898039]
+    },
+    {
+      "key": "difference gray low destination 50 tiled",
+      "kind": "sample",
+      "value": [0.501961, 0.8]
+    },
+    {
+      "key": "difference gray low destination 75 single",
+      "kind": "sample",
+      "value": [0.74902, 0.94902]
+    },
+    {
+      "key": "difference gray low destination 75 tiled",
+      "kind": "sample",
+      "value": [0.74902, 0.8]
+    },
+    {
+      "key": "exclusion gray low destination 25 single",
+      "kind": "sample",
+      "value": [0.25098, 0.847059]
+    },
+    {
+      "key": "exclusion gray low destination 25 tiled",
+      "kind": "sample",
+      "value": [0.25098, 0.8]
+    },
+    {
+      "key": "exclusion gray low destination 50 single",
+      "kind": "sample",
+      "value": [0.501961, 0.898039]
+    },
+    {
+      "key": "exclusion gray low destination 50 tiled",
+      "kind": "sample",
+      "value": [0.501961, 0.8]
+    },
+    {
+      "key": "exclusion gray low destination 75 single",
+      "kind": "sample",
+      "value": [0.74902, 0.94902]
+    },
+    {
+      "key": "exclusion gray low destination 75 tiled",
+      "kind": "sample",
+      "value": [0.74902, 0.8]
+    },
+    {
+      "key": "multiply gray high destination 25 single",
+      "kind": "sample",
+      "value": [0.25098, 0.847059]
+    },
+    {
+      "key": "multiply gray high destination 25 tiled",
+      "kind": "sample",
+      "value": [0.25098, 0.8]
+    },
+    {
+      "key": "multiply gray high destination 50 single",
+      "kind": "sample",
+      "value": [0.501961, 0.898039]
+    },
+    {
+      "key": "multiply gray high destination 50 tiled",
+      "kind": "sample",
+      "value": [0.501961, 0.8]
+    },
+    {
+      "key": "multiply gray high destination 75 single",
+      "kind": "sample",
+      "value": [0.74902, 0.94902]
+    },
+    {
+      "key": "multiply gray high destination 75 tiled",
+      "kind": "sample",
+      "value": [0.74902, 0.8]
+    },
+    {
+      "key": "screen gray high destination 25 single",
+      "kind": "sample",
+      "value": [0.25098, 0.847059]
+    },
+    {
+      "key": "screen gray high destination 25 tiled",
+      "kind": "sample",
+      "value": [0.25098, 0.8]
+    },
+    {
+      "key": "screen gray high destination 50 single",
+      "kind": "sample",
+      "value": [0.501961, 0.898039]
+    },
+    {
+      "key": "screen gray high destination 50 tiled",
+      "kind": "sample",
+      "value": [0.501961, 0.8]
+    },
+    {
+      "key": "screen gray high destination 75 single",
+      "kind": "sample",
+      "value": [0.74902, 0.94902]
+    },
+    {
+      "key": "screen gray high destination 75 tiled",
+      "kind": "sample",
+      "value": [0.74902, 0.8]
+    },
+    {
+      "key": "overlay gray high destination 25 single",
+      "kind": "sample",
+      "value": [0.25098, 0.847059]
+    },
+    {
+      "key": "overlay gray high destination 25 tiled",
+      "kind": "sample",
+      "value": [0.25098, 0.8]
+    },
+    {
+      "key": "overlay gray high destination 50 single",
+      "kind": "sample",
+      "value": [0.501961, 0.898039]
+    },
+    {
+      "key": "overlay gray high destination 50 tiled",
+      "kind": "sample",
+      "value": [0.501961, 0.8]
+    },
+    {
+      "key": "overlay gray high destination 75 single",
+      "kind": "sample",
+      "value": [0.74902, 0.94902]
+    },
+    {
+      "key": "overlay gray high destination 75 tiled",
+      "kind": "sample",
+      "value": [0.74902, 0.8]
+    },
+    {
+      "key": "darken gray high destination 25 single",
+      "kind": "sample",
+      "value": [0.25098, 0.847059]
+    },
+    {
+      "key": "darken gray high destination 25 tiled",
+      "kind": "sample",
+      "value": [0.25098, 0.8]
+    },
+    {
+      "key": "darken gray high destination 50 single",
+      "kind": "sample",
+      "value": [0.501961, 0.898039]
+    },
+    {
+      "key": "darken gray high destination 50 tiled",
+      "kind": "sample",
+      "value": [0.501961, 0.8]
+    },
+    {
+      "key": "darken gray high destination 75 single",
+      "kind": "sample",
+      "value": [0.74902, 0.94902]
+    },
+    {
+      "key": "darken gray high destination 75 tiled",
+      "kind": "sample",
+      "value": [0.74902, 0.8]
+    },
+    {
+      "key": "lighten gray high destination 25 single",
+      "kind": "sample",
+      "value": [0.25098, 0.847059]
+    },
+    {
+      "key": "lighten gray high destination 25 tiled",
+      "kind": "sample",
+      "value": [0.25098, 0.8]
+    },
+    {
+      "key": "lighten gray high destination 50 single",
+      "kind": "sample",
+      "value": [0.501961, 0.898039]
+    },
+    {
+      "key": "lighten gray high destination 50 tiled",
+      "kind": "sample",
+      "value": [0.501961, 0.8]
+    },
+    {
+      "key": "lighten gray high destination 75 single",
+      "kind": "sample",
+      "value": [0.74902, 0.94902]
+    },
+    {
+      "key": "lighten gray high destination 75 tiled",
+      "kind": "sample",
+      "value": [0.74902, 0.8]
+    },
+    {
+      "key": "colorDodge gray high destination 25 single",
+      "kind": "sample",
+      "value": [0.25098, 0.847059]
+    },
+    {
+      "key": "colorDodge gray high destination 25 tiled",
+      "kind": "sample",
+      "value": [0.25098, 0.8]
+    },
+    {
+      "key": "colorDodge gray high destination 50 single",
+      "kind": "sample",
+      "value": [0.501961, 0.898039]
+    },
+    {
+      "key": "colorDodge gray high destination 50 tiled",
+      "kind": "sample",
+      "value": [0.501961, 0.8]
+    },
+    {
+      "key": "colorDodge gray high destination 75 single",
+      "kind": "sample",
+      "value": [0.74902, 0.94902]
+    },
+    {
+      "key": "colorDodge gray high destination 75 tiled",
+      "kind": "sample",
+      "value": [0.74902, 0.8]
+    },
+    {
+      "key": "colorBurn gray high destination 25 single",
+      "kind": "sample",
+      "value": [0.25098, 0.847059]
+    },
+    {
+      "key": "colorBurn gray high destination 25 tiled",
+      "kind": "sample",
+      "value": [0.25098, 0.8]
+    },
+    {
+      "key": "colorBurn gray high destination 50 single",
+      "kind": "sample",
+      "value": [0.501961, 0.898039]
+    },
+    {
+      "key": "colorBurn gray high destination 50 tiled",
+      "kind": "sample",
+      "value": [0.501961, 0.8]
+    },
+    {
+      "key": "colorBurn gray high destination 75 single",
+      "kind": "sample",
+      "value": [0.74902, 0.94902]
+    },
+    {
+      "key": "colorBurn gray high destination 75 tiled",
+      "kind": "sample",
+      "value": [0.74902, 0.8]
+    },
+    {
+      "key": "softLight gray high destination 25 single",
+      "kind": "sample",
+      "value": [0.25098, 0.847059]
+    },
+    {
+      "key": "softLight gray high destination 25 tiled",
+      "kind": "sample",
+      "value": [0.25098, 0.8]
+    },
+    {
+      "key": "softLight gray high destination 50 single",
+      "kind": "sample",
+      "value": [0.501961, 0.898039]
+    },
+    {
+      "key": "softLight gray high destination 50 tiled",
+      "kind": "sample",
+      "value": [0.501961, 0.8]
+    },
+    {
+      "key": "softLight gray high destination 75 single",
+      "kind": "sample",
+      "value": [0.74902, 0.94902]
+    },
+    {
+      "key": "softLight gray high destination 75 tiled",
+      "kind": "sample",
+      "value": [0.74902, 0.8]
+    },
+    {
+      "key": "hardLight gray high destination 25 single",
+      "kind": "sample",
+      "value": [0.25098, 0.847059]
+    },
+    {
+      "key": "hardLight gray high destination 25 tiled",
+      "kind": "sample",
+      "value": [0.25098, 0.8]
+    },
+    {
+      "key": "hardLight gray high destination 50 single",
+      "kind": "sample",
+      "value": [0.501961, 0.898039]
+    },
+    {
+      "key": "hardLight gray high destination 50 tiled",
+      "kind": "sample",
+      "value": [0.501961, 0.8]
+    },
+    {
+      "key": "hardLight gray high destination 75 single",
+      "kind": "sample",
+      "value": [0.74902, 0.94902]
+    },
+    {
+      "key": "hardLight gray high destination 75 tiled",
+      "kind": "sample",
+      "value": [0.74902, 0.8]
+    },
+    {
+      "key": "difference gray high destination 25 single",
+      "kind": "sample",
+      "value": [0.25098, 0.847059]
+    },
+    {
+      "key": "difference gray high destination 25 tiled",
+      "kind": "sample",
+      "value": [0.25098, 0.8]
+    },
+    {
+      "key": "difference gray high destination 50 single",
+      "kind": "sample",
+      "value": [0.501961, 0.898039]
+    },
+    {
+      "key": "difference gray high destination 50 tiled",
+      "kind": "sample",
+      "value": [0.501961, 0.8]
+    },
+    {
+      "key": "difference gray high destination 75 single",
+      "kind": "sample",
+      "value": [0.74902, 0.94902]
+    },
+    {
+      "key": "difference gray high destination 75 tiled",
+      "kind": "sample",
+      "value": [0.74902, 0.8]
+    },
+    {
+      "key": "exclusion gray high destination 25 single",
+      "kind": "sample",
+      "value": [0.25098, 0.847059]
+    },
+    {
+      "key": "exclusion gray high destination 25 tiled",
+      "kind": "sample",
+      "value": [0.25098, 0.8]
+    },
+    {
+      "key": "exclusion gray high destination 50 single",
+      "kind": "sample",
+      "value": [0.501961, 0.898039]
+    },
+    {
+      "key": "exclusion gray high destination 50 tiled",
+      "kind": "sample",
+      "value": [0.501961, 0.8]
+    },
+    {
+      "key": "exclusion gray high destination 75 single",
+      "kind": "sample",
+      "value": [0.74902, 0.94902]
+    },
+    {
+      "key": "exclusion gray high destination 75 tiled",
+      "kind": "sample",
+      "value": [0.74902, 0.8]
+    },
+    {
+      "key": "multiply straight red low destination 25 single",
+      "kind": "sample",
+      "value": [0.25098, 0.847059]
+    },
+    {
+      "key": "multiply straight red low destination 25 tiled",
+      "kind": "sample",
+      "value": [0.25098, 0.8]
+    },
+    {
+      "key": "multiply straight red low destination 50 single",
+      "kind": "sample",
+      "value": [0.501961, 0.898039]
+    },
+    {
+      "key": "multiply straight red low destination 50 tiled",
+      "kind": "sample",
+      "value": [0.501961, 0.8]
+    },
+    {
+      "key": "multiply straight red low destination 75 single",
+      "kind": "sample",
+      "value": [0.74902, 0.94902]
+    },
+    {
+      "key": "multiply straight red low destination 75 tiled",
+      "kind": "sample",
+      "value": [0.74902, 0.8]
+    },
+    {
+      "key": "screen straight red low destination 25 single",
+      "kind": "sample",
+      "value": [0.25098, 0.847059]
+    },
+    {
+      "key": "screen straight red low destination 25 tiled",
+      "kind": "sample",
+      "value": [0.25098, 0.8]
+    },
+    {
+      "key": "screen straight red low destination 50 single",
+      "kind": "sample",
+      "value": [0.501961, 0.898039]
+    },
+    {
+      "key": "screen straight red low destination 50 tiled",
+      "kind": "sample",
+      "value": [0.501961, 0.8]
+    },
+    {
+      "key": "screen straight red low destination 75 single",
+      "kind": "sample",
+      "value": [0.74902, 0.94902]
+    },
+    {
+      "key": "screen straight red low destination 75 tiled",
+      "kind": "sample",
+      "value": [0.74902, 0.8]
+    },
+    {
+      "key": "overlay straight red low destination 25 single",
+      "kind": "sample",
+      "value": [0.25098, 0.847059]
+    },
+    {
+      "key": "overlay straight red low destination 25 tiled",
+      "kind": "sample",
+      "value": [0.25098, 0.8]
+    },
+    {
+      "key": "overlay straight red low destination 50 single",
+      "kind": "sample",
+      "value": [0.501961, 0.898039]
+    },
+    {
+      "key": "overlay straight red low destination 50 tiled",
+      "kind": "sample",
+      "value": [0.501961, 0.8]
+    },
+    {
+      "key": "overlay straight red low destination 75 single",
+      "kind": "sample",
+      "value": [0.74902, 0.94902]
+    },
+    {
+      "key": "overlay straight red low destination 75 tiled",
+      "kind": "sample",
+      "value": [0.74902, 0.8]
+    },
+    {
+      "key": "darken straight red low destination 25 single",
+      "kind": "sample",
+      "value": [0.25098, 0.847059]
+    },
+    {
+      "key": "darken straight red low destination 25 tiled",
+      "kind": "sample",
+      "value": [0.25098, 0.8]
+    },
+    {
+      "key": "darken straight red low destination 50 single",
+      "kind": "sample",
+      "value": [0.501961, 0.898039]
+    },
+    {
+      "key": "darken straight red low destination 50 tiled",
+      "kind": "sample",
+      "value": [0.501961, 0.8]
+    },
+    {
+      "key": "darken straight red low destination 75 single",
+      "kind": "sample",
+      "value": [0.74902, 0.94902]
+    },
+    {
+      "key": "darken straight red low destination 75 tiled",
+      "kind": "sample",
+      "value": [0.74902, 0.8]
+    },
+    {
+      "key": "lighten straight red low destination 25 single",
+      "kind": "sample",
+      "value": [0.25098, 0.847059]
+    },
+    {
+      "key": "lighten straight red low destination 25 tiled",
+      "kind": "sample",
+      "value": [0.25098, 0.8]
+    },
+    {
+      "key": "lighten straight red low destination 50 single",
+      "kind": "sample",
+      "value": [0.501961, 0.898039]
+    },
+    {
+      "key": "lighten straight red low destination 50 tiled",
+      "kind": "sample",
+      "value": [0.501961, 0.8]
+    },
+    {
+      "key": "lighten straight red low destination 75 single",
+      "kind": "sample",
+      "value": [0.74902, 0.94902]
+    },
+    {
+      "key": "lighten straight red low destination 75 tiled",
+      "kind": "sample",
+      "value": [0.74902, 0.8]
+    },
+    {
+      "key": "colorDodge straight red low destination 25 single",
+      "kind": "sample",
+      "value": [0.25098, 0.847059]
+    },
+    {
+      "key": "colorDodge straight red low destination 25 tiled",
+      "kind": "sample",
+      "value": [0.25098, 0.8]
+    },
+    {
+      "key": "colorDodge straight red low destination 50 single",
+      "kind": "sample",
+      "value": [0.501961, 0.898039]
+    },
+    {
+      "key": "colorDodge straight red low destination 50 tiled",
+      "kind": "sample",
+      "value": [0.501961, 0.8]
+    },
+    {
+      "key": "colorDodge straight red low destination 75 single",
+      "kind": "sample",
+      "value": [0.74902, 0.94902]
+    },
+    {
+      "key": "colorDodge straight red low destination 75 tiled",
+      "kind": "sample",
+      "value": [0.74902, 0.8]
+    },
+    {
+      "key": "colorBurn straight red low destination 25 single",
+      "kind": "sample",
+      "value": [0.25098, 0.847059]
+    },
+    {
+      "key": "colorBurn straight red low destination 25 tiled",
+      "kind": "sample",
+      "value": [0.25098, 0.8]
+    },
+    {
+      "key": "colorBurn straight red low destination 50 single",
+      "kind": "sample",
+      "value": [0.501961, 0.898039]
+    },
+    {
+      "key": "colorBurn straight red low destination 50 tiled",
+      "kind": "sample",
+      "value": [0.501961, 0.8]
+    },
+    {
+      "key": "colorBurn straight red low destination 75 single",
+      "kind": "sample",
+      "value": [0.74902, 0.94902]
+    },
+    {
+      "key": "colorBurn straight red low destination 75 tiled",
+      "kind": "sample",
+      "value": [0.74902, 0.8]
+    },
+    {
+      "key": "softLight straight red low destination 25 single",
+      "kind": "sample",
+      "value": [0.25098, 0.847059]
+    },
+    {
+      "key": "softLight straight red low destination 25 tiled",
+      "kind": "sample",
+      "value": [0.25098, 0.8]
+    },
+    {
+      "key": "softLight straight red low destination 50 single",
+      "kind": "sample",
+      "value": [0.501961, 0.898039]
+    },
+    {
+      "key": "softLight straight red low destination 50 tiled",
+      "kind": "sample",
+      "value": [0.501961, 0.8]
+    },
+    {
+      "key": "softLight straight red low destination 75 single",
+      "kind": "sample",
+      "value": [0.74902, 0.94902]
+    },
+    {
+      "key": "softLight straight red low destination 75 tiled",
+      "kind": "sample",
+      "value": [0.74902, 0.8]
+    },
+    {
+      "key": "hardLight straight red low destination 25 single",
+      "kind": "sample",
+      "value": [0.25098, 0.847059]
+    },
+    {
+      "key": "hardLight straight red low destination 25 tiled",
+      "kind": "sample",
+      "value": [0.25098, 0.8]
+    },
+    {
+      "key": "hardLight straight red low destination 50 single",
+      "kind": "sample",
+      "value": [0.501961, 0.898039]
+    },
+    {
+      "key": "hardLight straight red low destination 50 tiled",
+      "kind": "sample",
+      "value": [0.501961, 0.8]
+    },
+    {
+      "key": "hardLight straight red low destination 75 single",
+      "kind": "sample",
+      "value": [0.74902, 0.94902]
+    },
+    {
+      "key": "hardLight straight red low destination 75 tiled",
+      "kind": "sample",
+      "value": [0.74902, 0.8]
+    },
+    {
+      "key": "difference straight red low destination 25 single",
+      "kind": "sample",
+      "value": [0.25098, 0.847059]
+    },
+    {
+      "key": "difference straight red low destination 25 tiled",
+      "kind": "sample",
+      "value": [0.25098, 0.8]
+    },
+    {
+      "key": "difference straight red low destination 50 single",
+      "kind": "sample",
+      "value": [0.501961, 0.898039]
+    },
+    {
+      "key": "difference straight red low destination 50 tiled",
+      "kind": "sample",
+      "value": [0.501961, 0.8]
+    },
+    {
+      "key": "difference straight red low destination 75 single",
+      "kind": "sample",
+      "value": [0.74902, 0.94902]
+    },
+    {
+      "key": "difference straight red low destination 75 tiled",
+      "kind": "sample",
+      "value": [0.74902, 0.8]
+    },
+    {
+      "key": "exclusion straight red low destination 25 single",
+      "kind": "sample",
+      "value": [0.25098, 0.847059]
+    },
+    {
+      "key": "exclusion straight red low destination 25 tiled",
+      "kind": "sample",
+      "value": [0.25098, 0.8]
+    },
+    {
+      "key": "exclusion straight red low destination 50 single",
+      "kind": "sample",
+      "value": [0.501961, 0.898039]
+    },
+    {
+      "key": "exclusion straight red low destination 50 tiled",
+      "kind": "sample",
+      "value": [0.501961, 0.8]
+    },
+    {
+      "key": "exclusion straight red low destination 75 single",
+      "kind": "sample",
+      "value": [0.74902, 0.94902]
+    },
+    {
+      "key": "exclusion straight red low destination 75 tiled",
+      "kind": "sample",
+      "value": [0.74902, 0.8]
+    },
+    {
+      "key": "multiply straight red high destination 25 single",
+      "kind": "sample",
+      "value": [0.25098, 0.847059]
+    },
+    {
+      "key": "multiply straight red high destination 25 tiled",
+      "kind": "sample",
+      "value": [0.25098, 0.8]
+    },
+    {
+      "key": "multiply straight red high destination 50 single",
+      "kind": "sample",
+      "value": [0.501961, 0.898039]
+    },
+    {
+      "key": "multiply straight red high destination 50 tiled",
+      "kind": "sample",
+      "value": [0.501961, 0.8]
+    },
+    {
+      "key": "multiply straight red high destination 75 single",
+      "kind": "sample",
+      "value": [0.74902, 0.94902]
+    },
+    {
+      "key": "multiply straight red high destination 75 tiled",
+      "kind": "sample",
+      "value": [0.74902, 0.8]
+    },
+    {
+      "key": "screen straight red high destination 25 single",
+      "kind": "sample",
+      "value": [0.25098, 0.847059]
+    },
+    {
+      "key": "screen straight red high destination 25 tiled",
+      "kind": "sample",
+      "value": [0.25098, 0.8]
+    },
+    {
+      "key": "screen straight red high destination 50 single",
+      "kind": "sample",
+      "value": [0.501961, 0.898039]
+    },
+    {
+      "key": "screen straight red high destination 50 tiled",
+      "kind": "sample",
+      "value": [0.501961, 0.8]
+    },
+    {
+      "key": "screen straight red high destination 75 single",
+      "kind": "sample",
+      "value": [0.74902, 0.94902]
+    },
+    {
+      "key": "screen straight red high destination 75 tiled",
+      "kind": "sample",
+      "value": [0.74902, 0.8]
+    },
+    {
+      "key": "overlay straight red high destination 25 single",
+      "kind": "sample",
+      "value": [0.25098, 0.847059]
+    },
+    {
+      "key": "overlay straight red high destination 25 tiled",
+      "kind": "sample",
+      "value": [0.25098, 0.8]
+    },
+    {
+      "key": "overlay straight red high destination 50 single",
+      "kind": "sample",
+      "value": [0.501961, 0.898039]
+    },
+    {
+      "key": "overlay straight red high destination 50 tiled",
+      "kind": "sample",
+      "value": [0.501961, 0.8]
+    },
+    {
+      "key": "overlay straight red high destination 75 single",
+      "kind": "sample",
+      "value": [0.74902, 0.94902]
+    },
+    {
+      "key": "overlay straight red high destination 75 tiled",
+      "kind": "sample",
+      "value": [0.74902, 0.8]
+    },
+    {
+      "key": "darken straight red high destination 25 single",
+      "kind": "sample",
+      "value": [0.25098, 0.847059]
+    },
+    {
+      "key": "darken straight red high destination 25 tiled",
+      "kind": "sample",
+      "value": [0.25098, 0.8]
+    },
+    {
+      "key": "darken straight red high destination 50 single",
+      "kind": "sample",
+      "value": [0.501961, 0.898039]
+    },
+    {
+      "key": "darken straight red high destination 50 tiled",
+      "kind": "sample",
+      "value": [0.501961, 0.8]
+    },
+    {
+      "key": "darken straight red high destination 75 single",
+      "kind": "sample",
+      "value": [0.74902, 0.94902]
+    },
+    {
+      "key": "darken straight red high destination 75 tiled",
+      "kind": "sample",
+      "value": [0.74902, 0.8]
+    },
+    {
+      "key": "lighten straight red high destination 25 single",
+      "kind": "sample",
+      "value": [0.25098, 0.847059]
+    },
+    {
+      "key": "lighten straight red high destination 25 tiled",
+      "kind": "sample",
+      "value": [0.25098, 0.8]
+    },
+    {
+      "key": "lighten straight red high destination 50 single",
+      "kind": "sample",
+      "value": [0.501961, 0.898039]
+    },
+    {
+      "key": "lighten straight red high destination 50 tiled",
+      "kind": "sample",
+      "value": [0.501961, 0.8]
+    },
+    {
+      "key": "lighten straight red high destination 75 single",
+      "kind": "sample",
+      "value": [0.74902, 0.94902]
+    },
+    {
+      "key": "lighten straight red high destination 75 tiled",
+      "kind": "sample",
+      "value": [0.74902, 0.8]
+    },
+    {
+      "key": "colorDodge straight red high destination 25 single",
+      "kind": "sample",
+      "value": [0.25098, 0.847059]
+    },
+    {
+      "key": "colorDodge straight red high destination 25 tiled",
+      "kind": "sample",
+      "value": [0.25098, 0.8]
+    },
+    {
+      "key": "colorDodge straight red high destination 50 single",
+      "kind": "sample",
+      "value": [0.501961, 0.898039]
+    },
+    {
+      "key": "colorDodge straight red high destination 50 tiled",
+      "kind": "sample",
+      "value": [0.501961, 0.8]
+    },
+    {
+      "key": "colorDodge straight red high destination 75 single",
+      "kind": "sample",
+      "value": [0.74902, 0.94902]
+    },
+    {
+      "key": "colorDodge straight red high destination 75 tiled",
+      "kind": "sample",
+      "value": [0.74902, 0.8]
+    },
+    {
+      "key": "colorBurn straight red high destination 25 single",
+      "kind": "sample",
+      "value": [0.25098, 0.847059]
+    },
+    {
+      "key": "colorBurn straight red high destination 25 tiled",
+      "kind": "sample",
+      "value": [0.25098, 0.8]
+    },
+    {
+      "key": "colorBurn straight red high destination 50 single",
+      "kind": "sample",
+      "value": [0.501961, 0.898039]
+    },
+    {
+      "key": "colorBurn straight red high destination 50 tiled",
+      "kind": "sample",
+      "value": [0.501961, 0.8]
+    },
+    {
+      "key": "colorBurn straight red high destination 75 single",
+      "kind": "sample",
+      "value": [0.74902, 0.94902]
+    },
+    {
+      "key": "colorBurn straight red high destination 75 tiled",
+      "kind": "sample",
+      "value": [0.74902, 0.8]
+    },
+    {
+      "key": "softLight straight red high destination 25 single",
+      "kind": "sample",
+      "value": [0.25098, 0.847059]
+    },
+    {
+      "key": "softLight straight red high destination 25 tiled",
+      "kind": "sample",
+      "value": [0.25098, 0.8]
+    },
+    {
+      "key": "softLight straight red high destination 50 single",
+      "kind": "sample",
+      "value": [0.501961, 0.898039]
+    },
+    {
+      "key": "softLight straight red high destination 50 tiled",
+      "kind": "sample",
+      "value": [0.501961, 0.8]
+    },
+    {
+      "key": "softLight straight red high destination 75 single",
+      "kind": "sample",
+      "value": [0.74902, 0.94902]
+    },
+    {
+      "key": "softLight straight red high destination 75 tiled",
+      "kind": "sample",
+      "value": [0.74902, 0.8]
+    },
+    {
+      "key": "hardLight straight red high destination 25 single",
+      "kind": "sample",
+      "value": [0.25098, 0.847059]
+    },
+    {
+      "key": "hardLight straight red high destination 25 tiled",
+      "kind": "sample",
+      "value": [0.25098, 0.8]
+    },
+    {
+      "key": "hardLight straight red high destination 50 single",
+      "kind": "sample",
+      "value": [0.501961, 0.898039]
+    },
+    {
+      "key": "hardLight straight red high destination 50 tiled",
+      "kind": "sample",
+      "value": [0.501961, 0.8]
+    },
+    {
+      "key": "hardLight straight red high destination 75 single",
+      "kind": "sample",
+      "value": [0.74902, 0.94902]
+    },
+    {
+      "key": "hardLight straight red high destination 75 tiled",
+      "kind": "sample",
+      "value": [0.74902, 0.8]
+    },
+    {
+      "key": "difference straight red high destination 25 single",
+      "kind": "sample",
+      "value": [0.25098, 0.847059]
+    },
+    {
+      "key": "difference straight red high destination 25 tiled",
+      "kind": "sample",
+      "value": [0.25098, 0.8]
+    },
+    {
+      "key": "difference straight red high destination 50 single",
+      "kind": "sample",
+      "value": [0.501961, 0.898039]
+    },
+    {
+      "key": "difference straight red high destination 50 tiled",
+      "kind": "sample",
+      "value": [0.501961, 0.8]
+    },
+    {
+      "key": "difference straight red high destination 75 single",
+      "kind": "sample",
+      "value": [0.74902, 0.94902]
+    },
+    {
+      "key": "difference straight red high destination 75 tiled",
+      "kind": "sample",
+      "value": [0.74902, 0.8]
+    },
+    {
+      "key": "exclusion straight red high destination 25 single",
+      "kind": "sample",
+      "value": [0.25098, 0.847059]
+    },
+    {
+      "key": "exclusion straight red high destination 25 tiled",
+      "kind": "sample",
+      "value": [0.25098, 0.8]
+    },
+    {
+      "key": "exclusion straight red high destination 50 single",
+      "kind": "sample",
+      "value": [0.501961, 0.898039]
+    },
+    {
+      "key": "exclusion straight red high destination 50 tiled",
+      "kind": "sample",
+      "value": [0.501961, 0.8]
+    },
+    {
+      "key": "exclusion straight red high destination 75 single",
+      "kind": "sample",
+      "value": [0.74902, 0.94902]
+    },
+    {
+      "key": "exclusion straight red high destination 75 tiled",
+      "kind": "sample",
+      "value": [0.74902, 0.8]
+    },
+    {
+      "key": "multiply straight faint destination 25 single",
+      "kind": "sample",
+      "value": [0.25098, 0.54902]
+    },
+    {
+      "key": "multiply straight faint destination 25 tiled",
+      "kind": "sample",
+      "value": [0.25098, 0.4]
+    },
+    {
+      "key": "multiply straight faint destination 50 single",
+      "kind": "sample",
+      "value": [0.501961, 0.698039]
+    },
+    {
+      "key": "multiply straight faint destination 50 tiled",
+      "kind": "sample",
+      "value": [0.501961, 0.4]
+    },
+    {
+      "key": "multiply straight faint destination 75 single",
+      "kind": "sample",
+      "value": [0.74902, 0.847059]
+    },
+    {
+      "key": "multiply straight faint destination 75 tiled",
+      "kind": "sample",
+      "value": [0.74902, 0.4]
+    },
+    {
+      "key": "screen straight faint destination 25 single",
+      "kind": "sample",
+      "value": [0.25098, 0.54902]
+    },
+    {
+      "key": "screen straight faint destination 25 tiled",
+      "kind": "sample",
+      "value": [0.25098, 0.4]
+    },
+    {
+      "key": "screen straight faint destination 50 single",
+      "kind": "sample",
+      "value": [0.501961, 0.698039]
+    },
+    {
+      "key": "screen straight faint destination 50 tiled",
+      "kind": "sample",
+      "value": [0.501961, 0.4]
+    },
+    {
+      "key": "screen straight faint destination 75 single",
+      "kind": "sample",
+      "value": [0.74902, 0.847059]
+    },
+    {
+      "key": "screen straight faint destination 75 tiled",
+      "kind": "sample",
+      "value": [0.74902, 0.4]
+    },
+    {
+      "key": "overlay straight faint destination 25 single",
+      "kind": "sample",
+      "value": [0.25098, 0.54902]
+    },
+    {
+      "key": "overlay straight faint destination 25 tiled",
+      "kind": "sample",
+      "value": [0.25098, 0.4]
+    },
+    {
+      "key": "overlay straight faint destination 50 single",
+      "kind": "sample",
+      "value": [0.501961, 0.698039]
+    },
+    {
+      "key": "overlay straight faint destination 50 tiled",
+      "kind": "sample",
+      "value": [0.501961, 0.4]
+    },
+    {
+      "key": "overlay straight faint destination 75 single",
+      "kind": "sample",
+      "value": [0.74902, 0.847059]
+    },
+    {
+      "key": "overlay straight faint destination 75 tiled",
+      "kind": "sample",
+      "value": [0.74902, 0.4]
+    },
+    {
+      "key": "darken straight faint destination 25 single",
+      "kind": "sample",
+      "value": [0.25098, 0.54902]
+    },
+    {
+      "key": "darken straight faint destination 25 tiled",
+      "kind": "sample",
+      "value": [0.25098, 0.4]
+    },
+    {
+      "key": "darken straight faint destination 50 single",
+      "kind": "sample",
+      "value": [0.501961, 0.698039]
+    },
+    {
+      "key": "darken straight faint destination 50 tiled",
+      "kind": "sample",
+      "value": [0.501961, 0.4]
+    },
+    {
+      "key": "darken straight faint destination 75 single",
+      "kind": "sample",
+      "value": [0.74902, 0.847059]
+    },
+    {
+      "key": "darken straight faint destination 75 tiled",
+      "kind": "sample",
+      "value": [0.74902, 0.4]
+    },
+    {
+      "key": "lighten straight faint destination 25 single",
+      "kind": "sample",
+      "value": [0.25098, 0.54902]
+    },
+    {
+      "key": "lighten straight faint destination 25 tiled",
+      "kind": "sample",
+      "value": [0.25098, 0.4]
+    },
+    {
+      "key": "lighten straight faint destination 50 single",
+      "kind": "sample",
+      "value": [0.501961, 0.698039]
+    },
+    {
+      "key": "lighten straight faint destination 50 tiled",
+      "kind": "sample",
+      "value": [0.501961, 0.4]
+    },
+    {
+      "key": "lighten straight faint destination 75 single",
+      "kind": "sample",
+      "value": [0.74902, 0.847059]
+    },
+    {
+      "key": "lighten straight faint destination 75 tiled",
+      "kind": "sample",
+      "value": [0.74902, 0.4]
+    },
+    {
+      "key": "colorDodge straight faint destination 25 single",
+      "kind": "sample",
+      "value": [0.25098, 0.54902]
+    },
+    {
+      "key": "colorDodge straight faint destination 25 tiled",
+      "kind": "sample",
+      "value": [0.25098, 0.4]
+    },
+    {
+      "key": "colorDodge straight faint destination 50 single",
+      "kind": "sample",
+      "value": [0.501961, 0.698039]
+    },
+    {
+      "key": "colorDodge straight faint destination 50 tiled",
+      "kind": "sample",
+      "value": [0.501961, 0.4]
+    },
+    {
+      "key": "colorDodge straight faint destination 75 single",
+      "kind": "sample",
+      "value": [0.74902, 0.847059]
+    },
+    {
+      "key": "colorDodge straight faint destination 75 tiled",
+      "kind": "sample",
+      "value": [0.74902, 0.4]
+    },
+    {
+      "key": "colorBurn straight faint destination 25 single",
+      "kind": "sample",
+      "value": [0.25098, 0.54902]
+    },
+    {
+      "key": "colorBurn straight faint destination 25 tiled",
+      "kind": "sample",
+      "value": [0.25098, 0.4]
+    },
+    {
+      "key": "colorBurn straight faint destination 50 single",
+      "kind": "sample",
+      "value": [0.501961, 0.698039]
+    },
+    {
+      "key": "colorBurn straight faint destination 50 tiled",
+      "kind": "sample",
+      "value": [0.501961, 0.4]
+    },
+    {
+      "key": "colorBurn straight faint destination 75 single",
+      "kind": "sample",
+      "value": [0.74902, 0.847059]
+    },
+    {
+      "key": "colorBurn straight faint destination 75 tiled",
+      "kind": "sample",
+      "value": [0.74902, 0.4]
+    },
+    {
+      "key": "softLight straight faint destination 25 single",
+      "kind": "sample",
+      "value": [0.25098, 0.54902]
+    },
+    {
+      "key": "softLight straight faint destination 25 tiled",
+      "kind": "sample",
+      "value": [0.25098, 0.4]
+    },
+    {
+      "key": "softLight straight faint destination 50 single",
+      "kind": "sample",
+      "value": [0.501961, 0.698039]
+    },
+    {
+      "key": "softLight straight faint destination 50 tiled",
+      "kind": "sample",
+      "value": [0.501961, 0.4]
+    },
+    {
+      "key": "softLight straight faint destination 75 single",
+      "kind": "sample",
+      "value": [0.74902, 0.847059]
+    },
+    {
+      "key": "softLight straight faint destination 75 tiled",
+      "kind": "sample",
+      "value": [0.74902, 0.4]
+    },
+    {
+      "key": "hardLight straight faint destination 25 single",
+      "kind": "sample",
+      "value": [0.25098, 0.54902]
+    },
+    {
+      "key": "hardLight straight faint destination 25 tiled",
+      "kind": "sample",
+      "value": [0.25098, 0.4]
+    },
+    {
+      "key": "hardLight straight faint destination 50 single",
+      "kind": "sample",
+      "value": [0.501961, 0.698039]
+    },
+    {
+      "key": "hardLight straight faint destination 50 tiled",
+      "kind": "sample",
+      "value": [0.501961, 0.4]
+    },
+    {
+      "key": "hardLight straight faint destination 75 single",
+      "kind": "sample",
+      "value": [0.74902, 0.847059]
+    },
+    {
+      "key": "hardLight straight faint destination 75 tiled",
+      "kind": "sample",
+      "value": [0.74902, 0.4]
+    },
+    {
+      "key": "difference straight faint destination 25 single",
+      "kind": "sample",
+      "value": [0.25098, 0.54902]
+    },
+    {
+      "key": "difference straight faint destination 25 tiled",
+      "kind": "sample",
+      "value": [0.25098, 0.4]
+    },
+    {
+      "key": "difference straight faint destination 50 single",
+      "kind": "sample",
+      "value": [0.501961, 0.698039]
+    },
+    {
+      "key": "difference straight faint destination 50 tiled",
+      "kind": "sample",
+      "value": [0.501961, 0.4]
+    },
+    {
+      "key": "difference straight faint destination 75 single",
+      "kind": "sample",
+      "value": [0.74902, 0.847059]
+    },
+    {
+      "key": "difference straight faint destination 75 tiled",
+      "kind": "sample",
+      "value": [0.74902, 0.4]
+    },
+    {
+      "key": "exclusion straight faint destination 25 single",
+      "kind": "sample",
+      "value": [0.25098, 0.54902]
+    },
+    {
+      "key": "exclusion straight faint destination 25 tiled",
+      "kind": "sample",
+      "value": [0.25098, 0.4]
+    },
+    {
+      "key": "exclusion straight faint destination 50 single",
+      "kind": "sample",
+      "value": [0.501961, 0.698039]
+    },
+    {
+      "key": "exclusion straight faint destination 50 tiled",
+      "kind": "sample",
+      "value": [0.501961, 0.4]
+    },
+    {
+      "key": "exclusion straight faint destination 75 single",
+      "kind": "sample",
+      "value": [0.74902, 0.847059]
+    },
+    {
+      "key": "exclusion straight faint destination 75 tiled",
+      "kind": "sample",
+      "value": [0.74902, 0.4]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d95860b12b3d1abdd57b575a3f5dc1d05b9aa48039644b16600bf54971a504f5"
+}

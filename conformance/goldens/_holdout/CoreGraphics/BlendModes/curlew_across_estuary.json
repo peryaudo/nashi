@@ -1,0 +1,128 @@
+{
+  "probe": "CoreGraphics/BlendModes/curlew_across_estuary",
+  "records": [
+    {
+      "key": "exclusion gray destination 40 single",
+      "kind": "sample",
+      "value": [0.4, 0.819608]
+    },
+    {
+      "key": "exclusion gray destination 40 tiled",
+      "kind": "sample",
+      "value": [0.4, 0.701961]
+    },
+    {
+      "key": "exclusion gray destination 90 single",
+      "kind": "sample",
+      "value": [0.901961, 0.968627]
+    },
+    {
+      "key": "exclusion gray destination 90 tiled",
+      "kind": "sample",
+      "value": [0.901961, 0.701961]
+    },
+    {
+      "key": "sourceAtop gray destination 40 single",
+      "kind": "sample",
+      "value": [0.4, 0.819608]
+    },
+    {
+      "key": "sourceAtop gray destination 40 tiled",
+      "kind": "sample",
+      "value": [0.4, 0.701961]
+    },
+    {
+      "key": "sourceAtop gray destination 90 single",
+      "kind": "sample",
+      "value": [0.901961, 0.968627]
+    },
+    {
+      "key": "sourceAtop gray destination 90 tiled",
+      "kind": "sample",
+      "value": [0.901961, 0.701961]
+    },
+    {
+      "key": "saturation gray destination 40 single",
+      "kind": "sample",
+      "value": [0.4, 0.819608]
+    },
+    {
+      "key": "saturation gray destination 40 tiled",
+      "kind": "sample",
+      "value": [0.4, 0.701961]
+    },
+    {
+      "key": "saturation gray destination 90 single",
+      "kind": "sample",
+      "value": [0.901961, 0.968627]
+    },
+    {
+      "key": "saturation gray destination 90 tiled",
+      "kind": "sample",
+      "value": [0.901961, 0.701961]
+    },
+    {
+      "key": "exclusion straight destination 40 single",
+      "kind": "sample",
+      "value": [0.4, 0.698039]
+    },
+    {
+      "key": "exclusion straight destination 40 tiled",
+      "kind": "sample",
+      "value": [0.4, 0.501961]
+    },
+    {
+      "key": "exclusion straight destination 90 single",
+      "kind": "sample",
+      "value": [0.901961, 0.94902]
+    },
+    {
+      "key": "exclusion straight destination 90 tiled",
+      "kind": "sample",
+      "value": [0.901961, 0.501961]
+    },
+    {
+      "key": "sourceAtop straight destination 40 single",
+      "kind": "sample",
+      "value": [0.4, 0.698039]
+    },
+    {
+      "key": "sourceAtop straight destination 40 tiled",
+      "kind": "sample",
+      "value": [0.4, 0.501961]
+    },
+    {
+      "key": "sourceAtop straight destination 90 single",
+      "kind": "sample",
+      "value": [0.901961, 0.94902]
+    },
+    {
+      "key": "sourceAtop straight destination 90 tiled",
+      "kind": "sample",
+      "value": [0.901961, 0.501961]
+    },
+    {
+      "key": "saturation straight destination 40 single",
+      "kind": "sample",
+      "value": [0.4, 0.698039]
+    },
+    {
+      "key": "saturation straight destination 40 tiled",
+      "kind": "sample",
+      "value": [0.4, 0.501961]
+    },
+    {
+      "key": "saturation straight destination 90 single",
+      "kind": "sample",
+      "value": [0.901961, 0.94902]
+    },
+    {
+      "key": "saturation straight destination 90 tiled",
+      "kind": "sample",
+      "value": [0.901961, 0.501961]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e44f254b39b9af14f7cfd9560c2b87e636ee666d5fd25996546d4e89feb75d00"
+}

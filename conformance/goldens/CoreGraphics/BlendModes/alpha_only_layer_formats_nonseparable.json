@@ -1,0 +1,728 @@
+{
+  "probe": "CoreGraphics/BlendModes/alpha_only_layer_formats_nonseparable",
+  "records": [
+    {
+      "key": "hue gray opaque destination 25 single",
+      "kind": "sample",
+      "value": [0.25098, 1.0]
+    },
+    {
+      "key": "hue gray opaque destination 25 tiled",
+      "kind": "sample",
+      "value": [0.25098, 1.0]
+    },
+    {
+      "key": "hue gray opaque destination 50 single",
+      "kind": "sample",
+      "value": [0.501961, 1.0]
+    },
+    {
+      "key": "hue gray opaque destination 50 tiled",
+      "kind": "sample",
+      "value": [0.501961, 1.0]
+    },
+    {
+      "key": "hue gray opaque destination 75 single",
+      "kind": "sample",
+      "value": [0.74902, 1.0]
+    },
+    {
+      "key": "hue gray opaque destination 75 tiled",
+      "kind": "sample",
+      "value": [0.74902, 1.0]
+    },
+    {
+      "key": "saturation gray opaque destination 25 single",
+      "kind": "sample",
+      "value": [0.25098, 1.0]
+    },
+    {
+      "key": "saturation gray opaque destination 25 tiled",
+      "kind": "sample",
+      "value": [0.25098, 1.0]
+    },
+    {
+      "key": "saturation gray opaque destination 50 single",
+      "kind": "sample",
+      "value": [0.501961, 1.0]
+    },
+    {
+      "key": "saturation gray opaque destination 50 tiled",
+      "kind": "sample",
+      "value": [0.501961, 1.0]
+    },
+    {
+      "key": "saturation gray opaque destination 75 single",
+      "kind": "sample",
+      "value": [0.74902, 1.0]
+    },
+    {
+      "key": "saturation gray opaque destination 75 tiled",
+      "kind": "sample",
+      "value": [0.74902, 1.0]
+    },
+    {
+      "key": "color gray opaque destination 25 single",
+      "kind": "sample",
+      "value": [0.25098, 1.0]
+    },
+    {
+      "key": "color gray opaque destination 25 tiled",
+      "kind": "sample",
+      "value": [0.25098, 1.0]
+    },
+    {
+      "key": "color gray opaque destination 50 single",
+      "kind": "sample",
+      "value": [0.501961, 1.0]
+    },
+    {
+      "key": "color gray opaque destination 50 tiled",
+      "kind": "sample",
+      "value": [0.501961, 1.0]
+    },
+    {
+      "key": "color gray opaque destination 75 single",
+      "kind": "sample",
+      "value": [0.74902, 1.0]
+    },
+    {
+      "key": "color gray opaque destination 75 tiled",
+      "kind": "sample",
+      "value": [0.74902, 1.0]
+    },
+    {
+      "key": "luminosity gray opaque destination 25 single",
+      "kind": "sample",
+      "value": [0.25098, 1.0]
+    },
+    {
+      "key": "luminosity gray opaque destination 25 tiled",
+      "kind": "sample",
+      "value": [0.25098, 1.0]
+    },
+    {
+      "key": "luminosity gray opaque destination 50 single",
+      "kind": "sample",
+      "value": [0.501961, 1.0]
+    },
+    {
+      "key": "luminosity gray opaque destination 50 tiled",
+      "kind": "sample",
+      "value": [0.501961, 1.0]
+    },
+    {
+      "key": "luminosity gray opaque destination 75 single",
+      "kind": "sample",
+      "value": [0.74902, 1.0]
+    },
+    {
+      "key": "luminosity gray opaque destination 75 tiled",
+      "kind": "sample",
+      "value": [0.74902, 1.0]
+    },
+    {
+      "key": "hue gray low destination 25 single",
+      "kind": "sample",
+      "value": [0.25098, 0.847059]
+    },
+    {
+      "key": "hue gray low destination 25 tiled",
+      "kind": "sample",
+      "value": [0.25098, 0.8]
+    },
+    {
+      "key": "hue gray low destination 50 single",
+      "kind": "sample",
+      "value": [0.501961, 0.898039]
+    },
+    {
+      "key": "hue gray low destination 50 tiled",
+      "kind": "sample",
+      "value": [0.501961, 0.8]
+    },
+    {
+      "key": "hue gray low destination 75 single",
+      "kind": "sample",
+      "value": [0.74902, 0.94902]
+    },
+    {
+      "key": "hue gray low destination 75 tiled",
+      "kind": "sample",
+      "value": [0.74902, 0.8]
+    },
+    {
+      "key": "saturation gray low destination 25 single",
+      "kind": "sample",
+      "value": [0.25098, 0.847059]
+    },
+    {
+      "key": "saturation gray low destination 25 tiled",
+      "kind": "sample",
+      "value": [0.25098, 0.8]
+    },
+    {
+      "key": "saturation gray low destination 50 single",
+      "kind": "sample",
+      "value": [0.501961, 0.898039]
+    },
+    {
+      "key": "saturation gray low destination 50 tiled",
+      "kind": "sample",
+      "value": [0.501961, 0.8]
+    },
+    {
+      "key": "saturation gray low destination 75 single",
+      "kind": "sample",
+      "value": [0.74902, 0.94902]
+    },
+    {
+      "key": "saturation gray low destination 75 tiled",
+      "kind": "sample",
+      "value": [0.74902, 0.8]
+    },
+    {
+      "key": "color gray low destination 25 single",
+      "kind": "sample",
+      "value": [0.25098, 0.847059]
+    },
+    {
+      "key": "color gray low destination 25 tiled",
+      "kind": "sample",
+      "value": [0.25098, 0.8]
+    },
+    {
+      "key": "color gray low destination 50 single",
+      "kind": "sample",
+      "value": [0.501961, 0.898039]
+    },
+    {
+      "key": "color gray low destination 50 tiled",
+      "kind": "sample",
+      "value": [0.501961, 0.8]
+    },
+    {
+      "key": "color gray low destination 75 single",
+      "kind": "sample",
+      "value": [0.74902, 0.94902]
+    },
+    {
+      "key": "color gray low destination 75 tiled",
+      "kind": "sample",
+      "value": [0.74902, 0.8]
+    },
+    {
+      "key": "luminosity gray low destination 25 single",
+      "kind": "sample",
+      "value": [0.25098, 0.847059]
+    },
+    {
+      "key": "luminosity gray low destination 25 tiled",
+      "kind": "sample",
+      "value": [0.25098, 0.8]
+    },
+    {
+      "key": "luminosity gray low destination 50 single",
+      "kind": "sample",
+      "value": [0.501961, 0.898039]
+    },
+    {
+      "key": "luminosity gray low destination 50 tiled",
+      "kind": "sample",
+      "value": [0.501961, 0.8]
+    },
+    {
+      "key": "luminosity gray low destination 75 single",
+      "kind": "sample",
+      "value": [0.74902, 0.94902]
+    },
+    {
+      "key": "luminosity gray low destination 75 tiled",
+      "kind": "sample",
+      "value": [0.74902, 0.8]
+    },
+    {
+      "key": "hue gray high destination 25 single",
+      "kind": "sample",
+      "value": [0.25098, 0.847059]
+    },
+    {
+      "key": "hue gray high destination 25 tiled",
+      "kind": "sample",
+      "value": [0.25098, 0.8]
+    },
+    {
+      "key": "hue gray high destination 50 single",
+      "kind": "sample",
+      "value": [0.501961, 0.898039]
+    },
+    {
+      "key": "hue gray high destination 50 tiled",
+      "kind": "sample",
+      "value": [0.501961, 0.8]
+    },
+    {
+      "key": "hue gray high destination 75 single",
+      "kind": "sample",
+      "value": [0.74902, 0.94902]
+    },
+    {
+      "key": "hue gray high destination 75 tiled",
+      "kind": "sample",
+      "value": [0.74902, 0.8]
+    },
+    {
+      "key": "saturation gray high destination 25 single",
+      "kind": "sample",
+      "value": [0.25098, 0.847059]
+    },
+    {
+      "key": "saturation gray high destination 25 tiled",
+      "kind": "sample",
+      "value": [0.25098, 0.8]
+    },
+    {
+      "key": "saturation gray high destination 50 single",
+      "kind": "sample",
+      "value": [0.501961, 0.898039]
+    },
+    {
+      "key": "saturation gray high destination 50 tiled",
+      "kind": "sample",
+      "value": [0.501961, 0.8]
+    },
+    {
+      "key": "saturation gray high destination 75 single",
+      "kind": "sample",
+      "value": [0.74902, 0.94902]
+    },
+    {
+      "key": "saturation gray high destination 75 tiled",
+      "kind": "sample",
+      "value": [0.74902, 0.8]
+    },
+    {
+      "key": "color gray high destination 25 single",
+      "kind": "sample",
+      "value": [0.25098, 0.847059]
+    },
+    {
+      "key": "color gray high destination 25 tiled",
+      "kind": "sample",
+      "value": [0.25098, 0.8]
+    },
+    {
+      "key": "color gray high destination 50 single",
+      "kind": "sample",
+      "value": [0.501961, 0.898039]
+    },
+    {
+      "key": "color gray high destination 50 tiled",
+      "kind": "sample",
+      "value": [0.501961, 0.8]
+    },
+    {
+      "key": "color gray high destination 75 single",
+      "kind": "sample",
+      "value": [0.74902, 0.94902]
+    },
+    {
+      "key": "color gray high destination 75 tiled",
+      "kind": "sample",
+      "value": [0.74902, 0.8]
+    },
+    {
+      "key": "luminosity gray high destination 25 single",
+      "kind": "sample",
+      "value": [0.25098, 0.847059]
+    },
+    {
+      "key": "luminosity gray high destination 25 tiled",
+      "kind": "sample",
+      "value": [0.25098, 0.8]
+    },
+    {
+      "key": "luminosity gray high destination 50 single",
+      "kind": "sample",
+      "value": [0.501961, 0.898039]
+    },
+    {
+      "key": "luminosity gray high destination 50 tiled",
+      "kind": "sample",
+      "value": [0.501961, 0.8]
+    },
+    {
+      "key": "luminosity gray high destination 75 single",
+      "kind": "sample",
+      "value": [0.74902, 0.94902]
+    },
+    {
+      "key": "luminosity gray high destination 75 tiled",
+      "kind": "sample",
+      "value": [0.74902, 0.8]
+    },
+    {
+      "key": "hue straight red low destination 25 single",
+      "kind": "sample",
+      "value": [0.25098, 0.847059]
+    },
+    {
+      "key": "hue straight red low destination 25 tiled",
+      "kind": "sample",
+      "value": [0.25098, 0.8]
+    },
+    {
+      "key": "hue straight red low destination 50 single",
+      "kind": "sample",
+      "value": [0.501961, 0.898039]
+    },
+    {
+      "key": "hue straight red low destination 50 tiled",
+      "kind": "sample",
+      "value": [0.501961, 0.8]
+    },
+    {
+      "key": "hue straight red low destination 75 single",
+      "kind": "sample",
+      "value": [0.74902, 0.94902]
+    },
+    {
+      "key": "hue straight red low destination 75 tiled",
+      "kind": "sample",
+      "value": [0.74902, 0.8]
+    },
+    {
+      "key": "saturation straight red low destination 25 single",
+      "kind": "sample",
+      "value": [0.25098, 0.847059]
+    },
+    {
+      "key": "saturation straight red low destination 25 tiled",
+      "kind": "sample",
+      "value": [0.25098, 0.8]
+    },
+    {
+      "key": "saturation straight red low destination 50 single",
+      "kind": "sample",
+      "value": [0.501961, 0.898039]
+    },
+    {
+      "key": "saturation straight red low destination 50 tiled",
+      "kind": "sample",
+      "value": [0.501961, 0.8]
+    },
+    {
+      "key": "saturation straight red low destination 75 single",
+      "kind": "sample",
+      "value": [0.74902, 0.94902]
+    },
+    {
+      "key": "saturation straight red low destination 75 tiled",
+      "kind": "sample",
+      "value": [0.74902, 0.8]
+    },
+    {
+      "key": "color straight red low destination 25 single",
+      "kind": "sample",
+      "value": [0.25098, 0.847059]
+    },
+    {
+      "key": "color straight red low destination 25 tiled",
+      "kind": "sample",
+      "value": [0.25098, 0.8]
+    },
+    {
+      "key": "color straight red low destination 50 single",
+      "kind": "sample",
+      "value": [0.501961, 0.898039]
+    },
+    {
+      "key": "color straight red low destination 50 tiled",
+      "kind": "sample",
+      "value": [0.501961, 0.8]
+    },
+    {
+      "key": "color straight red low destination 75 single",
+      "kind": "sample",
+      "value": [0.74902, 0.94902]
+    },
+    {
+      "key": "color straight red low destination 75 tiled",
+      "kind": "sample",
+      "value": [0.74902, 0.8]
+    },
+    {
+      "key": "luminosity straight red low destination 25 single",
+      "kind": "sample",
+      "value": [0.25098, 0.847059]
+    },
+    {
+      "key": "luminosity straight red low destination 25 tiled",
+      "kind": "sample",
+      "value": [0.25098, 0.8]
+    },
+    {
+      "key": "luminosity straight red low destination 50 single",
+      "kind": "sample",
+      "value": [0.501961, 0.898039]
+    },
+    {
+      "key": "luminosity straight red low destination 50 tiled",
+      "kind": "sample",
+      "value": [0.501961, 0.8]
+    },
+    {
+      "key": "luminosity straight red low destination 75 single",
+      "kind": "sample",
+      "value": [0.74902, 0.94902]
+    },
+    {
+      "key": "luminosity straight red low destination 75 tiled",
+      "kind": "sample",
+      "value": [0.74902, 0.8]
+    },
+    {
+      "key": "hue straight red high destination 25 single",
+      "kind": "sample",
+      "value": [0.25098, 0.847059]
+    },
+    {
+      "key": "hue straight red high destination 25 tiled",
+      "kind": "sample",
+      "value": [0.25098, 0.8]
+    },
+    {
+      "key": "hue straight red high destination 50 single",
+      "kind": "sample",
+      "value": [0.501961, 0.898039]
+    },
+    {
+      "key": "hue straight red high destination 50 tiled",
+      "kind": "sample",
+      "value": [0.501961, 0.8]
+    },
+    {
+      "key": "hue straight red high destination 75 single",
+      "kind": "sample",
+      "value": [0.74902, 0.94902]
+    },
+    {
+      "key": "hue straight red high destination 75 tiled",
+      "kind": "sample",
+      "value": [0.74902, 0.8]
+    },
+    {
+      "key": "saturation straight red high destination 25 single",
+      "kind": "sample",
+      "value": [0.25098, 0.847059]
+    },
+    {
+      "key": "saturation straight red high destination 25 tiled",
+      "kind": "sample",
+      "value": [0.25098, 0.8]
+    },
+    {
+      "key": "saturation straight red high destination 50 single",
+      "kind": "sample",
+      "value": [0.501961, 0.898039]
+    },
+    {
+      "key": "saturation straight red high destination 50 tiled",
+      "kind": "sample",
+      "value": [0.501961, 0.8]
+    },
+    {
+      "key": "saturation straight red high destination 75 single",
+      "kind": "sample",
+      "value": [0.74902, 0.94902]
+    },
+    {
+      "key": "saturation straight red high destination 75 tiled",
+      "kind": "sample",
+      "value": [0.74902, 0.8]
+    },
+    {
+      "key": "color straight red high destination 25 single",
+      "kind": "sample",
+      "value": [0.25098, 0.847059]
+    },
+    {
+      "key": "color straight red high destination 25 tiled",
+      "kind": "sample",
+      "value": [0.25098, 0.8]
+    },
+    {
+      "key": "color straight red high destination 50 single",
+      "kind": "sample",
+      "value": [0.501961, 0.898039]
+    },
+    {
+      "key": "color straight red high destination 50 tiled",
+      "kind": "sample",
+      "value": [0.501961, 0.8]
+    },
+    {
+      "key": "color straight red high destination 75 single",
+      "kind": "sample",
+      "value": [0.74902, 0.94902]
+    },
+    {
+      "key": "color straight red high destination 75 tiled",
+      "kind": "sample",
+      "value": [0.74902, 0.8]
+    },
+    {
+      "key": "luminosity straight red high destination 25 single",
+      "kind": "sample",
+      "value": [0.25098, 0.847059]
+    },
+    {
+      "key": "luminosity straight red high destination 25 tiled",
+      "kind": "sample",
+      "value": [0.25098, 0.8]
+    },
+    {
+      "key": "luminosity straight red high destination 50 single",
+      "kind": "sample",
+      "value": [0.501961, 0.898039]
+    },
+    {
+      "key": "luminosity straight red high destination 50 tiled",
+      "kind": "sample",
+      "value": [0.501961, 0.8]
+    },
+    {
+      "key": "luminosity straight red high destination 75 single",
+      "kind": "sample",
+      "value": [0.74902, 0.94902]
+    },
+    {
+      "key": "luminosity straight red high destination 75 tiled",
+      "kind": "sample",
+      "value": [0.74902, 0.8]
+    },
+    {
+      "key": "hue straight faint destination 25 single",
+      "kind": "sample",
+      "value": [0.25098, 0.54902]
+    },
+    {
+      "key": "hue straight faint destination 25 tiled",
+      "kind": "sample",
+      "value": [0.25098, 0.4]
+    },
+    {
+      "key": "hue straight faint destination 50 single",
+      "kind": "sample",
+      "value": [0.501961, 0.698039]
+    },
+    {
+      "key": "hue straight faint destination 50 tiled",
+      "kind": "sample",
+      "value": [0.501961, 0.4]
+    },
+    {
+      "key": "hue straight faint destination 75 single",
+      "kind": "sample",
+      "value": [0.74902, 0.847059]
+    },
+    {
+      "key": "hue straight faint destination 75 tiled",
+      "kind": "sample",
+      "value": [0.74902, 0.4]
+    },
+    {
+      "key": "saturation straight faint destination 25 single",
+      "kind": "sample",
+      "value": [0.25098, 0.54902]
+    },
+    {
+      "key": "saturation straight faint destination 25 tiled",
+      "kind": "sample",
+      "value": [0.25098, 0.4]
+    },
+    {
+      "key": "saturation straight faint destination 50 single",
+      "kind": "sample",
+      "value": [0.501961, 0.698039]
+    },
+    {
+      "key": "saturation straight faint destination 50 tiled",
+      "kind": "sample",
+      "value": [0.501961, 0.4]
+    },
+    {
+      "key": "saturation straight faint destination 75 single",
+      "kind": "sample",
+      "value": [0.74902, 0.847059]
+    },
+    {
+      "key": "saturation straight faint destination 75 tiled",
+      "kind": "sample",
+      "value": [0.74902, 0.4]
+    },
+    {
+      "key": "color straight faint destination 25 single",
+      "kind": "sample",
+      "value": [0.25098, 0.54902]
+    },
+    {
+      "key": "color straight faint destination 25 tiled",
+      "kind": "sample",
+      "value": [0.25098, 0.4]
+    },
+    {
+      "key": "color straight faint destination 50 single",
+      "kind": "sample",
+      "value": [0.501961, 0.698039]
+    },
+    {
+      "key": "color straight faint destination 50 tiled",
+      "kind": "sample",
+      "value": [0.501961, 0.4]
+    },
+    {
+      "key": "color straight faint destination 75 single",
+      "kind": "sample",
+      "value": [0.74902, 0.847059]
+    },
+    {
+      "key": "color straight faint destination 75 tiled",
+      "kind": "sample",
+      "value": [0.74902, 0.4]
+    },
+    {
+      "key": "luminosity straight faint destination 25 single",
+      "kind": "sample",
+      "value": [0.25098, 0.54902]
+    },
+    {
+      "key": "luminosity straight faint destination 25 tiled",
+      "kind": "sample",
+      "value": [0.25098, 0.4]
+    },
+    {
+      "key": "luminosity straight faint destination 50 single",
+      "kind": "sample",
+      "value": [0.501961, 0.698039]
+    },
+    {
+      "key": "luminosity straight faint destination 50 tiled",
+      "kind": "sample",
+      "value": [0.501961, 0.4]
+    },
+    {
+      "key": "luminosity straight faint destination 75 single",
+      "kind": "sample",
+      "value": [0.74902, 0.847059]
+    },
+    {
+      "key": "luminosity straight faint destination 75 tiled",
+      "kind": "sample",
+      "value": [0.74902, 0.4]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "4ebef63165b1ac47b87d406c4cf553e25a89a8a1d366a0bbf8569589fa717d5b"
+}

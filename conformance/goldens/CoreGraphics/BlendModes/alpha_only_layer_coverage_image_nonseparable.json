@@ -1,0 +1,488 @@
+{
+  "probe": "CoreGraphics/BlendModes/alpha_only_layer_coverage_image_nonseparable",
+  "records": [
+    {
+      "key": "hue red low destination 25 single rectangle",
+      "kind": "sample",
+      "value": [0.25098, 0.278431, 0.305882, 0.278431]
+    },
+    {
+      "key": "hue red low destination 25 single clip",
+      "kind": "sample",
+      "value": [0.25098, 0.278431, 0.305882, 0.278431]
+    },
+    {
+      "key": "hue red low destination 25 tiled clip",
+      "kind": "sample",
+      "value": [0.25098, 0.384314, 0.8, 0.384314]
+    },
+    {
+      "key": "hue red low destination 75 single rectangle",
+      "kind": "sample",
+      "value": [0.74902, 0.756863, 0.768627, 0.756863]
+    },
+    {
+      "key": "hue red low destination 75 single clip",
+      "kind": "sample",
+      "value": [0.74902, 0.756863, 0.768627, 0.756863]
+    },
+    {
+      "key": "hue red low destination 75 tiled clip",
+      "kind": "sample",
+      "value": [0.74902, 0.760784, 0.8, 0.760784]
+    },
+    {
+      "key": "saturation red low destination 25 single rectangle",
+      "kind": "sample",
+      "value": [0.25098, 0.278431, 0.305882, 0.278431]
+    },
+    {
+      "key": "saturation red low destination 25 single clip",
+      "kind": "sample",
+      "value": [0.25098, 0.278431, 0.305882, 0.278431]
+    },
+    {
+      "key": "saturation red low destination 25 tiled clip",
+      "kind": "sample",
+      "value": [0.25098, 0.384314, 0.8, 0.384314]
+    },
+    {
+      "key": "saturation red low destination 75 single rectangle",
+      "kind": "sample",
+      "value": [0.74902, 0.756863, 0.768627, 0.756863]
+    },
+    {
+      "key": "saturation red low destination 75 single clip",
+      "kind": "sample",
+      "value": [0.74902, 0.756863, 0.768627, 0.756863]
+    },
+    {
+      "key": "saturation red low destination 75 tiled clip",
+      "kind": "sample",
+      "value": [0.74902, 0.760784, 0.8, 0.760784]
+    },
+    {
+      "key": "color red low destination 25 single rectangle",
+      "kind": "sample",
+      "value": [0.25098, 0.278431, 0.305882, 0.278431]
+    },
+    {
+      "key": "color red low destination 25 single clip",
+      "kind": "sample",
+      "value": [0.25098, 0.278431, 0.305882, 0.278431]
+    },
+    {
+      "key": "color red low destination 25 tiled clip",
+      "kind": "sample",
+      "value": [0.25098, 0.384314, 0.8, 0.384314]
+    },
+    {
+      "key": "color red low destination 75 single rectangle",
+      "kind": "sample",
+      "value": [0.74902, 0.756863, 0.768627, 0.756863]
+    },
+    {
+      "key": "color red low destination 75 single clip",
+      "kind": "sample",
+      "value": [0.74902, 0.756863, 0.768627, 0.756863]
+    },
+    {
+      "key": "color red low destination 75 tiled clip",
+      "kind": "sample",
+      "value": [0.74902, 0.760784, 0.8, 0.760784]
+    },
+    {
+      "key": "luminosity red low destination 25 single rectangle",
+      "kind": "sample",
+      "value": [0.25098, 0.278431, 0.305882, 0.278431]
+    },
+    {
+      "key": "luminosity red low destination 25 single clip",
+      "kind": "sample",
+      "value": [0.25098, 0.278431, 0.305882, 0.278431]
+    },
+    {
+      "key": "luminosity red low destination 25 tiled clip",
+      "kind": "sample",
+      "value": [0.25098, 0.384314, 0.8, 0.384314]
+    },
+    {
+      "key": "luminosity red low destination 75 single rectangle",
+      "kind": "sample",
+      "value": [0.74902, 0.756863, 0.768627, 0.756863]
+    },
+    {
+      "key": "luminosity red low destination 75 single clip",
+      "kind": "sample",
+      "value": [0.74902, 0.756863, 0.768627, 0.756863]
+    },
+    {
+      "key": "luminosity red low destination 75 tiled clip",
+      "kind": "sample",
+      "value": [0.74902, 0.760784, 0.8, 0.760784]
+    },
+    {
+      "key": "hue red high destination 25 single rectangle",
+      "kind": "sample",
+      "value": [0.25098, 0.541176, 0.835294, 0.541176]
+    },
+    {
+      "key": "hue red high destination 25 single clip",
+      "kind": "sample",
+      "value": [0.25098, 0.541176, 0.835294, 0.541176]
+    },
+    {
+      "key": "hue red high destination 25 tiled clip",
+      "kind": "sample",
+      "value": [0.25098, 0.384314, 0.8, 0.384314]
+    },
+    {
+      "key": "hue red high destination 75 single rectangle",
+      "kind": "sample",
+      "value": [0.74902, 0.847059, 0.945098, 0.847059]
+    },
+    {
+      "key": "hue red high destination 75 single clip",
+      "kind": "sample",
+      "value": [0.74902, 0.847059, 0.945098, 0.847059]
+    },
+    {
+      "key": "hue red high destination 75 tiled clip",
+      "kind": "sample",
+      "value": [0.74902, 0.760784, 0.8, 0.760784]
+    },
+    {
+      "key": "saturation red high destination 25 single rectangle",
+      "kind": "sample",
+      "value": [0.25098, 0.541176, 0.835294, 0.541176]
+    },
+    {
+      "key": "saturation red high destination 25 single clip",
+      "kind": "sample",
+      "value": [0.25098, 0.541176, 0.835294, 0.541176]
+    },
+    {
+      "key": "saturation red high destination 25 tiled clip",
+      "kind": "sample",
+      "value": [0.25098, 0.384314, 0.8, 0.384314]
+    },
+    {
+      "key": "saturation red high destination 75 single rectangle",
+      "kind": "sample",
+      "value": [0.74902, 0.847059, 0.945098, 0.847059]
+    },
+    {
+      "key": "saturation red high destination 75 single clip",
+      "kind": "sample",
+      "value": [0.74902, 0.847059, 0.945098, 0.847059]
+    },
+    {
+      "key": "saturation red high destination 75 tiled clip",
+      "kind": "sample",
+      "value": [0.74902, 0.760784, 0.8, 0.760784]
+    },
+    {
+      "key": "color red high destination 25 single rectangle",
+      "kind": "sample",
+      "value": [0.25098, 0.541176, 0.835294, 0.541176]
+    },
+    {
+      "key": "color red high destination 25 single clip",
+      "kind": "sample",
+      "value": [0.25098, 0.541176, 0.835294, 0.541176]
+    },
+    {
+      "key": "color red high destination 25 tiled clip",
+      "kind": "sample",
+      "value": [0.25098, 0.384314, 0.8, 0.384314]
+    },
+    {
+      "key": "color red high destination 75 single rectangle",
+      "kind": "sample",
+      "value": [0.74902, 0.847059, 0.945098, 0.847059]
+    },
+    {
+      "key": "color red high destination 75 single clip",
+      "kind": "sample",
+      "value": [0.74902, 0.847059, 0.945098, 0.847059]
+    },
+    {
+      "key": "color red high destination 75 tiled clip",
+      "kind": "sample",
+      "value": [0.74902, 0.760784, 0.8, 0.760784]
+    },
+    {
+      "key": "luminosity red high destination 25 single rectangle",
+      "kind": "sample",
+      "value": [0.25098, 0.541176, 0.835294, 0.541176]
+    },
+    {
+      "key": "luminosity red high destination 25 single clip",
+      "kind": "sample",
+      "value": [0.25098, 0.541176, 0.835294, 0.541176]
+    },
+    {
+      "key": "luminosity red high destination 25 tiled clip",
+      "kind": "sample",
+      "value": [0.25098, 0.384314, 0.8, 0.384314]
+    },
+    {
+      "key": "luminosity red high destination 75 single rectangle",
+      "kind": "sample",
+      "value": [0.74902, 0.847059, 0.945098, 0.847059]
+    },
+    {
+      "key": "luminosity red high destination 75 single clip",
+      "kind": "sample",
+      "value": [0.74902, 0.847059, 0.945098, 0.847059]
+    },
+    {
+      "key": "luminosity red high destination 75 tiled clip",
+      "kind": "sample",
+      "value": [0.74902, 0.760784, 0.8, 0.760784]
+    },
+    {
+      "key": "hue faint destination 25 single rectangle",
+      "kind": "sample",
+      "value": [0.25098, 0.278431, 0.305882, 0.278431]
+    },
+    {
+      "key": "hue faint destination 25 single clip",
+      "kind": "sample",
+      "value": [0.25098, 0.278431, 0.305882, 0.278431]
+    },
+    {
+      "key": "hue faint destination 25 tiled clip",
+      "kind": "sample",
+      "value": [0.25098, 0.286275, 0.4, 0.286275]
+    },
+    {
+      "key": "hue faint destination 75 single rectangle",
+      "kind": "sample",
+      "value": [0.74902, 0.756863, 0.768627, 0.756863]
+    },
+    {
+      "key": "hue faint destination 75 single clip",
+      "kind": "sample",
+      "value": [0.74902, 0.756863, 0.768627, 0.756863]
+    },
+    {
+      "key": "hue faint destination 75 tiled clip",
+      "kind": "sample",
+      "value": [0.74902, 0.662745, 0.4, 0.662745]
+    },
+    {
+      "key": "saturation faint destination 25 single rectangle",
+      "kind": "sample",
+      "value": [0.25098, 0.278431, 0.305882, 0.278431]
+    },
+    {
+      "key": "saturation faint destination 25 single clip",
+      "kind": "sample",
+      "value": [0.25098, 0.278431, 0.305882, 0.278431]
+    },
+    {
+      "key": "saturation faint destination 25 tiled clip",
+      "kind": "sample",
+      "value": [0.25098, 0.286275, 0.4, 0.286275]
+    },
+    {
+      "key": "saturation faint destination 75 single rectangle",
+      "kind": "sample",
+      "value": [0.74902, 0.756863, 0.768627, 0.756863]
+    },
+    {
+      "key": "saturation faint destination 75 single clip",
+      "kind": "sample",
+      "value": [0.74902, 0.756863, 0.768627, 0.756863]
+    },
+    {
+      "key": "saturation faint destination 75 tiled clip",
+      "kind": "sample",
+      "value": [0.74902, 0.662745, 0.4, 0.662745]
+    },
+    {
+      "key": "color faint destination 25 single rectangle",
+      "kind": "sample",
+      "value": [0.25098, 0.278431, 0.305882, 0.278431]
+    },
+    {
+      "key": "color faint destination 25 single clip",
+      "kind": "sample",
+      "value": [0.25098, 0.278431, 0.305882, 0.278431]
+    },
+    {
+      "key": "color faint destination 25 tiled clip",
+      "kind": "sample",
+      "value": [0.25098, 0.286275, 0.4, 0.286275]
+    },
+    {
+      "key": "color faint destination 75 single rectangle",
+      "kind": "sample",
+      "value": [0.74902, 0.756863, 0.768627, 0.756863]
+    },
+    {
+      "key": "color faint destination 75 single clip",
+      "kind": "sample",
+      "value": [0.74902, 0.756863, 0.768627, 0.756863]
+    },
+    {
+      "key": "color faint destination 75 tiled clip",
+      "kind": "sample",
+      "value": [0.74902, 0.662745, 0.4, 0.662745]
+    },
+    {
+      "key": "luminosity faint destination 25 single rectangle",
+      "kind": "sample",
+      "value": [0.25098, 0.278431, 0.305882, 0.278431]
+    },
+    {
+      "key": "luminosity faint destination 25 single clip",
+      "kind": "sample",
+      "value": [0.25098, 0.278431, 0.305882, 0.278431]
+    },
+    {
+      "key": "luminosity faint destination 25 tiled clip",
+      "kind": "sample",
+      "value": [0.25098, 0.286275, 0.4, 0.286275]
+    },
+    {
+      "key": "luminosity faint destination 75 single rectangle",
+      "kind": "sample",
+      "value": [0.74902, 0.756863, 0.768627, 0.756863]
+    },
+    {
+      "key": "luminosity faint destination 75 single clip",
+      "kind": "sample",
+      "value": [0.74902, 0.756863, 0.768627, 0.756863]
+    },
+    {
+      "key": "luminosity faint destination 75 tiled clip",
+      "kind": "sample",
+      "value": [0.74902, 0.662745, 0.4, 0.662745]
+    },
+    {
+      "key": "hue first destination 25 single rectangle",
+      "kind": "sample",
+      "value": [0.25098, 0.384314, 0.517647, 0.384314]
+    },
+    {
+      "key": "hue first destination 25 single clip",
+      "kind": "sample",
+      "value": [0.25098, 0.384314, 0.517647, 0.384314]
+    },
+    {
+      "key": "hue first destination 25 tiled clip",
+      "kind": "sample",
+      "value": [0.25098, 0.333333, 0.6, 0.333333]
+    },
+    {
+      "key": "hue first destination 75 single rectangle",
+      "kind": "sample",
+      "value": [0.74902, 0.792157, 0.835294, 0.792157]
+    },
+    {
+      "key": "hue first destination 75 single clip",
+      "kind": "sample",
+      "value": [0.74902, 0.792157, 0.835294, 0.792157]
+    },
+    {
+      "key": "hue first destination 75 tiled clip",
+      "kind": "sample",
+      "value": [0.74902, 0.709804, 0.6, 0.709804]
+    },
+    {
+      "key": "saturation first destination 25 single rectangle",
+      "kind": "sample",
+      "value": [0.25098, 0.384314, 0.517647, 0.384314]
+    },
+    {
+      "key": "saturation first destination 25 single clip",
+      "kind": "sample",
+      "value": [0.25098, 0.384314, 0.517647, 0.384314]
+    },
+    {
+      "key": "saturation first destination 25 tiled clip",
+      "kind": "sample",
+      "value": [0.25098, 0.333333, 0.6, 0.333333]
+    },
+    {
+      "key": "saturation first destination 75 single rectangle",
+      "kind": "sample",
+      "value": [0.74902, 0.792157, 0.835294, 0.792157]
+    },
+    {
+      "key": "saturation first destination 75 single clip",
+      "kind": "sample",
+      "value": [0.74902, 0.792157, 0.835294, 0.792157]
+    },
+    {
+      "key": "saturation first destination 75 tiled clip",
+      "kind": "sample",
+      "value": [0.74902, 0.709804, 0.6, 0.709804]
+    },
+    {
+      "key": "color first destination 25 single rectangle",
+      "kind": "sample",
+      "value": [0.25098, 0.384314, 0.517647, 0.384314]
+    },
+    {
+      "key": "color first destination 25 single clip",
+      "kind": "sample",
+      "value": [0.25098, 0.384314, 0.517647, 0.384314]
+    },
+    {
+      "key": "color first destination 25 tiled clip",
+      "kind": "sample",
+      "value": [0.25098, 0.333333, 0.6, 0.333333]
+    },
+    {
+      "key": "color first destination 75 single rectangle",
+      "kind": "sample",
+      "value": [0.74902, 0.792157, 0.835294, 0.792157]
+    },
+    {
+      "key": "color first destination 75 single clip",
+      "kind": "sample",
+      "value": [0.74902, 0.792157, 0.835294, 0.792157]
+    },
+    {
+      "key": "color first destination 75 tiled clip",
+      "kind": "sample",
+      "value": [0.74902, 0.709804, 0.6, 0.709804]
+    },
+    {
+      "key": "luminosity first destination 25 single rectangle",
+      "kind": "sample",
+      "value": [0.25098, 0.384314, 0.517647, 0.384314]
+    },
+    {
+      "key": "luminosity first destination 25 single clip",
+      "kind": "sample",
+      "value": [0.25098, 0.384314, 0.517647, 0.384314]
+    },
+    {
+      "key": "luminosity first destination 25 tiled clip",
+      "kind": "sample",
+      "value": [0.25098, 0.333333, 0.6, 0.333333]
+    },
+    {
+      "key": "luminosity first destination 75 single rectangle",
+      "kind": "sample",
+      "value": [0.74902, 0.792157, 0.835294, 0.792157]
+    },
+    {
+      "key": "luminosity first destination 75 single clip",
+      "kind": "sample",
+      "value": [0.74902, 0.792157, 0.835294, 0.792157]
+    },
+    {
+      "key": "luminosity first destination 75 tiled clip",
+      "kind": "sample",
+      "value": [0.74902, 0.709804, 0.6, 0.709804]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "04c5f1238921879f7112b33bb9a59d9f826df954ba534b806edcbac609c91b48"
+}
