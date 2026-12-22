@@ -1,0 +1,78 @@
+{
+  "probe": "Foundation/TaskProgress/data_many_deliveries",
+  "records": [
+    {
+      "key": "after1",
+      "kind": "value",
+      "value": {
+        "completed": 5,
+        "finished": false,
+        "fraction": 0.0595,
+        "total": 100
+      }
+    },
+    {
+      "key": "after99",
+      "kind": "value",
+      "value": {
+        "completed": 5,
+        "finished": false,
+        "fraction": 0.9905,
+        "total": 100
+      }
+    },
+    {
+      "key": "after100",
+      "kind": "value",
+      "value": {
+        "completed": 5,
+        "finished": false,
+        "fraction": 0.9905,
+        "total": 100
+      }
+    },
+    {
+      "key": "after120",
+      "kind": "value",
+      "value": {
+        "completed": 5,
+        "finished": false,
+        "fraction": 0.9905,
+        "total": 100
+      }
+    },
+    {
+      "key": "after150",
+      "kind": "value",
+      "value": {
+        "completed": 5,
+        "finished": false,
+        "fraction": 0.9905,
+        "total": 100
+      }
+    },
+    {
+      "key": "deliveriesArrived",
+      "kind": "value",
+      "value": 150
+    },
+    {
+      "key": "completionArrived",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "afterCompletion",
+      "kind": "value",
+      "value": {
+        "completed": 100,
+        "finished": true,
+        "fraction": 1.0,
+        "total": 100
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "438192e0678047fa801a9d7b5b52f5609a6975d57933c35a56f9877626ac9d48"
+}
