@@ -310,7 +310,7 @@ read 2026-12-22). The pages read give no font or color for a section header, so 
 the earlier statements that leave them out describe the items before it.
 
 Eight probes under `SwiftUI/SystemFont`, `list_header_*`, ask it. A title-string header can carry no measurement of its own, so each header is
-read from pixels drawn at scale 2, in a window only as tall as the rows need: the box of what differs from the background between two measured rows, the darkest point in it (the
+read from its region alone, drawn at the screen's scale of 3 in a window only as tall as the rows need: the box of what differs from the background between two measured rows, the darkest point in it (the
 lightest in the dark style) and a background point beside it.
 
 - Font, one probe per style, light: the box of a string header and of a `Text` header, the `Text` header's frame, and the boxes and frames of
@@ -329,12 +329,13 @@ The goldens of the `list_header_*` probes, recorded after the questions above, a
 - Font: a string header and a `Text` header draw the box of a `.headline` row (`list_header_font_inset_grouped`, `list_header_font_plain`: the `Text` header's frame is 152.333 by 20.333, as
   `.headline` and system 17 semibold; body is 145.667 wide). No case is changed. `header_font_environment` shows that the header's environment font stays nil, so this is the default of its text, not an
   environment value.
-- Color (`list_header_color_*`): in the first committed version of these goldens, drawn at scale 3, the screen's, an unset header is (133, 133, 139) on (242, 242, 247) in the inset grouped style,
-  (138, 138, 142) on white in the plain style, and (141, 141, 147) on black in the dark style of both, which is `secondaryLabel` over the background; a `Text` set to `.primary` looks the same, and
-  `.secondary` is `tertiaryLabel` over the background. The present goldens draw at scale 2, where the darkest point overshoots by the reduction (an unset light header reads (123, 123, 129) inset).
+- Color (`list_header_color_*`): each golden holds, for each header, the extreme point and the background at the screen's scale. The target draws
+  an unset header and one whose `Text` is set to `.primary` in `secondaryLabel` over the background, and `.secondary` in `tertiaryLabel`; the
+  judge of these probes says whether that agrees with the goldens.
 - The app's settings (`list_header_settings_*`): a font or foreground set on the header's `Text` or on the list replaces the default.
 - Plain style: rows and headers begin 16 points from the side, a header has 22 points before it, the first included, and 10 around its text as in the inset grouped style; the background is white.
-  A separator lies at the end of a section's last row, 16 points from both sides (`list_header_color_plain_dark`: the box above the `.secondary` header reaches from y = 404.5, 369 points wide).
+  A separator lies at the end of a section's last row, 16 points from both sides (first seen in the header boxes of `list_header_color_plain_dark`, whose
+  regions now start below it).
 
 The target follows these: a header's text is in the headline font and one label level below other content, a font or foreground of the app replaces the default, and `.red` is `systemRed`. The color
 scheme of a window's content follows `UIWindow.overrideUserInterfaceStyle`. `foregroundStyle(_:)` also colors a shape that is given no paint.

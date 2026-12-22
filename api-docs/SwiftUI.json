@@ -15338,7 +15338,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/insetgroupedliststyle/init()",
       "area": "SwiftUI/List",
-      "compileProbe": "SwiftUI/SystemFont/list_header_font_inset_grouped"
+      "compileProbe": "SwiftUI/SystemFont/list_header_color_inset_grouped_light"
     },
     {
       "name": "PlainListStyle",
@@ -15393,7 +15393,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/plainliststyle/init()",
       "area": "SwiftUI/List",
-      "compileProbe": "SwiftUI/SystemFont/list_header_font_plain"
+      "compileProbe": "SwiftUI/SystemFont/list_header_color_plain_light"
     },
     {
       "name": "ListStyle.insetGrouped",
@@ -15465,7 +15465,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/hierarchicalshapestyle",
       "area": "SwiftUI/Color",
-      "compileProbe": "SwiftUI/SystemFont/list_header_color_plain_light"
+      "compileProbe": null
     },
     {
       "name": "HierarchicalShapeStyle:Copyable",
@@ -15483,7 +15483,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/hierarchicalshapestyle",
       "area": "SwiftUI/Color",
-      "compileProbe": "SwiftUI/SystemFont/list_header_color_plain_light"
+      "compileProbe": null
     },
     {
       "name": "HierarchicalShapeStyle:Sendable",
@@ -15501,7 +15501,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/hierarchicalshapestyle",
       "area": "SwiftUI/Color",
-      "compileProbe": "SwiftUI/SystemFont/list_header_color_plain_light"
+      "compileProbe": null
     },
     {
       "name": "HierarchicalShapeStyle:SendableMetatype",
@@ -15519,7 +15519,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/hierarchicalshapestyle",
       "area": "SwiftUI/Color",
-      "compileProbe": "SwiftUI/SystemFont/list_header_color_plain_light"
+      "compileProbe": null
     },
     {
       "name": "HierarchicalShapeStyle:ShapeStyle",
@@ -15594,7 +15594,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/shapestyle/black",
       "area": "SwiftUI/Color",
-      "compileProbe": "SwiftUI/SystemFont/list_header_settings_plain"
+      "compileProbe": null
     },
     {
       "name": "ShapeStyle.blue",
@@ -15613,7 +15613,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/shapestyle/blue",
       "area": "SwiftUI/Color",
-      "compileProbe": "SwiftUI/SystemFont/list_header_settings_plain"
+      "compileProbe": null
     },
     {
       "name": "ShapeStyle.brown",
@@ -15632,7 +15632,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/shapestyle/brown",
       "area": "SwiftUI/Color",
-      "compileProbe": "SwiftUI/SystemFont/list_header_settings_plain"
+      "compileProbe": null
     },
     {
       "name": "ShapeStyle.clear",
@@ -15651,7 +15651,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/shapestyle/clear",
       "area": "SwiftUI/Color",
-      "compileProbe": "SwiftUI/SystemFont/list_header_settings_plain"
+      "compileProbe": null
     },
     {
       "name": "ShapeStyle.cyan",
@@ -15670,7 +15670,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/shapestyle/cyan",
       "area": "SwiftUI/Color",
-      "compileProbe": "SwiftUI/SystemFont/list_header_settings_plain"
+      "compileProbe": null
     },
     {
       "name": "ShapeStyle.gray",
@@ -15689,7 +15689,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/shapestyle/gray",
       "area": "SwiftUI/Color",
-      "compileProbe": "SwiftUI/SystemFont/list_header_settings_plain"
+      "compileProbe": null
     },
     {
       "name": "ShapeStyle.green",
@@ -15708,7 +15708,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/shapestyle/green",
       "area": "SwiftUI/Color",
-      "compileProbe": "SwiftUI/SystemFont/list_header_settings_plain"
+      "compileProbe": null
     },
     {
       "name": "ShapeStyle.indigo",
@@ -15727,7 +15727,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/shapestyle/indigo",
       "area": "SwiftUI/Color",
-      "compileProbe": "SwiftUI/SystemFont/list_header_settings_plain"
+      "compileProbe": null
     },
     {
       "name": "ShapeStyle.mint",
@@ -15746,7 +15746,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/shapestyle/mint",
       "area": "SwiftUI/Color",
-      "compileProbe": "SwiftUI/SystemFont/list_header_settings_plain"
+      "compileProbe": null
     },
     {
       "name": "ShapeStyle.orange",
@@ -15765,7 +15765,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/shapestyle/orange",
       "area": "SwiftUI/Color",
-      "compileProbe": "SwiftUI/SystemFont/list_header_settings_plain"
+      "compileProbe": null
     },
     {
       "name": "ShapeStyle.pink",
@@ -15784,7 +15784,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/shapestyle/pink",
       "area": "SwiftUI/Color",
-      "compileProbe": "SwiftUI/SystemFont/list_header_settings_plain"
+      "compileProbe": null
     },
     {
       "name": "ShapeStyle.purple",
@@ -15803,7 +15803,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/shapestyle/purple",
       "area": "SwiftUI/Color",
-      "compileProbe": "SwiftUI/SystemFont/list_header_settings_plain"
+      "compileProbe": null
     },
     {
       "name": "ShapeStyle.red",
@@ -15841,7 +15841,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/shapestyle/teal",
       "area": "SwiftUI/Color",
-      "compileProbe": "SwiftUI/SystemFont/list_header_settings_plain"
+      "compileProbe": null
     },
     {
       "name": "ShapeStyle.white",
@@ -15860,7 +15860,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/shapestyle/white",
       "area": "SwiftUI/Color",
-      "compileProbe": "SwiftUI/SystemFont/list_header_settings_plain"
+      "compileProbe": null
     },
     {
       "name": "ShapeStyle.yellow",
@@ -15879,7 +15879,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/shapestyle/yellow",
       "area": "SwiftUI/Color",
-      "compileProbe": "SwiftUI/SystemFont/list_header_settings_plain"
+      "compileProbe": null
     },
     {
       "name": "Font.system(size:weight:design:)",
@@ -15915,7 +15915,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/font/design",
       "area": "SwiftUI/Font",
-      "compileProbe": "SwiftUI/SystemFont/list_header_font_plain",
+      "compileProbe": null,
       "membersTranscribed": true
     },
     {
@@ -15934,7 +15934,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/font/design",
       "area": "SwiftUI/Font",
-      "compileProbe": "SwiftUI/SystemFont/list_header_font_plain"
+      "compileProbe": null
     },
     {
       "name": "Font.Design:Hashable",
@@ -15952,7 +15952,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/font/design",
       "area": "SwiftUI/Font",
-      "compileProbe": "SwiftUI/SystemFont/list_header_font_plain"
+      "compileProbe": null
     },
     {
       "name": "Font.Design:Sendable",
@@ -15970,7 +15970,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/font/design",
       "area": "SwiftUI/Font",
-      "compileProbe": "SwiftUI/SystemFont/list_header_font_plain"
+      "compileProbe": null
     },
     {
       "name": "Font.Design:SendableMetatype",
@@ -15988,7 +15988,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/font/design",
       "area": "SwiftUI/Font",
-      "compileProbe": "SwiftUI/SystemFont/list_header_font_plain"
+      "compileProbe": null
     },
     {
       "name": "Font.Design.default",
@@ -16006,7 +16006,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/font/design/default",
       "area": "SwiftUI/Font",
-      "compileProbe": "SwiftUI/SystemFont/list_header_font_plain"
+      "compileProbe": null
     },
     {
       "name": "Font.Design.monospaced",
@@ -16024,7 +16024,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/font/design/monospaced",
       "area": "SwiftUI/Font",
-      "compileProbe": "SwiftUI/SystemFont/list_header_font_plain"
+      "compileProbe": null
     },
     {
       "name": "Font.Design.rounded",
@@ -16042,7 +16042,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/font/design/rounded",
       "area": "SwiftUI/Font",
-      "compileProbe": "SwiftUI/SystemFont/list_header_font_plain"
+      "compileProbe": null
     },
     {
       "name": "Font.Design.serif",
@@ -16060,7 +16060,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/font/design/serif",
       "area": "SwiftUI/Font",
-      "compileProbe": "SwiftUI/SystemFont/list_header_font_plain"
+      "compileProbe": null
     },
     {
       "name": "Text.foregroundStyle(_:)",
@@ -16097,6 +16097,96 @@
       "url": "https://developer.apple.com/documentation/swiftui/view/foregroundstyle(_:)",
       "area": "SwiftUI/View",
       "compileProbe": "SwiftUI/SystemFont/list_header_settings_plain"
+    },
+    {
+      "name": "Font.Weight.ultraLight",
+      "kind": "property",
+      "declaration": "static let ultraLight: Font.Weight",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/font/weight/ultralight",
+      "area": "SwiftUI/Font",
+      "compileProbe": null
+    },
+    {
+      "name": "Font.Weight.thin",
+      "kind": "property",
+      "declaration": "static let thin: Font.Weight",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/font/weight/thin",
+      "area": "SwiftUI/Font",
+      "compileProbe": null
+    },
+    {
+      "name": "Font.Weight.medium",
+      "kind": "property",
+      "declaration": "static let medium: Font.Weight",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/font/weight/medium",
+      "area": "SwiftUI/Font",
+      "compileProbe": null
+    },
+    {
+      "name": "Font.Weight.heavy",
+      "kind": "property",
+      "declaration": "static let heavy: Font.Weight",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/font/weight/heavy",
+      "area": "SwiftUI/Font",
+      "compileProbe": null
+    },
+    {
+      "name": "Font.Weight.black",
+      "kind": "property",
+      "declaration": "static let black: Font.Weight",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/font/weight/black",
+      "area": "SwiftUI/Font",
+      "compileProbe": null
     }
   ]
 }
