@@ -1,0 +1,33 @@
+{
+  "probe": "Foundation/NotificationCenterMessages/u13_sequence_subject_matching",
+  "records": [
+    {
+      "key": "ready",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "ended",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "a",
+      "kind": "value",
+      "value": [1]
+    },
+    {
+      "key": "type",
+      "kind": "value",
+      "value": [1, 2, 3]
+    },
+    {
+      "key": "any",
+      "kind": "value",
+      "value": [1, 2, 3]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "01b586e826628debcbcaed5d44b69cf0e34f09f31d93c5ce81807eff01d27999"
+}

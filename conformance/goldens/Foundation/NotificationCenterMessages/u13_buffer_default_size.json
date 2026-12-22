@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NotificationCenterMessages/u13_buffer_default_size",
+  "records": [
+    {
+      "key": "ended",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "values",
+      "kind": "value",
+      "value": [2, 3, 4, 5, 6, 7, 8, 9, 10, 11]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "92cf9516b1c7b6e2a3555ec940ca144cf93a4f8e217ed9dd518154206c850f0d"
+}

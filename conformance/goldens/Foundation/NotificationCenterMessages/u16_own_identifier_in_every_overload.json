@@ -1,0 +1,38 @@
+{
+  "probe": "Foundation/NotificationCenterMessages/u16_own_identifier_in_every_overload",
+  "records": [
+    {
+      "key": "mainInstance",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "mainType",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "asyncInstance",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "asyncType",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "sequenceInstance",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "sequenceType",
+      "kind": "value",
+      "value": 1
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b05b23f1edc68f4f1f5986ac1b05da5559d200080b9a9ff69b6d131b75dd96bd"
+}

@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/NotificationCenterMessages/u13_cancel_ends_waiting_iteration",
+  "records": [
+    {
+      "key": "madeWhileWaiting",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "ended",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "madeAfterCancel",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "values",
+      "kind": "value",
+      "value": [1]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f9c05e43ab0a44bcbe83bda53f4480669c36e47ee03ad2f77cd4c57946af550c"
+}

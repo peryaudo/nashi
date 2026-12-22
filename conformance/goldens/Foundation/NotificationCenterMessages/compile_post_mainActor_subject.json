@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NotificationCenterMessages/compile_post_mainActor_subject",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "40bd96afa703170ea53d2d4a7ea49933fc92744b6555dbd9c5c9d6edd87b9dbc"
+}

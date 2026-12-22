@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NotificationCenterMessages/bounded_backlog_of_three_after_seven",
+  "records": [
+    {
+      "key": "ended",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "values",
+      "kind": "value",
+      "value": [24, 25, 26]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "08287015c02565eef424d5570ab8979ff99ab807ef25b2a86f30b9ea6e3b2c3f"
+}

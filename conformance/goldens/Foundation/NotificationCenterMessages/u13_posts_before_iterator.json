@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NotificationCenterMessages/u13_posts_before_iterator",
+  "records": [
+    {
+      "key": "ended",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "values",
+      "kind": "value",
+      "value": [2]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "259cc0482640d6a65969bdeacdea230d56f08b39188f6467ff80f5dbbb51bdc4"
+}
