@@ -160,6 +160,10 @@ The public goldens now record these answers:
 
 A binding change without any observable dependency in the presenter and changes to the window size while presented remain unprobed. The former `navigation_bar_content` probe was quarantined after three inconsistent oracle runs. The oracle report recorded only the disagreement, with no golden or individual run records retained in the worktree. Consequently the varying fields cannot be attributed from the available oracle evidence. The replacement `navigation_bar_geometry` has a golden from the matching oracle runs required by §7.2. In this toolbar-specific scenario, body evaluation counts, shared lifecycle event ordering, environment and outer preferences, window subview details and the full hierarchy snapshot remain unprobed. Those broader observations remain in the ordinary sheet probes. The navigation bar frame in a titled sheet remains recorded by [trees].
 
+`EnvironmentValues.accessibilityEnabled` in a presented sheet is open. [trees] shows a switch bound to it on in the sheet of the step `flag`, and no golden says whether the sheet or an earlier reading of the
+window's accessibility elements makes it true. Probes would settle it by recording the value in a root view, a sheet's content and a pushed view, before and after that reading. Until then the target passes on the
+inherited value.
+
 ## Ended the process
 
 None recorded.
