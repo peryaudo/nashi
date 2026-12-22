@@ -107,7 +107,6 @@ target, and the image still becomes smaller about one second after it is first r
 larger image there and so ends with a different image from both oracle logs. Settled by a standalone launch of an app whose button is there
 before its list, with the image read for two seconds.
 
-The `arriving_search_seen_button_then_*` probes of the memo's "A change under a presented field" are open, not verified against the oracle.
-They read the image up to 0.2 seconds after the screen has settled following the change. A reading about 2 seconds after the change is also
+The `arriving_search_seen_button_then_*` probes of the memo's "A change under a presented field" read the image up to 0.2 seconds after the screen has settled following the change. A reading about 2 seconds after the change is also
 open, not verified against the oracle: a probe finishes within one second (PROMPT.md R19). So a size change that comes about a second after
 the field is first read, as in the scenario log, can be missed by these probes.

@@ -80,7 +80,7 @@ private struct Row: View {
 
     var body: some View {
         journal.seen = shade
-        return (shade == 0 ? Color.red : Color.blue).frame(height: 44).onAppear { journal.rowsShown += 1 }
+        return (shade == 0 ? Color.red : Color(UIColor.blue)).frame(height: 44).onAppear { journal.rowsShown += 1 }
     }
 }
 

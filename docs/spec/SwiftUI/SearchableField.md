@@ -304,7 +304,8 @@ before a searchable list of two rows replaces a progress view), read the search 
 and read it again after settling and once more after a further 0.2 seconds. `arriving_search_seen_button_then_unread_environment` changes a
 custom environment value written above the screen that no view in it reads, `..._then_toolbar_environment` one that the button's label reads,
 `..._then_toolbar_state` a state of the screen that the toolbar builder reads, and `..._then_content_state` a state that only the list's rows
-read. They have no goldens yet, so this memo states no result.
+read. In all four goldens the image is (13, 9, 20.666667, 19.333333) before the change and (13, 9.333333, 20.333333, 18.666667) after it, at both
+later readings. So one change under a presented field with a button shrinks the image, whether or not any view reads what changed.
 
 ## Not probed
 
