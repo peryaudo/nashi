@@ -13,3 +13,5 @@
 
 `init(coder:)`, `encode(with:)` and `supportsSecureCoding` are `nashiUnimplemented`, as are
 `setLineDash` with a negative count or a nil pattern with a positive count.
+
+- Review finding open, not verified against the oracle: `Sources/UIKit/UIBezierPath.swift`:103: `UIBezierPath.contains(_:)` for a path with an earlier open subpath (an open triangle followed by another subpath, sampled left of the triangle and inside it, under both fill rules) is not verified; Nashi answers as `CGPath.contains` does.

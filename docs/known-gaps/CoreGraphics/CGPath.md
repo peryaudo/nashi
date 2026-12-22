@@ -8,3 +8,4 @@
   `relative_radius_infinite`: non-finite radii retain the recorded NaN elements, but the control
   and path box sizes and origins still differ. These are permitted non-finite gaps in this item.
   They are the only public probes of the area that fail on the target.
+- Review finding open, not verified against the oracle: `Sources/CoreGraphics/BitmapContext.swift`:1586: `CGPath.boundingBox` after `CGMutablePath.addPath(_:transform:)` adds, to an empty path, a path holding one full circle made by `addArc` from 0 to 2π under a shear, with a scaling, rotating or shearing transform, is not verified.
