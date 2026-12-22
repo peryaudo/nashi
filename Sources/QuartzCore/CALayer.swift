@@ -296,10 +296,6 @@ open class CALayer: NSObject, NSSecureCoding {
 
     // LayerContents U33: the drawn pixels become contents; an opaque layer has no alpha.
     private func drawBackingStore() {
-        if bounds.isEmpty {
-            contents = nil
-            return
-        }
         let width = bounds.width * contentsScale, height = bounds.height * contentsScale
         guard contentsScale > 0, width >= 1, height >= 1, width <= 16_384, height <= 16_384,
               width == width.rounded(), height == height.rounded(),
@@ -454,6 +450,10 @@ open class CALayer: NSObject, NSSecureCoding {
     }
 
     open func render(in ctx: CGContext) {
+        // A sublayer rendered alone below flipped geometry is not observed.
+        if ancestry.dropFirst().contains(where: { $0.isGeometryFlipped }) {
+            nashiUnimplemented("CALayer.isGeometryFlipped")
+        }
         renderSubtree(in: ctx)
     }
 
@@ -650,8 +650,11 @@ open class CALayer: NSObject, NSSecureCoding {
                 high += 0.5
             }
             var leading = max(0, low) / scale, trailing = max(0, length - high) / scale
-            // Caps that do not fit shrink in proportion.
+            // U21: equal caps that do not fit meet at the midpoint.
             if leading + trailing > points {
+                guard abs(leading - trailing) <= 1e-9 * max(leading, trailing) else {
+                    nashiUnimplemented("CALayer.render(in:)")
+                }
                 let shrink = points / (leading + trailing)
                 leading *= shrink
                 trailing *= shrink
@@ -672,9 +675,10 @@ open class CALayer: NSObject, NSSecureCoding {
             let position = origin + source[index] + fraction * length
             guard position >= 0, position <= CGFloat(limit) else { return nil }
             let ratio = (destination[index + 1] - destination[index]) * deviceExtent / length
+            // The context refuses a reduction at `.none`, so it gets the true ratio.
             if nearest || !(ratio < 1 - 1e-9) {
                 return LayerImageAxisSample(coordinate: position, offset: 0, count: limit,
-                                            deviceScale: max(1, ratio))
+                                            deviceScale: nearest ? ratio : max(1, ratio))
             }
             // A reduced part is filtered within its own whole pixels.
             let start = origin + source[index]

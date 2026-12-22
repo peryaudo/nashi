@@ -14,7 +14,8 @@
 
 - These trap with `nashiUnimplemented`, for lack of an observation: `display()` on a layer of class
   `CALayer` itself (other than an image view's), a backing store whose size is not a whole number of
-  pixels, scaled layer images at interpolation `.low` or `.medium`, a border together with a corner
+  pixels or empty, scaled layer images at interpolation `.low` or `.medium`, reduced ones at `.none`,
+  unequal fixed parts of a center rectangle that do not fit, `render(in:)` below flipped geometry, a border together with a corner
   radius, `convert(_:to:)` and `convert(_:from:)` across flipped geometry, a center rectangle with a
   negative extent, a crop or center on an image view with a template, orientation or caps, and
   `UIView.isOpaque` on a subclass other than `UIImageView`.

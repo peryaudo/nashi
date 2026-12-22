@@ -458,11 +458,17 @@ public final class CGContext: Hashable {
         // LayerContents U22: `.none` takes one source pixel; the other observed
         // qualities, `.default` and `.high`, filter alike.
         let nearestOnly = allowScaling && state.quality == .none
-        if allowScaling && !unitMapping && (state.quality == .low || state.quality == .medium) {
+        // A source map scales parts on its own, whatever the mapping of the whole.
+        if allowScaling && (sourceMap != nil || !unitMapping) && (state.quality == .low || state.quality == .medium) {
             nashiUnimplemented("CGContext.interpolationQuality")
         }
         let horizontalScale = (a * a + b * b).squareRoot()
         let verticalScale = (c * c + d * d).squareRoot()
+        // A reduction at `.none` is not observed. With a source map each part has its own scale.
+        func reduces(_ scale: CGFloat) -> Bool { scale < 1 - 1e-9 }
+        if nearestOnly && sourceMap == nil && (reduces(horizontalScale) || reduces(verticalScale)) {
+            nashiUnimplemented("CGContext.interpolationQuality")
+        }
         let reduceX = allowScaling && image.shouldInterpolate && horizontalScale < 1
         let reduceY = allowScaling && image.shouldInterpolate && verticalScale < 1
         // Q13 and ImageDrawing U9: whole-factor noninterpolating reductions
@@ -716,6 +722,9 @@ public final class CGContext: Hashable {
                         mappedAligned = false
                     }
                     if nearestOnly {
+                        if reduces(horizontal.deviceScale) || reduces(vertical.deviceScale) {
+                            nashiUnimplemented("CGContext.interpolationQuality")
+                        }
                         // A boundary between two pixels takes the lower one (U21).
                         func index(_ axis: LayerImageAxisSample, limit: Int) -> Int {
                             let position = CGFloat(axis.offset) + axis.coordinate
