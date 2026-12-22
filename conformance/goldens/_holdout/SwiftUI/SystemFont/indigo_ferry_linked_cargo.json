@@ -1,0 +1,182 @@
+{
+  "probe": "SwiftUI/SystemFont/indigo_ferry_linked_cargo",
+  "records": [
+    {
+      "key": "emptyFieldCount",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "emptyFieldFrames",
+      "kind": "geometry",
+      "value": [
+        [33.0, 803.0, 336.0, 38.0]
+      ]
+    },
+    {
+      "key": "emptySearchImageCount",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "emptySearchImageFrames",
+      "kind": "geometry",
+      "value": [
+        [13.0, 9.0, 20.666667, 19.333333]
+      ]
+    },
+    {
+      "key": "emptySearchImageBounds",
+      "kind": "geometry",
+      "value": [
+        [0.0, 0.0, 20.666667, 19.333333]
+      ]
+    },
+    {
+      "key": "emptySearchImageWindowFrames",
+      "kind": "geometry",
+      "value": [
+        [46.0, 812.0, 20.666667, 19.333333]
+      ]
+    },
+    {
+      "key": "emptySearchImageHidden",
+      "kind": "value",
+      "value": [false]
+    },
+    {
+      "key": "emptySearchImageAlpha",
+      "kind": "value",
+      "value": [1.0]
+    },
+    {
+      "key": "emptyOtherImageCount",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "emptyOtherImageFrames",
+      "kind": "geometry",
+      "value": [
+        [-120.0, -166.0, 642.0, 332.0],
+        [-120.0, 4.8, 642.0, 272.0]
+      ]
+    },
+    {
+      "key": "emptyOtherImageBounds",
+      "kind": "geometry",
+      "value": [
+        [0.0, 0.0, 642.0, 332.0],
+        [0.0, 0.0, 642.0, 272.0]
+      ]
+    },
+    {
+      "key": "emptyOtherImageWindowFrames",
+      "kind": "geometry",
+      "value": [
+        [-120.0, -166.0, 642.0, 332.0],
+        [-120.0, 738.0, 642.0, 272.0]
+      ]
+    },
+    {
+      "key": "emptyOtherImageHidden",
+      "kind": "value",
+      "value": [false, false]
+    },
+    {
+      "key": "emptyOtherImageAlpha",
+      "kind": "value",
+      "value": [0.01, 0.01]
+    },
+    {
+      "key": "afterFieldCount",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "afterFieldFrames",
+      "kind": "geometry",
+      "value": [
+        [33.0, 803.0, 336.0, 38.0]
+      ]
+    },
+    {
+      "key": "afterSearchImageCount",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "afterSearchImageFrames",
+      "kind": "geometry",
+      "value": [
+        [13.0, 9.333333, 20.333333, 18.666667]
+      ]
+    },
+    {
+      "key": "afterSearchImageBounds",
+      "kind": "geometry",
+      "value": [
+        [0.0, 0.0, 20.333333, 18.666667]
+      ]
+    },
+    {
+      "key": "afterSearchImageWindowFrames",
+      "kind": "geometry",
+      "value": [
+        [46.0, 812.333333, 20.333333, 18.666667]
+      ]
+    },
+    {
+      "key": "afterSearchImageHidden",
+      "kind": "value",
+      "value": [false]
+    },
+    {
+      "key": "afterSearchImageAlpha",
+      "kind": "value",
+      "value": [1.0]
+    },
+    {
+      "key": "afterOtherImageCount",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "afterOtherImageFrames",
+      "kind": "geometry",
+      "value": [
+        [-120.0, -166.0, 642.0, 332.0],
+        [-120.0, 4.8, 642.0, 272.0]
+      ]
+    },
+    {
+      "key": "afterOtherImageBounds",
+      "kind": "geometry",
+      "value": [
+        [0.0, 0.0, 642.0, 332.0],
+        [0.0, 0.0, 642.0, 272.0]
+      ]
+    },
+    {
+      "key": "afterOtherImageWindowFrames",
+      "kind": "geometry",
+      "value": [
+        [-120.0, -166.0, 642.0, 332.0],
+        [-120.0, 738.0, 642.0, 272.0]
+      ]
+    },
+    {
+      "key": "afterOtherImageHidden",
+      "kind": "value",
+      "value": [false, false]
+    },
+    {
+      "key": "afterOtherImageAlpha",
+      "kind": "value",
+      "value": [0.01, 0.01]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b9a7b957f736678a17144c7a4a200457eac8a718f51d959922dfec9e8d9cbd9a"
+}
