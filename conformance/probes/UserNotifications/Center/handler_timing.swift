@@ -31,7 +31,7 @@ func probe_UserNotifications_Center_handler_timing(_ r: Recorder) {
             $0.mainThread = Thread.isMainThread
         }
     }
-    ProbeRunLoop.run(until: { state.read().answered }, timeout: 10)
+    ProbeRunLoop.run(until: { state.read().answered }, timeout: 0.5)
     let value = state.read()
     r.record("answered", value.answered)
     r.record("mainThread", value.mainThread)

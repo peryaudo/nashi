@@ -128,8 +128,7 @@ return and nothing else here uses, `UNNotificationSetting`, `UNAlertStyle`, `UNS
   to avoid asking from an already answered state. The Q7 outcome goldens establish that an empty request leaves
   authorization undetermined, so the timing probe can also ask it safely from that state.
 - A prompt may stay on the screen over the host, and may make the application inactive for the probes that follow in the same
-  launch. The run-loop waits in `zz_request_z_empty_timing` end when the callback arrives; their ten-second bounds
-  are reached only if it does not. The other waits in Q6 and Q7 total less than one second. No probe reads
+  launch. The total bounded run-loop waits in Q6 and Q7 are less than one second. No probe reads
   the application's state or takes a screenshot after a request. Whether a prompt is shown cannot be read through a public
   API of the app, so it is not recorded.
 - The pending task of Q6 outlives its probe. It must not touch the recorder after the probe has returned: it writes to a box under

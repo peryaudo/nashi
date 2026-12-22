@@ -29,7 +29,7 @@ func probe_UserNotifications_Center_zz_request_z_empty_timing(_ r: Recorder) {
     center.getNotificationSettings { settings in
         before.update { $0 = settings.authorizationStatus.rawValue }
     }
-    ProbeRunLoop.run(until: { before.read() != nil }, timeout: 10)
+    ProbeRunLoop.run(until: { before.read() != nil }, timeout: 0.2)
     r.record("before", before.read())
     let fresh = before.read() == UNAuthorizationStatus.notDetermined.rawValue
     r.record("attempted", fresh)
@@ -42,7 +42,7 @@ func probe_UserNotifications_Center_zz_request_z_empty_timing(_ r: Recorder) {
             $0.mainThread = Thread.isMainThread
         }
     }
-    ProbeRunLoop.run(until: { state.read().answered }, timeout: 10)
+    ProbeRunLoop.run(until: { state.read().answered }, timeout: 0.5)
     let value = state.read()
     r.record("answered", value.answered)
     r.record("mainThread", value.mainThread)
