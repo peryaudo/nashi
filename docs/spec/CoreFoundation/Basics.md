@@ -101,6 +101,18 @@ Each name is a probe of `conformance/probes/CoreFoundation/Basics/`.
   so does that of a `CGDataProvider`'s data made from 32 bytes, which has the identifier of data
   (`byte_pointer_of_provider_data`). A `CFData` made from an `NSMutableData` after an append has the
   appended bytes (`mutable_data_converted_after_append`).
+- U14. Which of plain objects, strings, numbers, Booleans, data, arrays, dictionaries, sets, URLs,
+  attributed strings, null and dates share an identifier (`type_id_value_kinds`).
+- U15. Whether mutable strings, data, arrays, dictionaries, sets and attributed strings share the identifier
+  of the immutable kind (`type_id_mutable_kinds`).
+- U16. Which of plain objects, calendars, locales, time zones, errors and character sets, mutable or not,
+  share an identifier (`type_id_system_kinds`).
+- U17. Which of plain objects, timers, input streams and output streams share an identifier
+  (`type_id_timer_and_stream_kinds`).
+- U18. Which of plain objects, data, colors, color spaces, bitmap contexts, images, paths, data providers
+  and gradients share an identifier (`type_id_graphics_kinds`).
+- U19. Which of plain objects, attributed strings, lines, framesetters and image sources share an
+  identifier (`type_id_text_and_image_source_kinds`).
 
 ## The target's answers
 
