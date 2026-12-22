@@ -390,7 +390,7 @@ func probe_Combine_Operators_map_basic(_ r: Recorder) {
 | RGBA of sample points (§7.1) | Difference in each component of 2/255 or less |
 | Text measurement with the test fonts | Number of lines and per-line character ranges match exactly; differences in width and height of 0.5pt or less |
 | Under `SystemFont/` | Number of lines matches; size difference in each component no more than the larger of 5% or 2pt |
-| `<private>` nodes | Their existence and the structure of their children are not compared. Public-class nodes beneath them are compared by their frame in the window coordinate system |
+| `<private>` nodes | Their existence and the structure of their children are not compared. Public-class nodes beneath them are compared by their frame in the window coordinate system. In the tree of an app (`tools/app-scenario`) also the product of their `alpha`, 0 where hidden, down to the public node is compared, as `alpha` is (ADR-0283) |
 
 Results are `PASS` / `FAIL` / `NO_GOLDEN` / `QUARANTINED` / `TRAP`. A change that loosens a tolerance requires writing an ADR and is limited to the smallest directory unit.
 
