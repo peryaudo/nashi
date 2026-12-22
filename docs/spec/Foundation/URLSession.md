@@ -496,9 +496,11 @@ without `Content-Length`. `suspend_resume_between_chunks` and its `_without_leng
 load for a type that is not passed on at once. Nashi holds a body without the header until 512
 bytes or its advertised length have arrived.
 
-Not probed: the threshold itself (chunks of 511 and 512 bytes without the header would settle it),
-and whether a declared type such as `text/plain` is held too (a 1-byte chunk of that type). Nashi
-passes a body of any declared type on as it arrives.
+Awaiting an oracle answer: `delegate_data_untyped_threshold` sends 511 and, separately, 512 bytes
+without the header and without finishing, each with and without a longer `Content-Length`.
+`delegate_data_plain_text_byte` sends 1 byte typed `text/plain`, with and without the length. Until
+they are answered, the figure of 512 (seen only as a search summary of the report above) and the
+immediate delivery of any declared type, which is what Nashi does, are unconfirmed.
 
 ## Not probed
 
