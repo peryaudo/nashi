@@ -2,6 +2,11 @@
   "probe": "SwiftUI/SystemFont/search_transition_clear_binding_uikit_layout",
   "records": [
     {
+      "key": "testFontAvailable",
+      "kind": "value",
+      "value": true
+    },
+    {
       "key": "initialBarFrames",
       "kind": "geometry",
       "value": [
@@ -88,5 +93,5 @@
   ],
   "schema": 1,
   "screenshots": [],
-  "source_sha256": "ac060b30f338dbaaefddcb7db9b1650d56ac4a61ac94504b0d1f425783c99da8"
+  "source_sha256": "b8401ee12455b59b0a0e01952b844db1c78ede4b0c63c8e5b3d12b1ee2bab432"
 }

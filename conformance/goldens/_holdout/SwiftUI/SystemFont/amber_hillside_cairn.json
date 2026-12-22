@@ -2,6 +2,11 @@
   "probe": "SwiftUI/SystemFont/amber_hillside_cairn",
   "records": [
     {
+      "key": "testFontAvailable",
+      "kind": "value",
+      "value": true
+    },
+    {
       "key": "initialOuterFrames",
       "kind": "geometry",
       "value": {
@@ -64,5 +69,5 @@
   ],
   "schema": 1,
   "screenshots": [],
-  "source_sha256": "8f97e6f1dd243837088ea301204147fc5bbf86a2e9839d927ef78407ea9769f1"
+  "source_sha256": "a34c51789aade83a6426cfda7109f6cbd30a4e420927e7df3462c726b33375ab"
 }

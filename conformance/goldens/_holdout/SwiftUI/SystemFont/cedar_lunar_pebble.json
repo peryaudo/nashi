@@ -2,6 +2,11 @@
   "probe": "SwiftUI/SystemFont/cedar_lunar_pebble",
   "records": [
     {
+      "key": "testFontAvailable",
+      "kind": "value",
+      "value": true
+    },
+    {
       "key": "owner",
       "kind": "value",
       "value": false
@@ -34,5 +39,5 @@
   ],
   "schema": 1,
   "screenshots": [],
-  "source_sha256": "77f0bb5a2a1ecf6de4d91ceca3f4238c23447259d59c0f3ff9bc6c6b89f40ca5"
+  "source_sha256": "f1f6d4d05098f21869b829842cecec47594d932add4d03f07e6eea8ae04977a6"
 }

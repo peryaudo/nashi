@@ -2,6 +2,11 @@
   "probe": "SwiftUI/SystemFont/amber_falcon_meadow",
   "records": [
     {
+      "key": "testFontAvailable",
+      "kind": "value",
+      "value": true
+    },
+    {
       "key": "owner",
       "kind": "value",
       "value": false
@@ -34,5 +39,5 @@
   ],
   "schema": 1,
   "screenshots": [],
-  "source_sha256": "788d9bebe73e444052fdc910f129be2a36b5eba3e006bbb7ca4e84374cc0662d"
+  "source_sha256": "8edbbf0221fa9475029921f9da63f29a22514575e67c3b70f2bd96ab297c2f2b"
 }

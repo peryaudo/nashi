@@ -2,6 +2,11 @@
   "probe": "SwiftUI/SystemFont/copper_meadow_lantern",
   "records": [
     {
+      "key": "testFontAvailable",
+      "kind": "value",
+      "value": true
+    },
+    {
       "key": "initialText",
       "kind": "value",
       "value": ""
@@ -79,5 +84,5 @@
   ],
   "schema": 1,
   "screenshots": [],
-  "source_sha256": "6875ca9e982e51d4c87199ad51390364179e74e57adbb84de8a3d0bb0fac8e0c"
+  "source_sha256": "593d0a304f0b63a1f451987799cecb6fd6b01c073bd22595f25ba9e55cf7bc46"
 }

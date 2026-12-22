@@ -2,6 +2,11 @@
   "probe": "SwiftUI/SystemFont/search_transition_dismiss_inactive_view_frames",
   "records": [
     {
+      "key": "testFontAvailable",
+      "kind": "value",
+      "value": true
+    },
+    {
       "key": "initialOuterFrames",
       "kind": "geometry",
       "value": {
@@ -66,5 +71,5 @@
   ],
   "schema": 1,
   "screenshots": [],
-  "source_sha256": "8515a9632994c15d9cae19321696fa68657be123ad0eca43d022eafc4820f657"
+  "source_sha256": "31c022f6e7d294175ac4513fa2079867cd85f15dcd15dcb5a878fe868ace41f3"
 }

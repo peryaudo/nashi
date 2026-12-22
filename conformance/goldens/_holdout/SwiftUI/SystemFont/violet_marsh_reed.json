@@ -2,6 +2,11 @@
   "probe": "SwiftUI/SystemFont/violet_marsh_reed",
   "records": [
     {
+      "key": "testFontAvailable",
+      "kind": "value",
+      "value": true
+    },
+    {
       "key": "initialBarFrames",
       "kind": "geometry",
       "value": [
@@ -88,5 +93,5 @@
   ],
   "schema": 1,
   "screenshots": [],
-  "source_sha256": "117237d1821c87e1056ca9c44eac9621b8cde574b473a586c98d178b37539796"
+  "source_sha256": "5a24202cff33e4a3335a4c2743e8486cbf0f31fb5224b38240ce2071c6665b2f"
 }

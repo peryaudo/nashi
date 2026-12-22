@@ -2,6 +2,11 @@
   "probe": "SwiftUI/SystemFont/golden_prairie_cloud",
   "records": [
     {
+      "key": "testFontAvailable",
+      "kind": "value",
+      "value": true
+    },
+    {
       "key": "initialAppearances",
       "kind": "value",
       "value": {
@@ -49,5 +54,5 @@
   ],
   "schema": 1,
   "screenshots": [],
-  "source_sha256": "8ed0232ef0d3d29e24be8740d16798e5d4b3e811f791dafab299f2c4d552e6b2"
+  "source_sha256": "939c206c543f7e1a66c15aa5d37bf0590645344b1ca40e407db1e253fc15c7d7"
 }

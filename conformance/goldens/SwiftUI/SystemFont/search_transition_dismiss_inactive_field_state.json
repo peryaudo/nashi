@@ -2,6 +2,11 @@
   "probe": "SwiftUI/SystemFont/search_transition_dismiss_inactive_field_state",
   "records": [
     {
+      "key": "testFontAvailable",
+      "kind": "value",
+      "value": true
+    },
+    {
       "key": "initialText",
       "kind": "value",
       "value": ""
@@ -103,5 +108,5 @@
   ],
   "schema": 1,
   "screenshots": [],
-  "source_sha256": "13a126485a910f8b54ef0916f55d0221c4b6a60e0234614076eb31811f073452"
+  "source_sha256": "8bd2fc0535c345727977553c6b2a75165d955ed01004ef0fa2d50d77e8a20ebd"
 }

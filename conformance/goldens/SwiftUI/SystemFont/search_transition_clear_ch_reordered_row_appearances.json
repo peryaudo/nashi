@@ -2,6 +2,11 @@
   "probe": "SwiftUI/SystemFont/search_transition_clear_ch_reordered_row_appearances",
   "records": [
     {
+      "key": "testFontAvailable",
+      "kind": "value",
+      "value": true
+    },
+    {
       "key": "initialAppearances",
       "kind": "value",
       "value": {
@@ -49,5 +54,5 @@
   ],
   "schema": 1,
   "screenshots": [],
-  "source_sha256": "d1dc4491e371936d348ea1f9c5bade9059b8570ee59f3d62c763e305eb2b5c76"
+  "source_sha256": "9d14743220eea5796ff788b38976173ee46a2e893e3e6398750f86768566f1af"
 }

@@ -2,6 +2,11 @@
   "probe": "SwiftUI/SystemFont/search_transition_clear_binding_field_state",
   "records": [
     {
+      "key": "testFontAvailable",
+      "kind": "value",
+      "value": true
+    },
+    {
       "key": "initialText",
       "kind": "value",
       "value": ""
@@ -79,5 +84,5 @@
   ],
   "schema": 1,
   "screenshots": [],
-  "source_sha256": "aa8eb500bc5408e5287a4c54b516991c4e1bbbde993505d7d29af2677bf7620c"
+  "source_sha256": "a8acc54ae29df5e889ce36724598285264c65d72f1e140cf381392fc72ed394e"
 }

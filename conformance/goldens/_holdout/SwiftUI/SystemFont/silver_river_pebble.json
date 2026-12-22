@@ -2,6 +2,11 @@
   "probe": "SwiftUI/SystemFont/silver_river_pebble",
   "records": [
     {
+      "key": "testFontAvailable",
+      "kind": "value",
+      "value": true
+    },
+    {
       "key": "initialTree",
       "kind": "snapshot",
       "value": {
@@ -5085,5 +5090,5 @@
   ],
   "schema": 1,
   "screenshots": [],
-  "source_sha256": "ac7956a6eb0f0d200c2af79ca1d36fb7d82db07066b115f2ea91c597bdd5b437"
+  "source_sha256": "587edff3704e7ac0989db742851bcb8198c2b3eeef3edb77b80a68bf4ec04f3d"
 }

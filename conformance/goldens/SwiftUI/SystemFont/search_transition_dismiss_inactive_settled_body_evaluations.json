@@ -2,6 +2,11 @@
   "probe": "SwiftUI/SystemFont/search_transition_dismiss_inactive_settled_body_evaluations",
   "records": [
     {
+      "key": "testFontAvailable",
+      "kind": "value",
+      "value": true
+    },
+    {
       "key": "owner",
       "kind": "value",
       "value": false
@@ -34,5 +39,5 @@
   ],
   "schema": 1,
   "screenshots": [],
-  "source_sha256": "1c3be0ac8bbe6738ae575128e93ccc07cb40196aa8c5d029eb32f84c68987da6"
+  "source_sha256": "3c440f1dd3d6e177e6dcd86137d3a690834ad4f33573404618ae64561f0a580d"
 }
