@@ -12,3 +12,27 @@ the types.
 
 A `CFData` passed to `CFGetTypeID` without `as CFTypeRef` compiles with Apple's SDK but not on the target,
 for the same reason.
+
+## Probes of other areas that import these functions
+
+Measured 2026-12-22 by building each area for the target. Areas that `conformance/TARGET_AREAS.txt` does not
+list were listed for the measurement only; their own items list them. The counts are of the public probes
+that import `CoreFoundation`, scoped or whole.
+
+| Area | Import it | Build | Pass | Most of the rest waits for |
+|---|---|---|---|---|
+| `Combine/FoundationIntegration` | 3 | 0 | 0 | `CFStringCreateWithCString` |
+| `CoreGraphics/BlendModes` | 2 | 1 | 1 | a `CoreGraphics` call signature |
+| `CoreGraphics/CGContext` | 82 | 9 | 9 | `CGContext` members and types |
+| `CoreGraphics/CGImageInventory` | 53 | 18 | 18 | `CGImageComponentInfo` and other `CGImage` members |
+| `CoreGraphics/CGPathInventory` | 1 | 0 | 0 | `CGPath.typeID` |
+| `CoreGraphics/ClipMasks` | 208 | 0 | 0 | masks of `CGImage` |
+| `CoreGraphics/Gradients` | 181 | 0 | 0 | `CGGradient` |
+| `CoreGraphics/Patterns` | 206 | 0 | 0 | `CGPattern` |
+| `CoreGraphics/Shading` | 207 | 1 | 0 | `CGShading` and `CGFunction` |
+| `ImageIO/ImageDestination` | 390 | 0 | 0 | `CGImageDestination` |
+| `ImageIO/ImageSource` | 288 | 287 | 10 | the source's count, property and thumbnail functions |
+| `UIKit/UIImageView` | 32 | 31 | 31 | `contentHuggingPriority` |
+
+The one `ImageIO/ImageSource` probe that does not build, `source_identity`, passes a `CFData` to
+`CFGetTypeID` without `as CFTypeRef`.
