@@ -18,7 +18,7 @@
       "key": "ownTextHeaderColors",
       "kind": "sample",
       "value": [
-        [0.0, 0.533333, 1.0, 1.0],
+        [0.098039, 0.34902, 0.8, 1.0],
         [1.0, 1.0, 1.0, 1.0]
       ]
     },
@@ -75,7 +75,7 @@
       "key": "listColorStringHeaderColors",
       "kind": "sample",
       "value": [
-        [0.0, 0.533333, 1.0, 1.0],
+        [0.098039, 0.34902, 0.8, 1.0],
         [1.0, 1.0, 1.0, 1.0]
       ]
     },
@@ -88,12 +88,12 @@
       "key": "listColorTextHeaderColors",
       "kind": "sample",
       "value": [
-        [0.0, 0.533333, 1.0, 1.0],
+        [0.098039, 0.34902, 0.8, 1.0],
         [1.0, 1.0, 1.0, 1.0]
       ]
     }
   ],
   "schema": 1,
   "screenshots": [],
-  "source_sha256": "81611cd06f432042c17da67bce5c94b88ee1b7950bcf89dea5ea30dae3f76566"
+  "source_sha256": "5686e4f38abcc2ca885007820d8675f0f4527f1670334a27e57f79e5cf3ab6fa"
 }
