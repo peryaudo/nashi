@@ -25,6 +25,7 @@ open class URLSession: NSObject, @unchecked Sendable {
     }
 
     private let registry = Mutex(Registry())
+    private let loaderThread = Mutex<ProtocolThread?>(nil)
     internal let work = DispatchQueue(label: "org.nashi.URLSession")
     internal let settings: URLSessionConfiguration
     private let queue: OperationQueue
@@ -132,6 +133,16 @@ open class URLSession: NSObject, @unchecked Sendable {
         }
         (delegate ?? (self.delegate as? any URLSessionTaskDelegate))?.urlSession?(self, didCreateTask: task)
         return task
+    }
+
+    /// The thread of this session's protocols, started for the first load.
+    internal var protocolThread: ProtocolThread {
+        loaderThread.withLock {
+            if let thread = $0 { return thread }
+            let thread = ProtocolThread()
+            $0 = thread
+            return thread
+        }
     }
 
     internal func activate(_ task: URLSessionTask) {

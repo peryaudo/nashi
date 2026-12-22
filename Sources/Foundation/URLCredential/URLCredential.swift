@@ -285,6 +285,11 @@ open class URLCredential: NSObject, NSSecureCoding, NSCopying {
 
     open func copy(with zone: NSZone? = nil) -> Any { self }
 
+    /// An equal credential that is another object, as a delegate's answer reaches a sender.
+    internal func instanceCopy() -> URLCredential {
+        URLCredential(user: username, password: secret, persistence: storageDuration)
+    }
+
     open var user: String? { username }
     open var password: String? { secret }
     // docs/spec/Foundation/URLCredential.md, U-C1–U-C2.
@@ -343,6 +348,16 @@ open class URLProtectionSpace: NSObject, NSSecureCoding, NSCopying {
     }
 
     private let fields: Fields
+
+    /// An equal space that is another object, as a delegate is given it.
+    internal func instanceCopy() -> URLProtectionSpace {
+        URLProtectionSpace(fields: fields)
+    }
+
+    private init(fields: Fields) {
+        self.fields = fields
+        super.init()
+    }
 
     private static let archiveTypes: [Int: (scheme: String, proxy: Bool)] = [
         1: (NSURLProtectionSpaceHTTP, false),

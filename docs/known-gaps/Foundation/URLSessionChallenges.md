@@ -18,3 +18,7 @@ custom `URLProtocol` makes and sends to its client. The following are not covere
   credential, `previousFailureCount` counted by the loader). Nashi has no network (PROMPT.md §8).
 - Credential storage: `URLSessionConfiguration.urlCredentialStorage`, `URLCredentialStorage`,
   and default credentials taken from storage.
+- A challenge with only one of a failure response and an error, and the other cases under "Not
+  probed" in the memo.
+
+No public probe of the area is left failing.

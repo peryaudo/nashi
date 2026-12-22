@@ -4,6 +4,7 @@ import ObjectiveC
 @_spi(SwiftCorelibsFoundation) import FoundationEssentials
 import Dispatch
 internal import NashiRuntime
+internal import Synchronization
 
 // The launcher supplies a private snapshot (NetworkStub.md).
 private enum NetworkFixtures {
@@ -83,6 +84,7 @@ internal final class SessionTransfer: @unchecked Sendable {
         case failure(any Error)
         case redirect(URLRequest, URLResponse)
         case cached(CachedURLResponse)
+        case challenge(URLAuthenticationChallenge, ChallengeClientThread)
     }
 
     private let session: URLSession
@@ -135,11 +137,6 @@ internal final class SessionTransfer: @unchecked Sendable {
             active.cancel()
             return
         }
-        let activeLoader = loader
-        loader = nil
-        client = nil
-        pending.removeAll()
-        activeLoader?.stopLoading()
         complete(task, error: urlError(.cancelled, task: task))
     }
 
@@ -226,7 +223,12 @@ internal final class SessionTransfer: @unchecked Sendable {
         task.status.withLock { $0.expectedToSend = 0 }
         self.client = client
         self.loader = loader
-        loader.startLoading()
+        session.protocolThread.sync { loader.startLoading() }
+    }
+
+    private func stop(_ loader: URLProtocol?) {
+        guard let loader else { return }
+        session.protocolThread.sync { loader.stopLoading() }
     }
 
     fileprivate func submit(_ event: Event, from client: SessionProtocolClient) {
@@ -269,6 +271,8 @@ internal final class SessionTransfer: @unchecked Sendable {
             case .cached(let cached):
                 received(cached.response, policy: .notAllowed, task: task)
                 pending.insert(contentsOf: [.data(cached.data), .finish], at: pending.startIndex)
+            case .challenge(let challenge, let thread):
+                received(challenge, on: thread, task: task)
             }
         }
         if pending.isEmpty { pending = [] }
@@ -473,11 +477,37 @@ internal final class SessionTransfer: @unchecked Sendable {
             loader = nil
             client = nil
             pending.removeAll()
-            previous?.stopLoading()
+            stop(previous)
             startLoader(task, request: request)
         } else {
             drain()
         }
+    }
+
+    private func received(_ challenge: URLAuthenticationChallenge, on thread: ChallengeClientThread,
+                          task: URLSessionTask) {
+        let answering = client
+        let delegate = ChallengeDelegate(for: challenge.protectionSpace, task: task,
+                                         session: session.delegate)
+        guard let delegate else {
+            thread.answerByDefault(challenge)
+            return
+        }
+        let given = challenge.delegateCopy()
+        // A handler may be called from any thread; only its first call counts.
+        let answered = Mutex(false)
+        let answer: @Sendable (URLSession.AuthChallengeDisposition, URLCredential?) -> Void = { disposition, credential in
+            guard answered.withLock({ let first = !$0; $0 = true; return first }) else { return }
+            self.session.work.async {
+                guard self.client === answering, task.state != .canceling, task.state != .completed else { return }
+                if disposition == .cancelAuthenticationChallenge {
+                    task.cancel()
+                } else {
+                    thread.answer(challenge, disposition: disposition, credential: credential)
+                }
+            }
+        }
+        session.deliver { delegate.ask(self.session, given, answer) }
     }
 
     private func complete(_ task: URLSessionTask, error: (any Error)? = nil, file: URL? = nil) {
@@ -494,7 +524,7 @@ internal final class SessionTransfer: @unchecked Sendable {
         loader = nil
         client = nil
         pending.removeAll()
-        finishedLoader?.stopLoading()
+        stop(finishedLoader)
         let reported = error.map { reportedError($0, task: task) }
         let response = task.response
         let callback = handler
@@ -569,12 +599,12 @@ private final class SessionProtocolClient: NSObject, URLProtocolClient, @uncheck
     }
 
     func urlProtocol(_ loader: URLProtocol, didReceive challenge: URLAuthenticationChallenge) {
-        nashiUnimplemented("URLProtocolClient.urlProtocol(_:didReceive:)")
+        transfer?.submit(.challenge(challenge, ChallengeClientThread()), from: self)
     }
 
-    func urlProtocol(_ loader: URLProtocol, didCancel challenge: URLAuthenticationChallenge) {
-        nashiUnimplemented("URLProtocolClient.urlProtocol(_:didCancel:)")
-    }
+    // A delegate that answers afterwards still reaches the sender, and it is asked nothing
+    // more (docs/spec/Foundation/URLSessionChallenges.md, U15), so there is nothing to withdraw.
+    func urlProtocol(_ loader: URLProtocol, didCancel challenge: URLAuthenticationChallenge) {}
 }
 
 

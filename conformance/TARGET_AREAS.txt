@@ -177,3 +177,4 @@ CoreGraphics/PathDerived
 Foundation/NotificationCenterMessages
 QuartzCore/LayerContents
 UIKit/UIBezierPath
+Foundation/URLSessionChallenges
