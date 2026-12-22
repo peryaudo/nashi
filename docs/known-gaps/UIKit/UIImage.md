@@ -18,14 +18,11 @@ remains outside the M6 construction slice.
   repository (PROMPT.md §2.1 item 8).
 - Configurations and traits: `configuration`, `withConfiguration(_:)`, `UIImage.Configuration`,
   `traitCollection`.
-- Files: `init(contentsOfFile:)`.
 - Core Image: `init(ciImage:)`, `init(ciImage:scale:orientation:)`, `ciImage`.
 - Animations: `animatedImageNamed(_:duration:)`,
   `animatedResizableImageNamed(_:capInsets:duration:)`,
   `animatedResizableImageNamed(_:capInsets:resizingMode:duration:)`.
-- Preparation and thumbnails: `preparingForDisplay()`, `prepareForDisplay(completionHandler:)`,
-  `preparingThumbnail(of:)`, `prepareThumbnail(of:completionHandler:)`, `UIImageReader`.
-- Right-to-left layout: `imageFlippedForRightToLeftLayoutDirection()`.
+- Image readers: `UIImageReader`.
 - Baseline: `withBaselineOffset(fromBottom:)`, `imageWithoutBaseline()`.
 - Dynamic range: `imageRestrictedToStandardDynamicRange()`, `UIImage.DynamicRange`, and `heicData()`, whose
   codec falls under PROMPT.md §2.3a.
@@ -121,6 +118,16 @@ a cut file the simulator keeps when drawing, and the decoder belongs to `ImageIO
 - `jpeg_quality`, `jpeg_quality_negative_infinity`, `jpeg_quality_positive_infinity`: the oracle's
   data has an Exif segment and a JFIF density of 72, and 933 bytes at quality 0; the target's has
   no Exif, density 1, 663 bytes at quality 0, and other decoded samples.
+
+### Files, thumbnails and right-to-left copies
+
+No public golden records `init(contentsOfFile:)`, the preparation and thumbnail methods or
+`imageFlippedForRightToLeftLayoutDirection()`. The target's choices are in "Target implementation
+slice" of the memo, and are open, not verified against the oracle. Besides those:
+
+- A thumbnail of a wide-color image is made in sRGB, and one of more than 16384 pixels on an axis,
+  or of an animated image, traps.
+- The target has no right-to-left layout: `UIImageView` does not mirror a flagged image.
 
 ### Drawing without a golden
 

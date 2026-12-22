@@ -54,7 +54,18 @@ open class UIImage: NSObject, NSSecureCoding, NSItemProviderReading, NSItemProvi
     public init?(systemName name: String, compatibleWith traitCollection: UITraitCollection?) { nashiUnimplemented("UIImage.init(systemName:compatibleWith:)") }
     public init?(systemName name: String, withConfiguration configuration: Configuration?) { nashiUnimplemented("UIImage.init(systemName:withConfiguration:)") }
     public convenience init?(systemName name: String, variableValue: Double, configuration: Configuration? = nil) { nashiUnimplemented("UIImage.init(systemName:variableValue:configuration:)") }
-    public init?(contentsOfFile path: String) { nashiUnimplemented("UIImage.init(contentsOfFile:)") }
+    // UIImage.md, "Files": the path is read as given, and its name gives the scale.
+    public init?(contentsOfFile path: String) {
+        guard let data = NSData(contentsOfFile: path), let decoded = UIImage.decode(data as Data) else { return nil }
+        backing = decoded.image
+        storedScale = UIImage.scale(ofFileAt: path)
+        orientation = decoded.orientation
+        mode = .automatic
+        alignment = .zero
+        storedCaps = .zero
+        storedResizingMode = .tile
+        super.init()
+    }
     public required init?(coder: NSCoder) { nashiUnimplemented("UIImage.init(coder:)") }
     open class var supportsSecureCoding: Bool { nashiUnimplemented("UIImage.supportsSecureCoding") }
     open func encode(with coder: NSCoder) { nashiUnimplemented("UIImage.encode(with:)") }
@@ -75,15 +86,40 @@ open class UIImage: NSObject, NSSecureCoding, NSItemProviderReading, NSItemProvi
     }
     open class func animatedResizableImageNamed(_ name: String, capInsets: UIEdgeInsets, duration: TimeInterval) -> UIImage? { nashiUnimplemented("UIImage.animatedResizableImageNamed(_:capInsets:duration:)") }
     open class func animatedResizableImageNamed(_ name: String, capInsets: UIEdgeInsets, resizingMode: ResizingMode, duration: TimeInterval) -> UIImage? { nashiUnimplemented("UIImage.animatedResizableImageNamed(_:capInsets:resizingMode:duration:)") }
-    open func preparingForDisplay() -> UIImage? { nashiUnimplemented("UIImage.preparingForDisplay()") }
-    open func prepareForDisplay(completionHandler: @escaping @Sendable (UIImage?) -> Void) { nashiUnimplemented("UIImage.prepareForDisplay(completionHandler:)") }
-    open func byPreparingForDisplay() async -> UIImage? { nashiUnimplemented("UIImage.byPreparingForDisplay()") }
-    open func preparingThumbnail(of size: CGSize) -> UIImage? { nashiUnimplemented("UIImage.preparingThumbnail(of:)") }
-    open func prepareThumbnail(of size: CGSize, completionHandler: @escaping @Sendable (UIImage?) -> Void) { nashiUnimplemented("UIImage.prepareThumbnail(of:completionHandler:)") }
-    open func byPreparingThumbnail(ofSize size: CGSize) async -> UIImage? { nashiUnimplemented("UIImage.byPreparingThumbnail(ofSize:)") }
+    // UIImage.md, "Preparation and thumbnails".
+    open func preparingForDisplay() -> UIImage? {
+        backing == nil ? nil : derived("UIImage.preparingForDisplay()")
+    }
+    open func prepareForDisplay(completionHandler: @escaping @Sendable (UIImage?) -> Void) {
+        DispatchQueue.global().async { completionHandler(self.preparingForDisplay()) }
+    }
+    open func byPreparingForDisplay() async -> UIImage? { preparingForDisplay() }
+    open func preparingThumbnail(of size: CGSize) -> UIImage? {
+        guard let backing else { return nil }
+        // What a thumbnail keeps of an animation has not been observed.
+        guard frames == nil else { nashiUnimplemented("UIImage.preparingThumbnail(of:)") }
+        let width = (size.width * storedScale).rounded(.up), height = (size.height * storedScale).rounded(.up)
+        guard width.isFinite, height.isFinite, width > 0, height > 0 else { return nil }
+        // Core Graphics here draws into no wider bitmap.
+        guard width <= 16_384, height <= 16_384 else { nashiUnimplemented("UIImage.preparingThumbnail(of:)") }
+        guard let bitmap = nashiBitmap(of: backing, width: Int(width), height: Int(height), opaque: isOpaqueBacking) else { return nil }
+        let image = UIImage(backing: bitmap, scale: storedScale, orientation: .up, mode: mode,
+                            alignment: .zero, caps: .zero, resizingMode: .tile)
+        image.nashiTint = nashiTint
+        image.flips = flips
+        return image
+    }
+    open func prepareThumbnail(of size: CGSize, completionHandler: @escaping @Sendable (UIImage?) -> Void) {
+        DispatchQueue.global().async { completionHandler(self.preparingThumbnail(of: size)) }
+    }
+    open func byPreparingThumbnail(ofSize size: CGSize) async -> UIImage? { preparingThumbnail(of: size) }
     open func withConfiguration(_ configuration: Configuration) -> UIImage { nashiUnimplemented("UIImage.withConfiguration(_:)") }
     open func applyingSymbolConfiguration(_ configuration: SymbolConfiguration) -> UIImage? { nashiUnimplemented("UIImage.applyingSymbolConfiguration(_:)") }
-    open func imageFlippedForRightToLeftLayoutDirection() -> UIImage { nashiUnimplemented("UIImage.imageFlippedForRightToLeftLayoutDirection()") }
+    open func imageFlippedForRightToLeftLayoutDirection() -> UIImage {
+        let image = derived("UIImage.imageFlippedForRightToLeftLayoutDirection()")
+        image.flips = true
+        return image
+    }
     open func imageWithoutBaseline() -> UIImage { nashiUnimplemented("UIImage.imageWithoutBaseline()") }
     open func withBaselineOffset(fromBottom baselineOffset: CGFloat) -> UIImage { nashiUnimplemented("UIImage.withBaselineOffset(fromBottom:)") }
     open class var add: UIImage { nashiUnimplemented("UIImage.add") }
@@ -114,6 +150,7 @@ open class UIImage: NSObject, NSSecureCoding, NSItemProviderReading, NSItemProvi
     // UIImageView.md Q37: an animated image keeps its frames and shows the first.
     private var frames: [UIImage]?
     private var frameDuration: TimeInterval = 0
+    private var flips = false
 
     public override init() {
         backing = nil
@@ -183,6 +220,11 @@ open class UIImage: NSObject, NSSecureCoding, NSItemProviderReading, NSItemProvi
         super.init()
     }
 
+    private static func scale(ofFileAt path: String) -> CGFloat {
+        let name = ((path as NSString).lastPathComponent as NSString).deletingPathExtension
+        return name.hasSuffix("@2x") ? 2 : name.hasSuffix("@3x") ? 3 : 1
+    }
+
     private static func decode(_ data: Data) -> (image: CGImage, orientation: Orientation)? {
         guard let source = CGImageSourceCreateWithData(data as CFData, nil),
               let image = CGImageSourceCreateImageAtIndex(source, 0, nil) ?? nashiImageSourceCreatePartialJPEG(source) else { return nil }
@@ -223,8 +265,8 @@ open class UIImage: NSObject, NSSecureCoding, NSItemProviderReading, NSItemProvi
     open var duration: TimeInterval { frameDuration }
     // docs/spec/UIKit/UIImage.md, D29 and U10: bitmap rather than symbol backing.
     open var isSymbolImage: Bool { false }
-    // docs/spec/UIKit/UIImage.md, U2 and U10.
-    open var flipsForRightToLeftLayoutDirection: Bool { false }
+    // docs/spec/UIKit/UIImage.md, U2, U10 and D11.
+    open var flipsForRightToLeftLayoutDirection: Bool { flips }
     // docs/spec/UIKit/UIImage.md, U10.
     open var baselineOffsetFromBottom: CGFloat? { nil }
     // docs/spec/UIKit/UIImage.md, U10: ordinary bitmap backing.
@@ -248,16 +290,19 @@ open class UIImage: NSObject, NSSecureCoding, NSItemProviderReading, NSItemProvi
                             caps: caps ?? storedCaps, resizingMode: resizingMode ?? storedResizingMode)
         image.nashiTint = nashiTint
         image.nashiResizable = nashiResizable
+        image.flips = flips
         return image
     }
 
-    open var imageRendererFormat: UIGraphicsImageRendererFormat {
-        let opaque: Bool
+    private var isOpaqueBacking: Bool {
         switch backing?.alphaInfo {
-        case .some(.none), .some(.noneSkipFirst), .some(.noneSkipLast): opaque = backing?.isMask == false
-        default: opaque = false
+        case .some(.none), .some(.noneSkipFirst), .some(.noneSkipLast): return backing?.isMask == false
+        default: return false
         }
-        return UIGraphicsImageRendererFormat(imageScale: storedScale, opaque: opaque)
+    }
+
+    open var imageRendererFormat: UIGraphicsImageRendererFormat {
+        UIGraphicsImageRendererFormat(imageScale: storedScale, opaque: isOpaqueBacking)
     }
     open func withRenderingMode(_ renderingMode: RenderingMode) -> UIImage {
         if mode == renderingMode { return self }
@@ -265,6 +310,7 @@ open class UIImage: NSObject, NSSecureCoding, NSItemProviderReading, NSItemProvi
         let image = UIImage(backing: backing, scale: storedScale, orientation: orientation, mode: renderingMode, alignment: alignment, caps: storedCaps, resizingMode: storedResizingMode)
         image.nashiTint = nashiTint
         image.nashiResizable = nashiResizable
+        image.flips = flips
         image.frames = frames
         image.frameDuration = frameDuration
         return image

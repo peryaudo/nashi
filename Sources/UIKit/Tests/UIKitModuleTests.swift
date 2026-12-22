@@ -876,6 +876,103 @@ final class UIKitImportTests: XCTestCase {
         XCTAssertTrue(ran.silentSuccess, ran.everything)
     }
 
+    // UIImage.md "Files", "Preparation and thumbnails" and "Right-to-left layout".
+    func testImageFilesThumbnailsAndRightToLeftCopies() throws {
+        let build = try ModuleBuild.made()
+        let source = """
+            import Foundation
+            import UIKit
+            let bytes = Data([255, 0, 0, 255, 0, 0, 255, 255])
+            let source = CGImage(width: 2, height: 1, bitsPerComponent: 8, bitsPerPixel: 32,
+                                 bytesPerRow: 8, space: CGColorSpaceCreateDeviceRGB(),
+                                 bitmapInfo: CGBitmapInfo(rawValue: CGImageAlphaInfo.premultipliedLast.rawValue),
+                                 provider: CGDataProvider(data: bytes)!, decode: nil,
+                                 shouldInterpolate: false, intent: .defaultIntent)!
+            func samples(_ image: UIImage) -> [UInt8] {
+                let cg = image.cgImage!
+                let context = CGContext(data: nil, width: cg.width, height: cg.height, bitsPerComponent: 8,
+                                        bytesPerRow: cg.width * 4, space: CGColorSpaceCreateDeviceRGB(),
+                                        bitmapInfo: CGImageAlphaInfo.premultipliedLast.rawValue)!
+                context.draw(cg, in: CGRect(x: 0, y: 0, width: cg.width, height: cg.height))
+                let data = context.data!.assumingMemoryBound(to: UInt8.self)
+                return Array(UnsafeBufferPointer(start: data, count: cg.width * cg.height * 4))
+            }
+            func expect(_ condition: Bool, _ line: UInt = #line) { precondition(condition, "line \\(line)") }
+
+            let directory = FileManager.default.temporaryDirectory.appendingPathComponent("nashi-image-\\(UUID().uuidString)")
+            try FileManager.default.createDirectory(at: directory, withIntermediateDirectories: true)
+            defer { try? FileManager.default.removeItem(at: directory) }
+            let png = UIImage(cgImage: source).pngData()!
+            for (name, scale) in [("a.png", 1.0), ("a@2x.png", 2), ("a@3x.png", 3), ("b@2x", 2), ("a@2x.more.png", 1)] {
+                let path = directory.appendingPathComponent(name).path
+                try png.write(to: URL(fileURLWithPath: path))
+                let image = UIImage(contentsOfFile: path)!
+                expect(image.scale == scale && image.imageOrientation == .up)
+                expect(image.size == CGSize(width: 2 / scale, height: 1 / scale))
+                expect(samples(image) == [255, 0, 0, 255, 0, 0, 255, 255])
+            }
+            expect(UIImage(contentsOfFile: directory.appendingPathComponent("a").path) == nil)
+            expect(UIImage(contentsOfFile: directory.appendingPathComponent("none.png").path) == nil)
+            expect(UIImage(contentsOfFile: directory.path) == nil && UIImage(contentsOfFile: "") == nil)
+            let damaged = directory.appendingPathComponent("damaged.png")
+            try Data("not an image".utf8).write(to: damaged)
+            expect(UIImage(contentsOfFile: damaged.path) == nil)
+
+            let turned = UIImage(cgImage: source, scale: 2, orientation: .right)
+            let same = turned.preparingThumbnail(of: turned.size)!
+            expect(same.size == turned.size && same.scale == 2 && same.imageOrientation == .up)
+            expect(same.cgImage!.width == 1 && same.cgImage!.height == 2)
+            expect(samples(same) == [255, 0, 0, 255, 0, 0, 255, 255])
+            let larger = turned.preparingThumbnail(of: CGSize(width: 3, height: 5))!
+            expect(larger.size == CGSize(width: 3, height: 5) && larger.cgImage!.width == 6)
+            let smaller = UIImage(cgImage: source).preparingThumbnail(of: CGSize(width: 1, height: 1))!
+            expect(smaller.cgImage!.width == 1 && smaller.cgImage!.height == 1)
+            for size in [CGSize.zero, CGSize(width: -1, height: 1), CGSize(width: 1, height: 0),
+                         CGSize(width: CGFloat.nan, height: 1), CGSize(width: 1, height: CGFloat.infinity)] {
+                expect(turned.preparingThumbnail(of: size) == nil)
+            }
+            expect(UIImage().preparingThumbnail(of: CGSize(width: 1, height: 1)) == nil)
+            expect(UIImage().preparingForDisplay() == nil)
+            let prepared = turned.preparingForDisplay()!
+            expect(prepared !== turned && prepared.cgImage === source)
+            expect(prepared.scale == 2 && prepared.imageOrientation == .right)
+
+            let flipped = turned.imageFlippedForRightToLeftLayoutDirection()
+            expect(flipped.flipsForRightToLeftLayoutDirection && !turned.flipsForRightToLeftLayoutDirection)
+            expect(flipped.cgImage === source && flipped.imageOrientation == .right && flipped.scale == 2)
+            expect(flipped.withRenderingMode(.alwaysOriginal).flipsForRightToLeftLayoutDirection)
+            expect(flipped.withHorizontallyFlippedOrientation().flipsForRightToLeftLayoutDirection)
+            expect(flipped.preparingForDisplay()!.flipsForRightToLeftLayoutDirection)
+            expect(flipped.preparingThumbnail(of: flipped.size)!.flipsForRightToLeftLayoutDirection)
+
+            let done = DispatchSemaphore(value: 0)
+            turned.prepareForDisplay { image in
+                expect(!Thread.isMainThread && image!.cgImage === source)
+                done.signal()
+            }
+            turned.prepareThumbnail(of: turned.size) { image in
+                expect(!Thread.isMainThread && image!.size == turned.size)
+                done.signal()
+            }
+            turned.prepareThumbnail(of: .zero) { image in
+                expect(!Thread.isMainThread && image == nil)
+                done.signal()
+            }
+            for _ in 0..<3 { expect(done.wait(timeout: .now() + 60) == .success) }
+            Task.detached {
+                let shown = await turned.byPreparingForDisplay()
+                let small = await turned.byPreparingThumbnail(ofSize: turned.size)
+                expect(shown!.cgImage === source && small!.size == turned.size)
+                done.signal()
+            }
+            expect(done.wait(timeout: .now() + 60) == .success)
+            """
+        let compiled = try build.compile(source, name: "image-files-thumbnails", with: build.flags)
+        XCTAssertTrue(compiled.ended.silentSuccess, compiled.ended.everything)
+        let ran = try execute([compiled.program.path])
+        XCTAssertTrue(ran.silentSuccess, ran.everything)
+    }
+
     // UIImageView Q48, `cap_zero_center_outer_edge`: the stretched rows at y = 6.
     func testImageViewZeroCapCenterAtOuterEdge() throws {
         let build = try ModuleBuild.made()

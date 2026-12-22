@@ -200,6 +200,28 @@ Plain bitmap images
 - D29. `images` is nil and `duration` 0 for an image that is not animated; `isSymbolImage` is false
   for anything but a symbol. [plain]
 
+Files (read 2026-12-22: I/init(contentsoffile:))
+- D30. `init?(contentsOfFile:)` takes a path that should carry the file name extension of the
+  data's type, and answers nil when the file is not found or no image can be made from it. The image
+  may purge its data and read the file again. D4 lets the scale come from the file name.
+
+Preparation and thumbnails (read 2026-12-22: I/preparingfordisplay(),
+I/preparefordisplay(completionhandler:), I/preparingthumbnail(of:),
+I/preparethumbnail(of:completionhandler:))
+- D31. `preparingForDisplay()` decodes and returns a new image for display, or nil when the image
+  cannot be decoded (a `CIImage`, for one). `prepareForDisplay(completionHandler:)` does so
+  asynchronously and passes the image to the handler; `byPreparingForDisplay()` is its `async` form.
+  The page states no thread for this handler.
+- D32. `preparingThumbnail(of:)` returns a new image at the given size, or nil when the source has no
+  `CGImage` or its data is damaged. `prepareThumbnail(of:completionHandler:)` makes it on a
+  background thread and calls the handler on that thread; `byPreparingThumbnail(ofSize:)` is its
+  `async` form.
+
+Right-to-left layout (read 2026-12-22: I/imageflippedforrighttoleftlayoutdirection())
+- D33. `imageFlippedForRightToLeftLayoutDirection()` returns a new version of the image whose
+  `flipsForRightToLeftLayoutDirection` is true. The pixels are not flipped; an image view in a
+  right-to-left layout shows it mirrored.
+
 ## How the probes should record
 
 - **Inputs.** A `CGImage` is made from bytes the probe states, sRGB, 8 bits, `premultipliedLast`
@@ -532,6 +554,21 @@ image (U36). In a destination too small for both caps the leading cap keeps its 
 trailing one takes what is left (U38). An inset that is negative or NaN counts as 0, and one
 beyond the image as what remains of the side.
 
+Files, preparation, thumbnails and right-to-left copies. No golden records these members yet;
+where D30–D33 leave a choice, the target takes the one below ("Not probed" names the inputs).
+`init(contentsOfFile:)` reads exactly the given path, adding no extension and looking for no
+`@2x` or `@3x` sibling; a file name that ends in `@2x` or `@3x` before its extension gives scale 2
+or 3, any other scale 1; orientation and failures are those of `init(data:)`. The image keeps what
+it decoded and does not read the file again. `preparingForDisplay()` gives a new image with the
+source's backing and attributes, nil for an image without a `CGImage`. A thumbnail is a new 8-bit
+sRGB bitmap of the requested size times the source's scale, each rounded up, with the source drawn
+upright into it, so its orientation is up, whether the size is larger, smaller or equal; it keeps
+scale, rendering mode, tint and the right-to-left flag, and no cap or alignment insets. A size that
+gives no positive finite pixel count on an axis answers nil; more than 16384 pixels on an axis
+traps. Completion handlers are called on a global dispatch queue, never synchronously. The
+right-to-left copy keeps the backing and every attribute, and later copies keep its flag (D11).
+The flag does not take part in equality.
+
 ## Ended the process
 
 No public golden for this area records a process ending.
@@ -567,6 +604,18 @@ No public golden for this area records a process ending.
   - Placement of the caps in an undersized destination: the exact change between leading and
     trailing caps, whether the trailing cap is clipped or scaled (U38), and unequal, scaled or
     rotated caps. It would take caps with stripes of distinct colors in the 96×80 destination.
+- Files (D30): PNG and JPEG files named `n.png`, `n@2x.png`, `n@3x.png`, each alone and all three
+  together, loaded with and without the extension: size, scale, orientation and samples. Also a
+  missing and a damaged file, and a file name with `@1x`, `@4x` or `@2X`.
+- Preparation (D31): attributes, samples, `cgImage` identity and object identity of the prepared
+  image of a turned, scaled PNG and JPEG image; nil or not for `UIImage()`; the thread
+  (`Thread.isMainThread`) of the completion handler and whether it runs before the call returns.
+- Thumbnails (D32): `size`, `scale`, `imageOrientation`, `cgImage` width, height and format, and
+  samples, of a 40×24 image of scale 1 and 2, up and turned, at a larger size, a smaller size of
+  another aspect ratio, a fractional size, the equal size, `.zero`, and a zero and a negative side;
+  the handler's thread.
+- Right-to-left (D33): object identity, the flag after `withRenderingMode(_:)` and
+  `withHorizontallyFlippedOrientation()`, `isEqual(_:)` of the copy and its source, and drawing it.
 - U48: encoding a genuine non-mask CGImage with alphaInfo.alphaOnly.
   The direct gray-space CGImage initializer returned nil in the initial
   UIImage oracle run. The optional nil-space CGContext initializer followed
@@ -583,7 +632,7 @@ No public golden for this area records a process ending.
   would take one dynamic color, one image, and drawing under a light and a dark trait collection.
 - The colors of samples on an edge or in the transition between two source pixels of an enlarged
   image: they belong to `CoreGraphics/ImageDrawing` and `CoreGraphics/EdgeCoverage`.
-- Runtime behavior of images from asset catalogs, symbols, files, animations and Core Image: see the
+- Runtime behavior of images from asset catalogs, symbols, animations and Core Image: see the
   known gaps. The compile probes reference these APIs without loading assets or creating images.
 - Purging and reloading of image data under memory pressure: no public value shows it.
 - HEIC data: a codec with patent royalties (PROMPT.md §2.3a).
