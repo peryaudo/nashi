@@ -1,0 +1,18 @@
+{
+  "probe": "CoreFoundation/Basics/velvet_orbit_pinecone",
+  "records": [
+    {
+      "key": "parent_and_child",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "child_and_text",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "4be358d00802f79e23064c79e71504caba46290c7f0fe58a3bd4586d65ea4366"
+}

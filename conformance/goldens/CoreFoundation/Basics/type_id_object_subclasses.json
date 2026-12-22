@@ -1,0 +1,23 @@
+{
+  "probe": "CoreFoundation/Basics/type_id_object_subclasses",
+  "records": [
+    {
+      "key": "same_class",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "two_subclasses",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "subclass_and_nsobject",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "57491ccbf632634fb50725444b02abb968b88e88599a1f1f3d6f8259bf295464"
+}

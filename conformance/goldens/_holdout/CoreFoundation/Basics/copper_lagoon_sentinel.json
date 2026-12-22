@@ -1,0 +1,18 @@
+{
+  "probe": "CoreFoundation/Basics/copper_lagoon_sentinel",
+  "records": [
+    {
+      "key": "oval_and_drawn",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "oval_and_its_copy",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "6735f7cfc72bde22624c09f48b229aa6b4e07212b7d40a1c1359883a424ea41b"
+}
