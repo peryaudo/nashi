@@ -725,13 +725,28 @@ def descends_from_here(pid, start):
     return False
 
 
+def live_thread(pid):
+    """/proc name of a thread of the process that has not ended, None when there is none. The state of
+    the process is its main thread's, which can have exited while others run."""
+    try:
+        threads = os.listdir(f"/proc/{pid}/task")
+    except (FileNotFoundError, ProcessLookupError):
+        return None
+    for thread in (f"{pid}/task/{tid}" for tid in threads):
+        stat = process_stat(thread)
+        if stat is not None and stat[1] not in (b"Z", b"X"):
+            return thread
+    return None
+
+
 def end_processes(targets, table, killed):
     """Kills the targets that still are descendants of this process. Returns what each was."""
     found = []
     try:
         for pid in targets:
-            _, state, ticks, start, name = table[pid]
-            if state == b"Z" or (pid, start) in killed:
+            _, _, ticks, start, name = table[pid]
+            thread = live_thread(pid)
+            if thread is None or (pid, start) in killed:
                 continue
             try:
                 handle = os.pidfd_open(pid)
@@ -741,7 +756,7 @@ def end_processes(targets, table, killed):
             if not descends_from_here(pid, start):
                 os.close(handle)
                 continue
-            argv = command_line(pid)
+            argv = command_line(thread)
             hertz = os.sysconf("SC_CLK_TCK")
             found.append((pid, start, handle, dict(
                 command=shlex.join(argv) if argv else name,

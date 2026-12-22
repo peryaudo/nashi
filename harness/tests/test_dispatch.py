@@ -10757,7 +10757,7 @@ def busy():
         def stop():
             for pid in pids:
                 try:
-                    if "leftover" in Path(f"/proc/{pid}/cmdline").read_text():
+                    if any("leftover" in path.read_text() for path in Path(f"/proc/{pid}/task").glob("*/cmdline")):
                         os.kill(pid, signal.SIGKILL)
                 except (FileNotFoundError, ProcessLookupError):
                     pass
@@ -10839,6 +10839,29 @@ if turn == 0:
         self.assertEqual(ran.returncode, 0, ran.stderr)
         self.assertEqual(sorted(process["command"] for process in step["ended_processes"]),
                          ["bash -c 'sleep 101 & sleep 102; wait'", "sleep 101", "sleep 102"])
+
+    def test_a_process_whose_main_thread_has_exited_is_ended_and_named(self):
+        self.make_rebase(0, conflict=False)
+        with patch.dict(os.environ, NASHI_AGENT_LEFTOVER_S="1"):
+            ran, turns, step = self.claude_turns("""
+if turn == 0:
+    import os, time
+    child = subprocess.Popen([sys.executable, "-c",
+        "import ctypes, threading, time; threading.Thread(target=time.sleep, args=(100,)).start(); "
+        "ctypes.CDLL(None).pthread_exit(None)  # leftover-thread"], start_new_session=True)
+    Path("pids").write_text(str(child.pid))
+    deadline = time.monotonic() + 20
+    while Path(f"/proc/{child.pid}/stat").read_text().rsplit(")", 1)[1].split()[0] != "Z":
+        assert time.monotonic() < deadline and child.poll() is None
+        time.sleep(0.01)
+    assert len(os.listdir(f"/proc/{child.pid}/task")) == 2
+""")
+        pid, = self.left_pids()
+        self.assertEqual((ran.returncode, json.loads(ran.stdout)), (0, {"summary": "answer from turn 1"}), ran.stderr)
+        self.assertFalse(Path("/proc", str(pid)).exists(), pid)
+        process, = step["ended_processes"]
+        self.assertIn("# leftover-thread", process["command"])
+        self.assertIn("leftover-thread", turns[1]["prompt"])
 
     def test_a_command_that_ends_by_itself_within_the_bound_is_not_ended(self):
         self.make_rebase(0, conflict=False)
