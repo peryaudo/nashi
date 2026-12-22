@@ -1,0 +1,103 @@
+{
+  "probe": "SwiftUI/Sheet/drawn_corners_dark",
+  "records": [
+    {
+      "key": "presented",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "sheetFrame",
+      "kind": "geometry",
+      "value": [0.0, 62.0, 402.0, 812.0]
+    },
+    {
+      "key": "fillRGBA",
+      "kind": "sample",
+      "value": [0.0, 0.25098, 0.74902, 1.0]
+    },
+    {
+      "key": "topLeftCornerRGBA",
+      "kind": "sample",
+      "value": [0.521569, 0.262745, 0.0, 1.0]
+    },
+    {
+      "key": "topLeftDiagonalCut",
+      "kind": "geometry",
+      "value": 11.0
+    },
+    {
+      "key": "topLeftHorizontalEdgeCuts",
+      "kind": "geometry",
+      "value": [31.333333, 21.0, 14.333333, 7.0]
+    },
+    {
+      "key": "topLeftVerticalEdgeCuts",
+      "kind": "geometry",
+      "value": [31.333333, 21.0, 14.333333, 7.0]
+    },
+    {
+      "key": "topRightCornerRGBA",
+      "kind": "sample",
+      "value": [0.521569, 0.262745, 0.0, 1.0]
+    },
+    {
+      "key": "topRightDiagonalCut",
+      "kind": "geometry",
+      "value": 11.0
+    },
+    {
+      "key": "topRightHorizontalEdgeCuts",
+      "kind": "geometry",
+      "value": [31.333333, 21.0, 14.333333, 7.0]
+    },
+    {
+      "key": "topRightVerticalEdgeCuts",
+      "kind": "geometry",
+      "value": [31.333333, 21.0, 14.333333, 7.0]
+    },
+    {
+      "key": "bottomLeftCornerRGBA",
+      "kind": "sample",
+      "value": [0.0, 0.25098, 0.74902, 1.0]
+    },
+    {
+      "key": "bottomLeftDiagonalCut",
+      "kind": "geometry",
+      "value": 0.0
+    },
+    {
+      "key": "bottomLeftHorizontalEdgeCuts",
+      "kind": "geometry",
+      "value": [0.0, 0.0, 0.0, 0.0]
+    },
+    {
+      "key": "bottomLeftVerticalEdgeCuts",
+      "kind": "geometry",
+      "value": [0.0, 0.0, 0.0, 0.0]
+    },
+    {
+      "key": "bottomRightCornerRGBA",
+      "kind": "sample",
+      "value": [0.0, 0.25098, 0.74902, 1.0]
+    },
+    {
+      "key": "bottomRightDiagonalCut",
+      "kind": "geometry",
+      "value": 0.0
+    },
+    {
+      "key": "bottomRightHorizontalEdgeCuts",
+      "kind": "geometry",
+      "value": [0.0, 0.0, 0.0, 0.0]
+    },
+    {
+      "key": "bottomRightVerticalEdgeCuts",
+      "kind": "geometry",
+      "value": [0.0, 0.0, 0.0, 0.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c3f4face2bf14373dbc2b512d64c250aa63689a75ee61f4000b6366c32c1571a"
+}
