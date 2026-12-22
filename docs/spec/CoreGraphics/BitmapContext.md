@@ -799,7 +799,7 @@ The following public controls give finer endpoint comparisons.
   resolution but does not distinguish slope quantization from clipping the
   far endpoints.
 
-The following additional public controls await oracle answers:
+The following additional public controls have oracle goldens; their answers follow them:
 
 - `clip_infinite_extent_shared_width` and `clip_infinite_extent_shared_height`
   repeat the two prior extents and all five cases of the extreme quadrilateral
@@ -840,9 +840,31 @@ The following additional public controls await oracle answers:
 
 The target run with the boundary projection and linear coverage changes reports
 228/241 PASS (13 FAIL). The six new probes fail on either the unresolved extra
-eighth-grid shifts or finite-edge coverage bytes. Regression checks of
+eighth-grid shifts or finite-edge coverage bytes. With the goldens of the six
+shared-vertex, slope and prior-clip controls above, the run reports 228/247
+PASS (19 FAIL); all 19 are `clip_infinite_extent_*` probes. Regression checks of
 `CoreGraphics/EdgeCoverage` report the previously recorded 36/56 PASS (20 FAIL)
 with none of its passing-list probes failing.
+
+Answers recorded by these controls:
+
+- In `clip_infinite_extent_shared_width`, some shared-vertex triangle equals the
+  infinite map at every pixel in three of the ten cases: translated identity at
+  extent 16, identity at extent 32 and translated scale at extent 32. In
+  `clip_infinite_extent_shared_height` this holds in six of ten: identity,
+  translated identity and translated scale at both extents. No tested exponent
+  reproduces the other cases. In particular the identity extent-16 width map
+  drifts from alpha 129 while its shared triangles at exponents 20, 21 and 24
+  record 128. A single large finite common vertex therefore does not stand for
+  the nonfinite vertices in every case.
+- In `clip_infinite_extent_slopes_width` and
+  `clip_infinite_extent_slopes_height`, the far endpoints at exponents 16 to 24
+  give the same map as the 64-point quadrilateral of matching slope in every
+  case, except one width case at exponent 17. The one-byte differences the
+  target shows in these two probes therefore also occur on short finite edges.
+- A single-precision computation of the boundary intersection from a far vertex
+  of magnitude 2^21 was compared with 84 edge positions identified in the four
+  boundary probes and the finite controls. It reproduces 69 and was not adopted.
 
 For outlines exceeding the signed FreeType point count, each tile first clips
 and flattens contours to its neighborhood. If the resulting outline still

@@ -2,8 +2,8 @@
 # CoreGraphics/BitmapContext
 
 Rectangle drawing, bitmap creation, paths and clipping are judged on the Nashi target.
-The public `make conform FILTER=CoreGraphics/BitmapContext` run including the six
-boundary and extreme-endpoint controls reported 228/241 PASS (13 FAIL).
+The public `make conform FILTER=CoreGraphics/BitmapContext` run reports
+228/247 PASS (19 FAIL).
 The previously listed 55 path and clip traps and `clip_mixed_infinite_path` pass.
 `clip_infinite_extent_elements` passes with the C-imported element types, path
 traversal, and distinct handling of explicit and absent path transforms.
@@ -52,6 +52,23 @@ The remaining failing public probes are:
 - `clip_infinite_extent_extreme_width`: the initial identity infinite map
   has the same five drifting diagonal byte discrepancies as the width-16
   boundary probe.
+- `clip_infinite_extent_prior_fractional`: in
+  `16.0_integral_width_identity_fixed_coverage`, the first three diagonal partial
+  bytes are 129, 131 and 134 on the oracle, versus 128 on the target.
+- `clip_infinite_extent_prior_mask`: in
+  `height_rect_prior_width_4.0_scale_coverage`, the sample at (row, column)
+  (27, 8) is 60 on the oracle and 72 on the target.
+- `clip_infinite_extent_shared_width`: in `16.0_identity_infinite`, the first
+  three diagonal partial bytes are 129, 131 and 134 on the oracle, versus 128.
+- `clip_infinite_extent_shared_height`: in the finite triangle
+  `16.0_identity_16_shared`, one edge byte is 126 on the oracle and 127 on the
+  target.
+- `clip_infinite_extent_slopes_width`: in the short finite quadrilateral
+  `16.0_identity_minus_12`, one edge byte is 128 on the oracle and 127 on the
+  target.
+- `clip_infinite_extent_slopes_height`: in the short finite quadrilateral
+  `16.0_identity_minus_13`, one edge byte is 128 on the oracle and 127 on the
+  target.
 
 The coverage failures concern exact alpha bytes of clips with one positive infinite
 path extent or the last byte of a finite control. The follow-up oracle controls
