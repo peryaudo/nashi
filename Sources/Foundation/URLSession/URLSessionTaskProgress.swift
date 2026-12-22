@@ -4,14 +4,12 @@
 
 import ObjectiveC
 import FoundationEssentials
-internal import Synchronization
 
 internal final class URLSessionTaskProgress: Progress, @unchecked Sendable {
     private weak var task: URLSessionTask?
     private let sendShare: Int64
     private let send = Progress.discreteProgress(totalUnitCount: 1)
     private let receive = Progress.discreteProgress(totalUnitCount: 100)
-    private let transferred = Atomic<Bool>(false)
 
     @available(*, noasync)
     init(_ task: URLSessionTask) {
@@ -27,7 +25,6 @@ internal final class URLSessionTaskProgress: Progress, @unchecked Sendable {
     /// Brings the two parts up to what the task has seen. The caller holds the task's
     /// progress lock, so that an older state never follows a newer one.
     func update(_ state: URLSessionTask.Status) {
-        if state.transferred { transferred.store(true, ordering: .releasing) }
         guard state.response != nil || state.transferred else { return }
         send.completedUnitCount = 1
         let length = state.response?.expectedContentLength ?? -1
@@ -35,12 +32,6 @@ internal final class URLSessionTaskProgress: Progress, @unchecked Sendable {
         // Without a length each delivery is one unit of 100, and the last is the end's.
         receive.completedUnitCount = state.transferred ? receive.totalUnitCount
             : length > 0 ? state.received : min(state.deliveries, 99)
-    }
-
-    // A parent that takes a task's progress after the transfer is credited with the sending
-    // part alone (the probe parent_adds_completed_task).
-    override var attachmentCounts: (total: Int64, completed: Int64)? {
-        transferred.load(ordering: .acquiring) ? (100, sendShare) : nil
     }
 
     override func cancel() {

@@ -486,6 +486,20 @@ Probe names below are under `Foundation/URLSession`.
   resume data after canceling a stalled custom-protocol task. No token is passed into a
   factory in those probes.
 
+## Delivery before the end
+
+`delegate_data_before_end` shows that a data delegate receives, before the load ends, a 1-byte
+chunk of a response with a `Content-Type` and a 600-byte chunk of one without, each with and
+without `Content-Length`. `suspend_resume_between_chunks` and its `_without_length` variant show
+1 byte of a response without the header held back. A developer's report on Apple's forums
+(https://developer.apple.com/forums/thread/64875) puts the hold at 512 bytes or the end of the
+load for a type that is not passed on at once. Nashi holds a body without the header until 512
+bytes or its advertised length have arrived.
+
+Not probed: the threshold itself (chunks of 511 and 512 bytes without the header would settle it),
+and whether a declared type such as `text/plain` is held too (a 1-byte chunk of that type). Nashi
+passes a body of any declared type on as it arrives.
+
 ## Not probed
 
 Background transfers, connectivity waiting, the scheduling effect of `earliestBeginDate`,

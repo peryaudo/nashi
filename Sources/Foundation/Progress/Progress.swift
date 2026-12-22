@@ -270,9 +270,7 @@ open class Progress: NSObject, @unchecked Sendable {
             precondition(child.parentLink == nil)
             child.parentLink = ParentLink(parent: self, portion: inUnitCount)
             children.append(child)
-            let state = child.attachmentCounts.map {
-                Counts(total: $0.total, completed: $0.completed, partial: .zero)
-            } ?? child.countState
+            let state = child.countState
             return child.scheduleParentUpdate(state, finishes: state.finished)
         }
         update?.apply()
@@ -280,9 +278,6 @@ open class Progress: NSObject, @unchecked Sendable {
         if cancelled { child.cancel() }
         if paused { child.pause() }
     }
-
-    /// The counts a new parent takes in place of this progress's own, if a subclass has any.
-    internal var attachmentCounts: (total: Int64, completed: Int64)? { nil }
 
     /// One more completed unit, for a progress that has counts.
     internal func completeUnit() {

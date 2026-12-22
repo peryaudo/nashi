@@ -288,12 +288,13 @@ internal final class SessionTransfer: @unchecked Sendable {
 
     private func hasDeliverableData(for task: URLSessionTask) -> Bool {
         let expectedLength = task.countOfBytesExpectedToReceive
-        // A body of a declared type is passed on as it arrives (the probes of
-        // Foundation/TaskProgress). One without waits for its advertised length
-        // (URLSession/suspend_resume_between_chunks).
+        // A body of a declared type is passed on as it arrives. One without is held for 512
+        // bytes or its advertised length (docs/spec/Foundation/URLSession.md, "Delivery
+        // before the end").
         let declaresType = (task.response as? HTTPURLResponse)?.value(forHTTPHeaderField: "Content-Type") != nil
         return handler == nil && !undelivered.isEmpty
-            && (declaresType || expectedLength >= 0 && Int64(bytes.count) >= expectedLength)
+            && (declaresType || bytes.count >= 512
+                || expectedLength >= 0 && Int64(bytes.count) >= expectedLength)
             && (task is URLSessionDownloadTask || task.prefersIncrementalDelivery)
     }
 

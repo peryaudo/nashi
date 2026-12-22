@@ -180,9 +180,9 @@ Each names the public probe under `Foundation/TaskProgress` that shows it.
 - U14, U15 (`parent_of_data_task`, `parent_of_unmeasured_task`, `parent_when_task_ends_early`):
   a parent follows the fraction, takes the whole share on success and keeps the done part on
   failure or cancellation.
-- U16 (`parent_adds_completed_task`): a parent of 8 that takes a completed task's progress for 3
-  units reads 0 completed and a fraction of 0.01875, the sending part alone. This differs from a
-  plain finished child ([P] D12).
+- U16 (`parent_adds_completed_task`): a completed data, upload or download task reads 100 of 100,
+  and a parent of 8 that takes it for 3 units has 3 completed at once. A failed task keeps its
+  counts, and the parent follows its fraction, as for any child ([P] D12).
 - U17 (`parent_cancel_and_pause_reach_task`): the parent's `cancel()` cancels the task and its
   `pause()` suspends it.
 - U18 to U20 (`new_queue_progress`, `queue_total_never_set`, `queue_operations_before_total`): a
@@ -194,9 +194,7 @@ Each names the public probe under `Foundation/TaskProgress` that shows it.
   one that returns from `main()` cancelled adds one; a total set back to 0 keeps counting.
 - U26, U27 (`queue_progress_control_signals`, `queue_under_parent`): a queue and its progress do
   not pause or cancel each other; a parent follows a queue's progress as any child.
-- The delegate receives a chunk of a body with a `Content-Type` before the load ends (the
-  `chunk1Arrived` records). `Foundation/URLSession/suspend_resume_between_chunks` holds back a
-  byte of a body without one.
+- Delivery before the end of a load is `Foundation/URLSession`'s, "Delivery before the end".
 
 ## Not probed
 
@@ -209,22 +207,15 @@ Each names the public probe under `Foundation/TaskProgress` that shows it.
 - Background sessions, redirects, authentication challenges and `.becomeDownload`.
 - U11: `progress.cancel()` on a task. The probe was quarantined because three oracle runs did not
   agree, and it is discarded. Nashi cancels the task.
+- How `progress.cancel()`, `pause()` and `resume()` reach the task inside: Nashi overrides the
+  methods and leaves the progress's handlers `nil`. Reading the three handlers of a task's
+  progress would settle it.
 
 ## Later oracle answers
 
 - A body without a length (`data_many_deliveries`, 150 deliveries of 3 bytes): each delivery adds
   one hundredth of the receiving part up to the 99th (fraction 0.9905). The 100th and later ones add
   nothing, so it stays unfinished until the load ends at 100 of 100.
-- Delivery before the end (`Foundation/URLSession/delegate_data_before_end`): a 1-byte chunk with a
-  `Content-Type` and a 600-byte chunk without one both reach the delegate before the load ends, with
-  and without `Content-Length`. So the header alone does not decide it; a short chunk without it is
-  what `suspend_resume_between_chunks` saw held back.
-
-## Awaiting an oracle answer
-
-`parent_adds_completed_task` has no golden for its present source: a completed data, upload and
-download task and a failed data task, each added to a parent after its end, with the child's own
-counts read just before. Until it is answered, the U16 answer above covers the data task only.
 
 ## Probes
 
