@@ -579,6 +579,16 @@ byte. The single destination alpha does not determine this rule (below).
 `image_tiling_normal` and `image_tiling_copy` record the quarter-coverage edge of
 the tiled image under normal and copy too.
 
+## Awaiting goldens
+
+These public probes have no golden yet.
+
+- `gray_alpha_range_hue`, `gray_alpha_range_saturation`, `gray_alpha_range_color` and
+  `gray_alpha_range_luminosity` fill the gray probes' operands over destination alphas 0, 0.25,
+  0.5, 0.75 and 1 with source alphas 1 and 0.6, and sample the backdrop, a half-covered column
+  and the interior. They decide the resulting gray and alpha, the clamp and the coverage; until
+  then Nashi's rule rests on destination alpha 128/255 and interpolates by coverage.
+
 ## How the probes record
 
 As in `CoreGraphics/BitmapContext`: RGBA, 8 bits, device RGB, `premultipliedLast` unless the probe is
@@ -615,9 +625,7 @@ mode each, the tiled image draw, the group under a partly covering clip and a gr
 
 Unspecified: confirm with a probe. Each point names the inputs that would settle it.
 
-- **Nonseparable modes on gray with alpha.** The rule above rests on destination alpha 128/255.
-  `gray_alpha_hue` with destination alpha 0, 0.25, 0.75 and 1, and with a half-covered column
-  of the fill, would settle the alpha, the clamp and the coverage, which Nashi interpolates.
+- **Other gray layouts under the nonseparable modes.**
   A gray bitmap with skipped alpha, and a transparency layer on any gray bitmap, drawn into or
   ended under these modes, are unobserved and end the process as unimplemented.
 - **Modes on alpha-only bitmaps.** Every mode but normal and copy ends the process as
