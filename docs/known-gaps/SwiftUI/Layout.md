@@ -47,6 +47,19 @@ missing stays so until the type's own area is queued:
 `Rectangle.body` gives `EmptyView` on the target in place of `_ShapeView`, which has no page
 ([WitnessInventory](WitnessInventory.md)).
 
+## Stacks larger than their proposal, and rounding of UIKit views
+
+Open, not verified against the oracle. Both rules of
+[the launch-tree section of the memo](../../spec/SwiftUI/Layout.md#recorded-by-the-first-apps-launch-tree) rest on the first app's
+recorded tree. The work that added them may add no probe (PROMPT.md, "Bound of the review").
+
+- A rigid child that makes a `VStack` or `HStack` larger than its proposal across the axis: the frames of a flexible sibling, for
+  example with a 90-point-wide child and a color in a `VStack` in `frame(width: 40)`, and the same in height for an `HStack`.
+- The same overflow along the axis with two flexible children. `vstack_overflow` and `hstack_overflow` have one.
+- The same cases for a `ZStack`.
+- The window frames of a `UISwitch`, a `UISegmentedControl`, a `UISlider` and the view of a `UIViewRepresentable` that SwiftUI places
+  with an origin and a size on half pixels, in x and in y. The tree shows a half-pixel x for switches only.
+
 ## Resolved compilation repairs
 
 The initial local layout judge reported 81/154 PASS and 73 FAIL, all Linux compile errors. The affected probes have since been repaired by constructing the colors with `Color(UIColor.blue)` or `Color(UIColor.green)` and giving the mixed ratio arrays an explicit `[CGFloat]` type. The fresh oracle recordings are in place. The current public Layout judge reports 157/157 PASS, including the repaired `overlay_group_modifiers` probe.

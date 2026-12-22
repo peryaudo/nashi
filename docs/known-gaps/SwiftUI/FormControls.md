@@ -96,9 +96,10 @@ on a target-side tap.
 The controls of the first app's overlay panel have the recorded x coordinates and widths. Their y coordinates, 724, 760, 799, 838 and 874,
 differ from the app recording's 727.666667, 760.333333, 798.666667, 837.333333 and 873.333333 (switch, segmented control, slider, switch,
 switch). No golden gives the spacing of stack rows that contain text beside or inside a control, and the launch tree has no label frames,
-so the target keeps its earlier vertical layout. A probe would need the global frames of each row and label of a `VStack` of a `Toggle`
-with a text label, an `HStack` of text, `Spacer` and segmented `Picker`, an `HStack` of text, `Spacer` and `Slider`, and two more
-toggles, padded at the sides only, both in a wide space and in a bottom-trailing overlay of a 44-point view.
+so the target keeps its earlier vertical layout. Open, not verified against the oracle: the global frames of each row, label and control
+of a `VStack` (default spacing) of a `Toggle` with a footnote-bold text label, an `HStack` of text, `Spacer(minLength: 8)` and segmented
+`Picker`, an `HStack` of text, `Spacer` and `Slider`, and two more such toggles, each padded by 8 points at the sides only, both in a wide
+space and in a bottom-trailing overlay of a 44-point view. This work may add no probe (PROMPT.md, "Bound of the review").
 
 The rule that a `VStack` or `HStack` keeps its proposal across the axis rests on that launch tree alone; no probe isolates it. See
 [Layout](../../spec/SwiftUI/Layout.md#recorded-by-the-first-apps-launch-tree) and the overlay observations in
