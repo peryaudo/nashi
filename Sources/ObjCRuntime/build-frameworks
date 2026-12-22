@@ -31,7 +31,10 @@ is. <swiftc> is the swiftc of Nashi's toolchain, with the clang of the target be
     lib/libswiftObjectiveC.so      the module's own library: Sources/ObjCRuntime/*.swift, *.m and
                              the assembly of the machine, which hold what the root class needs
                              beyond the runtime library, libobjc
-    lib/libCoreGraphics.so   <modules>/CoreGraphics and the derived code of the module
+    lib/libCoreGraphics.so   <modules>/CoreGraphics and the derived code of the module, with Clipper2
+                             (ThirdParty/clipper2) and its C interface (<modules>/CoreGraphics/Clipper),
+                             which the host's C++ compiler builds; none of their symbols, nor any
+                             of the C++ library's, is a public one of this library
     lib/libImageIO.so        <modules>/ImageIO
     lib/libCoreFoundation.so <modules>/CoreFoundation
     lib/libFoundation.so     <foundation>/<part>/*.m, the assembly of the machine, and
@@ -806,6 +809,31 @@ def build_public_suffix_library(clang, triple, include, lib, timeout):
          "-o", os.path.join(lib, "libNashiPSL.so")], timeout)
 
 
+def build_clipper_archive(third_party_root, modules, objects, timeout):
+    """The static library of Clipper2's engine and Nashi's C interface to it (ADR-0289). Swift
+    imports the interface from <modules>/CoreGraphics/Clipper; -ffp-contract=off keeps the engine's
+    floating-point intersections the same on every architecture."""
+    engine = os.path.join(third_party_root, "ThirdParty", "clipper2")
+    headers = os.path.join(engine, "include", "clipper2")
+    interface = os.path.join(modules, "CoreGraphics", "Clipper")
+    engine_source = os.path.join(engine, "src", "clipper.engine.cpp")
+    shim_source = os.path.join(interface, "shim.cpp")
+    inputs = [engine_source, shim_source, os.path.join(interface, "shim.h"), os.path.join(interface, "module.modulemap"),
+              *regular_files(headers, ".h")]
+    for path in inputs:
+        if not stat.S_ISREG(os.lstat(path).st_mode):
+            raise Failed("%s is not a regular file" % path)
+    made = []
+    for source, warnings in ((engine_source, []), (shim_source, ["-Wall", "-Werror"])):
+        target = os.path.join(objects, "clipper-%s.o" % os.path.basename(source))
+        run(["c++", "-std=c++17", "-O2", "-fPIC", "-ffp-contract=off", "-fvisibility=hidden", "-DUSINGZ", *warnings,
+             "-I", os.path.join(engine, "include"), "-c", source, "-o", target], timeout)
+        made.append(target)
+    archive = os.path.join(objects, "libnashi-clipper.a")
+    run(["ar", "rcs", archive, *made], timeout)
+    return archive
+
+
 def apple_icu_locale_sources(directory):
     if not stat.S_ISDIR(os.lstat(directory).st_mode):
         raise Failed("%s is not a directory" % directory)
@@ -981,6 +1009,13 @@ def build(out, swiftc, timeout, third_party, official, foundation_sources, earli
                       "-I", os.path.join(graphics_directory, "Pixman")]
     graphics_flags += [argument for flag in raster_cflags for argument in ("-Xcc", flag)]
     graphics_flags += raster_libraries
+    # The whole archive, since its members need no caller in the module to be part of it, with
+    # every symbol of it local.
+    clipper_archive = os.path.join(objects, "libnashi-clipper.a")
+    graphics_flags += ["-I", os.path.join(graphics_directory, "Clipper"), "-lstdc++"]
+    for argument in ("--whole-archive", clipper_archive, "--no-whole-archive", "--exclude-libs", os.path.basename(clipper_archive)):
+        graphics_flags += ["-Xlinker", argument]
+    clipper_step = Step(lambda: build_clipper_archive(ROOT, modules, objects, timeout), 1)
     swiftdata_support = regular_files(os.path.join(HERE, "HostPlugins", "SwiftDataSupport"), ".swift")
     swiftdata_support_module = Step(lambda: swift_library("NashiSwiftDataSupport", "NashiSwiftDataSupport",
                                                          swiftdata_support, []), threads)
@@ -990,8 +1025,8 @@ def build(out, swiftc, timeout, third_party, official, foundation_sources, earli
     else:
         made_value_types = value_types(out, third_party, foundation_sources, derived, swiftc, clang, triple, unicode, timeout, threads, objective_c_module)
     steps += made_value_types
-    graphics_module = Step(lambda: swift_library("CoreGraphics", "CoreGraphics", graphics_sources + derived["CoreGraphics"], graphics_flags + ["-lFoundationEssentials"]), threads, made_value_types[-1:])
-    steps.append(graphics_module)
+    graphics_module = Step(lambda: swift_library("CoreGraphics", "CoreGraphics", graphics_sources + derived["CoreGraphics"], graphics_flags + ["-lFoundationEssentials"]), threads, [*made_value_types[-1:], clipper_step])
+    steps += [clipper_step, graphics_module]
     # Foundation's headers include C types of _FoundationCShims (NSRange), which the last step of
     # the value types puts into `out`/include.
     steps += compiling(foundation_commands, made_value_types[-1:])

@@ -31,6 +31,13 @@ let package = Package(
                 sources: ["src/psl.c", "src/lookup_string_in_fixed_set.c"],
                 cSettings: [.headerSearchPath("src"), .define("HAVE_CONFIG_H", to: "1")]),
         .testTarget(name: "PublicSuffixTests", dependencies: ["CNashiPSL"]),
+        // The polygon engine of Clipper2 and the C interface CoreGraphics takes it by (ADR-0289).
+        // USINGZ gives every vertex the tag of that interface; both targets need it alike.
+        .target(name: "Clipper2", path: "ThirdParty/clipper2", sources: ["src/clipper.engine.cpp"],
+                publicHeadersPath: "include", cxxSettings: [.define("USINGZ")]),
+        .target(name: "CNashiClipper", dependencies: ["Clipper2"], path: "Sources/CoreGraphics/Clipper",
+                sources: ["shim.cpp"], publicHeadersPath: ".", cxxSettings: [.define("USINGZ")]),
+        .testTarget(name: "ClipperTests", dependencies: ["CNashiClipper"]),
         // The framework modules, each named as Apple's is (PROMPT.md §6.1).
         .target(name: "Combine", dependencies: ["NashiRuntime"]),
         // ObjectiveC (Sources/ObjCRuntime) and Foundation (Sources/Foundation) need Objective-C interop,
@@ -81,5 +88,6 @@ let package = Package(
         .executableTarget(name: "swift-decls", dependencies: ["SwiftDeclsCore"], path: "tools/swift-decls/Sources/swift-decls",
                           swiftSettings: importsSwiftSyntax),
         .testTarget(name: "SwiftDeclsTests", dependencies: ["SwiftDeclsCore"], path: "tools/swift-decls/Tests", swiftSettings: importsSwiftSyntax),
-    ]
+    ],
+    cxxLanguageStandard: .cxx17
 )
