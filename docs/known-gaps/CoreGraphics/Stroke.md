@@ -3,10 +3,10 @@
 
 - Stroking is implemented on the target (CoreGraphics/StrokeOnTarget). These public probes
   still differ:
-  - `u14_default_limit_10`: a tie at the default miter limit. The apex arms have ratio 10 up to
-    the rounding of their coordinates; the oracle bevels and the target keeps the miter. Exact
-    equality is retained at another limit (U13), so no rule is taken from this one input.
-    `u14_default_limit_10_01`, which has the same samples, passes.
+  - `u14_default_limit_10`, `u14_explicit_limit_10`: a tie at miter limit 10. The apex arms
+    have ratio 10 up to the rounding of their coordinates; the oracle bevels and the target keeps
+    the miter. Exact equality is retained at another limit (U13), and ratios 9.9999 and 10.01
+    agree with the target, so no rule is taken from this one geometry.
   - `u37_singular`: `strokePath()` under a transform without an inverse. The oracle paints the
     line at its full width; the target traps with `nashiUnimplemented("CGContext.strokePath()")`,
     since the path is held in device space.

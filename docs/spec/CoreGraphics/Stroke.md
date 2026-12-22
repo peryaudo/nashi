@@ -215,9 +215,10 @@ Caps and joins
   1.25 and exact apex geometry. The default-ratio-10 probe uses rounded
   coordinates for its apex arms, so its bevel does not establish a general
   strict comparison rule at equality. `u14_explicit_limit_10` sets limit 10
-  on that same rounded geometry, to compare with the default, and
-  `u14_default_limit_9_999` and `u14_default_limit_9_9999` narrow the bracket
-  from below; these three have no golden yet.
+  on that same rounded geometry and bevels as the default does
+  (`u14_explicit_limit_10`), and the default retains the miter at ratios
+  9.999 and 9.9999 (`u14_default_limit_9_999`, `u14_default_limit_9_9999`).
+  How equality up to rounding is compared stays open.
 - U15. After limit 10, small, zero and negative limits produce bevels
   at the tested right angle (`u15_limit_small`, `u15_limit_zero`,
   `u15_limit_negative`).
@@ -259,9 +260,11 @@ Degenerate paths
   and sample 6 from it. The ellipse leaves those clear but paints
   samples 12 above and below its center. Both empty the path
   (`u22_stroke_small`, `u22_strokeellipse_small`). Two such ellipses in one
-  `strokePath()`, each line crossing the other's hole
-  (`u22_strokeellipse_pair`), and one with a [6,6] dash
-  (`u22_strokeellipse_dashed`) have no golden yet.
+  `strokePath()`, each line crossing the other's hole, paint everywhere
+  sampled around them but the point (70,64) between their centers
+  (`u22_strokeellipse_pair`). With a [6,6] dash, one such ellipse of 8-point
+  size leaves the four samples near its center clear and paints two of the
+  four outer diagonals (`u22_strokeellipse_dashed`).
 
 Dashes
 - U23. [16] alternates paint and gap like [16,16]. [16,8,8] inverts
@@ -397,8 +400,7 @@ The inputs named below would settle the remaining questions.
   (`u25_zero_first_square`); a segment of no length added to the path paints the rotated one (U18).
 - Along a curve the outline is what the normal sweeps, so that an ellipse narrower than the line
   width leaves its center clear (`u22_strokeellipse_small`); corners between straight segments get
-  the join. Overlapping strokes of several such curves and dashed ones
-  have probes awaiting goldens (U22).
+  the join. The same holds within each dash and for overlapping ellipses (U22).
 - Non-finite widths, miter limits, dash phases and lengths leave the earlier value. Not probed.
 
 ## Probe coverage

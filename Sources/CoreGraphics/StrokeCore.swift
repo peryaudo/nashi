@@ -7,8 +7,14 @@ extension PathCore {
     // positive orientation so overlaps, including reversed segments, unite.
     func stroked(width: CGFloat, cap: CGLineCap, join: CGLineJoin,
                  miterLimit: CGFloat, tolerance: CGFloat = 1 / 64) -> PathCore {
-        precondition(width.isFinite && width >= 0 && miterLimit.isFinite)
         precondition(tolerance.isFinite && tolerance > 0)
+        return Self.outline(of: finiteContours.flattened(tolerance: tolerance), width: width,
+                            cap: cap, join: join, miterLimit: miterLimit)
+    }
+
+    private static func outline(of contours: [Polyline], width: CGFloat, cap: CGLineCap,
+                                join: CGLineJoin, miterLimit: CGFloat) -> PathCore {
+        precondition(width.isFinite && width >= 0 && miterLimit.isFinite)
         precondition([CGLineCap.butt, .round, .square].contains(cap))
         precondition([CGLineJoin.miter, .round, .bevel].contains(join))
         guard width > 0 else { return PathCore() }
@@ -70,7 +76,7 @@ extension PathCore {
             polygon(turn > 0 ? points : Array(points.reversed()))
         }
 
-        for contour in finiteContours.flattened(tolerance: tolerance) {
+        for contour in contours {
             var points: [CGPoint] = []
             var smooth: [Bool] = []
             for (index, point) in contour.points.enumerated() {
@@ -143,29 +149,38 @@ extension PathCore {
             squares.elements += [.move(p - along - across), .line(p + along - across),
                                  .line(p + along + across), .line(p - along + across), .close]
         }
-        let dashes = dashed(lengths: lengths, phase: phase, tolerance: tolerance,
-                            zeroDash: cap == .square && width > 0 ? square : nil)
-        var result = dashes.stroked(width: width, cap: cap, join: join,
-                                    miterLimit: miterLimit, tolerance: tolerance)
+        let contours = dashContours(lengths: lengths, phase: phase, tolerance: tolerance,
+                                    zeroDash: cap == .square && width > 0 ? square : nil)
+            ?? finiteContours.flattened(tolerance: tolerance)
+        var result = Self.outline(of: contours, width: width, cap: cap, join: join,
+                                  miterLimit: miterLimit)
         result.elements += squares.elements
         return result
+    }
+
+    func dashed(lengths: [CGFloat], phase: CGFloat, tolerance: CGFloat = 1 / 64) -> PathCore {
+        guard let contours = dashContours(lengths: lengths, phase: phase, tolerance: tolerance)
+        else { return self }
+        return PathCore(elements: contours.flatMap { contour in
+            [.move(contour.points[0])] + contour.points.dropFirst().map { .line($0) }
+        })
     }
 
     // Cut each flattened contour independently, retaining vertices inside
     // a painted interval so subsequent stroking joins them. A non-solid dashed closed
     // contour keeps open ends at its seam, even if one interval traverses
-    // the entire perimeter (Stroke U30 and PathDerived U24).
+    // the entire perimeter (Stroke U30 and PathDerived U24). Nil is a solid line.
     // A given `zeroDash` takes each dash of no length, with the path's
     // direction there, in place of a zero-length segment in the result.
-    func dashed(lengths: [CGFloat], phase: CGFloat, tolerance: CGFloat = 1 / 64,
-                zeroDash: ((CGPoint, CGPoint) -> Void)? = nil) -> PathCore {
+    private func dashContours(lengths: [CGFloat], phase: CGFloat, tolerance: CGFloat,
+                              zeroDash: ((CGPoint, CGPoint) -> Void)? = nil) -> [Polyline]? {
         precondition(phase.isFinite && tolerance.isFinite && tolerance > 0)
         precondition(lengths.allSatisfy { $0.isFinite && $0 >= 0 })
-        guard !lengths.isEmpty else { return self }
+        guard !lengths.isEmpty else { return nil }
         let pattern = lengths.count.isMultiple(of: 2) ? lengths : lengths + lengths
         let period = pattern.reduce(0, +)
         precondition(period.isFinite && period > 0)
-        if pattern.indices.allSatisfy({ $0.isMultiple(of: 2) || pattern[$0] == 0 }) { return self }
+        if pattern.indices.allSatisfy({ $0.isMultiple(of: 2) || pattern[$0] == 0 }) { return nil }
         var offset = phase.truncatingRemainder(dividingBy: period)
         if offset < 0 { offset += period }
         var initial = 0
@@ -173,7 +188,7 @@ extension PathCore {
             offset -= pattern[initial]
             initial = (initial + 1) % pattern.count
         }
-        var result = PathCore()
+        var result: [Polyline] = []
         for contour in finiteContours.flattened(tolerance: tolerance) {
             guard let first = contour.points.first else { continue }
             let ends = Array(contour.points.dropFirst()) + (contour.closed ? [first] : [])
@@ -184,14 +199,14 @@ extension PathCore {
                 while remaining == 0 {
                     if index.isMultiple(of: 2) && !painting {
                         if let zeroDash { zeroDash(point, direction) }
-                        else { result.elements += [.move(point), .line(point)] }
+                        else { result.append(Polyline(points: [point, point], closed: false)) }
                     }
                     index = (index + 1) % pattern.count
                     remaining = pattern[index]
                     if !index.isMultiple(of: 2) && remaining > 0 { painting = false }
                 }
             }
-            for (a, b) in zip(contour.points, ends) {
+            for (segment, (a, b)) in zip(contour.points, ends).enumerated() {
                 let delta = b - a
                 let length = delta.magnitude
                 precondition(length.isFinite)
@@ -205,8 +220,11 @@ extension PathCore {
                     let start = a + delta * (position / length)
                     let end = next == length ? b : a + delta * (next / length)
                     if index.isMultiple(of: 2) {
-                        if !painting { result.elements.append(.move(start)) }
-                        result.elements.append(.line(end))
+                        if !painting { result.append(Polyline(points: [start], closed: false)) }
+                        result[result.count - 1].points.append(end)
+                        if next == length && contour.smooth.contains((segment + 1) % contour.points.count) {
+                            result[result.count - 1].smooth.insert(result[result.count - 1].points.count - 1)
+                        }
                         painting = true
                     }
                     position = next
