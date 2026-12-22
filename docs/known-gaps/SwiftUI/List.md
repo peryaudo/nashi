@@ -37,7 +37,6 @@ stays so until these areas are queued.
 
 ## Drawing
 
-- `card_corner_profile` and `card_corner_clips_fill` do not build: they name `UICollectionViewCell`, which the target does not declare.
 - The corner is the radius-26 continuous curve of `UIBezierPath`, which differs from the recorded profile by up to 3.333333 points along the
   edge on the first pixel lines ([memo](../../spec/SwiftUI/List.md#the-section-cards-corners)). Rows of other heights, a list narrower than
   two corners, the drawing after rows are removed and the dark appearance are not observed.

@@ -62,14 +62,6 @@ private func box(_ view: UIView, in window: UIWindow) -> [Double] {
     return [Double(rect.minX), Double(rect.minY), Double(rect.width), Double(rect.height)]
 }
 
-// Frame, corner radius and clipping flag of every view under `root` that has a corner radius.
-@MainActor
-private func rounded(_ root: UIView, in window: UIWindow) -> [[Double]] {
-    descendants(root).filter { $0.layer.cornerRadius > 0 }.map { view in
-        box(view, in: window) + [Double(view.layer.cornerRadius), view.clipsToBounds ? 1 : 0]
-    }
-}
-
 @MainActor
 private func present<V: View>(_ root: V, inspect: (UIWindow) -> Void) {
     let host = UIHostingController(rootView: root.environment(\.locale, Locale(identifier: "en_US")))
@@ -112,14 +104,12 @@ private func corner(_ canvas: Canvas, cell: [Double], right: Bool, bottom: Bool,
 }
 
 @MainActor
-private func inspectCard(_ r: Recorder, _ window: UIWindow,
+private func inspectCard(_ r: Recorder, _ window: UIWindow, _ journal: Journal,
                          corners: [(String, Int, Bool, Bool)], expected: Int) {
-    let cells = descendants(window).compactMap { $0 as? UICollectionViewCell }
-        .map { box($0, in: window) }.sorted { $0[1] < $1[1] }
-    r.record("cellCount", cells.count)
-    r.record("cellFrames", cells, as: cells.isEmpty ? .value : .geometry)
-    let shapes = rounded(window, in: window)
-    r.record("roundedViews", shapes, as: shapes.isEmpty ? .value : .geometry)
+    let rows = journal.frames.keys.sorted().compactMap { journal.frames[$0] }
+    r.record("rowCount", rows.count)
+    r.record("rowFrames", rows, as: rows.isEmpty ? .value : .geometry)
+    let cells = rows.map(cellRect)
     guard cells.count == expected, let canvas = draw(window) else {
         r.record("sampled", false)
         return
@@ -137,6 +127,46 @@ private func inspectCard(_ r: Recorder, _ window: UIWindow,
     }
 }
 
+private struct Frames: PreferenceKey {
+    static let defaultValue: [Int: [Double]] = [:]
+    static func reduce(value: inout [Int: [Double]], nextValue: () -> [Int: [Double]]) {
+        value.merge(nextValue(), uniquingKeysWith: { _, new in new })
+    }
+}
+
+@MainActor
+private final class Journal {
+    var frames: [Int: [Double]] = [:]
+    var remove: (() -> Void)?
+}
+
+private struct Measured<Content: View>: View {
+    let journal: Journal
+    let id: Int
+    let content: Content
+    var body: some View {
+        content
+            .background {
+                GeometryReader { proxy in
+                    let rect = proxy.frame(in: .global)
+                    Color.clear.preference(key: Frames.self, value: [id: [
+                        Double(rect.minX), Double(rect.minY), Double(rect.width), Double(rect.height)
+                    ]])
+                }
+            }
+            .onPreferenceChange(Frames.self) { [journal] found in
+                MainActor.assumeIsolated {
+                    for (key, value) in found { journal.frames[key] = value }
+                }
+            }
+    }
+}
+
+// The row's cell around a content frame, with the default insets of a row of this height.
+private func cellRect(_ content: [Double]) -> [Double] {
+    [content[0] - 16, content[1] - 15, content[2] + 32, content[3] + 30]
+}
+
 private struct Row: View {
     let height: CGFloat
     var body: some View { Color.clear.frame(height: height) }
@@ -144,17 +174,18 @@ private struct Row: View {
 
 @MainActor
 func probe_SwiftUI_List_card_corner_profile(_ r: Recorder) {
+    let journal = Journal()
     present(List {
         Section {
-            Row(height: 40)
-            Row(height: 40)
-            Row(height: 40)
+            Measured(journal: journal, id: 0, content: Row(height: 40))
+            Measured(journal: journal, id: 1, content: Row(height: 40))
+            Measured(journal: journal, id: 2, content: Row(height: 40))
         }
         Section {
-            Row(height: 40)
+            Measured(journal: journal, id: 3, content: Row(height: 40))
         }
     }) { window in
-        inspectCard(r, window, corners: [
+        inspectCard(r, window, journal, corners: [
             ("threeRowsTopLeft", 0, false, false), ("threeRowsBottomRight", 2, true, true),
             ("oneRowTopLeft", 3, false, false), ("oneRowBottomRight", 3, true, true),
             ("innerUpperBottomRight", 0, true, true), ("innerLowerTopLeft", 1, false, false)], expected: 4)

@@ -282,7 +282,7 @@ or overlay, and right-to-left separator placement remain unverified.
 
 ## The section card's corners
 
-`card_corner_profile` and `card_corner_clips_fill` draw a two-section default-style list (three rows, then one, each 370 by 70) offscreen
+`card_corner_profile` and `card_corner_clips_fill` draw a two-section default-style list (three rows, then one, each 370 by 70; the probes take each row's frame from `GeometryReader` and add the 16 and 15 points of its insets) offscreen
 and record where the card color starts at its corners.
 
 - The four outer corners of both sections have one profile: a card of one row is rounded as the ends of a card of three are.
@@ -297,3 +297,7 @@ with radius 26, chosen by fitting that curve to the recorded profile: it agrees 
 line on, and differs by up to 3.333333 points along the edge on the first lines, where the curve runs nearly along the edge. The inner corners
 and the grouped style stay square. The backing the target keeps for a removed row paints nothing, so
 that it does not show around its section's card; what iOS paints there after a removal is not observed.
+
+### After rows are removed (to be observed)
+
+`card_after_leading_removal` and `card_after_trailing_removal` mount one section of three filled rows (40, 50 and 60 points of content), remove the first or the last, draw the window offscreen and record the colors 4 and 14 points in from the new card's corners, inside it, and on both sides of where the removed row's lower edge was.
