@@ -257,6 +257,8 @@ rows of its empty list, or its first toolbar button. In the other cases listed u
 or pushed screen, rows or a button that disappear and come back, several buttons arriving at once, a push under a shared field, and rows or
 content that change while the screen is covered. The overlay controls are not affected by this repair; their state is given above.
 
+- Review finding open, not verified against the oracle: `Sources/SwiftUI/ViewCore.swift`:2612: The default font and color of Text in a sheet presented from a view inside a List section header.
+
 ## The indicator of rows that fit
 
 Item `UIKit/HiddenIndicatorLength` (memo `docs/spec/UIKit/UIScrollView.md`, S31). The public `SwiftUI/List` judge
