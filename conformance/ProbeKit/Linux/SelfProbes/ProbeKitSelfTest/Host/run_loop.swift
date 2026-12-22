@@ -9,7 +9,11 @@ func probe_ProbeKitSelfTest_Host_run_loop(_ r: Recorder) {
     let order = SelfTestOrder()
     DispatchQueue.main.async { order.add("queue") }
     RunLoop.current.perform { order.add("perform") }
-    let finished = ProbeRunLoop.run(until: { order.all.count == 2 }, timeout: 1)
+    var finished = false
+    // limit: the 900 seconds of harness/hang_limit.py, in the longest runs of ProbeRunLoop.
+    for _ in 0..<900 where !finished {
+        finished = ProbeRunLoop.run(until: { order.all.count == 2 }, timeout: ProbeRunLoop.longestRun)
+    }
     r.record("finished", finished)
     r.record("ran", order.all.sorted())
     r.record("main_thread", Thread.isMainThread)

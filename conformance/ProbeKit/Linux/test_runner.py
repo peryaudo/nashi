@@ -250,7 +250,7 @@ def note(line):
 def die(number):
     sys.stderr.flush()
     os.kill(os.getpid(), number)
-    time.sleep(10)
+    time.sleep(10)  # limit: the signal ends it first
 
 note("begin " + fields["stage"])
 if mode == "no-environment":
@@ -327,7 +327,7 @@ for index, (identifier, digest) in enumerate(probes):
         time.sleep(1.5)
         behavior = "ok"
     if behavior == "hang":
-        time.sleep(1000)
+        time.sleep(1000)  # limit: outlasts the limit the test provokes
     if behavior == "marker-then-ok":
         sys.stderr.write("nashi: unimplemented API reached: Fake.api() (declared at X.swift:1)\n")
     if behavior != "no-document":
@@ -377,7 +377,7 @@ class Tree:
     def new_runner(self, **options):
         made = runner.Runner(self.root, gateway=[self.path("gateway")], registry=[sys.executable, "-B", os.path.join(REPO, "tools", "gen-registry")],
                              limiter=options.pop("limiter", []), **options)
-        made.launch_allowance = 2.0
+        made.launch_allowance = HANG_LIMIT
         return made
 
     def path(self, *parts):
@@ -462,7 +462,7 @@ class Documents(RunnerCase):
             self.tree.probe("Mod/Area/" + name, behave, extra="DOES_NOT_COMPILE" if name == "broken" else "")
             self.tree.golden("Mod/Area/" + name)
         self.tree.probe("Mod/Area/new")
-        self.tree.run(timeout=5)  # limit: the late probe runs it out
+        self.tree.run(timeout=5)  # limit: the plan's probe limit; the launch waits HANG_LIMIT beyond it
         judged = self.tree.judged()
         self.assertEqual(judged["Mod/Area/fine"], ("PASS", []))
         self.assertEqual(judged["Mod/Area/traps"], ("TRAP", ['unimplemented: "UIView.convert(_:to:) (a name) "']))

@@ -1648,9 +1648,9 @@ else:
     def test_eight_hour_command_limit_and_run_log_read_by_the_profiler(self):
         driver = Path(self.root, "harness/run-flow")
         source = driver.read_text()
-        cap = "COMMAND_CAP = 8 * 3600"
+        cap = "COMMAND_CAP = 8 * 3600"  # limit: the product's line, found to be replaced
         self.assertEqual(source.count(cap), 1)
-        driver.write_text(source.replace(cap, "COMMAND_CAP = 1"))
+        driver.write_text(source.replace(cap, "COMMAND_CAP = 1"))  # limit: the cap the test provokes
         write(Path(self.root, "tools/nightly"), "#!/bin/sh\necho running\nexec sleep 20\n", 0o755)  # limit: the replaced one-second cap expires first
         item = "nightly-2026-12-12"
         run = Path(self.root, "harness/state/runs", item)

@@ -158,7 +158,7 @@ class LimitsCase(unittest.TestCase):
         built = len(self.tree.gateway_calls()) if os.path.exists(self.tree.path("gateway.calls")) else 0
         asked = len(self.cpus())
         made = runner.Runner(self.tree.root, gateway=[self.tree.path("before")], registry=self.tree.runner.registry, limiter=[self.tree.path("limiter")])
-        made.launch_allowance = 2.0
+        made.launch_allowance = HANG_LIMIT
         for name, value in dict(attributes).items():
             setattr(made, name, value)
         printed, stop = io.StringIO(), None

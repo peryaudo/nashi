@@ -30,16 +30,16 @@ DIRECTORIES = ("harness/tests", "tools/comparator", "conformance/ProbeKit/Linux"
 TOOLS = frozenset("tools/comparator/" + name + ".py" for name in ("compare", "judge", "probe-repairs", "retract", "sweep")) \
     | frozenset("conformance/ProbeKit/Linux/" + name + ".py" for name in ("runner", "target"))
 MARK = re.compile(r"#\s*limit:\s*\S+\s+\S+")
-NAMED = re.compile(r"(?i)timeout|deadline|patience|time_limit")
-PARAMETER = re.compile(r"(?i)timeout|deadline|patience|time_limit|seconds|^wait$|^limit$")
+NAMED = re.compile(r"(?i)timeout|deadline|patience|time_limit|allowance|(^|_)cap$")
+PARAMETER = re.compile(r"(?i)timeout|deadline|patience|time_limit|allowance|seconds|(^|_)cap$|^wait$|^limit$")
 WAITS = re.compile(r"(?i)(^|_)(wait|await|within|settimeout|alarm)(_|$)|^(join|communicate|result|acquire)$")
 CLOCKS = frozenset(("monotonic", "monotonic_ns", "perf_counter", "time", "time_ns"))
 # A child that sleeps this long stands for one that hangs: its end must not come before the test's.
 LIFETIME = 5
-SHELL_SLEEP = re.compile(r"\bsleep (\d+)")
+SHELL_SLEEP = re.compile(r"\bsleep[ (](\d+)")
 NUMBER = re.compile(r"-?(\d+(\.\d*)?([eE]-?\d+)?|nan|inf)$")
 # An environment variable that sets a tool's limit, as a key or a keyword.
-ENVIRONMENT = re.compile(r"NASHI_\w*(CAP_S|TIMEOUT|DEADLINE|PATIENCE|LONG_RUN_LIMIT)")
+ENVIRONMENT = re.compile(r"NASHI_\w*(CAP_S|TIMEOUT|DEADLINE|PATIENCE|LONG_RUN_LIMIT|IDLE_SECONDS)")
 # A string that does not read as Python but looks to hold a limit.
 UNREAD = re.compile(r"(timeout|deadline|seconds)\s*=\s*\d|(monotonic|time)\(\)\s*\+\s*\d")
 
@@ -115,12 +115,18 @@ def limits(syntax):
             if isinstance(key, ast.Constant) and ENVIRONMENT.match(str(key.value)) and numeric(value):
                 yield value, str(key.value)
     elif isinstance(syntax, (ast.Assign, ast.AnnAssign)):
+        pairs = []
         for target in syntax.targets if isinstance(syntax, ast.Assign) else [syntax.target]:
+            if isinstance(target, ast.Tuple) and isinstance(syntax.value, ast.Tuple) and len(target.elts) == len(syntax.value.elts):
+                pairs += zip(target.elts, syntax.value.elts)
+            else:
+                pairs.append((target, syntax.value))
+        for target, value in pairs:
             name = getattr(target, "attr", getattr(target, "id", ""))
             if isinstance(target, ast.Subscript) and isinstance(target.slice, ast.Constant):
                 name = str(target.slice.value)
-            if (NAMED.search(name) or ENVIRONMENT.match(name) or name == "HANG_LIMIT") and numeric(syntax.value):
-                yield syntax.value, "%s =" % name
+            if (NAMED.search(name) or ENVIRONMENT.match(name) or name == "HANG_LIMIT") and numeric(value):
+                yield value, "%s =" % name
     elif isinstance(syntax, ast.BinOp) and isinstance(syntax.op, ast.Add):
         for one, other in ((syntax.left, syntax.right), (syntax.right, syntax.left)):
             if clock(one) and numeric(other):
@@ -149,7 +155,7 @@ def limits(syntax):
 def code_in(syntax):
     """The text of a string or f-string syntax with its placeholders made names, or None."""
     if isinstance(syntax, ast.Constant) and isinstance(syntax.value, str):
-        return re.sub(r"%(\(\w+\))?[-#0 +]*\d*(\.\d+)?[sdrif]", "_F_", syntax.value)
+        return re.sub(r"%(\(\w+\))?[-#0+]*\d*(\.\d+)?[sdrif]", "_F_", syntax.value)
     if isinstance(syntax, ast.JoinedStr):
         return "".join(part.value if isinstance(part, ast.Constant) else
                        "HANG_LIMIT" if shared(part.value) else "_F_" for part in syntax.values)
@@ -250,6 +256,9 @@ class HangLimits(unittest.TestCase):
                 "CHILD = 'run(a, timeout=4)'", "CHILD = f'end = time.monotonic() + 9; {x}'",  # limit: cases of the finder
                 "CHILD = 'run(%r, timeout=4)' % a", "CHILD = 'if [ x ]; then timeout=4; fi'", "HANG_LIMIT = 5", "env = {'NASHI_AGENT_STEP_CAP_S': '5'}",  # limit: cases of the finder
                 "env['NASHI_AGENT_STEP_CAP_S'] = '5'", "dict(env, NASHI_AGENT_STEP_CAP_S='5')",  # limit: cases of the finder
+                "made.launch_allowance = 2.0", "one.launch_allowance, one.part = 2.0, 1",  # limit: cases of the finder
+                "def check(case, cap='180'): pass", "self.check(case, cap='2')",  # limit: cases of the finder
+                "env['NASHI_ORACLE_IDLE_SECONDS'] = '60'", "CHILD = 'f(\"%s\" % identifier)\\ntime.sleep(1000)'",  # limit: cases of the finder
                 "run_it('wait', 'a', '30')", "run_it('start', 'k', 'sleep', '60')",  # limit: cases of the finder
                 "CHILD = \"run(['-c', 'import time; time.sleep(60)'])\""):  # limit: cases of the finder
             with self.subTest(source=source):

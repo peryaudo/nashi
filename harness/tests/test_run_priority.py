@@ -130,7 +130,7 @@ class RunPriorityTest(unittest.TestCase):
             shutil.copy2(ROOT / name, self.root / name)
         owner = self.root / "harness/state/oracle.lock"
         env = {key: value for key, value in os.environ.items() if key != "NASHI_ORACLE_NORMAL_PRIORITY"}
-        env["NASHI_ORACLE_IDLE_SECONDS"] = "60"
+        env["NASHI_ORACLE_IDLE_SECONDS"] = str(HANG_LIMIT)
         with (self.root / "daemon.log").open("w") as log:
             client = subprocess.Popen(["nice", "-n", "5", sys.executable, str(self.root / "harness/oracle-daemon")],
                                       cwd=self.root, env=env, stdin=subprocess.DEVNULL, stdout=log, stderr=log,

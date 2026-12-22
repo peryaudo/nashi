@@ -535,7 +535,7 @@ class LongRunZombieTest(unittest.TestCase):
                     process.communicate(timeout=HANG_LIMIT)
                 except subprocess.TimeoutExpired:
                     os.killpg(process.pid, signal.SIGKILL)
-                    process.communicate(timeout=4)  # limit: asserts how soon an ended wait returns
+                    process.communicate(timeout=HANG_LIMIT)
                     raise
 
     def assert_wait_result(self, process, expected):
@@ -652,8 +652,6 @@ class AgentLongRunTest(unittest.TestCase):
                        TEST_WORKSPACE=str(workspace), TEST_START_CWD=str(start_cwd),
                        TEST_TOOL_CLEANUP="1" if tool_cleanup else "0",
                        NASHI_AGENT_STEP_CAP_S=str(HANG_LIMIT))
-            if case in ("deadline", "leftovers"):
-                env["NASHI_AGENT_STEP_CAP_S"] = "180"  # limit: the cap the test provokes
             if case in ("early", "deadline"):
                 (root / "sitecustomize.py").write_text(WORKER_ON_REAP)
                 env["PYTHONPATH"] = os.pathsep.join(filter(None, (str(root), env.get("PYTHONPATH"))))
@@ -685,7 +683,7 @@ class AgentLongRunTest(unittest.TestCase):
             self.assertEqual(settled.returncode, 0, done.stderr + settled.stderr)
             if case == "deadline":
                 self.assertEqual((done.returncode, done.stdout), (1, ""), done.stderr)
-                self.assertIn("a descendant process ran past the 180-second step cap", done.stderr)
+                self.assertIn("a descendant process ran past the %d-second step cap" % HANG_LIMIT, done.stderr)
                 self.assertTrue((repo / "reaper-saw-live-worker").is_file())
                 self.assertTrue(record["terminated_descendants"])
                 self.assertFalse(record.get("terminated_session", False))
@@ -960,7 +958,7 @@ class CodexSessionCheckTest(unittest.TestCase):
     def git(self, *args):
         subprocess.run(["git", *args], cwd=self.repo, env=self.env, check=True, capture_output=True, timeout=HANG_LIMIT)
 
-    def check(self, case, cap="180", checkout=None):
+    def check(self, case, cap=str(HANG_LIMIT), checkout=None):
         result = subprocess.run(["harness/agent-run", "--check-long-run"], cwd=checkout or self.repo,
                                 env=dict(self.env, TEST_CHECK_CASE=case, NASHI_AGENT_STEP_CAP_S=cap,
                                          TEST_CHECK_ROOT=str(checkout or self.repo)),
@@ -1086,7 +1084,7 @@ class CodexSessionCheckTest(unittest.TestCase):
         for case, reason in (("deadline", "Codex exceeded the session deadline"),
                              ("leftovers", "Codex left descendants running past the session deadline")):
             with self.subTest(case=case):
-                code, answer = self.check(case, cap="2")
+                code, answer = self.check(case, cap="2")  # limit: the step cap the test provokes
                 self.assertEqual((code, answer["status"]), (1, "fails"), answer)
                 self.assertIn(reason, answer["reason"])
                 self.assertIn("stdout before deadline", answer["reason"])

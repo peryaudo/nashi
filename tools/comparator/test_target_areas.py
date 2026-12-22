@@ -656,7 +656,7 @@ class Runs(unittest.TestCase):
         for on_target in (False, True):
             one = self.command.AreaRunner(self.tree.root, self.LISTED, on_target, gateway=[self.tree.path("target-gateway" if on_target else "gateway")],
                                           registry=self.tree.runner.registry, limiter=[])
-            one.launch_allowance = 2.0
+            one.launch_allowance = HANG_LIMIT
             made.append(one)
         return tuple(made)
 
@@ -863,13 +863,13 @@ class Runs(unittest.TestCase):
 
         def stood_in(root, areas, on_target):
             one = real(root, areas, on_target, gateway=[self.tree.path("target-gateway" if on_target else "gateway")], registry=self.tree.runner.registry, limiter=[])
-            one.launch_allowance = 2.0
+            one.launch_allowance = HANG_LIMIT
             made.append((areas, on_target))
             return one
 
         def one_runner(root):
             one = runner_of_all(root, gateway=[self.tree.path("gateway")], registry=self.tree.runner.registry, limiter=[])
-            one.launch_allowance = 2.0
+            one.launch_allowance = HANG_LIMIT
             return one
 
         runner_of_all = runner.Runner

@@ -166,7 +166,7 @@ def tree(case, part_probes=2):
 def new_runner(made, at_once, pool_size=3, **options):
     one = runner.Runner(made.root, gateway=[made.path("gateway")], registry=[sys.executable, "-B", os.path.join(REPO, "tools", "gen-registry")],
                         limiter=[], at_once=at_once, pool=runner.Pool(made.root, pool_size) if at_once else None)
-    one.launch_allowance = 2.0
+    one.launch_allowance = HANG_LIMIT
     one.part_probes = made.part_probes
     for name, value in options.items():
         setattr(one, name, value)
@@ -435,7 +435,7 @@ class AtOnce(unittest.TestCase):
     def test_a_run_of_one_part_without_a_pool_of_the_other_build_is_made_in_the_worktree(self):
         one = runner.Runner(self.tree.root, gateway=[self.tree.path("gateway")], registry=[sys.executable, "-B", os.path.join(REPO, "tools", "gen-registry")],
                             limiter=[], at_once=True)
-        one.launch_allowance, one.part_probes = 2.0, 1
+        one.launch_allowance, one.part_probes = HANG_LIMIT, 1
         with unittest.mock.patch("sys.stderr", io.StringIO()):
             one.run(prefix="A/Area").close()
         self.assertEqual((lines(self.tree, "slots.log"), lines(self.tree, "base.calls"), len(lines(self.tree, "gateway.calls"))), ([], [], 1))
@@ -479,7 +479,7 @@ class BothBuildsAtOnce(unittest.TestCase):
         pair = []
         for on_target in (False, True):
             one = conform.AreaRunner(made.root, listed, on_target, gateway=[made.path("gateway")], registry=made.runner.registry, limiter=[], at_once=at_once)
-            one.launch_allowance, one.part_probes = 2.0, 1
+            one.launch_allowance, one.part_probes = HANG_LIMIT, 1
             pair.append(one)
         with unittest.mock.patch("sys.stderr", io.StringIO()):
             session = conform.run_areas(tuple(pair), listed, prefix, dict(kinds=(runner.PUBLIC, runner.HOLDOUT), timeout=runner.DEFAULT_TIMEOUT))

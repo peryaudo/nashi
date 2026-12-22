@@ -866,7 +866,7 @@ class Again(Case):
         with open(broken, "w") as f:
             f.write("{")
         self.refused("M/A/p", "ended with status 1 (nothing was forgotten: oracle/cache/results/" + os.path.basename(broken) + ": the cache entry is not JSON", code=5)
-        env = dict(os.environ, NASHI_ORACLE_IDLE_SECONDS="0.01")
+        env = dict(os.environ, NASHI_ORACLE_IDLE_SECONDS="0.01")  # limit: the idle daemon runs it out
         done = subprocess.run([sys.executable, "-B", self.daemon], capture_output=True, text=True, timeout=HANG_LIMIT, env=env)
         self.assertEqual(done.returncode, 0, done.stderr)
         self.assertIn("set aside oracle/cache/results/" + os.path.basename(broken), done.stderr)
