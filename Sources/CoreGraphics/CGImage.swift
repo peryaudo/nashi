@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: Apache-2.0
 internal import FoundationEssentials
+internal import NashiRuntime
 
 // Image metadata, validation and identity follow the CGImage memo U4–U18.
 public final class CGImage: Hashable, @unchecked Sendable {
@@ -20,6 +21,7 @@ public final class CGImage: Hashable, @unchecked Sendable {
     public let utType: CFString?
     // A crop that starts inside a byte has repacked provider bytes, but draws
     // the source's bits (ImageDrawing U23). Offsets are in bits.
+    var maskState: ImageMaskState?
     private(set) var croppedBits: (provider: CGDataProvider, stride: Int, offset: Int)?
     private let decodeStorage: UnsafeMutablePointer<CGFloat>?
     public var decode: UnsafePointer<CGFloat>? { decodeStorage.map { UnsafePointer($0) } }
@@ -104,6 +106,7 @@ public final class CGImage: Hashable, @unchecked Sendable {
     public func copy() -> CGImage? {
         let result = duplicate(space: colorSpace, width: width, height: height, stride: bytesPerRow, provider: dataProvider!)
         result.croppedBits = croppedBits
+        result.maskState = maskState
         return result
     }
     public func copy(colorSpace: CGColorSpace) -> CGImage? {
@@ -111,6 +114,7 @@ public final class CGImage: Hashable, @unchecked Sendable {
         if colorSpace == self.colorSpace { return self }
         let result = duplicate(space: colorSpace, width: width, height: height, stride: bytesPerRow, provider: dataProvider!)
         result.croppedBits = croppedBits
+        result.maskState = maskState
         return result
     }
     private func duplicate(space: CGColorSpace?, width: Int, height: Int, stride: Int, provider: CGDataProvider) -> CGImage {
@@ -171,6 +175,10 @@ public final class CGImage: Hashable, @unchecked Sendable {
         let crop = rect.integral.intersection(bounds)
         guard !crop.isNull, crop.width > 0, crop.height > 0 else { return nil }
         if crop == bounds { return self }
+        // A crop of a mask of another size is not observed.
+        if case .image(let mask, nil) = maskState, mask.width != width || mask.height != height {
+            nashiUnimplemented("CGImage.cropping(to:)")
+        }
         let x = Int(crop.minX), y = Int(crop.minY), w = Int(crop.width), h = Int(crop.height)
         guard let row = Self.rowBytes(w, bitsPerPixel), let bytes = dataProvider?.data else { return nil }
         let start = y * bytesPerRow + x * bitsPerPixel / 8
@@ -189,6 +197,11 @@ public final class CGImage: Hashable, @unchecked Sendable {
         }
         guard let provider = CGDataProvider(data: cropped) else { return nil }
         let result = duplicate(space: colorSpace, width: w, height: h, stride: stride, provider: provider)
+        if case .image(let mask, let origin) = maskState {
+            result.maskState = .image(mask, crop: ((origin?.x ?? 0) + x, (origin?.y ?? 0) + y))
+        } else {
+            result.maskState = maskState
+        }
         if shift != 0 || croppedBits != nil {
             let source = croppedBits ?? (dataProvider!, bytesPerRow, 0)
             result.croppedBits = (source.provider, source.stride,

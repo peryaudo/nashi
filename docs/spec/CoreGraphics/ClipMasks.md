@@ -434,6 +434,9 @@ fills, a single number denotes all four channels.
   `masking_source_rgb16` and `masking_source_float` all return an image
   with alpha [0,128,255,0]; the RGB channels follow the respective drawn
   source colors at those coverages.
+  For the float source (0.2,0.6,1) the recording at coverage 128 is
+  (0.2,0.502,0.502) (`masking_source_float`): the colors are limited to the
+  coverage, not multiplied by it.
 - U32. `masking_mask_depth_1`, `masking_mask_depth_2` and
   `masking_mask_depth_4` give alpha 255 minus the uniformly scaled
   sample at every tested sample (unlike the clip anomalies of U3).
@@ -577,6 +580,25 @@ Each point names inputs that would settle it.
   flipped CTM (U6) turns a mask over.
 - **Non-finite rectangles** other than `.null` and `.infinite`: not what ordinary content has.
 - CMYK and indexed images with a masking color: `[min, max]` for four components, and for one index.
+
+- **Sizes that differ** (U29): the target composes on the finer count of each
+  axis. A column is the one under the pixel's center; row `y` of `N` takes row
+  `min(n - 1, floor((2 y n + N) / (2 N)))` of a side with `n` rows; and when
+  exactly one side has a single row, only row 0 shows. Heights 1 and 2, 2 and 5,
+  and 4 and 8, each in both directions, would settle the general rule.
+- **16-bit gray keys** (U41): the target compares `ceil(sample / 257)`, which
+  agrees with the three recordings. Samples 256, 257, 258 and 16449 with ranges
+  `[1, 1]` and `[64, 64]` would tell it from other reductions to 8 bits.
+- **Negative fractional key bounds** (U42): the target truncates toward zero.
+  `[-10, -0.5]` with a sample 0 would settle it.
+- **Decode on a 2- or 4-bit image mask** used as a clip: the target applies D3 and
+  the decode to every sample, not the recorded middle values of U3. All samples
+  under `[1, 0]` would settle it.
+- **A non-finite rectangle** other than `.null` and `.infinite`: the target clips
+  everything and keeps the bounds, as for `.infinite`.
+- **Masked float sources** (U31): color is limited to the coverage instead of
+  multiplied by it. A float source with color below 0.5 under a mask of 128 is
+  such a sample (the recorded red 0.2 is unchanged); other float layouts are not observed.
 
 ## Probe coverage
 

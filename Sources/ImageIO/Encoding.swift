@@ -13,7 +13,7 @@ private struct BitmapSamples {
     let channels: Int
 
     init?(_ image: CGImage) {
-        guard let space = image.colorSpace, let data = image.dataProvider?.data, image.decode == nil,
+        guard !image.nashiIsMasked, let space = image.colorSpace, let data = image.dataProvider?.data, image.decode == nil,
               image.bitsPerComponent == 8, !image.bitmapInfo.contains(.floatComponents) else { return nil }
         let kind = image.alphaInfo.rawValue
         let order = image.bitmapInfo.rawValue & 0x7000
@@ -61,7 +61,7 @@ private func encodedData(_ bytes: UnsafeMutablePointer<UInt8>?, _ size: Int) -> 
 // outside that gamut are clipped.
 private func displayP3PNGData(_ image: CGImage) -> Data? {
     let alphaInfo = image.alphaInfo
-    guard image.colorSpace?.name == CGColorSpace.extendedSRGB, image.decode == nil,
+    guard !image.nashiIsMasked, image.colorSpace?.name == CGColorSpace.extendedSRGB, image.decode == nil,
           image.bitsPerComponent == 16, image.bitsPerPixel == 64,
           image.bitmapInfo.contains(.floatComponents), image.bitmapInfo.rawValue & 0x7000 == 4096,
           alphaInfo == .premultipliedLast || alphaInfo == .noneSkipLast,

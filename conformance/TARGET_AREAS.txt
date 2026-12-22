@@ -185,3 +185,4 @@ UIKit/UIGraphicsImageRenderer
 CoreGraphics/ImageDrawing
 CoreFoundation/Basics
 CoreGraphics/BlendModes
+CoreGraphics/ClipMasks

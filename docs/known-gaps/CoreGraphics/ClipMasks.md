@@ -1,83 +1,30 @@
 <!-- SPDX-License-Identifier: Apache-2.0 -->
 # CoreGraphics/ClipMasks
 
-- 2026-12-19 (baseline): `make conform FILTER=CoreGraphics/ClipMasks` reported
-  `public 0/208 PASS (208 FAIL)` (exit 2 from make; no TRAP results).
-  All 208 public probes listed below have result FAIL and await CoreGraphics
-  on Linux (build_error, `no such module 'CoreGraphics'`). The later area
-  implementation owes the bitmap CGContext and CGImage APIs, in particular
-  `CGContext.clip(to:mask:)`, `CGImage.masking(_:)` and
-  `CGImage.copy(maskingColorComponents:)`. The drawing probes additionally
-  require image construction, drawing, path clips, blending, graphics state,
-  transparency layers and the respective color space and image-copy APIs.
+The area is judged on the Nashi target. `make conform FILTER=CoreGraphics/ClipMasks`
+reports `public 207/208 PASS (1 FAIL)`.
 
-  `clip_blend_clear`, `clip_blend_copy`, `clip_blend_destinationAtop`,
-  `clip_blend_destinationIn`, `clip_blend_sourceIn`, `clip_blend_sourceOut`,
-  `clip_bounds_full`, `clip_bounds_prior`, `clip_bounds_zero_half`,
-  `clip_clear_rect`, `clip_current_path`, `clip_draw_blend_copy`,
-  `clip_draw_blend_sourceIn`, `clip_flip_x`, `clip_flip_y`,
-  `clip_gray_alpha_0_10_10`, `clip_gray_alpha_0_10_5`, `clip_gray_alpha_0_5_10`,
-  `clip_gray_alpha_0_5_5`, `clip_gray_alpha_10_10_10`, `clip_gray_alpha_10_10_5`,
-  `clip_gray_alpha_10_5_10`, `clip_gray_alpha_10_5_5`, `clip_gray_alpha_5_10_10`,
-  `clip_gray_alpha_5_10_5`, `clip_gray_alpha_5_5_10`, `clip_gray_alpha_5_5_5`,
-  `clip_gray_cells`, `clip_gray_decode`, `clip_gray_depth_1`,
-  `clip_gray_depth_16`, `clip_gray_depth_2`, `clip_gray_depth_2_padded_orders`,
-  `clip_gray_depth_4`, `clip_gray_depth_4_padded_orders`, `clip_image_alpha_0_10_10`,
-  `clip_image_alpha_0_10_5`, `clip_image_alpha_0_5_10`, `clip_image_alpha_0_5_5`,
-  `clip_image_alpha_10_10_10`, `clip_image_alpha_10_10_5`, `clip_image_alpha_10_5_10`,
-  `clip_image_alpha_10_5_5`, `clip_image_alpha_5_10_10`, `clip_image_alpha_5_10_5`,
-  `clip_image_alpha_5_5_10`, `clip_image_alpha_5_5_5`, `clip_image_cells`,
-  `clip_image_decode`, `clip_image_depth_1`, `clip_image_depth_2`,
-  `clip_image_depth_2_padded_orders`, `clip_image_depth_4`, `clip_image_depth_4_padded_orders`,
-  `clip_interpolation_changed`, `clip_interpolation_default_false`, `clip_interpolation_default_true`,
-  `clip_interpolation_none_false`, `clip_interpolation_none_true`, `clip_layer_inside`,
-  `clip_layer_outside`, `clip_multiple_gray_gray`, `clip_multiple_gray_image`,
-  `clip_multiple_reverse`, `clip_oblique`, `clip_offscreen`,
-  `clip_operation_gradient`, `clip_operation_image`, `clip_operation_image_mask`,
-  `clip_operation_repeated_fill`, `clip_operation_stroke`, `clip_operation_tile`,
-  `clip_path_ellipse_first`, `clip_path_ellipse_second`, `clip_path_hole_first`,
-  `clip_path_hole_second`, `clip_path_rectangle_first`, `clip_path_rectangle_second`,
-  `clip_quarter_turn`, `clip_rect_infinite`, `clip_rect_negative_both`,
-  `clip_rect_negative_height`, `clip_rect_negative_width`, `clip_rect_null`,
-  `clip_rect_zero`, `clip_rect_zero_height`, `clip_rect_zero_width`,
-  `clip_reduced`, `clip_restricted_gamma`, `clip_restricted_gray_alpha`,
-  `clip_restricted_keyed`, `clip_restricted_linear`, `clip_restricted_masked`,
-  `clip_restricted_rgb`, `clip_restricted_rgb_alpha`, `clip_restricted_rgb_mixed`,
-  `clip_scaled`, `clip_state_nested_restore`, `clip_state_prior_path`,
-  `clip_state_reset`, `clip_state_reset_restore`, `clip_state_reset_saved`,
-  `clip_state_restore`, `clip_then_translate`, `compile_CGContext_clip_to_mask`,
-  `compile_CGImage_copy_maskingColorComponents`, `compile_CGImage_masking`, `key_all_outside`,
-  `key_alpha_last_stored`, `key_alpha_last_straight`, `key_alpha_premultipliedFirst_stored`,
-  `key_alpha_premultipliedFirst_straight`, `key_alpha_premultipliedLast_stored`, `key_alpha_premultipliedLast_straight`,
-  `key_decode`, `key_derived_copy`, `key_derived_crop`,
-  `key_derived_space`, `key_equal`, `key_extra_numbers`,
-  `key_float`, `key_fractional_units`, `key_gray_depth_1`,
-  `key_gray_depth_16`, `key_gray_depth_16_byte_units`, `key_gray_depth_16_fraction_units`,
-  `key_gray_depth_2`, `key_gray_depth_4`, `key_gray_depth_8`,
-  `key_little_endian`, `key_little_endian_first_blue`, `key_little_endian_first_green`,
-  `key_little_endian_first_red`, `key_little_endian_last_blue`, `key_little_endian_last_green`,
-  `key_little_endian_last_red`, `key_metadata`, `key_noninteger`,
-  `key_out_of_range`, `key_range_nan_maximum`, `key_range_nan_minimum`,
-  `key_range_negative_infinity_maximum`, `key_range_negative_infinity_minimum`, `key_range_positive_infinity_maximum`,
-  `key_range_positive_infinity_minimum`, `key_ranges`, `key_reduce_0`,
-  `key_reduce_1`, `key_reduce_2`, `key_reduce_3`,
-  `key_restricted_image_mask`, `key_restricted_keyed`, `key_restricted_masked`,
-  `key_reversed_range`, `key_rgb555`, `key_skip_first`,
-  `key_state_alpha`, `key_state_copy`, `key_state_sourceIn`,
-  `masking_alpha_last_gray`, `masking_alpha_last_image`, `masking_alpha_premultipliedLast_gray`,
-  `masking_alpha_premultipliedLast_image`, `masking_blend_copy`, `masking_blend_destinationIn`,
-  `masking_blend_sourceIn`, `masking_decode_gray`, `masking_decode_image`,
-  `masking_derived_copy`, `masking_derived_crop`, `masking_derived_space`,
-  `masking_global_alpha`, `masking_gray_backdrop`, `masking_gray_transparent`,
-  `masking_image_backdrop`, `masking_image_transparent`, `masking_interpolation_default`,
-  `masking_interpolation_none`, `masking_mask_depth_1`, `masking_mask_depth_16`,
-  `masking_mask_depth_2`, `masking_mask_depth_4`, `masking_metadata`,
-  `masking_original`, `masking_restricted_mask_gamma`, `masking_restricted_mask_gray_alpha`,
-  `masking_restricted_mask_keyed`, `masking_restricted_mask_linear`, `masking_restricted_mask_masked`,
-  `masking_restricted_mask_rgb`, `masking_restricted_mask_rgb_alpha`, `masking_restricted_source_keyed`,
-  `masking_restricted_source_mask_gray`, `masking_restricted_source_mask_image`, `masking_restricted_source_masked`,
-  `masking_size_column`, `masking_size_larger`, `masking_size_single`,
-  `masking_size_single_source`, `masking_size_two_by_two_mask`, `masking_size_two_by_two_source`,
-  `masking_size_wide`, `masking_source_float`, `masking_source_gray`,
-  `masking_source_rgb16`, `masking_source_srgb`, `masking_tiled`,
-  `masking_under_clip`.
+## Failing public probes
+
+- `clip_operation_gradient`: does not compile. It names `CGGradient` and
+  `CGContext.drawLinearGradient`, which belong to another area (gradients) and are
+  not declared on the target yet. The oracle records (0.309804, 0, 0.192157,
+  0.501961) inside the mask and zero outside; the target gives nothing.
+
+## Cases that end the process on the target
+
+Each calls `nashiUnimplemented`; no golden of the area records them.
+
+- `copy(maskingColorComponents:)`: an array with fewer than two numbers per
+  component; CMYK, indexed and Lab images; 16-bit and 10-bit RGB, 16-bit float.
+- Drawing a masked or keyed 16-bit float image; a masked 32-bit float image with alpha.
+- `cropping(to:)` of an image whose mask has another size; drawing a masked image
+  through a layer's source map when the mask is finer than the image.
+- A float gray mask; an RGB clip mask of other than 8 bits or with a decode array;
+  a clip mask in another color model; a decode array with equal or non-finite bounds.
+- `UIImage.pngData()` and `jpegData(compressionQuality:)` of a masked or keyed image.
+
+## Open
+
+Behavior taken without an observation; the memo's "Not probed" names the inputs
+that would settle each.

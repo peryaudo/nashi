@@ -46,6 +46,7 @@ public final class CGContext: Hashable {
         var blend = CGBlendMode.normal
         var clip: [UInt8]?
         var clipBounds: CGRect?
+        var imageClip: ImageClip?
         // ImageDrawing U3: the value is kept in a signed byte.
         var interpolationQuality: Int8 = 0
     }
@@ -58,7 +59,7 @@ public final class CGContext: Hashable {
 
     var state = State()
     private var allowsAntialiasing = true
-    private var antialias: Bool { state.shouldAntialias && allowsAntialiasing }
+    var antialias: Bool { state.shouldAntialias && allowsAntialiasing }
     private(set) var currentPath = PathCore()
     private var pathBounds = CGRect.null
     private var unboundedPathRectangles: [UnboundedRectangle] = []
@@ -674,6 +675,7 @@ public final class CGContext: Hashable {
         }
         layers.append(TransparencyLayer(storage: buffer))
         saveGState()
+        suspendImageClip()
         state.alpha = 1
         state.blend = .normal
     }
@@ -682,6 +684,7 @@ public final class CGContext: Hashable {
         guard let layer = layers.popLast() else { return }
         defer { free(layer.storage) }
         restoreGState()
+        maskLayer(layer.storage)
         let source = layer.storage.assumingMemoryBound(to: UInt8.self)
         let destination = drawingStorage.assumingMemoryBound(to: UInt8.self)
         let pixelBytes = drawingPixelBytes
@@ -795,13 +798,17 @@ public final class CGContext: Hashable {
     private func intersectClip(_ shape: PathCore, bounds: CGRect, rule: CGPathFillRule, quantization: PathCore.ScanQuantization? = nil) {
         let finiteShape = shape.finiteContours
         var mask = rasterCoverage(finiteShape, rule: rule, pathFill: false, quantization: quantization)
+        intersectImageClip(path: mask)
         if let old = state.clip {
             for i in mask.indices { mask[i] = Self.coverageProduct(mask[i], old[i]) }
         }
         state.clip = mask
+        intersectClipBounds(bounds)
+    }
+    func intersectClipBounds(_ bounds: CGRect) {
         state.clipBounds = (state.clipBounds ?? deviceBounds).intersection(bounds)
     }
-    public func resetClip() { state.clip = nil; state.clipBounds = nil }
+    public func resetClip() { state.clip = nil; state.clipBounds = nil; state.imageClip = nil }
     public func beginPath() { currentPath = PathCore(); pathBounds = .null; unboundedPathRectangles = [] }
     public func move(to point: CGPoint) {
         let p = point.applying(ctm)

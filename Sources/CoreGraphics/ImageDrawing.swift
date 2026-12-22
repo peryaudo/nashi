@@ -52,7 +52,7 @@ private struct ImageAxisFilter {
 
 // The samples of an image as premultiplied RGBA in 0...1. An image mask takes
 // the paint color given for it (U28).
-private struct ImagePixels {
+struct ImagePixels {
     let image: CGImage
     private let bytes: Data
     private let stride: Int
@@ -165,7 +165,7 @@ private struct ImagePixels {
     }
 
     // Component `index` of the pixel, in memory order after byte swapping.
-    private func component(_ x: Int, _ y: Int, _ index: Int) -> Double {
+    func component(_ x: Int, _ y: Int, _ index: Int) -> Double {
         let bits = image.bitsPerComponent
         let start = y * stride * 8 + bitOffset + x * image.bitsPerPixel
         if bits < 8 {
@@ -187,7 +187,7 @@ private struct ImagePixels {
         return Double(value) / 65535
     }
 
-    private func packedColor(_ x: Int, _ y: Int) -> SIMD3<Double> {
+    func packedColor(_ x: Int, _ y: Int) -> SIMD3<Double> {
         let offset = y * stride + x * image.bitsPerPixel / 8
         let value = word(offset, image.bitsPerPixel / 8)
         func field(_ shift: Int, _ width: Int) -> Double {
@@ -260,7 +260,10 @@ private struct ImagePixels {
 extension CGContext {
     public var interpolationQuality: CGInterpolationQuality {
         get { CGInterpolationQuality(rawValue: Int32(state.interpolationQuality))! }
-        set { state.interpolationQuality = Int8(truncatingIfNeeded: newValue.rawValue) }
+        set {
+            state.interpolationQuality = Int8(truncatingIfNeeded: newValue.rawValue)
+            resampleImageClip()
+        }
     }
 
     public func draw(_ image: CGImage, in rect: CGRect, byTiling: Bool = false) {
@@ -282,6 +285,12 @@ extension CGContext {
               rect.size.width.isFinite, rect.size.height.isFinite else { return }
         let rect = rect.standardized
         guard !rect.isEmpty else { return }
+        let original = image
+        let image = image.composedForDrawing(api: api)
+        // A layer's source map is in the pixels of the image it was given.
+        guard sourceMap == nil || image.width == original.width && image.height == original.height else {
+            nashiUnimplemented(api)
+        }
         let fill = state.fill
         let alphaState = Double(fill.alpha)
         // LayerContents U29: a layer draws a mask as white with the inverse coverage.
@@ -348,7 +357,7 @@ extension CGContext {
         let inverse = ctm.inverted()
         // A tiled draw fills the clip, whose coverage then applies again
         // (BlendModes/image_tiling_multiply).
-        let coverage = byTiling ? state.clip : rasterCoverage(rectangles([rect]).finiteContours, rule: .winding, pathFill: false)
+        let coverage = byTiling ? tilingCoverage : rasterCoverage(rectangles([rect]).finiteContours, rule: .winding, pathFill: false)
         if byTiling { beginPath() }
         painted = true
 
