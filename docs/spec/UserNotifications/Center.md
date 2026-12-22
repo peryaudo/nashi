@@ -87,7 +87,9 @@ return and nothing else here uses, `UNNotificationSetting`, `UNAlertStyle`, `UNS
   identity after assignment, nil after clearing, and release followed by nil when the last strong reference goes away.
 - Q3. `handler_timing` records that the settings callback arrives and runs off the main thread. It does not record
   whether the callback runs before or after the call returns: the two events are on different threads and nothing
-  orders them, so the answer depends on scheduling.
+  orders them, so the answer depends on scheduling. `handler_not_synchronous` asks instead whether the call returns
+  without waiting for the callback: the callback waits, for a bounded time, for a gate that the caller opens only
+  after the call has returned, and the probe records whether the callback finished and found the gate opened.
   `handler_order` records callback order 0, 1, 2 for three successive calls.
 - Q4. `fresh_settings` records all fifteen properties: authorization is `notDetermined`, alert style is `none`,
   previews are `always`, and `providesAppNotificationSettings` is false. All eleven notification settings are
@@ -103,6 +105,8 @@ return and nothing else here uses, `UNNotificationSetting`, `UNAlertStyle`, `UNS
   `zz_request_z_empty_timing` records only the completion's arrival and thread, which do not use the authorization
   status, so the probe neither reads nor records it: the oracle's device was once found authorized (status 2),
   and a golden that records the status holds what the device had stored.
+  `zz_request_z_empty_not_synchronous` asks, with the same gate as `handler_not_synchronous`, whether the empty
+  request returns without waiting for its completion; it reads and records no status either.
 - Q8. `authorization_status_raw_cases` gives 0 through 4 in order: notDetermined, denied, authorized, provisional, ephemeral.
   `notification_setting_raw_cases`, `alert_style_raw_cases` and `show_previews_setting_raw_cases` give 0 through 2 in
   the case order in their respective declarations. The corresponding four `*_raw_init` probes record preservation
@@ -122,15 +126,17 @@ return and nothing else here uses, `UNNotificationSetting`, `UNAlertStyle`, `UNS
 - The order of the probes is by id. The ids of Q6 and Q7 begin with `zz_request_`, so that the settings of Q4 are read before
   the first request of a run. The second and third run come after the first run's request. When the three agree, the golden also shows
   that an unanswered request leaves nothing behind; when they differ, the probe is quarantined.
-- Each probe of Q4 to Q7 except `zz_request_z_empty_timing` records `authorizationStatus` before it does anything
-  else. The other values are those of a fresh app only where that is `notDetermined`.
+- Each probe of Q4 to Q7 except `zz_request_z_empty_timing` and `_not_synchronous` records `authorizationStatus`
+  before it does anything else. The other values are those of a fresh app only where that is `notDetermined`.
 - Q7 was first executed after the Q4 and Q6 goldens existed. The empty-option probes have the last ids of all.
   `zz_request_z_empty_completion` and `_async` check for `notDetermined` before invoking authorization and record
-  whether they attempted the request. `zz_request_z_empty_timing` asks from any state: its empty request names
-  nothing to authorize, and by the Q7 goldens it leaves an undetermined state undetermined. That it leaves a
+  whether they attempted the request. `zz_request_z_empty_timing` and `_not_synchronous` ask from any state:
+  their empty request names nothing to authorize, and by the Q7 goldens it leaves an undetermined state undetermined. That it leaves a
   decided state unchanged has not been observed.
 - A prompt may stay on the screen over the host, and may make the application inactive for the probes that follow in the same
-  launch. The total bounded run-loop waits in Q6 and Q7 are less than one second. No probe reads
+  launch. The total bounded run-loop waits in Q6 and Q7 are less than one second. The two `_not_synchronous` probes
+  wait on semaphores: each returns as soon as its handler has run, and only a call that waits for its handler, or a
+  handler that never runs, spends the bounds of 3 and 4 seconds, inside the host's limit of 10. No probe reads
   the application's state or takes a screenshot after a request. Whether a prompt is shown cannot be read through a public
   API of the app, so it is not recorded.
 - The pending task of Q6 outlives its probe. It must not touch the recorder after the probe has returned: it writes to a box under
@@ -140,7 +146,8 @@ return and nothing else here uses, `UNNotificationSetting`, `UNAlertStyle`, `UNS
 
 ### Probe coverage
 
-The public probes and goldens cover Q1–Q9. Q7 has goldens for both request forms and for its timing probe.
+The public probes cover Q1–Q9, with goldens for all but `handler_not_synchronous` and
+`zz_request_z_empty_not_synchronous`, which await an oracle run.
 Both settings forms record the properties individually; a separate probe compares settings object identity,
 equality and hashes. The holdout covers shared-object identity, delegate replacement and clearing, callback order,
 settings equality, numeric raw-value initialization and option combinations.
@@ -176,10 +183,6 @@ that are never called and with annotated types, as in the inventory.
 
 ## Not probed
 
-- Whether `getNotificationSettings(completionHandler:)` and an empty `requestAuthorization(options:completionHandler:)`
-  return without waiting for their handler. A handler that waits, for a bounded time, for a gate the caller opens only
-  after the call has returned, and records whether it found the gate open, would settle it for each. The target runs
-  both handlers on a queue of its own, so neither call waits (D4).
 - The concrete runtime class of the returned settings objects (the probes compare settings values, identity, and equality).
 
 - The two async delegate compile probes record compilation only. Selector strings and whether a delegate
