@@ -1,0 +1,187 @@
+{
+  "probe": "SwiftUI/SystemFont/arriving_search_seen_button_then_content_state",
+  "records": [
+    {
+      "key": "screenUp",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "buttonAppeared",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "buttonAppearedBeforeList",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "listAppeared",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "rowsAppeared",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "beforeFieldCount",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "beforeFieldFrames",
+      "kind": "geometry",
+      "value": [
+        [33.0, 803.0, 336.0, 38.0]
+      ]
+    },
+    {
+      "key": "beforeSearchImageCount",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "beforeSearchImageFrames",
+      "kind": "geometry",
+      "value": [
+        [13.0, 9.0, 20.666667, 19.333333]
+      ]
+    },
+    {
+      "key": "beforeSearchImageBounds",
+      "kind": "geometry",
+      "value": [
+        [0.0, 0.0, 20.666667, 19.333333]
+      ]
+    },
+    {
+      "key": "beforeSearchImageWindowFrames",
+      "kind": "geometry",
+      "value": [
+        [46.0, 812.0, 20.666667, 19.333333]
+      ]
+    },
+    {
+      "key": "beforeSearchImageHidden",
+      "kind": "value",
+      "value": [false]
+    },
+    {
+      "key": "beforeSearchImageAlpha",
+      "kind": "value",
+      "value": [1.0]
+    },
+    {
+      "key": "seenBefore",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "changeSeen",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "afterFieldCount",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "afterFieldFrames",
+      "kind": "geometry",
+      "value": [
+        [33.0, 803.0, 336.0, 38.0]
+      ]
+    },
+    {
+      "key": "afterSearchImageCount",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "afterSearchImageFrames",
+      "kind": "geometry",
+      "value": [
+        [13.0, 9.333333, 20.333333, 18.666667]
+      ]
+    },
+    {
+      "key": "afterSearchImageBounds",
+      "kind": "geometry",
+      "value": [
+        [0.0, 0.0, 20.333333, 18.666667]
+      ]
+    },
+    {
+      "key": "afterSearchImageWindowFrames",
+      "kind": "geometry",
+      "value": [
+        [46.0, 812.333333, 20.333333, 18.666667]
+      ]
+    },
+    {
+      "key": "afterSearchImageHidden",
+      "kind": "value",
+      "value": [false]
+    },
+    {
+      "key": "afterSearchImageAlpha",
+      "kind": "value",
+      "value": [1.0]
+    },
+    {
+      "key": "laterFieldCount",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "laterFieldFrames",
+      "kind": "geometry",
+      "value": [
+        [33.0, 803.0, 336.0, 38.0]
+      ]
+    },
+    {
+      "key": "laterSearchImageCount",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "laterSearchImageFrames",
+      "kind": "geometry",
+      "value": [
+        [13.0, 9.333333, 20.333333, 18.666667]
+      ]
+    },
+    {
+      "key": "laterSearchImageBounds",
+      "kind": "geometry",
+      "value": [
+        [0.0, 0.0, 20.333333, 18.666667]
+      ]
+    },
+    {
+      "key": "laterSearchImageWindowFrames",
+      "kind": "geometry",
+      "value": [
+        [46.0, 812.333333, 20.333333, 18.666667]
+      ]
+    },
+    {
+      "key": "laterSearchImageHidden",
+      "kind": "value",
+      "value": [false]
+    },
+    {
+      "key": "laterSearchImageAlpha",
+      "kind": "value",
+      "value": [1.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "426f630cf71c9275b5565f043d124a48d121e4c7017563b71672d441e39fd30c"
+}
