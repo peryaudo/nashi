@@ -493,6 +493,12 @@ Arcs in fuzz cases
   point is the arc's start (`clockwise_turn_after_move`, `clockwise_turn_after_line`,
   `clockwise_turn_after_rectangle`). `CGContext.addArc` after a move does the same
   (`BitmapContext/context_clockwise_turn_after_move`).
+  Awaiting the oracle, about a center off the origin: the box of a full turn under a rotation
+  (`arc_box_rotated_turn`), of a clockwise turn from 0 to -2π (`arc_box_sheared_negative_turn`),
+  and after a close, a following line or `mutableCopy(using:)` (`arc_box_sheared_turn_closed`,
+  `arc_box_sheared_turn_line`, `arc_box_sheared_turn_copy`).
+- Awaiting the oracle: how small an excess over a quarter turn a tangent arc keeps as a second
+  cubic (`tangent_excess_1e12`, `tangent_excess_1e9`, `tangent_excess_1e7`, `tangent_excess_1e4`).
 - The two ends of an earlier open quadratic follow the upper-end reading: a point level with its
   lower end is outside, one level with its upper end inside (`containment_earlier_quadratic_levels`).
 
