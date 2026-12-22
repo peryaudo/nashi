@@ -1,0 +1,819 @@
+{
+  "probe": "SwiftUI/FormControls/cedar_meadow_compass",
+  "records": [
+    {
+      "key": "hierarchy",
+      "kind": "snapshot",
+      "value": {
+        "accessibilityElements": [],
+        "alpha": 1.0,
+        "backgroundColor": [1.0, 1.0, 1.0, 1.0],
+        "bounds": [0.0, 0.0, 402.0, 874.0],
+        "children": [
+          {
+            "alpha": 1.0,
+            "backgroundColor": null,
+            "bounds": [0.0, 0.0, 14.0, 31.0],
+            "children": [
+              {
+                "alpha": 1.0,
+                "backgroundColor": null,
+                "bounds": [0.0, 0.0, 14.0, 31.0],
+                "children": [
+                  {
+                    "alpha": 1.0,
+                    "backgroundColor": null,
+                    "bounds": [0.0, 0.0, 14.0, 31.0],
+                    "children": [
+                      {
+                        "alpha": 1.0,
+                        "backgroundColor": null,
+                        "bounds": [0.0, 0.0, 14.0, 3.0],
+                        "children": [],
+                        "class": "UIView",
+                        "frame": [0.0, 21.5, 14.0, 3.0],
+                        "isHidden": false,
+                        "layer": {
+                          "bounds": [0.0, 0.0, 14.0, 3.0],
+                          "cornerRadius": 0.0,
+                          "opacity": 1.0,
+                          "position": [7.0, 23.0],
+                          "transform": [1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0]
+                        },
+                        "rootFrame": [133.0, 457.166667, 14.0, 3.0],
+                        "tintColor": [0.0, 0.533333, 1.0, 1.0]
+                      },
+                      {
+                        "alpha": 1.0,
+                        "backgroundColor": null,
+                        "bounds": [0.0, 0.0, 14.0, 6.0],
+                        "children": [
+                          {
+                            "alpha": 1.0,
+                            "backgroundColor": [0.0, 0.0, 0.0, 0.1],
+                            "bounds": [0.0, 0.0, 14.0, 6.0],
+                            "children": [],
+                            "class": "UIView",
+                            "frame": [0.0, 0.0, 14.0, 6.0],
+                            "isHidden": false,
+                            "layer": {
+                              "bounds": [0.0, 0.0, 14.0, 6.0],
+                              "cornerRadius": 0.0,
+                              "opacity": 1.0,
+                              "position": [7.0, 3.0],
+                              "transform": [1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0]
+                            },
+                            "rootFrame": [133.0, 448.166667, 14.0, 6.0],
+                            "tintColor": [0.0, 0.533333, 1.0, 1.0]
+                          },
+                          {
+                            "alpha": 1.0,
+                            "backgroundColor": [0.0, 0.533333, 1.0, 1.0],
+                            "bounds": [0.0, 0.0, 1.25, 6.0],
+                            "children": [],
+                            "class": "UIView",
+                            "frame": [0.0, 0.0, 1.25, 6.0],
+                            "isHidden": false,
+                            "layer": {
+                              "bounds": [0.0, 0.0, 1.25, 6.0],
+                              "cornerRadius": 3.0,
+                              "opacity": 1.0,
+                              "position": [0.625, 3.0],
+                              "transform": [1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0]
+                            },
+                            "rootFrame": [133.0, 448.166667, 1.25, 6.0],
+                            "tintColor": [0.0, 0.533333, 1.0, 1.0]
+                          }
+                        ],
+                        "class": "UIView",
+                        "frame": [0.0, 12.5, 14.0, 6.0],
+                        "isHidden": false,
+                        "layer": {
+                          "bounds": [0.0, 0.0, 14.0, 6.0],
+                          "cornerRadius": 3.0,
+                          "opacity": 1.0,
+                          "position": [7.0, 15.5],
+                          "transform": [1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0]
+                        },
+                        "rootFrame": [133.0, 448.166667, 14.0, 6.0],
+                        "tintColor": [0.0, 0.533333, 1.0, 1.0]
+                      },
+                      {
+                        "alpha": 1.0,
+                        "backgroundColor": null,
+                        "bounds": [0.0, 0.0, 37.0, 24.0],
+                        "children": [
+                          {
+                            "alpha": 1.0,
+                            "backgroundColor": null,
+                            "bounds": [0.0, 0.0, 37.0, 24.0],
+                            "children": [
+                              {
+                                "alpha": 1.0,
+                                "backgroundColor": [1.0, 1.0, 1.0, 1.0],
+                                "bounds": [0.0, 0.0, 37.0, 24.0],
+                                "children": [],
+                                "class": "UIView",
+                                "frame": [0.0, 0.0, 37.0, 24.0],
+                                "isHidden": false,
+                                "layer": {
+                                  "bounds": [0.0, 0.0, 37.0, 24.0],
+                                  "cornerRadius": "NaN",
+                                  "opacity": 1.0,
+                                  "position": [18.5, 12.0],
+                                  "transform": [1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0]
+                                },
+                                "rootFrame": [116.0, 439.666667, 37.0, 24.0],
+                                "tintColor": [0.0, 0.533333, 1.0, 1.0]
+                              }
+                            ],
+                            "class": "UIView",
+                            "frame": [0.0, 0.0, 37.0, 24.0],
+                            "isHidden": false,
+                            "layer": {
+                              "bounds": [0.0, 0.0, 37.0, 24.0],
+                              "cornerRadius": 0.0,
+                              "opacity": 1.0,
+                              "position": [18.5, 12.0],
+                              "transform": [1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0]
+                            },
+                            "rootFrame": [116.0, 439.666667, 37.0, 24.0],
+                            "tintColor": [0.0, 0.533333, 1.0, 1.0]
+                          }
+                        ],
+                        "class": "<private>",
+                        "frame": [-17.0, 4.0, 37.0, 24.0],
+                        "isHidden": false,
+                        "layer": {
+                          "bounds": [0.0, 0.0, 37.0, 24.0],
+                          "cornerRadius": "NaN",
+                          "opacity": 1.0,
+                          "position": [1.5, 16.0],
+                          "transform": [1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0]
+                        },
+                        "rootFrame": [116.0, 439.666667, 37.0, 24.0],
+                        "tintColor": [0.0, 0.533333, 1.0, 1.0]
+                      }
+                    ],
+                    "class": "<private>",
+                    "frame": [0.0, 0.0, 14.0, 31.0],
+                    "isHidden": false,
+                    "layer": {
+                      "bounds": [0.0, 0.0, 14.0, 31.0],
+                      "cornerRadius": 0.0,
+                      "opacity": 1.0,
+                      "position": [7.0, 15.5],
+                      "transform": [1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0]
+                    },
+                    "rootFrame": [133.0, 435.666667, 14.0, 31.0],
+                    "tintColor": [0.0, 0.533333, 1.0, 1.0]
+                  }
+                ],
+                "class": "UISlider",
+                "frame": [0.0, 0.0, 14.0, 31.0],
+                "isHidden": false,
+                "layer": {
+                  "bounds": [0.0, 0.0, 14.0, 31.0],
+                  "cornerRadius": 0.0,
+                  "opacity": 1.0,
+                  "position": [7.0, 15.5],
+                  "transform": [1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0]
+                },
+                "rootFrame": [133.0, 435.666667, 14.0, 31.0],
+                "tintColor": [0.0, 0.533333, 1.0, 1.0]
+              }
+            ],
+            "class": "<private>",
+            "frame": [133.0, 435.666667, 14.0, 31.0],
+            "isHidden": false,
+            "layer": {
+              "bounds": [0.0, 0.0, 14.0, 31.0],
+              "cornerRadius": 0.0,
+              "opacity": 1.0,
+              "position": [133.0, 435.666667],
+              "transform": [1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0]
+            },
+            "rootFrame": [133.0, 435.666667, 14.0, 31.0],
+            "tintColor": [0.0, 0.533333, 1.0, 1.0]
+          },
+          {
+            "alpha": 1.0,
+            "backgroundColor": null,
+            "bounds": [0.0, 0.0, 34.0, 31.0],
+            "children": [
+              {
+                "alpha": 1.0,
+                "backgroundColor": null,
+                "bounds": [0.0, 0.0, 34.0, 31.0],
+                "children": [
+                  {
+                    "alpha": 1.0,
+                    "backgroundColor": null,
+                    "bounds": [0.0, 0.0, 34.0, 31.0],
+                    "children": [
+                      {
+                        "alpha": 1.0,
+                        "backgroundColor": null,
+                        "bounds": [0.0, 0.0, 34.0, 3.0],
+                        "children": [],
+                        "class": "UIView",
+                        "frame": [0.0, 21.5, 34.0, 3.0],
+                        "isHidden": false,
+                        "layer": {
+                          "bounds": [0.0, 0.0, 34.0, 3.0],
+                          "cornerRadius": 0.0,
+                          "opacity": 1.0,
+                          "position": [17.0, 23.0],
+                          "transform": [1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0]
+                        },
+                        "rootFrame": [187.0, 457.166667, 34.0, 3.0],
+                        "tintColor": [0.0, 0.533333, 1.0, 1.0]
+                      },
+                      {
+                        "alpha": 1.0,
+                        "backgroundColor": null,
+                        "bounds": [0.0, 0.0, 34.0, 6.0],
+                        "children": [
+                          {
+                            "alpha": 1.0,
+                            "backgroundColor": [0.0, 0.0, 0.0, 0.1],
+                            "bounds": [0.0, 0.0, 34.0, 6.0],
+                            "children": [],
+                            "class": "UIView",
+                            "frame": [0.0, 0.0, 34.0, 6.0],
+                            "isHidden": false,
+                            "layer": {
+                              "bounds": [0.0, 0.0, 34.0, 6.0],
+                              "cornerRadius": 0.0,
+                              "opacity": 1.0,
+                              "position": [17.0, 3.0],
+                              "transform": [1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0]
+                            },
+                            "rootFrame": [187.0, 448.166667, 34.0, 6.0],
+                            "tintColor": [0.0, 0.533333, 1.0, 1.0]
+                          },
+                          {
+                            "alpha": 1.0,
+                            "backgroundColor": [0.0, 0.533333, 1.0, 1.0],
+                            "bounds": [0.0, 0.0, 17.75, 6.0],
+                            "children": [],
+                            "class": "UIView",
+                            "frame": [0.0, 0.0, 17.75, 6.0],
+                            "isHidden": false,
+                            "layer": {
+                              "bounds": [0.0, 0.0, 17.75, 6.0],
+                              "cornerRadius": 3.0,
+                              "opacity": 1.0,
+                              "position": [8.875, 3.0],
+                              "transform": [1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0]
+                            },
+                            "rootFrame": [187.0, 448.166667, 17.75, 6.0],
+                            "tintColor": [0.0, 0.533333, 1.0, 1.0]
+                          }
+                        ],
+                        "class": "UIView",
+                        "frame": [0.0, 12.5, 34.0, 6.0],
+                        "isHidden": false,
+                        "layer": {
+                          "bounds": [0.0, 0.0, 34.0, 6.0],
+                          "cornerRadius": 3.0,
+                          "opacity": 1.0,
+                          "position": [17.0, 15.5],
+                          "transform": [1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0]
+                        },
+                        "rootFrame": [187.0, 448.166667, 34.0, 6.0],
+                        "tintColor": [0.0, 0.533333, 1.0, 1.0]
+                      },
+                      {
+                        "alpha": 1.0,
+                        "backgroundColor": null,
+                        "bounds": [0.0, 0.0, 37.0, 24.0],
+                        "children": [
+                          {
+                            "alpha": 1.0,
+                            "backgroundColor": null,
+                            "bounds": [0.0, 0.0, 37.0, 24.0],
+                            "children": [
+                              {
+                                "alpha": 1.0,
+                                "backgroundColor": [1.0, 1.0, 1.0, 1.0],
+                                "bounds": [0.0, 0.0, 37.0, 24.0],
+                                "children": [],
+                                "class": "UIView",
+                                "frame": [0.0, 0.0, 37.0, 24.0],
+                                "isHidden": false,
+                                "layer": {
+                                  "bounds": [0.0, 0.0, 37.0, 24.0],
+                                  "cornerRadius": "NaN",
+                                  "opacity": 1.0,
+                                  "position": [18.5, 12.0],
+                                  "transform": [1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0]
+                                },
+                                "rootFrame": [186.0, 439.666667, 37.0, 24.0],
+                                "tintColor": [0.0, 0.533333, 1.0, 1.0]
+                              }
+                            ],
+                            "class": "UIView",
+                            "frame": [0.0, 0.0, 37.0, 24.0],
+                            "isHidden": false,
+                            "layer": {
+                              "bounds": [0.0, 0.0, 37.0, 24.0],
+                              "cornerRadius": 0.0,
+                              "opacity": 1.0,
+                              "position": [18.5, 12.0],
+                              "transform": [1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0]
+                            },
+                            "rootFrame": [186.0, 439.666667, 37.0, 24.0],
+                            "tintColor": [0.0, 0.533333, 1.0, 1.0]
+                          }
+                        ],
+                        "class": "<private>",
+                        "frame": [-1.0, 4.0, 37.0, 24.0],
+                        "isHidden": false,
+                        "layer": {
+                          "bounds": [0.0, 0.0, 37.0, 24.0],
+                          "cornerRadius": "NaN",
+                          "opacity": 1.0,
+                          "position": [17.5, 16.0],
+                          "transform": [1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0]
+                        },
+                        "rootFrame": [186.0, 439.666667, 37.0, 24.0],
+                        "tintColor": [0.0, 0.533333, 1.0, 1.0]
+                      }
+                    ],
+                    "class": "<private>",
+                    "frame": [0.0, 0.0, 34.0, 31.0],
+                    "isHidden": false,
+                    "layer": {
+                      "bounds": [0.0, 0.0, 34.0, 31.0],
+                      "cornerRadius": 0.0,
+                      "opacity": 1.0,
+                      "position": [17.0, 15.5],
+                      "transform": [1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0]
+                    },
+                    "rootFrame": [187.0, 435.666667, 34.0, 31.0],
+                    "tintColor": [0.0, 0.533333, 1.0, 1.0]
+                  }
+                ],
+                "class": "UISlider",
+                "frame": [0.0, 0.0, 34.0, 31.0],
+                "isHidden": false,
+                "layer": {
+                  "bounds": [0.0, 0.0, 34.0, 31.0],
+                  "cornerRadius": 0.0,
+                  "opacity": 1.0,
+                  "position": [17.0, 15.5],
+                  "transform": [1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0]
+                },
+                "rootFrame": [187.0, 435.666667, 34.0, 31.0],
+                "tintColor": [0.0, 0.533333, 1.0, 1.0]
+              }
+            ],
+            "class": "<private>",
+            "frame": [187.0, 435.666667, 34.0, 31.0],
+            "isHidden": false,
+            "layer": {
+              "bounds": [0.0, 0.0, 34.0, 31.0],
+              "cornerRadius": 0.0,
+              "opacity": 1.0,
+              "position": [187.0, 435.666667],
+              "transform": [1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0]
+            },
+            "rootFrame": [187.0, 435.666667, 34.0, 31.0],
+            "tintColor": [0.0, 0.533333, 1.0, 1.0]
+          },
+          {
+            "alpha": 1.0,
+            "backgroundColor": null,
+            "bounds": [0.0, 0.0, 8.0, 31.0],
+            "children": [
+              {
+                "alpha": 1.0,
+                "backgroundColor": null,
+                "bounds": [0.0, 0.0, 8.0, 32.0],
+                "children": [
+                  {
+                    "alpha": 1.0,
+                    "backgroundColor": null,
+                    "bounds": [0.0, 0.0, 8.0, 32.0],
+                    "children": [],
+                    "class": "UIView",
+                    "frame": [0.0, 0.0, 8.0, 32.0],
+                    "isHidden": false,
+                    "layer": {
+                      "bounds": [0.0, 0.0, 8.0, 32.0],
+                      "cornerRadius": "NaN",
+                      "opacity": 1.0,
+                      "position": [4.0, 16.0],
+                      "transform": [1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0]
+                    },
+                    "rootFrame": [261.0, 435.666667, 8.0, 32.0],
+                    "tintColor": [0.0, 0.533333, 1.0, 1.0]
+                  },
+                  {
+                    "alpha": 1.0,
+                    "backgroundColor": null,
+                    "bounds": [0.0, 0.0, 4.0, 32.0],
+                    "children": [
+                      {
+                        "alpha": 1.0,
+                        "backgroundColor": null,
+                        "bounds": [0.0, 0.0, 0.0, 32.0],
+                        "children": [
+                          {
+                            "alpha": 1.0,
+                            "backgroundColor": null,
+                            "bounds": [0.0, 0.0, 0.0, 32.0],
+                            "children": [],
+                            "class": "UIImageView",
+                            "frame": [0.0, 0.0, 0.0, 32.0],
+                            "isHidden": false,
+                            "layer": {
+                              "bounds": [0.0, 0.0, 0.0, 32.0],
+                              "cornerRadius": 0.0,
+                              "opacity": 1.0,
+                              "position": [0.0, 16.0],
+                              "transform": [1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0]
+                            },
+                            "rootFrame": [265.0, 435.666667, 0.0, 32.0],
+                            "tintColor": [0.0, 0.533333, 1.0, 1.0]
+                          }
+                        ],
+                        "class": "UIImageView",
+                        "frame": [4.0, 0.0, 0.0, 32.0],
+                        "isHidden": false,
+                        "layer": {
+                          "bounds": [0.0, 0.0, 0.0, 32.0],
+                          "cornerRadius": 0.0,
+                          "opacity": 1.0,
+                          "position": [4.0, 16.0],
+                          "transform": [1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0]
+                        },
+                        "rootFrame": [265.0, 435.666667, 0.0, 32.0],
+                        "tintColor": [0.0, 0.533333, 1.0, 1.0]
+                      }
+                    ],
+                    "class": "UIImageView",
+                    "frame": [0.0, 0.0, 4.0, 32.0],
+                    "isHidden": false,
+                    "layer": {
+                      "bounds": [0.0, 0.0, 4.0, 32.0],
+                      "cornerRadius": 0.0,
+                      "opacity": 1.0,
+                      "position": [2.0, 16.0],
+                      "transform": [1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0]
+                    },
+                    "rootFrame": [261.0, 435.666667, 4.0, 32.0],
+                    "tintColor": [0.0, 0.533333, 1.0, 1.0]
+                  },
+                  {
+                    "alpha": 1.0,
+                    "backgroundColor": null,
+                    "bounds": [0.0, 0.0, 4.0, 32.0],
+                    "children": [
+                      {
+                        "alpha": 0.0,
+                        "backgroundColor": null,
+                        "bounds": [0.0, 0.0, 0.0, 32.0],
+                        "children": [
+                          {
+                            "alpha": 1.0,
+                            "backgroundColor": null,
+                            "bounds": [0.0, 0.0, 0.0, 32.0],
+                            "children": [],
+                            "class": "UIImageView",
+                            "frame": [0.0, 0.0, 0.0, 32.0],
+                            "isHidden": false,
+                            "layer": {
+                              "bounds": [0.0, 0.0, 0.0, 32.0],
+                              "cornerRadius": 0.0,
+                              "opacity": 1.0,
+                              "position": [0.0, 16.0],
+                              "transform": [1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0]
+                            },
+                            "rootFrame": [269.0, 435.666667, 0.0, 32.0],
+                            "tintColor": [0.0, 0.533333, 1.0, 1.0]
+                          }
+                        ],
+                        "class": "UIImageView",
+                        "frame": [4.0, 0.0, 0.0, 32.0],
+                        "isHidden": false,
+                        "layer": {
+                          "bounds": [0.0, 0.0, 0.0, 32.0],
+                          "cornerRadius": 0.0,
+                          "opacity": 0.0,
+                          "position": [4.0, 16.0],
+                          "transform": [1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0]
+                        },
+                        "rootFrame": [269.0, 435.666667, 0.0, 32.0],
+                        "tintColor": [0.0, 0.533333, 1.0, 1.0]
+                      }
+                    ],
+                    "class": "UIImageView",
+                    "frame": [4.0, 0.0, 4.0, 32.0],
+                    "isHidden": false,
+                    "layer": {
+                      "bounds": [0.0, 0.0, 4.0, 32.0],
+                      "cornerRadius": 0.0,
+                      "opacity": 1.0,
+                      "position": [6.0, 16.0],
+                      "transform": [1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0]
+                    },
+                    "rootFrame": [265.0, 435.666667, 4.0, 32.0],
+                    "tintColor": [0.0, 0.533333, 1.0, 1.0]
+                  },
+                  {
+                    "alpha": 1.0,
+                    "backgroundColor": null,
+                    "bounds": [0.0, 0.0, 8.0, 32.0],
+                    "children": [
+                      {
+                        "alpha": 1.0,
+                        "backgroundColor": null,
+                        "bounds": [0.0, 0.0, 0.0, 28.0],
+                        "children": [
+                          {
+                            "alpha": 1.0,
+                            "backgroundColor": null,
+                            "bounds": [0.0, 0.0, 0.0, 28.0],
+                            "children": [
+                              {
+                                "alpha": 1.0,
+                                "backgroundColor": [1.0, 1.0, 1.0, 1.0],
+                                "bounds": [0.0, 0.0, 0.0, 28.0],
+                                "children": [],
+                                "class": "UIView",
+                                "frame": [0.0, 0.0, 0.0, 28.0],
+                                "isHidden": false,
+                                "layer": {
+                                  "bounds": [0.0, 0.0, 0.0, 28.0],
+                                  "cornerRadius": "NaN",
+                                  "opacity": 1.0,
+                                  "position": [0.0, 14.0],
+                                  "transform": [1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0]
+                                },
+                                "rootFrame": [263.0, 437.666667, 0.0, 28.0],
+                                "tintColor": [0.0, 0.533333, 1.0, 1.0]
+                              }
+                            ],
+                            "class": "UIView",
+                            "frame": [0.0, 0.0, 0.0, 28.0],
+                            "isHidden": false,
+                            "layer": {
+                              "bounds": [0.0, 0.0, 0.0, 28.0],
+                              "cornerRadius": 0.0,
+                              "opacity": 1.0,
+                              "position": [0.0, 14.0],
+                              "transform": [1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0]
+                            },
+                            "rootFrame": [263.0, 437.666667, 0.0, 28.0],
+                            "tintColor": [0.0, 0.533333, 1.0, 1.0]
+                          }
+                        ],
+                        "class": "<private>",
+                        "frame": [2.0, 2.0, 0.0, 28.0],
+                        "isHidden": false,
+                        "layer": {
+                          "bounds": [0.0, 0.0, 0.0, 28.0],
+                          "cornerRadius": "NaN",
+                          "opacity": 1.0,
+                          "position": [2.0, 16.0],
+                          "transform": [1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0]
+                        },
+                        "rootFrame": [263.0, 437.666667, 0.0, 28.0],
+                        "tintColor": [0.0, 0.533333, 1.0, 1.0]
+                      },
+                      {
+                        "alpha": 1.0,
+                        "backgroundColor": null,
+                        "bounds": [0.0, 0.0, 8.0, 32.0],
+                        "children": [
+                          {
+                            "alpha": 1.0,
+                            "backgroundColor": null,
+                            "bounds": [0.0, 0.0, 4.0, 32.0],
+                            "children": [
+                              {
+                                "alpha": 1.0,
+                                "backgroundColor": null,
+                                "bounds": [0.0, 0.0, 4.0, 15.666667],
+                                "children": [],
+                                "class": "<private>",
+                                "frame": [0.0, 8.333333, 4.0, 15.666667],
+                                "isHidden": false,
+                                "layer": {
+                                  "bounds": [0.0, 0.0, 4.0, 15.666667],
+                                  "cornerRadius": 0.0,
+                                  "opacity": 1.0,
+                                  "position": [2.0, 16.166667],
+                                  "transform": [1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0]
+                                },
+                                "rootFrame": [265.0, 444.0, 4.0, 15.666667],
+                                "tintColor": [0.0, 0.533333, 1.0, 1.0]
+                              }
+                            ],
+                            "class": "<private>",
+                            "frame": [4.0, 0.0, 4.0, 32.0],
+                            "isHidden": false,
+                            "layer": {
+                              "bounds": [0.0, 0.0, 4.0, 32.0],
+                              "cornerRadius": 0.0,
+                              "opacity": 1.0,
+                              "position": [6.0, 16.0],
+                              "transform": [1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0]
+                            },
+                            "rootFrame": [265.0, 435.666667, 4.0, 32.0],
+                            "tintColor": [0.0, 0.533333, 1.0, 1.0]
+                          },
+                          {
+                            "alpha": 1.0,
+                            "backgroundColor": null,
+                            "bounds": [0.0, 0.0, 4.0, 32.0],
+                            "children": [
+                              {
+                                "alpha": 1.0,
+                                "backgroundColor": null,
+                                "bounds": [0.0, 0.0, 4.0, 15.666667],
+                                "children": [],
+                                "class": "<private>",
+                                "frame": [0.0, 8.333333, 4.0, 15.666667],
+                                "isHidden": false,
+                                "layer": {
+                                  "bounds": [0.0, 0.0, 4.0, 15.666667],
+                                  "cornerRadius": 0.0,
+                                  "opacity": 1.0,
+                                  "position": [2.0, 16.166667],
+                                  "transform": [1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0]
+                                },
+                                "rootFrame": [261.0, 444.0, 4.0, 15.666667],
+                                "tintColor": [0.0, 0.533333, 1.0, 1.0]
+                              }
+                            ],
+                            "class": "<private>",
+                            "frame": [0.0, 0.0, 4.0, 32.0],
+                            "isHidden": false,
+                            "layer": {
+                              "bounds": [0.0, 0.0, 4.0, 32.0],
+                              "cornerRadius": 0.0,
+                              "opacity": 1.0,
+                              "position": [2.0, 16.0],
+                              "transform": [1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0]
+                            },
+                            "rootFrame": [261.0, 435.666667, 4.0, 32.0],
+                            "tintColor": [0.0, 0.533333, 1.0, 1.0]
+                          }
+                        ],
+                        "class": "UIView",
+                        "frame": [0.0, 0.0, 8.0, 32.0],
+                        "isHidden": false,
+                        "layer": {
+                          "bounds": [0.0, 0.0, 8.0, 32.0],
+                          "cornerRadius": 0.0,
+                          "opacity": 1.0,
+                          "position": [4.0, 16.0],
+                          "transform": [1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0]
+                        },
+                        "rootFrame": [261.0, 435.666667, 8.0, 32.0],
+                        "tintColor": [0.0, 0.533333, 1.0, 1.0]
+                      },
+                      {
+                        "alpha": 0.0,
+                        "backgroundColor": [0.0, 0.0, 0.0, 1.0],
+                        "bounds": [0.0, 0.0, 0.0, 28.0],
+                        "children": [],
+                        "class": "<private>",
+                        "frame": [0.0, 0.0, 0.0, 28.0],
+                        "isHidden": false,
+                        "layer": {
+                          "bounds": [0.0, 0.0, 0.0, 28.0],
+                          "cornerRadius": "NaN",
+                          "opacity": 0.0,
+                          "position": [0.0, 14.0],
+                          "transform": [1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0]
+                        },
+                        "rootFrame": [261.0, 435.666667, 0.0, 28.0],
+                        "tintColor": [0.0, 0.533333, 1.0, 1.0]
+                      }
+                    ],
+                    "class": "UIView",
+                    "frame": [0.0, 0.0, 8.0, 32.0],
+                    "isHidden": false,
+                    "layer": {
+                      "bounds": [0.0, 0.0, 8.0, 32.0],
+                      "cornerRadius": 0.0,
+                      "opacity": 1.0,
+                      "position": [4.0, 16.0],
+                      "transform": [1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0]
+                    },
+                    "rootFrame": [261.0, 435.666667, 8.0, 32.0],
+                    "tintColor": [0.0, 0.533333, 1.0, 1.0]
+                  }
+                ],
+                "class": "UISegmentedControl",
+                "frame": [0.0, 0.0, 8.0, 32.0],
+                "isHidden": false,
+                "layer": {
+                  "bounds": [0.0, 0.0, 8.0, 32.0],
+                  "cornerRadius": 16.0,
+                  "opacity": 1.0,
+                  "position": [4.0, 16.0],
+                  "transform": [1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0]
+                },
+                "rootFrame": [261.0, 435.666667, 8.0, 32.0],
+                "tintColor": [0.0, 0.533333, 1.0, 1.0]
+              }
+            ],
+            "class": "<private>",
+            "frame": [261.0, 435.666667, 8.0, 31.0],
+            "isHidden": false,
+            "layer": {
+              "bounds": [0.0, 0.0, 8.0, 31.0],
+              "cornerRadius": 0.0,
+              "opacity": 1.0,
+              "position": [261.0, 435.666667],
+              "transform": [1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0]
+            },
+            "rootFrame": [261.0, 435.666667, 8.0, 31.0],
+            "tintColor": [0.0, 0.533333, 1.0, 1.0]
+          }
+        ],
+        "class": "<private>",
+        "frame": [0.0, 0.0, 402.0, 874.0],
+        "isHidden": false,
+        "layer": {
+          "bounds": [0.0, 0.0, 402.0, 874.0],
+          "cornerRadius": 0.0,
+          "opacity": 1.0,
+          "position": [201.0, 437.0],
+          "transform": [1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0]
+        },
+        "rootFrame": [0.0, 0.0, 402.0, 874.0],
+        "tintColor": [0.0, 0.533333, 1.0, 1.0]
+      }
+    },
+    {
+      "key": "controlCount",
+      "kind": "value",
+      "value": 3
+    },
+    {
+      "key": "control0.size",
+      "kind": "geometry",
+      "value": [14.0, 31.0]
+    },
+    {
+      "key": "control0.parts",
+      "kind": "geometry",
+      "value": {
+        "00": [0.0, 21.5, 14.0, 3.0, 0.0, 1.0],
+        "01": [0.0, 12.5, 14.0, 6.0, 0.0, 1.0],
+        "02": [0.0, 12.5, 14.0, 6.0, 0.0, 1.0],
+        "03": [0.0, 12.5, 1.25, 6.0, 0.0, 1.0],
+        "04": [-17.0, 4.0, 37.0, 24.0, 0.0, 1.0],
+        "05": [-17.0, 4.0, 37.0, 24.0, 0.0, 1.0]
+      }
+    },
+    {
+      "key": "control1.size",
+      "kind": "geometry",
+      "value": [34.0, 31.0]
+    },
+    {
+      "key": "control1.parts",
+      "kind": "geometry",
+      "value": {
+        "00": [0.0, 21.5, 34.0, 3.0, 0.0, 1.0],
+        "01": [0.0, 12.5, 34.0, 6.0, 0.0, 1.0],
+        "02": [0.0, 12.5, 34.0, 6.0, 0.0, 1.0],
+        "03": [0.0, 12.5, 17.75, 6.0, 0.0, 1.0],
+        "04": [-1.0, 4.0, 37.0, 24.0, 0.0, 1.0],
+        "05": [-1.0, 4.0, 37.0, 24.0, 0.0, 1.0]
+      }
+    },
+    {
+      "key": "control2.size",
+      "kind": "geometry",
+      "value": [8.0, 32.0]
+    },
+    {
+      "key": "control2.parts",
+      "kind": "geometry",
+      "value": {
+        "00": [0.0, 0.0, 8.0, 32.0, 0.0, 1.0],
+        "01": [0.0, 0.0, 4.0, 32.0, 0.0, 1.0],
+        "02": [4.0, 0.0, 0.0, 32.0, 0.0, 1.0],
+        "03": [4.0, 0.0, 0.0, 32.0, 0.0, 1.0],
+        "04": [4.0, 0.0, 4.0, 32.0, 0.0, 1.0],
+        "05": [8.0, 0.0, 0.0, 32.0, 0.0, 0.0],
+        "06": [8.0, 0.0, 0.0, 32.0, 0.0, 1.0],
+        "07": [0.0, 0.0, 8.0, 32.0, 0.0, 1.0],
+        "08": [2.0, 2.0, 0.0, 28.0, 0.0, 1.0],
+        "09": [2.0, 2.0, 0.0, 28.0, 0.0, 1.0],
+        "10": [0.0, 0.0, 8.0, 32.0, 0.0, 1.0]
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "da5367919a5ef27c319140381f9d0368dd9f42a75e59bb1d41a6009844c9da0b"
+}
