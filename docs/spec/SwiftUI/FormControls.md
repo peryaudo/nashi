@@ -276,13 +276,15 @@ records these; the unit tests named below hold them on the target.
   above = below - (ascender - capHeight), as beside a color ([Text](Text.md), L9). Footnote: 4.802409 and 8.020671. Title: 10.420573
   and 17.352214.
 - An `HStack` passes on the distances of its text, at its own edges, however high the row is. Horizontal padding keeps them.
+- An `HStack` of only texts and spacers counts as a text (`default_spacing_text_only_rows`): between it and another such row or a `Text`
+  the gap is the lower one's leading rounded up to the pixel, 2.666667 for footnote and 0.666667 for title.
 - Between two neighbors the gap is the larger of the distances they ask for, and 8 points when neither asks. So a toggle above a row is
   4.802409 from it, a row above anything is 8.020671, and a toggle, whose text label asks for nothing, is 8 from a toggle or a slider.
 
-Not probed: two texts of different fonts in one row (the target takes the larger of each distance), a row beside a `Text` (the same
-rule), vertical padding around a text or row (the target drops the distances), and a row made by a `ZStack` or a `VStack` (it asks for
-nothing). Settled by frames of a row with a footnote and a title text above and below a color, a `Text` above and below a row, and a row
-padded at the top.
+Not probed: two texts of different fonts in one row (the target takes the larger of each distance and of the leadings), a row with a
+control beside a `Text` (the target takes the larger of the two distances), vertical padding around a text or row (the target drops the
+distances), and a row made by a `ZStack` or a `VStack` (it asks for nothing). Settled by frames of a row with a footnote and a title text
+above and below a color, a `Text` above and below a row with a slider, and a row padded at the top.
 
 ## Faded containers and narrow controls
 

@@ -863,15 +863,15 @@ private typealias Preferences = [ObjectIdentifier: PreferenceValue]
 
 /// The default distances a view with text asks of its vertical neighbors.
 private struct TextSpacing {
-    // Between two texts. A row that contains text is not a text and has none.
+    // Between two texts. A row that holds anything but texts and spacers is not one and has none.
     let leading: CGFloat?
     let above: CGFloat
     let below: CGFloat
 
     /// A horizontal stack takes the widest distances of the texts in it (SwiftUI/SystemFont default_spacing_*).
-    init?(row children: [TextSpacing]) {
-        guard let above = children.map(\.above).max(), let below = children.map(\.below).max() else { return nil }
-        (leading, self.above, self.below) = (nil, above, below)
+    init?(row texts: [TextSpacing], onlyTexts: Bool) {
+        guard let above = texts.map(\.above).max(), let below = texts.map(\.below).max() else { return nil }
+        (leading, self.above, self.below) = (onlyTexts ? texts.compactMap(\.leading).max() : nil, above, below)
     }
 
     init(font: UIFont, scale: CGFloat) {
@@ -2098,7 +2098,8 @@ private enum dividerAxis {
         }
         return (result, offers, make(result.map(main).reduce(gapTotal, +), result.map(cross).max() ?? 0))
     }
-    let textSpacing = axis == true ? TextSpacing(row: children.compactMap(\.textSpacing)) : nil
+    let textSpacing = axis == true ? TextSpacing(row: children.compactMap(\.textSpacing),
+                                                  onlyTexts: children.allSatisfy { $0.spacer || $0.textSpacing?.leading != nil }) : nil
     return ViewLayout(count: 1, sizing: { sizes($0).2 }, zeroSpacingEdges: zeroSpacingEdges, textSpacing: textSpacing, draw: { rect, proposal in
         var offer = rect.size
         if axis == true, proposal.height < offer.height { offer.height = proposal.height }

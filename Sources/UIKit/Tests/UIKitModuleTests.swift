@@ -2252,6 +2252,25 @@ final class SwiftUIAppSceneTests: XCTestCase {
                     }
                     window.isHidden = true
                     window.rootViewController = nil
+                    // A row of only texts is spaced as a text is, by the leading.
+                    let texts = Read()
+                    let rows = UIHostingController(rootView: VStack {
+                        HStack { text("Unit"); Spacer(); text("Gain") }.measured(0)
+                        HStack { text("Loop") }.measured(1)
+                        text("Mute").measured(2)
+                    }.onPreferenceChange(Frames.self) { texts.frames = $0 })
+                    let other = UIWindow(frame: UIScreen.main.bounds)
+                    other.rootViewController = rows
+                    other.makeKeyAndVisible()
+                    other.layoutIfNeeded()
+                    RunLoop.main.run(until: Date(timeIntervalSinceNow: 0.02))
+                    let leading: CGFloat = footnote ? 8.0 / 3 : 2.0 / 3
+                    for index in 0..<2 {
+                        let gap = texts.frames[index + 1]!.minY - texts.frames[index]!.maxY
+                        precondition(abs(gap - leading) < 0.001, "\\(gap)")
+                    }
+                    other.isHidden = true
+                    other.rootViewController = nil
                 }
             }
             MainActor.assumeIsolated { verify() }
