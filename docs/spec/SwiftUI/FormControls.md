@@ -188,7 +188,8 @@ shown with alpha 1, not hidden, opacity equal to alpha, bounds at the origin, no
 | - `UIView` | 0, 0, 68.25 at p = 0.25 and 167.75 at 0.75, 6 | background Tint; radius 3 |
 | `UIView` | 50 at p = 0.25 and 149 at 0.75, 4, 37, 24 | holds a white `UIView` of the same size with radius NaN |
 
-The two widths are 18.5 + p (W - 37), the center of the thumb. The two places of the thumb are p (W - 37) to a whole point. Values at the ends and other widths are not recorded.
+The two widths are 18.5 + p (W - 37), the center of the thumb. The two places of the thumb are p (W - 37) to a whole point. The ends of the range and narrow sliders are recorded by
+later probes, under "Faded containers and narrow controls".
 
 **Picker.** `UISegmentedControl` of the offered width by 32 in a private view 31 high; radius 16; Tint everywhere.
 
@@ -303,10 +304,12 @@ rests on the launch tree, and the unit tests show it on the target.
 `picker_narrower_than_segments`: the mark of a selected segment is the segment less 2 points on each side where the segment is 4 points
 wide or wider (the launch tree records 4), and the whole segment where it is 2 or 3.
 
-Not probed: the ends of the range on a slider wider than the thumb (the target applies the rule of the narrow ones); values between the
-ends on a narrow slider where the formula is negative (width 0) or on a slider without width (width 0); settled by the filled track at
-values 0 and 1 of a slider 200 wide, and at 0.25 and 0.75 of widths 0 and 10. Not probed either: `opacity(_:)` on a container of a `List`
-or a navigation container, whose own UIKit views the target does not fade.
+`slider_wider_range_ends` (widths 38, 100 and 200 at values 0 and 1) records the same ends on a slider wider than the thumb: the filled
+track is empty at 0 and W wide at 1, and the thumb is at 0 and at W - 37.
+
+Not probed: values between the ends on a narrow slider where the formula is negative (width 0) or on a slider without width (width 0);
+settled by the filled track at 0.25 and 0.75 of widths 0 and 10. Not probed either: `opacity(_:)` on a container of a `List` or a
+navigation container, whose own UIKit views the target does not fade.
 
 ## Unspecified: remaining or additional cases
 
@@ -520,6 +523,6 @@ The answers are under "Rows that contain text" and "Faded containers and narrow 
   toggle, a segmented picker and a slider below a faded container, and each control's alpha and `superview?.alpha`.
 - Narrow controls: `slider_narrower_than_thumb` (widths 0, 10, 18 and 30 at values 0, 0.5 and 1) and `picker_narrower_than_segments` (widths 6 and 10 with two and three options)
   record the snapshot and the frames, hidden flags and alphas of the `UIView` and `UIImageView` descendants relative to each control.
-  `slider_wider_range_ends` records the same for sliders 38, 100 and 200 wide at values 0 and 1. Not yet answered by the oracle.
+  `slider_wider_range_ends` records the same for sliders 38, 100 and 200 wide at values 0 and 1.
 - Rows of only text: `SwiftUI/SystemFont/default_spacing_text_only_rows` records the y and height of rows of two texts beside each other, above and below
-  a `Text`, and above a color, in footnote and title. Not yet answered by the oracle.
+  a `Text`, and above a color, in footnote and title.

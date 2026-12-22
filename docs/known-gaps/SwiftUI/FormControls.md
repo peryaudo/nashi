@@ -53,8 +53,7 @@ After implementing the concrete segmented control and the public child views of 
 - `composition_tree`: the image of the indicator starts at y = 501.333333 on the oracle and at 502.166667 on the target. The comparison now reaches that image after matching the three controls and their public children. The memo describes the unresolved rounding of the indicator's layout box. Control values and composed frames pass in probes of their own.
 - `picker_ideal_size`: oracle width 186 points, target width 183 points. `picker_ideal_two_long`, `picker_ideal_two_mixed`: oracle width 124 points, target width 122 points. `picker_ideal_five_long`, `picker_ideal_five_mixed`: oracle width 310 points, target width 305 points. The equal-width short-title cases pass with 32 points per segment. The target's font and the unresolved metric rule leave a one-point-per-segment difference on the longer-title cases.
   The same five widths pass under `SwiftUI/SystemFont` with the limit for the system font; these five stay here unchanged.
-- Open are the mark of a picker without a selection, the slider's views at
-  the ends of the range, and the rounding of segment edges at other widths.
+- Open are the mark of a picker without a selection and the rounding of segment edges at other widths.
 
 The new `toggle_accessibility_off`, `toggle_accessibility_on`,
 `toggle_accessibility_disabled_off`, `toggle_accessibility_disabled_on`,
