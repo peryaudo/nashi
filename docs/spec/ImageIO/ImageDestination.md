@@ -374,6 +374,16 @@ the complete dictionaries, layouts and samples.
   and `_17_9` records finalize true with the requested size and
   record the flat samples. The JPEG comparison uses 2/255 tolerance.
 
+## Choices of the implementation
+
+Nothing above decides these; each is the writer's own.
+
+- A JPEG is written without chroma subsampling. Quality q in 0...1 is libjpeg quality 25 + 75q; without
+  one, or for NaN, it is 90.
+- Resizing to a maximum pixel size averages the area under each pixel.
+- A thumbnail's longer side is 160, or the image's when that is shorter (U32 gives one size).
+- A count of zero or less sets no limit (U6 adds one image only).
+
 ## Not probed
 
 - Encoded size and bytes, time and memory. No page states them, and they change with the compressor.
@@ -382,6 +392,14 @@ the complete dictionaries, layouts and samples.
 - Use from several threads.
 - Output that cannot be written for lack of space or rights: a destination on a read-only place in
   the sandbox.
+
+- The resampling filter of a maximum pixel size: a gradient at sizes below and above the image's.
+- Two and more images with a count of 0 or -1, in both formats.
+- A thumbnail of images of other sizes and shapes than 640 x 480, one smaller than 160 among them.
+- A maximum pixel size or image side above 65500, which finalizes false here.
+- Images whose sizes differ after the second, or whose layouts differ, in one PNG sequence.
+- A loop count set between the first and the second image.
+- The sample depth of a 16-bit frame in a PNG sequence, which traps here.
 
 ## Probe coverage
 

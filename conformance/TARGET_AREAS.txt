@@ -193,3 +193,4 @@ CoreGraphics/Shading
 CoreGraphics/CGContext
 CoreGraphics/CGImageInventory
 UIKit/DrawRect
+ImageIO/ImageDestination

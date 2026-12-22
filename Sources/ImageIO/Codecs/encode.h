@@ -1,0 +1,193 @@
+// SPDX-License-Identifier: Apache-2.0
+// PNG and JPEG encoding to memory for CGImageDestination, by libpng and libjpeg-turbo.
+#include <stdio.h>
+#include <jpeglib.h>
+#include <png.h>
+#include <setjmp.h>
+#include <stdint.h>
+#include <stdlib.h>
+#include <string.h>
+
+typedef struct {
+    unsigned char *bytes;
+    size_t size, capacity;
+} NashiEncoded;
+
+typedef struct {
+    const char *keyword;
+    const char *text;
+    int utf8;
+} NashiPNGText;
+
+typedef struct {
+    int gray, alpha, depth, filters, interlace;
+    int srgb_intent;            /* negative: no sRGB chunk */
+    double gamma;               /* zero: no gAMA chunk */
+    const double *chromaticity; /* eight values, or NULL for none */
+    uint32_t pixels_per_meter_x, pixels_per_meter_y; /* zero: no pHYs chunk */
+    const NashiPNGText *texts;
+    int text_count;
+    const unsigned char *exif;
+    size_t exif_size;
+} NashiPNGOptions;
+
+static inline void nashi_encoded_free(NashiEncoded *out) {
+    free(out->bytes);
+    out->bytes = NULL;
+    out->size = out->capacity = 0;
+}
+
+static inline void nashi_png_write(png_structp png, png_bytep bytes, size_t length) {
+    NashiEncoded *out = png_get_io_ptr(png);
+    if (length > SIZE_MAX / 2 - out->size) png_error(png, "oversized PNG");
+    if (out->size + length > out->capacity) {
+        size_t capacity = (out->size + length) * 2;
+        unsigned char *grown = realloc(out->bytes, capacity);
+        if (!grown) png_error(png, "allocation failed");
+        out->bytes = grown;
+        out->capacity = capacity;
+    }
+    memcpy(out->bytes + out->size, bytes, length);
+    out->size += length;
+}
+
+static inline void nashi_png_flush(png_structp png) { (void)png; }
+
+/* Rows are packed; samples of 16 bits are big-endian. Returns 0 on failure. */
+static inline int nashi_encode_png(const unsigned char *pixels, uint32_t width, uint32_t height,
+                                   const NashiPNGOptions *options, NashiEncoded *out) {
+    png_structp png = png_create_write_struct(PNG_LIBPNG_VER_STRING, NULL, NULL, NULL);
+    if (!png) return 0;
+    png_infop info = png_create_info_struct(png);
+    png_text *texts = calloc(options->text_count ? options->text_count : 1, sizeof(*texts));
+    if (!info || !texts) {
+        png_destroy_write_struct(&png, &info);
+        free(texts);
+        return 0;
+    }
+    if (setjmp(png_jmpbuf(png))) {
+        png_destroy_write_struct(&png, &info);
+        free(texts);
+        nashi_encoded_free(out);
+        return 0;
+    }
+    png_set_write_fn(png, out, nashi_png_write, nashi_png_flush);
+    int color = options->gray ? (options->alpha ? PNG_COLOR_TYPE_GRAY_ALPHA : PNG_COLOR_TYPE_GRAY)
+                              : (options->alpha ? PNG_COLOR_TYPE_RGB_ALPHA : PNG_COLOR_TYPE_RGB);
+    png_set_IHDR(png, info, width, height, options->depth, color,
+                 options->interlace ? PNG_INTERLACE_ADAM7 : PNG_INTERLACE_NONE,
+                 PNG_COMPRESSION_TYPE_DEFAULT, PNG_FILTER_TYPE_DEFAULT);
+    if (options->filters) png_set_filter(png, PNG_FILTER_TYPE_BASE, options->filters);
+    if (options->srgb_intent >= 0) png_set_sRGB_gAMA_and_cHRM(png, info, options->srgb_intent);
+    if (options->gamma > 0) png_set_gAMA(png, info, options->gamma);
+    if (options->chromaticity) {
+        const double *c = options->chromaticity;
+        png_set_cHRM(png, info, c[0], c[1], c[2], c[3], c[4], c[5], c[6], c[7]);
+    }
+    if (options->pixels_per_meter_x && options->pixels_per_meter_y)
+        png_set_pHYs(png, info, options->pixels_per_meter_x, options->pixels_per_meter_y,
+                     PNG_RESOLUTION_METER);
+    for (int i = 0; i < options->text_count; ++i) {
+        texts[i].compression = options->texts[i].utf8 ? PNG_ITXT_COMPRESSION_NONE : PNG_TEXT_COMPRESSION_NONE;
+        texts[i].key = (png_charp)options->texts[i].keyword;
+        texts[i].text = (png_charp)options->texts[i].text;
+    }
+    if (options->text_count) png_set_text(png, info, texts, options->text_count);
+    if (options->exif_size)
+        png_set_eXIf_1(png, info, (png_uint_32)options->exif_size, (png_bytep)options->exif);
+    png_write_info(png, info);
+    int passes = png_set_interlace_handling(png);
+    size_t stride = png_get_rowbytes(png, info);
+    for (int pass = 0; pass < passes; ++pass)
+        for (uint32_t y = 0; y < height; ++y) png_write_row(png, pixels + (size_t)y * stride);
+    png_write_end(png, info);
+    png_destroy_write_struct(&png, &info);
+    free(texts);
+    return 1;
+}
+
+typedef struct {
+    int quality, progressive;
+    unsigned density_x, density_y;
+    const unsigned char *exif; /* the APP1 body, or NULL */
+    size_t exif_size;
+    const unsigned char *iptc; /* the APP13 body, or NULL */
+    size_t iptc_size;
+} NashiJPEGOptions;
+
+typedef struct {
+    struct jpeg_error_mgr base;
+    jmp_buf jump;
+} NashiJPEGEncodeError;
+
+static inline void nashi_jpeg_encode_error(j_common_ptr jpeg) {
+    longjmp(((NashiJPEGEncodeError *)jpeg->err)->jump, 1);
+}
+
+static inline void nashi_jpeg_encode_message(j_common_ptr jpeg, int level) {
+    (void)jpeg;
+    (void)level;
+}
+
+/* `components` is 1 (gray), 3 (RGB) or 4 (CMYK, stored inverted as Adobe's marker says). */
+static inline int nashi_encode_jpeg(const unsigned char *pixels, uint32_t width, uint32_t height,
+                                    int components, const NashiJPEGOptions *options,
+                                    NashiEncoded *out) {
+    struct jpeg_compress_struct *jpeg = calloc(1, sizeof(*jpeg));
+    unsigned char **buffer = calloc(1, sizeof(*buffer));
+    unsigned long *size = calloc(1, sizeof(*size));
+    if (!jpeg || !buffer || !size) {
+        free(jpeg);
+        free(buffer);
+        free(size);
+        return 0;
+    }
+    NashiJPEGEncodeError error;
+    jpeg->err = jpeg_std_error(&error.base);
+    error.base.error_exit = nashi_jpeg_encode_error;
+    error.base.emit_message = nashi_jpeg_encode_message;
+    if (setjmp(error.jump)) {
+        jpeg_destroy_compress(jpeg);
+        free(*buffer);
+        free(jpeg);
+        free(buffer);
+        free(size);
+        return 0;
+    }
+    jpeg_create_compress(jpeg);
+    jpeg_mem_dest(jpeg, buffer, size);
+    jpeg->image_width = width;
+    jpeg->image_height = height;
+    jpeg->input_components = components;
+    jpeg->in_color_space = components == 1 ? JCS_GRAYSCALE : components == 4 ? JCS_CMYK : JCS_RGB;
+    jpeg_set_defaults(jpeg);
+    jpeg_set_quality(jpeg, options->quality, TRUE);
+    /* Full chroma: the colors on both sides of an edge stay apart. */
+    for (int c = 0; c < jpeg->num_components; ++c)
+        jpeg->comp_info[c].h_samp_factor = jpeg->comp_info[c].v_samp_factor = 1;
+    if (components != 4) {
+        jpeg->JFIF_major_version = 1;
+        jpeg->JFIF_minor_version = 1;
+        jpeg->density_unit = 0;
+        jpeg->X_density = (UINT16)options->density_x;
+        jpeg->Y_density = (UINT16)options->density_y;
+    }
+    if (options->progressive) jpeg_simple_progression(jpeg);
+    jpeg_start_compress(jpeg, TRUE);
+    if (options->exif_size)
+        jpeg_write_marker(jpeg, JPEG_APP0 + 1, options->exif, (unsigned)options->exif_size);
+    if (options->iptc_size)
+        jpeg_write_marker(jpeg, JPEG_APP0 + 13, options->iptc, (unsigned)options->iptc_size);
+    while (jpeg->next_scanline < jpeg->image_height) {
+        JSAMPROW row = (JSAMPROW)(pixels + (size_t)jpeg->next_scanline * width * components);
+        jpeg_write_scanlines(jpeg, &row, 1);
+    }
+    jpeg_finish_compress(jpeg);
+    jpeg_destroy_compress(jpeg);
+    out->bytes = *buffer;
+    out->size = out->capacity = *size;
+    free(jpeg);
+    free(buffer);
+    free(size);
+    return 1;
+}

@@ -114,7 +114,7 @@ public let kCGImagePropertyExifPixelYDimension: CFString = "PixelYDimension"
 // Source identity and type recognition follow memo U6–U12, incremental state U57.
 public final class CGImageSource: Hashable {
     fileprivate let received: ImageSourceData
-    fileprivate var data: CFData { received.bytes }
+    var data: CFData { received.bytes }
     fileprivate let incremental: Bool
     fileprivate var final: Bool
     fileprivate var updated = false
