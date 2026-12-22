@@ -6,7 +6,7 @@ transparency layers. The compositing is implemented in `Sources/CoreGraphics` (`
 `BitmapContext.swift`).
 Documentation statements are own-words summaries of the cited pages.
 
-State of this memo (2026-12-22): oracle goldens exist for 420 public probes. The observations below cite the public golden names in `conformance/goldens/CoreGraphics/BlendModes/` unless another area is named.
+State of this memo (2026-12-22): oracle goldens exist for 424 public probes. The observations below cite the public golden names in `conformance/goldens/CoreGraphics/BlendModes/` unless another area is named.
 
 The public golden `bounded_group_composite` records identical samples for a layer
 bounded by a rectangle and a layer under an equivalent outer clip, with copy mode
@@ -640,8 +640,9 @@ plusDarker records alpha `a = min(255, m + Da)` and gray
 `(a - min(255, ((m - n) & 255) + Da - D)) & 255`; exclusion records
 `n + D - 2 n D / 255` and colorBurn the separable formula, both with alpha
 `m + Da - m Da / 255`, rounded to nearest. Inside a layer the same holds
-(`gray_alpha_layer_fill_`), while a layer fill whose pixels are all whole follows
-the ordinary gray arithmetic. Layer ends under these modes, and image draws, do
+(`gray_alpha_layer_fill_`). A fill whose pixels are all whole follows the ordinary
+gray arithmetic, in a layer (the same probes) and directly
+(`gray_alpha_whole_fill_`). Layer ends under these modes, and image draws, do
 not wrap.
 
 **destinationAtop images on gray with alpha.** `gray_image_destinationAtop_`
@@ -717,13 +718,6 @@ tiled one gives what a transparent source gives under the alpha-only rule, 0
 for clear, sourceIn, sourceOut, destinationIn and destinationAtop, and `D` for
 the other modes.
 
-## Awaiting goldens
-
-These public probes have no golden yet.
-
-- `gray_alpha_whole_fill_plusDarker`, `_plusLighter`, `_colorBurn` and `_exclusion` fill directly on
-  pixel edges, with no partly covered pixel, over ranges of grays and alphas on gray with alpha.
-
 ## How the probes record
 
 As in `CoreGraphics/BitmapContext`: RGBA, 8 bits, device RGB, `premultipliedLast` unless the probe is
@@ -765,11 +759,8 @@ Unspecified: confirm with a probe. Each point names the inputs that would settle
   RGB images, 16-bit RGB images without a 16-bit byte order, and images of other component depths
   end the process as unimplemented under modes other than normal and copy; the
   `alpha_only_layer_words_` drawing with each would settle them.
-- **Gray wrapping and byte cases without a golden.** A direct fill under the four wrapping modes
-  whose pixels are all whole, which Nashi does not wrap, as in a layer: the
-  `gray_alpha_full_range_` drawing with a rectangle on pixel edges. Also those fills on a
-  premultiplied-first gray bitmap, which Nashi does not wrap, and destinationAtop of an image of
-  several pixels.
+- **Gray wrapping and byte cases without a golden.** The wrapping fills on a premultiplied-first
+  gray bitmap, which Nashi does not wrap, and destinationAtop of an image of several pixels.
 - **Scaled images under quality none.** Nashi draws enlargements on device axes, of whole factors on
   the pixel grid or of a one-pixel image; other mappings end the process as unimplemented.
   See [ImageDrawing](ImageDrawing.md#not-probed).
