@@ -71,7 +71,9 @@ private func pathCase(_ seed: Int) -> [[String: Any]] {
 
     func number() -> String { String(random.pick(Array(-100...100))) }
     func numbers(_ count: Int) -> [String] { (0..<count).map { _ in number() } }
-    func angle(_ limit: Int) -> String { String(Double(random.pick(Array(-limit...limit))) * Double.pi / 12) }
+    func twelfths(_ limit: Int) -> Int { random.pick(Array(-limit...limit)) }
+    func radians(_ twelfths: Int) -> String { String(Double(twelfths) * Double.pi / 12) }
+    func angle(_ limit: Int) -> String { radians(twelfths(limit)) }
     func transform() -> [String] {
         let matrices: [[Double]] = [
             [1, 0, 0, 1, 12, -7], [2, 0, 0, 0.5, 0, 0], [-1, 0, 0, 1, 0, 0], [0, 1, -1, 0, 5, 9],
@@ -90,7 +92,14 @@ private func pathCase(_ seed: Int) -> [[String: Any]] {
         case "pathQuad": values = numbers(4) + transform()
         case "pathCubic": values = numbers(6) + transform()
         case "pathRect": values = numbers(2) + [extent(), extent()] + transform()
-        case "pathArc": values = numbers(2) + [radius(), angle(24), angle(24), random.pick(["0", "1"])] + transform()
+        case "pathArc":
+            let center = numbers(2), size = radius()
+            let start = twelfths(24), end = twelfths(24)
+            var clockwise = random.pick(["0", "1"])
+            // The simulator ends the process (assertion start >= end) on a clockwise arc from
+            // -5π/3 to π/3. No clockwise arc of whole turns upward from a start other than 0 is made.
+            if start != 0 && end > start && (end - start) % 24 == 0 { clockwise = "0" }
+            values = center + [size, radians(start), radians(end), clockwise] + transform()
         case "pathRelativeArc": values = numbers(2) + [radius(), angle(24), angle(24)] + transform()
         case "pathTangentArc":
             var a = random.pick(Array(-60...60))

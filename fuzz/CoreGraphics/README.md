@@ -87,6 +87,11 @@ chords of the reported elements) records `"near"` instead, so containment is
 never compared at an edge. The interpreter decides this at run time, so it holds
 for a minimized sequence too.
 
+The generator makes no clockwise `pathArc` whose end exceeds a start other than 0
+by whole turns: it turns such an arc counterclockwise. On the simulator a
+clockwise arc from -5π/3 to π/3 ends the process with the assertion
+`start >= end` in path-subpath-arc.cc (seeds 238 and 804 before the exclusion).
+
 The legs of a tangent arc are relative: the first tangent point is the current
 point, taken back through `t`, plus the first leg, and the second is that point
 plus the second leg. The generator turns the second leg by 45, 90 or 135 degrees
@@ -102,6 +107,6 @@ magnitude, an angle beyond 100, and a direction other than 0 or 1.
 The input decoder refuses missing and nonfinite operands, incorrect arities,
 unknown operations and invalid or duplicate case identifiers before executing
 any case. Only finite inputs are generated, although operations may produce
-nonfinite outputs. The simulator trial will identify additional exclusions,
-if any. Type-only conformances and unavailable APIs are outside the value
+nonfinite outputs. The exclusion the simulator trial added is stated
+under "Path sequences". Type-only conformances and unavailable APIs are outside the value
 experiments.

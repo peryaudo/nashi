@@ -906,6 +906,11 @@ Equality
   hand: Nashi keeps them distinct, as under the oblique rotation. Comparing them, as
   `equality_sheared_rectangle` does, would settle it.
 - A path reached through `as? CGMutablePath`: the cast between such types is decided by the compiler.
+- Which clockwise `addArc` operands end the process. The differential fuzz run of seeds 0 through
+  999 recorded a simulator crash for seeds 238 and 804, both at the assertion `start >= end` in
+  path-subpath-arc.cc, and both holding a clockwise arc from -5π/3 to π/3. Nashi draws the full
+  circle onto an empty path and the joining line otherwise; the generator makes no such arc. A
+  probe of those operands alone, onto an empty path and after a move, would settle it.
 
 ## Holdout coverage
 
