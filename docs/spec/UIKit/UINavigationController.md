@@ -334,6 +334,14 @@ Each as a probe of its own, since the process may end. If it does, only that fac
 - The nodes of a back button that shows a text: a snapshot of B over A with A's `backButtonTitle` set would settle them. The image
   views' `image`, its rendering mode and the chevron's shape, and the white tint under a dark interface style: reading `image?.size`,
   `image?.renderingMode` and the snapshot in dark style would.
+  Neither was asked in the item `UIKit/NavigationBackButtonTree`, raised there as two review findings: its goal adds and changes no
+  probe, keeps main's behaviour for what the goldens and the recorded tree leave open (a button with a text draws no indicator) and
+  names it in the gaps file. Later probes would need the following. For the button with a text, a short and a long title that still
+  fits, each a probe of its own: the frames, tint and hidden ancestors of the `UIImageView` and `UIView` nodes under the bar. Widths
+  that follow the title belong to the system face (see "What must match exactly"), so the strict record takes only what no text
+  width decides. For the image views of a button without a text: `image?.size`, `image?.scale` and `image?.renderingMode.rawValue`
+  of the hidden and of the visible one, and the same screen under `overrideUserInterfaceStyle = .dark` for the white tint and the
+  white view.
 - The behavior of the trapping members that name the seven declared types, their defaults included.
 - A tap on the back button, a swipe back, and the menu of a long press (D26). Only a person's touch settles them.
 - Two or more windows, rotation, and any device but the pinned one.
