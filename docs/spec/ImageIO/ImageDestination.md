@@ -414,6 +414,8 @@ Nothing above decides these; each is the writer's own.
 - A thumbnail of images of other sizes and shapes than 640 x 480, one smaller than 160 among them.
 - A maximum pixel size or image side above 65500, which finalizes false here.
 - Images whose sizes differ after the second, or whose layouts differ, in one PNG sequence.
+- Images of one size in sRGB and Display P3 in one PNG sequence: the colors of the later frames. Here
+  their samples are written under the first frame's color space.
 - A loop count set between the first and the second image.
 - The sample depth of a 16-bit frame in a PNG sequence, which traps here.
 - The quantization tables (DQT) and sampling factors of a JPEG at qualities 0, 0.1, 0.5, 1 and
