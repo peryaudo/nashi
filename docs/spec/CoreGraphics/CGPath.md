@@ -805,6 +805,11 @@ Equality
   from each transformed path avoids differences caused by independent arithmetic.
   None of the three paths is recognized or equals its hand-drawn counterpart
   (`equality_oblique_rectangle`).
+  `equality_sheared_rectangle` does the same under the shear (a 1, b 0, c 0.5, d 1), and
+  also records the output rectangle. `recognition_oblique_roundtrip` copies a builder rectangle
+  through a π/6 rotation and then through its `inverted()` matrix, recording recognition,
+  equality with the original, hash agreement, and whether the restored coordinates are exactly
+  the original ones.
 - U55. Different: start corner, direction, closed or not, one extra final move, line against straight curve.
 - U56. Tolerance: one coordinate apart by one step, by 1e-12, 1e-9, 1e-6 and 1e-3; `0.0` against `-0.0`;
   NaN against NaN in two paths, and in one path compared with itself. Use a cubic with a NaN
@@ -817,10 +822,8 @@ Equality
 - Changing a path from within its own `apply`, and reading an element's points after the callback:
   nothing documents either, and the answer could depend on memory.
 - Use from several threads.
-- Equality of a builder rectangle under a shear or a singular transform with its reported points
-  drawn by hand: Nashi keeps them distinct, as under the oblique rotation. `isRect` after a copy
-  through an oblique rotation and back: Nashi answers false. Comparing each, as
-  `equality_oblique_rectangle` does, would settle them.
+- Equality of a builder rectangle under a singular transform with its reported points drawn by
+  hand: Nashi keeps them distinct, as under the oblique rotation.
 - A path reached through `as? CGMutablePath`: the cast between such types is decided by the compiler.
 
 ## Holdout coverage
