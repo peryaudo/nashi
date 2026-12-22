@@ -24,7 +24,6 @@ line is gone. A completed milestone is one line under "Completed milestones". Ot
 
 ## M6 First app first: the judge its landings pass (ADR-0281, ADR-0284)
 
-- [ ] fix harness/test-hang-guards -- No test that `make check` runs from `harness/tests`, `tools/comparator`, `conformance/ProbeKit/Linux` or `oracle/OracleHost/pytests` fails because the machine is slow: every limit that only stops a hang, on a subprocess, a wait, a join or a polling loop, takes one shared constant of at least 900 seconds, defined once and imported by the tests. A limit stays as it is where its running out is what the test provokes or where the test asserts how fast something answers, and each such place says so in a few words beside it; a test that measures speed against the wall clock does so by an order or an event instead where that asserts at least as much. No assertion, input or case is removed or changed otherwise. A test of its own finds a numeric limit in those directories that is neither the shared constant nor marked, and fails on it.
 
 ## M14 First app first: the scenario (ADR-0261)
 
