@@ -4,8 +4,8 @@
 "items", "waiting", "room"}. CPU busy % is over the last minute, from the samples of /proc/stat that
 tools/profiler keeps, or over a few seconds sampled here when it is not running. There is room
 while the CPUs are below CPU_BUSY, the memory available holds one more item's measured peak
-(ITEM_PEAK_GIB), fewer than NASHI_MAX_ITEMS (default 12) items are at work, and fewer than
-NASHI_MAX_WORKTREES (default 20) item worktrees exist. An item is not at work while it waits for
+(ITEM_PEAK_GIB), fewer than NASHI_MAX_ITEMS (default 16) items are at work, and fewer than
+NASHI_MAX_WORKTREES (default 24) item worktrees exist. An item is not at work while it waits for
 the oracle's answer about an area: there is one simulator, and the wait uses nothing here."""
 import json
 import os
@@ -62,6 +62,6 @@ root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 items = subprocess.run(["git", "-C", root, "worktree", "list", "--porcelain"], capture_output=True, text=True).stdout.count("branch refs/heads/item/")
 cpu = busy()
 idle = min(items, waiting())
-room = (cpu < CPU_BUSY and available > ITEM_PEAK_GIB and items - idle < int(os.environ.get("NASHI_MAX_ITEMS", "12"))
-        and items < int(os.environ.get("NASHI_MAX_WORKTREES", "20")))
+room = (cpu < CPU_BUSY and available > ITEM_PEAK_GIB and items - idle < int(os.environ.get("NASHI_MAX_ITEMS", "16"))
+        and items < int(os.environ.get("NASHI_MAX_WORKTREES", "24")))
 print(json.dumps({"cpu_busy": round(cpu, 1), "mem_available_gib": round(available, 1), "items": items, "waiting": idle, "room": room}))
