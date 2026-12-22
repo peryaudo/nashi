@@ -248,3 +248,5 @@ there until a touch.
 
 - Review finding open, not verified against the oracle: `Sources/SwiftUI/ViewCore.swift`:2586: The vertical indicator frame of a List at rest after its bottom safe area or keyboard inset changes while its rows overflow, and after its rows change from overflowing to fitting with the insets unchanged; the target takes a new frame in both cases.
 - Review finding open, not verified against the oracle: `Sources/SwiftUI/ViewCore.swift`:3085: The vertical indicator frame of a large-title searchable List with its search presented, for rows that fit.
+- Review finding open, not verified against the oracle: `Sources/SwiftUI/ViewCore.swift`:2691: The vertical indicator frame of a List whose rows fit after a touch on its empty area below the rows, and after a touch on a control inside a row, such as a Toggle or a TextField.
+- Review finding open, not verified against the oracle: `Sources/SwiftUI/ViewCore.swift`:2812: The vertical indicator frame of a searchable List whose rows fit, with its search not presented, after a touch on the list or a change of its content offset.
