@@ -184,6 +184,7 @@ The public goldens in Searchable record the following answers.
 
 - T1–T6: `binding_update` records field text "ap", unchanged placeholder property "Search", zero writes, unchanged field and bar frames, and the two matching rows at their original frames. Owner and content counts rise from 1 to 2, and row counts stay 1. The corresponding SystemFont `search_transition_binding_update` tree drops the placeholder label for nonempty text and includes the editing region and clear-button image.
 - T7: `clear_initial_query` starts with "ap" and returns all four rows at their rest frames on clearing, with no binding writes and owner/content counts of 2.
+- `search_transition_clear_ch_row_view_frames` asks for the frames when a programmatic query leaves one row that is not the first, and when it is cleared again. It has no golden yet.
 - T8: `equal_binding` records unchanged counts and no writes on equal assignment.
 - T9: `initial_binding` records the initial bound value in the field with no binding writes.
 - T10: `batched_binding` records "ap", with owner and content counts of 2 and zero writes.
