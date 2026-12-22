@@ -97,14 +97,15 @@ Under the UI test runner the image shrinks when the accessibility client arrives
 follows it. `tools/app-scenario clean-architecture-swiftui --steps 0` has not been run since: the app's sources are not in an item worktree.
 
 The last run of that scenario, made before the target followed the client's arrival, reported the image in the search field: the oracle records
-20.333333 by 18.666667, the target gave 20.666667 by 19.333333. The recorded size is that of a toolbar button that appears once the field is on
-screen (`SwiftUI/SystemFont/arriving_search_list_late_toolbar_button`). The app's button appears when the answer of
+20.333333 by 18.666667, the target gave 20.666667 by 19.333333. The app's button appears when the answer of
 `UNUserNotificationCenter.notificationSettings()` arrives, and its list when a fixture load and a SwiftData write have ended. On the target
-the answer came first, so the button was there with the field: in one timed launch it arrived 0.5 ms after the request, and the list's write
-ended about 220 ms after the request. The `SwiftData/Query/delivery_after_actor_*` goldens record a query's rows reaching the view before
-the flag set after the awaited write, so they give no ground for an empty list that gets its rows later. No golden records
-the order of a system service's answer and an app's own work, and a delay chosen to reverse it would be a value fitted to this app.
-A probe that records, at launch, the order of that answer and of the end of a task that writes through a `@ModelActor` would settle it.
+the answer came first, so the button was there with the field.
+
+The order of that answer and the write does not explain the difference. Under the UI test runner, which records the first app too, the oracle
+also answers before the write ends (672.0 and 744.7 ms), so the button is there before the list, as on the target. The field is first read with
+the larger image (879.6 ms) and the image becomes smaller at 1866.9 ms, with no step of the app in between. In the oracle's standalone launch
+the list comes first and the button appears under the presented field, which is the case of
+`SwiftUI/SystemFont/arriving_search_list_late_toolbar_button`.
 
 - The target's client arrives with a read of the screen that finds it as the read before left it. It does not see outstanding work of the app, so an
   app whose launch work leaves the screen unchanged between two reads gets the client early.
