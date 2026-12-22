@@ -696,7 +696,7 @@ class Launch(RunnerCase):
             os.path.exists(self.tree.path("host.launches")) and os.unlink(self.tree.path("host.launches"))
             self.tree.run(timeout=timeout)
             launches = self.tree.launches()
-            self.assertEqual([launch["plan"][2] for launch in launches], ["timeout_ms 10000"] * 4 + ["timeout_ms 300", stated])
+            self.assertEqual([launch["plan"][2] for launch in launches], ["timeout_ms %d" % (HANG_LIMIT * 1000)] * 4 + ["timeout_ms 300", stated])
             self.assertNotIn("status", self.tree.document("Mod/Area/fine"))
 
     def test_the_host_runs_under_the_limiter(self):

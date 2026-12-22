@@ -27,6 +27,9 @@ import threading
 import time
 import traceback
 
+sys.path.append(os.path.join(os.path.dirname(os.path.realpath(__file__)), "..", "..", "..", "harness"))
+from hang_limit import HANG_LIMIT
+
 PLAN_VERSION = 2
 RESULT_SCHEMA = 1
 TABLE_FORMAT = 2
@@ -745,7 +748,7 @@ class Runner:
     wall_bound = WALL_BOUND
     self_timeout = 0.3
     # The time each of the other probes of the self-check may run, whatever --timeout says.
-    self_check_timeout = DEFAULT_TIMEOUT
+    self_check_timeout = HANG_LIMIT
     max_builds = MAX_BUILDS
     max_build_seconds = MAX_BUILD_SECONDS
     part_probes = PART_PROBES
@@ -2151,7 +2154,7 @@ class Runner:
                         process.wait()
                         raise
                 try:
-                    killed = not self.wait_for_host(process, os.path.join(directory, "out", "journal.txt"))
+                    killed = not self.wait_for_host(process, os.path.join(directory, "out", "journal.txt"), timeout)
                 finally:
                     # Whatever the probes left running goes with the host.
                     try:
@@ -2170,7 +2173,12 @@ class Runner:
             log = f.read().decode("utf-8", "replace")
         return directory, status, killed, log
 
-    def wait_for_host(self, process, journal):
+    def probe_bound(self, timeout):
+        """The wall-clock time a probe of this limit may take: the self-check's limit is longer
+        than the bound, and the host ends no probe before its limit."""
+        return max(self.wall_bound, timeout)
+
+    def wait_for_host(self, process, journal, timeout):
         """Waits for the host to end, for as long as its journal goes on growing: False when
         nothing was added to it for the wall-clock bound of a probe and the launch allowance."""
         size, since = None, time.monotonic()
@@ -2186,14 +2194,14 @@ class Runner:
                 now = None
             if now != size:
                 size, since = now, time.monotonic()
-            elif time.monotonic() - since > self.wall_bound + self.launch_allowance:
+            elif time.monotonic() - since > self.probe_bound(timeout) + self.launch_allowance:
                 return False
 
     def timeout_detail(self, timeout, counted, waiting):
         """What the host's line `timeout` says, in words. `counted` and `waiting` are its
         milliseconds."""
         passed = "the probe ran longer than %g seconds" % timeout if counted >= round(timeout * 1000) \
-            else "the probe passed the wall-clock bound of %g seconds" % self.wall_bound
+            else "the probe passed the wall-clock bound of %g seconds" % self.probe_bound(timeout)
         return "%s: %.3f seconds counted, %.3f seconds more waiting for a processor" % (passed, counted / 1000, waiting / 1000)
 
     def launch_once(self, batch, token, timeout, timezone, classes, parts, strict=False):
@@ -2258,7 +2266,7 @@ class Runner:
             trap = None if killed or status == 0 else trap_name(output)
             if killed:
                 current.settle("timeout", "the host added nothing to its journal for %g seconds and was killed; it says no "
-                               "counted or waiting time" % (self.wall_bound + self.launch_allowance))
+                               "counted or waiting time" % (self.probe_bound(timeout) + self.launch_allowance))
             elif settled > 0:
                 if strict:
                     raise misfit

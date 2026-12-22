@@ -738,7 +738,8 @@ and a dependency of `ProbeStage`, and records their names: `Combine`), `run_loop
 while the probe drives the run loop, on the main thread), `trap` (status `trap`, naming its API),
 `crash` (status `crash`, with its message and with the line it printed on standard output
 before), and `timeout` (status `timeout`, launched alone with 0.3 seconds). `crash` and `trap`
-each lead a launch. The others may run 10 seconds each, whatever `--timeout` says, and in these
+each lead a launch. The others may run 900 seconds each (`HANG_LIMIT` of `harness/hang_limit.py`: their limit only
+stops a hang), whatever `--timeout` says, and in these
 launches a host that ends anywhere but in the first probe has a journal that does not fit.
 Anything else ends the run with status 3. `make check` reaches this through
 `tools/conform --ratchet`.
@@ -751,7 +752,7 @@ ended by a newline:
 ```
 plan 2
 stage <token>
-timeout_ms <whole milliseconds, 1...600000>
+timeout_ms <whole milliseconds, 1...900000>
 timezone <identifier>
 class <name>                       zero or more
 probe <id> <source_sha256>         one or more, in the order to run
@@ -816,7 +817,8 @@ last looked (10 ms before) is judged at a later look. Where the kernel gives no 
 cannot be read, or states no time run), the wall clock alone counts.
 
 Whatever it waited for, a probe ends at 600 seconds of wall-clock time, the longest limit a plan
-may state (`HostWatchdog.wallBoundSeconds`, `runner.WALL_BOUND`). The timeout's message states
+`--timeout` may state (`HostWatchdog.wallBoundSeconds`, `runner.WALL_BOUND`); a plan with a longer
+limit, the self-check's, has that limit as its bound. The timeout's message states
 which of the two was passed, the counted time, and the waiting time. A host that gets no processor
 for its watchdog either is ended by `runner.py`, when nothing was added to its journal for that
 bound and 90 seconds more; the probe it was in is a `timeout`, without the two times, which only

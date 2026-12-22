@@ -107,7 +107,7 @@ private func refuse(_ message: String) -> Never {
 /// What one launch is asked to do, in the format of the section "Plan".
 struct HostPlan {
     static let version = 2
-    static let longestTimeoutMilliseconds = 600_000
+    static let longestTimeoutMilliseconds = 900_000
 
     struct Entry {
         var id: String
