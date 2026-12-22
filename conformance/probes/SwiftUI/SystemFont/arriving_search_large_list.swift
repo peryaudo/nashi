@@ -1,0 +1,104 @@
+// SPDX-License-Identifier: Apache-2.0
+import Foundation
+import UIKit
+import SwiftUI
+import ProbeKit
+
+private final class Journal: @unchecked Sendable {
+    var load: (() -> Void)?
+    var text = ""
+
+    var binding: Binding<String> {
+        Binding(get: { self.text }, set: { self.text = $0 })
+    }
+}
+
+@MainActor
+private func descendants(_ view: UIView) -> [UIView] {
+    [view] + view.subviews.flatMap { descendants($0) }
+}
+
+private func numbers(_ rect: CGRect) -> [Double] {
+    [Double(rect.minX), Double(rect.minY), Double(rect.width), Double(rect.height)]
+}
+
+@MainActor
+private func insideSearchField(_ view: UIView) -> Bool {
+    var parent = view.superview
+    while let current = parent {
+        if current is UISearchTextField { return true }
+        parent = current.superview
+    }
+    return false
+}
+
+@MainActor
+private func record(_ r: Recorder, _ phase: String, _ window: UIWindow) {
+    let views = descendants(window)
+    let fields = views.compactMap { $0 as? UISearchTextField }
+    r.record(phase + "FieldCount", fields.count)
+    r.record(phase + "FieldFrames", fields.map { numbers($0.convert($0.bounds, to: window)) },
+             as: fields.isEmpty ? .value : .geometry)
+    let images = views.compactMap { $0 as? UIImageView }
+    for (name, group) in [("Search", images.filter { insideSearchField($0) }),
+                          ("Other", images.filter { !insideSearchField($0) })] {
+        let key = phase + name + "Image"
+        r.record(key + "Count", group.count)
+        r.record(key + "Frames", group.map { numbers($0.frame) }, as: group.isEmpty ? .value : .geometry)
+        r.record(key + "Bounds", group.map { numbers($0.bounds) }, as: group.isEmpty ? .value : .geometry)
+        r.record(key + "WindowFrames", group.map { numbers($0.convert($0.bounds, to: window)) },
+                 as: group.isEmpty ? .value : .geometry)
+        r.record(key + "Hidden", group.map { $0.isHidden })
+    }
+}
+
+private struct Screen: View {
+    let journal: Journal
+    @State var loaded: Bool
+
+    var body: some View {
+        journal.load = { loaded = true }
+        return NavigationStack {
+            content.navigationTitle("Root")
+        }
+    }
+
+    @ViewBuilder private var content: some View {
+        if loaded {
+            List {
+                ForEach(0..<2, id: \.self) { _ in Color.red.frame(height: 44) }
+            }
+            .searchable(text: journal.binding)
+        } else {
+            Text("")
+        }
+    }
+}
+
+@MainActor
+func probe_SwiftUI_SystemFont_arriving_search_large_list(_ r: Recorder) {
+    let journal = Journal()
+    let host = UIHostingController(rootView: Screen(journal: journal, loaded: false)
+        .environment(\.locale, Locale(identifier: "en_US")))
+    let originalWindows = UIApplication.shared.connectedScenes.compactMap { ($0 as? UIWindowScene)?.keyWindow }
+    let original = originalWindows.count == 1 ? originalWindows.first : nil
+    let window = UIWindow(frame: UIScreen.main.bounds)
+    let animations = UIView.areAnimationsEnabled
+    UIView.setAnimationsEnabled(false)
+    defer {
+        window.isHidden = true
+        window.rootViewController = nil
+        original?.makeKey()
+        UIView.setAnimationsEnabled(animations)
+    }
+    window.rootViewController = host
+    window.makeKeyAndVisible()
+    window.layoutIfNeeded()
+    ProbeRunLoop.run(for: 0.3)
+    window.layoutIfNeeded()
+    record(r, "before", window)
+    journal.load?()
+    ProbeRunLoop.run(for: 0.3)
+    window.layoutIfNeeded()
+    record(r, "after", window)
+}

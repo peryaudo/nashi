@@ -207,16 +207,20 @@ The `resting_searchable_*` and `first_screen_links_*` goldens of `SwiftUI/System
 The target gives the field the smaller image when the field arrives in the same update in which a scrolling list replaces non-scrolling
 content of a titled large-title screen. Reading the replacement as the cause is an inference from the one recording.
 
+Which replacements give the smaller image is Unspecified: confirm with a probe — the size follows the replacement of content as such, or only
+some of title mode, scrolling and the place of the modifier. The public `SwiftUI/SystemFont/arriving_search_*` probes record the window's image
+views (frame in the superview, bounds, window frame), those inside a `UISearchTextField` separately. `large_list` replaces a non-scrolling view
+with a searchable list after appearance, `large_list_on_appear` does so from `onAppear`, `inline_list` does so on an inline-title screen,
+`large_fixed` brings a searchable non-scrolling view, `outside_modifier` applies `searchable` outside the replaced content, `after_list` replaces
+a list, and `mounted_large` and `mounted_inline` mount the searchable list first. Their recordings are pending. The holdout samples arrivals of
+this kind with other inputs.
+
 ## Not probed
 
 - Text typed, set through the binding after mount, or the field focused: `SwiftUI/Searchable` and the gaps file.
 - A pull of the list: no public call delivers a touch in the oracle's host app ([TouchEvents](../UIKit/TouchEvents.md)).
 - Other screen sizes, landscape, and the iPad layouts that [guide] describes.
 - The navigation list's top and bottom material region dimensions and opacity as the list becomes scrolled or the hosting window is resized. The at-rest snapshots establish the pinned screen's regions only. In particular the upper image visibility criterion and the indicator length for arbitrary row heights remain unprobed.
-
-- A field that arrives after its screen is presented in any other way: with a list on an inline-title screen, with content that does not scroll,
-  or with a modifier outside the replaced content. The target keeps the larger image. A probe would mount a titled stack, replace its content after
-  appearance in each of these ways, and record the image views of the window.
 
 ## Probe coverage
 
