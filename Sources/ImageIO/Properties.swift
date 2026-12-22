@@ -25,6 +25,44 @@ private let srgbProfile = "sRGB IEC61966-2.1"
 private let srgbGamma = 45455
 private let srgbChromaticities = [31270, 32900, 64000, 33000, 30000, 60000, 15000, 6000]
 
+// MARK: - IPTC
+
+/// The datasets of IPTC records (IIM), as far as the lengths hold; nil for bytes that are not records.
+func iimDatasets(_ bytes: [UInt8]) -> [(record: UInt8, dataset: UInt8, value: ArraySlice<UInt8>)]? {
+    var result: [(UInt8, UInt8, ArraySlice<UInt8>)] = []
+    var offset = 0
+    while offset + 5 <= bytes.count {
+        let length = Int(bytes[offset + 3]) << 8 | Int(bytes[offset + 4])
+        guard bytes[offset] == 0x1c, length <= bytes.count - offset - 5 else { return nil }
+        result.append((bytes[offset + 1], bytes[offset + 2], bytes[(offset + 5)..<(offset + 5 + length)]))
+        offset += 5 + length
+    }
+    return result
+}
+
+/// The records of an APP13 body whose one resource is the IPTC block.
+func app13Records(_ body: [UInt8]) -> [UInt8]? {
+    let header = Array("Photoshop 3.0\u{0}8BIM".utf8) + [4, 4, 0, 0]
+    guard body.starts(with: header), body.count >= header.count + 4 else { return nil }
+    let size = body[header.count..<(header.count + 4)].reduce(0) { $0 << 8 | Int($1) }
+    let start = header.count + 4
+    guard size <= body.count - start, body.count - start - size <= 1 else { return nil }
+    return Array(body[start..<(start + size)])
+}
+
+private func addIPTC(_ records: [UInt8], to properties: inout ImageProperties) {
+    for (record, dataset, value) in iimDatasets(records) ?? [] where record == 2 {
+        let text = String(decoding: value, as: UTF8.self)
+        switch dataset {
+        case 5: properties.set("ObjectName", text, in: iptcDictionary)
+        case 80: properties.set("Byline", [text], in: iptcDictionary)
+        case 116: properties.set("CopyrightNotice", text, in: iptcDictionary)
+        case 120: properties.set("Caption/Abstract", text, in: iptcDictionary)
+        default: break
+        }
+    }
+}
+
 // MARK: - Exif
 
 /// The TIFF structure that holds Exif data: the entries of its directories.
@@ -97,6 +135,16 @@ private struct TIFFStructure {
         return text.isEmpty ? nil : text
     }
 
+    /// The text of a UserComment in one of its two named codes.
+    func userComment(_ entry: Entry?) -> String? {
+        guard let entry, entry.type == 7, entry.value.count > 8 else { return nil }
+        let code = entry.value.prefix(8), body = Array(entry.value.dropFirst(8))
+        if code.elementsEqual("ASCII\0\0\0".utf8) { return String(decoding: body, as: UTF8.self) }
+        guard code.elementsEqual("UNICODE\0".utf8) else { return nil }
+        let units = (0..<body.count / 2).map { UInt16(truncatingIfNeeded: unsigned(body[(2 * $0)..<(2 * $0 + 2)])) }
+        return String(decoding: units, as: UTF16.self)
+    }
+
     /// The raw orientation: a single SHORT of the first directory.
     var orientation: Int? {
         let entry = first[0x112]
@@ -135,8 +183,12 @@ private func addExif(_ bytes: [UInt8], to properties: inout ImageProperties) {
         properties.set("ImageDescription", description, in: tiffKey)
         properties.set("Caption/Abstract", description, in: iptcDictionary)
     }
+    if let artist = tiff.text(first[0x13b]) { properties.set("Artist", artist, in: tiffKey) }
+    if let copyright = tiff.text(first[0x8298]) { properties.set("Copyright", copyright, in: tiffKey) }
+    if let records = first[0x83bb], records.type == 7 { addIPTC(Array(records.value), to: &properties) }
     guard let offset = tiff.integer(first[0x8769]) else { return }
     let exif = tiff.directory(at: offset)
+    if let comment = tiff.userComment(exif[0x9286]) { properties.set("UserComment", comment, in: exifKey) }
     if let space = tiff.integer(exif[0xa001]) { properties.set(kCGImagePropertyExifColorSpace, space, in: exifKey) }
     if let width = tiff.integer(exif[0xa002]) { properties.set(kCGImagePropertyExifPixelXDimension, width, in: exifKey) }
     if let height = tiff.integer(exif[0xa003]) { properties.set(kCGImagePropertyExifPixelYDimension, height, in: exifKey) }
@@ -310,6 +362,9 @@ private func pngImageProperties(_ data: CFData, index: Int, factor: Int) -> CFDi
     if !gray && found["iCCP"] == nil && found["cICP"] == nil && (statesSRGB || plainPalette) {
         properties.set(kCGImagePropertyProfileName, srgbProfile)
     }
+    if !gray && found["iCCP"] == nil && found["cICP"] == [12, 13, 0, 1] {
+        properties.set(kCGImagePropertyProfileName, "Display P3")
+    }
 
     if let physical = found["pHYs"], physical.count == 9 {
         let x = bigEndian(physical[0..<4]), y = bigEndian(physical[4..<8])
@@ -339,7 +394,7 @@ private func clampedDelay(_ delay: Double) -> Double { max(delay, 0.05) }
 
 // MARK: - JPEG
 
-private func jpegHeader(_ data: CFData) -> (header: NashiJPEGHeader, exif: [UInt8]?)? {
+private func jpegHeader(_ data: CFData) -> (header: NashiJPEGHeader, exif: [UInt8]?, iptc: [UInt8]?)? {
     var header = NashiJPEGHeader()
     let read = data.withUnsafeBytes {
         nashi_jpeg_header($0.bindMemory(to: UInt8.self).baseAddress, $0.count, &header)
@@ -347,13 +402,16 @@ private func jpegHeader(_ data: CFData) -> (header: NashiJPEGHeader, exif: [UInt
     guard read != 0 else { return nil }
     // A failed read leaves no Exif data to free.
     let exif = header.exif.map { Array(UnsafeBufferPointer(start: $0, count: header.exif_size)) }
+    let iptc = header.iptc.map { Array(UnsafeBufferPointer(start: $0, count: header.iptc_size)) }
     nashi_source_free(header.exif)
+    nashi_source_free(header.iptc)
     header.exif = nil
-    return (header, exif)
+    header.iptc = nil
+    return (header, exif, iptc)
 }
 
 private func jpegImageProperties(_ data: CFData, factor: Int) -> CFDictionary {
-    guard let (header, exif) = jpegHeader(data) else { return [:] }
+    guard let (header, exif, iptc) = jpegHeader(data) else { return [:] }
     var width = Int(header.width), height = Int(header.height)
     if width / factor > 0 && height / factor > 0 {
         width /= factor
@@ -371,6 +429,8 @@ private func jpegImageProperties(_ data: CFData, factor: Int) -> CFDictionary {
         properties.set(kCGImagePropertyProfileName,
                        header.gray != 0 ? "Generic Gray Gamma 2.2 Profile" :
                        header.cmyk != 0 ? "Generic CMYK Profile" : srgbProfile)
+    } else if header.display_p3 != 0 {
+        properties.set(kCGImagePropertyProfileName, "Display P3")
     }
     if header.jfif != 0 {
         let jfif = kCGImagePropertyJFIFDictionary
@@ -388,6 +448,7 @@ private func jpegImageProperties(_ data: CFData, factor: Int) -> CFDictionary {
         }
     }
     if let exif { addExif(exif, to: &properties) }
+    if let records = iptc.flatMap({ app13Records($0) }) { addIPTC(records, to: &properties) }
     return properties.values
 }
 

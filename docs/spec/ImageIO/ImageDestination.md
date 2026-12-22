@@ -380,13 +380,24 @@ Nothing above decides these; each is the writer's own.
 
 - A JPEG is written without chroma subsampling. Quality q in 0...1 is libjpeg quality 25 + 75q; without
   one, or for NaN, it is 90.
-- Resizing to a maximum pixel size averages the area under each pixel.
+- Resizing to a maximum pixel size takes the sample at the start of each new pixel; `png_max_1`
+  records the first quadrant's color for a size of 1.
+- Every file gets Exif with the two dimensions, and ColorSpace 1 for sRGB and device RGB (U10, U36).
+- Author and Copyright of a PNG file are IPTC records in the Exif tag IPTC-NAA (33723) of its `eXIf`
+  chunk, which the source reads back; a JPEG keeps them in APP13 (U22). The oracle's carrier is not
+  observed. Exif Artist is written only beside a resolution or its unit (U18, U22).
+- Display P3 is named by a `cICP` chunk in PNG and by a matrix profile computed from the P3 primaries
+  in JPEG (U33, U36). `kCGImageDestinationOptimizeColorForSharing` converts to sRGB and clips.
+- A background color with an alpha below one is ignored (U30).
 - A thumbnail's longer side is 160, or the image's when that is shorter (U32 gives one size).
 - A count of zero or less sets no limit (U6 adds one image only).
 - From a source: orientation, resolution, the PNG text entries and progressive coding are taken over,
-  read from PNG chunks, Exif, JFIF and IPTC; anything else traps. A JPEG copied to JPEG keeps its
+  read from PNG chunks, Exif, JFIF and IPTC; anything else traps. A PNG's sRGB calibration goes on as
+  gamma and chromaticities without the `sRGB` chunk, and a null PNG dictionary removes it (U18:
+  `png_to_png_nil`, `_override`, `_remove`). The options do not replace a Title, Author, Copyright or
+  Description the source has (`png_to_png_override`, `jpeg_to_png_override`). A JPEG copied to JPEG keeps its
   coefficients unless a quality, a maximum pixel size or a thumbnail is asked for (U17). A null removes
-  its value, except that a null PNG dictionary removes nothing (U18).
+  its value (U18); of the PNG dictionary see above.
 
 ## Not probed
 
@@ -409,6 +420,10 @@ Nothing above decides these; each is the writer's own.
 - Adding from a source that has orientation and resolution with a null value for the whole TIFF,
   JFIF or Exif dictionary. U18 covers null for a property and for nested resolution keys only.
 - What a source's GPS, XMP and camera entries become in the written file.
+- A PNG with an Author or a Copyright text and no IPTC records, added from a source with another value
+  for that key.
+- What the oracle's file holds for an image mask (`png_layout_mask` names a gray profile,
+  `png_layout_gray_alpha` does not): the chunks of the written PNG.
 
 The item that brings the area to the target adds and changes no probe, so these points stay open for a
 probe item. Until the oracle answers them, what the writer does there is its own choice (above) and

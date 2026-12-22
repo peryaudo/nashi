@@ -21,6 +21,7 @@ typedef struct {
 
 typedef struct {
     int gray, alpha, depth, filters, interlace;
+    int display_p3;             /* a cICP chunk naming Display P3 */
     int srgb_intent;            /* negative: no sRGB chunk */
     double gamma;               /* zero: no gAMA chunk */
     const double *chromaticity; /* eight values, or NULL for none */
@@ -54,7 +55,7 @@ static inline void nashi_png_write(png_structp png, png_bytep bytes, size_t leng
 static inline void nashi_png_flush(png_structp png) { (void)png; }
 
 /* Rows are packed; samples of 16 bits are big-endian. Returns 0 on failure. */
-static inline int nashi_encode_png(const unsigned char *pixels, uint32_t width, uint32_t height,
+static inline int nashi_destination_png(const unsigned char *pixels, uint32_t width, uint32_t height,
                                    const NashiPNGOptions *options, NashiEncoded *out) {
     png_structp png = png_create_write_struct(PNG_LIBPNG_VER_STRING, NULL, NULL, NULL);
     if (!png) return 0;
@@ -96,6 +97,9 @@ static inline int nashi_encode_png(const unsigned char *pixels, uint32_t width, 
     if (options->exif_size)
         png_set_eXIf_1(png, info, (png_uint_32)options->exif_size, (png_bytep)options->exif);
     png_write_info(png, info);
+    /* PNG (Third Edition) cICP: P3-D65 primaries, sRGB transfer, RGB, full range. */
+    if (options->display_p3)
+        png_write_chunk(png, (png_const_bytep)"cICP", (png_const_bytep)"\x0c\x0d\x00\x01", 4);
     int passes = png_set_interlace_handling(png);
     size_t stride = png_get_rowbytes(png, info);
     for (int pass = 0; pass < passes; ++pass)
@@ -113,6 +117,8 @@ typedef struct {
     size_t exif_size;
     const unsigned char *iptc; /* the APP13 body, or NULL */
     size_t iptc_size;
+    const unsigned char *icc; /* a color profile, or NULL */
+    size_t icc_size;
 } NashiJPEGOptions;
 
 typedef struct {
@@ -130,7 +136,7 @@ static inline void nashi_jpeg_encode_message(j_common_ptr jpeg, int level) {
 }
 
 /* `components` is 1 (gray), 3 (RGB) or 4 (CMYK, stored inverted as Adobe's marker says). */
-static inline int nashi_encode_jpeg(const unsigned char *pixels, uint32_t width, uint32_t height,
+static inline int nashi_destination_jpeg(const unsigned char *pixels, uint32_t width, uint32_t height,
                                     int components, const NashiJPEGOptions *options,
                                     NashiEncoded *out) {
     struct jpeg_compress_struct *jpeg = calloc(1, sizeof(*jpeg));
@@ -176,6 +182,8 @@ static inline int nashi_encode_jpeg(const unsigned char *pixels, uint32_t width,
     jpeg_start_compress(jpeg, TRUE);
     if (options->exif_size)
         jpeg_write_marker(jpeg, JPEG_APP0 + 1, options->exif, (unsigned)options->exif_size);
+    if (options->icc_size)
+        jpeg_write_icc_profile(jpeg, options->icc, (unsigned)options->icc_size);
     if (options->iptc_size)
         jpeg_write_marker(jpeg, JPEG_APP0 + 13, options->iptc, (unsigned)options->iptc_size);
     while (jpeg->next_scanline < jpeg->image_height) {

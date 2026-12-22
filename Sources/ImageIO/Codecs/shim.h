@@ -53,11 +53,9 @@ static inline double nashi_icc_fixed(const unsigned char *p) {
     return (int32_t)nashi_be32(p) / 65536.0;
 }
 
-// Recognize the sRGB matrix/TRC encoding, not the profile's descriptive name.
-// The matrix is computed from the sRGB primaries at the D65 white point
-// using the Bradford transform to the D50 white point.
+// Recognize a matrix/TRC encoding with the sRGB curve, not the profile's descriptive name.
 // Allow for rounding of the illuminant and fixed-point coefficients.
-static inline int nashi_icc_srgb(const unsigned char *profile, size_t size) {
+static inline int nashi_icc_matches(const unsigned char *profile, size_t size, const double matrix[3][3]) {
     if (size < 132 || nashi_be32(profile) != size || memcmp(profile + 36, "acsp", 4) ||
         memcmp(profile + 16, "RGB XYZ ", 8)) return 0;
     uint32_t count = nashi_be32(profile + 128);
@@ -72,9 +70,6 @@ static inline int nashi_icc_srgb(const unsigned char *profile, size_t size) {
     }
     const char *xyz[] = {"rXYZ", "gXYZ", "bXYZ"};
     const char *trc[] = {"rTRC", "gTRC", "bTRC"};
-    const double matrix[3][3] = {{0.4360747, 0.2225045, 0.0139322},
-                                  {0.3850649, 0.7168786, 0.0971045},
-                                  {0.1430804, 0.0606169, 0.7141733}};
     const double parameters[] = {2.4, 1/1.055, 0.055/1.055, 1/12.92, 0.04045, 0, 0};
     for (int c = 0; c < 3; ++c) {
         size_t length = 0;
@@ -103,6 +98,22 @@ static inline int nashi_icc_srgb(const unsigned char *profile, size_t size) {
         } else return 0;
     }
     return 1;
+}
+
+// The matrices are computed from the primaries at the D65 white point
+// using the Bradford transform to the D50 white point.
+static inline int nashi_icc_srgb(const unsigned char *profile, size_t size) {
+    static const double matrix[3][3] = {{0.4360747, 0.2225045, 0.0139322},
+                                        {0.3850649, 0.7168786, 0.0971045},
+                                        {0.1430804, 0.0606169, 0.7141733}};
+    return nashi_icc_matches(profile, size, matrix);
+}
+
+static inline int nashi_icc_display_p3(const unsigned char *profile, size_t size) {
+    static const double matrix[3][3] = {{0.515121, 0.241196, -0.001053},
+                                        {0.291977, 0.692245, 0.041885},
+                                        {0.157104, 0.066574, 0.784073}};
+    return nashi_icc_matches(profile, size, matrix);
 }
 
 static inline int nashi_png_has_icc(const unsigned char *bytes, size_t size) {
@@ -487,8 +498,10 @@ static inline int nashi_source_jpeg(const unsigned char *bytes, size_t size, Nas
             JOCTET *profile = NULL;
             unsigned length = 0;
             out->unsupported_profile = 1;
-            if (jpeg_read_icc_profile(jpeg, &profile, &length) && !out->gray && !out->cmyk &&
-                nashi_icc_srgb(profile, length)) out->unsupported_profile = 0;
+            if (jpeg_read_icc_profile(jpeg, &profile, &length) && !out->gray && !out->cmyk) {
+                out->display_p3 = nashi_icc_display_p3(profile, length);
+                if (out->display_p3 || nashi_icc_srgb(profile, length)) out->unsupported_profile = 0;
+            }
             free(profile);
             if (out->unsupported_profile) nashi_jpeg_error((j_common_ptr)jpeg);
             break;
@@ -640,10 +653,12 @@ static inline int nashi_jpeg_received(const unsigned char *bytes, size_t size, s
 }
 
 typedef struct {
-    unsigned width, height, precision, gray, cmyk, progressive, icc;
+    unsigned width, height, precision, gray, cmyk, progressive, icc, display_p3;
     unsigned jfif, major, minor, unit, x_density, y_density;
     unsigned char *exif;
     size_t exif_size;
+    unsigned char *iptc; // the first APP13 body; the caller frees it like `exif`
+    size_t iptc_size;
 } NashiJPEGHeader;
 
 // What a JPEG's markers before its first scan say. `exif` is the TIFF structure of the
@@ -667,6 +682,7 @@ static inline int nashi_jpeg_header(const unsigned char *bytes, size_t size, Nas
     jpeg_mem_src(jpeg, bytes, size);
     jpeg_save_markers(jpeg, JPEG_APP0+1, 0xffff);
     jpeg_save_markers(jpeg, JPEG_APP0+2, 0xffff);
+    jpeg_save_markers(jpeg, JPEG_APP0+13, 0xffff);
     jpeg_read_header(jpeg, TRUE);
     out->width = jpeg->image_width;
     out->height = jpeg->image_height;
@@ -684,6 +700,11 @@ static inline int nashi_jpeg_header(const unsigned char *bytes, size_t size, Nas
         if (marker->marker == JPEG_APP0+2 && marker->data_length >= 12 &&
             !memcmp(marker->data, "ICC_PROFILE", 12)) {
             out->icc = 1;
+        } else if (!out->iptc && marker->marker == JPEG_APP0+13 && marker->data_length > 0) {
+            out->iptc = malloc(marker->data_length);
+            if (!out->iptc) nashi_jpeg_error((j_common_ptr)jpeg);
+            out->iptc_size = marker->data_length;
+            memcpy(out->iptc, marker->data, out->iptc_size);
         } else if (!out->exif && marker->marker == JPEG_APP0+1 && marker->data_length > 6 &&
                    !memcmp(marker->data, "Exif\0\0", 6)) {
             out->exif = malloc(marker->data_length-6);
@@ -692,6 +713,11 @@ static inline int nashi_jpeg_header(const unsigned char *bytes, size_t size, Nas
             memcpy(out->exif, marker->data+6, out->exif_size);
         }
     }
+    JOCTET *profile = NULL;
+    unsigned length = 0;
+    if (out->icc && jpeg_read_icc_profile(jpeg, &profile, &length))
+        out->display_p3 = nashi_icc_display_p3(profile, length);
+    free(profile);
     jpeg_destroy_decompress(jpeg);
     free(jpeg);
     return 1;

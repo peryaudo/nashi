@@ -77,7 +77,9 @@ public final class CGImageDestination: Hashable {
     }
 
     public static func == (lhs: CGImageDestination, rhs: CGImageDestination) -> Bool { lhs === rhs }
-    public func hash(into hasher: inout Hasher) { hasher.combine(ObjectIdentifier(self)) }
+    // The value is the object's address, as of a Core Foundation type; hashing feeds it to the hasher (`identity`).
+    public var hashValue: Int { Int(bitPattern: Unmanaged.passUnretained(self).toOpaque()) }
+    public func hash(into hasher: inout Hasher) { hasher.combine(hashValue) }
 
     fileprivate func add(_ entry: Entry) {
         guard !finalized else { return }
@@ -124,7 +126,11 @@ public final class CGImageDestination: Hashable {
         let first = images[0]
         if jpeg {
             let metadata = ImageMetadata(first.properties, separateResolution: first.separateResolution)
-            if let compressed = first.compressed { return transcodeJPEG(compressed, metadata, first.properties) }
+            if let compressed = first.compressed {
+                let exif = ExifImage(width: first.image.width, height: first.image.height,
+                                     srgb: isSRGB(first.image.colorSpace))
+                return transcodeJPEG(compressed, metadata, first.properties, exif)
+            }
             return encodeJPEG(first.image, metadata, first.properties)
         }
         var rasters: [Raster] = []
@@ -242,8 +248,9 @@ private struct ImageMetadata {
         for key in ["Title", "Description", "Author", "Copyright", "Software", "Disclaimer", "Warning"] {
             if let text = png[key] as? String { texts.append((key, text)) }
         }
-        // png_to_jpeg_resolution_override reads an author back as TIFF Artist beside a resolution.
-        if resolution != nil { artist = png[kCGImagePropertyPNGAuthor] as? String }
+        // An author is read back as TIFF Artist where a resolution or its unit is stated
+        // (`jpeg_to_jpeg_nested_resolution_remove`).
+        if resolution != nil || resolutionUnit != nil { artist = png[kCGImagePropertyPNGAuthor] as? String }
         comment = png[kCGImagePropertyPNGComment] as? String
         copyright = png[kCGImagePropertyPNGCopyright] as? String
     }
@@ -269,6 +276,8 @@ private struct Raster {
     var premultiplied: Bool
     let depth: Int
     var samples: [UInt16]
+    /// The color components are of Display P3, not of sRGB.
+    var displayP3 = false
     var maximum: Int { (1 << depth) - 1 }
 
     init(width: Int, height: Int, colors: Int, hasAlpha: Bool, premultiplied: Bool, depth: Int) {
@@ -291,6 +300,7 @@ private struct Raster {
               [1, 2, 4, 8, 16].contains(bits) else { nashiUnimplemented(unsupported) }
         var colors = 1
         var table: [UInt8]? = nil
+        var displayP3 = false
         if var space = image.colorSpace {
             if space.model == .indexed {
                 guard image.decode == nil, bits <= 8, alpha == 0, let base = space.baseColorSpace else {
@@ -301,6 +311,9 @@ private struct Raster {
             }
             switch space.name {
             case "kCGColorSpaceDeviceRGB", CGColorSpace.sRGB: colors = 3
+            case CGColorSpace.displayP3:
+                colors = 3
+                displayP3 = true
             case "kCGColorSpaceDeviceGray", CGColorSpace.genericGrayGamma2_2: colors = 1
             case CGColorSpace.genericCMYK: colors = 4
             default: nashiUnimplemented(unsupported)
@@ -328,6 +341,7 @@ private struct Raster {
         guard !overflow, data.count >= row, before <= data.count - row else { return nil }
         self.init(width: image.width, height: image.height, colors: colors, hasAlpha: hasAlpha,
                   premultiplied: alpha == 1 || alpha == 2, depth: bits == 16 ? 16 : 8)
+        self.displayP3 = displayP3
         let sourceMaximum = (1 << bits) - 1
         let maximum = self.maximum
         let decode = image.decode.map { pointer in (0..<(colors * 2)).map { Double(pointer[$0]) } }
@@ -411,36 +425,35 @@ private struct Raster {
         }
     }
 
-    /// The area average of the premultiplied samples under each pixel of the new size.
+    /// The samples in sRGB, clipped to its gamut.
+    mutating func convertToSRGB() {
+        guard displayP3 else { return }
+        unpremultiply()
+        let maximum = self.maximum
+        var known: [UInt64: [UInt16]] = [:]
+        for start in stride(from: 0, to: samples.count, by: colors + 1) {
+            let key = UInt64(samples[start]) << 32 | UInt64(samples[start + 1]) << 16 | UInt64(samples[start + 2])
+            let converted = known[key] ?? CGColor.nashiConvertRGB(
+                (0..<3).map { Double(samples[start + $0]) / Double(maximum) }, fromP3: true, toP3: false)
+                .map { UInt16(Self.scaled($0, maximum)) }
+            known[key] = converted
+            for color in 0..<3 { samples[start + color] = converted[color] }
+        }
+        displayP3 = false
+    }
+
+    /// The sample nearest to the start of each pixel of the new size: one pixel takes the first (`png_max_1`).
     func resized(width newWidth: Int, height newHeight: Int) -> Raster {
         var result = Raster(width: newWidth, height: newHeight, colors: colors, hasAlpha: hasAlpha,
                             premultiplied: hasAlpha, depth: depth)
+        result.displayP3 = displayP3
+        result.premultiplied = premultiplied
         let channels = colors + 1
-        let scaleX = Double(width) / Double(newWidth), scaleY = Double(height) / Double(newHeight)
-        var sums = [Double](repeating: 0, count: channels)
         for y in 0..<newHeight {
-            let top = Double(y) * scaleY, bottom = min(Double(height), Double(y + 1) * scaleY)
             for x in 0..<newWidth {
-                let left = Double(x) * scaleX, right = min(Double(width), Double(x + 1) * scaleX)
-                var total = 0.0
-                for index in 0..<channels { sums[index] = 0 }
-                for sourceY in Int(top)..<min(height, Int(bottom.rounded(.up))) {
-                    let rows = min(bottom, Double(sourceY + 1)) - max(top, Double(sourceY))
-                    for sourceX in Int(left)..<min(width, Int(right.rounded(.up))) {
-                        let weight = rows * (min(right, Double(sourceX + 1)) - max(left, Double(sourceX)))
-                        let start = (sourceY * width + sourceX) * channels
-                        let alpha = Double(samples[start + colors])
-                        for color in 0..<colors {
-                            var value = Double(samples[start + color])
-                            if hasAlpha && !premultiplied { value *= alpha / Double(maximum) }
-                            sums[color] += weight * value
-                        }
-                        sums[colors] += weight * alpha
-                        total += weight
-                    }
-                }
-                let start = (y * newWidth + x) * channels
-                for index in 0..<channels { result.samples[start + index] = UInt16((sums[index] / total).rounded()) }
+                let from = (y * height / newHeight * width + x * width / newWidth) * channels
+                let to = (y * newWidth + x) * channels
+                for index in 0..<channels { result.samples[to + index] = samples[from + index] }
             }
         }
         return result
@@ -477,7 +490,8 @@ private func raster(_ image: CGImage, _ options: [AnyHashable: Any]) -> Raster? 
         guard number <= Double(largest) else { return nil }
         limit = Int(number)
     }
-    guard image.width <= largest, image.height <= largest, let raster = Raster(image) else { return nil }
+    guard image.width <= largest, image.height <= largest, var raster = Raster(image) else { return nil }
+    if options[kCGImageDestinationOptimizeColorForSharing] as? Bool == true { raster.convertToSRGB() }
     return limit.map { raster.fitting($0) } ?? raster
 }
 
@@ -504,6 +518,7 @@ private func encodePNG(_ raster: Raster, _ properties: [AnyHashable: Any], anima
         alpha = true
     }
     var options = NashiPNGOptions()
+    options.display_p3 = pixels.displayP3 ? 1 : 0
     options.gray = gray ? 1 : 0
     options.alpha = alpha ? 1 : 0
     options.depth = Int32(pixels.depth)
@@ -517,14 +532,16 @@ private func encodePNG(_ raster: Raster, _ properties: [AnyHashable: Any], anima
     }
     // U22: given calibration replaces the sRGB chunk. A gray file carries neither.
     let intent = integer(png[kCGImagePropertyPNGsRGBIntent]).flatMap { (0...3).contains($0) ? $0 : nil } ?? 0
-    options.srgb_intent = gray || gamma != nil || chromaticity != nil ? -1 : Int32(intent)
+    options.srgb_intent = gray || pixels.displayP3 || gamma != nil || chromaticity != nil ? -1 : Int32(intent)
     options.gamma = gamma ?? 0
     if let dpi = metadata.dpi {
         func perMeter(_ value: Double) -> UInt32 { UInt32(min(max((value / 0.0254).rounded(), 1), Double(Int32.max))) }
         options.pixels_per_meter_x = perMeter(dpi.x)
         options.pixels_per_meter_y = perMeter(dpi.y)
     }
-    let exif = exifData(metadata, thumbnail: nil)
+    // Exif names the color space of sRGB alone.
+    let exif = exifData(metadata, ExifImage(width: pixels.width, height: pixels.height,
+                                            srgb: !gray && !pixels.displayP3), thumbnail: nil, iptc: true)
 
     var strings: [UnsafeMutablePointer<CChar>] = []
     defer { strings.forEach { free($0) } }
@@ -540,14 +557,14 @@ private func encodePNG(_ raster: Raster, _ properties: [AnyHashable: Any], anima
     defer { nashi_encoded_free(&encoded) }
     let success = (chromaticity ?? []).withUnsafeBufferPointer { chromaticityBuffer in
         texts.withUnsafeBufferPointer { textBuffer in
-            (exif ?? []).withUnsafeBufferPointer { exifBuffer in
+            exif.withUnsafeBufferPointer { exifBuffer in
                 options.chromaticity = chromaticity == nil ? nil : chromaticityBuffer.baseAddress
                 options.texts = textBuffer.baseAddress
                 options.text_count = Int32(textBuffer.count)
                 options.exif = exifBuffer.baseAddress
                 options.exif_size = exifBuffer.count
                 return bytes.withUnsafeBufferPointer {
-                    nashi_encode_png($0.baseAddress, UInt32(pixels.width), UInt32(pixels.height), &options, &encoded)
+                    nashi_destination_png($0.baseAddress, UInt32(pixels.width), UInt32(pixels.height), &options, &encoded)
                 }
             }
         }
@@ -624,7 +641,9 @@ private func encodeJPEG(_ image: CGImage, _ metadata: ImageMetadata, _ propertie
                                     exif: nil, iptc: nil) else { return nil }
         thumbnail = data
     }
-    guard let segments = jpegSegments(metadata, properties, thumbnail: thumbnail) else { return nil }
+    let written = ExifImage(width: pixels.width, height: pixels.height,
+                            srgb: pixels.colors == 3 && !pixels.displayP3)
+    guard let segments = jpegSegments(metadata, properties, written, thumbnail: thumbnail) else { return nil }
     var quality = defaultQuality
     if let number = properties[kCGImageDestinationLossyCompressionQuality] as? NSNumber, !number.doubleValue.isNaN {
         // U29 clamps to 0...1. The scale over libjpeg's is this library's own (memo, "Choices").
@@ -635,9 +654,10 @@ private func encodeJPEG(_ image: CGImage, _ metadata: ImageMetadata, _ propertie
 }
 
 /// What a JPEG file says beside its pixels, or nil when a block is larger than a marker segment holds.
-private func jpegSegments(_ metadata: ImageMetadata, _ properties: [AnyHashable: Any], thumbnail: [UInt8]?)
+private func jpegSegments(_ metadata: ImageMetadata, _ properties: [AnyHashable: Any], _ image: ExifImage,
+                          thumbnail: [UInt8]?)
     -> (progressive: Bool, density: (Int, Int), exif: [UInt8]?, iptc: [UInt8]?)? {
-    let app1 = exifData(metadata, thumbnail: thumbnail).map { Array("Exif\0\0".utf8) + $0 }
+    let app1: [UInt8]? = Array("Exif\0\0".utf8) + exifData(metadata, image, thumbnail: thumbnail, iptc: false)
     let app13 = iptcData(metadata)
     guard (app1?.count ?? 0) <= 65533, (app13?.count ?? 0) <= 65533 else { return nil }
     let jfif = properties[kCGImagePropertyJFIFDictionary] as? [AnyHashable: Any]
@@ -648,8 +668,9 @@ private func jpegSegments(_ metadata: ImageMetadata, _ properties: [AnyHashable:
 }
 
 /// The source's coefficients under the destination's metadata: the decoded pixels stay (U17).
-private func transcodeJPEG(_ source: Data, _ metadata: ImageMetadata, _ properties: [AnyHashable: Any]) -> [UInt8]? {
-    guard let segments = jpegSegments(metadata, properties, thumbnail: nil) else { return nil }
+private func transcodeJPEG(_ source: Data, _ metadata: ImageMetadata, _ properties: [AnyHashable: Any],
+                           _ image: ExifImage) -> [UInt8]? {
+    guard let segments = jpegSegments(metadata, properties, image, thumbnail: nil) else { return nil }
     let bytes = [UInt8](source)
     return withJPEGOptions(progressive: segments.progressive, density: segments.density, exif: segments.exif,
                            iptc: segments.iptc) { options, encoded in
@@ -684,7 +705,8 @@ private func withJPEGOptions(quality: Int = 0, progressive: Bool, density: (Int,
 private let defaultQuality = 90
 
 private func background(_ properties: [AnyHashable: Any], colors: Int, maximum: Int) -> [Int] {
-    guard let color = properties[kCGImageDestinationBackgroundColor] as? CGColor else {
+    // A color with an alpha below one is not a background (`jpeg_alpha_alpha`).
+    guard let color = properties[kCGImageDestinationBackgroundColor] as? CGColor, color.alpha == 1 else {
         return Array(repeating: maximum, count: colors)
     }
     let space = CGColorSpace(name: colors == 1 ? CGColorSpace.genericGrayGamma2_2 : CGColorSpace.sRGB)!
@@ -707,9 +729,13 @@ private func jpegStream(_ pixels: Raster, quality: Int, progressive: Bool, densi
     }
     return withJPEGOptions(quality: quality, progressive: progressive, density: density, exif: exif,
                            iptc: iptc) { options, encoded in
-        bytes.withUnsafeBufferPointer {
-            nashi_encode_jpeg($0.baseAddress, UInt32(pixels.width), UInt32(pixels.height),
-                              Int32(pixels.colors), options, encoded)
+        (pixels.displayP3 ? displayP3Profile : []).withUnsafeBufferPointer { profile in
+            options.pointee.icc = profile.baseAddress
+            options.pointee.icc_size = profile.count
+            return bytes.withUnsafeBufferPointer {
+                nashi_destination_jpeg($0.baseAddress, UInt32(pixels.width), UInt32(pixels.height),
+                                       Int32(pixels.colors), options, encoded)
+            }
         }
     }
 }
@@ -756,8 +782,19 @@ private func directory(_ entries: [ExifEntry], at offset: Int, next: Int) -> [UI
     return head + bigEndian(next) + tail
 }
 
-/// The TIFF block of Exif, or nil when there is nothing to put into it.
-private func exifData(_ metadata: ImageMetadata, thumbnail: [UInt8]?) -> [UInt8]? {
+/// What Exif says of the image itself.
+private struct ExifImage {
+    let width: Int
+    let height: Int
+    let srgb: Bool
+}
+
+private func isSRGB(_ space: CGColorSpace?) -> Bool {
+    space?.name == CGColorSpace.sRGB || space == CGColorSpaceCreateDeviceRGB()
+}
+
+/// The TIFF block of Exif. `iptc` puts the IPTC records that PNG text has no other place for into it.
+private func exifData(_ metadata: ImageMetadata, _ image: ExifImage, thumbnail: [UInt8]?, iptc: Bool) -> [UInt8] {
     var primary: [ExifEntry] = []
     var detail: [ExifEntry] = []
     if let orientation = metadata.orientation { primary.append(.short(0x112, orientation)) }
@@ -773,21 +810,24 @@ private func exifData(_ metadata: ImageMetadata, thumbnail: [UInt8]?) -> [UInt8]
         let text = Array(copyright.utf8) + [0]
         primary.append(ExifEntry(tag: 0x8298, type: 2, count: text.count, value: text))
     }
+    if iptc, let records = iimRecords(metadata, keys: [("Author", 80), ("Copyright", 116)]) {
+        primary.append(ExifEntry(tag: 0x83bb, type: 7, count: records.count, value: records))
+    }
     if let comment = metadata.comment {
         let ascii = comment.unicodeScalars.allSatisfy { $0.isASCII }
         let text = ascii ? Array("ASCII\0\0\0".utf8) + Array(comment.utf8)
             : Array("UNICODE\0".utf8) + comment.utf16.flatMap { bigEndian(Int($0), 2) }
         detail.append(ExifEntry(tag: 0x9286, type: 7, count: text.count, value: text))
     }
-    if primary.isEmpty && detail.isEmpty && thumbnail == nil { return nil }
-    let pointed = !detail.isEmpty
-    if pointed { primary.append(.long(0x8769, 0)) }
+    if image.srgb { detail.append(.short(0xa001, 1)) }
+    detail += [.long(0xa002, image.width), .long(0xa003, image.height)]
+    primary.append(.long(0x8769, 0))
     let privateOffset = 8 + directorySize(primary)
-    if pointed { primary[primary.count - 1] = .long(0x8769, privateOffset) }
-    let thumbnailOffset = privateOffset + (pointed ? directorySize(detail) : 0)
+    primary[primary.count - 1] = .long(0x8769, privateOffset)
+    let thumbnailOffset = privateOffset + directorySize(detail)
     var result = Array("MM\0*".utf8) + bigEndian(8)
     result += directory(primary, at: 8, next: thumbnail == nil ? 0 : thumbnailOffset)
-    if pointed { result += directory(detail, at: privateOffset, next: 0) }
+    result += directory(detail, at: privateOffset, next: 0)
     if let thumbnail {
         var entries: [ExifEntry] = [.short(0x103, 6), .long(0x201, 0), .long(0x202, thumbnail.count)]
         entries[1] = .long(0x201, thumbnailOffset + directorySize(entries))
@@ -796,20 +836,58 @@ private func exifData(_ metadata: ImageMetadata, thumbnail: [UInt8]?) -> [UInt8]
     return result
 }
 
-/// The IPTC records a JPEG file keeps the text of the PNG properties in (U22), or nil for none.
-private func iptcData(_ metadata: ImageMetadata) -> [UInt8]? {
+/// The IPTC records (IIM) of the named PNG texts, or nil for none. Record 1:90 names UTF-8.
+private func iimRecords(_ metadata: ImageMetadata, keys: [(String, UInt8)]) -> [UInt8]? {
     var records: [UInt8] = []
-    for (key, dataset) in [("Title", 5), ("Author", 80), ("Copyright", 116), ("Description", 120)] {
+    for (key, dataset) in keys {
         for entry in metadata.texts where entry.key == key {
             let text = Array(entry.text.utf8.prefix(32767))
-            records += [0x1c, 2, UInt8(dataset)] + bigEndian(text.count, 2) + text
+            records += [0x1c, 2, dataset] + bigEndian(text.count, 2) + text
         }
     }
-    if records.isEmpty { return nil }
-    // Record 1:90 names UTF-8.
-    records = [0x1c, 1, 90, 0, 3, 0x1b, 0x25, 0x47] + records
+    return records.isEmpty ? nil : [0x1c, 1, 90, 0, 3, 0x1b, 0x25, 0x47] + records
+}
+
+/// The APP13 block a JPEG file keeps the text of the PNG properties in (U22), or nil for none.
+private func iptcData(_ metadata: ImageMetadata) -> [UInt8]? {
+    guard let records = iimRecords(metadata, keys: [("Title", 5), ("Author", 80), ("Copyright", 116),
+                                                     ("Description", 120)]) else { return nil }
     var result = Array("Photoshop 3.0\0".utf8) + Array("8BIM".utf8) + [4, 4, 0, 0]
     result += bigEndian(records.count) + records
     if records.count % 2 != 0 { result.append(0) }
     return result
 }
+
+// MARK: - Color profile
+
+/// An ICC version 4 matrix profile of Display P3: the P3 D65 primaries and white point adapted to D50
+/// by the Bradford transform, with the sRGB transfer function.
+private let displayP3Profile: [UInt8] = {
+    func fixed(_ value: Double) -> [UInt8] { bigEndian(Int((value * 65536).rounded()) & 0xffff_ffff) }
+    func xyz(_ x: Double, _ y: Double, _ z: Double) -> [UInt8] {
+        Array("XYZ \0\0\0\0".utf8) + fixed(x) + fixed(y) + fixed(z)
+    }
+    func text(_ value: String) -> [UInt8] {
+        Array("mluc\0\0\0\0".utf8) + bigEndian(1) + bigEndian(12) + Array("enUS".utf8)
+            + bigEndian(value.utf16.count * 2) + bigEndian(28) + value.utf16.flatMap { bigEndian(Int($0), 2) }
+    }
+    let curve = Array("para\0\0\0\0".utf8) + [0, 3, 0, 0]
+        + [2.4, 1 / 1.055, 0.055 / 1.055, 1 / 12.92, 0.04045].flatMap(fixed)
+    let tags: [(String, [UInt8])] = [
+        ("desc", text("Display P3")), ("cprt", text("Public domain")), ("wtpt", xyz(0.9642, 1, 0.8249)),
+        ("rXYZ", xyz(0.515121, 0.241196, -0.001053)), ("gXYZ", xyz(0.291977, 0.692245, 0.041885)),
+        ("bXYZ", xyz(0.157104, 0.066574, 0.784073)), ("rTRC", curve), ("gTRC", curve), ("bTRC", curve),
+    ]
+    var table = bigEndian(tags.count)
+    var data: [UInt8] = []
+    let start = 128 + 4 + 12 * tags.count
+    for (name, body) in tags {
+        table += Array(name.utf8) + bigEndian(start + data.count) + bigEndian(body.count)
+        data += body + Array(repeating: 0, count: (4 - body.count % 4) % 4)
+    }
+    var header = bigEndian(start + data.count) + bigEndian(0) + bigEndian(0x0400_0000)
+    header += Array("mntrRGB XYZ ".utf8) + [7, 234, 0, 1, 0, 1, 0, 0, 0, 0, 0, 0] + Array("acsp".utf8)
+    header += Array(repeating: 0, count: 68 - header.count) + fixed(0.9642) + fixed(1) + fixed(0.8249)
+    header += Array(repeating: 0, count: 128 - header.count)
+    return header + table + data
+}()

@@ -58,12 +58,24 @@ struct SourceMetadata {
                 result[kCGImagePropertyTIFFDictionary] = inherited
             }
         }
+        // The PNG texts that IPTC records hold too stay as the source has them (`png_to_png_override`).
+        let recorded: [AnyHashable] = [kCGImagePropertyPNGTitle, kCGImagePropertyPNGAuthor,
+                                       kCGImagePropertyPNGCopyright, kCGImagePropertyPNGDescription]
         for (key, value) in options {
+            let isPNG = key == AnyHashable(kCGImagePropertyPNGDictionary)
             if value is NSNull {
-                // The PNG dictionary stays (png_to_png_remove).
-                if key != AnyHashable(kCGImagePropertyPNGDictionary) { result[key] = nil }
+                // Of the PNG dictionary a null removes the calibration alone (`png_to_png_remove`).
+                if !isPNG {
+                    result[key] = nil
+                } else if var inherited = result[key] as? [AnyHashable: Any] {
+                    inherited[kCGImagePropertyPNGGamma] = nil
+                    inherited[kCGImagePropertyPNGChromaticities] = nil
+                    result[key] = inherited
+                }
             } else if let nested = value as? [AnyHashable: Any], var inherited = result[key] as? [AnyHashable: Any] {
-                for (name, entry) in nested { inherited[name] = entry is NSNull ? nil : entry }
+                for (name, entry) in nested where !(isPNG && recorded.contains(name) && inherited[name] != nil) {
+                    inherited[name] = entry is NSNull ? nil : entry
+                }
                 result[key] = inherited
             } else {
                 result[key] = value
@@ -76,7 +88,8 @@ struct SourceMetadata {
 
     private mutating func readPNG(_ bytes: [UInt8]) {
         var offset = 8
-        var calibrated = false, standard = false
+        var gamma: [UInt8]?, chromaticities: [UInt8]?
+        var standard = false
         while offset + 12 <= bytes.count {
             let length = (0..<4).reduce(0) { $0 << 8 | Int(bytes[offset + $1]) }
             if length > bytes.count - offset - 12 { break }
@@ -106,13 +119,30 @@ struct SourceMetadata {
                 guard rest.count == 3 else { refuse() }
                 add(latin1(parts[0]), String(decoding: rest[2], as: UTF8.self))
             case "zTXt": refuse()
-            case "gAMA", "cHRM": calibrated = true
+            case "gAMA": gamma = body
+            case "cHRM": chromaticities = body
             case "sRGB": standard = true
             default: break
             }
             offset += length + 12
         }
-        if calibrated && !standard { refuse() }
+        // The sRGB calibration goes on as its gamma and chromaticities, without the chunk that names
+        // it (`png_to_png_nil`); any other calibration would need the pixels converted.
+        let srgbGamma = [45455].flatMap(word), srgbChromaticities =
+            [31270, 32900, 64000, 33000, 30000, 60000, 15000, 6000].flatMap(word)
+        if !standard {
+            guard gamma == nil || gamma == srgbGamma,
+                  chromaticities == nil || chromaticities == srgbChromaticities else { refuse() }
+        }
+        let gray = bytes.count > 25 && (bytes[25] == 0 || bytes[25] == 4)
+        if !gray && (standard || gamma != nil || chromaticities != nil) {
+            text[kCGImagePropertyPNGGamma] = 0.45455
+            text[kCGImagePropertyPNGChromaticities] = [0.3127, 0.329, 0.64, 0.33, 0.3, 0.6, 0.15, 0.06]
+        }
+    }
+
+    private func word(_ value: Int) -> [UInt8] {
+        (0..<4).reversed().map { UInt8(truncatingIfNeeded: value >> ($0 * 8)) }
     }
 
     private func latin1(_ bytes: ArraySlice<UInt8>) -> String {
@@ -150,7 +180,9 @@ struct SourceMetadata {
             case 0xe1:
                 guard body.starts(with: "Exif\0\0".utf8) else { refuse() }
                 readTIFF(Array(body.dropFirst(6)))
-            case 0xed: readIPTC(body)
+            case 0xed:
+                guard let records = app13Records(body) else { refuse() }
+                readIPTC(records)
             case 0xfe: refuse()
             default: break
             }
@@ -163,18 +195,11 @@ struct SourceMetadata {
         }
     }
 
-    private mutating func readIPTC(_ body: [UInt8]) {
-        let header = Array("Photoshop 3.0\u{0}8BIM".utf8) + [4, 4, 0, 0]
-        guard body.starts(with: header), body.count >= header.count + 4 else { refuse() }
-        let size = (header.count..<(header.count + 4)).reduce(0) { $0 << 8 | Int(body[$1]) }
-        var offset = header.count + 4
-        guard size <= body.count - offset, body.count - offset - size <= 1 else { refuse() }
-        let end = offset + size
-        while offset + 5 <= end {
-            let length = Int(body[offset + 3]) << 8 | Int(body[offset + 4])
-            guard body[offset] == 0x1c, length <= end - offset - 5 else { refuse() }
-            let value = String(decoding: body[(offset + 5)..<(offset + 5 + length)], as: UTF8.self)
-            switch (body[offset + 1], body[offset + 2]) {
+    private mutating func readIPTC(_ records: [UInt8]) {
+        guard let datasets = iimDatasets(records) else { refuse() }
+        for (record, dataset, bytes) in datasets {
+            let value = String(decoding: bytes, as: UTF8.self)
+            switch (record, dataset) {
             case (1, 90), (2, 0): break
             case (2, 5): text[kCGImagePropertyPNGTitle] = value
             case (2, 80): text[kCGImagePropertyPNGAuthor] = value
@@ -182,7 +207,6 @@ struct SourceMetadata {
             case (2, 120): text[kCGImagePropertyPNGDescription] = value
             default: refuse()
             }
-            offset += 5 + length
         }
     }
 
@@ -227,6 +251,7 @@ struct SourceMetadata {
             case (0x128, 3): tiff[kCGImagePropertyTIFFResolutionUnit] = number(value, 2)
             case (0x13b, 2): text[kCGImagePropertyPNGAuthor] = string(value, count)
             case (0x8298, 2): text[kCGImagePropertyPNGCopyright] = string(value, count)
+            case (0x83bb, 7): readIPTC(Array(block[value..<(value + count)]))
             case (0x8769, 4): privateDirectory = number(value, 4)
             default: refuse()
             }
