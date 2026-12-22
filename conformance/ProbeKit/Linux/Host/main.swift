@@ -314,7 +314,9 @@ final class HostWatchdog: @unchecked Sendable {
                 return
             }
         }
-        journal.write("timeout \(watch.id) \(counted / 1_000_000) \(waiting / 1_000_000)")
+        // The two add up to the wall-clock time in whole milliseconds; each rounded down by itself could lose one.
+        let milliseconds = counted / 1_000_000
+        journal.write("timeout \(watch.id) \(milliseconds) \(wall / 1_000_000 - milliseconds)")
         _exit(HostStatus.timeout)
     }
 }
