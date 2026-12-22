@@ -395,6 +395,11 @@ extension CGContext {
                 return
             }
             let extent = CGFloat(count) * deviceScale
+            // UIImageView Q47: an axis of one destination pixel averages its whole source.
+            if !mapped && abs(extent - 1) <= 8 * CGFloat(1).ulp {
+                for source in 0..<count { filter.coefficients.append((source, 1 / CGFloat(count))) }
+                return
+            }
             guard extent.isFinite, extent >= 2, count <= Int.max / 4 else {
                 nashiUnimplemented(api)
             }

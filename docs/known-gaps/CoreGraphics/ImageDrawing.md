@@ -21,7 +21,9 @@ the spec memo.
   only. Layer rendering traps on them (`QuartzCore/LayerContents`).
 - Interpolated reduction: the filter is the one `UIKit/UIImageView` Q13 shows
   through layer rendering at the default quality. No golden records it for
-  `draw(_:in:byTiling:)`, for another quality, under rotation or for tiles.
+  `draw(_:in:byTiling:)`, for another quality, under rotation or for tiles. The
+  same holds for the average over an axis of one destination pixel
+  (`UIKit/UIImageView` Q47).
 - Edges of a drawn image and origins between pixels: the target covers the
   destination rectangle as a fill does. No golden decides this.
 - The filters clamp their taps at the edges of the image, also between tiles.
@@ -35,7 +37,8 @@ the spec memo.
   `jpeg_cmyk_drawn_ramps`).
 - Destinations without four bytes per pixel.
 - Decode arrays on indexed images, and pairs with equal or non-finite bounds.
-- Interpolated reduction of an image to less than two device pixels on an axis.
+- Interpolated reduction of an image to less than two device pixels on an axis,
+  other than to exactly one pixel without a source map (UIImageView Q47).
 - Filtered drawing under an unnamed `CGInterpolationQuality` raw value.
 - A blurred layer rendered through anything but a whole-pixel unit mapping.
 - Layer contents rendered under blend modes other than `normal` and `copy`.
