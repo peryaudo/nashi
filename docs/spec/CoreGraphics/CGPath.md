@@ -476,9 +476,11 @@ Arcs in fuzz cases
 - A quarter arc alone under a rotation or a shear reports the box of its transformed control
   points, not a transformed box (`relative_box_rotated_quarter`, `relative_box_sheared_quarter`).
   So does a sheared full circle that follows a move (`arc_box_sheared_after_move`).
-  Awaiting the oracle: which sweeps of a lone arc report the transformed box
-  (`relative_box_sheared_three_quarters`, `relative_box_sheared_double_turn`), and a full turn
-  from π/3, whose computed sweep need not equal 2π exactly (`arc_box_sheared_offset_turn`).
+- Under the same shear a lone arc of three quarter turns, one of two turns and one full turn
+  from π/3 report the box of their transformed control points too
+  (`relative_box_sheared_three_quarters`, `relative_box_sheared_double_turn`,
+  `arc_box_sheared_offset_turn`). The transformed box is recorded only for one full turn that
+  starts at angle 0: `addArc` clockwise from 0 to 2π (`s98.json`).
 - The two ends of an earlier open quadratic follow the upper-end reading: a point level with its
   lower end is outside, one level with its upper end inside (`containment_earlier_quadratic_levels`).
 
@@ -886,9 +888,9 @@ Equality
   hand: Nashi keeps them distinct, as under the oblique rotation. Comparing them, as
   `equality_sheared_rectangle` does, would settle it.
 - A path reached through `as? CGMutablePath`: the cast between such types is decided by the compiler.
-- `boundingBox` of an arc alone on a path under a shear whose sweep is more than a quarter and not
-  exactly one turn. Nashi transforms the box only for a sweep of exactly 2π and otherwise takes the
-  points. Sweeps of 3π/2 and 4π, and a turn from π/3 to π/3 + 2π, would settle it.
+- `boundingBox` of a lone full turn under a shear that starts at another multiple of π/2, or at a
+  multiple of 2π. Nashi takes the points for π/2 and the like and transforms the box for any whole
+  number of turns. Full turns from π/2, π and 2π, counterclockwise from 0, would settle it.
 
 ## Holdout coverage
 
