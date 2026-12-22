@@ -94,18 +94,8 @@ The remaining three SystemFont failures predate these resting snapshots and are 
 
 Under the UI test runner the image shrinks when the accessibility client arrives under the presented field, shown by the recordings of
 `Tests/LaunchOrderApp` ([memo](../../spec/SwiftUI/SearchableField.md#the-launch-of-a-list-that-is-loaded-written-and-then-queried)), and the target
-follows it. `tools/app-scenario clean-architecture-swiftui --steps 0` has not been run since: the app's sources are not in an item worktree.
-
-The last run of that scenario, made before the target followed the client's arrival, reported the image in the search field: the oracle records
-20.333333 by 18.666667, the target gave 20.666667 by 19.333333. The app's button appears when the answer of
-`UNUserNotificationCenter.notificationSettings()` arrives, and its list when a fixture load and a SwiftData write have ended. On the target
-the answer came first, so the button was there with the field.
-
-The order of that answer and the write does not explain the difference. Under the UI test runner, which records the first app too, the oracle
-also answers before the write ends (672.0 and 744.7 ms), so the button is there before the list, as on the target. The field is first read with
-the larger image (879.6 ms) and the image becomes smaller at 1866.9 ms, with no step of the app in between. In the oracle's standalone launch
-the list comes first and the button appears under the presented field, which is the case of
-`SwiftUI/SystemFont/arriving_search_list_late_toolbar_button`.
+follows it. With that rule, `tools/clone-apps clean-architecture-swiftui && tools/app-scenario clean-architecture-swiftui --steps 0` exits 0 and
+prints `launch: PASS` (run three times from the item worktree, 2026-12-22).
 
 - The target's client arrives with a read of the screen that finds it as the read before left it. It does not see outstanding work of the app, so an
   app whose launch work leaves the screen unchanged between two reads gets the client early.
