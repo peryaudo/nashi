@@ -1,0 +1,228 @@
+{
+  "probe": "UIKit/AppLaunch/coral_siskin_teakettle",
+  "records": [
+    {
+      "key": "appearedEvents",
+      "kind": "value",
+      "value": ["x.loadView", "x.didLoad", "x.content.willAttach", "x.content.didAttach", "x.willAppear", "y.loadView", "y.didLoad", "y.content.willAttach", "y.content.didAttach", "y.willAppear", "y.isAppearing", "y.willLayout", "y.didLayout", "x.isAppearing", "x.willLayout", "x.didLayout", "x.didAppear", "y.didAppear"]
+    },
+    {
+      "key": "appearedRoots",
+      "kind": "value",
+      "value": [
+        [true, false, false],
+        [false, true, false]
+      ]
+    },
+    {
+      "key": "appearedViews",
+      "kind": "value",
+      "value": [
+        [true, true, true, false],
+        [true, true, false, true],
+        [false, false, false, false]
+      ]
+    },
+    {
+      "key": "appearedChildren",
+      "kind": "value",
+      "value": [1, 1]
+    },
+    {
+      "key": "returnedEvents",
+      "kind": "value",
+      "value": ["y.willDisappear", "mutation.begin", "x.willDisappear", "x.content.willDetach", "x.content.didDetach", "y.content.willAttach", "y.content.didAttach", "y.willAppear", "mutation.end", "y.content.willDetach", "y.content.didDetach", "z.loadView", "z.didLoad", "z.content.willAttach", "z.content.didAttach", "z.willAppear"]
+    },
+    {
+      "key": "returnedRoots",
+      "kind": "value",
+      "value": [
+        [false, true, false],
+        [false, false, true]
+      ]
+    },
+    {
+      "key": "returnedViews",
+      "kind": "value",
+      "value": [
+        [true, false, false, false],
+        [true, false, false, false],
+        [true, true, false, true]
+      ]
+    },
+    {
+      "key": "returnedChildren",
+      "kind": "value",
+      "value": [1, 1]
+    },
+    {
+      "key": "settledEvents",
+      "kind": "value",
+      "value": ["y.willDisappear", "mutation.begin", "x.willDisappear", "x.content.willDetach", "x.content.didDetach", "y.content.willAttach", "y.content.didAttach", "y.willAppear", "mutation.end", "y.content.willDetach", "y.content.didDetach", "z.loadView", "z.didLoad", "z.content.willAttach", "z.content.didAttach", "z.willAppear", "z.isAppearing", "z.willLayout", "z.didLayout", "x.didDisappear", "y.isAppearing", "y.didAppear", "z.didAppear"]
+    },
+    {
+      "key": "settledRoots",
+      "kind": "value",
+      "value": [
+        [false, true, false],
+        [false, false, true]
+      ]
+    },
+    {
+      "key": "settledViews",
+      "kind": "value",
+      "value": [
+        [true, false, false, false],
+        [true, false, false, false],
+        [true, true, false, true]
+      ]
+    },
+    {
+      "key": "settledChildren",
+      "kind": "value",
+      "value": [1, 1]
+    },
+    {
+      "key": "settledHierarchy0",
+      "kind": "snapshot",
+      "value": {
+        "alpha": 1.0,
+        "backgroundColor": null,
+        "bounds": [0.0, 0.0, 101.0, 153.0],
+        "children": [
+          {
+            "alpha": 1.0,
+            "backgroundColor": null,
+            "bounds": [0.0, 0.0, 101.0, 153.0],
+            "children": [
+              {
+                "alpha": 1.0,
+                "backgroundColor": null,
+                "bounds": [0.0, 0.0, 101.0, 153.0],
+                "children": [],
+                "class": "<private>",
+                "frame": [0.0, 0.0, 101.0, 153.0],
+                "isHidden": false,
+                "layer": {
+                  "bounds": [0.0, 0.0, 101.0, 153.0],
+                  "cornerRadius": 0.0,
+                  "opacity": 1.0,
+                  "position": [50.5, 76.5],
+                  "transform": [1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0]
+                },
+                "rootFrame": [0.0, 0.0, 101.0, 153.0],
+                "tintColor": [0.0, 0.533333, 1.0, 1.0]
+              }
+            ],
+            "class": "<private>",
+            "frame": [0.0, 0.0, 101.0, 153.0],
+            "isHidden": false,
+            "layer": {
+              "bounds": [0.0, 0.0, 101.0, 153.0],
+              "cornerRadius": 0.0,
+              "opacity": 1.0,
+              "position": [50.5, 76.5],
+              "transform": [1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0]
+            },
+            "rootFrame": [0.0, 0.0, 101.0, 153.0],
+            "tintColor": [0.0, 0.533333, 1.0, 1.0]
+          }
+        ],
+        "class": "UIWindow",
+        "frame": [37.0, 41.0, 101.0, 153.0],
+        "isHidden": false,
+        "layer": {
+          "bounds": [0.0, 0.0, 101.0, 153.0],
+          "cornerRadius": 0.0,
+          "opacity": 1.0,
+          "position": [87.5, 117.5],
+          "transform": [1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0]
+        },
+        "rootFrame": [0.0, 0.0, 101.0, 153.0],
+        "tintColor": null
+      }
+    },
+    {
+      "key": "settledHierarchy1",
+      "kind": "snapshot",
+      "value": {
+        "alpha": 1.0,
+        "backgroundColor": null,
+        "bounds": [0.0, 0.0, 147.0, 191.0],
+        "children": [
+          {
+            "alpha": 1.0,
+            "backgroundColor": null,
+            "bounds": [0.0, 0.0, 147.0, 191.0],
+            "children": [
+              {
+                "alpha": 1.0,
+                "backgroundColor": null,
+                "bounds": [0.0, 0.0, 147.0, 191.0],
+                "children": [
+                  {
+                    "alpha": 1.0,
+                    "backgroundColor": null,
+                    "bounds": [0.0, 0.0, 147.0, 191.0],
+                    "children": [],
+                    "class": "<private>",
+                    "frame": [0.0, 0.0, 147.0, 191.0],
+                    "isHidden": false,
+                    "layer": {
+                      "bounds": [0.0, 0.0, 147.0, 191.0],
+                      "cornerRadius": 0.0,
+                      "opacity": 1.0,
+                      "position": [73.5, 95.5],
+                      "transform": [1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0]
+                    },
+                    "rootFrame": [0.0, 0.0, 147.0, 191.0],
+                    "tintColor": [0.0, 0.533333, 1.0, 1.0]
+                  }
+                ],
+                "class": "<private>",
+                "frame": [0.0, 0.0, 147.0, 191.0],
+                "isHidden": false,
+                "layer": {
+                  "bounds": [0.0, 0.0, 147.0, 191.0],
+                  "cornerRadius": 0.0,
+                  "opacity": 1.0,
+                  "position": [73.5, 95.5],
+                  "transform": [1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0]
+                },
+                "rootFrame": [0.0, 0.0, 147.0, 191.0],
+                "tintColor": [0.0, 0.533333, 1.0, 1.0]
+              }
+            ],
+            "class": "<private>",
+            "frame": [0.0, 0.0, 147.0, 191.0],
+            "isHidden": false,
+            "layer": {
+              "bounds": [0.0, 0.0, 147.0, 191.0],
+              "cornerRadius": 0.0,
+              "opacity": 1.0,
+              "position": [73.5, 95.5],
+              "transform": [1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0]
+            },
+            "rootFrame": [0.0, 0.0, 147.0, 191.0],
+            "tintColor": [0.0, 0.533333, 1.0, 1.0]
+          }
+        ],
+        "class": "UIWindow",
+        "frame": [15.0, 43.0, 147.0, 191.0],
+        "isHidden": false,
+        "layer": {
+          "bounds": [0.0, 0.0, 147.0, 191.0],
+          "cornerRadius": 0.0,
+          "opacity": 1.0,
+          "position": [88.5, 138.5],
+          "transform": [1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0]
+        },
+        "rootFrame": [0.0, 0.0, 147.0, 191.0],
+        "tintColor": null
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8ae1d915fbbe8d1230514342cd28f520b6c5ed98013823e64fb6841888b6f8da"
+}
