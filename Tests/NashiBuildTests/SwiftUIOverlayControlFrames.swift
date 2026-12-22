@@ -19,6 +19,17 @@ private struct NarrowestWidth: PreferenceKey {
 
 @MainActor private final class Measurements {
     var frames: [String: CGRect] = [:]
+    var values: [String: Int] = [:]
+}
+
+private struct Number: PreferenceKey {
+    static let defaultValue = 0
+    static func reduce(value: inout Int, nextValue: () -> Int) { value += nextValue() }
+}
+
+private struct Wrapping: ViewModifier {
+    // A body other than the bare content, so that the content is built through its placeholder.
+    func body(content: Content) -> some View { content.padding(0) }
 }
 
 private extension View {
@@ -53,6 +64,9 @@ private struct WidthFollowingPanel: View {
         horizontalStackKeepsItsProposal()
         overlayControlsFollowTheNarrowProposal()
         controlCornersAreRoundedToPixels()
+        preferencesPassModifierContent()
+        preferencesPassAspectRatio()
+        aspectRatioPassesItsOwnProposal()
     }
 
     private static func mounted<V: View>(_ root: V, check: @MainActor (UIWindow) -> Void) {
@@ -140,6 +154,42 @@ private struct WidthFollowingPanel: View {
             precondition(!close((exact * scale).rounded(), exact * scale), "\(toggle)")
             precondition(close(frame.minX, (exact * scale).rounded() / scale), "\(frame) \(toggle)")
             precondition(close(frame.width, 63), "\(frame)")
+        }
+    }
+
+    private static func preferencesPassModifierContent() {
+        let read = Measurements()
+        let content = Color.red
+            .preference(key: Number.self, value: 7)
+            .onPreferenceChange(Number.self) { read.values["inner"] = $0 }
+            .modifier(Wrapping())
+            .onPreferenceChange(Number.self) { read.values["outer"] = $0 }
+        mounted(content) { _ in
+            precondition(read.values == ["inner": 7, "outer": 7], "\(read.values)")
+        }
+    }
+
+    private static func preferencesPassAspectRatio() {
+        let read = Measurements()
+        let content = Color.red
+            .preference(key: Number.self, value: 7)
+            .onPreferenceChange(Number.self) { read.values["inner"] = $0 }
+            .aspectRatio(1, contentMode: .fit)
+            .onPreferenceChange(Number.self) { read.values["outer"] = $0 }
+        mounted(content) { _ in
+            precondition(read.values == ["inner": 7, "outer": 7], "\(read.values)")
+        }
+    }
+
+    private static func aspectRatioPassesItsOwnProposal() {
+        let read = Measurements()
+        let content = VStack { Color.red.measured("color") }
+            .aspectRatio(2, contentMode: .fill)
+            .frame(width: 40, height: 40)
+            .onPreferenceChange(Frames.self) { read.frames = $0 }
+        mounted(content) { _ in
+            let color = read.frames["color"]!
+            precondition(close(color.width, 80) && close(color.height, 40), "\(color)")
         }
     }
 }

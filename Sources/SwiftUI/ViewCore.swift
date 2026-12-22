@@ -934,7 +934,8 @@ extension _ViewModifier_Content: LayoutView {
         let modifier = owner.value!
         let child = engine.build(modifier.modifierContent!, node: node.child(0), environment: environment,
                                  revision: modifier.modifierContentRevision)
-        return ViewLayout(count: child.isModifierOutput ? child.count : (child.count == 0 ? 0 : 1), sizing: child.sizing, measuredLeaves: child.measurementCount, minimum: child.minimumHeight, ideal: child.idealHeight, draw: child.draw)
+        return ViewLayout(count: child.isModifierOutput ? child.count : (child.count == 0 ? 0 : 1), sizing: child.sizing, measuredLeaves: child.measurementCount, minimum: child.minimumHeight, ideal: child.idealHeight,
+                          draw: { child.render(in: $0, proposal: $1) })
     }
 }
 
@@ -1882,7 +1883,8 @@ internal nonisolated struct LayoutModifierView<Content: View>: View, LayoutView,
                 let height = mode == .fit ? min(w / aspect, h) : max(w / aspect, h)
                 return CGSize(width: height * aspect, height: height)
             }
-            return ViewLayout(count: child.count, sizing: { child.size(proposed($0)) }, draw: child.draw)
+            return ViewLayout(count: child.count, sizing: { child.size(proposed($0)) },
+                              draw: { child.render(in: $0, proposal: proposed($1)) })
         case .hidden:
             return ViewLayout(count: child.count, options: child.options, sizing: child.size, spacer: child.spacer, zeroSpacingEdges: child.zeroSpacingEdges, textSpacing: child.textSpacing, draw: { rect, proposal in
                 HiddenLayout.$active.withValue(true) { child.render(in: rect, proposal: proposal) }
