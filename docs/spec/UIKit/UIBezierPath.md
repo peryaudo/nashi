@@ -342,6 +342,10 @@ Building and state
 - Q26. `equality_hash` records equality true for distinct equal paths,
   a copy and self, while hash equality is false, false, true respectively.
   Equal paths can have unequal hashes.
+  Changing one of `lineWidth`, `lineCapStyle`, `lineJoinStyle`, `miterLimit`, `flatness`,
+  `usesEvenOddFillRule` or the dash (presence, lengths or phase) on one of two equal paths makes
+  them unequal both ways (the `equality_*` probes named after each, with `equality_dash_pattern`
+  and `equality_dash_phase`).
 
 Reading
 
@@ -450,30 +454,17 @@ final line to the same point on the top side.
   corners then use the middle of the side.
 - A rounded corner with neither side collapsed reaches `1.528665 r` along each and is three cubics
   in proportion to `r` (`rounded_normal`, `corners_single_oversized_36`).
-- With one side collapsed it is in proportion to `R = min(w, h) / 2` instead, except that the
-  full side is still joined at `1.528665 r` from the corner (`rounded_oblong_20`, `rounded_tall_40`).
-- With both collapsed it is one quarter circle of radius `R` if all four corners are rounded
+- With one side collapsed it is in proportion to `R`, half that side, instead, except that the
+  full side is still joined at `1.528665 r` from the corner (`rounded_oblong_20`, `rounded_tall_40`,
+  and `corners_long_side_100x90_40`, where the collapsed side is the longer one).
+- With both collapsed it is one quarter circle of radius `R = min(w, h) / 2` if all four corners are rounded
   (`rounded_square_33`, `corners_clamp`) and of radius `0.93124985 R` if not
-  (`corners_single_oversized_120`, `corners_same_side_oversized_120`, `corners_three_oversized_55`).
+  (`corners_single_oversized_120`, `corners_same_side_oversized_120`, `corners_three_oversized_55`,
+  `corners_single_200x120_150`, `corners_single_80x160_150`, `corners_same_side_120x120_150`).
 - An unrounded corner is one line, or five elements of no length when a side it touches is collapsed.
-- A set holding two opposite corners draws all four rounded when `2r > w` and `2r > h`
-  (`corners_diagonal_oversized_120`, `corners_three_oversized_120`).
-
-## Asked, no golden yet
-
-The statements of "Rounded rectangles" above do not cover these until the oracle answers.
-
-- A corner set with both sides collapsed and not all four rounded, beyond 160 by 80, radius 150:
-  `corners_single_<size>_150` (top right) and `corners_same_side_<size>_150` (the two left corners)
-  for 200x120, 120x120 and 80x160. Each records the elements, from which the ratio of the arc radius
-  to half the shorter side follows.
-- The radius at which two opposite corners (top right, bottom left) draw all four rounded:
-  `corners_diagonal_160x80_<r>` at 60, 70, 81, 90, 100 and `corners_diagonal_200x60_<r>` at 40, 90, 110.
-- A collapsed longer side beside an uncollapsed shorter one: `corners_long_side_100x90_40`.
-- Whether `==` sees a difference in one attribute between paths of equal geometry (Nashi compares
-  them all): `equality_lineWidth`, `equality_lineCapStyle`, `equality_lineJoinStyle`,
-  `equality_miterLimit`, `equality_flatness`, `equality_usesEvenOddFillRule`, `equality_dash`,
-  and, between two dashed paths, `equality_dash_pattern` and `equality_dash_phase`.
+- A set holding two opposite corners draws all four rounded when `1.528665 r > w` and
+  `1.528665 r > h` (`corners_diagonal_oversized_120`, `corners_three_oversized_120`), and not at
+  smaller radii (`corners_diagonal_160x80_100`, `corners_diagonal_200x60_110`).
 
 ## Not probed
 
@@ -487,7 +478,10 @@ Each is "Unspecified: confirm with a probe"; the inputs named would settle it.
 - `description` and `debugDescription`.
 - The behavior of a subclass that overrides a member.
 - Use from more than one thread.
-- Rounded rectangles: a partial corner set with a negative size; a null or infinite rectangle.
+- Rounded rectangles: the exact radius at which two opposite corners round all four. The goldens
+  put it above 100 and at most 120 in 160 by 80; `1.528665 r > w` puts it at 105, which radii 104
+  and 105 would confirm. Also a partial corner set with a negative size, and a null or infinite
+  rectangle.
 - `append(_:)` to a path that ends in a lone move. `move(to:)` with a non-finite point.
 
 ## Holdout coverage

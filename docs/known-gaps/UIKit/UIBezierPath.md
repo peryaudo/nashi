@@ -9,7 +9,7 @@
 
 ## On the Nashi target (2026-12-22)
 
-`make conform FILTER=UIKit/UIBezierPath` printed `UIKit/UIBezierPath: public 236/307 PASS (71 FAIL)`.
+`make conform FILTER=UIKit/UIBezierPath` printed `UIKit/UIBezierPath: public 260/331 PASS (71 FAIL)`.
 
 The 71 failures draw through `UIGraphicsImageRenderer` and are all `build_error`:
 `value of type 'UIColor' has no member 'setFill'`. They wait for `UIColor.setFill()` and `setStroke()`

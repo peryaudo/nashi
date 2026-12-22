@@ -27,7 +27,7 @@ extension CGMutablePath {
         let order: [UIRectCorner] = [.topRight, .bottomRight, .bottomLeft, .topLeft]
         var round = order.map { radius != 0 && corners.contains($0) }
         let spans = (round[0] && round[2]) || (round[1] && round[3])
-        if spans && 2 * radius > width && 2 * radius > height { round = [true, true, true, true] }
+        if spans && reach * radius > width && reach * radius > height { round = [true, true, true, true] }
 
         // Side i arrives at corner i: top, right, bottom, left.
         let lengths = [width, height, width, height]
@@ -47,20 +47,21 @@ extension CGMutablePath {
         let allRound = !round.contains(false)
         for i in 0..<4 {
             addCorner(shapes[i], radius: round[i] ? radius : nil, limit: limit, allRound: allRound,
-                      arriving: collapsed[i] ? lengths[i] / 2 : nil, leaving: collapsed[(i + 1) % 4])
+                      arriving: collapsed[i] ? lengths[i] / 2 : nil,
+                      leaving: collapsed[(i + 1) % 4] ? lengths[(i + 1) % 4] / 2 : nil)
         }
         addLine(to: start)
     }
 
-    // `arriving` is half the arriving side when that side is too short for its smooth corners;
-    // `leaving` says the same of the other side.
+    // `arriving` and `leaving` are half of that side when it is too short for its smooth corners.
+    // `limit` is the radius of the arc when both are.
     private func addCorner(_ c: Corner, radius: CGFloat?, limit: CGFloat, allRound: Bool,
-                           arriving: CGFloat?, leaving: Bool) {
+                           arriving: CGFloat?, leaving: CGFloat?) {
         func curve(_ a: CGPoint, _ b: CGPoint, _ end: CGPoint) { addCurve(to: end, control1: a, control2: b) }
         func dot(_ p: CGPoint) { curve(p, p, p) }
         guard let r = radius else {
             addLine(to: c.at(arriving ?? 0, 0))
-            if arriving != nil || leaving {
+            if arriving != nil || leaving != nil {
                 dot(c.point)
                 addLine(to: c.point)
                 dot(c.point)
@@ -68,28 +69,29 @@ extension CGMutablePath {
             }
             return
         }
-        let R = limit
         switch (arriving, leaving) {
-        case (nil, false):
+        case (nil, nil):
             addLine(to: c.at(reach * r, 0))
             curve(c.at(1.08849296 * r, 0), c.at(0.86840694 * r, 0), c.at(0.63149379 * r, 0.07491139 * r))
             addLine(to: c.at(0.63149379 * r, 0.07491139 * r))
             curve(c.at(0.37282383 * r, 0.16905956 * r), c.at(0.16905956 * r, 0.37282383 * r),
                   c.at(0.07491139 * r, 0.63149379 * r))
             curve(c.at(0, 0.86840694 * r), c.at(0, 1.08849296 * r), c.at(0, reach * r))
-        case (nil, true):
+        case (nil, let R?):
             addLine(to: c.at(reach * r, 0))
             curve(c.at(1.0697428 * R, 0), c.at(0.8496568 * R, 0), c.at(0.6127436 * R, 0.0749114 * R))
             addLine(to: c.at(0.6127436 * R, 0.0749114 * R))
             curve(c.at(0.2448578 * R, 0.2088109 * R), c.at(0, 0.5585041 * R), c.at(0, 0.95 * R))
             dot(c.at(0, R))
-        case (let half?, false):
+        case (let R?, nil):
+            let half = R
             addLine(to: c.at(half, 0))
             dot(c.at(R, 0))
             addLine(to: c.at(0.95 * R, 0))
             curve(c.at(0.5585041 * R, 0), c.at(0.2088109 * R, 0.2448578 * R), c.at(0.0749114 * R, 0.6127436 * R))
             curve(c.at(0, 0.8496568 * R), c.at(0, 1.0697428 * R), c.at(0, 1.50991483 * R))
-        case (let half?, true):
+        case (let half?, _?):
+            let R = limit
             // A rectangle with some corners left square records a slightly smaller arc.
             let arc = allRound ? R : 0.93124985 * R
             let handle = arc * (1 - 0.5522847498)
