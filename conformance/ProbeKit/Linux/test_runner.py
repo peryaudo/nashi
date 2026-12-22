@@ -13,6 +13,7 @@ import importlib.machinery
 import importlib.util
 import json
 import os
+from pathlib import Path
 import resource
 import shutil
 import stat
@@ -20,6 +21,7 @@ import subprocess
 import sys
 import tempfile
 import textwrap
+import time
 import tracemalloc
 import unittest
 import unittest.mock
@@ -563,8 +565,30 @@ class Documents(RunnerCase):
         self.tree.probe("Mod/Area/a_hangs", "hang")
         self.tree.probe("Mod/Area/b_fine")
         made = self.tree.new_runner()
-        made.launch_allowance, made.wall_bound = 0.3, 0.2  # limit: the host that never ends runs it out
-        made.run(timeout=0.2).close()  # limit: the host that never ends runs it out
+        made.wall_bound = 0.2  # limit: the host that never ends runs it out
+        hung = []
+
+        def start_host(command, **options):
+            """The launch that hangs gets the short allowance, counted from the moment its host is in the hanging probe."""
+            process = runner.Runner.start_host(command, **options)
+            plan, out = command[-2:]
+            with open(plan) as f:
+                first = next(line.split()[1] for line in f if line.startswith("probe "))
+            made.launch_allowance = HANG_LIMIT
+            if first == "Mod/Area/a_hangs":
+                journal = os.path.join(out, "journal.txt")
+                deadline = time.monotonic() + HANG_LIMIT
+                while process.poll() is None and time.monotonic() < deadline:
+                    if os.path.exists(journal) and "start %s\n" % first in Path(journal).read_text():
+                        break
+                    time.sleep(0.01)
+                made.launch_allowance = 0.3  # limit: the host that never ends runs it out
+                hung.append(first)
+            return process
+
+        made.start_host = start_host
+        made.run(timeout=0.2).close()  # limit: the host that never ends runs it out; other launches wait HANG_LIMIT more
+        self.assertEqual(hung, ["Mod/Area/a_hangs"])
         document = self.tree.document("Mod/Area/a_hangs")
         self.assertEqual(document["status"], "timeout")
         self.assertIn("was killed", document["detail"])
