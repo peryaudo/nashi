@@ -48,3 +48,5 @@ would tell.
 ## Target hit region choices
 
 The target intersects the shape with the gesture frame, uses local coordinates, and evaluates closed contours with the selected fill rule. Group modifiers apply to the individual laid-out members. The oracle has no touch observation for these choices.
+
+- Review finding open, not verified against the oracle: `Sources/SwiftUI/ViewCore.swift`:3129: Redraw of Shape.fill(_:style:) and Shape.stroke(_:style:) when an @Observable property read only inside the shape's path(in:) changes, with no view body reading it.
