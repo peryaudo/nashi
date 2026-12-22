@@ -27,3 +27,8 @@ and an oracle request.
 - The callback's inputs with a nil domain: Nashi evaluates the cell centers, one cell beyond each
   end and parameter 0. `absent_domain` records colors only. The sorted distinct inputs for axes of
   16, 32 and 64 pixels would confirm or refute that set.
+- NaN outputs beyond the ramp with a nil domain: what each extension paints is unrecorded. From the
+  memo, the target evaluates one cell beyond each end and traps on an output that is not finite, so a
+  callback defined only on 0...1 (red sqrt(t), green sqrt(1 - t)) would be expected to trap. It would
+  be settled by samples before, inside and after the ramp of an axial (16, 32)-(48, 32) drawing of
+  that callback, with and without both extensions.
