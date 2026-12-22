@@ -34,6 +34,27 @@ private extension View {
         navigationMaterialAfterContentChange()
         switchFillTransitions()
         collectionLinkText()
+        fittingListIndicator()
+    }
+
+    private static func fittingListIndicator() {
+        mounted(NavigationStack { List { Text("Alder"); Text("Hazel") } }) { host, window in
+            @MainActor func scroll() -> UIScrollView { descendants(host.view, of: UIScrollView.self)[0] }
+            @MainActor func length() -> CGFloat {
+                let marks = scroll().subviews.filter { $0.frame.width == 3 }
+                precondition(marks.count == 1)
+                return marks[0].frame.height
+            }
+            window.layoutIfNeeded()
+            precondition(length() == 7)
+            host.additionalSafeAreaInsets.bottom = 250
+            host.view.setNeedsLayout()
+            window.layoutIfNeeded()
+            let inset = scroll().adjustedContentInset
+            precondition(inset.bottom > 250)
+            // Without a large title the track is padded by the insets, so the content alone has a share.
+            precondition(length() == scroll().contentSize.height - 6)
+        }
     }
 
     private static func mounted<V: View>(_ root: V, check: @MainActor (UIHostingController<V>, UIWindow) -> Void) {

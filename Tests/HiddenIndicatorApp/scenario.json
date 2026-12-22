@@ -1,0 +1,17 @@
+{
+  "version": 1,
+  "project": "MinimalApp.xcodeproj",
+  "target": "MinimalApp",
+  "fixtures": [],
+  "steps": [
+    {"id": "launch", "action": "launch", "wait": {"snapshot": {"fixtures": [], "changed": false}}},
+    {"id": "push", "action": "tap", "element": {"type": "any", "label": "Open detail"}, "point": [0.3, 0.262],
+     "wait": {"snapshot": {"fixtures": [], "changed": true}}},
+    {"id": "touch", "action": "tap", "element": {"type": "staticText", "label": "Plain row"}, "point": [0.3, 0.3],
+     "wait": {"snapshot": {"fixtures": [], "changed": false}}},
+    {"id": "open", "action": "tap", "element": {"type": "button", "label": "Open"}, "point": [0.9, 0.096],
+     "wait": {"snapshot": {"fixtures": [], "changed": true}}},
+    {"id": "close", "action": "tap", "element": {"type": "button", "label": "Close"}, "point": [0.88, 0.115],
+     "wait": {"snapshot": {"fixtures": [], "changed": true}}}
+  ]
+}

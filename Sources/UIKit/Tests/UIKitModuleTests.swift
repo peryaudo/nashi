@@ -4573,6 +4573,63 @@ final class UIKitNavigationTests: XCTestCase {
         XCTAssertTrue(ended.silentSuccess, ended.everything)
     }
 
+    func testIndicatorOfFittingContentTakesItsShareOfTheTrack() throws {
+        let build = try ModuleBuild.made()
+        let source = """
+            import UIKit
+
+            @MainActor func verify() {
+                let window = UIWindow(frame: UIScreen.main.bounds)
+                window.isHidden = false
+                defer { window.isHidden = true }
+                let scroll = UIScrollView(frame: window.bounds)
+                scroll.contentInsetAdjustmentBehavior = .always
+                window.addSubview(scroll)
+                window.layoutIfNeeded()
+
+                func length() -> CGFloat {
+                    let marks = scroll.subviews.filter { $0.frame.width == 3 }
+                    precondition(marks.count == 1)
+                    return marks[0].frame.height
+                }
+                func content(_ height: CGFloat) {
+                    scroll.contentSize = CGSize(width: window.bounds.width, height: height)
+                    scroll.setNeedsLayout()
+                    scroll.layoutIfNeeded()
+                }
+                func scrollAndReturn() {
+                    let rest = scroll.contentOffset
+                    scroll.contentOffset.y = rest.y + 1
+                    scroll.layoutIfNeeded()
+                    scroll.contentOffset = rest
+                    scroll.layoutIfNeeded()
+                }
+                let safe = window.safeAreaInsets
+                let track = window.bounds.height - (max(62, safe.top) + 3) - 65
+                func share(_ height: CGFloat) -> CGFloat {
+                    min(track, height + safe.top + safe.bottom - (safe.top + 3) - 65)
+                }
+
+                scrollAndReturn()
+                precondition(length() == 7)
+                content(120)
+                precondition(length() == 7, "content that fits leaves the frame")
+                scrollAndReturn()
+                precondition(length() == share(120), "a changed offset takes the content's share")
+                content(3000)
+                precondition(length() != share(120), "content that overflows updates at layout")
+                content(150)
+                precondition(length() == share(150), "content that stops overflowing updates at layout")
+            }
+            MainActor.assumeIsolated { verify() }
+            """
+        let (compiled, program) = try build.compile(source, name: "fitting-indicator", with: build.flags)
+        XCTAssertTrue(compiled.silentSuccess, compiled.everything)
+        guard compiled.silentSuccess else { return }
+        let ended = try execute([program.path])
+        XCTAssertTrue(ended.silentSuccess, ended.everything)
+    }
+
     func testDeferredPopPreservesReparentedControllerAndView() throws {
         let build = try ModuleBuild.made()
         let source = """

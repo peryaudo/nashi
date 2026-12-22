@@ -281,34 +281,32 @@ Each as a probe of its own, since the process may end. If it does, only that fac
 
 Indicator length of content that fits
 
-The recorded trees `apps/clean-architecture-swiftui/recorded-trees.json` give hidden vertical indicators of a SwiftUI
-list whose content fits: 7 points high in step `country`, 543 2/3 in `flag` and `close` after a sheet covers the list,
-229 in `search` and 139 in `back` with a search presented. All five end at the lower end of the track. The trees do not
-record the list's content size or insets, so they fix no rule. No golden of this area has content that fits together
-with track padding, and none records an indicator of a list.
+- S29 answered (`indicator_rest_window`, `indicator_rest_detached`). Content that fits gives the vertical indicator the
+  content height plus the adjusted insets, less the track padding at both ends and less 6, at least 7, ending at the
+  lower end of the track. In the full-screen window (padding 62 at both ends) heights 0, 100, 400 and 700 give 7, 66,
+  366 and 666, and height 200 with content insets 100 and 300 gives 566. Detached, height 150 with insets 40 and 90
+  gives 274.
+- S30 answered (`indicator_rest_window`, `indicator_rest_resize`). The frame is taken when the offset changes. A later
+  change of `contentSize` or of the bottom `contentInset` of content that fits leaves the 7-point frame, read at once and
+  after layout.
+- S31 answered in part. A `List` whose rows fit keeps the 7-point frame at first appearance and after its rows grow
+  (`SwiftUI/List/indicator_rows_rest`, `indicator_rows_change`). A changed bottom safe area and a presented search give
+  it the S29 length, with the lower padding the larger of the bottom inset and 62, or the keyboard's inset
+  (`indicator_bottom_inset`, `indicator_search`). `indicator_sheet` keeps 7 points while a sheet covers the list and
+  after dismissal. `indicator_search` also records a second scroll view while the search is presented; its identity is
+  not recorded.
+- The recorded trees `apps/clean-architecture-swiftui/recorded-trees.json` show 229 in step `search` and 139 in `back`,
+  and 543 2/3 in `flag` and `close`, after a sheet opened by a tap in the list, where `indicator_sheet` shows no change.
+  The app `Tests/HiddenIndicatorApp` asks which of the touch and the presented sheet takes the new frame.
 
-- S29. A scroll view whose content fits, at rest, for several content heights: in a full-screen window where the safe
-  area pads the track, and detached with `contentInset` only. The answers to tell apart: the length is content plus
-  adjusted insets less 6, or that less the track padding as well, or content less 6.
-- S30. The same frame after `contentSize` or `contentInset` changes following the first layout, read at once and after
-  another layout: updated at once, at layout, or kept.
-- S31. The indicator of a SwiftUI `List` whose rows fit: at rest after first appearance, after its rows or bottom
-  inset change, and after a layout while a sheet covers it and after dismissal. When the 7-point thumb of the first
-  appearance takes the content's length is the question.
+A list also takes a new frame when its content stops overflowing: step `search` of the app shows the length of the
+filtered content after the unfiltered list overflowed. With a large title and no search the list's track is padded by
+the top inset less the title's 52 points (step `flag` of the app; `indicator_search` before the search).
 
-The probes that ask these, none with a golden yet. Each records the 3-point wide direct subviews of the scroll view
-with its bounds, content size, content and adjusted insets and safe area.
-
-- S29: `UIKit/UIScrollView/indicator_rest_window` (content heights 0, 100, 400, 700 and one with content insets 100 and
-  300) and `indicator_rest_detached`. A view that has not scrolled may have no indicator (S23), so both record it as
-  mounted and again after the offset moved by one point and back.
-- S30: `UIKit/UIScrollView/indicator_rest_resize`, read right after each assignment and after another layout.
-- S31: in `SwiftUI/List`, `indicator_rows_rest` (1, 3 and 6 rows), `indicator_rows_change` (1 to 3),
-  `indicator_bottom_inset`, `indicator_search` and `indicator_sheet` (large title). The bottom inset is changed through
-  `UIViewController.additionalSafeAreaInsets` of the hosting controller, in place of `safeAreaInset(edge:)`, which the
-  target does not declare. The search is presented by making its field first responder.
-
-The holdout samples the rest of S29 and the row change of S31 with other inputs.
+Not probed, and settled by the inputs named: the horizontal indicator of fitting content with track padding (a detached
+or windowed view with fitting width and horizontal safe-area padding), where the model applies the vertical rule; and a
+plain scroll view whose content starts or stops overflowing without an offset change (the S30 steps with heights above
+and below the viewport), where the model takes a new frame at layout.
 
 ## Notes for the probes
 

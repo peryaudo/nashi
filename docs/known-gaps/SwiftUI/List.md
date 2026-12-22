@@ -231,3 +231,17 @@ rows of its empty list, or its first toolbar button. In the other cases listed u
 [Not probed](../../spec/SwiftUI/SearchableField.md#not-probed) the target keeps the larger image, and what iOS shows is open: an inline-title
 or pushed screen, rows or a button that disappear and come back, several buttons arriving at once, a push under a shared field, and rows or
 content that change while the screen is covered. The overlay controls are not affected by this repair; their state is given above.
+
+## The indicator of rows that fit
+
+Item `UIKit/HiddenIndicatorLength` (memo `docs/spec/UIKit/UIScrollView.md`, S31). The public `SwiftUI/List` judge
+reports 61/67. Beside the four scrolling probes above, two fail:
+
+| Public probe | What differs or is waited for |
+|---|---|
+| `indicator_search` | While the search is presented the oracle's hosting view holds two scroll views, the target's one. The second one's class, frame and content are not recorded, so none is made up. Every other record agrees. |
+| `indicator_sheet` | The probe names `NavigationBarItem.TitleDisplayMode` through `navigationBarTitleDisplayMode(.large)`, which the target does not declare. |
+
+A sheet opened by a tap in the list gives the covered list's indicator a new frame in the app's recorded trees (step
+`flag`), where `indicator_sheet` records none; the target gives 7 points until the recording of
+`Tests/HiddenIndicatorApp` tells which event does it.

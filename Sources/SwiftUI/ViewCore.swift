@@ -2663,6 +2663,9 @@ extension Section: LayoutView where Parent: View, Content: View, Footer: View {
     var updating = false
     var indicatorFrame: CGRect?
     var usesScreenIndicatorClearance = false
+    /// The part of the top inset that is a large title, which the indicator's track does not leave free.
+    var collapsibleTitle: CGFloat = 0
+    private var indicatorLayout: (top: CGFloat, bottom: CGFloat, height: CGFloat, overflows: Bool)?
     var preferenceOrder: [ObjectIdentifier] = []
     var mountedRowOrder: [ObjectIdentifier] = []
     var backingFrames: [ObjectIdentifier: CGRect] = [:]
@@ -2676,6 +2679,8 @@ extension Section: LayoutView where Parent: View, Content: View, Footer: View {
     var presentsSearch = false
 
     override var adjustedContentInset: UIEdgeInsets { insets }
+    // S31: the recorded lists have no content inset, so their safe area is the adjusted inset.
+    override var safeAreaInsets: UIEdgeInsets { insets }
 
     override var contentOffset: CGPoint {
         get { bounds.origin }
@@ -2695,16 +2700,38 @@ extension Section: LayoutView where Parent: View, Content: View, Footer: View {
 
     var indicatorBottomExclusion: CGFloat {
         // The screen's lower scroll-indicator exclusion is 62 points, including
-        // the safe-area inset of 34 points. UIKit/UIScrollView memo S23.
-        insets.bottom + (insets.bottom > 0 && usesScreenIndicatorClearance ? 28 : 0)
+        // the safe-area inset of 34 points. UIKit/UIScrollView memo S23, S31.
+        insets.bottom > 0 && usesScreenIndicatorClearance ? max(insets.bottom, 62) : insets.bottom
+    }
+
+    private var contentOverflows: Bool { contentSize.height + insets.top + insets.bottom > bounds.height }
+
+    /// S31: a list's indicator takes a new frame when its track changes or its content stops overflowing,
+    /// besides when the offset changes. A change of content that fits leaves it.
+    func reviseIndicator() {
+        let now = (top: insets.top - collapsibleTitle, bottom: indicatorBottomExclusion,
+                   height: bounds.height, overflows: contentOverflows)
+        let last = indicatorLayout
+        indicatorLayout = now
+        if let last, last.top != now.top || last.bottom != now.bottom || last.height != now.height
+            || last.overflows && !now.overflows {
+            updateIndicator(for: contentOffset)
+        }
     }
 
     fileprivate func updateIndicator(for offset: CGPoint) {
         let total = contentSize.height + insets.top + insets.bottom
         let track = max(0, bounds.height - insets.top - indicatorBottomExclusion - 6)
         let overflow = total - bounds.height
-        guard overflow > 0 else { indicatorFrame = nil; return }
         let scale = UIScreen.main.scale
+        guard overflow > 0 else {
+            // S29: fitting content has its share of the track; before the first layout the list has none.
+            guard indicatorLayout != nil else { indicatorFrame = nil; return }
+            let length = max(7, total - (insets.top - collapsibleTitle) - indicatorBottomExclusion - 6)
+            indicatorFrame = CGRect(x: bounds.width - 6,
+                y: bounds.height - indicatorBottomExclusion - 3 - length, width: 3, height: length)
+            return
+        }
         let length = max(36, (track * bounds.height / total * scale).rounded() / scale)
         let progress = min(1, max(0, (offset.y + insets.top) / overflow))
         let position = ((insets.top + 3 + (track - length) * progress) * scale).rounded() / scale
@@ -3179,6 +3206,8 @@ internal nonisolated struct ListLayoutView<Content: View>: View, LayoutView {
                 scroll.refreshPresentation.view.removeFromSuperview()
                 scroll.refreshControl = nil
             }
+            scroll.collapsibleTitle = !presentsSearch && engine.navigationRegion?.hasLargeTitle == true ? 52 : 0
+            scroll.reviseIndicator()
             // A searchable large-title list has a collapsible 52-point title track.
             // The resting indicator has the track's length less its two 3-point margins.
             let titleTrack: CGFloat = engine.navigationScreen?.search != nil && engine.navigationRegion?.hasLargeTitle == true ? 52 : 0

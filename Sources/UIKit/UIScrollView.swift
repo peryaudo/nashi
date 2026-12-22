@@ -66,9 +66,17 @@ open class UIScrollView: UIView {
             guard alignedOffset != contentOffset else { return }
             bounds.origin = alignedOffset
             ensureIndicatorViews()
+            layoutIndicators()
         }
     }
     private var indicatorViews: [ScrollIndicatorView] = []
+    /// What the indicator frames were last computed from, apart from the content and its insets.
+    private var indicatorLayout: (bounds: CGRect, top: CGFloat, bottom: CGFloat, overflows: Bool)?
+    private var contentOverflows: Bool {
+        let inset = adjustedContentInset
+        return contentSize.width + inset.left + inset.right > bounds.width
+            || contentSize.height + inset.top + inset.bottom > bounds.height
+    }
     internal private(set) var indicatorTopPadding: CGFloat = 0
     internal private(set) var indicatorBottomPadding: CGFloat = 0
 
@@ -162,12 +170,16 @@ open class UIScrollView: UIView {
         super.layoutSubviews()
         retainSafeAreaInsets()
         let offset = constrainedOffset(contentOffset)
-        if offset != contentOffset { layer.bounds.origin = offset }
+        let clamped = offset != contentOffset
+        if clamped { layer.bounds.origin = offset }
         if (indicatorTopPadding > 0 || indicatorBottomPadding > 0)
             && (contentSize.width > bounds.width || contentSize.height > bounds.height) {
             ensureIndicatorViews()
         }
-        layoutIndicators()
+        // S30: content that fits, before and after, keeps the frames it has.
+        let kept = indicatorLayout.map { $0.bounds == bounds && $0.top == indicatorTopPadding
+            && $0.bottom == indicatorBottomPadding && !$0.overflows } ?? false
+        if clamped || !kept || contentOverflows { layoutIndicators() }
     }
 
     private func layoutIndicators() {
@@ -179,6 +191,7 @@ open class UIScrollView: UIView {
               contentSize.width.isFinite, contentSize.height.isFinite,
               inset.top.isFinite, inset.left.isFinite, inset.bottom.isFinite, inset.right.isFinite else { return }
 
+        indicatorLayout = (bounds, indicatorTopPadding, indicatorBottomPadding, contentOverflows)
         let scale = UIScreen.main.scale
         let bottomPadding = indicatorBottomPadding
         func align(_ value: CGFloat) -> CGFloat {
@@ -197,7 +210,8 @@ open class UIScrollView: UIView {
             let distance = max(0, total - viewport)
             if total < viewport {
                 let minimumLength: CGFloat = 7
-                let length = max(minimumLength, min(track, total - 6))
+                // S29: the content's share of the track; the track's margins come off its length.
+                let length = max(minimumLength, min(track, total - trackStart - trackEnd))
                 let position = min(viewport - trackEnd - length, trackStart + track - minimumLength)
                 return (align(offset + position), align(length))
             }
