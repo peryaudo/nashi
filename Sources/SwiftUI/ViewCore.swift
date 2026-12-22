@@ -1366,6 +1366,26 @@ private struct SafeArea {
     // The client of a session is there from the first settled mount on, for every host.
     private static var accessibilityClientAttached = false
     private static var enginesBeforeClient: [WeakEngine] = []
+    // Set until the turn after the host's content is installed.
+    private var holdsAccessibilityWrites = true
+    private var releaseScheduled = false
+    fileprivate func holdAccessibilityWrites() {
+        guard Self.accessibilityClientAttached else { return }
+        holdsAccessibilityWrites = true
+        invalidate()
+    }
+    private func releaseAccessibilityWrites() {
+        guard Self.accessibilityClientAttached, holdsAccessibilityWrites, !releaseScheduled, host?.window != nil else { return }
+        releaseScheduled = true
+        RunLoop.main.perform { [weak self] in
+            MainActor.assumeIsolated {
+                guard let self else { return }
+                self.releaseScheduled = false
+                self.holdsAccessibilityWrites = false
+                self.invalidate()
+            }
+        }
+    }
     private func attachAccessibilityClient() {
         guard !Self.accessibilityClientAttached, host?.window != nil, nashiServesAccessibility() else { return }
         Self.enginesBeforeClient.append(WeakEngine(self))
@@ -1373,7 +1393,10 @@ private struct SafeArea {
         RunLoop.main.perform {
             MainActor.assumeIsolated {
                 Self.accessibilityClientAttached = true
-                for engine in Self.enginesBeforeClient { engine.value?.invalidate() }
+                for engine in Self.enginesBeforeClient {
+                    engine.value?.holdsAccessibilityWrites = false
+                    engine.value?.invalidate()
+                }
                 Self.enginesBeforeClient.removeAll()
             }
         }
@@ -1381,10 +1404,12 @@ private struct SafeArea {
     func rootEnvironment(mounted: Bool = false) -> EnvironmentValues {
         if var environment = inheritedEnvironment {
             environment.servesAccessibilityClient = Self.accessibilityClientAttached
+            environment.holdsAccessibilityWrites = Self.accessibilityClientAttached && holdsAccessibilityWrites
             return environment
         }
         var environment = EnvironmentValues()
         environment.servesAccessibilityClient = Self.accessibilityClientAttached
+        environment.holdsAccessibilityWrites = Self.accessibilityClientAttached && holdsAccessibilityWrites
         if mounted || host?.window != nil { environment.locale = .current }
         return environment
     }
@@ -1450,6 +1475,7 @@ private struct SafeArea {
             }
         } while renderRequested && passes < passBudget
         if renderRequested { invalidate() }
+        releaseAccessibilityWrites()
         attachAccessibilityClient()
     }
 
@@ -4164,6 +4190,23 @@ private func nashiMakeHostedNavigationController(_ bar: UINavigationBar) -> UINa
     var lastRenderedPath = NavigationPath()
     let searchView = NavigationSearchRegion(frame: .zero)
     var presentedPathCount = 0
+    // A screen reads the app's accessibility writes until the turn after it is installed.
+    private var installedScreens: Set<AnyHashable> = []
+    private var newScreens: Set<AnyHashable> = []
+
+    func holdsAccessibilityWrites(of key: AnyHashable, environment: EnvironmentValues, engine: ViewEngine) -> Bool {
+        if installedScreens.insert(key).inserted && environment.servesAccessibilityClient {
+            newScreens.insert(key)
+            RunLoop.main.perform { [weak self, weak engine] in
+                MainActor.assumeIsolated {
+                    self?.newScreens.removeAll()
+                    engine?.invalidate()
+                }
+            }
+        }
+        return newScreens.contains(key)
+    }
+    func forgetScreens(except keys: [AnyHashable]) { installedScreens.formIntersection(keys) }
 
     func activate(_ target: NavigationTarget) {
         switch target {
@@ -4365,7 +4408,9 @@ internal nonisolated struct NavigationStackView<Root: View>: View, LayoutView {
             screen.isVisible = screens.count == 1 + mount.path.count + mount.pushed.count || (!mount.didInstall && screens.count == 1)
             engine.navigationScreen = screen
             let childNode = node.child(key)
-            let layout = engine.build(view, node: childNode, environment: environment, revision: revision)
+            var screenEnvironment = environment
+            if mount.holdsAccessibilityWrites(of: key, environment: environment, engine: engine) { screenEnvironment.holdsAccessibilityWrites = true }
+            let layout = engine.build(view, node: childNode, environment: screenEnvironment, revision: revision)
             let bodyRevision = childNode.navigationBodyRevision
             if let previous = mount.screenRevisions[key], previous != bodyRevision { mount.preferences.removeValue(forKey: key) }
             mount.screenRevisions[key] = bodyRevision
@@ -4417,6 +4462,7 @@ internal nonisolated struct NavigationStackView<Root: View>: View, LayoutView {
             // get controllers until the missing registration becomes available (T2).
             if registration == nil { break }
         }
+        mount.forgetScreens(except: screenKeys)
         mount.destinations = currentDestinations
         mount.presentedPathCount = currentDestinations.count
         if resolvingScreen == nil {
@@ -4766,7 +4812,10 @@ internal nonisolated struct SheetView<Presenter: View, Content: View>: View, Lay
                     let mount = SheetMount(content: AnyView(content()), environment: environment, revision: revision)
                     node.sheet = mount
                     node.removal = { [weak mount] in mount?.controller.dismiss(animated: false) }
-                    engine.enqueueUpdate { owner.present(mount.controller, animated: false) }
+                    engine.enqueueUpdate {
+                        owner.present(mount.controller, animated: false)
+                        engine.holdAccessibilityWrites()
+                    }
                 }
             } else if let mount = node.sheet, !mount.dismissing {
                 mount.dismissing = true
@@ -4785,6 +4834,7 @@ internal nonisolated struct SheetView<Presenter: View, Content: View>: View, Lay
                             mount.engine.render(host.root, in: rect)
                         }
                         for action in mount.engine.root.transferNavigationAppearance() { action() }
+                        engine.holdAccessibilityWrites()
                         engine.invalidate()
                     }
                 }

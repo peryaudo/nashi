@@ -297,11 +297,16 @@ private final class EnvironmentEntry<Value>: StoredEnvironmentValue {
 public struct EnvironmentValues: CustomStringConvertible {
     private var values: [ObjectIdentifier: any StoredEnvironmentValue] = [:]
     public init() {}
-    // docs/spec/SwiftUI/Sheet.md, "Under an accessibility client": the app's write wins over the client.
+    // docs/spec/SwiftUI/Sheet.md, "Under an accessibility client": the client's value wins over the
+    // app's write, except in the update that installs the content reading it.
     internal var servesAccessibilityClient = false
+    internal var holdsAccessibilityWrites = false
     private var writtenAccessibilityEnabled: Bool?
     public var accessibilityEnabled: Bool {
-        get { writtenAccessibilityEnabled ?? servesAccessibilityClient }
+        get {
+            if servesAccessibilityClient && !holdsAccessibilityWrites { return true }
+            return writtenAccessibilityEnabled ?? servesAccessibilityClient
+        }
         set { writtenAccessibilityEnabled = newValue }
     }
     public var colorScheme: ColorScheme = .light
@@ -324,6 +329,7 @@ public struct EnvironmentValues: CustomStringConvertible {
     internal func sameAssignments(as other: Self, structural: Bool) -> Bool {
         guard isEnabled == other.isEnabled, accessibilityEnabled == other.accessibilityEnabled, colorScheme == other.colorScheme,
               servesAccessibilityClient == other.servesAccessibilityClient,
+              holdsAccessibilityWrites == other.holdsAccessibilityWrites,
               layoutDirection == other.layoutDirection, locale == other.locale, sizeCategory == other.sizeCategory,
               font == other.font, multilineTextAlignment == other.multilineTextAlignment,
               values.count == other.values.count else { return false }

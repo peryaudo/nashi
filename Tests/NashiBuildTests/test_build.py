@@ -2399,10 +2399,50 @@ precondition(germanSize.width > englishSize.width)
             session = command("run", "accessibility-client", "--wait").strip()
             log = (Path(scratch) / ".nashi/sessions" / session / "output.log").read_text()
             lines = [line for line in log.splitlines() if line.startswith("reading ")]
-            # The mount's two readers appear in either order; everything after them is in sequence.
+            # The mount's two readers appear in either order; the unwritten views after them are in sequence.
             self.assertEqual(sorted(lines[:2]), ["reading root appear false", "reading written appear false"], log)
-            self.assertEqual(lines[2:], ["reading root change true", "reading pushed appear true",
-                                         "reading sheet appear true"], log)
+            self.assertEqual([line for line in lines[2:] if " written " not in line],
+                             ["reading root change true", "reading pushed appear true", "reading sheet appear true"], log)
+            # The client's value wins over the write; the sheet's presentation reads the write once more.
+            self.assertEqual([line for line in lines[2:] if " written " in line],
+                             ["reading written change true", "reading written change false"], log)
+
+    def test_swiftui_written_accessibility(self):
+        with tempfile.TemporaryDirectory(prefix="nashi-written-accessibility-") as scratch:
+            executable = Path(scratch) / "written-accessibility"
+            flags = json.loads((REPOSITORY / ".build/nashi-target/flags.json").read_bytes())
+            compiled = subprocess.run(
+                [flags["swiftc"], "-target", flags["triple"], "-swift-version", "6",
+                 "-parse-as-library", *flags["swiftc_flags"],
+                 str(HERE / "SwiftUIWrittenAccessibility.swift"),
+                 *flags["link_flags"], "-o", str(executable)],
+                capture_output=True, text=True, timeout=120)
+            self.assertEqual(compiled.returncode, 0, compiled.stderr)
+            environment = dict(os.environ,
+                               NASHI_SYSTEM_FONT_REGULAR=str(REPOSITORY / "conformance/fonts/LiberationSans-Regular.ttf"),
+                               NASHI_SYSTEM_FONT_BOLD=str(REPOSITORY / "conformance/fonts/LiberationSans-Bold.ttf"))
+
+            def command(*args):
+                result = subprocess.run([REPOSITORY / "nashi", *args], cwd=scratch, env=environment,
+                                        capture_output=True, text=True, timeout=30)
+                self.assertEqual(result.returncode, 0, result.stderr)
+                return result.stdout
+
+            command("install", "written-accessibility", executable)
+            session = command("run", "written-accessibility", "--wait").strip()
+            log = (Path(scratch) / ".nashi/sessions" / session / "output.log").read_text()
+            lines = [line for line in log.splitlines() if line.startswith("reading ")]
+            def readings(name):
+                prefix = f"reading {name} "
+                return [line.removeprefix(prefix) for line in lines if line.startswith(prefix)]
+
+            # Installed content reads the write once; the client's value then wins over it.
+            # A presentation and a dismissal of a sheet install the presenter's content again.
+            self.assertEqual(readings("root"), ["appear false", "change true", "appear true",
+                                                "change false", "change true", "change false", "change true"], log)
+            self.assertEqual(readings("pushed"), ["appear false", "change true"], log)
+            self.assertEqual(readings("sheet"), ["appear false", "change true"], log)
+            self.assertEqual(readings("copy"), ["Optional(false)"], log)
 
     def test_swiftui_launch_order(self):
         with tempfile.TemporaryDirectory(prefix="nashi-launch-order-") as scratch:

@@ -192,15 +192,28 @@ Limits of the observation, none of which a probe can remove:
 
 ## Under an accessibility client
 
-The scenario runner is an accessibility client. `Tests/SheetAccessibilityApp/recorded-trees.json`, the oracle's recording of that app under it, logs the value as follows:
+The scenario runner is an accessibility client. `Tests/SheetAccessibilityApp/recorded-trees.json`, the oracle's recording of that app under it, logs the value as follows. The app starts on a root
+below `environment(\.accessibilityEnabled, false)`, with a reader outside that write, and then swaps in a root that writes nothing.
 
-- the root view appears with false and then changes to true, during the launch;
-- a pushed view appears with true, and the root appears again with true after the pop;
-- a sheet's content appears with true.
+- The reader outside the write appears with false and changes to true, during the launch; so does the root below the write.
+- A view pushed below the write appears with false and changes to true. The root appears with true after the pop.
+- The content of a sheet presented from below the write appears with false, a copy of the value into `@State` in its `onAppear` is false and stays false, and the content then changes to true.
+- When that sheet is presented, and again when it is dismissed, the presenter below the write changes to false and back to true.
+- Below the root that writes nothing, the root, a pushed view and a sheet's content appear with true.
 
-So the client turns the value on for every view, and reading the window's elements from inside the app (the probes) does not. This accounts for the switch that is on in the sheet of the step `flag` in [trees].
-The target takes a session for that client: a host's first mount reads the default false, and every host reads true from the next turn of the run loop on. A value the app writes wins over it. The unit test
-`test_swiftui_accessibility_client` checks this.
+So of the two candidate rules, the client's value wins over a write; the log does not show a sheet failing to take the presenter's value. The written value is read only by content being installed, and
+again by a sheet's presenter at the presentation and the dismissal. Reading the window's elements from inside the app (the probes) does not turn the value on.
+
+The target takes a session for that client: a host's first mount reads the default false, and every host reads the client's true from the next turn of the run loop on, whatever the app wrote. A host's
+first mount, a newly installed navigation screen, and a sheet's presenter at the presentation and the dismissal read what the app wrote until the next turn. The unit tests
+`test_swiftui_accessibility_client` and `test_swiftui_written_accessibility` check this. The target's lines for the recorded app are the recorded ones; the order of lines from different views at the
+launch and at a presentation differs.
+
+Not probed, with the input that would settle each:
+
+- The covered screens of a presenter at a presentation or dismissal (the target's read the write as the visible one does): a sheet presented from a pushed view, with a reader on the root.
+- Other content installed later, such as a branch of an `if` or a list row (the target's reads the client's value at once): each inserted below the write, logging its appearance.
+- A write of true without a client's change, and several hosting controllers: the same log under each.
 
 ## Evaluations at installation
 

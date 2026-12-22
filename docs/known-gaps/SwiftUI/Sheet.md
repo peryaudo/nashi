@@ -43,15 +43,16 @@ At most the probes of the first review round cover these. Such probes may fail o
 
 Of `tools/app-scenario clean-architecture-swiftui`, `country` matches, `back` is in [Searchable](Searchable.md#the-first-apps-later-steps), and these remain:
 
-- `flag`: the last switch of the sheet's environment-override panel is on in the recording, bound to `EnvironmentValues.accessibilityEnabled`. The target now turns that value on in a session
-  ([memo](../../spec/SwiftUI/Sheet.md#under-an-accessibility-client)); the app's scenario has not been compared again.
+- `flag`: the last switch of the sheet's environment-override panel is on in the recording, bound to a copy of `EnvironmentValues.accessibilityEnabled` made in `onAppear` around a `NavigationStack`.
+  The app's scenario has not been compared again
+  ([memo](../../spec/SwiftUI/Sheet.md#under-an-accessibility-client)).
 - `flag` and `close`: the pushed list's hidden scroll indicator records frame y = 265.333333, height 543.666667 once the
   sheet has been up; the target keeps y = 802, height 7. No rule for this length is established.
 
 ## Accessibility probes
 
 `Tests/SheetAccessibilityApp` has no `Package.swift`, which workers may not create, so `tools/app-scenario --source-directory` cannot run it (`nashi run` needs the manifest). Its logged lines were compared by hand
-through `nashi install` and `nashi run`, and matched the recording at every step. Its trees have not been compared.
+through `nashi install` and `nashi run`: the lines match the recording, in another order between views at the launch and at a presentation. Its trees have not been compared.
 
 The three `accessibility_*` probes pass. Not established, and named in [the memo](../../spec/SwiftUI/Sheet.md#evaluations-at-installation): which views a stack's or a sheet's installation evaluates again. The
 target does so for a view that stores `@State`; a view that stores only other dynamic properties is not recorded.
@@ -59,4 +60,4 @@ target does so for a view that stores `@State`; a view that stores only other dy
 ## Resolved quarantine
 
 - The former `navigation_bar_content` probe was quarantined because three oracle runs disagreed. The earlier oracle result records disagreement without individual run records, so it does not identify which fields varied. `tools/conform --discard` removed the quarantined source and its quarantine line. The replacement `navigation_bar_geometry` has a stable oracle golden for the toolbar-only geometry and settled presentation and dismissal state. The oracle answers are in the memo. The subsequent `make conform FILTER=SwiftUI/Sheet` reported 12/12 PASS, including the replacement, with no quarantined sheet probe.
-- Review finding open, not verified against the oracle: `docs/spec/SwiftUI/Sheet.md`:161: Under an accessibility client, not verified against the oracle: `EnvironmentValues.accessibilityEnabled` after the app writes it (`environment(\.accessibilityEnabled, false)`), in a sheet presented at launch, in several hosting controllers, in a new `EnvironmentValues()`, and when a client attaches or leaves later.
+- Under an accessibility client, not verified against the oracle: `EnvironmentValues.accessibilityEnabled` in a sheet presented at launch, in several hosting controllers, in a new `EnvironmentValues()`, and when a client attaches or leaves later.
