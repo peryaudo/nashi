@@ -1,0 +1,13 @@
+{
+  "probe": "UIKit/UIImage/thumbnail_negative_width",
+  "records": [
+    {
+      "key": "thumbnail",
+      "kind": "value",
+      "value": null
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ec3f358c4cbe2b781fb319d87bf996beba9a0e5a5b8c9da61e74f182ff6ff3f8"
+}

@@ -1,0 +1,18 @@
+{
+  "probe": "UIKit/UIImage/hazel_marten_harbor",
+  "records": [
+    {
+      "key": "short",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "word",
+      "kind": "value",
+      "value": null
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "fffb421161c7ef33c8cc5e05c24b2d83e0e87748f3cd46c3012a05ed92f883ff"
+}

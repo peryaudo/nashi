@@ -1,0 +1,33 @@
+{
+  "probe": "UIKit/UIImage/by_preparing_for_display",
+  "records": [
+    {
+      "key": "finished",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "nil",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "size",
+      "kind": "value",
+      "value": [12.0, 20.0]
+    },
+    {
+      "key": "scale",
+      "kind": "value",
+      "value": 2.0
+    },
+    {
+      "key": "orientation",
+      "kind": "value",
+      "value": 3
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "6722f10930ab0dae473836b0b7ffa1b0304d9f1e40d540c84c3d8e1aae845f1e"
+}

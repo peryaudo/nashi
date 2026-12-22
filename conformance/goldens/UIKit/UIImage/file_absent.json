@@ -1,0 +1,23 @@
+{
+  "probe": "UIKit/UIImage/file_absent",
+  "records": [
+    {
+      "key": "missing",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "directory",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "emptyPath",
+      "kind": "value",
+      "value": null
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "0d6a82ee8a3f9776e7fc5a8dfc7691ef26c7647c0f07b229e123d9603f1e2acb"
+}

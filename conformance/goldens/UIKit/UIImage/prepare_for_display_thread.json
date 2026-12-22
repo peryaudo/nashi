@@ -1,0 +1,43 @@
+{
+  "probe": "UIKit/UIImage/prepare_for_display_thread",
+  "records": [
+    {
+      "key": "called",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "onMainThread",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "afterReturn",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "nil",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "size",
+      "kind": "value",
+      "value": [20.0, 12.0]
+    },
+    {
+      "key": "scale",
+      "kind": "value",
+      "value": 2.0
+    },
+    {
+      "key": "orientation",
+      "kind": "value",
+      "value": 0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "65f8def68a266efb8dcec28de2f5cf66d51e4ccad4ccdc3e64275ab76f01c935"
+}

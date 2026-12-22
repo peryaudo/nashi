@@ -1,0 +1,24 @@
+{
+  "probe": "UIKit/UIImage/thumbnail_zero_width",
+  "records": [
+    {
+      "key": "thumbnail",
+      "kind": "value",
+      "value": {
+        "alpha": 1,
+        "bitmap": 1,
+        "bits": 8,
+        "model": 1,
+        "orientation": 0,
+        "pixelBits": 32,
+        "pixels": [12, 7],
+        "scale": 1.0,
+        "size": [12.0, 7.0],
+        "space": "kCGColorSpaceSRGB"
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "3e96ddc06224a830abab584b030d985a0dd986cc7cd7f98d3125a9b4397dda97"
+}

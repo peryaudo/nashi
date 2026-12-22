@@ -1,0 +1,13 @@
+{
+  "probe": "UIKit/UIImage/thumbnail_zero_size",
+  "records": [
+    {
+      "key": "thumbnail",
+      "kind": "value",
+      "value": null
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "52ba21e6464a1aad2162df5aba0f573dcdd22016b4e33f4a1847ea0da5d61709"
+}

@@ -1,0 +1,29 @@
+{
+  "probe": "UIKit/UIImage/file_damaged_png",
+  "records": [
+    {
+      "key": "cut",
+      "kind": "value",
+      "value": {
+        "alpha": 5,
+        "bitmap": 5,
+        "bits": 8,
+        "model": 1,
+        "orientation": 0,
+        "pixelBits": 32,
+        "pixels": [40, 24],
+        "scale": 1.0,
+        "size": [40.0, 24.0],
+        "space": "kCGColorSpaceSRGB"
+      }
+    },
+    {
+      "key": "header",
+      "kind": "value",
+      "value": null
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "4a6507d97d7cd0b8f78e2943e14106ea23938d89c4ef1e41c3cd639773761f1d"
+}

@@ -1,0 +1,18 @@
+{
+  "probe": "UIKit/UIImage/file_damaged_jpeg",
+  "records": [
+    {
+      "key": "cut",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "header",
+      "kind": "value",
+      "value": null
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "aae9447f37bdeac0db4a0eb9e5245951fa073eba6bf59077f2db9b386d0203ee"
+}

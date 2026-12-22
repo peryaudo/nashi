@@ -1,0 +1,38 @@
+{
+  "probe": "UIKit/UIImage/file_jpeg_exif_orientation",
+  "records": [
+    {
+      "key": "image",
+      "kind": "value",
+      "value": {
+        "alpha": 5,
+        "bitmap": 5,
+        "bits": 8,
+        "model": 1,
+        "orientation": 3,
+        "pixelBits": 32,
+        "pixels": [24, 16],
+        "scale": 1.0,
+        "size": [16.0, 24.0],
+        "space": "kCGColorSpaceSRGB"
+      }
+    },
+    {
+      "key": "image samples",
+      "kind": "sample",
+      "value": [
+        [0.819608, 0.235294, 0.078431, 1.0],
+        [0.117647, 0.705882, 0.352941, 1.0],
+        [0.156863, 0.27451, 0.862745, 1.0],
+        [0.709804, 0.392157, 0.082353, 1.0],
+        [0.819608, 0.235294, 0.078431, 1.0],
+        [0.117647, 0.705882, 0.352941, 1.0],
+        [0.156863, 0.27451, 0.862745, 1.0],
+        [0.709804, 0.392157, 0.082353, 1.0]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8438c300ba10dddc01d9d2a50bff36bbf55222c8c228e4eb6a6b74a3b0ec04a8"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "UIKit/UIImage/cobalt_vole_thimble",
+  "records": [
+    {
+      "key": "thumbnail",
+      "kind": "value",
+      "value": null
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1ab13369e446250295646ab2e24cb2c39b230697495561d7125c5a4a0579eadd"
+}
