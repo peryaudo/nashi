@@ -474,6 +474,10 @@ Remaining questions beyond the observations above; each point names inputs that 
 - **Taps at edges.** Whether an interpolated tile takes its neighbors across the seam or clamps at
   the image edge. Input: a two-pixel black and white tile enlarged by 16 under `default` with
   `byTiling: true`, recorded as a whole row.
+- **Unnamed blend modes.** Whether an image drawn after `setBlendMode` with the raw value -1, 28 or
+  1000 composites as under `normal`, as `CoreGraphics/BlendModes/invalid_mode_*` record for other
+  drawing. Inputs: an opaque and a translucent image over an opaque and a translucent backdrop,
+  sampled inside and outside the rectangle.
 - **Edges.** The coverage of an image's outer edge at fractional positions and under rotation, the pixel
   chosen on a boundary between source pixels, seams between tiles, and the effect of
   `setShouldAntialias(_:)`. `G1` enlarged by 8 at x offsets of 1/8, recorded as whole rows.

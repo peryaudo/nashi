@@ -39,4 +39,5 @@ the spec memo.
   `copy` (`CoreGraphics/BlendModes`); images draw under all named modes.
 - Drawing an image under a blend mode with an unnamed raw value. The
   `CoreGraphics/BlendModes` goldens `invalid_mode_*` record drawing as normal,
-  but none of this area draws an image under one.
+  but none of this area draws an image under one. Open, not verified against the
+  oracle (ADR-0276); the inputs are under "Not probed" in the spec memo.
