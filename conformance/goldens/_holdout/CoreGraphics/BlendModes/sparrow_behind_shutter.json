@@ -1,0 +1,128 @@
+{
+  "probe": "CoreGraphics/BlendModes/sparrow_behind_shutter",
+  "records": [
+    {
+      "key": "lighten pixel 10 110 50 153 destination 40 tiled",
+      "kind": "sample",
+      "value": [0.4, 0.6]
+    },
+    {
+      "key": "lighten pixel 10 110 50 153 destination 40 single",
+      "kind": "sample",
+      "value": [0.4, 0.423529]
+    },
+    {
+      "key": "lighten pixel 10 110 50 153 destination 90 tiled",
+      "kind": "sample",
+      "value": [0.901961, 0.6]
+    },
+    {
+      "key": "lighten pixel 10 110 50 153 destination 90 single",
+      "kind": "sample",
+      "value": [0.901961, 0.901961]
+    },
+    {
+      "key": "sourceIn pixel 10 110 50 153 destination 40 tiled",
+      "kind": "sample",
+      "value": [0.4, 0.6]
+    },
+    {
+      "key": "sourceIn pixel 10 110 50 153 destination 40 single",
+      "kind": "sample",
+      "value": [0.4, 0.6]
+    },
+    {
+      "key": "sourceIn pixel 10 110 50 153 destination 90 tiled",
+      "kind": "sample",
+      "value": [0.901961, 0.6]
+    },
+    {
+      "key": "sourceIn pixel 10 110 50 153 destination 90 single",
+      "kind": "sample",
+      "value": [0.901961, 0.6]
+    },
+    {
+      "key": "color pixel 10 110 50 153 destination 40 tiled",
+      "kind": "sample",
+      "value": [0.4, 0.6]
+    },
+    {
+      "key": "color pixel 10 110 50 153 destination 40 single",
+      "kind": "sample",
+      "value": [0.4, 0.423529]
+    },
+    {
+      "key": "color pixel 10 110 50 153 destination 90 tiled",
+      "kind": "sample",
+      "value": [0.901961, 0.6]
+    },
+    {
+      "key": "color pixel 10 110 50 153 destination 90 single",
+      "kind": "sample",
+      "value": [0.901961, 0.901961]
+    },
+    {
+      "key": "lighten pixel 140 20 90 179 destination 40 tiled",
+      "kind": "sample",
+      "value": [0.4, 0.701961]
+    },
+    {
+      "key": "lighten pixel 140 20 90 179 destination 40 single",
+      "kind": "sample",
+      "value": [0.4, 0.729412]
+    },
+    {
+      "key": "lighten pixel 140 20 90 179 destination 90 tiled",
+      "kind": "sample",
+      "value": [0.901961, 0.701961]
+    },
+    {
+      "key": "lighten pixel 140 20 90 179 destination 90 single",
+      "kind": "sample",
+      "value": [0.901961, 0.952941]
+    },
+    {
+      "key": "sourceIn pixel 140 20 90 179 destination 40 tiled",
+      "kind": "sample",
+      "value": [0.4, 0.701961]
+    },
+    {
+      "key": "sourceIn pixel 140 20 90 179 destination 40 single",
+      "kind": "sample",
+      "value": [0.4, 0.701961]
+    },
+    {
+      "key": "sourceIn pixel 140 20 90 179 destination 90 tiled",
+      "kind": "sample",
+      "value": [0.901961, 0.701961]
+    },
+    {
+      "key": "sourceIn pixel 140 20 90 179 destination 90 single",
+      "kind": "sample",
+      "value": [0.901961, 0.701961]
+    },
+    {
+      "key": "color pixel 140 20 90 179 destination 40 tiled",
+      "kind": "sample",
+      "value": [0.4, 0.701961]
+    },
+    {
+      "key": "color pixel 140 20 90 179 destination 40 single",
+      "kind": "sample",
+      "value": [0.4, 0.729412]
+    },
+    {
+      "key": "color pixel 140 20 90 179 destination 90 tiled",
+      "kind": "sample",
+      "value": [0.901961, 0.701961]
+    },
+    {
+      "key": "color pixel 140 20 90 179 destination 90 single",
+      "kind": "sample",
+      "value": [0.901961, 0.952941]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "6661c6d53cb7cab89581753988b8e645ef77220c4b8edd2adb7ba806fcf36a1e"
+}

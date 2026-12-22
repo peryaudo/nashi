@@ -1,0 +1,368 @@
+{
+  "probe": "CoreGraphics/BlendModes/alpha_only_layer_pixels_nonseparable",
+  "records": [
+    {
+      "key": "hue pixel 20 200 30 204 destination 25 tiled",
+      "kind": "sample",
+      "value": [0.25098, 0.8]
+    },
+    {
+      "key": "hue pixel 20 200 30 204 destination 25 single",
+      "kind": "sample",
+      "value": [0.25098, 0.305882]
+    },
+    {
+      "key": "hue pixel 20 200 30 204 destination 50 tiled",
+      "kind": "sample",
+      "value": [0.501961, 0.8]
+    },
+    {
+      "key": "hue pixel 20 200 30 204 destination 50 single",
+      "kind": "sample",
+      "value": [0.501961, 0.537255]
+    },
+    {
+      "key": "hue pixel 20 200 30 204 destination 75 tiled",
+      "kind": "sample",
+      "value": [0.74902, 0.8]
+    },
+    {
+      "key": "hue pixel 20 200 30 204 destination 75 single",
+      "kind": "sample",
+      "value": [0.74902, 0.768627]
+    },
+    {
+      "key": "saturation pixel 20 200 30 204 destination 25 tiled",
+      "kind": "sample",
+      "value": [0.25098, 0.8]
+    },
+    {
+      "key": "saturation pixel 20 200 30 204 destination 25 single",
+      "kind": "sample",
+      "value": [0.25098, 0.305882]
+    },
+    {
+      "key": "saturation pixel 20 200 30 204 destination 50 tiled",
+      "kind": "sample",
+      "value": [0.501961, 0.8]
+    },
+    {
+      "key": "saturation pixel 20 200 30 204 destination 50 single",
+      "kind": "sample",
+      "value": [0.501961, 0.537255]
+    },
+    {
+      "key": "saturation pixel 20 200 30 204 destination 75 tiled",
+      "kind": "sample",
+      "value": [0.74902, 0.8]
+    },
+    {
+      "key": "saturation pixel 20 200 30 204 destination 75 single",
+      "kind": "sample",
+      "value": [0.74902, 0.768627]
+    },
+    {
+      "key": "color pixel 20 200 30 204 destination 25 tiled",
+      "kind": "sample",
+      "value": [0.25098, 0.8]
+    },
+    {
+      "key": "color pixel 20 200 30 204 destination 25 single",
+      "kind": "sample",
+      "value": [0.25098, 0.305882]
+    },
+    {
+      "key": "color pixel 20 200 30 204 destination 50 tiled",
+      "kind": "sample",
+      "value": [0.501961, 0.8]
+    },
+    {
+      "key": "color pixel 20 200 30 204 destination 50 single",
+      "kind": "sample",
+      "value": [0.501961, 0.537255]
+    },
+    {
+      "key": "color pixel 20 200 30 204 destination 75 tiled",
+      "kind": "sample",
+      "value": [0.74902, 0.8]
+    },
+    {
+      "key": "color pixel 20 200 30 204 destination 75 single",
+      "kind": "sample",
+      "value": [0.74902, 0.768627]
+    },
+    {
+      "key": "luminosity pixel 20 200 30 204 destination 25 tiled",
+      "kind": "sample",
+      "value": [0.25098, 0.8]
+    },
+    {
+      "key": "luminosity pixel 20 200 30 204 destination 25 single",
+      "kind": "sample",
+      "value": [0.25098, 0.305882]
+    },
+    {
+      "key": "luminosity pixel 20 200 30 204 destination 50 tiled",
+      "kind": "sample",
+      "value": [0.501961, 0.8]
+    },
+    {
+      "key": "luminosity pixel 20 200 30 204 destination 50 single",
+      "kind": "sample",
+      "value": [0.501961, 0.537255]
+    },
+    {
+      "key": "luminosity pixel 20 200 30 204 destination 75 tiled",
+      "kind": "sample",
+      "value": [0.74902, 0.8]
+    },
+    {
+      "key": "luminosity pixel 20 200 30 204 destination 75 single",
+      "kind": "sample",
+      "value": [0.74902, 0.768627]
+    },
+    {
+      "key": "hue pixel 200 20 30 204 destination 25 tiled",
+      "kind": "sample",
+      "value": [0.25098, 0.8]
+    },
+    {
+      "key": "hue pixel 200 20 30 204 destination 25 single",
+      "kind": "sample",
+      "value": [0.25098, 0.835294]
+    },
+    {
+      "key": "hue pixel 200 20 30 204 destination 50 tiled",
+      "kind": "sample",
+      "value": [0.501961, 0.8]
+    },
+    {
+      "key": "hue pixel 200 20 30 204 destination 50 single",
+      "kind": "sample",
+      "value": [0.501961, 0.890196]
+    },
+    {
+      "key": "hue pixel 200 20 30 204 destination 75 tiled",
+      "kind": "sample",
+      "value": [0.74902, 0.8]
+    },
+    {
+      "key": "hue pixel 200 20 30 204 destination 75 single",
+      "kind": "sample",
+      "value": [0.74902, 0.945098]
+    },
+    {
+      "key": "saturation pixel 200 20 30 204 destination 25 tiled",
+      "kind": "sample",
+      "value": [0.25098, 0.8]
+    },
+    {
+      "key": "saturation pixel 200 20 30 204 destination 25 single",
+      "kind": "sample",
+      "value": [0.25098, 0.835294]
+    },
+    {
+      "key": "saturation pixel 200 20 30 204 destination 50 tiled",
+      "kind": "sample",
+      "value": [0.501961, 0.8]
+    },
+    {
+      "key": "saturation pixel 200 20 30 204 destination 50 single",
+      "kind": "sample",
+      "value": [0.501961, 0.890196]
+    },
+    {
+      "key": "saturation pixel 200 20 30 204 destination 75 tiled",
+      "kind": "sample",
+      "value": [0.74902, 0.8]
+    },
+    {
+      "key": "saturation pixel 200 20 30 204 destination 75 single",
+      "kind": "sample",
+      "value": [0.74902, 0.945098]
+    },
+    {
+      "key": "color pixel 200 20 30 204 destination 25 tiled",
+      "kind": "sample",
+      "value": [0.25098, 0.8]
+    },
+    {
+      "key": "color pixel 200 20 30 204 destination 25 single",
+      "kind": "sample",
+      "value": [0.25098, 0.835294]
+    },
+    {
+      "key": "color pixel 200 20 30 204 destination 50 tiled",
+      "kind": "sample",
+      "value": [0.501961, 0.8]
+    },
+    {
+      "key": "color pixel 200 20 30 204 destination 50 single",
+      "kind": "sample",
+      "value": [0.501961, 0.890196]
+    },
+    {
+      "key": "color pixel 200 20 30 204 destination 75 tiled",
+      "kind": "sample",
+      "value": [0.74902, 0.8]
+    },
+    {
+      "key": "color pixel 200 20 30 204 destination 75 single",
+      "kind": "sample",
+      "value": [0.74902, 0.945098]
+    },
+    {
+      "key": "luminosity pixel 200 20 30 204 destination 25 tiled",
+      "kind": "sample",
+      "value": [0.25098, 0.8]
+    },
+    {
+      "key": "luminosity pixel 200 20 30 204 destination 25 single",
+      "kind": "sample",
+      "value": [0.25098, 0.835294]
+    },
+    {
+      "key": "luminosity pixel 200 20 30 204 destination 50 tiled",
+      "kind": "sample",
+      "value": [0.501961, 0.8]
+    },
+    {
+      "key": "luminosity pixel 200 20 30 204 destination 50 single",
+      "kind": "sample",
+      "value": [0.501961, 0.890196]
+    },
+    {
+      "key": "luminosity pixel 200 20 30 204 destination 75 tiled",
+      "kind": "sample",
+      "value": [0.74902, 0.8]
+    },
+    {
+      "key": "luminosity pixel 200 20 30 204 destination 75 single",
+      "kind": "sample",
+      "value": [0.74902, 0.945098]
+    },
+    {
+      "key": "hue pixel 20 30 40 102 destination 25 tiled",
+      "kind": "sample",
+      "value": [0.25098, 0.4]
+    },
+    {
+      "key": "hue pixel 20 30 40 102 destination 25 single",
+      "kind": "sample",
+      "value": [0.25098, 0.305882]
+    },
+    {
+      "key": "hue pixel 20 30 40 102 destination 50 tiled",
+      "kind": "sample",
+      "value": [0.501961, 0.4]
+    },
+    {
+      "key": "hue pixel 20 30 40 102 destination 50 single",
+      "kind": "sample",
+      "value": [0.501961, 0.537255]
+    },
+    {
+      "key": "hue pixel 20 30 40 102 destination 75 tiled",
+      "kind": "sample",
+      "value": [0.74902, 0.4]
+    },
+    {
+      "key": "hue pixel 20 30 40 102 destination 75 single",
+      "kind": "sample",
+      "value": [0.74902, 0.768627]
+    },
+    {
+      "key": "saturation pixel 20 30 40 102 destination 25 tiled",
+      "kind": "sample",
+      "value": [0.25098, 0.4]
+    },
+    {
+      "key": "saturation pixel 20 30 40 102 destination 25 single",
+      "kind": "sample",
+      "value": [0.25098, 0.305882]
+    },
+    {
+      "key": "saturation pixel 20 30 40 102 destination 50 tiled",
+      "kind": "sample",
+      "value": [0.501961, 0.4]
+    },
+    {
+      "key": "saturation pixel 20 30 40 102 destination 50 single",
+      "kind": "sample",
+      "value": [0.501961, 0.537255]
+    },
+    {
+      "key": "saturation pixel 20 30 40 102 destination 75 tiled",
+      "kind": "sample",
+      "value": [0.74902, 0.4]
+    },
+    {
+      "key": "saturation pixel 20 30 40 102 destination 75 single",
+      "kind": "sample",
+      "value": [0.74902, 0.768627]
+    },
+    {
+      "key": "color pixel 20 30 40 102 destination 25 tiled",
+      "kind": "sample",
+      "value": [0.25098, 0.4]
+    },
+    {
+      "key": "color pixel 20 30 40 102 destination 25 single",
+      "kind": "sample",
+      "value": [0.25098, 0.305882]
+    },
+    {
+      "key": "color pixel 20 30 40 102 destination 50 tiled",
+      "kind": "sample",
+      "value": [0.501961, 0.4]
+    },
+    {
+      "key": "color pixel 20 30 40 102 destination 50 single",
+      "kind": "sample",
+      "value": [0.501961, 0.537255]
+    },
+    {
+      "key": "color pixel 20 30 40 102 destination 75 tiled",
+      "kind": "sample",
+      "value": [0.74902, 0.4]
+    },
+    {
+      "key": "color pixel 20 30 40 102 destination 75 single",
+      "kind": "sample",
+      "value": [0.74902, 0.768627]
+    },
+    {
+      "key": "luminosity pixel 20 30 40 102 destination 25 tiled",
+      "kind": "sample",
+      "value": [0.25098, 0.4]
+    },
+    {
+      "key": "luminosity pixel 20 30 40 102 destination 25 single",
+      "kind": "sample",
+      "value": [0.25098, 0.305882]
+    },
+    {
+      "key": "luminosity pixel 20 30 40 102 destination 50 tiled",
+      "kind": "sample",
+      "value": [0.501961, 0.4]
+    },
+    {
+      "key": "luminosity pixel 20 30 40 102 destination 50 single",
+      "kind": "sample",
+      "value": [0.501961, 0.537255]
+    },
+    {
+      "key": "luminosity pixel 20 30 40 102 destination 75 tiled",
+      "kind": "sample",
+      "value": [0.74902, 0.4]
+    },
+    {
+      "key": "luminosity pixel 20 30 40 102 destination 75 single",
+      "kind": "sample",
+      "value": [0.74902, 0.768627]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f625b8db50e58f67e9903832e9433489889989f63b45cae04340f7cf955cd7c6"
+}

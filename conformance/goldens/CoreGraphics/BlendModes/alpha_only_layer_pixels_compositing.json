@@ -1,0 +1,998 @@
+{
+  "probe": "CoreGraphics/BlendModes/alpha_only_layer_pixels_compositing",
+  "records": [
+    {
+      "key": "clear pixel 20 200 30 204 destination 25 tiled",
+      "kind": "sample",
+      "value": [0.25098, 0.0]
+    },
+    {
+      "key": "clear pixel 20 200 30 204 destination 25 single",
+      "kind": "sample",
+      "value": [0.25098, 0.0]
+    },
+    {
+      "key": "clear pixel 20 200 30 204 destination 50 tiled",
+      "kind": "sample",
+      "value": [0.501961, 0.0]
+    },
+    {
+      "key": "clear pixel 20 200 30 204 destination 50 single",
+      "kind": "sample",
+      "value": [0.501961, 0.0]
+    },
+    {
+      "key": "clear pixel 20 200 30 204 destination 75 tiled",
+      "kind": "sample",
+      "value": [0.74902, 0.0]
+    },
+    {
+      "key": "clear pixel 20 200 30 204 destination 75 single",
+      "kind": "sample",
+      "value": [0.74902, 0.0]
+    },
+    {
+      "key": "sourceIn pixel 20 200 30 204 destination 25 tiled",
+      "kind": "sample",
+      "value": [0.25098, 0.8]
+    },
+    {
+      "key": "sourceIn pixel 20 200 30 204 destination 25 single",
+      "kind": "sample",
+      "value": [0.25098, 0.8]
+    },
+    {
+      "key": "sourceIn pixel 20 200 30 204 destination 50 tiled",
+      "kind": "sample",
+      "value": [0.501961, 0.8]
+    },
+    {
+      "key": "sourceIn pixel 20 200 30 204 destination 50 single",
+      "kind": "sample",
+      "value": [0.501961, 0.8]
+    },
+    {
+      "key": "sourceIn pixel 20 200 30 204 destination 75 tiled",
+      "kind": "sample",
+      "value": [0.74902, 0.8]
+    },
+    {
+      "key": "sourceIn pixel 20 200 30 204 destination 75 single",
+      "kind": "sample",
+      "value": [0.74902, 0.8]
+    },
+    {
+      "key": "sourceOut pixel 20 200 30 204 destination 25 tiled",
+      "kind": "sample",
+      "value": [0.25098, 0.0]
+    },
+    {
+      "key": "sourceOut pixel 20 200 30 204 destination 25 single",
+      "kind": "sample",
+      "value": [0.25098, 0.0]
+    },
+    {
+      "key": "sourceOut pixel 20 200 30 204 destination 50 tiled",
+      "kind": "sample",
+      "value": [0.501961, 0.0]
+    },
+    {
+      "key": "sourceOut pixel 20 200 30 204 destination 50 single",
+      "kind": "sample",
+      "value": [0.501961, 0.0]
+    },
+    {
+      "key": "sourceOut pixel 20 200 30 204 destination 75 tiled",
+      "kind": "sample",
+      "value": [0.74902, 0.0]
+    },
+    {
+      "key": "sourceOut pixel 20 200 30 204 destination 75 single",
+      "kind": "sample",
+      "value": [0.74902, 0.0]
+    },
+    {
+      "key": "sourceAtop pixel 20 200 30 204 destination 25 tiled",
+      "kind": "sample",
+      "value": [0.25098, 0.8]
+    },
+    {
+      "key": "sourceAtop pixel 20 200 30 204 destination 25 single",
+      "kind": "sample",
+      "value": [0.25098, 0.847059]
+    },
+    {
+      "key": "sourceAtop pixel 20 200 30 204 destination 50 tiled",
+      "kind": "sample",
+      "value": [0.501961, 0.8]
+    },
+    {
+      "key": "sourceAtop pixel 20 200 30 204 destination 50 single",
+      "kind": "sample",
+      "value": [0.501961, 0.898039]
+    },
+    {
+      "key": "sourceAtop pixel 20 200 30 204 destination 75 tiled",
+      "kind": "sample",
+      "value": [0.74902, 0.8]
+    },
+    {
+      "key": "sourceAtop pixel 20 200 30 204 destination 75 single",
+      "kind": "sample",
+      "value": [0.74902, 0.94902]
+    },
+    {
+      "key": "destinationOver pixel 20 200 30 204 destination 25 tiled",
+      "kind": "sample",
+      "value": [0.25098, 0.25098]
+    },
+    {
+      "key": "destinationOver pixel 20 200 30 204 destination 25 single",
+      "kind": "sample",
+      "value": [0.25098, 0.25098]
+    },
+    {
+      "key": "destinationOver pixel 20 200 30 204 destination 50 tiled",
+      "kind": "sample",
+      "value": [0.501961, 0.501961]
+    },
+    {
+      "key": "destinationOver pixel 20 200 30 204 destination 50 single",
+      "kind": "sample",
+      "value": [0.501961, 0.501961]
+    },
+    {
+      "key": "destinationOver pixel 20 200 30 204 destination 75 tiled",
+      "kind": "sample",
+      "value": [0.74902, 0.74902]
+    },
+    {
+      "key": "destinationOver pixel 20 200 30 204 destination 75 single",
+      "kind": "sample",
+      "value": [0.74902, 0.74902]
+    },
+    {
+      "key": "destinationIn pixel 20 200 30 204 destination 25 tiled",
+      "kind": "sample",
+      "value": [0.25098, 0.25098]
+    },
+    {
+      "key": "destinationIn pixel 20 200 30 204 destination 25 single",
+      "kind": "sample",
+      "value": [0.25098, 0.023529]
+    },
+    {
+      "key": "destinationIn pixel 20 200 30 204 destination 50 tiled",
+      "kind": "sample",
+      "value": [0.501961, 0.501961]
+    },
+    {
+      "key": "destinationIn pixel 20 200 30 204 destination 50 single",
+      "kind": "sample",
+      "value": [0.501961, 0.043137]
+    },
+    {
+      "key": "destinationIn pixel 20 200 30 204 destination 75 tiled",
+      "kind": "sample",
+      "value": [0.74902, 0.74902]
+    },
+    {
+      "key": "destinationIn pixel 20 200 30 204 destination 75 single",
+      "kind": "sample",
+      "value": [0.74902, 0.058824]
+    },
+    {
+      "key": "destinationOut pixel 20 200 30 204 destination 25 tiled",
+      "kind": "sample",
+      "value": [0.25098, 0.0]
+    },
+    {
+      "key": "destinationOut pixel 20 200 30 204 destination 25 single",
+      "kind": "sample",
+      "value": [0.25098, 0.231373]
+    },
+    {
+      "key": "destinationOut pixel 20 200 30 204 destination 50 tiled",
+      "kind": "sample",
+      "value": [0.501961, 0.0]
+    },
+    {
+      "key": "destinationOut pixel 20 200 30 204 destination 50 single",
+      "kind": "sample",
+      "value": [0.501961, 0.462745]
+    },
+    {
+      "key": "destinationOut pixel 20 200 30 204 destination 75 tiled",
+      "kind": "sample",
+      "value": [0.74902, 0.0]
+    },
+    {
+      "key": "destinationOut pixel 20 200 30 204 destination 75 single",
+      "kind": "sample",
+      "value": [0.74902, 0.694118]
+    },
+    {
+      "key": "destinationAtop pixel 20 200 30 204 destination 25 tiled",
+      "kind": "sample",
+      "value": [0.25098, 0.25098]
+    },
+    {
+      "key": "destinationAtop pixel 20 200 30 204 destination 25 single",
+      "kind": "sample",
+      "value": [0.25098, 0.023529]
+    },
+    {
+      "key": "destinationAtop pixel 20 200 30 204 destination 50 tiled",
+      "kind": "sample",
+      "value": [0.501961, 0.501961]
+    },
+    {
+      "key": "destinationAtop pixel 20 200 30 204 destination 50 single",
+      "kind": "sample",
+      "value": [0.501961, 0.043137]
+    },
+    {
+      "key": "destinationAtop pixel 20 200 30 204 destination 75 tiled",
+      "kind": "sample",
+      "value": [0.74902, 0.74902]
+    },
+    {
+      "key": "destinationAtop pixel 20 200 30 204 destination 75 single",
+      "kind": "sample",
+      "value": [0.74902, 0.058824]
+    },
+    {
+      "key": "xor pixel 20 200 30 204 destination 25 tiled",
+      "kind": "sample",
+      "value": [0.25098, 0.0]
+    },
+    {
+      "key": "xor pixel 20 200 30 204 destination 25 single",
+      "kind": "sample",
+      "value": [0.25098, 0.231373]
+    },
+    {
+      "key": "xor pixel 20 200 30 204 destination 50 tiled",
+      "kind": "sample",
+      "value": [0.501961, 0.0]
+    },
+    {
+      "key": "xor pixel 20 200 30 204 destination 50 single",
+      "kind": "sample",
+      "value": [0.501961, 0.462745]
+    },
+    {
+      "key": "xor pixel 20 200 30 204 destination 75 tiled",
+      "kind": "sample",
+      "value": [0.74902, 0.0]
+    },
+    {
+      "key": "xor pixel 20 200 30 204 destination 75 single",
+      "kind": "sample",
+      "value": [0.74902, 0.694118]
+    },
+    {
+      "key": "plusDarker pixel 20 200 30 204 destination 25 tiled",
+      "kind": "sample",
+      "value": [0.25098, 1.0]
+    },
+    {
+      "key": "plusDarker pixel 20 200 30 204 destination 25 single",
+      "kind": "sample",
+      "value": [0.25098, 0.329412]
+    },
+    {
+      "key": "plusDarker pixel 20 200 30 204 destination 50 tiled",
+      "kind": "sample",
+      "value": [0.501961, 1.0]
+    },
+    {
+      "key": "plusDarker pixel 20 200 30 204 destination 50 single",
+      "kind": "sample",
+      "value": [0.501961, 0.580392]
+    },
+    {
+      "key": "plusDarker pixel 20 200 30 204 destination 75 tiled",
+      "kind": "sample",
+      "value": [0.74902, 1.0]
+    },
+    {
+      "key": "plusDarker pixel 20 200 30 204 destination 75 single",
+      "kind": "sample",
+      "value": [0.74902, 0.827451]
+    },
+    {
+      "key": "plusLighter pixel 20 200 30 204 destination 25 tiled",
+      "kind": "sample",
+      "value": [0.25098, 1.0]
+    },
+    {
+      "key": "plusLighter pixel 20 200 30 204 destination 25 single",
+      "kind": "sample",
+      "value": [0.25098, 0.329412]
+    },
+    {
+      "key": "plusLighter pixel 20 200 30 204 destination 50 tiled",
+      "kind": "sample",
+      "value": [0.501961, 1.0]
+    },
+    {
+      "key": "plusLighter pixel 20 200 30 204 destination 50 single",
+      "kind": "sample",
+      "value": [0.501961, 0.580392]
+    },
+    {
+      "key": "plusLighter pixel 20 200 30 204 destination 75 tiled",
+      "kind": "sample",
+      "value": [0.74902, 1.0]
+    },
+    {
+      "key": "plusLighter pixel 20 200 30 204 destination 75 single",
+      "kind": "sample",
+      "value": [0.74902, 0.827451]
+    },
+    {
+      "key": "clear pixel 200 20 30 204 destination 25 tiled",
+      "kind": "sample",
+      "value": [0.25098, 0.0]
+    },
+    {
+      "key": "clear pixel 200 20 30 204 destination 25 single",
+      "kind": "sample",
+      "value": [0.25098, 0.0]
+    },
+    {
+      "key": "clear pixel 200 20 30 204 destination 50 tiled",
+      "kind": "sample",
+      "value": [0.501961, 0.0]
+    },
+    {
+      "key": "clear pixel 200 20 30 204 destination 50 single",
+      "kind": "sample",
+      "value": [0.501961, 0.0]
+    },
+    {
+      "key": "clear pixel 200 20 30 204 destination 75 tiled",
+      "kind": "sample",
+      "value": [0.74902, 0.0]
+    },
+    {
+      "key": "clear pixel 200 20 30 204 destination 75 single",
+      "kind": "sample",
+      "value": [0.74902, 0.0]
+    },
+    {
+      "key": "sourceIn pixel 200 20 30 204 destination 25 tiled",
+      "kind": "sample",
+      "value": [0.25098, 0.8]
+    },
+    {
+      "key": "sourceIn pixel 200 20 30 204 destination 25 single",
+      "kind": "sample",
+      "value": [0.25098, 0.8]
+    },
+    {
+      "key": "sourceIn pixel 200 20 30 204 destination 50 tiled",
+      "kind": "sample",
+      "value": [0.501961, 0.8]
+    },
+    {
+      "key": "sourceIn pixel 200 20 30 204 destination 50 single",
+      "kind": "sample",
+      "value": [0.501961, 0.8]
+    },
+    {
+      "key": "sourceIn pixel 200 20 30 204 destination 75 tiled",
+      "kind": "sample",
+      "value": [0.74902, 0.8]
+    },
+    {
+      "key": "sourceIn pixel 200 20 30 204 destination 75 single",
+      "kind": "sample",
+      "value": [0.74902, 0.8]
+    },
+    {
+      "key": "sourceOut pixel 200 20 30 204 destination 25 tiled",
+      "kind": "sample",
+      "value": [0.25098, 0.0]
+    },
+    {
+      "key": "sourceOut pixel 200 20 30 204 destination 25 single",
+      "kind": "sample",
+      "value": [0.25098, 0.0]
+    },
+    {
+      "key": "sourceOut pixel 200 20 30 204 destination 50 tiled",
+      "kind": "sample",
+      "value": [0.501961, 0.0]
+    },
+    {
+      "key": "sourceOut pixel 200 20 30 204 destination 50 single",
+      "kind": "sample",
+      "value": [0.501961, 0.0]
+    },
+    {
+      "key": "sourceOut pixel 200 20 30 204 destination 75 tiled",
+      "kind": "sample",
+      "value": [0.74902, 0.0]
+    },
+    {
+      "key": "sourceOut pixel 200 20 30 204 destination 75 single",
+      "kind": "sample",
+      "value": [0.74902, 0.0]
+    },
+    {
+      "key": "sourceAtop pixel 200 20 30 204 destination 25 tiled",
+      "kind": "sample",
+      "value": [0.25098, 0.8]
+    },
+    {
+      "key": "sourceAtop pixel 200 20 30 204 destination 25 single",
+      "kind": "sample",
+      "value": [0.25098, 0.847059]
+    },
+    {
+      "key": "sourceAtop pixel 200 20 30 204 destination 50 tiled",
+      "kind": "sample",
+      "value": [0.501961, 0.8]
+    },
+    {
+      "key": "sourceAtop pixel 200 20 30 204 destination 50 single",
+      "kind": "sample",
+      "value": [0.501961, 0.898039]
+    },
+    {
+      "key": "sourceAtop pixel 200 20 30 204 destination 75 tiled",
+      "kind": "sample",
+      "value": [0.74902, 0.8]
+    },
+    {
+      "key": "sourceAtop pixel 200 20 30 204 destination 75 single",
+      "kind": "sample",
+      "value": [0.74902, 0.94902]
+    },
+    {
+      "key": "destinationOver pixel 200 20 30 204 destination 25 tiled",
+      "kind": "sample",
+      "value": [0.25098, 0.25098]
+    },
+    {
+      "key": "destinationOver pixel 200 20 30 204 destination 25 single",
+      "kind": "sample",
+      "value": [0.25098, 0.25098]
+    },
+    {
+      "key": "destinationOver pixel 200 20 30 204 destination 50 tiled",
+      "kind": "sample",
+      "value": [0.501961, 0.501961]
+    },
+    {
+      "key": "destinationOver pixel 200 20 30 204 destination 50 single",
+      "kind": "sample",
+      "value": [0.501961, 0.501961]
+    },
+    {
+      "key": "destinationOver pixel 200 20 30 204 destination 75 tiled",
+      "kind": "sample",
+      "value": [0.74902, 0.74902]
+    },
+    {
+      "key": "destinationOver pixel 200 20 30 204 destination 75 single",
+      "kind": "sample",
+      "value": [0.74902, 0.74902]
+    },
+    {
+      "key": "destinationIn pixel 200 20 30 204 destination 25 tiled",
+      "kind": "sample",
+      "value": [0.25098, 0.25098]
+    },
+    {
+      "key": "destinationIn pixel 200 20 30 204 destination 25 single",
+      "kind": "sample",
+      "value": [0.25098, 0.2]
+    },
+    {
+      "key": "destinationIn pixel 200 20 30 204 destination 50 tiled",
+      "kind": "sample",
+      "value": [0.501961, 0.501961]
+    },
+    {
+      "key": "destinationIn pixel 200 20 30 204 destination 50 single",
+      "kind": "sample",
+      "value": [0.501961, 0.396078]
+    },
+    {
+      "key": "destinationIn pixel 200 20 30 204 destination 75 tiled",
+      "kind": "sample",
+      "value": [0.74902, 0.74902]
+    },
+    {
+      "key": "destinationIn pixel 200 20 30 204 destination 75 single",
+      "kind": "sample",
+      "value": [0.74902, 0.588235]
+    },
+    {
+      "key": "destinationOut pixel 200 20 30 204 destination 25 tiled",
+      "kind": "sample",
+      "value": [0.25098, 0.0]
+    },
+    {
+      "key": "destinationOut pixel 200 20 30 204 destination 25 single",
+      "kind": "sample",
+      "value": [0.25098, 0.054902]
+    },
+    {
+      "key": "destinationOut pixel 200 20 30 204 destination 50 tiled",
+      "kind": "sample",
+      "value": [0.501961, 0.0]
+    },
+    {
+      "key": "destinationOut pixel 200 20 30 204 destination 50 single",
+      "kind": "sample",
+      "value": [0.501961, 0.109804]
+    },
+    {
+      "key": "destinationOut pixel 200 20 30 204 destination 75 tiled",
+      "kind": "sample",
+      "value": [0.74902, 0.0]
+    },
+    {
+      "key": "destinationOut pixel 200 20 30 204 destination 75 single",
+      "kind": "sample",
+      "value": [0.74902, 0.164706]
+    },
+    {
+      "key": "destinationAtop pixel 200 20 30 204 destination 25 tiled",
+      "kind": "sample",
+      "value": [0.25098, 0.25098]
+    },
+    {
+      "key": "destinationAtop pixel 200 20 30 204 destination 25 single",
+      "kind": "sample",
+      "value": [0.25098, 0.2]
+    },
+    {
+      "key": "destinationAtop pixel 200 20 30 204 destination 50 tiled",
+      "kind": "sample",
+      "value": [0.501961, 0.501961]
+    },
+    {
+      "key": "destinationAtop pixel 200 20 30 204 destination 50 single",
+      "kind": "sample",
+      "value": [0.501961, 0.396078]
+    },
+    {
+      "key": "destinationAtop pixel 200 20 30 204 destination 75 tiled",
+      "kind": "sample",
+      "value": [0.74902, 0.74902]
+    },
+    {
+      "key": "destinationAtop pixel 200 20 30 204 destination 75 single",
+      "kind": "sample",
+      "value": [0.74902, 0.588235]
+    },
+    {
+      "key": "xor pixel 200 20 30 204 destination 25 tiled",
+      "kind": "sample",
+      "value": [0.25098, 0.0]
+    },
+    {
+      "key": "xor pixel 200 20 30 204 destination 25 single",
+      "kind": "sample",
+      "value": [0.25098, 0.054902]
+    },
+    {
+      "key": "xor pixel 200 20 30 204 destination 50 tiled",
+      "kind": "sample",
+      "value": [0.501961, 0.0]
+    },
+    {
+      "key": "xor pixel 200 20 30 204 destination 50 single",
+      "kind": "sample",
+      "value": [0.501961, 0.109804]
+    },
+    {
+      "key": "xor pixel 200 20 30 204 destination 75 tiled",
+      "kind": "sample",
+      "value": [0.74902, 0.0]
+    },
+    {
+      "key": "xor pixel 200 20 30 204 destination 75 single",
+      "kind": "sample",
+      "value": [0.74902, 0.164706]
+    },
+    {
+      "key": "plusDarker pixel 200 20 30 204 destination 25 tiled",
+      "kind": "sample",
+      "value": [0.25098, 1.0]
+    },
+    {
+      "key": "plusDarker pixel 200 20 30 204 destination 25 single",
+      "kind": "sample",
+      "value": [0.25098, 1.0]
+    },
+    {
+      "key": "plusDarker pixel 200 20 30 204 destination 50 tiled",
+      "kind": "sample",
+      "value": [0.501961, 1.0]
+    },
+    {
+      "key": "plusDarker pixel 200 20 30 204 destination 50 single",
+      "kind": "sample",
+      "value": [0.501961, 1.0]
+    },
+    {
+      "key": "plusDarker pixel 200 20 30 204 destination 75 tiled",
+      "kind": "sample",
+      "value": [0.74902, 1.0]
+    },
+    {
+      "key": "plusDarker pixel 200 20 30 204 destination 75 single",
+      "kind": "sample",
+      "value": [0.74902, 1.0]
+    },
+    {
+      "key": "plusLighter pixel 200 20 30 204 destination 25 tiled",
+      "kind": "sample",
+      "value": [0.25098, 1.0]
+    },
+    {
+      "key": "plusLighter pixel 200 20 30 204 destination 25 single",
+      "kind": "sample",
+      "value": [0.25098, 1.0]
+    },
+    {
+      "key": "plusLighter pixel 200 20 30 204 destination 50 tiled",
+      "kind": "sample",
+      "value": [0.501961, 1.0]
+    },
+    {
+      "key": "plusLighter pixel 200 20 30 204 destination 50 single",
+      "kind": "sample",
+      "value": [0.501961, 1.0]
+    },
+    {
+      "key": "plusLighter pixel 200 20 30 204 destination 75 tiled",
+      "kind": "sample",
+      "value": [0.74902, 1.0]
+    },
+    {
+      "key": "plusLighter pixel 200 20 30 204 destination 75 single",
+      "kind": "sample",
+      "value": [0.74902, 1.0]
+    },
+    {
+      "key": "clear pixel 20 30 40 102 destination 25 tiled",
+      "kind": "sample",
+      "value": [0.25098, 0.0]
+    },
+    {
+      "key": "clear pixel 20 30 40 102 destination 25 single",
+      "kind": "sample",
+      "value": [0.25098, 0.0]
+    },
+    {
+      "key": "clear pixel 20 30 40 102 destination 50 tiled",
+      "kind": "sample",
+      "value": [0.501961, 0.0]
+    },
+    {
+      "key": "clear pixel 20 30 40 102 destination 50 single",
+      "kind": "sample",
+      "value": [0.501961, 0.0]
+    },
+    {
+      "key": "clear pixel 20 30 40 102 destination 75 tiled",
+      "kind": "sample",
+      "value": [0.74902, 0.0]
+    },
+    {
+      "key": "clear pixel 20 30 40 102 destination 75 single",
+      "kind": "sample",
+      "value": [0.74902, 0.0]
+    },
+    {
+      "key": "sourceIn pixel 20 30 40 102 destination 25 tiled",
+      "kind": "sample",
+      "value": [0.25098, 0.4]
+    },
+    {
+      "key": "sourceIn pixel 20 30 40 102 destination 25 single",
+      "kind": "sample",
+      "value": [0.25098, 0.4]
+    },
+    {
+      "key": "sourceIn pixel 20 30 40 102 destination 50 tiled",
+      "kind": "sample",
+      "value": [0.501961, 0.4]
+    },
+    {
+      "key": "sourceIn pixel 20 30 40 102 destination 50 single",
+      "kind": "sample",
+      "value": [0.501961, 0.4]
+    },
+    {
+      "key": "sourceIn pixel 20 30 40 102 destination 75 tiled",
+      "kind": "sample",
+      "value": [0.74902, 0.4]
+    },
+    {
+      "key": "sourceIn pixel 20 30 40 102 destination 75 single",
+      "kind": "sample",
+      "value": [0.74902, 0.4]
+    },
+    {
+      "key": "sourceOut pixel 20 30 40 102 destination 25 tiled",
+      "kind": "sample",
+      "value": [0.25098, 0.0]
+    },
+    {
+      "key": "sourceOut pixel 20 30 40 102 destination 25 single",
+      "kind": "sample",
+      "value": [0.25098, 0.0]
+    },
+    {
+      "key": "sourceOut pixel 20 30 40 102 destination 50 tiled",
+      "kind": "sample",
+      "value": [0.501961, 0.0]
+    },
+    {
+      "key": "sourceOut pixel 20 30 40 102 destination 50 single",
+      "kind": "sample",
+      "value": [0.501961, 0.0]
+    },
+    {
+      "key": "sourceOut pixel 20 30 40 102 destination 75 tiled",
+      "kind": "sample",
+      "value": [0.74902, 0.0]
+    },
+    {
+      "key": "sourceOut pixel 20 30 40 102 destination 75 single",
+      "kind": "sample",
+      "value": [0.74902, 0.0]
+    },
+    {
+      "key": "sourceAtop pixel 20 30 40 102 destination 25 tiled",
+      "kind": "sample",
+      "value": [0.25098, 0.4]
+    },
+    {
+      "key": "sourceAtop pixel 20 30 40 102 destination 25 single",
+      "kind": "sample",
+      "value": [0.25098, 0.54902]
+    },
+    {
+      "key": "sourceAtop pixel 20 30 40 102 destination 50 tiled",
+      "kind": "sample",
+      "value": [0.501961, 0.4]
+    },
+    {
+      "key": "sourceAtop pixel 20 30 40 102 destination 50 single",
+      "kind": "sample",
+      "value": [0.501961, 0.698039]
+    },
+    {
+      "key": "sourceAtop pixel 20 30 40 102 destination 75 tiled",
+      "kind": "sample",
+      "value": [0.74902, 0.4]
+    },
+    {
+      "key": "sourceAtop pixel 20 30 40 102 destination 75 single",
+      "kind": "sample",
+      "value": [0.74902, 0.847059]
+    },
+    {
+      "key": "destinationOver pixel 20 30 40 102 destination 25 tiled",
+      "kind": "sample",
+      "value": [0.25098, 0.25098]
+    },
+    {
+      "key": "destinationOver pixel 20 30 40 102 destination 25 single",
+      "kind": "sample",
+      "value": [0.25098, 0.25098]
+    },
+    {
+      "key": "destinationOver pixel 20 30 40 102 destination 50 tiled",
+      "kind": "sample",
+      "value": [0.501961, 0.501961]
+    },
+    {
+      "key": "destinationOver pixel 20 30 40 102 destination 50 single",
+      "kind": "sample",
+      "value": [0.501961, 0.501961]
+    },
+    {
+      "key": "destinationOver pixel 20 30 40 102 destination 75 tiled",
+      "kind": "sample",
+      "value": [0.74902, 0.74902]
+    },
+    {
+      "key": "destinationOver pixel 20 30 40 102 destination 75 single",
+      "kind": "sample",
+      "value": [0.74902, 0.74902]
+    },
+    {
+      "key": "destinationIn pixel 20 30 40 102 destination 25 tiled",
+      "kind": "sample",
+      "value": [0.25098, 0.25098]
+    },
+    {
+      "key": "destinationIn pixel 20 30 40 102 destination 25 single",
+      "kind": "sample",
+      "value": [0.25098, 0.023529]
+    },
+    {
+      "key": "destinationIn pixel 20 30 40 102 destination 50 tiled",
+      "kind": "sample",
+      "value": [0.501961, 0.501961]
+    },
+    {
+      "key": "destinationIn pixel 20 30 40 102 destination 50 single",
+      "kind": "sample",
+      "value": [0.501961, 0.043137]
+    },
+    {
+      "key": "destinationIn pixel 20 30 40 102 destination 75 tiled",
+      "kind": "sample",
+      "value": [0.74902, 0.74902]
+    },
+    {
+      "key": "destinationIn pixel 20 30 40 102 destination 75 single",
+      "kind": "sample",
+      "value": [0.74902, 0.058824]
+    },
+    {
+      "key": "destinationOut pixel 20 30 40 102 destination 25 tiled",
+      "kind": "sample",
+      "value": [0.25098, 0.0]
+    },
+    {
+      "key": "destinationOut pixel 20 30 40 102 destination 25 single",
+      "kind": "sample",
+      "value": [0.25098, 0.231373]
+    },
+    {
+      "key": "destinationOut pixel 20 30 40 102 destination 50 tiled",
+      "kind": "sample",
+      "value": [0.501961, 0.0]
+    },
+    {
+      "key": "destinationOut pixel 20 30 40 102 destination 50 single",
+      "kind": "sample",
+      "value": [0.501961, 0.462745]
+    },
+    {
+      "key": "destinationOut pixel 20 30 40 102 destination 75 tiled",
+      "kind": "sample",
+      "value": [0.74902, 0.0]
+    },
+    {
+      "key": "destinationOut pixel 20 30 40 102 destination 75 single",
+      "kind": "sample",
+      "value": [0.74902, 0.694118]
+    },
+    {
+      "key": "destinationAtop pixel 20 30 40 102 destination 25 tiled",
+      "kind": "sample",
+      "value": [0.25098, 0.25098]
+    },
+    {
+      "key": "destinationAtop pixel 20 30 40 102 destination 25 single",
+      "kind": "sample",
+      "value": [0.25098, 0.023529]
+    },
+    {
+      "key": "destinationAtop pixel 20 30 40 102 destination 50 tiled",
+      "kind": "sample",
+      "value": [0.501961, 0.501961]
+    },
+    {
+      "key": "destinationAtop pixel 20 30 40 102 destination 50 single",
+      "kind": "sample",
+      "value": [0.501961, 0.043137]
+    },
+    {
+      "key": "destinationAtop pixel 20 30 40 102 destination 75 tiled",
+      "kind": "sample",
+      "value": [0.74902, 0.74902]
+    },
+    {
+      "key": "destinationAtop pixel 20 30 40 102 destination 75 single",
+      "kind": "sample",
+      "value": [0.74902, 0.058824]
+    },
+    {
+      "key": "xor pixel 20 30 40 102 destination 25 tiled",
+      "kind": "sample",
+      "value": [0.25098, 0.0]
+    },
+    {
+      "key": "xor pixel 20 30 40 102 destination 25 single",
+      "kind": "sample",
+      "value": [0.25098, 0.231373]
+    },
+    {
+      "key": "xor pixel 20 30 40 102 destination 50 tiled",
+      "kind": "sample",
+      "value": [0.501961, 0.0]
+    },
+    {
+      "key": "xor pixel 20 30 40 102 destination 50 single",
+      "kind": "sample",
+      "value": [0.501961, 0.462745]
+    },
+    {
+      "key": "xor pixel 20 30 40 102 destination 75 tiled",
+      "kind": "sample",
+      "value": [0.74902, 0.0]
+    },
+    {
+      "key": "xor pixel 20 30 40 102 destination 75 single",
+      "kind": "sample",
+      "value": [0.74902, 0.694118]
+    },
+    {
+      "key": "plusDarker pixel 20 30 40 102 destination 25 tiled",
+      "kind": "sample",
+      "value": [0.25098, 0.65098]
+    },
+    {
+      "key": "plusDarker pixel 20 30 40 102 destination 25 single",
+      "kind": "sample",
+      "value": [0.25098, 0.329412]
+    },
+    {
+      "key": "plusDarker pixel 20 30 40 102 destination 50 tiled",
+      "kind": "sample",
+      "value": [0.501961, 0.901961]
+    },
+    {
+      "key": "plusDarker pixel 20 30 40 102 destination 50 single",
+      "kind": "sample",
+      "value": [0.501961, 0.580392]
+    },
+    {
+      "key": "plusDarker pixel 20 30 40 102 destination 75 tiled",
+      "kind": "sample",
+      "value": [0.74902, 1.0]
+    },
+    {
+      "key": "plusDarker pixel 20 30 40 102 destination 75 single",
+      "kind": "sample",
+      "value": [0.74902, 0.827451]
+    },
+    {
+      "key": "plusLighter pixel 20 30 40 102 destination 25 tiled",
+      "kind": "sample",
+      "value": [0.25098, 0.65098]
+    },
+    {
+      "key": "plusLighter pixel 20 30 40 102 destination 25 single",
+      "kind": "sample",
+      "value": [0.25098, 0.329412]
+    },
+    {
+      "key": "plusLighter pixel 20 30 40 102 destination 50 tiled",
+      "kind": "sample",
+      "value": [0.501961, 0.901961]
+    },
+    {
+      "key": "plusLighter pixel 20 30 40 102 destination 50 single",
+      "kind": "sample",
+      "value": [0.501961, 0.580392]
+    },
+    {
+      "key": "plusLighter pixel 20 30 40 102 destination 75 tiled",
+      "kind": "sample",
+      "value": [0.74902, 1.0]
+    },
+    {
+      "key": "plusLighter pixel 20 30 40 102 destination 75 single",
+      "kind": "sample",
+      "value": [0.74902, 0.827451]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "be56e58b4d7183ae809529debeb10bba67512c196c8cf1f4d0d8f5a756b54224"
+}
