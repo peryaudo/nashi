@@ -381,6 +381,9 @@ The following answers are from the public goldens in `conformance/goldens/UIKit/
   gets didDisappear between them.
 - Q12, views a callback adds to the window (`root_*_add_subview`): one added from `loadView()` or `viewDidLoad()` is
   below the root's containers, one added from `viewWillAppear(_:)` is above them.
+- Q17, clearing after a replacement during which `viewWillDisappear(_:)` assigned a third root
+  (`root_will_disappear_replace_clear_returned`): the third still gets its layout callbacks and didAppear, before the
+  didDisappear of the original and of the replacement.
 - Q20–Q21: `first_view_read`, `inspect_unloaded_view`, `load_if_needed_twice` confirm lazy loading
   happens once and inspection does not load.
 - Q22–Q24: `assign_unloaded_view` and `direct_load_view` show assignment and direct load do not
@@ -417,9 +420,6 @@ The following answers are from the public goldens in `conformance/goldens/UIKit/
 - Rotation, other devices, a second screen, and assigning `screen`.
 - A window never made key, shown while no window of the app is key. The target leaves it not key. A probe would need
   to know that the probe host has no key window then.
-- A root assigned from the outgoing root's disappearance callback, when the outer assignment's root is cleared
-  before the run loop advances. The target gives the nested root no didAppear then. A probe would record its
-  callbacks after the run loop.
 - Changing a loaded root's view while it is installed. Record the final hierarchy and callback order.
 - `init(coder:)` and `encode(with:)` of a view controller: archiving a plain controller and reading it back.
 
@@ -517,8 +517,7 @@ The holdout samples some of these cases with other window frames.
 
 `root_will_disappear_replace_clear_returned` replaces a shown root, assigns a third controller from the outgoing
 root's `viewWillDisappear(_:)`, and sets the root to nil after the outer assignment returns, before the run loop
-advances. It records all three controllers' callbacks to tell whether the third still gets `viewDidAppear(_:)`. It has
-no oracle answer yet; until then the target's behavior there is not verified. The holdout samples this case with
+advances. It records all three controllers' callbacks, with its answer under Q17. The holdout samples this case with
 another window frame.
 
 ## Standalone launch

@@ -1649,6 +1649,7 @@ open class UIWindow: UIView {
             MainActor.assumeIsolated {
                 guard let self, !self.appearancePending else { return }
                 self.layoutIfNeeded()
+                self.finishNestedAppearances()
                 self.finishRootDisappearances()
                 let removals = self.beginDisplacedPresentationRemovals()
                 self.finishRetainedAppearances()
@@ -1732,12 +1733,7 @@ open class UIWindow: UIView {
         appearanceReady = false
         completingAppearance = true
         defer { completingAppearance = false }
-        let nested = nestedRootAppearances
-        nestedRootAppearances.removeAll()
-        for root in nested {
-            root.forwardLayoutAppearance(false)
-            root.forwardDidAppear(false)
-        }
+        finishNestedAppearances()
         finishRootDisappearances()
         guard isPresenting(controller, generation) else {
             finishRootDisappearances()
@@ -1751,6 +1747,14 @@ open class UIWindow: UIView {
         }
         finishRetainedAppearances()
         for remove in removals { remove() }
+    }
+    private func finishNestedAppearances() {
+        let nested = nestedRootAppearances
+        nestedRootAppearances.removeAll()
+        for root in nested {
+            root.forwardLayoutAppearance(false)
+            root.forwardDidAppear(false)
+        }
     }
     private func finishRetainedAppearances() {
         let retained = laidOutRetainedRoots
