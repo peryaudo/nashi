@@ -191,7 +191,7 @@ public func CGImageDestinationSetProperties(_ idst: CGImageDestination, _ proper
     idst.set(properties)
 }
 public func CGImageDestinationFinalize(_ idst: CGImageDestination) -> Bool { idst.finalize() }
-public func CGImageDestinationCopyTypeIdentifiers() -> CFArray { destinationTypes }
+public func CGImageDestinationCopyTypeIdentifiers() -> CFArray { destinationTypes as NSArray }
 public func CGImageDestinationGetTypeID() -> CFTypeID { UInt(bitPattern: ObjectIdentifier(CGImageDestination.self)) }
 
 // MARK: - Property values
@@ -862,7 +862,7 @@ private func iptcData(_ metadata: ImageMetadata) -> [UInt8]? {
 
 // MARK: - Color profile
 
-/// An ICC version 4 matrix profile of Display P3: the P3 D65 primaries and white point adapted to D50
+/// An ICC version 4 matrix profile of Display P3: the P3 D65 primaries and white point brought to D50
 /// by the Bradford transform, with the sRGB transfer function.
 private let displayP3Profile: [UInt8] = {
     func fixed(_ value: Double) -> [UInt8] { bigEndian(Int((value * 65536).rounded()) & 0xffff_ffff) }
