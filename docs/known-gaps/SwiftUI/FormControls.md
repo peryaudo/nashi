@@ -108,3 +108,6 @@ No golden records `opacity(_:)` followed by `animation(_:)`: the oracle's runs o
 The rule that a `VStack` or `HStack` keeps its proposal across the axis rests on that launch tree alone; no probe isolates it. See
 [Layout](../../spec/SwiftUI/Layout.md#recorded-by-the-first-apps-launch-tree) and the overlay observations in
 [FormControls](../../spec/SwiftUI/FormControls.md).
+
+- Review finding open, not verified against the oracle: `Sources/SwiftUI/ViewCore.swift`:2104: Default VStack spacing next to a ZStack (or an overlaid implicit group) of exactly one view that is a Text or a row containing text: the target uses the inner view's text distances, which no oracle answer confirms.
+- Review finding open, not verified against the oracle: `Sources/SwiftUI/ViewCore.swift`:3308: Segmented Picker titles and ideal width under environment(\.sizeCategory, _) other than large: the target keeps the large footnote.
