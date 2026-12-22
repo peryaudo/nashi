@@ -261,6 +261,8 @@ content that change while the screen is covered. The overlay controls are not af
 
 - Review finding open, not verified against the oracle: `Sources/SwiftUI/ViewCore.swift`:2612: The default font and color of Text in a sheet presented from a view inside a List section header.
 - Review finding open, not verified against the oracle: `Sources/SwiftUI/ViewCore.swift`:2612: The font and color of the label of a Button in a List section header.
+- Review finding open, not verified against the oracle: `Sources/SwiftUI/ViewCore.swift`:1822: A hosting controller's view whose backgroundColor the app sets to UIColor.white, in a window whose overrideUserInterfaceStyle is dark.
+- Review finding open, not verified against the oracle: `Sources/SwiftUI/ViewCore.swift`:4781: The background of a sheet and the colors of its Text and unpainted shapes when the presenting view has a dark color scheme set in the environment.
 
 ## The indicator of rows that fit
 
