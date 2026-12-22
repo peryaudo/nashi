@@ -4189,7 +4189,7 @@ sys.exit(1 if failed else 0)
         env = dict(scratch_env(), REPLAYS=str(self.log), RAN=str(self.ran), BUILD_STATUS="0",
                    ITEM_FAILURES=item, MAIN_FAILURES=main, NEEDS=needs)
         ran = subprocess.run(["harness/failure-origin", ITEM], cwd=self.root, capture_output=True,
-                             text=True, env=env, timeout=30)
+                             text=True, env=env, timeout=HANG_LIMIT)
         self.assertEqual((ran.returncode, ran.stderr), (0, ""))
         for name in ("zz_sealed", "zz_beside"):
             self.assertNotIn(name, ran.stdout)
@@ -4329,7 +4329,7 @@ sys.exit(1 if failed else 0)
                    ITEM_FAILURES="", MAIN_FAILURES=failing, NEEDS=needs, NASHI_RUN_DIR=str(run_dir))
         ran = subprocess.run(["harness/failure-origin", "--recheck", git(self.root, "rev-parse", "main").strip(), *item],
                              cwd=self.root, input=json.dumps([[self.command, unit]]), capture_output=True,
-                             text=True, env=env, timeout=30)
+                             text=True, env=env, timeout=HANG_LIMIT)
         self.assertEqual((ran.returncode, ran.stdout), (0, ""))
         return (json.loads((run_dir / "result.json").read_text())["resolved"],
                 [json.loads(line) for line in self.ran.read_text().splitlines()], ran.stderr)
