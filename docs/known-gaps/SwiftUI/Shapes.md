@@ -31,6 +31,11 @@ The entries of `Path`, `Shape`, `InsettableShape`, `RoundedRectangle` and `Anima
 The region in which a tap counts under `contentShape(_:eoFill:)`. No probe can deliver a touch in the oracle's host app ([TouchEvents](../UIKit/TouchEvents.md)). The memo's section "Not probed: hit testing" lists the points that
 would tell.
 
+## Waiting for `SwiftUI/Path`
+
+The public probe `path_contains_earlier_open` does not compile on the target: `Path.move(to:)`, `Path.addLine(to:)` and `Path.contains(_:eoFill:)` belong to `SwiftUI/Path`, are not declared and have no
+entry in `api-docs/SwiftUI.json`. Its golden has every open subpath closed, as the target's hit testing does.
+
 ## Beyond the bound of the item
 
 - Feedback that does not come to rest: a path or a corner radius that follows its own measured size.

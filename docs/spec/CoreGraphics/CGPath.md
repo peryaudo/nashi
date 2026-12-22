@@ -449,14 +449,18 @@ Containment (U45–U50)
   subpath followed by a move gets no closing edge, under either rule, whether it is a line,
   a curve or an arc, or the subpath that continues after a close
   (`conformance/regressions/CoreGraphics/s9.json`, `s10.json`, `s11.json`, `s33.json`,
-  `s51.json`, `s55.json`). The rule that the last subpath of the path is closed rests on the
-  single open subpath of `containment_open_triangle`.
-  Awaiting the oracle: whether a last subpath that follows others is closed to its own start
-  (`containment_two_open_triangles`, `containment_line_then_open_triangle`; the points beside each
-  shape tell a missing edge apart whichever way crossings are counted), the chord of an earlier
-  open subpath (`containment_earlier_open_chord`), a lone move before a later subpath
-  (`containment_earlier_lone_move`), and whether filling and SwiftUI's `Path.contains` differ
-  (`BitmapContext/fill_earlier_open_subpath`, `SwiftUI/Shapes/path_contains_earlier_open`).
+  `s51.json`, `s55.json`).
+- The last subpath is closed to its own start, also after other open subpaths: a point left of
+  the first of two shapes is inside, and one left of the second is outside, under both rules
+  (`containment_two_open_triangles`, `containment_line_then_open_triangle`).
+- With an open two-segment subpath before a rectangle, two points of the region it spans with its
+  missing chord, one on the chord, are inside (`containment_earlier_open_chord`); the ray toward
+  positive x meets one of its segments from both, so this agrees with the chord being no edge.
+  A lone move before a later subpath contains its own point under both rules
+  (`containment_earlier_lone_move`).
+- Filling differs: `CGContext.fillPath` paints the inside of an earlier open triangle
+  (`BitmapContext/fill_earlier_open_subpath`). SwiftUI's `Path.contains` also closes it
+  (`SwiftUI/Shapes/path_contains_earlier_open`).
 
 Copies (U51–U53)
 - All six combinations of empty, immutable and mutable paths with `copy()` and

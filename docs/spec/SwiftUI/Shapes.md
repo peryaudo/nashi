@@ -191,9 +191,10 @@ The public goldens record the answers above.
   The custom shape records its local path rectangle at mount and on the
   changed style, and no new path rectangle on the equal-input update.
 
-`path_contains_earlier_open` (awaiting the oracle) asks `Path.contains(_:eoFill:)` about an open
-triangle followed by a move and a rectangle, to see whether it omits the earlier closing edge as
-[CGPath](../CoreGraphics/CGPath.md) records for `CGPath.contains`.
+`Path.contains(_:eoFill:)` closes an open triangle that a move and a rectangle follow: a point
+inside the triangle is inside and one left of it is outside, under both rules
+(`path_contains_earlier_open`). `CGPath.contains` differs
+([CGPath](../CoreGraphics/CGPath.md)).
 
 ## Not probed: hit testing
 
