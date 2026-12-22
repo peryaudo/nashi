@@ -29,3 +29,4 @@ The oracle records nothing for these; the target ends with `nashiUnimplemented`.
 - Seams between abutting cells whose lattice origin is fractional or that are turned: Nashi clips each
   cell with antialiasing. The rounding under rotation and shear is Nashi's choice within the one pixel
   that the tiling modes allow. See "Not probed" in the memo.
+- Review finding open, not verified against the oracle: `docs/spec/CoreGraphics/Patterns.md`: CGContext fills, strokes and clips with a pattern over a shape whose edges cover pixels in part (an ellipse, a slanted line, a rectangle at fractional coordinates), under the normal and copy blend modes: the edge pixel values.
