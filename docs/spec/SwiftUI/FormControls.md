@@ -287,8 +287,9 @@ padded at the top.
 ## Faded containers and narrow controls
 
 `opacity_zero_container_controls` and `opacity_nested_halves_controls` record the private view above each control with alpha 0, and 0.25
-for two nested halves, and the control with alpha 1. `opacity_zero_then_animation_controls` is quarantined: three oracle runs did not
-agree; the unit tests show the same result for `animation(_:)` on the target.
+for two nested halves, and the control with alpha 1. The probe that ended in
+`animation(.default)` got no golden, since three oracle runs did not agree, and is discarded. That `animation(_:)` changes nothing at rest
+rests on the launch tree, and the unit tests show it on the target.
 
 `slider_narrower_than_thumb` (widths 0, 10, 18 and 30 at values 0, 0.5 and 1):
 

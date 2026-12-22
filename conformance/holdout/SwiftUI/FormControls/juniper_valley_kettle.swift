@@ -71,16 +71,15 @@ private func observe<V: View>(_ r: Recorder, _ root: V) {
 
 private struct Stack: View {
     var body: some View {
-        VStack {
-        Toggle(isOn: .constant(true)) { Color.red.frame(width: 18, height: 12) }
-        Picker("Choice", selection: .constant(1)) { Text("A").tag(0); Text("B").tag(1) }.pickerStyle(.segmented)
-        Slider(value: .constant(Double(0.25)), in: 0...1)
+        HStack {
+        Slider(value: .constant(Double(0.75)), in: 0...1)
+        Toggle(isOn: .constant(false)) { Color.blue.frame(width: 10, height: 20) }
         }
-        .frame(width: 260)
+        .frame(width: 300)
     }
 }
 
 @MainActor
-func probe_SwiftUI_FormControls_opacity_zero_then_animation_controls(_ r: Recorder) {
-    observe(r, Stack().opacity(0).animation(.default))
+func probe_SwiftUI_FormControls_juniper_valley_kettle(_ r: Recorder) {
+    observe(r, VStack { Stack().opacity(0.4) }.opacity(0))
 }
