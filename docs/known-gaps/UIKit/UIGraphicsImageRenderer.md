@@ -74,4 +74,4 @@ states a choice is under "Choices the target makes" there.
   PNG decoding (memo U33), but traps on the target at its extended case (see "Encoders" above). No
   golden has samples after `cgContext.fill` or a filled path in an automatic-range renderer.
 - `UIColor.set()`, `setFill()` and `setStroke()` with no current context: whether each call returns
-  is not recorded. The target does not declare them yet (above).
+  is not recorded. On the target each returns and changes nothing.
