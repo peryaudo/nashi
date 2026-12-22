@@ -1712,3 +1712,9 @@ expression is compiled in Foundation to reuse the overlay's locale-aware search.
 - Situation: a protocol schedules timers on the run loop of `startLoading()` and has its challenge's sender called on that thread (`docs/spec/Foundation/URLSessionChallenges.md`, U3, U13, U18). The session's worker is a dispatch queue, which runs no run loop.
 - Decision: each session starts `startLoading()` and `stopLoading()` on one thread of its own, started with the first load, and its worker waits for each call, which keeps the order the worker had. A challenge's sender is called through that thread's run loop, whichever thread sent the challenge (the memo's U18).
 - Rejected: one thread for all sessions (a protocol that waits in `startLoading()` for a load of another session would never get it); a thread per task (a thread for each load for no observed difference).
+
+## ADR-0285 — A first screen with a toolbar button shows the upper material image in the layout test
+
+- Context: `Tests/NashiBuildTests/SwiftUIFirstScreenLayout.swift` expected the image hidden on a searchable short list mounted with a toolbar button. The golden `SwiftUI/SystemFont/first_screen_links_full_chain` records that setup with the image visible, frame (-120, -166, 642, 332), alpha 0.01.
+- Decision: the test follows the golden. The same mount now asserts the visible image with its frame and alpha, and the hidden assertions it held move to the same view without the button, which `first_screen_links_without_toolbar` records as hidden.
+- Rejected: hiding the image for lists mounted with the screen, which contradicts the golden only to keep the earlier expectation.

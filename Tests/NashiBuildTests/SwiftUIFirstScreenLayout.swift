@@ -133,25 +133,35 @@ private extension View {
     }
 
     private static func navigationMaterialAfterContentChange() {
-        func content(_ loaded: Bool) -> some View {
+        func content(_ loaded: Bool, button: Bool = true) -> some View {
             NavigationStack {
                 Group {
                     if loaded {
                         List { Text("Oak"); Text("Birch") }
                             .searchable(text: .constant(""))
                             .refreshable {}
-                            .toolbar { ToolbarItem { Button(action: {}) { Text("Add") } } }
+                            .toolbar { ToolbarItem { if button { Button(action: {}) { Text("Add") } } } }
                     } else {
                         Text("Loading")
                     }
                 }.navigationTitle("Woodland")
             }
         }
-        mounted(content(true)) { host, _ in
+        mounted(content(true, button: false)) { host, _ in
             let scroll = descendants(host.view, of: UIScrollView.self).first!
             let materials = descendants(scroll, of: UIImageView.self)
             precondition(materials.contains { $0.isHidden && $0.bounds == .zero })
             precondition(!materials.contains { $0.bounds.height == 332 })
+        }
+        // A toolbar button shows the upper image on a first screen mounted with its list.
+        mounted(content(true)) { host, window in
+            let scroll = descendants(host.view, of: UIScrollView.self).first!
+            let materials = descendants(scroll, of: UIImageView.self)
+            precondition(!materials.contains { $0.isHidden && $0.bounds == .zero })
+            let top = materials.first { $0.bounds.height == 332 }!
+            let viewport = scroll.convert(scroll.bounds, to: window)
+            precondition(!top.isHidden && abs(top.alpha - 0.01) < 0.0001)
+            precondition(top.convert(top.bounds, to: window) == CGRect(x: viewport.minX - 120, y: viewport.minY - 166, width: viewport.width + 240, height: 332))
         }
         mounted(content(false)) { host, window in
             host.rootView = content(true)
