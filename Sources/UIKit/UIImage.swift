@@ -294,8 +294,18 @@ open class UIImage: NSObject, NSSecureCoding, NSItemProviderReading, NSItemProvi
     open func draw(in rect: CGRect) { nashiUnimplemented("UIImage.draw(in:)") }
     open func draw(in rect: CGRect, blendMode: CGBlendMode, alpha: CGFloat) { nashiUnimplemented("UIImage.draw(in:blendMode:alpha:)") }
     open func drawAsPattern(in rect: CGRect) { nashiUnimplemented("UIImage.drawAsPattern(in:)") }
-    public func pngData() -> Data? { nashiUnimplemented("UIImage.pngData()") }
-    public func jpegData(compressionQuality: CGFloat) -> Data? { nashiUnimplemented("UIImage.jpegData(compressionQuality:)") }
+    public func pngData() -> Data? {
+        guard let backing else { return nil }
+        guard orientation == .up, let data = nashiPNGData(backing) else { nashiUnimplemented("UIImage.pngData()") }
+        return data
+    }
+    public func jpegData(compressionQuality: CGFloat) -> Data? {
+        guard let backing else { return nil }
+        guard orientation == .up, let data = nashiJPEGData(backing, quality: compressionQuality) else {
+            nashiUnimplemented("UIImage.jpegData(compressionQuality:)")
+        }
+        return data
+    }
 }
 
 public struct UIImageReader {}

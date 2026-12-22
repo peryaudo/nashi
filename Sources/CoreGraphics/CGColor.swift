@@ -168,6 +168,28 @@ public final class CGColor: @unchecked Sendable, Hashable {
                 Double(blue.addingProduct(0.9967608451843262, b))]
     }
 
+    // Linear-light matrices between the sRGB and Display P3 primaries (both
+    // D65), as tabulated in CSS Color 4, https://www.w3.org/TR/css-color-4/.
+    private static let p3ToSRGB: [[Double]] = [
+        [1.2249401763, -0.2249401763, 0],
+        [-0.0420569547, 1.0420569547, 0],
+        [-0.0196375546, -0.0786360456, 1.0982736001]]
+    private static let sRGBToP3: [[Double]] = [
+        [0.8224619687, 0.1775380313, 0],
+        [0.0331941989, 0.9668058011, 0],
+        [0.0170826307, 0.0723974407, 0.9105199286]]
+
+    private static func apply(_ matrix: [[Double]], _ rgb: [Double]) -> [Double] {
+        matrix.map { $0[0] * rgb[0] + $0[1] * rgb[1] + $0[2] * rgb[2] }
+    }
+
+    // Converts straight-alpha encoded components between the bitmap RGB spaces.
+    // Both curves are sRGB's, mirrored for negative extended values.
+    static func convertRGB(_ rgb: [Double], fromP3: Bool, toP3: Bool) -> [Double] {
+        guard fromP3 != toP3 else { return rgb }
+        return apply(fromP3 ? p3ToSRGB : sRGBToP3, rgb.map { linear($0, gray: false) }).map(encoded)
+    }
+
     public func converted(
         to requested: CGColorSpace, intent: CGColorRenderingIntent, options: CFDictionary?
     ) -> CGColor? {
@@ -187,7 +209,9 @@ public final class CGColor: @unchecked Sendable, Hashable {
             let color = CGColor(space: base, values: entry.map { CGFloat($0) / 255 } + [alpha])
             return color.converted(to: requested, intent: intent, options: options)
         }
-        guard space.converts, destination.converts,
+        let fromP3 = space.name == CGColorSpace.displayP3
+        let toP3 = destination.name == CGColorSpace.displayP3
+        guard space.converts || fromP3, destination.converts || toP3,
               [CGColorSpaceModel.rgb, .monochrome].contains(space.model),
               [CGColorSpaceModel.rgb, .monochrome].contains(destination.model) else {
             nashiUnimplemented("CGColor.converted(to:intent:options:)")
@@ -199,7 +223,7 @@ public final class CGColor: @unchecked Sendable, Hashable {
         let destinationGeneric = destination == CGColorSpace.genericRGB || destination == CGColorSpace.genericGray
 
         // The device and corresponding bounded named space share their components.
-        if sourceGray == destinationGray && !sourceGeneric && !destinationGeneric &&
+        if sourceGray == destinationGray && !sourceGeneric && !destinationGeneric && fromP3 == toP3 &&
             space.componentRange == .unit && destination.componentRange == .unit &&
             space.isLinear == destination.isLinear {
             return CGColor(space: destination, values: values, clamp: false)
@@ -221,6 +245,7 @@ public final class CGColor: @unchecked Sendable, Hashable {
         } else {
             channels = input.map { Self.linear($0, gray: sourceGray) }
         }
+        if fromP3 { channels = Self.apply(Self.p3ToSRGB, channels) }
         if sourceGray && !destinationGray {
             channels = Array(repeating: channels[0], count: 3)
         } else if space == CGColorSpace.genericRGB && !destinationGray {
@@ -237,9 +262,10 @@ public final class CGColor: @unchecked Sendable, Hashable {
         } else if destination == CGColorSpace.genericRGB && !sourceGray {
             channels = Self.toGenericRGB(channels)
         }
+        if toP3 { channels = Self.apply(Self.sRGBToP3, channels) }
         let encoded = destination.isLinear ? channels : channels.map(destinationGeneric ? Self.genericEncoded : Self.encoded)
         var components = encoded.map { CGFloat(Float($0)) }
-        if destination.componentRange == .unit { components = components.map(Self.clamp) }
+        if destination.componentRange == .unit || toP3 { components = components.map(Self.clamp) }
         return CGColor(space: destination, values: components + [alpha], clamp: false)
     }
 

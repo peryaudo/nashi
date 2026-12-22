@@ -960,7 +960,7 @@ open class UIView: UIResponder, @preconcurrency NSCoding {
     open func resizableSnapshotView(from rect: CGRect, afterScreenUpdates afterUpdates: Bool, withCapInsets capInsets: UIEdgeInsets) -> UIView? { nashiUnimplemented("UIView.resizableSnapshotView(from:afterScreenUpdates:withCapInsets:)") }
     open func snapshotView(afterScreenUpdates afterUpdates: Bool) -> UIView? { nashiUnimplemented("UIView.snapshotView(afterScreenUpdates:)") }
     @MainActor @preconcurrency open func drawHierarchy(in rect: CGRect, afterScreenUpdates afterUpdates: Bool) -> Bool {
-        guard let context = UIGraphicsImageRenderer.currentBitmap else {
+        guard let context = UIGraphicsGetCurrentContext() else {
             nashiUnimplemented("UIView.drawHierarchy(in:afterScreenUpdates:)")
         }
         if afterUpdates { layoutIfNeeded() }

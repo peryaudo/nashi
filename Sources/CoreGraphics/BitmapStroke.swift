@@ -11,7 +11,8 @@ extension CGContext {
         state.stroke = paint(gray: gray, alpha: alpha)
     }
     public func setStrokeColor(red: CGFloat, green: CGFloat, blue: CGFloat, alpha: CGFloat) {
-        state.stroke = paint(red: red, green: green, blue: blue, alpha: alpha)
+        state.stroke = paint(red: red, green: green, blue: blue, alpha: alpha,
+                             api: "CGContext.setStrokeColor(red:green:blue:alpha:)")
     }
 
     // U2: a negative width is ignored.

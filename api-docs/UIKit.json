@@ -37204,6 +37204,23 @@
       "area": "UIKit/AccessibilityBasics",
       "compileProbe": "UIKit/AccessibilityBasics/compile_UIView_accessibilityFrame",
       "note": "Documented on NSObject (the UIAccessibility informal protocol); declared on UIView in Nashi, docs/spec/UIKit/AccessibilityBasics.md D1."
+    },
+    {
+      "name": "UIGraphicsRendererFormat.copy(with:)",
+      "kind": "method",
+      "declaration": "func copy(with zone: NSZone? = nil) -> Any",
+      "requirementOf": "NSCopying",
+      "availability": {
+        "iOS": "10.0",
+        "iPadOS": "10.0",
+        "macCatalyst": "13.1",
+        "tvOS": "10.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nscopying/copy(with:)",
+      "area": "UIKit/UIGraphicsImageRenderer",
+      "compileProbe": "UIKit/UIGraphicsImageRenderer/compile_conformances_UIGraphicsRendererFormat"
     }
   ]
 }

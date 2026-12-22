@@ -6,207 +6,44 @@
   has a page with a declaration and no text. It is a second spelling of `init(for:)`, which has a
   full page. It has no `api-docs` entry; a target app that calls it is the reason to add one.
 
-## Linux baseline (2026-12-19)
+## Public probes left failing on the target (2026-12-21)
 
-`make conform FILTER=UIKit/UIGraphicsImageRenderer` exited unsuccessfully with
-`public 0/196 PASS (196 FAIL)` and no TRAP results. The reported Linux status is
-`build_error` (`no such module 'UIKit'`). All 196 public probes await the Linux
-UIKit module and the area's renderer, format, context and legacy graphics APIs.
-The failing probe IDs below are relative to `UIKit/UIGraphicsImageRenderer/`.
+Probe IDs are relative to `UIKit/UIGraphicsImageRenderer/`.
 
-- `bounds_negative`
-- `bounds_positive`
-- `clip_intersection`
-- `clip_rect_empty`
-- `clip_rect_infinite`
-- `clip_rect_negative`
-- `clip_rect_null`
-- `clip_transformed`
-- `closure_counts`
-- `compile_UIGraphicsBeginImageContext`
-- `compile_UIGraphicsBeginImageContextWithOptions`
-- `compile_UIGraphicsDrawingActions`
-- `compile_UIGraphicsEndImageContext`
-- `compile_UIGraphicsGetCurrentContext`
-- `compile_UIGraphicsGetImageFromCurrentImageContext`
-- `compile_UIGraphicsImageRendererContext_currentImage`
-- `compile_UIGraphicsImageRendererFormat_Range_automatic`
-- `compile_UIGraphicsImageRendererFormat_Range_extended`
-- `compile_UIGraphicsImageRendererFormat_Range_init_rawValue`
-- `compile_UIGraphicsImageRendererFormat_Range_standard`
-- `compile_UIGraphicsImageRendererFormat_Range_unspecified`
-- `compile_UIGraphicsImageRendererFormat_init_for`
-- `compile_UIGraphicsImageRendererFormat_opaque`
-- `compile_UIGraphicsImageRendererFormat_preferredRange`
-- `compile_UIGraphicsImageRendererFormat_prefersExtendedRange`
-- `compile_UIGraphicsImageRendererFormat_scale`
-- `compile_UIGraphicsImageRendererFormat_supportsHighDynamicRange`
-- `compile_UIGraphicsImageRenderer_DrawingActions`
-- `compile_UIGraphicsImageRenderer_image`
-- `compile_UIGraphicsImageRenderer_init_bounds_format`
-- `compile_UIGraphicsImageRenderer_init_size`
-- `compile_UIGraphicsImageRenderer_init_size_format`
-- `compile_UIGraphicsImageRenderer_jpegData`
-- `compile_UIGraphicsImageRenderer_pngData`
-- `compile_UIGraphicsPopContext`
-- `compile_UIGraphicsPushContext`
-- `compile_UIGraphicsRendererContext_cgContext`
-- `compile_UIGraphicsRendererContext_clip`
-- `compile_UIGraphicsRendererContext_fill`
-- `compile_UIGraphicsRendererContext_fill_blendMode`
-- `compile_UIGraphicsRendererContext_format`
-- `compile_UIGraphicsRendererContext_stroke`
-- `compile_UIGraphicsRendererContext_stroke_blendMode`
-- `compile_UIGraphicsRendererFormat_bounds`
-- `compile_UIGraphicsRendererFormat_default`
-- `compile_UIGraphicsRendererFormat_preferred`
-- `compile_UIGraphicsRenderer_allowsImageOutput`
-- `compile_UIGraphicsRenderer_context`
-- `compile_UIGraphicsRenderer_format`
-- `compile_UIGraphicsRenderer_init_bounds`
-- `compile_UIGraphicsRenderer_init_bounds_format`
-- `compile_UIGraphicsRenderer_prepare`
-- `compile_UIGraphicsRenderer_rendererContextClass`
-- `compile_UIGraphicsRenderer_runDrawingActions`
-- `compile_conformances_UIGraphicsImageRenderer`
-- `compile_conformances_UIGraphicsImageRendererContext`
-- `compile_conformances_UIGraphicsImageRendererFormat`
-- `compile_conformances_UIGraphicsImageRendererFormat_Range`
-- `compile_conformances_UIGraphicsRenderer`
-- `compile_conformances_UIGraphicsRendererContext`
-- `compile_conformances_UIGraphicsRendererFormat`
-- `compile_conforms_UIGraphicsImageRendererContext_Sendable`
-- `compile_conforms_UIGraphicsImageRendererFormat_Sendable`
-- `compile_conforms_UIGraphicsImageRenderer_Sendable`
-- `compile_type_UIGraphicsImageRenderer`
-- `compile_type_UIGraphicsImageRendererContext`
-- `compile_type_UIGraphicsImageRendererFormat`
-- `compile_type_UIGraphicsImageRendererFormat_Range`
-- `compile_type_UIGraphicsRenderer`
-- `compile_type_UIGraphicsRendererContext`
-- `compile_type_UIGraphicsRendererFormat`
-- `current_context_identity`
-- `current_image_snapshot`
-- `empty_0_0_image`
-- `empty_0_0_jpegData`
-- `empty_0_0_pngData`
-- `empty_0_10_image`
-- `empty_0_10_jpegData`
-- `empty_0_10_pngData`
-- `empty_10_0_image`
-- `empty_10_0_jpegData`
-- `empty_10_0_pngData`
-- `empty_negative_10_10_image`
-- `empty_negative_10_10_jpegData`
-- `empty_negative_10_10_pngData`
-- `entry_colors_false`
-- `entry_colors_true`
-- `entry_scale_1`
-- `entry_scale_2`
-- `entry_scale_3`
-- `fill_explicit_mode`
-- `fill_explicit_state`
-- `fill_global_alpha`
-- `fill_implicit_copy`
-- `fill_implicit_normal`
-- `fill_rect_empty`
-- `fill_rect_infinite`
-- `fill_rect_negative`
-- `fill_rect_null`
-- `format_copy`
-- `format_defaults`
-- `fractional_1_10_1`
-- `fractional_1_10_5`
-- `fractional_2_10_5`
-- `fractional_3_10_5`
-- `jpeg_header`
-- `jpeg_quality_2`
-- `jpeg_quality_nan`
-- `jpeg_quality_negative_1`
-- `legacy_changed_transform`
-- `legacy_colors_false`
-- `legacy_colors_true`
-- `legacy_default_colors`
-- `legacy_entry_opaque`
-- `legacy_entry_scale_1`
-- `legacy_entry_scale_2`
-- `legacy_entry_scale_3`
-- `legacy_entry_screen`
-- `legacy_equivalence`
-- `legacy_invalid_before_call`
-- `legacy_nearest_positive_scale`
-- `legacy_nearest_positive_size`
-- `legacy_nearest_positive_width`
-- `legacy_nested`
-- `legacy_no_context`
-- `legacy_size_1_10_1_10_9`
-- `legacy_size_1_10_5_7_25`
-- `legacy_size_1_5_20_12`
-- `legacy_size_2_10_5_7_25`
-- `legacy_size_3_10_5_7_25`
-- `legacy_unbalanced_end`
-- `legacy_unbalanced_pop`
-- `nesting`
-- `opaque_clear`
-- `output_context`
-- `pending_path`
-- `plain_context_stack`
-- `png_header`
-- `pop_empty`
-- `push_distinct_contexts`
-- `push_graphics_state`
-- `range_raw_values`
-- `range_switches`
-- `range_table_false_0`
-- `range_table_false_1`
-- `range_table_false_2`
-- `range_table_false_3`
-- `range_table_false_4`
-- `range_table_false_5`
-- `range_table_false_6`
-- `range_table_true_0`
-- `range_table_true_1`
-- `range_table_true_2`
-- `range_table_true_3`
-- `range_table_true_4`
-- `range_table_true_5`
-- `range_table_true_6`
-- `renderer_legacy_end`
-- `renderer_subclass`
-- `renderer_unbalanced_pop`
-- `renderer_unbalanced_push`
-- `retained_cgContext`
-- `retained_currentImage`
-- `reuse_state`
-- `run_drawing_actions`
-- `run_empty`
-- `scale_0`
-- `scale_0_5`
-- `scale_1_5`
-- `scale_infinity`
-- `scale_nan`
-- `scale_negative_2`
-- `stack_colors`
-- `stack_stroke_colors`
-- `stroke_combined_settings`
-- `stroke_dash_phase`
-- `stroke_dash_settings`
-- `stroke_explicit_mode`
-- `stroke_explicit_state`
-- `stroke_global_alpha`
-- `stroke_implicit_copy`
-- `stroke_implicit_normal`
-- `stroke_join_settings`
-- `stroke_line_settings`
-- `stroke_placement`
-- `stroke_rect_empty`
-- `stroke_rect_infinite`
-- `stroke_rect_negative`
-- `stroke_rect_null`
-- `stroke_smaller_than_width`
-- `thread_context_stack`
-- `trait_formats`
-- `unbalanced_restoreGState`
-- `unbalanced_saveGState`
-- `unclosed_layer`
-- `wide_color_samples`
+Strokes. `UIGraphicsRendererContext.stroke(_:)` and `stroke(_:blendMode:)` are
+`nashiUnimplemented`, and `CGContext` declares no `stroke`, `setLineJoin` or `setLineDash`.
+The oracle records the strokes' samples (memo U23–U26 and U50); the target gives none.
+
+- Trap at `c.stroke(rect)`: `entry_colors_false`, `entry_colors_true`, `pending_path`,
+  `stroke_global_alpha`, `stroke_implicit_copy`, `stroke_implicit_normal`, `stroke_placement`,
+  `stroke_rect_empty`, `stroke_rect_infinite`, `stroke_rect_negative`, `stroke_rect_null`,
+  `stroke_smaller_than_width`.
+- Build error at `cgContext.stroke(rect)`: `legacy_default_colors`, `stroke_line_settings`.
+- Build error at `setLineJoin`: `stroke_combined_settings`, `stroke_dash_phase`,
+  `stroke_join_settings`. At `setLineDash`: `stroke_dash_settings`.
+
+Blend modes. Build error at `CGBlendMode.multiply`, which `CoreGraphics/BlendModes` adds:
+`fill_explicit_mode`, `fill_explicit_state`, `stroke_explicit_mode`, `stroke_explicit_state`.
+
+Other areas' members.
+
+- `stack_colors`, `stack_stroke_colors`: build error at `UIColor.setFill()`, `set()` and
+  `setStroke()`, which have no `api-docs` entry. The oracle records each call changing the
+  current context only (U44, U49).
+- `trait_formats`: build error at `UIDisplayGamut`, `UITraitCollection(traitsFrom:)`,
+  `init(displayScale:)` and `init(displayGamut:)`, which `UIKit/UITraitCollection` does not declare.
+  The oracle records scale 1, 2, 3 retained and unset 3; range automatic, standard, extended for
+  unset, sRGB, P3 (U4). `init(for:)` on the target gives scale 3 and automatic for every trait
+  collection it can build.
+
+Encoders.
+
+- `png_header`: traps in `UIImage.pngData()` for the extended range: there is no 16-bit encoder,
+  and the profile that `iCCP` holds is not recorded. For the 8-bit ranges the oracle also records
+  the chunks `IHDR,sRGB,eXIf,pHYs,iDOT,IDAT,IDAT,IEND` (U33); libpng writes `IHDR,sRGB,IDAT,IEND`.
+  The contents of `eXIf`, `pHYs` and `iDOT` are not recorded.
+- `jpeg_header`: at quality 0 the decoded samples differ; the encoder's quantization at each quality
+  is not established. Nontransparent/opaque, first sample: oracle (0.458824, 0.243137, 0.74902),
+  target (0.376471, 0.290196, 0.823529). Half-alpha sample: oracle (0.898039, 0.615686, 0.709804)
+  nontransparent and (0.388235, 0.105882, 0.2) opaque; target (0.929412, 0.662745, 0.752941) and
+  (0.427451, 0.160784, 0.25098).

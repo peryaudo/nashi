@@ -181,3 +181,4 @@ Foundation/URLSessionChallenges
 CoreGraphics/ColorSpaces
 CoreGraphics/Stroke
 Foundation/TaskProgress
+UIKit/UIGraphicsImageRenderer

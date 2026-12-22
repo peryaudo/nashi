@@ -112,16 +112,28 @@ public final class CGContext: Hashable {
     var hasUnboundedPathRectangles: Bool { !unboundedPathRectangles.isEmpty }
     private var stack: [State] = []
     private var layers: [TransparencyLayer] = []
-    private let storage: UnsafeMutableRawPointer
-    private let ownsStorage: Bool
-    public let width: Int
-    public let height: Int
-    public let bitsPerComponent: Int
-    public let bitsPerPixel: Int
-    public let bytesPerRow: Int
-    public let colorSpace: CGColorSpace?
-    public let bitmapInfo: CGBitmapInfo
-    public let alphaInfo: CGImageAlphaInfo
+    private var storage: UnsafeMutableRawPointer
+    private var ownsStorage: Bool
+    private let pixelWidth: Int
+    private let pixelHeight: Int
+    private var storedBitsPerComponent: Int
+    private var storedBitsPerPixel: Int
+    private var storedBytesPerRow: Int
+    private var storedColorSpace: CGColorSpace?
+    private var storedBitmapInfo: CGBitmapInfo
+    private var storedAlphaInfo: CGImageAlphaInfo
+    // A renderer context that picks its image format from what is drawn
+    // (UIGraphicsImageRenderer memo U30). It reports no bitmap.
+    private var deferred = false
+    private var painted = false
+    public var width: Int { deferred ? 0 : pixelWidth }
+    public var height: Int { deferred ? 0 : pixelHeight }
+    public var bitsPerComponent: Int { deferred ? 0 : storedBitsPerComponent }
+    public var bitsPerPixel: Int { deferred ? 0 : storedBitsPerPixel }
+    public var bytesPerRow: Int { deferred ? 0 : storedBytesPerRow }
+    public var colorSpace: CGColorSpace? { deferred ? nil : storedColorSpace }
+    public var bitmapInfo: CGBitmapInfo { deferred ? [] : storedBitmapInfo }
+    public var alphaInfo: CGImageAlphaInfo { deferred ? .none : storedAlphaInfo }
     public var interpolationQuality: CGInterpolationQuality {
         get { state.quality }
         set { state.quality = newValue }
@@ -136,6 +148,7 @@ public final class CGContext: Hashable {
         if bitsPerComponent == 5, space == CGColorSpaceCreateDeviceRGB(),
            alpha == .premultipliedLast, order == 0 { return nil }
         let rgb = space == CGColorSpaceCreateDeviceRGB() || space.name == CGColorSpace.sRGB
+            || space.name == CGColorSpace.displayP3
         let gray = space == CGColorSpaceCreateDeviceGray()
         guard bitsPerComponent == 8, rgb || gray, alpha.rawValue <= 7,
               [UInt32(0), 4096, 8192, 12288, 16384].contains(order) else {
@@ -154,15 +167,59 @@ public final class CGContext: Hashable {
         guard !sizeOverflow, let memory = data ?? calloc(1, size) else { return nil }
         storage = memory
         ownsStorage = data == nil
-        self.width = width
-        self.height = height
-        self.bitsPerComponent = bitsPerComponent
-        bitsPerPixel = pixelBytes * 8
-        self.bytesPerRow = stride
-        colorSpace = space
-        self.bitmapInfo = CGBitmapInfo(rawValue: bitmapInfo)
-        alphaInfo = alpha
+        pixelWidth = width
+        pixelHeight = height
+        storedBitsPerComponent = bitsPerComponent
+        storedBitsPerPixel = pixelBytes * 8
+        storedBytesPerRow = stride
+        storedColorSpace = space
+        storedBitmapInfo = CGBitmapInfo(rawValue: bitmapInfo)
+        storedAlphaInfo = alpha
     }
+
+    // The bitmap formats of UIKit's image renderer (UIGraphicsImageRenderer
+    // memo U13 and U30).
+    package enum RendererRange { case standard, extended, deferred }
+
+    package static func nashiRendererContext(width: Int, height: Int, opaque: Bool,
+                                             range: RendererRange) -> CGContext? {
+        let alpha: CGImageAlphaInfo = range == .standard
+            ? (opaque ? .noneSkipFirst : .premultipliedFirst)
+            : (opaque ? .noneSkipLast : .premultipliedLast)
+        let order = range == .standard ? CGBitmapInfo.byteOrder32Little.rawValue : 0
+        guard let context = CGContext(data: nil, width: width, height: height, bitsPerComponent: 8,
+                                      bytesPerRow: 0, space: CGColorSpace(name: CGColorSpace.sRGB)!,
+                                      bitmapInfo: alpha.rawValue | order) else { return nil }
+        context.deferred = range == .deferred
+        if range == .extended { context.widen() }
+        return context
+    }
+
+    // Replaces an 8-bit premultiplied RGBA bitmap with half-float extended sRGB.
+    private func widen() {
+        let (row, overflow) = pixelWidth.multipliedReportingOverflow(by: 8)
+        guard layers.isEmpty, !overflow, row <= Int.max - 31,
+              let buffer = calloc(pixelHeight, (row + 31) & ~31) else {
+            nashiUnimplemented("CGContext extended-range bitmap")
+        }
+        let stride = (row + 31) & ~31
+        for y in 0..<pixelHeight {
+            let source = storage.advanced(by: y * storedBytesPerRow).assumingMemoryBound(to: UInt8.self)
+            let target = buffer.advanced(by: y * stride).assumingMemoryBound(to: Float16.self)
+            for index in 0..<pixelWidth * 4 { target[index] = Float16(source[index]) / 255 }
+        }
+        free(storage)
+        storage = buffer
+        storedBitsPerComponent = 16
+        storedBitsPerPixel = 64
+        storedBytesPerRow = stride
+        storedColorSpace = CGColorSpace(name: CGColorSpace.extendedSRGB)
+        storedBitmapInfo = CGBitmapInfo(rawValue: storedAlphaInfo.rawValue
+            | CGBitmapInfo.floatComponents.rawValue | CGBitmapInfo.byteOrder16Little.rawValue)
+    }
+
+    // Whether fill colors keep components outside the unit range.
+    private var keepsExtendedColors: Bool { deferred || storedBitsPerComponent == 16 }
 
     deinit {
         for layer in layers { free(layer.storage) }
@@ -170,17 +227,23 @@ public final class CGContext: Hashable {
     }
 
     private var drawingStorage: UnsafeMutableRawPointer { layers.last?.storage ?? storage }
-    private var drawingStride: Int { layers.isEmpty ? bytesPerRow : width * 4 }
-    private var drawingPixelBytes: Int { layers.isEmpty ? bitsPerPixel / 8 : 4 }
-    private var drawingAlphaInfo: CGImageAlphaInfo { layers.isEmpty ? alphaInfo : .premultipliedLast }
-    private var drawingLittleEndian: Bool { layers.isEmpty && bitmapInfo.rawValue & ~UInt32(31) == 8192 }
+    private var drawingStride: Int { layers.isEmpty ? storedBytesPerRow : pixelWidth * 4 }
+    private var drawingPixelBytes: Int { layers.isEmpty ? storedBitsPerPixel / 8 : 4 }
+    private var drawingAlphaInfo: CGImageAlphaInfo { layers.isEmpty ? storedAlphaInfo : .premultipliedLast }
+    private var drawingLittleEndian: Bool { layers.isEmpty && storedBitmapInfo.rawValue & ~UInt32(31) == 8192 }
 
     public static func == (lhs: CGContext, rhs: CGContext) -> Bool { lhs === rhs }
     public func hash(into hasher: inout Hasher) { hasher.combine(ObjectIdentifier(self)) }
 
     public var data: UnsafeMutableRawPointer? { storage }
     public var ctm: CGAffineTransform { state.transform }
-    private var deviceBounds: CGRect { CGRect(x: 0, y: 0, width: width, height: height) }
+    // The device space of a bitmap has its origin at the top left (memo U11, U13
+    // and U30 of UIGraphicsImageRenderer).
+    public var userSpaceToDeviceSpaceTransform: CGAffineTransform {
+        deferred ? ctm : ctm.concatenating(CGAffineTransform(a: 1, b: 0, c: 0, d: -1, tx: 0,
+                                                             ty: CGFloat(pixelHeight)))
+    }
+    private var deviceBounds: CGRect { CGRect(x: 0, y: 0, width: pixelWidth, height: pixelHeight) }
     public var boundingBoxOfClipPath: CGRect {
         let bounds = state.clipBounds ?? deviceBounds
         return transformDeterminant == 0 ? bounds : bounds.applying(ctm.inverted())
@@ -209,26 +272,36 @@ public final class CGContext: Hashable {
         state.fill = paint(gray: gray, alpha: alpha)
     }
     public func setFillColor(red: CGFloat, green: CGFloat, blue: CGFloat, alpha: CGFloat) {
-        state.fill = paint(red: red, green: green, blue: blue, alpha: alpha)
+        state.fill = paint(red: red, green: green, blue: blue, alpha: alpha,
+                           api: "CGContext.setFillColor(red:green:blue:alpha:)")
     }
+    // A deferred or half-float bitmap keeps components outside the unit range.
     func paint(_ color: CGColor, api: String) -> Paint {
-        guard let destination = colorSpace,
+        let space = keepsExtendedColors ? CGColorSpace(name: CGColorSpace.extendedSRGB) : storedColorSpace
+        guard let destination = space,
               let converted = color.converted(to: destination, intent: .defaultIntent, options: nil),
               let components = converted.components else {
             nashiUnimplemented(api)
         }
-        return destination.model == .monochrome
-            ? paint(gray: components[0], alpha: converted.alpha)
-            : paint(red: components[0], green: components[1], blue: components[2], alpha: converted.alpha)
+        if destination.model == .monochrome { return paint(gray: components[0], alpha: converted.alpha) }
+        let kept = keepsExtendedColors && components.allSatisfy { $0.isFinite }
+        if !kept && destination.name != CGColorSpace.displayP3 {
+            return paint(red: components[0], green: components[1], blue: components[2],
+                         alpha: converted.alpha, api: api)
+        }
+        let rgb = components.prefix(3).map { kept ? $0 : Self.clamp($0) }
+        return Paint(red: rgb[0], green: rgb[1], blue: rgb[2], alpha: Self.clamp(converted.alpha))
     }
     func paint(gray: CGFloat, alpha: CGFloat) -> Paint {
         let component = Self.clamp(gray)
         return Paint(red: component, green: component, blue: component, alpha: Self.clamp(alpha))
     }
-    func paint(red: CGFloat, green: CGFloat, blue: CGFloat, alpha: CGFloat) -> Paint {
+    // Device RGB components; their conversion into a Display P3 bitmap is not observed.
+    func paint(red: CGFloat, green: CGFloat, blue: CGFloat, alpha: CGFloat, api: String) -> Paint {
+        guard storedColorSpace?.name != CGColorSpace.displayP3 else { nashiUnimplemented(api) }
         var result = Paint(red: Self.clamp(red), green: Self.clamp(green), blue: Self.clamp(blue),
                            alpha: Self.clamp(alpha))
-        if let space = colorSpace, space.model == .monochrome {
+        if let space = storedColorSpace, space.model == .monochrome {
             let color = CGColor(colorSpace: CGColorSpaceCreateDeviceRGB(),
                                 components: [result.red, result.green, result.blue, 1])!
             let gray = color.converted(to: space, intent: .defaultIntent, options: nil)!.components![0]
@@ -293,16 +366,17 @@ public final class CGContext: Hashable {
         let alpha = CGFloat(Float16(paint.alpha)) * state.alpha
         let premultiplied = [paint.red, paint.green, paint.blue].map { CGFloat(Float16(Float16($0) * Float16(alpha))) }
         let bytes = drawingStorage.assumingMemoryBound(to: UInt8.self)
-        for y in 0..<height {
-            for x in 0..<width {
-                let index = y * width + x
+        for y in 0..<pixelHeight {
+            for x in 0..<pixelWidth {
+                let index = y * pixelWidth + x
                 let amount = CGFloat(Self.coverageProduct(coverage[index], state.clip?[index] ?? 255)) / 255
                 guard amount > 0 else { continue }
                 let sourceAlpha = alpha * amount
                 let offset = y * drawingStride + x * 4
                 for channel in 0..<3 {
-                    let value = premultiplied[channel] * amount * 255 + CGFloat(bytes[offset + channel]) * (1 - sourceAlpha)
-                    bytes[offset + channel] = UInt8(clamping: Int(value.rounded()))
+                    let byte = offset + (drawingLittleEndian ? 2 - channel : channel)
+                    let value = premultiplied[channel] * amount * 255 + CGFloat(bytes[byte]) * (1 - sourceAlpha)
+                    bytes[byte] = UInt8(clamping: Int(value.rounded()))
                 }
                 let value = sourceAlpha * 255 + CGFloat(bytes[offset + 3]) * (1 - sourceAlpha)
                 bytes[offset + 3] = UInt8(clamping: Int(value.rounded()))
@@ -310,16 +384,51 @@ public final class CGContext: Hashable {
         }
     }
 
+    private func compositeHalfFloat(_ coverage: [UInt8], paint: Paint, clear: Bool) {
+        let alpha = clear ? 0 : paint.alpha * state.alpha
+        let source = [paint.red * alpha, paint.green * alpha, paint.blue * alpha, alpha]
+        for y in 0..<pixelHeight {
+            let row = storage.advanced(by: y * storedBytesPerRow).assumingMemoryBound(to: Float16.self)
+            for x in 0..<pixelWidth {
+                let index = y * pixelWidth + x
+                let amount = CGFloat(Self.coverageProduct(coverage[index], state.clip?[index] ?? 255)) / 255
+                guard amount > 0 else { continue }
+                let kept = 1 - amount * (clear || state.blend == .copy ? 1 : alpha)
+                for channel in 0..<4 {
+                    let value = source[channel] * amount + CGFloat(row[x * 4 + channel]) * kept
+                    row[x * 4 + channel] = Float16(Double(value))
+                }
+            }
+        }
+    }
+
     func draw(_ shape: PathCore, rule: CGPathFillRule, clear: Bool, pathFill: Bool = true,
               paint: Paint? = nil) {
         guard !shape.elements.isEmpty else { return }
-        let paint = paint ?? state.fill
+        var paint = paint ?? state.fill
+        if deferred && storedBitsPerComponent == 8 && !clear {
+            // A component outside the unit range (beyond conversion error) makes
+            // the content wide; the image is then half-float (memo U30).
+            let components = [paint.red, paint.green, paint.blue]
+            if components.contains(where: { $0 < -1 / 1024 || $0 > 1 + 1 / 1024 }) {
+                widen()
+            } else {
+                (paint.red, paint.green, paint.blue) =
+                    (Self.clamp(paint.red), Self.clamp(paint.green), Self.clamp(paint.blue))
+            }
+        }
+        painted = true
         let coverage = rasterCoverage(shape.finiteContours, rule: rule, pathFill: pathFill)
-        if nashiHierarchyCompositing && !clear && state.blend == .normal && !drawingLittleEndian && drawingAlphaInfo == .premultipliedLast && paint.alpha < 1 {
+        if storedBitsPerComponent == 16 && layers.isEmpty {
+            compositeHalfFloat(coverage, paint: paint, clear: clear)
+            return
+        }
+        if nashiHierarchyCompositing && !clear && state.blend == .normal && paint.alpha < 1
+            && drawingAlphaInfo == (drawingLittleEndian ? .premultipliedFirst : .premultipliedLast) {
             compositeHierarchyFill(coverage, paint: paint)
             return
         }
-        guard let w = Int32(exactly: width), let h = Int32(exactly: height),
+        guard let w = Int32(exactly: pixelWidth), let h = Int32(exactly: pixelHeight),
               let stride = Int32(exactly: drawingStride) else {
             nashiUnimplemented(clear ? "CGContext.clear(_:)" : "CGContext.fill(_:)")
         }
@@ -356,12 +465,12 @@ public final class CGContext: Hashable {
         func grayBlend(_ source: UInt8, _ destination: UInt8) -> UInt8 {
             UInt8(clamping: Int(source) + Int(destination) * complement / 255)
         }
-        for row in 0..<height {
+        for row in 0..<pixelHeight {
             let bitmapRow = drawingStorage.advanced(by: row * drawingStride).assumingMemoryBound(to: UInt8.self)
             var start: Int?
             var runCoverage: UInt8 = 0
             for x in 0...width {
-                let amount: UInt8 = x < width ? Self.coverageProduct(coverage[row * width + x], state.clip?[row * width + x] ?? 255) : 0
+                let amount: UInt8 = x < pixelWidth ? Self.coverageProduct(coverage[row * pixelWidth + x], state.clip?[row * pixelWidth + x] ?? 255) : 0
                 let covered = amount != 0
                 if amount == runCoverage { continue }
                 if let first = start {
@@ -443,17 +552,19 @@ public final class CGContext: Hashable {
               !isMask || (allowScaling && image.bitsPerComponent == 8 && image.bitsPerPixel == 8),
               let space = isMask ? CGColorSpaceCreateDeviceGray() : image.colorSpace,
               let bytes = image.dataProvider?.data,
-              image.decode == nil, !image.bitmapInfo.contains(.floatComponents),
+              image.decode == nil,
+              !image.bitmapInfo.contains(.floatComponents) || image.bitsPerComponent == 16,
               [CGColorSpaceModel.rgb, .monochrome, .indexed].contains(space.model),
               [8, 16].contains(image.bitsPerComponent),
-              let w = Int32(exactly: width), let h = Int32(exactly: height),
+              let w = Int32(exactly: pixelWidth), let h = Int32(exactly: pixelHeight),
               let stride = Int32(exactly: drawingStride),
-              width <= 16_384 else {
+              pixelWidth <= 16_384 else {
             nashiUnimplemented("CGContext.draw(_:in:byTiling:)")
         }
         let sampleSpace = space.model == .indexed ? space.baseColorSpace : space
         guard let sampleSpace,
               sampleSpace == CGColorSpaceCreateDeviceRGB() || sampleSpace.name == CGColorSpace.sRGB ||
+              sampleSpace.name == CGColorSpace.extendedSRGB || sampleSpace.name == CGColorSpace.displayP3 ||
               (space.model != .indexed && (sampleSpace == CGColorSpaceCreateDeviceGray() ||
                sampleSpace.name == CGColorSpace.genericGrayGamma2_2)) else {
             nashiUnimplemented("CGContext.draw(_:in:byTiling:)")
@@ -502,6 +613,7 @@ public final class CGContext: Hashable {
         let inverse = ctm.inverted()
         let coverage = byTiling ? nil : rasterCoverage(rectangles([rect]).finiteContours, rule: .winding, pathFill: false)
         if byTiling { beginPath() }
+        painted = true
         let alphaKind = image.alphaInfo.rawValue
         let first = alphaKind == 2 || alphaKind == 4 || alphaKind == 6
         let sourceBits = image.bitsPerComponent
@@ -510,6 +622,12 @@ public final class CGContext: Hashable {
         let little16 = image.bitmapInfo.rawValue & 0x7000 == 4096
         let little32 = image.bitmapInfo.rawValue & 0x7000 == 8192 && image.bitsPerPixel == 32
         let premultiplied = alphaKind == 1 || alphaKind == 2
+        let halfFloat = image.bitmapInfo.contains(.floatComponents)
+        let fromP3 = sampleSpace.name == CGColorSpace.displayP3
+        let toP3 = storedColorSpace?.name == CGColorSpace.displayP3
+        let converting = halfFloat || fromP3 != toP3
+        // A deferred bitmap would have to take the source's range.
+        if deferred && (halfFloat || fromP3) { nashiUnimplemented("CGContext.draw(_:in:byTiling:)") }
         let hasAlpha = (1...4).contains(alphaKind)
         let indexedTable = space.colorTable
         guard image.bitsPerPixel == components * sourceBits,
@@ -527,6 +645,7 @@ public final class CGContext: Hashable {
                 if sourceBits == 8 { return Double(bytes[offset])/255 }
                 let high = Int(bytes[offset + (little16 ? 1 : 0)])
                 let low = Int(bytes[offset + (little16 ? 0 : 1)])
+                if halfFloat { return Double(Float16(bitPattern: UInt16(high * 256 + low))) }
                 return Double(high*256+low)/65535
             }
             if isMask { return SIMD4(repeating: 1 - component(0)) }
@@ -543,7 +662,13 @@ public final class CGContext: Hashable {
             } else {
                 rgb = SIMD3(component(start), component(start+1), component(start+2))
             }
-            let color = premultiplied ? rgb : rgb * a
+            var color = premultiplied ? rgb : rgb * a
+            if converting && a > 0 {
+                let straight = color / a
+                let converted = CGColor.convertRGB([straight.x, straight.y, straight.z], fromP3: fromP3, toP3: toP3)
+                color = SIMD3(min(1, max(0, converted[0])), min(1, max(0, converted[1])),
+                              min(1, max(0, converted[2]))) * a
+            }
             return SIMD4(color.x, color.y, color.z, a)
         }
 
@@ -683,8 +808,8 @@ public final class CGContext: Hashable {
         let swappedAxes = inverse.a == 0 && inverse.d == 0
         let cacheAxes = directAxes || swappedAxes
         let filtered = sourceMap != nil || reduceX || reduceY || (allowScaling && !unitMapping)
-        var horizontalFilters = [ImageAxisFilter?](repeating: nil, count: filtered && cacheAxes ? (directAxes ? width : height) : 0)
-        var verticalFilters = [ImageAxisFilter?](repeating: nil, count: filtered && cacheAxes ? (directAxes ? height : width) : 0)
+        var horizontalFilters = [ImageAxisFilter?](repeating: nil, count: filtered && cacheAxes ? (directAxes ? pixelWidth : pixelHeight) : 0)
+        var verticalFilters = [ImageAxisFilter?](repeating: nil, count: filtered && cacheAxes ? (directAxes ? pixelHeight : pixelWidth) : 0)
         var horizontalScratch = ImageAxisFilter()
         var verticalScratch = ImageAxisFilter()
 
@@ -710,15 +835,15 @@ public final class CGContext: Hashable {
             nashiUnimplemented("CGContext.draw(_:in:byTiling:)")
         }
         defer { pixman_image_unref(destination) }
-        var pixels = [UInt32](repeating: 0, count: width)
-        var maskPixels = [UInt32](repeating: 0, count: width)
-        for row in 0..<height {
-            for column in 0..<width {
-                let amount = Self.coverageProduct(coverage?[row*width+column] ?? 255,
-                                                   state.clip?[row*width+column] ?? 255)
+        var pixels = [UInt32](repeating: 0, count: pixelWidth)
+        var maskPixels = [UInt32](repeating: 0, count: pixelWidth)
+        for row in 0..<pixelHeight {
+            for column in 0..<pixelWidth {
+                let amount = Self.coverageProduct(coverage?[row*pixelWidth+column] ?? 255,
+                                                   state.clip?[row*pixelWidth+column] ?? 255)
                 maskPixels[column] = UInt32(amount) << 24
                 guard amount != 0 else { pixels[column] = 0; continue }
-                let point = CGPoint(x: CGFloat(column)+0.5, y: CGFloat(height-row)-0.5).applying(inverse)
+                let point = CGPoint(x: CGFloat(column)+0.5, y: CGFloat(pixelHeight-row)-0.5).applying(inverse)
                 var u = (point.x-rect.minX)/rect.width
                 var v = (rect.maxY-point.y)/rect.height
                 if byTiling { u -= floor(u); v -= floor(v) }
@@ -798,11 +923,11 @@ public final class CGContext: Hashable {
     }
     private func rasterCoverage(_ shape: PathCore, rule: CGPathFillRule, pathFill: Bool,
                                 quantization: PathCore.ScanQuantization? = nil) -> [UInt8] {
-        if quantization == nil, let rectangle = shape.rectangularCoverage(width: width, height: height,
+        if quantization == nil, let rectangle = shape.rectangularCoverage(width: pixelWidth, height: pixelHeight,
                                                                           pathFill: pathFill, antialias: antialias) {
             return rectangle
         }
-        let mask = shape.coverage(width: width, height: height, rule: rule, quantization: quantization)
+        let mask = shape.coverage(width: pixelWidth, height: pixelHeight, rule: rule, quantization: quantization)
         return antialias ? mask : mask.map { $0 == 0 ? 0 : 255 }
     }
     private static func interpolate(_ a: UInt8, _ b: UInt8, _ amount: UInt8) -> UInt8 {
@@ -885,7 +1010,10 @@ public final class CGContext: Hashable {
     }
 
     public func beginTransparencyLayer(auxiliaryInfo: CFDictionary?) {
-        let (pixels, overflow) = width.multipliedReportingOverflow(by: height)
+        guard storedBitsPerComponent == 8 else {
+            nashiUnimplemented("CGContext.beginTransparencyLayer(auxiliaryInfo:)")
+        }
+        let (pixels, overflow) = pixelWidth.multipliedReportingOverflow(by: pixelHeight)
         guard !overflow, pixels <= Int.max / 4, let buffer = calloc(pixels, 4) else {
             nashiUnimplemented("CGContext.beginTransparencyLayer(auxiliaryInfo:)")
         }
@@ -912,11 +1040,11 @@ public final class CGContext: Hashable {
         } else {
             channels = pixelBytes == 2 ? [0, 3] : [0]
         }
-        for row in 0..<height {
-            for x in 0..<width {
-                let coverage = state.clip?[row * width + x] ?? 255
+        for row in 0..<pixelHeight {
+            for x in 0..<pixelWidth {
+                let coverage = state.clip?[row * pixelWidth + x] ?? 255
                 guard coverage != 0 else { continue }
-                let offset = (row * width + x) * 4
+                let offset = (row * pixelWidth + x) * 4
                 let target = row * drawingStride + x * pixelBytes
                 let alpha = Int((CGFloat(source[offset + 3]) * state.alpha).rounded())
                 let complement = state.blend == .copy ? 255 - Int(coverage) : 255 - alpha
@@ -954,8 +1082,8 @@ public final class CGContext: Hashable {
             } else {
                 let minX = far.x == -.infinity ? 0 : edgeBounds.minX
                 let minY = far.y == -.infinity ? 0 : edgeBounds.minY
-                let maxX = far.x.isInfinite ? CGFloat(width) : edgeBounds.maxX
-                let maxY = far.y.isInfinite ? CGFloat(height) : edgeBounds.maxY
+                let maxX = far.x.isInfinite ? CGFloat(pixelWidth) : edgeBounds.maxX
+                let maxY = far.y.isInfinite ? CGFloat(pixelHeight) : edgeBounds.maxY
                 reported = maxX >= minX && maxY >= minY
                     ? CGRect(x: minX, y: minY, width: maxX - minX, height: maxY - minY).intersection(deviceBounds) : .null
             }
@@ -974,7 +1102,7 @@ public final class CGContext: Hashable {
                 direction = CGPoint(x: far.x == .infinity ? 1 : -1, y: far.y == .infinity ? 1 : -1)
                 quantization = .fixedPoint
             }
-            let distance = 2 * max(abs(first.x), abs(first.y), abs(second.x), abs(second.y), CGFloat(width), CGFloat(height)) + 1
+            let distance = 2 * max(abs(first.x), abs(first.y), abs(second.x), abs(second.y), CGFloat(pixelWidth), CGFloat(pixelHeight)) + 1
             let offset = CGPoint(x: direction.x * distance, y: direction.y * distance)
             let farFirst = CGPoint(x: first.x + offset.x, y: first.y + offset.y)
             let farSecond = CGPoint(x: second.x + offset.x, y: second.y + offset.y)
@@ -1566,20 +1694,34 @@ public struct CGBitmapInfo: OptionSet, Sendable, BitwiseCopyable,
 
 public extension CGContext {
     func makeImage() -> CGImage? {
-        let bytes = Data(bytes: storage, count: bytesPerRow * height)
+        if deferred && !painted { return blankImage() }
+        let bytes = Data(bytes: storage, count: storedBytesPerRow * pixelHeight)
         guard let provider = CGDataProvider(data: bytes) else { return nil }
-        if alphaInfo == .alphaOnly {
+        if storedAlphaInfo == .alphaOnly {
             return [CGFloat(1), 0].withUnsafeBufferPointer {
-                CGImage(maskWidth: width, height: height, bitsPerComponent: bitsPerComponent,
-                        bitsPerPixel: bitsPerPixel, bytesPerRow: bytesPerRow, provider: provider,
+                CGImage(maskWidth: pixelWidth, height: pixelHeight, bitsPerComponent: storedBitsPerComponent,
+                        bitsPerPixel: storedBitsPerPixel, bytesPerRow: storedBytesPerRow, provider: provider,
                         decode: $0.baseAddress, shouldInterpolate: true)
             }
         }
-        guard let colorSpace else { return nil }
-        return CGImage(width: width, height: height, bitsPerComponent: bitsPerComponent,
-                       bitsPerPixel: bitsPerPixel, bytesPerRow: bytesPerRow, space: colorSpace,
-                       bitmapInfo: bitmapInfo, provider: provider, decode: nil,
+        guard let space = storedColorSpace else { return nil }
+        return CGImage(width: pixelWidth, height: pixelHeight, bitsPerComponent: storedBitsPerComponent,
+                       bitsPerPixel: storedBitsPerPixel, bytesPerRow: storedBytesPerRow, space: space,
+                       bitmapInfo: storedBitmapInfo, provider: provider, decode: nil,
                        shouldInterpolate: true, intent: .defaultIntent)
+    }
+
+    // Nothing was drawn into a deferred bitmap: its image is gray, with alpha
+    // unless opaque (UIGraphicsImageRenderer memo U30).
+    private func blankImage() -> CGImage? {
+        let opaque = storedAlphaInfo == .noneSkipLast
+        let pixelBytes = opaque ? 1 : 2
+        let stride = (pixelWidth * pixelBytes + 31) & ~31
+        guard let provider = CGDataProvider(data: Data(count: stride * pixelHeight)) else { return nil }
+        return CGImage(width: pixelWidth, height: pixelHeight, bitsPerComponent: 8, bitsPerPixel: pixelBytes * 8,
+                       bytesPerRow: stride, space: CGColorSpace(name: CGColorSpace.genericGrayGamma2_2)!,
+                       bitmapInfo: CGBitmapInfo(rawValue: (opaque ? CGImageAlphaInfo.none : .premultipliedLast).rawValue),
+                       provider: provider, decode: nil, shouldInterpolate: true, intent: .defaultIntent)
     }
 }
 

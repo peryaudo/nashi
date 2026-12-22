@@ -583,3 +583,114 @@ static inline unsigned nashi_jpeg_orientation(const unsigned char *bytes, size_t
     free(jpeg);
     return orientation;
 }
+
+// Encoders for UIKit's PNG and JPEG data. Pixels are tightly packed rows of
+// `channels` samples; the caller frees the returned buffer.
+typedef struct {
+    unsigned char *bytes;
+    size_t size, capacity;
+} NashiEncodedBytes;
+
+static inline void nashi_png_append(png_structp png, png_bytep data, size_t length) {
+    NashiEncodedBytes *output = (NashiEncodedBytes *)png_get_io_ptr(png);
+    if (length > output->capacity - output->size) {
+        if (length > SIZE_MAX / 2 - output->size) png_error(png, "size");
+        size_t capacity = (output->size + length) * 2;
+        unsigned char *grown = (unsigned char *)realloc(output->bytes, capacity);
+        if (!grown) png_error(png, "memory");
+        output->bytes = grown;
+        output->capacity = capacity;
+    }
+    memcpy(output->bytes + output->size, data, length);
+    output->size += length;
+}
+
+static inline unsigned char *nashi_encode_png(const unsigned char *pixels, size_t width, size_t height,
+                                              unsigned channels, size_t *size) {
+    if (width > PNG_UINT_31_MAX || height > PNG_UINT_31_MAX) return NULL;
+    png_structp png = png_create_write_struct(PNG_LIBPNG_VER_STRING, NULL, NULL, NULL);
+    png_infop info = png ? png_create_info_struct(png) : NULL;
+    NashiEncodedBytes *output = (NashiEncodedBytes *)calloc(1, sizeof *output);
+    if (!info || !output) {
+        png_destroy_write_struct(&png, &info);
+        free(output);
+        return NULL;
+    }
+    if (setjmp(png_jmpbuf(png))) {
+        png_destroy_write_struct(&png, &info);
+        free(output->bytes);
+        free(output);
+        return NULL;
+    }
+    png_set_write_fn(png, output, nashi_png_append, NULL);
+    int type = channels == 4 ? PNG_COLOR_TYPE_RGB_ALPHA : channels == 3 ? PNG_COLOR_TYPE_RGB
+        : channels == 2 ? PNG_COLOR_TYPE_GRAY_ALPHA : PNG_COLOR_TYPE_GRAY;
+    png_set_IHDR(png, info, (png_uint_32)width, (png_uint_32)height, 8, type, PNG_INTERLACE_NONE,
+                 PNG_COMPRESSION_TYPE_DEFAULT, PNG_FILTER_TYPE_DEFAULT);
+    if (channels >= 3) png_set_sRGB(png, info, PNG_sRGB_INTENT_PERCEPTUAL);
+    else png_set_gAMA_fixed(png, info, 45455);
+    png_write_info(png, info);
+    for (size_t y = 0; y < height; ++y) png_write_row(png, pixels + y * width * channels);
+    png_write_end(png, info);
+    png_destroy_write_struct(&png, &info);
+    unsigned char *bytes = output->bytes;
+    *size = output->size;
+    free(output);
+    return bytes;
+}
+
+typedef struct {
+    struct jpeg_error_mgr base;
+    jmp_buf jump;
+} NashiEncodeError;
+
+static inline void nashi_encode_jpeg_exit(j_common_ptr jpeg) {
+    longjmp(((NashiEncodeError *)jpeg->err)->jump, 1);
+}
+
+typedef struct {
+    struct jpeg_compress_struct jpeg;
+    NashiEncodeError error;
+    unsigned char *bytes;
+    unsigned long size;
+} NashiJpegEncoder;
+
+// `quality` is libjpeg's 1-100; `full_chroma` keeps 4:4:4 sampling.
+static inline unsigned char *nashi_encode_jpeg(const unsigned char *pixels, size_t width, size_t height,
+                                               unsigned channels, int quality, int full_chroma, size_t *size) {
+    if (width > 65500 || height > 65500) return NULL;
+    NashiJpegEncoder *encoder = (NashiJpegEncoder *)calloc(1, sizeof *encoder);
+    if (!encoder) return NULL;
+    j_compress_ptr jpeg = &encoder->jpeg;
+    jpeg->err = jpeg_std_error(&encoder->error.base);
+    encoder->error.base.error_exit = nashi_encode_jpeg_exit;
+    if (setjmp(encoder->error.jump)) {
+        jpeg_destroy_compress(jpeg);
+        free(encoder->bytes);
+        free(encoder);
+        return NULL;
+    }
+    jpeg_create_compress(jpeg);
+    jpeg_mem_dest(jpeg, &encoder->bytes, &encoder->size);
+    jpeg->image_width = (JDIMENSION)width;
+    jpeg->image_height = (JDIMENSION)height;
+    jpeg->input_components = (int)channels;
+    jpeg->in_color_space = channels == 1 ? JCS_GRAYSCALE : JCS_RGB;
+    jpeg_set_defaults(jpeg);
+    jpeg_set_quality(jpeg, quality, TRUE);
+    if (full_chroma) {
+        jpeg->comp_info[0].h_samp_factor = 1;
+        jpeg->comp_info[0].v_samp_factor = 1;
+    }
+    jpeg_start_compress(jpeg, TRUE);
+    while (jpeg->next_scanline < jpeg->image_height) {
+        JSAMPROW row = (JSAMPROW)(pixels + (size_t)jpeg->next_scanline * width * channels);
+        jpeg_write_scanlines(jpeg, &row, 1);
+    }
+    jpeg_finish_compress(jpeg);
+    jpeg_destroy_compress(jpeg);
+    unsigned char *bytes = encoder->bytes;
+    *size = (size_t)encoder->size;
+    free(encoder);
+    return bytes;
+}

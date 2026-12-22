@@ -21,6 +21,8 @@ The oracle records converted components; the target ends with `nashiUnimplemente
   spaces, generic CMYK, generic XYZ and generic linear RGB: `icc_color_roundtrip_1`,
   `icc_color_roundtrip_2`, `icc_color_roundtrip_3`, `icc_color_roundtrip_4`,
   `icc_color_roundtrip_5`, `icc_color_roundtrip_cmyk`, `icc_color_roundtrip_xyz`.
+  Display P3 has since gained a conversion among RGB and gray spaces
+  (`UIKit/UIGraphicsImageRenderer`); the counts and causes here were not judged again with it.
 - The same member from an indexed color over generic Lab: `indexed_conversion_lab_above_range`,
   `indexed_conversion_lab_below_range`, `indexed_conversion_lab_nan`,
   `indexed_conversion_lab_negative_infinity`, `indexed_conversion_lab_positive_infinity`,

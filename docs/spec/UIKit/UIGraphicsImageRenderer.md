@@ -3,7 +3,9 @@
 
 Spec memo for drawing into an image: the image renderer with its format and context, their base
 classes, and the older functions around the current graphics context (PROMPT.md §7.6 step 2, a
-baseline area: nothing under `Sources/`).
+baseline area). Implemented on the target in `Sources/UIKit/UIGraphics.swift`,
+`Sources/UIKit/UIGraphicsRenderer.swift` and the bitmap context of `Sources/CoreGraphics/`; what
+stays failing is in `docs/known-gaps/UIKit/UIGraphicsImageRenderer.md`.
 
 State of this memo (2026-12-18): documentation and public oracle observations.
 Probe names under "Oracle answers" identify JSON goldens in
@@ -295,6 +297,24 @@ Additional observations
 - Whether a renderer's contexts are freed under memory pressure: no public value shows it.
 - A device with another screen: the pinned device fixes the defaults of U1; U4 covers the traits.
 - High dynamic range beyond the value of `supportsHighDynamicRange`: the page has no text.
+
+Choices the target makes where nothing above decides:
+
+- `clip(to:)` with a negative height leaves the clip, as with the recorded negative width
+  (`clip_rect_negative`).
+- An automatic-range bitmap turns half-float when a fill color has a component more than 1/1024
+  outside 0...1; a clear alone counts as drawing. Settled by samples of fills with components just
+  outside the range, and of a closure that only clears.
+- `UIGraphicsImageRenderer` pops one stack entry after its closure. Settled by popping inside a
+  renderer nested in an image context and reading the current context afterwards.
+- `jpegData` samples chroma 4:4:4 at quality 1 and 4:2:0 below it, and maps the quality linearly
+  onto libjpeg's. Settled by the frame headers at qualities such as 0.8, 0.9 and 0.99.
+- `pngData` and `jpegData` of a bitmap with nothing drawn keep it gray.
+- Traps (`nashiUnimplemented`): a range raw value outside -1...2 at rendering, a side over 2^20
+  pixels, an image drawn from a half-float or Display P3 source into an automatic bitmap, and
+  `allowsImageOutput`, `context(with:)` and `prepare(_:with:)` of the base `UIGraphicsRenderer`.
+- Display P3 conversion uses the CSS Color 4 matrices and the sRGB curve
+  (https://www.w3.org/TR/css-color-4/); `wide_color_samples` agrees with them.
 
 ## Probe coverage
 
