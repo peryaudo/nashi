@@ -23,7 +23,7 @@ Nashi is at the very beginning. Nothing in the list of planned frameworks is usa
 | SwiftData | 377 | 364 | 96.6% |
 | SwiftUI | 1747 | 1571 | 89.9% |
 | UIKit | 5319 | 3822 | 71.9% |
-| UserNotifications | 150 | 150 | 100.0% |
+| UserNotifications | 150 | 149 | 99.3% |
 <!-- status:end -->
 
 Known limitations: [docs/known-gaps.md](docs/known-gaps.md).

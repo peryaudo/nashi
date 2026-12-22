@@ -198,7 +198,7 @@ Unimplemented rows in the top 95% (102).
 | UIScreen | types | 137 | UIKit/UIScreen: area is not listed in conformance/TARGET_AREAS.txt |
 | UIScene | types | 129 | UIKit/UIScene: area is not listed in conformance/TARGET_AREAS.txt |
 | UIScreen.main | members | 126 | UIKit/UIScreen: area is not listed in conformance/TARGET_AREAS.txt |
-| UIBezierPath | types | 116 | UIKit/UIBezierPath: area is not listed in conformance/TARGET_AREAS.txt<br>UIKit/UIBezierPath: its compile probe UIKit/UIBezierPath/compile_type_UIBezierPath is not listed in conformance/PASSING.txt |
+| UIBezierPath | types | 116 | UIKit/UIBezierPath: its compile probe UIKit/UIBezierPath/compile_type_UIBezierPath is not listed in conformance/PASSING.txt |
 | UIView.animate(withDuration:) | members | 114 | UIKit/UIView: an unimplemented trap names UIView.animate(withDuration:animations:)<br>UIKit/UIView: an unimplemented trap names UIView.animate(withDuration:animations:completion:)<br>UIKit/UIView: an unimplemented trap names UIView.animate(withDuration:delay:options:animations:completion:)<br>UIKit/UIView: an unimplemented trap names UIView.animate(withDuration:delay:usingSpringWithDamping:initialSpringVelocity:options:animations:completion:) |
 | UIImpactFeedbackGenerator | types | 101 | UIKit/UIImpactFeedbackGenerator: area is not listed in conformance/TARGET_AREAS.txt |
 | UIImpactFeedbackGenerator.init(style:) | members | 95 | UIKit/UIImpactFeedbackGenerator: an unimplemented trap names UIImpactFeedbackGenerator.init(style:)<br>UIKit/UIImpactFeedbackGenerator: area is not listed in conformance/TARGET_AREAS.txt |
@@ -212,7 +212,7 @@ Unimplemented rows in the top 95% (102).
 | UIGestureRecognizerDelegate | types | 61 | UIKit/UIGestureRecognizerDelegate: area is not listed in conformance/TARGET_AREAS.txt |
 | UIApplication.didEnterBackgroundNotification | members | 60 | No area: no api-docs entry |
 | UIBarButtonItem.init(barButtonSystemItem:target:action:) | members | 59 | No area: no api-docs entry |
-| UIBezierPath.init(roundedRect:cornerRadius:) | members | 58 | UIKit/UIBezierPath: area is not listed in conformance/TARGET_AREAS.txt<br>UIKit/UIBezierPath: its compile probe UIKit/UIBezierPath/compile_UIBezierPath_init_roundedRect_cornerRadius is not listed in conformance/PASSING.txt |
+| UIBezierPath.init(roundedRect:cornerRadius:) | members | 58 | UIKit/UIBezierPath: its compile probe UIKit/UIBezierPath/compile_UIBezierPath_init_roundedRect_cornerRadius is not listed in conformance/PASSING.txt |
 | UIApplication.willEnterForegroundNotification | members | 57 | No area: no api-docs entry |
 | UIGraphicsImageRenderer.init(size:) | members | 50 | UIKit/UIGraphicsImageRenderer: area is not listed in conformance/TARGET_AREAS.txt<br>UIKit/UIGraphicsImageRenderer: its compile probe UIKit/UIGraphicsImageRenderer/compile_UIGraphicsImageRenderer_init_size is not listed in conformance/PASSING.txt |
 | UINavigationBarAppearance | types | 45 | UIKit/UINavigationBarAppearance: area is not listed in conformance/TARGET_AREAS.txt |
@@ -251,7 +251,7 @@ Unimplemented rows in the top 95% (102).
 | UIScrollView.init() | members | 24 | UIKit/UIScrollView: an unimplemented trap names UIScrollView.init(coder:) |
 | UIApplicationDelegate | types | 23 | UIKit/UIApplicationDelegate: area is not listed in conformance/TARGET_AREAS.txt |
 | UITraitCollection.init(userInterfaceStyle:) | members | 23 | UIKit/UITraitCollection: area is not listed in conformance/TARGET_AREAS.txt<br>UIKit/UITraitCollection: its compile probe UIKit/TraitStyleInventory/compile_UITraitCollection_init_userInterfaceStyle is not listed in conformance/PASSING.txt |
-| UIBezierPath.init(rect:) | members | 22 | UIKit/UIBezierPath: area is not listed in conformance/TARGET_AREAS.txt<br>UIKit/UIBezierPath: its compile probe UIKit/UIBezierPath/compile_UIBezierPath_init_rect is not listed in conformance/PASSING.txt |
+| UIBezierPath.init(rect:) | members | 22 | UIKit/UIBezierPath: its compile probe UIKit/UIBezierPath/compile_UIBezierPath_init_rect is not listed in conformance/PASSING.txt |
 | UIControl.State | types | 21 | No area: no api-docs entry |
 | UIView.animate(withDuration:delay:options:animations:) | members | 21 | UIKit/UIView: an unimplemented trap names UIView.animate(withDuration:delay:options:animations:completion:)<br>UIKit/UIView: an unimplemented trap names UIView.animate(withDuration:delay:usingSpringWithDamping:initialSpringVelocity:options:animations:completion:) |
 | UIImage.init(imageLiteralResourceName:) | members | 20 | UIKit/UIImage: an unimplemented trap names UIImage.init(imageLiteralResourceName:) |
@@ -265,7 +265,7 @@ Unimplemented rows in the top 95% (102).
 | UIImage.SymbolConfiguration.init(weight:) | members | 18 | No area: no api-docs entry |
 | UITextAutocapitalizationType | types | 18 | UIKit/UITextAutocapitalizationType: area is not listed in conformance/TARGET_AREAS.txt |
 | UIBackgroundFetchResult | types | 17 | UIKit/UIBackgroundFetchResult: area is not listed in conformance/TARGET_AREAS.txt |
-| UIBezierPath.init() | members | 17 | UIKit/UIBezierPath: area is not listed in conformance/TARGET_AREAS.txt<br>UIKit/UIBezierPath: its compile probe UIKit/UIBezierPath/compile_UIBezierPath_init is not listed in conformance/PASSING.txt |
+| UIBezierPath.init() | members | 17 | UIKit/UIBezierPath: its compile probe UIKit/UIBezierPath/compile_UIBezierPath_init is not listed in conformance/PASSING.txt |
 | UIImage.SymbolConfiguration.init(pointSize:weight:) | members | 17 | No area: no api-docs entry |
 | UIOpenURLContext | types | 17 | UIKit/UIOpenURLContext: area is not listed in conformance/TARGET_AREAS.txt |
 | UITextView.init() | members | 17 | UIKit/UITextView: an unimplemented trap names UITextView.init(coder:)<br>UIKit/UITextView: an unimplemented trap names UITextView.init(frame:)<br>UIKit/UITextView: area is not listed in conformance/TARGET_AREAS.txt |
