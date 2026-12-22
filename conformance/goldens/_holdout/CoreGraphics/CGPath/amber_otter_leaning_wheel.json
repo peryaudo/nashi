@@ -1,0 +1,18 @@
+{
+  "probe": "CoreGraphics/CGPath/amber_otter_leaning_wheel",
+  "records": [
+    {
+      "key": "controlBox",
+      "kind": "value",
+      "value": [-50.413477, -45.345673, 100.826953, 90.691346]
+    },
+    {
+      "key": "pathBox",
+      "kind": "value",
+      "value": [-50.00012, -40.002838, 100.000239, 80.005675]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "3d8b655106b456642c551f075525bb71e0a9c90ea04aa7c1e15bea88e5959dd0"
+}

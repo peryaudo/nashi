@@ -1,0 +1,18 @@
+{
+  "probe": "CoreGraphics/CGPath/arc_box_sheared_offset_turn",
+  "records": [
+    {
+      "key": "controlBox",
+      "kind": "value",
+      "value": [-127.323414, -114.216778, 254.646828, 228.433556]
+    },
+    {
+      "key": "pathBox",
+      "kind": "value",
+      "value": [-111.81574, -100.016698, 223.631481, 200.033395]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ed08285fc909caefc37417897bf1127db682f30723fc6826ebf419fed521f0ae"
+}
