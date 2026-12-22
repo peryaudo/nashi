@@ -735,18 +735,59 @@ UIApplicationMain(CommandLine.argc, CommandLine.unsafeArgv, nil, NSStringFromCla
                 titles = [node["text"]["string"] for node, shown in all_nodes
                           if node["class"] == "UILabel" and node["text"]["string"] == "Orchard"]
                 frames = [rounded(node) for node, shown in all_nodes if shown > 0]
-                return rows, titles, frames
+                # Every node, hidden ones included: class, frame, seen through its ancestors, own isHidden.
+                every = [(node["class"], rounded(node), shown > 0, node["isHidden"]) for node, shown in all_nodes]
+                return rows, titles, frames, every
+
+            def framed(every, frame):
+                return [(kind, seen, hidden) for kind, other, seen, hidden in every if other == frame]
+
+            bar_frame, item_frame = [0.0, 62.0, 402.0, 54.0], [344.7, 73.8, 31.3, 20.3]
+            upper_material = [0.0, 0.0, 402.0, 170.8]
+            hidden_bar, hidden_button = [16.0, 874.0, 370.0, 54.0], [341.0, 879.0, 45.0, 45.0]
+            hidden_image = [352.3, 890.7, 22.3, 21.0]
+            selection_bar, selection_knob = [58.3, 484.0, 2.0, 0.0], [51.1, 470.5, 16.5, 16.5]
+
+            def assert_resting(every):
+                for frame in (bar_frame, item_frame, upper_material):
+                    self.assertTrue(framed(every, frame), frame)
+                for frame in (hidden_bar, hidden_button, hidden_image, selection_bar, selection_knob):
+                    self.assertEqual(framed(every, frame), [], frame)
+                self.assertFalse([frame for _, frame, _, _ in every if frame[1:] == [517.0, 0.0, 0.0]])
+
+            def assert_presented(every, caret):
+                for frame in (bar_frame, item_frame, upper_material):
+                    self.assertEqual(framed(every, frame), [], frame)
+                # The compact magnifier.
+                self.assertEqual(framed(every, [30.0, 493.3, 20.3, 18.7]), [("UIImageView", True, False)])
+                self.assertEqual(framed(every, hidden_bar), [("<private>", True, True)])
+                self.assertEqual(framed(every, hidden_button), [("UIView", False, False)])
+                self.assertEqual(framed(every, hidden_image), [("UIImageView", False, False)])
+                self.assertEqual(framed(every, selection_bar), [("UIView", False, False)] * 2)
+                self.assertEqual(framed(every, selection_knob), [("UIView", False, False)] * 2)
+                self.assertEqual(framed(every, [round(caret + 1, 1), 517.0, 0.0, 0.0]),
+                                 [("UIView", True, False), ("UIView", True, True)])
+
+            def carets(frames):
+                return [frame[0] for frame in frames if frame[1:] == [492.0, 2.0, 22.0]]
 
             try:
-                rows, titles, frames = observe()
+                rows, titles, frames, every = observe()
                 self.assertEqual(sorted(rows), [([16.0, 168.0, 370.0, 52.0], True), ([16.0, 220.0, 370.0, 52.0], True),
                                         ([16.0, 272.0, 370.0, 52.0], True)])
                 self.assertEqual(titles, ["Orchard", "Orchard"])
                 self.assertNotIn([17.0, 484.0, 308.0, 38.0], frames)
+                assert_resting(every)
+                self.assertEqual(framed(every, [46.0, 812.0, 20.7, 19.3]), [("UIImageView", True, False)])
 
+                # The tap alone presents search, before any text changes.
                 command("tap", "117,822")
+                rows, titles, frames, every = observe()
+                self.assertEqual(carets(frames), [58.3])
+                assert_presented(every, 58.3)
+
                 command("type", "Med")
-                rows, titles, frames = observe()
+                rows, titles, frames, every = observe()
                 self.assertEqual([row for row in rows if row[1]], [([16.0, 97.0, 370.0, 52.0], True)])
                 self.assertEqual(sorted(row for row in rows if not row[1]),
                                  [([16.0, 97.0, 370.0, 52.0], False), ([16.0, 149.0, 370.0, 52.0], False)])
@@ -755,15 +796,16 @@ UIApplicationMain(CommandLine.argc, CommandLine.unsafeArgv, nil, NSStringFromCla
                 self.assertIn([354.7, 492.7, 22.7, 21.3], frames)
                 self.assertIn([290.7, 493.7, 19.7, 19.0], frames)
                 self.assertIn([0.0, 414.2, 402.0, 189.6], frames)
-                carets = [frame for frame in frames if frame[1:] == [492.0, 2.0, 22.0]]
-                self.assertEqual(len(carets), 1)
-                self.assertGreater(carets[0][0], 58.3)
-                self.assertLess(carets[0][0], 120)
+                self.assertEqual(len(carets(frames)), 1)
+                self.assertGreater(carets(frames)[0], 58.3)
+                self.assertLess(carets(frames)[0], 120)
+                assert_presented(every, carets(frames)[0])
                 command("tap", "24,14")
                 self.assertIn("report:Med|true|true", (directory / "output.log").read_text().splitlines())
 
                 command("tap", "366,503")
-                rows, titles, frames = observe()
+                rows, titles, frames, every = observe()
+                assert_resting(every)
                 self.assertEqual(sorted(rows), [([16.0, 168.0, 370.0, 52.0], True), ([16.0, 220.0, 370.0, 52.0], True),
                                         ([16.0, 272.0, 370.0, 52.0], True)])
                 self.assertEqual(titles, ["Orchard", "Orchard"])
