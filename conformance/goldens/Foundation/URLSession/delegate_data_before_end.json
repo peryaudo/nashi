@@ -1,0 +1,88 @@
+{
+  "probe": "Foundation/URLSession/delegate_data_before_end",
+  "records": [
+    {
+      "key": "typedByteDeclaredArrivedBeforeEnd",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "typedByteDeclaredBytesBeforeEnd",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "typedByteDeclaredCompleted",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "typedByteDeclaredBytesAtEnd",
+      "kind": "value",
+      "value": 101
+    },
+    {
+      "key": "typedByteUndeclaredArrivedBeforeEnd",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "typedByteUndeclaredBytesBeforeEnd",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "typedByteUndeclaredCompleted",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "typedByteUndeclaredBytesAtEnd",
+      "kind": "value",
+      "value": 101
+    },
+    {
+      "key": "untypedBlockDeclaredArrivedBeforeEnd",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "untypedBlockDeclaredBytesBeforeEnd",
+      "kind": "value",
+      "value": 600
+    },
+    {
+      "key": "untypedBlockDeclaredCompleted",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "untypedBlockDeclaredBytesAtEnd",
+      "kind": "value",
+      "value": 700
+    },
+    {
+      "key": "untypedBlockUndeclaredArrivedBeforeEnd",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "untypedBlockUndeclaredBytesBeforeEnd",
+      "kind": "value",
+      "value": 600
+    },
+    {
+      "key": "untypedBlockUndeclaredCompleted",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "untypedBlockUndeclaredBytesAtEnd",
+      "kind": "value",
+      "value": 700
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2e0d68c40a154fbb913c2792c688a5a5450d77af5d3749606fb713a33fcb2600"
+}
