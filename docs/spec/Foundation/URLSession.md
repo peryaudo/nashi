@@ -506,19 +506,18 @@ What a data delegate receives before the load ends:
   `image/tiff`, `audio/mpeg`, `video/mp4`, `multipart/mixed` or `application/x-nashi` (the probes
   of declared types).
 
+- A response that is not an `HTTPURLResponse` follows another rule: typed
+  `application/octet-stream`, 1 byte is held and 512 bytes arrive; typed `text/plain`, 1 byte
+  arrives (`delegate_data_plain_response`).
+- 512 bytes of an HTTP body typed `image/png` arrive (`delegate_data_plain_response`).
+
 The simulator contradicts a developer's report on Apple's forums
 (https://developer.apple.com/forums/thread/64875, seen as a search summary) that the first 512
 bytes are held for every type but JSON. Nashi holds the cases held above until 512 bytes or the
 advertised length have arrived, and passes any other declared type on as it arrives.
 
-Awaiting an oracle answer: `delegate_data_plain_response` sends 1 byte and, separately, 512 bytes
-of a response that is not an `HTTPURLResponse`, with a `mimeType` of `application/octet-stream` and
-of `text/plain`, and 512 bytes of an `HTTPURLResponse` typed `image/png`, with 1 byte of an
-`application/octet-stream` `HTTPURLResponse` as a control. Nashi treats a non-HTTP response as a
-body without the header, whatever its `mimeType`; that is not confirmed until the answer.
-
-Not probed: other `mimeType` values of a non-HTTP response, and 512 bytes of an image type other
-than PNG.
+Not probed: a response that is not an `HTTPURLResponse` with any other `mimeType` (1 byte of
+`image/png`, `text/html` and `application/json` would settle it), which Nashi passes on at once.
 
 ## Not probed
 

@@ -297,7 +297,9 @@ internal final class SessionTransfer: @unchecked Sendable {
     /// Whether a body of this response is held for 512 bytes or its advertised length before
     /// the delegate sees it (docs/spec/Foundation/URLSession.md, "Delivery before the end").
     private func isSniffed(_ response: URLResponse?) -> Bool {
-        guard let response = response as? HTTPURLResponse else { return true }
+        guard let response = response as? HTTPURLResponse else {
+            return (response?.mimeType ?? "application/octet-stream").lowercased() == "application/octet-stream"
+        }
         if response.value(forHTTPHeaderField: "X-Content-Type-Options")?.lowercased() == "nosniff" { return false }
         guard response.value(forHTTPHeaderField: "Content-Type") != nil else { return true }
         switch response.mimeType?.lowercased() {
