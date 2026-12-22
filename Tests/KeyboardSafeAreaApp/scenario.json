@@ -6,9 +6,9 @@
   "steps": [
     {"id": "launch", "action": "launch", "wait": {"snapshot": {"fixtures": [], "changed": false,
       "match": [{"classes": ["UIView"], "width": [40, 40], "height": [10, 10], "region": [0, 0, 1, 1]}]}}},
-    {"id": "focus", "action": "tap", "element": {"type": "textField"},
+    {"id": "focus", "action": "tap", "point": [0.5, 0.0938],
       "wait": {"snapshot": {"fixtures": [], "changed": true}}},
-    {"id": "dismiss", "action": "tap", "element": {"type": "button", "label": "Done"},
+    {"id": "dismiss", "action": "tap", "point": [0.5, 0.1396],
       "wait": {"snapshot": {"fixtures": [], "changed": true}}}
   ]
 }

@@ -23,6 +23,7 @@ private struct Report: UIViewRepresentable {
         let label = UILabel()
         label.isUserInteractionEnabled = false
         label.textColor = .clear
+        label.isAccessibilityElement = false
         return label
     }
 
