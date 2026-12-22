@@ -1,0 +1,24 @@
+{
+  "probe": "CoreGraphics/BlendModes/gray_luminosity",
+  "records": [
+    {
+      "key": "opaque",
+      "kind": "sample",
+      "value": [
+        [0.8],
+        [0.34902]
+      ]
+    },
+    {
+      "key": "translucent",
+      "kind": "sample",
+      "value": [
+        [0.8],
+        [0.533333]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "441820dca2780a771c20d60cc5e24c5a11e90ae817efb6a4a5a3fdd093cf0a0b"
+}

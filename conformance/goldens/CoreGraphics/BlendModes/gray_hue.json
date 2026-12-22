@@ -1,0 +1,24 @@
+{
+  "probe": "CoreGraphics/BlendModes/gray_hue",
+  "records": [
+    {
+      "key": "opaque",
+      "kind": "sample",
+      "value": [
+        [0.8],
+        [0.8]
+      ]
+    },
+    {
+      "key": "translucent",
+      "kind": "sample",
+      "value": [
+        [0.8],
+        [0.8]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "451d71aecefb513909f8bf86fbc09f1e9b159f27d41f1447267290946c74c6b9"
+}

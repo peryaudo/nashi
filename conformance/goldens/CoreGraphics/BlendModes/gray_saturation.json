@@ -1,0 +1,24 @@
+{
+  "probe": "CoreGraphics/BlendModes/gray_saturation",
+  "records": [
+    {
+      "key": "opaque",
+      "kind": "sample",
+      "value": [
+        [0.8],
+        [0.8]
+      ]
+    },
+    {
+      "key": "translucent",
+      "kind": "sample",
+      "value": [
+        [0.8],
+        [0.8]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ebf6ab27859a79dcccfe673a14171775518f69f3662737dcae47f5b575afced4"
+}
