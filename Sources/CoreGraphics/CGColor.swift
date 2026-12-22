@@ -222,6 +222,7 @@ public final class CGColor: @unchecked Sendable, Hashable {
         let sourceGray = space.model == .monochrome
         let destinationGray = destination.model == .monochrome
         let sourceGeneric = space == CGColorSpace.genericRGB || space == CGColorSpace.genericGray
+            || space == CGColorSpace.linearGenericRGB
         let destinationGeneric = destination == CGColorSpace.genericRGB || destination == CGColorSpace.genericGray
 
         // The device and corresponding bounded named space share their components.
