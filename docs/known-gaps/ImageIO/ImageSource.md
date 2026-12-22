@@ -49,6 +49,32 @@ An ICC profile other than sRGB in a WebP (`ICCP` chunk) or a GIF (`ICCRGBG1012`
 extension) traps when an image is asked for. The memo's "Not probed" list names the GIF,
 WebP, thumbnail and incremental inputs for which no golden decides the target's answer.
 
+## Thumbnail and incremental inputs without a probe
+
+Open, not verified against the oracle: review findings on thumbnails and incremental
+sources. No golden decides these inputs, so what is said of the target comes from the
+memo's Not probed list and the probe sources. Each needs a new probe.
+
+- `CGImageSourceCreateThumbnailAtIndex` on a translucent PNG, a gray PNG, a 16-bit PNG
+  and a WebP with Exif orientation, each with no options and with Always, WithTransform
+  and a maximum below the size: layout, color space, provider bytes and drawn samples.
+  The target keeps alpha (`premultipliedFirst`) and does not read the WebP orientation.
+- Thumbnail option combinations on a PNG and a JPEG: IfAbsent false alone with a
+  maximum, Always false alone with a maximum (the target makes the thumbnail for one
+  false make option), Always true with a maximum at and above the size (above it the
+  target redraws), a maximum of 0.5 (the target gives nil), and unequal DPI without a
+  maximum.
+- Incremental sources that are not final, fed a JPEG, a gray PNG, an RGBA PNG and a
+  palette PNG, whole and cut inside the image data: the whole dictionary at index 0,
+  the image layout and the provider rows.
+- `CGImageSourceCreateImageAtIndex` on a progressive JPEG and a baseline JPEG cut at
+  several points inside the scans, from a source that is not final and from
+  `CGImageSourceCreateWithData`: nil or the layout and whole provider rows. The target
+  shows no progressive samples until the first scan is whole, and leaves a partly
+  received row of blocks transparent on an incremental source.
+- `CGImageSourceUpdateData` with a final update shorter than an earlier one that was
+  not final: type, count, both statuses and FileSize.
+
 ## Further specification scope
 
 `IO` is https://developer.apple.com/documentation/imageio. None of the names below has an
