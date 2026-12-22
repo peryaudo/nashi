@@ -484,6 +484,8 @@ Arcs in fuzz cases
   to 2π counterclockwise (`arc_box_sheared_zero_turn`) and clockwise (`s98.json`). Turns given as
   starting at π/2, π or 2π report the box of their points (`arc_box_sheared_quarter_start_turn`,
   `arc_box_sheared_half_start_turn`, `arc_box_sheared_later_start_turn`).
+  Awaiting the oracle: whether `addRelativeArc` with a delta of 2π or -2π from angle 0 reports it
+  too (`relative_box_sheared_forward_turn`, `relative_box_sheared_backward_turn`).
 - The two ends of an earlier open quadratic follow the upper-end reading: a point level with its
   lower end is outside, one level with its upper end inside (`containment_earlier_quadratic_levels`).
 
