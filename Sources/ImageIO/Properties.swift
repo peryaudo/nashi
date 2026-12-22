@@ -303,7 +303,7 @@ private func pngImageProperties(_ data: CFData, index: Int, factor: Int) -> CFDi
     if let chromaticities {
         properties.set(kCGImagePropertyPNGChromaticities, chromaticities.map { Double($0) / 100_000 }, in: png)
     }
-    // U54: the profile name is stated only where a golden shows it.
+    // U54: the profile name is stated only for the chunk combinations observed to name it.
     let statesSRGB = intent != nil
         || gamma == srgbGamma && (chromaticities == nil || chromaticities == srgbChromaticities)
     let plainPalette = indexed && gamma == nil && chromaticities == nil
