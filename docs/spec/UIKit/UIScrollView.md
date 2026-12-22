@@ -296,6 +296,20 @@ with track padding, and none records an indicator of a list.
   inset change, and after a layout while a sheet covers it and after dismissal. When the 7-point thumb of the first
   appearance takes the content's length is the question.
 
+The probes that ask these, none with a golden yet. Each records the 3-point wide direct subviews of the scroll view
+with its bounds, content size, content and adjusted insets and safe area.
+
+- S29: `UIKit/UIScrollView/indicator_rest_window` (content heights 0, 100, 400, 700 and one with content insets 100 and
+  300) and `indicator_rest_detached`. A view that has not scrolled may have no indicator (S23), so both record it as
+  mounted and again after the offset moved by one point and back.
+- S30: `UIKit/UIScrollView/indicator_rest_resize`, read right after each assignment and after another layout.
+- S31: in `SwiftUI/List`, `indicator_rows_rest` (1, 3 and 6 rows), `indicator_rows_change` (1 to 3),
+  `indicator_bottom_inset`, `indicator_search` and `indicator_sheet` (large title). The bottom inset is changed through
+  `UIViewController.additionalSafeAreaInsets` of the hosting controller, in place of `safeAreaInset(edge:)`, which the
+  target does not declare. The search is presented by making its field first responder.
+
+The holdout samples the rest of S29 and the row change of S31 with other inputs.
+
 ## Notes for the probes
 
 - Probes set the content size, offset and insets explicitly and read the model values, never `presentation()`. Nothing of the

@@ -1,0 +1,42 @@
+// SPDX-License-Identifier: Apache-2.0
+import Foundation
+import UIKit
+import CoreGraphics
+import ProbeKit
+
+@MainActor
+private func observe(_ r: Recorder, _ key: String, _ v: UIScrollView) {
+    let marks = v.subviews.map { $0.frame }.filter { abs($0.width - 3) < 0.5 && $0.height >= 3 }
+    let frames = marks.map { [Double($0.minX), Double($0.minY), Double($0.width), Double($0.height)] }
+    r.record(key + "Indicator", frames, as: frames.isEmpty ? .value : .geometry)
+    let b = v.bounds
+    let i = v.contentInset
+    let a = v.adjustedContentInset
+    let s = v.safeAreaInsets
+    r.record(key + "Bounds", [b.minX, b.minY, b.width, b.height].map(Double.init), as: .geometry)
+    r.record(key + "ContentSize", [v.contentSize.width, v.contentSize.height].map(Double.init), as: .geometry)
+    r.record(key + "Inset", [i.top, i.left, i.bottom, i.right].map(Double.init), as: .geometry)
+    r.record(key + "Adjusted", [a.top, a.left, a.bottom, a.right].map(Double.init), as: .geometry)
+    r.record(key + "SafeArea", [s.top, s.left, s.bottom, s.right].map(Double.init), as: .geometry)
+}
+
+// Moves the offset by one point and back, so that a view that has not scrolled gets its indicators.
+@MainActor
+private func nudge(_ v: UIScrollView) {
+    let rest = v.contentOffset
+    v.setContentOffset(CGPoint(x: rest.x, y: rest.y + 1), animated: false)
+    v.layoutIfNeeded()
+    v.setContentOffset(rest, animated: false)
+    v.layoutIfNeeded()
+}
+
+@MainActor
+func probe_UIKit_UIScrollView_indicator_rest_detached(_ r: Recorder) {
+    let v = UIScrollView(frame: CGRect(x: 30, y: 40, width: 200, height: 600))
+    v.contentSize = CGSize(width: 200, height: 150)
+    v.contentInset = UIEdgeInsets(top: 40, left: 0, bottom: 90, right: 0)
+    v.layoutIfNeeded()
+    observe(r, "untouched", v)
+    nudge(v)
+    observe(r, "nudged", v)
+}
