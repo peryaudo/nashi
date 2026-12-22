@@ -44,7 +44,9 @@ task, 75 after a batch of
 limit waits (harness/agent-step.md, version 1). A step stopped by a usage
 limit or an overloaded service waits and is tried again with the same model, never another one.
 If a session answers while its commands are still running, the step waits and resumes that session
-with their results. The wait and continuations share the step's time cap.
+with their results. A process that is no command of harness/long-run is waited for at most ten
+minutes (NASHI_AGENT_LEFTOVER_S, in seconds), then ended, and the session is resumed once with what
+was ended. The wait and continuations share the step's time cap.
 With NASHI_RUN_DIR set, one line per step is appended to its steps.jsonl: role, harness, model,
 session, seconds, cost. --session-file names a file under NASHI_RUN_DIR. With this option
 the output wraps the answer in {answer, session_mode, fresh_reason?}, and steps.jsonl
@@ -55,6 +57,7 @@ an automatic session when the option is omitted.
 import argparse
 import ctypes
 from contextlib import ExitStack, contextmanager
+import hashlib
 import json
 import os
 import re
@@ -105,6 +108,18 @@ try:
 except ValueError:
     sys.exit("agent-run: NASHI_AGENT_STEP_CAP_S must be an integer from 1 to 21600")
 MAX_CONTINUATIONS = 3
+try:
+    LEFTOVER_S = int(os.environ.get("NASHI_AGENT_LEFTOVER_S", "600"))
+    if not 1 <= LEFTOVER_S <= 600:
+        raise ValueError
+except ValueError:
+    sys.exit("agent-run: NASHI_AGENT_LEFTOVER_S must be an integer from 1 to 600")
+LONG_RUN_WORKER = os.path.realpath(os.path.join(ROOT, "harness", "long_run_worker.py"))
+# How long what started a command of long-run may take to end after it.
+LONG_RUN_EXIT_S = 5
+# A continuation names at most this many ended processes; steps.jsonl names them all.
+PROMPT_PROCESSES = 40
+COMMAND_CHARACTERS = 1000
 
 
 def codex_writable_roots():
@@ -634,7 +649,7 @@ def run_session(command, task, role, cleanup, deadline, listener=None, *, scratc
                     child.kill()
                     child.wait()
                     cleanup["terminated_session"] = True
-                results, waited = reap_session(cleanup, deadline, lambda: stopped, diagnostics)
+                results, waited, ended = reap_session(role, cleanup, deadline, lambda: stopped, diagnostics)
                 if waited is not None:
                     cleanup.setdefault("descendant_waits", []).append(waited)
             # harness/agent-step.md: preserve the original stream bytes for the flow's exit record.
@@ -650,37 +665,157 @@ def run_session(command, task, role, cleanup, deadline, listener=None, *, scratc
             done = subprocess.CompletedProcess(command, child.returncode, stdout.read(), stderr.read())
             if cleanup.get("terminated_session") or cleanup.get("terminated_descendants"):
                 raise subprocess.TimeoutExpired(command, STEP_CAP_S, output=done.stdout, stderr=done.stderr)
-            return done, results, waited
+            return done, results, waited, ended
     finally:
         for sig, handler in previous.items():
             signal.signal(sig, handler)
 
 
-def reap_session(cleanup, deadline, stopped, diagnostics=None):
+def process_stat(pid):
+    """(parent, state, processor ticks, start tick, name) of a process, None when there is none."""
+    try:
+        stat = Path("/proc", str(pid), "stat").read_bytes()
+    except (FileNotFoundError, ProcessLookupError):
+        return None
+    fields = stat[stat.rindex(b")") + 2:].split()
+    name = stat[stat.index(b"(") + 1:stat.rindex(b")")].decode(errors="replace")
+    return int(fields[1]), fields[0], int(fields[11]) + int(fields[12]), int(fields[19]), name
+
+
+def command_line(pid):
+    try:
+        data = Path("/proc", str(pid), "cmdline").read_bytes()
+    except (FileNotFoundError, ProcessLookupError):
+        return []
+    return [word.decode(errors="replace") for word in data.removesuffix(b"\0").split(b"\0")] if data else []
+
+
+def session_trees():
+    """({direct child: it and its descendants}, {pid: process_stat}) of this process."""
+    table, children = {}, {}
+    for name in os.listdir("/proc"):
+        if name.isdigit() and (stat := process_stat(int(name))) is not None:
+            table[int(name)] = stat
+            children.setdefault(stat[0], []).append(int(name))
+    trees = {}
+    for direct in children.get(os.getpid(), ()):
+        tree = trees[direct] = [direct]
+        for pid in tree:
+            tree.extend(children.get(pid, ()))
+    return trees, table
+
+
+def runs_long_run(pid):
+    argv = command_line(pid)
+    return len(argv) > 1 and os.path.basename(argv[0]).startswith("python") and argv[1] == LONG_RUN_WORKER
+
+
+def descends_from_here(pid, start):
+    stat = process_stat(pid)
+    if stat is None or stat[3] != start:
+        return False
+    while stat is not None and stat[0] > 1:
+        if stat[0] == os.getpid():
+            return True
+        stat = process_stat(stat[0])
+    return False
+
+
+def end_processes(targets, table, killed):
+    """Kills the targets that still are descendants of this process. Returns what each was."""
+    found = []
+    try:
+        for pid in targets:
+            _, state, ticks, start, name = table[pid]
+            if state == b"Z" or (pid, start) in killed:
+                continue
+            try:
+                handle = os.pidfd_open(pid)
+            except ProcessLookupError:
+                continue
+            # The handle holds this process, so a reused pid cannot be signalled.
+            if not descends_from_here(pid, start):
+                os.close(handle)
+                continue
+            argv = command_line(pid)
+            hertz = os.sysconf("SC_CLK_TCK")
+            found.append((pid, start, handle, dict(
+                command=shlex.join(argv) if argv else name,
+                age_seconds=round(max(0, time.clock_gettime(time.CLOCK_BOOTTIME) - start / hertz), 1),
+                processor_seconds=round(ticks / hertz, 2))))
+        ended = []
+        for pid, start, handle, process in found:
+            try:
+                signal.pidfd_send_signal(handle, signal.SIGKILL)
+            except ProcessLookupError:
+                continue
+            killed.add((pid, start))
+            ended.append(process)
+        return ended
+    finally:
+        for _, _, handle, _ in found:
+            os.close(handle)
+
+
+def shortened(command):
+    return command if len(command) <= COMMAND_CHARACTERS else command[:COMMAND_CHARACTERS] + "..."
+
+
+def recorded_commands(role, commands):
+    """The commands as steps.jsonl may hold them: it is no path kept from implementers."""
+    if role not in {"probe-author", "reviewer"}:
+        return [shortened(command) for command in commands]
+    hidden = ["sha256:" + hashlib.sha256(command.encode()).hexdigest() for command in commands]
+    try:
+        from holdout_names import HoldoutNames
+        names = HoldoutNames(str(item_worktree() or ROOT))
+    except (SystemExit, ImportError, OSError, ContinuationFailed):
+        return hidden
+    return [shortened(names.safe(command)) for command in commands]
+
+
+def reap_session(role, cleanup, deadline, stopped, diagnostics=None):
+    """Waits for what the session left: (exit codes of what ended by itself, seconds waited,
+    what was ended at the bound for processes that are no command of long-run)."""
     tracked = {child.pid: child for child, _ in diagnostics.launches} if diagnostics else {}
-    children = Path("/proc/thread-self/children")
     started = None
-    results = []
+    results, ended = [], []
+    killed, long_runs = set(), {}
+    scan_at = 0
     while True:
         try:
             pid, status = os.waitpid(-1, os.WNOHANG)
         except ChildProcessError:
-            return results, None if started is None else round(time.monotonic() - started, 3)
+            return results, None if started is None else round(time.monotonic() - started, 3), ended
         if pid:
             code = os.waitstatus_to_exitcode(status)
-            results.append(code)
+            if all(pid != ended_pid for ended_pid, _ in killed):
+                results.append(code)
             if pid in tracked:
                 tracked[pid].returncode = code
             continue
         now = time.monotonic()
         if started is None:
             started = now
-        if stopped() or now >= deadline:
-            # Unreaped children retain their PIDs. Killing a parent may adopt another
-            # generation, so repeat until waitpid confirms there are no children.
-            for pid in map(int, children.read_text().split()):
-                os.kill(pid, signal.SIGKILL)
-                cleanup["terminated_descendants"] = True
+        capped = stopped() or now >= deadline
+        if capped or now >= scan_at:
+            scan_at = now + 0.5
+            trees, table = session_trees()
+            for direct, tree in trees.items():
+                if any(map(runs_long_run, tree)):
+                    long_runs[direct] = now
+            over = now >= started + LEFTOVER_S
+            targets = [pid for direct, tree in trees.items()
+                       if capped or over and now - long_runs.get(direct, -LONG_RUN_EXIT_S) >= LONG_RUN_EXIT_S
+                       for pid in tree]
+            if found := end_processes(targets, table, killed):
+                if capped:
+                    cleanup["terminated_descendants"] = True
+                else:
+                    ended += found
+                commands = recorded_commands(role, [process["command"] for process in found])
+                cleanup.setdefault("ended_processes", []).extend(
+                    dict(process, command=command) for process, command in zip(found, commands))
         time.sleep(min(0.05, max(0.001, deadline - now)))
 
 
@@ -717,12 +852,13 @@ def names_file(path):
 def run_claude(role, front, schema, task, cleanup, deadline, saved_session=None, *, worker=False):
     session = saved_session
     prompt = task if worker and session else worker_task(role, task)
+    leftover_continued = False
     for turn in range(MAX_CONTINUATIONS + 1):
         command = claude_command(role, front, schema, session)
         with ExitStack() as resources:
             listener = resources.enter_context(broker_socket())[1] if role == "probe-author" else None
-            done, results, waited = run_session(command, prompt, role, cleanup, deadline, listener,
-                                                allow_start=False)
+            done, results, waited, ended = run_session(command, prompt, role, cleanup, deadline, listener,
+                                                       allow_start=False)
         answer, reason, record = claude_answer(done, schema)
         reported_session = record.get("session")
         different_session = reported_session is not None and reported_session != session
@@ -737,23 +873,26 @@ def run_claude(role, front, schema, task, cleanup, deadline, saved_session=None,
                 raise ContinuationFailed("Claude resumed a different session")
             if answer is None or (isinstance(answer, str) and not answer.strip()):
                 raise ContinuationFailed(f"Claude continuation gave no answer: {reason or 'missing or empty answer'}")
-        if waited is None:
+        leftover = bool(ended) and not leftover_continued
+        if waited is None or not (results or leftover):
             return answer, reason, record
+        leftover_continued = leftover_continued or leftover
+        cause = "leftover process" if leftover else "running command"
 
         if not turn:
             if not isinstance(reported_session, str) or not reported_session.strip():
-                raise ContinuationFailed("Claude cannot continue after a running command without a recorded session id")
+                raise ContinuationFailed(f"Claude cannot continue after a {cause} without a recorded session id")
             session = reported_session
             cleanup["session"] = session
         if turn == MAX_CONTINUATIONS:
-            raise ContinuationFailed(f"Claude reached the limit of {MAX_CONTINUATIONS} continuations (running command)")
+            raise ContinuationFailed(f"Claude reached the limit of {MAX_CONTINUATIONS} continuations ({cause})")
 
         path = item_worktree() or Path(ROOT)
         operation = git_operation(path, deadline)
-        prompt = (f"{running_command_prompt(results, operation)}\n"
+        prompt = (f"{continuation_prompt(results, ended, operation)}\n"
                   f"{worktree_state(path, operation, deadline)}\nFinish the task and give your final answer.")
         cleanup.setdefault("continuations", []).append(
-            dict(session=session, reason="running command", seconds_waited=waited))
+            dict(session=session, reason=cause, seconds_waited=waited))
 
 
 def item_worktree():
@@ -813,13 +952,23 @@ def worktree_state(path, operation, deadline):
     return f"{tree} {path} at {head}:\n{detail}{status[-4000:]}"
 
 
-def running_command_prompt(results, operation):
-    result = ", ".join(f"exit {code}" if code >= 0 else f"signal {-code}" for code in results)
-    prompt = ("A command was still running when you answered. It has now ended. "
-              f"Reaped process results: {result}.")
+def continuation_prompt(results, ended, operation):
+    parts = []
+    if ended:
+        listed = [f"- {shortened(process['command'])} (age {process['age_seconds']} s, "
+                  f"processor time {process['processor_seconds']} s)" for process in ended[:PROMPT_PROCESSES]]
+        if len(ended) > PROMPT_PROCESSES:
+            listed.append(f"- and {len(ended) - PROMPT_PROCESSES} more")
+        parts.append(f"Processes your session left were still running {LEFTOVER_S} seconds after your answer "
+                     "and have been ended:\n" + "\n".join(listed) + "\nA command cut short may have left "
+                     "its work half done: check what each was for and put that right.")
+    if results:
+        result = ", ".join(f"exit {code}" if code >= 0 else f"signal {-code}" for code in results)
+        parts.append("A command was still running when you answered. It has now ended. "
+                     f"Reaped process results: {result}.")
     if operation:
-        prompt += f" Complete or abort the {operation}."
-    return prompt
+        parts.append(f"Complete or abort the {operation}.")
+    return " ".join(parts)
 
 
 def codex_answer(done, answer_file, schema):
@@ -880,7 +1029,7 @@ def codex_files(schema):
 def run_codex(role, front, body, schema, task, cleanup, deadline, saved_session=None, *, scratch=None):
     with codex_files(schema) as (_, listener, schema_file):
         session = saved_session
-        conflict_continued = False
+        conflict_continued = leftover_continued = False
         continuations = []
         prompt = task if session else codex_task(role, body, task)
         for turn in range(MAX_CONTINUATIONS + 1):
@@ -888,8 +1037,8 @@ def run_codex(role, front, body, schema, task, cleanup, deadline, saved_session=
                 fd = final_answer.fileno()
                 command = codex_command(role, front, schema_file, f"/proc/self/fd/{fd}", session,
                                         cwd=str(scratch or ROOT), listener=listener)
-                done, results, waited = run_session(command, prompt, role, cleanup, deadline, listener,
-                                                    scratch=scratch, pass_fds=(fd,))
+                done, results, waited, ended = run_session(command, prompt, role, cleanup, deadline, listener,
+                                                           scratch=scratch, pass_fds=(fd,))
                 answer, reason, record = codex_answer(done, f"/proc/self/fd/{fd}", schema)
             if saved_session is not None:
                 check_stored_session("Codex", saved_session, done, answer, reason, record, waited)
@@ -905,9 +1054,11 @@ def run_codex(role, front, body, schema, task, cleanup, deadline, saved_session=
 
             path = scratch or (item_worktree() if answer is not None or waited is not None else None)
             operation = git_operation(path, deadline) if path else None
-            if waited is not None:
-                cause = "running command"
-                prompt = running_command_prompt(results, operation)
+            leftover = bool(ended) and not leftover_continued
+            if waited is not None and (results or leftover):
+                leftover_continued = leftover_continued or leftover
+                cause = "leftover process" if leftover else "running command"
+                prompt = continuation_prompt(results, ended, operation)
             elif operation and not conflict_continued:
                 cause = f"{operation} in progress"
                 conflict_continued = True
@@ -1086,7 +1237,7 @@ def run_long_run_check(scratch):
                                 listener=listener)
         cleanup = {}
         try:
-            done, _, _ = run_session(command, task, role, cleanup, time.monotonic() + min(STEP_CAP_S, 200),
+            done, _, _, _ = run_session(command, task, role, cleanup, time.monotonic() + min(STEP_CAP_S, 200),
                                      listener, scratch=scratch, diagnostics=diagnostics)
         except subprocess.TimeoutExpired as error:
             reason = ("Codex left descendants running past the session deadline"
@@ -1339,7 +1490,7 @@ def main():
                 if worker:
                     saved_session = None
                 session_mode = dict(session_mode="fresh", fresh_reason=str(error))
-                cleanup = dict(session_mode)
+                cleanup = dict(session_mode, **{key: cleanup[key] for key in ("ended_processes",) if key in cleanup})
                 replacing_session = True
                 answer, reason, record = run(None)
             if path is not None and answer is not None:

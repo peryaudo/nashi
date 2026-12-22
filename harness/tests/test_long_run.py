@@ -162,13 +162,15 @@ if case == "command-shapes":
         1, "", f"long-run: broker request failed: start request exceeds the {limit}-byte JSON packet limit\\n")
     answer = "command shapes verified"
 elif "resume" in args:
-    assert case == "early", case
+    assert case in ("early", "bounded"), case
     assert "Reaped process results: exit 7." in prompt, prompt
     answer = status()
 else:
     release = Path(repo, "release")
     command = f"IFS= read -r release < {shlex.quote(str(release))} && echo finished; exit 7"
-    if case == "subdirectory":
+    if case == "bounded":
+        command = "sleep 8; echo finished; exit 7"
+    elif case == "subdirectory":
         command = "test -f local-input && touch ../build-output || exit 9; " + command
     elif case == "wait":
         assert f"`{script} start <name>" in prompt, prompt
@@ -658,6 +660,8 @@ class AgentLongRunTest(unittest.TestCase):
             env.pop("NASHI_ITEM", None)
             if case == "subdirectory":
                 env["NASHI_ITEM"] = repo.name
+            if case == "bounded":
+                env["NASHI_AGENT_LEFTOVER_S"] = "1"
             if case == "command-shapes":
                 (repo / "command-shapes.json").write_text(json.dumps(command_shapes(repo)))
                 env.update(TEST_LONG_RUN_CLIENT=CLIENT, TEST_REQUEST_LIMIT=str(REQUEST_LIMIT))
@@ -686,6 +690,8 @@ class AgentLongRunTest(unittest.TestCase):
                 self.assertIn("a descendant process ran past the %d-second step cap" % HANG_LIMIT, done.stderr)
                 self.assertTrue((repo / "reaper-saw-live-worker").is_file())
                 self.assertTrue(record["terminated_descendants"])
+                self.assertTrue(any("long_run_worker.py" in process["command"]
+                                    for process in record["ended_processes"]), record)
                 self.assertFalse(record.get("terminated_session", False))
                 self.assertEqual(settled.stdout, "state=exited\nexit=killed\n")
             else:
@@ -697,7 +703,12 @@ class AgentLongRunTest(unittest.TestCase):
                 if case == "subdirectory":
                     self.assertTrue((repo / "build-output").is_file())
             continuations = record.get("continuations", [])
-            if case == "early":
+            if case != "deadline":
+                self.assertNotIn("ended_processes", record)
+            if case == "bounded":
+                self.assertEqual([r["reason"] for r in continuations], ["running command"])
+                self.assertGreater(continuations[0]["seconds_waited"], 3)
+            elif case == "early":
                 self.assertEqual(len(continuations), 1)
                 self.assertEqual(continuations[0]["session"], "test-session")
                 self.assertEqual(continuations[0]["reason"], "running command")
@@ -723,6 +734,11 @@ class AgentLongRunTest(unittest.TestCase):
         for sandbox in ("on", "off"):
             with self.subTest(sandbox=sandbox):
                 self.run_case(sandbox, "early")
+
+    def test_codex_worker_run_past_the_leftover_bound_is_waited_for(self):
+        for sandbox in ("on", "off"):
+            with self.subTest(sandbox=sandbox):
+                self.run_case(sandbox, "bounded")
 
     def test_codex_worker_run_is_killed_at_step_deadline(self):
         for sandbox in ("on", "off"):

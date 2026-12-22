@@ -10744,6 +10744,183 @@ subprocess.Popen([sys.executable, "-c", "import time; time.sleep(0.25)"])
         self.assertEqual(len(step["descendant_waits"]), 4)
         self.assertIs(step["ok"], False)
 
+    BUSY = """
+def busy():
+    child = subprocess.Popen([sys.executable, "-c", "while True: pass  # leftover-loop"], start_new_session=True)
+    with open("pids", "a") as stream:
+        print(child.pid, file=stream)
+"""
+
+    def left_pids(self):
+        pids = [int(pid) for pid in Path(self.root, "pids").read_text().split()]
+
+        def stop():
+            for pid in pids:
+                try:
+                    if "leftover" in Path(f"/proc/{pid}/cmdline").read_text():
+                        os.kill(pid, signal.SIGKILL)
+                except (FileNotFoundError, ProcessLookupError):
+                    pass
+
+        self.addCleanup(stop)
+        return pids
+
+    def assert_ended(self, step, pid):
+        self.assertFalse(Path("/proc", str(pid)).exists(), pid)
+        self.assertNotIn("terminated_descendants", step)
+        process, = step["ended_processes"]
+        self.assertIn("while True: pass  # leftover-loop", process["command"])
+        self.assertIn(sys.executable, process["command"])
+        self.assertGreaterEqual(process["age_seconds"], 1)
+        self.assertLess(process["age_seconds"], 120)
+        self.assertGreater(process["processor_seconds"], 0)
+        self.assertLessEqual(process["processor_seconds"], process["age_seconds"] + 1)
+
+    def test_a_busy_loop_left_behind_is_ended_at_the_bound_and_the_session_continued_once(self):
+        self.make_rebase(0, conflict=False)
+        outside = subprocess.Popen([sys.executable, "-c", "import time; time.sleep(120)"])
+        self.addCleanup(outside.wait)
+        self.addCleanup(outside.kill)
+        script = self.BUSY + """
+if turn == 0:
+    busy()
+    Path("untracked-by-the-session").write_text("cut short")
+"""
+        with patch.dict(os.environ, NASHI_AGENT_LEFTOVER_S="2"):
+            ran, turns, step = self.claude_turns(script)
+        pid, = self.left_pids()
+        self.assertEqual((ran.returncode, json.loads(ran.stdout)), (0, {"summary": "answer from turn 1"}), ran.stderr)
+        self.assertEqual(len(turns), 2)
+        prompt = turns[1]["prompt"]
+        self.assertIn("still running 2 seconds after your answer", prompt)
+        self.assertIn("while True: pass  # leftover-loop", prompt)
+        self.assertIn("?? untracked-by-the-session", prompt)
+        self.assertNotIn("A command was still running", prompt)
+        self.assert_ended(step, pid)
+        continuation, = step["continuations"]
+        self.assertEqual(continuation["reason"], "leftover process")
+        self.assertGreaterEqual(continuation["seconds_waited"], 2)
+        self.assertLess(continuation["seconds_waited"], 30)
+        self.assertIs(step["ok"], True)
+        self.assertIsNone(outside.poll())
+
+    def test_a_codex_answer_with_a_busy_loop_left_behind_is_continued_after_ending_it(self):
+        with patch.dict(os.environ, NASHI_AGENT_LEFTOVER_S="2"):
+            ran, turns, step = self.codex_turns(self.BUSY + """
+if turn == 0:
+    busy()
+""")
+        pid, = self.left_pids()
+        self.assertEqual((ran.returncode, json.loads(ran.stdout)), (0, {"summary": "answer from turn 1"}), ran.stderr)
+        self.assertEqual(len(turns), 2)
+        self.assertIn("leftover-loop", turns[1]["prompt"])
+        self.assert_ended(step, pid)
+        self.assertEqual([r["reason"] for r in step["continuations"]], ["leftover process"])
+
+    def test_a_loop_left_again_by_the_continuation_is_ended_and_that_answer_taken(self):
+        self.make_rebase(0, conflict=False)
+        with patch.dict(os.environ, NASHI_AGENT_LEFTOVER_S="1"):
+            ran, turns, step = self.claude_turns(self.BUSY + "busy()")
+        pids = self.left_pids()
+        self.assertEqual((ran.returncode, json.loads(ran.stdout)), (0, {"summary": "answer from turn 1"}), ran.stderr)
+        self.assertEqual(len(turns), 2)
+        self.assertEqual(len(step["ended_processes"]), 2)
+        self.assertEqual(len(step["continuations"]), 1)
+        for pid in pids:
+            self.assertFalse(Path("/proc", str(pid)).exists(), pid)
+
+    def test_every_process_of_a_left_tree_is_ended_and_named(self):
+        self.make_rebase(0, conflict=False)
+        with patch.dict(os.environ, NASHI_AGENT_LEFTOVER_S="1"):
+            ran, _, step = self.claude_turns("""
+if turn == 0:
+    subprocess.Popen(["bash", "-c", "sleep 101 & sleep 102; wait"], start_new_session=True)
+""")
+        self.assertEqual(ran.returncode, 0, ran.stderr)
+        self.assertEqual(sorted(process["command"] for process in step["ended_processes"]),
+                         ["bash -c 'sleep 101 & sleep 102; wait'", "sleep 101", "sleep 102"])
+
+    def test_a_command_that_ends_by_itself_within_the_bound_is_not_ended(self):
+        self.make_rebase(0, conflict=False)
+        with patch.dict(os.environ, NASHI_AGENT_LEFTOVER_S="30"):
+            ran, turns, step = self.claude_turns("""
+if turn == 0:
+    leave_command_running()
+""")
+        self.assertEqual((ran.returncode, json.loads(ran.stdout)), (0, {"summary": "answer from turn 1"}), ran.stderr)
+        self.assertEqual(Path(self.root, "finished").read_text(), "ended")
+        self.assertIn("Reaped process results: exit 7.", turns[1]["prompt"])
+        self.assertNotIn("have been ended", turns[1]["prompt"])
+        self.assertNotIn("ended_processes", step)
+        self.assertEqual([r["reason"] for r in step["continuations"]], ["running command"])
+
+    def test_a_long_run_command_is_waited_for_past_the_bound_beside_a_loop_that_is_ended(self):
+        self.make_rebase(0, conflict=False)
+        for name in ("long-run", "long_run_worker.py"):
+            shutil.copy2(Path(HARNESS, name), Path(self.root, "harness", name))
+        with patch.dict(os.environ, NASHI_AGENT_LEFTOVER_S="1"):
+            ran, turns, step = self.claude_turns(self.BUSY + """
+if turn == 0:
+    subprocess.run(["harness/long-run", "start", "slow", "sleep 8; echo done > finished; exit 7"],
+                   check=True, capture_output=True, timeout=60)
+    busy()
+""")
+        pid, = self.left_pids()
+        self.assertEqual((ran.returncode, json.loads(ran.stdout)), (0, {"summary": "answer from turn 1"}), ran.stderr)
+        self.assertEqual(Path(self.root, "finished").read_text(), "done\n")
+        self.assertEqual(len(turns), 2)
+        self.assertIn("Reaped process results: exit 7.", turns[1]["prompt"])
+        self.assert_ended(step, pid)
+        continuation, = step["continuations"]
+        self.assertGreater(continuation["seconds_waited"], 3)
+
+    def test_a_step_that_cannot_be_continued_after_ending_a_loop_fails_and_names_it(self):
+        self.make_rebase(0, conflict=False)
+        with patch.dict(os.environ, NASHI_AGENT_LEFTOVER_S="1"):
+            ran, turns, step = self.claude_turns(self.BUSY + """
+out.pop("session_id")
+busy()
+""")
+        pid, = self.left_pids()
+        self.assertEqual((ran.returncode, ran.stdout), (1, ""))
+        self.assertIn("cannot continue after a leftover process without a recorded session id", ran.stderr)
+        self.assertEqual(len(turns), 1)
+        self.assert_ended(step, pid)
+        self.assertIs(step["ok"], False)
+
+    def test_the_record_hides_a_command_that_names_a_holdout_probe(self):
+        self.make_rebase(0, conflict=False)
+        write(Path(self.root, "conformance/holdout/Demo/Zed/zz_leftover.swift"), "// probe\n")
+        os.makedirs(Path(self.root, "conformance/probes"))
+        write(Path(self.root, ".claude/agents/nashi-reviewer.md"), "---\nmodel: demo\n---\nReview.\n")
+        write(Path(self.root, "claude"), """#!/usr/bin/env python3
+import json, subprocess, sys
+from pathlib import Path
+sys.stdin.read()
+if not Path("started").exists():
+    Path("started").touch()
+    for name in ("zz_leftover", "plain"):
+        subprocess.Popen([sys.executable, "-c", "import time; time.sleep(100)", name], start_new_session=True)
+print(json.dumps({"session_id": "s", "result": "done"}))
+""", 0o755)
+        shutil.copy2(Path(HARNESS, "holdout_names.py"), Path(self.root, "harness/holdout_names.py"))
+        ran = self.run_it("reviewer", stdin="Review.", env={
+            "PATH": self.root + os.pathsep + os.environ["PATH"], "NASHI_AGENT_LEFTOVER_S": "1"})
+        self.assertEqual(ran.returncode, 0, ran.stderr)
+        text = Path(self.root, "steps.jsonl").read_text()
+        self.assertNotIn("zz_leftover", text)
+        commands = sorted(process["command"] for process in json.loads(text)["ended_processes"])
+        self.assertEqual(len(commands), 2)
+        self.assertTrue(commands[0].endswith(" plain"), commands)
+        self.assertRegex(commands[1], r"\Asha256:[0-9a-f]{64}\Z")
+
+    def test_a_leftover_bound_outside_one_to_ten_minutes_is_refused(self):
+        for value in ("0", "601", "-1", "nan", "inf", "1.5", ""):
+            with self.subTest(value=value):
+                ran = self.run_it("implementer", "--show", env={"NASHI_AGENT_LEFTOVER_S": value})
+                self.assertEqual(ran.returncode, 1, ran.stdout)
+                self.assertIn("NASHI_AGENT_LEFTOVER_S must be an integer from 1 to 600", ran.stderr)
+
     def planner_session_fixture(self):
         root = Path(self.root)
         write(root / ".claude/agents/nashi-planner.md", "---\nmodel: demo\neffort: high\n---\nPlan.\n")

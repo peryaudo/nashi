@@ -138,6 +138,28 @@ finds after a turn without live descendants. There are at most three
 continuations in all, sharing the original six-hour cap. A required
 continuation that cannot run or supply an answer fails the step.
 
+### Processes a session leaves behind
+
+Once the leader has exited, a command of `harness/long-run` is waited for
+as above: a direct child of the runner whose tree holds the root checkout's
+`harness/long_run_worker.py`. Every other descendant is waited for at most
+ten minutes (`NASHI_AGENT_LEFTOVER_S` in seconds, 1 to 600). The runner
+then ends them with SIGKILL and signals nothing that is not its
+descendant. It continues the session once with their command lines, ages
+and processor times and the state of the tree, so that a command cut short
+can be put right, and takes that answer. What the continued session leaves
+is bounded and ended the same way without a further continuation for it.
+The continuation counts among the three, with `reason`
+`leftover process`.
+
+In `steps.jsonl`, `ended_processes` lists each process the runner ended,
+at this bound, at the step cap or on a stop signal, with `command`,
+`age_seconds` and `processor_seconds`. A command is cut to 1,000
+characters. The record of a probe author or reviewer step holds
+`sha256:` and the hash in place of a command that names a holdout probe
+([check signature](check-signature.md)), and of every command when the
+holdout names cannot be read.
+
 
 ### Usage limits
 

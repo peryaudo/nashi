@@ -7,6 +7,7 @@ Run by `tools/conform --selftest`, and so by `make check`.
 """
 import os
 import shutil
+import signal
 import subprocess
 import sys
 import tempfile
@@ -62,6 +63,53 @@ extension ProbeHostStage {
 """ % TOKEN
 
 
+# Spins while the process that started it is its parent, so it ends when that one is killed,
+# whenever that happens.
+BUSY = "import os, sys\nwhile os.getppid() == int(sys.argv[1]):\n    for _ in range(100000): pass"
+
+
+def start_busy(pin=None):
+    return subprocess.Popen([sys.executable, "-I", "-c", BUSY, str(os.getpid())], preexec_fn=pin)
+
+
+class BusyProcesses(unittest.TestCase):
+    def ticks(self, pid):
+        """The processor ticks of a process that has not ended, None when it has."""
+        try:
+            with open("/proc/%d/stat" % pid, "rb") as f:
+                fields = f.read().rsplit(b")", 1)[1].split()
+        except (FileNotFoundError, ProcessLookupError):
+            return None
+        return None if fields[0] == b"Z" else int(fields[11]) + int(fields[12])
+
+    def test_a_busy_process_ends_when_the_test_that_started_it_is_killed(self):
+        script = ("import sys, time\nsys.path.insert(0, sys.argv[1])\nimport test_watchdog\n"
+                  "busy = test_watchdog.start_busy()\nprint(busy.pid, flush=True)\ntime.sleep(60)\n")
+        for spun in (0, 20):  # killed at once, and once the process spins
+            with self.subTest(spun=spun):
+                test = subprocess.Popen([sys.executable, "-B", "-c", script, HERE], stdout=subprocess.PIPE)
+                pid = None
+                try:
+                    pid = int(test.stdout.readline())
+                    deadline = time.monotonic() + 30
+                    while spun and (self.ticks(pid) or 0) < spun:
+                        self.assertLess(time.monotonic(), deadline, "the busy process did not spin")
+                        time.sleep(0.01)
+                    test.kill()
+                    test.wait()
+                    deadline = time.monotonic() + 30
+                    while self.ticks(pid) is not None:
+                        self.assertLess(time.monotonic(), deadline, "the busy process outlived the test")
+                        time.sleep(0.01)
+                    pid = None
+                finally:
+                    test.kill()
+                    test.wait()
+                    test.stdout.close()
+                    if pid is not None and self.ticks(pid) is not None:
+                        os.kill(pid, signal.SIGKILL)
+
+
 class Watchdog(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
@@ -115,7 +163,7 @@ class Watchdog(unittest.TestCase):
         busy = []
         try:
             for _ in range(rivals):
-                busy.append(subprocess.Popen([sys.executable, "-I", "-c", "while True: pass"], preexec_fn=pin))
+                busy.append(start_busy(pin))
             started = time.monotonic()
             done = subprocess.run([host or self.host, plan, directory], capture_output=True, preexec_fn=pin, timeout=HANG_LIMIT,
                                   env=dict(os.environ, TZ="GMT", LANG="C", LC_ALL="C", SWIFT_BACKTRACE="enable=no"))
