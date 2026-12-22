@@ -655,6 +655,17 @@ tiled one gives what a transparent source gives under the alpha-only rule, 0
 for clear, sourceIn, sourceOut, destinationIn and destinationAtop, and `D` for
 the other modes.
 
+## Awaiting goldens
+
+These public probes have no golden yet.
+
+- `alpha_only_layer_transparent_separable`, `alpha_only_layer_transparent_nonseparable` and
+  `alpha_only_layer_transparent_compositing` repeat the `alpha_only_layer_orders_` drawing with a
+  fully transparent pixel, premultiplied (0,0,0,0) and straight-alpha (200,40,60,0), premultiplied
+  and straight both last. Nashi's tiled rule gives 0 under destinationOut and xor whatever the
+  image's alpha, while a tiled 16-bit premultiplied-first image keeps the destination there; these
+  decide what a transparent 8-bit source does.
+
 ## How the probes record
 
 As in `CoreGraphics/BitmapContext`: RGBA, 8 bits, device RGB, `premultipliedLast` unless the probe is
