@@ -62,6 +62,8 @@ The command prints one JSON line.
 | 1 or 2 | no report, a diagnostic on stderr | End `stuck`, a harness failure. |
 
 A refusal is the daemon's answer with exit 2 or 4, or a request file or tree
-the step cannot use. The worker is handed at most two refusals per item; the
+the step cannot use. An error too long to hand over keeps the lines that name
+an error, its beginning (the app's log and the failed step's snapshot) and its
+end. The worker is handed at most two refusals per item; the
 third is `final`. The count is kept across runs in
 `harness/state/app-recording-refusals/<slug>`.

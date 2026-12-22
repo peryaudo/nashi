@@ -33,7 +33,9 @@ status = int((stub / "status").read_text())
 for path in sorted((root / "oracle/queue").glob("*.json")):
     job = json.loads(path.read_text())
     result = {"result": 1, "id": job["id"], "kind": job["kind"], "ok": status == 0, "exit": status}
-    result["lines" if status == 0 else "error"] = ["a \u00e9"] if status == 0 else "the app did not build"
+    said = stub / "error"
+    refusal = said.read_text() if said.exists() else "the app did not build"
+    result["lines" if status == 0 else "error"] = ["a \u00e9"] if status == 0 else refusal
     with open(stub / "jobs", "a") as log:
         log.write(json.dumps(job) + "\n")
     temporary = root / "oracle/results" / (job["id"] + ".tmp")
@@ -136,6 +138,22 @@ class Script(unittest.TestCase):
         self.assertEqual(len(self.jobs()), 3)
         self.assertEqual(self.git(self.wt, "rev-parse", "HEAD"), head)
         self.assertEqual(self.git(self.wt, "status", "--porcelain"), "")
+
+    def test_a_long_error_keeps_its_cause_its_beginning_and_its_end(self):
+        self.answer(4)
+        filler = "".join(f"  <private> frame=[{number}]\n" for number in range(3000))
+        cause = "Tests.swift:139: error: launch: Step wait expired before an accepted snapshot"
+        error = f"App state: launch\n{filler}{cause}\n{filler}** TEST FAILED **"
+        (self.stub / "error").write_text(error)
+        said = self.record(1)["error"]
+        self.assertLessEqual(len(said), 24000)
+        self.assertIn(cause, said)
+        self.assertIn("App state: launch", said)
+        self.assertIn("frame=[400]", said)
+        self.assertTrue(said.endswith("** TEST FAILED **"))
+        short = "App state: launch\n" + "x" * 9000 + "\n** TEST FAILED **"
+        (self.stub / "error").write_text(short)
+        self.assertTrue(self.record(1)["error"].endswith(short))
 
     def test_an_environment_mismatch_is_a_harness_failure(self):
         self.answer(3)

@@ -22,7 +22,9 @@ from flow_common import compact, parse_json
 VERSION = 1
 REFUSAL_LIMIT = 2
 MAX_REQUEST = 64 * 1024
-MAX_ERROR = 8000
+MAX_ERROR = 24000
+MAX_ERROR_LINES = 3000
+MAX_ERROR_TAIL = 2000
 TRAILER = "App-Recording-Input"
 SOURCE = re.compile(r"Tests(?:/[A-Za-z0-9_-]+)+")
 
@@ -168,6 +170,18 @@ def commit(milestone, output, data, key):
     git("commit", "-q", "-F", "-", "--", output, data=message.encode())
 
 
+def clipped(text):
+    """At most MAX_ERROR characters that keep the cause: the lines that name an error, the beginning,
+    where the daemon puts the app's log and the failed step's snapshot, and the end."""
+    if len(text) <= MAX_ERROR:
+        return text
+    named = "\n".join(line[:500] for line in text.splitlines() if "error: " in line)[:MAX_ERROR_LINES]
+    parts = (["Lines that name an error:\n" + named] if named else [])
+    cut = "\n[... cut ...]\n"
+    room = MAX_ERROR - sum(map(len, parts)) - MAX_ERROR_TAIL - 2 * len(cut)
+    return cut.join([*parts, text[:room], text[-MAX_ERROR_TAIL:]])
+
+
 def count_refusal(item):
     """The item's refusals including this one, kept across its runs."""
     state = os.environ.get("NASHI_STATE_DIR")
@@ -227,9 +241,7 @@ def main(argv):
         try:
             report = record(*argv)
         except Invalid as error:
-            text = str(error)
-            if len(text) > MAX_ERROR:
-                text = "..." + text[-MAX_ERROR:]
+            text = clipped(str(error))
             count = count_refusal(argv[1])
             report = dict(status="refused", error=text, final=count > REFUSAL_LIMIT)
     except (Failed, OSError, UnicodeError) as error:
