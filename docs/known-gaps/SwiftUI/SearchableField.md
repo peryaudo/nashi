@@ -110,3 +110,7 @@ before its list, with the image read for two seconds.
 The `arriving_search_seen_button_then_*` probes of the memo's "A change under a presented field" read the image up to 0.2 seconds after the screen has settled following the change. A reading about 2 seconds after the change is also
 open, not verified against the oracle: a probe finishes within one second (PROMPT.md R19). So a size change that comes about a second after
 the field is first read, as in the scenario log, can be missed by these probes.
+
+The target shrinks the image on such a change, but its accessibility client still arrives after the first settled mount, which in the launch-order
+app is before the list; the recordings with the `accessibilityEnabled` log will say when the oracle's does. A change under a presented field with no
+toolbar button on the screen is not probed; the target keeps the larger image there.

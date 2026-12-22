@@ -221,9 +221,9 @@ gives the larger image for rows that arrive with the list. The order in an app o
 
 A conditional toolbar button that is on a large-title stack's screen before the searchable list replaces a progress view, or that arrives in
 the same update, leaves the larger image (13, 9, 20.666667, 19.333333): `arriving_search_list_after_seen_button` and
-`arriving_search_list_with_new_button`. Rows that arrive later in that list still shrink it: `arriving_search_empty_list_with_new_button`
-records the larger image with the list empty and (13, 9.333333, 20.333333, 18.666667) after the rows. So a button shrinks the image only when
-it appears under a field already presented. The target follows this.
+`arriving_search_list_with_new_button`. A later change does shrink it ("A change under a presented field"), and rows that arrive later in that list still shrink it: `arriving_search_empty_list_with_new_button`
+records the larger image with the list empty and (13, 9.333333, 20.333333, 18.666667) after the rows. So a button's arrival shrinks the image
+only when the field is already presented. The target follows this.
 
 The same holds when the button was seen before the list replaced the progress view: `arriving_search_seen_button_empty_list_field`
 records the larger image with the list empty, and `arriving_search_seen_button_later_rows_field` records (13, 9.333333, 20.333333, 18.666667)
@@ -294,8 +294,9 @@ the oracle too activates first. So in the target's launch the button is there be
 
 **Against the scenario log**, whose order of the app's steps the target has, the first step at which they differ is the image becoming smaller: the
 scenario reads it at 1866.9 ms, the target never. Both have the button before the list and both first read the larger image, so this is not one
-system answering sooner, and the rule of "A button seen before the list arrives" accounts for the first reading only. The recordings do not say what
-makes the image smaller then, or whether it is a rule the target must follow. The target has no such change and keeps the larger image.
+system answering sooner, and the rule of "A button seen before the list arrives" accounts for the first reading only. A change above the screen
+would make the image smaller ("A change under a presented field"), but these recordings log none. The target has no change after its field is
+presented and keeps the larger image.
 
 ## A change under a presented field
 
@@ -307,11 +308,19 @@ custom environment value written above the screen that no view in it reads, `...
 read. In all four goldens the image is (13, 9, 20.666667, 19.333333) before the change and (13, 9.333333, 20.333333, 18.666667) after it, at both
 later readings. So one change under a presented field with a button shrinks the image, whether or not any view reads what changed.
 
+The target follows this on a large-title root: after a change of state, of an observed value or of the environment, with a toolbar button on the
+screen both when the field was last presented and now. Its own reevaluations (measurement, scrolling, the keyboard) are no such change.
+
+The arrival of an accessibility client changes `accessibilityEnabled` above every screen, which this rule covers. Whether the test runner's client
+arrives under the presented field of the launch-order app is for the recordings with the new log line to say.
+
 ## Not probed
 
 - Why the image of the scenario launch becomes smaller about one second after the field is first read, with the button there before the list and no
-  step of the app in between: the difference from the target named above. A standalone launch with the settings answered before the load ends, read
-  for two seconds, would tell whether the test runner causes it.
+  step of the app in between: the difference from the target named above. The recordings of the app with its `accessibilityEnabled` log would tell
+  whether the client's arrival is the change.
+- A change under a presented field on a screen with no toolbar button, on an inline-title or pushed screen, or on the first screen after a return
+  from a pushed one. The same four probes without the button would settle the first. The target keeps the larger image in all of these.
 - Text typed, set through the binding after mount, or the field focused: `SwiftUI/Searchable` and the gaps file.
 - A pull of the list: no public call delivers a touch in the oracle's host app ([TouchEvents](../UIKit/TouchEvents.md)).
 - Other screen sizes, landscape, and the iPad layouts that [guide] describes.
