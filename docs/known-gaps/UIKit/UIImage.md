@@ -117,3 +117,5 @@ These trap or are undefined by the goldens; none has a public probe.
   scale differ, when turned, or when the destination is smaller than its caps. The memo's "Not
   probed" names the inputs.
 - Review finding open, not verified against the oracle: `Sources/UIKit/UIImage.swift`:186: Open, not verified against the oracle: UIImage(data:) and UIImage(data:scale:) with GIF or WebP data, still or animated: size, images, duration, the pixels of cgImage, and imageOrientation for a WebP with an Exif orientation. The target returns the first composed frame as a still image with orientation up.
+- Review finding open, not verified against the oracle: `Sources/CoreGraphics/ImageDrawing.swift`:644: UIImage.draw(in:) of a resizable image with a part drawn smaller than its source in a context whose interpolationQuality is .none: which source pixels are sampled.
+- Review finding open, not verified against the oracle: `Sources/UIKit/UIImage+Drawing.swift`:11: UIImage.drawAsPattern(in:) of an image made with resizableImage(withCapInsets:resizingMode:): whether caps and resizing mode affect the pattern.
