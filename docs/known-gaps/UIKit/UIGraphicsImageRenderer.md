@@ -82,3 +82,10 @@ states a choice is under "Choices the target makes" there.
   golden has samples after `cgContext.fill` or a filled path in an automatic-range renderer.
 - `UIColor.set()`, `setFill()` and `setStroke()` with no current context: whether each call returns
   is not recorded. On the target each returns and changes nothing.
+- `jpegData` in the extended range, and in automatic range after a wide-color fill: the frame
+  header, the presence of an `APP2` ICC profile, the decoded image's color space and layout, and the
+  samples of an in-sRGB and a Display P3 red fill at quality 1 are not recorded.
+- `pngData` of an extended-range fill outside the Display P3 gamut (extended sRGB (1.2, -0.2, 0.5))
+  and of a half-alpha Display P3 fill: the decoded image's color space and its samples in a Display
+  P3 context are not recorded. `png_header` records the extended range with in-sRGB fills only, and
+  the target traps there (see "Encoders" above).
