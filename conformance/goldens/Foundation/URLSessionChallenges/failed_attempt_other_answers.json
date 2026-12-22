@@ -120,9 +120,29 @@
       "key": "noMethod.bytes",
       "kind": "value",
       "value": 2
+    },
+    {
+      "key": "cancelled.delegate",
+      "kind": "value",
+      "value": ["session-delegate taskMethod onDelegateQueue=false"]
+    },
+    {
+      "key": "cancelled.sender",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "cancelled.completion",
+      "kind": "value",
+      "value": "NSURLErrorDomain -999"
+    },
+    {
+      "key": "cancelled.bytes",
+      "kind": "value",
+      "value": 0
     }
   ],
   "schema": 1,
   "screenshots": [],
-  "source_sha256": "ab5018d507b1e4bcf13fd91f6cb32d3dd32b70f2efc0373e8a89c0275ebba13a"
+  "source_sha256": "098a5bb7e87bc10258062d74a4e5e319d8375e55e5b3eb1d03e272e52155802d"
 }
