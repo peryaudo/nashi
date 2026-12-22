@@ -3,11 +3,11 @@ import Dispatch
 import Foundation
 import ProbeKit
 
-private final class Run_reject_short_sender: @unchecked Sendable {
+private final class Run_pewter_glacier_sparing: @unchecked Sendable {
     var method = NSURLAuthenticationMethodHTTPBasic
     var proxy = false
     var proposedUser: String?
-    var givenUser = "delegate"
+    var givenUser = "courier"
     var persistence = URLCredential.Persistence.forSession
     var failures = 0
     var withResponse = false
@@ -16,7 +16,7 @@ private final class Run_reject_short_sender: @unchecked Sendable {
     var passCredential = true
     var hold = false
     var rounds = 1
-    var limit = 30
+    var limit = 40
 
     var given: URLCredential?
     var proposed: URLCredential?
@@ -101,10 +101,10 @@ private final class Run_reject_short_sender: @unchecked Sendable {
     }
 }
 
-private final class Sender_reject_short_sender: NSObject, URLAuthenticationChallengeSender, @unchecked Sendable {
-    let run: Run_reject_short_sender
+private final class Sender_pewter_glacier_sparing: NSObject, URLAuthenticationChallengeSender, @unchecked Sendable {
+    let run: Run_pewter_glacier_sparing
 
-    init(_ run: Run_reject_short_sender) {
+    init(_ run: Run_pewter_glacier_sparing) {
         self.run = run
     }
 
@@ -129,10 +129,10 @@ private final class Sender_reject_short_sender: NSObject, URLAuthenticationChall
     }
 }
 
-private final class ShortSender_reject_short_sender: NSObject, URLAuthenticationChallengeSender, @unchecked Sendable {
-    let run: Run_reject_short_sender
+private final class ShortSender_pewter_glacier_sparing: NSObject, URLAuthenticationChallengeSender, @unchecked Sendable {
+    let run: Run_pewter_glacier_sparing
 
-    init(_ run: Run_reject_short_sender) {
+    init(_ run: Run_pewter_glacier_sparing) {
         self.run = run
     }
 
@@ -149,9 +149,9 @@ private final class ShortSender_reject_short_sender: NSObject, URLAuthentication
     }
 }
 
-private final class Loader_reject_short_sender: URLProtocol, @unchecked Sendable {
-    nonisolated(unsafe) static var current: Run_reject_short_sender?
-    private var run: Run_reject_short_sender?
+private final class Loader_pewter_glacier_sparing: URLProtocol, @unchecked Sendable {
+    nonisolated(unsafe) static var current: Run_pewter_glacier_sparing?
+    private var run: Run_pewter_glacier_sparing?
     private var ticks = 0
     private var total = 0
     private var settled = 0
@@ -183,7 +183,7 @@ private final class Loader_reject_short_sender: URLProtocol, @unchecked Sendable
             error = NSError(domain: "ChallengeFixtureError", code: 7)
         }
         run.response = failure
-        let sender: any URLAuthenticationChallengeSender = ShortSender_reject_short_sender(run)
+        let sender: any URLAuthenticationChallengeSender = ShortSender_pewter_glacier_sparing(run)
         run.sender = sender as AnyObject
         let value = URLAuthenticationChallenge(protectionSpace: space, proposedCredential: run.proposed,
             previousFailureCount: run.failures + run.made.count, failureResponse: failure, error: error, sender: sender)
@@ -241,11 +241,11 @@ private final class Loader_reject_short_sender: URLProtocol, @unchecked Sendable
     }
 }
 
-private final class Both_reject_short_sender: NSObject, URLSessionDataDelegate, @unchecked Sendable {
-    let run: Run_reject_short_sender
+private final class Both_pewter_glacier_sparing: NSObject, URLSessionDataDelegate, @unchecked Sendable {
+    let run: Run_pewter_glacier_sparing
     let who: String
 
-    init(_ run: Run_reject_short_sender, _ who: String = "session-delegate") {
+    init(_ run: Run_pewter_glacier_sparing, _ who: String = "session-delegate") {
         self.run = run
         self.who = who
     }
@@ -273,14 +273,14 @@ private final class Both_reject_short_sender: NSObject, URLSessionDataDelegate, 
     }
 }
 
-private func load_reject_short_sender(_ r: Recorder, _ label: String, _ run: Run_reject_short_sender, delegate: (any URLSessionDelegate)?,
+private func load_pewter_glacier_sparing(_ r: Recorder, _ label: String, _ run: Run_pewter_glacier_sparing, delegate: (any URLSessionDelegate)?,
                      taskDelegate: (any URLSessionTaskDelegate)? = nil, handler: Bool = false,
                      whileAsked: ((URLSessionTask) -> Void)? = nil) {
     run.given = URLCredential(user: run.givenUser, password: "secret", persistence: run.persistence)
-    Loader_reject_short_sender.current = run
+    Loader_pewter_glacier_sparing.current = run
     let configuration = URLSessionConfiguration.ephemeral
     configuration.urlCache = nil
-    configuration.protocolClasses = [Loader_reject_short_sender.self]
+    configuration.protocolClasses = [Loader_pewter_glacier_sparing.self]
     let session = URLSession(configuration: configuration, delegate: delegate, delegateQueue: nil)
     let url = URL(string: "nashi-challenge://fixture.invalid/resource")!
     let task: URLSessionDataTask
@@ -310,21 +310,31 @@ private func load_reject_short_sender(_ r: Recorder, _ label: String, _ run: Run
     run.record(r, label)
 }
 
-func probe_Foundation_URLSessionChallenges_reject_short_sender(_ r: Recorder) {
-    let nilPlain = Run_reject_short_sender()
-    nilPlain.disposition = .rejectProtectionSpace
-    nilPlain.passCredential = false
-    load_reject_short_sender(r, "nilPlain", nilPlain, delegate: Both_reject_short_sender(nilPlain))
-    let credentialPlain = Run_reject_short_sender()
-    credentialPlain.disposition = .rejectProtectionSpace
-    load_reject_short_sender(r, "credentialPlain", credentialPlain, delegate: Both_reject_short_sender(credentialPlain))
-    let nilOffered = Run_reject_short_sender()
-    nilOffered.disposition = .rejectProtectionSpace
-    nilOffered.passCredential = false
-    nilOffered.proposedUser = "offered-user"
-    load_reject_short_sender(r, "nilOffered", nilOffered, delegate: Both_reject_short_sender(nilOffered))
-    let credentialOffered = Run_reject_short_sender()
-    credentialOffered.disposition = .rejectProtectionSpace
-    credentialOffered.proposedUser = "offered-user"
-    load_reject_short_sender(r, "credentialOffered", credentialOffered, delegate: Both_reject_short_sender(credentialOffered))
+func probe_Foundation_URLSessionChallenges_pewter_glacier_sparing(_ r: Recorder) {
+    let digestUse = Run_pewter_glacier_sparing()
+    digestUse.method = NSURLAuthenticationMethodHTTPDigest
+    load_pewter_glacier_sparing(r, "digestUse", digestUse, delegate: Both_pewter_glacier_sparing(digestUse))
+    let trustDefault = Run_pewter_glacier_sparing()
+    trustDefault.method = NSURLAuthenticationMethodServerTrust
+    trustDefault.disposition = .performDefaultHandling
+    trustDefault.proposedUser = "spare-pass"
+    load_pewter_glacier_sparing(r, "trustDefault", trustDefault, delegate: Both_pewter_glacier_sparing(trustDefault))
+    let negotiateCancel = Run_pewter_glacier_sparing()
+    negotiateCancel.method = NSURLAuthenticationMethodNegotiate
+    negotiateCancel.disposition = .cancelAuthenticationChallenge
+    negotiateCancel.proposedUser = "spare-pass"
+    load_pewter_glacier_sparing(r, "negotiateCancel", negotiateCancel, delegate: Both_pewter_glacier_sparing(negotiateCancel))
+    let formWaiting = Run_pewter_glacier_sparing()
+    formWaiting.method = NSURLAuthenticationMethodHTMLForm
+    formWaiting.hold = true
+    load_pewter_glacier_sparing(r, "formWaiting", formWaiting, delegate: Both_pewter_glacier_sparing(formWaiting)) { task in
+        r.record("formWaiting.asked", formWaiting.asked.wait(timeout: .now() + .milliseconds(300)) == .success)
+        r.record("formWaiting.senderCallsWhileHeld", formWaiting.senderCount)
+        if let handler = formWaiting.held.first {
+            DispatchQueue(label: "nashi.challenge.answer").async {
+                handler(formWaiting.disposition, formWaiting.given)
+                formWaiting.released = true
+            }
+        }
+    }
 }

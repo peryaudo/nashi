@@ -151,11 +151,25 @@ Two compile probes call the `async` requirements through the delegate protocols.
 probes cover delivery by method and delegate shape (U1, U9), the challenge the delegate is given
 (U2; the sender is recorded by identity and by whether it is the fixture's class, not by class
 name), each disposition with and without a credential on a task-level and a session-level method,
-also with a sender that lacks the optional methods (U3 to U7), the defaults (U8), task delegates
+the answers that need only the required methods also with a sender that
+lacks the optional methods (U3 to U7), the defaults (U8), task delegates
 (U10), the `async` forms (U11), completion-handler tasks (U12), and late answers, a second
 challenge and the two cancellations (U13 to U16). The holdout samples delivery, the given
 challenge, the dispositions, the short sender, the defaults, task delegates, the `async` forms,
 late answers and repeated challenges, cancellation and completion-handler tasks with other inputs.
+
+## Ended the process
+
+The first oracle run ended with an uncaught `NSInvalidArgumentException` (unrecognized selector
+`performDefaultHandlingForAuthenticationChallenge:`). The receiver was the `sender` of a
+challenge that a protocol had passed to its client, an `NSObject` subclass that implements only
+the three required methods of `URLAuthenticationChallengeSender`. The session delegate
+implemented both completion-handler methods, the space was an HTTPS `HTTPBasic` space, and the
+protocol gave no proposed credential. The delegate answered `performDefaultHandling` or
+`rejectProtectionSpace`, each with a `nil` credential. The precondition: when the client would
+call `performDefaultHandling(for:)`, the sender has to implement it. The goldens of the full
+sender show that call for both of these answers without a proposed credential, and for `useCredential` with `nil`.
+`short_sender_answers_using_required_methods` records the nearest inputs that do not need it.
 
 ## Not probed
 

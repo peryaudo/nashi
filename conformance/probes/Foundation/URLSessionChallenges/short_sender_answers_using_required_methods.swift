@@ -3,7 +3,7 @@ import Dispatch
 import Foundation
 import ProbeKit
 
-private final class Run_default_handling_short_sender: @unchecked Sendable {
+private final class Run_short_sender_answers_using_required_methods: @unchecked Sendable {
     var method = NSURLAuthenticationMethodHTTPBasic
     var proxy = false
     var proposedUser: String?
@@ -101,10 +101,10 @@ private final class Run_default_handling_short_sender: @unchecked Sendable {
     }
 }
 
-private final class Sender_default_handling_short_sender: NSObject, URLAuthenticationChallengeSender, @unchecked Sendable {
-    let run: Run_default_handling_short_sender
+private final class Sender_short_sender_answers_using_required_methods: NSObject, URLAuthenticationChallengeSender, @unchecked Sendable {
+    let run: Run_short_sender_answers_using_required_methods
 
-    init(_ run: Run_default_handling_short_sender) {
+    init(_ run: Run_short_sender_answers_using_required_methods) {
         self.run = run
     }
 
@@ -129,10 +129,10 @@ private final class Sender_default_handling_short_sender: NSObject, URLAuthentic
     }
 }
 
-private final class ShortSender_default_handling_short_sender: NSObject, URLAuthenticationChallengeSender, @unchecked Sendable {
-    let run: Run_default_handling_short_sender
+private final class ShortSender_short_sender_answers_using_required_methods: NSObject, URLAuthenticationChallengeSender, @unchecked Sendable {
+    let run: Run_short_sender_answers_using_required_methods
 
-    init(_ run: Run_default_handling_short_sender) {
+    init(_ run: Run_short_sender_answers_using_required_methods) {
         self.run = run
     }
 
@@ -149,9 +149,9 @@ private final class ShortSender_default_handling_short_sender: NSObject, URLAuth
     }
 }
 
-private final class Loader_default_handling_short_sender: URLProtocol, @unchecked Sendable {
-    nonisolated(unsafe) static var current: Run_default_handling_short_sender?
-    private var run: Run_default_handling_short_sender?
+private final class Loader_short_sender_answers_using_required_methods: URLProtocol, @unchecked Sendable {
+    nonisolated(unsafe) static var current: Run_short_sender_answers_using_required_methods?
+    private var run: Run_short_sender_answers_using_required_methods?
     private var ticks = 0
     private var total = 0
     private var settled = 0
@@ -183,7 +183,7 @@ private final class Loader_default_handling_short_sender: URLProtocol, @unchecke
             error = NSError(domain: "ChallengeFixtureError", code: 7)
         }
         run.response = failure
-        let sender: any URLAuthenticationChallengeSender = ShortSender_default_handling_short_sender(run)
+        let sender: any URLAuthenticationChallengeSender = ShortSender_short_sender_answers_using_required_methods(run)
         run.sender = sender as AnyObject
         let value = URLAuthenticationChallenge(protectionSpace: space, proposedCredential: run.proposed,
             previousFailureCount: run.failures + run.made.count, failureResponse: failure, error: error, sender: sender)
@@ -241,11 +241,11 @@ private final class Loader_default_handling_short_sender: URLProtocol, @unchecke
     }
 }
 
-private final class Both_default_handling_short_sender: NSObject, URLSessionDataDelegate, @unchecked Sendable {
-    let run: Run_default_handling_short_sender
+private final class Both_short_sender_answers_using_required_methods: NSObject, URLSessionDataDelegate, @unchecked Sendable {
+    let run: Run_short_sender_answers_using_required_methods
     let who: String
 
-    init(_ run: Run_default_handling_short_sender, _ who: String = "session-delegate") {
+    init(_ run: Run_short_sender_answers_using_required_methods, _ who: String = "session-delegate") {
         self.run = run
         self.who = who
     }
@@ -273,14 +273,14 @@ private final class Both_default_handling_short_sender: NSObject, URLSessionData
     }
 }
 
-private func load_default_handling_short_sender(_ r: Recorder, _ label: String, _ run: Run_default_handling_short_sender, delegate: (any URLSessionDelegate)?,
+private func load_short_sender_answers_using_required_methods(_ r: Recorder, _ label: String, _ run: Run_short_sender_answers_using_required_methods, delegate: (any URLSessionDelegate)?,
                      taskDelegate: (any URLSessionTaskDelegate)? = nil, handler: Bool = false,
                      whileAsked: ((URLSessionTask) -> Void)? = nil) {
     run.given = URLCredential(user: run.givenUser, password: "secret", persistence: run.persistence)
-    Loader_default_handling_short_sender.current = run
+    Loader_short_sender_answers_using_required_methods.current = run
     let configuration = URLSessionConfiguration.ephemeral
     configuration.urlCache = nil
-    configuration.protocolClasses = [Loader_default_handling_short_sender.self]
+    configuration.protocolClasses = [Loader_short_sender_answers_using_required_methods.self]
     let session = URLSession(configuration: configuration, delegate: delegate, delegateQueue: nil)
     let url = URL(string: "nashi-challenge://fixture.invalid/resource")!
     let task: URLSessionDataTask
@@ -310,21 +310,35 @@ private func load_default_handling_short_sender(_ r: Recorder, _ label: String, 
     run.record(r, label)
 }
 
-func probe_Foundation_URLSessionChallenges_default_handling_short_sender(_ r: Recorder) {
-    let nilPlain = Run_default_handling_short_sender()
-    nilPlain.disposition = .performDefaultHandling
-    nilPlain.passCredential = false
-    load_default_handling_short_sender(r, "nilPlain", nilPlain, delegate: Both_default_handling_short_sender(nilPlain))
-    let credentialPlain = Run_default_handling_short_sender()
-    credentialPlain.disposition = .performDefaultHandling
-    load_default_handling_short_sender(r, "credentialPlain", credentialPlain, delegate: Both_default_handling_short_sender(credentialPlain))
-    let nilOffered = Run_default_handling_short_sender()
-    nilOffered.disposition = .performDefaultHandling
-    nilOffered.passCredential = false
-    nilOffered.proposedUser = "offered-user"
-    load_default_handling_short_sender(r, "nilOffered", nilOffered, delegate: Both_default_handling_short_sender(nilOffered))
-    let credentialOffered = Run_default_handling_short_sender()
-    credentialOffered.disposition = .performDefaultHandling
-    credentialOffered.proposedUser = "offered-user"
-    load_default_handling_short_sender(r, "credentialOffered", credentialOffered, delegate: Both_default_handling_short_sender(credentialOffered))
+func probe_Foundation_URLSessionChallenges_short_sender_answers_using_required_methods(_ r: Recorder) {
+    let useGiven = Run_short_sender_answers_using_required_methods()
+    load_short_sender_answers_using_required_methods(r, "useGiven", useGiven, delegate: Both_short_sender_answers_using_required_methods(useGiven))
+    let useOffered = Run_short_sender_answers_using_required_methods()
+    useOffered.proposedUser = "offered-user"
+    load_short_sender_answers_using_required_methods(r, "useOffered", useOffered, delegate: Both_short_sender_answers_using_required_methods(useOffered))
+    let defaultOffered = Run_short_sender_answers_using_required_methods()
+    defaultOffered.disposition = .performDefaultHandling
+    defaultOffered.passCredential = false
+    defaultOffered.proposedUser = "offered-user"
+    load_short_sender_answers_using_required_methods(r, "defaultOffered", defaultOffered, delegate: Both_short_sender_answers_using_required_methods(defaultOffered))
+    let defaultOfferedCredential = Run_short_sender_answers_using_required_methods()
+    defaultOfferedCredential.disposition = .performDefaultHandling
+    defaultOfferedCredential.proposedUser = "offered-user"
+    load_short_sender_answers_using_required_methods(r, "defaultOfferedCredential", defaultOfferedCredential, delegate: Both_short_sender_answers_using_required_methods(defaultOfferedCredential))
+    let cancelled = Run_short_sender_answers_using_required_methods()
+    cancelled.disposition = .cancelAuthenticationChallenge
+    cancelled.passCredential = false
+    load_short_sender_answers_using_required_methods(r, "cancelled", cancelled, delegate: Both_short_sender_answers_using_required_methods(cancelled))
+    let answeredLate = Run_short_sender_answers_using_required_methods()
+    answeredLate.hold = true
+    load_short_sender_answers_using_required_methods(r, "answeredLate", answeredLate, delegate: Both_short_sender_answers_using_required_methods(answeredLate)) { task in
+        r.record("answeredLate.asked", answeredLate.asked.wait(timeout: .now() + .milliseconds(300)) == .success)
+        r.record("answeredLate.senderCallsWhileHeld", answeredLate.senderCount)
+        if let handler = answeredLate.held.first {
+            DispatchQueue(label: "nashi.challenge.answer").async {
+                handler(answeredLate.disposition, answeredLate.given)
+                answeredLate.released = true
+            }
+        }
+    }
 }

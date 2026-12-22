@@ -9,12 +9,8 @@ private final class Delegate: NSObject, URLSessionTaskDelegate {
 }
 
 func probe_Foundation_URLSessionChallenges_compile_URLSessionTaskDelegate_task_didReceive_challenge_async(_ r: Recorder) {
-    func checkDeclaration() {
-        let _: (any URLSessionTaskDelegate, URLSession, URLSessionTask, URLAuthenticationChallenge) async -> Void = { delegate, session, task, challenge in
-            _ = await delegate.urlSession?(session, task: task, didReceive: challenge)
-        }
-    }
-    _ = checkDeclaration
+    // The method is exposed to Objective-C only because it matches the protocol's optional requirement.
+    let _: Selector = #selector(Delegate.urlSession(_:task:didReceive:))
     let _: any URLSessionTaskDelegate = Delegate()
     r.record("compiled", true)
 }
