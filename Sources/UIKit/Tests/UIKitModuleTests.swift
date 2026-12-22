@@ -2606,6 +2606,72 @@ final class SwiftUIAppSceneTests: XCTestCase {
         XCTAssertTrue(ended.silentSuccess, ended.everything)
     }
 
+    func testHostedSwitchWrittenInOnAppearShowsNoChange() throws {
+        let build = try ModuleBuild.made()
+        var flags = try Flags.read(repository.appendingPathComponent(".build/nashi-target"))
+        flags.swiftc_flags += ["-package-name", "NashiUI"]
+        let source = """
+            import SwiftUI
+            import UIKit
+            import Foundation
+            final class Model: @unchecked Sendable {
+                var on = false
+            }
+            struct Written: View {
+                let model: Model
+                @State private var on = false
+                var body: some View {
+                    Toggle(isOn: Binding(get: { model.on = on; return on }, set: { on = $0 })) { Text("Toggle") }
+                        .onAppear { on = true }.frame(width: 240)
+                }
+            }
+            @MainActor func verify() {
+                let model = Model()
+                let host = UIHostingController(rootView: Written(model: model))
+                let window = UIWindow(frame: UIScreen.main.bounds)
+                window.rootViewController = host
+                window.makeKeyAndVisible()
+                func settle() {
+                    for _ in 0..<3 {
+                        window.layoutIfNeeded()
+                        RunLoop.main.run(until: Date(timeIntervalSinceNow: 0.02))
+                    }
+                }
+                func all(_ view: UIView) -> [UIView] { [view] + view.subviews.flatMap { all($0) } }
+                func shown() -> (fillHidden: Bool, trackColored: Bool) {
+                    let control = all(host.view).compactMap { $0 as? UISwitch }.first!
+                    precondition(control.isOn == model.on)
+                    let fill = all(control).compactMap { $0 as? UIImageView }.first { $0.bounds.height == 31 }!
+                    return (fill.isHidden, fill.superview!.backgroundColor != nil)
+                }
+                func tap() {
+                    let control = all(host.view).compactMap { $0 as? UISwitch }.first!
+                    UIApplication.shared.injectTap(at: control.convert(CGPoint(x: control.bounds.midX, y: control.bounds.midY), to: window), in: window)
+                    settle()
+                }
+                settle()
+                precondition(model.on)
+                precondition(shown() == (true, true))
+                tap()
+                precondition(!model.on)
+                precondition(shown() == (false, false))
+                tap()
+                precondition(model.on)
+                precondition(shown() == (false, false))
+            }
+            MainActor.assumeIsolated { verify() }
+            """
+        let (compiled, program) = try build.compile(source, name: "swiftui-switch-written-on-appear", with: flags)
+        XCTAssertTrue(compiled.silentSuccess, compiled.everything)
+        guard compiled.silentSuccess else { return }
+        let fonts = repository.appendingPathComponent("ThirdParty/liberation-fonts")
+        let ended = try execute(["/usr/bin/env",
+                                 "NASHI_SYSTEM_FONT_REGULAR=\(fonts.appendingPathComponent("LiberationSans-Regular.ttf").path)",
+                                 "NASHI_SYSTEM_FONT_BOLD=\(fonts.appendingPathComponent("LiberationSans-Bold.ttf").path)",
+                                 program.path])
+        XCTAssertEqual(ended.status, 0, ended.everything)
+    }
+
     func testHostedFormControlBindingsByTouch() throws {
         let build = try ModuleBuild.made()
         var flags = try Flags.read(repository.appendingPathComponent(".build/nashi-target"))

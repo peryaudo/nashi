@@ -76,3 +76,13 @@ The selected quarantined observation has been replaced at its existing inputs th
 the same differences as for `search`: the hidden indicator's length and position, the widths of the replacement font and the keyboard's shift of the content's
 controls. The differences after the sheet are in [Sheet](Sheet.md#the-first-apps-pushed-screens). The comparison of `launch` reports the magnifier image of the field
 ([SearchableField](SearchableField.md#the-first-apps-launch-the-magnifier-open)).
+
+## The first app's focused search field
+
+The steps `search` and `back` of `tools/app-scenario clean-architecture-swiftui` differ in two frames each: the insertion point
+and the anchor under it (memo P4). Both follow the typed text's width in the 17-point regular system font. The recording gives
+"Canada" 57 points; the substitute face measures it 59.666667, so the frames are 118 and 119 points from the leading edge for
+115.333333 and 116.333333. No golden records the advances or pair adjustments of the system font at this size and weight, and
+the label tolerance of the app comparison (tools/comparator/README.md) does not reach these views. The inputs that would settle it:
+`NSString.size(withAttributes:)` with `UIFont.systemFont(ofSize: 17)` for every printable ASCII character, every ordered pair of
+them, and longer strings.

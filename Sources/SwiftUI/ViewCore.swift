@@ -620,6 +620,8 @@ extension Environment: MountProperty {
     var geometry: CGRect?
     fileprivate var hostedSwitch: UISwitch?
     fileprivate var previousSwitchValue: Bool?
+    // The engine's render that first drew the switch.
+    fileprivate var switchMountRender: Int?
     fileprivate var switchHasChanged = false
     fileprivate var searchSession: SearchSession?
     fileprivate var listScroll: ListScrollContainer?
@@ -1246,6 +1248,7 @@ private struct SafeArea {
     private var layoutScheduled = false
     private var rendering = false
     private var hasRendered = false
+    fileprivate private(set) var renderCount = 0
     private var renderRequested = false
     private var requestedFrame: CGRect?
     // Whether state or the environment changed since the last pass, and before the pass under way.
@@ -1433,6 +1436,7 @@ private struct SafeArea {
             return
         }
         rendering = true
+        renderCount += 1
         defer { rendering = false; hasRendered = true }
         var currentView = view
         var currentFrame = rect
@@ -3580,7 +3584,12 @@ extension Toggle: LayoutView {
             control.isOn = value
             control.isEnabled = environment.isEnabled
             nashiConfigureHostedSwitch(control)
-            if let previous = node.previousSwitchValue, previous != value { node.switchHasChanged = true }
+            // A write before the first frame is shown, as in onAppear, is not a change of the switch.
+            let mountRender = node.switchMountRender ?? engine.renderCount
+            node.switchMountRender = mountRender
+            if let previous = node.previousSwitchValue, previous != value, mountRender != engine.renderCount {
+                node.switchHasChanged = true
+            }
             node.previousSwitchValue = value
             let bounds = CGRect(origin: .zero, size: controlRect.size)
             let gray = UIColor(red: 60.0 / 255, green: 60.0 / 255, blue: 67.0 / 255, alpha: 76.0 / 255)

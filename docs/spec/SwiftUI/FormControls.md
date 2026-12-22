@@ -238,6 +238,11 @@ visible with no parent background. Alpha is 1 throughout. Together with
 settled change in either direction. Retain the hosted switch with its mounted view
 identity and remember whether its value has changed.
 
+A value written in `onAppear`, before the switch is first shown, is not such a change. The step `flag` of
+`apps/clean-architecture-swiftui/recorded-trees.json` shows it: a sheet's switch bound to state that starts false and is set to
+true in an `onAppear` has the initial-on presentation (fill image hidden, green parent). The target counts no change made within
+the render that first draws the switch.
+
 The first-screen item’s public target judge reported 60/66 PASS, including
 `toggle_initially_on_cycle` and `composition_live_tree`; the six previously
 documented failures remained. The build completed with zero errors and warnings.
