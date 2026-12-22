@@ -309,12 +309,15 @@ protocol ImageSourceAnimation: AnyObject {
     func image(at index: Int) -> CGImage?
 }
 
-// A transparent RGBA canvas, or nil if it has no pixels or no representable size.
+// A transparent RGBA canvas, or nil if it has no pixels or no memory. A small
+// file can declare any screen, so the size is first asked for with calloc,
+// which can fail where Data's initializers trap.
 func emptySourceCanvas(width: Int, height: Int) -> CFData? {
     let (pixels, overflow) = width.multipliedReportingOverflow(by: height)
     let (size, sizeOverflow) = pixels.multipliedReportingOverflow(by: 4)
-    guard width > 0, height > 0, !overflow, !sizeOverflow else { return nil }
-    return CFData(count: size)
+    guard width > 0, height > 0, !overflow, !sizeOverflow, let memory = calloc(size, 1) else { return nil }
+    defer { free(memory) }
+    return CFData(bytes: memory, count: size)
 }
 
 // U46–U47: a composed canvas keeps straight alpha unless it is opaque.

@@ -102,6 +102,16 @@ if CommandLine.arguments.count > 1 {
     exit(0)
 }
 
+// A screen that cannot be allocated gives no image. The limit on the address
+// space makes the 17 GB canvas fail on every machine.
+var limit = rlimit(rlim_cur: 1 << 32, rlim_max: 1 << 32)
+precondition(setrlimit(__rlimit_resource_t(RLIMIT_AS.rawValue), &limit) == 0)
+var vast = gif
+vast.replaceSubrange(6..<10, with: [255, 255, 255, 255])
+let huge = CGImageSourceCreateWithData(vast as CFData, nil)!
+check(CGImageSourceGetCount(huge) == 4, "vast screen count")
+check(CGImageSourceCreateImageAtIndex(huge, 0, nil) == nil, "vast screen image")
+
 // An update replaces what was read of the earlier data.
 let updated = CGImageSourceCreateIncremental(nil)
 CGImageSourceUpdateData(updated, cutData as CFData, false)
