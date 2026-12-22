@@ -1,0 +1,48 @@
+{
+  "probe": "Foundation/NotificationCenterMessages/u14_ubiquity_message",
+  "records": [
+    {
+      "key": "name",
+      "kind": "value",
+      "value": "NSUbiquityIdentityDidChangeNotification"
+    },
+    {
+      "key": "madeFromBare",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "madeFromWrongObject",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "madeWithUserInfo",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "nameMatches",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "objectNil",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "userInfoNil",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "userInfoCount",
+      "kind": "value",
+      "value": null
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1a67260fd50cb3622dbe60a7659fb62b14a084538a0ece0d37ab6e7b1da3787e"
+}

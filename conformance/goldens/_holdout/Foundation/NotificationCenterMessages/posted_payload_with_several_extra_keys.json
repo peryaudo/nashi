@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/NotificationCenterMessages/posted_payload_with_several_extra_keys",
+  "records": [
+    {
+      "key": "keys",
+      "kind": "value",
+      "value": [3, 3]
+    },
+    {
+      "key": "alpha",
+      "kind": "value",
+      "value": [3, 3]
+    },
+    {
+      "key": "beta",
+      "kind": "value",
+      "value": [8, 8]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "0243f7a4014d1ddbaaa0e239fdb61f5eb762a0621f0fdaaaccd0c0a504b3ebee"
+}

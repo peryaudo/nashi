@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/NotificationCenterMessages/u6_subject_matching_main",
+  "records": [
+    {
+      "key": "a",
+      "kind": "value",
+      "value": [1, 3]
+    },
+    {
+      "key": "b",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "type",
+      "kind": "value",
+      "value": [1, 2, 3, 4, 5]
+    },
+    {
+      "key": "nil",
+      "kind": "value",
+      "value": [1, 2, 3, 4, 5]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1e42b1be681a67911ffa45457ff5f30aeb76ececa7c708b0f85c5dc88b5ff116"
+}

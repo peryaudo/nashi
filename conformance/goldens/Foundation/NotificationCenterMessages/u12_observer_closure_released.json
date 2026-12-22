@@ -1,0 +1,48 @@
+{
+  "probe": "Foundation/NotificationCenterMessages/u12_observer_closure_released",
+  "records": [
+    {
+      "key": "droppedMainHeldBefore",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "droppedAsyncHeldBefore",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "droppedMainReleased",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "droppedAsyncReleased",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "removedMainHeldBefore",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "removedAsyncHeldBefore",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "removedMainReleased",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "removedAsyncReleased",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "34e9264bcae941e2b95fef1c8ba5c99fb5afefc2a1b255f43c4efba8f64e0c15"
+}

@@ -1,0 +1,33 @@
+{
+  "probe": "Foundation/NotificationCenterMessages/u15_thermal_state_end_to_end",
+  "records": [
+    {
+      "key": "identifierFromNotification",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "typeFromNotification",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "identifierTotal",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "typeTotal",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "blockSubjectMatches",
+      "kind": "value",
+      "value": [1, 1]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "4422144dedfdafc27feacfcf702ded3c6f5a0e96efaa82a41c954607e2780ab2"
+}

@@ -1,0 +1,58 @@
+{
+  "probe": "Foundation/NotificationCenterMessages/u3_default_make_functions",
+  "records": [
+    {
+      "key": "mainNameIsName",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "mainObjectNil",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "mainUserInfoNil",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "mainUserInfoCount",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "mainMessageNil",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "asyncNameIsName",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "asyncObjectNil",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "asyncUserInfoNil",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "asyncUserInfoCount",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "asyncMessageNil",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "0c033c6794a1610645c60f22f779bc4dd9c6831c39cf1fc45a5d77b2d90cf133"
+}

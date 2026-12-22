@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NotificationCenterMessages/compile_messages_type_identifier",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7fb319bd6d25fcbe785e04beefafb24e6b21395892375e7546ccba50ba29411b"
+}

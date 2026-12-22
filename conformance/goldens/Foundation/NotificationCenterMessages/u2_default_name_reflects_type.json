@@ -1,0 +1,98 @@
+{
+  "probe": "Foundation/NotificationCenterMessages/u2_default_name_reflects_type",
+  "records": [
+    {
+      "key": "topLevelReflecting",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "topLevelDescribing",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "topLevelEndsWithShortName",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "nestedReflecting",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "nestedDescribing",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "nestedEndsWithShortName",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "genericReflecting",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "genericDescribing",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "genericEndsWithShortName",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "asyncTopLevelReflecting",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "asyncTopLevelDescribing",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "asyncTopLevelEndsWithShortName",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "asyncNestedReflecting",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "asyncNestedDescribing",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "asyncNestedEndsWithShortName",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "asyncGenericReflecting",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "asyncGenericDescribing",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "asyncGenericEndsWithShortName",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1a0dd4a1152ba0285b8e9e4b47a3cc8a93e404913473ac7ba07eee6c1c65f500"
+}

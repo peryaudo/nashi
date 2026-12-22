@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NotificationCenterMessages/compile_PowerStateDidChangeMessage_makeMessage",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2916de2827c19261387aeab8eb403f99c0752da5187f7c3ab6d93cb280860b2b"
+}

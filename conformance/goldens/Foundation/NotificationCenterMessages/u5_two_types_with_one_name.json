@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/NotificationCenterMessages/u5_two_types_with_one_name",
+  "records": [
+    {
+      "key": "first",
+      "kind": "value",
+      "value": [5]
+    },
+    {
+      "key": "second",
+      "kind": "value",
+      "value": [5]
+    },
+    {
+      "key": "firstMakeMessage",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "secondMakeMessage",
+      "kind": "value",
+      "value": 1
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "5ea05e4093535686b5944097b653e6932e742fc4fdf13210de9c4ffef997e98e"
+}

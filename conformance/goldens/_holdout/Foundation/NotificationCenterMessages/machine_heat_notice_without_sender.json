@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NotificationCenterMessages/machine_heat_notice_without_sender",
+  "records": [
+    {
+      "key": "heat",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "low",
+      "kind": "value",
+      "value": 0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "95cac9905fd9d4c1e9e3b29b13d5d401376406ce74820e10a43f9b3030f51246"
+}

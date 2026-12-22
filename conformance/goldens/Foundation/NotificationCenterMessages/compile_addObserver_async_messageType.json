@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NotificationCenterMessages/compile_addObserver_async_messageType",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "0f6bb386baa7ab2e36ae2c9c1a028d848ccfc393f9539de95106ce2d905fa150"
+}

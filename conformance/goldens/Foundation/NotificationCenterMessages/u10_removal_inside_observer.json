@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NotificationCenterMessages/u10_removal_inside_observer",
+  "records": [
+    {
+      "key": "calls",
+      "kind": "value",
+      "value": 1
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "25d8ca6ca9ccc2e5aaa86b6838b46d3e84ce243d7d710498063997248c47e1a7"
+}

@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/NotificationCenterMessages/u5_notification_reaches_async_observers",
+  "records": [
+    {
+      "key": "messageValues",
+      "kind": "value",
+      "value": [7]
+    },
+    {
+      "key": "notificationCount",
+      "kind": "value",
+      "value": 3
+    },
+    {
+      "key": "makeMessageCalls",
+      "kind": "value",
+      "value": 3
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "4eeb83ad1f4f16df237e30ce7d9e6bf07bb711fb3bef1f22de5488762c227922"
+}

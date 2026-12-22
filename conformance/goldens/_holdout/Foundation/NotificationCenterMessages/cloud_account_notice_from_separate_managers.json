@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NotificationCenterMessages/cloud_account_notice_from_separate_managers",
+  "records": [
+    {
+      "key": "narrow",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "wide",
+      "kind": "value",
+      "value": 3
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "65fff73bb683183a49ae757180ba2db7f84fc7a64b95aa2ff897e1d51cc82088"
+}

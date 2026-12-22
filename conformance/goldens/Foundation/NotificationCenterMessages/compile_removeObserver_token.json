@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NotificationCenterMessages/compile_removeObserver_token",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "594a3d22c677b51e4544024f0c64acafcdeb4532c2297c4c0bbd799bc8d4c41f"
+}

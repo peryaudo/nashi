@@ -1,0 +1,33 @@
+{
+  "probe": "Foundation/NotificationCenterMessages/u15_ubiquity_end_to_end",
+  "records": [
+    {
+      "key": "identifierFromNotification",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "typeFromNotification",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "identifierTotal",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "typeTotal",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "blockSubjectMatches",
+      "kind": "value",
+      "value": [1, 1]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "aad4a9b8193bc732e143b49c22c598813fc0cc719db469c4936cf74c2b794df0"
+}

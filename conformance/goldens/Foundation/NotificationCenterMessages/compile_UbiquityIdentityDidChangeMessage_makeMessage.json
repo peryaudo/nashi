@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NotificationCenterMessages/compile_UbiquityIdentityDidChangeMessage_makeMessage",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "bb9a12ebbe39e38a7f930d7e4097f891ed5deb60d5d58dc518941d2a9a83eebb"
+}

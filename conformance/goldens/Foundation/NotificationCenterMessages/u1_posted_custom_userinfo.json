@@ -1,0 +1,38 @@
+{
+  "probe": "Foundation/NotificationCenterMessages/u1_posted_custom_userinfo",
+  "records": [
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "nameIsMessageName",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "objectIsSubject",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "userInfoNil",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "userInfoCount",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "stringKey",
+      "kind": "value",
+      "value": 1
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "db84881f1c31dd1b93f36bfbbf19d735f7a70fca964351398e7bd0b4482ed5f0"
+}

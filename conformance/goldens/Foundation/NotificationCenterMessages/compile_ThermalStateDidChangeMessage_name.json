@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NotificationCenterMessages/compile_ThermalStateDidChangeMessage_name",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "901c04275b2d4ba580d4ab2c6be7bc4cdc5a107d10511a39a5554f031a3422a0"
+}

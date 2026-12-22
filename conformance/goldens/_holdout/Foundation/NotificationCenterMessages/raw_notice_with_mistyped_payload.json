@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/NotificationCenterMessages/raw_notice_with_mistyped_payload",
+  "records": [
+    {
+      "key": "one",
+      "kind": "value",
+      "value": [9]
+    },
+    {
+      "key": "two",
+      "kind": "value",
+      "value": [9]
+    },
+    {
+      "key": "conversions",
+      "kind": "value",
+      "value": 4
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "bfc980fb4f6a7ca5fb20b22f31dd06b819e95b24b0057f64010afccd1f63f5a0"
+}

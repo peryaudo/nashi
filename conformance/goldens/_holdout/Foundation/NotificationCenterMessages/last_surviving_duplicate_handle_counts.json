@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NotificationCenterMessages/last_surviving_duplicate_handle_counts",
+  "records": [
+    {
+      "key": "oneLeft",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "noneLeft",
+      "kind": "value",
+      "value": 1
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "9fd7b7db0169d3d42cda6e94fc08d63d722a0e5a5ebd5c7ceb97da4dfeea9a8d"
+}

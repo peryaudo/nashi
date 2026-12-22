@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NotificationCenterMessages/compile_MainActorMessage_makeNotification",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "25b3b4432b0429f365f5deff8be9e8d8cca67ab3cc1993e06fa5b25cc35c2759"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NotificationCenterMessages/compile_addObserver_mainActor_messageType",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "86107c8b1ff4f68c43f61a80342bb9cfadcbcb774ceb0d97ff3d1dc82fbc0186"
+}

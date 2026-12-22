@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NotificationCenterMessages/u7_value_subject_main",
+  "records": [
+    {
+      "key": "values",
+      "kind": "value",
+      "value": [1, 2, 3]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "250da4e2483694773fd4fc722f188a14b3ca1466d3bef8fde67f8fda824fa2f8"
+}

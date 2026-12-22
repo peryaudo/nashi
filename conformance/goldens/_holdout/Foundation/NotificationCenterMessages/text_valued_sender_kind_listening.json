@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NotificationCenterMessages/text_valued_sender_kind_listening",
+  "records": [
+    {
+      "key": "values",
+      "kind": "value",
+      "value": [31, 32, 33]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "de479bb72b3fc5003bf56c57ac7b4bc44a7084a7d0aba66463660e87fcfd2022"
+}

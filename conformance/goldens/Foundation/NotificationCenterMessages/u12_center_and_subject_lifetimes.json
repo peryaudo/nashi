@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NotificationCenterMessages/u12_center_and_subject_lifetimes",
+  "records": [
+    {
+      "key": "tokenKeepsCenter",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "registrationKeepsSubject",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "65bffa3dcb4ed6e89483c3d732de7c585989bfe98d2f314385f47c732511c67d"
+}

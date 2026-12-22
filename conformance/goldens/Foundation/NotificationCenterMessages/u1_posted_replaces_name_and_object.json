@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/NotificationCenterMessages/u1_posted_replaces_name_and_object",
+  "records": [
+    {
+      "key": "messageName",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "otherName",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "objectIsSubject",
+      "kind": "value",
+      "value": [1]
+    },
+    {
+      "key": "objectIsOther",
+      "kind": "value",
+      "value": [0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "4bd5aebebe3514b99a3de3f1ef432b55842f2062e7591a5a8d72564ed4b0de8e"
+}

@@ -1,0 +1,38 @@
+{
+  "probe": "Foundation/NotificationCenterMessages/u11_token_equality",
+  "records": [
+    {
+      "key": "copyEquals",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "copyHashes",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "twoRegistrationsEqual",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "setCount",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "firstOfTwoCentersEqual",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "equalAfterRemoval",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "4e6ff78c3027d685e11ceb2cc25c00be6395e9aa904105abef6bc56d0e9de196"
+}

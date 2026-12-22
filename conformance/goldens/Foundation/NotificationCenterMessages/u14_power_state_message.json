@@ -1,0 +1,48 @@
+{
+  "probe": "Foundation/NotificationCenterMessages/u14_power_state_message",
+  "records": [
+    {
+      "key": "name",
+      "kind": "value",
+      "value": "NSProcessInfoPowerStateDidChangeNotification"
+    },
+    {
+      "key": "madeFromBare",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "madeFromWrongObject",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "madeWithUserInfo",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "nameMatches",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "objectNil",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "userInfoNil",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "userInfoCount",
+      "kind": "value",
+      "value": null
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7ed0fec2b7b04a1558df5d7f6f4fb9bdb8f4c6b36b0a1a81eba7d2c5e5f24dd3"
+}

@@ -1,0 +1,68 @@
+{
+  "probe": "Foundation/NotificationCenterMessages/u4_posted_value_reaches_async_observers",
+  "records": [
+    {
+      "key": "first0",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "second0",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "makeMessage0",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "makeNotification0",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "first1",
+      "kind": "value",
+      "value": [42]
+    },
+    {
+      "key": "second1",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "makeMessage1",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "makeNotification1",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "first2",
+      "kind": "value",
+      "value": [42]
+    },
+    {
+      "key": "second2",
+      "kind": "value",
+      "value": [42]
+    },
+    {
+      "key": "makeMessage2",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "makeNotification2",
+      "kind": "value",
+      "value": 1
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ec9953f25aed2580bb92c28406378f255740a500644b106f105fbb3b45862ff3"
+}

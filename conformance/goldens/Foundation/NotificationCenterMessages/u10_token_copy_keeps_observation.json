@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NotificationCenterMessages/u10_token_copy_keeps_observation",
+  "records": [
+    {
+      "key": "originalDropped",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "bothDropped",
+      "kind": "value",
+      "value": 1
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "75a646c96631957b0c4e99ac46189085492b9a3c5d9c2f2d0b47cb1c07c8d53a"
+}

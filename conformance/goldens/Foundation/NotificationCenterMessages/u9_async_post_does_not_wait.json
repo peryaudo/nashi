@@ -1,0 +1,33 @@
+{
+  "probe": "Foundation/NotificationCenterMessages/u9_async_post_does_not_wait",
+  "records": [
+    {
+      "key": "finishedAtReturn",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "blockAtReturn",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "finished",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "sawReturn",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "onMainThread",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "87442d8d76c4b1c4e80dc1f78bb4f8d9099144ad3bed22998082bd1d6efc2da4"
+}

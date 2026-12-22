@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NotificationCenterMessages/compile_BaseMessageIdentifier_init_async",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ef792227e4d6e099826c82f729874a5311f028f5ef3dc150337acf8de335f4ee"
+}

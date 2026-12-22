@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/NotificationCenterMessages/middle_listener_withdrawn_between_posts",
+  "records": [
+    {
+      "key": "slot0",
+      "kind": "value",
+      "value": [1, 2, 3]
+    },
+    {
+      "key": "slot1",
+      "kind": "value",
+      "value": [1]
+    },
+    {
+      "key": "slot2",
+      "kind": "value",
+      "value": [1, 2, 3]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "192a01bc1629624b54a8f9520ab343d7529992d519493146694bcb8478815d6c"
+}

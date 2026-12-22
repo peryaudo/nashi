@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/NotificationCenterMessages/three_instances_receive_only_their_own",
+  "records": [
+    {
+      "key": "box0",
+      "kind": "value",
+      "value": [12]
+    },
+    {
+      "key": "box1",
+      "kind": "value",
+      "value": [13]
+    },
+    {
+      "key": "box2",
+      "kind": "value",
+      "value": [11]
+    },
+    {
+      "key": "every",
+      "kind": "value",
+      "value": [11, 12, 13, 14]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "63929a559e3ca5d4e54c0c6757d56dc04c1672bd9b40c3b87ba6cc4d6ec35cae"
+}

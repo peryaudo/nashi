@@ -1,0 +1,38 @@
+{
+  "probe": "Foundation/NotificationCenterMessages/u8_main_observers_finish_inside_post",
+  "records": [
+    {
+      "key": "messageFirstMessageOnMain",
+      "kind": "value",
+      "value": [1]
+    },
+    {
+      "key": "messageFirstBlock",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "messageFirstMessageAfterNotification",
+      "kind": "value",
+      "value": [1, 1]
+    },
+    {
+      "key": "notificationFirstMessageOnMain",
+      "kind": "value",
+      "value": [1]
+    },
+    {
+      "key": "notificationFirstBlock",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "notificationFirstMessageAfterNotification",
+      "kind": "value",
+      "value": [1, 1]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "36e60cf586dc73d69483411a198d15e751ce69cf2e5af0812a0e743d263c0f2f"
+}

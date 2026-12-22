@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/NotificationCenterMessages/u10_removal_twice_and_on_other_center",
+  "records": [
+    {
+      "key": "afterOtherCenter",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "removedAfterTwoRemovals",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "untouched",
+      "kind": "value",
+      "value": 2
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f2a8f2b558122d0e247366fc19e04dc01aef2045047587920140455128fc4fc6"
+}

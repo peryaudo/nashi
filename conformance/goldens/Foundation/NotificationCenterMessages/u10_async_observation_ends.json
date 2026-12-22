@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/NotificationCenterMessages/u10_async_observation_ends",
+  "records": [
+    {
+      "key": "discarded",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "removed",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "kept",
+      "kind": "value",
+      "value": 1
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d8180b996babd04c819a5cdd4f7be596f81a0a68eb8b3e56db29bc9fad990441"
+}
