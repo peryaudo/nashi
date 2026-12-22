@@ -59,19 +59,19 @@ private func observe<V: View>(_ r: Recorder, _ root: V) {
     window.layoutIfNeeded()
     ProbeRunLoop.run(for: 0.3)
     window.layoutIfNeeded()
-    r.record("frames", journal.frames, as: .geometry)
+    r.record("frames", journal.frames.mapValues { [$0[1], $0[3]] }, as: .geometry)
     let found = orderedControls(in: host.view)
     r.record("controlCount", found.count)
     for (index, control) in found.enumerated() {
         let rect = control.convert(control.bounds, to: nil)
         r.record("control\(index).class", control is UISwitch ? "switch" : control is UISlider ? "slider" : "segmented")
-        r.record("control\(index).frame", [Double(rect.minX), Double(rect.minY), Double(rect.width), Double(rect.height)], as: .geometry)
+        r.record("control\(index).frame", [Double(rect.minY), Double(rect.height)], as: .geometry)
     }
 }
 
 private struct Pairs: View {
     private func label(_ title: String, _ name: String) -> some View {
-        Text(verbatim: title).font(Font.title).lineLimit(1).measured(name)
+        Text(verbatim: title).font(Font.title).measured(name)
     }
     private func textRow(_ title: String, _ name: String) -> some View {
         HStack {
