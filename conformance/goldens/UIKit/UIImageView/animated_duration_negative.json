@@ -1,0 +1,28 @@
+{
+  "probe": "UIKit/UIImageView/animated_duration_negative",
+  "records": [
+    {
+      "key": "nil",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "duration",
+      "kind": "value",
+      "value": 0.066667
+    },
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "size",
+      "kind": "value",
+      "value": [8.0, 4.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "692924b01d8687bc0749980a1bec9097421d2f03ee999cc0d1abab3c3cabe172"
+}

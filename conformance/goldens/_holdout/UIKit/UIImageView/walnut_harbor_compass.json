@@ -1,0 +1,58 @@
+{
+  "probe": "UIKit/UIImageView/walnut_harbor_compass",
+  "records": [
+    {
+      "key": "duration_before",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "duration_after",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "repeat_before",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "repeat_after",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "images_before",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "images_after",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "highlightedImages_before",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "highlightedImages_after",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "highlighted_before",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "highlighted_after",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "583bfe3c57885c7e1b953bb7b8a1e3583e676c5fd8cf6f1c7c1083df5141ad9f"
+}

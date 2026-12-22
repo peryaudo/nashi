@@ -1,0 +1,28 @@
+{
+  "probe": "UIKit/UIImageView/animated_duration_nan",
+  "records": [
+    {
+      "key": "nil",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "duration",
+      "kind": "value",
+      "value": 0.066667
+    },
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "size",
+      "kind": "value",
+      "value": [8.0, 4.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e856c66e16ae61c36d8a6e9765ba2ab7b6d93925c6005fc52691a9bf7a86425b"
+}

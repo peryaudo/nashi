@@ -1,0 +1,38 @@
+{
+  "probe": "UIKit/UIImageView/finite_repeat_twice",
+  "records": [
+    {
+      "key": "shown_start",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "detached_start",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "shown_early",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "detached_early",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "shown_late",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "detached_late",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "952d6218eb16e47938512a9fcc76d3a048b3821e796b24c2d56bcbf875501b84"
+}

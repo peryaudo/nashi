@@ -1,0 +1,58 @@
+{
+  "probe": "UIKit/UIImageView/animation_reassign_same_value",
+  "records": [
+    {
+      "key": "duration_before",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "duration_after",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "repeat_before",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "repeat_after",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "images_before",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "images_after",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "highlightedImages_before",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "highlightedImages_after",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "highlighted_before",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "highlighted_after",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c8567d41630a211edd4b1b88bae3ce1f6bf6f456d5350050ce07e0750b5391fd"
+}

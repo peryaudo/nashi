@@ -1,0 +1,28 @@
+{
+  "probe": "UIKit/UIImageView/animated_duration_infinity",
+  "records": [
+    {
+      "key": "nil",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "duration",
+      "kind": "value",
+      "value": "+Infinity"
+    },
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "size",
+      "kind": "value",
+      "value": [8.0, 4.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a508f9587f87e91594461301ffa86108f6333cef273eafa0f52f28e8fd146ece"
+}

@@ -1,0 +1,43 @@
+{
+  "probe": "UIKit/UIImageView/copper_meadow_lantern",
+  "records": [
+    {
+      "key": "cyan",
+      "kind": "sample",
+      "value": [
+        [0.717647, 0.717647, 0.717647, 0.8]
+      ]
+    },
+    {
+      "key": "magenta",
+      "kind": "sample",
+      "value": [
+        [0.454902, 0.454902, 0.454902, 0.8]
+      ]
+    },
+    {
+      "key": "yellow",
+      "kind": "sample",
+      "value": [
+        [0.776471, 0.776471, 0.776471, 0.8]
+      ]
+    },
+    {
+      "key": "olive",
+      "kind": "sample",
+      "value": [
+        [0.439216, 0.439216, 0.439216, 0.8]
+      ]
+    },
+    {
+      "key": "sheer",
+      "kind": "sample",
+      "value": [
+        [0.235294, 0.235294, 0.235294, 0.639216]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "aaee488c67c544219da4f91e6de27051f7852f83f1ffef067b9e5d7007e9a6e7"
+}

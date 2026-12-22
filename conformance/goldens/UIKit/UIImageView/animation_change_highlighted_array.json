@@ -1,0 +1,68 @@
+{
+  "probe": "UIKit/UIImageView/animation_change_highlighted_array",
+  "records": [
+    {
+      "key": "other_false_before",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "other_false_after",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "empty_false_before",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "empty_false_after",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "nil_false_before",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "nil_false_after",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "other_true_before",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "other_true_after",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "empty_true_before",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "empty_true_after",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "nil_true_before",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "nil_true_after",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "22515ce8905d735f1ace70eb66e461f74c8d7fc25c2b2a8dbd26c8789d354b96"
+}

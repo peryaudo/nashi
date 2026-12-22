@@ -1,0 +1,168 @@
+{
+  "probe": "UIKit/UIImageView/animated_differing_frames_properties",
+  "records": [
+    {
+      "key": "pixels_cgImage",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "pixels_size",
+      "kind": "value",
+      "value": [8.0, 4.0]
+    },
+    {
+      "key": "pixels_scale",
+      "kind": "value",
+      "value": 1.0
+    },
+    {
+      "key": "pixels_mode",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "pixelsReversed_cgImage",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "pixelsReversed_size",
+      "kind": "value",
+      "value": [8.0, 4.0]
+    },
+    {
+      "key": "pixelsReversed_scale",
+      "kind": "value",
+      "value": 1.0
+    },
+    {
+      "key": "pixelsReversed_mode",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "size_cgImage",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "size_size",
+      "kind": "value",
+      "value": [8.0, 4.0]
+    },
+    {
+      "key": "size_scale",
+      "kind": "value",
+      "value": 1.0
+    },
+    {
+      "key": "size_mode",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "sizeReversed_cgImage",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "sizeReversed_size",
+      "kind": "value",
+      "value": [6.0, 10.0]
+    },
+    {
+      "key": "sizeReversed_scale",
+      "kind": "value",
+      "value": 1.0
+    },
+    {
+      "key": "sizeReversed_mode",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "scale_cgImage",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "scale_size",
+      "kind": "value",
+      "value": [8.0, 6.0]
+    },
+    {
+      "key": "scale_scale",
+      "kind": "value",
+      "value": 2.0
+    },
+    {
+      "key": "scale_mode",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "scaleReversed_cgImage",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "scaleReversed_size",
+      "kind": "value",
+      "value": [8.0, 4.0]
+    },
+    {
+      "key": "scaleReversed_scale",
+      "kind": "value",
+      "value": 1.0
+    },
+    {
+      "key": "scaleReversed_mode",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "mode_cgImage",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "mode_size",
+      "kind": "value",
+      "value": [8.0, 4.0]
+    },
+    {
+      "key": "mode_scale",
+      "kind": "value",
+      "value": 1.0
+    },
+    {
+      "key": "mode_mode",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "modeReversed_cgImage",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "modeReversed_size",
+      "kind": "value",
+      "value": [8.0, 4.0]
+    },
+    {
+      "key": "modeReversed_scale",
+      "kind": "value",
+      "value": 1.0
+    },
+    {
+      "key": "modeReversed_mode",
+      "kind": "value",
+      "value": 1
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "15b3df4b64ccaf234bc6f81e417fb49835c64e02dc73b2044c531ca39c37ca2b"
+}

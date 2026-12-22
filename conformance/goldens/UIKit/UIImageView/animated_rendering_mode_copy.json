@@ -1,0 +1,83 @@
+{
+  "probe": "UIKit/UIImageView/animated_rendering_mode_copy",
+  "records": [
+    {
+      "key": "2_mode",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "2_count",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "2_duration",
+      "kind": "value",
+      "value": 0.5
+    },
+    {
+      "key": "2_frameModes",
+      "kind": "value",
+      "value": [0, 1]
+    },
+    {
+      "key": "2_sameFrames",
+      "kind": "value",
+      "value": [true, true]
+    },
+    {
+      "key": "1_mode",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "1_count",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "1_duration",
+      "kind": "value",
+      "value": 0.5
+    },
+    {
+      "key": "1_frameModes",
+      "kind": "value",
+      "value": [0, 1]
+    },
+    {
+      "key": "1_sameFrames",
+      "kind": "value",
+      "value": [true, true]
+    },
+    {
+      "key": "0_mode",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "0_count",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "0_duration",
+      "kind": "value",
+      "value": 0.5
+    },
+    {
+      "key": "0_frameModes",
+      "kind": "value",
+      "value": [0, 1]
+    },
+    {
+      "key": "0_sameFrames",
+      "kind": "value",
+      "value": [true, true]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a94fd527f43b39a4a3b519767e01c6567c03156bd735a844b79f8cc2bd930fd5"
+}

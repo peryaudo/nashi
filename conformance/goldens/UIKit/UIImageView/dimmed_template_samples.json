@@ -1,0 +1,50 @@
+{
+  "probe": "UIKit/UIImageView/dimmed_template_samples",
+  "records": [
+    {
+      "key": "red",
+      "kind": "sample",
+      "value": [
+        [0.407843, 0.407843, 0.407843, 0.8]
+      ]
+    },
+    {
+      "key": "green",
+      "kind": "sample",
+      "value": [
+        [0.690196, 0.690196, 0.690196, 0.8]
+      ]
+    },
+    {
+      "key": "blue",
+      "kind": "sample",
+      "value": [
+        [0.219608, 0.219608, 0.219608, 0.8]
+      ]
+    },
+    {
+      "key": "white",
+      "kind": "sample",
+      "value": [
+        [0.8, 0.8, 0.8, 0.8]
+      ]
+    },
+    {
+      "key": "black",
+      "kind": "sample",
+      "value": [
+        [0.0, 0.0, 0.0, 0.8]
+      ]
+    },
+    {
+      "key": "mixed",
+      "kind": "sample",
+      "value": [
+        [0.486275, 0.486275, 0.486275, 0.8]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ef5a5bc492f30463dd895c1bb0ebeffd4fa085fffc2e139a8c7e5dacd62a3842"
+}

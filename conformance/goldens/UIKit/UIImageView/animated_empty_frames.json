@@ -1,0 +1,13 @@
+{
+  "probe": "UIKit/UIImageView/animated_empty_frames",
+  "records": [
+    {
+      "key": "nil",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f1c213090ffdeea8d0915224b69ed17279b683d1535423b2a013e567f1a120b2"
+}

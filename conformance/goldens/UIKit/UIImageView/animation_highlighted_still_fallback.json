@@ -1,0 +1,18 @@
+{
+  "probe": "UIKit/UIImageView/animation_highlighted_still_fallback",
+  "records": [
+    {
+      "key": "running_false",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "running_true",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f2588bf996f18a5320b6ecb643dde80bebb50b5a2b2e5649eb5ee684b6032d34"
+}
