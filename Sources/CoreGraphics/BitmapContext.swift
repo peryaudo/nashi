@@ -375,16 +375,20 @@ public final class CGContext: Hashable {
         for y in 0..<pixelHeight {
             for x in 0..<pixelWidth {
                 let index = y * pixelWidth + x
-                let amount = CGFloat(Self.coverageProduct(coverage[index], state.clip?[index] ?? 255)) / 255
-                guard amount > 0 else { continue }
+                // Uncovered pixels cost no floating-point work, and bytes convert through `Int`:
+                // the generic conversion from `UInt8` is far slower in an unoptimized build.
+                guard coverage[index] != 0 else { continue }
+                let covered = Self.coverageProduct(coverage[index], state.clip?[index] ?? 255)
+                guard covered != 0 else { continue }
+                let amount = CGFloat(Int(covered)) / 255
                 let sourceAlpha = alpha * amount
                 let offset = y * drawingStride + x * 4
                 for channel in 0..<3 {
                     let byte = offset + (drawingLittleEndian ? 2 - channel : channel)
-                    let value = premultiplied[channel] * amount * 255 + CGFloat(bytes[byte]) * (1 - sourceAlpha)
+                    let value = premultiplied[channel] * amount * 255 + CGFloat(Int(bytes[byte])) * (1 - sourceAlpha)
                     bytes[byte] = UInt8(clamping: Int(value.rounded()))
                 }
-                let value = sourceAlpha * 255 + CGFloat(bytes[offset + 3]) * (1 - sourceAlpha)
+                let value = sourceAlpha * 255 + CGFloat(Int(bytes[offset + 3])) * (1 - sourceAlpha)
                 bytes[offset + 3] = UInt8(clamping: Int(value.rounded()))
             }
         }

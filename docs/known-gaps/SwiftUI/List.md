@@ -40,8 +40,8 @@ stays so until these areas are queued.
 - The corner is a curve fitted to rows 370 wide and 52 to 130 high ([memo](../../spec/SwiftUI/List.md#the-section-cards-corners)). Rows
   between 74 and 120 high or outside those heights, a list narrower than two corners and the dark appearance are not observed.
 - The area's public probes that still fail are `scroll_generated_headers`, `scroll_round_trips`, `scroll_rows` and `scroll_static_rows`.
-- `card_corner_row_heights` runs close to the probe time limit of 10 seconds, most of it in drawing the window offscreen at three pixels a
-  point: it passes at a load of about 33 and was stopped by the limit at a load of about 55 and above.
+- `card_corner_row_heights` spends most of its time drawing the window offscreen at three pixels a point, so its margin to the probe time
+  limit of 10 seconds depends on the machine's load. It passes by itself at a load of about 57.
 
 ## Beyond the bound of the item
 
