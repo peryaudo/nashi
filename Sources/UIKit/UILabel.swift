@@ -86,9 +86,13 @@ internal func nashiMakeNavigationLabel(_ frame: CGRect) -> UILabel {
 // Search placeholders use a dedicated internal label in the hosted field. Showing the query, it is no element:
 // docs/spec/UIKit/AccessibilityBasics.md, D2.
 @MainActor private final class SearchPlaceholderLabel: UILabel {
-    var showsQuery = false
+    var showsQuery = false { didSet { setNeedsLayout() } }
     override var accessibilityDefaults: AccessibilityDefaults {
         showsQuery ? AccessibilityDefaults() : super.accessibilityDefaults
+    }
+    // The placeholder is drawn; the drawing of a query is left out.
+    override func layoutBackingContents() {
+        if showsQuery { layer.contents = nil } else { super.layoutBackingContents() }
     }
 }
 
@@ -96,7 +100,7 @@ internal func nashiMakeNavigationLabel(_ frame: CGRect) -> UILabel {
 @usableFromInline
 @MainActor
 internal func nashiMakeSearchLabel(_ frame: CGRect) -> UILabel {
-    SearchPlaceholderLabel(navigationFrame: frame)
+    SearchPlaceholderLabel(navigationFrame: frame, drawingColor: .placeholderText)
 }
 
 @_silgen_name("_NashiSetSearchLabelShowsQuery")

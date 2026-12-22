@@ -42,6 +42,7 @@ private extension View {
         collectionLinkText()
         fittingListIndicator()
         touchedListIndicator()
+        searchPlaceholderPixels()
     }
 
     private static func fittingListIndicator() {
@@ -84,6 +85,48 @@ private extension View {
             let inset = scroll.adjustedContentInset
             // A large title is 52 points of the top inset; the lower padding is at least 62.
             precondition(length() == scroll.contentSize.height + 52 + inset.bottom - max(inset.bottom, 62) - 6)
+        }
+    }
+
+    private static func pixels(_ view: UIView, in rect: CGRect) -> [[Int]] {
+        // At the screen scale a layer's own bitmap is copied pixel for pixel.
+        let scale = UIScreen.main.scale
+        let width = Int((view.bounds.width * scale).rounded(.up)), height = Int((view.bounds.height * scale).rounded(.up))
+        let context = CGContext(data: nil, width: width, height: height, bitsPerComponent: 8, bytesPerRow: width * 4,
+                                space: CGColorSpaceCreateDeviceRGB(), bitmapInfo: CGImageAlphaInfo.premultipliedLast.rawValue)!
+        context.translateBy(x: 0, y: CGFloat(height))
+        context.scaleBy(x: scale, y: -scale)
+        view.layer.render(in: context)
+        let data = context.data!.assumingMemoryBound(to: UInt8.self)
+        return (Int(rect.minY * scale)..<Int(rect.maxY * scale)).flatMap { y in
+            (Int(rect.minX * scale)..<Int(rect.maxX * scale)).map { x in (0..<4).map { Int(data[(y * width + x) * 4 + $0]) } }
+        }
+    }
+
+    private static func searchPlaceholderPixels() {
+        func content(_ query: String, prompt: String) -> some View {
+            NavigationStack {
+                List { Text("Oak") }.searchable(text: .constant(query), prompt: Text(prompt)).navigationTitle("Grove")
+            }
+        }
+        func inspect(_ query: String, prompt: String, check: @MainActor ([[Int]]) -> Void) {
+            mounted(content(query, prompt: prompt)) { host, _ in
+                let field = descendants(host.view, of: UISearchTextField.self).first!
+                // Right of the magnifier, over the height of the text line.
+                check(pixels(field, in: CGRect(x: 37, y: 4, width: 90, height: 21)))
+            }
+        }
+        inspect("", prompt: "Find a tree") { drawn in
+            let inked = drawn.filter { $0[3] > 0 }
+            precondition(inked.count > 20, "the placeholder is not drawn")
+            // UIColor.placeholderText: (60, 60, 67) at alpha 76, premultiplied.
+            let strongest = inked.max { $0[3] < $1[3] }!
+            precondition(abs(strongest[3] - 76) <= 1 && abs(strongest[0] - 18) <= 1 && abs(strongest[2] - 20) <= 1,
+                         "the placeholder is not in the placeholder color: \(strongest)")
+        }
+        inspect("", prompt: "") { drawn in precondition(drawn.allSatisfy { $0[3] == 0 }, "an empty prompt draws") }
+        inspect("Elm", prompt: "Find a tree") { drawn in
+            precondition(drawn.allSatisfy { $0[3] == 0 }, "the placeholder is drawn under a query")
         }
     }
 

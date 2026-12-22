@@ -35,6 +35,11 @@ stays so until these areas are queued.
 - Scrolling by a finger: no probe can deliver a touch in the oracle's host app ([TouchEvents](../../spec/UIKit/TouchEvents.md)). Probes scroll by `setContentOffset`.
 - The frames during an animated insertion, removal or move. Probes record the state at rest.
 
+## Drawing
+
+- The cards of the default style's sections have square corners. No golden or recorded tree gives the corner radius or the shape the
+  rows are clipped to: the recorded views have `cornerRadius` 0.
+
 ## Beyond the bound of the item
 
 These get at most the probes that the first review round holds, and those may fail on the target with their goldens unchanged. None is recorded yet.

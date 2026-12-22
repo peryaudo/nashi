@@ -308,8 +308,15 @@ screen both when the field was last presented and now. Its own reevaluations (me
 The arrival of an accessibility client changes `accessibilityEnabled` above every screen, which this rule covers; the test runner's client arrives
 under the presented field of the launch-order app.
 
+## The placeholder's drawing
+
+An empty field draws its prompt. The color is `UIColor.placeholderText`, documented as the color of placeholder text in controls
+(https://developer.apple.com/documentation/uikit/uicolor/placeholdertext), with the value the public probe
+`UIKit/UIColor/semantic_foreground_resolution` records. Which color the system's search field uses is not recorded.
+
 ## Not probed
 
+- The drawn color and baseline of the placeholder: sample points of an empty field with a prompt, drawn by `drawHierarchy(in:afterScreenUpdates:)`.
 - When the accessibility client arrives relative to work of the app that is still outstanding and changes nothing on the screen. A recording under
   the test runner of an app whose list comes several seconds after its spinner, logging `accessibilityEnabled`, would settle it.
 - Whether a modifier's view behind `if`/`else` content is new when the branch changes, as the second false reading suggests.

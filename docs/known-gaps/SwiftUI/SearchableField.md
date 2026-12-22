@@ -41,6 +41,12 @@ The navigation list has resting material regions with image views, but their mat
 - `UISearchBar` and `UISearchTextField` members other than the ones the at-rest walks read stay `nashiUnimplemented`; `UIRefreshControl`'s refresh methods and title
   belong to the pull gesture, which is out of this area.
 
+## Drawing
+
+- The placeholder's color and position are not observed: it is drawn in `UIColor.placeholderText` with the label's font. A prompt wider
+  than the field is cut off and gets no ellipsis.
+- The query a field holds is not drawn.
+
 ## Public probe differences
 
 The area run after the must-fix corrections reported 5/23 passing, 18 failing, and no traps. All reported differences are now the navigation title font measurements below. `compile_refreshable`, `compile_searchable`, `compile_toolbar_empty`, `searchable_outside`, and `searchable_untitled` pass. The four UIKit inspection cases compile and run; their reported differences are in the structural snapshot. The control and attachment counts, frames, search text and placeholders are as described above. The mounted cases report no differences in their content, bar or row geometry, binding writes, refresh calls or body evaluations. The refresh status label now has view alpha 0 and layer opacity 1, and the idle flag case now delivers the recorded zero preference.

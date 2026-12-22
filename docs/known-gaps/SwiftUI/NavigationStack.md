@@ -52,6 +52,10 @@ The entries of the types named here that exist are under `SwiftUI/<Type>`, which
 - The frames during a push or a pop. Probes record the state at rest.
 - The glass of the bar and of its items, and the shape of the back indicator, as in [UINavigationController](../UIKit/UINavigationController.md).
 
+- The background shape behind a text button in the bar is not drawn. The first app's recorded tree has a private view of corner radius 22
+  and frame (270.67, 62, 115.33, 44) around the button's content of frame (274.67, 66, 107.33, 36), and no color for it. Whether the
+  simulator's offscreen drawing shows it is not observed.
+
 ## Beyond the bound of the item
 
 These get at most the probes that the first review round holds, and those may fail on the target with their goldens unchanged. None is recorded yet.
