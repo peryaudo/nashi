@@ -54,7 +54,7 @@ if CommandLine.arguments.count > 1 {
     exit(0)
 }
 
-// Contours that only touch at a vertex stay apart (golden components_corner).
+// Contours that only touch at a vertex stay apart (PathDerived memo U57).
 let corner = polygon([(0, 0), (100, 0), (100, 100), (0, 100)])
 check(polygon([(100, 100), (150, 100), (150, 150), (100, 150)], into: corner).componentsSeparated().count == 2,
       "corner touch")
@@ -64,7 +64,7 @@ let small = polygon([(0, 0), (2e-90, 0), (2e-90, 2e-90), (0, 2e-90)])
 check(polygon([(3e-90, 0), (4e-90, 0), (4e-90, 1e-90), (3e-90, 1e-90)], into: small).componentsSeparated().count == 2,
       "small disjoint squares")
 
-// Golden pattern_lengths_zero_dash, closer than the probe's relative tolerance.
+// Every dash of no length is 2^-16 long (PathDerived memo U22).
 var points: [CGPoint] = []
 line.copy(dashingWithPhase: 0, lengths: [0, 20]).applyWithBlock { points.append($0.pointee.points[0]) }
 let expected: [CGFloat] = [0, 0.000015, 20, 20.000015, 40, 40.000015, 60, 60.000015, 80, 80.000015]
