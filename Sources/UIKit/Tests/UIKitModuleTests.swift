@@ -5451,4 +5451,45 @@ final class UIKitNavigationTests: XCTestCase {
         let ended = try execute([program.path])
         XCTAssertTrue(ended.silentSuccess, ended.everything)
     }
+
+    // Only a plain view and an app's subclass of it draw nothing quietly; the
+    // framework's own views keep their traps (docs/spec/UIKit/DrawRect.md, "Not probed").
+    func testViewsWithContentOfTheirOwnKeepTheirDrawingTraps() throws {
+        let build = try ModuleBuild.made()
+        let source = #"""
+            import UIKit
+
+            final class Card: UIView {}
+            final class Caption: UILabel {}
+            MainActor.assumeIsolated {
+                let frame = CGRect(x: 0, y: 0, width: 20, height: 10)
+                for view in [UIView(frame: frame), Card(frame: frame)] {
+                    view.draw(frame)
+                    view.layer.setNeedsDisplay()
+                    view.layer.displayIfNeeded()
+                    precondition(!view.layer.needsDisplay() && view.layer.contents == nil)
+                }
+                let view: UIView = CommandLine.arguments[1] == "control" ? UIControl(frame: frame)
+                    : CommandLine.arguments[1] == "subclass" ? Caption(frame: frame) : UILabel(frame: frame)
+                print("made", terminator: "")
+                if CommandLine.arguments[2] == "draw" { view.draw(frame) } else { view.layer.display() }
+                print(" survived")
+            }
+            """#
+        let (compiled, program) = try build.compile(source, name: "framework-view-drawing", with: build.flags)
+        XCTAssertTrue(compiled.silentSuccess, compiled.everything)
+        guard compiled.silentSuccess else { return }
+        let fonts = repository.appendingPathComponent("ThirdParty/liberation-fonts")
+        for kind in ["label", "subclass", "control"] {
+            for (call, trap) in [("draw", "UIView.draw(_:)"), ("display", "CALayer.display()")] {
+                let ended = try execute(["/usr/bin/env",
+                    "NASHI_SYSTEM_FONT_REGULAR=\(fonts.appendingPathComponent("LiberationSans-Regular.ttf").path)",
+                    "NASHI_SYSTEM_FONT_BOLD=\(fonts.appendingPathComponent("LiberationSans-Bold.ttf").path)",
+                    program.path, kind, call])
+                XCTAssertTrue(ended.signalled || ended.status != 0, "\(kind) \(call): \(ended.everything)")
+                XCTAssertTrue(ended.errors.contains(trap), "\(kind) \(call): \(ended.everything)")
+                XCTAssertFalse(ended.output.contains("survived"), "\(kind) \(call)")
+            }
+        }
+    }
 }

@@ -8,6 +8,7 @@ internal import NashiRuntime
 // What a view does for the layer that backs it (docs/spec/UIKit/DrawRect.md).
 package protocol NashiLayerViewDrawing: AnyObject {
     var nashiDrawsContent: Bool { get }
+    var nashiIsPlainView: Bool { get }
     /// Draws the view's content into its layer; true when the layer stays marked.
     func nashiDisplay(_ layer: CALayer) -> Bool
     func nashiLayerNeedsDisplay()
@@ -317,8 +318,8 @@ open class CALayer: NSObject, NSSecureCoding {
                 displayPending = marked
                 return
             }
-            // A view without drawing leaves contents alone (DrawRect Q12).
-            if type(of: self) == CALayer.self {
+            // A plain view without drawing leaves contents alone (DrawRect Q12).
+            if view.nashiIsPlainView && type(of: self) == CALayer.self {
                 displayPending = false
                 return
             }

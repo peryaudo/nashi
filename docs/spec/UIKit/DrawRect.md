@@ -434,6 +434,10 @@ The following inputs remain outside the recorded answers.
 - The scale a view without `draw(_:)` takes in a window. The target traps on reading it unless it was
   assigned. Input: `contentScaleFactor` of a plain view in a shown window.
 - A `UILabel` subclass overriding `draw(_:)`. The target traps when it would draw.
+- The default drawing and the layer display of the framework's other views (`UILabel`, the controls,
+  `UIScrollView`, the bars, `UIWindow`) and of their subclasses. The target traps in
+  `draw(_:)`, also when an override calls `super`, and in `display()` of a view that does not
+  override it. Input: `draw(_:)` and `layer.display()` with the contents read after, on each.
 - A background color beside content that does not cover the bounds. The target fills the bounds with
   the color there. Input: samples after a resize under `center` with a translucent background.
 - What counts as a redraw that draws nothing (Q38). The target counts drawing calls, so a redraw

@@ -723,6 +723,17 @@ open class UIView: UIResponder, @preconcurrency NSCoding {
         return !(self is UILabel || self is UIControl || self is UINavigationBar || self is UIScrollView
                  || self is UIWindow || self is UISearchBar || self is UIRefreshControl)
     }
+    // A plain view or an app's subclass of it: no class of these frameworks lies
+    // between its own and UIView, so none draws content of its own.
+    package var nashiIsPlainView: Bool {
+        var next: AnyClass? = type(of: self)
+        while let current = next, current != UIView.self {
+            let name = String(reflecting: current)
+            if name.hasPrefix("UIKit.") || name.hasPrefix("SwiftUI.") { return false }
+            next = class_getSuperclass(current)
+        }
+        return true
+    }
     private func applyLayerOpacity() {
         // DrawRect Q5: a translucent background makes a drawing view's layer nonopaque.
         let background = nashiDrawsContent ? layer.backgroundColor : nil
@@ -984,7 +995,9 @@ open class UIView: UIResponder, @preconcurrency NSCoding {
         set { nashiUnimplemented("UIView.translatesAutoresizingMaskIntoConstraints") }
     }
     // The default draws nothing: https://developer.apple.com/documentation/uikit/uiview/draw(_:)
-    @objc(drawRect:) open func draw(_ rect: CGRect) {}
+    @objc(drawRect:) open func draw(_ rect: CGRect) {
+        guard nashiIsPlainView else { nashiUnimplemented("UIView.draw(_:)") }
+    }
     // UIImageView Q11 and Q40, DrawRect Q10.
     open func setNeedsDisplay() {
         guard sharesViewDrawingState else { nashiUnimplemented("UIView.setNeedsDisplay()") }
