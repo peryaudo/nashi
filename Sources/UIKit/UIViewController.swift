@@ -141,6 +141,13 @@ open class UIViewController: UIResponder, @preconcurrency NSCoding, NSExtensionR
     private weak var presentationWindow: UIWindow?
     private weak var presentationRoot: UIViewController?
     private var modalContainer: UIView?
+    private weak var dimmedView: UIView?
+    // Sends client callbacks, so the presentation state must be settled first.
+    private func restoreDimmedTint() {
+        let view = dimmedView
+        dimmedView = nil
+        view?.dimsTintForSheet = false
+    }
     private weak var previousSuperview: UIView?
 
     open func present(_ viewControllerToPresent: UIViewController, animated flag: Bool, completion: (() -> Void)? = nil) {
@@ -194,6 +201,7 @@ open class UIViewController: UIResponder, @preconcurrency NSCoding, NSExtensionR
                             target.viewIfLoaded?.removeFromSuperview()
                         }
                     }
+                    target.restoreDimmedTint()
                 }
                 @MainActor func current() -> Bool {
                     guard self.presented === target, target.presenter === self,
@@ -265,6 +273,11 @@ open class UIViewController: UIResponder, @preconcurrency NSCoding, NSExtensionR
                 }
                 window.addSubview(wrapper)
                 guard current() else { return }
+                if isSheet && self === root {
+                    target.dimmedView = self.viewIfLoaded
+                    self.viewIfLoaded?.dimsTintForSheet = true
+                    guard current() else { return }
+                }
                 wrapper.refreshSafeArea()
                 guard current() else { return }
                 if flag && !isSheet && !target.hasCompletedPresentation {
@@ -331,6 +344,7 @@ open class UIViewController: UIResponder, @preconcurrency NSCoding, NSExtensionR
             target.presenter = nil
             target.presentationInProgress = false
             target.presentationGeneration += 1
+            target.restoreDimmedTint()
             if rootAppeared { self.forwardDidDisappear(false) }
             if wasAppeared { target.forwardDidDisappear(false) }
             target.dismissing = false
@@ -432,6 +446,7 @@ open class UIViewController: UIResponder, @preconcurrency NSCoding, NSExtensionR
         }
         let targetWasInterrupted = interrupted.contains(where: { $0 === target })
         if !targetWasInterrupted { disconnect(target) }
+        target.restoreDimmedTint()
         if restoredSource, let window = target.presentationWindow, window.rootViewController === target.presentationRoot,
            viewIfLoaded?.window === window {
             forwardDidAppear(flag)

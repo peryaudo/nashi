@@ -285,18 +285,30 @@ open class UIView: UIResponder, @preconcurrency NSCoding {
     }
     internal func backgroundColorDidChange() {}
     internal var reportsNilTint = false
+    // A sheet dims the tint of what it covers (docs/spec/UIKit/UIViewController.md, "Tint behind a sheet").
+    internal var dimsTintForSheet = false {
+        didSet { if dimsTintForSheet != oldValue { notifySubtreeTintChange() } }
+    }
+    private var isTintDimmed: Bool { dimsTintForSheet || superview?.isTintDimmed == true }
     open var tintColor: UIColor! {
         get {
             if reportsNilTint { return nil }
-            if let ownTint { return ownTint }
-            if let parent = superview { return parent.tintColor ?? Self.defaultTint }
-            return self is UIWindow ? nil : Self.defaultTint
+            if let ownTint { return isTintDimmed ? ownTint.dimmedTint : ownTint }
+            if let parent = superview, let inherited = parent.tintColor {
+                return dimsTintForSheet && !parent.isTintDimmed ? inherited.dimmedTint : inherited
+            }
+            if superview == nil && self is UIWindow { return nil }
+            return isTintDimmed ? Self.defaultTint.dimmedTint : Self.defaultTint
         }
         set {
             let previous = tintColor
             ownTint = newValue
             if previous != tintColor { notifyTintChange() }
         }
+    }
+    private func notifySubtreeTintChange() {
+        tintColorDidChange()
+        for child in subviews { child.notifySubtreeTintChange() }
     }
     private func notifyTintChange() {
         tintColorDidChange()

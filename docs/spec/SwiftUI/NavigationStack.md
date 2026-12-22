@@ -304,6 +304,13 @@ record a hidden zero-frame top image on a short list. The
 content, not the replacement of the screen's first content, makes the image
 visible on a short large-title list
 ([observations](SearchableField.md#upper-material-image-of-a-short-list)).
+That is the rule for the stack's first screen. The step `country` of the
+recording above shows the same visible image on a pushed screen whose short
+list, without a search field, replaced its first content. Off the first
+screen the target retains that replacement context as an inference for the
+material activation, with or without a search field. The independent
+transition and variations of it are listed as unverified in
+[NavigationTitleInAppRoot](../../known-gaps/SwiftUI/NavigationTitleInAppRoot.md).
 
 ### First-screen title width and outer safe area
 

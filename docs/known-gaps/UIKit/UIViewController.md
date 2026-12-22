@@ -42,6 +42,14 @@ area's probes reported (see "Target diagnostics"); a later judge's output replac
    - Oracle: the edge is stored as assigned, and the same edge of the root's safe area has the same non-finite value, at once and after layout (I4).
    - Target: all twelve pass. For a non-finite frame neither side is recorded.
 
+## Dimmed tint
+
+The rule is in the memo under "Tint behind a sheet". The target dims only for a sheet that the window's root controller
+presents, when the sheet enters the window, and restores when it leaves. Not observed, and left as before: a sheet over a
+sheet (the lower sheet keeps its tint), views the app adds to the window itself, the timing within an animated
+transition, and tints that differ in red from green and blue (red, green and a mixed color under a sheet would settle the
+weights). `UIView.tintAdjustmentMode` stays unimplemented.
+
 ## Adaptivity
 
 - `UIModalPresentationStyle` is a structure with constants on the target (memo, "Declarations"), so a `switch` that lists every case

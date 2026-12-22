@@ -934,7 +934,7 @@ extension _ViewModifier_Content: LayoutView {
         let modifier = owner.value!
         let child = engine.build(modifier.modifierContent!, node: node.child(0), environment: environment,
                                  revision: modifier.modifierContentRevision)
-        return ViewLayout(count: child.isModifierOutput ? child.count : (child.count == 0 ? 0 : 1), sizing: child.sizing, measuredLeaves: child.measurementCount, minimum: child.minimumHeight, ideal: child.idealHeight,
+        return ViewLayout(count: child.isModifierOutput ? child.count : (child.count == 0 ? 0 : 1), isScrollingList: child.isScrollingList, sizing: child.sizing, measuredLeaves: child.measurementCount, minimum: child.minimumHeight, ideal: child.idealHeight,
                           draw: { child.render(in: $0, proposal: $1) })
     }
 }
@@ -2975,11 +2975,11 @@ internal nonisolated struct ListLayoutView<Content: View>: View, LayoutView {
                 scroll.addSubview(material)
                 let scrollable = scroll.contentSize.height + top + bottom > viewport.height
                 // On the stack's first screen a toolbar item shows the upper image of a short list;
-                // elsewhere only a searchable list that replaced the screen's content shows it.
+                // elsewhere a list that replaced the screen's content shows it.
                 let isFirstScreen = engine.navigationMount.map { $0.presentsRootScreen && $0.presentation == 1 } ?? false
                 let shortListImage = region.title != nil && (isFirstScreen
                     ? engine.navigationScreen?.hasToolbarItem == true
-                    : scroll.installedUnderExpandedTitle && engine.navigationScreen?.search != nil)
+                    : scroll.installedUnderExpandedTitle)
                 addNavigationMaterial(to: material, height: 170.8, atBottom: false, includesImage: scrollable || shortListImage)
                 if engine.navigationScreen?.search != nil {
                     addNavigationMaterial(to: material, height: region.insets.bottom + 54.8, atBottom: true, includesImage: true)

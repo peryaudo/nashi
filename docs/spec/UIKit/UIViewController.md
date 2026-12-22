@@ -341,6 +341,27 @@ The type's owner is `UIKit/UIScrollView`; these are what the probes of this area
 - E3. The encoded form is an array of four numbers: top, left, bottom, right. A short or empty array gives `valueNotFound`, an object
   `typeMismatch` (`edge_codable`).
 
+## Tint behind a sheet
+
+While a sheet presented by the window's root controller is up, everything in the root's view reads a dimmed tint;
+the sheet's content keeps its own, and dismissal restores it. Observed in the step `flag` of
+`apps/clean-architecture-swiftui/recorded-trees.json`, and the presenter's child view in the golden
+`UIKit/UIViewController/sheet_structure`. The page
+https://developer.apple.com/documentation/uikit/uiview/tintadjustmentmode-swift.property describes the dimmed mode as a
+desaturated tint; it gives no formula.
+
+| Resting tint | Dimmed tint |
+|---|---|
+| (0, 0.533333, 1, 1) | (0.524182, 0.524182, 0.524182, 0.8) |
+| (1, 1, 1, 1) | (1, 1, 1, 0.8) |
+| (0.7, 0.7, 0.7, 1) | (0.7, 0.7, 0.7, 0.8) |
+| (0.235294, 0.235294, 0.262745, 0.298039) | (0.237062, 0.237062, 0.237062, 0.238431) |
+
+The four fit one rule, which the target uses: the gray is the luminance of the linearized sRGB components under the
+D50-adapted weights 0.2225045, 0.7168786 and 0.0606169, encoded again as sRGB, and the alpha is 0.8 of the resting one.
+The red weight is that profile's and no recorded color separates it. When the change happens during an animated
+transition, what nested sheets do, and window subviews outside the root's view are not observed.
+
 ## Sources
 
 Read 2026-12-19, one page at a time, in their JSON form under

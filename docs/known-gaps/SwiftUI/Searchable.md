@@ -55,3 +55,12 @@ The appearance snapshot also has the preference-event difference above. The two 
 ## Quarantine repair
 
 The selected quarantined observation has been replaced at its existing inputs through the discard procedure. The replacement keeps query, binding and settled-content behavior covered by the public probes. The historical quarantine record establishes that the simulator runs disagreed, but does not include the individual run documents, so the differing observations cannot be identified retrospectively from that record. The oracle recording step ran again in commit `1dd25f49c5`. The subsequent public judge still reported 19/20 passing, with only `state_on_appear` failing on the two preference-event counts documented above. The landing judge verifies quarantine clearance under PROMPT.md §7.2.
+
+## The first app's later steps
+
+`tools/app-scenario clean-architecture-swiftui` runs `country` after `search`. On the target the tap on the resting field
+does not focus it, so the list stays unfiltered with its refresh control, and the scenario's coordinate rule for
+`country` then picks that control instead of a row: `country`, `flag` and `close` do not reach their screens in the full
+run, and `back` returns to the unfiltered root and not the recorded searching one. This waits for the `search` step
+(backlog item `SwiftUI/ScenarioSearchStep`). Driving the row directly, the three screens match as listed in
+[Sheet](Sheet.md#the-first-apps-pushed-screens), and `back` gives the target's launch tree again.

@@ -16,6 +16,9 @@ The app's toolbar item gives the list's top material image
 An earlier repair attributed it to the replacement of the screen's first
 content; later recordings contradict that.
 
+The step `country` of the recording shows the image also on a pushed short list
+without a search field, so the target no longer asks for one.
+
 ## Not verified against the oracle
 
 - A toolbar item on a short list with an inline title, on a pushed screen with a

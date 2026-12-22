@@ -149,6 +149,25 @@ open class UIColor: NSObject, NSCopying, @unchecked Sendable {
         }
     }
 
+    // The components' luminance under the D50-adapted sRGB weights, at 0.8 of the alpha
+    // (docs/spec/UIKit/UIViewController.md, "Tint behind a sheet").
+    internal var dimmedTint: UIColor {
+        let color = resolvedColor(with: UITraitCollection(userInterfaceStyle: .light))
+        guard let values = color.rgbComponents() else {
+            nashiUnimplemented("UIView.tintColor dimmed from a color without RGB components")
+        }
+        func linear(_ value: CGFloat) -> Double {
+            let magnitude = abs(Double(value))
+            let result = magnitude <= 0.04045 ? magnitude / 12.92 : pow((magnitude + 0.055) / 1.055, 2.4)
+            return value < 0 ? -result : result
+        }
+        let luminance = 0.2225045 * linear(values[0]) + 0.7168786 * linear(values[1]) + 0.0606169 * linear(values[2])
+        let magnitude = abs(luminance)
+        let encoded = magnitude <= 0.0031308 ? magnitude * 12.92 : 1.055 * pow(magnitude, 1 / 2.4) - 0.055
+        let gray = CGFloat(luminance < 0 ? -encoded : encoded)
+        return UIColor(red: gray, green: gray, blue: gray, alpha: color.componentAlpha * 0.8)
+    }
+
     open func getRed(
         _ red: UnsafeMutablePointer<CGFloat>?, green: UnsafeMutablePointer<CGFloat>?,
         blue: UnsafeMutablePointer<CGFloat>?, alpha: UnsafeMutablePointer<CGFloat>?

@@ -39,6 +39,19 @@ At most the probes of the first review round cover these. Such probes may fail o
 
 - The large-title row in the first app's `flag` recording in [first-app-trees.md](../../first-app-trees.md) has frame (0, 132, 402, 52) and remains unverified on the target.
 
+## The first app's pushed screens
+
+The steps `country`, `flag`, `close` and `back` of `tools/app-scenario clean-architecture-swiftui`, compared with the
+step `search` left out, since the target does not yet take the text there
+([Searchable](Searchable.md#the-first-apps-later-steps)). Apart from what `launch` already reports, these remain:
+
+- The title labels' widths of the replacement font (`UILabel` frames), and the `accessibility` entries.
+- `flag`: the last switch of the sheet's environment-override panel is on in the recording and off on the target. The
+  panel binds `EnvironmentValues.accessibilityEnabled`; the root's panel records it off. Neither documentation nor a
+  golden says why a sheet's content reads true, so the target keeps the inherited value.
+- `flag` and `close`: the pushed list's hidden scroll indicator records frame y = 265.333333, height 543.666667 once the
+  sheet has been up; the target keeps y = 802, height 7. No rule for this length is established.
+
 ## Resolved quarantine
 
 - The former `navigation_bar_content` probe was quarantined because three oracle runs disagreed. The earlier oracle result records disagreement without individual run records, so it does not identify which fields varied. `tools/conform --discard` removed the quarantined source and its quarantine line. The replacement `navigation_bar_geometry` has a stable oracle golden for the toolbar-only geometry and settled presentation and dismissal state. The oracle answers are in the memo. The subsequent `make conform FILTER=SwiftUI/Sheet` reported 12/12 PASS, including the replacement, with no quarantined sheet probe.
