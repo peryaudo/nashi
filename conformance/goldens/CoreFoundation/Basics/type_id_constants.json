@@ -1,0 +1,23 @@
+{
+  "probe": "CoreFoundation/Basics/type_id_constants",
+  "records": [
+    {
+      "key": "boolean_stable",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "data_stable",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "boolean_differs_from_data",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "9b688db2f99512164fc6939938e8315986573e7d36b98a3ef10170145cbc0ae1"
+}

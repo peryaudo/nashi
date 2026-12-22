@@ -1,0 +1,23 @@
+{
+  "probe": "CoreFoundation/Basics/length_of_foundation_objects",
+  "records": [
+    {
+      "key": "data",
+      "kind": "value",
+      "value": 3
+    },
+    {
+      "key": "mutable_zeroed",
+      "kind": "value",
+      "value": 20
+    },
+    {
+      "key": "mutable_capacity_only",
+      "kind": "value",
+      "value": 0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "3380b39b569e1b3b5cc8a683f25c6d21c19a48c48a9b5c1e73b757d33b27cdff"
+}

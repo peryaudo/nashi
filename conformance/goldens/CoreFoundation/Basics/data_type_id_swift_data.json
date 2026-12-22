@@ -1,0 +1,23 @@
+{
+  "probe": "CoreFoundation/Basics/data_type_id_swift_data",
+  "records": [
+    {
+      "key": "empty",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "short",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "long",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "97699046f477ea9fe288f773fd4bdf64878b0e918f2f7513357253a2344cebe9"
+}

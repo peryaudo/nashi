@@ -1,0 +1,18 @@
+{
+  "probe": "CoreFoundation/Basics/length_fourteen_and_fifteen",
+  "records": [
+    {
+      "key": "fourteen",
+      "kind": "value",
+      "value": 14
+    },
+    {
+      "key": "fifteen",
+      "kind": "value",
+      "value": 15
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "112327f6a5759fa64d016431b69bd181c22694b6b99120c7710a35e8fd2a71f8"
+}

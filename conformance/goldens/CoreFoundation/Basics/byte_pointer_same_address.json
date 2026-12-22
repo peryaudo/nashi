@@ -1,0 +1,28 @@
+{
+  "probe": "CoreFoundation/Basics/byte_pointer_same_address",
+  "records": [
+    {
+      "key": "count_1",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "count_14",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "count_15",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "count_10000",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "fe1410a5942f4d3adf91bd783fd34535c5372ecabbba40fa42c3c8f70dc396c5"
+}

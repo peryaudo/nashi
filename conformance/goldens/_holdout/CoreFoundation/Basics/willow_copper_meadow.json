@@ -1,0 +1,13 @@
+{
+  "probe": "CoreFoundation/Basics/willow_copper_meadow",
+  "records": [
+    {
+      "key": "kinds",
+      "kind": "value",
+      "value": [false, true, false, true, false, false]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "aa98f0f77f4197383ff414b8733ee240c51d790d969229dfded07a3f27d56467"
+}

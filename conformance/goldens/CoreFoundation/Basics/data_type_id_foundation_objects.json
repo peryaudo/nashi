@@ -1,0 +1,28 @@
+{
+  "probe": "CoreFoundation/Basics/data_type_id_foundation_objects",
+  "records": [
+    {
+      "key": "data_empty",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "data_filled",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "mutable_empty",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "mutable_filled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "9b6dd9bf23b211553d83398ac74eca1f45479a840766d49fc45d6240fec06d7c"
+}

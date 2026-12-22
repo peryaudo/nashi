@@ -1,0 +1,13 @@
+{
+  "probe": "CoreFoundation/Basics/compile_CFDataGetBytePtr",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7125b5ac3ca712c8923a8e47a43154f44e65737325682a51580004da1322c7f1"
+}

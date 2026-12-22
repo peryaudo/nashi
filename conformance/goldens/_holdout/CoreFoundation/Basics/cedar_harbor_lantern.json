@@ -1,0 +1,33 @@
+{
+  "probe": "CoreFoundation/Basics/cedar_harbor_lantern",
+  "records": [
+    {
+      "key": "a",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "b",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "c",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "d",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "e",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f982c0376a81915ff1de10af6117e68a4073b8ac6ddb1e6f1f0d7c82c12aa3cc"
+}

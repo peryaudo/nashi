@@ -1,0 +1,13 @@
+{
+  "probe": "CoreFoundation/Basics/compile_CFGetTypeID",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "5989b33823edb0af39de5ca614fe9776c78721ff1dfeb2772e956f740ad0b601"
+}

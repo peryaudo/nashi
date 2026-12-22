@@ -1,0 +1,33 @@
+{
+  "probe": "CoreFoundation/Basics/boolean_after_cfdictionary",
+  "records": [
+    {
+      "key": "flag",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "off",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "count",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "flag_in_swift_dictionary",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "count_in_swift_dictionary",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ea748e45745a4466b44f0b8e85cdc98484c2f2d12cb12e70ab30beff8cf26b23"
+}

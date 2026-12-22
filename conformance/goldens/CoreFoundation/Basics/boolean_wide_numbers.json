@@ -1,0 +1,23 @@
+{
+  "probe": "CoreFoundation/Basics/boolean_wide_numbers",
+  "records": [
+    {
+      "key": "int_one",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "double_one",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "swift_int_zero",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e0246dfaa2fa44eb02951bd690b985b1886b734b6f01f48f7b7f5eca582ffdee"
+}

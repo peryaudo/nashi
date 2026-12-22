@@ -1,0 +1,18 @@
+{
+  "probe": "CoreFoundation/Basics/boolean_property_list_parsed",
+  "records": [
+    {
+      "key": "yes",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "one",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "da4e4e92d763ff593493b2dde0dffd65caf131eb27d9c87fe725d706746894eb"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "CoreFoundation/Basics/length_ten_thousand",
+  "records": [
+    {
+      "key": "length",
+      "kind": "value",
+      "value": 10000
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ea27d268cc7fa7ff10e8df0fb3a59b0df86786b997feb2539656a1d45f1322d3"
+}

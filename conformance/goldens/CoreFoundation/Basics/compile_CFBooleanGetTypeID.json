@@ -1,0 +1,13 @@
+{
+  "probe": "CoreFoundation/Basics/compile_CFBooleanGetTypeID",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "121a388fa9483b68055bd2b7bcaedadb648daae9d9ceacb6c660b1c9288b52bc"
+}

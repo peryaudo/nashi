@@ -1,0 +1,18 @@
+{
+  "probe": "CoreFoundation/Basics/boolean_swift_literals",
+  "records": [
+    {
+      "key": "true",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "false",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "decff43c59a3a11620c735cd4028a3bbf1dd679254b7dbf746dd3d976ef26bd7"
+}

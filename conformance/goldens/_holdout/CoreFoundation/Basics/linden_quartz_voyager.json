@@ -1,0 +1,33 @@
+{
+  "probe": "CoreFoundation/Basics/linden_quartz_voyager",
+  "records": [
+    {
+      "key": "twice",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "same_as_other_data",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "same_as_boolean",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "boolean_values_alike",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "number_and_boolean_alike",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "58bd9da5852cc26aaf4ed604305683ecebde53847969f9aa52810c17ee324240"
+}

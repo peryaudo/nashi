@@ -1,0 +1,13 @@
+{
+  "probe": "CoreFoundation/Basics/compile_CFDataGetLength",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "0edc7f627886b9a010fadb939a5569bbe1932052ff7b966eb0fc84b88f0c5164"
+}

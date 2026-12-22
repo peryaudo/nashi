@@ -1,0 +1,48 @@
+{
+  "probe": "CoreFoundation/Basics/byte_pointer_after_return",
+  "records": [
+    {
+      "key": "unchanged_1",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "others_1",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "unchanged_14",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "others_14",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "unchanged_15",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "others_15",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "unchanged_10000",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "others_10000",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "36d7761ab4185fe5eca85f99f534616b9d945c5b632cb4510f81c4037de95f12"
+}

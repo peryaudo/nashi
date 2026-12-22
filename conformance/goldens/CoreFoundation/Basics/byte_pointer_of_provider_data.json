@@ -1,0 +1,23 @@
+{
+  "probe": "CoreFoundation/Basics/byte_pointer_of_provider_data",
+  "records": [
+    {
+      "key": "length",
+      "kind": "value",
+      "value": 32
+    },
+    {
+      "key": "bytes",
+      "kind": "value",
+      "value": [2, 9, 16, 23, 30, 37, 44, 51, 58, 65, 72, 79, 86, 93, 100, 107, 114, 121, 128, 135, 142, 149, 156, 163, 170, 177, 184, 191, 198, 205, 212, 219]
+    },
+    {
+      "key": "is_data",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c11fa21946c6bf6b1dd2bca101b9cb2262d9b0cedfdcbe1598afd6517f38305e"
+}

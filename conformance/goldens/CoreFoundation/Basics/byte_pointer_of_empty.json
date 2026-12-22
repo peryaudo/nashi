@@ -1,0 +1,23 @@
+{
+  "probe": "CoreFoundation/Basics/byte_pointer_of_empty",
+  "records": [
+    {
+      "key": "data_nil",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "nsdata_nil",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "mutable_nil",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8890994cc3f08c7b4f4f681d963cdc8d7130e076e38f5ebc121113729b8e31c2"
+}

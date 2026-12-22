@@ -1,0 +1,33 @@
+{
+  "probe": "CoreFoundation/Basics/data_type_id_other_values",
+  "records": [
+    {
+      "key": "string",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "number",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "boolean",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "dictionary",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "array",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "32cfdaad44abe628899142caeb7acd2993ede8e901315f5cc3a1f8526cddce4f"
+}

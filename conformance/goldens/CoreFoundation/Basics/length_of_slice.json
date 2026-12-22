@@ -1,0 +1,28 @@
+{
+  "probe": "CoreFoundation/Basics/length_of_slice",
+  "records": [
+    {
+      "key": "start_index",
+      "kind": "value",
+      "value": 5
+    },
+    {
+      "key": "length",
+      "kind": "value",
+      "value": 20
+    },
+    {
+      "key": "first",
+      "kind": "value",
+      "value": 46
+    },
+    {
+      "key": "last",
+      "kind": "value",
+      "value": 179
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "09dfc9929014dfd670df857a515794881ddbcd820f641d31e92091b7f5638b51"
+}

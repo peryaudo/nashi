@@ -1,0 +1,23 @@
+{
+  "probe": "CoreFoundation/Basics/boolean_after_nsdictionary",
+  "records": [
+    {
+      "key": "flag",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "off",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "count",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "da88b6128e87abc656739baa01d3f7a1fb91bf9739577e14da822ca02d6246a8"
+}

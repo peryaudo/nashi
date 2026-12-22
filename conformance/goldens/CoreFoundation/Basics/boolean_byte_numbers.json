@@ -1,0 +1,23 @@
+{
+  "probe": "CoreFoundation/Basics/boolean_byte_numbers",
+  "records": [
+    {
+      "key": "int8_one",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "int8_zero",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "uint8_one",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1d4e87500a7a16cf550a4bf42b8c8ac6c5cfb87d0e332b753a3a90cf541f9aa5"
+}

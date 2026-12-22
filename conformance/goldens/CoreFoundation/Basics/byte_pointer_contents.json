@@ -1,0 +1,18 @@
+{
+  "probe": "CoreFoundation/Basics/byte_pointer_contents",
+  "records": [
+    {
+      "key": "nil",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "bytes",
+      "kind": "value",
+      "value": [0, 1, 127, 128, 255]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "aaa36944efedb623ca742c7349553477c6294b3dff994c2d904f2dea4945860d"
+}

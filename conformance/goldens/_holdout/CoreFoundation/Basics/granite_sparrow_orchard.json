@@ -1,0 +1,33 @@
+{
+  "probe": "CoreFoundation/Basics/granite_sparrow_orchard",
+  "records": [
+    {
+      "key": "slice",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "mutable_length",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "null",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "date",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "empty_string",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e9d495ff66a36d85156c438aadc3915e733a9bfdb488445a02b60fc102370713"
+}

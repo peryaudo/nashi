@@ -1,0 +1,28 @@
+{
+  "probe": "CoreFoundation/Basics/boolean_json_parsed",
+  "records": [
+    {
+      "key": "yes",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "no",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "one",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "zero",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "91791bd69514be60751cbfd1e3fe8a8b0126289c2ebc7caf1ed50a998ff06649"
+}

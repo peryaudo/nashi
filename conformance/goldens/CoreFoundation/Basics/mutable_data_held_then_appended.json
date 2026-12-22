@@ -1,0 +1,28 @@
+{
+  "probe": "CoreFoundation/Basics/mutable_data_held_then_appended",
+  "records": [
+    {
+      "key": "before_length",
+      "kind": "value",
+      "value": 3
+    },
+    {
+      "key": "before_bytes",
+      "kind": "value",
+      "value": [1, 2, 3]
+    },
+    {
+      "key": "after_length",
+      "kind": "value",
+      "value": 5
+    },
+    {
+      "key": "after_bytes",
+      "kind": "value",
+      "value": [1, 2, 3, 4, 5]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "014931e264c3bde3dbb2946bb5ab89e89c1f30910351630a113e9f2de8f4f6bc"
+}

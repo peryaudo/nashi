@@ -1,0 +1,48 @@
+{
+  "probe": "CoreFoundation/Basics/maple_tunnel_heron",
+  "records": [
+    {
+      "key": "unchanged_3",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "same_3",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "unchanged_13",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "same_13",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "unchanged_17",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "same_17",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "unchanged_5000",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "same_5000",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a9143402ee833e62f1f797673d27b88e531b77b6479e648db5c4b28ca7fa9ab0"
+}

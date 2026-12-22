@@ -1,0 +1,18 @@
+{
+  "probe": "CoreFoundation/Basics/boolean_nsnumber_bool",
+  "records": [
+    {
+      "key": "true",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "false",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d2fb4e0891d628b48cde12d913fd8ee00d4677c2216f67c58454c81691f4e243"
+}

@@ -1,0 +1,18 @@
+{
+  "probe": "CoreFoundation/Basics/mutable_data_converted_after_append",
+  "records": [
+    {
+      "key": "length",
+      "kind": "value",
+      "value": 3
+    },
+    {
+      "key": "bytes",
+      "kind": "value",
+      "value": [9, 8, 7]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "efe575a51e1e5338c48c66ea2f7dbfbb196b4965a06a69066236b158d8ef0b2b"
+}

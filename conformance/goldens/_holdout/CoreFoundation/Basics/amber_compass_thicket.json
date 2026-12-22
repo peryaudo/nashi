@@ -1,0 +1,33 @@
+{
+  "probe": "CoreFoundation/Basics/amber_compass_thicket",
+  "records": [
+    {
+      "key": "count_2",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "count_16",
+      "kind": "value",
+      "value": 16
+    },
+    {
+      "key": "count_4097",
+      "kind": "value",
+      "value": 4097
+    },
+    {
+      "key": "suffix_length",
+      "kind": "value",
+      "value": 9
+    },
+    {
+      "key": "suffix_bytes",
+      "kind": "value",
+      "value": [142, 149, 156, 163, 170, 177, 184, 191, 198]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "37872f11d9e1d398d59c8a4b34842165d274ffb4e4f33ac78c15cd61e99875a3"
+}

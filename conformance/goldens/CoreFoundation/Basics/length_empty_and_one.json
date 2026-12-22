@@ -1,0 +1,18 @@
+{
+  "probe": "CoreFoundation/Basics/length_empty_and_one",
+  "records": [
+    {
+      "key": "empty",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "one",
+      "kind": "value",
+      "value": 1
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e14719af318a50939ead832cdab56f55b6fd98dc49a916fe1ca8235c76079c75"
+}

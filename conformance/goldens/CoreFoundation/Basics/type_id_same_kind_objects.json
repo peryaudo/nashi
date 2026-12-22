@@ -1,0 +1,28 @@
+{
+  "probe": "CoreFoundation/Basics/type_id_same_kind_objects",
+  "records": [
+    {
+      "key": "one_object_twice",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "two_strings",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "string_and_number",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "number_and_data",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "751a4d474a9cac763fceab16149f5f0c335d4aa0340db1192eaaa9e1ec17938a"
+}
