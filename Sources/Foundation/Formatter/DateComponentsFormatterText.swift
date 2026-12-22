@@ -2,6 +2,7 @@
 
 import FoundationEssentials
 internal import _FoundationICU
+internal import Synchronization
 
 internal enum DurationUnit: Int, CaseIterable, Comparable {
     case year, month, week, day, hour, minute, second
@@ -159,6 +160,24 @@ internal struct DurationText {
         default:
             ruleLocale = locale.identifier
         }
+        return Self.spellers.withLock { spellers -> [String?]? in
+            guard let formatter = spellers[ruleLocale]?.formatter ?? Self.openSpeller(ruleLocale) else { return nil }
+            spellers[ruleLocale] = Speller(formatter: formatter)
+            return amounts.map { amount in
+                read { swift_unum_formatInt64(formatter, Int64(amount.value), $0, $1, nil, &$2) }
+            }
+        }
+    }
+
+    // Parsing a locale's rules costs far more than formatting with them, so one formatter per
+    // locale is kept and used under the lock.
+    private struct Speller: @unchecked Sendable {
+        let formatter: UnsafeMutablePointer<UNumberFormat?>
+    }
+
+    private static let spellers = Mutex<[String: Speller]>([:])
+
+    private static func openSpeller(_ ruleLocale: String) -> UnsafeMutablePointer<UNumberFormat?>? {
         let rules = AppleICULocaleData.spelloutRules(locale: ruleLocale)
         let pattern = rules.map { Array($0.utf16) } ?? []
         var status = U_ZERO_ERROR
@@ -166,11 +185,11 @@ internal struct DurationText {
             swift_unum_open(rules == nil ? UNUM_SPELLOUT : UNUM_PATTERN_RULEBASED,
                             $0.baseAddress, Int32($0.count), ruleLocale, nil, &status)
         }) else { return nil }
-        defer { swift_unum_close(formatter) }
-        guard status.rawValue <= 0 else { return nil }
-        return amounts.map { amount in
-            read { swift_unum_formatInt64(formatter, Int64(amount.value), $0, $1, nil, &$2) }
+        guard status.rawValue <= 0 else {
+            swift_unum_close(formatter)
+            return nil
         }
+        return formatter
     }
 
     private func unitText(_ amount: DurationAmount, style: DateComponentsFormatter.UnitsStyle,
