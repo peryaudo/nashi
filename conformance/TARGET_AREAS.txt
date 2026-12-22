@@ -178,3 +178,4 @@ Foundation/NotificationCenterMessages
 QuartzCore/LayerContents
 UIKit/UIBezierPath
 Foundation/URLSessionChallenges
+CoreGraphics/ColorSpaces

@@ -1,8 +1,8 @@
 <!-- SPDX-License-Identifier: Apache-2.0 -->
 # CoreGraphics/ColorSpaces
 
-Spec memo for `CGColorSpace` beyond what [CGColor.md](CGColor.md) records (PROMPT.md §7.6 step 2, a
-baseline area: nothing under `Sources/`). Documentation statements are own-words summaries of the
+Spec memo for `CGColorSpace` beyond what [CGColor.md](CGColor.md) records (PROMPT.md §7.6 step 2),
+implemented in `Sources/CoreGraphics/CGColorSpace.swift`. Documentation statements are own-words summaries of the
 cited pages. The oracle goldens record the observations under "Oracle answers".
 
 ## Sources
@@ -433,6 +433,24 @@ Equality
   result means nothing.
 - Pattern spaces as an input of the members of this area: they need the pattern initializer, which is
   outside the area.
+
+Choices of the implementation where nothing above decides:
+
+- `copyICCData()` gives Nashi's own profile of a named space. It has the header fields of I2 and a
+  description only. The ICC container is that of
+  https://www.color.org/specification/ICC.1-2022-05.pdf.
+- A profile that is not one of these is accepted when its header, size and tag table are whole and
+  its color signature is gray, RGB, CMYK, XYZ or Lab. The space is unnamed with that model.
+  Gamut, output support, HDR, extended range, the variants and conversion are unimplemented for it.
+  Settled by recording those members for profiles written by the probe.
+- The variants of an unnamed variant, of a space recreated from a linear or Lab profile, and the
+  profile of an unnamed variant are unimplemented.
+- `CGColor` components in a Lab space, and outside 0 to 1 in an HDR space, are unimplemented.
+- Every indexed space gives false for the gamut, HDR, extended and transfer members, as X6 shows
+  for sRGB and Display P3. Recording them over an extended and an HDR base would settle the rest.
+- Conversion of an indexed color takes the first entry for index 0 and the last for any other, as
+  X8 shows for tables of 3 and 5 entries. A table of 256 entries and a gray and a CMYK base would
+  settle it.
 
 ## Probe coverage
 

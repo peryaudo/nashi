@@ -1,119 +1,41 @@
 <!-- SPDX-License-Identifier: Apache-2.0 -->
 # CoreGraphics/ColorSpaces gaps
 
-- 2026-12-19 (baseline): `make conform FILTER=CoreGraphics/ColorSpaces` reported
-  `public 0/329 PASS (329 FAIL)`. All 329 public probes await CoreGraphics on
-  Linux (`build_error`, `no such module 'CoreGraphics'`). The affected probes are:
+`make conform FILTER=CoreGraphics/ColorSpaces` reports `public 303/329 PASS (10 FAIL, 16 TRAP)`
+(2026-12-21). The 26 public probes left, by cause:
 
-  `base_copy_variant_1`, `base_copy_variant_2`, `base_copy_variant_3`,
-  `base_copy_variant_4`, `base_copy_variant_5`, `base_copy_variant_6`,
-  `base_copy_variant_deviceCMYK`, `base_copy_variant_deviceGray`, `base_copy_variant_deviceRGB`,
-  `base_copy_variant_genericCMYK`, `base_copy_variant_genericLab`, `base_copy_variant_genericXYZ`,
-  `compile_CGColorSpaceCopyBaseColorSpace`, `compile_CGColorSpaceCreateCopyWithStandardRange`, `compile_CGColorSpaceCreateDeviceCMYK`,
-  `compile_CGColorSpaceCreateExtended`, `compile_CGColorSpaceCreateExtendedLinearized`, `compile_CGColorSpaceCreateLinearized`,
-  `compile_CGColorSpaceIsHLGBased`, `compile_CGColorSpaceIsPQBased`, `compile_CGColorSpaceUsesExtendedRange`,
-  `compile_CGColorSpaceUsesITUR_2100TF`, `compile_CGColorSpace_acescgLinear`, `compile_CGColorSpace_adobeRGB1998`,
-  `compile_CGColorSpace_baseColorSpace`, `compile_CGColorSpace_colorTable`, `compile_CGColorSpace_copyICCData`,
-  `compile_CGColorSpace_coreMedia709`, `compile_CGColorSpace_dcip3`, `compile_CGColorSpace_displayP3`,
-  `compile_CGColorSpace_displayP3_HLG`, `compile_CGColorSpace_displayP3_PQ`, `compile_CGColorSpace_displayP3_PQ_EOTF`,
-  `compile_CGColorSpace_extendedDisplayP3`, `compile_CGColorSpace_extendedITUR_2020`, `compile_CGColorSpace_extendedLinearDisplayP3`,
-  `compile_CGColorSpace_extendedLinearGray`, `compile_CGColorSpace_extendedLinearITUR_2020`, `compile_CGColorSpace_extendedLinearSRGB`,
-  `compile_CGColorSpace_genericCMYK`, `compile_CGColorSpace_genericLab`, `compile_CGColorSpace_genericRGBLinear`,
-  `compile_CGColorSpace_genericXYZ`, `compile_CGColorSpace_iccData`, `compile_CGColorSpace_init_iccData`,
-  `compile_CGColorSpace_init_iccProfileData`, `compile_CGColorSpace_init_indexedBaseSpace_last_colorTable`, `compile_CGColorSpace_isHDR`,
-  `compile_CGColorSpace_isWideGamutRGB`, `compile_CGColorSpace_itur_2020`, `compile_CGColorSpace_itur_2020_HLG`,
-  `compile_CGColorSpace_itur_2020_PQ`, `compile_CGColorSpace_itur_2020_PQ_EOTF`, `compile_CGColorSpace_itur_2020_sRGBGamma`,
-  `compile_CGColorSpace_itur_2100_HLG`, `compile_CGColorSpace_itur_2100_PQ`, `compile_CGColorSpace_itur_709`,
-  `compile_CGColorSpace_itur_709_HLG`, `compile_CGColorSpace_itur_709_PQ`, `compile_CGColorSpace_linearDisplayP3`,
-  `compile_CGColorSpace_linearGray`, `compile_CGColorSpace_linearITUR_2020`, `compile_CGColorSpace_linearSRGB`,
-  `compile_CGColorSpace_rommrgb`, `compile_CGColorSpace_supportsOutput`, `component_count_1`,
-  `component_count_2`, `component_count_3`, `component_count_4`,
-  `component_count_5`, `component_count_6`, `constant_text_1`,
-  `constant_text_2`, `constant_text_3`, `constant_text_4`,
-  `constant_text_5`, `constant_text_6`, `deprecated_icc_cfdata`,
-  `deprecated_icc_empty`, `deprecated_icc_missing_last`, `deprecated_icc_prefix_128`,
-  `deprecated_icc_prefix_64`, `extended_linearized_variant_1`, `extended_linearized_variant_2`,
-  `extended_linearized_variant_3`, `extended_linearized_variant_4`, `extended_linearized_variant_5`,
-  `extended_linearized_variant_6`, `extended_range_test_1`, `extended_range_test_2`,
-  `extended_range_test_3`, `extended_range_test_4`, `extended_range_test_5`,
-  `extended_range_test_6`, `extended_variant_1`, `extended_variant_2`,
-  `extended_variant_3`, `extended_variant_4`, `extended_variant_5`,
-  `extended_variant_6`, `hdr_test_1`, `hdr_test_2`,
-  `hdr_test_3`, `hdr_test_4`, `hdr_test_5`,
-  `hdr_test_6`, `hlg_test_1`, `hlg_test_2`,
-  `hlg_test_3`, `hlg_test_4`, `hlg_test_5`,
-  `hlg_test_6`, `icc_color_roundtrip_1`, `icc_color_roundtrip_2`,
-  `icc_color_roundtrip_3`, `icc_color_roundtrip_4`, `icc_color_roundtrip_5`,
-  `icc_color_roundtrip_6`, `icc_color_roundtrip_cmyk`, `icc_color_roundtrip_gray`,
-  `icc_color_roundtrip_lab`, `icc_color_roundtrip_xyz`, `icc_equality`, `icc_equality_gray`,
-  `icc_header_1`, `icc_header_2`, `icc_header_3`,
-  `icc_header_4`, `icc_header_5`, `icc_header_6`,
-  `icc_input_cfdata`, `icc_input_empty`, `icc_input_missing_last`,
-  `icc_input_mutable_data`, `icc_input_nsdata`, `icc_input_number_object`,
-  `icc_input_prefix_128`, `icc_input_prefix_64`, `icc_input_string_object`,
-  `icc_input_trailing_bytes`, `icc_input_zero_bytes`, `icc_length_1`,
-  `icc_length_2`, `icc_length_3`, `icc_length_4`,
-  `icc_length_5`, `icc_length_6`, `icc_mutation`,
-  `icc_presence_1`, `icc_presence_2`, `icc_presence_3`,
-  `icc_presence_4`, `icc_presence_5`, `icc_presence_6`,
-  `icc_repeat_1`, `icc_repeat_2`, `icc_repeat_3`,
-  `icc_repeat_4`, `icc_repeat_5`, `icc_repeat_6`,
-  `icc_roundtrip_1`, `icc_roundtrip_2`, `icc_roundtrip_3`,
-  `icc_roundtrip_4`, `icc_roundtrip_5`, `icc_roundtrip_6`,
-  `indexed_base_deviceCMYK`, `indexed_base_deviceGray`, `indexed_base_deviceRGB`,
-  `indexed_base_displayP3`, `indexed_base_extendedLinearSRGB`, `indexed_base_extendedSRGB`,
-  `indexed_base_genericCMYK`, `indexed_base_genericGrayGamma2_2`, `indexed_base_genericLab`,
-  `indexed_base_genericXYZ`, `indexed_base_icc`, `indexed_base_indexed`,
-  `indexed_base_itur_2100_PQ`, `indexed_base_sRGB`, `indexed_color_0`,
-  `indexed_color_1`, `indexed_color_2`, `indexed_color_3`,
-  `indexed_color_4`, `indexed_color_5`, `indexed_color_6`,
-  `indexed_color_7`, `indexed_conversion_lab_above_range`, `indexed_conversion_lab_below_range`,
-  `indexed_conversion_lab_nan`, `indexed_conversion_lab_negative_infinity`, `indexed_conversion_lab_positive_infinity`,
-  `indexed_conversion_lab_table_1`, `indexed_conversion_lab_table_2`, `indexed_conversion_srgb_above_range`,
-  `indexed_conversion_srgb_below_range`, `indexed_conversion_srgb_nan`, `indexed_conversion_srgb_negative_infinity`,
-  `indexed_conversion_srgb_positive_infinity`, `indexed_conversion_srgb_table_1`, `indexed_conversion_srgb_table_2`,
-  `indexed_copy_base_lab`, `indexed_copy_base_srgb`, `indexed_equality`, `indexed_lab_color`,
-  `indexed_last_0`, `indexed_last_1`, `indexed_last_254`,
-  `indexed_last_255`, `indexed_last_256`, `indexed_last_negative_1`,
-  `indexed_mutation`, `indexed_traits_displayP3`, `indexed_traits_sRGB`,
-  `itur_transfer_test_1`, `itur_transfer_test_2`, `itur_transfer_test_3`,
-  `itur_transfer_test_4`, `itur_transfer_test_5`, `itur_transfer_test_6`,
-  `linearized_variant_1`, `linearized_variant_2`, `linearized_variant_3`,
-  `linearized_variant_4`, `linearized_variant_5`, `linearized_variant_6`,
-  `model_1`, `model_2`, `model_3`,
-  `model_4`, `model_5`, `model_6`,
-  `name_1`, `name_2`, `name_3`,
-  `name_4`, `name_5`, `name_6`,
-  `named_creation_1`, `named_creation_2`, `named_creation_3`,
-  `named_creation_4`, `named_creation_5`, `named_creation_6`,
-  `named_equality_matrix`, `nonindexed_base_1`, `nonindexed_base_2`,
-  `nonindexed_base_3`, `nonindexed_base_4`, `nonindexed_base_5`,
-  `nonindexed_base_6`, `nonindexed_table_1`, `nonindexed_table_2`,
-  `nonindexed_table_3`, `nonindexed_table_4`, `nonindexed_table_5`,
-  `nonindexed_table_6`, `output_support_1`, `output_support_2`,
-  `output_support_3`, `output_support_4`, `output_support_5`,
-  `output_support_6`, `pq_test_1`, `pq_test_2`,
-  `pq_test_3`, `pq_test_4`, `pq_test_5`,
-  `pq_test_6`, `repeated_lookup_1`, `repeated_lookup_2`,
-  `repeated_lookup_3`, `repeated_lookup_4`, `repeated_lookup_5`,
-  `repeated_lookup_6`, `standard_range_variant_1`, `standard_range_variant_2`,
-  `standard_range_variant_3`, `standard_range_variant_4`, `standard_range_variant_5`,
-  `standard_range_variant_6`, `standard_range_variant_deviceCMYK`, `standard_range_variant_deviceGray`,
-  `standard_range_variant_deviceRGB`, `standard_range_variant_genericCMYK`, `standard_range_variant_genericLab`,
-  `standard_range_variant_genericXYZ`, `variant_named_comparison_1_1`, `variant_named_comparison_1_2`,
-  `variant_named_comparison_1_3`, `variant_named_comparison_1_4`, `variant_named_comparison_1_5`,
-  `variant_named_comparison_2_1`, `variant_named_comparison_2_2`, `variant_named_comparison_2_3`,
-  `variant_named_comparison_2_4`, `variant_named_comparison_2_5`, `variant_named_comparison_3_1`,
-  `variant_named_comparison_3_2`, `variant_named_comparison_3_3`, `variant_named_comparison_3_4`,
-  `variant_named_comparison_3_5`, `variant_named_comparison_4_1`, `variant_named_comparison_4_2`,
-  `variant_named_comparison_4_3`, `variant_named_comparison_4_4`, `variant_named_comparison_4_5`,
-  `variant_recreated_displayP3_0`, `variant_recreated_displayP3_1`, `variant_recreated_displayP3_2`,
-  `variant_recreated_displayP3_3`, `variant_recreated_displayP3_4`, `variant_recreated_indexed_0`,
-  `variant_recreated_indexed_1`, `variant_recreated_indexed_2`, `variant_recreated_indexed_3`,
-  `variant_recreated_indexed_4`, `variant_recreated_sRGB_0`, `variant_recreated_sRGB_1`,
-  `variant_recreated_sRGB_2`, `variant_recreated_sRGB_3`, `variant_recreated_sRGB_4`,
-  `wide_gamut_1`, `wide_gamut_2`, `wide_gamut_3`,
-  `wide_gamut_4`, `wide_gamut_5`, `wide_gamut_6`.
+## Profile bytes (6 FAIL)
+
+`icc_length_1`, `icc_length_2`, `icc_length_3`, `icc_length_4`, `icc_length_5`, `icc_length_6`.
+The oracle records the byte count of Apple's profile of each named space, from 356 (linear gray) to
+55280 (generic CMYK). `copyICCData()` on the target gives Nashi's own profile, a header and a
+description tag, of 220 to 276 bytes. Apple's profiles are Apple's data and are not recorded
+(memo, "How to record"), so the counts cannot be reproduced. Nashi's profiles carry no colorant,
+curve or table tags, so another color library cannot convert colors with them.
+
+## Conversion arithmetic, outside the item (16 TRAP)
+
+The oracle records converted components; the target ends with `nashiUnimplemented`.
+
+- `CGColor.converted(to:intent:options:)` from Display P3, BT.2020, BT.709, HDR and other wide
+  spaces, generic CMYK, generic XYZ and generic linear RGB: `icc_color_roundtrip_1`,
+  `icc_color_roundtrip_2`, `icc_color_roundtrip_3`, `icc_color_roundtrip_4`,
+  `icc_color_roundtrip_5`, `icc_color_roundtrip_cmyk`, `icc_color_roundtrip_xyz`.
+- The same member from an indexed color over generic Lab: `indexed_conversion_lab_above_range`,
+  `indexed_conversion_lab_below_range`, `indexed_conversion_lab_nan`,
+  `indexed_conversion_lab_negative_infinity`, `indexed_conversion_lab_positive_infinity`,
+  `indexed_conversion_lab_table_1`, `indexed_conversion_lab_table_2`.
+- `CGColor.init(colorSpace:components:)` in a Lab space, whose component ranges and clamping are
+  not established: `icc_color_roundtrip_lab`, `indexed_lab_color`.
+
+## Base space of a space without one (4 FAIL)
+
+`variant_named_comparison_1_5`, `variant_named_comparison_2_5`, `variant_named_comparison_3_5`,
+`variant_named_comparison_4_5`. `CGColorSpaceCopyBaseColorSpace(_:)` gives null through its
+non-optional type. In these probes the oracle records an entry for each input with empty `equal`
+and `identical` lists and a nil `name`: the `guard let` took the null as present. The probes
+`base_copy_variant_*` record `present=false` for the same result and pass. On the target the
+comparisons end by signal 11 when they read the null result.
 
 2026-12-19 (spec): these members have a documentation page under
 https://developer.apple.com/documentation/coregraphics/cgcolorspace and no `api-docs` entry, since the
