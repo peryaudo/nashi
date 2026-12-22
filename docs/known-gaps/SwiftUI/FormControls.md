@@ -104,7 +104,7 @@ points apart, are those of the spacing rule at 12 points. At the default size th
 `opacity(_:)` fades the hosted controls and the progress indicator. The UIKit views of a `List`, a navigation container or a search
 field below a faded container stay opaque.
 
-`opacity_zero_then_animation_controls` is quarantined: the oracle's runs did not agree.
+No golden records `opacity(_:)` followed by `animation(_:)`: the oracle's runs of its probe did not agree.
 
 The rule that a `VStack` or `HStack` keeps its proposal across the axis rests on that launch tree alone; no probe isolates it. See
 [Layout](../../spec/SwiftUI/Layout.md#recorded-by-the-first-apps-launch-tree) and the overlay observations in

@@ -514,7 +514,10 @@ The answers are under "Rows that contain text" and "Faded containers and narrow 
   pairs: two toggles (text label, then color label), two text rows, a text row above a bare slider, a bare slider above a toggle, and a text row above a toggle. The title font
   makes a text line higher than the controls. All four record only the y and height of rows, labels and controls: widths follow the advances of the system face, which the
   target substitutes. No label is narrow enough to be truncated. The narrow widths of the panel are in the launch tree.
-- Opacity: `SwiftUI/FormControls/opacity_zero_container_controls`, `opacity_nested_halves_controls` and `opacity_zero_then_animation_controls` record the structural snapshot of a
+- Opacity: `SwiftUI/FormControls/opacity_zero_container_controls` and `opacity_nested_halves_controls` record the structural snapshot of a
   toggle, a segmented picker and a slider below a faded container, and each control's alpha and `superview?.alpha`.
 - Narrow controls: `slider_narrower_than_thumb` (widths 0, 10, 18 and 30 at values 0, 0.5 and 1) and `picker_narrower_than_segments` (widths 6 and 10 with two and three options)
   record the snapshot and the frames, hidden flags and alphas of the `UIView` and `UIImageView` descendants relative to each control.
+  `slider_wider_range_ends` records the same for sliders 38, 100 and 200 wide at values 0 and 1. Not yet answered by the oracle.
+- Rows of only text: `SwiftUI/SystemFont/default_spacing_text_only_rows` records the y and height of rows of two texts beside each other, above and below
+  a `Text`, and above a color, in footnote and title. Not yet answered by the oracle.
