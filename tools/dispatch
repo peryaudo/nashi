@@ -56,7 +56,9 @@ A tick (every NASHI_DISPATCH_TICK_S seconds, default 20):
     hours (NASHI_DISPATCH_PLANNER_BATCH_S). A runnable item waiting
     to retry still counts as work, a cancelled item does not. The failed planner hold still applies.
     When starved with room for 30 minutes, ask the planner to refill from the current and, if needed, next milestone.
-    Unchanged backlog after an underfilled run doubles the wait. Any backlog change resets it.
+    Unchanged backlog after an underfilled run doubles the wait. Any backlog change sets it back
+    to 30 minutes and keeps the start. The count starts anew only when something becomes runnable,
+    the room is gone, the dispatcher is paused or a planner run has ended.
     The planner-started event records the cause, and status shows the planner schedules.
 
 State, under harness/state/ (not in git): dispatch/{pid, control.json, memory.json, inbox.jsonl,
@@ -622,14 +624,15 @@ class Loop:
                         self.memory["planned_stuck"] = meta["stuck"]
             else:
                 self.memory["hold"][PLANNER] = time.time() + PLANNER_HOLD_S
-            if is_underfilled:
-                state = self.memory["planner_underfilled"]
-                if digest == meta["underfilled_backlog"] == state["backlog_hash"]:
-                    state["wait"] = 2 * meta["underfilled_wait"]
-                    if state["since"] is not None:
-                        state["since"] = time.time()
-                elif digest != state["backlog_hash"]:
-                    self.memory["planner_underfilled"] = underfilled_state(digest)
+            state = self.memory.get("planner_underfilled")
+            if state is not None:
+                if is_underfilled:
+                    if digest == meta["underfilled_backlog"] == state["backlog_hash"]:
+                        state["wait"] = 2 * meta["underfilled_wait"]
+                    else:
+                        state = self.memory["planner_underfilled"] = underfilled_state(digest, state)
+                if state["since"] is not None:
+                    state["since"] = time.time()
             if ok and meta.get("cause") == "pause-review":
                 self.memory["pause_reviewed"] = meta["pause_review"]
             if is_review:
@@ -1044,9 +1047,8 @@ class Loop:
                 self.once("planner-load", "planner-load-failed", error=str(error)[-300:])
             else:
                 self.said.discard("planner-load")
-        state = self.memory.get("planner_underfilled")
-        if state is None or state["backlog_hash"] != work["backlog_hash"]:
-            state = self.memory["planner_underfilled"] = underfilled_state(work["backlog_hash"])
+        state = self.memory["planner_underfilled"] = underfilled_state(
+            work["backlog_hash"], self.memory.get("planner_underfilled"))
         if not room:
             state["since"] = None
         elif state["since"] is None:
@@ -1405,8 +1407,13 @@ def planner_requests_only(meta):
     return meta.get("cause") == "request" and not meta.get("includes_results")
 
 
-def underfilled_state(digest):
-    return {"backlog_hash": digest, "wait": PLANNER_UNDERFILLED_S, "since": None}
+def underfilled_state(digest, previous=None):
+    """The wait for this backlog. A changed backlog keeps the start of the count and resets its length."""
+    if previous is None:
+        return {"backlog_hash": digest, "wait": PLANNER_UNDERFILLED_S, "since": None}
+    if previous["backlog_hash"] == digest:
+        return previous
+    return {"backlog_hash": digest, "wait": PLANNER_UNDERFILLED_S, "since": previous["since"]}
 
 
 def planner_decision(memory, work, starved, runs_alive, requested, results, now, room):
@@ -1808,9 +1815,7 @@ def status(as_json):
         load = current_load()
     except (OSError, ValueError) as error:
         sys.exit("dispatch: %s" % error)
-    underfilled = memory.get("planner_underfilled", {})
-    if underfilled.get("backlog_hash") != work["backlog_hash"]:
-        underfilled = underfilled_state(work["backlog_hash"])
+    underfilled = underfilled_state(work["backlog_hash"], memory.get("planner_underfilled"))
     planner = found.get(PLANNER)
     cause = None
     if planner and planner["alive"]:

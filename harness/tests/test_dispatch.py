@@ -8086,6 +8086,91 @@ class PlannerBatchTest(Scratch):
         self.now += 1
         self.assert_plan(self.plan(idle=True), "underfilled")
 
+    def land(self, *lines):
+        Path(self.root, "BACKLOG.md").write_text("".join(line + "\n" for line in lines))
+        self.commit_backlog()
+        self.work = self.dispatcher.next_work()
+
+    def blocked(self):
+        lines = [LINE.replace(ITEM, "Foundation/Waiting%d" % n).replace(" -- ", " after=Foundation/Stuck -- ", 1)
+                 for n in range(3)]
+        self.land(self.stuck, *lines)
+        self.loop.memory["planned_at"] = self.work["backlog_hash"]
+        self.loop.memory["planned_stuck"] = list(self.work["stuck"])
+        return lines
+
+    def test_underfilled_count_survives_landings_that_leave_nothing_runnable(self):
+        first, second, third = self.blocked()
+        self.plan().assert_not_called()
+        start = self.now
+        for offset, left in ((300, (second, third)), (900, (third,)), (1500, ())):
+            self.now = start + offset
+            self.land(self.stuck, *left)
+            self.plan().assert_not_called()
+        self.now = start + 1799
+        self.plan().assert_not_called()
+        self.now = start + 1800
+        meta = self.assert_plan(self.plan(), "underfilled")
+        self.plan(planner_running=True).assert_not_called()
+        self.finish(meta, 0)
+        self.now += 1
+        self.plan().assert_not_called()
+
+    def test_underfilled_landing_sets_a_doubled_wait_back_and_keeps_the_start(self):
+        first, second, third = self.blocked()
+        self.plan().assert_not_called()
+        self.now += 1800
+        self.finish(self.assert_plan(self.plan(), "underfilled"), 0)
+        start = self.now
+        self.now = start + 600
+        self.land(self.stuck, second, third)
+        self.plan().assert_not_called()
+        self.now = start + 1799
+        self.plan().assert_not_called()
+        self.now = start + 1800
+        meta = self.assert_plan(self.plan(), "underfilled")
+        self.assertEqual(meta["underfilled_wait"], 1800)
+
+    def test_underfilled_count_starts_anew_when_a_landing_makes_a_line_runnable(self):
+        self.blocked()
+        self.plan().assert_not_called()
+        self.now += 1000
+        self.land(self.stuck, LINE)
+        self.plan().assert_not_called()
+        self.now += 100
+        self.land(self.stuck)
+        self.plan().assert_not_called()
+        self.now += 1799
+        self.plan().assert_not_called()
+        self.now += 1
+        self.assert_plan(self.plan(), "underfilled")
+
+    def test_underfilled_unchanged_backlog_after_a_refill_doubles_the_wait(self):
+        self.blocked()
+        self.land(self.stuck)
+        self.plan().assert_not_called()
+        self.now += 1800
+        meta = self.assert_plan(self.plan(), "underfilled")
+        self.now += 10
+        self.finish(meta, 0)
+        self.now += 3599
+        self.plan().assert_not_called()
+        self.now += 1
+        self.assertEqual(self.assert_plan(self.plan(), "underfilled")["underfilled_wait"], 3600)
+
+    def test_underfilled_count_starts_anew_when_any_planner_run_ends(self):
+        self.blocked()
+        self.plan().assert_not_called()
+        self.now += 1000
+        request = self.queue({"request": "queue the demo"})
+        meta = self.assert_plan(self.plan(), "request", requests=[request])
+        self.finish(meta, 0)
+        ended = self.now
+        self.now = ended + 1799
+        self.plan().assert_not_called()
+        self.now = ended + 1800
+        self.assert_plan(self.plan(), "underfilled")
+
     def test_underfilled_wait_survives_loop_restart_and_appears_in_status(self):
         d = self.dispatcher
         Path(self.root, "BACKLOG.md").write_text(self.stuck + "\n")
@@ -8664,7 +8749,8 @@ class NightlyHoldTest(Scratch):
             write(planner / "out", "No changes.\n")
 
         finish_planner(start)
-        refill = self.tick(["_planner"], 3599)
+        self.tick([], 1)
+        refill = self.tick(["_planner"], 3598)
         self.assertEqual(refill.call_args.args[1]["cause"], "underfilled")
         finish_planner(refill)
         self.tick(["nightly"], 1)

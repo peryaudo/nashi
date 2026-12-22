@@ -115,8 +115,12 @@ Under ADR-0235, the `underfilled` cause is due after 30 continuous minutes
 of starvation while `tools/load` reports room, with or without live runs.
 A completed underfilled run that leaves the committed backlog unchanged
 restarts the wait at twice its previous duration. Any committed backlog
-change resets the wait to 30 minutes. The dispatcher persists the start and
-duration across restarts, and reports both in text and JSON status.
+change sets the wait back to 30 minutes and keeps its start, so a landing
+that leaves nothing runnable does not delay the run. The count starts anew
+only when something becomes runnable, the room is gone, the dispatcher is
+paused or a planner run has ended. A failure to read the load or the backlog
+also clears the start. The dispatcher persists the start and duration across
+restarts, and reports both in text and JSON status.
 
 A valid planner pause stops new items, nightly runs and varying confirmations.
 Recording, the watch and planner continue. At the deadline
