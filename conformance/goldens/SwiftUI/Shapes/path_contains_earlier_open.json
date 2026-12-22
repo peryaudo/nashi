@@ -1,0 +1,18 @@
+{
+  "probe": "SwiftUI/Shapes/path_contains_earlier_open",
+  "records": [
+    {
+      "key": "winding",
+      "kind": "value",
+      "value": [false, true, false, true]
+    },
+    {
+      "key": "evenOdd",
+      "kind": "value",
+      "value": [false, true, false, true]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "09008337c0d0630e9eb1eb1ae9f52e0f9097a6cc576cf57a17ee32806003f945"
+}
