@@ -32,6 +32,33 @@ made, (90, 220, 40) in all four samples; the target draws the first data.
 | `partial_retained_interlaced` | partial layout with alpha info 3 | alpha info 5 |
 | `partial_retained_png`, `partial_retained_jpeg` | transparent samples where data is missing; the JPEG has a partial image | differing samples; no partial JPEG image |
 
+## PNG and JPEG property inputs without a probe
+
+Open, not verified against the oracle: review findings on
+`CGImageSourceCopyProperties` and `CGImageSourceCopyPropertiesAtIndex`. No golden
+decides these inputs, so what is said of the target comes from the review and the
+memo's Not probed list. Each needs a new probe.
+
+- ProfileName with an embedded profile: the whole dictionary of a JPEG (APP2) and a
+  PNG (`iCCP`), each with sRGB and with Display P3, and of a PNG with `cICP`. The
+  target omits ProfileName for all of these.
+- PNG ProfileName with `gAMA` 1.0, on a gray PNG with `sRGB` and with `gAMA` 0.45455,
+  with `gAMA` 0.45455 and non-sRGB `cHRM`, and on a palette PNG with `gAMA` or `cHRM`
+  alone.
+- DPIWidth, DPIHeight and `{PNG}` for `pHYs` of 2835 and 1000 pixels per meter, zero
+  density, unit 0 with equal values and unit 2; TIFF ResolutionUnit 1, 3 and absent;
+  a PNG whose `pHYs` and `eXIf` resolutions disagree.
+- `{JFIF}` JFIFVersion for JFIF 1.00 and 1.02; `{Exif}` ExifVersion and
+  FlashPixVersion for 0220, 0231 and 0110; Orientation for Exif values 10 and 65535.
+- Whole dictionaries of a JPEG with Make, Model, DateTime, Software, Copyright,
+  ExposureTime, FNumber and UserComment, of a JPEG with a COM segment, and of a PNG
+  with `zTXt`, compressed `iTXt`, a repeated keyword, text after `IDAT` and `tIME`.
+  The target omits the tags and text no golden records, except `zTXt` and compressed
+  `iTXt`, which it reads.
+- Dictionaries of a 4-bit palette PNG; of a gray APNG, an indexed APNG and an APNG
+  with a separate default image; and of a 16-bit PNG, an opaque palette PNG and an
+  APNG with `kCGImageSourceSubsampleFactor` 2.
+
 ## GIF and WebP
 
 GIF and WebP sources open, count and decode (memo U46–U49). Their property dictionaries
