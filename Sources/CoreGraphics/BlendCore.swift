@@ -215,7 +215,7 @@ enum BlendOperation: Int32, CaseIterable {
         return Self.clipped(base + BlendPixel(rgb.x, rgb.y, rgb.z, 0) * overlap, alpha: alpha)
     }
 
-    // The integer-like steps that fit the nonseparable goldens (memo U4): the
+    // The integer-like steps of the nonseparable modes (memo U4): the
     // overlap colors and saturation round to the nearest level, the gamut
     // adjustment rounds up and the overlap term rounds down.
     private func quantizedNonseparable(source: BlendPixel, destination: BlendPixel, base: BlendPixel,
