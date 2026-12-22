@@ -65,29 +65,42 @@ when `CFGetTypeID(number) == CFBooleanGetTypeID()`, and as a JSON number otherwi
 - Since `CFData` is a value type here, a `CFData` passed to `CFGetTypeID` without `as CFTypeRef`
   compiles with Apple's SDK but not on the target. `CoreFoundation/TypesTrial` decides the types.
 
-## Unspecified: confirm with a probe
+## Unspecified, answered by the oracle
 
-Record only comparisons and values, never the numeric type identifiers.
+Each name is a probe of `conformance/probes/CoreFoundation/Basics/`.
 
-- U1. Identifiers: whether `CFBooleanGetTypeID()` and `CFDataGetTypeID()` differ, and whether each equals
-  its own second call.
-- U2. Which numbers count as Boolean: for `kind == CFBooleanGetTypeID()` record `true`, `false`,
-  `NSNumber(value: true)`, `NSNumber(value: false)`, `NSNumber(value: Int8(1))`, `NSNumber(value: Int8(0))`,
-  `NSNumber(value: UInt8(1))`, `NSNumber(value: 1)`, `NSNumber(value: 1.0)`.
-- U3. Booleans that went through containers: a `Bool` and an `Int` in `[String: Any]` read back after
-  `as NSDictionary` and after `as CFDictionary`; `true` and `1` parsed by `JSONSerialization`.
-- U4. Data identifiers: whether `Data`, `NSData` and `NSMutableData`, empty and not, passed as `CFTypeRef`,
-  all answer `CFDataGetTypeID()`; whether a string, a number and a dictionary do not.
-- U5. Length: empty data, 1 byte, 14 and 15 bytes, 10,000 bytes, and a `Data` slice whose `startIndex` is
-  not 0 (length and first byte through the pointer).
-- U6. The pointer of empty data: whether it is nil, for `Data()`, `NSData()` and `NSMutableData()`.
-- U7. The pointer's lifetime and identity, for 1, 14, 15 and 10,000 bytes: whether two calls on one held
-  value give one address; whether the bytes read through the pointer are unchanged after the function that
-  made the call has returned and further data objects have been allocated.
-- U8. An `NSMutableData` passed as `CFData` and then appended to: the length and bytes before and after.
-  Apple's type is a reference; the target's `Data` value is a copy, so a difference is expected.
+- U1. `CFBooleanGetTypeID()` and `CFDataGetTypeID()` each equal their own second call and differ from each
+  other (`type_id_constants`).
+- U2. `true`, `false` and the numbers made from a `Bool` are Boolean; numbers made from `Int8`, `UInt8`,
+  `Int` and `Double` of value 1 or 0 are not (`boolean_swift_literals`, `boolean_nsnumber_bool`,
+  `boolean_byte_numbers`, `boolean_wide_numbers`).
+- U3. A Boolean stays one through `NSDictionary`, `CFDictionary`, JSON parsing and a binary property list,
+  and an integer does not become one (`boolean_after_nsdictionary`, `boolean_after_cfdictionary`,
+  `boolean_json_parsed`, `boolean_property_list_parsed`).
+- U4. `Data`, `NSData` and `NSMutableData`, empty or not, answer `CFDataGetTypeID()`; a string, a number, a
+  Boolean, a dictionary and an array do not (`data_type_id_swift_data`,
+  `data_type_id_foundation_objects`, `data_type_id_other_values`).
+- U5. The length is the number of bytes, also of a slice, whose pointer shows the slice's bytes
+  (`length_empty_and_one`, `length_fourteen_and_fifteen`, `length_ten_thousand`, `length_of_slice`,
+  `length_of_foundation_objects`).
+- U6. The pointer of `Data()` and `NSData()` is nil, that of an empty `NSMutableData` is not
+  (`byte_pointer_of_empty`).
+- U7. Two calls on a held value give one address, and the bytes read later are unchanged
+  (`byte_pointer_same_address`, `byte_pointer_after_return`).
+- U8. A `CFData` made from an `NSMutableData` shows what is appended afterwards
+  (`mutable_data_held_then_appended`).
+
+## The target's answers
+
+- The type numbers are Nashi's own. `CFGetTypeID` tells strings, numbers, Booleans, data, arrays,
+  dictionaries, URLs and attributed strings apart and ends the process for any other object.
+- A data value of no more bytes than the value's own size may hold them inside itself, where no pointer
+  outlives the call. `CFDataGetBytePtr` keeps one copy of each such content for the life of the process;
+  longer data gives the pointer to its storage.
+- `CFData` is a value type: it keeps neither the identity of an `NSMutableData` (U8, U6).
 
 ## Not probed
 
-- A nil argument: the signatures allow writing it, and no source here states what happens.
-- The identifier of an object that is no Core Foundation value.
+- A nil argument: the signatures allow writing it, and no source here states what happens. The target ends
+  the process.
+- The identifier of an object of another class than those above. The target ends the process.
