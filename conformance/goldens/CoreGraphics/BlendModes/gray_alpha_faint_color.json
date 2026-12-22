@@ -1,0 +1,38 @@
+{
+  "probe": "CoreGraphics/BlendModes/gray_alpha_faint_color",
+  "records": [
+    {
+      "key": "destination 50 source 0",
+      "kind": "sample",
+      "value": [0.4, 0.501961]
+    },
+    {
+      "key": "destination 50 source 5",
+      "kind": "sample",
+      "value": [0.384314, 0.980392]
+    },
+    {
+      "key": "destination 50 source 25",
+      "kind": "sample",
+      "value": [0.341176, 0.878431]
+    },
+    {
+      "key": "destination 100 source 0",
+      "kind": "sample",
+      "value": [0.8, 1.0]
+    },
+    {
+      "key": "destination 100 source 5",
+      "kind": "sample",
+      "value": [0.756863, 0.956863]
+    },
+    {
+      "key": "destination 100 source 25",
+      "kind": "sample",
+      "value": [0.596078, 0.756863]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ff2dae9226383180de12bfddc58b8d4500115600472ba207028284cd11ae1ab7"
+}

@@ -1,0 +1,58 @@
+{
+  "probe": "CoreGraphics/BlendModes/gray_alpha_other_grays_hue",
+  "records": [
+    {
+      "key": "destination 50 source 0",
+      "kind": "sample",
+      "value": [0.14902, 0.501961]
+    },
+    {
+      "key": "destination 50 source 5",
+      "kind": "sample",
+      "value": [0.160784, 0.980392]
+    },
+    {
+      "key": "destination 50 source 25",
+      "kind": "sample",
+      "value": [0.215686, 0.878431]
+    },
+    {
+      "key": "destination 50 source 60",
+      "kind": "sample",
+      "value": [0.313725, 0.705882]
+    },
+    {
+      "key": "destination 50 source 100",
+      "kind": "sample",
+      "value": [0.423529, 0.505882]
+    },
+    {
+      "key": "destination 100 source 0",
+      "kind": "sample",
+      "value": [0.301961, 1.0]
+    },
+    {
+      "key": "destination 100 source 5",
+      "kind": "sample",
+      "value": [0.286275, 0.956863]
+    },
+    {
+      "key": "destination 100 source 25",
+      "kind": "sample",
+      "value": [0.223529, 0.756863]
+    },
+    {
+      "key": "destination 100 source 60",
+      "kind": "sample",
+      "value": [0.117647, 0.407843]
+    },
+    {
+      "key": "destination 100 source 100",
+      "kind": "sample",
+      "value": [0.0, 0.011765]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "16b5cae54f8769ed216ab8a2763054865e3e01591a9a084bea019567d3e5f4f2"
+}

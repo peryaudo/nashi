@@ -1,0 +1,38 @@
+{
+  "probe": "CoreGraphics/BlendModes/otter_behind_curtain",
+  "records": [
+    {
+      "key": "destination 40 source 0",
+      "kind": "sample",
+      "value": [0.239216, 0.4]
+    },
+    {
+      "key": "destination 40 source 10",
+      "kind": "sample",
+      "value": [0.219608, 0.964706]
+    },
+    {
+      "key": "destination 40 source 20",
+      "kind": "sample",
+      "value": [0.2, 0.92549]
+    },
+    {
+      "key": "destination 90 source 0",
+      "kind": "sample",
+      "value": [0.541176, 0.901961]
+    },
+    {
+      "key": "destination 90 source 10",
+      "kind": "sample",
+      "value": [0.486275, 0.913725]
+    },
+    {
+      "key": "destination 90 source 20",
+      "kind": "sample",
+      "value": [0.431373, 0.827451]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7e265b955b08a02eaafabe765dc29b1a2d4cbfa0f43978d5ea82b413ad78a77c"
+}
