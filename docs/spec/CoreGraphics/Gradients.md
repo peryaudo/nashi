@@ -1,10 +1,12 @@
 <!-- SPDX-License-Identifier: Apache-2.0 -->
 # CoreGraphics/Gradients
 
-Spec memo for `CGGradient` and the two methods of `CGContext` that paint one (PROMPT.md §7.6
-step 2, a baseline area: nothing under `Sources/`). Documentation statements are own-words
-summaries of the cited pages. Public oracle goldens are recorded for this area, and the answers
-to U1–U34 below cite those observations.
+Spec memo for `CGGradient` and the two methods of `CGContext` that paint one (PROMPT.md §7.6).
+The target implements them in `Sources/CoreGraphics/CGGradient.swift` and
+`GradientDrawing.swift`; what differs is in
+[the known gaps](../../known-gaps/CoreGraphics/Gradients.md). Documentation statements are
+own-words summaries of the cited pages. Public oracle goldens are recorded for this area, and
+the answers to U1–U34 below cite those observations.
 
 ## Sources
 
