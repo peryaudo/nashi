@@ -158,3 +158,5 @@ show so far.
 - Review finding open, not verified against the oracle: `Sources/ImageIO/ImageIO.swift`:142: CGImageSourceUpdateData: a JPEG source first fed 5 to 23 bytes and then the whole file with final true: type, count, statuses, primary image index and image.
 - Review finding open, not verified against the oracle: `Sources/ImageIO/Thumbnail.swift`:46: CGImageSourceCreateThumbnailAtIndex with kCGImageSourceThumbnailMaxPixelSize given as Int32, Int64 or UInt.
 - Review finding open, not verified against the oracle: `Sources/CoreGraphics/ImageDrawing.swift`:322: CGContext.draw of a CGImage made over a direct data provider whose callbacks supply no bytes.
+- Review finding open, not verified against the oracle: `Sources/ImageIO/Thumbnail.swift`:67: CGImageSourceCreateThumbnailAtIndex on a CMYK JPEG with no options and with Always and a maximum below the size.
+- Review finding open, not verified against the oracle: `Sources/ImageIO/Incremental.swift`:49: A partial image from CGImageSourceCreateImageAtIndex read after CGImageSourceUpdateData supplies different data of the same length as before.
