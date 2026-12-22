@@ -3640,7 +3640,11 @@ private struct NavigationScreenIdentity: Hashable {
     override init(frame: CGRect) {
         super.init(frame: frame)
         isHidden = true
-        button.addSubview(UIImageView(frame: CGRect(x: CGFloat(34) / 3, y: CGFloat(35) / 3, width: CGFloat(67) / 3, height: 21)))
+        // The recorded image has its layer position at half its size but its frame elsewhere (memo P5).
+        let image = UIImageView(frame: .zero)
+        image.layer.anchorPoint = CGPoint(x: -CGFloat(1) / 134, y: -CGFloat(1) / 18)
+        image.frame = CGRect(x: CGFloat(34) / 3, y: CGFloat(35) / 3, width: CGFloat(67) / 3, height: 21)
+        button.addSubview(image)
         addSubview(button)
     }
 

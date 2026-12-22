@@ -726,9 +726,14 @@ UIApplicationMain(CommandLine.argc, CommandLine.unsafeArgv, nil, NSStringFromCla
             def rounded(node):
                 return [round(value, 1) for value in node["rootFrame"]]
 
+            hidden_images = []
+
             def observe():
                 tree = command("tree")
                 all_nodes = list(nodes(tree))
+                hidden_images[:] = [
+                    [round(value, 3) for value in node["frame"] + node["layer"]["position"]]
+                    for node, _ in all_nodes if node["class"] == "UIImageView" and rounded(node) == hidden_image]
                 rows = [(rounded(node), shown > 0) for node, shown in all_nodes
                         if node["class"] == "UIView" and node["backgroundColor"] == [1.0, 1.0, 1.0, 1.0]
                         and round(node["rootFrame"][2]) == 370]
@@ -763,6 +768,8 @@ UIApplicationMain(CommandLine.argc, CommandLine.unsafeArgv, nil, NSStringFromCla
                 self.assertEqual(framed(every, hidden_bar), [("<private>", True, True)])
                 self.assertEqual(framed(every, hidden_button), [("UIView", False, False)])
                 self.assertEqual(framed(every, hidden_image), [("UIImageView", False, False)])
+                # Its frame, then its layer position, which is not the frame's centre.
+                self.assertEqual(hidden_images, [[11.333, 11.667, 22.333, 21.0, 11.167, 10.5]])
                 self.assertEqual(framed(every, selection_bar), [("UIView", False, False)] * 2)
                 self.assertEqual(framed(every, selection_knob), [("UIView", False, False)] * 2)
                 self.assertEqual(framed(every, [round(caret + 1, 1), 517.0, 0.0, 0.0]),

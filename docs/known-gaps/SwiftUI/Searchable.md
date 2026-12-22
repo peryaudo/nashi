@@ -12,8 +12,7 @@ The target applies P1–P6 of the memo. `tools/app-scenario clean-architecture-s
 - Text widths of the replacement font: the insertion point is at x 118 and the anchor below it at x 119; the recording has 115.333 and 116.333.
 - The vertical scroll indicator of the hidden track: the recording has it 229 points high at y 237, the target 7 points at y 459. Neither the goldens nor the one recorded
   tree give the rule for its length under a presented search, so the resting rule is kept. A recording of presented search with lists of several lengths would settle it.
-- The image of the hidden button below the screen (P5) has layer position (11.167, 10.5) in the recording, against a frame at (11.333, 11.667); the target's position is
-  the frame's centre. What that image draws is unknown; the target shows no image there.
+- What the image of the hidden button below the screen (P5) draws is unknown; the target shows no image there.
 - The `accessibility` entries the comparison names for the overlay controls.
 - The overlay controls, which already differ in the step `launch`. The keyboard also moves them in the recording (by 301 points: the safe area's bottom becomes the
   keyboard's 335 points). The target has no keyboard safe area for content, here or for any other focused field, so their positions differ by that shift as well.
