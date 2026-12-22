@@ -1,0 +1,86 @@
+{
+  "probe": "CoreGraphics/CGPath/bounds_cubic_raised_quadratic_negated",
+  "records": [
+    {
+      "key": "elements",
+      "kind": "value",
+      "value": [
+        {
+          "bits": [
+            ["c010000000000000", "c010000000000000"]
+          ],
+          "points": [
+            [-4.0, -4.0]
+          ],
+          "type": "moveToPoint"
+        },
+        {
+          "bits": [
+            ["c070a00000000000", "c070a00000000000"],
+            ["c070b55555555555", "c070b55555555555"],
+            ["c020000000000000", "c020000000000000"]
+          ],
+          "points": [
+            [-266.0, -266.0],
+            [-267.333333, -267.333333],
+            [-8.0, -8.0]
+          ],
+          "type": "addCurveToPoint"
+        }
+      ]
+    },
+    {
+      "key": "empty",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "current",
+      "kind": "value",
+      "value": [-8.0, -8.0]
+    },
+    {
+      "key": "controlBox",
+      "kind": "value",
+      "value": [-267.333333, -267.333333, 263.333333, 263.333333]
+    },
+    {
+      "key": "controlBoxNull",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "controlBoxInfinite",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "controlBoxBits",
+      "kind": "value",
+      "value": ["c070b55555555555", "c070b55555555555", "4070755555555555", "4070755555555555"]
+    },
+    {
+      "key": "pathBox",
+      "kind": "value",
+      "value": [-201.505115, -201.505115, 197.505115, 197.505115]
+    },
+    {
+      "key": "pathBoxNull",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "pathBoxInfinite",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "pathBoxBits",
+      "kind": "value",
+      "value": ["c0693029e71ec5ba", "c0693029e71ec5ba", "4068b029e71ec5ba", "4068b029e71ec5ba"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "3b53ba7b44b953637d60ecb6d6bcf15ffc6c839fa26ac9bbcdc99f0644d0ba72"
+}

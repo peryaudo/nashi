@@ -1,0 +1,86 @@
+{
+  "probe": "CoreGraphics/CGPath/bounds_cubic_raised_quadratic",
+  "records": [
+    {
+      "key": "elements",
+      "kind": "value",
+      "value": [
+        {
+          "bits": [
+            ["4010000000000000", "4010000000000000"]
+          ],
+          "points": [
+            [4.0, 4.0]
+          ],
+          "type": "moveToPoint"
+        },
+        {
+          "bits": [
+            ["4070a00000000000", "4070a00000000000"],
+            ["4070b55555555555", "4070b55555555555"],
+            ["4020000000000000", "4020000000000000"]
+          ],
+          "points": [
+            [266.0, 266.0],
+            [267.333333, 267.333333],
+            [8.0, 8.0]
+          ],
+          "type": "addCurveToPoint"
+        }
+      ]
+    },
+    {
+      "key": "empty",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "current",
+      "kind": "value",
+      "value": [8.0, 8.0]
+    },
+    {
+      "key": "controlBox",
+      "kind": "value",
+      "value": [4.0, 4.0, 263.333333, 263.333333]
+    },
+    {
+      "key": "controlBoxNull",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "controlBoxInfinite",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "controlBoxBits",
+      "kind": "value",
+      "value": ["4010000000000000", "4010000000000000", "4070755555555555", "4070755555555555"]
+    },
+    {
+      "key": "pathBox",
+      "kind": "value",
+      "value": [4.0, 4.0, 197.505115, 197.505115]
+    },
+    {
+      "key": "pathBoxNull",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "pathBoxInfinite",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "pathBoxBits",
+      "kind": "value",
+      "value": ["4010000000000000", "4010000000000000", "4068b029e71ec5ba", "4068b029e71ec5ba"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1794bd89d8437692401b0405cb6fa33b7a999de7a32ea81131b1b3639adb755f"
+}
