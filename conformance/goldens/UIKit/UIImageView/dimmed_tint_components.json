@@ -1,0 +1,38 @@
+{
+  "probe": "UIKit/UIImageView/dimmed_tint_components",
+  "records": [
+    {
+      "key": "red_rgba",
+      "kind": "value",
+      "value": [0.509031, 0.509031, 0.509031, 0.8]
+    },
+    {
+      "key": "green_rgba",
+      "kind": "value",
+      "value": [0.863387, 0.863387, 0.863387, 0.8]
+    },
+    {
+      "key": "blue_rgba",
+      "kind": "value",
+      "value": [0.273079, 0.273079, 0.273079, 0.8]
+    },
+    {
+      "key": "white_rgba",
+      "kind": "value",
+      "value": [1.0, 1.0, 1.0, 0.8]
+    },
+    {
+      "key": "black_rgba",
+      "kind": "value",
+      "value": [0.0, 0.0, 0.0, 0.8]
+    },
+    {
+      "key": "mixed_rgba",
+      "kind": "value",
+      "value": [0.60908, 0.60908, 0.60908, 0.8]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "48095f99ff6a09df4668af7fad2e949772b3ae02ea43441907fc6f45abd7eea6"
+}
