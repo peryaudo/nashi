@@ -1,0 +1,99 @@
+{
+  "probe": "SwiftUI/SystemFont/saffron_otter_winter_basin",
+  "records": [
+    {
+      "key": "ownFrames",
+      "kind": "geometry",
+      "value": {
+        "first": [16.0, 146.166667, 31.666667, 20.333333],
+        "textHeader": [16.0, 94.0, 180.333333, 26.333333]
+      }
+    },
+    {
+      "key": "ownTextHeaderInk",
+      "kind": "geometry",
+      "value": [17.666667, 99.0, 177.0, 20.0]
+    },
+    {
+      "key": "ownTextHeaderColors",
+      "kind": "sample",
+      "value": [
+        [0.0, 0.533333, 1.0, 1.0],
+        [1.0, 1.0, 1.0, 1.0]
+      ]
+    },
+    {
+      "key": "listFontFrames",
+      "kind": "geometry",
+      "value": {
+        "first": [16.0, 145.333333, 40.0, 26.333333],
+        "second": [16.0, 270.0, 39.333333, 26.333333],
+        "textHeader": [16.0, 218.666667, 180.333333, 26.333333]
+      }
+    },
+    {
+      "key": "listFontStringHeaderInk",
+      "kind": "geometry",
+      "value": [17.666667, 99.0, 177.0, 20.0]
+    },
+    {
+      "key": "listFontStringHeaderColors",
+      "kind": "sample",
+      "value": [
+        [0.541176, 0.541176, 0.556863, 1.0],
+        [1.0, 1.0, 1.0, 1.0]
+      ]
+    },
+    {
+      "key": "listFontTextHeaderInk",
+      "kind": "geometry",
+      "value": [17.666667, 223.666667, 177.0, 20.0]
+    },
+    {
+      "key": "listFontTextHeaderColors",
+      "kind": "sample",
+      "value": [
+        [0.541176, 0.541176, 0.556863, 1.0],
+        [1.0, 1.0, 1.0, 1.0]
+      ]
+    },
+    {
+      "key": "listColorFrames",
+      "kind": "geometry",
+      "value": {
+        "first": [16.0, 140.166667, 31.666667, 20.333333],
+        "second": [16.0, 254.5, 31.333333, 20.333333],
+        "textHeader": [16.0, 208.333333, 151.333333, 20.333333]
+      }
+    },
+    {
+      "key": "listColorStringHeaderInk",
+      "kind": "geometry",
+      "value": [17.333333, 97.333333, 149.0, 16.333333]
+    },
+    {
+      "key": "listColorStringHeaderColors",
+      "kind": "sample",
+      "value": [
+        [0.0, 0.533333, 1.0, 1.0],
+        [1.0, 1.0, 1.0, 1.0]
+      ]
+    },
+    {
+      "key": "listColorTextHeaderInk",
+      "kind": "geometry",
+      "value": [17.333333, 211.666667, 149.0, 16.333333]
+    },
+    {
+      "key": "listColorTextHeaderColors",
+      "kind": "sample",
+      "value": [
+        [0.0, 0.533333, 1.0, 1.0],
+        [1.0, 1.0, 1.0, 1.0]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f0bf6a24a75799b08467dd5233186a8abea07c0598628900bf289949b007a25e"
+}

@@ -1,0 +1,154 @@
+{
+  "probe": "SwiftUI/SystemFont/list_header_font_plain",
+  "records": [
+    {
+      "key": "lightFrames",
+      "kind": "geometry",
+      "value": {
+        "body": [16.0, 140.166667, 145.666667, 20.333333],
+        "footnote": [16.0, 298.5, 116.0, 15.666667],
+        "headline": [16.0, 192.166667, 152.333333, 20.333333],
+        "last": [16.0, 618.5, 32.666667, 20.333333],
+        "regular13": [16.0, 454.5, 116.0, 15.666667],
+        "regular17": [16.0, 348.166667, 145.666667, 20.333333],
+        "semibold13": [16.0, 506.5, 121.333333, 15.666667],
+        "semibold17": [16.0, 400.166667, 152.333333, 20.333333],
+        "subheadline": [16.0, 245.333333, 131.333333, 18.0],
+        "textHeader": [16.0, 572.333333, 152.333333, 20.333333]
+      }
+    },
+    {
+      "key": "lightStringHeaderInk",
+      "kind": "geometry",
+      "value": [17.333333, 97.333333, 150.0, 16.333333]
+    },
+    {
+      "key": "lightStringHeaderColors",
+      "kind": "sample",
+      "value": [
+        [0.541176, 0.541176, 0.556863, 1.0],
+        [1.0, 1.0, 1.0, 1.0]
+      ]
+    },
+    {
+      "key": "lightTextHeaderInk",
+      "kind": "geometry",
+      "value": [17.333333, 575.666667, 150.0, 16.333333]
+    },
+    {
+      "key": "lightTextHeaderColors",
+      "kind": "sample",
+      "value": [
+        [0.541176, 0.541176, 0.556863, 1.0],
+        [1.0, 1.0, 1.0, 1.0]
+      ]
+    },
+    {
+      "key": "lightbodyInk",
+      "kind": "geometry",
+      "value": [17.333333, 144.0, 143.0, 16.0]
+    },
+    {
+      "key": "lightbodyColors",
+      "kind": "sample",
+      "value": [
+        [0.0, 0.0, 0.0, 1.0],
+        [1.0, 1.0, 1.0, 1.0]
+      ]
+    },
+    {
+      "key": "lightheadlineInk",
+      "kind": "geometry",
+      "value": [17.333333, 195.666667, 150.0, 16.333333]
+    },
+    {
+      "key": "lightheadlineColors",
+      "kind": "sample",
+      "value": [
+        [0.0, 0.0, 0.0, 1.0],
+        [1.0, 1.0, 1.0, 1.0]
+      ]
+    },
+    {
+      "key": "lightsubheadlineInk",
+      "kind": "geometry",
+      "value": [17.333333, 248.333333, 128.666667, 14.333333]
+    },
+    {
+      "key": "lightsubheadlineColors",
+      "kind": "sample",
+      "value": [
+        [0.0, 0.0, 0.0, 1.0],
+        [1.0, 1.0, 1.0, 1.0]
+      ]
+    },
+    {
+      "key": "lightfootnoteInk",
+      "kind": "geometry",
+      "value": [17.0, 301.333333, 114.0, 12.333333]
+    },
+    {
+      "key": "lightfootnoteColors",
+      "kind": "sample",
+      "value": [
+        [0.0, 0.0, 0.0, 1.0],
+        [1.0, 1.0, 1.0, 1.0]
+      ]
+    },
+    {
+      "key": "lightregular17Ink",
+      "kind": "geometry",
+      "value": [17.333333, 352.0, 143.0, 16.0]
+    },
+    {
+      "key": "lightregular17Colors",
+      "kind": "sample",
+      "value": [
+        [0.0, 0.0, 0.0, 1.0],
+        [1.0, 1.0, 1.0, 1.0]
+      ]
+    },
+    {
+      "key": "lightsemibold17Ink",
+      "kind": "geometry",
+      "value": [17.333333, 403.666667, 150.0, 16.333333]
+    },
+    {
+      "key": "lightsemibold17Colors",
+      "kind": "sample",
+      "value": [
+        [0.0, 0.0, 0.0, 1.0],
+        [1.0, 1.0, 1.0, 1.0]
+      ]
+    },
+    {
+      "key": "lightregular13Ink",
+      "kind": "geometry",
+      "value": [17.0, 457.333333, 114.0, 12.333333]
+    },
+    {
+      "key": "lightregular13Colors",
+      "kind": "sample",
+      "value": [
+        [0.0, 0.0, 0.0, 1.0],
+        [1.0, 1.0, 1.0, 1.0]
+      ]
+    },
+    {
+      "key": "lightsemibold13Ink",
+      "kind": "geometry",
+      "value": [17.0, 509.0, 119.0, 12.666667]
+    },
+    {
+      "key": "lightsemibold13Colors",
+      "kind": "sample",
+      "value": [
+        [0.0, 0.0, 0.0, 1.0],
+        [1.0, 1.0, 1.0, 1.0]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "6a12ba7b5ff9072bf01dd54d3cfb3edfe68abf3a80c990ba5238eb2dc6f89341"
+}

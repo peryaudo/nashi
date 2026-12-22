@@ -1,0 +1,73 @@
+{
+  "probe": "SwiftUI/SystemFont/list_header_color_inset_grouped_dark",
+  "records": [
+    {
+      "key": "darkFrames",
+      "kind": "geometry",
+      "value": {
+        "first": [32.0, 118.166667, 31.666667, 20.333333],
+        "fourth": [32.0, 447.833333, 34.666667, 20.333333],
+        "primaryHeader": [32.0, 291.666667, 97.333333, 20.333333],
+        "second": [32.0, 228.166667, 31.333333, 20.333333],
+        "secondaryHeader": [32.0, 401.666667, 97.333333, 20.333333],
+        "textHeader": [32.0, 182.0, 97.333333, 20.333333],
+        "third": [32.0, 337.833333, 44.333333, 20.333333]
+      }
+    },
+    {
+      "key": "darkStringHeaderInk",
+      "kind": "geometry",
+      "value": [33.333333, 75.666667, 95.0, 15.666667]
+    },
+    {
+      "key": "darkStringHeaderColors",
+      "kind": "sample",
+      "value": [
+        [0.552941, 0.552941, 0.576471, 1.0],
+        [0.0, 0.0, 0.0, 1.0]
+      ]
+    },
+    {
+      "key": "darkTextHeaderInk",
+      "kind": "geometry",
+      "value": [33.333333, 185.666667, 95.0, 15.666667]
+    },
+    {
+      "key": "darkTextHeaderColors",
+      "kind": "sample",
+      "value": [
+        [0.552941, 0.552941, 0.576471, 1.0],
+        [0.0, 0.0, 0.0, 1.0]
+      ]
+    },
+    {
+      "key": "darkPrimaryHeaderInk",
+      "kind": "geometry",
+      "value": [33.333333, 295.333333, 95.0, 15.666667]
+    },
+    {
+      "key": "darkPrimaryHeaderColors",
+      "kind": "sample",
+      "value": [
+        [0.552941, 0.552941, 0.576471, 1.0],
+        [0.0, 0.0, 0.0, 1.0]
+      ]
+    },
+    {
+      "key": "darkSecondaryHeaderInk",
+      "kind": "geometry",
+      "value": [33.333333, 405.333333, 94.666667, 15.666667]
+    },
+    {
+      "key": "darkSecondaryHeaderColors",
+      "kind": "sample",
+      "value": [
+        [0.278431, 0.278431, 0.290196, 1.0],
+        [0.0, 0.0, 0.0, 1.0]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "92142f2393ed50d0bbf0515d920de2caadf6c77bcb613a14cdd4774e2f454d28"
+}

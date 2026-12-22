@@ -1,0 +1,73 @@
+{
+  "probe": "SwiftUI/SystemFont/list_header_color_plain_light",
+  "records": [
+    {
+      "key": "lightFrames",
+      "kind": "geometry",
+      "value": {
+        "first": [16.0, 140.166667, 31.666667, 20.333333],
+        "fourth": [16.0, 483.166667, 34.666667, 20.333333],
+        "primaryHeader": [16.0, 322.666667, 97.333333, 20.333333],
+        "second": [16.0, 254.5, 31.333333, 20.333333],
+        "secondaryHeader": [16.0, 437.0, 97.333333, 20.333333],
+        "textHeader": [16.0, 208.333333, 97.333333, 20.333333],
+        "third": [16.0, 368.833333, 44.333333, 20.333333]
+      }
+    },
+    {
+      "key": "lightStringHeaderInk",
+      "kind": "geometry",
+      "value": [17.333333, 97.666667, 95.0, 15.666667]
+    },
+    {
+      "key": "lightStringHeaderColors",
+      "kind": "sample",
+      "value": [
+        [0.541176, 0.541176, 0.556863, 1.0],
+        [1.0, 1.0, 1.0, 1.0]
+      ]
+    },
+    {
+      "key": "lightTextHeaderInk",
+      "kind": "geometry",
+      "value": [17.333333, 212.0, 95.0, 15.666667]
+    },
+    {
+      "key": "lightTextHeaderColors",
+      "kind": "sample",
+      "value": [
+        [0.541176, 0.541176, 0.556863, 1.0],
+        [1.0, 1.0, 1.0, 1.0]
+      ]
+    },
+    {
+      "key": "lightPrimaryHeaderInk",
+      "kind": "geometry",
+      "value": [17.333333, 326.333333, 95.0, 15.666667]
+    },
+    {
+      "key": "lightPrimaryHeaderColors",
+      "kind": "sample",
+      "value": [
+        [0.541176, 0.541176, 0.556863, 1.0],
+        [1.0, 1.0, 1.0, 1.0]
+      ]
+    },
+    {
+      "key": "lightSecondaryHeaderInk",
+      "kind": "geometry",
+      "value": [17.666667, 440.666667, 94.333333, 15.666667]
+    },
+    {
+      "key": "lightSecondaryHeaderColors",
+      "kind": "sample",
+      "value": [
+        [0.768627, 0.768627, 0.776471, 1.0],
+        [1.0, 1.0, 1.0, 1.0]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e4cb2608b22402670b9b8435aff1be29b754f7af7e5bffad44bdf3de219a66d9"
+}

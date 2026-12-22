@@ -1,0 +1,73 @@
+{
+  "probe": "SwiftUI/SystemFont/list_header_color_plain_dark",
+  "records": [
+    {
+      "key": "darkFrames",
+      "kind": "geometry",
+      "value": {
+        "first": [16.0, 140.166667, 31.666667, 20.333333],
+        "fourth": [16.0, 483.166667, 34.666667, 20.333333],
+        "primaryHeader": [16.0, 322.666667, 97.333333, 20.333333],
+        "second": [16.0, 254.5, 31.333333, 20.333333],
+        "secondaryHeader": [16.0, 437.0, 97.333333, 20.333333],
+        "textHeader": [16.0, 208.333333, 97.333333, 20.333333],
+        "third": [16.0, 368.833333, 44.333333, 20.333333]
+      }
+    },
+    {
+      "key": "darkStringHeaderInk",
+      "kind": "geometry",
+      "value": [17.333333, 97.666667, 95.0, 15.666667]
+    },
+    {
+      "key": "darkStringHeaderColors",
+      "kind": "sample",
+      "value": [
+        [0.552941, 0.552941, 0.576471, 1.0],
+        [0.0, 0.0, 0.0, 1.0]
+      ]
+    },
+    {
+      "key": "darkTextHeaderInk",
+      "kind": "geometry",
+      "value": [17.333333, 212.0, 95.0, 15.666667]
+    },
+    {
+      "key": "darkTextHeaderColors",
+      "kind": "sample",
+      "value": [
+        [0.552941, 0.552941, 0.576471, 1.0],
+        [0.0, 0.0, 0.0, 1.0]
+      ]
+    },
+    {
+      "key": "darkPrimaryHeaderInk",
+      "kind": "geometry",
+      "value": [17.333333, 326.333333, 95.0, 15.666667]
+    },
+    {
+      "key": "darkPrimaryHeaderColors",
+      "kind": "sample",
+      "value": [
+        [0.552941, 0.552941, 0.576471, 1.0],
+        [0.0, 0.0, 0.0, 1.0]
+      ]
+    },
+    {
+      "key": "darkSecondaryHeaderInk",
+      "kind": "geometry",
+      "value": [17.333333, 440.666667, 94.666667, 15.666667]
+    },
+    {
+      "key": "darkSecondaryHeaderColors",
+      "kind": "sample",
+      "value": [
+        [0.278431, 0.278431, 0.290196, 1.0],
+        [0.0, 0.0, 0.0, 1.0]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "cd74bb69ca0ec8a70b5df3ea46f3359289f304609dd6d49490457ec373c399b6"
+}

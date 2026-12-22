@@ -1,0 +1,99 @@
+{
+  "probe": "SwiftUI/SystemFont/list_header_settings_inset_grouped",
+  "records": [
+    {
+      "key": "ownFrames",
+      "kind": "geometry",
+      "value": {
+        "first": [32.0, 131.5, 31.666667, 20.333333],
+        "textHeader": [32.0, 72.0, 188.666667, 33.666667]
+      }
+    },
+    {
+      "key": "ownTextHeaderInk",
+      "kind": "geometry",
+      "value": [34.0, 79.0, 184.333333, 24.666667]
+    },
+    {
+      "key": "ownTextHeaderColors",
+      "kind": "sample",
+      "value": [
+        [1.0, 0.219608, 0.235294, 1.0],
+        [0.94902, 0.94902, 0.968627, 1.0]
+      ]
+    },
+    {
+      "key": "listFontFrames",
+      "kind": "geometry",
+      "value": {
+        "first": [32.0, 130.666667, 51.0, 33.666667],
+        "second": [32.0, 265.333333, 49.666667, 33.666667],
+        "textHeader": [32.0, 206.666667, 188.666667, 33.666667]
+      }
+    },
+    {
+      "key": "listFontStringHeaderInk",
+      "kind": "geometry",
+      "value": [34.0, 79.0, 184.333333, 24.666667]
+    },
+    {
+      "key": "listFontStringHeaderColors",
+      "kind": "sample",
+      "value": [
+        [0.521569, 0.521569, 0.545098, 1.0],
+        [0.94902, 0.94902, 0.968627, 1.0]
+      ]
+    },
+    {
+      "key": "listFontTextHeaderInk",
+      "kind": "geometry",
+      "value": [34.0, 213.666667, 184.333333, 24.666667]
+    },
+    {
+      "key": "listFontTextHeaderColors",
+      "kind": "sample",
+      "value": [
+        [0.521569, 0.521569, 0.545098, 1.0],
+        [0.94902, 0.94902, 0.968627, 1.0]
+      ]
+    },
+    {
+      "key": "listColorFrames",
+      "kind": "geometry",
+      "value": {
+        "first": [32.0, 118.166667, 31.666667, 20.333333],
+        "second": [32.0, 228.166667, 31.333333, 20.333333],
+        "textHeader": [32.0, 182.0, 124.333333, 20.333333]
+      }
+    },
+    {
+      "key": "listColorStringHeaderInk",
+      "kind": "geometry",
+      "value": [33.333333, 75.333333, 122.0, 16.333333]
+    },
+    {
+      "key": "listColorStringHeaderColors",
+      "kind": "sample",
+      "value": [
+        [1.0, 0.219608, 0.235294, 1.0],
+        [0.94902, 0.94902, 0.968627, 1.0]
+      ]
+    },
+    {
+      "key": "listColorTextHeaderInk",
+      "kind": "geometry",
+      "value": [33.333333, 185.333333, 122.0, 16.333333]
+    },
+    {
+      "key": "listColorTextHeaderColors",
+      "kind": "sample",
+      "value": [
+        [1.0, 0.219608, 0.235294, 1.0],
+        [0.94902, 0.94902, 0.968627, 1.0]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "9a8183d29373d579c305945e1d4c5240ea5dc88d233dc3b46f3715b8ce7d0fbf"
+}

@@ -1,0 +1,73 @@
+{
+  "probe": "SwiftUI/SystemFont/list_header_color_inset_grouped_light",
+  "records": [
+    {
+      "key": "lightFrames",
+      "kind": "geometry",
+      "value": {
+        "first": [32.0, 118.166667, 31.666667, 20.333333],
+        "fourth": [32.0, 447.833333, 34.666667, 20.333333],
+        "primaryHeader": [32.0, 291.666667, 97.333333, 20.333333],
+        "second": [32.0, 228.166667, 31.333333, 20.333333],
+        "secondaryHeader": [32.0, 401.666667, 97.333333, 20.333333],
+        "textHeader": [32.0, 182.0, 97.333333, 20.333333],
+        "third": [32.0, 337.833333, 44.333333, 20.333333]
+      }
+    },
+    {
+      "key": "lightStringHeaderInk",
+      "kind": "geometry",
+      "value": [33.333333, 75.666667, 95.0, 15.666667]
+    },
+    {
+      "key": "lightStringHeaderColors",
+      "kind": "sample",
+      "value": [
+        [0.521569, 0.521569, 0.545098, 1.0],
+        [0.94902, 0.94902, 0.968627, 1.0]
+      ]
+    },
+    {
+      "key": "lightTextHeaderInk",
+      "kind": "geometry",
+      "value": [33.333333, 185.666667, 95.0, 15.666667]
+    },
+    {
+      "key": "lightTextHeaderColors",
+      "kind": "sample",
+      "value": [
+        [0.521569, 0.521569, 0.545098, 1.0],
+        [0.94902, 0.94902, 0.968627, 1.0]
+      ]
+    },
+    {
+      "key": "lightPrimaryHeaderInk",
+      "kind": "geometry",
+      "value": [33.333333, 295.333333, 95.0, 15.666667]
+    },
+    {
+      "key": "lightPrimaryHeaderColors",
+      "kind": "sample",
+      "value": [
+        [0.521569, 0.521569, 0.545098, 1.0],
+        [0.94902, 0.94902, 0.968627, 1.0]
+      ]
+    },
+    {
+      "key": "lightSecondaryHeaderInk",
+      "kind": "geometry",
+      "value": [33.666667, 405.333333, 94.333333, 15.666667]
+    },
+    {
+      "key": "lightSecondaryHeaderColors",
+      "kind": "sample",
+      "value": [
+        [0.733333, 0.733333, 0.756863, 1.0],
+        [0.94902, 0.94902, 0.968627, 1.0]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "9ea0338a300e3855efb0cbedf43ffb9e036972259ce269b90419b9e335826e03"
+}
