@@ -511,9 +511,14 @@ The simulator contradicts a developer's report on Apple's forums
 bytes are held for every type but JSON. Nashi holds the cases held above until 512 bytes or the
 advertised length have arrived, and passes any other declared type on as it arrives.
 
-Not probed: 512 bytes of an image type without the end, and a response that is not an
-`HTTPURLResponse` (1 byte and 512 bytes, with a `mimeType` of `application/octet-stream` and of
-`text/plain`), which Nashi treats as a body without the header.
+Awaiting an oracle answer: `delegate_data_plain_response` sends 1 byte and, separately, 512 bytes
+of a response that is not an `HTTPURLResponse`, with a `mimeType` of `application/octet-stream` and
+of `text/plain`, and 512 bytes of an `HTTPURLResponse` typed `image/png`, with 1 byte of an
+`application/octet-stream` `HTTPURLResponse` as a control. Nashi treats a non-HTTP response as a
+body without the header, whatever its `mimeType`; that is not confirmed until the answer.
+
+Not probed: other `mimeType` values of a non-HTTP response, and 512 bytes of an image type other
+than PNG.
 
 ## Not probed
 
