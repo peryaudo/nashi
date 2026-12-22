@@ -89,8 +89,9 @@ TEST_FONTS = [os.path.join(os.path.dirname(os.path.dirname(os.path.dirname(os.pa
 MAX_BUILD_LOG = 64 * 1024 * 1024
 # What one run may spend on finding the probes that do not compile: builds asked for, and seconds
 # from the first of them until another may be asked for (README.md, "What a run does": the
-# seconds of the parts that were built at the first asking are not counted).
-MAX_BUILDS = 200
+# seconds of the parts that were built at the first asking are not counted). The full run takes one
+# build for each of its parts, 163 on 2026-12-22, before any that finds a probe.
+MAX_BUILDS = 400
 MAX_BUILD_SECONDS = 3600.0
 FIRST_FROM = 25
 # How often a build that was ended is asked for again, each time with fewer CPUs for its jobs.

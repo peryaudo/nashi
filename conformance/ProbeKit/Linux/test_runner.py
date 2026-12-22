@@ -1098,7 +1098,7 @@ class Build(RunnerCase):
         # Builds at 0, 100, and 200 seconds; at 300 none is asked for.
         self.assertEqual((stop.status, stop.message), (runner.FAILED, (
             "the build still fails after 3 builds in 300 seconds, with 3 of the 8 probes left out so far because they do not "
-            "compile; one run asks for at most 200 builds and for none after 250 seconds. The probes found are kept, so the "
+            "compile; one run asks for at most 400 builds and for none after 250 seconds. The probes found are kept, so the "
             "next run goes on from them; when that many probes do not compile, look for a cause they share\nFirst failing build:\n"
             "conformance/probes/Mod/Area/broken00.swift:2:5: error: cannot find 'missingAPI' in scope")))
         self.assertEqual(len(self.tree.gateway_calls()), 3)
@@ -1131,9 +1131,9 @@ class Build(RunnerCase):
         self.assertEqual(self.excluded(), ["Mod/Area/p2", "Mod/Area/p5"])
 
     def test_the_budget_of_a_run_is_what_the_readme_states(self):
-        self.assertEqual((runner.Runner.max_builds, runner.Runner.max_build_seconds), (200, 3600.0))
+        self.assertEqual((runner.Runner.max_builds, runner.Runner.max_build_seconds), (400, 3600.0))
         with open(os.path.join(HERE, "README.md")) as f:
-            self.assertIn("One run asks for at most 200 builds, counting those of the search by halving, and for none once\n"
+            self.assertIn("One run asks for at most 400 builds, counting those of the search by halving, and for none once\n"
                           "3600 seconds have passed since it asked for the first; a build already asked for is waited for.", f.read())
 
     def test_the_tests_of_the_judges_cannot_build_through_the_real_gateway(self):

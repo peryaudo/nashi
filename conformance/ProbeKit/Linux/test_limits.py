@@ -681,7 +681,7 @@ class Parts(LimitsCase):
         os.unlink(self.tree.path(".build", "conform", "conformance", "holdout", "excluded.json"))
         times = iter((0.0, 100000.0, 100100.0, 100251.0))
         stop, printed, calls = self.run_once({"max_build_seconds": 250, "clock": lambda: next(times)})
-        self.assertEqual((stop.status, stop.message, len(calls)), (runner.FAILED, self.STILL % ("the build still fails", 3, 251, 2, 200, 250) +
+        self.assertEqual((stop.status, stop.message, len(calls)), (runner.FAILED, self.STILL % ("the build still fails", 3, 251, 2, 400, 250) +
                           "\nFirst failing build:\nconformance/probes/Beta/One/e.swift:2:5: error: cannot find 'missingAPI' in scope", 3))
 
     def test_once_a_build_has_failed_the_seconds_run_on_through_the_parts_after_it(self):
@@ -694,7 +694,7 @@ class Parts(LimitsCase):
         self.tree.mode("gateway", "first-error")
         times = iter((0.0, 10.0, 20.0, 100000.0, 100010.0))
         stop, printed, calls = self.run_once({"max_build_seconds": 250, "clock": lambda: next(times)})
-        self.assertEqual((stop.status, stop.message), (runner.FAILED, self.STILL % ("the build still fails", 4, 100010, 2, 200, 250) +
+        self.assertEqual((stop.status, stop.message), (runner.FAILED, self.STILL % ("the build still fails", 4, 100010, 2, 400, 250) +
                           "\nFirst failing build:\nconformance/probes/Alpha/One/a.swift:2:5: error: cannot find 'missingAPI' in scope"))
         self.assertEqual((len(calls), list(times)), (4, []))
         # The first build of a part is asked for whatever the seconds, and when it succeeds the run goes on.

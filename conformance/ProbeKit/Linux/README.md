@@ -233,7 +233,7 @@ tries each again. A list of the format before that, `{"cache": 1, "signature", "
 without `earlier`, says of no probe what it was found on: its ids are read as `earlier`, so the
 first run tries each again as well, and does not start from nothing.
 
-One run asks for at most 200 builds, counting those of the search by halving, and for none once
+One run asks for at most 400 builds, counting those of the search by halving, and for none once
 3600 seconds have passed since it asked for the first; a build already asked for is waited for.
 Every build counts toward the seconds, the ones of a search by halving that succeed too, since
 none of them ends the run; the build that does is the last one asked for, so the time it takes
@@ -250,9 +250,10 @@ every baseline area, so a higher limit is reached again. What such a run needs i
 many as its parts ask for and not as its probes that do not compile ("The type-check after a
 failed build").
 
-A run in parts ("Parts") has the same budget, for all of its parts together. Its 200 builds
+A run in parts ("Parts") has the same budget, for all of its parts together. Its 400 builds
 count every build of every part, and a run of more parts than that is refused before it builds
-anything. Its seconds are those of finding probes that do not compile: while no build of the run
+anything. The bound was 200 until the full run had 163 parts, which left 37 builds to find the probes
+that do not compile, and the nightly of 2026-12-22 stopped on it. Its seconds are those of finding probes that do not compile: while no build of the run
 has failed they start again with the first build of each part, and from the first failed build
 on they run from the first build of the part that build was of to the end of the run, through
 the probes that are run meanwhile. The first build of a part is not stopped for the seconds,
