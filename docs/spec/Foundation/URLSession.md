@@ -488,19 +488,23 @@ Probe names below are under `Foundation/URLSession`.
 
 ## Delivery before the end
 
-`delegate_data_before_end` shows that a data delegate receives, before the load ends, a 1-byte
-chunk of a response with a `Content-Type` and a 600-byte chunk of one without, each with and
-without `Content-Length`. `suspend_resume_between_chunks` and its `_without_length` variant show
-1 byte of a response without the header held back. A developer's report on Apple's forums
-(https://developer.apple.com/forums/thread/64875) puts the hold at 512 bytes or the end of the
-load for a type that is not passed on at once. Nashi holds a body without the header until 512
-bytes or its advertised length have arrived.
+What a data delegate receives before the load ends, with and without a longer `Content-Length`:
 
-Awaiting an oracle answer: `delegate_data_untyped_threshold` sends 511 and, separately, 512 bytes
-without the header and without finishing, each with and without a longer `Content-Length`.
-`delegate_data_plain_text_byte` sends 1 byte typed `text/plain`, with and without the length. Until
-they are answered, the figure of 512 (seen only as a search summary of the report above) and the
-immediate delivery of any declared type, which is what Nashi does, are unconfirmed.
+- `delegate_data_before_end`: 1 byte typed `application/octet-stream` arrives, and so do 600 bytes
+  without a `Content-Type`.
+- `delegate_data_untyped_threshold`: without the header 511 bytes are held and 512 arrive.
+- `delegate_data_plain_text_byte`: 1 byte typed `text/plain` is held.
+- `suspend_resume_between_chunks` and its `_without_length` variant: 1 byte without the header is
+  held.
+
+A developer's report on Apple's forums (https://developer.apple.com/forums/thread/64875, seen as a
+search summary) says the first 512 bytes are held except for JSON, and a comment there adds
+`application/octet-stream`. Nashi passes a body of those two declared types on as it arrives and
+holds any other until 512 bytes or its advertised length have arrived.
+
+Not probed: whether 1 byte of another declared type is held (`application/json`, `text/html`,
+`image/png`), whether 512 bytes typed `text/plain` arrive, and the same for a response that is
+not an `HTTPURLResponse`, which Nashi treats as a body without the header.
 
 ## Not probed
 
