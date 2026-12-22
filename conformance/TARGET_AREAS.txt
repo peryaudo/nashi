@@ -174,3 +174,4 @@ SwiftUI/Sheet
 UIKit/AccessibilityBasics
 CoreGraphics/CGPath
 CoreGraphics/PathDerived
+Foundation/NotificationCenterMessages

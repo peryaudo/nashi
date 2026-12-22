@@ -437,16 +437,10 @@ Public probes whose golden the toolchain's Foundation does not match on Linux (F
   `Foundation/ProcessInfo/compile_hasPerformanceProfile` wait for Metal's
   `NSDeviceCertification` and `NSProcessPerformanceProfile`, respectively. The method signatures
   require these types from Metal, a module absent from the target. The methods remain undeclared
-  until it supplies them. `Foundation/ProcessInfo/compile_async_PowerStateDidChangeMessage` and
-  `Foundation/ProcessInfo/compile_async_ThermalStateDidChangeMessage` wait for
-  `NotificationCenter.AsyncMessage` from `Foundation/NotificationCenter`. The message types and
-  their other documented members and conformances belong to `Foundation/ProcessInfo`. These
-  four public compile probes record compilation success on the oracle and fail to compile on
-  the target under the missing-module and missing-type rules. The six other added compile
-  probes pass on the target.
+  until it supplies them. These two public compile probes record compilation success on the
+  oracle and fail to compile on the target under the missing-module rule. The other added
+  compile probes pass on the target.
   See the [ProcessInfo memo](spec/Foundation/ProcessInfo.md#compile-probes-and-target-dependencies).
-
-- 2026-12-18 `Foundation/FileManager` ([declarations](spec/Foundation/FileManager.md#what-nashi-declares)): `compile_conformances_UbiquityIdentityDidChangeMessage` waits for the conformance of `FileManager.UbiquityIdentityDidChangeMessage` to `NotificationCenter.MainActorMessage`. The protocol belongs to the message API of `Foundation/NotificationCenter`, which landed without it, and has no `api-docs` type entry. By ADR-0203 (2) the probe stays unchanged and failing until that protocol is declared. `Foundation/TypeIndex` now supplies `NSXPCConnection`, so `NSFileProviderService.getFileProviderConnection(completionHandler:)` is declared. Every other public probe of `Foundation/FileManager` is to pass on the target.
 
 - 2026-12-13 `Foundation/URLResponse` (spec): `URLError.failureURLPeerTrust` is in `api-docs` but not declared, since its type `SecTrust` belongs to the Security framework, which Nashi lacks. No documentation page covers three things the Foundation overlay provides through underscored protocols ([Ovl] of the memo): matching a `URLError.Code` against a thrown error (`catch URLError.cancelled`), bridging an `NSError` of `NSURLErrorDomain` to `URLError` (`as? URLError`), and building a `URLError` from an `NSError`. They have no `api-docs` entry and are U23 to U25 of `docs/spec/Foundation/URLResponse.md`. No page lists every `NSURLError…` integer constant. The 49 declared ones are the names of `URLError.Code` plus `NSURLErrorFileOutsideSafeArea` (U22).
 - 2026-12-14 `Foundation/URLResponse` (target blocker): the public probe `compile_URLError_failureURLPeerTrust` imports `Security` and spells `SecTrust`; it compiled on the oracle, but the target has no module `Security`, so the probe stays unchanged and fails to compile on the target, and `URLError.failureURLPeerTrust` stays undeclared, until that module exists (memo N3). It is the one public probe of the area that does not pass on the target and does not hold the area back.

@@ -41,7 +41,7 @@ internal final class NotificationBlockObserver: NSObject, @unchecked Sendable {
     fileprivate var center: NotificationCenter?
     fileprivate var block: (@Sendable (Notification) -> Void)?
 
-    fileprivate init(center: NotificationCenter, block: @escaping @Sendable (Notification) -> Void) {
+    fileprivate init(center: NotificationCenter?, block: @escaping @Sendable (Notification) -> Void) {
         self.center = center
         self.block = block
         super.init()
@@ -126,6 +126,8 @@ internal final class NotificationRegistration {
 open class NotificationCenter: NSObject, @unchecked Sendable {
     // Read and written with NotificationLock held.
     private var registrations: [NotificationRegistration] = []
+    /// How many registrations of typed messages this center has made.
+    private var messageRegistrations = 0
 
     /// Ends the given registrations, which are released by the caller after the lock is.
     private func remove(_ ended: [NotificationRegistration]) {
@@ -139,6 +141,34 @@ open class NotificationCenter: NSObject, @unchecked Sendable {
                 registration.isRegistered = false
             }
         }
+    }
+
+    /// A registration for typed messages, numbered from 1 on each center. Unlike a
+    /// block-based one it does not hold its center; `removeMessageRegistration` ends it.
+    internal func addMessageRegistration(
+        name: NSNotification.Name, sender: Any?, block: @escaping @Sendable (Notification) -> Void
+    ) -> (number: Int, registration: NotificationRegistration) {
+        let receiver = NotificationBlockObserver(center: nil, block: block)
+        let registration = NotificationRegistration(name: name, sender: sender,
+                                                    receiver: .block(receiver, nil), observer: nil)
+        let number = NotificationLock.held {
+            registrations.append(registration)
+            messageRegistrations += 1
+            return messageRegistrations
+        }
+        return (number, registration)
+    }
+
+    internal func removeMessageRegistration(_ registration: NotificationRegistration) {
+        guard case .block(let receiver, _) = registration.receiver else {
+            return
+        }
+        let block = NotificationLock.held {
+            defer { receiver.block = nil }
+            return receiver.block
+        }
+        remove([registration])
+        withExtendedLifetime(block) {}
     }
 
     private static let defaultCenter = NotificationCenter()

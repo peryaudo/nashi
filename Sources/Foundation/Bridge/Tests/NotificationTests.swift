@@ -30,6 +30,19 @@ final class NotificationTests: XCTestCase {
         XCTAssertEqual(ended.output, "checks: 3\n")
     }
 
+    /// Typed messages: buffers of no or a negative size, and a released iterator.
+    func testMessageBufferSizesAndIteratorRelease() throws {
+        try expectChecks(5, of: try FrameworkBuild.made().program("Messages", in: notificationPrograms))
+    }
+
+    /// A post off the main actor that reaches an observer of it ends the process.
+    func testPostOffTheMainActorToItsObserverEndsTheProcess() throws {
+        let program = try FrameworkBuild.made().program("Messages", in: notificationPrograms)
+        let ended = try executeProgram([program.path, "offmain"])
+        XCTAssertTrue(ended.signalled)
+        XCTAssertEqual(ended.output, "delivered\n")
+    }
+
     /// The declarations have the documented types, and what the documentation makes
     /// impossible does not build.
     func testDeclarationsHaveTheDocumentedSwiftTypes() throws {

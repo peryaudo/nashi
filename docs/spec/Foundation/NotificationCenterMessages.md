@@ -8,8 +8,7 @@ The typed messages of a notification center (iOS 26.0): the protocols
 Foundation that other areas declare: `FileManager.UbiquityIdentityDidChangeMessage`,
 `ProcessInfo.PowerStateDidChangeMessage` and `ProcessInfo.ThermalStateDidChangeMessage`.
 Statements are own-words summaries. Matching of names and senders, and the delivery of a
-`Notification`, are those of `docs/spec/Foundation/NotificationCenter.md`. The oracle has not
-been asked anything for this area yet.
+`Notification`, are those of `docs/spec/Foundation/NotificationCenter.md`.
 
 ## Sources
 
@@ -93,7 +92,8 @@ does not declare (a probe reads the name from the message type instead).
   to `Message.name` and its object to the subject (nil without one), whatever the function had
   set, and after adding to its `userInfo` (made empty if nil) one entry under a private key that
   holds the message. So `makeNotification` runs on every post. [Prop] says that a type without
-  `makeNotification` reaches notification observers with a nil `userInfo`; [OSS] disagrees (U1).
+  `makeNotification` reaches notification observers with a nil `userInfo`; the simulator
+  contradicts it, as [OSS] does: the dictionary holds one entry (`u1_posted_default_functions`).
 - [OSS], a delivery to a message observer: if the private entry holds a value of the
   observer's message type, the observer gets that value and `makeMessage` is not called;
   otherwise it gets `makeMessage(notification)`, and nil means no delivery (the runtime logs a
@@ -129,58 +129,47 @@ does not declare (a probe reads the name from the message type instead).
 
 ## Oracle answers
 
-None yet.
+The probe that shows each answer is named; all are public.
 
-## Unspecified: confirm with a probe
-
-A probe records booleans, counts and names, never a private key's value. Messages of the probe's
-own are declared at file scope.
-
-- U1. What a `Notification` block observer sees of a posted message whose type keeps both default
-  functions: name equal to `Message.name`, object identical to the subject, `userInfo` nil or not,
-  and its `count` (0, 1). The same with a `makeNotification` returning one string key (count 1 or
-  2), and with one that sets another name and object (which of the two survive).
-- U2. The default `name` of a message type at file scope: is it `String(reflecting:)` of the type
-  (record the comparison), and of a type nested in another and of a generic type.
-- U3. The default `makeNotification(_:)`: its name, a nil or non-nil object and `userInfo`; the
-  default `makeMessage(_:)` on a notification of that name: nil or not.
-- U4. Post message, observe message: is the received value the posted one (a stored property the
-  notification never carries), and how often `makeMessage` and `makeNotification` run with 0, 1
-  and 2 message observers (counted).
-- U5. Post `Notification`, observe message: `makeMessage` returning a value delivers it; returning
-  nil delivers nothing and leaves other observers served. Two message types with one name: what
-  the observer of the second gets when the first is posted.
-- U6. Subject matching, for each protocol: observers of instance `a`, of instance `b`, of the
-  metatype and of the message type with nil; counts after a post for `a`, a post without subject,
-  and a `Notification` post with object `a`, with nil, and with an object of another class.
-- U7. A message whose `Subject` is not a class: observers by metatype and `post(_:)` receive.
-- U8. Main actor timing: is the observer done when `post` returns, and the order between a
-  message observer and a `Notification` block observer of the same name registered in either
-  order (record the sequence of both registrations).
-- U9. Asynchronous timing: has the observer run when `post` returns (hold it until after the
-  return is recorded), is it on the main thread for a post from the main thread, and is a
-  `Notification` observer of the same name done at the return.
-- U10. Token: discarded result (`_ =`) then post: 0 or 1 delivery; token kept, copy kept and
-  original dropped, both dropped; `removeObserver` once and twice; removal on another center,
-  then post on the first: still delivered or not; removal from inside the observer.
-- U11. Token values: a copy equals its original and hashes alike; tokens of two registrations on
-  one center differ. Tokens of the first registration on two new centers: equal or not (record;
-  [OSS] compares a number that each center may count by itself).
-- U12. Lifetimes: after the token is dropped or removed, is the observer closure released (a weak
-  reference to a captured object); does a live token keep a center of one's own alive; does the
-  registration keep its subject alive.
-- U13. Sequence: messages posted after `messages(...)` and before `makeAsyncIterator()` are seen
-  or not; with `bufferSize` 1 and 2 and three posts before the first `next()`, which arrive; the
-  default size with 11 posts; `next()` of a waiting task after cancellation returns nil.
-- U14. The three messages: `name.rawValue`; `makeMessage` of a notification of that name with no
-  object and `userInfo`, and with an object of the wrong class: nil or not (main actor for the
-  identity message); `makeNotification(Type())`: name, object, `userInfo`.
-- U15. The three messages end to end on a center of one's own: a `Notification` of the name reaches
-  the identifier's observer and the type's observer; a posted message reaches a `Notification`
-  observer, with the object equal to the subject.
-- U16. The identifiers: `addObserver(of: ProcessInfo.self, for: .powerStateDidChange)` and the
-  like receive what the type form receives (covered by U15). `BaseMessageIdentifier()` of a
-  probe's own message used with each identifier overload.
+- U1. A posted message reaches a block observer with the message's name, the subject as object
+  and a dictionary of one entry besides what `makeNotification` put there; a name and an object
+  set by the function are replaced (`u1_posted_default_functions`,
+  `u1_posted_custom_userinfo`, `u1_posted_replaces_name_and_object`).
+- U2. The default name is `String(reflecting:)` of the type, also for nested and generic types
+  (`u2_default_name_reflects_type`).
+- U3. The default `makeNotification` holds the name alone; the default `makeMessage` returns nil
+  (`u3_default_make_functions`).
+- U4. The observer gets the posted value; `makeMessage` does not run; `makeNotification` runs
+  once a post with 0, 1 or 2 observers (`u4_posted_value_reaches_main_observers`,
+  `…_async_observers`).
+- U5. A `Notification` is delivered when `makeMessage` gives a value, and not when it gives nil.
+  A second type of the same name makes its own message of a posted one
+  (`u5_notification_reaches_main_observers`, `…_async_observers`, `u5_two_types_with_one_name`).
+- U6, U7. An observer of an instance gets what is posted for that instance; observers of the
+  metatype and of the type with nil get everything; a subject need not be a class
+  (`u6_subject_matching_*`, `u7_value_subject_*`).
+- U8. A main actor observer has run when `post` returns, for a posted message and a posted
+  `Notification` (`u8_main_observers_finish_inside_post`).
+- U9. A post does not wait for an asynchronous observer, which runs off the main thread
+  (`u9_async_post_does_not_wait`).
+- U10. A discarded result observes nothing; a copy keeps the observation; `removeObserver` twice
+  or during a delivery ends it once; on another center it does nothing
+  (`u10_*`).
+- U11. Copies are equal; two tokens of one center differ; the first tokens of two centers are
+  equal, and removal changes no equality (`u11_token_equality`).
+- U12. A token does not keep its center, nor a registration its subject; dropping or removing
+  the token releases the observer (`u12_*`).
+- U13. A sequence observes from `makeAsyncIterator`; with the default size and eleven posts the
+  last ten arrive; cancellation ends a waiting `next` and the observation
+  (`u13_posts_before_iterator`, `u13_buffer_default_size`, `u13_cancel_ends_waiting_iteration`,
+  `u13_sequence_subject_matching`). Sizes 1 and 2 have no golden:
+  `u13_buffer_keeps_bounded_count` is quarantined; [OSS] keeps the newest.
+- U14. The names are `NSUbiquityIdentityDidChangeNotification`,
+  `NSProcessInfoPowerStateDidChangeNotification` and
+  `NSProcessInfoThermalStateDidChangeNotification`. Each `makeMessage` gives a message whatever
+  the object and dictionary; each `makeNotification` holds the name alone (`u14_*`).
+- U15, U16. The three messages and a probe's own identifier work end to end in every overload
+  (`u15_*`, `u16_own_identifier_in_every_overload`).
 
 ## Boundaries and interactions of each symbol
 
@@ -207,11 +196,20 @@ own are declared at file scope.
 
 ## Not probed
 
+- Which registrations a token's number counts. Nashi counts the typed registrations of each
+  center, sequences included. To settle: whether the first token of a center that already has a
+  block observer equals the first token of a new center.
+- Whether a sequence keeps its center alive. Nashi's does. To settle: a weak reference to a
+  center of one's own after `messages(for:)`, with the sequence still held.
+- Whether a delivery already handed to an asynchronous observer runs when the token is removed
+  before the observer starts. Nashi runs it.
 - A post off the main actor that reaches a `MainActorMessage` observer (from [OSS] the process is
   expected to end). To settle: one `Notification` post from a background thread with one such
-  observer; the bounding probe is the same post from the main thread.
+  observer; the bounding probe is the same post from the main thread. Nashi ends the process
+  (`NotificationTests`).
 - `bufferSize` 0 or negative with an arriving message (from [OSS] the drop of the oldest has
-  nothing to remove). To settle: size 0 and one post; the bounding probe is size 1.
+  nothing to remove). To settle: size 0 and one post; the bounding probe is size 1. Nashi keeps
+  no message that nothing waits for (`NotificationTests`).
 - `next()` begun in a task that is already cancelled: [OSS] suggests it may not return. To settle:
   that call behind a bounded wait.
 - The fault logged when `makeMessage` returns nil; subclasses of `NotificationCenter`.
@@ -228,6 +226,6 @@ returned.
 
 ## What Nashi declares
 
-`Sources/Foundation/Notification/NotificationCenterMessages.swift`, all trapping. The implementer
-removes the three entries of `docs/known-gaps.md` (under `Foundation/ProcessInfo` and
-`Foundation/FileManager`) once their compile probes pass.
+`Sources/Foundation/Notification/NotificationCenterMessages.swift`. An asynchronous delivery is
+a detached task of its own, and the sequence buffers in an `AsyncStream` that keeps the newest.
+The area is built for the Nashi target (`conformance/TARGET_AREAS.txt`).
