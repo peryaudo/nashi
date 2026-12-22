@@ -507,7 +507,81 @@ dictionaries, layouts and sample values.
   image. `gif_short`, without its trailer, and `gif_extra` and `webp_extra`,
   with bytes after the end, have one image.
 
+### Incremental state, partial images and thumbnails
+
+- U57. The type, once recognized, stays while later data is recognized as any
+  type: `incremental_{jpeg,jpeg_progressive}_growing` keep `public.mpo-image`
+  and count 0 at every length, and `incremental_replace_format_before_final`
+  keeps `public.png`. Data that is not recognized drops it
+  (`incremental_*_suffix`). A shorter update that is not final changes nothing
+  observed (`incremental_*_shorter`). After an update with fewer than five
+  bytes the status at index 0 is reading header (-2); before any update it is
+  unexpected end (U38). Once a source that is not final has handed out an
+  image, the status at that index is complete (`incremental_png_growing` from
+  42 bytes, `incremental_gif_growing` from 217,
+  `incremental_replace_format_before_final`), which the `_fresh` records, one
+  new source per length, do not show.
+- U58. While a source is not final, an RGB PNG without transparency has
+  HasAlpha true (`incremental_options_*`, `full_frame` against `final_frame`).
+- U59. A WebP source that is not final has no image, whole data included
+  (`incremental_webp_{fresh,growing}`); its properties are present.
+- U60. A GIF's LoopCount is 1 without the loop extension, 0 for a repeat count
+  of 0, and the count plus one otherwise (`sequence_loop_gif_*`,
+  `gif_no_loop_extension`). A frame has a `{GIF}` dictionary exactly when it
+  has a graphic control extension (`properties_gif_sequence_0`,
+  `gif_no_loop_extension`, `properties_gif`). The container's frame info lists
+  every frame, a frame without one as a delay of 0 (shown as 0.1).
+- U61. A GIF image's dictionary is the screen size, Depth 8, RGB, the sRGB
+  ProfileName and, as its image, HasAlpha from the second frame on. The
+  container is FileSize and `{GIF}`; FileSize alone for `gif_header`, cut in
+  its color table, and nil for `gif_middle` and `gif_short`, which lack the
+  trailer.
+- U62. A WebP image's dictionary is the canvas size, Depth 8, RGB, HasAlpha
+  when the file declares alpha, and `{WebP}` delays only in an animated file;
+  there is no ProfileName. The container's `{WebP}` has the canvas size, the
+  stored loop count (1 for a still image) and each frame's delays. A file
+  missing bytes has canvas 0 x 0, loop count 0 and no frames
+  (`webp_header`, `webp_middle`, `webp_short`).
+- U63. An RGB PNG or JPEG image of a source that is not final has straight
+  alpha (`last`), transparent zero where no row has arrived, and reads the
+  source's later data through its provider (`partial_retained_*`). PNG has an
+  image from the first `IDAT` chunk header (41 bytes), JPEG from the end of the
+  first scan header (623 baseline, 237 progressive). A pixel of an early Adam7
+  pass fills its block (`partial_retained_interlaced`). The image made once the
+  source is final has the ordinary layout.
+- U64. A thumbnail without scaling or turning that was asked for with "always"
+  and no maximum is the image itself (`thumbnail_*_always`,
+  `later_thumbnail_*`). Every other one is 8-bit sRGB with `noneSkipFirst` and
+  rows padded to 16 bytes. A maximum of at least 1 is truncated to whole
+  pixels and the short side rounds, to at least 1 (`thumbnail_limit_*`).
+  Unequal DPI shrinks the denser axis under the transform
+  (`thumbnail_png_phys_70_true`). With a maximum and both make options false
+  the result is nil; without the options, or without a maximum, it is not
+  (`thumbnail_jpeg_{embedded,exif}_{none,disabled}*`).
+- U65. A JPEG file that ends with its first scan header has an image of the
+  ordinary layout that draws nothing
+  (`thumbnail_jpeg_exif_without_primary_scan`).
+
 ## Not probed
+
+- Incremental sources: a shorter final update; a status at an index asked
+  twice without an image request; partial images of gray, palette, 16-bit,
+  RGBA, animated, CMYK or ICC inputs (the target gives what the ordinary
+  decoder gives, or nil) and with a subsample factor; the samples of a partial
+  progressive JPEG (the target shows none until the first scan is whole, then
+  decodes what there is) and of a partly received JPEG row of blocks (left
+  transparent); the dictionaries of a JPEG, gray or RGBA PNG that is not final.
+  A probe recording provider rows and dictionaries of each at several cuts
+  would settle them.
+- Thumbnails of images with alpha (the target keeps it, `premultipliedFirst`),
+  of gray, CMYK or 16-bit images, of a WebP with Exif orientation (not read,
+  as its dictionary does not report it); one make option alone set to false
+  with a maximum (the target makes the thumbnail); a maximum between 0 and 1
+  (none) or above the size with "always" (the target redraws); a short side of
+  exactly half a pixel (rounds up); unequal DPI without a maximum. A probe of
+  each, with layout and provider bytes, would settle them.
+- A GIF cut after its color table and before the first image, and the
+  dictionaries of a GIF or WebP with an ICC profile.
 
 - Memory use, decoding time, and when decoding happens: no public value shows it.
 - A GIF whose first frame has transparent pixels or does not cover the screen
@@ -873,3 +947,7 @@ canvases come from libwebp's animation decoder in `WebPAnimation.swift`
 (U46–U49). Both keep the last composed canvas and start over for an earlier
 index. A recognized GIF or WebP with no image answers its source status at
 index zero, and neither format is subsampled (U29).
+
+Thumbnails are in `Thumbnail.swift` (U64), partial images in
+`Incremental.swift` (U63) and the GIF and WebP dictionaries beside their
+readers (U60–U62). This supersedes the lists above of operations that remain.

@@ -149,7 +149,7 @@ private func addExif(_ bytes: [UInt8], to properties: inout ImageProperties) {
 
 // MARK: - PNG
 
-private struct PNGChunk {
+struct PNGChunk {
     let kind: String
     let body: [UInt8]
     private let checksum: Int

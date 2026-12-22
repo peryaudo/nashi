@@ -16,22 +16,6 @@ records below.
 `CoreFoundation/TypesTrial`): the oracle draws the data as changed after the source was
 made, (90, 220, 40) in all four samples; the target draws the first data.
 
-## Incremental loading of PNG and JPEG
-
-| Probes | Oracle records | Target gives |
-| --- | --- | --- |
-| `incremental_{png,jpeg,jpeg_progressive}_{fresh,growing}` | index status -2 for 0 to 4 bytes | -5 |
-| `incremental_{png,jpeg,jpeg_progressive}_fresh`, `incremental_png_growing` | an image for partial data (PNG from 41 bytes, JPEG from 623, progressive from 237) | no image up to 84, 711 and 588 bytes |
-| `incremental_png_growing` | index status 0 from 42 bytes | -1 |
-| `incremental_{jpeg,jpeg_progressive}_growing` | `public.mpo-image`, count 0, no properties from 24 bytes on | `public.jpeg`, count 1, properties |
-| `incremental_{jpeg,jpeg_progressive}_growing` | no image for the last partial lengths | an image from 712 and from 240 bytes |
-| `incremental_options_*` | the dictionary of the full data, fed incrementally, has HasAlpha true for an RGB PNG | no HasAlpha |
-| `incremental_replace_format_before_final` | HasAlpha as above; after full JPEG data replaces the PNG: type `public.png`, index status 0, an empty dictionary, no image | no HasAlpha; type `public.jpeg`, index status -1, the JPEG's dictionary and image |
-| `incremental_png_shorter` | type public.png, count 1, status -1, index status -1 | type nil, count 0, status -4, index status -3 |
-| `incremental_jpeg_shorter` | type public.jpeg, count 1 | type public.mpo-image, count 0 |
-| `partial_retained_interlaced` | partial layout with alpha info 3 | alpha info 5 |
-| `partial_retained_png`, `partial_retained_jpeg` | transparent samples where data is missing; the JPEG has a partial image | differing samples; no partial JPEG image |
-
 ## PNG and JPEG property inputs without a probe
 
 Open, not verified against the oracle: review findings on
@@ -61,79 +45,9 @@ memo's Not probed list. Each needs a new probe.
 
 ## GIF and WebP
 
-GIF and WebP sources open, count and decode (memo U46–U49). Their property dictionaries
-are not implemented: these probes trap in `CGImageSourceCopyProperties` or
-`CGImageSourceCopyPropertiesAtIndex` where the goldens record the dictionaries.
-
-`gif_extra`, `gif_header`, `gif_middle`, `gif_no_loop_extension`, `gif_short`, `properties_gif`,
-`properties_gif_local_color_map`, `properties_gif_offset_frame`, `properties_gif_sequence_0`,
-`properties_gif_sequence_10`, `properties_gif_sequence_100`, `properties_gif_sequence_110`,
-`properties_gif_sequence_20`, `properties_gif_sequence_49`, `properties_gif_sequence_50`,
-`properties_gif_sequence_500`, `properties_gif_sequence_51`, `properties_gif_sequence_90`,
-`properties_gif_sequence_99`, `properties_webp`, `properties_webp_lossy`,
-`properties_webp_offset_frame`, `properties_webp_sequence_0`, `properties_webp_sequence_10`,
-`properties_webp_sequence_100`, `properties_webp_sequence_11`, `properties_webp_sequence_110`,
-`properties_webp_sequence_12`, `properties_webp_sequence_13`, `properties_webp_sequence_14`,
-`properties_webp_sequence_15`, `properties_webp_sequence_16`, `properties_webp_sequence_17`,
-`properties_webp_sequence_18`, `properties_webp_sequence_19`, `properties_webp_sequence_20`,
-`properties_webp_sequence_49`, `properties_webp_sequence_50`, `properties_webp_sequence_500`,
-`properties_webp_sequence_51`, `properties_webp_sequence_90`, `properties_webp_sequence_99`,
-`properties_webp_translucent`, `sequence_loop_gif_one`, `sequence_loop_gif_three`,
-`sequence_loop_gif_zero`, `sequence_loop_webp_one`, `sequence_loop_webp_three`,
-`sequence_loop_webp_zero`, `webp_extra`, `webp_header`, `webp_middle`, `webp_short`.
-
-These incremental probes trap in the same way where the goldens record whether the
-dictionary and the image are present for each length:
-
-`incremental_gif_fresh`, `incremental_gif_growing`, `incremental_gif_two_frame_fresh`,
-`incremental_gif_two_frame_growing`, `incremental_webp_fresh`, `incremental_webp_growing`.
-
-| Probe | Oracle records | Target gives |
-| --- | --- | --- |
-| `incremental_gif_shorter` | type com.compuserve.gif, count 1, status -1, index status -1 | type nil, count 0, status -4, index status -3 |
-| `incremental_webp_shorter` | type org.webmproject.webp, count 1, status -1, index status -1 | type nil, count 0, status -4, index status -3 |
-
 An ICC profile other than sRGB in a WebP (`ICCP` chunk) or a GIF (`ICCRGBG1012`
-extension) traps when an image is asked for. The memo's "Not probed" list names the GIF
-and WebP inputs for which no golden decides the target's answer.
-
-## Thumbnails
-
-The goldens record a thumbnail's layout and samples, or nil; the target traps in
-`CGImageSourceCreateThumbnailAtIndex`.
-
-`later_thumbnail_gif`, `later_thumbnail_png`, `later_thumbnail_webp`, `thumbnail_gif_absent`,
-`thumbnail_gif_always`, `thumbnail_gif_disabled`, `thumbnail_gif_none`, `thumbnail_jpeg_absent`,
-`thumbnail_jpeg_always`, `thumbnail_jpeg_disabled`, `thumbnail_jpeg_embedded_absent`,
-`thumbnail_jpeg_embedded_absent_max_10`, `thumbnail_jpeg_embedded_absent_max_30`,
-`thumbnail_jpeg_embedded_always`, `thumbnail_jpeg_embedded_always_max_10`,
-`thumbnail_jpeg_embedded_always_max_30`, `thumbnail_jpeg_embedded_disabled`,
-`thumbnail_jpeg_embedded_disabled_max_10`, `thumbnail_jpeg_embedded_disabled_max_30`,
-`thumbnail_jpeg_embedded_none`, `thumbnail_jpeg_embedded_none_max_10`,
-`thumbnail_jpeg_embedded_none_max_30`, `thumbnail_jpeg_exif_absent`,
-`thumbnail_jpeg_exif_absent_max_240`, `thumbnail_jpeg_exif_absent_max_80`,
-`thumbnail_jpeg_exif_always`, `thumbnail_jpeg_exif_always_max_240`,
-`thumbnail_jpeg_exif_always_max_80`, `thumbnail_jpeg_exif_disabled`,
-`thumbnail_jpeg_exif_disabled_max_240`, `thumbnail_jpeg_exif_disabled_max_80`,
-`thumbnail_jpeg_exif_none`, `thumbnail_jpeg_exif_none_max_240`, `thumbnail_jpeg_exif_none_max_80`,
-`thumbnail_jpeg_exif_without_primary_scan`, `thumbnail_jpeg_none`, `thumbnail_limit_0`,
-`thumbnail_limit_1`, `thumbnail_limit_12_5`, `thumbnail_limit_15`, `thumbnail_limit_24`,
-`thumbnail_limit_48`, `thumbnail_limit_64`, `thumbnail_limit_7`, `thumbnail_limit_aspect_2_96_1`,
-`thumbnail_limit_aspect_2_96_24`, `thumbnail_limit_aspect_2_96_8`, `thumbnail_limit_aspect_96_2_1`,
-`thumbnail_limit_aspect_96_2_24`, `thumbnail_limit_aspect_96_2_8`, `thumbnail_limit_infinity`,
-`thumbnail_limit_minus1`, `thumbnail_limit_nan`, `thumbnail_limit_negative_infinity`,
-`thumbnail_limit_string`, `thumbnail_orientation_1_false`, `thumbnail_orientation_1_true`,
-`thumbnail_orientation_2_false`, `thumbnail_orientation_2_omitted`, `thumbnail_orientation_2_true`,
-`thumbnail_orientation_3_false`, `thumbnail_orientation_3_omitted`, `thumbnail_orientation_3_true`,
-`thumbnail_orientation_4_false`, `thumbnail_orientation_4_omitted`, `thumbnail_orientation_4_true`,
-`thumbnail_orientation_5_false`, `thumbnail_orientation_5_omitted`, `thumbnail_orientation_5_true`,
-`thumbnail_orientation_6_false`, `thumbnail_orientation_6_omitted`, `thumbnail_orientation_6_true`,
-`thumbnail_orientation_7_false`, `thumbnail_orientation_7_omitted`, `thumbnail_orientation_7_true`,
-`thumbnail_orientation_8_false`, `thumbnail_orientation_8_omitted`, `thumbnail_orientation_8_true`,
-`thumbnail_png_absent`, `thumbnail_png_always`, `thumbnail_png_disabled`, `thumbnail_png_none`,
-`thumbnail_png_phys_70_false`, `thumbnail_png_phys_70_true`, `thumbnail_png_phys_71_false`,
-`thumbnail_png_phys_71_true`, `thumbnail_webp_absent`, `thumbnail_webp_always`,
-`thumbnail_webp_disabled`, `thumbnail_webp_none`.
+extension) traps when an image is asked for. The memo's "Not probed" list names the GIF,
+WebP, thumbnail and incremental inputs for which no golden decides the target's answer.
 
 ## Further specification scope
 

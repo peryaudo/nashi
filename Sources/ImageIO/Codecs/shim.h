@@ -118,7 +118,10 @@ static inline int nashi_png_has_icc(const unsigned char *bytes, size_t size) {
 
 typedef struct {
     NashiSourcePixels *out;
+    png_infop info;
     size_t received_rows;
+    // An incremental source's RGB image that may still be missing rows.
+    int partial;
 } NashiPNGInput;
 
 static inline void nashi_png_info(png_structp png, png_infop info) {
@@ -179,6 +182,17 @@ static inline void nashi_png_row(png_structp png, png_bytep row, png_uint_32 y, 
     if (row && y < out->height) {
         png_progressive_combine_row(png, out->pixels + y * out->stride, row);
         ++input->received_rows;
+        // Until later Adam7 passes arrive, a pixel of an earlier one covers its block.
+        if (input->partial && png_get_interlace_type(png, input->info) == PNG_INTERLACE_ADAM7 && pass < 6 &&
+            PNG_ROW_IN_INTERLACE_PASS(y, pass)) {
+            static const unsigned widths[] = {8, 4, 4, 2, 2, 1}, heights[] = {8, 8, 4, 4, 2, 2};
+            for (size_t x = PNG_PASS_START_COL(pass); x < out->width; x += PNG_PASS_COL_OFFSET(pass))
+                for (size_t dy = 0; dy < heights[pass] && y + dy < out->height; ++dy)
+                    for (size_t dx = 0; dx < widths[pass] && x + dx < out->width; ++dx)
+                        if (dx || dy)
+                            memcpy(out->pixels + (y + dy) * out->stride + (x + dx) * out->channels,
+                                   out->pixels + y * out->stride + x * out->channels, out->channels);
+        }
     }
 }
 
@@ -196,7 +210,10 @@ static inline int nashi_png_is_display_p3(const unsigned char *bytes, size_t siz
     return 0;
 }
 
-static inline int nashi_source_png(const unsigned char *bytes, size_t size, NashiSourcePixels *out, int straight_alpha) {
+// With `partial`, for an 8-bit RGB image without transparency only: it is returned as
+// soon as its data begins, with straight alpha and transparent pixels where no row has arrived.
+static inline int nashi_source_png(const unsigned char *bytes, size_t size, NashiSourcePixels *out, int straight_alpha,
+                                   int partial) {
     out->unsupported_profile = nashi_png_has_icc(bytes, size);
     out->display_p3 = nashi_png_is_display_p3(bytes, size);
     png_structp png = png_create_read_struct(PNG_LIBPNG_VER_STRING, NULL, NULL, NULL);
@@ -216,12 +233,18 @@ static inline int nashi_source_png(const unsigned char *bytes, size_t size, Nash
         return 0;
     }
     input->out = out;
+    input->info = info;
+    input->partial = partial;
     png_set_crc_action(png, PNG_CRC_ERROR_QUIT, PNG_CRC_QUIET_USE);
     png_set_progressive_read_fn(png, input, nashi_png_info, nashi_png_row, NULL);
     png_process_data(png, info, (png_bytep)bytes, size);
     size_t rows = input->received_rows;
     free(input);
     png_destroy_read_struct(&png, &info, NULL);
+    if (partial && out->pixels) {
+        out->bitmap = 3;
+        return 1;
+    }
     if (!rows) {
         free(out->pixels);
         out->pixels = NULL;
@@ -532,6 +555,88 @@ static inline int nashi_source_jpeg(const unsigned char *bytes, size_t size, Nas
     jpeg_destroy_decompress(jpeg);
     free(jpeg);
     return 1;
+}
+
+static inline void nashi_jpeg_nothing(j_decompress_ptr jpeg) { (void)jpeg; }
+static inline boolean nashi_jpeg_suspend(j_decompress_ptr jpeg) { (void)jpeg; return FALSE; }
+static inline void nashi_jpeg_skip(j_decompress_ptr jpeg, long count) {
+    if (count <= 0) return;
+    size_t skipped = (size_t)count < jpeg->src->bytes_in_buffer ? (size_t)count : jpeg->src->bytes_in_buffer;
+    jpeg->src->next_input_byte += skipped;
+    jpeg->src->bytes_in_buffer -= skipped;
+}
+
+// How many rows of an RGB JPEG's first scan the data holds. Returns 0 before the first
+// scan's header is whole, and for other color models and embedded profiles. A file of
+// several scans has all its rows once the first scan is whole.
+static inline int nashi_jpeg_received(const unsigned char *bytes, size_t size, size_t *width,
+                                      size_t *height, size_t *rows, int *empty_scan) {
+    struct jpeg_decompress_struct *jpeg = calloc(1, sizeof(*jpeg));
+    struct jpeg_source_mgr *source = calloc(1, sizeof(*source));
+    NashiJPEGError error;
+    unsigned char *row = NULL;
+    if (!jpeg || !source) {
+        free(jpeg);
+        free(source);
+        return 0;
+    }
+    jpeg->err = jpeg_std_error(&error.base);
+    error.base.error_exit = nashi_jpeg_error;
+    error.base.emit_message = nashi_jpeg_message;
+    error.corrupt = 0;
+    error.truncated = 0;
+    error.allow_truncated = 1;
+    volatile int result = 0;
+    unsigned char *volatile line = NULL;
+    if (!setjmp(error.jump)) {
+        jpeg_create_decompress(jpeg);
+        source->next_input_byte = bytes;
+        source->bytes_in_buffer = size;
+        source->init_source = nashi_jpeg_nothing;
+        source->fill_input_buffer = nashi_jpeg_suspend;
+        source->skip_input_data = nashi_jpeg_skip;
+        source->resync_to_restart = jpeg_resync_to_restart;
+        source->term_source = nashi_jpeg_nothing;
+        jpeg->src = source;
+        jpeg_save_markers(jpeg, JPEG_APP0 + 2, 0xffff);
+        if (jpeg_read_header(jpeg, TRUE) == JPEG_HEADER_OK &&
+            (jpeg->jpeg_color_space == JCS_YCbCr || jpeg->jpeg_color_space == JCS_RGB)) {
+            int profile = 0;
+            for (jpeg_saved_marker_ptr marker = jpeg->marker_list; marker; marker = marker->next)
+                profile |= marker->data_length >= 12 && !memcmp(marker->data, "ICC_PROFILE", 12);
+            if (!profile) {
+                *width = jpeg->image_width;
+                *height = jpeg->image_height;
+                *rows = 0;
+                *empty_scan = source->bytes_in_buffer == 0;
+                result = 1;
+                jpeg->do_fancy_upsampling = FALSE;
+                jpeg->buffered_image = jpeg_has_multiple_scans(jpeg);
+                if (jpeg_start_decompress(jpeg)) {
+                    if (jpeg->buffered_image) {
+                        int status;
+                        do status = jpeg_consume_input(jpeg);
+                        while (status != JPEG_SUSPENDED && status != JPEG_REACHED_EOI);
+                        if (jpeg->input_scan_number > 1 || status == JPEG_REACHED_EOI) *rows = jpeg->image_height;
+                    } else {
+                        row = malloc((size_t)jpeg->output_width * jpeg->output_components);
+                        line = row;
+                        if (row) {
+                            JSAMPROW next = row;
+                            while (jpeg->output_scanline < jpeg->output_height &&
+                                   jpeg_read_scanlines(jpeg, &next, 1) == 1) {}
+                            *rows = jpeg->output_scanline;
+                        }
+                    }
+                }
+            }
+        }
+    }
+    free(line);
+    jpeg_destroy_decompress(jpeg);
+    free(jpeg);
+    free(source);
+    return result;
 }
 
 typedef struct {

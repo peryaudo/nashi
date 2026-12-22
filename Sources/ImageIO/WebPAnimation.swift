@@ -10,6 +10,11 @@ final class WebPAnimation: ImageSourceAnimation {
     let count: Int
     private let declaresAlpha: Bool
     private let foreignProfile: Bool
+    private var animated = false
+    private var canvasSize = (width: 0, height: 0)
+    private var loopCount = 0
+    // Each frame's duration in seconds.
+    private var delays: [Double] = []
     private var decoder: OpaquePointer?
     private var composed = 0
     private var canvas: CFData?
@@ -26,7 +31,17 @@ final class WebPAnimation: ImageSourceAnimation {
             return
         }
         count = Int(WebPDemuxGetI(demuxer, WEBP_FF_FRAME_COUNT))
-        declaresAlpha = WebPDemuxGetI(demuxer, WEBP_FF_FORMAT_FLAGS) & UInt32(ALPHA_FLAG.rawValue) != 0
+        let flags = WebPDemuxGetI(demuxer, WEBP_FF_FORMAT_FLAGS)
+        declaresAlpha = flags & UInt32(ALPHA_FLAG.rawValue) != 0
+        animated = flags & UInt32(ANIMATION_FLAG.rawValue) != 0
+        canvasSize = (Int(WebPDemuxGetI(demuxer, WEBP_FF_CANVAS_WIDTH)),
+                      Int(WebPDemuxGetI(demuxer, WEBP_FF_CANVAS_HEIGHT)))
+        loopCount = Int(WebPDemuxGetI(demuxer, WEBP_FF_LOOP_COUNT))
+        var frame = WebPIterator()
+        if WebPDemuxGetFrame(demuxer, 1, &frame) != 0 {
+            repeat { delays.append(Double(frame.duration) / 1000) } while WebPDemuxNextFrame(&frame) != 0
+            WebPDemuxReleaseIterator(&frame)
+        }
         var chunk = WebPChunkIterator()
         if WebPDemuxGetChunk(demuxer, "ICCP", 1, &chunk) != 0 {
             foreignProfile = chunk.num_chunks != 1 || nashi_icc_srgb(chunk.chunk.bytes, chunk.chunk.size) == 0
@@ -35,6 +50,32 @@ final class WebPAnimation: ImageSourceAnimation {
             foreignProfile = false
         }
         WebPDemuxDelete(demuxer)
+    }
+
+    // U62: a file without all its chunks has an empty canvas and no frames.
+    var containerProperties: CFDictionary? {
+        [
+            kCGImagePropertyFileSize: bytes.count,
+            kCGImagePropertyWebPDictionary: [
+                kCGImagePropertyWebPCanvasPixelWidth: canvasSize.width,
+                kCGImagePropertyWebPCanvasPixelHeight: canvasSize.height,
+                kCGImagePropertyWebPLoopCount: loopCount,
+                kCGImagePropertyWebPFrameInfoArray: delays.map { frameTiming($0) },
+            ] as CFDictionary,
+        ]
+    }
+
+    func properties(at index: Int) -> CFDictionary {
+        guard delays.indices.contains(index) else { return [:] }
+        var properties: CFDictionary = [
+            kCGImagePropertyPixelWidth: canvasSize.width,
+            kCGImagePropertyPixelHeight: canvasSize.height,
+            kCGImagePropertyDepth: 8,
+            kCGImagePropertyColorModel: kCGImagePropertyColorModelRGB,
+        ]
+        if declaresAlpha { properties[kCGImagePropertyHasAlpha] = true }
+        if animated { properties[kCGImagePropertyWebPDictionary] = frameTiming(delays[index]) }
+        return properties
     }
 
     deinit {

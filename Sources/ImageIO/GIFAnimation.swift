@@ -18,6 +18,10 @@ final class GIFAnimation: ImageSourceAnimation {
         let file: UnsafeMutablePointer<GifFileType>
         // Whether an ICC profile extension read so far is other than sRGB.
         private(set) var foreignProfile = false
+        // The times the frames play, and whether the trailer was reached.
+        private(set) var loopCount = 1
+        private(set) var ended = false
+        private(set) var hasControl = false
 
         init?(_ bytes: [UInt8]) {
             input = Input(bytes)
@@ -42,6 +46,7 @@ final class GIFAnimation: ImageSourceAnimation {
         func nextImage() -> GraphicsControlBlock? {
             var control = GraphicsControlBlock(DisposalMode: 0, UserInputFlag: false,
                                                DelayTime: 0, TransparentColor: -1)
+            hasControl = false
             while true {
                 var type = UNDEFINED_RECORD_TYPE
                 guard DGifGetRecordType(file, &type) == GIF_OK else { return nil }
@@ -57,18 +62,27 @@ final class GIFAnimation: ImageSourceAnimation {
                     let holdsProfile = code == APPLICATION_EXT_FUNC_CODE && block.map {
                         $0[0] == 11 && "ICCRGBG1012".utf8.elementsEqual(UnsafeBufferPointer(start: $0 + 1, count: 11))
                     } == true
+                    let holdsLoop = code == APPLICATION_EXT_FUNC_CODE && block.map {
+                        $0[0] == 11 && "NETSCAPE2.0".utf8.elementsEqual(UnsafeBufferPointer(start: $0 + 1, count: 11))
+                    } == true
                     var profile: [UInt8] = []
                     while let bytes = block {
                         if code == GRAPHICS_EXT_FUNC_CODE {
-                            _ = DGifExtensionToGCB(Int(bytes[0]), bytes + 1, &control)
+                            if DGifExtensionToGCB(Int(bytes[0]), bytes + 1, &control) == GIF_OK { hasControl = true }
                         }
                         guard DGifGetExtensionNext(file, &block) == GIF_OK else { return nil }
+                        // U60: a repeat count of n plays n + 1 times, and 0 stays 0.
+                        if holdsLoop, let next = block, next[0] == 3, next[1] == 1 {
+                            let repeats = Int(next[2]) | Int(next[3]) << 8
+                            loopCount = repeats == 0 ? 0 : repeats + 1
+                        }
                         if holdsProfile, let next = block {
                             profile += UnsafeBufferPointer(start: next + 1, count: Int(next[0]))
                         }
                     }
                     if holdsProfile && nashi_icc_srgb(profile, profile.count) == 0 { foreignProfile = true }
                 default:
+                    ended = type == TERMINATE_RECORD_TYPE
                     return nil
                 }
             }
@@ -89,6 +103,11 @@ final class GIFAnimation: ImageSourceAnimation {
     private let bytes: [UInt8]
     let count: Int
     private let foreignProfile: Bool
+    // Each whole frame's delay in seconds, or nil without a graphic control.
+    private var delays: [Double?] = []
+    private var screen: (width: Int, height: Int, globalColors: Bool)?
+    private var loopCount = 1
+    private var ended = false
     private var reader: Reader?
     private var canvas: CFData?
     private var composed = 0
@@ -97,20 +116,54 @@ final class GIFAnimation: ImageSourceAnimation {
 
     init(_ data: CFData) {
         bytes = [UInt8](data)
-        var count = 0
         var foreignProfile = false
+        var delays: [Double?] = []
         if let reader = Reader(bytes) {
-            while reader.nextImage() != nil && reader.skipImage() { count += 1 }
+            while let control = reader.nextImage(), reader.skipImage() {
+                delays.append(reader.hasControl ? Double(control.DelayTime) / 100 : nil)
+            }
             foreignProfile = reader.foreignProfile
+            screen = (Int(reader.file.pointee.SWidth), Int(reader.file.pointee.SHeight),
+                      reader.file.pointee.SColorMap != nil)
+            loopCount = reader.loopCount
+            ended = reader.ended
         }
         self.foreignProfile = foreignProfile
-        self.count = count
+        self.delays = delays
+        count = delays.count
     }
 
-    func image(at index: Int) -> CGImage? {
-        guard index >= 0 && index < count else { return nil }
-        // Samples are not converted, so only sRGB ones can be tagged.
-        if foreignProfile { nashiUnimplemented("CGImageSourceCreateImageAtIndex") }
+    var containerProperties: CFDictionary? {
+        var properties: CFDictionary = [kCGImagePropertyFileSize: bytes.count]
+        // U61: the size alone before the file opens, nothing while it lacks its end.
+        guard let screen else { return properties }
+        guard ended else { return nil }
+        properties[kCGImagePropertyGIFDictionary] = [
+            kCGImagePropertyGIFCanvasPixelWidth: screen.width,
+            kCGImagePropertyGIFCanvasPixelHeight: screen.height,
+            kCGImagePropertyGIFHasGlobalColorMap: screen.globalColors,
+            kCGImagePropertyGIFLoopCount: loopCount,
+            kCGImagePropertyGIFFrameInfoArray: delays.map { frameTiming($0 ?? 0) },
+        ] as CFDictionary
+        return properties
+    }
+
+    func properties(at index: Int) -> CFDictionary {
+        guard let screen, delays.indices.contains(index) else { return [:] }
+        var properties: CFDictionary = [
+            kCGImagePropertyPixelWidth: screen.width,
+            kCGImagePropertyPixelHeight: screen.height,
+            kCGImagePropertyDepth: 8,
+            kCGImagePropertyColorModel: kCGImagePropertyColorModelRGB,
+        ]
+        if !foreignProfile { properties[kCGImagePropertyProfileName] = "sRGB IEC61966-2.1" }
+        // As the image's alpha (U47).
+        if index > 0 || !isOpaque(composedThrough(index)) { properties[kCGImagePropertyHasAlpha] = true }
+        if let delay = delays[index] { properties[kCGImagePropertyGIFDictionary] = frameTiming(delay) }
+        return properties
+    }
+
+    private func composedThrough(_ index: Int) -> CFData? {
         if index < composed - 1 || reader == nil { restart() }
         while composed <= index {
             guard compose() else {
@@ -118,8 +171,20 @@ final class GIFAnimation: ImageSourceAnimation {
                 return nil
             }
         }
-        guard let canvas, let reader else { return nil }
-        let opaque = index == 0 && stride(from: 3, to: canvas.count, by: 4).allSatisfy { canvas[$0] == 255 }
+        return canvas
+    }
+
+    private func isOpaque(_ canvas: CFData?) -> Bool {
+        guard let canvas else { return false }
+        return stride(from: 3, to: canvas.count, by: 4).allSatisfy { canvas[$0] == 255 }
+    }
+
+    func image(at index: Int) -> CGImage? {
+        guard index >= 0 && index < count else { return nil }
+        // Samples are not converted, so only sRGB ones can be tagged.
+        if foreignProfile { nashiUnimplemented("CGImageSourceCreateImageAtIndex") }
+        guard let canvas = composedThrough(index), let reader else { return nil }
+        let opaque = index == 0 && isOpaque(canvas)
         return sourceCanvasImage(canvas, width: Int(reader.file.pointee.SWidth),
                                  height: Int(reader.file.pointee.SHeight), opaque: opaque)
     }

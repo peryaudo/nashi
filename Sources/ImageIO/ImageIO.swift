@@ -111,11 +111,17 @@ public let kCGImagePropertyExifColorSpace: CFString = "ColorSpace"
 public let kCGImagePropertyExifPixelXDimension: CFString = "PixelXDimension"
 public let kCGImagePropertyExifPixelYDimension: CFString = "PixelYDimension"
 
-// Source identity and type recognition follow memo U6–U12.
+// Source identity and type recognition follow memo U6–U12, incremental state U57.
 public final class CGImageSource: Hashable {
-    fileprivate var data: CFData
+    fileprivate let received: ImageSourceData
+    fileprivate var data: CFData { received.bytes }
     fileprivate let incremental: Bool
     fileprivate var final: Bool
+    fileprivate var updated = false
+    // The type first recognized, which later recognized data keeps.
+    private var establishedType: String?
+    // The indices an incremental source has handed an image out for.
+    fileprivate var handedOut: Set<Int> = []
     fileprivate var cached: [Int: [Int: CGImage]] = [:]
     private var animationStorage: ImageSourceAnimation?
     // The GIF or WebP reader of the current data.
@@ -130,19 +136,22 @@ public final class CGImageSource: Hashable {
         return animationStorage
     }
     fileprivate func replace(_ data: CFData, final: Bool) {
-        self.data = data
+        received.bytes = data
+        updated = true
+        establishedType = recognizedType == nil ? nil : establishedType ?? recognizedType
         self.final = final
         cached.removeAll()
         animationStorage = nil
     }
     fileprivate init(_ data: CFData, incremental: Bool) {
-        self.data = data
+        received = ImageSourceData(data)
         self.incremental = incremental
         self.final = !incremental
     }
     public static func == (lhs: CGImageSource, rhs: CGImageSource) -> Bool { lhs === rhs }
     public func hash(into hasher: inout Hasher) { hasher.combine(ObjectIdentifier(self)) }
-    fileprivate var type: String? {
+    fileprivate var type: String? { incremental ? establishedType : recognizedType }
+    private var recognizedType: String? {
         // U7, U10 and U39: recognition requires more than a format signature.
         if data.count >= 10 && data.starts(with: [137,80,78,71,13,10,26,10]) { return "public.png" }
         if data.count >= 5 && data.starts(with: [255,216,255]) {
@@ -161,7 +170,8 @@ public func CGImageSourceCreateIncremental(_ options: CFDictionary?) -> CGImageS
     CGImageSource(CFData(), incremental: true)
 }
 public func CGImageSourceUpdateData(_ source: CGImageSource, _ data: CFData, _ final: Bool) {
-    guard source.incremental && !source.final else { return }
+    // U57: shorter data that does not end the source is passed over.
+    guard source.incremental && !source.final && (final || data.count >= source.data.count) else { return }
     source.replace(data, final: final)
 }
 public func CGImageSourceGetType(_ source: CGImageSource) -> CFString? { source.type }
@@ -189,7 +199,8 @@ public func CGImageSourceGetStatus(_ source: CGImageSource) -> CGImageSourceStat
 }
 public func CGImageSourceGetStatusAtIndex(_ source: CGImageSource, _ index: Int) -> CGImageSourceStatus {
     guard let type = source.type else {
-        return source.data.count < 5 ? .statusUnexpectedEOF : .statusUnknownType
+        if source.data.count >= 5 { return .statusUnknownType }
+        return source.updated && !source.final ? .statusReadingHeader : .statusUnexpectedEOF
     }
     // U7 and U39: a recognized JPEG prefix, GIF or WebP with no image yet
     // still answers for index zero.
@@ -197,7 +208,7 @@ public func CGImageSourceGetStatusAtIndex(_ source: CGImageSource, _ index: Int)
         return CGImageSourceGetStatus(source)
     }
     guard index >= 0 && index < CGImageSourceGetCount(source) else { return .statusInvalidData }
-    return CGImageSourceGetStatus(source)
+    return source.handedOut.contains(index) ? .statusComplete : CGImageSourceGetStatus(source)
 }
 // The platform type-identifier inventory recorded in memo U5.
 public func CGImageSourceCopyTypeIdentifiers() -> CFArray {
@@ -229,15 +240,22 @@ public func CGImageSourceCopyProperties(_ source: CGImageSource, _ options: CFDi
     case nil: return nil
     case "public.png": return sourceContainerProperties(source.data, type: "public.png")
     case "public.jpeg", "public.mpo-image": return sourceContainerProperties(source.data, type: "public.jpeg")
+    case "com.compuserve.gif", "org.webmproject.webp": return source.animation?.containerProperties
     default: nashiUnimplemented("CGImageSourceCopyProperties")
     }
 }
 public func CGImageSourceCopyPropertiesAtIndex(_ source: CGImageSource, _ index: Int, _ options: CFDictionary?) -> CFDictionary? {
     guard index >= 0 && index < CGImageSourceGetCount(source) else { return nil }
+    if let animation = source.animation { return animation.properties(at: index) }
     guard let type = source.type, type == "public.png" || type == "public.jpeg" else {
         nashiUnimplemented("CGImageSourceCopyPropertiesAtIndex")
     }
-    return sourceImageProperties(source.data, type: type, index: index, factor: subsampleFactor(options, type: type))
+    var properties = sourceImageProperties(source.data, type: type, index: index, factor: subsampleFactor(options, type: type))
+    // U58: an RGB PNG that is not final yet has alpha.
+    if !source.final && type == "public.png" && isOpaqueRGBPNG(source.data) {
+        properties[kCGImagePropertyHasAlpha] = true
+    }
+    return properties
 }
 
 // U29: the factor is a power of two, at most eight for JPEG.
@@ -246,24 +264,26 @@ private func subsampleFactor(_ options: CFDictionary?, type: CFString?) -> Int {
     let factor = requested < 2 ? 1 : 1 << (Int.bitWidth - 1 - requested.leadingZeroBitCount)
     return type == "public.jpeg" ? min(8, factor) : factor
 }
-public func CGImageSourceCreateThumbnailAtIndex(_ source: CGImageSource, _ index: Int, _ options: CFDictionary?) -> CGImage? {
-    guard index >= 0 && index < CGImageSourceGetCount(source) else { return nil }
-    nashiUnimplemented("CGImageSourceCreateThumbnailAtIndex")
-}
 public func CGImageSourceCreateImageAtIndex(_ source: CGImageSource, _ index: Int, _ options: CFDictionary?) -> CGImage? {
     guard index >= 0 && index < CGImageSourceGetCount(source) else { return nil }
     let shouldCache = options?[kCGImageSourceShouldCache] as? Bool ?? true
     // U29: GIF and WebP are not subsampled.
     let supportedFactor = source.animation != nil ? 1 : subsampleFactor(options, type: source.type)
     if shouldCache, let cached = source.cached[index]?[supportedFactor] { return cached }
+    // U59: a WebP has no image until its data is final.
+    if !source.final && source.type == "org.webmproject.webp" { return nil }
     let image: CGImage?
     if source.type == "public.png", let animation = PNGAnimation(source.data) {
         image = animation.image(at: index)
     } else if let animation = source.animation {
         image = animation.image(at: index)
+    } else if !source.final && supportedFactor == 1, let partial = partialSourceImage(source.received, type: source.type) {
+        image = partial
     } else {
         image = decodeSourceImage(source.data, type: source.type, factor: supportedFactor)
+            ?? (source.final && source.type == "public.jpeg" && supportedFactor == 1 ? scanlessJPEGImage(source.data) : nil)
     }
+    if !source.final && image != nil { source.handedOut.insert(index) }
     if shouldCache, let image { source.cached[index, default: [:]][supportedFactor] = image }
     return image
 }
@@ -272,7 +292,7 @@ func decodeSourceImage(_ data: CFData, type: CFString?, factor: Int = 1, straigh
     var decoded = NashiSourcePixels()
     let success = data.withUnsafeBytes { bytes in
         switch type {
-        case "public.png": return nashi_source_png(bytes.bindMemory(to: UInt8.self).baseAddress, bytes.count, &decoded, straightAlpha ? 1 : 0)
+        case "public.png": return nashi_source_png(bytes.bindMemory(to: UInt8.self).baseAddress, bytes.count, &decoded, straightAlpha ? 1 : 0, 0)
         case "public.jpeg": return nashi_source_jpeg(bytes.bindMemory(to: UInt8.self).baseAddress, bytes.count, &decoded, UInt32(factor), allowTruncatedJPEG ? 1 : 0)
         default: return Int32(0)
         }
@@ -313,6 +333,8 @@ func decodeSourceImage(_ data: CFData, type: CFString?, factor: Int = 1, straigh
 
 protocol ImageSourceAnimation: AnyObject {
     var count: Int { get }
+    var containerProperties: CFDictionary? { get }
+    func properties(at index: Int) -> CFDictionary
     func image(at index: Int) -> CGImage?
 }
 

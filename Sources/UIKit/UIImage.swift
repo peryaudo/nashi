@@ -258,7 +258,9 @@ open class UIImage: NSObject, NSSecureCoding, NSItemProviderReading, NSItemProvi
 
     private static func decode(_ data: Data) -> (image: CGImage, orientation: Orientation)? {
         guard let source = CGImageSourceCreateWithData(data as CFData, nil),
-              let image = CGImageSourceCreateImageAtIndex(source, 0, nil) ?? nashiImageSourceCreatePartialJPEG(source) else { return nil }
+              // An image without pixels (ImageSource U65) is read as a partial JPEG too.
+              let image = CGImageSourceCreateImageAtIndex(source, 0, nil).flatMap({ $0.dataProvider?.data == nil ? nil : $0 })
+                ?? nashiImageSourceCreatePartialJPEG(source) else { return nil }
         let orientation: Orientation
         switch nashiImageSourceOrientation(source) {
         case 2: orientation = .upMirrored
