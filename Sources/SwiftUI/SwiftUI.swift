@@ -128,7 +128,7 @@ public nonisolated struct Button<Label>: View where Label : View {
     internal let action: @MainActor () -> Void
     internal let label: Label
     @preconcurrency public nonisolated init(action: @escaping @MainActor () -> Void, @ViewBuilder label: () -> Label) { self.action = action; self.label = label() }
-    public var body: some View { TapLayoutView(content: label, count: 1, action: .button(action), isButton: true) }
+    public var body: some View { TapLayoutView(content: label, count: 1, action: .button(action), isButton: true, tintsShapes: true) }
 }
 
 public nonisolated struct CircularProgressViewStyle: ProgressViewStyle {
@@ -320,6 +320,8 @@ public struct EnvironmentValues: CustomStringConvertible {
     public var sizeCategory: ContentSizeCategory = .large
     public var font: Font? = nil
     public var multilineTextAlignment: TextAlignment = .leading
+    /// Whether the view is in a button's label, whose unpainted shapes take the tint.
+    internal var isButtonLabel = false
     public subscript<K>(key: K.Type) -> K.Value where K : EnvironmentKey {
         get {
             guard let stored = values[ObjectIdentifier(key)] else {
@@ -335,7 +337,7 @@ public struct EnvironmentValues: CustomStringConvertible {
               servesAccessibilityClient == other.servesAccessibilityClient,
               holdsAccessibilityWrites == other.holdsAccessibilityWrites,
               layoutDirection == other.layoutDirection, locale == other.locale, sizeCategory == other.sizeCategory,
-              font == other.font, multilineTextAlignment == other.multilineTextAlignment,
+              font == other.font, multilineTextAlignment == other.multilineTextAlignment, isButtonLabel == other.isButtonLabel,
               values.count == other.values.count else { return false }
         return values.allSatisfy { key, value in
             guard let otherValue = other.values[key] else { return false }

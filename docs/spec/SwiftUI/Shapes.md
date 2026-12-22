@@ -227,32 +227,23 @@ On the target, a tap inside the view's content shape counts and one outside of i
 
 ## Drawing
 
-The `pixels_*` probes have no golden yet. Until the oracle records them, the target draws from the documentation and from what Core Graphics' own drawing was observed to do.
+The `pixels_*` probes record what the oracle draws:
 
-- A fill covers the path by the nonzero rule, or the even-odd one (D21), and is antialiased unless the style says otherwise.
-- A stroke covers what Core Graphics strokes for the same path, width, cap, join, miter limit, dash and phase ([Stroke](../CoreGraphics/Stroke.md)). It is centered on the path and may reach beyond the frame; the frame does not change (V1–V9).
-- The path's coordinates start at the view's corner, rounded to the nearest pixel. In a right-to-left environment the path is mirrored within the width of the frame (D16).
-- Without a fill or a stroke a shape is filled with the foreground color (D13): black in the light style, white in the dark one, as the target draws text.
-- A `Color` made of a `UIColor` is resolved by the color scheme of the shape's environment. A change of the shape, the style or the state behind them draws anew.
+- A fill covers the path by the nonzero rule, or the even-odd one (D21): `pixels_fill_rules`. Insets and both corner styles: `pixels_fill_insets`.
+- A stroke is centered on the path and may reach beyond the frame (`pixels_stroke_outlines`), with the caps, joins, miter limit, dashes and dash phase of its style (`pixels_stroke_caps`, `pixels_stroke_joins`, `pixels_stroke_dashes`). The target strokes as Core Graphics does ([Stroke](../CoreGraphics/Stroke.md)).
+- Without a fill or a stroke a shape takes the foreground color (D13): black in the light scheme, white in the dark one. A dynamic `UIColor` is resolved by the color scheme of the shape's environment (`pixels_color_schemes`).
+- In the label of a button an unfilled shape takes the accent blue (0, 136, 255) in the light scheme; a fill keeps its color (`pixels_button_foreground`).
+- In a right-to-left environment a path is mirrored within the width of the frame (D16, `pixels_right_to_left`).
+- A change of the shape, color, fill rule, line width, dash phase or color scheme draws anew (`pixels_state_updates`), and the layers compose as other views do (`pixels_shape_layers`).
+
+From the documentation alone: a fill is antialiased unless the style says otherwise (D21), and the path's coordinates start at the view's corner, rounded to the nearest pixel.
+
+The drawing into one pixel per point darkens or lightens some samples about 1.5 points inside a painted edge by up to 5/255 (`pixels_right_to_left`, `pixels_state_updates`, `pixels_stroke_dashes`, `pixels_stroke_joins`). The target draws each layer straight into the bitmap and does not reproduce this.
 
 ## Ended the process
 
 The target stops with a diagnostic where it has to draw: a path with a coordinate that is not finite; a line width that is negative or not finite; a miter limit that is not finite; what `CGContext.setLineDash` traps on; a `ShapeStyle` other than `Color`; `Color.red`, which has no resolution yet. A line width of zero and an empty path draw nothing.
 
-## Drawing probes, not yet verified against the oracle
-
-| Question | Public probes |
-|---|---|
-| Fill of two nested contours wound the same way, by both rules, of a shape and a `Path` | `pixels_fill_rules` |
-| Rectangles and rounded rectangles of both corner styles, with and without an inset | `pixels_fill_insets` |
-| Stroke reach and the three caps; stroked rectangles and rounded rectangles | `pixels_stroke_caps`, `pixels_stroke_outlines` |
-| The three joins and a miter limit of 1; dashes and positive and negative dash phases | `pixels_stroke_joins`, `pixels_stroke_dashes` |
-| The default color and a dynamic `UIColor` under both color schemes | `pixels_color_schemes` |
-| Shapes in a `ZStack`, a background and an overlay, under `opacity` and `frame` | `pixels_shape_layers` |
-| Redraw after a change of the shape, color, fill rule, line width, dash phase and color scheme, and back | `pixels_state_updates` |
-| Paths and a custom shape from left to right and from right to left | `pixels_right_to_left` |
-| A shape in a button's label, and under a tint | `pixels_button_foreground`, `pixels_tinted_foreground` |
-
 ## Not probed: drawing
 
-No probe samples a fill without antialiasing, a negative line width, or a fill or stroke that reaches far outside of the window. These stay unverified.
+A fill without antialiasing, a negative line width, and a fill or stroke that reaches far outside of the window. In a button's label: the dark scheme (the target takes `UIColor.systemBlue`), a disabled button (the target takes the foreground color) and the label of a button in a navigation bar.

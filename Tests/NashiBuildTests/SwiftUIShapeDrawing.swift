@@ -57,14 +57,20 @@ private let other: Pixel = [0, 0, 255, 255]
 private let clear: Pixel = [0, 0, 0, 0]
 
 @main @MainActor struct ShapeDrawing {
+    /// Runs the one section or input named, so that each process stays short.
     static func main() {
-        if let input = CommandLine.arguments.dropFirst().first { return stops(input) }
-        fills()
-        strokes()
-        composition()
-        styles()
-        updates()
-        mirroring()
+        switch CommandLine.arguments.dropFirst().first {
+        case "fills": fills()
+        case "strokes": strokes()
+        case "composition": composition()
+        case "wide-curves": wideCurves()
+        case "buttons": buttons()
+        case "styles": styles()
+        case "updates": updates()
+        case "mirroring": mirroring()
+        case let input?: stops(input)
+        case nil: preconditionFailure("name a section or an input")
+        }
     }
 
     private static func fills() {
@@ -167,6 +173,29 @@ private let clear: Pixel = [0, 0, 0, 0]
         }
     }
 
+    /// A wide stroke of many short segments, more than the rasterizer takes at once.
+    private static func wideCurves() {
+        let tile = RoundedRectangle(cornerRadius: 24).stroke(Color(red), style: StrokeStyle(lineWidth: 24)).tile("curves")
+        mounted(tile) { pixel, _ in
+            expect(pixel("curves", 0, 30), ink, "left side of a wide continuous outline")
+            expect(pixel("curves", 50, 0), ink, "top of a wide continuous outline")
+            expect(pixel("curves", 50, 30), clear, "inside a wide continuous outline")
+        }
+    }
+
+    private static func buttons() {
+        let tiles = VStack(spacing: 4) {
+            Button(action: {}) { Nested() }.tile("label")
+            Button(action: {}) { Nested().fill(Color(red)) }.tile("filled")
+            Button(action: {}) { Nested() }.disabled(true).tile("disabled")
+        }
+        mounted(tiles) { pixel, _ in
+            expect(pixel("label", 20, 30), [0, 136, 255, 255], "an unpainted shape takes the tint")
+            expect(pixel("filled", 20, 30), ink, "a fill keeps its color")
+            expect(pixel("disabled", 20, 30), [0, 0, 0, 255], "a disabled button does not tint")
+        }
+    }
+
     private static func styles() {
         let tiles = VStack(spacing: 4) {
             Nested().fill(Color(dynamic)).tile("light")
@@ -234,7 +263,7 @@ private let clear: Pixel = [0, 0, 0, 0]
         case "nan-path": AnyView(Path(CGRect(x: 0, y: CGFloat.nan, width: 10, height: 10)).fill(Color(red)).tile("t"))
         case "other-style": AnyView(Nested().fill(OtherStyle()).tile("t"))
         case "unresolved-color": AnyView(Nested().fill(Color.red).tile("t"))
-        default: AnyView(EmptyView())
+        default: preconditionFailure("unknown input " + input)
         }
         mounted(view) { _, _ in }
     }

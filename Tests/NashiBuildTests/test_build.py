@@ -2348,8 +2348,11 @@ precondition(germanSize.width > englishSize.width)
                  *flags["link_flags"], "-o", str(executable)],
                 capture_output=True, text=True, timeout=120)
             self.assertEqual(compiled.returncode, 0, compiled.stderr)
-            run = subprocess.run([executable], capture_output=True, text=True, timeout=30)
-            self.assertEqual(run.returncode, 0, run.stderr)
+            for section in ("fills", "strokes", "composition", "wide-curves", "buttons", "styles",
+                            "updates", "mirroring"):
+                with self.subTest(section):
+                    run = subprocess.run([executable, section], capture_output=True, text=True, timeout=30)
+                    self.assertEqual(run.returncode, 0, run.stderr)
             for given, diagnostic in (
                     ("negative-width", "Shape.stroke(_:style:)"),
                     ("nan-width", "Shape.stroke(_:style:)"),

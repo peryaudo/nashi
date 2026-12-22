@@ -265,6 +265,11 @@ extension PathCore {
             difference = [Int](repeating: 0, count: (width + 1) * height)
         }
 
+        mutating func add(_ other: SpanCoverage) {
+            for index in partial.indices { partial[index] += other.partial[index] }
+            for index in difference.indices { difference[index] += other.difference[index] }
+        }
+
         mutating func add(y: Int, spans: UnsafeBufferPointer<FT_Span>) {
             let row = height - 1 - y / scale
             let offset = row * width
@@ -303,19 +308,41 @@ extension PathCore {
     private static func supersampledCoverage(library: FT_Library, outline: inout FT_Outline,
                                              width: Int, height: Int, scale: Int) -> [UInt8] {
         var coverage = SpanCoverage(width: width, height: height, scale: scale)
-        let error = withUnsafeMutablePointer(to: &coverage) { accumulator in
-            var params = FT_Raster_Params()
-            params.flags = FT_RASTER_FLAG_AA | FT_RASTER_FLAG_DIRECT | FT_RASTER_FLAG_CLIP
-            params.clip_box = FT_BBox(xMin: 0, yMin: 0, xMax: width * scale, yMax: height * scale)
-            params.user = UnsafeMutableRawPointer(accumulator)
-            params.gray_spans = { y, count, spans, user in
-                guard let spans, let user else { return }
-                let accumulator = user.assumingMemoryBound(to: SpanCoverage.self)
-                accumulator.pointee.add(y: Int(y), spans: UnsafeBufferPointer(start: spans, count: Int(count)))
+        // FreeType's cell pool overflows where many edges cross a scanline. Such a box is rendered in halves.
+        var boxes = [FT_BBox(xMin: 0, yMin: 0, xMax: width * scale, yMax: height * scale)]
+        var split = false
+        while let box = boxes.popLast() {
+            var part = SpanCoverage(width: width, height: height, scale: scale)
+            let error = withUnsafeMutablePointer(to: &part) { accumulator in
+                var params = FT_Raster_Params()
+                params.flags = FT_RASTER_FLAG_AA | FT_RASTER_FLAG_DIRECT | FT_RASTER_FLAG_CLIP
+                params.clip_box = box
+                params.user = UnsafeMutableRawPointer(accumulator)
+                params.gray_spans = { y, count, spans, user in
+                    guard let spans, let user else { return }
+                    let accumulator = user.assumingMemoryBound(to: SpanCoverage.self)
+                    accumulator.pointee.add(y: Int(y), spans: UnsafeBufferPointer(start: spans, count: Int(count)))
+                }
+                return FT_Outline_Render(library, &outline, &params)
             }
-            return FT_Outline_Render(library, &outline, &params)
+            let columns = box.xMax - box.xMin, rows = box.yMax - box.yMin
+            if error == 0 {
+                if split { coverage.add(part) } else { coverage = part }
+            } else if error == 0x62 && max(columns, rows) > 1 { // FT_Err_Raster_Overflow
+                var low = box, high = box
+                if columns >= rows {
+                    low.xMax = box.xMin + columns / 2
+                    high.xMin = low.xMax
+                } else {
+                    low.yMax = box.yMin + rows / 2
+                    high.yMin = low.yMax
+                }
+                boxes += [low, high]
+                split = true
+            } else {
+                nashiUnimplemented("CGContext path rasterization")
+            }
         }
-        guard error == 0 else { nashiUnimplemented("CGContext path rasterization") }
         return coverage.bitmap()
     }
 

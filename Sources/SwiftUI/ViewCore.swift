@@ -2558,10 +2558,12 @@ internal nonisolated struct TapLayoutView<Content: View>: View, LayoutView {
     let count: Int
     let action: TapAction
     let isButton: Bool
+    var tintsShapes = false
     var body: Never { nashiUnimplemented("PrimitiveView.body") }
     @MainActor fileprivate func layout(engine: ViewEngine, node: ViewNode, environment: EnvironmentValues, revision: Int) -> ViewLayout {
         var labelEnvironment = environment
         if isButton { labelEnvironment.multilineTextAlignment = .center }
+        if tintsShapes { labelEnvironment.isButtonLabel = true }
         var child = engine.build(content, node: node.child(0), environment: labelEnvironment, revision: revision)
         if isButton, let members = child.members {
             child = stackLayout(members, axis: true, spacing: nil, alignment: .center, environment: labelEnvironment)
@@ -3390,9 +3392,13 @@ private func interfaceStyle(_ environment: EnvironmentValues) -> UITraitCollecti
     })
 }
 
-/// A shape without a fill or a stroke takes the foreground color (Shapes D13).
+/// A shape without a fill or a stroke takes the foreground color (Shapes D13), which in the label of
+/// an enabled button is the tint (Shapes `pixels_button_foreground`).
 private func foregroundPaint(_ environment: EnvironmentValues) -> ShapePaint {
-    ShapePaint(operation: .fill(FillStyle()), color: UIColor(white: environment.colorScheme == .dark ? 1 : 0, alpha: 1))
+    let color = environment.isButtonLabel && environment.isEnabled
+        ? UIColor.systemBlue.resolvedColor(with: interfaceStyle(environment))
+        : UIColor(white: environment.colorScheme == .dark ? 1 : 0, alpha: 1)
+    return ShapePaint(operation: .fill(FillStyle()), color: color)
 }
 
 internal nonisolated struct DefaultShapeBody<S: Shape>: View, LayoutView {

@@ -25,17 +25,20 @@ https://developer.apple.com/documentation/swiftui/shape.
 
 The entries of `Path`, `Shape`, `InsettableShape`, `RoundedRectangle` and `Animatable` are under `SwiftUI/<Type>`, which are not target areas, with `membersTranscribed` false. What is missing stays so until these areas are queued.
 
+## Public probes left failing
+
+- `pixels_shape_layers` calls `View.overlay(alignment:content:)` and `pixels_tinted_foreground` calls `View.tint(_:)`. Neither has an api-docs entry, so the target does not declare them.
+- `pixels_right_to_left`, `pixels_state_updates`, `pixels_stroke_dashes` and `pixels_stroke_joins` each have samples about 1.5 points from a painted edge that read the oracle's resampling to one pixel per point, off by 3/255 to 5/255. Their other samples match.
+
 ## Drawing
 
-Which pixels a fill or a stroke covers, the default color and the mirroring from right to left are drawn from the documentation and Core Graphics' observed drawing, not verified against the oracle
-(the memo's section "Drawing probes, not yet verified against the oracle"). The `pixels_*` probes ask these and have no golden yet.
-
 - Only `Color` paints. Another `ShapeStyle` stops with a diagnostic, as does `Color.red`.
-- The default foreground is black or white by the color scheme. A tint, as a button gives its label, is not applied; `pixels_button_foreground` records what the oracle does.
-- `pixels_tinted_foreground` calls `View.tint(_:)`, for which the api-docs have no entry. Where the target does not declare it, the probe waits for that member.
+- A tint set by `View.tint(_:)` is not declared. Text in a button's label is not tinted, unlike its unfilled shapes.
 - A dynamic color sees the interface style of the environment's color scheme and no other trait of the hierarchy.
+- `UIView.overrideUserInterfaceStyle` takes `unspecified` and `light`; `dark` stops with a diagnostic.
 - A fill or stroke that is wider or taller than the window is drawn only where the window shows it at the time of layout.
-- A negative line width stops with a diagnostic. No probe asks what the oracle does, nor how a fill without antialiasing or one reaching far outside of the window is drawn.
+- A negative line width stops with a diagnostic.
+- What no probe asks is in the memo's section "Not probed: drawing".
 
 ## Not verified against the oracle
 
