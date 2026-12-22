@@ -53,7 +53,8 @@ the target writes and reads back `Orientation`. The writer cannot tell the two a
 
 ### Traps
 
-`CGImageDestinationAddImageFromSource` traps for a source that says more than the destination writes:
+`CGImageDestinationAddImageFromSource` traps for a source other than a still PNG or a JPEG, and for
+one that says more than the destination writes:
 GPS, XMP, compressed PNG text, comments, other Exif, TIFF, IPTC and PNG text entries, and a PNG
 calibration other than sRGB's.
 

@@ -179,9 +179,11 @@ public func CGImageDestinationAddImageFromSource(_ idst: CGImageDestination, _ i
     let fromJPEG = CGImageSourceGetType(isrc) == "public.jpeg" && idst.writesJPEG
     let separate = fromJPEG && inherited.hasTIFFResolution
     let merged = inherited.merged(with: options, separateResolution: separate)
-    // U17: a JPEG's pixels are coded anew only for a quality, another size or a thumbnail.
+    // U17: a JPEG's pixels are coded anew only for a quality, another size, a thumbnail or other colors.
     let recoded = [kCGImageDestinationLossyCompressionQuality, kCGImageDestinationImageMaxPixelSize]
-        .contains { options[$0] is NSNumber } || options[kCGImageDestinationEmbedThumbnail] as? Bool == true
+        .contains { options[$0] is NSNumber }
+        || [kCGImageDestinationEmbedThumbnail, kCGImageDestinationOptimizeColorForSharing]
+            .contains { options[$0] as? Bool == true }
     idst.add(.init(image: image, properties: merged, separateResolution: separate,
                    compressed: fromJPEG && !recoded ? isrc.data : nil))
 }

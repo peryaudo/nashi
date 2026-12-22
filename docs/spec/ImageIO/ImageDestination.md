@@ -392,11 +392,13 @@ Nothing above decides these; each is the writer's own.
 - A thumbnail's longer side is 160, or the image's when that is shorter (U32 gives one size).
 - A count of zero or less sets no limit (U6 adds one image only).
 - From a source: orientation, resolution, the PNG text entries and progressive coding are taken over,
-  read from PNG chunks, Exif, JFIF and IPTC; anything else traps. A PNG's sRGB calibration goes on as
+  read from PNG chunks, Exif, JFIF and IPTC; anything else traps, as do an animated PNG and a source
+  of any other type. A PNG's sRGB calibration goes on as
   gamma and chromaticities without the `sRGB` chunk, and a null PNG dictionary removes it (U18:
   `png_to_png_nil`, `_override`, `_remove`). The options do not replace a Title, Author, Copyright or
   Description the source has (`png_to_png_override`, `jpeg_to_png_override`). A JPEG copied to JPEG keeps its
-  coefficients unless a quality, a maximum pixel size or a thumbnail is asked for (U17). A null removes
+  coefficients unless a quality, a maximum pixel size, a thumbnail or colors for sharing are asked for
+  (U17). A null removes
   its value (U18); of the PNG dictionary see above.
 
 ## Not probed
@@ -420,6 +422,9 @@ Nothing above decides these; each is the writer's own.
 - Adding from a source that has orientation and resolution with a null value for the whole TIFF,
   JFIF or Exif dictionary. U18 covers null for a property and for nested resolution keys only.
 - What a source's GPS, XMP and camera entries become in the written file.
+- A frame of an animated PNG, GIF or WebP source added to a destination: the read-back of the written
+  file, its delays among them. These trap here.
+- A Display P3 JPEG source added to JPEG with color for sharing: the read-back profile and samples.
 - A PNG with an Author or a Copyright text and no IPTC records, added from a source with another value
   for that key.
 - What the oracle's file holds for an image mask (`png_layout_mask` names a gray profile,

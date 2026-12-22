@@ -14,10 +14,17 @@ struct SourceMetadata {
     private var text: [AnyHashable: Any] = [:]
     private var headerDPI: (x: Double, y: Double)?
 
-    /// Traps for a file that says something the destination cannot carry over.
+    /// Traps for a file that says something the destination cannot carry over: any file but a still
+    /// PNG or a JPEG, as none of what another says is read.
     init(_ data: Data) {
         let bytes = [UInt8](data)
-        if bytes.starts(with: [137, 80, 78, 71]) { readPNG(bytes) } else { readJPEG(bytes) }
+        if bytes.starts(with: [137, 80, 78, 71]) {
+            readPNG(bytes)
+        } else if bytes.starts(with: [0xff, 0xd8]) {
+            readJPEG(bytes)
+        } else {
+            refuse()
+        }
         var dpi = headerDPI
         if let x = tiff[kCGImagePropertyTIFFXResolution] as? Double,
            let y = tiff[kCGImagePropertyTIFFYResolution] as? Double {
@@ -118,7 +125,8 @@ struct SourceMetadata {
                 let rest = parts[1].dropFirst(2).split(separator: 0, maxSplits: 2, omittingEmptySubsequences: false)
                 guard rest.count == 3 else { refuse() }
                 add(latin1(parts[0]), String(decoding: rest[2], as: UTF8.self))
-            case "zTXt": refuse()
+            // Animation chunks, whose frame delays are not carried over.
+            case "zTXt", "acTL", "fcTL": refuse()
             case "gAMA": gamma = body
             case "cHRM": chromaticities = body
             case "sRGB": standard = true
