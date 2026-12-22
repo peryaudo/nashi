@@ -20,13 +20,21 @@
       "wait": {"snapshot": {"fixtures": [], "changed": true}}},
     {"id": "plain", "action": "tap", "element": {"type": "button", "label": "Plain"}, "point": [0.5, 0.67],
       "wait": {"snapshot": {"fixtures": [], "changed": false}}},
-    {"id": "push", "action": "tap", "element": {"type": "button", "label": "Push"}, "point": [0.5, 0.75],
+    {"id": "push", "action": "tap", "element": {"type": "button", "label": "Push"}, "point": [0.5, 0.57],
       "wait": {"snapshot": {"fixtures": [], "changed": true}}},
     {"id": "back", "action": "tap", "element": {"type": "button", "label": "Home"}, "point": [0.095, 0.096],
       "wait": {"snapshot": {"fixtures": [], "changed": true}}},
-    {"id": "sheet", "action": "tap", "element": {"type": "button", "label": "Show sheet"}, "point": [0.5, 0.3],
+    {"id": "sheet", "action": "tap", "element": {"type": "button", "label": "Show sheet"}, "point": [0.5, 0.32],
       "wait": {"snapshot": {"fixtures": [], "changed": true}}},
     {"id": "close", "action": "tap", "element": {"type": "button", "label": "Close"}, "point": [0.5, 0.5],
+      "wait": {"snapshot": {"fixtures": [], "changed": true}}},
+    {"id": "overrides", "action": "tap", "element": {"type": "button", "label": "Overrides"}, "point": [0.5, 0.82],
+      "wait": {"snapshot": {"fixtures": [], "changed": true}}},
+    {"id": "override_push", "action": "tap", "element": {"type": "button", "label": "Open"}, "point": [0.5, 0.5],
+      "wait": {"snapshot": {"fixtures": [], "changed": true}}},
+    {"id": "override_sheet", "action": "tap", "element": {"type": "button", "label": "Present"}, "point": [0.5, 0.5],
+      "wait": {"snapshot": {"fixtures": [], "changed": true}}},
+    {"id": "override_close", "action": "tap", "element": {"type": "button", "label": "Dismiss"}, "point": [0.5, 0.5],
       "wait": {"snapshot": {"fixtures": [], "changed": true}}}
   ]
 }

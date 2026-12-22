@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: Apache-2.0
 // Logs EnvironmentValues.accessibilityEnabled at a root view, in a pushed view and in a sheet,
-// first below a root that writes false and then below one that writes nothing.
+// first below a root that writes false, then below one that writes nothing, and last below one
+// that writes false from @State.
 import Foundation
 import SwiftUI
 #if canImport(Darwin)
@@ -36,7 +37,67 @@ private struct Choice: View {
     }
 }
 
+// Writes into its content what it holds in @State: what onAppear copied there, or `first`.
+private struct Overrides: ViewModifier {
+    let name: String
+    var first: Bool?
+    @Environment(\.colorScheme) private var colorScheme
+    @Environment(\.sizeCategory) private var sizeCategory
+    @Environment(\.layoutDirection) private var layoutDirection
+    @Environment(\.accessibilityEnabled) private var enabled
+    @State private var values = EnvironmentValues()
+
+    func body(content: Content) -> some View {
+        content
+            .onAppear {
+                values.colorScheme = colorScheme
+                values.sizeCategory = sizeCategory
+                values.layoutDirection = layoutDirection
+                values.locale = .current
+                values.accessibilityEnabled = first ?? enabled
+                log("\(name) copy \(values.accessibilityEnabled)")
+            }
+            .environment(\.locale, values.locale)
+            .environment(\.sizeCategory, values.sizeCategory)
+            .environment(\.layoutDirection, values.layoutDirection)
+            .environment(\.accessibilityEnabled, values.accessibilityEnabled)
+            .overlay(Toggle(isOn: $values.accessibilityEnabled) { Text("Copied") }.padding(), alignment: .bottom)
+            .environment(\.colorScheme, values.colorScheme)
+    }
+}
+
+private struct OverriddenPushed: View {
+    @State private var shown = false
+
+    var body: some View {
+        Choice(title: "Present") { shown = true }
+            .modifier(Reading(name: "override pushed"))
+            .sheet(isPresented: $shown) {
+                NavigationStack {
+                    Choice(title: "Dismiss") { shown = false }
+                        .modifier(Reading(name: "override sheet"))
+                        .navigationTitle("Sheet")
+                }
+                .modifier(Overrides(name: "override sheet"))
+            }
+    }
+}
+
+private struct OverriddenRoot: View {
+    @State private var path: [Int] = []
+
+    var body: some View {
+        NavigationStack(path: $path) {
+            Choice(title: "Open") { path = [1] }
+                .modifier(Reading(name: "override root"))
+                .navigationTitle("Home")
+                .navigationDestination(for: Int.self) { _ in OverriddenPushed() }
+        }
+    }
+}
+
 private struct Root: View {
+    let leave: () -> Void
     @State private var shown = false
     @State private var path: [Int] = []
 
@@ -45,6 +106,7 @@ private struct Root: View {
             VStack(spacing: 0) {
                 Choice(title: "Show sheet") { shown = true }
                 Choice(title: "Push") { path = [1] }
+                Choice(title: "Overrides", action: leave)
             }
             .modifier(Reading(name: "root"))
             .navigationTitle("Home")
@@ -134,10 +196,13 @@ private struct WrittenRoot: View {
 
 private struct Window: View {
     @State private var plain = false
+    @State private var overridden = false
 
     var body: some View {
-        if plain {
-            Root()
+        if overridden {
+            OverriddenRoot().modifier(Overrides(name: "override root", first: false))
+        } else if plain {
+            Root { overridden = true }
         } else {
             WrittenRoot { plain = true }
                 .environment(\.accessibilityEnabled, false)
