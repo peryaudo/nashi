@@ -658,10 +658,6 @@ public final class CGContext: Hashable {
         let pixelBytes = drawingPixelBytes
         let channels = drawingChannels
         let mode = blendOperation
-        // Ending a nested layer is unobserved on an alpha-only bitmap.
-        if mode != .normal && mode != .copy && storedAlphaInfo == .alphaOnly && !layers.isEmpty {
-            nashiUnimplemented("CGContext.endTransparencyLayer()")
-        }
         for row in 0..<pixelHeight {
             for x in 0..<pixelWidth {
                 var coverage = state.clip?[row * pixelWidth + x] ?? 255
@@ -678,7 +674,8 @@ public final class CGContext: Hashable {
                     composite(at: target, channels: channels) {
                         if alphaInfo == .alphaOnly {
                             var result = $0
-                            result.w = mode.endAlphaOnlyLayer(layer: group.w, destination: $0.w)
+                            result.w = mode.endAlphaOnlyLayer(layer: Double(source[offset + 3]) / 255,
+                                                              destination: $0.w, globalAlpha: Double(state.alpha))
                             return result
                         }
                         if composesGrayAlpha(mode) {

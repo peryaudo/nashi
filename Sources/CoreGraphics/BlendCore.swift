@@ -39,10 +39,13 @@ enum BlendOperation: Int32, CaseIterable {
         }
     }
 
-    // Ending a layer on an alpha-only bitmap records the destination byte
-    // composited with itself, mixed in by the layer's alpha.
-    func endAlphaOnlyLayer(layer: Double, destination: Double) -> Double {
-        let composed = compositeAlphaOnly(source: destination, destination: destination, coverage: 1)
+    // Ending a layer on an alpha-only bitmap records the destination byte,
+    // scaled by the global alpha, composited over that byte and mixed in by the
+    // layer's own alpha. The plus modes limit the sum only after that mix.
+    func endAlphaOnlyLayer(layer: Double, destination: Double, globalAlpha: Double) -> Double {
+        let source = destination * Self.unit(globalAlpha)
+        if self == .plusDarker || self == .plusLighter { return min(1, destination + source * layer) }
+        let composed = compositeAlphaOnly(source: source, destination: destination, coverage: 1)
         return destination + (composed - destination) * layer
     }
 

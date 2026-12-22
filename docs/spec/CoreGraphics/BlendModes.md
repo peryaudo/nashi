@@ -6,7 +6,7 @@ transparency layers. The compositing is implemented in `Sources/CoreGraphics` (`
 `BitmapContext.swift`).
 Documentation statements are own-words summaries of the cited pages.
 
-State of this memo (2026-12-22): oracle goldens exist for 350 public probes. The observations below cite the public golden names in `conformance/goldens/CoreGraphics/BlendModes/` unless another area is named.
+State of this memo (2026-12-22): oracle goldens exist for 359 public probes. The observations below cite the public golden names in `conformance/goldens/CoreGraphics/BlendModes/` unless another area is named.
 
 The public golden `bounded_group_composite` records identical samples for a layer
 bounded by a rectangle and a layer under an equivalent outer clip, with copy mode
@@ -606,16 +606,14 @@ mode: with `D` the destination byte, `X` the alpha-only rule applied to source
 alpha `D` over `D`, and `a` the layer's alpha, the result is `D + (X - D) a`
 within one byte. Pixels the layer left transparent keep `D` under every mode.
 
-## Awaiting goldens
-
-These public probes have no golden yet. The alpha-only rules above rest on destination byte 128.
-Each name ends in `separable`, `nonseparable` or `compositing`, over destination alphas 0, 0.25,
-0.5, 0.75 and 1 with source alphas 1 and 0.6.
-
-- `alpha_only_range_` fills directly.
-- `alpha_only_layer_end_range_` ends a layer under the mode, at global alpha 1 and 0.5.
-- `alpha_only_layer_end_nested_` does the same inside an outer layer that holds the destination.
-  Nashi ends the process as unimplemented here.
+The `alpha_only_range_` and `alpha_only_layer_end_range_` probes repeat the
+direct fills and layer ends over destination alphas 0 to 1, and both rules hold.
+Under global alpha `g` a layer end uses source alpha `g D` in `X`, while `a`
+stays the layer's own alpha; so clear and sourceOut do not change with `g`. For
+plusDarker and plusLighter the sum is limited after the mix, `min(1, D + a g D)`:
+destination byte 191 under a layer of alpha 153 gives 255, not 229. The
+`alpha_only_layer_end_nested_` probes show that ending a layer into another
+layer follows the same rule.
 
 ## How the probes record
 

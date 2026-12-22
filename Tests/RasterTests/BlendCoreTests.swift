@@ -190,11 +190,34 @@ final class BlendCoreTests: XCTestCase {
         ]
         for (mode, opaque, translucent) in cases {
             for (layer, expected) in [(255.0, opaque), (153.0, translucent)] {
-                let result = mode.endAlphaOnlyLayer(layer: layer / 255, destination: 128.0 / 255)
+                let result = mode.endAlphaOnlyLayer(layer: layer / 255, destination: 128.0 / 255, globalAlpha: 1)
                 XCTAssertEqual(result * 255, expected, accuracy: 1, "\(mode) layer \(layer)")
             }
-            XCTAssertEqual(mode.endAlphaOnlyLayer(layer: 0, destination: 128.0 / 255), 128.0 / 255,
+            XCTAssertEqual(mode.endAlphaOnlyLayer(layer: 0, destination: 128.0 / 255, globalAlpha: 1), 128.0 / 255,
                            accuracy: 1e-12, "\(mode) transparent layer")
+        }
+        // The _range_ probes at destination byte 64 and global alpha 0.5.
+        let halved: [(BlendOperation, Double, Double)] = [
+            (.clear, 0, 26), (.sourceIn, 32, 45), (.sourceAtop, 87, 78), (.destinationIn, 9, 31),
+            (.destinationOut, 56, 60), (.plusLighter, 96, 84),
+        ]
+        for (mode, opaque, translucent) in halved {
+            for (layer, expected) in [(255.0, opaque), (153.0, translucent)] {
+                let result = mode.endAlphaOnlyLayer(layer: layer / 255, destination: 64.0 / 255, globalAlpha: 0.5)
+                XCTAssertEqual(result * 255, expected, accuracy: 1, "\(mode) layer \(layer) halved")
+            }
+        }
+    }
+
+    func testAlphaOnlyLayerEndLimitsThePlusSumAfterTheMix() {
+        // BlendModes/alpha_only_layer_end_range_compositing, destination byte 191,
+        // layer alpha 153: the recorded bytes at global alpha 1 and 0.5.
+        for mode in [BlendOperation.plusDarker, .plusLighter] {
+            for (globalAlpha, expected) in [(1.0, 255.0), (0.5, 249.0)] {
+                let result = mode.endAlphaOnlyLayer(layer: 153.0 / 255, destination: 191.0 / 255,
+                                                    globalAlpha: globalAlpha)
+                XCTAssertEqual(result * 255, expected, accuracy: 1, "\(mode) global \(globalAlpha)")
+            }
         }
     }
 
