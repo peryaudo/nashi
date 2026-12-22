@@ -488,32 +488,30 @@ Probe names below are under `Foundation/URLSession`.
 
 ## Delivery before the end
 
-What a data delegate receives before the load ends, with and without a longer `Content-Length`:
+What a data delegate receives before the load ends:
 
-- `delegate_data_before_end`: 1 byte typed `application/octet-stream` arrives, and so do 600 bytes
-  without a `Content-Type`.
-- `delegate_data_declared_byte_types`: 1 byte typed `application/json` or `text/html` arrives;
-  1 byte typed `image/png` is held.
-- `delegate_data_plain_text_byte` and `delegate_data_plain_text_block`: typed `text/plain`, 1 byte
-  is held and 512 bytes arrive.
-- `delegate_data_untyped_threshold`: without the header 511 bytes are held and 512 arrive.
-- `suspend_resume_between_chunks` and its `_without_length` variant: 1 byte without the header is
-  held.
+- Without a `Content-Type`, 1 byte is held (`suspend_resume_between_chunks` and its
+  `_without_length` variant), 511 bytes are held and 512 or 600 arrive
+  (`delegate_data_untyped_threshold`, `delegate_data_before_end`).
+- 1 byte typed `image/png` or `image/jpeg` is held (`delegate_data_declared_byte_types`,
+  `delegate_data_type_sweep`).
+- Typed `text/plain`, 1 byte is held and 512 bytes arrive (`delegate_data_plain_text_byte`,
+  `delegate_data_plain_text_block`); with `X-Content-Type-Options: nosniff` 1 byte arrives
+  (`delegate_data_type_sweep`).
+- 1 byte arrives when typed `application/octet-stream`, `application/json`, `text/html`,
+  `text/css`, `text/csv`, `text/xml`, `application/xml`, `application/pdf`,
+  `application/javascript`, `application/zip`, `image/svg+xml`, `audio/mpeg`, `video/mp4`,
+  `multipart/mixed` or `application/x-nashi` (the three probes of declared types).
 
-A developer's report on Apple's forums (https://developer.apple.com/forums/thread/64875, seen as a
-search summary) says the first 512 bytes are held except for JSON. The `text/html` record shows
-that JSON is not the only exception. Nashi passes a body typed JSON, HTML or octet-stream on as it
-arrives and holds any other until 512 bytes or its advertised length have arrived.
+The simulator contradicts a developer's report on Apple's forums
+(https://developer.apple.com/forums/thread/64875, seen as a search summary) that the first 512
+bytes are held for every type but JSON. Nashi holds the cases held above until 512 bytes or the
+advertised length have arrived, and passes any other declared type on as it arrives.
 
-Awaiting an oracle answer: `delegate_data_type_sweep` sends 1 byte typed `text/css`, `text/csv`,
-`text/xml`, `application/xml`, `application/pdf`, `application/javascript`, `application/zip`,
-`image/jpeg`, `image/svg+xml`, `audio/mpeg`, `video/mp4`, `multipart/mixed`, the unknown
-`application/x-nashi`, and `text/plain` with `X-Content-Type-Options: nosniff`, with
-`application/octet-stream` as a control, all without `Content-Length`. Nashi holds all but the
-control; none of that is confirmed until the answer.
-
-Not probed: any further declared type, which Nashi also holds; `image/png` at 512 bytes; and a
-response that is not an `HTTPURLResponse`, which Nashi treats as a body without the header.
+Not probed: image types other than PNG, JPEG and SVG (1 byte of `image/gif`, `image/webp`,
+`image/heic`, `image/tiff` and `image/bmp` would settle them); `nosniff` on a body without the
+header or typed as an image; 512 bytes of an image type; and a response that is not an
+`HTTPURLResponse`, which Nashi treats as a body without the header.
 
 ## Not probed
 

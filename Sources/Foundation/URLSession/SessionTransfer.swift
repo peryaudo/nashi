@@ -288,16 +288,25 @@ internal final class SessionTransfer: @unchecked Sendable {
 
     private func hasDeliverableData(for task: URLSessionTask) -> Bool {
         let expectedLength = task.countOfBytesExpectedToReceive
-        // A body is held for 512 bytes or its advertised length, unless its declared type is
-        // passed on as it arrives (docs/spec/Foundation/URLSession.md, "Delivery before the
-        // end").
-        let response = task.response as? HTTPURLResponse
-        let passesAtOnce = response?.value(forHTTPHeaderField: "Content-Type") != nil
-            && ["application/json", "application/octet-stream", "text/html"].contains(response?.mimeType?.lowercased())
         return handler == nil && !undelivered.isEmpty
-            && (passesAtOnce || bytes.count >= 512
+            && (!isSniffed(task.response) || bytes.count >= 512
                 || expectedLength >= 0 && Int64(bytes.count) >= expectedLength)
             && (task is URLSessionDownloadTask || task.prefersIncrementalDelivery)
+    }
+
+    /// Whether a body of this response is held for 512 bytes or its advertised length before
+    /// the delegate sees it (docs/spec/Foundation/URLSession.md, "Delivery before the end").
+    private func isSniffed(_ response: URLResponse?) -> Bool {
+        guard let response = response as? HTTPURLResponse,
+              response.value(forHTTPHeaderField: "Content-Type") != nil else { return true }
+        switch response.mimeType?.lowercased() {
+        case "image/jpeg", "image/png":
+            return true
+        case "text/plain":
+            return response.value(forHTTPHeaderField: "X-Content-Type-Options")?.lowercased() != "nosniff"
+        default:
+            return false
+        }
     }
 
     private func scheduleDataDelivery() {
