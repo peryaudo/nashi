@@ -519,7 +519,6 @@ open class UIView: UIResponder, @preconcurrency NSCoding {
         layer.sublayers = layers
         view.releasingSuperview = nil
         oldParent?.cachedSubviews = nil
-        parentAfterCallbacks?.cachedSubviews = nil
         cachedSubviews = nil
         if moved {
             view.retainedSafeAreaFrame = nil
@@ -1615,17 +1614,20 @@ open class UIWindow: UIView {
             return
         }
         appearanceReady = true
+        // Two blocks queued together: every pending window lays out before any
+        // didAppear, and both precede blocks queued after this presentation.
+        RunLoop.main.perform { [weak self] in
+            MainActor.assumeIsolated {
+                Self.layOutPendingAppearances()
+                self?.layoutIfNeeded()
+            }
+        }
         RunLoop.main.perform { [weak self, weak controller] in
             MainActor.assumeIsolated {
                 guard let self, let controller else { return }
+                // A window shown during the first block's layout lays out first too.
                 Self.layOutPendingAppearances()
-                self.layoutIfNeeded()
-                RunLoop.main.perform { [weak self, weak controller] in
-                    MainActor.assumeIsolated {
-                        guard let self, let controller else { return }
-                        self.finishAppearance(controller, generation)
-                    }
-                }
+                self.finishAppearance(controller, generation)
             }
         }
     }
