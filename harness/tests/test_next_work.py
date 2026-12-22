@@ -72,6 +72,32 @@ class NextWorkTest(unittest.TestCase):
             "item_lines": {item_id: len(HEADER.splitlines()) + offset for offset, item_id in
                            enumerate(["A/stuck", "A/blocked", "A/done"] + [item["id"] for item in ready])}})
 
+    def test_only_a_first_app_heading_marks_an_item_as_the_first_apps(self):
+        # harness/run-priority.md: the heading marks, not the id, the goal or a similar heading.
+        self.backlog("## M6 Harness", "- [ ] fix A/first-app -- First app first.",
+                     "## M14 First app first: the scenario (ADR-0261)", "- [ ] fix A/one -- One.",
+                     "### A part of it", "- [ ] fix A/two -- Two.",
+                     "## M10 first app first", "- [ ] fix A/case -- Case.",
+                     "## M10 The First app first block", "- [ ] fix A/inside -- Inside.",
+                     "## First app first", "- [ ] fix A/no-milestone -- None.",
+                     "### M6 First app first", "- [ ] fix A/level -- Level.")
+        work = self.queue()
+        self.assertEqual({item["id"]: item.get("first_app", False) for item in work["runnable"]},
+                         {"A/first-app": False, "A/one": True, "A/two": True, "A/case": False,
+                          "A/inside": False, "A/no-milestone": False, "A/level": False})
+        self.assertIs(work["first_app_listed"], True)
+        snapshot = subprocess.run(["tools/next-work", "--stdin"], cwd=self.dir, input=self.read(),
+                                  capture_output=True, text=True, check=True)
+        self.assertEqual([item["id"] for item in json.loads(snapshot.stdout)["runnable"] if item.get("first_app")],
+                         ["A/one", "A/two"])
+
+    def test_the_first_app_is_listed_while_any_live_line_of_it_is_left(self):
+        for line, listed in (("- [!] fix A/one -- One. -- stuck: x", True), ("- [ ] fix A/one after=B/x -- One.", True),
+                             ("- [x] fix A/one -- One.", False), ("No line.", False)):
+            with self.subTest(line=line):
+                self.backlog("## M14 First app first", line, "## M6 Harness", "- [ ] fix B/x -- X.")
+                self.assertEqual(self.queue().get("first_app_listed", False), listed)
+
     def test_pause_is_reported_and_holds_only_the_default_runnable_list(self):
         line = "- [ ] fix A/one -- First."
         for review in ("1970-01-01T00:16:40Z", "1970-01-01T01:16:40+01:00", "1970-01-01T00:16:40"):

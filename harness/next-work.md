@@ -14,9 +14,16 @@ a diagnostic and a nonzero exit. On success stdout contains one JSON object.
   and integer field `milestone` in backlog order. The item milestone is the
   number of its enclosing `## M<n> ...` section, or the current milestone
   if it has no such section. The same rule governs close and stuck commits.
+  An object of an item whose line stands under a heading that begins
+  `## M<n> First app first` also has `first_app: true`; no other object has
+  the field.
   It includes every open item without a worktree or a listed
   prerequisite. Only the dispatcher knows which of these items are held,
   so the command's usual 20-item limit does not apply to this snapshot.
+
+- `first_app_listed` is `true` when an open or stuck line stands under a
+  `## M<n> First app first` heading, and is absent otherwise. What the
+  dispatcher does with both fields is in harness/run-priority.md.
 
 Item lines start with `- [ ]`, `- [!]` for stuck, or `- [x]` for completed.
 The checkbox is followed by the kind (`area`, `baseline`, `fix`, `fuzz` or `app`),

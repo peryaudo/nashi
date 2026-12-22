@@ -20,7 +20,7 @@ AREA = "Fuzz"
 INTERPRETER = "Interpreter"
 GENERATOR = "Generator"
 # One launch runs a whole batch, so a batch gets what a probe gets for itself, many times over.
-DEFAULT_TIMEOUT = 120.0
+DEFAULT_TIMEOUT = 360.0
 MAX_GENERATED = 1000
 TARGET_MODULES = frozenset({"Foundation", "CoreGraphics"})
 TARGET_OUT = (".build", "nashi-target")

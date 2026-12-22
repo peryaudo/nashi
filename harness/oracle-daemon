@@ -1624,5 +1624,37 @@ def serve(lock, retry, idle_limit):
         idle_since = time.monotonic()
 
 
+# Set on the service the daemon starts itself again as, so that it does so once.
+NORMAL_PRIORITY = "NASHI_ORACLE_NORMAL_PRIORITY"
+
+
+def at_normal_priority():
+    """The daemon outlives the run that starts it and serves every item, and a process may not
+    raise its own priority again: started at a lower one (harness/run-priority.md), this process
+    becomes the client of a service of the user's systemd manager, which runs the daemon at the
+    manager's priority with this environment and these streams, and ends with its status. The
+    service goes on when the run ends and kills this client. Returns where there is nothing to do
+    or no service can be made."""
+    if os.getpriority(os.PRIO_PROCESS, 0) <= 0 or os.environ.get(NORMAL_PRIORITY):
+        return
+    service = ["systemd-run", "--user", "--quiet", "--collect", "--wait", "--slice=nashi.slice"]
+    try:
+        usable = subprocess.run([*service, "true"], stdin=subprocess.DEVNULL, capture_output=True, timeout=60).returncode == 0
+    except (OSError, subprocess.TimeoutExpired):
+        usable = False
+    if not usable:
+        print("oracle-daemon: no systemd service can be made; running at the lower priority of its starter", file=sys.stderr, flush=True)
+        return
+    os.environ[NORMAL_PRIORITY] = "1"
+    names = [name for name in os.environ if re.fullmatch(r"[A-Za-z_][A-Za-z0-9_]*", name)]
+    sys.stdout.flush()
+    sys.stderr.flush()
+    os.execvp(service[0], [*service, "--pipe", "--working-directory=" + os.getcwd(),
+                           *("--setenv=" + name for name in names), "--",
+                           sys.executable, os.path.abspath(__file__)])
+
+
 if __name__ == "__main__":
+    if len(sys.argv) == 1:
+        at_normal_priority()
     sys.exit(main())

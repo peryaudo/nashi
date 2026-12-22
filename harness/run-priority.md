@@ -1,0 +1,73 @@
+# Priority of item runs, version 1
+
+The first app's items are not to be slowed by the others (ADR-0279). `tools/dispatch`,
+`tools/next-work`, `tools/load` and `harness/oracle-daemon` follow this document;
+`harness/tests/test_run_priority.py`, `test_next_work.py` and `test_dispatch.py`
+(`LoadTest`, `FirstAppDispatchTest`) test it.
+
+## Whose item it is
+
+An item is the first app's when its line in `BACKLOG.md` stands under a heading that
+begins `## M<n> First app first`, and by nothing else (harness/next-work.md). The planner
+keeps every such line, and only such lines, under one.
+
+## The lower priority
+
+The dispatcher starts the run of every other item through `nice -n 5`, so the whole
+process tree of the run has it: a process keeps its niceness across `fork`, `setsid` and
+`systemd-run --scope`, and the scopes of `harness/limited` and of `harness/long-run`
+commands lie beside the run's own in `nashi.slice`, which does not enable the cpu
+controller for them, so the kernel weighs their threads against each other. It is a
+share, not idleness: a thread at nice 0 has weight 1024 and one at nice 5 has 335, so
+where both compete for a processor the first gets three times the time of the second, and
+the second still runs. A processor nothing else wants is the second's whole. The planner,
+the nightly and the confirmations are no item runs and keep the dispatcher's priority.
+
+A CPU weight on a cgroup was not used: `harness/limited` moves its command into a scope
+of its own, where a weight set on the run's cgroup does not follow it.
+
+## A service that outlives its run
+
+No process here may raise its priority again. The oracle daemon serves every item, so one
+started at a lower priority starts itself again as a transient service of the user's
+systemd manager, with the same environment and streams, and waits for it. The service
+runs at the manager's priority and goes on when the run ends. Where no service can be
+made, it says so and runs as started. A new service of this kind does the same.
+
+## Places
+
+While a line stands under a first-app heading (`first_app_listed` of the queue), an item
+that is not the first app's is started only if two of the items at work
+(`NASHI_MAX_ITEMS`) and two of the worktrees (`NASHI_MAX_WORKTREES`) stay free
+(`tools/load --beside-first-app`). An item of the first app is started however busy the
+CPUs are while a run of lower priority is at work (`tools/load --first-app <slug>...`).
+The memory limit holds for every item. An item without room does not hold back a later
+one that has it.
+
+## Time limits measured by the clock
+
+A thread at the lower priority gets at least 335/1024 of what it would get at nice 0
+beside the same threads, so work on a full machine takes at most about 3.1 times as long
+as the same work did before this rule. A limit holds if three times its usual duration on
+a full machine stays within it. Where that was not clear and passing the limit fails a
+test, the limit is raised. None of the durations below was measured at the lower
+priority on a full machine.
+
+| Limit | Where | Verdict |
+|---|---|---|
+| one probe, 30 s (was 10) | `runner.DEFAULT_TIMEOUT`, the self-check's probes included | raised: past it a probe is `timeout` and fails |
+| one host launch, its probes' time and 90 s (was 30) | `Runner.launch_allowance` | raised: past it the probe running is `timeout` |
+| one fuzz batch, 360 s (was 120) | `fuzzlinux.DEFAULT_TIMEOUT` | raised: past it the batch fails the fuzzer's check |
+| finding probes that do not compile, 3,600 s | `runner.MAX_BUILD_SECONDS` | holds: builds take minutes, and it is met only where many probes fail to compile |
+| type-check, 4,000 s; `swift package`, 300 s; git, 60 and 300 s; `harness/limited --limits`, 60 s | `conform`, `runner.py`, `judge.py` | holds: minutes at most for the first, seconds for the others |
+| a compiler or program command, 900 s and 3,600 s; acceptance, 1,800 s a build and 60 s a program; acceptance as a whole, 86,400 s | `target.py`, `TargetTestBuild.swift`, `toolchain/acceptance/run` | holds: a build takes minutes, a program seconds |
+| waits and bounds of the tests of tools, judges and Swift targets, 2 to 600 s | `harness/tests`, `tools/comparator`, `conformance/ProbeKit`, `toolchain`, `Sources/*/Tests` | holds: each waits for work that takes a fraction of its bound; those that must pass the bound do so at any speed |
+| sessions' socket reads and writes, 2 s | `SessionTransport` | holds: a waiting thread is scheduled within milliseconds at either priority |
+| one `long-run` command of an agent, 3,600 s | `long_run_worker.py` | holds: a `make build` took 10 to 12 minutes on a full machine |
+| a flow's command, 8 h; an agent's step, 6 h; git in the flow, 10 s; a long-run start, 10 and 25 s; a hook, 60 s | `run-flow`, `agent-run` | holds |
+| waiting for a root checkout being written, 30 s | `harness/land` | holds: it waits for a commit, which takes seconds |
+| the end of a cancelled run, 2 s and 15 s | `run_reaper.py`, `dispatch` | holds: they only signal and collect processes |
+| waiting for the oracle, 300 to 7,200 s | `oracle-request` | does not depend on this machine's CPU |
+| a lock of a build slot, 5 s | `runner.SLOT_WAIT` | holds: it covers a `fork` before its `exec` |
+
+A flaky result from any of these is handled as every flaky test is (PROMPT.md §4.2).

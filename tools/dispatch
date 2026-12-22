@@ -36,7 +36,8 @@ A tick (every NASHI_DISPATCH_TICK_S seconds, default 20):
  2. Unless paused or short of disk space (less than 10% free): start the first runnable item of
     tools/next-work from main's committed BACKLOG.md that is not held, when tools/load says there
     is room; one item per tick. Kind area or baseline runs the flow `area`, kind fix, fuzz or app
-    the flow `fix`.
+    the flow `fix`. A run of an item that is not the first app's has a lower CPU priority, and the
+    first app's items have their own room (harness/run-priority.md).
  3. Confirm newly observed varying probe areas on main, one area per tools/nightly --confirm run. This run
     can accompany items, is exclusive with the nightly and other confirmations, and starts at
     most once per area every six hours. Its start and end events name areas and the end event
@@ -105,6 +106,8 @@ USAGE_LIMIT_FRESH_S = 1500  # more than two waits of harness/agent-run
 MAIN_RECHECK = "_main-recheck"
 MAIN_RECHECK_INTERVAL = 300
 PLANNER_UNDERFILLED_S = 30 * 60
+# The nice increment of a run of an item that is not the first app's (harness/run-priority.md).
+LOWER_PRIORITY = 5
 RETRY_HOLD_S = float(os.environ.get("NASHI_DISPATCH_RETRY_HOLD_S", "300"))
 try:
     PLANNER_BATCH_S = float(os.environ.get("NASHI_DISPATCH_PLANNER_BATCH_S", "10800"))
@@ -266,7 +269,8 @@ def start(slug, meta, argv, stdin=None):
                 read_fd, write_fd = os.pipe()
                 with os.fdopen(read_fd) as reply:
                     try:
-                        child = subprocess.Popen([sys.executable, os.path.join(ROOT, "harness/run_reaper.py"),
+                        lower = ["nice", "-n", str(LOWER_PRIORITY)] if meta.get("lower_priority") else []
+                        child = subprocess.Popen([*lower, sys.executable, os.path.join(ROOT, "harness/run_reaper.py"),
                                                   str(write_fd), *argv], pass_fds=(write_fd,), **options)
                     finally:
                         os.close(write_fd)
@@ -1228,16 +1232,24 @@ class Loop:
         self.watch(found, work, enabled and not limits)
         if enabled:
             # The nightly needs no model and goes on.
+            loads = {}
             for item in [] if limits else startable:
                 slug = item["id"].replace("/", "_")
                 if slug in found or item["id"] in self.memory["hold"]:
                     continue
-                load = read_json_text(tool("tools/load").stdout)
+                first = bool(item.get("first_app"))
+                if first not in loads:
+                    if first:
+                        options = ["--first-app", *sorted(name for name in live if found[name]["meta"].get("lower_priority"))]
+                    else:
+                        options = ["--beside-first-app"] if work.get("first_app_listed") else []
+                    loads[first] = read_json_text(tool("tools/load", *options).stdout)
+                load = loads[first]
                 if not load.get("room"):
-                    break
+                    continue
                 args = {"id": item["id"], "kind": item["kind"], "goal": item["goal"], "milestone": item["milestone"]}
                 run_id = uuid.uuid4().hex
-                pid = start(slug, {"flow": FLOW_OF[item["kind"]], "id": item["id"],
+                pid = start(slug, {"flow": FLOW_OF[item["kind"]], "id": item["id"], "lower_priority": not first,
                                    "kind": item["kind"], "run_id": run_id, "backlog_commit": tip},
                             [os.path.join(ROOT, "harness", "run-flow"), FLOW_OF[item["kind"]], json.dumps(args)])
                 self.clear_planner_cancellation(item["id"])

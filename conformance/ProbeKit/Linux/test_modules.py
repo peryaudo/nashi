@@ -247,7 +247,7 @@ class Ratchet(CommandCase):
         status, out, errors = self.conform("--ratchet")
         self.assertEqual(status, 0, out + errors)
         self.assertEqual([call[0] for call in self.calls], ["selftest", "run", "verify"])
-        self.assertEqual(self.runs(), [{"prefix": None, "kinds": BOTH, "timeout": 10.0}])
+        self.assertEqual(self.runs(), [{"prefix": None, "kinds": BOTH, "timeout": 30.0}])
         self.assertIn("conform: ratchet ok (5 probes listed)", out)
 
     def test_with_modules_every_probe_is_run_and_the_judges_are_verified_and_only_their_own_tests_left_out(self):
@@ -255,7 +255,7 @@ class Ratchet(CommandCase):
         status, out, errors = self.conform("--ratchet", "--modules", "Mod")
         self.assertEqual(status, 0, out + errors)
         self.assertEqual([call[0] for call in self.calls], ["run", "verify"])
-        self.assertEqual(self.runs(), [{"prefix": None, "kinds": BOTH, "timeout": 10.0}])
+        self.assertEqual(self.runs(), [{"prefix": None, "kinds": BOTH, "timeout": 30.0}])
         self.assertIn("conform: ratchet ok (5 probes listed)", out)
         self.assertIn("VERIFY stand-in\n", out)
         self.assertIn("conform: judged: the probes of every module and the verification of the judges; "
@@ -412,7 +412,7 @@ class Gate(CommandCase):
         status, out, errors = self.conform(*self.GATE, "--modules", "Mod")
         self.assertEqual(status, 0, out + errors)
         self.assertIn("conform: gate open", out)
-        self.assertEqual(self.runs(), [{"prefix": None, "kinds": BOTH, "timeout": 10.0, "modules": frozenset(["Mod"])}])
+        self.assertEqual(self.runs(), [{"prefix": None, "kinds": BOTH, "timeout": 30.0, "modules": frozenset(["Mod"])}])
         self.tree.probe("Mod/Area/two", "trap")
         self.tree.golden("Mod/Area/two")
         status, out, errors = self.conform(*self.GATE, "--modules", "Mod")
@@ -461,7 +461,7 @@ class Record(CommandCase):
         self.break_result("Else/Area/three")
         status, out, errors = self.conform("--record", "--" + HELD, "--modules", "Mod")
         self.assertEqual(status, 0, out + errors)
-        self.assertEqual(self.runs(), [{"prefix": None, "kinds": BOTH, "timeout": 10.0, "modules": frozenset(["Mod"])}])
+        self.assertEqual(self.runs(), [{"prefix": None, "kinds": BOTH, "timeout": 30.0, "modules": frozenset(["Mod"])}])
         self.assertEqual(self.listed(), sorted(before[0] + ["Mod/Area/new"]))
         self.assertEqual(self.listed(HELD_LIST), sorted(before[1] + ["Mod/Area/" + SECRET + "2"]))
         with open(self.tree.path("conformance", "STATUS.json")) as f:

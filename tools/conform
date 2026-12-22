@@ -137,7 +137,7 @@ Usage:
       build daemon and runs the batch, or the cases the generator makes of the seeds, which are
       then part of what is printed: {"fuzz", "module", "source_sha256", "batch", "cases"}, on
       standard output or into --output. Judges nothing and writes nothing else. --timeout is the
-      time one launch of the whole batch may take (default 120 seconds).
+      time one launch of the whole batch may take (default 360 seconds).
 
 A plain run that built and ran probes of this tree (no --root, --results, --record, or --modules)
 then runs the regression cases under conformance/regressions/ of every module, or of the filter's

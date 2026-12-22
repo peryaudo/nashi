@@ -60,7 +60,7 @@ MAX_FILE = 16 * 1024 * 1024
 MAX_LOG = 1024 * 1024
 MAX_DETAIL = 4000
 MAX_TIMEOUT = 600.0
-DEFAULT_TIMEOUT = 10.0
+DEFAULT_TIMEOUT = 30.0
 # Set by tools/conform for the judges' own tests, which never build or run the repository's probes.
 SELFTEST = "NASHI_CONFORM_SELFTEST"
 # Set by harness/merge-request to a value of its own for the judges of one attempt: a run that
@@ -737,7 +737,7 @@ class Session:
 class Runner:
     repetitions = 1
     requested_areas = frozenset()
-    launch_allowance = 30.0
+    launch_allowance = 90.0
     self_timeout = 0.3
     # The time each of the other probes of the self-check may run, whatever --timeout says.
     self_check_timeout = DEFAULT_TIMEOUT

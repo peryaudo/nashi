@@ -1340,7 +1340,7 @@ class ExitCodeAndOutput(Case):
         status, out, errors, calls, repository, results = self.ratchet_of_the_real_tree(0)
         self.assertEqual((status, errors), (0, ""))
         listed = self.command().read_target_areas(repository)
-        run = ("run", {"prefix": None, "kinds": (judge.PUBLIC, judge.HOLDOUT), "timeout": 10.0})
+        run = ("run", {"prefix": None, "kinds": (judge.PUBLIC, judge.HOLDOUT), "timeout": 30.0})
         # No stand-in is handed over: these are the runners that ask tools/build. A
         # tree that lists areas has one for each build, the toolchain's first, and each runs once.
         runs = [("runner", (repository, listed, False), {}), ("runner", (repository, listed, True), {}), run, run] if listed \

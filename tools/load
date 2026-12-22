@@ -6,13 +6,25 @@ tools/profiler keeps, or over a few seconds sampled here when it is not running.
 while the CPUs are below CPU_BUSY, the memory available holds one more item's measured peak
 (ITEM_PEAK_GIB), fewer than NASHI_MAX_ITEMS (default 16) items are at work, and fewer than
 NASHI_MAX_WORKTREES (default 24) item worktrees exist. An item is not at work while it waits for
-the oracle's answer about an area: there is one simulator, and the wait uses nothing here."""
+the oracle's answer about an area: there is one simulator, and the wait uses nothing here.
+
+  tools/load                              room for one more item
+  tools/load --beside-first-app           the same for an item that is not the first app's while the
+                                          first app has lines: FIRST_APP_PLACES of each number of
+                                          places stay free
+  tools/load --first-app [<slug>...]      room for an item of the first app; the slugs name the runs of
+                                          lower priority, and while one of them is at work the CPU
+                                          limit does not hold the item back
+
+harness/run-priority.md states the rule."""
 import json
 import os
 import subprocess
+import sys
 import time
 
 CPU_BUSY = 90.0
+FIRST_APP_PLACES = 2
 ITEM_PEAK_GIB = 8  # one `make check` of Foundation peaked at 6.4 GiB (2026-12-07), rounded up
 WORKTREES = os.path.join(os.path.dirname(os.path.dirname(os.path.realpath(__file__))), ".worktrees")
 SAMPLES = os.path.expanduser("~/.cache/nashi-profiler/utilization.tsv")
@@ -53,15 +65,24 @@ def waiting():
             continue
         if place not in (os.curdir, os.pardir):
             found.add(place)
-    return len(found)
+    return found
 
 
+reserved, lower = 0, []
+if sys.argv[1:] == ["--beside-first-app"]:
+    reserved = FIRST_APP_PLACES
+elif sys.argv[1:2] == ["--first-app"]:
+    lower = sys.argv[2:]
+elif sys.argv[1:]:
+    sys.exit("usage: tools/load [--beside-first-app | --first-app [<slug>...]]")
 with open("/proc/meminfo") as f:
     available = [int(line.split()[1]) for line in f if line.startswith("MemAvailable:")][0] / 1024 ** 2
 root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 items = subprocess.run(["git", "-C", root, "worktree", "list", "--porcelain"], capture_output=True, text=True).stdout.count("branch refs/heads/item/")
 cpu = busy()
-idle = min(items, waiting())
-room = (cpu < CPU_BUSY and available > ITEM_PEAK_GIB and items - idle < int(os.environ.get("NASHI_MAX_ITEMS", "16"))
-        and items < int(os.environ.get("NASHI_MAX_WORKTREES", "24")))
+waits = waiting()
+idle = min(items, len(waits))
+room = ((cpu < CPU_BUSY or bool(set(lower) - waits)) and available > ITEM_PEAK_GIB
+        and items - idle < int(os.environ.get("NASHI_MAX_ITEMS", "16")) - reserved
+        and items < int(os.environ.get("NASHI_MAX_WORKTREES", "24")) - reserved)
 print(json.dumps({"cpu_busy": round(cpu, 1), "mem_available_gib": round(available, 1), "items": items, "waiting": idle, "room": room}))

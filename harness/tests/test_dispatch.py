@@ -11017,9 +11017,9 @@ class LoadTest(unittest.TestCase):
         self.addCleanup(process.communicate)
         process.stdout.readline()
 
-    def load(self, at_work, worktrees):
+    def load(self, at_work, worktrees, *options, script="tools/load"):
         env = dict(os.environ, HOME=str(self.root / "home"), NASHI_MAX_ITEMS=str(at_work), NASHI_MAX_WORKTREES=str(worktrees))
-        done = subprocess.run([sys.executable, self.root / "tools/load"], env=env, capture_output=True, text=True, check=True)
+        done = subprocess.run([sys.executable, self.root / script, *options], env=env, capture_output=True, text=True, check=True)
         found = json.loads(done.stdout)
         # The free memory of the machine the test runs on decides nothing here.
         if found["mem_available_gib"] <= 8.1:
@@ -11036,10 +11036,109 @@ class LoadTest(unittest.TestCase):
         self.assertEqual(self.load(2, 9), (3, 1, False))
         self.assertEqual(self.load(3, 3), (3, 1, False))
 
+    def test_the_other_items_leave_two_places_free_for_the_first_app(self):
+        self.items("A_a", "B_b", "C_c")
+        for at_work, worktrees, room in ((5, 9, False), (6, 9, True), (9, 5, False), (9, 6, True)):
+            with self.subTest(at_work=at_work, worktrees=worktrees):
+                self.assertEqual(self.load(at_work, worktrees, "--beside-first-app")[2], room)
+        # The first app's items and a queue without one have every place.
+        for options in ((), ("--first-app",)):
+            self.assertEqual(self.load(4, 4, *options)[2], True)
+            self.assertEqual(self.load(3, 9, *options)[2], False)
+            self.assertEqual(self.load(9, 3, *options)[2], False)
+
+    def test_busy_cpus_hold_a_first_app_item_back_only_without_a_lower_run_at_work(self):
+        (self.root / "home/.cache/nashi-profiler/utilization.tsv").write_text("%f\t99\n" % (time.time() + 30))
+        self.items("A_a", "B_b")
+        self.assertEqual(self.load(9, 9)[2], False)
+        self.assertEqual(self.load(9, 9, "--beside-first-app")[2], False)
+        self.assertEqual(self.load(9, 9, "--first-app")[2], False)
+        self.assertEqual(self.load(9, 9, "--first-app", "A_a")[2], True)
+        # A run that waits for the oracle is not at work.
+        self.request("A_a", "--area", "A/a")
+        self.assertEqual(self.load(9, 9, "--first-app", "A_a")[2], False)
+        self.assertEqual(self.load(9, 9, "--first-app", "A_a", "B_b")[2], True)
+
+    def test_the_memory_limit_holds_for_a_first_app_item(self):
+        script = (self.root / "tools/load").read_text()
+        self.assertIn("ITEM_PEAK_GIB = 8 ", script)
+        write(self.root / "tools/load-full", script.replace("ITEM_PEAK_GIB = 8 ", "ITEM_PEAK_GIB = 10 ** 9 "))
+        self.items("A_a")
+        env = dict(os.environ, HOME=str(self.root / "home"))
+        for options in ((), ("--beside-first-app",), ("--first-app", "A_a")):
+            done = subprocess.run([sys.executable, self.root / "tools/load-full", *options], env=env,
+                                  capture_output=True, text=True, check=True)
+            self.assertIs(json.loads(done.stdout)["room"], False, options)
+
+    def test_load_refuses_an_option_it_does_not_know(self):
+        for options in (("--first",), ("--beside-first-app", "A_a")):
+            done = subprocess.run([sys.executable, self.root / "tools/load", *options], capture_output=True, text=True, timeout=30)
+            self.assertNotEqual(done.returncode, 0)
+            self.assertEqual(done.stdout, "")
+            self.assertIn("usage: tools/load", done.stderr)
+
     def test_a_fuzz_request_leaves_its_item_at_work(self):
         self.items("A_a")
         self.request("A_a", "fuzz/Foundation/batches/a.json", "--timeout", "7200")
         self.assertEqual(self.load(1, 9), (1, 0, False))
+
+
+class FirstAppDispatchTest(Scratch):
+    """The dispatcher with first-app lines (harness/run-priority.md): priorities and room."""
+
+    FLOW = """#!/usr/bin/env python3
+import json, os, sys, time
+slug = json.loads(sys.argv[2])["id"].replace("/", "_")
+with open("priority-" + slug + ".tmp", "w") as f:
+    f.write(str(os.nice(0)))
+os.replace("priority-" + slug + ".tmp", "priority-" + slug)
+end = time.monotonic() + 60
+while not os.path.exists("release") and time.monotonic() < end:
+    time.sleep(0.05)
+"""
+
+    def prepare(self, load):
+        write(Path(self.root, "harness/run-flow"), self.FLOW, 0o755)
+        write(Path(self.root, "tools/load"), "#!/usr/bin/env python3\nimport json, sys\n"
+              "open('load-calls', 'a').write(json.dumps(sys.argv[1:]) + '\\n')\n" + load, 0o755)
+        write(Path(self.root, "BACKLOG.md"), "# Backlog\n\n## M6 Harness\n\n- [ ] fix A/other -- Other.\n\n"
+              "## M14 First app first\n\n- [ ] fix A/first -- First.\n")
+        git(self.root, "commit", "-qm", "two items", "--", "BACKLOG.md")
+        # The runs end before the scratch directory goes.
+        self.addCleanup(self.release)
+
+    def release(self):
+        Path(self.root, "release").touch()
+        for started in [event for event in self.events() if event["event"] == "item-started"]:
+            end = time.monotonic() + 30
+            while Path(f"/proc/{started['pid']}").exists() and time.monotonic() < end:
+                time.sleep(0.05)
+
+    def priority(self, slug):
+        record = Path(self.root, "priority-" + slug)
+        end = time.monotonic() + 60
+        while not record.exists():
+            self.assertLess(time.monotonic(), end, "the run of %s did not start" % slug)
+            time.sleep(0.05)
+        return int(record.read_text())
+
+    def calls_of_load(self):
+        return [json.loads(line) for line in Path(self.root, "load-calls").read_text().splitlines()]
+
+    def test_every_other_items_run_has_a_lower_priority_and_is_named_to_load(self):
+        self.prepare("print(json.dumps({'room': True}))\n")
+        self.start()
+        self.assertEqual(self.priority("A_other"), min(19, os.nice(0) + 5))
+        self.assertEqual(self.priority("A_first"), os.nice(0))
+        calls = self.calls_of_load()
+        self.assertEqual(calls[0], ["--beside-first-app"])
+        self.assertIn(["--first-app", "A_other"], calls)
+
+    def test_an_item_without_room_does_not_hold_back_the_first_apps(self):
+        self.prepare("print(json.dumps({'room': '--first-app' in sys.argv}))\n")
+        self.start()
+        self.assertEqual(self.priority("A_first"), os.nice(0))
+        self.assertEqual([event["item"] for event in self.events() if event["event"] == "item-started"], ["A/first"])
 
 
 class CodexHookTest(unittest.TestCase):

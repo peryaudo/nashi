@@ -679,7 +679,7 @@ session.
 | none | the probe ran to its end: the bytes the host wrote, unchanged | |
 | `trap` | the host died in the probe, at the head of a launch, after `nashiUnimplemented` printed its report; `trap` is the API it names | what the host and the probe printed from the probe's start on |
 | `crash` | the host ended in the probe, at the head of a launch, in any other way, an exit with any status included | how it ended, and the same |
-| `timeout` | the probe ran longer than `--timeout` (default 10 seconds, at most 600) | |
+| `timeout` | the probe ran longer than `--timeout` (default 30 seconds, at most 600) | |
 | `build_error` | the probe does not compile | the compiler's diagnostics |
 
 Every document other than the host's own is `{"detail", "probe", "schema", "source_sha256",
@@ -737,7 +737,7 @@ and a dependency of `ProbeStage`, and records their names: `Combine`), `run_loop
 while the probe drives the run loop, on the main thread), `trap` (status `trap`, naming its API),
 `crash` (status `crash`, with its message and with the line it printed on standard output
 before), and `timeout` (status `timeout`, launched alone with 0.3 seconds). `crash` and `trap`
-each lead a launch. The others may run 10 seconds each, whatever `--timeout` says, and in these
+each lead a launch. The others may run 30 seconds each, whatever `--timeout` says, and in these
 launches a host that ends anywhere but in the first probe has a journal that does not fit.
 Anything else ends the run with status 3. `make check` reaches this through
 `tools/conform --ratchet`.
@@ -801,7 +801,7 @@ loop, which the host turns without waiting between probes (`ProbeStart` of Probe
 without ProbeKit's run-loop set calls each probe directly, "The Nashi target"). A journal whose last line is a
 `start` is that of a host that ended in that probe, and one whose last line is a `done` that of
 a host that ended between two probes ("What a run does", step 7). `runner.py` also ends a host that has not
-ended after the time its probes may take and 30 seconds more; the probe it was in is a `timeout`.
+ended after the time its probes may take and 90 seconds more; the probe it was in is a `timeout`.
 
 ## Output
 

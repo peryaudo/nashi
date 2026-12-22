@@ -1631,6 +1631,13 @@ expression is compiled in Foundation to reuse the overlay's locale-aware search.
 - Amended 2026-12-21 (console): two parts of the harness took it for granted that the implementer runs in Codex. `AgentLongRunTest` read the real definition, so each of its cases started a real Sonnet session and failed after about three minutes, and `make check` would have refused every harness item and the nightly; it now drives `harness/agent-run` with a Codex definition of its own. `harness/agent-run --check-long-run` would have started Codex with a Claude model; it now starts no session and answers `works` with that reason while the implementer's definition does not name Codex, as preflight already does. Both go on covering Codex if a role returns to it.
 - Not verified: how Sonnet 5.6 compares with GPT-6.2-Sol as implementer and probe author on this project; the next day's landings and stuck ends will show it.
 
+## ADR-0279 — Runs of other items have a lower CPU priority than the first app's, by niceness
+
+- Purpose: keep the runs the first app needs from being slowed by the others (item `harness/first-app-cpu-share`; source: the second amendment of ADR-0278 and ADR-0278's instruction of the human).
+- Decision: `harness/run-priority.md`. The heading `## M<n> First app first` marks an item; every other item's run starts through `nice -n 5`; two places stay free for the first app and the CPU limit for starting does not hold its items while lower runs are at work; the oracle daemon started at a lower priority starts itself again as a service of the user's systemd manager; three time limits that turn slowness into a failed probe or batch are three times as long.
+- Rejected: a CPU weight on cgroups (`harness/limited` leaves the run's cgroup, and enabling the cpu controller below `nashi.slice` changes the share of every scope); `SCHED_IDLE` (idleness, not a share); raising the daemon's priority again (no process here may).
+- Not verified: how much shorter the first app's builds become; the durations behind the limits kept were not measured at the lower priority on a full machine.
+
 ## ADR-0278 — The first app stays first, and M6 fills the rest of the machine; later milestones wait for the first screen
 
 - Purpose: use the machine fully while the first app's chain is serial, without taking room from it. Source: the human's instruction of 2026-12-21 through the console, verbatim: "from now on, I still want you to prioritize FirstApp work but otherwise do M6 work for maximum parallelism".

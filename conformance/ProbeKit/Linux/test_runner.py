@@ -661,7 +661,7 @@ class Launch(RunnerCase):
             os.path.exists(self.tree.path("host.launches")) and os.unlink(self.tree.path("host.launches"))
             self.tree.run(timeout=timeout)
             launches = self.tree.launches()
-            self.assertEqual([launch["plan"][2] for launch in launches], ["timeout_ms 10000"] * 4 + ["timeout_ms 300", stated])
+            self.assertEqual([launch["plan"][2] for launch in launches], ["timeout_ms 30000"] * 4 + ["timeout_ms 300", stated])
             self.assertNotIn("status", self.tree.document("Mod/Area/fine"))
 
     def test_the_host_runs_under_the_limiter(self):
@@ -2125,7 +2125,7 @@ class Command(unittest.TestCase):
                     told = (arguments, fixture)
                     status, errors, calls, tree = self.call(arguments, "session", **fixture)
                     self.assertEqual(calls[0], ("root", tree.root), told)
-                    self.assertEqual(calls[1], ("run", {"prefix": prefix, "kinds": kinds, "timeout": 2.0 if "--timeout" in arguments else 10.0}), told)
+                    self.assertEqual(calls[1], ("run", {"prefix": prefix, "kinds": kinds, "timeout": 2.0 if "--timeout" in arguments else 30.0}), told)
                     self.assertEqual(calls[2], ("judge", tree.path("results"), case[column], mode), told)
                     self.assertEqual(calls[3:], [("close",)], told)
                     # Only the run that would have written and did not says that it kept the record.
