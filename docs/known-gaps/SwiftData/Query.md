@@ -45,3 +45,5 @@ The latest area conformance run reported 53 of 57 passes, `actor_insert` among t
 `delivery_after_actor_search_list_detached` do not build: the target declares neither `View.task` nor `@Query` with a sort argument. The order
 they record on the oracle is not verified on the target by a probe; the unit test `test_swiftui_launch_order` holds the order of delivery before an
 awaited writer returns.
+
+- Review finding open, not verified against the oracle: `Sources/SwiftUI/ViewCore.swift`:675: Number of body evaluations and intermediate states when one ModelActor call saves more than once, or a save reaches several @Query properties in one view tree, before the awaited call returns.
