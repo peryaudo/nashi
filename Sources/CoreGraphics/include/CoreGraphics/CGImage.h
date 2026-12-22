@@ -24,6 +24,15 @@ typedef enum __attribute__((enum_extensibility(open), swift_attr("@frozen"))) CG
     CGImagePixelFormatInfoMask __attribute__((swift_name("CGImagePixelFormatInfo.mask"))) = 983040,
 } CGImagePixelFormatInfo;
 
+// ImageDrawing memo U1: a C enumeration with the five named values and an open raw domain.
+typedef enum __attribute__((enum_extensibility(open), swift_attr("@frozen"))) CGInterpolationQuality : int32_t {
+    kCGInterpolationDefault __attribute__((swift_name("CGInterpolationQuality.default"))) = 0,
+    kCGInterpolationNone __attribute__((swift_name("CGInterpolationQuality.none"))) = 1,
+    kCGInterpolationLow __attribute__((swift_name("CGInterpolationQuality.low"))) = 2,
+    kCGInterpolationMedium __attribute__((swift_name("CGInterpolationQuality.medium"))) = 4,
+    kCGInterpolationHigh __attribute__((swift_name("CGInterpolationQuality.high"))) = 3,
+} CGInterpolationQuality;
+
 typedef void (*CGDataProviderReleaseDataCallback)(void * _Nullable, const void * _Nonnull, size_t);
 typedef const void * _Nullable (*CGDataProviderGetBytePointerCallback)(void * _Nullable);
 typedef void (*CGDataProviderReleaseBytePointerCallback)(void * _Nullable, const void * _Nonnull);

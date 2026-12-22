@@ -182,3 +182,4 @@ CoreGraphics/ColorSpaces
 CoreGraphics/Stroke
 Foundation/TaskProgress
 UIKit/UIGraphicsImageRenderer
+CoreGraphics/ImageDrawing

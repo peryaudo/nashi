@@ -1,30 +1,34 @@
 <!-- SPDX-License-Identifier: Apache-2.0 -->
 # Known gaps: CoreGraphics/ImageDrawing
 
-- 2026-12-19 (spec): the pages say nothing of the filters behind `CGInterpolationQuality.default`,
-  `low`, `medium` and `high`. U7 records 0, 63, 192, 255 for
-  `interpolation_default_false` and `interpolation_high_false`, and 0, 0, 255, 255
-  for `interpolation_none_false` and `interpolation_none_true`. The general
-  default filter is unresolved. U8 records the same samples at equal size
-  for all five qualities.
-- The ImageIO decode milestone implements only pixel-aligned one-to-one drawing.
-  `CGContext.draw(_:in:byTiling:)` traps on resampling, including scaling by the
-  CTM. `interpolation_default_false`, `interpolation_high_false`,
-  `interpolation_none_false`, `interpolation_none_true`, `enlarge_eight`,
-  `enlarge_unequal`, `scale_ctm`, `reduce_2_2_false`, `reduce_2_2_true`,
-  `reduce_3_3_false`, `reduce_4_2_false`, `reduce_4_4_false`, `reduce_4_4_true`,
-  `rotate_thirty`, `shear`, `tile_enlarged`, `tile_reduced` and `tile_scale`
-  await interpolation quality and resampling support in ImageDrawing.
-- Decode arrays are rejected at drawing time. U21 records inversion,
-  range expansion and premultiplied decoding in `decode_gray_invert`,
-  `decode_gray_range`, `decode_rgb_skip` and `decode_premultiplied`.
-  These remain unimplemented. Floating components are also rejected;
-  U16 records the actual colors in `format_rgba_half` and `format_rgba_float`,
-  and U19 records clamping in `float_outside_range`.
-- Drawing accepts the device RGB, sRGB, device gray and generic gamma 2.2 gray
-  spaces used by the existing ordinary image probes, with RGB indexed palettes
-  limited to device RGB and sRGB bases. Other source color spaces, including
-  generic RGB and extended linear RGB and gray, require color conversion before
-  drawing and are rejected until this is implemented.
-- 2026-12-19 (spec): edges of drawn images, fractional scale factors, and images whose color space is of
-  another model than the context's are neither documented nor probed (the memo, "Not probed").
+## Probes left failing
+
+- `blend_luminosity`: at pixel (20, 8), source alpha 0.6 over the opaque
+  backdrop under `.luminosity`, the oracle records bytes (59, 245, 201, 255) and
+  the target gives (57, 245, 201, 255). The same colors filled as rectangles
+  show the same difference: the arithmetic of the nonseparable modes is not
+  settled by the goldens (BlendModes memo, "Byte-ramp comparisons") and belongs
+  to `CoreGraphics/BlendModes`.
+
+## Behavior no golden decides
+
+- `.low` and `.medium` under scaling are drawn with the filter of `.default`
+  and `.high`. The goldens record them at equal size only.
+- Interpolated reduction: the filter is the one `UIKit/UIImageView` Q13 shows
+  through layer rendering at the default quality. No golden records it for
+  `draw(_:in:byTiling:)`, for another quality, under rotation or for tiles.
+- The filters clamp their taps at the edges of the image, also between tiles.
+
+## Unimplemented
+
+- Source color spaces other than device RGB, sRGB, device gray, generic gray
+  gamma 2.2 and RGB indexed palettes; CMYK and generic RGB need color
+  conversion (`ImageIO/ImageSource/decode_jpeg_cmyk`,
+  `jpeg_cmyk_drawn_ramps`).
+- Destinations without four bytes per pixel.
+- Decode arrays on indexed images, and pairs with equal or non-finite bounds.
+- Interpolated reduction of an image to less than two device pixels on an axis.
+- Sample layouts without a probe: 8-bit little-endian 16-bit words, and byte
+  orders that do not fit the component size.
+- Paths and transparency layers under blend modes other than `normal` and
+  `copy` (`CoreGraphics/BlendModes`); images draw under all of them.

@@ -18,6 +18,9 @@ public final class CGImage: Hashable, @unchecked Sendable {
     public var byteOrderInfo: CGImageByteOrderInfo { CGImageByteOrderInfo(rawValue: bitmapInfo.rawValue & 28672)! }
     public var pixelFormatInfo: CGImagePixelFormatInfo { CGImagePixelFormatInfo(rawValue: bitmapInfo.rawValue & 983040)! }
     public let utType: CFString?
+    // A crop that starts inside a byte has repacked provider bytes, but draws
+    // the source's bits (ImageDrawing U23). Offsets are in bits.
+    private(set) var croppedBits: (provider: CGDataProvider, stride: Int, offset: Int)?
     private let decodeStorage: UnsafeMutablePointer<CGFloat>?
     public var decode: UnsafePointer<CGFloat>? { decodeStorage.map { UnsafePointer($0) } }
     private init(width: Int, height: Int, component: Int, pixel: Int, stride: Int, space: CGColorSpace?, bitmap: CGBitmapInfo, provider: CGDataProvider, decode: UnsafePointer<CGFloat>?, interpolate: Bool, intent: CGColorRenderingIntent, utType: CFString? = nil) {
@@ -98,11 +101,17 @@ public final class CGImage: Hashable, @unchecked Sendable {
     }
     public static func == (lhs: CGImage, rhs: CGImage) -> Bool { lhs === rhs }
     public func hash(into hasher: inout Hasher) { hasher.combine(ObjectIdentifier(self)) }
-    public func copy() -> CGImage? { duplicate(space: colorSpace, width: width, height: height, stride: bytesPerRow, provider: dataProvider!) }
+    public func copy() -> CGImage? {
+        let result = duplicate(space: colorSpace, width: width, height: height, stride: bytesPerRow, provider: dataProvider!)
+        result.croppedBits = croppedBits
+        return result
+    }
     public func copy(colorSpace: CGColorSpace) -> CGImage? {
         guard !isMask, colorSpace.numberOfComponents == self.colorSpace?.numberOfComponents else { return nil }
         if colorSpace == self.colorSpace { return self }
-        return duplicate(space: colorSpace, width: width, height: height, stride: bytesPerRow, provider: dataProvider!)
+        let result = duplicate(space: colorSpace, width: width, height: height, stride: bytesPerRow, provider: dataProvider!)
+        result.croppedBits = croppedBits
+        return result
     }
     private func duplicate(space: CGColorSpace?, width: Int, height: Int, stride: Int, provider: CGDataProvider) -> CGImage {
         CGImage(width: width, height: height, component: bitsPerComponent, pixel: bitsPerPixel, stride: stride, space: space, bitmap: bitmapInfo, provider: provider, decode: decode, interpolate: shouldInterpolate, intent: renderingIntent, utType: utType)
@@ -179,6 +188,12 @@ public final class CGImage: Hashable, @unchecked Sendable {
                                   packedStride: packedRow, height: h, shift: shift)
         }
         guard let provider = CGDataProvider(data: cropped) else { return nil }
-        return duplicate(space: colorSpace, width: w, height: h, stride: stride, provider: provider)
+        let result = duplicate(space: colorSpace, width: w, height: h, stride: stride, provider: provider)
+        if shift != 0 || croppedBits != nil {
+            let source = croppedBits ?? (dataProvider!, bytesPerRow, 0)
+            result.croppedBits = (source.provider, source.stride,
+                                  source.offset + y * source.stride * 8 + x * bitsPerPixel)
+        }
+        return result
     }
 }

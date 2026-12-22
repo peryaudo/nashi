@@ -440,6 +440,14 @@ by 255 and rounded. These observations apply to the inputs of the questions abov
   Neighboring copies give identical samples for the same cell in each band,
   and outside the clip the backdrop is unchanged.
 
+### Filters used by the target
+
+`none` takes the source pixel under the destination center, as U5 and U9 show. `default` and `high`
+enlarge with the phase staircase of `QuartzCore/LayerContents/interpolation_linear_high` and
+`magnification_linear`, which agrees with the two points of `interpolation_default_false` and
+`interpolation_high_false`, and reduce as `UIKit/UIImageView` Q13 records for layer rendering.
+[iq] lets a context support fewer levels than it names, so `low` and `medium` use the same filters.
+
 ## Ended the process
 
 The public drawing goldens record returning calls, including the invalid rectangles above.
@@ -456,10 +464,13 @@ cropped images and bitmap snapshots. The public observations above establish the
 
 Remaining questions beyond the observations above; each point names inputs that would settle it.
 
-- **The interpolation filters.** What `default`, `low`, `medium` and `high` compute when the image is
-  scaled and may be interpolated. The two-pixel source of U7 and a single white pixel among black ones,
-  enlarged by 16 and reduced by 4, with `shouldInterpolate` true, sampled along a row under
-  each quality, would show the filter's shape. The goal of this area is quality `none`.
+- **The interpolation filters.** What `low` and `medium` compute when the image is scaled, what
+  `high` computes when it is reduced, and `default` reduction through `draw(_:in:byTiling:)`
+  rather than a layer. The two-pixel source of U7 and a single white pixel among black ones,
+  enlarged by 16 and reduced by 4, with `shouldInterpolate` false and true, sampled along a whole
+  row under each quality, would show each filter's shape.
+- **Taps at edges.** Whether an interpolated tile takes its neighbors across the seam. A tiled
+  two-pixel source enlarged by 16 under `default`, recorded as a whole row.
 - **Edges.** The coverage of an image's outer edge at fractional positions and under rotation, the pixel
   chosen on a boundary between source pixels, seams between tiles, and the effect of
   `setShouldAntialias(_:)`. `G1` enlarged by 8 at x offsets of 1/8, recorded as whole rows.

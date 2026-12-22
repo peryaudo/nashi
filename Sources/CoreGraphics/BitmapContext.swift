@@ -20,59 +20,9 @@ fileprivate struct UnboundedRectangle {
     }
 }
 
-// ImageDrawing memo U1: named raw values and open raw-value domain.
-@frozen public struct CGInterpolationQuality: RawRepresentable, Hashable, Sendable, BitwiseCopyable {
-    public let rawValue: Int32
-    public init?(rawValue: Int32) { self.rawValue = rawValue }
-    public static let `default` = Self(rawValue: 0)!
-    public static let none = Self(rawValue: 1)!
-    public static let low = Self(rawValue: 2)!
-    public static let medium = Self(rawValue: 4)!
-    public static let high = Self(rawValue: 3)!
-}
-
-// One axis of a layer's piecewise bitmap mapping. Coordinates and scale
-// describe the selected source interval, in source pixels.
-package struct LayerImageAxisSample {
-    package let coordinate: CGFloat
-    package let offset: Int
-    package let count: Int
-    package let deviceScale: CGFloat
-
-    package init(coordinate: CGFloat, offset: Int, count: Int, deviceScale: CGFloat) {
-        self.coordinate = coordinate
-        self.offset = offset
-        self.count = count
-        self.deviceScale = deviceScale
-    }
-}
-
-// Each returned axis depends only on its corresponding coordinate. Alignment
-// may depend on both coordinates.
-// A missing axis sample lies outside the image and draws nothing.
-package typealias LayerImageSourceMap = (CGFloat, CGFloat) -> (LayerImageAxisSample?, LayerImageAxisSample?, Bool)
-
 public final class CGContext: Hashable {
-    private struct ImageAxisFilter {
-        var offset = 0
-        var left = 0
-        var right = 0
-        var phase: (CGFloat, CGFloat) = (1, 0)
-        var nearest: (CGFloat, CGFloat) = (1, 0)
-        var useNearestWhenAligned = false
-        var coefficients: [(Int, CGFloat)] = []
-
-        var count: Int { coefficients.isEmpty ? 2 : coefficients.count }
-
-        func tap(_ index: Int, aligned: Bool) -> (Int, CGFloat) {
-            if !coefficients.isEmpty { return coefficients[index] }
-            let weights = aligned && useNearestWhenAligned ? nearest : phase
-            return index == 0 ? (left, weights.0) : (right, weights.1)
-        }
-    }
-
-    package private(set) var imageWeightComputations = 0
-    package private(set) var imageComponentConversions = 0
+    package internal(set) var imageWeightComputations = 0
+    package internal(set) var imageComponentConversions = 0
 
     struct Paint {
         var red: CGFloat = 0
@@ -96,7 +46,8 @@ public final class CGContext: Hashable {
         var blend = CGBlendMode.normal
         var clip: [UInt8]?
         var clipBounds: CGRect?
-        var quality = CGInterpolationQuality.default
+        // ImageDrawing U3: the value is kept in a signed byte.
+        var interpolationQuality: Int8 = 0
     }
 
     private struct TransparencyLayer {
@@ -134,11 +85,6 @@ public final class CGContext: Hashable {
     public var colorSpace: CGColorSpace? { deferred ? nil : storedColorSpace }
     public var bitmapInfo: CGBitmapInfo { deferred ? [] : storedBitmapInfo }
     public var alphaInfo: CGImageAlphaInfo { deferred ? .none : storedAlphaInfo }
-    public var interpolationQuality: CGInterpolationQuality {
-        get { state.quality }
-        set { state.quality = newValue }
-    }
-
     public init?(data: UnsafeMutableRawPointer?, width: Int, height: Int,
                  bitsPerComponent: Int, bytesPerRow: Int, space: CGColorSpace,
                  bitmapInfo: UInt32) {
@@ -226,11 +172,11 @@ public final class CGContext: Hashable {
         if ownsStorage { free(storage) }
     }
 
-    private var drawingStorage: UnsafeMutableRawPointer { layers.last?.storage ?? storage }
-    private var drawingStride: Int { layers.isEmpty ? storedBytesPerRow : pixelWidth * 4 }
-    private var drawingPixelBytes: Int { layers.isEmpty ? storedBitsPerPixel / 8 : 4 }
-    private var drawingAlphaInfo: CGImageAlphaInfo { layers.isEmpty ? storedAlphaInfo : .premultipliedLast }
-    private var drawingLittleEndian: Bool { layers.isEmpty && storedBitmapInfo.rawValue & ~UInt32(31) == 8192 }
+    var drawingStorage: UnsafeMutableRawPointer { layers.last?.storage ?? storage }
+    var drawingStride: Int { layers.isEmpty ? storedBytesPerRow : pixelWidth * 4 }
+    var drawingPixelBytes: Int { layers.isEmpty ? storedBitsPerPixel / 8 : 4 }
+    var drawingAlphaInfo: CGImageAlphaInfo { layers.isEmpty ? storedAlphaInfo : .premultipliedLast }
+    var drawingLittleEndian: Bool { layers.isEmpty && storedBitmapInfo.rawValue & ~UInt32(31) == 8192 }
 
     public static func == (lhs: CGContext, rhs: CGContext) -> Bool { lhs === rhs }
     public func hash(into hasher: inout Hasher) { hasher.combine(ObjectIdentifier(self)) }
@@ -261,7 +207,7 @@ public final class CGContext: Hashable {
         return result
     }
 
-    private static func clamp(_ value: CGFloat) -> CGFloat {
+    static func clamp(_ value: CGFloat) -> CGFloat {
         value.isNaN ? 0 : min(1, max(0, value))
     }
 
@@ -314,9 +260,10 @@ public final class CGContext: Hashable {
     public func setShouldAntialias(_ shouldAntialias: Bool) { state.shouldAntialias = shouldAntialias }
     public func setAllowsAntialiasing(_ allowsAntialiasing: Bool) { self.allowsAntialiasing = allowsAntialiasing }
     public func setAlpha(_ alpha: CGFloat) { state.alpha = Self.clamp(alpha) }
-    public func setBlendMode(_ mode: CGBlendMode) {
-        guard mode == .normal || mode == .copy else { nashiUnimplemented("CGContext.setBlendMode(_:)") }
-        state.blend = mode
+    public func setBlendMode(_ mode: CGBlendMode) { state.blend = mode }
+    // Image drawing composites every mode; paths and layers only these two.
+    private func requirePathBlendMode() {
+        guard state.blend == .normal || state.blend == .copy else { nashiUnimplemented("CGContext.setBlendMode(_:)") }
     }
     public func fill(_ rect: CGRect) { fill([rect]) }
     public func fill(_ rects: [CGRect]) { drawRectangles(rects, clear: false) }
@@ -330,7 +277,7 @@ public final class CGContext: Hashable {
         finiteTransform && transformDeterminant.isFinite && transformDeterminant != 0
     }
 
-    private func rectangles(_ rects: [CGRect], clippedToViewport: Bool = true) -> PathCore {
+    func rectangles(_ rects: [CGRect], clippedToViewport: Bool = true) -> PathCore {
         guard clippedToViewport ? validTransform : finiteTransform else { return PathCore() }
         let viewport = validTransform ? deviceBounds.applying(ctm.inverted()) : deviceBounds
         var result = PathCore()
@@ -405,6 +352,7 @@ public final class CGContext: Hashable {
     func draw(_ shape: PathCore, rule: CGPathFillRule, clear: Bool, pathFill: Bool = true,
               paint: Paint? = nil) {
         guard !shape.elements.isEmpty else { return }
+        if !clear { requirePathBlendMode() }
         var paint = paint ?? state.fill
         if deferred && storedBitsPerComponent == 8 && !clear {
             // A component outside the unit range (beyond conversion error) makes
@@ -526,403 +474,10 @@ public final class CGContext: Hashable {
             }
         }
     }
-    // ImageDrawing N1–N2 and U24–U26: sample in user space, convert to
-    // premultiplied RGBA, and composite through the bitmap's existing Pixman path.
-    public func draw(_ image: CGImage, in rect: CGRect, byTiling: Bool = false) {
-        drawImage(image, in: rect, byTiling: byTiling, allowScaling: false)
-    }
-
-    package func drawLayerImage(_ image: CGImage, in rect: CGRect,
-                                sourceMap: LayerImageSourceMap? = nil) {
-        drawImage(image, in: rect, byTiling: false, allowScaling: true, sourceMap: sourceMap)
-    }
-
-    private func drawImage(_ image: CGImage, in rect: CGRect, byTiling: Bool, allowScaling: Bool,
-                           sourceMap: LayerImageSourceMap? = nil) {
-        imageWeightComputations = 0
-        imageComponentConversions = 0
-        guard validTransform, !rect.isNull, !rect.isInfinite,
-              rect.origin.x.isFinite, rect.origin.y.isFinite,
-              rect.size.width.isFinite, rect.size.height.isFinite else { return }
-        let rect = rect.standardized
-        guard !rect.isEmpty else { return }
-        // LayerContents U29: a layer draws a mask as white with the inverse coverage.
-        let isMask = image.isMask
-        guard drawingPixelBytes == 4,
-              !isMask || (allowScaling && image.bitsPerComponent == 8 && image.bitsPerPixel == 8),
-              let space = isMask ? CGColorSpaceCreateDeviceGray() : image.colorSpace,
-              let bytes = image.dataProvider?.data,
-              image.decode == nil,
-              !image.bitmapInfo.contains(.floatComponents) || image.bitsPerComponent == 16,
-              [CGColorSpaceModel.rgb, .monochrome, .indexed].contains(space.model),
-              [8, 16].contains(image.bitsPerComponent),
-              let w = Int32(exactly: pixelWidth), let h = Int32(exactly: pixelHeight),
-              let stride = Int32(exactly: drawingStride),
-              pixelWidth <= 16_384 else {
-            nashiUnimplemented("CGContext.draw(_:in:byTiling:)")
-        }
-        let sampleSpace = space.model == .indexed ? space.baseColorSpace : space
-        guard let sampleSpace,
-              sampleSpace == CGColorSpaceCreateDeviceRGB() || sampleSpace.name == CGColorSpace.sRGB ||
-              sampleSpace.name == CGColorSpace.extendedSRGB || sampleSpace.name == CGColorSpace.displayP3 ||
-              (space.model != .indexed && (sampleSpace == CGColorSpaceCreateDeviceGray() ||
-               sampleSpace.name == CGColorSpace.genericGrayGamma2_2)) else {
-            nashiUnimplemented("CGContext.draw(_:in:byTiling:)")
-        }
-        // ImageDrawing U7–U8: the public context drawing path supports unit mappings.
-        // The layer path additionally uses the observed default magnification filter.
-        let sx = rect.width / CGFloat(image.width)
-        let sy = rect.height / CGFloat(image.height)
-        let a = ctm.a * sx, b = ctm.b * sx
-        let c = ctm.c * sy, d = ctm.d * sy
-        let origin = rect.origin.applying(ctm)
-        let unitMapping = ((abs(a) == 1 && b == 0 && c == 0 && abs(d) == 1) ||
-                           (a == 0 && abs(b) == 1 && abs(c) == 1 && d == 0)) &&
-            origin.x.isFinite && origin.y.isFinite &&
-            origin.x == origin.x.rounded() && origin.y == origin.y.rounded()
-        guard allowScaling || unitMapping else {
-            nashiUnimplemented("CGContext.draw(_:in:byTiling:)")
-        }
-        // LayerContents U22: `.none` takes one source pixel; the other observed
-        // qualities, `.default` and `.high`, filter alike.
-        let nearestOnly = allowScaling && state.quality == .none
-        // A source map scales parts on its own, whatever the mapping of the whole.
-        if allowScaling && (sourceMap != nil || !unitMapping) && (state.quality == .low || state.quality == .medium) {
-            nashiUnimplemented("CGContext.interpolationQuality")
-        }
-        let horizontalScale = (a * a + b * b).squareRoot()
-        let verticalScale = (c * c + d * d).squareRoot()
-        // A reduction at `.none` is not observed. With a source map each part has its own scale.
-        func reduces(_ scale: CGFloat) -> Bool { scale < 1 - 1e-9 }
-        if nearestOnly && sourceMap == nil && (reduces(horizontalScale) || reduces(verticalScale)) {
-            nashiUnimplemented("CGContext.interpolationQuality")
-        }
-        let reduceX = allowScaling && image.shouldInterpolate && horizontalScale < 1
-        let reduceY = allowScaling && image.shouldInterpolate && verticalScale < 1
-        // Q13 and ImageDrawing U9: whole-factor noninterpolating reductions
-        // choose the source pixel at the mapped center on aligned device axes.
-        func wholeReduction(_ scale: CGFloat, aligned: Bool) -> Bool {
-            guard allowScaling, !image.shouldInterpolate, scale > 0, scale < 1,
-                  aligned else { return false }
-            let factor = 1 / scale
-            return factor.isFinite && factor == factor.rounded()
-        }
-        let aligned = origin.x == origin.x.rounded() && origin.y == origin.y.rounded()
-        let nearestX = wholeReduction(horizontalScale, aligned: aligned)
-        let nearestY = wholeReduction(verticalScale, aligned: aligned)
-        let inverse = ctm.inverted()
-        let coverage = byTiling ? nil : rasterCoverage(rectangles([rect]).finiteContours, rule: .winding, pathFill: false)
-        if byTiling { beginPath() }
-        painted = true
-        let alphaKind = image.alphaInfo.rawValue
-        let first = alphaKind == 2 || alphaKind == 4 || alphaKind == 6
-        let sourceBits = image.bitsPerComponent
-        let sampleBytes = sourceBits / 8
-        let components = image.bitsPerPixel / sourceBits
-        let little16 = image.bitmapInfo.rawValue & 0x7000 == 4096
-        let little32 = image.bitmapInfo.rawValue & 0x7000 == 8192 && image.bitsPerPixel == 32
-        let premultiplied = alphaKind == 1 || alphaKind == 2
-        let halfFloat = image.bitmapInfo.contains(.floatComponents)
-        let fromP3 = sampleSpace.name == CGColorSpace.displayP3
-        let toP3 = storedColorSpace?.name == CGColorSpace.displayP3
-        let converting = halfFloat || fromP3 != toP3
-        // A deferred bitmap would have to take the source's range.
-        if deferred && (halfFloat || fromP3) { nashiUnimplemented("CGContext.draw(_:in:byTiling:)") }
-        let hasAlpha = (1...4).contains(alphaKind)
-        let indexedTable = space.colorTable
-        guard image.bitsPerPixel == components * sourceBits,
-              (space.model != .indexed || (space.baseColorSpace?.model == .rgb && indexedTable != nil)) else {
-            nashiUnimplemented("CGContext.draw(_:in:byTiling:)")
-        }
-
-        func decodePixel(_ x: Int, _ y: Int) -> SIMD4<Double> {
-            let base = y*image.bytesPerRow + x*components*sampleBytes
-            func component(_ index: Int) -> Double {
-                let index = little32 ? components-1-index : index
-                let offset = base + index*sampleBytes
-                guard offset >= 0, offset + sampleBytes <= bytes.count else { return 0 }
-                imageComponentConversions += 1
-                if sourceBits == 8 { return Double(bytes[offset])/255 }
-                let high = Int(bytes[offset + (little16 ? 1 : 0)])
-                let low = Int(bytes[offset + (little16 ? 0 : 1)])
-                if halfFloat { return Double(Float16(bitPattern: UInt16(high * 256 + low))) }
-                return Double(high*256+low)/65535
-            }
-            if isMask { return SIMD4(repeating: 1 - component(0)) }
-            let a = hasAlpha ? component(first ? 0 : components-1) : 1
-            let start = first ? 1 : 0
-            let rgb: SIMD3<Double>
-            if let table = indexedTable {
-                let index = Int((component(0)*255).rounded())*3
-                guard index+2 < table.count else { return .zero }
-                rgb = SIMD3(Double(table[index])/255,
-                            Double(table[index+1])/255, Double(table[index+2])/255)
-            } else if space.model == .monochrome {
-                rgb = SIMD3(repeating: component(start))
-            } else {
-                rgb = SIMD3(component(start), component(start+1), component(start+2))
-            }
-            var color = premultiplied ? rgb : rgb * a
-            if converting {
-                // The premultiplied values convert, then stay within alpha
-                // (UIGraphicsImageRenderer memo U33).
-                let converted = CGColor.nashiConvertRGB([color.x, color.y, color.z], fromP3: fromP3, toP3: toP3)
-                color = SIMD3(min(a, max(0, converted[0])), min(a, max(0, converted[1])),
-                              min(a, max(0, converted[2])))
-            }
-            return SIMD4(color.x, color.y, color.z, a)
-        }
-
-        // Reduction filters revisit source pixels for overlapping taps. Decode
-        // once per draw, keeping the same premultiplied Double samples.
-        let decoded: [SIMD4<Double>]
-        if reduceX || reduceY || sourceMap != nil {
-            decoded = Array(unsafeUninitializedCapacity: image.width * image.height) { buffer, count in
-                for y in 0..<image.height {
-                    for x in 0..<image.width {
-                        buffer.baseAddress!.advanced(by: y * image.width + x).initialize(to: decodePixel(x, y))
-                    }
-                }
-                count = buffer.count
-            }
-        } else {
-            decoded = []
-        }
-        func sample(_ x: Int, _ y: Int) -> SIMD4<Double> {
-            if decoded.isEmpty { return decodePixel(x, y) }
-            return decoded[y * image.width + x]
-        }
-
-        // LayerContents U22 observes the whole phase staircase in a magnified
-        // black/white edge. UIImageView Q13 confirms it at fractional scale,
-        // independently of the image's shouldInterpolate flag.
-        let phaseWeights: [CGFloat] = [0, 15, 31, 63, 127]
-        func phaseWeight(_ fraction: CGFloat) -> CGFloat {
-            let lowerHalf = min(fraction, 1 - fraction)
-            let index = Int((lowerHalf * 8).rounded())
-            let weight = phaseWeights[index] / 255
-            return fraction > 0.5 ? 1 - weight : weight
-        }
-
-        func filteredSample(_ horizontal: ImageAxisFilter, _ vertical: ImageAxisFilter) -> SIMD4<Double> {
-            let wx = nearestX ? horizontal.nearest : horizontal.phase
-            let wy = nearestY ? vertical.nearest : vertical.phase
-            let tl = sample(horizontal.left, vertical.left), tr = sample(horizontal.right, vertical.left)
-            let bl = sample(horizontal.left, vertical.right), br = sample(horizontal.right, vertical.right)
-            var result = SIMD4<Double>.zero
-            for channel in 0..<4 {
-                let upper = tl[channel] * Double(wx.0) + tr[channel] * Double(wx.1)
-                let lower = bl[channel] * Double(wx.0) + br[channel] * Double(wx.1)
-                result[channel] = upper * Double(wy.0) + lower * Double(wy.1)
-            }
-            return result
-        }
-
-        // UIImageView Q13: the reduction impulse traces closely follow a
-        // normalized two-lobe windowed sinc, with endpoint-aligned centers.
-        func sinc(_ value: CGFloat) -> CGFloat {
-            if value == 0 { return 1 }
-            let angle = value * .pi
-            return CGFloat(sin(Double(angle))) / angle
-        }
-
-        func axisWeights(_ axis: LayerImageAxisSample, reducing: Bool, mapped: Bool,
-                         into filter: inout ImageAxisFilter) {
-            imageWeightComputations += 1
-            let coordinate = axis.coordinate, count = axis.count, deviceScale = axis.deviceScale
-            filter.offset = axis.offset
-            filter.coefficients.removeAll(keepingCapacity: true)
-            if !reducing {
-                let center = coordinate - 0.5
-                let index = Int(floor(center))
-                let fraction = center - CGFloat(index)
-                filter.left = max(0, min(count - 1, index))
-                filter.right = max(0, min(count - 1, index + 1))
-                let phase = phaseWeight(fraction)
-                let nearest = fraction.rounded()
-                filter.phase = (1 - phase, phase)
-                filter.nearest = (1 - nearest, nearest)
-                filter.useNearestWhenAligned = mapped && wholeReduction(deviceScale, aligned: true)
-                return
-            }
-            let extent = CGFloat(count) * deviceScale
-            // UIImageView Q47: an axis of one destination pixel averages its whole source.
-            if !mapped && abs(extent - 1) <= 8 * CGFloat(1).ulp {
-                for source in 0..<count { filter.coefficients.append((source, 1 / CGFloat(count))) }
-                return
-            }
-            guard extent.isFinite, extent >= 2, count <= Int.max / 4 else {
-                nashiUnimplemented("CALayer.render(in:)")
-            }
-            let scale = CGFloat(count - 1) / (extent - 1)
-            let center = (coordinate * deviceScale - 0.5) * scale
-            let radius = 2 * scale
-            guard radius.isFinite, radius <= CGFloat(Int.max / 4) else {
-                nashiUnimplemented("CALayer.render(in:)")
-            }
-            let first = Int(ceil(center - radius))
-            let last = Int(floor(center + radius))
-            var total: CGFloat = 0
-            for source in first...last {
-                let t = (CGFloat(source) - center) / scale
-                let weight = (sinc(t) * sinc(t / 2) * 256).rounded(.down) / 256
-                filter.coefficients.append((max(0, min(count - 1, source)), weight))
-                total += weight
-            }
-            guard total.isFinite, total > 0 else { nashiUnimplemented("CALayer.render(in:)") }
-            // Q13's signed impulse rows support fixed-point normalization with
-            // the rounding remainder assigned to the largest coefficient.
-            let normalization = (total * 16).rounded(.up) / 16
-            var peak = 0
-            var sum: CGFloat = 0
-            for index in filter.coefficients.indices {
-                filter.coefficients[index].1 = (filter.coefficients[index].1 * 255 / normalization).rounded()
-                sum += filter.coefficients[index].1
-                if filter.coefficients[index].1 >= filter.coefficients[peak].1 { peak = index }
-            }
-            filter.coefficients[peak].1 += 255 - sum
-            for index in filter.coefficients.indices { filter.coefficients[index].1 /= 255 }
-        }
-
-        func weightedSample(_ horizontal: ImageAxisFilter, _ vertical: ImageAxisFilter,
-                            aligned: Bool) -> SIMD4<Double> {
-            var result = SIMD4<Double>.zero
-            for row in 0..<vertical.count {
-                let (iy, wy) = vertical.tap(row, aligned: aligned)
-                for column in 0..<horizontal.count {
-                    let (ix, wx) = horizontal.tap(column, aligned: aligned)
-                    let rgba = sample(horizontal.offset + ix, vertical.offset + iy)
-                    let weight = Double(wx * wy)
-                    result += rgba * weight
-                }
-            }
-            let alpha = Self.clamp(CGFloat(result[3]))
-            for channel in 0..<3 { result[channel] = Double(min(alpha, Self.clamp(CGFloat(result[channel])))) }
-            result[3] = Double(alpha)
-            return result
-        }
-
-        // An axis-aligned inverse (including swapped axes) makes each source
-        // coordinate depend on just one device axis. Lazily fill the caches so
-        // clipped-out coordinates do not evaluate the filter at all.
-        let directAxes = inverse.b == 0 && inverse.c == 0
-        let swappedAxes = inverse.a == 0 && inverse.d == 0
-        let cacheAxes = directAxes || swappedAxes
-        let filtered = sourceMap != nil || reduceX || reduceY || (allowScaling && !unitMapping)
-        var horizontalFilters = [ImageAxisFilter?](repeating: nil, count: filtered && cacheAxes ? (directAxes ? pixelWidth : pixelHeight) : 0)
-        var verticalFilters = [ImageAxisFilter?](repeating: nil, count: filtered && cacheAxes ? (directAxes ? pixelHeight : pixelWidth) : 0)
-        var horizontalScratch = ImageAxisFilter()
-        var verticalScratch = ImageAxisFilter()
-
-        func prepare(_ axis: LayerImageAxisSample, reducing: Bool, index: Int,
-                     cache: inout [ImageAxisFilter?], scratch: inout ImageAxisFilter) -> ImageAxisFilter {
-            if cacheAxes {
-                if let filter = cache[index] { return filter }
-                var filter = ImageAxisFilter()
-                axisWeights(axis, reducing: reducing, mapped: sourceMap != nil, into: &filter)
-                cache[index] = filter
-                return filter
-            }
-            axisWeights(axis, reducing: reducing, mapped: sourceMap != nil, into: &scratch)
-            return scratch
-        }
-
-        let destinationFirst = drawingAlphaInfo.rawValue == 2 || drawingAlphaInfo.rawValue == 6
-        let format = drawingLittleEndian
-            ? (destinationFirst ? PIXMAN_a8r8g8b8 : PIXMAN_r8g8b8a8)
-            : (destinationFirst ? PIXMAN_b8g8r8a8 : PIXMAN_a8b8g8r8)
-        guard let destination = pixman_image_create_bits(format, w, h,
-                drawingStorage.assumingMemoryBound(to: UInt32.self), stride) else {
-            nashiUnimplemented("CGContext.draw(_:in:byTiling:)")
-        }
-        defer { pixman_image_unref(destination) }
-        var pixels = [UInt32](repeating: 0, count: pixelWidth)
-        var maskPixels = [UInt32](repeating: 0, count: pixelWidth)
-        for row in 0..<pixelHeight {
-            for column in 0..<pixelWidth {
-                let amount = Self.coverageProduct(coverage?[row*pixelWidth+column] ?? 255,
-                                                   state.clip?[row*pixelWidth+column] ?? 255)
-                maskPixels[column] = UInt32(amount) << 24
-                guard amount != 0 else { pixels[column] = 0; continue }
-                let point = CGPoint(x: CGFloat(column)+0.5, y: CGFloat(pixelHeight-row)-0.5).applying(inverse)
-                var u = (point.x-rect.minX)/rect.width
-                var v = (rect.maxY-point.y)/rect.height
-                if byTiling { u -= floor(u); v -= floor(v) }
-                u = Self.clamp(u); v = Self.clamp(v)
-                let x = u*CGFloat(image.width)
-                let y = v*CGFloat(image.height)
-                let rgba: SIMD4<Double>
-                if filtered {
-                    let horizontal: LayerImageAxisSample
-                    let vertical: LayerImageAxisSample
-                    let mappedAligned: Bool
-                    if let sourceMap {
-                        let mapped = sourceMap(u, v)
-                        guard let first = mapped.0, let second = mapped.1 else {
-                            pixels[column] = 0
-                            maskPixels[column] = 0
-                            continue
-                        }
-                        (horizontal, vertical, mappedAligned) = (first, second, mapped.2)
-                    } else {
-                        horizontal = LayerImageAxisSample(coordinate: x, offset: 0, count: image.width, deviceScale: horizontalScale)
-                        vertical = LayerImageAxisSample(coordinate: y, offset: 0, count: image.height, deviceScale: verticalScale)
-                        mappedAligned = false
-                    }
-                    if nearestOnly {
-                        if reduces(horizontal.deviceScale) || reduces(vertical.deviceScale) {
-                            nashiUnimplemented("CGContext.interpolationQuality")
-                        }
-                        // A boundary between two pixels takes the lower one (U21).
-                        func index(_ axis: LayerImageAxisSample, limit: Int) -> Int {
-                            let position = CGFloat(axis.offset) + axis.coordinate
-                            return max(0, min(limit - 1, Int((position - 1e-7).rounded(.up)) - 1))
-                        }
-                        rgba = sample(index(horizontal, limit: image.width), index(vertical, limit: image.height))
-                    } else {
-                    let horizontalFilter = prepare(horizontal,
-                        reducing: image.shouldInterpolate && horizontal.deviceScale < 1,
-                        index: directAxes ? column : row, cache: &horizontalFilters, scratch: &horizontalScratch)
-                    let verticalFilter = prepare(vertical,
-                        reducing: image.shouldInterpolate && vertical.deviceScale < 1,
-                        index: directAxes ? row : column, cache: &verticalFilters, scratch: &verticalScratch)
-                    if sourceMap != nil || reduceX || reduceY {
-                        rgba = weightedSample(horizontalFilter, verticalFilter, aligned: mappedAligned)
-                    } else {
-                        rgba = filteredSample(horizontalFilter, verticalFilter)
-                    }
-                    }
-                } else {
-                    rgba = sample(min(image.width-1, Int(x)), min(image.height-1, Int(y)))
-                }
-                var packed: UInt32 = 0
-                for c in 0..<4 {
-                    packed |= UInt32((Self.clamp(CGFloat(rgba[c])*state.alpha)*255).rounded()) << (8*c)
-                }
-                pixels[column] = packed
-            }
-            pixels.withUnsafeMutableBufferPointer { colors in
-                maskPixels.withUnsafeMutableBufferPointer { masks in
-                    guard let source = pixman_image_create_bits(PIXMAN_a8b8g8r8, w, 1, colors.baseAddress, w*4),
-                          let mask = pixman_image_create_bits(PIXMAN_a8r8g8b8, w, 1, masks.baseAddress, w*4) else {
-                        nashiUnimplemented("CGContext.draw(_:in:byTiling:)")
-                    }
-                    defer { pixman_image_unref(source); pixman_image_unref(mask) }
-                    if state.blend == .copy {
-                        pixman_image_composite32(PIXMAN_OP_OUT_REVERSE, mask, nil, destination, 0, 0, 0, 0, 0, Int32(row), w, 1)
-                        pixman_image_composite32(PIXMAN_OP_ADD, source, mask, destination, 0, 0, 0, 0, 0, Int32(row), w, 1)
-                    } else {
-                        pixman_image_composite32(PIXMAN_OP_OVER, source, mask, destination, 0, 0, 0, 0, 0, Int32(row), w, 1)
-                    }
-                }
-            }
-        }
-    }
-
-    private static func coverageProduct(_ a: UInt8, _ b: UInt8) -> UInt8 {
+    static func coverageProduct(_ a: UInt8, _ b: UInt8) -> UInt8 {
         UInt8(Int(a) * Int(b) / 255)
     }
-    private func rasterCoverage(_ shape: PathCore, rule: CGPathFillRule, pathFill: Bool,
+    func rasterCoverage(_ shape: PathCore, rule: CGPathFillRule, pathFill: Bool,
                                 quantization: PathCore.ScanQuantization? = nil) -> [UInt8] {
         if quantization == nil, let rectangle = shape.rectangularCoverage(width: pixelWidth, height: pixelHeight,
                                                                           pathFill: pathFill, antialias: antialias) {
@@ -1028,6 +583,7 @@ public final class CGContext: Hashable {
         guard let layer = layers.popLast() else { return }
         defer { free(layer.storage) }
         restoreGState()
+        requirePathBlendMode()
         let source = layer.storage.assumingMemoryBound(to: UInt8.self)
         let destination = drawingStorage.assumingMemoryBound(to: UInt8.self)
         let pixelBytes = drawingPixelBytes
@@ -1646,7 +1202,33 @@ public struct CGBlendMode: RawRepresentable, Hashable, Sendable, BitwiseCopyable
     public init?(rawValue: Int32) { self.rawValue = rawValue }
 
     public static let normal = Self(rawValue: 0)!
+    public static let multiply = Self(rawValue: 1)!
+    public static let screen = Self(rawValue: 2)!
+    public static let overlay = Self(rawValue: 3)!
+    public static let darken = Self(rawValue: 4)!
+    public static let lighten = Self(rawValue: 5)!
+    public static let colorDodge = Self(rawValue: 6)!
+    public static let colorBurn = Self(rawValue: 7)!
+    public static let softLight = Self(rawValue: 8)!
+    public static let hardLight = Self(rawValue: 9)!
+    public static let difference = Self(rawValue: 10)!
+    public static let exclusion = Self(rawValue: 11)!
+    public static let hue = Self(rawValue: 12)!
+    public static let saturation = Self(rawValue: 13)!
+    public static let color = Self(rawValue: 14)!
+    public static let luminosity = Self(rawValue: 15)!
+    public static let clear = Self(rawValue: 16)!
     public static let copy = Self(rawValue: 17)!
+    public static let sourceIn = Self(rawValue: 18)!
+    public static let sourceOut = Self(rawValue: 19)!
+    public static let sourceAtop = Self(rawValue: 20)!
+    public static let destinationOver = Self(rawValue: 21)!
+    public static let destinationIn = Self(rawValue: 22)!
+    public static let destinationOut = Self(rawValue: 23)!
+    public static let destinationAtop = Self(rawValue: 24)!
+    public static let xor = Self(rawValue: 25)!
+    public static let plusDarker = Self(rawValue: 26)!
+    public static let plusLighter = Self(rawValue: 27)!
 }
 
 @frozen
