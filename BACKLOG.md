@@ -83,4 +83,3 @@ line is gone. A completed milestone is one line under "Completed milestones". Ot
 
 ## M6 Harness
 
-- [ ] fix harness/refill-wait-survives-landing -- The wait before the planner's `underfilled` run (ADR-0235) counts from the moment nothing was runnable while the machine had room, and a change of `BACKLOG.md` that leaves nothing runnable, such as the deletion of a landed item's line, neither restarts that count nor lengthens the wait: such a change sets a doubled wait back to 30 minutes and keeps the start; the count starts anew only when something becomes runnable, the room is gone, the dispatcher is paused or a planner run has ended, with unit tests of three landings inside 30 minutes that leave nothing runnable and one run at the end of them, of a landing that makes a line runnable, and of an unchanged backlog after a refill still doubling the wait.
