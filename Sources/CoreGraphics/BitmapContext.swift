@@ -1383,7 +1383,8 @@ public final class CGMutablePath: CGPath {
         if delta.isFinite {
             if clockwise && delta > 0 {
                 let remainder = delta.truncatingRemainder(dividingBy: 2 * .pi)
-                delta = remainder == 0 && delta > 2 * .pi ? 0 : remainder - 2 * .pi
+                // Whole turns against the direction add no curve, except one turn onto an empty path.
+                delta = remainder == 0 && (delta > 2 * .pi || !core.elements.isEmpty) ? 0 : remainder - 2 * .pi
                 start = endAngle - delta
             } else if !clockwise && delta < 0 {
                 delta = delta.truncatingRemainder(dividingBy: 2 * .pi)

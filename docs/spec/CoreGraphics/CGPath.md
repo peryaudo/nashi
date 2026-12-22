@@ -337,6 +337,9 @@ Arcs by angles (U23–U29)
   `angular_sweep_1_true`, `angular_sweep_2_true` and `angular_sweep_3_true`, the initial
   move at nominal angle zero has y = 100 times sin(2π) to the recorded bits.
   Reading: the clockwise wrapping adjusts the initial angle by a revolution.
+  The full clockwise circle is what an empty path gets. Appended after a relative arc, the same
+  turn from 0 to 2π adds the joining line and no curve
+  (`conformance/regressions/CoreGraphics/s98.2.json`).
 - Relative arcs preserve multiple turns: 2.5π gives five cubics and 6π gives twelve; ±2π
   give four, ±π/2 one, and zero none (`relative_sweep_0` through `relative_sweep_6`).
   The equivalent relative and absolute sweeps agree bit for bit for center (13, -7),
@@ -893,6 +896,11 @@ Equality
   hand: Nashi keeps them distinct, as under the oblique rotation. Comparing them, as
   `equality_sheared_rectangle` does, would settle it.
 - A path reached through `as? CGMutablePath`: the cast between such types is decided by the compiler.
+- `addArc` clockwise over one turn onto a path holding only a move, a line or a closed subpath.
+  Nashi adds no curve, as after an arc. Each of the three, with the elements, would settle it.
+- `CGContext.addArc` clockwise over one turn onto a path that has elements: Nashi draws the circle.
+  A filled ring or the context's `path` after `move(to:)` would settle it.
+
 ## Holdout coverage
 
 The alternate inputs exercise moves and consecutive moves, lines and curves,
