@@ -1,0 +1,128 @@
+{
+  "probe": "Foundation/URLSession/delegate_data_plain_response",
+  "records": [
+    {
+      "key": "controlSent",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "controlArrivedBeforeEnd",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "octetByteSent",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "octetByteArrivedBeforeEnd",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "octetBlockSent",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "octetBlockArrivedBeforeEnd",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "plainByteSent",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "plainByteArrivedBeforeEnd",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "plainBlockSent",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "plainBlockArrivedBeforeEnd",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "httpPngBlockSent",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "httpPngBlockArrivedBeforeEnd",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "controlCompleted",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "controlBytesAtEnd",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "octetByteCompleted",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "octetByteBytesAtEnd",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "octetBlockCompleted",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "octetBlockBytesAtEnd",
+      "kind": "value",
+      "value": 512
+    },
+    {
+      "key": "plainByteCompleted",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "plainByteBytesAtEnd",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "plainBlockCompleted",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "plainBlockBytesAtEnd",
+      "kind": "value",
+      "value": 512
+    },
+    {
+      "key": "httpPngBlockCompleted",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "httpPngBlockBytesAtEnd",
+      "kind": "value",
+      "value": 512
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c02097d35de96dce2c3e9d19382ba91c6ac708120c466c6c9ea1ea4e47f74a89"
+}
