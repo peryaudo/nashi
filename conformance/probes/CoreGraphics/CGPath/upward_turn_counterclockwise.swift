@@ -3,10 +3,10 @@ import CoreGraphics
 import Foundation
 import ProbeKit
 
-func probe_CoreGraphics_CGPath_upward_turn_clockwise_alone(_ r: Recorder) {
+func probe_CoreGraphics_CGPath_upward_turn_counterclockwise(_ r: Recorder) {
     let p = CGMutablePath()
     p.addArc(center: CGPoint(x: -37, y: 32), radius: 4, startAngle: Double(-20) * .pi / 12,
-             endAngle: Double(4) * .pi / 12, clockwise: true)
+             endAngle: Double(4) * .pi / 12, clockwise: false)
     var elements: [[String: Any]] = []
     p.applyWithBlock { pointer in
         let element = pointer.pointee

@@ -897,6 +897,19 @@ Equality
   shows a non-finite move is dropped, so comparing two such moves only compares empty paths.
 - U57. A path compared before and after it is changed, and used as a key of a set beside an equal copy.
 
+## Ended the process
+
+- `CGMutablePath.addArc(center:radius:startAngle:endAngle:clockwise:)` with center (-37, 32),
+  radius 4, `startAngle` -20π/12, `endAngle` 4π/12 and `clockwise` true, on an empty path and on a
+  path holding only a move, stops the oracle host at the assertion `start >= end` in
+  path-subpath-arc.cc. The differential fuzz run met the same assertion in seeds 238 and 804.
+- No general precondition can be given: the crash is observed for these operands only. A clockwise
+  turn from 0 to 2π returns (`clockwise_turn_after_move`).
+- Nearest inputs: the same arc ending at 3π/12 (`upward_short_turn_clockwise`, recorded) and the
+  same operands counterclockwise (`upward_turn_counterclockwise`, awaiting the oracle).
+- Nashi draws the full circle onto an empty path and the joining line otherwise, and the fuzz
+  generator makes no such arc.
+
 ## Not probed
 
 - Changing a path from within its own `apply`, and reading an element's points after the callback:
@@ -906,13 +919,6 @@ Equality
   hand: Nashi keeps them distinct, as under the oblique rotation. Comparing them, as
   `equality_sheared_rectangle` does, would settle it.
 - A path reached through `as? CGMutablePath`: the cast between such types is decided by the compiler.
-- Which clockwise `addArc` operands end the process. The differential fuzz run of seeds 0 through
-  999 recorded a simulator crash for seeds 238 and 804, both at the assertion `start >= end` in
-  path-subpath-arc.cc, and both holding a clockwise arc from -5π/3 to π/3. Nashi draws the full
-  circle onto an empty path and the joining line otherwise; the generator makes no such arc.
-  Awaiting the oracle: those operands alone and after a move (`upward_turn_clockwise_alone`,
-  `upward_turn_clockwise_moved`), and the same arc ending π/12 short of the whole turn
-  (`upward_short_turn_clockwise`).
 
 ## Holdout coverage
 
