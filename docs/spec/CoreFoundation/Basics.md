@@ -90,6 +90,12 @@ Each name is a probe of `conformance/probes/CoreFoundation/Basics/`.
 - U8. A `CFData` made from an `NSMutableData` shows what is appended afterwards
   (`mutable_data_held_then_appended`).
 
+Open until the oracle answers these probes:
+
+- U9. Whether a `CGPath` and a `CGMutablePath` share an identifier (`type_id_path_and_mutable_path`).
+- U10. Whether instances of two `NSObject` subclasses, or of a subclass and `NSObject`, share an identifier
+  (`type_id_object_subclasses`).
+
 ## The target's answers
 
 - The type numbers are Nashi's own. `CFGetTypeID` tells strings, numbers, Booleans, data, arrays,
@@ -107,6 +113,3 @@ Each name is a probe of `conformance/probes/CoreFoundation/Basics/`.
 
 - A nil argument: the signatures allow writing it, and no source here states what happens. The target ends
   the process.
-- Whether two classes that are no Core Foundation types share a number, and whether a path and a mutable
-  path do: `CFGetTypeID` of instances of two `NSObject` subclasses, and of a `CGPath` and a `CGMutablePath`,
-  would settle it.
