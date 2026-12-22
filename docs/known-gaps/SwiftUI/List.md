@@ -245,3 +245,6 @@ reports 61/67 with one quarantined. Beside the four scrolling probes above, one 
 A touch in a list whose rows fit gives its indicator a new frame (`Tests/HiddenIndicatorApp/recorded-trees.json`,
 step `touch`). The same recording shows 24 points in step `push`, right after the list is pushed; the target keeps 7
 there until a touch.
+
+- Review finding open, not verified against the oracle: `Sources/SwiftUI/ViewCore.swift`:2586: The vertical indicator frame of a List at rest after its bottom safe area or keyboard inset changes while its rows overflow, and after its rows change from overflowing to fitting with the insets unchanged; the target takes a new frame in both cases.
+- Review finding open, not verified against the oracle: `Sources/SwiftUI/ViewCore.swift`:3085: The vertical indicator frame of a large-title searchable List with its search presented, for rows that fit.
