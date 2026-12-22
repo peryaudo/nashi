@@ -486,7 +486,11 @@ Equality (hashes agreed in every pair found equal)
   (`equality_rectangle_quadratic_subpath`).
 - Not equal: a rectangle turned by π/6, through either builder or a transformed mutable copy,
   against its own reported points drawn by hand. None of the three is recognized by `isRect`
-  (`equality_oblique_rectangle`).
+  (`equality_oblique_rectangle`). The same holds under the shear (a 1, b 0, c 0.5, d 1)
+  (`equality_sheared_rectangle`).
+- A builder rectangle copied through a π/6 rotation and then its inverse is not recognized and
+  differs from the original; the restored coordinates are not exactly the original ones
+  (`recognition_oblique_roundtrip`).
 - Not equal: another start corner, the other direction, no close, one more final move, a straight
   curve for a line (`equality_start`, `equality_direction`, `equality_open`, `equality_final_move`,
   `equality_straight_curve`).
@@ -535,7 +539,8 @@ To compare the recordings with; none is an oracle answer.
   enclose an area, even if it has not been closed. Reflection preserves construction
   information for equality but disables recognition while its orientation is negative.
   Two exact reflections restore recognition (`recognition_reflection_roundtrip`).
-  Oblique rotation also preserves it for equality (`equality_oblique_rectangle`).
+  Oblique rotation and shear also preserve it for equality (`equality_oblique_rectangle`,
+  `equality_sheared_rectangle`).
 - The constructed ellipse can use a unit-circle template whose center is computed from the
   transformed minimum corner and the transformed half extents. This explains why
   `ellipse_rotation_control_points` distinguishes construction from a pointwise transform.
@@ -809,7 +814,9 @@ Equality
   also records the output rectangle. `recognition_oblique_roundtrip` copies a builder rectangle
   through a π/6 rotation and then through its `inverted()` matrix, recording recognition,
   equality with the original, hash agreement, and whether the restored coordinates are exactly
-  the original ones.
+  the original ones. The sheared paths are neither recognized nor equal to their hand-drawn
+  counterparts, and leave the output rectangle alone. After the round trip the path is not
+  recognized and differs from the original, and its coordinates are not exactly the original ones.
 - U55. Different: start corner, direction, closed or not, one extra final move, line against straight curve.
 - U56. Tolerance: one coordinate apart by one step, by 1e-12, 1e-9, 1e-6 and 1e-3; `0.0` against `-0.0`;
   NaN against NaN in two paths, and in one path compared with itself. Use a cubic with a NaN
@@ -823,7 +830,8 @@ Equality
   nothing documents either, and the answer could depend on memory.
 - Use from several threads.
 - Equality of a builder rectangle under a singular transform with its reported points drawn by
-  hand: Nashi keeps them distinct, as under the oblique rotation.
+  hand: Nashi keeps them distinct, as under the oblique rotation. Comparing them, as
+  `equality_sheared_rectangle` does, would settle it.
 - A path reached through `as? CGMutablePath`: the cast between such types is decided by the compiler.
 
 ## Holdout coverage
