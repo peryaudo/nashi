@@ -473,11 +473,11 @@ Arcs in fuzz cases
   box of the transformed rectangle around the untransformed circle, wider than its transformed
   control points; `boundingBoxOfPath` stays tight (`conformance/regressions/CoreGraphics/s98.json`).
   With a line and a rectangle after an arc, the box is that of the points (`s159.json`).
-  Awaiting the oracle: a quarter arc alone under a rotation and a shear, whose own control box and
-  whole circle transform differently (`relative_box_rotated_quarter`,
-  `relative_box_sheared_quarter`); a sheared full circle after a move
-  (`arc_box_sheared_after_move`); and the heights of both ends of an earlier open quadratic
-  (`containment_earlier_quadratic_levels`).
+- A quarter arc alone under a rotation or a shear reports the box of its transformed control
+  points, not a transformed box (`relative_box_rotated_quarter`, `relative_box_sheared_quarter`).
+  So does a sheared full circle that follows a move (`arc_box_sheared_after_move`).
+- The two ends of an earlier open quadratic follow the upper-end reading: a point level with its
+  lower end is outside, one level with its upper end inside (`containment_earlier_quadratic_levels`).
 
 Copies (U51–U53)
 - All six combinations of empty, immutable and mutable paths with `copy()` and
@@ -883,6 +883,9 @@ Equality
   hand: Nashi keeps them distinct, as under the oblique rotation. Comparing them, as
   `equality_sheared_rectangle` does, would settle it.
 - A path reached through `as? CGMutablePath`: the cast between such types is decided by the compiler.
+- `boundingBox` of an arc alone on a path under a shear whose sweep is more than a quarter and not
+  exactly one turn. Nashi transforms the box only for a sweep of exactly 2π and otherwise takes the
+  points. Sweeps of 3π/2 and 4π, and a turn from π/3 to π/3 + 2π, would settle it.
 
 ## Holdout coverage
 

@@ -1359,9 +1359,9 @@ public final class CGMutablePath: CGPath {
         let wasEmpty = core.elements.isEmpty
         appendElement(core.elements.isEmpty ? .move(first.applying(transform)) : .line(first.applying(transform)))
         core.elements += shape.elements.dropFirst().map { $0.applying(transform) }
-        // An arc alone on a path reports the transformed box of its untransformed points.
+        // A full turn alone on a path reports the transformed box of its untransformed points.
         let points = shape.elements.flatMap(\.pointList)
-        if wasEmpty, [transform.a, transform.b, transform.c, transform.d, transform.tx, transform.ty].allSatisfy(\.isFinite),
+        if wasEmpty, abs(delta) == 2 * .pi, [transform.a, transform.b, transform.c, transform.d, transform.tx, transform.ty].allSatisfy(\.isFinite),
            points.allSatisfy({ $0.x.isFinite && $0.y.isFinite }) {
             shapeControlBounds = Self.shapeBounds(PathCore.pointBounds(points), transform: transform)
         }
