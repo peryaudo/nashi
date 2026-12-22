@@ -124,3 +124,4 @@ The selected target test passed with zero failures. These cases have no tap obse
 cases remain unverified.
 
 - Review finding open, not verified against the oracle: `Sources/SwiftUI/ViewCore.swift`:3742: The width and position of the shape behind a navigation bar text button whose title is narrower than 16 points, such as Button(action:label:) with Text("A") in a ToolbarItem.
+- A review finding that names a holdout probe is open, not verified against the oracle: The drawn color, size and position of the shape behind a navigation bar text button, compared with an oracle drawing on the target, such as for Button(action:label:) with a plain Text in a ToolbarItem.
