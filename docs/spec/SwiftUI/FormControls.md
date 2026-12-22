@@ -416,17 +416,21 @@ After this change and the initially-on switch correction, the natural-width
 cases report only the three label widths and their measured maximum. The
 preference-constrained
 cases still differ in label measurements, applied widths and resulting vertical
-geometry. The first-app scenario still reports differing title widths. In its
-target tree the five control origins now have y coordinates 724, 760, 799, 838
-and 874, compared with the recorded 727.666667, 760.333333, 798.666667,
-837.333333 and 873.333333. The app measures the controls' widths in HStacks
-using a background GeometryReader and a minimum reducer, whereas these
-probes measure the toggle labels and retain a maximum. The app's collapsed
-base is also 44 by 44 instead of 320 by 520. The app's final
-segmented control and slider width remains 30.333333 versus the oracle's 10.
-The small-base overlay with a measured picker or slider inside an HStack
-and a Spacer, and a minimum reducer that disregards widths at most 40, is
-still unprobed.
+geometry. The first-app scenario still reports differing title widths.
+
+The app's panel measures the widths of the segmented control and the slider with
+a minimum reducer that disregards widths of 40 points and less, and its
+collapsed base is 44 by 44. With the stack's proposal kept across its axis
+([Layout](Layout.md#recorded-by-the-first-apps-launch-tree)), the target gives
+both controls the recorded x of 376 and width of 10, and the switches the
+recorded x of 345.666667. The y coordinates on the target are 724, 760, 799,
+838 and 874, against the recorded 727.666667, 760.333333, 798.666667,
+837.333333 and 873.333333.
+
+Not probed: the vertical spacing between rows that contain text beside or
+inside a control. With one-line labels and rows of 28 and 31 points, the
+recorded distances imply gaps near 5, 7, 7.7 and 8 points. The labels' frames
+are not in the tree, so the tree does not decide row heights or a spacing rule.
 
 ### Switch accessibility fields
 

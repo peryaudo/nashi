@@ -293,6 +293,21 @@ Names below are public probes in SwiftUI/Layout.
 - T1–T5: safe_area_edges, safe_area_fixed_edges, safe_area_stack_edge, safe_area_padding, safe_area_frame_inside, safe_area_frame_outside, safe_area_regions record extension only at contacted safe edges and fixed views remaining centered at their original size. D25 does not describe the recorded fixed-size behavior.
 - U: update_spacing, update_alignment and update_padding record an initial refresh of the body of a child containing a frame on its first changed input revision. update_frame and update_aspect_ratio record no initial refresh for a plain Rectangle child.
 
+## Recorded by the first app's launch tree
+
+`apps/clean-architecture-swiftui/recorded-trees.json`, step `launch`, shows controls in a bottom-trailing overlay of a 44-point view: a
+`VStack` with toggles and two `HStack`s, each padded by 8 points at the sides. The stack is wider than its proposal, since a toggle
+does not shrink below its switch and margin. The segmented control and the slider in the `HStack`s are 10 points wide and end 8 points
+inside the 44-point view's trailing edge. The `HStack` was therefore placed with the 28 points of the proposal and not with the width of the
+`VStack`. The target keeps the proposal across the axis of a `VStack` or `HStack` when the stack's own size exceeds it.
+
+The switches start at x = 345.666667, where centering a 69-point toggle in the padded stack gives a half pixel. This agrees with D2.
+The target rounds the corners of the UIKit views it places for controls to the nearest pixel. Frames that a `GeometryReader` reads stay
+unrounded (S8 below).
+
+Not probed: whether a proposal larger along the axis than the stack's size is kept; the same for a `ZStack`; which other views have
+their corners rounded. The target keeps its earlier behavior for these.
+
 ## Follow-up probes awaiting oracle observation
 
 - `spacer_layered_alone` records the global frames of a ZStack containing only a Spacer and its child, plus the fitted sizes for a 160 by 90 proposal and an unbounded proposal. These observations complement `spacer_layered`, which has a fixed sibling.

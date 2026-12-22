@@ -902,11 +902,13 @@ private struct TextSpacing {
     var measuredLeaves: Int? = nil
     var minimum: CGFloat? = nil
     var ideal: CGFloat? = nil
-    var draw: @MainActor (CGRect) -> Preferences = { _ in [:] }
+    /// Draws in a rect. The second argument is the proposal the rect answers, which a stack
+    /// keeps across the axis when a rigid child makes it larger than that proposal.
+    var draw: @MainActor (CGRect, CGSize) -> Preferences = { _, _ in [:] }
     var finish: @MainActor (Preferences) -> Preferences = { $0 }
 
-    func render(in rect: CGRect) -> Preferences {
-        finish(draw(rect))
+    func render(in rect: CGRect, proposal: CGSize? = nil) -> Preferences {
+        finish(draw(rect, proposal ?? rect.size))
     }
 }
 
@@ -932,7 +934,7 @@ extension _ViewModifier_Content: LayoutView {
         let modifier = owner.value!
         let child = engine.build(modifier.modifierContent!, node: node.child(0), environment: environment,
                                  revision: modifier.modifierContentRevision)
-        return ViewLayout(count: child.isModifierOutput ? child.count : (child.count == 0 ? 0 : 1), sizing: child.sizing, measuredLeaves: child.measurementCount, minimum: child.minimumHeight, ideal: child.idealHeight, draw: child.render)
+        return ViewLayout(count: child.isModifierOutput ? child.count : (child.count == 0 ? 0 : 1), sizing: child.sizing, measuredLeaves: child.measurementCount, minimum: child.minimumHeight, ideal: child.idealHeight, draw: child.draw)
     }
 }
 
@@ -1106,7 +1108,7 @@ internal nonisolated struct PreferenceObserver<Content: View, Key: PreferenceKey
 extension GeometryReader: LayoutView {
     @MainActor fileprivate func layout(engine: ViewEngine, node: ViewNode, environment: EnvironmentValues, revision: Int) -> ViewLayout {
         let owner = closureOwner?.value
-        return ViewLayout(count: 1, draw: { rect in
+        return ViewLayout(count: 1, draw: { rect, _ in
             let insets = engine.geometryInsets(for: rect, environment: environment)
             if node.dirty || node.geometry != rect || node.updateValue as? EdgeInsets != insets || node.body == nil || node.inputRevision != revision {
                 node.dirty = false
@@ -1435,7 +1437,7 @@ private func nashiSetLayerGaussianBlur(_ layer: CALayer, _ radius: CGFloat, _ op
                 layout.options = visible.flatMap(\.options)
                 return layout
             }
-            return ViewLayout(count: count, options: visible.flatMap(\.options), members: visible.flatMap { $0.members ?? [$0] }, listEntries: isBuildingList ? visible.flatMap(\.rows) : nil, measuredLeaves: measuredLeaves, minimum: minimum, ideal: ideal, draw: { rect in
+            return ViewLayout(count: count, options: visible.flatMap(\.options), members: visible.flatMap { $0.members ?? [$0] }, listEntries: isBuildingList ? visible.flatMap(\.rows) : nil, measuredLeaves: measuredLeaves, minimum: minimum, ideal: ideal, draw: { rect, _ in
                 if overlays {
                     var preferences: Preferences = [:]
                     for child in children { merge(&preferences, child.render(in: rect)) }
@@ -1459,7 +1461,7 @@ private func nashiSetLayerGaussianBlur(_ layer: CALayer, _ radius: CGFloat, _ op
             return ViewLayout(count: 1, options: [PickerOption(title: content)], sizing: {
                 Text.measure(content, font: resolved.font, face: resolved.face, proposal: $0,
                              alignment: environment.multilineTextAlignment, direction: environment.layoutDirection)
-            }, rowIdentity: isBuildingList ? ObjectIdentifier(node) : nil, textSpacing: TextSpacing(font: resolved.font, scale: UIScreen.main.scale), draw: { rect in
+            }, rowIdentity: isBuildingList ? ObjectIdentifier(node) : nil, textSpacing: TextSpacing(font: resolved.font, scale: UIScreen.main.scale), draw: { rect, _ in
                 guard !HiddenLayout.active, let host = self.host, let window = host.window else { return [:] }
                 if !content.isEmpty { self.recordRowTextFrame?(rect) }
                 let visible = window.bounds.contains(rect) ? rect : rect.intersection(window.bounds)
@@ -1475,7 +1477,7 @@ private func nashiSetLayerGaussianBlur(_ layer: CALayer, _ radius: CGFloat, _ op
             return layout
         }
         if let color = view as? Color {
-            return ViewLayout(count: 1, rowIdentity: isBuildingList ? ObjectIdentifier(node) : nil, draw: { rect in
+            return ViewLayout(count: 1, rowIdentity: isBuildingList ? ObjectIdentifier(node) : nil, draw: { rect, _ in
                 if !HiddenLayout.active, let host = self.host {
                     let layer: CALayer
                     if let resolved = color.color {
@@ -1515,7 +1517,12 @@ private func nashiSetLayerGaussianBlur(_ layer: CALayer, _ radius: CGFloat, _ op
 
     fileprivate func drawControl(_ control: UIView, in rect: CGRect) {
         guard !HiddenLayout.active, let host else { return }
-        control.frame = host.convert(rect, from: host.window)
+        // Layout D2: a view's corners are rounded to the nearest pixel.
+        let scale = UIScreen.main.scale
+        func pixel(_ value: CGFloat) -> CGFloat { (value * scale).rounded() / scale }
+        let minX = pixel(rect.minX), minY = pixel(rect.minY)
+        let snapped = CGRect(x: minX, y: minY, width: pixel(rect.maxX) - minX, height: pixel(rect.maxY) - minY)
+        control.frame = host.convert(snapped, from: host.window)
         control.isUserInteractionEnabled = false
         host.addSubview(control)
         formViews.append(control)
@@ -1841,8 +1848,9 @@ internal nonisolated struct LayoutModifierView<Content: View>: View, LayoutView,
                 return ViewLayout(count: child.count, sizing: { offer in
                     let size = childSize(offer)
                     return CGSize(width: x.answer(offer.width, child: size.width), height: y.answer(offer.height, child: size.height))
-                }, zeroSpacingEdges: engine.isBuildingList && child.spacer ? child.zeroSpacingEdges : [], draw: { rect in
-                    child.render(in: placed(childSize(rect.size), in: rect, alignment: alignment, environment: environment))
+                }, zeroSpacingEdges: engine.isBuildingList && child.spacer ? child.zeroSpacingEdges : [], draw: { rect, proposal in
+                    child.render(in: placed(childSize(rect.size), in: rect, alignment: alignment, environment: environment),
+                                 proposal: CGSize(width: x.proposal(proposal.width), height: y.proposal(proposal.height)))
                 })
             }
         case let .padding(insets):
@@ -1853,9 +1861,10 @@ internal nonisolated struct LayoutModifierView<Content: View>: View, LayoutView,
                 ViewLayout(count: child.count, sizing: { offer in
                     let size = child.size(CGSize(width: max(0, offer.width - horizontal), height: max(0, offer.height - vertical)))
                     return CGSize(width: max(0, size.width + horizontal), height: max(0, size.height + vertical))
-                }, draw: { rect in
+                }, draw: { rect, proposal in
                     child.render(in: CGRect(x: rect.minX + left, y: rect.minY + insets.top,
-                                            width: max(0, rect.width - horizontal), height: max(0, rect.height - vertical)))
+                                            width: max(0, rect.width - horizontal), height: max(0, rect.height - vertical)),
+                                 proposal: CGSize(width: max(0, proposal.width - horizontal), height: max(0, proposal.height - vertical)))
                 })
             }
         case let .aspect(ratio, mode):
@@ -1873,14 +1882,14 @@ internal nonisolated struct LayoutModifierView<Content: View>: View, LayoutView,
                 let height = mode == .fit ? min(w / aspect, h) : max(w / aspect, h)
                 return CGSize(width: height * aspect, height: height)
             }
-            return ViewLayout(count: child.count, sizing: { child.size(proposed($0)) }, draw: child.render)
+            return ViewLayout(count: child.count, sizing: { child.size(proposed($0)) }, draw: child.draw)
         case .hidden:
-            return ViewLayout(count: child.count, options: child.options, sizing: child.size, spacer: child.spacer, zeroSpacingEdges: child.zeroSpacingEdges, textSpacing: child.textSpacing, draw: { rect in
-                HiddenLayout.$active.withValue(true) { child.render(in: rect) }
+            return ViewLayout(count: child.count, options: child.options, sizing: child.size, spacer: child.spacer, zeroSpacingEdges: child.zeroSpacingEdges, textSpacing: child.textSpacing, draw: { rect, proposal in
+                HiddenLayout.$active.withValue(true) { child.render(in: rect, proposal: proposal) }
             })
         case let .safe(regions, edges):
-            return ViewLayout(count: child.count, options: child.options, sizing: child.size, spacer: child.spacer, zeroSpacingEdges: child.zeroSpacingEdges, textSpacing: child.textSpacing, draw: { rect in
-                guard regions.contains(.container), let host = engine.host, host.window != nil || engine.detachedSheetInsets != nil else { return child.render(in: rect) }
+            return ViewLayout(count: child.count, options: child.options, sizing: child.size, spacer: child.spacer, zeroSpacingEdges: child.zeroSpacingEdges, textSpacing: child.textSpacing, draw: { rect, proposal in
+                guard regions.contains(.container), let host = engine.host, host.window != nil || engine.detachedSheetInsets != nil else { return child.render(in: rect, proposal: proposal) }
                 let bounds = engine.navigationRegion?.frame ?? host.convert(host.bounds, to: host.window)
                 let safe = engine.navigationRegion?.insets ?? engine.detachedSheetInsets ?? host.safeAreaInsets
                 var expanded = rect
@@ -1918,15 +1927,15 @@ internal nonisolated struct LayeredLayoutView<Content: View, Background: View>: 
                     engine.build(background, node: node.child(memberIndex + 1), environment: environment, revision: revision)
                 }
             }
-            return ViewLayout(count: base.count, options: base.options, isScrollingList: base.isScrollingList, sizing: base.size, spacer: base.spacer, zeroSpacingEdges: base.zeroSpacingEdges, textSpacing: base.textSpacing, draw: { rect in
+            return ViewLayout(count: base.count, options: base.options, isScrollingList: base.isScrollingList, sizing: base.size, spacer: base.spacer, zeroSpacingEdges: base.zeroSpacingEdges, textSpacing: base.textSpacing, draw: { rect, proposal in
                 let layerRect = placed(layer.size(rect.size), in: rect, alignment: alignment, environment: environment)
                 if inFront {
-                    var preferences = base.render(in: rect)
-                    merge(&preferences, layer.render(in: layerRect))
+                    var preferences = base.render(in: rect, proposal: proposal)
+                    merge(&preferences, layer.render(in: layerRect, proposal: rect.size))
                     return preferences
                 }
-                var preferences = layer.render(in: layerRect)
-                let contentPreferences = base.render(in: rect)
+                var preferences = layer.render(in: layerRect, proposal: rect.size)
+                let contentPreferences = base.render(in: rect, proposal: proposal)
                 if base.isScrollingList {
                     // A list contributes its default for keys produced only by its background.
                     for key in Array(preferences.keys) where contentPreferences[key] == nil {
@@ -2023,12 +2032,12 @@ private enum dividerAxis {
         }
         return 8
     }
-    func sizes(_ offer: CGSize) -> ([CGSize], CGSize) {
+    func sizes(_ offer: CGSize) -> ([CGSize], [CGSize], CGSize) {
         guard let axis else {
             let primary = children.filter { !$0.spacer }
             let measured = (primary.isEmpty ? children : primary).map { $0.size(offer) }
             let size = CGSize(width: measured.map(\.width).max() ?? 0, height: measured.map(\.height).max() ?? 0)
-            return (children.map { $0.size(size) }, size)
+            return (children.map { $0.size(size) }, children.map { _ in size }, size)
         }
         func main(_ size: CGSize) -> CGFloat { axis ? size.width : size.height }
         func cross(_ size: CGSize) -> CGFloat { axis ? size.height : size.width }
@@ -2039,6 +2048,7 @@ private enum dividerAxis {
         let other = cross(offer)
         var remaining = available - gapTotal
         var result = Array(repeating: CGSize.zero, count: children.count)
+        var offers = result
         let order = children.indices.sorted {
             if children[$0].spacer != children[$1].spacer { return !children[$0].spacer }
             if children[$0].spacer {
@@ -2064,13 +2074,17 @@ private enum dividerAxis {
             } else {
                 share = .nan
             }
-            result[index] = children[index].size(make(share, other))
+            offers[index] = make(share, other)
+            result[index] = children[index].size(offers[index])
             remaining -= main(result[index])
         }
-        return (result, make(result.map(main).reduce(gapTotal, +), result.map(cross).max() ?? 0))
+        return (result, offers, make(result.map(main).reduce(gapTotal, +), result.map(cross).max() ?? 0))
     }
-    return ViewLayout(count: 1, sizing: { sizes($0).1 }, zeroSpacingEdges: zeroSpacingEdges, draw: { rect in
-        let (answers, _) = sizes(rect.size)
+    return ViewLayout(count: 1, sizing: { sizes($0).2 }, zeroSpacingEdges: zeroSpacingEdges, draw: { rect, proposal in
+        var offer = rect.size
+        if axis == true, proposal.height < offer.height { offer.height = proposal.height }
+        if axis == false, proposal.width < offer.width { offer.width = proposal.width }
+        let (answers, offers, _) = sizes(offer)
         var preferences: Preferences = [:]
         let rtl = environment.layoutDirection == .rightToLeft
         var offset: CGFloat = 0
@@ -2083,7 +2097,7 @@ private enum dividerAxis {
                 offset += axis ? size.width : size.height
                 if index + 1 < children.count { offset += gap(after: index) }
             }
-            merge(&preferences, children[index].render(in: childRect))
+            merge(&preferences, children[index].render(in: childRect, proposal: offers[index]))
         }
         return preferences
     })
@@ -2280,7 +2294,7 @@ extension EquatableView: LayoutView {
 internal nonisolated struct CircularIndicator: View, LayoutView {
     var body: Never { nashiUnimplemented("PrimitiveView.body") }
     @MainActor fileprivate func layout(engine: ViewEngine, node: ViewNode, environment: EnvironmentValues, revision: Int) -> ViewLayout {
-        ViewLayout(count: 1, sizing: { _ in CGSize(width: 20, height: 20) }, draw: { rect in
+        ViewLayout(count: 1, sizing: { _ in CGSize(width: 20, height: 20) }, draw: { rect, _ in
             engine.drawIndicator(in: rect)
             return [:]
         })
@@ -2307,7 +2321,7 @@ extension Image: LayoutView {
                 value.isNaN || value == .greatestFiniteMagnitude ? ideal : max(0, value)
             }
             return CGSize(width: dimension(offer.width, ideal: intrinsic.width), height: dimension(offer.height, ideal: intrinsic.height))
-        }, draw: { rect in
+        }, draw: { rect, _ in
             engine.drawImage(rendered, in: rect)
             return [:]
         })
@@ -2340,8 +2354,8 @@ internal nonisolated struct TapLayoutView<Content: View>: View, LayoutView {
         }
         func wrap(_ layout: ViewLayout) -> ViewLayout {
             var result = layout
-            result.draw = { rect in
-                let preferences = layout.draw(rect)
+            result.draw = { rect, proposal in
+                let preferences = layout.draw(rect, proposal)
                 if environment.isEnabled && count > 0 && !rect.isEmpty && !HiddenLayout.active {
                     let masks = layout.hitShape.map {
                         [ViewEngine.HitMask(rect: rect, path: $0(rect), evenOdd: layout.hitEvenOdd)]
@@ -2374,8 +2388,8 @@ internal nonisolated struct BlurLayoutView<Content: View>: View, LayoutView {
         guard radius != 0 else { return child }
         func mark(_ layout: ViewLayout) -> ViewLayout {
             var result = layout
-            result.draw = { rect in
-                engine.withBlur(radius, opaque: opaque, in: rect) { layout.draw(rect) }
+            result.draw = { rect, proposal in
+                engine.withBlur(radius, opaque: opaque, in: rect) { layout.draw(rect, proposal) }
             }
             result.members = layout.members?.map(mark)
             return result
@@ -2399,15 +2413,15 @@ internal nonisolated struct AppearanceEffectView<Content: View>: View, LayoutVie
         func wrap(_ layout: ViewLayout) -> ViewLayout {
             var result = layout
             result.members = layout.members?.map(wrap)
-            result.draw = { rect in
+            result.draw = { rect, proposal in
                 switch effect {
                 case let .offset(distance):
                     let x = environment.layoutDirection == .rightToLeft ? -distance.width : distance.width
-                    return layout.draw(rect.offsetBy(dx: x, dy: distance.height))
+                    return layout.draw(rect.offsetBy(dx: x, dy: distance.height), proposal)
                 case let .opacity(value):
-                    return engine.withOpacity(value) { layout.draw(rect) }
+                    return engine.withOpacity(value) { layout.draw(rect, proposal) }
                 default:
-                    return layout.draw(rect)
+                    return layout.draw(rect, proposal)
                 }
             }
             return result
@@ -2599,7 +2613,7 @@ internal nonisolated struct ListLayoutView<Content: View>: View, LayoutView {
         let grouped = environment[GroupedListKey.self]
         return ViewLayout(count: 1, isScrollingList: true, sizing: { offer in
             CGSize(width: idealDimension(offer.width), height: idealDimension(offer.height))
-        }, draw: { rect in
+        }, draw: { rect, _ in
             guard let host = engine.host, !HiddenLayout.active else { return [:] }
             let safe = engine.navigationRegion?.insets ?? host.safeAreaInsets
             let bounds = engine.navigationRegion?.frame ?? host.convert(host.bounds, to: host.window)
@@ -2985,7 +2999,7 @@ internal nonisolated struct ListLayoutView<Content: View>: View, LayoutView {
 }
 
 @MainActor private func shapeLayout(_ shape: any Shape, engine: ViewEngine, node: ViewNode, revision: Int, rectangleColor: UIColor? = .black) -> ViewLayout {
-    ViewLayout(count: 1, draw: { rect in
+    ViewLayout(count: 1, draw: { rect, _ in
         let scale = UIScreen.main.scale
         let width = (rect.width * scale).rounded(.toNearestOrEven) / scale
         let height = (rect.height * scale).rounded(.toNearestOrEven) / scale
@@ -3032,9 +3046,9 @@ internal nonisolated struct ContentShapeLayoutView<Content: View, S: Shape>: Vie
             var result = layout
             result.hitShape = { rect in shape.path(in: CGRect(origin: .zero, size: rect.size)) }
             result.hitEvenOdd = eoFill
-            result.draw = { rect in
+            result.draw = { rect, proposal in
                 let start = engine.tapRegions.count
-                let preferences = layout.draw(rect)
+                let preferences = layout.draw(rect, proposal)
                 guard start < engine.tapRegions.count else { return preferences }
                 let path = shape.path(in: CGRect(origin: .zero, size: rect.size))
                 for index in start..<engine.tapRegions.count {
@@ -3127,7 +3141,7 @@ extension Divider: LayoutView {
         let pixel = 1 / UIScreen.main.scale
         return ViewLayout(count: 1, sizing: { offer in
             vertical ? CGSize(width: pixel, height: idealDimension(offer.height)) : CGSize(width: idealDimension(offer.width), height: pixel)
-        }, draw: { rect in
+        }, draw: { rect, _ in
             engine.drawColor(.gray, in: rect)
             return [:]
         })
@@ -3148,7 +3162,7 @@ extension Toggle: LayoutView {
         return ViewLayout(count: 1, sizing: { offer in
             let measured = labelSize(offer)
             return CGSize(width: max(reserved + measured.width, formWidth(offer.width, ideal: 0)), height: max(28, measured.height))
-        }, draw: { rect in
+        }, draw: { rect, _ in
             let size = labelSize(rect.size)
             let labelRect = placed(size, in: rect, alignment: .leading, environment: environment)
             guard !HiddenLayout.active else { return label.render(in: labelRect) }
@@ -3201,7 +3215,7 @@ private struct FormDragRegion {
 extension Slider: LayoutView {
     @MainActor fileprivate func layout(engine: ViewEngine, node: ViewNode, environment: EnvironmentValues, revision: Int) -> ViewLayout {
         let fraction = EvaluationContext.evaluate(on: node) { readFraction() }
-        return ViewLayout(count: 1, sizing: { CGSize(width: formWidth($0.width, ideal: 0), height: 31) }, draw: { rect in
+        return ViewLayout(count: 1, sizing: { CGSize(width: formWidth($0.width, ideal: 0), height: 31) }, draw: { rect, _ in
             guard !HiddenLayout.active else { return [:] }
             let slider = UISlider(frame: .zero)
             slider.value = Float(fraction)
@@ -3246,7 +3260,7 @@ extension Picker: LayoutView {
         }.max() ?? 0
         // FormControls P1: all segments share an ideal width; short titles have a minimum.
         let ideal = max(32, (titleWidth + 20).rounded(.up))
-        return ViewLayout(count: 1, sizing: { CGSize(width: formWidth($0.width, ideal: ideal * CGFloat(options.count)), height: 31) }, draw: { rect in
+        return ViewLayout(count: 1, sizing: { CGSize(width: formWidth($0.width, ideal: ideal * CGFloat(options.count)), height: 31) }, draw: { rect, _ in
             guard !HiddenLayout.active else { return [:] }
             let control = UISegmentedControl(frame: .zero)
             nashiSetSegmentTitles(control, options.map(\.title))
@@ -3857,7 +3871,7 @@ internal nonisolated struct NavigationToolbarView<Content: View, Items: ToolbarC
         }
         // An unattached toolbar still measures its content and contributes preferences (U7).
         var result = child
-        result.draw = { rect in
+        result.draw = { rect, _ in
             var preferences = child.render(in: rect)
             let size = itemLayout.size(.zero)
             let frame = placed(size, in: .zero, alignment: .center, environment: environment)
@@ -3888,7 +3902,7 @@ internal nonisolated struct NavigationLinkView<Label: View>: View, LayoutView {
             let size = child.size(CGSize(width: max(0, offer.width - disclosureWidth), height: offer.height))
             return CGSize(width: size.width + disclosureWidth, height: size.height)
         }
-        result.draw = { rect in
+        result.draw = { rect, _ in
             let width = max(0, rect.width - disclosureWidth)
             let x = environment.layoutDirection == .rightToLeft ? rect.maxX - width : rect.minX
             let frame = CGRect(x: x, y: rect.minY, width: width, height: rect.height)
@@ -4023,7 +4037,7 @@ internal nonisolated struct NavigationStackView<Root: View>: View, LayoutView {
         let layout = visible
         return ViewLayout(count: 1, sizing: { offer in
             CGSize(width: idealDimension(offer.width), height: idealDimension(offer.height))
-        }, draw: { rect in
+        }, draw: { rect, _ in
             let safe = engine.detachedSheetInsets ?? engine.host?.safeAreaInsets ?? .zero
             let hostFrame = engine.host.map { $0.convert($0.bounds, to: $0.window) } ?? rect
             let safeTop = hostFrame.minY + safe.top

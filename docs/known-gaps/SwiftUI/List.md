@@ -210,3 +210,6 @@ These navigation-title, edge-effect, search and overlay-control differences
 are separate from the now-matching row backings, separator and refresh-label
 placement. The app comparison is still failing; the original class-sequence
 difference is resolved.
+
+The overlay controls, effective indices 14–18, now have the recorded x coordinates and widths. Their y coordinates are unchanged from the
+table; see [the FormControls gaps](FormControls.md#open-first-screen-overlay-geometry).

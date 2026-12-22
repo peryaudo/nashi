@@ -93,22 +93,13 @@ on a target-side tap.
 
 ## Open first-screen overlay geometry
 
-The launch comparison's diagnostic tree has control y origins 724, 760, 799,
-838 and 874, compared with the app recording's 727.666667, 760.333333,
-798.666667, 837.333333 and 873.333333. The segmented control and slider
-measure 30.333333 points wide on the target and 10 points on the oracle.
-The four `SwiftUI/SystemFont/control_overlay_*` probes establish per-member
-Group padding and compare opacity and preference-constrained layouts, but
-use a 320-by-520 base and a maximum of label widths. They leave the collapsed
-44-by-44 base and minimum reduction of control widths unresolved.
+The controls of the first app's overlay panel have the recorded x coordinates and widths. Their y coordinates, 724, 760, 799, 838 and 874,
+differ from the app recording's 727.666667, 760.333333, 798.666667, 837.333333 and 873.333333 (switch, segmented control, slider, switch,
+switch). No golden gives the spacing of stack rows that contain text beside or inside a control, and the launch tree has no label frames,
+so the target keeps its earlier vertical layout. A probe would need the global frames of each row and label of a `VStack` of a `Toggle`
+with a text label, an `HStack` of text, `Spacer` and segmented `Picker`, an `HStack` of text, `Spacer` and `Slider`, and two more
+toggles, padded at the sides only, both in a wide space and in a bottom-trailing overlay of a 44-point view.
 
-An independent oracle observation needs a bottom-trailing overlay of a
-44-by-44 base with a padded Group in a VStack, toggles and HStacks containing
-a segmented picker or slider and a Spacer. Use background GeometryReaders
-on the controls and a minimum reducer disregarding widths at most 40.
-Compare natural and preference-driven frames and opacity zero and one.
-Record the base, stack, labels, controls and Spacer frames, successive
-preference inputs and reduced values, and the applied frame constraints
-until settled. These observations are needed to establish the general width
-and placement rules before changing Sources. See the overlay observations
-in [FormControls](../../spec/SwiftUI/FormControls.md).
+The rule that a `VStack` or `HStack` keeps its proposal across the axis rests on that launch tree alone; no probe isolates it. See
+[Layout](../../spec/SwiftUI/Layout.md#recorded-by-the-first-apps-launch-tree) and the overlay observations in
+[FormControls](../../spec/SwiftUI/FormControls.md).
