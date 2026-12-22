@@ -3,6 +3,7 @@ import Foundation
 import UIKit
 import SwiftUI
 import ProbeKit
+import CoreText
 
 private struct Reading: Equatable, Sendable {
     let name: String
@@ -146,7 +147,37 @@ private func observe(_ r: Recorder, initial: String = "", appear: String? = nil,
     }
 }
 
+private func withFace(_ r: Recorder, _ observe: () -> Void) {
+    let name = "BIZUDGothic-Regular"
+    let manager = FileManager.default
+    var url = Bundle.main.url(forResource: name, withExtension: "ttf")
+    if url == nil {
+        var directory = URL(fileURLWithPath: manager.currentDirectoryPath, isDirectory: true)
+        for _ in 0..<32 {
+            let candidate = directory.appendingPathComponent("conformance/fonts/" + name + ".ttf")
+            if manager.fileExists(atPath: candidate.path) { url = candidate; break }
+            let parent = directory.deletingLastPathComponent()
+            if parent == directory { break }
+            directory = parent
+        }
+    }
+    guard let url else { r.record("testFontAvailable", false); return }
+    let registered = CTFontManagerRegisterFontsForURL(url as CFURL, .process, nil)
+    defer {
+        #if canImport(Darwin)
+        if registered { _ = CTFontManagerUnregisterFontsForURL(url as CFURL, .process, nil) }
+        #endif
+    }
+    guard UIFont(name: name, size: 17)?.fontName == name else {
+        r.record("testFontAvailable", false); return
+    }
+    r.record("testFontAvailable", true)
+    observe()
+}
+
 @MainActor
 func probe_SwiftUI_SystemFont_golden_prairie_cloud(_ r: Recorder) {
-    observe(r, steps: [["ch"], [""]], names: ["Banana", "Cherry", "Apple", "Apricot"])
+    withFace(r) {
+        observe(r, steps: [["ch"], [""]], names: ["Banana", "Cherry", "Apple", "Apricot"])
+    }
 }
