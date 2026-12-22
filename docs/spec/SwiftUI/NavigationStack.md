@@ -291,20 +291,19 @@ Not probed: a conditional list with an outer ignoresSafeArea on a host with
 nonzero horizontal insets, or a navigation stack whose proposed frame lies
 entirely outside the safe area.
 
-### Resting material after replacing titled content
+### Resting material under a toolbar
 
 The `launch` step of `apps/clean-architecture-swiftui/recorded-trees.json`
 records the large-title block in the scrolling list at y = 116 with height
 52, and its 34-point label at y = 119.666667. The public top material image
 has frame (-120, -166, 642, 332), alpha 0.01 and is not hidden. The bottom
 image has frame (-120, 738, 642, 272). The two fills precede each image.
-In contrast, the public goldens `titled_list` and
-`SystemFont/resting_first_screen_chain` record a hidden zero-frame top image
-on an initially mounted short list. The app has replaced its initial
-non-scrolling content with a searchable list in the same titled stack. The
-target retains that context as an inference for the material activation.
-The independent transition and variations of it are listed as unverified in
-[NavigationTitleInAppRoot](../../known-gaps/SwiftUI/NavigationTitleInAppRoot.md).
+The public goldens `titled_list` and `SystemFont/resting_first_screen_chain`
+record a hidden zero-frame top image on a short list. The
+`SystemFont/arriving_search_list_*` goldens show that a toolbar item with
+content, not the replacement of the screen's first content, makes the image
+visible on a short large-title list
+([observations](SearchableField.md#upper-material-image-of-a-short-list)).
 
 ### First-screen title width and outer safe area
 

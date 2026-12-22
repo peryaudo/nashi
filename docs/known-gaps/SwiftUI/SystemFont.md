@@ -226,7 +226,3 @@ width rule for all inputs. See [NavigationStack](../../spec/SwiftUI/NavigationSt
 
 - `arriving_search_inline_list` and `arriving_search_mounted_inline` do not build: the target declares neither
   `navigationBarTitleDisplayMode(_:)` nor its `NavigationBarItem.TitleDisplayMode`, which belong to another area.
-- `arriving_search_large_list`, `arriving_search_large_list_on_appear` and `arriving_search_outside_modifier` differ only in the upper material
-  image: the oracle hides it with a zero frame and the target shows it. The launch recording of the first app shows it after the same kind of
-  replacement, and neither source says what separates the two, so the target keeps the image
-  ([observations](../../spec/SwiftUI/SearchableField.md#upper-material-image-after-a-replacement)).

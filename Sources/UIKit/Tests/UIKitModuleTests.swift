@@ -2489,7 +2489,8 @@ final class SwiftUIAppSceneTests: XCTestCase {
     }
 
     // SystemFont/arriving_search_*: a presented field turns compact when a list replaces
-    // the content above it; a field mounted or arriving with its list does not.
+    // the content above it or an empty list gets its rows; a field mounted or arriving
+    // with its rows does not. A toolbar item shows the upper material image of a short list.
     func testSceneSearchListReplacingContentUsesCompactMagnifier() throws {
         let build = try ModuleBuild.made()
         let flags = try Flags.read(repository.appendingPathComponent(".build/nashi-target"))
@@ -2505,16 +2506,19 @@ final class SwiftUIAppSceneTests: XCTestCase {
                     RunLoop.main.run(until: Date().addingTimeInterval(0.05))
                     window.layoutIfNeeded()
                 }
-                func images(_ view: UIView) -> [UIImageView] {
-                    if let image = view as? UIImageView { return image.image == nil ? [] : [image] }
-                    return view.subviews.flatMap(images)
+                func allImages(_ view: UIView) -> [UIImageView] {
+                    if let image = view as? UIImageView { return [image] }
+                    return view.subviews.flatMap(allImages)
                 }
+                func images(_ view: UIView) -> [UIImageView] { allImages(view).filter { $0.image != nil } }
+                let upper = allImages(window).filter { !$0.isHidden && $0.frame.size == CGSize(width: window.bounds.width + 240, height: 332) }
+                precondition(upper.count == (kind == "toolbar" || kind == "late" ? 1 : 0), "upper \(upper.count)")
                 let found = images(window)
                 precondition(found.count == 1, "images \(found.count)")
                 let frame = found[0].frame
                 let compact: [Double] = [13, 28.0 / 3, 61.0 / 3, 56.0 / 3]
                 let regular: [Double] = [13, 9, 62.0 / 3, 58.0 / 3]
-                let expected = kind == "replaced" ? compact : regular
+                let expected = kind == "replaced" || kind == "late" ? compact : regular
                 let actual = [frame.minX, frame.minY, frame.width, frame.height].map(Double.init)
                 precondition(zip(actual, expected).allSatisfy { abs($0 - $1) < 0.001 }, "magnifier \(actual)")
                 precondition(found[0].bounds.size == frame.size)
@@ -2525,13 +2529,25 @@ final class SwiftUIAppSceneTests: XCTestCase {
             struct Ledger: View {
                 let kind: String
                 @State var loaded: Bool
+                @State var rows: Int
                 @State var query = ""
+                var list: some View {
+                    List { ForEach(0..<rows, id: \.self) { _ in Color.clear.frame(height: 44) } }
+                }
                 @ViewBuilder var content: some View {
                     if loaded {
-                        if kind == "arrived" {
-                            List { Color.clear.frame(height: 44) }.searchable(text: $query)
+                        if kind == "arrived" || kind == "toolbar" || kind == "late" {
+                            if kind == "late" {
+                                list.searchable(text: $query)
+                                    .onAppear { RunLoop.main.perform { MainActor.assumeIsolated { rows = 2 } } }
+                                    .toolbar { ToolbarItem { Button(action: {}, label: { Text("Go") }) } }
+                            } else if kind == "toolbar" {
+                                list.searchable(text: $query).toolbar { ToolbarItem { Button(action: {}, label: { Text("Go") }) } }
+                            } else {
+                                list.searchable(text: $query)
+                            }
                         } else {
-                            List { Color.clear.frame(height: 44) }
+                            list
                         }
                     } else {
                         Color.clear.onAppear { loaded = true }
@@ -2539,7 +2555,7 @@ final class SwiftUIAppSceneTests: XCTestCase {
                 }
                 var body: some View {
                     NavigationStack {
-                        if kind == "arrived" {
+                        if kind == "arrived" || kind == "toolbar" || kind == "late" {
                             content.navigationTitle("Ledger")
                         } else {
                             content.searchable(text: $query).navigationTitle("Ledger")
@@ -2553,7 +2569,7 @@ final class SwiftUIAppSceneTests: XCTestCase {
                     WindowGroup {
                         let kind = CommandLine.arguments[1]
                         let _ = RunLoop.main.perform { MainActor.assumeIsolated { verify(kind) } }
-                        Ledger(kind: kind, loaded: kind == "initial")
+                        Ledger(kind: kind, loaded: kind == "initial", rows: kind == "late" ? 0 : 2)
                     }
                 }
             }
@@ -2561,7 +2577,7 @@ final class SwiftUIAppSceneTests: XCTestCase {
         let compiled = try build.compile(source, name: "swiftui-replacing-search", with: flags, parseAsLibrary: true)
         XCTAssertTrue(compiled.ended.silentSuccess, compiled.ended.everything)
         let fonts = repository.appendingPathComponent("ThirdParty/liberation-fonts")
-        for kind in ["replaced", "initial", "arrived"] {
+        for kind in ["replaced", "initial", "arrived", "toolbar", "late"] {
             let ran = try execute(["/usr/bin/env",
                                    "NASHI_SYSTEM_FONT_REGULAR=\(fonts.appendingPathComponent("LiberationSans-Regular.ttf").path)",
                                    "NASHI_SYSTEM_FONT_BOLD=\(fonts.appendingPathComponent("LiberationSans-Bold.ttf").path)",

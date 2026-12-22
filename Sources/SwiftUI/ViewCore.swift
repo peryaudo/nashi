@@ -2504,7 +2504,6 @@ extension Section: LayoutView where Parent: View, Content: View, Footer: View {
     var insets = UIEdgeInsets.zero
     weak var engine: ViewEngine?
     var hasLaidOut = false
-    var installedUnderExpandedTitle = false
     var updating = false
     var indicatorFrame: CGRect?
     var usesScreenIndicatorClearance = false
@@ -2515,6 +2514,7 @@ extension Section: LayoutView where Parent: View, Content: View, Footer: View {
     var dataRowFrames: [ObjectIdentifier: CGRect] = [:]
     var visibleRowIDs: Set<ObjectIdentifier> = []
     var scrollRevision = 0
+    var rowCount = 0
     var renderedScrollRevision = 0
 
     override var adjustedContentInset: UIEdgeInsets { insets }
@@ -2690,6 +2690,10 @@ internal nonisolated struct ListLayoutView<Content: View>: View, LayoutView {
             // An unmeasured insertion above the viewport uses the minimum
             // estimate rather than the measured height at its leading visible row.
             let dataRows = sections.flatMap(\.rows)
+            if scroll.hasLaidOut && scroll.rowCount == 0 && !dataRows.isEmpty && engine.navigationScreen?.search != nil {
+                engine.navigationMount?.searchView.capsule.useCompactMagnifier()
+            }
+            scroll.rowCount = dataRows.count
             let previousIDs = Set(scroll.dataRowOrder)
             let firstVisible = scroll.dataRowOrder.first {
                 guard let frame = scroll.dataRowFrames[$0] else { return false }
@@ -2827,7 +2831,6 @@ internal nonisolated struct ListLayoutView<Content: View>: View, LayoutView {
             let height = sections.isEmpty ? 0 : y + 20
             scroll.contentSize = CGSize(width: viewport.width, height: height)
             if !scroll.hasLaidOut {
-                scroll.installedUnderExpandedTitle = engine.navigationRegion?.replacesNonScrollingTitle == true
                 scroll.contentOffset = CGPoint(x: 0, y: -top)
                 scroll.hasLaidOut = true
             }
@@ -2959,8 +2962,8 @@ internal nonisolated struct ListLayoutView<Content: View>: View, LayoutView {
                 material.isUserInteractionEnabled = false
                 scroll.addSubview(material)
                 let scrollable = scroll.contentSize.height + top + bottom > viewport.height
-                let collapsibleTitle = scroll.installedUnderExpandedTitle && region.title != nil && engine.navigationScreen?.search != nil
-                addNavigationMaterial(to: material, height: 170.8, atBottom: false, includesImage: scrollable || collapsibleTitle)
+                let toolbarUnderTitle = region.title != nil && engine.navigationScreen?.toolbar.contains { $0.layout.count > 0 } == true
+                addNavigationMaterial(to: material, height: 170.8, atBottom: false, includesImage: scrollable || toolbarUnderTitle)
                 if engine.navigationScreen?.search != nil {
                     addNavigationMaterial(to: material, height: region.insets.bottom + 54.8, atBottom: true, includesImage: true)
                 }
@@ -3579,7 +3582,7 @@ private struct NavigationScreenIdentity: Hashable {
             usesCompactMagnifier = false
         } else if replacingContent {
             // A presented field turns compact when a list replaces the content above it.
-            usesCompactMagnifier = true
+            useCompactMagnifier()
         }
         field.session = search.session
         search.session.present(field: field, query: value)
@@ -3590,9 +3593,7 @@ private struct NavigationScreenIdentity: Hashable {
         field.frame = bounds.insetBy(dx: 5, dy: 5)
         // The compact accessories also follow the first change of the query.
         if let previousQuery, previousQuery != value { usesCompactMagnifier = true }
-        let iconSize = usesCompactMagnifier ? CGSize(width: CGFloat(61) / 3, height: CGFloat(56) / 3)
-                                           : CGSize(width: CGFloat(62) / 3, height: CGFloat(58) / 3)
-        icon.frame = CGRect(x: 13, y: usesCompactMagnifier ? CGFloat(28) / 3 : 9, width: iconSize.width, height: iconSize.height)
+        layoutMagnifier()
         if !value.isEmpty, clearAccessory == nil {
             let accessory = NavigationSearchClearAccessory(frame: .zero)
             accessory.imageView.image = Self.clearImage()
@@ -3614,6 +3615,17 @@ private struct NavigationScreenIdentity: Hashable {
         let trailing = clearAccessory?.frame.minX ?? field.bounds.width
         let width = min(max(0, trailing - 42), ceil(measured.width * scale) / scale)
         label.frame = CGRect(x: 42, y: 9, width: width, height: 61 / 3)
+    }
+
+    func useCompactMagnifier() {
+        usesCompactMagnifier = true
+        layoutMagnifier()
+    }
+
+    private func layoutMagnifier() {
+        icon.frame = usesCompactMagnifier
+            ? CGRect(x: 13, y: CGFloat(28) / 3, width: CGFloat(61) / 3, height: CGFloat(56) / 3)
+            : CGRect(x: 13, y: 9, width: CGFloat(62) / 3, height: CGFloat(58) / 3)
     }
 
     private static func clearImage() -> UIImage? {

@@ -199,29 +199,24 @@ Each states the candidates a probe tells apart. Screen 402 by 874 unless the pro
 
 ## The magnifier of a field that arrives late
 
-The public `SwiftUI/SystemFont/arriving_search_*` goldens record the image inside the `UISearchTextField` after a titled stack replaces its
-content. A field that arrives with its list keeps frame (13, 9, 20.666667, 19.333333): `large_list`, `large_list_on_appear`, `after_list` and
-`inline_list`, as does one arriving with a non-scrolling view (`large_fixed`) and one mounted first (`mounted_large`, `mounted_inline`).
-`outside_modifier` applies `searchable` outside the replaced content, so the field is on screen before a list replaces the non-scrolling view:
-its image changes to (13, 9.333333, 20.333333, 18.666667). The target does the same on a large-title screen. That size is also the one
-`search_transition_key_clear_prompt` records after a change of the query.
+The public `SwiftUI/SystemFont/arriving_search_*` goldens record the image inside the `UISearchTextField` as content changes under a titled
+stack. A field that arrives with its list keeps frame (13, 9, 20.666667, 19.333333): `large_list`, `large_list_on_appear`, `after_list`,
+`inline_list`, `list_refreshable`, `list_toolbar_item`, `list_value_links` and `list_after_progress`, as does one arriving with a
+non-scrolling view (`large_fixed`) and one mounted first (`mounted_large`, `mounted_inline`). Its image changes to (13, 9.333333, 20.333333,
+18.666667) once it is on screen and either a list replaces the content above it (`outside_modifier`, where `searchable` is outside that
+content) or rows arrive in its empty list (`list_late_rows`, `list_all_features`). `search_transition_key_clear_prompt` records the same size
+after a change of the query. The target follows both cases, the first on a large-title screen.
 
-The `launch` step of `apps/clean-architecture-swiftui/recorded-trees.json` records the smaller image too, although the app applies
-`searchable` to the list that replaces its first content. `large_list` has that arrangement and records the larger one, so the replacement
-alone does not give the app's size. What does is unsettled, and the target keeps the larger image there.
+The `launch` step of `apps/clean-architecture-swiftui/recorded-trees.json` records the smaller image, the size of a field whose rows arrived
+late. On the target that app's field and rows arrive in one update, so it keeps the larger image there. The order in which the app's stored
+query results and its loaded state reach the view on iOS is Unspecified: confirm with a probe — the list first appears empty, or with its rows.
 
-### Upper material image after a replacement
+### Upper material image of a short list
 
-`large_list`, `large_list_on_appear` and `outside_modifier` record the upper material image hidden with a zero frame after a short list
-replaces other content. The launch recording has it visible, with alpha 0.01. This contradicts the replacement alone as the cause of the
-image, which is what the target uses ([NavigationStack](NavigationStack.md#resting-material-after-replacing-titled-content)).
-
-Which feature of the app gives the launch sizes is Unspecified: confirm with a probe — one of those below alone, several together, or something
-else. The public `SwiftUI/SystemFont/arriving_search_list_*` probes add to `arriving_search_large_list`: `refreshable`; `toolbar_item`, a toolbar
-item holding a button; `value_links`, navigation link rows with a destination; `after_progress`, a `ProgressView` before the list; `late_rows`,
-two rows that arrive after the empty list and its field; and `all_features`, all of them. Each records, for the image inside the
-`UISearchTextField` and for the other image views, frame, bounds, window frame, hidden state and alpha. Their recordings are pending. The holdout
-combines these features with other inputs.
+A toolbar item with content shows the upper image, frame (-120, -166, 642, 332) and alpha 0.01, on a large-title list too short to scroll:
+`arriving_search_list_toolbar_item`, `arriving_search_list_all_features` (also while its list is empty) and the mounted-first
+`first_screen_links_*` with a toolbar button. Without one the image is hidden with a zero frame, also after the list replaced other content
+(`arriving_search_large_list`, `list_late_rows`). The target follows this, which also gives the launch recording's image.
 
 ## Not probed
 
@@ -229,7 +224,10 @@ combines these features with other inputs.
 - A pull of the list: no public call delivers a touch in the oracle's host app ([TouchEvents](../UIKit/TouchEvents.md)).
 - Other screen sizes, landscape, and the iPad layouts that [guide] describes.
 - A field on an inline-title screen that is presented before a list replaces the content above it. The target keeps the larger image.
-- The navigation list's top and bottom material region dimensions and opacity as the list becomes scrolled or the hosting window is resized. The at-rest snapshots establish the pinned screen's regions only. In particular the upper image visibility criterion and the indicator length for arbitrary row heights remain unprobed.
+- A presented list that already has rows and gains more, or loses all and gains them again. The target shrinks the image only when an empty
+  list gets rows.
+- A toolbar item on a short list of an inline-title screen. The target keeps the upper image hidden.
+- The navigation list's top and bottom material region dimensions and opacity as the list becomes scrolled or the hosting window is resized. The at-rest snapshots establish the pinned screen's regions only. In particular the indicator length for arbitrary row heights remain unprobed.
 
 ## Probe coverage
 
@@ -353,3 +351,6 @@ state as the cause. In particular the first app has a data-backed list
 inserted after loading, and its upper image is visible. The visibility
 condition still needs recordings that isolate static rows, a ForEach, and a
 list inserted or updated after mounting with otherwise identical contents.
+
+Later recordings answer the condition for short lists: the image follows a toolbar item with content
+([above](#upper-material-image-of-a-short-list)), which `first_screen_links_full_chain` has and these ten lack.
