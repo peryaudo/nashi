@@ -796,6 +796,48 @@ def run_python_read_cases():
     return ran, failures
 
 
+def run_golden_read_cases():
+    """The form that a golden refusal offers, taken from the message, is accepted for the role that
+    was refused and hands the golden's records to its script."""
+    ran = failures = 0
+    golden = "conformance/goldens/Demo/Area/example.json"
+    refused = shlex.join(["python3", "-c", f'open("{golden}").read()'])
+    records = {"records": "of the golden"}
+    for role in SUBAGENTS:
+        identity = dict(agent_id="a1", agent_type=role if role == "general-purpose" else "nashi-" + role)
+
+        def hook(command):
+            event = dict(at(bash(command), ITEM), hook_event_name="PreToolUse", **identity)
+            return subprocess.run([sys.executable, HOOK], input=json.dumps(event), text=True, capture_output=True,
+                                  env=dict(os.environ, CLAUDE_PROJECT_DIR=ROOT, NASHI_ROLE=role), timeout=60)
+
+        ran += 1
+        denial = hook(refused)
+        offered = denial.stderr.strip().partition("names no file: ")[2]
+        if denial.returncode != DENY or "<Module>/<Area>/<probe>.json" not in offered:
+            failures += 1
+            print(f"hook-test: FAIL {role} golden refusal offers no read form: {denial.returncode} {denial.stderr.strip()}")
+            continue
+        command = offered.replace("<Module>/<Area>/<probe>", "Demo/Area/example")
+        ran += 1
+        accepted = hook(command)
+        if accepted.returncode != ALLOW or accepted.stderr:
+            failures += 1
+            print(f"hook-test: FAIL {role} offered read form refused: {accepted.stderr.strip()}")
+            continue
+        ran += 1
+        with tempfile.TemporaryDirectory(prefix="nashi-golden-read-") as directory:
+            os.makedirs(os.path.join(directory, os.path.dirname(golden)))
+            with open(os.path.join(directory, golden), "w") as file:
+                json.dump(records, file)
+            read = subprocess.run(["bash", "-o", "pipefail", "-c", command], cwd=directory, text=True,
+                                  capture_output=True, timeout=60)
+        if read.returncode or read.stdout != f"{records}\n":
+            failures += 1
+            print(f"hook-test: FAIL {role} offered read form gave {read.returncode} {read.stdout!r} {read.stderr.strip()}")
+    return ran, failures
+
+
 def run_transcript_cases():
     ran = failures = 0
     codex = os.path.join(ROOT, ".claude", "hooks", "codex.py")
@@ -912,8 +954,9 @@ def run_cases():
         print("hook-test: FAIL malformed input must fail closed")
     python_ran, python_failures = run_python_read_cases()
     transcript_ran, transcript_failures = run_transcript_cases()
-    failures += python_failures + transcript_failures
-    print("hook-test: %d cases, %d failures" % (ran + 4 + python_ran + transcript_ran, failures))
+    golden_ran, golden_failures = run_golden_read_cases()
+    failures += python_failures + transcript_failures + golden_failures
+    print("hook-test: %d cases, %d failures" % (ran + 4 + python_ran + transcript_ran + golden_ran, failures))
     return 1 if failures else 0
 
 

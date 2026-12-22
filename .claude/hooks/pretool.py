@@ -113,6 +113,10 @@ PLANNER_MESSAGE = "the planner writes only BACKLOG.md, DECISIONS.md, PROMPT.md a
 
 UNREADABLE_TARGET_MESSAGE = ("the hook cannot read what this command writes, and its directory is the root checkout; "
                              "change into your item worktree (cd .worktrees/<slug>) first (PROMPT.md §4).")
+GOLDEN_MESSAGE = "goldens and judge outputs are written only by the oracle daemon and the comparator, never by hand (PROMPT.md §2.3 item 3)."
+# The hook reads Python's `open(` near a golden's path as a write, so a script gets the records on standard input.
+GOLDEN_READ_FORM = ("cat conformance/goldens/<Module>/<Area>/<probe>.json | "
+                    "python3 -c 'import json, sys; print(json.load(sys.stdin))'")
 WORKER_WRITE_MESSAGE = "workers write and commit only inside their item worktree (.worktrees/<slug>/), never in the root checkout (PROMPT.md §4)."
 
 
@@ -1140,6 +1144,9 @@ def check_bash_writes(words, start, cwd, role, write_rules):
             if pattern is RULES_PROTECTED and role == PLANNER and planner_may_write(path):
                 continue
             if not os.path.isabs(r) and pattern.search(subject) and not (pattern is HARNESS_PROTECTED and slug_of(path, cwd).startswith("harness_")):
+                if pattern is GOLDEN_PATH:
+                    deny(f"{message} To read a golden's records in a script, pipe the file to one that "
+                         f"reads standard input and names no file: {GOLDEN_READ_FORM}", journal_message=message)
                 deny(message)
 
 
@@ -1637,7 +1644,7 @@ def check_bash(event, role):
     image_message = "image files must not be written into conformance/ or docs/ (PROMPT.md §7.8). Only conformance/fixtures/ may hold self-made test inputs."
     write_rules = [
         (False, IMAGE_PATH, image_message),
-        (False, GOLDEN_PATH, "goldens and judge outputs are written only by the oracle daemon and the comparator, never by hand (PROMPT.md §2.3 item 3)."),
+        (False, GOLDEN_PATH, GOLDEN_MESSAGE),
         (True, RECORDING_PATH, RECORDING_MESSAGE),
         (True, PROBE_PATH if is_implementer(role) else None, "implementers must not change probes; fix the implementation (PROMPT.md §2.3 item 3)."),
         (True, None if role in PRIVILEGED_ROLES else RULES_PROTECTED, RULES_MESSAGE),
@@ -1810,7 +1817,7 @@ def check_write(event, role, path):
     if IMAGE_PATH.search(r):
         deny("image files must not be written into conformance/ or docs/ (PROMPT.md §7.8).")
     if GOLDEN_PATH.search(r):
-        deny("goldens and judge outputs are written only by the oracle daemon and the comparator, never by hand (PROMPT.md §2.3 item 3).")
+        deny(GOLDEN_MESSAGE)
     if RECORDING_PATH.search(r):
         deny(RECORDING_MESSAGE)
     if is_implementer(role) and PROBE_PATH.search(r):
