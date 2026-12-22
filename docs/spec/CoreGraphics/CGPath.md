@@ -473,6 +473,11 @@ Arcs in fuzz cases
   box of the transformed rectangle around the untransformed circle, wider than its transformed
   control points; `boundingBoxOfPath` stays tight (`conformance/regressions/CoreGraphics/s98.json`).
   With a line and a rectangle after an arc, the box is that of the points (`s159.json`).
+  Awaiting the oracle: a quarter arc alone under a rotation and a shear, whose own control box and
+  whole circle transform differently (`relative_box_rotated_quarter`,
+  `relative_box_sheared_quarter`); a sheared full circle after a move
+  (`arc_box_sheared_after_move`); and the heights of both ends of an earlier open quadratic
+  (`containment_earlier_quadratic_levels`).
 
 Copies (U51–U53)
 - All six combinations of empty, immutable and mutable paths with `copy()` and
@@ -878,11 +883,6 @@ Equality
   hand: Nashi keeps them distinct, as under the oblique rotation. Comparing them, as
   `equality_sheared_rectangle` does, would settle it.
 - A path reached through `as? CGMutablePath`: the cast between such types is decided by the compiler.
-- `boundingBox` of a partial arc alone on a path under a shear or rotation. Nashi transforms the
-  box of the arc's untransformed control points, not the whole circle's. A quarter arc under
-  `rotationAngle: .pi / 6`, with both boxes, would settle it.
-- `boundingBox` of a path that held elements before a transformed arc. Nashi takes its points.
-  A move followed by a full circle under a shear would settle it.
 
 ## Holdout coverage
 
