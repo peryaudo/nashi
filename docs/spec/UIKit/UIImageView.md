@@ -649,7 +649,7 @@ of a band in a zero-center image are unsupported.
 
 ### Questions awaiting the oracle
 
-Added 2026-12-22. No golden answers these yet.
+Added 2026-12-22. Their goldens have not been read into this memo yet.
 
 - Q41. `dimmed_tint_components`, `dimmed_template_samples`: `tintColor` components and template
   pixels under `.dimmed` for opaque red, green, blue, white, black and one mixed color. This tests

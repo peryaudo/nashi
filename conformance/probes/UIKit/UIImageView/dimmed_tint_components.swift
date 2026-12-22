@@ -30,8 +30,8 @@ func probe_UIKit_UIImageView_dimmed_tint_components(_ r: Recorder) {
         v.image = template
         v.tintColor = UIColor(red: red, green: green, blue: blue, alpha: alpha)
         v.tintAdjustmentMode = .dimmed
-        var c: [CGFloat] = [0, 0, 0, 0]
-        let converted = v.tintColor.getRed(&c[0], green: &c[1], blue: &c[2], alpha: &c[3])
-        r.record(key + "_rgba", converted ? c.map { Double($0) } : [])
+        var readRed: CGFloat = 0, readGreen: CGFloat = 0, readBlue: CGFloat = 0, readAlpha: CGFloat = 0
+        let converted = v.tintColor.getRed(&readRed, green: &readGreen, blue: &readBlue, alpha: &readAlpha)
+        r.record(key + "_rgba", converted ? [readRed, readGreen, readBlue, readAlpha].map { Double($0) } : [])
     }
 }

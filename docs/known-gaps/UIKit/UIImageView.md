@@ -16,7 +16,7 @@ The nonpassing probes follow, grouped by cause. Oracle answers are cited from th
 The seven probes that imported CoreFoundation unconditionally (`animated_image_in_window`,
 `animation_model_pixels`, `cap_template`, `shown_window_template` and the three `tint_samples_*`)
 now guard the import and use `as? CGImage` elsewhere. They need a fresh oracle answer and target
-run; the counts above predate the change. The probes of memo Q41–Q48 have no golden yet.
+run; the counts above predate the change. The probes of memo Q41–Q48 have not had a target run.
 
 ### Not matched
 
