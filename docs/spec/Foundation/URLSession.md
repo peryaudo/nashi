@@ -502,9 +502,15 @@ search summary) says the first 512 bytes are held except for JSON, and a comment
 `application/octet-stream`. Nashi passes a body of those two declared types on as it arrives and
 holds any other until 512 bytes or its advertised length have arrived.
 
-Not probed: whether 1 byte of another declared type is held (`application/json`, `text/html`,
-`image/png`), whether 512 bytes typed `text/plain` arrive, and the same for a response that is
-not an `HTTPURLResponse`, which Nashi treats as a body without the header.
+Awaiting an oracle answer, each with and without a longer `Content-Length`:
+
+- `delegate_data_declared_byte_types`: whether 1 byte typed `application/json`, `text/html` or
+  `image/png` arrives. Nashi passes JSON on at once on the forum report alone and holds the other
+  two; neither is confirmed.
+- `delegate_data_plain_text_block`: whether 512 bytes typed `text/plain` arrive.
+
+Not probed: a response that is not an `HTTPURLResponse`, which Nashi treats as a body without the
+header.
 
 ## Not probed
 
