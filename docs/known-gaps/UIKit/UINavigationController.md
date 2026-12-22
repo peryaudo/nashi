@@ -57,6 +57,8 @@ An entry named here has no specified behavior: it is inventory. "Traps" means `n
 - `barHideOnSwipeGestureRecognizer` is not declared (`UIPanGestureRecognizer`).
 - `UINavigationItem()`: the page lists no initializer without a title, so the target declares none.
 - The large title moving into the bar while content scrolls (D21 of the memo). Only the state at rest after showing is specified.
+  The inline title's container keeps alpha 0 whenever the bar is in large-title mode, so after content has scrolled the large
+  title away the target's bar shows no title; when and how the simulator fades the inline one in is not recorded.
 - Supported orientations, state restoration, and the presentation context.
 
 ## The types these members name

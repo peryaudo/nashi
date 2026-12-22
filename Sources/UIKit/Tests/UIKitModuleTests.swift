@@ -2379,6 +2379,115 @@ final class SwiftUIAppSceneTests: XCTestCase {
         XCTAssertEqual(ran.output, "SwiftUI app state verified\n")
     }
 
+    func testSceneNavigationInlineTitleShowsOnlyWithoutALargeTitle() throws {
+        let build = try ModuleBuild.made()
+        let flags = try Flags.read(repository.appendingPathComponent(".build/nashi-target"))
+        let source = #"""
+            import SwiftUI
+            import UIKit
+            import CoreGraphics
+            import Foundation
+
+            @MainActor func verify(_ kind: String) {
+                let scene = UIApplication.shared.connectedScenes.first as! UIWindowScene
+                var window = scene.keyWindow!
+                if kind == "large" || kind == "inline" {
+                    let root = UIViewController()
+                    root.title = "Journal"
+                    root.view.backgroundColor = .white
+                    let navigation = UINavigationController(rootViewController: root)
+                    navigation.navigationBar.prefersLargeTitles = kind == "large"
+                    window = UIWindow(frame: UIScreen.main.bounds)
+                    window.rootViewController = navigation
+                    window.makeKeyAndVisible()
+                }
+                window.layoutIfNeeded()
+                func labels(_ view: UIView) -> [UILabel] {
+                    (view as? UILabel).map { [$0] } ?? view.subviews.flatMap(labels)
+                }
+                let titles = labels(window).filter { $0.text == "Journal" }
+                let inline = titles.filter { $0.font.pointSize == 17 }
+                precondition(inline.count == 1 && !inline[0].isHidden && inline[0].alpha == 1)
+                let large = titles.filter { $0.font.pointSize == 34 }
+                precondition(large.count == (kind == "inline" ? 0 : 1))
+
+                // The alphas from the label's container up to the window.
+                var alphas: [CGFloat] = []
+                var ancestor = inline[0].superview
+                while let view = ancestor {
+                    precondition(!view.isHidden)
+                    alphas.append(view.alpha)
+                    ancestor = view.superview
+                }
+                precondition(alphas.count > 2 && alphas.first == (kind == "inline" ? 1 : 0), "alphas \(alphas)")
+                precondition(alphas.dropFirst().allSatisfy { $0 == 1 }, "alphas \(alphas)")
+
+                let scale = window.screen.scale
+                let width = Int(ceil(window.bounds.width * scale))
+                let height = Int(ceil(window.bounds.height * scale))
+                func pixels(_ frame: CGRect) -> [UInt8] {
+                    let context = CGContext(data: nil, width: width, height: height, bitsPerComponent: 8,
+                                            bytesPerRow: 0, space: CGColorSpaceCreateDeviceRGB(),
+                                            bitmapInfo: CGImageAlphaInfo.premultipliedLast.rawValue)!
+                    context.translateBy(x: 0, y: CGFloat(height))
+                    context.scaleBy(x: scale, y: -scale)
+                    window.layer.render(in: context)
+                    let bytes = context.data!.assumingMemoryBound(to: UInt8.self)
+                    var result: [UInt8] = []
+                    for y in Int(frame.minY * scale)..<Int(frame.maxY * scale) {
+                        for x in Int(frame.minX * scale)..<Int(frame.maxX * scale) {
+                            for channel in 0..<4 { result.append(bytes[y * context.bytesPerRow + x * 4 + channel]) }
+                        }
+                    }
+                    return result
+                }
+                // Pixels the label contributes: those that change when it is taken away.
+                func drawn(_ label: UILabel) -> Int {
+                    let frame = label.convert(label.bounds, to: window)
+                    precondition(!frame.isEmpty && window.bounds.contains(frame))
+                    let with = pixels(frame)
+                    label.isHidden = true
+                    let without = pixels(frame)
+                    label.isHidden = false
+                    return stride(from: 0, to: with.count, by: 4).filter { with[$0..<$0 + 4] != without[$0..<$0 + 4] }.count
+                }
+                let inlinePixels = drawn(inline[0])
+                precondition(kind == "inline" ? inlinePixels > 20 : inlinePixels == 0, "inline pixels \(inlinePixels)")
+                if kind != "inline" { precondition(drawn(large[0]) > 20) }
+                print("inline title verified")
+                exit(0)
+            }
+
+            @main @MainActor struct Demo: App {
+                var body: some Scene {
+                    WindowGroup {
+                        let kind = CommandLine.arguments[1]
+                        let _ = RunLoop.main.perform { MainActor.assumeIsolated { verify(kind) } }
+                        NavigationStack {
+                            if kind == "list" {
+                                List { Color.clear.frame(height: 44) }.navigationTitle("Journal")
+                            } else {
+                                Color.clear.navigationTitle(kind == "plain" ? "Journal" : "Other")
+                            }
+                        }
+                    }
+                }
+            }
+            """#
+        let compiled = try build.compile(source, name: "navigation-inline-title", with: flags, parseAsLibrary: true)
+        XCTAssertTrue(compiled.ended.silentSuccess, compiled.ended.everything)
+        let fonts = repository.appendingPathComponent("ThirdParty/liberation-fonts")
+        for kind in ["large", "inline", "list", "plain"] {
+            let ran = try execute(["/usr/bin/env",
+                                   "NASHI_SYSTEM_FONT_REGULAR=\(fonts.appendingPathComponent("LiberationSans-Regular.ttf").path)",
+                                   "NASHI_SYSTEM_FONT_BOLD=\(fonts.appendingPathComponent("LiberationSans-Bold.ttf").path)",
+                                   compiled.program.path, kind], seconds: 10)
+            XCTAssertEqual(ran.status, 0, "\(kind): \(ran.everything)")
+            XCTAssertFalse(ran.signalled, "\(kind): \(ran.everything)")
+            XCTAssertEqual(ran.output, "inline title verified\n", kind)
+        }
+    }
+
     func testSceneNavigationLargeTitleRendersInsideLabel() throws {
         let build = try ModuleBuild.made()
         let flags = try Flags.read(repository.appendingPathComponent(".build/nashi-target"))

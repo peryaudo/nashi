@@ -102,12 +102,13 @@ open class UINavigationBar: UIView {
         }
         let container = NavigationBarContent(frame: containerFrame)
         container.isUserInteractionEnabled = false
+        // At rest under a large title the simulator keeps the inline one in a transparent container.
+        if !large && usesLargeTitle { container.alpha = 0 }
         let label = UILabel(navigationFrame: frame.offsetBy(dx: -containerFrame.minX, dy: -containerFrame.minY),
                             drawingColor: .label)
         label.backgroundColor = .clear
         label.text = title
         label.font = font
-        label.isHidden = !large && usesLargeTitle
         label.isUserInteractionEnabled = false
         container.addSubview(label)
         content.insertSubview(container, belowSubview: foreground)

@@ -433,6 +433,12 @@ show the nearest valid raw values (0 and 3) with the same title and record the l
 
 ### Follow-up oracle observations
 
+- The inline title under a large title is transparent at rest: `value_root_titled_large` and `labels_large_to_inline` record the
+  17-point label as invisible, while an inline-mode bar records it visible (`labels_root`). The tree of
+  `SwiftUI/NavigationStack/append_three_batch` puts alpha 0 on the label's outer title container, three levels above the
+  `UILabel`, with the label and every other ancestor at alpha 1 and nothing hidden; step `launch` of
+  `apps/clean-architecture-swiftui/recorded-trees.json` shows the same container. The target's container is the label's direct
+  superview, and it carries that alpha.
 - N30–N33: each label record now retains its text, visibility and frame and adds the font's ascender, descender and line height, the
   text size measured with `NSString.size(withAttributes:)`, the bar's safe rectangle and the label container's frame. The leading,
   trailing and center offsets and the differences between measured size and label size distinguish alignment and clipping from font-dependent

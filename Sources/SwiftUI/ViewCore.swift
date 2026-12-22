@@ -3715,9 +3715,6 @@ private func nashiMakeHostedNavigationController(_ bar: UINavigationBar) -> UINa
                         // Respect the screen margin when the enclosing stack is already inset (G9).
                         let inset = max(0, convert(bounds, to: window).minX - window.bounds.minX)
                         label.frame.origin.x -= min(label.frame.minX, inset)
-                    } else if label.isHidden && label.font.pointSize == 17 {
-                        label.isHidden = false
-                        if !presentsScrollingTitle { label.superview?.alpha = 0 }
                     }
                 } else { updateLabels(subview) }
             }
