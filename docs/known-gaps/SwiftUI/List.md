@@ -239,7 +239,7 @@ reports 61/67. Beside the four scrolling probes above, two fail:
 
 | Public probe | What differs or is waited for |
 |---|---|
-| `indicator_search` | While the search is presented the oracle's hosting view holds two scroll views, the target's one. The second one's class, frame and content are not recorded, so none is made up. Every other record agrees. |
+| `indicator_search` | While the search is presented the oracle's hosting view holds two scroll views, the target's one. The probe also records what the second one is (class, superview, frame, content, visibility); the target makes none until the oracle's answer says what it is. Every other record agreed before those were added. |
 | `indicator_sheet` | The probe names `NavigationBarItem.TitleDisplayMode` through `navigationBarTitleDisplayMode(.large)`, which the target does not declare. |
 
 A sheet opened by a tap in the list gives the covered list's indicator a new frame in the app's recorded trees (step
