@@ -1,0 +1,18 @@
+{
+  "probe": "CoreGraphics/CGPath/arc_box_sheared_later_start_turn",
+  "records": [
+    {
+      "key": "controlBox",
+      "kind": "value",
+      "value": [-127.614237, -100.0, 255.228475, 200.0]
+    },
+    {
+      "key": "pathBox",
+      "kind": "value",
+      "value": [-111.82789, -100.0, 223.65578, 200.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "4afb69c19b96f6a18e5ad33346a867bed083fe7fa7a77470ad9826cc36d5dcd5"
+}

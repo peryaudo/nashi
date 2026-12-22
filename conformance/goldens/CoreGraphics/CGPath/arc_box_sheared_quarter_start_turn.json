@@ -1,0 +1,18 @@
+{
+  "probe": "CoreGraphics/CGPath/arc_box_sheared_quarter_start_turn",
+  "records": [
+    {
+      "key": "controlBox",
+      "kind": "value",
+      "value": [-127.614237, -100.0, 255.228475, 200.0]
+    },
+    {
+      "key": "pathBox",
+      "kind": "value",
+      "value": [-111.82789, -100.0, 223.65578, 200.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2ff43f2a716cf82f6d9884383a86b59980e70232fa2458f6395f1f2bf3d2e541"
+}

@@ -1,0 +1,18 @@
+{
+  "probe": "CoreGraphics/CGPath/silver_badger_turning_millstone",
+  "records": [
+    {
+      "key": "controlBox",
+      "kind": "value",
+      "value": [-56.568542, -40.0, 113.137085, 80.0]
+    },
+    {
+      "key": "pathBox",
+      "kind": "value",
+      "value": [-50.002943, -40.0, 100.005885, 80.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b127bd56496378eacfd490bf02ad96706b0fc717df1e6886f995d85b5a9859f6"
+}
