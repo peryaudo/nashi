@@ -10890,7 +10890,7 @@ busy()
 
     def test_the_record_hides_a_command_that_names_a_holdout_probe(self):
         self.make_rebase(0, conflict=False)
-        write(Path(self.root, "conformance/holdout/Demo/Zed/zz_leftover.swift"), "// probe\n")
+        write(Path(self.root, HELD).with_name("zz_leftover.swift"), "// probe\n")
         os.makedirs(Path(self.root, "conformance/probes"))
         write(Path(self.root, ".claude/agents/nashi-reviewer.md"), "---\nmodel: demo\n---\nReview.\n")
         write(Path(self.root, "claude"), """#!/usr/bin/env python3
