@@ -15001,6 +15001,28 @@
       "url": "https://developer.apple.com/documentation/swift/customdebugstringconvertible/debugdescription",
       "area": "CoreGraphics/CGImage",
       "compileProbe": "CoreGraphics/CGImageInventory/compile_CGImageComponentInfo_conforms_CustomDebugStringConvertible"
+    },
+    {
+      "name": "CGImageComponentInfo.==(_:_:)",
+      "kind": "method",
+      "declaration": "static func == (lhs: CGImageComponentInfo, rhs: CGImageComponentInfo) -> Bool",
+      "requirementOf": "Equatable",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swift/equatable/==(_:_:)",
+      "area": "CoreGraphics/CGImage",
+      "compileProbe": "CoreGraphics/CGImageInventory/compile_CGImageComponentInfo_conforms_Equatable"
+    },
+    {
+      "name": "CGImageComponentInfo.hash(into:)",
+      "kind": "method",
+      "declaration": "func hash(into hasher: inout Hasher)",
+      "requirementOf": "Hashable",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swift/hashable/hash(into:)",
+      "area": "CoreGraphics/CGImage",
+      "compileProbe": "CoreGraphics/CGImageInventory/compile_CGImageComponentInfo_conforms_Hashable"
     }
   ]
 }

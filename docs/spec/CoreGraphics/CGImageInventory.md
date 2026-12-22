@@ -26,8 +26,8 @@ per second. `CG` is https://developer.apple.com/documentation/coregraphics.
 All entries have `"area": "CoreGraphics/CGImage"`, the area that owns the types (ADR-0186). The 53
 entries the baseline added name compile probes of its own, under `CoreGraphics/CGImageInventory/`; the
 entries that were there keep the probes of `CoreGraphics/CGImage` and `CoreGraphics/BitmapContext`.
-The table also counts the entries for `CGImageComponentInfo.allCases` and `debugDescription`, added
-with the declarations.
+The table also counts the entries for `allCases`, `debugDescription`, `==` and `hash(into:)` of
+`CGImageComponentInfo`, added with the declarations.
 
 | Type | Added | Member pages, all with an entry |
 |---|---|---|
@@ -35,7 +35,7 @@ with the declarations.
 | `CGDataProvider` | 1 (`typeID`) | 9 |
 | `CGBitmapInfo` | 24 | 34 |
 | `CGImageByteOrderInfo` | 2 (`order16Host`, `order32Host`) | 9 |
-| `CGImageComponentInfo` | 14, the whole type | 3 |
+| `CGImageComponentInfo` | 16, the whole type | 3 |
 
 These five type entries have `"membersTranscribed": true`. The last three are here because the area
 holds their entries, and an area is not listed on the target while a type in it is incomplete.
@@ -75,8 +75,8 @@ Availability is what each page states; a platform without a version is left out.
   discardable result.
 
 `CGImageComponentInfo` [ci]: an enumeration over `UInt32` with the cases `integer` and `float`, and a
-failable `init(rawValue:)`. `rawValue`, `allCases` and `debugDescription` have no page under the type; their entries carry
-`requirementOf`, and the last two name the probes of their conformances.
+failable `init(rawValue:)`. `rawValue`, `allCases`, `debugDescription`, `==` and `hash(into:)` have no page under the type; their
+entries carry `requirementOf`, and all but `rawValue` name the probes of their conformances.
 
 `CGImageByteOrderInfo.order16Host` and `order32Host` [bo] are static properties, not cases.
 

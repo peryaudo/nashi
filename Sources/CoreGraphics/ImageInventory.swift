@@ -12,6 +12,20 @@ public enum CGImageComponentInfo: RawRepresentable, Hashable, Sendable, BitwiseC
     public var rawValue: UInt32 { nashiUnimplemented("CGImageComponentInfo.rawValue") }
     public static var allCases: [Self] { nashiUnimplemented("CGImageComponentInfo.allCases") }
     public var debugDescription: String { nashiUnimplemented("CGImageComponentInfo.debugDescription") }
+
+    // Written out so that comparing and hashing the cases never reads rawValue.
+    public static func == (lhs: Self, rhs: Self) -> Bool {
+        switch (lhs, rhs) {
+        case (.integer, .integer), (.float, .float): true
+        default: false
+        }
+    }
+    public func hash(into hasher: inout Hasher) {
+        switch self {
+        case .integer: hasher.combine(false)
+        case .float: hasher.combine(true)
+        }
+    }
 }
 
 extension CGImageByteOrderInfo {
