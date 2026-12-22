@@ -383,6 +383,14 @@ Drawing modes and enumerations
   eight cases (`u43_rect_explicit_zero_width`, `u43_rect_explicit_negative_width`
   and the six probes above). See U21 for the overload without a width.
 
+Curves tighter than the stroke
+- U44. A half circle of radius 6 from `addArc`, a quadratic and a cubic curve
+  whose tightest radius of curvature is about 3.6 and 5.1, each stroked at
+  width 24: open, closed with `closePath()`, and crossed by a vertical segment
+  of the same path running each way (`u44_arc_*`, `u44_quad_*`,
+  `u44_cubic_*`). These probes have no golden yet, so the normal-sweep choice
+  below is unconfirmed for them.
+
 ## Not probed
 
 The inputs named below would settle the remaining questions.
@@ -391,7 +399,7 @@ The inputs named below would settle the remaining questions.
 - Patterns with a very large number of dashes along a path (a tiny pattern on a long line).
 - The pixels on the edges of strokes, and how a circle's inner and outer outline are approximated:
   whole bitmaps as in `CoreGraphics/EdgeCoverage` would settle it.
-- Strokes of Bézier curves and arcs added to the context, cusps and tight curves among them.
+- Cusps, loops, dashes along Bézier curves, and joins between two curves.
 - Drawing from more than one thread.
 
 ## Choices of the implementation
@@ -406,7 +414,7 @@ The inputs named below would settle the remaining questions.
 ## Probe coverage
 
 The compile probes match every `compileProbe` in `api-docs/CoreGraphics.json` that names this area.
-Public behavior probes use the `uNN_` prefix corresponding to U1–U43 above:
+Public behavior probes use the `uNN_` prefix corresponding to U1–U44 above:
 
 | Items | Public observations |
 |---|---|
@@ -419,5 +427,6 @@ Public behavior probes use the `uNN_` prefix corresponding to U1–U43 above:
 | U39–U41 | Open fill-and-stroke, nested outlines in all five modes with separate fill/stroke references, and the enum raw values, round trips and unnamed input checks. |
 | U42 | Four corners of direct rectangles with both stroke overloads, three joins and a low miter limit. |
 | U43 | Explicit-width rectangle path clearing and painting for ordinary, null, negative-size, flat and point rectangles, plus zero and negative explicit widths. |
+| U44 | Arc, quadratic and cubic strokes tighter than half the width: open, closed, and crossed by a segment in each direction. |
 
-The holdout set samples cap and join extents, dash phases, direct rectangular and elliptical outlines, nested outlines in the drawing modes, a miter near the default limit, and overlapping narrow ellipses with other inputs. Its individual files are under `conformance/holdout/`.
+The holdout set samples cap and join extents, dash phases, direct rectangular and elliptical outlines, nested outlines in the drawing modes, a miter near the default limit, overlapping narrow ellipses, and tight curves with other inputs. Its individual files are under `conformance/holdout/`.
