@@ -35,3 +35,5 @@ The process ends as unimplemented for `setShadow` with a color in a context made
 `CALayer.display()` gives `draw(in:)`, whose base spaces are their owners', and for a finite blur
 above 1000. A layer's
 own bitmap is that of the context, so what is drawn in a layer outside the bitmap casts no shadow.
+
+- Review finding open, not verified against the oracle: `docs/spec/CoreGraphics/Shadows.md`:568: CALayer.render(in:) into a bitmap context that has a shadow set, for a layer with a background color, contents and sublayers: whether each drawn piece casts its own shadow or the tree casts one, is not observed.
