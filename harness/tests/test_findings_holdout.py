@@ -1504,7 +1504,7 @@ class GapsSteps(ReviewSteps):
         if "--record-gaps" not in command:
             return super().command(directory, command)
         ran = subprocess.run(["bash", "-c", command], cwd=os.path.join(self.scenario["root"], directory),
-                             capture_output=True, text=True, timeout=60)
+                             capture_output=True, text=True, timeout=HANG_LIMIT)
         return dict(exit=ran.returncode, json=ran.stdout.strip(), tail=ran.stderr)
 
 
@@ -1607,7 +1607,7 @@ class BoundOfTheReviewTest(Scratch):
     def record(self, findings, digest=None):
         write(os.path.join(self.wt, FINDINGS_FILE), json.dumps(findings))
         return subprocess.run([os.path.join(self.root, "harness", "findings-holdout"), digest or digest_of(findings), "--record-gaps", "4"],
-                              cwd=self.wt, capture_output=True, text=True, timeout=60)
+                              cwd=self.wt, capture_output=True, text=True, timeout=HANG_LIMIT)
 
     def test_the_record_appends_once_and_withholds_a_holdout_finding(self):
         earlier = "<!-- SPDX-License-Identifier: Apache-2.0 -->\n# Foundation/NSSet\n\n- An earlier gap.\n"

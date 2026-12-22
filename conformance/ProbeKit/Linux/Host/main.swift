@@ -237,7 +237,8 @@ final class HostJournal: @unchecked Sendable {
 /// Ends the process when a probe runs past its time (`../README.md`, "The time of a probe"). The
 /// probe runs on the main thread and may never return, so the watch is kept on a thread of its own.
 final class HostWatchdog: @unchecked Sendable {
-    /// The wall-clock time after which a probe ends whatever it waited for.
+    /// The wall-clock time after which a probe ends whatever it waited for, unless its limit is
+    /// longer: the limit is then its bound.
     static let wallBoundSeconds: UInt64 = 600
 
     private struct Watch {
@@ -305,7 +306,7 @@ final class HostWatchdog: @unchecked Sendable {
         let ranBefore = watch.ranAtLastLook
         watch.ranAtLastLook = figures?.ran
         let counted = wall - waiting
-        if wall <= HostWatchdog.wallBoundSeconds * 1_000_000_000 {
+        if wall <= max(HostWatchdog.wallBoundSeconds * 1_000_000_000, watch.limit) {
             guard counted > watch.limit else {
                 return
             }

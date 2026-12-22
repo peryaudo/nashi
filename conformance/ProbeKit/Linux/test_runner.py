@@ -598,7 +598,7 @@ class Documents(RunnerCase):
         self.tree.probe("Mod/Area/a_waits", "waits-long")
         made = self.tree.new_runner()
         made.launch_allowance, made.wall_bound = 0.3, HANG_LIMIT  # limit: the allowance is shorter than the wait it must not cut
-        made.run(timeout=0.2).close()
+        made.run(timeout=0.2).close()  # limit: the probe's time is shorter than the wait it must not cut
         self.assertNotIn("status", self.tree.document("Mod/Area/a_waits"))
 
     def test_a_timeout_gives_the_counted_and_the_waiting_time(self):

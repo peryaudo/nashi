@@ -11676,7 +11676,7 @@ class ReaperTest(unittest.TestCase):
 import os, signal, sys, time
 from pathlib import Path
 count, mode = int(sys.argv[1]), sys.argv[2]
-signal.alarm(40)  # a hung run ends itself and, by closing the pipe, its processes
+signal.alarm(HANG_LIMIT + 60)  # a hung run ends itself and, by closing the pipe, its processes
 held, release = os.pipe()
 report, names = os.pipe()
 for _ in range(count):
@@ -11696,12 +11696,12 @@ print("adopted" if parents == {os.getppid()} else f"parents {parents}", len(set(
 if mode == "together":
     os._exit(7)  # closing the pipe's last writer ends every one of them
 os.close(release)
-deadline = time.monotonic() + 20
+deadline = time.monotonic() + HANG_LIMIT
 while (left := sum(os.path.exists(f"/proc/{pid}") for pid in pids)) and time.monotonic() < deadline:
     time.sleep(0.01)
 print("left", left, flush=True)
 os._exit(7)
-"""
+""".replace("HANG_LIMIT", str(HANG_LIMIT))
 
     def reap(self, mode):
         read_fd, write_fd = os.pipe()
@@ -11709,7 +11709,7 @@ os._exit(7)
             return subprocess.run(
                 [sys.executable, os.path.join(HARNESS, "run_reaper.py"), str(write_fd),
                  sys.executable, "-c", self.COMMAND, "400", mode],
-                pass_fds=(write_fd,), capture_output=True, text=True, timeout=60)
+                pass_fds=(write_fd,), capture_output=True, text=True, timeout=HANG_LIMIT + 120)
         finally:
             os.close(read_fd)
             os.close(write_fd)
@@ -11739,7 +11739,7 @@ try:
 except ChildProcessError:
     print("collected", command.wait())
 """
-        ran = subprocess.run([sys.executable, "-c", program, HARNESS], capture_output=True, text=True, timeout=15)
+        ran = subprocess.run([sys.executable, "-c", program, HARNESS], capture_output=True, text=True, timeout=HANG_LIMIT)
         self.assertEqual((ran.returncode, ran.stdout, ran.stderr), (0, "collected 7\n", ""))
 
 

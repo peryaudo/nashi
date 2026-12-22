@@ -17,6 +17,8 @@ sys.dont_write_bytecode = True
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 import runner  # noqa: E402
+sys.path.append(os.path.join(os.path.dirname(os.path.realpath(__file__)), "..", "..", "..", "harness"))
+from hang_limit import HANG_LIMIT  # noqa: E402
 
 KIT = os.path.join(os.path.dirname(HERE), "Sources")
 TOKEN = "0" * 64
@@ -80,7 +82,7 @@ class Watchdog(unittest.TestCase):
     @classmethod
     def compile(cls, arguments):
         done = subprocess.run([cls.compiler, "-swift-version", "6", "-I", cls.home] + arguments, cwd=cls.home,
-                              capture_output=True, text=True, timeout=600)
+                              capture_output=True, text=True, timeout=HANG_LIMIT)
         assert done.returncode == 0, done.stderr
 
     @classmethod
@@ -115,7 +117,7 @@ class Watchdog(unittest.TestCase):
             for _ in range(rivals):
                 busy.append(subprocess.Popen([sys.executable, "-I", "-c", "while True: pass"], preexec_fn=pin))
             started = time.monotonic()
-            done = subprocess.run([host or self.host, plan, directory], capture_output=True, preexec_fn=pin, timeout=200,
+            done = subprocess.run([host or self.host, plan, directory], capture_output=True, preexec_fn=pin, timeout=HANG_LIMIT,
                                   env=dict(os.environ, TZ="GMT", LANG="C", LC_ALL="C", SWIFT_BACKTRACE="enable=no"))
             seconds = time.monotonic() - started
         finally:
@@ -135,12 +137,12 @@ class Watchdog(unittest.TestCase):
         return int(words[2]), int(words[3])
 
     def test_a_busy_probe_kept_off_its_processor_past_the_limit_finishes(self):
-        status, words, seconds = self.run_host("busy", 2000, rivals=5)
+        status, words, seconds = self.run_host("busy", 2000, rivals=5)  # limit: the wait it must not count is longer
         self.assertEqual((status, words), (0, ["done", "Watch/Dog/busy"]))
         self.assertGreater(seconds, 3.0, "the probe was not kept off the processor")
 
     def test_a_wait_the_kernel_has_not_yet_added_to_its_figure_is_not_counted(self):
-        status, words, seconds = self.run_host("short_of_cpu", 500, rivals=1)
+        status, words, seconds = self.run_host("short_of_cpu", 500, rivals=1)  # limit: the wait it must not count is longer
         self.assertEqual((status, words), (0, ["done", "Watch/Dog/short_of_cpu"]))
         self.assertGreater(seconds, 1.0, "the probe was not kept off the processor")
 
@@ -149,17 +151,17 @@ class Watchdog(unittest.TestCase):
             with self.subTest(rivals=rivals):
                 counted, _ = self.timed_out("forever", 700, rivals=rivals)
                 self.assertGreaterEqual(counted, 700)
-                self.assertLess(counted, 5000)
+                self.assertLess(counted, 5000)  # limit: asserts how soon the host ends the probe
 
     def test_a_probe_that_sleeps_past_the_limit_ends(self):
         counted, _ = self.timed_out("asleep", 700)
         self.assertGreaterEqual(counted, 700)
-        self.assertLess(counted, 5000)
+        self.assertLess(counted, 5000)  # limit: asserts how soon the host ends the probe
 
     def test_a_probe_that_is_blocked_past_the_limit_ends(self):
         counted, _ = self.timed_out("blocked", 700, rivals=3)
         self.assertGreaterEqual(counted, 700)
-        self.assertLess(counted, 5000)
+        self.assertLess(counted, 5000)  # limit: asserts how soon the host ends the probe
 
     def test_the_wall_clock_bound_ends_a_probe_that_waits_for_its_processor(self):
         counted, waiting = self.timed_out("busy", 2000, rivals=5, host=self.bounded)
