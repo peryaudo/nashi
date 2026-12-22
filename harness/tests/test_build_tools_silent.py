@@ -167,10 +167,15 @@ class CoreGraphicsDependencyTests(unittest.TestCase):
             flags = {"swiftc_flags": ["stand-in-compile"], "link_flags": ["-lstand-in"]}
             shaper.write_text("#!/bin/sh\necho " + shlex.quote(json.dumps(flags)) + "\n")
             shaper.chmod(0o755)
+            engine = scratch / "ThirdParty/clipper2"
+            (engine / "include/clipper2").mkdir(parents=True)
+            (engine / "src").mkdir()
+            (engine / "src/clipper.engine.cpp").touch()
             commands = []
 
             # Drive the real framework build planner and its Swift compile command.
-            # Substitute the unrelated framework builds and the shaper's, and capture compiler invocations.
+            # Substitute the unrelated framework builds, the shaper's and the sources of Clipper2,
+            # and capture compiler invocations.
             with patch.dict(build.__globals__, ROOT=str(scratch), official_unicode=lambda _: None,
                             derived_sources=lambda _: {module: [] for module in build.__globals__["DERIVED_MODULES"]},
                             allowed_threads=lambda: 1, stage_headers=lambda *_: None,
