@@ -225,8 +225,9 @@ records the larger image with the list empty and (13, 9.333333, 20.333333, 18.66
 it appears under a field already presented. The target follows this.
 
 Unspecified: the same empty list and later rows when the button was seen before the list replaced the progress view. The oracle's three runs of
-`arriving_search_empty_list_after_seen_button` did not agree, and it is quarantined. The target applies the rule for rows arriving in an empty
-list, whenever the button appeared.
+one probe recording all of it did not agree. The `arriving_search_seen_button_*` probes ask it again, one family each with a longer wait before
+each reading; the search image is (13, 9, 20.666667, 19.333333) or (13, 9.333333, 20.333333, 18.666667) if it follows either rule above. The
+target applies the rule for rows arriving in an empty list, whenever the button appeared.
 
 ### Upper material image of a short list
 

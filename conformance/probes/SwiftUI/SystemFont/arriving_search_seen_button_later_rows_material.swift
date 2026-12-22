@@ -42,36 +42,27 @@ private func insideSearchField(_ view: UIView) -> Bool {
     return false
 }
 
-@MainActor
-private func record(_ r: Recorder, _ phase: String, _ window: UIWindow) {
-    let views = descendants(window)
-    let fields = views.compactMap { $0 as? UISearchTextField }
-    r.record(phase + "FieldCount", fields.count)
-    r.record(phase + "FieldFrames", fields.map { numbers($0.convert($0.bounds, to: window)) },
-             as: fields.isEmpty ? .value : .geometry)
-    let images = views.compactMap { $0 as? UIImageView }
-    for (name, group) in [("Search", images.filter { insideSearchField($0) }),
-                          ("Other", images.filter { !insideSearchField($0) })] {
-        let key = phase + name + "Image"
-        r.record(key + "Count", group.count)
-        r.record(key + "Frames", group.map { numbers($0.frame) }, as: group.isEmpty ? .value : .geometry)
-        r.record(key + "Bounds", group.map { numbers($0.bounds) }, as: group.isEmpty ? .value : .geometry)
-        r.record(key + "WindowFrames", group.map { numbers($0.convert($0.bounds, to: window)) },
-                 as: group.isEmpty ? .value : .geometry)
-        r.record(key + "Hidden", group.map { $0.isHidden })
-        r.record(key + "Alpha", group.map { Double($0.alpha) })
-    }
-}
-
-/// Lets what an event left queued run: three blocks in turn on the main run loop, each followed by layout.
+/// Gives what an event left queued time to run before the next reading: eight times a block in turn on the
+/// main run loop, a further short run of the loop, then layout.
 @MainActor
 private func settle(_ window: UIWindow) {
-    for _ in 0..<3 {
+    for _ in 0..<8 {
         let turn = Turn()
         RunLoop.main.perform { turn.done = true }
         ProbeRunLoop.run(until: { turn.done }, timeout: 0.1)
+        ProbeRunLoop.run(for: 0.01)
         window.layoutIfNeeded()
     }
+}
+
+@MainActor
+private func record(_ r: Recorder, _ phase: String, _ window: UIWindow) {
+    let images = descendants(window).compactMap { $0 as? UIImageView }.filter { !insideSearchField($0) }
+    let key = phase + "OtherImage"
+    r.record(key + "Count", images.count)
+    r.record(key + "Frames", images.map { numbers($0.frame) }, as: images.isEmpty ? .value : .geometry)
+    r.record(key + "Hidden", images.map { $0.isHidden })
+    r.record(key + "Alpha", images.map { Double($0.alpha) })
 }
 
 private struct Screen: View {
@@ -117,7 +108,7 @@ private struct Screen: View {
 }
 
 @MainActor
-func probe_SwiftUI_SystemFont_arriving_search_empty_list_after_seen_button(_ r: Recorder) {
+func probe_SwiftUI_SystemFont_arriving_search_seen_button_later_rows_material(_ r: Recorder) {
     let journal = Journal()
     let host = UIHostingController(rootView: Screen(journal: journal)
         .environment(\.locale, Locale(identifier: "en_US")))
@@ -135,18 +126,16 @@ func probe_SwiftUI_SystemFont_arriving_search_empty_list_after_seen_button(_ r: 
     window.rootViewController = host
     window.makeKeyAndVisible()
     window.layoutIfNeeded()
-    r.record("screenUp", ProbeRunLoop.run(until: { journal.screenShown }, timeout: 0.4))
+    _ = ProbeRunLoop.run(until: { journal.screenShown }, timeout: 0.4)
     settle(window)
     journal.reveal?()
-    r.record("buttonAppeared", ProbeRunLoop.run(until: { journal.buttonShown }, timeout: 0.4))
+    _ = ProbeRunLoop.run(until: { journal.buttonShown }, timeout: 0.4)
     settle(window)
-    r.record("buttonAppearedBeforeList", journal.buttonShown && !journal.listShown)
     journal.replace?(0)
-    r.record("listAppeared", ProbeRunLoop.run(until: { journal.listShown }, timeout: 0.4))
+    _ = ProbeRunLoop.run(until: { journal.listShown }, timeout: 0.4)
     settle(window)
-    record(r, "arrived", window)
     journal.add?()
-    r.record("rowsAppeared", ProbeRunLoop.run(until: { journal.rowsShown >= 2 }, timeout: 0.4))
+    _ = ProbeRunLoop.run(until: { journal.rowsShown >= 2 }, timeout: 0.4)
     settle(window)
     record(r, "after", window)
 }
