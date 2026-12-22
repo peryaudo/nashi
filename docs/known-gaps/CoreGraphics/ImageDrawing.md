@@ -12,12 +12,17 @@
 
 ## Behavior no golden decides
 
+Open, not verified against the oracle: the probes of this `fix` item are a closed
+set (ADR-0276). The inputs that would settle each point are under "Not probed" in
+the spec memo.
+
 - `.low` and `.medium` under scaling are drawn with the filter of `.default`
   and `.high`. The goldens record them at equal size only.
 - Interpolated reduction: the filter is the one `UIKit/UIImageView` Q13 shows
   through layer rendering at the default quality. No golden records it for
   `draw(_:in:byTiling:)`, for another quality, under rotation or for tiles.
 - The filters clamp their taps at the edges of the image, also between tiles.
+  No golden records an interpolated seam.
 
 ## Unimplemented
 

@@ -464,13 +464,16 @@ cropped images and bitmap snapshots. The public observations above establish the
 
 Remaining questions beyond the observations above; each point names inputs that would settle it.
 
-- **The interpolation filters.** What `low` and `medium` compute when the image is scaled, what
-  `high` computes when it is reduced, and `default` reduction through `draw(_:in:byTiling:)`
-  rather than a layer. The two-pixel source of U7 and a single white pixel among black ones,
-  enlarged by 16 and reduced by 4, with `shouldInterpolate` false and true, sampled along a whole
-  row under each quality, would show each filter's shape.
-- **Taps at edges.** Whether an interpolated tile takes its neighbors across the seam. A tiled
-  two-pixel source enlarged by 16 under `default`, recorded as a whole row.
+- **The interpolation filters.** What `low` and `medium` compute when the image is scaled. Inputs:
+  a two-pixel black and white source, and one white column among black ones, each enlarged by 16 and
+  reduced by 4 with `draw(_:in:)`, under each of the five qualities with `shouldInterpolate` false
+  and true, recorded as whole rows.
+- **Reduction through a context draw.** What `default` and `high` compute with `byTiling` false and
+  true. Inputs: a 32-wide column pattern drawn at widths 8 and 11, with `shouldInterpolate` false and
+  true, plain, under a rotation by 90 degrees and tiled, recorded as whole rows.
+- **Taps at edges.** Whether an interpolated tile takes its neighbors across the seam or clamps at
+  the image edge. Input: a two-pixel black and white tile enlarged by 16 under `default` with
+  `byTiling: true`, recorded as a whole row.
 - **Edges.** The coverage of an image's outer edge at fractional positions and under rotation, the pixel
   chosen on a boundary between source pixels, seams between tiles, and the effect of
   `setShouldAntialias(_:)`. `G1` enlarged by 8 at x offsets of 1/8, recorded as whole rows.
