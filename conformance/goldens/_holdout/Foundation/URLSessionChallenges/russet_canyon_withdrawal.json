@@ -1,0 +1,83 @@
+{
+  "probe": "Foundation/URLSessionChallenges/russet_canyon_withdrawal",
+  "records": [
+    {
+      "key": "protocolSide.asked",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "protocolSide.didCancelSent",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "protocolSide.stateWhileHeld",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "protocolSide.senderCallsWhileHeld",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "protocolSide.delegate",
+      "kind": "value",
+      "value": ["session-delegate sessionMethod onDelegateQueue=false"]
+    },
+    {
+      "key": "protocolSide.sender",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "protocolSide.completion",
+      "kind": "value",
+      "value": "NSURLErrorDomain -999"
+    },
+    {
+      "key": "protocolSide.bytes",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "callerSide.asked",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "callerSide.stateWhileHeld",
+      "kind": "value",
+      "value": 3
+    },
+    {
+      "key": "callerSide.senderCallsWhileHeld",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "callerSide.delegate",
+      "kind": "value",
+      "value": ["session-delegate taskMethod onDelegateQueue=false"]
+    },
+    {
+      "key": "callerSide.sender",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "callerSide.completion",
+      "kind": "value",
+      "value": "NSURLErrorDomain -999"
+    },
+    {
+      "key": "callerSide.bytes",
+      "kind": "value",
+      "value": 0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "3d3fbbb9c94a8fb7c8f0169a1f6de3c81cb9cb8444b525d6b2d9a3f88cd31138"
+}

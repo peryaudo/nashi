@@ -1,0 +1,88 @@
+{
+  "probe": "Foundation/URLSessionChallenges/session_method_answers",
+  "records": [
+    {
+      "key": "useValue.delegate",
+      "kind": "value",
+      "value": ["session-delegate sessionMethod onDelegateQueue=false"]
+    },
+    {
+      "key": "useValue.sender",
+      "kind": "value",
+      "value": ["use user=delegate isDelegateInstance=false isProposedInstance=false sameChallenge=true onClientThread=true"]
+    },
+    {
+      "key": "useValue.completion",
+      "kind": "value",
+      "value": "success"
+    },
+    {
+      "key": "useValue.bytes",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "useNone.delegate",
+      "kind": "value",
+      "value": ["session-delegate sessionMethod onDelegateQueue=false"]
+    },
+    {
+      "key": "useNone.sender",
+      "kind": "value",
+      "value": ["performDefaultHandling user=nil sameChallenge=true onClientThread=true"]
+    },
+    {
+      "key": "useNone.completion",
+      "kind": "value",
+      "value": "success"
+    },
+    {
+      "key": "useNone.bytes",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "byDefault.delegate",
+      "kind": "value",
+      "value": ["session-delegate sessionMethod onDelegateQueue=false"]
+    },
+    {
+      "key": "byDefault.sender",
+      "kind": "value",
+      "value": ["performDefaultHandling user=nil sameChallenge=true onClientThread=true"]
+    },
+    {
+      "key": "byDefault.completion",
+      "kind": "value",
+      "value": "success"
+    },
+    {
+      "key": "byDefault.bytes",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "rejected.delegate",
+      "kind": "value",
+      "value": ["session-delegate sessionMethod onDelegateQueue=false"]
+    },
+    {
+      "key": "rejected.sender",
+      "kind": "value",
+      "value": ["performDefaultHandling user=nil sameChallenge=true onClientThread=true"]
+    },
+    {
+      "key": "rejected.completion",
+      "kind": "value",
+      "value": "success"
+    },
+    {
+      "key": "rejected.bytes",
+      "kind": "value",
+      "value": 2
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "86b3248f6a7ddf4ecbc99860fc268e18ae82a496b0e6f35f49278991f187c050"
+}

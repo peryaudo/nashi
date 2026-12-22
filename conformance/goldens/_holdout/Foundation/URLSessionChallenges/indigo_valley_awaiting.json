@@ -1,0 +1,88 @@
+{
+  "probe": "Foundation/URLSessionChallenges/indigo_valley_awaiting",
+  "records": [
+    {
+      "key": "digestUse.delegate",
+      "kind": "value",
+      "value": ["session-delegate asyncTaskMethod"]
+    },
+    {
+      "key": "digestUse.sender",
+      "kind": "value",
+      "value": ["use user=courier isDelegateInstance=false isProposedInstance=false sameChallenge=true onClientThread=true"]
+    },
+    {
+      "key": "digestUse.completion",
+      "kind": "value",
+      "value": "success"
+    },
+    {
+      "key": "digestUse.bytes",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "negotiateNone.delegate",
+      "kind": "value",
+      "value": ["session-delegate asyncSessionMethod"]
+    },
+    {
+      "key": "negotiateNone.sender",
+      "kind": "value",
+      "value": ["performDefaultHandling user=nil sameChallenge=true onClientThread=true"]
+    },
+    {
+      "key": "negotiateNone.completion",
+      "kind": "value",
+      "value": "success"
+    },
+    {
+      "key": "negotiateNone.bytes",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "formCancel.delegate",
+      "kind": "value",
+      "value": ["session-delegate asyncTaskMethod"]
+    },
+    {
+      "key": "formCancel.sender",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "formCancel.completion",
+      "kind": "value",
+      "value": "NSURLErrorDomain -999"
+    },
+    {
+      "key": "formCancel.bytes",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "trustDefault.delegate",
+      "kind": "value",
+      "value": ["session-delegate asyncSessionMethod"]
+    },
+    {
+      "key": "trustDefault.sender",
+      "kind": "value",
+      "value": ["performDefaultHandling user=nil sameChallenge=true onClientThread=true"]
+    },
+    {
+      "key": "trustDefault.completion",
+      "kind": "value",
+      "value": "success"
+    },
+    {
+      "key": "trustDefault.bytes",
+      "kind": "value",
+      "value": 2
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "15d8950d155b0f23331f4cb45a0d2c3e7776480481ea9fb46aca475acad2571a"
+}

@@ -1,0 +1,88 @@
+{
+  "probe": "Foundation/URLSessionChallenges/data_for_delegate_argument",
+  "records": [
+    {
+      "key": "bothBasic.delegate",
+      "kind": "value",
+      "value": ["task-delegate taskMethod onDelegateQueue=false"]
+    },
+    {
+      "key": "bothBasic.sender",
+      "kind": "value",
+      "value": ["use user=delegate isDelegateInstance=false isProposedInstance=false sameChallenge=true onClientThread=true"]
+    },
+    {
+      "key": "bothBasic.completion",
+      "kind": "value",
+      "value": "success"
+    },
+    {
+      "key": "bothBasic.bytes",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "bothNtlm.delegate",
+      "kind": "value",
+      "value": ["task-delegate sessionMethod onDelegateQueue=false"]
+    },
+    {
+      "key": "bothNtlm.sender",
+      "kind": "value",
+      "value": ["use user=delegate isDelegateInstance=false isProposedInstance=false sameChallenge=true onClientThread=true"]
+    },
+    {
+      "key": "bothNtlm.completion",
+      "kind": "value",
+      "value": "success"
+    },
+    {
+      "key": "bothNtlm.bytes",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "sessionArgumentBasic.delegate",
+      "kind": "value",
+      "value": ["session-delegate taskMethod onDelegateQueue=false"]
+    },
+    {
+      "key": "sessionArgumentBasic.sender",
+      "kind": "value",
+      "value": ["use user=delegate isDelegateInstance=false isProposedInstance=false sameChallenge=true onClientThread=true"]
+    },
+    {
+      "key": "sessionArgumentBasic.completion",
+      "kind": "value",
+      "value": "success"
+    },
+    {
+      "key": "sessionArgumentBasic.bytes",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "taskArgumentNtlm.delegate",
+      "kind": "value",
+      "value": ["session-delegate sessionMethod onDelegateQueue=false"]
+    },
+    {
+      "key": "taskArgumentNtlm.sender",
+      "kind": "value",
+      "value": ["use user=delegate isDelegateInstance=false isProposedInstance=false sameChallenge=true onClientThread=true"]
+    },
+    {
+      "key": "taskArgumentNtlm.completion",
+      "kind": "value",
+      "value": "success"
+    },
+    {
+      "key": "taskArgumentNtlm.bytes",
+      "kind": "value",
+      "value": 2
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "332f6fe21fb3598b28614e04c9b46d49db24ba9406fd52374b331af3142af2df"
+}

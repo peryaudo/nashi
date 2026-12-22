@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/URLSessionChallenges/session_method_cancel",
+  "records": [
+    {
+      "key": "cancelled.delegate",
+      "kind": "value",
+      "value": ["session-delegate sessionMethod onDelegateQueue=false"]
+    },
+    {
+      "key": "cancelled.sender",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "cancelled.completion",
+      "kind": "value",
+      "value": "NSURLErrorDomain -999"
+    },
+    {
+      "key": "cancelled.bytes",
+      "kind": "value",
+      "value": 0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a31ee42d966e49836d66dfde3a4e609df8ce1508d00770fd8ab7573371eddda9"
+}

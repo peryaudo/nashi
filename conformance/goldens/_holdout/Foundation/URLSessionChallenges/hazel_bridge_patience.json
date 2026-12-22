@@ -1,0 +1,73 @@
+{
+  "probe": "Foundation/URLSessionChallenges/hazel_bridge_patience",
+  "records": [
+    {
+      "key": "digestLater.asked",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "digestLater.stateWhileHeld",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "digestLater.senderCallsWhileHeld",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "digestLater.delegate",
+      "kind": "value",
+      "value": ["session-delegate taskMethod onDelegateQueue=false"]
+    },
+    {
+      "key": "digestLater.sender",
+      "kind": "value",
+      "value": ["performDefaultHandling user=nil sameChallenge=true onClientThread=true"]
+    },
+    {
+      "key": "digestLater.completion",
+      "kind": "value",
+      "value": "success"
+    },
+    {
+      "key": "digestLater.bytes",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "negotiateAgain.delegate",
+      "kind": "value",
+      "value": ["session-delegate sessionMethod onDelegateQueue=false", "session-delegate sessionMethod onDelegateQueue=false"]
+    },
+    {
+      "key": "negotiateAgain.sender",
+      "kind": "value",
+      "value": ["use user=courier isDelegateInstance=false isProposedInstance=false sameChallenge=true onClientThread=true", "use user=courier isDelegateInstance=false isProposedInstance=false sameChallenge=true onClientThread=true"]
+    },
+    {
+      "key": "negotiateAgain.completion",
+      "kind": "value",
+      "value": "success"
+    },
+    {
+      "key": "negotiateAgain.bytes",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "proposedUsers",
+      "kind": "value",
+      "value": ["nil", "nil"]
+    },
+    {
+      "key": "failureCounts",
+      "kind": "value",
+      "value": [3, 4]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "468737d3ae3b41a7ecc53d942ee507b7756d33ac08690c58a81df2af16079b39"
+}

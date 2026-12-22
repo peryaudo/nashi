@@ -1,0 +1,218 @@
+{
+  "probe": "Foundation/URLSessionChallenges/given_challenge_without_proposed",
+  "records": [
+    {
+      "key": "bare.delegate",
+      "kind": "value",
+      "value": ["session-delegate taskMethod onDelegateQueue=false"]
+    },
+    {
+      "key": "bare.sender",
+      "kind": "value",
+      "value": ["use user=delegate isDelegateInstance=false isProposedInstance=false sameChallenge=true onClientThread=true"]
+    },
+    {
+      "key": "bare.completion",
+      "kind": "value",
+      "value": "success"
+    },
+    {
+      "key": "bare.bytes",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "bare.sameChallenge",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "bare.spaceEqual",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "bare.spaceSameInstance",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "bare.spaceHost",
+      "kind": "value",
+      "value": "fixture.invalid"
+    },
+    {
+      "key": "bare.spaceRealm",
+      "kind": "value",
+      "value": "gate"
+    },
+    {
+      "key": "bare.spaceMethod",
+      "kind": "value",
+      "value": "NSURLAuthenticationMethodHTTPBasic"
+    },
+    {
+      "key": "bare.proposedUser",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "bare.proposedPassword",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "bare.proposedSameInstance",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "bare.failures",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "bare.responseStatus",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "bare.responseSameInstance",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "bare.errorDomain",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "bare.errorCode",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "bare.senderIsNil",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "bare.senderIsProtocolObject",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "bare.senderIsProbeClass",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "bareSession.delegate",
+      "kind": "value",
+      "value": ["session-delegate sessionMethod onDelegateQueue=false"]
+    },
+    {
+      "key": "bareSession.sender",
+      "kind": "value",
+      "value": ["use user=delegate isDelegateInstance=false isProposedInstance=false sameChallenge=true onClientThread=true"]
+    },
+    {
+      "key": "bareSession.completion",
+      "kind": "value",
+      "value": "success"
+    },
+    {
+      "key": "bareSession.bytes",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "bareSession.sameChallenge",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "bareSession.spaceEqual",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "bareSession.spaceSameInstance",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "bareSession.spaceHost",
+      "kind": "value",
+      "value": "fixture.invalid"
+    },
+    {
+      "key": "bareSession.spaceRealm",
+      "kind": "value",
+      "value": "gate"
+    },
+    {
+      "key": "bareSession.spaceMethod",
+      "kind": "value",
+      "value": "NSURLAuthenticationMethodServerTrust"
+    },
+    {
+      "key": "bareSession.proposedUser",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "bareSession.proposedPassword",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "bareSession.proposedSameInstance",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "bareSession.failures",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "bareSession.responseStatus",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "bareSession.responseSameInstance",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "bareSession.errorDomain",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "bareSession.errorCode",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "bareSession.senderIsNil",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "bareSession.senderIsProtocolObject",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "bareSession.senderIsProbeClass",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "65df6e2ccf77e2a3d92e04af04924ea0a4af934b7114d23bf943fe5a9895115e"
+}

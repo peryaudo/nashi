@@ -1,0 +1,73 @@
+{
+  "probe": "Foundation/URLSessionChallenges/second_challenge_after_answer",
+  "records": [
+    {
+      "key": "useTwice.delegate",
+      "kind": "value",
+      "value": ["session-delegate taskMethod onDelegateQueue=false", "session-delegate taskMethod onDelegateQueue=false"]
+    },
+    {
+      "key": "useTwice.sender",
+      "kind": "value",
+      "value": ["use user=delegate isDelegateInstance=false isProposedInstance=false sameChallenge=true onClientThread=true", "use user=delegate isDelegateInstance=false isProposedInstance=false sameChallenge=true onClientThread=true"]
+    },
+    {
+      "key": "useTwice.completion",
+      "kind": "value",
+      "value": "success"
+    },
+    {
+      "key": "useTwice.bytes",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "proposedUsers",
+      "kind": "value",
+      "value": ["nil", "nil"]
+    },
+    {
+      "key": "failureCounts",
+      "kind": "value",
+      "value": [1, 2]
+    },
+    {
+      "key": "challengesSent",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "offeredTwice.delegate",
+      "kind": "value",
+      "value": ["session-delegate taskMethod onDelegateQueue=false", "session-delegate taskMethod onDelegateQueue=false"]
+    },
+    {
+      "key": "offeredTwice.sender",
+      "kind": "value",
+      "value": ["use user=delegate isDelegateInstance=false isProposedInstance=false sameChallenge=true onClientThread=true", "use user=delegate isDelegateInstance=false isProposedInstance=false sameChallenge=true onClientThread=true"]
+    },
+    {
+      "key": "offeredTwice.completion",
+      "kind": "value",
+      "value": "success"
+    },
+    {
+      "key": "offeredTwice.bytes",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "offeredProposedUsers",
+      "kind": "value",
+      "value": ["offered-user", "offered-user"]
+    },
+    {
+      "key": "offeredFailureCounts",
+      "kind": "value",
+      "value": [1, 2]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "dd4643979c91a9d81092f24db0438f1ea027850bbc0b5f3554ecaa89d6588fb0"
+}

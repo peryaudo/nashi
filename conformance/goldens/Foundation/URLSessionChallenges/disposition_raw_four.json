@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/URLSessionChallenges/disposition_raw_four",
+  "records": [
+    {
+      "key": "odd.delegate",
+      "kind": "value",
+      "value": ["session-delegate taskMethod onDelegateQueue=false"]
+    },
+    {
+      "key": "odd.sender",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "odd.completion",
+      "kind": "value",
+      "value": "success"
+    },
+    {
+      "key": "odd.bytes",
+      "kind": "value",
+      "value": 2
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "900db7d816618860a5bdeeef3c3d1ab95077a8be47048f554114ecc915c23396"
+}

@@ -1,0 +1,88 @@
+{
+  "probe": "Foundation/URLSessionChallenges/quiet_orchard_absent",
+  "records": [
+    {
+      "key": "digestNone.delegate",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "digestNone.sender",
+      "kind": "value",
+      "value": ["use user=spare-pass isDelegateInstance=false isProposedInstance=false sameChallenge=true onClientThread=true"]
+    },
+    {
+      "key": "digestNone.completion",
+      "kind": "value",
+      "value": "success"
+    },
+    {
+      "key": "digestNone.bytes",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "ntlmPlain.delegate",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "ntlmPlain.sender",
+      "kind": "value",
+      "value": ["use user=spare-pass isDelegateInstance=false isProposedInstance=false sameChallenge=true onClientThread=true"]
+    },
+    {
+      "key": "ntlmPlain.completion",
+      "kind": "value",
+      "value": "success"
+    },
+    {
+      "key": "ntlmPlain.bytes",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "formSessionOnly.delegate",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "formSessionOnly.sender",
+      "kind": "value",
+      "value": ["use user=spare-pass isDelegateInstance=false isProposedInstance=false sameChallenge=true onClientThread=true"]
+    },
+    {
+      "key": "formSessionOnly.completion",
+      "kind": "value",
+      "value": "success"
+    },
+    {
+      "key": "formSessionOnly.bytes",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "negotiateHandler.delegate",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "negotiateHandler.sender",
+      "kind": "value",
+      "value": ["performDefaultHandling user=nil sameChallenge=true onClientThread=true"]
+    },
+    {
+      "key": "negotiateHandler.completion",
+      "kind": "value",
+      "value": "success"
+    },
+    {
+      "key": "negotiateHandler.bytes",
+      "kind": "value",
+      "value": 2
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "fb5388ea1c620de521b0549009165bef01095e89ee4eb6c4733fdd1661858c0c"
+}

@@ -1,0 +1,68 @@
+{
+  "probe": "Foundation/URLSessionChallenges/copper_river_refusal",
+  "records": [
+    {
+      "key": "digestCancel.delegate",
+      "kind": "value",
+      "value": ["session-delegate taskMethod onDelegateQueue=false"]
+    },
+    {
+      "key": "digestCancel.sender",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "digestCancel.completion",
+      "kind": "value",
+      "value": "NSURLErrorDomain -999"
+    },
+    {
+      "key": "digestCancel.bytes",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "negotiateCancel.delegate",
+      "kind": "value",
+      "value": ["session-delegate sessionMethod onDelegateQueue=false"]
+    },
+    {
+      "key": "negotiateCancel.sender",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "negotiateCancel.completion",
+      "kind": "value",
+      "value": "NSURLErrorDomain -999"
+    },
+    {
+      "key": "negotiateCancel.bytes",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "formReject.delegate",
+      "kind": "value",
+      "value": ["session-delegate taskMethod onDelegateQueue=false"]
+    },
+    {
+      "key": "formReject.sender",
+      "kind": "value",
+      "value": ["performDefaultHandling user=nil sameChallenge=true onClientThread=true"]
+    },
+    {
+      "key": "formReject.completion",
+      "kind": "value",
+      "value": "success"
+    },
+    {
+      "key": "formReject.bytes",
+      "kind": "value",
+      "value": 2
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c5c0d50b3de25509482ea516b747532ebc6af6d2a2ca08fc189ba3b527d822a9"
+}

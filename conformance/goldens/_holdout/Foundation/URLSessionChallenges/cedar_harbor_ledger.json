@@ -1,0 +1,218 @@
+{
+  "probe": "Foundation/URLSessionChallenges/cedar_harbor_ledger",
+  "records": [
+    {
+      "key": "form.delegate",
+      "kind": "value",
+      "value": ["session-delegate taskMethod onDelegateQueue=false"]
+    },
+    {
+      "key": "form.sender",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "form.completion",
+      "kind": "value",
+      "value": "success"
+    },
+    {
+      "key": "form.bytes",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "form.sameChallenge",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "form.spaceEqual",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "form.spaceSameInstance",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "form.spaceHost",
+      "kind": "value",
+      "value": "fixture.invalid"
+    },
+    {
+      "key": "form.spaceRealm",
+      "kind": "value",
+      "value": "gate"
+    },
+    {
+      "key": "form.spaceMethod",
+      "kind": "value",
+      "value": "NSURLAuthenticationMethodHTMLForm"
+    },
+    {
+      "key": "form.proposedUser",
+      "kind": "value",
+      "value": "spare-pass"
+    },
+    {
+      "key": "form.proposedPassword",
+      "kind": "value",
+      "value": "offered"
+    },
+    {
+      "key": "form.proposedSameInstance",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "form.failures",
+      "kind": "value",
+      "value": 5
+    },
+    {
+      "key": "form.responseStatus",
+      "kind": "value",
+      "value": 401
+    },
+    {
+      "key": "form.responseSameInstance",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "form.errorDomain",
+      "kind": "value",
+      "value": "ChallengeFixtureError"
+    },
+    {
+      "key": "form.errorCode",
+      "kind": "value",
+      "value": 7
+    },
+    {
+      "key": "form.senderIsNil",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "form.senderIsProtocolObject",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "form.senderIsProbeClass",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "certificate.delegate",
+      "kind": "value",
+      "value": ["session-delegate sessionMethod onDelegateQueue=false"]
+    },
+    {
+      "key": "certificate.sender",
+      "kind": "value",
+      "value": ["use user=courier isDelegateInstance=false isProposedInstance=false sameChallenge=true onClientThread=true"]
+    },
+    {
+      "key": "certificate.completion",
+      "kind": "value",
+      "value": "success"
+    },
+    {
+      "key": "certificate.bytes",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "certificate.sameChallenge",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "certificate.spaceEqual",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "certificate.spaceSameInstance",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "certificate.spaceHost",
+      "kind": "value",
+      "value": "fixture.invalid"
+    },
+    {
+      "key": "certificate.spaceRealm",
+      "kind": "value",
+      "value": "gate"
+    },
+    {
+      "key": "certificate.spaceMethod",
+      "kind": "value",
+      "value": "NSURLAuthenticationMethodClientCertificate"
+    },
+    {
+      "key": "certificate.proposedUser",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "certificate.proposedPassword",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "certificate.proposedSameInstance",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "certificate.failures",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "certificate.responseStatus",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "certificate.responseSameInstance",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "certificate.errorDomain",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "certificate.errorCode",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "certificate.senderIsNil",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "certificate.senderIsProtocolObject",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "certificate.senderIsProbeClass",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f4898e8f075044e0dee6ac53a1b61eefd44fbc38fc73b8fd31086d1651a02a25"
+}

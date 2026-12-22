@@ -1,0 +1,128 @@
+{
+  "probe": "Foundation/URLSessionChallenges/task_delegate_with_session_method",
+  "records": [
+    {
+      "key": "bothBasic.delegate",
+      "kind": "value",
+      "value": ["session-delegate taskMethod onDelegateQueue=false"]
+    },
+    {
+      "key": "bothBasic.sender",
+      "kind": "value",
+      "value": ["use user=delegate isDelegateInstance=false isProposedInstance=false sameChallenge=true onClientThread=true"]
+    },
+    {
+      "key": "bothBasic.completion",
+      "kind": "value",
+      "value": "success"
+    },
+    {
+      "key": "bothBasic.bytes",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "bothNtlm.delegate",
+      "kind": "value",
+      "value": ["task-delegate sessionMethod onDelegateQueue=false"]
+    },
+    {
+      "key": "bothNtlm.sender",
+      "kind": "value",
+      "value": ["use user=delegate isDelegateInstance=false isProposedInstance=false sameChallenge=true onClientThread=true"]
+    },
+    {
+      "key": "bothNtlm.completion",
+      "kind": "value",
+      "value": "success"
+    },
+    {
+      "key": "bothNtlm.bytes",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "sessionOnlyBasic.delegate",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "sessionOnlyBasic.sender",
+      "kind": "value",
+      "value": ["performDefaultHandling user=nil sameChallenge=true onClientThread=true"]
+    },
+    {
+      "key": "sessionOnlyBasic.completion",
+      "kind": "value",
+      "value": "success"
+    },
+    {
+      "key": "sessionOnlyBasic.bytes",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "sessionOnlyNtlm.delegate",
+      "kind": "value",
+      "value": ["task-delegate sessionMethod onDelegateQueue=false"]
+    },
+    {
+      "key": "sessionOnlyNtlm.sender",
+      "kind": "value",
+      "value": ["use user=delegate isDelegateInstance=false isProposedInstance=false sameChallenge=true onClientThread=true"]
+    },
+    {
+      "key": "sessionOnlyNtlm.completion",
+      "kind": "value",
+      "value": "success"
+    },
+    {
+      "key": "sessionOnlyNtlm.bytes",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "taskOnlyBasic.delegate",
+      "kind": "value",
+      "value": ["session-delegate taskMethod onDelegateQueue=false"]
+    },
+    {
+      "key": "taskOnlyBasic.sender",
+      "kind": "value",
+      "value": ["use user=delegate isDelegateInstance=false isProposedInstance=false sameChallenge=true onClientThread=true"]
+    },
+    {
+      "key": "taskOnlyBasic.completion",
+      "kind": "value",
+      "value": "success"
+    },
+    {
+      "key": "taskOnlyBasic.bytes",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "taskOnlyNtlm.delegate",
+      "kind": "value",
+      "value": ["task-delegate sessionMethod onDelegateQueue=false"]
+    },
+    {
+      "key": "taskOnlyNtlm.sender",
+      "kind": "value",
+      "value": ["use user=delegate isDelegateInstance=false isProposedInstance=false sameChallenge=true onClientThread=true"]
+    },
+    {
+      "key": "taskOnlyNtlm.completion",
+      "kind": "value",
+      "value": "success"
+    },
+    {
+      "key": "taskOnlyNtlm.bytes",
+      "kind": "value",
+      "value": 2
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d18cfa876d4a4a6683fffed706b776b96899c6bfb584c40967a921b34dfd18c6"
+}

@@ -1,0 +1,48 @@
+{
+  "probe": "Foundation/URLSessionChallenges/default_handling_without_proposed",
+  "records": [
+    {
+      "key": "nilAnswer.delegate",
+      "kind": "value",
+      "value": ["session-delegate taskMethod onDelegateQueue=false"]
+    },
+    {
+      "key": "nilAnswer.sender",
+      "kind": "value",
+      "value": ["performDefaultHandling user=nil sameChallenge=true onClientThread=true"]
+    },
+    {
+      "key": "nilAnswer.completion",
+      "kind": "value",
+      "value": "success"
+    },
+    {
+      "key": "nilAnswer.bytes",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "credentialAnswer.delegate",
+      "kind": "value",
+      "value": ["session-delegate taskMethod onDelegateQueue=false"]
+    },
+    {
+      "key": "credentialAnswer.sender",
+      "kind": "value",
+      "value": ["performDefaultHandling user=nil sameChallenge=true onClientThread=true"]
+    },
+    {
+      "key": "credentialAnswer.completion",
+      "kind": "value",
+      "value": "success"
+    },
+    {
+      "key": "credentialAnswer.bytes",
+      "kind": "value",
+      "value": 2
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d555d56cd04861bdb1cda2356146914ea5d5a6d2aa816a343e9e9beb30bcc1ea"
+}

@@ -1,0 +1,108 @@
+{
+  "probe": "Foundation/URLSessionChallenges/deliver_task_only_session_methods",
+  "records": [
+    {
+      "key": "ntlm.delegate",
+      "kind": "value",
+      "value": ["session-delegate taskMethod onDelegateQueue=false"]
+    },
+    {
+      "key": "ntlm.sender",
+      "kind": "value",
+      "value": ["use user=delegate isDelegateInstance=false isProposedInstance=false sameChallenge=true onClientThread=true"]
+    },
+    {
+      "key": "ntlm.completion",
+      "kind": "value",
+      "value": "success"
+    },
+    {
+      "key": "ntlm.bytes",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "negotiate.delegate",
+      "kind": "value",
+      "value": ["session-delegate taskMethod onDelegateQueue=false"]
+    },
+    {
+      "key": "negotiate.sender",
+      "kind": "value",
+      "value": ["use user=delegate isDelegateInstance=false isProposedInstance=false sameChallenge=true onClientThread=true"]
+    },
+    {
+      "key": "negotiate.completion",
+      "kind": "value",
+      "value": "success"
+    },
+    {
+      "key": "negotiate.bytes",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "certificate.delegate",
+      "kind": "value",
+      "value": ["session-delegate taskMethod onDelegateQueue=false"]
+    },
+    {
+      "key": "certificate.sender",
+      "kind": "value",
+      "value": ["use user=delegate isDelegateInstance=false isProposedInstance=false sameChallenge=true onClientThread=true"]
+    },
+    {
+      "key": "certificate.completion",
+      "kind": "value",
+      "value": "success"
+    },
+    {
+      "key": "certificate.bytes",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "trust.delegate",
+      "kind": "value",
+      "value": ["session-delegate taskMethod onDelegateQueue=false"]
+    },
+    {
+      "key": "trust.sender",
+      "kind": "value",
+      "value": ["use user=delegate isDelegateInstance=false isProposedInstance=false sameChallenge=true onClientThread=true"]
+    },
+    {
+      "key": "trust.completion",
+      "kind": "value",
+      "value": "success"
+    },
+    {
+      "key": "trust.bytes",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "proxy.delegate",
+      "kind": "value",
+      "value": ["session-delegate taskMethod onDelegateQueue=false"]
+    },
+    {
+      "key": "proxy.sender",
+      "kind": "value",
+      "value": ["use user=delegate isDelegateInstance=false isProposedInstance=false sameChallenge=true onClientThread=true"]
+    },
+    {
+      "key": "proxy.completion",
+      "kind": "value",
+      "value": "success"
+    },
+    {
+      "key": "proxy.bytes",
+      "kind": "value",
+      "value": 2
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b02f448a1cc1286932e64057b636a9046757a0f903978878bd7ac5ba32a5cd1c"
+}

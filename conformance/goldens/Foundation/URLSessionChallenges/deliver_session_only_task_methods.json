@@ -1,0 +1,108 @@
+{
+  "probe": "Foundation/URLSessionChallenges/deliver_session_only_task_methods",
+  "records": [
+    {
+      "key": "basic.delegate",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "basic.sender",
+      "kind": "value",
+      "value": ["performDefaultHandling user=nil sameChallenge=true onClientThread=true"]
+    },
+    {
+      "key": "basic.completion",
+      "kind": "value",
+      "value": "success"
+    },
+    {
+      "key": "basic.bytes",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "digest.delegate",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "digest.sender",
+      "kind": "value",
+      "value": ["performDefaultHandling user=nil sameChallenge=true onClientThread=true"]
+    },
+    {
+      "key": "digest.completion",
+      "kind": "value",
+      "value": "success"
+    },
+    {
+      "key": "digest.bytes",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "form.delegate",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "form.sender",
+      "kind": "value",
+      "value": ["performDefaultHandling user=nil sameChallenge=true onClientThread=true"]
+    },
+    {
+      "key": "form.completion",
+      "kind": "value",
+      "value": "success"
+    },
+    {
+      "key": "form.bytes",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "fallback.delegate",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "fallback.sender",
+      "kind": "value",
+      "value": ["performDefaultHandling user=nil sameChallenge=true onClientThread=true"]
+    },
+    {
+      "key": "fallback.completion",
+      "kind": "value",
+      "value": "success"
+    },
+    {
+      "key": "fallback.bytes",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "custom.delegate",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "custom.sender",
+      "kind": "value",
+      "value": ["performDefaultHandling user=nil sameChallenge=true onClientThread=true"]
+    },
+    {
+      "key": "custom.completion",
+      "kind": "value",
+      "value": "success"
+    },
+    {
+      "key": "custom.bytes",
+      "kind": "value",
+      "value": 2
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "fd26eec14f9a3b121fae217d664c28590cbe2170c152f7c1c297d755db264a1f"
+}

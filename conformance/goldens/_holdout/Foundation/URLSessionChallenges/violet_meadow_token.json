@@ -1,0 +1,68 @@
+{
+  "probe": "Foundation/URLSessionChallenges/violet_meadow_token",
+  "records": [
+    {
+      "key": "ntlmUse.delegate",
+      "kind": "value",
+      "value": ["session-delegate sessionMethod onDelegateQueue=false"]
+    },
+    {
+      "key": "ntlmUse.sender",
+      "kind": "value",
+      "value": ["use user=courier isDelegateInstance=false isProposedInstance=false sameChallenge=true onClientThread=true"]
+    },
+    {
+      "key": "ntlmUse.completion",
+      "kind": "value",
+      "value": "success"
+    },
+    {
+      "key": "ntlmUse.bytes",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "digestNone.delegate",
+      "kind": "value",
+      "value": ["session-delegate taskMethod onDelegateQueue=false"]
+    },
+    {
+      "key": "digestNone.sender",
+      "kind": "value",
+      "value": ["performDefaultHandling user=nil sameChallenge=true onClientThread=true"]
+    },
+    {
+      "key": "digestNone.completion",
+      "kind": "value",
+      "value": "success"
+    },
+    {
+      "key": "digestNone.bytes",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "formDefault.delegate",
+      "kind": "value",
+      "value": ["session-delegate taskMethod onDelegateQueue=false"]
+    },
+    {
+      "key": "formDefault.sender",
+      "kind": "value",
+      "value": ["use user=spare-pass isDelegateInstance=false isProposedInstance=false sameChallenge=true onClientThread=true"]
+    },
+    {
+      "key": "formDefault.completion",
+      "kind": "value",
+      "value": "success"
+    },
+    {
+      "key": "formDefault.bytes",
+      "kind": "value",
+      "value": 2
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "6279643028f2194ce3b7b7755bf2ea12b98fd54f66ac158484064ce54080e173"
+}

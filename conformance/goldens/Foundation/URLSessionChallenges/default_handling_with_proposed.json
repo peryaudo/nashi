@@ -1,0 +1,48 @@
+{
+  "probe": "Foundation/URLSessionChallenges/default_handling_with_proposed",
+  "records": [
+    {
+      "key": "nilAnswer.delegate",
+      "kind": "value",
+      "value": ["session-delegate taskMethod onDelegateQueue=false"]
+    },
+    {
+      "key": "nilAnswer.sender",
+      "kind": "value",
+      "value": ["use user=offered-user isDelegateInstance=false isProposedInstance=false sameChallenge=true onClientThread=true"]
+    },
+    {
+      "key": "nilAnswer.completion",
+      "kind": "value",
+      "value": "success"
+    },
+    {
+      "key": "nilAnswer.bytes",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "credentialAnswer.delegate",
+      "kind": "value",
+      "value": ["session-delegate taskMethod onDelegateQueue=false"]
+    },
+    {
+      "key": "credentialAnswer.sender",
+      "kind": "value",
+      "value": ["use user=offered-user isDelegateInstance=false isProposedInstance=false sameChallenge=true onClientThread=true"]
+    },
+    {
+      "key": "credentialAnswer.completion",
+      "kind": "value",
+      "value": "success"
+    },
+    {
+      "key": "credentialAnswer.bytes",
+      "kind": "value",
+      "value": 2
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f90717c8e20a115e4a0c99b69ca3481dfc50b20c4e673d0c7494a3345936a4c5"
+}

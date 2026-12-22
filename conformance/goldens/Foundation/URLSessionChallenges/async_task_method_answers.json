@@ -1,0 +1,88 @@
+{
+  "probe": "Foundation/URLSessionChallenges/async_task_method_answers",
+  "records": [
+    {
+      "key": "useValue.delegate",
+      "kind": "value",
+      "value": ["session-delegate asyncTaskMethod"]
+    },
+    {
+      "key": "useValue.sender",
+      "kind": "value",
+      "value": ["use user=delegate isDelegateInstance=false isProposedInstance=false sameChallenge=true onClientThread=true"]
+    },
+    {
+      "key": "useValue.completion",
+      "kind": "value",
+      "value": "success"
+    },
+    {
+      "key": "useValue.bytes",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "byDefault.delegate",
+      "kind": "value",
+      "value": ["session-delegate asyncTaskMethod"]
+    },
+    {
+      "key": "byDefault.sender",
+      "kind": "value",
+      "value": ["performDefaultHandling user=nil sameChallenge=true onClientThread=true"]
+    },
+    {
+      "key": "byDefault.completion",
+      "kind": "value",
+      "value": "success"
+    },
+    {
+      "key": "byDefault.bytes",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "cancelled.delegate",
+      "kind": "value",
+      "value": ["session-delegate asyncTaskMethod"]
+    },
+    {
+      "key": "cancelled.sender",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "cancelled.completion",
+      "kind": "value",
+      "value": "NSURLErrorDomain -999"
+    },
+    {
+      "key": "cancelled.bytes",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "rejected.delegate",
+      "kind": "value",
+      "value": ["session-delegate asyncTaskMethod"]
+    },
+    {
+      "key": "rejected.sender",
+      "kind": "value",
+      "value": ["performDefaultHandling user=nil sameChallenge=true onClientThread=true"]
+    },
+    {
+      "key": "rejected.completion",
+      "kind": "value",
+      "value": "success"
+    },
+    {
+      "key": "rejected.bytes",
+      "kind": "value",
+      "value": 2
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "14cf78c871ca15d008a1936a4075d37e2fe50a8222af787b8ed6f5d8bdfde172"
+}

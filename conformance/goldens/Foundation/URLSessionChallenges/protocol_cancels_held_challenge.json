@@ -1,0 +1,53 @@
+{
+  "probe": "Foundation/URLSessionChallenges/protocol_cancels_held_challenge",
+  "records": [
+    {
+      "key": "withdrawn.asked",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "withdrawn.didCancelSent",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "withdrawn.stateWhileHeld",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "withdrawn.senderCallsWhileHeld",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "withdrawn.delegate",
+      "kind": "value",
+      "value": ["session-delegate taskMethod onDelegateQueue=false"]
+    },
+    {
+      "key": "withdrawn.sender",
+      "kind": "value",
+      "value": ["use user=delegate isDelegateInstance=false isProposedInstance=false sameChallenge=true onClientThread=true"]
+    },
+    {
+      "key": "withdrawn.completion",
+      "kind": "value",
+      "value": "success"
+    },
+    {
+      "key": "withdrawn.bytes",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "delegateAskedCount",
+      "kind": "value",
+      "value": 1
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d5373f97459f94f76a2c3c7a25ac6e6ed67daa0e0873949fbb40db232d3cfcbd"
+}

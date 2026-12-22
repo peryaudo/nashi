@@ -1,0 +1,68 @@
+{
+  "probe": "Foundation/URLSessionChallenges/ochre_prairie_callback",
+  "records": [
+    {
+      "key": "digestCancel.delegate",
+      "kind": "value",
+      "value": ["session-delegate taskMethod onDelegateQueue=false"]
+    },
+    {
+      "key": "digestCancel.sender",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "digestCancel.completion",
+      "kind": "value",
+      "value": "NSURLErrorDomain -999"
+    },
+    {
+      "key": "digestCancel.bytes",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "negotiateUse.delegate",
+      "kind": "value",
+      "value": ["session-delegate sessionMethod onDelegateQueue=false"]
+    },
+    {
+      "key": "negotiateUse.sender",
+      "kind": "value",
+      "value": ["use user=courier isDelegateInstance=false isProposedInstance=false sameChallenge=true onClientThread=true"]
+    },
+    {
+      "key": "negotiateUse.completion",
+      "kind": "value",
+      "value": "success"
+    },
+    {
+      "key": "negotiateUse.bytes",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "formRejected.delegate",
+      "kind": "value",
+      "value": ["session-delegate taskMethod onDelegateQueue=false"]
+    },
+    {
+      "key": "formRejected.sender",
+      "kind": "value",
+      "value": ["performDefaultHandling user=nil sameChallenge=true onClientThread=true"]
+    },
+    {
+      "key": "formRejected.completion",
+      "kind": "value",
+      "value": "success"
+    },
+    {
+      "key": "formRejected.bytes",
+      "kind": "value",
+      "value": 2
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "89a49d1d2b1f888bb39a7f9d6529d5551bfa2d573eba06de34ce73df72c2155c"
+}

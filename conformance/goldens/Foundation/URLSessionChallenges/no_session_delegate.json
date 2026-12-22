@@ -1,0 +1,88 @@
+{
+  "probe": "Foundation/URLSessionChallenges/no_session_delegate",
+  "records": [
+    {
+      "key": "basicPlain.delegate",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "basicPlain.sender",
+      "kind": "value",
+      "value": ["performDefaultHandling user=nil sameChallenge=true onClientThread=true"]
+    },
+    {
+      "key": "basicPlain.completion",
+      "kind": "value",
+      "value": "success"
+    },
+    {
+      "key": "basicPlain.bytes",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "basicOffered.delegate",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "basicOffered.sender",
+      "kind": "value",
+      "value": ["use user=offered-user isDelegateInstance=false isProposedInstance=false sameChallenge=true onClientThread=true"]
+    },
+    {
+      "key": "basicOffered.completion",
+      "kind": "value",
+      "value": "success"
+    },
+    {
+      "key": "basicOffered.bytes",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "trustPlain.delegate",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "trustPlain.sender",
+      "kind": "value",
+      "value": ["performDefaultHandling user=nil sameChallenge=true onClientThread=true"]
+    },
+    {
+      "key": "trustPlain.completion",
+      "kind": "value",
+      "value": "success"
+    },
+    {
+      "key": "trustPlain.bytes",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "trustOffered.delegate",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "trustOffered.sender",
+      "kind": "value",
+      "value": ["use user=offered-user isDelegateInstance=false isProposedInstance=false sameChallenge=true onClientThread=true"]
+    },
+    {
+      "key": "trustOffered.completion",
+      "kind": "value",
+      "value": "success"
+    },
+    {
+      "key": "trustOffered.bytes",
+      "kind": "value",
+      "value": 0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "0a44ee964446380c33afb216bb9b72f58beeae534656e976d661782197f47f77"
+}

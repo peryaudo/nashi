@@ -1,0 +1,108 @@
+{
+  "probe": "Foundation/URLSessionChallenges/deliver_both_task_methods",
+  "records": [
+    {
+      "key": "basic.delegate",
+      "kind": "value",
+      "value": ["session-delegate taskMethod onDelegateQueue=false"]
+    },
+    {
+      "key": "basic.sender",
+      "kind": "value",
+      "value": ["use user=delegate isDelegateInstance=false isProposedInstance=false sameChallenge=true onClientThread=true"]
+    },
+    {
+      "key": "basic.completion",
+      "kind": "value",
+      "value": "success"
+    },
+    {
+      "key": "basic.bytes",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "digest.delegate",
+      "kind": "value",
+      "value": ["session-delegate taskMethod onDelegateQueue=false"]
+    },
+    {
+      "key": "digest.sender",
+      "kind": "value",
+      "value": ["use user=delegate isDelegateInstance=false isProposedInstance=false sameChallenge=true onClientThread=true"]
+    },
+    {
+      "key": "digest.completion",
+      "kind": "value",
+      "value": "success"
+    },
+    {
+      "key": "digest.bytes",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "form.delegate",
+      "kind": "value",
+      "value": ["session-delegate taskMethod onDelegateQueue=false"]
+    },
+    {
+      "key": "form.sender",
+      "kind": "value",
+      "value": ["use user=delegate isDelegateInstance=false isProposedInstance=false sameChallenge=true onClientThread=true"]
+    },
+    {
+      "key": "form.completion",
+      "kind": "value",
+      "value": "success"
+    },
+    {
+      "key": "form.bytes",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "fallback.delegate",
+      "kind": "value",
+      "value": ["session-delegate taskMethod onDelegateQueue=false"]
+    },
+    {
+      "key": "fallback.sender",
+      "kind": "value",
+      "value": ["use user=delegate isDelegateInstance=false isProposedInstance=false sameChallenge=true onClientThread=true"]
+    },
+    {
+      "key": "fallback.completion",
+      "kind": "value",
+      "value": "success"
+    },
+    {
+      "key": "fallback.bytes",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "custom.delegate",
+      "kind": "value",
+      "value": ["session-delegate taskMethod onDelegateQueue=false"]
+    },
+    {
+      "key": "custom.sender",
+      "kind": "value",
+      "value": ["use user=delegate isDelegateInstance=false isProposedInstance=false sameChallenge=true onClientThread=true"]
+    },
+    {
+      "key": "custom.completion",
+      "kind": "value",
+      "value": "success"
+    },
+    {
+      "key": "custom.bytes",
+      "kind": "value",
+      "value": 2
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "109787f90eff6bb23f346c559c3a17c6d4fd595279944f05a961a3c5f795bcc9"
+}

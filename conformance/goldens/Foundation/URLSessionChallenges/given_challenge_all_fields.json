@@ -1,0 +1,218 @@
+{
+  "probe": "Foundation/URLSessionChallenges/given_challenge_all_fields",
+  "records": [
+    {
+      "key": "full.delegate",
+      "kind": "value",
+      "value": ["session-delegate taskMethod onDelegateQueue=false"]
+    },
+    {
+      "key": "full.sender",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "full.completion",
+      "kind": "value",
+      "value": "success"
+    },
+    {
+      "key": "full.bytes",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "full.sameChallenge",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "full.spaceEqual",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "full.spaceSameInstance",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "full.spaceHost",
+      "kind": "value",
+      "value": "fixture.invalid"
+    },
+    {
+      "key": "full.spaceRealm",
+      "kind": "value",
+      "value": "gate"
+    },
+    {
+      "key": "full.spaceMethod",
+      "kind": "value",
+      "value": "NSURLAuthenticationMethodHTTPBasic"
+    },
+    {
+      "key": "full.proposedUser",
+      "kind": "value",
+      "value": "offered-user"
+    },
+    {
+      "key": "full.proposedPassword",
+      "kind": "value",
+      "value": "offered"
+    },
+    {
+      "key": "full.proposedSameInstance",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "full.failures",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "full.responseStatus",
+      "kind": "value",
+      "value": 401
+    },
+    {
+      "key": "full.responseSameInstance",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "full.errorDomain",
+      "kind": "value",
+      "value": "ChallengeFixtureError"
+    },
+    {
+      "key": "full.errorCode",
+      "kind": "value",
+      "value": 7
+    },
+    {
+      "key": "full.senderIsNil",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "full.senderIsProtocolObject",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "full.senderIsProbeClass",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "fullSession.delegate",
+      "kind": "value",
+      "value": ["session-delegate sessionMethod onDelegateQueue=false"]
+    },
+    {
+      "key": "fullSession.sender",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "fullSession.completion",
+      "kind": "value",
+      "value": "success"
+    },
+    {
+      "key": "fullSession.bytes",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "fullSession.sameChallenge",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "fullSession.spaceEqual",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "fullSession.spaceSameInstance",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "fullSession.spaceHost",
+      "kind": "value",
+      "value": "fixture.invalid"
+    },
+    {
+      "key": "fullSession.spaceRealm",
+      "kind": "value",
+      "value": "gate"
+    },
+    {
+      "key": "fullSession.spaceMethod",
+      "kind": "value",
+      "value": "NSURLAuthenticationMethodNTLM"
+    },
+    {
+      "key": "fullSession.proposedUser",
+      "kind": "value",
+      "value": "offered-user"
+    },
+    {
+      "key": "fullSession.proposedPassword",
+      "kind": "value",
+      "value": "offered"
+    },
+    {
+      "key": "fullSession.proposedSameInstance",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "fullSession.failures",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "fullSession.responseStatus",
+      "kind": "value",
+      "value": 401
+    },
+    {
+      "key": "fullSession.responseSameInstance",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "fullSession.errorDomain",
+      "kind": "value",
+      "value": "ChallengeFixtureError"
+    },
+    {
+      "key": "fullSession.errorCode",
+      "kind": "value",
+      "value": 7
+    },
+    {
+      "key": "fullSession.senderIsNil",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "fullSession.senderIsProtocolObject",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "fullSession.senderIsProbeClass",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "217b0c47e9096949503215a392cbc9198f385dce974336766e6a5b75522ad0a8"
+}

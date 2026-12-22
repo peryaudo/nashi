@@ -1,0 +1,68 @@
+{
+  "probe": "Foundation/URLSessionChallenges/handler_task_without_challenge_method",
+  "records": [
+    {
+      "key": "noDelegate.delegate",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "noDelegate.sender",
+      "kind": "value",
+      "value": ["performDefaultHandling user=nil sameChallenge=true onClientThread=true"]
+    },
+    {
+      "key": "noDelegate.completion",
+      "kind": "value",
+      "value": "success"
+    },
+    {
+      "key": "noDelegate.bytes",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "plainDelegate.delegate",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "plainDelegate.sender",
+      "kind": "value",
+      "value": ["performDefaultHandling user=nil sameChallenge=true onClientThread=true"]
+    },
+    {
+      "key": "plainDelegate.completion",
+      "kind": "value",
+      "value": "success"
+    },
+    {
+      "key": "plainDelegate.bytes",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "noDelegateTrust.delegate",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "noDelegateTrust.sender",
+      "kind": "value",
+      "value": ["use user=offered-user isDelegateInstance=false isProposedInstance=false sameChallenge=true onClientThread=true"]
+    },
+    {
+      "key": "noDelegateTrust.completion",
+      "kind": "value",
+      "value": "success"
+    },
+    {
+      "key": "noDelegateTrust.bytes",
+      "kind": "value",
+      "value": 2
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "46900ecd46875416cde2fb658250a90250d5e215fd3e529e5a9e9e80d0c9c158"
+}

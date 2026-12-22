@@ -1,0 +1,108 @@
+{
+  "probe": "Foundation/URLSessionChallenges/amber_lantern_walk",
+  "records": [
+    {
+      "key": "digestBoth.delegate",
+      "kind": "value",
+      "value": ["session-delegate taskMethod onDelegateQueue=false"]
+    },
+    {
+      "key": "digestBoth.sender",
+      "kind": "value",
+      "value": ["use user=courier isDelegateInstance=false isProposedInstance=false sameChallenge=true onClientThread=true"]
+    },
+    {
+      "key": "digestBoth.completion",
+      "kind": "value",
+      "value": "success"
+    },
+    {
+      "key": "digestBoth.bytes",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "formSessionOnly.delegate",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "formSessionOnly.sender",
+      "kind": "value",
+      "value": ["performDefaultHandling user=nil sameChallenge=true onClientThread=true"]
+    },
+    {
+      "key": "formSessionOnly.completion",
+      "kind": "value",
+      "value": "success"
+    },
+    {
+      "key": "formSessionOnly.bytes",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "negotiateTaskOnly.delegate",
+      "kind": "value",
+      "value": ["session-delegate taskMethod onDelegateQueue=false"]
+    },
+    {
+      "key": "negotiateTaskOnly.sender",
+      "kind": "value",
+      "value": ["use user=courier isDelegateInstance=false isProposedInstance=false sameChallenge=true onClientThread=true"]
+    },
+    {
+      "key": "negotiateTaskOnly.completion",
+      "kind": "value",
+      "value": "success"
+    },
+    {
+      "key": "negotiateTaskOnly.bytes",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "otherBoth.delegate",
+      "kind": "value",
+      "value": ["session-delegate taskMethod onDelegateQueue=false"]
+    },
+    {
+      "key": "otherBoth.sender",
+      "kind": "value",
+      "value": ["use user=courier isDelegateInstance=false isProposedInstance=false sameChallenge=true onClientThread=true"]
+    },
+    {
+      "key": "otherBoth.completion",
+      "kind": "value",
+      "value": "success"
+    },
+    {
+      "key": "otherBoth.bytes",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "proxySessionOnly.delegate",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "proxySessionOnly.sender",
+      "kind": "value",
+      "value": ["performDefaultHandling user=nil sameChallenge=true onClientThread=true"]
+    },
+    {
+      "key": "proxySessionOnly.completion",
+      "kind": "value",
+      "value": "success"
+    },
+    {
+      "key": "proxySessionOnly.bytes",
+      "kind": "value",
+      "value": 2
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a85716c1569674e5c309d6e1d7abbfe5e36e0199e9a9b48f96edfd0122eba018"
+}

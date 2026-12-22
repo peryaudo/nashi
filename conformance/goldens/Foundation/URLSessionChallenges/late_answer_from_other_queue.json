@@ -1,0 +1,78 @@
+{
+  "probe": "Foundation/URLSessionChallenges/late_answer_from_other_queue",
+  "records": [
+    {
+      "key": "useLater.asked",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "useLater.stateWhileHeld",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "useLater.senderCallsWhileHeld",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "useLater.delegate",
+      "kind": "value",
+      "value": ["session-delegate taskMethod onDelegateQueue=false"]
+    },
+    {
+      "key": "useLater.sender",
+      "kind": "value",
+      "value": ["use user=delegate isDelegateInstance=false isProposedInstance=false sameChallenge=true onClientThread=true"]
+    },
+    {
+      "key": "useLater.completion",
+      "kind": "value",
+      "value": "success"
+    },
+    {
+      "key": "useLater.bytes",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "defaultLater.asked",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "defaultLater.stateWhileHeld",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "defaultLater.senderCallsWhileHeld",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "defaultLater.delegate",
+      "kind": "value",
+      "value": ["session-delegate sessionMethod onDelegateQueue=false"]
+    },
+    {
+      "key": "defaultLater.sender",
+      "kind": "value",
+      "value": ["performDefaultHandling user=nil sameChallenge=true onClientThread=true"]
+    },
+    {
+      "key": "defaultLater.completion",
+      "kind": "value",
+      "value": "success"
+    },
+    {
+      "key": "defaultLater.bytes",
+      "kind": "value",
+      "value": 2
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "711c2c917ac14ee5a3e2113446641fe0207da9f2b3310301718b7bc90395c75f"
+}

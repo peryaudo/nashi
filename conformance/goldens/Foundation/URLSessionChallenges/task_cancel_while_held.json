@@ -1,0 +1,48 @@
+{
+  "probe": "Foundation/URLSessionChallenges/task_cancel_while_held",
+  "records": [
+    {
+      "key": "abandoned.asked",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "abandoned.stateWhileHeld",
+      "kind": "value",
+      "value": 3
+    },
+    {
+      "key": "abandoned.senderCallsWhileHeld",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "abandoned.delegate",
+      "kind": "value",
+      "value": ["session-delegate taskMethod onDelegateQueue=false"]
+    },
+    {
+      "key": "abandoned.sender",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "abandoned.completion",
+      "kind": "value",
+      "value": "NSURLErrorDomain -999"
+    },
+    {
+      "key": "abandoned.bytes",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "delegateAskedCount",
+      "kind": "value",
+      "value": 1
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b07e299ae0690e5159d322b7b7ff557b5c60bdfa071536a104a40b5e4e81114b"
+}

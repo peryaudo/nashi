@@ -1,0 +1,88 @@
+{
+  "probe": "Foundation/URLSessionChallenges/async_method_selection",
+  "records": [
+    {
+      "key": "nilTask.delegate",
+      "kind": "value",
+      "value": ["session-delegate asyncTaskMethod"]
+    },
+    {
+      "key": "nilTask.sender",
+      "kind": "value",
+      "value": ["performDefaultHandling user=nil sameChallenge=true onClientThread=true"]
+    },
+    {
+      "key": "nilTask.completion",
+      "kind": "value",
+      "value": "success"
+    },
+    {
+      "key": "nilTask.bytes",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "taskFallback.delegate",
+      "kind": "value",
+      "value": ["session-delegate asyncTaskMethod"]
+    },
+    {
+      "key": "taskFallback.sender",
+      "kind": "value",
+      "value": ["use user=delegate isDelegateInstance=false isProposedInstance=false sameChallenge=true onClientThread=true"]
+    },
+    {
+      "key": "taskFallback.completion",
+      "kind": "value",
+      "value": "success"
+    },
+    {
+      "key": "taskFallback.bytes",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "sessionWrongLevel.delegate",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "sessionWrongLevel.sender",
+      "kind": "value",
+      "value": ["performDefaultHandling user=nil sameChallenge=true onClientThread=true"]
+    },
+    {
+      "key": "sessionWrongLevel.completion",
+      "kind": "value",
+      "value": "success"
+    },
+    {
+      "key": "sessionWrongLevel.bytes",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "nilSession.delegate",
+      "kind": "value",
+      "value": ["session-delegate asyncSessionMethod"]
+    },
+    {
+      "key": "nilSession.sender",
+      "kind": "value",
+      "value": ["performDefaultHandling user=nil sameChallenge=true onClientThread=true"]
+    },
+    {
+      "key": "nilSession.completion",
+      "kind": "value",
+      "value": "success"
+    },
+    {
+      "key": "nilSession.bytes",
+      "kind": "value",
+      "value": 2
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ea8aae795dda016c4b69a22ea12d8c4844dbf7ffecf4b4f461abe7ebaf060579"
+}

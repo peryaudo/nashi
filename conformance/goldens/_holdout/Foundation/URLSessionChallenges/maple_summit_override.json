@@ -1,0 +1,88 @@
+{
+  "probe": "Foundation/URLSessionChallenges/maple_summit_override",
+  "records": [
+    {
+      "key": "digestBothSession.delegate",
+      "kind": "value",
+      "value": ["task-delegate taskMethod onDelegateQueue=false"]
+    },
+    {
+      "key": "digestBothSession.sender",
+      "kind": "value",
+      "value": ["use user=courier isDelegateInstance=false isProposedInstance=false sameChallenge=true onClientThread=true"]
+    },
+    {
+      "key": "digestBothSession.completion",
+      "kind": "value",
+      "value": "success"
+    },
+    {
+      "key": "digestBothSession.bytes",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "negotiateSessionTask.delegate",
+      "kind": "value",
+      "value": ["task-delegate sessionMethod onDelegateQueue=false"]
+    },
+    {
+      "key": "negotiateSessionTask.sender",
+      "kind": "value",
+      "value": ["use user=courier isDelegateInstance=false isProposedInstance=false sameChallenge=true onClientThread=true"]
+    },
+    {
+      "key": "negotiateSessionTask.completion",
+      "kind": "value",
+      "value": "success"
+    },
+    {
+      "key": "negotiateSessionTask.bytes",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "formPlainTask.delegate",
+      "kind": "value",
+      "value": ["session-delegate taskMethod onDelegateQueue=false"]
+    },
+    {
+      "key": "formPlainTask.sender",
+      "kind": "value",
+      "value": ["use user=courier isDelegateInstance=false isProposedInstance=false sameChallenge=true onClientThread=true"]
+    },
+    {
+      "key": "formPlainTask.completion",
+      "kind": "value",
+      "value": "success"
+    },
+    {
+      "key": "formPlainTask.bytes",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "certificateBoth.delegate",
+      "kind": "value",
+      "value": ["task-delegate sessionMethod onDelegateQueue=false"]
+    },
+    {
+      "key": "certificateBoth.sender",
+      "kind": "value",
+      "value": ["use user=courier isDelegateInstance=false isProposedInstance=false sameChallenge=true onClientThread=true"]
+    },
+    {
+      "key": "certificateBoth.completion",
+      "kind": "value",
+      "value": "success"
+    },
+    {
+      "key": "certificateBoth.bytes",
+      "kind": "value",
+      "value": 2
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c9a8e4b98bde761d12c3b6f79ea5beecc20d904be84171bb9b0bf94190599f54"
+}

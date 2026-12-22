@@ -1,0 +1,48 @@
+{
+  "probe": "Foundation/URLSessionChallenges/reject_protection_space",
+  "records": [
+    {
+      "key": "nilAnswer.delegate",
+      "kind": "value",
+      "value": ["session-delegate taskMethod onDelegateQueue=false"]
+    },
+    {
+      "key": "nilAnswer.sender",
+      "kind": "value",
+      "value": ["performDefaultHandling user=nil sameChallenge=true onClientThread=true"]
+    },
+    {
+      "key": "nilAnswer.completion",
+      "kind": "value",
+      "value": "success"
+    },
+    {
+      "key": "nilAnswer.bytes",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "credentialAnswer.delegate",
+      "kind": "value",
+      "value": ["session-delegate taskMethod onDelegateQueue=false"]
+    },
+    {
+      "key": "credentialAnswer.sender",
+      "kind": "value",
+      "value": ["performDefaultHandling user=nil sameChallenge=true onClientThread=true"]
+    },
+    {
+      "key": "credentialAnswer.completion",
+      "kind": "value",
+      "value": "success"
+    },
+    {
+      "key": "credentialAnswer.bytes",
+      "kind": "value",
+      "value": 2
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8abcb01fc45ae827c9eda9047617b4cf16b4e065829571dd920ba4c82e5ae1be"
+}

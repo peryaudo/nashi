@@ -1,0 +1,88 @@
+{
+  "probe": "Foundation/URLSessionChallenges/handler_task_with_challenge_method",
+  "records": [
+    {
+      "key": "useValue.delegate",
+      "kind": "value",
+      "value": ["session-delegate taskMethod onDelegateQueue=false"]
+    },
+    {
+      "key": "useValue.sender",
+      "kind": "value",
+      "value": ["use user=delegate isDelegateInstance=false isProposedInstance=false sameChallenge=true onClientThread=true"]
+    },
+    {
+      "key": "useValue.completion",
+      "kind": "value",
+      "value": "success"
+    },
+    {
+      "key": "useValue.bytes",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "byDefault.delegate",
+      "kind": "value",
+      "value": ["session-delegate taskMethod onDelegateQueue=false"]
+    },
+    {
+      "key": "byDefault.sender",
+      "kind": "value",
+      "value": ["performDefaultHandling user=nil sameChallenge=true onClientThread=true"]
+    },
+    {
+      "key": "byDefault.completion",
+      "kind": "value",
+      "value": "success"
+    },
+    {
+      "key": "byDefault.bytes",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "cancelled.delegate",
+      "kind": "value",
+      "value": ["session-delegate taskMethod onDelegateQueue=false"]
+    },
+    {
+      "key": "cancelled.sender",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "cancelled.completion",
+      "kind": "value",
+      "value": "NSURLErrorDomain -999"
+    },
+    {
+      "key": "cancelled.bytes",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "sessionLevel.delegate",
+      "kind": "value",
+      "value": ["session-delegate sessionMethod onDelegateQueue=false"]
+    },
+    {
+      "key": "sessionLevel.sender",
+      "kind": "value",
+      "value": ["performDefaultHandling user=nil sameChallenge=true onClientThread=true"]
+    },
+    {
+      "key": "sessionLevel.completion",
+      "kind": "value",
+      "value": "success"
+    },
+    {
+      "key": "sessionLevel.bytes",
+      "kind": "value",
+      "value": 2
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "cce912f0b8f69ff9ee042e641425b9ded99b07d381ecfa76b6b1c81802d352fc"
+}
