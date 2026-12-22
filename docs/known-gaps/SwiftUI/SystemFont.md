@@ -224,5 +224,7 @@ width rule for all inputs. See [NavigationStack](../../spec/SwiftUI/NavigationSt
 
 ## Search field arriving after presentation
 
+- `arriving_search_empty_list_after_seen_button` is quarantined: three oracle runs did not agree. The image of an
+  empty list that gets its rows after a button was seen before it is not verified against the oracle.
 - `arriving_search_inline_list` and `arriving_search_mounted_inline` do not build: the target declares neither
   `navigationBarTitleDisplayMode(_:)` nor its `NavigationBarItem.TitleDisplayMode`, which belong to another area.

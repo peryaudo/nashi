@@ -3317,6 +3317,136 @@ final class SwiftUIAppSceneTests: XCTestCase {
         }
     }
 
+    // A button that is on the screen before the searchable list, or comes in the same update, is
+    // no arrival under the field: the larger image stays until rows reach an empty list.
+    func testSceneSearchMagnifierKeepsSizeForButtonBeforeList() throws {
+        let build = try ModuleBuild.made()
+        let flags = try Flags.read(repository.appendingPathComponent(".build/nashi-target"))
+        let source = #"""
+            import SwiftUI
+            import UIKit
+            import Foundation
+
+            @MainActor final class Steps {
+                var show: ((_ rows: Int?, _ button: Bool) -> Void)?
+                var seen: Set<String> = []
+            }
+
+            @MainActor let steps = Steps()
+
+            @MainActor func verify(_ kind: String) {
+                let scene = UIApplication.shared.connectedScenes.first as! UIWindowScene
+                let window = scene.keyWindow!
+                func wait(_ event: String) {
+                    let limit = Date().addingTimeInterval(3)
+                    while !steps.seen.contains(event) && Date() < limit {
+                        RunLoop.main.run(until: Date().addingTimeInterval(0.01))
+                        window.layoutIfNeeded()
+                    }
+                    precondition(steps.seen.contains(event), "no \(event)")
+                    for _ in 0..<3 {
+                        RunLoop.main.run(until: Date().addingTimeInterval(0.05))
+                        window.layoutIfNeeded()
+                    }
+                }
+                func images(_ view: UIView, inField: Bool) -> [UIImageView] {
+                    let inside = inField || view is UISearchTextField
+                    if let image = view as? UIImageView { return inside && image.image != nil ? [image] : [] }
+                    return view.subviews.flatMap { images($0, inField: inside) }
+                }
+                func expect(_ width: Double) {
+                    let found = images(window, inField: false)
+                    precondition(found.count == 1, "images \(found.count)")
+                    precondition(abs(Double(found[0].frame.width) - width) < 0.001, "magnifier \(found[0].frame)")
+                }
+                wait("screen")
+                switch kind {
+                case "seen":
+                    steps.show!(nil, true)
+                    wait("button")
+                    precondition(!steps.seen.contains("list"), "list before button")
+                    steps.show!(3, true)
+                    wait("rows")
+                    wait("list")
+                    expect(62.0 / 3)
+                case "together":
+                    steps.show!(3, true)
+                    wait("button")
+                    wait("rows")
+                    wait("list")
+                    expect(62.0 / 3)
+                case "togetherEmpty":
+                    steps.show!(0, true)
+                    wait("button")
+                    wait("list")
+                    expect(62.0 / 3)
+                    steps.show!(3, true)
+                    wait("rows")
+                    expect(61.0 / 3)
+                default:
+                    preconditionFailure(kind)
+                }
+                print("magnifier verified")
+                exit(0)
+            }
+
+            struct Shelf: View {
+                @State var rows: Int?
+                @State var button = false
+                @State var query = ""
+                var body: some View {
+                    let _ = (steps.show = { rows = $0; button = $1 })
+                    NavigationStack {
+                        content
+                            .toolbar {
+                                ToolbarItem {
+                                    if button {
+                                        Button(action: {}, label: { Text("Add").onAppear { steps.seen.insert("button") } })
+                                    }
+                                }
+                            }
+                            .navigationTitle("Shelf")
+                    }
+                }
+                @ViewBuilder var content: some View {
+                    if let rows {
+                        List {
+                            ForEach(0..<rows, id: \.self) { _ in
+                                Color.clear.frame(height: 60).onAppear { steps.seen.insert("rows") }
+                            }
+                        }
+                        .onAppear { steps.seen.insert("list") }
+                        .searchable(text: $query)
+                    } else {
+                        ProgressView().onAppear { steps.seen.insert("screen") }
+                    }
+                }
+            }
+
+            @main @MainActor struct Demo: App {
+                var body: some Scene {
+                    WindowGroup {
+                        let kind = CommandLine.arguments[1]
+                        let _ = RunLoop.main.perform { MainActor.assumeIsolated { verify(kind) } }
+                        Shelf()
+                    }
+                }
+            }
+            """#
+        let compiled = try build.compile(source, name: "swiftui-button-before-list", with: flags, parseAsLibrary: true)
+        XCTAssertTrue(compiled.ended.silentSuccess, compiled.ended.everything)
+        let fonts = repository.appendingPathComponent("ThirdParty/liberation-fonts")
+        for kind in ["seen", "together", "togetherEmpty"] {
+            let ran = try execute(["/usr/bin/env",
+                                   "NASHI_SYSTEM_FONT_REGULAR=\(fonts.appendingPathComponent("LiberationSans-Regular.ttf").path)",
+                                   "NASHI_SYSTEM_FONT_BOLD=\(fonts.appendingPathComponent("LiberationSans-Bold.ttf").path)",
+                                   compiled.program.path, kind], seconds: 20)
+            XCTAssertEqual(ran.status, 0, "\(kind): \(ran.everything)")
+            XCTAssertFalse(ran.signalled, "\(kind): \(ran.everything)")
+            XCTAssertEqual(ran.output, "magnifier verified\n", kind)
+        }
+    }
+
     func testSceneNavigationLargeTitleRendersInsideLabel() throws {
         let build = try ModuleBuild.made()
         let flags = try Flags.read(repository.appendingPathComponent(".build/nashi-target"))
