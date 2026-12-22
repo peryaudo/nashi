@@ -245,6 +245,47 @@ ROOT_CASES += [(ALLOW, "", at(bash(command), WRITE_ROOT), "the console writes th
                for command in ("echo x > docs/a.md", FUNCTION)]
 
 
+# Forms of writing into the root: scripts fed to interpreters and shells, find's and xargs' commands.
+FED_WRITES = [
+    "python3 - <<'PY'\nopen('docs/a.md','w').write('x')\nPY", "python3 <<PY\nimport os\nos.remove('docs/a.md')\nPY",
+    "cat <<'PY' | python3\nopen('docs/a.md', 'w')\nPY", "python3 <<< \"open('docs/a.md', 'w')\"",
+    "bash <<'EOF'\necho x > docs/a.md\nEOF", "bash -s <<'EOF'\npython3 <<'PY'\nopen('docs/a.md', 'w')\nPY\nEOF",
+    "cat <<-'EOF' > docs/a.md\n\tx\n\tEOF", "find docs -name '*.md' -exec sed -i 's/a/b/' {} +",
+    "find " + SCRATCH + " -type f -exec cp {} docs/ \\;", "find docs -exec perl -pi -e 's/a/b/' {} \\;",
+    "find docs -exec sh -c 'rm docs/a.md' \\;", "# as in <<EOF\necho x > docs/a.md", "ls | xargs -I {} cp {} docs/a.md", "ruby -i -pe '1' docs/a.md",
+    "(( 2 > 1 )) && echo x > docs/a.md", "[[ -n a && b > a ]] && echo x > docs/a.md",
+    "wget -q -P docs https://developer.apple.com/", "curl -sO --output-dir docs https://developer.apple.com/a",
+    "tar -xf " + SCRATCH + "/a.tar -C docs", "patch docs/a.md " + SCRATCH + "/p.diff",
+]
+FED_UNREADABLE = [
+    "ls | xargs -I {} rm docs/{}", "ls | xargs -I{} mv {} " + SCRATCH, "ls | xargs -i rm {}",
+    "ls docs | xargs sed -i 's/a/b/'", "git apply " + SCRATCH + "/p.diff", "git apply --stat --apply " + SCRATCH + "/p.diff",
+    "python3 <<PY\nopen('$OUT', 'w')\nPY", "ruby <<'RB'\nFile.write('docs/a.md', '')\nRB",
+]
+FED_PERMITTED = [
+    "perl -i -pe 's/a/b/' %s/a.md" % SCRATCH, "ruby -i -pe '1' %s/a.md" % SCRATCH,
+    "wget -q -P %s https://developer.apple.com/" % SCRATCH,
+    "curl -sO --output-dir %s https://developer.apple.com/a" % SCRATCH,
+    "find docs -name '*.md' -exec cp {} %s \\;" % SCRATCH, "find %s -type f -exec rm {} +" % SCRATCH,
+    "ls | xargs -I {} cp {} %s/" % SCRATCH, "python3 <<'PY'\nopen('%s/a.md', 'w').write('x')\nPY" % SCRATCH,
+]
+FED_READS = [
+    "(( 2 > 1 )) && echo y", "if (( n > 0 )); then echo y; fi", "echo $(( 3 > 2 ))", 'echo "$((3>2))"',
+    "for ((i = 0; i < 3; i++)); do echo $i; done", "[[ -n a && b > a ]] && echo y", "unzip -v %s/a.zip" % SCRATCH,
+    "tar -xOf %s/a.tar m" % SCRATCH, "df --output=avail /", "git apply --check %s/p.diff" % SCRATCH,
+    "git apply --stat %s/p.diff" % SCRATCH, "patch --dry-run -p1 -i %s/p.diff" % SCRATCH,
+    "python3 - <<'PY'\nprint(open('docs/a.md').read())\nif 2 > 1: print('> docs/a.md')\nPY",
+    "python3 %s/a.py <<'EOF'\nopen('docs/a.md', 'w')\nEOF" % SCRATCH, "cat <<'EOF'\necho x > docs/a.md\nEOF",
+    "find docs -name '*.md' -exec grep -c x {} +", "ls | xargs -I {} cat docs/{}",
+]
+for worker in WORKERS:
+    root_message = REVIEWER if worker == "reviewer" else ROOT_WRITE
+    for commands, expected, *reason in ((FED_WRITES, DENY, root_message), (FED_UNREADABLE, DENY, UNREADABLE),
+                                        (FED_PERMITTED, ALLOW), (FED_READS, ALLOW)):
+        ROOT_CASES += [(expected, worker, at(bash(command), WRITE_ROOT), "%s from the root: %s" % (worker, command), *reason)
+                       for command in commands]
+
+
 def make_write_root():
     for directory in (OWN, OTHER):
         os.makedirs(os.path.join(directory, "docs"))

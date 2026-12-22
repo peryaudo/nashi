@@ -1149,22 +1149,117 @@ def check_bash_writes(words, start, cwd, role, write_rules):
 VALUE_OPTIONS = {"chmod": set(), "chown": set(), "mkdir": {"-m", "--mode"}, "shred": {"-n", "-s", "--iterations", "--size"},
                  "touch": {"-d", "-r", "-t", "--date", "--reference"}, "truncate": {"-r", "-s", "--reference", "--size"},
                  "install": {"-g", "-m", "-o", "--group", "--mode", "--owner"}}
-OUTPUT_FILE_OPTION = {"curl": r"-[a-zA-Z]*o", "wget": r"-[a-zA-Z]*O", "sort": "-o", "tree": "-o", "cc": "-o", "gcc": "-o",
-                      "g++": "-o", "clang": "-o", "clang++": "-o", "swiftc": "-o", "ld": "-o"}
+OUTPUT_FILE_OPTION = {"curl": r"-[a-zA-Z]*o|--output", "wget": r"-[a-zA-Z]*O|--output-document",
+                      **dict.fromkeys(["sort", "tree", "cc", "gcc", "g++", "clang", "clang++", "swiftc", "ld", "pandoc"],
+                                      "-o|--output")}
+# What a downloader without an output file writes into, the current directory unless an option names one.
+DOWNLOAD_DIRECTORY_OPTION = {"curl": "--output-dir", "wget": r"-[a-zA-Z]*P|--directory-prefix"}
+SOURCE_FLAGS = {"sed": r"-[nEr]*e|--expression", "node": r"-[ep]|-pe|--eval|--print"}
+XARGS_VALUE_OPTIONS = {"-I", "-n", "-P", "-L", "-d", "-E", "-s", "-a", "--max-args", "--max-procs", "--max-lines",
+                       "--delimiter", "--eof", "--max-chars", "--arg-file"}
 OPENING_MODULES = {"io", "codecs", "gzip", "bz2", "lzma", "tarfile"}
 # What node, Perl or Ruby source holds when it changes a file; printing and reading hold none of it.
+HEREDOC = re.compile(r"""'[^']*'|"(?:[^"\\]|\\.)*"|\\.|(?<![<])<<(?!<)(-?)\s*([^\s;&|()<>]+)""")
 SCRIPT_WRITES = re.compile(r"writeFile|appendFile|createWriteStream|unlink|rmSync|rmdir|rename|copyFile|truncate|mkdir|"
                            r"FileUtils|File\.(?:write|delete)|\bopen\b[^;]*['\"]\s*(?:>|\+<|[wa]b?\+?['\"])")
 
 
-def split_redirections(words):
-    """(the other words, the files the redirections write) of one simple command, comments dropped."""
-    rest, targets, i = [], [], 0
+def neutralize(text):
+    """The text with the <, >, & and | of arithmetic and of [[ ]] replaced, where they compare and
+    combine and neither redirect nor separate, and the < of comments. Its length is kept."""
+    out, i, quoted = list(text), 0, False
+
+    def blank(start, end, characters):
+        j, inner = start, False
+        while j < end:
+            if text[j] == "\\":
+                j += 2
+                continue
+            if text[j] == "'" and not inner:
+                k = text.find("'", j + 1)
+                j = end if k < 0 else k + 1
+                continue
+            if text[j] == '"':
+                inner = not inner
+            elif text.startswith("$(", j) and not text.startswith("$((", j):
+                j = closing(text, j + 2) + 1
+                continue
+            elif text[j] in characters:
+                out[j] = "="
+            j += 1
+
+    while i < len(text):
+        c = text[i]
+        before = text[i - 1] if i else "\n"
+        if c == "\\":
+            i += 2
+            continue
+        if c == "'" and not quoted:
+            j = text.find("'", i + 1)
+            i = len(text) if j < 0 else j + 1
+            continue
+        if c == "#" and not quoted and before in " \t\n;&|(":
+            j = text.find("\n", i)
+            j = len(text) if j < 0 else j
+            out[i:j] = text[i:j].replace("<", "=")
+            i = j
+            continue
+        if c == '"':
+            quoted = not quoted
+        elif text.startswith("$((", i) or not quoted and before != "$" and text.startswith("((", i):
+            start = i + (3 if c == "$" else 2)
+            end = closing(text, start)
+            loop = text[:i].rstrip().endswith("for")
+            if text.startswith("))", end) and (c == "$" or loop or not re.search(r"[;\n]", text[start:end])):
+                blank(start, end, "<>&|")
+                i = end + 2
+                continue
+        elif not quoted and before in " \t\n;&|(!" and re.match(r"\[\[\s", text[i:]):
+            end = re.compile(r"""(?:'[^']*'|"(?:[^"\\]|\\.)*"|\\.|(?!\]\])[^'"\\])*\]\]""", re.DOTALL).match(text, i + 2)
+            if end:
+                blank(i + 2, end.end() - 2, "<>&|")
+                i = end.end()
+                continue
+        i += 1
+    return "".join(out)
+
+
+def mark_heredocs(command, sources):
+    """The command without the bodies of its here-documents: each delimiter is replaced by a marker
+    under which sources holds the body."""
+    out, lines, i = [], command.split("\n"), 0
+    while i < len(lines):
+        line, bodies, pieces, end = lines[i], [], [], 0
+        i += 1
+        for match in HEREDOC.finditer(neutralize(line)):
+            if match.group(2) is None:
+                continue
+            word = line[match.start(2):match.end(2)]
+            delimiter = re.sub(r"[\\'\"]", "", word)
+            body = []
+            while i < len(lines) and (lines[i].lstrip("\t") if match.group(1) else lines[i]) != delimiter:
+                body.append(lines[i].lstrip("\t") if match.group(1) else lines[i])
+                i += 1
+            i += 1
+            marker = "nashi-heredoc-%d" % len(sources)
+            sources[marker] = "\n".join(body)
+            pieces += [line[end:match.start()], "<< " + marker]
+            end = match.end()
+            if delimiter == word:
+                bodies += substitutions(sources[marker], quotes=False)
+        out += ["".join(pieces) + line[end:], *bodies]
+    return "\n".join(out)
+
+
+def split_redirections(words, sources):
+    """(the other words, the files the redirections write, the text fed to standard input or None)
+    of one simple command, comments dropped."""
+    rest, targets, stdin, i = [], [], None, 0
     while i < len(words):
         word = words[i]
         if word.startswith("#") and not isinstance(word, Quoted):
             break
-        if isinstance(word, Quoted) or not redirection(word) or "[[" in rest:
+        if isinstance(word, Quoted) or not redirection(word):
             rest.append(word)
             i += 1
             continue
@@ -1172,10 +1267,14 @@ def split_redirections(words):
             rest.pop()
         target = words[i + 1] if i + 1 < len(words) else None
         attached = re.search(r"&(\d+-?|-)$", word)
-        if ">" in word and not attached and target is not None and not (word.endswith("&") and re.match(r"^(\d+-?|-)$", target)):
+        if word == "<<<":
+            stdin = target
+        elif word == "<<":
+            stdin = sources.get(target)
+        elif ">" in word and not attached and target is not None and not (word.endswith("&") and re.match(r"^(\d+-?|-)$", target)):
             targets.append(target)
         i += 1 if attached else 2
-    return rest, targets
+    return rest, targets, stdin
 
 
 def python_targets(source):
@@ -1218,19 +1317,51 @@ def option_values(args, names):
     return values, rest
 
 
-def argument_targets(prog, args, wrappers):
+def is_interpreter(prog):
+    return prog in {"node", "perl", "ruby"} or bool(re.fullmatch(r"python(3(\.\d+)?)?", prog))
+
+
+def source_flag(prog):
+    """The words after which an interpreter or sed takes its source."""
+    if prog.startswith("python"):
+        return r"-[a-zA-Z]*c"
+    return SOURCE_FLAGS.get(prog, r"-(?![MImr])[a-zA-Z0-9]*[eE]")
+
+
+def reads_script_from_stdin(prog, args):
+    values = {"-W", "-X"} if prog.startswith("python") else {"-I", "-r"}
+    for i, arg in enumerate(args):
+        if re.fullmatch(source_flag(prog), arg) or prog.startswith("python") and arg == "-m":
+            return False
+        if arg == "-":
+            return True
+        if not arg.startswith("-") and not (i and args[i - 1] in values):
+            return False
+    return True
+
+
+def source_targets(prog, source):
+    """Files that the source an interpreter runs writes; None stands for one it does not name."""
+    if prog.startswith("python"):
+        return python_targets(source)
+    return [None] if SCRIPT_WRITES.search(source) else []
+
+
+def argument_targets(prog, args):
     """Files that a program writes, deletes or moves, as far as its arguments say; None stands for
     one that they do not name."""
     targets = []
-    if prog in {"python", "python3", "node", "perl", "ruby", "sed"}:
-        flags = {"-c"} if prog.startswith("python") else {"-e", "--expression"}
-        sources = [args[i + 1] for i, a in enumerate(args[:-1]) if a in flags]
-        args = [a for i, a in enumerate(args) if not (i and args[i - 1] in flags)]
-        if prog.startswith("python"):
-            targets += [t for source in sources for t in python_targets(source)]
-        elif prog != "sed" and any(SCRIPT_WRITES.search(source) for source in sources):
-            targets.append(None)
-        if prog in {"sed", "perl", "ruby"} and any(re.match(r"^-[a-zA-Z]*i|^--in-place", a) for a in args):
+    if any(a in {"--help", "--version"} for a in args):
+        return targets
+    if is_interpreter(prog) or prog == "sed":
+        flag = source_flag(prog)
+        marked = {i + 1 for i, a in enumerate(args[:-1]) if re.fullmatch(flag, a)}
+        in_place = any(re.match(r"^-(?![MImr])[a-zA-Z0-9]*i|^--in-place", a) for a in args)
+        sources = [args[i] for i in sorted(marked)]
+        args = [a for i, a in enumerate(args) if i not in marked]
+        if prog != "sed":
+            targets += [t for source in sources for t in source_targets(prog, source)]
+        if in_place and prog in {"sed", "perl", "ruby"}:
             files = [a for a in args if not a.startswith("-")]
             targets += files[1:] if prog == "sed" and not sources and "-f" not in args else files
     directory, args = option_values(args, r"-t|--target-directory") if prog in {"cp", "mv", "install", "ln"} else ([], args)
@@ -1240,12 +1371,14 @@ def argument_targets(prog, args, wrappers):
     positional = [a for a in operands if not a.startswith("-")]
     if prog in {"chmod", "chown"} and not any(re.match(r"^(-[rwxXst]+$|--reference=)", a) for a in args):
         positional = positional[1:]
-    if prog in MODIFY_ALL_ARGS | {"mkdir", "rmdir"}:
+    if prog == "patch":
+        if "--dry-run" not in args:
+            directory, rest = option_values(args, r"-d|--directory")
+            _, rest = option_values(rest, r"-i|--input|-p|--strip")
+            files = [a for a in rest if not a.startswith("-")]
+            targets += directory or files[:1] or ["."]
+    elif prog in MODIFY_ALL_ARGS | {"mkdir", "rmdir"}:
         targets += positional + directory
-        if "xargs" in wrappers and prog != "tee":
-            targets.append(None)
-        if prog == "patch" and not positional:
-            targets.append(".")
     elif prog in MODIFY_LAST_ARG:
         if directory:
             targets += directory
@@ -1256,55 +1389,100 @@ def argument_targets(prog, args, wrappers):
     if prog == "dd":
         targets += [a[3:] for a in args if a.startswith("of=")]
     if prog in OUTPUT_FILE_OPTION:
-        written, _ = option_values(args, OUTPUT_FILE_OPTION[prog])
-        targets += [t for t in written if t != "-"]
-        if (prog == "curl" and any(re.match(r"^-[a-zA-Z]*O|^--remote-name", a) for a in args)
-                or prog == "wget" and not written and not any(a == "--spider" or "O-" in a for a in args)):
-            targets.append(".")
-    targets += option_values(args, r"--output|--output-document|--out")[0]
+        written = option_values(args, OUTPUT_FILE_OPTION[prog])[0]
+        files = [t for t in written if t != "-"]
+        if prog in DOWNLOAD_DIRECTORY_OPTION:
+            into = option_values(args, DOWNLOAD_DIRECTORY_OPTION[prog])[0]
+            if prog == "curl":
+                files = [os.path.join(into[-1], t) for t in files] if into else files
+                current = any(re.match(r"^-[a-zA-Z]*O|^--remote-name", a) for a in args)
+            else:
+                current = not written and not any(a == "--spider" or "O-" in a or a == "-V" for a in args)
+            if current:
+                files += into[-1:] or ["."]
+        targets += files
     if prog == "tar":
         mode = "".join(a for i, a in enumerate(args) if re.match(r"^-[a-zA-Z]", a) or not i and not a.startswith("-"))
         if "x" in mode or "--extract" in args:
-            targets += option_values(args, r"-C|--directory")[0] or ["."]
+            if "O" not in mode and "--to-stdout" not in args:
+                targets += option_values(args, r"-C|--directory")[0] or ["."]
         elif "c" in mode or "--create" in args:
             old_style = args[1:2] if args and not args[0].startswith("-") and "f" in args[0] else []
             targets += [t for t in option_values(args, r"-[a-zA-Z]*f|--file")[0] + old_style if t != "-"]
-    if prog == "unzip" and not any(re.match(r"^-[a-zA-Z]*[lptZ]", a) for a in args):
+    if prog == "unzip" and not any(re.match(r"^-[a-zA-Z]*[lptvZz]", a) for a in args):
         targets += option_values(args, "-d")[0] or ["."]
     if prog == "find":
-        actions = [args[i + 1] for i, a in enumerate(args[:-1]) if a in {"-exec", "-execdir", "-ok", "-okdir"}]
-        if "-delete" in args or any(os.path.basename(a) in MODIFY_ALL_ARGS for a in actions):
-            end = next((i for i, a in enumerate(args) if a.startswith("-") or a in {"(", "!"}), len(args))
-            targets += args[:end] or ["."]
+        end = next((i for i, a in enumerate(args) if a.startswith("-") or a in {"(", "!"}), len(args))
+        starts = args[:end] or ["."]
+        if "-delete" in args:
+            targets += starts
+        for i, action in enumerate(args):
+            if action in {"-exec", "-execdir", "-ok", "-okdir"}:
+                command = find_command(args[i + 1:])
+                for start in starts:
+                    changes, written = shell_targets([w.replace("{}", start) for w in command])
+                    targets += [None if t is None else os.path.join(*changes, t) for t in written]
         targets += option_values(args, r"-fprint0?|-fls")[0]
     return targets
 
 
+def find_command(words):
+    """The command of a find action: the words up to `;` or `+`."""
+    return words[:next((i for i, w in enumerate(words) if w in {";", "+"}), len(words))]
+
+
+def xargs_targets(args):
+    """(directory changes, files written) of the command xargs runs; what it takes from its standard
+    input is unnamed."""
+    i, placeholder = 0, None
+    while i < len(args) and args[i].startswith("-"):
+        option = args[i]
+        if option == "-I":
+            placeholder = args[i + 1] if i + 1 < len(args) else None
+        elif option.startswith("-I"):
+            placeholder = option[2:]
+        elif option.startswith(("-i", "--replace")):
+            placeholder = option.partition("=")[2] or (option[2:] if option.startswith("-i") else "") or "{}"
+        i += 2 if option in XARGS_VALUE_OPTIONS else 1
+    command = args[i:]
+    _, prog = program(command)
+    changes, targets = shell_targets(command)
+    if placeholder:
+        targets = [None if t and placeholder in t else t for t in targets]
+    elif prog in (MODIFY_ALL_ARGS - {"tee", "patch"}) | {"mkdir", "rmdir"} or prog in {"sed", "perl", "ruby"} and any(
+            re.match(r"^-[a-zA-Z0-9]*i|^--in-place", a) for a in command):
+        targets.append(None)
+    return changes, targets
+
+
+def git_targets(args):
+    changes = [args[i + 1] for i, a in enumerate(args[:-1]) if a == "-C"]
+    verb, rest = git_subcommand(args)
+    targets = option_values(rest, "--output")[0]
+    if verb in {"checkout", "restore", "rm", "mv", "update-index"}:
+        targets += [a for a in option_values(rest, r"-s|--source|-b|-B|--orphan")[1] if not a.startswith("-")]
+    if verb == "apply" and ("--apply" in rest or not {"--check", "--stat", "--numstat", "--summary"} & set(rest)):
+        targets.append(None)
+    return changes, targets
+
+
 def shell_targets(words):
-    """(directory changes, files written) of one simple command; None stands for an unnamed file."""
-    words, targets = split_redirections(words)
+    """(directory changes, files written) of the words of one simple command without redirections;
+    None stands for an unnamed file."""
     start, prog = program(words)
+    for i, word in enumerate(words[:start + 1]):
+        if os.path.basename(word) == "xargs":
+            return xargs_targets(words[i + 1:])
     args = words[start + 1:]
     if prog == "time":
         try:
             _, command = getopt.getopt(args, "af:o:pvqV", ["append", "format=", "output=", "portability", "verbose", "quiet"])
         except getopt.GetoptError:
             command = []
-        start, prog = program(command)
-        args = command[start + 1:]
-    changes = []
+        return shell_targets(command)
     if prog == "git":
-        changes = [args[i + 1] for i, a in enumerate(args[:-1]) if a == "-C"]
-        verb, rest = git_subcommand(args)
-        if verb in {"checkout", "restore", "rm", "mv", "update-index"}:
-            targets += [a for a in option_values(rest, r"-s|--source|-b|-B|--orphan")[1] if not a.startswith("-")]
-        targets += option_values(rest, "--output")[0]
-    elif prog:
-        wrappers = {os.path.basename(w) for w in words[:start]}
-        targets += argument_targets(prog, args, wrappers)
-        if "xargs" in wrappers:
-            targets = [None if t and "{}" in t else t for t in targets]
-    return changes, targets
+        return git_targets(args)
+    return [], argument_targets(prog, args) if prog else []
 
 
 def in_root_checkout(path):
@@ -1331,13 +1509,8 @@ def root_places(path):
     return [p for p in places if in_root_checkout(p)]
 
 
-def check_root_writes(words, cwd, role):
-    """Denies the roles that check_write keeps out of the root checkout a shell write into it."""
-    if role in PRIVILEGED_ROLES or role == PLANNER:
-        return
-    changes, targets = shell_targets(words)
-    for change in changes:
-        cwd = os.path.join(cwd, os.path.expanduser(change))
+def check_root_targets(targets, cwd, role):
+    """Denies a write of one of targets from the directory cwd that reaches the root checkout."""
     from_root = in_root_checkout(os.path.realpath(cwd))
     for target in targets:
         if target is not None:
@@ -1359,6 +1532,50 @@ def check_root_writes(words, cwd, role):
             if role == REVIEWER and REVIEW_FINDINGS.match(os.path.relpath(place, ROOT)):
                 continue
             deny(REVIEWER_MESSAGE if role == REVIEWER else WORKER_WRITE_MESSAGE)
+
+
+def check_root_shell(command, cwd, role, depth=0):
+    """Denies the roles that check_write keeps out of the root checkout a shell write into it."""
+    if role in PRIVILEGED_ROLES or role == PLANNER:
+        return
+    sources = {}
+    text = neutralize(mark_heredocs(command, sources))
+    scope_cwds, carried = {(): cwd}, None
+    for words, scope, executable, piped in simple_commands(text):
+        if not executable:
+            continue
+        for level in range(1, len(scope) + 1):
+            scope_cwds.setdefault(scope[:level], scope_cwds[scope[:level - 1]])
+        here = scope_cwds[scope]
+        words, redirected, stdin = split_redirections(words, sources)
+        check_root_targets(redirected, here, role)
+        if stdin is None and piped:
+            stdin = carried
+        start, prog = program(words)
+        carried = stdin if prog in {"cat", "tee"} else None
+        args = words[start + 1:]
+        if prog == "cd":
+            scope_cwds[scope] = os.path.normpath(os.path.join(here, cd_target(args)))
+            continue
+        changes, targets = shell_targets(words)
+        directory = os.path.join(here, *map(os.path.expanduser, changes))
+        check_root_targets(targets, directory, role)
+        if stdin is not None:
+            if prog in SHELLS - {"eval"} and depth < 4:
+                operand, _ = shell_operand(words, start)
+                if "-s" in args or operand >= len(words) or words[operand] == "/dev/stdin":
+                    check_root_shell(stdin, here, role, depth + 1)
+            elif is_interpreter(prog) and reads_script_from_stdin(prog, args):
+                check_root_targets(source_targets(prog, stdin), here, role)
+        if prog == "find" and depth < 4:
+            for i, action in enumerate(args):
+                if action in {"-exec", "-execdir", "-ok", "-okdir"}:
+                    inner = find_command(args[i + 1:])
+                    inner_start, inner_prog = program(inner)
+                    if inner_prog in SHELLS:
+                        operand, is_command = shell_operand(inner, inner_start)
+                        if is_command and operand < len(inner):
+                            check_root_shell(inner[operand], here, role, depth + 1)
 
 
 def check_long_run(words, start, cwd):
@@ -1389,6 +1606,13 @@ def check_long_run(words, start, cwd):
         replacement = shlex.join([root_script, *words[start + 1:]])
         message = "workers use the root checkout's long-run (ADR-0160)."
         deny(message + " Run this in the item worktree: " + replacement, journal_message=message)
+
+
+def cd_target(args):
+    """The directory a cd with these arguments names."""
+    targets = [a for i, a in enumerate(args) if not redirection(a) and not (i and redirection(args[i - 1]) and not re.search(r"&\d$", args[i - 1]))]
+    targets = [a for a in targets if a not in {"-L", "-P", "-e", "-@", "--"}]
+    return os.path.expanduser(targets[-1] if targets else "~")
 
 
 def check_bash(event, role):
@@ -1431,18 +1655,12 @@ def check_bash(event, role):
         if not prog:
             # Only assignments and redirections: `> file` still truncates the file.
             check_bash_writes(words, len(words), cwd, role, write_rules)
-            if executable:
-                check_root_writes(words, command_cwd, role)
             continue
         args = words[start + 1:]
         if prog == "cd":
             # Bash opens the redirections of cd before it changes directory; its target is no redirection.
             check_bash_writes(words, len(words), cwd, role, write_rules)
-            if executable:
-                check_root_writes(words, command_cwd, role)
-            targets = [a for i, a in enumerate(args) if not redirection(a) and not (i and redirection(args[i - 1]) and not re.search(r"&\d$", args[i - 1]))]
-            targets = [a for a in targets if a not in {"-L", "-P", "-e", "-@", "--"}]
-            target = os.path.expanduser(targets[-1] if targets else "~")
+            target = cd_target(args)
             cwd = os.path.normpath(os.path.join(cwd, target))
             scope_cwds[scope] = os.path.normpath(os.path.join(command_cwd, target))
             if is_implementer(role) and HOLDOUT_PATH.search(rel(cwd, cwd) + "/"):
@@ -1508,8 +1726,6 @@ def check_bash(event, role):
 
         # -- writes
         check_bash_writes(words, start, cwd, role, write_rules)
-        if executable:
-            check_root_writes(words, command_cwd, role)
         positional = [a for a in args if not a.startswith("-")]
         if prog not in IMAGE_READERS and any(IMAGE_PATH.search(rel(os.path.join(cwd, a), cwd)) for a in positional):
             deny(image_message)
@@ -1562,6 +1778,9 @@ def check_bash(event, role):
                     if a in {"*", "**"} or (a in unexpanded and pattern_reaches_holdout(a, cwd)) or exposes_holdout(rel(os.path.join(cwd, a), cwd)):
                         deny(f"implementers must scope file commands to {implementer_read_scope(cwd)}, "
                              "without a wildcard or brace that is expanded above them, so the holdout is not read (PROMPT.md §7.4).")
+
+
+    check_root_shell(raw, event.get("cwd") or ROOT, role)
 
 
 def check_write(event, role, path):
