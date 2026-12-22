@@ -586,8 +586,9 @@ before this rule.
 the tiled image under normal and copy too.
 
 **Skipped alpha and layers on gray.** The `gray_skip_` probe of each
-nonseparable mode records the premultiplied rule above, with the skipped byte as
-`Da`. `gray_layer_inside_` and `gray_layer_end_` probes show that a layer follows
+nonseparable mode records the premultiplied rule above over a destination first
+filled with alpha 1, whose skipped byte is 255; it cannot tell a stored-byte `Da`
+from an opaque destination (`skip_byte_destination_` below). `gray_layer_inside_` and `gray_layer_end_` probes show that a layer follows
 its context: on a gray bitmap with an alpha byte, drawing inside the layer and
 ending it use that rule, and without alpha both use the color formulas.
 
@@ -659,6 +660,25 @@ tiled one gives what a transparent source gives under the alpha-only rule, 0
 for clear, sourceIn, sourceOut, destinationIn and destinationAtop, and `D` for
 the other modes.
 
+## Awaiting goldens
+
+These public probes have no golden yet. Names ending in `separable`, `compositing` or
+`nonseparable` split the modes; `normal` is with the separable and `copy` with the compositing ones
+where they are included.
+
+- `skip_byte_destination_` blends onto gray and RGB bitmaps with skipped alpha, last or first,
+  that are unpainted, cleared, or hold caller-supplied skipped bytes 0, 100 and 200, by fills and
+  layer ends. Nashi reads the skipped byte as `Da`; these decide it.
+- `gray_every_mode_opaque_` and `gray_every_mode_alpha_` fill under every mode on gray bitmaps
+  without and with alpha, with a half-covered column. Nashi applies the color formulas and
+  coverage rules to the modes without an earlier golden there.
+- `alpha_only_layer_coverage_layouts_` and `alpha_only_layer_coverage_words_` draw the other 8-bit
+  and the 16-bit image layouts at partly covered pixels in an alpha-only layer. Nashi extrapolates
+  the `v`, `A` and coverage rules of the observed layouts to them.
+- `gray_layer_image_` draws images, directly and inside a layer, on gray bitmaps with alpha, with
+  skipped alpha and without alpha. The statement that drawing inside such a layer follows the
+  context's rule rests on fills only.
+
 ## How the probes record
 
 As in `CoreGraphics/BitmapContext`: RGBA, 8 bits, device RGB, `premultipliedLast` unless the probe is
@@ -699,12 +719,7 @@ Unspecified: confirm with a probe. Each point names the inputs that would settle
   little-endian gray images, 16-bit gray images, 16-bit straight-alpha-first and skipped-alpha-first
   RGB images, 16-bit RGB images without a 16-bit byte order, and images of other component depths
   end the process as unimplemented under modes other than normal and copy; the
-  `alpha_only_layer_words_` drawing with each would settle them. A partly covered draw is observed
-  for 8-bit premultiplied-last RGB images only; for the others Nashi uses the rules above with the
-  `v` and `A` of their layout.
-- **The other separable and Porter-Duff modes on gray bitmaps.** Nashi applies the color
-  formulas to the gray component as observed for multiply, difference and sourceIn. The
-  `gray_multiply` operands under the remaining modes would settle them.
+  `alpha_only_layer_words_` drawing with each would settle them.
 - **Scaled images under quality none.** Nashi takes the source pixel at each mapped pixel
   center. Fractional factors are listed in [ImageDrawing](ImageDrawing.md#not-probed).
 - **Other context formats.** Whether the modes blend the stored components of the context's own
