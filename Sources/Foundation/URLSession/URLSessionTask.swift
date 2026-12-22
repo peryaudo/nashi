@@ -6,12 +6,13 @@
 import ObjectiveC
 import FoundationEssentials
 internal import Synchronization
+internal import NashiRuntime
 
 // docs/spec/Foundation/URLSession.md U2 records the unknown-size sentinel.
 public var NSURLSessionTransferSizeUnknown: Int64 { -1 }
 
 @objc(NSURLSessionTask)
-open class URLSessionTask: NSObject, NSCopying, @unchecked Sendable {
+open class URLSessionTask: NSObject, NSCopying, ProgressReporting, @unchecked Sendable {
     public typealias State = __NSURLSessionTaskState
 
     // docs/spec/Foundation/URLSession.md U2 records the default priority.
@@ -56,6 +57,7 @@ open class URLSessionTask: NSObject, NSCopying, @unchecked Sendable {
     open var countOfBytesExpectedToReceive: Int64 { response?.expectedContentLength ?? 0 }
     open var state: State { status.withLock { $0.state } }
     open var error: (any Error)? { status.withLock { $0.error } }
+    open var progress: Progress { nashiUnimplemented("URLSessionTask.progress") }
 
     open var priority: Float {
         get { status.withLock { $0.priority } }

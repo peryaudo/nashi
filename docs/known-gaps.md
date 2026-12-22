@@ -492,8 +492,7 @@ Public probes whose golden the toolchain's Foundation does not match on Linux (F
   `bytes(for:delegate:)`, `bytes(from:delegate:)` and `URLSession.AsyncBytes`; stream and
   WebSocket tasks with their factories, delegates and `ResponseDisposition.becomeStream`'s
   `dataTask:didBecome:` stream overload; `URLSessionTaskMetrics` and
-  `urlSession(_:task:didFinishCollecting:)`; `URLSessionTask.progress` and its `ProgressReporting`
-  conformance (see "Foundation/Progress" below); `URLSessionConfiguration.urlCredentialStorage` (no
+  `urlSession(_:task:didFinishCollecting:)`; `URLSessionConfiguration.urlCredentialStorage` (no
   `URLCredentialStorage` yet); the TLS-version, multipath and `proxyConfigurations` properties;
   and the deprecated members. The delegate requirements other than the two authentication
   challenge ones are declared only in their completion-handler form.
@@ -619,7 +618,7 @@ Left open under PROMPT.md §4.4 (a process item is queued only when a judge is w
 
 ## Foundation/Progress
 
-- 2026-12-18 (spec): `OperationQueue.progress` (https://developer.apple.com/documentation/foundation/operationqueue/progress), `URLSessionTask.progress` (https://developer.apple.com/documentation/foundation/urlsessiontask/progress) and the conformances of `OperationQueue`, the `URLSession` tasks and `NSBundleResourceRequest` to `ProgressReporting` are not declared; they are members of those classes, and `Progress` itself no longer blocks them.
+- 2026-12-21 (spec): the conformances of the stream and WebSocket tasks and of `NSBundleResourceRequest` to `ProgressReporting` are not declared, because those classes are not. `URLSessionTask.progress` and `OperationQueue.progress` are `Foundation/TaskProgress`.
 - 2026-12-18 (spec): `Progress.addChild(_:withPendingUnitCount:)` with a `ProgressReporter` and `Progress.subprogress(assigningCount:)` (both iOS 27.0, above the oracle's iOS version) have no entry and no declaration; they name `ProgressReporter` and `Subprogress`, which no area declares.
 
 - 2026-12-18 (unresolved oracle arithmetic, ADR-0245; taken by `fix Foundation/ProgressWeightedFraction`):

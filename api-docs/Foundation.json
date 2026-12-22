@@ -136399,6 +136399,134 @@
       "url": "https://developer.apple.com/documentation/foundation/urlsessiontaskdelegate/urlsession(_:task:didreceive:completionhandler:)",
       "area": "Foundation/URLSession",
       "compileProbe": "Foundation/URLSessionChallenges/compile_URLSessionTaskDelegate_task_didReceive_challenge_async"
+    },
+    {
+      "name": "OperationQueue:ProgressReporting",
+      "kind": "conformance",
+      "declaration": "extension OperationQueue : ProgressReporting",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.5",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/operationqueue",
+      "area": "Foundation/Threading",
+      "compileProbe": "Foundation/TaskProgress/compile_conf_OperationQueue_ProgressReporting"
+    },
+    {
+      "name": "OperationQueue.progress",
+      "kind": "property",
+      "declaration": "var progress: Progress { get }",
+      "requirementOf": "ProgressReporting",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/operationqueue/progress",
+      "area": "Foundation/Threading",
+      "compileProbe": "Foundation/TaskProgress/compile_OperationQueue_progress"
+    },
+    {
+      "name": "URLSessionDataTask:ProgressReporting",
+      "kind": "conformance",
+      "declaration": "extension URLSessionDataTask : ProgressReporting",
+      "availability": {
+        "iOS": "7.0",
+        "iPadOS": "7.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.9",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/urlsessiondatatask",
+      "area": "Foundation/URLSession",
+      "compileProbe": "Foundation/TaskProgress/compile_conf_URLSessionDataTask_ProgressReporting"
+    },
+    {
+      "name": "URLSessionDownloadTask:ProgressReporting",
+      "kind": "conformance",
+      "declaration": "extension URLSessionDownloadTask : ProgressReporting",
+      "availability": {
+        "iOS": "7.0",
+        "iPadOS": "7.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.9",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/urlsessiondownloadtask",
+      "area": "Foundation/URLSession",
+      "compileProbe": "Foundation/TaskProgress/compile_conf_URLSessionDownloadTask_ProgressReporting"
+    },
+    {
+      "name": "URLSessionTask:ProgressReporting",
+      "kind": "conformance",
+      "declaration": "extension URLSessionTask : ProgressReporting",
+      "availability": {
+        "iOS": "7.0",
+        "iPadOS": "7.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.9",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/urlsessiontask",
+      "area": "Foundation/URLSession",
+      "compileProbe": "Foundation/TaskProgress/compile_conf_URLSessionTask_ProgressReporting"
+    },
+    {
+      "name": "URLSessionTask.progress",
+      "kind": "property",
+      "declaration": "var progress: Progress { get }",
+      "requirementOf": "ProgressReporting",
+      "availability": {
+        "iOS": "11.0",
+        "iPadOS": "11.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.13",
+        "tvOS": "11.0",
+        "visionOS": "1.0",
+        "watchOS": "4.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/urlsessiontask/progress",
+      "area": "Foundation/URLSession",
+      "compileProbe": "Foundation/TaskProgress/compile_URLSessionTask_progress"
+    },
+    {
+      "name": "URLSessionUploadTask:ProgressReporting",
+      "kind": "conformance",
+      "declaration": "extension URLSessionUploadTask : ProgressReporting",
+      "availability": {
+        "iOS": "7.0",
+        "iPadOS": "7.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.9",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/urlsessionuploadtask",
+      "area": "Foundation/URLSession",
+      "compileProbe": "Foundation/TaskProgress/compile_conf_URLSessionUploadTask_ProgressReporting"
     }
   ]
 }

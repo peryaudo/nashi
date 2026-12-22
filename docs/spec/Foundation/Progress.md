@@ -88,7 +88,8 @@ TypeIndex ones); the others are new.
   `ProgressManager`; recorded in `docs/known-gaps.md`.
 - `OperationQueue.progress`, `URLSessionTask.progress` and the conformances to
   `ProgressReporting` that [PR] lists (`OperationQueue`, the `URLSession` tasks,
-  `NSBundleResourceRequest`): members of other classes; recorded in `docs/known-gaps.md`.
+  `NSBundleResourceRequest`): members of other classes. The queue and task ones are
+  `docs/spec/Foundation/TaskProgress.md`; the rest are recorded in `docs/known-gaps.md`.
 - Progress that other Foundation APIs report when there is a current progress (for example
   reading a file into `Data`, which [RN] mentions for `NSData`).
 

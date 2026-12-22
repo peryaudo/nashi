@@ -118,8 +118,7 @@ area `Foundation/URLSession`. The type entries of `URLSession` and `URLSessionTa
 `bytes(for:delegate:)`, `bytes(from:delegate:)` and `URLSession.AsyncBytes`; stream and
 WebSocket tasks, their factories and delegates, and `urlSession(_:dataTask:didBecome:)` for a
 stream task; `URLSessionTaskMetrics` and `urlSession(_:task:didFinishCollecting:)`;
-`URLSessionTask.progress` and the `ProgressReporting` conformance, because `Progress` was not
-declared then (`docs/spec/Foundation/Progress.md` now has the class and leaves these two out); `URLSessionConfiguration.urlCredentialStorage`, because `URLCredentialStorage` is
+`URLSessionConfiguration.urlCredentialStorage`, because `URLCredentialStorage` is
 not declared; the TLS-version, multipath and `proxyConfigurations` properties; the deprecated
 members (`init()`, `new()`, `backgroundSessionConfiguration(_:)`,
 `shouldUseExtendedBackgroundIdleMode`, `httpShouldUsePipelining`, `streamTask(with:)`); and the

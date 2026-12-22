@@ -55,7 +55,7 @@ private func roomFor(_ running: Int, max: Int) -> Bool {
 }
 
 @objc(NSOperationQueue)
-open class OperationQueue: NSObject, @unchecked Sendable {
+open class OperationQueue: NSObject, ProgressReporting, @unchecked Sendable {
     // All of it is read and written with operationLock held.
     private var entries: [QueueEntry] = []
     private var running = 0
@@ -85,6 +85,8 @@ open class OperationQueue: NSObject, @unchecked Sendable {
     }
 
     @objc(mainQueue)
+    open var progress: Progress { nashiUnimplemented("OperationQueue.progress") }
+
     open class var main: OperationQueue { mainQueue }
 
     /// D53: the queue whose operation the calling thread runs; on the main thread outside one,

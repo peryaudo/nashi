@@ -201,8 +201,8 @@ baseline unit and, since cycle 61, `Thread.detachNewThreadSelector(_:toTarget:wi
 
 - `NSConditionLock` [CL] and `NSAssertionHandlerKey`: not entries. The first is a lock class
   of its own, which BACKLOG.md does not name; the second belongs to `NSAssertionHandler`.
-- `OperationQueue.progress` and the conformance to `ProgressReporting` (recorded in
-  `docs/known-gaps.md`, "Foundation/Progress"), and the conformance to `Scheduler` with `schedule(after:tolerance:options:_:)`,
+- `OperationQueue.progress` and the conformance to `ProgressReporting`
+  (`docs/spec/Foundation/TaskProgress.md`), and the conformance to `Scheduler` with `schedule(after:tolerance:options:_:)`,
   `schedule(after:interval:tolerance:options:_:)`, `schedule(options:_:)`, `now`,
   `minimumTolerance`, `SchedulerTimeType` and `SchedulerOptions`
   (`Combine/FoundationIntegration`).
