@@ -166,6 +166,21 @@ final class BlendCoreTests: XCTestCase {
                     destination, "transparent source")
     }
 
+    func testAlphaOnlyBytes() {
+        // BlendModes/alpha_only_compositing and alpha_only_separable: destination
+        // byte 128, source alpha 153, and the recorded byte, to one byte.
+        let cases: [(BlendOperation, Double)] = [
+            (.clear, 0), (.sourceIn, 153), (.sourceOut, 0), (.sourceAtop, 204),
+            (.destinationOver, 128), (.destinationIn, 77), (.destinationOut, 52),
+            (.destinationAtop, 77), (.xor, 52), (.plusDarker, 255), (.plusLighter, 255),
+            (.multiply, 204), (.difference, 204), (.hue, 204),
+        ]
+        for (mode, expected) in cases {
+            let result = mode.compositeAlphaOnly(source: 153.0 / 255, destination: 128.0 / 255, coverage: 1)
+            XCTAssertEqual(result * 255, expected, accuracy: 1, "\(mode)")
+        }
+    }
+
     func testCoverageAndAlphaLimits() {
         let source = BlendPixel(0.5, 0, 0, 0.5)
         let destination = BlendPixel(0, 0.5, 0, 0.5)

@@ -315,17 +315,15 @@ public final class CGContext: Hashable {
         return drawingPixelBytes == 2 ? [0, 3] : [0]
     }
 
-    // Gray bitmaps composite their one color component like a channel of color.
-    // Alpha-only bitmaps are unobserved, and so are the nonseparable modes on gray
-    // with skipped alpha, in a layer or ending one.
+    // Layers on alpha-only bitmaps are unobserved under the other modes.
     private func requireSupported(_ mode: BlendOperation, _ operation: String, endingLayer: Bool = false) {
-        guard mode != .normal && mode != .copy else { return }
-        guard storedAlphaInfo != .alphaOnly else { nashiUnimplemented(operation) }
-        guard !mode.isNonseparable || storedBitsPerPixel == 32 ||
-              (!endingLayer && layers.isEmpty && (storedAlphaInfo == .none || storedAlphaInfo == .premultipliedLast)) else {
-            nashiUnimplemented(operation)
-        }
+        guard mode != .normal && mode != .copy && storedAlphaInfo == .alphaOnly else { return }
+        guard !endingLayer && layers.isEmpty else { nashiUnimplemented(operation) }
     }
+
+    // A gray bitmap with an alpha byte, skipped or not, and its layers have their
+    // own result under the nonseparable modes.
+    private func composesGrayAlpha(_ mode: BlendOperation) -> Bool { mode.isNonseparable && bitsPerPixel == 16 }
 
     // The destination pixel at `offset` as premultiplied RGBA, and its store.
     private func composite(at offset: Int, channels: [Int], _ body: (BlendPixel) -> BlendPixel) {
@@ -428,7 +426,13 @@ public final class CGContext: Hashable {
                     let amount = Self.coverageProduct(coverage[index], state.clip?[index] ?? 255)
                     guard amount != 0 else { continue }
                     composite(at: row * drawingStride + x * drawingPixelBytes, channels: channels) {
-                        if mode.isNonseparable && drawingPixelBytes == 2 {
+                        if drawingAlphaInfo == .alphaOnly {
+                            var result = $0
+                            result.w = mode.compositeAlphaOnly(source: source.w, destination: $0.w,
+                                                               coverage: Double(amount) / 255)
+                            return result
+                        }
+                        if composesGrayAlpha(mode) {
                             return BlendOperation.compositeNonseparableGrayAlpha(
                                 source: source, destination: $0, coverage: Double(amount) / 255)
                         }
@@ -676,7 +680,10 @@ public final class CGContext: Hashable {
                     var group = BlendPixel.zero
                     for channel in 0..<4 { group[channel] = Double(scaled(channel)) / 255 }
                     composite(at: target, channels: channels) {
-                        mode.composite(clippedSource: group, destination: $0,
+                        if composesGrayAlpha(mode) {
+                            return BlendOperation.compositeNonseparableGrayAlpha(source: group, destination: $0, coverage: 1)
+                        }
+                        return mode.composite(clippedSource: group, destination: $0,
                                        coverage: Double(coverage) / 255, levels: 255)
                     }
                     continue

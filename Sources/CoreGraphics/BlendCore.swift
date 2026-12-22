@@ -23,8 +23,24 @@ enum BlendOperation: Int32, CaseIterable {
         }
     }
 
+    // The stored byte of an alpha-only bitmap (memo, alpha-only bitmaps): the
+    // Porter-Duff modes treat it as a component of an opaque destination, and the
+    // others composite it as alpha.
+    func compositeAlphaOnly(source: Double, destination: Double, coverage: Double) -> Double {
+        switch self {
+        case .sourceIn, .sourceOut, .sourceAtop, .destinationOver, .destinationIn,
+             .destinationOut, .destinationAtop, .xor:
+            return composite(source: BlendPixel(repeating: source),
+                             destination: BlendPixel(destination, destination, destination, 1),
+                             coverage: coverage, levels: 255).x
+        default:
+            return composite(source: BlendPixel(0, 0, 0, source), destination: BlendPixel(0, 0, 0, destination),
+                             coverage: coverage, levels: 255).w
+        }
+    }
+
     // What all four nonseparable modes record on a premultiplied 8-bit gray bitmap
-    // with alpha, the gray held in the color channels (memo, gray bitmaps).
+    // with an alpha byte, the gray held in the color channels (memo, gray bitmaps).
     static func compositeNonseparableGrayAlpha(source: BlendPixel, destination: BlendPixel,
                                                coverage: Double) -> BlendPixel {
         let s = (source * unit(coverage) * 255).rounded(.toNearestOrAwayFromZero) / 255
