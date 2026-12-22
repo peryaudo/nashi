@@ -1,0 +1,298 @@
+{
+ "case": {
+  "id": "s815",
+  "ops": [
+   {
+    "op": "pathRect",
+    "values": [
+     "56",
+     "50",
+     "-35",
+     "5",
+     "2.0",
+     "0.0",
+     "0.0",
+     "0.5",
+     "0.0",
+     "0.0"
+    ]
+   },
+   {
+    "op": "pathLine",
+    "values": [
+     "-69",
+     "-62",
+     "1.0",
+     "0.0",
+     "0.0",
+     "1.0",
+     "0.0",
+     "0.0"
+    ]
+   },
+   {
+    "op": "pathMove",
+    "values": [
+     "49",
+     "-23",
+     "1.0",
+     "0.0",
+     "0.0",
+     "1.0",
+     "0.0",
+     "0.0"
+    ]
+   },
+   {
+    "op": "pathQuery",
+    "values": [
+     "-22",
+     "36",
+     "1",
+     "43",
+     "-58",
+     "-39",
+     "3",
+     "-38",
+     "-38",
+     "25",
+     "-14",
+     "-54"
+    ]
+   }
+  ]
+ },
+ "differences": [
+  "case.value[3].value[5][4][0]: expected true, got false",
+  "case.value[3].value[5][4][1]: expected true, got false"
+ ],
+ "expected": {
+  "kind": "value",
+  "value": [
+   {
+    "op": "pathRect",
+    "value": [
+     42.0,
+     25.0
+    ]
+   },
+   {
+    "op": "pathLine",
+    "value": [
+     -69.0,
+     -62.0
+    ]
+   },
+   {
+    "op": "pathMove",
+    "value": [
+     49.0,
+     -23.0
+    ]
+   },
+   {
+    "op": "pathQuery",
+    "value": [
+     [
+      [
+       0,
+       42.0,
+       25.0
+      ],
+      [
+       1,
+       112.0,
+       25.0
+      ],
+      [
+       1,
+       112.0,
+       27.5
+      ],
+      [
+       1,
+       42.0,
+       27.5
+      ],
+      [
+       4
+      ],
+      [
+       1,
+       -69.0,
+       -62.0
+      ],
+      [
+       0,
+       49.0,
+       -23.0
+      ]
+     ],
+     false,
+     [
+      49.0,
+      -23.0
+     ],
+     [
+      -69.0,
+      -62.0,
+      181.0,
+      89.5
+     ],
+     [
+      -69.0,
+      -62.0,
+      181.0,
+      89.5
+     ],
+     [
+      [
+       false,
+       false
+      ],
+      [
+       false,
+       false
+      ],
+      [
+       true,
+       true
+      ],
+      [
+       false,
+       false
+      ],
+      [
+       true,
+       true
+      ],
+      [
+       false,
+       false
+      ]
+     ]
+    ]
+   }
+  ]
+ },
+ "interpreter_sha256": "01fe79bc7da8cbd79f36d90d8d6ce26fb8fee821aac9795e7faee048fdc1868c",
+ "linux": {
+  "record": {
+   "kind": "value",
+   "value": [
+    {
+     "op": "pathRect",
+     "value": [
+      42.0,
+      25.0
+     ]
+    },
+    {
+     "op": "pathLine",
+     "value": [
+      -69.0,
+      -62.0
+     ]
+    },
+    {
+     "op": "pathMove",
+     "value": [
+      49.0,
+      -23.0
+     ]
+    },
+    {
+     "op": "pathQuery",
+     "value": [
+      [
+       [
+        0,
+        42.0,
+        25.0
+       ],
+       [
+        1,
+        112.0,
+        25.0
+       ],
+       [
+        1,
+        112.0,
+        27.5
+       ],
+       [
+        1,
+        42.0,
+        27.5
+       ],
+       [
+        4
+       ],
+       [
+        1,
+        -69.0,
+        -62.0
+       ],
+       [
+        0,
+        49.0,
+        -23.0
+       ]
+      ],
+      false,
+      [
+       49.0,
+       -23.0
+      ],
+      [
+       -69.0,
+       -62.0,
+       181.0,
+       89.5
+      ],
+      [
+       -69.0,
+       -62.0,
+       181.0,
+       89.5
+      ],
+      [
+       [
+        false,
+        false
+       ],
+       [
+        false,
+        false
+       ],
+       [
+        true,
+        true
+       ],
+       [
+        false,
+        false
+       ],
+       [
+        false,
+        false
+       ],
+       [
+        false,
+        false
+       ]
+      ]
+     ]
+    }
+   ]
+  },
+  "status": "ok"
+ },
+ "module": "CoreGraphics",
+ "oracle_env_sha256": "549b181107a6e0b776acf2bdf61b64b39a1ec3e628b39c5e1d201efaa4bcfcd4",
+ "origin": {
+  "id": "s815"
+ },
+ "origin_ops": 30,
+ "regression": 1
+}
