@@ -503,17 +503,101 @@ def compile_icon_set(path, bundle):
             filenames.add(filename)
 
 
-def compile_asset_catalog(path, bundle):
-    asset_metadata(path)
+def image_signature(path, suffix):
+    with regular_file(path).open("rb") as stream:
+        head = stream.read(8)
+    return head == b"\x89PNG\r\n\x1a\n" if suffix == ".png" else head.startswith(b"\xff\xd8\xff")
+
+
+def compile_image_set(path, name, bundle):
+    contents = asset_metadata(path)
+    if set(contents) - {"images", "info", "properties"}:
+        raise ValueError(f"{path}: unsupported image set keys")
+    properties = contents.get("properties", {})
+    intent = properties.get("template-rendering-intent", "automatic")
+    if set(properties) - {"template-rendering-intent"} or intent not in ("automatic", "original", "template"):
+        raise ValueError(f"{path}: unsupported image set properties")
+    if not isinstance(contents["images"], list):
+        raise ValueError(f"{path}: expected images")
+    variants = []
+    filenames = set()
+    slots = set()
+    for image in contents["images"]:
+        if not isinstance(image, dict):
+            raise ValueError(f"{path}: invalid image")
+        if "filename" not in image:
+            continue  # An unassigned slot contains no image.
+        appearances = image.get("appearances", [])
+        dark = [{"appearance": "luminosity", "value": "dark"}]
+        light = [{"appearance": "luminosity", "value": "light"}]
+        if (set(image) - {"idiom", "scale", "filename", "appearances"} or image.get("idiom") != "universal"
+                or image.get("scale") not in ("1x", "2x", "3x") or appearances not in ([], dark, light)):
+            raise ValueError(f"{path}: unsupported image variant")
+        appearance = appearances[0]["value"] if appearances else "any"
+        scale = int(image["scale"][0])
+        if (scale, appearance) in slots:
+            raise ValueError(f"{path}: duplicate image variant")
+        slots.add((scale, appearance))
+        filename = resource_name(image["filename"])
+        suffix = Path(filename).suffix.lower()
+        if suffix not in (".png", ".jpg", ".jpeg"):
+            raise ValueError(f"{path}: unsupported image {filename}")
+        if not image_signature(path / filename, suffix):
+            raise ValueError(f"{path}: {filename} does not hold the image its name states")
+        filenames.add(filename)
+        variants.append({"scale": scale, "appearance": appearance, "filename": filename})
+    if not variants:
+        return
+    destination = bundle / "NashiImages" / (name + ".imageset")
+    write_resource_plist(bundle / "NashiImages" / (name + ".plist"),
+                         {"renderingIntent": intent, "images": variants})
+    destination.mkdir()
+    for filename in sorted(filenames):
+        shutil.copyfile(regular_file(path / filename), destination / filename)
+
+
+def provides_namespace(path):
+    if not os.path.lexists(path / "Contents.json"):
+        return False
+    contents = asset_metadata(path)
+    properties = contents.get("properties", {})
+    value = properties.get("provides-namespace", False)
+    if set(contents) - {"info", "properties"} or set(properties) - {"provides-namespace"} or type(value) is not bool:
+        raise ValueError(f"{path}: unsupported folder properties")
+    return value
+
+
+def compile_asset_folder(path, bundle, namespace):
     for child in sorted(path.iterdir()):
         if child.name == "Contents.json" or child.name.startswith("."):
             continue
-        if child.suffix == ".colorset":
+        if child.suffix == ".imageset":
+            compile_image_set(child, namespace + child.stem, bundle)
+        elif child.suffix == ".colorset" and not namespace:
             compile_color_set(child, bundle)
-        elif child.suffix == ".appiconset":
+        elif child.suffix == ".appiconset" and not namespace:
             compile_icon_set(child, bundle)
+        elif not child.suffix and stat.S_ISDIR(child.lstat().st_mode):
+            compile_asset_folder(child, bundle,
+                                 namespace + child.name + "/" if provides_namespace(child) else namespace)
         else:
-            raise ValueError(f"{child}: unsupported asset kind {child.suffix or child.name}")
+            where = " in a folder with a namespace" if namespace else ""
+            raise ValueError(f"{child}: unsupported asset kind {child.suffix or child.name}{where}")
+
+
+def compile_asset_catalog(path, bundle):
+    asset_metadata(path)
+    compile_asset_folder(path, bundle, "")
+
+
+def compile_loose_image(path, bundle):
+    # A name with a device modifier would be preferred over the plain one, which is not implemented.
+    if "~" in path.name:
+        raise ValueError(f"{path}: unsupported resource kind device-specific image")
+    if not image_signature(path, ".png"):
+        raise ValueError(f"{path}: not a PNG image")
+    with (bundle / resource_name(path.name)).open("xb") as stream:
+        stream.write(path.read_bytes())
 
 
 def compile_string_catalog(path, bundle):
@@ -559,6 +643,8 @@ def compile_resources(resources, bundle, info):
                 compile_asset_catalog(path, bundle)
             elif path.suffix == ".xcstrings":
                 languages.add(compile_string_catalog(path, bundle))
+            elif path.suffix == ".png":
+                compile_loose_image(path, bundle)
             else:
                 raise ValueError(f"{path}: unsupported resource kind {path.suffix or path.name}")
         except (KeyError, TypeError, AttributeError, OverflowError) as error:
@@ -638,7 +724,7 @@ def build_app(args, *, quiet=False):
         raise ValueError(f"app target {name} has unsupported resources: explicit .process declarations required")
     for resource in declaration["resources"]:
         path = source_dir / resource["path"]
-        if set(resource["rule"]) != {"process"} or path.suffix not in (".xcassets", ".xcstrings"):
+        if set(resource["rule"]) != {"process"} or path.suffix not in (".xcassets", ".xcstrings", ".png"):
             raise ValueError(f"app target {name} has unsupported resources\n{path}: unsupported resource kind or rule")
         resources.append(path)
     if len(set(resources)) != len(resources):

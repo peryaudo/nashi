@@ -8,7 +8,7 @@ internal import NashiRuntime
 
 // docs/spec/UIKit/UIImage.md, D1–D10 and U1–U10, U50–U52.
 @objc(UIImage)
-open class UIImage: NSObject, NSSecureCoding, NSItemProviderReading, NSItemProviderWriting, @unchecked Sendable {
+open class UIImage: NSObject, NSSecureCoding, NSItemProviderReading, NSItemProviderWriting, _NashiNamedImageLookup, @unchecked Sendable {
     // Type references from the UIImage inventory; their own member inventories remain open.
     open class Configuration: NSObject {}
     open class SymbolConfiguration: Configuration {}
@@ -44,12 +44,9 @@ open class UIImage: NSObject, NSSecureCoding, NSItemProviderReading, NSItemProvi
         public static let stretch = Self(rawValue: 1)!
     }
 
-    // Other documented constructors and operations are outside the bitmap construction slice.
-    public init?(named name: String) { nashiUnimplemented("UIImage.init(named:)") }
-    public init?(named name: String, in bundle: Bundle?, compatibleWith traitCollection: UITraitCollection?) { nashiUnimplemented("UIImage.init(named:in:compatibleWith:)") }
-    public init?(named name: String, in bundle: Bundle?, with configuration: Configuration?) { nashiUnimplemented("UIImage.init(named:in:with:)") }
+    // Other documented constructors and operations are outside the bitmap construction slice. The by-name
+    // initializers are in UIImage+Named.swift.
     public convenience init?(named name: String, in bundle: Bundle? = nil, variableValue: Double, configuration: Configuration? = nil) { nashiUnimplemented("UIImage.init(named:in:variableValue:configuration:)") }
-    public required convenience init(imageLiteralResourceName name: String) { nashiUnimplemented("UIImage.init(imageLiteralResourceName:)") }
     public init?(systemName name: String) { nashiUnimplemented("UIImage.init(systemName:)") }
     public init?(systemName name: String, compatibleWith traitCollection: UITraitCollection?) { nashiUnimplemented("UIImage.init(systemName:compatibleWith:)") }
     public init?(systemName name: String, withConfiguration configuration: Configuration?) { nashiUnimplemented("UIImage.init(systemName:withConfiguration:)") }
@@ -254,6 +251,13 @@ open class UIImage: NSObject, NSSecureCoding, NSItemProviderReading, NSItemProvi
             if let data = NSData(contentsOfFile: candidate.path) { return (data as Data, candidate.scale) }
         }
         return nil
+    }
+
+    // docs/spec/UIKit/UIImage.md, "Images of the app's bundle".
+    static func nashiNamedImage(data: Data, scale: CGFloat, mode: RenderingMode) -> UIImage? {
+        guard let decoded = decode(data) else { return nil }
+        return UIImage(backing: decoded.image, scale: scale, orientation: decoded.orientation, mode: mode,
+                       alignment: .zero, caps: .zero, resizingMode: .tile)
     }
 
     private static func decode(_ data: Data) -> (image: CGImage, orientation: Orientation)? {

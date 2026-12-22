@@ -7,9 +7,11 @@ https://developer.apple.com/documentation/uikit/uiimage (read 2026-12-19 and 202
 The class inventory now has oracle goldens for these compile probes. Their runtime behavior
 remains outside the M6 construction slice.
 
-- Asset catalogs: `init(named:)`, `init(named:in:compatibleWith:)`, `init(named:in:with:)`,
-  `init(imageLiteralResourceName:)`, `init(resource:)`, `imageAsset`. They need a compiled catalog in the
-  app bundle.
+- Asset catalogs: `init(resource:)` and `imageAsset`. The by-name initializers find image sets
+  and PNG files (memo, "Images of the app's bundle"). Still missing: symbol sets, other idioms,
+  gamuts and appearances, vector and single-scale images; `init(named:in:with:)` with a
+  configuration and lookups on a subclass trap. The target's lookup without traits is always
+  light, and a `UIImageView` under a dark style keeps the image it was given.
 - System symbols: `init(systemName:)`, `init(systemName:compatibleWith:)`,
   `init(systemName:withConfiguration:)`, `init(systemName:variableValue:configuration:)`,
   `init(named:in:variableValue:configuration:)`, `applyingSymbolConfiguration(_:)`,

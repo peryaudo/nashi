@@ -2823,6 +2823,102 @@ import CoreGraphics
             with self.assertRaisesRegex(ValueError, "unsupported color space display-p3"):
                 compile_resources([assets], bundle, {})
 
+    def test_resource_compiler_compiles_image_sets_and_loose_images(self):
+        compile_resources = runpy.run_path(str(REPOSITORY / "nashi"))["compile_resources"]
+        png = b"\x89PNG\r\n\x1a\n" + b"payload"
+        metadata = {"info": {"author": "xcode", "version": 1}}
+        dark = [{"appearance": "luminosity", "value": "dark"}]
+
+        def folder(directory, contents):
+            directory.mkdir(parents=True)
+            (directory / "Contents.json").write_text(json.dumps({**metadata, **contents}))
+            return directory
+
+        with tempfile.TemporaryDirectory(prefix="nashi-image-sets-") as scratch:
+            root = Path(scratch)
+            assets = folder(root / "Assets.xcassets", {})
+            plain = folder(assets / "Plain", {})
+            space = folder(assets / "Space", {"properties": {"provides-namespace": True}})
+            inner = folder(space / "Inner", {})
+            entries = [{"idiom": "universal", "scale": "1x", "filename": "a.png"},
+                       {"idiom": "universal", "scale": "2x"},
+                       {"idiom": "universal", "scale": "3x", "filename": "b.png", "appearances": dark}]
+            for directory, properties in ((plain / "One.imageset", {}),
+                                          (inner / "Two.imageset",
+                                           {"template-rendering-intent": "template"})):
+                folder(directory, {"images": entries, "properties": properties})
+                for name in ("a.png", "b.png"):
+                    (directory / name).write_bytes(png + name.encode())
+            loose = root / "photo@2x.png"
+            loose.write_bytes(png)
+            bundle = root / "App.app"
+            bundle.mkdir()
+            compile_resources([assets, loose], bundle, {})
+            variants = [{"scale": 1, "appearance": "any", "filename": "a.png"},
+                        {"scale": 3, "appearance": "dark", "filename": "b.png"}]
+            for name, intent in (("One", "automatic"), ("Space/Two", "template")):
+                record = plistlib.loads((bundle / "NashiImages" / (name + ".plist")).read_bytes())
+                self.assertEqual(record, {"renderingIntent": intent, "images": variants})
+                self.assertEqual((bundle / "NashiImages" / (name + ".imageset") / "b.png").read_bytes(),
+                                 png + b"b.png")
+            self.assertEqual((bundle / "photo@2x.png").read_bytes(), png)
+
+    def test_resource_compiler_names_unsupported_images(self):
+        compile_resources = runpy.run_path(str(REPOSITORY / "nashi"))["compile_resources"]
+        png = b"\x89PNG\r\n\x1a\n"
+        metadata = {"info": {"author": "xcode", "version": 1}}
+        image = {"idiom": "universal", "scale": "1x", "filename": "a.png"}
+        cases = (
+            ({"images": [{**image, "idiom": "iphone"}]}, "unsupported image variant"),
+            ({"images": [{**image, "scale": "4x"}]}, "unsupported image variant"),
+            ({"images": [{**image, "display-gamut": "display-P3"}]}, "unsupported image variant"),
+            ({"images": [{**image, "appearances": [{"appearance": "contrast", "value": "high"}]}]},
+             "unsupported image variant"),
+            ({"images": [image, image]}, "duplicate image variant"),
+            ({"images": [{**image, "filename": "a.pdf"}]}, "unsupported image a.pdf"),
+            ({"images": [{**image, "filename": "text.png"}]}, "does not hold the image"),
+            ({"images": [{**image, "filename": "link.png"}]}, "must be a regular file"),
+            ({"images": [image], "properties": {"preserves-vector-representation": True}},
+             "unsupported image set properties"),
+        )
+        for contents, reason in cases:
+            with self.subTest(reason=reason, contents=contents), \
+                    tempfile.TemporaryDirectory(prefix="nashi-image-sets-") as scratch:
+                root = Path(scratch)
+                directory = root / "Assets.xcassets/Name.imageset"
+                directory.mkdir(parents=True)
+                (directory.parent / "Contents.json").write_text(json.dumps(metadata))
+                (directory / "Contents.json").write_text(json.dumps({**metadata, **contents}))
+                (directory / "a.png").write_bytes(png)
+                (directory / "a.pdf").write_bytes(b"%PDF")
+                (directory / "text.png").write_text("text")
+                (directory / "link.png").symlink_to("a.png")
+                bundle = root / "App.app"
+                bundle.mkdir()
+                with self.assertRaisesRegex(ValueError, reason):
+                    compile_resources([directory.parent], bundle, {})
+        for kind, reason in (("Name.symbolset", "unsupported asset kind .symbolset"),
+                             ("Name.dataset", "unsupported asset kind .dataset"),
+                             ("Space/Name.colorset", "unsupported asset kind .colorset in a folder"),
+                             ("photo~ipad.png", "device-specific image"),
+                             ("photo.jpg", "unsupported resource kind .jpg")):
+            with self.subTest(kind=kind), tempfile.TemporaryDirectory(prefix="nashi-image-sets-") as scratch:
+                root = Path(scratch)
+                bundle = root / "App.app"
+                bundle.mkdir()
+                if kind.endswith("set"):
+                    resource = root / "Assets.xcassets"
+                    (resource / kind).mkdir(parents=True)
+                    (resource / "Contents.json").write_text(json.dumps(metadata))
+                    if "/" in kind:
+                        (resource / "Space/Contents.json").write_text(
+                            json.dumps({**metadata, "properties": {"provides-namespace": True}}))
+                else:
+                    resource = root / kind
+                    resource.write_bytes(png)
+                with self.assertRaisesRegex(ValueError, reason):
+                    compile_resources([resource], bundle, {})
+
     def test_rejects_unsupported_settings_and_resources(self):
         cases = (
             ('swiftSettings: [.define("FEATURE")]', "build settings"),

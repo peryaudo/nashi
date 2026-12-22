@@ -3,7 +3,7 @@
 
 `nashi run` takes a directory with a package manifest or with an Xcode
 project. `nashi build` processes SwiftPM `.process` resource declarations naming an
-`.xcassets` directory or an `.xcstrings` file. The same resource compilation
+`.xcassets` directory, an `.xcstrings` file or a `.png` file. The same resource compilation
 function accepts the paths produced by the Xcode project plan (see
 `docs/spec/nashi/XcodeProjReader.md`). Xcode target compilation is a subsequent
 item. Resources are written to the staged app bundle before publishing it.
@@ -24,6 +24,19 @@ lookup.
   unassigned has no output. Other variants, a dark color without an Any color,
   and other spaces are diagnosed, including Display P3 until the CoreGraphics
   color space is implemented.
+- `NashiImages/<name>.plist` describes an image set as a binary property list:
+  `renderingIntent` (`automatic`, `original` or `template`) and `images`, each with `scale` (1, 2
+  or 3), `appearance` (`any`, `light` or `dark`) and `filename`. The files are copied to
+  `NashiImages/<name>.imageset/`. `<name>` is the set's name after the names of the enclosing
+  folders that provide a namespace, joined by `/`. A set of no file has no output. Supported are
+  the `universal` idiom, PNG and JPEG files whose first bytes state that format, and the
+  `luminosity` appearance; every other key, value or file kind is diagnosed. UIKit's lookup is in
+  `docs/spec/UIKit/UIImage.md`, "Images of the app's bundle".
+- A folder of a catalog is a directory without a suffix; its `Contents.json` is optional and may
+  state `provides-namespace`. Color sets and app icon sets are compiled from folders without a
+  namespace and diagnosed inside one.
+- A loose `.png` file is copied to the root of the bundle under its own name. A name with `~`
+  (a device's image) is diagnosed.
 - `NashiAppIcons/<name>/Contents.plist` holds the app icon set metadata as a
   binary property list. Referenced PNG files are copied beside it using their
   original names, once per filename. Unassigned icon slots have no image.

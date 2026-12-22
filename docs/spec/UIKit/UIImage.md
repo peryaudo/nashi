@@ -582,12 +582,59 @@ gives a new image with the source's backing and attributes, nil for an image wit
 The right-to-left copy keeps the backing and every attribute, and later copies keep its flag (D11).
 The flag does not take part in equality.
 
+## Images of the app's bundle
+
+State (2026-12-22): from the documentation below and the design of the target. The oracle
+recording of `Tests/NamedImagesApp` (`app-launch`) is not yet taken, so none of these rules is
+verified against the simulator. No probe covers them: the probes' host holds no catalog.
+
+Read 2026-12-22, in JSON form, from `https://developer.apple.com/documentation/uikit/uiimage`:
+`/init(named:)`, `/init(named:in:compatiblewith:)`, `/init(named:in:with:)` and
+`/init(imageliteralresourcename:)`.
+
+Documented: a name is that of an image asset or a file; a `nil` bundle is the app's main bundle;
+the answer is `nil` when nothing is found. `init(named:)` takes the variant best suited to the
+main screen, `init(named:in:compatibleWith:)` the one best matching the traits (`nil`: the main
+screen's), `init(named:in:with:)` the one matching the configuration. The system keeps the images
+it found in a cache, which it may purge of unused ones.
+
+Rules of the target (assumptions that the recording is to confirm):
+
+- A name is looked up among the built image sets first, then among the bundle's PNG files. A
+  name part that is empty, `.` or `..`, or a name holding U+0000, finds nothing.
+- An image set is found by its name; a folder with a namespace prefixes its name and `/`, a
+  folder without one adds nothing. The name is matched with its case.
+- Of an image set, the dark variants are used under a dark trait collection, the variants for
+  light under another, and the variants for any appearance when there is none of those. The
+  appearance is chosen before the scale. Of those, the largest scale is used (the screen's is 3).
+  Traits without a style, and `init(named:)`, are light.
+- The image's scale is the variant's. Its rendering mode is `alwaysTemplate` or
+  `alwaysOriginal` when the set states that rendering intent, otherwise `automatic`.
+- A PNG file is found by its name with or without `.png` (lower case). `name@3x.png`,
+  `name@2x.png`, `name.png` and `name@1x.png` are tried in that order; the scale is that of the
+  suffix, and 1 without one. Its rendering mode is `automatic`.
+- A second lookup of the same name in the same bundle under the same style gives the same
+  object; the target never purges.
+- `init(imageLiteralResourceName:)` gives what `init(named:)` gives.
+- `init(named:in:with:)` with a configuration, and these initializers on a subclass of
+  `UIImage`, stop with `nashiUnimplemented`.
+
+The initializers are declared in an extension of the underscored protocol
+`_NashiNamedImageLookup`: only there can a Swift initializer answer with an existing instance.
+
 ## Ended the process
 
-No public golden for this area records a process ending.
+No public golden for this area records a process ending. `init(imageLiteralResourceName:)` for a
+name that finds no image stops the process in the target, having no other answer to give; the
+simulator's behavior is not observed.
 
 ## Not probed
 
+- Images of the app's bundle, beyond the recording's inputs: `init(imageLiteralResourceName:)`
+  with a missing name (one launch ending there); `init(named:)` in an app launched in dark
+  appearance; a bundle other than the main one; a PNG file in a folder of the bundle; files with
+  `~iphone` names; a set with only dark variants looked up in light; a set whose largest scale is
+  absent for one appearance but not for another; a JPEG with an Exif orientation in a set.
 - Drawing, further inputs. The target's choices are in "Target implementation slice".
   - The device pixels per point of a resizable image are taken from the current transformation
     matrix. A context whose user transform scales, against one whose own scale differs, would
