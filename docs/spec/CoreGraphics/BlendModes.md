@@ -635,6 +635,18 @@ normalized, the samples agree within one byte with:
 | plusDarker, plusLighter | min(1, D + A) | min(1, D + v) |
 | separable and nonseparable | A | v + D (1 - v) |
 
+## Awaiting goldens
+
+These public probes have no golden yet. Each name ends in `separable`, `nonseparable` or
+`compositing`, in the layer of the `alpha_only_layer_pixels_` drawing.
+
+- `alpha_only_layer_coverage_image_` draws premultiplied pixels into a half-pixel rectangle and,
+  tiled and untiled, under a half-pixel clip. Nashi ends the process as unimplemented at a partly
+  covered pixel.
+- `alpha_only_layer_formats_` draws gray images, opaque and with premultiplied alpha, and
+  straight-alpha RGBA images. Nashi takes `v` from the red component as converted to premultiplied
+  RGB for every format, which these decide.
+
 ## How the probes record
 
 As in `CoreGraphics/BitmapContext`: RGBA, 8 bits, device RGB, `premultipliedLast` unless the probe is
@@ -671,11 +683,6 @@ mode each, the tiled image draw, the group under a partly covering clip and a gr
 
 Unspecified: confirm with a probe. Each point names the inputs that would settle it.
 
-- **Other image draws in a layer on alpha-only bitmaps.** A partly covered pixel ends the
-  process as unimplemented under modes other than normal and copy; the `alpha_only_layer_pixels_`
-  drawing into a half-pixel rectangle would settle it. Nashi takes `v` from the red component
-  as converted to premultiplied RGB for every image format; a gray image and a straight-alpha
-  image in that drawing would settle it.
 - **The other separable and Porter-Duff modes on gray bitmaps.** Nashi applies the color
   formulas to the gray component as observed for multiply, difference and sourceIn. The
   `gray_multiply` operands under the remaining modes would settle them.
