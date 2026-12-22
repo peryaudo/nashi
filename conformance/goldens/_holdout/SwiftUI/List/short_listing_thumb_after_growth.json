@@ -1,0 +1,82 @@
+{
+  "probe": "SwiftUI/List/short_listing_thumb_after_growth",
+  "records": [
+    {
+      "key": "beforeScrollCount",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "beforeIndicator",
+      "kind": "geometry",
+      "value": [
+        [396.0, 740.0, 3.0, 7.0]
+      ]
+    },
+    {
+      "key": "beforeBounds",
+      "kind": "geometry",
+      "value": [0.0, -62.0, 402.0, 874.0]
+    },
+    {
+      "key": "beforeContentSize",
+      "kind": "geometry",
+      "value": [402.0, 255.0]
+    },
+    {
+      "key": "beforeInset",
+      "kind": "geometry",
+      "value": [0.0, 0.0, 0.0, 0.0]
+    },
+    {
+      "key": "beforeAdjusted",
+      "kind": "geometry",
+      "value": [62.0, 0.0, 34.0, 0.0]
+    },
+    {
+      "key": "beforeSafeArea",
+      "kind": "geometry",
+      "value": [62.0, 0.0, 34.0, 0.0]
+    },
+    {
+      "key": "afterScrollCount",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "afterIndicator",
+      "kind": "geometry",
+      "value": [
+        [396.0, 740.0, 3.0, 7.0]
+      ]
+    },
+    {
+      "key": "afterBounds",
+      "kind": "geometry",
+      "value": [0.0, -62.0, 402.0, 874.0]
+    },
+    {
+      "key": "afterContentSize",
+      "kind": "geometry",
+      "value": [402.0, 355.0]
+    },
+    {
+      "key": "afterInset",
+      "kind": "geometry",
+      "value": [0.0, 0.0, 0.0, 0.0]
+    },
+    {
+      "key": "afterAdjusted",
+      "kind": "geometry",
+      "value": [62.0, 0.0, 34.0, 0.0]
+    },
+    {
+      "key": "afterSafeArea",
+      "kind": "geometry",
+      "value": [62.0, 0.0, 34.0, 0.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "104186df2ddf35d8e5b3eaff3d10d9cdebbde1aaf68f861529a645c9bbaf2933"
+}

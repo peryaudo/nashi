@@ -1,0 +1,129 @@
+{
+  "probe": "SwiftUI/List/indicator_sheet",
+  "records": [
+    {
+      "key": "beforeScrollCount",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "beforeIndicator",
+      "kind": "geometry",
+      "value": [
+        [396.0, 634.0, 3.0, 7.0]
+      ]
+    },
+    {
+      "key": "beforeBounds",
+      "kind": "geometry",
+      "value": [0.0, -168.0, 402.0, 874.0]
+    },
+    {
+      "key": "beforeContentSize",
+      "kind": "geometry",
+      "value": [402.0, 260.0]
+    },
+    {
+      "key": "beforeInset",
+      "kind": "geometry",
+      "value": [0.0, 0.0, 0.0, 0.0]
+    },
+    {
+      "key": "beforeAdjusted",
+      "kind": "geometry",
+      "value": [168.0, 0.0, 34.0, 0.0]
+    },
+    {
+      "key": "beforeSafeArea",
+      "kind": "geometry",
+      "value": [168.0, 0.0, 34.0, 0.0]
+    },
+    {
+      "key": "presented",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "coveredScrollCount",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "coveredIndicator",
+      "kind": "geometry",
+      "value": [
+        [396.0, 634.0, 3.0, 7.0]
+      ]
+    },
+    {
+      "key": "coveredBounds",
+      "kind": "geometry",
+      "value": [0.0, -168.0, 402.0, 874.0]
+    },
+    {
+      "key": "coveredContentSize",
+      "kind": "geometry",
+      "value": [402.0, 260.0]
+    },
+    {
+      "key": "coveredInset",
+      "kind": "geometry",
+      "value": [0.0, 0.0, 0.0, 0.0]
+    },
+    {
+      "key": "coveredAdjusted",
+      "kind": "geometry",
+      "value": [168.0, 0.0, 34.0, 0.0]
+    },
+    {
+      "key": "coveredSafeArea",
+      "kind": "geometry",
+      "value": [168.0, 0.0, 34.0, 0.0]
+    },
+    {
+      "key": "dismissed",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "afterScrollCount",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "afterIndicator",
+      "kind": "geometry",
+      "value": [
+        [396.0, 634.0, 3.0, 7.0]
+      ]
+    },
+    {
+      "key": "afterBounds",
+      "kind": "geometry",
+      "value": [0.0, -168.0, 402.0, 874.0]
+    },
+    {
+      "key": "afterContentSize",
+      "kind": "geometry",
+      "value": [402.0, 260.0]
+    },
+    {
+      "key": "afterInset",
+      "kind": "geometry",
+      "value": [0.0, 0.0, 0.0, 0.0]
+    },
+    {
+      "key": "afterAdjusted",
+      "kind": "geometry",
+      "value": [168.0, 0.0, 34.0, 0.0]
+    },
+    {
+      "key": "afterSafeArea",
+      "kind": "geometry",
+      "value": [168.0, 0.0, 34.0, 0.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "5f9b58fdeb4182100af7d981684ceecc33dfaa6945133e7ff5f6627688cf554b"
+}
