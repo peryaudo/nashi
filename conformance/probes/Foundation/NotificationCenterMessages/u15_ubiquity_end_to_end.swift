@@ -1,0 +1,43 @@
+// SPDX-License-Identifier: Apache-2.0
+import Foundation
+import ProbeKit
+
+private final class Tally: @unchecked Sendable {
+    private let lock = NSLock()
+    private var hits: [String: [Int]] = [:]
+    func add(_ key: String, _ value: Int = 0) {
+        lock.lock(); defer { lock.unlock() }
+        hits[key, default: []].append(value)
+    }
+    func count(_ key: String) -> Int { list(key).count }
+    func list(_ key: String) -> [Int] {
+        lock.lock(); defer { lock.unlock() }
+        return hits[key] ?? []
+    }
+    func sorted(_ key: String) -> [Int] { list(key).sorted() }
+}
+
+@MainActor
+func probe_Foundation_NotificationCenterMessages_u15_ubiquity_end_to_end(_ r: Recorder) {
+    if #available(iOS 26.0, *) {
+        let center = NotificationCenter()
+        let tally = Tally()
+        let subject = FileManager()
+        let byIdentifier = center.addObserver(of: FileManager.self, for: .ubiquityIdentityDidChange) { _ in tally.add("identifier") }
+        let byType = center.addObserver(for: FileManager.UbiquityIdentityDidChangeMessage.self) { _ in tally.add("type") }
+        let identity = ObjectIdentifier(subject)
+        let block = center.addObserver(forName: FileManager.UbiquityIdentityDidChangeMessage.name, object: nil, queue: nil) { note in
+            tally.add("block", (note.object as AnyObject?).map { ObjectIdentifier($0) } == identity ? 1 : 0)
+        }
+        center.post(name: FileManager.UbiquityIdentityDidChangeMessage.name, object: subject)
+        r.record("identifierFromNotification", tally.count("identifier"))
+        r.record("typeFromNotification", tally.count("type"))
+        center.post(FileManager.UbiquityIdentityDidChangeMessage(), subject: subject)
+        r.record("identifierTotal", tally.count("identifier"))
+        r.record("typeTotal", tally.count("type"))
+        r.record("blockSubjectMatches", tally.list("block"))
+        center.removeObserver(byIdentifier)
+        center.removeObserver(byType)
+        center.removeObserver(block)
+    }
+}

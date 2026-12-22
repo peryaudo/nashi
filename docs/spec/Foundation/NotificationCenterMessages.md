@@ -221,6 +221,10 @@ own are declared at file scope.
 At most forty besides the compile probes, one compile probe a symbol, named by the
 `compileProbe` fields of `api-docs/Foundation.json`. U1 to U16 are the list; the pairs that share
 a setup go in one probe only where the recorded keys keep the behaviors apart.
+The probes of U1 to U16 are named `u<n>_…`. U8 is recorded without the order between the two
+registrations: each subscriber has its own log, and no probe records which of them was served
+first (R65); the probe registers them in either order and records that each ran before `post`
+returned.
 
 ## What Nashi declares
 
