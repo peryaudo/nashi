@@ -1,0 +1,308 @@
+{
+  "probe": "Foundation/URLSession/delegate_data_type_sweep",
+  "records": [
+    {
+      "key": "controlSent",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "controlArrivedBeforeEnd",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "cssSent",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "cssArrivedBeforeEnd",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "csvSent",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "csvArrivedBeforeEnd",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "textXmlSent",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "textXmlArrivedBeforeEnd",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "applicationXmlSent",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "applicationXmlArrivedBeforeEnd",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "pdfSent",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "pdfArrivedBeforeEnd",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "javascriptSent",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "javascriptArrivedBeforeEnd",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "zipSent",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "zipArrivedBeforeEnd",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "jpegSent",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "jpegArrivedBeforeEnd",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "svgSent",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "svgArrivedBeforeEnd",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "mpegSent",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "mpegArrivedBeforeEnd",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "mp4Sent",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "mp4ArrivedBeforeEnd",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "mixedSent",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "mixedArrivedBeforeEnd",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "unknownSent",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "unknownArrivedBeforeEnd",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "plainNosniffSent",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "plainNosniffArrivedBeforeEnd",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "controlCompleted",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "controlBytesAtEnd",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "cssCompleted",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "cssBytesAtEnd",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "csvCompleted",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "csvBytesAtEnd",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "textXmlCompleted",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "textXmlBytesAtEnd",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "applicationXmlCompleted",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "applicationXmlBytesAtEnd",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "pdfCompleted",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "pdfBytesAtEnd",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "javascriptCompleted",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "javascriptBytesAtEnd",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "zipCompleted",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "zipBytesAtEnd",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "jpegCompleted",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "jpegBytesAtEnd",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "svgCompleted",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "svgBytesAtEnd",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "mpegCompleted",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "mpegBytesAtEnd",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "mp4Completed",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "mp4BytesAtEnd",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "mixedCompleted",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "mixedBytesAtEnd",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "unknownCompleted",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "unknownBytesAtEnd",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "plainNosniffCompleted",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "plainNosniffBytesAtEnd",
+      "kind": "value",
+      "value": 1
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c8dff45c50001b1cf2bf01d1c81c8244761850bfee8be054bb9fbaa6f5869b3d"
+}
