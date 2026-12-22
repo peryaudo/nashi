@@ -376,3 +376,7 @@ In the first app's recorded trees (`apps/clean-architecture-swiftui/recorded-tre
 screen has the header and static text traits (raw value 65600; steps `country`, `flag`, `close`). The root's large title, the large title of a sheet's root and every
 inline title have the header trait alone (65536). The target adds static text to the scrolling title of a pushed list. The `navigation_title_accessibility_*`
 goldens record no traits at all: accessibility is not active in the probe host.
+
+## The shape behind a text button in the bar (to be observed)
+
+The recorded app tree gives one size of the shape and no color. `SwiftUI/SystemFont/toolbar_short_button_drawing` ("A") and `toolbar_long_button_drawing` ("Allow Push") draw the bar offscreen over a grouped list and over an opaque color, with and without the button, and record the outline of the pixels that differ, pixel lines across the trailing part of the bar, and the frames and corner radii of the bar's views. If only the glyphs differ, the offscreen drawing does not show the background shape.

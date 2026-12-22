@@ -279,3 +279,7 @@ separator, clamped to the default insets, and retains the default inset
 when there is no text. Section boundary lines retain their full width.
 Multiple independent text alignments in a single row, text in a background
 or overlay, and right-to-left separator placement remain unverified.
+
+## The section card's corners (to be observed)
+
+No golden or recorded tree gives the card's corner radius, corner shape or clipping. Two probes draw a two-section default-style list (three rows, then one) with `drawHierarchy(in:afterScreenUpdates:)` at three pixels per point and record, at the outer corners of both sections and at the corners between two rows, where the card color starts along each pixel row, each pixel column and the diagonal out to 40 points, with the cell frames and the views that have a corner radius: `card_corner_profile` with clear rows, and `card_corner_clips_fill` with rows whose opaque fill reaches 40 points beyond the row's content on every side. The second tells whether the card or the cell cuts that fill. Whether the offscreen drawing shows the rounding is itself part of the observation.
