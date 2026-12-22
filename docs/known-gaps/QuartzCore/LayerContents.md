@@ -18,8 +18,9 @@
   radius, `convert(_:to:)` and `convert(_:from:)` across flipped geometry, a center rectangle with a
   negative extent, a crop or center on an image view with a template, orientation or caps, and
   `UIView.isOpaque` on a subclass other than `UIImageView`.
-- A plain view and its layer start opaque; a custom subclass of `UIView` still leaves its layer's
-  `isOpaque` false, which `UIKit/DrawRect` has to settle.
+- A plain view and its layer start opaque. On a custom subclass of `UIView` the target still leaves
+  the layer's `isOpaque` false; the oracle records view and layer both opaque on a subclass that
+  overrides `draw(_:)` (`UIKit/DrawRect` `defaults_subclass`), which that area's item has to give.
 
 - `CALayerContentsFormat`, the type of `CALayer.contentsFormat`, has no `api-docs` entry yet. Its page
   (https://developer.apple.com/documentation/quartzcore/calayercontentsformat) lists `init(rawValue:)`,
