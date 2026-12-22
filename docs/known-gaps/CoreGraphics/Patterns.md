@@ -30,3 +30,5 @@ The oracle records nothing for these; the target ends with `nashiUnimplemented`.
   cell with antialiasing. The rounding under rotation and shear is Nashi's choice within the one pixel
   that the tiling modes allow. See "Not probed" in the memo.
 - Review finding open, not verified against the oracle: `docs/spec/CoreGraphics/Patterns.md`: CGContext fills, strokes and clips with a pattern over a shape whose edges cover pixels in part (an ellipse, a slanted line, a rectangle at fractional coordinates), under the normal and copy blend modes: the edge pixel values.
+- Review finding open, not verified against the oracle: `Sources/CoreGraphics/Pattern.swift`:180: CGContext fills and strokes with a pattern under clip(to:mask:) with a partly transparent mask: the pixel values (the mask should cover the paint once).
+- Review finding open, not verified against the oracle: `Sources/CoreGraphics/BitmapContext.swift`:271: UIImage.draw of a template image with no tint while the context's fill is a CGPattern: the drawn color.
