@@ -61,3 +61,18 @@ Not written, and trapping: GIF, TIFF and the other types of the supported list; 
 spaces than sRGB, Display P3, device RGB, the two grays and, for JPEG, generic CMYK, or with
 floating-point or packed 5- and 10-bit components; GPS and IPTC dictionaries and Exif, TIFF and PNG
 keys that no probe sets.
+
+### Open, not verified against the oracle
+
+Each needs a changed or new probe and an oracle answer. The item's goal admits neither.
+
+- Orientation literals. Writing `6.0` in the 52 probes of "Orientation given as a floating-point
+  number" would pass a `Double` on both platforms. Until then, a floating-point
+  `kCGImagePropertyOrientation` given with an explicit type is observed only for the value 6, in the
+  `_double` probes.
+- JPEG quality 0, 0.1, 0.5, 1 and unset: the quantization tables (DQT) and sampling factors of the
+  written file, read by a marker parser in the probe. The goldens do not record them.
+- PNG from an image mask and from a gray-alpha image: the chunk types and the bodies of `iCCP`,
+  `gAMA` and `cHRM`. They would say why only the mask reads back a `ProfileName`.
+- PNG written with an Author and a Copyright text: the chunk types and the text chunk keywords. They
+  would say what carries the IPTC `Byline` and `CopyrightNotice`.
