@@ -222,10 +222,13 @@ So the client's value wins over a write once content is installed, and a sheet p
 Reading the window's elements from inside the app (the probes) does not turn the value on. The last switch of the first app's sheet in [trees] is the second case: that sheet is presented from a pushed view,
 and its modifier copies the value in `onAppear`; the root's modifier copies at launch, before the client, and its switch is off.
 
-The target takes a session for that client: a host's first mount reads the default false, and every host reads the client's true from the next turn of the run loop on, whatever the app wrote. A host's
-first mount, a newly installed navigation screen, and the root screen at a presentation or dismissal read what the app wrote until the next turn. A sheet presented from inside a screen is handed no write.
-The unit tests `test_swiftui_accessibility_client`, `test_swiftui_written_accessibility` and `test_swiftui_screen_sheet_accessibility` check this. For each reader of the recorded app the target reads the
-recorded values in the recorded order; the order of lines between readers differs in places.
+The target takes a reader of its session for that client: it arrives with a read of the screen that finds it as the read before left it
+([SearchableField](SearchableField.md#the-launch-of-a-list-that-is-loaded-written-and-then-queried), whose recordings show the value changing about a
+second after the app came to rest). Every host reads false until then. Once it has arrived, content already installed reads the client's true, whatever
+the app wrote. A host's first mount, a newly installed navigation screen, and the root screen at a presentation or dismissal then read what the app wrote
+until the next turn of the run loop. A sheet presented from inside a screen is handed no write. The unit tests `test_swiftui_accessibility_client`,
+`test_swiftui_accessibility_client_under_search_field`, `test_swiftui_written_accessibility` and `test_swiftui_screen_sheet_accessibility` check this.
+For each reader of the recorded app the target reads the recorded values in the recorded order; the order of lines between readers differs in places.
 
 Not probed, with the input that would settle each:
 

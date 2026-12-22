@@ -5,6 +5,21 @@ import CoreGraphics
 import QuartzCore
 internal import NashiRuntime
 
+// The accessibility client arrives with a reading that finds the screen as the one before left it.
+// The answer in hand is the screen without the client; the app reacts after it is sent.
+@MainActor
+private func noteSessionReading(_ window: UIWindow) throws {
+    guard !UIView.accessibilityClientArrived else { return }
+    let reading = Array(try snapshot(window, in: window, forInput: false).utf8)
+    if reading == UIView.lastSessionReading {
+        UIView.accessibilityClientArrived = true
+        UIView.lastSessionReading = nil
+        NotificationCenter.default.post(name: NSNotification.Name("NashiAccessibilityClientDidArrive"), object: nil)
+    } else {
+        UIView.lastSessionReading = reading
+    }
+}
+
 // The session tree schema is described in docs/spec/NashiHost/SessionRequests.md.
 @MainActor
 internal func sessionSnapshotResponse(_ request: SessionRequest) -> SessionResponse {
@@ -15,7 +30,9 @@ internal func sessionSnapshotResponse(_ request: SessionRequest) -> SessionRespo
         let forInput: Bool
         if case .elements = request { forInput = true } else { forInput = false }
         do {
-            return .success(Array(try snapshot(window, in: window, forInput: forInput).utf8))
+            let response = Array(try snapshot(window, in: window, forInput: forInput).utf8)
+            try noteSessionReading(window)
+            return .success(response)
         } catch {
             return .failure("session could not encode tree")
         }

@@ -90,27 +90,19 @@ The strict cases now collect public search and refresh control frames alongside 
 
 The remaining three SystemFont failures predate these resting snapshots and are recorded in [SystemFont.md](SystemFont.md).
 
-## The first app's launch: the magnifier (open)
+## The first app's launch: the magnifier
 
-`tools/app-scenario clean-architecture-swiftui --steps 0` still reports the image in the search field: the oracle records 20.333333 by
-18.666667, the target gives 20.666667 by 19.333333. The recorded size is that of a toolbar button that appears once the field is on screen
-(`SwiftUI/SystemFont/arriving_search_list_late_toolbar_button`). The app's button appears when the answer of
-`UNUserNotificationCenter.notificationSettings()` arrives, and its list when a fixture load and a SwiftData write have ended. On the target
-the answer comes first (about 130 ms against 260 ms after the first appearance), so the button is there with the field. No golden records
-the order of a system service's answer and an app's own work, and a delay chosen to reverse it would be a value fitted to this app.
-Settled by a probe that records, at launch, the order of that answer and of the end of a task that writes through a `@ModelActor`, or by the
-image of a field whose conditional toolbar button is already true when its list arrives.
+Under the UI test runner the image shrinks when the accessibility client arrives under the presented field, shown by the recordings of
+`Tests/LaunchOrderApp` ([memo](../../spec/SwiftUI/SearchableField.md#the-launch-of-a-list-that-is-loaded-written-and-then-queried)), and the target
+follows it. `tools/app-scenario clean-architecture-swiftui --steps 0` has not been run since: the app's sources are not in an item worktree.
 
-`Tests/LaunchOrderApp` records an app of this structure ([memo](../../spec/SwiftUI/SearchableField.md#the-launch-of-a-list-that-is-loaded-written-and-then-queried)).
-In the oracle's standalone launch the button appears under the presented field. Under the UI test runner it appears before the list, as on the
-target, and the image still becomes smaller about one second after it is first read, with no step of the app in between. The target keeps the
-larger image there and so ends with a different image from both oracle logs. Settled by a standalone launch of an app whose button is there
-before its list, with the image read for two seconds.
+- The target's client arrives with a read of the screen that finds it as the read before left it. It does not see outstanding work of the app, so an
+  app whose launch work leaves the screen unchanged between two reads gets the client early.
+- Both oracle logs read `accessibilityEnabled` a second time when the list replaces the progress view; the target keeps the view behind the content
+  and reads it once.
 
 The `arriving_search_seen_button_then_*` probes of the memo's "A change under a presented field" read the image up to 0.2 seconds after the screen has settled following the change. A reading about 2 seconds after the change is also
 open, not verified against the oracle: a probe finishes within one second (PROMPT.md R19). So a size change that comes about a second after
 the field is first read, as in the scenario log, can be missed by these probes.
 
-The target shrinks the image on such a change, but its accessibility client still arrives after the first settled mount, which in the launch-order
-app is before the list; the recordings with the `accessibilityEnabled` log will say when the oracle's does. A change under a presented field with no
-toolbar button on the screen is not probed; the target keeps the larger image there.
+A change under a presented field with no toolbar button on the screen is not probed; the target keeps the larger image there.

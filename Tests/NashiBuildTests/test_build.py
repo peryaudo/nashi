@@ -2376,6 +2376,44 @@ precondition(germanSize.width > englishSize.width)
             run = subprocess.run([executable], env=environment, capture_output=True, text=True, timeout=10)
             self.assertEqual(run.returncode, 0, run.stderr)
 
+    def test_swiftui_accessibility_client_under_search_field(self):
+        with tempfile.TemporaryDirectory(prefix="nashi-client-field-") as scratch:
+            executable = Path(scratch) / "client-field"
+            flags = json.loads((REPOSITORY / ".build/nashi-target/flags.json").read_bytes())
+            compiled = subprocess.run(
+                [flags["swiftc"], "-target", flags["triple"], "-swift-version", "6",
+                 "-parse-as-library", *flags["swiftc_flags"],
+                 str(HERE / "SwiftUIAccessibilityClientField.swift"),
+                 *flags["link_flags"], "-o", str(executable)],
+                capture_output=True, text=True, timeout=120)
+            self.assertEqual(compiled.returncode, 0, compiled.stderr)
+            environment = dict(os.environ,
+                               NASHI_SYSTEM_FONT_REGULAR=str(REPOSITORY / "conformance/fonts/LiberationSans-Regular.ttf"),
+                               NASHI_SYSTEM_FONT_BOLD=str(REPOSITORY / "conformance/fonts/LiberationSans-Bold.ttf"))
+
+            def command(*args):
+                result = subprocess.run([REPOSITORY / "nashi", *args], cwd=scratch, env=environment,
+                                        capture_output=True, text=True, timeout=30)
+                self.assertEqual(result.returncode, 0, result.stderr)
+                return result.stdout
+
+            # The only image view narrower than 30 points on this screen is the search field's.
+            def magnifiers(node):
+                own = [node["frame"][2]] if node["class"] == "UIImageView" and node["frame"][2] < 30 else []
+                return own + [width for child in node["children"] for width in magnifiers(child)]
+
+            command("install", "client-field", executable)
+            session = command("run", "client-field").strip()
+            pid = int((Path(scratch) / ".nashi/sessions" / session / "pid").read_text())
+            try:
+                time.sleep(2)
+                widths = [magnifiers(json.loads(command("tree"))) for _ in range(3)]
+                for found, width in zip(widths, (62 / 3, 62 / 3, 61 / 3)):
+                    self.assertEqual(len(found), 1, widths)
+                    self.assertAlmostEqual(found[0], width, delta=1e-4, msg=widths)
+            finally:
+                os.kill(pid, signal.SIGKILL)
+
     def test_swiftui_accessibility_client(self):
         with tempfile.TemporaryDirectory(prefix="nashi-accessibility-client-") as scratch:
             executable = Path(scratch) / "accessibility-client"
@@ -2398,9 +2436,38 @@ precondition(germanSize.width > englishSize.width)
                 return result.stdout
 
             command("install", "accessibility-client", executable)
-            session = command("run", "accessibility-client", "--wait").strip()
-            log = (Path(scratch) / ".nashi/sessions" / session / "output.log").read_text()
-            lines = [line for line in log.splitlines() if line.startswith("reading ")]
+            latest = Path(scratch) / ".nashi/sessions/latest"
+            path = latest / "output.log"
+
+            def readings():
+                if not path.exists():
+                    return []
+                return [line for line in path.read_text().splitlines() if line.startswith("reading ")]
+
+            # The app ends itself once the sheet has appeared, so `--wait` returns with its status.
+            runner = subprocess.Popen([REPOSITORY / "nashi", "run", "accessibility-client", "--wait"], cwd=scratch,
+                                      env=environment, stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True)
+            try:
+                deadline = time.monotonic() + 20
+                while len(readings()) < 2 and runner.poll() is None and time.monotonic() < deadline:
+                    time.sleep(0.05)
+                self.assertIsNone(runner.poll(), readings())
+                # One read of the screen is no client: it arrives with a read that finds the screen unchanged.
+                command("tree")
+                self.assertEqual(sorted(readings()), ["reading root appear false", "reading written appear false"],
+                                 path.read_text())
+                command("tree")
+                _, errors = runner.communicate(timeout=20)
+                log = path.read_text()
+                self.assertEqual(runner.returncode, 0, errors + log)
+            finally:
+                # The app is the runner's child in a session of its own: ending the runner does not end it.
+                if runner.poll() is None:
+                    if latest.exists():
+                        os.kill(int((latest / "pid").read_text()), signal.SIGKILL)
+                    runner.kill()
+                    runner.communicate()
+            lines = readings()
             # The mount's two readers appear in either order; the unwritten views after them are in sequence.
             self.assertEqual(sorted(lines[:2]), ["reading root appear false", "reading written appear false"], log)
             self.assertEqual([line for line in lines[2:] if " written " not in line],
@@ -2408,6 +2475,30 @@ precondition(germanSize.width > englishSize.width)
             # The client's value wins over the write; the sheet's presentation reads the write once more.
             self.assertEqual([line for line in lines[2:] if " written " in line],
                              ["reading written change true", "reading written change false"], log)
+
+    def run_read_until_exit(self, name, scratch, environment):
+        # The accessibility client arrives only while the session is read; the app ends itself.
+        latest = Path(scratch) / ".nashi/sessions/latest"
+        runner = subprocess.Popen([REPOSITORY / "nashi", "run", name, "--wait"], cwd=scratch, env=environment,
+                                  stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True)
+        try:
+            deadline = time.monotonic() + 30
+            while runner.poll() is None and time.monotonic() < deadline:
+                # A read fails before the app serves it and once it has ended; its exit status is what counts.
+                subprocess.run([REPOSITORY / "nashi", "tree"], cwd=scratch, env=environment,
+                               capture_output=True, timeout=30)
+                time.sleep(0.5)
+            _, errors = runner.communicate(timeout=1)
+            log = (latest / "output.log").read_text()
+            self.assertEqual(runner.returncode, 0, errors + log)
+            return log
+        finally:
+            # The app is the runner's child in a session of its own: ending the runner does not end it.
+            if runner.poll() is None:
+                if latest.exists():
+                    os.kill(int((latest / "pid").read_text()), signal.SIGKILL)
+                runner.kill()
+                runner.communicate()
 
     def test_swiftui_written_accessibility(self):
         with tempfile.TemporaryDirectory(prefix="nashi-written-accessibility-") as scratch:
@@ -2431,8 +2522,7 @@ precondition(germanSize.width > englishSize.width)
                 return result.stdout
 
             command("install", "written-accessibility", executable)
-            session = command("run", "written-accessibility", "--wait").strip()
-            log = (Path(scratch) / ".nashi/sessions" / session / "output.log").read_text()
+            log = self.run_read_until_exit("written-accessibility", scratch, environment)
             lines = [line for line in log.splitlines() if line.startswith("reading ")]
             def readings(name):
                 prefix = f"reading {name} "
@@ -2469,8 +2559,7 @@ precondition(germanSize.width > englishSize.width)
                 return result.stdout
 
             command("install", "screen-sheet-accessibility", executable)
-            session = command("run", "screen-sheet-accessibility", "--wait").strip()
-            log = (Path(scratch) / ".nashi/sessions" / session / "output.log").read_text()
+            log = self.run_read_until_exit("screen-sheet-accessibility", scratch, environment)
 
             def readings(name):
                 prefix = f"reading {name} "

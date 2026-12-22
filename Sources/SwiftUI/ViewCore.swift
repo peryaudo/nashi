@@ -1377,19 +1377,16 @@ private struct SafeArea {
 
     fileprivate var inheritedEnvironment: EnvironmentValues?
     fileprivate var detachedSheetInsets: UIEdgeInsets?
-    // The client of a session is there from the first settled mount on, for every host.
-    private static var accessibilityClientAttached = false
-    private static var enginesBeforeClient: [WeakEngine] = []
     // Set until the turn after the host's content is installed.
     private var holdsAccessibilityWrites = true
     private var releaseScheduled = false
     fileprivate func holdAccessibilityWrites() {
-        guard Self.accessibilityClientAttached else { return }
+        guard nashiAccessibilityClientArrived() else { return }
         holdsAccessibilityWrites = true
         invalidate()
     }
     private func releaseAccessibilityWrites() {
-        guard Self.accessibilityClientAttached, holdsAccessibilityWrites, !releaseScheduled, host?.window != nil else { return }
+        guard nashiAccessibilityClientArrived(), holdsAccessibilityWrites, !releaseScheduled, host?.window != nil else { return }
         releaseScheduled = true
         RunLoop.main.perform { [weak self] in
             MainActor.assumeIsolated {
@@ -1400,31 +1397,21 @@ private struct SafeArea {
             }
         }
     }
-    private func attachAccessibilityClient() {
-        guard !Self.accessibilityClientAttached, host?.window != nil, nashiServesAccessibility() else { return }
-        Self.enginesBeforeClient.append(WeakEngine(self))
-        // After the mount's own deliveries, so that it appears without the client.
-        RunLoop.main.perform {
-            MainActor.assumeIsolated {
-                Self.accessibilityClientAttached = true
-                for engine in Self.enginesBeforeClient {
-                    engine.value?.holdsAccessibilityWrites = false
-                    engine.value?.changePending = true
-                    engine.value?.invalidate()
-                }
-                Self.enginesBeforeClient.removeAll()
-            }
-        }
+    // Content that is already installed takes the client's value at once.
+    fileprivate func accessibilityClientDidArrive() {
+        holdsAccessibilityWrites = false
+        changePending = true
+        invalidate()
     }
     func rootEnvironment(mounted: Bool = false) -> EnvironmentValues {
         if var environment = inheritedEnvironment {
-            environment.servesAccessibilityClient = Self.accessibilityClientAttached
-            environment.holdsAccessibilityWrites = Self.accessibilityClientAttached && holdsAccessibilityWrites
+            environment.servesAccessibilityClient = nashiAccessibilityClientArrived()
+            environment.holdsAccessibilityWrites = nashiAccessibilityClientArrived() && holdsAccessibilityWrites
             return environment
         }
         var environment = EnvironmentValues()
-        environment.servesAccessibilityClient = Self.accessibilityClientAttached
-        environment.holdsAccessibilityWrites = Self.accessibilityClientAttached && holdsAccessibilityWrites
+        environment.servesAccessibilityClient = nashiAccessibilityClientArrived()
+        environment.holdsAccessibilityWrites = nashiAccessibilityClientArrived() && holdsAccessibilityWrites
         if mounted || host?.window != nil { environment.locale = .current }
         return environment
     }
@@ -1494,7 +1481,6 @@ private struct SafeArea {
         passFollowsChange = false
         if renderRequested { invalidate() }
         releaseAccessibilityWrites()
-        attachAccessibilityClient()
     }
 
     private func finish(_ node: ViewNode, measuring: Bool = false) {
@@ -1861,8 +1847,11 @@ private final class UnresolvedBlurLayer: CALayer {
         engine.host = self
         NotificationCenter.default.addObserver(self, selector: #selector(keyboardDidChange),
                                                name: NSNotification.Name("NashiKeyboardDidChange"), object: nil)
+        NotificationCenter.default.addObserver(self, selector: #selector(accessibilityClientDidArrive),
+                                               name: NSNotification.Name("NashiAccessibilityClientDidArrive"), object: nil)
     }
     @objc private func keyboardDidChange() { engine.invalidate() }
+    @objc private func accessibilityClientDidArrive() { engine.accessibilityClientDidArrive() }
     required init?(coder: NSCoder) { nashiUnimplemented("HostingView.init(coder:)") }
     override func hitTest(_ point: CGPoint, with event: UIEvent?) -> UIView? {
         let hit = super.hitTest(point, with: event)
@@ -4793,14 +4782,9 @@ extension NavigationView: LayoutView {
     }
 }
 
-@_silgen_name("_NashiServesAccessibility")
+@_silgen_name("_NashiAccessibilityClientArrived")
 @MainActor
-private func nashiServesAccessibility() -> Bool
-
-@MainActor private struct WeakEngine {
-    weak var value: ViewEngine?
-    init(_ value: ViewEngine) { self.value = value }
-}
+private func nashiAccessibilityClientArrived() -> Bool
 
 @_silgen_name("_NashiConfigureHostedSheet")
 @MainActor

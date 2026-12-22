@@ -990,6 +990,9 @@ open class UIView: UIResponder, @preconcurrency NSCoding {
     // docs/spec/UIKit/AccessibilityBasics.md: inactive defaults and explicit writes in Q2–Q10, the values
     // under a session in "Under an accessibility client".
     internal static var servesAccessibility = false
+    // docs/spec/SwiftUI/Sheet.md, "Under an accessibility client".
+    internal static var accessibilityClientArrived = false
+    internal static var lastSessionReading: [UInt8]?
     private var writtenIsAccessibilityElement: Bool?
     private var writtenAccessibilityLabel: String??
     private var writtenAccessibilityValue: String??

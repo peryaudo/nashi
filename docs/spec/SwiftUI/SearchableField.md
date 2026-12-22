@@ -250,53 +250,47 @@ list. Each line is the time in milliseconds since the app's initializer and a st
 sampled each 1/60 second when it changes and 100 ms after each step. The request file
 [SwiftUI_LaunchOrderRecording.json](../../../Tests/app-recordings/SwiftUI_LaunchOrderRecording.json) asks for both recordings of the app.
 
-A second view behind the content logs `EnvironmentValues.accessibilityEnabled`, at first and at each change, to test whether the arrival of the test
-runner's accessibility client is what makes the image smaller. The request file
-[SwiftUI_MagnifierUnderClient.json](../../../Tests/app-recordings/SwiftUI_MagnifierUnderClient.json) asks for both recordings again. The times below are
-those of the recordings before this line was added. The target, which serves no client to a standalone launch, logs `false` once.
+A second view behind the content logs `EnvironmentValues.accessibilityEnabled`, at first and at each change. The request file
+[SwiftUI_MagnifierUnderClient.json](../../../Tests/app-recordings/SwiftUI_MagnifierUnderClient.json) asks for both recordings of the app with that
+line: [recorded-launch.json](../../../Tests/LaunchOrderApp/recorded-launch.json), the oracle's standalone launch (`app-launch`), and
+[recorded-trees.json](../../../Tests/LaunchOrderApp/recorded-trees.json), the same app launched by the UI test runner (`app-scenario`, "scenario"
+below). "Target" is `tools/app-scenario --source-directory Tests/LaunchOrderApp --steps 0`. Times are milliseconds since the app's initializer.
 
-**What makes the magnifier small in a standalone launch.** In the oracle's standalone launch (`app-launch`,
-[recorded-launch.json](../../../Tests/LaunchOrderApp/recorded-launch.json)) the field is presented with its rows already in the list and the larger
-image, 20.666667 x 19.333333. The settings answer arrives, the toolbar button appears under the presented field, and the image becomes 20.333333 x
-18.666667, which it keeps. This agrees with the rule above for a button that appears once the field is on screen. It does not explain the
-scenario log, below.
-
-**The target ends with a different image from both oracle logs**: 20.666667 x 19.333333, where the oracle has 20.333333 x 18.666667 in both.
-
-The oracle's two logs and the target's, in milliseconds since the app's initializer. "Scenario" is the same app launched by the UI test runner
-(`app-scenario`, [recorded-trees.json](../../../Tests/LaunchOrderApp/recorded-trees.json)).
-
-| Step | Oracle, standalone | Oracle, scenario | Target |
+| Step | Oracle, standalone | Oracle, scenario | Target, scenario |
 |---|---|---|---|
-| the scene became active | 209.5 | 664.7 | 23.7 |
-| the view received the activation notification | 209.7 | 664.8 | 24.0 |
-| settings requested | 212.1 | 666.9 | 24.4 |
-| settings arrived, status 0 (not determined) | 214.1 | 672.0 | 40.5 |
-| the button appeared | 241.7 | 709.6 | 45.6 |
-| the rows changed to 6 | 130.9 | 743.1 | 48.8 |
-| the write ended | 131.4 | 744.7 | 76.1 |
-| first body with the list, 6 rows | 133.0 | 747.3 | 78.1 |
-| image first read in the field | 212.3, larger | 879.6, larger | 98.7, larger |
-| image read smaller | 253.3 | 1866.9 | never |
+| `accessibilityEnabled` first read false | 100.4 | 565.3 | 96.7 |
+| the scene became active | 215.9 | 685.1 | 164.4 |
+| settings requested | 218.5 | 687.4 | 192.0 |
+| settings arrived, status 0 (not determined) | 231.0 | 701.5 | 225.2 |
+| the button appeared | 241.8 | 772.2 | 234.7 |
+| the rows changed to 6 | 147.5 | 699.1 | 241.1 |
+| the write ended | 136.3 | 701.6 | 263.5 |
+| first body with the list | 137.4, 0 rows | 704.7, 6 rows | 265.7, 6 rows |
+| image first read in the field, larger | 218.4 | 868.6 | 295.9 |
+| `accessibilityEnabled` changed to true | never | 1804.9 | 1443.7 |
+| image read smaller | 230.4 | 1810.4 | 1457.7 |
 
-Ten later requests of the settings took 0.8 to 2.2 ms each on the oracle and at most 4 ms on the target.
+**Under the test runner the arrival of the accessibility client makes the image smaller.** The field is presented with its rows and the button,
+with the larger image. About a second later, with no step of the app in between, `accessibilityEnabled` changes to true, and 5 ms after that the
+image is read smaller. The client's arrival is a change of the environment under a presented field ("A change under a presented field"). In the
+standalone launch the value stays false, and there the image shrinks while the field's rows and button arrive.
 
-**Two rules of order** hold in both oracle logs, and the target follows them for any view:
+**When the client arrives.** No step of the app precedes it: the app is at rest, and the test runner is reading it. The target takes for this a read
+of the session's screen (`nashi tree`, or the read of an input command) that finds the screen as the read before it left it. That read is answered
+with the screen without the client, and the app reacts after the answer. No time is fitted: an app nothing reads has no client. The target cannot
+see work that is still outstanding, so an app whose launch work leaves the screen unchanged between two reads gets the client before that work ends
+("Not probed").
 
-- What a `@ModelActor` saves reaches a `@Query` in a view, and its `onChange`, before the awaited call returns: "rows changed" precedes "write
-  ended", and the list's first body has 6 rows. Before this, the target's list came first, empty, and its rows 30 ms later.
-- A SwiftUI app's root view has appeared and subscribed before the scene becomes active: it receives `UIScene.didActivateNotification`. Before this,
-  the target posted the notification before the view existed.
+**Order of the rows and the write.** In the scenario log, and in the standalone log recorded before the value was logged, what a `@ModelActor` saves
+reached the `@Query`'s `onChange` before the awaited call returned, and the list's first body had 6 rows; the target follows this, as
+`SwiftData/Query/delivery_after_actor_*` record it. The standalone log above has the other order: "write ended" and a first body with 0 rows come
+before "rows changed to 6". So the order is not fixed in an app's launch.
 
-**Against the standalone log** the first step at which the target differs is the activation: there it comes after the load has ended and the list
-has been evaluated (209.5 against 133.0), on the target before the load (23.7 against 78.1). This is not a rule of order, since under the test runner
-the oracle too activates first. So in the target's launch the button is there before the list, not after the field.
+A SwiftUI app's root view has appeared and subscribed before the scene becomes active: it receives `UIScene.didActivateNotification`. The target
+follows this.
 
-**Against the scenario log**, whose order of the app's steps the target has, the first step at which they differ is the image becoming smaller: the
-scenario reads it at 1866.9 ms, the target never. Both have the button before the list and both first read the larger image, so this is not one
-system answering sooner, and the rule of "A button seen before the list arrives" accounts for the first reading only. A change above the screen
-would make the image smaller ("A change under a presented field"), but these recordings log none. The target has no change after its field is
-presented and keeps the larger image.
+Both oracle logs read the value false a second time when the list replaces the progress view (147.4 and 733.9 ms), as a view behind the content that
+is new would. The target keeps that view and logs it once.
 
 ## A change under a presented field
 
@@ -311,14 +305,14 @@ later readings. So one change under a presented field with a button shrinks the 
 The target follows this on a large-title root: after a change of state, of an observed value or of the environment, with a toolbar button on the
 screen both when the field was last presented and now. Its own reevaluations (measurement, scrolling, the keyboard) are no such change.
 
-The arrival of an accessibility client changes `accessibilityEnabled` above every screen, which this rule covers. Whether the test runner's client
-arrives under the presented field of the launch-order app is for the recordings with the new log line to say.
+The arrival of an accessibility client changes `accessibilityEnabled` above every screen, which this rule covers; the test runner's client arrives
+under the presented field of the launch-order app.
 
 ## Not probed
 
-- Why the image of the scenario launch becomes smaller about one second after the field is first read, with the button there before the list and no
-  step of the app in between: the difference from the target named above. The recordings of the app with its `accessibilityEnabled` log would tell
-  whether the client's arrival is the change.
+- When the accessibility client arrives relative to work of the app that is still outstanding and changes nothing on the screen. A recording under
+  the test runner of an app whose list comes several seconds after its spinner, logging `accessibilityEnabled`, would settle it.
+- Whether a modifier's view behind `if`/`else` content is new when the branch changes, as the second false reading suggests.
 - A change under a presented field on a screen with no toolbar button, on an inline-title or pushed screen, or on the first screen after a return
   from a pushed one. The same four probes without the button would settle the first. The target keeps the larger image in all of these.
 - Text typed, set through the binding after mount, or the field focused: `SwiftUI/Searchable` and the gaps file.

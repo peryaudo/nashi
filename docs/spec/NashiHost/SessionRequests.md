@@ -40,6 +40,10 @@ supplies a session directory. A request observes the current key window after
 laying it out. The transport and PNG encoder are shared with NashiHost's explicit providers
 and built below UIKit without depending on UIKit.
 
+A tree or elements request that finds the tree as the request before it left it brings the app's accessibility client, once. The answer to that
+request is the tree without the client; SwiftUI's `accessibilityEnabled` turns true after it
+([Sheet](../SwiftUI/Sheet.md#under-an-accessibility-client)).
+
 Tree responses use the snapshot node schema in conformance/ProbeKit/README.md.
 Public view classes are named and other classes are represented by `<private>`.
 The rootFrame is the bounds converted into the key window's coordinate system.
