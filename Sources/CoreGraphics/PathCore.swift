@@ -232,25 +232,26 @@ struct PathCore {
         }
     }
 
-    // Filling implicitly closes every open subpath; CGPath's containment
-    // query closes only the last one.
+    // Filling implicitly closes every open subpath. CGPath's containment
+    // query closes only the last one, and counts a segment's upper end in y
+    // instead of its lower one, which shows where a subpath stays open.
     func contains(_ point: CGPoint, rule: FillRule, includingBoundary: Bool = false,
-                  closingOnlyLast: Bool = false) -> Bool {
+                  asPathQuery: Bool = false) -> Bool {
         guard point.x.isFinite && point.y.isFinite else { return false }
         var winding = 0
         let subpaths = subpaths
         for (index, subpath) in subpaths.enumerated() {
             for curve in subpath.curves {
                 if includingBoundary && curve.onBoundary(point) { return true }
-                winding += curve.crossings(at: point)
+                winding += curve.crossings(at: point, countingUpperEnd: asPathQuery)
             }
             // A lone move keeps its degenerate edge, and so contains itself.
-            if closingOnlyLast && !subpath.closed && !subpath.curves.isEmpty && index != subpaths.count - 1 {
+            if asPathQuery && !subpath.closed && !subpath.curves.isEmpty && index != subpaths.count - 1 {
                 continue
             }
             let closing = Bezier(points: [subpath.end, subpath.start])
             if includingBoundary && closing.onBoundary(point) { return true }
-            winding += closing.crossings(at: point)
+            winding += closing.crossings(at: point, countingUpperEnd: asPathQuery)
         }
         return rule == .evenOdd ? winding % 2 != 0 : winding != 0
     }
@@ -404,12 +405,14 @@ struct Bezier {
 
     // Split the parameter interval at horizontal tangencies. On each monotone
     // interval, a half-open ray crossing has a unique parameter value.
-    func crossings(at point: CGPoint) -> Int {
+    func crossings(at point: CGPoint, countingUpperEnd: Bool) -> Int {
         let cuts = [CGFloat(0)] + extrema { $0.y } + [CGFloat(1)]
         var result = 0
         for (start, end) in zip(cuts, cuts.dropFirst()) {
             let a = value(at: start), b = value(at: end)
-            guard point.y >= min(a.y, b.y) && point.y < max(a.y, b.y) else { continue }
+            let bottom = min(a.y, b.y), top = max(a.y, b.y)
+            guard countingUpperEnd ? point.y > bottom && point.y <= top
+                                   : point.y >= bottom && point.y < top else { continue }
             let ascending = a.y < b.y
             var low = start, high = end
             while true {
@@ -569,6 +572,7 @@ extension PathCore {
         let quarter = CGFloat.pi / 2
         while remaining > 0 {
             let step = min(quarter, remaining)
+            if step < quarter && cos(Double(step)) == 1 && result.elements.count > 1 { break }
             let nextRadial: CGPoint
             if step == quarter {
                 nextRadial = CGPoint(x: -sign * radial.y, y: sign * radial.x)

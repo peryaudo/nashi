@@ -1119,7 +1119,7 @@ public class CGPath: Hashable {
             return bounds.union(CGRect(origin: point.applying(transform), size: .zero))
         }
     }
-    private static func shapeBounds(_ rect: CGRect, transform t: CGAffineTransform) -> CGRect {
+    fileprivate static func shapeBounds(_ rect: CGRect, transform t: CGAffineTransform) -> CGRect {
         let origin = CGPoint(x: rect.minX, y: rect.minY).applying(t)
         let horizontal = CGSize(width: rect.width * t.a, height: rect.width * t.b)
         let vertical = CGSize(width: rect.height * t.c, height: rect.height * t.d)
@@ -1209,7 +1209,7 @@ public class CGPath: Hashable {
     public func contains(_ point: CGPoint, using rule: CGPathFillRule = .winding,
                          transform: CGAffineTransform = .identity) -> Bool {
         core.finiteContours.contains(point.applying(transform), rule: rule == .winding ? .winding : .evenOdd,
-                                     includingBoundary: true, closingOnlyLast: true)
+                                     includingBoundary: true, asPathQuery: true)
     }
     func transfer(to result: CGPath, transform: CGAffineTransform?) {
         result.isStroked = isStroked
@@ -1356,8 +1356,15 @@ public final class CGMutablePath: CGPath {
         let shape = PathCore.valueArc(center: center, radiusX: radius, radiusY: radius,
                                       start: startAngle, sweep: delta.isNaN ? 0 : delta)
         guard let first = shape.elements.first?.pointList.first else { return }
+        let wasEmpty = core.elements.isEmpty
         appendElement(core.elements.isEmpty ? .move(first.applying(transform)) : .line(first.applying(transform)))
         core.elements += shape.elements.dropFirst().map { $0.applying(transform) }
+        // An arc alone on a path reports the transformed box of its untransformed points.
+        let points = shape.elements.flatMap(\.pointList)
+        if wasEmpty, [transform.a, transform.b, transform.c, transform.d, transform.tx, transform.ty].allSatisfy(\.isFinite),
+           points.allSatisfy({ $0.x.isFinite && $0.y.isFinite }) {
+            shapeControlBounds = Self.shapeBounds(PathCore.pointBounds(points), transform: transform)
+        }
         if delta.isFinite {
             arcEnd = CGPoint(x: center.x + radius * CGFloat(cos(Double(startAngle + delta))),
                              y: center.y + radius * CGFloat(sin(Double(startAngle + delta)))).applying(transform)

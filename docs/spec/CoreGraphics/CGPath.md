@@ -461,6 +461,18 @@ Containment (U45–U50)
 - Filling differs: `CGContext.fillPath` paints the inside of an earlier open triangle
   (`BitmapContext/fill_earlier_open_subpath`). SwiftUI's `Path.contains` also closes it
   (`SwiftUI/Shapes/path_contains_earlier_open`).
+- Where an earlier subpath stays open, a point level with the end of one of its segments is
+  treated as level with the segment's upper end in y, not its lower one
+  (`conformance/regressions/CoreGraphics/s83.json`, `s135.json`, `s254.json`, `s850.json`).
+  On closed subpaths the two readings give the same answer off the boundary.
+
+Arcs in fuzz cases
+- A tangent arc whose turn exceeds a quarter by rounding only is one cubic, with no
+  zero-length second one (`conformance/regressions/CoreGraphics/s130.json`, `s626.json`).
+- A full circle added by `addArc` to an empty path under a shear reports as `boundingBox` the
+  box of the transformed rectangle around the untransformed circle, wider than its transformed
+  control points; `boundingBoxOfPath` stays tight (`conformance/regressions/CoreGraphics/s98.json`).
+  With a line and a rectangle after an arc, the box is that of the points (`s159.json`).
 
 Copies (U51–U53)
 - All six combinations of empty, immutable and mutable paths with `copy()` and
@@ -866,6 +878,11 @@ Equality
   hand: Nashi keeps them distinct, as under the oblique rotation. Comparing them, as
   `equality_sheared_rectangle` does, would settle it.
 - A path reached through `as? CGMutablePath`: the cast between such types is decided by the compiler.
+- `boundingBox` of a partial arc alone on a path under a shear or rotation. Nashi transforms the
+  box of the arc's untransformed control points, not the whole circle's. A quarter arc under
+  `rotationAngle: .pi / 6`, with both boxes, would settle it.
+- `boundingBox` of a path that held elements before a transformed arc. Nashi takes its points.
+  A move followed by a full circle under a shear would settle it.
 
 ## Holdout coverage
 
