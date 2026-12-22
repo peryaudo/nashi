@@ -1,0 +1,128 @@
+{
+  "probe": "Foundation/URLSession/delegate_data_declared_byte_types",
+  "records": [
+    {
+      "key": "jsonByteDeclaredArrivedBeforeEnd",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "jsonByteDeclaredBytesBeforeEnd",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "jsonByteDeclaredCompleted",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "jsonByteDeclaredBytesAtEnd",
+      "kind": "value",
+      "value": 101
+    },
+    {
+      "key": "jsonByteUndeclaredArrivedBeforeEnd",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "jsonByteUndeclaredBytesBeforeEnd",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "jsonByteUndeclaredCompleted",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "jsonByteUndeclaredBytesAtEnd",
+      "kind": "value",
+      "value": 101
+    },
+    {
+      "key": "htmlByteDeclaredArrivedBeforeEnd",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "htmlByteDeclaredBytesBeforeEnd",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "htmlByteDeclaredCompleted",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "htmlByteDeclaredBytesAtEnd",
+      "kind": "value",
+      "value": 101
+    },
+    {
+      "key": "htmlByteUndeclaredArrivedBeforeEnd",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "htmlByteUndeclaredBytesBeforeEnd",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "htmlByteUndeclaredCompleted",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "htmlByteUndeclaredBytesAtEnd",
+      "kind": "value",
+      "value": 101
+    },
+    {
+      "key": "pngByteDeclaredArrivedBeforeEnd",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "pngByteDeclaredBytesBeforeEnd",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "pngByteDeclaredCompleted",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "pngByteDeclaredBytesAtEnd",
+      "kind": "value",
+      "value": 101
+    },
+    {
+      "key": "pngByteUndeclaredArrivedBeforeEnd",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "pngByteUndeclaredBytesBeforeEnd",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "pngByteUndeclaredCompleted",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "pngByteUndeclaredBytesAtEnd",
+      "kind": "value",
+      "value": 101
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "84c0d1488d43c234f2e296c7761b77db02e60349a279b321b0161b76a2b3a551"
+}
