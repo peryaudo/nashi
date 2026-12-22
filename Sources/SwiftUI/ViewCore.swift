@@ -1509,24 +1509,32 @@ private func nashiSetLayerGaussianBlur(_ layer: CALayer, _ radius: CGFloat, _ op
     }
 
     fileprivate func withOpacity(_ opacity: Double, _ draw: () -> Preferences) -> Preferences {
-        let start = colorLayers.count
+        let start = colorLayers.count, controlStart = formViews.count, indicatorStart = indicatorViews.count
         let preferences = draw()
         let alpha = Float(opacity.isNaN ? 0 : min(1, max(0, opacity)))
         for layer in colorLayers.dropFirst(start) { layer.opacity *= alpha }
+        // Views fade through their containers, so a control keeps its own alpha.
+        for view in formViews.dropFirst(controlStart) { view.alpha *= CGFloat(alpha) }
+        for view in indicatorViews.dropFirst(indicatorStart) { view.alpha *= CGFloat(alpha) }
         return preferences
     }
 
-    fileprivate func drawControl(_ control: UIView, in rect: CGRect) {
+    /// Places a UIKit control in a private container that covers its layout slot, `rect`.
+    /// A control may reach beyond its slot's trailing and bottom edges by `overhang`.
+    fileprivate func drawControl(_ control: UIView, in rect: CGRect, overhang: CGSize = .zero) {
         guard !HiddenLayout.active, let host else { return }
         // Layout D2: a view's corners are rounded to the nearest pixel.
         let scale = UIScreen.main.scale
         func pixel(_ value: CGFloat) -> CGFloat { (value * scale).rounded() / scale }
         let minX = pixel(rect.minX), minY = pixel(rect.minY)
         let snapped = CGRect(x: minX, y: minY, width: pixel(rect.maxX) - minX, height: pixel(rect.maxY) - minY)
-        control.frame = host.convert(snapped, from: host.window)
+        let container = FormControlContainer(frame: host.convert(snapped, from: host.window))
+        control.frame = CGRect(x: 0, y: 0, width: snapped.width + overhang.width, height: snapped.height + overhang.height)
         control.isUserInteractionEnabled = false
-        host.addSubview(control)
-        formViews.append(control)
+        container.isUserInteractionEnabled = false
+        container.addSubview(control)
+        host.addSubview(container)
+        formViews.append(container)
     }
 
     fileprivate func drawColor(_ color: UIColor, in rect: CGRect) {
@@ -3089,6 +3097,9 @@ internal nonisolated struct ContentShapeLayoutView<Content: View, S: Shape>: Vie
 }
 
 // Form control measurements are from the FormControls layout probes.
+// The recorded trees show each control in a private view of its layout size.
+@MainActor private final class FormControlContainer: UIView {}
+
 private struct PickerOption {
     let title: String
     var tag: Any? = nil
@@ -3141,9 +3152,9 @@ private func formWidth(_ offer: CGFloat, ideal: CGFloat) -> CGFloat {
 @MainActor
 private func nashiConfigureHostedSwitch(_ control: UISwitch)
 
-@_silgen_name("_NashiSetSegmentTitles")
+@_silgen_name("_NashiSetSegments")
 @MainActor
-private func nashiSetSegmentTitles(_ control: UISegmentedControl, _ titles: [String])
+private func nashiSetSegments(_ control: UISegmentedControl, _ titles: [String], _ frames: [CGRect])
 
 @MainActor private func formPart(in parent: UIView, frame: CGRect, color: UIColor? = nil, radius: CGFloat = 0) -> UIView {
     let part = UIView(frame: frame)
@@ -3218,7 +3229,7 @@ extension Toggle: LayoutView {
             on.alpha = value ? 1 : 0
             symbols.addSubview(on)
             formThumb(in: control, frame: CGRect(x: value ? 24 : 2, y: 2, width: 37, height: 24), tint: value ? green : gray)
-            engine.drawControl(control, in: controlRect)
+            engine.drawControl(control, in: slot, overhang: CGSize(width: 2, height: 0))
             if control.isEnabled {
                 engine.tapRegions.append(.init(node: ObjectIdentifier(node), rect: controlRect, count: 1, action: .button {
                     isOn.wrappedValue.toggle()
@@ -3246,15 +3257,16 @@ extension Slider: LayoutView {
             // docs/spec/UIKit/AccessibilityBasics.md, D2: the hosted slider is no element.
             slider.isAccessibilityElement = false
             engine.drawControl(slider, in: rect)
-            let inset = min(18.5, rect.width / 2)
+            // The 37-point thumb keeps its size in a narrower slider: its travel is then negative.
+            let inset: CGFloat = 18.5
+            let offset = (rect.width - 2 * inset) * fraction
             let travel = max(0, rect.width - 2 * inset)
-            let center = rect.minX + inset + travel * fraction
-            let thumb = CGRect(x: center - inset, y: rect.midY - 12, width: inset * 2, height: 24)
+            let thumb = CGRect(x: rect.minX + offset, y: rect.midY - 12, width: 2 * inset, height: 24)
             _ = formPart(in: slider, frame: CGRect(x: 0, y: 21.5, width: rect.width, height: 3))
             let track = formPart(in: slider, frame: CGRect(x: 0, y: 12.5, width: rect.width, height: 6), radius: 3)
             _ = formPart(in: track, frame: track.bounds, color: UIColor(white: 0, alpha: 0.1))
-            _ = formPart(in: track, frame: CGRect(x: 0, y: 0, width: inset + travel * fraction, height: 6), color: slider.tintColor, radius: 3)
-            formThumb(in: slider, frame: CGRect(x: (travel * fraction).rounded(), y: 4, width: inset * 2, height: 24))
+            _ = formPart(in: track, frame: CGRect(x: 0, y: 0, width: max(0, inset + offset), height: 6), color: slider.tintColor, radius: 3)
+            formThumb(in: slider, frame: CGRect(x: offset.rounded(), y: 4, width: 2 * inset, height: 24))
             engine.dragRegions.append(FormDragRegion(thumb: thumb, editing: editing, move: { point in
                 guard travel > 0 else { return }
                 writeFraction(min(1, max(0, (point.x - rect.minX - inset) / travel)))
@@ -3289,27 +3301,32 @@ extension Picker: LayoutView {
         return ViewLayout(count: 1, sizing: { CGSize(width: formWidth($0.width, ideal: ideal * CGFloat(options.count)), height: 31) }, draw: { rect, _ in
             guard !HiddenLayout.active else { return [:] }
             let control = UISegmentedControl(frame: .zero)
-            nashiSetSegmentTitles(control, options.map(\.title))
+            let width = options.isEmpty ? 0 : rect.width / CGFloat(options.count)
+            let segments = options.indices.map { index in
+                let left = (CGFloat(index) * width).rounded(.down)
+                let right = index == options.count - 1 ? rect.width : (CGFloat(index + 1) * width).rounded(.down)
+                return CGRect(x: left, y: 0, width: right - left, height: 32)
+            }
+            nashiSetSegments(control, options.map(\.title), segments)
             control.selectedSegmentIndex = selected
             control.layer.cornerRadius = 16
             // The native control is one point taller than the SwiftUI layout slot.
-            let controlRect = CGRect(origin: rect.origin, size: CGSize(width: rect.width, height: 32))
-            engine.drawControl(control, in: controlRect)
+            engine.drawControl(control, in: rect, overhang: CGSize(width: 0, height: 1))
             _ = formPart(in: control, frame: control.bounds, radius: .nan)
             guard !options.isEmpty else { return [:] }
-            let width = rect.width / CGFloat(options.count)
             var selectedFrame: CGRect?
             for index in options.indices {
-                let left = (CGFloat(index) * width).rounded(.down)
-                let right = index == options.count - 1 ? rect.width : (CGFloat(index + 1) * width).rounded(.down)
-                let frame = CGRect(x: left, y: 0, width: right - left, height: controlRect.height)
+                let frame = segments[index]
                 let image = UIImageView(frame: frame)
                 control.addSubview(image)
                 let separator = UIImageView(frame: CGRect(x: frame.width, y: 0, width: 0, height: frame.height))
                 separator.alpha = index == options.count - 1 ? 0 : 1
                 image.addSubview(separator)
                 separator.addSubview(UIImageView(frame: separator.bounds))
-                if index == selected { selectedFrame = frame.insetBy(dx: 2, dy: 2) }
+                // A segment narrower than both margins keeps the mark's leading margin.
+                if index == selected {
+                    selectedFrame = CGRect(x: frame.minX + 2, y: 2, width: max(0, frame.width - 4), height: frame.height - 4)
+                }
                 let segment = frame.offsetBy(dx: rect.minX, dy: rect.minY)
                 engine.tapRegions.append(.init(node: ObjectIdentifier(node.child(index + 1)), rect: segment, count: 1, action: .button {
                     guard let tag = tags[index], tag != selection.wrappedValue else { return }

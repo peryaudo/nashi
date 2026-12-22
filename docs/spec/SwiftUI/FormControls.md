@@ -250,6 +250,26 @@ accessibility key on the same title node. See
 Other unspecified cases are the mark of a picker without a
 selection (no view, a hidden one, or alpha 0); the segment edges for widths that tell rounding down from other rules, such as W = 235 with three options (78 and 156, or 157).
 
+## Recorded by the first app's launch tree: a faded and narrow panel
+
+`apps/clean-architecture-swiftui/recorded-trees.json`, step `launch`, holds the controls in a 44-point overlay at opacity 0. No probe
+records these; the unit tests named below hold them on the target.
+
+- Each control has alpha 1 and stands in a private view of its layout size (61 by 28 for the switch, 31 high for the others) with alpha 0.
+  The private views above that have alpha 1. The target puts every hosted control in such a container and applies `opacity(_:)` to the
+  container, nested opacities multiplying. `animation(_:)` after it changes nothing at rest.
+  (`testOpacityFadesHostedControlsAndNarrowSliderKeepsItsThumb`, `test_session_tree_faded_hosted_controls`)
+- A slider 10 points wide keeps the 37 by 24 thumb. With W = 10 and p = 3/11 the thumb is at x = -7 and the filled track is 11.136363
+  wide: p (W - 37) to a whole point and 18.5 + p (W - 37), as at the recorded wider widths.
+- A segmented control lists one element for each segment in `accessibilityElements`: the title as label, an empty value, traits `button`,
+  with `selected` added on the selected one, and the segment's frame on the screen. The segments of a 10-point control are 3, 3 and 4
+  wide. The session tree writes the list; the ProbeKit host on the target does not record it. The members are not declared.
+
+Not probed: a filled track whose formula is negative (a width below 18.5 with a value near the upper bound) is given width 0; the mark
+of a selected segment narrower than 4 points is given width 0 at 2 points from the segment's leading edge. Settled by slider frames at
+widths 0, 10 and 18 with values 0, 0.5 and 1, and a segmented control of width 6 with two options. Not probed either: `opacity(_:)` on a
+container of a `List` or a navigation container, whose own UIKit views the target does not fade.
+
 ## Unspecified: remaining or additional cases
 
 ### All controls

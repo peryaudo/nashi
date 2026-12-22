@@ -820,6 +820,75 @@ _ = UIApplicationMain(CommandLine.argc, CommandLine.unsafeArgv, nil, NSStringFro
             finally:
                 os.kill(pid, signal.SIGTERM)
 
+    def test_session_tree_faded_hosted_controls(self):
+        source = """// SPDX-License-Identifier: Apache-2.0
+import SwiftUI
+import UIKit
+
+struct Panel: View {
+    var body: some View {
+        VStack {
+            Toggle(isOn: .constant(true)) { EmptyView() }
+            Picker("Choice", selection: .constant(2)) {
+                Text("One").tag(1)
+                Text("Two").tag(2)
+            }.pickerStyle(.segmented)
+        }.frame(width: 201).opacity(0)
+    }
+}
+
+final class Delegate: UIResponder, UIApplicationDelegate {
+    var window: UIWindow?
+
+    func application(_ app: UIApplication, didFinishLaunchingWithOptions options: [UIApplication.LaunchOptionsKey: Any]?) -> Bool {
+        let window = UIWindow(frame: UIScreen.main.bounds)
+        window.rootViewController = UIHostingController(rootView: Panel())
+        self.window = window
+        window.makeKeyAndVisible()
+        return true
+    }
+}
+
+_ = UIApplicationMain(CommandLine.argc, CommandLine.unsafeArgv, nil, NSStringFromClass(Delegate.self))
+"""
+        with tempfile.TemporaryDirectory(prefix="nashi-faded-controls-") as scratch:
+            package = self.make_package(scratch)
+            (package / "Sources/MinimalApp/main.swift").write_text(source)
+
+            def command(*args):
+                result = subprocess.run([REPOSITORY / "nashi", *args, "--json"], cwd=package,
+                                        capture_output=True, text=True, timeout=120)
+                self.assertEqual(result.returncode, 0, result.stderr)
+                return result.stdout
+
+            def paths(node, above=()):
+                yield node, above
+                for child in node["children"]:
+                    yield from paths(child, (*above, node))
+
+            command("build")
+            session = json.loads(command("run"))["session"]
+            pid = int((package / ".nashi/sessions" / session / "pid").read_text())
+            try:
+                tree = json.loads(command("tree", "--session", session))
+                controls = {node["class"]: (node, above) for node, above in paths(tree)
+                            if node["class"] in ("UISwitch", "UISegmentedControl")}
+                self.assertEqual(sorted(controls), ["UISegmentedControl", "UISwitch"])
+                for node, above in controls.values():
+                    self.assertEqual(node["alpha"], 1)
+                    self.assertEqual([above[-1]["class"], above[-1]["alpha"]], ["<private>", 0])
+                    self.assertEqual([view["alpha"] for view in above[:-1]], [1] * (len(above) - 1))
+                picker = controls["UISegmentedControl"][0]
+                x, y, width, height = picker["rootFrame"]
+                self.assertEqual((width, height), (201, 32))
+                self.assertEqual(picker["accessibilityElements"], [
+                    {"label": "One", "value": "", "traits": 1, "frame": [x, y, 100, 32]},
+                    {"label": "Two", "value": "", "traits": 9, "frame": [x + 100, y, 101, 32]},
+                ])
+                self.assertNotIn("accessibilityElements", controls["UISwitch"][0])
+            finally:
+                os.kill(pid, signal.SIGTERM)
+
     def test_session_tree_public_form_controls(self):
         source = """// SPDX-License-Identifier: Apache-2.0
 import UIKit

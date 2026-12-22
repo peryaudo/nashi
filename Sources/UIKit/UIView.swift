@@ -988,9 +988,11 @@ open class UIView: UIResponder, @preconcurrency NSCoding {
     private var activeAccessibilityDefaults: AccessibilityDefaults {
         UIView.servesAccessibility ? accessibilityDefaults : AccessibilityDefaults()
     }
-    private var screenBounds: CGRect {
+    /// The elements a view lists in place of being one, as the session's tree reports them.
+    internal var listedAccessibilityElements: [ListedAccessibilityElement]? { nil }
+    internal func screenRect(_ rect: CGRect) -> CGRect {
         guard let window = (self as? UIWindow) ?? window else { return .zero }
-        return convert(bounds, to: window)
+        return convert(rect, to: window)
             .offsetBy(dx: window.frame.minX - window.bounds.minX, dy: window.frame.minY - window.bounds.minY)
     }
     open var isAccessibilityElement: Bool {
@@ -1010,7 +1012,7 @@ open class UIView: UIResponder, @preconcurrency NSCoding {
         set { writtenAccessibilityTraits = newValue }
     }
     open var accessibilityFrame: CGRect {
-        get { writtenAccessibilityFrame ?? (UIView.servesAccessibility ? screenBounds : .zero) }
+        get { writtenAccessibilityFrame ?? (UIView.servesAccessibility ? screenRect(bounds) : .zero) }
         set { writtenAccessibilityFrame = newValue }
     }
     open var largeContentTitle: String? {

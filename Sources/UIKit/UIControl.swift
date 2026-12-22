@@ -52,6 +52,16 @@ open class UISlider: UIControl {
 open class UISegmentedControl: UIControl {
     open var selectedSegmentIndex = -1
     fileprivate var segmentTitles: [String] = []
+    fileprivate var segmentFrames: [CGRect] = []
+    // One element for each segment, recorded in the first app's launch tree.
+    internal override var listedAccessibilityElements: [ListedAccessibilityElement]? {
+        guard UIView.servesAccessibility else { return nil }
+        return zip(segmentTitles, segmentFrames).enumerated().map { index, segment in
+            ListedAccessibilityElement(label: segment.0, value: "",
+                                       traits: index == selectedSegmentIndex ? [.button, .selected] : .button,
+                                       frame: screenRect(segment.1))
+        }
+    }
     open var numberOfSegments: Int { segmentTitles.count }
     open func titleForSegment(at segment: Int) -> String? {
         guard segment >= 0, !segmentTitles.isEmpty else { return nil }
@@ -67,9 +77,10 @@ internal func nashiConfigureHostedSwitch(_ control: UISwitch) {
     control.reportsNilTint = true
 }
 
-@_silgen_name("_NashiSetSegmentTitles")
+@_silgen_name("_NashiSetSegments")
 @usableFromInline
 @MainActor
-internal func nashiSetSegmentTitles(_ control: UISegmentedControl, _ titles: [String]) {
+internal func nashiSetSegments(_ control: UISegmentedControl, _ titles: [String], _ frames: [CGRect]) {
     control.segmentTitles = titles
+    control.segmentFrames = frames
 }

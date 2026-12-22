@@ -175,6 +175,14 @@ private func snapshot(_ view: UIView, in window: UIWindow, forInput: Bool) throw
         let frame = rect(view.accessibilityFrame)
         accessibilityFields = ",\"accessibility\":{\"label\":\(label),\"value\":\(value),\"traits\":\(view.accessibilityTraits.rawValue),\"frame\":\(frame)}"
     }
+    if let elements = view.listedAccessibilityElements {
+        let entries = try elements.map { element in
+            let label = try jsonString(element.label)
+            let value = try jsonString(element.value)
+            return "{\"label\":\(label),\"value\":\(value),\"traits\":\(element.traits.rawValue),\"frame\":\(rect(element.frame))}"
+        }
+        accessibilityFields += ",\"accessibilityElements\":[\(entries.joined(separator: ","))]"
+    }
     let node = """
         {"class":\(classJSON)\(inputFields)\(accessibilityFields),"frame":\(frame),"bounds":\(bounds),
         "rootFrame":\(rootFrame),"isHidden":\(view.isHidden),

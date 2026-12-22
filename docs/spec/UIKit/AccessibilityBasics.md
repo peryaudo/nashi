@@ -104,7 +104,9 @@ Oracle material cited:
   recording. The entry has four members: `label` (string or null), `value` (string or null), `traits` (the raw value as an
   integer), `frame` (`accessibilityFrame` as four numbers). The session's tree request on the target writes the same entry
   under the same condition, from the same five properties; nothing about the entry is computed apart from them.
-- `accessibilityElements` (the container's list) is a separate member of the node and belongs to containers, out of scope.
+- `accessibilityElements` (the container's list) is a separate member of the node. The members that declare containers are out of
+  scope; the session tree writes the list only for the segmented control of a SwiftUI `Picker`
+  ([FormControls](../SwiftUI/FormControls.md)).
 
 ## Seen in the app's recorded tree
 

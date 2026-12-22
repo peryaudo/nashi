@@ -2065,7 +2065,7 @@ final class SwiftUIAppSceneTests: XCTestCase {
                 window.rootViewController = host
                 window.makeKeyAndVisible()
                 window.layoutIfNeeded()
-                let switches = host.view.subviews.compactMap { $0 as? UISwitch }
+                let switches = host.view.subviews.flatMap { $0.subviews }.compactMap { $0 as? UISwitch }
                 precondition(switches.count == 2)
                 let control = switches[0]
                 let disabled = switches[1]
@@ -2075,20 +2075,124 @@ final class SwiftUIAppSceneTests: XCTestCase {
                 UIApplication.shared.injectTap(at: control.convert(CGPoint(x: control.bounds.midX, y: control.bounds.midY), to: window), in: window)
                 precondition(model.toggle)
                 window.layoutIfNeeded()
-                let slider = host.view.subviews.compactMap { $0 as? UISlider }.first!
+                let slider = host.view.subviews.flatMap { $0.subviews }.compactMap { $0 as? UISlider }.first!
                 let start = slider.convert(CGPoint(x: 18.5, y: slider.bounds.midY), to: window)
                 let middle = slider.convert(CGPoint(x: slider.bounds.midX, y: slider.bounds.midY), to: window)
                 let end = slider.convert(CGPoint(x: slider.bounds.maxX - 18.5, y: slider.bounds.midY), to: window)
                 UIApplication.shared.injectDrag(points: [start, middle, end], in: window)
                 precondition(model.slider == 1 && model.editing == [true, false])
                 window.layoutIfNeeded()
-                let picker = host.view.subviews.compactMap { $0 as? UISegmentedControl }.first!
+                let picker = host.view.subviews.flatMap { $0.subviews }.compactMap { $0 as? UISegmentedControl }.first!
                 UIApplication.shared.injectTap(at: picker.convert(CGPoint(x: picker.bounds.width * 0.75, y: picker.bounds.midY), to: window), in: window)
                 precondition(model.selection == 2)
             }
             MainActor.assumeIsolated { verify() }
             """
         let (compiled, program) = try build.compile(source, name: "swiftui-form-control-touch", with: flags)
+        XCTAssertTrue(compiled.silentSuccess, compiled.everything)
+        guard compiled.silentSuccess else { return }
+        let fonts = repository.appendingPathComponent("ThirdParty/liberation-fonts")
+        let ended = try execute(["/usr/bin/env",
+                                 "NASHI_SYSTEM_FONT_REGULAR=\(fonts.appendingPathComponent("LiberationSans-Regular.ttf").path)",
+                                 "NASHI_SYSTEM_FONT_BOLD=\(fonts.appendingPathComponent("LiberationSans-Bold.ttf").path)",
+                                 program.path])
+        XCTAssertTrue(ended.silentSuccess, ended.everything)
+    }
+
+    func testOpacityFadesHostedControlsAndNarrowSliderKeepsItsThumb() throws {
+        let build = try ModuleBuild.made()
+        var flags = try Flags.read(repository.appendingPathComponent(".build/nashi-target"))
+        flags.swiftc_flags += ["-package-name", "NashiUI"]
+        let source = """
+            import SwiftUI
+            import UIKit
+            import Foundation
+            struct Panel: View {
+                let opacity: Double
+                let animated: Bool
+                var body: some View {
+                    let group = VStack {
+                        VStack {
+                            Toggle(isOn: .constant(true)) { EmptyView() }
+                            Picker("Choice", selection: .constant(1)) {
+                                Text("One").tag(1)
+                                Text("Two").tag(2)
+                            }.pickerStyle(.segmented)
+                        }
+                        Slider(value: .constant(0.5), in: 0...1)
+                    }.frame(width: 200).opacity(opacity)
+                    return ZStack {
+                        Color(UIColor.red).frame(width: 240, height: 200)
+                        if animated { group.animation(.default) } else { group }
+                    }
+                }
+            }
+            @MainActor func descendants<T: UIView>(_ view: UIView, _ type: T.Type) -> [T] {
+                ((view as? T).map { [$0] } ?? []) + view.subviews.flatMap { descendants($0, type) }
+            }
+            @MainActor func mounted<V: View>(_ root: V, _ check: (UIView) -> Void) {
+                let host = UIHostingController(rootView: root)
+                let window = UIWindow(frame: UIScreen.main.bounds)
+                window.rootViewController = host
+                window.makeKeyAndVisible()
+                window.layoutIfNeeded()
+                check(host.view)
+                window.isHidden = true
+                window.rootViewController = nil
+            }
+            // The number of pixels under the controls that are not the background's red.
+            @MainActor func shownPixels(_ view: UIView) -> [Int] {
+                let width = Int(view.bounds.width), height = Int(view.bounds.height)
+                let context = CGContext(data: nil, width: width, height: height, bitsPerComponent: 8,
+                                        bytesPerRow: width * 4, space: CGColorSpaceCreateDeviceRGB(),
+                                        bitmapInfo: CGBitmapInfo.byteOrder32Big.rawValue | CGImageAlphaInfo.premultipliedLast.rawValue)!
+                context.translateBy(x: 0, y: CGFloat(height))
+                context.scaleBy(x: 1, y: -1)
+                view.layer.render(in: context)
+                let pixels = context.data!.assumingMemoryBound(to: UInt8.self)
+                func pixel(_ x: Int, _ y: Int) -> [UInt8] { (0..<3).map { pixels[y * context.bytesPerRow + x * 4 + $0] } }
+                let controls = descendants(view, UIControl.self)
+                precondition(controls.count == 3)
+                return controls.map { control in
+                    let frame = control.convert(control.bounds, to: view).integral
+                    var count = 0
+                    for y in Int(frame.minY)..<Int(frame.maxY) {
+                        for x in Int(frame.minX)..<Int(frame.maxX) where pixel(x, y) != [255, 0, 0] { count += 1 }
+                    }
+                    return count
+                }
+            }
+            @MainActor func verify() {
+                for animated in [false, true] {
+                    mounted(Panel(opacity: 0, animated: animated)) { view in
+                        precondition(shownPixels(view) == [0, 0, 0], "\\(shownPixels(view))")
+                        for control in descendants(view, UIControl.self) {
+                            precondition(control.alpha == 1 && control.superview!.alpha == 0)
+                            precondition(control.superview !== view && control.superview!.superview === view)
+                        }
+                    }
+                }
+                mounted(Panel(opacity: 1, animated: false)) { view in
+                    // The switch and the slider. The target paints nothing of a picker's segments.
+                    let shown = shownPixels(view)
+                    precondition(shown[0] > 0 && shown[2] > 0, "\\(shown)")
+                    precondition(descendants(view, UIControl.self).allSatisfy { $0.superview!.alpha == 1 })
+                }
+                mounted(VStack { Toggle(isOn: .constant(false)) { EmptyView() }.opacity(0.5) }.opacity(0.5)) { view in
+                    precondition(descendants(view, UISwitch.self).first!.superview!.alpha == 0.25)
+                }
+                mounted(Slider(value: .constant(0.25), in: 0...1).frame(width: 12)) { view in
+                    let slider = descendants(view, UISlider.self).first!
+                    precondition(slider.frame.size == CGSize(width: 12, height: 31))
+                    let parts = descendants(slider, UIView.self)
+                    // (12 - 37) / 4 to a whole point, and 18.5 + (12 - 37) / 4 for the filled track.
+                    precondition(parts.contains { $0.frame == CGRect(x: -6, y: 4, width: 37, height: 24) })
+                    precondition(parts.contains { $0.frame == CGRect(x: 0, y: 0, width: 12.25, height: 6) })
+                }
+            }
+            MainActor.assumeIsolated { verify() }
+            """
+        let (compiled, program) = try build.compile(source, name: "swiftui-opacity-controls", with: flags)
         XCTAssertTrue(compiled.silentSuccess, compiled.everything)
         guard compiled.silentSuccess else { return }
         let fonts = repository.appendingPathComponent("ThirdParty/liberation-fonts")
@@ -2122,13 +2226,13 @@ final class SwiftUIAppSceneTests: XCTestCase {
                 window.rootViewController = host
                 window.makeKeyAndVisible()
                 window.layoutIfNeeded()
-                let picker = host.view.subviews.compactMap { $0 as? UISegmentedControl }.first!
+                let picker = host.view.subviews.flatMap { $0.subviews }.compactMap { $0 as? UISegmentedControl }.first!
                 precondition(picker.numberOfSegments == 2 && picker.selectedSegmentIndex == 0)
                 precondition(picker.titleForSegment(at: 0) == "One" && picker.titleForSegment(at: 1) == "Two")
                 UIApplication.shared.injectTap(at: picker.convert(CGPoint(x: picker.bounds.width * 0.75, y: picker.bounds.midY), to: window), in: window)
                 precondition(model.selection == 2)
                 window.layoutIfNeeded()
-                let updated = host.view.subviews.compactMap { $0 as? UISegmentedControl }.first!
+                let updated = host.view.subviews.flatMap { $0.subviews }.compactMap { $0 as? UISegmentedControl }.first!
                 precondition(updated.selectedSegmentIndex == 1)
             }
             MainActor.assumeIsolated { verify() }

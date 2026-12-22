@@ -93,13 +93,19 @@ on a target-side tap.
 
 ## Open first-screen overlay geometry
 
-The controls of the first app's overlay panel have the recorded x coordinates and widths. Their y coordinates, 724, 760, 799, 838 and 874,
-differ from the app recording's 727.666667, 760.333333, 798.666667, 837.333333 and 873.333333 (switch, segmented control, slider, switch,
-switch). No golden gives the spacing of stack rows that contain text beside or inside a control, and the launch tree has no label frames,
-so the target keeps its earlier vertical layout. Open, not verified against the oracle: the global frames of each row, label and control
-of a `VStack` (default spacing) of a `Toggle` with a footnote-bold text label, an `HStack` of text, `Spacer(minLength: 8)` and segmented
-`Picker`, an `HStack` of text, `Spacer` and `Slider`, and two more such toggles, each padded by 8 points at the sides only, both in a wide
-space and in a bottom-trailing overlay of a 44-point view. This work may add no probe (PROMPT.md, "Bound of the review").
+The controls of the first app's overlay panel have the recorded x coordinates, sizes, alpha, private containers, thumb, filled track and
+`accessibilityElements`. `tools/app-scenario clean-architecture-swiftui --steps 0` still reports their y coordinates: the switches stand at
+724, 838 and 874 on the target against 727.666667, 837.333333 and 873.333333 (the segmented control, at 760 against 760.333333, and the
+slider, at 799 against 798.666667, are within a pixel). The cause is the default spacing of rows that contain text: the recording's
+control tops are 32.666667, 38.333333, 38.666667 and 36 points apart, the target's 36, 39, 39 and 36. The target gives 8 points between a
+toggle and a row and between rows, since no golden says what spacing a row takes from a text inside it or how a toggle's text label
+takes part. Open, not verified against the oracle: the global frames of each row, label and control of a `VStack` (default spacing) of a
+`Toggle` with a footnote-bold text label, an `HStack` of text, `Spacer(minLength: 8)` and segmented `Picker`, an `HStack` of text,
+`Spacer` and `Slider`, and two more such toggles. The `control_overlay_*` probes of `SwiftUI/SystemFont` set the spacing to 8 and do not
+reach this.
+
+`opacity(_:)` fades the hosted controls and the progress indicator. The UIKit views of a `List`, a navigation container or a search
+field below a faded container stay opaque.
 
 The rule that a `VStack` or `HStack` keeps its proposal across the axis rests on that launch tree alone; no probe isolates it. See
 [Layout](../../spec/SwiftUI/Layout.md#recorded-by-the-first-apps-launch-tree) and the overlay observations in
