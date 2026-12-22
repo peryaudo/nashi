@@ -171,3 +171,5 @@ class names and the superclass check agree.
 The affected QuartzCore area was also judged after the conversion change.
 `make conform FILTER=QuartzCore/CALayer` reported 365/393 PASS (28 FAIL).
 Every remaining failure was already documented in [CALayer](../QuartzCore/CALayer.md).
+
+- Review finding open, not verified against the oracle: `Sources/UIKit/UIView.swift`:973: UIView.overrideUserInterfaceStyle: the getter on a subview of an overridden view, a dynamic backgroundColor after the view moves into or out of an overridden superview, and the value backgroundColor answers under a dark override.
