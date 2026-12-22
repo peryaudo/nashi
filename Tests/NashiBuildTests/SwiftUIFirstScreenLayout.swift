@@ -331,8 +331,19 @@ private extension View {
                          "the placeholder is not in the placeholder color: \(strongest)")
         }
         inspect("", prompt: "") { drawn in precondition(drawn.allSatisfy { $0[3] == 0 }, "an empty prompt draws") }
+        var alone: [[Int]] = []
+        inspect("Elm", prompt: "") { alone = $0 }
+        precondition(alone.contains { $0[3] > 200 && $0[0] == 0 && $0[2] == 0 }, "the query is not drawn in the label color")
         inspect("Elm", prompt: "Find a tree") { drawn in
-            precondition(drawn.allSatisfy { $0[3] == 0 }, "the placeholder is drawn under a query")
+            precondition(drawn == alone, "the placeholder is drawn under a query")
+        }
+        mounted(content("Elm", prompt: "Find a tree")) { host, window in
+            host.rootView = content("", prompt: "Find a tree")
+            RunLoop.current.run(until: Date(timeIntervalSinceNow: 0.05))
+            window.layoutIfNeeded()
+            let field = descendants(host.view, of: UISearchTextField.self).first!
+            let strongest = pixels(field, in: CGRect(x: 37, y: 4, width: 90, height: 21)).max { $0[3] < $1[3] }!
+            precondition(field.text == "" && abs(strongest[3] - 76) <= 1, "a cleared field draws no placeholder: \(strongest)")
         }
     }
 

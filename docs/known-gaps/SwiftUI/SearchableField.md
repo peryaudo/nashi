@@ -45,7 +45,7 @@ The navigation list has resting material regions with image views, but their mat
 
 - The placeholder's color and position are not observed (`SwiftUI/SystemFont/search_prompt_drawing` is quarantined): it is drawn in `UIColor.placeholderText` with the label's font. A prompt wider
   than the field is cut off and gets no ellipsis.
-- The query a field holds is not drawn.
+- The color and position of a drawn query are not observed: it is drawn in `UIColor.label` with the label's font.
 
 ## Public probe differences
 

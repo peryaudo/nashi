@@ -317,6 +317,9 @@ An empty field draws its prompt. The color is `UIColor.placeholderText`, documen
 `SwiftUI/SystemFont/search_prompt_drawing` asks for the drawn prompt's color and position: it draws the window offscreen and records the field's frame, its labels and their colors, the inked rows of each pixel column inside the field, the inked bounds, the darkest pixel, the colors beside the text and the field's middle pixel row. It is quarantined, because three
 oracle runs did not agree, so the color and position stay unrecorded.
 
+A field holding a query draws it in `UIColor.label` in place of the prompt. Neither the color nor the position of a drawn query is
+observed.
+
 ## Not probed
 
 - The drawn color and baseline of the placeholder: sample points of an empty field with a prompt, drawn by `drawHierarchy(in:afterScreenUpdates:)`.

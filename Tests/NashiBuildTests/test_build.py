@@ -804,7 +804,19 @@ class OrchardDelegate: UIResponder, UIApplicationDelegate {
             (view as? UISearchTextField).map { [$0] } ?? view.subviews.flatMap { fields(in: $0) }
         }
         guard let window, let field = fields(in: window).first else { return }
-        let drawn = field.subviews.contains { ($0 as? UILabel)?.layer.contents != nil }
+        // The strongest alpha of the text the field's label draws: opaque for a query, faint for the prompt.
+        var strongest: UInt8 = 0
+        for case let label as UILabel in field.subviews {
+            guard let contents = label.layer.contents else { continue }
+            let image = contents as! CGImage
+            let context = CGContext(data: nil, width: image.width, height: image.height, bitsPerComponent: 8,
+                                    bytesPerRow: image.width * 4, space: CGColorSpaceCreateDeviceRGB(),
+                                    bitmapInfo: CGImageAlphaInfo.premultipliedLast.rawValue)!
+            context.draw(image, in: CGRect(x: 0, y: 0, width: image.width, height: image.height))
+            let bytes = context.data!.assumingMemoryBound(to: UInt8.self)
+            for i in 0..<image.width * image.height { strongest = max(strongest, bytes[i * 4 + 3]) }
+        }
+        let drawn = strongest == 0 ? "none" : strongest > 200 ? "query" : "prompt"
         let reading = "report:\(field.text ?? "")|\(field.isFirstResponder)|\(drawn)\n"
         _ = reading.withCString { Glibc.write(1, $0, reading.utf8.count) }
     }
@@ -925,7 +937,7 @@ UIApplicationMain(CommandLine.argc, CommandLine.unsafeArgv, nil, NSStringFromCla
                 assert_presented(every, carets(frames)[0])
                 command("tap", "24,14")
                 command("tree")  # answered once the tap has been handled
-                self.assertIn("report:Med|true|true", (directory / "output.log").read_text().splitlines())
+                self.assertIn("report:Med|true|query", (directory / "output.log").read_text().splitlines())
 
                 command("tap", "366,503")
                 rows, titles, frames, every = observe()
@@ -936,7 +948,7 @@ UIApplicationMain(CommandLine.argc, CommandLine.unsafeArgv, nil, NSStringFromCla
                 self.assertNotIn([354.7, 492.7, 22.7, 21.3], frames)
                 command("tap", "24,14")
                 command("tree")  # answered once the tap has been handled
-                self.assertIn("report:|false|false", (directory / "output.log").read_text().splitlines())
+                self.assertIn("report:|false|prompt", (directory / "output.log").read_text().splitlines())
             finally:
                 os.kill(pid, signal.SIGTERM)
 
