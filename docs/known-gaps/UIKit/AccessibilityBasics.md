@@ -39,12 +39,13 @@ inventory, so the target cannot compile the setup until the owning areas declare
 `make conform FILTER=UIKit/AccessibilityBasics` on the Nashi target recorded 52 of 59 public probes passing,
 with the seven listed build errors and no traps. Both UIKit navigation probes passed.
 
-## Recorded tree nodes with unresolved activation
+## Recorded tree nodes and what stays open
 
 Every entry below is an observed `accessibility` object in `apps/clean-architecture-swiftui/recorded-trees.json`.
-Paths are relative to the root `tree` of the named step (`0/1` means `tree.children[0].children[1]`).
-The public host-window goldens do not establish the conditions for these entries. Private-class entries
-also lack a public view type from which to derive their properties. The frame is in screen coordinates.
+Paths are relative to the root `tree` of the named step (`0/1` means `tree.children[0].children[1]`). The frame is in
+screen coordinates. The standalone fixture's rule covers the `UILabel` and `UISwitch` rows, apart from the
+`staticText` bit of the 65600 title and the segmented control and inline SwiftUI titles named below. The `<private>`
+rows stay open: they have no public view type to derive their properties from, and no recording of the fixture holds them.
 
 | Step | Child-index path | Class | Label | Value | Traits | Frame |
 |---|---|---|---|---|---:|---|
