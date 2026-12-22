@@ -746,6 +746,10 @@ Boxes
   `bounds_cubic_raised_quadratic` uses move (4, 4), end (8, 8) and the raised control 397 on
   both axes, and `_negated` negates every point. Both record both boxes and their bits, so
   that a lost or misplaced extremum of the path box shows against the control box.
+  `bounds_cubic_leading_ratio_1e12`, `_1e10`, `_1e8`, `_1e6` and `_1e4` move the second
+  control of the same quadratic by about 174 times that ratio, up on x and down on y, so the
+  leading coefficient takes both signs at about that ratio to the linear one. The bits of the
+  path box tell apart the ways of finding the root as the ratio shrinks, where they differ.
 - U44. Boxes of a line (zero height), of a path whose last subpath is a move, and of a rotated rectangle.
 
 Containment
