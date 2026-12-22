@@ -12,5 +12,7 @@
     since the path is held in device space.
 - Not implemented, with a trap: `strokePath()` and `drawPath(using:)` of a path with an unbounded
   rectangle, non-finite rectangles and points given to the direct stroke methods, unnamed line
-  cap, line join and drawing mode values.
+  cap, line join and drawing mode values, and non-finite line widths, miter limits, dash phases and
+  dash lengths, non-finite curve points, and a negative or non-finite arc radius, non-finite arc
+  angles or center, and arcs of more than 1024 turns.
 - 2026-12-18 (spec): these members of `CGContext` are not covered by the area, so nothing of their behavior is specified; since 2026-12-19 their `api-docs` entries are in `CoreGraphics/CGContext` (`docs/spec/CoreGraphics/Stroke.md`, "Scope"): `setStrokeColor(_:)` with a pointer to components (https://developer.apple.com/documentation/coregraphics/cgcontext/setstrokecolor(_:)-4pd8p), `setStrokeColor(cyan:magenta:yellow:black:alpha:)` (https://developer.apple.com/documentation/coregraphics/cgcontext/setstrokecolor(cyan:magenta:yellow:black:alpha:)), `replacePathWithStrokedPath()` (https://developer.apple.com/documentation/coregraphics/cgcontext/replacepathwithstrokedpath()) and `setFlatness(_:)` (https://developer.apple.com/documentation/coregraphics/cgcontext/setflatness(_:)).

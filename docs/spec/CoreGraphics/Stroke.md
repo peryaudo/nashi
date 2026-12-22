@@ -56,8 +56,8 @@ methods of `CGContext`. The entries of those methods are in `CoreGraphics/CGCont
   `setStrokePattern(_:colorComponents:)` belongs to `CoreGraphics/Patterns`;
   `CGPath.copy(strokingWithWidth:lineCap:lineJoin:miterLimit:transform:)` and the dashed copy to
   `CoreGraphics/PathDerived`.
-- Curves and arcs added by `addCurve`, `addQuadCurve` and `addArc` are not stroked here; the curved
-  outlines of the area are ellipses and rounded rectangles.
+- `addCurve`, `addQuadCurve` and `addArc` belong to `CoreGraphics/CGContext`; U44 strokes what
+  they add.
 - `SendableMetatype`, which the enumeration pages list, has no entry.
 
 **Two declarations named `setStrokeColor(_:)`.** The probes must pass a value of the static type
@@ -385,11 +385,14 @@ Drawing modes and enumerations
 
 Curves tighter than the stroke
 - U44. A half circle of radius 6 from `addArc`, a quadratic and a cubic curve
-  whose tightest radius of curvature is about 3.6 and 5.1, each stroked at
-  width 24: open, closed with `closePath()`, and crossed by a vertical segment
-  of the same path running each way (`u44_arc_*`, `u44_quad_*`,
-  `u44_cubic_*`). These probes have no golden yet, so the normal-sweep choice
-  below is unconfirmed for them.
+  whose tightest radius of curvature is about 3.6 and 5.1, each at width 24.
+  Open, each paints a sampled point below the curve, on the far side of its
+  center of curvature. Closed with `closePath()`, or crossed by a vertical
+  segment of a second subpath, samples there covered by both are clear, the
+  same for either direction of the segment (`u44_arc_*`, `u44_quad_*`,
+  `u44_cubic_*`). This is consistent with one nonzero-winding outline in which
+  the normal's sweep keeps its sign: it cancels what it crosses, in another
+  subpath too, unlike the straight overlaps of U9.
 
 ## Not probed
 
@@ -406,10 +409,15 @@ The inputs named below would settle the remaining questions.
 
 - A dash of no length with square caps paints a square that follows the path's direction
   (`u25_zero_first_square`); a segment of no length added to the path paints the rotated one (U18).
-- Along a curve the outline is what the normal sweeps, so that an ellipse narrower than the line
-  width leaves its center clear (`u22_strokeellipse_small`); corners between straight segments get
-  the join. The same holds within each dash and for overlapping ellipses (U22).
-- Non-finite widths, miter limits, dash phases and lengths leave the earlier value. Not probed.
+- Along a curve the outline is what the normal sweeps, with its sign (U22, U44); straight
+  segments, their joins and the caps have positive orientation.
+- Non-finite widths, miter limits, dash phases and lengths, and a dash pattern whose period
+  overflows, trap with `nashiUnimplemented`. Not probed.
+
+- `CGContext.addArc` takes its direction and number of turns from the sweeps the
+  `CoreGraphics/CGPath` goldens record (`angular_sweep_*`). Not probed: clockwise sweeps of more
+  than two turns in the other direction. Non-finite or negative radius, non-finite center or
+  angles, and sweeps beyond 1024 turns trap with `nashiUnimplemented`.
 
 ## Probe coverage
 

@@ -3,8 +3,10 @@
 import Glibc
 
 extension PathCore {
-    // The result is a winding-fill outline. All component contours have
-    // positive orientation so overlaps, including reversed segments, unite.
+    // The result is a winding-fill outline. Caps, joins and straight segments
+    // have positive orientation, so they unite. Where a curve is tighter than
+    // half the width its sweep turns back with the other sign and cancels what
+    // it crosses, in any subpath (Stroke U22 and U44).
     func stroked(width: CGFloat, cap: CGLineCap, join: CGLineJoin,
                  miterLimit: CGFloat, tolerance: CGFloat = 1 / 64) -> PathCore {
         precondition(tolerance.isFinite && tolerance > 0)

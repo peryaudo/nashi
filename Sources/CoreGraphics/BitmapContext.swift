@@ -1006,6 +1006,65 @@ public final class CGContext: Hashable {
         currentPath.elements.append(.line(p))
         pathBounds = pathBounds.union(CGRect(origin: p, size: .zero))
     }
+    public func addQuadCurve(to end: CGPoint, control: CGPoint) {
+        addBezier([control, end], api: "CGContext.addQuadCurve(to:control:)") {
+            .quad(control: $0[0], end: $0[1])
+        }
+    }
+    public func addCurve(to end: CGPoint, control1: CGPoint, control2: CGPoint) {
+        addBezier([control1, control2, end], api: "CGContext.addCurve(to:control1:control2:)") {
+            .cubic(control1: $0[0], control2: $0[1], end: $0[2])
+        }
+    }
+    private func addBezier(_ points: [CGPoint], api: String, element: ([CGPoint]) -> PathCore.Element) {
+        guard !isPathEmpty else { return }
+        let device = points.map { $0.applying(ctm) }
+        guard device.allSatisfy({ $0.x.isFinite && $0.y.isFinite }) else { nashiUnimplemented(api) }
+        appendElements([element(device)])
+    }
+    // The direction rule is the one CGPath records (angular_sweep_*): a sweep
+    // already running the requested way keeps all its turns.
+    public func addArc(center: CGPoint, radius: CGFloat, startAngle: CGFloat,
+                       endAngle: CGFloat, clockwise: Bool) {
+        let api = "CGContext.addArc(center:radius:startAngle:endAngle:clockwise:)"
+        let turn = 2 * CGFloat.pi
+        var sweep = endAngle - startAngle
+        guard [center.x, center.y, radius, startAngle, sweep].allSatisfy({ $0.isFinite }),
+              radius >= 0, abs(sweep) <= 1024 * turn else { nashiUnimplemented(api) }
+        if !clockwise && sweep < 0 {
+            sweep = sweep.truncatingRemainder(dividingBy: turn)
+            if sweep < 0 { sweep += turn }
+        } else if clockwise && sweep > 0 {
+            if sweep == turn {
+                sweep = -turn
+            } else {
+                sweep = sweep.truncatingRemainder(dividingBy: turn)
+                if sweep > 0 { sweep -= turn }
+            }
+        }
+        // A current point makes the arc's first element a joining line.
+        let placeholder: [PathCore.Element] = isPathEmpty ? [] : [.move(.zero)]
+        var arc = PathCore(elements: placeholder)
+        var angle = startAngle
+        repeat {
+            let part = max(-turn, min(turn, sweep))
+            let next = arc.elements.count
+            arc.addArc(center: center, radiusX: radius, radiusY: radius, start: angle, sweep: part)
+            if next > placeholder.count { arc.elements.remove(at: next) }
+            angle += part
+            sweep -= part
+        } while sweep != 0
+        let device = PathCore(elements: Array(arc.elements.dropFirst(placeholder.count))).applying(ctm)
+        guard device.elements.allSatisfy({ $0.points.allSatisfy { $0.x.isFinite && $0.y.isFinite } })
+        else { nashiUnimplemented(api) }
+        appendElements(device.elements)
+    }
+    private func appendElements(_ elements: [PathCore.Element]) {
+        currentPath.elements += elements
+        for point in elements.flatMap(\.points) {
+            pathBounds = pathBounds.union(CGRect(origin: point, size: .zero))
+        }
+    }
     public func addRect(_ rect: CGRect) {
         guard !rect.isNull, ![rect.origin.x, rect.origin.y, rect.size.width, rect.size.height].contains(where: { $0.isNaN }) else { return }
         appendPath(CGPath(rect: rect, transform: nil), applyingIdentity: true)

@@ -14,9 +14,10 @@ extension CGContext {
         state.stroke = paint(red: red, green: green, blue: blue, alpha: alpha)
     }
 
-    // U2: a negative width is ignored. A non-finite one, not probed, is too.
+    // U2: a negative width is ignored.
     public func setLineWidth(_ width: CGFloat) {
-        guard width.isFinite, width >= 0 else { return }
+        guard width.isFinite else { nashiUnimplemented("CGContext.setLineWidth(_:)") }
+        guard width >= 0 else { return }
         state.lineWidth = width
     }
     public func setLineCap(_ cap: CGLineCap) {
@@ -32,7 +33,7 @@ extension CGContext {
         state.lineJoin = join
     }
     public func setMiterLimit(_ limit: CGFloat) {
-        guard limit.isFinite else { return }
+        guard limit.isFinite else { nashiUnimplemented("CGContext.setMiterLimit(_:)") }
         state.miterLimit = limit
     }
     // U23–U26: a pattern with a negative length, or without a positive one,
@@ -42,9 +43,12 @@ extension CGContext {
             state.dashLengths = []
             return
         }
-        guard phase.isFinite, lengths.allSatisfy({ $0.isFinite && $0 >= 0 }),
-              lengths.contains(where: { $0 > 0 }),
-              (lengths.reduce(0, +) * 2).isFinite else { return }
+        // An odd pattern repeats twice in one period, which must be finite too.
+        guard phase.isFinite, lengths.allSatisfy({ $0.isFinite }),
+              (lengths.reduce(0) { $0 + abs($1) } * 2).isFinite else {
+            nashiUnimplemented("CGContext.setLineDash(phase:lengths:)")
+        }
+        guard lengths.allSatisfy({ $0 >= 0 }), lengths.contains(where: { $0 > 0 }) else { return }
         state.dashPhase = phase
         state.dashLengths = lengths
     }

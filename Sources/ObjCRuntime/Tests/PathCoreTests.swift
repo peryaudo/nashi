@@ -7,7 +7,18 @@ final class PathCoreTests: FrameworkTestCase {
     func testBitmapPathCoverage() throws {
         let target = try frameworks()
         let programs = URL(fileURLWithPath: #filePath).deletingLastPathComponent().appendingPathComponent("Programs")
-        try expectChecks(18, of: target.program("BitmapPathCoverage", in: programs))
+        let program = try target.program("BitmapPathCoverage", in: programs)
+        try expectChecks(22, of: program)
+        for (member, arguments) in [
+            ("CGContext.setLineWidth(_:)", ["nan-width", "infinite-width", "negative-infinite-width"]),
+            ("CGContext.setMiterLimit(_:)", ["nan-limit", "infinite-limit"]),
+            ("CGContext.setLineDash(phase:lengths:)",
+             ["nan-phase", "infinite-phase", "nan-length", "infinite-length", "overflow-period"])
+        ] {
+            for argument in arguments {
+                try expectUnimplemented(member, of: program, reaching: argument)
+            }
+        }
     }
 
     func testPathArithmetic() throws {

@@ -18,6 +18,24 @@ func pixels(_ c: CGContext) -> [UInt8] {
         Array(UnsafeBufferPointer(start: bytes + row * c.bytesPerRow, count: c.width * 4))
     }
 }
+if CommandLine.arguments.count > 1 {
+    let c = context()
+    switch CommandLine.arguments[1] {
+    case "nan-width": c.setLineWidth(.nan)
+    case "infinite-width": c.setLineWidth(.infinity)
+    case "negative-infinite-width": c.setLineWidth(-.infinity)
+    case "nan-limit": c.setMiterLimit(.nan)
+    case "infinite-limit": c.setMiterLimit(.infinity)
+    case "nan-phase": c.setLineDash(phase: .nan, lengths: [2])
+    case "infinite-phase": c.setLineDash(phase: .infinity, lengths: [2])
+    case "nan-length": c.setLineDash(phase: 0, lengths: [2, .nan])
+    case "infinite-length": c.setLineDash(phase: 0, lengths: [2, .infinity])
+    case "overflow-period": c.setLineDash(phase: 0, lengths: [.greatestFiniteMagnitude])
+    default: print("unknown argument")
+    }
+    print("returned")
+    fatalError()
+}
 let whole = CGRect(x: 0, y: 0, width: 64, height: 64)
 let reference = context()
 reference.fill(whole)
@@ -115,4 +133,23 @@ for sign in [CGFloat(1), -1] {
     check(abs(box.minX - low) < 1e-9 && abs(box.maxX - high) < 1e-9 &&
           abs(box.minY - low) < 1e-9 && abs(box.maxY - high) < 1e-9, "raised quadratic path bounds")
 }
-print("checks: \(checks)")
+func alpha(_ c: CGContext, _ x: Int, _ y: Int) -> UInt8 {
+    pixels(c)[((c.height - 1 - y) * c.width + x) * 4 + 3]
+}
+// A dash of [12, 1000] leaves the upper half of a small circle, whose sweep
+// turns back below its center and cancels another subpath's line there.
+let narrow = context()
+narrow.setLineWidth(24)
+narrow.setLineDash(phase: 0, lengths: [12, 1000])
+narrow.addEllipse(in: CGRect(x: 28, y: 28, width: 8, height: 8))
+narrow.move(to: CGPoint(x: 26, y: 26))
+narrow.addLine(to: CGPoint(x: 38, y: 26))
+narrow.strokePath()
+check(alpha(narrow, 32, 26) == 0, "a curve's sweep erases another subpath")
+check(alpha(narrow, 32, 16) == 255, "the line stays beyond the sweep")
+let dashedRing = context()
+dashedRing.setLineWidth(24)
+dashedRing.setLineDash(phase: 0, lengths: [6, 6])
+dashedRing.strokeEllipse(in: CGRect(x: 28.5, y: 28.5, width: 8, height: 8))
+check(alpha(dashedRing, 36, 36) == 0, "sweeps cancel across the dashes of a subpath")
+check(alpha(dashedRing, 41, 41) == 255, "a dash of a narrow ellipse paints outward")print("checks: \(checks)")
