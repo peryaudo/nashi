@@ -166,6 +166,96 @@ def make_review_root():
         f.write("gitdir: %s\n" % os.path.join(REVIEW_ROOT, ".git", "worktrees", "Foundation_NSURL"))
     os.makedirs(os.path.join(REVIEW_ROOT, ".worktrees", "Foundation_NSURLx", "conformance", "holdout"))
 
+# A worker's shell command writes nothing into the root checkout outside its item's worktree. These
+# cases run with a scratch root (WRITE_ROOT, made by main) holding the item's worktree and another.
+WRITE_ROOT = os.path.realpath(tempfile.mkdtemp(prefix="hook-test-root-"))
+SCRATCH = os.path.realpath(tempfile.mkdtemp(prefix="hook-test-scratch-"))
+OWN = os.path.join(WRITE_ROOT, ".worktrees", "Foundation_NSSet")
+OTHER = os.path.join(WRITE_ROOT, ".worktrees", "Foundation_NSURL")
+ROOT_WRITE = "never in the root checkout"
+UNREADABLE = "change into your item worktree"
+WORKERS = ["spec-author", "reviewer", "probe-author", "implementer", "runner", "general-purpose"]
+FUNCTION = 'emit() { cat > $d/$1.swift <<EOF\nx\nEOF\n}; emit a'
+# Writes into the root that name what they write.
+ROOT_WRITES = [
+    "echo x > docs/a.md", "cat docs/b.md >> " + os.path.join(WRITE_ROOT, "docs/a.md"), "echo x | tee docs/a.md",
+    "rm docs/a.md", "rm -rf docs 2>/dev/null", "mv docs/a.md " + SCRATCH + "/a.md", "mv " + SCRATCH + "/a.md docs/",
+    "cp " + SCRATCH + "/a.md docs/a.md", "cp -t docs " + SCRATCH + "/a.md", "mkdir -p docs/new", "touch docs/a.md",
+    "sed -i 's/a/b/' docs/a.md", "perl -pi -e 's/a/b/' docs/a.md", "python3 -c \"open('docs/a.md', 'w')\"",
+    "python3 -c \"import os; os.remove('docs/a.md')\"", "find docs -name a.md -delete", "git checkout -- docs/a.md",
+    "curl -s -o docs/a.md https://developer.apple.com/", "sort docs/a.md -o docs/a.md", "ln -s " + SCRATCH + " docs/link",
+    "bash -c 'echo x > docs/a.md'", "(cd .worktrees/Foundation_NSSet) && echo x > docs/a.md",
+    "cd .worktrees/Foundation_NSSet && echo x > ../../docs/a.md", "echo x > " + os.path.join(OTHER, "docs/a.md"),
+    "rm -r " + os.path.join(WRITE_ROOT, ".worktrees"), "echo x > " + os.path.join(SCRATCH, "into-root", "a.md"),
+    "echo x > " + os.path.join(WRITE_ROOT, "docs", "$1.md"), "rm -f -- docs/a.md", "tar czf docs/a.tgz " + SCRATCH,
+]
+UNREADABLE_WRITES = [
+    FUNCTION, "echo x > $OUT", 'echo x > "$(mktemp)"', 'rm -rf "$d"', "for f in a b; do rm $f; done",
+    "ls | xargs rm -f", "cd $d && echo x > a.md", "python3 -c \"import sys; open(sys.argv[1], 'w')\" a.md",
+    "ruby -e \"File.write('docs/a.md', '')\"",
+]
+# The roles that use harness/long-run; the Fable roles run nothing through it.
+LONG_RUN_WRITES = [shlex.quote(os.path.join(WRITE_ROOT, "harness/long-run")) + verb
+                   for verb in (" start j1 printf x", " wait j1")]
+PERMITTED_WRITES = [
+    # the state of harness/long-run
+    "rm -rf .harness/long-run/j1", "echo x > .harness/long-run/j1/note",
+    # scratch directories outside the repository
+    "mkdir -p %s/d && echo x > %s/d/a.swift" % (SCRATCH, SCRATCH), "cp docs/a.md %s/a.md" % SCRATCH,
+    "cd %s && cat > $d/$1.swift <<EOF\nx\nEOF" % SCRATCH, "cat > %s/$1.swift <<EOF\nx\nEOF" % SCRATCH,
+    "sed -i 's/a/b/' %s/a.md >/dev/null 2>&1" % SCRATCH, "chmod 755 %s/a.md 2>&1" % SCRATCH,
+    "rm -f %s/a.md 2>/dev/null" % SCRATCH, "curl -s -o %s/a.html https://developer.apple.com/" % SCRATCH,
+    "python3 -c \"open('%s/a.md', 'w').write('x')\"" % SCRATCH,
+]
+ROOT_READS = [
+    "cat docs/a.md 2>/dev/null", "grep -n '>' docs/a.md", "set -o pipefail; head -3 docs/a.md | wc -l",
+    "sed -n 1p docs/a.md", "python3 -c \"print(open('docs/a.md').read())\"", "git log --oneline -3 -- docs/a.md",
+    "find docs -name '*.md'", "echo 'a > docs/a.md' # > docs/a.md", "[[ a > b ]] && echo yes", "ls docs >&2",
+    "python3 -c \"import io; print(io.open('docs/a.md').read())\"", "ruby -e \"STDOUT.write('x')\"",
+]
+ROOT_CASES = []
+for worker in WORKERS:
+    root_message = REVIEWER if worker == "reviewer" else ROOT_WRITE
+    probe_message = "must not change probes" if worker == "implementer" else root_message
+    ROOT_CASES += [(DENY, worker, at(bash(command), WRITE_ROOT), "%s from the root: %s" % (worker, command), root_message)
+                   for command in ROOT_WRITES]
+    for cwd, target in ((WRITE_ROOT, ""), (OWN, WRITE_ROOT + "/")):
+        ROOT_CASES += [
+            (DENY, worker, at(bash("echo x > %sdocs/a.md" % target), cwd), "%s writes root docs from %s" % (worker, cwd), root_message),
+            (DENY, worker, at(bash("echo x > %sconformance/probes/A/B/c.swift" % target), cwd),
+             "%s writes a root probe from %s" % (worker, cwd), probe_message),
+        ]
+    ROOT_CASES += [(DENY, worker, at(bash(command), WRITE_ROOT), "%s cannot be read: %s" % (worker, command), UNREADABLE)
+                   for command in UNREADABLE_WRITES]
+    ROOT_CASES += [(ALLOW, worker, at(bash(command), OWN), "%s in its worktree: %s" % (worker, command))
+                   for command in UNREADABLE_WRITES + ["echo x > docs/a.md", "cd docs && rm a.md"]]
+    ROOT_CASES += [(ALLOW, worker, at(bash(command), cwd), "%s writes what it must: %s" % (worker, command))
+                   for command in PERMITTED_WRITES + (LONG_RUN_WRITES if worker not in ("spec-author", "reviewer") else [])
+                   for cwd in (WRITE_ROOT, OWN)]
+    ROOT_CASES += [(ALLOW, worker, at(bash(command), WRITE_ROOT), "%s reads from the root: %s" % (worker, command))
+                   for command in ROOT_READS]
+    ROOT_CASES += [(ALLOW, worker, at(bash("cd .worktrees/Foundation_NSSet && " + command), WRITE_ROOT),
+                    "%s changes into its worktree: %s" % (worker, command))
+                   for command in ("echo x > docs/a.md", FUNCTION)]
+    ROOT_CASES += [(ALLOW, worker, at(bash(command), cwd), "%s handles the findings file: %s" % (worker, command))
+                   for cwd, findings in ((WRITE_ROOT, ".worktrees/Foundation_NSSet/"), (OWN, ""))
+                   for command in ["rm -f %sconformance/holdout/.review-findings.json" % findings]
+                   if worker == "reviewer"]
+ROOT_CASES += [(ALLOW, "", at(bash(command), WRITE_ROOT), "the console writes the root: " + command)
+               for command in ("echo x > docs/a.md", FUNCTION)]
+
+
+def make_write_root():
+    for directory in (OWN, OTHER):
+        os.makedirs(os.path.join(directory, "docs"))
+        with open(os.path.join(directory, ".git"), "w") as f:
+            f.write("gitdir: %s\n" % os.path.join(WRITE_ROOT, ".git", "worktrees", os.path.basename(directory)))
+    os.makedirs(os.path.join(WRITE_ROOT, "docs"))
+    os.makedirs(os.path.join(WRITE_ROOT, "harness"))
+    with open(os.path.join(WRITE_ROOT, "harness", "long-run"), "w"):
+        pass
+    os.symlink(os.path.join(WRITE_ROOT, "docs"), os.path.join(SCRATCH, "into-root"))
+
 
 # The rule that rejects, by the words only its message has.
 READ = "implementers must not read conformance/holdout/"
@@ -528,9 +618,11 @@ for role in ("planner", "reviewer"):
 def main():
     try:
         make_review_root()
+        make_write_root()
         return run_cases()
     finally:
-        shutil.rmtree(REVIEW_ROOT, ignore_errors=True)
+        for directory in (REVIEW_ROOT, WRITE_ROOT, SCRATCH):
+            shutil.rmtree(directory, ignore_errors=True)
 
 
 def python_read_cases():
@@ -734,6 +826,8 @@ def run_cases():
     failures = ran = 0
     env = dict(os.environ, CLAUDE_PROJECT_DIR=ROOT)
     cases = [(case, env) for case in CASES] + [(case, dict(env, CLAUDE_PROJECT_DIR=REVIEW_ROOT)) for case in REVIEWER_CASES]
+    write_env = dict(env, CLAUDE_PROJECT_DIR=WRITE_ROOT, NASHI_ITEM="Foundation/NSSet")
+    cases += [(case, write_env) for case in ROOT_CASES]
     rebase_env = dict(env, NASHI_REBASE_PATHS='["harness/example"]')
     cases.extend([
         ((ALLOW, "spec-author", tool("StructuredOutput", summary="paths resolved"),

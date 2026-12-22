@@ -1720,3 +1720,10 @@ expression is compiled in Foundation to reuse the overlay's locale-aware search.
 - Context: `Tests/NashiBuildTests/SwiftUIFirstScreenLayout.swift` expected the image hidden on a searchable short list mounted with a toolbar button. The golden `SwiftUI/SystemFont/first_screen_links_full_chain` records that setup with the image visible, frame (-120, -166, 642, 332), alpha 0.01.
 - Decision: the test follows the golden. The same mount now asserts the visible image with its frame and alpha, and the hidden assertions it held move to the same view without the button, which `first_screen_links_without_toolbar` records as hidden.
 - Rejected: hiding the image for lists mounted with the screen, which contradicts the golden only to keep the earlier expectation.
+
+## ADR-0286 — A worker's shell command writes nothing into the root checkout
+
+- Purpose: keep a worker's shell command from leaving files in the root checkout, where the edit tools already refuse to write and where they stop `harness/land`.
+- Situation: the hook held only `check_write` to the item worktree. A worker's session starts in the root checkout, so a shell write such as `cat > $d/$1.swift` there went through.
+- Decision: `.claude/hooks/pretool.py` judges the targets of redirections and of the programs it knows to write, delete or move. A target in the root checkout is refused with the message of the edit tools. While the command's directory is the root checkout, a target it cannot read is refused with a message to change into the worktree. The state of `harness/long-run` and everything outside the repository stay open. Where `NASHI_ITEM` names a worktree that exists, another item's worktree counts as the root checkout.
+- Rejected: running workers' shells in a file-system sandbox (a change of how sessions start, outside this item); refusing every command whose program the hook does not know (it would refuse reading too). So a program it does not know can still write, and the judges remain the second line.
