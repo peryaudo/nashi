@@ -9,6 +9,11 @@ their members, so `membersTranscribed` is true. Read on 2026-12-19, one page at 
 "Scope" counts the entries, gives the flag of `UIView` as false, or puts `UIResponder` and `UIWindow` in this area,
 `api-docs` is right. The results of the area's earlier probes are under `UIKit/UIView` in `docs/known-gaps.md`.
 
+## `overrideUserInterfaceStyle`
+
+Stored, and inherited by the subviews. It reaches a dynamic `backgroundColor`, a `UILabel` the target draws, SwiftUI's `colorScheme` in a hosting view and the dimming behind a sheet
+([SwiftUI/Sheet](../SwiftUI/Sheet.md#drawing)). Other colors, the tint and `traitCollection` do not follow it, and `backgroundColor` still answers the resolved color.
+
 ## Entries without specified behavior
 
 Transcribed for the inventory. The memo says nothing of what they do, and their compile probes observe the
@@ -17,7 +22,7 @@ declaration only.
 - Creation, archiving and state: `init(coder:)`, `encode(with:)`, `restorationIdentifier`, `encodeRestorableState(with:)`,
   `decodeRestorableState(with:)`.
 - Appearance: `isOpaque`, `tintAdjustmentMode`, `clearsContextBeforeDrawing`, `mask`, `cornerConfiguration`,
-  `effectiveRadius(corner:)`, `overrideUserInterfaceStyle`, `hoverStyle`.
+  `effectiveRadius(corner:)`, `hoverStyle`.
 - Geometry: `anchorPoint`, `transform3D`, `contentScaleFactor`, `contentMode`, `autoresizesSubviews`,
   `autoresizingMask`, `sizeThatFits(_:)`, `sizeToFit()`. The default controller view's initial
   mask can be read (AppLaunch Q14); the public setter and general autoresizing remain unimplemented.

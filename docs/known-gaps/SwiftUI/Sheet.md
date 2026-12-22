@@ -21,7 +21,7 @@ S/modal-presentations name the rest.
   `presentationCompactAdaptation(horizontal:vertical:)`, `PresentationAdaptation`, `presentationSizing(_:)` and its types, `presentationPlacement(_:)`, `PresentationPlacement`. The form sheet on a
   regular-width screen (iPad) is also left out.
 - Look: `presentationCornerRadius(_:)`, `presentationBackground(_:)`, `presentationBackground(alignment:content:)`, `presentationBackgroundInteraction(_:)` and its type, and the visionOS breakthrough
-  effect. The dimming, shadow, corner shape and scaling of the presenter (R3 of the memo) are not compared, because a frame does not show them.
+  effect. The sheet's shadow and a scaling of the presenter (R3 of the memo) are not drawn, because no recording shows them.
 - Dismissing from inside: `EnvironmentValues.dismiss` with `DismissAction`, `EnvironmentValues.isPresented`, and the deprecated `presentationMode`.
 - Several presentations at once: two `sheet` modifiers on one view, a sheet presented from inside a sheet, and a sheet set to show while another presentation is running.
 - The frames during the animations of presentation and dismissal.
@@ -41,8 +41,11 @@ At most the probes of the first review round cover these. Such probes may fail o
 
 ## Drawing
 
-- Open, not verified against the oracle: the corners, the dimming and the state after dismissal. The `drawn_*` probes of the [memo](../../spec/SwiftUI/Sheet.md#drawing) have no goldens yet. Where the
-  offscreen drawing turns out not to show the corner or the dimming, that part stays undrawn.
+- The bottom corners are drawn square: the simulator's offscreen drawing does not cut them ([memo](../../spec/SwiftUI/Sheet.md#drawing), W1).
+- `drawn_mask_control` does not build on the target: it names `CALayer.cornerCurve` with `.continuous`, of the type `CALayerCornerCurve`, which the target does not declare
+  ([QuartzCore/CALayer](../QuartzCore/CALayer.md)). The corner radius of a view's own mask is drawn as before.
+- The dark style changes only the dimming, `UIView.backgroundColor` given a dynamic color, a `UILabel` the target draws and SwiftUI's `colorScheme`; the colors the target's controls and bars are drawn with stay
+  the light ones.
 
 ## The first app's pushed screens
 

@@ -46,6 +46,11 @@ open class UILabel: UIView {
         }
     }
 
+    internal override func userInterfaceStyleDidChange() {
+        super.userInterfaceStyleDidChange()
+        if drawingColor != nil { setNeedsLayout() }
+    }
+
     internal override func layoutBackingContents() {
         guard let drawingColor else { return }
         layer.contents = nil
@@ -58,7 +63,7 @@ open class UILabel: UIView {
                                       bitmapInfo: CGImageAlphaInfo.premultipliedLast.rawValue) else { return }
         let line = String(text.split(omittingEmptySubsequences: false, whereSeparator: \.isNewline).first ?? "")
         context.scaleBy(x: scale, y: scale)
-        context.setFillColor(drawingColor.cgColor)
+        context.setFillColor(drawingColor.resolvedColor(with: styleTraits).cgColor)
         context.translateBy(x: 0, y: (bounds.height - font.ascender - font.descender) / 2)
         let ratio = font.pointSize / CGFloat(font.face.units)
         context.scaleBy(x: ratio, y: ratio)

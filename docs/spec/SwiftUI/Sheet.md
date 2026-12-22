@@ -137,7 +137,7 @@ presenter and the whole sheet, in the light and the dark style:
 - W4. Whether the sheet's own color is unchanged inside it.
 - W5. Whether after the dismissal every one of these points has the presenter's color as before the presentation.
 
-Seven public probes draw the whole window at three pixels per point, with a presenter of sRGB (1, 0.5, 0) and a sheet of (0, 0.25, 0.75), both ignoring the safe area. They have no goldens yet.
+Seven public probes draw the whole window at three pixels per point, with a presenter of sRGB (1, 0.5, 0) and a sheet of (0, 0.25, 0.75), both ignoring the safe area.
 
 | Public scenarios | Open points |
 |---|---|
@@ -148,6 +148,22 @@ Seven public probes draw the whole window at three pixels per point, with a pres
 
 For the cut, a probe walks pixel by pixel from each corner and records the distance at which the color first is nearer to the sheet's than to the corner pixel's: along the diagonal (the distance on each axis) and along the lines 1, 4, 8 and 16 points inside both edges.
 It does this instead of recording colors at fixed places on the cut, so that no anti-aliased pixel is compared by color. 0 means the corner pixel already shows the sheet, -1 that no such pixel was found. The holdout samples use other colors.
+
+The answers, for the sheet frame 0, 62, 402, 812:
+
+- W1. The two top corners are cut (`drawn_corners_light`, `drawn_corners_dark`): 11 points along the diagonal, and 31.33, 21, 14.33 and 7 points along the lines 1, 4, 8 and 16 points inside each edge.
+  The bottom corners are not cut: their corner pixels show the sheet.
+- W2. Behind the sheet every channel of the presenter is drawn at 0.8 of its value in the light style and at 0.52 in the dark one: black at an alpha of 0.2 and of 0.48 (`drawn_behind_light`,
+  `drawn_behind_dark`). The top corners show the same color.
+- W3. The strip has one color at every point sampled, so no shadow shows in it. A uniform presenter cannot show whether it is scaled or moved.
+- W4. The sheet's own color is unchanged.
+- W5. After the dismissal every point has the presenter's color again (`drawn_dismissed_light`, `drawn_dismissed_dark`).
+- `drawn_mask_control`: the drawing keeps masks. A view with a corner radius of 38 is cut by 11 points along the diagonal and by 31.67, 21, 14.33 and 7 points along the four lines, with the circular and
+  with the continuous curve alike.
+
+So the target draws the top corners as the smooth corners of `UIBezierPath(roundedRect:byRoundingCorners:cornerRadii:)` with radius 38 ([UIBezierPath](../UIKit/UIBezierPath.md), "Rounded rectangles"): their cuts
+are the sheet's recorded ones within a pixel, those of a quarter circle of 38 are 3 points short on the first line. The radius is an inference from the agreement with the control. The dimming and the cut
+are drawing only: no view or layer value changes. The dimming's alpha follows the user interface style of the view that holds the sheet, under `overrideUserInterfaceStyle`.
 
 ## Probe coverage
 
@@ -183,6 +199,10 @@ The public goldens now record these answers:
 ## Not probed
 
 Under a client, these are open: a sheet that is presented at launch, several hosts at launch, the value of a new `EnvironmentValues()`, a value the app writes, and a client that attaches or leaves later. A recording of a test app that logs each would settle them. Which property of a view decides the extra evaluation at installation is open: views that differ in one of `@State`, `@StateObject`, an environment read or a published preference, with their counts, would settle it. A binding change without any observable dependency in the presenter and changes to the window size while presented remain unprobed. The former `navigation_bar_content` probe was quarantined after three inconsistent oracle runs. The oracle report recorded only the disagreement, with no golden or individual run records retained in the worktree. Consequently the varying fields cannot be attributed from the available oracle evidence. The replacement `navigation_bar_geometry` has a golden from the matching oracle runs required by §7.2. In this toolbar-specific scenario, body evaluation counts, shared lifecycle event ordering, environment and outer preferences, window subview details and the full hierarchy snapshot remain unprobed. Those broader observations remain in the ordinary sheet probes. The navigation bar frame in a titled sheet remains recorded by [trees].
+
+The drawing is recorded for one SwiftUI sheet on the oracle's screen, drawn by `drawHierarchy(in:afterScreenUpdates:)`. Not probed: a page or form sheet presented through UIKit, a sheet over a sheet (the target
+cuts and dims each), a screen of another size or top inset, `layer.render(in:)` of a window with a sheet (the target draws the same), the dimming and the corners during the animations, a sheet whose style is
+overridden apart from the window's, and content that reaches past the sheet's bounds (the target clips it). A recording of each would settle it.
 
 `EnvironmentValues.accessibilityEnabled` does not depend on the sheet: see "Accessibility probes" and "Under an accessibility client".
 

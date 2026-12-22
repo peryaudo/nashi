@@ -2288,6 +2288,108 @@ final class SwiftUIAppSceneTests: XCTestCase {
         }
     }
 
+    func testSheetDrawsDimmingAndCutTopCornersWhileItIsUp() throws {
+        let build = try ModuleBuild.made()
+        let flags = try Flags.read(repository.appendingPathComponent(".build/nashi-target"))
+        let source = """
+            import UIKit
+            import SwiftUI
+            import Foundation
+            struct Scheme: View {
+                let read: (ColorScheme) -> Void
+                @Environment(\\.colorScheme) private var scheme
+                var body: some View {
+                    read(scheme)
+                    return SwiftUI.Color(UIColor.green)
+                }
+            }
+            @MainActor func verify() {
+                func wait(_ done: () -> Bool) {
+                    for _ in 0..<200 where !done() { RunLoop.main.run(mode: .default, before: Date(timeIntervalSinceNow: 0.01)) }
+                    precondition(done())
+                }
+                let window = UIWindow(frame: UIScreen.main.bounds)
+                let presenter = UIViewController()
+                presenter.view.backgroundColor = UIColor(red: 0, green: 1, blue: 0, alpha: 1)
+                window.rootViewController = presenter
+                window.makeKeyAndVisible()
+                window.layoutIfNeeded()
+                let width = Int(window.bounds.width), height = Int(window.bounds.height)
+                func pixel(_ x: Int, _ y: Int) -> [Int] {
+                    let context = CGContext(data: nil, width: width, height: height, bitsPerComponent: 8,
+                                            bytesPerRow: width * 4, space: CGColorSpaceCreateDeviceRGB(),
+                                            bitmapInfo: CGBitmapInfo.byteOrder32Big.rawValue | CGImageAlphaInfo.premultipliedLast.rawValue)!
+                    context.translateBy(x: 0, y: CGFloat(height))
+                    context.scaleBy(x: 1, y: -1)
+                    window.layer.render(in: context)
+                    let bytes = context.data!.assumingMemoryBound(to: UInt8.self)
+                    return (0..<3).map { Int(bytes[y * context.bytesPerRow + x * 4 + $0]) }
+                }
+                let green = [0, 255, 0], light = [0, 204, 0], dark = [0, 133, 0], blue = [0, 0, 255]
+                precondition(pixel(5, 5) == green)
+                // A white sheet under a blue child: two drawings meet at the cut.
+                let sheet = UIViewController()
+                sheet.modalPresentationStyle = .pageSheet
+                sheet.view.backgroundColor = .white
+                let child = UIView(frame: UIScreen.main.bounds)
+                child.backgroundColor = UIColor(red: 0, green: 0, blue: 1, alpha: 1)
+                sheet.view.addSubview(child)
+                var presented = false
+                presenter.present(sheet, animated: false) { presented = true }
+                wait { presented }
+                window.layoutIfNeeded()
+                let top = Int(sheet.view.convert(sheet.view.bounds, to: window).minY)
+                precondition(top > 0)
+                precondition(pixel(5, 5) == light && pixel(width / 2, top - 1) == light, "\\(pixel(5, 5))")
+                for x in [0, width - 1] {
+                    precondition(pixel(x, top) == light, "top corner \\(pixel(x, top))")
+                    precondition(pixel(x, height - 1) == blue, "bottom corner \\(pixel(x, height - 1))")
+                }
+                precondition(pixel(width / 2, top) == blue && pixel(0, top + 60) == blue)
+                // Along the second row the cut ends between 20 and 40 points from the side.
+                precondition(pixel(19, top + 1) == light && pixel(40, top + 1) == blue)
+                let edge = (19...40).map { pixel($0, top + 1) }
+                precondition(edge.contains { $0 != light && $0 != blue }, "no partly covered pixel")
+                precondition(edge.allSatisfy { $0[0] == 0 }, "the white below shows at the edge: \\(edge)")
+
+                window.overrideUserInterfaceStyle = .dark
+                window.layoutIfNeeded()
+                precondition(pixel(5, 5) == dark && pixel(0, top) == dark, "\\(pixel(5, 5))")
+                window.overrideUserInterfaceStyle = .unspecified
+                precondition(pixel(5, 5) == light)
+                var dismissed = false
+                sheet.dismiss(animated: false) { dismissed = true }
+                wait { dismissed }
+                window.layoutIfNeeded()
+                precondition(pixel(5, 5) == green && pixel(0, top) == green)
+
+                // A dynamic background and SwiftUI's color scheme follow the override.
+                let panel = UIView()
+                panel.backgroundColor = .systemBackground
+                presenter.view.addSubview(panel)
+                precondition(panel.backgroundColor?.cgColor == UIColor.white.cgColor)
+                var schemes: [ColorScheme] = []
+                let host = UIHostingController(rootView: Scheme { schemes.append($0) })
+                host.view.frame = window.bounds
+                presenter.view.addSubview(host.view)
+                window.layoutIfNeeded()
+                precondition(schemes.last == .light)
+                window.overrideUserInterfaceStyle = .dark
+                window.layoutIfNeeded()
+                precondition(panel.backgroundColor?.cgColor == UIColor.black.cgColor)
+                precondition(schemes.last == .dark, "\\(schemes)")
+                panel.removeFromSuperview()
+                precondition(panel.backgroundColor?.cgColor == UIColor.white.cgColor)
+            }
+            MainActor.assumeIsolated { verify() }
+            """
+        let (compiled, program) = try build.compile(source, name: "sheet-drawing", with: flags)
+        XCTAssertTrue(compiled.silentSuccess, compiled.everything)
+        guard compiled.silentSuccess else { return }
+        let ended = try execute([program.path])
+        XCTAssertTrue(ended.silentSuccess, ended.everything)
+    }
+
     func testHostedFormControlBindingsByTouch() throws {
         let build = try ModuleBuild.made()
         var flags = try Flags.read(repository.appendingPathComponent(".build/nashi-target"))

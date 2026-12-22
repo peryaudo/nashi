@@ -251,11 +251,13 @@ open class UIViewController: UIResponder, @preconcurrency NSCoding, NSExtensionR
                 let hostingSheet = isSheet && target.usesHostingSheetContainer
                 let wrapper = WindowPresentationView(frame: hostingSheet ? window.bounds : frame)
                 target.modalContainer = wrapper
+                var card = wrapper
                 let destination: UIView
                 if hostingSheet {
                     let container = WindowPresentationView(frame: frame)
-                    container.backgroundColor = .white
+                    container.backgroundColor = .systemBackground
                     wrapper.addSubview(container)
+                    card = container
                     let outer = UIView(frame: container.bounds)
                     container.addSubview(outer)
                     let inner = UIView(frame: outer.bounds)
@@ -279,6 +281,10 @@ open class UIViewController: UIResponder, @preconcurrency NSCoding, NSExtensionR
                 }
                 window.addSubview(wrapper)
                 guard current() else { return }
+                if isSheet {
+                    wrapper.dimsBehindSheet = true
+                    card.cutSheetCorners()
+                }
                 if isSheet && self === root {
                     target.dimmedView = self.viewIfLoaded
                     self.viewIfLoaded?.dimsTintForSheet = true

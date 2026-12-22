@@ -1418,6 +1418,7 @@ private struct SafeArea {
         var environment = EnvironmentValues()
         environment.servesAccessibilityClient = nashiAccessibilityClientArrived()
         environment.holdsAccessibilityWrites = nashiAccessibilityClientArrived() && holdsAccessibilityWrites
+        if let host, nashiHasDarkStyle(host) { environment.colorScheme = .dark }
         if mounted || host?.window != nil { environment.locale = .current }
         return environment
     }
@@ -1849,8 +1850,12 @@ private final class UnresolvedBlurLayer: CALayer {
         self.engine = engine
         self.root = root
         super.init(frame: UIScreen.main.bounds)
-        backgroundColor = .white
+        backgroundColor = .systemBackground
         engine.host = self
+        nashiObserveStyle(self) { [weak engine] in
+            engine?.changePending = true
+            engine?.invalidate()
+        }
         NotificationCenter.default.addObserver(self, selector: #selector(keyboardDidChange),
                                                name: NSNotification.Name("NashiKeyboardDidChange"), object: nil)
         NotificationCenter.default.addObserver(self, selector: #selector(accessibilityClientDidArrive),
@@ -4829,6 +4834,14 @@ extension NavigationView: LayoutView {
 @_silgen_name("_NashiAccessibilityClientArrived")
 @MainActor
 private func nashiAccessibilityClientArrived() -> Bool
+
+@_silgen_name("_NashiHasDarkStyle")
+@MainActor
+private func nashiHasDarkStyle(_ view: UIView) -> Bool
+
+@_silgen_name("_NashiObserveStyle")
+@MainActor
+private func nashiObserveStyle(_ view: UIView, _ handler: @escaping () -> Void)
 
 @_silgen_name("_NashiConfigureHostedSheet")
 @MainActor

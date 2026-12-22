@@ -640,6 +640,41 @@ public final class CGContext: Hashable {
         intersectClip(shape, bounds: shape.finiteContours.controlBounds, rule: .winding)
     }
 
+    // Cuts what `body` draws within `corners` by `outline`, covering its edge once however
+    // many drawings meet there. A bitmap of other than 8 bits clips each drawing instead.
+    package func drawCut(by outline: CGPath, at corners: [CGRect], _ body: () -> Void) {
+        saveGState()
+        defer { restoreGState() }
+        addPath(outline)
+        guard storedBitsPerComponent == 8, !deferred else {
+            clip()
+            body()
+            return
+        }
+        let coverage = rasterCoverage(currentPath.finiteContours, rule: .winding, pathFill: false)
+        beginPath()
+        let boxes = corners.map { $0.applying(ctm).integral.intersection(deviceBounds) }.filter { !$0.isEmpty }
+        let size = drawingPixelBytes
+        func eachByte(_ visit: (_ byte: Int, _ pixel: Int) -> Void) {
+            for box in boxes {
+                // Memory rows run downward, the context's device space upward.
+                for row in (pixelHeight - Int(box.maxY))..<(pixelHeight - Int(box.minY)) {
+                    for x in Int(box.minX)..<Int(box.maxX) {
+                        for i in 0..<size { visit(row * drawingStride + x * size + i, row * pixelWidth + x) }
+                    }
+                }
+            }
+        }
+        let bytes = drawingStorage.assumingMemoryBound(to: UInt8.self)
+        var behind: [UInt8] = []
+        eachByte { byte, _ in behind.append(bytes[byte]) }
+        body()
+        var next = behind.makeIterator()
+        eachByte { byte, pixel in
+            bytes[byte] = Self.interpolate(bytes[byte], next.next() ?? 0, coverage[pixel])
+        }
+    }
+
     public func fillEllipse(in rect: CGRect) {
         beginPath()
         addEllipse(in: rect)

@@ -280,9 +280,22 @@ open class UIView: UIResponder, @preconcurrency NSCoding {
     open var backgroundColor: UIColor? {
         get { layer.backgroundColor.map(UIColor.init(cgColor:)) }
         set {
-            layer.backgroundColor = newValue?.cgColor
+            dynamicBackground = newValue?.isDynamic == true ? newValue : nil
+            layer.backgroundColor = newValue?.resolvedColor(with: styleTraits).cgColor
+            resolvedBackground = layer.backgroundColor
             backgroundColorDidChange()
         }
+    }
+    private var dynamicBackground: UIColor?
+    private var resolvedBackground: CGColor?
+    // A color written to the layer itself since then stays.
+    private func resolveDynamicBackground() {
+        guard let dynamicBackground, layer.backgroundColor == resolvedBackground else { return }
+        let color = dynamicBackground.resolvedColor(with: styleTraits).cgColor
+        guard color != resolvedBackground else { return }
+        layer.backgroundColor = color
+        resolvedBackground = color
+        backgroundColorDidChange()
     }
     internal func backgroundColorDidChange() {}
     internal var reportsNilTint = false
@@ -496,6 +509,7 @@ open class UIView: UIResponder, @preconcurrency NSCoding {
         let newWindow = self as? UIWindow ?? window
         let windowChanged = view.window !== newWindow
         let previousTint = view.tintColor
+        let previousStyle = view.effectiveUserInterfaceStyle
         let controllers = moved && windowChanged ? view.outermostViewControllers : []
         if moved {
             if windowChanged, newWindow == nil { view.relinquishFocusForRemoval() }
@@ -530,6 +544,7 @@ open class UIView: UIResponder, @preconcurrency NSCoding {
             view.refreshRetainedSafeAreaInsets()
             if windowChanged { view.didChangeWindow() }
             view.didMoveToSuperview()
+            if view.effectiveUserInterfaceStyle != previousStyle { view.userInterfaceStyleDidChange() }
             view.refreshSafeArea()
             if newWindow != nil {
                 for controller in controllers { controller.childViewDidAttach() }
@@ -602,6 +617,7 @@ open class UIView: UIResponder, @preconcurrency NSCoding {
     }
     open func removeFromSuperview() {
         guard let parent = superview else { return }
+        let previousStyle = effectiveUserInterfaceStyle
         let hadWindow = window != nil
         if hadWindow {
             relinquishFocusForRemoval()
@@ -619,6 +635,7 @@ open class UIView: UIResponder, @preconcurrency NSCoding {
         parent.setNeedsLayout()
         if hadWindow { didChangeWindow() }
         didMoveToSuperview()
+        if effectiveUserInterfaceStyle != previousStyle { userInterfaceStyleDidChange() }
     }
     open func convert(_ point: CGPoint, to view: UIView?) -> CGPoint {
         guard let target = view ?? window else { return point }
@@ -954,8 +971,25 @@ open class UIView: UIResponder, @preconcurrency NSCoding {
     open func encodeRestorableState(with coder: NSCoder) { nashiUnimplemented("UIView.encodeRestorableState(with:)") }
     open func decodeRestorableState(with coder: NSCoder) { nashiUnimplemented("UIView.decodeRestorableState(with:)") }
     open var overrideUserInterfaceStyle: UIUserInterfaceStyle {
-        get { nashiUnimplemented("UIView.overrideUserInterfaceStyle") }
-        set { nashiUnimplemented("UIView.overrideUserInterfaceStyle") }
+        get { ownUserInterfaceStyle }
+        set {
+            guard newValue != ownUserInterfaceStyle else { return }
+            ownUserInterfaceStyle = newValue
+            userInterfaceStyleDidChange()
+        }
+    }
+    private var ownUserInterfaceStyle = UIUserInterfaceStyle.unspecified
+    // The nearest override above, else the screen's light style.
+    internal var effectiveUserInterfaceStyle: UIUserInterfaceStyle {
+        ownUserInterfaceStyle != .unspecified ? ownUserInterfaceStyle : superview?.effectiveUserInterfaceStyle ?? .light
+    }
+    internal var userInterfaceStyleHandler: (() -> Void)?
+    internal var styleTraits: UITraitCollection { UITraitCollection(userInterfaceStyle: effectiveUserInterfaceStyle) }
+    // Runs when the effective style may have changed: an override or a new superview.
+    internal func userInterfaceStyleDidChange() {
+        resolveDynamicBackground()
+        userInterfaceStyleHandler?()
+        for child in subviews { child.userInterfaceStyleDidChange() }
     }
     open func resizableSnapshotView(from rect: CGRect, afterScreenUpdates afterUpdates: Bool, withCapInsets capInsets: UIEdgeInsets) -> UIView? { nashiUnimplemented("UIView.resizableSnapshotView(from:afterScreenUpdates:withCapInsets:)") }
     open func snapshotView(afterScreenUpdates afterUpdates: Bool) -> UIView? { nashiUnimplemented("UIView.snapshotView(afterScreenUpdates:)") }
@@ -1834,12 +1868,45 @@ open class UIWindow: UIView {
 }
 
 @MainActor
-internal final class WindowPresentationView: UIView {}
+internal final class WindowPresentationView: UIView {
+    // docs/spec/SwiftUI/Sheet.md, "Drawing": neither is a layer value of the tree.
+    internal var dimsBehindSheet = false { didSet { updateDimming() } }
+    internal func cutSheetCorners() {
+        layer.nashiCornerCut = { bounds in
+            let radius: CGFloat = 38
+            let path = CGMutablePath()
+            path.addContinuousRoundedRect(bounds, corners: [.topLeft, .topRight], radius: radius)
+            // A smooth corner reaches 1.528665 radii along each side.
+            let side = (1.528665 * radius).rounded(.up)
+            let width = min(side, bounds.width), height = min(side, bounds.height)
+            return (path, [CGRect(x: bounds.minX, y: bounds.minY, width: width, height: height),
+                           CGRect(x: bounds.maxX - width, y: bounds.minY, width: width, height: height)])
+        }
+    }
+    internal override func userInterfaceStyleDidChange() {
+        super.userInterfaceStyleDidChange()
+        updateDimming()
+    }
+    private func updateDimming() {
+        layer.nashiBackdropAlpha = dimsBehindSheet ? effectiveUserInterfaceStyle == .dark ? 0.48 : 0.2 : 0
+    }
+}
 
 @MainActor
 private final class WindowResponder: UIResponder {
     override var next: UIResponder? { UIApplication.shared }
 }
+
+// Nashi-owned Swift ABI entry points for SwiftUI's color scheme.
+@_silgen_name("_NashiHasDarkStyle")
+@usableFromInline
+@MainActor
+internal func nashiHasDarkStyle(_ view: UIView) -> Bool { view.effectiveUserInterfaceStyle == .dark }
+
+@_silgen_name("_NashiObserveStyle")
+@usableFromInline
+@MainActor
+internal func nashiObserveStyle(_ view: UIView, _ handler: @escaping () -> Void) { view.userInterfaceStyleHandler = handler }
 
 // The keyboard's frame in the screen's coordinates, for SwiftUI's safe area. Its height
 // was observed on the 402 by 874 point screen only.
