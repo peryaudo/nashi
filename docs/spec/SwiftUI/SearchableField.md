@@ -224,10 +224,11 @@ the same update, leaves the larger image (13, 9, 20.666667, 19.333333): `arrivin
 records the larger image with the list empty and (13, 9.333333, 20.333333, 18.666667) after the rows. So a button shrinks the image only when
 it appears under a field already presented. The target follows this.
 
-Unspecified: the same empty list and later rows when the button was seen before the list replaced the progress view. The oracle's three runs of
-one probe recording all of it did not agree. The `arriving_search_seen_button_*` probes ask it again, one family each with a longer wait before
-each reading; the search image is (13, 9, 20.666667, 19.333333) or (13, 9.333333, 20.333333, 18.666667) if it follows either rule above. The
-target applies the rule for rows arriving in an empty list, whenever the button appeared.
+The same holds when the button was seen before the list replaced the progress view: `arriving_search_seen_button_empty_list_field`
+records the larger image with the list empty, and `arriving_search_seen_button_later_rows_field` records (13, 9.333333, 20.333333, 18.666667)
+after the rows. The target applies the rule for rows arriving in an empty list, whenever the button appeared. One earlier probe that recorded
+this setup whole, with shorter waits before each reading, did not agree across three oracle runs and was discarded (ADR-0075); what varied
+in it is not known.
 
 ### Upper material image of a short list
 
@@ -248,10 +249,8 @@ image.
 - A presented field whose toolbar button disappears and appears again, one on a screen that gains several toolbar items at once, and one under
   which a push puts a screen with a toolbar item.
 - A field that the screen covers and shows again after its content changed.
-- A button seen before an empty list that gets its rows later; more runs of the quarantined probe, or a wait that fixes the order in which
-  iOS applies the two, would settle it.
 
-  In all these cases but the last the target keeps the larger image.
+  In all these cases the target keeps the larger image.
 - A toolbar item on a short list of an inline-title screen, of a pushed screen, or of the first screen after a return from a pushed one. The
   target keeps the upper image hidden, except on a searchable list that replaced the screen's content.
 - The navigation list's top and bottom material region dimensions and opacity as the list becomes scrolled or the hosting window is resized. The at-rest snapshots establish the pinned screen's regions only. In particular the indicator length for arbitrary row heights remain unprobed.
@@ -260,7 +259,8 @@ image.
 
 The public `SwiftUI/SystemFont/arriving_search_*` and `SwiftData/Query/delivery_after_actor_*` probes, with their holdout samples and goldens, were
 added in answer to findings of the LaunchBarGeometry item and are a closed set for it. The four `arriving_search_*_button` probes of
-"A button seen before the list arrives" were added for the MagnifierButtonOrder item, within the count its goal gives. The rules above for a field that arrives late and for the
+"A button seen before the list arrives" were added for the MagnifierButtonOrder item, within the count its goal gives, and the five
+`arriving_search_seen_button_*` probes there replace one quarantined probe of that setup. The rules above for a field that arrives late and for the
 upper material image rest on the `arriving_search_*` goldens. Those of these public probes that do not build on the target are named in
 [the SystemFont gaps](../../known-gaps/SwiftUI/SystemFont.md) and [the Query gaps](../../known-gaps/SwiftData/Query.md).
 
