@@ -1241,6 +1241,10 @@ open class UIWindow: UIView {
     private var appearanceLaidOut = false
     private var layingOutAppearance = false
     private var completingAppearance = false
+    private var deliveringDidAppear = false
+    private var deliveredDidLayout = false
+    private var removingRoot = false
+    private var departedRoots: [UIViewController] = []
     private static weak var resigningWindow: UIWindow?
     private struct DisplacedPresentation {
         let root: UIViewController
@@ -1308,9 +1312,7 @@ open class UIWindow: UIView {
                     if newValue != nil {
                         presentRoot()
                     } else {
-                        let outer = WindowPresentationView(frame: bounds)
-                        presentationContainer = outer
-                        addSubview(outer)
+                        addEmptyPresentationContainer()
                     }
                 }
                 return
@@ -1327,31 +1329,19 @@ open class UIWindow: UIView {
                     displacedPresentations.append(DisplacedPresentation(root: previous, container: presentationContainer))
                     presentationContainer = nil
                     contentContainer = nil
-                } else {
-                    previous.dismissPresentationsForRootReplacement()
-                    if interrupted { previous.forwardIsAppearing(false) }
-                    if previous.appeared || interrupted || previous.viewIfLoaded?.window === self {
-                        previous.forwardWillDisappear(false)
-                        disappearingRoots.append(previous)
-                    }
-                }
-                if presentedController !== previous {
                     previous.viewIfLoaded?.removeFromSuperview()
+                } else {
+                    removeRoot(previous, interrupted: interrupted, generation: generation)
                 }
-            }
-            // A nested assignment during disappearance already installed its own root.
-            // Both attachments survive, and the outer assignment finishes last (A15).
-            if presentationGeneration != generation, let nested = presentedController {
-                if appearancePending { nestedRootAppearances.append(nested) }
-                presentationContainer = nil
-                contentContainer = nil
+            } else if removingRoot, newValue == nil, !isHidden {
+                addEmptyPresentationContainer()
             }
             appearancePending = false
             presentedController = nil
             controller = newValue
             if !isHidden, newValue != nil {
                 presentRoot()
-            } else if interrupted || layingOutAppearance || completingAppearance || !displacedPresentations.isEmpty {
+            } else if previous != nil || !displacedPresentations.isEmpty {
                 RunLoop.main.perform { [weak self] in
                     MainActor.assumeIsolated {
                         guard let self, self.presentedController == nil else { return }
@@ -1360,10 +1350,60 @@ open class UIWindow: UIView {
                         for remove in removals { remove() }
                     }
                 }
-            } else {
-                finishRootDisappearances()
             }
         }
+    }
+    private func addEmptyPresentationContainer() {
+        let outer = WindowPresentationView(frame: bounds)
+        presentationContainer = outer
+        addSubview(outer)
+    }
+    // Q17: during the removal the old containers are no longer the window's
+    // presentation, so a root assigned by a callback gets containers of its own.
+    private func removeRoot(_ previous: UIViewController, interrupted: Bool, generation: Int) {
+        let wasRemoving = removingRoot
+        removingRoot = true
+        defer { removingRoot = wasRemoving }
+        let wasHidden = isHidden
+        let wasSource = previous.rootPresentationWindow === self
+        previous.dismissPresentationsForRootReplacement()
+        if interrupted { previous.forwardIsAppearing(false) }
+        let outer = presentationContainer
+        let inner = contentContainer
+        presentationContainer = nil
+        contentContainer = nil
+        var destination: UIWindow?
+        if previous.appeared || interrupted || previous.viewIfLoaded?.window === self {
+            previous.forwardWillDisappear(false)
+            if wasSource { destination = previous.rootPresentationWindow }
+            if let destination, destination !== self {
+                destination.abandonAppearance(of: previous)
+                departedRoots.append(previous)
+            } else {
+                disappearingRoots.append(previous)
+            }
+        }
+        if presentedController !== previous {
+            previous.viewIfLoaded?.removeFromSuperview()
+        }
+        // A nested assignment installed its own root: both attachments survive,
+        // and the outer assignment finishes last (A15).
+        if presentationGeneration != generation, let nested = presentedController, appearancePending {
+            nestedRootAppearances.append(nested)
+        }
+        if !wasHidden && isHidden {
+            outer?.removeFromSuperview()
+            presentationContainer = nil
+            contentContainer = nil
+        } else {
+            presentationContainer = outer
+            contentContainer = inner
+        }
+    }
+    private func abandonAppearance(of root: UIViewController) {
+        guard presentedController === root else { return }
+        appearancePending = false
+        appearanceReady = false
     }
     open var screen: UIScreen = .main
     open var isKeyWindow: Bool { Self.keyWindow === self }
@@ -1508,12 +1548,16 @@ open class UIWindow: UIView {
         guard let controller, presentedController !== controller else { return }
         let source = controller.rootPresentationWindow
         let transferring = source != nil && source !== self
-        let continuingAppearance = transferring && controller.isStartingRootAppearance && source?.completingAppearance == false
+        let midAppearance = transferring && controller.isStartingRootAppearance
+        let continuingAppearance = midAppearance && source?.completingAppearance == false
+        // Transferred before the source delivered didAppear: the destination finishes it.
+        let resumingAppearance = midAppearance && source?.completingAppearance == true && source?.deliveringDidAppear == false
         controller.rootPresentationWindow = self
         presentedController = controller
         appearancePending = !continuingAppearance
         appearanceReady = false
         appearanceLaidOut = false
+        deliveredDidLayout = false
         presentationGeneration += 1
         let generation = presentationGeneration
         let outer = presentationContainer ?? WindowPresentationView(frame: bounds)
@@ -1546,7 +1590,7 @@ open class UIWindow: UIView {
             inner.frame = outer.bounds
             view.frame = inner.bounds
         }
-        if !continuingAppearance, controller.rootPresentationWindow === self {
+        if !continuingAppearance, !resumingAppearance, controller.rootPresentationWindow === self {
             if transferring { controller.resetRootAppearance() }
             controller.forwardWillAppear(false)
         }
@@ -1593,6 +1637,8 @@ open class UIWindow: UIView {
         } else if !continuingAppearance {
             // A transfer during attachment lets the destination start the appearance.
             appearancePending = false
+        } else if deliveredDidLayout {
+            appearanceLaidOut = false
         }
     }
     private func scheduleRetainedAppearance() {
@@ -1616,6 +1662,12 @@ open class UIWindow: UIView {
         presentedController === controller && presentationGeneration == generation
     }
     private func finishRootDisappearances() {
+        let departed = departedRoots
+        departedRoots.removeAll()
+        for controller in departed {
+            controller.sendIsAppearing(false)
+            controller.forwardDidAppear(false)
+        }
         let previous = disappearingRoots
         disappearingRoots.removeAll()
         for controller in previous { controller.forwardDidDisappear(false) }
@@ -1664,6 +1716,7 @@ open class UIWindow: UIView {
         controller.sendIsAppearing(false)
         controller.viewWillLayoutSubviews()
         layoutViewHierarchyIfNeeded()
+        deliveredDidLayout = true
         controller.viewDidLayoutSubviews()
         controller.forwardLayoutDescendants(false, appearing: true)
     }
@@ -1685,7 +1738,11 @@ open class UIWindow: UIView {
             return
         }
         let removals = beginDisplacedPresentationRemovals()
-        if isPresenting(controller, generation) { controller.forwardDidAppear(false) }
+        if isPresenting(controller, generation) {
+            deliveringDidAppear = true
+            defer { deliveringDidAppear = false }
+            controller.forwardDidAppear(false)
+        }
         finishRetainedAppearances()
         for remove in removals { remove() }
     }

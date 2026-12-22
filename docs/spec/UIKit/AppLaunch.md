@@ -343,6 +343,26 @@ The following answers are from the public goldens in `conformance/goldens/UIKit/
   to the first visible window (`resign_key_hide_other_nested`); the second still receives becomeKey
   when the original request resumes. The nested repeat-show and same-key requests do not duplicate
   a callback when the requested visibility or key state is already in effect.
+- Q17, root changes from the key callbacks. `root_become_key_replace` shows the original getting isAppearing and
+  willDisappear inside the assignment and leaving the window, and the replacement loading and getting willAppear there;
+  didDisappear comes after the run loop. In `root_resign_key_clear` it also comes after the run loop, following the
+  other window's `becomeKey()`. In `root_resign_key_transfer_visible` the destination takes the view and the
+  appearance completes once there.
+- Q17, transfer from loading and layout callbacks to a visible window. From `loadView()` and `viewDidLoad()`
+  (`root_load_transfer_visible`, `root_did_load_transfer_visible`) the view ends in the first window; from the layout
+  callbacks (`root_will_layout_transfer_visible`, `root_did_layout_transfer_visible`) it ends in the destination.
+  A transfer from `viewDidLayoutSubviews()` brings a second willLayout and didLayout before didAppear.
+- Q17, changes from the disappearance callbacks. A root assigned from `viewWillDisappear(_:)` gets a chain of
+  containers of its own beside the one of the outer assignment, and clearing there leaves an empty chain beside it
+  (`root_will_disappear_replace`, `root_will_disappear_clear`). Hiding the window there leaves it without children,
+  the new root unloaded and the old one getting didDisappear after the run loop (`root_will_disappear_hide_self`).
+  Assigning the outgoing controller to a visible window there (`root_will_disappear_transfer_visible`,
+  `root_will_disappear_return_visible`) gives it willAppear; the outer assignment then removes its view, and after the
+  new root's layout it gets isAppearing and didAppear, with no layout callbacks and no didDisappear.
+  From `viewDidDisappear(_:)`, moving the new root before its didAppear (`root_did_disappear_transfer_visible`) brings
+  no second willAppear or isAppearing: layout and didAppear complete in the destination.
+- Q16/Q19, window changes from loading and layout callbacks
+  (`{load,did_load,will_layout,did_layout}_*_nested`): the interrupted presentation still completes with didAppear.
 - Q20–Q21: `first_view_read`, `inspect_unloaded_view`, `load_if_needed_twice` confirm lazy loading
   happens once and inspection does not load.
 - Q22–Q24: `assign_unloaded_view` and `direct_load_view` show assignment and direct load do not
@@ -371,6 +391,9 @@ The following answers are from the public goldens in `conformance/goldens/UIKit/
 
 ## Not probed
 
+- A shown window's appeared root set to nil outside every callback: whether didDisappear comes before the setter
+  returns. The target delivers it after the run loop, as the recorded changes from callbacks do. A probe would log the
+  callbacks at return and after the run loop.
 - A launch for a URL, an activity, a notification or a shortcut, and the launch options it brings. A standalone app
   launched with a URL would settle the first.
 - A main nib file, `UIMainStoryboardFile`, and a nil delegate class without either.
@@ -430,9 +453,9 @@ controller view, and string keys, with other inputs. Hidden root installation al
 Interrupted first appearance, root mutation from a movement callback, and nested key transfer are sampled with other window sizes.
 The new root mutation, transfer, and window mutation cases are also sampled with different window frames.
 
-Probes for the remaining callback changes have no oracle answer yet. Each makes its change once, records the
+The probes for the remaining callback changes, answered above, each make their change once and record the
 ordered controller, key and superview callbacks with root identity, visibility, key state and attachment,
-the child counts and view chains at mutation entry and exit, at return and after the run loop, and takes
+the child counts and view chains at mutation entry and exit, at return and after the run loop, and take
 hierarchy snapshots only after the run loop, so that a snapshot does not drive the layout that triggers a change.
 
 - `root_become_key_*`, `root_resign_key_*`: replacing the root, clearing it, and assigning it to a second window
