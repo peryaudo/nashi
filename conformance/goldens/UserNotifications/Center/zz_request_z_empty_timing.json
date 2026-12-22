@@ -2,17 +2,17 @@
   "probe": "UserNotifications/Center/zz_request_z_empty_timing",
   "records": [
     {
-      "key": "before",
+      "key": "answered",
       "kind": "value",
-      "value": 2
+      "value": true
     },
     {
-      "key": "attempted",
+      "key": "mainThread",
       "kind": "value",
       "value": false
     }
   ],
   "schema": 1,
   "screenshots": [],
-  "source_sha256": "a7f3141fa0984601320af31db516ebdac0fb4bda8555073959117d802cd1d512"
+  "source_sha256": "536bc20ec1868858a505ad1d81321079625ad433806498cd877f8cc874ccb5b6"
 }
