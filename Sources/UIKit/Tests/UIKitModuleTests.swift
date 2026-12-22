@@ -2593,7 +2593,7 @@ final class SwiftUIAppSceneTests: XCTestCase {
         }
     }
 
-    // What no golden records keeps the larger image: rows or a button that come back, several
+    // What no observation records keeps the larger image: rows or a button that come back, several
     // buttons, a screen without a large title, a pushed screen and a return to the root. A toolbar
     // item shows the upper material image of a short list on the first screen alone.
     func testSceneSearchMagnifierKeepsSizeOutsideRecordedArrivals() throws {
