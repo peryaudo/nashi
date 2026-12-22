@@ -145,8 +145,8 @@ extension PathCore {
         var curves: [Bezier]
         var polygon: [CGPoint]
         var area: CGFloat {
-            zip(polygon, polygon.dropFirst() + polygon.prefix(1)).reduce(0) {
-                $0 + ($1.0.x * $1.1.y - $1.1.x * $1.0.y)
+            zip(polygon.dropFirst(), polygon.dropFirst(2)).reduce(0) {
+                $0 + ($1.0 - polygon[0]).cross($1.1 - polygon[0])
             } / 2
         }
         var bounds: CGRect { PathCore.pointBounds(polygon) }
@@ -166,20 +166,25 @@ extension PathCore {
     // The filled regions of contours that do not cross or share an edge, each
     // outline with its holes. Others need the paths normalized: nil.
     func separatedComponents(rule: CGPathFillRule) -> [PathCore]? {
-        let contours: [Contour] = finiteContours.subpaths.compactMap { subpath in
+        // Areas are products of coordinate differences, which must neither
+        // overflow nor vanish. Non-finite coordinates fail the bound too.
+        guard elements.allSatisfy({ $0.pointList.allSatisfy { abs($0.x) <= 1e100 && abs($0.y) <= 1e100 } })
+        else { return nil }
+        var contours: [Contour] = []
+        for subpath in subpaths {
             var curves = subpath.curves
             if subpath.end != subpath.start { curves.append(Bezier(points: [subpath.end, subpath.start])) }
             curves.removeAll { curve in curve.points.allSatisfy { $0 == curve.points[0] } }
-            guard !curves.isEmpty else { return nil }
+            guard !curves.isEmpty else { continue }
             let extent = PathCore.pointBounds(curves.flatMap(\.points))
+            guard [extent.width, extent.height].allSatisfy({ $0 == 0 || $0 >= 1e-100 }) else { return nil }
             let tolerance = max(extent.width, extent.height) / 1024
-            guard tolerance > 0, tolerance.isFinite else { return nil }
             var polygon = [curves[0].points[0]]
             for curve in curves { curve.flatten(tolerance: tolerance, near: nil, into: &polygon) }
             polygon = polygon.indices.filter { polygon[$0] != polygon[($0 + 1) % polygon.count] }
                 .map { polygon[$0] }
-            guard !polygon.isEmpty else { return nil }
-            return Contour(curves: curves, polygon: polygon)
+            guard !polygon.isEmpty else { continue }
+            contours.append(Contour(curves: curves, polygon: polygon))
         }
         // Vertices on one line enclose nothing.
         let solid = contours.filter { contour in
@@ -276,7 +281,9 @@ extension PathCore {
                     max(a.y, b.y) < min(c.y, d.y) || max(c.y, d.y) < min(a.y, b.y) { continue }
                 if interior(a, b, c) || interior(a, b, d) || interior(c, d, a) || interior(c, d, b) { return true }
                 if (a == c && b == d) || (a == d && b == c) { return true }
-                if side(a, b, c) * side(a, b, d) < 0 && side(c, d, a) * side(c, d, b) < 0 { return true }
+                // Signs are compared, since a product of two sides can vanish.
+                func apart(_ s: CGFloat, _ t: CGFloat) -> Bool { s < 0 && t > 0 || s > 0 && t < 0 }
+                if apart(side(a, b, c), side(a, b, d)) && apart(side(c, d, a), side(c, d, b)) { return true }
             }
         }
         return false

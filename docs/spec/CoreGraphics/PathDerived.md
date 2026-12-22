@@ -628,7 +628,8 @@ stands for its input only.
 - Components: the start vertex of an outline that is not a rectangle or triangle, the order of
   several holes and of components beyond the arrangements of U55–U57, and contours that touch a
   side at one point. A contour that passes one vertex twice, or two that cross at a vertex, trap as
-  contours that need normalizing.
+  contours that need normalizing. So do coordinates that are not finite or beyond 1e100, and a
+  contour narrower or lower than 1e-100 but not flat, where areas cannot be computed.
 - Infinite dash phase on a 100-point line with lengths [30,10]: the oracle timed out,
   so the probe was discarded. No numerical result is recorded.
 - The exact continuous maximum deviation of each original Bézier from the

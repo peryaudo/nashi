@@ -36,6 +36,17 @@ if CommandLine.arguments.count > 1 {
     case "crossing-at-vertex":
         let first = polygon([(0, 0), (50, 50), (100, 100), (100, 0)])
         _ = polygon([(100, 25), (50, 50), (0, 75), (0, 25)], into: first).componentsSeparated()
+    case "huge-square":
+        _ = polygon([(-1e308, -1e308), (1e308, -1e308), (1e308, 1e308), (-1e308, 1e308)]).componentsSeparated()
+    case "huge-crossing", "tiny-crossing":
+        let s: CGFloat = CommandLine.arguments[1] == "huge-crossing" ? 1e200 : 1e-200
+        let first = polygon([(0, 0), (2 * s, 0), (2 * s, 2 * s), (0, 2 * s)])
+        _ = polygon([(s, s), (3 * s, s), (3 * s, 3 * s), (s, 3 * s)], into: first).componentsSeparated()
+    case "nan-control":
+        let curve = polygon([(0, 0), (100, 0), (100, 100)])
+        curve.move(to: CGPoint(x: 200, y: 0))
+        curve.addQuadCurve(to: CGPoint(x: 300, y: 0), control: CGPoint(x: CGFloat.nan, y: 50))
+        _ = curve.componentsSeparated()
     default:
         break
     }
@@ -47,6 +58,11 @@ if CommandLine.arguments.count > 1 {
 let corner = polygon([(0, 0), (100, 0), (100, 100), (0, 100)])
 check(polygon([(100, 100), (150, 100), (150, 150), (100, 150)], into: corner).componentsSeparated().count == 2,
       "corner touch")
+
+// Crossing edges are told apart from touching ones at any scale that is taken.
+let small = polygon([(0, 0), (2e-90, 0), (2e-90, 2e-90), (0, 2e-90)])
+check(polygon([(3e-90, 0), (4e-90, 0), (4e-90, 1e-90), (3e-90, 1e-90)], into: small).componentsSeparated().count == 2,
+      "small disjoint squares")
 
 // Golden pattern_lengths_zero_dash, closer than the probe's relative tolerance.
 var points: [CGPoint] = []
