@@ -23,7 +23,7 @@ final class StrokeCoreTests: FrameworkTestCase {
         for argument in ["negative-width", "nan-width", "infinite-width", "nan-limit", "infinite-limit",
                          "nan-phase", "infinite-phase", "negative-dash", "nan-dash", "infinite-dash",
                          "zero-period", "overflow-period", "zero-tolerance", "negative-tolerance",
-                         "nan-tolerance", "infinite-tolerance"] {
+                         "nan-tolerance", "infinite-tolerance", "fine-dash"] {
             let invalid = try execute([program.path, argument], in: work)
             XCTAssertTrue(invalid.signalled && invalid.status != 0, "expected a precondition trap for \(argument)")
         }
@@ -40,6 +40,13 @@ final class StrokeCoreTests: FrameworkTestCase {
         let ended = try execute(command, in: work)
         XCTAssertTrue(ended.silentSuccess, "status \(ended.status)\n\(ended.everything)")
         guard ended.silentSuccess else { return }
-        try expectChecks(11, of: program)
+        try expectChecks(12, of: program)
+        let dashing = "CGPath.copy(dashingWithPhase:lengths:transform:)"
+        for argument in ["infinite-phase", "negative-phase-infinite-gap", "overflowing-segment"] {
+            try expectUnimplemented(dashing, of: program, reaching: argument)
+        }
+        for argument in ["twice-through-vertex", "crossing-at-vertex"] {
+            try expectUnimplemented("CGPath.componentsSeparated(using:)", of: program, reaching: argument)
+        }
     }
 }

@@ -25,6 +25,8 @@ if CommandLine.arguments.count > 1 {
         _ = segment.stroked(width: width, cap: .butt, join: .miter, miterLimit: 10)
     case "nan-limit", "infinite-limit":
         _ = segment.stroked(width: 2, cap: .butt, join: .miter, miterLimit: argument == "nan-limit" ? .nan : .infinity)
+    case "fine-dash":
+        _ = segment.dashed(lengths: [1, 1e-20], phase: 0)
     case "nan-phase", "infinite-phase":
         _ = segment.dashed(lengths: [2, 2], phase: argument == "nan-phase" ? .nan : .infinity)
     case "negative-dash", "nan-dash", "infinite-dash", "zero-period", "overflow-period":

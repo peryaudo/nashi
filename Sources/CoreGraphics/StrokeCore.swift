@@ -151,6 +151,7 @@ extension PathCore {
                 while position < length {
                     let step = min(remaining, length - position)
                     let next = position + step
+                    precondition(next > position, "Dash length is below coordinate precision")
                     let start = a + delta * (position / length)
                     let end = next == length ? b : a + delta * (next / length)
                     if index.isMultiple(of: 2) {

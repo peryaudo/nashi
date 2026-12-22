@@ -621,12 +621,14 @@ stands for its input only.
 - Whether SwiftUI's `Path` operations give the same results: that belongs to SwiftUI.
 - Offset curves beyond U10: the target's subdivision is its own.
 - Stroking with a cap or join that has no name, and dashing a segment into more than 2^20 periods:
-  the target traps as unimplemented. An infinite dash phase gives the path as it is.
+  the target traps as unimplemented. It does so too for an infinite dash phase, a negative phase
+  with a pattern of infinite length, and a segment whose length overflows.
 - The most chords for a positive threshold: the target stops at 2^17 per curve, as for zero.
 - `copy(using:)` with an infinite transform: only NaN is recorded to give nil.
 - Components: the start vertex of an outline that is not a rectangle or triangle, the order of
   several holes and of components beyond the arrangements of U55–U57, and contours that touch a
-  side at one point.
+  side at one point. A contour that passes one vertex twice, or two that cross at a vertex, trap as
+  contours that need normalizing.
 - Infinite dash phase on a 100-point line with lengths [30,10]: the oracle timed out,
   so the probe was discarded. No numerical result is recorded.
 - The exact continuous maximum deviation of each original Bézier from the

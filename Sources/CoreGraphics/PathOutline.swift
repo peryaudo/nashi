@@ -201,18 +201,18 @@ extension PathCore {
 
     // Cuts each subpath into open pieces of the pattern, curves staying curves.
     func dashedCurves(lengths: [CGFloat], phase: CGFloat) -> PathCore {
-        guard !lengths.isEmpty, phase.isFinite, !lengths.contains(where: \.isNaN) else { return self }
+        guard !lengths.isEmpty, !phase.isNaN, !lengths.contains(where: \.isNaN) else { return self }
         let magnitudes = lengths.map { abs($0) }
         let pattern = magnitudes.count.isMultiple(of: 2) ? magnitudes : magnitudes + magnitudes
         let period = pattern.reduce(0, +)
         guard period > 0 else { return PathCore() }
-        var offset: CGFloat = 0
-        if period.isFinite {
-            offset = phase.truncatingRemainder(dividingBy: period)
-            if offset < 0 { offset += period }
-        } else if phase > 0 {
-            offset = phase
+        // No result is known for an infinite phase, and a negative one has no
+        // place in a pattern of infinite length.
+        guard phase.isFinite, period.isFinite || phase >= 0 else {
+            nashiUnimplemented("CGPath.copy(dashingWithPhase:lengths:transform:)")
         }
+        var offset = period.isFinite ? phase.truncatingRemainder(dividingBy: period) : phase
+        if offset < 0 { offset += period }
         var initial = 0
         while offset > 0 && offset >= pattern[initial] {
             offset -= pattern[initial]
@@ -246,10 +246,9 @@ extension PathCore {
             for (number, segment) in segments.enumerated() {
                 let curve = segment.curve
                 let length = curve.length
-                // A length that overflows cannot be measured out.
-                guard length.isFinite else { continue }
-                // More than a million pieces in one segment is not built.
-                guard length / period < 1_048_576 else {
+                // A length that overflows cannot be measured out, and more than
+                // a million pieces in one segment are not built.
+                guard length.isFinite, length / period < 1_048_576 else {
                     nashiUnimplemented("CGPath.copy(dashingWithPhase:lengths:transform:)")
                 }
                 var position: CGFloat = 0

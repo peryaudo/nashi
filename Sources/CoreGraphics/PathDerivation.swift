@@ -176,7 +176,9 @@ extension PathCore {
             guard tolerance > 0, tolerance.isFinite else { return nil }
             var polygon = [curves[0].points[0]]
             for curve in curves { curve.flatten(tolerance: tolerance, near: nil, into: &polygon) }
-            polygon.removeLast()
+            polygon = polygon.indices.filter { polygon[$0] != polygon[($0 + 1) % polygon.count] }
+                .map { polygon[$0] }
+            guard !polygon.isEmpty else { return nil }
             return Contour(curves: curves, polygon: polygon)
         }
         // Vertices on one line enclose nothing.
@@ -214,7 +216,8 @@ extension PathCore {
         }
         var holes: [[Contour]] = outlines.map { _ in [] }
         for hole in boundaries where hole.isHole {
-            let sample = hole.contour.polygon[0]
+            let a = hole.contour.polygon[0], b = hole.contour.polygon[1]
+            let sample = CGPoint(x: (a.x + b.x) / 2, y: (a.y + b.y) / 2)
             let owner = outlines.indices.filter {
                 outlines[$0].depth < hole.depth && outlines[$0].contour.contains(sample)
             }.max { outlines[$0].depth < outlines[$1].depth }
@@ -229,8 +232,33 @@ extension PathCore {
         }
     }
 
-    // Whether any two edges cross, overlap or touch other than at two vertices.
+    // Whether any contour passes a vertex twice, two cross at one, or any two
+    // edges cross, overlap or touch other than at two vertices.
     private static func meet(_ contours: [Contour]) -> Bool {
+        var passes: [CGPoint: [(contour: Int, before: CGPoint, after: CGPoint)]] = [:]
+        for (number, contour) in contours.enumerated() {
+            let points = contour.polygon
+            for i in points.indices {
+                passes[points[i], default: []].append(
+                    (number, points[(i + points.count - 1) % points.count], points[(i + 1) % points.count]))
+            }
+        }
+        for (p, shared) in passes {
+            func angle(_ q: CGPoint) -> Double { atan2(Double(q.y - p.y), Double(q.x - p.x)) }
+            for (i, first) in shared.enumerated() {
+                let start = angle(first.before)
+                func turn(_ q: CGPoint) -> Double {
+                    let difference = angle(q) - start
+                    return difference < 0 ? difference + 2 * .pi : difference
+                }
+                let end = turn(first.after)
+                for second in shared.dropFirst(i + 1) {
+                    // Two passes cross when one's ends lie on both sides of the other.
+                    if second.contour == first.contour ||
+                        (turn(second.before) < end) != (turn(second.after) < end) { return true }
+                }
+            }
+        }
         let edges = contours.enumerated().flatMap { number, contour in
             contour.polygon.indices.map { i in
                 (number, i, contour.polygon[i], contour.polygon[(i + 1) % contour.polygon.count])
