@@ -426,6 +426,9 @@ Resizable images
   y=160–181 excludes each of those predictions. The source region and
   the assignment of the insets to the stored axes for quarter turns
   remain open (see Not probed).
+  Those predictions cut the whole stored region by stored or unturned insets. Turning the region
+  first and then cutting by the displayed insets fits every sample of `caps_scaled_axes` and
+  `caps_transformed` (the target; see "Target implementation slice").
 - U40. `caps_native_draw`: both point and rectangle forms at native size
   have the same sampled content. `caps_enlarged_draw`: the two rectangle
   overloads have matching samples for each mode, distinct from plain stretch.
@@ -508,7 +511,22 @@ scan warning, as in U8. Rendering mode copies, mirrored orientation and alignmen
 the backing (U13–U14, U26, U53–U54). The image renderer format uses the backing alpha format and
 scale (U49). `withTintColor` keeps the backing and records the tint, which image views draw
 ([UIImageView](UIImageView.md) Q28). `animatedImage(with:duration:)` keeps its frames
-([UIImageView](UIImageView.md) Q37). Drawing and encoding operations are outside this slice.
+([UIImageView](UIImageView.md) Q37). Encoding is partial (see the known gaps).
+
+Drawing puts the stored pixels through the orientation of D9 into the destination, under the
+call's blend mode and alpha (U16, U17, U21). A tinted image draws the tint through its alpha
+(U28–U31); an untinted `alwaysTemplate` image draws the context's fill color (U27). An empty,
+negative or non-finite rectangle draws nothing (U22), and so does a call without a context (U23).
+A pattern is tiled from the user space's origin (U25).
+
+A resizable image is turned first and cut after: the insets are those of the displayed sides. In
+stretch mode with zero insets it draws as a plain image, in tile mode it tiles whole (U36). With
+insets, a destination with fewer device pixels per point than the image's scale takes only that
+many source pixels per point, counted from the stored origin, and cuts those. This is the
+candidate of U37; with it the goldens of U34–U41 all match the target, the quarter turns of U39
+included. In a destination too small for both caps the leading cap keeps its size and the
+trailing one takes what is left (U38). An inset that is negative or NaN counts as 0, and one
+beyond the image as what remains of the side.
 
 ## Ended the process
 
@@ -516,26 +534,33 @@ No public golden for this area records a process ending.
 
 ## Not probed
 
+- Drawing, further inputs. The target's choices are in "Target implementation slice".
+  - The device pixels per point of a resizable image are taken from the current transformation
+    matrix. A context whose user transform scales, against one whose own scale differs, would
+    tell that apart from the renderer's scale.
+  - A destination with more device pixels per point than a capped image's scale takes the whole
+    image. It would take a capped image of scale 1 drawn at renderer scales 2 and 3.
+  - Negative, NaN and infinite cap insets drawn: one image drawn with each.
+  - An untinted template image drawn as a pattern, a template drawn with a translucent or
+    pattern fill, and an animated image drawn: one probe each.
+  - `drawAsPattern(in:)` of an empty, negative or infinite rectangle: the target draws nothing.
+
 - `init(cgImage:scale:orientation:)` with an unrecognized orientation raw value: the raw-value
   initializer accepts such values (U1), but constructing an image with one and reading its size
   and orientation is not recorded. The target retains the supplied orientation and uses unswapped
   dimensions for an unrecognized value.
 - `resizableImage(withCapInsets:)`: the probes of U33–U41 stand as they are and this area adds no
-  further one. They do not settle the following; the inputs named are what would.
-  - Placement of the caps in a scaled destination, where image scale and context scale differ: U37
-    and U39 give intervals, not the boundaries, and fractional cap widths were not drawn. It would
-    take image and renderer scales 1 and 2 in all pairs, one asymmetric inset varied at a time,
-    and samples closer to each band change.
-  - Placement of the caps for rotated images: which inset belongs to which stored axis and edge for
-    `right` and `left` (U39), and anything for `down` and the four mirrored orientations. It would
-    take the same band image in every orientation with one nonzero inset at a time.
+  further one. One rule fits their samples ("Target implementation slice"): turn the image, then
+  cut, taking the source region of U37 from the stored origin. The samples give intervals, so
+  they do not establish it; the inputs named are what would.
+  - The source region where image scale and context scale differ (U37, U39): image and renderer
+    scales 1, 2 and 3 in all pairs, an image of many narrow numbered bands on both axes, and one
+    asymmetric inset varied at a time.
+  - The caps of turned images: `down` and the four mirrored orientations were not drawn with caps.
+    It would take the same band image in every orientation with one nonzero inset at a time.
   - Placement of the caps in an undersized destination: the exact change between leading and
     trailing caps, whether the trailing cap is clipped or scaled (U38), and unequal, scaled or
     rotated caps. It would take caps with stripes of distinct colors in the 96×80 destination.
-  - Choice of the source region at image scale 2: whether it is the size in points times the context
-    scale from the stored origin, for unrotated images (U37, U39), and what it is for quarter turns,
-    where no candidate tried fits the vertical change between y=160 and 181. It would take an
-    image of many narrow numbered bands on both axes, drawn at renderer scales 1, 2 and 3.
 - U48: encoding a genuine non-mask CGImage with alphaInfo.alphaOnly.
   The direct gray-space CGImage initializer returned nil in the initial
   UIImage oracle run. The optional nil-space CGContext initializer followed

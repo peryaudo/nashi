@@ -260,6 +260,16 @@ public final class CGContext: Hashable {
         }
         return result
     }
+    // The fill color as the bitmap keeps it.
+    package var nashiFillColor: CGColor {
+        let fill = state.fill
+        guard let space = keepsExtendedColors ? CGColorSpace(name: CGColorSpace.extendedSRGB) : storedColorSpace,
+              let color = CGColor(colorSpace: space, components: space.model == .monochrome
+                  ? [fill.red, fill.alpha] : [fill.red, fill.green, fill.blue, fill.alpha]) else {
+            nashiUnimplemented("CGContext.fillColor")
+        }
+        return color
+    }
     public func setShouldAntialias(_ shouldAntialias: Bool) { state.shouldAntialias = shouldAntialias }
     public func setAllowsAntialiasing(_ allowsAntialiasing: Bool) { self.allowsAntialiasing = allowsAntialiasing }
     public func setAlpha(_ alpha: CGFloat) { state.alpha = Self.clamp(alpha) }

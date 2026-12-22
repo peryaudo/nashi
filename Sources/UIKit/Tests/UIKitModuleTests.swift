@@ -682,6 +682,82 @@ final class UIKitImportTests: XCTestCase {
         XCTAssertTrue(ran.silentSuccess, ran.everything)
     }
 
+    // UIImage.md D9 with D17: an image is turned first and cut into its parts after,
+    // and cap insets that are not finite or negative count as 0 or the whole side.
+    func testImageDrawingTurnsBeforeCuttingAndBoundsItsInsets() throws {
+        let build = try ModuleBuild.made()
+        let source = """
+            import Foundation
+            import UIKit
+            let w = 6, h = 4
+            func image(_ width: Int, _ height: Int, _ stored: (Int, Int) -> (Int, Int)) -> CGImage {
+                var bytes: [UInt8] = []
+                for y in 0..<height {
+                    for x in 0..<width {
+                        let (column, row) = stored(x, y)
+                        bytes += [UInt8(20 + column * 30), UInt8(20 + row * 50), 7, 255]
+                    }
+                }
+                return CGImage(width: width, height: height, bitsPerComponent: 8, bitsPerPixel: 32,
+                               bytesPerRow: width * 4, space: CGColorSpaceCreateDeviceRGB(),
+                               bitmapInfo: CGBitmapInfo(rawValue: CGImageAlphaInfo.premultipliedLast.rawValue),
+                               provider: CGDataProvider(data: Data(bytes))!, decode: nil,
+                               shouldInterpolate: false, intent: .defaultIntent)!
+            }
+            func drawn(_ draw: () -> Void) -> [UInt8] {
+                let ctx = CGContext(data: nil, width: 16, height: 12, bitsPerComponent: 8,
+                                    bytesPerRow: 64, space: CGColorSpaceCreateDeviceRGB(),
+                                    bitmapInfo: CGImageAlphaInfo.premultipliedLast.rawValue)!
+                ctx.translateBy(x: 0, y: 12)
+                ctx.scaleBy(x: 1, y: -1)
+                ctx.interpolationQuality = .none
+                UIGraphicsPushContext(ctx)
+                draw()
+                UIGraphicsPopContext()
+                return [UInt8](UnsafeRawBufferPointer(start: ctx.data!, count: 64 * 12))
+            }
+            // The stored pixel that D9 puts at (x, y) of the displayed image.
+            let turns: [(UIImage.Orientation, (Int, Int) -> (Int, Int))] = [
+                (.up, { x, y in (x, y) }), (.down, { x, y in (w - 1 - x, h - 1 - y) }),
+                (.left, { x, y in (w - 1 - y, x) }), (.right, { x, y in (y, h - 1 - x) }),
+                (.upMirrored, { x, y in (w - 1 - x, y) }), (.downMirrored, { x, y in (x, h - 1 - y) }),
+                (.leftMirrored, { x, y in (y, x) }), (.rightMirrored, { x, y in (w - 1 - y, h - 1 - x) })
+            ]
+            let caps = UIEdgeInsets(top: 1, left: 1, bottom: 1, right: 2)
+            let rect = CGRect(x: 1, y: 1, width: 13, height: 10)
+            for (orientation, stored) in turns {
+                let turned = UIImage(cgImage: image(w, h, { ($0, $1) }), scale: 1, orientation: orientation)
+                let size = turned.size
+                let upright = UIImage(cgImage: image(Int(size.width), Int(size.height), stored))
+                for mode: UIImage.ResizingMode in [.tile, .stretch] {
+                    let expected = drawn { upright.resizableImage(withCapInsets: caps, resizingMode: mode).draw(in: rect) }
+                    let actual = drawn { turned.resizableImage(withCapInsets: caps, resizingMode: mode).draw(in: rect) }
+                    precondition(actual == expected && actual.contains { $0 != 0 }, "orientation \\(orientation.rawValue)")
+                }
+            }
+            let plain = UIImage(cgImage: image(w, h, { ($0, $1) }))
+            func capped(_ insets: UIEdgeInsets) -> [UInt8] {
+                drawn { plain.resizableImage(withCapInsets: insets, resizingMode: .stretch).draw(in: rect) }
+            }
+            let odd = UIEdgeInsets(top: .nan, left: -3, bottom: -.infinity, right: 2)
+            precondition(capped(odd) == capped(UIEdgeInsets(top: 0, left: 0, bottom: 0, right: 2)))
+            let vast = UIEdgeInsets(top: 0, left: .infinity, bottom: 0, right: 2)
+            precondition(capped(vast) == capped(UIEdgeInsets(top: 0, left: 6, bottom: 0, right: 0)))
+            let blank = [UInt8](repeating: 0, count: 64 * 12)
+            for bad in [CGRect(x: CGFloat.nan, y: 0, width: 4, height: 4),
+                        CGRect(x: 0, y: 0, width: CGFloat.infinity, height: 4),
+                        CGRect(x: 0, y: 0, width: -4, height: 4), .null, .infinite] {
+                precondition(drawn { plain.draw(in: bad); plain.drawAsPattern(in: bad) } == blank)
+            }
+            precondition(drawn { plain.draw(at: CGPoint(x: CGFloat.infinity, y: 0)) } == blank)
+            precondition(drawn { plain.draw(in: rect) } != blank)
+            """
+        let compiled = try build.compile(source, name: "image-drawing", with: build.flags)
+        XCTAssertTrue(compiled.ended.silentSuccess, compiled.ended.everything)
+        let ran = try execute([compiled.program.path])
+        XCTAssertTrue(ran.silentSuccess, ran.everything)
+    }
+
     // UIImageView Q24–Q28 and Q33–Q37.
     func testImageViewTintsTemplatesAndTracksAnimationState() throws {
         let build = try ModuleBuild.made()

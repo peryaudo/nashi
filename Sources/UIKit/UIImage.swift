@@ -109,6 +109,8 @@ open class UIImage: NSObject, NSSecureCoding, NSItemProviderReading, NSItemProvi
     private let storedResizingMode: ResizingMode
     // UIImageView.md Q28: a tinted image keeps its backing and is tinted when drawn.
     private(set) var nashiTint: UIColor?
+    // UIImage.md U36: zero insets tile an image made resizable, not a plain one.
+    private(set) var nashiResizable = false
     // UIImageView.md Q37: an animated image keeps its frames and shows the first.
     private var frames: [UIImage]?
     private var frameDuration: TimeInterval = 0
@@ -245,6 +247,7 @@ open class UIImage: NSObject, NSSecureCoding, NSItemProviderReading, NSItemProvi
                             mode: mode ?? self.mode, alignment: alignment ?? self.alignment,
                             caps: caps ?? storedCaps, resizingMode: resizingMode ?? storedResizingMode)
         image.nashiTint = nashiTint
+        image.nashiResizable = nashiResizable
         return image
     }
 
@@ -261,6 +264,7 @@ open class UIImage: NSObject, NSSecureCoding, NSItemProviderReading, NSItemProvi
         // UIImageView.md Q46: the copy of an animated image keeps its frames as they are.
         let image = UIImage(backing: backing, scale: storedScale, orientation: orientation, mode: renderingMode, alignment: alignment, caps: storedCaps, resizingMode: storedResizingMode)
         image.nashiTint = nashiTint
+        image.nashiResizable = nashiResizable
         image.frames = frames
         image.frameDuration = frameDuration
         return image
@@ -279,8 +283,10 @@ open class UIImage: NSObject, NSSecureCoding, NSItemProviderReading, NSItemProvi
     open func resizableImage(withCapInsets capInsets: UIEdgeInsets) -> UIImage { resizableImage(withCapInsets: capInsets, resizingMode: .tile) }
     open func resizableImage(withCapInsets capInsets: UIEdgeInsets, resizingMode: ResizingMode) -> UIImage {
         // UIImage.md U33, U53: tiling asked with zero insets keeps the source's mode.
-        derived("UIImage.resizableImage(withCapInsets:resizingMode:)", caps: capInsets,
-                resizingMode: capInsets == .zero && resizingMode == .tile ? storedResizingMode : resizingMode)
+        let image = derived("UIImage.resizableImage(withCapInsets:resizingMode:)", caps: capInsets,
+                            resizingMode: capInsets == .zero && resizingMode == .tile ? storedResizingMode : resizingMode)
+        image.nashiResizable = true
+        return image
     }
     open func withAlignmentRectInsets(_ alignmentInsets: UIEdgeInsets) -> UIImage {
         derived("UIImage.withAlignmentRectInsets(_:)", alignment: alignmentInsets)
@@ -289,11 +295,17 @@ open class UIImage: NSObject, NSSecureCoding, NSItemProviderReading, NSItemProvi
         let flipped = Orientation(rawValue: orientation.rawValue ^ 4)!
         return derived("UIImage.withHorizontallyFlippedOrientation()", orientation: flipped)
     }
-    open func draw(at point: CGPoint) { nashiUnimplemented("UIImage.draw(at:)") }
-    open func draw(at point: CGPoint, blendMode: CGBlendMode, alpha: CGFloat) { nashiUnimplemented("UIImage.draw(at:blendMode:alpha:)") }
-    open func draw(in rect: CGRect) { nashiUnimplemented("UIImage.draw(in:)") }
-    open func draw(in rect: CGRect, blendMode: CGBlendMode, alpha: CGFloat) { nashiUnimplemented("UIImage.draw(in:blendMode:alpha:)") }
-    open func drawAsPattern(in rect: CGRect) { nashiUnimplemented("UIImage.drawAsPattern(in:)") }
+    open func draw(at point: CGPoint) {
+        nashiDraw(in: CGRect(origin: point, size: size), blendMode: .normal, alpha: 1)
+    }
+    open func draw(at point: CGPoint, blendMode: CGBlendMode, alpha: CGFloat) {
+        nashiDraw(in: CGRect(origin: point, size: size), blendMode: blendMode, alpha: alpha)
+    }
+    open func draw(in rect: CGRect) { nashiDraw(in: rect, blendMode: .normal, alpha: 1) }
+    open func draw(in rect: CGRect, blendMode: CGBlendMode, alpha: CGFloat) {
+        nashiDraw(in: rect, blendMode: blendMode, alpha: alpha)
+    }
+    open func drawAsPattern(in rect: CGRect) { nashiDrawPattern(in: rect) }
     public func pngData() -> Data? {
         guard let backing else { return nil }
         guard orientation == .up, let data = nashiPNGData(backing) else { nashiUnimplemented("UIImage.pngData()") }

@@ -275,6 +275,11 @@ extension CGContext {
         drawImage(image, in: rect, byTiling: false, forLayer: true, sourceMap: sourceMap)
     }
 
+    // A draw whose source positions `sourceMap` gives, composited as `draw(_:in:)` is.
+    package func drawMappedImage(_ image: CGImage, in rect: CGRect, sourceMap: @escaping LayerImageSourceMap) {
+        drawImage(image, in: rect, byTiling: false, forLayer: false, sourceMap: sourceMap)
+    }
+
     private func drawImage(_ image: CGImage, in rect: CGRect, byTiling: Bool, forLayer: Bool,
                            sourceMap: LayerImageSourceMap? = nil) {
         let api = forLayer ? "CALayer.render(in:)" : "CGContext.draw(_:in:byTiling:)"
@@ -626,7 +631,7 @@ extension CGContext {
                 let y = byTiling ? v*CGFloat(image.height)
                     : (rect.maxY-point.y)*CGFloat(image.height)/rect.height
                 var rgba: SIMD4<Double>
-                if filtered || forLayer && (sourceMap != nil || !unitMapping) {
+                if filtered || sourceMap != nil || forLayer && !unitMapping {
                     guard let (horizontal, vertical, mappedAligned) = axes(u, v) else {
                         pixels[column] = 0
                         maskPixels[column] = 0
@@ -645,7 +650,7 @@ extension CGContext {
                             rgba = filteredSample(horizontalFilter, verticalFilter)
                         }
                     } else {
-                        if reduces(horizontal.deviceScale) || reduces(vertical.deviceScale) {
+                        if forLayer && (reduces(horizontal.deviceScale) || reduces(vertical.deviceScale)) {
                             nashiUnimplemented("CGContext.interpolationQuality")
                         }
                         rgba = sample(lowerIndex(horizontal, image.width), lowerIndex(vertical, image.height))
