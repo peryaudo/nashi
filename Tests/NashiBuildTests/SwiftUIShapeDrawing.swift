@@ -274,6 +274,9 @@ private let clear: Pixel = [0, 0, 0, 0]
         case "unresolved-tint": AnyView(Button(action: {}) { Nested() }.tint(Color.red).tile("t"))
         case "tinted-text": AnyView(Button(action: {}) { Text("a") }.tint(Color(red)).tile("t"))
         case "tinted-progress": AnyView(ProgressView().tint(Color(red)).tile("t"))
+        case "tinted-stack": AnyView(NavigationStack { Nested() }.tint(Color(red)))
+        case "tinted-view": AnyView(NavigationView { Nested() }.tint(Color(red)))
+        case "tinted-search": AnyView(Nested().searchable(text: .constant("")).tint(Color(red)))
         default: preconditionFailure("unknown input " + input)
         }
         mounted(view) { _, _ in }

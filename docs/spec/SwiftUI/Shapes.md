@@ -243,7 +243,7 @@ The oracle's drawing into one pixel per point changed samples about 1.5 points i
 
 ## Ended the process
 
-The target stops with a diagnostic where it has to draw: a path with a coordinate that is not finite; a line width that is negative or not finite; a miter limit that is not finite; what `CGContext.setLineDash` traps on; a `ShapeStyle` other than `Color`; `Color.red`, which has no resolution yet, also as a tint. With a tint set, the target also stops at the drawing of text in a button's label and at a `Toggle`, `Slider`, `Picker`, `ProgressView` or `NavigationLink`, whose tinted drawing is not there. A line width of zero and an empty path draw nothing.
+The target stops with a diagnostic where it has to draw: a path with a coordinate that is not finite; a line width that is negative or not finite; a miter limit that is not finite; what `CGContext.setLineDash` traps on; a `ShapeStyle` other than `Color`; `Color.red`, which has no resolution yet, also as a tint. With a tint set, the target also stops at the drawing of text in a button's label and at a `Toggle`, `Slider`, `Picker`, `ProgressView`, `NavigationLink`, `NavigationStack`, `NavigationView` or `searchable`, whose tinted drawing is not there. A line width of zero and an empty path draw nothing.
 
 ## Not probed: drawing
 

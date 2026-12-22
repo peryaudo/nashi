@@ -3865,6 +3865,7 @@ internal nonisolated struct SearchableView<Content: View>: View, LayoutView {
     let prompt: Text?
     var body: Never { nashiUnimplemented("PrimitiveView.body") }
     @MainActor fileprivate func layout(engine: ViewEngine, node: ViewNode, environment: EnvironmentValues, revision: Int) -> ViewLayout {
+        requireNoTint(environment)
         let session = node.searchSession ?? SearchSession(node: node, binding: text)
         node.searchSession = session
         session.binding = text
@@ -4605,6 +4606,7 @@ internal nonisolated struct NavigationStackView<Root: View>: View, LayoutView {
     var automaticStyle = false
     var body: Never { nashiUnimplemented("PrimitiveView.body") }
     @MainActor fileprivate func layout(engine: ViewEngine, node: ViewNode, environment: EnvironmentValues, revision: Int) -> ViewLayout {
+        requireNoTint(environment)
         let mount = (node.updateValue as? NavigationMount) ?? NavigationMount()
         node.updateValue = mount
         mount.node = node

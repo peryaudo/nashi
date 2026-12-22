@@ -2366,7 +2366,10 @@ precondition(germanSize.width > englishSize.width)
                     ("unresolved-color", "Color.red resolution"),
                     ("unresolved-tint", "Color.red resolution"),
                     ("tinted-text", "View.tint(_:)"),
-                    ("tinted-progress", "View.tint(_:)")):
+                    ("tinted-progress", "View.tint(_:)"),
+                    ("tinted-stack", "View.tint(_:)"),
+                    ("tinted-view", "View.tint(_:)"),
+                    ("tinted-search", "View.tint(_:)")):
                 with self.subTest(given):
                     run = subprocess.run([executable, given], env=fonts, capture_output=True, text=True,
                                          timeout=30)
