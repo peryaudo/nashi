@@ -1,2 +1,3 @@
 # SPDX-License-Identifier: Apache-2.0
 # Command, test id, repair item id (tab-separated). See harness/check-signature.md.
+conformance/ProbeKit/check-suites UnimplementedTests JSONValueTests ProbeRunLoopTests RecorderTests RegistryTests SnapshotTests VirtualClockTests HostPlanTests HostRunTests ApiUsageCollectorTests ApiUsageScanTests ApiUsagePinsTests ApiUsageCommandTests SwiftDeclsTests PublicSuffixTests AppleICULocaleDataTests	NashiBuildTests.testSwiftPMBuildCommand	harness/flaky-NashiBuildTests
