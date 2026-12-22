@@ -74,6 +74,14 @@ CURVE = [
      [[[0, 0, 0], [2, 50, 100, 100, 0]], False, [100, 0], [0, 0, 100, 100], [0, 0, 100, 50],
       [[True, True], [False, False]] * 3]),
 ]
+# A quarter turn as cos and sin give it leaves rounding noise, which is recorded as a plain number.
+TURN = [6.123233995736766e-17, 1, -1, 6.123233995736766e-17, 0, 0]
+NOISE = [
+    (op("pathMove", [1, 0] + TURN), [0, 1]),
+    (op("pathLine", [3, 0] + TURN), [0, 3]),
+    (op("pathQuery", [5, 5] * 6),
+     [[[0, 0, 1], [1, 0, 3]], False, [0, 3], [0, 1, 0, 2], [0, 1, 0, 2], [[False, False]] * 6]),
+]
 TASKS = [
     {"seeds": (0, 1000)}, {"seeds": (31, 20)},
     {"batch": batch([operation for operation, _ in FIXED])},
@@ -97,6 +105,7 @@ TASKS = [
 ] + [
     {"batch": batch([operation for operation, _ in PATH_FIXED])},
     {"batch": batch([operation for operation, _ in CURVE])},
+    {"batch": batch([operation for operation, _ in NOISE])},
 ]
 
 
@@ -169,10 +178,10 @@ def verify(answers):
     empty = answers[3][1].get("fixed", {})
     if empty.get("status") != "ok" or empty["record"]["value"] != []:
         yield "empty case did not record an empty result"
-    for _, outcome in answers[4:-2]:
+    for _, outcome in answers[4:-3]:
         if not outcome or "refused" not in outcome:
             yield "malformed operation was not refused"
-    for (_, outcomes), sequence, label in zip(answers[-2:], (PATH_FIXED, CURVE), ("rectangle", "curve")):
+    for (_, outcomes), sequence, label in zip(answers[-3:], (PATH_FIXED, CURVE, NOISE), ("rectangle", "curve", "turned")):
         outcome = outcomes.get("fixed", {})
         expected = [{"op": operation["op"], "value": value} for operation, value in sequence]
         if outcome.get("status") != "ok" or outcome["record"]["value"] != expected:

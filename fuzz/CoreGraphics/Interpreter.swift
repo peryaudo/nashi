@@ -109,6 +109,11 @@ private func roundTripHash<T: Hashable>(_ value: T) -> Bool {
     Set([value]).contains(value)
 }
 
+// Path coordinates are of ordinary size: what is tiny among them is rounding
+// noise, which the comparator's tolerance covers only for a plain number.
+private func coordinates(_ p: CGPoint) -> [Any] { [Double(p.x), Double(p.y)] }
+private func box(_ r: CGRect) -> [Any] { coordinates(r.origin) + [Double(r.size.width), Double(r.size.height)] }
+
 // The distance from a point to the edges a fill of the path has, open subpaths
 // closed, taken from the reported elements. Curves are cut into 64 chords.
 private func edgeDistance(_ elements: [(type: Int, points: [CGPoint])], from q: CGPoint) -> Double {
@@ -197,13 +202,13 @@ private func evaluatePath(_ operation: GeometryOperation, _ v: [CGFloat], _ path
             return [path.contains(p(i), using: .winding), path.contains(p(i), using: .evenOdd)]
         }
         return [
-            elements.map { [$0.type as Any] + $0.points.flatMap { point($0) } },
-            path.isEmpty, point(path.currentPoint), rect(path.boundingBox), rect(path.boundingBoxOfPath),
+            elements.map { [$0.type as Any] + $0.points.flatMap { coordinates($0) } },
+            path.isEmpty, coordinates(path.currentPoint), box(path.boundingBox), box(path.boundingBoxOfPath),
             contained,
         ] as [Any]
     default: refuseGeometry("not a path operation")
     }
-    return point(path.currentPoint)
+    return coordinates(path.currentPoint)
 }
 
 private func evaluate(_ operation: GeometryOperation, _ v: [CGFloat], _ path: inout CGMutablePath) -> Any {

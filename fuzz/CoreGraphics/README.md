@@ -22,9 +22,11 @@ transform identity substitution. Containment sometimes uses identical rectangles
 and their stored origin as the point. The transform experiment sometimes uses
 the identity as its first operand.
 
-Results use ordinary numeric components, with finite nonzero magnitudes below
-1e-6 represented as a signed binary significand and exponent pair to preserve
-small results. Nonfinite results use ProbeKit's normal representation.
+Results use ordinary numeric components. In the geometry operations, finite
+nonzero magnitudes below 1e-6 are represented as a signed binary significand and exponent pair to preserve
+small results. Path coordinates (elements, current point and boxes) are of
+ordinary size and are always plain numbers, so that the comparator's tolerance
+applies to their rounding noise. Nonfinite results use ProbeKit's normal representation.
 Hash values are compared within a single execution only. The API scope and
 behavior are established by the public probes and observations in
 [Geometry](../../docs/spec/CoreGraphics/Geometry.md) and
