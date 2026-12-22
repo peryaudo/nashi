@@ -142,11 +142,14 @@ open class UIViewController: UIResponder, @preconcurrency NSCoding, NSExtensionR
     private weak var presentationRoot: UIViewController?
     private var modalContainer: UIView?
     private weak var dimmedView: UIView?
-    // Sends client callbacks, so the presentation state must be settled first.
-    private func restoreDimmedTint() {
-        let view = dimmedView
-        dimmedView = nil
-        view?.dimsTintForSheet = false
+    private func takeDimmedView() -> UIView? {
+        defer { dimmedView = nil }
+        return dimmedView
+    }
+    // Sends client callbacks, so call it after the last presentation state write. One of
+    // the earlier callbacks may have put up a sheet that dims the same view again.
+    private func restoreTint(of view: UIView?) {
+        if let view, presented?.dimmedView !== view { view.dimsTintForSheet = false }
     }
     private weak var previousSuperview: UIView?
 
@@ -201,7 +204,7 @@ open class UIViewController: UIResponder, @preconcurrency NSCoding, NSExtensionR
                             target.viewIfLoaded?.removeFromSuperview()
                         }
                     }
-                    target.restoreDimmedTint()
+                    self.restoreTint(of: target.takeDimmedView())
                 }
                 @MainActor func current() -> Bool {
                     guard self.presented === target, target.presenter === self,
@@ -344,11 +347,12 @@ open class UIViewController: UIResponder, @preconcurrency NSCoding, NSExtensionR
             target.presenter = nil
             target.presentationInProgress = false
             target.presentationGeneration += 1
-            target.restoreDimmedTint()
+            let dimmed = target.takeDimmedView()
             if rootAppeared { self.forwardDidDisappear(false) }
             if wasAppeared { target.forwardDidDisappear(false) }
             target.dismissing = false
             target.presenting = false
+            self.restoreTint(of: dimmed)
         }
     }
     open func dismiss(animated flag: Bool, completion: (() -> Void)? = nil) {
@@ -446,12 +450,13 @@ open class UIViewController: UIResponder, @preconcurrency NSCoding, NSExtensionR
         }
         let targetWasInterrupted = interrupted.contains(where: { $0 === target })
         if !targetWasInterrupted { disconnect(target) }
-        target.restoreDimmedTint()
+        let dimmed = target.takeDimmedView()
         if restoredSource, let window = target.presentationWindow, window.rootViewController === target.presentationRoot,
            viewIfLoaded?.window === window {
             forwardDidAppear(flag)
         }
         if !targetWasInterrupted { finish(target) }
+        restoreTint(of: dimmed)
     }
     private var presentationStyle: UIModalPresentationStyle = .automatic
     open var modalPresentationStyle: UIModalPresentationStyle {

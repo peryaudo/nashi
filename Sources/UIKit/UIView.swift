@@ -290,15 +290,23 @@ open class UIView: UIResponder, @preconcurrency NSCoding {
         didSet { if dimsTintForSheet != oldValue { notifySubtreeTintChange() } }
     }
     private var isTintDimmed: Bool { dimsTintForSheet || superview?.isTintDimmed == true }
+    // One dimmed object for each source, so that a dynamic tint compares equal to itself.
+    private var lastDimmedTint: (source: UIColor, result: UIColor)?
+    private func dimmed(_ color: UIColor) -> UIColor {
+        if let last = lastDimmedTint, last.source === color { return last.result }
+        let result = color.dimmedTint
+        lastDimmedTint = (color, result)
+        return result
+    }
     open var tintColor: UIColor! {
         get {
             if reportsNilTint { return nil }
-            if let ownTint { return isTintDimmed ? ownTint.dimmedTint : ownTint }
+            if let ownTint { return isTintDimmed ? dimmed(ownTint) : ownTint }
             if let parent = superview, let inherited = parent.tintColor {
-                return dimsTintForSheet && !parent.isTintDimmed ? inherited.dimmedTint : inherited
+                return dimsTintForSheet && !parent.isTintDimmed ? dimmed(inherited) : inherited
             }
             if superview == nil && self is UIWindow { return nil }
-            return isTintDimmed ? Self.defaultTint.dimmedTint : Self.defaultTint
+            return isTintDimmed ? dimmed(Self.defaultTint) : Self.defaultTint
         }
         set {
             let previous = tintColor

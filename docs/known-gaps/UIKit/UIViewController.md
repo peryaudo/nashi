@@ -48,7 +48,9 @@ The rule is in the memo under "Tint behind a sheet". The target dims only for a 
 presents, when the sheet enters the window, and restores when it leaves. Not observed, and left as before: a sheet over a
 sheet (the lower sheet keeps its tint), views the app adds to the window itself, the timing within an animated
 transition, and tints that differ in red from green and blue (red, green and a mixed color under a sheet would settle the
-weights). `UIView.tintAdjustmentMode` stays unimplemented.
+weights). The dark appearance of a dynamic tint behind a sheet is not observed: the target dims the variant for every other
+style and answers the dark one undimmed, as without a sheet. A static tint, the view default among them, has one variant
+and is dimmed for every style. `UIView.tintAdjustmentMode` stays unimplemented.
 
 ## Adaptivity
 

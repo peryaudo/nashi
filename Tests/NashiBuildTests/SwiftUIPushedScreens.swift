@@ -4,7 +4,19 @@ import UIKit
 
 @MainActor private final class TintCounting: UIView {
     var changes = 0
-    override func tintColorDidChange() { changes += 1 }
+    var changed: (() -> Void)?
+    override func tintColorDidChange() {
+        changes += 1
+        changed?()
+    }
+}
+
+@MainActor private final class DisappearanceCounting: UIViewController {
+    var disappearances = 0
+    override func viewDidDisappear(_ animated: Bool) {
+        super.viewDidDisappear(animated)
+        disappearances += 1
+    }
 }
 
 private struct ModifiedByBody: ViewModifier {
@@ -29,6 +41,8 @@ private struct LoadingList: View {
 @main @MainActor struct PushedScreens {
     static func main() {
         sheetDimsWhatItCovers()
+        dynamicTintStaysDynamicBehindASheet()
+        presentingAgainAsTheTintReturnsKeepsTheNewSheet()
         fullScreenPresentationKeepsTint()
         arrivingListBehindAModifierHoldsTheLargeTitle()
     }
@@ -92,6 +106,61 @@ private struct LoadingList: View {
         expect(owning, [1, 0, 0, 0.5], "own tint after dismissal")
         expect(late, inherited, "late view after dismissal")
         require(inheriting.changes == 2 && owning.changes == 2, "callbacks after dismissal \(inheriting.changes) \(owning.changes)")
+    }
+
+    private static func dynamicTintStaysDynamicBehindASheet() {
+        let presenter = UIViewController()
+        let window = shown(presenter)
+        defer { window.isHidden = true; window.rootViewController = nil }
+        let light = UIColor(red: 1, green: 0, blue: 0, alpha: 1)
+        let dark = UIColor(red: 0, green: 0, blue: 1, alpha: 1)
+        let dynamic = UIColor { $0.userInterfaceStyle == .dark ? dark : light }
+        let view = TintCounting()
+        presenter.view.addSubview(view)
+        view.tintColor = dynamic
+        func variant(_ style: UIUserInterfaceStyle) -> [CGFloat] {
+            components(view.tintColor.resolvedColor(with: UITraitCollection(userInterfaceStyle: style)))
+        }
+        presenter.present(UIViewController(), animated: false)
+        settle(window)
+        require(abs(variant(.light)[0] - 0.509041) < 0.0001 && variant(.light)[3] == 0.8, "light \(variant(.light))")
+        require(variant(.dark) == [0, 0, 1, 1], "dark \(variant(.dark))")
+        view.changes = 0
+        view.tintColor = dynamic
+        require(view.changes == 0, "callbacks for an unchanged dynamic tint: \(view.changes)")
+        presenter.dismiss(animated: false)
+        settle(window)
+        require(view.tintColor === dynamic, "dynamic tint after dismissal")
+    }
+
+    private static func presentingAgainAsTheTintReturnsKeepsTheNewSheet() {
+        let presenter = UIViewController()
+        let window = shown(presenter)
+        defer { window.isHidden = true; window.rootViewController = nil }
+        let view = TintCounting()
+        presenter.view.addSubview(view)
+        let sheet = DisappearanceCounting()
+        presenter.present(sheet, animated: false)
+        settle(window)
+        var presentations = 0
+        view.changed = {
+            guard view.tintColor.cgColor.alpha == 1, presentations == 0 else { return }
+            require(sheet.disappearances == 1, "the tint returned before the old sheet had disappeared")
+            presentations += 1
+            presenter.present(sheet, animated: false)
+        }
+        var pending = false
+        presenter.dismiss(animated: false) { pending = sheet.isBeingPresented }
+        settle(window)
+        require(pending, "the dismissal overwrote the new presentation's state")
+        require(presentations == 1 && presenter.presentedViewController === sheet, "not presented again")
+        require(sheet.disappearances == 1, "disappearances: \(sheet.disappearances)")
+        require(!sheet.isBeingDismissed && !sheet.isBeingPresented, "the new presentation is not settled")
+        expect(view, [0.524185, 0.524185, 0.524185, 0.8], "tint behind the second sheet")
+        view.changed = nil
+        presenter.dismiss(animated: false)
+        settle(window)
+        require(presenter.presentedViewController == nil && sheet.disappearances == 2, "second dismissal")
     }
 
     private static func fullScreenPresentationKeepsTint() {

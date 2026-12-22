@@ -151,9 +151,15 @@ open class UIColor: NSObject, NSCopying, @unchecked Sendable {
 
     // The components' luminance under the D50-adapted sRGB weights, at 0.8 of the alpha
     // (docs/spec/UIKit/UIViewController.md, "Tint behind a sheet").
+    // A dynamic color stays dynamic; its dark variant, not observed, is left as it is.
     internal var dimmedTint: UIColor {
-        let color = resolvedColor(with: UITraitCollection(userInterfaceStyle: .light))
-        guard let values = color.rgbComponents() else {
+        if dynamicProvider != nil {
+            return UIColor { traits in
+                let resolved = self.resolvedColor(with: traits)
+                return traits.userInterfaceStyle == .dark ? resolved : resolved.dimmedTint
+            }
+        }
+        guard let values = rgbComponents() else {
             nashiUnimplemented("UIView.tintColor dimmed from a color without RGB components")
         }
         func linear(_ value: CGFloat) -> Double {
@@ -165,7 +171,7 @@ open class UIColor: NSObject, NSCopying, @unchecked Sendable {
         let magnitude = abs(luminance)
         let encoded = magnitude <= 0.0031308 ? magnitude * 12.92 : 1.055 * pow(magnitude, 1 / 2.4) - 0.055
         let gray = CGFloat(luminance < 0 ? -encoded : encoded)
-        return UIColor(red: gray, green: gray, blue: gray, alpha: color.componentAlpha * 0.8)
+        return UIColor(red: gray, green: gray, blue: gray, alpha: componentAlpha * 0.8)
     }
 
     open func getRed(
