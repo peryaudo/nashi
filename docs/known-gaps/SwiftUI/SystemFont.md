@@ -234,3 +234,4 @@ width rule for all inputs. See [NavigationStack](../../spec/SwiftUI/NavigationSt
   93 failing and one quarantined (`search_transition_clear_ch_row_lifecycle`).
 - `arriving_search_inline_list` and `arriving_search_mounted_inline` do not build: the target declares neither
   `navigationBarTitleDisplayMode(_:)` nor its `NavigationBarItem.TitleDisplayMode`, which belong to another area.
+- Review finding open, not verified against the oracle: `conformance/probes/SwiftUI/SystemFont/arriving_search_seen_button_empty_list_material.swift`:63: The bounds and window-coordinate frames of the image views outside the search field are not recorded for an empty searchable List that replaces a ProgressView after a conditional toolbar button was seen, neither while the list is empty nor after its rows arrive.
