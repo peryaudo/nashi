@@ -125,7 +125,8 @@ made the client call.
   (`default_handling_with_proposed`, `default_handling_without_proposed`)
 - U5. `cancelAuthenticationChallenge` calls no sender method. The task ends with
   `NSURLErrorDomain` -999 and receives no data.
-  (`cancel_with_credential`, `cancel_without_credential`, `session_method_cancel`)
+  (`cancel_with_credential`, `cancel_without_credential`, `session_method_cancel`) The same
+  holds for a challenge with a `failureResponse`. (`failed_attempt_other_answers`)
 - U6. `rejectProtectionSpace` calls `performDefaultHandling(for:)`, also when there is a proposed
   credential. `rejectProtectionSpaceAndContinue(with:)` was never called.
   (`reject_protection_space`, `session_method_answers`; the sender without the optional methods is
@@ -199,9 +200,6 @@ sender show that call for both of these answers without a proposed credential, a
 
 ## Not probed
 
-- A challenge with a `failureResponse` under `cancelAuthenticationChallenge`: Nashi cancels the
-  task as in U5. `cancelAuthenticationChallenge` with such a challenge and the task's error would
-  settle it.
 - A challenge with a `failureResponse` and a proposed credential, and a delegate with no
   challenge method: Nashi calls no sender method, as with every other answer for such a challenge.
 - A challenge with only an `error` under answers other than `useCredential` with a credential:
