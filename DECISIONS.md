@@ -1715,6 +1715,7 @@ expression is compiled in Foundation to reuse the overlay's locale-aware search.
 
 ## ADR-0285 — A first screen with a toolbar button shows the upper material image in the layout test
 
+- Purpose: the unit test expects of a first screen what the simulator shows, so that it does not hold the target to a different appearance. Source: the golden `SwiftUI/SystemFont/first_screen_links_full_chain`; PROMPT.md §2.3 item 3 (only an oracle run changes a golden).
 - Context: `Tests/NashiBuildTests/SwiftUIFirstScreenLayout.swift` expected the image hidden on a searchable short list mounted with a toolbar button. The golden `SwiftUI/SystemFont/first_screen_links_full_chain` records that setup with the image visible, frame (-120, -166, 642, 332), alpha 0.01.
 - Decision: the test follows the golden. The same mount now asserts the visible image with its frame and alpha, and the hidden assertions it held move to the same view without the button, which `first_screen_links_without_toolbar` records as hidden.
 - Rejected: hiding the image for lists mounted with the screen, which contradicts the golden only to keep the earlier expectation.
