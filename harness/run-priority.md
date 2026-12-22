@@ -71,7 +71,12 @@ with 0.2 ms of work each and 49 ms with 2 ms (6 ms and 14 ms at nice 0).
 | finding probes that do not compile, 3,600 s | `runner.MAX_BUILD_SECONDS` | holds: builds take minutes, and it is met only where many probes fail to compile |
 | type-check, 4,000 s; `swift package`, 300 s; git, 60 and 300 s; `harness/limited --limits`, 60 s | `conform`, `runner.py`, `judge.py` | holds: minutes at most for the first, seconds for the others |
 | a compiler or program command, 900 s and 3,600 s; acceptance, 1,800 s a build and 60 s a program; acceptance as a whole, 86,400 s | `target.py`, `TargetTestBuild.swift`, `toolchain/acceptance/run` | holds: a build takes minutes, a program seconds |
-| waits and bounds of the tests of tools, judges and Swift targets, 2 to 600 s | `harness/tests`, `tools/comparator`, `conformance/ProbeKit`, `toolchain`, `Sources/*/Tests` | holds: each waits for work that takes a fraction of its bound; those that must pass the bound do so at any speed |
+| waits and bounds of the tests of tools, judges and Swift targets, 2 to 600 s | `harness/tests`, `tools/comparator`, `conformance/ProbeKit`, `toolchain`, `Sources/*/Tests`, `Tests/` | holds: each waits for work that takes a fraction of its bound; those that must pass the bound do so at any speed |
+| a built app's `nashi` command, the app build included, 180 s | `tools/app-scenario` `replay`, `tools/app-launch-log` `compare` | holds: a cold build of the first app, after `make build`, took 17 s at nice 5; the checks build it and smaller apps |
+| a tree capture until four in a row agree, 30 s | `tools/app-scenario` `capture` | holds: the captures that settled took 2.2 to 4.2 s at nice 5 and 3.1 to 4.0 s at nice 0. The first app's two steps that never settle ran out at both |
+| an app's active marker in its log, 30 s | `app_launch.wait_log`, from `app-launch-log` | holds: the app writes it while starting, and starting takes under a second (next row) |
+| reaching an app's request server, 2 s | `nashi` `session_request` | holds: the server of the first app, with its fixtures, was there 0.12 to 0.15 s after `nashi run` at nice 5, as at nice 0 |
+| each socket operation of a request, 5 s | `nashi` `session_request` | holds: 89 tree requests of one replay had a median of 0.4 s and a maximum of 1.0 s at nice 0, and of 0.2 s and 1.9 s at nice 5. A screenshot request was not timed |
 | sessions' socket reads and writes, 2 s | `SessionTransport` | holds: a waiting thread is scheduled within milliseconds at either priority |
 | one `long-run` command of an agent, 3,600 s | `long_run_worker.py` | holds: a `make build` took 10 to 12 minutes on a full machine |
 | a flow's command, 8 h; an agent's step, 6 h; git in the flow, 10 s; a long-run start, 10 and 25 s; a hook, 60 s | `run-flow`, `agent-run` | holds |
@@ -99,5 +104,8 @@ have no event to wait for. Those are not guaranteed: a thread kept off the proce
 a whole window records the event as missing. The 49 ms above is a handoff between
 processes and does not measure that case. Replacing the windows would mean a new oracle
 record for each probe changed, and no listed probe has been seen to fail from them.
+
+The figures for a built app were measured on 2026-12-21 at a load of 38 to 50 on 32 CPUs,
+on the first app as `main` builds it.
 
 A flaky result from any of these is handled as every flaky test is (PROMPT.md §4.2).
