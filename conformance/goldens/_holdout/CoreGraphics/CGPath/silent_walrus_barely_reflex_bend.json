@@ -1,0 +1,42 @@
+{
+  "probe": "CoreGraphics/CGPath/silent_walrus_barely_reflex_bend",
+  "records": [
+    {
+      "key": "elements",
+      "kind": "value",
+      "value": [
+        {
+          "points": [
+            [0.0, 0.0]
+          ],
+          "type": 0
+        },
+        {
+          "points": [
+            [54.999925, 0.0]
+          ],
+          "type": 1
+        },
+        {
+          "points": [
+            [68.807044, 0.0],
+            [79.999925, 11.192881],
+            [79.999925, 25.0]
+          ],
+          "type": 3
+        },
+        {
+          "points": [
+            [79.999925, 25.000025],
+            [79.999925, 25.00005],
+            [79.999925, 25.000075]
+          ],
+          "type": 3
+        }
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "abf4a704b51525fbb64f0836f214be197d87676f6b67a2f6c536e053a8e9cc9f"
+}

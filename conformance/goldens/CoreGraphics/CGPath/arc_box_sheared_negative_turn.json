@@ -1,0 +1,18 @@
+{
+  "probe": "CoreGraphics/CGPath/arc_box_sheared_negative_turn",
+  "records": [
+    {
+      "key": "controlBox",
+      "kind": "value",
+      "value": [-107.614237, -120.0, 255.228475, 200.0]
+    },
+    {
+      "key": "pathBox",
+      "kind": "value",
+      "value": [-91.82789, -120.0, 223.65578, 200.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "70b8c39f6ca749610b7ee440dd9e91dd0a468bc0dfef6fc96979f95e961f1e29"
+}

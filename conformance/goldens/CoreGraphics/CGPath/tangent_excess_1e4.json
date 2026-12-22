@@ -1,0 +1,42 @@
+{
+  "probe": "CoreGraphics/CGPath/tangent_excess_1e4",
+  "records": [
+    {
+      "key": "elements",
+      "kind": "value",
+      "value": [
+        {
+          "points": [
+            [0.0, 0.0]
+          ],
+          "type": 0
+        },
+        {
+          "points": [
+            [39.999, 0.0]
+          ],
+          "type": 1
+        },
+        {
+          "points": [
+            [45.521847, 0.0],
+            [49.999, 4.477153],
+            [49.999, 10.0]
+          ],
+          "type": 3
+        },
+        {
+          "points": [
+            [49.999, 10.000333],
+            [49.999, 10.000667],
+            [49.999, 10.001]
+          ],
+          "type": 3
+        }
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "0059e1b06ed307840fbc00532f15b9d9fb5fff78f48cb5022048e8150e21d0f4"
+}

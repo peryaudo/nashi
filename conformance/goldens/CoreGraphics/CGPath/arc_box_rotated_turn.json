@@ -1,0 +1,18 @@
+{
+  "probe": "CoreGraphics/CGPath/arc_box_rotated_turn",
+  "records": [
+    {
+      "key": "controlBox",
+      "kind": "value",
+      "value": [-100.621778, -138.923048, 273.205081, 273.205081]
+    },
+    {
+      "key": "pathBox",
+      "kind": "value",
+      "value": [-64.035935, -102.337206, 200.033395, 200.033395]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c4e48bc2fef6fd3e01340cbc7f9890e05d970df223a3784dfe9713dbc3ea6969"
+}

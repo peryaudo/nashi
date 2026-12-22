@@ -1,0 +1,18 @@
+{
+  "probe": "CoreGraphics/CGPath/golden_walrus_tilted_carousel",
+  "records": [
+    {
+      "key": "controlBox",
+      "kind": "value",
+      "value": [-102.547851, -34.160956, 111.74418, 111.74418]
+    },
+    {
+      "key": "pathBox",
+      "kind": "value",
+      "value": [-86.678599, -18.291704, 80.005675, 80.005675]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f287a509784b0046f741c1ad3f3b934a25d2719a158c6072895ea82e037f6c25"
+}
