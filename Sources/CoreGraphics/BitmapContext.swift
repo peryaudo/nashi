@@ -1035,8 +1035,8 @@ public class CGPath: Hashable {
         core.elements.append(element)
     }
 
-    // Exact axis alignment retains construction information. The reflected
-    // rectangle is not recognized by isRect, although equality distinguishes it.
+    // isRect recognizes only exact axis alignment with positive orientation.
+    // Equality distinguishes a builder rectangle under any transform.
     private static func preservesRectangleEncoding(_ t: CGAffineTransform) -> Bool {
         guard t.a.isFinite, t.b.isFinite, t.c.isFinite, t.d.isFinite else { return false }
         return (t.b == 0 && t.c == 0 && t.a != 0 && t.d != 0) ||
@@ -1063,7 +1063,7 @@ public class CGPath: Hashable {
         if case .move = core.elements.last { core.elements.removeLast() }
         let transformed = transformedShape ?? (applyTransform ? shape.applying(transform) : shape)
         let rectangle = shape.elements == PathCore.rectangle(rect).elements
-        if rectangle && Self.preservesRectangleEncoding(transform) {
+        if rectangle {
             rectangleStarts.append(core.elements.count)
         }
         core.elements += transformed.elements
@@ -1202,8 +1202,8 @@ public class CGPath: Hashable {
             else if let exactShapeBounds, !exactShapeBounds.isNull {
                 result.shapeControlBounds = Self.shapeBounds(exactShapeBounds, transform: t)
             }
+            result.rectangleStarts = rectangleStarts
             if Self.preservesRectangleEncoding(t) {
-                result.rectangleStarts = rectangleStarts
                 result.rectangleDescriptor = rectangleDescriptor.map {
                     ($0.bounds.applying(t), $0.positiveOrientation == Self.preservesRectangle(t))
                 }
