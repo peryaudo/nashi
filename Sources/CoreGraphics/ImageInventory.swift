@@ -36,6 +36,8 @@ extension CGImageByteOrderInfo {
 }
 
 extension CGBitmapInfo {
+    // OptionSet's empty set, which the initializers from parts would otherwise capture.
+    public init() { self.init(rawValue: 0) }
     public init(alpha: CGImageAlphaInfo = .none, component: CGImageComponentInfo = .integer,
                 byteOrder: CGImageByteOrderInfo = .orderDefault) {
         nashiUnimplemented("CGBitmapInfo.init(alpha:component:byteOrder:)")

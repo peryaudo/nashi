@@ -27,13 +27,15 @@ All entries have `"area": "CoreGraphics/CGImage"`, the area that owns the types 
 entries the baseline added name compile probes of its own, under `CoreGraphics/CGImageInventory/`; the
 entries that were there keep the probes of `CoreGraphics/CGImage` and `CoreGraphics/BitmapContext`.
 The table also counts the entries for `allCases`, `debugDescription`, `==` and `hash(into:)` of
-`CGImageComponentInfo`, added with the declarations.
+`CGImageComponentInfo`, added with the declarations. So is `CGBitmapInfo.init()`: the empty set, as
+`OptionSet` documents it, declared so that the initializers from parts, whose arguments all have
+defaults, do not take the call `CGBitmapInfo()`.
 
 | Type | Added | Member pages, all with an entry |
 |---|---|---|
 | `CGImage` | 14 | 35 |
 | `CGDataProvider` | 1 (`typeID`) | 9 |
-| `CGBitmapInfo` | 24 | 34 |
+| `CGBitmapInfo` | 25 | 34 |
 | `CGImageByteOrderInfo` | 2 (`order16Host`, `order32Host`) | 9 |
 | `CGImageComponentInfo` | 16, the whole type | 3 |
 

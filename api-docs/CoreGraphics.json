@@ -15023,6 +15023,17 @@
       "url": "https://developer.apple.com/documentation/swift/hashable/hash(into:)",
       "area": "CoreGraphics/CGImage",
       "compileProbe": "CoreGraphics/CGImageInventory/compile_CGImageComponentInfo_conforms_Hashable"
+    },
+    {
+      "name": "CGBitmapInfo.init()",
+      "kind": "init",
+      "declaration": "init()",
+      "requirementOf": "SetAlgebra",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swift/optionset/init()",
+      "area": "CoreGraphics/CGImage",
+      "compileProbe": "CoreGraphics/BitmapContext/compile_conformances_CGBitmapInfo"
     }
   ]
 }
