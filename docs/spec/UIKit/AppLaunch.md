@@ -373,6 +373,14 @@ The following answers are from the public goldens in `conformance/goldens/UIKit/
   runs its first appearance and makes the window key again.
 - Q19, showing again a window hidden while key (`key_reshow_after_second_hidden`): it becomes key and gets
   `becomeKey()` inside `isHidden = false`, also when a second window was made key and hidden in between.
+- Q17, clearing the root from the incoming controller's callbacks (`root_incoming_{load,did_load,will_appear}_clear`):
+  the outgoing controller still gets didDisappear after the run loop. Cleared from viewWillAppear, the incoming one
+  still gets its layout callbacks, then the outgoing didDisappear, then its own didAppear.
+- Q17, a replacement cleared before the run loop (`root_will_appear_replace_clear_returned`, `..._nested`): the original,
+  replaced during its willAppear, stays attached and still gets its layout callbacks and didAppear; the replacement
+  gets didDisappear between them.
+- Q12, views a callback adds to the window (`root_*_add_subview`): one added from `loadView()` or `viewDidLoad()` is
+  below the root's containers, one added from `viewWillAppear(_:)` is above them.
 - Q20–Q21: `first_view_read`, `inspect_unloaded_view`, `load_if_needed_twice` confirm lazy loading
   happens once and inspection does not load.
 - Q22–Q24: `assign_unloaded_view` and `direct_load_view` show assignment and direct load do not
@@ -409,6 +417,9 @@ The following answers are from the public goldens in `conformance/goldens/UIKit/
 - Rotation, other devices, a second screen, and assigning `screen`.
 - A window never made key, shown while no window of the app is key. The target leaves it not key. A probe would need
   to know that the probe host has no key window then.
+- A root assigned from the outgoing root's disappearance callback, when the outer assignment's root is cleared
+  before the run loop advances. The target gives the nested root no didAppear then. A probe would record its
+  callbacks after the run loop.
 - Changing a loaded root's view while it is installed. Record the final hierarchy and callback order.
 - `init(coder:)` and `encode(with:)` of a view controller: archiving a plain controller and reading it back.
 
@@ -490,8 +501,7 @@ Q17. The holdout samples this case with another window frame.
 the first again with `isHidden = false`. It records both windows' `isKeyWindow` after each step and the order of
 `resignKey()` and `becomeKey()`, with its answers under Q19. The holdout samples this case with other window frames.
 
-The following probes have no oracle answer yet; until then the target's behavior in these cases is not verified.
-Each records the callbacks, root identity, load state, attachment, child count and the positions of the view chains
+The following probes have their answers under Q17. Each records the callbacks, root identity, load state, attachment, child count and the positions of the view chains
 in `window.subviews` when the outer call returns and after the run loop.
 
 - `root_incoming_{load,did_load,will_appear}_clear`: a shown root is replaced and the incoming controller clears

@@ -1316,6 +1316,7 @@ open class UIWindow: UIView {
                         addEmptyPresentationContainer()
                     }
                 }
+                if isHidden || newValue == nil { scheduleRootCompletion() }
                 return
             }
             let interrupted = appearancePending && previous?.viewIfLoaded?.window === self
@@ -1343,14 +1344,7 @@ open class UIWindow: UIView {
             if !isHidden, newValue != nil {
                 presentRoot()
             } else if previous != nil || !displacedPresentations.isEmpty {
-                RunLoop.main.perform { [weak self] in
-                    MainActor.assumeIsolated {
-                        guard let self, self.presentedController == nil else { return }
-                        self.finishRootDisappearances()
-                        let removals = self.beginDisplacedPresentationRemovals()
-                        for remove in removals { remove() }
-                    }
-                }
+                scheduleRootCompletion()
             }
         }
     }
@@ -1568,7 +1562,7 @@ open class UIWindow: UIView {
         presentationContainer = outer
         outer.removeFromSuperview()
         guard isPresenting(controller, generation) else { return }
-        let insertionIndex = subviews.count
+        let indexBeforeLoading = subviews.count
         let priorPreparation = preparingRoot
         let priorLoading = loadingRoot
         preparingRoot = controller
@@ -1581,10 +1575,12 @@ open class UIWindow: UIView {
         loadingRoot = priorLoading
         guard isPresenting(controller, generation) else {
             // Q17: a root changed while loading leaves an empty presentation container.
-            insertSubview(outer, at: insertionIndex)
+            insertSubview(outer, at: indexBeforeLoading)
             reattachCurrentRoot()
             return
         }
+        // Views a loading callback added to the window stay below the root; later ones stay above.
+        let insertionIndex = subviews.count
         let inner = contentContainer ?? WindowPresentationView(frame: outer.bounds)
         contentContainer = inner
         if inner.superview == nil { outer.addSubview(inner) }
@@ -1603,7 +1599,7 @@ open class UIWindow: UIView {
         insertSubview(outer, at: insertionIndex)
         if transferring { source?.releaseTransferredRoot(controller, continuingAppearance: continuingAppearance) }
         if retainedRootAppearances.contains(where: { $0 === controller }) {
-            if presentedController == nil { scheduleRetainedAppearance() }
+            if presentedController == nil { scheduleRootCompletion() }
             return
         }
         guard isPresenting(controller, generation), appearancePending else { return }
@@ -1638,19 +1634,25 @@ open class UIWindow: UIView {
         guard controller === root else { return }
         if !appearancePending {
             presentedController = nil
+            scheduleRootCompletion()
         } else if !continuingAppearance {
             // A transfer during attachment lets the destination start the appearance.
             appearancePending = false
+            scheduleRootCompletion()
         } else if deliveredDidLayout {
             appearanceLaidOut = false
         }
     }
-    private func scheduleRetainedAppearance() {
+    // Finishes what no pending root appearance is left to finish.
+    private func scheduleRootCompletion() {
         RunLoop.main.perform { [weak self] in
             MainActor.assumeIsolated {
-                guard let self else { return }
+                guard let self, !self.appearancePending else { return }
                 self.layoutIfNeeded()
+                self.finishRootDisappearances()
+                let removals = self.beginDisplacedPresentationRemovals()
                 self.finishRetainedAppearances()
+                for remove in removals { remove() }
             }
         }
     }
