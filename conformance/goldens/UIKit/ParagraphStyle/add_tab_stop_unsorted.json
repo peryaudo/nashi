@@ -20,9 +20,19 @@
       "key": "beyondAll.alignments",
       "kind": "value",
       "value": [2, 1, 0, 0, 2]
+    },
+    {
+      "key": "middleFarthest.locations",
+      "kind": "value",
+      "value": [30.0, 90.0, 10.0, 40.0]
+    },
+    {
+      "key": "middleFarthest.alignments",
+      "kind": "value",
+      "value": [2, 1, 0, 0]
     }
   ],
   "schema": 1,
   "screenshots": [],
-  "source_sha256": "376125aac2b3e749b95aa10c86fe69f0879470492fb492a821b85486596b84f0"
+  "source_sha256": "77d226c7c42ec08b98a69d61d9966a82f5faec15e31868c0b34529c0da84878e"
 }

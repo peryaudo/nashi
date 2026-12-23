@@ -40,9 +40,184 @@
       "key": "copiedBySet.hashEqual",
       "kind": "value",
       "value": true
+    },
+    {
+      "key": "assignedForward.locations",
+      "kind": "value",
+      "value": [10.0, 20.0]
+    },
+    {
+      "key": "assignedForward.alignments",
+      "kind": "value",
+      "value": [0, 2]
+    },
+    {
+      "key": "assignedBackward.locations",
+      "kind": "value",
+      "value": [20.0, 10.0]
+    },
+    {
+      "key": "assignedBackward.alignments",
+      "kind": "value",
+      "value": [2, 0]
+    },
+    {
+      "key": "assignedOrder.isEqual",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "assignedOrder.operator",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "assignedOrder.reversed",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "assignedOrder.hashEqual",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "defaultHyphenation.unsetReading",
+      "kind": "value",
+      "value": 0.9
+    },
+    {
+      "key": "defaultHyphenation.explicitReading",
+      "kind": "value",
+      "value": 0.9
+    },
+    {
+      "key": "defaultHyphenation.isEqual",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "defaultHyphenation.operator",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "defaultHyphenation.reversed",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "defaultHyphenation.hashEqual",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "nanSelf.isEqual",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "nanSelf.operator",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "nanSelf.reversed",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "nanSelf.hashEqual",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "nanCopy.isEqual",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "nanCopy.operator",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "nanCopy.reversed",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "nanCopy.hashEqual",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "nanMutableCopy.isEqual",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "nanMutableCopy.operator",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "nanMutableCopy.reversed",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "nanMutableCopy.hashEqual",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "nanTabSelf.isEqual",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "nanTabSelf.operator",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "nanTabSelf.hashEqual",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "nanTabCopy.isEqual",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "nanTabCopy.operator",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "nanTabCopy.hashEqual",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "nanTabTwin.isEqual",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "nanTabTwin.operator",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "nanTabTwin.hashEqual",
+      "kind": "value",
+      "value": true
     }
   ],
   "schema": 1,
   "screenshots": [],
-  "source_sha256": "0579e482ba91fa57d0dc3f0988655dd08cb501e84514e57bdfa9709d48deb15a"
+  "source_sha256": "acbe1563b7decbaf31616468708b3899c71693196c42d64ae25e51ba8b682d41"
 }
