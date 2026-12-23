@@ -8,6 +8,16 @@ import UIKit
 // Expectations come from Liberation Sans design units and assumptions A1-A4
 // in docs/spec/CoreText/LineMeasure.md. This is a target-only test.
 func testMeasurement() {
+    // Compiles only while CTFontOrientation is an enum with these cases, as app code switches over it.
+    func caseNumber(_ orientation: CTFontOrientation) -> Int {
+        switch orientation {
+        case .default: return 0
+        case .horizontal: return 1
+        case .vertical: return 2
+        @unknown default: return -1
+        }
+    }
+    precondition([0, 1, 2, 3].map { caseNumber(CTFontOrientation(rawValue: $0)!) } == [0, 1, 2, -1])
     precondition(CTFontManagerScope(rawValue: UInt32.max)?.rawValue == UInt32.max)
     let scopes: [CTFontManagerScope] = [.none, .process, .persistent, .user]
     precondition(Set(scopes).count == 3)

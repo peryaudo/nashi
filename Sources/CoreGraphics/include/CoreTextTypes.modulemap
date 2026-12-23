@@ -1,0 +1,6 @@
+// SPDX-License-Identifier: Apache-2.0
+// Staged alongside the foundational C headers, in its own Clang module.
+module NashiCoreTextTypes {
+    header "CoreGraphics/CoreTextTypes.h"
+    export *
+}

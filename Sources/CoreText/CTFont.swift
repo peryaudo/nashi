@@ -4,6 +4,7 @@ import CoreGraphics
 import Foundation
 internal import NashiRuntime
 internal import NashiFontBackend
+import NashiCoreTextTypes
 
 // The app's own fonts (docs/spec/UIKit/AppFonts.md), whose paths Foundation reads.
 @_silgen_name("_NashiAppFontPaths")
@@ -142,7 +143,6 @@ public func CTFontCopyName(_ font: CTFont, _ nameKey: CFString) -> CFString? {
 public func CTFontGetGlyphsForCharacters(
     _ font: CTFont, _ characters: UnsafePointer<UniChar>, _ glyphs: UnsafeMutablePointer<CGGlyph>, _ count: CFIndex
 ) -> Bool {
-    let member = "CTFontGetGlyphsForCharacters(_:_:_:_:)"
     precondition(count >= 0)
     let units = UnsafeBufferPointer(start: characters, count: count)
     var complete = true
@@ -155,8 +155,8 @@ public func CTFontGetGlyphsForCharacters(
             width = 2
         }
         var glyph = font.face.nominalGlyph(scalar)
-        // Tab, line feed and carriage return take the space glyph where the font maps none.
-        if glyph == nil, [0x09, 0x0A, 0x0D].contains(scalar) { glyph = font.face.nominalGlyph(0x20) }
+        // Tab, the line breaks and the separators take the space glyph where the font maps none.
+        if glyph == nil, [0x09, 0x0A, 0x0D, 0x2028, 0x2029].contains(scalar) { glyph = font.face.nominalGlyph(0x20) }
         // A pair's glyph takes the first of its two slots.
         glyphs[index] = glyph ?? 0
         if width == 2 { glyphs[index + 1] = 0 }
@@ -209,14 +209,10 @@ public func CTFontGetBoundingRectsForGlyphs(
             if vertical, tableValue(font.face.hasOutlineRecord(glyph), member) {
                 // The glyph lies on its side, hung from the ascender and centred on its advance.
                 let half = (font.face.horizontalAdvance(glyph) / 2).rounded(.down)
-                if rect != .zero {
-                    let ascender = tableValue(font.face.typographicAscender, member)
-                    rect = CGRect(x: ascender - rect.maxY, y: rect.minX - half, width: rect.height, height: rect.width)
-                } else {
-                    // A composite without an outline, recorded only at 2048 units per em (spec memo U18).
-                    guard font.face.units == 2048 else { nashiUnimplemented(member) }
-                    rect = CGRect(x: 102, y: -half, width: 0, height: 0)
-                }
+                // Where the rectangle of a composite without an outline lies is not established.
+                guard rect != .zero else { nashiUnimplemented(member) }
+                let ascender = tableValue(font.face.typographicAscender, member)
+                rect = CGRect(x: ascender - rect.maxY, y: rect.minX - half, width: rect.height, height: rect.width)
             }
             rect = scaled(rect, by: font.scale)
         }

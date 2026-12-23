@@ -175,10 +175,10 @@ The target takes the choice that assumes least, or reaches `nashiUnimplemented`,
 - A copy with a non-nil descriptor: no descriptor can be made yet.
 - NaN and infinite sizes trap, as does a negative count. Buffers shorter than the count are outside the memory
   contract.
-- Vertical rectangle of a composite glyph without an outline in a face of another em than 2048 units:
-  `nashiUnimplemented`. In a face of 2048 units the target gives x = 102 units as recorded in Liberation Sans. What
-  the 102 is stays unknown: both faces' `OS/2` strikeout size is 102, and a twentieth of the em is 102.4. A face with
-  such a glyph and another em or strikeout size would settle it; no test font is one.
+- Vertical rectangle of a composite glyph without an outline: `nashiUnimplemented`. U+00A0 and U+202F of
+  Liberation Sans record x = 102 font units and y = minus half the advance in both faces. No rule here gives the 102
+  from the file: both faces' `OS/2` strikeout size is 102 and a twentieth of their em is 102.4, and no test face has
+  such a glyph with another strikeout size or em, which is what would settle it.
 - Vertical rectangle of an empty glyph of a face without `glyf` outlines: `nashiUnimplemented`.
 - A face with vertical metrics whose `vmtx` advance or vertical origin differs from its typographic height and
   ascender (BIZ UDGothic has them equal for the recorded glyphs): the target takes `vmtx` for the advance and the
@@ -207,10 +207,11 @@ Public probes of `CoreText/FontMetrics`; `s` as above.
   no fallback. A surrogate pair is one character: U+2000B in BIZ gives its glyph, then 0, and true; U+1F600 gives
   0, 0 and false. A decomposed accent gives two glyphs (`lookup_latin_letters`, `lookup_missing_between_present`,
   `lookup_surrogate_pair`, `lookup_lone_surrogates`, `lookup_decomposed_accent`).
-- U10: U+0009, U+000A and U+000D, unmapped in both files, give the space glyph and true; the unmapped U+0000,
-  U+000B, U+000C, U+001F, U+007F and U+0085 give 0 and false; U+200B and U+00AD give the `cmap` glyph, or 0 and
-  false where there is none (`lookup_controls_and_invisibles`). U12: count 0 is true and writes nothing
-  (`lookup_zero_count`).
+- U10: of the controls U+0000 to U+001F and U+007F to U+009F, all unmapped in both files, U+0009, U+000A and
+  U+000D give the space glyph and true and every other gives 0 and false. U+2028 and U+2029, unmapped too, give the
+  space glyph and true. Other characters, U+00A0, U+00AD and U+200B among them, give the `cmap` glyph, or 0 and
+  false where there is none
+  (`lookup_controls_and_invisibles`). U12: count 0 is true and writes nothing (`lookup_zero_count`).
 - U13, E3: `hmtx` times `s`, no kerning or rounding, the sum with or without the array
   (`advances_liberation_regular`, `advances_japanese`, `advances_without_array`, `advances_zero_count`).
 - U14: `default` equals `horizontal` (`default_against_horizontal`). With `vertical` the advance is in the width:
@@ -230,8 +231,8 @@ Public probes of `CoreText/FontMetrics`; `s` as above.
   glyphs, have zero size at (102, -h) in font units with `vertical`, for advances 569 and 410 in both faces, and the
   zero rectangle with `default`. Every empty glyph's `vertical` advance is its horizontal one
   (`empty_glyph_units_liberation_regular`, `empty_glyph_units_liberation_bold`, `empty_glyph_units_japanese`).
-  U+00E9 of Liberation Sans, a composite with an outline, is placed like a simple glyph; with glyph 36, in either
-  order, U+00A0 leaves the letter's rectangle as the overall one (`empty_glyph_units_liberation_regular`).
+  U+00E9 of Liberation Sans, a composite with an outline, is placed like a simple glyph. With glyph 36 or 74, in
+  either order, U+00A0 leaves the letter's rectangle as the overall one (`empty_glyph_units_liberation_regular`).
 - U19: a glyph number at or beyond the glyph count has zero advance and the zero rectangle, not the null one
   (`advance_of_glyph_at_count`, `advance_of_glyph_largest_number`, `rect_of_glyph_at_count`,
   `rect_of_glyph_largest_number`), with `vertical` too (`vertical_glyph_numbers_beyond_count`).
@@ -239,4 +240,5 @@ Public probes of `CoreText/FontMetrics`; `s` as above.
   face and size (`copy_with_new_sizes`, `copy_with_zero_size`, `copy_equality`).
 - U21: `default` 0, `horizontal` 1, `vertical` 2, the deprecated constants the same, and `init(rawValue:)` gives a
   value for 0 to 3 and `UInt32.max` (`orientation_raw_values`, `orientation_deprecated_constant_values`,
-  `orientation_from_raw_value`).
+  `orientation_from_raw_value`). The type is therefore an open C enum, imported with
+  the three cases [orient].
