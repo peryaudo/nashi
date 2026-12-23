@@ -44,4 +44,27 @@ func probe_UIKit_LayoutConstraints_update_constraints_if_needed(_ r: Recorder) {
     parent.updateConstraintsIfNeeded()
     r.record("ran", log.entries)
     r.record("needs", child.needsUpdateConstraints())
+    let window = UIWindow(frame: CGRect(x: 0, y: 0, width: 300, height: 300))
+    defer { window.isHidden = true }
+    window.isHidden = false
+    let outer = PassView(frame: CGRect(x: 0, y: 0, width: 100, height: 100))
+    let inner = PassView(frame: CGRect(x: 0, y: 0, width: 20, height: 20))
+    outer.label = "parent"
+    inner.label = "child"
+    outer.log = log
+    inner.log = log
+    outer.addSubview(inner)
+    window.addSubview(outer)
+    window.layoutIfNeeded()
+    ProbeRunLoop.run(for: 0.06)
+    r.record("windowSettledNeeds", [outer.needsUpdateConstraints(), inner.needsUpdateConstraints()])
+    log.entries.removeAll()
+    outer.updateConstraintsIfNeeded()
+    r.record("windowClean", log.entries)
+    log.entries.removeAll()
+    inner.setNeedsUpdateConstraints()
+    r.record("windowRequested", [outer.needsUpdateConstraints(), inner.needsUpdateConstraints()])
+    outer.updateConstraintsIfNeeded()
+    r.record("windowRan", log.entries)
+    r.record("windowNeedsAfter", [outer.needsUpdateConstraints(), inner.needsUpdateConstraints()])
 }

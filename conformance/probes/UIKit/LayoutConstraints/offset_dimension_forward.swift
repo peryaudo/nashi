@@ -42,6 +42,11 @@ private func summary(_ c: NSLayoutConstraint, _ names: [(String, AnyObject)]) ->
 }
 
 @MainActor
+private func holders(_ c: NSLayoutConstraint, _ views: [(String, UIView)]) -> [String] {
+    return views.filter { pair in pair.1.constraints.contains { $0 === c } }.map { $0.0 }
+}
+
+@MainActor
 func probe_UIKit_LayoutConstraints_offset_dimension_forward(_ r: Recorder) {
     let root = stage(400, 600)
     let a = box(root)
@@ -61,4 +66,21 @@ func probe_UIKit_LayoutConstraints_offset_dimension_forward(_ r: Recorder) {
     let names: [(String, AnyObject)] = [("a", a), ("b", b), ("c", c), ("root", root)]
     r.record("widthData", summary(width, names))
     r.record("heightData", summary(height, names))
+    let views: [(String, UIView)] = [("root", root), ("a", a), ("b", b), ("c", c)]
+    r.record("widthHolder", holders(width, views))
+    r.record("heightHolder", holders(height, views))
+    let group = box(root)
+    pin(group, root, 0, 300, 200, 100)
+    let first = box(group)
+    let second = box(group)
+    pin(first, group, 0, 0, 40, 50)
+    pin(second, group, 80, 0, 40, 50)
+    let between = first.rightAnchor.anchorWithOffset(to: second.leftAnchor).constraint(equalToConstant: 40)
+    between.isActive = true
+    let outside = c.widthAnchor.constraint(lessThanOrEqualTo: first.rightAnchor.anchorWithOffset(to: second.leftAnchor),
+                                           multiplier: 1)
+    outside.isActive = true
+    let nested: [(String, UIView)] = [("root", root), ("group", group), ("first", first), ("second", second), ("c", c)]
+    r.record("nestedConstantHolder", holders(between, nested))
+    r.record("nestedPairHolder", holders(outside, nested))
 }

@@ -36,4 +36,23 @@ func probe_UIKit_LayoutConstraints_preserved_superview_margins(_ r: Recorder) {
     for child in children { child.layoutIfNeeded() }
     r.record("marginsSolved", children.map { values($0.layoutMargins) })
     r.record("guidesSolved", children.map { $0.layoutMarginsGuide.layoutFrame })
+    var owned: [UIView] = []
+    for own in [CGFloat(4), 15] {
+        let holder = stage(200, 200)
+        holder.layoutMargins = UIEdgeInsets(top: 20, left: 20, bottom: 20, right: 20)
+        let child = UIView(frame: CGRect(x: 10, y: 10, width: 180, height: 180))
+        child.layoutMargins = UIEdgeInsets(top: own, left: own, bottom: own, right: own)
+        child.preservesSuperviewLayoutMargins = true
+        holder.addSubview(child)
+        holder.setNeedsLayout()
+        child.setNeedsLayout()
+        holder.layoutIfNeeded()
+        child.layoutIfNeeded()
+        owned.append(child)
+        r.record("own\(Int(own))", values(child.layoutMargins))
+        r.record("ownGuide\(Int(own))", child.layoutMarginsGuide.layoutFrame)
+        child.setNeedsLayout()
+        child.layoutIfNeeded()
+        r.record("ownGuideSolved\(Int(own))", child.layoutMarginsGuide.layoutFrame)
+    }
 }

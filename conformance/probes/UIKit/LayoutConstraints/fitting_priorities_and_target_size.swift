@@ -62,4 +62,6 @@ func probe_UIKit_LayoutConstraints_fitting_priorities_and_target_size(_ r: Recor
     let around: [(UILayoutPriority, UILayoutPriority)] = [
         (UILayoutPriority(249), UILayoutPriority(251)), (UILayoutPriority(251), UILayoutPriority(249))]
     r.record("aroundPreference", around.map { fit(wish, $0.0, $0.1) })
+    let oneArgument = container.systemLayoutSizeFitting(wish)
+    r.record("oneArgumentPreferred", [Double(oneArgument.width), Double(oneArgument.height)])
 }
