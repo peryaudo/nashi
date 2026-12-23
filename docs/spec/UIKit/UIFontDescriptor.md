@@ -198,6 +198,16 @@ Also asked and not yet answered: a text style among user-given attributes, typed
 (`preferred_descriptor_nil_traits_unknown`); a cascade list with a character the face lacks
 (`attribute_cascade_list`); weight and symbolic traits given as typed values (`attributes_family_weight`).
 
+## Ended the process
+
+- `UIFont(descriptor:size:)`, class method on a descriptor made with `init(fontAttributes:)` of a family and a traits
+  dictionary whose `weight` is a `UIFont.Weight` itself, not its raw number (size 16, bold, the first asked). The
+  simulator threw `NSInvalidArgumentException` for an unrecognized selector on the boxed Swift value while CoreText
+  matched the traits. Precondition: a value under a trait key that does not bridge to `NSNumber`; only the bold weight
+  was seen. One step short, `attributes_family_weight` compares that descriptor with the raw-number one and makes no
+  font; the nearest inputs, the raw numbers, are in the same probe. A font from symbolic traits given as a
+  `SymbolicTraits` value is not asked, for the same reason.
+
 ## Choices of Nashi
 
 Not statements about Apple.
