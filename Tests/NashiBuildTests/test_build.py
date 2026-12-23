@@ -2892,7 +2892,7 @@ import CoreGraphics
             module_sources = REPOSITORY / "Sources/SwiftUI"
             compiled = subprocess.run(
                 [flags["swiftc"], "-target", flags["triple"], "-swift-version", "6",
-                 "-module-name", "SwiftUI", "-parse-as-library", *flags["swiftc_flags"],
+                 "-module-name", "SwiftUI", "-package-name", "NashiUI", "-parse-as-library", *flags["swiftc_flags"],
                  *(str(path) for path in sorted(module_sources.glob("*.swift")) if path.is_file()),
                  str(source), *flags["link_flags"],
                  "-o", str(executable)], capture_output=True, text=True, timeout=HANG_LIMIT)
