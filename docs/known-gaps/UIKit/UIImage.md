@@ -106,10 +106,12 @@ golden records the bytes of an `iCCP` chunk.
 | `encode_format_mask`, `_alpha_only` | `IHDR,iCCP,eXIf,pHYs,iDOT,IDAT,IDAT,IEND` | `IHDR,eXIf,pHYs,IDAT,IEND` |
 | `encode_format_wide_sixteen` | `IHDR,iCCP,cICP,eXIf,pHYs,iDOT,IDAT,IDAT,IEND` | `IHDR,cICP,eXIf,pHYs,IDAT,IEND` |
 
-- `jpeg_quality`, `jpeg_quality_negative_infinity`: at quality 0 the oracle records 933 bytes and
-  the target writes 793, and the decoded samples differ (first sample: oracle
-  (0.807843, 0.247059, 0.05098), target (0.992157, 0.129412, ...)). The scale over libjpeg's is
-  not established. The file's segments, sampling and densities agree.
+- `jpeg_quality`, `jpeg_quality_negative_infinity`: the quantization tables and sampling are the
+  oracle's (`Tests/JPEGTablesApp`), but at quality 0 three decoded components differ by up to 16/255
+  (blue of the fourth quadrant: oracle 0.478431, target 0.541176). `jpeg_quality` also records the
+  length: 933, 1067 and 1328 bytes at 0, 0.5 and 1, where the target writes 844, 962 and 1237. No
+  rule found explains either. The recorded frame header and densities agree; the other segments and
+  the coded data are not recorded.
 
 ### `UIImage.pngData()` of a CMYK image traps
 
@@ -127,10 +129,8 @@ against the oracle.
   and the chunk names. They record no chunk length and no bytes of `iDOT`, `iCCP` or `eXIf`, for
   any input (gray, mask, alpha only, wide 16 bits, RGBA) or a second size. `png_scale_density`
   records the `pHYs` values of an RGBA image of 40×24 at scales 1 and 2 only.
-- JPEG quantization: no golden records a `DQT` table. `jpeg_quality` records the length, frame
-  header, densities and decoded samples at qualities 0, 0.5 and 1 and at -1, 2 and NaN; 0.1,
-  0.25, 0.75 and 0.9 are not probed. The tables are what would establish the scale over
-  libjpeg's.
+- The JPEG file of `jpeg_quality`'s image at qualities 0, 0.5 and 1: each marker segment with its
+  length and bytes, and the bytes of the scan.
 - Encoded sample values: the `encode_format_*` goldens decode nothing. Unrecorded are the samples
   of a mask and of an alpha-only image at several values; of a float gray image holding values
   below 0, 0.25, 0.5, above 1 and NaN (the probe's bytes are all 64); and of CMYK images over

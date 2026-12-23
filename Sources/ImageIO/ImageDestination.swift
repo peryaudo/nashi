@@ -658,8 +658,8 @@ private func encodeJPEG(_ image: CGImage, _ metadata: ImageMetadata, _ propertie
     guard let segments = jpegSegments(metadata, properties, written, thumbnail: thumbnail) else { return nil }
     var quality = defaultQuality
     if let number = properties[kCGImageDestinationLossyCompressionQuality] as? NSNumber, !number.doubleValue.isNaN {
-        // U29 clamps to 0...1. The scale over libjpeg's is this library's own (memo, "Choices").
-        quality = Int((25 + 75 * min(max(number.doubleValue, 0), 1)).rounded())
+        // U29.
+        quality = min(max(number.doubleValue, 0), 1)
     }
     return jpegStream(pixels, quality: quality, progressive: segments.progressive, density: segments.density,
                       exif: segments.exif, iptc: segments.iptc)
@@ -691,11 +691,11 @@ private func transcodeJPEG(_ source: Data, _ metadata: ImageMetadata, _ properti
 }
 
 /// Runs a C encoder with `exif` and `iptc` held, and takes its output.
-private func withJPEGOptions(quality: Int = 0, progressive: Bool, density: (Int, Int), exif: [UInt8]?, iptc: [UInt8]?,
+private func withJPEGOptions(quality: Double = 0, progressive: Bool, density: (Int, Int), exif: [UInt8]?, iptc: [UInt8]?,
                              _ encode: (UnsafeMutablePointer<NashiJPEGOptions>, UnsafeMutablePointer<NashiEncoded>) -> Int32)
     -> [UInt8]? {
     var options = NashiJPEGOptions()
-    options.quality = Int32(quality)
+    options.quality = quality
     options.progressive = progressive ? 1 : 0
     options.density_x = UInt32(density.0)
     options.density_y = UInt32(density.1)
@@ -714,7 +714,8 @@ private func withJPEGOptions(quality: Int = 0, progressive: Bool, density: (Int,
     return Array(UnsafeBufferPointer(start: encoded.bytes, count: encoded.size))
 }
 
-private let defaultQuality = 90
+// The tables of a file written without a quality (Tests/JPEGTablesApp/recorded-launch.json).
+private let defaultQuality = 0.75
 
 private func background(_ properties: [AnyHashable: Any], colors: Int, maximum: Int) -> [Int] {
     // A color with an alpha below one is not a background (`jpeg_alpha_alpha`).
@@ -728,8 +729,8 @@ private func background(_ properties: [AnyHashable: Any], colors: Int, maximum: 
     return components.prefix(colors).map { Raster.scaled(Double($0), maximum) }
 }
 
-func jpegStream(_ pixels: Raster, quality: Int, progressive: Bool, density: (Int, Int),
-                exif: [UInt8]?, iptc: [UInt8]?, subsampled: Bool = false) -> [UInt8]? {
+func jpegStream(_ pixels: Raster, quality: Double, progressive: Bool, density: (Int, Int),
+                exif: [UInt8]?, iptc: [UInt8]?) -> [UInt8]? {
     var bytes: [UInt8] = []
     bytes.reserveCapacity(pixels.width * pixels.height * pixels.colors)
     for start in stride(from: 0, to: pixels.samples.count, by: pixels.colors + 1) {
@@ -741,7 +742,6 @@ func jpegStream(_ pixels: Raster, quality: Int, progressive: Bool, density: (Int
     }
     return withJPEGOptions(quality: quality, progressive: progressive, density: density, exif: exif,
                            iptc: iptc) { options, encoded in
-        options.pointee.subsampled = subsampled ? 1 : 0
         return (pixels.displayP3 ? displayP3Profile : []).withUnsafeBufferPointer { profile in
             options.pointee.icc = profile.baseAddress
             options.pointee.icc_size = profile.count

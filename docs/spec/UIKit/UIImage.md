@@ -539,8 +539,9 @@ scale (U49). `withTintColor` keeps the backing and records the tint, which image
 Encoding goes through ImageIO's writer. It writes one-bit gray at one bit, other gray at 8 or 16
 bits, 32-bit float gray as 16 bits, 16-bit Display P3 at 16 bits with `cICP`, and a mask as gray
 with alpha (U48); a PNG says 72 pixels per inch per unit of scale (U45), a JPEG the same number in
-JFIF (U45, U47), and both say the orientation in Exif (U43, U44). JPEG subsamples chroma below
-quality 1 (U47). Where no golden decides, the target clips float gray to 0...1 (NaN is 0), takes the
+JFIF (U45, U47), and both say the orientation in Exif (U43, U44). The JPEG tables and chroma
+sampling of a quality are ImageIO's
+([ImageDestination](../ImageIO/ImageDestination.md), "JPEG quality"). Where no golden decides, the target clips float gray to 0...1 (NaN is 0), takes the
 mask's samples as ImageIO's writer does (the sample is the coverage of black,
 [ImageDestination](../ImageIO/ImageDestination.md) U36), writes no density for a scale that is not
 finite, and leaves the orientation out for `up`. The chunk lists differ and a CMYK PNG traps (see

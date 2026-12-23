@@ -23,14 +23,13 @@
 ## On the Nashi target
 
 `ImageIO/ImageDestination` is in `conformance/TARGET_AREAS.txt`. The writer is
-`Sources/ImageIO/ImageDestination.swift`. 444 of the 453 public probes pass. The other 9 are these.
+`Sources/ImageIO/ImageDestination.swift`. 446 of the 453 public probes pass. The other 7 are these.
 
 ### Differences
 
 | Probe | Oracle | Target | Cause |
 |---|---|---|---|
-| `jpeg_quality_0_0`, `jpeg_quality_minus1_0` | green of the fourth sample 0.666667 | 0.654902 | The quantization behind a quality is libjpeg-turbo's; no golden records the oracle's tables. |
-| `jpeg_to_jpeg_quality` (0.1) | samples such as 0.356863, 0.305882 | 0.368627, 0.317647 | As above; up to 5/255. |
+| `jpeg_to_jpeg_quality` (0.1) | samples such as 0.819608, 0.305882 | 0.835294, 0.317647 | Not established. The tables and sampling are the oracle's (`Tests/JPEGTablesApp`); the coded data is libjpeg-turbo's, and the input is decoded and coded anew. Up to 5/255. |
 | `png_layout_p3` | drawn (195,46,111) | (196,47,111) | Drawing converts Display P3 to sRGB one step off (`CoreGraphics`). The written samples agree. |
 | `png_physical` | `ProfileName` Calibrated RGB Colorspace, drawn (215,37,78) | no name, (210,35,70) | The source applies no gamma or chromaticities of a PNG (`ImageIO/ImageSource`). |
 | `png_layout_mask` | `ProfileName` Generic Gray Gamma 2.2 Profile | none | `png_layout_gray_alpha`, the same layout, has no name; no golden says what the file holds. |
@@ -72,8 +71,9 @@ keys that no probe sets.
 
 Each needs a changed or new probe and an oracle answer. The item's goal admits neither.
 
-- JPEG quality 0, 0.1, 0.5, 1 and unset: the quantization tables (DQT) and sampling factors of the
-  written file, read by a marker parser in the probe. The goldens do not record them.
+- JPEG at quality 0.1 from a JPEG source, and at 0 from an image: the marker segments with their
+  lengths and the bytes of the scan. They would say why decoded samples differ under the same tables.
+- JPEG qualities 0.991 to 0.994: the tables and sampling, where all entries become 1.
 - PNG from an image mask and from a gray-alpha image: the chunk types and the bodies of `iCCP`,
   `gAMA` and `cHRM`. They would say why only the mask reads back a `ProfileName`.
 - PNG written with an Author and a Copyright text: the chunk types and the text chunk keywords. They

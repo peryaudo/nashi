@@ -314,6 +314,22 @@ the complete dictionaries, layouts and samples.
   applied after adding all three images. These records give 0.1 for each
   frame delay.
 
+### JPEG quality
+
+`Tests/JPEGTablesApp/recorded-launch.json` records the frame header and the `DQT` tables of the files
+that `CGImageDestination` and `UIImage.jpegData(compressionQuality:)` write, at every hundredth from
+0 to 1, at 0.001, 0.005, 0.015, 0.125, 0.495, 0.505, 0.995 and 0.999, and without a quality
+(ImageIO). The inputs are a 48 x 32 image of flat quadrants and, at some qualities, a 640 x 480 and a
+17 x 9 pattern, a 1 x 1 image and a gray image.
+
+- Each entry of the two tables at quality q is its entry at quality 0 divided by `1 + 32q^3`, rounded
+  to the nearest integer. This gives every recorded table below 0.995.
+- From 0 to 0.99 the frame is 4:2:0. At 0.995, 0.999 and 1 it is 4:4:4 and every entry is 1, which
+  the formula does not give.
+- Without a quality the file has the tables and sampling of 0.75.
+- The two interfaces agree at every quality, and the tables do not depend on the image. A gray image
+  has the first table only.
+
 ### Options
 
 - U29. `jpeg_quality_comparison` records increasing sizes for 0, 0.5, 1.
@@ -379,8 +395,9 @@ the complete dictionaries, layouts and samples.
 
 Nothing above decides these; each is the writer's own.
 
-- A JPEG is written without chroma subsampling. Quality q in 0...1 is libjpeg quality 25 + 75q; without
-  one, or for NaN, it is 90.
+- A JPEG quality that is NaN counts as none here (as 1 in `UIImage.jpegData`, UIImage memo U34). The
+  embedded thumbnail is written without a quality. A CMYK JPEG takes the first table for its four
+  components, without subsampling.
 - Resizing to a maximum pixel size takes the sample at the start of each new pixel; `png_max_1`
   records the first quadrant's color for a size of 1.
 - Every file gets Exif with the two dimensions, and ColorSpace 1 for sRGB and device RGB (U10, U36).
@@ -419,9 +436,12 @@ Nothing above decides these; each is the writer's own.
   their samples are written under the first frame's color space.
 - A loop count set between the first and the second image.
 - The sample depth of a 16-bit frame in a PNG sequence, which traps here.
-- The quantization tables (DQT) and sampling factors of a JPEG at qualities 0, 0.1, 0.5, 1 and
-  without one. The goldens do not give them, so why samples at quality 0 differ here by more than
-  2/255 (known gaps) is not settled.
+- JPEG qualities between 0.99 and 0.995: where the tables become all 1 and the subsampling ends.
+  Here that is at 0.995.
+- The tables of a CMYK JPEG and of an embedded thumbnail, at any quality.
+- The coded data of a JPEG: with the recorded tables and sampling, decoded samples at qualities 0 and
+  0.1 still differ by more than 2/255, and the oracle's file is longer (known gaps). The marker
+  segments with their lengths and the bytes of the scan would show what differs.
 - Adding from a source that has orientation and resolution with a null value for the whole TIFF,
   JFIF or Exif dictionary. U18 covers null for a property and for nested resolution keys only.
 - What a source's GPS, XMP and camera entries become in the written file.

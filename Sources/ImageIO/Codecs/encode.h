@@ -116,7 +116,8 @@ static inline int nashi_destination_png(const unsigned char *pixels, uint32_t wi
 }
 
 typedef struct {
-    int quality, progressive, subsampled; /* subsampled: libjpeg's default chroma */
+    double quality; /* 0...1 */
+    int progressive;
     unsigned density_x, density_y;
     const unsigned char *exif; /* the APP1 body, or NULL */
     size_t exif_size;
@@ -138,6 +139,42 @@ static inline void nashi_jpeg_encode_error(j_common_ptr jpeg) {
 static inline void nashi_jpeg_encode_message(j_common_ptr jpeg, int level) {
     (void)jpeg;
     (void)level;
+}
+
+/* The oracle's tables at quality 0 (luminance, chrominance), in natural order. Every entry at quality q
+ * is that entry over 1 + 32q^3, rounded; from 0.995 all are 1 and the chroma is not subsampled
+ * (Tests/JPEGTablesApp/recorded-launch.json). */
+static const unsigned char nashi_jpeg_tables[2][64] = {
+    { 28,  28,  28,  48,  68,  92, 116, 140,
+      28,  28,  28,  48,  68,  92, 116, 140,
+      28,  28,  48,  68,  92, 116, 140, 168,
+      48,  48,  68,  92, 116, 140, 168, 196,
+      68,  68,  92, 116, 140, 168, 196, 220,
+      92,  92, 116, 140, 168, 196, 220, 220,
+     116, 116, 140, 168, 196, 220, 220, 220,
+     140, 140, 168, 196, 220, 220, 220, 220},
+    { 34,  36,  56,  96, 230, 230, 230, 230,
+      36,  52,  52, 156, 230, 230, 230, 230,
+      56,  52, 128, 230, 230, 230, 230, 230,
+      96, 156, 230, 230, 230, 230, 230, 230,
+     230, 230, 230, 230, 230, 230, 230, 230,
+     230, 230, 230, 230, 230, 230, 230, 230,
+     230, 230, 230, 230, 230, 230, 230, 230,
+     230, 230, 230, 230, 230, 230, 230, 230},
+};
+
+static inline void nashi_jpeg_quality(struct jpeg_compress_struct *jpeg, double quality) {
+    int finest = quality >= 0.995;
+    double divisor = 1 + 32 * quality * quality * quality;
+    for (int t = 0; t < 2; ++t) {
+        unsigned table[64];
+        for (int i = 0; i < 64; ++i)
+            table[i] = finest ? 1 : (unsigned)(nashi_jpeg_tables[t][i] / divisor + 0.5);
+        jpeg_add_quant_table(jpeg, t, table, 100, TRUE); /* 100 percent: as given */
+    }
+    if (finest)
+        for (int c = 0; c < jpeg->num_components; ++c)
+            jpeg->comp_info[c].h_samp_factor = jpeg->comp_info[c].v_samp_factor = 1;
 }
 
 /* `components` is 1 (gray), 3 (RGB) or 4 (CMYK, stored inverted as Adobe's marker says). */
@@ -172,10 +209,7 @@ static inline int nashi_destination_jpeg(const unsigned char *pixels, uint32_t w
     jpeg->input_components = components;
     jpeg->in_color_space = components == 1 ? JCS_GRAYSCALE : components == 4 ? JCS_CMYK : JCS_RGB;
     jpeg_set_defaults(jpeg);
-    jpeg_set_quality(jpeg, options->quality, TRUE);
-    /* Full chroma: the colors on both sides of an edge stay apart. */
-    for (int c = 0; c < jpeg->num_components; ++c)
-        if (!options->subsampled) jpeg->comp_info[c].h_samp_factor = jpeg->comp_info[c].v_samp_factor = 1;
+    nashi_jpeg_quality(jpeg, options->quality);
     if (components != 4) {
         jpeg->JFIF_major_version = 1;
         jpeg->JFIF_minor_version = 1;

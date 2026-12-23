@@ -88,8 +88,7 @@ package func nashiPNGData(_ image: CGImage, orientation: Int, scale: CGFloat) ->
 }
 
 // JPEG has no alpha; transparency is composited over white (U34). Quality is
-// clamped to 0...1, with NaN as 1 (U34), and maps linearly onto libjpeg's scale;
-// below 1 the chroma is subsampled (U47).
+// clamped to 0...1, with NaN as 1 (U34).
 package func nashiJPEGData(_ image: CGImage, quality: CGFloat, orientation: Int, scale: CGFloat) -> Data? {
     // An extended-range color image has not been observed.
     if image.bitmapInfo.contains(.floatComponents) && image.bitsPerComponent != 32 { return nil }
@@ -103,7 +102,6 @@ package func nashiJPEGData(_ image: CGImage, quality: CGFloat, orientation: Int,
                          srgb: raster.colors == 3 && !raster.displayP3)
     guard let segments = jpegSegments(ImageMetadata(properties), properties, exif, thumbnail: nil) else { return nil }
     let unit = quality.isNaN ? 1 : min(1, max(0, Double(quality)))
-    return jpegStream(raster, quality: Int(max(1, (unit * 100).rounded())), progressive: false,
-                      density: segments.density, exif: segments.exif, iptc: segments.iptc,
-                      subsampled: unit < 1).map { Data($0) }
+    return jpegStream(raster, quality: unit, progressive: false,
+                      density: segments.density, exif: segments.exif, iptc: segments.iptc).map { Data($0) }
 }
