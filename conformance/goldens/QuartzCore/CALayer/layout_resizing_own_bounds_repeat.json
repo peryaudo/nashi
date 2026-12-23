@@ -1,0 +1,28 @@
+{
+  "probe": "QuartzCore/CALayer/layout_resizing_own_bounds_repeat",
+  "records": [
+    {
+      "key": "firstCalls",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "firstNeedsLayout",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "secondCalls",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "secondNeedsLayout",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "80106c6540e8abeab3fbefcf9fd27c9a05dc5aef325ae5e1658e39f8568095af"
+}

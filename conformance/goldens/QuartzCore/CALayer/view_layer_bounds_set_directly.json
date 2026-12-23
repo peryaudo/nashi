@@ -1,0 +1,23 @@
+{
+  "probe": "QuartzCore/CALayer/view_layer_bounds_set_directly",
+  "records": [
+    {
+      "key": "needsLayout",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "beforeFlush",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "afterFlush",
+      "kind": "value",
+      "value": 1
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a2a57d358d226a5b6ee5d905a6cdb1a416d662894b6dcefba5f432e1f6a12b6e"
+}

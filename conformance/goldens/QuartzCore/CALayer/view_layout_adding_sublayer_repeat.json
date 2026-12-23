@@ -1,0 +1,28 @@
+{
+  "probe": "QuartzCore/CALayer/view_layout_adding_sublayer_repeat",
+  "records": [
+    {
+      "key": "firstCalls",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "firstNeedsLayout",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "secondCalls",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "secondNeedsLayout",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "247b7f8c350fb52ddd2111303c0ef23e5c1fcdede946d2bebef4e5b6f4763786"
+}

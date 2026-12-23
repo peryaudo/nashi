@@ -1,0 +1,28 @@
+{
+  "probe": "QuartzCore/CALayer/layout_adding_own_sublayer_repeat",
+  "records": [
+    {
+      "key": "firstCalls",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "firstNeedsLayout",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "secondCalls",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "secondNeedsLayout",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "9e1708832c9bc5a6f11bdf0fe70b82ff3d2586edb1d2d8d130f78f7ea47cc917"
+}
