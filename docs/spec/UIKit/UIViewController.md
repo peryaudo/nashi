@@ -242,6 +242,9 @@ the question stays there as the description of its probe. In a log, "A > B" mean
   after waiting for completion with a 0.94-second bound (`completed` is false).
   Both companion probes, `present_animated_then_dismiss_immediate` and `present_immediate_then_dismiss_animated`, record completed
   dismissal, cleared references, and the full appearance and disappearance order, with the corresponding animated arguments.
+  With both calls animated, the app recording `Tests/PresentThenDismissApp/recorded-launch.json` shows the order to the end: the
+  whole presentation with its completion, then B `viewWillDisappear`, A `viewWillAppear`, `viewIsAppearing`, `viewDidAppear`,
+  B `viewDidDisappear`, completion, with both references cleared afterwards.
 - P20. Dismissal with children M of B and K of A: B, M `viewWillDisappear` > A, K `viewWillAppear` > K, then A, `viewIsAppearing` > A, K
   `viewDidAppear` > B, M `viewDidDisappear` (`presentation_children`).
 - P22. Presented again, B keeps its view and gets no second loading, safe-area or layout callback (`representation`).
@@ -864,16 +867,9 @@ the oracle records and what the target gives for the probes that exist.
   the root and window insets and frames of I2's sweeps at those origins and heights.
 - D7 for a view that enters a visible window: both probes of C11 run without one. Inputs: the same two forms with the other
   controller's view in a visible window, each as a dangerous probe.
-- The two-animation immediate pair runs past the 0.94-second completion bound on the oracle even with completion-driven root setup.
-  The one-animated-leg companion probes record the complete dismissal. The last callbacks and completion with both legs animated
-  remain unmeasured. The two-animation sequence has failed to complete in
-  both the 0.88-second and the 0.94-second observation windows. The
-  latter already uses 0.97 seconds of bounded run-loop time including
-  initial appearance. Raising the bound further would leave insufficient
-  time for setup, teardown and recording under R19. The completed
-  single-animation pairs are the available observations for the two
-  corresponding callback sequences.
-  `Tests/PresentThenDismissApp` makes the two calls in an app and logs the callbacks through the dismissal's completion.
+- How long the two-animation immediate pair takes is unmeasured: `present_then_dismiss_animated` reaches its 0.94-second
+  completion bound before the dismissal is over, and R19 leaves no room for a longer one. Its callback order is recorded under
+  P19.
 - A18 does not measure insertion during an animated modal appearance or manual appearance. Use the same markers and
   callback records as A18 with those inputs.
 - The detached manual-layout inset in A11 was observed for a zero-sized outer view. Other detached view sizes and additional insets

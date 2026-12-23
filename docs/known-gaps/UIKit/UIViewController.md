@@ -14,21 +14,20 @@ An entry named here has no specified behavior: it is inventory.
 - `transition(from:to:duration:options:animations:completion:)` between children.
 - `providesPresentationContextTransitionStyle`, `restoresFocusAfterTransition`.
 - Interactive dismissal of a sheet.
-- An animated dismissal directly after an animated presentation: see the next section.
+- How long the animated dismissal after an animated presentation takes: see the next section.
 
 ## Probes that may fail on the target
 
 Two kinds of probe stay unchanged with their goldens. "Target" below is what the implementer's last run of the area's probes
 reported (see "Target diagnostics"); a later judge's output replaces it.
 
-1. An animated dismissal requested directly after an animated presentation: `present_then_dismiss_animated`. The probe
-   cannot show the end of the sequence within its time limit. `Tests/PresentThenDismissApp` makes the same calls in an app,
-   which has no such limit; until its oracle recording is in the tree the order after the probe's last event is not verified.
-   - Oracle: the whole presentation with its completion, then B `viewWillDisappear`, A `viewWillAppear`, A `viewIsAppearing`, where
-     the log ends. `completed` and `clear` are false: the dismissal was not over when the probe's 0.94-second bound was reached.
-     With the root's setup the run-loop time is 0.97 seconds, so the one second a probe may last leaves no room for a longer wait.
-   - Target: the probe fails. The target ends both animations at once, so `completed` and `clear` are true and its log has 22 events
-     rather than the oracle's 19. The order after that point with both calls animated is not verified by any golden.
+1. An animated dismissal requested directly after an animated presentation: `present_then_dismiss_animated`. It is kept
+   because the oracle cannot show the end of the sequence within the probe's time limit: the bound is already at 0.94 seconds.
+   The order of the callbacks to the end is recorded by an app making the same calls (`Tests/PresentThenDismissApp`), and the
+   target logs the same. What fails is the timing.
+   - Probe on the oracle: the log ends at A `viewIsAppearing` of the dismissal, and `completed` and `clear` are false.
+   - Target: the probe fails. The target ends both animations at once, so `completed` and `clear` are true and its log has 22
+     events rather than the probe's 19. How long the transitions take is not specified (see "Transitions").
    - `present_animated_then_dismiss_immediate` and `present_immediate_then_dismiss_animated`, each with one animated call, have
      complete goldens and pass.
 2. Non-finite insets or frames: the twelve `additional_{top,left,bottom,right}_{nan,positive_infinity,negative_infinity}` probes.
@@ -42,16 +41,14 @@ The probe set of `UIKit/UIViewControllerWindowInsets` is closed (PROMPT.md §7.6
 safe-area points are about `UIView.safeAreaInsets` of the root and the window, with both frames and bounds recorded; for them
 the target follows the rule under I2 of the memo, which no recording confirms at these inputs.
 
-1. The end of an animated dismissal requested directly after an animated presentation, until the recording of
-   `Tests/PresentThenDismissApp` is in the tree. Entry 1 above stays.
-2. Fractional sizes at width 300, x 40, y 100: heights 479.25, 479.5 and 479.75 (the root's top threshold) and 774.25 and 774.5
+1. Fractional sizes at width 300, x 40, y 100: heights 479.25, 479.5 and 479.75 (the root's top threshold) and 774.25 and 774.5
    (the window's top change at the bottom of the screen).
-3. Short windows over the top strip at width 300, x 40: initial y 0, 20 and 40 with heights 40, 100, 200, 400 and 479, each
+2. Short windows over the top strip at width 300, x 40: initial y 0, 20 and 40 with heights 40, 100, 200, 400 and 479, each
    moved to y 300 without resizing and then resized by 1 point there. It is open whether an origin-only move keeps the root's
    insets at these sizes and what the resize gives.
-4. Windows reaching past the bottom of the screen at width 300, x 40: y 700 and 800 with heights 40, 200, 300, 479 and 480,
+3. Windows reaching past the bottom of the screen at width 300, x 40: y 700 and 800 with heights 40, 200, 300, 479 and 480,
    and y 500 with heights 479, 480 and 600.
-5. The root's height threshold at other widths: widths 100 and 402, y 100, heights 479 and 480.
+4. The root's height threshold at other widths: widths 100 and 402, y 100, heights 479 and 480.
 
 ## Dimmed tint
 

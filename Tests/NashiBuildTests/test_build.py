@@ -2748,6 +2748,18 @@ import CoreGraphics
             self.assertEqual([line for line in log.splitlines() if line.startswith("NASHI_LAUNCH: ")],
                              ["NASHI_LAUNCH: " + line for line in recording["lines"]])
 
+    def test_animated_present_then_dismiss_logs_the_recorded_order(self):
+        with tempfile.TemporaryDirectory(prefix="nashi-present-dismiss-") as scratch:
+            source = Path(scratch) / "src"
+            shutil.copytree(REPOSITORY / "Tests/PresentThenDismissApp/src", source,
+                            ignore=shutil.ignore_patterns(".build"))
+            result = subprocess.run(
+                [REPOSITORY / "tools/app-launch-log", source,
+                 REPOSITORY / "Tests/PresentThenDismissApp/recorded-launch.json",
+                 "--target-log", Path(scratch) / "target.log"],
+                capture_output=True, text=True, timeout=400)
+            self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+
     def test_resource_compiler_rejects_unsupported_color_variants(self):
         compile_resources = runpy.run_path(str(REPOSITORY / "nashi"))["compile_resources"]
         color = {"color-space": "srgb", "components": {"red": "0", "green": "0", "blue": "0", "alpha": "1"}}
