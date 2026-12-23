@@ -15,9 +15,19 @@
       "key": "registeredAgain",
       "kind": "value",
       "value": 1
+    },
+    {
+      "key": "namesUnregisteredCount",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "namesUnregistered",
+      "kind": "value",
+      "value": ["BIZUDGothic-Regular", "BIZUDGothic-Bold"]
     }
   ],
   "schema": 1,
   "screenshots": [],
-  "source_sha256": "693bd0c886799aea67ceb4a2c7f68b3e7b9f7238d248066ef3f4bbd85bc996ff"
+  "source_sha256": "4f3e15b404552852fc3fe61967c047d43061520004362e9278af62f0e608ebb5"
 }

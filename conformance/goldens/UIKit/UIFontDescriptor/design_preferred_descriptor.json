@@ -82,9 +82,425 @@
       "key": "monospaced_serif",
       "kind": "value",
       "value": false
+    },
+    {
+      "key": "extraLargeTitle_default",
+      "kind": "value",
+      "value": {
+        "pointSize": 36.0,
+        "symbolicTraits": 0.0
+      }
+    },
+    {
+      "key": "extraLargeTitle_rounded",
+      "kind": "value",
+      "value": {
+        "pointSize": 36.0,
+        "symbolicTraits": 0.0
+      }
+    },
+    {
+      "key": "extraLargeTitle_monospaced",
+      "kind": "value",
+      "value": {
+        "pointSize": 36.0,
+        "symbolicTraits": 0.0
+      }
+    },
+    {
+      "key": "extraLargeTitle_serif",
+      "kind": "value",
+      "value": {
+        "pointSize": 36.0,
+        "symbolicTraits": 0.0
+      }
+    },
+    {
+      "key": "extraLargeTitle2_default",
+      "kind": "value",
+      "value": {
+        "pointSize": 28.0,
+        "symbolicTraits": 0.0
+      }
+    },
+    {
+      "key": "extraLargeTitle2_rounded",
+      "kind": "value",
+      "value": {
+        "pointSize": 28.0,
+        "symbolicTraits": 0.0
+      }
+    },
+    {
+      "key": "extraLargeTitle2_monospaced",
+      "kind": "value",
+      "value": {
+        "pointSize": 28.0,
+        "symbolicTraits": 0.0
+      }
+    },
+    {
+      "key": "extraLargeTitle2_serif",
+      "kind": "value",
+      "value": {
+        "pointSize": 28.0,
+        "symbolicTraits": 0.0
+      }
+    },
+    {
+      "key": "largeTitle_default",
+      "kind": "value",
+      "value": {
+        "pointSize": 34.0,
+        "symbolicTraits": 0.0
+      }
+    },
+    {
+      "key": "largeTitle_rounded",
+      "kind": "value",
+      "value": {
+        "pointSize": 34.0,
+        "symbolicTraits": 0.0
+      }
+    },
+    {
+      "key": "largeTitle_monospaced",
+      "kind": "value",
+      "value": {
+        "pointSize": 34.0,
+        "symbolicTraits": 0.0
+      }
+    },
+    {
+      "key": "largeTitle_serif",
+      "kind": "value",
+      "value": {
+        "pointSize": 34.0,
+        "symbolicTraits": 0.0
+      }
+    },
+    {
+      "key": "title1_default",
+      "kind": "value",
+      "value": {
+        "pointSize": 28.0,
+        "symbolicTraits": 0.0
+      }
+    },
+    {
+      "key": "title1_rounded",
+      "kind": "value",
+      "value": {
+        "pointSize": 28.0,
+        "symbolicTraits": 0.0
+      }
+    },
+    {
+      "key": "title1_monospaced",
+      "kind": "value",
+      "value": {
+        "pointSize": 28.0,
+        "symbolicTraits": 0.0
+      }
+    },
+    {
+      "key": "title1_serif",
+      "kind": "value",
+      "value": {
+        "pointSize": 28.0,
+        "symbolicTraits": 0.0
+      }
+    },
+    {
+      "key": "title2_default",
+      "kind": "value",
+      "value": {
+        "pointSize": 22.0,
+        "symbolicTraits": 0.0
+      }
+    },
+    {
+      "key": "title2_rounded",
+      "kind": "value",
+      "value": {
+        "pointSize": 22.0,
+        "symbolicTraits": 0.0
+      }
+    },
+    {
+      "key": "title2_monospaced",
+      "kind": "value",
+      "value": {
+        "pointSize": 22.0,
+        "symbolicTraits": 0.0
+      }
+    },
+    {
+      "key": "title2_serif",
+      "kind": "value",
+      "value": {
+        "pointSize": 22.0,
+        "symbolicTraits": 0.0
+      }
+    },
+    {
+      "key": "title3_default",
+      "kind": "value",
+      "value": {
+        "pointSize": 20.0,
+        "symbolicTraits": 0.0
+      }
+    },
+    {
+      "key": "title3_rounded",
+      "kind": "value",
+      "value": {
+        "pointSize": 20.0,
+        "symbolicTraits": 0.0
+      }
+    },
+    {
+      "key": "title3_monospaced",
+      "kind": "value",
+      "value": {
+        "pointSize": 20.0,
+        "symbolicTraits": 0.0
+      }
+    },
+    {
+      "key": "title3_serif",
+      "kind": "value",
+      "value": {
+        "pointSize": 20.0,
+        "symbolicTraits": 0.0
+      }
+    },
+    {
+      "key": "headline_default",
+      "kind": "value",
+      "value": {
+        "pointSize": 17.0,
+        "symbolicTraits": 0.0
+      }
+    },
+    {
+      "key": "headline_rounded",
+      "kind": "value",
+      "value": {
+        "pointSize": 17.0,
+        "symbolicTraits": 0.0
+      }
+    },
+    {
+      "key": "headline_monospaced",
+      "kind": "value",
+      "value": {
+        "pointSize": 17.0,
+        "symbolicTraits": 0.0
+      }
+    },
+    {
+      "key": "headline_serif",
+      "kind": "value",
+      "value": {
+        "pointSize": 17.0,
+        "symbolicTraits": 0.0
+      }
+    },
+    {
+      "key": "body_default",
+      "kind": "value",
+      "value": {
+        "pointSize": 17.0,
+        "symbolicTraits": 0.0
+      }
+    },
+    {
+      "key": "body_rounded",
+      "kind": "value",
+      "value": {
+        "pointSize": 17.0,
+        "symbolicTraits": 0.0
+      }
+    },
+    {
+      "key": "body_monospaced",
+      "kind": "value",
+      "value": {
+        "pointSize": 17.0,
+        "symbolicTraits": 0.0
+      }
+    },
+    {
+      "key": "body_serif",
+      "kind": "value",
+      "value": {
+        "pointSize": 17.0,
+        "symbolicTraits": 0.0
+      }
+    },
+    {
+      "key": "callout_default",
+      "kind": "value",
+      "value": {
+        "pointSize": 16.0,
+        "symbolicTraits": 0.0
+      }
+    },
+    {
+      "key": "callout_rounded",
+      "kind": "value",
+      "value": {
+        "pointSize": 16.0,
+        "symbolicTraits": 0.0
+      }
+    },
+    {
+      "key": "callout_monospaced",
+      "kind": "value",
+      "value": {
+        "pointSize": 16.0,
+        "symbolicTraits": 0.0
+      }
+    },
+    {
+      "key": "callout_serif",
+      "kind": "value",
+      "value": {
+        "pointSize": 16.0,
+        "symbolicTraits": 0.0
+      }
+    },
+    {
+      "key": "subheadline_default",
+      "kind": "value",
+      "value": {
+        "pointSize": 15.0,
+        "symbolicTraits": 0.0
+      }
+    },
+    {
+      "key": "subheadline_rounded",
+      "kind": "value",
+      "value": {
+        "pointSize": 15.0,
+        "symbolicTraits": 0.0
+      }
+    },
+    {
+      "key": "subheadline_monospaced",
+      "kind": "value",
+      "value": {
+        "pointSize": 15.0,
+        "symbolicTraits": 0.0
+      }
+    },
+    {
+      "key": "subheadline_serif",
+      "kind": "value",
+      "value": {
+        "pointSize": 15.0,
+        "symbolicTraits": 0.0
+      }
+    },
+    {
+      "key": "footnote_default",
+      "kind": "value",
+      "value": {
+        "pointSize": 13.0,
+        "symbolicTraits": 0.0
+      }
+    },
+    {
+      "key": "footnote_rounded",
+      "kind": "value",
+      "value": {
+        "pointSize": 13.0,
+        "symbolicTraits": 0.0
+      }
+    },
+    {
+      "key": "footnote_monospaced",
+      "kind": "value",
+      "value": {
+        "pointSize": 13.0,
+        "symbolicTraits": 0.0
+      }
+    },
+    {
+      "key": "footnote_serif",
+      "kind": "value",
+      "value": {
+        "pointSize": 13.0,
+        "symbolicTraits": 0.0
+      }
+    },
+    {
+      "key": "caption1_default",
+      "kind": "value",
+      "value": {
+        "pointSize": 12.0,
+        "symbolicTraits": 0.0
+      }
+    },
+    {
+      "key": "caption1_rounded",
+      "kind": "value",
+      "value": {
+        "pointSize": 12.0,
+        "symbolicTraits": 0.0
+      }
+    },
+    {
+      "key": "caption1_monospaced",
+      "kind": "value",
+      "value": {
+        "pointSize": 12.0,
+        "symbolicTraits": 0.0
+      }
+    },
+    {
+      "key": "caption1_serif",
+      "kind": "value",
+      "value": {
+        "pointSize": 12.0,
+        "symbolicTraits": 0.0
+      }
+    },
+    {
+      "key": "caption2_default",
+      "kind": "value",
+      "value": {
+        "pointSize": 11.0,
+        "symbolicTraits": 0.0
+      }
+    },
+    {
+      "key": "caption2_rounded",
+      "kind": "value",
+      "value": {
+        "pointSize": 11.0,
+        "symbolicTraits": 0.0
+      }
+    },
+    {
+      "key": "caption2_monospaced",
+      "kind": "value",
+      "value": {
+        "pointSize": 11.0,
+        "symbolicTraits": 0.0
+      }
+    },
+    {
+      "key": "caption2_serif",
+      "kind": "value",
+      "value": {
+        "pointSize": 11.0,
+        "symbolicTraits": 0.0
+      }
     }
   ],
   "schema": 1,
   "screenshots": [],
-  "source_sha256": "a93d2f6f9a5a1a7bb78a81cbc72aa863e6f97e4b7829efa995893463c89b31e6"
+  "source_sha256": "43dacd798bf9a3b53b690fc1d73e44d318605af2a4fb206b3eafa072d9d07682"
 }

@@ -82,9 +82,61 @@
       "key": "monospaced_serif",
       "kind": "value",
       "value": false
+    },
+    {
+      "key": "boldSystem_default",
+      "kind": "value",
+      "value": {
+        "pointSize": 23.0,
+        "symbolicTraits": 16386.0
+      }
+    },
+    {
+      "key": "boldSystem_defaultEqualsReceiver",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "boldSystem_rounded",
+      "kind": "value",
+      "value": {
+        "pointSize": 23.0,
+        "symbolicTraits": 16386.0
+      }
+    },
+    {
+      "key": "boldSystem_roundedEqualsReceiver",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "boldSystem_monospaced",
+      "kind": "value",
+      "value": {
+        "pointSize": 23.0,
+        "symbolicTraits": 16386.0
+      }
+    },
+    {
+      "key": "boldSystem_monospacedEqualsReceiver",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "boldSystem_serif",
+      "kind": "value",
+      "value": {
+        "pointSize": 23.0,
+        "symbolicTraits": 16386.0
+      }
+    },
+    {
+      "key": "boldSystem_serifEqualsReceiver",
+      "kind": "value",
+      "value": false
     }
   ],
   "schema": 1,
   "screenshots": [],
-  "source_sha256": "14196a9376e1984ab96aca1e0d1c2897a8baf29eef0402c5d0d444d7b452d2b9"
+  "source_sha256": "ef020010cdeb45f0d0b9585479e7531c1d53324fa3ec1206cf9680d79fa627f3"
 }

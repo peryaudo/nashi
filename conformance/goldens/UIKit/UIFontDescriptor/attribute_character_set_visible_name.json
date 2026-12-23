@@ -28,9 +28,54 @@
         "fontName": "other",
         "pointSize": 14.0
       }
+    },
+    {
+      "key": "characterSetAloneFont",
+      "kind": "value",
+      "value": "BIZUDGothic-Regular"
+    },
+    {
+      "key": "characterSetAloneTraits",
+      "kind": "value",
+      "value": 1024
+    },
+    {
+      "key": "characterSetAloneFontTraits",
+      "kind": "value",
+      "value": 1024
+    },
+    {
+      "key": "fullNameAloneFont",
+      "kind": "value",
+      "value": "BIZUDGothic-Regular"
+    },
+    {
+      "key": "fullNameAloneTraits",
+      "kind": "value",
+      "value": 1024
+    },
+    {
+      "key": "fullNameAloneFontTraits",
+      "kind": "value",
+      "value": 1024
+    },
+    {
+      "key": "otherNameAloneFont",
+      "kind": "value",
+      "value": "other"
+    },
+    {
+      "key": "otherNameAloneTraits",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "otherNameAloneFontTraits",
+      "kind": "value",
+      "value": 2147483648
     }
   ],
   "schema": 1,
   "screenshots": [],
-  "source_sha256": "291bf29509f19d2767b4369d627635fa95bdf39719823d591ac9803a9bc016d8"
+  "source_sha256": "0f8ab603f6fdf43cc8c3e381ba6cca09f0cdbff31e0347afc696de54acc76357"
 }
