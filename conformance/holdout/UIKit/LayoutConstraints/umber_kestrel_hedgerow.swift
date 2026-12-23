@@ -28,4 +28,7 @@ func probe_UIKit_LayoutConstraints_umber_kestrel_hedgerow(_ r: Recorder) {
     parent.layoutIfNeeded()
     r.record("on", values(child.layoutMargins))
     r.record("guide", child.layoutMarginsGuide.layoutFrame)
+    child.setNeedsLayout()
+    child.layoutIfNeeded()
+    r.record("guideSolved", child.layoutMarginsGuide.layoutFrame)
 }

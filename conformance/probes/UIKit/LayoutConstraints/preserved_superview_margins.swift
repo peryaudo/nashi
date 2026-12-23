@@ -30,4 +30,10 @@ func probe_UIKit_LayoutConstraints_preserved_superview_margins(_ r: Recorder) {
     r.record("margins", children.map { values($0.layoutMargins) })
     r.record("guides", children.map { $0.layoutMarginsGuide.layoutFrame })
     r.record("preserves", children.map { $0.preservesSuperviewLayoutMargins })
+    parent.setNeedsLayout()
+    for child in children { child.setNeedsLayout() }
+    parent.layoutIfNeeded()
+    for child in children { child.layoutIfNeeded() }
+    r.record("marginsSolved", children.map { values($0.layoutMargins) })
+    r.record("guidesSolved", children.map { $0.layoutMarginsGuide.layoutFrame })
 }

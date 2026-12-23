@@ -19,20 +19,35 @@ private func stage(_ width: CGFloat, _ height: CGFloat) -> UIView {
 
 @MainActor
 func probe_UIKit_LayoutConstraints_transformed_constrained_view(_ r: Recorder) {
-    let root = stage(300, 300)
-    let a = box(root)
-    let left = a.leftAnchor.constraint(equalTo: root.leftAnchor, constant: 40)
-    NSLayoutConstraint.activate([left,
-        a.topAnchor.constraint(equalTo: root.topAnchor, constant: 60),
-        a.widthAnchor.constraint(equalToConstant: 100),
-        a.heightAnchor.constraint(equalToConstant: 50)])
-    a.transform = CGAffineTransform(scaleX: 2, y: 3)
-    root.layoutIfNeeded()
-    r.record("frame", a.frame)
-    r.record("bounds", a.bounds)
-    r.record("center", a.center)
-    left.constant = 80
-    root.layoutIfNeeded()
-    r.record("movedFrame", a.frame)
-    r.record("movedCenter", a.center)
+    func scenario(_ key: String, _ window: UIWindow?) {
+        let root = stage(300, 300)
+        if let window {
+            root.frame.origin = CGPoint(x: 20, y: 200)
+            window.addSubview(root)
+        }
+        let a = box(root)
+        let left = a.leftAnchor.constraint(equalTo: root.leftAnchor, constant: 40)
+        NSLayoutConstraint.activate([left,
+            a.topAnchor.constraint(equalTo: root.topAnchor, constant: 60),
+            a.widthAnchor.constraint(equalToConstant: 100),
+            a.heightAnchor.constraint(equalToConstant: 50)])
+        a.transform = CGAffineTransform(scaleX: 2, y: 3)
+        root.layoutIfNeeded()
+        r.record(key + "frame", a.frame)
+        r.record(key + "bounds", a.bounds)
+        r.record(key + "center", a.center)
+        left.constant = 80
+        root.layoutIfNeeded()
+        r.record(key + "movedFrame", a.frame)
+        r.record(key + "movedCenter", a.center)
+        root.setNeedsLayout()
+        root.layoutIfNeeded()
+        r.record(key + "dirtiedFrame", a.frame)
+        r.record(key + "dirtiedCenter", a.center)
+    }
+    scenario("", nil)
+    let window = UIWindow(frame: CGRect(x: 0, y: 0, width: 400, height: 800))
+    defer { window.isHidden = true }
+    window.isHidden = false
+    scenario("window_", window)
 }

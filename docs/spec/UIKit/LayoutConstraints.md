@@ -4,7 +4,8 @@
 Spec memo for constraint-based layout: `NSLayoutConstraint` with its nested types, the layout anchors,
 `UILayoutGuide`, `UILayoutPriority`, and what the constraint members of `UIView` do. A baseline area:
 nothing under `Sources/`. Statements under "Documented behavior" are own-words summaries of the cited
-pages. **The oracle has not run for this area**: no statement here is an oracle answer.
+pages. Oracle answers are the goldens
+under `conformance/goldens/UIKit/LayoutConstraints/`; only "Observed" below states any of them.
 
 ## Sources
 
@@ -299,9 +300,19 @@ The probe's own `UIView` subclass returns a stored `intrinsicContentSize`; no sy
   expanded, and a target size with each fitting priority `required` or `fittingSizeLevel`; the view's frame
   afterwards; a container with no constraints.
 
-## Not probed
+## Observed
 
-No oracle answer exists for any point of this memo until goldens are cited here.
+- On a root in no window, after a first layout, a changed constant, priority, margin, intrinsic size or a
+  replaced constraint left the frames as they were at the next `layoutIfNeeded()` (goldens
+  `constant_change_timing`, `optional_priority_change`, `margin_change_moves_pinned_view`,
+  `invalidated_intrinsic_size`, `content_priority_change_after_layout`, `replacing_a_constraint`). The
+  probes of U15, U28, U35 and U36 therefore also record a pass forced by `setNeedsLayout()` and the same
+  steps on a root in a window; those records await the oracle.
+- Guides first read after a layout pass, with no later pass, had a zero `layoutFrame` (goldens
+  `margins_of_detached_views`, `detached_safe_area_guide_with_bounds_origin`). The probes of U27, U29 and
+  U31 therefore read again after a forced pass; those records await the oracle.
+
+## Not probed
 
 - Ambiguous and contradictory sets, `hasAmbiguousLayout`, `exerciseAmbiguityInLayout()`,
   `constraintsAffectingLayout(for:)`: left to a later area.

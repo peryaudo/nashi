@@ -22,4 +22,24 @@ func probe_UIKit_LayoutConstraints_detached_safe_area_guide_with_bounds_origin(_
     r.record("safe", view.safeAreaLayoutGuide.layoutFrame)
     r.record("margins", view.layoutMarginsGuide.layoutFrame)
     r.record("insets", values(view.safeAreaInsets))
+    view.setNeedsLayout()
+    view.layoutIfNeeded()
+    r.record("safeSolved", view.safeAreaLayoutGuide.layoutFrame)
+    r.record("marginsSolved", view.layoutMarginsGuide.layoutFrame)
+    var pinned: [UIView] = []
+    for guide in [view.safeAreaLayoutGuide, view.layoutMarginsGuide] {
+        let child = UIView()
+        child.translatesAutoresizingMaskIntoConstraints = false
+        view.addSubview(child)
+        NSLayoutConstraint.activate([
+            child.leftAnchor.constraint(equalTo: guide.leftAnchor),
+            child.topAnchor.constraint(equalTo: guide.topAnchor),
+            child.rightAnchor.constraint(equalTo: guide.rightAnchor),
+            child.bottomAnchor.constraint(equalTo: guide.bottomAnchor)])
+        pinned.append(child)
+    }
+    view.layoutIfNeeded()
+    r.record("pinned", pinned.map { $0.frame })
+    r.record("safeConstrained", view.safeAreaLayoutGuide.layoutFrame)
+    r.record("marginsConstrained", view.layoutMarginsGuide.layoutFrame)
 }

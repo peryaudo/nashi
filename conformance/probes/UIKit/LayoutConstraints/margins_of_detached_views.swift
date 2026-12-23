@@ -26,4 +26,10 @@ func probe_UIKit_LayoutConstraints_margins_of_detached_views(_ r: Recorder) {
     r.record("childGuide", child.layoutMarginsGuide.layoutFrame)
     r.record("preserves", view.preservesSuperviewLayoutMargins)
     r.record("insetsFromSafeArea", view.insetsLayoutMarginsFromSafeArea)
+    view.setNeedsLayout()
+    child.setNeedsLayout()
+    view.layoutIfNeeded()
+    child.layoutIfNeeded()
+    r.record("guideSolved", view.layoutMarginsGuide.layoutFrame)
+    r.record("childGuideSolved", child.layoutMarginsGuide.layoutFrame)
 }
