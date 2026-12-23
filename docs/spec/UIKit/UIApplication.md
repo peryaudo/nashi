@@ -3,7 +3,7 @@
 
 The application object and its delegate: the life cycle callbacks and notifications, opening URLs, the idle timer,
 background tasks, the connected scenes and sending actions. Statements under "Documented behavior" are own-words
-summaries of the cited pages. No golden of this area exists yet.
+summaries of the cited pages; "Oracle answers" states what the public probes recorded.
 
 Read this with `UIKit/AppLaunch` (entry point, sceneless launch, `State`, recorded launch logs), `UIKit/SceneLifecycle`
 (scene-based launch and interruption, `connectedScenes`) and `UIKit/TouchEvents` (`sendEvent(_:)`, `sendAction`,
@@ -140,60 +140,41 @@ Actions
   is D2 to D4.
 - Nothing suspends a process on the target and no background time runs out unasked.
 
-## Unspecified: confirm with a probe
+## Oracle answers
 
-Idle timer (the probe host is sceneless; put the value back afterwards)
+The questions U1 to U16 and what the goldens of the named probes (`UIKit/UIApplication/...`) record.
 
-- U1. `isIdleTimerDisabled` as found; after true, after false, after true twice then false once. Whether the last
-  assignment alone counts.
-
-Background tasks, in the foreground
-
-- U2. `UIBackgroundTaskIdentifier.invalid.rawValue`; `init(rawValue:)` for 0, 1, -1 and `Int.max` with `rawValue` read
-  back; equality and hash of equal and unequal raw values; whether `init(rawValue: n)` equals `invalid` for that n.
-- U3. The identifiers of two or three tasks begun in turn: whether they are `invalid`, whether they differ, whether each
-  raw value is greater than the one before, and by how much (record the differences, not the values).
-- U4. Whether a task begun after all others were ended gets an identifier used before.
-- U5. The same for `beginBackgroundTask(withName:)` with a name, an empty name and nil, and with a nil handler; whether
-  both methods draw from one sequence.
-- U6. Ending: `invalid`; an identifier already ended; one never given (`rawValue` 1000000 above the last). For each
-  whether the call returns or the process ends (each in a probe of its own).
-- U7. Whether the expiration handler has been called, and whether it is still retained, after `endBackgroundTask` and
-  a short run of the run loop (observe through a weak reference to a captured object).
-- U8. `backgroundTimeRemaining` in the foreground, with no task and with one: whether it is finite, and whether it
-  equals `Double.greatestFiniteMagnitude`.
-
-URLs
-
-- U9. `canOpenURL` for a made-up scheme that the host does not declare, the same scheme in capitals, a URL with no
-  scheme (a relative path), and `openSettingsURLString`. A declared scheme needs a host with
-  `LSApplicationQueriesSchemes`; the probe host is not one.
-- U10. `open` with the made-up scheme: the Bool passed to the completion; whether the completion has run when `open`
-  returns; whether it runs on the main thread; whether a block queued on the main queue just after `open` runs before
-  or after it.
-- U11. The same with a nil completion (returns or ends the process), with `universalLinksOnly: true` for the made-up
-  scheme, and for a URL with no scheme.
-- U12. The asynchronous form with the made-up scheme: the result.
-- U13. The text of `openSettingsURLString` and whether `URL(string:)` accepts it.
-
-Scenes
-
-- U14. `connectedScenes` read twice: same element (identity). `SceneLifecycle` Q7 has the count and kind.
-
-Sending actions
-
-- U15. `sendAction` called again from inside an action that `sendAction` delivered: the results of both calls and the
-  order of the two receivers' log entries.
+- U1. `isIdleTimerDisabled` is false as found and then holds the last assignment, also across turns of the run loop
+  (`idle_timer_as_found_then_true`, `idle_timer_set_false_again`, `idle_timer_last_assignment`,
+  `idle_timer_across_run_loop`).
+- U2. `invalid.rawValue` is 0; `init(rawValue:)` keeps any `Int`, equal raw values are equal and hash alike, and only 0
+  equals `invalid` among 0, 1, -1 and `Int.max` (`background_identifier_*`).
+- U3, U5. Tasks begun in turn, by either method and with any name, the same name twice included, get valid identifiers
+  each one greater than the one before (`background_task_sequence`, `..._shared_sequence`, `..._same_name_twice`,
+  `..._names`). One was begun off the main thread too (`..._begun_off_main`).
+- U4. A task begun after all others ended gets a greater identifier (`background_task_after_all_ended`).
+- U6. Ending `invalid`, an ended identifier or one never given returns (`background_task_end_invalid`, `..._twice`,
+  `..._never_given`).
+- U7. `endBackgroundTask` does not call the expiration handler and releases it (`background_task_handler_after_end`,
+  `..._release`).
+- U8. In the foreground `backgroundTimeRemaining` is `Double.greatestFiniteMagnitude`, with a task and without
+  (`background_time_without_task`, `..._with_task`).
+- U9. `canOpenURL` is false for the made-up scheme, in capitals too, and for a relative path, and true for
+  `openSettingsURLString` (`can_open_*`).
+- U10 to U12. `open` of the made-up scheme or of a relative path completes with false, also with `universalLinksOnly`
+  and in the asynchronous form. The completion runs on the main thread, not before `open` returns, and after a block
+  queued on the main queue just after `open`. A nil completion is accepted. No life cycle notification follows
+  (`open_*`); none follows a background task either (`background_task_posts_no_life_cycle`).
+- U13. `openSettingsURLString` is `app-settings:`, which `URL(string:)` takes with the scheme `app-settings`
+  (`settings_string_text`, `settings_string_url`).
+- U14. `connectedScenes` gives the same object each time (`connected_scenes_same_element`, `..._after_run_loop`).
+- U15. A `sendAction` from inside an action is delivered at once; both calls return true (`send_action_reentrant`).
+  A method returning false still counts as handled (`send_action_method_returning_false`).
+- U16. Each of the eight notification names is `UIApplication` followed by the member's name with a capital first
+  letter (`notification_names_background`, `notification_names_other`).
 
 A nil target and a target that does not implement the selector are answered by `TouchEvents` (Q11 and "Ended the
 process"): the latter ends the process.
-
-Life cycle notifications
-
-- U16. The `rawValue` of `didEnterBackgroundNotification`, `willEnterForegroundNotification`,
-  `willResignActiveNotification`, `willTerminateNotification`, `didBecomeActiveNotification`,
-  `didFinishLaunchingNotification`, `didReceiveMemoryWarningNotification` and
-  `significantTimeChangeNotification`.
 
 ## Not probed
 
@@ -210,6 +191,13 @@ itself shows only its own order. These need apps of Nashi's own whose launch is 
 - The return to the foreground, a memory warning and termination: the oracle's app-launch request has no way to cause
   them. Settles D3, D7 and D8.
 - `canOpenURL` for a declared scheme that no app handles: an app with `LSApplicationQueriesSchemes`.
+- The identifier of an app's first background task (the target counts from 1) and `canOpenURL` of the Settings string
+  with its scheme in capitals (the target compares schemes without case): a probe in a process of its own for the first,
+  a probe for the second.
+
+`Tests/LifeCycleApp` is the sceneless app of the first item above; `Tests/app-recordings/UIKit_UIApplication.json` asks
+for its recording. Until that is committed, the target's order is D2 to D4, with the delegate method before the
+notification where D4 leaves it open (the way into the background).
 
 ## Advice to the probe author
 

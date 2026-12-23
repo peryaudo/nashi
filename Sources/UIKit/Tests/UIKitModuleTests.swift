@@ -2231,6 +2231,93 @@ final class UIKitAppLaunchTests: XCTestCase {
         }
     }
 
+    // docs/spec/UIKit/UIApplication.md D2–D5 and D8: the transitions the host asks of an app without scenes.
+    func testLifeCycleTransitionsOfASceneLessApp() throws {
+        let build = try ModuleBuild.made()
+        var flags = build.flags
+        flags.swiftc_flags += ["-package-name", "NashiUI"]
+        let source = """
+            import UIKit
+            import Glibc
+
+            @main final class AppDelegate: UIResponder, UIApplicationDelegate {
+                var events: [String] = []
+                var returnsAtOnce = false
+
+                func note(_ name: String) {
+                    let app = UIApplication.shared
+                    events.append("\\(name) \\(app.applicationState.rawValue) \\(app.connectedScenes.first!.activationState.rawValue)")
+                }
+
+                func application(_ app: UIApplication, didFinishLaunchingWithOptions options: [UIApplication.LaunchOptionsKey: Any]?) -> Bool {
+                    for name in [UIApplication.willResignActiveNotification, UIApplication.didEnterBackgroundNotification,
+                                 UIApplication.willEnterForegroundNotification, UIApplication.didBecomeActiveNotification,
+                                 UIApplication.willTerminateNotification] {
+                        NotificationCenter.default.addObserver(forName: name, object: nil, queue: nil) { notification in
+                            precondition(notification.userInfo == nil)
+                            let posted = notification.name.rawValue
+                            let fromApplication = notification.object as AnyObject? === app
+                            MainActor.assumeIsolated {
+                                precondition(fromApplication)
+                                self.note(posted)
+                            }
+                        }
+                    }
+                    return true
+                }
+
+                func applicationDidBecomeActive(_ app: UIApplication) {
+                    note("active")
+                    guard events.count == 1 else { return }
+                    RunLoop.main.perform { MainActor.assumeIsolated { self.run() } }
+                }
+
+                func run() {
+                    let app = UIApplication.shared
+                    events = []
+                    app.enterForeground()
+                    precondition(events.isEmpty)
+                    app.enterBackground()
+                    app.enterBackground()
+                    app.enterForeground()
+                    app.terminate()
+                    precondition(events == [
+                        "resign 0 0", "UIApplicationWillResignActiveNotification 0 0",
+                        "background 2 2", "UIApplicationDidEnterBackgroundNotification 2 2",
+                        "UIApplicationWillEnterForegroundNotification 2 2", "foreground 2 2",
+                        "active 0 0", "UIApplicationDidBecomeActiveNotification 0 0",
+                        "terminate 0 0", "UIApplicationWillTerminateNotification 0 0"
+                    ], "\\(events)")
+                    // A callback that comes back ends the way out.
+                    events = []
+                    returnsAtOnce = true
+                    app.enterBackground()
+                    precondition(events == [
+                        "resign 0 0", "UIApplicationWillEnterForegroundNotification 0 0", "foreground 0 0",
+                        "active 0 0", "UIApplicationDidBecomeActiveNotification 0 0",
+                        "UIApplicationWillResignActiveNotification 0 0"
+                    ], "\\(events)")
+                    print("transitions verified")
+                    exit(0)
+                }
+
+                func applicationWillResignActive(_ app: UIApplication) {
+                    note("resign")
+                    if returnsAtOnce { app.enterForeground() }
+                }
+                func applicationDidEnterBackground(_ app: UIApplication) { note("background") }
+                func applicationWillEnterForeground(_ app: UIApplication) { note("foreground") }
+                func applicationWillTerminate(_ app: UIApplication) { note("terminate") }
+            }
+            """
+        let compiled = try build.compile(source, name: "life-cycle", with: flags, parseAsLibrary: true)
+        XCTAssertTrue(compiled.ended.silentSuccess, compiled.ended.everything)
+        let ran = try execute([compiled.program.path], seconds: hungProgramSeconds)
+        XCTAssertEqual(ran.status, 0, ran.everything)
+        XCTAssertFalse(ran.signalled, ran.everything)
+        XCTAssertEqual(ran.output, "transitions verified\n")
+    }
+
     // Retained scroll-view insets must be determined by hierarchy and geometry,
     // independent of whether a client has read the safe-area property.
     func testSafeAreaRetentionDoesNotDependOnReading() throws {

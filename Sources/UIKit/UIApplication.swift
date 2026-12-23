@@ -64,14 +64,24 @@ open class UIApplication: UIResponder {
 
     // Declaration-only members from docs/spec/UIKit/FirstAppInventory.md.
     public struct OpenExternalURLOptionsKey: RawRepresentable, Hashable, Sendable {
-        private let storage: String
-        public init(rawValue: String) { nashiUnimplemented("UIApplication.OpenExternalURLOptionsKey.init(rawValue:)") }
-        public var rawValue: String { nashiUnimplemented("UIApplication.OpenExternalURLOptionsKey.rawValue") }
-        public static var universalLinksOnly: Self { nashiUnimplemented("UIApplication.OpenExternalURLOptionsKey.universalLinksOnly") }
+        // No source gives the text of the system's keys, so a constant has an identity and no raw value.
+        private enum Storage: Hashable { case text(String), universalLinksOnly }
+        private let storage: Storage
+        private init(_ storage: Storage) { self.storage = storage }
+        public init(rawValue: String) { storage = .text(rawValue) }
+        public var rawValue: String {
+            guard case .text(let text) = storage else { nashiUnimplemented("UIApplication.OpenExternalURLOptionsKey.rawValue") }
+            return text
+        }
+        public static var universalLinksOnly: Self { Self(.universalLinksOnly) }
+        // RawRepresentable's own hashing and equality would read the raw value.
+        public static func == (lhs: Self, rhs: Self) -> Bool { lhs.storage == rhs.storage }
+        public func hash(into hasher: inout Hasher) { hasher.combine(storage) }
+        public var hashValue: Int { storage.hashValue }
         public static var eventAttribution: Self { nashiUnimplemented("UIApplication.OpenExternalURLOptionsKey.eventAttribution") }
     }
 
-    nonisolated public class var openSettingsURLString: String { nashiUnimplemented("UIApplication.openSettingsURLString") }
+    nonisolated public class var openSettingsURLString: String { "app-settings:" }
     @MainActor @preconcurrency open var windows: [UIWindow] { windowReferences.compactMap(\.value) }
 
     private final class WindowReference {
@@ -85,10 +95,18 @@ open class UIApplication: UIResponder {
         windowReferences.append(WindowReference(window))
     }
     open func open(_ url: URL, options: [OpenExternalURLOptionsKey: Any] = [:], completionHandler completion: (@MainActor @Sendable (Bool) -> Void)? = nil) {
-        nashiUnimplemented("UIApplication.open(_:options:completionHandler:)")
+        // The target has no Settings to leave for.
+        if url.scheme?.lowercased() == "app-settings" { nashiUnimplemented("UIApplication.open(_:options:completionHandler:)") }
+        requireNobodyHandles(url, "UIApplication.open(_:options:completionHandler:)")
+        // The answer comes from outside the process: after what the caller queues on the main queue next.
+        DispatchQueue.main.async {
+            DispatchQueue.main.async { MainActor.assumeIsolated { completion?(false) } }
+        }
     }
     open func open(_ url: URL, options: [OpenExternalURLOptionsKey: Any] = [:]) async -> Bool {
-        nashiUnimplemented("UIApplication.open(_:options:)")
+        await withCheckedContinuation { continuation in
+            open(url, options: options, completionHandler: { continuation.resume(returning: $0) })
+        }
     }
 
     fileprivate static var instance: UIApplication = {
@@ -98,7 +116,14 @@ open class UIApplication: UIResponder {
     }()
     private var retainedDelegate: (any UIApplicationDelegate)?
     fileprivate var state: State = .inactive
+    internal private(set) var usesScenes = false
+    nonisolated let backgroundTasks = BackgroundTaskRegistry()
+    internal func setState(_ newState: State, sceneState: UIScene.ActivationState) {
+        windowScene?.activationState = sceneState
+        state = newState
+    }
     private var sceneWindow: UIWindow?
+    private var idleTimerDisabled = false
     private var sceneWindowFactory: (@MainActor (UIWindowScene) -> UIWindow)?
     private var sessionRequests: DispatchSourceRead?
 
@@ -198,12 +223,12 @@ open class UIApplication: UIResponder {
     }
     open var applicationState: UIApplication.State { state }
 
-    // The members of docs/spec/UIKit/UIApplication.md that have no behavior yet.
-    nonisolated open class var didEnterBackgroundNotification: NSNotification.Name { nashiUnimplemented("UIApplication.didEnterBackgroundNotification") }
-    nonisolated open class var willEnterForegroundNotification: NSNotification.Name { nashiUnimplemented("UIApplication.willEnterForegroundNotification") }
-    nonisolated open class var willTerminateNotification: NSNotification.Name { nashiUnimplemented("UIApplication.willTerminateNotification") }
-    nonisolated open class var didReceiveMemoryWarningNotification: NSNotification.Name { nashiUnimplemented("UIApplication.didReceiveMemoryWarningNotification") }
-    nonisolated open class var significantTimeChangeNotification: NSNotification.Name { nashiUnimplemented("UIApplication.significantTimeChangeNotification") }
+    // docs/spec/UIKit/UIApplication.md.
+    nonisolated open class var didEnterBackgroundNotification: NSNotification.Name { NSNotification.Name("UIApplicationDidEnterBackgroundNotification") }
+    nonisolated open class var willEnterForegroundNotification: NSNotification.Name { NSNotification.Name("UIApplicationWillEnterForegroundNotification") }
+    nonisolated open class var willTerminateNotification: NSNotification.Name { NSNotification.Name("UIApplicationWillTerminateNotification") }
+    nonisolated open class var didReceiveMemoryWarningNotification: NSNotification.Name { NSNotification.Name("UIApplicationDidReceiveMemoryWarningNotification") }
+    nonisolated open class var significantTimeChangeNotification: NSNotification.Name { NSNotification.Name("UIApplicationSignificantTimeChangeNotification") }
     nonisolated open class var protectedDataDidBecomeAvailableNotification: NSNotification.Name { nashiUnimplemented("UIApplication.protectedDataDidBecomeAvailableNotification") }
     nonisolated open class var protectedDataWillBecomeUnavailableNotification: NSNotification.Name { nashiUnimplemented("UIApplication.protectedDataWillBecomeUnavailableNotification") }
     nonisolated open class var userDidTakeScreenshotNotification: NSNotification.Name { nashiUnimplemented("UIApplication.userDidTakeScreenshotNotification") }
@@ -219,8 +244,8 @@ open class UIApplication: UIResponder {
     public class var stateRestorationUserInterfaceIdiomKey: String { nashiUnimplemented("UIApplication.stateRestorationUserInterfaceIdiomKey") }
     public class var stateRestorationViewControllerStoryboardKey: String { nashiUnimplemented("UIApplication.stateRestorationViewControllerStoryboardKey") }
     open var isIdleTimerDisabled: Bool {
-        get { nashiUnimplemented("UIApplication.isIdleTimerDisabled") }
-        set { nashiUnimplemented("UIApplication.isIdleTimerDisabled") }
+        get { idleTimerDisabled }
+        set { idleTimerDisabled = newValue }
     }
     open var applicationSupportsShakeToEdit: Bool {
         get { nashiUnimplemented("UIApplication.applicationSupportsShakeToEdit") }
@@ -230,13 +255,16 @@ open class UIApplication: UIResponder {
     open var openSessions: Set<UISceneSession> { nashiUnimplemented("UIApplication.openSessions") }
     open var isRegisteredForRemoteNotifications: Bool { nashiUnimplemented("UIApplication.isRegisteredForRemoteNotifications") }
     nonisolated open var isProtectedDataAvailable: Bool { nashiUnimplemented("UIApplication.isProtectedDataAvailable") }
-    nonisolated open var backgroundTimeRemaining: TimeInterval { nashiUnimplemented("UIApplication.backgroundTimeRemaining") }
+    nonisolated open var backgroundTimeRemaining: TimeInterval {
+        if backgroundTasks.isBackgrounded { nashiUnimplemented("UIApplication.backgroundTimeRemaining") }
+        return .greatestFiniteMagnitude
+    }
     open var supportsAlternateIcons: Bool { nashiUnimplemented("UIApplication.supportsAlternateIcons") }
     open var alternateIconName: String? { nashiUnimplemented("UIApplication.alternateIconName") }
     open var preferredContentSizeCategory: UIContentSizeCategory { nashiUnimplemented("UIApplication.preferredContentSizeCategory") }
-    nonisolated open func beginBackgroundTask(expirationHandler handler: (@MainActor @Sendable () -> Void)? = nil) -> UIBackgroundTaskIdentifier { nashiUnimplemented("UIApplication.beginBackgroundTask(expirationHandler:)") }
-    nonisolated open func beginBackgroundTask(withName taskName: String?, expirationHandler handler: (@MainActor @Sendable () -> Void)? = nil) -> UIBackgroundTaskIdentifier { nashiUnimplemented("UIApplication.beginBackgroundTask(withName:expirationHandler:)") }
-    nonisolated open func endBackgroundTask(_ identifier: UIBackgroundTaskIdentifier) { nashiUnimplemented("UIApplication.endBackgroundTask(_:)") }
+    nonisolated open func beginBackgroundTask(expirationHandler handler: (@MainActor @Sendable () -> Void)? = nil) -> UIBackgroundTaskIdentifier { backgroundTasks.begin(handler) }
+    nonisolated open func beginBackgroundTask(withName taskName: String?, expirationHandler handler: (@MainActor @Sendable () -> Void)? = nil) -> UIBackgroundTaskIdentifier { backgroundTasks.begin(handler) }
+    nonisolated open func endBackgroundTask(_ identifier: UIBackgroundTaskIdentifier) { backgroundTasks.end(identifier) }
     nonisolated open func isDefault(_ category: UIApplication.Category) throws -> Bool { nashiUnimplemented("UIApplication.isDefault(_:)") }
     open func setAlternateIconName(_ alternateIconName: String?, completionHandler: (@Sendable ((any Error)?) -> Void)? = nil) { nashiUnimplemented("UIApplication.setAlternateIconName(_:completionHandler:)") }
     open func setAlternateIconName(_ alternateIconName: String?) async throws { nashiUnimplemented("UIApplication.setAlternateIconName(_:)") }
@@ -250,7 +278,11 @@ open class UIApplication: UIResponder {
     open func endReceivingRemoteControlEvents() { nashiUnimplemented("UIApplication.endReceivingRemoteControlEvents()") }
 
     // Deprecated members.
-    nonisolated open func canOpenURL(_ url: URL) -> Bool { nashiUnimplemented("UIApplication.canOpenURL(_:)") }
+    nonisolated open func canOpenURL(_ url: URL) -> Bool {
+        if url.scheme?.lowercased() == "app-settings" { return true }
+        requireNobodyHandles(url, "UIApplication.canOpenURL(_:)")
+        return false
+    }
     open func openURL(_ url: URL) -> Bool { nashiUnimplemented("UIApplication.openURL(_:)") }
     open var applicationIconBadgeNumber: Int {
         get { nashiUnimplemented("UIApplication.applicationIconBadgeNumber") }
@@ -308,6 +340,7 @@ open class UIApplication: UIResponder {
         UIView.servesAccessibility = SessionTransport.isRequested
         let usesScenes = sceneWindowFactory != nil || Bundle.main.object(forInfoDictionaryKey: "UIApplicationSceneManifest") != nil
             || delegate.responds(to: #selector(UIApplicationDelegate.application(_:configurationForConnecting:options:)))
+        self.usesScenes = usesScenes
         if !usesScenes {
             createImplicitScene()
             windowScene?.activationState = .foregroundInactive

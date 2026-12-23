@@ -1,15 +1,14 @@
 // SPDX-License-Identifier: Apache-2.0
 
 // The nested types of UIApplication and the background task identifier
-// (docs/spec/UIKit/UIApplication.md). Declarations without behavior.
+// (docs/spec/UIKit/UIApplication.md). All but the identifier are declarations without behavior.
 import Foundation
 internal import NashiRuntime
 
-public struct UIBackgroundTaskIdentifier: RawRepresentable, Hashable, Sendable, BitwiseCopyable {
-    private let storage: Int
-    public init(rawValue: Int) { nashiUnimplemented("UIBackgroundTaskIdentifier.init(rawValue:)") }
-    public var rawValue: Int { nashiUnimplemented("UIBackgroundTaskIdentifier.rawValue") }
-    public static var invalid: Self { nashiUnimplemented("UIBackgroundTaskIdentifier.invalid") }
+@frozen public struct UIBackgroundTaskIdentifier: RawRepresentable, Hashable, Sendable, BitwiseCopyable {
+    public let rawValue: Int
+    public init(rawValue: Int) { self.rawValue = rawValue }
+    public static var invalid: Self { Self(rawValue: 0) }
 }
 
 extension UIApplication {

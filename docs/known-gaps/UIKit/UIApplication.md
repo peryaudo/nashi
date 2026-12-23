@@ -42,18 +42,40 @@ An app's method with one of these names is only a method of its own class on the
 - `UIMinimumKeepAliveTimeout`, `UIApplicationOpenNotificationSettingsURLString` and `UIRemoteNotificationType` are
   top-level symbols of the deprecated pages, not members, and have no entries.
 
+## Public probes left failing
+
+- `compile_UIApplication_absent_types`, `compile_UIApplicationDelegate_absent_types`: they name the types of the first
+  section above, and modules the target does not have (CloudKit among them).
+- `compile_UIApplication_core`, `compile_UIApplication_deprecated`, `compile_UIApplication_members`,
+  `compile_UIApplication_messages`, `compile_UIApplication_types`: they compile, and then read members at run time whose
+  values no golden records, so they end in `nashiUnimplemented`.
+
 ## Declared, without behavior
 
 Alternate icons, remote notifications and remote control events, state restoration, snapshot, shake to edit,
 content size category, default-app categories, protected data, scene session refresh, open sessions, multiple scene
 support, the typed messages, the deprecated status bar, interaction, keep-alive and badge members, `openURL(_:)`,
-`backgroundFetchIntervalMinimum`/`Never`, the background refresh notification, the notification settings and default
-applications URL strings, and every delegate method outside the life cycle (these are never called).
+`backgroundFetchIntervalMinimum`/`Never`, the background refresh, protected data and screenshot notification names, the
+notification settings and default applications URL strings, the `rawValue` of the `OpenExternalURLOptionsKey`
+constants, `eventAttribution` among its constants, and every delegate method outside the life cycle (these are never
+called).
+
+## Life cycle
+
+- The host process and unit tests move an app without scenes to the background, back and to termination
+  (`enterBackground`, `enterForeground`, `terminate`, not public). No host command calls them yet.
+- With scenes these end in `nashiUnimplemented`: the scene delegate's background methods and notifications belong to
+  `UIKit/SceneLifecycle`.
+- A memory warning and a significant time change are never caused: `applicationDidReceiveMemoryWarning(_:)`,
+  `applicationSignificantTimeChange(_:)` and their notifications do not happen.
+- `applicationDidFinishLaunching(_:)` is never called; when iOS calls it is not specified in the memo.
+- `backgroundTimeRemaining` in the background ends in `nashiUnimplemented`.
+- Suspension, the expiry of background time and the end of the process for an unended task.
 
 ## Behavior not specified or not verified
 
-- `canOpenURL(_:)` and `open` for a scheme that some app handles, and leaving the app for another.
-- The transitions to the background and back and termination have no recording: see "Not probed" in the memo. The
-  target can only cause them from the host process.
-- Suspension, the expiry of background time and the end of the process for an unended task.
+- `open` of `openSettingsURLString` ends in `nashiUnimplemented`: the target has no Settings.
+- `canOpenURL(_:)` and `open` for a scheme that the app itself declares in `CFBundleURLTypes` end in
+  `nashiUnimplemented`; a scheme that another app of a device handles (`https`, `mailto`) is one nobody handles here.
+- The order of the transitions has no recording yet: see "Not probed" in the memo.
 - What `isIdleTimerDisabled` does to a screen: the target never dims.
