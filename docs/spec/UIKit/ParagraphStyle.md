@@ -177,6 +177,19 @@ them:
   compile (the toolchain may allow the optional override for an `@objc` member).
 - `NSTextAlignment.init(_:)` is not declared (see the known gaps).
 
+## Probes
+
+The public probes are in `conformance/probes/UIKit/ParagraphStyle/`. No golden exists yet. The
+holdout set repeats a sample of the public behaviors with other inputs.
+
+- `column_terminators_current_locale` and `writing_direction_nil` record what the oracle host's
+  standing locale and language settings give; no probe changes them.
+- `writing_direction_iso_639_1` records every ISO 639-1 code (including the withdrawn `bh`);
+  `writing_direction_other_inputs` covers regions, scripts, case and old codes.
+- Each possible end of process from a negative value has its own `negative_*` probe.
+- `tab_stops_nil` needs `tabStops` to accept `nil` (see "Declarations").
+
 ## Not probed
 
-Everything above. No golden exists for this area.
+`description` (U19), archiving, the macOS-only members, and everything a style does to layout.
+`NSTextBlock` and `NSTextList` are never constructed, so only empty arrays of them are probed.

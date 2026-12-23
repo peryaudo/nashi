@@ -37581,7 +37581,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/uikit/nsparagraphstyle",
       "area": "UIKit/ParagraphStyle",
-      "compileProbe": null,
+      "compileProbe": "UIKit/ParagraphStyle/compile_NSParagraphStyle_conformances",
       "membersTranscribed": true
     },
     {
@@ -37599,7 +37599,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/uikit/nsparagraphstyle",
       "area": "UIKit/ParagraphStyle",
-      "compileProbe": null
+      "compileProbe": "UIKit/ParagraphStyle/compile_NSParagraphStyle_conformances"
     },
     {
       "name": "NSParagraphStyle:CustomDebugStringConvertible",
@@ -37616,7 +37616,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/uikit/nsparagraphstyle",
       "area": "UIKit/ParagraphStyle",
-      "compileProbe": null
+      "compileProbe": "UIKit/ParagraphStyle/compile_NSParagraphStyle_conformances"
     },
     {
       "name": "NSParagraphStyle:CustomStringConvertible",
@@ -37633,7 +37633,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/uikit/nsparagraphstyle",
       "area": "UIKit/ParagraphStyle",
-      "compileProbe": null
+      "compileProbe": "UIKit/ParagraphStyle/compile_NSParagraphStyle_conformances"
     },
     {
       "name": "NSParagraphStyle:Equatable",
@@ -37650,7 +37650,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/uikit/nsparagraphstyle",
       "area": "UIKit/ParagraphStyle",
-      "compileProbe": null
+      "compileProbe": "UIKit/ParagraphStyle/compile_NSParagraphStyle_conformances"
     },
     {
       "name": "NSParagraphStyle:Hashable",
@@ -37667,7 +37667,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/uikit/nsparagraphstyle",
       "area": "UIKit/ParagraphStyle",
-      "compileProbe": null
+      "compileProbe": "UIKit/ParagraphStyle/compile_NSParagraphStyle_conformances"
     },
     {
       "name": "NSParagraphStyle:NSCoding",
@@ -37684,7 +37684,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/uikit/nsparagraphstyle",
       "area": "UIKit/ParagraphStyle",
-      "compileProbe": null
+      "compileProbe": "UIKit/ParagraphStyle/compile_NSParagraphStyle_conformances"
     },
     {
       "name": "NSParagraphStyle:NSCopying",
@@ -37701,7 +37701,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/uikit/nsparagraphstyle",
       "area": "UIKit/ParagraphStyle",
-      "compileProbe": null
+      "compileProbe": "UIKit/ParagraphStyle/compile_NSParagraphStyle_conformances"
     },
     {
       "name": "NSParagraphStyle:NSObjectProtocol",
@@ -37718,7 +37718,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/uikit/nsparagraphstyle",
       "area": "UIKit/ParagraphStyle",
-      "compileProbe": null
+      "compileProbe": "UIKit/ParagraphStyle/compile_NSParagraphStyle_conformances"
     },
     {
       "name": "NSParagraphStyle:NSSecureCoding",
@@ -37735,7 +37735,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/uikit/nsparagraphstyle",
       "area": "UIKit/ParagraphStyle",
-      "compileProbe": null
+      "compileProbe": "UIKit/ParagraphStyle/compile_NSParagraphStyle_conformances"
     },
     {
       "name": "NSParagraphStyle:NSMutableCopying",
@@ -37752,7 +37752,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/uikit/nsparagraphstyle",
       "area": "UIKit/ParagraphStyle",
-      "compileProbe": null
+      "compileProbe": "UIKit/ParagraphStyle/compile_NSParagraphStyle_conformances"
     },
     {
       "name": "NSParagraphStyle.init()",
@@ -37769,7 +37769,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/objectivec/nsobject-swift.class/init()",
       "area": "UIKit/ParagraphStyle",
-      "compileProbe": null
+      "compileProbe": "UIKit/ParagraphStyle/compile_NSParagraphStyle_members"
     },
     {
       "name": "NSParagraphStyle.init(coder:)",
@@ -37786,7 +37786,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/uikit/nsparagraphstyle/init(coder:)",
       "area": "UIKit/ParagraphStyle",
-      "compileProbe": null
+      "compileProbe": "UIKit/ParagraphStyle/compile_NSParagraphStyle_members"
     },
     {
       "name": "NSParagraphStyle.default",
@@ -37803,7 +37803,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/uikit/nsparagraphstyle/default",
       "area": "UIKit/ParagraphStyle",
-      "compileProbe": null
+      "compileProbe": "UIKit/ParagraphStyle/compile_NSParagraphStyle_members"
     },
     {
       "name": "NSParagraphStyle.defaultWritingDirection(forLanguage:)",
@@ -37820,7 +37820,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/uikit/nsparagraphstyle/defaultwritingdirection(forlanguage:)",
       "area": "UIKit/ParagraphStyle",
-      "compileProbe": null
+      "compileProbe": "UIKit/ParagraphStyle/compile_NSParagraphStyle_members"
     },
     {
       "name": "NSParagraphStyle.alignment",
@@ -37837,7 +37837,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/uikit/nsparagraphstyle/alignment",
       "area": "UIKit/ParagraphStyle",
-      "compileProbe": null
+      "compileProbe": "UIKit/ParagraphStyle/compile_NSParagraphStyle_properties"
     },
     {
       "name": "NSParagraphStyle.firstLineHeadIndent",
@@ -37854,7 +37854,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/uikit/nsparagraphstyle/firstlineheadindent",
       "area": "UIKit/ParagraphStyle",
-      "compileProbe": null
+      "compileProbe": "UIKit/ParagraphStyle/compile_NSParagraphStyle_properties"
     },
     {
       "name": "NSParagraphStyle.headIndent",
@@ -37871,7 +37871,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/uikit/nsparagraphstyle/headindent",
       "area": "UIKit/ParagraphStyle",
-      "compileProbe": null
+      "compileProbe": "UIKit/ParagraphStyle/compile_NSParagraphStyle_properties"
     },
     {
       "name": "NSParagraphStyle.tailIndent",
@@ -37888,7 +37888,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/uikit/nsparagraphstyle/tailindent",
       "area": "UIKit/ParagraphStyle",
-      "compileProbe": null
+      "compileProbe": "UIKit/ParagraphStyle/compile_NSParagraphStyle_properties"
     },
     {
       "name": "NSParagraphStyle.lineHeightMultiple",
@@ -37905,7 +37905,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/uikit/nsparagraphstyle/lineheightmultiple",
       "area": "UIKit/ParagraphStyle",
-      "compileProbe": null
+      "compileProbe": "UIKit/ParagraphStyle/compile_NSParagraphStyle_properties"
     },
     {
       "name": "NSParagraphStyle.maximumLineHeight",
@@ -37922,7 +37922,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/uikit/nsparagraphstyle/maximumlineheight",
       "area": "UIKit/ParagraphStyle",
-      "compileProbe": null
+      "compileProbe": "UIKit/ParagraphStyle/compile_NSParagraphStyle_properties"
     },
     {
       "name": "NSParagraphStyle.minimumLineHeight",
@@ -37939,7 +37939,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/uikit/nsparagraphstyle/minimumlineheight",
       "area": "UIKit/ParagraphStyle",
-      "compileProbe": null
+      "compileProbe": "UIKit/ParagraphStyle/compile_NSParagraphStyle_properties"
     },
     {
       "name": "NSParagraphStyle.lineSpacing",
@@ -37956,7 +37956,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/uikit/nsparagraphstyle/linespacing",
       "area": "UIKit/ParagraphStyle",
-      "compileProbe": null
+      "compileProbe": "UIKit/ParagraphStyle/compile_NSParagraphStyle_properties"
     },
     {
       "name": "NSParagraphStyle.paragraphSpacing",
@@ -37973,7 +37973,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/uikit/nsparagraphstyle/paragraphspacing",
       "area": "UIKit/ParagraphStyle",
-      "compileProbe": null
+      "compileProbe": "UIKit/ParagraphStyle/compile_NSParagraphStyle_properties"
     },
     {
       "name": "NSParagraphStyle.paragraphSpacingBefore",
@@ -37990,7 +37990,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/uikit/nsparagraphstyle/paragraphspacingbefore",
       "area": "UIKit/ParagraphStyle",
-      "compileProbe": null
+      "compileProbe": "UIKit/ParagraphStyle/compile_NSParagraphStyle_properties"
     },
     {
       "name": "NSParagraphStyle.tabStops",
@@ -38007,7 +38007,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/uikit/nsparagraphstyle/tabstops",
       "area": "UIKit/ParagraphStyle",
-      "compileProbe": null
+      "compileProbe": "UIKit/ParagraphStyle/compile_NSParagraphStyle_properties"
     },
     {
       "name": "NSParagraphStyle.defaultTabInterval",
@@ -38024,7 +38024,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/uikit/nsparagraphstyle/defaulttabinterval",
       "area": "UIKit/ParagraphStyle",
-      "compileProbe": null
+      "compileProbe": "UIKit/ParagraphStyle/compile_NSParagraphStyle_properties"
     },
     {
       "name": "NSParagraphStyle.textBlocks",
@@ -38041,7 +38041,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/uikit/nsparagraphstyle/textblocks",
       "area": "UIKit/ParagraphStyle",
-      "compileProbe": null
+      "compileProbe": "UIKit/ParagraphStyle/compile_NSParagraphStyle_textBlocks"
     },
     {
       "name": "NSParagraphStyle.textLists",
@@ -38058,7 +38058,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/uikit/nsparagraphstyle/textlists",
       "area": "UIKit/ParagraphStyle",
-      "compileProbe": null
+      "compileProbe": "UIKit/ParagraphStyle/compile_NSParagraphStyle_textLists"
     },
     {
       "name": "NSParagraphStyle.lineBreakMode",
@@ -38075,7 +38075,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/uikit/nsparagraphstyle/linebreakmode",
       "area": "UIKit/ParagraphStyle",
-      "compileProbe": null
+      "compileProbe": "UIKit/ParagraphStyle/compile_NSParagraphStyle_properties"
     },
     {
       "name": "NSParagraphStyle.lineBreakStrategy",
@@ -38092,7 +38092,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/uikit/nsparagraphstyle/linebreakstrategy-swift.property",
       "area": "UIKit/ParagraphStyle",
-      "compileProbe": null
+      "compileProbe": "UIKit/ParagraphStyle/compile_NSParagraphStyle_properties"
     },
     {
       "name": "NSParagraphStyle.hyphenationFactor",
@@ -38109,7 +38109,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/uikit/nsparagraphstyle/hyphenationfactor",
       "area": "UIKit/ParagraphStyle",
-      "compileProbe": null
+      "compileProbe": "UIKit/ParagraphStyle/compile_NSParagraphStyle_properties"
     },
     {
       "name": "NSParagraphStyle.usesDefaultHyphenation",
@@ -38126,7 +38126,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/uikit/nsparagraphstyle/usesdefaulthyphenation",
       "area": "UIKit/ParagraphStyle",
-      "compileProbe": null
+      "compileProbe": "UIKit/ParagraphStyle/compile_NSParagraphStyle_properties"
     },
     {
       "name": "NSParagraphStyle.allowsDefaultTighteningForTruncation",
@@ -38143,7 +38143,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/uikit/nsparagraphstyle/allowsdefaulttighteningfortruncation",
       "area": "UIKit/ParagraphStyle",
-      "compileProbe": null
+      "compileProbe": "UIKit/ParagraphStyle/compile_NSParagraphStyle_properties"
     },
     {
       "name": "NSParagraphStyle.baseWritingDirection",
@@ -38160,7 +38160,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/uikit/nsparagraphstyle/basewritingdirection",
       "area": "UIKit/ParagraphStyle",
-      "compileProbe": null
+      "compileProbe": "UIKit/ParagraphStyle/compile_NSParagraphStyle_properties"
     },
     {
       "name": "NSParagraphStyle.copy(with:)",
@@ -38177,7 +38177,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nscopying/copy(with:)",
       "area": "UIKit/ParagraphStyle",
-      "compileProbe": null,
+      "compileProbe": "UIKit/ParagraphStyle/compile_NSParagraphStyle_members",
       "requirementOf": "NSCopying"
     },
     {
@@ -38195,7 +38195,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nsmutablecopying/mutablecopy(with:)",
       "area": "UIKit/ParagraphStyle",
-      "compileProbe": null,
+      "compileProbe": "UIKit/ParagraphStyle/compile_NSParagraphStyle_members",
       "requirementOf": "NSMutableCopying"
     },
     {
@@ -38213,7 +38213,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nscoding/encode(with:)",
       "area": "UIKit/ParagraphStyle",
-      "compileProbe": null,
+      "compileProbe": "UIKit/ParagraphStyle/compile_NSParagraphStyle_members",
       "requirementOf": "NSCoding"
     },
     {
@@ -38231,7 +38231,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nssecurecoding/supportssecurecoding",
       "area": "UIKit/ParagraphStyle",
-      "compileProbe": null,
+      "compileProbe": "UIKit/ParagraphStyle/compile_NSParagraphStyle_members",
       "requirementOf": "NSSecureCoding"
     },
     {
@@ -38277,7 +38277,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/uikit/nsmutableparagraphstyle",
       "area": "UIKit/ParagraphStyle",
-      "compileProbe": null,
+      "compileProbe": "UIKit/ParagraphStyle/compile_NSMutableParagraphStyle_conformances",
       "membersTranscribed": true
     },
     {
@@ -38295,7 +38295,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/uikit/nsmutableparagraphstyle",
       "area": "UIKit/ParagraphStyle",
-      "compileProbe": null
+      "compileProbe": "UIKit/ParagraphStyle/compile_NSMutableParagraphStyle_conformances"
     },
     {
       "name": "NSMutableParagraphStyle:CustomDebugStringConvertible",
@@ -38312,7 +38312,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/uikit/nsmutableparagraphstyle",
       "area": "UIKit/ParagraphStyle",
-      "compileProbe": null
+      "compileProbe": "UIKit/ParagraphStyle/compile_NSMutableParagraphStyle_conformances"
     },
     {
       "name": "NSMutableParagraphStyle:CustomStringConvertible",
@@ -38329,7 +38329,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/uikit/nsmutableparagraphstyle",
       "area": "UIKit/ParagraphStyle",
-      "compileProbe": null
+      "compileProbe": "UIKit/ParagraphStyle/compile_NSMutableParagraphStyle_conformances"
     },
     {
       "name": "NSMutableParagraphStyle:Equatable",
@@ -38346,7 +38346,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/uikit/nsmutableparagraphstyle",
       "area": "UIKit/ParagraphStyle",
-      "compileProbe": null
+      "compileProbe": "UIKit/ParagraphStyle/compile_NSMutableParagraphStyle_conformances"
     },
     {
       "name": "NSMutableParagraphStyle:Hashable",
@@ -38363,7 +38363,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/uikit/nsmutableparagraphstyle",
       "area": "UIKit/ParagraphStyle",
-      "compileProbe": null
+      "compileProbe": "UIKit/ParagraphStyle/compile_NSMutableParagraphStyle_conformances"
     },
     {
       "name": "NSMutableParagraphStyle:NSCoding",
@@ -38380,7 +38380,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/uikit/nsmutableparagraphstyle",
       "area": "UIKit/ParagraphStyle",
-      "compileProbe": null
+      "compileProbe": "UIKit/ParagraphStyle/compile_NSMutableParagraphStyle_conformances"
     },
     {
       "name": "NSMutableParagraphStyle:NSCopying",
@@ -38397,7 +38397,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/uikit/nsmutableparagraphstyle",
       "area": "UIKit/ParagraphStyle",
-      "compileProbe": null
+      "compileProbe": "UIKit/ParagraphStyle/compile_NSMutableParagraphStyle_conformances"
     },
     {
       "name": "NSMutableParagraphStyle:NSObjectProtocol",
@@ -38414,7 +38414,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/uikit/nsmutableparagraphstyle",
       "area": "UIKit/ParagraphStyle",
-      "compileProbe": null
+      "compileProbe": "UIKit/ParagraphStyle/compile_NSMutableParagraphStyle_conformances"
     },
     {
       "name": "NSMutableParagraphStyle:NSSecureCoding",
@@ -38431,7 +38431,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/uikit/nsmutableparagraphstyle",
       "area": "UIKit/ParagraphStyle",
-      "compileProbe": null
+      "compileProbe": "UIKit/ParagraphStyle/compile_NSMutableParagraphStyle_conformances"
     },
     {
       "name": "NSMutableParagraphStyle:NSMutableCopying",
@@ -38448,7 +38448,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/uikit/nsmutableparagraphstyle",
       "area": "UIKit/ParagraphStyle",
-      "compileProbe": null
+      "compileProbe": "UIKit/ParagraphStyle/compile_NSMutableParagraphStyle_conformances"
     },
     {
       "name": "NSMutableParagraphStyle:Sendable",
@@ -38465,7 +38465,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/uikit/nsmutableparagraphstyle",
       "area": "UIKit/ParagraphStyle",
-      "compileProbe": null
+      "compileProbe": "UIKit/ParagraphStyle/compile_NSMutableParagraphStyle_sendable"
     },
     {
       "name": "NSMutableParagraphStyle:SendableMetatype",
@@ -38482,7 +38482,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/uikit/nsmutableparagraphstyle",
       "area": "UIKit/ParagraphStyle",
-      "compileProbe": null
+      "compileProbe": "UIKit/ParagraphStyle/compile_NSMutableParagraphStyle_sendable"
     },
     {
       "name": "NSMutableParagraphStyle.alignment",
@@ -38499,7 +38499,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/uikit/nsmutableparagraphstyle/alignment",
       "area": "UIKit/ParagraphStyle",
-      "compileProbe": null
+      "compileProbe": "UIKit/ParagraphStyle/compile_NSMutableParagraphStyle_properties"
     },
     {
       "name": "NSMutableParagraphStyle.firstLineHeadIndent",
@@ -38516,7 +38516,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/uikit/nsmutableparagraphstyle/firstlineheadindent",
       "area": "UIKit/ParagraphStyle",
-      "compileProbe": null
+      "compileProbe": "UIKit/ParagraphStyle/compile_NSMutableParagraphStyle_properties"
     },
     {
       "name": "NSMutableParagraphStyle.headIndent",
@@ -38533,7 +38533,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/uikit/nsmutableparagraphstyle/headindent",
       "area": "UIKit/ParagraphStyle",
-      "compileProbe": null
+      "compileProbe": "UIKit/ParagraphStyle/compile_NSMutableParagraphStyle_properties"
     },
     {
       "name": "NSMutableParagraphStyle.tailIndent",
@@ -38550,7 +38550,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/uikit/nsmutableparagraphstyle/tailindent",
       "area": "UIKit/ParagraphStyle",
-      "compileProbe": null
+      "compileProbe": "UIKit/ParagraphStyle/compile_NSMutableParagraphStyle_properties"
     },
     {
       "name": "NSMutableParagraphStyle.lineHeightMultiple",
@@ -38567,7 +38567,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/uikit/nsmutableparagraphstyle/lineheightmultiple",
       "area": "UIKit/ParagraphStyle",
-      "compileProbe": null
+      "compileProbe": "UIKit/ParagraphStyle/compile_NSMutableParagraphStyle_properties"
     },
     {
       "name": "NSMutableParagraphStyle.maximumLineHeight",
@@ -38584,7 +38584,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/uikit/nsmutableparagraphstyle/maximumlineheight",
       "area": "UIKit/ParagraphStyle",
-      "compileProbe": null
+      "compileProbe": "UIKit/ParagraphStyle/compile_NSMutableParagraphStyle_properties"
     },
     {
       "name": "NSMutableParagraphStyle.minimumLineHeight",
@@ -38601,7 +38601,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/uikit/nsmutableparagraphstyle/minimumlineheight",
       "area": "UIKit/ParagraphStyle",
-      "compileProbe": null
+      "compileProbe": "UIKit/ParagraphStyle/compile_NSMutableParagraphStyle_properties"
     },
     {
       "name": "NSMutableParagraphStyle.lineSpacing",
@@ -38618,7 +38618,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/uikit/nsmutableparagraphstyle/linespacing",
       "area": "UIKit/ParagraphStyle",
-      "compileProbe": null
+      "compileProbe": "UIKit/ParagraphStyle/compile_NSMutableParagraphStyle_properties"
     },
     {
       "name": "NSMutableParagraphStyle.paragraphSpacing",
@@ -38635,7 +38635,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/uikit/nsmutableparagraphstyle/paragraphspacing",
       "area": "UIKit/ParagraphStyle",
-      "compileProbe": null
+      "compileProbe": "UIKit/ParagraphStyle/compile_NSMutableParagraphStyle_properties"
     },
     {
       "name": "NSMutableParagraphStyle.paragraphSpacingBefore",
@@ -38652,7 +38652,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/uikit/nsmutableparagraphstyle/paragraphspacingbefore",
       "area": "UIKit/ParagraphStyle",
-      "compileProbe": null
+      "compileProbe": "UIKit/ParagraphStyle/compile_NSMutableParagraphStyle_properties"
     },
     {
       "name": "NSMutableParagraphStyle.tabStops",
@@ -38669,7 +38669,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/uikit/nsmutableparagraphstyle/tabstops",
       "area": "UIKit/ParagraphStyle",
-      "compileProbe": null
+      "compileProbe": "UIKit/ParagraphStyle/compile_NSMutableParagraphStyle_properties"
     },
     {
       "name": "NSMutableParagraphStyle.defaultTabInterval",
@@ -38686,7 +38686,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/uikit/nsmutableparagraphstyle/defaulttabinterval",
       "area": "UIKit/ParagraphStyle",
-      "compileProbe": null
+      "compileProbe": "UIKit/ParagraphStyle/compile_NSMutableParagraphStyle_properties"
     },
     {
       "name": "NSMutableParagraphStyle.textBlocks",
@@ -38703,7 +38703,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/uikit/nsmutableparagraphstyle/textblocks",
       "area": "UIKit/ParagraphStyle",
-      "compileProbe": null
+      "compileProbe": "UIKit/ParagraphStyle/compile_NSParagraphStyle_textBlocks"
     },
     {
       "name": "NSMutableParagraphStyle.textLists",
@@ -38720,7 +38720,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/uikit/nsmutableparagraphstyle/textlists",
       "area": "UIKit/ParagraphStyle",
-      "compileProbe": null
+      "compileProbe": "UIKit/ParagraphStyle/compile_NSParagraphStyle_textLists"
     },
     {
       "name": "NSMutableParagraphStyle.lineBreakMode",
@@ -38737,7 +38737,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/uikit/nsmutableparagraphstyle/linebreakmode",
       "area": "UIKit/ParagraphStyle",
-      "compileProbe": null
+      "compileProbe": "UIKit/ParagraphStyle/compile_NSMutableParagraphStyle_properties"
     },
     {
       "name": "NSMutableParagraphStyle.lineBreakStrategy",
@@ -38754,7 +38754,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/uikit/nsmutableparagraphstyle/linebreakstrategy",
       "area": "UIKit/ParagraphStyle",
-      "compileProbe": null
+      "compileProbe": "UIKit/ParagraphStyle/compile_NSMutableParagraphStyle_properties"
     },
     {
       "name": "NSMutableParagraphStyle.hyphenationFactor",
@@ -38771,7 +38771,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/uikit/nsmutableparagraphstyle/hyphenationfactor",
       "area": "UIKit/ParagraphStyle",
-      "compileProbe": null
+      "compileProbe": "UIKit/ParagraphStyle/compile_NSMutableParagraphStyle_properties"
     },
     {
       "name": "NSMutableParagraphStyle.usesDefaultHyphenation",
@@ -38788,7 +38788,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/uikit/nsmutableparagraphstyle/usesdefaulthyphenation",
       "area": "UIKit/ParagraphStyle",
-      "compileProbe": null
+      "compileProbe": "UIKit/ParagraphStyle/compile_NSMutableParagraphStyle_properties"
     },
     {
       "name": "NSMutableParagraphStyle.allowsDefaultTighteningForTruncation",
@@ -38805,7 +38805,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/uikit/nsmutableparagraphstyle/allowsdefaulttighteningfortruncation",
       "area": "UIKit/ParagraphStyle",
-      "compileProbe": null
+      "compileProbe": "UIKit/ParagraphStyle/compile_NSMutableParagraphStyle_properties"
     },
     {
       "name": "NSMutableParagraphStyle.baseWritingDirection",
@@ -38822,7 +38822,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/uikit/nsmutableparagraphstyle/basewritingdirection",
       "area": "UIKit/ParagraphStyle",
-      "compileProbe": null
+      "compileProbe": "UIKit/ParagraphStyle/compile_NSMutableParagraphStyle_properties"
     },
     {
       "name": "NSMutableParagraphStyle.setParagraphStyle(_:)",
@@ -38839,7 +38839,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/uikit/nsmutableparagraphstyle/setparagraphstyle(_:)",
       "area": "UIKit/ParagraphStyle",
-      "compileProbe": null
+      "compileProbe": "UIKit/ParagraphStyle/compile_NSMutableParagraphStyle_methods"
     },
     {
       "name": "NSMutableParagraphStyle.addTabStop(_:)",
@@ -38856,7 +38856,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/uikit/nsmutableparagraphstyle/addtabstop(_:)",
       "area": "UIKit/ParagraphStyle",
-      "compileProbe": null
+      "compileProbe": "UIKit/ParagraphStyle/compile_NSMutableParagraphStyle_methods"
     },
     {
       "name": "NSMutableParagraphStyle.removeTabStop(_:)",
@@ -38873,7 +38873,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/uikit/nsmutableparagraphstyle/removetabstop(_:)",
       "area": "UIKit/ParagraphStyle",
-      "compileProbe": null
+      "compileProbe": "UIKit/ParagraphStyle/compile_NSMutableParagraphStyle_methods"
     },
     {
       "name": "NSMutableParagraphStyle.headerLevel",
@@ -38918,7 +38918,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/uikit/nstexttab",
       "area": "UIKit/ParagraphStyle",
-      "compileProbe": null,
+      "compileProbe": "UIKit/ParagraphStyle/compile_NSTextTab_conformances",
       "membersTranscribed": true
     },
     {
@@ -38936,7 +38936,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/uikit/nstexttab",
       "area": "UIKit/ParagraphStyle",
-      "compileProbe": null
+      "compileProbe": "UIKit/ParagraphStyle/compile_NSTextTab_conformances"
     },
     {
       "name": "NSTextTab:CustomDebugStringConvertible",
@@ -38953,7 +38953,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/uikit/nstexttab",
       "area": "UIKit/ParagraphStyle",
-      "compileProbe": null
+      "compileProbe": "UIKit/ParagraphStyle/compile_NSTextTab_conformances"
     },
     {
       "name": "NSTextTab:CustomStringConvertible",
@@ -38970,7 +38970,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/uikit/nstexttab",
       "area": "UIKit/ParagraphStyle",
-      "compileProbe": null
+      "compileProbe": "UIKit/ParagraphStyle/compile_NSTextTab_conformances"
     },
     {
       "name": "NSTextTab:Equatable",
@@ -38987,7 +38987,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/uikit/nstexttab",
       "area": "UIKit/ParagraphStyle",
-      "compileProbe": null
+      "compileProbe": "UIKit/ParagraphStyle/compile_NSTextTab_conformances"
     },
     {
       "name": "NSTextTab:Hashable",
@@ -39004,7 +39004,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/uikit/nstexttab",
       "area": "UIKit/ParagraphStyle",
-      "compileProbe": null
+      "compileProbe": "UIKit/ParagraphStyle/compile_NSTextTab_conformances"
     },
     {
       "name": "NSTextTab:NSCoding",
@@ -39021,7 +39021,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/uikit/nstexttab",
       "area": "UIKit/ParagraphStyle",
-      "compileProbe": null
+      "compileProbe": "UIKit/ParagraphStyle/compile_NSTextTab_conformances"
     },
     {
       "name": "NSTextTab:NSCopying",
@@ -39038,7 +39038,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/uikit/nstexttab",
       "area": "UIKit/ParagraphStyle",
-      "compileProbe": null
+      "compileProbe": "UIKit/ParagraphStyle/compile_NSTextTab_conformances"
     },
     {
       "name": "NSTextTab:NSObjectProtocol",
@@ -39055,7 +39055,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/uikit/nstexttab",
       "area": "UIKit/ParagraphStyle",
-      "compileProbe": null
+      "compileProbe": "UIKit/ParagraphStyle/compile_NSTextTab_conformances"
     },
     {
       "name": "NSTextTab:NSSecureCoding",
@@ -39072,7 +39072,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/uikit/nstexttab",
       "area": "UIKit/ParagraphStyle",
-      "compileProbe": null
+      "compileProbe": "UIKit/ParagraphStyle/compile_NSTextTab_conformances"
     },
     {
       "name": "NSTextTab.init(textAlignment:location:options:)",
@@ -39089,7 +39089,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/uikit/nstexttab/init(textalignment:location:options:)",
       "area": "UIKit/ParagraphStyle",
-      "compileProbe": null
+      "compileProbe": "UIKit/ParagraphStyle/compile_NSTextTab_members"
     },
     {
       "name": "NSTextTab.init(coder:)",
@@ -39106,7 +39106,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/uikit/nstexttab/init(coder:)",
       "area": "UIKit/ParagraphStyle",
-      "compileProbe": null
+      "compileProbe": "UIKit/ParagraphStyle/compile_NSTextTab_members"
     },
     {
       "name": "NSTextTab.location",
@@ -39123,7 +39123,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/uikit/nstexttab/location",
       "area": "UIKit/ParagraphStyle",
-      "compileProbe": null
+      "compileProbe": "UIKit/ParagraphStyle/compile_NSTextTab_members"
     },
     {
       "name": "NSTextTab.alignment",
@@ -39140,7 +39140,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/uikit/nstexttab/alignment",
       "area": "UIKit/ParagraphStyle",
-      "compileProbe": null
+      "compileProbe": "UIKit/ParagraphStyle/compile_NSTextTab_members"
     },
     {
       "name": "NSTextTab.options",
@@ -39157,7 +39157,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/uikit/nstexttab/options",
       "area": "UIKit/ParagraphStyle",
-      "compileProbe": null
+      "compileProbe": "UIKit/ParagraphStyle/compile_NSTextTab_members"
     },
     {
       "name": "NSTextTab.columnTerminators(for:)",
@@ -39174,7 +39174,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/uikit/nstexttab/columnterminators(for:)",
       "area": "UIKit/ParagraphStyle",
-      "compileProbe": null
+      "compileProbe": "UIKit/ParagraphStyle/compile_NSTextTab_members"
     },
     {
       "name": "NSTextTab.init(type:location:)",
@@ -39219,7 +39219,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nscopying/copy(with:)",
       "area": "UIKit/ParagraphStyle",
-      "compileProbe": null,
+      "compileProbe": "UIKit/ParagraphStyle/compile_NSTextTab_members",
       "requirementOf": "NSCopying"
     },
     {
@@ -39237,7 +39237,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nscoding/encode(with:)",
       "area": "UIKit/ParagraphStyle",
-      "compileProbe": null,
+      "compileProbe": "UIKit/ParagraphStyle/compile_NSTextTab_members",
       "requirementOf": "NSCoding"
     },
     {
@@ -39255,7 +39255,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nssecurecoding/supportssecurecoding",
       "area": "UIKit/ParagraphStyle",
-      "compileProbe": null,
+      "compileProbe": "UIKit/ParagraphStyle/compile_NSTextTab_members",
       "requirementOf": "NSSecureCoding"
     },
     {
@@ -39273,7 +39273,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/uikit/nstexttab/optionkey",
       "area": "UIKit/ParagraphStyle",
-      "compileProbe": null,
+      "compileProbe": "UIKit/ParagraphStyle/compile_NSTextTab_OptionKey",
       "membersTranscribed": true
     },
     {
@@ -39291,7 +39291,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/uikit/nstexttab/optionkey",
       "area": "UIKit/ParagraphStyle",
-      "compileProbe": null
+      "compileProbe": "UIKit/ParagraphStyle/compile_NSTextTab_OptionKey"
     },
     {
       "name": "NSTextTab.OptionKey:Hashable",
@@ -39308,7 +39308,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/uikit/nstexttab/optionkey",
       "area": "UIKit/ParagraphStyle",
-      "compileProbe": null
+      "compileProbe": "UIKit/ParagraphStyle/compile_NSTextTab_OptionKey"
     },
     {
       "name": "NSTextTab.OptionKey:RawRepresentable",
@@ -39325,7 +39325,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/uikit/nstexttab/optionkey",
       "area": "UIKit/ParagraphStyle",
-      "compileProbe": null
+      "compileProbe": "UIKit/ParagraphStyle/compile_NSTextTab_OptionKey"
     },
     {
       "name": "NSTextTab.OptionKey:Sendable",
@@ -39342,7 +39342,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/uikit/nstexttab/optionkey",
       "area": "UIKit/ParagraphStyle",
-      "compileProbe": null
+      "compileProbe": "UIKit/ParagraphStyle/compile_NSTextTab_OptionKey"
     },
     {
       "name": "NSTextTab.OptionKey:SendableMetatype",
@@ -39359,7 +39359,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/uikit/nstexttab/optionkey",
       "area": "UIKit/ParagraphStyle",
-      "compileProbe": null
+      "compileProbe": "UIKit/ParagraphStyle/compile_NSTextTab_OptionKey"
     },
     {
       "name": "NSTextTab.OptionKey.columnTerminators",
@@ -39376,7 +39376,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/uikit/nstexttab/optionkey/columnterminators",
       "area": "UIKit/ParagraphStyle",
-      "compileProbe": null
+      "compileProbe": "UIKit/ParagraphStyle/compile_NSTextTab_OptionKey"
     },
     {
       "name": "NSTextTab.OptionKey.init(rawValue:)",
@@ -39393,7 +39393,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/uikit/nstexttab/optionkey/init(rawvalue:)",
       "area": "UIKit/ParagraphStyle",
-      "compileProbe": null
+      "compileProbe": "UIKit/ParagraphStyle/compile_NSTextTab_OptionKey"
     },
     {
       "name": "NSTextTab.OptionKey.rawValue",
@@ -39410,7 +39410,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/uikit/nstexttab/optionkey",
       "area": "UIKit/ParagraphStyle",
-      "compileProbe": null,
+      "compileProbe": "UIKit/ParagraphStyle/compile_NSTextTab_OptionKey",
       "requirementOf": "RawRepresentable"
     },
     {
@@ -39428,7 +39428,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/uikit/nsparagraphstyle/linebreakstrategy-swift.struct",
       "area": "UIKit/ParagraphStyle",
-      "compileProbe": null,
+      "compileProbe": "UIKit/ParagraphStyle/compile_NSParagraphStyle_LineBreakStrategy",
       "membersTranscribed": true
     },
     {
@@ -39446,7 +39446,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/uikit/nsparagraphstyle/linebreakstrategy-swift.struct",
       "area": "UIKit/ParagraphStyle",
-      "compileProbe": null
+      "compileProbe": "UIKit/ParagraphStyle/compile_NSParagraphStyle_LineBreakStrategy"
     },
     {
       "name": "NSParagraphStyle.LineBreakStrategy:Equatable",
@@ -39463,7 +39463,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/uikit/nsparagraphstyle/linebreakstrategy-swift.struct",
       "area": "UIKit/ParagraphStyle",
-      "compileProbe": null
+      "compileProbe": "UIKit/ParagraphStyle/compile_NSParagraphStyle_LineBreakStrategy"
     },
     {
       "name": "NSParagraphStyle.LineBreakStrategy:ExpressibleByArrayLiteral",
@@ -39480,7 +39480,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/uikit/nsparagraphstyle/linebreakstrategy-swift.struct",
       "area": "UIKit/ParagraphStyle",
-      "compileProbe": null
+      "compileProbe": "UIKit/ParagraphStyle/compile_NSParagraphStyle_LineBreakStrategy"
     },
     {
       "name": "NSParagraphStyle.LineBreakStrategy:OptionSet",
@@ -39497,7 +39497,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/uikit/nsparagraphstyle/linebreakstrategy-swift.struct",
       "area": "UIKit/ParagraphStyle",
-      "compileProbe": null
+      "compileProbe": "UIKit/ParagraphStyle/compile_NSParagraphStyle_LineBreakStrategy"
     },
     {
       "name": "NSParagraphStyle.LineBreakStrategy:RawRepresentable",
@@ -39514,7 +39514,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/uikit/nsparagraphstyle/linebreakstrategy-swift.struct",
       "area": "UIKit/ParagraphStyle",
-      "compileProbe": null
+      "compileProbe": "UIKit/ParagraphStyle/compile_NSParagraphStyle_LineBreakStrategy"
     },
     {
       "name": "NSParagraphStyle.LineBreakStrategy:Sendable",
@@ -39531,7 +39531,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/uikit/nsparagraphstyle/linebreakstrategy-swift.struct",
       "area": "UIKit/ParagraphStyle",
-      "compileProbe": null
+      "compileProbe": "UIKit/ParagraphStyle/compile_NSParagraphStyle_LineBreakStrategy"
     },
     {
       "name": "NSParagraphStyle.LineBreakStrategy:SendableMetatype",
@@ -39548,7 +39548,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/uikit/nsparagraphstyle/linebreakstrategy-swift.struct",
       "area": "UIKit/ParagraphStyle",
-      "compileProbe": null
+      "compileProbe": "UIKit/ParagraphStyle/compile_NSParagraphStyle_LineBreakStrategy"
     },
     {
       "name": "NSParagraphStyle.LineBreakStrategy:SetAlgebra",
@@ -39565,7 +39565,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/uikit/nsparagraphstyle/linebreakstrategy-swift.struct",
       "area": "UIKit/ParagraphStyle",
-      "compileProbe": null
+      "compileProbe": "UIKit/ParagraphStyle/compile_NSParagraphStyle_LineBreakStrategy"
     },
     {
       "name": "NSParagraphStyle.LineBreakStrategy.pushOut",
@@ -39582,7 +39582,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/uikit/nsparagraphstyle/linebreakstrategy-swift.struct/pushout",
       "area": "UIKit/ParagraphStyle",
-      "compileProbe": null
+      "compileProbe": "UIKit/ParagraphStyle/compile_NSParagraphStyle_LineBreakStrategy"
     },
     {
       "name": "NSParagraphStyle.LineBreakStrategy.hangulWordPriority",
@@ -39599,7 +39599,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/uikit/nsparagraphstyle/linebreakstrategy-swift.struct/hangulwordpriority",
       "area": "UIKit/ParagraphStyle",
-      "compileProbe": null
+      "compileProbe": "UIKit/ParagraphStyle/compile_NSParagraphStyle_LineBreakStrategy"
     },
     {
       "name": "NSParagraphStyle.LineBreakStrategy.standard",
@@ -39616,7 +39616,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/uikit/nsparagraphstyle/linebreakstrategy-swift.struct/standard",
       "area": "UIKit/ParagraphStyle",
-      "compileProbe": null
+      "compileProbe": "UIKit/ParagraphStyle/compile_NSParagraphStyle_LineBreakStrategy"
     },
     {
       "name": "NSParagraphStyle.LineBreakStrategy.init(rawValue:)",
@@ -39633,7 +39633,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/uikit/nsparagraphstyle/linebreakstrategy-swift.struct/init(rawvalue:)",
       "area": "UIKit/ParagraphStyle",
-      "compileProbe": null
+      "compileProbe": "UIKit/ParagraphStyle/compile_NSParagraphStyle_LineBreakStrategy"
     },
     {
       "name": "NSParagraphStyle.LineBreakStrategy.rawValue",
@@ -39650,7 +39650,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/uikit/nsparagraphstyle/linebreakstrategy-swift.struct",
       "area": "UIKit/ParagraphStyle",
-      "compileProbe": null,
+      "compileProbe": "UIKit/ParagraphStyle/compile_NSParagraphStyle_LineBreakStrategy",
       "requirementOf": "RawRepresentable"
     },
     {
@@ -39668,7 +39668,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/uikit/nstextalignment",
       "area": "UIKit/ParagraphStyle",
-      "compileProbe": null,
+      "compileProbe": "UIKit/ParagraphStyle/compile_NSTextAlignment",
       "membersTranscribed": true
     },
     {
@@ -39686,7 +39686,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/uikit/nstextalignment",
       "area": "UIKit/ParagraphStyle",
-      "compileProbe": null
+      "compileProbe": "UIKit/ParagraphStyle/compile_NSTextAlignment"
     },
     {
       "name": "NSTextAlignment:Equatable",
@@ -39703,7 +39703,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/uikit/nstextalignment",
       "area": "UIKit/ParagraphStyle",
-      "compileProbe": null
+      "compileProbe": "UIKit/ParagraphStyle/compile_NSTextAlignment"
     },
     {
       "name": "NSTextAlignment:Hashable",
@@ -39720,7 +39720,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/uikit/nstextalignment",
       "area": "UIKit/ParagraphStyle",
-      "compileProbe": null
+      "compileProbe": "UIKit/ParagraphStyle/compile_NSTextAlignment"
     },
     {
       "name": "NSTextAlignment:RawRepresentable",
@@ -39737,7 +39737,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/uikit/nstextalignment",
       "area": "UIKit/ParagraphStyle",
-      "compileProbe": null
+      "compileProbe": "UIKit/ParagraphStyle/compile_NSTextAlignment"
     },
     {
       "name": "NSTextAlignment:Sendable",
@@ -39754,7 +39754,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/uikit/nstextalignment",
       "area": "UIKit/ParagraphStyle",
-      "compileProbe": null
+      "compileProbe": "UIKit/ParagraphStyle/compile_NSTextAlignment"
     },
     {
       "name": "NSTextAlignment:SendableMetatype",
@@ -39771,7 +39771,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/uikit/nstextalignment",
       "area": "UIKit/ParagraphStyle",
-      "compileProbe": null
+      "compileProbe": "UIKit/ParagraphStyle/compile_NSTextAlignment"
     },
     {
       "name": "NSTextAlignment.left",
@@ -39788,7 +39788,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/uikit/nstextalignment/left",
       "area": "UIKit/ParagraphStyle",
-      "compileProbe": null
+      "compileProbe": "UIKit/ParagraphStyle/compile_NSTextAlignment"
     },
     {
       "name": "NSTextAlignment.center",
@@ -39805,7 +39805,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/uikit/nstextalignment/center",
       "area": "UIKit/ParagraphStyle",
-      "compileProbe": null
+      "compileProbe": "UIKit/ParagraphStyle/compile_NSTextAlignment"
     },
     {
       "name": "NSTextAlignment.right",
@@ -39822,7 +39822,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/uikit/nstextalignment/right",
       "area": "UIKit/ParagraphStyle",
-      "compileProbe": null
+      "compileProbe": "UIKit/ParagraphStyle/compile_NSTextAlignment"
     },
     {
       "name": "NSTextAlignment.justified",
@@ -39839,7 +39839,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/uikit/nstextalignment/justified",
       "area": "UIKit/ParagraphStyle",
-      "compileProbe": null
+      "compileProbe": "UIKit/ParagraphStyle/compile_NSTextAlignment"
     },
     {
       "name": "NSTextAlignment.natural",
@@ -39856,7 +39856,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/uikit/nstextalignment/natural",
       "area": "UIKit/ParagraphStyle",
-      "compileProbe": null
+      "compileProbe": "UIKit/ParagraphStyle/compile_NSTextAlignment"
     },
     {
       "name": "NSTextAlignment.init(rawValue:)",
@@ -39873,7 +39873,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/uikit/nstextalignment/init(rawvalue:)",
       "area": "UIKit/ParagraphStyle",
-      "compileProbe": null
+      "compileProbe": "UIKit/ParagraphStyle/compile_NSTextAlignment"
     },
     {
       "name": "NSTextAlignment.rawValue",
@@ -39890,7 +39890,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/uikit/nstextalignment",
       "area": "UIKit/ParagraphStyle",
-      "compileProbe": null,
+      "compileProbe": "UIKit/ParagraphStyle/compile_NSTextAlignment",
       "requirementOf": "RawRepresentable"
     },
     {
@@ -39908,7 +39908,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/uikit/nslinebreakmode",
       "area": "UIKit/ParagraphStyle",
-      "compileProbe": null,
+      "compileProbe": "UIKit/ParagraphStyle/compile_NSLineBreakMode",
       "membersTranscribed": true
     },
     {
@@ -39926,7 +39926,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/uikit/nslinebreakmode",
       "area": "UIKit/ParagraphStyle",
-      "compileProbe": null
+      "compileProbe": "UIKit/ParagraphStyle/compile_NSLineBreakMode"
     },
     {
       "name": "NSLineBreakMode:Equatable",
@@ -39943,7 +39943,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/uikit/nslinebreakmode",
       "area": "UIKit/ParagraphStyle",
-      "compileProbe": null
+      "compileProbe": "UIKit/ParagraphStyle/compile_NSLineBreakMode"
     },
     {
       "name": "NSLineBreakMode:Hashable",
@@ -39960,7 +39960,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/uikit/nslinebreakmode",
       "area": "UIKit/ParagraphStyle",
-      "compileProbe": null
+      "compileProbe": "UIKit/ParagraphStyle/compile_NSLineBreakMode"
     },
     {
       "name": "NSLineBreakMode:RawRepresentable",
@@ -39977,7 +39977,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/uikit/nslinebreakmode",
       "area": "UIKit/ParagraphStyle",
-      "compileProbe": null
+      "compileProbe": "UIKit/ParagraphStyle/compile_NSLineBreakMode"
     },
     {
       "name": "NSLineBreakMode:Sendable",
@@ -39994,7 +39994,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/uikit/nslinebreakmode",
       "area": "UIKit/ParagraphStyle",
-      "compileProbe": null
+      "compileProbe": "UIKit/ParagraphStyle/compile_NSLineBreakMode"
     },
     {
       "name": "NSLineBreakMode:SendableMetatype",
@@ -40011,7 +40011,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/uikit/nslinebreakmode",
       "area": "UIKit/ParagraphStyle",
-      "compileProbe": null
+      "compileProbe": "UIKit/ParagraphStyle/compile_NSLineBreakMode"
     },
     {
       "name": "NSLineBreakMode.byWordWrapping",
@@ -40028,7 +40028,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/uikit/nslinebreakmode/bywordwrapping",
       "area": "UIKit/ParagraphStyle",
-      "compileProbe": null
+      "compileProbe": "UIKit/ParagraphStyle/compile_NSLineBreakMode"
     },
     {
       "name": "NSLineBreakMode.byCharWrapping",
@@ -40045,7 +40045,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/uikit/nslinebreakmode/bycharwrapping",
       "area": "UIKit/ParagraphStyle",
-      "compileProbe": null
+      "compileProbe": "UIKit/ParagraphStyle/compile_NSLineBreakMode"
     },
     {
       "name": "NSLineBreakMode.byClipping",
@@ -40062,7 +40062,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/uikit/nslinebreakmode/byclipping",
       "area": "UIKit/ParagraphStyle",
-      "compileProbe": null
+      "compileProbe": "UIKit/ParagraphStyle/compile_NSLineBreakMode"
     },
     {
       "name": "NSLineBreakMode.byTruncatingHead",
@@ -40079,7 +40079,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/uikit/nslinebreakmode/bytruncatinghead",
       "area": "UIKit/ParagraphStyle",
-      "compileProbe": null
+      "compileProbe": "UIKit/ParagraphStyle/compile_NSLineBreakMode"
     },
     {
       "name": "NSLineBreakMode.byTruncatingTail",
@@ -40096,7 +40096,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/uikit/nslinebreakmode/bytruncatingtail",
       "area": "UIKit/ParagraphStyle",
-      "compileProbe": null
+      "compileProbe": "UIKit/ParagraphStyle/compile_NSLineBreakMode"
     },
     {
       "name": "NSLineBreakMode.byTruncatingMiddle",
@@ -40113,7 +40113,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/uikit/nslinebreakmode/bytruncatingmiddle",
       "area": "UIKit/ParagraphStyle",
-      "compileProbe": null
+      "compileProbe": "UIKit/ParagraphStyle/compile_NSLineBreakMode"
     },
     {
       "name": "NSLineBreakMode.init(rawValue:)",
@@ -40130,7 +40130,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/uikit/nslinebreakmode/init(rawvalue:)",
       "area": "UIKit/ParagraphStyle",
-      "compileProbe": null
+      "compileProbe": "UIKit/ParagraphStyle/compile_NSLineBreakMode"
     },
     {
       "name": "NSLineBreakMode.rawValue",
@@ -40147,7 +40147,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/uikit/nslinebreakmode",
       "area": "UIKit/ParagraphStyle",
-      "compileProbe": null,
+      "compileProbe": "UIKit/ParagraphStyle/compile_NSLineBreakMode",
       "requirementOf": "RawRepresentable"
     },
     {
@@ -40165,7 +40165,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/uikit/nswritingdirection",
       "area": "UIKit/ParagraphStyle",
-      "compileProbe": null,
+      "compileProbe": "UIKit/ParagraphStyle/compile_NSWritingDirection",
       "membersTranscribed": true
     },
     {
@@ -40183,7 +40183,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/uikit/nswritingdirection",
       "area": "UIKit/ParagraphStyle",
-      "compileProbe": null
+      "compileProbe": "UIKit/ParagraphStyle/compile_NSWritingDirection"
     },
     {
       "name": "NSWritingDirection:Equatable",
@@ -40200,7 +40200,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/uikit/nswritingdirection",
       "area": "UIKit/ParagraphStyle",
-      "compileProbe": null
+      "compileProbe": "UIKit/ParagraphStyle/compile_NSWritingDirection"
     },
     {
       "name": "NSWritingDirection:Hashable",
@@ -40217,7 +40217,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/uikit/nswritingdirection",
       "area": "UIKit/ParagraphStyle",
-      "compileProbe": null
+      "compileProbe": "UIKit/ParagraphStyle/compile_NSWritingDirection"
     },
     {
       "name": "NSWritingDirection:RawRepresentable",
@@ -40234,7 +40234,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/uikit/nswritingdirection",
       "area": "UIKit/ParagraphStyle",
-      "compileProbe": null
+      "compileProbe": "UIKit/ParagraphStyle/compile_NSWritingDirection"
     },
     {
       "name": "NSWritingDirection:Sendable",
@@ -40251,7 +40251,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/uikit/nswritingdirection",
       "area": "UIKit/ParagraphStyle",
-      "compileProbe": null
+      "compileProbe": "UIKit/ParagraphStyle/compile_NSWritingDirection"
     },
     {
       "name": "NSWritingDirection:SendableMetatype",
@@ -40268,7 +40268,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/uikit/nswritingdirection",
       "area": "UIKit/ParagraphStyle",
-      "compileProbe": null
+      "compileProbe": "UIKit/ParagraphStyle/compile_NSWritingDirection"
     },
     {
       "name": "NSWritingDirection.natural",
@@ -40285,7 +40285,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/uikit/nswritingdirection/natural",
       "area": "UIKit/ParagraphStyle",
-      "compileProbe": null
+      "compileProbe": "UIKit/ParagraphStyle/compile_NSWritingDirection"
     },
     {
       "name": "NSWritingDirection.leftToRight",
@@ -40302,7 +40302,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/uikit/nswritingdirection/lefttoright",
       "area": "UIKit/ParagraphStyle",
-      "compileProbe": null
+      "compileProbe": "UIKit/ParagraphStyle/compile_NSWritingDirection"
     },
     {
       "name": "NSWritingDirection.rightToLeft",
@@ -40319,7 +40319,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/uikit/nswritingdirection/righttoleft",
       "area": "UIKit/ParagraphStyle",
-      "compileProbe": null
+      "compileProbe": "UIKit/ParagraphStyle/compile_NSWritingDirection"
     },
     {
       "name": "NSWritingDirection.init(rawValue:)",
@@ -40336,7 +40336,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/uikit/nswritingdirection/init(rawvalue:)",
       "area": "UIKit/ParagraphStyle",
-      "compileProbe": null
+      "compileProbe": "UIKit/ParagraphStyle/compile_NSWritingDirection"
     },
     {
       "name": "NSWritingDirection.rawValue",
@@ -40353,7 +40353,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/uikit/nswritingdirection",
       "area": "UIKit/ParagraphStyle",
-      "compileProbe": null,
+      "compileProbe": "UIKit/ParagraphStyle/compile_NSWritingDirection",
       "requirementOf": "RawRepresentable"
     },
     {
@@ -40371,7 +40371,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/uikit/nstextalignment/init(_:)",
       "area": "UIKit/ParagraphStyle",
-      "compileProbe": null
+      "compileProbe": "UIKit/ParagraphStyle/compile_NSTextAlignment_init_CTTextAlignment"
     },
     {
       "name": "NSTextBlock",
