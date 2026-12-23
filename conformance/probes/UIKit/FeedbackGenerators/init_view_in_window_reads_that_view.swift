@@ -20,25 +20,52 @@ private func note(_ method: String, _ view: UIView?) {
     calls.append(method + ":" + argument)
 }
 
-private final class RecordingImpact: UIImpactFeedbackGenerator {
+@MainActor private var reads: [String] = []
+
+@MainActor
+private func seen(_ generator: UIFeedbackGenerator) -> String {
+    guard let view = generator.view else { return "nil" }
+    return view === knownView ? "that_view" : "another"
+}
+
+private final class SkippingImpact: UIImpactFeedbackGenerator {
     override func willMove(to view: UIView?) {
         note("willMove", view)
-        super.willMove(to: view)
+        reads.append("willMove:" + seen(self))
     }
     override func didMove(to view: UIView?) {
         note("didMove", view)
+        reads.append("didMove:" + seen(self))
+    }
+}
+
+private final class RecordingImpact: UIImpactFeedbackGenerator {
+    override func willMove(to view: UIView?) {
+        note("willMove", view)
+        reads.append("willMove:before_super:" + seen(self))
+        super.willMove(to: view)
+        reads.append("willMove:after_super:" + seen(self))
+    }
+    override func didMove(to view: UIView?) {
+        note("didMove", view)
+        reads.append("didMove:before_super:" + seen(self))
         super.didMove(to: view)
+        reads.append("didMove:after_super:" + seen(self))
     }
 }
 
 private final class RecordingNotification: UINotificationFeedbackGenerator {
     override func willMove(to view: UIView?) {
         note("willMove", view)
+        reads.append("willMove:before_super:" + seen(self))
         super.willMove(to: view)
+        reads.append("willMove:after_super:" + seen(self))
     }
     override func didMove(to view: UIView?) {
         note("didMove", view)
+        reads.append("didMove:before_super:" + seen(self))
         super.didMove(to: view)
+        reads.append("didMove:after_super:" + seen(self))
     }
 }
 
@@ -62,4 +89,20 @@ func probe_UIKit_FeedbackGenerators_init_view_in_window_reads_that_view(_ r: Rec
     withExtendedLifetime((recordingImpact, recordingNotification)) {}
     knownView = nil
     calls = []
+
+    // What `view` reads inside the overrides, and after an initializer whose overrides skip super.
+    knownView = view
+    reads = []
+    let readingImpact = RecordingImpact(view: view)
+    r.record("impact_override_reads", reads)
+    r.record("impact_view_after", seen(readingImpact))
+    reads = []
+    calls = []
+    let skippingImpact = SkippingImpact(view: view)
+    r.record("skipping_super_calls", calls)
+    r.record("skipping_super_reads", reads)
+    r.record("skipping_super_view_after", seen(skippingImpact))
+    knownView = nil
+    calls = []
+    reads = []
 }

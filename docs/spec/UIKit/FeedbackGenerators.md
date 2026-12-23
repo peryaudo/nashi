@@ -91,6 +91,10 @@ Probe names are under `UIKit/FeedbackGenerators/`.
   once each, with that view, in a window or in none (the `_override_calls` keys of
   `init_view_in_window_reads_that_view`, `init_view_outside_window_reads_that_view` and
   `init_style_view_reads_that_view`).
+- U11. What `view` reads inside those overrides, before and after they call super, and after an
+  initializer whose overrides do not call super: open until the oracle answers. The same three probes
+  record it for an impact subclass, under the keys containing `_override_reads`, `_view_after` and
+  `skipping_super`.
 
 ## Not probed
 
