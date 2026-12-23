@@ -9,7 +9,6 @@ func probe_UIKit_TextAttributes_compile_Key_text(_ r: Recorder) {
         .link,
         .replacementIndex,
         .shadow,
-        .suggestionHighlight,
         .textEffect,
         .textHighlightColorScheme,
         .textHighlightStyle,

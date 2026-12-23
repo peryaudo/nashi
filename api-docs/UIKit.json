@@ -43681,22 +43681,6 @@
       "compileProbe": null
     },
     {
-      "name": "NSAttributedString.Key.suggestionHighlight",
-      "kind": "property",
-      "declaration": "static let suggestionHighlight: NSAttributedString.Key",
-      "availability": {
-        "iOS": "16.0",
-        "iPadOS": "16.0",
-        "macCatalyst": "16.0",
-        "macOS": "13.0",
-        "visionOS": "1.0"
-      },
-      "deprecated": false,
-      "url": "https://developer.apple.com/documentation/foundation/nsattributedstring/key/suggestionhighlight",
-      "area": "UIKit/TextAttributes",
-      "compileProbe": "UIKit/TextAttributes/compile_Key_text"
-    },
-    {
       "name": "NSAttributedString.Key.textAlternatives",
       "kind": "property",
       "declaration": "static let textAlternatives: NSAttributedString.Key",

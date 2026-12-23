@@ -16,6 +16,9 @@
 - The value types of `textHighlightStyle`, `textHighlightColorScheme`, `textEffect`,
   `writingDirection` and `adaptiveImageGlyph` are not part of this area.
 
+- `NSAttributedString.Key.suggestionHighlight` is documented, but the oracle's compiler has no
+  such member, so it has no api-docs entry.
+
 ## Public probes that stay failing
 
 In `conformance/probes/UIKit/TextAttributes/`:

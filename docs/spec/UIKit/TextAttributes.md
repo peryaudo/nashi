@@ -57,7 +57,7 @@ The pages say which object each value is and what an absent attribute means:
 | `attachment` | `NSTextAttachment` | nil |
 | `link` | `NSURL` (preferred) or `NSString` | nil |
 | `textEffect` | `NSString` | nil |
-| `textItemTag`, `suggestionHighlight` | `NSString` | |
+| `textItemTag` | `NSString` | |
 | `textHighlightStyle`, `textHighlightColorScheme` | structures of `NSAttributedString` | nil |
 | `adaptiveImageGlyph` | `NSAdaptiveImageGlyph` | nil |
 | `obliqueness`, `expansion` | `NSNumber` floating point | 0; deprecated in 27.3 |
@@ -171,6 +171,20 @@ constant, one line each (R68).
 - U21. `.attachment` added over ordinary characters: kept or removed.
 - U22. `.underlineStyle` set to `NSUnderlineStyle.single.rawValue` and to the struct itself:
   what `as? Int`, `as? NSNumber` and `as? NSUnderlineStyle` of the stored value give.
+
+## Oracle answers
+
+- `suggestionHighlight` has a page (iOS 16.0, listed under Foundation), but the oracle's compiler
+  reports that `NSAttributedString.Key` has no such member in a file importing Foundation, UIKit
+  and CoreGraphics. It has no api-docs entry and is not to be declared.
+
+## Ended the process
+
+- Setting `NSShadow.shadowColor` of a new shadow to a `CGColor` (sRGB, opaque orange) raised an
+  `NSInvalidArgumentException`: the setter sends the value `copyWithZone:`, which the `CGColor`
+  does not recognize. Precondition: a non-nil value that does not respond to `copyWithZone:`.
+  `shadow_color_core_graphics_value` gives the same color wrapped in a `UIColor`, and
+  `shadow_color_string_value` a value that is no color but can be copied.
 
 ## Compile probes
 
