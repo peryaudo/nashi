@@ -162,15 +162,15 @@ func probe_CoreText_LineDrawing_line_scaled_matrix(_ r: Recorder) {
         ("markLowered", CGAffineTransform(a: 1, b: -0.25, c: 0, d: 1, tx: 0, ty: 0)),
     ]
     // Points at least a pixel from every edge: inside the mark, then around it. For the two shears of b alone,
-    // where the offset's y may take none, once or twice b times its x, each point tells those apart.
+    // the points tell the offset's y taking b times its x not at all, once or twice from it taking b times its own y.
     let markPoints: [String: [(Double, Double)]] = [
         "markPlain": [(92, 129), (98, 129), (106, 130), (109, 129), (88, 129), (98, 133), (98, 126)],
         "markStretched": [(103, 154), (117, 154), (133, 156), (137, 154), (99, 154), (117, 159), (117, 150)],
         "markSheared": [(151, 129), (158, 129), (166, 130), (169, 129), (147, 129), (158, 133), (158, 126)],
         "markBacksheared": [(62, 129), (68, 129), (75, 130), (80, 129), (58, 129), (68, 133), (68, 126)],
         "markTurned": [(53, 122), (58, 125), (64, 129), (67, 132), (50, 119), (56, 128), (60, 122)],
-        "markRaised": [(92, 128), (93, 118), (106, 121), (86, 149)],
-        "markLowered": [(92, 131), (92, 136), (92, 141), (106, 128), (106, 133), (106, 138), (114, 149)],
+        "markRaised": [(99, 133), (93, 118), (106, 121), (86, 149)],
+        "markLowered": [(92, 129), (92, 136), (92, 141), (106, 125), (106, 133), (106, 138), (114, 149)],
     ]
     for (name, matrix) in placed {
         var copy = matrix
