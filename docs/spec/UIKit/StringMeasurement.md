@@ -177,7 +177,7 @@ Probes are of `conformance/probes/UIKit/StringMeasurement/`; BIZ is BIZ UDGothic
   (`limit_zero_height`).
 - U9. Only whole lines within the height are kept, and always one (`height_limit_wrapped`, `height_limit_hard_breaks`).
 - U10, U11. A line is ascent plus descent, unrounded. `usesFontLeading` adds the leading to every line, the last one
-  included, and in plain mode lowers the origin by it. `UIFont.lineHeight` of Liberation leaves the leading out
+  included, and in plain mode lowers the origin by it. `UIFont.lineHeight` of Liberation leaves the leading out.
   This contradicts D11 of [UIFontTextStyles](UIFontTextStyles.md) for the leading (`leading_proportional`,
   `leading_proportional_large`, `leading_without_gap`, `fractional_line_steps`,
   `fractional_widths`, `options_alone_against_plain`).
