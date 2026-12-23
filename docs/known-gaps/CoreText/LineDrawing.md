@@ -1,8 +1,8 @@
 <!-- SPDX-License-Identifier: Apache-2.0 -->
 # Known gaps: CoreText/LineDrawing
 
-- 2026-12-22 (spec): coverage of edge pixels, and the rounding or subpixel placement of glyph origins, are not
-  claimed. Probes sample inside stems and outside glyphs, at least a pixel from an edge. The font smoothing and
+- 2026-12-22 (spec): coverage of edge pixels is not claimed; how glyph origins are rounded to pixels is asked
+  (U42 of the memo) and not implemented. Probes sample inside stems and outside glyphs, at least a pixel from an edge. The font smoothing and
   subpixel setters of `CGContext` belong to `CoreGraphics/CGContext` and are not specified here.
 - 2026-12-22 (spec): the other text members of `CGContext` (`showGlyphs(_:at:)`, `setFont(_:)`,
   `setCharacterSpacing(_:)`), `CGFont`, and the color attribute of UIKit,

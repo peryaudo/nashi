@@ -88,4 +88,38 @@ func probe_CoreText_LineDrawing_glyphs_fractional_position(_ r: Recorder) {
     guard let font = checkedFont(128), let context = canvas() else { return }
     draw("I", font, [CGPoint(x: 20.5, y: 30.25)], context)
     sample("pixels", context, [(37, 70), (37, 115), (26, 70), (50, 70)])
+    // Where the ink of one glyph lands for fractions of a pixel: the centroid of the ink, less that of the same
+    // glyph drawn at whole coordinates, in device pixels.
+    func inkCentre(_ context: CGContext) -> (x: Double, y: Double) {
+        guard let data = context.data else { return (0, 0) }
+        let bytes = data.assumingMemoryBound(to: UInt8.self)
+        let stride = context.bytesPerRow
+        var mass = 0.0, x = 0.0, y = 0.0
+        for row in 0..<256 {
+            for column in 0..<256 {
+                let weight = Double(255 - Int(bytes[row * stride + column * 4])) / 255
+                mass += weight
+                x += weight * (Double(column) + 0.5)
+                y += weight * (255.5 - Double(row))
+            }
+        }
+        return mass > 0 ? (x / mass, y / mass) : (0, 0)
+    }
+    for (key, scale) in [("origin", CGFloat(1)), ("scaledOrigin", CGFloat(2))] {
+        guard let sized = checkedFont(64 / scale) else { return }
+        func centre(_ fraction: CGFloat) -> (x: Double, y: Double)? {
+            guard let context = canvas() else { return nil }
+            context.scaleBy(x: scale, y: scale)
+            let place = 100 / scale + fraction
+            draw("I", sized, [CGPoint(x: place, y: place)], context)
+            return inkCentre(context)
+        }
+        guard let whole = centre(0) else { return }
+        var found: [[Double]] = []
+        for fraction: CGFloat in [0.1, 0.25, 0.5, 0.75, 0.9] {
+            guard let moved = centre(fraction) else { return }
+            found.append([100 + moved.x - whole.x, 100 + moved.y - whole.y])
+        }
+        r.record(key, found, as: .geometry)
+    }
 }

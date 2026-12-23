@@ -171,6 +171,21 @@ Later questions
   and below that place, which the implementation does not round to. The rotated font's origin, the one record
   with `b` not 0, gives no rule for `b`.
 
+## Asked, not yet answered
+
+The probes named record these; the goldens on hand do not hold the new records yet.
+
+- U42. Whether a glyph's origin is rounded to whole device pixels: the ink's origin of one glyph drawn with
+  `CTFontDrawGlyphs` at fractions 0.1 to 0.9 of x and y, plain and under a CTM of scale 2
+  (`glyphs_fractional_position`). U41's recorded origins are whole pixels, so this memo claims the placement of
+  glyphs to the pixel and asks here for the rule; the origins stay as the records of what was observed.
+- U43. The shaper offset in fonts with matrices (1, 0.25, 0, 1) and (1, -0.25, 0, 1): the mark's origin, and
+  samples that tell apart an offset whose y takes `b` times its x not at all, once or twice
+  (`line_scaled_matrix`). With `b` = 0.25 and once, the T hides the mark, so neither sample of it is dark, and an
+  `inkRatio` below 1 says that the recorded origin is not to be used. U41's marks are sampled there too, at
+  points at least a pixel from the edges of the rounded and the unrounded placement. The implementation does
+  not place a mark in a font with `b` not 0.
+
 ## Not probed
 
 Each names what the implementation does and the inputs that would settle it.
@@ -180,10 +195,6 @@ Each names what the implementation does and the inputs that would settle it.
 - The x height of a font with a matrix is not implemented (read it with the matrix (0.8, 0.6, -0.6, 0.8)).
 - A frame of a rotated or sheared font, and the frame size suggested for a font with any matrix, are not
   implemented (lay out "I\nI" with (0.8, 0.6, -0.6, 0.8), and ask the size with (2, 1.5)).
-- A line of a font with `b` not 0 and a shaper-offset glyph is not implemented (samples of the mark in fonts
-  (1, 0.25, 0, 1) and (1, -0.25, 0, 1)).
-- Glyph origins are not rounded to pixels; whether and how the simulator rounds them is not observed (the ink of
-  one glyph drawn at several fractional positions).
 - A negative glyph or character count, a non-finite position, matrix or font size, a drawing mode beyond 7, and
   an attribute value of another type are not implemented.
 
@@ -194,3 +205,5 @@ glyphs, at least a pixel from the edges. Liberation Sans is used where a rectang
 BIZ UDGothic for a curved outline, a kana and a surrogate pair. Font registration follows
 `docs/spec/CoreText/LineMeasure.md` and is undone at the end of each probe. The holdout observes behaviors of
 the public set with other inputs.
+The records of an ink's origin (`line_scaled_matrix`, `glyphs_fractional_position`) are positions worked out
+from the centroid of all of a glyph's ink, not samples of pixels.
