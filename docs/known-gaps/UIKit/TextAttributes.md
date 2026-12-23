@@ -9,7 +9,8 @@
 - `NSShadow` and `NSTextAttachment` archiving is not specified; `encode(with:)` and `init(coder:)`
   are unimplemented.
 - The object `fileWrapper` returns has no contents or file name, because Foundation declares no
-  member of `FileWrapper`. Setting a non-nil wrapper is unimplemented for the same reason.
+  member of `FileWrapper`; on iOS it is a regular file `Attachment.png` holding the data's bytes
+  or a PNG encoding of the image. Setting a non-nil wrapper is unimplemented for the same reason.
 - The pages list every key under Foundation without saying which module of the SDK brings each.
   Nashi declares them all in UIKit, so a file that imports only Foundation sees none of the
   Markdown, translation, inflection and formatting keys.

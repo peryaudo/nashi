@@ -137,8 +137,6 @@ open class NSTextAttachment: NSObject, NSSecureCoding {
     private var storedContents: Data?
     private var storedType: String?
     private var storedImage: UIImage?
-    // Given by a caller, or made when first read.
-    private var storedWrapper: FileWrapper?
 
     public override init() { super.init() }
 
@@ -164,7 +162,6 @@ open class NSTextAttachment: NSObject, NSSecureCoding {
         set {
             storedContents = newValue
             storedImage = nil
-            storedWrapper = nil
         }
     }
 
@@ -173,7 +170,6 @@ open class NSTextAttachment: NSObject, NSSecureCoding {
         set {
             storedType = newValue
             storedImage = nil
-            storedWrapper = nil
         }
     }
 
@@ -184,24 +180,18 @@ open class NSTextAttachment: NSObject, NSSecureCoding {
             storedImage = newValue
             storedContents = nil
             storedType = nil
-            storedWrapper = nil
         }
     }
 
+    // A new object on every read. Setting nil changes nothing (U12).
     open var fileWrapper: FileWrapper? {
         get {
-            if storedWrapper == nil, storedImage != nil || (storedContents != nil && storedType != nil) {
-                storedWrapper = FileWrapper(nashiAttachment: ())
-            }
-            return storedWrapper
+            guard storedImage != nil || (storedContents != nil && storedType != nil) else { return nil }
+            return FileWrapper(nashiAttachment: ())
         }
         set {
-            // A wrapper's type and name cannot be read until Foundation declares FileWrapper.
+            // A wrapper's type and name cannot be read until Foundation declares FileWrapper's members.
             guard newValue == nil else { nashiUnimplemented("NSTextAttachment.fileWrapper") }
-            storedImage = nil
-            storedContents = nil
-            storedType = nil
-            storedWrapper = nil
         }
     }
 

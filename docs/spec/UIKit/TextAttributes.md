@@ -206,12 +206,16 @@ Probe names are in `conformance/probes/UIKit/TextAttributes/`.
   `shadow_copy_of_subclass`.
 - U7. Offset, blur and color take part in equality. A new shadow equals one whose color is nil,
   but not one set to black with alpha 1/3 in either color space. The hash follows offset and
-  blur and not the color: `shadow_equality_of_defaults`, `shadow_equality_single_property`,
-  `shadow_equality_of_look_alike_colors`. Nashi therefore compares the color that was set, which
-  a new shadow has none of.
+  blur and not the color. A new shadow given the default color its getter returned is unequal to
+  a new one, and a nil color is unequal to red both ways. Two shadows with the same NaN blur or
+  offset width are unequal with equal hashes, and each equals itself:
+  `shadow_equality_of_defaults`, `shadow_equality_single_property`,
+  `shadow_equality_of_look_alike_colors`, `shadow_nonfinite_values`. Nashi therefore compares the
+  color that was set, which a new shadow has none of.
 - U8. Both are true: `secure_coding_support`.
-- U9. Everything is nil or zero, and both view flags are true. `usesTextAttachmentView` is false
-  after `allowsTextAttachmentView` is set to false: `attachment_default_values`,
+- U9. Everything is nil or zero, and both view flags are true. `usesTextAttachmentView` follows
+  `allowsTextAttachmentView`, also with an image, PNG data or a registered file type:
+  `attachment_default_values`,
   `attachment_nil_data_values`, `attachment_view_flag_and_padding`,
   `attachment_subclass_initializers`.
 - U10. Data and type read back as given. `image` stays nil, also for PNG data with `public.png`.
@@ -226,6 +230,11 @@ Probe names are in `conformance/probes/UIKit/TextAttributes/`.
   `attachment_setting_image`, `attachment_setting_contents`, `attachment_setting_same_contents`,
   `attachment_setting_file_type`, `attachment_setting_same_file_type`,
   `attachment_contents_with_image_unread`, `attachment_setting_file_wrapper`.
+  Each read of a file wrapper made from data or an image gives a new object, and
+  `fileWrapper = nil` then leaves image, contents, type and wrapper as they were, though the page
+  says setting the property invalidates the others: `attachment_with_data_and_type`,
+  `attachment_with_image`. The wrapper is a regular file named `Attachment.png` with the data's
+  bytes, or with a PNG encoding of the image: `attachment_setting_file_wrapper`.
 - U13. `bounds` is stored as given: `attachment_bounds_negative_values`,
   `attachment_bounds_null_and_nan`.
 - U14. By identity: `attachment_equality_and_hashing`.
@@ -276,14 +285,8 @@ Archiving (`encode(with:)`, `init(coder:)`), `description`, the protocols' layou
 macOS-only and later-than-oracle members, and everything an attribute does to measuring or
 drawing. Also the following, with what Nashi does and the input that would settle it.
 
-- `usesTextAttachmentView` of an attachment with an image, contents or a registered file type:
-  Nashi gives `allowsTextAttachmentView`. Read it in each of those states.
-- A new shadow against one given the color its own getter returned: Nashi says unequal, because
-  a color was set. Also a nil-color shadow as the receiver, and against a shadow with a color.
-- Shadows with NaN offset or blur compared with each other: Nashi says unequal.
-- The file wrapper handed out: Nashi gives the same object until a property is set. Read it
-  twice, and read its contents and preferred file name.
-- `fileWrapper = nil`: Nashi clears image, contents and type, as the page says of the setter.
+- `fileWrapper = nil` after a non-nil wrapper was set, which Nashi cannot do yet: set one, then
+  nil, and read image, contents, type and wrapper.
 
 ## Declarations
 
