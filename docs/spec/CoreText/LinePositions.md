@@ -191,6 +191,8 @@ Pen offset
 - Hanging with a mark of the classes [opts] names that U37 does not list (U+FE50 to U+FE52,
   other dashes and quotation marks): traps. BIZ UDGothic and Liberation Sans lack U+2011 and U+FE50 to U+FE52.
 - Marks behind a space behind a mark: the run ends at the space.
+- A trailing U+3000 or U+00A0 under hanging punctuation: left out as the space of U43 is. Settled by `ab\u{3000}` and
+  `ab\u{A0}` in BIZ UDGothic with and without the option.
 - Hanging beside kerning between a hanging mark and the text, and in a wrapped frame line: the line is shaped
   alone.
 - Language extents in weights other than 400 and 700, and in italic or slanted faces: trap.
