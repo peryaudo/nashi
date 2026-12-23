@@ -36,5 +36,5 @@ func probe_ImageIO_ImageDestination_jpeg_to_png_flat_grid_pixels(_ r: Recorder) 
             samples.append(Array(raw[offset..<offset + 3]))
         }
     }
-    r.record("pixels", samples)
+    r.record("frame_0_provider", samples)
 }

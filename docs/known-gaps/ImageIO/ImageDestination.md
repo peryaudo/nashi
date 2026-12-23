@@ -97,9 +97,9 @@ Each needs a changed or new probe and an oracle answer. The item's goal admits n
   floating-point value is established by `png_animation_destination_delay`.
 - Review finding open, not verified against the oracle: `Sources/ImageIO/ImageDestination.swift`:184: CGImageDestinationAddImage with Boolean options given as the numbers 0 and 1 (kCGImageDestinationEmbedThumbnail, kCGImageDestinationOptimizeColorForSharing, kCGImagePropertyJFIFIsProgressive): whether the written file takes 1 as true.
 - Review finding open, not verified against the oracle: `Sources/ImageIO/ImageDestination.swift`:252: CGImageDestinationAddImage with an integer option that a literal types as Double because a floating-point value stands beside it (kCGImagePropertyTIFFResolutionUnit 3 beside TIFF XResolution and YResolution 100.0; kCGImagePropertyPNGInterlaceType 1 or kCGImagePropertyPNGCompressionFilter beside kCGImagePropertyPNGGamma 0.5): whether the written file honors the value. The target ignores a floating-point value for these keys.
-- Open probe finding: `jpeg_to_png_flat_blocks_pixels` and `jpeg_to_png_flat_grid_pixels` fail by
-  one step of 255. They record pixels of a JPEG source under `pixels`, which the comparator takes
-  exactly, while the target has the library's own pixels (ADR-0303). Under `frame_0_provider` the
-  JPEG tolerance would apply (`tools/comparator/README.md`, "Pixels of a JPEG"). Giving the
-  destination another conversion than the source's image fails the `sameProviderPixels` record of
-  the `jpeg_to_png_*` probes.
+- Open probe finding, not verified against the oracle: `jpeg_to_png_flat_blocks_pixels` and
+  `jpeg_to_png_flat_grid_pixels` now record the pixels of their JPEG source as `frame_0_provider`,
+  which the JPEG tolerance covers (`tools/comparator/README.md`, "Pixels of a JPEG"), since the
+  target has the library's own pixels (ADR-0303). Their goldens answer the former key, `pixels`,
+  until the oracle answers again. Giving the destination another conversion than the source's image
+  fails the `sameProviderPixels` record of the `jpeg_to_png_*` probes.
