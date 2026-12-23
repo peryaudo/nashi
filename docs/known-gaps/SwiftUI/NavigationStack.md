@@ -54,11 +54,10 @@ The entries of the types named here that exist are under `SwiftUI/<Type>`, which
 
 - The shape behind a text button ([memo](../../spec/SwiftUI/NavigationStack.md#the-shape-behind-a-text-button-in-the-bar)) is one color:
   the rim, the shadow and the dependence on the backdrop (255, 220, 173 over the probe's painted color) belong to the material and are not
-  drawn (PROMPT.md §8, L5). It is left out in the dark appearance, for several items, and for a button whose label is not a plain `Text`;
-  none of these is observed.
-- The circle behind the back button is drawn the same way and left out in the dark appearance and beside a back title. No shape is drawn behind
-  two or more items or behind a label that is not a `Text`, though the oracle records one
-  ([SystemFont gaps](SystemFont.md#the-shapes-behind-the-bars-buttons)). The color of the back button's mark is open for
+  drawn (PROMPT.md §8, L5). It is left out in the dark appearance, and for a bar with an item that is not a `Button`;
+  neither is observed. The width of a shape
+  follows the replacement font's text ([SystemFont gaps](SystemFont.md#the-shapes-behind-the-bars-buttons)).
+- The circle behind the back button is drawn the same way and left out in the dark appearance and beside a back title. The color of the back button's mark is open for
   `SwiftUI/ControlIcons`.
 
 ## Beyond the bound of the item

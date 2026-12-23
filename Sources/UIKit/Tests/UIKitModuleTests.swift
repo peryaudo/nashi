@@ -6231,6 +6231,69 @@ final class UIKitNavigationTests: XCTestCase {
                 }
             }
 
+            @MainActor func shapeViews(_ window: UIWindow) -> [CGRect] {
+                views(window).filter { String(describing: type(of: $0)).contains("NavigationButtonShapeView") }
+                    .map { $0.convert($0.bounds, to: window) }
+            }
+
+            struct Pair: View {
+                var body: some View {
+                    NavigationStack {
+                        List { Color.clear.frame(height: 44) }
+                            .navigationTitle(" ")
+                            .toolbar { ToolbarItem { Button(action: {}, label: { Text("Shelve") }) } }
+                            .toolbar { ToolbarItem { Button(action: {}, label: { Text("Gather") }) } }
+                    }
+                }
+            }
+
+            struct Block: View {
+                var body: some View {
+                    NavigationStack {
+                        List { Color.clear.frame(height: 44) }
+                            .navigationTitle(" ")
+                            .toolbar {
+                                ToolbarItem { Button(action: {}, label: { Color(UIColor.red).frame(width: 60, height: 20) }) }
+                            }
+                    }
+                }
+            }
+
+            struct Bare: View {
+                var body: some View {
+                    NavigationStack {
+                        List { Color.clear.frame(height: 44) }
+                            .navigationTitle(" ")
+                            .toolbar { ToolbarItem { Color(UIColor.red).frame(width: 60, height: 20) } }
+                    }
+                }
+            }
+
+            // One shape spans the items' views, `inset` points past the outer ones.
+            @MainActor func verifyItems<V: View>(_ root: V, items count: Int, inset: Double) {
+                let window = UIWindow(frame: UIScreen.main.bounds)
+                window.rootViewController = UIHostingController(rootView: root)
+                window.makeKeyAndVisible()
+                defer { window.isHidden = true; window.rootViewController = nil }
+                settle(window)
+                let items = views(window).filter { String(describing: type(of: $0)).contains("NavigationToolbarHostingView") }
+                    .map { $0.convert($0.bounds, to: window) }
+                precondition(items.count == count, "\(items)")
+                let span = items.dropFirst().reduce(items[0]) { $0.union($1) }
+                let shapes = shapeViews(window)
+                precondition(shapes.count == 1 && abs(shapes[0].minX - (span.minX - inset)) < 0.001
+                             && abs(shapes[0].maxX - (span.maxX + inset)) < 0.001
+                             && shapes[0].height == 44, "shapes \(shapes) items \(items)")
+                let shape = shapes[0]
+                let pixel = canvas(window)
+                let middle = Double(shape.midY)
+                precondition(near(pixel(Double(shape.minX) + 3, middle), fill))
+                precondition(near(pixel(Double(shape.maxX) - 3, middle), fill))
+                precondition(near(pixel(Double(shape.midX), Double(shape.minY) + 3), fill))
+                precondition(!near(pixel(Double(shape.minX) - 3, middle), fill))
+                precondition(!near(pixel(Double(shape.maxX) + 3, middle), fill))
+            }
+
             @MainActor func verifySheet() {
                 let window = UIWindow(frame: UIScreen.main.bounds)
                 window.rootViewController = UIHostingController(rootView: Shelf())
@@ -6242,7 +6305,7 @@ final class UIKitNavigationTests: XCTestCase {
                 precondition(items.count == 1, "\(views(window).map { String(describing: type(of: $0)) })")
                 let text = items[0].convert(items[0].bounds, to: window)
                 // A view 44 points high carries the shape.
-                let shapes = items[0].subviews.map { $0.convert($0.bounds, to: window) }.filter { $0.height == 44 }
+                let shapes = shapeViews(window)
                 precondition(shapes.count == 1 && abs(shapes[0].width - text.width - 28) < 0.001
                              && abs(shapes[0].midX - text.midX) < 0.001, "shapes \(shapes)")
                 let pixel = canvas(window)
@@ -6260,8 +6323,19 @@ final class UIKitNavigationTests: XCTestCase {
             }
 
             MainActor.assumeIsolated {
-                verifyBack()
-                verifySheet()
+                if CommandLine.arguments.contains("items") {
+                    verifyItems(Pair(), items: 2, inset: 10)
+                    verifyItems(Block(), items: 1, inset: 10)
+                    let window = UIWindow(frame: UIScreen.main.bounds)
+                    window.rootViewController = UIHostingController(rootView: Bare())
+                    window.makeKeyAndVisible()
+                    settle(window)
+                    precondition(shapeViews(window).isEmpty, "no button, no shape")
+                    window.isHidden = true
+                } else {
+                    verifyBack()
+                    verifySheet()
+                }
                 print("shapes verified")
             }
             """#
@@ -6269,12 +6343,14 @@ final class UIKitNavigationTests: XCTestCase {
         XCTAssertTrue(compiled.silentSuccess, compiled.everything)
         guard compiled.silentSuccess else { return }
         let fonts = repository.appendingPathComponent("ThirdParty/liberation-fonts")
-        let ended = try execute(["/usr/bin/env",
-            "NASHI_SYSTEM_FONT_REGULAR=\(fonts.appendingPathComponent("LiberationSans-Regular.ttf").path)",
-            "NASHI_SYSTEM_FONT_BOLD=\(fonts.appendingPathComponent("LiberationSans-Bold.ttf").path)",
-            program.path], seconds: 20)
-        XCTAssertEqual(ended.status, 0, ended.everything)
-        XCTAssertEqual(ended.output, "shapes verified\n", ended.everything)
+        for run in [[], ["items"]] {
+            let ended = try execute(["/usr/bin/env",
+                "NASHI_SYSTEM_FONT_REGULAR=\(fonts.appendingPathComponent("LiberationSans-Regular.ttf").path)",
+                "NASHI_SYSTEM_FONT_BOLD=\(fonts.appendingPathComponent("LiberationSans-Bold.ttf").path)",
+                program.path] + run, seconds: 20)
+            XCTAssertEqual(ended.status, 0, ended.everything)
+            XCTAssertEqual(ended.output, "shapes verified\n", ended.everything)
+        }
     }
 
     // The order of a shown window's drawing cycle and the scale a drawing view takes there

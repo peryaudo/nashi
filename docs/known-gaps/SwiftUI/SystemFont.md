@@ -307,9 +307,11 @@ text above calls one of them quarantined, it is history. What the last two asked
 - `sheet_close_fill_settled` fails on `shapeFrames` alone: the oracle's shape around `Close` is 75 wide at x 311, the target's 71.666667 at
   314.333333. The target's shape is 28 points wider than its own text, which the replacement font draws narrower than 47; no golden records the
   text's width or font there.
-- `paired_text_capsule_points` fails: the oracle records one shape 112 wide around two text buttons, and the target draws none.
+- `paired_text_capsule_points` fails on `shapeFrames` alone: the oracle's shape around `Edit` and `Add` is 112 wide at x 274, the target's
+  107.666667 at 278.333333, from the replacement font's text widths.
 - `swatch_label_capsule_points` does not build: the target declares no `Color.RGBColorSpace`, so no `Color(.sRGB, red:green:blue:)`, a type of
-  the area `SwiftUI/Color`. It also records a shape 50 wide around a label that is not a `Text`, which the target does not draw.
+  the area `SwiftUI/Color`. The shape it records, 50 wide around a label 30 wide,
+  is the one the target's rule gives; a unit test reads such a shape with another label.
 - Open for `SwiftUI/ControlIcons`: `return_mark_dark_standing` fails on the mark's color, (25, 25, 29) on the oracle and the tint on the target.
   `return_mark_ink_tinted`, which records the same under a tint, does not build for the missing `Color.RGBColorSpace`.
 

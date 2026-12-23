@@ -392,8 +392,11 @@ The text of the golden's button lies in the middle of the shape: its black pixel
 
 The target gives the only toolbar item of a screen, when it is a `Button<Text>`, a capsule of the layout that is 14 points wider than the
 text on each side and at least 44, so the text is in its middle and the capsule is 115.333333 wide for a text of 87.333333, ending 16 points
-from the bar's edge. In the light appearance it fills that capsule, 44 high, with (251, 251, 255). A private view of the capsule's size carries
-the fill; the oracle's trees hold private views of that size there. For a title narrower than 16 points the shape is 44 wide around the text.
+from the bar's edge. Another button's capsule is 10 points wider than its label on each side and at least 44.
+
+When every toolbar item of the screen is a `Button`, the target fills one shape, 44 high, over the span of their capsules, with
+(251, 251, 255) in the light appearance. A private view under the items carries the fill; the oracle's trees hold private views of that size.
+A bar with an item that is not a `Button` has no shape.
 The rim, the shadow and the dependence on the backdrop belong to the material and are not drawn (PROMPT.md §8, L5).
 
 A probe of the shape around `A`, `toolbar_short_button_drawing`, was discarded after three oracle runs did not agree (ADR-0075).
@@ -430,11 +433,12 @@ observation records.
 records (25, 25, 28) with a tint on the stack, under which the image view's `tintColor` is that tint. The target paints the mark in the image
 view's tint; its color is open for `SwiftUI/ControlIcons`.
 
-### Shapes the target does not draw
+### Several items, and a label that is not a `Text`
 
 `paired_text_capsule_points` records one shape, 112 by 44 at (274, 62), around the two buttons `Edit` and `Add`, and
-`swatch_label_capsule_points` one of 50 by 44 at (336, 62) around a button whose label is a colored rectangle. Both fill it at (251, 251, 255)
-or (252, 252, 255). The target draws no shape behind either: one recording of each does not give the rule of its width.
+`swatch_label_capsule_points` one of 50 by 44 at (336, 62) around a button whose label is a colored rectangle 30 wide. Both fill it at
+(251, 251, 255) or (252, 252, 255). The rule above gives 50 for the swatch. For the two buttons it gives one shape that ends at 386 as
+recorded and is 107.666667 wide, since the replacement font draws the two texts narrower.
 
 ### Not probed
 
@@ -443,5 +447,5 @@ or (252, 252, 255). The target draws no shape behind either: one recording of ea
   `Text` labels `Close`, `Allow Push` and `Done` as the only item, on a root screen and in a sheet, beside the widths of those texts at
   regular, medium and semibold weight would settle them.
 - The shape around several items: its frame and the labels' for two buttons with other titles and for three, from separate `toolbar` modifiers
-  and from one `ToolbarItemGroup`.
+  and from one `ToolbarItemGroup`; and for a button beside a view that is not a button.
 - The shape around a label that is not a `Text`: its frame and the label's for colored rectangles 10, 40 and 100 wide.
