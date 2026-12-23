@@ -195,16 +195,9 @@ The statements about the target say what these probes are to check; none is a fa
 
 ## Not probed
 
-- A layer of no size that no sublayer change marked: the target does not lay it out, and `needsLayout()` of a
-  new layer is false; inputs would be a new layer, `needsLayout()`, and a flush in a shown window.
-- A change of only the bounds origin (the target marks nothing), a reorder of sublayers (the target marks the
-  parent), and `needsLayout()` of a view's layer (the target traps).
-- A plain sublayer added to or removed from a view's layer: the target does not mark the view; inputs would be
-  that change, a flush and a `layoutSubviews()` log.
-- Whether `setNeedsLayout()` of a view's layer calls an override of the view's `setNeedsLayout()`: the target
-  does not; inputs would be an override with a log and that call.
+- A change of only the bounds origin (the target marks nothing) and a reorder of sublayers (the target marks
+  the parent).
 - The pixels a marked standalone layer of the class `CALayer` holds after a display: the target's are blank.
-- A view's `layerClass` whose `draw(in:)` draws something: the target keeps the drawn image as contents.
 - Threads other than the main thread, and `lock()` contention: inputs would be two threads changing one layer.
 - Completion blocks waiting for animations: no animation is played in this area.
 - Archiving of `CAMediaTimingFunction` (`init(coder:)`, `NSCoding`): inputs would be an archive round trip.
