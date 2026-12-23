@@ -72,11 +72,25 @@ there. When the command line is refused and still names a `--work` the run can u
 default below a root that is there), that directory is cleared as for any run and gets the report
 of the refusal; otherwise the report is on standard output only and nothing is touched.
 
+## The fonts of the app
+
+The app holds the two test fonts of `ORACLE_ENV.json` and lists them in `UIAppFonts`, so they are
+registered at launch. It also holds `LiberationSans-Regular.ttf` and `LiberationSans-Bold.ttf` of
+`conformance/fonts/`, which are not listed there: a probe finds one with
+`Bundle.main.url(forResource:withExtension:)` and makes a font from the file's URL. Their hashes are
+pinned in `run.py`, outside the environment hash (DECISIONS.md, ADR-0296). The app of the app-tree run
+is the same in this.
+
+An answer in the cache is replayed while the probe's source and the environment hash stay the same
+(`oracle/README.md`, "Cache"). A change of the unregistered fonts changes neither, so a probe that
+depends on them is asked again only after its source changes.
+
 ## What the run does
 
 1. Reads `ORACLE_ENV.json` and compares it with the machine: Xcode version and build, macOS version
    and build, Swift version, the pinned runtime (identifier, name, version, build, available), the
-   pinned device type (identifier, name), the SHA-256 of both test fonts, and, if a device of the dedicated name
+   pinned device type (identifier, name), the SHA-256 of both test fonts and of the unregistered fonts
+   (`UNREGISTERED_FONTS` in `run.py`), and, if a device of the dedicated name
    exists, that it is the only one, is of the pinned type, and runs the pinned runtime. Any
    disagreement, and anything that cannot be observed (a tool that gives no answer, a runtime or
    device type for which `simctl` states no name, version, or build), stops the run with status 3

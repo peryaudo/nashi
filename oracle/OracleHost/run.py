@@ -294,6 +294,15 @@ ENV_STRINGS = (
 )
 
 
+# Files the app holds beside the pinned test fonts and does not register, so that a probe makes a
+# font from the file's URL. Pinned here and not in ORACLE_ENV.json, whose bytes are the environment
+# hash of everything recorded so far (ADR-0296).
+UNREGISTERED_FONTS = (
+    ("conformance/fonts/LiberationSans-Regular.ttf", "4659bc0c58c5028dd488ec928d41d9265db43d9b669fc14ca8b0832daca7b144"),
+    ("conformance/fonts/LiberationSans-Bold.ttf", "3973aa5054fb467dd5627245d3dc82e37bf16fe075756156a570455871351582"),
+)
+
+
 def load_pin(root):
     path = os.path.join(root, "oracle", "ORACLE_ENV.json")
     try:
@@ -415,10 +424,10 @@ def environment_differences(root, pin):
     if devices is not None:
         differences.extend(device_differences(pin, devices))
 
-    for face in ("regular", "bold"):
-        font = pin["test_fonts"][face]
+    registered = tuple((pin["test_fonts"][face]["file"], pin["test_fonts"][face]["sha256"]) for face in ("regular", "bold"))
+    for file, digest in registered + UNREGISTERED_FONTS:
         try:
-            same("the SHA-256 of %s" % font["file"], sha256(read_regular(os.path.join(root, font["file"]), "the test font")), font["sha256"])
+            same("the SHA-256 of %s" % file, sha256(read_regular(os.path.join(root, file), "the test font")), digest)
         except ValueError as error:
             differences.append(str(error))
     return differences
@@ -945,17 +954,21 @@ def build(root, scratch, pin, python, probes, log):
 
 
 def bundle(root, pin, app, classes, bundle_id=BUNDLE_ID):
-    """Completes the bundle around the executable: Info.plist, the test fonts, the class names."""
-    fonts = []
-    for face in ("regular", "bold"):
-        name = os.path.basename(pin["test_fonts"][face]["file"])
+    """Completes the bundle around the executable: Info.plist, the test fonts, the class names.
+    Only the pinned test fonts are listed in UIAppFonts; the other font files are not registered."""
+    def copy_font(file):
+        name = os.path.basename(file)
         try:
-            body = read_regular(os.path.join(root, pin["test_fonts"][face]["file"]), "the test font")
+            body = read_regular(os.path.join(root, file), "the test font")
         except ValueError as error:
             raise Stop(EXIT_FAILED, str(error))
         with open(os.path.join(app, name), "wb") as f:
             f.write(body)
-        fonts.append(name)
+        return name
+
+    fonts = [copy_font(pin["test_fonts"][face]["file"]) for face in ("regular", "bold")]
+    for file, _ in UNREGISTERED_FONTS:
+        copy_font(file)
     with open(os.path.join(app, "public-classes.txt"), "w", encoding="utf-8") as f:
         f.write("".join(name + "\n" for name in classes))
     with open(os.path.join(app, "Info.plist"), "wb") as f:

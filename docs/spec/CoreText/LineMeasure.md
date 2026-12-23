@@ -127,13 +127,13 @@ Read from the files in `conformance/fonts/`, in units of 1/2048 em. These are fa
 How a probe comes to a test font
 - The oracle's app bundles the two BIZ files `oracle/ORACLE_ENV.json` pins under `test_fonts` and names them in
   `UIAppFonts` (`oracle/OracleHost/run.py`, `bundle`), so `CTFontCreateWithName` finds them there.
-- Liberation Sans is not inside the simulator. The public probes that name it recorded it as unavailable. They stay as
-  they are with their goldens and are listed in the gaps file. **No further probe uses a font other than the
-  two BIZ faces** (ADR-0261, amended 2026-12-20).
+- The two Liberation Sans files are in the oracle's app and not listed in `UIAppFonts` (ADR-0296): a probe gets
+  their URLs from `Bundle.main` and registers them itself. The public probes that name the font recorded it as
+  unavailable before the files were there; the gaps file lists them.
 - On the Linux target nothing is registered before the probe. Each probe that uses a font registers it first, in the process
   scope, and ignores the answer (U4), then checks the PostScript name of the font it got before it
   measures. A wrong name means a fallback font, whose numbers must not become a golden of a test font.
-- Questions marked **L** need a proportional font and stay open until `harness/oracle-more-test-fonts`.
+- Questions marked **L** need a proportional font and stay open until those probes are recorded with it.
 
 ## Expected values
 
@@ -449,6 +449,6 @@ still record unavailability, so their passing results do not verify proportional
 
 ## Remaining observation needs
 
-- `harness/oracle-more-test-fonts` brings the Liberation files into the oracle's app as unregistered resources, so that the probes named in the
-  gaps file can be recorded afresh. It also lets a successful first registration be seen (U4).
+- The oracle's app holds the Liberation files as unregistered resources (ADR-0296). The probes named in the gaps file are still to
+  be recorded with them, which also lets a successful first registration be seen (U4).
 - Matrices other than the identity, and nonfinite or negative sizes and dimensions, are not observed.

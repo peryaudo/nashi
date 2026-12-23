@@ -46,9 +46,10 @@ oracle**. Unit tests on the target show it under the assumptions A1 to A4 of the
 that the simulator answers the same. Open are kerning, the table the metrics come from, a leading other than
 0 in line heights, and breaks in a kerned paragraph.
 
-The simulator's app carries only the two BIZ UDGothic faces. These public probes name Liberation Sans. They and their
-goldens, which record the font as unavailable, stay as they are. The target can register the files and measures them,
-so the probes may fail there:
+The simulator's app now also holds the two Liberation Sans files, not registered with the system
+(ADR-0296). These public probes name Liberation Sans, and their goldens were recorded before that: they
+record the font as unavailable until the oracle runs them again, which takes a change of each probe's source,
+since an unchanged probe is answered from the cache:
 
 - `font_metrics_proportional`, `font_name_proportional`, `registration_results`
 - `line_pair_kerning`, `line_space_kerning`, `line_ligatures`
@@ -57,9 +58,6 @@ so the probes may fail there:
 - `frame_origins_proportional`, `suggested_frame_fit_proportional`
 
 `font_name_matching` has the name too, but only in the list that a fallback is compared with, and its golden holds.
-
-`harness/oracle-more-test-fonts` brings the fonts into the simulator's app and has the probes recorded afresh. Until then no
-further probe that needs another font file inside the simulator is written.
 
 ## Probe setup outside the single-font scope
 

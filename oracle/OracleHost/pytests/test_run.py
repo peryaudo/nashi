@@ -33,6 +33,7 @@ DEVICE_TYPE = "com.apple.CoreSimulator.SimDeviceType.iPhone-17"
 DEVICE_NAME = "Nashi-Oracle-iPhone-17"
 REGULAR = b"regular font bytes"
 BOLD = b"bold font bytes"
+LIBERATION = ("LiberationSans-Regular.ttf", "LiberationSans-Bold.ttf")
 PIN = {
     "pinned_on": "2026-11-23",
     "xcode": {"version": "26.3", "build": "17C529"},
@@ -98,6 +99,7 @@ class OracleRunCase(unittest.TestCase):
         self.write("conformance/ProbeKit/Sources/Recorder.swift", b"// ProbeKit\n")
         self.write("conformance/fonts/Test-Regular.ttf", REGULAR)
         self.write("conformance/fonts/Test-Bold.ttf", BOLD)
+        self.copy_unregistered_fonts()
         self.write("api-docs/UIKit.json", json.dumps({"symbols": [
             {"name": "UIView", "kind": "class"}, {"name": "UIView.frame", "kind": "property"}, {"name": "UILabel", "kind": "class"},
             {"name": "CGRect", "kind": "struct"}]}).encode())
@@ -220,6 +222,11 @@ class OracleRunCase(unittest.TestCase):
         with open(os.path.join(self.out, "conformance", "quarantine.txt")) as f:
             return f.read().splitlines()
 
+    def copy_unregistered_fonts(self):
+        os.makedirs(os.path.join(self.root, "conformance", "fonts"), exist_ok=True)
+        for name in LIBERATION:  # run.py pins their bytes itself
+            shutil.copy(os.path.join(REPO, "conformance", "fonts", name), os.path.join(self.root, "conformance", "fonts", name))
+
     def reset(self):
         """A machine and an output tree on which nothing has run yet."""
         for path in (self.out, self.state):
@@ -292,6 +299,9 @@ class Goldens(OracleRunCase):
         self.assertEqual(info["UIAppFonts"], ["Test-Regular.ttf", "Test-Bold.ttf"])
         with open(os.path.join(installed, "Test-Bold.ttf"), "rb") as f:
             self.assertEqual(f.read(), BOLD)
+        for name in LIBERATION:  # in the bundle and, by the list above, not registered
+            with open(os.path.join(installed, name), "rb") as f, open(os.path.join(REPO, "conformance", "fonts", name), "rb") as original:
+                self.assertEqual(f.read(), original.read())
         with open(os.path.join(installed, "public-classes.txt")) as f:
             self.assertEqual(f.read(), "UILabel\nUIView\n")
         self.assertEqual(len(self.calls("codesign")), 1)
@@ -1049,6 +1059,26 @@ class Environment(OracleRunCase):
         os.remove(os.path.join(self.root, "conformance", "fonts", "Test-Bold.ttf"))
         self.assertEqual(self.run_oracle(a), 3)
         self.assert_nothing_ran()
+
+    def test_a_changed_or_missing_unregistered_font_stops_too(self):
+        a = self.probe("Foundation/Data/count")
+        for name in LIBERATION:
+            path = os.path.join(self.root, "conformance", "fonts", name)
+            with open(path, "rb") as f:
+                original = f.read()
+            for change in ("changed", "missing", "link"):
+                with self.subTest(name=name, change=change):
+                    os.remove(path)
+                    if change == "changed":
+                        self.write("conformance/fonts/" + name, original + b"!")
+                    elif change == "link":
+                        os.symlink(os.path.join(REPO, "conformance", "fonts", name), path)
+                    self.assertEqual(self.run_oracle(a), 3, self.stderr)
+                    self.assertIn(name, self.report["error"])
+                    self.assert_nothing_ran()
+                    if os.path.lexists(path):
+                        os.remove(path)
+                    self.write("conformance/fonts/" + name, original)
 
     def test_a_host_in_another_locale_or_time_zone_stops_without_a_golden(self):
         a = self.probe("Foundation/Data/count")
@@ -2229,6 +2259,7 @@ class LeftOver(OracleRunCase):
         self.write("conformance/ProbeKit/Sources/Recorder.swift", b"// ProbeKit\n")
         self.write("conformance/fonts/Test-Regular.ttf", REGULAR)
         self.write("conformance/fonts/Test-Bold.ttf", BOLD)
+        self.copy_unregistered_fonts()
 
     def test_a_quarantine_line_is_named_when_this_run_agrees(self):
         a = self.probe("Foundation/Data/listed")
