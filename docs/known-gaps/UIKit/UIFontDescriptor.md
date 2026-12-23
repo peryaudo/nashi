@@ -15,7 +15,8 @@ list, read on 2026-12-22.
 `variant_symbolic_system_others` traps at `UIFont.init(descriptor:size:)`: it makes system fonts with the condensed,
 monospace and vertical traits and records their widths and line heights. The system font of the setting
 (`docs/spec/UIKit/UIFontTextStyles.md`, T6) has no such faces. The trap also hides its records of the descriptors'
-traits and equality, which the target gave before the fonts were asked for.
+traits and equality, which the target gave before the fonts were asked for. `variant_symbolic_absent_traits`
+asks those again, with the fonts of the expanded, UI-optimized and class traits.
 
 ## Declared, to stay trapping
 

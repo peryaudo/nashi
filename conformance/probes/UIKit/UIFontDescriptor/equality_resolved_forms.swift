@@ -49,4 +49,21 @@ func probe_UIKit_UIFontDescriptor_equality_resolved_forms(_ r: Recorder) {
     r.record("sameFont", UIFont(descriptor: named, size: 0) == UIFont(descriptor: family, size: 0))
     r.record("namedFamily", named == family)
     r.record("namedOfFont", named == ofFont)
+    let plain = UIFont.systemFont(ofSize: 17).fontDescriptor
+    let larger = UIFont.systemFont(ofSize: 20).fontDescriptor
+    let body = UIFontDescriptor.preferredFontDescriptor(withTextStyle: .body)
+    let systemPairs: [(String, UIFontDescriptor, UIFontDescriptor)] = [
+        ("systemTwice", UIFont.systemFont(ofSize: 17).fontDescriptor, plain),
+        ("systemResized", plain.withSize(20), larger),
+        ("systemResizedBack", plain.withSize(20).withSize(17), plain),
+        ("systemOwnSize", plain.withSize(plain.pointSize), plain),
+        ("systemAddedSize", plain.addingAttributes([.size: 20]), larger),
+        ("systemAddedNothing", plain.addingAttributes([:]), plain),
+        ("systemFromFontAtSize", UIFont(descriptor: plain, size: 20).fontDescriptor, larger),
+        ("styleOwnSize", body.withSize(body.pointSize), body),
+        ("styleTwice", UIFontDescriptor.preferredFontDescriptor(withTextStyle: .body), body)]
+    for (label, a, b) in systemPairs {
+        r.record(label, a == b)
+        if a == b { r.record(label + "SameHash", a.hash == b.hash) }
+    }
 }

@@ -54,4 +54,9 @@ func probe_UIKit_UIFontDescriptor_font_descriptor_of_system_font(_ r: Recorder) 
         r.record(label, system(descriptor))
         r.record(label + "Rebuilt", UIFont(descriptor: descriptor, size: 0) == font)
     }
+    if let italic = UIFont.systemFont(ofSize: 18).fontDescriptor.withSymbolicTraits(.traitItalic) {
+        let font = UIFont(descriptor: italic, size: 0)
+        r.record("italicByTraits", system(font.fontDescriptor))
+        r.record("italicByTraitsRebuilt", UIFont(descriptor: font.fontDescriptor, size: 0) == font)
+    }
 }

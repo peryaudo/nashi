@@ -61,4 +61,29 @@ func probe_UIKit_UIFontDescriptor_variant_family_on_system(_ r: Recorder) {
     r.record("family", (changed.object(forKey: .family) as? String).map { safe($0) })
     r.record("font", face(UIFont(descriptor: changed, size: 0)))
     r.record("equalsReceiver", changed == base)
+    let sources: [(String, UIFontDescriptor?)] = [
+        ("weightBold", base),
+        ("italic", UIFont.systemFont(ofSize: 22).fontDescriptor.withSymbolicTraits(.traitItalic)),
+        ("body", UIFontDescriptor.preferredFontDescriptor(withTextStyle: .body))]
+    for (sourceLabel, optionalSource) in sources {
+        guard let source = optionalSource else {
+            r.record(sourceLabel + "SourceIsNil", true)
+            continue
+        }
+        let routes: [(String, UIFontDescriptor)] = [
+            ("Family", source.withFamily("BIZ UDGothic")),
+            ("Added", source.addingAttributes([.family: "BIZ UDGothic"]))]
+        for (routeLabel, routed) in routes {
+            let label = sourceLabel + routeLabel
+            let made = UIFont(descriptor: routed, size: 0)
+            let size = made.pointSize
+            r.record(label + "PointSize", Double(size))
+            r.record(label + "FontTraits", made.fontDescriptor.symbolicTraits.rawValue)
+            r.record(label + "EqualsSourceFont", made == UIFont(descriptor: source, size: 0))
+            r.record(label + "EqualsSystem", made == UIFont.systemFont(ofSize: size))
+            r.record(label + "EqualsBoldSystem", made == UIFont.boldSystemFont(ofSize: size))
+            r.record(label + "EqualsTestRegular", made == UIFont(name: "BIZUDGothic-Regular", size: size))
+            r.record(label + "EqualsTestBold", made == UIFont(name: "BIZUDGothic-Bold", size: size))
+        }
+    }
 }

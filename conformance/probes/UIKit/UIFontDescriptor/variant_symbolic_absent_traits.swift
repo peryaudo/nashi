@@ -101,4 +101,27 @@ func probe_UIKit_UIFontDescriptor_variant_symbolic_absent_traits(_ r: Recorder) 
         let result = base.withSymbolicTraits(traits)
         r.record(label, result.map { summary($0) })
     }
+    let systemBase = UIFont.systemFont(ofSize: 19).fontDescriptor
+    let systemCases: [(String, UIFontDescriptor.SymbolicTraits)] = [
+        ("condensed", .traitCondensed), ("expanded", .traitExpanded), ("monoSpace", .traitMonoSpace),
+        ("vertical", .traitVertical), ("optimized", .traitUIOptimized), ("serifClass", .classModernSerifs)]
+    for (label, traits) in systemCases {
+        let result = systemBase.withSymbolicTraits(traits)
+        r.record("system_" + label, result.map {
+            ["pointSize": Double($0.pointSize), "symbolicTraits": Double($0.symbolicTraits.rawValue)]
+        })
+        r.record("system_" + label + "EqualsReceiver", result.map { $0 == systemBase })
+    }
+    let text = "Hamburgefons 0123" as NSString
+    let baseFont = UIFont(descriptor: systemBase, size: 0)
+    let baseWidth = text.size(withAttributes: [.font: baseFont]).width
+    for (label, traits) in systemCases where ["expanded", "optimized", "serifClass"].contains(label) {
+        guard let result = systemBase.withSymbolicTraits(traits) else { continue }
+        let font = UIFont(descriptor: result, size: 0)
+        r.record("system_" + label + "FontPointSize", Double(font.pointSize))
+        r.record("system_" + label + "LineHeightChange", Double(font.lineHeight - baseFont.lineHeight))
+        r.record("system_" + label + "LeadingChange", Double(font.leading - baseFont.leading))
+        r.record("system_" + label + "SameWidth", text.size(withAttributes: [.font: font]).width == baseWidth)
+        r.record("system_" + label + "FontEqualsBase", font == baseFont)
+    }
 }

@@ -190,6 +190,11 @@ Fonts (P19-P22)
   regular then bold, ignores case, and is empty for a PostScript, empty or unknown name. After unregistering it
   still lists both faces (`names_*`).
 
+Also asked and not yet answered: equality of system font descriptors made in different ways (`equality_resolved_forms`,
+P17); a design after bold or italic (`design_preferred_descriptor`, P14); the font of a system descriptor given a
+family (`variant_family_on_system`, P9). `variant_symbolic_absent_traits` repeats what P11 asks of system fonts and
+needs no face the target lacks.
+
 ## Choices of Nashi
 
 Not statements about Apple.

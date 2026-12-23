@@ -72,4 +72,24 @@ func probe_UIKit_UIFontDescriptor_design_preferred_descriptor(_ r: Recorder) {
             r.record(styleLabel + "_" + label, styled.withDesign(design).map { system($0) })
         }
     }
+    let variantBases: [(String, UIFontDescriptor)] = [
+        ("bodyDescriptor", UIFontDescriptor.preferredFontDescriptor(withTextStyle: .body)),
+        ("headlineFont", UIFont.preferredFont(forTextStyle: .headline).fontDescriptor),
+        ("sized", UIFont.systemFont(ofSize: 15).fontDescriptor)]
+    let variants: [(String, UIFontDescriptor.SymbolicTraits)] = [
+        ("bold", .traitBold), ("italic", .traitItalic), ("boldItalic", [.traitBold, .traitItalic])]
+    for (baseLabel, plain) in variantBases {
+        for (traitLabel, traits) in variants {
+            let varied = plain.withSymbolicTraits(traits)
+            r.record(baseLabel + "_" + traitLabel, varied.map { system($0) })
+            for (label, design) in [("default", UIFontDescriptor.SystemDesign.default), ("rounded", .rounded),
+                                    ("monospaced", .monospaced), ("serif", .serif)] {
+                let after = varied?.withDesign(design)
+                let before = plain.withDesign(design)?.withSymbolicTraits(traits)
+                let key = baseLabel + "_" + traitLabel + "_" + label
+                r.record(key, after.map { system($0) })
+                r.record(key + "EqualsOtherOrder", after != nil && after == before)
+            }
+        }
+    }
 }
