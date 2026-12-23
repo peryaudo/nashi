@@ -44,6 +44,13 @@ A tree or elements request that finds the tree as the request before it left it 
 request is the tree without the client; SwiftUI's `accessibilityEnabled` turns true after it
 ([Sheet](../SwiftUI/Sheet.md#under-an-accessibility-client)).
 
+Two further requests return the same tree as request 1 and leave the client to the requester.
+Request byte 7 (`nashi tree --no-client`) does not count as a reading: it never brings the client,
+and the rule above does not compare with it. Request byte 8 (`nashi tree --bring-client`) brings the
+client, once, whatever the screen; its own answer is the tree without the client. The app scenario
+replay uses these two ([oracle/README.md](../../../oracle/README.md), "Linux replay"). An explicit
+host server supplies its tree document for both.
+
 Tree responses use the snapshot node schema in conformance/ProbeKit/README.md.
 Public view classes are named and other classes are represented by `<private>`.
 The rootFrame is the bounds converted into the key window's coordinate system.

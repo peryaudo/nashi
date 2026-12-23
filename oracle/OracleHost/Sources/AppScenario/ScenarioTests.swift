@@ -224,9 +224,16 @@ final class ScenarioTests: XCTestCase {
                 return
             }
             try captureState()
+            // Whether the launch step's wait holds at the first reading after launch() returned.
+            func recordFirstReading(_ held: Bool) throws {
+                guard step.action == "launch" else { return }
+                try Data(String(held).utf8).write(
+                    to: directory.appendingPathComponent("first-reading-\(index).txt"), options: .atomic)
+            }
             var captured: SnapshotNode?
             switch step.wait {
             case .element(let spec):
+                try recordFirstReading(element(spec, in: app).exists)
                 if element(spec, in: app).waitForExistence(timeout: 20) {
                     Thread.sleep(forTimeInterval: 1)
                     captured = try requestSnapshot(timeout: 20)
@@ -234,12 +241,17 @@ final class ScenarioTests: XCTestCase {
             case .snapshot(let spec):
                 let deadline = Date().addingTimeInterval(30)
                 var stability = SnapshotStability()
+                var first = true
                 while Date() < deadline, app.state == .runningForeground {
                     let served = spec.fixtures.allSatisfy {
                         FileManager.default.fileExists(atPath: directory.appendingPathComponent("served-\($0)").path)
                     }
                     guard let snapshot = try requestSnapshot(timeout: max(0, deadline.timeIntervalSinceNow)) else { break }
                     let matched = spec.match.map { snapshot.coordinate(matching: $0) != nil } ?? true
+                    if first {
+                        first = false
+                        try recordFirstReading(served && matched && !snapshot.rect.isNull)
+                    }
                     if stability.observe(snapshot, ready: served && matched, changedFrom: spec.changed ? previous : nil) {
                         captured = snapshot
                         break

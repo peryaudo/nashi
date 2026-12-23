@@ -49,6 +49,8 @@ def recording(path, manifest, data, pin_data, count):
         if not isinstance(step, dict) or step.get("id") != expected["id"]:
             raise ValueError(f"{path}: recording steps differ from the manifest")
         validate_tree(step.get("tree"))
+        if not run.scenario_first_reading_valid(step, expected["action"]):
+            raise ValueError(f"{path}: step {step['id']}: missing or invalid waitHeldAtFirstReading")
         if not run.scenario_logs_valid(step, manifest.get("logPrefix")):
             raise ValueError(f"{path}: invalid logs for step {step['id']}")
     return steps[:count]
@@ -158,20 +160,50 @@ def structure(tree):
             rounded(tree["alpha"], 100), tuple(structure(c) for c in tree["children"]))
 
 
-def capture(command, wait, previous):
-    deadline = time.monotonic() + 30
-    candidate, consecutive = None, 0
-    while True:
-        tree = compare.loads(command("tree"))
+class Client:
+    """The session's accessibility client, brought in the order the recording shows: with the first
+    reading at which the wait holds if it held at the runner's first reading, else with the first."""
+
+    def __init__(self, held_at_first_reading):
+        self.held = held_at_first_reading
+        self.arrived = False
+
+    def read(self, command, holds):
+        """One reading: the tree, whether the wait holds, and whether the client came with it."""
+        brings = not self.arrived and not self.held
+        tree = compare.loads(command("tree", "--bring-client" if brings else "--no-client"))
         validate_tree(tree)
+        ready = holds(tree)
+        if not self.arrived and self.held and ready:
+            command("tree", "--bring-client")
+            brings = True
+        self.arrived = self.arrived or brings
+        return tree, ready, brings
+
+
+def capture(command, wait, previous, client=None):
+    """Reads until the wait has held for four readings. Without a client the readings are plain
+    `nashi tree`, under its own rule."""
+    def holds(tree):
         current = structure(tree)
         if "snapshot" in wait:
             spec = wait["snapshot"]
-            ready = (not spec["changed"] or current != previous) and (
+            return (not spec["changed"] or current != previous) and (
                 "match" not in spec or coordinate(tree, spec["match"]) is not None)
+        return element(tree, wait) is not None
+
+    deadline = time.monotonic() + 30
+    candidate, consecutive = None, 0
+    while True:
+        if client is None:
+            tree = compare.loads(command("tree"))
+            validate_tree(tree)
+            ready, brought = holds(tree), False
         else:
-            ready = element(tree, wait) is not None
-        consecutive = (consecutive + 1 if current == candidate else 1) if ready else 0
+            tree, ready, brought = client.read(command, holds)
+        current = structure(tree)
+        # A reading the client came with shows the screen before it, so the count starts after it.
+        consecutive = (consecutive + 1 if current == candidate else 1) if ready and not brought else 0
         candidate = current
         if consecutive >= 4:
             return tree, True
@@ -183,6 +215,7 @@ def capture(command, wait, previous):
 def replay_steps(command, steps, recordings, read_logs=None):
     pixel = compare.absolute(compare.CONTEXT.divide(compare.Decimal(1), compare.DEFAULT_SCALE))
     tree, previous, passed = None, None, True
+    client = Client(recordings[0]["waitHeldAtFirstReading"])
     # The isolated working directory selects only this session for input commands.
     for step, recorded in zip(steps, recordings):
         if step.get("reactivate"):
@@ -205,7 +238,7 @@ def replay_steps(command, steps, recordings, read_logs=None):
             except (OSError, ValueError, subprocess.TimeoutExpired) as error:
                 raise ValueError(f"{step['id']}: {error}") from error
         try:
-            tree, ready = capture(command, step["wait"], previous)
+            tree, ready = capture(command, step["wait"], previous, client)
         except (OSError, ValueError, compare.Malformed, subprocess.TimeoutExpired) as error:
             raise ValueError(f"{step['id']}: {error}") from error
         previous = structure(tree)

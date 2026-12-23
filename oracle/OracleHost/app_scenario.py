@@ -416,6 +416,11 @@ def execute(root, work, app_name, pin, limit=None, *, fixture=False, source_dire
             except ValueError as error:
                 raise ValueError("invalid step snapshot for " + step["id"]) from error
             record = {"id": step["id"], "tree": value}
+            if step["action"] == "launch":
+                held = run.read_regular(str(exchange / ("first-reading-%d.txt" % index)), "first reading")
+                if held not in (b"true", b"false"):
+                    raise ValueError("invalid first reading for " + step["id"])
+                record["waitHeldAtFirstReading"] = held == b"true"
             if "logPrefix" in doc:
                 record["logs"] = log_lines(exchange / ("log-%d.txt" % index), doc["logPrefix"])
             if screenshots:

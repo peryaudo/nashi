@@ -14,6 +14,7 @@ public enum SessionRequestError: Error {
 
 public enum SessionRequest {
     case tree, screenshot, elements
+    case unobservedTree, clientTree
     case tap(Double, Double)
     case focus(Double, Double)
     case type(String)
@@ -96,6 +97,8 @@ public final class SessionTransport {
         case 1: decoded = .tree
         case 2: decoded = .screenshot
         case 5: decoded = .elements
+        case 7: decoded = .unobservedTree
+        case 8: decoded = .clientTree
         case 3, 4, 6:
             guard let size = readBytes(client, count: 4) else {
                 sendResponse(client, status: 1, bytes: Array("incomplete input length".utf8))

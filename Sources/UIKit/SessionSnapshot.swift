@@ -5,16 +5,22 @@ import CoreGraphics
 import QuartzCore
 internal import NashiRuntime
 
-// The accessibility client arrives with a reading that finds the screen as the one before left it.
 // The answer in hand is the screen without the client; the app reacts after it is sent.
+@MainActor
+private func bringAccessibilityClient() {
+    guard !UIView.accessibilityClientArrived else { return }
+    UIView.accessibilityClientArrived = true
+    UIView.lastSessionReading = nil
+    NotificationCenter.default.post(name: NSNotification.Name("NashiAccessibilityClientDidArrive"), object: nil)
+}
+
+// A plain reading brings the client when it finds the screen as the one before left it.
 @MainActor
 private func noteSessionReading(_ window: UIWindow) throws {
     guard !UIView.accessibilityClientArrived else { return }
     let reading = Array(try snapshot(window, in: window, forInput: false).utf8)
     if reading == UIView.lastSessionReading {
-        UIView.accessibilityClientArrived = true
-        UIView.lastSessionReading = nil
-        NotificationCenter.default.post(name: NSNotification.Name("NashiAccessibilityClientDidArrive"), object: nil)
+        bringAccessibilityClient()
     } else {
         UIView.lastSessionReading = reading
     }
@@ -24,14 +30,18 @@ private func noteSessionReading(_ window: UIWindow) throws {
 @MainActor
 internal func sessionSnapshotResponse(_ request: SessionRequest) -> SessionResponse {
     switch request {
-    case .tree, .elements:
+    case .tree, .elements, .unobservedTree, .clientTree:
         guard let window = UIWindow.keyWindow else { return .failure("session provides no tree") }
         window.layoutIfNeeded()
         let forInput: Bool
         if case .elements = request { forInput = true } else { forInput = false }
         do {
             let response = Array(try snapshot(window, in: window, forInput: forInput).utf8)
-            try noteSessionReading(window)
+            switch request {
+            case .unobservedTree: break
+            case .clientTree: bringAccessibilityClient()
+            default: try noteSessionReading(window)
+            }
             return .success(response)
         } catch {
             return .failure("session could not encode tree")

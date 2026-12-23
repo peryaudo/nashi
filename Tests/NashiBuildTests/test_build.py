@@ -312,6 +312,8 @@ class BuildTests(unittest.TestCase):
                 provided = launch()
                 document = '{"root":{"class":"FixedView","frame":[0,0,1,1]}}'
                 self.assertEqual(command("tree").stdout, document + "\n")
+                for flag in ("--no-client", "--bring-client"):
+                    self.assertEqual(command("tree", flag).stdout, document + "\n")
                 image = scratch / "capture.png"
                 self.assertEqual(command("screenshot", "-o", image).stdout, str(image) + "\n")
                 verified = subprocess.run([executable, "verify", image], capture_output=True,
@@ -1583,7 +1585,7 @@ _ = UIApplicationMain(CommandLine.argc, CommandLine.unsafeArgv, nil, NSStringFro
             report = {"result": 1, "schema": 1, "exit": 0, "ok": True,
                       "scenario_sha256": hashlib.sha256(data).hexdigest(),
                       "oracle_env_sha256": oracle["oracle_env_sha256"], "unmatched_requests": [],
-                      "steps": [{"id": "launch", "tree": oracle["tree"]}]}
+                      "steps": [{"id": "launch", "waitHeldAtFirstReading": True, "tree": oracle["tree"]}]}
             recording = app / "recorded-trees.json"
             recording.write_text(json.dumps(report))
             with redirect_stdout(io.StringIO()) as output:
@@ -1872,6 +1874,7 @@ while true {{ try server.serveNextRequest(timeoutMilliseconds: -1) }}
                 tree = copy.deepcopy(node)
                 tree["text"]["string"] = value
                 expected.append({"id": step["id"], "tree": tree})
+            expected[0]["waitHeldAtFirstReading"] = True
             report = {"result": 1, "schema": 1, "exit": 0, "ok": True,
                       "scenario_sha256": hashlib.sha256(data).hexdigest(),
                       "oracle_env_sha256": hashlib.sha256((REPOSITORY / "oracle/ORACLE_ENV.json").read_bytes()).hexdigest(),
@@ -1903,7 +1906,7 @@ while true {{ try server.serveNextRequest(timeoutMilliseconds: -1) }}
         initial_json = json.loads(fixture.read_text())["tree"]
         changed_json = copy.deepcopy(initial_json)
         changed_json["class"] = "UIView"
-        responses = [json.dumps(initial_json)] * 8 + [json.dumps(changed_json)] * 4
+        responses = [json.dumps(initial_json)] * 10 + [json.dumps(changed_json)] * 4
 
         def command(*args):
             calls.append(args)
@@ -1913,11 +1916,13 @@ while true {{ try server.serveNextRequest(timeoutMilliseconds: -1) }}
 
         with patch.object(runner["time"], "sleep"), redirect_stdout(io.StringIO()) as output:
             self.assertEqual(runner["replay_steps"](command, steps, [
-                {"tree": recorded}, {"tree": initial}, {"tree": changed}]), 1)
+                {"tree": recorded, "waitHeldAtFirstReading": True}, {"tree": initial}, {"tree": changed}]), 1)
         x, y, w, h = runner["rect"](initial)
         tap = ("tap", f"{x + w / 2},{y + h / 2}")
-        self.assertEqual(calls, [("tree",)] * 4 + [tap] + [("tree",)] * 4 +
-                         [tap, ("type", "--", "hello")] + [("tree",)] * 4)
+        reading = ("tree", "--no-client")
+        # The first reading that holds, the one the client comes with, and four after it.
+        self.assertEqual(calls, [reading, ("tree", "--bring-client")] + [reading] * 4 + [tap] + [reading] * 4 +
+                         [tap, ("type", "--", "hello")] + [reading] * 4)
         self.assertEqual(responses, [])
         self.assertEqual(output.getvalue().splitlines(), [
             'launch: FAIL: tree[0].class: expected "DifferentWindow", got "UIWindow"',
@@ -1942,8 +1947,8 @@ while true {{ try server.serveNextRequest(timeoutMilliseconds: -1) }}
 
             with patch.object(runner["time"], "sleep"):
                 with self.assertRaisesRegex(ValueError, f"search: nashi {unsupported} failed"):
-                    runner["replay_steps"](command, steps, [{"tree": tree}] * 2)
-            expected = ["tree"] * 4 + ["tap"]
+                    runner["replay_steps"](command, steps, [{"tree": tree, "waitHeldAtFirstReading": True}] * 2)
+            expected = ["tree"] * 6 + ["tap"]
             if unsupported == "type":
                 expected.append("type")
             self.assertEqual(calls, expected)
@@ -2556,6 +2561,46 @@ precondition(germanSize.width > englishSize.width)
                 time.sleep(2)
                 widths = [magnifiers(json.loads(command("tree"))) for _ in range(3)]
                 for found, width in zip(widths, (62 / 3, 62 / 3, 61 / 3)):
+                    self.assertEqual(len(found), 1, widths)
+                    self.assertAlmostEqual(found[0], width, delta=1e-4, msg=widths)
+            finally:
+                os.kill(pid, signal.SIGKILL)
+
+    def test_session_client_arrives_only_when_asked_of_an_unobserved_reading(self):
+        with tempfile.TemporaryDirectory(prefix="nashi-client-request-") as scratch:
+            executable = Path(scratch) / "client-field"
+            flags = json.loads((REPOSITORY / ".build/nashi-target/flags.json").read_bytes())
+            compiled = subprocess.run(
+                [flags["swiftc"], "-target", flags["triple"], "-swift-version", "6",
+                 "-parse-as-library", *flags["swiftc_flags"],
+                 str(HERE / "SwiftUIAccessibilityClientField.swift"),
+                 *flags["link_flags"], "-o", str(executable)],
+                capture_output=True, text=True, timeout=120)
+            self.assertEqual(compiled.returncode, 0, compiled.stderr)
+            environment = dict(os.environ,
+                               NASHI_SYSTEM_FONT_REGULAR=str(REPOSITORY / "conformance/fonts/LiberationSans-Regular.ttf"),
+                               NASHI_SYSTEM_FONT_BOLD=str(REPOSITORY / "conformance/fonts/LiberationSans-Bold.ttf"))
+
+            def command(*args, status=0):
+                result = subprocess.run([REPOSITORY / "nashi", *args], cwd=scratch, env=environment,
+                                        capture_output=True, text=True, timeout=30)
+                self.assertEqual(result.returncode, status, result.stderr)
+                return result.stdout
+
+            def magnifiers(node):
+                own = [node["frame"][2]] if node["class"] == "UIImageView" and node["frame"][2] < 30 else []
+                return own + [width for child in node["children"] for width in magnifiers(child)]
+
+            command("install", "client-field", executable)
+            session = command("run", "client-field").strip()
+            pid = int((Path(scratch) / ".nashi/sessions" / session / "pid").read_text())
+            try:
+                time.sleep(2)
+                command("tree", "--no-client", "--bring-client", status=2)
+                flags = ["--no-client"] * 3 + ["--bring-client", "--no-client"]
+                widths = [magnifiers(json.loads(command("tree", flag))) for flag in flags]
+                # The reading the client comes with shows the screen before it.
+                for found, width in zip(widths, [62 / 3] * 4 + [61 / 3]):
                     self.assertEqual(len(found), 1, widths)
                     self.assertAlmostEqual(found[0], width, delta=1e-4, msg=widths)
             finally:

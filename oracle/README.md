@@ -470,7 +470,17 @@ A successful result contains `result: 1`, `ok: true`, `exit: 0`,
 the ProbeKit `schema`, `scenario_sha256`, `oracle_env_sha256`, and
 `steps: [{"id": "...", "tree": {...}}, ...]`, in scenario order, and
 `unmatched_requests`, an array of objects with `method` and `url`. For a scenario
-with `logPrefix`, each step also contains a `logs` array of strings. The app
+with `logPrefix`, each step also contains a `logs` array of strings.
+
+The launch step, and no other, also holds the boolean `waitHeldAtFirstReading`:
+whether its wait condition held at the runner's first reading, taken once
+`XCUIApplication.launch()` has returned (after the reactivation, when the step
+asks for one). For a snapshot wait the first reading is the first snapshot, and
+the condition is that the step's fixtures were served and its `match` found a
+view; the four stable captures are not part of it. For an element wait it is
+whether the element exists then. The daemon and the Linux replay refuse a
+result without it, so a recording made before the field was added is refused
+and must be made again. The app
 recorder captures its standard output alongside each snapshot and publishes the
 log from the accepted sample. The daemon
 checks the original manifest digest, selected step sequence and snapshot nodes. Failures have
@@ -544,6 +554,17 @@ The runner uses `nashi build` on `apps/<name>/src`, then `nashi run` with the
 scenario fixtures in a fresh session and data container. The launch passes
 `-AppleLocale` and `-AppleLanguages` arguments and `TZ` from the pinned
 oracle environment, using the same language derivation as the Mac runner.
+
+The runner of a recording is an accessibility client, and the replay brings the
+session's client in the order the recording shows. Its readings are
+`nashi tree --no-client`, which do not count as the client, and it brings the
+client once, by `nashi tree --bring-client`: if `waitHeldAtFirstReading` of the
+launch step is true, with the first reading at which the step's wait condition
+holds (match, or element exists), and otherwise with the replay's own first
+reading. The reading the client comes with is answered with the screen before
+it, so it is not one of the four stable captures. No delay and no scenario field
+decides this.
+
 It uses the previous
 Linux snapshot to select a point for `nashi tap` and sends text with `nashi type`.
 The geometry selectors follow the rules above. Element matching uses recorded

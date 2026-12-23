@@ -300,11 +300,14 @@ determine what sets that time.
 
 The target takes for the client a read of the session's screen (`nashi tree`, or the read of an input command) that finds the screen as the read
 before it left it. That read is answered with the screen without the client, and the app reacts after the answer. No time is fitted: an app
-nothing reads has no client. A loading screen that is read twice gets the client, as this app's does in the recording; replayed on the target,
-reading twice a second as the scenario runner does (through `nashi install`, since the app has no package manifest), the step's
-tree matches the recording, with the larger image. The log differs in its
-times and in the second reading of true. A loading screen that the target reads twice but that is over before the recorded runner would have
-brought the client also gets it, where the recordings have the client arriving under the field ("Not probed").
+nothing reads has no client. So a plain reading of a loading screen twice brings the client during the load, and of a short load it can bring
+the client where the recordings have it arriving under the field ("Not probed").
+
+The scenario replay does not use that rule. It reads without counting and brings the client in the order the recording of the same scenario
+shows ([oracle/README.md](../../../oracle/README.md), "Linux replay"): with the first reading that holds the launch step's wait condition if the
+condition held at the runner's first reading, else with its own first reading. That the client's arrival and the runner's first reading stand on
+the same side of the app's own work is taken from these two apps; an app whose client arrives between its first reading and its field would be
+replayed with the field before the client.
 
 **Order of the rows and the write.** In the scenario log, and in the standalone log recorded before the value was logged, what a `@ModelActor` saves
 reached the `@Query`'s `onChange` before the awaited call returned, and the list's first body had 6 rows; the target follows this, as

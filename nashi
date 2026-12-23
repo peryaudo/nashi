@@ -1249,7 +1249,8 @@ def session_request(directory, request, description, payload=None):
 def observe_session(root, args):
     directory = session_directory(root, args.session)
     if args.command == "tree":
-        document = session_request(directory, 1, "tree").decode("utf-8")
+        request = 7 if args.no_client else 8 if args.bring_client else 1
+        document = session_request(directory, request, "tree").decode("utf-8")
         json.loads(document)
         print(document, end="" if document.endswith("\n") else "\n")
     else:
@@ -1387,6 +1388,11 @@ def main():
     run.add_argument("--wait", action="store_true", help="wait for the app to exit")
     run.add_argument("--fixtures", type=Path, help="answer URL loads exclusively from this fixture directory")
     tree = commands.add_parser("tree", help="print the session snapshot document")
+    client = tree.add_mutually_exclusive_group()
+    client.add_argument("--no-client", action="store_true",
+                        help="read without counting as the accessibility client")
+    client.add_argument("--bring-client", action="store_true",
+                        help="bring the accessibility client after this reading")
     screenshot = commands.add_parser("screenshot", help="write the session image as PNG")
     screenshot.add_argument("-o", "--output", type=Path, default=Path("screenshot.png"))
     tap = commands.add_parser("tap", help="tap a point or element in the session window")

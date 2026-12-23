@@ -1181,7 +1181,9 @@ def job_app_scenario(job):
                         or not isinstance(report.get("steps"), list)
                         or [step["id"] for step in report["steps"]] != [step["id"] for step in selected]):
                     raise ValueError("scenario report has the wrong inputs or steps")
-                for step in report["steps"]:
+                for planned, step in zip(selected, report["steps"]):
+                    if not run.scenario_first_reading_valid(step, planned["action"]):
+                        raise ValueError("invalid waitHeldAtFirstReading for step " + step["id"])
                     check_app_node(step.get("tree"), "step " + step["id"] + ".tree")
                     if not run.scenario_logs_valid(step, manifest.get("logPrefix")):
                         raise ValueError("invalid logs for step " + step["id"])

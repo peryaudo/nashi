@@ -43,7 +43,8 @@ def replay_fixture(app):
               "scenario_sha256": app_scenario.run.sha256(manifest),
               "oracle_env_sha256": app_scenario.run.sha256((ROOT / "oracle/ORACLE_ENV.json").read_bytes()),
               "unmatched_requests": [],
-              "steps": [{"id": "launch", "tree": snapshot_node("UIWindow", [])}]}
+              "steps": [{"id": "launch", "waitHeldAtFirstReading": True,
+                         "tree": snapshot_node("UIWindow", [])}]}
     (app / "recorded-trees.json").write_text(json.dumps(report))
 
 
@@ -55,7 +56,7 @@ class ScenarioTests(unittest.TestCase):
         step = {"id": "launch", "action": "launch", "wait": {}}
         with patch.dict(runner["replay_steps"].__globals__, {"capture": Mock(return_value=(actual, True))}), \
                 redirect_stdout(io.StringIO()) as output:
-            result = runner["replay_steps"](Mock(), [step], [{"tree": expected}])
+            result = runner["replay_steps"](Mock(), [step], [{"tree": expected, "waitHeldAtFirstReading": True}])
         return result, output.getvalue()
 
     def test_replay_point_and_element_type_compare_cumulative_logs(self):
@@ -67,6 +68,7 @@ class ScenarioTests(unittest.TestCase):
                   "text": "café", "wait": {}}]
         logs = [[], ["Scenario: hit"], ["Scenario: hit", "Scenario: café"]]
         records = [{"tree": tree, "logs": lines} for lines in logs]
+        records[0]["waitHeldAtFirstReading"] = True
         for actual, expected_status in ((logs, 0), ([[], [], logs[2]], 1)):
             command = Mock()
             with patch.dict(runner["replay_steps"].__globals__, {"capture": Mock(return_value=(tree, True))}), \
@@ -99,7 +101,8 @@ class ScenarioTests(unittest.TestCase):
             digest = app_scenario.run.sha256(data)
             report = {"result": 1, "exit": 0, "ok": True, "schema": app_scenario.run.RESULT_SCHEMA,
                       "scenario_sha256": digest, "oracle_env_sha256": "env", "unmatched_requests": [],
-                      "steps": [{"id": "launch", "tree": snapshot_node("UIWindow", []), "logs": []},
+                      "steps": [{"id": "launch", "waitHeldAtFirstReading": False,
+                                 "tree": snapshot_node("UIWindow", []), "logs": []},
                                 {"id": "tap", "tree": snapshot_node("UIWindow", []), "logs": ["Scenario: hit"]}]}
             def snapshot(run, worktree, archive_path, synced):
                 self.assertEqual(synced[-3:], (relative + "/src", path, relative + "/fixtures"))
@@ -117,6 +120,16 @@ class ScenarioTests(unittest.TestCase):
                     report["steps"][1]["logs"] = bad
                     remote.side_effect = [(0, b"", ""), (0, b"", ""), (0, json.dumps(report).encode(), "")]
                     self.assertEqual(daemon.job_app_scenario(job)["error"], "invalid logs for step tap")
+                report["steps"][1]["logs"] = ["Scenario: hit"]
+                for index, bad, step in ((0, None, "launch"), (0, "false", "launch"), (1, True, "tap")):
+                    broken = copy.deepcopy(report)
+                    if bad is None:
+                        del broken["steps"][index]["waitHeldAtFirstReading"]
+                    else:
+                        broken["steps"][index]["waitHeldAtFirstReading"] = bad
+                    remote.side_effect = [(0, b"", ""), (0, b"", ""), (0, json.dumps(broken).encode(), "")]
+                    self.assertEqual(daemon.job_app_scenario(job)["error"],
+                                     "invalid waitHeldAtFirstReading for step " + step)
             log = app / "log.txt"
             log.write_text("other\nScenario: hit\nScenario: partial")
             self.assertEqual(app_scenario.log_lines(log, manifest["logPrefix"]), ["Scenario: hit"])
@@ -292,6 +305,7 @@ class ScenarioTests(unittest.TestCase):
                   "oracle_env_sha256": "a" * 64, "unmatched_requests": [],
                   "steps": [{"id": step["id"], "tree": snapshot_node("UIWindow", [])}
                             for step in json.loads(manifest)["steps"]]}
+        report["steps"][0]["waitHeldAtFirstReading"] = True
         raw = json.dumps(report)
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)
@@ -301,7 +315,7 @@ class ScenarioTests(unittest.TestCase):
                     patch(__name__ + '.compare_live_minimal', return_value=0) as compared, \
                     redirect_stdout(io.StringIO()):
                 command.side_effect = [subprocess.CompletedProcess([], 0),
-                                       subprocess.CompletedProcess([], 0, raw, '')] * 4
+                                       subprocess.CompletedProcess([], 0, raw, '')] * 5
                 self.assertEqual(live(), 1)
                 retained = root / '.build/oracle-app-scenario-recorded-trees.json'
                 self.assertEqual(retained.read_text(), raw)
@@ -317,6 +331,12 @@ class ScenarioTests(unittest.TestCase):
                 self.assertEqual(live(), 1)
                 compared.assert_not_called()
                 document.write_text(first_app_trees.render(report, manifest))
+                unrecorded = copy.deepcopy(report)
+                del unrecorded["steps"][0]["waitHeldAtFirstReading"]
+                (root / first_app_trees.RECORD).write_text(json.dumps(unrecorded))
+                self.assertEqual(live(), 1)
+                compared.assert_not_called()
+                (root / first_app_trees.RECORD).write_text(raw)
                 self.assertEqual(live(), 0)
                 self.assertEqual(compared.call_args_list, [unittest.mock.call(root / '.build/oracle-app-scenario-live-failure.txt'),
                                                           unittest.mock.call(root / '.build/oracle-app-scenario-live-failure.txt', interactions=True)])
@@ -481,6 +501,87 @@ class ScenarioTests(unittest.TestCase):
                     compared.assert_not_called()
                     self.assertEqual(json.loads(diagnostic.read_text()), broken)
 
+    def replay_loading_app(self, loading, held, recorded_held=None):
+        """Replays the launch of a stand-in app: `loading` readings of a loading screen, then a list whose
+        image keeps its larger size if the client came before the list, and shrinks if it came after."""
+        runner = runpy.run_path(str(ROOT / "tools/app-scenario"))
+
+        def screen(image=None):
+            children = []
+            if image is not None:
+                row, picture = snapshot_node("UIView", []), snapshot_node("UIImageView", [])
+                row["rootFrame"] = [0, 0, 300, 50]
+                picture["rootFrame"] = picture["frame"] = [0, 0, image, 19]
+                children = [row, picture]
+            window = snapshot_node("UIWindow", children)
+            window["rootFrame"] = [0, 0, 402, 874]
+            return window
+
+        readings, app = [], {"listed": 0, "client": False, "image": 21}
+
+        def command(name, flag):
+            self.assertEqual(name, "tree")
+            readings.append(flag)
+            listed = len(readings) > loading
+            tree = screen(app["image"] if listed else None)
+            app["listed"] += listed
+            if flag == "--bring-client" and not app["client"]:
+                app["client"] = True
+                if app["listed"]:
+                    app["image"] = 20
+            return json.dumps(tree)
+
+        step = {"id": "launch", "action": "launch", "wait": {"snapshot": {"fixtures": [], "changed": False,
+                "match": [{"width": [300, 300], "height": [50, 50], "region": [0, 0, 1, 1]}]}}}
+        parse = runner["compare"].loads
+        record = {"tree": parse(json.dumps(screen(20 if held else 21))),
+                  "waitHeldAtFirstReading": held if recorded_held is None else recorded_held}
+        with patch.object(runner["time"], "sleep"), redirect_stdout(io.StringIO()) as output:
+            status = runner["replay_steps"](command, [step], [record])
+        return status, output.getvalue(), readings
+
+    def test_the_client_arrives_in_the_recorded_order_however_long_the_app_loads(self):
+        for loading in (1, 40):
+            with self.subTest(loading=loading, held=True):
+                status, output, readings = self.replay_loading_app(loading, True)
+                self.assertEqual((status, output), (0, "launch: PASS\n"))
+                # With the first reading that holds the list, and four readings after it.
+                self.assertEqual(readings, ["--no-client"] * (loading + 1) + ["--bring-client"]
+                                 + ["--no-client"] * 4)
+            with self.subTest(loading=loading, held=False):
+                status, output, readings = self.replay_loading_app(loading, False)
+                self.assertEqual((status, output), (0, "launch: PASS\n"))
+                # With the replay's own first reading, during the load.
+                self.assertEqual(readings, ["--bring-client"] + ["--no-client"] * (loading + 3))
+
+    def test_the_other_order_of_the_client_does_not_pass(self):
+        for loading in (1, 40):
+            for held in (True, False):
+                with self.subTest(loading=loading, held=held):
+                    status, output, _ = self.replay_loading_app(loading, held, recorded_held=not held)
+                    self.assertEqual(status, 1)
+                    self.assertIn("launch: FAIL: tree[0].children[1].frame[2]", output)
+
+    def test_a_recording_without_the_first_reading_is_refused_by_name(self):
+        runner = runpy.run_path(str(ROOT / "tools/app-scenario"))
+        with tempfile.TemporaryDirectory() as scratch:
+            app = Path(scratch, "app")
+            replay_fixture(app)
+            manifest, data = app_scenario.manifest(app)
+            pin = (ROOT / "oracle/ORACLE_ENV.json").read_bytes()
+            path = app / "recorded-trees.json"
+            report = json.loads(path.read_text())
+            self.assertIs(runner["recording"](path, manifest, data, pin, 1)[0]["waitHeldAtFirstReading"], True)
+            for bad in (None, 1, "true", "absent"):
+                broken = copy.deepcopy(report)
+                if bad == "absent":
+                    del broken["steps"][0]["waitHeldAtFirstReading"]
+                else:
+                    broken["steps"][0]["waitHeldAtFirstReading"] = bad
+                path.write_text(json.dumps(broken))
+                with self.subTest(bad=bad), self.assertRaisesRegex(ValueError, "launch: .*waitHeldAtFirstReading"):
+                    runner["recording"](path, manifest, data, pin, 1)
+
     def test_the_app_runs_with_the_test_fonts_as_the_system_font(self):
         runner = runpy.run_path(str(ROOT / "tools/app-scenario"))
         with tempfile.TemporaryDirectory() as scratch:
@@ -571,7 +672,8 @@ fi
             digest = app_scenario.run.sha256((root / scenario_path).read_bytes())
             report = {"result": 1, "exit": 0, "ok": True, "schema": app_scenario.run.RESULT_SCHEMA,
                       "scenario_sha256": digest, "oracle_env_sha256": "env", "unmatched_requests": [],
-                      "steps": [{"id": "launch", "tree": snapshot_node("UIWindow", [])}]}
+                      "steps": [{"id": "launch", "waitHeldAtFirstReading": True,
+                                 "tree": snapshot_node("UIWindow", [])}]}
 
             def snapshot(run, worktree, archive_path, synced):
                 self.assertEqual(synced[-3:], (".build/app-scenarios/example/src", scenario_path,
@@ -618,7 +720,8 @@ fi
         self.assertEqual(job["steps"], 1)
         report = {"result": 1, "exit": 0, "ok": True, "schema": app_scenario.run.RESULT_SCHEMA,
                   "scenario_sha256": digest, "oracle_env_sha256": "env", "unmatched_requests": [],
-                  "steps": [{"id": "launch", "tree": snapshot_node("UIWindow", [])}]}
+                  "steps": [{"id": "launch", "waitHeldAtFirstReading": True,
+                             "tree": snapshot_node("UIWindow", [])}]}
 
         # ProbeKit's schema writes non-finite floating-point values as these exact strings.
         child = snapshot_node("<private>", [])
@@ -677,7 +780,7 @@ fi
             return {path: digest, "oracle/ORACLE_ENV.json": "env"}
 
         def ask(job, shot):
-            step = {"id": "launch", "tree": snapshot_node("UIWindow", [])}
+            step = {"id": "launch", "waitHeldAtFirstReading": True, "tree": snapshot_node("UIWindow", [])}
             if shot is not None:
                 step["screenshot"] = base64.b64encode(shot).decode()
             report = {"result": 1, "exit": 0, "ok": True, "schema": app_scenario.run.RESULT_SCHEMA,
@@ -1006,6 +1109,7 @@ fi
             commands = []
             expected_count = 1
             serve_later = False
+            first_reading = "true"
 
             def command(argv, **kwargs):
                 commands.append(argv)
@@ -1040,6 +1144,8 @@ fi
                     (exchange / ("tree-%d.json" % index)).write_text(json.dumps({
                         "schema": app_scenario.run.RESULT_SCHEMA, "probe": "App/Scenario/Step",
                         "screenshots": [], "records": [{"kind": "snapshot", "key": "tree", "value": {}}]}))
+                if first_reading is not None:
+                    (exchange / "first-reading-0.txt").write_text(first_reading)
                 return ""
 
             # Both apps are installed: only the scenario's own may go, with the data it left.
@@ -1062,26 +1168,31 @@ fi
                 steps, digest, unmatched = app_scenario.execute(root, work, "example", pin, limit=1)
                 self.assertEqual(digest, app_scenario.run.sha256((app / "scenario.json").read_bytes()))
                 self.assertEqual(unmatched, [])
-                self.assertEqual(steps, [{"id": "launch", "tree": {}}])
+                self.assertEqual(steps, [{"id": "launch", "tree": {}, "waitHeldAtFirstReading": True}])
                 expected_count = 2
                 with self.assertRaisesRegex(app_scenario.run.Stop, "served fixture https://example.invalid/later"):
                     app_scenario.execute(root, work, "example", pin)
                 serve_later = True
                 steps, digest, unmatched = app_scenario.execute(root, work, "example", pin)
-                self.assertEqual(steps, [{"id": "launch", "tree": {}}, {"id": "tap", "tree": {}}])
+                self.assertEqual(steps, [{"id": "launch", "tree": {}, "waitHeldAtFirstReading": True},
+                                         {"id": "tap", "tree": {}}])
                 self.assertEqual(unmatched, [])
                 self.assertEqual(project_file.read_bytes(), original)
                 fixture = root / ".build/app-scenarios/example"
                 fixture.parent.mkdir(parents=True)
                 app.rename(fixture)
                 expected_count = 1
+                first_reading = "false"
                 steps, digest, unmatched = app_scenario.execute(root, work, "example", pin, limit=1, fixture=True)
-                self.assertEqual(steps, [{"id": "launch", "tree": {}}])
+                self.assertEqual(steps, [{"id": "launch", "tree": {}, "waitHeldAtFirstReading": False}])
                 self.assertEqual(digest, app_scenario.run.sha256((fixture / "scenario.json").read_bytes()))
                 self.assertEqual(unmatched, [])
-            self.assertEqual([argv[0] for argv in commands], ["plutil", "xcodebuild"] * 4)
-            # Before and after each of the four runs.
-            self.assertEqual(removed, [["device", "dev.nashi.OracleScenario"]] * 8)
+                for first_reading, said in (("yes", "invalid first reading"), (None, "first reading")):
+                    with self.subTest(first_reading=first_reading), self.assertRaisesRegex(app_scenario.run.Stop, said):
+                        app_scenario.execute(root, work, "example", pin, limit=1, fixture=True)
+            self.assertEqual([argv[0] for argv in commands], ["plutil", "xcodebuild"] * 6)
+            # Before and after each of the six runs.
+            self.assertEqual(removed, [["device", "dev.nashi.OracleScenario"]] * 12)
             self.assertEqual(swiftc.call_args.args[0], pin)
             self.assertEqual((fixture / "src/Example.xcodeproj/project.pbxproj").read_bytes(), original)
 
@@ -1197,6 +1308,9 @@ def live():
         committed = first_app_trees.strict_json(first_app_trees.read_regular(ROOT / first_app_trees.RECORD), "recorded trees")
         if [step["id"] for step in committed["steps"]] != [step["id"] for step in result["steps"]]:
             raise ValueError("the committed recording must include every scenario step")
+        if not app_scenario.run.scenario_first_reading_valid(committed["steps"][0], "launch"):
+            raise ValueError("the committed recording lacks waitHeldAtFirstReading for step launch; "
+                             f"the live response is retained at {recorded}")
         rendered = first_app_trees.render_file(ROOT / first_app_trees.RECORD, ROOT)
         if first_app_trees.read_regular(ROOT / first_app_trees.DOCUMENT).decode('utf-8') != rendered:
             raise ValueError('the committed tree inventory differs from its recorded trees')

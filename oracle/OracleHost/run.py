@@ -194,6 +194,13 @@ def scenario_logs_valid(step, prefix):
                                          and "\n" not in line for line in logs)
 
 
+def scenario_first_reading_valid(step, action):
+    """A launch step says whether its wait held at the runner's first reading (oracle/README.md)."""
+    if action == "launch":
+        return type(step.get("waitHeldAtFirstReading")) is bool
+    return "waitHeldAtFirstReading" not in step
+
+
 # Standalone launch inputs and report (oracle/README.md, version 1).
 
 def launch_source_path(value):

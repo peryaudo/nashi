@@ -38,7 +38,7 @@ public final class SessionRequestServer {
                  type: @escaping (String) -> Bool = { _ in false }) throws {
         guard let transport = try SessionTransport(response: { request in
             switch request {
-            case .tree, .elements:
+            case .tree, .elements, .unobservedTree, .clientTree:
                 guard let document = tree() else { return .failure("session provides no tree") }
                 return .success(Array(document.utf8))
             case .screenshot:
