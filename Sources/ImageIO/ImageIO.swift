@@ -114,7 +114,12 @@ public let kCGImagePropertyExifPixelYDimension: CFString = "PixelYDimension"
 // Source identity and type recognition follow memo U6–U12, incremental state U57.
 public final class CGImageSource: Hashable {
     fileprivate let received: ImageSourceData
-    var data: Data { received.bytes }
+    /// The source's data object while it can change (U12); its bytes are read again at each use.
+    private var mutableObject: CFData?
+    var data: Data {
+        if let now = mutableObject?.nashiData, now != received.bytes { reset(now) }
+        return received.bytes
+    }
     fileprivate let incremental: Bool
     fileprivate var final: Bool
     fileprivate var updated = false
@@ -126,6 +131,7 @@ public final class CGImageSource: Hashable {
     private var animationStorage: ImageSourceAnimation?
     // The GIF or WebP reader of the current data.
     fileprivate var animation: ImageSourceAnimation? {
+        let type = type // drops the reader of bytes that have changed
         if animationStorage == nil {
             switch type {
             case "com.compuserve.gif": animationStorage = GIFAnimation(data)
@@ -135,22 +141,29 @@ public final class CGImageSource: Hashable {
         }
         return animationStorage
     }
-    fileprivate func replace(_ data: Data, final: Bool) {
+    private func reset(_ data: Data) {
         received.bytes = data
-        updated = true
         establishedType = recognizedType == nil ? nil : establishedType ?? recognizedType
-        self.final = final
         cached.removeAll()
         animationStorage = nil
     }
-    fileprivate init(_ data: Data, incremental: Bool) {
-        received = ImageSourceData(data)
+    fileprivate func replace(_ object: CFData, final: Bool) {
+        mutableObject = object.nashiIsMutable ? object : nil
+        updated = true
+        self.final = final
+        reset(object.nashiData)
+    }
+    fileprivate init(incremental: Bool) {
+        received = ImageSourceData(Data())
         self.incremental = incremental
         self.final = !incremental
     }
     public static func == (lhs: CGImageSource, rhs: CGImageSource) -> Bool { lhs === rhs }
     public func hash(into hasher: inout Hasher) { hasher.combine(ObjectIdentifier(self)) }
-    fileprivate var type: String? { incremental ? establishedType : recognizedType }
+    fileprivate var type: String? {
+        let recognized = recognizedType // notices changed bytes, which may establish the type
+        return incremental ? establishedType : recognized
+    }
     private var recognizedType: String? {
         // U7, U10 and U39: recognition requires more than a format signature.
         if data.count >= 10 && data.starts(with: [137,80,78,71,13,10,26,10]) { return "public.png" }
@@ -164,15 +177,18 @@ public final class CGImageSource: Hashable {
 }
 
 public func CGImageSourceCreateWithData(_ data: CFData, _ options: CFDictionary?) -> CGImageSource? {
-    CGImageSource(data.nashiData, incremental: false)
+    let source = CGImageSource(incremental: false)
+    source.replace(data, final: true)
+    return source
 }
 public func CGImageSourceCreateIncremental(_ options: CFDictionary?) -> CGImageSource {
-    CGImageSource(Data(), incremental: true)
+    CGImageSource(incremental: true)
 }
 public func CGImageSourceUpdateData(_ source: CGImageSource, _ data: CFData, _ final: Bool) {
-    // U57: shorter data that does not end the source is passed over.
-    guard source.incremental && !source.final && (final || data.nashiLength >= source.data.count) else { return }
-    source.replace(data.nashiData, final: final)
+    // U57: shorter data that does not end the source is passed over. The length is compared with
+    // that of the bytes last read, since a mutable object may be the one already held.
+    guard source.incremental && !source.final && (final || data.nashiLength >= source.received.bytes.count) else { return }
+    source.replace(data, final: final)
 }
 public func CGImageSourceGetType(_ source: CGImageSource) -> CFString? { source.type }
 public func CGImageSourceGetTypeID() -> CFTypeID { UInt(bitPattern: ObjectIdentifier(CGImageSource.self)) }

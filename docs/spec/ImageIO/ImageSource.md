@@ -588,8 +588,8 @@ dictionaries, layouts and sample values.
 - Memory use, decoding time, and when decoding happens: no public value shows it.
 - Later changes to a source's mutable data beyond U12, which replaces the data before the first
   image is asked for: a change after `CGImageSourceUpdateData`, after an image was made, or of the
-  length, and the count and status after any of them. The target copies the bytes at the call, which
-  differs from U12.
+  length, and the count and status after any of them. The target reads a mutable object again at
+  each use.
 - A GIF whose first frame has transparent pixels or does not cover the screen
   (the target gives straight alpha), one whose first frame names a transparent
   color it does not use (opaque), and a later frame without a transparent color

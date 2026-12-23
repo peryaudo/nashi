@@ -38,6 +38,18 @@ extension CFData {
         return method(self, selector, as: (@convention(c) (AnyObject, Selector) -> UnsafeRawPointer?).self)(self, selector)
     }
 
+    /// Whether the object's bytes can change: it is an NSMutableData.
+    package var nashiIsMutable: Bool {
+        guard let mutable = objc_getClass("NSMutableData") as? AnyClass else {
+            fatalError("CFData: the class NSMutableData is missing")
+        }
+        var type: AnyClass? = object_getClass(self)
+        while let current = type, current != mutable {
+            type = class_getSuperclass(current)
+        }
+        return type != nil
+    }
+
     /// The bytes as they are now, in a value that owns its copy.
     package var nashiData: Data {
         let count = nashiLength
