@@ -7,9 +7,289 @@
       "value": {
         "NSFontFamilyAttribute": "BIZ UDGothic"
       }
+    },
+    {
+      "key": "realFamily.languages",
+      "kind": "value",
+      "value": ["af", "agq", "ak", "apw", "arn", "asa", "ast", "az", "az-Cyrl", "ba", "bas", "be", "bem", "bez", "bg", "bm", "br", "bs", "bs-Cyrl", "ca", "ce", "ceb", "cgg", "cho", "cic", "co", "cs", "cst", "cv", "cy", "da", "dav", "de", "de-AT", "de-CH", "de-DE", "dje", "dsb", "dua", "dyo", "ebu", "ee", "el", "en", "en-AU", "en-CA", "en-GB", "en-IE", "en-IN", "en-NZ", "en-SG", "en-US", "en-ZA", "eo", "es", "es-419", "es-AR", "es-BO", "es-CL", "es-CO", "es-CR", "es-DO", "es-EC", "es-ES", "es-GT", "es-HN", "es-MX", "es-NI", "es-PA", "es-PE", "es-PR", "es-PY", "es-SV", "es-US", "es-UY", "es-VE", "et", "eu", "ewo", "ff", "fi", "fil", "fo", "fr", "fr-BE", "fr-CA", "fr-CH", "fr-FR", "fur", "ga", "gaa", "gd", "gl", "gn", "gsw", "guz", "gv", "ha", "haw", "hch", "he", "hr", "hsb", "ht", "hu", "ia", "id", "ig", "inh", "io", "is", "isc", "it", "it-CH", "it-IT", "jbo", "jgo", "jmc", "jv", "kab", "kaj", "kam", "kcg", "kde", "kea", "khq", "ki", "kk", "kkj", "kl", "kln", "kpe", "ksb", "ksf", "ksh", "kw", "ky", "lag", "lb", "lg", "lkt", "ln", "lt", "lu", "luo", "lut", "luy", "lv", "mas", "mer", "mfe", "mg", "mgh", "mgo", "mi", "mic", "mk", "mn", "moh", "ms", "mt", "mua", "mus", "myv", "naq", "nb", "nd", "nez", "nl", "nl-BE", "nl-NL", "nmg", "nn", "nnh", "nr", "nso", "nus", "nv", "ny", "nyn", "oc", "om", "os", "pl", "pqm", "pt", "pt-BR", "pt-PT", "qu", "rm", "rn", "ro", "rof", "ru", "rw", "rwk", "sah", "saq", "sbp", "sc", "scn", "se", "seh", "ses", "sg", "shp", "sjd", "sje", "sju", "sk", "sl", "sm", "smn", "sn", "so", "sq", "sr", "sr-Latn", "ss", "st", "su", "sv", "sw", "sw-CD", "teo", "tg", "tk", "tn", "to", "tr", "trv", "ts", "tt", "tt-Cyrl", "twq", "tzm", "uk", "uz", "uz-Cyrl", "vai-Latn", "ve", "vi", "vun", "wa", "wo", "xh", "xog", "yav", "yi", "yo", "zu"]
+    },
+    {
+      "key": "realName.languages",
+      "kind": "value",
+      "value": ["af", "agq", "ain", "ak", "apw", "arn", "asa", "ast", "az", "ba", "bas", "be", "bem", "bez", "bg", "blo", "bm", "br", "bs", "ca", "ce", "ceb", "cgg", "cho", "cic", "co", "cs", "cst", "cv", "cy", "da", "dav", "de", "dje", "dsb", "dua", "dyo", "ebu", "ee", "el", "en", "en", "eo", "es", "et", "eu", "ewo", "ff", "fi", "fil", "fo", "fr", "fur", "fy", "ga", "gaa", "gd", "gl", "gn", "gsw", "guz", "gv", "ha", "haw", "hch", "hr", "hsb", "ht", "hu", "ia", "id", "ie", "ig", "inh", "io", "is", "isc", "it", "ja", "ja", "ja", "jbo", "jgo", "jmc", "jv", "kab", "kaj", "kam", "kcg", "kde", "kea", "kgp", "khq", "ki", "kk", "kkj", "kl", "kln", "kpe", "ksb", "ksf", "ksh", "ku", "kw", "kxv", "ky", "lag", "lb", "lg", "lij", "lkt", "lmo", "ln", "lt", "lu", "luo", "lut", "luy", "lv", "mas", "mer", "mfe", "mg", "mgh", "mgo", "mi", "mic", "mk", "mn", "moh", "ms", "mt", "mua", "mus", "myv", "naq", "nb", "nd", "nds", "nez", "nl", "nmg", "nn", "nnh", "no", "nr", "nso", "nus", "nv", "ny", "nyn", "oc", "om", "os", "pcm", "pl", "pqm", "prg", "pt", "qu", "rej", "rm", "rn", "ro", "rof", "ru", "rw", "rwk", "sah", "saq", "sbp", "sc", "scn", "se", "seh", "ses", "sg", "shp", "sjd", "sje", "sju", "sk", "sl", "sm", "smn", "sn", "so", "sq", "sr", "ss", "st", "su", "sv", "sw", "szl", "teo", "tg", "tk", "tn", "to", "tok", "tr", "trv", "ts", "tt", "twq", "tzm", "uk", "uz", "ve", "vec", "vi", "vmw", "vun", "wa", "wae", "wo", "xh", "xog", "yav", "yo", "yrl", "za", "zu"]
+    },
+    {
+      "key": "ascii.present",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "ascii.languages",
+      "kind": "value",
+      "value": ["asa", "bem", "bez", "ceb", "cgg", "dav", "en", "en-AU", "en-CA", "en-GB", "en-IE", "en-IN", "en-NZ", "en-SG", "en-US", "en-ZA", "guz", "ia", "id", "io", "isc", "jbo", "jmc", "kaj", "kde", "kln", "ksb", "kw", "luo", "luy", "mfe", "mgh", "ms", "nd", "nr", "nyn", "om", "pqm", "rn", "rof", "rw", "rwk", "saq", "sbp", "shp", "sn", "so", "ss", "st", "sw", "sw-CD", "teo", "trv", "ts", "vun", "xh", "xog", "zu"]
+    },
+    {
+      "key": "lettersAndMarks.present",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "lettersAndMarks.languages",
+      "kind": "value",
+      "value": ["af", "agq", "ak", "am", "apw", "ar", "arn", "ars", "as", "asa", "ast", "az", "az-Cyrl", "ba", "bas", "be", "bem", "bez", "bg", "bho", "bm", "bo", "br", "brx", "bs", "bs-Cyrl", "byn", "byn-Ethi", "ce", "ceb", "cgg", "cho", "chr", "cic", "ckb", "co", "cs", "cst", "cv", "cy", "da", "dav", "de", "de-AT", "de-CH", "de-DE", "dje", "doi", "dsb", "dua", "dv", "dyo", "dz", "ebu", "ee", "el", "en", "en-AU", "en-CA", "en-GB", "en-IE", "en-IN", "en-NZ", "en-SG", "en-US", "en-ZA", "eo", "es", "es-419", "es-AR", "es-BO", "es-CL", "es-CO", "es-CR", "es-DO", "es-EC", "es-ES", "es-GT", "es-HN", "es-MX", "es-NI", "es-PA", "es-PE", "es-PR", "es-PY", "es-SV", "es-US", "es-UY", "es-VE", "et", "eu", "ewo", "fa", "ff", "ff-Adlm", "fi", "fil", "fo", "fr", "fr-BE", "fr-CA", "fr-CH", "fr-FR", "fur", "ga", "gaa", "gd", "gl", "gn", "gsw", "gu", "guz", "gv", "ha", "haw", "hch", "he", "hi", "hmn-Hmng", "hr", "hsb", "ht", "hu", "hy", "ia", "id", "ig", "ii", "inh", "io", "is", "isc", "it", "it-CH", "it-IT", "iu", "ja", "jbo", "jgo", "jmc", "jv", "ka", "kab", "kaj", "kam", "kcg", "kde", "kea", "khq", "ki", "kk", "kkj", "kl", "kln", "km", "kn", "ko", "kpe", "ks", "ks-Deva", "ksb", "ksf", "ksh", "kw", "ky", "lag", "lb", "lg", "lkt", "ln", "lo", "lt", "lu", "luo", "lut", "luy", "lv", "mai", "mas", "mer", "mfe", "mg", "mgh", "mgo", "mi", "mic", "mid", "mk", "ml", "mn", "mni-Beng", "mni-Mtei", "mr", "ms", "ms-Arab", "mt", "mua", "mus", "myv", "naq", "nb", "nd", "ne", "nez", "nl", "nl-BE", "nl-NL", "nmg", "nn", "nnh", "nnp", "nqo", "nr", "nso", "nus", "ny", "nyn", "oc", "om", "or", "os", "osa", "pa-Aran", "pl", "pqm", "ps", "pt", "pt-BR", "pt-PT", "qu", "rej-Rjng", "rm", "rn", "ro", "rof", "ru", "rw", "rwk", "sa", "sah", "saq", "sat-Deva", "sat-Olck", "sbp", "sc", "scn", "sd", "sd-Deva", "se", "seh", "ses", "sg", "shi", "shp", "si", "sjd", "sje", "sju", "sk", "sl", "sm", "smn", "sn", "so", "sq", "sr", "sr-Latn", "ss", "st", "su", "sv", "sw", "sw-CD", "ta", "te", "teo", "tg", "th", "ti", "tk", "tn", "to", "tr", "trv", "ts", "tt", "tt-Cyrl", "twq", "tzm", "ug", "uk", "ur", "uz", "uz-Arab", "uz-Cyrl", "vai", "vai-Latn", "ve", "vi", "vun", "wa", "wo", "wuu-Hans", "xh", "xog", "yav", "yi", "yo", "yue-Hans", "yue-Hant", "zgh", "zh-Hans", "zh-Hant", "zh-Hant-HK", "zh-Hant-MO", "zh-Hant-TW", "zu"]
+    },
+    {
+      "key": "noUnicodeRanges.present",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "noUnicodeRanges.languages",
+      "kind": "value",
+      "value": ["af", "agq", "ak", "apw", "arn", "asa", "ast", "az", "az-Cyrl", "ba", "bas", "be", "bem", "bez", "bg", "bm", "br", "bs", "bs-Cyrl", "ca", "ce", "ceb", "cgg", "cho", "cic", "co", "cs", "cst", "cv", "cy", "da", "dav", "de", "de-AT", "de-CH", "de-DE", "dje", "dsb", "dua", "dyo", "ebu", "ee", "el", "en", "en-AU", "en-CA", "en-GB", "en-IE", "en-IN", "en-NZ", "en-SG", "en-US", "en-ZA", "eo", "es", "es-419", "es-AR", "es-BO", "es-CL", "es-CO", "es-CR", "es-DO", "es-EC", "es-ES", "es-GT", "es-HN", "es-MX", "es-NI", "es-PA", "es-PE", "es-PR", "es-PY", "es-SV", "es-US", "es-UY", "es-VE", "et", "eu", "ewo", "ff", "fi", "fil", "fo", "fr", "fr-BE", "fr-CA", "fr-CH", "fr-FR", "fur", "ga", "gaa", "gd", "gl", "gn", "gsw", "guz", "gv", "ha", "haw", "hch", "he", "hr", "hsb", "ht", "hu", "ia", "id", "ig", "inh", "io", "is", "isc", "it", "it-CH", "it-IT", "jbo", "jgo", "jmc", "jv", "kab", "kaj", "kam", "kcg", "kde", "kea", "khq", "ki", "kk", "kkj", "kl", "kln", "kpe", "ksb", "ksf", "ksh", "kw", "ky", "lag", "lb", "lg", "lkt", "ln", "lt", "lu", "luo", "lut", "luy", "lv", "mas", "mer", "mfe", "mg", "mgh", "mgo", "mi", "mic", "mk", "mn", "moh", "ms", "mt", "mua", "mus", "myv", "naq", "nb", "nd", "nez", "nl", "nl-BE", "nl-NL", "nmg", "nn", "nnh", "nr", "nso", "nus", "nv", "ny", "nyn", "oc", "om", "os", "pl", "pqm", "pt", "pt-BR", "pt-PT", "qu", "rm", "rn", "ro", "rof", "ru", "rw", "rwk", "sah", "saq", "sbp", "sc", "scn", "se", "seh", "ses", "sg", "shp", "sjd", "sje", "sju", "sk", "sl", "sm", "smn", "sn", "so", "sq", "sr", "sr-Latn", "ss", "st", "su", "sv", "sw", "sw-CD", "teo", "tg", "tk", "tn", "to", "tr", "trv", "ts", "tt", "tt-Cyrl", "twq", "tzm", "uk", "uz", "uz-Cyrl", "vai-Latn", "ve", "vi", "vun", "wa", "wo", "xh", "xog", "yav", "yi", "yo", "zu"]
+    },
+    {
+      "key": "noCodePageRanges.present",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "noCodePageRanges.languages",
+      "kind": "value",
+      "value": ["af", "agq", "ak", "apw", "arn", "asa", "ast", "az", "az-Cyrl", "ba", "bas", "be", "bem", "bez", "bg", "bm", "br", "bs", "bs-Cyrl", "ca", "ce", "ceb", "cgg", "cho", "cic", "co", "cs", "cst", "cv", "cy", "da", "dav", "de", "de-AT", "de-CH", "de-DE", "dje", "dsb", "dua", "dyo", "ebu", "ee", "el", "en", "en-AU", "en-CA", "en-GB", "en-IE", "en-IN", "en-NZ", "en-SG", "en-US", "en-ZA", "eo", "es", "es-419", "es-AR", "es-BO", "es-CL", "es-CO", "es-CR", "es-DO", "es-EC", "es-ES", "es-GT", "es-HN", "es-MX", "es-NI", "es-PA", "es-PE", "es-PR", "es-PY", "es-SV", "es-US", "es-UY", "es-VE", "et", "eu", "ewo", "ff", "fi", "fil", "fo", "fr", "fr-BE", "fr-CA", "fr-CH", "fr-FR", "fur", "ga", "gaa", "gd", "gl", "gn", "gsw", "guz", "gv", "ha", "haw", "hch", "he", "hr", "hsb", "ht", "hu", "ia", "id", "ig", "inh", "io", "is", "isc", "it", "it-CH", "it-IT", "jbo", "jgo", "jmc", "jv", "kab", "kaj", "kam", "kcg", "kde", "kea", "khq", "ki", "kk", "kkj", "kl", "kln", "kpe", "ksb", "ksf", "ksh", "kw", "ky", "lag", "lb", "lg", "lkt", "ln", "lt", "lu", "luo", "lut", "luy", "lv", "mas", "mer", "mfe", "mg", "mgh", "mgo", "mi", "mic", "mk", "mn", "moh", "ms", "mt", "mua", "mus", "myv", "naq", "nb", "nd", "nez", "nl", "nl-BE", "nl-NL", "nmg", "nn", "nnh", "nr", "nso", "nus", "nv", "ny", "nyn", "oc", "om", "os", "pl", "pqm", "pt", "pt-BR", "pt-PT", "qu", "rm", "rn", "ro", "rof", "ru", "rw", "rwk", "sah", "saq", "sbp", "sc", "scn", "se", "seh", "ses", "sg", "shp", "sjd", "sje", "sju", "sk", "sl", "sm", "smn", "sn", "so", "sq", "sr", "sr-Latn", "ss", "st", "su", "sv", "sw", "sw-CD", "teo", "tg", "tk", "tn", "to", "tr", "trv", "ts", "tt", "tt-Cyrl", "twq", "tzm", "uk", "uz", "uz-Cyrl", "vai-Latn", "ve", "vi", "vun", "wa", "wo", "xh", "xog", "yav", "yi", "yo", "zu"]
+    },
+    {
+      "key": "noRanges.present",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "noRanges.languages",
+      "kind": "value",
+      "value": ["af", "agq", "ak", "apw", "arn", "asa", "ast", "az", "az-Cyrl", "ba", "bas", "be", "bem", "bez", "bg", "bm", "br", "bs", "bs-Cyrl", "ca", "ce", "ceb", "cgg", "cho", "cic", "co", "cs", "cst", "cv", "cy", "da", "dav", "de", "de-AT", "de-CH", "de-DE", "dje", "dsb", "dua", "dyo", "ebu", "ee", "el", "en", "en-AU", "en-CA", "en-GB", "en-IE", "en-IN", "en-NZ", "en-SG", "en-US", "en-ZA", "eo", "es", "es-419", "es-AR", "es-BO", "es-CL", "es-CO", "es-CR", "es-DO", "es-EC", "es-ES", "es-GT", "es-HN", "es-MX", "es-NI", "es-PA", "es-PE", "es-PR", "es-PY", "es-SV", "es-US", "es-UY", "es-VE", "et", "eu", "ewo", "ff", "fi", "fil", "fo", "fr", "fr-BE", "fr-CA", "fr-CH", "fr-FR", "fur", "ga", "gaa", "gd", "gl", "gn", "gsw", "guz", "gv", "ha", "haw", "hch", "he", "hr", "hsb", "ht", "hu", "ia", "id", "ig", "inh", "io", "is", "isc", "it", "it-CH", "it-IT", "jbo", "jgo", "jmc", "jv", "kab", "kaj", "kam", "kcg", "kde", "kea", "khq", "ki", "kk", "kkj", "kl", "kln", "kpe", "ksb", "ksf", "ksh", "kw", "ky", "lag", "lb", "lg", "lkt", "ln", "lt", "lu", "luo", "lut", "luy", "lv", "mas", "mer", "mfe", "mg", "mgh", "mgo", "mi", "mic", "mk", "mn", "moh", "ms", "mt", "mua", "mus", "myv", "naq", "nb", "nd", "nez", "nl", "nl-BE", "nl-NL", "nmg", "nn", "nnh", "nr", "nso", "nus", "nv", "ny", "nyn", "oc", "om", "os", "pl", "pqm", "pt", "pt-BR", "pt-PT", "qu", "rm", "rn", "ro", "rof", "ru", "rw", "rwk", "sah", "saq", "sbp", "sc", "scn", "se", "seh", "ses", "sg", "shp", "sjd", "sje", "sju", "sk", "sl", "sm", "smn", "sn", "so", "sq", "sr", "sr-Latn", "ss", "st", "su", "sv", "sw", "sw-CD", "teo", "tg", "tk", "tn", "to", "tr", "trv", "ts", "tt", "tt-Cyrl", "twq", "tzm", "uk", "uz", "uz-Cyrl", "vai-Latn", "ve", "vi", "vun", "wa", "wo", "xh", "xog", "yav", "yi", "yo", "zu"]
+    },
+    {
+      "key": "japaneseNameLanguage.present",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "japaneseNameLanguage.languages",
+      "kind": "value",
+      "value": ["af", "agq", "ak", "apw", "arn", "asa", "ast", "az", "az-Cyrl", "ba", "bas", "be", "bem", "bez", "bg", "bm", "br", "bs", "bs-Cyrl", "ca", "ce", "ceb", "cgg", "cho", "cic", "co", "cs", "cst", "cv", "cy", "da", "dav", "de", "de-AT", "de-CH", "de-DE", "dje", "dsb", "dua", "dyo", "ebu", "ee", "el", "en", "en-AU", "en-CA", "en-GB", "en-IE", "en-IN", "en-NZ", "en-SG", "en-US", "en-ZA", "eo", "es", "es-419", "es-AR", "es-BO", "es-CL", "es-CO", "es-CR", "es-DO", "es-EC", "es-ES", "es-GT", "es-HN", "es-MX", "es-NI", "es-PA", "es-PE", "es-PR", "es-PY", "es-SV", "es-US", "es-UY", "es-VE", "et", "eu", "ewo", "ff", "fi", "fil", "fo", "fr", "fr-BE", "fr-CA", "fr-CH", "fr-FR", "fur", "ga", "gaa", "gd", "gl", "gn", "gsw", "guz", "gv", "ha", "haw", "hch", "he", "hr", "hsb", "ht", "hu", "ia", "id", "ig", "inh", "io", "is", "isc", "it", "it-CH", "it-IT", "jbo", "jgo", "jmc", "jv", "kab", "kaj", "kam", "kcg", "kde", "kea", "khq", "ki", "kk", "kkj", "kl", "kln", "kpe", "ksb", "ksf", "ksh", "kw", "ky", "lag", "lb", "lg", "lkt", "ln", "lt", "lu", "luo", "lut", "luy", "lv", "mas", "mer", "mfe", "mg", "mgh", "mgo", "mi", "mic", "mk", "mn", "moh", "ms", "mt", "mua", "mus", "myv", "naq", "nb", "nd", "nez", "nl", "nl-BE", "nl-NL", "nmg", "nn", "nnh", "nr", "nso", "nus", "nv", "ny", "nyn", "oc", "om", "os", "pl", "pqm", "pt", "pt-BR", "pt-PT", "qu", "rm", "rn", "ro", "rof", "ru", "rw", "rwk", "sah", "saq", "sbp", "sc", "scn", "se", "seh", "ses", "sg", "shp", "sjd", "sje", "sju", "sk", "sl", "sm", "smn", "sn", "so", "sq", "sr", "sr-Latn", "ss", "st", "su", "sv", "sw", "sw-CD", "teo", "tg", "tk", "tn", "to", "tr", "trv", "ts", "tt", "tt-Cyrl", "twq", "tzm", "uk", "uz", "uz-Cyrl", "vai-Latn", "ve", "vi", "vun", "wa", "wo", "xh", "xog", "yav", "yi", "yo", "zu"]
+    },
+    {
+      "key": "noLayoutTables.present",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "noLayoutTables.languages",
+      "kind": "value",
+      "value": ["af", "agq", "ak", "apw", "arn", "asa", "ast", "az", "az-Cyrl", "ba", "bas", "be", "bem", "bez", "bg", "bm", "br", "bs", "bs-Cyrl", "ca", "ce", "ceb", "cgg", "cho", "cic", "co", "cs", "cst", "cv", "cy", "da", "dav", "de", "de-AT", "de-CH", "de-DE", "dje", "dsb", "dua", "dyo", "ebu", "ee", "el", "en", "en-AU", "en-CA", "en-GB", "en-IE", "en-IN", "en-NZ", "en-SG", "en-US", "en-ZA", "eo", "es", "es-419", "es-AR", "es-BO", "es-CL", "es-CO", "es-CR", "es-DO", "es-EC", "es-ES", "es-GT", "es-HN", "es-MX", "es-NI", "es-PA", "es-PE", "es-PR", "es-PY", "es-SV", "es-US", "es-UY", "es-VE", "et", "eu", "ewo", "ff", "fi", "fil", "fo", "fr", "fr-BE", "fr-CA", "fr-CH", "fr-FR", "fur", "ga", "gaa", "gd", "gl", "gn", "gsw", "guz", "gv", "ha", "haw", "hch", "he", "hr", "hsb", "ht", "hu", "ia", "id", "ig", "inh", "io", "is", "isc", "it", "it-CH", "it-IT", "jbo", "jgo", "jmc", "jv", "kab", "kaj", "kam", "kcg", "kde", "kea", "khq", "ki", "kk", "kkj", "kl", "kln", "kpe", "ksb", "ksf", "ksh", "kw", "ky", "lag", "lb", "lg", "lkt", "ln", "lt", "lu", "luo", "lut", "luy", "lv", "mas", "mer", "mfe", "mg", "mgh", "mgo", "mi", "mic", "mk", "mn", "moh", "ms", "mt", "mua", "mus", "myv", "naq", "nb", "nd", "nez", "nl", "nl-BE", "nl-NL", "nmg", "nn", "nnh", "nr", "nso", "nus", "nv", "ny", "nyn", "oc", "om", "os", "pl", "pqm", "pt", "pt-BR", "pt-PT", "qu", "rm", "rn", "ro", "rof", "ru", "rw", "rwk", "sah", "saq", "sbp", "sc", "scn", "se", "seh", "ses", "sg", "shp", "sjd", "sje", "sju", "sk", "sl", "sm", "smn", "sn", "so", "sq", "sr", "sr-Latn", "ss", "st", "su", "sv", "sw", "sw-CD", "teo", "tg", "tk", "tn", "to", "tr", "trv", "ts", "tt", "tt-Cyrl", "twq", "tzm", "uk", "uz", "uz-Cyrl", "vai-Latn", "ve", "vi", "vun", "wa", "wo", "xh", "xog", "yav", "yi", "yo", "zu"]
+    },
+    {
+      "key": "basicLatinLettersOnly.present",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "basicLatinLettersOnly.languages",
+      "kind": "value",
+      "value": ["asa", "bem", "bez", "ceb", "cgg", "dav", "en", "en-AU", "en-CA", "en-GB", "en-IE", "en-IN", "en-NZ", "en-SG", "en-US", "en-ZA", "guz", "ia", "id", "io", "isc", "jbo", "jmc", "kaj", "kde", "kln", "ksb", "kw", "luo", "luy", "mfe", "mgh", "ms", "nd", "nr", "nyn", "om", "pqm", "rn", "rof", "rw", "rwk", "saq", "sbp", "shp", "sn", "so", "ss", "st", "sw", "sw-CD", "teo", "trv", "ts", "vun", "xh", "xog", "zu"]
+    },
+    {
+      "key": "russianLettersOnly.present",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "russianLettersOnly.languages",
+      "kind": "value",
+      "value": ["bg", "myv", "ru"]
+    },
+    {
+      "key": "greekBlockOnly.present",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "greekBlockOnly.languages",
+      "kind": "value",
+      "value": ["el"]
+    },
+    {
+      "key": "kanaOnly.present",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "kanaOnly.languages",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "rebuilt.present",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "rebuilt.languages",
+      "kind": "value",
+      "value": ["af", "agq", "ak", "apw", "arn", "asa", "ast", "az", "az-Cyrl", "ba", "bas", "be", "bem", "bez", "bg", "bm", "br", "bs", "bs-Cyrl", "ca", "ce", "ceb", "cgg", "cho", "cic", "co", "cs", "cst", "cv", "cy", "da", "dav", "de", "de-AT", "de-CH", "de-DE", "dje", "dsb", "dua", "dyo", "ebu", "ee", "el", "en", "en-AU", "en-CA", "en-GB", "en-IE", "en-IN", "en-NZ", "en-SG", "en-US", "en-ZA", "eo", "es", "es-419", "es-AR", "es-BO", "es-CL", "es-CO", "es-CR", "es-DO", "es-EC", "es-ES", "es-GT", "es-HN", "es-MX", "es-NI", "es-PA", "es-PE", "es-PR", "es-PY", "es-SV", "es-US", "es-UY", "es-VE", "et", "eu", "ewo", "ff", "fi", "fil", "fo", "fr", "fr-BE", "fr-CA", "fr-CH", "fr-FR", "fur", "ga", "gaa", "gd", "gl", "gn", "gsw", "guz", "gv", "ha", "haw", "hch", "he", "hr", "hsb", "ht", "hu", "ia", "id", "ig", "inh", "io", "is", "isc", "it", "it-CH", "it-IT", "jbo", "jgo", "jmc", "jv", "kab", "kaj", "kam", "kcg", "kde", "kea", "khq", "ki", "kk", "kkj", "kl", "kln", "kpe", "ksb", "ksf", "ksh", "kw", "ky", "lag", "lb", "lg", "lkt", "ln", "lt", "lu", "luo", "lut", "luy", "lv", "mas", "mer", "mfe", "mg", "mgh", "mgo", "mi", "mic", "mk", "mn", "moh", "ms", "mt", "mua", "mus", "myv", "naq", "nb", "nd", "nez", "nl", "nl-BE", "nl-NL", "nmg", "nn", "nnh", "nr", "nso", "nus", "nv", "ny", "nyn", "oc", "om", "os", "pl", "pqm", "pt", "pt-BR", "pt-PT", "qu", "rm", "rn", "ro", "rof", "ru", "rw", "rwk", "sah", "saq", "sbp", "sc", "scn", "se", "seh", "ses", "sg", "shp", "sjd", "sje", "sju", "sk", "sl", "sm", "smn", "sn", "so", "sq", "sr", "sr-Latn", "ss", "st", "su", "sv", "sw", "sw-CD", "teo", "tg", "tk", "tn", "to", "tr", "trv", "ts", "tt", "tt-Cyrl", "twq", "tzm", "uk", "uz", "uz-Cyrl", "vai-Latn", "ve", "vi", "vun", "wa", "wo", "xh", "xog", "yav", "yi", "yo", "zu"]
+    },
+    {
+      "key": "without.u41.present",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "without.u41.dropped",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "without.u41.added",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "without.udf.present",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "without.udf.dropped",
+      "kind": "value",
+      "value": ["de", "de-AT", "de-DE", "ksh"]
+    },
+    {
+      "key": "without.udf.added",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "without.ue9.present",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "without.ue9.dropped",
+      "kind": "value",
+      "value": ["af", "apw", "ast", "bas", "ca", "cs", "cy", "dua", "dyo", "ee", "es", "es-419", "es-AR", "es-BO", "es-CL", "es-CO", "es-CR", "es-DO", "es-EC", "es-ES", "es-GT", "es-HN", "es-MX", "es-NI", "es-PA", "es-PE", "es-PR", "es-PY", "es-SV", "es-US", "es-UY", "es-VE", "ewo", "fr", "fr-BE", "fr-CA", "fr-CH", "fr-FR", "ga", "gl", "hch", "hu", "is", "it", "it-CH", "it-IT", "jv", "kkj", "ksf", "lag", "lb", "lkt", "ln", "lu", "mas", "mg", "mic", "moh", "nb", "nez", "nl", "nl-BE", "nl-NL", "nmg", "nn", "nnh", "nv", "oc", "pt", "pt-BR", "pt-PT", "rm", "seh", "sk", "su", "sv", "to", "vai-Latn", "vi", "wa", "wo", "yav", "yo"]
+    },
+    {
+      "key": "without.ue9.added",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "without.u10d.present",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "without.u10d.dropped",
+      "kind": "value",
+      "value": ["bs", "cs", "cst", "dsb", "hr", "hsb", "kab", "lkt", "lt", "lut", "lv", "se", "sk", "sl", "smn", "sr-Latn"]
+    },
+    {
+      "key": "without.u10d.added",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "without.u151.present",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "without.u151.dropped",
+      "kind": "value",
+      "value": ["hu"]
+    },
+    {
+      "key": "without.u151.added",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "without.u259.present",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "without.u259.dropped",
+      "kind": "value",
+      "value": ["az", "ewo", "kpe", "lut", "mgo"]
+    },
+    {
+      "key": "without.u259.added",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "without.u3b1.present",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "without.u3b1.dropped",
+      "kind": "value",
+      "value": ["el"]
+    },
+    {
+      "key": "without.u3b1.added",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "without.u451.present",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "without.u451.dropped",
+      "kind": "value",
+      "value": ["ba", "be", "ce", "cv", "inh", "kk", "ky", "mn", "myv", "os", "ru", "sjd", "tg", "tt", "tt-Cyrl", "uz-Cyrl"]
+    },
+    {
+      "key": "without.u451.added",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "without.u456.present",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "without.u456.dropped",
+      "kind": "value",
+      "value": ["be", "kk", "uk"]
+    },
+    {
+      "key": "without.u456.added",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "without.u5d0.present",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "without.u5d0.dropped",
+      "kind": "value",
+      "value": ["he", "yi"]
+    },
+    {
+      "key": "without.u5d0.added",
+      "kind": "value",
+      "value": []
     }
   ],
   "schema": 1,
   "screenshots": [],
-  "source_sha256": "5ae5588f3dc902e70b019040d361bd3569b61daf010754b135cf50444c0dfceb"
+  "source_sha256": "5e80eae3ade55fb4de4539d3331d021c89a3f85334927920dcec992295fae1a8"
 }
