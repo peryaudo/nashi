@@ -5,6 +5,11 @@ import Foundation
 internal import NashiRuntime
 internal import NashiFontBackend
 
+// The app's own fonts (docs/spec/UIKit/AppFonts.md), whose paths Foundation reads.
+@_silgen_name("_NashiAppFontPaths")
+private func nashiAppFontPaths() -> [String]
+internal var fontRegistry: FontRegistry { .shared(appFonts: nashiAppFontPaths) }
+
 public class CTFont: Hashable {
     internal let face: FontFace
     internal let isSystem: Bool
@@ -41,7 +46,7 @@ public func CTFontCreateWithName(
     precondition(size.isFinite && size >= 0)
     let transform = matrix?.pointee ?? .identity
     guard transform == .identity else { nashiUnimplemented("CTFontCreateWithName(_:_:_:)") }
-    let face = FontRegistry.shared.lookup(name)
+    let face = fontRegistry.lookup(name)
     return CTFont(face: face ?? SystemFontFaces.regular, size: size == 0 ? 12 : size,
                   matrix: transform, isSystem: face == nil)
 }

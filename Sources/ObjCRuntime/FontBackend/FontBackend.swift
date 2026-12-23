@@ -1,7 +1,6 @@
 // SPDX-License-Identifier: Apache-2.0
 
 import CoreGraphics
-import Foundation
 import Glibc
 internal import Synchronization
 internal import NashiRuntime
@@ -219,22 +218,20 @@ public enum SystemFontFaces {
 }
 
 public final class FontRegistry: Sendable {
-    // Every user of a font comes through here, so the app's own fonts are there before the first use.
-    public static let shared: FontRegistry = {
-        let registry = FontRegistry()
-        registry.registerAppFonts(of: .main)
-        return registry
-    }()
+    private static let registry = FontRegistry()
+    private static let appFontsRegistered = Mutex(false)
     private let faces = Mutex<[String: (face: FontFace, path: String)]>([:])
 
-    // docs/spec/UIKit/AppFonts.md: each UIAppFonts entry is a path from the bundle's resources.
-    private func registerAppFonts(of bundle: Bundle) {
-        guard let entries = bundle.infoDictionary?["UIAppFonts"] as? [Any],
-              let root = bundle.resourcePath else { return }
-        for case let entry as String in entries
-        where !entry.utf8.contains(0) && !entry.split(separator: "/").contains("..") {
-            _ = register(root + "/" + entry)
+    // Every user of a font comes through here, so the app's own fonts are there before the first
+    // use. The caller reads their paths: this library is also built without Foundation's Bundle.
+    public static func shared(appFonts: () -> [String]) -> FontRegistry {
+        appFontsRegistered.withLock { registered in
+            guard !registered else { return }
+            // A file that cannot be registered leaves the others (docs/spec/UIKit/AppFonts.md R3).
+            for path in appFonts() { _ = registry.register(path) }
+            registered = true
         }
+        return registry
     }
 
     public func register(_ path: String) -> FontRegistrationFailure? {

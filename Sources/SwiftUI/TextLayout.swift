@@ -4,6 +4,11 @@ import Foundation
 import UIKit
 import CoreGraphics
 internal import NashiFontBackend
+
+// The app's own fonts (docs/spec/UIKit/AppFonts.md), whose paths Foundation reads.
+@_silgen_name("_NashiAppFontPaths")
+private func nashiAppFontPaths() -> [String]
+private var fontRegistry: FontRegistry { .shared(appFonts: nashiAppFontPaths) }
 internal import NashiRuntime
 
 @_silgen_name("_NashiFillGlyphOutlines")
@@ -49,8 +54,8 @@ extension Font {
 
     internal func resolved(_ sizeCategory: ContentSizeCategory = .large) -> (font: UIFont, face: FontFace) {
         let font = resolvedUIFont(sizeCategory)
-        if !isSystem, fixedSize != nil, FontRegistry.shared.lookup(name) != nil,
-           let face = FontRegistry.shared.lookup(font.fontName) {
+        if !isSystem, fixedSize != nil, fontRegistry.lookup(name) != nil,
+           let face = fontRegistry.lookup(font.fontName) {
             return (font, face)
         }
         let bold = font.fontDescriptor.symbolicTraits.contains(.traitBold)

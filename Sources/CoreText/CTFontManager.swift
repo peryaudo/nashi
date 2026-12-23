@@ -26,7 +26,7 @@ public func CTFontManagerRegisterFontsForURL(
     guard fontURL.isFileURL else {
         nashiUnimplemented("CTFontManagerRegisterFontsForURL(_:_:_:)")
     }
-    guard let failure = FontRegistry.shared.register(fontURL.path) else { return true }
+    guard let failure = fontRegistry.register(fontURL.path) else { return true }
     if let error {
         let value = NSError(domain: "com.apple.CoreText.CTFontManagerErrorDomain", code: failure.rawValue, userInfo: nil)
         error.pointee = Unmanaged.passRetained(unsafeBitCast(value, to: CFError.self))

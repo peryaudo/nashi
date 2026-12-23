@@ -6,6 +6,11 @@ import CoreGraphics
 internal import NashiRuntime
 internal import NashiFontBackend
 
+// The app's own fonts (docs/spec/UIKit/AppFonts.md), whose paths Foundation reads.
+@_silgen_name("_NashiAppFontPaths")
+private func nashiAppFontPaths() -> [String]
+private var fontRegistry: FontRegistry { .shared(appFonts: nashiAppFontPaths) }
+
 @objc(UIFont)
 open class UIFont: NSObject, NSCopying, NSSecureCoding, @unchecked Sendable {
     internal let size: CGFloat
@@ -33,7 +38,7 @@ open class UIFont: NSObject, NSCopying, NSSecureCoding, @unchecked Sendable {
     }
 
     public convenience init?(name fontName: String, size fontSize: CGFloat) {
-        guard let face = FontRegistry.shared.lookup(fontName) else { return nil }
+        guard let face = fontRegistry.lookup(fontName) else { return nil }
         self.init(size: fontSize < 0 ? 12 : fontSize,
                   weight: face.subfamily.lowercased().contains("bold") ? .bold : .regular, face: face, isSystem: false)
     }
@@ -95,7 +100,7 @@ open class UIFont: NSObject, NSCopying, NSSecureCoding, @unchecked Sendable {
         let italic = requested.contains(.traitItalic)
         if !isSystem {
             if bold == traits.contains(.traitBold) && italic == traits.contains(.traitItalic) { return self }
-            guard let variant = FontRegistry.shared.variant(of: face, bold: bold, italic: italic) else { return nil }
+            guard let variant = fontRegistry.variant(of: face, bold: bold, italic: italic) else { return nil }
             return UIFont(size: size, weight: bold ? .bold : .regular, face: variant, isSystem: false)
         }
 
