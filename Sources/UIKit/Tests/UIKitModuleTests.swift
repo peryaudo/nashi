@@ -2952,6 +2952,10 @@ final class SwiftUIAppSceneTests: XCTestCase {
                     self.window = window
                     window.makeKeyAndVisible()
                     set(14, 5, "ko_KR", "2:05")
+                    // The system faces lack these locales' digits or suffix.
+                    set(13, 5, "ar_EG", "1:05")
+                    set(13, 5, "bn_BD", "1:05")
+                    set(13, 5, "th_TH", "13:05")
                     set(13, 5, "ja_JP", "13:05")
                     set(0, 5, "en_US", "12:05")
                     set(13, 5, "en_US", "1:05")
@@ -2960,7 +2964,7 @@ final class SwiftUIAppSceneTests: XCTestCase {
                         let first = decode(request(directory))
                         checkStrips(first, ground: white, ink: black)
                         precondition(differences(first, decode(request(directory))).isEmpty)
-                        for (hour, minute, locale, text) in [(14, 37, "en_US", "2:37"), (13, 5, "de_DE", "13:05")] {
+                        for (hour, minute, locale, text) in [(14, 37, "en_US", "2:37"), (13, 5, "de_DE", "13:05"), (13, 5, "fa_IR", "13:05")] {
                             onMain { set(hour, minute, locale, text) }
                             let other = decode(request(directory))
                             checkStrips(other, ground: white, ink: black)

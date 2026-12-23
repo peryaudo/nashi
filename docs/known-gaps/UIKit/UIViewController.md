@@ -59,6 +59,9 @@ which the target implements: `prefersStatusBarHidden`, `childForStatusBarHidden`
 `preferredStatusBarUpdateAnimation`, `prefersHomeIndicatorAutoHidden`, `childForHomeIndicatorAutoHidden`, SwiftUI's
 `statusBarHidden(_:)`, `persistentSystemOverlays(_:)` and `preferredColorScheme(_:)`, and the `Info.plist` keys of the status bar.
 
+The time of a locale whose digits or other characters the system faces lack (`ar_EG`, `bn_BD`, `fa_IR` and `th_TH` among
+such locales) shows in Latin digits without the locale's other characters.
+
 ## Dimmed tint
 
 The rule is in the memo under "Tint behind a sheet". The target dims only for a sheet that the window's root controller

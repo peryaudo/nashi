@@ -15,24 +15,31 @@ package enum StatusBarClock {
     package static var now: () -> Date = { Date() }
     package static var locale: () -> Locale = { Locale.current }
     package static var timeZone: () -> TimeZone = { TimeZone.current }
+    fileprivate static var font: UIFont { UIFont.systemFont(ofSize: 17, weight: .semibold) }
 
-    /// Hours and minutes as the locale writes them, without the day period.
+    /// Hours and minutes as the locale writes them, without the day period. Where the system font
+    /// lacks a character of that, such as the locale's own digits, the same hours in Latin digits.
     package static var text: String {
         let locale = locale()
         guard let template = DateFormatter.dateFormat(fromTemplate: "jmm", options: 0, locale: locale) else {
             fatalError("StatusBarClock: no time pattern for the locale \(locale.identifier)")
         }
-        var pattern = ""
+        var pattern = "", hours = ""
         var quoted = false
         for character in template {
             if character == "'" { quoted.toggle() }
             if quoted || !"abB".contains(character) { pattern.append(character) }
+            if !quoted, "hHkK".contains(character) { hours.append(character) }
         }
-        let formatter = DateFormatter()
-        formatter.locale = locale
-        formatter.timeZone = timeZone()
-        formatter.dateFormat = pattern.trimmingCharacters(in: .whitespaces)
-        return formatter.string(from: now())
+        func format(_ pattern: String, _ locale: Locale) -> String {
+            let formatter = DateFormatter()
+            formatter.locale = locale
+            formatter.timeZone = timeZone()
+            formatter.dateFormat = pattern
+            return formatter.string(from: now())
+        }
+        let own = format(pattern.trimmingCharacters(in: .whitespaces), locale)
+        return font.runs(own) != nil ? own : format(hours + ":mm", Locale(identifier: "en_US_POSIX"))
     }
 }
 
@@ -65,13 +72,13 @@ internal func drawSystemChrome(in context: CGContext, over window: UIWindow) {
         context.fillPath()
     }
 
-    let font = UIFont.systemFont(ofSize: 17, weight: .semibold)
+    let font = StatusBarClock.font
     let line = StatusBarClock.text
-    let runs = font.runs(line) ?? [(font.face, line)]
+    guard let runs = font.runs(line) else { fatalError("StatusBarClock: the system font cannot draw \(line)") }
     let measured = runs.map { run in
         let ratio = font.pointSize / CGFloat(run.face.units)
         return (run: run, ratio: ratio,
-                width: run.face.measure(run.text, member: "status bar time drawing").0 * ratio)
+                width: run.face.measure(run.text, member: "StatusBarClock.text").0 * ratio)
     }
     // Centred in the strip left of the pill, on the baseline the simulator's pictures show.
     context.translateBy(x: screen.minX + 74 - measured.reduce(0) { $0 + $1.width } / 2, y: 39)
