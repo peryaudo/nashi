@@ -5818,9 +5818,396 @@
       "key": "dots5.middle.spread.ink",
       "kind": "geometry",
       "value": [1.777344, -0.957031, 117.236328, 17.470703]
+    },
+    {
+      "key": "dots7.asked",
+      "kind": "geometry",
+      "value": 111.0
+    },
+    {
+      "key": "dots7.isNil",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "dots7.sameObject",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "dots7.equal",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "dots7.metrics",
+      "kind": "geometry",
+      "value": [110.0, 17.597656, 2.402344, 0.0, 0.0]
+    },
+    {
+      "key": "dots7.range",
+      "kind": "value",
+      "value": [0, 6]
+    },
+    {
+      "key": "dots7.glyphs",
+      "kind": "value",
+      "value": 9
+    },
+    {
+      "key": "dots7.carets",
+      "kind": "value",
+      "value": [
+        [0, 1],
+        [0, 0],
+        [1, 1],
+        [1, 0],
+        [2, 1],
+        [2, 0],
+        [3, 1],
+        [3, 0],
+        [4, 1],
+        [4, 0],
+        [5, 1],
+        [5, 0]
+      ]
+    },
+    {
+      "key": "dots7.caretOffsets",
+      "kind": "geometry",
+      "value": [0.0, 20.0, 20.0, 40.0, 40.0, 50.0, 50.0, 60.0, 60.0, 70.0, 70.0, 80.0]
+    },
+    {
+      "key": "dots7.ink",
+      "kind": "geometry",
+      "value": [1.777344, -0.957031, 102.421875, 17.470703]
+    },
+    {
+      "key": "dots7.again.start.asked",
+      "kind": "geometry",
+      "value": 55.0
+    },
+    {
+      "key": "dots7.again.start.isNil",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "dots7.again.start.sameObject",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "dots7.again.start.equal",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "dots7.again.start.metrics",
+      "kind": "geometry",
+      "value": [30.0, 17.597656, 2.402344, 0.0, 0.0]
+    },
+    {
+      "key": "dots7.again.start.range",
+      "kind": "value",
+      "value": [0, 6]
+    },
+    {
+      "key": "dots7.again.start.glyphs",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "dots7.again.start.carets",
+      "kind": "value",
+      "value": [
+        [0, 1],
+        [2, 0]
+      ]
+    },
+    {
+      "key": "dots7.again.start.caretOffsets",
+      "kind": "geometry",
+      "value": [0.0, 20.0]
+    },
+    {
+      "key": "dots7.again.start.ink",
+      "kind": "geometry",
+      "value": [2.138672, -0.498047, 22.060547, 9.296875]
+    },
+    {
+      "key": "dots7.againNoToken.start.asked",
+      "kind": "geometry",
+      "value": 55.0
+    },
+    {
+      "key": "dots7.againNoToken.start.isNil",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "dots7.againNoToken.start.sameObject",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "dots7.againNoToken.start.equal",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "dots7.againNoToken.start.metrics",
+      "kind": "geometry",
+      "value": [10.0, 17.597656, 2.402344, 0.0, 0.0]
+    },
+    {
+      "key": "dots7.againNoToken.start.range",
+      "kind": "value",
+      "value": [0, 6]
+    },
+    {
+      "key": "dots7.againNoToken.start.glyphs",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "dots7.againNoToken.start.carets",
+      "kind": "value",
+      "value": [
+        [0, 1],
+        [4294967295, 0]
+      ]
+    },
+    {
+      "key": "dots7.againNoToken.start.caretOffsets",
+      "kind": "geometry",
+      "value": [0.0, 10.0]
+    },
+    {
+      "key": "dots7.againNoToken.start.ink",
+      "kind": "geometry",
+      "value": [1.396484, -0.498047, 2.802734, 2.802734]
+    },
+    {
+      "key": "dots7.again.end.asked",
+      "kind": "geometry",
+      "value": 55.0
+    },
+    {
+      "key": "dots7.again.end.isNil",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "dots7.again.end.sameObject",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "dots7.again.end.equal",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "dots7.again.end.metrics",
+      "kind": "geometry",
+      "value": [40.0, 17.597656, 2.402344, 0.0, 0.0]
+    },
+    {
+      "key": "dots7.again.end.range",
+      "kind": "value",
+      "value": [0, 6]
+    },
+    {
+      "key": "dots7.again.end.glyphs",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "dots7.again.end.carets",
+      "kind": "value",
+      "value": [
+        [0, 1],
+        [0, 0],
+        [1, 1],
+        [5, 0]
+      ]
+    },
+    {
+      "key": "dots7.again.end.caretOffsets",
+      "kind": "geometry",
+      "value": [0.0, 20.0, 20.0, 40.0]
+    },
+    {
+      "key": "dots7.again.end.ink",
+      "kind": "geometry",
+      "value": [1.777344, -0.957031, 36.083984, 17.470703]
+    },
+    {
+      "key": "dots7.againNoToken.end.asked",
+      "kind": "geometry",
+      "value": 55.0
+    },
+    {
+      "key": "dots7.againNoToken.end.isNil",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "dots7.againNoToken.end.sameObject",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "dots7.againNoToken.end.equal",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "dots7.againNoToken.end.metrics",
+      "kind": "geometry",
+      "value": [50.0, 17.597656, 2.402344, 0.0, 0.0]
+    },
+    {
+      "key": "dots7.againNoToken.end.range",
+      "kind": "value",
+      "value": [0, 6]
+    },
+    {
+      "key": "dots7.againNoToken.end.glyphs",
+      "kind": "value",
+      "value": 3
+    },
+    {
+      "key": "dots7.againNoToken.end.carets",
+      "kind": "value",
+      "value": [
+        [0, 1],
+        [0, 0],
+        [1, 1],
+        [1, 0],
+        [2, 1],
+        [5, 0]
+      ]
+    },
+    {
+      "key": "dots7.againNoToken.end.caretOffsets",
+      "kind": "geometry",
+      "value": [0.0, 20.0, 20.0, 40.0, 40.0, 50.0]
+    },
+    {
+      "key": "dots7.againNoToken.end.ink",
+      "kind": "geometry",
+      "value": [1.777344, -0.957031, 42.421875, 17.470703]
+    },
+    {
+      "key": "dots7.again.middle.asked",
+      "kind": "geometry",
+      "value": 55.0
+    },
+    {
+      "key": "dots7.again.middle.isNil",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "dots7.again.middle.sameObject",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "dots7.again.middle.equal",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "dots7.again.middle.metrics",
+      "kind": "geometry",
+      "value": [30.0, 17.597656, 2.402344, 0.0, 0.0]
+    },
+    {
+      "key": "dots7.again.middle.range",
+      "kind": "value",
+      "value": [0, 6]
+    },
+    {
+      "key": "dots7.again.middle.glyphs",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "dots7.again.middle.carets",
+      "kind": "value",
+      "value": [
+        [0, 1],
+        [4, 0]
+      ]
+    },
+    {
+      "key": "dots7.again.middle.caretOffsets",
+      "kind": "geometry",
+      "value": [0.0, 20.0]
+    },
+    {
+      "key": "dots7.again.middle.ink",
+      "kind": "geometry",
+      "value": [2.138672, -0.498047, 22.060547, 9.296875]
+    },
+    {
+      "key": "dots7.againNoToken.middle.asked",
+      "kind": "geometry",
+      "value": 55.0
+    },
+    {
+      "key": "dots7.againNoToken.middle.isNil",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "dots7.againNoToken.middle.sameObject",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "dots7.againNoToken.middle.equal",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "dots7.againNoToken.middle.metrics",
+      "kind": "geometry",
+      "value": [30.0, 17.597656, 2.402344, 0.0, 0.0]
+    },
+    {
+      "key": "dots7.againNoToken.middle.range",
+      "kind": "value",
+      "value": [0, 6]
+    },
+    {
+      "key": "dots7.againNoToken.middle.glyphs",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "dots7.againNoToken.middle.carets",
+      "kind": "value",
+      "value": [
+        [0, 1],
+        [3, 0]
+      ]
+    },
+    {
+      "key": "dots7.againNoToken.middle.caretOffsets",
+      "kind": "geometry",
+      "value": [0.0, 20.0]
+    },
+    {
+      "key": "dots7.againNoToken.middle.ink",
+      "kind": "geometry",
+      "value": [1.777344, -0.957031, 22.421875, 17.470703]
     }
   ],
   "schema": 1,
   "screenshots": [],
-  "source_sha256": "691f00b9ea12eb2b748a4dc7c659cf57fab08ba19880ed9bf1b95c63e8fb8c44"
+  "source_sha256": "3f8c411fa5ab2bb58d1f42ba24eb85990966e4d09f7f955754898c9b286fedf1"
 }
