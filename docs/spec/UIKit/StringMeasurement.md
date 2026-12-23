@@ -248,5 +248,6 @@ Also not probed, with what was chosen:
 - Shrinking with a minimum close to 1: the same rule.
 - Shrinking an empty string: it is not shrunk.
 - Device metrics of one line wider than the width limit in fragment mode: "a" in Liberation at width 5.
-- With device metrics, when a height limit drops lines: the last kept line keeps its trailing space in the target.
-  "aaa bbb ccc" in Liberation at 16 at width 40 and height 36.
+- With device metrics, when a height limit drops lines: the last kept line keeps its trailing space in the target,
+  as `context_shrink_with_glyph_bounds` records for shrunk text. Without a context: "aaa bbb ccc" in Liberation at 16 at
+  width 40 and height 36.
