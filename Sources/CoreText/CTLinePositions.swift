@@ -46,6 +46,8 @@ internal extension CTLine {
         guard let font else { return [] }
         // No answer says where a font matrix puts carets or ink.
         guard font.hasIdentityMatrix else { nashiUnimplemented(member) }
+        // Nor what stands in a line for half a surrogate pair.
+        guard !cuts else { nashiUnimplemented(member) }
         guard !text.unicodeScalars.contains(where: isRightToLeft) else { nashiUnimplemented(member) }
         var visible = ""
         var indexes: [Int] = []
@@ -219,13 +221,15 @@ private func languageMargins(_ face: FontFace, member: String) -> (CGFloat, CGFl
 public func CTLineGetOffsetForStringIndex(
     _ line: CTLine, _ charIndex: CFIndex, _ secondaryOffset: UnsafeMutablePointer<CGFloat>?
 ) -> CGFloat {
+    let member = "CTLineGetOffsetForStringIndex(_:_:_:)"
+    guard !line.cuts else { nashiUnimplemented(member) }
     var offset: CGFloat = 0
     if let split = line.composition?.splitOffset, charIndex - line.range.location == split.index {
         secondaryOffset?.pointee = split.secondary
         return split.primary
     }
     if charIndex > line.range.location {
-        let units = line.caretUnits(member: "CTLineGetOffsetForStringIndex(_:_:_:)")
+        let units = line.caretUnits(member: member)
         let index = charIndex - line.range.location
         if line.composition?.unknownOffsets?.contains(index) == true {
             nashiUnimplemented("CTLineGetOffsetForStringIndex(_:_:_:)")

@@ -9,23 +9,43 @@ public class CTTypesetter: Hashable {
     internal let text: NSAttributedString
     internal let font: CTFont?
     internal let paints: [TextPaint]
+    // Bridged once: each read of an attributed string's text can copy it whole.
+    private let string: NSString
     private let units: [UInt16]
     private let breakOffsets: Set<Int>?
 
     internal init(_ text: NSAttributedString, member: String) {
         self.text = NSAttributedString(attributedString: text)
         (font, paints) = lineStyle(self.text, member: member)
-        units = Array(self.text.string.utf16)
-        breakOffsets = lineBreakOffsets(self.text.string)
+        let plain = self.text.string
+        string = plain as NSString
+        units = Array(plain.utf16)
+        breakOffsets = lineBreakOffsets(plain)
     }
 
     public static func == (lhs: CTTypesetter, rhs: CTTypesetter) -> Bool { lhs === rhs }
     public func hash(into hasher: inout Hasher) { hasher.combine(ObjectIdentifier(self)) }
 
-    /// The characters of the units in `range`. A half of a surrogate pair that the range cuts
-    /// reads as the replacement character, which is one unit too.
-    private func characters(_ range: Range<Int>) -> [Character] {
-        Array(String(decoding: units[range], as: UTF16.self))
+    /// The leading characters of the units from `start` to `limit`: those of at least `length`
+    /// units, or all of them. A half of a surrogate pair that the range cuts reads as the
+    /// replacement character, which is one unit too.
+    private func characters(from start: Int, limit: Int, length: Int) -> (characters: [Character], all: Bool) {
+        var stop = start + min(length, limit - start)
+        while true {
+            if stop < limit && UTF16.isLeadSurrogate(units[stop - 1]) { stop += 1 }
+            var characters = Array(String(decoding: units[start..<stop], as: UTF16.self))
+            if stop == limit { return (characters, true) }
+            // What follows can still extend the last character read.
+            characters.removeLast()
+            if characters.reduce(0, { $0 + $1.utf16.count }) >= length { return (characters, false) }
+            stop += min(stop - start, limit - stop)
+        }
+    }
+
+    /// The character of the text that holds the unit at `index`.
+    internal func composedCharacter(at index: Int) -> (range: NSRange, text: String) {
+        let range = string.rangeOfComposedCharacterSequence(at: index)
+        return (range, string.substring(with: range))
     }
 
     /// Whether an end of `range` falls between the halves of a surrogate pair.
@@ -38,10 +58,9 @@ public class CTTypesetter: Hashable {
     /// The character behind `index`, for the last glyph before it to kern with. There is none
     /// when `index` cuts a character of the text.
     private func following(_ index: Int) -> String {
-        let string = text.string as NSString
-        guard index < units.count, string.rangeOfComposedCharacterSequence(at: index).location == index
-        else { return "" }
-        return String(string.substring(with: string.rangeOfComposedCharacterSequence(at: index)))
+        guard index < units.count else { return "" }
+        let character = composedCharacter(at: index)
+        return character.range.location == index ? character.text : ""
     }
 
     /// What of `following` can kern with a line of `text`: nothing when a glyph would join them.
@@ -74,12 +93,27 @@ public class CTTypesetter: Hashable {
         // No answer says what a NaN width or a rotated or sheared font breaks.
         guard !width.isNaN, font?.isUpright != false, let breakOffsets else { nashiUnimplemented(member) }
         guard let font else { return 0 }
-        let chars = characters(start..<limit)
+        // Only as much of the text as the line reaches is read, so framing stays linear in it.
+        var chars: [Character] = []
         var offsets = [start]
-        for char in chars { offsets.append(offsets.last! + char.utf16.count) }
+        var all = false
         var end = 0
         var opportunity = 0
-        while end < chars.count {
+        /// Reads until the character at `index` is there, if the text has one.
+        func reach(_ index: Int) {
+            while !all && index >= chars.count {
+                let read = characters(from: start, limit: limit, length: max(32, 2 * (offsets[chars.count] - start)))
+                for char in read.characters[chars.count...] {
+                    offsets.append(offsets[offsets.count - 1] + char.utf16.count)
+                    chars.append(char)
+                }
+                all = read.all
+            }
+        }
+        while true {
+            // The character at `end` and the one behind it.
+            reach(end + 1)
+            guard end < chars.count else { break }
             let char = chars[end]
             if char.isLineSeparator {
                 // A cluster break takes the CR and the LF of a pair one at a time.
@@ -96,9 +130,15 @@ public class CTTypesetter: Hashable {
                 if !cluster && opportunity > 0 {
                     end = opportunity
                 } else if end == 0 {
-                    // At least one character, with the spaces that hang behind it.
+                    // At least one character, and in a line break the spaces that hang behind it and
+                    // the hard break that follows them.
                     end = 1
-                    while !cluster && end < chars.count && chars[end].isTrailingSpace { end += 1 }
+                    while !cluster {
+                        reach(end)
+                        guard end < chars.count && chars[end].isTrailingSpace else { break }
+                        end += 1
+                    }
+                    if !cluster && end < chars.count && chars[end].isLineSeparator { end += 1 }
                 }
                 break
             }

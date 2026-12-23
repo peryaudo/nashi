@@ -90,16 +90,12 @@ public class CTFramesetter: Hashable {
         var count = typesetter.breakCount(from: start, limit: limit, width: Double(width), cluster: false,
                                           member: member)
         if emptyBelowOne {
-            let string = typesetter.text.string as NSString
-            let first = NSMaxRange(string.rangeOfComposedCharacterSequence(at: start))
+            let first = NSMaxRange(typesetter.composedCharacter(at: start).range)
             let alone = typesetter.line(start..<min(first, limit), following: "", member: member)
             if alone.visibleWidth > width { count = 0 }
         }
         location += count
-        let following = location < limit
-            ? (typesetter.text.string as NSString)
-                .substring(with: (typesetter.text.string as NSString).rangeOfComposedCharacterSequence(at: location))
-            : ""
+        let following = location < limit ? typesetter.composedCharacter(at: location).text : ""
         var line = typesetter.line(start..<location, following: following, member: member)
         // An empty line of a frame keeps its place in the string.
         if count == 0 { line = line.moved(to: start) }

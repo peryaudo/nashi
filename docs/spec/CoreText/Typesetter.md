@@ -119,7 +119,10 @@ Suggested line break
 - U12. A start index in a word or at spaces breaks as at a start of the string: leading spaces count
   [linebreak_start_inside_words_and_spaces].
 - U13. A width below one character, 0 or negative takes 1; `greatestFiniteMagnitude` and infinity run to the
-  end of the paragraph [linebreak_width_below_one_character, …_not_positive, …_huge].
+  end of the paragraph [linebreak_width_below_one_character, …_not_positive, …_huge]. A line forced to one
+  character takes the spaces and the hard break right behind it too: "a  \r\nb" gives 5, 1, in suggested breaks
+  and frames; a cluster break takes one unit at a time
+  [linebreak_width_below_one_character, clusterbreak_narrow_widths].
 - U14. A start index equal to the length gives 0 [linebreak_start_at_length].
 - U15. A forced break divides no surrogate pair, composed character or か + U+309A. It divides the tone letters'
   ligature: "˥˩˥˩" gives 1, 1, 2, 2 at 5, 15, 25, 35, as if the ligature's whole advance stood at its first
@@ -149,9 +152,11 @@ Framesetter and typesetter
 
 Frames in other paths
 - U27. A rectangle drawn by hand, either way round and from either corner, gives the lines of `CGPath(rect:)`.
-  Three sides without a close give no line; all four back to the start give the rectangle's lines without one. A
+  Three sides without a close give no line; all four back to the start give lines without one, at 100 by 70 the same. A
   hand-drawn 100 by 60 rectangle gives the two lines of `CGPath(rect:)`
-  [shape_rect_drawn_by_hand, shape_rect_transformed_and_negative].
+  [shape_rect_drawn_by_hand, shape_rect_transformed_and_negative]. At 100 by 60, the four sides back to the start
+  give three lines, as the rows of other paths do, and `CGPath(rect:)` turned a quarter turn gives two
+  [shape_rect_drawn_by_hand].
 - U28. Origins are measured from the `boundingBox`, control points included, and the rows of lines too: the
   baselines are the rounded ascent below its top and then one line step apart [shape_curve_with_far_controls].
 - U29, U30. Each row takes the stretches of x inside the path at every height from the rounded descent below its
@@ -177,16 +182,6 @@ Frames in other paths
 - U36. What follows a hard break starts on the next row [shape_hard_breaks_around_hole].
 - U37. Ranges and origins read as for a rectangle, and a frame from the visible end continues the text
   [shape_continuation_frame].
-
-## Asked again
-
-Cases added after the answers above; the oracle has not answered them.
-
-- U27: the rectangle's rule or the rows' at exactly three line steps (100 by 60): four sides back to the start
-  without a close, and `CGPath(rect:)` turned a quarter turn through a transform [shape_rect_drawn_by_hand].
-- U13, U22: a forced break directly before a hard break (LF, spaces then LF or CRLF, U+2028, and a first letter
-  that fits in a word that does not), for suggested line breaks, frames and cluster breaks
-  [linebreak_width_below_one_character, clusterbreak_narrow_widths].
 
 ## Not probed
 
