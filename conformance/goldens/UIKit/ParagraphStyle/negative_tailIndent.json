@@ -1,0 +1,18 @@
+{
+  "probe": "UIKit/ParagraphStyle/negative_tailIndent",
+  "records": [
+    {
+      "key": "afterPositive",
+      "kind": "value",
+      "value": -4.5
+    },
+    {
+      "key": "fresh",
+      "kind": "value",
+      "value": -0.25
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "bfd5d56d77883b2b63b98f3d71da9999c1ea564a07bd32010a46a2576f2dae2d"
+}

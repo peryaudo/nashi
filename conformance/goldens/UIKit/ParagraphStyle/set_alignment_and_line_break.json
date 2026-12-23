@@ -1,0 +1,63 @@
+{
+  "probe": "UIKit/ParagraphStyle/set_alignment_and_line_break",
+  "records": [
+    {
+      "key": "alignment.0",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "alignment.1",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "alignment.2",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "alignment.3",
+      "kind": "value",
+      "value": 3
+    },
+    {
+      "key": "alignment.4",
+      "kind": "value",
+      "value": 4
+    },
+    {
+      "key": "lineBreakMode.0",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "lineBreakMode.1",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "lineBreakMode.2",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "lineBreakMode.3",
+      "kind": "value",
+      "value": 3
+    },
+    {
+      "key": "lineBreakMode.4",
+      "kind": "value",
+      "value": 4
+    },
+    {
+      "key": "lineBreakMode.5",
+      "kind": "value",
+      "value": 5
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "00227d646ff6e07190f5f71484dbd91b763a841356bfb8410920e6a9b944cf04"
+}

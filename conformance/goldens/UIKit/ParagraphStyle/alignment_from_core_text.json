@@ -1,0 +1,33 @@
+{
+  "probe": "UIKit/ParagraphStyle/alignment_from_core_text",
+  "records": [
+    {
+      "key": "left",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "right",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "center",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "justified",
+      "kind": "value",
+      "value": 3
+    },
+    {
+      "key": "natural",
+      "kind": "value",
+      "value": 4
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a0b81264d433adf10ff8a8cb9f5b2332a1c58ac47d7da9e9a69d738dc1106a99"
+}

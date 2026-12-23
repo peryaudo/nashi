@@ -1,0 +1,93 @@
+{
+  "probe": "UIKit/ParagraphStyle/tab_init_values",
+  "records": [
+    {
+      "key": "0.alignment",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "0.location",
+      "kind": "value",
+      "value": 0.5
+    },
+    {
+      "key": "0.optionCount",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "1.alignment",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "1.location",
+      "kind": "value",
+      "value": 10.5
+    },
+    {
+      "key": "1.optionCount",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "2.alignment",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "2.location",
+      "kind": "value",
+      "value": 20.5
+    },
+    {
+      "key": "2.optionCount",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "3.alignment",
+      "kind": "value",
+      "value": 3
+    },
+    {
+      "key": "3.location",
+      "kind": "value",
+      "value": 30.5
+    },
+    {
+      "key": "3.optionCount",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "4.alignment",
+      "kind": "value",
+      "value": 4
+    },
+    {
+      "key": "4.location",
+      "kind": "value",
+      "value": 40.5
+    },
+    {
+      "key": "4.optionCount",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "negative.location",
+      "kind": "value",
+      "value": -12.0
+    },
+    {
+      "key": "negative.optionCount",
+      "kind": "value",
+      "value": 0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "4d70a1ceb5a3269a7a803edc82149ae6a13ab2737705413418c73af5cf29e308"
+}

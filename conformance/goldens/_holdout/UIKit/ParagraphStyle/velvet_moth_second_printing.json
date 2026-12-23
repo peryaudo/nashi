@@ -1,0 +1,108 @@
+{
+  "probe": "UIKit/ParagraphStyle/velvet_moth_second_printing",
+  "records": [
+    {
+      "key": "kept.alignment",
+      "kind": "value",
+      "value": 3
+    },
+    {
+      "key": "kept.firstLineHeadIndent",
+      "kind": "value",
+      "value": 3.0
+    },
+    {
+      "key": "kept.headIndent",
+      "kind": "value",
+      "value": 5.0
+    },
+    {
+      "key": "kept.tailIndent",
+      "kind": "value",
+      "value": -7.0
+    },
+    {
+      "key": "kept.lineHeightMultiple",
+      "kind": "value",
+      "value": 1.5
+    },
+    {
+      "key": "kept.maximumLineHeight",
+      "kind": "value",
+      "value": 40.0
+    },
+    {
+      "key": "kept.minimumLineHeight",
+      "kind": "value",
+      "value": 11.0
+    },
+    {
+      "key": "kept.lineSpacing",
+      "kind": "value",
+      "value": 8.5
+    },
+    {
+      "key": "kept.paragraphSpacing",
+      "kind": "value",
+      "value": 9.0
+    },
+    {
+      "key": "kept.paragraphSpacingBefore",
+      "kind": "value",
+      "value": 4.0
+    },
+    {
+      "key": "kept.tabLocations",
+      "kind": "value",
+      "value": [50.0]
+    },
+    {
+      "key": "kept.tabAlignments",
+      "kind": "value",
+      "value": [1]
+    },
+    {
+      "key": "kept.defaultTabInterval",
+      "kind": "value",
+      "value": 36.0
+    },
+    {
+      "key": "kept.lineBreakMode",
+      "kind": "value",
+      "value": 4
+    },
+    {
+      "key": "kept.lineBreakStrategy",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "kept.hyphenationFactor",
+      "kind": "value",
+      "value": 0.75
+    },
+    {
+      "key": "kept.usesDefaultHyphenation",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "kept.allowsDefaultTighteningForTruncation",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "kept.baseWritingDirection",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "stillEqual",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "136f9b0d2a19e62f6ce5cc302db4eecc26a7755fb03b6af421907160d2201656"
+}

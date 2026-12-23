@@ -1,0 +1,43 @@
+{
+  "probe": "UIKit/ParagraphStyle/line_break_strategy_set_operations",
+  "records": [
+    {
+      "key": "emptyRaw",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "emptyIsEmpty",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "inserted",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "insertedRaw",
+      "kind": "value",
+      "value": 3
+    },
+    {
+      "key": "removedRaw",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "customRaw",
+      "kind": "value",
+      "value": 64
+    },
+    {
+      "key": "customUnion",
+      "kind": "value",
+      "value": 65
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7b64d6b971a499c0b6bd77514a5b33637c652bff1bd3649d2a9c5a6a9529c644"
+}

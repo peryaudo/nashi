@@ -1,0 +1,38 @@
+{
+  "probe": "UIKit/ParagraphStyle/tab_copy",
+  "records": [
+    {
+      "key": "same",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "equal",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "location",
+      "kind": "value",
+      "value": 33.0
+    },
+    {
+      "key": "alignment",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "optionCount",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "zoneEqual",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "52deacfd5adef86e7048039e8f21b9f81701fdb31f8f4bafdf210a3a9605710e"
+}

@@ -1,0 +1,18 @@
+{
+  "probe": "UIKit/ParagraphStyle/silver_beetle_shuffled_rulers",
+  "records": [
+    {
+      "key": "assigned.locations",
+      "kind": "value",
+      "value": [300.0, -5.0, 120.0, 120.0, 2.5]
+    },
+    {
+      "key": "assigned.alignments",
+      "kind": "value",
+      "value": [0, 1, 4, 3, 2]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ce2738c44dec8d17e4f13ac4d400188d9f0d43b3087418ab5f4aebd3b06b4000"
+}

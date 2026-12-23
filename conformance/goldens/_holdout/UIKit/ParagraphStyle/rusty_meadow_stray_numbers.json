@@ -1,0 +1,58 @@
+{
+  "probe": "UIKit/ParagraphStyle/rusty_meadow_stray_numbers",
+  "records": [
+    {
+      "key": "alignment.5",
+      "kind": "value",
+      "value": 5
+    },
+    {
+      "key": "lineBreakMode.5",
+      "kind": "value",
+      "value": 5
+    },
+    {
+      "key": "writingDirection.5",
+      "kind": "value",
+      "value": 5
+    },
+    {
+      "key": "alignment.6",
+      "kind": "value",
+      "value": 6
+    },
+    {
+      "key": "lineBreakMode.6",
+      "kind": "value",
+      "value": 6
+    },
+    {
+      "key": "writingDirection.6",
+      "kind": "value",
+      "value": 6
+    },
+    {
+      "key": "alignment.42",
+      "kind": "value",
+      "value": 42
+    },
+    {
+      "key": "lineBreakMode.42",
+      "kind": "value",
+      "value": 42
+    },
+    {
+      "key": "writingDirection.42",
+      "kind": "value",
+      "value": 42
+    },
+    {
+      "key": "minusTwo",
+      "kind": "value",
+      "value": -2
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c3457ab3a23c224a349a3328b5808db3baf17f1456c67812affdd2c3c9729f1d"
+}

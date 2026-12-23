@@ -1,0 +1,68 @@
+{
+  "probe": "UIKit/ParagraphStyle/unknown_raw_values",
+  "records": [
+    {
+      "key": "alignment.-1.isNil",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "alignment.-1.raw",
+      "kind": "value",
+      "value": -1
+    },
+    {
+      "key": "lineBreakMode.-1.isNil",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "lineBreakMode.-1.raw",
+      "kind": "value",
+      "value": -1
+    },
+    {
+      "key": "writingDirection.-1.isNil",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "writingDirection.-1.raw",
+      "kind": "value",
+      "value": -1
+    },
+    {
+      "key": "alignment.99.isNil",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "alignment.99.raw",
+      "kind": "value",
+      "value": 99
+    },
+    {
+      "key": "lineBreakMode.99.isNil",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "lineBreakMode.99.raw",
+      "kind": "value",
+      "value": 99
+    },
+    {
+      "key": "writingDirection.99.isNil",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "writingDirection.99.raw",
+      "kind": "value",
+      "value": 99
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "39b07b07cd39a3451c52a43570a7f446a440c8bc35563c81d607e36d83a89062"
+}

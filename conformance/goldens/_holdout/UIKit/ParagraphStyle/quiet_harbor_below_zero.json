@@ -1,0 +1,18 @@
+{
+  "probe": "UIKit/ParagraphStyle/quiet_harbor_below_zero",
+  "records": [
+    {
+      "key": "paragraphSpacing",
+      "kind": "value",
+      "value": -13.0
+    },
+    {
+      "key": "headIndent",
+      "kind": "value",
+      "value": -250.0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "9893c7539c874d821f1f7b40ebc9e637137dcc5c01510901b50cb83ce38b94cf"
+}

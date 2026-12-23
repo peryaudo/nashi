@@ -1,0 +1,13 @@
+{
+  "probe": "UIKit/ParagraphStyle/compile_NSParagraphStyle_conformances",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "4619089908b4b6a3b9c1e46249999a85ad42bb501f30a1505e960fbf6499b291"
+}

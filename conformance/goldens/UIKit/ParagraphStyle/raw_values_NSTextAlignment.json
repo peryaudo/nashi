@@ -1,0 +1,38 @@
+{
+  "probe": "UIKit/ParagraphStyle/raw_values_NSTextAlignment",
+  "records": [
+    {
+      "key": "left",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "center",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "right",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "justified",
+      "kind": "value",
+      "value": 3
+    },
+    {
+      "key": "natural",
+      "kind": "value",
+      "value": 4
+    },
+    {
+      "key": "fromOne",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "afc4d6d7c49ebb236ce5fbfe0d1dd3f48fb071a98da2ab246ea5240776daa479"
+}

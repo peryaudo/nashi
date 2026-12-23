@@ -1,0 +1,18 @@
+{
+  "probe": "UIKit/ParagraphStyle/tab_stops_unsorted",
+  "records": [
+    {
+      "key": "assigned.locations",
+      "kind": "value",
+      "value": [90.0, 20.0, 55.0]
+    },
+    {
+      "key": "assigned.alignments",
+      "kind": "value",
+      "value": [2, 1, 0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "fed2b57c99427e4f1b514a3810c3f1dfe44c557b0f23a7a87bf8af4d88a34ec7"
+}

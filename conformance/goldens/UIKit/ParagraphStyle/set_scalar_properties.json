@@ -1,0 +1,113 @@
+{
+  "probe": "UIKit/ParagraphStyle/set_scalar_properties",
+  "records": [
+    {
+      "key": "mutable.alignment",
+      "kind": "value",
+      "value": 4
+    },
+    {
+      "key": "mutable.firstLineHeadIndent",
+      "kind": "value",
+      "value": 12.5
+    },
+    {
+      "key": "mutable.headIndent",
+      "kind": "value",
+      "value": 8.0
+    },
+    {
+      "key": "mutable.tailIndent",
+      "kind": "value",
+      "value": 90.0
+    },
+    {
+      "key": "mutable.lineHeightMultiple",
+      "kind": "value",
+      "value": 1.25
+    },
+    {
+      "key": "mutable.maximumLineHeight",
+      "kind": "value",
+      "value": 30.0
+    },
+    {
+      "key": "mutable.minimumLineHeight",
+      "kind": "value",
+      "value": 18.0
+    },
+    {
+      "key": "mutable.lineSpacing",
+      "kind": "value",
+      "value": 6.0
+    },
+    {
+      "key": "mutable.paragraphSpacing",
+      "kind": "value",
+      "value": 14.0
+    },
+    {
+      "key": "mutable.paragraphSpacingBefore",
+      "kind": "value",
+      "value": 3.0
+    },
+    {
+      "key": "mutable.tabLocations",
+      "kind": "value",
+      "value": [28.0, 56.0, 84.0, 112.0, 140.0, 168.0, 196.0, 224.0, 252.0, 280.0, 308.0, 336.0]
+    },
+    {
+      "key": "mutable.tabAlignments",
+      "kind": "value",
+      "value": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+    },
+    {
+      "key": "mutable.defaultTabInterval",
+      "kind": "value",
+      "value": 45.0
+    },
+    {
+      "key": "mutable.lineBreakMode",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "mutable.lineBreakStrategy",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "mutable.hyphenationFactor",
+      "kind": "value",
+      "value": 0.5
+    },
+    {
+      "key": "mutable.usesDefaultHyphenation",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "mutable.allowsDefaultTighteningForTruncation",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "mutable.baseWritingDirection",
+      "kind": "value",
+      "value": -1
+    },
+    {
+      "key": "upcast.headIndent",
+      "kind": "value",
+      "value": 8.0
+    },
+    {
+      "key": "upcast.headIndentAfter",
+      "kind": "value",
+      "value": 0.0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "cdb658213db8bfab387adbe0ff388a254bdf1398f4867f50f2d4856f108e621e"
+}

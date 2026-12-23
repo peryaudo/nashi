@@ -1,0 +1,48 @@
+{
+  "probe": "UIKit/ParagraphStyle/granite_orchard_twin_ledgers",
+  "records": [
+    {
+      "key": "0.equal",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "0.hashEqual",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "1.equal",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "1.hashEqual",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "2.equal",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "2.hashEqual",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "frozenEqual",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "uniqueCount",
+      "kind": "value",
+      "value": 3
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c661e5a168fb4f6351dd5d64f261f08557b2dfa1b99b5612b8e08cd06a498188"
+}

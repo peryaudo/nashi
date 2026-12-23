@@ -1,0 +1,108 @@
+{
+  "probe": "UIKit/ParagraphStyle/init_mutable_values",
+  "records": [
+    {
+      "key": "init.alignment",
+      "kind": "value",
+      "value": 4
+    },
+    {
+      "key": "init.firstLineHeadIndent",
+      "kind": "value",
+      "value": 0.0
+    },
+    {
+      "key": "init.headIndent",
+      "kind": "value",
+      "value": 0.0
+    },
+    {
+      "key": "init.tailIndent",
+      "kind": "value",
+      "value": 0.0
+    },
+    {
+      "key": "init.lineHeightMultiple",
+      "kind": "value",
+      "value": 0.0
+    },
+    {
+      "key": "init.maximumLineHeight",
+      "kind": "value",
+      "value": 0.0
+    },
+    {
+      "key": "init.minimumLineHeight",
+      "kind": "value",
+      "value": 0.0
+    },
+    {
+      "key": "init.lineSpacing",
+      "kind": "value",
+      "value": 0.0
+    },
+    {
+      "key": "init.paragraphSpacing",
+      "kind": "value",
+      "value": 0.0
+    },
+    {
+      "key": "init.paragraphSpacingBefore",
+      "kind": "value",
+      "value": 0.0
+    },
+    {
+      "key": "init.tabLocations",
+      "kind": "value",
+      "value": [28.0, 56.0, 84.0, 112.0, 140.0, 168.0, 196.0, 224.0, 252.0, 280.0, 308.0, 336.0]
+    },
+    {
+      "key": "init.tabAlignments",
+      "kind": "value",
+      "value": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+    },
+    {
+      "key": "init.defaultTabInterval",
+      "kind": "value",
+      "value": 0.0
+    },
+    {
+      "key": "init.lineBreakMode",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "init.lineBreakStrategy",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "init.hyphenationFactor",
+      "kind": "value",
+      "value": 0.0
+    },
+    {
+      "key": "init.usesDefaultHyphenation",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "init.allowsDefaultTighteningForTruncation",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "init.baseWritingDirection",
+      "kind": "value",
+      "value": -1
+    },
+    {
+      "key": "equalsDefault",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "3bcc2cede907c4412293c218a7247a804335929f3e2deb9581ab5ecf3258c092"
+}

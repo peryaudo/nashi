@@ -1,0 +1,28 @@
+{
+  "probe": "UIKit/ParagraphStyle/option_key_values",
+  "records": [
+    {
+      "key": "raw",
+      "kind": "value",
+      "value": "NSTabColumnTerminatorsAttributeName"
+    },
+    {
+      "key": "equalsRebuilt",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "differsFromOther",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "customRaw",
+      "kind": "value",
+      "value": "custom"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7604c21babab2e85248315dba490d52284e4a16c8462665d6fd38abc2621dc51"
+}

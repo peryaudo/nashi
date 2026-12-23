@@ -1,0 +1,18 @@
+{
+  "probe": "UIKit/ParagraphStyle/negative_headIndent",
+  "records": [
+    {
+      "key": "afterPositive",
+      "kind": "value",
+      "value": -4.5
+    },
+    {
+      "key": "fresh",
+      "kind": "value",
+      "value": -0.25
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ef19e3ef68d45360becd1e22bc18f3f4a96339e6e8887821dd72dfa3e40e09a1"
+}

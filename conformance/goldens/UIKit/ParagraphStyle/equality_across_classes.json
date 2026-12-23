@@ -1,0 +1,83 @@
+{
+  "probe": "UIKit/ParagraphStyle/equality_across_classes",
+  "records": [
+    {
+      "key": "mutableImmutable.isEqual",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "mutableImmutable.operator",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "mutableImmutable.reversed",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "mutableImmutable.hashEqual",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "defaultFresh.isEqual",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "defaultFresh.operator",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "defaultFresh.reversed",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "defaultFresh.hashEqual",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "twoBuilt.isEqual",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "twoBuilt.operator",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "twoBuilt.reversed",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "twoBuilt.hashEqual",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "againstNil",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "againstString",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "againstTab",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b63afbe7aad533a3c573ce5bbf6abe5b960d873060b1f6eb44440817a0393bac"
+}

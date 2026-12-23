@@ -1,0 +1,128 @@
+{
+  "probe": "UIKit/ParagraphStyle/column_terminators_locales",
+  "records": [
+    {
+      "key": "en_US.period",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "en_US.comma",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "en_US.arabicDecimal",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "en_US.tab",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "en_US.newline",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "en_US.digit",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "de_DE.period",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "de_DE.comma",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "de_DE.arabicDecimal",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "de_DE.tab",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "de_DE.newline",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "de_DE.digit",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "fr_FR.period",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "fr_FR.comma",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "fr_FR.arabicDecimal",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "fr_FR.tab",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "fr_FR.newline",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "fr_FR.digit",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "ar_SA.period",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "ar_SA.comma",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "ar_SA.arabicDecimal",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "ar_SA.tab",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "ar_SA.newline",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "ar_SA.digit",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "5df9ba2b53f7eb22effa868b206d213aea0c4b247df8bc016b551281910d2615"
+}

@@ -1,0 +1,43 @@
+{
+  "probe": "UIKit/ParagraphStyle/raw_values_NSLineBreakMode",
+  "records": [
+    {
+      "key": "byWordWrapping",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "byCharWrapping",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "byClipping",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "byTruncatingHead",
+      "kind": "value",
+      "value": 3
+    },
+    {
+      "key": "byTruncatingTail",
+      "kind": "value",
+      "value": 4
+    },
+    {
+      "key": "byTruncatingMiddle",
+      "kind": "value",
+      "value": 5
+    },
+    {
+      "key": "fromOne",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a26483e0a32669c7a4784dea7a7087114d35cb0718a73a8630205541d8a3948c"
+}

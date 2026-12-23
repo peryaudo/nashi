@@ -1,0 +1,38 @@
+{
+  "probe": "UIKit/ParagraphStyle/set_writing_direction",
+  "records": [
+    {
+      "key": "direction.0",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "alignment.0",
+      "kind": "value",
+      "value": 4
+    },
+    {
+      "key": "direction.1",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "alignment.1",
+      "kind": "value",
+      "value": 4
+    },
+    {
+      "key": "direction.-1",
+      "kind": "value",
+      "value": -1
+    },
+    {
+      "key": "alignment.-1",
+      "kind": "value",
+      "value": 4
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "44e6ee31027ce9b11d8d613364628e3e95956d545f6af0320abcecb43b9149fe"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "UIKit/ParagraphStyle/compile_NSParagraphStyle_textLists",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "0782b88e15de9a25c3a16b7ff73b684d6c46b385813c0164ec2ed7f3211bea15"
+}

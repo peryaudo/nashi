@@ -1,0 +1,48 @@
+{
+  "probe": "UIKit/ParagraphStyle/equality_by_different_routes",
+  "records": [
+    {
+      "key": "tabsAddedReversed.isEqual",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "tabsAddedReversed.operator",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "tabsAddedReversed.reversed",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "tabsAddedReversed.hashEqual",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "copiedBySet.isEqual",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "copiedBySet.operator",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "copiedBySet.reversed",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "copiedBySet.hashEqual",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "0579e482ba91fa57d0dc3f0988655dd08cb501e84514e57bdfa9709d48deb15a"
+}

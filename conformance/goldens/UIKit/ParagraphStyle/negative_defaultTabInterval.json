@@ -1,0 +1,18 @@
+{
+  "probe": "UIKit/ParagraphStyle/negative_defaultTabInterval",
+  "records": [
+    {
+      "key": "afterPositive",
+      "kind": "value",
+      "value": -4.5
+    },
+    {
+      "key": "fresh",
+      "kind": "value",
+      "value": -0.25
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "452d4fed10c4d1d6a4bfd4822b2456d7c1ac5eb517df86348b962622ebd3a167"
+}

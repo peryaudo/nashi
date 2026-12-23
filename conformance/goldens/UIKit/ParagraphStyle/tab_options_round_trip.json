@@ -1,0 +1,43 @@
+{
+  "probe": "UIKit/ParagraphStyle/tab_options_round_trip",
+  "records": [
+    {
+      "key": "keys",
+      "kind": "value",
+      "value": ["NSTabColumnTerminatorsAttributeName", "custom"]
+    },
+    {
+      "key": "alignment",
+      "kind": "value",
+      "value": 4
+    },
+    {
+      "key": "hasSet",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "comma",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "semicolon",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "period",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "custom",
+      "kind": "value",
+      "value": "kept"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "237015c3aedb6a0f9f1047a080c7153cb9fb08349ab910b42cef963a54d98fad"
+}

@@ -1,0 +1,108 @@
+{
+  "probe": "UIKit/ParagraphStyle/tab_equality",
+  "records": [
+    {
+      "key": "same.isEqual",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "same.operator",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "same.hashEqual",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "alignment.isEqual",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "alignment.operator",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "alignment.hashEqual",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "location.isEqual",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "location.operator",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "location.hashEqual",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "optionPresence.isEqual",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "optionPresence.operator",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "optionPresence.hashEqual",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "optionValue.isEqual",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "optionValue.operator",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "optionValue.hashEqual",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "optionSame.isEqual",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "optionSame.operator",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "optionSame.hashEqual",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "againstNil",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "againstString",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "574d4b6b93b36e8777e2cdc953c4e892ef29ede06420c2b73154048af04defa4"
+}

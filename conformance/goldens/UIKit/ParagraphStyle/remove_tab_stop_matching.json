@@ -1,0 +1,38 @@
+{
+  "probe": "UIKit/ParagraphStyle/remove_tab_stop_matching",
+  "records": [
+    {
+      "key": "otherAlignment.locations",
+      "kind": "value",
+      "value": [10.0, 20.0, 30.0]
+    },
+    {
+      "key": "otherAlignment.alignments",
+      "kind": "value",
+      "value": [0, 2, 0]
+    },
+    {
+      "key": "equalDistinct.locations",
+      "kind": "value",
+      "value": [10.0, 30.0]
+    },
+    {
+      "key": "equalDistinct.alignments",
+      "kind": "value",
+      "value": [0, 0]
+    },
+    {
+      "key": "otherOptions.locations",
+      "kind": "value",
+      "value": [10.0, 30.0]
+    },
+    {
+      "key": "otherOptions.alignments",
+      "kind": "value",
+      "value": [0, 0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "90d0c35c20fef5e197b01a180669afc199b481c1a39a1fa6605a79cad93352b2"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "UIKit/ParagraphStyle/negative_hyphenationFactor",
+  "records": [
+    {
+      "key": "negative",
+      "kind": "value",
+      "value": -0.5
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "91cf5ae5cf9b1c5e8cee8a09e464a439116ebaa7c112921da02806766479e663"
+}

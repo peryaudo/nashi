@@ -1,0 +1,368 @@
+{
+  "probe": "UIKit/ParagraphStyle/equality_single_property",
+  "records": [
+    {
+      "key": "alignment.isEqual",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "alignment.operator",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "alignment.reversed",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "alignment.hashEqual",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "firstLineHeadIndent.isEqual",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "firstLineHeadIndent.operator",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "firstLineHeadIndent.reversed",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "firstLineHeadIndent.hashEqual",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "headIndent.isEqual",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "headIndent.operator",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "headIndent.reversed",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "headIndent.hashEqual",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "tailIndent.isEqual",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "tailIndent.operator",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "tailIndent.reversed",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "tailIndent.hashEqual",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "lineHeightMultiple.isEqual",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "lineHeightMultiple.operator",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "lineHeightMultiple.reversed",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "lineHeightMultiple.hashEqual",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "maximumLineHeight.isEqual",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "maximumLineHeight.operator",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "maximumLineHeight.reversed",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "maximumLineHeight.hashEqual",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "minimumLineHeight.isEqual",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "minimumLineHeight.operator",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "minimumLineHeight.reversed",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "minimumLineHeight.hashEqual",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "lineSpacing.isEqual",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "lineSpacing.operator",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "lineSpacing.reversed",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "lineSpacing.hashEqual",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "paragraphSpacing.isEqual",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "paragraphSpacing.operator",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "paragraphSpacing.reversed",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "paragraphSpacing.hashEqual",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "paragraphSpacingBefore.isEqual",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "paragraphSpacingBefore.operator",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "paragraphSpacingBefore.reversed",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "paragraphSpacingBefore.hashEqual",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "tabStops.isEqual",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "tabStops.operator",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "tabStops.reversed",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "tabStops.hashEqual",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "defaultTabInterval.isEqual",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "defaultTabInterval.operator",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "defaultTabInterval.reversed",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "defaultTabInterval.hashEqual",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "lineBreakMode.isEqual",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "lineBreakMode.operator",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "lineBreakMode.reversed",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "lineBreakMode.hashEqual",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "lineBreakStrategy.isEqual",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "lineBreakStrategy.operator",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "lineBreakStrategy.reversed",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "lineBreakStrategy.hashEqual",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "hyphenationFactor.isEqual",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "hyphenationFactor.operator",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "hyphenationFactor.reversed",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "hyphenationFactor.hashEqual",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "usesDefaultHyphenation.isEqual",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "usesDefaultHyphenation.operator",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "usesDefaultHyphenation.reversed",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "usesDefaultHyphenation.hashEqual",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "tightening.isEqual",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "tightening.operator",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "tightening.reversed",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "tightening.hashEqual",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "baseWritingDirection.isEqual",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "baseWritingDirection.operator",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "baseWritingDirection.reversed",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "baseWritingDirection.hashEqual",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b335248f820061deb83058b59d3d70a20759d86935288b51fd67b3ef5fbe2817"
+}

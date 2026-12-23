@@ -1,0 +1,38 @@
+{
+  "probe": "UIKit/ParagraphStyle/line_break_strategy_values",
+  "records": [
+    {
+      "key": "pushOut",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "hangulWordPriority",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "standard",
+      "kind": "value",
+      "value": 65535
+    },
+    {
+      "key": "standardIsUnion",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "standardContainsPushOut",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "standardContainsHangul",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "60ce723ffe807c94af60029f66eeb292a76f9b440d2c4cd6d2e9a762c5b8a900"
+}

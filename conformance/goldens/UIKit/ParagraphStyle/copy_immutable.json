@@ -1,0 +1,28 @@
+{
+  "probe": "UIKit/ParagraphStyle/copy_immutable",
+  "records": [
+    {
+      "key": "same",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "equal",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "isMutable",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "zoneEqual",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2cb15e7a15df067ce018ecc194bab799ae35ffd27f013c7860e5ec56b4af24e0"
+}

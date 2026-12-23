@@ -1,0 +1,38 @@
+{
+  "probe": "UIKit/ParagraphStyle/tab_stops_array_independence",
+  "records": [
+    {
+      "key": "afterAppend.locations",
+      "kind": "value",
+      "value": [15.0, 25.0]
+    },
+    {
+      "key": "afterAppend.alignments",
+      "kind": "value",
+      "value": [0, 0]
+    },
+    {
+      "key": "afterClearingRead.locations",
+      "kind": "value",
+      "value": [15.0, 25.0]
+    },
+    {
+      "key": "afterClearingRead.alignments",
+      "kind": "value",
+      "value": [0, 0]
+    },
+    {
+      "key": "emptied.locations",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "emptied.alignments",
+      "kind": "value",
+      "value": []
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ac33fe71223c13826f40d67d95140707ff7a852739d7b033773d9e44cb9bb730"
+}

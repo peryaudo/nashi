@@ -1,0 +1,23 @@
+{
+  "probe": "UIKit/ParagraphStyle/style_in_set_and_dictionary",
+  "records": [
+    {
+      "key": "setCount",
+      "kind": "value",
+      "value": 3
+    },
+    {
+      "key": "lookup",
+      "kind": "value",
+      "value": "two"
+    },
+    {
+      "key": "missing",
+      "kind": "value",
+      "value": null
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2af2c5b967e2dea9477fa65f96a7aef34200f1284a2a2675c573ab2705a97db9"
+}

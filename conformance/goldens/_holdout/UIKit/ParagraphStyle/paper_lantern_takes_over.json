@@ -1,0 +1,103 @@
+{
+  "probe": "UIKit/ParagraphStyle/paper_lantern_takes_over",
+  "records": [
+    {
+      "key": "target.alignment",
+      "kind": "value",
+      "value": 4
+    },
+    {
+      "key": "target.firstLineHeadIndent",
+      "kind": "value",
+      "value": 0.0
+    },
+    {
+      "key": "target.headIndent",
+      "kind": "value",
+      "value": 0.0
+    },
+    {
+      "key": "target.tailIndent",
+      "kind": "value",
+      "value": 44.0
+    },
+    {
+      "key": "target.lineHeightMultiple",
+      "kind": "value",
+      "value": 0.0
+    },
+    {
+      "key": "target.maximumLineHeight",
+      "kind": "value",
+      "value": 0.0
+    },
+    {
+      "key": "target.minimumLineHeight",
+      "kind": "value",
+      "value": 0.0
+    },
+    {
+      "key": "target.lineSpacing",
+      "kind": "value",
+      "value": 0.0
+    },
+    {
+      "key": "target.paragraphSpacing",
+      "kind": "value",
+      "value": 0.0
+    },
+    {
+      "key": "target.paragraphSpacingBefore",
+      "kind": "value",
+      "value": 0.0
+    },
+    {
+      "key": "target.tabLocations",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "target.tabAlignments",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "target.defaultTabInterval",
+      "kind": "value",
+      "value": 0.0
+    },
+    {
+      "key": "target.lineBreakMode",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "target.lineBreakStrategy",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "target.hyphenationFactor",
+      "kind": "value",
+      "value": 0.125
+    },
+    {
+      "key": "target.usesDefaultHyphenation",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "target.allowsDefaultTighteningForTruncation",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "target.baseWritingDirection",
+      "kind": "value",
+      "value": -1
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "17b90ca5503db6420d423b72a344c8077233877248f5dc62a86041eda1e8d8f4"
+}

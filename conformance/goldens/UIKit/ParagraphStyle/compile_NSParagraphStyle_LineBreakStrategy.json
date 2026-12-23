@@ -1,0 +1,13 @@
+{
+  "probe": "UIKit/ParagraphStyle/compile_NSParagraphStyle_LineBreakStrategy",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "cefd176b16cf525ab65c4ead687e5901da5d7364939b7ab0edad978b0321d5ce"
+}

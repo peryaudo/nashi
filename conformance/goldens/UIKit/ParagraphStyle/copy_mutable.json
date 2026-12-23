@@ -1,0 +1,118 @@
+{
+  "probe": "UIKit/ParagraphStyle/copy_mutable",
+  "records": [
+    {
+      "key": "same",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "equal",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "isMutable",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "copy.alignment",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "copy.firstLineHeadIndent",
+      "kind": "value",
+      "value": 3.0
+    },
+    {
+      "key": "copy.headIndent",
+      "kind": "value",
+      "value": 5.0
+    },
+    {
+      "key": "copy.tailIndent",
+      "kind": "value",
+      "value": -7.0
+    },
+    {
+      "key": "copy.lineHeightMultiple",
+      "kind": "value",
+      "value": 1.5
+    },
+    {
+      "key": "copy.maximumLineHeight",
+      "kind": "value",
+      "value": 40.0
+    },
+    {
+      "key": "copy.minimumLineHeight",
+      "kind": "value",
+      "value": 11.0
+    },
+    {
+      "key": "copy.lineSpacing",
+      "kind": "value",
+      "value": 2.0
+    },
+    {
+      "key": "copy.paragraphSpacing",
+      "kind": "value",
+      "value": 9.0
+    },
+    {
+      "key": "copy.paragraphSpacingBefore",
+      "kind": "value",
+      "value": 4.0
+    },
+    {
+      "key": "copy.tabLocations",
+      "kind": "value",
+      "value": [50.0]
+    },
+    {
+      "key": "copy.tabAlignments",
+      "kind": "value",
+      "value": [1]
+    },
+    {
+      "key": "copy.defaultTabInterval",
+      "kind": "value",
+      "value": 36.0
+    },
+    {
+      "key": "copy.lineBreakMode",
+      "kind": "value",
+      "value": 4
+    },
+    {
+      "key": "copy.lineBreakStrategy",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "copy.hyphenationFactor",
+      "kind": "value",
+      "value": 0.75
+    },
+    {
+      "key": "copy.usesDefaultHyphenation",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "copy.allowsDefaultTighteningForTruncation",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "copy.baseWritingDirection",
+      "kind": "value",
+      "value": 1
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "73bd0ab7f1e1fa0ed324d80311e0295998230386cdf16f99b36c146c061e2650"
+}

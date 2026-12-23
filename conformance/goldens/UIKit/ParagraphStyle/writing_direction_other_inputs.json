@@ -1,0 +1,108 @@
+{
+  "probe": "UIKit/ParagraphStyle/writing_direction_other_inputs",
+  "records": [
+    {
+      "key": "input.",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "input.zz",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "input.qqq",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "input.he-IL",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "input.en_US",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "input.ar_SA",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "input.az-Arab",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "input.az-Latn",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "input.pa-Arab",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "input.pa-Guru",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "input.en-Arab",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "input.ar-Latn",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "input.AR",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "input.He",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "input.iw",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "input.ji",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "input.in",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "input.sh",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "input.ckb",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "input.syr",
+      "kind": "value",
+      "value": 1
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "5117fbac0ecfc5c3bcbbc4c82c58b3bc6bb2a0ea1da903b78659f63890562f1d"
+}

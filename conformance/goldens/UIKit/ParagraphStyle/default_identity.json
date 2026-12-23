@@ -1,0 +1,28 @@
+{
+  "probe": "UIKit/ParagraphStyle/default_identity",
+  "records": [
+    {
+      "key": "sameObject",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "isMutableClass",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "isExactClass",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "defaultAfterEditingCopy",
+      "kind": "value",
+      "value": 0.0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "4d485cda9d92743bfa590a6b0653178ed6a54df5469bff943ad6f01b7a1cabc4"
+}

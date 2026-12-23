@@ -1,0 +1,28 @@
+{
+  "probe": "UIKit/ParagraphStyle/add_tab_stop_to_empty",
+  "records": [
+    {
+      "key": "one.locations",
+      "kind": "value",
+      "value": [70.0]
+    },
+    {
+      "key": "one.alignments",
+      "kind": "value",
+      "value": [0]
+    },
+    {
+      "key": "four.locations",
+      "kind": "value",
+      "value": [10.0, 70.0, 70.0, 70.0]
+    },
+    {
+      "key": "four.alignments",
+      "kind": "value",
+      "value": [2, 0, 1, 0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "bced1ae410afb98964e1e05e286680affd87e3e519b4ccbfad195894242282dc"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "UIKit/ParagraphStyle/writing_direction_nil",
+  "records": [
+    {
+      "key": "nil",
+      "kind": "value",
+      "value": 0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "5018faa114805a0608e8efc01f23300ffa70417a32a3872cb7ef1db82d8e0b6c"
+}

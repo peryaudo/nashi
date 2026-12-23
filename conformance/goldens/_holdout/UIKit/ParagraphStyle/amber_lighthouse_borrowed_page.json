@@ -1,0 +1,113 @@
+{
+  "probe": "UIKit/ParagraphStyle/amber_lighthouse_borrowed_page",
+  "records": [
+    {
+      "key": "edited.alignment",
+      "kind": "value",
+      "value": 4
+    },
+    {
+      "key": "edited.firstLineHeadIndent",
+      "kind": "value",
+      "value": 0.0
+    },
+    {
+      "key": "edited.headIndent",
+      "kind": "value",
+      "value": 0.0
+    },
+    {
+      "key": "edited.tailIndent",
+      "kind": "value",
+      "value": 0.0
+    },
+    {
+      "key": "edited.lineHeightMultiple",
+      "kind": "value",
+      "value": 0.0
+    },
+    {
+      "key": "edited.maximumLineHeight",
+      "kind": "value",
+      "value": 0.0
+    },
+    {
+      "key": "edited.minimumLineHeight",
+      "kind": "value",
+      "value": 0.0
+    },
+    {
+      "key": "edited.lineSpacing",
+      "kind": "value",
+      "value": 0.0
+    },
+    {
+      "key": "edited.paragraphSpacing",
+      "kind": "value",
+      "value": 0.0
+    },
+    {
+      "key": "edited.paragraphSpacingBefore",
+      "kind": "value",
+      "value": 19.0
+    },
+    {
+      "key": "edited.tabLocations",
+      "kind": "value",
+      "value": [28.0, 56.0, 84.0, 112.0, 140.0, 168.0, 196.0, 224.0, 252.0, 280.0, 308.0, 336.0]
+    },
+    {
+      "key": "edited.tabAlignments",
+      "kind": "value",
+      "value": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+    },
+    {
+      "key": "edited.defaultTabInterval",
+      "kind": "value",
+      "value": 0.0
+    },
+    {
+      "key": "edited.lineBreakMode",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "edited.lineBreakStrategy",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "edited.hyphenationFactor",
+      "kind": "value",
+      "value": 0.0
+    },
+    {
+      "key": "edited.usesDefaultHyphenation",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "edited.allowsDefaultTighteningForTruncation",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "edited.baseWritingDirection",
+      "kind": "value",
+      "value": -1
+    },
+    {
+      "key": "default.spacingBefore",
+      "kind": "value",
+      "value": 0.0
+    },
+    {
+      "key": "default.mode",
+      "kind": "value",
+      "value": 0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "aba1bf64b669e97a50a5b575284934c7fd0c98ad8ac3dff04b1ffcd9f6644004"
+}

@@ -1,0 +1,28 @@
+{
+  "probe": "UIKit/ParagraphStyle/add_tab_stop_to_default",
+  "records": [
+    {
+      "key": "middle.locations",
+      "kind": "value",
+      "value": [28.0, 42.0, 56.0, 84.0, 112.0, 140.0, 168.0, 196.0, 224.0, 252.0, 280.0, 308.0, 336.0]
+    },
+    {
+      "key": "middle.alignments",
+      "kind": "value",
+      "value": [0, 2, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+    },
+    {
+      "key": "ends.locations",
+      "kind": "value",
+      "value": [5.0, 28.0, 42.0, 56.0, 84.0, 112.0, 140.0, 168.0, 196.0, 224.0, 252.0, 280.0, 308.0, 336.0, 1000.0]
+    },
+    {
+      "key": "ends.alignments",
+      "kind": "value",
+      "value": [1, 0, 2, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "5a7ab2c3cc2def39f8170f45e5c64dd352520c9155cb92ed6871ab06e6e6dc0d"
+}

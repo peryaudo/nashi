@@ -1,0 +1,28 @@
+{
+  "probe": "UIKit/ParagraphStyle/raw_values_NSWritingDirection",
+  "records": [
+    {
+      "key": "natural",
+      "kind": "value",
+      "value": -1
+    },
+    {
+      "key": "leftToRight",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "rightToLeft",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "fromOne",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e6c18316b937616a5726d272a765ce9f88a660a25c4d7d3e7ebbe26ddf1db438"
+}

@@ -1,0 +1,83 @@
+{
+  "probe": "UIKit/ParagraphStyle/tidal_bakery_foreign_commas",
+  "records": [
+    {
+      "key": "it_IT.period",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "it_IT.comma",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "it_IT.apostrophe",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "ja_JP.period",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "ja_JP.comma",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "ja_JP.apostrophe",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "en_GB.period",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "en_GB.comma",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "en_GB.apostrophe",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "pt_BR.period",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "pt_BR.comma",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "pt_BR.apostrophe",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "de_CH.period",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "de_CH.comma",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "de_CH.apostrophe",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8dbb2d6517b16e071926255bf9b9ee624a622b797e1baf8809d933b1d4dd8d54"
+}

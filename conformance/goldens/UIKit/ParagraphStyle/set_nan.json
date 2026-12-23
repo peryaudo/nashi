@@ -1,0 +1,63 @@
+{
+  "probe": "UIKit/ParagraphStyle/set_nan",
+  "records": [
+    {
+      "key": "firstLineHeadIndent",
+      "kind": "value",
+      "value": "NaN"
+    },
+    {
+      "key": "headIndent",
+      "kind": "value",
+      "value": "NaN"
+    },
+    {
+      "key": "tailIndent",
+      "kind": "value",
+      "value": "NaN"
+    },
+    {
+      "key": "lineHeightMultiple",
+      "kind": "value",
+      "value": "NaN"
+    },
+    {
+      "key": "maximumLineHeight",
+      "kind": "value",
+      "value": "NaN"
+    },
+    {
+      "key": "minimumLineHeight",
+      "kind": "value",
+      "value": "NaN"
+    },
+    {
+      "key": "lineSpacing",
+      "kind": "value",
+      "value": "NaN"
+    },
+    {
+      "key": "paragraphSpacing",
+      "kind": "value",
+      "value": "NaN"
+    },
+    {
+      "key": "paragraphSpacingBefore",
+      "kind": "value",
+      "value": "NaN"
+    },
+    {
+      "key": "defaultTabInterval",
+      "kind": "value",
+      "value": "NaN"
+    },
+    {
+      "key": "hyphenationFactor",
+      "kind": "value",
+      "value": "NaN"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e9d2653d59d342f032e691c01fe95b0da1f21c3797c71c722bf9b3e0554185ad"
+}

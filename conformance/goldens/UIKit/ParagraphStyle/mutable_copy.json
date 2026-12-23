@@ -1,0 +1,128 @@
+{
+  "probe": "UIKit/ParagraphStyle/mutable_copy",
+  "records": [
+    {
+      "key": "same",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "equal",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "mutableCopy.alignment",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "mutableCopy.firstLineHeadIndent",
+      "kind": "value",
+      "value": 3.0
+    },
+    {
+      "key": "mutableCopy.headIndent",
+      "kind": "value",
+      "value": 5.0
+    },
+    {
+      "key": "mutableCopy.tailIndent",
+      "kind": "value",
+      "value": -7.0
+    },
+    {
+      "key": "mutableCopy.lineHeightMultiple",
+      "kind": "value",
+      "value": 1.5
+    },
+    {
+      "key": "mutableCopy.maximumLineHeight",
+      "kind": "value",
+      "value": 40.0
+    },
+    {
+      "key": "mutableCopy.minimumLineHeight",
+      "kind": "value",
+      "value": 11.0
+    },
+    {
+      "key": "mutableCopy.lineSpacing",
+      "kind": "value",
+      "value": 2.0
+    },
+    {
+      "key": "mutableCopy.paragraphSpacing",
+      "kind": "value",
+      "value": 9.0
+    },
+    {
+      "key": "mutableCopy.paragraphSpacingBefore",
+      "kind": "value",
+      "value": 4.0
+    },
+    {
+      "key": "mutableCopy.tabLocations",
+      "kind": "value",
+      "value": [50.0]
+    },
+    {
+      "key": "mutableCopy.tabAlignments",
+      "kind": "value",
+      "value": [1]
+    },
+    {
+      "key": "mutableCopy.defaultTabInterval",
+      "kind": "value",
+      "value": 36.0
+    },
+    {
+      "key": "mutableCopy.lineBreakMode",
+      "kind": "value",
+      "value": 4
+    },
+    {
+      "key": "mutableCopy.lineBreakStrategy",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "mutableCopy.hyphenationFactor",
+      "kind": "value",
+      "value": 0.75
+    },
+    {
+      "key": "mutableCopy.usesDefaultHyphenation",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "mutableCopy.allowsDefaultTighteningForTruncation",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "mutableCopy.baseWritingDirection",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "source.lineSpacing",
+      "kind": "value",
+      "value": 2.0
+    },
+    {
+      "key": "source.tabCount",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "first.lineSpacing",
+      "kind": "value",
+      "value": 50.0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ccefa9f2e965b8c61196862f3eda8fba318dc6ce43a8a1d6df2503052253ac1a"
+}

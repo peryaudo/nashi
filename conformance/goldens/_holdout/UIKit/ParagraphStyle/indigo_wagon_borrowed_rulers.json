@@ -1,0 +1,38 @@
+{
+  "probe": "UIKit/ParagraphStyle/indigo_wagon_borrowed_rulers",
+  "records": [
+    {
+      "key": "immutable.locations",
+      "kind": "value",
+      "value": [28.0, 56.0, 84.0, 112.0, 140.0, 168.0, 196.0, 224.0, 252.0, 280.0, 308.0, 336.0]
+    },
+    {
+      "key": "immutable.alignments",
+      "kind": "value",
+      "value": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+    },
+    {
+      "key": "copy.locations",
+      "kind": "value",
+      "value": [48.0]
+    },
+    {
+      "key": "copy.alignments",
+      "kind": "value",
+      "value": [1]
+    },
+    {
+      "key": "source.locations",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "source.alignments",
+      "kind": "value",
+      "value": []
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "628cf1bc724447b9a73e191abf7f8d3484ce82687558dbf62c6a4048b2314c2b"
+}

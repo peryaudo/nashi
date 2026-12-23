@@ -1,0 +1,18 @@
+{
+  "probe": "UIKit/ParagraphStyle/negative_paragraphSpacing",
+  "records": [
+    {
+      "key": "afterPositive",
+      "kind": "value",
+      "value": -4.5
+    },
+    {
+      "key": "fresh",
+      "kind": "value",
+      "value": -0.25
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "cb5e4c8124274fbad4f4461ddb98a199feedb6eb05d54bbf7037709f259af876"
+}

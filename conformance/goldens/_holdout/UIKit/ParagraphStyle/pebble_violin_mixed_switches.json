@@ -1,0 +1,28 @@
+{
+  "probe": "UIKit/ParagraphStyle/pebble_violin_mixed_switches",
+  "records": [
+    {
+      "key": "intersection",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "difference",
+      "kind": "value",
+      "value": 65534
+    },
+    {
+      "key": "custom",
+      "kind": "value",
+      "value": 261
+    },
+    {
+      "key": "custom.containsPushOut",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "31ae47daada5e5ebc4c0e36ec1fae2452dcb15ca025fb649367f2910dc9bff75"
+}

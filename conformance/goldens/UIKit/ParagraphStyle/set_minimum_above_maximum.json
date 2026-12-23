@@ -1,0 +1,28 @@
+{
+  "probe": "UIKit/ParagraphStyle/set_minimum_above_maximum",
+  "records": [
+    {
+      "key": "first.minimum",
+      "kind": "value",
+      "value": 25.0
+    },
+    {
+      "key": "first.maximum",
+      "kind": "value",
+      "value": 10.0
+    },
+    {
+      "key": "second.minimum",
+      "kind": "value",
+      "value": 25.0
+    },
+    {
+      "key": "second.maximum",
+      "kind": "value",
+      "value": 5.0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "3620583ec437b593260ee8b7e4e1640927e111c883220a9b48f63ef3e6348b59"
+}

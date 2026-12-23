@@ -1,0 +1,38 @@
+{
+  "probe": "UIKit/ParagraphStyle/remove_tab_stop_duplicates",
+  "records": [
+    {
+      "key": "oneOfTwo.locations",
+      "kind": "value",
+      "value": [10.0, 60.0]
+    },
+    {
+      "key": "oneOfTwo.alignments",
+      "kind": "value",
+      "value": [0, 0]
+    },
+    {
+      "key": "noMatch.locations",
+      "kind": "value",
+      "value": [10.0, 60.0]
+    },
+    {
+      "key": "noMatch.alignments",
+      "kind": "value",
+      "value": [0, 0]
+    },
+    {
+      "key": "onEmpty.locations",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "onEmpty.alignments",
+      "kind": "value",
+      "value": []
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "26312d8a3a1eaec67e61b2eee203770e8ea70390fe8a245674723283abb50428"
+}

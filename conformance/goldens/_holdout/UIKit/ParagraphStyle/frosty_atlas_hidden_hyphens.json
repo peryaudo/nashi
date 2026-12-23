@@ -1,0 +1,28 @@
+{
+  "probe": "UIKit/ParagraphStyle/frosty_atlas_hidden_hyphens",
+  "records": [
+    {
+      "key": "untouched",
+      "kind": "value",
+      "value": 0.9
+    },
+    {
+      "key": "stored",
+      "kind": "value",
+      "value": 0.875
+    },
+    {
+      "key": "copy",
+      "kind": "value",
+      "value": 0.875
+    },
+    {
+      "key": "reset",
+      "kind": "value",
+      "value": 0.9
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "6441f96ebdf6c35efca615e3fabadc8d8a6a2ef21bebdfcbe1d6c2ecedd68704"
+}

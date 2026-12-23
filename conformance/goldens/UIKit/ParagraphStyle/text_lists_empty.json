@@ -1,0 +1,28 @@
+{
+  "probe": "UIKit/ParagraphStyle/text_lists_empty",
+  "records": [
+    {
+      "key": "default",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "immutable",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "mutable",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "assignedEmpty",
+      "kind": "value",
+      "value": 0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "97fb162fae6a56ac540fd3598c6fc356bbf5041c5909276852cb668d98e029e6"
+}

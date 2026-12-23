@@ -1,0 +1,18 @@
+{
+  "probe": "UIKit/ParagraphStyle/willow_bridge_extra_marker",
+  "records": [
+    {
+      "key": "added.locations",
+      "kind": "value",
+      "value": [0.0, 28.0, 56.0, 84.0, 112.0, 140.0, 168.0, 196.0, 197.5, 224.0, 252.0, 280.0, 308.0, 336.0, 336.0]
+    },
+    {
+      "key": "added.alignments",
+      "kind": "value",
+      "value": [1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 2]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d326a322d2d36e9c09108c6e45a9465465769f693484691b51c2476a05925b73"
+}

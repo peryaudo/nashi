@@ -1,0 +1,83 @@
+{
+  "probe": "UIKit/ParagraphStyle/lunar_thimble_reading_order",
+  "records": [
+    {
+      "key": "input.ar-EG",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "input.fa_IR",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "input.ur-PK",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "input.yi-US",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "input.en-GB",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "input.ks-Deva",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "input.sd-Arab",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "input.uz-Arab",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "input.ku-Arab",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "input.dv-MV",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "input.ps-AF",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "input.ug-CN",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "input.ff-Adlm",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "input.man-Nkoo",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "input.xx-XX",
+      "kind": "value",
+      "value": 0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "36a8db2e2dca09d6589221eafa3fa1abb07d703030ce696d1f2a18f2096611a2"
+}

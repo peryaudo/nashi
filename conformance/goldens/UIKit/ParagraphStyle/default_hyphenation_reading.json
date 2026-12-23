@@ -1,0 +1,38 @@
+{
+  "probe": "UIKit/ParagraphStyle/default_hyphenation_reading",
+  "records": [
+    {
+      "key": "0.0.off",
+      "kind": "value",
+      "value": 0.0
+    },
+    {
+      "key": "0.0.on",
+      "kind": "value",
+      "value": 0.9
+    },
+    {
+      "key": "0.0.offAgain",
+      "kind": "value",
+      "value": 0.0
+    },
+    {
+      "key": "0.5.off",
+      "kind": "value",
+      "value": 0.5
+    },
+    {
+      "key": "0.5.on",
+      "kind": "value",
+      "value": 0.5
+    },
+    {
+      "key": "0.5.offAgain",
+      "kind": "value",
+      "value": 0.5
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "3662b66cebe3896e20b3d191d0e9037c3bbaf8cd1f6865aca12269c720f9c5b5"
+}

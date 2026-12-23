@@ -1,0 +1,18 @@
+{
+  "probe": "UIKit/ParagraphStyle/negative_minimumLineHeight",
+  "records": [
+    {
+      "key": "afterPositive",
+      "kind": "value",
+      "value": -4.5
+    },
+    {
+      "key": "fresh",
+      "kind": "value",
+      "value": -0.25
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7a62e1b28699d7c19e73bd8e48ff0190452f869de852f3f315216ee5764f6322"
+}

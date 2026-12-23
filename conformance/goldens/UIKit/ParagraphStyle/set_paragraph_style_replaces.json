@@ -1,0 +1,203 @@
+{
+  "probe": "UIKit/ParagraphStyle/set_paragraph_style_replaces",
+  "records": [
+    {
+      "key": "toDefault.alignment",
+      "kind": "value",
+      "value": 4
+    },
+    {
+      "key": "toDefault.firstLineHeadIndent",
+      "kind": "value",
+      "value": 0.0
+    },
+    {
+      "key": "toDefault.headIndent",
+      "kind": "value",
+      "value": 0.0
+    },
+    {
+      "key": "toDefault.tailIndent",
+      "kind": "value",
+      "value": 0.0
+    },
+    {
+      "key": "toDefault.lineHeightMultiple",
+      "kind": "value",
+      "value": 0.0
+    },
+    {
+      "key": "toDefault.maximumLineHeight",
+      "kind": "value",
+      "value": 0.0
+    },
+    {
+      "key": "toDefault.minimumLineHeight",
+      "kind": "value",
+      "value": 0.0
+    },
+    {
+      "key": "toDefault.lineSpacing",
+      "kind": "value",
+      "value": 0.0
+    },
+    {
+      "key": "toDefault.paragraphSpacing",
+      "kind": "value",
+      "value": 0.0
+    },
+    {
+      "key": "toDefault.paragraphSpacingBefore",
+      "kind": "value",
+      "value": 0.0
+    },
+    {
+      "key": "toDefault.tabLocations",
+      "kind": "value",
+      "value": [28.0, 56.0, 84.0, 112.0, 140.0, 168.0, 196.0, 224.0, 252.0, 280.0, 308.0, 336.0]
+    },
+    {
+      "key": "toDefault.tabAlignments",
+      "kind": "value",
+      "value": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+    },
+    {
+      "key": "toDefault.defaultTabInterval",
+      "kind": "value",
+      "value": 0.0
+    },
+    {
+      "key": "toDefault.lineBreakMode",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "toDefault.lineBreakStrategy",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "toDefault.hyphenationFactor",
+      "kind": "value",
+      "value": 0.0
+    },
+    {
+      "key": "toDefault.usesDefaultHyphenation",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "toDefault.allowsDefaultTighteningForTruncation",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "toDefault.baseWritingDirection",
+      "kind": "value",
+      "value": -1
+    },
+    {
+      "key": "equalsDefault",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "toStyled.alignment",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "toStyled.firstLineHeadIndent",
+      "kind": "value",
+      "value": 3.0
+    },
+    {
+      "key": "toStyled.headIndent",
+      "kind": "value",
+      "value": 5.0
+    },
+    {
+      "key": "toStyled.tailIndent",
+      "kind": "value",
+      "value": -7.0
+    },
+    {
+      "key": "toStyled.lineHeightMultiple",
+      "kind": "value",
+      "value": 1.5
+    },
+    {
+      "key": "toStyled.maximumLineHeight",
+      "kind": "value",
+      "value": 40.0
+    },
+    {
+      "key": "toStyled.minimumLineHeight",
+      "kind": "value",
+      "value": 11.0
+    },
+    {
+      "key": "toStyled.lineSpacing",
+      "kind": "value",
+      "value": 2.0
+    },
+    {
+      "key": "toStyled.paragraphSpacing",
+      "kind": "value",
+      "value": 9.0
+    },
+    {
+      "key": "toStyled.paragraphSpacingBefore",
+      "kind": "value",
+      "value": 4.0
+    },
+    {
+      "key": "toStyled.tabLocations",
+      "kind": "value",
+      "value": [50.0]
+    },
+    {
+      "key": "toStyled.tabAlignments",
+      "kind": "value",
+      "value": [1]
+    },
+    {
+      "key": "toStyled.defaultTabInterval",
+      "kind": "value",
+      "value": 36.0
+    },
+    {
+      "key": "toStyled.lineBreakMode",
+      "kind": "value",
+      "value": 4
+    },
+    {
+      "key": "toStyled.lineBreakStrategy",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "toStyled.hyphenationFactor",
+      "kind": "value",
+      "value": 0.75
+    },
+    {
+      "key": "toStyled.usesDefaultHyphenation",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "toStyled.allowsDefaultTighteningForTruncation",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "toStyled.baseWritingDirection",
+      "kind": "value",
+      "value": 1
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "69daccb916026b7b397b5fa5c71e14139a4fd8aa92e0d0647c6f7af9c21ac52c"
+}

@@ -1,0 +1,38 @@
+{
+  "probe": "UIKit/ParagraphStyle/hazel_compass_fresh_stakes",
+  "records": [
+    {
+      "key": "alignment",
+      "kind": "value",
+      "value": 3
+    },
+    {
+      "key": "location",
+      "kind": "value",
+      "value": 512.75
+    },
+    {
+      "key": "optionCount",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "u.alignment",
+      "kind": "value",
+      "value": 4
+    },
+    {
+      "key": "equal",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "copyEqual",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7d29e9fb67a6091d19ae001a777d6e0ccd8027798d3bdca7b3e0914714994505"
+}

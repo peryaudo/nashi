@@ -1,0 +1,23 @@
+{
+  "probe": "UIKit/ParagraphStyle/secure_coding_support",
+  "records": [
+    {
+      "key": "style",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "mutable",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "tab",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1ef9a833a389494585310d2b78ba0196416eee89ec4ebcd22b05a14c5b58e091"
+}

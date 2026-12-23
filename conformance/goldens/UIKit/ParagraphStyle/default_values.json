@@ -1,0 +1,103 @@
+{
+  "probe": "UIKit/ParagraphStyle/default_values",
+  "records": [
+    {
+      "key": "default.alignment",
+      "kind": "value",
+      "value": 4
+    },
+    {
+      "key": "default.firstLineHeadIndent",
+      "kind": "value",
+      "value": 0.0
+    },
+    {
+      "key": "default.headIndent",
+      "kind": "value",
+      "value": 0.0
+    },
+    {
+      "key": "default.tailIndent",
+      "kind": "value",
+      "value": 0.0
+    },
+    {
+      "key": "default.lineHeightMultiple",
+      "kind": "value",
+      "value": 0.0
+    },
+    {
+      "key": "default.maximumLineHeight",
+      "kind": "value",
+      "value": 0.0
+    },
+    {
+      "key": "default.minimumLineHeight",
+      "kind": "value",
+      "value": 0.0
+    },
+    {
+      "key": "default.lineSpacing",
+      "kind": "value",
+      "value": 0.0
+    },
+    {
+      "key": "default.paragraphSpacing",
+      "kind": "value",
+      "value": 0.0
+    },
+    {
+      "key": "default.paragraphSpacingBefore",
+      "kind": "value",
+      "value": 0.0
+    },
+    {
+      "key": "default.tabLocations",
+      "kind": "value",
+      "value": [28.0, 56.0, 84.0, 112.0, 140.0, 168.0, 196.0, 224.0, 252.0, 280.0, 308.0, 336.0]
+    },
+    {
+      "key": "default.tabAlignments",
+      "kind": "value",
+      "value": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+    },
+    {
+      "key": "default.defaultTabInterval",
+      "kind": "value",
+      "value": 0.0
+    },
+    {
+      "key": "default.lineBreakMode",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "default.lineBreakStrategy",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "default.hyphenationFactor",
+      "kind": "value",
+      "value": 0.0
+    },
+    {
+      "key": "default.usesDefaultHyphenation",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "default.allowsDefaultTighteningForTruncation",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "default.baseWritingDirection",
+      "kind": "value",
+      "value": -1
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "09b58309377e3316d1c08dad7fd41edcb3d945b42f98dcd03e8ae5c9356fe7d3"
+}

@@ -1,0 +1,38 @@
+{
+  "probe": "UIKit/ParagraphStyle/column_terminators_current_locale",
+  "records": [
+    {
+      "key": "nil.period",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "nil.comma",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "nil.arabicDecimal",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "nil.tab",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "nil.newline",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "nil.digit",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "62864078227f2576470bccb5f3748cbca5539b7d7a5d2ca16d8ecd053cebcf00"
+}

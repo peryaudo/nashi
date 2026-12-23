@@ -1,0 +1,18 @@
+{
+  "probe": "UIKit/ParagraphStyle/tab_stops_equal_locations",
+  "records": [
+    {
+      "key": "assigned.locations",
+      "kind": "value",
+      "value": [40.0, 10.0, 40.0, 40.0, 40.0]
+    },
+    {
+      "key": "assigned.alignments",
+      "kind": "value",
+      "value": [2, 0, 0, 2, 1]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "62701a32ab0c1d8b369e93eecca3a75782afbe61ed0d04da9c08e43e18ab5878"
+}

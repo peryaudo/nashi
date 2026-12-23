@@ -1,0 +1,118 @@
+{
+  "probe": "UIKit/ParagraphStyle/set_paragraph_style_self",
+  "records": [
+    {
+      "key": "self.alignment",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "self.firstLineHeadIndent",
+      "kind": "value",
+      "value": 3.0
+    },
+    {
+      "key": "self.headIndent",
+      "kind": "value",
+      "value": 5.0
+    },
+    {
+      "key": "self.tailIndent",
+      "kind": "value",
+      "value": -7.0
+    },
+    {
+      "key": "self.lineHeightMultiple",
+      "kind": "value",
+      "value": 1.5
+    },
+    {
+      "key": "self.maximumLineHeight",
+      "kind": "value",
+      "value": 40.0
+    },
+    {
+      "key": "self.minimumLineHeight",
+      "kind": "value",
+      "value": 11.0
+    },
+    {
+      "key": "self.lineSpacing",
+      "kind": "value",
+      "value": 2.0
+    },
+    {
+      "key": "self.paragraphSpacing",
+      "kind": "value",
+      "value": 9.0
+    },
+    {
+      "key": "self.paragraphSpacingBefore",
+      "kind": "value",
+      "value": 4.0
+    },
+    {
+      "key": "self.tabLocations",
+      "kind": "value",
+      "value": [50.0]
+    },
+    {
+      "key": "self.tabAlignments",
+      "kind": "value",
+      "value": [1]
+    },
+    {
+      "key": "self.defaultTabInterval",
+      "kind": "value",
+      "value": 36.0
+    },
+    {
+      "key": "self.lineBreakMode",
+      "kind": "value",
+      "value": 4
+    },
+    {
+      "key": "self.lineBreakStrategy",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "self.hyphenationFactor",
+      "kind": "value",
+      "value": 0.75
+    },
+    {
+      "key": "self.usesDefaultHyphenation",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "self.allowsDefaultTighteningForTruncation",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "self.baseWritingDirection",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "target.headIndent",
+      "kind": "value",
+      "value": 5.0
+    },
+    {
+      "key": "target.tabLocations",
+      "kind": "value",
+      "value": [50.0]
+    },
+    {
+      "key": "source.paragraphSpacing",
+      "kind": "value",
+      "value": 9.0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "bb7d4840a8044e28db7594e4c1a87995bcf9dd9f570ec685473c24dadec0c222"
+}

@@ -1,0 +1,18 @@
+{
+  "probe": "UIKit/ParagraphStyle/hyphenationFactor_above_one",
+  "records": [
+    {
+      "key": "one",
+      "kind": "value",
+      "value": 1.0
+    },
+    {
+      "key": "above",
+      "kind": "value",
+      "value": 2.5
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e1fec26331bee0487fcd35537615e9e6c696126312c06a8531d1a594f0f3f3b6"
+}

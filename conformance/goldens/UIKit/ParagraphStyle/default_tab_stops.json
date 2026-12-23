@@ -1,0 +1,41 @@
+{
+  "probe": "UIKit/ParagraphStyle/default_tab_stops",
+  "records": [
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 12
+    },
+    {
+      "key": "locations",
+      "kind": "value",
+      "value": [28.0, 56.0, 84.0, 112.0, 140.0, 168.0, 196.0, 224.0, 252.0, 280.0, 308.0, 336.0]
+    },
+    {
+      "key": "alignments",
+      "kind": "value",
+      "value": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+    },
+    {
+      "key": "optionKeys",
+      "kind": "value",
+      "value": [
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        []
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "6a33f0a27e1796dfacd9b268d9db666f9e04905be472fa1c6916bf107d027c1d"
+}

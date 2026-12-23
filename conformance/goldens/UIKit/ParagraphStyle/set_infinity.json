@@ -1,0 +1,63 @@
+{
+  "probe": "UIKit/ParagraphStyle/set_infinity",
+  "records": [
+    {
+      "key": "firstLineHeadIndent",
+      "kind": "value",
+      "value": "+Infinity"
+    },
+    {
+      "key": "headIndent",
+      "kind": "value",
+      "value": "+Infinity"
+    },
+    {
+      "key": "tailIndent",
+      "kind": "value",
+      "value": "+Infinity"
+    },
+    {
+      "key": "lineHeightMultiple",
+      "kind": "value",
+      "value": "+Infinity"
+    },
+    {
+      "key": "maximumLineHeight",
+      "kind": "value",
+      "value": "+Infinity"
+    },
+    {
+      "key": "minimumLineHeight",
+      "kind": "value",
+      "value": "+Infinity"
+    },
+    {
+      "key": "lineSpacing",
+      "kind": "value",
+      "value": "+Infinity"
+    },
+    {
+      "key": "paragraphSpacing",
+      "kind": "value",
+      "value": "+Infinity"
+    },
+    {
+      "key": "paragraphSpacingBefore",
+      "kind": "value",
+      "value": "+Infinity"
+    },
+    {
+      "key": "defaultTabInterval",
+      "kind": "value",
+      "value": "+Infinity"
+    },
+    {
+      "key": "hyphenationFactor",
+      "kind": "value",
+      "value": "+Infinity"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e4c945dddf44614d26fb8219531f2ff0804f2e95cfadee0123f9efecaf213295"
+}

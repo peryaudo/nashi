@@ -1,0 +1,33 @@
+{
+  "probe": "UIKit/ParagraphStyle/mossy_anchor_matching_posts",
+  "records": [
+    {
+      "key": "sameSet",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "sameSetHash",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "differentSet",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "member",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "outsider",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "eb522d3adc2e4d2e822ec05bdfa641b6f19e60e9f35da948b92b3105e024d7af"
+}
