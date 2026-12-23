@@ -124,4 +124,7 @@ func probe_CoreText_Truncation_justify_factor_nan(_ r: Recorder) {
 
     let line = makeLine("one two", biz20)
     justify("nan", line, CGFloat.nan, 120)
+    do {
+        justify("word", makeLine("abcd", biz20), CGFloat.nan, 120)
+    }
 }

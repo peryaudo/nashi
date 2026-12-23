@@ -127,4 +127,14 @@ func probe_CoreText_Truncation_middle_uneven_widths(_ r: Recorder) {
     for room in [8, 18, 30, 45, 60, 80] {
         cut("room\(room)", line, measured(token) + Double(room), .middle, token)
     }
+    do {
+        for text in ["Wiiii", "iiiiW"] {
+            let line = makeLine(text, lib16)
+            describe(line, text + ".source")
+            for width in [8.0, 20, 28] {
+                cut("\(text).noToken\(Int(width))", line, width, .middle, nil)
+                cut("\(text).token\(Int(width))", line, measured(token) + width, .middle, token)
+            }
+        }
+    }
 }

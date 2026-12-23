@@ -127,4 +127,19 @@ func probe_CoreText_Truncation_source_already_truncated(_ r: Recorder) {
     cut("twice.start", once, 45, .start, token)
     cut("twice.end", once, 45, .end, token)
     cut("asToken", makeLine("klmnopqrst", biz20), 140, .end, once)
+    do {
+        let line = makeLine("abcdefghij", biz20)
+        let spaced = makeLine("Hello   ", biz20)
+        var sources: [(String, CTLine)] = []
+        for (name, type) in types {
+            if let made = cut("noToken." + name, line, 70, type, nil) { sources.append(("noToken." + name, made)) }
+        }
+        if let trimmed = cut("trimmed", spaced, 50, .end, token) { sources.append(("trimmed", trimmed)) }
+        for (name, source) in sources {
+            for (typeName, type) in types {
+                cut("\(name).again.\(typeName)", source, 45, type, token)
+            }
+            justify(name + ".spread", source, 1, measured(source) + 30)
+        }
+    }
 }

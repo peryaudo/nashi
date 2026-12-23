@@ -140,4 +140,10 @@ func probe_CoreText_Truncation_unit_composed(_ r: Recorder) {
             }
         }
     }
+    do {
+        let line = makeLine("a\u{304B}\u{309A}be\u{301}fg", biz20)
+        for width in [30, 40, 50, 60] {
+            cut("noToken.start\(width)", line, Double(width), .start, nil)
+        }
+    }
 }

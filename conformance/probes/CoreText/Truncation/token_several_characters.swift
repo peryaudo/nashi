@@ -131,4 +131,25 @@ func probe_CoreText_Truncation_token_several_characters(_ r: Recorder) {
         cut(name + ".spaced", line, 65, type, spaced)
         cut(name + ".spacedNarrow", line, measured(spaced) - 1, type, spaced)
     }
+    do {
+        func offsets(_ result: CTLine?, _ key: String, _ count: Int) {
+            guard let line = result else { return }
+            var primary: [Double] = []
+            var secondary: [Double] = []
+            for index in 0...count {
+                var second: CGFloat = 0
+                primary.append(Double(CTLineGetOffsetForStringIndex(line, index, &second)))
+                secondary.append(Double(second))
+            }
+            numbers(key + ".offsets", primary)
+            numbers(key + ".secondary", secondary)
+        }
+
+        for (name, type) in types {
+            let short = makeLine("\u{3042}\u{3044}\u{3046}\u{3048}\u{304A}", biz20)
+            offsets(cut(name + ".longer3", short, 95, type, makeLine("...", biz20)), name + ".longer3", 5)
+            let long = makeLine("\u{3042}\u{3044}\u{3046}\u{3048}\u{304A}\u{304B}", biz20)
+            offsets(cut(name + ".longer5", long, 111, type, makeLine(".....", biz20)), name + ".longer5", 6)
+        }
+    }
 }

@@ -127,4 +127,18 @@ func probe_CoreText_Truncation_justify_space_kinds(_ r: Recorder) {
         describe(line, name + ".source")
         justify(name, line, 1, measured(line) + 60)
     }
+    do {
+        for (name, text) in [("two", "ab  cd ef"), ("three", "ab   cd ef")] {
+            let line = makeLine(text, biz20)
+            describe(line, name + ".run.source")
+            for change in [-20, -3, 3, 8, 60] {
+                justify("\(name).run\(change)", line, 1, measured(line) + Double(change))
+            }
+        }
+        for (name, text) in [("tab", "ab\tcd ef"), ("trailingIdeographic", "ab cd\u{3000}"), ("trailingNoBreak", "ab cd\u{A0}"), ("spacesLineFeed", "ab cd  \n")] {
+            let line = makeLine(text, biz20)
+            describe(line, name + ".source")
+            justify(name, line, 1, measured(line) + 60)
+        }
+    }
 }

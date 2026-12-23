@@ -131,4 +131,11 @@ func probe_CoreText_Truncation_kerning_end(_ r: Recorder) {
         around("alone\(count)", line, measured(kept) + measured(token), .end, token)
         around("paired\(count)", line, pairedSum + measured(token), .end, token)
     }
+    do {
+        let line = makeLine("AVAVAVAV", lib16)
+        for count in [2, 3, 5] {
+            let width = measured(makeLine(String("AVAVAVAV".suffix(count)), lib16))
+            cut("noToken.start\(count)", line, width + 0.01, .start, nil)
+        }
+    }
 }

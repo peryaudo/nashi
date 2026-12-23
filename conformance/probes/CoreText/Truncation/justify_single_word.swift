@@ -124,4 +124,9 @@ func probe_CoreText_Truncation_justify_single_word(_ r: Recorder) {
     describe(line, "source")
     justify("little", line, 1, measured(line) + 3)
     justify("much", line, 1, measured(line) * 3)
+    do {
+        for less in [1, 3] {
+            justify("squeeze\(less)", line, 1, measured(line) - Double(less))
+        }
+    }
 }

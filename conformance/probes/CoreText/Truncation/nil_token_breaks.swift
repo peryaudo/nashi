@@ -134,4 +134,26 @@ func probe_CoreText_Truncation_nil_token_breaks(_ r: Recorder) {
             cut(name + ".small", line, 0.01, type, nil)
         }
     }
+    do {
+        func offsets(_ result: CTLine?, _ key: String, _ count: Int) {
+            guard let line = result else { return }
+            var primary: [Double] = []
+            var secondary: [Double] = []
+            for index in 0...count {
+                var second: CGFloat = 0
+                primary.append(Double(CTLineGetOffsetForStringIndex(line, index, &second)))
+                secondary.append(Double(second))
+            }
+            numbers(key + ".offsets", primary)
+            numbers(key + ".secondary", secondary)
+        }
+
+        let line = makeLine("abcdefgh", biz20)
+        for width in [50, 60, 70] {
+            offsets(cut("startMany\(width)", line, Double(width), .start, nil), "startMany\(width)", 8)
+        }
+        for (name, type) in types {
+            offsets(CTLineCreateTruncatedLine(line, 30, type, nil), name + ".at", 8)
+        }
+    }
 }

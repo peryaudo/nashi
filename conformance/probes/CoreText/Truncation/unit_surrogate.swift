@@ -128,4 +128,10 @@ func probe_CoreText_Truncation_unit_surrogate(_ r: Recorder) {
         cut("end\(room)", line, measured(token) + Double(room), .end, token)
         cut("start\(room)", line, measured(token) + Double(room), .start, token)
     }
+    do {
+        let line = makeLine("ab\u{2000B}\u{2000B}cd", biz20)
+        for width in [20, 40, 60] {
+            cut("noToken.start\(width)", line, Double(width), .start, nil)
+        }
+    }
 }

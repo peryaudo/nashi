@@ -127,4 +127,23 @@ func probe_CoreText_Truncation_end_spaces_before_token(_ r: Recorder) {
         let sum = measured(makeLine(kept, biz20)) + measured(token)
         around(name, line, sum, .end, token)
     }
+    do {
+        for (kind, space) in [("space", " "), ("ideographic", "\u{3000}"), ("noBreak", "\u{A0}"), ("lineFeed", "\n")] {
+            let text = "abcd" + space + "efgh"
+            let line = makeLine(text, biz20)
+            describe(line, kind + ".source")
+            let head = measured(makeLine("abcd" + space, biz20))
+            let tail = measured(makeLine(space + "efgh", biz20))
+            for (tokenName, used) in [("token", Optional(token)), ("noToken", Optional<CTLine>.none)] {
+                let extra = used == nil ? 0 : measured(token)
+                let prefix = kind + "." + tokenName
+                cut(prefix + ".end", line, head + extra + 0.01, .end, used)
+                cut(prefix + ".start", line, tail + extra + 0.01, .start, used)
+                cut(prefix + ".middleHead", line, 2 * head + extra + 0.01, .middle, used)
+                if tail != head {
+                    cut(prefix + ".middleTail", line, 2 * tail + extra + 0.01, .middle, used)
+                }
+            }
+        }
+    }
 }

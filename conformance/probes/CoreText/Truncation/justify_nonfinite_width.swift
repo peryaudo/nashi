@@ -125,4 +125,9 @@ func probe_CoreText_Truncation_justify_nonfinite_width(_ r: Recorder) {
     let line = makeLine("ab cd", biz20)
     justify("nan", line, 1, Double.nan)
     justify("infinite", line, 1, Double.infinity)
+    do {
+        let word = makeLine("abcd", biz20)
+        justify("word.infinite", word, 1, Double.infinity)
+        justify("word.nan", word, 1, Double.nan)
+    }
 }

@@ -128,4 +128,25 @@ func probe_CoreText_Truncation_token_empty_line(_ r: Recorder) {
     for (name, type) in types {
         cut(name, line, 45, type, empty)
     }
+    do {
+        func offsets(_ result: CTLine?, _ key: String, _ count: Int) {
+            guard let line = result else { return }
+            var primary: [Double] = []
+            var secondary: [Double] = []
+            for index in 0...count {
+                var second: CGFloat = 0
+                primary.append(Double(CTLineGetOffsetForStringIndex(line, index, &second)))
+                secondary.append(Double(second))
+            }
+            numbers(key + ".offsets", primary)
+            numbers(key + ".secondary", secondary)
+        }
+
+        let line = makeLine("abcdefgh", biz20)
+        let empty = makeLine("", biz20)
+        for (name, type) in types {
+            offsets(CTLineCreateTruncatedLine(line, 45, type, empty), name + ".empty", 8)
+            offsets(cut(name + ".nil", line, 45, type, nil), name + ".nil", 8)
+        }
+    }
 }

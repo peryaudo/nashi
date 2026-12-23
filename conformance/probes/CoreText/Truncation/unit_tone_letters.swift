@@ -132,4 +132,12 @@ func probe_CoreText_Truncation_unit_tone_letters(_ r: Recorder) {
             cut("start\(room)", line, measured(token) + Double(room), .start, token)
         }
     }
+    do {
+        let line = makeLine("xy\u{2E5}\u{2E9}zw", biz20)
+        for width in [30, 40, 50] {
+            if Double(width) < measured(line) {
+                cut("noToken.start\(width)", line, Double(width), .start, nil)
+            }
+        }
+    }
 }

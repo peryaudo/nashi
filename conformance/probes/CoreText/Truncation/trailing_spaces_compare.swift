@@ -131,4 +131,14 @@ func probe_CoreText_Truncation_trailing_spaces_compare(_ r: Recorder) {
     }
     cut("start.between", line, (width + bare) / 2, .start, token)
     cut("middle.between", line, (width + bare) / 2, .middle, token)
+    do {
+        let line = makeLine("abcdefgh   ", biz20)
+        describe(line, "visibleWide.source")
+        for (name, type) in [("start", CTLineTruncationType.start), ("middle", CTLineTruncationType.middle)] {
+            for width in [55.0, 79.99] {
+                cut("visibleWide.\(name)\(Int(width))", line, width, type, token)
+                cut("visibleWide.noToken.\(name)\(Int(width))", line, width, type, nil)
+            }
+        }
+    }
 }

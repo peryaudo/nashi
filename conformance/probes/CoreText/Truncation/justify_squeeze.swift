@@ -137,4 +137,17 @@ func probe_CoreText_Truncation_justify_squeeze(_ r: Recorder) {
             justify("factor." + name, line, factor, measured(line) - 20)
         }
     }
+    do {
+        guard let biz20 = checkedFont("BIZUDGothic-Regular", 20), let biz40 = checkedFont("BIZUDGothic-Regular", 40) else { return }
+        let line = makeLine("ab cd ef gh", biz20)
+        let factors: [(String, CGFloat)] = [("quarter", 0.25), ("almost", 0.99)]
+        for (name, factor) in factors {
+            justify("factor." + name, line, factor, measured(line) - 20)
+        }
+        let large = makeLine("ab cd ef", biz40)
+        describe(large, "large.source")
+        for change in [-60, -20, -5, 20, 50, 80, 200] {
+            justify("large\(change)", large, 1, measured(large) + Double(change))
+        }
+    }
 }

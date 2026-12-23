@@ -32,7 +32,7 @@ func probe_CoreText_Truncation_source_justified(_ r: Recorder) {
         }
         #endif
     }
-    for file in ["BIZUDGothic-Regular"] {
+    for file in ["BIZUDGothic-Regular", "BIZUDGothic-Bold"] {
         guard let url = fontURL(file) else {
             r.record("testFontAvailable", false)
             return
@@ -128,4 +128,11 @@ func probe_CoreText_Truncation_source_justified(_ r: Recorder) {
     cut("start", spread, 75, .start, token)
     guard let wideToken = justify("token", makeLine(". .", biz20), 1, 50) else { return }
     cut("justifiedToken", line, 75, .end, wideToken)
+    do {
+        guard let bold20 = checkedFont("BIZUDGothic-Bold", 20) else { return }
+        let line = makeLine("ab cd ef gh", biz20)
+        guard let mixed = cut("twoFonts", line, 75, .end, makeLine("\u{2026}", bold20)) else { return }
+        justify("twoFonts.wide", mixed, 1, measured(mixed) + 40)
+        justify("twoFonts.narrow", mixed, 1, measured(mixed) - 3)
+    }
 }

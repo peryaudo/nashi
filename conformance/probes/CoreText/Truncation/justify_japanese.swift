@@ -137,4 +137,11 @@ func probe_CoreText_Truncation_justify_japanese(_ r: Recorder) {
         justify("mixed.little", line, 1, measured(line) + 8)
         justify("mixed.much", line, 1, measured(line) + 120)
     }
+    do {
+        guard let biz20 = checkedFont("BIZUDGothic-Regular", 20) else { return }
+        let line = makeLine("\u{65E5}\u{672C}\u{8A9E}\u{306E}\u{6587}\u{7AE0}", biz20)
+        for less in [1, 3] {
+            justify("squeeze\(less)", line, 1, measured(line) - Double(less))
+        }
+    }
 }

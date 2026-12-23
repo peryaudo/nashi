@@ -7,8 +7,8 @@ bounds, its string range and the test fonts' registration are in [LineMeasure.md
 carets, hit test, bounds with options and pen offset used here to look into a result are in
 [LinePositions.md](LinePositions.md).
 
-State of this memo (2026-12-23): the oracle has answered the public probes; see "Answers of the oracle". Probe names
-there are public probes of this area.
+State of this memo (2026-12-23): the oracle has answered the public probes as first written; see "Answers of the oracle"
+and, for the inputs added since, "Added after the answers above". Probe names there are public probes of this area.
 
 ## Sources
 
@@ -186,21 +186,31 @@ Public probes of `conformance/probes/CoreText/Truncation/`, by point.
 | J7, J8, J9 | justify_squeeze, justify_kerned_and_joined, justify_result_queries |
 | R1 | type_raw_values |
 
+## Added after the answers above, not yet answered
+
+These inputs were added to the probes named; the oracle has not answered them.
+
+| Inputs | Probes |
+|---|---|
+| `start` without a token keeping five to seven characters; offsets and secondary offsets at every index of lines cut without a token or with an empty one | nil_token_breaks, token_empty_line |
+| `start` without a token keeping a surrogate pair, a composed character, a joined glyph, kerned pairs | unit_surrogate, unit_composed, unit_tone_letters, kerning_end |
+| `start` and `middle` on a line with trailing spaces whose visible part is too wide | trailing_spaces_compare |
+| U+0020, U+3000, U+00A0 and a line feed beside a cut, each type, with and without a token | end_spaces_before_token |
+| `middle` where only one of the first and last characters fits its half | middle_uneven_widths |
+| A token of more characters than it replaces | token_several_characters |
+| Cutting and justifying a line made without a token or one that only lost its trailing spaces | source_already_truncated |
+| Squeezing a line without spaces by 1 and 3 | justify_japanese, justify_single_word |
+| Two and three spaces in a row; a tab; trailing U+3000 and U+00A0; spaces before a final line feed | justify_space_kinds |
+| Size 40; squeezing factors 0.25 and 0.99 | justify_squeeze |
+| A source of two fonts | source_justified |
+| Infinite and NaN width and a NaN factor without spaces | justify_nonfinite_width, justify_factor_nan |
+
 ## Not probed
 
-Trapping unless said otherwise:
-- `CTLineCreateTruncatedLine`: trailing white space with `start` or `middle`; white space other than U+0020 at a
-  cut, and spaces left out at a cut without a token; `middle` without a token and nothing kept in front; `start`
-  without a token keeping characters of several indexes or with kerning; a truncation type other than the three;
-  cutting again a line made without a token or one that only lost its trailing spaces. Settled by those inputs.
-- The offsets of a line truncated without a token at the indexes the removed characters had, and of a `start`
-  one at any index after its first. The indexes of a token with more characters than it replaces.
-- `start` without a token keeping five or more characters follows the sharing rule of two to four (not trapped).
-- `CTLineCreateJustifiedLine`: squeezing without spaces within what the letter gaps give; two spaces in a row
-  when squeezing or below their first limit; tabs and other white space; trailing white space other than spaces
-  or a line feed; more than one font; NaN or infinite room without spaces.
-- The limits of J4 and J7 are recorded at sizes 16 and 20 only and taken as proportional to the size (not
-  trapped); a factor strictly between 0 and 1 while squeezing is recorded at 0.5 only (nil, not trapped).
+- `CTLineCreateTruncatedLine`: a truncation type other than the three; white space other than U+0020, U+3000,
+  U+00A0 and line breaks beside a cut.
+- `CTLineCreateJustifiedLine`: other white space.
+- The limits of J4 and J7 are answered at sizes 16 and 20 only and taken as proportional to the size.
 - Hanging punctuation and language extents of a truncated or justified line.
 - A frame line whose width holds kerning with the next line.
 
