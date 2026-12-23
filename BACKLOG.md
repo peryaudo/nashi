@@ -61,7 +61,6 @@ line is gone. A completed milestone is one line under "Completed milestones". Ot
 
 ## M9 Auto Layout, behind M8 (ADR-0251, ADR-0297)
 
-- [ ] baseline UIKit/LayoutConstraints -- `NSLayoutConstraint`, its nested types, the layout anchors, `UILayoutGuide`, `UILayoutPriority` and the members of `UIView` for constraints are transcribed, and a memo with at most a hundred and twenty public probes records what the simulator does: the attributes and defaults of constraints made by the initializer and by anchors, activation and the view that receives each constraint, and the frames of all views after layout for satisfiable sets with one solution, with inequalities, priorities, multipliers, safe area and margins, hugging and compression by a view of the probe's own that overrides `intrinsicContentSize`. No probe depends on a font, and ambiguous or contradictory sets are left to a later area.
 
 ## M10 Later milestones, behind the first app's first screen (ADR-0278)
 
