@@ -30,9 +30,29 @@
       "key": "word.pen",
       "kind": "geometry",
       "value": [0.0, 0.0, 45.0, 75.0, 150.0, 150.0]
+    },
+    {
+      "key": "word.nonfiniteFactor",
+      "kind": "value",
+      "value": ["nan", 150.0, 0.0]
+    },
+    {
+      "key": "word.nanWidth",
+      "kind": "value",
+      "value": ["nan", "nan", "nan"]
+    },
+    {
+      "key": "word.infiniteWidth",
+      "kind": "value",
+      "value": ["nan", "inf", "inf"]
+    },
+    {
+      "key": "word.negativeInfiniteWidth",
+      "kind": "value",
+      "value": [0.0, 0.0, 0.0]
     }
   ],
   "schema": 1,
   "screenshots": [],
-  "source_sha256": "46e001ac2c6dc201f1aa554d1d3f937842c77d5dad514bdaeeaddbb6c54a190c"
+  "source_sha256": "6fcb23add449aa35cdf877647a8bc71790ba8c2d514cef3dd0232e6a9113177d"
 }

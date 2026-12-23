@@ -30,9 +30,24 @@
       "key": "word.hits",
       "kind": "value",
       "value": [0, 0, 0, 1, 1, 1, 1, 1, 1, 2, 2, 5, 5]
+    },
+    {
+      "key": "word.nonfiniteX",
+      "kind": "value",
+      "value": [5, 5, 0]
+    },
+    {
+      "key": "word.nanY",
+      "kind": "value",
+      "value": [0, 1, 5]
+    },
+    {
+      "key": "word.infiniteY",
+      "kind": "value",
+      "value": [0, 1, 5]
     }
   ],
   "schema": 1,
   "screenshots": [],
-  "source_sha256": "1091378a52c4a0b0129da6c948b8f6f579779d3ff19a5dd24f475b3294ab61b3"
+  "source_sha256": "b83c6b4f956ed44c29e68ec0403fdee855d1e7204d5f632380f75b39ee8730df"
 }

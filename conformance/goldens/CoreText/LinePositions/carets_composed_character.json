@@ -152,9 +152,467 @@
       "key": "selector.offsets",
       "kind": "geometry",
       "value": [0.0, 20.0, 20.0, 40.0]
+    },
+    {
+      "key": "softInside.metrics",
+      "kind": "geometry",
+      "value": [14.484375, 3.390625, 0.523438]
+    },
+    {
+      "key": "softInside.glyphs",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "softInside.measure",
+      "kind": "text",
+      "value": {
+        "height": 18.398438,
+        "lines": [
+          {
+            "height": 18.398438,
+            "range": [0, 3],
+            "width": 17.796875
+          }
+        ],
+        "width": 17.796875
+      }
+    },
+    {
+      "key": "softInside.count",
+      "kind": "value",
+      "value": 4
+    },
+    {
+      "key": "softInside.calls",
+      "kind": "value",
+      "value": [
+        [0, 1],
+        [1, 0],
+        [2, 1],
+        [2, 0]
+      ]
+    },
+    {
+      "key": "softInside.stopOnEntry",
+      "kind": "value",
+      "value": [false, false, false, false]
+    },
+    {
+      "key": "softInside.offsets",
+      "kind": "geometry",
+      "value": [0.0, 8.898438, 8.898438, 17.796875]
+    },
+    {
+      "key": "softStart.metrics",
+      "kind": "geometry",
+      "value": [14.484375, 3.390625, 0.523438]
+    },
+    {
+      "key": "softStart.glyphs",
+      "kind": "value",
+      "value": 3
+    },
+    {
+      "key": "softStart.measure",
+      "kind": "text",
+      "value": {
+        "height": 18.398438,
+        "lines": [
+          {
+            "height": 18.398438,
+            "range": [0, 3],
+            "width": 17.796875
+          }
+        ],
+        "width": 17.796875
+      }
+    },
+    {
+      "key": "softStart.count",
+      "kind": "value",
+      "value": 6
+    },
+    {
+      "key": "softStart.calls",
+      "kind": "value",
+      "value": [
+        [0, 1],
+        [0, 0],
+        [1, 1],
+        [1, 0],
+        [2, 1],
+        [2, 0]
+      ]
+    },
+    {
+      "key": "softStart.stopOnEntry",
+      "kind": "value",
+      "value": [false, false, false, false, false, false]
+    },
+    {
+      "key": "softStart.offsets",
+      "kind": "geometry",
+      "value": [0.0, 0.0, 0.0, 8.898438, 8.898438, 17.796875]
+    },
+    {
+      "key": "zeroInside.metrics",
+      "kind": "geometry",
+      "value": [14.484375, 3.390625, 0.523438]
+    },
+    {
+      "key": "zeroInside.glyphs",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "zeroInside.measure",
+      "kind": "text",
+      "value": {
+        "height": 18.398438,
+        "lines": [
+          {
+            "height": 18.398438,
+            "range": [0, 3],
+            "width": 17.796875
+          }
+        ],
+        "width": 17.796875
+      }
+    },
+    {
+      "key": "zeroInside.count",
+      "kind": "value",
+      "value": 4
+    },
+    {
+      "key": "zeroInside.calls",
+      "kind": "value",
+      "value": [
+        [0, 1],
+        [1, 0],
+        [2, 1],
+        [2, 0]
+      ]
+    },
+    {
+      "key": "zeroInside.stopOnEntry",
+      "kind": "value",
+      "value": [false, false, false, false]
+    },
+    {
+      "key": "zeroInside.offsets",
+      "kind": "geometry",
+      "value": [0.0, 8.898438, 8.898438, 17.796875]
+    },
+    {
+      "key": "zeroStart.metrics",
+      "kind": "geometry",
+      "value": [14.484375, 3.390625, 0.523438]
+    },
+    {
+      "key": "zeroStart.glyphs",
+      "kind": "value",
+      "value": 3
+    },
+    {
+      "key": "zeroStart.measure",
+      "kind": "text",
+      "value": {
+        "height": 18.398438,
+        "lines": [
+          {
+            "height": 18.398438,
+            "range": [0, 3],
+            "width": 17.796875
+          }
+        ],
+        "width": 17.796875
+      }
+    },
+    {
+      "key": "zeroStart.count",
+      "kind": "value",
+      "value": 6
+    },
+    {
+      "key": "zeroStart.calls",
+      "kind": "value",
+      "value": [
+        [0, 1],
+        [0, 0],
+        [1, 1],
+        [1, 0],
+        [2, 1],
+        [2, 0]
+      ]
+    },
+    {
+      "key": "zeroStart.stopOnEntry",
+      "kind": "value",
+      "value": [false, false, false, false, false, false]
+    },
+    {
+      "key": "zeroStart.offsets",
+      "kind": "geometry",
+      "value": [0.0, 0.0, 0.0, 8.898438, 8.898438, 17.796875]
+    },
+    {
+      "key": "joinerInside.metrics",
+      "kind": "geometry",
+      "value": [14.484375, 3.390625, 0.523438]
+    },
+    {
+      "key": "joinerInside.glyphs",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "joinerInside.measure",
+      "kind": "text",
+      "value": {
+        "height": 18.398438,
+        "lines": [
+          {
+            "height": 18.398438,
+            "range": [0, 3],
+            "width": 17.796875
+          }
+        ],
+        "width": 17.796875
+      }
+    },
+    {
+      "key": "joinerInside.count",
+      "kind": "value",
+      "value": 4
+    },
+    {
+      "key": "joinerInside.calls",
+      "kind": "value",
+      "value": [
+        [0, 1],
+        [1, 0],
+        [2, 1],
+        [2, 0]
+      ]
+    },
+    {
+      "key": "joinerInside.stopOnEntry",
+      "kind": "value",
+      "value": [false, false, false, false]
+    },
+    {
+      "key": "joinerInside.offsets",
+      "kind": "geometry",
+      "value": [0.0, 8.898438, 8.898438, 17.796875]
+    },
+    {
+      "key": "joinerStart.metrics",
+      "kind": "geometry",
+      "value": [14.484375, 3.390625, 0.523438]
+    },
+    {
+      "key": "joinerStart.glyphs",
+      "kind": "value",
+      "value": 3
+    },
+    {
+      "key": "joinerStart.measure",
+      "kind": "text",
+      "value": {
+        "height": 18.398438,
+        "lines": [
+          {
+            "height": 18.398438,
+            "range": [0, 3],
+            "width": 17.796875
+          }
+        ],
+        "width": 17.796875
+      }
+    },
+    {
+      "key": "joinerStart.count",
+      "kind": "value",
+      "value": 6
+    },
+    {
+      "key": "joinerStart.calls",
+      "kind": "value",
+      "value": [
+        [0, 1],
+        [0, 0],
+        [1, 1],
+        [1, 0],
+        [2, 1],
+        [2, 0]
+      ]
+    },
+    {
+      "key": "joinerStart.stopOnEntry",
+      "kind": "value",
+      "value": [false, false, false, false, false, false]
+    },
+    {
+      "key": "joinerStart.offsets",
+      "kind": "geometry",
+      "value": [0.0, 0.0, 0.0, 8.898438, 8.898438, 17.796875]
+    },
+    {
+      "key": "markInside.metrics",
+      "kind": "geometry",
+      "value": [14.484375, 3.390625, 0.523438]
+    },
+    {
+      "key": "markInside.glyphs",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "markInside.measure",
+      "kind": "text",
+      "value": {
+        "height": 18.398438,
+        "lines": [
+          {
+            "height": 18.398438,
+            "range": [0, 3],
+            "width": 17.796875
+          }
+        ],
+        "width": 17.796875
+      }
+    },
+    {
+      "key": "markInside.count",
+      "kind": "value",
+      "value": 4
+    },
+    {
+      "key": "markInside.calls",
+      "kind": "value",
+      "value": [
+        [0, 1],
+        [1, 0],
+        [2, 1],
+        [2, 0]
+      ]
+    },
+    {
+      "key": "markInside.stopOnEntry",
+      "kind": "value",
+      "value": [false, false, false, false]
+    },
+    {
+      "key": "markInside.offsets",
+      "kind": "geometry",
+      "value": [0.0, 8.898438, 8.898438, 17.796875]
+    },
+    {
+      "key": "markStart.metrics",
+      "kind": "geometry",
+      "value": [14.484375, 3.390625, 0.523438]
+    },
+    {
+      "key": "markStart.glyphs",
+      "kind": "value",
+      "value": 3
+    },
+    {
+      "key": "markStart.measure",
+      "kind": "text",
+      "value": {
+        "height": 18.398438,
+        "lines": [
+          {
+            "height": 18.398438,
+            "range": [0, 3],
+            "width": 17.796875
+          }
+        ],
+        "width": 17.796875
+      }
+    },
+    {
+      "key": "markStart.count",
+      "kind": "value",
+      "value": 6
+    },
+    {
+      "key": "markStart.calls",
+      "kind": "value",
+      "value": [
+        [0, 1],
+        [0, 0],
+        [1, 1],
+        [1, 0],
+        [2, 1],
+        [2, 0]
+      ]
+    },
+    {
+      "key": "markStart.stopOnEntry",
+      "kind": "value",
+      "value": [false, false, false, false, false, false]
+    },
+    {
+      "key": "markStart.offsets",
+      "kind": "geometry",
+      "value": [0.0, 0.0, 0.0, 8.898438, 8.898438, 17.796875]
+    },
+    {
+      "key": "softKana.metrics",
+      "kind": "geometry",
+      "value": [17.597656, 2.402344, 0.0]
+    },
+    {
+      "key": "softKana.glyphs",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "softKana.measure",
+      "kind": "text",
+      "value": {
+        "height": 20.0,
+        "lines": [
+          {
+            "height": 20.0,
+            "range": [0, 3],
+            "width": 40.0
+          }
+        ],
+        "width": 40.0
+      }
+    },
+    {
+      "key": "softKana.count",
+      "kind": "value",
+      "value": 4
+    },
+    {
+      "key": "softKana.calls",
+      "kind": "value",
+      "value": [
+        [0, 1],
+        [1, 0],
+        [2, 1],
+        [2, 0]
+      ]
+    },
+    {
+      "key": "softKana.stopOnEntry",
+      "kind": "value",
+      "value": [false, false, false, false]
+    },
+    {
+      "key": "softKana.offsets",
+      "kind": "geometry",
+      "value": [0.0, 20.0, 20.0, 40.0]
     }
   ],
   "schema": 1,
   "screenshots": [],
-  "source_sha256": "7c871d13987dcab11f62298af62047d0898866fa499f7e8fb7e35873f58ab896"
+  "source_sha256": "3bedd00715e25cd2239e92c6020557cf3233455bdcf1a5d3c1d70e7cf22bfafc"
 }
