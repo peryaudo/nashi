@@ -1,0 +1,98 @@
+{
+  "probe": "UIKit/UIBarButtonItem/base_item_defaults",
+  "records": [
+    {
+      "key": "title",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "setTitle:",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "image",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "setImage:",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "landscapeImagePhone",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "setLandscapeImagePhone:",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "largeContentSizeImage",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "setLargeContentSizeImage:",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "imageInsets",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "setImageInsets:",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "landscapeImagePhoneInsets",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "setLandscapeImagePhoneInsets:",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "largeContentSizeImageInsets",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "setLargeContentSizeImageInsets:",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "isEnabled",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "setEnabled:",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "tag",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "setTag:",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7f3eec58ecde3bba47abf417036826b31b051801c30d211705aa7bcf0e65fed7"
+}

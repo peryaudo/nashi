@@ -1,0 +1,28 @@
+{
+  "probe": "UIKit/UIBarButtonItem/image_slots_and_insets_readback",
+  "records": [
+    {
+      "key": "same",
+      "kind": "value",
+      "value": [true, true, true]
+    },
+    {
+      "key": "insets",
+      "kind": "value",
+      "value": [1.0, 2.0, 3.0, 4.0]
+    },
+    {
+      "key": "landscape",
+      "kind": "value",
+      "value": [-5.0, 0.25, 7.0, -8.0]
+    },
+    {
+      "key": "large",
+      "kind": "value",
+      "value": [9.0, 10.0, 11.0, 12.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "349fd35df5ff7880780497488501bd1301a04d8053368d3967021d25f9378b34"
+}

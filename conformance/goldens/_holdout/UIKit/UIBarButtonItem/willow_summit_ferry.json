@@ -1,0 +1,53 @@
+{
+  "probe": "UIKit/UIBarButtonItem/willow_summit_ferry",
+  "records": [
+    {
+      "key": "base.tag",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "base.setEnabled:",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "base.title",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "base.setLandscapeImagePhone:",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "fresh.words",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "fresh.pictures",
+      "kind": "value",
+      "value": [false, false, false]
+    },
+    {
+      "key": "fresh.flags",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "fresh.number",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "toggled",
+      "kind": "value",
+      "value": [true, false, true, false, false]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "350223347f543f1b425c4e4e3f9a886083e97f676fa771ade56d65ddfa35a3ff"
+}
