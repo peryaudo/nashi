@@ -40,7 +40,10 @@ internal struct LineAttributes: Equatable {
 
 // Attributes that change what Core Text lays out or draws and that nothing here does.
 private let unimplementedKeys: Set<String> = [
-    "NSParagraphStyle", "NSWritingDirection", "NSAttachment", "CTLanguage", "CTRunDelegate",
+    "NSParagraphStyle", "NSWritingDirection", "NSAttachment", "NSLanguage", "CTLanguage", "CTRunDelegate",
+    "CTVerticalForms", "CTHorizontalInVerticalForms", "NSGlyphInfo", "CTGlyphInfo", "CTCharacterShape",
+    "CTRubyAnnotation", "CTBaselineClass", "CTBaselineInfo", "CTBaselineReferenceInfo", "CTBackgroundColor",
+    "CTAdaptiveImageProvider",
 ]
 
 /// The attributes of every UTF-16 unit of `text`.
@@ -134,7 +137,7 @@ internal struct LineGlyph {
     let units: CGFloat
     let scale: CGFloat
     /// The points that kern or tracking add to the advance.
-    let spacing: CGFloat
+    var spacing: CGFloat
     /// What pair kerning added to the advance, in font units.
     let adjustment: CGFloat
     /// The shaper's offset in font units.
@@ -193,6 +196,62 @@ private func features(_ text: String, _ attributes: [LineAttributes]) -> [Shapin
     }
 }
 
+/// The text with Helvetica's "fi" ligature, which the substitute face holds as one character and
+/// forms under no feature, and the unit of `text` that each unit of the result stands at.
+private func ligatured(_ text: String, _ attributes: [LineAttributes]) -> (String, [Int]) {
+    let units = Array(text.utf16)
+    var result: [UInt16] = []
+    var places: [Int] = []
+    var index = 0
+    while index < units.count {
+        let asked = attributes[index]
+        // Tracking and a ligature setting of 0 leave the two apart, as they do any ligature.
+        let joins = index + 1 < units.count && units[index] == 0x66 && units[index + 1] == 0x69
+            && attributes[index + 1] == asked
+            && asked.ligatures.map({ $0 > 0 }) ?? ((asked.tracking ?? 0) == 0)
+        result.append(joins ? 0xFB01 : units[index])
+        places.append(index)
+        index += joins ? 2 : 1
+    }
+    return (String(decoding: result, as: UTF16.self), places)
+}
+
+/// Gives each glyph the points that kern and tracking add behind it. They follow a cluster's last
+/// glyph; where the characters of a cluster ask for different amounts, each stretch of them has
+/// its own behind its glyph.
+private func space(_ glyphs: inout [LineGlyph], _ text: String, _ attributes: [LineAttributes], member: String) {
+    // The units of the text that have a glyph or are part of one.
+    var ends = Set(glyphs.map { $0.cluster })
+    var units: [Int: UnicodeScalar] = [:]
+    var index = 0
+    for scalar in text.unicodeScalars {
+        if !Character(scalar).isLineSeparator { units[index] = scalar }
+        index += scalar.utf16.count
+    }
+    ends.insert(index)
+    let starts = ends.sorted()
+    var place = 0
+    while place < glyphs.count {
+        let cluster = glyphs[place].cluster
+        var last = place
+        while last + 1 < glyphs.count, glyphs[last + 1].cluster == cluster { last += 1 }
+        let next = starts.first { $0 > cluster } ?? index
+        let characters = (cluster..<next).filter { units[$0] != nil }
+        let spacings = characters.map { attributes[$0].spacing }
+        if let spacing = spacings.first, spacings.allSatisfy({ $0 == spacing }) {
+            glyphs[last].spacing = spacing
+        } else if !spacings.isEmpty {
+            // Which glyph a character has is known only where each has one.
+            guard spacings.count == last - place + 1 else { nashiUnimplemented(member) }
+            for (offset, spacing) in spacings.enumerated()
+            where offset == spacings.count - 1 || spacings[offset + 1] != spacing {
+                glyphs[place + offset].spacing = spacing
+            }
+        }
+        place = last + 1
+    }
+}
+
 /// The glyphs of a line's text in the order of its characters, shaped as one wherever the font
 /// stays equal. `attributes` has one element for each UTF-16 unit of `text`; `following` is the
 /// character after the line, which the last glyph keeps its kerning with.
@@ -231,13 +290,6 @@ internal func shapeLine(_ text: String, _ attributes: [LineAttributes],
     }
     var glyphs: [LineGlyph] = []
     var start = 0
-    var spaced: Set<Int> = []
-    var characterStarts: Set<Int> = []
-    var at = 0
-    for character in text {
-        characterStarts.insert(at)
-        at += character.utf16.count
-    }
     for (place, segment) in segments.enumerated() {
         guard let runs = segment.font.runs(segment.text) else { nashiUnimplemented(member) }
         // What follows is context for the last face's run only, as far as the same face draws it.
@@ -248,18 +300,22 @@ internal func shapeLine(_ text: String, _ attributes: [LineAttributes],
             let length = run.text.utf16.count
             let asked = (start..<start + length).map { attributes[indexes[min($0, indexes.count - 1)]] }
             let scale = segment.font.size / CGFloat(run.face.units)
-            for shaped in run.face.shape(run.text, following: joins ? next?.text ?? "" : "",
-                                         features: features(run.text, asked), member: member) {
-                let cluster = indexes[start + shaped.cluster]
-                let takesSpacing = characterStarts.contains(cluster) && spaced.insert(cluster).inserted
+            // The text as shaped, and where each of its units lies in the run.
+            var text = run.text
+            var places = Array(0..<length)
+            if segment.font.isHelvetica { (text, places) = ligatured(run.text, asked) }
+            let settings = features(text, places.map { asked[$0] })
+            for shaped in run.face.shape(text, following: joins ? next?.text ?? "" : "",
+                                         features: settings, member: member) {
                 glyphs.append(LineGlyph(
-                    cluster: cluster, glyph: shaped.glyph, face: run.face, units: shaped.advance, scale: scale,
-                    spacing: takesSpacing ? attributes[cluster].spacing : 0,
-                    adjustment: shaped.adjustment, offset: shaped.offset))
+                    cluster: indexes[start + places[shaped.cluster]], glyph: shaped.glyph, face: run.face,
+                    units: shaped.advance, scale: scale, spacing: 0, adjustment: shaped.adjustment,
+                    offset: shaped.offset))
             }
             start += length
         }
     }
+    space(&glyphs, text, attributes, member: member)
     for separator in separators {
         let glyph = LineGlyph(cluster: separator, glyph: 0, face: nil, units: 0, scale: 0,
                               spacing: attributes[separator].spacing, adjustment: 0, offset: .zero)

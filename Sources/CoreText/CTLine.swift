@@ -78,7 +78,8 @@ public class CTLine: Hashable {
     /// character before it.
     internal let visibleWidth: CGFloat
     /// The width a wrapped line is fitted by: without its trailing spaces, but with the kerning
-    /// that the last glyph has with the first of them, and with the last character's tracking.
+    /// that the last glyph has with the first of them, and with the tracking that every character
+    /// before them has.
     internal let fittingWidth: CGFloat
     internal let trailing: CGFloat
     internal let glyphCount: Int
@@ -94,6 +95,15 @@ public class CTLine: Hashable {
 
     /// The line's metrics as a frame lays it out: those of its fonts, moved by their offsets.
     internal var ascent: CGFloat { metric(CTFontGetAscent) { $0 } }
+    /// The ascent a frame spaces baselines by. A frame gives Helvetica a fifth of its height
+    /// more, which is recorded at 12 points.
+    internal func layoutAscent(member: String) -> CGFloat {
+        metric({ font in
+            guard font.isHelvetica else { return CTFontGetAscent(font) }
+            guard font.size == 12 else { nashiUnimplemented(member) }
+            return CTFontGetAscent(font) + (CTFontGetAscent(font) + CTFontGetDescent(font)) / 5
+        }, shift: { $0 })
+    }
     internal var descent: CGFloat { metric(CTFontGetDescent) { -$0 } }
     internal var leading: CGFloat { metric(CTFontGetLeading) { _ in 0 } }
 
@@ -215,18 +225,26 @@ public class CTLine: Hashable {
         // Removed characters with no glyph before them to join count as one glyph.
         glyphCount = glyphs.count + (visible.first?.character.isRemovedByShaping == true ? 1 : 0)
         let overhang = kept > 0 ? max(0, attributes[visible[kept - 1].at].tracking ?? 0) : 0
+        // A frame lets hang only the tracking that every character before the white space has.
+        let shared = max(0, visible[..<kept].map { attributes[$0.at].tracking ?? 0 }.min() ?? 0)
+        // Of the separators only those at the end of the line are trailing white space.
+        let ending = text.utf16.count - text.reversed().prefix(while: { $0.isLineSeparator })
+            .reduce(0) { $0 + $1.utf16.count }
+        let separators = max(0, penWidth(glyphs.filter { $0.face == nil && $0.cluster >= ending })) * matrix.a
+        let measured: CGFloat
         if kept == visible.count {
             // The line as wrapped, without what separators take.
-            let wrapped = penWidth(glyphs.filter { $0.face != nil }) * matrix.a
-            fittingWidth = wrapped
-            visibleWidth = wrapped - overhang
-            trailing = overhang
+            measured = penWidth(glyphs.filter { $0.face != nil }) * matrix.a
+            fittingWidth = measured - shared
+            trailing = overhang + separators
         } else {
             let space = visible[kept]
+            measured = part(visible[..<kept])
             fittingWidth = part(visible[..<kept], following: (String(space.character), attributes[space.at].font))
-            visibleWidth = part(visible[..<kept]) - overhang
-            trailing = part(visible[kept...], following: after) + overhang
+                - shared
+            trailing = part(visible[kept...], following: after) + overhang + separators
         }
+        visibleWidth = measured - overhang
     }
 
     internal init(of source: CTLine, composition: LineComposition, length: Int, width: CGFloat, trailing: CGFloat) {
@@ -311,9 +329,9 @@ public func CTLineGetTypographicBounds(
         // A font matrix can negate the vertical metrics (U45).
         let sign: CGFloat = primary.0 < 0 ? -1 : 1
         let scale = { (face: FontFace) in sign * font.size / CGFloat(face.units) * font.matrix.d }
-        let ascent = runs.map { $0.face.ascender * scale($0.face) }.max() ?? primary.0
-        let descent = runs.map { -$0.face.descender * scale($0.face) }.max() ?? primary.1
-        let leading = runs.map { $0.face.leading * scale($0.face) }.max() ?? primary.2
+        let ascent = runs.map { font.ascender($0.face) * scale($0.face) }.max() ?? primary.0
+        let descent = runs.map { -font.descender($0.face) * scale($0.face) }.max() ?? primary.1
+        let leading = runs.map { font.leading($0.face) * scale($0.face) }.max() ?? primary.2
         let next = (ascent: ascent + segment.shift, descent: descent - segment.shift, leading: leading)
         bounds = bounds.map { (max($0.ascent, next.ascent), max($0.descent, next.descent),
                                max($0.leading, next.leading)) } ?? next

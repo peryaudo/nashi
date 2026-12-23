@@ -131,7 +131,9 @@ internal extension CTLine {
             // kerning, kern and tracking put between them; behind the last it leaves out what kern
             // and tracking add. A separator's advance is all its own.
             let last = glyphs.last.flatMap { $0.face == nil ? nil : $0.spacing } ?? 0
-            let between = glyphs.reduce(0) { $0 + $1.adjustment * $1.scale } + last
+            // What follows a mark, which has no advance, stays behind the caret.
+            let shared = glyphs.last?.units == 0 ? 0 : last
+            let between = glyphs.reduce(0) { $0 + $1.adjustment * $1.scale } + shared
             let start = x
             let width = pen.x - (number == groups.count - 1 ? last : between / 2) - start
             for (place, var unit) in group.enumerated() {

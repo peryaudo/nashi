@@ -43,7 +43,7 @@ public class CTFramesetter: Hashable {
         while location < limit {
             let line = line(&location, limit: limit, width: width, suggesting: suggesting, member: member).line
             // Baselines stand apart by the rounded metrics of the two lines.
-            var baseline = line.ascent.rounded()
+            var baseline = line.layoutAscent(member: member).rounded()
             if let last = lines.last, let above = baselines.last {
                 baseline += above + last.descent.rounded() + last.leading.rounded()
             }

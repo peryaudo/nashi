@@ -17,7 +17,17 @@ public class CTFont: Hashable {
     internal let size: CGFloat
     internal let matrix: CGAffineTransform
     internal let options: FontOptions
+    /// Whether the font stands in for Helvetica, whose vertical metrics and "fi" ligature the
+    /// substitute face takes (docs/spec/CoreText/StringAttributes.md O5).
+    internal let isHelvetica: Bool
     internal var scale: CGFloat { size / CGFloat(face.units) }
+    // Helvetica's vertical metrics are recorded in 2048ths of the size.
+    private func helvetica(_ units: CGFloat, _ face: FontFace) -> CGFloat? {
+        isHelvetica && face === self.face ? units * CGFloat(face.units) / 2048 : nil
+    }
+    internal func ascender(_ face: FontFace) -> CGFloat { helvetica(1577, face) ?? face.ascender }
+    internal func descender(_ face: FontFace) -> CGFloat { helvetica(-471, face) ?? face.descender }
+    internal func leading(_ face: FontFace) -> CGFloat { helvetica(0, face) ?? face.leading }
     internal var hasIdentityMatrix: Bool { matrix == .identity }
     // Widths go by the matrix's a and vertical metrics by its d, both observed positive (LineDrawing U31).
     internal var isUpright: Bool { matrix.b == 0 && matrix.c == 0 }
@@ -50,8 +60,9 @@ public class CTFont: Hashable {
     }
 
     internal init(face: FontFace, size: CGFloat, matrix: CGAffineTransform, isSystem: Bool = false,
-                  options: FontOptions = FontOptions()) {
+                  options: FontOptions = FontOptions(), isHelvetica: Bool = false) {
         self.options = options
+        self.isHelvetica = isHelvetica
         self.face = face
         self.isSystem = isSystem
         self.size = size
@@ -59,7 +70,8 @@ public class CTFont: Hashable {
     }
 
     public static func == (lhs: CTFont, rhs: CTFont) -> Bool {
-        lhs.isSystem == rhs.isSystem && lhs.face.postScript == rhs.face.postScript && lhs.size == rhs.size && lhs.matrix == rhs.matrix && lhs.options == rhs.options
+        lhs.isSystem == rhs.isSystem && lhs.isHelvetica == rhs.isHelvetica && lhs.face.postScript == rhs.face.postScript
+            && lhs.size == rhs.size && lhs.matrix == rhs.matrix && lhs.options == rhs.options
     }
 
     public func hash(into hasher: inout Hasher) {
@@ -100,7 +112,8 @@ public func CTFontCreateWithName(
     let transform = fontMatrix(matrix?.pointee ?? .identity, "CTFontCreateWithName(_:_:_:)")
     let face = fontRegistry.lookup(name)
     return CTFont(face: face ?? SystemFontFaces.regular, size: size > 0 ? size : 12,
-                  matrix: transform, isSystem: face == nil)
+                  matrix: transform, isSystem: face == nil,
+                  isHelvetica: face == nil && name.lowercased() == "helvetica")
 }
 
 // Glyph paths show that the matrix's translation does not move them (LineDrawing U10).
@@ -118,17 +131,17 @@ public func CTFontGetSize(_ font: CTFont) -> CGFloat { font.size }
 public func CTFontGetAscent(_ font: CTFont) -> CGFloat {
     if font.options.isVertical { return font.verticalHalfWidth("CTFontGetAscent(_:)") }
     let scale = font.metricScale("CTFontGetAscent(_:)")
-    return font.face.ascender * scale
+    return font.ascender(font.face) * scale
 }
 public func CTFontGetDescent(_ font: CTFont) -> CGFloat {
     if font.options.isVertical { return font.verticalHalfWidth("CTFontGetDescent(_:)") }
     let scale = font.metricScale("CTFontGetDescent(_:)")
-    return -font.face.descender * scale
+    return -font.descender(font.face) * scale
 }
 public func CTFontGetLeading(_ font: CTFont) -> CGFloat {
     if font.options.isVertical && font.hasIdentityMatrix { return 0 }
     let scale = font.metricScale("CTFontGetLeading(_:)")
-    return font.face.leading * scale
+    return font.leading(font.face) * scale
 }
 public func CTFontGetUnitsPerEm(_ font: CTFont) -> UInt32 { font.face.units }
 public func CTFontGetCapHeight(_ font: CTFont) -> CGFloat {
@@ -312,7 +325,7 @@ public func CTFontCreateCopyWithAttributes(
     guard transform == .identity else { nashiUnimplemented(member) }
     guard let attributes else {
         return CTFont(face: font.face, size: size > 0 ? size : font.size, matrix: transform,
-                      isSystem: font.isSystem, options: font.options)
+                      isSystem: font.isSystem, options: font.options, isHelvetica: font.isHelvetica)
     }
     // Only another face by name, with or without a size, is established.
     guard font.matrix == .identity, font.options == FontOptions(), attributes.string(kCTFontNameAttribute) != nil,
