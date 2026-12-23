@@ -135,4 +135,15 @@ func probe_CoreText_Truncation_source_justified(_ r: Recorder) {
         justify("twoFonts.wide", mixed, 1, measured(mixed) + 40)
         justify("twoFonts.narrow", mixed, 1, measured(mixed) - 3)
     }
+    do {
+        guard let biz32 = checkedFont("BIZUDGothic-Regular", 32) else { return }
+        let line = makeLine("ab cd ef gh", biz20)
+        let large = makeLine("\u{2026}", biz32)
+        for (name, type) in types {
+            guard let mixed = cut("twoSizes.\(name)", line, 105, type, large) else { continue }
+            for change in [-20, -3, 3, 40, 150] {
+                justify("twoSizes.\(name)\(change)", mixed, 1, measured(mixed) + Double(change))
+            }
+        }
+    }
 }

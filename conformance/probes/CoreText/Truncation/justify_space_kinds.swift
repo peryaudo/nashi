@@ -141,4 +141,12 @@ func probe_CoreText_Truncation_justify_space_kinds(_ r: Recorder) {
             justify(name, line, 1, measured(line) + 60)
         }
     }
+    do {
+        let exact = "abcdefghijklmn\tx"
+        let past = String(repeating: "a", count: 34) + "\tx"
+        for (name, text) in [("exactStop", exact), ("twoTabs", "a\t\tb"), ("pastStops", past), ("trailingTab", "ab\t")] {
+            let line = makeLine(text, biz20)
+            describe(line, "made." + name)
+        }
+    }
 }

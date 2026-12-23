@@ -211,6 +211,21 @@ Public probes of `conformance/probes/CoreText/Truncation/`, by point.
 | J7, J8, J9 | justify_squeeze, justify_kerned_and_joined, justify_result_queries |
 | R1 | type_raw_values |
 
+## Added after the answers above, not yet answered
+
+These inputs were added to the probes named; the oracle has not answered them.
+
+| Inputs | Probes |
+|---|---|
+| "abcdefgh  " cut at 80, then cut again at 45, 60 and 70 | source_already_truncated |
+| `end` and `middle` without a token of lines made by `start` without one, keeping more or fewer glyphs than the indexes before the first | source_already_truncated |
+| Cutting and justifying results whose ends share characters or whose token has characters without carets | source_already_truncated |
+| Offsets of a `middle` result with shared ends and of lines that only lost trailing spaces | trailing_spaces_compare |
+| Justifying a source with fonts of 20 and 32 points | source_justified |
+| Squeezing Japanese lines with spaces past the spaces' first limit | justify_japanese |
+| Lines with a tab at an exact stop, two tabs, a tab past the twelfth stop, a trailing tab | justify_space_kinds |
+| Frames and suggested sizes with those tabs and with tabs where the text wraps | source_frame_line |
+
 ## Not probed
 
 Trapping unless said otherwise:
@@ -226,6 +241,6 @@ Trapping unless said otherwise:
 - `CTLineCreateJustifiedLine`: white space other than the recorded kinds; several of U+3000 or U+00A0 at the
   end; fonts of two sizes; squeezing without spaces between two kana or beside punctuation, and squeezing the
   letter gaps of other than Latin text beside spaces.
-- Tabs in a frame, past the twelfth stop, at a line's end or with the system font.
+- Tabs with the system font.
 - Right-to-left, mixed-direction and complex scripts, and removed characters such as U+00AD: the positional
   functions that look into a result do not cover them on the target.

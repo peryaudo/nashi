@@ -144,4 +144,14 @@ func probe_CoreText_Truncation_justify_japanese(_ r: Recorder) {
             justify("squeeze\(less)", line, 1, measured(line) - Double(less))
         }
     }
+    do {
+        guard let biz20 = checkedFont("BIZUDGothic-Regular", 20) else { return }
+        for (name, text) in [("kanji", "\u{65E5}\u{672C} \u{8A9E}\u{6587} \u{7AE0}\u{66F8}"), ("kana", "\u{3042}\u{3044} \u{3046}\u{3048} \u{304A}\u{304B}"), ("punctuated", "\u{65E5}\u{3002} \u{300C}\u{672C}\u{300D}\u{3001} a\u{8A9E}")] {
+            let line = makeLine(text, biz20)
+            describe(line, name + ".spaced.source")
+            for less in [1, 3, 8, 20] {
+                justify("\(name).spaced\(less)", line, 1, measured(line) - Double(less))
+            }
+        }
+    }
 }

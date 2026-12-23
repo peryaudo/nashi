@@ -142,4 +142,38 @@ func probe_CoreText_Truncation_source_already_truncated(_ r: Recorder) {
             justify(name + ".spread", source, 1, measured(source) + 30)
         }
     }
+    do {
+        let spaced = makeLine("abcdefgh  ", biz20)
+        if let trimmed = cut("twoSpaces", spaced, 80, .end, token) {
+            for width in [45.0, 60, 70] {
+                for (name, type) in types {
+                    cut("twoSpaces.\(name)\(Int(width))", trimmed, width, type, token)
+                }
+            }
+        }
+        let line = makeLine("abcdefghij", biz20)
+        for first in [20.0, 70, 80, 90] {
+            guard let ending = cut("ending\(Int(first))", line, first, .start, nil) else { continue }
+            for width in [10.0, 30, 50] {
+                cut("ending\(Int(first)).end\(Int(width))", ending, width, .end, nil)
+                cut("ending\(Int(first)).middle\(Int(width))", ending, width, .middle, nil)
+            }
+        }
+        let kana = makeLine("\u{3042}\u{3044}\u{3046}\u{3048}\u{304A}", biz20)
+        let longer = makeLine("\u{3042}\u{3044}\u{3046}\u{3048}\u{304A}\u{304B}", biz20)
+        let wide = makeLine("abcdefgh   ", biz20)
+        var sources: [(String, CTLine)] = []
+        if let made = cut("shared", wide, 79.99, .middle, token) { sources.append(("shared", made)) }
+        if let made = cut("sharedNoToken", wide, 79.99, .middle, nil) { sources.append(("sharedNoToken", made)) }
+        for (name, type) in types {
+            if let made = cut("dots3.\(name)", kana, 95, type, makeLine("...", biz20)) { sources.append(("dots3.\(name)", made)) }
+            if let made = cut("dots5.\(name)", longer, 111, type, makeLine(".....", biz20)) { sources.append(("dots5.\(name)", made)) }
+        }
+        for (name, source) in sources {
+            for (typeName, type) in types {
+                cut("\(name).again.\(typeName)", source, 55, type, token)
+            }
+            justify(name + ".spread", source, 1, measured(source) + 30)
+        }
+    }
 }

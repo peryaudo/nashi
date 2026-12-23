@@ -133,4 +133,21 @@ func probe_CoreText_Truncation_source_frame_line(_ r: Recorder) {
     for (name, type) in types {
         cut(name, lines[1], 55, type, token)
     }
+    do {
+        let past = String(repeating: "a", count: 34) + "\tx"
+        let texts: [(String, String, CGFloat)] = [("middle", "ab\tcd\nx\ty", 300), ("exactStop", "abcdefghijklmn\tx", 300), ("twoTabs", "a\t\tb", 300), ("pastStops", past, 500), ("trailingTab", "ab\t\ncd", 300), ("wrapped", "abcd\tefgh\tij", 60)]
+        for (name, text, width) in texts {
+            let string = attributed(text, biz20)
+            let setter = CTFramesetterCreateWithAttributedString(string)
+            let size = CTFramesetterSuggestFrameSizeWithConstraints(setter, CFRangeMake(0, 0), nil, CGSize(width: width, height: 1000), nil)
+            numbers("tabs.\(name).size", [Double(size.width), Double(size.height)])
+            let path = CGPath(rect: CGRect(x: 0, y: 0, width: width, height: 1000), transform: nil)
+            let frame = CTFramesetterCreateFrame(setter, CFRangeMake(0, 0), path, nil)
+            let lines = (CTFrameGetLines(frame) as? [CTLine]) ?? []
+            r.record("tabs.\(name).count", lines.count)
+            for (index, line) in lines.prefix(6).enumerated() {
+                describe(line, "tabs.\(name).line\(index)")
+            }
+        }
+    }
 }

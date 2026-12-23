@@ -141,4 +141,29 @@ func probe_CoreText_Truncation_trailing_spaces_compare(_ r: Recorder) {
             }
         }
     }
+    do {
+        func offsets(_ result: CTLine?, _ key: String, _ count: Int) {
+            guard let line = result else { return }
+            var primary: [Double] = []
+            var secondary: [Double] = []
+            for index in 0...count {
+                var second: CGFloat = 0
+                primary.append(Double(CTLineGetOffsetForStringIndex(line, index, &second)))
+                secondary.append(Double(second))
+            }
+            numbers(key + ".offsets", primary)
+            numbers(key + ".secondary", secondary)
+        }
+        let long = makeLine("abcdefgh   ", biz20)
+        for width in [55.0, 79.99] {
+            offsets(CTLineCreateTruncatedLine(long, width, .middle, token), "shared.token\(Int(width))", 11)
+            offsets(CTLineCreateTruncatedLine(long, width, .middle, nil), "shared.noToken\(Int(width))", 11)
+        }
+        let hello = makeLine("Hello   ", biz20)
+        let two = makeLine("abcdefgh  ", biz20)
+        for (name, type) in types {
+            offsets(CTLineCreateTruncatedLine(hello, 50, type, token), "lost.hello.\(name)", 8)
+            offsets(CTLineCreateTruncatedLine(two, 80, type, token), "lost.two.\(name)", 10)
+        }
+    }
 }
