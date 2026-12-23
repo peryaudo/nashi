@@ -631,6 +631,7 @@ extension Environment: MountProperty {
     fileprivate var isAppearanceNode = false
     fileprivate var retiresToolbarLast = false
     fileprivate var keepsListConditionalSection = false
+    fileprivate var barButton: BarButton?
     var shapePathInput: (revision: Int, rect: CGRect, path: Path)?
     var environmentInput: EnvironmentValues?
     var environmentOutput: EnvironmentValues?
@@ -915,7 +916,14 @@ private struct TextSpacing {
     }
 }
 
+// What a bar reads to shape a button through the views and modifiers around it.
+private struct BarButton {
+    var isText: Bool
+    var isHidden = false
+}
+
 @MainActor private struct ViewLayout {
+    var barButton: BarButton?
     var count = 0
     var options: [PickerOption] = []
     var isModifierOutput = false
@@ -1505,6 +1513,16 @@ private struct SafeArea {
     }
 
     fileprivate func build(_ view: any View, node: ViewNode, environment: EnvironmentValues, revision: Int) -> ViewLayout {
+        var layout = buildContent(view, node: node, environment: environment, revision: revision)
+        // A view around a single other view is the button that view is.
+        if layout.barButton == nil, node.visited.count == 1 {
+            layout.barButton = node.children[node.visited.first!]?.barButton
+        }
+        node.barButton = layout.barButton
+        return layout
+    }
+
+    private func buildContent(_ view: any View, node: ViewNode, environment: EnvironmentValues, revision: Int) -> ViewLayout {
         node.resetVisits()
         if let container = view as? any ContainerView {
             node.keepsListConditionalSection = isDiscoveringListRows && container is any ListConditionalSection
@@ -2120,7 +2138,9 @@ internal nonisolated struct LayoutModifierView<Content: View>: View, LayoutView,
             return ViewLayout(count: child.count, sizing: { child.size(proposed($0)) },
                               draw: { child.render(in: $0, proposal: proposed($1)) })
         case .hidden:
-            return ViewLayout(count: child.count, options: child.options, sizing: child.size, spacer: child.spacer, zeroSpacingEdges: child.zeroSpacingEdges, textSpacing: child.textSpacing, draw: { rect, proposal in
+            var button = child.barButton
+            button?.isHidden = true
+            return ViewLayout(barButton: button, count: child.count, options: child.options, sizing: child.size, spacer: child.spacer, zeroSpacingEdges: child.zeroSpacingEdges, textSpacing: child.textSpacing, draw: { rect, proposal in
                 HiddenLayout.$active.withValue(true) { child.render(in: rect, proposal: proposal) }
             })
         case let .safe(regions, edges):
@@ -2204,9 +2224,12 @@ internal nonisolated struct LayeredLayoutView<Content: View, Background: View>: 
             var result = stackLayout(decorated, axis: axis, spacing: nil, alignment: .center, environment: environment)
             result.members = decorated
             result.options = decorated.flatMap(\.options)
+            result.barButton = child.barButton
             return result
         }
-        return layered(child, memberIndex: 0)
+        var result = layered(child, memberIndex: 0)
+        result.barButton = child.barButton
+        return result
     }
 }
 
@@ -2621,9 +2644,12 @@ internal nonisolated struct TapLayoutView<Content: View>: View, LayoutView {
             return result
         }
         if isButton {
+            // Only `Button` tints the shapes of its label; a navigation link does not.
+            let button = tintsShapes ? BarButton(isText: Content.self == Text.self) : nil
             if child.count == 0 {
-                return ViewLayout(count: 1, sizing: { _ in .zero }, zeroSpacingEdges: .all)
+                return ViewLayout(barButton: button, count: 1, sizing: { _ in .zero }, zeroSpacingEdges: .all)
             }
+            child.barButton = button
             child.count = 1
         } else if let members = child.members {
             child.members = members.map(wrap)
@@ -3807,13 +3833,13 @@ extension Button: NavigationToolbarButton {}
     let environment: EnvironmentValues
     let revision: Int
 
-    var isButton: Bool { view is any NavigationToolbarButton }
-    var isTextButton: Bool { view is Button<Text> }
+    // Whether the label is evaluated again when it moves into the bar's host.
+    var reevaluatesLabel: Bool { view is any NavigationToolbarButton }
 
     // The text of a button alone in the bar stands 14 points inside the shape behind it, 4 outside
     // the 10 of other buttons (NavigationStack memo, "The shape behind a text button").
     func measure(_ layout: ViewLayout, width: CGFloat, alone: Bool) -> (size: CGSize, capsuleWidth: CGFloat) {
-        let inset: CGFloat = isButton ? (alone && isTextButton ? 14 : 10) : 4
+        let inset: CGFloat = layout.barButton.map { alone && $0.isText ? 14 : 10 } ?? 4
         let size = layout.size(CGSize(width: max(0, width - 32 - 2 * inset), height: 36))
         return (size, max(44, size.width + 2 * inset))
     }
@@ -4983,11 +5009,11 @@ internal nonisolated struct NavigationStackView<Root: View>: View, LayoutView {
                         engine.drawingView = itemView
                         merge(&preferences, layout.render(in: frame))
                         engine.drawingView = oldDrawingView
-                        if layout.count > 0 {
+                        if layout.count > 0 && layout.barButton?.isHidden != true {
                             let capsule = CGRect(x: trailing - capsuleWidth, y: barFrame.minY, width: capsuleWidth, height: 44)
                             buttonSpan = buttonSpan.union(mount.bar.convert(capsule, from: host.window))
                             // The shape is recorded in the light appearance only.
-                            onlyButtons = onlyButtons && item.input.isButton && item.input.environment.colorScheme == .light
+                            onlyButtons = onlyButtons && layout.barButton != nil && item.input.environment.colorScheme == .light
                         }
                     } else {
                         let render = { HiddenLayout.$active.withValue(true) { layout.render(in: frame) } }
@@ -5038,7 +5064,7 @@ internal nonisolated struct NavigationStackView<Root: View>: View, LayoutView {
                     let items = screen.toolbar.map(\.input)
                     engine.enqueueDelivery {
                         let removals = items.reversed().flatMap { $0.node.transferNavigationAppearance() }
-                        for item in items where item.isButton {
+                        for item in items where item.reevaluatesLabel {
                             // Reevaluate the button label when it moves into the bar host.
                             item.node.children[0]?.refreshNavigationContent()
                         }

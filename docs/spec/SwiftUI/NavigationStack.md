@@ -397,6 +397,8 @@ from the bar's edge. Another button's capsule is 10 points wider than its label 
 When every toolbar item of the screen is a `Button`, the target fills one shape, 44 high, over the span of their capsules, with
 (251, 251, 255) in the light appearance. A private view under the items carries the fill; the oracle's trees hold private views of that size.
 A bar with an item that is not a `Button` has no shape.
+A `Button` stays one behind view modifiers, a modifier's body or a view of its own that holds nothing else; a hidden one has no shape and
+leaves the others theirs.
 The rim, the shadow and the dependence on the backdrop belong to the material and are not drawn (PROMPT.md §8, L5).
 
 A probe of the shape around `A`, `toolbar_short_button_drawing`, was discarded after three oracle runs did not agree (ADR-0075).
@@ -443,6 +445,9 @@ recorded and is 107.666667 wide, since the replacement font draws the two texts 
 ### Not probed
 
 - The dark appearance, and a back button that shows a title.
+- The shape around a button behind modifiers or a view of its own, around a hidden button, and around a `NavigationLink` item: the bar's
+  views with `Done` under `disabled(true)`, under `padding()`, under `hidden()` beside a second button, and with a link would settle them.
+  The target shapes no link.
 - The font and width of a bar button's text, and the 14 points on each side of it: the global frames of the label's text and of the shape for
   `Text` labels `Close`, `Allow Push` and `Done` as the only item, on a root screen and in a sheet, beside the widths of those texts at
   regular, medium and semibold weight would settle them.

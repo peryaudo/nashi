@@ -6259,6 +6259,55 @@ final class UIKitNavigationTests: XCTestCase {
                 }
             }
 
+            struct Padded: ViewModifier {
+                func body(content: Content) -> some View { content.padding(4) }
+            }
+
+            struct Wrapped: View {
+                var body: some View { Button(action: {}, label: { Text("Gather") }) }
+            }
+
+            // Buttons behind modifiers, a modifier's body and a view of their own.
+            struct Dressed: View {
+                var body: some View {
+                    NavigationStack {
+                        List { Color.clear.frame(height: 44) }
+                            .navigationTitle(" ")
+                            .toolbar { ToolbarItem {
+                                Button(action: {}, label: { Text("Shelve") }).opacity(1).modifier(Padded())
+                            } }
+                            .toolbar { ToolbarItem { Wrapped().background(Color.clear) } }
+                    }
+                }
+            }
+
+            struct DimmedShelf: View {
+                var body: some View {
+                    Color.clear.sheet(isPresented: .constant(true)) {
+                        NavigationStack {
+                            List { Color.clear.frame(height: 44) }
+                                .navigationTitle(" ")
+                                .toolbar { ToolbarItem { Button(action: {}, label: { Text("Shut") }).disabled(true) } }
+                        }
+                    }
+                }
+            }
+
+            struct Beside: View {
+                var body: some View {
+                    NavigationStack {
+                        List { Color.clear.frame(height: 44) }
+                            .navigationTitle(" ")
+                            .toolbar { ToolbarItem {
+                                HStack {
+                                    Button(action: {}, label: { Text("Shut") })
+                                    Color(UIColor.red).frame(width: 20, height: 20)
+                                }
+                            } }
+                    }
+                }
+            }
+
             struct Bare: View {
                 var body: some View {
                     NavigationStack {
@@ -6294,9 +6343,9 @@ final class UIKitNavigationTests: XCTestCase {
                 precondition(!near(pixel(Double(shape.maxX) + 3, middle), fill))
             }
 
-            @MainActor func verifySheet() {
+            @MainActor func verifySheet<V: View>(_ root: V) {
                 let window = UIWindow(frame: UIScreen.main.bounds)
-                window.rootViewController = UIHostingController(rootView: Shelf())
+                window.rootViewController = UIHostingController(rootView: root)
                 window.makeKeyAndVisible()
                 defer { window.isHidden = true; window.rootViewController = nil }
                 settle(window)
@@ -6323,18 +6372,24 @@ final class UIKitNavigationTests: XCTestCase {
             }
 
             MainActor.assumeIsolated {
-                if CommandLine.arguments.contains("items") {
+                if CommandLine.arguments.contains("wrapped") {
+                    verifyItems(Dressed(), items: 2, inset: 10)
+                    verifySheet(DimmedShelf())
+                } else if CommandLine.arguments.contains("items") {
                     verifyItems(Pair(), items: 2, inset: 10)
                     verifyItems(Block(), items: 1, inset: 10)
-                    let window = UIWindow(frame: UIScreen.main.bounds)
-                    window.rootViewController = UIHostingController(rootView: Bare())
-                    window.makeKeyAndVisible()
-                    settle(window)
-                    precondition(shapeViews(window).isEmpty, "no button, no shape")
-                    window.isHidden = true
+                    for root in [AnyView(Bare()), AnyView(Beside())] {
+                        let window = UIWindow(frame: UIScreen.main.bounds)
+                        window.rootViewController = UIHostingController(rootView: root)
+                        window.makeKeyAndVisible()
+                        settle(window)
+                        precondition(shapeViews(window).isEmpty, "no lone button, no shape")
+                        window.isHidden = true
+                        window.rootViewController = nil
+                    }
                 } else {
                     verifyBack()
-                    verifySheet()
+                    verifySheet(Shelf())
                 }
                 print("shapes verified")
             }
@@ -6343,7 +6398,7 @@ final class UIKitNavigationTests: XCTestCase {
         XCTAssertTrue(compiled.silentSuccess, compiled.everything)
         guard compiled.silentSuccess else { return }
         let fonts = repository.appendingPathComponent("ThirdParty/liberation-fonts")
-        for run in [[], ["items"]] {
+        for run in [[], ["items"], ["wrapped"]] {
             let ended = try execute(["/usr/bin/env",
                 "NASHI_SYSTEM_FONT_REGULAR=\(fonts.appendingPathComponent("LiberationSans-Regular.ttf").path)",
                 "NASHI_SYSTEM_FONT_BOLD=\(fonts.appendingPathComponent("LiberationSans-Bold.ttf").path)",
