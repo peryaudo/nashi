@@ -554,11 +554,12 @@ final class UIKitImportTests: XCTestCase {
             precondition(italic == UIFont.italicSystemFont(ofSize: 17) && italic.hash == UIFont.italicSystemFont(ofSize: 17).hash)
             precondition(width("Waffle", italic) > 0)
             precondition(UIFont.italicSystemFont(ofSize: 0).pointSize == 0)
+            precondition(UIFont.italicSystemFont(ofSize: 0).fontDescriptor.symbolicTraits.rawValue == 1 << 31)
             for size: CGFloat in [-1, .nan] { precondition(UIFont.italicSystemFont(ofSize: size).pointSize == 12) }
             for weight: UIFont.Weight in [.regular, .bold] {
                 let mono = UIFont.monospacedSystemFont(ofSize: 17, weight: weight)
                 precondition(oneWidth(digits + letters, mono), "monospaced")
-                var traits: UIFontDescriptor.SymbolicTraits = .traitMonoSpace
+                var traits = UIFontDescriptor.SymbolicTraits(rawValue: 1 << 10 | 1 << 14)
                 if weight == .bold { traits.insert(.traitBold) }
                 precondition(mono.fontDescriptor.symbolicTraits == traits, "\\(mono.fontDescriptor.symbolicTraits.rawValue)")
                 precondition(mono == UIFont.monospacedSystemFont(ofSize: 17, weight: weight))
@@ -567,7 +568,13 @@ final class UIKitImportTests: XCTestCase {
                 precondition(oneWidth(digits + letters, mono.withSize(30)))
                 precondition(oneWidth(digits + letters, UIFontMetrics.default.scaledFont(
                     for: mono, compatibleWith: UITraitCollection(preferredContentSizeCategory: .extraExtraLarge))))
-                precondition(mono.ascender > 0 && mono.descender < 0 && mono.lineHeight == mono.ascender - mono.descender)
+                precondition(mono.ascender == UIFont.systemFont(ofSize: 17).ascender && mono.leading == 0)
+                precondition(mono.xHeight == 17 * (weight == .bold ? 1100 : 1083) / 2048)
+                let slanted = UIFont(descriptor: mono.fontDescriptor.withSymbolicTraits(
+                    traits.union(.traitItalic).intersection([.traitBold, .traitItalic]))!, size: 17)
+                precondition(slanted != mono)
+                precondition(oneWidth(digits + letters, slanted))
+                precondition(slanted.fontDescriptor.symbolicTraits.rawValue == traits.rawValue + 1)
 
                 let tabular = UIFont.monospacedDigitSystemFont(ofSize: 17, weight: weight)
                 precondition(oneWidth(digits, tabular), "digits")
@@ -576,6 +583,13 @@ final class UIKitImportTests: XCTestCase {
                 precondition(tabular != UIFont.systemFont(ofSize: 17, weight: weight))
                 precondition(tabular.ascender == UIFont.systemFont(ofSize: 17, weight: weight).ascender)
                 precondition(oneWidth(digits, tabular.withSize(30)))
+                precondition(width("1111", tabular) == width("1111", UIFont.monospacedSystemFont(ofSize: 17, weight: weight)))
+                // Measures by line and by attributed string use the same digits.
+                for text in ["11110000", "a11 b"] {
+                    let bounds = NSAttributedString(string: text, attributes: [.font: tabular])
+                        .boundingRect(with: CGSize(width: 1000, height: 1000), options: .usesLineFragmentOrigin, context: nil)
+                    precondition(bounds.width == width(text, tabular), "\\(text) \\(bounds.width)")
+                }
                 precondition(UIFont.systemFont(ofSize: 17, weight: weight, width: .standard)
                              == UIFont.systemFont(ofSize: 17, weight: weight))
             }

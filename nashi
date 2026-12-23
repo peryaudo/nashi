@@ -783,7 +783,8 @@ def build_app(args, *, quiet=False):
         font_bundle.mkdir()
         for filename in ("LiberationSans-Regular.ttf", "LiberationSans-Bold.ttf",
                          "LiberationSans-Italic.ttf", "LiberationSans-BoldItalic.ttf",
-                         "LiberationMono-Regular.ttf", "LiberationMono-Bold.ttf", "LICENSE.txt"):
+                         "LiberationMono-Regular.ttf", "LiberationMono-Bold.ttf",
+                         "LiberationMono-Italic.ttf", "LiberationMono-BoldItalic.ttf", "LICENSE.txt"):
             shutil.copyfile(regular_file(font_source / filename), font_bundle / filename)
         fallback_source = Path(__file__).resolve().parent / "ThirdParty/biz-udgothic"
         fallback_bundle = staged / ".nashi-fallback-fonts"

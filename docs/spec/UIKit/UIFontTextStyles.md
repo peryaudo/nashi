@@ -192,27 +192,32 @@ The target has no Apple font. These are choices of Nashi, not statements about A
   itself. What the system font does for characters those faces lack is [system-font-fallback](system-font-fallback.md). `nashi build` bundles the four defaults and their license; `nashi run` hands its own environment on to the app. The tools that run an app for comparison
   (`tools/app-scenario` and its like) are outside this area; `fix harness/app-scenario-fonts` in `BACKLOG.md` makes them give it.
 
-- T11. `italicSystemFont` takes the italic face at regular weight. `monospacedDigitSystemFont` takes the face of T4 for its
-  weight with `tnum` and no kerning on a digit, and keeps the system font's vertical metrics. `monospacedSystemFont` takes
-  Liberation Mono, bold from semibold up, reports that face's vertical metrics and the monospace trait, and is named
-  `NashiSystemMonospacedFont-` and the style. `systemFont(ofSize:weight:width:)` is `systemFont(ofSize:weight:)` at
-  `.standard` and traps at any other width, NaN included: there is no face of another width. An italic monospaced font traps
-  (ADR-0307). Each variant is unequal to the plain system font of its size and weight.
-- T12. The monospaced faces are named by `NASHI_SYSTEM_FONT_MONOSPACED_REGULAR` and `..._BOLD`, under the rules of T6; with
-  neither a setting nor a staged file, the file beside the face of `NASHI_SYSTEM_FONT_ITALIC` is taken (ADR-0307).
-- Probes for T11, under `conformance/probes/UIKit/SystemFont/`, not yet answered by the oracle:
-  `italic_factory_traits` and `italic_factory_equality` (sizes 17, 12.5, 0 and -1; equality with the plain font and with
-  the descriptor conversion); `monospaced_factory_traits`, `monospaced_factory_one_width`,
-  `monospaced_factory_equality` and `monospaced_factory_vertical_metrics` (12, 17 and 34 points, regular and bold);
-  `monospaced_digit_factory_traits`, `monospaced_digit_factory_widths` and `monospaced_digit_factory_equality`;
-  `standard_width_factory`; `variant_factory_line_sizes` (one line per variant).
-- Unspecified by the pages read: the vertical metrics of the monospaced system font
-  (`monospaced_factory_vertical_metrics` records them) and whether it has an italic conversion
-  (`monospaced_factory_italic_conversion` records nil or the traits).
+- T11. `italicSystemFont` takes the italic face at regular weight. Its size rule and traits are the oracle's: 0 is kept, and
+  then the traits are the sans-serif class alone (2147483648); a negative size gives 12; otherwise the trait is italic
+  (`italic_factory_traits`, `italic_factory_equality`). `monospacedSystemFont` and `monospacedDigitSystemFont` give 12 for
+  0 and -1, as does `systemFont(ofSize:weight:width:)`, which at `.standard` equals `systemFont(ofSize:weight:)`
+  (`monospaced_factory_traits`, `monospaced_digit_factory_traits`, `standard_width_factory`). Any other width traps, NaN
+  included: there is no face of another width.
+- T11a. `monospacedSystemFont` reports the traits 17408, 17410 when bold, and converts to italic, 17409
+  (`monospaced_factory_traits`, `monospaced_factory_italic_conversion`). Its ascender, descender, cap height, leading and
+  line height are the system font's; its x-height is 1083/2048 of the size at regular and 1100/2048 at bold
+  (`monospaced_factory_vertical_metrics`). At any other weight `xHeight` traps. It takes Liberation Mono, bold from
+  semibold up, and is named `NashiSystemMonospacedFont-` and the style.
+- T11b. `monospacedDigitSystemFont` reports the system font's traits, ascender and descender and is unequal to it
+  (`monospaced_digit_factory_traits`, `monospaced_digit_factory_equality`). Its digits have one width and its letters do
+  not (`monospaced_digit_factory_widths`). The target takes the face of T4 for every character but the ASCII digits, which
+  come from the Liberation Mono face of that style (ADR-0307). The monospaced system font is also unequal to the plain one
+  (`monospaced_factory_equality`); all its letters and digits share one width (`monospaced_factory_one_width`).
+- T12. The monospaced faces are named by `NASHI_SYSTEM_FONT_MONOSPACED_REGULAR`, `..._BOLD`, `..._ITALIC` and
+  `..._BOLD_ITALIC`, under the rules of T6; with neither a setting nor a staged file, the file beside the face of
+  `NASHI_SYSTEM_FONT_ITALIC` is taken (ADR-0307).
+- The line widths of the three variants lie within the allowance (`variant_factory_line_sizes`).
+- Not probed, for T11: NaN as a size; other widths than `.standard`; the x-height of the monospaced system font at other
+  weights than regular and bold (each named weight, and the bold conversion of a regular one); an italic conversion of the
+  monospaced-digit variant; whether `systemFont(ofSize: 0)` converted to italic reports what `italicSystemFont(ofSize: 0)`
+  does (the target gives both the same).
 - Holdout samples of the italic sizes and of the two fixed-width factories at other sizes and weights are under
   `conformance/holdout/`.
-- Not probed, for T11: NaN as a size, other widths than `.standard` (the target traps), and an italic conversion of the
-  monospaced-digit variant.
 
 ## How the probes are to record
 

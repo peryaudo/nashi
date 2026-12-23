@@ -1,7 +1,7 @@
 <!-- SPDX-License-Identifier: Apache-2.0 -->
 # Known gaps: UIKit/SystemFont
 
-With the setting in effect, the Nashi-target judge reports 125/152 PASS and 27 FAIL: the 13 Latin measurements below,
+With the setting in effect, the Nashi-target judge reports 137/164 PASS and 27 FAIL: the 13 Latin measurements below,
 the 12 of "Japanese text", and two `navigation_font_*` probes that fail by the same advance widths and are listed in
 [UINavigationController](UINavigationController.md). The system font is
 the regular and bold face of Liberation Sans, which the probe host gives by the
@@ -68,12 +68,6 @@ metrics. The widths of their lines match. In em:
 
 - `systemFont(ofSize:weight:width:)` at `.compressed`, `.condensed`, `.expanded` or any other width than `.standard` ends
   the process: the product's fonts have no face of another width.
-- An italic monospaced system font (`withSymbolicTraits` on `monospacedSystemFont`'s descriptor) ends the process: there
-  is no italic monospaced face.
-- The monospaced system font is Liberation Mono with that face's vertical metrics; advances and line heights differ from
-  Apple's face. `monospaced_factory_vertical_metrics` asks for them; its answer is not yet recorded, so the difference is
-  not verified against the oracle.
-- `monospaced_factory_italic_conversion` asks for the italic conversion above and ends the target's process; it waits for
-  an italic monospaced face. What the oracle gives is not yet verified.
-- The other variant probes that T11 of the [memo](../../spec/UIKit/UIFontTextStyles.md) names are not yet verified against
-  the oracle. T11 also lists what is not probed.
+- The monospaced system font and the digits of the fixed-width-digit one are Liberation Mono: the recorded strings are
+  within the allowance, though the advances are not Apple's.
+- `xHeight` of the monospaced system font at a weight other than regular or bold ends the process: none is recorded.

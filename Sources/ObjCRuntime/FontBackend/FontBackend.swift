@@ -15,9 +15,10 @@ public final class FontFace: @unchecked Sendable {
     public let fullName: String
     public let subfamily: String
     public let units: UInt32
-    private let tabularDigits: Bool
+    /// The face that serves ASCII digits in place of this one.
+    private let digitFace: FontFace?
 
-    private init(tabularDigitsOf other: FontFace) {
+    private init(_ other: FontFace, digitFace: FontFace) {
         face = hb_face_reference(other.face)
         font = hb_font_reference(other.font)
         postScript = other.postScript
@@ -25,22 +26,30 @@ public final class FontFace: @unchecked Sendable {
         fullName = other.fullName
         subfamily = other.subfamily
         units = other.units
-        tabularDigits = true
+        self.digitFace = digitFace
     }
 
-    /// The face with every ASCII digit at one advance: tabular figures, and no kerning after a digit.
-    public func withTabularDigits() -> FontFace { FontFace(tabularDigitsOf: self) }
+    /// The face with the ASCII digits of `digits`, which has the same units per em.
+    public func withDigits(of digits: FontFace) -> FontFace {
+        guard digits.units == units else { nashiUnimplemented("UIFont.monospacedDigitSystemFont(ofSize:weight:)") }
+        return FontFace(self, digitFace: digits)
+    }
 
-    // `codeUnits` are those the buffer was filled from, whose offsets are its clusters.
-    private func shapeBuffer<Units: Sequence>(_ buffer: OpaquePointer, codeUnits: Units)
-            where Units.Element: BinaryInteger {
-        guard tabularDigits else { return hb_shape(font, buffer, nil, 0) }
-        var features = [hb_feature_t(tag: hb_tag_from_string("tnum", -1), value: 1, start: 0, end: .max)]
-        for (offset, unit) in codeUnits.enumerated() where unit >= 0x30 && unit <= 0x39 {
-            features.append(hb_feature_t(tag: hb_tag_from_string("kern", -1), value: 0,
-                                         start: UInt32(offset), end: UInt32(offset + 1)))
+    private static func isDigit(_ character: Character) -> Bool { ("0"..."9").contains(character) }
+
+    // Nil when this face serves all of `text`; else its stretches of digits and of other characters.
+    private func digitParts(_ text: String) -> [(face: FontFace, text: String)]? {
+        guard let digitFace, text.contains(where: Self.isDigit) else { return nil }
+        var parts: [(face: FontFace, text: String)] = []
+        for character in text {
+            let face = Self.isDigit(character) ? digitFace : self
+            if parts.last?.face === face {
+                parts[parts.count - 1].text.append(character)
+            } else {
+                parts.append((face, String(character)))
+            }
         }
-        hb_shape(font, buffer, features, UInt32(features.count))
+        return parts
     }
 
     public init?(path: String) {
@@ -54,7 +63,7 @@ public final class FontFace: @unchecked Sendable {
             return nil
         }
         self.face = face
-        tabularDigits = false
+        digitFace = nil
         units = hb_face_get_upem(face)
         font = hb_font_create(face)!
         hb_ot_font_set_funcs(font)
@@ -175,13 +184,24 @@ public final class FontFace: @unchecked Sendable {
     // Shape outlines in the same font units as measurement. The graphics
     // backend rasterizes the quadratic and cubic contours.
     public func outlines(_ text: String) -> [(UInt8, [CGPoint])] {
+        if let parts = digitParts(text) {
+            var commands: [(UInt8, [CGPoint])] = []
+            var pen: CGFloat = 0
+            for part in parts {
+                commands += part.face.outlines(part.text).map { kind, points in
+                    (kind, points.map { CGPoint(x: $0.x + pen, y: $0.y) })
+                }
+                pen += part.face.measure(part.text, member: "Text glyph outlines").0
+            }
+            return commands
+        }
         guard let length = Int32(exactly: text.utf8.count) else { nashiUnimplemented("Text glyph outlines") }
         let buffer = hb_buffer_create()!
         defer { hb_buffer_destroy(buffer) }
         hb_buffer_add_utf8(buffer, text, length, 0, length)
         hb_buffer_guess_segment_properties(buffer)
         hb_buffer_set_flags(buffer, HB_BUFFER_FLAG_REMOVE_DEFAULT_IGNORABLES)
-        shapeBuffer(buffer, codeUnits: text.utf8)
+        hb_shape(font, buffer, nil, 0)
         var count: UInt32 = 0
         guard let glyphs = hb_buffer_get_glyph_infos(buffer, &count),
               let positions = hb_buffer_get_glyph_positions(buffer, nil) else { return [] }
@@ -227,7 +247,7 @@ public final class FontFace: @unchecked Sendable {
         hb_buffer_add_utf16(buffer, shaped, length, 0, length)
         hb_buffer_guess_segment_properties(buffer)
         hb_buffer_set_flags(buffer, HB_BUFFER_FLAG_REMOVE_DEFAULT_IGNORABLES)
-        shapeBuffer(buffer, codeUnits: shaped)
+        hb_shape(font, buffer, nil, 0)
         var count: UInt32 = 0
         let glyphs = hb_buffer_get_glyph_infos(buffer, &count)
         guard count > 0 else { return [] }
@@ -247,6 +267,16 @@ public final class FontFace: @unchecked Sendable {
 
     /// The advance and glyph count of `text`, shaped as `shape` does.
     public func measure(_ text: String, following: String = "", member: String) -> (CGFloat, Int) {
+        if let parts = digitParts(text) {
+            // Nothing kerns across the change of face.
+            var total: (CGFloat, Int) = (0, 0)
+            for (index, part) in parts.enumerated() {
+                let joins = index == parts.count - 1 && part.face === self && following.first.map(Self.isDigit) != true
+                let (advance, count) = part.face.measure(part.text, following: joins ? following : "", member: member)
+                total = (total.0 + advance, total.1 + count)
+            }
+            return total
+        }
         let glyphs = shape(text, following: following, member: member)
         return (glyphs.reduce(0) { $0 + $1.advance }, glyphs.count)
     }
@@ -265,13 +295,23 @@ public final class FontFace: @unchecked Sendable {
     /// rectangle at its pen position.
     public func inkBoxes(_ text: String, member: String) 
             -> (boxes: [(x: CGFloat, y: CGFloat, width: CGFloat, height: CGFloat)], advance: CGFloat) {
+        if let parts = digitParts(text) {
+            var boxes: [(x: CGFloat, y: CGFloat, width: CGFloat, height: CGFloat)] = []
+            var pen: CGFloat = 0
+            for part in parts {
+                let (own, advance) = part.face.inkBoxes(part.text, member: member)
+                boxes += own.map { ($0.x + pen, $0.y, $0.width, $0.height) }
+                pen += advance
+            }
+            return (boxes, pen)
+        }
         guard let length = Int32(exactly: text.utf8.count) else { nashiUnimplemented(member) }
         let buffer = hb_buffer_create()!
         defer { hb_buffer_destroy(buffer) }
         hb_buffer_add_utf8(buffer, text, length, 0, length)
         hb_buffer_guess_segment_properties(buffer)
         hb_buffer_set_flags(buffer, HB_BUFFER_FLAG_REMOVE_DEFAULT_IGNORABLES)
-        shapeBuffer(buffer, codeUnits: text.utf8)
+        hb_shape(font, buffer, nil, 0)
         var count: UInt32 = 0
         let glyphs = hb_buffer_get_glyph_infos(buffer, &count)
         guard count > 0 else { return ([], 0) }
@@ -335,13 +375,16 @@ public enum SystemFontFaces {
     public static let italic = required("NASHI_SYSTEM_FONT_ITALIC", style: "Italic")
     public static let boldItalic = required("NASHI_SYSTEM_FONT_BOLD_ITALIC", style: "BoldItalic")
 
-    public static let tabularRegular = regular.withTabularDigits()
-    public static let tabularBold = bold.withTabularDigits()
-    public static let tabularItalic = italic.withTabularDigits()
-    public static let tabularBoldItalic = boldItalic.withTabularDigits()
+    // The system faces with the digits of the monospaced ones.
+    public static let tabularRegular = regular.withDigits(of: monospacedRegular)
+    public static let tabularBold = bold.withDigits(of: monospacedBold)
+    public static let tabularItalic = italic.withDigits(of: monospacedItalic)
+    public static let tabularBoldItalic = boldItalic.withDigits(of: monospacedBoldItalic)
 
     public static let monospacedRegular = monospaced("NASHI_SYSTEM_FONT_MONOSPACED_REGULAR", style: "Regular")
     public static let monospacedBold = monospaced("NASHI_SYSTEM_FONT_MONOSPACED_BOLD", style: "Bold")
+    public static let monospacedItalic = monospaced("NASHI_SYSTEM_FONT_MONOSPACED_ITALIC", style: "Italic")
+    public static let monospacedBoldItalic = monospaced("NASHI_SYSTEM_FONT_MONOSPACED_BOLD_ITALIC", style: "BoldItalic")
 
     // docs/spec/UIKit/system-font-fallback.md. Nil when no setting names the face and the
     // app carries none: the caller then traps on the character it cannot serve.

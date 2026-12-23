@@ -49,6 +49,8 @@ open class UIFontDescriptor: NSObject, NSCopying, NSSecureCoding, @unchecked Sen
     internal convenience init(font: UIFont) {
         if font.isSystem {
             var traits = font.traits
+            // SystemFont/monospaced_factory_traits.
+            if font.design == .monospaced { traits.insert(.systemDescriptor) }
             var requested: SymbolicTraits = []
             if font.adjustment.leading != 0 {
                 requested = font.adjustment.leading < 0 ? .traitTightLeading : .traitLooseLeading

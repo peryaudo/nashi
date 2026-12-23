@@ -174,9 +174,9 @@ open class UIFont: NSObject, NSCopying, NSSecureCoding, @unchecked Sendable {
         case .monospacedDigits where italic:
             face = bold ? SystemFontFaces.tabularBoldItalic : SystemFontFaces.tabularItalic
         case .monospacedDigits: face = bold ? SystemFontFaces.tabularBold : SystemFontFaces.tabularRegular
+        case .monospaced where italic:
+            face = bold ? SystemFontFaces.monospacedBoldItalic : SystemFontFaces.monospacedItalic
         case .monospaced:
-            // The product has no italic monospaced face.
-            guard !italic else { nashiUnimplemented("UIFontDescriptor.withSymbolicTraits(_:)") }
             face = bold ? SystemFontFaces.monospacedBold : SystemFontFaces.monospacedRegular
         }
         return UIFont(size: size, weight: effectiveWeight, face: face, isSystem: true, design: design, style: style, category: category, boldFactory: boldFactory, isNavigationFont: isNavigationFont)
@@ -210,6 +210,8 @@ open class UIFont: NSObject, NSCopying, NSSecureCoding, @unchecked Sendable {
     }
 
     internal var traits: UIFontDescriptor.SymbolicTraits {
+        // An italic system font of size 0 reports the class alone (SystemFont/italic_factory_traits).
+        if isSystem && size == 0 && face.subfamily.lowercased().contains("italic") { return .classSansSerif }
         var result: UIFontDescriptor.SymbolicTraits = []
         if weight >= .semibold { result.insert(.traitBold) }
         if face.subfamily.lowercased().contains("italic") { result.insert(.traitItalic) }
@@ -287,34 +289,40 @@ open class UIFont: NSObject, NSCopying, NSSecureCoding, @unchecked Sendable {
 
     private var scale: CGFloat { size / CGFloat(face.units) }
     private var verticalScale: CGFloat { scale * (adjustment.matrix?.d ?? 1) }
-    /// Named fonts and the monospaced system font have the vertical metrics of their faces.
-    private var hasFaceMetrics: Bool { !isSystem || design == .monospaced }
     private var isUnknownStyle: Bool { style != nil && style?.metricsAtDefaultSize == nil }
 
     open var ascender: CGFloat {
-        if hasFaceMetrics { return face.ascender * verticalScale }
+        if !isSystem { return face.ascender * verticalScale }
         if isUnknownStyle { return pointSize * 11.040234 / 12 }
         return pointSize * 1950 / 2048
     }
     open var descender: CGFloat {
-        if hasFaceMetrics { return face.descender * verticalScale }
+        if !isSystem { return face.descender * verticalScale }
         if isUnknownStyle { return -pointSize * 2.759766 / 12 }
         return -pointSize * 494 / 2048
     }
     open var leading: CGFloat {
-        if hasFaceMetrics { return face.leading * verticalScale }
+        if !isSystem { return face.leading * verticalScale }
         guard let metrics = style?.metrics(category: category) else { return 0 * pointSize }
         return metrics.leading * pointSize / metrics.size + adjustment.leading
     }
     open var capHeight: CGFloat {
-        if hasFaceMetrics { return face.capHeight * verticalScale }
+        if !isSystem { return face.capHeight * verticalScale }
         if isUnknownStyle { return pointSize * 8.607422 / 12 }
         return pointSize * 1443 / 2048
     }
     open var xHeight: CGFloat {
         guard pointSize.isFinite else { return .nan }
-        if hasFaceMetrics { return face.xHeight * verticalScale }
+        if !isSystem { return face.xHeight * verticalScale }
         if isUnknownStyle { return pointSize * 6.275391 / 12 }
+        if design == .monospaced {
+            // Recorded at these two weights: SystemFont/monospaced_factory_vertical_metrics.
+            switch weight {
+            case .regular: return pointSize * 1083 / 2048
+            case .bold: return pointSize * 1100 / 2048
+            default: nashiUnimplemented("UIFont.xHeight")
+            }
+        }
         return pointSize * weight.xHeightUnits(at: pointSize) / 2048
     }
     // Without the leading (docs/spec/UIKit/UIFontTextStyles.md S15).
