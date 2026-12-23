@@ -1,0 +1,28 @@
+{
+  "probe": "QuartzCore/CALayer/view_layout_moving_origin_repeat",
+  "records": [
+    {
+      "key": "firstCalls",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "firstNeedsLayout",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "secondCalls",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "secondNeedsLayout",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "da11e2a493fd8917d6d8a7c2f17026bc15a51d1fcc35dd0aa5a6a22a2e6071e9"
+}

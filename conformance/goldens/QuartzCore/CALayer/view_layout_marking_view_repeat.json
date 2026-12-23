@@ -1,0 +1,28 @@
+{
+  "probe": "QuartzCore/CALayer/view_layout_marking_view_repeat",
+  "records": [
+    {
+      "key": "firstCalls",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "firstNeedsLayout",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "secondCalls",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "secondNeedsLayout",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c6f2848a7514feff5e82e4603eee4e2e5f33441f0f0c1c720d243ccbd047f240"
+}
