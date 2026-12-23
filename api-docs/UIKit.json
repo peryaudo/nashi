@@ -55620,7 +55620,8 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/uikit/uibaritem",
       "area": "UIKit/UIBarButtonItem",
-      "membersTranscribed": true
+      "membersTranscribed": true,
+      "compileProbe": "UIKit/UIBarButtonItem/compile_UIBarItem"
     },
     {
       "name": "UIBarItem:CVarArg",
@@ -55634,7 +55635,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/uikit/uibaritem",
-      "area": "UIKit/UIBarButtonItem"
+      "area": "UIKit/UIBarButtonItem",
+      "compileProbe": "UIKit/UIBarButtonItem/compile_UIBarItem"
     },
     {
       "name": "UIBarItem:CustomDebugStringConvertible",
@@ -55648,7 +55650,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/uikit/uibaritem",
-      "area": "UIKit/UIBarButtonItem"
+      "area": "UIKit/UIBarButtonItem",
+      "compileProbe": "UIKit/UIBarButtonItem/compile_UIBarItem"
     },
     {
       "name": "UIBarItem:CustomStringConvertible",
@@ -55662,7 +55665,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/uikit/uibaritem",
-      "area": "UIKit/UIBarButtonItem"
+      "area": "UIKit/UIBarButtonItem",
+      "compileProbe": "UIKit/UIBarButtonItem/compile_UIBarItem"
     },
     {
       "name": "UIBarItem:Equatable",
@@ -55676,7 +55680,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/uikit/uibaritem",
-      "area": "UIKit/UIBarButtonItem"
+      "area": "UIKit/UIBarButtonItem",
+      "compileProbe": "UIKit/UIBarButtonItem/compile_UIBarItem"
     },
     {
       "name": "UIBarItem:Hashable",
@@ -55690,7 +55695,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/uikit/uibaritem",
-      "area": "UIKit/UIBarButtonItem"
+      "area": "UIKit/UIBarButtonItem",
+      "compileProbe": "UIKit/UIBarButtonItem/compile_UIBarItem"
     },
     {
       "name": "UIBarItem:NSCoding",
@@ -55704,7 +55710,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/uikit/uibaritem",
-      "area": "UIKit/UIBarButtonItem"
+      "area": "UIKit/UIBarButtonItem",
+      "compileProbe": "UIKit/UIBarButtonItem/compile_UIBarItem"
     },
     {
       "name": "UIBarItem:NSObjectProtocol",
@@ -55718,7 +55725,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/uikit/uibaritem",
-      "area": "UIKit/UIBarButtonItem"
+      "area": "UIKit/UIBarButtonItem",
+      "compileProbe": "UIKit/UIBarButtonItem/compile_UIBarItem"
     },
     {
       "name": "UIBarItem:Sendable",
@@ -55732,7 +55740,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/uikit/uibaritem",
-      "area": "UIKit/UIBarButtonItem"
+      "area": "UIKit/UIBarButtonItem",
+      "compileProbe": "UIKit/UIBarButtonItem/compile_UIBarItem"
     },
     {
       "name": "UIBarItem:UIAccessibilityIdentification",
@@ -55746,7 +55755,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/uikit/uibaritem",
-      "area": "UIKit/UIBarButtonItem"
+      "area": "UIKit/UIBarButtonItem",
+      "compileProbe": "UIKit/UIBarButtonItem/compile_UIBarButtonItem_appearance_protocols"
     },
     {
       "name": "UIBarItem:UIAppearance",
@@ -55760,7 +55770,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/uikit/uibaritem",
-      "area": "UIKit/UIBarButtonItem"
+      "area": "UIKit/UIBarButtonItem",
+      "compileProbe": "UIKit/UIBarButtonItem/compile_UIBarButtonItem_appearance_protocols"
     },
     {
       "name": "UIBarItem.init()",
@@ -55774,7 +55785,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/uikit/uibaritem/init()",
-      "area": "UIKit/UIBarButtonItem"
+      "area": "UIKit/UIBarButtonItem",
+      "compileProbe": "UIKit/UIBarButtonItem/compile_UIBarItem"
     },
     {
       "name": "UIBarItem.init(coder:)",
@@ -55788,7 +55800,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/uikit/uibaritem/init(coder:)",
-      "area": "UIKit/UIBarButtonItem"
+      "area": "UIKit/UIBarButtonItem",
+      "compileProbe": "UIKit/UIBarButtonItem/compile_UIBarItem"
     },
     {
       "name": "UIBarItem.title",
@@ -55802,7 +55815,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/uikit/uibaritem/title",
-      "area": "UIKit/UIBarButtonItem"
+      "area": "UIKit/UIBarButtonItem",
+      "compileProbe": "UIKit/UIBarButtonItem/compile_UIBarItem"
     },
     {
       "name": "UIBarItem.image",
@@ -55816,7 +55830,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/uikit/uibaritem/image",
-      "area": "UIKit/UIBarButtonItem"
+      "area": "UIKit/UIBarButtonItem",
+      "compileProbe": "UIKit/UIBarButtonItem/compile_UIBarItem"
     },
     {
       "name": "UIBarItem.landscapeImagePhone",
@@ -55830,7 +55845,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/uikit/uibaritem/landscapeimagephone",
-      "area": "UIKit/UIBarButtonItem"
+      "area": "UIKit/UIBarButtonItem",
+      "compileProbe": "UIKit/UIBarButtonItem/compile_UIBarItem"
     },
     {
       "name": "UIBarItem.largeContentSizeImage",
@@ -55844,7 +55860,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/uikit/uibaritem/largecontentsizeimage",
-      "area": "UIKit/UIBarButtonItem"
+      "area": "UIKit/UIBarButtonItem",
+      "compileProbe": "UIKit/UIBarButtonItem/compile_UIBarItem"
     },
     {
       "name": "UIBarItem.imageInsets",
@@ -55858,7 +55875,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/uikit/uibaritem/imageinsets",
-      "area": "UIKit/UIBarButtonItem"
+      "area": "UIKit/UIBarButtonItem",
+      "compileProbe": "UIKit/UIBarButtonItem/compile_UIBarItem"
     },
     {
       "name": "UIBarItem.landscapeImagePhoneInsets",
@@ -55872,7 +55890,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/uikit/uibaritem/landscapeimagephoneinsets",
-      "area": "UIKit/UIBarButtonItem"
+      "area": "UIKit/UIBarButtonItem",
+      "compileProbe": "UIKit/UIBarButtonItem/compile_UIBarItem"
     },
     {
       "name": "UIBarItem.largeContentSizeImageInsets",
@@ -55886,7 +55905,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/uikit/uibaritem/largecontentsizeimageinsets",
-      "area": "UIKit/UIBarButtonItem"
+      "area": "UIKit/UIBarButtonItem",
+      "compileProbe": "UIKit/UIBarButtonItem/compile_UIBarItem"
     },
     {
       "name": "UIBarItem.isEnabled",
@@ -55900,7 +55920,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/uikit/uibaritem/isenabled",
-      "area": "UIKit/UIBarButtonItem"
+      "area": "UIKit/UIBarButtonItem",
+      "compileProbe": "UIKit/UIBarButtonItem/compile_UIBarItem"
     },
     {
       "name": "UIBarItem.tag",
@@ -55914,7 +55935,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/uikit/uibaritem/tag",
-      "area": "UIKit/UIBarButtonItem"
+      "area": "UIKit/UIBarButtonItem",
+      "compileProbe": "UIKit/UIBarButtonItem/compile_UIBarItem"
     },
     {
       "name": "UIBarItem.setTitleTextAttributes(_:for:)",
@@ -55928,7 +55950,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/uikit/uibaritem/settitletextattributes(_:for:)",
-      "area": "UIKit/UIBarButtonItem"
+      "area": "UIKit/UIBarButtonItem",
+      "compileProbe": "UIKit/UIBarButtonItem/compile_UIBarButtonItem_state_styling"
     },
     {
       "name": "UIBarItem.titleTextAttributes(for:)",
@@ -55942,7 +55965,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/uikit/uibaritem/titletextattributes(for:)",
-      "area": "UIKit/UIBarButtonItem"
+      "area": "UIKit/UIBarButtonItem",
+      "compileProbe": "UIKit/UIBarButtonItem/compile_UIBarButtonItem_state_styling"
     },
     {
       "name": "UIBarItem.encode(with:)",
@@ -55957,7 +55981,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nscoding/encode(with:)",
-      "area": "UIKit/UIBarButtonItem"
+      "area": "UIKit/UIBarButtonItem",
+      "compileProbe": "UIKit/UIBarButtonItem/compile_UIBarItem"
     },
     {
       "name": "UIBarButtonItem:CVarArg",
@@ -55971,7 +55996,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/uikit/uibarbuttonitem",
-      "area": "UIKit/UIBarButtonItem"
+      "area": "UIKit/UIBarButtonItem",
+      "compileProbe": "UIKit/UIBarButtonItem/compile_UIBarItem"
     },
     {
       "name": "UIBarButtonItem:CustomDebugStringConvertible",
@@ -55985,7 +56011,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/uikit/uibarbuttonitem",
-      "area": "UIKit/UIBarButtonItem"
+      "area": "UIKit/UIBarButtonItem",
+      "compileProbe": "UIKit/UIBarButtonItem/compile_UIBarItem"
     },
     {
       "name": "UIBarButtonItem:CustomStringConvertible",
@@ -55999,7 +56026,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/uikit/uibarbuttonitem",
-      "area": "UIKit/UIBarButtonItem"
+      "area": "UIKit/UIBarButtonItem",
+      "compileProbe": "UIKit/UIBarButtonItem/compile_UIBarItem"
     },
     {
       "name": "UIBarButtonItem:Equatable",
@@ -56013,7 +56041,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/uikit/uibarbuttonitem",
-      "area": "UIKit/UIBarButtonItem"
+      "area": "UIKit/UIBarButtonItem",
+      "compileProbe": "UIKit/UIBarButtonItem/compile_UIBarItem"
     },
     {
       "name": "UIBarButtonItem:Hashable",
@@ -56027,7 +56056,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/uikit/uibarbuttonitem",
-      "area": "UIKit/UIBarButtonItem"
+      "area": "UIKit/UIBarButtonItem",
+      "compileProbe": "UIKit/UIBarButtonItem/compile_UIBarItem"
     },
     {
       "name": "UIBarButtonItem:NSCoding",
@@ -56041,7 +56071,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/uikit/uibarbuttonitem",
-      "area": "UIKit/UIBarButtonItem"
+      "area": "UIKit/UIBarButtonItem",
+      "compileProbe": "UIKit/UIBarButtonItem/compile_UIBarItem"
     },
     {
       "name": "UIBarButtonItem:NSObjectProtocol",
@@ -56055,7 +56086,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/uikit/uibarbuttonitem",
-      "area": "UIKit/UIBarButtonItem"
+      "area": "UIKit/UIBarButtonItem",
+      "compileProbe": "UIKit/UIBarButtonItem/compile_UIBarItem"
     },
     {
       "name": "UIBarButtonItem:Sendable",
@@ -56069,7 +56101,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/uikit/uibarbuttonitem",
-      "area": "UIKit/UIBarButtonItem"
+      "area": "UIKit/UIBarButtonItem",
+      "compileProbe": "UIKit/UIBarButtonItem/compile_UIBarItem"
     },
     {
       "name": "UIBarButtonItem:UIAccessibilityIdentification",
@@ -56083,7 +56116,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/uikit/uibarbuttonitem",
-      "area": "UIKit/UIBarButtonItem"
+      "area": "UIKit/UIBarButtonItem",
+      "compileProbe": "UIKit/UIBarButtonItem/compile_UIBarButtonItem_appearance_protocols"
     },
     {
       "name": "UIBarButtonItem:UIAppearance",
@@ -56097,7 +56131,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/uikit/uibarbuttonitem",
-      "area": "UIKit/UIBarButtonItem"
+      "area": "UIKit/UIBarButtonItem",
+      "compileProbe": "UIKit/UIBarButtonItem/compile_UIBarButtonItem_appearance_protocols"
     },
     {
       "name": "UIBarButtonItem:UIPopoverPresentationControllerSourceItem",
@@ -56111,7 +56146,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/uikit/uibarbuttonitem",
-      "area": "UIKit/UIBarButtonItem"
+      "area": "UIKit/UIBarButtonItem",
+      "compileProbe": "UIKit/UIBarButtonItem/compile_UIBarButtonItem_appearance_protocols"
     },
     {
       "name": "UIBarButtonItem:UISpringLoadedInteractionSupporting",
@@ -56125,7 +56161,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/uikit/uibarbuttonitem",
-      "area": "UIKit/UIBarButtonItem"
+      "area": "UIKit/UIBarButtonItem",
+      "compileProbe": "UIKit/UIBarButtonItem/compile_UIBarButtonItem_appearance_protocols"
     },
     {
       "name": "UIBarButtonItem.init(title:image:primaryAction:menu:)",
@@ -56138,7 +56175,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/uikit/uibarbuttonitem/init(title:image:primaryaction:menu:)",
-      "area": "UIKit/UIBarButtonItem"
+      "area": "UIKit/UIBarButtonItem",
+      "compileProbe": "UIKit/UIBarButtonItem/compile_UIBarButtonItem_menus"
     },
     {
       "name": "UIBarButtonItem.init(title:image:target:action:menu:)",
@@ -56151,7 +56189,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/uikit/uibarbuttonitem/init(title:image:target:action:menu:)",
-      "area": "UIKit/UIBarButtonItem"
+      "area": "UIKit/UIBarButtonItem",
+      "compileProbe": "UIKit/UIBarButtonItem/compile_UIBarButtonItem_menus"
     },
     {
       "name": "UIBarButtonItem.init(coder:)",
@@ -56165,7 +56204,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/uikit/uibarbuttonitem/init(coder:)",
-      "area": "UIKit/UIBarButtonItem"
+      "area": "UIKit/UIBarButtonItem",
+      "compileProbe": "UIKit/UIBarButtonItem/compile_UIBarButtonItem_initializers"
     },
     {
       "name": "UIBarButtonItem.init(title:style:target:action:)",
@@ -56179,7 +56219,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/uikit/uibarbuttonitem/init(title:style:target:action:)",
-      "area": "UIKit/UIBarButtonItem"
+      "area": "UIKit/UIBarButtonItem",
+      "compileProbe": "UIKit/UIBarButtonItem/compile_UIBarButtonItem_initializers"
     },
     {
       "name": "UIBarButtonItem.init(image:style:target:action:)",
@@ -56193,7 +56234,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/uikit/uibarbuttonitem/init(image:style:target:action:)",
-      "area": "UIKit/UIBarButtonItem"
+      "area": "UIKit/UIBarButtonItem",
+      "compileProbe": "UIKit/UIBarButtonItem/compile_UIBarButtonItem_initializers"
     },
     {
       "name": "UIBarButtonItem.init(image:landscapeImagePhone:style:target:action:)",
@@ -56207,7 +56249,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/uikit/uibarbuttonitem/init(image:landscapeimagephone:style:target:action:)",
-      "area": "UIKit/UIBarButtonItem"
+      "area": "UIKit/UIBarButtonItem",
+      "compileProbe": "UIKit/UIBarButtonItem/compile_UIBarButtonItem_initializers"
     },
     {
       "name": "UIBarButtonItem.init(systemItem:primaryAction:menu:)",
@@ -56220,7 +56263,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/uikit/uibarbuttonitem/init(systemitem:primaryaction:menu:)",
-      "area": "UIKit/UIBarButtonItem"
+      "area": "UIKit/UIBarButtonItem",
+      "compileProbe": "UIKit/UIBarButtonItem/compile_UIBarButtonItem_menus"
     },
     {
       "name": "UIBarButtonItem.init(barButtonSystemItem:target:action:)",
@@ -56234,7 +56278,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/uikit/uibarbuttonitem/init(barbuttonsystemitem:target:action:)",
-      "area": "UIKit/UIBarButtonItem"
+      "area": "UIKit/UIBarButtonItem",
+      "compileProbe": "UIKit/UIBarButtonItem/compile_UIBarButtonItem_initializers"
     },
     {
       "name": "UIBarButtonItem.SystemItem",
@@ -56244,7 +56289,8 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/uikit/uibarbuttonitem/systemitem",
       "area": "UIKit/UIBarButtonItem",
-      "membersTranscribed": true
+      "membersTranscribed": true,
+      "compileProbe": "UIKit/UIBarButtonItem/compile_UIBarButtonItem_SystemItem"
     },
     {
       "name": "UIBarButtonItem.init(customView:)",
@@ -56258,7 +56304,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/uikit/uibarbuttonitem/init(customview:)",
-      "area": "UIKit/UIBarButtonItem"
+      "area": "UIKit/UIBarButtonItem",
+      "compileProbe": "UIKit/UIBarButtonItem/compile_UIBarButtonItem_initializers"
     },
     {
       "name": "UIBarButtonItem.fixedSpace(_:)",
@@ -56272,7 +56319,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/uikit/uibarbuttonitem/fixedspace(_:)",
-      "area": "UIKit/UIBarButtonItem"
+      "area": "UIKit/UIBarButtonItem",
+      "compileProbe": "UIKit/UIBarButtonItem/compile_UIBarButtonItem_initializers"
     },
     {
       "name": "UIBarButtonItem.fixedSpace()",
@@ -56286,7 +56334,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/uikit/uibarbuttonitem/fixedspace()",
-      "area": "UIKit/UIBarButtonItem"
+      "area": "UIKit/UIBarButtonItem",
+      "compileProbe": "UIKit/UIBarButtonItem/compile_UIBarButtonItem_initializers"
     },
     {
       "name": "UIBarButtonItem.flexibleSpace()",
@@ -56300,7 +56349,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/uikit/uibarbuttonitem/flexiblespace()",
-      "area": "UIKit/UIBarButtonItem"
+      "area": "UIKit/UIBarButtonItem",
+      "compileProbe": "UIKit/UIBarButtonItem/compile_UIBarButtonItem_initializers"
     },
     {
       "name": "UIBarButtonItem.creatingOptionalGroup(customizationIdentifier:isInDefaultCustomization:)",
@@ -56313,7 +56363,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/uikit/uibarbuttonitem/creatingoptionalgroup(customizationidentifier:isindefaultcustomization:)",
-      "area": "UIKit/UIBarButtonItem"
+      "area": "UIKit/UIBarButtonItem",
+      "compileProbe": "UIKit/UIBarButtonItem/compile_UIBarButtonItem_properties"
     },
     {
       "name": "UIBarButtonItem.creatingFixedGroup()",
@@ -56327,7 +56378,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/uikit/uibarbuttonitem/creatingfixedgroup()",
-      "area": "UIKit/UIBarButtonItem"
+      "area": "UIKit/UIBarButtonItem",
+      "compileProbe": "UIKit/UIBarButtonItem/compile_UIBarButtonItem_properties"
     },
     {
       "name": "UIBarButtonItem.creatingMovableGroup(customizationIdentifier:)",
@@ -56341,7 +56393,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/uikit/uibarbuttonitem/creatingmovablegroup(customizationidentifier:)",
-      "area": "UIKit/UIBarButtonItem"
+      "area": "UIKit/UIBarButtonItem",
+      "compileProbe": "UIKit/UIBarButtonItem/compile_UIBarButtonItem_properties"
     },
     {
       "name": "UIBarButtonItem.customView",
@@ -56355,7 +56408,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/uikit/uibarbuttonitem/customview",
-      "area": "UIKit/UIBarButtonItem"
+      "area": "UIKit/UIBarButtonItem",
+      "compileProbe": "UIKit/UIBarButtonItem/compile_UIBarButtonItem_properties"
     },
     {
       "name": "UIBarButtonItem.primaryAction",
@@ -56369,7 +56423,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/uikit/uibarbuttonitem/primaryaction",
-      "area": "UIKit/UIBarButtonItem"
+      "area": "UIKit/UIBarButtonItem",
+      "compileProbe": "UIKit/UIBarButtonItem/compile_UIBarButtonItem_menus"
     },
     {
       "name": "UIBarButtonItem.changesSelectionAsPrimaryAction",
@@ -56383,7 +56438,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/uikit/uibarbuttonitem/changesselectionasprimaryaction",
-      "area": "UIKit/UIBarButtonItem"
+      "area": "UIKit/UIBarButtonItem",
+      "compileProbe": "UIKit/UIBarButtonItem/compile_UIBarButtonItem_properties"
     },
     {
       "name": "UIBarButtonItem.action",
@@ -56397,7 +56453,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/uikit/uibarbuttonitem/action",
-      "area": "UIKit/UIBarButtonItem"
+      "area": "UIKit/UIBarButtonItem",
+      "compileProbe": "UIKit/UIBarButtonItem/compile_UIBarButtonItem_properties"
     },
     {
       "name": "UIBarButtonItem.target",
@@ -56411,7 +56468,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/uikit/uibarbuttonitem/target",
-      "area": "UIKit/UIBarButtonItem"
+      "area": "UIKit/UIBarButtonItem",
+      "compileProbe": "UIKit/UIBarButtonItem/compile_UIBarButtonItem_properties"
     },
     {
       "name": "UIBarButtonItem.menu",
@@ -56425,7 +56483,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/uikit/uibarbuttonitem/menu",
-      "area": "UIKit/UIBarButtonItem"
+      "area": "UIKit/UIBarButtonItem",
+      "compileProbe": "UIKit/UIBarButtonItem/compile_UIBarButtonItem_menus"
     },
     {
       "name": "UIBarButtonItem.preferredMenuElementOrder",
@@ -56439,7 +56498,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/uikit/uibarbuttonitem/preferredmenuelementorder",
-      "area": "UIKit/UIBarButtonItem"
+      "area": "UIKit/UIBarButtonItem",
+      "compileProbe": "UIKit/UIBarButtonItem/compile_UIBarButtonItem_menus"
     },
     {
       "name": "UIBarButtonItem.style",
@@ -56453,7 +56513,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/uikit/uibarbuttonitem/style-swift.property",
-      "area": "UIKit/UIBarButtonItem"
+      "area": "UIKit/UIBarButtonItem",
+      "compileProbe": "UIKit/UIBarButtonItem/compile_UIBarButtonItem_properties"
     },
     {
       "name": "UIBarButtonItem.Style",
@@ -56463,7 +56524,8 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/uikit/uibarbuttonitem/style-swift.enum",
       "area": "UIKit/UIBarButtonItem",
-      "membersTranscribed": true
+      "membersTranscribed": true,
+      "compileProbe": "UIKit/UIBarButtonItem/compile_UIBarButtonItem_Style"
     },
     {
       "name": "UIBarButtonItem.tintColor",
@@ -56477,7 +56539,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/uikit/uibarbuttonitem/tintcolor",
-      "area": "UIKit/UIBarButtonItem"
+      "area": "UIKit/UIBarButtonItem",
+      "compileProbe": "UIKit/UIBarButtonItem/compile_UIBarButtonItem_properties"
     },
     {
       "name": "UIBarButtonItem.isHidden",
@@ -56491,7 +56554,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/uikit/uibarbuttonitem/ishidden",
-      "area": "UIKit/UIBarButtonItem"
+      "area": "UIKit/UIBarButtonItem",
+      "compileProbe": "UIKit/UIBarButtonItem/compile_UIBarButtonItem_properties"
     },
     {
       "name": "UIBarButtonItem.isSelected",
@@ -56505,7 +56569,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/uikit/uibarbuttonitem/isselected",
-      "area": "UIKit/UIBarButtonItem"
+      "area": "UIKit/UIBarButtonItem",
+      "compileProbe": "UIKit/UIBarButtonItem/compile_UIBarButtonItem_properties"
     },
     {
       "name": "UIBarButtonItem.width",
@@ -56519,7 +56584,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/uikit/uibarbuttonitem/width",
-      "area": "UIKit/UIBarButtonItem"
+      "area": "UIKit/UIBarButtonItem",
+      "compileProbe": "UIKit/UIBarButtonItem/compile_UIBarButtonItem_properties"
     },
     {
       "name": "UIBarButtonItem.possibleTitles",
@@ -56533,7 +56599,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/uikit/uibarbuttonitem/possibletitles",
-      "area": "UIKit/UIBarButtonItem"
+      "area": "UIKit/UIBarButtonItem",
+      "compileProbe": "UIKit/UIBarButtonItem/compile_UIBarButtonItem_properties"
     },
     {
       "name": "UIBarButtonItem.backButtonBackgroundImage(for:barMetrics:)",
@@ -56547,7 +56614,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/uikit/uibarbuttonitem/backbuttonbackgroundimage(for:barmetrics:)",
-      "area": "UIKit/UIBarButtonItem"
+      "area": "UIKit/UIBarButtonItem",
+      "compileProbe": "UIKit/UIBarButtonItem/compile_UIBarButtonItem_state_styling"
     },
     {
       "name": "UIBarButtonItem.setBackButtonBackgroundImage(_:for:barMetrics:)",
@@ -56561,7 +56629,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/uikit/uibarbuttonitem/setbackbuttonbackgroundimage(_:for:barmetrics:)",
-      "area": "UIKit/UIBarButtonItem"
+      "area": "UIKit/UIBarButtonItem",
+      "compileProbe": "UIKit/UIBarButtonItem/compile_UIBarButtonItem_state_styling"
     },
     {
       "name": "UIBarButtonItem.backButtonTitlePositionAdjustment(for:)",
@@ -56575,7 +56644,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/uikit/uibarbuttonitem/backbuttontitlepositionadjustment(for:)",
-      "area": "UIKit/UIBarButtonItem"
+      "area": "UIKit/UIBarButtonItem",
+      "compileProbe": "UIKit/UIBarButtonItem/compile_UIBarButtonItem_state_styling"
     },
     {
       "name": "UIBarButtonItem.setBackButtonTitlePositionAdjustment(_:for:)",
@@ -56589,7 +56659,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/uikit/uibarbuttonitem/setbackbuttontitlepositionadjustment(_:for:)",
-      "area": "UIKit/UIBarButtonItem"
+      "area": "UIKit/UIBarButtonItem",
+      "compileProbe": "UIKit/UIBarButtonItem/compile_UIBarButtonItem_state_styling"
     },
     {
       "name": "UIBarButtonItem.backButtonBackgroundVerticalPositionAdjustment(for:)",
@@ -56603,7 +56674,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/uikit/uibarbuttonitem/backbuttonbackgroundverticalpositionadjustment(for:)",
-      "area": "UIKit/UIBarButtonItem"
+      "area": "UIKit/UIBarButtonItem",
+      "compileProbe": "UIKit/UIBarButtonItem/compile_UIBarButtonItem_properties"
     },
     {
       "name": "UIBarButtonItem.setBackButtonBackgroundVerticalPositionAdjustment(_:for:)",
@@ -56617,7 +56689,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/uikit/uibarbuttonitem/setbackbuttonbackgroundverticalpositionadjustment(_:for:)",
-      "area": "UIKit/UIBarButtonItem"
+      "area": "UIKit/UIBarButtonItem",
+      "compileProbe": "UIKit/UIBarButtonItem/compile_UIBarButtonItem_properties"
     },
     {
       "name": "UIBarButtonItem.backgroundVerticalPositionAdjustment(for:)",
@@ -56631,7 +56704,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/uikit/uibarbuttonitem/backgroundverticalpositionadjustment(for:)",
-      "area": "UIKit/UIBarButtonItem"
+      "area": "UIKit/UIBarButtonItem",
+      "compileProbe": "UIKit/UIBarButtonItem/compile_UIBarButtonItem_properties"
     },
     {
       "name": "UIBarButtonItem.setBackgroundVerticalPositionAdjustment(_:for:)",
@@ -56645,7 +56719,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/uikit/uibarbuttonitem/setbackgroundverticalpositionadjustment(_:for:)",
-      "area": "UIKit/UIBarButtonItem"
+      "area": "UIKit/UIBarButtonItem",
+      "compileProbe": "UIKit/UIBarButtonItem/compile_UIBarButtonItem_properties"
     },
     {
       "name": "UIBarButtonItem.backgroundImage(for:barMetrics:)",
@@ -56659,7 +56734,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/uikit/uibarbuttonitem/backgroundimage(for:barmetrics:)",
-      "area": "UIKit/UIBarButtonItem"
+      "area": "UIKit/UIBarButtonItem",
+      "compileProbe": "UIKit/UIBarButtonItem/compile_UIBarButtonItem_state_styling"
     },
     {
       "name": "UIBarButtonItem.setBackgroundImage(_:for:barMetrics:)",
@@ -56673,7 +56749,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/uikit/uibarbuttonitem/setbackgroundimage(_:for:barmetrics:)",
-      "area": "UIKit/UIBarButtonItem"
+      "area": "UIKit/UIBarButtonItem",
+      "compileProbe": "UIKit/UIBarButtonItem/compile_UIBarButtonItem_state_styling"
     },
     {
       "name": "UIBarButtonItem.backgroundImage(for:style:barMetrics:)",
@@ -56687,7 +56764,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/uikit/uibarbuttonitem/backgroundimage(for:style:barmetrics:)",
-      "area": "UIKit/UIBarButtonItem"
+      "area": "UIKit/UIBarButtonItem",
+      "compileProbe": "UIKit/UIBarButtonItem/compile_UIBarButtonItem_state_styling"
     },
     {
       "name": "UIBarButtonItem.setBackgroundImage(_:for:style:barMetrics:)",
@@ -56701,7 +56779,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/uikit/uibarbuttonitem/setbackgroundimage(_:for:style:barmetrics:)",
-      "area": "UIKit/UIBarButtonItem"
+      "area": "UIKit/UIBarButtonItem",
+      "compileProbe": "UIKit/UIBarButtonItem/compile_UIBarButtonItem_state_styling"
     },
     {
       "name": "UIBarButtonItem.titlePositionAdjustment(for:)",
@@ -56715,7 +56794,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/uikit/uibarbuttonitem/titlepositionadjustment(for:)",
-      "area": "UIKit/UIBarButtonItem"
+      "area": "UIKit/UIBarButtonItem",
+      "compileProbe": "UIKit/UIBarButtonItem/compile_UIBarButtonItem_state_styling"
     },
     {
       "name": "UIBarButtonItem.setTitlePositionAdjustment(_:for:)",
@@ -56729,7 +56809,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/uikit/uibarbuttonitem/settitlepositionadjustment(_:for:)",
-      "area": "UIKit/UIBarButtonItem"
+      "area": "UIKit/UIBarButtonItem",
+      "compileProbe": "UIKit/UIBarButtonItem/compile_UIBarButtonItem_state_styling"
     },
     {
       "name": "UIBarButtonItem.isSymbolAnimationEnabled",
@@ -56743,7 +56824,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/uikit/uibarbuttonitem/issymbolanimationenabled",
-      "area": "UIKit/UIBarButtonItem"
+      "area": "UIKit/UIBarButtonItem",
+      "compileProbe": "UIKit/UIBarButtonItem/compile_UIBarButtonItem_properties"
     },
     {
       "name": "UIBarButtonItem.addSymbolEffect(_:options:animated:)",
@@ -56756,7 +56838,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/uikit/uibarbuttonitem/addsymboleffect(_:options:animated:)-3iew0",
-      "area": "UIKit/UIBarButtonItem"
+      "area": "UIKit/UIBarButtonItem",
+      "compileProbe": "UIKit/UIBarButtonItem/compile_UIBarButtonItem_symbol_effects"
     },
     {
       "name": "UIBarButtonItem.addSymbolEffect(_:options:animated:)",
@@ -56769,7 +56852,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/uikit/uibarbuttonitem/addsymboleffect(_:options:animated:)-6jx3e",
-      "area": "UIKit/UIBarButtonItem"
+      "area": "UIKit/UIBarButtonItem",
+      "compileProbe": "UIKit/UIBarButtonItem/compile_UIBarButtonItem_symbol_effects"
     },
     {
       "name": "UIBarButtonItem.addSymbolEffect(_:options:animated:)",
@@ -56782,7 +56866,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/uikit/uibarbuttonitem/addsymboleffect(_:options:animated:)-9dytr",
-      "area": "UIKit/UIBarButtonItem"
+      "area": "UIKit/UIBarButtonItem",
+      "compileProbe": "UIKit/UIBarButtonItem/compile_UIBarButtonItem_symbol_effects"
     },
     {
       "name": "UIBarButtonItem.setSymbolImage(_:contentTransition:options:)",
@@ -56795,7 +56880,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/uikit/uibarbuttonitem/setsymbolimage(_:contenttransition:options:)",
-      "area": "UIKit/UIBarButtonItem"
+      "area": "UIKit/UIBarButtonItem",
+      "compileProbe": "UIKit/UIBarButtonItem/compile_UIBarButtonItem_symbol_effects"
     },
     {
       "name": "UIBarButtonItem.removeSymbolEffect(ofType:options:animated:)",
@@ -56808,7 +56894,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/uikit/uibarbuttonitem/removesymboleffect(oftype:options:animated:)-214pl",
-      "area": "UIKit/UIBarButtonItem"
+      "area": "UIKit/UIBarButtonItem",
+      "compileProbe": "UIKit/UIBarButtonItem/compile_UIBarButtonItem_symbol_effects"
     },
     {
       "name": "UIBarButtonItem.removeSymbolEffect(ofType:options:animated:)",
@@ -56821,7 +56908,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/uikit/uibarbuttonitem/removesymboleffect(oftype:options:animated:)-7m567",
-      "area": "UIKit/UIBarButtonItem"
+      "area": "UIKit/UIBarButtonItem",
+      "compileProbe": "UIKit/UIBarButtonItem/compile_UIBarButtonItem_symbol_effects"
     },
     {
       "name": "UIBarButtonItem.removeSymbolEffect(ofType:options:animated:)",
@@ -56834,7 +56922,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/uikit/uibarbuttonitem/removesymboleffect(oftype:options:animated:)-8zc4d",
-      "area": "UIKit/UIBarButtonItem"
+      "area": "UIKit/UIBarButtonItem",
+      "compileProbe": "UIKit/UIBarButtonItem/compile_UIBarButtonItem_symbol_effects"
     },
     {
       "name": "UIBarButtonItem.removeAllSymbolEffects(options:animated:)",
@@ -56847,7 +56936,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/uikit/uibarbuttonitem/removeallsymboleffects(options:animated:)",
-      "area": "UIKit/UIBarButtonItem"
+      "area": "UIKit/UIBarButtonItem",
+      "compileProbe": "UIKit/UIBarButtonItem/compile_UIBarButtonItem_symbol_effects"
     },
     {
       "name": "UIBarButtonItem.buttonGroup",
@@ -56861,7 +56951,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/uikit/uibarbuttonitem/buttongroup",
-      "area": "UIKit/UIBarButtonItem"
+      "area": "UIKit/UIBarButtonItem",
+      "compileProbe": "UIKit/UIBarButtonItem/compile_UIBarButtonItem_properties"
     },
     {
       "name": "UIBarButtonItem.menuRepresentation",
@@ -56875,7 +56966,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/uikit/uibarbuttonitem/menurepresentation",
-      "area": "UIKit/UIBarButtonItem"
+      "area": "UIKit/UIBarButtonItem",
+      "compileProbe": "UIKit/UIBarButtonItem/compile_UIBarButtonItem_menus"
     },
     {
       "name": "UIBarButtonItem.badge",
@@ -56888,7 +56980,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/uikit/uibarbuttonitem/badge-4sz3f",
-      "area": "UIKit/UIBarButtonItem"
+      "area": "UIKit/UIBarButtonItem",
+      "compileProbe": "UIKit/UIBarButtonItem/compile_UIBarButtonItem_properties"
     },
     {
       "name": "UIBarButtonItem.Badge",
@@ -56902,7 +56995,8 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/uikit/uibarbuttonitem/badge-swift.struct",
       "area": "UIKit/UIBarButtonItem",
-      "membersTranscribed": true
+      "membersTranscribed": true,
+      "compileProbe": "UIKit/UIBarButtonItem/compile_UIBarButtonItem_Badge"
     },
     {
       "name": "UIBarButtonItem.hidesSharedBackground",
@@ -56915,7 +57009,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/uikit/uibarbuttonitem/hidessharedbackground",
-      "area": "UIKit/UIBarButtonItem"
+      "area": "UIKit/UIBarButtonItem",
+      "compileProbe": "UIKit/UIBarButtonItem/compile_UIBarButtonItem_properties"
     },
     {
       "name": "UIBarButtonItem.sharesBackground",
@@ -56928,7 +57023,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/uikit/uibarbuttonitem/sharesbackground",
-      "area": "UIKit/UIBarButtonItem"
+      "area": "UIKit/UIBarButtonItem",
+      "compileProbe": "UIKit/UIBarButtonItem/compile_UIBarButtonItem_properties"
     },
     {
       "name": "UIBarButtonItem.axisBehavior",
@@ -56971,7 +57067,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/uikit/uibarbuttonitem/identifier",
-      "area": "UIKit/UIBarButtonItem"
+      "area": "UIKit/UIBarButtonItem",
+      "compileProbe": "UIKit/UIBarButtonItem/compile_UIBarButtonItem_properties"
     },
     {
       "name": "UIBarButtonItem.isPaddingRemoved",
@@ -57008,7 +57105,8 @@
       "availability": {},
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/uikit/uibarbuttonitem/systemitem",
-      "area": "UIKit/UIBarButtonItem"
+      "area": "UIKit/UIBarButtonItem",
+      "compileProbe": "UIKit/UIBarButtonItem/compile_UIBarButtonItem_SystemItem"
     },
     {
       "name": "UIBarButtonItem.SystemItem:Equatable",
@@ -57017,7 +57115,8 @@
       "availability": {},
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/uikit/uibarbuttonitem/systemitem",
-      "area": "UIKit/UIBarButtonItem"
+      "area": "UIKit/UIBarButtonItem",
+      "compileProbe": "UIKit/UIBarButtonItem/compile_UIBarButtonItem_SystemItem"
     },
     {
       "name": "UIBarButtonItem.SystemItem:Hashable",
@@ -57026,7 +57125,8 @@
       "availability": {},
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/uikit/uibarbuttonitem/systemitem",
-      "area": "UIKit/UIBarButtonItem"
+      "area": "UIKit/UIBarButtonItem",
+      "compileProbe": "UIKit/UIBarButtonItem/compile_UIBarButtonItem_SystemItem"
     },
     {
       "name": "UIBarButtonItem.SystemItem:RawRepresentable",
@@ -57035,7 +57135,8 @@
       "availability": {},
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/uikit/uibarbuttonitem/systemitem",
-      "area": "UIKit/UIBarButtonItem"
+      "area": "UIKit/UIBarButtonItem",
+      "compileProbe": "UIKit/UIBarButtonItem/compile_UIBarButtonItem_SystemItem"
     },
     {
       "name": "UIBarButtonItem.SystemItem:Sendable",
@@ -57044,7 +57145,8 @@
       "availability": {},
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/uikit/uibarbuttonitem/systemitem",
-      "area": "UIKit/UIBarButtonItem"
+      "area": "UIKit/UIBarButtonItem",
+      "compileProbe": "UIKit/UIBarButtonItem/compile_UIBarButtonItem_SystemItem"
     },
     {
       "name": "UIBarButtonItem.SystemItem:SendableMetatype",
@@ -57053,7 +57155,8 @@
       "availability": {},
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/uikit/uibarbuttonitem/systemitem",
-      "area": "UIKit/UIBarButtonItem"
+      "area": "UIKit/UIBarButtonItem",
+      "compileProbe": "UIKit/UIBarButtonItem/compile_UIBarButtonItem_SystemItem"
     },
     {
       "name": "UIBarButtonItem.SystemItem.done",
@@ -57062,7 +57165,8 @@
       "availability": {},
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/uikit/uibarbuttonitem/systemitem/done",
-      "area": "UIKit/UIBarButtonItem"
+      "area": "UIKit/UIBarButtonItem",
+      "compileProbe": "UIKit/UIBarButtonItem/compile_UIBarButtonItem_SystemItem"
     },
     {
       "name": "UIBarButtonItem.SystemItem.cancel",
@@ -57071,7 +57175,8 @@
       "availability": {},
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/uikit/uibarbuttonitem/systemitem/cancel",
-      "area": "UIKit/UIBarButtonItem"
+      "area": "UIKit/UIBarButtonItem",
+      "compileProbe": "UIKit/UIBarButtonItem/compile_UIBarButtonItem_SystemItem"
     },
     {
       "name": "UIBarButtonItem.SystemItem.edit",
@@ -57080,7 +57185,8 @@
       "availability": {},
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/uikit/uibarbuttonitem/systemitem/edit",
-      "area": "UIKit/UIBarButtonItem"
+      "area": "UIKit/UIBarButtonItem",
+      "compileProbe": "UIKit/UIBarButtonItem/compile_UIBarButtonItem_SystemItem"
     },
     {
       "name": "UIBarButtonItem.SystemItem.save",
@@ -57089,7 +57195,8 @@
       "availability": {},
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/uikit/uibarbuttonitem/systemitem/save",
-      "area": "UIKit/UIBarButtonItem"
+      "area": "UIKit/UIBarButtonItem",
+      "compileProbe": "UIKit/UIBarButtonItem/compile_UIBarButtonItem_SystemItem"
     },
     {
       "name": "UIBarButtonItem.SystemItem.add",
@@ -57098,7 +57205,8 @@
       "availability": {},
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/uikit/uibarbuttonitem/systemitem/add",
-      "area": "UIKit/UIBarButtonItem"
+      "area": "UIKit/UIBarButtonItem",
+      "compileProbe": "UIKit/UIBarButtonItem/compile_UIBarButtonItem_SystemItem"
     },
     {
       "name": "UIBarButtonItem.SystemItem.flexibleSpace",
@@ -57107,7 +57215,8 @@
       "availability": {},
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/uikit/uibarbuttonitem/systemitem/flexiblespace",
-      "area": "UIKit/UIBarButtonItem"
+      "area": "UIKit/UIBarButtonItem",
+      "compileProbe": "UIKit/UIBarButtonItem/compile_UIBarButtonItem_SystemItem"
     },
     {
       "name": "UIBarButtonItem.SystemItem.fixedSpace",
@@ -57116,7 +57225,8 @@
       "availability": {},
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/uikit/uibarbuttonitem/systemitem/fixedspace",
-      "area": "UIKit/UIBarButtonItem"
+      "area": "UIKit/UIBarButtonItem",
+      "compileProbe": "UIKit/UIBarButtonItem/compile_UIBarButtonItem_SystemItem"
     },
     {
       "name": "UIBarButtonItem.SystemItem.compose",
@@ -57125,7 +57235,8 @@
       "availability": {},
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/uikit/uibarbuttonitem/systemitem/compose",
-      "area": "UIKit/UIBarButtonItem"
+      "area": "UIKit/UIBarButtonItem",
+      "compileProbe": "UIKit/UIBarButtonItem/compile_UIBarButtonItem_SystemItem"
     },
     {
       "name": "UIBarButtonItem.SystemItem.reply",
@@ -57134,7 +57245,8 @@
       "availability": {},
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/uikit/uibarbuttonitem/systemitem/reply",
-      "area": "UIKit/UIBarButtonItem"
+      "area": "UIKit/UIBarButtonItem",
+      "compileProbe": "UIKit/UIBarButtonItem/compile_UIBarButtonItem_SystemItem"
     },
     {
       "name": "UIBarButtonItem.SystemItem.action",
@@ -57143,7 +57255,8 @@
       "availability": {},
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/uikit/uibarbuttonitem/systemitem/action",
-      "area": "UIKit/UIBarButtonItem"
+      "area": "UIKit/UIBarButtonItem",
+      "compileProbe": "UIKit/UIBarButtonItem/compile_UIBarButtonItem_SystemItem"
     },
     {
       "name": "UIBarButtonItem.SystemItem.organize",
@@ -57152,7 +57265,8 @@
       "availability": {},
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/uikit/uibarbuttonitem/systemitem/organize",
-      "area": "UIKit/UIBarButtonItem"
+      "area": "UIKit/UIBarButtonItem",
+      "compileProbe": "UIKit/UIBarButtonItem/compile_UIBarButtonItem_SystemItem"
     },
     {
       "name": "UIBarButtonItem.SystemItem.bookmarks",
@@ -57161,7 +57275,8 @@
       "availability": {},
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/uikit/uibarbuttonitem/systemitem/bookmarks",
-      "area": "UIKit/UIBarButtonItem"
+      "area": "UIKit/UIBarButtonItem",
+      "compileProbe": "UIKit/UIBarButtonItem/compile_UIBarButtonItem_SystemItem"
     },
     {
       "name": "UIBarButtonItem.SystemItem.search",
@@ -57170,7 +57285,8 @@
       "availability": {},
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/uikit/uibarbuttonitem/systemitem/search",
-      "area": "UIKit/UIBarButtonItem"
+      "area": "UIKit/UIBarButtonItem",
+      "compileProbe": "UIKit/UIBarButtonItem/compile_UIBarButtonItem_SystemItem"
     },
     {
       "name": "UIBarButtonItem.SystemItem.refresh",
@@ -57179,7 +57295,8 @@
       "availability": {},
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/uikit/uibarbuttonitem/systemitem/refresh",
-      "area": "UIKit/UIBarButtonItem"
+      "area": "UIKit/UIBarButtonItem",
+      "compileProbe": "UIKit/UIBarButtonItem/compile_UIBarButtonItem_SystemItem"
     },
     {
       "name": "UIBarButtonItem.SystemItem.stop",
@@ -57188,7 +57305,8 @@
       "availability": {},
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/uikit/uibarbuttonitem/systemitem/stop",
-      "area": "UIKit/UIBarButtonItem"
+      "area": "UIKit/UIBarButtonItem",
+      "compileProbe": "UIKit/UIBarButtonItem/compile_UIBarButtonItem_SystemItem"
     },
     {
       "name": "UIBarButtonItem.SystemItem.camera",
@@ -57197,7 +57315,8 @@
       "availability": {},
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/uikit/uibarbuttonitem/systemitem/camera",
-      "area": "UIKit/UIBarButtonItem"
+      "area": "UIKit/UIBarButtonItem",
+      "compileProbe": "UIKit/UIBarButtonItem/compile_UIBarButtonItem_SystemItem"
     },
     {
       "name": "UIBarButtonItem.SystemItem.trash",
@@ -57206,7 +57325,8 @@
       "availability": {},
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/uikit/uibarbuttonitem/systemitem/trash",
-      "area": "UIKit/UIBarButtonItem"
+      "area": "UIKit/UIBarButtonItem",
+      "compileProbe": "UIKit/UIBarButtonItem/compile_UIBarButtonItem_SystemItem"
     },
     {
       "name": "UIBarButtonItem.SystemItem.play",
@@ -57215,7 +57335,8 @@
       "availability": {},
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/uikit/uibarbuttonitem/systemitem/play",
-      "area": "UIKit/UIBarButtonItem"
+      "area": "UIKit/UIBarButtonItem",
+      "compileProbe": "UIKit/UIBarButtonItem/compile_UIBarButtonItem_SystemItem"
     },
     {
       "name": "UIBarButtonItem.SystemItem.pause",
@@ -57224,7 +57345,8 @@
       "availability": {},
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/uikit/uibarbuttonitem/systemitem/pause",
-      "area": "UIKit/UIBarButtonItem"
+      "area": "UIKit/UIBarButtonItem",
+      "compileProbe": "UIKit/UIBarButtonItem/compile_UIBarButtonItem_SystemItem"
     },
     {
       "name": "UIBarButtonItem.SystemItem.rewind",
@@ -57233,7 +57355,8 @@
       "availability": {},
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/uikit/uibarbuttonitem/systemitem/rewind",
-      "area": "UIKit/UIBarButtonItem"
+      "area": "UIKit/UIBarButtonItem",
+      "compileProbe": "UIKit/UIBarButtonItem/compile_UIBarButtonItem_SystemItem"
     },
     {
       "name": "UIBarButtonItem.SystemItem.fastForward",
@@ -57242,7 +57365,8 @@
       "availability": {},
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/uikit/uibarbuttonitem/systemitem/fastforward",
-      "area": "UIKit/UIBarButtonItem"
+      "area": "UIKit/UIBarButtonItem",
+      "compileProbe": "UIKit/UIBarButtonItem/compile_UIBarButtonItem_SystemItem"
     },
     {
       "name": "UIBarButtonItem.SystemItem.undo",
@@ -57256,7 +57380,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/uikit/uibarbuttonitem/systemitem/undo",
-      "area": "UIKit/UIBarButtonItem"
+      "area": "UIKit/UIBarButtonItem",
+      "compileProbe": "UIKit/UIBarButtonItem/compile_UIBarButtonItem_SystemItem"
     },
     {
       "name": "UIBarButtonItem.SystemItem.redo",
@@ -57270,7 +57395,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/uikit/uibarbuttonitem/systemitem/redo",
-      "area": "UIKit/UIBarButtonItem"
+      "area": "UIKit/UIBarButtonItem",
+      "compileProbe": "UIKit/UIBarButtonItem/compile_UIBarButtonItem_SystemItem"
     },
     {
       "name": "UIBarButtonItem.SystemItem.close",
@@ -57284,7 +57410,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/uikit/uibarbuttonitem/systemitem/close",
-      "area": "UIKit/UIBarButtonItem"
+      "area": "UIKit/UIBarButtonItem",
+      "compileProbe": "UIKit/UIBarButtonItem/compile_UIBarButtonItem_SystemItem"
     },
     {
       "name": "UIBarButtonItem.SystemItem.writingTools",
@@ -57298,7 +57425,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/uikit/uibarbuttonitem/systemitem/writingtools",
-      "area": "UIKit/UIBarButtonItem"
+      "area": "UIKit/UIBarButtonItem",
+      "compileProbe": "UIKit/UIBarButtonItem/compile_UIBarButtonItem_SystemItem"
     },
     {
       "name": "UIBarButtonItem.SystemItem.pageCurl",
@@ -57316,7 +57444,8 @@
         "iOS": "11.0",
         "iPadOS": "11.0",
         "macCatalyst": "13.1"
-      }
+      },
+      "compileProbe": "UIKit/UIBarButtonItem/compile_UIBarButtonItem_SystemItem"
     },
     {
       "name": "UIBarButtonItem.SystemItem.init(rawValue:)",
@@ -57325,7 +57454,8 @@
       "availability": {},
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/uikit/uibarbuttonitem/systemitem/init(rawvalue:)",
-      "area": "UIKit/UIBarButtonItem"
+      "area": "UIKit/UIBarButtonItem",
+      "compileProbe": "UIKit/UIBarButtonItem/compile_UIBarButtonItem_SystemItem"
     },
     {
       "name": "UIBarButtonItem.SystemItem.rawValue",
@@ -57334,7 +57464,8 @@
       "availability": {},
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/uikit/uibarbuttonitem/systemitem",
-      "area": "UIKit/UIBarButtonItem"
+      "area": "UIKit/UIBarButtonItem",
+      "compileProbe": "UIKit/UIBarButtonItem/compile_UIBarButtonItem_SystemItem"
     },
     {
       "name": "UIBarButtonItem.Style:BitwiseCopyable",
@@ -57343,7 +57474,8 @@
       "availability": {},
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/uikit/uibarbuttonitem/style-swift.enum",
-      "area": "UIKit/UIBarButtonItem"
+      "area": "UIKit/UIBarButtonItem",
+      "compileProbe": "UIKit/UIBarButtonItem/compile_UIBarButtonItem_Style"
     },
     {
       "name": "UIBarButtonItem.Style:Equatable",
@@ -57352,7 +57484,8 @@
       "availability": {},
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/uikit/uibarbuttonitem/style-swift.enum",
-      "area": "UIKit/UIBarButtonItem"
+      "area": "UIKit/UIBarButtonItem",
+      "compileProbe": "UIKit/UIBarButtonItem/compile_UIBarButtonItem_Style"
     },
     {
       "name": "UIBarButtonItem.Style:Hashable",
@@ -57361,7 +57494,8 @@
       "availability": {},
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/uikit/uibarbuttonitem/style-swift.enum",
-      "area": "UIKit/UIBarButtonItem"
+      "area": "UIKit/UIBarButtonItem",
+      "compileProbe": "UIKit/UIBarButtonItem/compile_UIBarButtonItem_Style"
     },
     {
       "name": "UIBarButtonItem.Style:RawRepresentable",
@@ -57370,7 +57504,8 @@
       "availability": {},
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/uikit/uibarbuttonitem/style-swift.enum",
-      "area": "UIKit/UIBarButtonItem"
+      "area": "UIKit/UIBarButtonItem",
+      "compileProbe": "UIKit/UIBarButtonItem/compile_UIBarButtonItem_Style"
     },
     {
       "name": "UIBarButtonItem.Style:Sendable",
@@ -57379,7 +57514,8 @@
       "availability": {},
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/uikit/uibarbuttonitem/style-swift.enum",
-      "area": "UIKit/UIBarButtonItem"
+      "area": "UIKit/UIBarButtonItem",
+      "compileProbe": "UIKit/UIBarButtonItem/compile_UIBarButtonItem_Style"
     },
     {
       "name": "UIBarButtonItem.Style:SendableMetatype",
@@ -57388,7 +57524,8 @@
       "availability": {},
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/uikit/uibarbuttonitem/style-swift.enum",
-      "area": "UIKit/UIBarButtonItem"
+      "area": "UIKit/UIBarButtonItem",
+      "compileProbe": "UIKit/UIBarButtonItem/compile_UIBarButtonItem_Style"
     },
     {
       "name": "UIBarButtonItem.Style.plain",
@@ -57397,7 +57534,8 @@
       "availability": {},
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/uikit/uibarbuttonitem/style-swift.enum/plain",
-      "area": "UIKit/UIBarButtonItem"
+      "area": "UIKit/UIBarButtonItem",
+      "compileProbe": "UIKit/UIBarButtonItem/compile_UIBarButtonItem_Style"
     },
     {
       "name": "UIBarButtonItem.Style.prominent",
@@ -57411,7 +57549,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/uikit/uibarbuttonitem/style-swift.enum/prominent",
-      "area": "UIKit/UIBarButtonItem"
+      "area": "UIKit/UIBarButtonItem",
+      "compileProbe": "UIKit/UIBarButtonItem/compile_UIBarButtonItem_Style"
     },
     {
       "name": "UIBarButtonItem.Style.bordered",
@@ -57429,7 +57568,8 @@
         "iOS": "8.0",
         "iPadOS": "8.0",
         "macCatalyst": "13.1"
-      }
+      },
+      "compileProbe": "UIKit/UIBarButtonItem/compile_UIBarButtonItem_Style"
     },
     {
       "name": "UIBarButtonItem.Style.done",
@@ -57449,7 +57589,8 @@
         "iPadOS": "26.0",
         "macCatalyst": "26.0",
         "visionOS": "26.0"
-      }
+      },
+      "compileProbe": "UIKit/UIBarButtonItem/compile_UIBarButtonItem_Style"
     },
     {
       "name": "UIBarButtonItem.Style.init(rawValue:)",
@@ -57458,7 +57599,8 @@
       "availability": {},
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/uikit/uibarbuttonitem/style-swift.enum/init(rawvalue:)",
-      "area": "UIKit/UIBarButtonItem"
+      "area": "UIKit/UIBarButtonItem",
+      "compileProbe": "UIKit/UIBarButtonItem/compile_UIBarButtonItem_Style"
     },
     {
       "name": "UIBarButtonItem.Style.rawValue",
@@ -57467,7 +57609,8 @@
       "availability": {},
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/uikit/uibarbuttonitem/style-swift.enum",
-      "area": "UIKit/UIBarButtonItem"
+      "area": "UIKit/UIBarButtonItem",
+      "compileProbe": "UIKit/UIBarButtonItem/compile_UIBarButtonItem_Style"
     },
     {
       "name": "UIBarButtonItem.AxisBehavior:BitwiseCopyable",
@@ -57632,7 +57775,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/uikit/uibarbuttonitem/badge-swift.struct",
-      "area": "UIKit/UIBarButtonItem"
+      "area": "UIKit/UIBarButtonItem",
+      "compileProbe": "UIKit/UIBarButtonItem/compile_UIBarButtonItem_Badge"
     },
     {
       "name": "UIBarButtonItem.Badge:Sendable",
@@ -57645,7 +57789,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/uikit/uibarbuttonitem/badge-swift.struct",
-      "area": "UIKit/UIBarButtonItem"
+      "area": "UIKit/UIBarButtonItem",
+      "compileProbe": "UIKit/UIBarButtonItem/compile_UIBarButtonItem_Badge"
     },
     {
       "name": "UIBarButtonItem.Badge:SendableMetatype",
@@ -57658,7 +57803,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/uikit/uibarbuttonitem/badge-swift.struct",
-      "area": "UIKit/UIBarButtonItem"
+      "area": "UIKit/UIBarButtonItem",
+      "compileProbe": "UIKit/UIBarButtonItem/compile_UIBarButtonItem_Badge"
     },
     {
       "name": "UIBarButtonItem.Badge.backgroundColor",
@@ -57671,7 +57817,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/uikit/uibarbuttonitem/badge-swift.struct/backgroundcolor",
-      "area": "UIKit/UIBarButtonItem"
+      "area": "UIKit/UIBarButtonItem",
+      "compileProbe": "UIKit/UIBarButtonItem/compile_UIBarButtonItem_Badge"
     },
     {
       "name": "UIBarButtonItem.Badge.font",
@@ -57684,7 +57831,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/uikit/uibarbuttonitem/badge-swift.struct/font",
-      "area": "UIKit/UIBarButtonItem"
+      "area": "UIKit/UIBarButtonItem",
+      "compileProbe": "UIKit/UIBarButtonItem/compile_UIBarButtonItem_Badge"
     },
     {
       "name": "UIBarButtonItem.Badge.foregroundColor",
@@ -57697,7 +57845,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/uikit/uibarbuttonitem/badge-swift.struct/foregroundcolor",
-      "area": "UIKit/UIBarButtonItem"
+      "area": "UIKit/UIBarButtonItem",
+      "compileProbe": "UIKit/UIBarButtonItem/compile_UIBarButtonItem_Badge"
     },
     {
       "name": "UIBarButtonItem.Badge.stringValue",
@@ -57710,7 +57859,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/uikit/uibarbuttonitem/badge-swift.struct/stringvalue",
-      "area": "UIKit/UIBarButtonItem"
+      "area": "UIKit/UIBarButtonItem",
+      "compileProbe": "UIKit/UIBarButtonItem/compile_UIBarButtonItem_Badge"
     },
     {
       "name": "UIBarButtonItem.Badge.count(_:)",
@@ -57723,7 +57873,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/uikit/uibarbuttonitem/badge-swift.struct/count(_:)",
-      "area": "UIKit/UIBarButtonItem"
+      "area": "UIKit/UIBarButtonItem",
+      "compileProbe": "UIKit/UIBarButtonItem/compile_UIBarButtonItem_Badge"
     },
     {
       "name": "UIBarButtonItem.Badge.indicator()",
@@ -57736,7 +57887,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/uikit/uibarbuttonitem/badge-swift.struct/indicator()",
-      "area": "UIKit/UIBarButtonItem"
+      "area": "UIKit/UIBarButtonItem",
+      "compileProbe": "UIKit/UIBarButtonItem/compile_UIBarButtonItem_Badge"
     },
     {
       "name": "UIBarButtonItem.Badge.string(_:)",
@@ -57749,7 +57901,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/uikit/uibarbuttonitem/badge-swift.struct/string(_:)",
-      "area": "UIKit/UIBarButtonItem"
+      "area": "UIKit/UIBarButtonItem",
+      "compileProbe": "UIKit/UIBarButtonItem/compile_UIBarButtonItem_Badge"
     },
     {
       "name": "UIBarButtonItem.Badge.==(_:_:)",
@@ -57763,7 +57916,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swift/equatable/==(_:_:)",
-      "area": "UIKit/UIBarButtonItem"
+      "area": "UIKit/UIBarButtonItem",
+      "compileProbe": "UIKit/UIBarButtonItem/compile_UIBarButtonItem_Badge"
     }
   ]
 }

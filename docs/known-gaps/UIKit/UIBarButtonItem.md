@@ -35,3 +35,13 @@ The memo is `docs/spec/UIKit/UIBarButtonItem.md`. `api-docs/UIKit.json` holds ev
   drawing; their storage per `UIBarMetrics` is not specified.
 - Of `UIBarButtonItemGroup` only the initializer is declared (`docs/known-gaps/UIKit/UINavigationController.md`), so a group's items
   cannot be read.
+
+## Public compile probes that stay failing on the target
+
+Each names types or protocols the target does not declare (table and list above); all are under `conformance/probes/UIKit/UIBarButtonItem/`.
+
+- `compile_UIBarButtonItem_menus`: `UIAction`, `UIMenu`, `UIMenuElement`, `UIContextMenuConfiguration.ElementOrder`.
+- `compile_UIBarButtonItem_state_styling`: `UIControl.State`, `UIOffset`.
+- `compile_UIBarButtonItem_symbol_effects`: the `SymbolEffect` protocols and `SymbolEffectOptions`.
+- `compile_UIBarButtonItem_appearance_protocols`: `UIAccessibilityIdentification`, `UIAppearance`,
+  `UIPopoverPresentationControllerSourceItem`, `UISpringLoadedInteractionSupporting`.
