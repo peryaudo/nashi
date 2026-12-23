@@ -20,7 +20,8 @@ What the area leaves out. The memo is `docs/spec/UIKit/TextInput.md`.
 
 ## Keyboards
 
-- No software or hardware keyboard is shown, and acquiring focus posts no keyboard notification
+- No software or hardware keyboard takes input: the picture of the screen shows a drawn one
+  ([KeyboardLook](KeyboardLook.md)), and acquiring focus posts no keyboard notification
   (`docs/known-gaps/UIKit/KeyboardNotifications.md`). The `UITextInputTraits` properties stay declared and unimplemented.
 - `inputView`, `inputAccessoryView`, `reloadInputViews()`, `textInputMode`, key commands and `UIPress` delivery to the first
   responder are not declared.

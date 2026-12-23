@@ -72,16 +72,22 @@ internal func drawSystemChrome(in context: CGContext, over window: UIWindow) {
         context.fillPath()
     }
 
-    let font = StatusBarClock.font
-    let line = StatusBarClock.text
-    guard let runs = font.runs(line) else { fatalError("StatusBarClock: the system font cannot draw \(line)") }
+    // Centred in the strip left of the pill, on the baseline the simulator's pictures show.
+    drawChromeText(StatusBarClock.text, font: StatusBarClock.font, centre: screen.minX + 74, baseline: 39, in: context)
+}
+
+/// One line of the system's own text in the fill color, its middle at `centre`.
+@MainActor
+internal func drawChromeText(_ line: String, font: UIFont, centre: CGFloat, baseline: CGFloat, in context: CGContext) {
+    guard let runs = font.runs(line) else { fatalError("drawChromeText: the system font cannot draw \(line)") }
     let measured = runs.map { run in
         let ratio = font.pointSize / CGFloat(run.face.units)
         return (run: run, ratio: ratio,
-                width: run.face.measure(run.text, member: "StatusBarClock.text").0 * ratio)
+                width: run.face.measure(run.text, member: "drawChromeText").0 * ratio)
     }
-    // Centred in the strip left of the pill, on the baseline the simulator's pictures show.
-    context.translateBy(x: screen.minX + 74 - measured.reduce(0) { $0 + $1.width } / 2, y: 39)
+    context.saveGState()
+    defer { context.restoreGState() }
+    context.translateBy(x: centre - measured.reduce(0) { $0 + $1.width } / 2, y: baseline)
     context.scaleBy(x: 1, y: -1)
     for part in measured {
         context.saveGState()

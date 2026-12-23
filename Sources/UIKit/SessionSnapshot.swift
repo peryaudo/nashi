@@ -115,6 +115,7 @@ private func screenshot(_ window: UIWindow) -> SessionResponse {
     context.nashiPicturesScreen = true
     window.layer.render(in: context)
     context.translateBy(x: bounds.origin.x - window.frame.origin.x, y: bounds.origin.y - window.frame.origin.y)
+    drawKeyboard(in: context, over: window)
     drawSystemChrome(in: context, over: window)
     var rgba = withExtendedLifetime(context) {
         Array(UnsafeRawBufferPointer(start: data, count: byteCount))

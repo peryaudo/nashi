@@ -3259,6 +3259,171 @@ final class SwiftUIAppSceneTests: XCTestCase {
         XCTAssertTrue(ended.silentSuccess, ended.everything)
     }
 
+    func testSessionScreenshotShowsTheKeyboardOverTheContentWhileItIsUp() throws {
+        let build = try ModuleBuild.made()
+        var flags = try Flags.read(repository.appendingPathComponent(".build/nashi-target"))
+        flags.swiftc_flags += ["-package-name", "NashiUI"]
+        let source = """
+            import UIKit
+            import ImageIO
+            import Foundation
+            import Glibc
+            func request(_ directory: String) -> [UInt8] {
+                let descriptor = open(directory, O_RDONLY | O_DIRECTORY)
+                let client = socket(AF_UNIX, Int32(SOCK_STREAM.rawValue), 0)
+                precondition(descriptor >= 0 && client >= 0)
+                var address = sockaddr_un()
+                address.sun_family = sa_family_t(AF_UNIX)
+                withUnsafeMutableBytes(of: &address.sun_path) {
+                    $0.copyBytes(from: "/proc/self/fd/\\(descriptor)/requests.sock".utf8)
+                }
+                let connected = withUnsafePointer(to: &address) {
+                    $0.withMemoryRebound(to: sockaddr.self, capacity: 1) {
+                        connect(client, $0, socklen_t(MemoryLayout<sockaddr_un>.size))
+                    }
+                }
+                var screenshot: UInt8 = 2
+                precondition(connected == 0 && send(client, &screenshot, 1, 0) == 1)
+                var response: [UInt8] = []
+                var chunk = [UInt8](repeating: 0, count: 65536)
+                while true {
+                    let count = recv(client, &chunk, chunk.count, 0)
+                    precondition(count >= 0)
+                    if count == 0 { break }
+                    response += chunk[0..<count]
+                }
+                close(client)
+                close(descriptor)
+                precondition(response.count > 9 && response[0] == 0, "no screenshot")
+                return Array(response[9...])
+            }
+            func bitmap(_ width: Int, _ height: Int) -> CGContext {
+                CGContext(data: nil, width: width, height: height, bitsPerComponent: 8, bytesPerRow: width * 4,
+                          space: CGColorSpaceCreateDeviceRGB(),
+                          bitmapInfo: CGBitmapInfo.byteOrder32Big.rawValue | CGImageAlphaInfo.premultipliedLast.rawValue)!
+            }
+            func pixel(_ context: CGContext, _ x: Int, _ y: Int) -> [Int] {
+                let bytes = context.data!.assumingMemoryBound(to: UInt8.self)
+                return (0..<3).map { Int(bytes[y * context.bytesPerRow + x * 4 + $0]) }
+            }
+            typealias Picture = [[Int]]
+            let width = 1206, height = 2622
+            func decode(_ png: [UInt8]) -> Picture {
+                let source = CGImageSourceCreateWithData(Data(png) as CFData, nil)!
+                let image = CGImageSourceCreateImageAtIndex(source, 0, nil)!
+                precondition(image.width == width && image.height == height)
+                let context = bitmap(width, height)
+                context.draw(image, in: CGRect(x: 0, y: 0, width: width, height: height))
+                return (0..<height).map { y in (0..<width).map { x in
+                    let c = pixel(context, x, y)
+                    return c[0] << 16 | c[1] << 8 | c[2]
+                } }
+            }
+            func onMain<T>(_ body: @MainActor () -> T) -> T {
+                nonisolated(unsafe) var result: T?
+                DispatchQueue.main.sync { MainActor.assumeIsolated { result = body() } }
+                return result!
+            }
+            // Takes text and draws nothing.
+            final class Input: UIView, UIKeyInput {
+                var typed = ""
+                override var canBecomeFirstResponder: Bool { true }
+                var hasText: Bool { !typed.isEmpty }
+                func insertText(_ text: String) { typed += text }
+                func deleteBackward() { _ = typed.popLast() }
+            }
+            // The keyboard's frame on this screen begins 335 points above the bottom.
+            let top = (874 - 335) * 3
+            let red = 0xff0000
+            func count(_ picture: Picture, _ color: Int, _ x: Range<Int>, _ y: Range<Int>) -> Int {
+                y.reduce(0) { sum, row in sum + x.filter { picture[row][$0] == color }.count }
+            }
+            // In points from the keyboard's top: the three rows of letters, shift, delete and return.
+            func box(_ x: Double, _ y: Double, _ width: Double, _ height: Double) -> (Range<Int>, Range<Int>) {
+                (Int(x * 3)..<Int((x + width) * 3), top + Int(y * 3)..<top + Int((y + height) * 3))
+            }
+            let q = box(3, 10, 34, 43), a = box(23, 64, 34, 43), z = box(63.5, 118, 34, 43)
+            let shift = box(4, 118, 43, 43), delete = box(355, 118, 43, 43), back = box(314, 172, 85, 43)
+            func checkKeyboard(_ picture: Picture, ground: Int, letter: Int, other: Int, ink: Int) {
+                // The ground begins exactly at the frame's edge and reaches the screen's corners.
+                for (x, y) in [(0, top), (1205, top), (603, top + 29), (0, 2621), (1205, 2621), (603, 2400)] {
+                    precondition(picture[y][x] == ground, "ground at \\(x), \\(y): \\(picture[y][x])")
+                }
+                for (keys, fill) in [([q, a, z], letter), ([shift, delete, back], other)] {
+                    for key in keys {
+                        precondition(count(picture, fill, key.0, key.1) > 5000, "no key at \\(key)")
+                        precondition(count(picture, ink, key.0, key.1) > 50, "no letter or mark at \\(key)")
+                    }
+                }
+                precondition(count(picture, red, 0..<1206, top..<2622) == 0, "content shows through")
+            }
+            class Delegate: UIResponder, UIApplicationDelegate {
+                var window: UIWindow?
+                func application(_ application: UIApplication, didFinishLaunchingWithOptions options: [UIApplication.LaunchOptionsKey: Any]?) -> Bool {
+                    StatusBarClock.now = { Date(timeIntervalSince1970: 0) }
+                    StatusBarClock.timeZone = { TimeZone(secondsFromGMT: 0)! }
+                    StatusBarClock.locale = { Locale(identifier: "en_US") }
+                    let window = UIWindow(frame: UIScreen.main.bounds)
+                    let controller = UIViewController()
+                    controller.view.backgroundColor = .white
+                    // Red from above the keyboard's frame to the bottom of the screen.
+                    let content = UIView(frame: CGRect(x: 0, y: 500, width: 402, height: 374))
+                    content.backgroundColor = UIColor(red: 1, green: 0, blue: 0, alpha: 1)
+                    controller.view.addSubview(content)
+                    let input = Input(frame: CGRect(x: 20, y: 200, width: 200, height: 40))
+                    controller.view.addSubview(input)
+                    window.rootViewController = controller
+                    self.window = window
+                    window.makeKeyAndVisible()
+                    let directory = String(cString: getenv("NASHI_SESSION_DIRECTORY")!)
+                    Thread.detachNewThread {
+                        let before = decode(request(directory))
+                        precondition(count(before, red, 0..<1206, top..<2400) == 1206 * (2400 - top))
+                        let views = onMain { () -> Int in
+                            let views = window.subviews.count + controller.view.subviews.count
+                            precondition(input.becomeFirstResponder())
+                            return views
+                        }
+                        let up = decode(request(directory))
+                        precondition(up[..<top].elementsEqual(before[..<top]), "the content above changed")
+                        checkKeyboard(up, ground: 0xd1d4d9, letter: 0xffffff, other: 0xabb1ba, ink: 0)
+                        onMain {
+                            precondition(window.subviews.count + controller.view.subviews.count == views)
+                            // What the keyboard covers is still hit and typed into as before.
+                            precondition(window.hitTest(CGPoint(x: 200, y: 700), with: nil) === content)
+                            input.insertText("a")
+                            precondition(input.typed == "a")
+                            window.overrideUserInterfaceStyle = .dark
+                        }
+                        let dark = decode(request(directory))
+                        checkKeyboard(dark, ground: 0x2b2b2b, letter: 0x6b6b6b, other: 0x464646, ink: 0xffffff)
+                        onMain {
+                            window.overrideUserInterfaceStyle = .light
+                            precondition(input.resignFirstResponder())
+                        }
+                        precondition(decode(request(directory)).elementsEqual(before), "the keyboard stayed")
+                        try! FileManager.default.removeItem(atPath: directory)
+                        exit(0)
+                    }
+                    return true
+                }
+            }
+            var template = Array("/tmp/nashi-keyboard-XXXXXX".utf8CString)
+            precondition(template.withUnsafeMutableBufferPointer { mkdtemp($0.baseAddress!) != nil })
+            setenv("NASHI_SESSION_DIRECTORY", String(decoding: template.dropLast().map { UInt8(bitPattern: $0) }, as: UTF8.self), 1)
+            _ = UIApplicationMain(CommandLine.argc, CommandLine.unsafeArgv, nil, NSStringFromClass(Delegate.self))
+            """
+        let (compiled, program) = try build.compile(source, name: "keyboard-look", with: flags)
+        XCTAssertTrue(compiled.silentSuccess, compiled.everything)
+        guard compiled.silentSuccess else { return }
+        let fonts = repository.appendingPathComponent("ThirdParty/liberation-fonts")
+        let ended = try execute(["/usr/bin/env",
+                                 "NASHI_SYSTEM_FONT_REGULAR=\(fonts.appendingPathComponent("LiberationSans-Regular.ttf").path)",
+                                 "NASHI_SYSTEM_FONT_BOLD=\(fonts.appendingPathComponent("LiberationSans-Bold.ttf").path)",
+                                 program.path])
+        XCTAssertTrue(ended.silentSuccess, ended.everything)
+    }
+
     func testSessionScreenshotCutsTheSheetsBottomCorners() throws {
         let build = try ModuleBuild.made()
         let flags = try Flags.read(repository.appendingPathComponent(".build/nashi-target"))

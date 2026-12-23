@@ -42,7 +42,7 @@ the material; editing views of a `UITextField` outside search (none are added); 
 - `searchable(text:isPresented:placement:prompt:)`: presenting and dismissing search from a `Bool` binding.
 - `onSubmit(of: .search)` and submission of the query; `searchPresentationToolbarBehavior(_:)`, `SearchPresentationToolbarBehavior`, the find navigator
   (`findNavigator(isPresented:)`, `findDisabled(_:)`, `replaceDisabled(_:)`, `FindContext`).
-- The keyboard itself (nothing is drawn in its place) and the clear-image tap action. The resting clear-image geometry is modeled from the SystemFont transitions.
+- The keyboard as a thing that takes input (it is only drawn, [KeyboardLook](../UIKit/KeyboardLook.md)) and the clear-image tap action. The resting clear-image geometry is modeled from the SystemFont transitions.
 - Search in a `NavigationSplitView`, in a `TabView`'s search tab, on iPad and Mac.
 
 ## A query written while no body reads it
