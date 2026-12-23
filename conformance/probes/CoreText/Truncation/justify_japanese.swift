@@ -198,4 +198,15 @@ func probe_CoreText_Truncation_justify_japanese(_ r: Recorder) {
             }
         }
     }
+    do {
+        guard let biz20 = checkedFont("BIZUDGothic-Regular", 20) else { return }
+        let texts: [(String, String)] = [("weather", "\u{6771}\u{4EAC}\u{306F} \u{96E8}\u{3067}\u{3059}"), ("kanaKanji", "\u{304B}\u{306A} \u{6F22}\u{304B}\u{306A}"), ("kanaRun", "\u{3072}\u{3089}\u{304C}\u{306A} \u{6F22}\u{5B57}"), ("katakana", "\u{30AB}\u{30BF}\u{30AB}\u{30CA}\u{8A9E} \u{30E9}\u{30FC}\u{30E1}\u{30F3}"), ("punctuated", "\u{96E8}\u{3067}\u{3001}\u{304B}\u{306A} \u{6F22}\u{3002}\u{3042}\u{3063}"), ("latinToo", "ab\u{304B}\u{306A} \u{6F22}\u{30AB}cd"), ("unspaced", "\u{6771}\u{4EAC}\u{306F}\u{96E8}\u{3067}\u{3059}")]
+        for (name, text) in texts {
+            let line = makeLine(text, biz20)
+            describe(line, name + ".kana.source")
+            for less in [0.5, 1, 2, 4, 8, 20, 40] {
+                justify("\(name).kana\(Int(less * 10))", line, 1, measured(line) - less)
+            }
+        }
+    }
 }
