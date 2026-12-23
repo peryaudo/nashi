@@ -112,3 +112,4 @@ below needs a new probe or a new oracle request.
   containment of a circle united and intersected with itself turned by 1e-9 and 1e-3, or with a
   circle at tangent distance plus or minus 1e-9 and 1e-3. What "Nearly touching curves" above says
   of the target is not compared with the oracle.
+- Review finding open, not verified against the oracle: `Sources/CoreGraphics/PathSets.swift`:552: lineIntersection(_:using:) and lineSubtracting(_:using:) on a receiver whose straight segments overlap one another (a line that goes back over itself, or the same segment in two subpaths) inside the mask: the target keeps one pass in lineIntersection and puts the other in lineSubtracting.
