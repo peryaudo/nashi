@@ -185,10 +185,11 @@ Justification: where the room goes (s is the font size; U+0020 and U+00A0 are sp
   from the spaces, without limit, a space before a space taking twice as much. The limits are proportional to
   the size at 16, 20 and 40 points. A factor of 0.25, 0.5 or 0.99 gives nil when squeezing
   (`justify_squeeze`, `justify_far_widths`, `justify_space_kinds`).
-  - Below, a letter is a Latin character or a kana. Gaps between two ideographs or punctuation marks do not
-    shrink. Without spaces the others share the whole room without limit, and a line with none gets nil; a gap
-    between a kana and an ideograph takes half the share of one between two kana (`justify_japanese`,
-    `justify_single_word`, `justify_japanese_punctuation`, `source_justified`).
+  - Below, a letter is a Latin character or a kana. A gap between two letters has one share; a gap between a
+    letter and an ideograph or punctuation mark, and one between a kana and the prolonged sound mark U+30FC,
+    half a share; a gap between two ideographs or punctuation marks none. Without spaces the gaps share the
+    whole room in these proportions without limit, and a line with none that shrinks gets nil
+    (`justify_japanese`, `justify_single_word`, `justify_japanese_punctuation`, `source_justified`).
   - Beside spaces, gaps between letters shrink as Latin ones do. An ideograph or punctuation mark before a
     space makes a gap that shrinks as a space does, but not where a letter stands before it. Where a line has
     ideographs, punctuation or the prolonged sound mark U+30FC, the spaces and these gaps shrink first,
@@ -243,14 +244,6 @@ Public probes of `conformance/probes/CoreText/Truncation/`, by point.
 | J7, J8, J9 | justify_squeeze, justify_kerned_and_joined, justify_result_queries |
 | R1 | type_raw_values |
 
-## Added after the answers above, not yet answered
-
-These inputs were added to the probes named; the oracle has not answered them.
-
-| Inputs | Probes |
-|---|---|
-| Squeezing text without spaces where Latin letters meet Japanese characters | justify_japanese |
-
 ## Not probed
 
 Trapping unless said otherwise:
@@ -264,11 +257,12 @@ Trapping unless said otherwise:
 - `CTLineCreateJustifiedLine`: white space other than the recorded kinds; several of U+3000 or U+00A0 at the
   end; spaces of different gap sizes (the inputs of
   `source_justified` with spaces in a 32-point token ask 115 points of a 110-point line, which stays whole, so
-  they make no such line); squeezing without spaces between Latin and Japanese characters or beside
-  punctuation or U+30FC other than between two full-width characters; in a spaced line with ideographs,
-  punctuation or U+30FC, a gap between Latin and punctuation, a gap between U+30FC and anything but a kana,
-  U+30FC before a space, a space before any other character than a letter, ideograph or punctuation mark, and
-  other scripts and forms such as half-width kana.
+  they make no such line); a gap between U+30FC and anything but a kana; U+30FC
+  before a space; in a spaced line with ideographs, punctuation or U+30FC, a space before any other character
+  than a letter, ideograph or punctuation mark; other scripts and forms such as half-width kana.
+- `CTLineCreateJustifiedLine`, recorded on one side and taken as the rule (not trapped): the half share of a
+  gap between Latin and punctuation (recorded without spaces) and of one between a kana and U+30FC (recorded
+  with spaces).
 - Tabs with the system font: not probed here, since the area measures with the test fonts only and the target
   declares no call that makes a system `CTFont`. A tab in such a line stops with `nashiUnimplemented`.
 - Right-to-left, mixed-direction and complex scripts, and removed characters such as U+00AD: the positional

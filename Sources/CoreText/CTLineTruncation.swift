@@ -487,26 +487,12 @@ private enum Script {
     static func giving(_ first: Script, _ second: Script) -> CGFloat? {
         if first.isFullWidth && second.isFullWidth { return 0 }
         if first.isLetter && second.isLetter { return 1 }
+        if first.isLetter && second.isFullWidth || first.isFullWidth && second.isLetter { return 0.5 }
         switch (first, second) {
-        case (.ideograph, .latin), (.latin, .ideograph), (.ideograph, .kana), (.kana, .ideograph),
-             (.punctuation, .kana), (.kana, .punctuation), (.prolongedSoundMark, .kana), (.kana, .prolongedSoundMark):
-            return 0.5
+        case (.prolongedSoundMark, .kana), (.kana, .prolongedSoundMark): return 0.5
         default: return nil
         }
     }
-}
-
-/// What a gap of a line without spaces gives. Latin letters beside Japanese characters and kana beside
-/// punctuation are not recorded in one.
-private func unspacedGiving(_ first: Character, _ second: Character, member: String) -> CGFloat {
-    let pair = (Script(first), Script(second))
-    switch pair {
-    case (.latin, .latin), (.kana, .kana), (.kana, .ideograph), (.ideograph, .kana): break
-    case let (a, b) where a.isFullWidth && b.isFullWidth: break
-    default: nashiUnimplemented(member)
-    }
-    guard let giving = Script.giving(pair.0, pair.1) else { nashiUnimplemented(member) }
-    return giving
 }
 
 public func CTLineCreateJustifiedLine(
@@ -621,7 +607,9 @@ public func CTLineCreateJustifiedLine(
         var giving: [Int: CGFloat] = [:]
         if room < 0 && spaces.isEmpty && doubled.isEmpty {
             for index in letters {
-                giving[index] = unspacedGiving(groups[index].character, groups[index + 1].character, member: member)
+                guard let gives = Script.giving(Script(groups[index].character), Script(groups[index + 1].character))
+                else { nashiUnimplemented(member) }
+                giving[index] = gives
             }
             letters = letters.filter { giving[$0] != 0 }
             if letters.isEmpty { return nil }
