@@ -137,9 +137,15 @@ constant, one line each (R68).
   changes of the original show in the copy.
 - U7. Equality and hash of shadows: two `NSShadow()`s; each property differing alone; colors
   that look alike but differ as objects or color spaces; nil against the default color.
+  Also the default color set explicitly against a new shadow, a nil color as receiver and
+  against a red one in both directions (`shadow_equality_of_defaults`), and two shadows with the
+  same NaN blur or NaN offset width (`shadow_nonfinite_values`).
 - U8. `NSShadow.supportsSecureCoding` and `NSTextAttachment.supportsSecureCoding`.
 - U9. Every property of `NSTextAttachment()`, of `init(data: nil, ofType: nil)`: nil, zero,
   `allowsTextAttachmentView` true, `usesTextAttachmentView` either value.
+  `usesTextAttachmentView` also for an image, for PNG data with `public.png` and for a file
+  type with a registered provider class, each with `allowsTextAttachmentView` true and false
+  (`attachment_view_flag_and_padding`).
 - U10. `init(data:ofType:)` with data and a type: whether `contents` and `fileType` read back,
   whether `image` is decoded from PNG data with `public.png` or stays nil, whether
   `fileWrapper` is made; with only one of the two arguments.
@@ -148,6 +154,10 @@ constant, one line each (R68).
 - U12. Side effects, each from a state with all four set: set `image`, `contents`, `fileType`
   (including to the same or a nil value) and read the other three, `image` first after and
   before reading it.
+  For attachments from data with a type and from an image: whether two reads of `fileWrapper`
+  give one object and what `fileWrapper = nil` leaves (`attachment_with_data_and_type`,
+  `attachment_with_image`), and the wrapper's contents and preferred filename
+  (`attachment_setting_file_wrapper`).
 - U13. `bounds` with negative size, negative origin, `.null`, NaN: stored as given or
   standardized.
 - U14. Equality and hash of attachments made from the same data or image: by identity or by

@@ -32,4 +32,5 @@ In `conformance/probes/UIKit/TextAttributes/`:
   `NSTextAttachmentContainer`, `NSTextAttachmentLayout` and
   `UIAccessibilityContentSizeCategoryImageAdjusting`.
 - `attachment_setting_file_wrapper` waits for Foundation's `FileWrapper`, which has no public
-  initializer yet (`init(regularFileWithContents:)`, `preferredFilename`).
+  initializer or members yet (`init(regularFileWithContents:)`, `preferredFilename`,
+  `isRegularFile`, `regularFileContents`).

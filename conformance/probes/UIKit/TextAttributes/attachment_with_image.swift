@@ -21,4 +21,9 @@ func probe_UIKit_TextAttributes_attachment_with_image(_ r: Recorder) {
     r.record("sameImage", a.image === image)
     r.record("bounds", a.bounds)
     describe_attachment_with_image(r, "made", a, png_attachment_with_image)
+    let firstRead = a.fileWrapper
+    let secondRead = a.fileWrapper
+    r.record("sameWrapperTwice", firstRead === secondRead)
+    a.fileWrapper = nil
+    describe_attachment_with_image(r, "unwrapped", a, png_attachment_with_image)
 }

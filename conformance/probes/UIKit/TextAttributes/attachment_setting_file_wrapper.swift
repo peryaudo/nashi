@@ -27,4 +27,19 @@ func probe_UIKit_TextAttributes_attachment_setting_file_wrapper(_ r: Recorder) {
     r.record("sameWrapper", a.fileWrapper === wrapper)
     r.record("sameImage", a.image === image)
     describe_attachment_setting_file_wrapper(r, "replaced", a, bytes)
+    let derived: [(String, NSTextAttachment)] = [
+        ("fromData", NSTextAttachment(data: png_attachment_setting_file_wrapper, ofType: "public.png")),
+        ("fromImage", NSTextAttachment(image: UIImage(data: png_attachment_setting_file_wrapper)!)),
+    ]
+    for (name, attachment) in derived {
+        let made = attachment.fileWrapper
+        r.record("\(name).hasWrapper", made != nil)
+        r.record("\(name).isRegularFile", made?.isRegularFile)
+        r.record("\(name).preferredFilename", made?.preferredFilename)
+        guard let made, made.isRegularFile else { continue }
+        let stored = made.regularFileContents
+        r.record("\(name).hasBytes", stored != nil)
+        r.record("\(name).inputBytes", stored == png_attachment_setting_file_wrapper)
+        r.record("\(name).decodedSize", stored.flatMap { UIImage(data: $0) }?.size)
+    }
 }
