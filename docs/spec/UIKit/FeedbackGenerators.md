@@ -87,13 +87,17 @@ Probe names are under `UIKit/FeedbackGenerators/`.
   `UIModalPresentationStyle` is.
 - U9. The view's subviews, sublayers and pixels stay as they were (`events_leave_view_structure_alone`,
   `events_leave_view_pixels_alone`).
+- U10. Whether `init(view:)` and `init(style:view:)` call a subclass's override of `willMove(to:)` or
+  `didMove(to:)`, and with what argument: open until the oracle answers. The override calls made during
+  the initializer are recorded by `init_view_in_window_reads_that_view` and
+  `init_view_outside_window_reads_that_view` (impact and notification subclasses, `init(view:)`) and by
+  `init_style_view_reads_that_view` (impact subclass, `init(style:view:)`), each for the keys ending in
+  `_override_calls`.
 
 ## Not probed
 
 - Whether an initializer with a view, or `didMove(to:)`, has effects on the view's interactions; the
   members of `UIView` that would show them are not declared. The target only holds the view weakly.
-- Whether an initializer with a view calls an override of `willMove(to:)` or `didMove(to:)`; a subclass
-  recording the calls would settle it. The target calls neither.
 
 ## Probes
 
