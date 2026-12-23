@@ -459,20 +459,23 @@ private func shares(
 }
 
 private enum Script {
-    case latin, kana, prolongedSoundMark, ideograph, punctuation, other
+    case latin, kana, ideograph, punctuation, fullwidthLatin, fullwidthDigit, other
 
     init(_ character: Character) {
         let scalar = character.unicodeScalars.first!
         switch scalar.value {
         case ..<0x2E80: self = .latin
-        case 0x3041...0x3096, 0x30A1...0x30FA: self = .kana
-        case 0x30FC: self = .prolongedSoundMark
+        case 0x3041...0x3096, 0x309D...0x309E, 0x30A1...0x30FA, 0x30FD...0x30FE: self = .kana
+        case 0x3005: self = .ideograph
+        case 0x30FC: self = .punctuation
+        case 0xFF10...0xFF19: self = .fullwidthDigit
+        case 0xFF21...0xFF3A, 0xFF41...0xFF5A: self = .fullwidthLatin
         default:
             if scalar.properties.isIdeographic {
                 self = .ideograph
             } else {
                 switch scalar.properties.generalCategory {
-                case .openPunctuation, .closePunctuation, .otherPunctuation: self = .punctuation
+                case .openPunctuation, .closePunctuation, .otherPunctuation, .dashPunctuation: self = .punctuation
                 default: self = .other
                 }
             }
@@ -488,8 +491,13 @@ private enum Script {
         if first.isFullWidth && second.isFullWidth { return 0 }
         if first.isLetter && second.isLetter { return 1 }
         if first.isLetter && second.isFullWidth || first.isFullWidth && second.isLetter { return 0.5 }
+        // Fullwidth Latin letters give as Latin ones do between themselves and, as fullwidth digits,
+        // not at all beside an ideograph.
         switch (first, second) {
-        case (.prolongedSoundMark, .kana), (.kana, .prolongedSoundMark): return 0.5
+        case (.fullwidthLatin, .fullwidthLatin): return 1
+        case (.fullwidthDigit, .fullwidthDigit), (.fullwidthLatin, .ideograph), (.ideograph, .fullwidthLatin),
+             (.fullwidthDigit, .ideograph), (.ideograph, .fullwidthDigit):
+            return 0
         default: return nil
         }
     }
@@ -552,20 +560,21 @@ public func CTLineCreateJustifiedLine(
         added = Array(repeating: .nan, count: last)
         for index in letters { added[index] = gap(index) * (room.isNaN ? -11.0 / 128 : 37.0 / 128) }
     } else if room < 0 && spaces.count + doubled.count > 0
-                && (!fullWidth.isEmpty || letters.contains(where: {
-                    [$0, $0 + 1].contains { !Script(groups[$0].character).isLetter
-                        && Script(groups[$0].character) != .other }
-                })) {
+                && groups[first...shown].contains(where: {
+                    [.ideograph, .punctuation, .fullwidthLatin, .fullwidthDigit].contains(Script($0.character))
+                }) {
         func script(_ index: Int) -> Script { Script(groups[index].character) }
         // A full-width character before a space gives as a space does, but not one behind a Latin
-        // letter or a kana. A prolonged sound mark before a space is not recorded.
-        for index in first..<shown where script(index) == .prolongedSoundMark && groups[index + 1].kind.isSpace {
+        // letter or a kana, nor a fullwidth digit. A fullwidth letter before a space is not recorded.
+        for index in first..<shown where groups[index + 1].kind.isSpace && script(index) == .fullwidthLatin {
             nashiUnimplemented(member)
         }
         var gaps = spaces + doubled
         for index in fullWidth {
             if index > 0 && !groups[index - 1].kind.isSpace && script(index - 1).isLetter {
-                guard script(index) == .ideograph else { nashiUnimplemented(member) }
+                guard script(index) == .ideograph || groups[index].character == "\u{30FC}" else {
+                    nashiUnimplemented(member)
+                }
             } else {
                 gaps.append(index)
             }
