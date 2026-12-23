@@ -20,6 +20,7 @@ Read 2026-12-22, one page at a time, in their JSON form under `https://developer
 | [style] | U/uifont/textstyle/metrics |
 | [cat] | C and its constant pages and C/init(rawvalue:). The data of C/large answered 404; its declaration is the one C lists |
 | [traits] | U/uitraitcollection/init(preferredcontentsizecategory:), U/uitraitcollection/preferredcontentsizecategory |
+| [hig] | https://developer.apple.com/design/human-interface-guidelines/typography, its size tables only |
 
 ## Scope
 
@@ -101,3 +102,14 @@ Scaled fonts:
 14. U14. Which inputs count as already scaled and end the process: the result of each of the four forms, also at `large` where
     the size did not change, a `preferredFont` font, `withSize(_:)` of a scaled font, and a font made from a scaled font's
     descriptor. Of a case where the process ends, record only that it ended, with its precondition (R66).
+
+## Probe coverage notes
+
+- U2: the published body style is 17 points with 22 points leading at `large`, and 53 with 62 at the largest accessibility
+  size [hig]. So for 1000 at that size a factor from the point sizes gives about 3117.65 and one from the leading about
+  2818.18. The probes record the value only; no probe asks `preferredFont` for another category, which stays with
+  `UIKit/UIFontTextStyles`.
+- U11: the descriptor's text style is not probed. Reading it needs members of `UIFontDescriptor` that no area has
+  transcribed.
+- U14: each candidate has its own `rescale_` probe, so that one that ends the process hides no other.
+- The probes restore the one process-wide state they change, the registration of the test fonts.

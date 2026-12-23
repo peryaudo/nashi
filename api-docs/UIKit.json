@@ -40532,7 +40532,7 @@
       "url": "https://developer.apple.com/documentation/uikit/uifontmetrics",
       "area": "UIKit/UIFontMetrics",
       "membersTranscribed": true,
-      "compileProbe": null
+      "compileProbe": "UIKit/UIFontMetrics/compile_type_UIFontMetrics"
     },
     {
       "name": "UIFontMetrics:CVarArg",
@@ -40549,7 +40549,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/uikit/uifontmetrics",
       "area": "UIKit/UIFontMetrics",
-      "compileProbe": null
+      "compileProbe": "UIKit/UIFontMetrics/compile_UIFontMetrics_conforms_CVarArg"
     },
     {
       "name": "UIFontMetrics:CustomDebugStringConvertible",
@@ -40566,7 +40566,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/uikit/uifontmetrics",
       "area": "UIKit/UIFontMetrics",
-      "compileProbe": null
+      "compileProbe": "UIKit/UIFontMetrics/compile_UIFontMetrics_conforms_CustomDebugStringConvertible"
     },
     {
       "name": "UIFontMetrics:CustomStringConvertible",
@@ -40583,7 +40583,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/uikit/uifontmetrics",
       "area": "UIKit/UIFontMetrics",
-      "compileProbe": null
+      "compileProbe": "UIKit/UIFontMetrics/compile_UIFontMetrics_conforms_CustomStringConvertible"
     },
     {
       "name": "UIFontMetrics:Equatable",
@@ -40600,7 +40600,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/uikit/uifontmetrics",
       "area": "UIKit/UIFontMetrics",
-      "compileProbe": null
+      "compileProbe": "UIKit/UIFontMetrics/compile_UIFontMetrics_conforms_Equatable"
     },
     {
       "name": "UIFontMetrics:Hashable",
@@ -40617,7 +40617,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/uikit/uifontmetrics",
       "area": "UIKit/UIFontMetrics",
-      "compileProbe": null
+      "compileProbe": "UIKit/UIFontMetrics/compile_UIFontMetrics_conforms_Hashable"
     },
     {
       "name": "UIFontMetrics:NSObjectProtocol",
@@ -40634,7 +40634,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/uikit/uifontmetrics",
       "area": "UIKit/UIFontMetrics",
-      "compileProbe": null
+      "compileProbe": "UIKit/UIFontMetrics/compile_UIFontMetrics_conforms_NSObjectProtocol"
     },
     {
       "name": "UIFontMetrics:Sendable",
@@ -40651,7 +40651,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/uikit/uifontmetrics",
       "area": "UIKit/UIFontMetrics",
-      "compileProbe": null
+      "compileProbe": "UIKit/UIFontMetrics/compile_UIFontMetrics_conforms_Sendable"
     },
     {
       "name": "UIFontMetrics:SendableMetatype",
@@ -40668,7 +40668,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/uikit/uifontmetrics",
       "area": "UIKit/UIFontMetrics",
-      "compileProbe": null
+      "compileProbe": "UIKit/UIFontMetrics/compile_UIFontMetrics_conforms_SendableMetatype"
     },
     {
       "name": "UIFontMetrics.default",
@@ -40685,7 +40685,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/uikit/uifontmetrics/default",
       "area": "UIKit/UIFontMetrics",
-      "compileProbe": null
+      "compileProbe": "UIKit/UIFontMetrics/compile_UIFontMetrics_default"
     },
     {
       "name": "UIFontMetrics.init(forTextStyle:)",
@@ -40702,7 +40702,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/uikit/uifontmetrics/init(fortextstyle:)",
       "area": "UIKit/UIFontMetrics",
-      "compileProbe": null
+      "compileProbe": "UIKit/UIFontMetrics/compile_UIFontMetrics_init_forTextStyle"
     },
     {
       "name": "UIFontMetrics.scaledFont(for:)",
@@ -40719,7 +40719,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/uikit/uifontmetrics/scaledfont(for:)",
       "area": "UIKit/UIFontMetrics",
-      "compileProbe": null
+      "compileProbe": "UIKit/UIFontMetrics/compile_UIFontMetrics_scaledFont_for"
     },
     {
       "name": "UIFontMetrics.scaledFont(for:compatibleWith:)",
@@ -40735,7 +40735,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/uikit/uifontmetrics/scaledfont(for:compatiblewith:)",
       "area": "UIKit/UIFontMetrics",
-      "compileProbe": null
+      "compileProbe": "UIKit/UIFontMetrics/compile_UIFontMetrics_scaledFont_for_compatibleWith"
     },
     {
       "name": "UIFontMetrics.scaledFont(for:maximumPointSize:)",
@@ -40752,7 +40752,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/uikit/uifontmetrics/scaledfont(for:maximumpointsize:)",
       "area": "UIKit/UIFontMetrics",
-      "compileProbe": null
+      "compileProbe": "UIKit/UIFontMetrics/compile_UIFontMetrics_scaledFont_for_maximumPointSize"
     },
     {
       "name": "UIFontMetrics.scaledFont(for:maximumPointSize:compatibleWith:)",
@@ -40768,7 +40768,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/uikit/uifontmetrics/scaledfont(for:maximumpointsize:compatiblewith:)",
       "area": "UIKit/UIFontMetrics",
-      "compileProbe": null
+      "compileProbe": "UIKit/UIFontMetrics/compile_UIFontMetrics_scaledFont_for_maximumPointSize_compatibleWith"
     },
     {
       "name": "UIFontMetrics.scaledValue(for:)",
@@ -40785,7 +40785,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/uikit/uifontmetrics/scaledvalue(for:)",
       "area": "UIKit/UIFontMetrics",
-      "compileProbe": null
+      "compileProbe": "UIKit/UIFontMetrics/compile_UIFontMetrics_scaledValue_for"
     },
     {
       "name": "UIFontMetrics.scaledValue(for:compatibleWith:)",
@@ -40801,7 +40801,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/uikit/uifontmetrics/scaledvalue(for:compatiblewith:)",
       "area": "UIKit/UIFontMetrics",
-      "compileProbe": null
+      "compileProbe": "UIKit/UIFontMetrics/compile_UIFontMetrics_scaledValue_for_compatibleWith"
     },
     {
       "name": "UITraitCollection.init(preferredContentSizeCategory:)",
