@@ -1,0 +1,18 @@
+{
+  "probe": "UIKit/StringMeasurement/dropped_lines_trailing_space_square",
+  "records": [
+    {
+      "key": "string",
+      "kind": "value",
+      "value": [0.0, 0.0, 70.0, 20.0]
+    },
+    {
+      "key": "attributed",
+      "kind": "value",
+      "value": [0.0, 0.0, 70.0, 20.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "3c2746e486f00e1e11bdf7115f4e2826b52aea83e6564af476a3e30d5cf6131a"
+}

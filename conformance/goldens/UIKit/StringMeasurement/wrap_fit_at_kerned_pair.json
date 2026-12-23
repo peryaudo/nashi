@@ -1,0 +1,33 @@
+{
+  "probe": "UIKit/StringMeasurement/wrap_fit_at_kerned_pair",
+  "records": [
+    {
+      "key": "reference0",
+      "kind": "value",
+      "value": [39.125, 17.875]
+    },
+    {
+      "key": "reference1",
+      "kind": "value",
+      "value": [29.640625, 17.875]
+    },
+    {
+      "key": "reference2",
+      "kind": "value",
+      "value": [20.15625, 17.875]
+    },
+    {
+      "key": "string",
+      "kind": "value",
+      "value": [0.0, 0.0, 37.9375, 53.625]
+    },
+    {
+      "key": "attributed",
+      "kind": "value",
+      "value": [0.0, 0.0, 37.9375, 53.625]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "503be8edbcbbb67ccf40e7cd840c851fba5a28858f75fb54c075164ae9eedc07"
+}

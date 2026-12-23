@@ -1,0 +1,18 @@
+{
+  "probe": "UIKit/StringMeasurement/saffron_pika_windlass",
+  "records": [
+    {
+      "key": "string",
+      "kind": "value",
+      "value": [0.0, 0.0, 97.818359, 24.578125]
+    },
+    {
+      "key": "attributed",
+      "kind": "value",
+      "value": [0.0, 0.0, 97.818359, 24.578125]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "72826b6ed09fe44eaed159b424e4d0491136d59d6ac89496bf5a25865e7831c3"
+}

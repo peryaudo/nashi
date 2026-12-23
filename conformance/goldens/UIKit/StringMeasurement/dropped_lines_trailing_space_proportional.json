@@ -1,0 +1,18 @@
+{
+  "probe": "UIKit/StringMeasurement/dropped_lines_trailing_space_proportional",
+  "records": [
+    {
+      "key": "string",
+      "kind": "value",
+      "value": [0.0, 0.0, 86.28125, 17.875]
+    },
+    {
+      "key": "attributed",
+      "kind": "value",
+      "value": [0.0, 0.0, 86.28125, 17.875]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "4d42e04863e1fec40256ac5617f10b513516ac5a954bbc2c79919b23693227e1"
+}

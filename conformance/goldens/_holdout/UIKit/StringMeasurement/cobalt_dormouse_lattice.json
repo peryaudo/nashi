@@ -1,0 +1,18 @@
+{
+  "probe": "UIKit/StringMeasurement/cobalt_dormouse_lattice",
+  "records": [
+    {
+      "key": "reference",
+      "kind": "value",
+      "value": [78.25, 35.75]
+    },
+    {
+      "key": "wrapped",
+      "kind": "value",
+      "value": [0.0, 0.0, 75.875, 107.25]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "67e48579ea488aa15ebb2cf7e0ea4ecf8b0fe23df42e257f72e00b74b95da676"
+}
