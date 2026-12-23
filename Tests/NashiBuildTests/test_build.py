@@ -1607,6 +1607,17 @@ _ = UIApplicationMain(CommandLine.argc, CommandLine.unsafeArgv, nil, NSStringFro
                 self.assertEqual(runner["replay"](app, 0), 1)
             self.assertIn('tree[0].class: expected "DifferentWindow", got "UIWindow"', output.getvalue())
 
+    def test_standalone_launch_logs_match_oracle(self):
+        with tempfile.TemporaryDirectory(prefix="nashi-launch-logs-") as scratch:
+            for name in ("LaunchCallApp", "LaunchDelegateApp", "LaunchSceneApp"):
+                with self.subTest(app=name):
+                    result = subprocess.run(
+                        [REPOSITORY / "tools/app-launch-log", REPOSITORY / "Tests" / name,
+                         REPOSITORY / "Tests" / (name + ".recorded-launch.json"),
+                         "--target-log", Path(scratch) / (name + ".log")],
+                        capture_output=True, text=True, timeout=400)
+                    self.assertEqual(result.returncode, 0, result.stderr)
+
     def test_accessibility_recording_app_launches(self):
         runner = runpy.run_path(str(REPOSITORY / "tools/app-scenario"))
         with tempfile.TemporaryDirectory(prefix="nashi-accessibility-app-") as scratch:

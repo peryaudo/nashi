@@ -256,7 +256,7 @@ open class UIApplication: UIResponder {
             scene.delegate = sceneDelegate
         }
         connectedScenes.insert(scene)
-        // The session does not give its scene yet while the delegate connects it.
+        // The session does not give its scene until the connection is announced.
         session.scene = nil
         if let window {
             guard let windowScene = scene as? UIWindowScene else {
@@ -271,8 +271,8 @@ open class UIApplication: UIResponder {
             created.makeKeyAndVisible()
         }
         scene.delegate?.scene?(scene, willConnectTo: session, options: options)
-        session.scene = scene
         NotificationCenter.default.post(name: UIScene.willConnectNotification, object: scene)
+        session.scene = scene
         scene.delegate?.sceneWillEnterForeground?(scene)
         NotificationCenter.default.post(name: UIScene.willEnterForegroundNotification, object: scene)
         scene.activationState = .foregroundInactive
@@ -285,17 +285,18 @@ open class UIApplication: UIResponder {
         guard let scene = connectedScenes.first else { return }
         let target: UIScene.ActivationState = active ? .foregroundActive : .foregroundInactive
         guard scene.activationState != target else { return }
-        scene.activationState = target
         if active {
+            scene.activationState = target
             scene.delegate?.sceneDidBecomeActive?(scene)
             NotificationCenter.default.post(name: UIScene.didActivateNotification, object: scene)
             state = .active
             NotificationCenter.default.post(name: Self.didBecomeActiveNotification, object: self)
         } else {
-            state = .inactive
             scene.delegate?.sceneWillResignActive?(scene)
             NotificationCenter.default.post(name: UIScene.willDeactivateNotification, object: scene)
+            scene.activationState = target
             NotificationCenter.default.post(name: Self.willResignActiveNotification, object: self)
+            state = .inactive
         }
     }
 

@@ -4528,6 +4528,19 @@ final class UIKitSceneLifecycleTests: XCTestCase {
                     } else {
                         precondition(notification.object as? UIApplication === UIApplication.shared)
                     }
+                    if let scene = UIApplication.shared.connectedScenes.first {
+                        let application = UIApplication.shared.applicationState
+                        switch notification.name {
+                        case UIScene.willConnectNotification:
+                            precondition(scene.session.scene !== scene)
+                        case UIScene.willDeactivateNotification:
+                            precondition(scene.activationState == .foregroundActive && application == .active)
+                        case UIApplication.willResignActiveNotification:
+                            precondition(scene.activationState == .foregroundInactive && application == .active)
+                        default:
+                            break
+                        }
+                    }
                     Trace.events.append(notification.name.rawValue)
                 }
 
@@ -4596,6 +4609,8 @@ final class UIKitSceneLifecycleTests: XCTestCase {
                         RunLoop.main.perform {
                             MainActor.assumeIsolated {
                                 UIApplication.shared.setSceneActive(false)
+                                precondition(UIApplication.shared.applicationState == .inactive)
+                                precondition(UIApplication.shared.connectedScenes.first?.activationState == .foregroundInactive)
                                 UIApplication.shared.setSceneActive(true)
                                 precondition(Trace.events == [
                                     "appDelegate", "will", "did", "UIApplicationDidFinishLaunchingNotification",
@@ -4613,8 +4628,8 @@ final class UIKitSceneLifecycleTests: XCTestCase {
                     }
                 }
                 func sceneWillResignActive(_ scene: UIScene) {
-                    precondition(scene.activationState == .foregroundInactive)
-                    precondition(UIApplication.shared.applicationState == .inactive)
+                    precondition(scene.activationState == .foregroundActive)
+                    precondition(UIApplication.shared.applicationState == .active)
                     Trace.events.append("resign")
                 }
             }
