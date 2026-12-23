@@ -18,9 +18,44 @@
         "fontName": "BIZUDGothic-Regular",
         "pointSize": 14.0
       }
+    },
+    {
+      "key": "cascade_listedOnlyWidth",
+      "kind": "value",
+      "value": 22.558594
+    },
+    {
+      "key": "cascade_listedOnlySameAsPlain",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "cascade_listedOnlyIsListedFace",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "cascade_coveredWidth",
+      "kind": "value",
+      "value": 10.0
+    },
+    {
+      "key": "cascade_equalsPlain",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "cascade_keptCount",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "cascade_keptListedName",
+      "kind": "value",
+      "value": true
     }
   ],
   "schema": 1,
   "screenshots": [],
-  "source_sha256": "1fd97d92f3cc800baacbee0dd5537d19f9922a2885b98ae456122364d5959934"
+  "source_sha256": "3046c3d4f787ff458813014bd87ba48d6a25be0b0945a915ddf38ec1e1618693"
 }
