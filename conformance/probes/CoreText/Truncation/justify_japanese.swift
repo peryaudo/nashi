@@ -209,4 +209,15 @@ func probe_CoreText_Truncation_justify_japanese(_ r: Recorder) {
             }
         }
     }
+    do {
+        guard let biz20 = checkedFont("BIZUDGothic-Regular", 20) else { return }
+        let texts: [(String, String)] = [("latinKana", "iPhone\u{3092}\u{4F7F}\u{3046}"), ("kanjiLatin", "\u{65E5}\u{672C}ab\u{8A9E}"), ("kanaLatinKana", "\u{3053}\u{308C}\u{306F}Swift\u{3067}\u{3059}"), ("loneLetters", "a\u{65E5}b\u{3042}c\u{672C}"), ("kanaLatin", "\u{304B}\u{306A}abc"), ("latinKanji", "abc\u{6F22}\u{5B57}"), ("stops", "ab\u{3002}\u{304B}\u{306A}\u{3001}cd\u{300C}\u{6F22}\u{300D}e")]
+        for (name, text) in texts {
+            let line = makeLine(text, biz20)
+            describe(line, name + ".unspacedMixed.source")
+            for less in [0.5, 1, 2, 4, 8, 20, 40] {
+                justify("\(name).unspacedMixed\(Int(less * 10))", line, 1, measured(line) - less)
+            }
+        }
+    }
 }
