@@ -117,7 +117,6 @@ open class UIColor: NSObject, NSCopying, @unchecked Sendable {
         super.init()
     }
 
-    internal var isDynamic: Bool { dynamicProvider != nil }
     public init(dynamicProvider: @escaping (UITraitCollection) -> UIColor) {
         quartz = nil
         native = false
