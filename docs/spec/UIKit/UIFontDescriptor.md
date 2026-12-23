@@ -143,8 +143,8 @@ Making a descriptor (P4-P8)
   (traits 0, another font, the name still the `postscriptName`); traits do not override a name
   (`attributes_*`, `font_without_size_attribute`).
 - P8. All are read back. `fixedAdvance` replaces each glyph's advance. A feature setting and a cascade list keep the
-  face. With a character set and a visible name the face has together, the font is another one
-  (`attribute_*`).
+  face, and so do a character set alone and the face's full name as visible name. Another visible name leaves no
+  font: the descriptor's traits are 0, and the descriptor of the font made reports `classSansSerif` (`attribute_*`).
 
 Variants (P9-P14)
 - P9. `withFamily` and `withFace` drop the name; the weight of the dropped name is not kept. A face without a family
@@ -155,13 +155,15 @@ Variants (P9-P14)
 - P11. On a test face bold and italic choose the face and set the name; condensed and expanded give nil; monospace,
   a class and UI-optimized are ignored; vertical is stored as a symbolic trait and not reported. On a system font of
   19 points: condensed and monospace are reported with bit 14, expanded, UI-optimized and a class are not, vertical is
-  reported alone. Tight and loose leading change `leading` by -2 and +2 and leave `lineHeight`
-  (`variant_symbolic_*`).
+  reported alone. Tight and loose leading change `leading` by -2 and +2 and leave `lineHeight`. The font made with
+  expanded, UI-optimized or a class equals the base font. With condensed, monospace or vertical it differs in width,
+  with vertical also in `lineHeight` (33.083008 more); size and `leading` stay (`variant_symbolic_*`).
 - P13. `addingAttributes` replaces whole values key by key: a traits dictionary replaces the earlier one
   (`adding_*`).
 - P14. `withDesign` is nil for a descriptor by name, by family and empty. For a system font every design, an unknown
-  one too, gives a descriptor unequal to the receiver and to the others. From a text style it reports no traits, from
-  a system font by size and weight its traits with bit 14 (`design_*`).
+  one too, gives a descriptor unequal to the receiver and to the others. From each of the thirteen text styles, by
+  either source, it reports no traits; from a system font by size and weight, or bold, its traits with bit 14
+  (`design_*`).
 
 Matching (P15)
 - The test family gives the regular and then the bold face, each with the name alone and `pointSize` 0, whatever size
@@ -185,13 +187,8 @@ Fonts (P19-P22)
   traits with bit 14. It is unequal to the font's descriptor and gives an equal font. An unknown style gives
   `pointSize` 0 and `classSansSerif` (`preferred_*`).
 - P22. `familyNames` holds the registered family once, still after unregistering. `fontNames(forFamilyName:)` gives
-  regular then bold, ignores case, and is empty for a PostScript, empty or unknown name (`names_*`).
-
-Asked and not yet answered: a character set and a visible name each alone
-(`attribute_character_set_visible_name`); `withDesign` of all thirteen text styles and of a bold system font
-(`design_*`); the font made from the other trait combinations of P11 on a system font, relative to the base font
-(`variant_symbolic_system_others`); `fontNames(forFamilyName:)` after unregistering
-(`names_family_after_registration`).
+  regular then bold, ignores case, and is empty for a PostScript, empty or unknown name. After unregistering it
+  still lists both faces (`names_*`).
 
 ## Choices of Nashi
 
@@ -199,12 +196,14 @@ Not statements about Apple.
 
 - A descriptor that names no font of the target makes a font of the system font's regular file (T6 of
   [UIFontTextStyles](UIFontTextStyles.md)), which is not a system font: its `fontName` is that file's.
-- A visible name other than the face's full name leaves no font, as another family does.
 - A preferred descriptor of an unknown style holds only the text style.
 - `familyNames` lists, in alphabetical order, the families registered so far; the target has no installed fonts.
+- The name of the system font's regular file, used without a registration of that name, names the default font.
 - Text with a matrix or a fixed advance is measured by `NSString.size(withAttributes:)`; other measuring and drawing
   with such a font, or with feature settings, ends the process. So does a matrix with rotation, vertical shear or a
   scale that is not positive and finite, and a fixed advance that is negative or not finite.
+- The target has no condensed, monospaced or vertical system face: making a font with one of these traits ends the
+  process.
 - A size attribute that is NaN or not above 0 gives a font of 12 points.
 - A query this memo cannot answer ends the process: a face without family or name that some font has, traits or a
   weight without name or family, the attributes of a system font, and trait combinations outside P11.

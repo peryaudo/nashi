@@ -273,8 +273,11 @@ open class UIFontDescriptor: NSObject, NSCopying, NSSecureCoding, @unchecked Sen
                   .union(AttributeName.all.filter { attributes[$0] == nil })) else { nashiUnimplemented(member) }
         var faces: [FontFace]
         if attributes[.name] != nil {
-            guard case .face(let face) = resolve(attributes, member) else { return [] }
-            faces = [face]
+            switch resolve(attributes, member) {
+            case .face(let face): faces = [face]
+            case .none: return []
+            case .unnamed: nashiUnimplemented(member)
+            }
         } else {
             guard let family = string(attributes[.family], member) else { nashiUnimplemented(member) }
             faces = fontRegistry.faces(family: family)
@@ -373,10 +376,13 @@ open class UIFontDescriptor: NSObject, NSCopying, NSSecureCoding, @unchecked Sen
             }
             let leading: CGFloat
             switch system.requested {
-            case []: leading = 0
             case .traitTightLeading: leading = -2
             case .traitLooseLeading: leading = 2
-            default: nashiUnimplemented(member)
+            // Expanded, UI-optimized and a class make the font without them.
+            case [], .traitExpanded, .traitUIOptimized: leading = 0
+            default:
+                guard system.requested.isSubset(of: .classMask) else { nashiUnimplemented(member) }
+                leading = 0
             }
             guard system.design == nil || system.design == .default else { nashiUnimplemented(member) }
             return system.font.adjusted(size: size, leading: leading)
@@ -416,6 +422,11 @@ open class UIFontDescriptor: NSObject, NSCopying, NSSecureCoding, @unchecked Sen
                 && (visibleName.map { $0 == face.fullName } ?? true)
         }
         if let name {
+            // The font made when nothing else is names the default font, as its descriptor does.
+            if fontRegistry.lookup(name) == nil, name == SystemFontFaces.regular.postScript,
+               family == nil, subfamily == nil, visibleName == nil {
+                return .unnamed
+            }
             guard let face = fontRegistry.lookup(name), agrees(face) else { return .none }
             return .face(face)
         }

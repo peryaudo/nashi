@@ -224,9 +224,9 @@ open class UIFont: NSObject, NSCopying, NSSecureCoding, @unchecked Sendable {
         adjusted(size: fontSize > 0 ? fontSize : pointSize, leading: adjustment.leading)
     }
 
-    open class var familyNames: [String] { fontRegistry.familyNames }
+    open class var familyNames: [String] { fontRegistry.listedFamilyNames }
     open class func fontNames(forFamilyName familyName: String) -> [String] {
-        fontRegistry.faces(family: familyName).map(\.postScript)
+        fontRegistry.listedFaces(family: familyName).map(\.postScript)
     }
     open var familyName: String {
         guard !isSystem else { nashiUnimplemented("UIFont.familyName") }

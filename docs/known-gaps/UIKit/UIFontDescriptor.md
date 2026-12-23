@@ -5,12 +5,17 @@ What the area leaves out. The memo is `docs/spec/UIKit/UIFontDescriptor.md`. `ap
 pages of `UIFontDescriptor` (https://developer.apple.com/documentation/uikit/uifontdescriptor) and of its nested types
 list, read on 2026-12-22.
 
-## Public probe left failing
+## Public probes left failing
 
 `make conform FILTER=UIKit/UIFontDescriptor` on the target printed `public 79/80 PASS (1 TRAP)`.
 
 `variant_face_on_name` traps at `UIFontDescriptor.postscriptName`: a face without a family or name ("Bold",
 "Regular") names one of the fonts installed on the simulator, and records its traits. The target has none of them.
+
+`variant_symbolic_system_others` traps at `UIFont.init(descriptor:size:)`: it makes system fonts with the condensed,
+monospace and vertical traits and records their widths and line heights. The system font of the setting
+(`docs/spec/UIKit/UIFontTextStyles.md`, T6) has no such faces. The trap also hides its records of the descriptors'
+traits and equality, which the target gave before the fonts were asked for.
 
 ## Declared, to stay trapping
 
@@ -20,7 +25,8 @@ list, read on 2026-12-22.
 
 ## What the target cannot match
 
-- The faces of the designs `rounded`, `monospaced` and `serif`: the setting of the system font
+- The condensed, monospaced and vertical variants of the system font, and the faces of the designs `rounded`,
+  `monospaced` and `serif`: the setting of the system font
   (`docs/spec/UIKit/UIFontTextStyles.md`, T6) gives none, and no Apple font can be used. Their names, metrics and
   text widths are not recorded either.
 - `fontAttributes` of a system font's descriptor, and its `object(forKey:)` for any key but size, text style and a

@@ -354,7 +354,7 @@ public final class FontRegistry: Sendable {
     private static let registry = FontRegistry()
     private static let appFontsRegistered = Mutex(false)
     private let faces = Mutex<[String: (face: FontFace, path: String)]>([:])
-    private let everRegistered = Mutex<Set<String>>([])
+    private let everRegistered = Mutex<[String: FontFace]>([:])
 
     // Every user of a font comes through here, so the app's own fonts are there before the first
     // use. The caller reads their paths: this library is also built without Foundation's Bundle.
@@ -376,7 +376,7 @@ public final class FontRegistry: Sendable {
             let key = face.postScript.lowercased()
             if let other = faces[key] { return other.path == path ? .alreadyRegistered : .duplicatedName }
             faces[key] = (face, path)
-            _ = everRegistered.withLock { $0.insert(face.family) }
+            everRegistered.withLock { $0[key] = face }
             return nil
         }
     }
@@ -406,20 +406,29 @@ public final class FontRegistry: Sendable {
         }
     }
 
-    /// Every family that has been registered: unregistering keeps the name (spec memo of UIFontDescriptor).
-    public var familyNames: [String] { everRegistered.withLock { $0.sorted() } }
+    // Unregistering keeps a face listed (spec memo of UIFontDescriptor, P22), though no name finds it.
+    public var listedFamilyNames: [String] {
+        everRegistered.withLock { Set($0.values.map(\.family)).sorted() }
+    }
 
-    /// The registered faces of a family, upright before italic and lighter before heavier.
+    public func listedFaces(family: String) -> [FontFace] {
+        everRegistered.withLock { Self.ordered(Array($0.values), family: family) }
+    }
+
+    /// The registered faces of a family.
     public func faces(family: String) -> [FontFace] {
+        faces.withLock { Self.ordered($0.values.map(\.face), family: family) }
+    }
+
+    // Upright before italic and lighter before heavier.
+    private static func ordered(_ faces: [FontFace], family: String) -> [FontFace] {
         func rank(_ face: FontFace) -> Int {
             let subfamily = face.subfamily.lowercased()
             return (subfamily.contains("italic") ? 2 : 0) + (subfamily.contains("bold") ? 1 : 0)
         }
         let family = family.lowercased()
-        return faces.withLock { faces in
-            faces.values.map(\.face).filter { $0.family.lowercased() == family }
-                .sorted { (rank($0), $0.postScript) < (rank($1), $1.postScript) }
-        }
+        return faces.filter { $0.family.lowercased() == family }
+            .sorted { rank($0) != rank($1) ? rank($0) < rank($1) : $0.postScript < $1.postScript }
     }
 
     public func hasFace(subfamily: String) -> Bool {
