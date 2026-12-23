@@ -151,4 +151,17 @@ func probe_CoreText_FontDescriptors_font_from_empty_descriptor(_ r: Recorder) {
     }
     let d = CTFontDescriptorCreateWithAttributes(dict([:]))
     fontInfo("font", CTFontCreateWithFontDescriptor(d, 0, nil))
+    func faceInfo(_ key: String, _ attributes: [String: Any]) {
+        let font = CTFontCreateWithFontDescriptor(CTFontDescriptorCreateWithAttributes(dict(attributes)), 22, nil)
+        let name = CTFontCopyPostScriptName(font) as String
+        r.record(key + ".testFont", testNames.contains(name))
+        if testNames.contains(name) { r.record(key + ".name", name) }
+        r.record(key + ".size", Double(CTFontGetSize(font)))
+        r.record(key + ".symbolicTraits", CTFontGetSymbolicTraits(font).rawValue)
+    }
+    let bold: [String: Any] = [kCTFontSymbolicTrait as String: NSNumber(value: CTFontSymbolicTraits.traitBold.rawValue)]
+    let heavy: [String: Any] = [kCTFontWeightTrait as String: NSNumber(value: 0.4)]
+    faceInfo("boldTraitOnly", [kCTFontTraitsAttribute as String: bold])
+    faceInfo("weightTraitOnly", [kCTFontTraitsAttribute as String: heavy])
+    faceInfo("boldStyleOnly", [kCTFontStyleNameAttribute as String: "Bold"])
 }

@@ -155,4 +155,17 @@ func probe_CoreText_FontDescriptors_font_from_family_and_symbolic_bold(_ r: Reco
         kCTFontTraitsAttribute as String: traits,
     ]))
     fontInfo("font", CTFontCreateWithFontDescriptor(d, 18, nil))
+    func faceInfo(_ key: String, _ attributes: [String: Any]) {
+        let font = CTFontCreateWithFontDescriptor(CTFontDescriptorCreateWithAttributes(dict(attributes)), 22, nil)
+        let name = CTFontCopyPostScriptName(font) as String
+        r.record(key + ".testFont", testNames.contains(name))
+        if testNames.contains(name) { r.record(key + ".name", name) }
+        r.record(key + ".size", Double(CTFontGetSize(font)))
+        r.record(key + ".symbolicTraits", CTFontGetSymbolicTraits(font).rawValue)
+    }
+    let asked: [(String, CTFontSymbolicTraits)] = [("italic", [.traitItalic]), ("boldItalic", [.traitBold, .traitItalic])]
+    for (label, value) in asked {
+        let wanted: [String: Any] = [kCTFontSymbolicTrait as String: NSNumber(value: value.rawValue)]
+        faceInfo(label, [kCTFontFamilyNameAttribute as String: "Liberation Sans", kCTFontTraitsAttribute as String: wanted])
+    }
 }
