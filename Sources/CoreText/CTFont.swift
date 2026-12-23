@@ -92,13 +92,17 @@ private func tableValue<Value>(_ value: Value?, _ member: String) -> Value {
     return value
 }
 
+private func cgRect(_ box: FontBox?) -> CGRect? {
+    box.map { CGRect(x: $0.low.x, y: $0.low.y, width: $0.high.x - $0.low.x, height: $0.high.y - $0.low.y) }
+}
+
 private func scaled(_ rect: CGRect, by scale: CGFloat) -> CGRect {
     CGRect(x: rect.origin.x * scale, y: rect.origin.y * scale,
            width: rect.size.width * scale, height: rect.size.height * scale)
 }
 
 public func CTFontGetBoundingBox(_ font: CTFont) -> CGRect {
-    scaled(tableValue(font.face.boundingBox, "CTFontGetBoundingBox(_:)"), by: font.scale)
+    scaled(tableValue(cgRect(font.face.boundingBox), "CTFontGetBoundingBox(_:)"), by: font.scale)
 }
 public func CTFontGetUnderlinePosition(_ font: CTFont) -> CGFloat {
     tableValue(font.face.underlinePosition, "CTFontGetUnderlinePosition(_:)") * font.scale
@@ -181,7 +185,7 @@ public func CTFontGetAdvancesForGlyphs(
         if Int(glyph) < font.face.glyphCount {
             units = font.face.horizontalAdvance(glyph)
             // A glyph without an outline keeps its horizontal advance.
-            if vertical, tableValue(font.face.glyphBox(glyph), member) != .zero {
+            if vertical, tableValue(cgRect(font.face.glyphBox(glyph)), member) != .zero {
                 units = tableValue(font.face.verticalAdvance(glyph), member)
             }
         }
@@ -204,7 +208,7 @@ public func CTFontGetBoundingRectsForGlyphs(
         let glyph = glyphs[index]
         var rect = CGRect.zero
         if Int(glyph) < font.face.glyphCount {
-            rect = tableValue(font.face.glyphBox(glyph), member)
+            rect = tableValue(cgRect(font.face.glyphBox(glyph)), member)
             // A glyph without a record has the zero rectangle in both orientations.
             if vertical, tableValue(font.face.hasOutlineRecord(glyph), member) {
                 // The glyph lies on its side, hung from the ascender and centred on its advance.

@@ -4,6 +4,9 @@ import CoreGraphics
 import Glibc
 internal import CNashiHarfBuzz
 
+/// The opposite corners of a box in unscaled font units.
+public typealias FontBox = (low: CGPoint, high: CGPoint)
+
 /// What the font file says of the whole face and of single glyphs, in unscaled font units.
 extension FontFace {
     public var glyphCount: Int { Int(hb_face_get_glyph_count(face)) }
@@ -45,9 +48,9 @@ extension FontFace {
     }
 
     /// The design box of all glyphs, from the `head` table.
-    public var boundingBox: CGRect? {
+    public var boundingBox: FontBox? {
         guard let box = words("head", at: [36, 38, 40, 42])?.map({ CGFloat(Int16(bitPattern: $0)) }) else { return nil }
-        return CGRect(x: box[0], y: box[1], width: box[2] - box[0], height: box[3] - box[1])
+        return (CGPoint(x: box[0], y: box[1]), CGPoint(x: box[2], y: box[3]))
     }
 
     /// The `post` table's italic angle in degrees.
@@ -93,12 +96,12 @@ extension FontFace {
     }
 
     /// The box of the glyph's outline, zero for a glyph without one, or nil when the file gives none.
-    public func glyphBox(_ glyph: UInt16) -> CGRect? {
+    public func glyphBox(_ glyph: UInt16) -> FontBox? {
         var extents = hb_glyph_extents_t()
         guard hb_font_get_glyph_extents(font, hb_codepoint_t(glyph), &extents) != 0 else { return nil }
-        guard extents.width != 0 || extents.height != 0 else { return .zero }
+        guard extents.width != 0 || extents.height != 0 else { return (.zero, .zero) }
         // HarfBuzz measures downward from the top bearing, so its height is negative.
-        return CGRect(x: CGFloat(extents.x_bearing), y: CGFloat(extents.y_bearing) + CGFloat(extents.height),
-                      width: CGFloat(extents.width), height: -CGFloat(extents.height))
+        let left = CGFloat(extents.x_bearing), top = CGFloat(extents.y_bearing)
+        return (CGPoint(x: left, y: top + CGFloat(extents.height)), CGPoint(x: left + CGFloat(extents.width), y: top))
     }
 }
