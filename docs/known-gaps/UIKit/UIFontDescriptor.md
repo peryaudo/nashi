@@ -19,7 +19,9 @@ first are also in `variant_symbolic_absent_traits`.
 
 `attribute_cascade_list` traps at `NSString.size(withAttributes:)`: it measures U+0E01, which no font of the target
 has, with and without the cascade list and records that the widths are equal. The simulator takes the character from a
-font of its own.
+font of its own. `attribute_feature_settings` asks its other records of
+a listed face again, under keys beginning `cascade_`, with characters the test faces have; those are open, not verified
+against the oracle, until that probe has a new golden.
 
 ## Declared, to stay trapping
 
