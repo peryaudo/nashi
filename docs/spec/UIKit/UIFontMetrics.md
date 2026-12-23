@@ -129,3 +129,10 @@ the process did not end when the input was `withSize(20)` of such a result, or `
 descriptor, or a `preferredFont` font. The forms without traits were not probed as sources of the input.
 `scaled_once_at_large` and `scaled_once_capped_at_base_size` stop one call short of the two cases.
 
+## Further probes
+
+- `category_of_detached_view` and `category_of_view_in_key_window` record the category that `UIView.traitCollection` holds.
+  It follows the simulator's size setting, so it is recorded only under the oracle's standing setting.
+- `equality_across_text_styles`, `equality_across_base_sizes` and `equality_with_zero_maximum` record `==`, equal hashes and
+  identity of pairs of scaled fonts, with the faces and point sizes of each pair.
+
