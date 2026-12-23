@@ -91,18 +91,16 @@ Probe names are under `UIKit/FeedbackGenerators/`.
   once each, with that view, in a window or in none (the `_override_calls` keys of
   `init_view_in_window_reads_that_view`, `init_view_outside_window_reads_that_view` and
   `init_style_view_reads_that_view`).
-- U11. What `view` reads inside those overrides, before and after they call super, and after an
-  initializer whose overrides do not call super: open until the oracle answers. The same three probes
-  record it for an impact subclass, under the keys containing `_override_reads`, `_view_after` and
-  `skipping_super`.
+- U11. Inside those overrides `view` reads nil, before and after `willMove(to:)` calls super and before
+  `didMove(to:)` does; it reads the view once `didMove(to:)` has called super. When the overrides skip
+  super it reads nil, also after the initializer (the keys containing `_override_reads`, `_view_after`
+  and `skipping_super` in the same three probes; impact subclass). So the view is stored only by
+  `UIFeedbackGenerator.didMove(to:)`.
 
 ## Not probed
 
 - Whether an initializer with a view, or `didMove(to:)`, has effects on the view's interactions; the
   members of `UIView` that would show them are not declared. The target only holds the view weakly.
-- What `view` reads inside those overrides, and after an initializer whose `didMove(to:)` override does
-  not call `super`; a subclass recording `view` and skipping `super` would settle both. The target stores
-  the view only in `UIFeedbackGenerator.didMove(to:)`.
 
 ## Probes
 
