@@ -3,7 +3,8 @@
 
 Spec memo for `UIFontDescriptor` and its nested types, and for the members of `UIFont` that lead to and from a
 descriptor. "Documented behavior" holds own-words summaries of the cited pages. "Recorded elsewhere" cites goldens of
-UIKit/UIFontTextStyles. The oracle has not run for this area.
+UIKit/UIFontTextStyles. "Oracle answers" cites the goldens of this area, in
+`conformance/goldens/UIKit/UIFontDescriptor/`, by probe name.
 
 ## Sources
 
@@ -108,76 +109,112 @@ From `conformance/goldens/UIKit/UIFontTextStyles/`; the numbers are those of tha
 - S19: `UIFont(descriptor:size:)` uses a size above 0, positive infinity included; with zero, a negative number,
   negative infinity or NaN the font keeps the descriptor's point size.
 
-## Unspecified: confirm with a probe
+## Oracle answers
 
-Constants. The values form domains that no rule generates, so each is to be recorded whole (R68).
-- P1. The raw values of the twelve `AttributeName`, four `TraitKey`, four `FeatureKey` and four `SystemDesign`
-  constants. For `FeatureKey`, whether `type` equals `featureIdentifier` and `selector` equals `typeIdentifier`.
-- P2. The raw value of each of the twenty `SymbolicTraits` constants.
-- P3. Whether `init(rawValue:)` and `FeatureKey.init(_:)` keep an unknown string, and equal the constant of the same
-  string.
+The numbers P1-P22 are the questions the area asked; the names in parentheses are the public probes.
 
-Making a descriptor
-- P4. `init()` and `init(fontAttributes: [:])`: the dictionary, `pointSize`, `postscriptName`, `symbolicTraits`,
-  whether the two are equal, and what font `UIFont(descriptor:size: 0)` and with size 20 give (equality with a system
-  font, or a test face).
-- P5. `init(name:size:)` for a BIZ face: whether `fontAttributes` holds exactly name and size; `postscriptName` and
-  `symbolicTraits` (of the face, or 0). The same for the name in other letter case, the family name, the full name and
-  an unknown name: whether the string is kept or resolved. Sizes 0 and negative.
-- P6. `init(name:matrix:)` with a scaling and with the identity: the keys, `matrix`, `pointSize`, and the
-  `pointSize` and metrics of the font made from it at size 0 and 20.
-- P7. `init(fontAttributes:)` with family only, family and face, family and symbolic bold, family and a weight trait,
-  a name that contradicts the family or the traits, and a key that is no constant: whether `fontAttributes` returns
-  the dictionary as given, `pointSize` without a size, `postscriptName` without a name (resolved or empty), and which
-  face `UIFont(descriptor:size:)` gives.
-- P8. `fixedAdvance`, `featureSettings`, `cascadeList`, `characterSet` and `visibleName`: whether they are read back,
-  and whether `fixedAdvance` changes the measured width of a string.
+Contradicted documentation
+- D9 says `matrix` is the identity by default. Without the attribute the property is the zero transform
+  (`query_absent_and_derived_keys`).
+- D7 says a mandatory key without a value in the receiver empties the result. With `.face` mandatory and only a family
+  in the receiver both faces match (`matching_unsatisfied`).
 
-Variants
-- P9. `withFamily` and `withFace` on a descriptor of a BIZ face by name, and on one by family: the keys afterwards
-  (is `name` dropped), the resolved name, whether bold is kept, "Bold" and "Regular", an unknown family or face, and a
-  system descriptor given the test family.
-- P10. `withSize`: the keys, `pointSize` at 0 and negative, and that the receiver is unchanged.
-- P11. `withSymbolicTraits` on test fonts with the empty set on the bold face (regular, or unchanged), on a family-only
-  descriptor, with a trait no BIZ face has (condensed, expanded, vertical, a class) and with monospace: nil, ignored
-  or reported. On system fonts, the same for the traits other than bold and italic, only by traits, size, nil and
-  equality; tight and loose leading through the font's `leading` and `lineHeight`.
-- P12. `withMatrix`: the matrix read back and the font made from it, as P6.
-- P13. `addingAttributes`: with nothing (equal to the receiver), a size, a family on a named descriptor, a traits
-  dictionary with a weight or symbolic bold: which wins, and whether dictionaries merge or are replaced.
-- P14. `withDesign`: nil for a descriptor of a BIZ face and for one by attributes; for a system font by size and
-  weight, by `preferredFont` and by `preferredFontDescriptor`, whether each of the four designs is non-nil, keeps
-  `pointSize` and `symbolicTraits`, which results equal the receiver or each other, and an unknown design.
+Constants (P1-P3)
+- P1, P2. The raw values are those of `constant_attribute_names`, `constant_trait_keys_designs`,
+  `constant_feature_keys`, `constant_symbolic_typeface` and `constant_symbolic_classes`. `featureIdentifier` equals
+  `type` and `typeIdentifier` equals `selector`.
+- P3. An unknown string is kept, and a string equal to a constant's makes an equal value (`key_unknown_strings`,
+  `key_feature_unlabeled_init`).
 
-Matching
-- P15. `matchingFontDescriptors` for the test family with nil, empty and `[.family]` keys: the count, the
-  `postscriptName`s and their order, their `pointSize` and keys. With a size in the receiver. With a mandatory key
-  the receiver lacks, an unknown family, a name, a face, and symbolic bold.
+Making a descriptor (P4-P8)
+- P4. `init()` and an empty dictionary are equal, hold nothing, have `pointSize` 0, a `postscriptName` that is no
+  test face's and the traits `classSansSerif`; the font is not a system font, 12 points at size 0
+  (`empty_plain_init`, `empty_attribute_dictionary`, `empty_descriptor_font`).
+- P5. `init(name:size:)` holds name and size as given, zero and negative too. A name in other letter case, the family
+  name and the full name stay in the attributes while `postscriptName` is the face's. An unknown or empty name is its
+  own `postscriptName`, with traits 0 (`name_size_*`, `name_other_letter_case`, `name_not_postscript`,
+  `name_unknown`).
+- P6, P12. `init(name:matrix:)` and `withMatrix` hold the matrix under `NSFontMatrixAttribute` and
+  `NSCTFontMatrixAttribute`. The font keeps the point size, its widths scale by `a` and its vertical metrics by `d`
+  (`name_matrix_keys`, `name_matrix_font`, `variant_matrix_replaced`).
+- P7. The dictionary is returned as given, unknown keys included; without a size `pointSize` is 0 and the font has 12
+  points. A family gives its regular face, a face or the symbolic bold trait selects within it, and a weight trait
+  picks the closest weight (medium gives bold, light regular). Against a name, a family no face has leaves no font
+  (traits 0, another font, the name still the `postscriptName`); traits do not override a name
+  (`attributes_*`, `font_without_size_attribute`).
+- P8. All are read back. `fixedAdvance` replaces each glyph's advance. A feature setting and a cascade list keep the
+  face. With a character set and a visible name the face has together, the font is another one
+  (`attribute_*`).
 
-Queries, equality and copies
-- P16. `object(forKey:)` and `fontAttributes` for a key that is absent and for one the font could answer (family and
-  face of a name-only descriptor). The `traits` value of a test face: its keys, numbers and types. `matrix` when
-  unset.
-- P17. Equality and hash: two equal constructions; `init(name:size:)` against `init(fontAttributes:)` with the same
-  pairs and against the `fontDescriptor` of the same font; a different size; a name in other case; a family-only
-  against a name descriptor that resolve to one face; a descriptor after `addingAttributes([:])`.
-- P18. `copy(with:)`: the same object or another equal one. `supportsSecureCoding`: the value.
+Variants (P9-P14)
+- P9. `withFamily` and `withFace` drop the name; the weight of the dropped name is not kept. A face without a family
+  names no test face. An unknown family or face leaves an empty `postscriptName` and traits 0. On a system font
+  `withFamily` keeps size and traits, adds bit 14, and the font made is not the family's
+  (`variant_family_*`, `variant_face_*`, `variant_unknown_family_face`).
+- P10. `withSize` replaces the size, zero and negative included (`variant_size_values`).
+- P11. On a test face bold and italic choose the face and set the name; condensed and expanded give nil; monospace,
+  a class and UI-optimized are ignored; vertical is stored as a symbolic trait and not reported. On a system font of
+  19 points: condensed and monospace are reported with bit 14, expanded, UI-optimized and a class are not, vertical is
+  reported alone. Tight and loose leading change `leading` by -2 and +2 and leave `lineHeight`
+  (`variant_symbolic_*`).
+- P13. `addingAttributes` replaces whole values key by key: a traits dictionary replaces the earlier one
+  (`adding_*`).
+- P14. `withDesign` is nil for a descriptor by name, by family and empty. For a system font every design, an unknown
+  one too, gives a descriptor unequal to the receiver and to the others. From a text style it reports no traits, from
+  a system font by size and weight its traits with bit 14 (`design_*`).
 
-Fonts
-- P19. `fontDescriptor` of a test font: the keys, the values of name and size, and whether
-  `UIFont(descriptor:size: 0)` of it equals the font. Of a system font: `pointSize`, `symbolicTraits`, and equality of
-  the rebuilt font.
-- P20. `UIFont(descriptor:size:)` for a descriptor that names no font (unknown name or family): whether the result is
-  a test face, and its `pointSize`. For one without a size at size 0.
-- P21. `preferredFontDescriptor(withTextStyle:)` for each of the thirteen styles: `pointSize`, `symbolicTraits`,
-  equality with `preferredFont(forTextStyle:).fontDescriptor`, equality of the font made from it with
-  `preferredFont`, and of the nil-traits form. An unknown style.
-- P22. After registration, whether `familyNames` holds `BIZ UDGothic` once, and whether it did before.
-  `fontNames(forFamilyName:)` for it: the names and their order; for it in other case, a PostScript name, an empty and
-  an unknown name.
+Matching (P15)
+- The test family gives the regular and then the bold face, each with the name alone and `pointSize` 0, whatever size
+  the receiver holds, mandatory or not. Name, face and symbolic bold narrow it; an unknown family gives nothing
+  (`matching_*`).
+
+Queries, equality and copies (P16-P18)
+- P16. A descriptor by name answers family, face, traits, name, visible name and character set from its face; matrix
+  and text style stay nil. The traits dictionary holds symbolic, weight (0 or 0.4), width 0 and slant 0
+  (`query_absent_and_derived_keys`, `query_traits_of_face`).
+- P17. Equality is that of the attributes: a family and a name that resolve to one face differ, and so does a name in
+  other case. A name descriptor equals the `fontDescriptor` of its font (`equality_*`).
+- P18. `copy(with:)` gives the receiver, and `supportsSecureCoding` is true (`copy_of_descriptor`).
+
+Fonts (P19-P22)
+- P19. A test font's descriptor holds name and size; a system font's rebuilds an equal font
+  (`font_descriptor_of_test_font`, `font_descriptor_of_system_font`).
+- P20. An unknown name or family gives a font that is neither a test face nor the system font, at the descriptor's
+  size (`font_from_unresolved_descriptor`).
+- P21. A preferred descriptor has the style's point size, the style's raw value under `textStyle`, and the font's
+  traits with bit 14. It is unequal to the font's descriptor and gives an equal font. An unknown style gives
+  `pointSize` 0 and `classSansSerif` (`preferred_*`).
+- P22. `familyNames` holds the registered family once, still after unregistering. `fontNames(forFamilyName:)` gives
+  regular then bold, ignores case, and is empty for a PostScript, empty or unknown name (`names_*`).
+
+## Choices of Nashi
+
+Not statements about Apple.
+
+- A descriptor that names no font of the target makes a font of the system font's regular file (T6 of
+  [UIFontTextStyles](UIFontTextStyles.md)), which is not a system font: its `fontName` is that file's.
+- A visible name other than the face's full name leaves no font, as another family does.
+- A preferred descriptor of an unknown style holds only the text style.
+- `familyNames` lists, in alphabetical order, the families registered so far; the target has no installed fonts.
+- Text with a matrix or a fixed advance is measured by `NSString.size(withAttributes:)`; other measuring and drawing
+  with such a font, or with feature settings, ends the process. So does a matrix with rotation, vertical shear or a
+  scale that is not positive and finite, and a fixed advance that is negative or not finite.
+- A size attribute that is NaN or not above 0 gives a font of 12 points.
+- A query this memo cannot answer ends the process: a face without family or name that some font has, traits or a
+  weight without name or family, the attributes of a system font, and trait combinations outside P11.
 
 ## Not probed
 
+- A face without a family: the oracle's answer depends on its installed fonts (`variant_face_on_name` records it).
+  The keys and `pointSize` alone would settle the descriptor's side.
+- A character set and a visible name each alone: whether either leaves no font.
+- `withDesign` of the other eleven text styles, and of a weight trait; taken as P14 says for text styles.
+- Trait combinations on a system font other than those of P11, a font made from a condensed, expanded, monospace,
+  vertical, UI-optimized or class descriptor, and leading on a test font or on a system font without a style.
+- `familyNames` before any registration and `fontNames(forFamilyName:)` after unregistering; the order of families and
+  of italic faces.
+- The metrics of a matrix font's `leading` and `xHeight`, and the `fontDescriptor` of a font with a matrix or a fixed
+  advance (taken to hold them).
 - `preferredFontDescriptor(withTextStyle:compatibleWith:)` with traits: the target declares no initializer of
   `UITraitCollection`. The call for each content size category would settle it.
 - Archiving and `init(coder:)`: an archive round trip of a test descriptor would settle it.

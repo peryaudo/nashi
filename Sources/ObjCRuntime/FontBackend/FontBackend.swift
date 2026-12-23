@@ -51,6 +51,18 @@ public final class FontFace: @unchecked Sendable {
         hb_face_destroy(face)
     }
 
+    /// The scalars the face's character map covers.
+    public var scalarRanges: [ClosedRange<UInt32>] {
+        let set = hb_set_create()!
+        defer { hb_set_destroy(set) }
+        hb_face_collect_unicodes(face, set)
+        var ranges: [ClosedRange<UInt32>] = []
+        var first: hb_codepoint_t = 0
+        var last = hb_codepoint_t.max // HB_SET_VALUE_INVALID starts the walk.
+        while hb_set_next_range(set, &first, &last) != 0 { ranges.append(first...last) }
+        return ranges
+    }
+
     private func metric(_ tag: hb_ot_metrics_tag_t) -> CGFloat {
         var value: hb_position_t = 0
         hb_ot_metrics_get_position_with_fallback(font, tag, &value)
@@ -342,6 +354,7 @@ public final class FontRegistry: Sendable {
     private static let registry = FontRegistry()
     private static let appFontsRegistered = Mutex(false)
     private let faces = Mutex<[String: (face: FontFace, path: String)]>([:])
+    private let everRegistered = Mutex<Set<String>>([])
 
     // Every user of a font comes through here, so the app's own fonts are there before the first
     // use. The caller reads their paths: this library is also built without Foundation's Bundle.
@@ -363,6 +376,7 @@ public final class FontRegistry: Sendable {
             let key = face.postScript.lowercased()
             if let other = faces[key] { return other.path == path ? .alreadyRegistered : .duplicatedName }
             faces[key] = (face, path)
+            _ = everRegistered.withLock { $0.insert(face.family) }
             return nil
         }
     }
@@ -390,6 +404,27 @@ public final class FontRegistry: Sendable {
             if let regular = family.first(where: { $0.subfamily.lowercased() == "regular" }) { return regular }
             return family.sorted(by: { $0.postScript < $1.postScript }).first
         }
+    }
+
+    /// Every family that has been registered: unregistering keeps the name (spec memo of UIFontDescriptor).
+    public var familyNames: [String] { everRegistered.withLock { $0.sorted() } }
+
+    /// The registered faces of a family, upright before italic and lighter before heavier.
+    public func faces(family: String) -> [FontFace] {
+        func rank(_ face: FontFace) -> Int {
+            let subfamily = face.subfamily.lowercased()
+            return (subfamily.contains("italic") ? 2 : 0) + (subfamily.contains("bold") ? 1 : 0)
+        }
+        let family = family.lowercased()
+        return faces.withLock { faces in
+            faces.values.map(\.face).filter { $0.family.lowercased() == family }
+                .sorted { (rank($0), $0.postScript) < (rank($1), $1.postScript) }
+        }
+    }
+
+    public func hasFace(subfamily: String) -> Bool {
+        let subfamily = subfamily.lowercased()
+        return faces.withLock { faces in faces.values.contains { $0.face.subfamily.lowercased() == subfamily } }
     }
 
     public func variant(of face: FontFace, bold: Bool, italic: Bool) -> FontFace? {

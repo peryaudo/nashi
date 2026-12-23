@@ -66,4 +66,5 @@ have the advances of that face; Nashi uses the system font, and this area does n
   app with such entries, on a device for case, would settle them.
 - Two named files that hold faces with one PostScript name (Nashi keeps the earlier), and a collection
   (`.ttc`) file (Nashi takes its first face). A launch of an app with them would settle it.
-- `UIFont.familyNames` and `fontNames(forFamilyName:)`, which are not implemented.
+- `UIFont.familyNames` and `fontNames(forFamilyName:)` for an app's fonts: they list the registry of R1
+  ([UIFontDescriptor](UIFontDescriptor.md), P22). A launch that logs them would settle it.

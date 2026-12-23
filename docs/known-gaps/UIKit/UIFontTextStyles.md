@@ -12,8 +12,8 @@ Outside the goal of the area; each reaches `nashiUnimplemented`.
   `monospacedDigitSystemFont(ofSize:weight:)`: the setting has no monospaced face and the width variants are out of scope.
 - `italicSystemFont(ofSize:)` as a standalone factory remains out of scope;
   an italic system descriptor conversion uses the italic faces of the setting (T6 of the memo).
-- `UIFontDescriptor.withSymbolicTraits(_:)` with unsupported trait bits traps pending observation. Named italic conversions now return nil if the requested face is unavailable, as observed for the BIZ faces.
-- `familyNames` and `fontNames(forFamilyName:)`: the list of fonts installed on a device.
+- Named italic conversions return nil if the requested face is unavailable, as observed for the BIZ faces; what
+  else of `UIFontDescriptor` traps is in [UIFontDescriptor](UIFontDescriptor.md).
 - `fontName` and `familyName` of a system font, whose face on the target is another one.
 - Archiving: `init(coder:)` and `encode(with:)`.
 - `preferredFont(forTextStyle:compatibleWith:)` with traits that are not nil. `UITraitCollection` has no initializer on the target, so no

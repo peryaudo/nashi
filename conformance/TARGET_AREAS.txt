@@ -199,3 +199,4 @@ UIKit/UIFontMetrics
 CoreText/LinePositions
 UIKit/StringMeasurement
 CoreText/FontRegistration
+UIKit/UIFontDescriptor

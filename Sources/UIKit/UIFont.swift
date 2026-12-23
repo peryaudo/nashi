@@ -9,7 +9,7 @@ internal import NashiFontBackend
 // The app's own fonts (docs/spec/UIKit/AppFonts.md), whose paths Foundation reads.
 @_silgen_name("_NashiAppFontPaths")
 private func nashiAppFontPaths() -> [String]
-private var fontRegistry: FontRegistry { .shared(appFonts: nashiAppFontPaths) }
+internal var fontRegistry: FontRegistry { .shared(appFonts: nashiAppFontPaths) }
 
 @objc(UIFont)
 open class UIFont: NSObject, NSCopying, NSSecureCoding, @unchecked Sendable {
@@ -36,9 +36,35 @@ open class UIFont: NSObject, NSCopying, NSSecureCoding, @unchecked Sendable {
     nonisolated(unsafe) private static var scaledFonts: [Int: [WeakFont]] = [:]
     private static let scaledFontsLock = NSLock()
 
+    /// What a descriptor adds to a face.
+    internal let adjustment: Adjustment
+
+    internal struct Adjustment: Hashable {
+        /// Scales advances by `a` and vertical metrics by `d`.
+        var matrix: CGAffineTransform?
+        var fixedAdvance: CGFloat?
+        /// Kept for the descriptor; nothing here shapes with them.
+        var featureSettings: AnyHashable?
+        /// The points tight or loose leading adds to the style's leading.
+        var leading: CGFloat = 0
+
+        static func == (lhs: Adjustment, rhs: Adjustment) -> Bool {
+            lhs.matrix == rhs.matrix && lhs.fixedAdvance == rhs.fixedAdvance
+                && lhs.featureSettings == rhs.featureSettings && lhs.leading == rhs.leading
+        }
+        func hash(into hasher: inout Hasher) {
+            hasher.combine(matrix.map { [$0.a, $0.b, $0.c, $0.d, $0.tx, $0.ty] })
+            hasher.combine(fixedAdvance)
+            hasher.combine(featureSettings)
+            hasher.combine(leading)
+        }
+    }
+
     private init(size: CGFloat, weight: Weight, face: FontFace, isSystem: Bool,
                  style: TextStyle? = nil, category: Int = TextStyle.largeCategory,
-                 boldFactory: Bool = false, isNavigationFont: Bool = false, scaling: Scaling? = nil) {
+                 boldFactory: Bool = false, isNavigationFont: Bool = false, scaling: Scaling? = nil,
+                 adjustment: Adjustment = Adjustment()) {
+        self.adjustment = adjustment
         self.face = face
         self.isSystem = isSystem
         self.size = size
@@ -58,7 +84,8 @@ open class UIFont: NSObject, NSCopying, NSSecureCoding, @unchecked Sendable {
         let made = UIFont(size: pointSize, weight: weight, face: face, isSystem: isSystem, style: style,
                           category: category, boldFactory: boldFactory, isNavigationFont: isNavigationFont,
                           scaling: Scaling(textStyle: textStyle, basePointSize: size,
-                                           maximumPointSize: maximumPointSize))
+                                           maximumPointSize: maximumPointSize),
+                          adjustment: adjustment)
         return Self.scaledFontsLock.withLock {
             let hash = made.hash
             var alive = Self.scaledFonts[hash, default: []].filter { $0.font != nil }
@@ -71,13 +98,24 @@ open class UIFont: NSObject, NSCopying, NSSecureCoding, @unchecked Sendable {
 
     public convenience init?(name fontName: String, size fontSize: CGFloat) {
         guard let face = fontRegistry.lookup(fontName) else { return nil }
-        self.init(size: fontSize < 0 ? 12 : fontSize,
-                  weight: face.subfamily.lowercased().contains("bold") ? .bold : .regular, face: face, isSystem: false)
+        self.init(size: fontSize < 0 ? 12 : fontSize, weight: Self.weight(of: face), face: face, isSystem: false)
     }
     public convenience init(descriptor: UIFontDescriptor, size pointSize: CGFloat) {
-        let font = descriptor.font
-        self.init(size: pointSize > 0 ? pointSize : font.pointSize,
-                  weight: font.weight, face: font.face, isSystem: font.isSystem, style: font.style, category: font.category, boldFactory: font.boldFactory, isNavigationFont: font.isNavigationFont)
+        let font = descriptor.makeFont(size: pointSize)
+        self.init(size: font.size,
+                  weight: font.weight, face: font.face, isSystem: font.isSystem, style: font.style, category: font.category, boldFactory: font.boldFactory, isNavigationFont: font.isNavigationFont, adjustment: font.adjustment)
+    }
+    private static func weight(of face: FontFace) -> Weight {
+        face.subfamily.lowercased().contains("bold") ? .bold : .regular
+    }
+    internal static func custom(face: FontFace, size: CGFloat, adjustment: Adjustment) -> UIFont {
+        UIFont(size: size, weight: weight(of: face), face: face, isSystem: false, adjustment: adjustment)
+    }
+    internal func adjusted(size newSize: CGFloat, leading: CGFloat) -> UIFont {
+        var adjustment = adjustment
+        adjustment.leading = leading
+        return UIFont(size: newSize, weight: weight, face: face, isSystem: isSystem, style: style, category: category,
+                      boldFactory: boldFactory, isNavigationFont: isNavigationFont, adjustment: adjustment)
     }
     public required init?(coder: NSCoder) { nashiUnimplemented("UIFont.init(coder:)") }
 
@@ -120,6 +158,13 @@ open class UIFont: NSObject, NSCopying, NSSecureCoding, @unchecked Sendable {
     // The faces that draw the text in this font, or nil if a character has none. Only the
     // system font cascades: docs/spec/UIKit/system-font-fallback.md.
     internal func runs(_ text: String) -> [(face: FontFace, text: String)]? {
+        // Only NSString.size applies a matrix or a fixed advance to what it measures.
+        guard adjustment.matrix == nil, adjustment.fixedAdvance == nil, adjustment.featureSettings == nil else {
+            nashiUnimplemented("UIFont.init(descriptor:size:)")
+        }
+        return faceRuns(text)
+    }
+    fileprivate func faceRuns(_ text: String) -> [(face: FontFace, text: String)]? {
         face.runs(text, then: isSystem ? SystemFontFaces.cascade(bold: weight >= .semibold) : []) {
             [$0.precomposedStringWithCanonicalMapping, $0.decomposedStringWithCanonicalMapping]
         }
@@ -135,14 +180,10 @@ open class UIFont: NSObject, NSCopying, NSSecureCoding, @unchecked Sendable {
         return result
     }
 
-    internal func withTraits(_ requested: UIFontDescriptor.SymbolicTraits) -> UIFont? {
+    /// The bold and italic variant of a system font.
+    internal func withTraits(_ requested: UIFontDescriptor.SymbolicTraits) -> UIFont {
         let bold = requested.contains(.traitBold)
         let italic = requested.contains(.traitItalic)
-        if !isSystem {
-            if bold == traits.contains(.traitBold) && italic == traits.contains(.traitItalic) { return self }
-            guard let variant = fontRegistry.variant(of: face, bold: bold, italic: italic) else { return nil }
-            return UIFont(size: size, weight: bold ? .bold : .regular, face: variant, isSystem: false)
-        }
 
         let newWeight: Weight
         if let style {
@@ -180,12 +221,13 @@ open class UIFont: NSObject, NSCopying, NSSecureCoding, @unchecked Sendable {
         nashiUnimplemented("UIFont.monospacedDigitSystemFont(ofSize:weight:)")
     }
     open func withSize(_ fontSize: CGFloat) -> UIFont {
-        return UIFont(size: fontSize > 0 ? fontSize : pointSize, weight: weight,
-                      face: face, isSystem: isSystem, style: style, category: category, boldFactory: boldFactory, isNavigationFont: isNavigationFont)
+        adjusted(size: fontSize > 0 ? fontSize : pointSize, leading: adjustment.leading)
     }
 
-    open class var familyNames: [String] { nashiUnimplemented("UIFont.familyNames") }
-    open class func fontNames(forFamilyName familyName: String) -> [String] { nashiUnimplemented("UIFont.fontNames(forFamilyName:)") }
+    open class var familyNames: [String] { fontRegistry.familyNames }
+    open class func fontNames(forFamilyName familyName: String) -> [String] {
+        fontRegistry.faces(family: familyName).map(\.postScript)
+    }
     open var familyName: String {
         guard !isSystem else { nashiUnimplemented("UIFont.familyName") }
         return face.family
@@ -198,31 +240,32 @@ open class UIFont: NSObject, NSCopying, NSSecureCoding, @unchecked Sendable {
     open var pointSize: CGFloat { size }
 
     private var scale: CGFloat { size / CGFloat(face.units) }
+    private var verticalScale: CGFloat { scale * (adjustment.matrix?.d ?? 1) }
     private var isUnknownStyle: Bool { style != nil && style?.metricsAtDefaultSize == nil }
 
     open var ascender: CGFloat {
-        if !isSystem { return face.ascender * scale }
+        if !isSystem { return face.ascender * verticalScale }
         if isUnknownStyle { return pointSize * 11.040234 / 12 }
         return pointSize * 1950 / 2048
     }
     open var descender: CGFloat {
-        if !isSystem { return face.descender * scale }
+        if !isSystem { return face.descender * verticalScale }
         if isUnknownStyle { return -pointSize * 2.759766 / 12 }
         return -pointSize * 494 / 2048
     }
     open var leading: CGFloat {
-        if !isSystem { return face.leading * scale }
+        if !isSystem { return face.leading * verticalScale }
         guard let metrics = style?.metrics(category: category) else { return 0 * pointSize }
-        return metrics.leading * pointSize / metrics.size
+        return metrics.leading * pointSize / metrics.size + adjustment.leading
     }
     open var capHeight: CGFloat {
-        if !isSystem { return face.capHeight * scale }
+        if !isSystem { return face.capHeight * verticalScale }
         if isUnknownStyle { return pointSize * 8.607422 / 12 }
         return pointSize * 1443 / 2048
     }
     open var xHeight: CGFloat {
         guard pointSize.isFinite else { return .nan }
-        if !isSystem { return face.xHeight * scale }
+        if !isSystem { return face.xHeight * verticalScale }
         if isUnknownStyle { return pointSize * 6.275391 / 12 }
         return pointSize * weight.xHeightUnits(at: pointSize) / 2048
     }
@@ -240,7 +283,7 @@ open class UIFont: NSObject, NSCopying, NSSecureCoding, @unchecked Sendable {
     open func copy(with zone: NSZone? = nil) -> Any { self }
     open override func isEqual(_ object: Any?) -> Bool {
         guard let other = object as? UIFont else { return false }
-        return size == other.size && face.postScript == other.face.postScript && isSystem == other.isSystem && weight == other.weight && style == other.style && category == other.category && boldFactory == other.boldFactory && isNavigationFont == other.isNavigationFont && scaling == other.scaling
+        return size == other.size && face.postScript == other.face.postScript && isSystem == other.isSystem && weight == other.weight && style == other.style && category == other.category && boldFactory == other.boldFactory && isNavigationFont == other.isNavigationFont && scaling == other.scaling && adjustment == other.adjustment
     }
     open override var hash: Int {
         var hasher = Hasher()
@@ -255,6 +298,7 @@ open class UIFont: NSObject, NSCopying, NSSecureCoding, @unchecked Sendable {
         // Not the base size or a negative maximum: fonts differing in one are unequal and hash alike (U11).
         hasher.combine(scaling?.textStyle)
         hasher.combine(scaling?.maximumPointSize.flatMap { $0 > 0 ? $0 : nil })
+        hasher.combine(adjustment)
         return hasher.finalize()
     }
 }
@@ -393,14 +437,23 @@ extension NSString {
         let member = "NSString.size(withAttributes:)"
         guard let attrs, attrs.count == 1, let font = attrs[.font] as? UIFont else { nashiUnimplemented(member) }
         let lines = (self as String).split(omittingEmptySubsequences: false, whereSeparator: { $0.isNewline })
-        // TextMeasurement draws with the font's own face; text that cascades is measured run by run.
-        guard lines.contains(where: { font.runs(String($0))?.contains { $0.face !== font.face } == true }) else {
+        let adjustment = font.adjustment
+        let matrix = adjustment.matrix
+        guard adjustment.featureSettings == nil, matrix == nil || adjustment.fixedAdvance == nil else {
+            nashiUnimplemented(member)
+        }
+        // TextMeasurement draws with the font's own face at its own advances; text that cascades, or whose
+        // advances a descriptor changes, is measured run by run.
+        guard matrix != nil || adjustment.fixedAdvance != nil
+                || lines.contains(where: { font.faceRuns(String($0))?.contains { $0.face !== font.face } == true }) else {
             return TextMeasurement(self as String, attributes: attrs, member: member).size()
         }
         let width = lines.map { line -> CGFloat in
-            guard let runs = font.runs(String(line)) else { nashiUnimplemented(member) }
+            guard let runs = font.faceRuns(String(line)) else { nashiUnimplemented(member) }
             return runs.reduce(0) { total, run in
-                total + run.face.measure(run.text, member: member).0 * font.pointSize / CGFloat(run.face.units)
+                let (advance, glyphs) = run.face.measure(run.text, member: member)
+                if let fixed = adjustment.fixedAdvance { return total + fixed * CGFloat(glyphs) }
+                return total + advance * font.pointSize / CGFloat(run.face.units) * (matrix?.a ?? 1)
             }
         }.max() ?? 0
         return CGSize(width: width, height: CGFloat(lines.count) * font.lineHeight)
