@@ -147,7 +147,8 @@ internal struct TraitField {
     let equal: (TraitValues, TraitValues) -> Bool
     let hash: (TraitValues, inout Hasher) -> Void
     let encode: (TraitValues, NSCoder) -> Void
-    let decode: (NSCoder, inout TraitValues) -> Void
+    /// False when the archive holds the trait in a form that cannot be read.
+    let decode: (NSCoder, inout TraitValues) -> Bool
 
     private init<V: Hashable>(
         _ trait: any SystemTrait.Type, _ path: WritableKeyPath<TraitValues, V>,
@@ -163,7 +164,10 @@ internal struct TraitField {
             if values[keyPath: path] != TraitValues()[keyPath: path] { encode(values[keyPath: path], coder, key) }
         }
         self.decode = { coder, values in
-            if coder.containsValue(forKey: key), let value = decode(coder, key) { values[keyPath: path] = value }
+            guard coder.containsValue(forKey: key) else { return true }
+            guard let value = decode(coder, key) else { return false }
+            values[keyPath: path] = value
+            return true
         }
     }
 
@@ -176,6 +180,21 @@ internal struct TraitField {
 
     private static func string(_ coder: NSCoder, _ key: String) -> String? {
         coder.decodeObject(of: NSString.self, forKey: key).map { String($0) }
+    }
+
+    // A language equals another by the components it stores, which its identifiers and getters fill in; only
+    // its `Codable` form keeps them as they are.
+    private static func encodeLanguage(_ language: Locale.Language, _ coder: NSCoder, _ key: String) {
+        do {
+            coder.encode(try JSONEncoder().encode(language) as NSData, forKey: key)
+        } catch {
+            preconditionFailure("UITraitCollection.encode(with:): \(error)")
+        }
+    }
+
+    private static func decodeLanguage(_ coder: NSCoder, _ key: String) -> Locale.Language? {
+        coder.decodeObject(of: NSData.self, forKey: key)
+            .flatMap { try? JSONDecoder().decode(Locale.Language.self, from: $0 as Data) }
     }
 
     /// In the order `changedTraits(from:)` lists them.
@@ -202,8 +221,8 @@ internal struct TraitField {
         number(SystemTraits.SceneCaptureState.self, \.sceneCaptureState),
         number(SystemTraits.ListEnvironment.self, \.listEnvironment),
         TraitField(SystemTraits.TypesettingLanguage.self, \.typesettingLanguage,
-                   encode: { if let language = $0 { $1.encode(language.maximalIdentifier as NSString, forKey: $2) } },
-                   decode: { coder, key in string(coder, key).map { Locale.Language(identifier: $0) } }),
+                   encode: { if let language = $0 { encodeLanguage(language, $1, $2) } },
+                   decode: { coder, key in decodeLanguage(coder, key).map { Optional($0) } }),
         TraitField(SystemTraits.ResolvesNaturalAlignmentWithBaseWritingDirection.self,
                    \.resolvesNaturalAlignmentWithBaseWritingDirection,
                    encode: { if let flag = $0 { $1.encode(flag, forKey: $2) } },

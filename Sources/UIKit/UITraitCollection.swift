@@ -125,7 +125,9 @@ open class UITraitCollection: NSObject, NSCopying, NSSecureCoding, @unchecked Se
 
     public required init?(coder: NSCoder) {
         var values = TraitValues()
-        for field in TraitField.all { field.decode(coder, &values) }
+        for field in TraitField.all {
+            guard field.decode(coder, &values) else { return nil }
+        }
         self.values = values
         super.init()
     }

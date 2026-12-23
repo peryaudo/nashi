@@ -861,6 +861,30 @@ final class UIKitImportTests: XCTestCase {
         XCTAssertTrue(ran.silentSuccess, ran.everything)
     }
 
+    // docs/spec/UIKit/UITraitCollection.md, U13: a secure-coded collection decodes equal.
+    func testTraitCollectionLanguageSecureCoding() throws {
+        let build = try ModuleBuild.made()
+        let source = """
+            import UIKit
+            let languages = [
+                Locale.Language(identifier: "ja"), Locale.Language(identifier: "zh-Hant"),
+                Locale.Language(identifier: "en_GB"), Locale.Language(identifier: "sr-Latn-RS"),
+                Locale.Language(languageCode: nil, script: nil, region: nil),
+            ]
+            for language in languages {
+                let made = UITraitCollection(typesettingLanguage: language)
+                let data = try NSKeyedArchiver.archivedData(withRootObject: made, requiringSecureCoding: true)
+                let read = try NSKeyedUnarchiver.unarchivedObject(ofClass: UITraitCollection.self, from: data)!
+                precondition(read !== made && read.typesettingLanguage == language)
+                precondition(read == made && read.hash == made.hash)
+            }
+            """
+        let compiled = try build.compile(source, name: "trait-collection-coding", with: build.flags)
+        XCTAssertTrue(compiled.ended.silentSuccess, compiled.ended.everything)
+        let ran = try execute([compiled.program.path])
+        XCTAssertTrue(ran.silentSuccess, ran.everything)
+    }
+
     func testBitmapSamplingPixels() throws {
         try checkBitmapSampling(countWork: false)
     }
