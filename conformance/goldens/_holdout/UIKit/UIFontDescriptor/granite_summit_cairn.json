@@ -1,0 +1,60 @@
+{
+  "probe": "UIKit/UIFontDescriptor/granite_summit_cairn",
+  "records": [
+    {
+      "key": "rounded",
+      "kind": "value",
+      "value": {
+        "pointSize": 33.0,
+        "symbolicTraits": 16384.0
+      }
+    },
+    {
+      "key": "roundedEqualsReceiver",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "serif",
+      "kind": "value",
+      "value": {
+        "pointSize": 33.0,
+        "symbolicTraits": 16384.0
+      }
+    },
+    {
+      "key": "serifEqualsReceiver",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "monospaced",
+      "kind": "value",
+      "value": {
+        "pointSize": 33.0,
+        "symbolicTraits": 16384.0
+      }
+    },
+    {
+      "key": "monospacedEqualsReceiver",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "default",
+      "kind": "value",
+      "value": {
+        "pointSize": 33.0,
+        "symbolicTraits": 16384.0
+      }
+    },
+    {
+      "key": "defaultEqualsReceiver",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7c0faadad8109ee0db9030e63ae7bef00d3f5f768cbd17f9e87d86c98960226a"
+}

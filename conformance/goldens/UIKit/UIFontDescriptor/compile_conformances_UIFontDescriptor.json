@@ -1,0 +1,13 @@
+{
+  "probe": "UIKit/UIFontDescriptor/compile_conformances_UIFontDescriptor",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "87052a578191d6391f08059395f3ab293e8b4ce2b77cff4f260c80a22bfe95be"
+}

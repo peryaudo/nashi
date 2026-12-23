@@ -1,0 +1,38 @@
+{
+  "probe": "UIKit/UIFontDescriptor/key_unknown_strings",
+  "records": [
+    {
+      "key": "attribute",
+      "kind": "value",
+      "value": "NashiUnknown"
+    },
+    {
+      "key": "trait",
+      "kind": "value",
+      "value": ""
+    },
+    {
+      "key": "design",
+      "kind": "value",
+      "value": "NashiUnknown"
+    },
+    {
+      "key": "attributeEqualsConstant",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "traitEqualsConstant",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "designEqualsConstant",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "3935d1b0644eccc383d66a715f9149fa630fce18764925c6e0dbbbe4f803f249"
+}

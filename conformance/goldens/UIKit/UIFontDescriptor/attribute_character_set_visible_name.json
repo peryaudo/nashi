@@ -1,0 +1,36 @@
+{
+  "probe": "UIKit/UIFontDescriptor/attribute_character_set_visible_name",
+  "records": [
+    {
+      "key": "containsA",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "containsZ",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "visibleName",
+      "kind": "value",
+      "value": "Readable Name"
+    },
+    {
+      "key": "postscriptName",
+      "kind": "value",
+      "value": "BIZUDGothic-Regular"
+    },
+    {
+      "key": "font",
+      "kind": "value",
+      "value": {
+        "fontName": "other",
+        "pointSize": 14.0
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "291bf29509f19d2767b4369d627635fa95bdf39719823d591ac9803a9bc016d8"
+}

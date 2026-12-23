@@ -1,0 +1,25 @@
+{
+  "probe": "UIKit/UIFontDescriptor/name_size_regular",
+  "records": [
+    {
+      "key": "descriptor",
+      "kind": "value",
+      "value": {
+        "attributes": {
+          "NSFontNameAttribute": "BIZUDGothic-Regular",
+          "NSFontSizeAttribute": 17.0
+        },
+        "font": {
+          "fontName": "BIZUDGothic-Regular",
+          "pointSize": 17.0
+        },
+        "pointSize": 17.0,
+        "postscriptName": "BIZUDGothic-Regular",
+        "symbolicTraits": 1024.0
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7d0c8fc2f6dbda05ea5db29ac4c2b7d00374e032aecac86ec2e9d5e06a80e3c1"
+}

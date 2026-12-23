@@ -1,0 +1,44 @@
+{
+  "probe": "UIKit/UIFontDescriptor/name_matrix_font",
+  "records": [
+    {
+      "key": "font0",
+      "kind": "value",
+      "value": {
+        "fontName": "BIZUDGothic-Regular",
+        "pointSize": 12.0
+      }
+    },
+    {
+      "key": "metrics0",
+      "kind": "value",
+      "value": [31.675781, -4.324219, 27.544922, 36.0]
+    },
+    {
+      "key": "width0",
+      "kind": "value",
+      "value": 48.0
+    },
+    {
+      "key": "font20",
+      "kind": "value",
+      "value": {
+        "fontName": "BIZUDGothic-Regular",
+        "pointSize": 20.0
+      }
+    },
+    {
+      "key": "metrics20",
+      "kind": "value",
+      "value": [52.792969, -7.207031, 45.908203, 60.0]
+    },
+    {
+      "key": "width20",
+      "kind": "value",
+      "value": 80.0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "6d835ce04c9f09a402c1449562bf13af953ebd73541cdf82b4ac0148614bbc0d"
+}

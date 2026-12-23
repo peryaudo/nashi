@@ -1,0 +1,58 @@
+{
+  "probe": "UIKit/UIFontDescriptor/constant_symbolic_classes",
+  "records": [
+    {
+      "key": "oldStyleSerifs",
+      "kind": "value",
+      "value": 268435456
+    },
+    {
+      "key": "transitionalSerifs",
+      "kind": "value",
+      "value": 536870912
+    },
+    {
+      "key": "modernSerifs",
+      "kind": "value",
+      "value": 805306368
+    },
+    {
+      "key": "clarendonSerifs",
+      "kind": "value",
+      "value": 1073741824
+    },
+    {
+      "key": "slabSerifs",
+      "kind": "value",
+      "value": 1342177280
+    },
+    {
+      "key": "freeformSerifs",
+      "kind": "value",
+      "value": 1879048192
+    },
+    {
+      "key": "sansSerif",
+      "kind": "value",
+      "value": 2147483648
+    },
+    {
+      "key": "ornamentals",
+      "kind": "value",
+      "value": 2415919104
+    },
+    {
+      "key": "scripts",
+      "kind": "value",
+      "value": 2684354560
+    },
+    {
+      "key": "symbolic",
+      "kind": "value",
+      "value": 3221225472
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "560fde1eb65acd2c11cf19e2a511bf9f7e3909049c10b48073edceba93e42c28"
+}

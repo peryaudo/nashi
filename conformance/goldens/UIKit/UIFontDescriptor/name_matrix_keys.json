@@ -1,0 +1,38 @@
+{
+  "probe": "UIKit/UIFontDescriptor/name_matrix_keys",
+  "records": [
+    {
+      "key": "scaledKeys",
+      "kind": "value",
+      "value": ["NSCTFontMatrixAttribute", "NSFontMatrixAttribute", "NSFontNameAttribute"]
+    },
+    {
+      "key": "scaledMatrix",
+      "kind": "value",
+      "value": [2.0, 0.0, 0.0, 3.0, 0.0, 0.0]
+    },
+    {
+      "key": "scaledPointSize",
+      "kind": "value",
+      "value": 0.0
+    },
+    {
+      "key": "identityKeys",
+      "kind": "value",
+      "value": ["NSCTFontMatrixAttribute", "NSFontMatrixAttribute", "NSFontNameAttribute"]
+    },
+    {
+      "key": "identityMatrix",
+      "kind": "value",
+      "value": [1.0, 0.0, 0.0, 1.0, 0.0, 0.0]
+    },
+    {
+      "key": "identityPointSize",
+      "kind": "value",
+      "value": 0.0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "56bf651a4121db39945d779fc87489b36ef489ca97c50a5346b120a61ffb1fdd"
+}

@@ -1,0 +1,71 @@
+{
+  "probe": "UIKit/UIFontDescriptor/marble_fountain_echo",
+  "records": [
+    {
+      "key": "title2",
+      "kind": "value",
+      "value": {
+        "pointSize": 22.0,
+        "symbolicTraits": 16384.0
+      }
+    },
+    {
+      "key": "title2Matches",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "title2Resized",
+      "kind": "value",
+      "value": {
+        "pointSize": 41.0,
+        "symbolicTraits": 16384.0
+      }
+    },
+    {
+      "key": "footnote",
+      "kind": "value",
+      "value": {
+        "pointSize": 13.0,
+        "symbolicTraits": 16384.0
+      }
+    },
+    {
+      "key": "footnoteMatches",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "footnoteResized",
+      "kind": "value",
+      "value": {
+        "pointSize": 41.0,
+        "symbolicTraits": 16384.0
+      }
+    },
+    {
+      "key": "largeTitle",
+      "kind": "value",
+      "value": {
+        "pointSize": 34.0,
+        "symbolicTraits": 16384.0
+      }
+    },
+    {
+      "key": "largeTitleMatches",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "largeTitleResized",
+      "kind": "value",
+      "value": {
+        "pointSize": 41.0,
+        "symbolicTraits": 16384.0
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "3079166de772fef929fe3ec9889ddedc78387079da7e7e88e7b848b7b0923e57"
+}

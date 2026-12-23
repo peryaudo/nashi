@@ -1,0 +1,13 @@
+{
+  "probe": "UIKit/UIFontDescriptor/compile_UIFontDescriptor_TraitKey",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e5403eb58d0fe53e52091920d63231005f07f5816a9af294bcaafa6897e7570d"
+}

@@ -1,0 +1,90 @@
+{
+  "probe": "UIKit/UIFontDescriptor/design_system_weight",
+  "records": [
+    {
+      "key": "default",
+      "kind": "value",
+      "value": {
+        "pointSize": 23.0,
+        "symbolicTraits": 16386.0
+      }
+    },
+    {
+      "key": "defaultEqualsReceiver",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "rounded",
+      "kind": "value",
+      "value": {
+        "pointSize": 23.0,
+        "symbolicTraits": 16386.0
+      }
+    },
+    {
+      "key": "roundedEqualsReceiver",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "monospaced",
+      "kind": "value",
+      "value": {
+        "pointSize": 23.0,
+        "symbolicTraits": 16386.0
+      }
+    },
+    {
+      "key": "monospacedEqualsReceiver",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "serif",
+      "kind": "value",
+      "value": {
+        "pointSize": 23.0,
+        "symbolicTraits": 16386.0
+      }
+    },
+    {
+      "key": "serifEqualsReceiver",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "default_rounded",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "default_monospaced",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "default_serif",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "rounded_monospaced",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "rounded_serif",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "monospaced_serif",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "14196a9376e1984ab96aca1e0d1c2897a8baf29eef0402c5d0d444d7b452d2b9"
+}

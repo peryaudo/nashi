@@ -1,0 +1,32 @@
+{
+  "probe": "UIKit/UIFontDescriptor/lichen_boulder_shadow",
+  "records": [
+    {
+      "key": "heavy",
+      "kind": "value",
+      "value": {
+        "fontName": "BIZUDGothic-Bold",
+        "pointSize": 28.0
+      }
+    },
+    {
+      "key": "thin",
+      "kind": "value",
+      "value": {
+        "fontName": "BIZUDGothic-Regular",
+        "pointSize": 28.0
+      }
+    },
+    {
+      "key": "semibold",
+      "kind": "value",
+      "value": {
+        "fontName": "BIZUDGothic-Bold",
+        "pointSize": 28.0
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e19c1c08b86472dd5fc102b361cdc56c3832c90dcf623304a775d18046aa822f"
+}

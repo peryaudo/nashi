@@ -1,0 +1,23 @@
+{
+  "probe": "UIKit/UIFontDescriptor/equality_resolved_forms",
+  "records": [
+    {
+      "key": "sameFont",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "namedFamily",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "namedOfFont",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "55ab52e6c814f917b891074e4b0cb0519e44ce93dae2672830717cbdf60e3779"
+}

@@ -1,0 +1,33 @@
+{
+  "probe": "UIKit/UIFontDescriptor/query_traits_of_face",
+  "records": [
+    {
+      "key": "traits",
+      "kind": "value",
+      "value": {
+        "NSCTFontProportionTrait": 0.0,
+        "NSCTFontSlantTrait": 0.0,
+        "NSCTFontSymbolicTrait": 1024.0,
+        "NSCTFontWeightTrait": 0.0
+      }
+    },
+    {
+      "key": "family",
+      "kind": "value",
+      "value": "BIZ UDGothic"
+    },
+    {
+      "key": "matchedTraits",
+      "kind": "value",
+      "value": {
+        "NSCTFontProportionTrait": 0.0,
+        "NSCTFontSlantTrait": 0.0,
+        "NSCTFontSymbolicTrait": 1024.0,
+        "NSCTFontWeightTrait": 0.0
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "aa219daa38cb7400ceb43d8e19c8eb03cc9abb3c068b2602f8d89a2f3fe03d8c"
+}

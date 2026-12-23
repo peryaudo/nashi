@@ -1,0 +1,69 @@
+{
+  "probe": "UIKit/UIFontDescriptor/amber_meadow_thicket",
+  "records": [
+    {
+      "key": "none",
+      "kind": "value",
+      "value": {
+        "attributes": {
+          "NSFontNameAttribute": "BIZUDGothic-Regular",
+          "NSFontSizeAttribute": 34.0
+        },
+        "font": {
+          "fontName": "BIZUDGothic-Regular",
+          "pointSize": 34.0
+        },
+        "pointSize": 34.0,
+        "postscriptName": "BIZUDGothic-Regular",
+        "symbolicTraits": 1024.0
+      }
+    },
+    {
+      "key": "bold",
+      "kind": "value",
+      "value": {
+        "attributes": {
+          "NSFontNameAttribute": "BIZUDGothic-Bold",
+          "NSFontSizeAttribute": 34.0
+        },
+        "font": {
+          "fontName": "BIZUDGothic-Bold",
+          "pointSize": 34.0
+        },
+        "pointSize": 34.0,
+        "postscriptName": "BIZUDGothic-Bold",
+        "symbolicTraits": 1026.0
+      }
+    },
+    {
+      "key": "italic",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "condensed",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "mono",
+      "kind": "value",
+      "value": {
+        "attributes": {
+          "NSFontNameAttribute": "BIZUDGothic-Regular",
+          "NSFontSizeAttribute": 34.0
+        },
+        "font": {
+          "fontName": "BIZUDGothic-Regular",
+          "pointSize": 34.0
+        },
+        "pointSize": 34.0,
+        "postscriptName": "BIZUDGothic-Regular",
+        "symbolicTraits": 1024.0
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a85bc9c15ea1a13ed88f8804ec51cb17815c0b046e517e69f2ca7dce03b33cf1"
+}

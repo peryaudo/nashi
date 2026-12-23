@@ -1,0 +1,30 @@
+{
+  "probe": "UIKit/UIFontDescriptor/velvet_moss_footpath",
+  "records": [
+    {
+      "key": "resized",
+      "kind": "value",
+      "value": {
+        "attributes": {
+          "NSFontFamilyAttribute": "BIZ UDGothic",
+          "NSFontSizeAttribute": 47.0
+        },
+        "font": {
+          "fontName": "BIZUDGothic-Regular",
+          "pointSize": 47.0
+        },
+        "pointSize": 47.0,
+        "postscriptName": "BIZUDGothic-Regular",
+        "symbolicTraits": 1024.0
+      }
+    },
+    {
+      "key": "receiverSize",
+      "kind": "value",
+      "value": 14.5
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "73bf07fd4ae3cd5b4e629358bb334e83921d45ccc0599d8f6ace6784394494f4"
+}

@@ -1,0 +1,42 @@
+{
+  "probe": "UIKit/UIFontDescriptor/crimson_sail_horizon",
+  "records": [
+    {
+      "key": "regular",
+      "kind": "value",
+      "value": {
+        "attributes": {
+          "NSFontFaceAttribute": "Regular",
+          "NSFontSizeAttribute": 27.0
+        },
+        "font": {
+          "fontName": "other",
+          "pointSize": 27.0
+        },
+        "pointSize": 27.0,
+        "postscriptName": "other",
+        "symbolicTraits": 0.0
+      }
+    },
+    {
+      "key": "familyAgain",
+      "kind": "value",
+      "value": {
+        "attributes": {
+          "NSFontFamilyAttribute": "BIZ UDGothic",
+          "NSFontSizeAttribute": 27.0
+        },
+        "font": {
+          "fontName": "BIZUDGothic-Regular",
+          "pointSize": 27.0
+        },
+        "pointSize": 27.0,
+        "postscriptName": "BIZUDGothic-Regular",
+        "symbolicTraits": 1024.0
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "cfe4020e1ad6fd3d28196b7494d5fc8dadc03f43006a0ab4fafc8d517476ded7"
+}

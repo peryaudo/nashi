@@ -1,0 +1,26 @@
+{
+  "probe": "UIKit/UIFontDescriptor/attribute_cascade_list",
+  "records": [
+    {
+      "key": "names",
+      "kind": "value",
+      "value": ["BIZUDGothic-Bold"]
+    },
+    {
+      "key": "sizes",
+      "kind": "value",
+      "value": [11.0]
+    },
+    {
+      "key": "font",
+      "kind": "value",
+      "value": {
+        "fontName": "BIZUDGothic-Regular",
+        "pointSize": 14.0
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f26b6b428cdc1c1538b501a0a09aa8d105c5c7abfe985e9c7b64057db27f2a44"
+}

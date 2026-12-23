@@ -1,0 +1,44 @@
+{
+  "probe": "UIKit/UIFontDescriptor/variant_face_on_family",
+  "records": [
+    {
+      "key": "bold",
+      "kind": "value",
+      "value": {
+        "attributes": {
+          "NSFontFaceAttribute": "Bold",
+          "NSFontFamilyAttribute": "BIZ UDGothic",
+          "NSFontSizeAttribute": 21.0
+        },
+        "font": {
+          "fontName": "BIZUDGothic-Bold",
+          "pointSize": 21.0
+        },
+        "pointSize": 21.0,
+        "postscriptName": "BIZUDGothic-Bold",
+        "symbolicTraits": 1026.0
+      }
+    },
+    {
+      "key": "backToRegular",
+      "kind": "value",
+      "value": {
+        "attributes": {
+          "NSFontFaceAttribute": "Regular",
+          "NSFontFamilyAttribute": "BIZ UDGothic",
+          "NSFontSizeAttribute": 21.0
+        },
+        "font": {
+          "fontName": "BIZUDGothic-Regular",
+          "pointSize": 21.0
+        },
+        "pointSize": 21.0,
+        "postscriptName": "BIZUDGothic-Regular",
+        "symbolicTraits": 1024.0
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "39ef15ae1c14040a1fa7c64150343fef4f3464b45aa5bd787d39c1cf9a8ccd1b"
+}

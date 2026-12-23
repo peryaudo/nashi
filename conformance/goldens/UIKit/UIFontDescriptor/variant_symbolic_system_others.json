@@ -1,0 +1,86 @@
+{
+  "probe": "UIKit/UIFontDescriptor/variant_symbolic_system_others",
+  "records": [
+    {
+      "key": "condensed",
+      "kind": "value",
+      "value": {
+        "pointSize": 19.0,
+        "symbolicTraits": 16448.0
+      }
+    },
+    {
+      "key": "condensedEqualsReceiver",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "expanded",
+      "kind": "value",
+      "value": {
+        "pointSize": 19.0,
+        "symbolicTraits": 16384.0
+      }
+    },
+    {
+      "key": "expandedEqualsReceiver",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "monoSpace",
+      "kind": "value",
+      "value": {
+        "pointSize": 19.0,
+        "symbolicTraits": 17408.0
+      }
+    },
+    {
+      "key": "monoSpaceEqualsReceiver",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "vertical",
+      "kind": "value",
+      "value": {
+        "pointSize": 19.0,
+        "symbolicTraits": 2048.0
+      }
+    },
+    {
+      "key": "verticalEqualsReceiver",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "optimized",
+      "kind": "value",
+      "value": {
+        "pointSize": 19.0,
+        "symbolicTraits": 16384.0
+      }
+    },
+    {
+      "key": "optimizedEqualsReceiver",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "serifClass",
+      "kind": "value",
+      "value": {
+        "pointSize": 19.0,
+        "symbolicTraits": 16384.0
+      }
+    },
+    {
+      "key": "serifClassEqualsReceiver",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1232b9d46df1a14be62139ccccc598745a7b9314065c4d79729c53269869bd1e"
+}

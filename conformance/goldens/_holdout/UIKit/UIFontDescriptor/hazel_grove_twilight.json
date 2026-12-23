@@ -1,0 +1,40 @@
+{
+  "probe": "UIKit/UIFontDescriptor/hazel_grove_twilight",
+  "records": [
+    {
+      "key": "descriptor",
+      "kind": "value",
+      "value": {
+        "attributes": {
+          "NSFontNameAttribute": "BIZUDGothic-Bold",
+          "NSFontSizeAttribute": 13.0
+        },
+        "font": {
+          "fontName": "BIZUDGothic-Bold",
+          "pointSize": 13.0
+        },
+        "pointSize": 13.0,
+        "postscriptName": "BIZUDGothic-Bold",
+        "symbolicTraits": 1026.0
+      }
+    },
+    {
+      "key": "traits",
+      "kind": "value",
+      "value": {
+        "NSCTFontProportionTrait": 0.0,
+        "NSCTFontSlantTrait": 0.0,
+        "NSCTFontSymbolicTrait": 1026.0,
+        "NSCTFontWeightTrait": 0.4
+      }
+    },
+    {
+      "key": "rebuiltEquals",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "5be638e8c1739db4539925b5af20d943387cd1e5ce722a60de6571575583d154"
+}

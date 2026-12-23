@@ -1,0 +1,42 @@
+{
+  "probe": "UIKit/UIFontDescriptor/walnut_orchard_ledger",
+  "records": [
+    {
+      "key": "descriptor",
+      "kind": "value",
+      "value": {
+        "attributes": {
+          "NSFontNameAttribute": "BIZUDGothic-Bold",
+          "NSFontSizeAttribute": 13.75
+        },
+        "font": {
+          "fontName": "BIZUDGothic-Bold",
+          "pointSize": 13.75
+        },
+        "pointSize": 13.75,
+        "postscriptName": "BIZUDGothic-Bold",
+        "symbolicTraits": 1026.0
+      }
+    },
+    {
+      "key": "lowercase",
+      "kind": "value",
+      "value": {
+        "attributes": {
+          "NSFontNameAttribute": "bizudgothic-regular",
+          "NSFontSizeAttribute": 37.0
+        },
+        "font": {
+          "fontName": "BIZUDGothic-Regular",
+          "pointSize": 37.0
+        },
+        "pointSize": 37.0,
+        "postscriptName": "BIZUDGothic-Regular",
+        "symbolicTraits": 1024.0
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e5e90438c3baea921f12930ba47422f4d76b67272a3e4aadbe08df6018e3cab1"
+}

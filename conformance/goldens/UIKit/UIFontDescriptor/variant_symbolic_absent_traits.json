@@ -1,0 +1,77 @@
+{
+  "probe": "UIKit/UIFontDescriptor/variant_symbolic_absent_traits",
+  "records": [
+    {
+      "key": "condensed",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "expanded",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "vertical",
+      "kind": "value",
+      "value": {
+        "attributes": {
+          "NSCTFontTraitsAttribute": {
+            "NSCTFontSymbolicTrait": 2048.0
+          },
+          "NSFontNameAttribute": "BIZUDGothic-Regular",
+          "NSFontSizeAttribute": 18.0
+        },
+        "font": {
+          "fontName": "BIZUDGothic-Regular",
+          "pointSize": 18.0
+        },
+        "pointSize": 18.0,
+        "postscriptName": "BIZUDGothic-Regular",
+        "symbolicTraits": 1024.0
+      }
+    },
+    {
+      "key": "serifClass",
+      "kind": "value",
+      "value": {
+        "attributes": {
+          "NSFontNameAttribute": "BIZUDGothic-Regular",
+          "NSFontSizeAttribute": 18.0
+        },
+        "font": {
+          "fontName": "BIZUDGothic-Regular",
+          "pointSize": 18.0
+        },
+        "pointSize": 18.0,
+        "postscriptName": "BIZUDGothic-Regular",
+        "symbolicTraits": 1024.0
+      }
+    },
+    {
+      "key": "optimized",
+      "kind": "value",
+      "value": {
+        "attributes": {
+          "NSFontNameAttribute": "BIZUDGothic-Regular",
+          "NSFontSizeAttribute": 18.0
+        },
+        "font": {
+          "fontName": "BIZUDGothic-Regular",
+          "pointSize": 18.0
+        },
+        "pointSize": 18.0,
+        "postscriptName": "BIZUDGothic-Regular",
+        "symbolicTraits": 1024.0
+      }
+    },
+    {
+      "key": "boldCondensed",
+      "kind": "value",
+      "value": null
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "6f0fad8814b2325ec2fa9e8dbe77a66a3647056fe54c07b3a229e86f842aaa6e"
+}

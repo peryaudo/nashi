@@ -1,0 +1,30 @@
+{
+  "probe": "UIKit/UIFontDescriptor/variant_symbolic_empty_on_bold",
+  "records": [
+    {
+      "key": "isNil",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "result",
+      "kind": "value",
+      "value": {
+        "attributes": {
+          "NSFontNameAttribute": "BIZUDGothic-Regular",
+          "NSFontSizeAttribute": 18.0
+        },
+        "font": {
+          "fontName": "BIZUDGothic-Regular",
+          "pointSize": 18.0
+        },
+        "pointSize": 18.0,
+        "postscriptName": "BIZUDGothic-Regular",
+        "symbolicTraits": 1024.0
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a311cbc90108568d5825e4a5375522982f7967d6fbe0893fd4fe1d1f107125d9"
+}

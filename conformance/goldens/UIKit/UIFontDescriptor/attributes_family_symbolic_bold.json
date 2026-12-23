@@ -1,0 +1,27 @@
+{
+  "probe": "UIKit/UIFontDescriptor/attributes_family_symbolic_bold",
+  "records": [
+    {
+      "key": "descriptor",
+      "kind": "value",
+      "value": {
+        "attributes": {
+          "NSCTFontTraitsAttribute": {
+            "NSCTFontSymbolicTrait": 2.0
+          },
+          "NSFontFamilyAttribute": "BIZ UDGothic"
+        },
+        "font": {
+          "fontName": "BIZUDGothic-Bold",
+          "pointSize": 12.0
+        },
+        "pointSize": 0.0,
+        "postscriptName": "BIZUDGothic-Bold",
+        "symbolicTraits": 1026.0
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2b67fae1de92f053b18164dc6d38751bcbfa4502db23af52d515f3eab4dfb1a3"
+}

@@ -1,0 +1,73 @@
+{
+  "probe": "UIKit/UIFontDescriptor/preferred_descriptor_against_font",
+  "records": [
+    {
+      "key": "extraLargeTitle",
+      "kind": "value",
+      "value": [false, true]
+    },
+    {
+      "key": "extraLargeTitle2",
+      "kind": "value",
+      "value": [false, true]
+    },
+    {
+      "key": "largeTitle",
+      "kind": "value",
+      "value": [false, true]
+    },
+    {
+      "key": "title1",
+      "kind": "value",
+      "value": [false, true]
+    },
+    {
+      "key": "title2",
+      "kind": "value",
+      "value": [false, true]
+    },
+    {
+      "key": "title3",
+      "kind": "value",
+      "value": [false, true]
+    },
+    {
+      "key": "headline",
+      "kind": "value",
+      "value": [false, true]
+    },
+    {
+      "key": "body",
+      "kind": "value",
+      "value": [false, true]
+    },
+    {
+      "key": "callout",
+      "kind": "value",
+      "value": [false, true]
+    },
+    {
+      "key": "subheadline",
+      "kind": "value",
+      "value": [false, true]
+    },
+    {
+      "key": "footnote",
+      "kind": "value",
+      "value": [false, true]
+    },
+    {
+      "key": "caption1",
+      "kind": "value",
+      "value": [false, true]
+    },
+    {
+      "key": "caption2",
+      "kind": "value",
+      "value": [false, true]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8a3828f6248b1d1956a32e8cf24dafab4073781ae533ba5f973ab505784ff858"
+}

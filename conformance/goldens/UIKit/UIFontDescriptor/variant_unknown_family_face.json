@@ -1,0 +1,42 @@
+{
+  "probe": "UIKit/UIFontDescriptor/variant_unknown_family_face",
+  "records": [
+    {
+      "key": "family",
+      "kind": "value",
+      "value": {
+        "attributes": {
+          "NSFontFamilyAttribute": "NoSuch Family",
+          "NSFontSizeAttribute": 18.0
+        },
+        "font": {
+          "fontName": "other",
+          "pointSize": 18.0
+        },
+        "pointSize": 18.0,
+        "postscriptName": "",
+        "symbolicTraits": 0.0
+      }
+    },
+    {
+      "key": "face",
+      "kind": "value",
+      "value": {
+        "attributes": {
+          "NSFontFaceAttribute": "NoSuchFace",
+          "NSFontSizeAttribute": 18.0
+        },
+        "font": {
+          "fontName": "other",
+          "pointSize": 18.0
+        },
+        "pointSize": 18.0,
+        "postscriptName": "",
+        "symbolicTraits": 0.0
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2249d6e404631778f0ba444a5e43b01240593b8e5330f91de6013422081ce5dc"
+}

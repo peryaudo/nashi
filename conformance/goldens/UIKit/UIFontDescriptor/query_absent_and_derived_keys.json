@@ -1,0 +1,63 @@
+{
+  "probe": "UIKit/UIFontDescriptor/query_absent_and_derived_keys",
+  "records": [
+    {
+      "key": "family",
+      "kind": "value",
+      "value": "BIZ UDGothic"
+    },
+    {
+      "key": "face",
+      "kind": "value",
+      "value": "Bold"
+    },
+    {
+      "key": "traits",
+      "kind": "value",
+      "value": {
+        "NSCTFontProportionTrait": 0.0,
+        "NSCTFontSlantTrait": 0.0,
+        "NSCTFontSymbolicTrait": 1026.0,
+        "NSCTFontWeightTrait": 0.4
+      }
+    },
+    {
+      "key": "matrix",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "name",
+      "kind": "value",
+      "value": "BIZUDGothic-Bold"
+    },
+    {
+      "key": "size",
+      "kind": "value",
+      "value": 18.0
+    },
+    {
+      "key": "textStyle",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "characterSet",
+      "kind": "value",
+      "value": "characterSet"
+    },
+    {
+      "key": "visibleName",
+      "kind": "value",
+      "value": "BIZ UDGothic Bold"
+    },
+    {
+      "key": "matrixProperty",
+      "kind": "value",
+      "value": [0.0, 0.0, 0.0, 0.0, 0.0, 0.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ab2fb28a074b02e95aae046a891d0a491269bf246db31d1114d633a612498773"
+}

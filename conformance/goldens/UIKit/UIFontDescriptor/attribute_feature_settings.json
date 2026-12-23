@@ -1,0 +1,26 @@
+{
+  "probe": "UIKit/UIFontDescriptor/attribute_feature_settings",
+  "records": [
+    {
+      "key": "readBack",
+      "kind": "value",
+      "value": [
+        {
+          "CTFeatureSelectorIdentifier": 0.0,
+          "CTFeatureTypeIdentifier": 6.0
+        }
+      ]
+    },
+    {
+      "key": "font",
+      "kind": "value",
+      "value": {
+        "fontName": "BIZUDGothic-Regular",
+        "pointSize": 14.0
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1fd97d92f3cc800baacbee0dd5537d19f9922a2885b98ae456122364d5959934"
+}

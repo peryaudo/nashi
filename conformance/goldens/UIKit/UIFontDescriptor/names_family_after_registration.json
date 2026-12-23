@@ -1,0 +1,23 @@
+{
+  "probe": "UIKit/UIFontDescriptor/names_family_after_registration",
+  "records": [
+    {
+      "key": "after",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "unregistered",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "registeredAgain",
+      "kind": "value",
+      "value": 1
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "693bd0c886799aea67ceb4a2c7f68b3e7b9f7238d248066ef3f4bbd85bc996ff"
+}

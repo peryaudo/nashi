@@ -1,0 +1,28 @@
+{
+  "probe": "UIKit/UIFontDescriptor/copy_of_descriptor",
+  "records": [
+    {
+      "key": "isDescriptor",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "identical",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "equal",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "supportsSecureCoding",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "71e6db6440e486b14cad98e5a9e03a7dcf1d735e8b9d36dc3b182801528fdf4b"
+}

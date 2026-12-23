@@ -1,0 +1,56 @@
+{
+  "probe": "UIKit/UIFontDescriptor/matching_family_keys",
+  "records": [
+    {
+      "key": "nil",
+      "kind": "value",
+      "value": [
+        {
+          "keys": ["NSFontNameAttribute"],
+          "pointSize": 0.0,
+          "postscriptName": "BIZUDGothic-Regular"
+        },
+        {
+          "keys": ["NSFontNameAttribute"],
+          "pointSize": 0.0,
+          "postscriptName": "BIZUDGothic-Bold"
+        }
+      ]
+    },
+    {
+      "key": "empty",
+      "kind": "value",
+      "value": [
+        {
+          "keys": ["NSFontNameAttribute"],
+          "pointSize": 0.0,
+          "postscriptName": "BIZUDGothic-Regular"
+        },
+        {
+          "keys": ["NSFontNameAttribute"],
+          "pointSize": 0.0,
+          "postscriptName": "BIZUDGothic-Bold"
+        }
+      ]
+    },
+    {
+      "key": "family",
+      "kind": "value",
+      "value": [
+        {
+          "keys": ["NSFontNameAttribute"],
+          "pointSize": 0.0,
+          "postscriptName": "BIZUDGothic-Regular"
+        },
+        {
+          "keys": ["NSFontNameAttribute"],
+          "pointSize": 0.0,
+          "postscriptName": "BIZUDGothic-Bold"
+        }
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2005905f6b1e30343862a050c7975fba83d377055062c27ca6429048f89ba431"
+}

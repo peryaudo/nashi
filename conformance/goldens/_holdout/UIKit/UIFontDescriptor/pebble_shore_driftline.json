@@ -1,0 +1,34 @@
+{
+  "probe": "UIKit/UIFontDescriptor/pebble_shore_driftline",
+  "records": [
+    {
+      "key": "sized",
+      "kind": "value",
+      "value": {
+        "fontName": "other",
+        "pointSize": 35.0
+      }
+    },
+    {
+      "key": "sizedIsSystem",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "zero",
+      "kind": "value",
+      "value": {
+        "fontName": "other",
+        "pointSize": 9.0
+      }
+    },
+    {
+      "key": "zeroIsSystem",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d260ee88d29a8a125009bd1da4afa30ba299522e0c7ba91473af917f740e6b06"
+}

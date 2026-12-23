@@ -1,0 +1,53 @@
+{
+  "probe": "UIKit/UIFontDescriptor/equality_same_construction",
+  "records": [
+    {
+      "key": "named",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "namedIsEqual",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "namedSameHash",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "dictionary",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "dictionaryIsEqual",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "dictionarySameHash",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "added",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "addedIsEqual",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "addedSameHash",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "17972219614c476fa42c984b46d284e2979f556f37bbd1ca7ea5f1d74bc72f56"
+}

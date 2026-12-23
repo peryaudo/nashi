@@ -1,0 +1,25 @@
+{
+  "probe": "UIKit/UIFontDescriptor/name_other_letter_case",
+  "records": [
+    {
+      "key": "descriptor",
+      "kind": "value",
+      "value": {
+        "attributes": {
+          "NSFontNameAttribute": "bizudgothic-BOLD",
+          "NSFontSizeAttribute": 18.0
+        },
+        "font": {
+          "fontName": "BIZUDGothic-Bold",
+          "pointSize": 18.0
+        },
+        "pointSize": 18.0,
+        "postscriptName": "BIZUDGothic-Bold",
+        "symbolicTraits": 1026.0
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "493e8212499a0907896cc500029b2f43f571dea3dc959c693a12e86772de202e"
+}

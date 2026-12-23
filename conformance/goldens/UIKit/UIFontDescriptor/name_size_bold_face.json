@@ -1,0 +1,25 @@
+{
+  "probe": "UIKit/UIFontDescriptor/name_size_bold_face",
+  "records": [
+    {
+      "key": "descriptor",
+      "kind": "value",
+      "value": {
+        "attributes": {
+          "NSFontNameAttribute": "BIZUDGothic-Bold",
+          "NSFontSizeAttribute": 24.5
+        },
+        "font": {
+          "fontName": "BIZUDGothic-Bold",
+          "pointSize": 24.5
+        },
+        "pointSize": 24.5,
+        "postscriptName": "BIZUDGothic-Bold",
+        "symbolicTraits": 1026.0
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a310f1e3efdb0449de0c8678dac770871cf8f058c7514a1d3bbaf698133aa1bd"
+}

@@ -1,0 +1,42 @@
+{
+  "probe": "UIKit/UIFontDescriptor/variant_face_on_name",
+  "records": [
+    {
+      "key": "bold",
+      "kind": "value",
+      "value": {
+        "attributes": {
+          "NSFontFaceAttribute": "Bold",
+          "NSFontSizeAttribute": 18.0
+        },
+        "font": {
+          "fontName": "other",
+          "pointSize": 18.0
+        },
+        "pointSize": 18.0,
+        "postscriptName": "other",
+        "symbolicTraits": 2147483648.0
+      }
+    },
+    {
+      "key": "regular",
+      "kind": "value",
+      "value": {
+        "attributes": {
+          "NSFontFaceAttribute": "Regular",
+          "NSFontSizeAttribute": 18.0
+        },
+        "font": {
+          "fontName": "other",
+          "pointSize": 18.0
+        },
+        "pointSize": 18.0,
+        "postscriptName": "other",
+        "symbolicTraits": 0.0
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "5410d7fd2e4b6465c7578af44f383d0013448a3eef2fa4c95ea89c6958b0aadd"
+}

@@ -1,0 +1,60 @@
+{
+  "probe": "UIKit/UIFontDescriptor/font_descriptor_of_system_font",
+  "records": [
+    {
+      "key": "plain",
+      "kind": "value",
+      "value": {
+        "pointSize": 17.0,
+        "symbolicTraits": 0.0
+      }
+    },
+    {
+      "key": "plainRebuilt",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "bold",
+      "kind": "value",
+      "value": {
+        "pointSize": 21.0,
+        "symbolicTraits": 2.0
+      }
+    },
+    {
+      "key": "boldRebuilt",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "heavy",
+      "kind": "value",
+      "value": {
+        "pointSize": 12.0,
+        "symbolicTraits": 2.0
+      }
+    },
+    {
+      "key": "heavyRebuilt",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "preferred",
+      "kind": "value",
+      "value": {
+        "pointSize": 15.0,
+        "symbolicTraits": 0.0
+      }
+    },
+    {
+      "key": "preferredRebuilt",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7267b73f3c1e26f8e10a15557bf56398efefd8e618ec04548d7c3fe80255eea5"
+}

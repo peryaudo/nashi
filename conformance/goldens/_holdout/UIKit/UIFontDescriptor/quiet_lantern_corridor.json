@@ -1,0 +1,43 @@
+{
+  "probe": "UIKit/UIFontDescriptor/quiet_lantern_corridor",
+  "records": [
+    {
+      "key": "added",
+      "kind": "value",
+      "value": {
+        "attributes": {
+          "NSFontFaceAttribute": "Bold",
+          "NSFontNameAttribute": "BIZUDGothic-Regular",
+          "NSFontSizeAttribute": 44.0
+        },
+        "font": {
+          "fontName": "other",
+          "pointSize": 44.0
+        },
+        "pointSize": 44.0,
+        "postscriptName": "BIZUDGothic-Regular",
+        "symbolicTraits": 0.0
+      }
+    },
+    {
+      "key": "receiver",
+      "kind": "value",
+      "value": {
+        "attributes": {
+          "NSFontNameAttribute": "BIZUDGothic-Regular",
+          "NSFontSizeAttribute": 16.0
+        },
+        "font": {
+          "fontName": "BIZUDGothic-Regular",
+          "pointSize": 16.0
+        },
+        "pointSize": 16.0,
+        "postscriptName": "BIZUDGothic-Regular",
+        "symbolicTraits": 1024.0
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c0efbe4be920ecdd36c6c98607250104f9c01a35c2ad22e5289096a7f2418e3e"
+}

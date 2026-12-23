@@ -1,0 +1,36 @@
+{
+  "probe": "UIKit/UIFontDescriptor/copper_kettle_steam",
+  "records": [
+    {
+      "key": "matrix",
+      "kind": "value",
+      "value": [0.5, 0.0, 0.2, 1.25, 0.0, 0.0]
+    },
+    {
+      "key": "keys",
+      "kind": "value",
+      "value": ["NSCTFontMatrixAttribute", "NSFontMatrixAttribute", "NSFontNameAttribute"]
+    },
+    {
+      "key": "font",
+      "kind": "value",
+      "value": {
+        "fontName": "BIZUDGothic-Bold",
+        "pointSize": 32.0
+      }
+    },
+    {
+      "key": "ascender",
+      "kind": "value",
+      "value": 35.195313
+    },
+    {
+      "key": "width",
+      "kind": "value",
+      "value": 32.0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e5fce66bfd72dbdaa64a2963c9bbe1751f1275ec39030e9e3c620c6d485ed148"
+}

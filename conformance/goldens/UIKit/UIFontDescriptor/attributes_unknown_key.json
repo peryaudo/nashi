@@ -1,0 +1,31 @@
+{
+  "probe": "UIKit/UIFontDescriptor/attributes_unknown_key",
+  "records": [
+    {
+      "key": "descriptor",
+      "kind": "value",
+      "value": {
+        "attributes": {
+          "NSFontNameAttribute": "BIZUDGothic-Bold",
+          "NSFontSizeAttribute": 13.0,
+          "NashiExtraAttribute": 7.0
+        },
+        "font": {
+          "fontName": "BIZUDGothic-Bold",
+          "pointSize": 13.0
+        },
+        "pointSize": 13.0,
+        "postscriptName": "BIZUDGothic-Bold",
+        "symbolicTraits": 1026.0
+      }
+    },
+    {
+      "key": "object",
+      "kind": "value",
+      "value": 7.0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e0739c761861dd666754e287c60dfe7943fd73d30cdeecd390670a88b3ec1930"
+}

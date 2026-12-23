@@ -1,0 +1,42 @@
+{
+  "probe": "UIKit/UIFontDescriptor/name_unknown",
+  "records": [
+    {
+      "key": "unknown",
+      "kind": "value",
+      "value": {
+        "attributes": {
+          "NSFontNameAttribute": "NoSuchFont-Regular",
+          "NSFontSizeAttribute": 19.0
+        },
+        "font": {
+          "fontName": "other",
+          "pointSize": 19.0
+        },
+        "pointSize": 19.0,
+        "postscriptName": "NoSuchFont-Regular",
+        "symbolicTraits": 0.0
+      }
+    },
+    {
+      "key": "empty",
+      "kind": "value",
+      "value": {
+        "attributes": {
+          "NSFontNameAttribute": "",
+          "NSFontSizeAttribute": 19.0
+        },
+        "font": {
+          "fontName": "other",
+          "pointSize": 19.0
+        },
+        "pointSize": 19.0,
+        "postscriptName": "",
+        "symbolicTraits": 0.0
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ead3521332a85ea41fe456cb2fa2ca301ee4628195bb9b6fa5ec9e0c5ed87ed1"
+}

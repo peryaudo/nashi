@@ -1,0 +1,26 @@
+{
+  "probe": "UIKit/UIFontDescriptor/silver_harbor_mooring",
+  "records": [
+    {
+      "key": "descriptor",
+      "kind": "value",
+      "value": {
+        "attributes": {
+          "NSFontFaceAttribute": "Bold",
+          "NSFontFamilyAttribute": "BIZ UDGothic",
+          "NSFontSizeAttribute": 31.0
+        },
+        "font": {
+          "fontName": "BIZUDGothic-Bold",
+          "pointSize": 31.0
+        },
+        "pointSize": 31.0,
+        "postscriptName": "BIZUDGothic-Bold",
+        "symbolicTraits": 1026.0
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "910b9e91bca2a4e79e37c340d7089f06d13bb962e0816642bf38ea5098e5614e"
+}

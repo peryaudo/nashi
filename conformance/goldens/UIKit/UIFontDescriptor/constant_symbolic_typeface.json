@@ -1,0 +1,58 @@
+{
+  "probe": "UIKit/UIFontDescriptor/constant_symbolic_typeface",
+  "records": [
+    {
+      "key": "italic",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "bold",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "expanded",
+      "kind": "value",
+      "value": 32
+    },
+    {
+      "key": "condensed",
+      "kind": "value",
+      "value": 64
+    },
+    {
+      "key": "monoSpace",
+      "kind": "value",
+      "value": 1024
+    },
+    {
+      "key": "vertical",
+      "kind": "value",
+      "value": 2048
+    },
+    {
+      "key": "uiOptimized",
+      "kind": "value",
+      "value": 4096
+    },
+    {
+      "key": "tightLeading",
+      "kind": "value",
+      "value": 32768
+    },
+    {
+      "key": "looseLeading",
+      "kind": "value",
+      "value": 65536
+    },
+    {
+      "key": "classMask",
+      "kind": "value",
+      "value": 4026531840
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "49e1b2c0d3c58619c113bf1af1a0e2082606f4fc703bcc57b054c9194de1a7ff"
+}

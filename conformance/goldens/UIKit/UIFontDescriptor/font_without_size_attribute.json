@@ -1,0 +1,56 @@
+{
+  "probe": "UIKit/UIFontDescriptor/font_without_size_attribute",
+  "records": [
+    {
+      "key": "familyZero",
+      "kind": "value",
+      "value": {
+        "fontName": "BIZUDGothic-Regular",
+        "pointSize": 12.0
+      }
+    },
+    {
+      "key": "familyNegative",
+      "kind": "value",
+      "value": {
+        "fontName": "BIZUDGothic-Regular",
+        "pointSize": 12.0
+      }
+    },
+    {
+      "key": "familySized",
+      "kind": "value",
+      "value": {
+        "fontName": "BIZUDGothic-Regular",
+        "pointSize": 29.0
+      }
+    },
+    {
+      "key": "nameZero",
+      "kind": "value",
+      "value": {
+        "fontName": "BIZUDGothic-Bold",
+        "pointSize": 12.0
+      }
+    },
+    {
+      "key": "nameNegative",
+      "kind": "value",
+      "value": {
+        "fontName": "BIZUDGothic-Bold",
+        "pointSize": 12.0
+      }
+    },
+    {
+      "key": "nameSized",
+      "kind": "value",
+      "value": {
+        "fontName": "BIZUDGothic-Bold",
+        "pointSize": 29.0
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b9ebda44d1b000706b996680dc5d1a71b6a8823fd1d74f72d587491ad381c50c"
+}

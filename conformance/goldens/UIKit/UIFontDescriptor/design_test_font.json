@@ -1,0 +1,28 @@
+{
+  "probe": "UIKit/UIFontDescriptor/design_test_font",
+  "records": [
+    {
+      "key": "default",
+      "kind": "value",
+      "value": [true, true, true]
+    },
+    {
+      "key": "serif",
+      "kind": "value",
+      "value": [true, true, true]
+    },
+    {
+      "key": "rounded",
+      "kind": "value",
+      "value": [true, true, true]
+    },
+    {
+      "key": "monospaced",
+      "kind": "value",
+      "value": [true, true, true]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "86f1d036d501169406aacfe7d68ea15917f128f2f636b53da7abb5940f487812"
+}

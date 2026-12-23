@@ -1,0 +1,23 @@
+{
+  "probe": "UIKit/UIFontDescriptor/key_feature_unlabeled_init",
+  "records": [
+    {
+      "key": "rawValue",
+      "kind": "value",
+      "value": "NashiUnknown"
+    },
+    {
+      "key": "equalsLabeled",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "equalsConstant",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "43816663483319a7ea9fd80b6083b6bcf09c1dd4608af936d02171dea6f167f4"
+}

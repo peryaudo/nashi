@@ -1,0 +1,48 @@
+{
+  "probe": "UIKit/UIFontDescriptor/constant_trait_keys_designs",
+  "records": [
+    {
+      "key": "slant",
+      "kind": "value",
+      "value": "NSCTFontSlantTrait"
+    },
+    {
+      "key": "symbolic",
+      "kind": "value",
+      "value": "NSCTFontSymbolicTrait"
+    },
+    {
+      "key": "weight",
+      "kind": "value",
+      "value": "NSCTFontWeightTrait"
+    },
+    {
+      "key": "width",
+      "kind": "value",
+      "value": "NSCTFontProportionTrait"
+    },
+    {
+      "key": "default",
+      "kind": "value",
+      "value": "NSCTFontUIFontDesignDefault"
+    },
+    {
+      "key": "rounded",
+      "kind": "value",
+      "value": "NSCTFontUIFontDesignRounded"
+    },
+    {
+      "key": "monospaced",
+      "kind": "value",
+      "value": "NSCTFontUIFontDesignMonospaced"
+    },
+    {
+      "key": "serif",
+      "kind": "value",
+      "value": "NSCTFontUIFontDesignSerif"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "9cafdc80c57ec9bbd0361137af59096e0c53c0af0c79005cdcb2589d1dd71794"
+}

@@ -1,0 +1,41 @@
+{
+  "probe": "UIKit/UIFontDescriptor/matching_name_face_bold",
+  "records": [
+    {
+      "key": "name",
+      "kind": "value",
+      "value": [
+        {
+          "keys": ["NSFontNameAttribute"],
+          "pointSize": 0.0,
+          "postscriptName": "BIZUDGothic-Bold"
+        }
+      ]
+    },
+    {
+      "key": "face",
+      "kind": "value",
+      "value": [
+        {
+          "keys": ["NSFontNameAttribute"],
+          "pointSize": 0.0,
+          "postscriptName": "BIZUDGothic-Bold"
+        }
+      ]
+    },
+    {
+      "key": "bold",
+      "kind": "value",
+      "value": [
+        {
+          "keys": ["NSFontNameAttribute"],
+          "pointSize": 0.0,
+          "postscriptName": "BIZUDGothic-Bold"
+        }
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "da90b330e6b86eab239337e251b617a26be0baf491772509927386059f70cccb"
+}

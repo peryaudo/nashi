@@ -1,0 +1,26 @@
+{
+  "probe": "UIKit/UIFontDescriptor/adding_nothing",
+  "records": [
+    {
+      "key": "equals",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "result",
+      "kind": "value",
+      "value": {
+        "NSFontNameAttribute": "BIZUDGothic-Regular",
+        "NSFontSizeAttribute": 20.0
+      }
+    },
+    {
+      "key": "defaultArgumentEquals",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "10af615c618769e02a51ea3b055fa73753eec247d3563256b8f85f2e501a5019"
+}

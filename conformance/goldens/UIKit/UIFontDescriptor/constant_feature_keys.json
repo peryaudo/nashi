@@ -1,0 +1,38 @@
+{
+  "probe": "UIKit/UIFontDescriptor/constant_feature_keys",
+  "records": [
+    {
+      "key": "type",
+      "kind": "value",
+      "value": "CTFeatureTypeIdentifier"
+    },
+    {
+      "key": "selector",
+      "kind": "value",
+      "value": "CTFeatureSelectorIdentifier"
+    },
+    {
+      "key": "featureIdentifier",
+      "kind": "value",
+      "value": "CTFeatureTypeIdentifier"
+    },
+    {
+      "key": "typeIdentifier",
+      "kind": "value",
+      "value": "CTFeatureSelectorIdentifier"
+    },
+    {
+      "key": "typeIsFeatureIdentifier",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "selectorIsTypeIdentifier",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "dd3b977fa5fb1cfef63e24eb53a4efcb94c30ce744f73fe9edfddeaa58bf3ab3"
+}

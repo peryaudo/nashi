@@ -1,0 +1,40 @@
+{
+  "probe": "UIKit/UIFontDescriptor/names_of_other_inputs",
+  "records": [
+    {
+      "key": "upperCase",
+      "kind": "value",
+      "value": {
+        "count": 2,
+        "names": ["BIZUDGothic-Regular", "BIZUDGothic-Bold"]
+      }
+    },
+    {
+      "key": "postscriptName",
+      "kind": "value",
+      "value": {
+        "count": 0,
+        "names": []
+      }
+    },
+    {
+      "key": "empty",
+      "kind": "value",
+      "value": {
+        "count": 0,
+        "names": []
+      }
+    },
+    {
+      "key": "unknown",
+      "kind": "value",
+      "value": {
+        "count": 0,
+        "names": []
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "45b9c45ce9c1159308335929abc27cdfd9fb0b628e47c5eca95867f198f4194b"
+}

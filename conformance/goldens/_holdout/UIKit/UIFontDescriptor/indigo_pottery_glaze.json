@@ -1,0 +1,33 @@
+{
+  "probe": "UIKit/UIFontDescriptor/indigo_pottery_glaze",
+  "records": [
+    {
+      "key": "equal",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "sameHash",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "otherSize",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "copyEqual",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "copyIdentical",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "eeefd1301c817f80bdf3e901808aa6902699e8123842c6db7711113aa5579979"
+}

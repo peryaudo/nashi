@@ -1,0 +1,39 @@
+{
+  "probe": "UIKit/UIFontDescriptor/design_unknown_and_chain",
+  "records": [
+    {
+      "key": "unknownIsNil",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "unknownEqualsReceiver",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "backToDefault",
+      "kind": "value",
+      "value": {
+        "pointSize": 15.0,
+        "symbolicTraits": 16384.0
+      }
+    },
+    {
+      "key": "backEqualsReceiver",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "roundedBold",
+      "kind": "value",
+      "value": {
+        "pointSize": 15.0,
+        "symbolicTraits": 16386.0
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7b80d88c50a98cf8f08e35fdb4aac469d51458cebd6bc07a92556afd9fe4a128"
+}

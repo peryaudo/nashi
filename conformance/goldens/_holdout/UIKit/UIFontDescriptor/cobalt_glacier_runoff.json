@@ -1,0 +1,34 @@
+{
+  "probe": "UIKit/UIFontDescriptor/cobalt_glacier_runoff",
+  "records": [
+    {
+      "key": "tight",
+      "kind": "value",
+      "value": {
+        "pointSize": 17.0,
+        "symbolicTraits": 49154.0
+      }
+    },
+    {
+      "key": "tightLeadingChange",
+      "kind": "value",
+      "value": -2.0
+    },
+    {
+      "key": "loose",
+      "kind": "value",
+      "value": {
+        "pointSize": 17.0,
+        "symbolicTraits": 81922.0
+      }
+    },
+    {
+      "key": "looseLeadingChange",
+      "kind": "value",
+      "value": 2.0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f7a4676e7536b000d4c233466f07a330ec86dca1b282c35a7962bdad30448da5"
+}

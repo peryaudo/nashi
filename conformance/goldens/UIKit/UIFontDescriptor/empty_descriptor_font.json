@@ -1,0 +1,34 @@
+{
+  "probe": "UIKit/UIFontDescriptor/empty_descriptor_font",
+  "records": [
+    {
+      "key": "font0",
+      "kind": "value",
+      "value": {
+        "fontName": "other",
+        "pointSize": 12.0
+      }
+    },
+    {
+      "key": "isSystem0",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "font20",
+      "kind": "value",
+      "value": {
+        "fontName": "other",
+        "pointSize": 20.0
+      }
+    },
+    {
+      "key": "isSystem20",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "486cd3a5eab8206bd87b312135506627354992dc88da19b7c7a8485f629b5915"
+}

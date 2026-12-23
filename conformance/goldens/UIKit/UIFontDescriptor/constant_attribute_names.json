@@ -1,0 +1,68 @@
+{
+  "probe": "UIKit/UIFontDescriptor/constant_attribute_names",
+  "records": [
+    {
+      "key": "cascadeList",
+      "kind": "value",
+      "value": "NSCTFontCascadeListAttribute"
+    },
+    {
+      "key": "characterSet",
+      "kind": "value",
+      "value": "NSCTFontCharacterSetAttribute"
+    },
+    {
+      "key": "face",
+      "kind": "value",
+      "value": "NSFontFaceAttribute"
+    },
+    {
+      "key": "family",
+      "kind": "value",
+      "value": "NSFontFamilyAttribute"
+    },
+    {
+      "key": "featureSettings",
+      "kind": "value",
+      "value": "NSCTFontFeatureSettingsAttribute"
+    },
+    {
+      "key": "fixedAdvance",
+      "kind": "value",
+      "value": "NSCTFontFixedAdvanceAttribute"
+    },
+    {
+      "key": "matrix",
+      "kind": "value",
+      "value": "NSFontMatrixAttribute"
+    },
+    {
+      "key": "name",
+      "kind": "value",
+      "value": "NSFontNameAttribute"
+    },
+    {
+      "key": "size",
+      "kind": "value",
+      "value": "NSFontSizeAttribute"
+    },
+    {
+      "key": "textStyle",
+      "kind": "value",
+      "value": "NSCTFontUIUsageAttribute"
+    },
+    {
+      "key": "traits",
+      "kind": "value",
+      "value": "NSCTFontTraitsAttribute"
+    },
+    {
+      "key": "visibleName",
+      "kind": "value",
+      "value": "NSFontVisibleNameAttribute"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d006f1b5e4b165913fe5094b03e99941baa166af7b2bfaced53e33768e02dfc7"
+}

@@ -1,0 +1,43 @@
+{
+  "probe": "UIKit/UIFontDescriptor/symbolic_set_operations",
+  "records": [
+    {
+      "key": "raw",
+      "kind": "value",
+      "value": 2147483714
+    },
+    {
+      "key": "containsBold",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "containsItalic",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "class",
+      "kind": "value",
+      "value": 2147483648
+    },
+    {
+      "key": "withoutClass",
+      "kind": "value",
+      "value": 66
+    },
+    {
+      "key": "unknownBitKept",
+      "kind": "value",
+      "value": 1048576
+    },
+    {
+      "key": "empty",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c69d052fc59780b0b6dc4bfd9df9425a70a598286287eec93d7cff84d51f4e5b"
+}

@@ -1,0 +1,26 @@
+{
+  "probe": "UIKit/UIFontDescriptor/saffron_market_awning",
+  "records": [
+    {
+      "key": "readBack",
+      "kind": "value",
+      "value": 11.0
+    },
+    {
+      "key": "font",
+      "kind": "value",
+      "value": {
+        "fontName": "BIZUDGothic-Bold",
+        "pointSize": 24.0
+      }
+    },
+    {
+      "key": "width",
+      "kind": "value",
+      "value": 55.0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2ee7438fb5583098a0ced5a7c78b619b5828c7c1f32aa4346daafc30dc0bf001"
+}

@@ -1,0 +1,23 @@
+{
+  "probe": "UIKit/UIFontDescriptor/willow_brook_crossing",
+  "records": [
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "names",
+      "kind": "value",
+      "value": ["BIZUDGothic-Regular"]
+    },
+    {
+      "key": "sizes",
+      "kind": "value",
+      "value": [0.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "3fe2305bebc4c8cdcd449b04c88b70880f472568d326cf998a511e632fb53c3a"
+}

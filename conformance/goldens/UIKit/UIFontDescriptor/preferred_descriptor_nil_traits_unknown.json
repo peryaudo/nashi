@@ -1,0 +1,26 @@
+{
+  "probe": "UIKit/UIFontDescriptor/preferred_descriptor_nil_traits_unknown",
+  "records": [
+    {
+      "key": "nilTraitsEquals",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "unknown",
+      "kind": "value",
+      "value": {
+        "pointSize": 0.0,
+        "symbolicTraits": 2147483648.0
+      }
+    },
+    {
+      "key": "unknownIsBody",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f2cbc6515b73ab0ae35687f75d4f49ef8fda76ed9c25c1e9229d0e1ea460a1e9"
+}

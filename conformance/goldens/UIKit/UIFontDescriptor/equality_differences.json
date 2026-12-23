@@ -1,0 +1,38 @@
+{
+  "probe": "UIKit/UIFontDescriptor/equality_differences",
+  "records": [
+    {
+      "key": "size",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "face",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "letterCase",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "extraKey",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "otherType",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "nil",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "bd14a3bdb032c66915d2960e4e0929725bbda6d515c4f8b236622e2101a70581"
+}

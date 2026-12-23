@@ -1,0 +1,23 @@
+{
+  "probe": "UIKit/UIFontDescriptor/attribute_fixed_advance",
+  "records": [
+    {
+      "key": "readBack",
+      "kind": "value",
+      "value": 30.0
+    },
+    {
+      "key": "plainWidth",
+      "kind": "value",
+      "value": 40.0
+    },
+    {
+      "key": "fixedWidth",
+      "kind": "value",
+      "value": 120.0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "6c41a7d7d6571a646472194ab7e0ce3f93bb61d01b90effd23fb2abc63aa8d4f"
+}

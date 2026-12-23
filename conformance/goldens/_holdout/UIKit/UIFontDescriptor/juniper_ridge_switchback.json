@@ -1,0 +1,32 @@
+{
+  "probe": "UIKit/UIFontDescriptor/juniper_ridge_switchback",
+  "records": [
+    {
+      "key": "lowerCase",
+      "kind": "value",
+      "value": {
+        "count": 2,
+        "names": ["BIZUDGothic-Regular", "BIZUDGothic-Bold"]
+      }
+    },
+    {
+      "key": "regularName",
+      "kind": "value",
+      "value": {
+        "count": 0,
+        "names": []
+      }
+    },
+    {
+      "key": "padded",
+      "kind": "value",
+      "value": {
+        "count": 0,
+        "names": []
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d373ce6d10837c7fbd4f0a107d504b99ab241feece2baf95c88edf7ea59a028d"
+}

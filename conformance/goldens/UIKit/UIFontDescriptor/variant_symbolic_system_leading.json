@@ -1,0 +1,44 @@
+{
+  "probe": "UIKit/UIFontDescriptor/variant_symbolic_system_leading",
+  "records": [
+    {
+      "key": "tight",
+      "kind": "value",
+      "value": {
+        "pointSize": 17.0,
+        "symbolicTraits": 49152.0
+      }
+    },
+    {
+      "key": "tightLeadingChange",
+      "kind": "value",
+      "value": -2.0
+    },
+    {
+      "key": "tightLineHeightChange",
+      "kind": "value",
+      "value": 0.0
+    },
+    {
+      "key": "loose",
+      "kind": "value",
+      "value": {
+        "pointSize": 17.0,
+        "symbolicTraits": 81920.0
+      }
+    },
+    {
+      "key": "looseLeadingChange",
+      "kind": "value",
+      "value": 2.0
+    },
+    {
+      "key": "looseLineHeightChange",
+      "kind": "value",
+      "value": 0.0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c577d91473735fab4c6890f96945c422cb45a22e109e795654123752c222ec79"
+}

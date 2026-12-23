@@ -1,0 +1,34 @@
+{
+  "probe": "UIKit/UIFontDescriptor/variant_family_on_system",
+  "records": [
+    {
+      "key": "result",
+      "kind": "value",
+      "value": {
+        "pointSize": 22.0,
+        "symbolicTraits": 16386.0
+      }
+    },
+    {
+      "key": "family",
+      "kind": "value",
+      "value": "BIZ UDGothic"
+    },
+    {
+      "key": "font",
+      "kind": "value",
+      "value": {
+        "fontName": "other",
+        "pointSize": 22.0
+      }
+    },
+    {
+      "key": "equalsReceiver",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d9e675af41636a01a1f0fe7af0697980165155c93ba54671ab982d5547c0e165"
+}

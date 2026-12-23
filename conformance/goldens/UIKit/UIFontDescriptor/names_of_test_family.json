@@ -1,0 +1,21 @@
+{
+  "probe": "UIKit/UIFontDescriptor/names_of_test_family",
+  "records": [
+    {
+      "key": "family",
+      "kind": "value",
+      "value": {
+        "count": 2,
+        "names": ["BIZUDGothic-Regular", "BIZUDGothic-Bold"]
+      }
+    },
+    {
+      "key": "usable",
+      "kind": "value",
+      "value": ["BIZUDGothic-Regular", "BIZUDGothic-Bold"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "68ce06a0533fde654dd4056e88fd5583dbca6b21e7a4546166cdce271d67bdbf"
+}

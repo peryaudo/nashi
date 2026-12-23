@@ -1,0 +1,69 @@
+{
+  "probe": "UIKit/UIFontDescriptor/variant_size_values",
+  "records": [
+    {
+      "key": "larger",
+      "kind": "value",
+      "value": {
+        "attributes": {
+          "NSFontNameAttribute": "BIZUDGothic-Regular",
+          "NSFontSizeAttribute": 33.25
+        },
+        "font": {
+          "fontName": "BIZUDGothic-Regular",
+          "pointSize": 33.25
+        },
+        "pointSize": 33.25,
+        "postscriptName": "BIZUDGothic-Regular",
+        "symbolicTraits": 1024.0
+      }
+    },
+    {
+      "key": "zero",
+      "kind": "value",
+      "value": {
+        "attributes": {
+          "NSFontNameAttribute": "BIZUDGothic-Regular",
+          "NSFontSizeAttribute": 0.0
+        },
+        "font": {
+          "fontName": "BIZUDGothic-Regular",
+          "pointSize": 12.0
+        },
+        "pointSize": 0.0,
+        "postscriptName": "BIZUDGothic-Regular",
+        "symbolicTraits": 1024.0
+      }
+    },
+    {
+      "key": "negative",
+      "kind": "value",
+      "value": {
+        "attributes": {
+          "NSFontNameAttribute": "BIZUDGothic-Regular",
+          "NSFontSizeAttribute": -4.0
+        },
+        "font": {
+          "fontName": "BIZUDGothic-Regular",
+          "pointSize": 12.0
+        },
+        "pointSize": -4.0,
+        "postscriptName": "BIZUDGothic-Regular",
+        "symbolicTraits": 1024.0
+      }
+    },
+    {
+      "key": "receiverSize",
+      "kind": "value",
+      "value": 18.0
+    },
+    {
+      "key": "sameSizeEquals",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "5641fcb6dabd449ae3c878c4ad6193f3d19a17d8b3db778b00cb9c94ee0ea900"
+}

@@ -1,0 +1,33 @@
+{
+  "probe": "UIKit/UIFontDescriptor/empty_attribute_dictionary",
+  "records": [
+    {
+      "key": "attributes",
+      "kind": "value",
+      "value": {}
+    },
+    {
+      "key": "pointSize",
+      "kind": "value",
+      "value": 0.0
+    },
+    {
+      "key": "postscriptName",
+      "kind": "value",
+      "value": "other"
+    },
+    {
+      "key": "symbolicTraits",
+      "kind": "value",
+      "value": 2147483648
+    },
+    {
+      "key": "equalsPlainInit",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "4b3b76bfd09117a842b6e23a8ab93579121eca75d594589a41ef88ec9200ceea"
+}

@@ -1,0 +1,32 @@
+{
+  "probe": "UIKit/UIFontDescriptor/attributes_family_weight",
+  "records": [
+    {
+      "key": "bold",
+      "kind": "value",
+      "value": {
+        "fontName": "BIZUDGothic-Bold",
+        "pointSize": 16.0
+      }
+    },
+    {
+      "key": "light",
+      "kind": "value",
+      "value": {
+        "fontName": "BIZUDGothic-Regular",
+        "pointSize": 16.0
+      }
+    },
+    {
+      "key": "medium",
+      "kind": "value",
+      "value": {
+        "fontName": "BIZUDGothic-Bold",
+        "pointSize": 16.0
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "47c55de59859f897aa6b4f23ed54e9b2a85981f936a161923e6963d7dee5b949"
+}
