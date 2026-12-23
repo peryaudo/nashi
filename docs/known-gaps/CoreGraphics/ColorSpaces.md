@@ -69,6 +69,29 @@ Of these probes only `icc_color_roundtrip_xyz` passes; the other rows are behind
 `Sources/UIKit/Tests/ColorConversionTests.swift` checks every row but the last against the recorded
 values.
 
+## Wide-space conversions not verified against the oracle (open)
+
+`CoreGraphics/WideSpaceConversions` adds and changes no probe, so the points below stay open. Each
+needs a new probe and an oracle request; until then the target's choice (memo, "Wide spaces") is not
+verified against the oracle.
+
+- Conversions into `linearDisplayP3`, `extendedDisplayP3`, `itur_2020`, `extendedITUR_2020`,
+  `linearITUR_2020`, `itur_2020_sRGBGamma`, `itur_709`, `coreMedia709` and `genericXYZ`: the goldens
+  record conversions out of them only. To record: the sRGB primaries, white, mid gray and
+  (0.2, 0.4, 0.6), converted from sRGB into each.
+- Negative and above-one components of the extended forms with a power curve: the target mirrors the
+  power for negative values. To record: components -0.5 and 1.5 of `extendedITUR_2020` and of the
+  extended variants of `itur_709` and `coreMedia709`, converted to `extendedSRGB`.
+- The unnamed variants of `itur_709`, `coreMedia709` and `itur_2020_sRGBGamma`. To record:
+  (0.2, 0.4, 0.6) from each, converted to `extendedSRGB`.
+- The supported spaces that share a probe with a trapping one. `icc_color_roundtrip_1` to
+  `icc_color_roundtrip_5` each trap, so none of their recorded values is judged for Display P3,
+  BT.2020, BT.709, the linear forms or `genericRGBLinear`; `icc_color_roundtrip_xyz` judges
+  `genericXYZ`. To record: each of these spaces in a probe of its own, apart from PQ, HLG, ACEScg,
+  Adobe RGB (1998), DCI-P3 and ROMM RGB.
+- An indexed color over `genericXYZ`: how a table byte scales into XYZ is not established and the
+  target traps. To record: the conversion of entries with table bytes 0, 128 and 255.
+
 ## Base space of a space without one (4 FAIL)
 
 `variant_named_comparison_1_5`, `variant_named_comparison_2_5`, `variant_named_comparison_3_5`,
