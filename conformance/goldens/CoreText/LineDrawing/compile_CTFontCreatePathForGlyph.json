@@ -1,0 +1,13 @@
+{
+  "probe": "CoreText/LineDrawing/compile_CTFontCreatePathForGlyph",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e095b82c34eb8b9b7cce9833f32cf0b70b007f1999f58f40f48929f257489348"
+}

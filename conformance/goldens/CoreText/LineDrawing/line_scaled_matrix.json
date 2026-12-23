@@ -1,0 +1,27 @@
+{
+  "probe": "CoreText/LineDrawing/line_scaled_matrix",
+  "records": [
+    {
+      "key": "pixels",
+      "kind": "sample",
+      "value": [
+        [0.0, 0.0, 0.0, 1.0],
+        [0.0, 0.0, 0.0, 1.0],
+        [1.0, 1.0, 1.0, 1.0]
+      ]
+    },
+    {
+      "key": "position",
+      "kind": "geometry",
+      "value": [55.5625, 30.0]
+    },
+    {
+      "key": "matrix",
+      "kind": "geometry",
+      "value": [2.0, 0.0, 0.0, 2.0, 55.5625, 30.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c5dc944161c32b5e8a261fad3f1874af73b8d3fbbff435b0dd6281b6005df0d0"
+}

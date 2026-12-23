@@ -1,0 +1,18 @@
+{
+  "probe": "CoreText/LineDrawing/state_restore_text",
+  "records": [
+    {
+      "key": "matrixOnly",
+      "kind": "geometry",
+      "value": [3.0, 0.0, 0.0, 4.0, 8.0, 9.0]
+    },
+    {
+      "key": "positionOnly",
+      "kind": "geometry",
+      "value": [40.0, 50.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "bc8b1bd5813855f6ef915705e543834c8f6c79180260713d39b6b3309aed2fad"
+}

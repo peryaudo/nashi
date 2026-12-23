@@ -1,0 +1,23 @@
+{
+  "probe": "CoreText/LineDrawing/mode_line_invisible",
+  "records": [
+    {
+      "key": "pixels",
+      "kind": "sample",
+      "value": [
+        [1.0, 1.0, 1.0, 1.0],
+        [1.0, 1.0, 1.0, 1.0],
+        [1.0, 1.0, 1.0, 1.0],
+        [1.0, 1.0, 1.0, 1.0]
+      ]
+    },
+    {
+      "key": "position",
+      "kind": "geometry",
+      "value": [55.5625, 30.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "342687dbf07d5176b422dcb64dfe81daba200a22e13e8e167363efc122005867"
+}

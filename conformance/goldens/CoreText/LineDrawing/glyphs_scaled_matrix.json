@@ -1,0 +1,23 @@
+{
+  "probe": "CoreText/LineDrawing/glyphs_scaled_matrix",
+  "records": [
+    {
+      "key": "pixels",
+      "kind": "sample",
+      "value": [
+        [1.0, 1.0, 1.0, 1.0],
+        [1.0, 1.0, 1.0, 1.0],
+        [1.0, 1.0, 1.0, 1.0],
+        [0.0, 0.0, 0.0, 1.0]
+      ]
+    },
+    {
+      "key": "matrix",
+      "kind": "geometry",
+      "value": [2.0, 0.0, 0.0, 2.0, 0.0, 0.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "17e3403997be2b159a15042f06f6d75a8398801db66b27b19a544bafa98b1e22"
+}

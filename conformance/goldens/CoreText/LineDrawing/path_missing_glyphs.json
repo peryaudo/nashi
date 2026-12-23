@@ -1,0 +1,28 @@
+{
+  "probe": "CoreText/LineDrawing/path_missing_glyphs",
+  "records": [
+    {
+      "key": "space",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "notdef.empty",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "notdef",
+      "kind": "geometry",
+      "value": [10.009766, 0.0, 54.931641, 68.798828]
+    },
+    {
+      "key": "outOfRange",
+      "kind": "value",
+      "value": null
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "16773d318cbcecf962aaa5f8203c571de69ab63c49941a87f4b08ce70ea5712e"
+}

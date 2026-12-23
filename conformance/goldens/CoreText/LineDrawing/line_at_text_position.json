@@ -1,0 +1,47 @@
+{
+  "probe": "CoreText/LineDrawing/line_at_text_position",
+  "records": [
+    {
+      "key": "pixels",
+      "kind": "sample",
+      "value": [
+        [0.0, 0.0, 0.0, 1.0],
+        [0.0, 0.0, 0.0, 1.0],
+        [0.0, 0.0, 0.0, 1.0],
+        [1.0, 1.0, 1.0, 1.0],
+        [1.0, 1.0, 1.0, 1.0],
+        [1.0, 1.0, 1.0, 1.0],
+        [1.0, 1.0, 1.0, 1.0]
+      ]
+    },
+    {
+      "key": "position",
+      "kind": "geometry",
+      "value": [126.75, 30.0]
+    },
+    {
+      "key": "matrix",
+      "kind": "geometry",
+      "value": [1.0, 0.0, 0.0, 1.0, 126.75, 30.0]
+    },
+    {
+      "key": "fractional.pixels",
+      "kind": "sample",
+      "value": [
+        [0.0, 0.0, 0.0, 1.0],
+        [1.0, 1.0, 1.0, 1.0],
+        [1.0, 1.0, 1.0, 1.0],
+        [1.0, 1.0, 1.0, 1.0],
+        [1.0, 1.0, 1.0, 1.0]
+      ]
+    },
+    {
+      "key": "fractional.position",
+      "kind": "geometry",
+      "value": [46.0625, 20.25]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "30639da09c4775900d911675be6cc1fa29f38321b6b51913ecb61a950ad121ca"
+}

@@ -1,0 +1,28 @@
+{
+  "probe": "CoreText/LineDrawing/state_under_ctm",
+  "records": [
+    {
+      "key": "translated.matrix",
+      "kind": "geometry",
+      "value": [1.0, 0.0, 0.0, 1.0, 12.0, 34.0]
+    },
+    {
+      "key": "translated.position",
+      "kind": "geometry",
+      "value": [12.0, 34.0]
+    },
+    {
+      "key": "scaled.matrix",
+      "kind": "geometry",
+      "value": [1.0, 0.0, 0.0, 1.0, 12.0, 34.0]
+    },
+    {
+      "key": "scaled.position",
+      "kind": "geometry",
+      "value": [12.0, 34.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c8afc4ee2904af7b3828da085b4704c9728b89865c0aebb613328c59b9d7d380"
+}

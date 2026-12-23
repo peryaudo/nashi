@@ -1,0 +1,18 @@
+{
+  "probe": "CoreText/LineDrawing/bakery_window_characters",
+  "records": [
+    {
+      "key": "all",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "glyphs",
+      "kind": "value",
+      "value": [39, 192, 0, 2164]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "332190808ef57b176374ae50f38950e11091d80ad938f8af2ad28fe1a4e6a650"
+}

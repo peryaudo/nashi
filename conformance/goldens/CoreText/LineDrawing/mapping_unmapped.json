@@ -1,0 +1,28 @@
+{
+  "probe": "CoreText/LineDrawing/mapping_unmapped",
+  "records": [
+    {
+      "key": "thai.all",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "thai.glyphs",
+      "kind": "value",
+      "value": [44, 0, 36]
+    },
+    {
+      "key": "alone.all",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "alone.glyphs",
+      "kind": "value",
+      "value": [0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "15e63adcfbd2af003f72efdb1a9ba60b04b0f56b455df4e10a875c2989a30e7f"
+}

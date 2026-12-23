@@ -1,0 +1,24 @@
+{
+  "probe": "CoreText/LineDrawing/line_color_from_context",
+  "records": [
+    {
+      "key": "true",
+      "kind": "sample",
+      "value": [
+        [0.101961, 0.701961, 0.301961, 1.0],
+        [1.0, 1.0, 1.0, 1.0]
+      ]
+    },
+    {
+      "key": "false",
+      "kind": "sample",
+      "value": [
+        [0.0, 0.0, 0.0, 1.0],
+        [1.0, 1.0, 1.0, 1.0]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a2420dec0ede162bc53a763a9212bba76fe9cd150c0509c7d96ac0a047fdb6f3"
+}

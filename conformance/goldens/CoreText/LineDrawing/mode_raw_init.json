@@ -1,0 +1,33 @@
+{
+  "probe": "CoreText/LineDrawing/mode_raw_init",
+  "records": [
+    {
+      "key": "raw-1",
+      "kind": "value",
+      "value": -1
+    },
+    {
+      "key": "raw0",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "raw7",
+      "kind": "value",
+      "value": 7
+    },
+    {
+      "key": "raw8",
+      "kind": "value",
+      "value": 8
+    },
+    {
+      "key": "raw100",
+      "kind": "value",
+      "value": 100
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c24a200fe01750e2d4abf6d3a1e85d4375b72282421946ce1baf4a24e9b2e3af"
+}

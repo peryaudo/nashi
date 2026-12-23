@@ -1,0 +1,52 @@
+{
+  "probe": "CoreText/LineDrawing/carpenter_beam_outline",
+  "records": [
+    {
+      "key": "path.types",
+      "kind": "value",
+      "value": ["move", "line", "line", "line", "line", "line", "line", "line", "line", "line", "line", "line", "close"]
+    },
+    {
+      "key": "path.points",
+      "kind": "geometry",
+      "value": [
+        [35.03125, 0.0],
+        [35.03125, 20.40625],
+        [11.21875, 20.40625],
+        [11.21875, 0.0],
+        [5.25, 0.0],
+        [5.25, 44.03125],
+        [11.21875, 44.03125],
+        [11.21875, 25.40625],
+        [35.03125, 25.40625],
+        [35.03125, 44.03125],
+        [41.0, 44.03125],
+        [41.0, 0.0],
+        []
+      ]
+    },
+    {
+      "key": "path.box.empty",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "path.box",
+      "kind": "geometry",
+      "value": [5.25, 0.0, 35.75, 44.03125]
+    },
+    {
+      "key": "moved.empty",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "moved",
+      "kind": "geometry",
+      "value": [-1.75, 3.5, 35.75, 44.03125]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "3022cec4de32b4657c1a126fd10d9fe85d67edd27927a09b52772cb4d7d7aea0"
+}

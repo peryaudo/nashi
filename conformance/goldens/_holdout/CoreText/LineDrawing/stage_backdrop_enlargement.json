@@ -1,0 +1,29 @@
+{
+  "probe": "CoreText/LineDrawing/stage_backdrop_enlargement",
+  "records": [
+    {
+      "key": "pixels",
+      "kind": "sample",
+      "value": [
+        [1.0, 1.0, 1.0, 1.0],
+        [1.0, 1.0, 1.0, 1.0],
+        [0.721569, 0.721569, 0.721569, 1.0],
+        [0.0, 0.0, 0.0, 1.0],
+        [1.0, 1.0, 1.0, 1.0]
+      ]
+    },
+    {
+      "key": "matrix",
+      "kind": "geometry",
+      "value": [3.0, 0.0, 0.0, 3.0, 9.0, 9.0]
+    },
+    {
+      "key": "position",
+      "kind": "geometry",
+      "value": [9.0, 9.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "0e0ed1b1f058e7815edb4ffe1b4fc0af87e1c06f86ebd15375d161e7d7031378"
+}

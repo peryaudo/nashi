@@ -1,0 +1,16 @@
+{
+  "probe": "CoreText/LineDrawing/mode_clip_restored",
+  "records": [
+    {
+      "key": "pixels",
+      "kind": "sample",
+      "value": [
+        [0.901961, 0.2, 0.101961, 1.0],
+        [0.901961, 0.2, 0.101961, 1.0]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "3a81cabad66e9885cfabfd954c7dcfb3d3e86489713a482082d5844c93a17181"
+}

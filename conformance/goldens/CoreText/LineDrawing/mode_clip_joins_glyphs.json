@@ -1,0 +1,17 @@
+{
+  "probe": "CoreText/LineDrawing/mode_clip_joins_glyphs",
+  "records": [
+    {
+      "key": "pixels",
+      "kind": "sample",
+      "value": [
+        [0.901961, 0.2, 0.101961, 1.0],
+        [0.901961, 0.2, 0.101961, 1.0],
+        [1.0, 1.0, 1.0, 1.0]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a165d07cfe001a55bc62408e763f27f21967fb9d24fba951ce17f8d19ed3f6de"
+}

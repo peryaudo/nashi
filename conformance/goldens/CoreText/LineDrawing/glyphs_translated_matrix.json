@@ -1,0 +1,21 @@
+{
+  "probe": "CoreText/LineDrawing/glyphs_translated_matrix",
+  "records": [
+    {
+      "key": "pixels",
+      "kind": "sample",
+      "value": [
+        [1.0, 1.0, 1.0, 1.0],
+        [0.0, 0.0, 0.0, 1.0]
+      ]
+    },
+    {
+      "key": "matrix",
+      "kind": "geometry",
+      "value": [1.0, 0.0, 0.0, 1.0, 50.0, 40.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "950ec8d8f200e3b938f72e3a5922a6159f5582a8c040035b379307d77d0ac269"
+}

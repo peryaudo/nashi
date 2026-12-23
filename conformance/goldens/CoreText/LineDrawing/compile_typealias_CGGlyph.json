@@ -1,0 +1,13 @@
+{
+  "probe": "CoreText/LineDrawing/compile_typealias_CGGlyph",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "22228033cf56417d55d21125ed60b7643b53738a6c2671c204fd8006c624d60e"
+}

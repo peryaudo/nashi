@@ -1,0 +1,13 @@
+{
+  "probe": "CoreText/LineDrawing/compile_CGTextDrawingMode_strokeClip",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e049bd7cc7d8f6b2a35b0712fa1ee8e568e36fa6bee3c42acb926e2430f28dca"
+}

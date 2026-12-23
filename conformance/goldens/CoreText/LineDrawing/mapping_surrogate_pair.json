@@ -1,0 +1,28 @@
+{
+  "probe": "CoreText/LineDrawing/mapping_surrogate_pair",
+  "records": [
+    {
+      "key": "mapped.all",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "mapped.glyphs",
+      "kind": "value",
+      "value": [1902, 0]
+    },
+    {
+      "key": "unmapped.all",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "unmapped.glyphs",
+      "kind": "value",
+      "value": [0, 0, 43]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b964c1dc64ed9f0aa944d6dd2da3e2d82759eb77a2836e5fb196d2aeb012328f"
+}

@@ -1,0 +1,30 @@
+{
+  "probe": "CoreText/LineDrawing/stencil_workbench_cutout",
+  "records": [
+    {
+      "key": "clipped",
+      "kind": "sample",
+      "value": [
+        [0.8, 0.2, 0.4, 1.0],
+        [0.8, 0.2, 0.4, 1.0],
+        [1.0, 1.0, 1.0, 1.0],
+        [1.0, 1.0, 1.0, 1.0]
+      ]
+    },
+    {
+      "key": "restored",
+      "kind": "sample",
+      "value": [
+        [0.101961, 0.701961, 0.301961, 1.0]
+      ]
+    },
+    {
+      "key": "position",
+      "kind": "geometry",
+      "value": [90.6875, 0.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "bd2baf03424b20ad6c35f7adaddf7fd433a9c4f2a993dc4fd18e55b51baaa7d4"
+}

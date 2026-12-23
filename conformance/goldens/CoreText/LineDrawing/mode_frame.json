@@ -1,0 +1,35 @@
+{
+  "probe": "CoreText/LineDrawing/mode_frame",
+  "records": [
+    {
+      "key": "origins",
+      "kind": "geometry",
+      "value": [
+        [0.0, 44.0]
+      ]
+    },
+    {
+      "key": "invisible",
+      "kind": "sample",
+      "value": [
+        [1.0, 1.0, 1.0, 1.0],
+        [1.0, 1.0, 1.0, 1.0],
+        [1.0, 1.0, 1.0, 1.0],
+        [1.0, 1.0, 1.0, 1.0]
+      ]
+    },
+    {
+      "key": "stroke",
+      "kind": "sample",
+      "value": [
+        [0.901961, 0.2, 0.101961, 1.0],
+        [1.0, 1.0, 1.0, 1.0],
+        [0.901961, 0.2, 0.101961, 1.0],
+        [1.0, 1.0, 1.0, 1.0]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "07b1ff8d0ca15785501050afbbab1e61d79c129337b3f8dddc98897115a154ce"
+}

@@ -1,0 +1,20 @@
+{
+  "probe": "CoreText/LineDrawing/glyphs_flipped_ctm",
+  "records": [
+    {
+      "key": "pixels",
+      "kind": "sample",
+      "value": [
+        [0.0, 0.0, 0.0, 1.0],
+        [0.0, 0.0, 0.0, 1.0],
+        [1.0, 1.0, 1.0, 1.0],
+        [1.0, 1.0, 1.0, 1.0],
+        [1.0, 1.0, 1.0, 1.0],
+        [1.0, 1.0, 1.0, 1.0]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "19ef27fed9a1bfbd230138e1cfd6b75216d7dfab3d8e9e2da2214814aabb8e3f"
+}

@@ -1,0 +1,23 @@
+{
+  "probe": "CoreText/LineDrawing/mode_line_clip",
+  "records": [
+    {
+      "key": "position",
+      "kind": "geometry",
+      "value": [55.5625, 30.0]
+    },
+    {
+      "key": "pixels",
+      "kind": "sample",
+      "value": [
+        [0.901961, 0.2, 0.101961, 1.0],
+        [1.0, 1.0, 1.0, 1.0],
+        [1.0, 1.0, 1.0, 1.0],
+        [1.0, 1.0, 1.0, 1.0]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "35e2f8c5369463d10aa5c710ac81c5ac892a1a17dcce2fdac6cc41cd1fce161f"
+}

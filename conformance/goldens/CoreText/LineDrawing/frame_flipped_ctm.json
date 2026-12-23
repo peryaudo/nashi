@@ -1,0 +1,19 @@
+{
+  "probe": "CoreText/LineDrawing/frame_flipped_ctm",
+  "records": [
+    {
+      "key": "pixels",
+      "kind": "sample",
+      "value": [
+        [0.0, 0.0, 0.0, 1.0],
+        [0.0, 0.0, 0.0, 1.0],
+        [1.0, 1.0, 1.0, 1.0],
+        [1.0, 1.0, 1.0, 1.0],
+        [1.0, 1.0, 1.0, 1.0]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "170602bd61bcd786062828f7f82f6a9edddaf91da410e4c9cf86cd01e4df7d8b"
+}

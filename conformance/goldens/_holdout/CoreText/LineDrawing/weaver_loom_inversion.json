@@ -1,0 +1,23 @@
+{
+  "probe": "CoreText/LineDrawing/weaver_loom_inversion",
+  "records": [
+    {
+      "key": "pixels",
+      "kind": "sample",
+      "value": [
+        [1.0, 1.0, 1.0, 1.0],
+        [0.0, 0.0, 0.0, 1.0],
+        [1.0, 1.0, 1.0, 1.0],
+        [1.0, 1.0, 1.0, 1.0]
+      ]
+    },
+    {
+      "key": "position",
+      "kind": "geometry",
+      "value": [74.0, 82.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "da982d6e503e7ed5c62e993f2fcb34c7ead6cc6542c0b0b391da19fb79483a11"
+}

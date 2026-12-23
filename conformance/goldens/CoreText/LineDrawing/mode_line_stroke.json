@@ -1,0 +1,23 @@
+{
+  "probe": "CoreText/LineDrawing/mode_line_stroke",
+  "records": [
+    {
+      "key": "pixels",
+      "kind": "sample",
+      "value": [
+        [0.901961, 0.2, 0.101961, 1.0],
+        [1.0, 1.0, 1.0, 1.0],
+        [0.901961, 0.2, 0.101961, 1.0],
+        [1.0, 1.0, 1.0, 1.0]
+      ]
+    },
+    {
+      "key": "position",
+      "kind": "geometry",
+      "value": [55.5625, 30.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "721aa29f73fa4fe941dac130aae41fca4934d586a19e933dda2331580e2b471d"
+}

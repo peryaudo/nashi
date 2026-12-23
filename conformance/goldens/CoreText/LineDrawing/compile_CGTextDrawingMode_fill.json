@@ -1,0 +1,13 @@
+{
+  "probe": "CoreText/LineDrawing/compile_CGTextDrawingMode_fill",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "abea20f8d400561706078f2386aecd1be9329c4b350be3c9eea09c4b8761c126"
+}

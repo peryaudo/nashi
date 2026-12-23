@@ -1,0 +1,18 @@
+{
+  "probe": "CoreText/LineDrawing/position_set_identity",
+  "records": [
+    {
+      "key": "position",
+      "kind": "geometry",
+      "value": [10.5, 20.25]
+    },
+    {
+      "key": "matrix",
+      "kind": "geometry",
+      "value": [1.0, 0.0, 0.0, 1.0, 10.5, 20.25]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "17163e4dffd432e83d8768c947db0aecca5070325309d12ebb80db83072827af"
+}

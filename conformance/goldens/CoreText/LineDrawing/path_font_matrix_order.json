@@ -1,0 +1,28 @@
+{
+  "probe": "CoreText/LineDrawing/path_font_matrix_order",
+  "records": [
+    {
+      "key": "fontOnly.empty",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "fontOnly",
+      "kind": "geometry",
+      "value": [18.457031, 0.0, 18.652344, 68.798828]
+    },
+    {
+      "key": "both.empty",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "both",
+      "kind": "geometry",
+      "value": [38.457031, 0.0, 18.652344, 206.396484]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b168be344181f22817b3c0af7cd9bc0037469cf7ecbc143036633a261520ee20"
+}

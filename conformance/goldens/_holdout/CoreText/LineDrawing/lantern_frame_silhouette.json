@@ -1,0 +1,47 @@
+{
+  "probe": "CoreText/LineDrawing/lantern_frame_silhouette",
+  "records": [
+    {
+      "key": "path.types",
+      "kind": "value",
+      "value": ["move", "line", "line", "line", "line", "line", "line", "line", "close", "move", "line", "line", "quad", "line", "quad", "quad", "line", "close"]
+    },
+    {
+      "key": "path.points",
+      "kind": "geometry",
+      "value": [
+        [13.25, 50.53125],
+        [18.8125, 50.53125],
+        [31.0625, -1.59375],
+        [25.34375, -1.59375],
+        [22.21875, 12.6875],
+        [9.875, 12.6875],
+        [6.71875, -1.59375],
+        [1.03125, -1.59375],
+        [],
+        [21.375, 17.4375],
+        [17.9375, 34.34375],
+        [17.78125, 35.0],
+        [16.59375, 40.90625, 16.125, 44.5],
+        [15.875, 44.5],
+        [15.40625, 40.5, 14.53125, 36.25],
+        [14.375, 35.4375, 14.15625, 34.34375],
+        [10.6875, 17.4375],
+        []
+      ]
+    },
+    {
+      "key": "sheared.empty",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "sheared",
+      "kind": "geometry",
+      "value": [0.234375, -1.59375, 43.84375, 52.125]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a959c6ef73d1964338d7e48f35a8ba6fc90a2a067bc712e54ed764198ec33e79"
+}

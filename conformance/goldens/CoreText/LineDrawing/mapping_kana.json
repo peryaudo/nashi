@@ -1,0 +1,18 @@
+{
+  "probe": "CoreText/LineDrawing/mapping_kana",
+  "records": [
+    {
+      "key": "mixed.all",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "mixed.glyphs",
+      "kind": "value",
+      "value": [2, 35, 43, 375]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "53d57544d2f186cdee3badeef5950790e90dbd2a55e0d382cfd313c25afc7d50"
+}

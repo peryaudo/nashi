@@ -1,0 +1,28 @@
+{
+  "probe": "CoreText/LineDrawing/glyphs_state_afterwards",
+  "records": [
+    {
+      "key": "before.matrix",
+      "kind": "geometry",
+      "value": [2.0, 0.0, 0.0, 2.0, 11.0, 13.0]
+    },
+    {
+      "key": "before.position",
+      "kind": "geometry",
+      "value": [11.0, 13.0]
+    },
+    {
+      "key": "after.matrix",
+      "kind": "geometry",
+      "value": [2.0, 0.0, 0.0, 2.0, 11.0, 13.0]
+    },
+    {
+      "key": "after.position",
+      "kind": "geometry",
+      "value": [11.0, 13.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "19da506aae75aee714f1209b90f35afd480f9446e0f4ae0c31e832e1f14dffa5"
+}

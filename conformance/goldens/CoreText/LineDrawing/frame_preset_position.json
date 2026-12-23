@@ -1,0 +1,68 @@
+{
+  "probe": "CoreText/LineDrawing/frame_preset_position",
+  "records": [
+    {
+      "key": "position.pixels",
+      "kind": "sample",
+      "value": [
+        [0.0, 0.0, 0.0, 1.0],
+        [1.0, 1.0, 1.0, 1.0],
+        [1.0, 1.0, 1.0, 1.0],
+        [1.0, 1.0, 1.0, 1.0]
+      ]
+    },
+    {
+      "key": "position.after",
+      "kind": "geometry",
+      "value": [47.78125, 142.0]
+    },
+    {
+      "key": "position.matrix",
+      "kind": "geometry",
+      "value": [1.0, 0.0, 0.0, 1.0, 47.78125, 142.0]
+    },
+    {
+      "key": "matrixTranslation.pixels",
+      "kind": "sample",
+      "value": [
+        [0.0, 0.0, 0.0, 1.0],
+        [1.0, 1.0, 1.0, 1.0],
+        [1.0, 1.0, 1.0, 1.0],
+        [1.0, 1.0, 1.0, 1.0]
+      ]
+    },
+    {
+      "key": "matrixTranslation.after",
+      "kind": "geometry",
+      "value": [47.78125, 142.0]
+    },
+    {
+      "key": "matrixTranslation.matrix",
+      "kind": "geometry",
+      "value": [1.0, 0.0, 0.0, 1.0, 47.78125, 142.0]
+    },
+    {
+      "key": "matrixScale.pixels",
+      "kind": "sample",
+      "value": [
+        [1.0, 1.0, 1.0, 1.0],
+        [1.0, 1.0, 1.0, 1.0],
+        [0.0, 0.0, 0.0, 1.0],
+        [0.0, 0.0, 0.0, 1.0]
+      ]
+    },
+    {
+      "key": "matrixScale.after",
+      "kind": "geometry",
+      "value": [47.78125, 142.0]
+    },
+    {
+      "key": "matrixScale.matrix",
+      "kind": "geometry",
+      "value": [2.0, 0.0, 0.0, 2.0, 47.78125, 142.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "888f4b6eaf19c70eb5cc17bebd4614a3c5025eeb0c004f6cb2626f811964e287"
+}

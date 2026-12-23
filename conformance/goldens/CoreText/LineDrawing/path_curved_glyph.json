@@ -1,0 +1,38 @@
+{
+  "probe": "CoreText/LineDrawing/path_curved_glyph",
+  "records": [
+    {
+      "key": "path.types",
+      "kind": "value",
+      "value": ["move", "line", "line", "quad", "line", "line", "line", "quad", "close"]
+    },
+    {
+      "key": "path.points",
+      "kind": "geometry",
+      "value": [
+        [25.5, 106.25],
+        [35.875, 106.25],
+        [35.875, 8.6875],
+        [35.875, 6.375, 38.1875, 6.375],
+        [47.375, 6.375],
+        [46.25, -3.1875],
+        [35.75, -3.1875],
+        [25.5, -3.1875, 25.5, 7.3125],
+        []
+      ]
+    },
+    {
+      "key": "path.box.empty",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "path.box",
+      "kind": "geometry",
+      "value": [25.5, -3.1875, 21.875, 109.4375]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "5540995e0fa3bb9b2f3a7fc3142972e5326c2580538ae5a25b520f888472b7f9"
+}

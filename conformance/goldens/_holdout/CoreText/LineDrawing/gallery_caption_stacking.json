@@ -1,0 +1,36 @@
+{
+  "probe": "CoreText/LineDrawing/gallery_caption_stacking",
+  "records": [
+    {
+      "key": "origins",
+      "kind": "geometry",
+      "value": [
+        [0.0, 142.0],
+        [0.0, 68.0]
+      ]
+    },
+    {
+      "key": "pixels",
+      "kind": "sample",
+      "value": [
+        [0.0, 0.0, 0.0, 1.0],
+        [0.0, 0.0, 0.0, 1.0],
+        [0.0, 0.0, 0.0, 1.0],
+        [1.0, 1.0, 1.0, 1.0]
+      ]
+    },
+    {
+      "key": "position",
+      "kind": "geometry",
+      "value": [117.78125, 78.0]
+    },
+    {
+      "key": "matrix",
+      "kind": "geometry",
+      "value": [1.0, 0.0, 0.0, 1.0, 117.78125, 78.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b43e0c9785878d2d944c088ba53469b6461ed25e32df14e5e3c7c16d71475f8f"
+}

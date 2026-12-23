@@ -1,0 +1,23 @@
+{
+  "probe": "CoreText/LineDrawing/quarry_marker_chiseling",
+  "records": [
+    {
+      "key": "pixels",
+      "kind": "sample",
+      "value": [
+        [1.0, 0.4, 0.0, 1.0],
+        [0.2, 0.301961, 0.901961, 1.0],
+        [1.0, 0.4, 0.0, 1.0],
+        [1.0, 1.0, 1.0, 1.0]
+      ]
+    },
+    {
+      "key": "position",
+      "kind": "geometry",
+      "value": [0.0, 0.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "edcbb9f743cc18b7293ee2f89da9575d2cbe5be59fd5e39934c5e654403188fa"
+}

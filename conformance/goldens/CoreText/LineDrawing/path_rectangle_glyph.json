@@ -1,0 +1,44 @@
+{
+  "probe": "CoreText/LineDrawing/path_rectangle_glyph",
+  "records": [
+    {
+      "key": "large.types",
+      "kind": "value",
+      "value": ["move", "line", "line", "line", "close"]
+    },
+    {
+      "key": "large.points",
+      "kind": "geometry",
+      "value": [
+        [9.228516, 0.0],
+        [9.228516, 68.798828],
+        [18.554688, 68.798828],
+        [18.554688, 0.0],
+        []
+      ]
+    },
+    {
+      "key": "large.box.empty",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "large.box",
+      "kind": "geometry",
+      "value": [9.228516, 0.0, 9.326172, 68.798828]
+    },
+    {
+      "key": "small.box.empty",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "small.box",
+      "kind": "geometry",
+      "value": [1.153564, 0.0, 1.165771, 8.599854]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8ca189d2275a1e593b5fe87b610d40fe15b1c9034dd7a3db2bc264422469c99e"
+}

@@ -1,0 +1,18 @@
+{
+  "probe": "CoreText/LineDrawing/state_initial",
+  "records": [
+    {
+      "key": "matrix",
+      "kind": "geometry",
+      "value": [1.0, 0.0, 0.0, 1.0, 0.0, 0.0]
+    },
+    {
+      "key": "position",
+      "kind": "geometry",
+      "value": [0.0, 0.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "0e235ffb45d64d8c0cce7a1ca11b6cd24ec26143d11433176a4f1a5a8329c993"
+}

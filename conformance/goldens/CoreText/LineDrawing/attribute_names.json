@@ -1,0 +1,18 @@
+{
+  "probe": "CoreText/LineDrawing/attribute_names",
+  "records": [
+    {
+      "key": "color",
+      "kind": "value",
+      "value": "CTForegroundColor"
+    },
+    {
+      "key": "fromContext",
+      "kind": "value",
+      "value": "CTForegroundColorFromContext"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "4a3ddd9eab4414cb461ae9d9162acb4d2a1efafa76427f2dad2e2f8d92e37024"
+}

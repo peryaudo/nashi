@@ -1,0 +1,16 @@
+{
+  "probe": "CoreText/LineDrawing/line_without_color_attribute",
+  "records": [
+    {
+      "key": "pixels",
+      "kind": "sample",
+      "value": [
+        [0.0, 0.0, 0.0, 1.0],
+        [1.0, 1.0, 1.0, 1.0]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1cabb0fb5f7d9573fc99f85f99224b45171b9c7c97eba9f5d35d71b031632158"
+}

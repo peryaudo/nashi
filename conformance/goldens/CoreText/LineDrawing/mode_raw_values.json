@@ -1,0 +1,13 @@
+{
+  "probe": "CoreText/LineDrawing/mode_raw_values",
+  "records": [
+    {
+      "key": "raw",
+      "kind": "value",
+      "value": [0, 1, 2, 3, 4, 5, 6, 7]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8c5999b60d158867519ed2661ae93a3c8b71cc843277d9a90774be62865d9dd2"
+}

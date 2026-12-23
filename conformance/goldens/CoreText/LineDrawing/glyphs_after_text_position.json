@@ -1,0 +1,21 @@
+{
+  "probe": "CoreText/LineDrawing/glyphs_after_text_position",
+  "records": [
+    {
+      "key": "pixels",
+      "kind": "sample",
+      "value": [
+        [1.0, 1.0, 1.0, 1.0],
+        [0.0, 0.0, 0.0, 1.0]
+      ]
+    },
+    {
+      "key": "position",
+      "kind": "geometry",
+      "value": [40.0, 0.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1f6759f5d78cf1668dbea20b9965c653ab84e9493414683b0b53124b40387778"
+}

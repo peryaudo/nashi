@@ -1,0 +1,16 @@
+{
+  "probe": "CoreText/LineDrawing/glyphs_context_font_size",
+  "records": [
+    {
+      "key": "pixels",
+      "kind": "sample",
+      "value": [
+        [0.0, 0.0, 0.0, 1.0],
+        [0.0, 0.0, 0.0, 1.0]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "627501af5b1d266af4d2bc97c7cfa25ad7a8b528a9094e7d2b24cb6e4bcd1b3a"
+}

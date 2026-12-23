@@ -1,0 +1,13 @@
+{
+  "probe": "CoreText/LineDrawing/compile_CTFontGetGlyphsForCharacters",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f891768896372774235739a396f35c7aa46a2b89f6192e78fafdf549c2810799"
+}

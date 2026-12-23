@@ -1,0 +1,13 @@
+{
+  "probe": "CoreText/LineDrawing/compile_typealias_CGFontIndex",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "74d97cbc7ee5f82cb459912d97e02236ba87ade8c92613006af98df5bfc12a8c"
+}

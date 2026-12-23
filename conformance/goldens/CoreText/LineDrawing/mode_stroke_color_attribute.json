@@ -1,0 +1,18 @@
+{
+  "probe": "CoreText/LineDrawing/mode_stroke_color_attribute",
+  "records": [
+    {
+      "key": "pixels",
+      "kind": "sample",
+      "value": [
+        [0.901961, 0.2, 0.101961, 1.0],
+        [1.0, 1.0, 1.0, 1.0],
+        [0.901961, 0.2, 0.101961, 1.0],
+        [1.0, 1.0, 1.0, 1.0]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "bc5cef3028706c0ca037dd261b4521fc3d98c9bb23bf473a9fed83017714d48a"
+}

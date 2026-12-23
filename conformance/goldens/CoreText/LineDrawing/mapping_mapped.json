@@ -1,0 +1,28 @@
+{
+  "probe": "CoreText/LineDrawing/mapping_mapped",
+  "records": [
+    {
+      "key": "latin.all",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "latin.glyphs",
+      "kind": "value",
+      "value": [3, 36, 44, 43, 47]
+    },
+    {
+      "key": "zero.all",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "zero.glyphs",
+      "kind": "value",
+      "value": [777, 777]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "495d6ecf760a3547b8416a00a37065ec369fe4f3edf1a164f9a5aa2a28f24956"
+}

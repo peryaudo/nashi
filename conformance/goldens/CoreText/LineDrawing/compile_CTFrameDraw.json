@@ -1,0 +1,13 @@
+{
+  "probe": "CoreText/LineDrawing/compile_CTFrameDraw",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "3dcf7c46b648b7cfb2c71760f3ca9e63a96d4a546a143eac5da6d27f5ebb067f"
+}

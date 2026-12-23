@@ -1,0 +1,28 @@
+{
+  "probe": "CoreText/LineDrawing/path_scale_rotation_matrix",
+  "records": [
+    {
+      "key": "scaled.empty",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "scaled",
+      "kind": "geometry",
+      "value": [16.40625, 0.0, 88.183594, 206.396484]
+    },
+    {
+      "key": "turned.empty",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "turned",
+      "kind": "geometry",
+      "value": [-68.798828, 8.203125, 68.798828, 44.091797]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "82a5c579ae41d214a45c87b31d24c22f63fab07fe0ec9b03e5beb38bd0dabc38"
+}

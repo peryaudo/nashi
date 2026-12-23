@@ -1,0 +1,13 @@
+{
+  "probe": "CoreText/LineDrawing/compile_kCTForegroundColorAttributeName",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "88ac3a1838871bfd67ef660eda49844630e8b5bbb4dd685bd50fb9459a39d4eb"
+}

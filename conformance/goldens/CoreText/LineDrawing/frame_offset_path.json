@@ -1,0 +1,24 @@
+{
+  "probe": "CoreText/LineDrawing/frame_offset_path",
+  "records": [
+    {
+      "key": "origins",
+      "kind": "geometry",
+      "value": [
+        [0.0, 102.0]
+      ]
+    },
+    {
+      "key": "pixels",
+      "kind": "sample",
+      "value": [
+        [0.0, 0.0, 0.0, 1.0],
+        [1.0, 1.0, 1.0, 1.0],
+        [1.0, 1.0, 1.0, 1.0]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "6ba06d173ce47e3ea28224f05e5a222996c4775beeac30e7c25e44f4723e5c08"
+}

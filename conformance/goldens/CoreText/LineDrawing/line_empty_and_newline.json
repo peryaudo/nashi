@@ -1,0 +1,34 @@
+{
+  "probe": "CoreText/LineDrawing/line_empty_and_newline",
+  "records": [
+    {
+      "key": "empty.pixels",
+      "kind": "sample",
+      "value": [
+        [1.0, 1.0, 1.0, 1.0],
+        [1.0, 1.0, 1.0, 1.0]
+      ]
+    },
+    {
+      "key": "empty.position",
+      "kind": "geometry",
+      "value": [20.0, 30.0]
+    },
+    {
+      "key": "newline.pixels",
+      "kind": "sample",
+      "value": [
+        [0.0, 0.0, 0.0, 1.0],
+        [1.0, 1.0, 1.0, 1.0]
+      ]
+    },
+    {
+      "key": "newline.position",
+      "kind": "geometry",
+      "value": [55.5625, 30.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "39577948105aa5cc2a0e4719d0f300520b1fc3f61dcb749aa09247d5ee073c08"
+}

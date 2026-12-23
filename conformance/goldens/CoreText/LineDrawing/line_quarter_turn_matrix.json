@@ -1,0 +1,28 @@
+{
+  "probe": "CoreText/LineDrawing/line_quarter_turn_matrix",
+  "records": [
+    {
+      "key": "pixels",
+      "kind": "sample",
+      "value": [
+        [0.0, 0.0, 0.0, 1.0],
+        [1.0, 1.0, 1.0, 1.0],
+        [0.0, 0.0, 0.0, 1.0],
+        [1.0, 1.0, 1.0, 1.0]
+      ]
+    },
+    {
+      "key": "position",
+      "kind": "geometry",
+      "value": [221.125, 40.0]
+    },
+    {
+      "key": "matrix",
+      "kind": "geometry",
+      "value": [0.0, 1.0, -1.0, 0.0, 221.125, 40.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1d9bc1cb9da35bc3c58d2bc30a4b94fa9b0e14cc9390afb0538c0d02f018f326"
+}

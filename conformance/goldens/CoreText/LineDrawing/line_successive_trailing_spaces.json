@@ -1,0 +1,29 @@
+{
+  "probe": "CoreText/LineDrawing/line_successive_trailing_spaces",
+  "records": [
+    {
+      "key": "first",
+      "kind": "geometry",
+      "value": [116.6875, 100.0]
+    },
+    {
+      "key": "second",
+      "kind": "geometry",
+      "value": [187.875, 100.0]
+    },
+    {
+      "key": "pixels",
+      "kind": "sample",
+      "value": [
+        [1.0, 1.0, 1.0, 1.0],
+        [0.0, 0.0, 0.0, 1.0],
+        [1.0, 1.0, 1.0, 1.0],
+        [1.0, 1.0, 1.0, 1.0],
+        [0.0, 0.0, 0.0, 1.0]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e5f4b47c1437874abd80d1dc3343cd26558caeb7619cb217861ffc659986bca8"
+}

@@ -1,0 +1,18 @@
+{
+  "probe": "CoreText/LineDrawing/glyphs_fractional_position",
+  "records": [
+    {
+      "key": "pixels",
+      "kind": "sample",
+      "value": [
+        [0.0, 0.0, 0.0, 1.0],
+        [0.0, 0.0, 0.0, 1.0],
+        [1.0, 1.0, 1.0, 1.0],
+        [1.0, 1.0, 1.0, 1.0]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "0bcb59e6df444ce4c3fd95035740b2f3d88db62235e4e4818d5cabe830717622"
+}

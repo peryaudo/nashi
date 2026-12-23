@@ -1,0 +1,18 @@
+{
+  "probe": "CoreText/LineDrawing/surveyor_notebook_coordinates",
+  "records": [
+    {
+      "key": "position",
+      "kind": "geometry",
+      "value": [0.0, 0.0]
+    },
+    {
+      "key": "matrix",
+      "kind": "geometry",
+      "value": [1.0, 0.0, 0.0, 1.0, 0.0, 0.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "fe82ad78c974bc4afabc37a3bb342b6caa6cd1d995aca65dce70ae793b8042ca"
+}

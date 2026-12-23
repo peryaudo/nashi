@@ -1,0 +1,26 @@
+{
+  "probe": "CoreText/LineDrawing/glyphs_count_zero",
+  "records": [
+    {
+      "key": "pixels",
+      "kind": "sample",
+      "value": [
+        [1.0, 1.0, 1.0, 1.0],
+        [1.0, 1.0, 1.0, 1.0]
+      ]
+    },
+    {
+      "key": "matrix",
+      "kind": "geometry",
+      "value": [2.0, 0.0, 0.0, 2.0, 5.0, 7.0]
+    },
+    {
+      "key": "position",
+      "kind": "geometry",
+      "value": [5.0, 7.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a5b12ddb4f624c8a14f76ed6492cc024909c3cf899f7e1e1b0c2923a33cdee32"
+}

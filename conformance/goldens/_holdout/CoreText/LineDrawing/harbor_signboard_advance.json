@@ -1,0 +1,28 @@
+{
+  "probe": "CoreText/LineDrawing/harbor_signboard_advance",
+  "records": [
+    {
+      "key": "pixels",
+      "kind": "sample",
+      "value": [
+        [0.0, 0.0, 0.0, 1.0],
+        [0.0, 0.0, 0.0, 1.0],
+        [1.0, 1.0, 1.0, 1.0],
+        [1.0, 1.0, 1.0, 1.0]
+      ]
+    },
+    {
+      "key": "position",
+      "kind": "geometry",
+      "value": [158.75, 50.5]
+    },
+    {
+      "key": "matrix",
+      "kind": "geometry",
+      "value": [1.0, 0.0, 0.0, 1.0, 158.75, 50.5]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "45fe83a763802bf10a53b0e78aa3628ce2e601ef1f9ec0cb831c7c719656fbc8"
+}

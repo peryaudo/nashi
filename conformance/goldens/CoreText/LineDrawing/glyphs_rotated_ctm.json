@@ -1,0 +1,19 @@
+{
+  "probe": "CoreText/LineDrawing/glyphs_rotated_ctm",
+  "records": [
+    {
+      "key": "pixels",
+      "kind": "sample",
+      "value": [
+        [0.0, 0.0, 0.0, 1.0],
+        [0.0, 0.0, 0.0, 1.0],
+        [1.0, 1.0, 1.0, 1.0],
+        [1.0, 1.0, 1.0, 1.0],
+        [1.0, 1.0, 1.0, 1.0]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ec287281bd87d09355f05e896b1dede221f072d8653a32d149db70d649348436"
+}

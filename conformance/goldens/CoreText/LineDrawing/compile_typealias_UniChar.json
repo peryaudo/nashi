@@ -1,0 +1,13 @@
+{
+  "probe": "CoreText/LineDrawing/compile_typealias_UniChar",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "16643e3dda4531709cce711df4cc1e602afd858e95c41841147b89bb46bdfaef"
+}

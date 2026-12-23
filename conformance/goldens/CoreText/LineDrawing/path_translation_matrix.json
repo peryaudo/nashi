@@ -1,0 +1,18 @@
+{
+  "probe": "CoreText/LineDrawing/path_translation_matrix",
+  "records": [
+    {
+      "key": "moved.empty",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "moved",
+      "kind": "geometry",
+      "value": [19.228516, 20.0, 9.326172, 68.798828]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "510e914d4687b548638c2e47cbee65beb9ac0d9de9d9e78642990fc0589d181d"
+}

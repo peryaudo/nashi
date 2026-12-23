@@ -1,0 +1,28 @@
+{
+  "probe": "CoreText/LineDrawing/ferry_timetable_magnifier",
+  "records": [
+    {
+      "key": "pixels",
+      "kind": "sample",
+      "value": [
+        [0.0, 0.0, 0.0, 1.0],
+        [0.0, 0.0, 0.0, 1.0],
+        [1.0, 1.0, 1.0, 1.0],
+        [1.0, 1.0, 1.0, 1.0]
+      ]
+    },
+    {
+      "key": "position",
+      "kind": "geometry",
+      "value": [25.78125, 16.0]
+    },
+    {
+      "key": "matrix",
+      "kind": "geometry",
+      "value": [4.0, 0.0, 0.0, 4.0, 25.78125, 16.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "364c928b5bc3e537f8e69dc0d63ce33a22c8e93acc9984e1a4b1765e90159430"
+}

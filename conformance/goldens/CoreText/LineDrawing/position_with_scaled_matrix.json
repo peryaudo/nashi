@@ -1,0 +1,38 @@
+{
+  "probe": "CoreText/LineDrawing/position_with_scaled_matrix",
+  "records": [
+    {
+      "key": "scaled.position",
+      "kind": "geometry",
+      "value": [10.0, 10.0]
+    },
+    {
+      "key": "scaled.matrix",
+      "kind": "geometry",
+      "value": [2.0, 0.0, 0.0, 3.0, 10.0, 10.0]
+    },
+    {
+      "key": "turned.position",
+      "kind": "geometry",
+      "value": [10.0, 20.0]
+    },
+    {
+      "key": "turned.matrix",
+      "kind": "geometry",
+      "value": [0.0, 1.0, -1.0, 0.0, 10.0, 20.0]
+    },
+    {
+      "key": "translation.position",
+      "kind": "geometry",
+      "value": [5.0, 7.0]
+    },
+    {
+      "key": "translation.matrix",
+      "kind": "geometry",
+      "value": [2.0, 0.0, 0.0, 2.0, 5.0, 7.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1182d0598f1174a1bb8cb2ad6ef60169c8e39e19e98ed52f0687a57ca1b6ff3a"
+}

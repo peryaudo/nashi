@@ -1,0 +1,16 @@
+{
+  "probe": "CoreText/LineDrawing/state_restore_mode",
+  "records": [
+    {
+      "key": "pixels",
+      "kind": "sample",
+      "value": [
+        [0.0, 0.0, 0.0, 1.0],
+        [1.0, 1.0, 1.0, 1.0]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "cabc72ed0b046d5ad6ef8f9f2af56683410107949bdca301ac2a310c6bcb0839"
+}
