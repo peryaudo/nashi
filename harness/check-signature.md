@@ -61,8 +61,11 @@ check-suites: the suite ExampleTests did not pass (log /path/to/build.log)
 check-suites: the build log shows no result for the suite OtherTests; is its test target still in Package.swift? (log /path/to/build.log)
 ```
 
-The cases above give the names `ExampleTests.testFirst`, `ExampleTests`
-and `OtherTests`. A required suite also fails if it ran zero tests or
+The lines above give the names `ExampleTests.testFirst` and `OtherTests`.
+A suite diagnostic of any kind adds no name when the same command names a
+failed case of that class, by `failed test case` or an XCTest line. The
+class is the second-last dot-separated part of the case name. A suite
+without a named case counts by its own name. A required suite also fails if it ran zero tests or
 skipped them all. On a failed test run the check includes other XCTest
 classes seen starting or reporting results. The gateway's diagnostics
 and 40-line tail can repeat a name without adding a unit.

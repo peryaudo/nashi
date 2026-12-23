@@ -3216,6 +3216,27 @@ class CheckSignatureTest(unittest.TestCase):
         self.report.write_text(self.check([("tools/conform --goldens", "NO_GOLDEN Demo/One/p: stale")]))
         self.assert_units([["tools/conform --goldens", "Demo/One/p"]])
 
+    def test_a_suite_counts_only_without_a_named_case(self):
+        command = "conformance/ProbeKit/check-suites Suite"
+        missing = ("check-suites: the build log shows no result for the suite {}; is its test target still in "
+                   "Package.swift? (log /x/build.log)")
+        failed = "check-suites: the suite {} did not pass (log /x/build.log)"
+        for name, body, names in (
+                ("case line", ["check-suites: failed test case Named.testOne", failed.format("Named")],
+                 ["Named.testOne"]),
+                ("XCTest result", [failed.format("Named"), "Test Case 'Named.testOne' failed (0.1 seconds)"],
+                 ["Named.testOne"]),
+                ("module-qualified", ["check-suites: failed test case Module.Named.testOne", failed.format("Named")],
+                 ["Module.Named.testOne"]),
+                ("no result", ["x.swift:1: error: Named.testOne : failed", missing.format("Named")],
+                 ["Named.testOne"]),
+                ("no case", [failed.format("Silent"), missing.format("Gone")], ["Silent", "Gone"]),
+                ("another suite's case", ["check-suites: failed test case Named.testOne", failed.format("Silent"),
+                                          failed.format("Name")], ["Named.testOne", "Silent", "Name"])):
+            with self.subTest(name=name):
+                self.report.write_text(self.check([(command, "\n".join(body))]))
+                self.assert_units([[command, unit] for unit in names])
+
     def test_lint_lines_are_distinct_and_only_failed_commands_count(self):
         body = "license-check: first\nlicense-check: second\nlicense-check: first"
         self.report.write_text(f"$ {LINTS[0]} (exit 0)\nignored\n$ {LINTS[1]} (exit 1)\n{body}\n"
@@ -3284,8 +3305,9 @@ class CheckSignatureTest(unittest.TestCase):
             (targets, ["conform: conformance/TARGET_AREAS.txt dropped Demo/First and Demo/Last"],
              ["Demo/First", "Demo/Last"]),
             (check.SUITES, ["Test Case 'S.testA' failed (0.2 seconds)", "X: error: S.testB : reason",
-                            "check-suites: failed test case S.testC", "check-suites: the suite S did not pass"],
-             ["S.testA", "S.testB", "S.testC", "S"]),
+                            "check-suites: failed test case S.testC", "check-suites: the suite S did not pass",
+                            "check-suites: the suite T did not pass"],
+             ["S.testA", "S.testB", "S.testC", "T"]),
             ("python3 tests", ["FAIL: test_x (Tests)", "ERROR: test_y (Tests)"], ["test_x (Tests)", "test_y (Tests)"]),
             (LINTS[0], ["lint: one", "lint: two", "$ command"], ["lint: one", "lint: two", "$ command"]),
         ]
@@ -3617,10 +3639,11 @@ sys.exit(1)
         command, = [line[2:] for line in lines if line.startswith("$ " + suites + " ")]
         conform = self.command + " --area " + ITEM
         digest = "sha256:" + hashlib.sha256((ITEM + "/" + name).encode()).hexdigest()
-        expected = [[command, "Extra"], [command, "Extra.testEarly"], [conform, ITEM + "/early"], [conform, digest]]
+        expected = [[command, "Extra.testEarly"], [conform, ITEM + "/early"], [conform, digest]]
         self.assertNotIn(name, report.read_text())
         self.assertEqual(lines.count(f"FAIL: {ITEM}/{digest}"), 1)
         self.assertEqual(lines.count("check-suites: failed test case Extra.testEarly"), 1)
+        self.assertEqual(sum(line.startswith("check-suites: the suite Extra did not pass") for line in lines), 1)
         self.assertEqual(lines.count("FAIL Foundation/Demo/early"), 1)
         self.assertNotIn("discarded context", lines)
         self.assertEqual(sum(line.startswith("make check: ... earlier output omitted ...") for line in lines), 2)
@@ -3909,6 +3932,28 @@ if {trigger} and not listing.exists():
             self.assertEqual(row, dict(time_ns=row["time_ns"], item=ITEM, case=case, command=command,
                                        branch=git(self.wt, "rev-parse", "HEAD").strip(),
                                        main=git(self.root, "rev-parse", "main").strip()))
+
+    def test_origin_and_ledger_count_a_suite_only_without_a_named_case(self):
+        suites = "conformance/ProbeKit/check-suites"
+        write(self.path / suites, "#!/bin/sh\n# SPDX-License-Identifier: Apache-2.0\nexit 0\n", 0o755)
+        git(self.root, "add", "--", suites)
+        git(self.root, "commit", "-qm", "add passing suite replay")
+        command = load_check().SUITES
+        report = CheckSignatureTest.check([(command, "\n".join((
+            "check-suites: failed test case Named.testOne",
+            "check-suites: the suite Named did not pass (log /x/build.log)",
+            "check-suites: the suite Silent did not pass (log /x/build.log)")))])
+        result = self.run_reports([report])
+        self.assertEqual(result["status"], "landed", result)
+        step, = self.run_dir.glob("*.origin.json")
+        raw = step.with_name(step.name.removesuffix(".origin.json") + ".out")
+        answer = json.loads(raw.read_bytes())
+        self.assertEqual(answer["varying"], [[command, "Named.testOne"], [command, "Silent"]])
+        self.assertEqual(answer["unobserved"],
+                         [{"unit": [command, "Silent"], "reason": "failure does not identify a valid test case"}])
+        ledger = self.path / "harness/state/flaky/observations.jsonl"
+        row, = map(json.loads, ledger.read_bytes().splitlines())
+        self.assertEqual((row["command"], row["case"]), (command, "Named.testOne"))
 
     def test_protected_dispatch_test_is_observed_and_watch_detects_missing_row(self):
         script = "harness/tests/test_dispatch.py"

@@ -30,13 +30,15 @@ XCTEST = (
 )
 UNITTEST = re.compile(r"(?:FAIL|ERROR): (\w+ \([\w.]+\))(?: \(.*\))?$")
 SUITE_FAILURE = re.compile(r"check-suites: the suite (\w+) did not pass \(log .+\)$")
+CHECKED_CASE = re.compile(r"check-suites: failed test case (.+)$")
+CHECKED_SUITE = re.compile(r"check-suites: .*?the suite (\w+)")
 CASES = [
     re.compile(r"FAIL regression ([A-Za-z][A-Za-z0-9_]*/[A-Za-z0-9_][A-Za-z0-9_.-]*)$"),
     UNITTEST,
     re.compile(r"(?:FAIL|ERROR): (.+)"),                    # Python unittest
     *XCTEST,
-    re.compile(r"check-suites: failed test case (.+)$"),
-    re.compile(r"check-suites: .*?the suite (\w+)"),
+    CHECKED_CASE,
+    CHECKED_SUITE,
 ]
 LINTS = {"tools/check", "harness/adr-purpose", "tools/claudemd-check", "tools/lint-integrity", "tools/license-check", "tools/hook-test",
          "tools/readme-check", "harness/holdout-names-check", "tools/thirdparty-similarity"}
@@ -153,6 +155,8 @@ def details(command, lines, preland):
     names = set()
     areas = set()
     covered = set()
+    suites = set()
+    named_suites = set()
     for line in lines:
         if match := REDACTED_PROBE.match(line):
             covered.add(match[1])
@@ -165,10 +169,14 @@ def details(command, lines, preland):
             continue
         for pattern in (PROBE, *CASES):
             if match := pattern.match(line):
-                names.add(match[1])
+                (suites if pattern is CHECKED_SUITE else names).add(match[1])
+                if pattern is CHECKED_CASE or pattern in XCTEST:
+                    named_suites.add(match[1].split(".")[-2:][0])
                 break
         if match := AREA_FAILED.match(line):
             areas.add(match[1])
+    # A suite with a named failed case adds nothing to that case.
+    names |= suites - named_suites
     # A summary of a failed area adds nothing to the probes it already named.
     covered.update("/".join(name.split("/")[:2]) for name in names)
     return names | (areas - covered)

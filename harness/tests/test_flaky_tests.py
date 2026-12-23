@@ -138,6 +138,12 @@ class FlakyCheckTest(unittest.TestCase):
         status, report = self.report(summary, command=command)
         self.assertEqual(status, 1)
         self.assertIn(f"make check: FAILED (status 1): {command}", report.splitlines())
+        missing = ("check-suites: the build log shows no result for the suite ExampleTests; is its test target "
+                   "still in Package.swift? (log test.log)\n")
+        status, report = self.report("check-suites: failed test case ExampleTests.test_failure\n" + missing,
+                                     command=command)
+        self.assertEqual(status, 1)
+        self.assertIn(f"make check: FAILED (status 1): {command}", report.splitlines())
 
     def test_missing_or_nonregular_list_refused(self):
         self.list.unlink()

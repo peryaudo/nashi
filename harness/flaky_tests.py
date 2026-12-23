@@ -6,7 +6,7 @@ import re
 import stat
 import subprocess
 
-from check_details import details, SUITE_FAILURE
+from check_details import CHECKED_SUITE, details, SUITE_FAILURE
 
 LIST = "harness/flaky-tests.txt"
 VALIDATE = "tools/check --validate-flaky-list"
@@ -79,9 +79,11 @@ def quarantined(command, status, output, entries):
     if not listed:
         return set()
     lines = output.split("\n")
+    # Missing, empty or skipped suites still fail, whatever cases they name.
+    if any(CHECKED_SUITE.match(line) and not SUITE_FAILURE.match(line) for line in lines):
+        return set()
     cases = details(command, [line for line in lines if not SUITE_FAILURE.match(line)], False)
-    # Missing, empty or skipped suites still fail, along with failed suites
-    # that do not identify a failing case of their own.
+    # So do failed suites that do not identify a failing case of their own.
     suites = {match[1] for line in lines if (match := SUITE_FAILURE.match(line))}
     if cases <= listed and all(any(case.rsplit(".", 1)[0].split(".")[-1] == suite
                                   for case in cases) for suite in suites):
