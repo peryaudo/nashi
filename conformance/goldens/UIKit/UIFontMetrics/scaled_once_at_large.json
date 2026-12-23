@@ -1,0 +1,13 @@
+{
+  "probe": "UIKit/UIFontMetrics/scaled_once_at_large",
+  "records": [
+    {
+      "key": "pointSize",
+      "kind": "value",
+      "value": 17.0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "86b9eeb441635411af5207374664aad2f4dc3b9e618bf6edcbbcdacd92e0cad0"
+}

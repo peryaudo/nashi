@@ -1,0 +1,13 @@
+{
+  "probe": "UIKit/UIFontMetrics/scaled_once_capped_at_base_size",
+  "records": [
+    {
+      "key": "pointSize",
+      "kind": "value",
+      "value": 17.0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "9a996d35bb23bf75c5c1c77decf238379b0d4766e61eabad0dde765250357e8a"
+}
