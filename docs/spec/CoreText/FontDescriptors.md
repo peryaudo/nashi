@@ -146,7 +146,11 @@ Creation and reading back
   60000, enabled true, downloadable and downloaded false; size, matrix, variation, cascade list, baseline adjust,
   Macintosh encodings, feature settings, fixed advance and orientation stay absent
   (`copy_attribute_each_key_family`, `copy_attribute_each_key_named_japanese`). A family alone stands for its
-  regular face. The rules for the languages and the features are not established.
+  regular face. The rules for the languages and the features are not established. The languages follow from what the
+  `cmap` maps: clearing the `OS/2` Unicode and code page ranges, changing the name table's language and hiding the
+  layout tables leave the list as it is; a copy mapping only the basic Latin letters, the Russian letters or the Greek
+  block lists only languages of those, one mapping only kana lists none, and taking one letter away drops the
+  languages that write with it (`attributes_family_only`).
 - U6. A custom attribute is kept and returned, an unknown key is nil, and the descriptor of a font drops the custom
   one (`unknown_and_custom_attribute_keys`).
 - U7. The given attributes are read back (`attributes_empty_dictionary`, `attributes_family_only`,
@@ -220,7 +224,8 @@ Font data
 
 ## Unspecified: confirm with a probe
 
-- The languages and features of a face.
+- The features of a face, and for each language the code points it needs: the goldens show them only for a few
+  inputs. Nashi traps on both.
 - Whether U+2010 without U+002D brings U+2011: Nashi adds nothing. Glyph lookup of the unmapped members, which
   Nashi leaves unmapped.
 - Other metrics, glyph rectangles and outlines, a matrix and text layout of a vertically oriented font: Nashi traps.
