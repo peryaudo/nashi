@@ -1,0 +1,23 @@
+<!-- SPDX-License-Identifier: Apache-2.0 -->
+# Known gaps: UIKit/StringMeasurement
+
+What the area leaves out. The memo is `docs/spec/UIKit/StringMeasurement.md`.
+
+## Left to later areas
+
+- Paragraph styles: `NSParagraphStyle`, `NSMutableParagraphStyle`, `NSAttributedString.Key.paragraphStyle`, and with them
+  line break modes, line spacing, paragraph spacing, line height limits and alignment.
+- Drawing: `draw(at:withAttributes:)`, `draw(in:withAttributes:)` and `draw(with:options:attributes:context:)` of
+  `NSString`; `draw(at:)`, `draw(in:)` and `draw(with:options:context:)` of `NSAttributedString`. What a context holds
+  after drawing (`totalBounds`, `actualScaleFactor`) belongs there.
+- Every other attribute that changes measures, such as kerning, tracking, ligatures, baseline offset and attachments.
+
+## Not verified against the oracle
+
+- Text without `.font`, which is set in Helvetica at 12 points (https://developer.apple.com/documentation/foundation/nsattributedstring/key/font):
+  no test font is Helvetica.
+- System fonts are measured by the rules of `UIKit/UIFontTextStyles` and `UIKit/SystemFont`.
+
+## Not declared
+
+`NSStringDrawingContext.minimumTrackingAdjustment` and `actualTrackingAdjustment`: their pages name watchOS only.
