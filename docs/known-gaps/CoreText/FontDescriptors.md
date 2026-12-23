@@ -37,8 +37,7 @@ https://developer.apple.com/documentation/coretext/ctfont on 2026-12-23.
 
 ## Public probes left failing
 
-- `copy_attribute_each_key_named_japanese`: it reads `kCTFontLanguagesAttribute` and `kCTFontFeaturesAttribute`,
-  which trap. Features are a gap above. Languages are not a gap the goal allows: a face's list follows from what its
-  `cmap` maps, but the code points each language needs are in no source and only partly recorded.
-- `attributes_family_only`: it reads `kCTFontLanguagesAttribute` of real faces and edited copies, which traps until
-  those code points are known.
+- `copy_attribute_each_key_named_japanese`: it reads `kCTFontLanguagesAttribute`, also of edited copies of
+  `LiberationSans`, and `kCTFontFeaturesAttribute`, which trap. Features are a gap above. Languages are not a gap the
+  goal allows: a face's list follows from what its `cmap` maps, but the code points each language needs are in no
+  source and only partly recorded.

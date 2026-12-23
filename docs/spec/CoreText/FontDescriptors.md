@@ -150,7 +150,7 @@ Creation and reading back
   `cmap` maps: clearing the `OS/2` Unicode and code page ranges, changing the name table's language and hiding the
   layout tables leave the list as it is; a copy mapping only the basic Latin letters, the Russian letters or the Greek
   block lists only languages of those, one mapping only kana lists none, and taking one letter away drops the
-  languages that write with it (`attributes_family_only`).
+  languages that write with it (`copy_attribute_each_key_named_japanese`).
 - U6. A custom attribute is kept and returned, an unknown key is nil, and the descriptor of a font drops the custom
   one (`unknown_and_custom_attribute_keys`).
 - U7. The given attributes are read back (`attributes_empty_dictionary`, `attributes_family_only`,
@@ -291,14 +291,14 @@ The set holds at most eighty public probes, so these share a probe with a neighb
   the weight trait 0.4 or only the style `Bold`, and only the symbolic traits italic, monospace, or bold and
   monospace, by `font_from_empty_descriptor`. Each records whether the font is a
   test font, its name if so, its size and its symbolic traits; the goldens are the answer.
-- U5, the languages of a face: `attributes_family_only` reads them without reading the features, for the family
+- U5, the languages of a face: `copy_attribute_each_key_named_japanese` reads them for the family
   `Liberation Sans`, for `BIZUDGothic-Regular`, and for renamed copies of `LiberationSans-Regular` whose `cmap` is
   rebuilt, with any point on an existing glyph: ASCII only; every letter and mark of planes 0 to 2 (general category
   L or M of Unicode 15.0); the basic Latin letters, the Russian letters, the Greek letters or the kana only; the
   original set with the `OS/2` Unicode ranges, code page ranges or both cleared, with the Windows name records
   marked Japanese, or without `GSUB` and `GPOS`; and the original set less one point, for 10 points, recording the
   languages dropped and added against the unedited rebuild. A language listed twice stays twice in each record.
-  `copy_attribute_each_key_named_japanese` still reads languages and features of two faces.
+  The same probe reads the features of two faces, a named gap, so the languages are not judged apart from them.
 - U5, not probed: finding by bisection, for every listed language, the points whose removal drops it. Each step is
   a font written, registered and read, and several hundred languages over sets of thousands of points need more
   steps than one probe's second (R19) holds.
