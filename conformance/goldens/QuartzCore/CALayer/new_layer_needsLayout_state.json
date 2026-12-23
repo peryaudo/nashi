@@ -1,0 +1,23 @@
+{
+  "probe": "QuartzCore/CALayer/new_layer_needsLayout_state",
+  "records": [
+    {
+      "key": "new",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "framed",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "marked",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "0089e1ea2739ebf404dfe133c4e92ce4bd8623dbec335dda4b9674258898ff6b"
+}

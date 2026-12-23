@@ -1,0 +1,28 @@
+{
+  "probe": "QuartzCore/CALayer/view_layer_sublayer_change_layout",
+  "records": [
+    {
+      "key": "addedNeedsLayout",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "addedFlush",
+      "kind": "value",
+      "value": ["layoutSubviews"]
+    },
+    {
+      "key": "removedNeedsLayout",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "removedFlush",
+      "kind": "value",
+      "value": ["layoutSubviews"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "081509a420e3b6822413adcfa2fa51c8e6751c70c566be88cddc11c1a9c43da5"
+}

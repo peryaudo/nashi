@@ -1,0 +1,23 @@
+{
+  "probe": "QuartzCore/CALayer/frameless_layer_added_layout",
+  "records": [
+    {
+      "key": "added",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "needsLayout",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "flush",
+      "kind": "value",
+      "value": []
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a30a6ba3321b2865ab8189d8d275272b216b7ddde1fd4ec544f7625cef18e63a"
+}

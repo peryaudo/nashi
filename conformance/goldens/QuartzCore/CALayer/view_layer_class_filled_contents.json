@@ -1,0 +1,18 @@
+{
+  "probe": "QuartzCore/CALayer/view_layer_class_filled_contents",
+  "records": [
+    {
+      "key": "needsDisplay",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "hasContents",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8382a6b6fb4c6be028722e9768a845c2a75d2aae62efaebc7217ccba31745e79"
+}
