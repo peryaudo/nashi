@@ -3,6 +3,7 @@
 import CoreGraphics
 import Foundation
 internal import _FoundationICU
+internal import CNashiICULink
 internal import NashiRuntime
 internal import NashiFontBackend
 
