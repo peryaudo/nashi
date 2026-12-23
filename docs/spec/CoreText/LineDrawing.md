@@ -164,20 +164,12 @@ Later questions
   (`mode_painted_clips`).
 - U39. Neither a text matrix nor a font matrix of scale 2 scales the stroke width (`mode_line_stroke`).
 - U40. In a font stretched by (2, 1.5) a mark's offset is stretched with it. In a font sheared with c = 1 the
-  mark is drawn neither at its unsheared offset nor at the offset passed through the matrix; the three samples
-  do not say where, so a line of a rotated or sheared font with an offset glyph is not implemented. Two colors
+  mark is drawn neither at its unsheared offset nor at the offset passed through the matrix (U41 says where). Two colors
   that split a kerning pair keep the width and end position (`line_scaled_matrix`).
-
-## Asked, not yet answered
-
-The probes named record these; the goldens on hand do not hold the new records yet.
-
-- U41. Where a line places a shaper-offset mark (T with U+0304) in a font with a matrix: plain, stretched,
-  sheared by c = 1 and c = -0.5, and rotated (`line_scaled_matrix`). Sample points cannot be placed clear of
-  edges before the origin is known, so the probe records the origin itself, from the centroid of the mark's ink:
-  the line's ink less that of the T drawn alone, against the same mark drawn alone at a known position.
-  `inkRatio` near 1 says that the mark lay apart from the T and inside the bitmap; otherwise the origin of
-  that matrix is not to be used.
+- U41. A shaper offset (ox, oy) in a line of a font with `b` = 0 moves the glyph by (a ox + 2 c oy, d oy)
+  (`line_scaled_matrix`: c = 0, 1 and -0.5). The recorded origins are whole pixels, less than one pixel left of
+  and below that place, which the implementation does not round to. The rotated font's origin, the one record
+  with `b` not 0, gives no rule for `b`.
 
 ## Not probed
 
@@ -188,6 +180,10 @@ Each names what the implementation does and the inputs that would settle it.
 - The x height of a font with a matrix is not implemented (read it with the matrix (0.8, 0.6, -0.6, 0.8)).
 - A frame of a rotated or sheared font, and the frame size suggested for a font with any matrix, are not
   implemented (lay out "I\nI" with (0.8, 0.6, -0.6, 0.8), and ask the size with (2, 1.5)).
+- A line of a font with `b` not 0 and a shaper-offset glyph is not implemented (samples of the mark in fonts
+  (1, 0.25, 0, 1) and (1, -0.25, 0, 1)).
+- Glyph origins are not rounded to pixels; whether and how the simulator rounds them is not observed (the ink of
+  one glyph drawn at several fractional positions).
 - A negative glyph or character count, a non-finite position, matrix or font size, a drawing mode beyond 7, and
   an attribute value of another type are not implemented.
 

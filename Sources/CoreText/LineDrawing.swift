@@ -53,13 +53,15 @@ public func CTLineDraw(_ line: CTLine, _ context: CGContext) {
     }
     var runs: [(paint: TextPaint, commands: [(UInt8, [CGPoint])])] = []
     for glyph in font.face.shape(visible, following: line.following, member: member) {
-        // How a rotated or sheared font moves a glyph the shaper offset is not established (U40).
-        guard glyph.offset == .zero || font.isUpright else { nashiUnimplemented(member) }
+        // How a font matrix with b moves a glyph the shaper offset is not established (U41).
+        guard glyph.offset == .zero || font.matrix.b == 0 else { nashiUnimplemented(member) }
         let paint = paints[glyph.cluster]
         if runs.last?.paint != paint { runs.append((paint, [])) }
         // The text matrix shapes the glyph; the advances do not pass through it (U15).
         let move = matrix.withoutTranslation.concatenating(CGAffineTransform(
-            translationX: matrix.tx + glyph.origin.x * font.horizontalScale,
+            // The offset's height shears it sideways twice as far as c alone would (U41).
+            translationX: matrix.tx + glyph.origin.x * font.horizontalScale
+                + 2 * font.matrix.c * glyph.offset.y * font.scale,
             y: matrix.ty + glyph.origin.y * font.verticalScale))
         runs[runs.count - 1].commands += font.outline(glyph.glyph, applying: move)
     }

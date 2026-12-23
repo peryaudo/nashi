@@ -15,5 +15,7 @@
 - 2026-12-22 (impl): of fonts with a matrix, those with a or d not positive have no lines or vertical
   metrics, rotated and sheared ones no frames, and x height and suggested frame sizes are unimplemented for any
   (the memo, "Not probed").
-- 2026-12-22 (impl): `line_scaled_matrix` is left failing: its `shearedFont` line has a combining mark, whose
-  place in a sheared font the goldens do not establish (U40), so `CTLineDraw` traps there.
+- 2026-12-23 (impl): `line_scaled_matrix` is left failing. Its `mark….origin` records hold where the ink of a
+  mark lies to a fraction of a pixel, and the simulator's are whole pixels; the rounding of glyph origins is not
+  claimed or established. Its rotated-font record (`markTurned`) also traps: one matrix with `b` not 0 gives no
+  rule for it (the memo, U41 and "Not probed").
