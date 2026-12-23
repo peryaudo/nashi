@@ -58,6 +58,9 @@ Read 2026-12-19, one page at a time and more than one second apart, in their JSO
   roles. The delegate methods the app implements are the app's own declarations in the report; their entries
   belong to `UIKit/SceneLifecycle` and to the area that handles remote notifications.
 
+Later: the entries of the feedback generators moved to the area `UIKit/FeedbackGenerators` and were
+transcribed whole; see [its memo](FeedbackGenerators.md).
+
 ## Which row each entry answers
 
 | Row of the report | Entry |

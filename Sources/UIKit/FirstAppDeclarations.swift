@@ -14,40 +14,6 @@ internal import NashiRuntime
 }
 
 @MainActor
-@objc(UIFeedbackGenerator)
-open class UIFeedbackGenerator: NSObject {
-    @MainActor @preconcurrency public override init() { nashiUnimplemented("UIFeedbackGenerator.init()") }
-}
-
-@MainActor
-@objc(UIImpactFeedbackGenerator)
-open class UIImpactFeedbackGenerator: UIFeedbackGenerator {
-    @frozen public enum FeedbackStyle: RawRepresentable, Hashable, Sendable, BitwiseCopyable {
-        case light, medium, heavy, soft, rigid
-
-        public init?(rawValue: Int) { nashiUnimplemented("UIImpactFeedbackGenerator.FeedbackStyle.init(rawValue:)") }
-        public var rawValue: Int { nashiUnimplemented("UIImpactFeedbackGenerator.FeedbackStyle.rawValue") }
-    }
-
-    @MainActor @preconcurrency public init(style: FeedbackStyle) { nashiUnimplemented("UIImpactFeedbackGenerator.init(style:)") }
-    @MainActor @preconcurrency open func impactOccurred() { nashiUnimplemented("UIImpactFeedbackGenerator.impactOccurred()") }
-}
-
-@MainActor
-@objc(UINotificationFeedbackGenerator)
-open class UINotificationFeedbackGenerator: UIFeedbackGenerator {
-    @frozen public enum FeedbackType: RawRepresentable, Hashable, Sendable, BitwiseCopyable {
-        case success, warning, error
-
-        public init?(rawValue: Int) { nashiUnimplemented("UINotificationFeedbackGenerator.FeedbackType.init(rawValue:)") }
-        public var rawValue: Int { nashiUnimplemented("UINotificationFeedbackGenerator.FeedbackType.rawValue") }
-    }
-
-    @MainActor @preconcurrency public override init() { nashiUnimplemented("UINotificationFeedbackGenerator.init()") }
-    @MainActor @preconcurrency open func notificationOccurred(_ notificationType: FeedbackType) { nashiUnimplemented("UINotificationFeedbackGenerator.notificationOccurred(_:)") }
-}
-
-@MainActor
 @objc(UIOpenURLContext)
 open class UIOpenURLContext: NSObject {
     open var url: URL { nashiUnimplemented("UIOpenURLContext.url") }
