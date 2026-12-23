@@ -1,0 +1,23 @@
+{
+  "probe": "SwiftUI/SystemFont/lone_signout_capsule_sampled",
+  "records": [
+    {
+      "key": "textDarkest",
+      "kind": "sample",
+      "value": [0.0, 0.0, 0.0, 1.0]
+    },
+    {
+      "key": "nearTrailingEnd",
+      "kind": "sample",
+      "value": [0.984314, 0.984314, 1.0, 1.0]
+    },
+    {
+      "key": "farLeading",
+      "kind": "sample",
+      "value": [0.94902, 0.94902, 0.968627, 1.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "274075e4b56f2bba31d0f91ff310f7b1d18dca50cb3dc094c1d5e8fd37439716"
+}

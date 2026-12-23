@@ -1,0 +1,38 @@
+{
+  "probe": "SwiftUI/SystemFont/resting_glyph_and_capsule_points",
+  "records": [
+    {
+      "key": "fieldCount",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "imageFound",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "imageDarkest",
+      "kind": "sample",
+      "value": [0.0, 0.0, 0.0, 1.0]
+    },
+    {
+      "key": "insideTrailing",
+      "kind": "sample",
+      "value": [0.988235, 0.988235, 1.0, 1.0]
+    },
+    {
+      "key": "insideCenterRight",
+      "kind": "sample",
+      "value": [0.988235, 0.988235, 1.0, 1.0]
+    },
+    {
+      "key": "ground",
+      "kind": "sample",
+      "value": [0.94902, 0.94902, 0.968627, 1.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d2009b558450ef32759c5ed8a11c55d2042ee7de8ac518be2c1a2db3382cc1ca"
+}

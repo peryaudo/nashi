@@ -1,0 +1,23 @@
+{
+  "probe": "SwiftUI/SystemFont/resting_prompt_ink",
+  "records": [
+    {
+      "key": "fieldCount",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "labelFound",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "promptDarkest",
+      "kind": "sample",
+      "value": [0.443137, 0.443137, 0.45098, 1.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "84298e7ea8ab44bd8305f0ed0a73747af5edc69f3ee001295c6b78c93dc58b5a"
+}

@@ -1,0 +1,48 @@
+{
+  "probe": "SwiftUI/SystemFont/lone_narrow_button_points",
+  "records": [
+    {
+      "key": "at340",
+      "kind": "sample",
+      "value": [0.921569, 0.921569, 0.941176, 1.0]
+    },
+    {
+      "key": "at344",
+      "kind": "sample",
+      "value": [0.984314, 0.984314, 1.0, 1.0]
+    },
+    {
+      "key": "at348",
+      "kind": "sample",
+      "value": [0.984314, 0.984314, 1.0, 1.0]
+    },
+    {
+      "key": "at354",
+      "kind": "sample",
+      "value": [0.984314, 0.984314, 1.0, 1.0]
+    },
+    {
+      "key": "at374",
+      "kind": "sample",
+      "value": [0.984314, 0.984314, 1.0, 1.0]
+    },
+    {
+      "key": "at380",
+      "kind": "sample",
+      "value": [0.984314, 0.984314, 1.0, 1.0]
+    },
+    {
+      "key": "at384",
+      "kind": "sample",
+      "value": [0.984314, 0.984314, 1.0, 1.0]
+    },
+    {
+      "key": "at389",
+      "kind": "sample",
+      "value": [0.92549, 0.92549, 0.945098, 1.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8f846f2318a35c63d53e3bb0588d6ab2be70735baa250d745ba709fa8fcbc511"
+}
