@@ -24,4 +24,7 @@ func probe_UIKit_TextAttributes_attachment_setting_file_type(_ r: Recorder) {
     a.fileType = "public.jpeg"
     r.record("sameImage", a.image === image)
     describe_attachment_setting_file_type(r, "changed", a, png_attachment_setting_file_type)
+    let fresh = NSTextAttachment(data: png_attachment_setting_file_type, ofType: "public.png")
+    fresh.fileType = "public.jpeg"
+    describe_attachment_setting_file_type(r, "freshTyped", fresh, png_attachment_setting_file_type)
 }

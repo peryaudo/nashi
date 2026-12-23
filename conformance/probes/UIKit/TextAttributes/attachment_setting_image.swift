@@ -26,4 +26,7 @@ func probe_UIKit_TextAttributes_attachment_setting_image(_ r: Recorder) {
     describe_attachment_setting_image(r, "replaced", a, png_attachment_setting_image)
     a.image = nil
     describe_attachment_setting_image(r, "cleared", a, png_attachment_setting_image)
+    let fresh = NSTextAttachment(data: png_attachment_setting_image, ofType: "public.png")
+    fresh.image = nil
+    describe_attachment_setting_image(r, "freshUnimaged", fresh, png_attachment_setting_image)
 }

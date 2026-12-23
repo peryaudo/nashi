@@ -133,6 +133,8 @@ constant, one line each (R68).
 - U5. Setters: negative blur (stored, clamped or made absolute), NaN and infinite blur and
   offset, negative offset; `shadowColor = nil` (reads nil or the default); a non-color value
   such as a `String` or a `CGColor` (read back as the same object, converted, or dropped).
+  Also a mutable string set and then appended to: whether the same object reads back and with
+  which content (`shadow_color_string_value`).
 - U6. `copy()`: the receiver or a new object; of the same class for a subclass; whether later
   changes of the original show in the copy.
 - U7. Equality and hash of shadows: two `NSShadow()`s; each property differing alone; colors
@@ -158,6 +160,8 @@ constant, one line each (R68).
   give one object and what `fileWrapper = nil` leaves (`attachment_with_data_and_type`,
   `attachment_with_image`), and the wrapper's contents and preferred filename
   (`attachment_setting_file_wrapper`).
+  On a fresh attachment from data and a type, image never set: `fileType` set to another type
+  (`attachment_setting_file_type`) and `image = nil` (`attachment_setting_image`).
 - U13. `bounds` with negative size, negative origin, `.null`, NaN: stored as given or
   standardized.
 - U14. Equality and hash of attachments made from the same data or image: by identity or by
@@ -201,6 +205,8 @@ Probe names are in `conformance/probes/UIKit/TextAttributes/`.
   the blur must not be negative. A color reads back as the same object, nil reads nil, and a
   string is kept: `shadow_negative_values`, `shadow_nonfinite_values`, `shadow_set_values`,
   `shadow_color_set_to_nil`, `shadow_color_string_value`, `shadow_color_gray_and_extended`.
+  The setter sends the value `copyWithZone:` (see "Ended the process"); what a mutable string
+  reads back after it is appended to is recorded in `shadow_color_string_value`.
 - U6. `copy()` is a new object of the receiver's class with the same offset, blur and color
   object; a subclass's own properties are not copied: `shadow_copy_of_shadow`,
   `shadow_copy_of_subclass`.
