@@ -360,9 +360,99 @@
       "key": "softKana.hits",
       "kind": "value",
       "value": [0, 0, 0, 0, 0, 2, 2, 2, 2, 2, 2, 2, 2, 3, 3, 3, 3]
+    },
+    {
+      "key": "doubleStart.metrics",
+      "kind": "geometry",
+      "value": [14.484375, 3.390625, 0.523438]
+    },
+    {
+      "key": "doubleStart.glyphs",
+      "kind": "value",
+      "value": 3
+    },
+    {
+      "key": "doubleStart.measure",
+      "kind": "text",
+      "value": {
+        "height": 18.398438,
+        "lines": [
+          {
+            "height": 18.398438,
+            "range": [0, 4],
+            "width": 17.796875
+          }
+        ],
+        "width": 17.796875
+      }
+    },
+    {
+      "key": "doubleStart.hits",
+      "kind": "value",
+      "value": [0, 0, 0, 0, 0, 0, 0, 0, 0, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4]
+    },
+    {
+      "key": "softAlone.metrics",
+      "kind": "geometry",
+      "value": [14.484375, 3.390625, 0.523438]
+    },
+    {
+      "key": "softAlone.glyphs",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "softAlone.measure",
+      "kind": "text",
+      "value": {
+        "height": 18.398438,
+        "lines": [
+          {
+            "height": 18.398438,
+            "range": [0, 1],
+            "width": 0.0
+          }
+        ],
+        "width": 0.0
+      }
+    },
+    {
+      "key": "softAlone.hits",
+      "kind": "value",
+      "value": [0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1]
+    },
+    {
+      "key": "softPair.metrics",
+      "kind": "geometry",
+      "value": [14.484375, 3.390625, 0.523438]
+    },
+    {
+      "key": "softPair.glyphs",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "softPair.measure",
+      "kind": "text",
+      "value": {
+        "height": 18.398438,
+        "lines": [
+          {
+            "height": 18.398438,
+            "range": [0, 3],
+            "width": 20.15625
+          }
+        ],
+        "width": 20.15625
+      }
+    },
+    {
+      "key": "softPair.hits",
+      "kind": "value",
+      "value": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3]
     }
   ],
   "schema": 1,
   "screenshots": [],
-  "source_sha256": "27c3ab467f97dd9cc22fbe151ce8838063fbfe2327fd16db0ee85fd39a255516"
+  "source_sha256": "d2ad4813f80b2ad723611adcfc387491366a3d7a26869c3b78c9028d25644483"
 }

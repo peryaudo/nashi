@@ -550,9 +550,139 @@
       "key": "softKana.at3",
       "kind": "geometry",
       "value": [40.0, 40.0]
+    },
+    {
+      "key": "doubleStart.metrics",
+      "kind": "geometry",
+      "value": [14.484375, 3.390625, 0.523438]
+    },
+    {
+      "key": "doubleStart.glyphs",
+      "kind": "value",
+      "value": 3
+    },
+    {
+      "key": "doubleStart.measure",
+      "kind": "text",
+      "value": {
+        "height": 18.398438,
+        "lines": [
+          {
+            "height": 18.398438,
+            "range": [0, 4],
+            "width": 17.796875
+          }
+        ],
+        "width": 17.796875
+      }
+    },
+    {
+      "key": "doubleStart.at0",
+      "kind": "geometry",
+      "value": [0.0, 0.0]
+    },
+    {
+      "key": "doubleStart.at1",
+      "kind": "geometry",
+      "value": [0.0, 0.0]
+    },
+    {
+      "key": "doubleStart.at2",
+      "kind": "geometry",
+      "value": [0.0, 0.0]
+    },
+    {
+      "key": "doubleStart.at3",
+      "kind": "geometry",
+      "value": [8.898438, 8.898438]
+    },
+    {
+      "key": "doubleStart.at4",
+      "kind": "geometry",
+      "value": [17.796875, 17.796875]
+    },
+    {
+      "key": "softAlone.metrics",
+      "kind": "geometry",
+      "value": [14.484375, 3.390625, 0.523438]
+    },
+    {
+      "key": "softAlone.glyphs",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "softAlone.measure",
+      "kind": "text",
+      "value": {
+        "height": 18.398438,
+        "lines": [
+          {
+            "height": 18.398438,
+            "range": [0, 1],
+            "width": 0.0
+          }
+        ],
+        "width": 0.0
+      }
+    },
+    {
+      "key": "softAlone.at0",
+      "kind": "geometry",
+      "value": [0.0, 0.0]
+    },
+    {
+      "key": "softAlone.at1",
+      "kind": "geometry",
+      "value": [0.0, 0.0]
+    },
+    {
+      "key": "softPair.metrics",
+      "kind": "geometry",
+      "value": [14.484375, 3.390625, 0.523438]
+    },
+    {
+      "key": "softPair.glyphs",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "softPair.measure",
+      "kind": "text",
+      "value": {
+        "height": 18.398438,
+        "lines": [
+          {
+            "height": 18.398438,
+            "range": [0, 3],
+            "width": 20.15625
+          }
+        ],
+        "width": 20.15625
+      }
+    },
+    {
+      "key": "softPair.at0",
+      "kind": "geometry",
+      "value": [0.0, 0.0]
+    },
+    {
+      "key": "softPair.at1",
+      "kind": "geometry",
+      "value": [10.078125, 10.078125]
+    },
+    {
+      "key": "softPair.at2",
+      "kind": "geometry",
+      "value": [10.078125, 10.078125]
+    },
+    {
+      "key": "softPair.at3",
+      "kind": "geometry",
+      "value": [20.15625, 20.15625]
     }
   ],
   "schema": 1,
   "screenshots": [],
-  "source_sha256": "1d8957ac8f526b9e5025200b90ae3b4f1a9dffd694d4178b5156f343b3746c68"
+  "source_sha256": "e38309b6ea3e17c955bfdea762a896b6010b84891d84edac69fe5e47871b468b"
 }
