@@ -229,7 +229,8 @@ open class UIView: UIResponder, @preconcurrency NSCoding {
                 retainedSafeAreaFrame = nil
                 let sizeChanged = previous.size != layer.bounds.size
                 retainSafeAreaInsets(viewportSizeChanged: sizeChanged)
-                if !(sizeChanged && backingLayer.nashiIsLayingOut) { setNeedsLayout() }
+                // view_layout_moving_origin_repeat, view_layout_resizing_bounds_repeat.
+                if !backingLayer.nashiIsLayingOut { setNeedsLayout() }
             }
         }
     }
@@ -756,6 +757,8 @@ open class UIView: UIResponder, @preconcurrency NSCoding {
         }
         return true
     }
+    // SwiftUI's views ask for their next layout while they render; it waits for the next turn.
+    fileprivate var nashiLaysOutPerTurn: Bool { String(reflecting: type(of: self)).hasPrefix("SwiftUI.") }
     private func applyLayerOpacity() {
         // DrawRect Q5: a translucent background makes a drawing view's layer nonopaque.
         let background = nashiDrawsContent ? layer.backgroundColor : nil
@@ -1383,13 +1386,17 @@ extension UIView {
         return nashiDrawsContent && layer.needsDisplay() || subviews.contains { $0.hasPendingDrawing }
     }
     // Preorder with the frontmost sibling first, for layout as for drawing (DrawRect Q16).
-    fileprivate static func layOutCommitted(_ layer: CALayer) {
-        if let view = layer.backingView as? UIView {
+    fileprivate static func layOutCommitted(_ layer: CALayer, repeating: Bool = false) {
+        if let view = layer.backingView as? UIView, !(repeating && view.nashiLaysOutPerTurn) {
             view.layoutOwnViewIfNeeded()
-        } else {
+        } else if layer.backingView == nil {
             layer.nashiCommitLayout()
         }
-        for child in (layer.sublayers ?? []).reversed() { layOutCommitted(child) }
+        for child in (layer.sublayers ?? []).reversed() { layOutCommitted(child, repeating: repeating) }
+    }
+    fileprivate static func hasUncommittedLayout(_ layer: CALayer) -> Bool {
+        layer.nashiNeedsLayout && (layer.backingView as? UIView)?.nashiLaysOutPerTurn != true
+            || (layer.sublayers ?? []).contains(where: hasUncommittedLayout)
     }
     fileprivate static func displayCommitted(_ layer: CALayer) {
         if let view = layer.backingView as? UIView {
@@ -1443,7 +1450,10 @@ open class UIWindow: UIView {
         layOutPendingAppearances()
         for window in shownWindows.compactMap(\.window) where !window.isHidden {
             if !window.retainedRootAppearances.isEmpty { window.layoutIfNeeded() }
+            // A mark made while laying out is carried out before anything is drawn
+            // (layout_marking_itself_repeat, view_layout_marking_view_repeat).
             layOutCommitted(window.layer)
+            while hasUncommittedLayout(window.layer) { layOutCommitted(window.layer, repeating: true) }
             displayCommitted(window.layer)
         }
     }

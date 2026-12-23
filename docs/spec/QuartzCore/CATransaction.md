@@ -195,23 +195,21 @@ Probe names are under `QuartzCore/CATransaction/`.
   `view_layout_adding_sublayer_repeat`, `view_layout_resizing_bounds_repeat`).
 - A new bounds size set on a view's layer, not through the view, marks the view, which lays out once at the
   next flush (U18: `QuartzCore/CALayer/view_layer_bounds_set_directly`).
-
-## Awaiting an oracle answer
-
-The statements about the target say what these probes are to check; none is a fact about the simulator. All
-probes are under `QuartzCore/CALayer/`.
-
-- U18. Whether `setNeedsLayout()` called during a layer's or view's own layout marks it again
-  (`layout_marking_itself_repeat`, `view_layout_marking_layer_repeat`, `view_layout_marking_view_repeat`), and
-  whether a view's layout that changes only its bounds origin does (`view_layout_moving_origin_repeat`); the
-  target marks it again in each.
+- A `setNeedsLayout()` that a layer's or view's own layout makes, on the layer or on the view, is carried out in
+  the same flush, which lays it out twice and leaves no mark (U18:
+  `QuartzCore/CALayer/layout_marking_itself_repeat`, `view_layout_marking_layer_repeat`,
+  `view_layout_marking_view_repeat`).
+- A view's layout that changes only its bounds origin does not mark it (U18:
+  `QuartzCore/CALayer/view_layout_moving_origin_repeat`).
 
 ## Not probed
 
-- `setNeedsLayout()` that a layer's own `layoutSublayers()` (or a view's own `layoutSubviews()`) calls: the
-  target marks the layer again; inputs would be that call, two flushes and the log.
-- A view's own `layoutSubviews()` that changes only its bounds origin: the target marks the view again; inputs
-  would be that change, two flushes and the log.
+- A layout that marks itself on every call, or two layouts that keep marking each other: the target repeats the
+  layout of a shown window until nothing is marked, so it does not return; inputs would be a `layoutSubviews()`
+  that calls `setNeedsLayout()` on its first ten calls, and the count after each of two flushes.
+- A `setNeedsLayout()` that a view of SwiftUI's own receives during a commit: the target lays it out again on
+  the next turn of the run loop, not in the same flush; inputs would be a hosted view whose rendering changes
+  its own state, and the layout calls of its hosting view after one flush.
 - A change of only the bounds origin (the target marks nothing) and a reorder of sublayers (the target marks
   the parent).
 - The pixels a marked standalone layer of the class `CALayer` holds after a display: the target's are blank.

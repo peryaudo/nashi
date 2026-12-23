@@ -522,7 +522,9 @@ open class CALayer: NSObject, NSSecureCoding {
         display()
     }
     open func layoutIfNeeded() { nashiUnimplemented("CALayer.layoutIfNeeded()") }
-    open func needsLayout() -> Bool {
+    open func needsLayout() -> Bool { nashiNeedsLayout }
+    /// The mark itself, which no override changes.
+    package var nashiNeedsLayout: Bool {
         (backingView as? NashiLayerViewDrawing)?.nashiViewNeedsLayout ?? layoutPending
     }
     open func preferredFrameSize() -> CGSize { nashiUnimplemented("CALayer.preferredFrameSize()") }
