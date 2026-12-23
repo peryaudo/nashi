@@ -146,9 +146,8 @@ UIKit and QuartzCore declarations. The probes are retained in the area.
 - `UIInteraction`: `compile_UIView_addInteraction`, `compile_UIView_removeInteraction`, `compile_UIView_interactions`.
 - `UIMotionEffect`: `compile_UIView_addMotionEffect`, `compile_UIView_removeMotionEffect`, `compile_UIView_motionEffects`.
 - `UICornerConfiguration`, `UIRectCorner`: `compile_UIView_cornerConfiguration`, `compile_UIView_effectiveRadius_corner`.
-- `UISemanticContentAttribute` and `UIUserInterfaceLayoutDirection`: `compile_UIView_semanticContentAttribute`,
-  `compile_UIView_effectiveUserInterfaceLayoutDirection`, `compile_UIView_userInterfaceLayoutDirection_for`,
-  `compile_UIView_userInterfaceLayoutDirection_for_relativeTo`.
+- `UIUserInterfaceLayoutDirection`: `compile_UIView_effectiveUserInterfaceLayoutDirection`,
+  `compile_UIView_userInterfaceLayoutDirection_for`, `compile_UIView_userInterfaceLayoutDirection_for_relativeTo`.
 - `UIViewPrintFormatter`: `compile_UIView_draw_for`, `compile_UIView_viewPrintFormatter`.
 - `UIFocusEffect` and `UIFocusGroupPriority`: `compile_UIView_focusEffect`, `compile_UIView_focusGroupPriority`.
 - `UIHoverStyle`: `compile_UIView_hoverStyle`.

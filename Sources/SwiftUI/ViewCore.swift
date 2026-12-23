@@ -1933,6 +1933,7 @@ private final class UnresolvedBlurLayer: CALayer {
         super.init(frame: UIScreen.main.bounds)
         backgroundColor = .systemBackground
         engine.host = self
+        nashiKeepDirection(self)
         nashiObserveStyle(self) { [weak engine] in
             engine?.changePending = true
             engine?.invalidate()
@@ -5104,6 +5105,10 @@ extension NavigationView: LayoutView {
 @_silgen_name("_NashiAccessibilityClientArrived")
 @MainActor
 private func nashiAccessibilityClientArrived() -> Bool
+
+@_silgen_name("_NashiKeepDirection")
+@MainActor
+private func nashiKeepDirection(_ view: UIView)
 
 @_silgen_name("_NashiHasDarkStyle")
 @MainActor

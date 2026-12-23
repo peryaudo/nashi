@@ -37353,6 +37353,218 @@
       "url": "https://developer.apple.com/documentation/uikit/uicolor/setstroke()",
       "area": "UIKit/UIColor",
       "compileProbe": "UIKit/UIGraphicsImageRenderer/stack_stroke_colors"
+    },
+    {
+      "name": "UISemanticContentAttribute",
+      "kind": "enum",
+      "declaration": "enum UISemanticContentAttribute",
+      "availability": {
+        "iOS": "9.0",
+        "iPadOS": "9.0",
+        "macCatalyst": "13.1",
+        "tvOS": "9.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uisemanticcontentattribute",
+      "area": "UIKit/UISemanticContentAttribute",
+      "membersTranscribed": true
+    },
+    {
+      "name": "UISemanticContentAttribute:BitwiseCopyable",
+      "kind": "conformance",
+      "declaration": "extension UISemanticContentAttribute : BitwiseCopyable",
+      "availability": {
+        "iOS": "9.0",
+        "iPadOS": "9.0",
+        "macCatalyst": "13.1",
+        "tvOS": "9.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uisemanticcontentattribute",
+      "area": "UIKit/UISemanticContentAttribute"
+    },
+    {
+      "name": "UISemanticContentAttribute:Equatable",
+      "kind": "conformance",
+      "declaration": "extension UISemanticContentAttribute : Equatable",
+      "availability": {
+        "iOS": "9.0",
+        "iPadOS": "9.0",
+        "macCatalyst": "13.1",
+        "tvOS": "9.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uisemanticcontentattribute",
+      "area": "UIKit/UISemanticContentAttribute"
+    },
+    {
+      "name": "UISemanticContentAttribute:Hashable",
+      "kind": "conformance",
+      "declaration": "extension UISemanticContentAttribute : Hashable",
+      "availability": {
+        "iOS": "9.0",
+        "iPadOS": "9.0",
+        "macCatalyst": "13.1",
+        "tvOS": "9.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uisemanticcontentattribute",
+      "area": "UIKit/UISemanticContentAttribute"
+    },
+    {
+      "name": "UISemanticContentAttribute:RawRepresentable",
+      "kind": "conformance",
+      "declaration": "extension UISemanticContentAttribute : RawRepresentable",
+      "availability": {
+        "iOS": "9.0",
+        "iPadOS": "9.0",
+        "macCatalyst": "13.1",
+        "tvOS": "9.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uisemanticcontentattribute",
+      "area": "UIKit/UISemanticContentAttribute"
+    },
+    {
+      "name": "UISemanticContentAttribute:Sendable",
+      "kind": "conformance",
+      "declaration": "extension UISemanticContentAttribute : Sendable",
+      "availability": {
+        "iOS": "9.0",
+        "iPadOS": "9.0",
+        "macCatalyst": "13.1",
+        "tvOS": "9.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uisemanticcontentattribute",
+      "area": "UIKit/UISemanticContentAttribute"
+    },
+    {
+      "name": "UISemanticContentAttribute:SendableMetatype",
+      "kind": "conformance",
+      "declaration": "extension UISemanticContentAttribute : SendableMetatype",
+      "availability": {
+        "iOS": "9.0",
+        "iPadOS": "9.0",
+        "macCatalyst": "13.1",
+        "tvOS": "9.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uisemanticcontentattribute",
+      "area": "UIKit/UISemanticContentAttribute"
+    },
+    {
+      "name": "UISemanticContentAttribute.unspecified",
+      "kind": "case",
+      "declaration": "case unspecified",
+      "availability": {
+        "iOS": "9.0",
+        "iPadOS": "9.0",
+        "macCatalyst": "13.1",
+        "tvOS": "9.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uisemanticcontentattribute/unspecified",
+      "area": "UIKit/UISemanticContentAttribute"
+    },
+    {
+      "name": "UISemanticContentAttribute.playback",
+      "kind": "case",
+      "declaration": "case playback",
+      "availability": {
+        "iOS": "9.0",
+        "iPadOS": "9.0",
+        "macCatalyst": "13.1",
+        "tvOS": "9.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uisemanticcontentattribute/playback",
+      "area": "UIKit/UISemanticContentAttribute"
+    },
+    {
+      "name": "UISemanticContentAttribute.spatial",
+      "kind": "case",
+      "declaration": "case spatial",
+      "availability": {
+        "iOS": "9.0",
+        "iPadOS": "9.0",
+        "macCatalyst": "13.1",
+        "tvOS": "9.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uisemanticcontentattribute/spatial",
+      "area": "UIKit/UISemanticContentAttribute"
+    },
+    {
+      "name": "UISemanticContentAttribute.forceLeftToRight",
+      "kind": "case",
+      "declaration": "case forceLeftToRight",
+      "availability": {
+        "iOS": "9.0",
+        "iPadOS": "9.0",
+        "macCatalyst": "13.1",
+        "tvOS": "9.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uisemanticcontentattribute/forcelefttoright",
+      "area": "UIKit/UISemanticContentAttribute"
+    },
+    {
+      "name": "UISemanticContentAttribute.forceRightToLeft",
+      "kind": "case",
+      "declaration": "case forceRightToLeft",
+      "availability": {
+        "iOS": "9.0",
+        "iPadOS": "9.0",
+        "macCatalyst": "13.1",
+        "tvOS": "9.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uisemanticcontentattribute/forcerighttoleft",
+      "area": "UIKit/UISemanticContentAttribute"
+    },
+    {
+      "name": "UISemanticContentAttribute.init(rawValue:)",
+      "kind": "init",
+      "declaration": "init?(rawValue: Int)",
+      "availability": {
+        "iOS": "9.0",
+        "iPadOS": "9.0",
+        "macCatalyst": "13.1",
+        "tvOS": "9.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uisemanticcontentattribute/init(rawvalue:)",
+      "area": "UIKit/UISemanticContentAttribute"
+    },
+    {
+      "name": "UISemanticContentAttribute.rawValue",
+      "kind": "property",
+      "declaration": "var rawValue: Int { get }",
+      "requirementOf": "RawRepresentable",
+      "availability": {
+        "iOS": "9.0",
+        "iPadOS": "9.0",
+        "macCatalyst": "13.1",
+        "tvOS": "9.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swift/rawrepresentable/rawvalue-swift.property",
+      "area": "UIKit/UISemanticContentAttribute"
     }
   ]
 }

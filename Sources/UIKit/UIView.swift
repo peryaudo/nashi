@@ -1053,6 +1053,18 @@ open class UIView: UIResponder, @preconcurrency NSCoding {
         }
     }
     private var ownUserInterfaceStyle = UIUserInterfaceStyle.unspecified
+    // docs/spec/SwiftUI/ViewCore.md, M3. Nothing here mirrors a view's own content.
+    open var semanticContentAttribute: UISemanticContentAttribute {
+        get { ownSemanticContentAttribute }
+        set {
+            guard newValue != .forceRightToLeft || keepsDirectionUnderRightToLeft else {
+                nashiUnimplemented("UIView.semanticContentAttribute")
+            }
+            ownSemanticContentAttribute = newValue
+        }
+    }
+    private var ownSemanticContentAttribute = UISemanticContentAttribute.unspecified
+    internal var keepsDirectionUnderRightToLeft = false
     // The nearest override above, else the screen's light style.
     internal var effectiveUserInterfaceStyle: UIUserInterfaceStyle {
         ownUserInterfaceStyle != .unspecified ? ownUserInterfaceStyle : superview?.effectiveUserInterfaceStyle ?? .light
@@ -2108,6 +2120,11 @@ internal func nashiHasDarkStyle(_ view: UIView) -> Bool { view.effectiveUserInte
 @usableFromInline
 @MainActor
 internal func nashiObserveStyle(_ view: UIView, _ handler: @escaping () -> Void) { view.userInterfaceStyleHandler = handler }
+
+@_silgen_name("_NashiKeepDirection")
+@usableFromInline
+@MainActor
+internal func nashiKeepDirection(_ view: UIView) { view.keepsDirectionUnderRightToLeft = true }
 
 // The keyboard's frame in the screen's coordinates, for SwiftUI's safe area. Its height
 // was observed on the 402 by 874 point screen only.

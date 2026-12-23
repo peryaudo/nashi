@@ -14,10 +14,9 @@ The public ViewCore goldens now record the observations below. Documented behavi
 What must match is the behavior of views whose updates come to rest: composition, identity, environment, state and bindings with the
 re-evaluation of `body`, and the frames under the hosting controller.
 
-Outside the bound, and left to later work, are four subjects: feedback that does not come to rest, equality and hashing of colors, traits of the mounted
-hosting controller, and refinements of when a dynamic property that cannot change counts as changed. Their observations
-stay below as records. The probes concerned, with the oracle's and the target's results, are listed in
-[the gaps file](../../known-gaps/SwiftUI/ViewCore.md), section "Probes beyond the bound of the item". They get no further probes here.
+Feedback that does not come to rest, the traits of the mounted hosting controller and dynamic properties that cannot change
+have the rules under "Rules beyond views at rest". Equality and hashing of colors is left to later work. What is still not
+matched is listed in [the gaps file](../../known-gaps/SwiftUI/ViewCore.md).
 
 ## Sources
 
@@ -231,7 +230,7 @@ area. The [known gaps](../../known-gaps/SwiftUI/ViewCore.md#members-of-this-area
 - P6: `geometry_content_two`, `geometry_content_three` and `geometry_content_group` record all the content views in the full reader rectangle, overlaid with no internal spacing.
 - H2: `hosting_size_wrapped_group` records zero-proposal heights of 8 and 16 for a wrapped pair and beside another flexible child, and unbounded heights of 28 and 46. In `wrapped_group_member_frames`, the wrapped pair and a sibling each receive the same flexible height per leaf, with two 8-point gaps. In `group_wrapping_modifier`, a wrapper containing the content placeholder and another view allocates two equal slots; the pair inside the placeholder then divides its own slot.
 - V7, P1: `body_repeated_state_writes` records one body, one attempted write and delivery of the original value across the sampled turns. `preference_repeated_state_writes` records 51 body evaluations and deliveries during the first layout before its 50-write limit stops further feedback. `preference_feedback_three_hundred` records all 301 evaluations and deliveries in the first layout, with no changes during the subsequent turns. These observations establish a lower bound only. The target retains a synchronous feedback work budget of 1024 passes and schedules further requested layout; the budget is a target safety limit.
-- E5: `environment_default_locale_and_traits` records an empty, non-current locale for a standalone EnvironmentValues, current locale in the hosting view, and a mounted dark scheme and an opaque black hosting background when the window's interface style is overridden. Forcing right-to-left semantics on the hosting view leaves the mounted layout direction left-to-right. UIKit's trait setup types are still undeclared on the target.
+- E5: `environment_default_locale_and_traits` records an empty, non-current locale for a standalone EnvironmentValues, current locale in the hosting view, and a mounted dark scheme and an opaque black hosting background when the window's interface style is overridden. Forcing right-to-left semantics on the hosting view leaves the mounted layout direction left-to-right. The rules are M1 to M3 below.
 - V8: `child_reordered_padded_payloads` records the fields of four Equatable structures of a Bool and a String, two of them with a UInt16 between. With the Bool first there is
   an alignment gap between fields (String at offset 8, UInt16 at 2); with the String first (Bool at 16, or UInt16 at 16 and Bool at 18) the only padding is
   after the last field, where the size (17, 19) is below the stride (24). Children whose input has the inner gap evaluate once more at the first unrelated
@@ -241,6 +240,37 @@ area. The [known gaps](../../known-gaps/SwiftUI/ViewCore.md#members-of-this-area
   the inner gap and not for the two with trailing padding only, whether the assigned value is the reused initial value or a rebuilt one. Two further equal
   assignments evaluate nothing. Each actual change evaluates once. The State reads its assigned value at once in every step, and the evaluation
   comes at layout, not in the assignment. So the extra refresh belongs to State writes as much as to stored child inputs.
+
+### Rules beyond views at rest
+
+Feedback, where an update writes the state that causes the next update:
+
+- F1. A `body` that writes its state with the value it reads is evaluated once; one write is attempted and nothing follows
+  (`body_repeated_state_writes`).
+- F2. A preference action that changes the state behind its preference causes the next evaluation and delivery within the same
+  layout. 50 and 300 successive writes all finish before `layoutIfNeeded()` returns, and later turns add nothing
+  (`preference_repeated_state_writes`, `preference_feedback_three_hundred`). No golden shows whether or where the oracle cuts a
+  longer loop. The target's budget of 1024 passes per render is its own limit.
+
+Traits of the mounted hosting controller (`environment_default_locale_and_traits`):
+
+- M1. A bare `EnvironmentValues` has an empty locale; a mounted view reads the current one.
+- M2. A window whose interface style is overridden to dark gives the mounted view the dark scheme and the hosting view a black
+  background.
+- M3. `semanticContentAttribute = .forceRightToLeft` on the hosting view, set before mounting, leaves the layout direction
+  left-to-right. What that value does to any other view is not recorded; the target ends the process there. No cited page or
+  golden gives the raw values of `UISemanticContentAttribute`, so the type does not conform to `RawRepresentable` yet.
+
+Dynamic properties that cannot change, after mounting:
+
+- U1. A child holding a constant binding is evaluated at the first unrelated parent update and not at the next. A child holding
+  a projected binding of mounted state is not evaluated by either (`projected_binding_parent_unrelated`).
+- U2. A reader of an optional-valued key that nothing sets is evaluated once more at the first parent update and then no more,
+  whatever a sibling's override does (`environment_optional_default_only`, `environment_optional_default`,
+  `environment_optional_repeated_transitions`, `environment_optional_initial_override`). A reader of a non-optional key is not
+  (`environment_nonoptional_scoped_transitions`).
+- U3. `let` fields of type `State`, `Environment` and a custom `DynamicProperty` mount and update as `var` fields do
+  (`dynamic_property_immutable_fields`).
 
 ### Answers for the ordinary cases
 
@@ -461,9 +491,12 @@ no late evaluation was recorded in these probes.
 
 ## Not probed
 
-The set of probes of this area is closed. These points are kept for `SwiftUI/ViewCoreRemainder` and, for colors, `SwiftUI/Color`.
+These points have no probe. Those on colors belong to `SwiftUI/Color`.
 
-- The synchronous preference feedback limit, if any, above 301 evaluations. Record counts immediately after layout and after later turns for longer bounded feedback sequences.
+- The synchronous preference feedback limit, if any, above 301 evaluations (F2). Record counts immediately after layout and after
+  later turns for a loop bounded far above 1024 writes.
+- The raw values of `UISemanticContentAttribute`, and `init(rawValue:)` outside them (M3).
+- `.forceRightToLeft` on a view other than the hosting view, and on the hosting view after mounting (M3).
 
 - Direct State and Environment custom Equatable payloads with reference-valued fields, and their first equal assignment followed by ignored-field changes.
   Record writes, body values and counts across repeated changes to distinguish when semantic comparison begins. Stored child inputs and arrays have separate probes above.

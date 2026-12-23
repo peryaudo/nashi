@@ -2514,6 +2514,35 @@ final class SwiftUIAppSceneTests: XCTestCase {
         }
     }
 
+    func testForcedRightToLeftIsKeptByTheHostingViewOnly() throws {
+        let build = try ModuleBuild.made()
+        let flags = try Flags.read(repository.appendingPathComponent(".build/nashi-target"))
+        let source = """
+            import UIKit
+            import SwiftUI
+            @MainActor func verify() {
+                let view = UIView(frame: .zero)
+                precondition(view.semanticContentAttribute == .unspecified)
+                view.semanticContentAttribute = .forceLeftToRight
+                precondition(view.semanticContentAttribute == .forceLeftToRight)
+                let host = UIHostingController(rootView: EmptyView())
+                host.view.semanticContentAttribute = .forceRightToLeft
+                precondition(host.view.semanticContentAttribute == .forceRightToLeft)
+                print("kept")
+                fflush(stdout)
+                view.semanticContentAttribute = .forceRightToLeft
+            }
+            MainActor.assumeIsolated { verify() }
+            """
+        let (compiled, program) = try build.compile(source, name: "semantic-content", with: flags)
+        XCTAssertTrue(compiled.silentSuccess, compiled.everything)
+        guard compiled.silentSuccess else { return }
+        let result = try execute([program.path])
+        XCTAssertTrue(result.signalled, result.everything)
+        XCTAssertTrue(result.everything.contains("kept"), result.everything)
+        XCTAssertTrue(result.everything.contains("nashi: unimplemented API reached: UIView.semanticContentAttribute (declared at "), result.everything)
+    }
+
     func testDrawHierarchyReportsUnsupportedContextAndBounds() throws {
         let build = try ModuleBuild.made()
         let flags = try Flags.read(repository.appendingPathComponent(".build/nashi-target"))

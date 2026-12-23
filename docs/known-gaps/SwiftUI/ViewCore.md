@@ -17,32 +17,24 @@ The behavior this area covers is in [the memo](../../spec/SwiftUI/ViewCore.md). 
 - Color value semantics and resolution await SwiftUI/Color, including `Color.description`, equality of `Color.red`
   with `Color(UIColor.red)` and `Color(UIColor.systemRed)`, and resolved components in light and dark appearance. Semantic red remains a flexible leaf for structural layout; equality/hash involving semantic red and actual resolution of its color layer trap until that area supplies the behavior.
 
-- Mounted trait propagation awaits UIKit's trait declarations and behavior. The target starts with light scheme, left-to-right direction, and large content size category; `environment_default_locale_and_traits` uses UIKit's undeclared UIUserInterfaceStyle and UISemanticContentAttribute for its setup.
 - `EnvironmentValues.description` is the target's own description text, rather than the simulator's text. The public description probe records nonemptiness only.
 
-## Probes beyond the bound of the item
+## Feedback, mounted traits and unchangeable dynamic properties
 
-The item covers views whose updates come to rest. The probes below go beyond that. They and their goldens stay as they are, may fail on the target, and
-get no further probes here; `SwiftUI/ViewCoreRemainder` in `BACKLOG.md` takes up the first, third and fourth subject. The target column gives the
-current public probe results on this branch (see "Public conformance").
+The rules are in the memo, section "Rules beyond views at rest", and the public probes they cite pass on the target. Not matched:
 
-| Subject | Probe in `SwiftUI/ViewCore` | Oracle records | Target gives |
-|---|---|---|---|
-| Feedback | `body_repeated_state_writes` | one evaluation, one write, delivery of 1, and no change in later turns | the same |
-| Feedback | `preference_repeated_state_writes` | 51 evaluations and deliveries within the first layout, where the probe stops at 50 writes | the same |
-| Feedback | `preference_feedback_three_hundred` | 301 evaluations and deliveries within the first layout, where the probe stops at 300 writes | the same; a longer loop is cut at 1024 passes, a target limit with no recording behind it |
-| Equality and hashing of colors | none | nothing recorded | operations that involve semantic red trap |
-| Mounted traits | `environment_default_locale_and_traits` | bare locale empty and not current; mounted locale current; light and left-to-right by default; dark with a black background under a dark window; still left-to-right with forced right-to-left semantics | does not compile: `UIUserInterfaceStyle`, `UISemanticContentAttribute` and their view properties are not declared |
-| Dynamic properties that cannot change | `projected_binding_parent_unrelated` | children holding a constant binding are evaluated at the first unrelated parent update, not at the next | the same |
-| Dynamic properties that cannot change | `environment_optional_default_only`, `environment_optional_default`, `environment_optional_repeated_transitions`, `environment_optional_initial_override` | a reader of an optional key nobody sets is evaluated once more at the first parent update, then no more | the same |
-| Dynamic properties that cannot change | `dynamic_property_immutable_fields` | `let` fields of type `State`, `Environment` and a custom dynamic property mount and update like `var` fields | the same |
-
-Not known, for that later work: after how many passes the oracle ends a feedback loop, if it does, and by which rule an unchangeable dynamic property counts
-as changed once.
+- After how many passes the oracle ends a feedback loop, if it does. The longest recorded loop has 300 writes. The target cuts
+  one render at 1024 passes and schedules the rest, which no recording backs.
+- The raw values of `UISemanticContentAttribute`: the type does not conform to `RawRepresentable`.
+- `UIView.semanticContentAttribute = .forceRightToLeft` ends the process on every view but the hosting view, since nothing
+  mirrors a view's content.
+- By which rule the oracle counts an unchangeable dynamic property as changed once is not known beyond the recorded cases
+  (U1 and U2 of the memo).
+- Operations that involve semantic red trap; no probe records equality or hashing of colors.
 
 ## Open points that need a further probe
 
-The set of probes is closed, so these stay open for `SwiftUI/ViewCoreRemainder`. The inputs that would settle them are in the memo, section "Not probed".
+The inputs that would settle them are in the memo, section "Not probed".
 
 - Whether the one extra evaluation at the first equal update, recorded for a Bool followed by a String as child input and as State
   (`child_reordered_padded_payloads`, `state_reordered_padded_payloads`), comes from the inner alignment gap alone, and whether an environment value shows it.
@@ -95,8 +87,4 @@ conformances declared here. Those lists predate this area and have not been judg
 
 ## Public conformance
 
-The target run after the API documentation ownership change reported 234/235 PASS for SwiftUI/ViewCore, including
-`child_reordered_padded_payloads` and `state_reordered_padded_payloads`. The build and `tools/api-docs-check --check` also passed.
-The only public probe that failed,
-`environment_default_locale_and_traits`, has a build error for the missing UIKit property
-`UIView.semanticContentAttribute`. It awaits the corresponding UIKit trait APIs and lies outside this item's goal.
+All 235 public probes of SwiftUI/ViewCore pass on the target.
