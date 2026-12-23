@@ -3417,6 +3417,145 @@ final class SwiftUIAppSceneTests: XCTestCase {
         XCTAssertTrue(ended.silentSuccess, ended.everything)
     }
 
+    // The mark's color, box and vertical place are Nashi's own until probes record them.
+    func testListRowLinksDrawADisclosureChevronInTheirReservedSpace() throws {
+        let build = try ModuleBuild.made()
+        var flags = try Flags.read(repository.appendingPathComponent(".build/nashi-target"))
+        flags.swiftc_flags += ["-package-name", "NashiUI"]
+        let source = #"""
+            import SwiftUI
+            import UIKit
+            import CoreGraphics
+            import Foundation
+            final class Journal: @unchecked Sendable {
+                var frames = [Int: CGRect]()
+                var filter: (() -> Void)?
+                var pop: (() -> Void)?
+            }
+            struct Marked: View {
+                let journal: Journal
+                let id: Int
+                var body: some View {
+                    SwiftUI.Color.clear.frame(height: 40).background {
+                        GeometryReader { proxy in
+                            let _ = journal.frames[id] = proxy.frame(in: .global)
+                            SwiftUI.Color.clear
+                        }
+                    }
+                }
+            }
+            struct Root: View {
+                let journal: Journal
+                @State private var links = [1, 2, 3]
+                @State private var path = NavigationPath()
+                var body: some View {
+                    journal.filter = { links = [3] }
+                    journal.pop = { path.removeLast() }
+                    return NavigationStack(path: $path) {
+                        List {
+                            Marked(journal: journal, id: 0)
+                            ForEach(links, id: \.self) { id in
+                                NavigationLink(value: id) { Marked(journal: journal, id: id) }
+                            }
+                        }
+                        .navigationDestination(for: Int.self) { _ in SwiftUI.Color(UIColor.green) }
+                    }
+                }
+            }
+            @MainActor func verify(direction: LayoutDirection) {
+                UIView.setAnimationsEnabled(false)
+                let journal = Journal()
+                let host = UIHostingController(rootView: Root(journal: journal).environment(\.layoutDirection, direction))
+                let window = UIWindow(frame: UIScreen.main.bounds)
+                window.rootViewController = host
+                window.makeKeyAndVisible()
+                defer { window.isHidden = true; window.rootViewController = nil }
+                func settle() {
+                    window.layoutIfNeeded()
+                    RunLoop.main.run(until: Date(timeIntervalSinceNow: 0.5))
+                    window.layoutIfNeeded()
+                }
+                let width = Int(window.bounds.width) * 3, height = Int(window.bounds.height) * 3
+                /// The pixels darker than the card within a rect of the window, three to a point.
+                func ink(_ rect: CGRect) -> [(x: Int, y: Int)] {
+                    let context = CGContext(data: nil, width: width, height: height, bitsPerComponent: 8,
+                        bytesPerRow: width * 4, space: CGColorSpaceCreateDeviceRGB(),
+                        bitmapInfo: CGImageAlphaInfo.premultipliedLast.rawValue)!
+                    context.translateBy(x: 0, y: CGFloat(height))
+                    context.scaleBy(x: 3, y: -3)
+                    window.layer.render(in: context)
+                    var found: [(x: Int, y: Int)] = []
+                    for y in Int((rect.minY * 3).rounded(.up))..<Int(rect.maxY * 3) {
+                        for x in Int((rect.minX * 3).rounded(.up))..<Int(rect.maxX * 3)
+                        where context.data!.load(fromByteOffset: (y * width + x) * 4, as: UInt8.self) < 240 {
+                            found.append((x, y))
+                        }
+                    }
+                    return found
+                }
+                let rtl = direction == .rightToLeft
+                /// The 22 points a link reserves beside its label, clear of the separators.
+                func space(_ label: CGRect) -> CGRect {
+                    CGRect(x: rtl ? label.minX - 22 : label.maxX, y: label.minY, width: 22, height: label.height)
+                }
+                func expectChevrons(_ ids: [Int], _ stage: String) {
+                    for id in ids {
+                        let label = journal.frames[id]!, area = space(label)
+                        let mark = ink(area)
+                        precondition(!mark.isEmpty, "\(stage): no mark in row \(id)")
+                        let top = mark.map(\.y).min()!, bottom = mark.map(\.y).max()!
+                        precondition(bottom - top >= 24 && CGFloat(top) > area.minY * 3 && CGFloat(bottom) < area.maxY * 3 - 1, "\(stage): \(top)..\(bottom)")
+                        // How far the mark reaches from the leading side, per pixel row.
+                        func reach(_ row: Int) -> Int {
+                            mark.filter { abs($0.y - row) <= 1 }.map { rtl ? -$0.x : $0.x }.max()!
+                        }
+                        let middle = reach((top + bottom) / 2)
+                        precondition(middle >= reach(top + 1) + 9 && middle >= reach(bottom - 1) + 9, "\(stage): not pointing away")
+                        // Nothing of the mark leaves the reserved space towards the label.
+                        let inside = CGRect(x: rtl ? label.minX : label.maxX - 22, y: label.minY, width: 22, height: label.height)
+                        precondition(ink(inside).isEmpty, "\(stage): ink over the label of row \(id)")
+                    }
+                }
+                settle()
+                let plain = journal.frames[0]!
+                precondition(plain.width == journal.frames[1]!.width + 22)
+                let plainEnd = CGRect(x: rtl ? plain.minX : plain.maxX - 22, y: plain.minY, width: 22, height: plain.height)
+                precondition(ink(plainEnd).isEmpty, "a mark beside a row without a link")
+                expectChevrons([1, 2, 3], "resting")
+                let label = journal.frames[1]!
+                UIApplication.shared.injectTap(at: CGPoint(x: label.midX, y: label.midY), in: window)
+                settle()
+                let navigation = host.children.compactMap { $0 as? UINavigationController }.first!
+                precondition(navigation.viewControllers.count == 2)
+                journal.pop!()
+                settle()
+                precondition(navigation.viewControllers.count == 1)
+                expectChevrons([1, 2, 3], "returned-to")
+                let third = journal.frames[2]!
+                journal.filter!()
+                settle()
+                expectChevrons([3], "filtered")
+                precondition(ink(space(third)).isEmpty, "a mark left where a row was filtered away")
+            }
+            MainActor.assumeIsolated {
+                verify(direction: .leftToRight)
+                verify(direction: .rightToLeft)
+            }
+            """#
+        let (compiled, program) = try build.compile(source, name: "swiftui-link-row-disclosure", with: flags)
+        XCTAssertTrue(compiled.silentSuccess, compiled.everything)
+        guard compiled.silentSuccess else { return }
+        let fonts = program.deletingLastPathComponent().appendingPathComponent(".nashi-system-fonts")
+        try FileManager.default.createDirectory(at: fonts, withIntermediateDirectories: true)
+        for style in ["Regular", "Bold", "Italic", "BoldItalic"] {
+            let file = "LiberationSans-\(style).ttf"
+            try FileManager.default.copyItem(at: repository.appendingPathComponent("ThirdParty/liberation-fonts/" + file),
+                                             to: fonts.appendingPathComponent(file))
+        }
+        let ended = try execute([program.path])
+        XCTAssertTrue(ended.silentSuccess, ended.everything)
+    }
+
     func testDisabledHostedControlsSuppressTapActions() throws {
         let build = try ModuleBuild.made()
         var flags = try Flags.read(repository.appendingPathComponent(".build/nashi-target"))

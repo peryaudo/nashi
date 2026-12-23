@@ -23,7 +23,10 @@ https://developer.apple.com/documentation/swiftui, whose topic lists name the re
 - `Section` with a `LocalizedStringResource` as title, with table rows, and inside `Picker` or `Form`.
 - Row and section settings: `listRowInsets`, `listRowSpacing`, `listSectionSpacing`, `listSectionMargins`, `listRowBackground`, `listRowSeparator` and `listSectionSeparator` with their tints, `listItemTint`,
   `headerProminence`, `badge`, the section index, hover effects; `defaultMinListRowHeight` and `defaultMinListHeaderHeight` in the environment.
-- The look and the touch region of a `Button` or a `NavigationLink` in a row, with the disclosure indicator.
+- The look and the touch region of a `Button` or a `NavigationLink` in a row. The disclosure mark is drawn, but its color, box and vertical place are
+  Nashi's own, not verified against the oracle (List.md, "A linked row's disclosure mark").
+- Open, on the target only, cause not examined: after a tap on a value link in a row of a `List` in a `NavigationStack` without a path, an injected
+  tap on the back button did not pop the pushed view in a unit program.
 - `ScrollViewReader` and the scroll modifiers applied to a list.
 - `UICollectionView` and `UITableView`: the recorded tree shows no node of either class by its public name, and the target does not declare them. An app that casts the container to one of them does not build.
 

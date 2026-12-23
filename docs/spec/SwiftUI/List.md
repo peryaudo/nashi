@@ -358,3 +358,13 @@ Not probed, with what the target does:
 - `.primary` over a color set around it: that color. A sample point of such a text would settle it.
 - `.red` in the dark style: the dark `systemRed`. A dark sample point of red text would settle it.
 
+## A linked row's disclosure mark
+
+`NavigationStack/link_list_row` records that a link in a row reserves 22 points beside its label. The target draws in them a mark of its own,
+taken from no Apple symbol: a two-point stroked chevron in a box 8 by 14 points, at the trailing edge of the link's frame and centered on it
+vertically, pointing away from the leading edge, so mirrored from right to left. It is a layer, not a view. A row without a link has none.
+
+Not probed: the mark's color (the target takes `UIColor.tertiaryLabel` in the environment's color scheme, as Nashi's own choice), its box and
+its vertical place, in rows of several heights and in both layout directions; its color in a disabled row or for a link with a `nil` value; where
+it stands when the link is only part of a row (beside another view in an `HStack`, or two links in one row) or is a section's header. Rows of
+a `List` drawn offscreen, sampled around the trailing edge as `card_corner_row_heights` samples corners, would settle each.

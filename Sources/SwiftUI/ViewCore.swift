@@ -1766,6 +1766,32 @@ private struct SafeArea {
         colorLayers.append(layer)
     }
 
+    /// Nashi's own chevron at the trailing edge of a linked list row, pointing away from the leading edge.
+    fileprivate func drawDisclosureMark(in row: CGRect, environment: EnvironmentValues) {
+        let size = CGSize(width: 8, height: 14), line: CGFloat = 2
+        let scale = UIScreen.main.scale
+        let context = CGContext(data: nil, width: Int((size.width * scale).rounded()), height: Int((size.height * scale).rounded()),
+                                bitsPerComponent: 8, bytesPerRow: 0, space: CGColorSpaceCreateDeviceRGB(),
+                                bitmapInfo: CGImageAlphaInfo.premultipliedLast.rawValue)!
+        let rightToLeft = environment.layoutDirection == .rightToLeft
+        context.scaleBy(x: scale, y: scale)
+        if rightToLeft {
+            context.translateBy(x: size.width, y: 0)
+            context.scaleBy(x: -1, y: 1)
+        }
+        let traits = UITraitCollection(userInterfaceStyle: environment.colorScheme == .dark ? .dark : .light)
+        context.setStrokeColor(UIColor.tertiaryLabel.resolvedColor(with: traits).cgColor)
+        context.setLineWidth(line)
+        context.move(to: CGPoint(x: line / 2, y: line / 2))
+        context.addLine(to: CGPoint(x: size.width - line, y: size.height / 2))
+        context.addLine(to: CGPoint(x: line / 2, y: size.height - line / 2))
+        context.strokePath()
+        let x = rightToLeft ? row.minX : row.maxX - size.width
+        let y = ((row.midY - size.height / 2) * scale).rounded() / scale
+        drawImage(UIImage(cgImage: context.makeImage()!, scale: scale, orientation: .up),
+                  in: CGRect(origin: CGPoint(x: (x * scale).rounded() / scale, y: y), size: size))
+    }
+
     fileprivate func drawIndicator(in rect: CGRect) {
         guard !HiddenLayout.active, let host else { return }
         let destination = drawingView ?? host
@@ -4126,7 +4152,7 @@ private struct NavigationScreenIdentity: Hashable {
             context.fillPath()
         }
         guard let image = context.makeImage() else { return nil }
-        return UIImage(cgImage: image, scale: 3, orientation: .up)
+        return UIImage(cgImage: context.makeImage()!, scale: 3, orientation: .up)
     }
 }
 
@@ -4320,7 +4346,7 @@ private struct NavigationScreenIdentity: Hashable {
         context.closePath()
         context.fillPath()
         guard let image = context.makeImage() else { return nil }
-        return UIImage(cgImage: image, scale: 3, orientation: .up)
+        return UIImage(cgImage: context.makeImage()!, scale: 3, orientation: .up)
     }
 
     private static func magnifierImage(tint: UIColor) -> UIImage? {
@@ -4339,7 +4365,7 @@ private struct NavigationScreenIdentity: Hashable {
         context.closePath()
         context.fillPath()
         guard let image = context.makeImage() else { return nil }
-        return UIImage(cgImage: image, scale: 3, orientation: .up)
+        return UIImage(cgImage: context.makeImage()!, scale: 3, orientation: .up)
     }
 }
 
@@ -4638,7 +4664,9 @@ internal nonisolated struct NavigationLinkView<Label: View>: View, LayoutView {
             if labelEnvironment.isEnabled && !HiddenLayout.active {
                 engine.tapRegions.append(.init(node: ObjectIdentifier(node), rect: rect, count: 1, action: action))
             }
-            return child.render(in: frame)
+            let preferences = child.render(in: frame)
+            engine.drawDisclosureMark(in: rect, environment: environment)
+            return preferences
         }
         result.finish = { $0 }
         return result
