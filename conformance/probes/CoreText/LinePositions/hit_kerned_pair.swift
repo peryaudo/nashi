@@ -75,4 +75,29 @@ func probe_CoreText_LinePositions_hit_kerned_pair(_ r: Recorder) {
     let to = makeLine("To", lib16)
     describe(to, "to")
     hits(to, "to.hits", steps(3, 16, 0.25))
+    func around(_ line: CTLine, _ key: String, _ middle: Double) {
+        let first = ((middle * 8).rounded(.down) - 12) / 8
+        let xs = (0...24).map { first + Double($0) / 8 }
+        r.record(key + ".first", first, as: .geometry)
+        hits(line, key + ".hits", xs)
+    }
+    for width: CGFloat in [12, 22] {
+        let string = NSAttributedString(string: "AVAV", attributes: [NSAttributedString.Key(kCTFontAttributeName as String): lib16]) as CFAttributedString
+        let path = CGPath(rect: CGRect(x: 0, y: 0, width: width, height: 200), transform: nil)
+        let frame = CTFramesetterCreateFrame(CTFramesetterCreateWithAttributedString(string), CFRangeMake(0, 0), path, nil)
+        let key = "wrapped" + String(Int(width))
+        guard let line = (CTFrameGetLines(frame) as? [CTLine])?.first else {
+            r.record(key + ".available", false)
+            continue
+        }
+        describe(line, key)
+        var edges: [Double] = []
+        CTLineEnumerateCaretOffsets(line) { offset, _, _, _ in edges.append(offset) }
+        r.record(key + ".edges", edges, as: .geometry)
+        guard let end = edges.last else { continue }
+        around(line, key + ".half", end / 2)
+        if let before = edges.last(where: { $0 < end }), before > 0 {
+            around(line, key + ".lastCharacter", (before + end) / 2)
+        }
+    }
 }
