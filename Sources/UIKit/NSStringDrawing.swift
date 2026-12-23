@@ -90,7 +90,11 @@ struct TextMeasurement {
     }
 
     private static func font(in attributes: [NSAttributedString.Key: Any], member: String) -> UIFont {
-        guard attributes.count == 1, let font = attributes[.font] as? UIFont else { nashiUnimplemented(member) }
+        // These measures use the face's own advances, not what a descriptor puts in their place.
+        guard attributes.count == 1, let font = attributes[.font] as? UIFont, font.adjustment.matrix == nil,
+              font.adjustment.fixedAdvance == nil, font.adjustment.featureSettings == nil else {
+            nashiUnimplemented(member)
+        }
         return font
     }
 
