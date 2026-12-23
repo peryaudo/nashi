@@ -168,3 +168,17 @@ color but with other digits. That probe still fails on the target, at its later 
 - The bounded `kCGColorSpaceLinearSRGB` and `kCGColorSpaceLinearGray`: no golden converts to or from
   them. The target applies the rules of their extended spaces and clips to 0 to 1. A probe would
   convert components inside and outside that range both ways.
+
+## Open: the arithmetic of the power, not verified against the oracle
+
+The `Float` exp2 and log2 behind the components (memo, "The arithmetic of a conversion") are not
+established: the recorded ramps hold too few inputs to fix the polynomial or the rounding of the
+logarithm, and the item's probe set is closed. No probe records the sweeps below. Each would record
+the input and output bits of one channel for several thousand `Float` values in each of
+[1/512, 1/256), [1/16, 1/8), [1/4, 1/2) and [1/2, 1), and for every exact power of two.
+
+- From sRGB into extended sRGB. The target takes this conversion as x to the power 1, so the sweep
+  would show exp2(log2(x)) without the other steps.
+- From extended linear gray into generic gray, and from generic gray into extended linear gray, for
+  the pure power of the generic curves. The generic decoding is x / 16 below 1/32, so its power
+  shows only in the binades from 1/32 up.
