@@ -173,14 +173,9 @@ Later questions
   scale 2 (`glyphs_fractional_position`, and the marks' origins of `line_scaled_matrix`). The text position is
   not rounded.
 - U43. The answers for `b` = 0.25 and -0.25 are those of U41 (`line_scaled_matrix`).
-
-## Asked, not yet answered
-
-The probes named record these; the goldens on hand do not hold the new records yet.
-
-- U44. The rounding of U42 under a CTM flipped as an iOS view's, under a quarter turn, at negative device
-  coordinates, and through `CTFrameDraw`: the ink's origin of one glyph at fractions 0.25 and 0.75
-  (`glyphs_fractional_position`). The implementation rounds downward in the bitmap's y-up pixels.
+- U44. The rounding of U42 is downward in the bitmap's y-up pixels also under a CTM flipped as an iOS view's,
+  under a quarter turn, at negative device coordinates and through `CTFrameDraw`
+  (`glyphs_fractional_position`).
 
 ## Not probed
 
