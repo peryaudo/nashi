@@ -1814,7 +1814,7 @@ expression is compiled in Foundation to reuse the overlay's locale-aware search.
 
 - Purpose: ADR-0303's exception reaches the decoded pixels of a JPEG and no other field.
 - 2026-12-22 (implementer, `harness/jpeg-rounding`).
-- Decision: in the `value`, `color` and `sample` records that hold pixels decoded from a JPEG, bytes may differ by 2 and other numbers by 2/255. `compare.jpeg_fields` picks them by record key from a probe whose source spells a JPEG and no picture of another format, and from `ImageIO/ImageDestination/jpeg_to_png_…`, which encodes its own JPEG. The rule and the measurement are in `tools/comparator/README.md`, "Pixels of a JPEG".
+- Decision: in the `value`, `color` and `sample` records that hold pixels decoded from a JPEG, bytes may differ by 2 and other numbers by 2/255. `compare.jpeg_fields` picks them by record key from a probe whose source gives a base64 JPEG and can have no other picture or pixels, and from `ImageIO/ImageDestination/jpeg_to_png_…`, which encodes its own JPEG. The rule and the measurement are in `tools/comparator/README.md`, "Pixels of a JPEG".
 - Why 2: libjpeg-turbo alone differs from the goldens by at most 2 at full size (131 bytes of 43932 by exactly 2). Reduced decoding differs by up to 21; those cases are named in `docs/known-gaps/ImageIO/ImageSource.md` and not covered.
 - Why the source and not a list of probes: a list cannot name holdout probes outside the paths kept from implementers. The source decides for both sets alike, and a probe it cannot place is compared exactly.
 - Reversal: delete the rule and its call in `tools/comparator/judge.py`.

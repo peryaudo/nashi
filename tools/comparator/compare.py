@@ -91,25 +91,31 @@ JPEG_TRANSCODES = "ImageIO/ImageDestination/jpeg_to_png_"
 TRANSCODED_KEY = re.compile(r"frame_[0-9]+_(?:provider|drawn)")
 
 
-def byte_list(*signature):
-    spelled = (rb"(?:%d|0[xX]0*(?i:%X))" % (byte, byte) for byte in signature)
-    return rb"(?<![0-9A-Za-z_])" + rb"\s*,\s*".join(spelled) + rb"(?![0-9A-Za-z_])"
-
-
-# How a probe source spells the first bytes of a picture: a base64 string or a list of bytes.
-# A picture built from the probe's own pixels counts as one of another format.
-JPEG_DATA = re.compile(rb'"/9j/|' + byte_list(255, 216, 255))
-OTHER_PICTURE_DATA = re.compile(rb'"(?:iVBORw0KG|R0lGOD|UklGR|SUkqA|TU0AK)|\bCGImage\(\s*width:|'
-                                + b"|".join((byte_list(137, 80, 78), byte_list(71, 73, 70, 56), byte_list(82, 73, 70, 70))))
+# The one way a probe source may give a picture for its records to count: a JPEG, as base64.
+JPEG_DATA = re.compile(rb'base64Encoded\s*:\s*"/9j/')
+NUMBER = rb"(?:0[xX][0-9A-Fa-f]+|[0-9]+)"
+# Every way such a source may get another picture or other pixels. One of these anywhere in it, and
+# no field counts, since a record does not say which picture it comes from.
+OTHER_PICTURE_SOURCES = tuple(re.compile(pattern) for pattern in (
+    rb"base64Encoded\s*:(?!\s*\"/9j/)",                                # other base64 data, or a variable
+    rb'"(?:iVBORw0KG|R0lGOD|UklGR|SUkqA|TU0AK|Qk)[A-Za-z0-9+/=]{6}',    # a picture's base64 kept aside
+    NUMBER + rb"(?:\s*,\s*" + NUMBER + rb"){11}",                         # a picture or pixels as numbers
+    rb"\.\s*utf8\b",                                                     # a picture as text
+    rb"\bmakeImage\b|\bbitsPerPixel\s*:|DataProvider(?:Source)?\s*[(:]", # an image from the probe's pixels
+    rb"UIGraphics|ImageRenderer|CIImage|CIContext",
+    rb"\.\s*(?:fill|fillEllipse|fillPath|stroke|strokePath|strokeEllipse|drawPath|drawLinearGradient"
+    rb"|drawRadialGradient|clear)\s*\(",                                  # a drawing of the probe's own
+    rb"\bnamed\s*:|systemName|contentsOf|\bBundle\b",                      # a picture from elsewhere
+))
 
 
 def jpeg_fields(probe_id, source):
     """The test of a record key for "holds pixels decoded from a JPEG" in this probe, whose
-    source is `source` (bytes). A source that also carries a picture of another format has no
-    such field, since its records do not say which picture they come from."""
+    source is `source` (bytes). Only a source whose every picture is a base64 JPEG has such fields;
+    one that could hold a picture from anywhere else is compared exactly."""
     if probe_id.startswith(JPEG_TRANSCODES):
         pattern = TRANSCODED_KEY
-    elif JPEG_DATA.search(source) and not OTHER_PICTURE_DATA.search(source):
+    elif JPEG_DATA.search(source) and not any(other.search(source) for other in OTHER_PICTURE_SOURCES):
         pattern = JPEG_PIXEL_KEY
     else:
         return lambda key: False

@@ -220,12 +220,22 @@ probes (`compare.jpeg_fields`):
 
 | Probe | Record keys |
 |---|---|
-| The source spells a JPEG's first bytes (`"/9j/…`, or a list `255, 216, 255` in decimal or hex), no other format's (a PNG, GIF, WebP or TIFF string, a PNG, GIF or WebP list) and builds no picture with `CGImage(width:` | `{image,thumbnail,partial,retained,complete}_{provider,drawn}`, `frame_<n>_{provider,drawn}`, `image_rows`, `rows`, `factor_<n>_rows` |
+| The source gives a JPEG as `base64Encoded: "/9j/…` and can have no other picture or pixels (below) | `{image,thumbnail,partial,retained,complete}_{provider,drawn}`, `frame_<n>_{provider,drawn}`, `image_rows`, `rows`, `factor_<n>_rows` |
 | `ImageIO/ImageDestination/jpeg_to_png_…`, which encodes its own JPEG and records it written as a PNG | `frame_<n>_{provider,drawn}` |
 
-A probe that carries pictures of two formats has no such field: its records do not say which picture
-they come from. A probe that records JPEG pixels under another key is compared exactly until the
-key is added here.
+A record does not say which picture it comes from, so one of these anywhere in the source leaves
+the probe without such a field:
+
+- `base64Encoded:` followed by anything but a JPEG literal, or a base64 string of a PNG, GIF, WebP,
+  TIFF or BMP;
+- 12 or more numbers in a row, separated by commas (a picture or pixels as a list), or `.utf8`;
+- an image of the probe's own pixels or drawing: `makeImage`, `bitsPerPixel:`, a data provider,
+  `UIGraphics…`, `ImageRenderer`, `CIImage`, `CIContext`, or a `fill`, `stroke`, `drawPath`,
+  gradient or `clear` call;
+- a picture from elsewhere: `named:`, `systemName`, `contentsOf`, `Bundle`.
+
+So a JPEG written as a list of bytes does not count either. A probe that records JPEG pixels under
+another key, or is left out by this list, is compared exactly until the rule names its case.
 
 #### The measurement
 

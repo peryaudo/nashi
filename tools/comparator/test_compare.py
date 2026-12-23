@@ -988,7 +988,6 @@ class JpegRounding(Base):
     """Pixels decoded from a JPEG may differ by 2 steps of 255 (ADR-0303, ADR-0304)."""
 
     JPEG = b'let data = Data(base64Encoded: "/9j/4AAQSkZJRg")!'
-    LIST = b"let data = Data([\n    255,216,255,224, 0, 16])"
     PNG = b'let data = Data(base64Encoded: "iVBORw0KGgoAAAANS")!'
 
     def fields(self, source=JPEG, probe="ImageIO/ImageSource/p"):
@@ -1077,19 +1076,35 @@ class JpegRounding(Base):
         self.fails([100], [101], source=self.PNG)
 
     def test_a_source_with_two_formats_has_no_field(self):
-        for other in (self.PNG, b'"R0lGODlh"', b'"UklGRiQ"', b'"SUkqAAgA"', b'"TU0AKgAA"',
-                      b"[137, 80, 78, 71]", b"[71,73,70,56]", b"[82,73,70,70]",
-                      b"[0x89, 0x50, 0x4E, 0x47]", b"let i = CGImage(width: 4, height: 2)"):
+        for other in (self.PNG, b'let kept = "R0lGODlhAQABAA"', b'let kept = "UklGRiQAAABXRU"', b'let kept = "SUkqAAgAAAAAAA"',
+                      b'let kept = "TU0AKgAAAAgAAA"', b'Data(base64Encoded: "Qk06AAAAAAAAADYAAAAoAAAA")',
+                      b"Data(base64Encoded: other)", b"texts.compactMap(Data.init(base64Encoded:))",
+                      b"[137, 80, 78, 71, 13, 10, 26, 10, 0, 0, 0, 13]",
+                      b"[66,77,58,0,0,0,0,0,0,0,54,0]", b"[73, 73, 42, 0, 8, 0, 0, 0, 1, 0, 0, 1]",
+                      b"[0x4D, 0x4D, 0x00, 0x2A, 0, 0, 0, 8, 0, 1, 1, 0]", b'Data("P6 1 1 255 abc".utf8)'):
             self.fails([100], [101], source=self.JPEG + b"\n" + other)
 
-    def test_a_source_without_a_picture_has_no_field(self):
+    def test_a_picture_the_probe_makes_or_loads_leaves_no_field(self):
+        for other in (b"let other = context.makeImage()!",
+                      b"CGImage.init(width: 1, height: 1, bitsPerComponent: 8, bitsPerPixel: 32)",
+                      b"let other: CGImage? = .init(width: 1, height: 1, bitsPerComponent: 8, bitsPerPixel: 32)",
+                      b"CGImage(pngDataProviderSource: p, decode: nil)", b"CGDataProvider(data: d)",
+                      b"UIGraphicsImageRenderer(size: size)", b"UIGraphicsBeginImageContext(size)", b"CIImage(color: c)",
+                      b"context.fill(rect)", b"context.strokePath()", b'UIImage(named: "a")', b'UIImage(systemName: "a")',
+                      b"Data(contentsOf: url)", b"Bundle.main"):
+            self.fails([100], [101], source=self.JPEG + b"\n" + other)
+
+    def test_a_source_without_a_base64_jpeg_has_no_field(self):
         for source in (b"", b'CGImageDestinationCreateWithData(d, "public.jpeg" as CFString, 1, nil)',
-                       b"[1255, 216, 255]", b"[255, 216, 2550]"):
+                       b'let name = "/9j/4AAQ"', b"let pixels: [UInt8] = [255, 216, 255]\ncontext.makeImage()",
+                       b"let data = Data([255, 216, 255, 224])", b"[0xFF, 0xD8, 0xFF]"):
             self.fails([100], [101], source=source)
 
-    def test_a_jpeg_spelled_as_bytes_counts(self):
-        self.passes([100], [102], source=self.LIST)
-        self.passes([100], [102], source=b"[0xFF, 0xd8, 0xff, 0xe0]")
+    def test_the_way_a_jpeg_probe_observes_its_picture_keeps_the_fields(self):
+        observe = (b"let points = [(w/4, h/4), (3*w/4, h/4)]\nlet factors = [1, 2, 3, 4, 8, 16]\n"
+                   b"let c = CGContext(data: nil, width: w, height: h, bitsPerComponent: 8, bytesPerRow: w*4, space: s, bitmapInfo: i)\n"
+                   b"c.draw(image, in: CGRect(x: 0, y: 0, width: w, height: h))\nimage.dataProvider?.data")
+        self.passes([100], [102], source=self.JPEG + b"\n" + observe)
 
     def test_a_transcode_counts_its_frames_only(self):
         probe = "ImageIO/ImageDestination/jpeg_to_png_nil"

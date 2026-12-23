@@ -447,7 +447,7 @@ class JpegPixels(Case):
 
     def test_public_and_holdout_probes_are_judged_by_their_source_alike(self):
         for kind in (PUBLIC, HOLDOUT):
-            jpeg, png = 'let d = "/9j/4AAQ"\n', 'let d = "iVBORw0KGgo"\n'
+            jpeg, png = 'Data(base64Encoded: "/9j/4AAQ")\n', 'Data(base64Encoded: "iVBORw0KGgo")\n'
             self.assertEqual(self.judged("M/A/p", kind, jpeg, 102), "PASS")
             self.assertEqual(self.judged("M/A/p", kind, jpeg, 103), "FAIL")
             self.assertEqual(self.judged("M/A/p", kind, png, 101), "FAIL")
