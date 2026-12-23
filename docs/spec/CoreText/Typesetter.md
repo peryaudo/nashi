@@ -178,6 +178,16 @@ Frames in other paths
 - U37. Ranges and origins read as for a rectangle, and a frame from the visible end continues the text
   [shape_continuation_frame].
 
+## Asked again
+
+Cases added after the answers above; the oracle has not answered them.
+
+- U27: the rectangle's rule or the rows' at exactly three line steps (100 by 60): four sides back to the start
+  without a close, and `CGPath(rect:)` turned a quarter turn through a transform [shape_rect_drawn_by_hand].
+- U13, U22: a forced break directly before a hard break (LF, spaces then LF or CRLF, U+2028, and a first letter
+  that fits in a word that does not), for suggested line breaks, frames and cluster breaks
+  [linebreak_width_below_one_character, clusterbreak_narrow_widths].
+
 ## Not probed
 
 - Ranges and start indexes outside the string (D3 says the line call fails, and the Swift result is not
@@ -191,5 +201,3 @@ Frames in other paths
 - The glyph of half a surrogate pair is taken to be the font's missing glyph. A font whose missing glyph and
   U+2000B differ in width would tell: BIZ's are both 20. Positions on and drawing of such a line trap.
 - A path without finite bounds, or with more than 100,000 rows, traps.
-- A path whose four sides return to the start without a close is laid out by rows; at 100 by 60 that would tell
-  it from the rectangle's rule.

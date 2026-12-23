@@ -59,4 +59,25 @@ func probe_CoreText_Typesetter_linebreak_width_below_one_character(_ r: Recorder
     let setter = typesetter("abc def", biz)
     r.record("five", CTTypesetterSuggestLineBreak(setter, 0, 5))
     r.record("fiveLater", CTTypesetterSuggestLineBreak(setter, 4, 5))
+    // A forced break directly before a hard break, and the frame of the same width.
+    for (name, text) in [("lf", "a\nb"), ("spaceLf", "a \nb"), ("spacesCrlf", "a  \r\nb"), ("lineSeparator", "a\u{2028}b"), ("secondLetter", "ab\nc")] {
+        let broken = typesetter(text, biz)
+        let length = text.utf16.count
+        var start = 0
+        var counts: [Int] = []
+        while start < length && counts.count < 8 {
+            let count = CTTypesetterSuggestLineBreak(broken, start, name == "secondLetter" ? 15 : 5)
+            counts.append(count)
+            if count <= 0 { break }
+            start += count
+        }
+        r.record(name, counts)
+        let area = CGPath(rect: CGRect(x: 0, y: 0, width: name == "secondLetter" ? 15 : 5, height: 200), transform: nil)
+        let made = CTFramesetterCreateFrame(CTFramesetterCreateWithAttributedString(attributed(text, biz)), CFRangeMake(0, 0), area, nil)
+        guard let lines = CTFrameGetLines(made) as? [CTLine] else { r.record(name + ".cast", false); return }
+        r.record(name + ".frame", lines.map { line -> [Int] in
+            let range = CTLineGetStringRange(line)
+            return [range.location, range.length]
+        })
+    }
 }

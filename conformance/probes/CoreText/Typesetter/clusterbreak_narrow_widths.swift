@@ -60,4 +60,18 @@ func probe_CoreText_Typesetter_clusterbreak_narrow_widths(_ r: Recorder) {
     r.record("five", CTTypesetterSuggestClusterBreak(setter, 0, 5))
     r.record("zero", CTTypesetterSuggestClusterBreak(setter, 0, 0))
     r.record("negative", CTTypesetterSuggestClusterBreak(setter, 0, -50))
+    // A forced break directly before a hard break.
+    for (name, text) in [("lf", "a\nb"), ("spaceLf", "a \nb"), ("spacesCrlf", "a  \r\nb"), ("lineSeparator", "a\u{2028}b"), ("secondLetter", "ab\nc")] {
+        let broken = typesetter(text, biz)
+        let length = text.utf16.count
+        var start = 0
+        var counts: [Int] = []
+        while start < length && counts.count < 8 {
+            let count = CTTypesetterSuggestClusterBreak(broken, start, name == "secondLetter" ? 15 : 5)
+            counts.append(count)
+            if count <= 0 { break }
+            start += count
+        }
+        r.record(name, counts)
+    }
 }

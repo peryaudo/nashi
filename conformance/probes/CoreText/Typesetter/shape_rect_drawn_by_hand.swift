@@ -126,4 +126,8 @@ func probe_CoreText_Typesetter_shape_rect_drawn_by_hand(_ r: Recorder) {
     shape(polygon([(0, 0), (100, 0), (100, 60), (0, 60)]), text, "drawn60")
     // All four sides back to the start, without a close.
     shape(polygon([(10, 20), (110, 20), (110, 90), (10, 90), (10, 20)], closed: false), text, "returned")
+    shape(polygon([(0, 0), (100, 0), (100, 60), (0, 60), (0, 0)], closed: false), text, "returned60")
+    // A quarter turn through a transform, whose sides are not exactly parallel to the axes.
+    var turn = CGAffineTransform(translationX: 100, y: 0).rotated(by: CGFloat.pi / 2)
+    shape(CGPath(rect: CGRect(x: 0, y: 0, width: 60, height: 100), transform: &turn), text, "turned60")
 }
