@@ -27,6 +27,9 @@ SET_OPERATIONS = {
     "pathNormalized": 268, "pathIntersects": 253, "pathComponents": 265,
 }
 UNARY = {"pathNormalized", "pathComponents"}
+SECOND_PATH = {
+    "pathMove", "pathLine", "pathQuad", "pathCubic", "pathClose", "pathRect", "pathArc", "pathRelativeArc",
+}
 # The geometry operations of seeds 0...999, as they were before path sequences
 # were added to the cases; they stay what they were.
 GEOMETRY_SHA256 = "5a773af0482d9c584eb88ae965f8b7b0209480d7833fb3eba19954e71ab3c0df"
@@ -174,6 +177,7 @@ def verify(answers):
         yield "expected 1000 generated and executed cases"
     domain = {name: set() for name in OPERATIONS}
     path_names, path_results, element_types = set(), [], set()
+    second_names = set()
     set_cases = dict.fromkeys(SET_OPERATIONS, 0)
     set_points = {name: [] for name in SET_OPERATIONS if name != "pathIntersects"}
     meetings = set()
@@ -200,7 +204,8 @@ def verify(answers):
         if not drawing or drawing[-1] != "pathQuery" or not set(drawing) <= set(PATH_OPERATIONS):
             yield f"{case['id']}: the path sequence differs from README"
             continue
-        path_names.update(drawing + second_path)
+        path_names.update(drawing)
+        second_names.update(second_path)
         for operation in case["ops"][len(OPERATIONS):]:
             arity = 1 if operation["op"] in SET_OPERATIONS else PATH_OPERATIONS.get(operation["op"], 0)
             if len(operation["values"]) != arity:
@@ -231,6 +236,8 @@ def verify(answers):
         yield "the geometry operations of seeds 0...999 changed"
     if path_names != set(PATH_OPERATIONS):
         yield "not every path operation was generated"
+    if second_names != SECOND_PATH:
+        yield "the second paths did not generate the operations of README"
     if element_types != {0, 1, 2, 3, 4}:
         yield "not every element type was recorded"
     for wanted in ([True, True], [False, False], [True, False]):
