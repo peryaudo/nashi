@@ -1,8 +1,11 @@
 // SPDX-License-Identifier: Apache-2.0
 // Declarations from docs/spec/UIKit/TextAttributes.md.
 
-@_spi(Nashi) import Foundation
+import Foundation
 internal import NashiRuntime
+
+@_silgen_name("_NashiMakeAttachmentFileWrapper")
+private func nashiMakeAttachmentFileWrapper() -> FileWrapper
 
 // `NSAttributedString.Key.font` is declared in UIFont.swift.
 extension NSAttributedString.Key {
@@ -129,6 +132,7 @@ open class NSShadow: NSObject, NSCopying, NSSecureCoding {
     }
 
     open func encode(with coder: NSCoder) { nashiUnimplemented("NSShadow.encode(with:)") }
+    // docs/spec/UIKit/TextAttributes.md, U8.
     open class var supportsSecureCoding: Bool { true }
 }
 
@@ -153,6 +157,7 @@ open class NSTextAttachment: NSObject, NSSecureCoding {
 
     public required init?(coder: NSCoder) { nashiUnimplemented("NSTextAttachment.init(coder:)") }
 
+    // docs/spec/UIKit/TextAttributes.md, U15.
     open class var character: Int { 0xFFFC }
 
     open var bounds = CGRect.zero
@@ -188,7 +193,7 @@ open class NSTextAttachment: NSObject, NSSecureCoding {
     open var fileWrapper: FileWrapper? {
         get {
             guard storedImage != nil || (storedContents != nil && storedType != nil) else { return nil }
-            return FileWrapper(nashiAttachment: ())
+            return nashiMakeAttachmentFileWrapper()
         }
         set {
             // A wrapper's type and name cannot be read until Foundation declares FileWrapper's members.
@@ -216,6 +221,7 @@ open class NSTextAttachment: NSObject, NSSecureCoding {
     }
 
     open func encode(with coder: NSCoder) { nashiUnimplemented("NSTextAttachment.encode(with:)") }
+    // docs/spec/UIKit/TextAttributes.md, U8.
     open class var supportsSecureCoding: Bool { true }
 }
 

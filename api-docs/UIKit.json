@@ -45801,6 +45801,168 @@
       "url": "https://developer.apple.com/documentation/uikit/nstextattachment",
       "area": "UIKit/TextAttributes",
       "compileProbe": "UIKit/TextAttributes/compile_NSTextAttachment_TextKit_conformances"
+    },
+    {
+      "name": "NSShadow.isEqual(_:)",
+      "kind": "method",
+      "declaration": "func isEqual(_ object: Any?) -> Bool",
+      "requirementOf": "NSObjectProtocol",
+      "availability": {
+        "iOS": "6.0",
+        "iPadOS": "6.0",
+        "macCatalyst": "13.1",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/objectivec/nsobjectprotocol/isequal(_:)",
+      "area": "UIKit/TextAttributes",
+      "compileProbe": "UIKit/TextAttributes/compile_NSShadow_conformances"
+    },
+    {
+      "name": "NSShadow.hash",
+      "kind": "property",
+      "declaration": "var hash: Int { get }",
+      "requirementOf": "NSObjectProtocol",
+      "availability": {
+        "iOS": "6.0",
+        "iPadOS": "6.0",
+        "macCatalyst": "13.1",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/objectivec/nsobjectprotocol/hash",
+      "area": "UIKit/TextAttributes",
+      "compileProbe": "UIKit/TextAttributes/compile_NSShadow_conformances"
+    },
+    {
+      "name": "NSShadow.copy(with:)",
+      "kind": "method",
+      "declaration": "func copy(with zone: NSZone? = nil) -> Any",
+      "availability": {
+        "iOS": "6.0",
+        "iPadOS": "6.0",
+        "macCatalyst": "13.1",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nscopying/copy(with:)",
+      "area": "UIKit/TextAttributes",
+      "compileProbe": "UIKit/TextAttributes/compile_NSShadow_conformances",
+      "requirementOf": "NSCopying"
+    },
+    {
+      "name": "NSShadow.encode(with:)",
+      "kind": "method",
+      "declaration": "func encode(with coder: NSCoder)",
+      "availability": {
+        "iOS": "6.0",
+        "iPadOS": "6.0",
+        "macCatalyst": "13.1",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nscoding/encode(with:)",
+      "area": "UIKit/TextAttributes",
+      "compileProbe": "UIKit/TextAttributes/compile_NSShadow_conformances",
+      "requirementOf": "NSCoding"
+    },
+    {
+      "name": "NSShadow.supportsSecureCoding",
+      "kind": "property",
+      "declaration": "class var supportsSecureCoding: Bool { get }",
+      "availability": {
+        "iOS": "6.0",
+        "iPadOS": "6.0",
+        "macCatalyst": "13.1",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nssecurecoding/supportssecurecoding",
+      "area": "UIKit/TextAttributes",
+      "compileProbe": "UIKit/TextAttributes/compile_NSShadow_conformances",
+      "requirementOf": "NSSecureCoding"
+    },
+    {
+      "name": "NSTextAttachment.encode(with:)",
+      "kind": "method",
+      "declaration": "func encode(with coder: NSCoder)",
+      "availability": {
+        "iOS": "7.0",
+        "iPadOS": "7.0",
+        "macCatalyst": "13.1",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nscoding/encode(with:)",
+      "area": "UIKit/TextAttributes",
+      "compileProbe": "UIKit/TextAttributes/compile_NSTextAttachment_conformances",
+      "requirementOf": "NSCoding"
+    },
+    {
+      "name": "NSTextAttachment.supportsSecureCoding",
+      "kind": "property",
+      "declaration": "class var supportsSecureCoding: Bool { get }",
+      "availability": {
+        "iOS": "7.0",
+        "iPadOS": "7.0",
+        "macCatalyst": "13.1",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nssecurecoding/supportssecurecoding",
+      "area": "UIKit/TextAttributes",
+      "compileProbe": "UIKit/TextAttributes/compile_NSTextAttachment_conformances",
+      "requirementOf": "NSSecureCoding"
+    },
+    {
+      "name": "NSAttributedString.init(attachment:)",
+      "kind": "init",
+      "declaration": "init(attachment: NSTextAttachment)",
+      "availability": {
+        "iOS": "7.0",
+        "iPadOS": "7.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsattributedstring/init(attachment:)",
+      "area": "UIKit/TextAttributes",
+      "compileProbe": "UIKit/TextAttributes/compile_NSAttributedString_attachment"
+    },
+    {
+      "name": "NSAttributedString.init(attachment:attributes:)",
+      "kind": "init",
+      "declaration": "convenience init(attachment: NSTextAttachment, attributes: [NSAttributedString.Key : Any] = [:])",
+      "availability": {
+        "iOS": "18.0",
+        "iPadOS": "18.0",
+        "macCatalyst": "18.0",
+        "macOS": "15.0",
+        "tvOS": "18.0",
+        "visionOS": "2.0",
+        "watchOS": "11.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsattributedstring/init(attachment:attributes:)",
+      "area": "UIKit/TextAttributes",
+      "compileProbe": "UIKit/TextAttributes/compile_NSAttributedString_attachment"
     }
   ]
 }

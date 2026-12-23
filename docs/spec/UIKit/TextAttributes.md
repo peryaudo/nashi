@@ -31,6 +31,7 @@ Read 2026-12-23, at most one page per second, in the JSON form under
 - `api-docs/Foundation.json`, area `Foundation/NSAttributedString`, which owns the type:
   `init(attachment:)` and `init(attachment:attributes:)`. Their behavior is specified here and
   their compile probe is `UIKit/TextAttributes/compile_NSAttributedString_attachment`.
+  `api-docs/UIKit.json` lists them too, because UIKit declares them.
 - The type `NSAttributedString.Key` itself (initializers, `rawValue`, conformances) is specified
   by `docs/spec/Foundation/NSAttributedString.md`.
 - Gaps are in `docs/known-gaps/UIKit/TextAttributes.md`.

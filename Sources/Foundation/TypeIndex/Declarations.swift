@@ -177,9 +177,13 @@ public class NSFileSecurity: NSObject {
 @objc(NSFileWrapper)
 public class FileWrapper: NSObject {
     private init(unavailable: Void) { nashiUnimplemented("FileWrapper.init") }
-    // For NSTextAttachment.fileWrapper. No member of the wrapper is declared yet.
-    @_spi(Nashi) public init(nashiAttachment: Void) { super.init() }
+    fileprivate init(forAttachment: Void) { super.init() }
 }
+
+// NSTextAttachment.fileWrapper in UIKit answers one. No member of it is declared yet.
+@_silgen_name("_NashiMakeAttachmentFileWrapper")
+@usableFromInline
+internal func nashiMakeAttachmentFileWrapper() -> FileWrapper { FileWrapper(forAttachment: ()) }
 
 @objc(NSValueTransformer)
 public class ValueTransformer: NSObject {
