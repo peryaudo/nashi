@@ -8,7 +8,8 @@ carets, hit test, bounds with options and pen offset used here to look into a re
 [LinePositions.md](LinePositions.md).
 
 State of this memo (2026-12-23): the oracle has answered the public probes; see "Answers of the oracle". Probe names
-there are public probes of this area.
+there are public probes of this area. These probes are a closed set (BACKLOG item `CoreText/Truncation`): what they do
+not record traps with the function's name and is listed under "Not probed" and in the gaps file.
 
 ## Sources
 
@@ -257,7 +258,25 @@ Public probes of `conformance/probes/CoreText/Truncation/`, by point.
 
 ## Not probed
 
-Trapping unless said otherwise:
+Trapping unless said otherwise. Unspecified: confirm with a probe (none is added to this item's set); the gaps file
+gives the observation that would settle each of the first four.
+- A `start` cut without a token that keeps, behind its first character, a surrogate pair, composed character, joined
+  glyph or kerned pair that the probes do not record there. Recorded behind the first: a supplementary ideograph behind
+  another one that stands first (`unit_surrogate`, width 60), a one-glyph accented letter (`unit_composed`, widths 40
+  and 50), the joined tone letters (`unit_tone_letters`, width 50) and pairs of `A` and `V` in Liberation Sans
+  (`kerning_end`). Not recorded: a surrogate pair behind a first character of one UTF-16 unit; a composed character of
+  several glyphs, or the kana with U+309A behind the first; other joined glyphs and kerned pairs.
+- White space at a `middle` cut beyond the records. Recorded without a token: U+0020, U+3000, U+00A0, a line feed, a
+  run of two spaces and U+3000, and tabs (`trailing_space_kinds`). Recorded with a token: a single U+0020, U+3000,
+  U+00A0 or line feed (`end_spaces_before_token`), tabs and trailing white space (`trailing_space_kinds`,
+  `trailing_spaces_compare`). Not recorded: other kinds of white space, and a run of blanks inside the line beside a
+  token.
+- Squeezing a line without spaces where a gap between two kana, or beside a punctuation mark, is in a setting the
+  probes do not record. Recorded unspaced lines are those of `justify_japanese` (kana, kana beside Latin and
+  ideographs, Japanese stops and brackets), `justify_japanese_punctuation`, and the ASCII and Latin-1 marks of
+  `justify_squeeze` and `justify_single_word`. The marks that `justify_japanese_punctuation` records one by one, and
+  its fullwidth letters, stand in lines with spaces (the fullwidth alphabets apart).
+- A justified line with spaces of two sizes.
 - `CTLineCreateTruncatedLine`: a truncation type other than the three; white space other than U+0020, U+3000,
   U+00A0, tabs and line breaks at a cut; `start` without a token keeping a supplementary character behind its
   first.
@@ -267,7 +286,7 @@ Trapping unless said otherwise:
   a kanji and two digits).
 - A line ending in more than six characters without carets.
 - `CTLineCreateJustifiedLine`: white space other than the recorded kinds; more than two blank characters at
-  the end other than spaces and then line breaks; spaces of different gap sizes (the inputs of
+  the end other than spaces and then line breaks; spaces of different gap sizes, that is of two sizes (the inputs of
   `source_justified` with spaces in a 32-point token ask 115 points of a 110-point line, which stays whole, so
   they make no such line).
 - Squeezing a line with any character J7 does not name (among them letters beyond Latin Extended-A and letters written with a combining mark, other scripts, half-width kana and other symbols and dashes); a gap between a
