@@ -88,6 +88,19 @@
       "value": [100.625, 30.0]
     },
     {
+      "key": "markPlain.pixels",
+      "kind": "sample",
+      "value": [
+        [0.0, 0.0, 0.0, 1.0],
+        [0.0, 0.0, 0.0, 1.0],
+        [0.0, 0.0, 0.0, 1.0],
+        [1.0, 1.0, 1.0, 1.0],
+        [1.0, 1.0, 1.0, 1.0],
+        [1.0, 1.0, 1.0, 1.0],
+        [1.0, 1.0, 1.0, 1.0]
+      ]
+    },
+    {
       "key": "markPlain.origin",
       "kind": "geometry",
       "value": [19.0, 9.0]
@@ -96,6 +109,19 @@
       "key": "markPlain.inkRatio",
       "kind": "geometry",
       "value": 1.0
+    },
+    {
+      "key": "markStretched.pixels",
+      "kind": "sample",
+      "value": [
+        [0.0, 0.0, 0.0, 1.0],
+        [0.0, 0.0, 0.0, 1.0],
+        [0.0, 0.0, 0.0, 1.0],
+        [1.0, 1.0, 1.0, 1.0],
+        [1.0, 1.0, 1.0, 1.0],
+        [1.0, 1.0, 1.0, 1.0],
+        [1.0, 1.0, 1.0, 1.0]
+      ]
     },
     {
       "key": "markStretched.origin",
@@ -108,6 +134,19 @@
       "value": 1.0
     },
     {
+      "key": "markSheared.pixels",
+      "kind": "sample",
+      "value": [
+        [0.0, 0.0, 0.0, 1.0],
+        [0.0, 0.0, 0.0, 1.0],
+        [0.0, 0.0, 0.0, 1.0],
+        [1.0, 1.0, 1.0, 1.0],
+        [1.0, 1.0, 1.0, 1.0],
+        [1.0, 1.0, 1.0, 1.0],
+        [1.0, 1.0, 1.0, 1.0]
+      ]
+    },
+    {
       "key": "markSheared.origin",
       "kind": "geometry",
       "value": [38.0, 9.0]
@@ -116,6 +155,19 @@
       "key": "markSheared.inkRatio",
       "kind": "geometry",
       "value": 1.0
+    },
+    {
+      "key": "markBacksheared.pixels",
+      "kind": "sample",
+      "value": [
+        [0.0, 0.0, 0.0, 1.0],
+        [0.0, 0.0, 0.0, 1.0],
+        [0.0, 0.0, 0.0, 1.0],
+        [1.0, 1.0, 1.0, 1.0],
+        [1.0, 1.0, 1.0, 1.0],
+        [1.0, 1.0, 1.0, 1.0],
+        [1.0, 1.0, 1.0, 1.0]
+      ]
     },
     {
       "key": "markBacksheared.origin",
@@ -128,6 +180,19 @@
       "value": 1.0
     },
     {
+      "key": "markTurned.pixels",
+      "kind": "sample",
+      "value": [
+        [0.0, 0.0, 0.0, 1.0],
+        [0.0, 0.0, 0.0, 1.0],
+        [0.0, 0.0, 0.0, 1.0],
+        [1.0, 1.0, 1.0, 1.0],
+        [1.0, 1.0, 1.0, 1.0],
+        [1.0, 1.0, 1.0, 1.0],
+        [1.0, 1.0, 1.0, 1.0]
+      ]
+    },
+    {
       "key": "markTurned.origin",
       "kind": "geometry",
       "value": [3.0, 13.0]
@@ -136,9 +201,52 @@
       "key": "markTurned.inkRatio",
       "kind": "geometry",
       "value": 1.0
+    },
+    {
+      "key": "markRaised.pixels",
+      "kind": "sample",
+      "value": [
+        [0.972549, 0.972549, 0.972549, 1.0],
+        [1.0, 1.0, 1.0, 1.0],
+        [1.0, 1.0, 1.0, 1.0],
+        [1.0, 1.0, 1.0, 1.0]
+      ]
+    },
+    {
+      "key": "markRaised.origin",
+      "kind": "geometry",
+      "value": [19.0, 12.0]
+    },
+    {
+      "key": "markRaised.inkRatio",
+      "kind": "geometry",
+      "value": 1.0
+    },
+    {
+      "key": "markLowered.pixels",
+      "kind": "sample",
+      "value": [
+        [0.780392, 0.780392, 0.780392, 1.0],
+        [1.0, 1.0, 1.0, 1.0],
+        [1.0, 1.0, 1.0, 1.0],
+        [1.0, 1.0, 1.0, 1.0],
+        [1.0, 1.0, 1.0, 1.0],
+        [1.0, 1.0, 1.0, 1.0],
+        [1.0, 1.0, 1.0, 1.0]
+      ]
+    },
+    {
+      "key": "markLowered.origin",
+      "kind": "geometry",
+      "value": [19.0, 7.0]
+    },
+    {
+      "key": "markLowered.inkRatio",
+      "kind": "geometry",
+      "value": 1.0
     }
   ],
   "schema": 1,
   "screenshots": [],
-  "source_sha256": "10f59ee573064cd5bb95e87f4edd669dc782cfc4cafaa8a072af2ce6873e4a58"
+  "source_sha256": "7da832188958d2b441ab35c5740ff3277394686672cd1cd2caa75c9ee7778e87"
 }
