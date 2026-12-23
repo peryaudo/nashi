@@ -577,9 +577,51 @@
         [20, 49],
         [80, 109]
       ]
+    },
+    {
+      "key": "gothic24.raw3",
+      "kind": "value",
+      "value": [
+        [115, 117]
+      ]
+    },
+    {
+      "key": "gothic24.raw4",
+      "kind": "value",
+      "value": [
+        [114, 117]
+      ]
+    },
+    {
+      "key": "gothic24.raw5",
+      "kind": "value",
+      "value": [
+        [113, 117]
+      ]
+    },
+    {
+      "key": "gothic24.raw10",
+      "kind": "value",
+      "value": [
+        [116, 117]
+      ]
+    },
+    {
+      "key": "gothic24.raw13",
+      "kind": "value",
+      "value": [
+        [116, 117]
+      ]
+    },
+    {
+      "key": "gothic24.raw14",
+      "kind": "value",
+      "value": [
+        [116, 117]
+      ]
     }
   ],
   "schema": 1,
   "screenshots": [],
-  "source_sha256": "e0da36b953a1570823980372ee8ca29b017ac9e8b6bcb604b666cec64fd65214"
+  "source_sha256": "02b5d59f0e9cad24e80c487d9594639e6e15661eb69c5d2d1925340f68846d49"
 }
