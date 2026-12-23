@@ -63,4 +63,3 @@ line is gone. A completed milestone is one line under "Completed milestones". Ot
 
 ## M6 Harness
 
-- [ ] fix harness/bar-pixel-test-waits -- `SwiftUIAppSceneTests.testNavigationBarButtonAndSearchFieldContentPixels` in `Sources/UIKit/Tests/UIKitModuleTests.swift`, which failed once at a landing and passed in the replay, reads its pixels once the condition it needs holds (the views are laid out and drawn), up to a generous limit, and no longer after one fixed turn of 0.05 seconds; it asserts everything it asserts now, and passes twenty times in a row while the machine is loaded.
