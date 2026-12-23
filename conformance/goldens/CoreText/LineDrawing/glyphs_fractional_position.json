@@ -32,9 +32,41 @@
         [101.0, 101.0],
         [101.0, 101.0]
       ]
+    },
+    {
+      "key": "flippedOrigin",
+      "kind": "geometry",
+      "value": [
+        [100.0, 155.0],
+        [100.0, 155.0]
+      ]
+    },
+    {
+      "key": "turnedOrigin",
+      "kind": "geometry",
+      "value": [
+        [155.0, 100.0],
+        [155.0, 100.0]
+      ]
+    },
+    {
+      "key": "negativeOrigin",
+      "kind": "geometry",
+      "value": [
+        [-2.0, -10.0],
+        [-2.0, -10.0]
+      ]
+    },
+    {
+      "key": "frameOrigin",
+      "kind": "geometry",
+      "value": [
+        [100.0, 100.0],
+        [100.0, 100.0]
+      ]
     }
   ],
   "schema": 1,
   "screenshots": [],
-  "source_sha256": "6563746d823e54d0aed8b8b321b9cdd1bd3611dbc7f5e92ec25459bcfd85a97c"
+  "source_sha256": "cffe604f24f54eee235b278af5cae318950418430f724eed5663a7e28b54eb73"
 }
