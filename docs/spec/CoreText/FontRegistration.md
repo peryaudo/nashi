@@ -154,7 +154,7 @@ Registration
   unregistering the copy then answers 201 (`copy_with_same_name`).
 - U10. With `enabled` false the font is found by name and listed, and registering it again with true answers 105;
   unregistration succeeds (`disabled_registration`).
-- U11. An `https:` URL: 101, in both calls (`non_file_url`).
+- U11. An `https:` URL: 101 from both registration calls and 201 from both unregistration calls (`non_file_url`).
 - U12. With a nil error pointer the call returns false (`nil_error_pointer_failure`). A successful call leaves what
   the pointer held (`error_pointer_prefilled_on_success`).
 
@@ -162,7 +162,11 @@ Unregistration
 
 - U13. After a registration it succeeds and the name is gone; a second time, a file never registered, a missing
   file, a text file and a symbolic link to the registered file give 201, and the registration stays. A file
-  deleted after its registration still unregisters (`unregister_*`).
+  deleted after its registration still unregisters (`unregister_*`). Paths are told apart by their text: the
+  registered file again through a symbolic link or through a path with `./` answers 305, and unregistering it
+  through the latter 201 (`unregister_through_symlink`).
+- A file that may not be read answers 104 from both registration calls, not D8's `insufficientPermissions`, and
+  201 from unregistration (`register_array_text_file`).
 - U14. Registrations are not counted: one unregistration removes the font (`unregister_after_double_registration`).
 - U15. A font made before keeps its name and widths (`font_kept_after_unregistration`).
 - U16. The array and single-URL calls undo each other (`mixed_array_then_single`, `mixed_single_then_array`).
@@ -191,17 +195,6 @@ The lists
 - U22. The fonts of `UIAppFonts` are listed (`list_bundled_app_fonts`).
 - U23. A font registered with `enabled` false is listed (`disabled_registration`); a persistent registration is
   refused, so it adds nothing (`scope_persistent`).
-
-## Asked, not yet answered
-
-The goldens predate these records; the target's present choice is named with each.
-
-- Unregistering a URL that is not a file URL, in both calls (`non_file_url`). The target answers 201.
-- The registered file again through a symbolic link and through a path with `./`, and unregistration through the
-  latter (`unregister_through_symlink`). The target compares the path text: registering answers 305 and
-  unregistering 201.
-- A file that may not be read (`register_array_text_file`). The target answers 102 (D8's
-  `insufficientPermissions`) with the unsuccessful sentence of the call as its description.
 
 ## Not probed
 
