@@ -1,0 +1,18 @@
+{
+  "probe": "UIKit/StringMeasurement/dropped_lines_earlier_kept_space",
+  "records": [
+    {
+      "key": "string",
+      "kind": "value",
+      "value": [0.0, 0.0, 40.0, 40.0]
+    },
+    {
+      "key": "attributed",
+      "kind": "value",
+      "value": [0.0, 0.0, 40.0, 40.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "29f1be8648070683e4c11f9c5bb8cc9237067512e9da5481692b886278b29936"
+}

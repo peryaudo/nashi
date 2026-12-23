@@ -1,0 +1,18 @@
+{
+  "probe": "UIKit/StringMeasurement/umber_jackal_weathercock",
+  "records": [
+    {
+      "key": "string",
+      "kind": "value",
+      "value": [0.0, 0.0, 42.0, 28.0]
+    },
+    {
+      "key": "attributed",
+      "kind": "value",
+      "value": [0.0, 0.0, 42.0, 28.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ad2105877296b4f847d906869f8e374300b966e2054c20a458cdfc0d5a627a21"
+}
