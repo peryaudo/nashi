@@ -178,6 +178,8 @@ def live_plan_changes(root, base, tip):
                     reason = new[3]
                 elif new[0] == " " and old[2] != new[2]:
                     reason, restart = "planner changed the goal", True
+            elif role.strip() == "planner" and old and old[0] == " ":
+                reason = "planner removed the line"
             yield item, dict(commit=commit, at=int(at)), added, removed, reason, restart
 
 

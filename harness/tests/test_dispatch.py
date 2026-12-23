@@ -10140,6 +10140,26 @@ fi
         self.assertIn(line, self.backlog().splitlines())
         self.assertEqual(json.loads(self.dispatch("status", "--json").stdout)["runnable"], [])
 
+    def test_planner_removal_of_the_line_stops_and_parks_the_run(self):
+        """Without its line a run could not be recorded when it ends, and would keep its place."""
+        started = self.start_slow_item()
+        commit = self.change_live_line("- [!] fix Foundation/Successor -- another goal -- stuck: waits")
+        self.assert_planner_cancel(started, commit, "planner removed the line")
+        self.assertEqual(json.loads(self.dispatch("status", "--json").stdout)["held"], {})
+        self.assertFalse(any(e["event"] == "record-failed" for e in self.events()))
+
+    def test_removal_of_the_line_by_another_role_or_a_move_of_it_keeps_the_run(self):
+        started = self.start_slow_item()
+        other = "- [ ] fix Foundation/Other after=Foundation/Absent -- another goal"
+        self.change_live_line(LINE + "\n" + other)
+        self.change_live_line(other + "\n" + LINE)
+        self.change_live_line(other, planner=False)
+        self.assertEqual(self.dispatch("pause").returncode, 0)
+        self.stop()
+        self.load_script("tools/dispatch").Loop().tick()
+        os.kill(started["pid"], 0)
+        self.assertFalse(any(e["event"] == "item-cancelled" for e in self.events()))
+
     def test_planner_goal_change_stops_parks_and_requeues_the_run(self):
         started = self.start_slow_item()
         self.assertEqual(self.dispatch("pause").returncode, 0)
@@ -10172,7 +10192,7 @@ fi
         prerequisites = alarm["evidence"]["prerequisites"]
         self.assertEqual(list(prerequisites), [dependency])
         self.assertEqual(prerequisites[dependency]["commit"], commit)
-        self.change_live_line(LINE)
+        self.change_live_line(LINE + f"\n- [ ] fix {dependency} -- prerequisite")
         self.assertEqual(self.dispatch("pause").returncode, 0)
         self.stop()
         self.load_script("tools/dispatch").Loop().tick()
