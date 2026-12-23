@@ -1726,6 +1726,8 @@ final class UIKitAppLaunchTests: XCTestCase {
 
                 override init() {
                     super.init()
+                    precondition(UIApplication.shared.applicationState == .background)
+                    precondition(UIApplication.shared.connectedScenes.isEmpty)
                     NotificationCenter.default.addObserver(self, selector: #selector(finished(_:)),
                         name: UIApplication.didFinishLaunchingNotification, object: nil)
                     NotificationCenter.default.addObserver(self, selector: #selector(active(_:)),
@@ -1735,14 +1737,17 @@ final class UIKitAppLaunchTests: XCTestCase {
                 func application(_ app: UIApplication, willFinishLaunchingWithOptions options: [UIApplication.LaunchOptionsKey: Any]?) -> Bool {
                     precondition(app === UIApplication.shared && app.delegate === self)
                     precondition(app.applicationState == .inactive)
-                    precondition(options?.isEmpty == true)
+                    precondition(app.connectedScenes.first?.activationState == .foregroundInactive)
+                    precondition(options == nil)
                     Trace.shared.launch.append("will")
                     return true
                 }
 
                 func application(_ app: UIApplication, didFinishLaunchingWithOptions options: [UIApplication.LaunchOptionsKey: Any]?) -> Bool {
                     precondition(app === UIApplication.shared && app.delegate === self)
-                    precondition(options?.isEmpty == true)
+                    precondition(app.applicationState == .inactive)
+                    precondition(app.connectedScenes.first?.activationState == .foregroundInactive)
+                    precondition(options == nil)
                     Trace.shared.launch.append("did")
                     let window = UIWindow(frame: UIScreen.main.bounds)
                     let controller = Controller()

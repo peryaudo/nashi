@@ -1,2 +1,2 @@
-{"version": 1, "source": "Tests/LaunchCallApp",
+{"version": 1, "source": "Tests/LaunchDelegateApp",
  "recordings": [{"kind": "app-launch"}]}

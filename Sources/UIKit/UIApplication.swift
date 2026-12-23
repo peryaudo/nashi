@@ -28,6 +28,7 @@ public func UIApplicationMain(
         }
         let application = (principal as NSObject.Type).init() as! UIApplication
         UIApplication.instance = application
+        application.state = .background
         let object = delegateType == principal ? application : delegateType.init()
         guard let delegate = object as? UIApplicationDelegate else {
             preconditionFailure("Invalid application delegate")
@@ -96,7 +97,7 @@ open class UIApplication: UIResponder {
         return application
     }()
     private var retainedDelegate: (any UIApplicationDelegate)?
-    private var state: State = .inactive
+    fileprivate var state: State = .inactive
     private var sceneWindow: UIWindow?
     private var sceneWindowFactory: (@MainActor (UIWindowScene) -> UIWindow)?
     private var sessionRequests: DispatchSourceRead?
@@ -199,10 +200,11 @@ open class UIApplication: UIResponder {
             || delegate.responds(to: #selector(UIApplicationDelegate.application(_:configurationForConnecting:options:)))
         if !usesScenes {
             createImplicitScene()
+            windowScene?.activationState = .foregroundInactive
         }
-        let options: [LaunchOptionsKey: Any]? = usesScenes ? nil : [:]
-        _ = delegate.application?(self, willFinishLaunchingWithOptions: options)
-        _ = delegate.application?(self, didFinishLaunchingWithOptions: options)
+        state = .inactive
+        _ = delegate.application?(self, willFinishLaunchingWithOptions: nil)
+        _ = delegate.application?(self, didFinishLaunchingWithOptions: nil)
         NotificationCenter.default.post(name: Self.didFinishLaunchingNotification, object: self)
         RunLoop.main.perform { [self] in
             MainActor.assumeIsolated {
