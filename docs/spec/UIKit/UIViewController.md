@@ -284,6 +284,10 @@ the question stays there as the description of its probe. In a log, "A > B" mean
   The three `window_top_sweep_y{70,100,140}_774_790` probes and `window_top_origin_sweep` distinguish the window's top inset rule:
   it remains zero below the top strip with its bottom at or above the display bottom and becomes 62 when the window extends beyond it.
   At y 100 the transition is precisely between heights 774 and 775; at y 70 the entire sweep remains zero, and at y 140 it is 62 throughout.
+  The rule the target takes from these, with a 62-point top strip and a 34-point bottom strip on the 402 by 874 screen: a
+  window's top inset is 62 when its bottom is below the screen's, and otherwise 62 minus its y, held to 0 through 62; its bottom
+  inset is its overlap with the bottom strip. A root's insets are its overlap with the strips, except that its top is 62 from
+  height 480 on, and they are recalculated only when its size changes.
 - I3. Hiding the window keeps the insets, and additional insets still count (`hidden_safe_area`). In no window before appearance they are zero,
   also with additional insets (`unattached_safe_area`). The detached manual-layout case A11 gives the observed exception.
 - I4. Additional insets are added edge by edge, at once in the setter, and the sum can be negative (`additional_before_show`,
@@ -849,14 +853,14 @@ Answered, and kept as the description of the existing probes. Further questions 
 
 ## Not probed
 
-Three kinds of input get no further probes in this area: an animated dismissal directly after an animated presentation, the insets
-of a window smaller than the screen or reaching beyond it, and non-finite insets or frames. The points below that belong to them are
-open and not requests; the gaps file says what the oracle records and what the target gives for the probes that exist.
+Non-finite insets or frames get no further probes in this area. The points below are otherwise open; the gaps file says what
+the oracle records and what the target gives for the probes that exist.
 
-- The root's top threshold is established at integer heights 479 and 480 at two origins. Fractional heights around that boundary and
-  small windows overlapping the top strip remain unmeasured.
-  Small windows extending beyond the display bottom and fractional offsets at the crossing remain unmeasured.
-
+- The root's top threshold is established at integer heights 479 and 480 at two origins, both 300 points wide. Fractional
+  heights around that boundary and other widths are unmeasured.
+- Windows of height below 480 that overlap the top strip and are then moved or resized, and windows extending beyond the
+  display bottom at heights below 600, are unmeasured, as are fractional offsets at the crossing of the bottom edge. Inputs:
+  the root and window insets and frames of I2's sweeps at those origins and heights.
 - D7 for a view that enters a visible window: both probes of C11 run without one. Inputs: the same two forms with the other
   controller's view in a visible window, each as a dangerous probe.
 - The two-animation immediate pair runs past the 0.94-second completion bound on the oracle even with completion-driven root setup.
