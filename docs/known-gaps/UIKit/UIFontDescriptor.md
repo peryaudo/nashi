@@ -7,7 +7,7 @@ list, read on 2026-12-22.
 
 ## Public probes left failing
 
-`make conform FILTER=UIKit/UIFontDescriptor` on the target printed `public 78/80 PASS (2 TRAP)`.
+`make conform FILTER=UIKit/UIFontDescriptor` on the target printed `public 77/80 PASS (3 TRAP)`.
 
 `variant_face_on_name` traps at `UIFontDescriptor.postscriptName`: a face without a family or name ("Bold",
 "Regular") names one of the fonts installed on the simulator, and records its traits. The target has none of them.
@@ -16,6 +16,10 @@ list, read on 2026-12-22.
 monospace and vertical traits and records their widths and line heights. The system font of the setting
 (`docs/spec/UIKit/UIFontTextStyles.md`, T6) has no such faces. The descriptors' traits and equality that it records
 first are also in `variant_symbolic_absent_traits`.
+
+`attribute_cascade_list` traps at `NSString.size(withAttributes:)`: it measures U+0E01, which no font of the target
+has, with and without the cascade list and records that the widths are equal. The simulator takes the character from a
+font of its own.
 
 ## Declared, to stay trapping
 

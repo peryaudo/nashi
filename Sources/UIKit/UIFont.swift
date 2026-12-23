@@ -54,7 +54,7 @@ open class UIFont: NSObject, NSCopying, NSSecureCoding, @unchecked Sendable {
         var fixedAdvance: CGFloat?
         /// Kept for the descriptor; nothing here shapes with them.
         var featureSettings: Kept?
-        /// Kept for the descriptor; a character the face lacks does not cascade to it.
+        /// The descriptors whose faces serve what the face lacks.
         var cascadeList: Kept?
         /// The points tight or loose leading adds to the style's leading.
         var leading: CGFloat = 0
@@ -178,10 +178,17 @@ open class UIFont: NSObject, NSCopying, NSSecureCoding, @unchecked Sendable {
         return faceRuns(text)
     }
     fileprivate func faceRuns(_ text: String) -> [(face: FontFace, text: String)]? {
-        let runs = face.runs(text, then: isSystem ? SystemFontFaces.cascade(bold: weight >= .semibold) : []) {
+        let member = "UIFont.init(descriptor:size:)"
+        var later = isSystem ? SystemFontFaces.cascade(bold: weight >= .semibold) : []
+        if let cascade = adjustment.cascadeList {
+            guard let listed = cascade.value as? [UIFontDescriptor] else { nashiUnimplemented(member) }
+            later = listed.map { descriptor in { descriptor.listedFace(member) } }
+        }
+        let runs = face.runs(text, then: later) {
             [$0.precomposedStringWithCanonicalMapping, $0.decomposedStringWithCanonicalMapping]
         }
-        guard runs != nil || adjustment.cascadeList == nil else { nashiUnimplemented("UIFont.init(descriptor:size:)") }
+        // Where a list ends, the simulator goes on to fonts of its own.
+        guard runs != nil || adjustment.cascadeList == nil else { nashiUnimplemented(member) }
         return runs
     }
 

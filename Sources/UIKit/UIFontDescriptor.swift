@@ -35,6 +35,8 @@ open class UIFontDescriptor: NSObject, NSCopying, NSSecureCoding, @unchecked Sen
         case none
         /// Nothing names a font.
         case unnamed
+        /// A known text style, which outranks a name: its system font.
+        case style(UIFont)
     }
 
     private let source: Source
@@ -100,9 +102,7 @@ open class UIFontDescriptor: NSObject, NSCopying, NSSecureCoding, @unchecked Sen
         switch source {
         case .attributes(let attributes):
             let member = "UIFontDescriptor.pointSize"
-            if let size = requiredNumber(attributes[.size], member) { return size }
-            rejectTextStyle(attributes, member)
-            return 0
+            return requiredNumber(attributes[.size], member) ?? 0
         case .system(let system): return system.size ?? system.font.pointSize
         }
     }
@@ -112,12 +112,12 @@ open class UIFontDescriptor: NSObject, NSCopying, NSSecureCoding, @unchecked Sen
         case .system(let system): return system.font.fontName
         case .attributes(let attributes):
             let member = "UIFontDescriptor.postscriptName"
-            rejectTextStyle(attributes, member)
-            if let name = string(attributes[.name], member) { return fontRegistry.lookup(name)?.postScript ?? name }
+            if textStyle(attributes, member) == nil, let name = string(attributes[.name], member) { return fontRegistry.lookup(name)?.postScript ?? name }
             switch resolve(attributes, member) {
             case .face(let face): return face.postScript
             case .none: return ""
             case .unnamed: return SystemFontFaces.regular.postScript
+            case .style: nashiUnimplemented(member)
             }
         }
     }
@@ -130,6 +130,7 @@ open class UIFontDescriptor: NSObject, NSCopying, NSSecureCoding, @unchecked Sen
             case .face(let face): return traits(of: face)
             case .none: return []
             case .unnamed: return .classSansSerif
+            case .style(let font): return font.traits
             }
         }
     }
@@ -291,13 +292,13 @@ open class UIFontDescriptor: NSObject, NSCopying, NSSecureCoding, @unchecked Sen
         guard case .attributes(let attributes) = source, !identifying.isDisjoint(with: attributes.keys),
               (mandatoryKeys ?? []).isSubset(of: identifying.union([.size])
                   .union(AttributeName.all.filter { attributes[$0] == nil })) else { nashiUnimplemented(member) }
-        rejectTextStyle(attributes, member)
+        guard textStyle(attributes, member) == nil else { nashiUnimplemented(member) }
         var faces: [FontFace]
         if attributes[.name] != nil {
             switch resolve(attributes, member) {
             case .face(let face): faces = [face]
             case .none: return []
-            case .unnamed: nashiUnimplemented(member)
+            case .unnamed, .style: nashiUnimplemented(member)
             }
         } else {
             guard let family = string(attributes[.family], member) else { nashiUnimplemented(member) }
@@ -338,8 +339,10 @@ open class UIFontDescriptor: NSObject, NSCopying, NSSecureCoding, @unchecked Sen
             nashiUnimplemented(member)
         case .attributes(let attributes):
             if let value = attributes[anAttribute] { return value }
-            guard [.family, .face, .name, .visibleName, .characterSet, .traits].contains(anAttribute),
-                  case .face(let face) = resolve(attributes, member) else { return nil }
+            guard [.family, .face, .name, .visibleName, .characterSet, .traits].contains(anAttribute) else { return nil }
+            let resolution = resolve(attributes, member)
+            if case .style = resolution { nashiUnimplemented(member) }
+            guard case .face(let face) = resolution else { return nil }
             switch anAttribute {
             case .family: return face.family
             case .face: return face.subfamily
@@ -424,24 +427,37 @@ open class UIFontDescriptor: NSObject, NSCopying, NSSecureCoding, @unchecked Sen
                 UIFont.Kept(value: $0, canonical: canonical($0, member))
             }
             let face: FontFace
-            if case .face(let found) = resolve(attributes, member) {
-                face = found
-            } else {
-                face = SystemFontFaces.regular
+            switch resolve(attributes, member) {
+            case .face(let found): face = found
+            case .style(let font): return font.withSize(size)
+            case .none, .unnamed: face = SystemFontFaces.regular
             }
             return UIFont.custom(face: face, size: size, adjustment: adjustment)
         }
     }
 
-    /// What a known text style among user-given attributes names has not been observed.
-    private func rejectTextStyle(_ attributes: [AttributeName: Any], _ member: String) {
-        guard let value = attributes[.textStyle] else { return }
+    /// The text style, when the attributes name one the system has.
+    private func textStyle(_ attributes: [AttributeName: Any], _ member: String) -> UIFont.TextStyle? {
+        guard let value = attributes[.textStyle] else { return nil }
         let style = value as? UIFont.TextStyle ?? string(value, member).map { UIFont.TextStyle(rawValue: $0) }
-        guard style?.metricsAtDefaultSize == nil else { nashiUnimplemented(member) }
+        return style?.metricsAtDefaultSize == nil ? nil : style
+    }
+
+    /// The face a cascade list's entry names.
+    internal func listedFace(_ member: String) -> FontFace {
+        guard case .attributes(let attributes) = source,
+              Set(attributes.keys).isSubset(of: [.name, .size]),
+              case .face(let face) = resolve(attributes, member) else { nashiUnimplemented(member) }
+        return face
     }
 
     private func resolve(_ attributes: [AttributeName: Any], _ member: String) -> Resolution {
-        rejectTextStyle(attributes, member)
+        _ = traitDictionary(attributes, member)
+        if let style = textStyle(attributes, member) {
+            // Only a name and a size have been observed beside a text style.
+            guard Set(attributes.keys).isSubset(of: [.textStyle, .name, .size]) else { nashiUnimplemented(member) }
+            return .style(UIFont.preferredFont(forTextStyle: style))
+        }
         let name = string(attributes[.name], member)
         let family = string(attributes[.family], member)
         let subfamily = string(attributes[.face], member)
@@ -512,8 +528,6 @@ open class UIFontDescriptor: NSObject, NSCopying, NSSecureCoding, @unchecked Sen
         if let n = value as? UInt32 { return CGFloat(n) }
         if let n = value as? UInt { return CGFloat(n) }
         if let n = value as? NSNumber { return CGFloat(n.doubleValue) }
-        if let weight = value as? UIFont.Weight { return weight.rawValue }
-        if let width = value as? UIFont.Width { return width.rawValue }
         return nil
     }
     private func requiredNumber(_ value: Any?, _ member: String) -> CGFloat? {
@@ -523,12 +537,14 @@ open class UIFontDescriptor: NSObject, NSCopying, NSSecureCoding, @unchecked Sen
     }
     private func traitDictionary(_ attributes: [AttributeName: Any], _ member: String) -> [TraitKey: Any]? {
         guard let value = attributes[.traits] else { return nil }
-        guard let dictionary = value as? [TraitKey: Any] else { nashiUnimplemented(member) }
+        // A value that is no number, a UIFont.Weight among them, ends the simulator's process.
+        guard let dictionary = value as? [TraitKey: Any], dictionary.values.allSatisfy({ number($0) != nil }) else {
+            nashiUnimplemented(member)
+        }
         return dictionary
     }
     private func symbolicValue(_ value: Any?, _ member: String) -> SymbolicTraits? {
         guard let value else { return nil }
-        if let traits = value as? SymbolicTraits { return traits }
         guard let n = number(value), let raw = UInt32(exactly: n) else { nashiUnimplemented(member) }
         return SymbolicTraits(rawValue: raw)
     }
@@ -541,14 +557,13 @@ open class UIFontDescriptor: NSObject, NSCopying, NSSecureCoding, @unchecked Sen
         if let set = value as? CharacterSet { return set }
         if let m = value as? CGAffineTransform { return [m.a, m.b, m.c, m.d, m.tx, m.ty] }
         if let n = number(value) { return n }
-        if let traits = value as? SymbolicTraits { return CGFloat(traits.rawValue) }
         func members<Key: RawRepresentable>(_ dictionary: [Key: Any]) -> AnyHashable where Key.RawValue == String {
             var result: [String: AnyHashable] = [:]
             for (key, item) in dictionary { result[key.rawValue] = canonical(item, member) }
             return result
         }
         if let d = value as? [AttributeName: Any] { return members(d) }
-        if let d = value as? [TraitKey: Any] { return members(d) }
+        if let d = value as? [TraitKey: Any], let checked = traitDictionary([.traits: d], member) { return members(checked) }
         if let d = value as? [FeatureKey: Any] { return members(d) }
         if let list = value as? [Any] { return list.map { canonical($0, member) } }
         if let other = value as? AnyHashable { return other }

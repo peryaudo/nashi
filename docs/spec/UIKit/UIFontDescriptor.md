@@ -140,11 +140,17 @@ Making a descriptor (P4-P8)
 - P7. The dictionary is returned as given, unknown keys included; without a size `pointSize` is 0 and the font has 12
   points. A family gives its regular face, a face or the symbolic bold trait selects within it, and a weight trait
   picks the closest weight (medium gives bold, light regular). Against a name, a family no face has leaves no font
-  (traits 0, another font, the name still the `postscriptName`); traits do not override a name
+  (traits 0, another font, the name still the `postscriptName`); traits do not override a name. A typed
+  `UIFont.Weight` or `SymbolicTraits` in the traits dictionary is kept in `fontAttributes`
   (`attributes_*`, `font_without_size_attribute`).
+- P7, text style. A headline style given by the user, typed or as its raw string, outranks a name: `pointSize` is the
+  size attribute or 0, the traits are bold alone, and the font has the size or 12 points and is neither test face
+  (`preferred_descriptor_nil_traits_unknown`).
 - P8. All are read back. `fixedAdvance` replaces each glyph's advance. A feature setting and a cascade list keep the
   face, and so do a character set alone and the face's full name as visible name. Another visible name leaves no
-  font: the descriptor's traits are 0, and the descriptor of the font made reports `classSansSerif` (`attribute_*`).
+  font: the descriptor's traits are 0, and the descriptor of the font made reports `classSansSerif`. A character the
+  face lacks takes its width from the listed face, the font differs from the plain one and its descriptor keeps the
+  list; a character neither has is as wide as without the list (`attribute_*`).
 
 Variants (P9-P14)
 - P9. `withFamily` and `withFace` drop the name; the weight of the dropped name is not kept. A face without a family
@@ -194,10 +200,6 @@ Fonts (P19-P22)
   regular then bold, ignores case, and is empty for a PostScript, empty or unknown name. After unregistering it
   still lists both faces (`names_*`).
 
-Also asked and not yet answered: a text style among user-given attributes, typed and as its raw string
-(`preferred_descriptor_nil_traits_unknown`); a cascade list with a character the face lacks
-(`attribute_cascade_list`); weight and symbolic traits given as typed values (`attributes_family_weight`).
-
 ## Ended the process
 
 Both are on a descriptor made with `init(fontAttributes:)` of a family and a traits dictionary whose `weight` is a
@@ -220,9 +222,13 @@ Not statements about Apple.
 - A descriptor that names no font of the target makes a font of the system font's regular file (T6 of
   [UIFontTextStyles](UIFontTextStyles.md)), which is not a system font: its `fontName` is that file's.
 - A preferred descriptor of an unknown style holds only the text style.
-- A `UIFont.Weight` or `UIFont.Width` given as an attribute or trait value is its raw number.
+- A trait value that is no number ends the process wherever the traits are matched or compared, as under "Ended the
+  process".
+- A known text style makes the preferred font of that style at the descriptor's size. Its `postscriptName`, derived
+  attributes and matching, and any attribute beside it other than a name and a size, end the process.
 - A system font's `fontName` is `NashiSystemFont-` and its style (T7 of [UIFontTextStyles](UIFontTextStyles.md)).
-- A cascade list is kept with the font; text with a character the face lacks then ends the process.
+- A listed descriptor names a face by its name, with or without a size; text that neither the face nor the list has ends the
+  process.
 - `familyNames` lists, in alphabetical order, the families registered so far; the target has no installed fonts.
 - The name of the system font's regular file, used without a registration of that name, names the default font.
 - Text with a matrix or a fixed advance is measured by `NSString.size(withAttributes:)`; other measuring and drawing
@@ -232,14 +238,18 @@ Not statements about Apple.
   process.
 - A size attribute that is NaN or not above 0 gives a font of 12 points.
 - A query this memo cannot answer ends the process: a face without family or name that some font has, traits or a
-  weight without name or family, a known text style among user-given attributes, the attributes of a system font, and
-  trait combinations outside P11.
+  weight without name or family, the attributes of a system font, and trait
+  combinations outside P11.
 
 ## Not probed
 
 - A face without a family: which font it names depends on the fonts installed on the simulator.
   `variant_face_on_name` records it, and `variant_face_on_family` asks the descriptor's keys and `pointSize` alone.
 - A weight trait with `withDesign`.
+- A user-given text style other than headline, its raw name beside family or traits, and the made font at the style's
+  own default size: `pointSize`, traits and equality with `preferredFont(forTextStyle:).withSize(_:)` for each style
+  would settle them.
+- The line height of text that a cascade list serves, and a listed descriptor at another size than the font.
 - A cascade list with a character neither face has: the width itself, which would come from the simulator's installed
   fonts; only its equality with the width without the list is asked.
 - Trait combinations on a system font other than those of P11, and leading on a test font.
