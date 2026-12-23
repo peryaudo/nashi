@@ -1,0 +1,23 @@
+{
+  "probe": "QuartzCore/CATransaction/layout_shown_on_commit",
+  "records": [
+    {
+      "key": "innerCommit",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "outerCommit",
+      "kind": "value",
+      "value": ["layoutSublayers layer", "layoutSubviews view", "draw view"]
+    },
+    {
+      "key": "turn",
+      "kind": "value",
+      "value": []
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e09f638120f9deff16fe5bbef72feb90df27fc4f4d435ccce0003fa5f55859c0"
+}

@@ -1,0 +1,28 @@
+{
+  "probe": "QuartzCore/CATransaction/granite_valley_redraw_order",
+  "records": [
+    {
+      "key": "first",
+      "kind": "value",
+      "value": ["layoutSubviews ridge", "layoutSubviews creek", "draw ridge", "draw creek"]
+    },
+    {
+      "key": "marked",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "flush",
+      "kind": "value",
+      "value": ["layoutSubviews creek", "draw ridge", "draw creek"]
+    },
+    {
+      "key": "again",
+      "kind": "value",
+      "value": []
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c8e6243f43d056b09e62bfb88173e13539354b35ddb06f1da3e74dd90764f6e7"
+}

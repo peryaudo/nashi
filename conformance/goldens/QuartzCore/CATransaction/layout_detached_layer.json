@@ -1,0 +1,23 @@
+{
+  "probe": "QuartzCore/CATransaction/layout_detached_layer",
+  "records": [
+    {
+      "key": "marked",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "flush",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "turn",
+      "kind": "value",
+      "value": []
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "863f04a6c370af28c1d63b3636708a3e26d80205c506941f7cd6a2c44e742046"
+}

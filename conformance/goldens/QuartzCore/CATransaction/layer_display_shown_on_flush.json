@@ -1,0 +1,23 @@
+{
+  "probe": "QuartzCore/CATransaction/layer_display_shown_on_flush",
+  "records": [
+    {
+      "key": "marked",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "flush",
+      "kind": "value",
+      "value": ["display layer"]
+    },
+    {
+      "key": "secondFlush",
+      "kind": "value",
+      "value": []
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "888c0c92d5751b1b24f08d80be37d87ae2fa7a0ac34ce0f2c793fa25338dd67f"
+}

@@ -1,0 +1,23 @@
+{
+  "probe": "QuartzCore/CATransaction/layout_detached_and_hidden_view",
+  "records": [
+    {
+      "key": "marked",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "flush",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "turn",
+      "kind": "value",
+      "value": []
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "70876549cef4b3ac1bf9f792a0514437165360a6268db683341bd0457aa6b7db"
+}

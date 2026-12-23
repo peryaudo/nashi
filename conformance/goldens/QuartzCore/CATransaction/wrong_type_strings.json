@@ -1,0 +1,18 @@
+{
+  "probe": "QuartzCore/CATransaction/wrong_type_strings",
+  "records": [
+    {
+      "key": "duration",
+      "kind": "value",
+      "value": 2.0
+    },
+    {
+      "key": "durationStored",
+      "kind": "value",
+      "value": 2.0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ecf2eaa45a7d78417976d404ece72c22ddce80def8140ead1104dda7f5f7f330"
+}

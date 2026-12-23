@@ -1,0 +1,28 @@
+{
+  "probe": "QuartzCore/CATransaction/layout_shown_on_flush",
+  "records": [
+    {
+      "key": "firstFlush",
+      "kind": "value",
+      "value": ["layoutSublayers layer", "layoutSubviews view", "draw view"]
+    },
+    {
+      "key": "firstTurn",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "marked",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "flush",
+      "kind": "value",
+      "value": ["layoutSublayers layer", "layoutSubviews view", "draw view"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2b66603d47f747fce7350ba8d9a709b9f10c68ad4298a68fec664d9be8fa64cb"
+}

@@ -1,0 +1,18 @@
+{
+  "probe": "QuartzCore/CATransaction/layout_shown_on_turn",
+  "records": [
+    {
+      "key": "marked",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "turn",
+      "kind": "value",
+      "value": ["layoutSublayers layer", "layoutSubviews view", "draw view"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b3262f5a38af5780d6a25a77d84ada25d8a1cfd971acb85dba81e8a335bba12b"
+}

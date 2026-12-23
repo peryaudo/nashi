@@ -1,0 +1,23 @@
+{
+  "probe": "QuartzCore/CATransaction/layout_shown_flush_inside_explicit",
+  "records": [
+    {
+      "key": "flushInside",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "commit",
+      "kind": "value",
+      "value": ["layoutSublayers layer", "layoutSubviews view", "draw view"]
+    },
+    {
+      "key": "flushAfter",
+      "kind": "value",
+      "value": []
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "07263fce3a7fcf669ba3ffa7c55c645302ccd6aaf37f0f9b1af4a74646b0481f"
+}

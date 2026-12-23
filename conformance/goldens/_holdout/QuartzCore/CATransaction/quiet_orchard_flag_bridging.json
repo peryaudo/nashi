@@ -1,0 +1,28 @@
+{
+  "probe": "QuartzCore/CATransaction/quiet_orchard_flag_bridging",
+  "records": [
+    {
+      "key": "number",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "zero",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "stored",
+      "kind": "value",
+      "value": 1.0
+    },
+    {
+      "key": "duration",
+      "kind": "value",
+      "value": 9.0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "abe6cf8c7b3a2c21caa252724527e5dc6f9fa3e82bc383371f398c7c4a80ba67"
+}
