@@ -296,9 +296,169 @@
       "key": "BIZUDGothic-Bold.total",
       "kind": "value",
       "value": 11756
+    },
+    {
+      "key": "kept.registered",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "kept.sameFace",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "kept.u3a.mapped",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "kept.u3a.member",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "kept.u200b.mapped",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "kept.u200b.member",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "kept.u2010.mapped",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "kept.u2010.member",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "kept.u2011.mapped",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "kept.u2011.member",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "kept.u2060.mapped",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "kept.u2060.member",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "kept.ua789.mapped",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "kept.ua789.member",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "kept.ufeff.mapped",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "kept.ufeff.member",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "noColon.registered",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "noColon.sameFace",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "noColon.u3a.mapped",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "noColon.u3a.member",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "noColon.u200b.mapped",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "noColon.u200b.member",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "noColon.u2010.mapped",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "noColon.u2010.member",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "noColon.u2011.mapped",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "noColon.u2011.member",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "noColon.u2060.mapped",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "noColon.u2060.member",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "noColon.ua789.mapped",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "noColon.ua789.member",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "noColon.ufeff.mapped",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "noColon.ufeff.member",
+      "kind": "value",
+      "value": false
     }
   ],
   "schema": 1,
   "screenshots": [],
-  "source_sha256": "220e4c12ac02268471ececf8e15e2dc5cd1b7d47874a4c08e950ee84146c7d7d"
+  "source_sha256": "916229c56962137be8bf180c5531b0948f5c21250b786b609fbf2d393c05a931"
 }

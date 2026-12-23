@@ -81,9 +81,409 @@
       "key": "LiberationSans-Bold.total",
       "kind": "value",
       "value": 2335
+    },
+    {
+      "key": "kept.registered",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "kept.sameFace",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "kept.u3a.mapped",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "kept.u3a.member",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "kept.u200b.mapped",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "kept.u200b.member",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "kept.u2010.mapped",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "kept.u2010.member",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "kept.u2011.mapped",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "kept.u2011.member",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "kept.u2060.mapped",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "kept.u2060.member",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "kept.ua789.mapped",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "kept.ua789.member",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "kept.ufeff.mapped",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "kept.ufeff.member",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "noZeroWidth.registered",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "noZeroWidth.sameFace",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "noZeroWidth.u3a.mapped",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "noZeroWidth.u3a.member",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "noZeroWidth.u200b.mapped",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "noZeroWidth.u200b.member",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "noZeroWidth.u2010.mapped",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "noZeroWidth.u2010.member",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "noZeroWidth.u2011.mapped",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "noZeroWidth.u2011.member",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "noZeroWidth.u2060.mapped",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "noZeroWidth.u2060.member",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "noZeroWidth.ua789.mapped",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "noZeroWidth.ua789.member",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "noZeroWidth.ufeff.mapped",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "noZeroWidth.ufeff.member",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "noA789.registered",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "noA789.sameFace",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "noA789.u3a.mapped",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "noA789.u3a.member",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "noA789.u200b.mapped",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "noA789.u200b.member",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "noA789.u2010.mapped",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "noA789.u2010.member",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "noA789.u2011.mapped",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "noA789.u2011.member",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "noA789.u2060.mapped",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "noA789.u2060.member",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "noA789.ua789.mapped",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "noA789.ua789.member",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "noA789.ufeff.mapped",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "noA789.ufeff.member",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "noA789Colon.registered",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "noA789Colon.sameFace",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "noA789Colon.u3a.mapped",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "noA789Colon.u3a.member",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "noA789Colon.u200b.mapped",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "noA789Colon.u200b.member",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "noA789Colon.u2010.mapped",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "noA789Colon.u2010.member",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "noA789Colon.u2011.mapped",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "noA789Colon.u2011.member",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "noA789Colon.u2060.mapped",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "noA789Colon.u2060.member",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "noA789Colon.ua789.mapped",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "noA789Colon.ua789.member",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "noA789Colon.ufeff.mapped",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "noA789Colon.ufeff.member",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "noHyphen.registered",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "noHyphen.sameFace",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "noHyphen.u3a.mapped",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "noHyphen.u3a.member",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "noHyphen.u200b.mapped",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "noHyphen.u200b.member",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "noHyphen.u2010.mapped",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "noHyphen.u2010.member",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "noHyphen.u2011.mapped",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "noHyphen.u2011.member",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "noHyphen.u2060.mapped",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "noHyphen.u2060.member",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "noHyphen.ua789.mapped",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "noHyphen.ua789.member",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "noHyphen.ufeff.mapped",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "noHyphen.ufeff.member",
+      "kind": "value",
+      "value": true
     }
   ],
   "schema": 1,
   "screenshots": [],
-  "source_sha256": "f8fc474f200eb042ac8655db1c93c5792ab0fb1945981324c7972230295caf4e"
+  "source_sha256": "e4648d82679766f00069979fe7204542d6dff487c83ba8e654b747b3ae8cd217"
 }
