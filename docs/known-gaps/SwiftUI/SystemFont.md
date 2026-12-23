@@ -261,7 +261,9 @@ width rule for all inputs. See [NavigationStack](../../spec/SwiftUI/NavigationSt
   `search_prompt_field_layout`, are each one request's observation and may change on the next.
 - `lone_text_button_points` was quarantined (§7.2) because three runs of the simulator did not agree on its records. A later
   request's three runs agreed, and the oracle refuses a golden for a quarantined id, so it is discarded (ADR-0075) and its source is
-  asked again, unchanged but for the name, as `lone_text_button_resampled`; that answer is open. The probe draws the window of a screen over a grouped list whose only toolbar item is
+  asked again, unchanged but for the name, as `lone_text_button_resampled`, which has a golden: (251, 251, 255) at `besideText`,
+  `leadingInside` and `trailingInside`, (236, 236, 240) at `leadingOutside` and `trailingOutside`, and black at `textDarkest`.
+  The probe draws the window of a screen over a grouped list whose only toolbar item is
   `Button(action: {}, label: { Text("Allow Push") })`, and samples at y 84: `besideText` at x 277, `leadingInside` at 273,
   `leadingOutside` at 268, `trailingInside` at 383.666667 and `trailingOutside` at 388.666667, with `textDarkest`, the darkest
   pixel of the box 87.333333 by 20 at (284.666667, 74). Which record varied is not known. These steady probes, each with a golden,
@@ -275,6 +277,11 @@ width rule for all inputs. See [NavigationStack](../../spec/SwiftUI/NavigationSt
     `Text("A")`, and record the bar's views and the shape's fill over the grouped list and a painted color.
 
   The last four record the shape of a short title, not of this one. See [NavigationStack](../../spec/SwiftUI/NavigationStack.md).
+- `lone_text_button_resampled` fails on the target. `besideText` and `textDarkest` agree. At `leadingInside` the target gives the
+  grouped background (242, 242, 247) where the oracle records the shape's fill, and at `leadingOutside` it gives the same background
+  where the oracle records the material's shadow, which is not drawn (PROMPT.md §8, L5). The judge prints only its first five
+  differences, so the two trailing records are not reported here. The target's shape therefore starts right of x 273; its width and
+  the width of its text were not measured. The area judge reports 72/180 public probes passing and 108 failing.
 - `lone_narrow_button_points` fails at `at340` and `at389`, two points just outside the shape: the oracle records (235, 235, 240) and
   (236, 236, 241), the material's shadow over the grouped background, and the target gives the background (242, 242, 247). The shadow is not
   drawn (PROMPT.md §8, L5). Its six points inside the shape agree.

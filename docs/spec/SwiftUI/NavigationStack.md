@@ -406,5 +406,7 @@ over the color. The target keeps its one fill, (251, 251, 255).
 380 and 384, inside a shape 44 wide that ends at 386, and (235, 235, 240) at x 340 and (236, 236, 241) at x 389, outside it, where the
 material's shadow darkens the grouped background. The target gives the six inner points and draws no shadow.
 `SwiftUI/SystemFont/lone_text_button_points` was quarantined (three oracle runs did not agree) and is asked again as
-`SwiftUI/SystemFont/lone_text_button_resampled`, not yet verified; the long title's shape and text are those of
+`SwiftUI/SystemFont/lone_text_button_resampled`, which records (251, 251, 255) at x 273, 277 and 383.666667 of the row at y 84,
+(236, 236, 240) at x 268 and 388.666667, and black as the darkest pixel of the text's box. The target gives the background at x 273.
+The long title's shape and text are also those of
 `toolbar_long_button_drawing`, which does not build on the target because it makes its button from a title string.
