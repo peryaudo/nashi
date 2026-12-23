@@ -154,7 +154,10 @@ Probe names are under `QuartzCore/AnimationObjects/`. The numbers are those of t
   reads into a stored dictionary.
 - U10 (`default_values_*`): only `removedOnCompletion` (true; `isRemovedOnCompletion` answers nil), `speed` 1,
   `fillMode`, `calculationMode`, `type`, `endProgress` 1, and a spring's mass, stiffness, damping and
-  `allowsOverdamping` have a default; every other key answers nil.
+  `allowsOverdamping` have a default, each as asked of a class that has the property; every other property of
+  a class, and the unset key, answers nil there. What a class answers for a property only other animation
+  classes have is asked by the `…OtherKeys` records of the same probes, which the oracle has not answered yet;
+  the statement above does not cover it.
 - U11 (`default_override_*`): a subclass's override supplies the typed getter and the value by key of a property
   with nothing set, but not the value of an arbitrary key.
 - U12, U13 (`copy_*`): a copy has the original's class, its values and arbitrary keys, and shares the same objects;

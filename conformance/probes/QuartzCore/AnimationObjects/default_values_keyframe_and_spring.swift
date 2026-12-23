@@ -31,6 +31,13 @@ private let animationKeys = timingKeys + ["timingFunction", "delegate", "removed
 private let propertyKeys = animationKeys + ["keyPath", "additive", "isAdditive", "cumulative",
     "isCumulative", "valueFunction"]
 
+private let classKeys = ["keyPath", "additive", "isAdditive", "cumulative", "isCumulative",
+    "valueFunction", "fromValue", "toValue", "byValue", "values", "path", "keyTimes", "timingFunctions",
+    "calculationMode", "rotationMode", "tensionValues", "continuityValues", "biasValues", "mass",
+    "stiffness", "damping", "initialVelocity", "settlingDuration", "allowsOverdamping",
+    "perceptualDuration", "bounce", "animations", "type", "subtype", "startProgress", "endProgress",
+    "filter"]
+
 private func defaults(_ type: CAAnimation.Type, _ keys: [String]) -> [String: Any] {
     var result: [String: Any] = [:]
     for key in keys + ["unsetKey"] { result[key] = seen(type.defaultValue(forKey: key)) }
@@ -45,4 +52,6 @@ func probe_QuartzCore_AnimationObjects_default_values_keyframe_and_spring(_ r: R
     r.record("spring", defaults(CASpringAnimation.self, propertyKeys + ["fromValue", "toValue",
         "byValue", "mass", "stiffness", "damping", "initialVelocity", "settlingDuration",
         "allowsOverdamping", "perceptualDuration", "bounce"]))
+    r.record("keyframeOtherKeys", defaults(CAKeyframeAnimation.self, classKeys))
+    r.record("springOtherKeys", defaults(CASpringAnimation.self, classKeys))
 }
