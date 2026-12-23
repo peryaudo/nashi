@@ -24,9 +24,29 @@
         "fontName": "BIZUDGothic-Bold",
         "pointSize": 16.0
       }
+    },
+    {
+      "key": "boldTypedKept",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "lightTypedKept",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "mediumTypedKept",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "symbolicTypedKept",
+      "kind": "value",
+      "value": true
     }
   ],
   "schema": 1,
   "screenshots": [],
-  "source_sha256": "47c55de59859f897aa6b4f23ed54e9b2a85981f936a161923e6963d7dee5b949"
+  "source_sha256": "5c5aaafacec77fb4b44fb86afdc19c6afe07a5d86a36106e192a7f482ffe38aa"
 }
