@@ -100,9 +100,145 @@
       "key": "shifted.position",
       "kind": "geometry",
       "value": [20.0, 30.0]
+    },
+    {
+      "key": "moved.bounds",
+      "kind": "geometry",
+      "value": [35.5625, 57.9375, 13.5625, 2.09375]
+    },
+    {
+      "key": "moved.ascent",
+      "kind": "geometry",
+      "value": 57.9375
+    },
+    {
+      "key": "moved.capHeight",
+      "kind": "geometry",
+      "value": 44.03125
+    },
+    {
+      "key": "moved.position",
+      "kind": "geometry",
+      "value": [55.5625, 100.0]
+    },
+    {
+      "key": "moved.pixels",
+      "kind": "sample",
+      "value": [
+        [1.0, 1.0, 1.0, 1.0],
+        [0.0, 0.0, 0.0, 1.0],
+        [0.0, 0.0, 0.0, 1.0],
+        [0.12549, 0.12549, 0.12549, 1.0],
+        [1.0, 1.0, 1.0, 1.0],
+        [1.0, 1.0, 1.0, 1.0],
+        [0.0, 0.0, 0.0, 1.0],
+        [1.0, 1.0, 1.0, 1.0]
+      ]
+    },
+    {
+      "key": "turned.bounds",
+      "kind": "geometry",
+      "value": [28.45, 46.35, 10.85, 1.675]
+    },
+    {
+      "key": "turned.ascent",
+      "kind": "geometry",
+      "value": 46.35
+    },
+    {
+      "key": "turned.capHeight",
+      "kind": "geometry",
+      "value": 35.225
+    },
+    {
+      "key": "turned.position",
+      "kind": "geometry",
+      "value": [20.0, 100.0]
+    },
+    {
+      "key": "turned.pixels",
+      "kind": "sample",
+      "value": [
+        [0.0, 0.0, 0.0, 1.0],
+        [1.0, 1.0, 1.0, 1.0],
+        [0.0, 0.0, 0.0, 1.0],
+        [0.109804, 0.109804, 0.109804, 1.0],
+        [1.0, 1.0, 1.0, 1.0],
+        [1.0, 1.0, 1.0, 1.0],
+        [1.0, 1.0, 1.0, 1.0],
+        [1.0, 1.0, 1.0, 1.0]
+      ]
+    },
+    {
+      "key": "slanted.bounds",
+      "kind": "geometry",
+      "value": [35.5625, 57.9375, 13.5625, 2.09375]
+    },
+    {
+      "key": "slanted.ascent",
+      "kind": "geometry",
+      "value": 57.9375
+    },
+    {
+      "key": "slanted.capHeight",
+      "kind": "geometry",
+      "value": 44.03125
+    },
+    {
+      "key": "slanted.position",
+      "kind": "geometry",
+      "value": [20.0, 100.0]
+    },
+    {
+      "key": "slanted.pixels",
+      "kind": "sample",
+      "value": [
+        [1.0, 1.0, 1.0, 1.0],
+        [1.0, 1.0, 1.0, 1.0],
+        [1.0, 1.0, 1.0, 1.0],
+        [1.0, 1.0, 1.0, 1.0],
+        [0.0, 0.0, 0.0, 1.0],
+        [0.0, 0.0, 0.0, 1.0],
+        [1.0, 1.0, 1.0, 1.0],
+        [0.0, 0.0, 0.0, 1.0]
+      ]
+    },
+    {
+      "key": "raised.bounds",
+      "kind": "geometry",
+      "value": [35.5625, 57.9375, 13.5625, 2.09375]
+    },
+    {
+      "key": "raised.ascent",
+      "kind": "geometry",
+      "value": 57.9375
+    },
+    {
+      "key": "raised.capHeight",
+      "kind": "geometry",
+      "value": 44.03125
+    },
+    {
+      "key": "raised.position",
+      "kind": "geometry",
+      "value": [20.0, 100.0]
+    },
+    {
+      "key": "raised.pixels",
+      "kind": "sample",
+      "value": [
+        [1.0, 1.0, 1.0, 1.0],
+        [0.0, 0.0, 0.0, 1.0],
+        [0.0, 0.0, 0.0, 1.0],
+        [0.12549, 0.12549, 0.12549, 1.0],
+        [1.0, 1.0, 1.0, 1.0],
+        [1.0, 1.0, 1.0, 1.0],
+        [0.0, 0.0, 0.0, 1.0],
+        [1.0, 1.0, 1.0, 1.0]
+      ]
     }
   ],
   "schema": 1,
   "screenshots": [],
-  "source_sha256": "3d86651ee2be8a0cf603bd4482a06a5af587bb53218e3005d228211c7ed72b3e"
+  "source_sha256": "be2ba12c6c74b6f11e4b8939a59472f574acacd7145bef0b6e083bcfb5e2c6c2"
 }

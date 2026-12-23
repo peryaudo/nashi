@@ -1,0 +1,62 @@
+{
+  "probe": "CoreText/LineDrawing/glassblower_furnace_tilting",
+  "records": [
+    {
+      "key": "offset.bounds",
+      "kind": "geometry",
+      "value": [69.328125, 86.90625, 20.34375, 3.140625]
+    },
+    {
+      "key": "offset.vertical",
+      "kind": "geometry",
+      "value": [86.90625, 66.046875]
+    },
+    {
+      "key": "offset.position",
+      "kind": "geometry",
+      "value": [109.328125, 110.0]
+    },
+    {
+      "key": "leaning.bounds",
+      "kind": "geometry",
+      "value": [69.328125, 86.90625, 20.34375, 3.140625]
+    },
+    {
+      "key": "leaning.vertical",
+      "kind": "geometry",
+      "value": [86.90625, 66.046875]
+    },
+    {
+      "key": "leaning.position",
+      "kind": "geometry",
+      "value": [40.0, 110.0]
+    },
+    {
+      "key": "tipped.bounds",
+      "kind": "geometry",
+      "value": [41.596875, 0.0, 0.0, -1.884375]
+    },
+    {
+      "key": "tipped.vertical",
+      "kind": "geometry",
+      "value": [-52.14375, -39.628125]
+    },
+    {
+      "key": "tipped.position",
+      "kind": "geometry",
+      "value": [40.0, 110.0]
+    },
+    {
+      "key": "pixels",
+      "kind": "sample",
+      "value": [
+        [0.847059, 0.298039, 0.47451, 1.0],
+        [1.0, 1.0, 1.0, 1.0],
+        [1.0, 1.0, 1.0, 1.0]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c8f1b2d281ce15441c198eead92e44e6c3700f78326868812c35b7d26feaa54d"
+}
