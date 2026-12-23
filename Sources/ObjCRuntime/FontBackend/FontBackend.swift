@@ -219,6 +219,45 @@ public final class FontFace: @unchecked Sendable {
         return (CGFloat(extents.x_bearing), CGFloat(extents.y_bearing + extents.height),
                 CGFloat(extents.width), CGFloat(-extents.height))
     }
+
+    /// The ink rectangle of every glyph of `text` at its shaped position, and the advance of
+    /// the whole, in font units with y up from the baseline. A blank glyph has an empty
+    /// rectangle at its pen position.
+    public func inkBoxes(_ text: String, member: String) -> (boxes: [CGRect], advance: CGFloat) {
+        guard let length = Int32(exactly: text.utf8.count) else { nashiUnimplemented(member) }
+        let buffer = hb_buffer_create()!
+        defer { hb_buffer_destroy(buffer) }
+        hb_buffer_add_utf8(buffer, text, length, 0, length)
+        hb_buffer_guess_segment_properties(buffer)
+        hb_buffer_set_flags(buffer, HB_BUFFER_FLAG_REMOVE_DEFAULT_IGNORABLES)
+        hb_shape(font, buffer, nil, 0)
+        var count: UInt32 = 0
+        let glyphs = hb_buffer_get_glyph_infos(buffer, &count)
+        guard count > 0 else { return ([], 0) }
+        guard let glyphs, let positions = hb_buffer_get_glyph_positions(buffer, nil) else {
+            nashiUnimplemented(member)
+        }
+        var boxes: [CGRect] = []
+        var pen: CGFloat = 0
+        for index in 0..<Int(count) {
+            var extents = hb_glyph_extents_t()
+            guard glyphs[index].codepoint != 0,
+                  hb_font_get_glyph_extents(font, glyphs[index].codepoint, &extents) != 0 else {
+                nashiUnimplemented(member)
+            }
+            let position = positions[index]
+            let x = pen + CGFloat(position.x_offset) + CGFloat(extents.x_bearing)
+            if extents.width == 0 || extents.height == 0 {
+                boxes.append(CGRect(x: pen, y: 0, width: 0, height: 0))
+            } else {
+                // HarfBuzz gives the top edge and a negative height.
+                boxes.append(CGRect(x: x, y: CGFloat(position.y_offset) + CGFloat(extents.y_bearing + extents.height),
+                                    width: CGFloat(extents.width), height: -CGFloat(extents.height)))
+            }
+            pen += CGFloat(position.x_advance)
+        }
+        return (boxes, pen)
+    }
 }
 
 /// One glyph of a shaped string, in font units. `cluster` counts UTF-16 code units.

@@ -2,31 +2,8 @@
 
 import CoreGraphics
 import Foundation
-internal import _FoundationICU
-internal import CNashiICULink
+internal import NashiFontBackend
 internal import NashiRuntime
-
-private func lineBreakOffsets(_ text: String, member: String) -> Set<Int> {
-    let units = Array(text.utf16)
-    guard let length = Int32(exactly: units.count) else {
-        nashiUnimplemented(member)
-    }
-    return units.withUnsafeBufferPointer { buffer in
-        var status = U_ZERO_ERROR
-        guard let iterator = swift_ubrk_open(UBRK_LINE, "root", buffer.baseAddress, length, &status),
-              status.rawValue <= 0 else {
-            nashiUnimplemented(member)
-        }
-        defer { swift_ubrk_close(iterator) }
-        var offsets: Set<Int> = []
-        var offset = swift_ubrk_first(iterator)
-        while offset != UBRK_DONE {
-            offsets.insert(Int(offset))
-            offset = swift_ubrk_next(iterator)
-        }
-        return offsets
-    }
-}
 
 public class CTFramesetter: Hashable {
     internal let text: NSAttributedString
@@ -50,7 +27,7 @@ public class CTFramesetter: Hashable {
             return CTFrame(range: range, lines: [], origins: [])
         }
         let chars = Array(substring.string)
-        let breakOffsets = lineBreakOffsets(substring.string, member: member)
+        guard let breakOffsets = lineBreakOffsets(substring.string) else { nashiUnimplemented(member) }
         var offsets = [0]
         for char in chars { offsets.append(offsets.last! + char.utf16.count) }
         let ascent = CTFontGetAscent(font).rounded()

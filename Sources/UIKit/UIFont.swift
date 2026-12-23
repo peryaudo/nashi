@@ -390,17 +390,19 @@ extension NSAttributedString.Key {
 
 extension NSString {
     public func size(withAttributes attrs: [NSAttributedString.Key: Any]? = nil) -> CGSize {
-        guard let attrs, attrs.count == 1, let font = attrs[.font] as? UIFont else {
-            nashiUnimplemented("NSString.size(withAttributes:)")
-        }
+        let member = "NSString.size(withAttributes:)"
+        guard let attrs, attrs.count == 1, let font = attrs[.font] as? UIFont else { nashiUnimplemented(member) }
         let lines = (self as String).split(omittingEmptySubsequences: false, whereSeparator: { $0.isNewline })
+        // TextMeasurement draws with the font's own face; text that cascades is measured run by run.
+        guard lines.contains(where: { font.runs(String($0))?.contains { $0.face !== font.face } == true }) else {
+            return TextMeasurement(self as String, attributes: attrs, member: member).size()
+        }
         let width = lines.map { line -> CGFloat in
-            let member = "NSString.size(withAttributes:)"
             guard let runs = font.runs(String(line)) else { nashiUnimplemented(member) }
             return runs.reduce(0) { total, run in
                 total + run.face.measure(run.text, member: member).0 * font.pointSize / CGFloat(run.face.units)
             }
         }.max() ?? 0
-        return CGSize(width: width, height: CGFloat(max(1, lines.count)) * font.lineHeight)
+        return CGSize(width: width, height: CGFloat(lines.count) * font.lineHeight)
     }
 }

@@ -197,3 +197,4 @@ ImageIO/ImageDestination
 UIKit/ParagraphStyle
 UIKit/UIFontMetrics
 CoreText/LinePositions
+UIKit/StringMeasurement

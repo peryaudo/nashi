@@ -3,8 +3,8 @@
 
 Spec memo for measuring text held by `NSString` and `NSAttributedString`: `size(withAttributes:)`, `size()`, the two
 `boundingRect` methods, the option set `NSStringDrawingOptions` they take and the class `NSStringDrawingContext`.
-"Documented behavior" is own-words summaries of the cited pages. "Earlier oracle answers" states only what a cited golden
-records. The oracle has not run for this area; everything else is under "Unspecified".
+"Documented behavior" is own-words summaries of the cited pages. "Earlier oracle answers" and "Oracle answers" state only
+what a cited golden records. "Unspecified" keeps the questions as they were asked; "Oracle answers" answers them.
 
 ## Sources
 
@@ -23,6 +23,7 @@ Read 2026-12-22, at most one page per second, as the JSON form under
 | [font] | F/nsattributedstring/key/font |
 | [opt] | U/nsstringdrawingoptions and the pages of `init(rawValue:)` and its five type properties |
 | [ctx] | U/nsstringdrawingcontext and the pages of its five properties |
+| [tabs] | U/nsparagraphstyle/tabstops |
 
 The two draw pages are read for what they say of the layout that measuring shares; drawing is not part of the area.
 
@@ -151,7 +152,76 @@ Unless a size or face is named, BIZ UDGothic regular at 20 (a character is 10 wi
 - U20. Option values: `rawValue` of each of the five options (record whole), and `init(rawValue:)` with a value holding
   other bits: kept or dropped.
 
+## Oracle answers
+
+Probes are of `conformance/probes/UIKit/StringMeasurement/`; BIZ is BIZ UDGothic, Liberation is Liberation Sans.
+
+- U1, U19. `size()` equals `size(withAttributes:)` for one font, mutable strings included, and the two `boundingRect`
+  methods agree (`size_single_line`, `size_multiple_lines`, `size_mutable_after_append`, `string_matches_attributed`).
+- U2. An empty attributed string, whatever attributes it was made with, and an empty `NSString` without attributes are
+  0 by 13.8 with a descent of 2.759766; an empty `NSString` with BIZ at 20 is 0 by 20 (`empty_size`, `empty_bounds`).
+- U3. "\n", "\r", "\r\n" (once), U+000C, U+0085, U+2028 and U+2029 end a line, and a line end at the end of the text
+  adds an empty line. "\n\r" ends two. U+000B ends none and has no width. In "aa\tbb" the second "aa" starts at 28
+  (`break_line_feeds`, `break_carriage_returns`, `break_unicode_separators`, `break_control_characters`). The twelve
+  stops 28 points apart are the default of [tabs].
+- U4. Pair kerning applies, within one run of equal fonts and not across runs of different size
+  (`size_proportional_kerning`, `adjacent_runs_kerning`).
+- U5, U6. Plain mode measures the first hard line alone. The origin is (0, minus the descent), the height ascent plus
+  descent whatever the height limit, and the width is cut to the width limit (`plain_origin_square_face`,
+  `plain_origin_proportional`, `plain_with_newline`, `plain_small_limits`).
+- U7. Fragment mode breaks at line break opportunities, and inside a word that is wider than the limit; trailing white
+  space does not count in the fit. The width is the widest line with its trailing space, cut to the limit; the origin is
+  (0, 0) (`wrap_word_widths`, `wrap_runs_of_spaces`, `wrap_long_word`, `wrap_punctuation`, `wrap_proportional`).
+- U8. A width of 0, a negative width, `.greatestFiniteMagnitude` and `.infinity` set no limit (`limit_zero_width`,
+  `limit_negative`, `limit_greatest_finite`, `limit_infinite`). On one line a height of 0 or below changes nothing
+  (`limit_zero_height`).
+- U9. Only whole lines within the height are kept, and always one (`height_limit_wrapped`, `height_limit_hard_breaks`).
+- U10, U11. A line is ascent plus descent, unrounded. `usesFontLeading` adds the leading to every line, the last one
+  included, and in plain mode lowers the origin by it. `UIFont.lineHeight` of Liberation leaves the leading out
+  This contradicts D11 of [UIFontTextStyles](UIFontTextStyles.md) for the leading (`leading_proportional`,
+  `leading_proportional_large`, `leading_without_gap`, `fractional_line_steps`,
+  `fractional_widths`, `options_alone_against_plain`).
+- U12. A new context reads 0, 0 and a zero rectangle, and `minimumScaleFactor` reads back what was set. After measuring,
+  `actualScaleFactor` is 1 and `totalBounds` the returned rectangle; plain mode does not shrink
+  (`context_new_values`, `context_minimum_readback`, `context_after_measuring`, `context_nil_or_new`,
+  `context_shrink_plain`). `context_shrink_fragment` records, for a minimum of 0.5 and "aaa bbb" in 40 by 20, the
+  rectangle 39.375 by 40 and the factor 0.5625. The rule behind it is not known: measuring that would need it traps.
+- U13. `usesDeviceMetrics` gives the union of the glyphs' ink, from the baseline in plain mode and with y 0 on one line
+  in fragment mode; "aa\nbb" in fragment mode gives the typographic rectangle. A blank glyph is an empty rectangle at
+  its position, which the union takes only after another glyph: " " and "" give zero, "   " x and width 4.445313
+  (`glyph_bounds_plain`, `glyph_bounds_fragment`, `glyph_bounds_blank`).
+- U14. In fragment mode, when lines are dropped, `truncatesLastVisibleLine` ends the last kept line in an ellipsis; the
+  width stayed within the limit. Without fragment mode it does nothing (`truncation_height_limits`,
+  `truncation_long_word`, `truncation_without_fragment_origin`).
+- U15. `optionsResolvesNatural...` changes no rectangle (`options_alone_against_plain`,
+  `natural_alignment_with_fragment`).
+- U16, U17. A line's ascent, descent and leading are each the largest of its characters; the line end's font does not
+  count on a line with characters, and an empty line takes the font of its line end (`mixed_fonts_one_line`,
+  `mixed_fonts_one_line_large_proportional`, `mixed_fonts_on_line_feed`, `mixed_fonts_empty_line`,
+  `mixed_fonts_larger_second_line`).
+- U18. Runs of equal fonts shape together; a word of two fonts breaks as one word (`adjacent_runs_kerning`,
+  `wrap_inside_two_font_word`).
+- U20. The raw values are 1, 2, 8, 32 and 512 in the order of the declarations' fragment origin, leading, device metrics,
+  truncation and natural alignment; `init(rawValue:)` keeps other bits (`option_raw_values`, `option_init_other_bits`,
+  `option_set_union`).
+
+## Ended the process
+
+No documented precondition is known. Every trap is `nashiUnimplemented` for behavior that is not established: text
+without a font that is not empty, another attribute, a character without a glyph, a tab at or past 336, a NaN limit,
+a height of 0 or below over several lines, `usesFontLeading` on the default font, device metrics wider than the width
+limit, and a `minimumScaleFactor` between 0 and 1 (or NaN) on text that does not fit its hard lines.
+
 ## Not probed
 
 Text without `.font` (D12): it needs Helvetica, which is no test font. Right-to-left text and complex scripts: no test
 font settles them here.
+Also not probed, with what was chosen:
+- A height of 0 or below over several lines: "a\nb" in 100 by 0 and by -1.
+- Shrinking: "aaa bbb" and "aaaaaaa" with minima 0.5 and 0.9, widths 30, 40, 60, heights 20, 40, 1000.
+- The ellipsis: the longest prefix of the rest of the hard line that fits with U+2026 of the last kept character's font.
+  Liberation at 16 in fragment mode, "Hello, World Hello" at widths 40, 60, 90 and height 18; also "aa\nbb" at height 20.
+- Device metrics of several wrapped lines (taken as typographic, as for hard lines) and with a narrow width limit:
+  "Ag Ag" in Liberation at widths 20 and 1000.
+- A line end of another font after the last line: "aa\n" with the line feed in a larger font.
+- Kerning across a wrap: a line is shaped on its own.

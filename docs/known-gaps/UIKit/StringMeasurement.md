@@ -3,6 +3,15 @@
 
 What the area leaves out. The memo is `docs/spec/UIKit/StringMeasurement.md`.
 
+## Failing public probe
+
+- `context_shrink_fragment`: how far `minimumScaleFactor` shrinks text that does not fit, and the height it then
+  reports, cannot be told from this one record. It waits for further probes; until then such measuring traps.
+
+## Unestablished cases
+
+The traps and choices listed under "Ended the process" and "Not probed" of the memo.
+
 ## Left to later areas
 
 - Paragraph styles: `NSParagraphStyle`, `NSMutableParagraphStyle`, `NSAttributedString.Key.paragraphStyle`, and with them
