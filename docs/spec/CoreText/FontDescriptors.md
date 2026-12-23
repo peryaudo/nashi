@@ -286,6 +286,17 @@ The set holds at most eighty public probes, so these share a probe with a neighb
   the weight trait 0.4 or only the style `Bold`, and only the symbolic traits italic, monospace, or bold and
   monospace, by `font_from_empty_descriptor`. Each records whether the font is a
   test font, its name if so, its size and its symbolic traits; the goldens are the answer.
+- U5, the languages of a face: `attributes_family_only` reads them without reading the features, for the family
+  `Liberation Sans`, for `BIZUDGothic-Regular`, and for renamed copies of `LiberationSans-Regular` whose `cmap` is
+  rebuilt, with any point on an existing glyph: ASCII only; every letter and mark of planes 0 to 2 (general category
+  L or M of Unicode 15.0); the basic Latin letters, the Russian letters, the Greek letters or the kana only; the
+  original set with the `OS/2` Unicode ranges, code page ranges or both cleared, with the Windows name records
+  marked Japanese, or without `GSUB` and `GPOS`; and the original set less one point, for 10 points, recording the
+  languages dropped and added against the unedited rebuild. A language listed twice stays twice in each record.
+  `copy_attribute_each_key_named_japanese` still reads languages and features of two faces.
+- U5, not probed: finding by bisection, for every listed language, the points whose removal drops it. Each step is
+  a font written, registered and read, and several hundred languages over sets of thousands of points need more
+  steps than one probe's second (R19) holds.
 
 ## Not probed
 
