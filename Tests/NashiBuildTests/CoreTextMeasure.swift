@@ -270,6 +270,17 @@ func testUnrecordedCut(_ mode: String, _ font: CTFont) {
     case "cutComposed":
         let text = line("abq\u{301}cd", font)
         _ = CTLineCreateTruncatedLine(text, width(text) - 1, .start, nil)
+    case "squeezeComposedKana", "cutComposedBehindJoined":
+        precondition(CTFontManagerRegisterFontsForURL(URL(fileURLWithPath: CommandLine.arguments[2]), .process, nil))
+        let biz = CTFontCreateWithName("BIZUDGothic-Regular", 20, nil)
+        if mode == "squeezeComposedKana" {
+            let kana = line("\u{65E5}\u{304B}\u{3099}\u{672C}", biz)
+            _ = CTLineCreateJustifiedLine(kana, 1, width(kana) - 4)
+        } else {
+            // The cut goes through the joined tone letters, so the composed q stands behind what is left of them.
+            _ = CTLineCreateTruncatedLine(line("xy\u{2E5}\u{2E9}q\u{301}w", biz),
+                width(line("q\u{301}w", biz)) + 0.5, .start, nil)
+        }
     case "cutEmSpace":
         _ = CTLineCreateTruncatedLine(line("abc\u{2003}defghijklmnop", font), 61, .end, token)
     case "cutSpaceRun":
@@ -298,7 +309,7 @@ func testUnsupported(_ mode: String) {
     let attributed = NSMutableAttributedString(string: "AB", attributes: [key: font])
     switch mode {
     case "squeezeKana", "cutComposed", "cutEmSpace", "cutSpaceRun", "justifiedOffsets", "justifiedStrippedCut",
-         "drawTruncated", "drawTab":
+         "drawTruncated", "drawTab", "squeezeComposedKana", "cutComposedBehindJoined":
         testUnrecordedCut(mode, font)
     case "matrixOffset", "matrixIndex", "matrixCarets", "matrixBounds", "matrixLanguageExtents":
         var stretch = CGAffineTransform(a: 2, b: 0, c: 0, d: 1.5, tx: 0, ty: 0)

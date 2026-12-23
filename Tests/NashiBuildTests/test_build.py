@@ -236,6 +236,8 @@ class BuildTests(unittest.TestCase):
                                  ("matrixLanguageExtents", "CTLineGetBoundsWithOptions(_:_:)"),
                                  ("squeezeKana", "CTLineCreateJustifiedLine(_:_:_:)"),
                                  ("cutComposed", "CTLineCreateTruncatedLine(_:_:_:_:)"),
+                                 ("cutComposedBehindJoined", "CTLineCreateTruncatedLine(_:_:_:_:)"),
+                                 ("squeezeComposedKana", "CTLineCreateJustifiedLine(_:_:_:)"),
                                  ("cutEmSpace", "CTLineCreateTruncatedLine(_:_:_:_:)"),
                                  ("cutSpaceRun", "CTLineCreateTruncatedLine(_:_:_:_:)"),
                                  ("justifiedOffsets", "CTLineGetOffsetForStringIndex(_:_:_:)"),

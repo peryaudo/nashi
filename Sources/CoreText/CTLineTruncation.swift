@@ -453,15 +453,15 @@ public func CTLineCreateTruncatedLine(
     } else if head.isEmpty {
         // Without a token a line that keeps nothing is no line.
         if tail.isEmpty { return nil }
+        let kept = (leftover.map { [$0] } ?? []) + tail
         // Behind the first character, a composed one is recorded as one glyph on a Latin letter.
-        if tail.dropFirst().contains(where: {
+        if kept.dropFirst().contains(where: {
             $0.character.unicodeScalars.count > 1 && $0.kind == .ordinary
                 && ($0.glyphCount > 1 || $0.character.unicodeScalars.first!.value >= 0x300)
                 && $0.pieces.count == 1
         }) {
             nashiUnimplemented(member)
         }
-        let kept = (leftover.map { [$0] } ?? []) + tail
         if newLength < length {
             // A beginning of blank characters only, left out again, gives the end one caret pair.
             composition = LineComposition([onePair(kept, from: 0, to: newLength)])
@@ -509,11 +509,16 @@ private enum Script {
     /// The classes hold the characters squeezing is recorded for; every other one is `other`. Among
     /// the Latin ones are quotes and dashes that squeeze as letters do.
     init(_ character: Character) {
+        // No record squeezes a character written with several scalars.
+        guard character.unicodeScalars.count == 1 else {
+            self = .other
+            return
+        }
         let scalar = character.unicodeScalars.first!
         switch scalar.value {
         case 0x21...0x7E, 0xA1...0xAC, 0xAE...0x17F, 0x2E5, 0x2E9, 0x2010, 0x2013...0x2016, 0x2018, 0x2019, 0x201C, 0x201D,
              0x2025, 0x2026, 0x2212:
-            self = character.unicodeScalars.count == 1 ? .latin : .other
+            self = .latin
         case 0x3041...0x3096, 0x309D...0x309E, 0x30A1...0x30FA, 0x30FD...0x30FE: self = .kana
         case 0x3001, 0x3002, 0x300C...0x3011, 0x301C, 0x30A0, 0x30FB, 0x30FC, 0xFF01, 0xFF08, 0xFF09, 0xFF0C,
              0xFF0E, 0xFF1A, 0xFF1B, 0xFF1F, 0xFF5E:
