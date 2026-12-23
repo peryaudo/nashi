@@ -3404,6 +3404,7 @@
     ],
     "tintColor": null
    },
+   "waitHeldAtFirstReading": true,
    "logs": [
     "NASHI_TOUCH: window becomeKey"
    ]
@@ -106159,6 +106160,6 @@
   }
  ],
  "unmatched_requests": [],
- "id": "001797990451341-5b99d543",
+ "id": "001798002650381-58a70b6f",
  "kind": "app-scenario"
 }
