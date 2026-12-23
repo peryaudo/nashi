@@ -36,3 +36,4 @@ font of its own.
 - `fontAttributes` of a system font's descriptor, and its `object(forKey:)` for any key but size, text style and a
   family given to it: the names of a system font are not recorded.
 - The trait combinations and descriptors the memo lists under "Choices of Nashi" and "Not probed".
+- Review finding open, not verified against the oracle: `docs/known-gaps/UIKit/UIFontDescriptor.md`:36: On a system font's descriptor, addingAttributes(_:) with keys other than size and family (for example traits or featureSettings), withFace(_:) and withMatrix(_:) are not verified against the oracle and reach nashiUnimplemented.
