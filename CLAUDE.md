@@ -24,6 +24,7 @@ It reimplements Apple's frameworks from official documentation and oracle observ
 - [§2.2.7] Incorporate dependencies via `pkg-config` or version-pinned `ThirdParty/<name>/` with the license file; record each in `THIRD_PARTY_NOTICES.md` and `NOTICE`.
 - [§2.2.8] Apple's official OSS and the official Swift toolchain with its dependencies may be used.
 - [§2.2.9] Tools under `tools/` and test-only comparison aids may use common OSS of any license; test fonts must be OFL.
+- [§2.2.10] Never draw, trace, or generate an icon yourself (SVG, path code, or any other form); show Apple's system icons by similar ones of an adopted openly licensed icon set through a mapping table by symbol name, changing only size, color, and mirroring; never use a set made to imitate Apple's icons; plain shapes of a control are not icons.
 - [§2.3.1] Never write special-case branches to pass tests; nothing under `Sources/` may depend on probe names, golden values, or test inputs.
 - [§2.3.2] Unimplemented APIs get a declaration whose body is `nashiUnimplemented("<Type.member>")`; never write silent or arbitrary-value stubs (only the §8 L6 fakes are exempt).
 - [§2.3.3] Never rewrite probes or goldens to fit the implementation; only an oracle re-run updates a golden; delete or skip probes only under the §7.2 quarantine rules, or by `tools/conform --discard` one that crashed or timed out on the oracle and never had a golden or a passing line.
