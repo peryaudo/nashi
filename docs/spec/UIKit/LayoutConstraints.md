@@ -5,7 +5,8 @@ Spec memo for constraint-based layout: `NSLayoutConstraint` with its nested type
 `UILayoutGuide`, `UILayoutPriority`, and what the constraint members of `UIView` do. A baseline area:
 nothing under `Sources/`. Statements under "Documented behavior" are own-words summaries of the cited
 pages. Oracle answers are the goldens
-under `conformance/goldens/UIKit/LayoutConstraints/`; only "Observed" below states any of them.
+under `conformance/goldens/UIKit/LayoutConstraints/`, stated under "Observed", which also says where the
+simulator departs from the documentation.
 
 ## Sources
 
@@ -175,145 +176,231 @@ gaps file names, with their listed conformances.
   `layoutFittingExpandedSize` ask for the smallest and largest; `fittingSizeLevel` as a fitting priority
   asks to stay near the target [fit][UP].
 
-## Unspecified: confirm with a probe
+## Observed
 
-Each point is phrased so that the recorded values separate the open answers.
+Each statement names the public golden (under `conformance/goldens/UIKit/LayoutConstraints/`) that shows
+it, and holds for the recorded inputs. The numbers U1-U39 are those of the points the memo asked about.
+The oracle's display scale was 3 (`three_equal_thirds`) and its screen 402 by 874
+(`safe_area_of_root_and_children`).
+
+### Where the simulator departs from the documented behavior
+
+- A multiplier other than 1 between two location attributes is accepted and solved, for `centerX`
+  (`multiplier_on_center_attribute`) and `trailing` (`multiplier_on_trailing_attribute`), against [anatomy].
+- A constraint with no second item reads a multiplier of 1, also when made with 0
+  (`initializer_constant_with_multiplier_zero`), against the guide's way of writing it [anatomy].
+- On a root in no window, a change of constant, optional priority, active constraint, margins, content
+  priority or invalidated intrinsic size does not by itself make the next `layoutIfNeeded()` move anything
+  (U15).
+- A margins or safe-area guide first read after a layout pass has a zero `layoutFrame` until a later pass
+  (`margins_of_detached_views`, `preserved_superview_margins`,
+  `detached_safe_area_guide_with_bounds_origin`).
+- The safe-area guide of a detached view with bounds origin (7, -11) reads origin (0, 0), not the bounds
+  [safe] (`detached_safe_area_guide_with_bounds_origin`).
 
 ### Values and new objects
 
-- U1. The raw values of every case of `Attribute`, `Relation`, `Axis`, every `FormatOptions` constant and
-  every `UILayoutPriority` constant. Each domain is finite and no documented rule generates it, so it is
-  recorded whole, one datum per member. `init?(rawValue:)` of an enum just outside its values: nil or not.
-- U2. `UILayoutPriority` made from 0, -1, 1001, 999.5: the raw value kept (as given or clamped); ordering
-  with `<`.
-- U3. A constraint from the initializer, between two views and with `nil`/`notAnAttribute`: `isActive`,
-  `priority`, `identifier`, `shouldBeArchived`; identity of `firstItem`/`secondItem` with the views passed;
-  attributes, relation, multiplier and constant as read back (for the constant form, the multiplier given
-  as 1: read as 1 or 0); `firstAnchor`/`secondAnchor` present or nil and equal (`==`, `===`) to the
-  views' anchors.
-- U4. The same data for a constraint from each anchor method family, including `equalToConstant`
-  (`secondItem`, `secondAttribute`, `multiplier`) and a dimension pair with multiplier and constant. Which
-  item and attribute each of the 12 view anchors reports.
-- U5. Anchors of guides: whether `firstItem` is the guide, and whether an anchor of `layoutMarginsGuide`
-  reports `.left` of the guide or `.leftMargin` of the view.
-- U6. Anchor identity: two reads of `view.topAnchor` identical, equal or neither; two equal calls of
-  `constraint(equalTo:)` giving distinct unequal constraints or not.
-- U7. `anchorWithOffset(to:)`: what a constraint on the returned dimension reports and the frames it gives,
-  including receiver and argument in the reverse order (negative space).
+- U1. `Attribute`: `notAnAttribute` 0, `left` 1, `right` 2, `top` 3, `bottom` 4, `leading` 5, `trailing` 6,
+  `width` 7, `height` 8, `centerX` 9, `centerY` 10, `lastBaseline` 11, `firstBaseline` 12, `leftMargin` 13,
+  `rightMargin` 14, `topMargin` 15, `bottomMargin` 16, `leadingMargin` 17, `trailingMargin` 18,
+  `centerXWithinMargins` 19, `centerYWithinMargins` 20; `init?(rawValue:)` of -1, 0 and 21 is not nil
+  (`attribute_raw_values`). `Relation` -1, 0, 1 (less, equal, greater) and `Axis` 0, 1 (horizontal,
+  vertical); no `init?(rawValue:)` from -2 to 2 (`Relation`) or -1 to 2 (`Axis`) is nil
+  (`relation_and_axis_raw_values`).
+- U1. `FormatOptions`: `alignAllLeft` 2, `Right` 4, `Top` 8, `Bottom` 16, `Leading` 32, `Trailing` 64,
+  `CenterX` 512, `CenterY` 1024, `LastBaseline` 2048, `FirstBaseline` 4096, `alignmentMask` 65535,
+  `directionLeadingToTrailing` 0, `directionLeftToRight` 65536, `directionRightToLeft` 131072,
+  `directionMask` 196608, `spacingBaselineToBaseline` and `spacingMask` 524288
+  (`format_options_raw_values`).
+- U1. `UILayoutPriority`: `required` 1000, `defaultHigh` 750, `dragThatCanResizeScene` 510,
+  `sceneSizeStayPut` 500, `dragThatCannotResizeScene` 490, `defaultLow` 250, `fittingSizeLevel` 50
+  (`priority_constants`).
+- U2. Both initializers keep 0, -1, 1001 and 999.5 as given; `<` and `==` follow the raw value, and equal
+  values are one element of a `Set` (`priority_construction_and_order`).
+- U3. A constraint from the initializer is inactive, priority 1000, `identifier` nil, `shouldBeArchived`
+  false; items, attributes, relation, multiplier and constant read as passed (but see the multiplier
+  above). `firstAnchor` and `secondAnchor` are both `==` and `===` to the view's anchor
+  (`initializer_between_two_views`); with no second item `secondAnchor` is nil
+  (`initializer_constant_with_multiplier_one`, `..._zero`).
+- `identifier`, `shouldBeArchived`, `constant` (a negative fraction) and `priority` of an inactive
+  constraint read back as set; priority goes from 321 to required, and `identifier` back to nil
+  (`constraint_mutable_properties`).
+- U4. An anchor constraint is inactive, priority 1000, with the receiver as first and the argument as second
+  item and attribute, the relation of the method, the given constant (0 if none) and multiplier (1 if none)
+  (`x_anchor_constraint_family`, `y_anchor_constraint_family`, `dimension_pair_family`). The constant forms
+  of a dimension have a nil second item and anchor, `notAnAttribute` and multiplier 1
+  (`dimension_constant_family`). The view anchors report the view and the attribute of their name
+  (`view_anchor_items_and_attributes`).
+- U5. An anchor of a guide reports the guide as the item and the plain attribute: the margins guide's left
+  is `.left` of the guide, not `.leftMargin` of the view (`guide_anchor_items`).
+- U6. Two reads of one anchor of a view are identical, equal and of equal hash; `leftAnchor` is not equal to
+  `leadingAnchor`, nor one view's anchor to another's (`anchor_object_identity`). Two equal
+  `constraint(equalTo:)` calls give two unequal objects (`repeated_factory_calls`).
+- U7. `anchorWithOffset(to:)` is the signed distance from receiver to argument: 40 and 50 forward, -40
+  reversed (multiplied by -1 it gives width 40). A constraint of `c.width` to such a dimension reports first
+  `c`/`width`, a nil second item, `notAnAttribute`, multiplier 1, constant 0 (`offset_dimension_forward`).
+  `constraint(equalToConstant:)` on the offset dimension reports a nil first item and `notAnAttribute`
+  (`offset_dimension_reversed`).
 
 ### Activation and holding view
 
-- U8. Which view's `constraints` receives a constraint between: siblings; child and parent; cousins (the
-  grandparent or higher); a view and itself (width constant, aspect ratio: the view or its superview); a
-  view and a guide of the same view; a guide and the owning view's superview; two guides of one view. Each
-  checked on every view of the tree.
-- U9. Order in `constraints` after activating several one by one and by `activate(_:)`; setting
-  `isActive = true` twice (one occurrence or two); `false` on an inactive one.
-- U10. `addConstraint(_:)` sets `isActive`; on an ancestor above the closest one, which view holds it and
-  whether `isActive = false` removes it from there; `removeConstraint(_:)` on a view that does not hold it
-  leaves it active or not.
-- U11. `removeFromSuperview()` of a constrained subview: `isActive` and `constraints` of constraints to the
-  parent, to a sibling, and of the view's own width; adding it back restores them or not. Moving it to
-  another parent; moving a whole subtree (internal constraints kept or not).
-- U12. `removeLayoutGuide(_:)`: constraints on the guide afterwards; adding a guide already owned by
-  another view moves it or not; `layoutGuides` order, and whether reading `safeAreaLayoutGuide` or
-  `layoutMarginsGuide` adds an element there; `identifier` and `owningView` of those two.
-- U13. `constraints` of a parent and child with `translatesAutoresizingMaskIntoConstraints` true, before
-  and after layout: the number of entries (0, or system-made ones). The default of the property and of
-  `requiresConstraintBasedLayout`.
+- U8. The closest common ancestor holds the constraint: the parent for siblings and for a child and parent in
+  either order (`holder_siblings_and_parent`); the shared ancestor for cousins and for unequal depths
+  (`holder_cousins`); the view itself for its width, aspect ratio and the root's own height
+  (`holder_single_view_constraints`). A guide counts as its owning view (`holder_guides`).
+- U9. `constraints` is in order of activation, `activate(_:)` in array order
+  (`constraints_order_after_activation`). Activating again, or listing one twice, leaves one occurrence;
+  deactivating an inactive one and activating or deactivating an empty array do nothing
+  (`activation_repeated`).
+- U10. `addConstraint(_:)` and `addConstraints(_:)` set `isActive`, and the removing methods clear it
+  (`add_constraint_on_closest_ancestor`). Added to a higher ancestor, it stays there, also after
+  `isActive = true`; `isActive = false` removes it (`add_constraint_on_higher_ancestor`).
+  `removeConstraint(_:)` on a view that does not hold it changes nothing
+  (`remove_constraint_from_other_view`).
+- U11. `removeFromSuperview()` deactivates the constraints from the removed view to its parent and sibling;
+  its own width and the sibling's constraint to the parent stay, and adding it back restores nothing
+  (`removal_from_superview`). Moving to another parent deactivates the one to the old parent; the one to the
+  still-common root and the own height stay (`moving_to_another_parent`). A removed subtree keeps its
+  internal constraints and loses those to views outside (`removing_a_subtree`).
+- U12. `removeLayoutGuide(_:)` deactivates every constraint on the guide and clears `owningView`
+  (`removing_a_layout_guide`). Adding an owned guide to another view moves it (`moving_a_layout_guide`).
+  `layoutGuides` is in order of adding. A new guide has identifier `""` and no owner. Reading
+  `safeAreaLayoutGuide` and then `layoutMarginsGuide` raises the count from 2 to 3 to 4; they are named
+  `UIViewSafeAreaLayoutGuide` and `UIViewLayoutMarginsGuide`, are owned by the view, and each read gives the
+  same object (`layout_guides_order_and_system_guides`).
+- U13. Frame-positioned views list no autoresizing constraints before or after layout
+  (`autoresizing_entries_in_constraints`). `translatesAutoresizingMaskIntoConstraints` defaults to true,
+  with and without a frame; `UIView.requiresConstraintBasedLayout` is false
+  (`translates_and_requires_defaults`).
+- A view with an intrinsic size, pinned at leading and top, has 2 entries in its own `constraints` after
+  layout, besides the 2 in the superview's (`intrinsic_size_with_corner_pins`).
 
 ### When frames change
 
-- U14. Frames right after activation (unchanged or already solved) and after `layoutIfNeeded()` on the
-  holding view; whether a hierarchy in no window is solved at all; what `layoutIfNeeded()` on the
-  constrained leaf alone does.
-- U15. Changing `constant` or an optional priority, deactivating one of a sufficient pair while activating
-  its replacement: frames before and after the next `layoutIfNeeded()`; `layoutSubviews()` counts of the
-  holding view.
-- U16. Resizing a frame-positioned superview and laying out again. A constraint to a sibling positioned by
-  `frame` (translates true). A frame written to a constrained view: kept until the next layout pass or
-  until a change that dirties layout.
-- U17. A constrained view with a non-identity `transform`: `frame`, `bounds`, `center`.
-- U18. Guide `layoutFrame` before the first layout, after it, and as read inside `layoutSubviews()`.
+- U14. Activation leaves the frame zero; `layoutIfNeeded()` on the root solves it, in no window
+  (`frames_before_and_after_layout`) and in one (`layout_in_a_window`). `layoutIfNeeded()` on the
+  constrained leaf alone gave frame (-15, -20, 30, 40) for a pin of (10, 20, 30, 40)
+  (`layout_of_the_leaf_only`).
+- U15. In no window, the frame is unchanged right after the change and after `layoutIfNeeded()`, and changes
+  after `setNeedsLayout()` and `layoutIfNeeded()`. In a window it is unchanged right after the change and
+  changes at `layoutIfNeeded()` (`constant_change_timing`, `optional_priority_change`,
+  `replacing_a_constraint`, `margin_change_moves_pinned_view`, `invalidated_intrinsic_size`,
+  `content_priority_change_after_layout`). `layoutSubviews()` of the holding view runs once after a changed
+  constant or a swapped constraint in a window and not in no window; setting the same constant runs it in
+  neither (`layout_subviews_counts_after_changes`).
+- U16. Writing a detached root's `frame` leaves the subview until `layoutIfNeeded()`, which solves for the
+  new size (`superview_resize`). A frame-positioned sibling takes part by its frame, and writing that frame
+  moves the constrained view at the next `layoutIfNeeded()` (`constraint_to_frame_positioned_sibling`). A
+  frame written to a constrained view reads back until `layoutIfNeeded()`, which restores the solution with
+  no `setNeedsLayout()` (`frame_written_to_constrained_view`).
+- U17. Under a scale of (2, 3) the constraints set `bounds` and `center` as without it, and `frame` is the
+  transformed rectangle (`transformed_constrained_view`).
+- U18. A guide constrained before the first layout reads zero before it and its solution inside
+  `layoutSubviews()` and after (`guide_layout_frame_timing`).
 
 ### Solutions
 
-All sets have exactly one solution. Record `frame` of every view and `layoutFrame` of every guide.
-
-- U19. Each pair of attributes that fixes an axis: left+width, right+width, leading+trailing,
-  centerX+width, left+centerX; the same vertically, with `firstBaseline` and `lastBaseline` of a plain
-  view (which edge they stand for).
-- U20. Multipliers: width = m × superview width + c; aspect ratio on one view; centerX and trailing with a
-  multiplier of a superview attribute. The guide forbids multipliers between location attributes, so this
-  may end the process or be accepted [anatomy]; put each such case in a probe of its own.
-- U21. Fractional results (width 100/3, an odd size centered, constant 0.1, -0.5 positions): rounded to
-  the pixel grid (which direction, edges or sizes) or kept. Include a chain of three equal thirds.
-- U22. Inequalities: required `>=` with optional `==` below, above and inside the bound; `<=` likewise;
-  two inequalities with one optional equality between them.
-- U23. Conflicting optional equalities of different priority (999 against 998, 250 against 249): the
-  higher wins wholly. A chain where one optional constraint must give a remainder after a higher one.
-- U24. `leading`/`trailing` anchors with `semanticContentAttribute` forced right-to-left on the
-  superview, and separately on the subview only; `left`/`right` under the same.
-- U25. System spacing between sibling views and between a view and its superview's edge or margins guide,
-  multiplier 1 and 2: the distance. The multiplier and constant the constraint reports.
-- U26. Guides used as spacers: two guides of equal width between three fixed views.
+- U19. Each pair of left, right, leading, trailing, centerX and width fixes the x axis as the equations say,
+  and likewise vertically (`horizontal_attribute_pairs`, `vertical_attribute_pairs`). On a plain view
+  `firstBaseline` is the top edge and `lastBaseline` the bottom edge (`baselines_of_a_plain_view`).
+- U20. Size multipliers, of the superview or of the view itself, give `m × other + c`
+  (`size_multiplier_of_superview`, `aspect_ratio_on_one_view`). A location multiplier scales the
+  superview attribute's distance from its origin: `centerX` 0.5 × 150, `trailing` 0.75 × 300 - 5
+  (`multiplier_on_center_attribute`, `multiplier_on_trailing_attribute`).
+- U21. Each edge of the recorded frames lies on a multiple of 1/3 point, the nearest to the solved edge, and
+  the size is the difference of the rounded edges; a half goes away from zero (-0.5 to -2/3)
+  (`fractional_constants`, `centering_an_odd_size`). Three equal thirds of 100 are not moved
+  (`three_equal_thirds`).
+- U22. A required bound holds; an optional equality inside it holds, outside it the value stops at the bound
+  (`lower_bound_with_optional_equality`, `upper_bound_with_optional_equality`,
+  `optional_equality_between_two_bounds`).
+- U23. Of two conflicting optional equalities the higher wins wholly, also by one (999/998, 250/249)
+  (`competing_optional_equalities`). With widths 70 at 800 and 60 at 700 filling 100, they are 70 and 30
+  (`optional_chain_remainder`).
+- U24. With the superview forced right-to-left, `leading` is measured from the right
+  (`leading_with_right_to_left_superview`); with only the subview forced it stays at the left
+  (`leading_with_right_to_left_subview_only`). `left` and `right` do not mirror
+  (`left_and_right_under_right_to_left`).
+- U25. The system spacing recorded is 8 per unit of multiplier: between siblings (8, 16), from the
+  superview's edge (8) and from its margins guide at 2 (16 past the margin of 8)
+  (`system_spacing_between_siblings`, `system_spacing_from_container_edges`). The constraint reports
+  multiplier 1 and constant 8 × the given multiplier (0.5, 1, 2, 3), between the two anchors' own items and
+  attributes (`system_spacing_constraint_data`).
+- U26. Two equal-width spacer guides between three 50-wide views in 310 are 80 wide each
+  (`equal_spacer_guides`).
 
 ### Margins and safe area
 
-- U27. `layoutMargins` and `layoutMarginsGuide.layoutFrame` of a plain detached view, after setting
-  margins (also negative ones), and of a subview; frames pinned to the guide and by the initializer's
-  `...Margin` and `...WithinMargins` attributes; what such a constraint reports.
-- U28. Changing `layoutMargins` with subviews pinned to the guide moves them at the next layout.
-- U29. `preservesSuperviewLayoutMargins` for a child flush with its parent and one inset by less and by
-  more than the margin.
-- U30. In a window with a view controller: `safeAreaLayoutGuide.layoutFrame` and `layoutMargins` of the
-  root view, a full-size child, a child partly under the top inset, a child wholly inside; frames pinned to
-  the guide; `additionalSafeAreaInsets`; `insetsLayoutMarginsFromSafeArea` false;
-  `viewRespectsSystemMinimumLayoutMargins` false. The safe-area numbers themselves are the subject of
-  `docs/spec/UIKit/UIViewController.md`.
-- U31. The guide of a detached view equals its bounds (documented) for a nonzero bounds origin too.
+- U27. A detached view has margins of 8 on each side, `preservesSuperviewLayoutMargins` false and
+  `insetsLayoutMarginsFromSafeArea` true (`margins_of_detached_views`). Set margins, negative and zero ones
+  too, read back, and the guide is the bounds inset by them (`margins_set_and_negative`,
+  `views_pinned_to_margins_guide`). The initializer's `...Margin` and `...WithinMargins` attributes of the
+  second item solve against the margins, and read back as those attributes
+  (`margin_attributes_in_the_initializer`, `leading_and_trailing_margin_attributes`).
+- U28. Views pinned to the margins guide move as in U15 (`margin_change_moves_pinned_view`).
+- U29. Under parent margins of 20, preserving children inset by 0, 10 and 30 have margins 20, 10 and 8
+  (`preserved_superview_margins`).
+- U30. In a window, the root's safe-area guide is (0, 62, 402, 778) and its margins (62, 16, 34, 16) in
+  top, left, bottom, right order. A full-size child has the same guide and margins (70, 8, 42, 8); a child at
+  y 20 has guide (0, 42, 100, 158) and margins (50, 8, 8, 8); a child wholly inside has its bounds and 8
+  (`safe_area_of_root_and_children`). Views pinned to the root's guides follow them
+  (`views_pinned_to_safe_area_guide`). Additional insets (15, 25, 35, 45) give guide (25, 77, 332, 728) and
+  margins (77, 41, 69, 61) (`additional_safe_area_insets`). A child with
+  `insetsLayoutMarginsFromSafeArea` false has 8; without the system minimum the root has (62, 0, 34, 0), and
+  without both 0 (`margins_without_safe_area_or_system_minimum`).
+- U31. See the departures above. After a forced pass the detached guide reads (0, 0, 120, 90) and the
+  margins guide (8, 8, 104, 74); views pinned to them have those frames
+  (`detached_safe_area_guide_with_bounds_origin`).
 
 ### Intrinsic size
 
-The probe's own `UIView` subclass returns a stored `intrinsicContentSize`; no system control, no text.
-
-- U32. `contentHuggingPriority(for:)` and `contentCompressionResistancePriority(for:)` of a plain view and
-  of the subclass, both axes: 250 and 750 or otherwise.
-- U33. Subclass pinned only at top and leading: its frame. `noIntrinsicMetric` in one dimension with that
-  dimension constrained. Negative values other than `noIntrinsicMetric`, and zero.
-- U34. A required size against the intrinsic one in both directions. An optional equality larger than the
-  intrinsic size at priority 249 and 251; a smaller one at 749 and 751.
-- U35. Two adjacent subclass views filling a wider and a narrower parent with priorities differing by one:
-  which stretches and which shrinks, on both axes. A priority changed after the first layout.
-- U36. Changed intrinsic size with and without `invalidateIntrinsicContentSize()`; how often
-  `intrinsicContentSize` is read is not to be recorded.
-- U37. A subclass with nonzero `alignmentRectInsets` pinned to edges and given a width constraint: frame
-  against the constrained rectangle; its intrinsic size includes the insets or not; `alignmentRect(forFrame:)`
-  and `frame(forAlignmentRect:)`.
+- U32. Hugging is 250 and compression resistance 750 on both axes, for a plain view and the subclass; a
+  plain view's intrinsic size is (-1, -1) (`content_priorities_of_plain_and_sized_views`). Each axis and
+  kind is set separately, up to required (`content_priorities_set_per_axis`).
+- U33. Pinned at leading and top only, the view takes its intrinsic size (`intrinsic_size_with_corner_pins`).
+  A dimension with `noIntrinsicMetric` follows the constraints (`intrinsic_no_metric_dimension`). Intrinsic
+  (0, 0) and (-20, -30) both give size zero (`intrinsic_zero_and_negative`).
+- U34. Required sizes beat the intrinsic size both ways (`required_size_against_intrinsic_size`). Over an
+  intrinsic width of 60, 150 wins at 251 and not at 249; 20 wins at 751 and not at 749
+  (`optional_width_against_intrinsic_priorities`).
+- U35. The view with the hugging priority lower by one stretches by all of the excess, and the one with the
+  compression priority lower by one shrinks by all of the deficit, on both axes (`hugging_decides_*`,
+  `compression_decides_*`). A later change applies as in U15 (`content_priority_change_after_layout`).
+- U36. A changed intrinsic size without `invalidateIntrinsicContentSize()` leaves the frame at the next
+  `layoutIfNeeded()`; after the call it applies as in U15 (`invalidated_intrinsic_size`).
+- U37. Constraints act on the alignment rectangle: with insets (5, 10, 15, 20), a constrained rectangle
+  (50, 60, 100, 80) gives frame (40, 55, 130, 100), and an intrinsic (60, 40) gives a frame of size (90, 60)
+  (`alignment_insets_under_constraints`). `alignmentRect(forFrame:)` insets by them and
+  `frame(forAlignmentRect:)` outsets; a plain view's are zero (`alignment_rect_conversion`).
 
 ### Passes and fitting size
 
-- U38. Order of `updateConstraints()` and `layoutSubviews()` in a tree of logging subclasses at a layout
-  pass after `setNeedsUpdateConstraints()` (parent or child first); `needsUpdateConstraints()` before and
-  after; a second pass without the request. Overrides call super.
-- U39. `systemLayoutSizeFitting(_:)` of a container whose size follows from fixed children: compressed,
-  expanded, and a target size with each fitting priority `required` or `fittingSizeLevel`; the view's frame
-  afterwards; a container with no constraints.
-
-## Observed
-
-- On a root in no window, after a first layout, a changed constant, priority, margin, intrinsic size or a
-  replaced constraint left the frames as they were at the next `layoutIfNeeded()` (goldens
-  `constant_change_timing`, `optional_priority_change`, `margin_change_moves_pinned_view`,
-  `invalidated_intrinsic_size`, `content_priority_change_after_layout`, `replacing_a_constraint`). The
-  probes of U15, U28, U35 and U36 therefore also record a pass forced by `setNeedsLayout()` and the same
-  steps on a root in a window; those records await the oracle.
-- Guides first read after a layout pass, with no later pass, had a zero `layoutFrame` (goldens
-  `margins_of_detached_views`, `detached_safe_area_guide_with_bounds_origin`). The probes of U27, U29 and
-  U31 therefore read again after a forced pass; those records await the oracle.
+- U38. `updateConstraints()` runs on grandchild, child, parent, all before `layoutSubviews()`. In a window the
+  parent alone then lays out, none needs an update afterwards, and a second `setNeedsLayout()` pass lays out
+  the parent only (`update_and_layout_pass_order_in_window`). In no window parent and child lay out, the
+  parent still needs an update, and the second pass updates it again
+  (`update_and_layout_pass_order`). `updateConstraintsIfNeeded()` in no window ran child then parent, both
+  with no explicit request after a `layoutIfNeeded()` and after the child's request
+  (`update_constraints_if_needed`).
+- U39. A container of fixed children fits (130, 50) compressed and expanded, without changing its frame or
+  the children's (`fitting_size_of_fixed_children`). Without constraints every target returns the view's own
+  size (`fitting_size_without_constraints`). Within required bounds (60, 40) to (210, 100), targets are
+  clamped to the bounds, and compressed and expanded give the bounds. Against optional sizes of 250, the
+  target wins on an axis fitted at required or 251, and the constraint wins at `fittingSizeLevel` or 249
+  (`fitting_priorities_and_target_size`).
 
 ## Not probed
 
+- What the 2 entries of U13's intrinsic-size view are (attributes, relation, constant, priority), and whether
+  they exist before layout.
+- The fitting priorities of the one-argument `systemLayoutSizeFitting(_:)`: a target against an optional size
+  of 250 would settle them.
+- Rounding under a superview at a fractional position, and at other display scales.
+- Which view's direction decides `leading` for siblings or a distant ancestor when the views differ.
+- Preserved margins when the child sets its own margins above or below the parent's remainder.
+- System spacing for baseline and center anchors.
+- The view that holds a constraint on an offset dimension.
+- Whether `updateConstraintsIfNeeded()` calls a view in a window that has already been updated.
 - Ambiguous and contradictory sets, `hasAmbiguousLayout`, `exerciseAmbiguityInLayout()`,
   `constraintsAffectingLayout(for:)`: left to a later area.
 - Documented exceptions: activation without a common ancestor, invalid attribute pairs, mixing
