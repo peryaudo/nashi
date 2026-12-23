@@ -202,6 +202,18 @@ Probe names are under `QuartzCore/CATransaction/`.
 - A view's layout that changes only its bounds origin does not mark it (U18:
   `QuartzCore/CALayer/view_layout_moving_origin_repeat`).
 
+## Awaiting an oracle answer
+
+The statements about the target say what these probes are to check; none is a fact about the simulator.
+Probes without an area are under `QuartzCore/CALayer/`.
+
+- U18. A layout that calls `setNeedsLayout()` on each of its first ten calls
+  (`layout_marking_itself_ten_times`, `view_layout_marking_view_ten_times`); the target repeats it within the
+  first flush until nothing is marked.
+- U18. A hosted SwiftUI view that writes its state from `onAppear`, over two flushes
+  (`SwiftUI/Updates/hosting_appear_write_on_flush`); the target leaves the further layout to the next run loop
+  turn.
+
 ## Not probed
 
 - A layout that marks itself on every call, or two layouts that keep marking each other: the target repeats the
