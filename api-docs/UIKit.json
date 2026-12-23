@@ -50200,37 +50200,6 @@
       "compileProbe": "UIKit/UITraitCollection/compile_UITraitCollection_operations"
     },
     {
-      "name": "UITraitCollection.init(traitsFromCollections:)",
-      "kind": "init",
-      "declaration": "init(traitsFromCollections traitCollections: [UITraitCollection])",
-      "availability": {
-        "iOS": "8.0",
-        "iPadOS": "8.0",
-        "macCatalyst": "13.1",
-        "visionOS": "1.0"
-      },
-      "deprecated": true,
-      "url": "https://developer.apple.com/documentation/uikit/uitraitcollection/init(traitsfromcollections:)",
-      "area": "UIKit/UITraitCollection",
-      "compileProbe": "UIKit/UITraitCollection/compile_UITraitCollection_alternate_spellings"
-    },
-    {
-      "name": "UITraitCollection.init(HDRHeadroomUsageLimit:)",
-      "kind": "init",
-      "declaration": "init(HDRHeadroomUsageLimit hdrHeadroomUsageLimit: UIHDRHeadroomUsageLimit)",
-      "availability": {
-        "iOS": "26.0",
-        "iPadOS": "26.0",
-        "macCatalyst": "26.0",
-        "tvOS": "26.0",
-        "visionOS": "26.0"
-      },
-      "deprecated": false,
-      "url": "https://developer.apple.com/documentation/uikit/uitraitcollection/init(hdrheadroomusagelimit:)-3nnko",
-      "area": "UIKit/UITraitCollection",
-      "compileProbe": "UIKit/UITraitCollection/compile_UITraitCollection_alternate_spellings"
-    },
-    {
       "name": "UITraitCollection.init(_:value:)",
       "kind": "init",
       "declaration": "convenience init<T>(_ trait: T.Type, value: T.Value) where T : UITraitDefinition, T.Value == Bool",

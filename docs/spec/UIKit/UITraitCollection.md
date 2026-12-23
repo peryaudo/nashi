@@ -153,7 +153,10 @@ The defaults the pages state [props]:
 The public probes are under `conformance/probes/UIKit/UITraitCollection/`; the compile behavior of the two members of
 `UITraitCollection` and of `UIUserInterfaceStyle` that already had goldens is in
 [TraitStyleInventory.md](TraitStyleInventory.md). The holdout repeats behaviors of the public set with other inputs.
-Nothing has been observed yet.
+The oracle's compiler refuses `init(traitsFromCollections:)` and `init(HDRHeadroomUsageLimit:)`, which the
+documentation lists: they are obsoleted Swift spellings of `init(traitsFrom:)` and `init(hdrHeadroomUsageLimit:)`
+(build diagnostics of `compile_UITraitCollection_alternate_spellings`, iOS 26.2 SDK). They have no `api-docs` entry
+and are not to be declared; that probe references the current spellings.
 
 Probes that set `current` restore the value they found. Values that depend on the device's settings are read under the
 simulator's standing state.
