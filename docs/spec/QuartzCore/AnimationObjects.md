@@ -175,6 +175,20 @@ unit from rest.
 
 "Stays": at ζ = 1.00005 the distance passes zero near 0.1 s and the answer is 0.9 s (`settling_by_damping`).
 
+## Inputs added after review
+
+- U3, U4: a mass, stiffness or damping refused after another value was held (`spring_mass_zero`,
+  `spring_mass_negative`, `spring_stiffness_zero`, `spring_damping_negative`); infinite mass, stiffness and
+  initial velocity (the first three of those); duration -1 and a NaN bounce (`perceptual_zero_duration`,
+  `perceptual_bounce_beyond_one`).
+- U4, U5: overdamped and near-critical damping with `allowsOverdamping` true and nonzero velocities
+  (`settling_by_initial_velocity`); speeds 0.5, 0, -1, and 2 on a perceptual spring
+  (`settling_beside_timing_and_values`); `bounce` of an overdamped spring with `allowsOverdamping` false
+  (`perceptual_of_key_path_spring`).
+- U8: nil after a value under `speed`, `fillMode` and `removedOnCompletion`, and false under
+  `isRemovedOnCompletion` (`kvc_nil_for_scalar`).
+- U15: a property set explicitly (`should_archive_value`).
+
 ## Ended the process
 
 In oracle request 001798050696565-c824906b:

@@ -31,4 +31,22 @@ func probe_QuartzCore_AnimationObjects_kvc_nil_for_scalar(_ r: Recorder) {
     a.setValue(nil, forKey: "duration")
     r.record("typed", a.duration)
     r.record("keyed", seen(a.value(forKey: "duration")))
+    let b = CABasicAnimation()
+    b.speed = 3
+    b.setValue(nil, forKey: "speed")
+    r.record("speedKeyed", seen(b.value(forKey: "speed")))
+    r.record("speedTyped", b.speed)
+    b.fillMode = .both
+    b.setValue(nil, forKey: "fillMode")
+    r.record("fillModeKeyed", seen(b.value(forKey: "fillMode")))
+    r.record("fillModeTyped", b.fillMode.rawValue)
+    b.isRemovedOnCompletion = false
+    b.setValue(nil, forKey: "removedOnCompletion")
+    r.record("removedKeyed", seen(b.value(forKey: "removedOnCompletion")))
+    r.record("removedTyped", b.isRemovedOnCompletion)
+    let c = CABasicAnimation()
+    c.setValue(false, forKey: "isRemovedOnCompletion")
+    r.record("prefixedTyped", c.isRemovedOnCompletion)
+    r.record("prefixedKeys", [seen(c.value(forKey: "removedOnCompletion")),
+                              seen(c.value(forKey: "isRemovedOnCompletion"))])
 }

@@ -22,4 +22,13 @@ func probe_QuartzCore_AnimationObjects_settling_beside_timing_and_values(_ r: Re
     r.record("afterValue", a.settlingDuration)
     a.allowsOverdamping = true
     r.record("afterAllowing", a.settlingDuration)
+    for speed: Float in [0.5, 0, -1] {
+        let other = CASpringAnimation()
+        other.speed = speed
+        r.record("speed\(speed)", [Double(other.speed), other.settlingDuration, other.duration])
+    }
+    let made = CASpringAnimation(perceptualDuration: 0.6, bounce: 0.2)
+    r.record("madeBefore", [made.settlingDuration, made.duration])
+    made.speed = 2
+    r.record("madeAtSpeedTwo", [made.settlingDuration, made.duration])
 }

@@ -21,4 +21,5 @@ private func perceptual(_ a: CASpringAnimation) -> [String: Any] {
 @MainActor
 func probe_QuartzCore_AnimationObjects_perceptual_bounce_beyond_one(_ r: Recorder) {
     r.record("spring", perceptual(CASpringAnimation(perceptualDuration: 0.5, bounce: 1.5)))
+    r.record("nanBounce", perceptual(CASpringAnimation(perceptualDuration: 0.5, bounce: .nan)))
 }

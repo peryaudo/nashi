@@ -18,4 +18,9 @@ func probe_QuartzCore_AnimationObjects_should_archive_value(_ r: Recorder) {
                         a.shouldArchiveValue(forKey: "neverSet"),
                         a.shouldArchiveValue(forKey: "speed")])
     }
+    let explicit = CABasicAnimation()
+    explicit.duration = 2
+    explicit.speed = 1
+    r.record("explicit", [explicit.shouldArchiveValue(forKey: "duration"),
+                          explicit.shouldArchiveValue(forKey: "speed")])
 }

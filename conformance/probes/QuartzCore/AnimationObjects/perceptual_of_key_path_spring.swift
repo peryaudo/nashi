@@ -28,4 +28,10 @@ func probe_QuartzCore_AnimationObjects_perceptual_of_key_path_spring(_ r: Record
     r.record("stiffness", perceptual(a))
     a.damping = 12
     r.record("damping", perceptual(a))
+    for damping: CGFloat in [40, 100] {
+        let other = CASpringAnimation()
+        other.damping = damping
+        other.allowsOverdamping = false
+        r.record("disallowed\(Double(damping))", perceptual(other))
+    }
 }

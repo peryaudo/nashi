@@ -14,4 +14,8 @@ func probe_QuartzCore_AnimationObjects_spring_damping_negative(_ r: Recorder) {
     let a = CASpringAnimation()
     a.damping = -3
     r.record("spring", spring(a))
+    let held = CASpringAnimation()
+    held.damping = 5
+    held.damping = -1
+    r.record("afterHeld", spring(held))
 }

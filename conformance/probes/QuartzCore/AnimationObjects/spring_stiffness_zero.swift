@@ -14,4 +14,11 @@ func probe_QuartzCore_AnimationObjects_spring_stiffness_zero(_ r: Recorder) {
     let a = CASpringAnimation()
     a.stiffness = 0
     r.record("spring", spring(a))
+    let held = CASpringAnimation()
+    held.stiffness = 200
+    held.stiffness = 0
+    r.record("afterHeld", spring(held))
+    let infinite = CASpringAnimation()
+    infinite.stiffness = .infinity
+    r.record("infiniteStiffness", spring(infinite))
 }
