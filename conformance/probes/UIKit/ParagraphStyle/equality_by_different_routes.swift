@@ -32,4 +32,37 @@ func probe_UIKit_ParagraphStyle_equality_by_different_routes(_ r: Recorder) {
     let c = NSMutableParagraphStyle()
     c.setParagraphStyle(a)
     compare("copiedBySet", a, c)
+
+    let forward = NSMutableParagraphStyle()
+    forward.tabStops = [tab(10), tab(20, .right)]
+    let backward = NSMutableParagraphStyle()
+    backward.tabStops = [tab(20, .right), tab(10)]
+    tabs("assignedForward", forward)
+    tabs("assignedBackward", backward)
+    compare("assignedOrder", forward, backward)
+
+    let unset = NSMutableParagraphStyle()
+    unset.usesDefaultHyphenation = true
+    let explicit = NSMutableParagraphStyle()
+    explicit.usesDefaultHyphenation = true
+    explicit.hyphenationFactor = 0.9
+    r.record("defaultHyphenation.unsetReading", unset.hyphenationFactor)
+    r.record("defaultHyphenation.explicitReading", explicit.hyphenationFactor)
+    compare("defaultHyphenation", unset, explicit)
+
+    let nan = NSMutableParagraphStyle()
+    nan.headIndent = .nan
+    compare("nanSelf", nan, nan)
+    compare("nanCopy", nan, nan.copy() as! NSParagraphStyle)
+    compare("nanMutableCopy", nan, nan.mutableCopy() as! NSMutableParagraphStyle)
+
+    func compareTabs(_ key: String, _ x: NSTextTab, _ y: NSTextTab) {
+        r.record(key + ".isEqual", x.isEqual(y))
+        r.record(key + ".operator", x == y)
+        r.record(key + ".hashEqual", x.hash == y.hash)
+    }
+    let nanTab = tab(.nan)
+    compareTabs("nanTabSelf", nanTab, nanTab)
+    compareTabs("nanTabCopy", nanTab, nanTab.copy() as! NSTextTab)
+    compareTabs("nanTabTwin", nanTab, tab(.nan))
 }

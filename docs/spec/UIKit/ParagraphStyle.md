@@ -219,10 +219,12 @@ Where Nashi had to choose:
 - What sets a style apart after `setParagraphStyle(_:)` is not observable. Nashi keeps a mark
   that equality compares, copies carry and setters leave (`replaced_style_equality`).
 - `addTabStop(_:)` on an unsorted array: Nashi inserts after the last stop, from the end, that is
-  no farther from the margin. The recorded inputs also fit a binary search; adding 40 to stops at
-  30, 90, 10 would tell the two apart.
+  no farther from the margin. Adding 40 to stops at 30, 90, 10 tells this apart from a binary
+  search (`add_tab_stop_unsorted`).
 - The hash counts the tab stops and no more of them; a tab's hash counts its options.
 - A style or tab holding NaN equals itself by identity; its copy compares by value, so it differs.
+  Stored hyphenation factors are compared, not readings, and tab stops in their order. All three
+  are asked by `equality_by_different_routes`.
 - `defaultWritingDirection(forLanguage:)` outside the recorded inputs follows
   swift-foundation; for `nil` Nashi uses the current locale's language.
 - `columnTerminators(for:)` of other locales follows their decimal separator, and traps when a

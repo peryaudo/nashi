@@ -18,4 +18,8 @@ func probe_UIKit_ParagraphStyle_add_tab_stop_unsorted(_ r: Recorder) {
     tabs("between", s)
     s.addTabStop(tab(100, .right))
     tabs("beyondAll", s)
+    let other = NSMutableParagraphStyle()
+    other.tabStops = [tab(30, .right), tab(90, .center), tab(10)]
+    other.addTabStop(tab(40))
+    tabs("middleFarthest", other)
 }
