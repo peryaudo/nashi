@@ -8,3 +8,5 @@ public typealias CFString = String
 public typealias CFTypeRef = AnyObject
 public typealias CFURL = URL
 public typealias CFDictionary = [AnyHashable: Any]
+public typealias CGFontIndex = UInt16
+public typealias CGGlyph = CGFontIndex

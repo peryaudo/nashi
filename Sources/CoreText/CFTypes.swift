@@ -4,6 +4,7 @@ import Foundation
 
 @_exported import typealias Foundation.CFArray
 public typealias CFAttributedString = NSAttributedString
+public typealias UniChar = UInt16
 
 @frozen
 public struct CFRange: Sendable, BitwiseCopyable {

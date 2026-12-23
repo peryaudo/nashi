@@ -25,9 +25,9 @@ says so. Read from the topic lists under https://developer.apple.com/documentati
   `CFDictionary` is a name without members in `CoreGraphics`. The frame APIs reach `nashiUnimplemented` for unsupported
   paths or non-nil frame attributes.
 - **Fonts**: `CTFontDescriptor` and creation from it, the eight initializers of `CTFont`, creation from a
-  `CGFont`, with options, for a string, for the user interface, and as a changed copy; traits, variations,
-  features, tables, character sets, glyph lookup, advances and bounds; the full, display and localized names;
-  the bounding box, underline and slant metrics. A font matrix other than nil or the identity.
+  `CGFont`, with options, for a string, for the user interface, and as a changed copy with other traits or another
+  family; traits, variations, features, tables, character sets. A font matrix other than nil or the identity. Metrics,
+  names, glyphs and the copy with another size are in [FontMetrics.md](FontMetrics.md).
 - **Font manager**: what [FontRegistration](FontRegistration.md) lists.
 - `CTFontManagerScope.session` has an entry for macOS only and no declaration.
 - The type identifiers (`CTFontGetTypeID` and the like) and the functions of `CFArray`, `CFAttributedString` and

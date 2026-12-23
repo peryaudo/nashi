@@ -16755,6 +16755,24 @@
       "url": "https://developer.apple.com/documentation/coregraphics/cgcontenttonemappinginfo-swift.enum/iturecommendedoptions/uselegacyhdrecosystem",
       "area": "CoreGraphics/LayersAndConsumers",
       "compileProbe": "CoreGraphics/LayersAndConsumers/compile_CGContentToneMappingInfo_ITURecommendedOptions"
+    },
+    {
+      "name": "CGFontIndex",
+      "kind": "typealias",
+      "declaration": "typealias CGFontIndex = UInt16",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coregraphics/cgfontindex",
+      "area": "CoreGraphics/CGContext"
+    },
+    {
+      "name": "CGGlyph",
+      "kind": "typealias",
+      "declaration": "typealias CGGlyph = CGFontIndex",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coregraphics/cgglyph",
+      "area": "CoreGraphics/CGContext"
     }
   ]
 }

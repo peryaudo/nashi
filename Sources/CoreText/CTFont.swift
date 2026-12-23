@@ -85,3 +85,65 @@ public func CTFontGetXHeight(_ font: CTFont) -> CGFloat {
 public func CTFontCopyPostScriptName(_ font: CTFont) -> CFString { font.isSystem ? "NashiSystemFont-Regular" : font.face.postScript }
 public func CTFontCopyFamilyName(_ font: CTFont) -> CFString { font.isSystem ? "NashiSystemFont" : font.face.family }
 public let kCTFontAttributeName: CFString = "NSFont"
+
+public func CTFontGetBoundingBox(_ font: CTFont) -> CGRect {
+    nashiUnimplemented("CTFontGetBoundingBox(_:)")
+}
+public func CTFontGetUnderlinePosition(_ font: CTFont) -> CGFloat {
+    nashiUnimplemented("CTFontGetUnderlinePosition(_:)")
+}
+public func CTFontGetUnderlineThickness(_ font: CTFont) -> CGFloat {
+    nashiUnimplemented("CTFontGetUnderlineThickness(_:)")
+}
+public func CTFontGetSlantAngle(_ font: CTFont) -> CGFloat {
+    nashiUnimplemented("CTFontGetSlantAngle(_:)")
+}
+public func CTFontCopyFullName(_ font: CTFont) -> CFString {
+    nashiUnimplemented("CTFontCopyFullName(_:)")
+}
+public func CTFontCopyDisplayName(_ font: CTFont) -> CFString {
+    nashiUnimplemented("CTFontCopyDisplayName(_:)")
+}
+public func CTFontCopyName(_ font: CTFont, _ nameKey: CFString) -> CFString? {
+    nashiUnimplemented("CTFontCopyName(_:_:)")
+}
+public func CTFontGetGlyphsForCharacters(
+    _ font: CTFont, _ characters: UnsafePointer<UniChar>, _ glyphs: UnsafeMutablePointer<CGGlyph>, _ count: CFIndex
+) -> Bool {
+    nashiUnimplemented("CTFontGetGlyphsForCharacters(_:_:_:_:)")
+}
+public func CTFontGetAdvancesForGlyphs(
+    _ font: CTFont, _ orientation: CTFontOrientation, _ glyphs: UnsafePointer<CGGlyph>,
+    _ advances: UnsafeMutablePointer<CGSize>?, _ count: CFIndex
+) -> Double {
+    nashiUnimplemented("CTFontGetAdvancesForGlyphs(_:_:_:_:_:)")
+}
+public func CTFontGetBoundingRectsForGlyphs(
+    _ font: CTFont, _ orientation: CTFontOrientation, _ glyphs: UnsafePointer<CGGlyph>,
+    _ boundingRects: UnsafeMutablePointer<CGRect>?, _ count: CFIndex
+) -> CGRect {
+    nashiUnimplemented("CTFontGetBoundingRectsForGlyphs(_:_:_:_:_:)")
+}
+public func CTFontCreateCopyWithAttributes(
+    _ font: CTFont, _ size: CGFloat, _ matrix: UnsafePointer<CGAffineTransform>?, _ attributes: CTFontDescriptor?
+) -> CTFont {
+    nashiUnimplemented("CTFontCreateCopyWithAttributes(_:_:_:_:)")
+}
+public var kCTFontCopyrightNameKey: CFString { nashiUnimplemented("kCTFontCopyrightNameKey") }
+public var kCTFontFamilyNameKey: CFString { nashiUnimplemented("kCTFontFamilyNameKey") }
+public var kCTFontSubFamilyNameKey: CFString { nashiUnimplemented("kCTFontSubFamilyNameKey") }
+public var kCTFontStyleNameKey: CFString { nashiUnimplemented("kCTFontStyleNameKey") }
+public var kCTFontUniqueNameKey: CFString { nashiUnimplemented("kCTFontUniqueNameKey") }
+public var kCTFontFullNameKey: CFString { nashiUnimplemented("kCTFontFullNameKey") }
+public var kCTFontVersionNameKey: CFString { nashiUnimplemented("kCTFontVersionNameKey") }
+public var kCTFontPostScriptNameKey: CFString { nashiUnimplemented("kCTFontPostScriptNameKey") }
+public var kCTFontTrademarkNameKey: CFString { nashiUnimplemented("kCTFontTrademarkNameKey") }
+public var kCTFontManufacturerNameKey: CFString { nashiUnimplemented("kCTFontManufacturerNameKey") }
+public var kCTFontDesignerNameKey: CFString { nashiUnimplemented("kCTFontDesignerNameKey") }
+public var kCTFontDescriptionNameKey: CFString { nashiUnimplemented("kCTFontDescriptionNameKey") }
+public var kCTFontVendorURLNameKey: CFString { nashiUnimplemented("kCTFontVendorURLNameKey") }
+public var kCTFontDesignerURLNameKey: CFString { nashiUnimplemented("kCTFontDesignerURLNameKey") }
+public var kCTFontLicenseNameKey: CFString { nashiUnimplemented("kCTFontLicenseNameKey") }
+public var kCTFontLicenseURLNameKey: CFString { nashiUnimplemented("kCTFontLicenseURLNameKey") }
+public var kCTFontSampleTextNameKey: CFString { nashiUnimplemented("kCTFontSampleTextNameKey") }
+public var kCTFontPostScriptCIDNameKey: CFString { nashiUnimplemented("kCTFontPostScriptCIDNameKey") }
