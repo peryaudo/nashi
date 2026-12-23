@@ -23,13 +23,14 @@
 ## On the Nashi target
 
 `ImageIO/ImageDestination` is in `conformance/TARGET_AREAS.txt`. The writer is
-`Sources/ImageIO/ImageDestination.swift`. 446 of the 453 public probes pass. The other 7 are these.
+`Sources/ImageIO/ImageDestination.swift`. 447 of the 455 public probes pass. The other 8 are these.
 
 ### Differences
 
 | Probe | Oracle | Target | Cause |
 |---|---|---|---|
 | `jpeg_to_jpeg_quality` (0.1) | samples such as 0.819608, 0.305882 | 0.835294, 0.317647 | Not established. The tables and sampling are the oracle's (`Tests/JPEGTablesApp`); the coded data is libjpeg-turbo's, and the input is decoded and coded anew. Up to 5/255. |
+| `jpeg_tables_cmyk_and_thumbnail` | CMYK tables, for example at 0.25 an entry 46 where the quality-0 entry is 68; no thumbnail for 320 x 240 | 45; a 160 x 120 thumbnail | No rule found for the CMYK scale or for which images get a thumbnail. `Tests/JPEGTablesApp` records both over more qualities and sizes. |
 | `png_layout_p3` | drawn (195,46,111) | (196,47,111) | Drawing converts Display P3 to sRGB one step off (`CoreGraphics`). The written samples agree. |
 | `png_physical` | `ProfileName` Calibrated RGB Colorspace, drawn (215,37,78) | no name, (210,35,70) | The source applies no gamma or chromaticities of a PNG (`ImageIO/ImageSource`). |
 | `png_layout_mask` | `ProfileName` Generic Gray Gamma 2.2 Profile | none | `png_layout_gray_alpha`, the same layout, has no name; no golden says what the file holds. |
@@ -63,21 +64,18 @@ GPS, XMP, compressed PNG text, comments, other Exif, TIFF, IPTC and PNG text ent
 calibration other than sRGB's.
 
 Not written, and trapping: GIF, TIFF and the other types of the supported list; images in other color
-spaces than sRGB, Display P3, device RGB, the two grays and, for JPEG, generic CMYK, or with
+spaces than sRGB, Display P3, device RGB, the two grays and, for JPEG, generic and device CMYK, or with
 floating-point or packed 5- and 10-bit components; GPS and IPTC dictionaries and Exif, TIFF and PNG
 keys that no probe sets.
 
 ### Open, not verified against the oracle
 
-Each needs an oracle answer. `jpeg_tables_by_quality` (qualities 0.991 to 0.994) and
-`jpeg_tables_cmyk_and_thumbnail` (CMYK and the embedded thumbnail) ask for the second and third and
-have no golden yet. The others need a changed or new probe, which the item's goal does not admit.
+Each needs an oracle answer. The two probes the item's goal counts are used, so each of these needs
+a changed or new probe or a recording.
 
 - JPEG at quality 0.1 from a JPEG source, and at 0 from an image: the marker segments with their
   lengths and the bytes of the scan, and the same of the quality-1 input file. They would say why
   decoded samples differ under the same tables.
-- JPEG qualities 0.991 to 0.994: the tables and sampling, where all entries become 1.
-- A CMYK JPEG and an embedded thumbnail: the tables and sampling factors.
 - PNG from an image mask and from a gray-alpha image: the chunk types and the bodies of `iCCP`,
   `gAMA` and `cHRM`. They would say why only the mask reads back a `ProfileName`.
 - PNG written with an Author and a Copyright text: the chunk types and the text chunk keywords. They

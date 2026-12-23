@@ -490,7 +490,7 @@ struct Raster {
 }
 
 /// The image's samples at the size its options ask for, or nil when they cannot be had.
-private func raster(_ image: CGImage, _ options: [AnyHashable: Any]) -> Raster? {
+private func raster(_ image: CGImage, _ options: [AnyHashable: Any], deviceCMYK: Bool = false) -> Raster? {
     // JPEG's largest side; a larger image is not written in either format.
     let largest = 65500
     var limit: Int? = nil
@@ -498,7 +498,8 @@ private func raster(_ image: CGImage, _ options: [AnyHashable: Any]) -> Raster? 
         guard number <= Double(largest) else { return nil }
         limit = Int(number)
     }
-    guard image.width <= largest, image.height <= largest, var raster = Raster(image) else { return nil }
+    guard image.width <= largest, image.height <= largest,
+          var raster = Raster(image, deviceCMYK: deviceCMYK) else { return nil }
     if options[kCGImageDestinationOptimizeColorForSharing] as? Bool == true { raster.convertToSRGB() }
     return limit.map { raster.fitting($0) } ?? raster
 }
@@ -640,7 +641,7 @@ private func animation(_ frames: [(png: [UInt8], delay: Double)], loopCount: Int
 // MARK: - JPEG
 
 private func encodeJPEG(_ image: CGImage, _ metadata: ImageMetadata, _ properties: [AnyHashable: Any]) -> [UInt8]? {
-    guard var pixels = raster(image, properties) else { return nil }
+    guard var pixels = raster(image, properties, deviceCMYK: true) else { return nil }
     if pixels.hasAlpha {
         if pixels.colors == 4 { nashiUnimplemented("CGImageDestinationFinalize") }
         pixels.flatten(over: background(properties, colors: pixels.colors, maximum: pixels.maximum))

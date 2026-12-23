@@ -330,6 +330,14 @@ that `CGImageDestination` and `UIImage.jpegData(compressionQuality:)` write, at 
 - The two interfaces agree at every quality, and the tables do not depend on the image. A gray image
   has the first table only.
 
+`jpeg_tables_by_quality` shows the same rule at 0.991 to 0.994: the tables are those of 0.99,
+4:2:0.
+
+`jpeg_tables_cmyk_and_thumbnail` shows that a CMYK JPEG numbers its components 1 to 4, none
+subsampled, the first on the first table and the others on the second. Its tables are those of the
+formula at 0, 0.5, 0.995 and 1, but not all of them at 0.25, 0.75, 0.9, 0.99, 0.992, 0.994 or without
+a quality.
+
 ### Options
 
 - U29. `jpeg_quality_comparison` records increasing sizes for 0, 0.5, 1.
@@ -396,8 +404,8 @@ that `CGImageDestination` and `UIImage.jpegData(compressionQuality:)` write, at 
 Nothing above decides these; each is the writer's own.
 
 - A JPEG quality that is NaN counts as none here (as 1 in `UIImage.jpegData`, UIImage memo U34). The
-  embedded thumbnail is written without a quality. A CMYK JPEG takes the first table for its four
-  components, without subsampling.
+  embedded thumbnail is written without a quality. A CMYK JPEG takes the tables of the formula,
+  which the oracle's do not follow at every quality ("JPEG quality").
 - Resizing to a maximum pixel size takes the sample at the start of each new pixel; `png_max_1`
   records the first quadrant's color for a size of 1.
 - Every file gets Exif with the two dimensions, and ColorSpace 1 for sRGB and device RGB (U10, U36).
@@ -436,10 +444,13 @@ Nothing above decides these; each is the writer's own.
   their samples are written under the first frame's color space.
 - A loop count set between the first and the second image.
 - The sample depth of a 16-bit frame in a PNG sequence, which traps here.
-- JPEG qualities between 0.99 and 0.995: where the tables become all 1 and the subsampling ends.
-  Here that is at 0.995. `jpeg_tables_by_quality` asks this at 0.991 to 0.994.
-- The tables and sampling of a CMYK JPEG and of an embedded thumbnail.
-  `jpeg_tables_cmyk_and_thumbnail` asks this without a quality and over 0 to 1.
+- JPEG qualities between 0.994 and 0.995: where the tables become all 1 and the subsampling ends.
+  Here that is at 0.995.
+- The tables of a CMYK JPEG between the qualities of `jpeg_tables_cmyk_and_thumbnail`, and whether
+  they follow the image. `Tests/JPEGTablesApp` asks this at every hundredth.
+- Which images get an embedded thumbnail: `jpeg_thumbnail_true` records one for 640 x 480, and
+  `jpeg_tables_cmyk_and_thumbnail` none for 320 x 240. `Tests/JPEGTablesApp` asks this over sizes
+  and contents.
 - The coded data of a JPEG: with the recorded tables and sampling, decoded samples at qualities 0 and
   0.1 still differ by more than 2/255, and the oracle's file is longer (known gaps). The marker
   segments with their lengths and the bytes of the scan would show what differs.
