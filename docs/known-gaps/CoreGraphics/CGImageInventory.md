@@ -2,7 +2,7 @@
 # Known gaps: CoreGraphics/CGImageInventory
 
 All 53 public probes pass on the target; none is left failing. The members they name that no area
-implements yet are declared and end the process with `nashiUnimplemented`: masking, the JPEG, PNG and
+implements yet are declared and end the process with `nashiUnimplemented`: the JPEG, PNG and
 headroom initializers, high dynamic range, the parts of `CGBitmapInfo` and the values of
 `CGImageComponentInfo` ([the memo](../../spec/CoreGraphics/CGImageInventory.md), "Not probed").
 

@@ -60,8 +60,6 @@ extension CGContext {
         nashiUnimplemented("CGContext.pathContains(_:mode:)")
     }
 
-    public func clip(to rect: CGRect, mask: CGImage) { nashiUnimplemented("CGContext.clip(to:mask:)") }
-
     public func setFillColor(_ components: UnsafePointer<CGFloat>) { nashiUnimplemented("CGContext.setFillColor(_:)") }
     public func setStrokeColor(_ components: UnsafePointer<CGFloat>) { nashiUnimplemented("CGContext.setStrokeColor(_:)") }
     public func setFillColor(cyan: CGFloat, magenta: CGFloat, yellow: CGFloat, black: CGFloat, alpha: CGFloat) {
@@ -69,13 +67,6 @@ extension CGContext {
     }
     public func setStrokeColor(cyan: CGFloat, magenta: CGFloat, yellow: CGFloat, black: CGFloat, alpha: CGFloat) {
         nashiUnimplemented("CGContext.setStrokeColor(cyan:magenta:yellow:black:alpha:)")
-    }
-    public func setFillColorSpace(_ space: CGColorSpace) { nashiUnimplemented("CGContext.setFillColorSpace(_:)") }
-    public func setStrokeColorSpace(_ space: CGColorSpace) { nashiUnimplemented("CGContext.setStrokeColorSpace(_:)") }
-    public func setPatternPhase(_ phase: CGSize) { nashiUnimplemented("CGContext.setPatternPhase(_:)") }
-    public func setShadow(offset: CGSize, blur: CGFloat) { nashiUnimplemented("CGContext.setShadow(offset:blur:)") }
-    public func setShadow(offset: CGSize, blur: CGFloat, color: CGColor?) {
-        nashiUnimplemented("CGContext.setShadow(offset:blur:color:)")
     }
     public func setFlatness(_ flatness: CGFloat) { nashiUnimplemented("CGContext.setFlatness(_:)") }
     public func setRenderingIntent(_ intent: CGColorRenderingIntent) { nashiUnimplemented("CGContext.setRenderingIntent(_:)") }

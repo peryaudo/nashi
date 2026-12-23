@@ -83,10 +83,6 @@ extension CGImage {
         nashiUnimplemented("CGImage.init(headroom:width:height:bitsPerComponent:bitsPerPixel:bytesPerRow:space:bitmapInfo:provider:decode:shouldInterpolate:intent:)")
     }
 
-    public func masking(_ mask: CGImage) -> CGImage? { nashiUnimplemented("CGImage.masking(_:)") }
-    public func copy(maskingColorComponents components: [CGFloat]) -> CGImage? {
-        nashiUnimplemented("CGImage.copy(maskingColorComponents:)")
-    }
     public func copy(contentAverageLightLevel avll: Float) -> CGImage? {
         nashiUnimplemented("CGImage.copy(contentAverageLightLevel:)")
     }

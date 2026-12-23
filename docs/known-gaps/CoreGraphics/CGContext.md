@@ -18,11 +18,10 @@
 
 ## Probes left failing on the target
 
-`make conform FILTER=CoreGraphics/CGContext` passes 68 of 82. Each of the other 14 has a golden that
+`make conform FILTER=CoreGraphics/CGContext` passes 70 of 82. Each of the other 12 has a golden that
 records `compiles: true`; the target gives a build error, "cannot find type" for the type named here,
 and the member is not declared. Each waits for that type to be declared by the area that owns it.
-`CGShading` belongs to `CoreGraphics/Shading` and `CGPattern` to `CoreGraphics/Patterns`; the others
-have no API entry yet.
+`CGShading` belongs to `CoreGraphics/Shading`; the others have no API entry yet.
 
 | Probe (`compile_CGContext_…`) | Waits for |
 |---|---|
@@ -35,8 +34,6 @@ have no API entry yet.
 | `draw_layer_at` | `CGLayer` |
 | `draw_layer_in` | `CGLayer` |
 | `init_consumer_mediaBox` | `CGDataConsumer` |
-| `setFillPattern_colorComponents` | `CGPattern` |
-| `setStrokePattern_colorComponents` | `CGPattern` |
 | `setFont` | `CGFont` |
 | `setTextDrawingMode` | `CGTextDrawingMode` |
 | `showGlyphs_at` | `CGGlyph` |
