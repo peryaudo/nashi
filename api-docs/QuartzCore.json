@@ -4519,6 +4519,4591 @@
       "url": "https://developer.apple.com/documentation/quartzcore/camediatimingfunctionname/default",
       "area": "QuartzCore/CATransaction",
       "compileProbe": "QuartzCore/CATransaction/compile_type_CAMediaTimingFunctionName"
+    },
+    {
+      "name": "CAMediaTiming",
+      "kind": "protocol",
+      "declaration": "protocol CAMediaTiming",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.5",
+        "tvOS": "9.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/quartzcore/camediatiming",
+      "area": "QuartzCore/AnimationObjects",
+      "compileProbe": "QuartzCore/AnimationObjects/compile_type_CAMediaTiming",
+      "membersTranscribed": true
+    },
+    {
+      "name": "CAMediaTiming.beginTime",
+      "kind": "property",
+      "declaration": "var beginTime: CFTimeInterval { get set }",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.5",
+        "tvOS": "9.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/quartzcore/camediatiming/begintime",
+      "area": "QuartzCore/AnimationObjects",
+      "compileProbe": "QuartzCore/AnimationObjects/compile_type_CAMediaTiming"
+    },
+    {
+      "name": "CAMediaTiming.timeOffset",
+      "kind": "property",
+      "declaration": "var timeOffset: CFTimeInterval { get set }",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.5",
+        "tvOS": "9.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/quartzcore/camediatiming/timeoffset",
+      "area": "QuartzCore/AnimationObjects",
+      "compileProbe": "QuartzCore/AnimationObjects/compile_type_CAMediaTiming"
+    },
+    {
+      "name": "CAMediaTiming.repeatCount",
+      "kind": "property",
+      "declaration": "var repeatCount: Float { get set }",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.5",
+        "tvOS": "9.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/quartzcore/camediatiming/repeatcount",
+      "area": "QuartzCore/AnimationObjects",
+      "compileProbe": "QuartzCore/AnimationObjects/compile_type_CAMediaTiming"
+    },
+    {
+      "name": "CAMediaTiming.repeatDuration",
+      "kind": "property",
+      "declaration": "var repeatDuration: CFTimeInterval { get set }",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.5",
+        "tvOS": "9.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/quartzcore/camediatiming/repeatduration",
+      "area": "QuartzCore/AnimationObjects",
+      "compileProbe": "QuartzCore/AnimationObjects/compile_type_CAMediaTiming"
+    },
+    {
+      "name": "CAMediaTiming.duration",
+      "kind": "property",
+      "declaration": "var duration: CFTimeInterval { get set }",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.5",
+        "tvOS": "9.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/quartzcore/camediatiming/duration",
+      "area": "QuartzCore/AnimationObjects",
+      "compileProbe": "QuartzCore/AnimationObjects/compile_type_CAMediaTiming"
+    },
+    {
+      "name": "CAMediaTiming.speed",
+      "kind": "property",
+      "declaration": "var speed: Float { get set }",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.5",
+        "tvOS": "9.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/quartzcore/camediatiming/speed",
+      "area": "QuartzCore/AnimationObjects",
+      "compileProbe": "QuartzCore/AnimationObjects/compile_type_CAMediaTiming"
+    },
+    {
+      "name": "CAMediaTiming.autoreverses",
+      "kind": "property",
+      "declaration": "var autoreverses: Bool { get set }",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.5",
+        "tvOS": "9.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/quartzcore/camediatiming/autoreverses",
+      "area": "QuartzCore/AnimationObjects",
+      "compileProbe": "QuartzCore/AnimationObjects/compile_type_CAMediaTiming"
+    },
+    {
+      "name": "CAMediaTiming.fillMode",
+      "kind": "property",
+      "declaration": "var fillMode: CAMediaTimingFillMode { get set }",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.5",
+        "tvOS": "9.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/quartzcore/camediatiming/fillmode",
+      "area": "QuartzCore/AnimationObjects",
+      "compileProbe": "QuartzCore/AnimationObjects/compile_type_CAMediaTiming"
+    },
+    {
+      "name": "CAMediaTimingFillMode",
+      "kind": "struct",
+      "declaration": "struct CAMediaTimingFillMode",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.5",
+        "tvOS": "9.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/quartzcore/camediatimingfillmode",
+      "area": "QuartzCore/AnimationObjects",
+      "compileProbe": "QuartzCore/AnimationObjects/compile_type_CAMediaTimingFillMode",
+      "membersTranscribed": true
+    },
+    {
+      "name": "CAMediaTimingFillMode:Equatable",
+      "kind": "conformance",
+      "declaration": "extension CAMediaTimingFillMode : Equatable",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.5",
+        "tvOS": "9.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/quartzcore/camediatimingfillmode",
+      "area": "QuartzCore/AnimationObjects",
+      "compileProbe": "QuartzCore/AnimationObjects/compile_type_CAMediaTimingFillMode"
+    },
+    {
+      "name": "CAMediaTimingFillMode:Hashable",
+      "kind": "conformance",
+      "declaration": "extension CAMediaTimingFillMode : Hashable",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.5",
+        "tvOS": "9.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/quartzcore/camediatimingfillmode",
+      "area": "QuartzCore/AnimationObjects",
+      "compileProbe": "QuartzCore/AnimationObjects/compile_type_CAMediaTimingFillMode"
+    },
+    {
+      "name": "CAMediaTimingFillMode:RawRepresentable",
+      "kind": "conformance",
+      "declaration": "extension CAMediaTimingFillMode : RawRepresentable",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.5",
+        "tvOS": "9.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/quartzcore/camediatimingfillmode",
+      "area": "QuartzCore/AnimationObjects",
+      "compileProbe": "QuartzCore/AnimationObjects/compile_type_CAMediaTimingFillMode"
+    },
+    {
+      "name": "CAMediaTimingFillMode:Sendable",
+      "kind": "conformance",
+      "declaration": "extension CAMediaTimingFillMode : Sendable",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.5",
+        "tvOS": "9.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/quartzcore/camediatimingfillmode",
+      "area": "QuartzCore/AnimationObjects",
+      "compileProbe": "QuartzCore/AnimationObjects/compile_type_CAMediaTimingFillMode"
+    },
+    {
+      "name": "CAMediaTimingFillMode:SendableMetatype",
+      "kind": "conformance",
+      "declaration": "extension CAMediaTimingFillMode : SendableMetatype",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.5",
+        "tvOS": "9.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/quartzcore/camediatimingfillmode",
+      "area": "QuartzCore/AnimationObjects",
+      "compileProbe": "QuartzCore/AnimationObjects/compile_type_CAMediaTimingFillMode"
+    },
+    {
+      "name": "CAMediaTimingFillMode.init(rawValue:)",
+      "kind": "init",
+      "declaration": "init(rawValue: String)",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.5",
+        "tvOS": "9.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/quartzcore/camediatimingfillmode/init(rawvalue:)",
+      "area": "QuartzCore/AnimationObjects",
+      "compileProbe": "QuartzCore/AnimationObjects/compile_type_CAMediaTimingFillMode"
+    },
+    {
+      "name": "CAMediaTimingFillMode.rawValue",
+      "kind": "property",
+      "declaration": "var rawValue: String { get }",
+      "requirementOf": "RawRepresentable",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.5",
+        "tvOS": "9.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swift/rawrepresentable/rawvalue-swift.property",
+      "area": "QuartzCore/AnimationObjects",
+      "compileProbe": "QuartzCore/AnimationObjects/compile_type_CAMediaTimingFillMode"
+    },
+    {
+      "name": "CAMediaTimingFillMode.removed",
+      "kind": "property",
+      "declaration": "static let removed: CAMediaTimingFillMode",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.5",
+        "tvOS": "9.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/quartzcore/camediatimingfillmode/removed",
+      "area": "QuartzCore/AnimationObjects",
+      "compileProbe": "QuartzCore/AnimationObjects/compile_type_CAMediaTimingFillMode"
+    },
+    {
+      "name": "CAMediaTimingFillMode.forwards",
+      "kind": "property",
+      "declaration": "static let forwards: CAMediaTimingFillMode",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.5",
+        "tvOS": "9.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/quartzcore/camediatimingfillmode/forwards",
+      "area": "QuartzCore/AnimationObjects",
+      "compileProbe": "QuartzCore/AnimationObjects/compile_type_CAMediaTimingFillMode"
+    },
+    {
+      "name": "CAMediaTimingFillMode.backwards",
+      "kind": "property",
+      "declaration": "static let backwards: CAMediaTimingFillMode",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.5",
+        "tvOS": "9.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/quartzcore/camediatimingfillmode/backwards",
+      "area": "QuartzCore/AnimationObjects",
+      "compileProbe": "QuartzCore/AnimationObjects/compile_type_CAMediaTimingFillMode"
+    },
+    {
+      "name": "CAMediaTimingFillMode.both",
+      "kind": "property",
+      "declaration": "static let both: CAMediaTimingFillMode",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.5",
+        "tvOS": "9.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/quartzcore/camediatimingfillmode/both",
+      "area": "QuartzCore/AnimationObjects",
+      "compileProbe": "QuartzCore/AnimationObjects/compile_type_CAMediaTimingFillMode"
+    },
+    {
+      "name": "CAAction",
+      "kind": "protocol",
+      "declaration": "protocol CAAction",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.5",
+        "tvOS": "9.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/quartzcore/caaction",
+      "area": "QuartzCore/AnimationObjects",
+      "compileProbe": "QuartzCore/AnimationObjects/compile_type_CAAction",
+      "membersTranscribed": true
+    },
+    {
+      "name": "CAAction.run(forKey:object:arguments:)",
+      "kind": "method",
+      "declaration": "func run(forKey event: String, object anObject: Any, arguments dict: [AnyHashable : Any]?)",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.5",
+        "tvOS": "9.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/quartzcore/caaction/run(forkey:object:arguments:)",
+      "area": "QuartzCore/AnimationObjects",
+      "compileProbe": "QuartzCore/AnimationObjects/compile_type_CAAction"
+    },
+    {
+      "name": "CAAnimationDelegate",
+      "kind": "protocol",
+      "declaration": "protocol CAAnimationDelegate : NSObjectProtocol",
+      "availability": {
+        "iOS": "10.0",
+        "iPadOS": "10.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.12",
+        "tvOS": "10.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/quartzcore/caanimationdelegate",
+      "area": "QuartzCore/AnimationObjects",
+      "compileProbe": "QuartzCore/AnimationObjects/compile_type_CAAnimationDelegate",
+      "membersTranscribed": true
+    },
+    {
+      "name": "CAAnimationDelegate.animationDidStart(_:)",
+      "kind": "method",
+      "declaration": "optional func animationDidStart(_ anim: CAAnimation)",
+      "availability": {
+        "iOS": "10.0",
+        "iPadOS": "10.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.12",
+        "tvOS": "10.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/quartzcore/caanimationdelegate/animationdidstart(_:)",
+      "area": "QuartzCore/AnimationObjects",
+      "compileProbe": "QuartzCore/AnimationObjects/compile_type_CAAnimationDelegate"
+    },
+    {
+      "name": "CAAnimationDelegate.animationDidStop(_:finished:)",
+      "kind": "method",
+      "declaration": "optional func animationDidStop(_ anim: CAAnimation, finished flag: Bool)",
+      "availability": {
+        "iOS": "10.0",
+        "iPadOS": "10.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.12",
+        "tvOS": "10.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/quartzcore/caanimationdelegate/animationdidstop(_:finished:)",
+      "area": "QuartzCore/AnimationObjects",
+      "compileProbe": "QuartzCore/AnimationObjects/compile_type_CAAnimationDelegate"
+    },
+    {
+      "name": "CAAnimation",
+      "kind": "class",
+      "declaration": "class CAAnimation",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.5",
+        "tvOS": "9.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/quartzcore/caanimation",
+      "area": "QuartzCore/AnimationObjects",
+      "compileProbe": "QuartzCore/AnimationObjects/compile_type_CAAnimation",
+      "membersTranscribed": true
+    },
+    {
+      "name": "CAAnimation:CAAction",
+      "kind": "conformance",
+      "declaration": "extension CAAnimation : CAAction",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.5",
+        "tvOS": "9.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/quartzcore/caanimation",
+      "area": "QuartzCore/AnimationObjects",
+      "compileProbe": "QuartzCore/AnimationObjects/compile_type_CAAnimation"
+    },
+    {
+      "name": "CAAnimation:CAMediaTiming",
+      "kind": "conformance",
+      "declaration": "extension CAAnimation : CAMediaTiming",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.5",
+        "tvOS": "9.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/quartzcore/caanimation",
+      "area": "QuartzCore/AnimationObjects",
+      "compileProbe": "QuartzCore/AnimationObjects/compile_type_CAAnimation"
+    },
+    {
+      "name": "CAAnimation:NSCoding",
+      "kind": "conformance",
+      "declaration": "extension CAAnimation : NSCoding",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.5",
+        "tvOS": "9.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/quartzcore/caanimation",
+      "area": "QuartzCore/AnimationObjects",
+      "compileProbe": "QuartzCore/AnimationObjects/compile_type_CAAnimation"
+    },
+    {
+      "name": "CAAnimation:NSCopying",
+      "kind": "conformance",
+      "declaration": "extension CAAnimation : NSCopying",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.5",
+        "tvOS": "9.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/quartzcore/caanimation",
+      "area": "QuartzCore/AnimationObjects",
+      "compileProbe": "QuartzCore/AnimationObjects/compile_type_CAAnimation"
+    },
+    {
+      "name": "CAAnimation:NSSecureCoding",
+      "kind": "conformance",
+      "declaration": "extension CAAnimation : NSSecureCoding",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.5",
+        "tvOS": "9.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/quartzcore/caanimation",
+      "area": "QuartzCore/AnimationObjects",
+      "compileProbe": "QuartzCore/AnimationObjects/compile_type_CAAnimation"
+    },
+    {
+      "name": "CAAnimation:CVarArg",
+      "kind": "conformance",
+      "declaration": "extension CAAnimation : CVarArg",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.5",
+        "tvOS": "9.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/quartzcore/caanimation",
+      "area": "QuartzCore/AnimationObjects",
+      "compileProbe": "QuartzCore/AnimationObjects/compile_type_CAAnimation"
+    },
+    {
+      "name": "CAAnimation:CustomDebugStringConvertible",
+      "kind": "conformance",
+      "declaration": "extension CAAnimation : CustomDebugStringConvertible",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.5",
+        "tvOS": "9.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/quartzcore/caanimation",
+      "area": "QuartzCore/AnimationObjects",
+      "compileProbe": "QuartzCore/AnimationObjects/compile_type_CAAnimation"
+    },
+    {
+      "name": "CAAnimation:CustomStringConvertible",
+      "kind": "conformance",
+      "declaration": "extension CAAnimation : CustomStringConvertible",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.5",
+        "tvOS": "9.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/quartzcore/caanimation",
+      "area": "QuartzCore/AnimationObjects",
+      "compileProbe": "QuartzCore/AnimationObjects/compile_type_CAAnimation"
+    },
+    {
+      "name": "CAAnimation:Equatable",
+      "kind": "conformance",
+      "declaration": "extension CAAnimation : Equatable",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.5",
+        "tvOS": "9.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/quartzcore/caanimation",
+      "area": "QuartzCore/AnimationObjects",
+      "compileProbe": "QuartzCore/AnimationObjects/compile_type_CAAnimation"
+    },
+    {
+      "name": "CAAnimation:Hashable",
+      "kind": "conformance",
+      "declaration": "extension CAAnimation : Hashable",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.5",
+        "tvOS": "9.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/quartzcore/caanimation",
+      "area": "QuartzCore/AnimationObjects",
+      "compileProbe": "QuartzCore/AnimationObjects/compile_type_CAAnimation"
+    },
+    {
+      "name": "CAAnimation:NSObjectProtocol",
+      "kind": "conformance",
+      "declaration": "extension CAAnimation : NSObjectProtocol",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.5",
+        "tvOS": "9.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/quartzcore/caanimation",
+      "area": "QuartzCore/AnimationObjects",
+      "compileProbe": "QuartzCore/AnimationObjects/compile_type_CAAnimation"
+    },
+    {
+      "name": "CAAnimation:SCNAnimationProtocol",
+      "kind": "conformance",
+      "declaration": "extension CAAnimation : SCNAnimationProtocol",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.5",
+        "tvOS": "9.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/quartzcore/caanimation",
+      "area": "QuartzCore/SceneKitAnimation"
+    },
+    {
+      "name": "CAAnimation.timingFunction",
+      "kind": "property",
+      "declaration": "var timingFunction: CAMediaTimingFunction? { get set }",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.5",
+        "tvOS": "9.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/quartzcore/caanimation/timingfunction",
+      "area": "QuartzCore/AnimationObjects",
+      "compileProbe": "QuartzCore/AnimationObjects/compile_type_CAAnimation"
+    },
+    {
+      "name": "CAAnimation.delegate",
+      "kind": "property",
+      "declaration": "var delegate: (any CAAnimationDelegate)? { get set }",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.5",
+        "tvOS": "9.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/quartzcore/caanimation/delegate",
+      "area": "QuartzCore/AnimationObjects",
+      "compileProbe": "QuartzCore/AnimationObjects/compile_type_CAAnimation"
+    },
+    {
+      "name": "CAAnimation.isRemovedOnCompletion",
+      "kind": "property",
+      "declaration": "var isRemovedOnCompletion: Bool { get set }",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.5",
+        "tvOS": "9.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/quartzcore/caanimation/isremovedoncompletion",
+      "area": "QuartzCore/AnimationObjects",
+      "compileProbe": "QuartzCore/AnimationObjects/compile_type_CAAnimation"
+    },
+    {
+      "name": "CAAnimation.defaultValue(forKey:)",
+      "kind": "method",
+      "declaration": "class func defaultValue(forKey key: String) -> Any?",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.5",
+        "tvOS": "9.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/quartzcore/caanimation/defaultvalue(forkey:)",
+      "area": "QuartzCore/AnimationObjects",
+      "compileProbe": "QuartzCore/AnimationObjects/compile_type_CAAnimation"
+    },
+    {
+      "name": "CAAnimation.shouldArchiveValue(forKey:)",
+      "kind": "method",
+      "declaration": "func shouldArchiveValue(forKey key: String) -> Bool",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.5",
+        "tvOS": "9.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/quartzcore/caanimation/shouldarchivevalue(forkey:)",
+      "area": "QuartzCore/AnimationObjects",
+      "compileProbe": "QuartzCore/AnimationObjects/compile_type_CAAnimation"
+    },
+    {
+      "name": "CAAnimation.preferredFrameRateRange",
+      "kind": "property",
+      "declaration": "var preferredFrameRateRange: CAFrameRateRange { get set }",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/quartzcore/caanimation/preferredframeraterange",
+      "area": "QuartzCore/AnimationObjects",
+      "compileProbe": "QuartzCore/AnimationObjects/compile_type_CAAnimation"
+    },
+    {
+      "name": "CAAnimation.init(coder:)",
+      "kind": "init",
+      "declaration": "init?(coder: NSCoder)",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.5",
+        "tvOS": "9.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/quartzcore/caanimation/init(coder:)",
+      "area": "QuartzCore/AnimationObjects",
+      "compileProbe": "QuartzCore/AnimationObjects/compile_type_CAAnimation"
+    },
+    {
+      "name": "CAAnimation.beginTime",
+      "kind": "property",
+      "declaration": "var beginTime: CFTimeInterval { get set }",
+      "requirementOf": "CAMediaTiming",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.5",
+        "tvOS": "9.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/quartzcore/camediatiming/begintime",
+      "area": "QuartzCore/AnimationObjects",
+      "compileProbe": "QuartzCore/AnimationObjects/compile_type_CAAnimation"
+    },
+    {
+      "name": "CAAnimation.timeOffset",
+      "kind": "property",
+      "declaration": "var timeOffset: CFTimeInterval { get set }",
+      "requirementOf": "CAMediaTiming",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.5",
+        "tvOS": "9.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/quartzcore/camediatiming/timeoffset",
+      "area": "QuartzCore/AnimationObjects",
+      "compileProbe": "QuartzCore/AnimationObjects/compile_type_CAAnimation"
+    },
+    {
+      "name": "CAAnimation.repeatCount",
+      "kind": "property",
+      "declaration": "var repeatCount: Float { get set }",
+      "requirementOf": "CAMediaTiming",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.5",
+        "tvOS": "9.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/quartzcore/camediatiming/repeatcount",
+      "area": "QuartzCore/AnimationObjects",
+      "compileProbe": "QuartzCore/AnimationObjects/compile_type_CAAnimation"
+    },
+    {
+      "name": "CAAnimation.repeatDuration",
+      "kind": "property",
+      "declaration": "var repeatDuration: CFTimeInterval { get set }",
+      "requirementOf": "CAMediaTiming",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.5",
+        "tvOS": "9.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/quartzcore/camediatiming/repeatduration",
+      "area": "QuartzCore/AnimationObjects",
+      "compileProbe": "QuartzCore/AnimationObjects/compile_type_CAAnimation"
+    },
+    {
+      "name": "CAAnimation.duration",
+      "kind": "property",
+      "declaration": "var duration: CFTimeInterval { get set }",
+      "requirementOf": "CAMediaTiming",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.5",
+        "tvOS": "9.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/quartzcore/camediatiming/duration",
+      "area": "QuartzCore/AnimationObjects",
+      "compileProbe": "QuartzCore/AnimationObjects/compile_type_CAAnimation"
+    },
+    {
+      "name": "CAAnimation.speed",
+      "kind": "property",
+      "declaration": "var speed: Float { get set }",
+      "requirementOf": "CAMediaTiming",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.5",
+        "tvOS": "9.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/quartzcore/camediatiming/speed",
+      "area": "QuartzCore/AnimationObjects",
+      "compileProbe": "QuartzCore/AnimationObjects/compile_type_CAAnimation"
+    },
+    {
+      "name": "CAAnimation.autoreverses",
+      "kind": "property",
+      "declaration": "var autoreverses: Bool { get set }",
+      "requirementOf": "CAMediaTiming",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.5",
+        "tvOS": "9.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/quartzcore/camediatiming/autoreverses",
+      "area": "QuartzCore/AnimationObjects",
+      "compileProbe": "QuartzCore/AnimationObjects/compile_type_CAAnimation"
+    },
+    {
+      "name": "CAAnimation.fillMode",
+      "kind": "property",
+      "declaration": "var fillMode: CAMediaTimingFillMode { get set }",
+      "requirementOf": "CAMediaTiming",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.5",
+        "tvOS": "9.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/quartzcore/camediatiming/fillmode",
+      "area": "QuartzCore/AnimationObjects",
+      "compileProbe": "QuartzCore/AnimationObjects/compile_type_CAAnimation"
+    },
+    {
+      "name": "CAAnimation.run(forKey:object:arguments:)",
+      "kind": "method",
+      "declaration": "func run(forKey event: String, object anObject: Any, arguments dict: [AnyHashable : Any]?)",
+      "requirementOf": "CAAction",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.5",
+        "tvOS": "9.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/quartzcore/caaction/run(forkey:object:arguments:)",
+      "area": "QuartzCore/AnimationObjects",
+      "compileProbe": "QuartzCore/AnimationObjects/compile_type_CAAnimation"
+    },
+    {
+      "name": "CAAnimation.copy(with:)",
+      "kind": "method",
+      "declaration": "func copy(with zone: NSZone? = nil) -> Any",
+      "requirementOf": "NSCopying",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.5",
+        "tvOS": "9.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nscopying/copy(with:)",
+      "area": "QuartzCore/AnimationObjects",
+      "compileProbe": "QuartzCore/AnimationObjects/compile_type_CAAnimation"
+    },
+    {
+      "name": "CAAnimation.encode(with:)",
+      "kind": "method",
+      "declaration": "func encode(with coder: NSCoder)",
+      "requirementOf": "NSCoding",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.5",
+        "tvOS": "9.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nscoding/encode(with:)",
+      "area": "QuartzCore/AnimationObjects",
+      "compileProbe": "QuartzCore/AnimationObjects/compile_type_CAAnimation"
+    },
+    {
+      "name": "CAAnimation.supportsSecureCoding",
+      "kind": "property",
+      "declaration": "class var supportsSecureCoding: Bool { get }",
+      "requirementOf": "NSSecureCoding",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.5",
+        "tvOS": "9.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nssecurecoding/supportssecurecoding",
+      "area": "QuartzCore/AnimationObjects",
+      "compileProbe": "QuartzCore/AnimationObjects/compile_type_CAAnimation"
+    },
+    {
+      "name": "CAAnimation.usesSceneTimeBase",
+      "kind": "property",
+      "declaration": "var usesSceneTimeBase: Bool { get set }",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/quartzcore/caanimation/usesscenetimebase",
+      "area": "QuartzCore/SceneKitAnimation"
+    },
+    {
+      "name": "CAAnimation.fadeInDuration",
+      "kind": "property",
+      "declaration": "var fadeInDuration: CGFloat { get set }",
+      "availability": {
+        "macCatalyst": "13.1",
+        "macOS": "10.9"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/quartzcore/caanimation/fadeinduration",
+      "area": "QuartzCore/SceneKitAnimation"
+    },
+    {
+      "name": "CAAnimation.fadeOutDuration",
+      "kind": "property",
+      "declaration": "var fadeOutDuration: CGFloat { get set }",
+      "availability": {
+        "macCatalyst": "13.1",
+        "macOS": "10.9"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/quartzcore/caanimation/fadeoutduration",
+      "area": "QuartzCore/SceneKitAnimation"
+    },
+    {
+      "name": "CAAnimation.animationEvents",
+      "kind": "property",
+      "declaration": "var animationEvents: [SCNAnimationEvent]? { get set }",
+      "availability": {
+        "macCatalyst": "13.1",
+        "macOS": "10.9"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/quartzcore/caanimation/animationevents",
+      "area": "QuartzCore/SceneKitAnimation"
+    },
+    {
+      "name": "CAAnimation.init(SCNAnimation:)",
+      "kind": "init",
+      "declaration": "init(SCNAnimation animation: SCNAnimation)",
+      "availability": {
+        "iOS": "11.0",
+        "iPadOS": "11.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.13",
+        "tvOS": "11.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/quartzcore/caanimation/init(scnanimation:)",
+      "area": "QuartzCore/SceneKitAnimation"
+    },
+    {
+      "name": "CAValueFunctionName",
+      "kind": "struct",
+      "declaration": "struct CAValueFunctionName",
+      "availability": {
+        "iOS": "3.0",
+        "iPadOS": "3.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.6",
+        "tvOS": "9.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/quartzcore/cavaluefunctionname",
+      "area": "QuartzCore/AnimationObjects",
+      "compileProbe": "QuartzCore/AnimationObjects/compile_type_CAValueFunctionName",
+      "membersTranscribed": true
+    },
+    {
+      "name": "CAValueFunctionName:Equatable",
+      "kind": "conformance",
+      "declaration": "extension CAValueFunctionName : Equatable",
+      "availability": {
+        "iOS": "3.0",
+        "iPadOS": "3.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.6",
+        "tvOS": "9.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/quartzcore/cavaluefunctionname",
+      "area": "QuartzCore/AnimationObjects",
+      "compileProbe": "QuartzCore/AnimationObjects/compile_type_CAValueFunctionName"
+    },
+    {
+      "name": "CAValueFunctionName:Hashable",
+      "kind": "conformance",
+      "declaration": "extension CAValueFunctionName : Hashable",
+      "availability": {
+        "iOS": "3.0",
+        "iPadOS": "3.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.6",
+        "tvOS": "9.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/quartzcore/cavaluefunctionname",
+      "area": "QuartzCore/AnimationObjects",
+      "compileProbe": "QuartzCore/AnimationObjects/compile_type_CAValueFunctionName"
+    },
+    {
+      "name": "CAValueFunctionName:RawRepresentable",
+      "kind": "conformance",
+      "declaration": "extension CAValueFunctionName : RawRepresentable",
+      "availability": {
+        "iOS": "3.0",
+        "iPadOS": "3.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.6",
+        "tvOS": "9.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/quartzcore/cavaluefunctionname",
+      "area": "QuartzCore/AnimationObjects",
+      "compileProbe": "QuartzCore/AnimationObjects/compile_type_CAValueFunctionName"
+    },
+    {
+      "name": "CAValueFunctionName:Sendable",
+      "kind": "conformance",
+      "declaration": "extension CAValueFunctionName : Sendable",
+      "availability": {
+        "iOS": "3.0",
+        "iPadOS": "3.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.6",
+        "tvOS": "9.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/quartzcore/cavaluefunctionname",
+      "area": "QuartzCore/AnimationObjects",
+      "compileProbe": "QuartzCore/AnimationObjects/compile_type_CAValueFunctionName"
+    },
+    {
+      "name": "CAValueFunctionName:SendableMetatype",
+      "kind": "conformance",
+      "declaration": "extension CAValueFunctionName : SendableMetatype",
+      "availability": {
+        "iOS": "3.0",
+        "iPadOS": "3.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.6",
+        "tvOS": "9.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/quartzcore/cavaluefunctionname",
+      "area": "QuartzCore/AnimationObjects",
+      "compileProbe": "QuartzCore/AnimationObjects/compile_type_CAValueFunctionName"
+    },
+    {
+      "name": "CAValueFunctionName.init(rawValue:)",
+      "kind": "init",
+      "declaration": "init(rawValue: String)",
+      "availability": {
+        "iOS": "3.0",
+        "iPadOS": "3.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.6",
+        "tvOS": "9.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/quartzcore/cavaluefunctionname/init(rawvalue:)",
+      "area": "QuartzCore/AnimationObjects",
+      "compileProbe": "QuartzCore/AnimationObjects/compile_type_CAValueFunctionName"
+    },
+    {
+      "name": "CAValueFunctionName.rawValue",
+      "kind": "property",
+      "declaration": "var rawValue: String { get }",
+      "requirementOf": "RawRepresentable",
+      "availability": {
+        "iOS": "3.0",
+        "iPadOS": "3.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.6",
+        "tvOS": "9.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swift/rawrepresentable/rawvalue-swift.property",
+      "area": "QuartzCore/AnimationObjects",
+      "compileProbe": "QuartzCore/AnimationObjects/compile_type_CAValueFunctionName"
+    },
+    {
+      "name": "CAValueFunctionName.rotateX",
+      "kind": "property",
+      "declaration": "static let rotateX: CAValueFunctionName",
+      "availability": {
+        "iOS": "3.0",
+        "iPadOS": "3.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.6",
+        "tvOS": "9.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/quartzcore/cavaluefunctionname/rotatex",
+      "area": "QuartzCore/AnimationObjects",
+      "compileProbe": "QuartzCore/AnimationObjects/compile_type_CAValueFunctionName"
+    },
+    {
+      "name": "CAValueFunctionName.rotateY",
+      "kind": "property",
+      "declaration": "static let rotateY: CAValueFunctionName",
+      "availability": {
+        "iOS": "3.0",
+        "iPadOS": "3.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.6",
+        "tvOS": "9.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/quartzcore/cavaluefunctionname/rotatey",
+      "area": "QuartzCore/AnimationObjects",
+      "compileProbe": "QuartzCore/AnimationObjects/compile_type_CAValueFunctionName"
+    },
+    {
+      "name": "CAValueFunctionName.rotateZ",
+      "kind": "property",
+      "declaration": "static let rotateZ: CAValueFunctionName",
+      "availability": {
+        "iOS": "3.0",
+        "iPadOS": "3.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.6",
+        "tvOS": "9.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/quartzcore/cavaluefunctionname/rotatez",
+      "area": "QuartzCore/AnimationObjects",
+      "compileProbe": "QuartzCore/AnimationObjects/compile_type_CAValueFunctionName"
+    },
+    {
+      "name": "CAValueFunctionName.scale",
+      "kind": "property",
+      "declaration": "static let scale: CAValueFunctionName",
+      "availability": {
+        "iOS": "3.0",
+        "iPadOS": "3.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.6",
+        "tvOS": "9.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/quartzcore/cavaluefunctionname/scale",
+      "area": "QuartzCore/AnimationObjects",
+      "compileProbe": "QuartzCore/AnimationObjects/compile_type_CAValueFunctionName"
+    },
+    {
+      "name": "CAValueFunctionName.scaleX",
+      "kind": "property",
+      "declaration": "static let scaleX: CAValueFunctionName",
+      "availability": {
+        "iOS": "3.0",
+        "iPadOS": "3.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.6",
+        "tvOS": "9.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/quartzcore/cavaluefunctionname/scalex",
+      "area": "QuartzCore/AnimationObjects",
+      "compileProbe": "QuartzCore/AnimationObjects/compile_type_CAValueFunctionName"
+    },
+    {
+      "name": "CAValueFunctionName.scaleY",
+      "kind": "property",
+      "declaration": "static let scaleY: CAValueFunctionName",
+      "availability": {
+        "iOS": "3.0",
+        "iPadOS": "3.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.6",
+        "tvOS": "9.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/quartzcore/cavaluefunctionname/scaley",
+      "area": "QuartzCore/AnimationObjects",
+      "compileProbe": "QuartzCore/AnimationObjects/compile_type_CAValueFunctionName"
+    },
+    {
+      "name": "CAValueFunctionName.scaleZ",
+      "kind": "property",
+      "declaration": "static let scaleZ: CAValueFunctionName",
+      "availability": {
+        "iOS": "3.0",
+        "iPadOS": "3.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.6",
+        "tvOS": "9.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/quartzcore/cavaluefunctionname/scalez",
+      "area": "QuartzCore/AnimationObjects",
+      "compileProbe": "QuartzCore/AnimationObjects/compile_type_CAValueFunctionName"
+    },
+    {
+      "name": "CAValueFunctionName.translate",
+      "kind": "property",
+      "declaration": "static let translate: CAValueFunctionName",
+      "availability": {
+        "iOS": "3.0",
+        "iPadOS": "3.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.6",
+        "tvOS": "9.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/quartzcore/cavaluefunctionname/translate",
+      "area": "QuartzCore/AnimationObjects",
+      "compileProbe": "QuartzCore/AnimationObjects/compile_type_CAValueFunctionName"
+    },
+    {
+      "name": "CAValueFunctionName.translateX",
+      "kind": "property",
+      "declaration": "static let translateX: CAValueFunctionName",
+      "availability": {
+        "iOS": "3.0",
+        "iPadOS": "3.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.6",
+        "tvOS": "9.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/quartzcore/cavaluefunctionname/translatex",
+      "area": "QuartzCore/AnimationObjects",
+      "compileProbe": "QuartzCore/AnimationObjects/compile_type_CAValueFunctionName"
+    },
+    {
+      "name": "CAValueFunctionName.translateY",
+      "kind": "property",
+      "declaration": "static let translateY: CAValueFunctionName",
+      "availability": {
+        "iOS": "3.0",
+        "iPadOS": "3.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.6",
+        "tvOS": "9.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/quartzcore/cavaluefunctionname/translatey",
+      "area": "QuartzCore/AnimationObjects",
+      "compileProbe": "QuartzCore/AnimationObjects/compile_type_CAValueFunctionName"
+    },
+    {
+      "name": "CAValueFunctionName.translateZ",
+      "kind": "property",
+      "declaration": "static let translateZ: CAValueFunctionName",
+      "availability": {
+        "iOS": "3.0",
+        "iPadOS": "3.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.6",
+        "tvOS": "9.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/quartzcore/cavaluefunctionname/translatez",
+      "area": "QuartzCore/AnimationObjects",
+      "compileProbe": "QuartzCore/AnimationObjects/compile_type_CAValueFunctionName"
+    },
+    {
+      "name": "CAValueFunction",
+      "kind": "class",
+      "declaration": "class CAValueFunction",
+      "availability": {
+        "iOS": "3.0",
+        "iPadOS": "3.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.6",
+        "tvOS": "9.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/quartzcore/cavaluefunction",
+      "area": "QuartzCore/AnimationObjects",
+      "compileProbe": "QuartzCore/AnimationObjects/compile_type_CAValueFunction",
+      "membersTranscribed": true
+    },
+    {
+      "name": "CAValueFunction:NSCoding",
+      "kind": "conformance",
+      "declaration": "extension CAValueFunction : NSCoding",
+      "availability": {
+        "iOS": "3.0",
+        "iPadOS": "3.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.6",
+        "tvOS": "9.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/quartzcore/cavaluefunction",
+      "area": "QuartzCore/AnimationObjects",
+      "compileProbe": "QuartzCore/AnimationObjects/compile_type_CAValueFunction"
+    },
+    {
+      "name": "CAValueFunction:NSSecureCoding",
+      "kind": "conformance",
+      "declaration": "extension CAValueFunction : NSSecureCoding",
+      "availability": {
+        "iOS": "3.0",
+        "iPadOS": "3.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.6",
+        "tvOS": "9.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/quartzcore/cavaluefunction",
+      "area": "QuartzCore/AnimationObjects",
+      "compileProbe": "QuartzCore/AnimationObjects/compile_type_CAValueFunction"
+    },
+    {
+      "name": "CAValueFunction:CVarArg",
+      "kind": "conformance",
+      "declaration": "extension CAValueFunction : CVarArg",
+      "availability": {
+        "iOS": "3.0",
+        "iPadOS": "3.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.6",
+        "tvOS": "9.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/quartzcore/cavaluefunction",
+      "area": "QuartzCore/AnimationObjects",
+      "compileProbe": "QuartzCore/AnimationObjects/compile_type_CAValueFunction"
+    },
+    {
+      "name": "CAValueFunction:CustomDebugStringConvertible",
+      "kind": "conformance",
+      "declaration": "extension CAValueFunction : CustomDebugStringConvertible",
+      "availability": {
+        "iOS": "3.0",
+        "iPadOS": "3.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.6",
+        "tvOS": "9.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/quartzcore/cavaluefunction",
+      "area": "QuartzCore/AnimationObjects",
+      "compileProbe": "QuartzCore/AnimationObjects/compile_type_CAValueFunction"
+    },
+    {
+      "name": "CAValueFunction:CustomStringConvertible",
+      "kind": "conformance",
+      "declaration": "extension CAValueFunction : CustomStringConvertible",
+      "availability": {
+        "iOS": "3.0",
+        "iPadOS": "3.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.6",
+        "tvOS": "9.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/quartzcore/cavaluefunction",
+      "area": "QuartzCore/AnimationObjects",
+      "compileProbe": "QuartzCore/AnimationObjects/compile_type_CAValueFunction"
+    },
+    {
+      "name": "CAValueFunction:Equatable",
+      "kind": "conformance",
+      "declaration": "extension CAValueFunction : Equatable",
+      "availability": {
+        "iOS": "3.0",
+        "iPadOS": "3.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.6",
+        "tvOS": "9.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/quartzcore/cavaluefunction",
+      "area": "QuartzCore/AnimationObjects",
+      "compileProbe": "QuartzCore/AnimationObjects/compile_type_CAValueFunction"
+    },
+    {
+      "name": "CAValueFunction:Hashable",
+      "kind": "conformance",
+      "declaration": "extension CAValueFunction : Hashable",
+      "availability": {
+        "iOS": "3.0",
+        "iPadOS": "3.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.6",
+        "tvOS": "9.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/quartzcore/cavaluefunction",
+      "area": "QuartzCore/AnimationObjects",
+      "compileProbe": "QuartzCore/AnimationObjects/compile_type_CAValueFunction"
+    },
+    {
+      "name": "CAValueFunction:NSObjectProtocol",
+      "kind": "conformance",
+      "declaration": "extension CAValueFunction : NSObjectProtocol",
+      "availability": {
+        "iOS": "3.0",
+        "iPadOS": "3.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.6",
+        "tvOS": "9.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/quartzcore/cavaluefunction",
+      "area": "QuartzCore/AnimationObjects",
+      "compileProbe": "QuartzCore/AnimationObjects/compile_type_CAValueFunction"
+    },
+    {
+      "name": "CAValueFunction.init(name:)",
+      "kind": "init",
+      "declaration": "convenience init?(name: CAValueFunctionName)",
+      "availability": {
+        "iOS": "3.0",
+        "iPadOS": "3.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.6",
+        "tvOS": "9.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/quartzcore/cavaluefunction/init(name:)",
+      "area": "QuartzCore/AnimationObjects",
+      "compileProbe": "QuartzCore/AnimationObjects/compile_type_CAValueFunction"
+    },
+    {
+      "name": "CAValueFunction.name",
+      "kind": "property",
+      "declaration": "var name: CAValueFunctionName { get }",
+      "availability": {
+        "iOS": "3.0",
+        "iPadOS": "3.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.6",
+        "tvOS": "9.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/quartzcore/cavaluefunction/name",
+      "area": "QuartzCore/AnimationObjects",
+      "compileProbe": "QuartzCore/AnimationObjects/compile_type_CAValueFunction"
+    },
+    {
+      "name": "CAValueFunction.init(coder:)",
+      "kind": "init",
+      "declaration": "init?(coder: NSCoder)",
+      "availability": {
+        "iOS": "3.0",
+        "iPadOS": "3.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.6",
+        "tvOS": "9.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/quartzcore/cavaluefunction/init(coder:)",
+      "area": "QuartzCore/AnimationObjects",
+      "compileProbe": "QuartzCore/AnimationObjects/compile_type_CAValueFunction"
+    },
+    {
+      "name": "CAValueFunction.encode(with:)",
+      "kind": "method",
+      "declaration": "func encode(with coder: NSCoder)",
+      "requirementOf": "NSCoding",
+      "availability": {
+        "iOS": "3.0",
+        "iPadOS": "3.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.6",
+        "tvOS": "9.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nscoding/encode(with:)",
+      "area": "QuartzCore/AnimationObjects",
+      "compileProbe": "QuartzCore/AnimationObjects/compile_type_CAValueFunction"
+    },
+    {
+      "name": "CAValueFunction.supportsSecureCoding",
+      "kind": "property",
+      "declaration": "class var supportsSecureCoding: Bool { get }",
+      "requirementOf": "NSSecureCoding",
+      "availability": {
+        "iOS": "3.0",
+        "iPadOS": "3.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.6",
+        "tvOS": "9.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nssecurecoding/supportssecurecoding",
+      "area": "QuartzCore/AnimationObjects",
+      "compileProbe": "QuartzCore/AnimationObjects/compile_type_CAValueFunction"
+    },
+    {
+      "name": "CAPropertyAnimation",
+      "kind": "class",
+      "declaration": "class CAPropertyAnimation",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.5",
+        "tvOS": "9.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/quartzcore/capropertyanimation",
+      "area": "QuartzCore/AnimationObjects",
+      "compileProbe": "QuartzCore/AnimationObjects/compile_type_CAPropertyAnimation",
+      "membersTranscribed": true
+    },
+    {
+      "name": "CAPropertyAnimation:CAAction",
+      "kind": "conformance",
+      "declaration": "extension CAPropertyAnimation : CAAction",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.5",
+        "tvOS": "9.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/quartzcore/capropertyanimation",
+      "area": "QuartzCore/AnimationObjects",
+      "compileProbe": "QuartzCore/AnimationObjects/compile_type_CAPropertyAnimation"
+    },
+    {
+      "name": "CAPropertyAnimation:CAMediaTiming",
+      "kind": "conformance",
+      "declaration": "extension CAPropertyAnimation : CAMediaTiming",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.5",
+        "tvOS": "9.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/quartzcore/capropertyanimation",
+      "area": "QuartzCore/AnimationObjects",
+      "compileProbe": "QuartzCore/AnimationObjects/compile_type_CAPropertyAnimation"
+    },
+    {
+      "name": "CAPropertyAnimation:NSCoding",
+      "kind": "conformance",
+      "declaration": "extension CAPropertyAnimation : NSCoding",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.5",
+        "tvOS": "9.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/quartzcore/capropertyanimation",
+      "area": "QuartzCore/AnimationObjects",
+      "compileProbe": "QuartzCore/AnimationObjects/compile_type_CAPropertyAnimation"
+    },
+    {
+      "name": "CAPropertyAnimation:NSCopying",
+      "kind": "conformance",
+      "declaration": "extension CAPropertyAnimation : NSCopying",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.5",
+        "tvOS": "9.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/quartzcore/capropertyanimation",
+      "area": "QuartzCore/AnimationObjects",
+      "compileProbe": "QuartzCore/AnimationObjects/compile_type_CAPropertyAnimation"
+    },
+    {
+      "name": "CAPropertyAnimation:NSSecureCoding",
+      "kind": "conformance",
+      "declaration": "extension CAPropertyAnimation : NSSecureCoding",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.5",
+        "tvOS": "9.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/quartzcore/capropertyanimation",
+      "area": "QuartzCore/AnimationObjects",
+      "compileProbe": "QuartzCore/AnimationObjects/compile_type_CAPropertyAnimation"
+    },
+    {
+      "name": "CAPropertyAnimation:CVarArg",
+      "kind": "conformance",
+      "declaration": "extension CAPropertyAnimation : CVarArg",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.5",
+        "tvOS": "9.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/quartzcore/capropertyanimation",
+      "area": "QuartzCore/AnimationObjects",
+      "compileProbe": "QuartzCore/AnimationObjects/compile_type_CAPropertyAnimation"
+    },
+    {
+      "name": "CAPropertyAnimation:CustomDebugStringConvertible",
+      "kind": "conformance",
+      "declaration": "extension CAPropertyAnimation : CustomDebugStringConvertible",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.5",
+        "tvOS": "9.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/quartzcore/capropertyanimation",
+      "area": "QuartzCore/AnimationObjects",
+      "compileProbe": "QuartzCore/AnimationObjects/compile_type_CAPropertyAnimation"
+    },
+    {
+      "name": "CAPropertyAnimation:CustomStringConvertible",
+      "kind": "conformance",
+      "declaration": "extension CAPropertyAnimation : CustomStringConvertible",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.5",
+        "tvOS": "9.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/quartzcore/capropertyanimation",
+      "area": "QuartzCore/AnimationObjects",
+      "compileProbe": "QuartzCore/AnimationObjects/compile_type_CAPropertyAnimation"
+    },
+    {
+      "name": "CAPropertyAnimation:Equatable",
+      "kind": "conformance",
+      "declaration": "extension CAPropertyAnimation : Equatable",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.5",
+        "tvOS": "9.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/quartzcore/capropertyanimation",
+      "area": "QuartzCore/AnimationObjects",
+      "compileProbe": "QuartzCore/AnimationObjects/compile_type_CAPropertyAnimation"
+    },
+    {
+      "name": "CAPropertyAnimation:Hashable",
+      "kind": "conformance",
+      "declaration": "extension CAPropertyAnimation : Hashable",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.5",
+        "tvOS": "9.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/quartzcore/capropertyanimation",
+      "area": "QuartzCore/AnimationObjects",
+      "compileProbe": "QuartzCore/AnimationObjects/compile_type_CAPropertyAnimation"
+    },
+    {
+      "name": "CAPropertyAnimation:NSObjectProtocol",
+      "kind": "conformance",
+      "declaration": "extension CAPropertyAnimation : NSObjectProtocol",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.5",
+        "tvOS": "9.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/quartzcore/capropertyanimation",
+      "area": "QuartzCore/AnimationObjects",
+      "compileProbe": "QuartzCore/AnimationObjects/compile_type_CAPropertyAnimation"
+    },
+    {
+      "name": "CAPropertyAnimation:Sendable",
+      "kind": "conformance",
+      "declaration": "extension CAPropertyAnimation : Sendable",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.5",
+        "tvOS": "9.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/quartzcore/capropertyanimation",
+      "area": "QuartzCore/AnimationObjects",
+      "compileProbe": "QuartzCore/AnimationObjects/compile_type_CAPropertyAnimation"
+    },
+    {
+      "name": "CAPropertyAnimation:SendableMetatype",
+      "kind": "conformance",
+      "declaration": "extension CAPropertyAnimation : SendableMetatype",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.5",
+        "tvOS": "9.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/quartzcore/capropertyanimation",
+      "area": "QuartzCore/AnimationObjects",
+      "compileProbe": "QuartzCore/AnimationObjects/compile_type_CAPropertyAnimation"
+    },
+    {
+      "name": "CAPropertyAnimation.init(keyPath:)",
+      "kind": "init",
+      "declaration": "convenience init(keyPath path: String?)",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.5",
+        "tvOS": "9.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/quartzcore/capropertyanimation/init(keypath:)",
+      "area": "QuartzCore/AnimationObjects",
+      "compileProbe": "QuartzCore/AnimationObjects/compile_type_CAPropertyAnimation"
+    },
+    {
+      "name": "CAPropertyAnimation.keyPath",
+      "kind": "property",
+      "declaration": "var keyPath: String? { get set }",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.5",
+        "tvOS": "9.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/quartzcore/capropertyanimation/keypath",
+      "area": "QuartzCore/AnimationObjects",
+      "compileProbe": "QuartzCore/AnimationObjects/compile_type_CAPropertyAnimation"
+    },
+    {
+      "name": "CAPropertyAnimation.isAdditive",
+      "kind": "property",
+      "declaration": "var isAdditive: Bool { get set }",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.5",
+        "tvOS": "9.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/quartzcore/capropertyanimation/isadditive",
+      "area": "QuartzCore/AnimationObjects",
+      "compileProbe": "QuartzCore/AnimationObjects/compile_type_CAPropertyAnimation"
+    },
+    {
+      "name": "CAPropertyAnimation.isCumulative",
+      "kind": "property",
+      "declaration": "var isCumulative: Bool { get set }",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.5",
+        "tvOS": "9.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/quartzcore/capropertyanimation/iscumulative",
+      "area": "QuartzCore/AnimationObjects",
+      "compileProbe": "QuartzCore/AnimationObjects/compile_type_CAPropertyAnimation"
+    },
+    {
+      "name": "CAPropertyAnimation.valueFunction",
+      "kind": "property",
+      "declaration": "var valueFunction: CAValueFunction? { get set }",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.5",
+        "tvOS": "9.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/quartzcore/capropertyanimation/valuefunction",
+      "area": "QuartzCore/AnimationObjects",
+      "compileProbe": "QuartzCore/AnimationObjects/compile_type_CAPropertyAnimation"
+    },
+    {
+      "name": "CABasicAnimation",
+      "kind": "class",
+      "declaration": "class CABasicAnimation",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.5",
+        "tvOS": "9.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/quartzcore/cabasicanimation",
+      "area": "QuartzCore/AnimationObjects",
+      "compileProbe": "QuartzCore/AnimationObjects/compile_type_CABasicAnimation",
+      "membersTranscribed": true
+    },
+    {
+      "name": "CABasicAnimation:CAAction",
+      "kind": "conformance",
+      "declaration": "extension CABasicAnimation : CAAction",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.5",
+        "tvOS": "9.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/quartzcore/cabasicanimation",
+      "area": "QuartzCore/AnimationObjects",
+      "compileProbe": "QuartzCore/AnimationObjects/compile_type_CABasicAnimation"
+    },
+    {
+      "name": "CABasicAnimation:CAMediaTiming",
+      "kind": "conformance",
+      "declaration": "extension CABasicAnimation : CAMediaTiming",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.5",
+        "tvOS": "9.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/quartzcore/cabasicanimation",
+      "area": "QuartzCore/AnimationObjects",
+      "compileProbe": "QuartzCore/AnimationObjects/compile_type_CABasicAnimation"
+    },
+    {
+      "name": "CABasicAnimation:NSCoding",
+      "kind": "conformance",
+      "declaration": "extension CABasicAnimation : NSCoding",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.5",
+        "tvOS": "9.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/quartzcore/cabasicanimation",
+      "area": "QuartzCore/AnimationObjects",
+      "compileProbe": "QuartzCore/AnimationObjects/compile_type_CABasicAnimation"
+    },
+    {
+      "name": "CABasicAnimation:NSCopying",
+      "kind": "conformance",
+      "declaration": "extension CABasicAnimation : NSCopying",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.5",
+        "tvOS": "9.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/quartzcore/cabasicanimation",
+      "area": "QuartzCore/AnimationObjects",
+      "compileProbe": "QuartzCore/AnimationObjects/compile_type_CABasicAnimation"
+    },
+    {
+      "name": "CABasicAnimation:NSSecureCoding",
+      "kind": "conformance",
+      "declaration": "extension CABasicAnimation : NSSecureCoding",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.5",
+        "tvOS": "9.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/quartzcore/cabasicanimation",
+      "area": "QuartzCore/AnimationObjects",
+      "compileProbe": "QuartzCore/AnimationObjects/compile_type_CABasicAnimation"
+    },
+    {
+      "name": "CABasicAnimation:CVarArg",
+      "kind": "conformance",
+      "declaration": "extension CABasicAnimation : CVarArg",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.5",
+        "tvOS": "9.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/quartzcore/cabasicanimation",
+      "area": "QuartzCore/AnimationObjects",
+      "compileProbe": "QuartzCore/AnimationObjects/compile_type_CABasicAnimation"
+    },
+    {
+      "name": "CABasicAnimation:CustomDebugStringConvertible",
+      "kind": "conformance",
+      "declaration": "extension CABasicAnimation : CustomDebugStringConvertible",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.5",
+        "tvOS": "9.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/quartzcore/cabasicanimation",
+      "area": "QuartzCore/AnimationObjects",
+      "compileProbe": "QuartzCore/AnimationObjects/compile_type_CABasicAnimation"
+    },
+    {
+      "name": "CABasicAnimation:CustomStringConvertible",
+      "kind": "conformance",
+      "declaration": "extension CABasicAnimation : CustomStringConvertible",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.5",
+        "tvOS": "9.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/quartzcore/cabasicanimation",
+      "area": "QuartzCore/AnimationObjects",
+      "compileProbe": "QuartzCore/AnimationObjects/compile_type_CABasicAnimation"
+    },
+    {
+      "name": "CABasicAnimation:Equatable",
+      "kind": "conformance",
+      "declaration": "extension CABasicAnimation : Equatable",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.5",
+        "tvOS": "9.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/quartzcore/cabasicanimation",
+      "area": "QuartzCore/AnimationObjects",
+      "compileProbe": "QuartzCore/AnimationObjects/compile_type_CABasicAnimation"
+    },
+    {
+      "name": "CABasicAnimation:Hashable",
+      "kind": "conformance",
+      "declaration": "extension CABasicAnimation : Hashable",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.5",
+        "tvOS": "9.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/quartzcore/cabasicanimation",
+      "area": "QuartzCore/AnimationObjects",
+      "compileProbe": "QuartzCore/AnimationObjects/compile_type_CABasicAnimation"
+    },
+    {
+      "name": "CABasicAnimation:NSObjectProtocol",
+      "kind": "conformance",
+      "declaration": "extension CABasicAnimation : NSObjectProtocol",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.5",
+        "tvOS": "9.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/quartzcore/cabasicanimation",
+      "area": "QuartzCore/AnimationObjects",
+      "compileProbe": "QuartzCore/AnimationObjects/compile_type_CABasicAnimation"
+    },
+    {
+      "name": "CABasicAnimation:Sendable",
+      "kind": "conformance",
+      "declaration": "extension CABasicAnimation : Sendable",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.5",
+        "tvOS": "9.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/quartzcore/cabasicanimation",
+      "area": "QuartzCore/AnimationObjects",
+      "compileProbe": "QuartzCore/AnimationObjects/compile_type_CABasicAnimation"
+    },
+    {
+      "name": "CABasicAnimation:SendableMetatype",
+      "kind": "conformance",
+      "declaration": "extension CABasicAnimation : SendableMetatype",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.5",
+        "tvOS": "9.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/quartzcore/cabasicanimation",
+      "area": "QuartzCore/AnimationObjects",
+      "compileProbe": "QuartzCore/AnimationObjects/compile_type_CABasicAnimation"
+    },
+    {
+      "name": "CABasicAnimation.fromValue",
+      "kind": "property",
+      "declaration": "var fromValue: Any? { get set }",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.5",
+        "tvOS": "9.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/quartzcore/cabasicanimation/fromvalue",
+      "area": "QuartzCore/AnimationObjects",
+      "compileProbe": "QuartzCore/AnimationObjects/compile_type_CABasicAnimation"
+    },
+    {
+      "name": "CABasicAnimation.toValue",
+      "kind": "property",
+      "declaration": "var toValue: Any? { get set }",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.5",
+        "tvOS": "9.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/quartzcore/cabasicanimation/tovalue",
+      "area": "QuartzCore/AnimationObjects",
+      "compileProbe": "QuartzCore/AnimationObjects/compile_type_CABasicAnimation"
+    },
+    {
+      "name": "CABasicAnimation.byValue",
+      "kind": "property",
+      "declaration": "var byValue: Any? { get set }",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.5",
+        "tvOS": "9.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/quartzcore/cabasicanimation/byvalue",
+      "area": "QuartzCore/AnimationObjects",
+      "compileProbe": "QuartzCore/AnimationObjects/compile_type_CABasicAnimation"
+    },
+    {
+      "name": "CAAnimationCalculationMode",
+      "kind": "struct",
+      "declaration": "struct CAAnimationCalculationMode",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.5",
+        "tvOS": "9.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/quartzcore/caanimationcalculationmode",
+      "area": "QuartzCore/AnimationObjects",
+      "compileProbe": "QuartzCore/AnimationObjects/compile_type_CAAnimationCalculationMode",
+      "membersTranscribed": true
+    },
+    {
+      "name": "CAAnimationCalculationMode:Equatable",
+      "kind": "conformance",
+      "declaration": "extension CAAnimationCalculationMode : Equatable",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.5",
+        "tvOS": "9.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/quartzcore/caanimationcalculationmode",
+      "area": "QuartzCore/AnimationObjects",
+      "compileProbe": "QuartzCore/AnimationObjects/compile_type_CAAnimationCalculationMode"
+    },
+    {
+      "name": "CAAnimationCalculationMode:Hashable",
+      "kind": "conformance",
+      "declaration": "extension CAAnimationCalculationMode : Hashable",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.5",
+        "tvOS": "9.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/quartzcore/caanimationcalculationmode",
+      "area": "QuartzCore/AnimationObjects",
+      "compileProbe": "QuartzCore/AnimationObjects/compile_type_CAAnimationCalculationMode"
+    },
+    {
+      "name": "CAAnimationCalculationMode:RawRepresentable",
+      "kind": "conformance",
+      "declaration": "extension CAAnimationCalculationMode : RawRepresentable",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.5",
+        "tvOS": "9.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/quartzcore/caanimationcalculationmode",
+      "area": "QuartzCore/AnimationObjects",
+      "compileProbe": "QuartzCore/AnimationObjects/compile_type_CAAnimationCalculationMode"
+    },
+    {
+      "name": "CAAnimationCalculationMode:Sendable",
+      "kind": "conformance",
+      "declaration": "extension CAAnimationCalculationMode : Sendable",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.5",
+        "tvOS": "9.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/quartzcore/caanimationcalculationmode",
+      "area": "QuartzCore/AnimationObjects",
+      "compileProbe": "QuartzCore/AnimationObjects/compile_type_CAAnimationCalculationMode"
+    },
+    {
+      "name": "CAAnimationCalculationMode:SendableMetatype",
+      "kind": "conformance",
+      "declaration": "extension CAAnimationCalculationMode : SendableMetatype",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.5",
+        "tvOS": "9.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/quartzcore/caanimationcalculationmode",
+      "area": "QuartzCore/AnimationObjects",
+      "compileProbe": "QuartzCore/AnimationObjects/compile_type_CAAnimationCalculationMode"
+    },
+    {
+      "name": "CAAnimationCalculationMode.init(rawValue:)",
+      "kind": "init",
+      "declaration": "init(rawValue: String)",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.5",
+        "tvOS": "9.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/quartzcore/caanimationcalculationmode/init(rawvalue:)",
+      "area": "QuartzCore/AnimationObjects",
+      "compileProbe": "QuartzCore/AnimationObjects/compile_type_CAAnimationCalculationMode"
+    },
+    {
+      "name": "CAAnimationCalculationMode.rawValue",
+      "kind": "property",
+      "declaration": "var rawValue: String { get }",
+      "requirementOf": "RawRepresentable",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.5",
+        "tvOS": "9.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swift/rawrepresentable/rawvalue-swift.property",
+      "area": "QuartzCore/AnimationObjects",
+      "compileProbe": "QuartzCore/AnimationObjects/compile_type_CAAnimationCalculationMode"
+    },
+    {
+      "name": "CAAnimationCalculationMode.linear",
+      "kind": "property",
+      "declaration": "static let linear: CAAnimationCalculationMode",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.5",
+        "tvOS": "9.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/quartzcore/caanimationcalculationmode/linear",
+      "area": "QuartzCore/AnimationObjects",
+      "compileProbe": "QuartzCore/AnimationObjects/compile_type_CAAnimationCalculationMode"
+    },
+    {
+      "name": "CAAnimationCalculationMode.discrete",
+      "kind": "property",
+      "declaration": "static let discrete: CAAnimationCalculationMode",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.5",
+        "tvOS": "9.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/quartzcore/caanimationcalculationmode/discrete",
+      "area": "QuartzCore/AnimationObjects",
+      "compileProbe": "QuartzCore/AnimationObjects/compile_type_CAAnimationCalculationMode"
+    },
+    {
+      "name": "CAAnimationCalculationMode.paced",
+      "kind": "property",
+      "declaration": "static let paced: CAAnimationCalculationMode",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.5",
+        "tvOS": "9.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/quartzcore/caanimationcalculationmode/paced",
+      "area": "QuartzCore/AnimationObjects",
+      "compileProbe": "QuartzCore/AnimationObjects/compile_type_CAAnimationCalculationMode"
+    },
+    {
+      "name": "CAAnimationCalculationMode.cubic",
+      "kind": "property",
+      "declaration": "static let cubic: CAAnimationCalculationMode",
+      "availability": {
+        "iOS": "4.0",
+        "iPadOS": "4.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.7",
+        "tvOS": "9.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/quartzcore/caanimationcalculationmode/cubic",
+      "area": "QuartzCore/AnimationObjects",
+      "compileProbe": "QuartzCore/AnimationObjects/compile_type_CAAnimationCalculationMode"
+    },
+    {
+      "name": "CAAnimationCalculationMode.cubicPaced",
+      "kind": "property",
+      "declaration": "static let cubicPaced: CAAnimationCalculationMode",
+      "availability": {
+        "iOS": "4.0",
+        "iPadOS": "4.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.7",
+        "tvOS": "9.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/quartzcore/caanimationcalculationmode/cubicpaced",
+      "area": "QuartzCore/AnimationObjects",
+      "compileProbe": "QuartzCore/AnimationObjects/compile_type_CAAnimationCalculationMode"
+    },
+    {
+      "name": "CAAnimationRotationMode",
+      "kind": "struct",
+      "declaration": "struct CAAnimationRotationMode",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.5",
+        "tvOS": "9.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/quartzcore/caanimationrotationmode",
+      "area": "QuartzCore/AnimationObjects",
+      "compileProbe": "QuartzCore/AnimationObjects/compile_type_CAAnimationRotationMode",
+      "membersTranscribed": true
+    },
+    {
+      "name": "CAAnimationRotationMode:Equatable",
+      "kind": "conformance",
+      "declaration": "extension CAAnimationRotationMode : Equatable",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.5",
+        "tvOS": "9.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/quartzcore/caanimationrotationmode",
+      "area": "QuartzCore/AnimationObjects",
+      "compileProbe": "QuartzCore/AnimationObjects/compile_type_CAAnimationRotationMode"
+    },
+    {
+      "name": "CAAnimationRotationMode:Hashable",
+      "kind": "conformance",
+      "declaration": "extension CAAnimationRotationMode : Hashable",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.5",
+        "tvOS": "9.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/quartzcore/caanimationrotationmode",
+      "area": "QuartzCore/AnimationObjects",
+      "compileProbe": "QuartzCore/AnimationObjects/compile_type_CAAnimationRotationMode"
+    },
+    {
+      "name": "CAAnimationRotationMode:RawRepresentable",
+      "kind": "conformance",
+      "declaration": "extension CAAnimationRotationMode : RawRepresentable",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.5",
+        "tvOS": "9.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/quartzcore/caanimationrotationmode",
+      "area": "QuartzCore/AnimationObjects",
+      "compileProbe": "QuartzCore/AnimationObjects/compile_type_CAAnimationRotationMode"
+    },
+    {
+      "name": "CAAnimationRotationMode:Sendable",
+      "kind": "conformance",
+      "declaration": "extension CAAnimationRotationMode : Sendable",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.5",
+        "tvOS": "9.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/quartzcore/caanimationrotationmode",
+      "area": "QuartzCore/AnimationObjects",
+      "compileProbe": "QuartzCore/AnimationObjects/compile_type_CAAnimationRotationMode"
+    },
+    {
+      "name": "CAAnimationRotationMode:SendableMetatype",
+      "kind": "conformance",
+      "declaration": "extension CAAnimationRotationMode : SendableMetatype",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.5",
+        "tvOS": "9.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/quartzcore/caanimationrotationmode",
+      "area": "QuartzCore/AnimationObjects",
+      "compileProbe": "QuartzCore/AnimationObjects/compile_type_CAAnimationRotationMode"
+    },
+    {
+      "name": "CAAnimationRotationMode.init(rawValue:)",
+      "kind": "init",
+      "declaration": "init(rawValue: String)",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.5",
+        "tvOS": "9.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/quartzcore/caanimationrotationmode/init(rawvalue:)",
+      "area": "QuartzCore/AnimationObjects",
+      "compileProbe": "QuartzCore/AnimationObjects/compile_type_CAAnimationRotationMode"
+    },
+    {
+      "name": "CAAnimationRotationMode.rawValue",
+      "kind": "property",
+      "declaration": "var rawValue: String { get }",
+      "requirementOf": "RawRepresentable",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.5",
+        "tvOS": "9.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swift/rawrepresentable/rawvalue-swift.property",
+      "area": "QuartzCore/AnimationObjects",
+      "compileProbe": "QuartzCore/AnimationObjects/compile_type_CAAnimationRotationMode"
+    },
+    {
+      "name": "CAAnimationRotationMode.rotateAuto",
+      "kind": "property",
+      "declaration": "static let rotateAuto: CAAnimationRotationMode",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.5",
+        "tvOS": "9.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/quartzcore/caanimationrotationmode/rotateauto",
+      "area": "QuartzCore/AnimationObjects",
+      "compileProbe": "QuartzCore/AnimationObjects/compile_type_CAAnimationRotationMode"
+    },
+    {
+      "name": "CAAnimationRotationMode.rotateAutoReverse",
+      "kind": "property",
+      "declaration": "static let rotateAutoReverse: CAAnimationRotationMode",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.5",
+        "tvOS": "9.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/quartzcore/caanimationrotationmode/rotateautoreverse",
+      "area": "QuartzCore/AnimationObjects",
+      "compileProbe": "QuartzCore/AnimationObjects/compile_type_CAAnimationRotationMode"
+    },
+    {
+      "name": "CAKeyframeAnimation",
+      "kind": "class",
+      "declaration": "class CAKeyframeAnimation",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.5",
+        "tvOS": "9.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/quartzcore/cakeyframeanimation",
+      "area": "QuartzCore/AnimationObjects",
+      "compileProbe": "QuartzCore/AnimationObjects/compile_type_CAKeyframeAnimation",
+      "membersTranscribed": true
+    },
+    {
+      "name": "CAKeyframeAnimation:CAAction",
+      "kind": "conformance",
+      "declaration": "extension CAKeyframeAnimation : CAAction",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.5",
+        "tvOS": "9.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/quartzcore/cakeyframeanimation",
+      "area": "QuartzCore/AnimationObjects",
+      "compileProbe": "QuartzCore/AnimationObjects/compile_type_CAKeyframeAnimation"
+    },
+    {
+      "name": "CAKeyframeAnimation:CAMediaTiming",
+      "kind": "conformance",
+      "declaration": "extension CAKeyframeAnimation : CAMediaTiming",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.5",
+        "tvOS": "9.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/quartzcore/cakeyframeanimation",
+      "area": "QuartzCore/AnimationObjects",
+      "compileProbe": "QuartzCore/AnimationObjects/compile_type_CAKeyframeAnimation"
+    },
+    {
+      "name": "CAKeyframeAnimation:NSCoding",
+      "kind": "conformance",
+      "declaration": "extension CAKeyframeAnimation : NSCoding",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.5",
+        "tvOS": "9.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/quartzcore/cakeyframeanimation",
+      "area": "QuartzCore/AnimationObjects",
+      "compileProbe": "QuartzCore/AnimationObjects/compile_type_CAKeyframeAnimation"
+    },
+    {
+      "name": "CAKeyframeAnimation:NSCopying",
+      "kind": "conformance",
+      "declaration": "extension CAKeyframeAnimation : NSCopying",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.5",
+        "tvOS": "9.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/quartzcore/cakeyframeanimation",
+      "area": "QuartzCore/AnimationObjects",
+      "compileProbe": "QuartzCore/AnimationObjects/compile_type_CAKeyframeAnimation"
+    },
+    {
+      "name": "CAKeyframeAnimation:NSSecureCoding",
+      "kind": "conformance",
+      "declaration": "extension CAKeyframeAnimation : NSSecureCoding",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.5",
+        "tvOS": "9.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/quartzcore/cakeyframeanimation",
+      "area": "QuartzCore/AnimationObjects",
+      "compileProbe": "QuartzCore/AnimationObjects/compile_type_CAKeyframeAnimation"
+    },
+    {
+      "name": "CAKeyframeAnimation:CVarArg",
+      "kind": "conformance",
+      "declaration": "extension CAKeyframeAnimation : CVarArg",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.5",
+        "tvOS": "9.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/quartzcore/cakeyframeanimation",
+      "area": "QuartzCore/AnimationObjects",
+      "compileProbe": "QuartzCore/AnimationObjects/compile_type_CAKeyframeAnimation"
+    },
+    {
+      "name": "CAKeyframeAnimation:CustomDebugStringConvertible",
+      "kind": "conformance",
+      "declaration": "extension CAKeyframeAnimation : CustomDebugStringConvertible",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.5",
+        "tvOS": "9.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/quartzcore/cakeyframeanimation",
+      "area": "QuartzCore/AnimationObjects",
+      "compileProbe": "QuartzCore/AnimationObjects/compile_type_CAKeyframeAnimation"
+    },
+    {
+      "name": "CAKeyframeAnimation:CustomStringConvertible",
+      "kind": "conformance",
+      "declaration": "extension CAKeyframeAnimation : CustomStringConvertible",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.5",
+        "tvOS": "9.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/quartzcore/cakeyframeanimation",
+      "area": "QuartzCore/AnimationObjects",
+      "compileProbe": "QuartzCore/AnimationObjects/compile_type_CAKeyframeAnimation"
+    },
+    {
+      "name": "CAKeyframeAnimation:Equatable",
+      "kind": "conformance",
+      "declaration": "extension CAKeyframeAnimation : Equatable",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.5",
+        "tvOS": "9.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/quartzcore/cakeyframeanimation",
+      "area": "QuartzCore/AnimationObjects",
+      "compileProbe": "QuartzCore/AnimationObjects/compile_type_CAKeyframeAnimation"
+    },
+    {
+      "name": "CAKeyframeAnimation:Hashable",
+      "kind": "conformance",
+      "declaration": "extension CAKeyframeAnimation : Hashable",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.5",
+        "tvOS": "9.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/quartzcore/cakeyframeanimation",
+      "area": "QuartzCore/AnimationObjects",
+      "compileProbe": "QuartzCore/AnimationObjects/compile_type_CAKeyframeAnimation"
+    },
+    {
+      "name": "CAKeyframeAnimation:NSObjectProtocol",
+      "kind": "conformance",
+      "declaration": "extension CAKeyframeAnimation : NSObjectProtocol",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.5",
+        "tvOS": "9.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/quartzcore/cakeyframeanimation",
+      "area": "QuartzCore/AnimationObjects",
+      "compileProbe": "QuartzCore/AnimationObjects/compile_type_CAKeyframeAnimation"
+    },
+    {
+      "name": "CAKeyframeAnimation:Sendable",
+      "kind": "conformance",
+      "declaration": "extension CAKeyframeAnimation : Sendable",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.5",
+        "tvOS": "9.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/quartzcore/cakeyframeanimation",
+      "area": "QuartzCore/AnimationObjects",
+      "compileProbe": "QuartzCore/AnimationObjects/compile_type_CAKeyframeAnimation"
+    },
+    {
+      "name": "CAKeyframeAnimation:SendableMetatype",
+      "kind": "conformance",
+      "declaration": "extension CAKeyframeAnimation : SendableMetatype",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.5",
+        "tvOS": "9.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/quartzcore/cakeyframeanimation",
+      "area": "QuartzCore/AnimationObjects",
+      "compileProbe": "QuartzCore/AnimationObjects/compile_type_CAKeyframeAnimation"
+    },
+    {
+      "name": "CAKeyframeAnimation.values",
+      "kind": "property",
+      "declaration": "var values: [Any]? { get set }",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.5",
+        "tvOS": "9.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/quartzcore/cakeyframeanimation/values",
+      "area": "QuartzCore/AnimationObjects",
+      "compileProbe": "QuartzCore/AnimationObjects/compile_type_CAKeyframeAnimation"
+    },
+    {
+      "name": "CAKeyframeAnimation.path",
+      "kind": "property",
+      "declaration": "var path: CGPath? { get set }",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.5",
+        "tvOS": "9.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/quartzcore/cakeyframeanimation/path",
+      "area": "QuartzCore/AnimationObjects",
+      "compileProbe": "QuartzCore/AnimationObjects/compile_type_CAKeyframeAnimation"
+    },
+    {
+      "name": "CAKeyframeAnimation.keyTimes",
+      "kind": "property",
+      "declaration": "var keyTimes: [NSNumber]? { get set }",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.5",
+        "tvOS": "9.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/quartzcore/cakeyframeanimation/keytimes",
+      "area": "QuartzCore/AnimationObjects",
+      "compileProbe": "QuartzCore/AnimationObjects/compile_type_CAKeyframeAnimation"
+    },
+    {
+      "name": "CAKeyframeAnimation.timingFunctions",
+      "kind": "property",
+      "declaration": "var timingFunctions: [CAMediaTimingFunction]? { get set }",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.5",
+        "tvOS": "9.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/quartzcore/cakeyframeanimation/timingfunctions",
+      "area": "QuartzCore/AnimationObjects",
+      "compileProbe": "QuartzCore/AnimationObjects/compile_type_CAKeyframeAnimation"
+    },
+    {
+      "name": "CAKeyframeAnimation.calculationMode",
+      "kind": "property",
+      "declaration": "var calculationMode: CAAnimationCalculationMode { get set }",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.5",
+        "tvOS": "9.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/quartzcore/cakeyframeanimation/calculationmode",
+      "area": "QuartzCore/AnimationObjects",
+      "compileProbe": "QuartzCore/AnimationObjects/compile_type_CAKeyframeAnimation"
+    },
+    {
+      "name": "CAKeyframeAnimation.rotationMode",
+      "kind": "property",
+      "declaration": "var rotationMode: CAAnimationRotationMode? { get set }",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.5",
+        "tvOS": "9.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/quartzcore/cakeyframeanimation/rotationmode",
+      "area": "QuartzCore/AnimationObjects",
+      "compileProbe": "QuartzCore/AnimationObjects/compile_type_CAKeyframeAnimation"
+    },
+    {
+      "name": "CAKeyframeAnimation.tensionValues",
+      "kind": "property",
+      "declaration": "var tensionValues: [NSNumber]? { get set }",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.5",
+        "tvOS": "9.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/quartzcore/cakeyframeanimation/tensionvalues",
+      "area": "QuartzCore/AnimationObjects",
+      "compileProbe": "QuartzCore/AnimationObjects/compile_type_CAKeyframeAnimation"
+    },
+    {
+      "name": "CAKeyframeAnimation.continuityValues",
+      "kind": "property",
+      "declaration": "var continuityValues: [NSNumber]? { get set }",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.5",
+        "tvOS": "9.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/quartzcore/cakeyframeanimation/continuityvalues",
+      "area": "QuartzCore/AnimationObjects",
+      "compileProbe": "QuartzCore/AnimationObjects/compile_type_CAKeyframeAnimation"
+    },
+    {
+      "name": "CAKeyframeAnimation.biasValues",
+      "kind": "property",
+      "declaration": "var biasValues: [NSNumber]? { get set }",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.5",
+        "tvOS": "9.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/quartzcore/cakeyframeanimation/biasvalues",
+      "area": "QuartzCore/AnimationObjects",
+      "compileProbe": "QuartzCore/AnimationObjects/compile_type_CAKeyframeAnimation"
+    },
+    {
+      "name": "CASpringAnimation",
+      "kind": "class",
+      "declaration": "class CASpringAnimation",
+      "availability": {
+        "iOS": "9.0",
+        "iPadOS": "9.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.11",
+        "tvOS": "9.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/quartzcore/caspringanimation",
+      "area": "QuartzCore/AnimationObjects",
+      "compileProbe": "QuartzCore/AnimationObjects/compile_type_CASpringAnimation",
+      "membersTranscribed": true
+    },
+    {
+      "name": "CASpringAnimation:CAAction",
+      "kind": "conformance",
+      "declaration": "extension CASpringAnimation : CAAction",
+      "availability": {
+        "iOS": "9.0",
+        "iPadOS": "9.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.11",
+        "tvOS": "9.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/quartzcore/caspringanimation",
+      "area": "QuartzCore/AnimationObjects",
+      "compileProbe": "QuartzCore/AnimationObjects/compile_type_CASpringAnimation"
+    },
+    {
+      "name": "CASpringAnimation:CAMediaTiming",
+      "kind": "conformance",
+      "declaration": "extension CASpringAnimation : CAMediaTiming",
+      "availability": {
+        "iOS": "9.0",
+        "iPadOS": "9.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.11",
+        "tvOS": "9.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/quartzcore/caspringanimation",
+      "area": "QuartzCore/AnimationObjects",
+      "compileProbe": "QuartzCore/AnimationObjects/compile_type_CASpringAnimation"
+    },
+    {
+      "name": "CASpringAnimation:NSCoding",
+      "kind": "conformance",
+      "declaration": "extension CASpringAnimation : NSCoding",
+      "availability": {
+        "iOS": "9.0",
+        "iPadOS": "9.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.11",
+        "tvOS": "9.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/quartzcore/caspringanimation",
+      "area": "QuartzCore/AnimationObjects",
+      "compileProbe": "QuartzCore/AnimationObjects/compile_type_CASpringAnimation"
+    },
+    {
+      "name": "CASpringAnimation:NSCopying",
+      "kind": "conformance",
+      "declaration": "extension CASpringAnimation : NSCopying",
+      "availability": {
+        "iOS": "9.0",
+        "iPadOS": "9.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.11",
+        "tvOS": "9.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/quartzcore/caspringanimation",
+      "area": "QuartzCore/AnimationObjects",
+      "compileProbe": "QuartzCore/AnimationObjects/compile_type_CASpringAnimation"
+    },
+    {
+      "name": "CASpringAnimation:NSSecureCoding",
+      "kind": "conformance",
+      "declaration": "extension CASpringAnimation : NSSecureCoding",
+      "availability": {
+        "iOS": "9.0",
+        "iPadOS": "9.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.11",
+        "tvOS": "9.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/quartzcore/caspringanimation",
+      "area": "QuartzCore/AnimationObjects",
+      "compileProbe": "QuartzCore/AnimationObjects/compile_type_CASpringAnimation"
+    },
+    {
+      "name": "CASpringAnimation:CVarArg",
+      "kind": "conformance",
+      "declaration": "extension CASpringAnimation : CVarArg",
+      "availability": {
+        "iOS": "9.0",
+        "iPadOS": "9.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.11",
+        "tvOS": "9.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/quartzcore/caspringanimation",
+      "area": "QuartzCore/AnimationObjects",
+      "compileProbe": "QuartzCore/AnimationObjects/compile_type_CASpringAnimation"
+    },
+    {
+      "name": "CASpringAnimation:CustomDebugStringConvertible",
+      "kind": "conformance",
+      "declaration": "extension CASpringAnimation : CustomDebugStringConvertible",
+      "availability": {
+        "iOS": "9.0",
+        "iPadOS": "9.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.11",
+        "tvOS": "9.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/quartzcore/caspringanimation",
+      "area": "QuartzCore/AnimationObjects",
+      "compileProbe": "QuartzCore/AnimationObjects/compile_type_CASpringAnimation"
+    },
+    {
+      "name": "CASpringAnimation:CustomStringConvertible",
+      "kind": "conformance",
+      "declaration": "extension CASpringAnimation : CustomStringConvertible",
+      "availability": {
+        "iOS": "9.0",
+        "iPadOS": "9.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.11",
+        "tvOS": "9.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/quartzcore/caspringanimation",
+      "area": "QuartzCore/AnimationObjects",
+      "compileProbe": "QuartzCore/AnimationObjects/compile_type_CASpringAnimation"
+    },
+    {
+      "name": "CASpringAnimation:Equatable",
+      "kind": "conformance",
+      "declaration": "extension CASpringAnimation : Equatable",
+      "availability": {
+        "iOS": "9.0",
+        "iPadOS": "9.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.11",
+        "tvOS": "9.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/quartzcore/caspringanimation",
+      "area": "QuartzCore/AnimationObjects",
+      "compileProbe": "QuartzCore/AnimationObjects/compile_type_CASpringAnimation"
+    },
+    {
+      "name": "CASpringAnimation:Hashable",
+      "kind": "conformance",
+      "declaration": "extension CASpringAnimation : Hashable",
+      "availability": {
+        "iOS": "9.0",
+        "iPadOS": "9.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.11",
+        "tvOS": "9.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/quartzcore/caspringanimation",
+      "area": "QuartzCore/AnimationObjects",
+      "compileProbe": "QuartzCore/AnimationObjects/compile_type_CASpringAnimation"
+    },
+    {
+      "name": "CASpringAnimation:NSObjectProtocol",
+      "kind": "conformance",
+      "declaration": "extension CASpringAnimation : NSObjectProtocol",
+      "availability": {
+        "iOS": "9.0",
+        "iPadOS": "9.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.11",
+        "tvOS": "9.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/quartzcore/caspringanimation",
+      "area": "QuartzCore/AnimationObjects",
+      "compileProbe": "QuartzCore/AnimationObjects/compile_type_CASpringAnimation"
+    },
+    {
+      "name": "CASpringAnimation:Sendable",
+      "kind": "conformance",
+      "declaration": "extension CASpringAnimation : Sendable",
+      "availability": {
+        "iOS": "9.0",
+        "iPadOS": "9.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.11",
+        "tvOS": "9.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/quartzcore/caspringanimation",
+      "area": "QuartzCore/AnimationObjects",
+      "compileProbe": "QuartzCore/AnimationObjects/compile_type_CASpringAnimation"
+    },
+    {
+      "name": "CASpringAnimation:SendableMetatype",
+      "kind": "conformance",
+      "declaration": "extension CASpringAnimation : SendableMetatype",
+      "availability": {
+        "iOS": "9.0",
+        "iPadOS": "9.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.11",
+        "tvOS": "9.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/quartzcore/caspringanimation",
+      "area": "QuartzCore/AnimationObjects",
+      "compileProbe": "QuartzCore/AnimationObjects/compile_type_CASpringAnimation"
+    },
+    {
+      "name": "CASpringAnimation.mass",
+      "kind": "property",
+      "declaration": "var mass: CGFloat { get set }",
+      "availability": {
+        "iOS": "9.0",
+        "iPadOS": "9.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.11",
+        "tvOS": "9.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/quartzcore/caspringanimation/mass",
+      "area": "QuartzCore/AnimationObjects",
+      "compileProbe": "QuartzCore/AnimationObjects/compile_type_CASpringAnimation"
+    },
+    {
+      "name": "CASpringAnimation.stiffness",
+      "kind": "property",
+      "declaration": "var stiffness: CGFloat { get set }",
+      "availability": {
+        "iOS": "9.0",
+        "iPadOS": "9.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.11",
+        "tvOS": "9.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/quartzcore/caspringanimation/stiffness",
+      "area": "QuartzCore/AnimationObjects",
+      "compileProbe": "QuartzCore/AnimationObjects/compile_type_CASpringAnimation"
+    },
+    {
+      "name": "CASpringAnimation.damping",
+      "kind": "property",
+      "declaration": "var damping: CGFloat { get set }",
+      "availability": {
+        "iOS": "9.0",
+        "iPadOS": "9.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.11",
+        "tvOS": "9.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/quartzcore/caspringanimation/damping",
+      "area": "QuartzCore/AnimationObjects",
+      "compileProbe": "QuartzCore/AnimationObjects/compile_type_CASpringAnimation"
+    },
+    {
+      "name": "CASpringAnimation.initialVelocity",
+      "kind": "property",
+      "declaration": "var initialVelocity: CGFloat { get set }",
+      "availability": {
+        "iOS": "9.0",
+        "iPadOS": "9.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.11",
+        "tvOS": "9.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/quartzcore/caspringanimation/initialvelocity",
+      "area": "QuartzCore/AnimationObjects",
+      "compileProbe": "QuartzCore/AnimationObjects/compile_type_CASpringAnimation"
+    },
+    {
+      "name": "CASpringAnimation.settlingDuration",
+      "kind": "property",
+      "declaration": "var settlingDuration: CFTimeInterval { get }",
+      "availability": {
+        "iOS": "9.0",
+        "iPadOS": "9.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.11",
+        "tvOS": "9.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/quartzcore/caspringanimation/settlingduration",
+      "area": "QuartzCore/AnimationObjects",
+      "compileProbe": "QuartzCore/AnimationObjects/compile_type_CASpringAnimation"
+    },
+    {
+      "name": "CASpringAnimation.allowsOverdamping",
+      "kind": "property",
+      "declaration": "var allowsOverdamping: Bool { get set }",
+      "availability": {
+        "iOS": "17.0",
+        "iPadOS": "17.0",
+        "macCatalyst": "17.0",
+        "macOS": "14.0",
+        "tvOS": "17.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/quartzcore/caspringanimation/allowsoverdamping",
+      "area": "QuartzCore/AnimationObjects",
+      "compileProbe": "QuartzCore/AnimationObjects/compile_type_CASpringAnimation"
+    },
+    {
+      "name": "CASpringAnimation.perceptualDuration",
+      "kind": "property",
+      "declaration": "var perceptualDuration: CFTimeInterval { get }",
+      "availability": {
+        "iOS": "17.0",
+        "iPadOS": "17.0",
+        "macCatalyst": "17.0",
+        "macOS": "14.0",
+        "tvOS": "17.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/quartzcore/caspringanimation/perceptualduration",
+      "area": "QuartzCore/AnimationObjects",
+      "compileProbe": "QuartzCore/AnimationObjects/compile_type_CASpringAnimation"
+    },
+    {
+      "name": "CASpringAnimation.bounce",
+      "kind": "property",
+      "declaration": "var bounce: CGFloat { get }",
+      "availability": {
+        "iOS": "17.0",
+        "iPadOS": "17.0",
+        "macCatalyst": "17.0",
+        "macOS": "14.0",
+        "tvOS": "17.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/quartzcore/caspringanimation/bounce",
+      "area": "QuartzCore/AnimationObjects",
+      "compileProbe": "QuartzCore/AnimationObjects/compile_type_CASpringAnimation"
+    },
+    {
+      "name": "CASpringAnimation.init(perceptualDuration:bounce:)",
+      "kind": "init",
+      "declaration": "init(perceptualDuration: CFTimeInterval, bounce: CGFloat)",
+      "availability": {
+        "iOS": "17.0",
+        "iPadOS": "17.0",
+        "macCatalyst": "17.0",
+        "macOS": "14.0",
+        "tvOS": "17.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/quartzcore/caspringanimation/init(perceptualduration:bounce:)",
+      "area": "QuartzCore/AnimationObjects",
+      "compileProbe": "QuartzCore/AnimationObjects/compile_type_CASpringAnimation"
+    },
+    {
+      "name": "CAAnimationGroup",
+      "kind": "class",
+      "declaration": "class CAAnimationGroup",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.5",
+        "tvOS": "9.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/quartzcore/caanimationgroup",
+      "area": "QuartzCore/AnimationObjects",
+      "compileProbe": "QuartzCore/AnimationObjects/compile_type_CAAnimationGroup",
+      "membersTranscribed": true
+    },
+    {
+      "name": "CAAnimationGroup:CAAction",
+      "kind": "conformance",
+      "declaration": "extension CAAnimationGroup : CAAction",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.5",
+        "tvOS": "9.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/quartzcore/caanimationgroup",
+      "area": "QuartzCore/AnimationObjects",
+      "compileProbe": "QuartzCore/AnimationObjects/compile_type_CAAnimationGroup"
+    },
+    {
+      "name": "CAAnimationGroup:CAMediaTiming",
+      "kind": "conformance",
+      "declaration": "extension CAAnimationGroup : CAMediaTiming",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.5",
+        "tvOS": "9.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/quartzcore/caanimationgroup",
+      "area": "QuartzCore/AnimationObjects",
+      "compileProbe": "QuartzCore/AnimationObjects/compile_type_CAAnimationGroup"
+    },
+    {
+      "name": "CAAnimationGroup:NSCoding",
+      "kind": "conformance",
+      "declaration": "extension CAAnimationGroup : NSCoding",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.5",
+        "tvOS": "9.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/quartzcore/caanimationgroup",
+      "area": "QuartzCore/AnimationObjects",
+      "compileProbe": "QuartzCore/AnimationObjects/compile_type_CAAnimationGroup"
+    },
+    {
+      "name": "CAAnimationGroup:NSCopying",
+      "kind": "conformance",
+      "declaration": "extension CAAnimationGroup : NSCopying",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.5",
+        "tvOS": "9.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/quartzcore/caanimationgroup",
+      "area": "QuartzCore/AnimationObjects",
+      "compileProbe": "QuartzCore/AnimationObjects/compile_type_CAAnimationGroup"
+    },
+    {
+      "name": "CAAnimationGroup:NSSecureCoding",
+      "kind": "conformance",
+      "declaration": "extension CAAnimationGroup : NSSecureCoding",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.5",
+        "tvOS": "9.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/quartzcore/caanimationgroup",
+      "area": "QuartzCore/AnimationObjects",
+      "compileProbe": "QuartzCore/AnimationObjects/compile_type_CAAnimationGroup"
+    },
+    {
+      "name": "CAAnimationGroup:CVarArg",
+      "kind": "conformance",
+      "declaration": "extension CAAnimationGroup : CVarArg",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.5",
+        "tvOS": "9.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/quartzcore/caanimationgroup",
+      "area": "QuartzCore/AnimationObjects",
+      "compileProbe": "QuartzCore/AnimationObjects/compile_type_CAAnimationGroup"
+    },
+    {
+      "name": "CAAnimationGroup:CustomDebugStringConvertible",
+      "kind": "conformance",
+      "declaration": "extension CAAnimationGroup : CustomDebugStringConvertible",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.5",
+        "tvOS": "9.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/quartzcore/caanimationgroup",
+      "area": "QuartzCore/AnimationObjects",
+      "compileProbe": "QuartzCore/AnimationObjects/compile_type_CAAnimationGroup"
+    },
+    {
+      "name": "CAAnimationGroup:CustomStringConvertible",
+      "kind": "conformance",
+      "declaration": "extension CAAnimationGroup : CustomStringConvertible",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.5",
+        "tvOS": "9.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/quartzcore/caanimationgroup",
+      "area": "QuartzCore/AnimationObjects",
+      "compileProbe": "QuartzCore/AnimationObjects/compile_type_CAAnimationGroup"
+    },
+    {
+      "name": "CAAnimationGroup:Equatable",
+      "kind": "conformance",
+      "declaration": "extension CAAnimationGroup : Equatable",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.5",
+        "tvOS": "9.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/quartzcore/caanimationgroup",
+      "area": "QuartzCore/AnimationObjects",
+      "compileProbe": "QuartzCore/AnimationObjects/compile_type_CAAnimationGroup"
+    },
+    {
+      "name": "CAAnimationGroup:Hashable",
+      "kind": "conformance",
+      "declaration": "extension CAAnimationGroup : Hashable",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.5",
+        "tvOS": "9.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/quartzcore/caanimationgroup",
+      "area": "QuartzCore/AnimationObjects",
+      "compileProbe": "QuartzCore/AnimationObjects/compile_type_CAAnimationGroup"
+    },
+    {
+      "name": "CAAnimationGroup:NSObjectProtocol",
+      "kind": "conformance",
+      "declaration": "extension CAAnimationGroup : NSObjectProtocol",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.5",
+        "tvOS": "9.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/quartzcore/caanimationgroup",
+      "area": "QuartzCore/AnimationObjects",
+      "compileProbe": "QuartzCore/AnimationObjects/compile_type_CAAnimationGroup"
+    },
+    {
+      "name": "CAAnimationGroup:Sendable",
+      "kind": "conformance",
+      "declaration": "extension CAAnimationGroup : Sendable",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.5",
+        "tvOS": "9.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/quartzcore/caanimationgroup",
+      "area": "QuartzCore/AnimationObjects",
+      "compileProbe": "QuartzCore/AnimationObjects/compile_type_CAAnimationGroup"
+    },
+    {
+      "name": "CAAnimationGroup:SendableMetatype",
+      "kind": "conformance",
+      "declaration": "extension CAAnimationGroup : SendableMetatype",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.5",
+        "tvOS": "9.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/quartzcore/caanimationgroup",
+      "area": "QuartzCore/AnimationObjects",
+      "compileProbe": "QuartzCore/AnimationObjects/compile_type_CAAnimationGroup"
+    },
+    {
+      "name": "CAAnimationGroup.animations",
+      "kind": "property",
+      "declaration": "var animations: [CAAnimation]? { get set }",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.5",
+        "tvOS": "9.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/quartzcore/caanimationgroup/animations",
+      "area": "QuartzCore/AnimationObjects",
+      "compileProbe": "QuartzCore/AnimationObjects/compile_type_CAAnimationGroup"
+    },
+    {
+      "name": "CATransitionType",
+      "kind": "struct",
+      "declaration": "struct CATransitionType",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.5",
+        "tvOS": "9.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/quartzcore/catransitiontype",
+      "area": "QuartzCore/AnimationObjects",
+      "compileProbe": "QuartzCore/AnimationObjects/compile_type_CATransitionType",
+      "membersTranscribed": true
+    },
+    {
+      "name": "CATransitionType:Equatable",
+      "kind": "conformance",
+      "declaration": "extension CATransitionType : Equatable",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.5",
+        "tvOS": "9.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/quartzcore/catransitiontype",
+      "area": "QuartzCore/AnimationObjects",
+      "compileProbe": "QuartzCore/AnimationObjects/compile_type_CATransitionType"
+    },
+    {
+      "name": "CATransitionType:Hashable",
+      "kind": "conformance",
+      "declaration": "extension CATransitionType : Hashable",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.5",
+        "tvOS": "9.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/quartzcore/catransitiontype",
+      "area": "QuartzCore/AnimationObjects",
+      "compileProbe": "QuartzCore/AnimationObjects/compile_type_CATransitionType"
+    },
+    {
+      "name": "CATransitionType:RawRepresentable",
+      "kind": "conformance",
+      "declaration": "extension CATransitionType : RawRepresentable",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.5",
+        "tvOS": "9.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/quartzcore/catransitiontype",
+      "area": "QuartzCore/AnimationObjects",
+      "compileProbe": "QuartzCore/AnimationObjects/compile_type_CATransitionType"
+    },
+    {
+      "name": "CATransitionType:Sendable",
+      "kind": "conformance",
+      "declaration": "extension CATransitionType : Sendable",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.5",
+        "tvOS": "9.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/quartzcore/catransitiontype",
+      "area": "QuartzCore/AnimationObjects",
+      "compileProbe": "QuartzCore/AnimationObjects/compile_type_CATransitionType"
+    },
+    {
+      "name": "CATransitionType:SendableMetatype",
+      "kind": "conformance",
+      "declaration": "extension CATransitionType : SendableMetatype",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.5",
+        "tvOS": "9.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/quartzcore/catransitiontype",
+      "area": "QuartzCore/AnimationObjects",
+      "compileProbe": "QuartzCore/AnimationObjects/compile_type_CATransitionType"
+    },
+    {
+      "name": "CATransitionType.init(rawValue:)",
+      "kind": "init",
+      "declaration": "init(rawValue: String)",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.5",
+        "tvOS": "9.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/quartzcore/catransitiontype/init(rawvalue:)",
+      "area": "QuartzCore/AnimationObjects",
+      "compileProbe": "QuartzCore/AnimationObjects/compile_type_CATransitionType"
+    },
+    {
+      "name": "CATransitionType.rawValue",
+      "kind": "property",
+      "declaration": "var rawValue: String { get }",
+      "requirementOf": "RawRepresentable",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.5",
+        "tvOS": "9.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swift/rawrepresentable/rawvalue-swift.property",
+      "area": "QuartzCore/AnimationObjects",
+      "compileProbe": "QuartzCore/AnimationObjects/compile_type_CATransitionType"
+    },
+    {
+      "name": "CATransitionType.fade",
+      "kind": "property",
+      "declaration": "static let fade: CATransitionType",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.5",
+        "tvOS": "9.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/quartzcore/catransitiontype/fade",
+      "area": "QuartzCore/AnimationObjects",
+      "compileProbe": "QuartzCore/AnimationObjects/compile_type_CATransitionType"
+    },
+    {
+      "name": "CATransitionType.moveIn",
+      "kind": "property",
+      "declaration": "static let moveIn: CATransitionType",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.5",
+        "tvOS": "9.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/quartzcore/catransitiontype/movein",
+      "area": "QuartzCore/AnimationObjects",
+      "compileProbe": "QuartzCore/AnimationObjects/compile_type_CATransitionType"
+    },
+    {
+      "name": "CATransitionType.push",
+      "kind": "property",
+      "declaration": "static let push: CATransitionType",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.5",
+        "tvOS": "9.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/quartzcore/catransitiontype/push",
+      "area": "QuartzCore/AnimationObjects",
+      "compileProbe": "QuartzCore/AnimationObjects/compile_type_CATransitionType"
+    },
+    {
+      "name": "CATransitionType.reveal",
+      "kind": "property",
+      "declaration": "static let reveal: CATransitionType",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.5",
+        "tvOS": "9.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/quartzcore/catransitiontype/reveal",
+      "area": "QuartzCore/AnimationObjects",
+      "compileProbe": "QuartzCore/AnimationObjects/compile_type_CATransitionType"
+    },
+    {
+      "name": "CATransitionSubtype",
+      "kind": "struct",
+      "declaration": "struct CATransitionSubtype",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.5",
+        "tvOS": "9.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/quartzcore/catransitionsubtype",
+      "area": "QuartzCore/AnimationObjects",
+      "compileProbe": "QuartzCore/AnimationObjects/compile_type_CATransitionSubtype",
+      "membersTranscribed": true
+    },
+    {
+      "name": "CATransitionSubtype:Equatable",
+      "kind": "conformance",
+      "declaration": "extension CATransitionSubtype : Equatable",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.5",
+        "tvOS": "9.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/quartzcore/catransitionsubtype",
+      "area": "QuartzCore/AnimationObjects",
+      "compileProbe": "QuartzCore/AnimationObjects/compile_type_CATransitionSubtype"
+    },
+    {
+      "name": "CATransitionSubtype:Hashable",
+      "kind": "conformance",
+      "declaration": "extension CATransitionSubtype : Hashable",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.5",
+        "tvOS": "9.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/quartzcore/catransitionsubtype",
+      "area": "QuartzCore/AnimationObjects",
+      "compileProbe": "QuartzCore/AnimationObjects/compile_type_CATransitionSubtype"
+    },
+    {
+      "name": "CATransitionSubtype:RawRepresentable",
+      "kind": "conformance",
+      "declaration": "extension CATransitionSubtype : RawRepresentable",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.5",
+        "tvOS": "9.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/quartzcore/catransitionsubtype",
+      "area": "QuartzCore/AnimationObjects",
+      "compileProbe": "QuartzCore/AnimationObjects/compile_type_CATransitionSubtype"
+    },
+    {
+      "name": "CATransitionSubtype:Sendable",
+      "kind": "conformance",
+      "declaration": "extension CATransitionSubtype : Sendable",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.5",
+        "tvOS": "9.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/quartzcore/catransitionsubtype",
+      "area": "QuartzCore/AnimationObjects",
+      "compileProbe": "QuartzCore/AnimationObjects/compile_type_CATransitionSubtype"
+    },
+    {
+      "name": "CATransitionSubtype:SendableMetatype",
+      "kind": "conformance",
+      "declaration": "extension CATransitionSubtype : SendableMetatype",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.5",
+        "tvOS": "9.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/quartzcore/catransitionsubtype",
+      "area": "QuartzCore/AnimationObjects",
+      "compileProbe": "QuartzCore/AnimationObjects/compile_type_CATransitionSubtype"
+    },
+    {
+      "name": "CATransitionSubtype.init(rawValue:)",
+      "kind": "init",
+      "declaration": "init(rawValue: String)",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.5",
+        "tvOS": "9.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/quartzcore/catransitionsubtype/init(rawvalue:)",
+      "area": "QuartzCore/AnimationObjects",
+      "compileProbe": "QuartzCore/AnimationObjects/compile_type_CATransitionSubtype"
+    },
+    {
+      "name": "CATransitionSubtype.rawValue",
+      "kind": "property",
+      "declaration": "var rawValue: String { get }",
+      "requirementOf": "RawRepresentable",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.5",
+        "tvOS": "9.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swift/rawrepresentable/rawvalue-swift.property",
+      "area": "QuartzCore/AnimationObjects",
+      "compileProbe": "QuartzCore/AnimationObjects/compile_type_CATransitionSubtype"
+    },
+    {
+      "name": "CATransitionSubtype.fromRight",
+      "kind": "property",
+      "declaration": "static let fromRight: CATransitionSubtype",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.5",
+        "tvOS": "9.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/quartzcore/catransitionsubtype/fromright",
+      "area": "QuartzCore/AnimationObjects",
+      "compileProbe": "QuartzCore/AnimationObjects/compile_type_CATransitionSubtype"
+    },
+    {
+      "name": "CATransitionSubtype.fromLeft",
+      "kind": "property",
+      "declaration": "static let fromLeft: CATransitionSubtype",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.5",
+        "tvOS": "9.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/quartzcore/catransitionsubtype/fromleft",
+      "area": "QuartzCore/AnimationObjects",
+      "compileProbe": "QuartzCore/AnimationObjects/compile_type_CATransitionSubtype"
+    },
+    {
+      "name": "CATransitionSubtype.fromTop",
+      "kind": "property",
+      "declaration": "static let fromTop: CATransitionSubtype",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.5",
+        "tvOS": "9.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/quartzcore/catransitionsubtype/fromtop",
+      "area": "QuartzCore/AnimationObjects",
+      "compileProbe": "QuartzCore/AnimationObjects/compile_type_CATransitionSubtype"
+    },
+    {
+      "name": "CATransitionSubtype.fromBottom",
+      "kind": "property",
+      "declaration": "static let fromBottom: CATransitionSubtype",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.5",
+        "tvOS": "9.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/quartzcore/catransitionsubtype/frombottom",
+      "area": "QuartzCore/AnimationObjects",
+      "compileProbe": "QuartzCore/AnimationObjects/compile_type_CATransitionSubtype"
+    },
+    {
+      "name": "CATransition",
+      "kind": "class",
+      "declaration": "class CATransition",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.5",
+        "tvOS": "9.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/quartzcore/catransition",
+      "area": "QuartzCore/AnimationObjects",
+      "compileProbe": "QuartzCore/AnimationObjects/compile_type_CATransition",
+      "membersTranscribed": true
+    },
+    {
+      "name": "CATransition:CAAction",
+      "kind": "conformance",
+      "declaration": "extension CATransition : CAAction",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.5",
+        "tvOS": "9.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/quartzcore/catransition",
+      "area": "QuartzCore/AnimationObjects",
+      "compileProbe": "QuartzCore/AnimationObjects/compile_type_CATransition"
+    },
+    {
+      "name": "CATransition:CAMediaTiming",
+      "kind": "conformance",
+      "declaration": "extension CATransition : CAMediaTiming",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.5",
+        "tvOS": "9.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/quartzcore/catransition",
+      "area": "QuartzCore/AnimationObjects",
+      "compileProbe": "QuartzCore/AnimationObjects/compile_type_CATransition"
+    },
+    {
+      "name": "CATransition:NSCoding",
+      "kind": "conformance",
+      "declaration": "extension CATransition : NSCoding",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.5",
+        "tvOS": "9.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/quartzcore/catransition",
+      "area": "QuartzCore/AnimationObjects",
+      "compileProbe": "QuartzCore/AnimationObjects/compile_type_CATransition"
+    },
+    {
+      "name": "CATransition:NSCopying",
+      "kind": "conformance",
+      "declaration": "extension CATransition : NSCopying",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.5",
+        "tvOS": "9.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/quartzcore/catransition",
+      "area": "QuartzCore/AnimationObjects",
+      "compileProbe": "QuartzCore/AnimationObjects/compile_type_CATransition"
+    },
+    {
+      "name": "CATransition:NSSecureCoding",
+      "kind": "conformance",
+      "declaration": "extension CATransition : NSSecureCoding",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.5",
+        "tvOS": "9.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/quartzcore/catransition",
+      "area": "QuartzCore/AnimationObjects",
+      "compileProbe": "QuartzCore/AnimationObjects/compile_type_CATransition"
+    },
+    {
+      "name": "CATransition:CVarArg",
+      "kind": "conformance",
+      "declaration": "extension CATransition : CVarArg",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.5",
+        "tvOS": "9.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/quartzcore/catransition",
+      "area": "QuartzCore/AnimationObjects",
+      "compileProbe": "QuartzCore/AnimationObjects/compile_type_CATransition"
+    },
+    {
+      "name": "CATransition:CustomDebugStringConvertible",
+      "kind": "conformance",
+      "declaration": "extension CATransition : CustomDebugStringConvertible",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.5",
+        "tvOS": "9.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/quartzcore/catransition",
+      "area": "QuartzCore/AnimationObjects",
+      "compileProbe": "QuartzCore/AnimationObjects/compile_type_CATransition"
+    },
+    {
+      "name": "CATransition:CustomStringConvertible",
+      "kind": "conformance",
+      "declaration": "extension CATransition : CustomStringConvertible",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.5",
+        "tvOS": "9.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/quartzcore/catransition",
+      "area": "QuartzCore/AnimationObjects",
+      "compileProbe": "QuartzCore/AnimationObjects/compile_type_CATransition"
+    },
+    {
+      "name": "CATransition:Equatable",
+      "kind": "conformance",
+      "declaration": "extension CATransition : Equatable",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.5",
+        "tvOS": "9.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/quartzcore/catransition",
+      "area": "QuartzCore/AnimationObjects",
+      "compileProbe": "QuartzCore/AnimationObjects/compile_type_CATransition"
+    },
+    {
+      "name": "CATransition:Hashable",
+      "kind": "conformance",
+      "declaration": "extension CATransition : Hashable",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.5",
+        "tvOS": "9.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/quartzcore/catransition",
+      "area": "QuartzCore/AnimationObjects",
+      "compileProbe": "QuartzCore/AnimationObjects/compile_type_CATransition"
+    },
+    {
+      "name": "CATransition:NSObjectProtocol",
+      "kind": "conformance",
+      "declaration": "extension CATransition : NSObjectProtocol",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.5",
+        "tvOS": "9.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/quartzcore/catransition",
+      "area": "QuartzCore/AnimationObjects",
+      "compileProbe": "QuartzCore/AnimationObjects/compile_type_CATransition"
+    },
+    {
+      "name": "CATransition:Sendable",
+      "kind": "conformance",
+      "declaration": "extension CATransition : Sendable",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.5",
+        "tvOS": "9.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/quartzcore/catransition",
+      "area": "QuartzCore/AnimationObjects",
+      "compileProbe": "QuartzCore/AnimationObjects/compile_type_CATransition"
+    },
+    {
+      "name": "CATransition:SendableMetatype",
+      "kind": "conformance",
+      "declaration": "extension CATransition : SendableMetatype",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.5",
+        "tvOS": "9.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/quartzcore/catransition",
+      "area": "QuartzCore/AnimationObjects",
+      "compileProbe": "QuartzCore/AnimationObjects/compile_type_CATransition"
+    },
+    {
+      "name": "CATransition.type",
+      "kind": "property",
+      "declaration": "var type: CATransitionType { get set }",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.5",
+        "tvOS": "9.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/quartzcore/catransition/type",
+      "area": "QuartzCore/AnimationObjects",
+      "compileProbe": "QuartzCore/AnimationObjects/compile_type_CATransition"
+    },
+    {
+      "name": "CATransition.subtype",
+      "kind": "property",
+      "declaration": "var subtype: CATransitionSubtype? { get set }",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.5",
+        "tvOS": "9.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/quartzcore/catransition/subtype",
+      "area": "QuartzCore/AnimationObjects",
+      "compileProbe": "QuartzCore/AnimationObjects/compile_type_CATransition"
+    },
+    {
+      "name": "CATransition.startProgress",
+      "kind": "property",
+      "declaration": "var startProgress: Float { get set }",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.5",
+        "tvOS": "9.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/quartzcore/catransition/startprogress",
+      "area": "QuartzCore/AnimationObjects",
+      "compileProbe": "QuartzCore/AnimationObjects/compile_type_CATransition"
+    },
+    {
+      "name": "CATransition.endProgress",
+      "kind": "property",
+      "declaration": "var endProgress: Float { get set }",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.5",
+        "tvOS": "9.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/quartzcore/catransition/endprogress",
+      "area": "QuartzCore/AnimationObjects",
+      "compileProbe": "QuartzCore/AnimationObjects/compile_type_CATransition"
+    },
+    {
+      "name": "CATransition.filter",
+      "kind": "property",
+      "declaration": "var filter: Any? { get set }",
+      "availability": {
+        "iOS": null,
+        "iPadOS": null,
+        "macCatalyst": "13.1",
+        "macOS": "10.5",
+        "tvOS": null,
+        "visionOS": null
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/quartzcore/catransition/filter",
+      "area": "QuartzCore/AnimationObjects"
+    },
+    {
+      "name": "CAFrameRateRange",
+      "kind": "struct",
+      "declaration": "struct CAFrameRateRange",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/quartzcore/caframeraterange",
+      "area": "QuartzCore/AnimationObjects",
+      "compileProbe": "QuartzCore/AnimationObjects/compile_type_CAFrameRateRange",
+      "membersTranscribed": true
+    },
+    {
+      "name": "CAFrameRateRange:BitwiseCopyable",
+      "kind": "conformance",
+      "declaration": "extension CAFrameRateRange : BitwiseCopyable",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/quartzcore/caframeraterange",
+      "area": "QuartzCore/AnimationObjects",
+      "compileProbe": "QuartzCore/AnimationObjects/compile_type_CAFrameRateRange"
+    },
+    {
+      "name": "CAFrameRateRange:Equatable",
+      "kind": "conformance",
+      "declaration": "extension CAFrameRateRange : Equatable",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/quartzcore/caframeraterange",
+      "area": "QuartzCore/AnimationObjects",
+      "compileProbe": "QuartzCore/AnimationObjects/compile_type_CAFrameRateRange"
+    },
+    {
+      "name": "CAFrameRateRange:Sendable",
+      "kind": "conformance",
+      "declaration": "extension CAFrameRateRange : Sendable",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/quartzcore/caframeraterange",
+      "area": "QuartzCore/AnimationObjects",
+      "compileProbe": "QuartzCore/AnimationObjects/compile_type_CAFrameRateRange"
+    },
+    {
+      "name": "CAFrameRateRange.init()",
+      "kind": "init",
+      "declaration": "init()",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/quartzcore/caframeraterange/init()",
+      "area": "QuartzCore/AnimationObjects",
+      "compileProbe": "QuartzCore/AnimationObjects/compile_type_CAFrameRateRange"
+    },
+    {
+      "name": "CAFrameRateRange.init(minimum:maximum:preferred:)",
+      "kind": "init",
+      "declaration": "init(minimum: Float, maximum: Float, preferred: Float? = nil)",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/quartzcore/caframeraterange/init(minimum:maximum:preferred:)",
+      "area": "QuartzCore/AnimationObjects",
+      "compileProbe": "QuartzCore/AnimationObjects/compile_type_CAFrameRateRange"
+    },
+    {
+      "name": "CAFrameRateRange.minimum",
+      "kind": "property",
+      "declaration": "var minimum: Float",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/quartzcore/caframeraterange/minimum",
+      "area": "QuartzCore/AnimationObjects",
+      "compileProbe": "QuartzCore/AnimationObjects/compile_type_CAFrameRateRange"
+    },
+    {
+      "name": "CAFrameRateRange.maximum",
+      "kind": "property",
+      "declaration": "var maximum: Float",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/quartzcore/caframeraterange/maximum",
+      "area": "QuartzCore/AnimationObjects",
+      "compileProbe": "QuartzCore/AnimationObjects/compile_type_CAFrameRateRange"
+    },
+    {
+      "name": "CAFrameRateRange.preferred",
+      "kind": "property",
+      "declaration": "var preferred: Float? { get set }",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/quartzcore/caframeraterange/preferred-7l3ki",
+      "area": "QuartzCore/AnimationObjects",
+      "compileProbe": "QuartzCore/AnimationObjects/compile_type_CAFrameRateRange"
+    },
+    {
+      "name": "CAFrameRateRange.default",
+      "kind": "property",
+      "declaration": "static let `default`: CAFrameRateRange",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/quartzcore/caframeraterange/default",
+      "area": "QuartzCore/AnimationObjects",
+      "compileProbe": "QuartzCore/AnimationObjects/compile_type_CAFrameRateRange"
     }
   ]
 }
