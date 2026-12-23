@@ -59,12 +59,19 @@ func probe_CoreText_FontMetrics_empty_glyph_units_liberation_bold(_ r: Recorder)
         let characters: [(String, UniChar)] = [
             ("space", 0x0020),
             ("noBreakSpace", 0x00A0),
+            ("narrowNoBreakSpace", 0x202F),
         ]
         for (label, character) in characters {
             let units = [character]
             var glyphs: [CGGlyph] = [0xFFFF]
             r.record(label + ".found", CTFontGetGlyphsForCharacters(font, units, &glyphs, 1))
             r.record(label + ".glyph", glyphs[0])
+            for (name, orientation) in [("default", CTFontOrientation.default), ("vertical", CTFontOrientation.vertical)] {
+                var advance = [CGSize(width: -7, height: -7)]
+                let sum = CTFontGetAdvancesForGlyphs(font, orientation, glyphs, &advance, 1)
+                r.record(label + "." + name + "Advance.sum", sum)
+                r.record(label + "." + name + "Advance.each", advance)
+            }
             rects(font, glyphs, label + ".default", .default)
             rects(font, glyphs, label + ".vertical", .vertical)
         }
