@@ -757,9 +757,18 @@ UIApplicationMain(CommandLine.argc, CommandLine.unsafeArgv, nil, NSStringFromCla
                 own = [node["accessibility"]["traits"]] if node.get("accessibility", {}).get("label") == label else []
                 return own + [traits for child in node["children"] for traits in labeled(child, label)]
 
+            def fields(node):
+                entry = node.get("accessibility", {})
+                own = [(entry["value"], entry["traits"], entry["frame"] == node["rootFrame"])] \
+                    if entry.get("traits", 0) & 1024 else []
+                return own + [field for child in node["children"] for field in fields(child)]
+
             try:
                 self.assertEqual(state(), "search-state:false||Apple,Apricot,Cherry")
-                self.assertEqual(labeled(command("tree"), "Search"), [64])
+                launched = command("tree")
+                # The field's entry, then the prompt's label (AccessibilityBasics memo, "Search fields").
+                self.assertEqual(labeled(launched, "Search"), [263168, 64])
+                self.assertEqual(fields(launched), [("Search", 263168, True)])
                 command("tap", "type=NavigationSearchFieldContent")
                 focused = state()
                 command("type", "ap")
@@ -767,7 +776,8 @@ UIApplicationMain(CommandLine.argc, CommandLine.unsafeArgv, nil, NSStringFromCla
                 self.assertEqual(state(), "search-state:true|ap|Apple,Apricot")
                 searching = command("tree")
                 self.assertEqual(labeled(searching, "ap"), [])
-                self.assertEqual(labeled(searching, "Search"), [])
+                self.assertEqual(labeled(searching, "Search"), [2360320])
+                self.assertEqual(fields(searching), [("ap", 2360320, True)])
                 command("tap", "type=DismissTarget")
                 self.assertEqual(state(), "search-state:false||Apple,Apricot,Cherry")
                 self.assertIn("search-field:ap|true", log.read_text().splitlines())
@@ -1267,6 +1277,19 @@ final class Delegate: UIResponder, UIApplicationDelegate {
         }
         let titles = titleLabels(bar)
         precondition(titles.count == 1 && titles[0].text == "Library")
+        let search = UISearchTextField(frame: CGRect(x: 20, y: 500, width: 200, height: 36))
+        controller.view.addSubview(search)
+        precondition(search.isAccessibilityElement && search.accessibilityLabel == "Search")
+        precondition(search.accessibilityValue == nil && search.accessibilityTraits.rawValue == 263168)
+        precondition(search.accessibilityFrame == search.frame)
+        search.placeholder = "Fruit"
+        precondition(search.accessibilityValue == "Fruit")
+        search.text = "fig"
+        precondition(search.accessibilityValue == "fig" && search.accessibilityTraits.rawValue == 263168)
+        precondition(search.becomeFirstResponder() && search.accessibilityTraits.rawValue == 2360320)
+        precondition(search.resignFirstResponder() && search.accessibilityTraits.rawValue == 263168)
+        search.text = ""
+        precondition(search.accessibilityValue == "Fruit")
         precondition(!plain.isAccessibilityElement && plain.accessibilityTraits == .none)
         precondition(plain.accessibilityLabel == nil && plain.accessibilityValue == nil)
         precondition(plain.accessibilityFrame == CGRect(x: 20, y: 150, width: 100, height: 50))

@@ -136,3 +136,9 @@ the recorded entries.
 - The inline SwiftUI titles: `0/0/0/0/0/1/3/0/0/0/0/0/0` at launch holds "Countries", traits 65536;
   `0/0/0/0/0/1/2/0/0/0/0/0/0` at country, flag, close and `1/1/1/0/0/0/0/1/2/0/0/0/0/0/0` at flag hold "Canada",
   traits 65536.
+
+## Text fields
+
+- A plain `UITextField` has no entry under a session. `Tests/KeyboardSafeAreaApp` records one (nil label, the
+  placeholder "Name" as value, traits 262144, 2359296 while focused). Only `UISearchTextField` answers it (memo D3).
+- What D3 leaves to the recordings the memo lists under "Not probed".

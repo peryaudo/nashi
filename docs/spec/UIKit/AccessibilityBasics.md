@@ -196,6 +196,21 @@ The `UISlider` a SwiftUI `Slider` hosts is no element: [tree] holds no entry on 
 `1/1/1/0/0/3/0` in the flag step, while the switches beside it carry one. That slider is 10 points wide under a
 transparent wrapper; no recording separates those conditions from the hosting.
 
+**Search fields.** The accessibility entry of a search field in the recorded trees of
+`apps/clean-architecture-swiftui` (prompt "Search"), on the text field's own node with the field's frame:
+
+| State | Label | Value | Traits |
+|---|---|---|---|
+| empty, not editing ([launch] step) | "Search" | the placeholder "Search" | 263168 |
+| editing with text ([search] and [back] steps) | "Search" | the text "Canada" | 2360320 |
+
+263168 is `searchField` (1024) with bit 18, which no public constant names; 2360320 adds bit 21. The text field of
+`Tests/KeyboardSafeAreaApp` reads bit 18 at rest and bits 18 and 21 while focused, with its placeholder as value,
+so bit 21 goes with editing and not with text.
+
+**D3.** Under a session a `UISearchTextField` is an element with label "Search", the text as value, or the
+placeholder while the text is empty, bit 18 and `searchField`, and bit 21 while it is first responder.
+
 ## Not probed
 
 Under an accessibility client, each of these needs another standalone recording of the five properties:
@@ -206,7 +221,10 @@ Under an accessibility client, each of these needs another standalone recording 
 - A SwiftUI `Slider` of an ordinary width, visible: the runner's tree and the app's read of its `UISlider`.
 - The title label inside a back button, and the status label of a hosted refresh control. No recording holds either;
   Nashi reads them as any other label.
-- A `UIControl` or `UIButton` other than the switch and slider, a text field, a search bar, a refresh control and a
+- A search field whose placeholder is not "Search": record its label and value, empty and with text. Nashi keeps the
+  label "Search". A search field with neither text nor placeholder, where Nashi reads a nil value; one with text
+  that is not editing; a disabled one.
+- A `UIControl` or `UIButton` other than the switch and slider, a plain text field, a search bar, a refresh control and a
   segmented control. The documentation makes controls elements by default [e.isElement]; [tree] shows the segmented
   control is not one. Nashi reads the defaults apart from the frame.
 - A disabled switch, slider or label; an image view with an image; a hidden or detached view; a transformed view or

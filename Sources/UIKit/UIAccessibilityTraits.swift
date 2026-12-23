@@ -26,3 +26,9 @@
     public static var startsMediaSession: UIAccessibilityTraits { Self(rawValue: 2048) }
     public static var supportsZoom: UIAccessibilityTraits { Self(rawValue: 70368744177664) }
 }
+
+// Bits no public constant names, read off the oracle's text fields (memo, "Search fields").
+extension UIAccessibilityTraits {
+    static var nashiTextEntry: Self { Self(rawValue: 1 << 18) }
+    static var nashiEditing: Self { Self(rawValue: 1 << 21) }
+}

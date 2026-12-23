@@ -104,6 +104,14 @@ open class UISearchBar: UIView {
 @MainActor
 @objc(UISearchTextField)
 open class UISearchTextField: UITextField {
+    // docs/spec/UIKit/AccessibilityBasics.md, "Search fields".
+    internal override var accessibilityDefaults: AccessibilityDefaults {
+        let entered = text ?? ""
+        var traits: UIAccessibilityTraits = [.searchField, .nashiTextEntry]
+        if isFirstResponder { traits.insert(.nashiEditing) }
+        return AccessibilityDefaults(isElement: true, label: "Search",
+                                     value: entered.isEmpty ? placeholder : entered, traits: traits)
+    }
     open var allowsDeletingTokens: Bool {
         get { nashiUnimplemented("UISearchTextField.allowsDeletingTokens") }
         set { nashiUnimplemented("UISearchTextField.allowsDeletingTokens") }
