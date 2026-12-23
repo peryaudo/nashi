@@ -66,8 +66,8 @@ judge allows. Components (0.2, 0.4, 0.6) to sRGB:
 | `genericRGBLinear` | [0.479634, 0.666693, 0.798431] | [0.479110, 0.667160, 0.798325] |
 
 Of these probes only `icc_color_roundtrip_xyz` passes; the other rows are behind a trap above.
-`Sources/UIKit/Tests/ColorConversionTests.swift` checks every row but the last against the recorded
-values.
+`Sources/UIKit/Tests/ColorConversionTests.swift` checks these members against values it computes
+from the published colorimetry, not against these rows.
 
 ## Wide-space conversions not verified against the oracle (open)
 
