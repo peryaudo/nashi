@@ -86,9 +86,59 @@
       "key": "pair.colored.position",
       "kind": "geometry",
       "value": [100.625, 30.0]
+    },
+    {
+      "key": "markPlain.origin",
+      "kind": "geometry",
+      "value": [19.0, 9.0]
+    },
+    {
+      "key": "markPlain.inkRatio",
+      "kind": "geometry",
+      "value": 1.0
+    },
+    {
+      "key": "markStretched.origin",
+      "kind": "geometry",
+      "value": [38.0, 14.0]
+    },
+    {
+      "key": "markStretched.inkRatio",
+      "kind": "geometry",
+      "value": 1.0
+    },
+    {
+      "key": "markSheared.origin",
+      "kind": "geometry",
+      "value": [38.0, 9.0]
+    },
+    {
+      "key": "markSheared.inkRatio",
+      "kind": "geometry",
+      "value": 1.0
+    },
+    {
+      "key": "markBacksheared.origin",
+      "kind": "geometry",
+      "value": [9.0, 9.0]
+    },
+    {
+      "key": "markBacksheared.inkRatio",
+      "kind": "geometry",
+      "value": 1.0
+    },
+    {
+      "key": "markTurned.origin",
+      "kind": "geometry",
+      "value": [3.0, 13.0]
+    },
+    {
+      "key": "markTurned.inkRatio",
+      "kind": "geometry",
+      "value": 1.0
     }
   ],
   "schema": 1,
   "screenshots": [],
-  "source_sha256": "019bfd7ed2401a6098a2000780e8b63d1d8cbe0ba0db6f3cdb5528a32f873c31"
+  "source_sha256": "10f59ee573064cd5bb95e87f4edd669dc782cfc4cafaa8a072af2ce6873e4a58"
 }
