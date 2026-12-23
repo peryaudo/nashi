@@ -54,4 +54,18 @@ func probe_UIKit_UIFontDescriptor_preferred_descriptor_against_font(_ r: Recorde
         let font = UIFont.preferredFont(forTextStyle: style)
         r.record(label, [descriptor == font.fontDescriptor, UIFont(descriptor: descriptor, size: 0) == font])
     }
+    // A style given by the caller; the headline one is asked by preferred_descriptor_nil_traits_unknown.
+    for (label, style) in styles where style != .headline {
+        let sizes: [(String, [UIFontDescriptor.AttributeName: Any])] = [("Alone", [:]), ("Sized", [.size: 31])]
+        for (suffix, sized) in sizes {
+            var given = sized
+            given[.textStyle] = style
+            let descriptor = UIFontDescriptor(fontAttributes: given)
+            let font = UIFont(descriptor: descriptor, size: 0)
+            r.record(label + "Given" + suffix, [Double(descriptor.pointSize), Double(descriptor.symbolicTraits.rawValue),
+                                               Double(font.pointSize)])
+            r.record(label + "Given" + suffix + "Equals",
+                     font == UIFont.preferredFont(forTextStyle: style).withSize(font.pointSize))
+        }
+    }
 }

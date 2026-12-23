@@ -200,6 +200,9 @@ Fonts (P19-P22)
   regular then bold, ignores case, and is empty for a PostScript, empty or unknown name. After unregistering it
   still lists both faces (`names_*`).
 
+Also asked and not yet answered: a text style given to `init(fontAttributes:)` for the twelve styles other than
+headline, alone and with a size (`preferred_descriptor_against_font`).
+
 ## Ended the process
 
 Both are on a descriptor made with `init(fontAttributes:)` of a family and a traits dictionary whose `weight` is a
@@ -246,9 +249,8 @@ Not statements about Apple.
 - A face without a family: which font it names depends on the fonts installed on the simulator.
   `variant_face_on_name` records it, and `variant_face_on_family` asks the descriptor's keys and `pointSize` alone.
 - A weight trait with `withDesign`.
-- A user-given text style other than headline, its raw name beside family or traits, and the made font at the style's
-  own default size: `pointSize`, traits and equality with `preferredFont(forTextStyle:).withSize(_:)` for each style
-  would settle them.
+- A user-given text style other than headline as its raw string or beside a name, family or traits:
+  `preferred_descriptor_against_font` asks each style typed, alone and with a size.
 - The line height of text that a cascade list serves, and a listed descriptor at another size than the font.
 - A cascade list with a character neither face has: the width itself, which would come from the simulator's installed
   fonts; only its equality with the width without the list is asked.
