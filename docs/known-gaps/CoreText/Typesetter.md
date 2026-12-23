@@ -19,4 +19,4 @@ https://developer.apple.com/documentation/coretext on 2026-12-23.
   typesetter says what its offset changes.
 - **Unobserved inputs that trap**: a NaN width of a suggested break; a break of a rotated or sheared font; positions
   on and drawing of a line whose range cuts a surrogate pair; a frame path without finite bounds or with more than
-  100,000 rows of lines; a row of a frame that crosses five or more edges, an odd number.
+  100,000 rows of lines.

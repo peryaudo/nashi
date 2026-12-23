@@ -166,7 +166,10 @@ Frames in other paths
   `CTLine` [shape_two_rects_stacked, shape_two_rects_abreast].
 - A closed rectangle beside a triangle whose third side is not drawn: each row fills the rectangle and, as a
   stretch of its own, from the rectangle's right side to the triangle's slanted side. So an open subpath is not
-  closed, and where a row then crosses three edges, both neighbouring pairs fill [shape_two_rects_abreast].
+  closed. The same holds mirrored, with the triangle on the left. With two closed rectangles beside the triangle,
+  a row fills both rectangles and, from the second one's right side, the stretch to the triangle's slanted side, not
+  the gap between the rectangles: edges pair from the left, and the one left over also pairs with the edge before it
+  [shape_two_rects_abreast].
 - U33, U34. The fill is even-odd whatever the directions: holes and overlaps stay empty. Slanted sides follow
   U29 [shape_hole_in_rect, shape_squashed_donut, shape_overlapping_rects, shape_parallelogram_and_rotated].
 - U35. The empty path, a segment and a 100 by 10 rectangle give no line. A rectangle of width 0 and height 100
@@ -174,13 +177,6 @@ Frames in other paths
 - U36. What follows a hard break starts on the next row [shape_hard_breaks_around_hole].
 - U37. Ranges and origins read as for a rectangle, and a frame from the visible end continues the text
   [shape_continuation_frame].
-
-## Asked again
-
-Cases added after the answers above; the oracle has not answered them.
-
-- A row that crosses an odd number of edges: the open triangle left of the closed rectangle, and two closed
-  rectangles beside one open triangle (five edges) [shape_two_rects_abreast].
 
 ## Not probed
 

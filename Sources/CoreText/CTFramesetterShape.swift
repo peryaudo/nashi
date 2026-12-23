@@ -1,7 +1,6 @@
 // SPDX-License-Identifier: Apache-2.0
 
 import CoreGraphics
-internal import NashiRuntime
 
 /// The room a path leaves for lines (docs/spec/CoreText/Typesetter.md, frames in other paths).
 internal struct PathShape {
@@ -54,20 +53,17 @@ internal struct PathShape {
     }
 
     /// The stretches of x, from left to right, that lie inside the path at every height from
-    /// `bottom` to `top`. They fill by the even-odd rule; where an open subpath leaves an odd
-    /// number of edges, the pairs counted from either end are filled.
-    func spans(from bottom: CGFloat, to top: CGFloat, member: String)
-        -> [(minX: CGFloat, maxX: CGFloat)] {
+    /// `bottom` to `top`. They fill by the even-odd rule; an edge that an open subpath leaves
+    /// without a partner makes a stretch of its own with the edge before it.
+    func spans(from bottom: CGFloat, to top: CGFloat) -> [(minX: CGFloat, maxX: CGFloat)] {
         let cuts = [bottom] + turns.filter { $0 > bottom && $0 < top } + [top]
         var result: [(minX: CGFloat, maxX: CGFloat)]?
         for (low, high) in zip(cuts, cuts.dropFirst()) {
             let middle = (low + high) / 2
             let crossed = edges.filter { min($0.a.y, $0.b.y) < middle && max($0.a.y, $0.b.y) > middle }
                 .sorted { Self.x($0, middle) < Self.x($1, middle) }
-            // Only one edge and three are observed.
-            let odd = crossed.count % 2 != 0
-            guard !odd || crossed.count <= 3 else { nashiUnimplemented(member) }
-            let starts = odd && crossed.count == 3 ? [0, 1] : Array(stride(from: 0, to: crossed.count - 1, by: 2))
+            var starts = Array(stride(from: 0, to: crossed.count - 1, by: 2))
+            if crossed.count % 2 != 0 && crossed.count > 1 { starts.append(crossed.count - 2) }
             let slab = starts.map { index in
                 (minX: max(Self.x(crossed[index], low), Self.x(crossed[index], high)),
                  maxX: min(Self.x(crossed[index + 1], low), Self.x(crossed[index + 1], high)))
