@@ -1,0 +1,26 @@
+{
+ "result": 1,
+ "ok": true,
+ "exit": 0,
+ "source_sha256": "aa8269d28b70ff234bd2dfee2ce0afc7a2e1e546fa340cf2374351cdf68ffdf6",
+ "oracle_env_sha256": "549b181107a6e0b776acf2bdf61b64b39a1ec3e628b39c5e1d201efaa4bcfcd4",
+ "lines": [
+  "delegate init app=2 scenes=0 scene=none",
+  "applicationDidFinishLaunching app=1 scenes=1 scene=1",
+  "notification didFinishLaunching application=true userInfo=false app=1 scenes=1 scene=1",
+  "applicationDidBecomeActive app=0 scenes=1 scene=0",
+  "first task rawValue=3",
+  "notification didBecomeActive application=true userInfo=false app=0 scenes=1 scene=0",
+  "opening Settings app=0 scenes=1 scene=0",
+  "open returned app=0 scenes=1 scene=0",
+  "applicationWillResignActive app=0 scenes=1 scene=1",
+  "notification willResignActive application=true userInfo=false app=0 scenes=1 scene=1",
+  "opened true app=1 scenes=1 scene=1",
+  "applicationDidEnterBackground app=2 scenes=1 scene=2",
+  "task invalid=false finite=true greatest=true",
+  "notification didEnterBackground application=true userInfo=false app=2 scenes=1 scene=2",
+  "end app=2 scenes=1 scene=2"
+ ],
+ "id": "001798060776481-df89749c",
+ "kind": "app-launch"
+}
