@@ -1,3 +1,5 @@
 Foundation/URLResponse/plain_secure_coding_fixture_capture oracle: 3 runs did not agree
 SwiftUI/SystemFont/search_transition_clear_ch_row_lifecycle oracle: 3 runs did not agree
 SwiftUI/SystemFont/lone_text_button_points oracle: 3 runs did not agree
+SwiftUI/List/searchable_second_scroll_content oracle: 3 runs did not agree
+SwiftUI/List/searchable_second_scroll_frame oracle: 3 runs did not agree

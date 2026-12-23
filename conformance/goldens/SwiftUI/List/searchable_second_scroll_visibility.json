@@ -1,0 +1,18 @@
+{
+  "probe": "SwiftUI/List/searchable_second_scroll_visibility",
+  "records": [
+    {
+      "key": "presentedOther0IsHidden",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "presentedOther0Alpha",
+      "kind": "geometry",
+      "value": 1.0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "0d15d91f8bad5a094c4e5f5c824a94e9ca6c2ae879750961570c48347526603a"
+}

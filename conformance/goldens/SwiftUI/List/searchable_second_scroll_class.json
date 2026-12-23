@@ -1,0 +1,18 @@
+{
+  "probe": "SwiftUI/List/searchable_second_scroll_class",
+  "records": [
+    {
+      "key": "presentedOther0Class",
+      "kind": "value",
+      "value": "<private>"
+    },
+    {
+      "key": "presentedOther0SuperviewClass",
+      "kind": "value",
+      "value": "<private>"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "9a4678fe15ca260ec2299065952d83c0c95af975c0292d2a1b9b5d581023af77"
+}
