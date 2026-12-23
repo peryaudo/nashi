@@ -80,11 +80,11 @@ public final class CGContext: Hashable {
     let pixelWidth: Int
     let pixelHeight: Int
     private(set) var storedBitsPerComponent: Int
-    private var storedBitsPerPixel: Int
+    private(set) var storedBitsPerPixel: Int
     private var storedBytesPerRow: Int
     private(set) var storedColorSpace: CGColorSpace?
     private var storedBitmapInfo: CGBitmapInfo
-    private var storedAlphaInfo: CGImageAlphaInfo
+    private(set) var storedAlphaInfo: CGImageAlphaInfo
     // A renderer context that picks its image format from what is drawn
     // (UIGraphicsImageRenderer memo U30). It reports no bitmap.
     private(set) var deferred = false
@@ -93,21 +93,24 @@ public final class CGContext: Hashable {
     package var hasOwnedBaseSpace = false
     // The context a view draws in reports no size (UIKit/DrawRect Q22).
     private var hidesSize = false
+    // A layer's context draws as a bitmap context does and reports no bitmap (LayersAndConsumers U3).
+    private var backsLayer = false
+    private var reportsNoBitmap: Bool { deferred || backsLayer }
     fileprivate func beginViewDrawing() {
         hidesSize = true
         painted = false
     }
     fileprivate var drewSinceViewDrawingBegan: Bool { painted }
-    public var width: Int { deferred || hidesSize ? 0 : pixelWidth }
-    public var height: Int { deferred || hidesSize ? 0 : pixelHeight }
-    public var bitsPerComponent: Int { deferred ? 0 : storedBitsPerComponent }
-    public var bitsPerPixel: Int { deferred || hidesSize ? 0 : storedBitsPerPixel }
-    public var bytesPerRow: Int { deferred ? 0 : storedBytesPerRow }
+    public var width: Int { reportsNoBitmap || hidesSize ? 0 : pixelWidth }
+    public var height: Int { reportsNoBitmap || hidesSize ? 0 : pixelHeight }
+    public var bitsPerComponent: Int { reportsNoBitmap ? 0 : storedBitsPerComponent }
+    public var bitsPerPixel: Int { reportsNoBitmap || hidesSize ? 0 : storedBitsPerPixel }
+    public var bytesPerRow: Int { reportsNoBitmap ? 0 : storedBytesPerRow }
     /// The context was made without a color space; `storedColorSpace` is what it draws in.
     var spaceless = false
-    public var colorSpace: CGColorSpace? { deferred || spaceless ? nil : storedColorSpace }
-    public var bitmapInfo: CGBitmapInfo { deferred ? [] : storedBitmapInfo }
-    public var alphaInfo: CGImageAlphaInfo { deferred ? .none : storedAlphaInfo }
+    public var colorSpace: CGColorSpace? { reportsNoBitmap || spaceless ? nil : storedColorSpace }
+    public var bitmapInfo: CGBitmapInfo { reportsNoBitmap ? [] : storedBitmapInfo }
+    public var alphaInfo: CGImageAlphaInfo { reportsNoBitmap ? .none : storedAlphaInfo }
     public init?(data: UnsafeMutableRawPointer?, width: Int, height: Int,
                  bitsPerComponent: Int, bytesPerRow: Int, space: CGColorSpace,
                  bitmapInfo: UInt32) {
@@ -189,6 +192,21 @@ public final class CGContext: Hashable {
             | CGBitmapInfo.floatComponents.rawValue | CGBitmapInfo.byteOrder16Little.rawValue)
     }
 
+    // The context of a layer made from this one, with one pixel for each point of its size.
+    func layerContext(width: Int, height: Int) -> CGContext? {
+        // How a layer follows the scale of a context that UIKit or a layer made is not observed.
+        guard !hasOwnedBaseSpace, storedBitsPerComponent == 8,
+              let space = storedColorSpace else {
+            nashiUnimplemented("CGLayer.init(_:size:auxiliaryInfo:)")
+        }
+        let alpha = storedAlphaInfo == .alphaOnly ? CGImageAlphaInfo.alphaOnly : .premultipliedLast
+        let context = CGContext(data: nil, width: width, height: height, bitsPerComponent: 8, bytesPerRow: 0,
+                                space: space, bitmapInfo: alpha.rawValue)
+        context?.backsLayer = true
+        context?.spaceless = spaceless
+        return context
+    }
+
     // Whether fill colors keep components outside the unit range.
     private var keepsExtendedColors: Bool { deferred || storedBitsPerComponent > 8 }
 
@@ -206,7 +224,7 @@ public final class CGContext: Hashable {
     public static func == (lhs: CGContext, rhs: CGContext) -> Bool { lhs === rhs }
     public func hash(into hasher: inout Hasher) { hasher.combine(ObjectIdentifier(self)) }
 
-    public var data: UnsafeMutableRawPointer? { storage }
+    public var data: UnsafeMutableRawPointer? { backsLayer ? nil : storage }
     public var ctm: CGAffineTransform { state.transform }
     // The device space of a bitmap has its origin at the top left (memo U11, U13
     // and U30 of UIGraphicsImageRenderer).
@@ -351,10 +369,13 @@ public final class CGContext: Hashable {
 
     // A gray bitmap with an alpha byte, skipped or not, and its layers have their
     // own result under the nonseparable modes.
-    func composesGrayAlpha(_ mode: BlendOperation) -> Bool { mode.isNonseparable && bitsPerPixel == 16 }
+    func composesGrayAlpha(_ mode: BlendOperation) -> Bool { mode.isNonseparable && storedBitsPerPixel == 16 }
 
     // A gray bitmap and its layers composite in their own byte arithmetic.
-    var drawsGray: Bool { alphaInfo != .alphaOnly && colorSpace?.model == .monochrome && bitsPerComponent == 8 }
+    var drawsGray: Bool {
+        !spaceless && storedAlphaInfo != .alphaOnly && storedColorSpace?.model == .monochrome
+            && storedBitsPerComponent == 8
+    }
 
     var drawingSkipsAlpha: Bool { drawingAlphaInfo == .noneSkipLast || drawingAlphaInfo == .noneSkipFirst }
 
@@ -487,7 +508,7 @@ public final class CGContext: Hashable {
             let source = BlendPixel(byte(paint.red), byte(paint.green), byte(paint.blue), byte(1))
             let channels = drawingChannels
             // The wrapped bytes are those of a fill that covers some pixel in part.
-            let wraps = mode.wrapsGrayAlphaFill && drawsGray && alphaInfo == .premultipliedLast &&
+            let wraps = mode.wrapsGrayAlphaFill && drawsGray && storedAlphaInfo == .premultipliedLast &&
                 coverage.indices.contains {
                     let amount = Self.coverageProduct(coverage[$0], state.clip?[$0] ?? 255)
                     return amount != 0 && amount != 255
@@ -499,7 +520,7 @@ public final class CGContext: Hashable {
                     guard amount != 0 else { continue }
                     composite(at: row * drawingStride + x * drawingPixelBytes, channels: channels,
                               skippedByte: skips ? mode.compositesSkippedByte : nil) {
-                        if alphaInfo == .alphaOnly {
+                        if storedAlphaInfo == .alphaOnly {
                             var result = $0
                             result.w = mode.compositeAlphaOnly(source: source.w, destination: $0.w,
                                                                coverage: Double(amount) / 255)
@@ -514,7 +535,7 @@ public final class CGContext: Hashable {
                                 return mode.compositeWrappedGrayFill(source: source, destination: $0, coverage: amount)
                             }
                             return mode.compositeGray(source: source, destination: $0, coverage: amount,
-                                                      hasAlphaByte: bitsPerPixel == 16)
+                                                      hasAlphaByte: storedBitsPerPixel == 16)
                         }
                         return mode.composite(source: source, destination: $0, coverage: Double(amount) / 255, levels: 255)
                     }
@@ -811,7 +832,7 @@ public final class CGContext: Hashable {
                     for channel in 0..<4 { group[channel] = Double(scaled(channel)) / 255 }
                     if skips && group.w == 0 && mode.leavesSkippedByte(underTransparentGroupOnGray: gray) { continue }
                     composite(at: target, channels: channels, skippedByte: skippedByte) {
-                        if alphaInfo == .alphaOnly {
+                        if storedAlphaInfo == .alphaOnly {
                             var result = $0
                             result.w = mode.endAlphaOnlyLayer(layer: Double(source[offset + 3]) / 255,
                                                               destination: $0.w, globalAlpha: Double(state.alpha))
@@ -822,7 +843,7 @@ public final class CGContext: Hashable {
                         }
                         if drawsGray && !mode.isNonseparable {
                             return mode.compositeGray(clippedSource: group, destination: $0, coverage: coverage,
-                                                      hasAlphaByte: bitsPerPixel == 16)
+                                                      hasAlphaByte: storedBitsPerPixel == 16)
                         }
                         return mode.composite(clippedSource: group, destination: $0,
                                        coverage: Double(coverage) / 255, levels: 255)
@@ -1558,6 +1579,10 @@ public struct CGBitmapInfo: OptionSet, Sendable, BitwiseCopyable,
 
 public extension CGContext {
     func makeImage() -> CGImage? {
+        backsLayer ? nil : bitmapImage()
+    }
+
+    internal func bitmapImage() -> CGImage? {
         if deferred && !painted { return blankImage() }
         // The image of a 32-bit floating-point bitmap is not determined.
         guard storedBitsPerComponent != 32 else { nashiUnimplemented("CGContext.makeImage()") }

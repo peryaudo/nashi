@@ -96,70 +96,80 @@ types), `compile_CGDataConsumer_init_data` (imports `Foundation`),
 `compile_CGContentToneMappingInfo_<Type>`. A probe names every member of its group with full types
 and calls nothing. The tone mapping ones need an availability condition (iOS 18.0 and 26.0).
 
-## Unspecified: confirm with a probe
+## Oracle answers
 
-Writes are observed through an image destination on the consumer, pixels through a bitmap context.
+Probe names are under `CoreGraphics/LayersAndConsumers`. The questions were numbered U1 to U24.
 
 Layers:
 
-- U1. `init` for a size of zero width or height, a negative size, and a fractional size such as
-  10.5 × 3.25: nil or a layer, and what `size` then gives.
-- U2. `size` against the requested size when the source context has a CTM scaled by 2, or was
-  translated: unchanged, or scaled.
-- U3. The layer context's `width`, `height`, `bytesPerRow`, `bitsPerComponent`, `bitmapInfo`,
-  `colorSpace` and `data` for a source that is RGBA 8-bit, gray, alpha-only, or a larger bitmap;
-  with a fractional size, whether the pixel dimensions round up, down or to nearest.
-- U4. The layer context's `ctm` for a source with identity, scaled, translated and rotated CTMs:
-  whether the source's scale raises the layer's pixel count, and whether translation or rotation
-  carry over.
-- U5. Whether fill color, alpha, blend mode, line width, antialiasing, interpolation quality, shadow
-  and clip set on the source before `init` show in the new layer context, or it starts with defaults.
-- U6. Contents of a new layer: all transparent, and for a gray source without alpha, black, white or
-  transparent when drawn over a colored destination.
-- U7. Whether `context` answers the same object on each read, and whether it is nil in any case.
-- U8. `draw(_:at:)` and `draw(_:in:)`: which layer corner lands on the point in unflipped and flipped
-  destinations; a fractional point (snapped or resampled); resampling at scale factors 2, 0.5 and
-  1.5, with `interpolationQuality` none and default, in the pixels next to a hard edge, beside the
-  same content drawn as the image of the layer context.
-- U9. A rectangle with negative width or height (mirrored or standardized) and with zero width.
-- U10. Whether the destination's alpha, blend mode, shadow, clip, rotation and fill color apply to a
-  drawn layer, and whether the layer composites as one (a shadow of the whole, not of each shape).
-- U11. Tiling by repeated `draw(_:at:)` at offsets of the layer's size: seams at integral and
-  fractional offsets. Drawing the layer again after its context changed: old or new contents.
-  Drawing a layer into its own context.
-- U12. A layer drawn into a context other than its source, with another color space or CTM scale.
+- U1. A side of zero or a negative one gives nil; a fraction rounds up, and `size` gives the rounded
+  sides (`size_degenerate`, `context_pixel_rounding`: 0.25 × 0.75 gives 1 × 1).
+- U2. `size` is what was asked whatever the source's CTM (`size_source_ctm`).
+- U3, U4. The layer context reports no bitmap: every dimension and the bitmap and alpha information
+  are zero, the color space and `data` are nil, and `makeImage()` is nil, for RGB, gray and
+  alpha-only sources (`context_format_rgba`, `context_format_gray_alpha`, `context_pixel_rounding`,
+  `scale_double`). Its CTM is the identity whatever the source's (`ctm_scaled_source`,
+  `ctm_rotated_translated_source`).
+- U5. It starts with default fill color, alpha, blend mode, line width, shadow and clip
+  (`state_fill_inheritance`, `state_clip_shadow_stroke`).
+- U6. A new layer is transparent, for an RGB and for a gray source (`new_layer_contents`).
+- U7. `context` is not nil, is one object and is not the source (`context_identity`).
+- U8. The layer's lower left corner lands on the point in an unflipped destination, and the picture
+  is flipped with a flipped one (`draw_at_unflipped`, `draw_at_flipped`). Drawing gives the pixels
+  of drawing the same content as an image (`draw_at_fractional`, `scale_double`,
+  `scale_one_and_half`), except at a reduction with the default quality, where the layer's edge
+  stays hard while the image is filtered (`scale_half`).
+- U9. A negative side is standardized, not mirrored; a zero width draws nothing
+  (`draw_in_degenerate_rect`).
+- U10. The destination's alpha, blend mode, clip, rotation and shadow apply to the layer as one
+  picture (`destination_alpha_blend`, `destination_clip_rotation`, `destination_shadow`).
+- U11. Offsets tile as images do; a layer drawn again shows its new content; drawing a layer into its
+  own context copies the content it had (`tiling_offsets`, `redraw_after_change`,
+  `draw_into_own_context`).
+- U12. A layer is drawn into a gray destination and one with a scaled CTM (`other_destination`).
 
 Consumers:
 
-- U13. `init(data:)` on data that already holds bytes: after a finalized destination, appended after
-  them or replacing them; two consumers or two destinations on one data.
-- U14. When bytes arrive: whether data length or `putBytes` calls grow at `AddImage`, or only at
-  `Finalize`; whether the bytes equal those of `CGImageDestinationCreateWithData` for the same image.
-- U15. `init(url:)`: a non-file URL, a path in a missing directory, an existing file (nil, truncated
-  at creation, or replaced at finalize), and whether a file exists when nothing was written.
-- U16. `init(info:cbks:)` with `putBytes` nil: nil or a consumer. With `info` nil.
-- U17. `putBytes` that returns 0, fewer bytes than asked, or more: whether it is called again, with
-  which remaining count, and what `Finalize` answers. The sizes of the calls for a large image.
-- U18. Whether the callbacks structure is copied at `init` (changing the caller's copy afterwards).
-- U19. When `releaseConsumer` runs: at the consumer's release, or only once the destination holding
-  it is released too; how many times; whether it runs when `init` returns nil.
+- U13. The data's bytes stay until the first write, which replaces them; later writes of the same
+  consumer follow, and another consumer replaces again (`data_existing_bytes`, `data_shared`).
+- U14. Bytes arrive at `Finalize`, and are those of `CGImageDestinationCreateWithData`
+  (`data_arrival`, `callbacks_arrival`).
+- U15. A file URL makes or empties the file at `init`; a missing directory gives nil; a web URL gives
+  a consumer (`url_file_lifecycle`, `url_unwritable`).
+- U16. A consumer is made without `putBytes` and with a nil `info` (`callbacks_without_writer_held`,
+  `callbacks_nil_info`).
+- U17. The bytes are offered in one call. After a partial write the rest is offered; after 0 nothing
+  more is, and `Finalize` answers false (`callbacks_large_image`, `callbacks_partial_writes`).
+  A `putBytes` that takes more than offered makes `Finalize` false, and the counts it was offered do
+  not add up to the length (`callbacks_overreported_writes`); the target offers the remainder once
+  more, as the `size_t` it wraps to.
+- U18. The structure is copied (`callbacks_copied_at_creation`).
+- U19. `releaseConsumer` runs once, when the last holder of the consumer goes, a destination among
+  them (`release_timing`).
 
 Values and identity:
 
-- U20. `CGLayer.typeID` and `CGDataConsumer.typeID` equal `CFGetTypeID` of an instance, differ from
-  each other; equality of two instances made alike.
-- U21. The `rawValue` of every case of `CGToneMapping` and `CGComponent`, and which of the raw values
-  0 to 7 give nil. These domains are to be recorded whole.
-- U22. `CGDataConsumerCallbacks()`: both members nil.
-- U23. `DefaultOptions()`, `EXRGammaOptions()` and `ITURecommendedOptions()`: the value of every
-  property, against the documented defaults of the other initializer.
-- U24. The `ID` type of `CGContentToneMappingInfo`'s `Identifiable` conformance
-  (`String(reflecting:)` of it) and the `id` of each case, with equal and unequal payloads. No page
-  gives it, so the target declares no such conformance yet.
+- U20. Each type ID is that of its instances, and instances are equal to themselves alone
+  (`type_identity`).
+- U21. `CGToneMapping` is 0 to 5 in the order declared; `CGComponent` is `unknown` 0, `integer8Bit` 1,
+  `integer16Bit` 2, `integer32Bit` 3, `float32Bit` 4, `float16Bit` 5, `integer10Bit` 6. A raw value
+  without a case still makes a value (`tone_mapping_raw_values`, `component_raw_values`).
+- U22. `CGDataConsumerCallbacks()` has both members nil (`callbacks_empty_init`).
+- U23. The empty initializers give the documented defaults (`option_defaults`).
+- U24. `ID` is `CGToneMapping`; cases that differ only in options share an `id`, and each case has its
+  own (`tone_info_identifiers`). The target takes the tone mapping of the same name, which the probe
+  does not record.
 
-## Oracle answers
+## Not probed
 
-None yet.
+- Layer size: a NaN or infinite side, or one beyond `Int`, gives nil on the target.
+- `auxiliaryInfo` other than nil is ignored.
+- A layer made from a context that UIKit or a layer made, or from one of more than 8 bits per
+  component, traps: a layer of a context at scale 2, its `size`, pixels and CTM, would settle it.
+- Drawing a layer of an alpha-only context traps.
+- Writing to a consumer without `putBytes`, or of a URL that names no file, traps.
+- A file URL that names a FIFO or a socket gives nil on the target.
+- What a finalize that fails leaves in a consumer: the target writes nothing.
 
 ## Ended the process
 

@@ -15978,6 +15978,24 @@
       "compileProbe": "CoreGraphics/LayersAndConsumers/compile_CGContentToneMappingInfo_Identifiable"
     },
     {
+      "name": "CGContentToneMappingInfo.id",
+      "kind": "property",
+      "declaration": "var id: CGToneMapping { get }",
+      "availability": {
+        "iOS": "26.0",
+        "iPadOS": "26.0",
+        "macCatalyst": "26.0",
+        "macOS": "26.0",
+        "tvOS": "26.0",
+        "visionOS": "26.0",
+        "watchOS": "26.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coregraphics/cgcontenttonemappinginfo-swift.enum",
+      "area": "CoreGraphics/LayersAndConsumers",
+      "compileProbe": "CoreGraphics/LayersAndConsumers/compile_CGContentToneMappingInfo_Identifiable"
+    },
+    {
       "name": "CGContentToneMappingInfo.default(_:)",
       "kind": "case",
       "declaration": "case `default`(CGContentToneMappingInfo.DefaultOptions)",

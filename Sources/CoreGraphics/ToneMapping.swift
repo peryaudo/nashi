@@ -1,89 +1,35 @@
 // SPDX-License-Identifier: Apache-2.0
 
 // Declarations from docs/spec/CoreGraphics/LayersAndConsumers.md. Tone mapping itself is not done.
-public import FoundationEssentials
 internal import NashiRuntime
 
-public enum CGToneMapping: RawRepresentable, Hashable, Sendable, BitwiseCopyable {
-    case `default`
-    case imageSpecificLumaScaling
-    case referenceWhiteBased
-    case ituRecommended
-    case exrGamma
-    case none
-
-    public init?(rawValue: UInt32) { nashiUnimplemented("CGToneMapping.init(rawValue:)") }
-    public var rawValue: UInt32 { nashiUnimplemented("CGToneMapping.rawValue") }
-
-    // Written out so that comparing and hashing the cases never reads rawValue.
-    public static func == (lhs: Self, rhs: Self) -> Bool {
-        switch (lhs, rhs) {
-        case (.default, .default): true
-        case (.imageSpecificLumaScaling, .imageSpecificLumaScaling): true
-        case (.referenceWhiteBased, .referenceWhiteBased): true
-        case (.ituRecommended, .ituRecommended): true
-        case (.exrGamma, .exrGamma): true
-        case (.none, .none): true
-        default: false
-        }
-    }
-    public func hash(into hasher: inout Hasher) {
-        switch self {
-        case .default: hasher.combine(0)
-        case .imageSpecificLumaScaling: hasher.combine(1)
-        case .referenceWhiteBased: hasher.combine(2)
-        case .ituRecommended: hasher.combine(3)
-        case .exrGamma: hasher.combine(4)
-        case .none: hasher.combine(5)
-        }
-    }
+// U21: a raw value without a name is kept.
+extension CGToneMapping: RawRepresentable {
+    public init?(rawValue: UInt32) { self = unsafeBitCast(rawValue, to: Self.self) }
+}
+extension CGComponent: RawRepresentable {
+    public init?(rawValue: UInt32) { self = unsafeBitCast(rawValue, to: Self.self) }
 }
 
-public enum CGComponent: RawRepresentable, Hashable, Sendable, BitwiseCopyable {
-    case unknown
-    case integer8Bit
-    case integer10Bit
-    case integer16Bit
-    case integer32Bit
-    case float16Bit
-    case float32Bit
-
-    public init?(rawValue: UInt32) { nashiUnimplemented("CGComponent.init(rawValue:)") }
-    public var rawValue: UInt32 { nashiUnimplemented("CGComponent.rawValue") }
-
-    // Written out so that comparing and hashing the cases never reads rawValue.
-    public static func == (lhs: Self, rhs: Self) -> Bool {
-        switch (lhs, rhs) {
-        case (.unknown, .unknown): true
-        case (.integer8Bit, .integer8Bit): true
-        case (.integer10Bit, .integer10Bit): true
-        case (.integer16Bit, .integer16Bit): true
-        case (.integer32Bit, .integer32Bit): true
-        case (.float16Bit, .float16Bit): true
-        case (.float32Bit, .float32Bit): true
-        default: false
-        }
-    }
-    public func hash(into hasher: inout Hasher) {
-        switch self {
-        case .unknown: hasher.combine(0)
-        case .integer8Bit: hasher.combine(1)
-        case .integer10Bit: hasher.combine(2)
-        case .integer16Bit: hasher.combine(3)
-        case .integer32Bit: hasher.combine(4)
-        case .float16Bit: hasher.combine(5)
-        case .float32Bit: hasher.combine(6)
-        }
-    }
-}
-
-public enum CGContentToneMappingInfo: Hashable {
+public enum CGContentToneMappingInfo: Hashable, Identifiable {
     case `default`(DefaultOptions)
     case imageSpecificLumaScaling(DefaultOptions)
     case referenceWhiteBased(DefaultOptions)
     case ituRecommended(ITURecommendedOptions)
     case exrGamma(EXRGammaOptions)
     case none
+
+    // U24: the id is the tone mapping that the case selects, whatever its options.
+    public var id: CGToneMapping {
+        switch self {
+        case .default: .default
+        case .imageSpecificLumaScaling: .imageSpecificLumaScaling
+        case .referenceWhiteBased: .referenceWhiteBased
+        case .ituRecommended: .ituRecommended
+        case .exrGamma: .exrGamma
+        case .none: .none
+        }
+    }
 
     public enum DynamicRange: Hashable {
         case standard
@@ -97,73 +43,50 @@ public enum CGContentToneMappingInfo: Hashable {
     }
 
     public struct DefaultOptions: Hashable {
-        public var contentAverageLightLevel: CGContentToneMappingInfo.LightLevel {
-            get { nashiUnimplemented("CGContentToneMappingInfo.DefaultOptions.contentAverageLightLevel") }
-            set { nashiUnimplemented("CGContentToneMappingInfo.DefaultOptions.contentAverageLightLevel") }
-        }
-        public var preferredDynamicRange: CGContentToneMappingInfo.DynamicRange {
-            get { nashiUnimplemented("CGContentToneMappingInfo.DefaultOptions.preferredDynamicRange") }
-            set { nashiUnimplemented("CGContentToneMappingInfo.DefaultOptions.preferredDynamicRange") }
-        }
+        public var contentAverageLightLevel: CGContentToneMappingInfo.LightLevel
+        public var preferredDynamicRange: CGContentToneMappingInfo.DynamicRange
 
-        public init() { nashiUnimplemented("CGContentToneMappingInfo.DefaultOptions.init()") }
+        public init() { self.init(contentAverageLightLevel: .relative(0.0)) }
         public init(contentAverageLightLevel: CGContentToneMappingInfo.LightLevel = .relative(0.0),
                     preferredDynamicRange: CGContentToneMappingInfo.DynamicRange = .standard) {
-            nashiUnimplemented("CGContentToneMappingInfo.DefaultOptions.init(contentAverageLightLevel:preferredDynamicRange:)")
+            self.contentAverageLightLevel = contentAverageLightLevel
+            self.preferredDynamicRange = preferredDynamicRange
         }
     }
 
     public struct EXRGammaOptions: Hashable {
-        public var defog: Float {
-            get { nashiUnimplemented("CGContentToneMappingInfo.EXRGammaOptions.defog") }
-            set { nashiUnimplemented("CGContentToneMappingInfo.EXRGammaOptions.defog") }
-        }
-        public var exposure: Float {
-            get { nashiUnimplemented("CGContentToneMappingInfo.EXRGammaOptions.exposure") }
-            set { nashiUnimplemented("CGContentToneMappingInfo.EXRGammaOptions.exposure") }
-        }
-        public var kneeHigh: Float {
-            get { nashiUnimplemented("CGContentToneMappingInfo.EXRGammaOptions.kneeHigh") }
-            set { nashiUnimplemented("CGContentToneMappingInfo.EXRGammaOptions.kneeHigh") }
-        }
-        public var kneeLow: Float {
-            get { nashiUnimplemented("CGContentToneMappingInfo.EXRGammaOptions.kneeLow") }
-            set { nashiUnimplemented("CGContentToneMappingInfo.EXRGammaOptions.kneeLow") }
-        }
+        public var defog: Float
+        public var exposure: Float
+        public var kneeHigh: Float
+        public var kneeLow: Float
 
-        public init() { nashiUnimplemented("CGContentToneMappingInfo.EXRGammaOptions.init()") }
+        public init() { self.init(defog: 0.0) }
         public init(defog: Float = 0.0,
                     exposure: Float = 0.0,
                     kneeHigh: Float = 5.0,
                     kneeLow: Float = 0.0) {
-            nashiUnimplemented("CGContentToneMappingInfo.EXRGammaOptions.init(defog:exposure:kneeHigh:kneeLow:)")
+            self.defog = defog
+            self.exposure = exposure
+            self.kneeHigh = kneeHigh
+            self.kneeLow = kneeLow
         }
     }
 
     public struct ITURecommendedOptions: Hashable {
-        public var skipBoostToHDR: Bool {
-            get { nashiUnimplemented("CGContentToneMappingInfo.ITURecommendedOptions.skipBoostToHDR") }
-            set { nashiUnimplemented("CGContentToneMappingInfo.ITURecommendedOptions.skipBoostToHDR") }
-        }
-        public var use100nitsHLGOOTF: Bool {
-            get { nashiUnimplemented("CGContentToneMappingInfo.ITURecommendedOptions.use100nitsHLGOOTF") }
-            set { nashiUnimplemented("CGContentToneMappingInfo.ITURecommendedOptions.use100nitsHLGOOTF") }
-        }
-        public var useBT1886ForCoreVideoGamma: Bool {
-            get { nashiUnimplemented("CGContentToneMappingInfo.ITURecommendedOptions.useBT1886ForCoreVideoGamma") }
-            set { nashiUnimplemented("CGContentToneMappingInfo.ITURecommendedOptions.useBT1886ForCoreVideoGamma") }
-        }
-        public var useLegacyHDREcosystem: Bool {
-            get { nashiUnimplemented("CGContentToneMappingInfo.ITURecommendedOptions.useLegacyHDREcosystem") }
-            set { nashiUnimplemented("CGContentToneMappingInfo.ITURecommendedOptions.useLegacyHDREcosystem") }
-        }
+        public var skipBoostToHDR: Bool
+        public var use100nitsHLGOOTF: Bool
+        public var useBT1886ForCoreVideoGamma: Bool
+        public var useLegacyHDREcosystem: Bool
 
-        public init() { nashiUnimplemented("CGContentToneMappingInfo.ITURecommendedOptions.init()") }
+        public init() { self.init(skipBoostToHDR: true) }
         public init(skipBoostToHDR: Bool = true,
                     use100nitsHLGOOTF: Bool = true,
                     useBT1886ForCoreVideoGamma: Bool = true,
                     useLegacyHDREcosystem: Bool = true) {
-            nashiUnimplemented("CGContentToneMappingInfo.ITURecommendedOptions.init(skipBoostToHDR:use100nitsHLGOOTF:useBT1886ForCoreVideoGamma:useLegacyHDREcosystem:)")
+            self.skipBoostToHDR = skipBoostToHDR
+            self.use100nitsHLGOOTF = use100nitsHLGOOTF
+            self.useBT1886ForCoreVideoGamma = useBT1886ForCoreVideoGamma
+            self.useLegacyHDREcosystem = useLegacyHDREcosystem
         }
     }
 }

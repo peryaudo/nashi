@@ -281,7 +281,7 @@ extension CGContext {
     }
 
     func drawImage(_ image: CGImage, in rect: CGRect, byTiling: Bool, forLayer: Bool,
-                   sourceMap: LayerImageSourceMap? = nil) {
+                   sourceMap: LayerImageSourceMap? = nil, filtersReductions: Bool = true) {
         let api = forLayer ? "CALayer.render(in:)" : "CGContext.draw(_:in:byTiling:)"
         imageWeightComputations = 0
         imageComponentConversions = 0
@@ -352,8 +352,9 @@ extension CGContext {
         if forLayer && !interpolates && sourceMap == nil && (reduces(horizontalScale) || reduces(verticalScale)) {
             nashiUnimplemented("CGContext.interpolationQuality")
         }
-        let reduceX = interpolates && image.shouldInterpolate && reduces(horizontalScale)
-        let reduceY = interpolates && image.shouldInterpolate && reduces(verticalScale)
+        let filtersReduced = filtersReductions && image.shouldInterpolate
+        let reduceX = interpolates && filtersReduced && reduces(horizontalScale)
+        let reduceY = interpolates && filtersReduced && reduces(verticalScale)
         // UIImageView Q13: whole-factor reductions of an image that is not to be
         // interpolated choose the source pixel at the mapped center on aligned axes.
         func wholeReduction(_ scale: CGFloat, aligned: Bool) -> Bool {
@@ -585,11 +586,11 @@ extension CGContext {
         let skips = drawingSkipsAlpha
         let applied = skips ? mode.onSkippedAlpha : mode
         // A gray bitmap and its layers hold gray; other images are converted.
-        let graySpace = drawsGray && space?.model != .monochrome ? colorSpace : nil
+        let graySpace = drawsGray && space?.model != .monochrome ? storedColorSpace : nil
         // Under the other modes an image in a layer on an alpha-only bitmap is
         // observed for these layouts, which differ in the components that give
         // its value and alpha (BlendModes/alpha_only_layer_words_ and _orders_).
-        let alphaOnlyBlend = alphaInfo == .alphaOnly && composesPixels
+        let alphaOnlyBlend = storedAlphaInfo == .alphaOnly && composesPixels
         let kind = image.alphaInfo.rawValue
         let byteOrder = image.bitmapInfo.rawValue & 0x7000
         let little32 = byteOrder == CGBitmapInfo.byteOrder32Little.rawValue && image.bitsPerPixel == 32
@@ -646,10 +647,10 @@ extension CGContext {
                     }
                     if filtered {
                         let horizontalFilter = prepare(horizontal,
-                            reducing: image.shouldInterpolate && reduces(horizontal.deviceScale),
+                            reducing: filtersReduced && reduces(horizontal.deviceScale),
                             index: directAxes ? column : row, cache: &horizontalFilters, scratch: &horizontalScratch)
                         let verticalFilter = prepare(vertical,
-                            reducing: image.shouldInterpolate && reduces(vertical.deviceScale),
+                            reducing: filtersReduced && reduces(vertical.deviceScale),
                             index: directAxes ? row : column, cache: &verticalFilters, scratch: &verticalScratch)
                         if sourceMap != nil || reduceX || reduceY {
                             rgba = weightedSample(horizontalFilter, verticalFilter, aligned: mappedAligned)
@@ -677,7 +678,7 @@ extension CGContext {
                     for c in 0..<4 { input[c] = Double((Self.clamp(CGFloat(rgba[c])*state.alpha)*255).rounded()) / 255 }
                     composite(at: row * drawingStride + column * drawingPixelBytes, channels: channels,
                               skippedByte: skips ? applied.compositesSkippedByte : nil) {
-                        if alphaInfo == .alphaOnly {
+                        if storedAlphaInfo == .alphaOnly {
                             var result = $0
                             result.w = transparentSource
                                 ? mode.compositeAlphaOnly(source: 0, destination: $0.w, coverage: Double(amount) / 255)
@@ -696,7 +697,7 @@ extension CGContext {
                                     source: input, destination: $0, coverage: amount)
                             }
                             return applied.compositeGray(source: input, destination: $0, coverage: amount,
-                                                         hasAlphaByte: bitsPerPixel == 16)
+                                                         hasAlphaByte: storedBitsPerPixel == 16)
                         }
                         return applied.composite(source: input, destination: $0, coverage: Double(amount) / 255, levels: 255)
                     }

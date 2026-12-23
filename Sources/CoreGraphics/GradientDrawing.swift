@@ -121,7 +121,7 @@ extension CGContext {
             guard let source = source(center) else { return }
             composite(at: row * drawingStride + x * drawingPixelBytes, channels: channels,
                       skippedByte: skips ? mode.compositesSkippedByte : nil) {
-                if alphaInfo == .alphaOnly {
+                if storedAlphaInfo == .alphaOnly {
                     var result = $0
                     result.w = mode.compositeAlphaOnly(source: source.w, destination: $0.w,
                                                        coverage: Double(amount) / 255)
@@ -133,7 +133,7 @@ extension CGContext {
                 }
                 if drawsGray && !mode.isNonseparable {
                     return mode.compositeGray(source: source, destination: $0, coverage: amount,
-                                              hasAlphaByte: bitsPerPixel == 16)
+                                              hasAlphaByte: storedBitsPerPixel == 16)
                 }
                 return mode.composite(source: source, destination: $0, coverage: Double(amount) / 255, levels: 255)
             }

@@ -34,6 +34,7 @@ public final class CGImageDestination: Hashable {
     fileprivate enum Output {
         case data(NSMutableData)
         case file(URL)
+        case consumer(CGDataConsumer)
         /// A URL that names no file: it finalizes and nothing can be found afterwards (U9).
         case elsewhere
     }
@@ -70,7 +71,7 @@ public final class CGImageDestination: Hashable {
             var directory: ObjCBool = false
             guard FileManager.default.fileExists(atPath: url.deletingLastPathComponent().path, isDirectory: &directory),
                   directory.boolValue else { return nil }
-        case .elsewhere: break
+        case .consumer, .elsewhere: break
         }
     }
 
@@ -115,6 +116,7 @@ public final class CGImageDestination: Hashable {
             bytes.withUnsafeBytes { data.append($0.baseAddress!, length: $0.count) }
         case .file(let url):
             do { try Data(bytes).write(to: url) } catch { return false }
+        case .consumer(let consumer): return consumer.nashiWrite(bytes)
         case .elsewhere: break
         }
         return true
@@ -901,5 +903,6 @@ private let displayP3Profile: [UInt8] = {
 // docs/spec/CoreGraphics/LayersAndConsumers.md.
 public func CGImageDestinationCreateWithDataConsumer(_ consumer: CGDataConsumer, _ type: CFString, _ count: Int,
                                                      _ options: CFDictionary?) -> CGImageDestination? {
-    nashiUnimplemented("CGImageDestinationCreateWithDataConsumer(_:_:_:_:)")
+    CGImageDestination(.consumer(consumer), type: type, count: count,
+                       member: "CGImageDestinationCreateWithDataConsumer")
 }

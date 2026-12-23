@@ -300,7 +300,7 @@ extension CGContext {
     private func patternTile(_ pattern: CGPattern, draw: CGPatternDrawPatternCallback, paint: Paint,
                              width: Int, height: Int, transform: CGAffineTransform, cell: CGRect,
                              api: String) -> [UInt8] {
-        let alphaOnly = alphaInfo == .alphaOnly
+        let alphaOnly = storedAlphaInfo == .alphaOnly
         let gray = storedColorSpace?.model == .monochrome
         let alpha: CGImageAlphaInfo = alphaOnly ? .alphaOnly : .premultipliedLast
         let pixelBytes = alphaOnly ? 1 : gray ? 2 : 4

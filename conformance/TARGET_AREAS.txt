@@ -200,3 +200,4 @@ CoreText/LinePositions
 UIKit/StringMeasurement
 CoreText/FontRegistration
 UIKit/UIFontDescriptor
+CoreGraphics/LayersAndConsumers

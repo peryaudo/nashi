@@ -33,6 +33,26 @@ typedef enum __attribute__((enum_extensibility(open), swift_attr("@frozen"))) CG
     kCGInterpolationHigh __attribute__((swift_name("CGInterpolationQuality.high"))) = 3,
 } CGInterpolationQuality;
 
+// LayersAndConsumers U21: C enumerations, so that a raw value without a name is kept.
+typedef enum __attribute__((enum_extensibility(open), swift_attr("@frozen"))) CGToneMapping : uint32_t {
+    kCGToneMappingDefault __attribute__((swift_name("CGToneMapping.default"))) = 0,
+    kCGToneMappingImageSpecificLumaScaling __attribute__((swift_name("CGToneMapping.imageSpecificLumaScaling"))) = 1,
+    kCGToneMappingReferenceWhiteBased __attribute__((swift_name("CGToneMapping.referenceWhiteBased"))) = 2,
+    kCGToneMappingITURecommended __attribute__((swift_name("CGToneMapping.ituRecommended"))) = 3,
+    kCGToneMappingEXRGamma __attribute__((swift_name("CGToneMapping.exrGamma"))) = 4,
+    kCGToneMappingNone __attribute__((swift_name("CGToneMapping.none"))) = 5,
+} CGToneMapping;
+
+typedef enum __attribute__((enum_extensibility(open), swift_attr("@frozen"))) CGComponent : uint32_t {
+    kCGComponentUnknown __attribute__((swift_name("CGComponent.unknown"))) = 0,
+    kCGComponentInteger8Bit __attribute__((swift_name("CGComponent.integer8Bit"))) = 1,
+    kCGComponentInteger16Bit __attribute__((swift_name("CGComponent.integer16Bit"))) = 2,
+    kCGComponentInteger32Bit __attribute__((swift_name("CGComponent.integer32Bit"))) = 3,
+    kCGComponentFloat32Bit __attribute__((swift_name("CGComponent.float32Bit"))) = 4,
+    kCGComponentFloat16Bit __attribute__((swift_name("CGComponent.float16Bit"))) = 5,
+    kCGComponentInteger10Bit __attribute__((swift_name("CGComponent.integer10Bit"))) = 6,
+} CGComponent;
+
 typedef void (*CGDataProviderReleaseDataCallback)(void * _Nullable, const void * _Nonnull, size_t);
 typedef const void * _Nullable (*CGDataProviderGetBytePointerCallback)(void * _Nullable);
 typedef void (*CGDataProviderReleaseBytePointerCallback)(void * _Nullable, const void * _Nonnull);

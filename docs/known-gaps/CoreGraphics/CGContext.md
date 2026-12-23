@@ -22,22 +22,14 @@
 
 ## Probes left failing on the target
 
-`make conform FILTER=CoreGraphics/CGContext` passes 70 of 82. Each of the other 12 has a golden that
+`make conform FILTER=CoreGraphics/CGContext` passes 78 of 82. Each of the other 4 has a golden that
 records `compiles: true`; the target gives a build error, "cannot find type" for the type named here,
-and the member is not declared. Each waits for that type to be declared by the area that owns it.
-`CGShading` belongs to `CoreGraphics/Shading`; the others have no API entry yet.
+and the member is not declared. Each waits for that type to be declared by the area that owns it; none
+has an API entry yet.
 
 | Probe (`compile_CGContext_…`) | Waits for |
 |---|---|
-| `AuxiliaryInfo_init_maximumBitDepth` | `CGComponent` |
-| `AuxiliaryInfo_maximumBitDepth` | `CGComponent` |
-| `contentToneMappingInfo` | `CGContentToneMappingInfo` |
 | `drawPDFPage` | `CGPDFPage` |
-| `drawShading` | `CGShading` |
-| `draw_image_in_by_options` | `CGToneMapping` |
-| `draw_layer_at` | `CGLayer` |
-| `draw_layer_in` | `CGLayer` |
-| `init_consumer_mediaBox` | `CGDataConsumer` |
 | `setFont` | `CGFont` |
 | `setTextDrawingMode` | `CGTextDrawingMode` |
 | `showGlyphs_at` | `CGGlyph` |
