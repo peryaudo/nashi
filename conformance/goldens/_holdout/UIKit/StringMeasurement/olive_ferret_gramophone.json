@@ -1,0 +1,18 @@
+{
+  "probe": "UIKit/StringMeasurement/olive_ferret_gramophone",
+  "records": [
+    {
+      "key": "0",
+      "kind": "value",
+      "value": [350.0, 14.0]
+    },
+    {
+      "key": "1",
+      "kind": "value",
+      "value": [343.0, 14.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "07cabd0922713830b85119650cea8099da13765aa12b6a1e5e1fb846800ea2a2"
+}

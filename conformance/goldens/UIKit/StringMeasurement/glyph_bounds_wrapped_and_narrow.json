@@ -1,0 +1,40 @@
+{
+  "probe": "UIKit/StringMeasurement/glyph_bounds_wrapped_and_narrow",
+  "records": [
+    {
+      "key": "baseline.w20",
+      "kind": "value",
+      "value": [
+        [0.03125, -3.320313, 41.640625, 14.328125],
+        [0.03125, -3.320313, 41.640625, 14.328125]
+      ]
+    },
+    {
+      "key": "fragment.w20",
+      "kind": "value",
+      "value": [
+        [0.0, 0.0, 20.0, 35.75],
+        [0.0, 0.0, 20.0, 35.75]
+      ]
+    },
+    {
+      "key": "baseline.w1000",
+      "kind": "value",
+      "value": [
+        [0.03125, -3.320313, 41.640625, 14.328125],
+        [0.03125, -3.320313, 41.640625, 14.328125]
+      ]
+    },
+    {
+      "key": "fragment.w1000",
+      "kind": "value",
+      "value": [
+        [0.03125, 0.0, 41.640625, 14.328125],
+        [0.03125, 0.0, 41.640625, 14.328125]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a23871ef062903a07c9a7d7e40913d50fc16c8bdbaa39c07274ecddbd99509b9"
+}

@@ -1,0 +1,103 @@
+{
+  "probe": "UIKit/StringMeasurement/truncation_cut_after_space",
+  "records": [
+    {
+      "key": "reference0",
+      "kind": "value",
+      "value": [20.0, 20.0]
+    },
+    {
+      "key": "reference1",
+      "kind": "value",
+      "value": [30.0, 20.0]
+    },
+    {
+      "key": "reference2",
+      "kind": "value",
+      "value": [40.0, 20.0]
+    },
+    {
+      "key": "reference3",
+      "kind": "value",
+      "value": [50.0, 20.0]
+    },
+    {
+      "key": "reference4",
+      "kind": "value",
+      "value": [60.0, 20.0]
+    },
+    {
+      "key": "reference5",
+      "kind": "value",
+      "value": [70.0, 20.0]
+    },
+    {
+      "key": "reference6",
+      "kind": "value",
+      "value": [80.0, 20.0]
+    },
+    {
+      "key": "w35",
+      "kind": "value",
+      "value": [0.0, 0.0, 30.0, 20.0]
+    },
+    {
+      "key": "w39",
+      "kind": "value",
+      "value": [0.0, 0.0, 30.0, 20.0]
+    },
+    {
+      "key": "w43",
+      "kind": "value",
+      "value": [0.0, 0.0, 40.0, 20.0]
+    },
+    {
+      "key": "w47",
+      "kind": "value",
+      "value": [0.0, 0.0, 40.0, 20.0]
+    },
+    {
+      "key": "w53",
+      "kind": "value",
+      "value": [0.0, 0.0, 40.0, 20.0]
+    },
+    {
+      "key": "w57",
+      "kind": "value",
+      "value": [0.0, 0.0, 40.0, 20.0]
+    },
+    {
+      "key": "w63",
+      "kind": "value",
+      "value": [0.0, 0.0, 60.0, 20.0]
+    },
+    {
+      "key": "w67",
+      "kind": "value",
+      "value": [0.0, 0.0, 60.0, 20.0]
+    },
+    {
+      "key": "w73",
+      "kind": "value",
+      "value": [0.0, 0.0, 70.0, 20.0]
+    },
+    {
+      "key": "w77",
+      "kind": "value",
+      "value": [0.0, 0.0, 70.0, 20.0]
+    },
+    {
+      "key": "w83",
+      "kind": "value",
+      "value": [0.0, 0.0, 70.0, 20.0]
+    },
+    {
+      "key": "w87",
+      "kind": "value",
+      "value": [0.0, 0.0, 70.0, 20.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "18bba213d85ad2bc90290ced05186edf9b1cf1a4f8e10d1b3aca6d7c83c84baa"
+}

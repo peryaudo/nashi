@@ -1,0 +1,36 @@
+{
+  "probe": "UIKit/StringMeasurement/truncation_hard_break",
+  "records": [
+    {
+      "key": "reference",
+      "kind": "value",
+      "value": [
+        [20.0, 20.0],
+        [40.0, 20.0]
+      ]
+    },
+    {
+      "key": "w25",
+      "kind": "value",
+      "value": [0.0, 0.0, 20.0, 20.0]
+    },
+    {
+      "key": "w37",
+      "kind": "value",
+      "value": [0.0, 0.0, 30.0, 20.0]
+    },
+    {
+      "key": "w55",
+      "kind": "value",
+      "value": [0.0, 0.0, 40.0, 20.0]
+    },
+    {
+      "key": "w1000",
+      "kind": "value",
+      "value": [0.0, 0.0, 40.0, 20.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f9e6010a14a9a71fb83f1da66f5fc58f0aac0a6ca6f6b875eca0ff9bf10db6e6"
+}

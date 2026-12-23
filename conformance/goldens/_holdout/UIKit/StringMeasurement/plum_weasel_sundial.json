@@ -1,0 +1,34 @@
+{
+  "probe": "UIKit/StringMeasurement/plum_weasel_sundial",
+  "records": [
+    {
+      "key": "w15",
+      "kind": "value",
+      "value": [
+        [0.375, -4.980469, 48.773438, 22.347656],
+        [0.0, 0.0, 15.0, 107.25]
+      ]
+    },
+    {
+      "key": "w800",
+      "kind": "value",
+      "value": [
+        [0.375, -4.980469, 48.773438, 22.347656],
+        [0.375, 0.0, 48.773438, 22.347656]
+      ]
+    },
+    {
+      "key": "h0",
+      "kind": "value",
+      "value": [0.0, 0.0, 24.0, 53.625]
+    },
+    {
+      "key": "h-7",
+      "kind": "value",
+      "value": [0.0, 0.0, 24.0, 26.8125]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "663a7e1b7c45da13380636977bff814bbf9377753c39bfc809a1bb84dfa5c9ae"
+}

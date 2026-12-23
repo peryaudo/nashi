@@ -1,0 +1,48 @@
+{
+  "probe": "UIKit/StringMeasurement/truncation_proportional_cut",
+  "records": [
+    {
+      "key": "reference0",
+      "kind": "value",
+      "value": [16.0, 17.875]
+    },
+    {
+      "key": "reference1",
+      "kind": "value",
+      "value": [40.007813, 17.875]
+    },
+    {
+      "key": "reference2",
+      "kind": "value",
+      "value": [56.90625, 17.875]
+    },
+    {
+      "key": "reference3",
+      "kind": "value",
+      "value": [61.351563, 17.875]
+    },
+    {
+      "key": "reference4",
+      "kind": "value",
+      "value": [90.390625, 17.875]
+    },
+    {
+      "key": "w40",
+      "kind": "value",
+      "value": [0.0, 0.0, 36.453125, 17.875]
+    },
+    {
+      "key": "w60",
+      "kind": "value",
+      "value": [0.0, 0.0, 56.90625, 17.875]
+    },
+    {
+      "key": "w90",
+      "kind": "value",
+      "value": [0.0, 0.0, 85.0625, 17.875]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "23b348ce997ed86917e4aa8d13d39299c4cdaf1c4d0155b8852cde9717306787"
+}

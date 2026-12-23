@@ -1,0 +1,40 @@
+{
+  "probe": "UIKit/StringMeasurement/height_not_positive_several_lines",
+  "records": [
+    {
+      "key": "0.0",
+      "kind": "value",
+      "value": [
+        [0.0, 0.0, 10.0, 60.0],
+        [0.0, 0.0, 10.0, 60.0]
+      ]
+    },
+    {
+      "key": "0.-1",
+      "kind": "value",
+      "value": [
+        [0.0, 0.0, 10.0, 20.0],
+        [0.0, 0.0, 10.0, 20.0]
+      ]
+    },
+    {
+      "key": "1.0",
+      "kind": "value",
+      "value": [
+        [0.0, 0.0, 30.0, 40.0],
+        [0.0, 0.0, 30.0, 40.0]
+      ]
+    },
+    {
+      "key": "1.-1",
+      "kind": "value",
+      "value": [
+        [0.0, 0.0, 30.0, 20.0],
+        [0.0, 0.0, 30.0, 20.0]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d07dfddf1f5fa24e0f4d8400ed3b8d54b15d2d21a67944918291650304920dcb"
+}

@@ -1,0 +1,40 @@
+{
+  "probe": "UIKit/StringMeasurement/empty_default_font_leading",
+  "records": [
+    {
+      "key": "plain",
+      "kind": "value",
+      "value": [
+        [0.0, -2.759766, 0.0, 13.8],
+        [0.0, -2.759766, 0.0, 13.8]
+      ]
+    },
+    {
+      "key": "leading",
+      "kind": "value",
+      "value": [
+        [0.0, -2.759766, 0.0, 13.8],
+        [0.0, -2.759766, 0.0, 13.8]
+      ]
+    },
+    {
+      "key": "fragment",
+      "kind": "value",
+      "value": [
+        [0.0, 0.0, 0.0, 13.8],
+        [0.0, 0.0, 0.0, 13.8]
+      ]
+    },
+    {
+      "key": "fragmentLeading",
+      "kind": "value",
+      "value": [
+        [0.0, 0.0, 0.0, 13.8],
+        [0.0, 0.0, 0.0, 13.8]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "aefffb31f1e8ce6cfe3ca59a458c84fd32008d442f0e2a1c2a45d9db58cabb96"
+}

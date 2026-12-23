@@ -1,0 +1,48 @@
+{
+  "probe": "UIKit/StringMeasurement/azure_shrew_cartwheel",
+  "records": [
+    {
+      "key": "reference0",
+      "kind": "value",
+      "value": [18.0, 18.0]
+    },
+    {
+      "key": "reference1",
+      "kind": "value",
+      "value": [36.0, 18.0]
+    },
+    {
+      "key": "reference2",
+      "kind": "value",
+      "value": [45.0, 18.0]
+    },
+    {
+      "key": "reference3",
+      "kind": "value",
+      "value": [72.0, 18.0]
+    },
+    {
+      "key": "w31",
+      "kind": "value",
+      "value": [0.0, 0.0, 27.0, 18.0]
+    },
+    {
+      "key": "w49",
+      "kind": "value",
+      "value": [0.0, 0.0, 36.0, 18.0]
+    },
+    {
+      "key": "w68",
+      "kind": "value",
+      "value": [0.0, 0.0, 63.0, 18.0]
+    },
+    {
+      "key": "w82",
+      "kind": "value",
+      "value": [0.0, 0.0, 81.0, 18.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "21317d64322701161a16ee0239c48e7ed9acaba66af1af927cac9c749d44fa8b"
+}

@@ -1,0 +1,26 @@
+{
+  "probe": "UIKit/StringMeasurement/trailing_line_other_font",
+  "records": [
+    {
+      "key": "0",
+      "kind": "value",
+      "value": [
+        [20.0, 55.75],
+        [0.0, 0.0, 20.0, 55.75],
+        [0.0, 0.0, 20.0, 56.796875]
+      ]
+    },
+    {
+      "key": "1",
+      "kind": "value",
+      "value": [
+        [35.59375, 55.75],
+        [0.0, 0.0, 35.59375, 55.75],
+        [0.0, 0.0, 35.59375, 56.796875]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "94af1afcb535381a04fc782e2954670d2c9334276b444aa0e7261bff81990047"
+}

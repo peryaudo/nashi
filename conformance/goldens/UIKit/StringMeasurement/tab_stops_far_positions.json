@@ -1,0 +1,33 @@
+{
+  "probe": "UIKit/StringMeasurement/tab_stops_far_positions",
+  "records": [
+    {
+      "key": "0",
+      "kind": "value",
+      "value": [38.0, 20.0]
+    },
+    {
+      "key": "1",
+      "kind": "value",
+      "value": [346.0, 20.0]
+    },
+    {
+      "key": "2",
+      "kind": "value",
+      "value": [350.0, 20.0]
+    },
+    {
+      "key": "3",
+      "kind": "value",
+      "value": [346.0, 20.0]
+    },
+    {
+      "key": "4",
+      "kind": "value",
+      "value": [346.0, 20.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "24c82918cbe1da7d5dfcf5e7bc03d1a771562a0c5fc3ee9f49ab3dabc08eba90"
+}
