@@ -12,6 +12,16 @@
       "value": true
     },
     {
+      "key": "fieldFrame",
+      "kind": "geometry",
+      "value": [33.0, 803.0, 336.0, 38.0]
+    },
+    {
+      "key": "labelFrame",
+      "kind": "geometry",
+      "value": [74.333333, 812.0, 125.666667, 20.333333]
+    },
+    {
       "key": "inked",
       "kind": "value",
       "value": true
@@ -19,10 +29,10 @@
     {
       "key": "inkBounds",
       "kind": "geometry",
-      "value": [75.666667, 815.666667, 203.0, 831.333333]
+      "value": [75.333333, 815.666667, 199.333333, 831.333333]
     }
   ],
   "schema": 1,
   "screenshots": [],
-  "source_sha256": "3dfb5bad1ecd6b22b00f585f71d5f19a1bff1fabf43731757eef3dcf72e36ebe"
+  "source_sha256": "0f65001340df1f450aa373a6bd1b3a529c9fe2b280964cfecd15dc7753331d7d"
 }
