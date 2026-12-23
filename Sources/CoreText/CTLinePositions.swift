@@ -37,7 +37,8 @@ private func isRightToLeft(_ scalar: Unicode.Scalar) -> Bool {
 }
 
 private extension CTLine {
-    /// The line's glyphs, with clusters counted in the whole text of the line.
+    /// The line's glyphs as it shapes alone, without the kerning a wrapped line has with the next
+    /// one, with clusters counted in the whole text of the line.
     func glyphs(member: String) -> [ShapedGlyph] {
         guard let font else { return [] }
         guard !text.unicodeScalars.contains(where: isRightToLeft) else { nashiUnimplemented(member) }
@@ -52,7 +53,7 @@ private extension CTLine {
             }
             index += length
         }
-        return font.face.shape(visible, following: following, member: member).map {
+        return font.face.shape(visible, member: member).map {
             var glyph = $0
             glyph.cluster = indexes[$0.cluster]
             return glyph
@@ -110,7 +111,7 @@ private extension CTLine {
     }
 
     /// The union of the glyphs' ink. An empty box counts only until a later glyph replaces it.
-    func glyphPathBounds(member: String) -> CGRect {
+    func glyphPathBounds(of kept: (Int) -> Bool, member: String) -> CGRect {
         guard let font else { return .zero }
         var bounds: CGRect?
         var x: CGFloat = 0
@@ -119,6 +120,7 @@ private extension CTLine {
                 .offsetBy(dx: x + glyph.offset.x, dy: glyph.offset.y)
                 .applying(CGAffineTransform(scaleX: font.scale, y: font.scale))
             x += glyph.advance
+            guard kept(glyph.cluster) else { continue }
             if let union = bounds, !union.isEmpty {
                 if !box.isEmpty { bounds = union.union(box) }
             } else {
@@ -128,26 +130,28 @@ private extension CTLine {
         return bounds ?? .zero
     }
 
-    /// How far the punctuation at the start and at the end of the line hangs out of it.
-    func hangingWidths(member: String) -> (CGFloat, CGFloat) {
-        let characters = Array(text)
-        let units = caretUnits(member: member)
-        func width(end: Bool) -> CGFloat {
-            let ordered = end ? characters.reversed() : characters
-            guard let position = ordered.firstIndex(where: { !$0.isWhitespace }) else { return 0 }
-            let character = ordered[position]
-            guard isHangingCandidate(character) else { return 0 }
-            let recorded = hangingPunctuation[character]
-            guard let hangs = end ? recorded?.trailing : recorded?.leading else { nashiUnimplemented(member) }
-            guard hangs else { return 0 }
-            // Not recorded: white space outside the mark, a second mark beside it, a mark alone.
-            guard position == 0, ordered.count > 1, !isHangingCandidate(ordered[1]) else {
-                nashiUnimplemented(member)
-            }
-            let unit = end ? units[units.count - 1] : units[0]
-            return unit.trailing - unit.leading
+    /// The punctuation that hangs: the marks at the start end before the string index `leading`,
+    /// and those at the end, with any white space behind them, begin at `trailing`.
+    func hangingMarks(member: String) -> (leading: Int, trailing: Int) {
+        func hangs(_ character: Character, atEnd: Bool) -> Bool {
+            guard isHangingCandidate(character) else { return false }
+            guard let recorded = hangingPunctuation[character] else { nashiUnimplemented(member) }
+            return atEnd ? recorded.trailing : recorded.leading
         }
-        return (width(end: false), width(end: true))
+        var leading = 0
+        for character in text {
+            guard hangs(character, atEnd: false) else { break }
+            leading += character.utf16.count
+        }
+        var index = text.utf16.count
+        var trailing = index
+        for character in text.reversed() {
+            index -= character.utf16.count
+            if trailing == text.utf16.count && character.isWhitespace { continue }
+            guard hangs(character, atEnd: true) else { break }
+            trailing = index
+        }
+        return (leading, trailing)
     }
 }
 
@@ -161,27 +165,42 @@ private func isHangingCandidate(_ character: Character) -> Bool {
     return periodsCommasAsterisks.contains(scalar) || scalar.properties.isDash || scalar.properties.isQuotationMark
 }
 
-/// Which marks hang at the start and at the end of a line, as recorded; nil where no golden
-/// shows the mark at that end.
-private let hangingPunctuation: [Character: (leading: Bool?, trailing: Bool?)] = [
-    ".": (false, true), ",": (false, true), "-": (false, true), "\"": (true, true),
-    "\u{201C}": (true, nil), "\u{201D}": (nil, true),
-    "\u{2014}": (false, false), "*": (false, false), "\u{3001}": (false, false), "\u{3002}": (false, false),
-    "\u{300C}": (false, nil), "\u{300D}": (nil, false),
-]
+/// Which marks hang at the start and at the end of a line, as recorded.
+private let hangingPunctuation: [Character: (leading: Bool, trailing: Bool)] = {
+    var marks: [Character: (leading: Bool, trailing: Bool)] = [:]
+    for mark in "\"'\u{2018}\u{2019}\u{201C}\u{AB}\u{BB}\u{2039}\u{203A}" { marks[mark] = (true, true) }
+    for mark in ".,-\u{2010}\u{201D}" { marks[mark] = (false, true) }
+    for mark in "\u{201A}\u{201E}" { marks[mark] = (true, false) }
+    for mark in "*\u{2012}\u{2013}\u{2014}\u{2015}\u{3001}\u{3002}\u{300C}\u{300D}\u{300E}\u{300F}\u{301D}\u{301F}"
+        + "\u{FF02}\u{FF07}\u{FF0A}\u{FF0C}\u{FF0D}\u{FF0E}\u{FF61}\u{FF64}" {
+        marks[mark] = (false, false)
+    }
+    return marks
+}()
+
+/// The margins language extents add, per point of size: at the left, at the right, below the
+/// descent and above the ascent. They are recorded for upright faces of two weights.
+private func languageMargins(_ face: FontFace, member: String) -> (CGFloat, CGFloat, CGFloat, CGFloat) {
+    guard !face.isSlanted else { nashiUnimplemented(member) }
+    switch face.weight {
+    case 400: return (0.186524, 0.112001, 0.25179, 0.157228)
+    case 700: return (0.204753, 0.143001, 0.26579, 0.157228)
+    default: nashiUnimplemented(member)
+    }
+}
 
 public func CTLineGetOffsetForStringIndex(
     _ line: CTLine, _ charIndex: CFIndex, _ secondaryOffset: UnsafeMutablePointer<CGFloat>?
 ) -> CGFloat {
-    let offset: CGFloat
-    if charIndex <= line.range.location {
-        offset = 0
-    } else if charIndex >= line.range.location + line.range.length {
-        offset = line.width
-    } else {
+    var offset: CGFloat = 0
+    if charIndex > line.range.location {
+        let units = line.caretUnits(member: "CTLineGetOffsetForStringIndex(_:_:_:)")
         let index = charIndex - line.range.location
-        let unit = line.caretUnits(member: "CTLineGetOffsetForStringIndex(_:_:_:)").first { index < $0.end }!
-        offset = index == unit.start ? unit.leading : unit.trailing
+        if let unit = units.first(where: { index < $0.end }) {
+            offset = index == unit.start ? unit.leading : unit.trailing
+        } else {
+            offset = units.last?.trailing ?? 0
+        }
     }
     secondaryOffset?.pointee = offset
     return offset
@@ -216,27 +235,34 @@ public func CTLineEnumerateCaretOffsets(
 public func CTLineGetBoundsWithOptions(_ line: CTLine, _ options: CTLineBoundsOptions) -> CGRect {
     let member = "CTLineGetBoundsWithOptions(_:_:)"
     guard let font = line.font else { return .zero }
+    let hanging = options.contains(.useHangingPunctuation)
+        ? line.hangingMarks(member: "CTLineGetBoundsWithOptions.useHangingPunctuation")
+        : (leading: 0, trailing: line.range.length)
     // The fonts have no optical bounds of their own, so optical bounds are typographic ones.
     if options.contains(.useGlyphPathBounds) && !options.contains(.useOpticalBounds) {
-        return line.glyphPathBounds(member: member)
+        return line.glyphPathBounds(of: { $0 >= hanging.leading && $0 < hanging.trailing }, member: member)
     }
     var x: CGFloat = 0
     var width = line.width
     if options.contains(.useHangingPunctuation) {
-        let (start, end) = line.hangingWidths(member: "CTLineGetBoundsWithOptions.useHangingPunctuation")
-        x = start
-        width -= start + end
+        let glyphs = line.glyphs(member: member)
+        func advance(_ hangs: (Int) -> Bool) -> CGFloat {
+            glyphs.reduce(0) { hangs($1.cluster) ? $0 + $1.advance : $0 } * font.scale
+        }
+        x = advance { $0 < hanging.leading }
+        // A mark that is the whole line hangs at both ends and is taken off twice.
+        width -= x + advance { $0 >= hanging.trailing }
     }
     let leading = options.contains(.excludeTypographicLeading) ? 0 : line.leading
     var bounds = CGRect(x: x, y: -(line.descent + leading), width: width,
                         height: line.ascent + line.descent + leading)
     if options.contains(.includeLanguageExtents) {
-        // Margins per point of size, the same in both test fonts; the leading is not counted.
-        let left = 0.186524 * font.size
-        let bottom = 0.25179 * font.size
-        bounds = CGRect(x: x - left, y: -line.descent - bottom,
-                        width: width + left + 0.112001 * font.size,
-                        height: line.ascent + line.descent + bottom + 0.157228 * font.size)
+        // The leading is not counted.
+        let (left, right, below, above) = languageMargins(font.face,
+            member: "CTLineGetBoundsWithOptions.includeLanguageExtents")
+        bounds = CGRect(x: x - left * font.size, y: -line.descent - below * font.size,
+                        width: width + (left + right) * font.size,
+                        height: line.ascent + line.descent + (below + above) * font.size)
     }
     return bounds
 }

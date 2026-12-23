@@ -147,6 +147,27 @@ func testPositionExtremes() {
         precondition(CTLineGetPenOffsetForFlush(line, factor, flushWidth) == offset, "\(factor) \(flushWidth)")
     }
 }
+// The marks of bounds_hanging_punctuation_latin, which cannot run on the target: one of its lines
+// needs a font fallback. The x and width of each are those its golden records.
+func testHangingMarks() {
+    let url = URL(fileURLWithPath: CommandLine.arguments[2])
+    _ = CTFontManagerRegisterFontsForURL(url, .process, nil)
+    let font = CTFontCreateWithName("BIZUDGothic-Regular", 20, nil)
+    precondition(CTFontCopyPostScriptName(font) == "BIZUDGothic-Regular")
+    for (text, x, width) in [
+        (".ab.", 0.0, 30.0), (",ab,", 0, 30), ("-ab-", 0, 30), ("\"ab\"", 10, 20), ("'ab'", 10, 20),
+        ("\u{201C}ab\u{201D}", 20, 20), ("\u{201D}ab\u{201C}", 0, 40), ("\u{2018}ab\u{2019}", 20, 20),
+        ("\u{2019}ab\u{2018}", 20, 20), ("\u{201A}ab\u{201A}", 10, 30), ("\u{201E}ab\u{201E}", 10, 30),
+        ("\u{AB}ab\u{BB}", 10, 20), ("\u{BB}ab\u{AB}", 10, 20), ("\u{2039}ab\u{203A}", 10, 20),
+        ("\u{203A}ab\u{2039}", 10, 20), ("\u{2010}ab\u{2010}", 0, 40), ("\u{2013}ab\u{2013}", 0, 40),
+        ("\u{2014}ab\u{2014}", 0, 40), ("\u{2015}ab\u{2015}", 0, 60), ("*ab*", 0, 40),
+    ] {
+        let line = CTLineCreateWithAttributedString(
+            NSAttributedString(string: text, attributes: [NSAttributedString.Key(kCTFontAttributeName): font]))
+        let bounds = CTLineGetBoundsWithOptions(line, .useHangingPunctuation)
+        precondition(bounds.origin.x == x && bounds.size.width == width, "\(text) \(bounds)")
+    }
+}
 func testUnsupported(_ mode: String) {
     let url = URL(fileURLWithPath: CommandLine.arguments[1])
     precondition(CTFontManagerRegisterFontsForURL(url, .process, nil))
@@ -154,8 +175,8 @@ func testUnsupported(_ mode: String) {
     let key = NSAttributedString.Key(kCTFontAttributeName)
     let attributed = NSMutableAttributedString(string: "AB", attributes: [key: font])
     switch mode {
-    case "hangingUnrecorded", "hangingSpaced", "rightToLeft":
-        let text = ["hangingUnrecorded": "A\u{2019}", "hangingSpaced": "A. ", "rightToLeft": "\u{5D0}\u{5D1}"][mode]!
+    case "hangingUnrecorded", "rightToLeft":
+        let text = mode == "hangingUnrecorded" ? "A\u{201B}" : "\u{5D0}\u{5D1}"
         let line = CTLineCreateWithAttributedString(NSAttributedString(string: text, attributes: [key: font]))
         if mode == "rightToLeft" {
             _ = CTLineGetOffsetForStringIndex(line, 1, nil)
@@ -213,4 +234,5 @@ if CommandLine.arguments.count == 4 {
 } else {
     testMeasurement()
     testPositionExtremes()
+    testHangingMarks()
 }

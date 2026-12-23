@@ -6,7 +6,7 @@ caret offsets, the bounds with options and the pen offset for flush text. For La
 font. Documentation statements are own-words summaries of the cited pages. Making a line, its typographic bounds,
 its string range and the test fonts' registration are in [LineMeasure.md](LineMeasure.md).
 
-State of this memo (2026-12-22): the oracle has answered U1 to U36, and not U37 to U41. Probe names below are public probes of this area.
+State of this memo (2026-12-22): the oracle has answered U1 to U41. Probe names below are public probes of this area.
 
 ## Sources
 
@@ -143,10 +143,8 @@ Bounds
   `bounds_exclude_typographic_shifts`). Language extents, per point of size, in both fonts: 0.186524 more on
   the left, 0.112001 on the right, from -descent - 0.25179 to ascent + 0.157228, the leading not counted
   (`bounds_language_extents`).
-- U29. Hang at the end of a line: `.` `,` `-` `"` U+201D. At its start: `"` U+201C. Do not hang at the start:
-  `.` `,` `-`. Hang at neither end where recorded: U+2014, `*`, 、 。, 「 at the start, 」 at the end
-  (`bounds_hanging_punctuation_latin`, `bounds_hanging_punctuation_japanese`). This contradicts [opts] for the
-  dash U+2014 and the asterisk.
+- U29. See U37 (`bounds_hanging_punctuation_latin`, `bounds_hanging_punctuation_japanese`). The marks that hang
+  contradict [opts] for the dashes U+2012 to U+2015 and the asterisks.
 - U30. Optical with glyph path gives the typographic bounds with leading; glyph path ignores excluded leading
   and language extents; excluded leading changes nothing beside language extents (`bounds_combined_options`).
 - U31. The empty line: the zero rectangle with and without each option (`bounds_empty_line`).
@@ -162,27 +160,37 @@ Pen offset
   (`pen_offset_overflowing_width`).
 - U36. The empty line is free over the whole width (`pen_offset_empty_line`).
 
-## Probed after review, not yet answered
+## Answers to the inputs probed after review
 
-The oracle has not answered these inputs; what the target does for them is not a fact about Core Text.
-
-- U37. `useHangingPunctuation` with the remaining marks at both ends of a line (other quotation marks, hyphens
-  and dashes; in BIZ also the full-width and half-width forms and the East Asian brackets and primes):
-  `bounds_hanging_punctuation_latin`, `bounds_hanging_punctuation_japanese`.
-- U38. White space or a line feed outside a mark, two marks, a mark alone, and kerned marks in Liberation Sans:
-  `bounds_hanging_punctuation_arrangements`.
-- U39. Hanging with glyph path, language extents or excluded leading, and optical with hanging, language extents
-  or excluded leading: `bounds_combined_options`.
-- U40. A kerned pair split between two frame lines, the offsets and carets at the first line's end against its
-  typographic width: `offset_kerned_pair`, `carets_kerned_pair`.
-- U41. Language extents at sizes 10 and 40 and in both bold faces: `bounds_language_extents`.
+- U37. Hang at both ends: `"` `'` U+2018 U+2019 U+201C « » ‹ ›. At the end only: `.` `,` `-` U+2010 U+201D. At
+  the start only: U+201A U+201E. At neither: U+2012 to U+2015, `*`, 、 。 「 」 『 』 〝 〟, U+FF02 U+FF07
+  U+FF0A U+FF0C U+FF0D U+FF0E U+FF61 U+FF64 (`bounds_hanging_punctuation_latin`,
+  `bounds_hanging_punctuation_japanese`). The line with U+2012 is in a fallback font, which BIZ UDGothic's
+  lack of the character brings in.
+- U38. Every mark of a run at an end hangs. Spaces or a line feed behind a mark at the end leave with it; a
+  space before a mark at the start keeps the mark in. A mark that is the whole line hangs at each end it can,
+  so `"` alone has a negative width. A kerned mark hangs by its advance after shaping
+  (`bounds_hanging_punctuation_arrangements`).
+- U39. With glyph path the hanging marks' ink is left out. Hanging composes with language extents and excluded
+  leading; optical keeps glyph path from applying and composes with the others (`bounds_combined_options`).
+- U40. A frame line's offsets and carets are those of its text shaped alone: at its end they can differ from
+  its typographic width, which has the kerning with the next line (`offset_kerned_pair`,
+  `carets_kerned_pair`).
+- U41. Language extents per point of size, in both families: regular faces as U28; bold faces 0.204753 on the
+  left, 0.143001 on the right, from -descent - 0.26579 to ascent + 0.157228 (`bounds_language_extents`).
 
 ## Not probed
 
 - Right-to-left and mixed-direction text, where the two offsets of D1 differ: the positional functions trap.
   Settled by a Hebrew string in Liberation Sans, both offsets at every index and every caret call.
-- Hanging punctuation with U+2011, U+FE50, U+FE51 and U+FE52: neither BIZ UDGothic nor Liberation Sans has
-  them, so a line with them uses another font, which is outside this area.
+- Hanging with a mark of the classes [opts] names that U37 does not list (U+201B, U+201F, U+FE50 to U+FE52,
+  other dashes and quotation marks): traps. BIZ UDGothic and Liberation Sans lack U+2011 and U+FE50 to U+FE52.
+- Spaces at an end with no mark to hang: they stay. Marks behind a space behind a mark: the run ends at the
+  space.
+- Hanging beside kerning between a hanging mark and the text, and in a wrapped frame line: the line is shaped
+  alone.
+- The hit test of a wrapped frame line with kerning at its end: the edges of U40.
+- Language extents in weights other than 400 and 700, and in italic or slanted faces: trap.
 - A font with optical bounds of its own (an `opbd` table): the test fonts have none.
 - NaN and infinite inputs: a NaN x answers the first index; a NaN flush factor or width gives 0.
 - A line without string access (D2, D5): no public way to make one is documented here.

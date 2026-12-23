@@ -63,6 +63,12 @@ public final class FontFace: @unchecked Sendable {
     public var capHeight: CGFloat { metric(HB_OT_METRICS_TAG_CAP_HEIGHT) }
     public var xHeight: CGFloat { metric(HB_OT_METRICS_TAG_X_HEIGHT) }
 
+    /// The weight class and whether the face is italic or slanted.
+    public var weight: CGFloat { CGFloat(hb_style_get_value(font, HB_STYLE_TAG_WEIGHT)) }
+    public var isSlanted: Bool {
+        hb_style_get_value(font, HB_STYLE_TAG_ITALIC) != 0 || hb_style_get_value(font, HB_STYLE_TAG_SLANT_ANGLE) != 0
+    }
+
     private func hasGlyph(_ scalar: UInt32) -> Bool {
         var glyph: hb_codepoint_t = 0
         return hb_font_get_nominal_glyph(font, scalar, &glyph) != 0 && glyph != 0
