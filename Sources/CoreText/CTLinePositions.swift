@@ -22,10 +22,12 @@ public typealias CFOptionFlags = UInt
 }
 
 /// A character of a line that a caret can stand before and behind: its string indexes, counted
-/// from the line's start, and its two edges. CR and LF are two of them.
+/// from the line's start, and its two edges. CR and LF are two of them; a character that shaping
+/// removes belongs to the one before it and is one of its own only at the line's start.
 private struct CaretUnit {
     let start: Int
-    let end: Int
+    var end: Int
+    var isRemoved = false
     var leading: CGFloat = 0
     var trailing: CGFloat = 0
 }
@@ -45,10 +47,18 @@ private extension CTLine {
         var visible = ""
         var indexes: [Int] = []
         var index = 0
+        var removed = 0
         for character in text {
             let length = character.utf16.count
             if !character.isLineSeparator {
                 visible.append(character)
+                if character.isRemovedByShaping {
+                    removed += length
+                } else {
+                    // Shaping counts a glyph behind removed characters from the first of them.
+                    for place in indexes.indices.suffix(removed) { indexes[place] = index }
+                    removed = 0
+                }
                 indexes.append(contentsOf: index..<index + length)
             }
             index += length
@@ -72,10 +82,12 @@ private extension CTLine {
         }
         var groups: [[CaretUnit]] = []
         var index = 0
-        func append(_ length: Int, separator: Bool) {
-            let unit = CaretUnit(start: index, end: index + length)
-            // A separator has no glyph and never takes a share of the one before it.
-            if separator || advances[index] != nil || groups.isEmpty {
+        func append(_ length: Int, separator: Bool, removed: Bool = false) {
+            let unit = CaretUnit(start: index, end: index + length, isRemoved: removed)
+            if removed, let last = groups.last?.last, !last.isRemoved {
+                groups[groups.count - 1][groups[groups.count - 1].count - 1].end += length
+            } else if removed || separator || advances[index] != nil || groups.isEmpty {
+                // A separator has no glyph and never takes a share of the one before it.
                 groups.append([unit])
             } else {
                 groups[groups.count - 1].append(unit)
@@ -87,7 +99,8 @@ private extension CTLine {
                 append(1, separator: true)
                 append(1, separator: true)
             } else {
-                append(character.utf16.count, separator: character.isLineSeparator)
+                append(character.utf16.count, separator: character.isLineSeparator,
+                       removed: character.isRemovedByShaping)
             }
         }
         var units: [CaretUnit] = []
@@ -213,8 +226,8 @@ public func CTLineGetStringIndexForPosition(_ line: CTLine, _ position: CGPoint)
     let units = line.caretUnits(member: "CTLineGetStringIndexForPosition(_:_:)")
     // The empty line answers the value of kCFNotFound.
     guard !units.isEmpty else { return -1 }
-    // A NaN x passes no middle and so answers the line's first index.
-    let passed = units.prefix { position.x >= ($0.leading + $0.trailing) / 2 }
+    // Removed characters at the start answer with the one behind them. A NaN x passes every middle.
+    let passed = units.drop { $0.isRemoved }.prefix { !(position.x < ($0.leading + $0.trailing) / 2) }
     return line.range.location + (passed.last?.end ?? 0)
 }
 
@@ -271,7 +284,8 @@ public func CTLineGetBoundsWithOptions(_ line: CTLine, _ options: CTLineBoundsOp
 }
 
 public func CTLineGetPenOffsetForFlush(_ line: CTLine, _ flushFactor: CGFloat, _ flushWidth: Double) -> Double {
-    // A NaN factor or width gives no offset, as a factor or width of zero does.
-    guard flushFactor > 0, flushWidth > 0 else { return 0 }
-    return Double(min(flushFactor, 1)) * (flushWidth - Double(line.visibleWidth))
+    // A NaN factor or width stays NaN, except beside a width of zero or less.
+    guard !(flushWidth <= 0) else { return 0 }
+    let factor = flushFactor.isNaN ? flushFactor : min(max(flushFactor, 0), 1)
+    return Double(factor) * (flushWidth - Double(line.visibleWidth))
 }

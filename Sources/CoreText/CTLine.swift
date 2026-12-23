@@ -8,6 +8,13 @@ internal import NashiFontBackend
 internal extension Character {
     var isLineSeparator: Bool { isNewline }
     var isTrailingSpace: Bool { isWhitespace && !isNewline }
+    /// Whether shaping removes the whole character. It keeps the Hangul fillers, which are
+    /// default ignorable too.
+    var isRemovedByShaping: Bool {
+        unicodeScalars.allSatisfy {
+            $0.properties.isDefaultIgnorableCodePoint && !["\u{115F}", "\u{1160}", "\u{3164}", "\u{FFA0}"].contains($0)
+        }
+    }
 }
 
 internal func lineFont(_ text: NSAttributedString, member: String) -> CTFont? {
@@ -51,7 +58,9 @@ public class CTLine: Hashable {
             let visible = String(text.filter { !$0.isLineSeparator })
             let (advance, count) = font.measure(visible, following: following, member: member)
             width = advance
-            glyphCount = count + text.filter { $0.isLineSeparator }.utf16.count
+            // A removed character with no glyph before it to join counts as a glyph itself.
+            glyphCount = count + visible.prefix(while: { $0.isRemovedByShaping }).count
+                + text.filter { $0.isLineSeparator }.utf16.count
             let reversed = visible.reversed()
             let suffix = reversed.prefix(while: { $0.isTrailingSpace })
             visibleWidth = suffix.isEmpty ? width : font.measure(String(reversed.dropFirst(suffix.count).reversed()), member: member).0

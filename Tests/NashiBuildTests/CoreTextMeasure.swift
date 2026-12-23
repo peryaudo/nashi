@@ -137,14 +137,17 @@ func testPositionExtremes() {
     let width = CTLineGetTypographicBounds(line, nil, nil, nil)
     precondition(CTLineGetOffsetForStringIndex(line, Int.min, nil) == 0)
     precondition(CTLineGetOffsetForStringIndex(line, Int.max, nil) == width)
-    for (x, index) in [(-CGFloat.infinity, 0), (CGFloat.nan, 0), (CGFloat.infinity, 2)] {
+    for (x, index) in [(-CGFloat.infinity, 0), (CGFloat.nan, 2), (CGFloat.infinity, 2)] {
         precondition(CTLineGetStringIndexForPosition(line, CGPoint(x: x, y: CGFloat.nan)) == index, "\(x)")
     }
     for (factor, flushWidth, offset) in [
-        (CGFloat.nan, 100.0, 0.0), (1, Double.nan, 0), (0, Double.infinity, 0), (1, -Double.infinity, 0),
-        (-CGFloat.infinity, 100, 0), (CGFloat.infinity, 100, 100 - width), (0.5, Double.infinity, Double.infinity),
+        (1, -Double.infinity, 0.0), (-CGFloat.infinity, 100, 0), (CGFloat.infinity, 100, 100 - width),
+        (0.5, Double.infinity, Double.infinity), (CGFloat.nan, -1, 0),
     ] {
         precondition(CTLineGetPenOffsetForFlush(line, factor, flushWidth) == offset, "\(factor) \(flushWidth)")
+    }
+    for (factor, flushWidth) in [(CGFloat.nan, 100.0), (1, Double.nan), (0, Double.infinity)] {
+        precondition(CTLineGetPenOffsetForFlush(line, factor, flushWidth).isNaN, "\(factor) \(flushWidth)")
     }
 }
 // The marks of bounds_hanging_punctuation_latin, which cannot run on the target: one of its lines

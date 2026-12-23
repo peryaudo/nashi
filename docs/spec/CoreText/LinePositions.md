@@ -6,7 +6,7 @@ caret offsets, the bounds with options and the pen offset for flush text. For La
 font. Documentation statements are own-words summaries of the cited pages. Making a line, its typographic bounds,
 its string range and the test fonts' registration are in [LineMeasure.md](LineMeasure.md).
 
-State of this memo (2026-12-22): the oracle has answered U1 to U45, and not U46 to U48. Probe names below are public probes of this area.
+State of this memo (2026-12-22): the oracle has answered U1 to U48. Probe names below are public probes of this area.
 
 ## Sources
 
@@ -185,18 +185,21 @@ Pen offset
 - U44. The hit test uses the edges of the line shaped alone, as the carets do (`hit_kerned_pair`).
 - U45. U+3000 and U+00A0 at the end of a line are left out under hanging punctuation as a space is; 。 before a
   U+3000 stays in (`bounds_hanging_punctuation_arrangements`).
-
-## Asked, not yet answered
-
-- U46. Default ignorables that are a `Character` of their own (U+00AD, U+200B, U+2060, U+FEFF), inside a line and at
-  its start: `offset_composed_character`, `carets_composed_character`, `hit_composed_character`.
-- U47. NaN and infinite positions: `hit_latin_edges`. NaN and infinite flush factors and widths:
-  `pen_offset_factors`.
-- U48. Hanging punctuation where a space lies between two marks at an end, and on the lines of a wrapped frame
-  whose marks kern with what follows: `bounds_hanging_punctuation_arrangements`.
+- U46. A default ignorable that is a `Character` of its own (U+00AD, U+200B, U+2060, U+FEFF) belongs to the
+  character before it: one caret pair, no index between them, and no glyph. At the line's start it has its own
+  caret pair of no width and counts as a glyph, and the hit test answers it together with the character behind
+  it (`offset_composed_character`, `carets_composed_character`, `hit_composed_character`).
+- U47. A NaN or positive infinite x answers past the end, a negative infinite one the first index; y is not
+  read (`hit_latin_edges`). The flush factor is limited to 0…1 and a NaN one stays NaN; a width of 0 or less,
+  negative infinity included, gives 0, otherwise a NaN width gives NaN and factor 0 of an infinite width too
+  (`pen_offset_factors`).
+- U48. A space between two marks at an end stops the run, and a wrapped frame line's marks hang by their
+  advances in the line shaped alone (`bounds_hanging_punctuation_arrangements`).
 
 ## Not probed
 
+- Two or more removed characters at a line's start (each is taken to have its own caret pair and glyph), a line
+  of nothing else, and one behind a line separator.
 - Right-to-left and mixed-direction text, where the two offsets of D1 differ: the positional functions trap.
   Settled by a Hebrew string in Liberation Sans, both offsets at every index and every caret call.
 - Hanging with a mark of the classes [opts] names that U37 does not list (U+FE50 to U+FE52,
