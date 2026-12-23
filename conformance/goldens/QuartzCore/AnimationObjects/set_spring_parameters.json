@@ -1,0 +1,80 @@
+{
+  "probe": "QuartzCore/AnimationObjects/set_spring_parameters",
+  "records": [
+    {
+      "key": "spring",
+      "kind": "value",
+      "value": {
+        "damping": 14.0,
+        "initialVelocity": -3.0,
+        "mass": 2.5,
+        "settlingDuration": 2.661592,
+        "stiffness": 180.0
+      }
+    },
+    {
+      "key": "typedAllowsOverdamping",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "duration",
+      "kind": "value",
+      "value": 0.0
+    },
+    {
+      "key": "written",
+      "kind": "value",
+      "value": {
+        "damping": 9.0,
+        "initialVelocity": 4.0,
+        "mass": 1.5,
+        "settlingDuration": 2.329849,
+        "stiffness": 220.0
+      }
+    },
+    {
+      "key": "mass",
+      "kind": "value",
+      "value": ["number", 1.5]
+    },
+    {
+      "key": "stiffness",
+      "kind": "value",
+      "value": ["number", 220.0]
+    },
+    {
+      "key": "damping",
+      "kind": "value",
+      "value": ["number", 9.0]
+    },
+    {
+      "key": "initialVelocity",
+      "kind": "value",
+      "value": ["number", 4.0]
+    },
+    {
+      "key": "settlingDuration",
+      "kind": "value",
+      "value": ["number", 2.329849]
+    },
+    {
+      "key": "allowsOverdamping",
+      "kind": "value",
+      "value": ["number", 1.0]
+    },
+    {
+      "key": "perceptualDuration",
+      "kind": "value",
+      "value": ["number", 0.518817]
+    },
+    {
+      "key": "bounce",
+      "kind": "value",
+      "value": ["number", 0.752283]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "499fc09421b6c4931486bcb0a6872839521445ec515b6a7c77584baa66582506"
+}

@@ -1,0 +1,26 @@
+{
+  "probe": "QuartzCore/AnimationObjects/frame_rate_range_equal_bounds_assigned",
+  "records": [
+    {
+      "key": "unpreferred",
+      "kind": "value",
+      "value": {
+        "maximum": 48.0,
+        "minimum": 48.0,
+        "preferred": []
+      }
+    },
+    {
+      "key": "preferred",
+      "kind": "value",
+      "value": {
+        "maximum": 24.0,
+        "minimum": 24.0,
+        "preferred": [24.0]
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e147deb1340be90f46979a0d16b4d85cf33f0e117bcfce33d20c15098a2a8875"
+}

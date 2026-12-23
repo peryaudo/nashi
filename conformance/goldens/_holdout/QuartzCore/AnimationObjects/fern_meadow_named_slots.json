@@ -1,0 +1,58 @@
+{
+  "probe": "QuartzCore/AnimationObjects/fern_meadow_named_slots",
+  "records": [
+    {
+      "key": "typed",
+      "kind": "value",
+      "value": [9.0, 333.0, 21.0, 6.0, 1.25, 4.0]
+    },
+    {
+      "key": "typedAdditive",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "mass",
+      "kind": "value",
+      "value": ["number", 9.0]
+    },
+    {
+      "key": "beginTime",
+      "kind": "value",
+      "value": ["number", 1.25]
+    },
+    {
+      "key": "repeatCount",
+      "kind": "value",
+      "value": ["number", 4.0]
+    },
+    {
+      "key": "additive",
+      "kind": "value",
+      "value": ["number", 1.0]
+    },
+    {
+      "key": "isAdditive",
+      "kind": "value",
+      "value": ["number", 1.0]
+    },
+    {
+      "key": "keyPath",
+      "kind": "value",
+      "value": ["string", "shadowRadius"]
+    },
+    {
+      "key": "settlingDuration",
+      "kind": "value",
+      "value": ["number", 6.429322]
+    },
+    {
+      "key": "allowsOverdamping",
+      "kind": "value",
+      "value": ["number", 0.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c12a2a2e134e2b085104042f0952096af02f7984d362546931c998ce49213345"
+}

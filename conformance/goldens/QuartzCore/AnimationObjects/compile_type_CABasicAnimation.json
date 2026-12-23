@@ -1,0 +1,13 @@
+{
+  "probe": "QuartzCore/AnimationObjects/compile_type_CABasicAnimation",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ed428c9ca1b4acfeba7c32f13d1a799fe00328a6978c1ddce6bc3cbc9fb58ae8"
+}
