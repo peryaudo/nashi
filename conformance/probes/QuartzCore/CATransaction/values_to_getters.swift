@@ -20,6 +20,9 @@ func probe_QuartzCore_CATransaction_values_to_getters(_ r: Recorder) {
     r.record("disabledFromZero", CATransaction.disableActions())
     CATransaction.setValue(NSNumber(value: 7), forKey: kCATransactionDisableActions)
     r.record("disabledFromSeven", CATransaction.disableActions())
+    let function = CAMediaTimingFunction(controlPoints: 0.2, 0.8, 0.6, 0.4)
+    CATransaction.setValue(function, forKey: kCATransactionAnimationTimingFunction)
+    r.record("timingFromValue", CATransaction.animationTimingFunction() === function)
     CATransaction.commit()
     CATransaction.flush()
 }

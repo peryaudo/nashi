@@ -60,8 +60,9 @@ func probe_QuartzCore_CATransaction_layout_shown_on_flush(_ r: Recorder) {
     window.isHidden = false
     defer { window.isHidden = true }
     CATransaction.flush()
+    r.record("firstFlush", log.take())
     ProbeRunLoop.run(for: 0.05)
-    _ = log.take()
+    r.record("firstTurn", log.take())
     view.setNeedsDisplay()
     view.setNeedsLayout()
     layer.setNeedsLayout()

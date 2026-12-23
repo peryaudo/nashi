@@ -25,4 +25,9 @@ func probe_QuartzCore_CATransaction_completion_implicit_and_reentrant(_ r: Recor
     CATransaction.flush()
     ProbeRunLoop.run(for: 0.05)
     r.record("atEnd", log.entries)
+    log.entries = []
+    CATransaction.setCompletionBlock { log.entries.append("third") }
+    ProbeRunLoop.run(for: 0.05)
+    r.record("turnWithoutFlush", log.entries)
+    CATransaction.flush()
 }
