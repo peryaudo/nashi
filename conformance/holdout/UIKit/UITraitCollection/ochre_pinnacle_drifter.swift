@@ -4,7 +4,7 @@ import Foundation
 import ProbeKit
 
 private func font(_ f: UIFont) -> [String: Any] {
-    ["name": f.fontName, "pointSize": Double(f.pointSize), "lineHeight": Double(f.lineHeight)]
+    ["bold": f.fontDescriptor.symbolicTraits.contains(.traitBold), "pointSize": Double(f.pointSize), "lineHeight": Double(f.lineHeight)]
 }
 
 @MainActor

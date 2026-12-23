@@ -185,3 +185,8 @@ simulator's standing state.
 
 The entries constrained to `_UICustomRawRepresentableTraitDefinition` cannot be referenced by documented API, so they
 name `compile_undeclared_trait_members` as their compile probe.
+
+`UIImage.DynamicRange` and `UIImage.Configuration` are transcribed whole under `UIKit/UIImage`, because the traits
+`imageDynamicRange` and `imageConfiguration` name them; their compile probes are in this area. Font probes record the
+bold symbolic trait and line metrics, not the system font's name, which differs by design
+([UIFontTextStyles.md](UIFontTextStyles.md)).

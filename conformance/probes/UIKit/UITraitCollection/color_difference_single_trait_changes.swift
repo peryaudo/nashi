@@ -21,4 +21,11 @@ func probe_UIKit_UITraitCollection_color_difference_single_trait_changes(_ r: Re
     r.record("direction", differs(UITraitCollection(layoutDirection: .leftToRight), UITraitCollection(layoutDirection: .rightToLeft)))
     r.record("appearance", differs(UITraitCollection(activeAppearance: .active), UITraitCollection(activeAppearance: .inactive)))
     r.record("list", differs(UITraitCollection(listEnvironment: .plain), UITraitCollection(listEnvironment: .grouped)))
+    r.record("forceTouch", differs(UITraitCollection(forceTouchCapability: .unavailable), UITraitCollection(forceTouchCapability: .available)))
+    r.record("toolbar", differs(UITraitCollection(toolbarItemPresentationSize: .small), UITraitCollection(toolbarItemPresentationSize: .large)))
+    r.record("capture", differs(UITraitCollection(sceneCaptureState: .inactive), UITraitCollection(sceneCaptureState: .active)))
+    r.record("range", differs(UITraitCollection(imageDynamicRange: .standard), UITraitCollection(imageDynamicRange: .high)))
+    r.record("language", differs(UITraitCollection(typesettingLanguage: Locale.Language(identifier: "ja")), UITraitCollection(typesettingLanguage: Locale.Language(identifier: "th"))))
+    r.record("natural", differs(UITraitCollection(resolvesNaturalAlignmentWithBaseWritingDirection: false), UITraitCollection(resolvesNaturalAlignmentWithBaseWritingDirection: true)))
+    r.record("headroom", differs(UITraitCollection(hdrHeadroomUsageLimit: .inactive), UITraitCollection(hdrHeadroomUsageLimit: .active)))
 }
