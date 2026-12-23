@@ -632,6 +632,7 @@ extension Environment: MountProperty {
     fileprivate var retiresToolbarLast = false
     fileprivate var keepsListConditionalSection = false
     fileprivate var barButton: BarButton?
+    fileprivate var isHidden = false
     var shapePathInput: (revision: Int, rect: CGRect, path: Path)?
     var environmentInput: EnvironmentValues?
     var environmentOutput: EnvironmentValues?
@@ -916,14 +917,15 @@ private struct TextSpacing {
     }
 }
 
-// What a bar reads to shape a button through the views and modifiers around it.
+// What a bar reads to pad a button through the views and modifiers around it.
 private struct BarButton {
     var isText: Bool
-    var isHidden = false
 }
 
 @MainActor private struct ViewLayout {
     var barButton: BarButton?
+    // A bar reads it through the views and modifiers around the hidden view.
+    var isHidden = false
     var count = 0
     var options: [PickerOption] = []
     var isModifierOutput = false
@@ -1514,11 +1516,13 @@ private struct SafeArea {
 
     fileprivate func build(_ view: any View, node: ViewNode, environment: EnvironmentValues, revision: Int) -> ViewLayout {
         var layout = buildContent(view, node: node, environment: environment, revision: revision)
-        // A view around a single other view is the button that view is.
-        if layout.barButton == nil, node.visited.count == 1 {
-            layout.barButton = node.children[node.visited.first!]?.barButton
+        // A view around a single other view is the button that view is, and as hidden.
+        if layout.barButton == nil, node.visited.count == 1, let child = node.children[node.visited.first!] {
+            layout.barButton = child.barButton
+            layout.isHidden = layout.isHidden || child.isHidden
         }
         node.barButton = layout.barButton
+        node.isHidden = layout.isHidden
         return layout
     }
 
@@ -2126,9 +2130,7 @@ internal nonisolated struct LayoutModifierView<Content: View>: View, LayoutView,
             return ViewLayout(count: child.count, sizing: { child.size(proposed($0)) },
                               draw: { child.render(in: $0, proposal: proposed($1)) })
         case .hidden:
-            var button = child.barButton
-            button?.isHidden = true
-            return ViewLayout(barButton: button, count: child.count, options: child.options, sizing: child.size, spacer: child.spacer, zeroSpacingEdges: child.zeroSpacingEdges, textSpacing: child.textSpacing, draw: { rect, proposal in
+            return ViewLayout(barButton: child.barButton, isHidden: true, count: child.count, options: child.options, sizing: child.size, spacer: child.spacer, zeroSpacingEdges: child.zeroSpacingEdges, textSpacing: child.textSpacing, draw: { rect, proposal in
                 HiddenLayout.$active.withValue(true) { child.render(in: rect, proposal: proposal) }
             })
         case let .safe(regions, edges):
@@ -4014,7 +4016,7 @@ private struct NavigationScreenIdentity: Hashable {
 }
 
 @MainActor private final class NavigationHostingContentView: UIView {}
-// The oracle's tree holds private views of the capsule's size around a bar's text button.
+// The oracle's tree holds private views of the capsule's size around a bar's items.
 @MainActor private final class NavigationButtonShapeView: UIView {}
 @MainActor private final class NavigationToolbarHostingView: UIView {}
 
@@ -4568,7 +4570,7 @@ private func nashiMakeHostedNavigationController(_ bar: UINavigationBar) -> UINa
     private var buttonShape: NavigationButtonShapeView?
 
     // The one shape behind the bar's buttons, under their views (NavigationStack memo, "The shape behind a text button").
-    func showsButtonShape(_ frame: CGRect?) {
+    func showsItemShape(_ frame: CGRect?) {
         buttonShape?.removeFromSuperview()
         buttonShape = nil
         guard let frame, let lowest = bar.subviews.first(where: { $0 is NavigationToolbarHostingView }) else { return }
@@ -5034,9 +5036,9 @@ internal nonisolated struct NavigationStackView<Root: View>: View, LayoutView {
             engine.navigationRegion = oldRegion
             var preferences: Preferences = [:]
             var visibleToolbarIDs: Set<ObjectIdentifier> = []
-            // The span of the items' capsules, shaped as one when every shown item is a button.
-            var buttonSpan = CGRect.null
-            var onlyButtons = true
+            // The span of the shown items' capsules, shaped as one.
+            var itemSpan = CGRect.null
+            var isLight = true
             for (index, key) in screenKeys.enumerated() {
                 if let value = mount.preferences[key] { merge(&preferences, value) }
                 let shown = index == screenKeys.count - 1 && barHeight > 0
@@ -5059,11 +5061,11 @@ internal nonisolated struct NavigationStackView<Root: View>: View, LayoutView {
                         engine.drawingView = itemView
                         merge(&preferences, layout.render(in: frame))
                         engine.drawingView = oldDrawingView
-                        if layout.count > 0 && layout.barButton?.isHidden != true {
+                        if layout.count > 0 && !layout.isHidden {
                             let capsule = CGRect(x: trailing - capsuleWidth, y: barFrame.minY, width: capsuleWidth, height: 44)
-                            buttonSpan = buttonSpan.union(mount.bar.convert(capsule, from: host.window))
+                            itemSpan = itemSpan.union(mount.bar.convert(capsule, from: host.window))
                             // The shape is recorded in the light appearance only.
-                            onlyButtons = onlyButtons && layout.barButton != nil && item.input.environment.colorScheme == .light
+                            isLight = isLight && item.input.environment.colorScheme == .light
                         }
                     } else {
                         let render = { HiddenLayout.$active.withValue(true) { layout.render(in: frame) } }
@@ -5091,7 +5093,7 @@ internal nonisolated struct NavigationStackView<Root: View>: View, LayoutView {
             mount.previousToolbars = Dictionary(uniqueKeysWithValues: zip(screenKeys, screens.map { $0.toolbar.map(\.input) }))
             for (key, view) in mount.toolbarViews where !visibleToolbarIDs.contains(key) { view.removeFromSuperview() }
             mount.toolbarViews = mount.toolbarViews.filter { visibleToolbarIDs.contains($0.key) }
-            mount.showsButtonShape(onlyButtons && !buttonSpan.isNull ? buttonSpan : nil)
+            mount.showsItemShape(isLight && !itemSpan.isNull ? itemSpan : nil)
             if barHeight > 0 && hasBack && !HiddenLayout.active {
                 let back = CGRect(x: barFrame.minX + 16, y: barFrame.minY, width: 44, height: 44)
                 engine.tapRegions.append(.init(node: ObjectIdentifier(node), rect: back, count: 1, action: .button { mount.back() }))

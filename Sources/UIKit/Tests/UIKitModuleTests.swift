@@ -7056,6 +7056,60 @@ final class UIKitNavigationTests: XCTestCase {
                 }
             }
 
+            // Items that are no buttons, or not only a button: a view, a link, and an image.
+            struct Linked: View {
+                var body: some View {
+                    NavigationStack {
+                        List { Color.clear.frame(height: 44) }
+                            .navigationTitle(" ")
+                            .toolbar { ToolbarItem { NavigationLink(destination: Color.clear) { Text("Shelve") } } }
+                            .toolbar { ToolbarItem { Text("Gather") } }
+                    }
+                }
+            }
+
+            struct Pictured: View {
+                var body: some View {
+                    let image = UIGraphicsImageRenderer(size: CGSize(width: 30, height: 20)).image { context in
+                        UIColor.red.setFill()
+                        context.fill(CGRect(x: 0, y: 0, width: 30, height: 20))
+                    }
+                    return NavigationStack {
+                        List { Color.clear.frame(height: 44) }
+                            .navigationTitle(" ")
+                            .toolbar { ToolbarItem { Button(action: {}, label: { Image(uiImage: image) }) } }
+                            .toolbar { ToolbarItem { Button(action: {}, label: { Path(CGRect(x: 0, y: 0, width: 20, height: 20)).frame(width: 20, height: 20) }) } }
+                            .toolbar { ToolbarItem { Button(action: {}, label: {
+                                HStack { Text("Shut"); Color(UIColor.red).frame(width: 20, height: 20) }
+                            }) } }
+                    }
+                }
+            }
+
+            // Items that show nothing, beside one that does.
+            struct Vanished: View {
+                var body: some View {
+                    NavigationStack {
+                        List { Color.clear.frame(height: 44) }
+                            .navigationTitle(" ")
+                            .toolbar { ToolbarItem { Button(action: {}, label: { Text("Shelve") }) } }
+                            .toolbar { ToolbarItem { Color(UIColor.red).frame(width: 20, height: 20).hidden().padding(4) } }
+                            .toolbar { ToolbarItem { Button(action: {}, label: { Text("Gather") }).hidden() } }
+                    }
+                }
+            }
+
+            struct Unseen: View {
+                var body: some View {
+                    NavigationStack {
+                        List { Color.clear.frame(height: 44) }
+                            .navigationTitle(" ")
+                            .toolbar { ToolbarItem { Color(UIColor.red).frame(width: 20, height: 20).hidden() } }
+                            .toolbar { ToolbarItem { EmptyView() } }
+                    }
+                }
+            }
+
             // One shape spans the items' views, `inset` points past the outer ones.
             @MainActor func verifyItems<V: View>(_ root: V, items count: Int, inset: Double) {
                 let window = UIWindow(frame: UIScreen.main.bounds)
@@ -7116,15 +7170,28 @@ final class UIKitNavigationTests: XCTestCase {
                 } else if CommandLine.arguments.contains("items") {
                     verifyItems(Pair(), items: 2, inset: 10)
                     verifyItems(Block(), items: 1, inset: 10)
-                    for root in [AnyView(Bare()), AnyView(Beside())] {
-                        let window = UIWindow(frame: UIScreen.main.bounds)
-                        window.rootViewController = UIHostingController(rootView: root)
-                        window.makeKeyAndVisible()
-                        settle(window)
-                        precondition(shapeViews(window).isEmpty, "no lone button, no shape")
-                        window.isHidden = true
-                        window.rootViewController = nil
-                    }
+                    // A view's capsule is 4 points past it on each side, a button's 10.
+                    verifyItems(Bare(), items: 1, inset: 4)
+                    verifyItems(Beside(), items: 1, inset: 4)
+                    verifyItems(Linked(), items: 2, inset: 4)
+                    verifyItems(Pictured(), items: 3, inset: 10)
+                    // The hidden items stand left of the shown one and are outside its shape.
+                    let window = UIWindow(frame: UIScreen.main.bounds)
+                    window.rootViewController = UIHostingController(rootView: Vanished())
+                    window.makeKeyAndVisible()
+                    settle(window)
+                    let items = views(window).filter { String(describing: type(of: $0)).contains("NavigationToolbarHostingView") }
+                        .map { $0.convert($0.bounds, to: window) }
+                    let rightmost = items.max { $0.maxX < $1.maxX }!
+                    let shapes = shapeViews(window)
+                    precondition(items.count == 3 && shapes.count == 1
+                                 && abs(shapes[0].minX - (rightmost.minX - 10)) < 0.001
+                                 && abs(shapes[0].maxX - (rightmost.maxX + 10)) < 0.001, "shapes \(shapes) items \(items)")
+                    window.rootViewController = UIHostingController(rootView: Unseen())
+                    settle(window)
+                    precondition(shapeViews(window).isEmpty, "nothing shown, no shape")
+                    window.isHidden = true
+                    window.rootViewController = nil
                 } else {
                     verifyBack()
                     verifySheet(Shelf())

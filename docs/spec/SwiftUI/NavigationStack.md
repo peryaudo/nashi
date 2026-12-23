@@ -424,11 +424,16 @@ The target gives the only toolbar item of a screen, when it is a `Button<Text>`,
 text on each side and at least 44, so the text is in its middle and the capsule is 115.333333 wide for a text of 87.333333, ending 16 points
 from the bar's edge. Another button's capsule is 10 points wider than its label on each side and at least 44.
 
-When every toolbar item of the screen is a `Button`, the target fills one shape, 44 high, over the span of their capsules, with
-(251, 251, 255) in the light appearance. A private view under the items carries the fill; the oracle's trees hold private views of that size.
-A bar with an item that is not a `Button` has no shape.
-A `Button` stays one behind view modifiers, a modifier's body or a view of its own that holds nothing else; a hidden one has no shape and
-leaves the others theirs.
+The page of `sharedBackgroundVisibility(_:)` (https://developer.apple.com/documentation/swiftui/toolbarcontent/sharedbackgroundvisibility(_:),
+read 2026-12-23) says that in contexts such as the iOS navigation bar toolbar items are given a glass background, shared by the items of one
+logical group, and that hiding it puts an item in a group of its own. The target declares neither that modifier nor `ToolbarSpacer`, so a bar's
+items are one group.
+
+In the light appearance the target therefore fills one shape, 44 high, over the span of the capsules of all the shown items, with
+(251, 251, 255), whatever an item holds: a button with a text, image, shape or stack label, a `NavigationLink`, or any other view. A private view
+under the items carries the fill; the oracle's trees hold private views of that size. A `Button` keeps its padding behind view modifiers, a
+modifier's body or a view of its own that holds nothing else; an item that is not a `Button` has its content 4 points inside, as before. An item
+that is hidden, or has no content, is left out of the span and leaves the others their shape.
 The target draws the shape's shadow and rim in a simple form ([below](#the-shadow-and-the-rim)). The dependence on the backdrop belongs to
 the material and is not drawn (PROMPT.md §8, L5).
 
@@ -511,12 +516,13 @@ recorded and is 107.666667 wide, since the replacement font draws the two texts 
 ### Not probed
 
 - The dark appearance, and a back button that shows a title.
-- The shape around a button behind modifiers or a view of its own, around a hidden button, and around a `NavigationLink` item: the bar's
-  views with `Done` under `disabled(true)`, under `padding()`, under `hidden()` beside a second button, and with a link would settle them.
-  The target shapes no link.
+- The shape around a button behind modifiers or a view of its own, around a hidden button, and around an item that is not a button: the bar's
+  views with `Done` under `disabled(true)`, under `padding()`, under `hidden()` beside a second button, and with a `NavigationLink`, a `Text`
+  or a colored rectangle as the item would settle them. The padding of those last three on the target is its own choice.
 - The font and width of a bar button's text, and the 14 points on each side of it: the global frames of the label's text and of the shape for
   `Text` labels `Close`, `Allow Push` and `Done` as the only item, on a root screen and in a sheet, beside the widths of those texts at
   regular, medium and semibold weight would settle them.
 - The shape around several items: its frame and the labels' for two buttons with other titles and for three, from separate `toolbar` modifiers
   and from one `ToolbarItemGroup`; and for a button beside a view that is not a button.
+- Whether items that share a group can have a shape each: items of other kinds side by side would settle it.
 - The shape around a label that is not a `Text`: its frame and the label's for colored rectangles 10, 40 and 100 wide.

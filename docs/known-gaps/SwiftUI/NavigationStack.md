@@ -65,8 +65,9 @@ The entries of the types named here that exist are under `SwiftUI/<Type>`, which
 
 - The shape behind a text button ([memo](../../spec/SwiftUI/NavigationStack.md#the-shape-behind-a-text-button-in-the-bar)) is one color,
   with one simple [shadow and rim](../../spec/SwiftUI/NavigationStack.md#the-shadow-and-the-rim), not the material's pixels: the
-  dependence on the backdrop (255, 220, 173 over the probe's painted color) is not drawn (PROMPT.md §8, L5). The shape is left out in the dark appearance, and for a bar with an item that is not a `Button`;
-  neither is observed. The width of a shape
+  dependence on the backdrop (255, 220, 173 over the probe's painted color) is not drawn (PROMPT.md §8, L5). The shape is left out in the dark appearance,
+  which is not observed. Every shown item has the shape; the padding around an item that is not a `Button`, a `NavigationLink` among them, is not
+  observed either. `ToolbarSpacer` and `sharedBackgroundVisibility(_:)`, which would split the shape, are not declared. The width of a shape
   follows the replacement font's text ([SystemFont gaps](SystemFont.md#the-shapes-behind-the-bars-buttons)).
 - The circle behind the back button is drawn the same way and left out in the dark appearance and beside a back title. The color of the back button's mark is open for
   `SwiftUI/ControlIcons`.

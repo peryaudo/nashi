@@ -313,7 +313,8 @@ text above calls one of them quarantined, it is history. What the last two asked
   107.666667 at 278.333333, from the replacement font's text widths.
 - `swatch_label_capsule_points` does not build: the target declares no `Color.RGBColorSpace`, so no `Color(.sRGB, red:green:blue:)`, a type of
   the area `SwiftUI/Color`. The shape it records, 50 wide around a label 30 wide,
-  is the one the target's rule gives; a unit test reads such a shape with another label.
+  is the one the target's rule gives; unit tests read such shapes around other labels. A circle label waits likewise: the target declares no
+  `Circle`, of the area `SwiftUI/Shapes`.
 - Open for `SwiftUI/ControlIcons`: `return_mark_dark_standing` fails on the mark's color, (25, 25, 29) on the oracle and the tint on the target.
   `return_mark_ink_tinted`, which records the same under a tint, does not build for the missing `Color.RGBColorSpace`.
 
