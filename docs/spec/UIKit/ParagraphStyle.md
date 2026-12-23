@@ -119,50 +119,51 @@ recorded whole (every ISO 639-1 code, written as a literal list in the probe).
   `standard` (iOS 14) [LS]. Raw values are not stated.
 - `OptionKey`: a `String`-backed key [TT]; the string is not stated.
 
-## Unspecified: confirm with a probe
+## Unspecified: what the oracle answered
 
-- U1. Raw values of every case of the three enumerations, of the three strategy members, and the
-  string of `OptionKey.columnTerminators`; whether `standard` is a union of the other two.
-- U2. `init(rawValue:)` of each enumeration for a value with no case (e.g. -1, 99): `nil`, or a
-  value that keeps the raw value.
-- U3. Default tab stops: the 12 locations (first at 0 or at 28), their `alignment` raw values and
-  `options`.
-- U4. Each property of `default`, of `NSParagraphStyle()` and of `NSMutableParagraphStyle()`
-  (including `lineBreakStrategy`, `usesDefaultHyphenation`, `baseWritingDirection`, `textLists`,
-  `textBlocks`); whether two reads of `default` are the same object; its dynamic class.
-- U5. Setting a negative value on each "nonnegative" property: stored, clamped to 0, ignored, or
-  the process ends. Likewise `hyphenationFactor` outside 0...1, and a negative
-  `lineHeightMultiple` or `defaultTabInterval`. One probe per possible end of process.
-- U6. NaN and infinity in a `CGFloat` setter: stored or altered.
-- U7. `hyphenationFactor` read with `usesDefaultHyphenation` true, for stored 0.0 and 0.5.
-- U8. `tabStops` setter with unsorted input: order kept or sorted; equal locations: order among
-  them; duplicates kept or merged. The same for `addTabStop(_:)` (appended at the end or inserted
-  by location, onto the default 12 and onto an empty array).
-- U9. `removeTabStop(_:)` with an equal but distinct tab; with equal location and other alignment;
-  with other options only; with two equal stops; with no match.
-- U10. Assigning `nil` to the mutable `tabStops`: empty array, the default 12, or `nil` read back.
-- U11. `copy()` of an immutable style: same instance or new; `copy()` of a mutable style: its class
-  and whether later mutation of the source shows; `mutableCopy()` of each: class, independence.
-- U12. `setParagraphStyle(_:)` with `default` after every property was changed; with itself; with a
-  source whose tab array is changed afterwards.
-- U13. `isEqual` and `==`: between a mutable and an immutable style with the same values; styles
-  differing in exactly one property (one case per property, so that an ignored property shows);
-  equal values reached by different setters; a style against `nil` and another type.
-- U14. `hash`: equal for equal styles; whether it changes with each property; its value for
-  `default` is recorded only if stable between runs.
-- U15. `NSTextTab` equality and hash across alignment, location, and options; `copy()` identity;
-  `init` with natural, justified and right alignment (what `alignment` reads back); negative
-  location; whether `options` is returned as given.
-- U16. `columnTerminators(for:)` for `nil`, `en_US`, `de_DE`, `fr_FR`, `ar_SA`: which of `.`, `,`,
-  `\u{066B}`, tab and newline are members.
-- U17. `defaultWritingDirection(forLanguage:)` for every ISO 639-1 code; for `nil`, `""`, an unknown
-  code, `he-IL`, `en_US`, a script subtag (`az-Arab`, `pa-Arab`, `pa-Guru`), uppercase input, and
-  the old codes `iw`, `ji`, `in`; whether any answer is `natural`.
-- U18. Whether `textBlocks`, `NSTextBlock` and `NSTextList` compile with the oracle's SDK (their
-  pages give iOS 6 and 7), and whether `NSParagraphStyle` and `NSMutableParagraphStyle` are
-  `Sendable` to the compiler.
-- U19. `description` of a style and of a tab is not specified by any page read; a probe of it is
-  optional.
+Probe names are files of `conformance/probes/UIKit/ParagraphStyle/`.
+
+- U1. `NSTextAlignment` left 0, center 1, right 2, justified 3, natural 4; `NSLineBreakMode` 0...5 in
+  the order listed above; `NSWritingDirection` natural -1, leftToRight 0, rightToLeft 1
+  (`raw_values_*`). `pushOut` 1, `hangulWordPriority` 2, `standard` 0xFFFF, not their union
+  (`line_break_strategy_values`). The key's string is `NSTabColumnTerminatorsAttributeName`
+  (`option_key_values`).
+- U2. A value with no case gives a value that keeps it (`unknown_raw_values`).
+- U3. 12 left-aligned stops at 28, 56 ... 336 with no options (`default_tab_stops`).
+- U4. Every property of `default` and of both `init()`s is zero, false or empty, but natural
+  alignment, natural direction, word wrapping and the 12 stops. `default` is one object of exactly
+  `NSParagraphStyle` (`default_values`, `init_*_values`, `default_identity`).
+- U5. Negative values are stored as given, and so is a factor above 1 (`negative_*`,
+  `hyphenationFactor_above_one`). The pages' "nonnegative" is not enforced.
+- U6. NaN and infinity are stored (`set_nan`, `set_infinity`).
+- U7. With `usesDefaultHyphenation`, a stored 0 reads 0.9 and a stored 0.5 reads 0.5
+  (`default_hyphenation_reading`).
+- U8. The setter keeps the given order (`tab_stops_unsorted`, `tab_stops_equal_locations`): the
+  simulator contradicts "sorted by location". `addTabStop(_:)` puts a stop after those at its
+  location, in a sorted array (`add_tab_stop_to_default`, `add_tab_stop_to_empty`).
+- U9. `removeTabStop(_:)` removes the first stop equal to the argument, options included; another
+  alignment or other options match nothing (`remove_tab_stop_*`). The page names only location and
+  type.
+- U10. Assigning `nil` restores the default 12 stops (`tab_stops_nil`).
+- U11. `copy()` of an immutable style is itself; of a mutable one, a new immutable style.
+  `mutableCopy()` is always a new, independent mutable style (`copy_*`, `mutable_copy`).
+- U12. `setParagraphStyle(_:)` makes every getter read as the argument's (`set_paragraph_style_replaces`),
+  but with itself as argument `allowsDefaultTighteningForTruncation` becomes false
+  (`set_paragraph_style_self`). The receiver is then unequal to a style whose getters all agree
+  with it, with an equal hash (`equality_by_different_routes`, `set_paragraph_style_replaces`).
+- U13. Equality ignores the class and compares every property (`equality_*`).
+- U14. Of the properties, only alignment, the two head indents and the tab stops changed the hash
+  in `equality_single_property`.
+- U15. A tab is equal by alignment, location and options; tabs that differ only in an option's value
+  have one hash. `copy()` is the receiver; `init` keeps every alignment and a negative location
+  (`tab_equality`, `tab_copy`, `tab_init_values`, `tab_options_round_trip`).
+- U16. One character: the locale's decimal separator, `.` for `en_US` and for `nil` on the oracle
+  host, `,` for `de_DE` and `fr_FR`, U+066B for `ar_SA` (`column_terminators_*`).
+- U17. Right to left for `ar dv fa he ks ps sd ug ur yi` of the ISO 639-1 codes, left to right for
+  the others; never natural (`writing_direction_*`). swift-foundation's
+  `Locale.Language.characterDirection` gives each recorded answer, and Nashi uses it.
+- U18. Answered by the build below.
+- U19. Not probed.
 
 ## What the oracle's build refused
 
@@ -180,15 +181,13 @@ entries are corrected.
 
 ## Declarations
 
-`Sources/UIKit/NSParagraphStyle.swift`. Points where they may differ from Apple's and what settles
-them:
+`Sources/UIKit/NSParagraphStyle.swift`.
 
-- The enumerations are Swift enums with no assigned raw values; `rawValue` and `init(rawValue:)`
-  trap until U1 and U2 are answered. If U2 shows that unknown values are kept, an enum cannot
-  express it and the shape of `UIModalPresentationStyle` (a struct) is the alternative.
-- `NSMutableParagraphStyle.tabStops` is declared `[NSTextTab]`, not `[NSTextTab]!`, because the
-  read-only property it overrides is not optional. The implementer must make assignment of `nil`
-  compile (the toolchain may allow the optional override for an `@objc` member).
+- The three enumerations are structs with static members, as `UIModalPresentationStyle` is,
+  because an enum cannot keep an unknown raw value (U2).
+- `NSMutableParagraphStyle.tabStops` is `[NSTextTab]!`, so that `nil` can be assigned, and
+  `NSParagraphStyle.tabStops` is `[NSTextTab]`. An override cannot add the optionality, so the
+  mutable one is a second property (`@_nonoverride`) over the same storage.
 - `NSTextAlignment.init(_:)` is not declared (see the known gaps).
 
 ## Probes
@@ -205,4 +204,20 @@ The public probes are in `conformance/probes/UIKit/ParagraphStyle/`. The holdout
 ## Not probed
 
 `description` (U19), archiving, the macOS-only members, and everything a style does to layout.
-`NSTextList` is never constructed, so only empty `textLists` arrays are probed.
+`NSTextList` is never constructed, so only empty `textLists` arrays are probed. Where Nashi had to
+choose:
+
+- What sets a style apart after `setParagraphStyle(_:)`: Nashi keeps a mark that equality compares
+  and copies carry, and that a later setter does not clear. Settled by comparing two styles that
+  both replaced from one source, such a style against its source after setters, and a replacement
+  from such a style.
+- `addTabStop(_:)` on an unsorted array: Nashi inserts before the first stop farther from the
+  margin. A NaN location therefore goes to the end.
+- The hash counts the tab stops and no more of them; a tab's hash counts its options. Settled by
+  the hash of styles with equally many, different stops and of tabs with different option keys.
+- A style or tab holding NaN equals itself by identity; its copy compares by value, so it differs.
+- `hyphenationFactor` of -0.0 or NaN with `usesDefaultHyphenation`: -0.0 reads 0.9, NaN stays.
+- `defaultWritingDirection(forLanguage:)` outside the recorded inputs follows
+  swift-foundation; for `nil` Nashi uses the current locale's language.
+- `columnTerminators(for:)` of other locales follows their decimal separator, and traps when a
+  locale has none.

@@ -5,40 +5,39 @@
 import Foundation
 internal import NashiRuntime
 
-public enum NSTextAlignment: RawRepresentable, Hashable, Sendable, BitwiseCopyable {
-    case left
-    case center
-    case right
-    case justified
-    case natural
+@frozen
+public struct NSTextAlignment: RawRepresentable, Hashable, Sendable, BitwiseCopyable {
+    public static let left = Self(rawValue: 0)!
+    public static let center = Self(rawValue: 1)!
+    public static let right = Self(rawValue: 2)!
+    public static let justified = Self(rawValue: 3)!
+    public static let natural = Self(rawValue: 4)!
 
-    public init?(rawValue: Int) { nashiUnimplemented("NSTextAlignment.init(rawValue:)") }
-    public var rawValue: Int { nashiUnimplemented("NSTextAlignment.rawValue") }
+    public init?(rawValue: Int) { self.rawValue = rawValue }
+    public let rawValue: Int
 }
 
-public enum NSLineBreakMode: RawRepresentable, Hashable, Sendable, BitwiseCopyable {
-    case byWordWrapping
-    case byCharWrapping
-    case byClipping
-    case byTruncatingHead
-    case byTruncatingTail
-    case byTruncatingMiddle
+@frozen
+public struct NSLineBreakMode: RawRepresentable, Hashable, Sendable, BitwiseCopyable {
+    public static let byWordWrapping = Self(rawValue: 0)!
+    public static let byCharWrapping = Self(rawValue: 1)!
+    public static let byClipping = Self(rawValue: 2)!
+    public static let byTruncatingHead = Self(rawValue: 3)!
+    public static let byTruncatingTail = Self(rawValue: 4)!
+    public static let byTruncatingMiddle = Self(rawValue: 5)!
 
-    public init?(rawValue: Int) { nashiUnimplemented("NSLineBreakMode.init(rawValue:)") }
-    public var rawValue: Int { nashiUnimplemented("NSLineBreakMode.rawValue") }
+    public init?(rawValue: Int) { self.rawValue = rawValue }
+    public let rawValue: Int
 }
 
-public enum NSWritingDirection: RawRepresentable, Hashable, Sendable, BitwiseCopyable {
-    case natural
-    case leftToRight
-    case rightToLeft
+@frozen
+public struct NSWritingDirection: RawRepresentable, Hashable, Sendable, BitwiseCopyable {
+    public static let natural = Self(rawValue: -1)!
+    public static let leftToRight = Self(rawValue: 0)!
+    public static let rightToLeft = Self(rawValue: 1)!
 
-    public init?(rawValue: Int) { nashiUnimplemented("NSWritingDirection.init(rawValue:)") }
-    public var rawValue: Int { nashiUnimplemented("NSWritingDirection.rawValue") }
-}
-
-open class NSTextBlock: NSObject {
-    public override init() { nashiUnimplemented("NSTextBlock.init()") }
+    public init?(rawValue: Int) { self.rawValue = rawValue }
+    public let rawValue: Int
 }
 
 open class NSTextList: NSObject {
@@ -47,160 +46,271 @@ open class NSTextList: NSObject {
 
 open class NSTextTab: NSObject, NSCopying, NSSecureCoding {
     public struct OptionKey: RawRepresentable, Hashable, Sendable {
-        public init(rawValue: String) { nashiUnimplemented("NSTextTab.OptionKey.init(rawValue:)") }
-        public var rawValue: String { nashiUnimplemented("NSTextTab.OptionKey.rawValue") }
-        public static var columnTerminators: OptionKey { nashiUnimplemented("NSTextTab.OptionKey.columnTerminators") }
+        public init(rawValue: String) { self.rawValue = rawValue }
+        public let rawValue: String
+        public static let columnTerminators = OptionKey(rawValue: "NSTabColumnTerminatorsAttributeName")
     }
 
     public init(textAlignment alignment: NSTextAlignment, location loc: CGFloat, options: [NSTextTab.OptionKey: Any] = [:]) {
-        nashiUnimplemented("NSTextTab.init(textAlignment:location:options:)")
+        self.alignment = alignment
+        location = loc
+        self.options = options
+        super.init()
     }
 
     public required init?(coder: NSCoder) { nashiUnimplemented("NSTextTab.init(coder:)") }
 
-    open var alignment: NSTextAlignment { nashiUnimplemented("NSTextTab.alignment") }
-    open var location: CGFloat { nashiUnimplemented("NSTextTab.location") }
-    open var options: [NSTextTab.OptionKey: Any] { nashiUnimplemented("NSTextTab.options") }
+    open private(set) var alignment: NSTextAlignment
+    open private(set) var location: CGFloat
+    open private(set) var options: [NSTextTab.OptionKey: Any]
 
     open class func columnTerminators(for aLocale: Locale?) -> CharacterSet {
-        nashiUnimplemented("NSTextTab.columnTerminators(for:)")
+        guard let separator = (aLocale ?? .current).decimalSeparator else {
+            nashiUnimplemented("NSTextTab.columnTerminators(for:)")
+        }
+        return CharacterSet(charactersIn: separator)
     }
 
-    open func copy(with zone: NSZone? = nil) -> Any { nashiUnimplemented("NSTextTab.copy(with:)") }
+    open override func isEqual(_ object: Any?) -> Bool {
+        guard let other = object as? NSTextTab else { return false }
+        if other === self { return true }
+        return alignment == other.alignment && location == other.location && options.count == other.options.count
+            && options.allSatisfy { key, value in other.options[key].map { Self.sameValue(value, $0) } ?? false }
+    }
+
+    open override var hash: Int {
+        var hasher = Hasher()
+        hasher.combine(alignment)
+        hasher.combine(location)
+        hasher.combine(options.count)
+        return hasher.finalize()
+    }
+
+    private static func sameValue(_ a: Any, _ b: Any) -> Bool {
+        if let a = a as? AnyHashable, let b = b as? AnyHashable { return a == b }
+        return a as AnyObject === b as AnyObject
+    }
+
+    open func copy(with zone: NSZone? = nil) -> Any { self }
     open func encode(with coder: NSCoder) { nashiUnimplemented("NSTextTab.encode(with:)") }
-    open class var supportsSecureCoding: Bool { nashiUnimplemented("NSTextTab.supportsSecureCoding") }
+    open class var supportsSecureCoding: Bool { true }
 }
 
 open class NSParagraphStyle: NSObject, NSCopying, NSMutableCopying, NSSecureCoding {
+    @frozen
     public struct LineBreakStrategy: OptionSet, Sendable, BitwiseCopyable {
-        public init(rawValue: UInt) { nashiUnimplemented("NSParagraphStyle.LineBreakStrategy.init(rawValue:)") }
-        public var rawValue: UInt { nashiUnimplemented("NSParagraphStyle.LineBreakStrategy.rawValue") }
+        public init(rawValue: UInt) { self.rawValue = rawValue }
+        public private(set) var rawValue: UInt
 
-        public static var pushOut: LineBreakStrategy { nashiUnimplemented("NSParagraphStyle.LineBreakStrategy.pushOut") }
-        public static var hangulWordPriority: LineBreakStrategy { nashiUnimplemented("NSParagraphStyle.LineBreakStrategy.hangulWordPriority") }
-        public static var standard: LineBreakStrategy { nashiUnimplemented("NSParagraphStyle.LineBreakStrategy.standard") }
+        public static let pushOut = LineBreakStrategy(rawValue: 1)
+        public static let hangulWordPriority = LineBreakStrategy(rawValue: 2)
+        public static let standard = LineBreakStrategy(rawValue: 0xFFFF)
     }
 
-    public override init() { nashiUnimplemented("NSParagraphStyle.init()") }
+    fileprivate struct Values {
+        nonisolated(unsafe) static let defaultTabStops = (1...12).map {
+            NSTextTab(textAlignment: .left, location: CGFloat($0) * 28)
+        }
+
+        var alignment = NSTextAlignment.natural
+        var firstLineHeadIndent: CGFloat = 0
+        var headIndent: CGFloat = 0
+        var tailIndent: CGFloat = 0
+        var lineHeightMultiple: CGFloat = 0
+        var maximumLineHeight: CGFloat = 0
+        var minimumLineHeight: CGFloat = 0
+        var lineSpacing: CGFloat = 0
+        var paragraphSpacing: CGFloat = 0
+        var paragraphSpacingBefore: CGFloat = 0
+        var tabStops = defaultTabStops
+        var defaultTabInterval: CGFloat = 0
+        var textLists: [NSTextList] = []
+        var lineBreakMode = NSLineBreakMode.byWordWrapping
+        var lineBreakStrategy: LineBreakStrategy = []
+        var hyphenationFactor: Float = 0
+        var usesDefaultHyphenation = false
+        var allowsDefaultTighteningForTruncation = false
+        var baseWritingDirection = NSWritingDirection.natural
+        /// Set by `setParagraphStyle(_:)`. No getter shows it, but equality does.
+        var isReplaced = false
+
+        func equals(_ other: Values) -> Bool {
+            alignment == other.alignment && firstLineHeadIndent == other.firstLineHeadIndent
+                && headIndent == other.headIndent && tailIndent == other.tailIndent
+                && lineHeightMultiple == other.lineHeightMultiple && maximumLineHeight == other.maximumLineHeight
+                && minimumLineHeight == other.minimumLineHeight && lineSpacing == other.lineSpacing
+                && paragraphSpacing == other.paragraphSpacing && paragraphSpacingBefore == other.paragraphSpacingBefore
+                && tabStops == other.tabStops && defaultTabInterval == other.defaultTabInterval
+                && textLists == other.textLists && lineBreakMode == other.lineBreakMode
+                && lineBreakStrategy == other.lineBreakStrategy && hyphenationFactor == other.hyphenationFactor
+                && usesDefaultHyphenation == other.usesDefaultHyphenation
+                && allowsDefaultTighteningForTruncation == other.allowsDefaultTighteningForTruncation
+                && baseWritingDirection == other.baseWritingDirection && isReplaced == other.isReplaced
+        }
+    }
+
+    fileprivate var values = Values()
+
+    public override init() { super.init() }
     public required init?(coder: NSCoder) { nashiUnimplemented("NSParagraphStyle.init(coder:)") }
 
-    open class var `default`: NSParagraphStyle { nashiUnimplemented("NSParagraphStyle.default") }
+    private nonisolated(unsafe) static let shared = NSParagraphStyle()
+    open class var `default`: NSParagraphStyle { shared }
+
     open class func defaultWritingDirection(forLanguage languageName: String?) -> NSWritingDirection {
-        nashiUnimplemented("NSParagraphStyle.defaultWritingDirection(forLanguage:)")
+        let language = languageName.map { Locale.Language(identifier: $0) } ?? Locale.current.language
+        return language.characterDirection == .rightToLeft ? .rightToLeft : .leftToRight
     }
 
-    open var alignment: NSTextAlignment { nashiUnimplemented("NSParagraphStyle.alignment") }
-    open var firstLineHeadIndent: CGFloat { nashiUnimplemented("NSParagraphStyle.firstLineHeadIndent") }
-    open var headIndent: CGFloat { nashiUnimplemented("NSParagraphStyle.headIndent") }
-    open var tailIndent: CGFloat { nashiUnimplemented("NSParagraphStyle.tailIndent") }
-    open var lineHeightMultiple: CGFloat { nashiUnimplemented("NSParagraphStyle.lineHeightMultiple") }
-    open var maximumLineHeight: CGFloat { nashiUnimplemented("NSParagraphStyle.maximumLineHeight") }
-    open var minimumLineHeight: CGFloat { nashiUnimplemented("NSParagraphStyle.minimumLineHeight") }
-    open var lineSpacing: CGFloat { nashiUnimplemented("NSParagraphStyle.lineSpacing") }
-    open var paragraphSpacing: CGFloat { nashiUnimplemented("NSParagraphStyle.paragraphSpacing") }
-    open var paragraphSpacingBefore: CGFloat { nashiUnimplemented("NSParagraphStyle.paragraphSpacingBefore") }
-    open var tabStops: [NSTextTab] { nashiUnimplemented("NSParagraphStyle.tabStops") }
-    open var defaultTabInterval: CGFloat { nashiUnimplemented("NSParagraphStyle.defaultTabInterval") }
-    open var textBlocks: [NSTextBlock] { nashiUnimplemented("NSParagraphStyle.textBlocks") }
-    open var textLists: [NSTextList] { nashiUnimplemented("NSParagraphStyle.textLists") }
-    open var lineBreakMode: NSLineBreakMode { nashiUnimplemented("NSParagraphStyle.lineBreakMode") }
-    open var lineBreakStrategy: NSParagraphStyle.LineBreakStrategy { nashiUnimplemented("NSParagraphStyle.lineBreakStrategy") }
-    open var hyphenationFactor: Float { nashiUnimplemented("NSParagraphStyle.hyphenationFactor") }
-    open var usesDefaultHyphenation: Bool { nashiUnimplemented("NSParagraphStyle.usesDefaultHyphenation") }
-    open var allowsDefaultTighteningForTruncation: Bool { nashiUnimplemented("NSParagraphStyle.allowsDefaultTighteningForTruncation") }
-    open var baseWritingDirection: NSWritingDirection { nashiUnimplemented("NSParagraphStyle.baseWritingDirection") }
+    open var alignment: NSTextAlignment { values.alignment }
+    open var firstLineHeadIndent: CGFloat { values.firstLineHeadIndent }
+    open var headIndent: CGFloat { values.headIndent }
+    open var tailIndent: CGFloat { values.tailIndent }
+    open var lineHeightMultiple: CGFloat { values.lineHeightMultiple }
+    open var maximumLineHeight: CGFloat { values.maximumLineHeight }
+    open var minimumLineHeight: CGFloat { values.minimumLineHeight }
+    open var lineSpacing: CGFloat { values.lineSpacing }
+    open var paragraphSpacing: CGFloat { values.paragraphSpacing }
+    open var paragraphSpacingBefore: CGFloat { values.paragraphSpacingBefore }
+    open var tabStops: [NSTextTab] { values.tabStops }
+    open var defaultTabInterval: CGFloat { values.defaultTabInterval }
+    open var textLists: [NSTextList] { values.textLists }
+    open var lineBreakMode: NSLineBreakMode { values.lineBreakMode }
+    open var lineBreakStrategy: NSParagraphStyle.LineBreakStrategy { values.lineBreakStrategy }
+    open var hyphenationFactor: Float {
+        values.usesDefaultHyphenation && values.hyphenationFactor == 0 ? 0.9 : values.hyphenationFactor
+    }
+    open var usesDefaultHyphenation: Bool { values.usesDefaultHyphenation }
+    open var allowsDefaultTighteningForTruncation: Bool { values.allowsDefaultTighteningForTruncation }
+    open var baseWritingDirection: NSWritingDirection { values.baseWritingDirection }
 
-    open func copy(with zone: NSZone? = nil) -> Any { nashiUnimplemented("NSParagraphStyle.copy(with:)") }
-    open func mutableCopy(with zone: NSZone? = nil) -> Any { nashiUnimplemented("NSParagraphStyle.mutableCopy(with:)") }
+    open override func isEqual(_ object: Any?) -> Bool {
+        guard let other = object as? NSParagraphStyle else { return false }
+        return other === self || values.equals(other.values)
+    }
+
+    open override var hash: Int {
+        var hasher = Hasher()
+        hasher.combine(values.alignment)
+        hasher.combine(values.firstLineHeadIndent)
+        hasher.combine(values.headIndent)
+        hasher.combine(values.tabStops.count)
+        return hasher.finalize()
+    }
+
+    open func copy(with zone: NSZone? = nil) -> Any { self }
+
+    open func mutableCopy(with zone: NSZone? = nil) -> Any {
+        let copy = NSMutableParagraphStyle()
+        copy.values = values
+        return copy
+    }
+
     open func encode(with coder: NSCoder) { nashiUnimplemented("NSParagraphStyle.encode(with:)") }
-    open class var supportsSecureCoding: Bool { nashiUnimplemented("NSParagraphStyle.supportsSecureCoding") }
+    open class var supportsSecureCoding: Bool { true }
 }
 
-open class NSMutableParagraphStyle: NSParagraphStyle, @unchecked Sendable {
+open class NSMutableParagraphStyle: NSParagraphStyle {
     open override var alignment: NSTextAlignment {
-        get { nashiUnimplemented("NSMutableParagraphStyle.alignment") }
-        set { nashiUnimplemented("NSMutableParagraphStyle.alignment") }
+        get { super.alignment }
+        set { values.alignment = newValue }
     }
     open override var firstLineHeadIndent: CGFloat {
-        get { nashiUnimplemented("NSMutableParagraphStyle.firstLineHeadIndent") }
-        set { nashiUnimplemented("NSMutableParagraphStyle.firstLineHeadIndent") }
+        get { super.firstLineHeadIndent }
+        set { values.firstLineHeadIndent = newValue }
     }
     open override var headIndent: CGFloat {
-        get { nashiUnimplemented("NSMutableParagraphStyle.headIndent") }
-        set { nashiUnimplemented("NSMutableParagraphStyle.headIndent") }
+        get { super.headIndent }
+        set { values.headIndent = newValue }
     }
     open override var tailIndent: CGFloat {
-        get { nashiUnimplemented("NSMutableParagraphStyle.tailIndent") }
-        set { nashiUnimplemented("NSMutableParagraphStyle.tailIndent") }
+        get { super.tailIndent }
+        set { values.tailIndent = newValue }
     }
     open override var lineHeightMultiple: CGFloat {
-        get { nashiUnimplemented("NSMutableParagraphStyle.lineHeightMultiple") }
-        set { nashiUnimplemented("NSMutableParagraphStyle.lineHeightMultiple") }
+        get { super.lineHeightMultiple }
+        set { values.lineHeightMultiple = newValue }
     }
     open override var maximumLineHeight: CGFloat {
-        get { nashiUnimplemented("NSMutableParagraphStyle.maximumLineHeight") }
-        set { nashiUnimplemented("NSMutableParagraphStyle.maximumLineHeight") }
+        get { super.maximumLineHeight }
+        set { values.maximumLineHeight = newValue }
     }
     open override var minimumLineHeight: CGFloat {
-        get { nashiUnimplemented("NSMutableParagraphStyle.minimumLineHeight") }
-        set { nashiUnimplemented("NSMutableParagraphStyle.minimumLineHeight") }
+        get { super.minimumLineHeight }
+        set { values.minimumLineHeight = newValue }
     }
     open override var lineSpacing: CGFloat {
-        get { nashiUnimplemented("NSMutableParagraphStyle.lineSpacing") }
-        set { nashiUnimplemented("NSMutableParagraphStyle.lineSpacing") }
+        get { super.lineSpacing }
+        set { values.lineSpacing = newValue }
     }
     open override var paragraphSpacing: CGFloat {
-        get { nashiUnimplemented("NSMutableParagraphStyle.paragraphSpacing") }
-        set { nashiUnimplemented("NSMutableParagraphStyle.paragraphSpacing") }
+        get { super.paragraphSpacing }
+        set { values.paragraphSpacing = newValue }
     }
     open override var paragraphSpacingBefore: CGFloat {
-        get { nashiUnimplemented("NSMutableParagraphStyle.paragraphSpacingBefore") }
-        set { nashiUnimplemented("NSMutableParagraphStyle.paragraphSpacingBefore") }
+        get { super.paragraphSpacingBefore }
+        set { values.paragraphSpacingBefore = newValue }
     }
-    open override var tabStops: [NSTextTab] {
-        get { nashiUnimplemented("NSMutableParagraphStyle.tabStops") }
-        set { nashiUnimplemented("NSMutableParagraphStyle.tabStops") }
+    // A second property rather than an override, which cannot add the optionality that assigning nil needs.
+    @_nonoverride open var tabStops: [NSTextTab]! {
+        get { values.tabStops }
+        set { values.tabStops = newValue ?? Values.defaultTabStops }
     }
     open override var defaultTabInterval: CGFloat {
-        get { nashiUnimplemented("NSMutableParagraphStyle.defaultTabInterval") }
-        set { nashiUnimplemented("NSMutableParagraphStyle.defaultTabInterval") }
-    }
-    open override var textBlocks: [NSTextBlock] {
-        get { nashiUnimplemented("NSMutableParagraphStyle.textBlocks") }
-        set { nashiUnimplemented("NSMutableParagraphStyle.textBlocks") }
+        get { super.defaultTabInterval }
+        set { values.defaultTabInterval = newValue }
     }
     open override var textLists: [NSTextList] {
-        get { nashiUnimplemented("NSMutableParagraphStyle.textLists") }
-        set { nashiUnimplemented("NSMutableParagraphStyle.textLists") }
+        get { super.textLists }
+        set { values.textLists = newValue }
     }
     open override var lineBreakMode: NSLineBreakMode {
-        get { nashiUnimplemented("NSMutableParagraphStyle.lineBreakMode") }
-        set { nashiUnimplemented("NSMutableParagraphStyle.lineBreakMode") }
+        get { super.lineBreakMode }
+        set { values.lineBreakMode = newValue }
     }
     open override var lineBreakStrategy: NSParagraphStyle.LineBreakStrategy {
-        get { nashiUnimplemented("NSMutableParagraphStyle.lineBreakStrategy") }
-        set { nashiUnimplemented("NSMutableParagraphStyle.lineBreakStrategy") }
+        get { super.lineBreakStrategy }
+        set { values.lineBreakStrategy = newValue }
     }
     open override var hyphenationFactor: Float {
-        get { nashiUnimplemented("NSMutableParagraphStyle.hyphenationFactor") }
-        set { nashiUnimplemented("NSMutableParagraphStyle.hyphenationFactor") }
+        get { super.hyphenationFactor }
+        set { values.hyphenationFactor = newValue }
     }
     open override var usesDefaultHyphenation: Bool {
-        get { nashiUnimplemented("NSMutableParagraphStyle.usesDefaultHyphenation") }
-        set { nashiUnimplemented("NSMutableParagraphStyle.usesDefaultHyphenation") }
+        get { super.usesDefaultHyphenation }
+        set { values.usesDefaultHyphenation = newValue }
     }
     open override var allowsDefaultTighteningForTruncation: Bool {
-        get { nashiUnimplemented("NSMutableParagraphStyle.allowsDefaultTighteningForTruncation") }
-        set { nashiUnimplemented("NSMutableParagraphStyle.allowsDefaultTighteningForTruncation") }
+        get { super.allowsDefaultTighteningForTruncation }
+        set { values.allowsDefaultTighteningForTruncation = newValue }
     }
     open override var baseWritingDirection: NSWritingDirection {
-        get { nashiUnimplemented("NSMutableParagraphStyle.baseWritingDirection") }
-        set { nashiUnimplemented("NSMutableParagraphStyle.baseWritingDirection") }
+        get { super.baseWritingDirection }
+        set { values.baseWritingDirection = newValue }
+    }
+
+    open override func copy(with zone: NSZone? = nil) -> Any {
+        let copy = NSParagraphStyle()
+        copy.values = values
+        return copy
     }
 
     open func setParagraphStyle(_ obj: NSParagraphStyle) {
-        nashiUnimplemented("NSMutableParagraphStyle.setParagraphStyle(_:)")
+        // Cleared before the source is read: a style that replaces itself loses this flag alone.
+        values.allowsDefaultTighteningForTruncation = false
+        values = obj.values
+        values.isReplaced = true
     }
-    open func addTabStop(_ anObject: NSTextTab) { nashiUnimplemented("NSMutableParagraphStyle.addTabStop(_:)") }
-    open func removeTabStop(_ anObject: NSTextTab) { nashiUnimplemented("NSMutableParagraphStyle.removeTabStop(_:)") }
+
+    /// Inserts before the first stop farther from the margin, after those at the same location.
+    open func addTabStop(_ anObject: NSTextTab) {
+        let index = values.tabStops.firstIndex { $0.location > anObject.location } ?? values.tabStops.endIndex
+        values.tabStops.insert(anObject, at: index)
+    }
+
+    open func removeTabStop(_ anObject: NSTextTab) {
+        if let index = values.tabStops.firstIndex(of: anObject) {
+            values.tabStops.remove(at: index)
+        }
+    }
 }

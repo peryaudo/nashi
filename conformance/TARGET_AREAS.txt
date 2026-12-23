@@ -194,3 +194,4 @@ CoreGraphics/CGContext
 CoreGraphics/CGImageInventory
 UIKit/DrawRect
 ImageIO/ImageDestination
+UIKit/ParagraphStyle
