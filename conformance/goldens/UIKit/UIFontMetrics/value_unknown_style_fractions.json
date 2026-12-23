@@ -1,0 +1,13 @@
+{
+  "probe": "UIKit/UIFontMetrics/value_unknown_style_fractions",
+  "records": [
+    {
+      "key": "values",
+      "kind": "value",
+      "value": [0.0, 0.666667, 10.666667, 17.333333, -17.333333, 100.333333]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "11c5467f710afce7113dd1b25ac460e54ddecd7ea3454aa6f6e12830d5e2cd6f"
+}

@@ -1,0 +1,38 @@
+{
+  "probe": "UIKit/UIFontMetrics/equality_across_categories",
+  "records": [
+    {
+      "key": "smallFaces",
+      "kind": "value",
+      "value": ["BIZUDGothic-Regular", "BIZUDGothic-Regular"]
+    },
+    {
+      "key": "smallPointSizes",
+      "kind": "value",
+      "value": [15.0, 15.0]
+    },
+    {
+      "key": "small",
+      "kind": "value",
+      "value": [true, true, true]
+    },
+    {
+      "key": "mediumFaces",
+      "kind": "value",
+      "value": ["BIZUDGothic-Regular", "BIZUDGothic-Regular"]
+    },
+    {
+      "key": "mediumPointSizes",
+      "kind": "value",
+      "value": [15.0, 15.0]
+    },
+    {
+      "key": "medium",
+      "kind": "value",
+      "value": [true, true, true]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c465de1a18d8e7ba058ea80f8ebfbe9bd2b6ebd9711bd7d96657107da1e7d779"
+}

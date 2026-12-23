@@ -1,0 +1,53 @@
+{
+  "probe": "UIKit/UIFontMetrics/equality_across_positive_maximums",
+  "records": [
+    {
+      "key": "aboveBaseAtLargeFaces",
+      "kind": "value",
+      "value": ["BIZUDGothic-Regular", "BIZUDGothic-Regular"]
+    },
+    {
+      "key": "aboveBaseAtLargePointSizes",
+      "kind": "value",
+      "value": [17.0, 17.0]
+    },
+    {
+      "key": "aboveBaseAtLarge",
+      "kind": "value",
+      "value": [false, false, false]
+    },
+    {
+      "key": "aboveScaledAtLargestFaces",
+      "kind": "value",
+      "value": ["BIZUDGothic-Regular", "BIZUDGothic-Regular"]
+    },
+    {
+      "key": "aboveScaledAtLargestPointSizes",
+      "kind": "value",
+      "value": [48.0, 48.0]
+    },
+    {
+      "key": "aboveScaledAtLargest",
+      "kind": "value",
+      "value": [false, false, false]
+    },
+    {
+      "key": "aboveScaledAgainstNoneFaces",
+      "kind": "value",
+      "value": ["BIZUDGothic-Regular", "BIZUDGothic-Regular"]
+    },
+    {
+      "key": "aboveScaledAgainstNonePointSizes",
+      "kind": "value",
+      "value": [48.0, 48.0]
+    },
+    {
+      "key": "aboveScaledAgainstNone",
+      "kind": "value",
+      "value": [false, false, false]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "cb5d128c33731ede082ab146b45f24b2f73e0f852122d26b0187e14881754f5a"
+}

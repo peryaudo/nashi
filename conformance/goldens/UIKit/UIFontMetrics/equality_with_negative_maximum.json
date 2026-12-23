@@ -1,0 +1,68 @@
+{
+  "probe": "UIKit/UIFontMetrics/equality_with_negative_maximum",
+  "records": [
+    {
+      "key": "largeAgainstNoneFaces",
+      "kind": "value",
+      "value": ["BIZUDGothic-Regular", "BIZUDGothic-Regular"]
+    },
+    {
+      "key": "largeAgainstNonePointSizes",
+      "kind": "value",
+      "value": [17.0, 17.0]
+    },
+    {
+      "key": "largeAgainstNone",
+      "kind": "value",
+      "value": [false, true, false]
+    },
+    {
+      "key": "largeBetweenNegativesFaces",
+      "kind": "value",
+      "value": ["BIZUDGothic-Regular", "BIZUDGothic-Regular"]
+    },
+    {
+      "key": "largeBetweenNegativesPointSizes",
+      "kind": "value",
+      "value": [17.0, 17.0]
+    },
+    {
+      "key": "largeBetweenNegatives",
+      "kind": "value",
+      "value": [false, true, false]
+    },
+    {
+      "key": "largestAgainstNoneFaces",
+      "kind": "value",
+      "value": ["BIZUDGothic-Regular", "BIZUDGothic-Regular"]
+    },
+    {
+      "key": "largestAgainstNonePointSizes",
+      "kind": "value",
+      "value": [48.0, 48.0]
+    },
+    {
+      "key": "largestAgainstNone",
+      "kind": "value",
+      "value": [false, true, false]
+    },
+    {
+      "key": "largestBetweenNegativesFaces",
+      "kind": "value",
+      "value": ["BIZUDGothic-Regular", "BIZUDGothic-Regular"]
+    },
+    {
+      "key": "largestBetweenNegativesPointSizes",
+      "kind": "value",
+      "value": [48.0, 48.0]
+    },
+    {
+      "key": "largestBetweenNegatives",
+      "kind": "value",
+      "value": [false, true, false]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "3e55e3810f750e2e1985e04b0b6f06953308080ca673dbcdeb24b9d2eda34110"
+}
