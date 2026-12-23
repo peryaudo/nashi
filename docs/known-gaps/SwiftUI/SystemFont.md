@@ -270,3 +270,5 @@ width rule for all inputs. See [NavigationStack](../../spec/SwiftUI/NavigationSt
 The eight `list_header_*` probes fail on the target: `list_header_color_inset_grouped_dark`, `list_header_color_inset_grouped_light`, `list_header_color_plain_dark`,
 `list_header_color_plain_light`, `list_header_font_inset_grouped`, `list_header_font_plain`, `list_header_settings_inset_grouped` and `list_header_settings_plain`, on widths, glyph boxes
 and glyph extents of the replacement font; their color samples agree. See [List](List.md#section-header-text-and-styles-m14).
+
+- Review finding open, not verified against the oracle: `Sources/UIKit/UILabel.swift`:127: `UILabel.textColor` of the label inside a searchable field's `UISearchTextField` while the field holds a non-empty query: the target reports `UIColor.label`.
