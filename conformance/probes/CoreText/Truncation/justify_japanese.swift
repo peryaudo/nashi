@@ -220,4 +220,15 @@ func probe_CoreText_Truncation_justify_japanese(_ r: Recorder) {
             }
         }
     }
+    do {
+        guard let biz20 = checkedFont("BIZUDGothic-Regular", 20) else { return }
+        let texts: [(String, String)] = [("longEnd", "\u{30B3}\u{30D4}\u{30FC}\u{6A5F}"), ("longSpaced", "\u{30B3}\u{30FC}\u{30D2}\u{30FC} \u{3092}"), ("longLatin", "\u{30D0}\u{30FC}abc\u{30FC}\u{3042} \u{6F22}"), ("iteration", "\u{4EBA}\u{3005}\u{306E} \u{58F0}"), ("kanaIteration", "\u{3044}\u{3059}\u{309E}\u{30DF}\u{30B9}\u{30BA}\u{30FD} \u{6F22}"), ("smallKana", "\u{3063}\u{3083}\u{30C3}\u{30E3}\u{6F22} \u{3042}\u{3041}"), ("symbols", "\u{6771}\u{30FB}\u{897F}\u{301C}\u{5357}\u{FF01}\u{5317}\u{FF1F} \u{2026}\u{6F22}"), ("fullwidth", "\u{FF21}\u{FF22}\u{6F22}\u{FF11}\u{FF12} \u{FF08}\u{5B57}\u{FF09}")]
+        for (name, text) in texts {
+            let line = makeLine(text, biz20)
+            describe(line, name + ".marks.source")
+            for less in [0.5, 1, 2, 4, 8, 20, 40] {
+                justify("\(name).marks\(Int(less * 10))", line, 1, measured(line) - less)
+            }
+        }
+    }
 }
