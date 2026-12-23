@@ -30,9 +30,84 @@
       "key": "font.advanceA",
       "kind": "value",
       "value": [12.999023, 0.0]
+    },
+    {
+      "key": "lighter.nil",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "lighter.testFont",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "lighter.size",
+      "kind": "value",
+      "value": 21.0
+    },
+    {
+      "key": "lighter.name",
+      "kind": "value",
+      "value": "LiberationSans"
+    },
+    {
+      "key": "lighter.ascent",
+      "kind": "value",
+      "value": 19.010742
+    },
+    {
+      "key": "lighter.advanceA",
+      "kind": "value",
+      "value": [14.006836, 0.0]
+    },
+    {
+      "key": "heavier.nil",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "heavier.testFont",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "heavier.size",
+      "kind": "value",
+      "value": 21.0
+    },
+    {
+      "key": "heavier.name",
+      "kind": "value",
+      "value": "BIZUDGothic-Bold"
+    },
+    {
+      "key": "heavier.ascent",
+      "kind": "value",
+      "value": 18.477539
+    },
+    {
+      "key": "heavier.advanceA",
+      "kind": "value",
+      "value": [10.5, 0.0]
+    },
+    {
+      "key": "unknownStyle.nil",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "unknownStyle.testFont",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "unknownStyle.size",
+      "kind": "value",
+      "value": 21.0
     }
   ],
   "schema": 1,
   "screenshots": [],
-  "source_sha256": "079100e23436dccc01c75a668f14892e2ea3d70e6b3bd27080d0d1e404355593"
+  "source_sha256": "d2ec06c79c85aed0f217b61d502c93b21bbc5bb7a14a7697b4c625c0105cd64a"
 }

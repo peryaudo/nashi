@@ -17,9 +17,70 @@
       "value": {
         "NSFontNameAttribute": "BIZUDGothic-Regular"
       }
+    },
+    {
+      "key": "sizeMandatory.nil",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "sizeMandatory.testFont",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "sizeMandatory.attributes",
+      "kind": "value",
+      "value": {
+        "NSFontNameAttribute": "LiberationSans-Bold"
+      }
+    },
+    {
+      "key": "sizeMandatoryList.nil",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "sizeMandatoryList.count",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "sizeMandatoryList.0.nil",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "sizeMandatoryList.0.testFont",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "sizeMandatoryList.0.attributes",
+      "kind": "value",
+      "value": {
+        "NSFontNameAttribute": "LiberationSans-Bold"
+      }
+    },
+    {
+      "key": "sizeLacking.nil",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "sizeLacking.testFont",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "sizeLacking.attributes",
+      "kind": "value",
+      "value": {
+        "NSFontNameAttribute": "BIZUDGothic-Regular"
+      }
     }
   ],
   "schema": 1,
   "screenshots": [],
-  "source_sha256": "0594b7b49497bfa86de68de8f823a31207116f50dbada34709bb1a6810ec0f14"
+  "source_sha256": "d6671970db7daadfa02c87c6135e8a24596e8277d4cfc873c6a2a5e0db04c837"
 }

@@ -90,9 +90,79 @@
       "key": "callOnly.advanceA",
       "kind": "value",
       "value": [6.669922, 0.0]
+    },
+    {
+      "key": "quarterTurn.nil",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "quarterTurn.testFont",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "quarterTurn.size",
+      "kind": "value",
+      "value": 24.0
+    },
+    {
+      "key": "quarterTurn.name",
+      "kind": "value",
+      "value": "LiberationSans"
+    },
+    {
+      "key": "quarterTurn.ascent",
+      "kind": "value",
+      "value": 0.0
+    },
+    {
+      "key": "quarterTurn.advanceA",
+      "kind": "value",
+      "value": [0.0, 0.0]
+    },
+    {
+      "key": "quarterTurn.descent",
+      "kind": "value",
+      "value": 0.0
+    },
+    {
+      "key": "slantedBaseline.nil",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "slantedBaseline.testFont",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "slantedBaseline.size",
+      "kind": "value",
+      "value": 24.0
+    },
+    {
+      "key": "slantedBaseline.name",
+      "kind": "value",
+      "value": "LiberationSans"
+    },
+    {
+      "key": "slantedBaseline.ascent",
+      "kind": "value",
+      "value": 21.726563
+    },
+    {
+      "key": "slantedBaseline.advanceA",
+      "kind": "value",
+      "value": [16.007813, 0.0]
+    },
+    {
+      "key": "slantedBaseline.descent",
+      "kind": "value",
+      "value": 5.085938
     }
   ],
   "schema": 1,
   "screenshots": [],
-  "source_sha256": "c2cec30fb4a8032beeebdebf31c821aa0325560e250327da28d689ec0a6946ce"
+  "source_sha256": "ad26605850d7c7ddca018b3e66195876cbc1a239de22c356e87734e938ea1175"
 }
