@@ -1,0 +1,76 @@
+{
+  "probe": "CoreText/FontMetrics/vertical_glyph_numbers_beyond_count",
+  "records": [
+    {
+      "key": "atCountAdvance.sum",
+      "kind": "value",
+      "value": 0.0
+    },
+    {
+      "key": "atCountAdvance.each",
+      "kind": "value",
+      "value": [
+        [0.0, 0.0]
+      ]
+    },
+    {
+      "key": "atCountRect.overall",
+      "kind": "value",
+      "value": [0.0, 0.0, 0.0, 0.0]
+    },
+    {
+      "key": "atCountRect.overallIsNull",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "atCountRect.each",
+      "kind": "value",
+      "value": [
+        [0.0, 0.0, 0.0, 0.0]
+      ]
+    },
+    {
+      "key": "atCountRect.eachIsNull",
+      "kind": "value",
+      "value": [false]
+    },
+    {
+      "key": "largestAdvance.sum",
+      "kind": "value",
+      "value": 0.0
+    },
+    {
+      "key": "largestAdvance.each",
+      "kind": "value",
+      "value": [
+        [0.0, 0.0]
+      ]
+    },
+    {
+      "key": "largestRect.overall",
+      "kind": "value",
+      "value": [0.0, 0.0, 0.0, 0.0]
+    },
+    {
+      "key": "largestRect.overallIsNull",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "largestRect.each",
+      "kind": "value",
+      "value": [
+        [0.0, 0.0, 0.0, 0.0]
+      ]
+    },
+    {
+      "key": "largestRect.eachIsNull",
+      "kind": "value",
+      "value": [false]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e251457252cecb4a28cf1edb587e745143e5930152c72cee71eab9468013d568"
+}
