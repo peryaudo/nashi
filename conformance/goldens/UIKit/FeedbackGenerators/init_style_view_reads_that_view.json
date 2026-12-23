@@ -50,9 +50,19 @@
       "key": "detached_rigid",
       "kind": "value",
       "value": "first"
+    },
+    {
+      "key": "attached_override_calls",
+      "kind": "value",
+      "value": ["willMove:that_view", "didMove:that_view"]
+    },
+    {
+      "key": "detached_override_calls",
+      "kind": "value",
+      "value": ["willMove:that_view", "didMove:that_view"]
     }
   ],
   "schema": 1,
   "screenshots": [],
-  "source_sha256": "88e6cd2ed13756faaff36504ed64e94003c6ae963865ecf317d2fe67ddefd3e2"
+  "source_sha256": "330196c63e5814a8a0f1f2467a4330c92ead13ba96e18910d30d0b74a100c706"
 }

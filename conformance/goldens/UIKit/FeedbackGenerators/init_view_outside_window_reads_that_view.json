@@ -15,9 +15,19 @@
       "key": "selection",
       "kind": "value",
       "value": "first"
+    },
+    {
+      "key": "impact_override_calls",
+      "kind": "value",
+      "value": ["willMove:that_view", "didMove:that_view"]
+    },
+    {
+      "key": "notification_override_calls",
+      "kind": "value",
+      "value": ["willMove:that_view", "didMove:that_view"]
     }
   ],
   "schema": 1,
   "screenshots": [],
-  "source_sha256": "dd3640a2e5b0b384c229b11ba4be23ce042662a698f317e4ca0f34ce83ec6e28"
+  "source_sha256": "01620bd020df0711fef239a3e744ee5e385b553a4a24194fb5ee5609c9dcacca"
 }

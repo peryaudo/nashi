@@ -1,0 +1,28 @@
+{
+  "probe": "UIKit/FeedbackGenerators/creating_bound_selection_subclass_reports_hand_movement",
+  "records": [
+    {
+      "key": "hosted_calls",
+      "kind": "value",
+      "value": ["willMove:that_view", "didMove:that_view"]
+    },
+    {
+      "key": "hosted_bound",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "orphan_calls",
+      "kind": "value",
+      "value": ["willMove:that_view", "didMove:that_view"]
+    },
+    {
+      "key": "orphan_bound",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a078d2936fc2f21a855318633bcbacebfe8e4bcab0fae5b2f5f076c38e919b1b"
+}
