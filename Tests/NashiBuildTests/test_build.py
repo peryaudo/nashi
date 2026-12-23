@@ -226,7 +226,10 @@ class BuildTests(unittest.TestCase):
                                  ("unmappedLine", "CTLineCreateWithAttributedString(_:)"),
                                  ("unmappedFrame", "CTFramesetterCreateWithAttributedString(_:)"),
                                  ("narrowSpace", "CTLineCreateWithAttributedString(_:)"),
-                                 ("ellipse", "CTFramesetterCreateFrame(_:_:_:_:)")):
+                                 ("ellipse", "CTFramesetterCreateFrame(_:_:_:_:)"),
+                                 ("hangingUnrecorded", "CTLineGetBoundsWithOptions.useHangingPunctuation"),
+                                 ("hangingSpaced", "CTLineGetBoundsWithOptions.useHangingPunctuation"),
+                                 ("rightToLeft", "CTLineGetOffsetForStringIndex(_:_:_:)")):
                 with self.subTest(mode=mode):
                     rejected = subprocess.run([*command, mode], cwd=scratch, env=environment,
                                               capture_output=True, text=True, timeout=HANG_LIMIT)

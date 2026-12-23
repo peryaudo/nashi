@@ -196,3 +196,4 @@ UIKit/DrawRect
 ImageIO/ImageDestination
 UIKit/ParagraphStyle
 UIKit/UIFontMetrics
+CoreText/LinePositions

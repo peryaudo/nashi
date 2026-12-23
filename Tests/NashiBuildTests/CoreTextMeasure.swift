@@ -127,6 +127,26 @@ func testMeasurement() {
     precondition(CTFontManagerRegisterFontsForURL(url, .process, nil))
     precondition(CTFontCopyPostScriptName(CTFontCreateWithName("LiberationSans", 16, nil)) == "LiberationSans")
 }
+// The answers to inputs no golden records (docs/spec/CoreText/LinePositions.md, "Not probed").
+func testPositionExtremes() {
+    let url = URL(fileURLWithPath: CommandLine.arguments[1])
+    _ = CTFontManagerRegisterFontsForURL(url, .process, nil)
+    let font = CTFontCreateWithName("LiberationSans", 16, nil)
+    let line = CTLineCreateWithAttributedString(
+        NSAttributedString(string: "AB", attributes: [NSAttributedString.Key(kCTFontAttributeName): font]))
+    let width = CTLineGetTypographicBounds(line, nil, nil, nil)
+    precondition(CTLineGetOffsetForStringIndex(line, Int.min, nil) == 0)
+    precondition(CTLineGetOffsetForStringIndex(line, Int.max, nil) == width)
+    for (x, index) in [(-CGFloat.infinity, 0), (CGFloat.nan, 0), (CGFloat.infinity, 2)] {
+        precondition(CTLineGetStringIndexForPosition(line, CGPoint(x: x, y: CGFloat.nan)) == index, "\(x)")
+    }
+    for (factor, flushWidth, offset) in [
+        (CGFloat.nan, 100.0, 0.0), (1, Double.nan, 0), (0, Double.infinity, 0), (1, -Double.infinity, 0),
+        (-CGFloat.infinity, 100, 0), (CGFloat.infinity, 100, 100 - width), (0.5, Double.infinity, Double.infinity),
+    ] {
+        precondition(CTLineGetPenOffsetForFlush(line, factor, flushWidth) == offset, "\(factor) \(flushWidth)")
+    }
+}
 func testUnsupported(_ mode: String) {
     let url = URL(fileURLWithPath: CommandLine.arguments[1])
     precondition(CTFontManagerRegisterFontsForURL(url, .process, nil))
@@ -134,6 +154,14 @@ func testUnsupported(_ mode: String) {
     let key = NSAttributedString.Key(kCTFontAttributeName)
     let attributed = NSMutableAttributedString(string: "AB", attributes: [key: font])
     switch mode {
+    case "hangingUnrecorded", "hangingSpaced", "rightToLeft":
+        let text = ["hangingUnrecorded": "A\u{2019}", "hangingSpaced": "A. ", "rightToLeft": "\u{5D0}\u{5D1}"][mode]!
+        let line = CTLineCreateWithAttributedString(NSAttributedString(string: text, attributes: [key: font]))
+        if mode == "rightToLeft" {
+            _ = CTLineGetOffsetForStringIndex(line, 1, nil)
+        } else {
+            _ = CTLineGetBoundsWithOptions(line, .useHangingPunctuation)
+        }
     case "missingFont":
         _ = CTLineCreateWithAttributedString(NSAttributedString(string: "AB"))
     case "mixedFonts":
@@ -184,4 +212,5 @@ if CommandLine.arguments.count == 4 {
     }
 } else {
     testMeasurement()
+    testPositionExtremes()
 }

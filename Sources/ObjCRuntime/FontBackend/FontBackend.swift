@@ -170,32 +170,58 @@ public final class FontFace: @unchecked Sendable {
         return outline.commands
     }
 
-    /// The advance and glyph count of `text`, shaped together with `following` so that the last
-    /// glyph keeps its kerning with what comes after it.
-    public func measure(_ text: String, following: String = "", member: String) -> (CGFloat, Int) {
-        let shaped = text + following
-        guard let length = Int32(exactly: shaped.utf8.count) else { nashiUnimplemented(member) }
+    /// The glyphs of `text`, shaped together with `following` so that the last glyph keeps its
+    /// kerning with what comes after it.
+    public func shape(_ text: String, following: String = "", member: String) -> [ShapedGlyph] {
+        let shaped = Array((text + following).utf16)
+        let own = text.utf16.count
+        guard let length = Int32(exactly: shaped.count) else { nashiUnimplemented(member) }
         let buffer = hb_buffer_create()!
         defer { hb_buffer_destroy(buffer) }
-        hb_buffer_add_utf8(buffer, shaped, length, 0, length)
+        hb_buffer_add_utf16(buffer, shaped, length, 0, length)
         hb_buffer_guess_segment_properties(buffer)
         hb_buffer_set_flags(buffer, HB_BUFFER_FLAG_REMOVE_DEFAULT_IGNORABLES)
         hb_shape(font, buffer, nil, 0)
         var count: UInt32 = 0
         let glyphs = hb_buffer_get_glyph_infos(buffer, &count)
-        guard count > 0 else { return (0, 0) }
+        guard count > 0 else { return [] }
         guard let glyphs, let positions = hb_buffer_get_glyph_positions(buffer, nil) else {
             nashiUnimplemented(member)
         }
-        var advance: CGFloat = 0
-        var own = 0
-        for index in 0..<Int(count) where glyphs[index].cluster < text.utf8.count {
+        return (0..<Int(count)).filter { glyphs[$0].cluster < own }.map { index in
             guard glyphs[index].codepoint != 0 else { nashiUnimplemented(member) }
-            advance += CGFloat(positions[index].x_advance)
-            own += 1
+            let advance = CGFloat(positions[index].x_advance)
+            // Shaping takes a mark's advance away; only a glyph that keeps one is kerned.
+            let nominal = CGFloat(hb_font_get_glyph_h_advance(font, glyphs[index].codepoint))
+            return ShapedGlyph(glyph: glyphs[index].codepoint, cluster: Int(glyphs[index].cluster),
+                               advance: advance, adjustment: advance == 0 ? 0 : advance - nominal,
+                               offset: CGPoint(x: CGFloat(positions[index].x_offset), y: CGFloat(positions[index].y_offset)))
         }
-        return (advance, own)
     }
+
+    /// The advance and glyph count of `text`, shaped as `shape` does.
+    public func measure(_ text: String, following: String = "", member: String) -> (CGFloat, Int) {
+        let glyphs = shape(text, following: following, member: member)
+        return (glyphs.reduce(0) { $0 + $1.advance }, glyphs.count)
+    }
+
+    /// The ink box of a glyph in font units, around its own origin.
+    public func inkBounds(_ glyph: UInt32, member: String) -> CGRect {
+        var extents = hb_glyph_extents_t()
+        guard hb_font_get_glyph_extents(font, glyph, &extents) != 0 else { nashiUnimplemented(member) }
+        return CGRect(x: CGFloat(extents.x_bearing), y: CGFloat(extents.y_bearing + extents.height),
+                      width: CGFloat(extents.width), height: CGFloat(-extents.height))
+    }
+}
+
+/// One glyph of a shaped string, in font units. `cluster` counts UTF-16 code units.
+public struct ShapedGlyph: Sendable {
+    public let glyph: UInt32
+    public var cluster: Int
+    public let advance: CGFloat
+    /// What positioning added to the advance the font states for the glyph.
+    public let adjustment: CGFloat
+    public let offset: CGPoint
 }
 
 private struct GlyphOutline {

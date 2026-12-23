@@ -6,7 +6,7 @@ caret offsets, the bounds with options and the pen offset for flush text. For La
 font. Documentation statements are own-words summaries of the cited pages. Making a line, its typographic bounds,
 its string range and the test fonts' registration are in [LineMeasure.md](LineMeasure.md).
 
-State of this memo (2026-12-22): the oracle has not run. Nothing here is an oracle answer.
+State of this memo (2026-12-22): the oracle has answered U1 to U36. Probe names below are public probes of this area.
 
 ## Sources
 
@@ -92,82 +92,90 @@ Read from the files in `conformance/fonts/` (facts of the files, not of Core Tex
 - BIZ at size 20 makes candidates easy to tell apart; Liberation Sans 16 for kerning and nonzero leading.
 - Inputs that may end the process (string indexes outside the range) go in probes of their own.
 
-## Unspecified: confirm with a probe
+## Answers of the oracle to the unspecified points
 
-Offset of a string index
-- U1. Each index 0 to length of "Hello" and "日本語テキスト" (BIZ), and of a mixed "a日b": whether the offset is the sum of the
-  advances before it, and the value at the length.
-- U2. A kerned pair (Liberation "AV", "To"): the offset of index 1 with the pair adjustment (first advance less
-  the kern) or the unadjusted advance, or a value between.
-- U3. An index inside a surrogate pair (U+2000B between two letters): the offset of the pair's start, of its end,
-  or between.
-- U4. An index inside a composed character: decomposed "e" + U+0301, "か" + U+3099, U+845B + U+E0100 (indexes 1
-  and 2). Start, end, or a fraction of the advance.
-- U5. An index inside a ligature: "か" + U+309A, "æ" + U+0301, U+02E5 U+02E9 in BIZ; the three tone letters in
-  Liberation Sans (indexes 1 and 2). Candidates: start of the glyph, its end, equal parts of its advance. These
-  differ for two parts and for three.
-- U6. Trailing white space and a trailing line feed ("ab  ", "ab\n", "ab\r\n"): the offsets of the indexes there.
-- U7. The empty line: the offset of index 0, and of 1.
-- U8. Indexes below the range and above its end (-1, -100, length + 1, 100): an end's offset, 0, or the process ends.
-- U9. A line that starts at a nonzero string location (the second line of a frame): whether the index is counted
-  in the whole string, and the answer for an index of the earlier line.
-- U10. The secondary offset in left-to-right text at every index above: equal to the primary, or not; whether it
-  is written when the answer is for an index out of range.
+"Edge" is a caret's x. In the offset probes the secondary offset equals the primary one (U10).
+
+Offsets
+- U1. The sum of the advances before the index; the width at the length (`offset_latin`, `offset_japanese`).
+- U2. Between the two glyphs of a kerned pair the edge is in the middle of the kerning: the shaped advance less
+  half of the (negative) kern. `AV` at 16: 10.078125 of a width 20.15625 (`offset_kerned_pair`).
+- U3, U4. An index inside a surrogate pair or a composed character answers the character's end
+  (`offset_surrogate_pair`, `offset_composed_character`).
+- U5. Several characters in one glyph share its advance equally, two or three of them; an index inside one of
+  them answers that one's end (`offset_two_part_ligature`, `offset_three_part_ligature`).
+- U6. Trailing spaces have their advances; line separators have none (`offset_trailing_spaces`,
+  `offset_trailing_newline`).
+- U7, U8. Below the range: 0. At or above its end: the width. The empty line: 0 (`offset_empty_line`,
+  `offset_index_next_to_range`, `offset_index_far_outside_range`).
+- U9. Indexes count in the whole string (`offset_second_frame_line`).
 
 Index at a position
-- U11. In "Hello" at y = 0: x = -10, 0, just left of, at, and just right of the middle of a character, its edges,
-  the width, the width + 100. The rounding rule and the side of an exact middle (two different characters).
-- U12. Whether y matters: the same x with y = -100 and 100.
-- U13. Full-width text ("日本語"): the switch at the middle of each 20-wide glyph.
-- U14. Inside a surrogate pair, composed character and ligature (the strings of U3 to U5), at x in each quarter
-  and three quarters of each glyph: whether an inner index can come back, and where the answer changes.
-- U15. Past the end of a line with trailing spaces and with a trailing line feed: the length, or the index before
-  the line feed or the spaces. Whether D5's upper bound is the range's location plus length.
-- U16. A kerned pair: whether the switch is at the middle of the unadjusted or of the adjusted advance.
-- U17. The empty line: the location, 0 or -1. A line with a nonzero location: index in the whole string.
+- U11, U13, U16. Each character turns into the next one at the middle of its two edges, the middle itself
+  belonging to the next; before the line the first index, past it the location plus the length. A kerned pair
+  uses the edges of U2 (`hit_latin_edges`, `hit_japanese_middles`, `hit_kerned_pair`).
+- U12. y does not matter (`hit_vertical_position`).
+- U14. Only character boundaries come back; the parts of a ligature of U5 count as characters
+  (`hit_surrogate_pair`, `hit_composed_character`, `hit_two_part_ligature`, `hit_three_part_ligature`).
+- U15, U17. Trailing spaces count; a trailing LF or CRLF gives the length past the last visible edge
+  (`hit_past_trailing_spaces`, `hit_past_newline`). The empty line: -1 (`hit_empty_line`). A later frame line
+  answers indexes of the whole string (`hit_second_frame_line`).
 
 Caret offsets
-- U18. "ab" and "日本": the number of calls, and offset, index and leading flag of each. Candidates include two calls
-  for each character (with equal offsets at a shared boundary) and one for each boundary.
-- U19. A surrogate pair and the composed strings of U4: calls for each code unit, each scalar or each grapheme,
-  and which index the trailing edge carries (the first or the last unit).
-- U20. The ligatures of U5: calls for each character of the ligature or for the glyph, and their offsets.
-- U21. A kerned pair: the offsets of the two edges at the shared boundary, against U2.
-- U22. Setting the Boolean to true in the first and in the third call: whether later calls still come, and its
-  value on entry of each call.
-- U23. Whether the calls come before the function returns (count them right after it).
-- U24. The empty line, a line of spaces, "ab\n" and a line with a nonzero location: the calls.
+- U18 to U21. For each character in visual order a leading call with its first index, then a trailing call with
+  its last index, at the character's two edges; a surrogate pair or composed character is one character, a
+  ligature of separate characters several (`carets_latin`, `carets_japanese`, `carets_composed_character`,
+  `carets_surrogate_pair`, `carets_two_part_ligature`, `carets_three_part_ligature`, `carets_kerned_pair`).
+- U22, U23. Setting the Boolean ends the calls; it is false on entry; all calls come before the return
+  (`carets_stop_at_first_call`, `carets_stop_at_third_call`, `carets_called_before_return`).
+- U24. The empty line has two calls at 0: index 0 leading and -1 trailing. CR and LF of a CRLF are called
+  each on its own (`carets_empty_line`, `carets_only_spaces`, `carets_trailing_newline`,
+  `carets_second_frame_line`).
 
 Bounds
-- U25. No options: x, y, width and height against the typographic bounds; in Liberation Sans, where the leading
-  goes (y = -descent - leading, or y = -descent with the leading on top). Trailing white space in the width.
-- U26. `excludeTypographicLeading`: what changes in y and height, with leading (Liberation) and without (BIZ).
-- U27. `useGlyphPathBounds`: the ink rectangle for "Hello", "gjy", "日本語", "。", spaces only and "a  " (null,
-  empty, or zero-width; where the empty one lies); exact outline or rounded.
-- U28. `useOpticalBounds`, `excludeTypographicShifts`, `includeLanguageExtents` each on one Latin and one Japanese
-  line in each font, against no options.
-- U29. `useHangingPunctuation`: lines that start or end with `.`, `,`, `-`, quotation marks, `*`, 、 。 「 」: which
-  side and by how much; which of these characters count.
-- U30. The combinations D10 names (optical with glyph path, language extents with glyph path) and leading
-  excluded together with glyph path or language extents.
-- U31. The empty line: null, zero, or a rectangle with a height, with and without each option.
-- U32. The raw values of the six options. No rule generates them, so the domain is recorded whole: all six, their
-  union, `[]`, and `init(rawValue:)` with 0 and with a bit that no option uses (whether it is kept, and the
-  bounds it gives).
+- U25. x 0, y -(descent + leading), the full width including trailing spaces, ascent + descent + leading
+  (`bounds_no_options_with_font_leading`, `bounds_no_options_without_font_leading`).
+- U26. Leading excluded: y -descent, height ascent + descent (`bounds_exclude_typographic_leading`).
+- U27. The union of the glyphs' ink boxes at their positions. Glyphs without ink add nothing; a line of spaces
+  answers an empty rectangle at its last space (`bounds_glyph_path_latin`, `bounds_glyph_path_japanese`,
+  `bounds_glyph_path_blank_ink`).
+- U28. Optical bounds and excluded shifts equal no options (`bounds_optical`,
+  `bounds_exclude_typographic_shifts`). Language extents, per point of size, in both fonts: 0.186524 more on
+  the left, 0.112001 on the right, from -descent - 0.25179 to ascent + 0.157228, the leading not counted
+  (`bounds_language_extents`).
+- U29. Hang at the end of a line: `.` `,` `-` `"` U+201D. At its start: `"` U+201C. Do not hang at the start:
+  `.` `,` `-`. Hang at neither end where recorded: U+2014, `*`, 、 。, 「 at the start, 」 at the end
+  (`bounds_hanging_punctuation_latin`, `bounds_hanging_punctuation_japanese`). This contradicts [opts] for the
+  dash U+2014 and the asterisk.
+- U30. Optical with glyph path gives the typographic bounds with leading; glyph path ignores excluded leading
+  and language extents; excluded leading changes nothing beside language extents (`bounds_combined_options`).
+- U31. The empty line: the zero rectangle with and without each option (`bounds_empty_line`).
+- U32. Leading 1, shifts 2, hanging 4, glyph path 8, optical 16, language extents 32. An unused bit is kept and
+  changes nothing (`option_raw_values`, `option_unused_raw_bit`).
 
 Pen offset
-- U33. Factors -1, 0, 0.3, 0.5, 1 and 2 with "Hello" in width 200: whether the answer is the factor, limited to 0…1,
-  times the free width; whether it is rounded (a width that leaves a fraction, such as 101 at 0.5, or size 13).
-- U34. Trailing white space: "ab  " at size 20 in width 100 at factor 1 gives 80 if the spaces are not counted, 60
-  if they are. Also an ideographic space U+3000, a no-break space, a trailing line feed, and a line of spaces only.
-- U35. A line wider than the width: a negative offset or 0, at factors 0, 0.5 and 1. Width 0 and negative width.
-- U36. The empty line at each factor.
+- U33. The factor limited to 0…1 times the free width, not rounded (`pen_offset_factors`,
+  `pen_offset_fraction`).
+- U34. Trailing white space is not counted: spaces, U+3000, U+00A0, LF (`pen_offset_trailing_spaces`,
+  `pen_offset_white_space_kinds`).
+- U35. A line wider than a positive width gives a negative offset; width 0 or less gives 0
+  (`pen_offset_overflowing_width`).
+- U36. The empty line is free over the whole width (`pen_offset_empty_line`).
 
 ## Not probed
 
-- Right-to-left and mixed-direction text, where the two offsets of D1 differ. Settled by a Hebrew string in
-  Liberation Sans, both offsets at every index and every caret call.
+- Right-to-left and mixed-direction text, where the two offsets of D1 differ: the positional functions trap.
+  Settled by a Hebrew string in Liberation Sans, both offsets at every index and every caret call.
+- Hanging punctuation beyond U29: the other marks of the classes [opts] names (other quotation marks, hyphens,
+  dashes, full-width and half-width periods, commas and asterisks), each at both ends; U+201C at the end,
+  U+201D at the start, 「 at the end, 」 at the start; white space outside a mark; two marks in a row; a mark
+  alone. All of these trap.
+- Hanging with glyph path, language extents or excluded leading, and optical with other options than glyph
+  path: optical keeps glyph path from applying, glyph path ignores the rest, and otherwise each option's
+  recorded effect is applied.
+- The end of a frame line kerned with the next line's first character: the end edge is the width.
+- Language extents in other fonts or sizes than the two recorded.
+- A font with optical bounds of its own (an `opbd` table): the test fonts have none.
+- NaN and infinite inputs: a NaN x answers the first index; a NaN flush factor or width gives 0.
 - A line without string access (D2, D5): no public way to make one is documented here.
 - An invalid line (D9): the Swift signature takes a non-optional line.
-
-The public probes cover U1 to U36; the oracle has not answered any of them yet.

@@ -33,6 +33,7 @@ internal func lineFont(_ text: NSAttributedString, member: String) -> CTFont? {
 public class CTLine: Hashable {
     internal let text: String
     internal let font: CTFont?
+    internal let following: String
     internal let range: CFRange
     internal let width: CGFloat
     internal let visibleWidth: CGFloat
@@ -46,6 +47,7 @@ public class CTLine: Hashable {
     internal init(text: String, font: CTFont?, location: Int, following: String = "", member: String) {
         self.text = text
         self.font = font
+        self.following = following
         range = CFRangeMake(location, text.utf16.count)
         if let font {
             let visible = String(text.filter { !$0.isLineSeparator })
