@@ -16,15 +16,39 @@ set. The variable fonts at that commit carry version 2.978. One set is enough.
 
 By the criteria of ADR-0300, in order:
 
-1. License and imitation: Apache-2.0; no sign of imitating Apple's icons.
-2. Coverage: an icon for all 100 names, 92 matching and 8 near, and all five
-   marks of the system's controls.
+1. License and imitation: Apache-2.0. The set is drawn on Google's own design
+   guidelines; the few icons it names for Apple platforms or devices are not
+   taken (next section).
+2. Coverage without those icons: an icon for all 100 names, 91 matching and 9
+   near, and all five marks of the system's controls. Tabler Icons matches two
+   names fewer and lacks three, but its matches cover more uses (1,084 against
+   1,064), by `square.and.arrow.up`.
 3. Weights and filled forms: seven static weights, and a filled form of every
    icon.
-4. Reading: filled outlines that need no stroking.
+4. Reading: filled paths of lines and quadratic curves, with no stroking; the
+   least work of the four.
 
 The three styles (Outlined, Rounded, Sharp) have the same names. The comparison
 looked at Rounded.
+
+## Icons named for Apple platforms
+
+Material Symbols has icons whose names say they are for Apple's systems or
+devices: `ios`, `ios_share`, `arrow_back_ios`, `arrow_back_ios_new`,
+`arrow_forward_ios`, `flip_camera_ios`, `page_menu_ios`, `phone_iphone`,
+`tablet_mac`, `laptop_mac` and `desktop_mac`. Whether each is drawn after
+Apple's icon or device was not established. The decision is that **none of them
+is taken**: they are the part of the set most likely to do what PROMPT.md §2.2
+item 10 rules out, and doing without them costs little. This is a judgment
+about these icons, not a finding that they copy. The set as a whole is kept:
+it is Google's set for its own design system, not one made to imitate Apple's.
+
+So `square.and.arrow.up` takes `share`, which has the meaning and a different
+look (near); `upload` looks closer but means another action, and meaning comes
+first. `iphone` takes `smartphone`. `harness/icon-set` must hold the same rule
+for the names after the first 100, and for any other set: Tabler has
+`brand-apple`, `brand-safari`, `device-ipad` and the like, Lucide
+`app-window-mac`, Phosphor `apple-logo`.
 
 ## Method
 
@@ -60,14 +84,15 @@ Of the 100 names, and of the 1,147 uses they make:
 
 | Set | Yes | Near | None | Uses: yes / near / none | `.fill` names that match (of 19) |
 |---|---:|---:|---:|---|---:|
-| Material Symbols | 92 | 8 | 0 | 1099 / 48 / 0 | 18 |
+| Material Symbols | 91 | 9 | 0 | 1064 / 83 / 0 | 18 |
 | Tabler Icons | 89 | 8 | 3 | 1084 / 48 / 15 | 17 |
 | Phosphor | 86 | 10 | 4 | 1068 / 61 / 18 | 18 |
 | Lucide | 72 | 26 | 2 | 937 / 200 / 10 | 0 |
 
 No set matches `gear`, `line.3.horizontal.decrease.circle`, `quote.opening`,
 `arrowshape.up.circle`, `gearshape.arrow.triangle.2.circlepath` or
-`doc.richtext` better than "near".
+`doc.richtext` better than "near". Material Symbols' other near rows are
+`xmark.icloud.fill`, `livephoto` and `square.and.arrow.up`.
 
 - **Tabler Icons.** Near: the six above, `xmark.icloud.fill` (no filled form)
   and `applewatch.radiowaves.left.and.right`. None: `bird`, `bird.fill`,
@@ -102,7 +127,9 @@ Marks of the system's controls:
   Not to be taken: `symbols/ios/`, exports in the file format of Apple's custom
   symbols, which nothing here needs and which was not opened.
 - **Imitation.** Google's own set, drawn on its Material design guidelines from
-  the older Material Icons; the README names no Apple model.
+  the older Material Icons; the README names no Apple model. It does hold
+  icons named for Apple platforms and devices, which are not to be taken (see
+  above).
 - **Upkeep and use.** 54,555 stars. Updated about weekly (commits of
   2026-08-28 to 2026-10-23, the newest two months old). Google takes no
   outside drawings. It ships no third-party logos.
@@ -158,10 +185,33 @@ Marks of the system's controls:
 - **Form.** 2,204 SVG files of stroked `path`, `circle`, `rect`, `line`,
   `ellipse` and `polyline` elements.
 
-The imitation findings are of the files named, searched for Apple's symbols by
-name; no statement either way was found in any of the four.
+What was checked about imitation: the README files, and for Lucide and Tabler
+their contributing guides and documentation, searched for Apple's symbols by
+name, and the sets' lists of icon names. None of the text says that the set
+follows Apple's icons or that it does not. No set's drawings were compared with
+Apple's.
 
-## Reading the recommended set without network
+## Reading each set without network
+
+Each repository holds its SVG files at the commit named, so a vendored copy of
+any set needs no network. The clones of Tabler Icons, Phosphor and Lucide hold
+no font file, so for them the route is SVG; a font that their packages build or
+another repository publishes was not looked at.
+
+| Set | A reader has to take | Stroking | Files read, size |
+|---|---|---|---|
+| Material Symbols | `path`; lines and quadratic curves; a view box or width and height | none | 1,218 for 87 icons, 873 KB (below) |
+| Phosphor | `path`, a few `rect`, `circle`, `polygon` and `g`; lines, quadratic and cubic curves, elliptical arcs; `opacity` (duotone) | none | 7,488 in six forms, 3.8 MB |
+| Tabler Icons | `path`; lines, quadratic and cubic curves, elliptical arcs; `fill`, `stroke` and `opacity` on single paths | outlines: width 2, round caps and joins; filled forms none | 5,654 outline, 3.3 MB; 1,373 filled, 0.8 MB |
+| Lucide | `path`, `rect`, `circle`, `line`, `ellipse`, `polyline`; lines, quadratic and cubic curves, elliptical arcs; `fill` on some circles | all: width 2, round caps and joins | 2,204, 0.9 MB |
+
+Every one needs an SVG reader for its row, a library or Nashi's own; this
+trial compared no library. For the stroked sets the stroking itself exists:
+`CGPath.copy(strokingWithWidth:lineCap:lineJoin:miterLimit:transform:)` in
+`Sources/CoreGraphics` takes round caps and joins. Whether its outline renders
+these icons as their authors' SVG renderers do was not tried.
+
+## Reading the recommended set
 
 All files are in the repository at the pinned commit, so a vendored copy needs
 no network. Two routes:
@@ -194,7 +244,7 @@ weights of Apple's symbols go to the seven of the set.
 | 2 | `checkmark` | 92 | `check` | 0 | yes |
 | 3 | `trash` | 42 | `delete` | 0 | yes |
 | 4 | `plus` | 39 | `add` | 0 | yes |
-| 5 | `square.and.arrow.up` | 35 | `ios_share` | 0 | yes |
+| 5 | `square.and.arrow.up` | 35 | `share` | 0 | near |
 | 6 | `ellipsis` | 33 | `more_horiz` | 0 | yes |
 | 7 | `chevron.right` | 30 | `chevron_right` | 0 | yes |
 | 8 | `checkmark.circle.fill` | 27 | `check_circle` | 1 | yes |
@@ -270,7 +320,7 @@ weights of Apple's symbols go to the seven of the set.
 | 78 | `exclamationmark.circle` | 5 | `error` | 0 | yes |
 | 79 | `folder.fill` | 5 | `folder` | 1 | yes |
 | 80 | `fork.knife` | 5 | `restaurant` | 0 | yes |
-| 81 | `iphone` | 5 | `phone_iphone` | 0 | yes |
+| 81 | `iphone` | 5 | `smartphone` | 0 | yes |
 | 82 | `network.badge.shield.half.filled` | 5 | `vpn_lock` | 0 | yes |
 | 83 | `paintpalette` | 5 | `palette` | 0 | yes |
 | 84 | `person.badge.key.fill` | 5 | `passkey` | 1 | yes |
@@ -297,7 +347,8 @@ of the closing shape (mirroring is allowed, rotating is not);
 `arrowshape.up.circle` has a line arrow, not a solid-shaped one;
 `gearshape.arrow.triangle.2.circlepath` has no gear; `xmark.icloud.fill` has a
 struck-through cloud, not a cross on it; `doc.richtext` shows text lines only;
-`livephoto` shows one broken ring and a dot.
+`livephoto` shows one broken ring and a dot; `square.and.arrow.up` is three
+joined dots, with no square or arrow.
 
 ## Not verified
 
