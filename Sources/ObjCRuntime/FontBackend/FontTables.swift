@@ -83,6 +83,15 @@ extension FontFace {
         return typographic[0] - typographic[1]
     }
 
+    /// Whether `glyf` holds a record for the glyph, or nil when `head` or `loca` cannot say.
+    public func hasOutlineRecord(_ glyph: UInt16) -> Bool? {
+        guard let format = words("head", at: [50]) else { return nil }
+        let size = format[0] == 0 ? 2 : 4
+        let start = Int(glyph) * size
+        guard let entries = words("loca", at: Array(stride(from: start, to: start + 2 * size, by: 2))) else { return nil }
+        return entries.prefix(entries.count / 2) != entries.suffix(entries.count / 2)
+    }
+
     /// The box of the glyph's outline, zero for a glyph without one, or nil when the file gives none.
     public func glyphBox(_ glyph: UInt16) -> CGRect? {
         var extents = hb_glyph_extents_t()

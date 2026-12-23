@@ -174,11 +174,12 @@ The target takes the choice that assumes least, or reaches `nashiUnimplemented`,
   contract.
 - Glyph lookup of the controls U+0001 to U+0008, U+000E to U+001E, U+0080 to U+0084 and U+0086 to U+009F: the
   target gives what [glyphs] says of any character, the `cmap` glyph or 0.
-- Vertical rectangle of a glyph without an outline: `nashiUnimplemented`. The one recording, U+00A0 (glyph 98) of
-  Liberation Sans at 16, is (0.796875, -2.21875, 0, 0) (`vertical_rects_liberation`): y is minus half the advance,
-  as for other glyphs, but x, 102 font units, follows from no rule here. Settled by the vertical rectangles, at
-  size 2048, of further empty glyphs: space and U+00A0 of each test face, U+2002 and U+2003 of Liberation Sans,
-  U+3000 of BIZ UDGothic.
+- Vertical rectangle of a composite glyph without an outline: `nashiUnimplemented`. U+00A0 of Liberation Sans, a
+  composite of the space glyph, gives origin (102, -284) in font units in both faces: y is minus half the advance,
+  as for other glyphs, but x follows from no rule here. Its advance is that of the space. U+202F (glyph 2037,
+  advance 410, a composite of U+2009) is the other such glyph of these faces; its vertical rectangle at size 2048
+  would tell whether x depends on the glyph.
+- Vertical rectangle of an empty glyph of a face without `glyf` outlines: `nashiUnimplemented`.
 - A face with vertical metrics whose `vmtx` advance or vertical origin differs from its typographic height and
   ascender (BIZ UDGothic has them equal for the recorded glyphs): the target takes `vmtx` for the advance and the
   typographic ascender for the rectangle.
@@ -224,6 +225,10 @@ Public probes of `CoreText/FontMetrics`; `s` as above.
 - U18: with `vertical` the box (x0, y0, x1, y1) becomes x from A - y1 to A - y0 and y from x0 - h to x1 - h, with A
   the typographic ascender and h half the horizontal advance rounded down, in font units
   (`vertical_rects_liberation`, `vertical_rects_japanese`).
+  A glyph with no `glyf` record has the zero rectangle there too: space of each face, U+2002 and U+2003 of
+  Liberation Sans, U+00A0 and U+3000 of BIZ UDGothic. U+00A0 of Liberation Sans, a composite of the space, has
+  zero size at (102, -284) in font units with `vertical` and the zero rectangle with `default`
+  (`empty_glyph_units_liberation_regular`, `empty_glyph_units_liberation_bold`, `empty_glyph_units_japanese`).
 - U19: a glyph number at or beyond the glyph count has zero advance and the zero rectangle, not the null one
   (`advance_of_glyph_at_count`, `advance_of_glyph_largest_number`, `rect_of_glyph_at_count`,
   `rect_of_glyph_largest_number`), with `vertical` too (`vertical_glyph_numbers_beyond_count`).

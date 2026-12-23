@@ -13,8 +13,12 @@ tables and features are named in [LineMeasure.md](LineMeasure.md).
   `CTFontGetVerticalTranslationsForGlyphs`, `CTFontGetLigatureCaretPositions`, `CTFontGetMatrix`,
   `CTFontGetStringEncoding`, `CTFontCopyCharacterSet`, `CTFontCopySupportedLanguages`.
 
-## Probe left failing
+## Probes left failing
 
-- `vertical_rects_liberation`: it asks for the vertical rectangle of U+00A0, a glyph without an outline, which
-  reaches `nashiUnimplemented`. It waits for recordings of further empty glyphs, which [the memo](../../spec/CoreText/FontMetrics.md)
-  names under "Not probed" with the other inputs that have no observation.
+Each asks for the vertical rectangle of U+00A0 in Liberation Sans, a composite glyph without an outline, which
+reaches `nashiUnimplemented`: the recorded origin follows from no known rule
+([the memo](../../spec/CoreText/FontMetrics.md), "Not probed").
+
+- `vertical_rects_liberation`
+- `empty_glyph_units_liberation_regular`
+- `empty_glyph_units_liberation_bold`
