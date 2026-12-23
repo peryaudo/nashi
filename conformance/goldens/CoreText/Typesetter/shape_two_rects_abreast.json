@@ -252,9 +252,198 @@
         ],
         "width": 120.0
       }
+    },
+    {
+      "key": "openBesideClosed.stringRange",
+      "kind": "value",
+      "value": [0, 239]
+    },
+    {
+      "key": "openBesideClosed.visibleRange",
+      "kind": "value",
+      "value": [0, 56]
+    },
+    {
+      "key": "openBesideClosed.count",
+      "kind": "value",
+      "value": 6
+    },
+    {
+      "key": "openBesideClosed.origins",
+      "kind": "geometry",
+      "value": [
+        [36.0, 42.0],
+        [140.0, 42.0],
+        [24.0, 22.0],
+        [140.0, 22.0],
+        [12.0, 2.0],
+        [140.0, 2.0]
+      ]
+    },
+    {
+      "key": "openBesideClosed.ranges",
+      "kind": "value",
+      "value": [
+        [0, 8],
+        [8, 8],
+        [16, 12],
+        [28, 8],
+        [36, 12],
+        [48, 8]
+      ]
+    },
+    {
+      "key": "openBesideClosed.trailing",
+      "kind": "geometry",
+      "value": [10.0, 10.0, 10.0, 10.0, 10.0, 10.0]
+    },
+    {
+      "key": "openBesideClosed.lines",
+      "kind": "text",
+      "value": {
+        "height": 120.0,
+        "lines": [
+          {
+            "height": 20.0,
+            "range": [0, 8],
+            "width": 80.0
+          },
+          {
+            "height": 20.0,
+            "range": [8, 8],
+            "width": 80.0
+          },
+          {
+            "height": 20.0,
+            "range": [16, 12],
+            "width": 120.0
+          },
+          {
+            "height": 20.0,
+            "range": [28, 8],
+            "width": 80.0
+          },
+          {
+            "height": 20.0,
+            "range": [36, 12],
+            "width": 120.0
+          },
+          {
+            "height": 20.0,
+            "range": [48, 8],
+            "width": 80.0
+          }
+        ],
+        "width": 120.0
+      }
+    },
+    {
+      "key": "twoClosedBesideOpen.stringRange",
+      "kind": "value",
+      "value": [0, 239]
+    },
+    {
+      "key": "twoClosedBesideOpen.visibleRange",
+      "kind": "value",
+      "value": [0, 80]
+    },
+    {
+      "key": "twoClosedBesideOpen.count",
+      "kind": "value",
+      "value": 9
+    },
+    {
+      "key": "twoClosedBesideOpen.origins",
+      "kind": "geometry",
+      "value": [
+        [0.0, 42.0],
+        [100.0, 42.0],
+        [180.0, 42.0],
+        [0.0, 22.0],
+        [100.0, 22.0],
+        [180.0, 22.0],
+        [0.0, 2.0],
+        [100.0, 2.0],
+        [180.0, 2.0]
+      ]
+    },
+    {
+      "key": "twoClosedBesideOpen.ranges",
+      "kind": "value",
+      "value": [
+        [0, 8],
+        [8, 8],
+        [16, 8],
+        [24, 8],
+        [32, 8],
+        [40, 12],
+        [52, 8],
+        [60, 8],
+        [68, 12]
+      ]
+    },
+    {
+      "key": "twoClosedBesideOpen.trailing",
+      "kind": "geometry",
+      "value": [10.0, 10.0, 10.0, 10.0, 10.0, 10.0, 10.0, 10.0, 10.0]
+    },
+    {
+      "key": "twoClosedBesideOpen.lines",
+      "kind": "text",
+      "value": {
+        "height": 180.0,
+        "lines": [
+          {
+            "height": 20.0,
+            "range": [0, 8],
+            "width": 80.0
+          },
+          {
+            "height": 20.0,
+            "range": [8, 8],
+            "width": 80.0
+          },
+          {
+            "height": 20.0,
+            "range": [16, 8],
+            "width": 80.0
+          },
+          {
+            "height": 20.0,
+            "range": [24, 8],
+            "width": 80.0
+          },
+          {
+            "height": 20.0,
+            "range": [32, 8],
+            "width": 80.0
+          },
+          {
+            "height": 20.0,
+            "range": [40, 12],
+            "width": 120.0
+          },
+          {
+            "height": 20.0,
+            "range": [52, 8],
+            "width": 80.0
+          },
+          {
+            "height": 20.0,
+            "range": [60, 8],
+            "width": 80.0
+          },
+          {
+            "height": 20.0,
+            "range": [68, 12],
+            "width": 120.0
+          }
+        ],
+        "width": 120.0
+      }
     }
   ],
   "schema": 1,
   "screenshots": [],
-  "source_sha256": "f125e392524ce05195a07c1857068ca6dbf00adf754d71e50acb332c1c094d67"
+  "source_sha256": "8ff43bc323e3f58ae860bda87fe4921a0151fb4a68fbb2b5e665337b73ceba7f"
 }
