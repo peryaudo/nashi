@@ -1,0 +1,128 @@
+{
+  "probe": "CoreText/StringAttributes/ligature_with_zero_kern",
+  "records": [
+    {
+      "key": "zero.metrics",
+      "kind": "geometry",
+      "value": [87.988281, 12.011719, 0.0]
+    },
+    {
+      "key": "zero.trailing",
+      "kind": "geometry",
+      "value": 0.0
+    },
+    {
+      "key": "zero.glyphs",
+      "kind": "value",
+      "value": 6
+    },
+    {
+      "key": "zero.measure",
+      "kind": "text",
+      "value": {
+        "height": 100.0,
+        "lines": [
+          {
+            "height": 100.0,
+            "range": [0, 6],
+            "width": 300.0
+          }
+        ],
+        "width": 300.0
+      }
+    },
+    {
+      "key": "zero.standard.metrics",
+      "kind": "geometry",
+      "value": [87.988281, 12.011719, 0.0]
+    },
+    {
+      "key": "zero.standard.trailing",
+      "kind": "geometry",
+      "value": 0.0
+    },
+    {
+      "key": "zero.standard.glyphs",
+      "kind": "value",
+      "value": 6
+    },
+    {
+      "key": "zero.standard.measure",
+      "kind": "text",
+      "value": {
+        "height": 100.0,
+        "lines": [
+          {
+            "height": 100.0,
+            "range": [0, 6],
+            "width": 300.0
+          }
+        ],
+        "width": 300.0
+      }
+    },
+    {
+      "key": "positive.metrics",
+      "kind": "geometry",
+      "value": [87.988281, 12.011719, 0.0]
+    },
+    {
+      "key": "positive.trailing",
+      "kind": "geometry",
+      "value": 0.0
+    },
+    {
+      "key": "positive.glyphs",
+      "kind": "value",
+      "value": 6
+    },
+    {
+      "key": "positive.measure",
+      "kind": "text",
+      "value": {
+        "height": 100.0,
+        "lines": [
+          {
+            "height": 100.0,
+            "range": [0, 6],
+            "width": 336.0
+          }
+        ],
+        "width": 336.0
+      }
+    },
+    {
+      "key": "positive.standard.metrics",
+      "kind": "geometry",
+      "value": [87.988281, 12.011719, 0.0]
+    },
+    {
+      "key": "positive.standard.trailing",
+      "kind": "geometry",
+      "value": 0.0
+    },
+    {
+      "key": "positive.standard.glyphs",
+      "kind": "value",
+      "value": 6
+    },
+    {
+      "key": "positive.standard.measure",
+      "kind": "text",
+      "value": {
+        "height": 100.0,
+        "lines": [
+          {
+            "height": 100.0,
+            "range": [0, 6],
+            "width": 336.0
+          }
+        ],
+        "width": 336.0
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "50c0f3cab4895e409814480844b017eb0e3130a1030423925900ab86d32b92ce"
+}

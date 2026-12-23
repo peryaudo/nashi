@@ -1,0 +1,50 @@
+{
+  "probe": "CoreText/StringAttributes/baseline_offset_pixels",
+  "records": [
+    {
+      "key": "zero",
+      "kind": "value",
+      "value": [
+        [80, 167]
+      ]
+    },
+    {
+      "key": "zero.across",
+      "kind": "value",
+      "value": [
+        [32, 43]
+      ]
+    },
+    {
+      "key": "raised",
+      "kind": "value",
+      "value": [
+        [104, 191]
+      ]
+    },
+    {
+      "key": "raised.across",
+      "kind": "value",
+      "value": [
+        [32, 43]
+      ]
+    },
+    {
+      "key": "lowered",
+      "kind": "value",
+      "value": [
+        [56, 143]
+      ]
+    },
+    {
+      "key": "lowered.across",
+      "kind": "value",
+      "value": [
+        [32, 43]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "45e932ce0becf1d860d056d8314e460e89a9a68cafe623037e086757ef42c3eb"
+}

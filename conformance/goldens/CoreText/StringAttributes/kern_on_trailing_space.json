@@ -1,0 +1,68 @@
+{
+  "probe": "CoreText/StringAttributes/kern_on_trailing_space",
+  "records": [
+    {
+      "key": "onSpace.metrics",
+      "kind": "geometry",
+      "value": [36.210938, 8.476563, 1.308594]
+    },
+    {
+      "key": "onSpace.trailing",
+      "kind": "geometry",
+      "value": 19.113281
+    },
+    {
+      "key": "onSpace.glyphs",
+      "kind": "value",
+      "value": 3
+    },
+    {
+      "key": "onSpace.measure",
+      "kind": "text",
+      "value": {
+        "height": 45.996094,
+        "lines": [
+          {
+            "height": 45.996094,
+            "range": [0, 3],
+            "width": 63.605469
+          }
+        ],
+        "width": 63.605469
+      }
+    },
+    {
+      "key": "beforeSpace.metrics",
+      "kind": "geometry",
+      "value": [36.210938, 8.476563, 1.308594]
+    },
+    {
+      "key": "beforeSpace.trailing",
+      "kind": "geometry",
+      "value": 11.113281
+    },
+    {
+      "key": "beforeSpace.glyphs",
+      "kind": "value",
+      "value": 3
+    },
+    {
+      "key": "beforeSpace.measure",
+      "kind": "text",
+      "value": {
+        "height": 45.996094,
+        "lines": [
+          {
+            "height": 45.996094,
+            "range": [0, 3],
+            "width": 63.605469
+          }
+        ],
+        "width": 63.605469
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2cfb56c64ceca8c8cc8a38d3c98afd6f1adcd3ab44f9a06d2ea39338fb416115"
+}

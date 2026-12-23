@@ -1,0 +1,66 @@
+{
+  "probe": "CoreText/StringAttributes/superscript_pixels",
+  "records": [
+    {
+      "key": "LiberationSans1.column",
+      "kind": "value",
+      "value": [
+        [80, 167]
+      ]
+    },
+    {
+      "key": "LiberationSans1.row",
+      "kind": "value",
+      "value": [
+        [32, 43]
+      ]
+    },
+    {
+      "key": "LiberationSans-1.column",
+      "kind": "value",
+      "value": [
+        [80, 167]
+      ]
+    },
+    {
+      "key": "LiberationSans-1.row",
+      "kind": "value",
+      "value": [
+        [32, 43]
+      ]
+    },
+    {
+      "key": "BIZUDGothic-Regular1.column",
+      "kind": "value",
+      "value": [
+        [77, 85],
+        [172, 180]
+      ]
+    },
+    {
+      "key": "BIZUDGothic-Regular1.row",
+      "kind": "value",
+      "value": [
+        [47, 56]
+      ]
+    },
+    {
+      "key": "BIZUDGothic-Regular-1.column",
+      "kind": "value",
+      "value": [
+        [77, 85],
+        [172, 180]
+      ]
+    },
+    {
+      "key": "BIZUDGothic-Regular-1.row",
+      "kind": "value",
+      "value": [
+        [47, 56]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "9ed6fd5186e0aa9c29abf1b184e6a55e60db668099da0a8711619640605d92b7"
+}

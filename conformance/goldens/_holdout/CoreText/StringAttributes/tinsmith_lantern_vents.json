@@ -1,0 +1,73 @@
+{
+  "probe": "CoreText/StringAttributes/tinsmith_lantern_vents",
+  "records": [
+    {
+      "key": "tracked.metrics",
+      "kind": "geometry",
+      "value": [27.158203, 6.357422, 0.981445]
+    },
+    {
+      "key": "tracked.trailing",
+      "kind": "geometry",
+      "value": 0.0
+    },
+    {
+      "key": "tracked.glyphs",
+      "kind": "value",
+      "value": 4
+    },
+    {
+      "key": "tracked.measure",
+      "kind": "text",
+      "value": {
+        "height": 34.49707,
+        "lines": [
+          {
+            "height": 34.49707,
+            "range": [0, 6],
+            "width": 55.669922
+          }
+        ],
+        "width": 55.669922
+      }
+    },
+    {
+      "key": "tracked.offsets",
+      "kind": "geometry",
+      "value": [0.0, 17.575195, 17.575195, 32.759766, 39.594727, 0.0, 57.169922]
+    },
+    {
+      "key": "plain.metrics",
+      "kind": "geometry",
+      "value": [27.158203, 6.357422, 0.981445]
+    },
+    {
+      "key": "plain.trailing",
+      "kind": "geometry",
+      "value": 0.0
+    },
+    {
+      "key": "plain.glyphs",
+      "kind": "value",
+      "value": 4
+    },
+    {
+      "key": "plain.measure",
+      "kind": "text",
+      "value": {
+        "height": 34.49707,
+        "lines": [
+          {
+            "height": 34.49707,
+            "range": [0, 6],
+            "width": 61.669922
+          }
+        ],
+        "width": 61.669922
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e136a082b4bb808e1a88c5985566f886de0c9423ba924e0ecc682d2411fba540"
+}

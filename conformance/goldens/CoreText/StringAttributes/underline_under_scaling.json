@@ -1,0 +1,36 @@
+{
+  "probe": "CoreText/StringAttributes/underline_under_scaling",
+  "records": [
+    {
+      "key": "textMatrix.column",
+      "kind": "value",
+      "value": [
+        [63, 66]
+      ]
+    },
+    {
+      "key": "textMatrix.row",
+      "kind": "value",
+      "value": [
+        [20, 55]
+      ]
+    },
+    {
+      "key": "context.column",
+      "kind": "value",
+      "value": [
+        [59, 69]
+      ]
+    },
+    {
+      "key": "context.row",
+      "kind": "value",
+      "value": [
+        [30, 56]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "598ef7e454de2144dec083d0a07882be9c95e7f9c4a8facc5eb1a8180b600b35"
+}

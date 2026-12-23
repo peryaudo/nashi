@@ -1,0 +1,38 @@
+{
+  "probe": "CoreText/StringAttributes/orchard_ladder_rungs",
+  "records": [
+    {
+      "key": "joined",
+      "kind": "value",
+      "value": 11
+    },
+    {
+      "key": "joinedContainsSingle",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "raw",
+      "kind": "value",
+      "value": 6144
+    },
+    {
+      "key": "both",
+      "kind": "value",
+      "value": 768
+    },
+    {
+      "key": "bothIsDashDot",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "initModifiers",
+      "kind": "value",
+      "value": 0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7a29c7bbc3b94156c1f9e7918070cb9f73c6e3fcf70e22d0af23ed6282c03c62"
+}

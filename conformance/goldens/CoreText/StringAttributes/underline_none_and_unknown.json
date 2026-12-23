@@ -1,0 +1,25 @@
+{
+  "probe": "CoreText/StringAttributes/underline_none_and_unknown",
+  "records": [
+    {
+      "key": "large.none",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "large.four",
+      "kind": "value",
+      "value": [
+        [33, 69]
+      ]
+    },
+    {
+      "key": "large.unknown",
+      "kind": "value",
+      "value": []
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "80f57071d459906d1b80ff9e4736068644a0a787495e8210254b8c7f0849343d"
+}

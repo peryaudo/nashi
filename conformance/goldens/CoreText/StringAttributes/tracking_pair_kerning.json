@@ -1,0 +1,143 @@
+{
+  "probe": "CoreText/StringAttributes/tracking_pair_kerning",
+  "records": [
+    {
+      "key": "tracking0.0.metrics",
+      "kind": "geometry",
+      "value": [90.527344, 21.191406, 3.271484]
+    },
+    {
+      "key": "tracking0.0.trailing",
+      "kind": "geometry",
+      "value": 0.0
+    },
+    {
+      "key": "tracking0.0.glyphs",
+      "kind": "value",
+      "value": 3
+    },
+    {
+      "key": "tracking0.0.measure",
+      "kind": "text",
+      "value": {
+        "height": 114.990234,
+        "lines": [
+          {
+            "height": 114.990234,
+            "range": [0, 3],
+            "width": 185.253906
+          }
+        ],
+        "width": 185.253906
+      }
+    },
+    {
+      "key": "tracking0.0.offsets",
+      "kind": "geometry",
+      "value": [0.0, 62.988281, 122.265625, 185.253906]
+    },
+    {
+      "key": "tracking4.0.metrics",
+      "kind": "geometry",
+      "value": [90.527344, 21.191406, 3.271484]
+    },
+    {
+      "key": "tracking4.0.trailing",
+      "kind": "geometry",
+      "value": 4.0
+    },
+    {
+      "key": "tracking4.0.glyphs",
+      "kind": "value",
+      "value": 3
+    },
+    {
+      "key": "tracking4.0.measure",
+      "kind": "text",
+      "value": {
+        "height": 114.990234,
+        "lines": [
+          {
+            "height": 114.990234,
+            "range": [0, 3],
+            "width": 197.253906
+          }
+        ],
+        "width": 197.253906
+      }
+    },
+    {
+      "key": "tracking4.0.offsets",
+      "kind": "geometry",
+      "value": [0.0, 64.988281, 128.265625, 193.253906]
+    },
+    {
+      "key": "tracking-4.0.metrics",
+      "kind": "geometry",
+      "value": [90.527344, 21.191406, 3.271484]
+    },
+    {
+      "key": "tracking-4.0.trailing",
+      "kind": "geometry",
+      "value": 0.0
+    },
+    {
+      "key": "tracking-4.0.glyphs",
+      "kind": "value",
+      "value": 3
+    },
+    {
+      "key": "tracking-4.0.measure",
+      "kind": "text",
+      "value": {
+        "height": 114.990234,
+        "lines": [
+          {
+            "height": 114.990234,
+            "range": [0, 3],
+            "width": 173.253906
+          }
+        ],
+        "width": 173.253906
+      }
+    },
+    {
+      "key": "tracking-4.0.offsets",
+      "kind": "geometry",
+      "value": [0.0, 60.988281, 116.265625, 177.253906]
+    },
+    {
+      "key": "absent.metrics",
+      "kind": "geometry",
+      "value": [90.527344, 21.191406, 3.271484]
+    },
+    {
+      "key": "absent.trailing",
+      "kind": "geometry",
+      "value": 0.0
+    },
+    {
+      "key": "absent.glyphs",
+      "kind": "value",
+      "value": 3
+    },
+    {
+      "key": "absent.measure",
+      "kind": "text",
+      "value": {
+        "height": 114.990234,
+        "lines": [
+          {
+            "height": 114.990234,
+            "range": [0, 3],
+            "width": 185.253906
+          }
+        ],
+        "width": 185.253906
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "09de9edb012f840eb8589cd5f6cbd2983cf1a9e3051f41ee830eaafa28db0587"
+}

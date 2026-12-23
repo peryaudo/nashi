@@ -1,0 +1,43 @@
+{
+  "probe": "CoreText/StringAttributes/mixed_two_sizes",
+  "records": [
+    {
+      "key": "line.metrics",
+      "kind": "geometry",
+      "value": [36.210938, 8.476563, 1.308594]
+    },
+    {
+      "key": "line.trailing",
+      "kind": "geometry",
+      "value": 0.0
+    },
+    {
+      "key": "line.glyphs",
+      "kind": "value",
+      "value": 8
+    },
+    {
+      "key": "line.measure",
+      "kind": "text",
+      "value": {
+        "height": 45.996094,
+        "lines": [
+          {
+            "height": 45.996094,
+            "range": [0, 8],
+            "width": 110.726563
+          }
+        ],
+        "width": 110.726563
+      }
+    },
+    {
+      "key": "line.offsets",
+      "kind": "geometry",
+      "value": [0.0, 11.554688, 15.109375, 19.554688, 30.667969, 52.914063, 75.160156, 88.480469, 110.726563]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "816771ac6bfce8bcedfb5b6fef2c1d98826f9b44942c94beebf862547c30715a"
+}

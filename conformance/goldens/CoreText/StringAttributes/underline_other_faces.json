@@ -1,0 +1,22 @@
+{
+  "probe": "CoreText/StringAttributes/underline_other_faces",
+  "records": [
+    {
+      "key": "bold.single",
+      "kind": "value",
+      "value": [
+        [52, 65]
+      ]
+    },
+    {
+      "key": "gothic.single",
+      "kind": "value",
+      "value": [
+        [65, 71]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "73f0e0881e297dc60399eca5c09587f93fe554d351bcc8b3e70580e88fb28ac2"
+}

@@ -1,0 +1,368 @@
+{
+  "probe": "CoreText/StringAttributes/superscript_metrics_each_face",
+  "records": [
+    {
+      "key": "LiberationSans0.metrics",
+      "kind": "geometry",
+      "value": [36.210938, 8.476563, 1.308594]
+    },
+    {
+      "key": "LiberationSans0.trailing",
+      "kind": "geometry",
+      "value": 0.0
+    },
+    {
+      "key": "LiberationSans0.glyphs",
+      "kind": "value",
+      "value": 3
+    },
+    {
+      "key": "LiberationSans0.measure",
+      "kind": "text",
+      "value": {
+        "height": 45.996094,
+        "lines": [
+          {
+            "height": 45.996094,
+            "range": [0, 3],
+            "width": 71.171875
+          }
+        ],
+        "width": 71.171875
+      }
+    },
+    {
+      "key": "LiberationSans0.offsets",
+      "kind": "geometry",
+      "value": [0.0, 26.679688, 48.925781, 71.171875]
+    },
+    {
+      "key": "LiberationSans0.path",
+      "kind": "geometry",
+      "value": [0.078125, -8.300781, 69.082031, 36.230469]
+    },
+    {
+      "key": "LiberationSans1.metrics",
+      "kind": "geometry",
+      "value": [36.210938, 8.476563, 1.308594]
+    },
+    {
+      "key": "LiberationSans1.trailing",
+      "kind": "geometry",
+      "value": 0.0
+    },
+    {
+      "key": "LiberationSans1.glyphs",
+      "kind": "value",
+      "value": 3
+    },
+    {
+      "key": "LiberationSans1.measure",
+      "kind": "text",
+      "value": {
+        "height": 45.996094,
+        "lines": [
+          {
+            "height": 45.996094,
+            "range": [0, 3],
+            "width": 71.171875
+          }
+        ],
+        "width": 71.171875
+      }
+    },
+    {
+      "key": "LiberationSans1.offsets",
+      "kind": "geometry",
+      "value": [0.0, 26.679688, 48.925781, 71.171875]
+    },
+    {
+      "key": "LiberationSans1.path",
+      "kind": "geometry",
+      "value": [0.078125, -8.300781, 69.082031, 36.230469]
+    },
+    {
+      "key": "LiberationSans-1.metrics",
+      "kind": "geometry",
+      "value": [36.210938, 8.476563, 1.308594]
+    },
+    {
+      "key": "LiberationSans-1.trailing",
+      "kind": "geometry",
+      "value": 0.0
+    },
+    {
+      "key": "LiberationSans-1.glyphs",
+      "kind": "value",
+      "value": 3
+    },
+    {
+      "key": "LiberationSans-1.measure",
+      "kind": "text",
+      "value": {
+        "height": 45.996094,
+        "lines": [
+          {
+            "height": 45.996094,
+            "range": [0, 3],
+            "width": 64.453125
+          }
+        ],
+        "width": 64.453125
+      }
+    },
+    {
+      "key": "LiberationSans-1.offsets",
+      "kind": "geometry",
+      "value": [0.0, 26.679688, 48.925781, 64.453125]
+    },
+    {
+      "key": "LiberationSans-1.path",
+      "kind": "geometry",
+      "value": [0.078125, -8.300781, 62.382813, 35.820313]
+    },
+    {
+      "key": "LiberationSans-Bold0.metrics",
+      "kind": "geometry",
+      "value": [36.210938, 8.476563, 1.308594]
+    },
+    {
+      "key": "LiberationSans-Bold0.trailing",
+      "kind": "geometry",
+      "value": 0.0
+    },
+    {
+      "key": "LiberationSans-Bold0.glyphs",
+      "kind": "value",
+      "value": 3
+    },
+    {
+      "key": "LiberationSans-Bold0.measure",
+      "kind": "text",
+      "value": {
+        "height": 45.996094,
+        "lines": [
+          {
+            "height": 45.996094,
+            "range": [0, 3],
+            "width": 75.566406
+          }
+        ],
+        "width": 75.566406
+      }
+    },
+    {
+      "key": "LiberationSans-Bold0.offsets",
+      "kind": "geometry",
+      "value": [0.0, 28.886719, 53.320313, 75.566406]
+    },
+    {
+      "key": "LiberationSans-Bold0.path",
+      "kind": "geometry",
+      "value": [0.996094, -8.476563, 72.96875, 36.40625]
+    },
+    {
+      "key": "LiberationSans-Bold1.metrics",
+      "kind": "geometry",
+      "value": [36.210938, 8.476563, 1.308594]
+    },
+    {
+      "key": "LiberationSans-Bold1.trailing",
+      "kind": "geometry",
+      "value": 0.0
+    },
+    {
+      "key": "LiberationSans-Bold1.glyphs",
+      "kind": "value",
+      "value": 3
+    },
+    {
+      "key": "LiberationSans-Bold1.measure",
+      "kind": "text",
+      "value": {
+        "height": 45.996094,
+        "lines": [
+          {
+            "height": 45.996094,
+            "range": [0, 3],
+            "width": 75.566406
+          }
+        ],
+        "width": 75.566406
+      }
+    },
+    {
+      "key": "LiberationSans-Bold1.offsets",
+      "kind": "geometry",
+      "value": [0.0, 28.886719, 53.320313, 75.566406]
+    },
+    {
+      "key": "LiberationSans-Bold1.path",
+      "kind": "geometry",
+      "value": [0.996094, -8.476563, 72.96875, 36.40625]
+    },
+    {
+      "key": "LiberationSans-Bold-1.metrics",
+      "kind": "geometry",
+      "value": [36.210938, 8.476563, 1.308594]
+    },
+    {
+      "key": "LiberationSans-Bold-1.trailing",
+      "kind": "geometry",
+      "value": 0.0
+    },
+    {
+      "key": "LiberationSans-Bold-1.glyphs",
+      "kind": "value",
+      "value": 3
+    },
+    {
+      "key": "LiberationSans-Bold-1.measure",
+      "kind": "text",
+      "value": {
+        "height": 45.996094,
+        "lines": [
+          {
+            "height": 45.996094,
+            "range": [0, 3],
+            "width": 71.09375
+          }
+        ],
+        "width": 71.09375
+      }
+    },
+    {
+      "key": "LiberationSans-Bold-1.offsets",
+      "kind": "geometry",
+      "value": [0.0, 28.886719, 53.320313, 71.09375]
+    },
+    {
+      "key": "LiberationSans-Bold-1.path",
+      "kind": "geometry",
+      "value": [0.996094, -8.476563, 68.007813, 35.996094]
+    },
+    {
+      "key": "BIZUDGothic-Regular0.metrics",
+      "kind": "geometry",
+      "value": [35.195313, 4.804688, 0.0]
+    },
+    {
+      "key": "BIZUDGothic-Regular0.trailing",
+      "kind": "geometry",
+      "value": 0.0
+    },
+    {
+      "key": "BIZUDGothic-Regular0.glyphs",
+      "kind": "value",
+      "value": 3
+    },
+    {
+      "key": "BIZUDGothic-Regular0.measure",
+      "kind": "text",
+      "value": {
+        "height": 40.0,
+        "lines": [
+          {
+            "height": 40.0,
+            "range": [0, 3],
+            "width": 60.0
+          }
+        ],
+        "width": 60.0
+      }
+    },
+    {
+      "key": "BIZUDGothic-Regular0.offsets",
+      "kind": "geometry",
+      "value": [0.0, 20.0, 40.0, 60.0]
+    },
+    {
+      "key": "BIZUDGothic-Regular0.path",
+      "kind": "geometry",
+      "value": [0.644531, -4.765625, 56.835938, 36.777344]
+    },
+    {
+      "key": "BIZUDGothic-Regular1.metrics",
+      "kind": "geometry",
+      "value": [35.195313, 4.804688, 0.0]
+    },
+    {
+      "key": "BIZUDGothic-Regular1.trailing",
+      "kind": "geometry",
+      "value": 0.0
+    },
+    {
+      "key": "BIZUDGothic-Regular1.glyphs",
+      "kind": "value",
+      "value": 3
+    },
+    {
+      "key": "BIZUDGothic-Regular1.measure",
+      "kind": "text",
+      "value": {
+        "height": 40.0,
+        "lines": [
+          {
+            "height": 40.0,
+            "range": [0, 3],
+            "width": 60.0
+          }
+        ],
+        "width": 60.0
+      }
+    },
+    {
+      "key": "BIZUDGothic-Regular1.offsets",
+      "kind": "geometry",
+      "value": [0.0, 20.0, 40.0, 60.0]
+    },
+    {
+      "key": "BIZUDGothic-Regular1.path",
+      "kind": "geometry",
+      "value": [0.644531, -4.765625, 51.230469, 38.964844]
+    },
+    {
+      "key": "BIZUDGothic-Regular-1.metrics",
+      "kind": "geometry",
+      "value": [35.195313, 4.804688, 0.0]
+    },
+    {
+      "key": "BIZUDGothic-Regular-1.trailing",
+      "kind": "geometry",
+      "value": 0.0
+    },
+    {
+      "key": "BIZUDGothic-Regular-1.glyphs",
+      "kind": "value",
+      "value": 3
+    },
+    {
+      "key": "BIZUDGothic-Regular-1.measure",
+      "kind": "text",
+      "value": {
+        "height": 40.0,
+        "lines": [
+          {
+            "height": 40.0,
+            "range": [0, 3],
+            "width": 60.0
+          }
+        ],
+        "width": 60.0
+      }
+    },
+    {
+      "key": "BIZUDGothic-Regular-1.offsets",
+      "kind": "geometry",
+      "value": [0.0, 20.0, 40.0, 60.0]
+    },
+    {
+      "key": "BIZUDGothic-Regular-1.path",
+      "kind": "geometry",
+      "value": [0.644531, -4.765625, 56.835938, 36.777344]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "5e2cfed6406ac5ed2790a639bcf4bfcb31db0ec6b4c10cba5790b35a12a63fa9"
+}

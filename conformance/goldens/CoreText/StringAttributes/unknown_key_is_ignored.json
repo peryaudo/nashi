@@ -1,0 +1,98 @@
+{
+  "probe": "CoreText/StringAttributes/unknown_key_is_ignored",
+  "records": [
+    {
+      "key": "plain.metrics",
+      "kind": "geometry",
+      "value": [36.210938, 8.476563, 1.308594]
+    },
+    {
+      "key": "plain.trailing",
+      "kind": "geometry",
+      "value": 0.0
+    },
+    {
+      "key": "plain.glyphs",
+      "kind": "value",
+      "value": 10
+    },
+    {
+      "key": "plain.measure",
+      "kind": "text",
+      "value": {
+        "height": 45.996094,
+        "lines": [
+          {
+            "height": 45.996094,
+            "range": [0, 10],
+            "width": 177.890625
+          }
+        ],
+        "width": 177.890625
+      }
+    },
+    {
+      "key": "unknown.metrics",
+      "kind": "geometry",
+      "value": [36.210938, 8.476563, 1.308594]
+    },
+    {
+      "key": "unknown.trailing",
+      "kind": "geometry",
+      "value": 0.0
+    },
+    {
+      "key": "unknown.glyphs",
+      "kind": "value",
+      "value": 10
+    },
+    {
+      "key": "unknown.measure",
+      "kind": "text",
+      "value": {
+        "height": 45.996094,
+        "lines": [
+          {
+            "height": 45.996094,
+            "range": [0, 10],
+            "width": 177.890625
+          }
+        ],
+        "width": 177.890625
+      }
+    },
+    {
+      "key": "unknownOnOne.metrics",
+      "kind": "geometry",
+      "value": [36.210938, 8.476563, 1.308594]
+    },
+    {
+      "key": "unknownOnOne.trailing",
+      "kind": "geometry",
+      "value": 0.0
+    },
+    {
+      "key": "unknownOnOne.glyphs",
+      "kind": "value",
+      "value": 10
+    },
+    {
+      "key": "unknownOnOne.measure",
+      "kind": "text",
+      "value": {
+        "height": 45.996094,
+        "lines": [
+          {
+            "height": 45.996094,
+            "range": [0, 10],
+            "width": 177.890625
+          }
+        ],
+        "width": 177.890625
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "9914da80da7417c991a7a54c0eb2bee42c1a426a005a16e239e41779b5f8d4c1"
+}

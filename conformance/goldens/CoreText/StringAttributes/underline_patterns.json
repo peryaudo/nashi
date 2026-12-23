@@ -1,0 +1,77 @@
+{
+  "probe": "CoreText/StringAttributes/underline_patterns",
+  "records": [
+    {
+      "key": "at",
+      "kind": "value",
+      "value": 64
+    },
+    {
+      "key": "dot.row",
+      "kind": "value",
+      "value": [
+        [20, 29],
+        [60, 89],
+        [120, 149],
+        [180, 209]
+      ]
+    },
+    {
+      "key": "dot.column",
+      "kind": "value",
+      "value": [
+        [60, 69]
+      ]
+    },
+    {
+      "key": "dash.row",
+      "kind": "value",
+      "value": [
+        [20, 99],
+        [150, 233]
+      ]
+    },
+    {
+      "key": "dash.column",
+      "kind": "value",
+      "value": [
+        [60, 69]
+      ]
+    },
+    {
+      "key": "dashDot.row",
+      "kind": "value",
+      "value": [
+        [20, 99],
+        [130, 159],
+        [190, 233]
+      ]
+    },
+    {
+      "key": "dashDot.column",
+      "kind": "value",
+      "value": [
+        [60, 69]
+      ]
+    },
+    {
+      "key": "dashDotDot.row",
+      "kind": "value",
+      "value": [
+        [20, 99],
+        [130, 159],
+        [190, 219]
+      ]
+    },
+    {
+      "key": "dashDotDot.column",
+      "kind": "value",
+      "value": [
+        [60, 69]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "51d6983224ce54745f8da75ed759baee7f958cf8b7a348d4fb7b57d047d21197"
+}

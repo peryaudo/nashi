@@ -1,0 +1,248 @@
+{
+  "probe": "CoreText/StringAttributes/value_types_ligature_and_superscript",
+  "records": [
+    {
+      "key": "ligature.int.metrics",
+      "kind": "geometry",
+      "value": [36.210938, 8.476563, 1.308594]
+    },
+    {
+      "key": "ligature.int.trailing",
+      "kind": "geometry",
+      "value": 0.0
+    },
+    {
+      "key": "ligature.int.glyphs",
+      "kind": "value",
+      "value": 9
+    },
+    {
+      "key": "ligature.int.measure",
+      "kind": "text",
+      "value": {
+        "height": 45.996094,
+        "lines": [
+          {
+            "height": 45.996094,
+            "range": [0, 9],
+            "width": 125.996094
+          }
+        ],
+        "width": 125.996094
+      }
+    },
+    {
+      "key": "ligature.double.metrics",
+      "kind": "geometry",
+      "value": [36.210938, 8.476563, 1.308594]
+    },
+    {
+      "key": "ligature.double.trailing",
+      "kind": "geometry",
+      "value": 0.0
+    },
+    {
+      "key": "ligature.double.glyphs",
+      "kind": "value",
+      "value": 9
+    },
+    {
+      "key": "ligature.double.measure",
+      "kind": "text",
+      "value": {
+        "height": 45.996094,
+        "lines": [
+          {
+            "height": 45.996094,
+            "range": [0, 9],
+            "width": 125.996094
+          }
+        ],
+        "width": 125.996094
+      }
+    },
+    {
+      "key": "ligature.boolean.metrics",
+      "kind": "geometry",
+      "value": [36.210938, 8.476563, 1.308594]
+    },
+    {
+      "key": "ligature.boolean.trailing",
+      "kind": "geometry",
+      "value": 0.0
+    },
+    {
+      "key": "ligature.boolean.glyphs",
+      "kind": "value",
+      "value": 9
+    },
+    {
+      "key": "ligature.boolean.measure",
+      "kind": "text",
+      "value": {
+        "height": 45.996094,
+        "lines": [
+          {
+            "height": 45.996094,
+            "range": [0, 9],
+            "width": 125.996094
+          }
+        ],
+        "width": 125.996094
+      }
+    },
+    {
+      "key": "ligature.number.metrics",
+      "kind": "geometry",
+      "value": [36.210938, 8.476563, 1.308594]
+    },
+    {
+      "key": "ligature.number.trailing",
+      "kind": "geometry",
+      "value": 0.0
+    },
+    {
+      "key": "ligature.number.glyphs",
+      "kind": "value",
+      "value": 9
+    },
+    {
+      "key": "ligature.number.measure",
+      "kind": "text",
+      "value": {
+        "height": 45.996094,
+        "lines": [
+          {
+            "height": 45.996094,
+            "range": [0, 9],
+            "width": 125.996094
+          }
+        ],
+        "width": 125.996094
+      }
+    },
+    {
+      "key": "superscript.int.metrics",
+      "kind": "geometry",
+      "value": [36.210938, 8.476563, 1.308594]
+    },
+    {
+      "key": "superscript.int.trailing",
+      "kind": "geometry",
+      "value": 0.0
+    },
+    {
+      "key": "superscript.int.glyphs",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "superscript.int.measure",
+      "kind": "text",
+      "value": {
+        "height": 45.996094,
+        "lines": [
+          {
+            "height": 45.996094,
+            "range": [0, 2],
+            "width": 48.925781
+          }
+        ],
+        "width": 48.925781
+      }
+    },
+    {
+      "key": "superscript.double.metrics",
+      "kind": "geometry",
+      "value": [36.210938, 8.476563, 1.308594]
+    },
+    {
+      "key": "superscript.double.trailing",
+      "kind": "geometry",
+      "value": 0.0
+    },
+    {
+      "key": "superscript.double.glyphs",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "superscript.double.measure",
+      "kind": "text",
+      "value": {
+        "height": 45.996094,
+        "lines": [
+          {
+            "height": 45.996094,
+            "range": [0, 2],
+            "width": 48.925781
+          }
+        ],
+        "width": 48.925781
+      }
+    },
+    {
+      "key": "superscript.fraction.metrics",
+      "kind": "geometry",
+      "value": [36.210938, 8.476563, 1.308594]
+    },
+    {
+      "key": "superscript.fraction.trailing",
+      "kind": "geometry",
+      "value": 0.0
+    },
+    {
+      "key": "superscript.fraction.glyphs",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "superscript.fraction.measure",
+      "kind": "text",
+      "value": {
+        "height": 45.996094,
+        "lines": [
+          {
+            "height": 45.996094,
+            "range": [0, 2],
+            "width": 48.925781
+          }
+        ],
+        "width": 48.925781
+      }
+    },
+    {
+      "key": "superscript.number.metrics",
+      "kind": "geometry",
+      "value": [36.210938, 8.476563, 1.308594]
+    },
+    {
+      "key": "superscript.number.trailing",
+      "kind": "geometry",
+      "value": 0.0
+    },
+    {
+      "key": "superscript.number.glyphs",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "superscript.number.measure",
+      "kind": "text",
+      "value": {
+        "height": 45.996094,
+        "lines": [
+          {
+            "height": 45.996094,
+            "range": [0, 2],
+            "width": 48.925781
+          }
+        ],
+        "width": 48.925781
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "9593db43042ee5e234cad2b03d884d17f7b0f582501d20221f556861dfdbf6c3"
+}

@@ -1,0 +1,138 @@
+{
+  "probe": "CoreText/StringAttributes/fisherman_net_corks",
+  "records": [
+    {
+      "key": "word.metrics",
+      "kind": "geometry",
+      "value": [21.117188, 2.882813, 0.0]
+    },
+    {
+      "key": "word.trailing",
+      "kind": "geometry",
+      "value": 2.75
+    },
+    {
+      "key": "word.glyphs",
+      "kind": "value",
+      "value": 7
+    },
+    {
+      "key": "word.measure",
+      "kind": "text",
+      "value": {
+        "height": 24.0,
+        "lines": [
+          {
+            "height": 24.0,
+            "range": [0, 7],
+            "width": 115.25
+          }
+        ],
+        "width": 115.25
+      }
+    },
+    {
+      "key": "word.offsets",
+      "kind": "geometry",
+      "value": [0.0, 13.375, 28.125, 42.875, 57.625, 72.375, 87.125, 112.5]
+    },
+    {
+      "key": "wordPlain.metrics",
+      "kind": "geometry",
+      "value": [21.117188, 2.882813, 0.0]
+    },
+    {
+      "key": "wordPlain.trailing",
+      "kind": "geometry",
+      "value": 0.0
+    },
+    {
+      "key": "wordPlain.glyphs",
+      "kind": "value",
+      "value": 7
+    },
+    {
+      "key": "wordPlain.measure",
+      "kind": "text",
+      "value": {
+        "height": 24.0,
+        "lines": [
+          {
+            "height": 24.0,
+            "range": [0, 7],
+            "width": 96.0
+          }
+        ],
+        "width": 96.0
+      }
+    },
+    {
+      "key": "blank.metrics",
+      "kind": "geometry",
+      "value": [21.117188, 2.882813, 0.0]
+    },
+    {
+      "key": "blank.trailing",
+      "kind": "geometry",
+      "value": 32.25
+    },
+    {
+      "key": "blank.glyphs",
+      "kind": "value",
+      "value": 5
+    },
+    {
+      "key": "blank.measure",
+      "kind": "text",
+      "value": {
+        "height": 24.0,
+        "lines": [
+          {
+            "height": 24.0,
+            "range": [0, 5],
+            "width": 73.75
+          }
+        ],
+        "width": 73.75
+      }
+    },
+    {
+      "key": "blank.offsets",
+      "kind": "geometry",
+      "value": [0.0, 13.375, 28.125, 42.875, 57.625, 71.0]
+    },
+    {
+      "key": "blankPlain.metrics",
+      "kind": "geometry",
+      "value": [21.117188, 2.882813, 0.0]
+    },
+    {
+      "key": "blankPlain.trailing",
+      "kind": "geometry",
+      "value": 24.0
+    },
+    {
+      "key": "blankPlain.glyphs",
+      "kind": "value",
+      "value": 5
+    },
+    {
+      "key": "blankPlain.measure",
+      "kind": "text",
+      "value": {
+        "height": 24.0,
+        "lines": [
+          {
+            "height": 24.0,
+            "range": [0, 5],
+            "width": 60.0
+          }
+        ],
+        "width": 60.0
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7065a2ff7101dcae0a55e68f441fa40b638051f559bb03aa0e43459e8acfd025"
+}

@@ -1,0 +1,122 @@
+{
+  "probe": "CoreText/StringAttributes/granary_door_hinges",
+  "records": [
+    {
+      "key": "frame.visible",
+      "kind": "value",
+      "value": [0, 23]
+    },
+    {
+      "key": "frame.origins",
+      "kind": "geometry",
+      "value": [
+        [0.0, 144.0],
+        [0.0, 124.0],
+        [0.0, 101.0]
+      ]
+    },
+    {
+      "key": "frame.line0.metrics",
+      "kind": "geometry",
+      "value": [36.210938, 8.476563, 1.308594]
+    },
+    {
+      "key": "frame.line0.trailing",
+      "kind": "geometry",
+      "value": 0.0
+    },
+    {
+      "key": "frame.line0.glyphs",
+      "kind": "value",
+      "value": 5
+    },
+    {
+      "key": "frame.line0.measure",
+      "kind": "text",
+      "value": {
+        "height": 45.996094,
+        "lines": [
+          {
+            "height": 45.996094,
+            "range": [0, 5],
+            "width": 57.792969
+          }
+        ],
+        "width": 57.792969
+      }
+    },
+    {
+      "key": "frame.line1.metrics",
+      "kind": "geometry",
+      "value": [10.558594, 1.441406, 0.0]
+    },
+    {
+      "key": "frame.line1.trailing",
+      "kind": "geometry",
+      "value": 0.0
+    },
+    {
+      "key": "frame.line1.glyphs",
+      "kind": "value",
+      "value": 12
+    },
+    {
+      "key": "frame.line1.measure",
+      "kind": "text",
+      "value": {
+        "height": 12.0,
+        "lines": [
+          {
+            "height": 12.0,
+            "range": [5, 12],
+            "width": 66.0
+          }
+        ],
+        "width": 66.0
+      }
+    },
+    {
+      "key": "frame.line2.metrics",
+      "kind": "geometry",
+      "value": [21.726563, 5.085938, 0.785156]
+    },
+    {
+      "key": "frame.line2.trailing",
+      "kind": "geometry",
+      "value": 0.0
+    },
+    {
+      "key": "frame.line2.glyphs",
+      "kind": "value",
+      "value": 6
+    },
+    {
+      "key": "frame.line2.measure",
+      "kind": "text",
+      "value": {
+        "height": 27.597656,
+        "lines": [
+          {
+            "height": 27.597656,
+            "range": [17, 6],
+            "width": 70.699219
+          }
+        ],
+        "width": 70.699219
+      }
+    },
+    {
+      "key": "suggested.size",
+      "kind": "geometry",
+      "value": [66.0, 113.0]
+    },
+    {
+      "key": "suggested.fit",
+      "kind": "value",
+      "value": [0, 23]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "0a8f923d3b197b59a02205602ebecdeedac64b8e0e25691b5e3adc54db1a2a45"
+}

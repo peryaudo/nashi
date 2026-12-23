@@ -1,0 +1,20 @@
+{
+  "probe": "CoreText/StringAttributes/underline_color_without_style",
+  "records": [
+    {
+      "key": "column",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "pixels",
+      "kind": "sample",
+      "value": [
+        [0.0, 0.0, 0.0, 1.0]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "182c4c344f5bd92eb6b271d8394bad9cd7a85310876f12cf4ab775185cb4b1de"
+}

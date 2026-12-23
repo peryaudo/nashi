@@ -1,0 +1,43 @@
+{
+  "probe": "CoreText/StringAttributes/kern_and_tracking_on_different_ranges",
+  "records": [
+    {
+      "key": "line.metrics",
+      "kind": "geometry",
+      "value": [36.210938, 8.476563, 1.308594]
+    },
+    {
+      "key": "line.trailing",
+      "kind": "geometry",
+      "value": 9.0
+    },
+    {
+      "key": "line.glyphs",
+      "kind": "value",
+      "value": 5
+    },
+    {
+      "key": "line.measure",
+      "kind": "text",
+      "value": {
+        "height": 45.996094,
+        "lines": [
+          {
+            "height": 45.996094,
+            "range": [0, 5],
+            "width": 126.152344
+          }
+        ],
+        "width": 126.152344
+      }
+    },
+    {
+      "key": "line.offsets",
+      "kind": "geometry",
+      "value": [0.0, 30.886719, 57.132813, 72.519531, 90.40625, 117.152344]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1f66ea8a56230df183e05f823e1b8d8704500fe0a1fc1ff551e5d5984c4ddacc"
+}

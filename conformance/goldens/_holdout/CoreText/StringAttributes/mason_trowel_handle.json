@@ -1,0 +1,48 @@
+{
+  "probe": "CoreText/StringAttributes/mason_trowel_handle",
+  "records": [
+    {
+      "key": "line.metrics",
+      "kind": "geometry",
+      "value": [25.347656, 5.933594, 0.916016]
+    },
+    {
+      "key": "line.trailing",
+      "kind": "geometry",
+      "value": 0.0
+    },
+    {
+      "key": "line.glyphs",
+      "kind": "value",
+      "value": 5
+    },
+    {
+      "key": "line.measure",
+      "kind": "text",
+      "value": {
+        "height": 32.197266,
+        "lines": [
+          {
+            "height": 32.197266,
+            "range": [0, 5],
+            "width": 84.304688
+          }
+        ],
+        "width": 84.304688
+      }
+    },
+    {
+      "key": "line.offsets",
+      "kind": "geometry",
+      "value": [0.0, 26.174805, 43.025391, 57.671875, 69.201172, 86.304688]
+    },
+    {
+      "key": "line.hits",
+      "kind": "value",
+      "value": [0, 1, 2, 3, 4, 5]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "23762a9f9e995cb768348e6861381b7654c1f221b970c5e63f7d3704d22a4a95"
+}

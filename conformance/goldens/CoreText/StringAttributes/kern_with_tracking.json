@@ -1,0 +1,148 @@
+{
+  "probe": "CoreText/StringAttributes/kern_with_tracking",
+  "records": [
+    {
+      "key": "both.metrics",
+      "kind": "geometry",
+      "value": [36.210938, 8.476563, 1.308594]
+    },
+    {
+      "key": "both.trailing",
+      "kind": "geometry",
+      "value": 9.0
+    },
+    {
+      "key": "both.glyphs",
+      "kind": "value",
+      "value": 3
+    },
+    {
+      "key": "both.measure",
+      "kind": "text",
+      "value": {
+        "height": 45.996094,
+        "lines": [
+          {
+            "height": 45.996094,
+            "range": [0, 3],
+            "width": 101.101563
+          }
+        ],
+        "width": 101.101563
+      }
+    },
+    {
+      "key": "both.offsets",
+      "kind": "geometry",
+      "value": [0.0, 29.695313, 62.40625, 92.101563]
+    },
+    {
+      "key": "zeroTracking.metrics",
+      "kind": "geometry",
+      "value": [36.210938, 8.476563, 1.308594]
+    },
+    {
+      "key": "zeroTracking.trailing",
+      "kind": "geometry",
+      "value": 0.0
+    },
+    {
+      "key": "zeroTracking.glyphs",
+      "kind": "value",
+      "value": 3
+    },
+    {
+      "key": "zeroTracking.measure",
+      "kind": "text",
+      "value": {
+        "height": 45.996094,
+        "lines": [
+          {
+            "height": 45.996094,
+            "range": [0, 3],
+            "width": 74.101563
+          }
+        ],
+        "width": 74.101563
+      }
+    },
+    {
+      "key": "zeroTracking.offsets",
+      "kind": "geometry",
+      "value": [0.0, 25.195313, 48.90625, 74.101563]
+    },
+    {
+      "key": "zeroKern.metrics",
+      "kind": "geometry",
+      "value": [36.210938, 8.476563, 1.308594]
+    },
+    {
+      "key": "zeroKern.trailing",
+      "kind": "geometry",
+      "value": 9.0
+    },
+    {
+      "key": "zeroKern.glyphs",
+      "kind": "value",
+      "value": 3
+    },
+    {
+      "key": "zeroKern.measure",
+      "kind": "text",
+      "value": {
+        "height": 45.996094,
+        "lines": [
+          {
+            "height": 45.996094,
+            "range": [0, 3],
+            "width": 107.039063
+          }
+        ],
+        "width": 107.039063
+      }
+    },
+    {
+      "key": "zeroKern.offsets",
+      "kind": "geometry",
+      "value": [0.0, 31.179688, 66.859375, 98.039063]
+    },
+    {
+      "key": "negativeKern.metrics",
+      "kind": "geometry",
+      "value": [36.210938, 8.476563, 1.308594]
+    },
+    {
+      "key": "negativeKern.trailing",
+      "kind": "geometry",
+      "value": 9.0
+    },
+    {
+      "key": "negativeKern.glyphs",
+      "kind": "value",
+      "value": 3
+    },
+    {
+      "key": "negativeKern.measure",
+      "kind": "text",
+      "value": {
+        "height": 45.996094,
+        "lines": [
+          {
+            "height": 45.996094,
+            "range": [0, 3],
+            "width": 101.101563
+          }
+        ],
+        "width": 101.101563
+      }
+    },
+    {
+      "key": "negativeKern.offsets",
+      "kind": "geometry",
+      "value": [0.0, 29.695313, 62.40625, 92.101563]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "dc1ccd5271961908e9032183d5a4633ade762249dc50ee237688cc6b44ae0f0f"
+}

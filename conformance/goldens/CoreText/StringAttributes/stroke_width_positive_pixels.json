@@ -1,0 +1,80 @@
+{
+  "probe": "CoreText/StringAttributes/stroke_width_positive_pixels",
+  "records": [
+    {
+      "key": "row2.0",
+      "kind": "value",
+      "value": [
+        [31, 32],
+        [42, 44]
+      ]
+    },
+    {
+      "key": "column2.0",
+      "kind": "value",
+      "value": [
+        [79, 80],
+        [167, 168]
+      ]
+    },
+    {
+      "key": "pixels2.0",
+      "kind": "sample",
+      "value": [
+        [1.0, 1.0, 1.0, 1.0],
+        [1.0, 1.0, 1.0, 1.0]
+      ]
+    },
+    {
+      "key": "row5.0",
+      "kind": "value",
+      "value": [
+        [29, 34],
+        [41, 46]
+      ]
+    },
+    {
+      "key": "column5.0",
+      "kind": "value",
+      "value": [
+        [77, 82],
+        [165, 170]
+      ]
+    },
+    {
+      "key": "pixels5.0",
+      "kind": "sample",
+      "value": [
+        [1.0, 1.0, 1.0, 1.0],
+        [1.0, 1.0, 1.0, 1.0]
+      ]
+    },
+    {
+      "key": "row8.0",
+      "kind": "value",
+      "value": [
+        [27, 36],
+        [39, 48]
+      ]
+    },
+    {
+      "key": "column8.0",
+      "kind": "value",
+      "value": [
+        [75, 84],
+        [163, 172]
+      ]
+    },
+    {
+      "key": "pixels8.0",
+      "kind": "sample",
+      "value": [
+        [1.0, 1.0, 1.0, 1.0],
+        [1.0, 1.0, 1.0, 1.0]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "9888d2ba5089cf3ce8c2e0ebbf304d3465b472c80313ee012d4cd5ac077ca6fc"
+}

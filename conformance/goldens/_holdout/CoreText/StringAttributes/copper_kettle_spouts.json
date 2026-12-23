@@ -1,0 +1,128 @@
+{
+  "probe": "CoreText/StringAttributes/copper_kettle_spouts",
+  "records": [
+    {
+      "key": "same.metrics",
+      "kind": "geometry",
+      "value": [72.421875, 16.953125, 2.617188]
+    },
+    {
+      "key": "same.trailing",
+      "kind": "geometry",
+      "value": 0.0
+    },
+    {
+      "key": "same.glyphs",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "same.measure",
+      "kind": "text",
+      "value": {
+        "height": 91.992188,
+        "lines": [
+          {
+            "height": 91.992188,
+            "range": [0, 2],
+            "width": 84.492188
+          }
+        ],
+        "width": 84.492188
+      }
+    },
+    {
+      "key": "equalAgain.metrics",
+      "kind": "geometry",
+      "value": [72.421875, 16.953125, 2.617188]
+    },
+    {
+      "key": "equalAgain.trailing",
+      "kind": "geometry",
+      "value": 0.0
+    },
+    {
+      "key": "equalAgain.glyphs",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "equalAgain.measure",
+      "kind": "text",
+      "value": {
+        "height": 91.992188,
+        "lines": [
+          {
+            "height": 91.992188,
+            "range": [0, 2],
+            "width": 84.492188
+          }
+        ],
+        "width": 84.492188
+      }
+    },
+    {
+      "key": "bold.metrics",
+      "kind": "geometry",
+      "value": [72.421875, 16.953125, 2.617188]
+    },
+    {
+      "key": "bold.trailing",
+      "kind": "geometry",
+      "value": 0.0
+    },
+    {
+      "key": "bold.glyphs",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "bold.measure",
+      "kind": "text",
+      "value": {
+        "height": 91.992188,
+        "lines": [
+          {
+            "height": 91.992188,
+            "range": [0, 2],
+            "width": 97.734375
+          }
+        ],
+        "width": 97.734375
+      }
+    },
+    {
+      "key": "color.metrics",
+      "kind": "geometry",
+      "value": [72.421875, 16.953125, 2.617188]
+    },
+    {
+      "key": "color.trailing",
+      "kind": "geometry",
+      "value": 0.0
+    },
+    {
+      "key": "color.glyphs",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "color.measure",
+      "kind": "text",
+      "value": {
+        "height": 91.992188,
+        "lines": [
+          {
+            "height": 91.992188,
+            "range": [0, 2],
+            "width": 84.492188
+          }
+        ],
+        "width": 84.492188
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f0debdd7e8ebae3b6ce884627c11eb11b93e589258de31209a70b20de708a172"
+}

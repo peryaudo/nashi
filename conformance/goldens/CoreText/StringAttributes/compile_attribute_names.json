@@ -1,0 +1,13 @@
+{
+  "probe": "CoreText/StringAttributes/compile_attribute_names",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "927136fdc1cc17ab46c8bcbdba1d9a2c05d6d7628cc4d088cd42c884bbea89b0"
+}

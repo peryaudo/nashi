@@ -1,0 +1,28 @@
+{
+  "probe": "CoreText/StringAttributes/spacing_hit_testing",
+  "records": [
+    {
+      "key": "kern.hits",
+      "kind": "value",
+      "value": [0, 0, 0, 1, 1, 1, 1, 2, 3, 4]
+    },
+    {
+      "key": "kern.offsets",
+      "kind": "geometry",
+      "value": [0.0, 21.113281, 52.226563, 83.339844, 104.453125]
+    },
+    {
+      "key": "tracking.hits",
+      "kind": "value",
+      "value": [0, 0, 0, 1, 1, 1, 1, 2, 3, 4]
+    },
+    {
+      "key": "tracking.offsets",
+      "kind": "geometry",
+      "value": [0.0, 21.113281, 52.226563, 83.339844, 104.453125]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a9ca91374c7237b2d552b046676d645e3a5dbc282b0e8216762b7467995a3159"
+}

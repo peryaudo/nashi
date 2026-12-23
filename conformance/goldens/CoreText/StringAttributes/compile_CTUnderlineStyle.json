@@ -1,0 +1,13 @@
+{
+  "probe": "CoreText/StringAttributes/compile_CTUnderlineStyle",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "95aae9ef3be2d4790ff37cc49a7ece68f7245725b15330c69a9f2a3d97101b58"
+}

@@ -1,0 +1,43 @@
+{
+  "probe": "CoreText/StringAttributes/underline_modifier_alone_and_thick",
+  "records": [
+    {
+      "key": "alone.column",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "alone.row",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "thickDash.column",
+      "kind": "value",
+      "value": [
+        [51, 69]
+      ]
+    },
+    {
+      "key": "thickDash.row",
+      "kind": "value",
+      "value": [
+        [20, 94],
+        [142, 233]
+      ]
+    },
+    {
+      "key": "doubleDot.column",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "doubleDot.row",
+      "kind": "value",
+      "value": []
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "517c7a67be0754cbc5c4dad37344ed9a68b60451a75eda74385d3d7172335d96"
+}

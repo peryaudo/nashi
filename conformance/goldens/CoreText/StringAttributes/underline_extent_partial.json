@@ -1,0 +1,50 @@
+{
+  "probe": "CoreText/StringAttributes/underline_extent_partial",
+  "records": [
+    {
+      "key": "line.metrics",
+      "kind": "geometry",
+      "value": [57.9375, 13.5625, 2.09375]
+    },
+    {
+      "key": "line.trailing",
+      "kind": "geometry",
+      "value": 0.0
+    },
+    {
+      "key": "line.glyphs",
+      "kind": "value",
+      "value": 5
+    },
+    {
+      "key": "line.measure",
+      "kind": "text",
+      "value": {
+        "height": 73.59375,
+        "lines": [
+          {
+            "height": 73.59375,
+            "range": [0, 5],
+            "width": 88.90625
+          }
+        ],
+        "width": 88.90625
+      }
+    },
+    {
+      "key": "at",
+      "kind": "value",
+      "value": 72
+    },
+    {
+      "key": "row",
+      "kind": "value",
+      "value": [
+        [20, 55]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7017590df30696e85e5c564813c3f73f2a5f333578315662ef91d3cc4a3d7fc5"
+}

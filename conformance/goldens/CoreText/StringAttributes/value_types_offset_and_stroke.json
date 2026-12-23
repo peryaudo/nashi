@@ -1,0 +1,53 @@
+{
+  "probe": "CoreText/StringAttributes/value_types_offset_and_stroke",
+  "records": [
+    {
+      "key": "int.offset",
+      "kind": "value",
+      "value": [
+        [88, 175]
+      ]
+    },
+    {
+      "key": "int.width",
+      "kind": "value",
+      "value": [
+        [27, 36],
+        [39, 48]
+      ]
+    },
+    {
+      "key": "double.offset",
+      "kind": "value",
+      "value": [
+        [88, 175]
+      ]
+    },
+    {
+      "key": "double.width",
+      "kind": "value",
+      "value": [
+        [27, 36],
+        [39, 48]
+      ]
+    },
+    {
+      "key": "number.offset",
+      "kind": "value",
+      "value": [
+        [88, 175]
+      ]
+    },
+    {
+      "key": "number.width",
+      "kind": "value",
+      "value": [
+        [27, 36],
+        [39, 48]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "74e90a14a7341bdaa093599001d53b781354f03c90be829456f4b6168f7cc71b"
+}

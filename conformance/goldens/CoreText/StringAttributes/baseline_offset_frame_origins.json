@@ -1,0 +1,226 @@
+{
+  "probe": "CoreText/StringAttributes/baseline_offset_frame_origins",
+  "records": [
+    {
+      "key": "raised.visible",
+      "kind": "value",
+      "value": [0, 8]
+    },
+    {
+      "key": "raised.origins",
+      "kind": "geometry",
+      "value": [
+        [0.0, 182.0],
+        [0.0, 145.0],
+        [0.0, 122.0]
+      ]
+    },
+    {
+      "key": "raised.line0.metrics",
+      "kind": "geometry",
+      "value": [18.105469, 4.238281, 0.654297]
+    },
+    {
+      "key": "raised.line0.trailing",
+      "kind": "geometry",
+      "value": 0.0
+    },
+    {
+      "key": "raised.line0.glyphs",
+      "kind": "value",
+      "value": 3
+    },
+    {
+      "key": "raised.line0.measure",
+      "kind": "text",
+      "value": {
+        "height": 22.998047,
+        "lines": [
+          {
+            "height": 22.998047,
+            "range": [0, 3],
+            "width": 22.246094
+          }
+        ],
+        "width": 22.246094
+      }
+    },
+    {
+      "key": "raised.line1.metrics",
+      "kind": "geometry",
+      "value": [32.105469, 4.238281, 0.654297]
+    },
+    {
+      "key": "raised.line1.trailing",
+      "kind": "geometry",
+      "value": 0.0
+    },
+    {
+      "key": "raised.line1.glyphs",
+      "kind": "value",
+      "value": 3
+    },
+    {
+      "key": "raised.line1.measure",
+      "kind": "text",
+      "value": {
+        "height": 36.998047,
+        "lines": [
+          {
+            "height": 36.998047,
+            "range": [3, 3],
+            "width": 21.123047
+          }
+        ],
+        "width": 21.123047
+      }
+    },
+    {
+      "key": "raised.line2.metrics",
+      "kind": "geometry",
+      "value": [18.105469, 4.238281, 0.654297]
+    },
+    {
+      "key": "raised.line2.trailing",
+      "kind": "geometry",
+      "value": 0.0
+    },
+    {
+      "key": "raised.line2.glyphs",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "raised.line2.measure",
+      "kind": "text",
+      "value": {
+        "height": 22.998047,
+        "lines": [
+          {
+            "height": 22.998047,
+            "range": [6, 2],
+            "width": 16.679688
+          }
+        ],
+        "width": 16.679688
+      }
+    },
+    {
+      "key": "lowered.visible",
+      "kind": "value",
+      "value": [0, 8]
+    },
+    {
+      "key": "lowered.origins",
+      "kind": "geometry",
+      "value": [
+        [0.0, 182.0],
+        [0.0, 159.0],
+        [0.0, 122.0]
+      ]
+    },
+    {
+      "key": "lowered.line0.metrics",
+      "kind": "geometry",
+      "value": [18.105469, 4.238281, 0.654297]
+    },
+    {
+      "key": "lowered.line0.trailing",
+      "kind": "geometry",
+      "value": 0.0
+    },
+    {
+      "key": "lowered.line0.glyphs",
+      "kind": "value",
+      "value": 3
+    },
+    {
+      "key": "lowered.line0.measure",
+      "kind": "text",
+      "value": {
+        "height": 22.998047,
+        "lines": [
+          {
+            "height": 22.998047,
+            "range": [0, 3],
+            "width": 22.246094
+          }
+        ],
+        "width": 22.246094
+      }
+    },
+    {
+      "key": "lowered.line1.metrics",
+      "kind": "geometry",
+      "value": [18.105469, 18.238281, 0.654297]
+    },
+    {
+      "key": "lowered.line1.trailing",
+      "kind": "geometry",
+      "value": 0.0
+    },
+    {
+      "key": "lowered.line1.glyphs",
+      "kind": "value",
+      "value": 3
+    },
+    {
+      "key": "lowered.line1.measure",
+      "kind": "text",
+      "value": {
+        "height": 36.998047,
+        "lines": [
+          {
+            "height": 36.998047,
+            "range": [3, 3],
+            "width": 21.123047
+          }
+        ],
+        "width": 21.123047
+      }
+    },
+    {
+      "key": "lowered.line2.metrics",
+      "kind": "geometry",
+      "value": [18.105469, 4.238281, 0.654297]
+    },
+    {
+      "key": "lowered.line2.trailing",
+      "kind": "geometry",
+      "value": 0.0
+    },
+    {
+      "key": "lowered.line2.glyphs",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "lowered.line2.measure",
+      "kind": "text",
+      "value": {
+        "height": 22.998047,
+        "lines": [
+          {
+            "height": 22.998047,
+            "range": [6, 2],
+            "width": 16.679688
+          }
+        ],
+        "width": 16.679688
+      }
+    },
+    {
+      "key": "suggested.size",
+      "kind": "geometry",
+      "value": [22.246094, 83.0]
+    },
+    {
+      "key": "suggested.fit",
+      "kind": "value",
+      "value": [0, 8]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d13aa42f42e0facdd17007d8ee9800ff73d3fab0db88c4be5d347ff615619650"
+}

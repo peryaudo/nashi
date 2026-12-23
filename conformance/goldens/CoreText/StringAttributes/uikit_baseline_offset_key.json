@@ -1,0 +1,45 @@
+{
+  "probe": "CoreText/StringAttributes/uikit_baseline_offset_key",
+  "records": [
+    {
+      "key": "line.metrics",
+      "kind": "geometry",
+      "value": [127.875, 15.125, 4.1875]
+    },
+    {
+      "key": "line.trailing",
+      "kind": "geometry",
+      "value": 0.0
+    },
+    {
+      "key": "line.glyphs",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "line.measure",
+      "kind": "text",
+      "value": {
+        "height": 147.1875,
+        "lines": [
+          {
+            "height": 147.1875,
+            "range": [0, 1],
+            "width": 35.5625
+          }
+        ],
+        "width": 35.5625
+      }
+    },
+    {
+      "key": "column",
+      "kind": "value",
+      "value": [
+        [92, 179]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "5a2883c11b06279cabedc0735cf4056904eb885e8e1d77dbd35dc753f401d6d1"
+}

@@ -1,0 +1,38 @@
+{
+  "probe": "CoreText/StringAttributes/uikit_font_key",
+  "records": [
+    {
+      "key": "uikit.metrics",
+      "kind": "geometry",
+      "value": [21.726563, 5.085938, 0.785156]
+    },
+    {
+      "key": "uikit.trailing",
+      "kind": "geometry",
+      "value": 0.0
+    },
+    {
+      "key": "uikit.glyphs",
+      "kind": "value",
+      "value": 13
+    },
+    {
+      "key": "uikit.measure",
+      "kind": "text",
+      "value": {
+        "height": 27.597656,
+        "lines": [
+          {
+            "height": 27.597656,
+            "range": [0, 13],
+            "width": 152.496094
+          }
+        ],
+        "width": 152.496094
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "449f72bbf20a81ca26a8c88f033356e4e3567a678783f4a99aabb06fda9f8b67"
+}

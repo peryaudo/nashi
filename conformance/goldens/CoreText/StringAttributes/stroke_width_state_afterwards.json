@@ -1,0 +1,32 @@
+{
+  "probe": "CoreText/StringAttributes/stroke_width_state_afterwards",
+  "records": [
+    {
+      "key": "position",
+      "kind": "geometry",
+      "value": [55.5625, 80.0]
+    },
+    {
+      "key": "row",
+      "kind": "value",
+      "value": [
+        [29, 33],
+        [41, 45],
+        [115, 124],
+        [140, 179],
+        [195, 204]
+      ]
+    },
+    {
+      "key": "pixels",
+      "kind": "sample",
+      "value": [
+        [0.101961, 0.701961, 0.2, 1.0],
+        [0.6, 0.101961, 0.701961, 1.0]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1eb13214a5d0a6449d61891444fe30412920a1fdec9676bca878950451826be5"
+}

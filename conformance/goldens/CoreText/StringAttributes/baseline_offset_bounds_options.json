@@ -1,0 +1,33 @@
+{
+  "probe": "CoreText/StringAttributes/baseline_offset_bounds_options",
+  "records": [
+    {
+      "key": "none",
+      "kind": "geometry",
+      "value": [0.0, -9.785156, 48.925781, 45.996094]
+    },
+    {
+      "key": "glyphPath",
+      "kind": "geometry",
+      "value": [0.078125, 16.699219, 46.269531, 35.820313]
+    },
+    {
+      "key": "noLeading",
+      "kind": "geometry",
+      "value": [0.0, -8.476563, 48.925781, 44.6875]
+    },
+    {
+      "key": "noShifts",
+      "kind": "geometry",
+      "value": [0.0, -9.785156, 48.925781, 45.996094]
+    },
+    {
+      "key": "optical",
+      "kind": "geometry",
+      "value": [0.0, -9.785156, 48.925781, 45.996094]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "42f8f784167438b59e19303538d6bcdbff9a45aee657a129d80f00c2d5f29274"
+}

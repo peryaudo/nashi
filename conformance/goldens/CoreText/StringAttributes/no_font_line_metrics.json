@@ -1,0 +1,368 @@
+{
+  "probe": "CoreText/StringAttributes/no_font_line_metrics",
+  "records": [
+    {
+      "key": "none0.metrics",
+      "kind": "geometry",
+      "value": [9.240234, 2.759766, 0.0]
+    },
+    {
+      "key": "none0.trailing",
+      "kind": "geometry",
+      "value": 0.0
+    },
+    {
+      "key": "none0.glyphs",
+      "kind": "value",
+      "value": 5
+    },
+    {
+      "key": "none0.measure",
+      "kind": "text",
+      "value": {
+        "height": 12.0,
+        "lines": [
+          {
+            "height": 12.0,
+            "range": [0, 5],
+            "width": 27.345703
+          }
+        ],
+        "width": 27.345703
+      }
+    },
+    {
+      "key": "helvetica0.metrics",
+      "kind": "geometry",
+      "value": [9.240234, 2.759766, 0.0]
+    },
+    {
+      "key": "helvetica0.trailing",
+      "kind": "geometry",
+      "value": 0.0
+    },
+    {
+      "key": "helvetica0.glyphs",
+      "kind": "value",
+      "value": 5
+    },
+    {
+      "key": "helvetica0.measure",
+      "kind": "text",
+      "value": {
+        "height": 12.0,
+        "lines": [
+          {
+            "height": 12.0,
+            "range": [0, 5],
+            "width": 27.345703
+          }
+        ],
+        "width": 27.345703
+      }
+    },
+    {
+      "key": "liberation0.metrics",
+      "kind": "geometry",
+      "value": [10.863281, 2.542969, 0.392578]
+    },
+    {
+      "key": "liberation0.trailing",
+      "kind": "geometry",
+      "value": 0.0
+    },
+    {
+      "key": "liberation0.glyphs",
+      "kind": "value",
+      "value": 5
+    },
+    {
+      "key": "liberation0.measure",
+      "kind": "text",
+      "value": {
+        "height": 13.798828,
+        "lines": [
+          {
+            "height": 13.798828,
+            "range": [0, 5],
+            "width": 27.345703
+          }
+        ],
+        "width": 27.345703
+      }
+    },
+    {
+      "key": "unkerned0.metrics",
+      "kind": "geometry",
+      "value": [10.863281, 2.542969, 0.392578]
+    },
+    {
+      "key": "unkerned0.trailing",
+      "kind": "geometry",
+      "value": 0.0
+    },
+    {
+      "key": "unkerned0.glyphs",
+      "kind": "value",
+      "value": 5
+    },
+    {
+      "key": "unkerned0.measure",
+      "kind": "text",
+      "value": {
+        "height": 13.798828,
+        "lines": [
+          {
+            "height": 13.798828,
+            "range": [0, 5],
+            "width": 27.345703
+          }
+        ],
+        "width": 27.345703
+      }
+    },
+    {
+      "key": "none1.metrics",
+      "kind": "geometry",
+      "value": [9.240234, 2.759766, 0.0]
+    },
+    {
+      "key": "none1.trailing",
+      "kind": "geometry",
+      "value": 0.0
+    },
+    {
+      "key": "none1.glyphs",
+      "kind": "value",
+      "value": 6
+    },
+    {
+      "key": "none1.measure",
+      "kind": "text",
+      "value": {
+        "height": 12.0,
+        "lines": [
+          {
+            "height": 12.0,
+            "range": [0, 6],
+            "width": 44.472656
+          }
+        ],
+        "width": 44.472656
+      }
+    },
+    {
+      "key": "helvetica1.metrics",
+      "kind": "geometry",
+      "value": [9.240234, 2.759766, 0.0]
+    },
+    {
+      "key": "helvetica1.trailing",
+      "kind": "geometry",
+      "value": 0.0
+    },
+    {
+      "key": "helvetica1.glyphs",
+      "kind": "value",
+      "value": 6
+    },
+    {
+      "key": "helvetica1.measure",
+      "kind": "text",
+      "value": {
+        "height": 12.0,
+        "lines": [
+          {
+            "height": 12.0,
+            "range": [0, 6],
+            "width": 44.472656
+          }
+        ],
+        "width": 44.472656
+      }
+    },
+    {
+      "key": "liberation1.metrics",
+      "kind": "geometry",
+      "value": [10.863281, 2.542969, 0.392578]
+    },
+    {
+      "key": "liberation1.trailing",
+      "kind": "geometry",
+      "value": 0.0
+    },
+    {
+      "key": "liberation1.glyphs",
+      "kind": "value",
+      "value": 6
+    },
+    {
+      "key": "liberation1.measure",
+      "kind": "text",
+      "value": {
+        "height": 13.798828,
+        "lines": [
+          {
+            "height": 13.798828,
+            "range": [0, 6],
+            "width": 44.449219
+          }
+        ],
+        "width": 44.449219
+      }
+    },
+    {
+      "key": "unkerned1.metrics",
+      "kind": "geometry",
+      "value": [10.863281, 2.542969, 0.392578]
+    },
+    {
+      "key": "unkerned1.trailing",
+      "kind": "geometry",
+      "value": 0.0
+    },
+    {
+      "key": "unkerned1.glyphs",
+      "kind": "value",
+      "value": 6
+    },
+    {
+      "key": "unkerned1.measure",
+      "kind": "text",
+      "value": {
+        "height": 13.798828,
+        "lines": [
+          {
+            "height": 13.798828,
+            "range": [0, 6],
+            "width": 48.011719
+          }
+        ],
+        "width": 48.011719
+      }
+    },
+    {
+      "key": "none2.metrics",
+      "kind": "geometry",
+      "value": [9.240234, 2.759766, 0.0]
+    },
+    {
+      "key": "none2.trailing",
+      "kind": "geometry",
+      "value": 0.0
+    },
+    {
+      "key": "none2.glyphs",
+      "kind": "value",
+      "value": 5
+    },
+    {
+      "key": "none2.measure",
+      "kind": "text",
+      "value": {
+        "height": 12.0,
+        "lines": [
+          {
+            "height": 12.0,
+            "range": [0, 6],
+            "width": 28.681641
+          }
+        ],
+        "width": 28.681641
+      }
+    },
+    {
+      "key": "helvetica2.metrics",
+      "kind": "geometry",
+      "value": [9.240234, 2.759766, 0.0]
+    },
+    {
+      "key": "helvetica2.trailing",
+      "kind": "geometry",
+      "value": 0.0
+    },
+    {
+      "key": "helvetica2.glyphs",
+      "kind": "value",
+      "value": 5
+    },
+    {
+      "key": "helvetica2.measure",
+      "kind": "text",
+      "value": {
+        "height": 12.0,
+        "lines": [
+          {
+            "height": 12.0,
+            "range": [0, 6],
+            "width": 28.681641
+          }
+        ],
+        "width": 28.681641
+      }
+    },
+    {
+      "key": "liberation2.metrics",
+      "kind": "geometry",
+      "value": [10.863281, 2.542969, 0.392578]
+    },
+    {
+      "key": "liberation2.trailing",
+      "kind": "geometry",
+      "value": 0.0
+    },
+    {
+      "key": "liberation2.glyphs",
+      "kind": "value",
+      "value": 6
+    },
+    {
+      "key": "liberation2.measure",
+      "kind": "text",
+      "value": {
+        "height": 13.798828,
+        "lines": [
+          {
+            "height": 13.798828,
+            "range": [0, 6],
+            "width": 28.464844
+          }
+        ],
+        "width": 28.464844
+      }
+    },
+    {
+      "key": "unkerned2.metrics",
+      "kind": "geometry",
+      "value": [10.863281, 2.542969, 0.392578]
+    },
+    {
+      "key": "unkerned2.trailing",
+      "kind": "geometry",
+      "value": 0.0
+    },
+    {
+      "key": "unkerned2.glyphs",
+      "kind": "value",
+      "value": 6
+    },
+    {
+      "key": "unkerned2.measure",
+      "kind": "text",
+      "value": {
+        "height": 13.798828,
+        "lines": [
+          {
+            "height": 13.798828,
+            "range": [0, 6],
+            "width": 28.681641
+          }
+        ],
+        "width": 28.681641
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "eda09d1e313c4e06e81729941deeb71815eff7b8ae594c20b669b043c536b53d"
+}

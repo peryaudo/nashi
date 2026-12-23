@@ -1,0 +1,18 @@
+{
+  "probe": "CoreText/StringAttributes/underline_beside_descenders",
+  "records": [
+    {
+      "key": "row",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "column",
+      "kind": "value",
+      "value": []
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2ec878d3bdefcc64473c6b8da898ebd76dba460de3e631d012adac5fbdf534d6"
+}

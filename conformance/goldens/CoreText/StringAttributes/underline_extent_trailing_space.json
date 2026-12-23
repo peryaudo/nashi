@@ -1,0 +1,50 @@
+{
+  "probe": "CoreText/StringAttributes/underline_extent_trailing_space",
+  "records": [
+    {
+      "key": "line.metrics",
+      "kind": "geometry",
+      "value": [57.9375, 13.5625, 2.09375]
+    },
+    {
+      "key": "line.trailing",
+      "kind": "geometry",
+      "value": 35.5625
+    },
+    {
+      "key": "line.glyphs",
+      "kind": "value",
+      "value": 4
+    },
+    {
+      "key": "line.measure",
+      "kind": "text",
+      "value": {
+        "height": 73.59375,
+        "lines": [
+          {
+            "height": 73.59375,
+            "range": [0, 4],
+            "width": 71.125
+          }
+        ],
+        "width": 71.125
+      }
+    },
+    {
+      "key": "at",
+      "kind": "value",
+      "value": 72
+    },
+    {
+      "key": "row",
+      "kind": "value",
+      "value": [
+        [20, 55]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "fc8f2bceb53d5cd18c45cc68350f6165e656834e9a1f1e180f670a361d17f074"
+}

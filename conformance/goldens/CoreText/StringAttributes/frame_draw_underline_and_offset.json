@@ -1,0 +1,26 @@
+{
+  "probe": "CoreText/StringAttributes/frame_draw_underline_and_offset",
+  "records": [
+    {
+      "key": "column",
+      "kind": "value",
+      "value": [
+        [75, 79],
+        [152, 156]
+      ]
+    },
+    {
+      "key": "stem",
+      "kind": "value",
+      "value": [
+        [75, 79],
+        [88, 131],
+        [152, 156],
+        [162, 205]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "47b91ce9cccbe3d99e8cbd726083aea8028fc3215be14145e368ab0a0d673d8b"
+}

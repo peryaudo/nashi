@@ -1,0 +1,113 @@
+{
+  "probe": "CoreText/StringAttributes/superscript_values_beyond_one",
+  "records": [
+    {
+      "key": "v2.metrics",
+      "kind": "geometry",
+      "value": [35.195313, 4.804688, 0.0]
+    },
+    {
+      "key": "v2.trailing",
+      "kind": "geometry",
+      "value": 0.0
+    },
+    {
+      "key": "v2.glyphs",
+      "kind": "value",
+      "value": 3
+    },
+    {
+      "key": "v2.measure",
+      "kind": "text",
+      "value": {
+        "height": 40.0,
+        "lines": [
+          {
+            "height": 40.0,
+            "range": [0, 3],
+            "width": 60.0
+          }
+        ],
+        "width": 60.0
+      }
+    },
+    {
+      "key": "v2.path",
+      "kind": "geometry",
+      "value": [0.644531, -4.765625, 51.230469, 38.964844]
+    },
+    {
+      "key": "v-2.metrics",
+      "kind": "geometry",
+      "value": [35.195313, 4.804688, 0.0]
+    },
+    {
+      "key": "v-2.trailing",
+      "kind": "geometry",
+      "value": 0.0
+    },
+    {
+      "key": "v-2.glyphs",
+      "kind": "value",
+      "value": 3
+    },
+    {
+      "key": "v-2.measure",
+      "kind": "text",
+      "value": {
+        "height": 40.0,
+        "lines": [
+          {
+            "height": 40.0,
+            "range": [0, 3],
+            "width": 60.0
+          }
+        ],
+        "width": 60.0
+      }
+    },
+    {
+      "key": "v-2.path",
+      "kind": "geometry",
+      "value": [0.644531, -4.765625, 56.835938, 36.777344]
+    },
+    {
+      "key": "v100.metrics",
+      "kind": "geometry",
+      "value": [35.195313, 4.804688, 0.0]
+    },
+    {
+      "key": "v100.trailing",
+      "kind": "geometry",
+      "value": 0.0
+    },
+    {
+      "key": "v100.glyphs",
+      "kind": "value",
+      "value": 3
+    },
+    {
+      "key": "v100.measure",
+      "kind": "text",
+      "value": {
+        "height": 40.0,
+        "lines": [
+          {
+            "height": 40.0,
+            "range": [0, 3],
+            "width": 60.0
+          }
+        ],
+        "width": 60.0
+      }
+    },
+    {
+      "key": "v100.path",
+      "kind": "geometry",
+      "value": [0.644531, -4.765625, 51.230469, 38.964844]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2b623accd2cfa6ea72bbf266ebf744456cd011eb4a30043b474cef4d9aaf7d8c"
+}

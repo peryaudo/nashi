@@ -1,0 +1,148 @@
+{
+  "probe": "CoreText/StringAttributes/boundary_kerning_two_fonts",
+  "records": [
+    {
+      "key": "same.metrics",
+      "kind": "geometry",
+      "value": [90.527344, 21.191406, 3.271484]
+    },
+    {
+      "key": "same.trailing",
+      "kind": "geometry",
+      "value": 0.0
+    },
+    {
+      "key": "same.glyphs",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "same.measure",
+      "kind": "text",
+      "value": {
+        "height": 114.990234,
+        "lines": [
+          {
+            "height": 114.990234,
+            "range": [0, 2],
+            "width": 125.976563
+          }
+        ],
+        "width": 125.976563
+      }
+    },
+    {
+      "key": "same.offsets",
+      "kind": "geometry",
+      "value": [0.0, 62.988281, 125.976563]
+    },
+    {
+      "key": "equalAgain.metrics",
+      "kind": "geometry",
+      "value": [90.527344, 21.191406, 3.271484]
+    },
+    {
+      "key": "equalAgain.trailing",
+      "kind": "geometry",
+      "value": 0.0
+    },
+    {
+      "key": "equalAgain.glyphs",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "equalAgain.measure",
+      "kind": "text",
+      "value": {
+        "height": 114.990234,
+        "lines": [
+          {
+            "height": 114.990234,
+            "range": [0, 2],
+            "width": 125.976563
+          }
+        ],
+        "width": 125.976563
+      }
+    },
+    {
+      "key": "equalAgain.offsets",
+      "kind": "geometry",
+      "value": [0.0, 62.988281, 125.976563]
+    },
+    {
+      "key": "bold.metrics",
+      "kind": "geometry",
+      "value": [90.527344, 21.191406, 3.271484]
+    },
+    {
+      "key": "bold.trailing",
+      "kind": "geometry",
+      "value": 0.0
+    },
+    {
+      "key": "bold.glyphs",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "bold.measure",
+      "kind": "text",
+      "value": {
+        "height": 114.990234,
+        "lines": [
+          {
+            "height": 114.990234,
+            "range": [0, 2],
+            "width": 133.398438
+          }
+        ],
+        "width": 133.398438
+      }
+    },
+    {
+      "key": "bold.offsets",
+      "kind": "geometry",
+      "value": [0.0, 66.699219, 133.398438]
+    },
+    {
+      "key": "nearSize.metrics",
+      "kind": "geometry",
+      "value": [91.432617, 21.40332, 3.304199]
+    },
+    {
+      "key": "nearSize.trailing",
+      "kind": "geometry",
+      "value": 0.0
+    },
+    {
+      "key": "nearSize.glyphs",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "nearSize.measure",
+      "kind": "text",
+      "value": {
+        "height": 116.140137,
+        "lines": [
+          {
+            "height": 116.140137,
+            "range": [0, 2],
+            "width": 134.06543
+          }
+        ],
+        "width": 134.06543
+      }
+    },
+    {
+      "key": "nearSize.offsets",
+      "kind": "geometry",
+      "value": [0.0, 66.699219, 134.06543]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "0154dc7c1751cb1f3d36753f6198c1012ed19d03a068756451ca626ba0e548c5"
+}

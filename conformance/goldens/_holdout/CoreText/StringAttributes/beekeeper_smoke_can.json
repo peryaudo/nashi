@@ -1,0 +1,113 @@
+{
+  "probe": "CoreText/StringAttributes/beekeeper_smoke_can",
+  "records": [
+    {
+      "key": "both.metrics",
+      "kind": "geometry",
+      "value": [23.537109, 5.509766, 0.850586]
+    },
+    {
+      "key": "both.trailing",
+      "kind": "geometry",
+      "value": 3.5
+    },
+    {
+      "key": "both.glyphs",
+      "kind": "value",
+      "value": 4
+    },
+    {
+      "key": "both.measure",
+      "kind": "text",
+      "value": {
+        "height": 29.897461,
+        "lines": [
+          {
+            "height": 29.897461,
+            "range": [0, 4],
+            "width": 80.955078
+          }
+        ],
+        "width": 80.955078
+      }
+    },
+    {
+      "key": "both.offsets",
+      "kind": "geometry",
+      "value": [0.0, 25.807617, 43.285156, 61.245117, 77.455078]
+    },
+    {
+      "key": "zeroTracking.metrics",
+      "kind": "geometry",
+      "value": [23.537109, 5.509766, 0.850586]
+    },
+    {
+      "key": "zeroTracking.trailing",
+      "kind": "geometry",
+      "value": 0.0
+    },
+    {
+      "key": "zeroTracking.glyphs",
+      "kind": "value",
+      "value": 4
+    },
+    {
+      "key": "zeroTracking.measure",
+      "kind": "text",
+      "value": {
+        "height": 29.897461,
+        "lines": [
+          {
+            "height": 29.897461,
+            "range": [0, 4],
+            "width": 66.955078
+          }
+        ],
+        "width": 66.955078
+      }
+    },
+    {
+      "key": "zeroTracking.offsets",
+      "kind": "geometry",
+      "value": [0.0, 24.057617, 38.035156, 52.495117, 66.955078]
+    },
+    {
+      "key": "zeroKern.metrics",
+      "kind": "geometry",
+      "value": [23.537109, 5.509766, 0.850586]
+    },
+    {
+      "key": "zeroKern.trailing",
+      "kind": "geometry",
+      "value": 0.0
+    },
+    {
+      "key": "zeroKern.glyphs",
+      "kind": "value",
+      "value": 4
+    },
+    {
+      "key": "zeroKern.measure",
+      "kind": "text",
+      "value": {
+        "height": 29.897461,
+        "lines": [
+          {
+            "height": 29.897461,
+            "range": [0, 4],
+            "width": 59.919922
+          }
+        ],
+        "width": 59.919922
+      }
+    },
+    {
+      "key": "zeroKern.offsets",
+      "kind": "geometry",
+      "value": [0.0, 23.540039, 36.0, 48.459961, 61.919922]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a2c64d1e9bc47b0dbd713ba042fc16f8edb1bc17411d18a21c42555b7e8c3064"
+}

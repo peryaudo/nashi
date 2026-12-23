@@ -1,0 +1,63 @@
+{
+  "probe": "CoreText/StringAttributes/underline_raw_and_sets",
+  "records": [
+    {
+      "key": "emptyStyle",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "initStyle",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "unknownStyle",
+      "kind": "value",
+      "value": 64
+    },
+    {
+      "key": "negativeStyle",
+      "kind": "value",
+      "value": -1
+    },
+    {
+      "key": "joined",
+      "kind": "value",
+      "value": 3
+    },
+    {
+      "key": "joinedContainsDouble",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "doubleContainsSingle",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "emptyModifiers",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "emptyEqualsSolid",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "unknownModifiers",
+      "kind": "value",
+      "value": 4096
+    },
+    {
+      "key": "dashDotContainsDot",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "795ed0f5b0a97551c27ef7192c39c3bd225362f01557dc84e07ccc3a9ce69ebb"
+}

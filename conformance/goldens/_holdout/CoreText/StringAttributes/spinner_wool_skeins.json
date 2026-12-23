@@ -1,0 +1,72 @@
+{
+  "probe": "CoreText/StringAttributes/spinner_wool_skeins",
+  "records": [
+    {
+      "key": "dot.column",
+      "kind": "value",
+      "value": [
+        [58, 68]
+      ]
+    },
+    {
+      "key": "dot.row",
+      "kind": "value",
+      "value": [
+        [20, 32],
+        [66, 98],
+        [132, 164],
+        [198, 230]
+      ]
+    },
+    {
+      "key": "dash.column",
+      "kind": "value",
+      "value": [
+        [58, 68]
+      ]
+    },
+    {
+      "key": "dash.row",
+      "kind": "value",
+      "value": [
+        [20, 109],
+        [165, 233]
+      ]
+    },
+    {
+      "key": "dashDot.column",
+      "kind": "value",
+      "value": [
+        [58, 68]
+      ]
+    },
+    {
+      "key": "dashDot.row",
+      "kind": "value",
+      "value": [
+        [20, 109],
+        [143, 175],
+        [209, 233]
+      ]
+    },
+    {
+      "key": "dashDotDot.column",
+      "kind": "value",
+      "value": [
+        [58, 68]
+      ]
+    },
+    {
+      "key": "dashDotDot.row",
+      "kind": "value",
+      "value": [
+        [20, 109],
+        [143, 175],
+        [209, 233]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f66e97690a636b7203c22b580b54e1970db55921076bfbad9ae13c39ea964b9f"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "CoreText/StringAttributes/compile_conformances_underline",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1230778c4fbf902c4bcfc1af9813d452cfb40fff79a94951db7fe7e481f3c031"
+}

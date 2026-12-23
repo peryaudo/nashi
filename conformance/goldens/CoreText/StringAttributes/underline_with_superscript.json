@@ -1,0 +1,22 @@
+{
+  "probe": "CoreText/StringAttributes/underline_with_superscript",
+  "records": [
+    {
+      "key": "v1",
+      "kind": "value",
+      "value": [
+        [65, 71]
+      ]
+    },
+    {
+      "key": "v-1",
+      "kind": "value",
+      "value": [
+        [65, 71]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2a99ef3d369379755703cb05dc4899c5afd0459cb1d26c5ffdce00fd09a87a45"
+}

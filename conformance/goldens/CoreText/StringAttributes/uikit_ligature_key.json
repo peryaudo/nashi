@@ -1,0 +1,188 @@
+{
+  "probe": "CoreText/StringAttributes/uikit_ligature_key",
+  "records": [
+    {
+      "key": "gothic0.metrics",
+      "kind": "geometry",
+      "value": [35.195313, 4.804688, 0.0]
+    },
+    {
+      "key": "gothic0.trailing",
+      "kind": "geometry",
+      "value": 0.0
+    },
+    {
+      "key": "gothic0.glyphs",
+      "kind": "value",
+      "value": 9
+    },
+    {
+      "key": "gothic0.measure",
+      "kind": "text",
+      "value": {
+        "height": 40.0,
+        "lines": [
+          {
+            "height": 40.0,
+            "range": [0, 9],
+            "width": 180.0
+          }
+        ],
+        "width": 180.0
+      }
+    },
+    {
+      "key": "regular0.metrics",
+      "kind": "geometry",
+      "value": [36.210938, 8.476563, 1.308594]
+    },
+    {
+      "key": "regular0.trailing",
+      "kind": "geometry",
+      "value": 0.0
+    },
+    {
+      "key": "regular0.glyphs",
+      "kind": "value",
+      "value": 9
+    },
+    {
+      "key": "regular0.measure",
+      "kind": "text",
+      "value": {
+        "height": 45.996094,
+        "lines": [
+          {
+            "height": 45.996094,
+            "range": [0, 9],
+            "width": 125.996094
+          }
+        ],
+        "width": 125.996094
+      }
+    },
+    {
+      "key": "gothic1.metrics",
+      "kind": "geometry",
+      "value": [35.195313, 4.804688, 0.0]
+    },
+    {
+      "key": "gothic1.trailing",
+      "kind": "geometry",
+      "value": 0.0
+    },
+    {
+      "key": "gothic1.glyphs",
+      "kind": "value",
+      "value": 9
+    },
+    {
+      "key": "gothic1.measure",
+      "kind": "text",
+      "value": {
+        "height": 40.0,
+        "lines": [
+          {
+            "height": 40.0,
+            "range": [0, 9],
+            "width": 180.0
+          }
+        ],
+        "width": 180.0
+      }
+    },
+    {
+      "key": "regular1.metrics",
+      "kind": "geometry",
+      "value": [36.210938, 8.476563, 1.308594]
+    },
+    {
+      "key": "regular1.trailing",
+      "kind": "geometry",
+      "value": 0.0
+    },
+    {
+      "key": "regular1.glyphs",
+      "kind": "value",
+      "value": 9
+    },
+    {
+      "key": "regular1.measure",
+      "kind": "text",
+      "value": {
+        "height": 45.996094,
+        "lines": [
+          {
+            "height": 45.996094,
+            "range": [0, 9],
+            "width": 125.996094
+          }
+        ],
+        "width": 125.996094
+      }
+    },
+    {
+      "key": "gothic2.metrics",
+      "kind": "geometry",
+      "value": [35.195313, 4.804688, 0.0]
+    },
+    {
+      "key": "gothic2.trailing",
+      "kind": "geometry",
+      "value": 0.0
+    },
+    {
+      "key": "gothic2.glyphs",
+      "kind": "value",
+      "value": 9
+    },
+    {
+      "key": "gothic2.measure",
+      "kind": "text",
+      "value": {
+        "height": 40.0,
+        "lines": [
+          {
+            "height": 40.0,
+            "range": [0, 9],
+            "width": 180.0
+          }
+        ],
+        "width": 180.0
+      }
+    },
+    {
+      "key": "regular2.metrics",
+      "kind": "geometry",
+      "value": [36.210938, 8.476563, 1.308594]
+    },
+    {
+      "key": "regular2.trailing",
+      "kind": "geometry",
+      "value": 0.0
+    },
+    {
+      "key": "regular2.glyphs",
+      "kind": "value",
+      "value": 9
+    },
+    {
+      "key": "regular2.measure",
+      "kind": "text",
+      "value": {
+        "height": 45.996094,
+        "lines": [
+          {
+            "height": 45.996094,
+            "range": [0, 9],
+            "width": 125.996094
+          }
+        ],
+        "width": 125.996094
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "99da7b20dff6fc62989c231ab6f1ad5c06da02947d92790556ddfa7a39dbff60"
+}

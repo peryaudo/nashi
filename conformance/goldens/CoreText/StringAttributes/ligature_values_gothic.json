@@ -1,0 +1,368 @@
+{
+  "probe": "CoreText/StringAttributes/ligature_values_gothic",
+  "records": [
+    {
+      "key": "fi.absent.metrics",
+      "kind": "geometry",
+      "value": [87.988281, 12.011719, 0.0]
+    },
+    {
+      "key": "fi.absent.trailing",
+      "kind": "geometry",
+      "value": 0.0
+    },
+    {
+      "key": "fi.absent.glyphs",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "fi.absent.measure",
+      "kind": "text",
+      "value": {
+        "height": 100.0,
+        "lines": [
+          {
+            "height": 100.0,
+            "range": [0, 2],
+            "width": 100.0
+          }
+        ],
+        "width": 100.0
+      }
+    },
+    {
+      "key": "fi.v0.metrics",
+      "kind": "geometry",
+      "value": [87.988281, 12.011719, 0.0]
+    },
+    {
+      "key": "fi.v0.trailing",
+      "kind": "geometry",
+      "value": 0.0
+    },
+    {
+      "key": "fi.v0.glyphs",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "fi.v0.measure",
+      "kind": "text",
+      "value": {
+        "height": 100.0,
+        "lines": [
+          {
+            "height": 100.0,
+            "range": [0, 2],
+            "width": 100.0
+          }
+        ],
+        "width": 100.0
+      }
+    },
+    {
+      "key": "fi.v1.metrics",
+      "kind": "geometry",
+      "value": [87.988281, 12.011719, 0.0]
+    },
+    {
+      "key": "fi.v1.trailing",
+      "kind": "geometry",
+      "value": 0.0
+    },
+    {
+      "key": "fi.v1.glyphs",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "fi.v1.measure",
+      "kind": "text",
+      "value": {
+        "height": 100.0,
+        "lines": [
+          {
+            "height": 100.0,
+            "range": [0, 2],
+            "width": 100.0
+          }
+        ],
+        "width": 100.0
+      }
+    },
+    {
+      "key": "fi.v2.metrics",
+      "kind": "geometry",
+      "value": [87.988281, 12.011719, 0.0]
+    },
+    {
+      "key": "fi.v2.trailing",
+      "kind": "geometry",
+      "value": 0.0
+    },
+    {
+      "key": "fi.v2.glyphs",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "fi.v2.measure",
+      "kind": "text",
+      "value": {
+        "height": 100.0,
+        "lines": [
+          {
+            "height": 100.0,
+            "range": [0, 2],
+            "width": 100.0
+          }
+        ],
+        "width": 100.0
+      }
+    },
+    {
+      "key": "fl.absent.metrics",
+      "kind": "geometry",
+      "value": [87.988281, 12.011719, 0.0]
+    },
+    {
+      "key": "fl.absent.trailing",
+      "kind": "geometry",
+      "value": 0.0
+    },
+    {
+      "key": "fl.absent.glyphs",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "fl.absent.measure",
+      "kind": "text",
+      "value": {
+        "height": 100.0,
+        "lines": [
+          {
+            "height": 100.0,
+            "range": [0, 2],
+            "width": 100.0
+          }
+        ],
+        "width": 100.0
+      }
+    },
+    {
+      "key": "fl.v0.metrics",
+      "kind": "geometry",
+      "value": [87.988281, 12.011719, 0.0]
+    },
+    {
+      "key": "fl.v0.trailing",
+      "kind": "geometry",
+      "value": 0.0
+    },
+    {
+      "key": "fl.v0.glyphs",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "fl.v0.measure",
+      "kind": "text",
+      "value": {
+        "height": 100.0,
+        "lines": [
+          {
+            "height": 100.0,
+            "range": [0, 2],
+            "width": 100.0
+          }
+        ],
+        "width": 100.0
+      }
+    },
+    {
+      "key": "fl.v1.metrics",
+      "kind": "geometry",
+      "value": [87.988281, 12.011719, 0.0]
+    },
+    {
+      "key": "fl.v1.trailing",
+      "kind": "geometry",
+      "value": 0.0
+    },
+    {
+      "key": "fl.v1.glyphs",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "fl.v1.measure",
+      "kind": "text",
+      "value": {
+        "height": 100.0,
+        "lines": [
+          {
+            "height": 100.0,
+            "range": [0, 2],
+            "width": 100.0
+          }
+        ],
+        "width": 100.0
+      }
+    },
+    {
+      "key": "fl.v2.metrics",
+      "kind": "geometry",
+      "value": [87.988281, 12.011719, 0.0]
+    },
+    {
+      "key": "fl.v2.trailing",
+      "kind": "geometry",
+      "value": 0.0
+    },
+    {
+      "key": "fl.v2.glyphs",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "fl.v2.measure",
+      "kind": "text",
+      "value": {
+        "height": 100.0,
+        "lines": [
+          {
+            "height": 100.0,
+            "range": [0, 2],
+            "width": 100.0
+          }
+        ],
+        "width": 100.0
+      }
+    },
+    {
+      "key": "ffi.absent.metrics",
+      "kind": "geometry",
+      "value": [87.988281, 12.011719, 0.0]
+    },
+    {
+      "key": "ffi.absent.trailing",
+      "kind": "geometry",
+      "value": 0.0
+    },
+    {
+      "key": "ffi.absent.glyphs",
+      "kind": "value",
+      "value": 3
+    },
+    {
+      "key": "ffi.absent.measure",
+      "kind": "text",
+      "value": {
+        "height": 100.0,
+        "lines": [
+          {
+            "height": 100.0,
+            "range": [0, 3],
+            "width": 150.0
+          }
+        ],
+        "width": 150.0
+      }
+    },
+    {
+      "key": "ffi.v0.metrics",
+      "kind": "geometry",
+      "value": [87.988281, 12.011719, 0.0]
+    },
+    {
+      "key": "ffi.v0.trailing",
+      "kind": "geometry",
+      "value": 0.0
+    },
+    {
+      "key": "ffi.v0.glyphs",
+      "kind": "value",
+      "value": 3
+    },
+    {
+      "key": "ffi.v0.measure",
+      "kind": "text",
+      "value": {
+        "height": 100.0,
+        "lines": [
+          {
+            "height": 100.0,
+            "range": [0, 3],
+            "width": 150.0
+          }
+        ],
+        "width": 150.0
+      }
+    },
+    {
+      "key": "ffi.v1.metrics",
+      "kind": "geometry",
+      "value": [87.988281, 12.011719, 0.0]
+    },
+    {
+      "key": "ffi.v1.trailing",
+      "kind": "geometry",
+      "value": 0.0
+    },
+    {
+      "key": "ffi.v1.glyphs",
+      "kind": "value",
+      "value": 3
+    },
+    {
+      "key": "ffi.v1.measure",
+      "kind": "text",
+      "value": {
+        "height": 100.0,
+        "lines": [
+          {
+            "height": 100.0,
+            "range": [0, 3],
+            "width": 150.0
+          }
+        ],
+        "width": 150.0
+      }
+    },
+    {
+      "key": "ffi.v2.metrics",
+      "kind": "geometry",
+      "value": [87.988281, 12.011719, 0.0]
+    },
+    {
+      "key": "ffi.v2.trailing",
+      "kind": "geometry",
+      "value": 0.0
+    },
+    {
+      "key": "ffi.v2.glyphs",
+      "kind": "value",
+      "value": 3
+    },
+    {
+      "key": "ffi.v2.measure",
+      "kind": "text",
+      "value": {
+        "height": 100.0,
+        "lines": [
+          {
+            "height": 100.0,
+            "range": [0, 3],
+            "width": 150.0
+          }
+        ],
+        "width": 150.0
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "0b04168faed5d0578d84c35befce4aa16f26ef996b6921caed7dae21cebc2bfd"
+}

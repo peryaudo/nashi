@@ -1,0 +1,29 @@
+{
+  "probe": "CoreText/StringAttributes/underline_across_two_sizes",
+  "records": [
+    {
+      "key": "first",
+      "kind": "value",
+      "value": [
+        [60, 69]
+      ]
+    },
+    {
+      "key": "second",
+      "kind": "value",
+      "value": [
+        [60, 69]
+      ]
+    },
+    {
+      "key": "row",
+      "kind": "value",
+      "value": [
+        [20, 68]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "3e959b8afd7fcb9927305d4b7cd80eda84818c3bab7eb0cb6d3d01d8f323fba0"
+}

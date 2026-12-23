@@ -1,0 +1,38 @@
+{
+  "probe": "CoreText/StringAttributes/ligature_offsets_and_hits",
+  "records": [
+    {
+      "key": "off.offsets",
+      "kind": "geometry",
+      "value": [0.0, 50.0, 100.0, 150.0, 200.0, 250.0]
+    },
+    {
+      "key": "off.hits",
+      "kind": "value",
+      "value": [1, 2, 2, 2, 2, 3, 3]
+    },
+    {
+      "key": "standard.offsets",
+      "kind": "geometry",
+      "value": [0.0, 50.0, 100.0, 150.0, 200.0, 250.0]
+    },
+    {
+      "key": "standard.hits",
+      "kind": "value",
+      "value": [1, 2, 2, 2, 2, 3, 3]
+    },
+    {
+      "key": "all.offsets",
+      "kind": "geometry",
+      "value": [0.0, 50.0, 100.0, 150.0, 200.0, 250.0]
+    },
+    {
+      "key": "all.hits",
+      "kind": "value",
+      "value": [1, 2, 2, 2, 2, 3, 3]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "914a531a68f14b95e826825b20532f31198eeed1edb344064704deeec0ef51fe"
+}

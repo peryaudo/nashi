@@ -1,0 +1,48 @@
+{
+  "probe": "CoreText/StringAttributes/harvest_cart_wheels",
+  "records": [
+    {
+      "key": "line.metrics",
+      "kind": "geometry",
+      "value": [41.642578, 9.748047, 1.504883]
+    },
+    {
+      "key": "line.trailing",
+      "kind": "geometry",
+      "value": 0.0
+    },
+    {
+      "key": "line.glyphs",
+      "kind": "value",
+      "value": 9
+    },
+    {
+      "key": "line.measure",
+      "kind": "text",
+      "value": {
+        "height": 52.895508,
+        "lines": [
+          {
+            "height": 52.895508,
+            "range": [0, 9],
+            "width": 117.060547
+          }
+        ],
+        "width": 117.060547
+      }
+    },
+    {
+      "key": "line.offsets",
+      "kind": "geometry",
+      "value": [0.0, 9.388184, 17.329102, 20.940918, 31.052734, 38.282715, 41.894531, 67.477539, 93.060547, 117.060547]
+    },
+    {
+      "key": "line.hits",
+      "kind": "value",
+      "value": [0, 6, 7, 8, 9]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2a99dc49c92ec37f9669e1170ba7250a5f7dd9e4663031859c1c5df15749ae93"
+}

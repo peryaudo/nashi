@@ -1,0 +1,278 @@
+{
+  "probe": "CoreText/StringAttributes/glacier_survey_flags",
+  "records": [
+    {
+      "key": "fjord.absent.metrics",
+      "kind": "geometry",
+      "value": [52.792969, 7.207031, 0.0]
+    },
+    {
+      "key": "fjord.absent.trailing",
+      "kind": "geometry",
+      "value": 0.0
+    },
+    {
+      "key": "fjord.absent.glyphs",
+      "kind": "value",
+      "value": 5
+    },
+    {
+      "key": "fjord.absent.measure",
+      "kind": "text",
+      "value": {
+        "height": 60.0,
+        "lines": [
+          {
+            "height": 60.0,
+            "range": [0, 5],
+            "width": 150.0
+          }
+        ],
+        "width": 150.0
+      }
+    },
+    {
+      "key": "fjord.v0.metrics",
+      "kind": "geometry",
+      "value": [52.792969, 7.207031, 0.0]
+    },
+    {
+      "key": "fjord.v0.trailing",
+      "kind": "geometry",
+      "value": 0.0
+    },
+    {
+      "key": "fjord.v0.glyphs",
+      "kind": "value",
+      "value": 5
+    },
+    {
+      "key": "fjord.v0.measure",
+      "kind": "text",
+      "value": {
+        "height": 60.0,
+        "lines": [
+          {
+            "height": 60.0,
+            "range": [0, 5],
+            "width": 150.0
+          }
+        ],
+        "width": 150.0
+      }
+    },
+    {
+      "key": "fjord.v0.offsets",
+      "kind": "geometry",
+      "value": [0.0, 30.0, 60.0, 90.0, 120.0, 150.0]
+    },
+    {
+      "key": "fjord.v1.metrics",
+      "kind": "geometry",
+      "value": [52.792969, 7.207031, 0.0]
+    },
+    {
+      "key": "fjord.v1.trailing",
+      "kind": "geometry",
+      "value": 0.0
+    },
+    {
+      "key": "fjord.v1.glyphs",
+      "kind": "value",
+      "value": 5
+    },
+    {
+      "key": "fjord.v1.measure",
+      "kind": "text",
+      "value": {
+        "height": 60.0,
+        "lines": [
+          {
+            "height": 60.0,
+            "range": [0, 5],
+            "width": 150.0
+          }
+        ],
+        "width": 150.0
+      }
+    },
+    {
+      "key": "fjord.v1.offsets",
+      "kind": "geometry",
+      "value": [0.0, 30.0, 60.0, 90.0, 120.0, 150.0]
+    },
+    {
+      "key": "fjord.v2.metrics",
+      "kind": "geometry",
+      "value": [52.792969, 7.207031, 0.0]
+    },
+    {
+      "key": "fjord.v2.trailing",
+      "kind": "geometry",
+      "value": 0.0
+    },
+    {
+      "key": "fjord.v2.glyphs",
+      "kind": "value",
+      "value": 5
+    },
+    {
+      "key": "fjord.v2.measure",
+      "kind": "text",
+      "value": {
+        "height": 60.0,
+        "lines": [
+          {
+            "height": 60.0,
+            "range": [0, 5],
+            "width": 150.0
+          }
+        ],
+        "width": 150.0
+      }
+    },
+    {
+      "key": "fjord.v2.offsets",
+      "kind": "geometry",
+      "value": [0.0, 30.0, 60.0, 90.0, 120.0, 150.0]
+    },
+    {
+      "key": "waffle.absent.metrics",
+      "kind": "geometry",
+      "value": [52.792969, 7.207031, 0.0]
+    },
+    {
+      "key": "waffle.absent.trailing",
+      "kind": "geometry",
+      "value": 0.0
+    },
+    {
+      "key": "waffle.absent.glyphs",
+      "kind": "value",
+      "value": 6
+    },
+    {
+      "key": "waffle.absent.measure",
+      "kind": "text",
+      "value": {
+        "height": 60.0,
+        "lines": [
+          {
+            "height": 60.0,
+            "range": [0, 6],
+            "width": 180.0
+          }
+        ],
+        "width": 180.0
+      }
+    },
+    {
+      "key": "waffle.v0.metrics",
+      "kind": "geometry",
+      "value": [52.792969, 7.207031, 0.0]
+    },
+    {
+      "key": "waffle.v0.trailing",
+      "kind": "geometry",
+      "value": 0.0
+    },
+    {
+      "key": "waffle.v0.glyphs",
+      "kind": "value",
+      "value": 6
+    },
+    {
+      "key": "waffle.v0.measure",
+      "kind": "text",
+      "value": {
+        "height": 60.0,
+        "lines": [
+          {
+            "height": 60.0,
+            "range": [0, 6],
+            "width": 180.0
+          }
+        ],
+        "width": 180.0
+      }
+    },
+    {
+      "key": "waffle.v0.offsets",
+      "kind": "geometry",
+      "value": [0.0, 30.0, 60.0, 90.0, 120.0, 150.0, 180.0]
+    },
+    {
+      "key": "waffle.v1.metrics",
+      "kind": "geometry",
+      "value": [52.792969, 7.207031, 0.0]
+    },
+    {
+      "key": "waffle.v1.trailing",
+      "kind": "geometry",
+      "value": 0.0
+    },
+    {
+      "key": "waffle.v1.glyphs",
+      "kind": "value",
+      "value": 6
+    },
+    {
+      "key": "waffle.v1.measure",
+      "kind": "text",
+      "value": {
+        "height": 60.0,
+        "lines": [
+          {
+            "height": 60.0,
+            "range": [0, 6],
+            "width": 180.0
+          }
+        ],
+        "width": 180.0
+      }
+    },
+    {
+      "key": "waffle.v1.offsets",
+      "kind": "geometry",
+      "value": [0.0, 30.0, 60.0, 90.0, 120.0, 150.0, 180.0]
+    },
+    {
+      "key": "waffle.v2.metrics",
+      "kind": "geometry",
+      "value": [52.792969, 7.207031, 0.0]
+    },
+    {
+      "key": "waffle.v2.trailing",
+      "kind": "geometry",
+      "value": 0.0
+    },
+    {
+      "key": "waffle.v2.glyphs",
+      "kind": "value",
+      "value": 6
+    },
+    {
+      "key": "waffle.v2.measure",
+      "kind": "text",
+      "value": {
+        "height": 60.0,
+        "lines": [
+          {
+            "height": 60.0,
+            "range": [0, 6],
+            "width": 180.0
+          }
+        ],
+        "width": 180.0
+      }
+    },
+    {
+      "key": "waffle.v2.offsets",
+      "kind": "geometry",
+      "value": [0.0, 30.0, 60.0, 90.0, 120.0, 150.0, 180.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e9169f378d61f0db7460a793d6d75957bd3c4987209b5d7bbe01fba9111f1acf"
+}

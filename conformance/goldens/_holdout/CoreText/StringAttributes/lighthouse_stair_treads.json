@@ -1,0 +1,128 @@
+{
+  "probe": "CoreText/StringAttributes/lighthouse_stair_treads",
+  "records": [
+    {
+      "key": "absent.metrics",
+      "kind": "geometry",
+      "value": [81.474609, 19.072266, 2.944336]
+    },
+    {
+      "key": "absent.trailing",
+      "kind": "geometry",
+      "value": 0.0
+    },
+    {
+      "key": "absent.glyphs",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "absent.measure",
+      "kind": "text",
+      "value": {
+        "height": 103.491211,
+        "lines": [
+          {
+            "height": 103.491211,
+            "range": [0, 2],
+            "width": 98.349609
+          }
+        ],
+        "width": 98.349609
+      }
+    },
+    {
+      "key": "v0.0.metrics",
+      "kind": "geometry",
+      "value": [81.474609, 19.072266, 2.944336]
+    },
+    {
+      "key": "v0.0.trailing",
+      "kind": "geometry",
+      "value": 0.0
+    },
+    {
+      "key": "v0.0.glyphs",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "v0.0.measure",
+      "kind": "text",
+      "value": {
+        "height": 103.491211,
+        "lines": [
+          {
+            "height": 103.491211,
+            "range": [0, 2],
+            "width": 105.029297
+          }
+        ],
+        "width": 105.029297
+      }
+    },
+    {
+      "key": "v1.5.metrics",
+      "kind": "geometry",
+      "value": [81.474609, 19.072266, 2.944336]
+    },
+    {
+      "key": "v1.5.trailing",
+      "kind": "geometry",
+      "value": 0.0
+    },
+    {
+      "key": "v1.5.glyphs",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "v1.5.measure",
+      "kind": "text",
+      "value": {
+        "height": 103.491211,
+        "lines": [
+          {
+            "height": 103.491211,
+            "range": [0, 2],
+            "width": 101.349609
+          }
+        ],
+        "width": 101.349609
+      }
+    },
+    {
+      "key": "v-6.0.metrics",
+      "kind": "geometry",
+      "value": [81.474609, 19.072266, 2.944336]
+    },
+    {
+      "key": "v-6.0.trailing",
+      "kind": "geometry",
+      "value": 0.0
+    },
+    {
+      "key": "v-6.0.glyphs",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "v-6.0.measure",
+      "kind": "text",
+      "value": {
+        "height": 103.491211,
+        "lines": [
+          {
+            "height": 103.491211,
+            "range": [0, 2],
+            "width": 86.349609
+          }
+        ],
+        "width": 86.349609
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "033b69ab52e5aee13cf16e391465727121b17c86929d9381cbb8aec8fbf3fbbd"
+}

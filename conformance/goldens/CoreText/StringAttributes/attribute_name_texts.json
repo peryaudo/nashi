@@ -1,0 +1,53 @@
+{
+  "probe": "CoreText/StringAttributes/attribute_name_texts",
+  "records": [
+    {
+      "key": "kern",
+      "kind": "value",
+      "value": "NSKern"
+    },
+    {
+      "key": "ligature",
+      "kind": "value",
+      "value": "NSLigature"
+    },
+    {
+      "key": "tracking",
+      "kind": "value",
+      "value": "CTTracking"
+    },
+    {
+      "key": "baselineOffset",
+      "kind": "value",
+      "value": "CTBaselineOffset"
+    },
+    {
+      "key": "superscript",
+      "kind": "value",
+      "value": "CTSuperscript"
+    },
+    {
+      "key": "strokeColor",
+      "kind": "value",
+      "value": "CTStrokeColor"
+    },
+    {
+      "key": "strokeWidth",
+      "kind": "value",
+      "value": "NSStrokeWidth"
+    },
+    {
+      "key": "underlineStyle",
+      "kind": "value",
+      "value": "NSUnderline"
+    },
+    {
+      "key": "underlineColor",
+      "kind": "value",
+      "value": "CTUnderlineColor"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "93c4f97fa772aba29c5a69b4bda2701f246339ffb7b5fc86f86d43daf47f3421"
+}

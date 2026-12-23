@@ -1,0 +1,128 @@
+{
+  "probe": "CoreText/StringAttributes/no_font_with_spacing_and_color",
+  "records": [
+    {
+      "key": "plain.metrics",
+      "kind": "geometry",
+      "value": [9.240234, 2.759766, 0.0]
+    },
+    {
+      "key": "plain.trailing",
+      "kind": "geometry",
+      "value": 0.0
+    },
+    {
+      "key": "plain.glyphs",
+      "kind": "value",
+      "value": 5
+    },
+    {
+      "key": "plain.measure",
+      "kind": "text",
+      "value": {
+        "height": 12.0,
+        "lines": [
+          {
+            "height": 12.0,
+            "range": [0, 6],
+            "width": 28.681641
+          }
+        ],
+        "width": 28.681641
+      }
+    },
+    {
+      "key": "kern.metrics",
+      "kind": "geometry",
+      "value": [9.240234, 2.759766, 0.0]
+    },
+    {
+      "key": "kern.trailing",
+      "kind": "geometry",
+      "value": 0.0
+    },
+    {
+      "key": "kern.glyphs",
+      "kind": "value",
+      "value": 5
+    },
+    {
+      "key": "kern.measure",
+      "kind": "text",
+      "value": {
+        "height": 12.0,
+        "lines": [
+          {
+            "height": 12.0,
+            "range": [0, 6],
+            "width": 43.681641
+          }
+        ],
+        "width": 43.681641
+      }
+    },
+    {
+      "key": "tracking.metrics",
+      "kind": "geometry",
+      "value": [9.240234, 2.759766, 0.0]
+    },
+    {
+      "key": "tracking.trailing",
+      "kind": "geometry",
+      "value": 3.0
+    },
+    {
+      "key": "tracking.glyphs",
+      "kind": "value",
+      "value": 6
+    },
+    {
+      "key": "tracking.measure",
+      "kind": "text",
+      "value": {
+        "height": 12.0,
+        "lines": [
+          {
+            "height": 12.0,
+            "range": [0, 6],
+            "width": 46.470703
+          }
+        ],
+        "width": 46.470703
+      }
+    },
+    {
+      "key": "color.metrics",
+      "kind": "geometry",
+      "value": [9.240234, 2.759766, 0.0]
+    },
+    {
+      "key": "color.trailing",
+      "kind": "geometry",
+      "value": 0.0
+    },
+    {
+      "key": "color.glyphs",
+      "kind": "value",
+      "value": 5
+    },
+    {
+      "key": "color.measure",
+      "kind": "text",
+      "value": {
+        "height": 12.0,
+        "lines": [
+          {
+            "height": 12.0,
+            "range": [0, 6],
+            "width": 28.681641
+          }
+        ],
+        "width": 28.681641
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b7038ab26a64af0bcc13237ae4601a8bacb21f2b781eee7153516080910b9ab3"
+}

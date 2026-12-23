@@ -1,0 +1,34 @@
+{
+  "probe": "CoreText/StringAttributes/frame_draw_stroke_and_superscript",
+  "records": [
+    {
+      "key": "column",
+      "kind": "value",
+      "value": [
+        [97, 99],
+        [149, 150],
+        [161, 163],
+        [213, 214]
+      ]
+    },
+    {
+      "key": "first",
+      "kind": "value",
+      "value": [
+        [32, 33],
+        [38, 39]
+      ]
+    },
+    {
+      "key": "second",
+      "kind": "value",
+      "value": [
+        [32, 33],
+        [38, 39]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "4216402f6aa796df8d0733d001ea94c40064e350b9281a2bf2ba59cb95dbc477"
+}

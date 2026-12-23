@@ -1,0 +1,122 @@
+{
+  "probe": "CoreText/StringAttributes/no_font_frame_lines",
+  "records": [
+    {
+      "key": "frame.visible",
+      "kind": "value",
+      "value": [0, 19]
+    },
+    {
+      "key": "frame.origins",
+      "kind": "geometry",
+      "value": [
+        [0.0, 88.0],
+        [0.0, 73.0],
+        [0.0, 58.0]
+      ]
+    },
+    {
+      "key": "frame.line0.metrics",
+      "kind": "geometry",
+      "value": [9.240234, 2.759766, 0.0]
+    },
+    {
+      "key": "frame.line0.trailing",
+      "kind": "geometry",
+      "value": 0.0
+    },
+    {
+      "key": "frame.line0.glyphs",
+      "kind": "value",
+      "value": 6
+    },
+    {
+      "key": "frame.line0.measure",
+      "kind": "text",
+      "value": {
+        "height": 12.0,
+        "lines": [
+          {
+            "height": 12.0,
+            "range": [0, 6],
+            "width": 27.345703
+          }
+        ],
+        "width": 27.345703
+      }
+    },
+    {
+      "key": "frame.line1.metrics",
+      "kind": "geometry",
+      "value": [9.240234, 2.759766, 0.0]
+    },
+    {
+      "key": "frame.line1.trailing",
+      "kind": "geometry",
+      "value": 0.0
+    },
+    {
+      "key": "frame.line1.glyphs",
+      "kind": "value",
+      "value": 7
+    },
+    {
+      "key": "frame.line1.measure",
+      "kind": "text",
+      "value": {
+        "height": 12.0,
+        "lines": [
+          {
+            "height": 12.0,
+            "range": [6, 7],
+            "width": 44.472656
+          }
+        ],
+        "width": 44.472656
+      }
+    },
+    {
+      "key": "frame.line2.metrics",
+      "kind": "geometry",
+      "value": [9.240234, 2.759766, 0.0]
+    },
+    {
+      "key": "frame.line2.trailing",
+      "kind": "geometry",
+      "value": 0.0
+    },
+    {
+      "key": "frame.line2.glyphs",
+      "kind": "value",
+      "value": 5
+    },
+    {
+      "key": "frame.line2.measure",
+      "kind": "text",
+      "value": {
+        "height": 12.0,
+        "lines": [
+          {
+            "height": 12.0,
+            "range": [13, 6],
+            "width": 28.681641
+          }
+        ],
+        "width": 28.681641
+      }
+    },
+    {
+      "key": "suggested.size",
+      "kind": "geometry",
+      "value": [44.472656, 45.0]
+    },
+    {
+      "key": "suggested.fit",
+      "kind": "value",
+      "value": [0, 19]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "3bb5faea086110cefd857cd8abf7c04f887a72864b21eb91e640ddea0ca65d25"
+}

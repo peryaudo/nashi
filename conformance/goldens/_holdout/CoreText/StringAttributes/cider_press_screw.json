@@ -1,0 +1,22 @@
+{
+  "probe": "CoreText/StringAttributes/cider_press_screw",
+  "records": [
+    {
+      "key": "column",
+      "kind": "value",
+      "value": [
+        [111, 176]
+      ]
+    },
+    {
+      "key": "row",
+      "kind": "value",
+      "value": [
+        [26, 39]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "4cf6c817d45bc1e2a8410f0ef5a988b33f131ac7a58f1aefa6070b5a4d9fd6a6"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "CoreText/StringAttributes/value_types_underline_struct",
+  "records": [
+    {
+      "key": "struct",
+      "kind": "value",
+      "value": []
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "4e0c85a285e5817ab3541eb5ae8f2bf28b2fa658d0b17eef21f34c10115b5688"
+}

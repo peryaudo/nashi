@@ -1,0 +1,48 @@
+{
+  "probe": "CoreText/StringAttributes/underline_constant_values",
+  "records": [
+    {
+      "key": "single",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "thick",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "double",
+      "kind": "value",
+      "value": 9
+    },
+    {
+      "key": "patternSolid",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "patternDot",
+      "kind": "value",
+      "value": 256
+    },
+    {
+      "key": "patternDash",
+      "kind": "value",
+      "value": 512
+    },
+    {
+      "key": "patternDashDot",
+      "kind": "value",
+      "value": 768
+    },
+    {
+      "key": "patternDashDotDot",
+      "kind": "value",
+      "value": 1024
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "9863153b3e6a24ea55fa7123a4e32608e4dcf0038c9b3c8d362945f1387d42c3"
+}

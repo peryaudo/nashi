@@ -1,0 +1,58 @@
+{
+  "probe": "CoreText/StringAttributes/names_against_uikit_keys",
+  "records": [
+    {
+      "key": "kern",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "ligature",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "tracking",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "baselineOffset",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "strokeWidth",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "strokeColor",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "underlineStyle",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "underlineColor",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "foregroundColor",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "font",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "79b6a6feea1285df3ea6463c3533b9ac44126dede4e4937570a0667b23a9c11c"
+}

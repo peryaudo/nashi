@@ -1,0 +1,362 @@
+{
+  "probe": "CoreText/StringAttributes/cobbler_bench_drawer",
+  "records": [
+    {
+      "key": "width62.visible",
+      "kind": "value",
+      "value": [0, 11]
+    },
+    {
+      "key": "width62.origins",
+      "kind": "geometry",
+      "value": [
+        [0.0, 104.0],
+        [0.0, 83.0],
+        [0.0, 62.0]
+      ]
+    },
+    {
+      "key": "width62.line0.metrics",
+      "kind": "geometry",
+      "value": [16.294922, 3.814453, 0.588867]
+    },
+    {
+      "key": "width62.line0.trailing",
+      "kind": "geometry",
+      "value": 9.000977
+    },
+    {
+      "key": "width62.line0.glyphs",
+      "kind": "value",
+      "value": 4
+    },
+    {
+      "key": "width62.line0.measure",
+      "kind": "text",
+      "value": {
+        "height": 20.698242,
+        "lines": [
+          {
+            "height": 20.698242,
+            "range": [0, 4],
+            "width": 34.991211
+          }
+        ],
+        "width": 34.991211
+      }
+    },
+    {
+      "key": "width62.line1.metrics",
+      "kind": "geometry",
+      "value": [16.294922, 3.814453, 0.588867]
+    },
+    {
+      "key": "width62.line1.trailing",
+      "kind": "geometry",
+      "value": 9.000977
+    },
+    {
+      "key": "width62.line1.glyphs",
+      "kind": "value",
+      "value": 4
+    },
+    {
+      "key": "width62.line1.measure",
+      "kind": "text",
+      "value": {
+        "height": 20.698242,
+        "lines": [
+          {
+            "height": 20.698242,
+            "range": [4, 4],
+            "width": 45.001953
+          }
+        ],
+        "width": 45.001953
+      }
+    },
+    {
+      "key": "width62.line2.metrics",
+      "kind": "geometry",
+      "value": [16.294922, 3.814453, 0.588867]
+    },
+    {
+      "key": "width62.line2.trailing",
+      "kind": "geometry",
+      "value": 2.0
+    },
+    {
+      "key": "width62.line2.glyphs",
+      "kind": "value",
+      "value": 3
+    },
+    {
+      "key": "width62.line2.measure",
+      "kind": "text",
+      "value": {
+        "height": 20.698242,
+        "lines": [
+          {
+            "height": 20.698242,
+            "range": [8, 3],
+            "width": 28.016602
+          }
+        ],
+        "width": 28.016602
+      }
+    },
+    {
+      "key": "width70.visible",
+      "kind": "value",
+      "value": [0, 11]
+    },
+    {
+      "key": "width70.origins",
+      "kind": "geometry",
+      "value": [
+        [0.0, 104.0],
+        [0.0, 83.0],
+        [0.0, 62.0]
+      ]
+    },
+    {
+      "key": "width70.line0.metrics",
+      "kind": "geometry",
+      "value": [16.294922, 3.814453, 0.588867]
+    },
+    {
+      "key": "width70.line0.trailing",
+      "kind": "geometry",
+      "value": 9.000977
+    },
+    {
+      "key": "width70.line0.glyphs",
+      "kind": "value",
+      "value": 4
+    },
+    {
+      "key": "width70.line0.measure",
+      "kind": "text",
+      "value": {
+        "height": 20.698242,
+        "lines": [
+          {
+            "height": 20.698242,
+            "range": [0, 4],
+            "width": 34.991211
+          }
+        ],
+        "width": 34.991211
+      }
+    },
+    {
+      "key": "width70.line1.metrics",
+      "kind": "geometry",
+      "value": [16.294922, 3.814453, 0.588867]
+    },
+    {
+      "key": "width70.line1.trailing",
+      "kind": "geometry",
+      "value": 9.000977
+    },
+    {
+      "key": "width70.line1.glyphs",
+      "kind": "value",
+      "value": 4
+    },
+    {
+      "key": "width70.line1.measure",
+      "kind": "text",
+      "value": {
+        "height": 20.698242,
+        "lines": [
+          {
+            "height": 20.698242,
+            "range": [4, 4],
+            "width": 45.001953
+          }
+        ],
+        "width": 45.001953
+      }
+    },
+    {
+      "key": "width70.line2.metrics",
+      "kind": "geometry",
+      "value": [16.294922, 3.814453, 0.588867]
+    },
+    {
+      "key": "width70.line2.trailing",
+      "kind": "geometry",
+      "value": 2.0
+    },
+    {
+      "key": "width70.line2.glyphs",
+      "kind": "value",
+      "value": 3
+    },
+    {
+      "key": "width70.line2.measure",
+      "kind": "text",
+      "value": {
+        "height": 20.698242,
+        "lines": [
+          {
+            "height": 20.698242,
+            "range": [8, 3],
+            "width": 28.016602
+          }
+        ],
+        "width": 28.016602
+      }
+    },
+    {
+      "key": "width85.visible",
+      "kind": "value",
+      "value": [0, 11]
+    },
+    {
+      "key": "width85.origins",
+      "kind": "geometry",
+      "value": [
+        [0.0, 104.0],
+        [0.0, 83.0]
+      ]
+    },
+    {
+      "key": "width85.line0.metrics",
+      "kind": "geometry",
+      "value": [16.294922, 3.814453, 0.588867]
+    },
+    {
+      "key": "width85.line0.trailing",
+      "kind": "geometry",
+      "value": 9.000977
+    },
+    {
+      "key": "width85.line0.glyphs",
+      "kind": "value",
+      "value": 8
+    },
+    {
+      "key": "width85.line0.measure",
+      "kind": "text",
+      "value": {
+        "height": 20.698242,
+        "lines": [
+          {
+            "height": 20.698242,
+            "range": [0, 8],
+            "width": 79.993164
+          }
+        ],
+        "width": 79.993164
+      }
+    },
+    {
+      "key": "width85.line1.metrics",
+      "kind": "geometry",
+      "value": [16.294922, 3.814453, 0.588867]
+    },
+    {
+      "key": "width85.line1.trailing",
+      "kind": "geometry",
+      "value": 2.0
+    },
+    {
+      "key": "width85.line1.glyphs",
+      "kind": "value",
+      "value": 3
+    },
+    {
+      "key": "width85.line1.measure",
+      "kind": "text",
+      "value": {
+        "height": 20.698242,
+        "lines": [
+          {
+            "height": 20.698242,
+            "range": [8, 3],
+            "width": 28.016602
+          }
+        ],
+        "width": 28.016602
+      }
+    },
+    {
+      "key": "width100.visible",
+      "kind": "value",
+      "value": [0, 11]
+    },
+    {
+      "key": "width100.origins",
+      "kind": "geometry",
+      "value": [
+        [0.0, 104.0],
+        [0.0, 83.0]
+      ]
+    },
+    {
+      "key": "width100.line0.metrics",
+      "kind": "geometry",
+      "value": [16.294922, 3.814453, 0.588867]
+    },
+    {
+      "key": "width100.line0.trailing",
+      "kind": "geometry",
+      "value": 9.000977
+    },
+    {
+      "key": "width100.line0.glyphs",
+      "kind": "value",
+      "value": 8
+    },
+    {
+      "key": "width100.line0.measure",
+      "kind": "text",
+      "value": {
+        "height": 20.698242,
+        "lines": [
+          {
+            "height": 20.698242,
+            "range": [0, 8],
+            "width": 79.993164
+          }
+        ],
+        "width": 79.993164
+      }
+    },
+    {
+      "key": "width100.line1.metrics",
+      "kind": "geometry",
+      "value": [16.294922, 3.814453, 0.588867]
+    },
+    {
+      "key": "width100.line1.trailing",
+      "kind": "geometry",
+      "value": 2.0
+    },
+    {
+      "key": "width100.line1.glyphs",
+      "kind": "value",
+      "value": 3
+    },
+    {
+      "key": "width100.line1.measure",
+      "kind": "text",
+      "value": {
+        "height": 20.698242,
+        "lines": [
+          {
+            "height": 20.698242,
+            "range": [8, 3],
+            "width": 28.016602
+          }
+        ],
+        "width": 28.016602
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "beb728a73630922ed07417c49e025a517323b8d27de15809568e12b328c9e817"
+}

@@ -1,0 +1,36 @@
+{
+  "probe": "CoreText/StringAttributes/value_types_underline_numbers",
+  "records": [
+    {
+      "key": "int32",
+      "kind": "value",
+      "value": [
+        [60, 69]
+      ]
+    },
+    {
+      "key": "int",
+      "kind": "value",
+      "value": [
+        [60, 69]
+      ]
+    },
+    {
+      "key": "double",
+      "kind": "value",
+      "value": [
+        [60, 69]
+      ]
+    },
+    {
+      "key": "number",
+      "kind": "value",
+      "value": [
+        [60, 69]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "04a4f86ea8e5bd354fcdf026d2726ddaa66663857756fbb74c51e8cd24add92c"
+}

@@ -1,0 +1,32 @@
+{
+  "probe": "CoreText/StringAttributes/underline_color_with_color_from_context",
+  "records": [
+    {
+      "key": "absent",
+      "kind": "sample",
+      "value": [
+        [0.101961, 0.701961, 0.2, 1.0],
+        [0.6, 0.101961, 0.701961, 1.0]
+      ]
+    },
+    {
+      "key": "given",
+      "kind": "sample",
+      "value": [
+        [0.101961, 0.701961, 0.2, 1.0],
+        [0.6, 0.101961, 0.701961, 1.0]
+      ]
+    },
+    {
+      "key": "foreground",
+      "kind": "sample",
+      "value": [
+        [0.101961, 0.701961, 0.2, 1.0],
+        [0.6, 0.101961, 0.701961, 1.0]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1e594a58dad33efc32f27400aad4907056b34879c7f3f9a02f9196503d7a6114"
+}

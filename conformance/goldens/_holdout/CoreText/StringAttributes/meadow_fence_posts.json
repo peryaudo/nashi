@@ -1,0 +1,158 @@
+{
+  "probe": "CoreText/StringAttributes/meadow_fence_posts",
+  "records": [
+    {
+      "key": "plain.metrics",
+      "kind": "geometry",
+      "value": [65.179688, 15.257813, 2.355469]
+    },
+    {
+      "key": "plain.trailing",
+      "kind": "geometry",
+      "value": 0.0
+    },
+    {
+      "key": "plain.glyphs",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "plain.measure",
+      "kind": "text",
+      "value": {
+        "height": 82.792969,
+        "lines": [
+          {
+            "height": 82.792969,
+            "range": [0, 2],
+            "width": 82.617188
+          }
+        ],
+        "width": 82.617188
+      }
+    },
+    {
+      "key": "kern.metrics",
+      "kind": "geometry",
+      "value": [65.179688, 15.257813, 2.355469]
+    },
+    {
+      "key": "kern.trailing",
+      "kind": "geometry",
+      "value": 0.0
+    },
+    {
+      "key": "kern.glyphs",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "kern.measure",
+      "kind": "text",
+      "value": {
+        "height": 82.792969,
+        "lines": [
+          {
+            "height": 82.792969,
+            "range": [0, 2],
+            "width": 77.617188
+          }
+        ],
+        "width": 77.617188
+      }
+    },
+    {
+      "key": "tracking.metrics",
+      "kind": "geometry",
+      "value": [65.179688, 15.257813, 2.355469]
+    },
+    {
+      "key": "tracking.trailing",
+      "kind": "geometry",
+      "value": 2.5
+    },
+    {
+      "key": "tracking.glyphs",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "tracking.measure",
+      "kind": "text",
+      "value": {
+        "height": 82.792969,
+        "lines": [
+          {
+            "height": 82.792969,
+            "range": [0, 2],
+            "width": 87.617188
+          }
+        ],
+        "width": 87.617188
+      }
+    },
+    {
+      "key": "ligature.metrics",
+      "kind": "geometry",
+      "value": [26.396484, 3.603516, 0.0]
+    },
+    {
+      "key": "ligature.trailing",
+      "kind": "geometry",
+      "value": 0.0
+    },
+    {
+      "key": "ligature.glyphs",
+      "kind": "value",
+      "value": 4
+    },
+    {
+      "key": "ligature.measure",
+      "kind": "text",
+      "value": {
+        "height": 30.0,
+        "lines": [
+          {
+            "height": 30.0,
+            "range": [0, 4],
+            "width": 60.0
+          }
+        ],
+        "width": 60.0
+      }
+    },
+    {
+      "key": "raised.metrics",
+      "kind": "geometry",
+      "value": [58.179688, 22.257813, 2.355469]
+    },
+    {
+      "key": "raised.trailing",
+      "kind": "geometry",
+      "value": 0.0
+    },
+    {
+      "key": "raised.glyphs",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "raised.measure",
+      "kind": "text",
+      "value": {
+        "height": 82.792969,
+        "lines": [
+          {
+            "height": 82.792969,
+            "range": [0, 2],
+            "width": 82.617188
+          }
+        ],
+        "width": 82.617188
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7223be86c17bb7cae0213341f01a565fff215a9129acd97cbd5ea2fcab42a6d8"
+}

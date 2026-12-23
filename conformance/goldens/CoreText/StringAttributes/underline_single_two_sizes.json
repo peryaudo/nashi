@@ -1,0 +1,22 @@
+{
+  "probe": "CoreText/StringAttributes/underline_single_two_sizes",
+  "records": [
+    {
+      "key": "small.single",
+      "kind": "value",
+      "value": [
+        [70, 74]
+      ]
+    },
+    {
+      "key": "large.single",
+      "kind": "value",
+      "value": [
+        [60, 69]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "cc3e90d063c8a8270579619032b5aadc4af1d5ae1f9503162c66421a4f740e96"
+}

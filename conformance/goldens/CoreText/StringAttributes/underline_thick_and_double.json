@@ -1,0 +1,38 @@
+{
+  "probe": "CoreText/StringAttributes/underline_thick_and_double",
+  "records": [
+    {
+      "key": "large.thick",
+      "kind": "value",
+      "value": [
+        [51, 69]
+      ]
+    },
+    {
+      "key": "large.double",
+      "kind": "value",
+      "value": [
+        [49, 55],
+        [63, 69]
+      ]
+    },
+    {
+      "key": "gothic.thick",
+      "kind": "value",
+      "value": [
+        [65, 74]
+      ]
+    },
+    {
+      "key": "gothic.double",
+      "kind": "value",
+      "value": [
+        [63, 66],
+        [71, 74]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "0bc573c81f84a404488ca37638533f9379e95fab01775f9c1f5ac7f719ce12bb"
+}

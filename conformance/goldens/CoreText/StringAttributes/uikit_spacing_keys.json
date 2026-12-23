@@ -1,0 +1,128 @@
+{
+  "probe": "CoreText/StringAttributes/uikit_spacing_keys",
+  "records": [
+    {
+      "key": "plain.metrics",
+      "kind": "geometry",
+      "value": [36.210938, 8.476563, 1.308594]
+    },
+    {
+      "key": "plain.trailing",
+      "kind": "geometry",
+      "value": 0.0
+    },
+    {
+      "key": "plain.glyphs",
+      "kind": "value",
+      "value": 3
+    },
+    {
+      "key": "plain.measure",
+      "kind": "text",
+      "value": {
+        "height": 45.996094,
+        "lines": [
+          {
+            "height": 45.996094,
+            "range": [0, 3],
+            "width": 74.101563
+          }
+        ],
+        "width": 74.101563
+      }
+    },
+    {
+      "key": "kern.metrics",
+      "kind": "geometry",
+      "value": [36.210938, 8.476563, 1.308594]
+    },
+    {
+      "key": "kern.trailing",
+      "kind": "geometry",
+      "value": 0.0
+    },
+    {
+      "key": "kern.glyphs",
+      "kind": "value",
+      "value": 3
+    },
+    {
+      "key": "kern.measure",
+      "kind": "text",
+      "value": {
+        "height": 45.996094,
+        "lines": [
+          {
+            "height": 45.996094,
+            "range": [0, 3],
+            "width": 86.101563
+          }
+        ],
+        "width": 86.101563
+      }
+    },
+    {
+      "key": "tracking.metrics",
+      "kind": "geometry",
+      "value": [36.210938, 8.476563, 1.308594]
+    },
+    {
+      "key": "tracking.trailing",
+      "kind": "geometry",
+      "value": 6.0
+    },
+    {
+      "key": "tracking.glyphs",
+      "kind": "value",
+      "value": 3
+    },
+    {
+      "key": "tracking.measure",
+      "kind": "text",
+      "value": {
+        "height": 45.996094,
+        "lines": [
+          {
+            "height": 45.996094,
+            "range": [0, 3],
+            "width": 92.101563
+          }
+        ],
+        "width": 92.101563
+      }
+    },
+    {
+      "key": "zeroKern.metrics",
+      "kind": "geometry",
+      "value": [36.210938, 8.476563, 1.308594]
+    },
+    {
+      "key": "zeroKern.trailing",
+      "kind": "geometry",
+      "value": 0.0
+    },
+    {
+      "key": "zeroKern.glyphs",
+      "kind": "value",
+      "value": 3
+    },
+    {
+      "key": "zeroKern.measure",
+      "kind": "text",
+      "value": {
+        "height": 45.996094,
+        "lines": [
+          {
+            "height": 45.996094,
+            "range": [0, 3],
+            "width": 80.039063
+          }
+        ],
+        "width": 80.039063
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "9b259ffcdc756b069468b7ba62a8ad2a534f5cd7740a056189811ee13e41bd89"
+}

@@ -1,0 +1,74 @@
+{
+  "probe": "CoreText/StringAttributes/velvet_curtain_tassels",
+  "records": [
+    {
+      "key": "bold.single",
+      "kind": "value",
+      "value": [
+        [58, 68]
+      ]
+    },
+    {
+      "key": "bold.thick",
+      "kind": "value",
+      "value": [
+        [49, 68]
+      ]
+    },
+    {
+      "key": "bold.double",
+      "kind": "value",
+      "value": [
+        [45, 52],
+        [61, 68]
+      ]
+    },
+    {
+      "key": "gothic.single",
+      "kind": "value",
+      "value": [
+        [61, 68]
+      ]
+    },
+    {
+      "key": "gothic.thick",
+      "kind": "value",
+      "value": [
+        [56, 71]
+      ]
+    },
+    {
+      "key": "gothic.double",
+      "kind": "value",
+      "value": [
+        [54, 59],
+        [66, 71]
+      ]
+    },
+    {
+      "key": "regular.single",
+      "kind": "value",
+      "value": [
+        [62, 70]
+      ]
+    },
+    {
+      "key": "regular.thick",
+      "kind": "value",
+      "value": [
+        [54, 70]
+      ]
+    },
+    {
+      "key": "regular.double",
+      "kind": "value",
+      "value": [
+        [53, 58],
+        [65, 70]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "3d0fdb1d0ffd74164f6624e881b3774f51e14a8a5fa2d3fe2e739274c477b44e"
+}

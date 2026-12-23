@@ -1,0 +1,99 @@
+{
+  "probe": "CoreText/StringAttributes/potting_shed_twine",
+  "records": [
+    {
+      "key": "column",
+      "kind": "value",
+      "value": [
+        [60, 74],
+        [142, 156]
+      ]
+    },
+    {
+      "key": "stem",
+      "kind": "value",
+      "value": [
+        [60, 74],
+        [82, 133],
+        [142, 156],
+        [164, 215]
+      ]
+    },
+    {
+      "key": "frame.visible",
+      "kind": "value",
+      "value": [0, 3]
+    },
+    {
+      "key": "frame.origins",
+      "kind": "geometry",
+      "value": [
+        [0.0, 135.0],
+        [0.0, 62.0]
+      ]
+    },
+    {
+      "key": "frame.line0.metrics",
+      "kind": "geometry",
+      "value": [65.179688, 15.257813, 2.355469]
+    },
+    {
+      "key": "frame.line0.trailing",
+      "kind": "geometry",
+      "value": 0.0
+    },
+    {
+      "key": "frame.line0.glyphs",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "frame.line0.measure",
+      "kind": "text",
+      "value": {
+        "height": 82.792969,
+        "lines": [
+          {
+            "height": 82.792969,
+            "range": [0, 2],
+            "width": 20.003906
+          }
+        ],
+        "width": 20.003906
+      }
+    },
+    {
+      "key": "frame.line1.metrics",
+      "kind": "geometry",
+      "value": [56.179688, 24.257813, 2.355469]
+    },
+    {
+      "key": "frame.line1.trailing",
+      "kind": "geometry",
+      "value": 0.0
+    },
+    {
+      "key": "frame.line1.glyphs",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "frame.line1.measure",
+      "kind": "text",
+      "value": {
+        "height": 82.792969,
+        "lines": [
+          {
+            "height": 82.792969,
+            "range": [2, 1],
+            "width": 20.003906
+          }
+        ],
+        "width": 20.003906
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "065811f474614f135db1960cc71a369a66a9bf9f8463ed03d5de7e6a49e63f27"
+}

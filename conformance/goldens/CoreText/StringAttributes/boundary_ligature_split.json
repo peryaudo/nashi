@@ -1,0 +1,128 @@
+{
+  "probe": "CoreText/StringAttributes/boundary_ligature_split",
+  "records": [
+    {
+      "key": "whole.metrics",
+      "kind": "geometry",
+      "value": [87.988281, 12.011719, 0.0]
+    },
+    {
+      "key": "whole.trailing",
+      "kind": "geometry",
+      "value": 0.0
+    },
+    {
+      "key": "whole.glyphs",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "whole.measure",
+      "kind": "text",
+      "value": {
+        "height": 100.0,
+        "lines": [
+          {
+            "height": 100.0,
+            "range": [0, 2],
+            "width": 100.0
+          }
+        ],
+        "width": 100.0
+      }
+    },
+    {
+      "key": "colored.metrics",
+      "kind": "geometry",
+      "value": [87.988281, 12.011719, 0.0]
+    },
+    {
+      "key": "colored.trailing",
+      "kind": "geometry",
+      "value": 0.0
+    },
+    {
+      "key": "colored.glyphs",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "colored.measure",
+      "kind": "text",
+      "value": {
+        "height": 100.0,
+        "lines": [
+          {
+            "height": 100.0,
+            "range": [0, 2],
+            "width": 100.0
+          }
+        ],
+        "width": 100.0
+      }
+    },
+    {
+      "key": "equalFont.metrics",
+      "kind": "geometry",
+      "value": [87.988281, 12.011719, 0.0]
+    },
+    {
+      "key": "equalFont.trailing",
+      "kind": "geometry",
+      "value": 0.0
+    },
+    {
+      "key": "equalFont.glyphs",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "equalFont.measure",
+      "kind": "text",
+      "value": {
+        "height": 100.0,
+        "lines": [
+          {
+            "height": 100.0,
+            "range": [0, 2],
+            "width": 100.0
+          }
+        ],
+        "width": 100.0
+      }
+    },
+    {
+      "key": "otherSize.metrics",
+      "kind": "geometry",
+      "value": [88.868164, 12.131836, 0.0]
+    },
+    {
+      "key": "otherSize.trailing",
+      "kind": "geometry",
+      "value": 0.0
+    },
+    {
+      "key": "otherSize.glyphs",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "otherSize.measure",
+      "kind": "text",
+      "value": {
+        "height": 101.0,
+        "lines": [
+          {
+            "height": 101.0,
+            "range": [0, 2],
+            "width": 100.5
+          }
+        ],
+        "width": 100.5
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c4fd6e35caf15215bf95008ff1b8560ca6af8f2f82c297e1d6a7d5a5d64be864"
+}
