@@ -3,9 +3,6 @@
 // Declarations from docs/spec/CoreText/LineDrawing.md.
 internal import NashiRuntime
 
-public typealias CGFontIndex = UInt16
-public typealias CGGlyph = CGFontIndex
-
 // An open raw-value type, as the other enumerations of the C interface are (CoreGraphics.swift).
 @frozen
 public struct CGTextDrawingMode: RawRepresentable, Hashable, Sendable, BitwiseCopyable {

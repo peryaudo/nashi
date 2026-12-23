@@ -63,8 +63,10 @@ The text chapter of the Quartz 2D Programming Guide only refers to Core Text and
 
 ## Declarations
 
-In `Sources/CoreText/LineDrawing.swift`: the five functions, the two attribute names and `UniChar`. In
-`Sources/CoreGraphics/TextTypes.swift`: `CGFontIndex`, `CGGlyph` and `CGTextDrawingMode`. In
+In `Sources/CoreText/LineDrawing.swift`: the four drawing and path functions and the two attribute names.
+`CTFontGetGlyphsForCharacters`, `UniChar`, `CGGlyph` and `CGFontIndex` are declared with
+`CoreText/FontMetrics` (`docs/spec/CoreText/FontMetrics.md`). In
+`Sources/CoreGraphics/TextTypes.swift`: `CGTextDrawingMode`. In
 `ContextInventory.swift`: `setTextDrawingMode(_:)` beside `textMatrix` and `textPosition`. `CGTextDrawingMode`
 is documented as an enumeration with `init?(rawValue: Int32)` [mode]; it is declared as an open raw-value type,
 as `CGLineCap` is (`docs/spec/CoreGraphics/Stroke.md` U41), so that other raw values are kept (U5). The
@@ -89,6 +91,7 @@ Raw values and names
 Glyphs and paths
 - U7. Each unit gets the glyph of the font's character map; an unmapped one gets 0 and makes the result false.
   A surrogate pair gets its glyph at the first unit and 0 at the second. Count 0 answers true and writes nothing
+  (tab and the line breaks take the space glyph, `docs/spec/CoreText/FontMetrics.md`)
   (`mapping_mapped`, `mapping_unmapped`, `mapping_surrogate_pair`, `mapping_kana`).
 - U8. The baseline is at y = 0 with y upward, coordinates are font units times size / units per em, unrounded;
   a TrueType contour is a move, lines and quadratic curves and a close, without a line back to the start

@@ -23,8 +23,7 @@
 
 ## Probes left failing on the target
 
-`make conform FILTER=CoreGraphics/CGContext` passed 78 of 82 before `setTextDrawingMode` and
-`showGlyphs(_:at:)` were declared. The two probes below remain: each has a golden that records
+`make conform FILTER=CoreGraphics/CGContext` passes 82 of 84. The two probes below fail: each has a golden that records
 `compiles: true`, the target gives a build error, "cannot find type" for the type named here, and the
 member is not declared. Each waits for that type to be declared by the area that owns it; neither type
 has an API entry yet.

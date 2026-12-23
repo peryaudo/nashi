@@ -6,8 +6,6 @@ import Foundation
 internal import NashiRuntime
 internal import NashiFontBackend
 
-public typealias UniChar = UInt16
-
 public let kCTForegroundColorAttributeName: CFString = "CTForegroundColor"
 public let kCTForegroundColorFromContextAttributeName: CFString = "CTForegroundColorFromContext"
 
@@ -142,27 +140,4 @@ public func CTFontCreatePathForGlyph(
         }
     }
     return path
-}
-
-public func CTFontGetGlyphsForCharacters(
-    _ font: CTFont, _ characters: UnsafePointer<UniChar>, _ glyphs: UnsafeMutablePointer<CGGlyph>, _ count: CFIndex
-) -> Bool {
-    guard count >= 0 else { nashiUnimplemented("CTFontGetGlyphsForCharacters(_:_:_:_:)") }
-    var all = true
-    var index = 0
-    while index < count {
-        var scalar = UInt32(characters[index])
-        var units = 1
-        // A surrogate pair's glyph is at its first unit, and 0 at its second (U7).
-        if UTF16.isLeadSurrogate(characters[index]), index + 1 < count, UTF16.isTrailSurrogate(characters[index + 1]) {
-            scalar = 0x10000 + (scalar - 0xD800) << 10 + UInt32(characters[index + 1]) - 0xDC00
-            units = 2
-        }
-        let glyph = font.face.nominalGlyph(scalar)
-        if glyph == 0 { all = false }
-        glyphs[index] = CGGlyph(glyph)
-        if units == 2 { glyphs[index + 1] = 0 }
-        index += units
-    }
-    return all
 }

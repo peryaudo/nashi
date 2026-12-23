@@ -206,12 +206,6 @@ public final class FontFace: @unchecked Sendable {
         }
     }
 
-    /// The glyph the font's character map gives a scalar, or 0.
-    public func nominalGlyph(_ scalar: UInt32) -> UInt32 {
-        var glyph: hb_codepoint_t = 0
-        return hb_font_get_nominal_glyph(font, scalar, &glyph) != 0 ? glyph : 0
-    }
-
     /// A glyph's contours in font units. A closing line back to the contour's start is left to
     /// the close element (docs/spec/CoreText/LineDrawing.md U8).
     public func outline(_ glyph: UInt32) -> [(UInt8, [CGPoint])] {
