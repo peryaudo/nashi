@@ -1,0 +1,212 @@
+{
+  "probe": "SwiftUI/NavigationStack/meadow_heading_climbs_away",
+  "records": [
+    {
+      "key": "scrollView",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "restOffset",
+      "kind": "geometry",
+      "value": -168.0
+    },
+    {
+      "key": "initialTitles",
+      "kind": "geometry",
+      "value": [
+        {
+          "alpha": 1.0,
+          "frame": [16.0, 119.666667, 129.333333, 40.666667],
+          "hidden": false,
+          "hiddenAbove": false,
+          "opacity": 1.0,
+          "owner": "list",
+          "pointSize": 34.0
+        },
+        {
+          "alpha": 1.0,
+          "frame": [168.333333, 88.666667, 65.0, 20.666667],
+          "hidden": false,
+          "hiddenAbove": false,
+          "opacity": 0.0,
+          "owner": "bar",
+          "pointSize": 17.0
+        }
+      ]
+    },
+    {
+      "key": "step0Distance",
+      "kind": "value",
+      "value": -35.0
+    },
+    {
+      "key": "step0OffsetPastRest",
+      "kind": "geometry",
+      "value": -35.0
+    },
+    {
+      "key": "step0Titles",
+      "kind": "geometry",
+      "value": [
+        {
+          "alpha": 1.0,
+          "frame": [16.0, 154.666667, 129.333333, 40.666667],
+          "hidden": false,
+          "hiddenAbove": false,
+          "opacity": 1.0,
+          "owner": "list",
+          "pointSize": 34.0
+        },
+        {
+          "alpha": 1.0,
+          "frame": [168.333333, 88.666667, 65.0, 20.666667],
+          "hidden": false,
+          "hiddenAbove": false,
+          "opacity": 0.0,
+          "owner": "bar",
+          "pointSize": 17.0
+        }
+      ]
+    },
+    {
+      "key": "step1Distance",
+      "kind": "value",
+      "value": 15.0
+    },
+    {
+      "key": "step1OffsetPastRest",
+      "kind": "geometry",
+      "value": 15.0
+    },
+    {
+      "key": "step1Titles",
+      "kind": "geometry",
+      "value": [
+        {
+          "alpha": 1.0,
+          "frame": [16.0, 104.666667, 129.333333, 40.666667],
+          "hidden": false,
+          "hiddenAbove": false,
+          "opacity": 1.0,
+          "owner": "list",
+          "pointSize": 34.0
+        },
+        {
+          "alpha": 1.0,
+          "frame": [168.333333, 88.666667, 65.0, 20.666667],
+          "hidden": false,
+          "hiddenAbove": false,
+          "opacity": 0.0,
+          "owner": "bar",
+          "pointSize": 17.0
+        }
+      ]
+    },
+    {
+      "key": "step2Distance",
+      "kind": "value",
+      "value": 47.0
+    },
+    {
+      "key": "step2OffsetPastRest",
+      "kind": "geometry",
+      "value": 47.0
+    },
+    {
+      "key": "step2Titles",
+      "kind": "geometry",
+      "value": [
+        {
+          "alpha": 1.0,
+          "frame": [16.0, 72.666667, 129.333333, 40.666667],
+          "hidden": false,
+          "hiddenAbove": false,
+          "opacity": 1.0,
+          "owner": "list",
+          "pointSize": 34.0
+        },
+        {
+          "alpha": 1.0,
+          "frame": [168.333333, 88.666667, 65.0, 20.666667],
+          "hidden": false,
+          "hiddenAbove": false,
+          "opacity": 0.0,
+          "owner": "bar",
+          "pointSize": 17.0
+        }
+      ]
+    },
+    {
+      "key": "step3Distance",
+      "kind": "value",
+      "value": 90.0
+    },
+    {
+      "key": "step3OffsetPastRest",
+      "kind": "geometry",
+      "value": 142.0
+    },
+    {
+      "key": "step3Titles",
+      "kind": "geometry",
+      "value": [
+        {
+          "alpha": 1.0,
+          "frame": [16.0, -22.333333, 129.333333, 40.666667],
+          "hidden": false,
+          "hiddenAbove": false,
+          "opacity": 0.0,
+          "owner": "list",
+          "pointSize": 34.0
+        },
+        {
+          "alpha": 1.0,
+          "frame": [168.333333, 73.666667, 65.0, 20.666667],
+          "hidden": false,
+          "hiddenAbove": false,
+          "opacity": 1.0,
+          "owner": "bar",
+          "pointSize": 17.0
+        }
+      ]
+    },
+    {
+      "key": "step4Distance",
+      "kind": "value",
+      "value": 0.0
+    },
+    {
+      "key": "step4OffsetPastRest",
+      "kind": "geometry",
+      "value": -52.0
+    },
+    {
+      "key": "step4Titles",
+      "kind": "geometry",
+      "value": [
+        {
+          "alpha": 1.0,
+          "frame": [16.0, 171.666667, 129.333333, 40.666667],
+          "hidden": false,
+          "hiddenAbove": false,
+          "opacity": 1.0,
+          "owner": "list",
+          "pointSize": 34.0
+        },
+        {
+          "alpha": 1.0,
+          "frame": [168.333333, 88.666667, 65.0, 20.666667],
+          "hidden": false,
+          "hiddenAbove": false,
+          "opacity": 0.0,
+          "owner": "bar",
+          "pointSize": 17.0
+        }
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "49b9ec1995146b4b077323fd6969ddc95b37d304a3bf8d6b6febb230a640651d"
+}
