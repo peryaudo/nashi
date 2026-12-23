@@ -173,4 +173,39 @@ var kinds: [CGPathElementType] = []
 circle(10, 10).union(circle(40, 10)).applyWithBlock { kinds.append($0.pointee.type) }
 check(kinds.filter { $0 == .addCurveToPoint }.count >= 4 && !kinds.contains(.addLineToPoint), "curves restored")
 
+// A part of a line that comes back to where it started is kept.
+func rect(_ x: CGFloat, _ y: CGFloat, _ width: CGFloat, _ height: CGFloat) -> CGPath {
+    CGPath(rect: CGRect(x: x, y: y, width: width, height: height), transform: nil)
+}
+func keeps(_ result: CGPath, _ expected: CGRect, _ name: String) {
+    let box = result.boundingBoxOfPath
+    check(!result.isEmpty && abs(box.minX - expected.minX) < 1e-6 && abs(box.minY - expected.minY) < 1e-6
+              && abs(box.maxX - expected.maxX) < 1e-6 && abs(box.maxY - expected.maxY) < 1e-6,
+          "\(name): box \(box.minX) \(box.minY) \(box.maxX) \(box.maxY)")
+}
+let loop = CGMutablePath()
+loop.move(to: CGPoint(x: 50, y: 50))
+loop.addCurve(to: CGPoint(x: 50, y: 50), control1: .zero, control2: CGPoint(x: 100, y: 0))
+loop.closeSubpath()
+let outAndBack = CGMutablePath()
+outAndBack.move(to: CGPoint(x: 10, y: 10))
+outAndBack.addQuadCurve(to: CGPoint(x: 10, y: 10), control: CGPoint(x: 90, y: 70))
+for (name, line) in [("loop", loop), ("out and back", outAndBack)] {
+    let box = line.boundingBoxOfPath
+    keeps(line.lineIntersection(rect(-10, -10, 120, 120)), box, "\(name) inside")
+    keeps(line.lineSubtracting(rect(200, 200, 10, 10)), box, "\(name) outside")
+    check(line.lineSubtracting(rect(-10, -10, 120, 120)).isEmpty, "\(name): nothing outside")
+    check(line.lineIntersection(rect(200, 200, 10, 10)).isEmpty, "\(name): nothing inside")
+}
+// This cubic crosses itself at (50, 300 / 7), on the edge of the mask.
+let crossing = CGMutablePath()
+crossing.move(to: .zero)
+crossing.addCurve(to: CGPoint(x: 100, y: 0), control1: CGPoint(x: 150, y: 100), control2: CGPoint(x: -50, y: 100))
+let above = rect(-10, 300 / 7, 120, 100)
+let whole = crossing.boundingBoxOfPath
+let upper = crossing.lineIntersection(above)
+check(!upper.isEmpty && abs(upper.boundingBoxOfPath.minY - 300 / 7) < 1e-6
+          && abs(upper.boundingBoxOfPath.maxY - whole.maxY) < 1e-6, "the loop above the crossing")
+keeps(crossing.lineSubtracting(above), CGRect(x: 0, y: 0, width: 100, height: 300.0 / 7), "below the crossing")
+
 print("checks: \(checks)")

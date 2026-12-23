@@ -299,9 +299,16 @@ struct PathSets {
 
     // A parameter that rounding alone keeps from an end of its curve is that end.
     private static func snapped(_ t: CGFloat, on curve: Bezier) -> CGFloat {
-        if t < 0.5 && (curve.value(at: t) - curve.points[0]).magnitude <= slack { return 0 }
-        if t > 0.5 && (curve.value(at: t) - curve.points[curve.points.count - 1]).magnitude <= slack { return 1 }
+        if t < 0.5 && isPoint(curve, from: 0, to: t) { return 0 }
+        if t > 0.5 && isPoint(curve, from: t, to: 1) { return 1 }
         return t
+    }
+
+    // Whether a part of a curve is no more than a point. Its ends alone do not
+    // tell: a part that leaves a point can come back to it.
+    private static func isPoint(_ curve: Bezier, from: CGFloat, to: CGFloat) -> Bool {
+        let points = part(curve, from: from, to: to)
+        return points.allSatisfy { ($0 - points[0]).magnitude <= slack }
     }
 
     private static func part(_ curve: Bezier, from: CGFloat, to: CGFloat) -> [CGPoint] {
@@ -492,7 +499,7 @@ struct PathSets {
         let receiver = contours(of: line, closingAll: false)
         // Without a region there is nothing to subtract from either (U54).
         if mask.isEmpty || receiver.isEmpty { return PathCore() }
-        let inside = self.inside(receiver.map(\.curves), mask: mask.map(\.curves))
+        let inside = self.inside(receiver.map(\.curves), mask: mask)
 
         var result = PathCore()
         var number = 0
@@ -538,11 +545,11 @@ struct PathSets {
     private typealias Interval = (CGFloat, CGFloat)
 
     // For each segment of the line, the parameter intervals inside the mask.
-    private func inside(_ line: [[Bezier]], mask: [[Bezier]]) -> [[Interval]] {
+    private func inside(_ line: [[Bezier]], mask: [Loop]) -> [[Interval]] {
         let mesh = Mesh()
         let lines = line.map { mesh.add($0, closed: false, tolerance: tolerance) }
         let segments = mesh.curves.count, chords = mesh.chords.count
-        let clips = mask.map { mesh.add($0, closed: true, tolerance: tolerance) }
+        let clips = mask.map { mesh.add($0.curves, closed: true, tolerance: tolerance) }
         let open = clip(NashiClipIntersection, rule: .winding, mesh: mesh,
                         subjects: [], lines: lines, clips: clips).open
 
@@ -568,21 +575,41 @@ struct PathSets {
                 result[chord.curve].append((min(from, to), max(from, to)))
             }
         }
-        let sides = mask.flatMap { $0 }.filter { $0.points.count == 2 }
+        let sides = mask.flatMap(\.curves).filter { $0.points.count == 2 }
         return result.indices.map { number in
             let curve = mesh.curves[number]
+            // Where a curve turns back, the ends of a chord can coincide, and Clipper2
+            // then drops it. A gap whose middle the mask fills is not the mask's.
+            var found = result[number].sorted { $0 < $1 }
+            var reached: CGFloat = 0
+            for next in found + [(1, 1)] {
+                if next.0 > reached && Self.fills(mask, curve.value(at: (reached + next.0) / 2)) {
+                    found.append((reached, next.0))
+                }
+                reached = max(reached, next.1)
+            }
             var intervals: [Interval] = []
-            for interval in result[number].sorted(by: { $0 < $1 }) {
+            for interval in found.sorted(by: { $0 < $1 }) {
                 if let last = intervals.last,
-                   interval.0 <= last.1 || (curve.value(at: interval.0) - curve.value(at: last.1)).magnitude <= Self.slack {
+                   interval.0 <= last.1 || Self.isPoint(curve, from: last.1, to: interval.0) {
                     intervals[intervals.count - 1].1 = max(last.1, interval.1)
                 } else {
                     intervals.append(interval)
                 }
             }
             if curve.points.count == 2 { Self.remove(sides, from: &intervals, of: curve) }
-            return intervals.filter { (curve.value(at: $0.1) - curve.value(at: $0.0)).magnitude > Self.slack }
+            return intervals.filter { !Self.isPoint(curve, from: $0.0, to: $0.1) }
         }
+    }
+
+    // Whether a point is within the mask's normalized contours, and on none.
+    private static func fills(_ mask: [Loop], _ point: CGPoint) -> Bool {
+        var winding = 0
+        for loop in mask where loop.bounds.contains(point) {
+            guard let turns = loop.winding(at: point) else { return false }
+            winding += turns
+        }
+        return winding != 0
     }
 
     // Takes out of a line segment's intervals what runs along a side of the mask.
@@ -609,6 +636,6 @@ struct PathSets {
             from = interval.1
         }
         result.append((from, 1))
-        return result.filter { $0.0 < $0.1 && (curve.value(at: $0.1) - curve.value(at: $0.0)).magnitude > slack }
+        return result.filter { $0.0 < $0.1 && !isPoint(curve, from: $0.0, to: $0.1) }
     }
 }

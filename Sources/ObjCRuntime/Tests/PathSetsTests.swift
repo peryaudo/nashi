@@ -18,6 +18,6 @@ final class PathSetsTests: FrameworkTestCase {
         let ended = try execute(command, in: work)
         XCTAssertTrue(ended.silentSuccess, "status \(ended.status)\n\(ended.everything)")
         guard ended.silentSuccess else { return }
-        try expectChecks(377, of: program)
+        try expectChecks(387, of: program)
     }
 }
