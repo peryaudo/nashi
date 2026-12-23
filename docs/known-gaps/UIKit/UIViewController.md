@@ -21,8 +21,9 @@ An entry named here has no specified behavior: it is inventory.
 Two kinds of probe stay unchanged with their goldens. "Target" below is what the implementer's last run of the area's probes
 reported (see "Target diagnostics"); a later judge's output replaces it.
 
-1. An animated dismissal requested directly after an animated presentation: `present_then_dismiss_animated`. It is kept because
-   the oracle has not recorded the sequence to its end within a probe's time limit.
+1. An animated dismissal requested directly after an animated presentation: `present_then_dismiss_animated`. The probe
+   cannot show the end of the sequence within its time limit. `Tests/PresentThenDismissApp` makes the same calls in an app,
+   which has no such limit; until its oracle recording is in the tree the order after the probe's last event is not verified.
    - Oracle: the whole presentation with its completion, then B `viewWillDisappear`, A `viewWillAppear`, A `viewIsAppearing`, where
      the log ends. `completed` and `clear` are false: the dismissal was not over when the probe's 0.94-second bound was reached.
      With the root's setup the run-loop time is 0.97 seconds, so the one second a probe may last leaves no room for a longer wait.
@@ -41,10 +42,8 @@ The probe set of `UIKit/UIViewControllerWindowInsets` is closed (PROMPT.md §7.6
 safe-area points are about `UIView.safeAreaInsets` of the root and the window, with both frames and bounds recorded; for them
 the target follows the rule under I2 of the memo, which no recording confirms at these inputs.
 
-1. The end of an animated dismissal requested directly after an animated presentation. An untried way to reach it within
-   the time limit is to raise the public `CALayer.speed` of the window's layer (to 4, say) after the root has appeared and before
-   `present`, then record the same events, `completed`, `clear` and the speed. Whether UIKit honors the speed for these
-   transitions is not known, so it is not established that the oracle cannot record the end. Entry 1 above stays.
+1. The end of an animated dismissal requested directly after an animated presentation, until the recording of
+   `Tests/PresentThenDismissApp` is in the tree. Entry 1 above stays.
 2. Fractional sizes at width 300, x 40, y 100: heights 479.25, 479.5 and 479.75 (the root's top threshold) and 774.25 and 774.5
    (the window's top change at the bottom of the screen).
 3. Short windows over the top strip at width 300, x 40: initial y 0, 20 and 40 with heights 40, 100, 200, 400 and 479, each

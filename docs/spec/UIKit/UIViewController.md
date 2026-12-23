@@ -873,7 +873,7 @@ the oracle records and what the target gives for the probes that exist.
   time for setup, teardown and recording under R19. The completed
   single-animation pairs are the available observations for the two
   corresponding callback sequences.
-  Raising `CALayer.speed` of the window's layer before `present` is untried (open, not verified against the oracle).
+  `Tests/PresentThenDismissApp` makes the two calls in an app and logs the callbacks through the dismissal's completion.
 - A18 does not measure insertion during an animated modal appearance or manual appearance. Use the same markers and
   callback records as A18 with those inputs.
 - The detached manual-layout inset in A11 was observed for a zero-sized outer view. Other detached view sizes and additional insets
