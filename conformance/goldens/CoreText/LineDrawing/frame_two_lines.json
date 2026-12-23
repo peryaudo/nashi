@@ -19,9 +19,28 @@
         [1.0, 1.0, 1.0, 1.0],
         [1.0, 1.0, 1.0, 1.0]
       ]
+    },
+    {
+      "key": "matrixFont.origins",
+      "kind": "geometry",
+      "value": [
+        [0.0, 155.0],
+        [0.0, 73.0]
+      ]
+    },
+    {
+      "key": "matrixFont.pixels",
+      "kind": "sample",
+      "value": [
+        [0.0, 0.0, 0.0, 1.0],
+        [1.0, 1.0, 1.0, 1.0],
+        [0.0, 0.0, 0.0, 1.0],
+        [1.0, 1.0, 1.0, 1.0],
+        [1.0, 1.0, 1.0, 1.0]
+      ]
     }
   ],
   "schema": 1,
   "screenshots": [],
-  "source_sha256": "df9e58ecf925ebd0dfd4fe95b27282ba807fd463e141de3b6e0b9d256b9b12c2"
+  "source_sha256": "88eb34c0d360a36c4073514efdf0f5f232ac11108b9d7bb1c2a112e5d7f086b5"
 }
