@@ -276,7 +276,11 @@ width rule for all inputs. See [NavigationStack](../../spec/SwiftUI/NavigationSt
   - `toolbar_letter_button_layout`, `toolbar_letter_button_grouped_fill` and `toolbar_letter_button_painted_fill` take
     `Text("A")`, and record the bar's views and the shape's fill over the grouped list and a painted color.
 
-  The last four record the shape of a short title, not of this one. See [NavigationStack](../../spec/SwiftUI/NavigationStack.md).
+  - `lone_narrow_button_surround` takes the same item as `lone_narrow_button_points` and records points above the shape (x 364, y 60,
+    56, 52), below it (x 364, y 108, 112, 118, 126, 136) and beside it (y 84, x 338, 332, 324, 312). It has no golden yet: how the
+    shadow falls above and below a shape is open, not verified against the oracle.
+
+  The last five record the shape of a short title, not of this one. See [NavigationStack](../../spec/SwiftUI/NavigationStack.md).
 - `lone_text_button_resampled` fails on the target. `besideText` and `textDarkest` agree. At `leadingInside` the target gives the
   shadowed background (236, 236, 241) where the oracle records the shape's fill, and at `leadingOutside` its blue component
   is above the oracle's (236, 236, 240): the target's shape is not where the oracle's is. The judge prints only its first five
