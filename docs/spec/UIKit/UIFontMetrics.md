@@ -2,7 +2,7 @@
 # UIKit/UIFontMetrics
 
 Spec memo for `UIFontMetrics`, `UIFont.TextStyle.metrics` and the content size categories they are asked about. Statements
-under "Documented behavior" are own-words summaries of the cited pages. The oracle has not run for this area.
+under "Documented behavior" are own-words summaries of the cited pages. The oracle has run for this area; see "Ended the process".
 
 ## Sources
 
@@ -113,3 +113,19 @@ Scaled fonts:
   transcribed.
 - U14: each candidate has its own `rescale_` probe, so that one that ends the process hides no other.
 - The probes restore the one process-wide state they change, the registration of the test fonts.
+
+## Ended the process
+
+Oracle result 001798004775793-530552bb. The process ended with `NSInvalidArgumentException`, whose reason says that a font
+returned by `UIFontMetrics` was used to make another scaled font (U14).
+
+- Call: `scaledFont(for:compatibleWith:)` of `UIFontMetrics(forTextStyle: .body)`. Input: the result of the same call on
+  `BIZUDGothic-Regular` at 17, with `large` traits.
+- Call: the same method, with traits of `accessibilityExtraExtraExtraLarge`. Input: the result of
+  `scaledFont(for:maximumPointSize:compatibleWith:)` on the same base with maximum 17 and the same traits.
+
+Precondition: the given font was returned by a `scaledFont` form, whether or not its point size changed. In the same result
+the process did not end when the input was `withSize(20)` of such a result, or `UIFont(descriptor:size:)` made from its
+descriptor, or a `preferredFont` font. The forms without traits were not probed as sources of the input.
+`scaled_once_at_large` and `scaled_once_capped_at_base_size` stop one call short of the two cases.
+

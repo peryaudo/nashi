@@ -6,7 +6,7 @@ import CoreText
 import ProbeKit
 
 @MainActor
-func probe_UIKit_UIFontMetrics_rescale_capped_at_base_size(_ r: Recorder) {
+func probe_UIKit_UIFontMetrics_scaled_once_capped_at_base_size(_ r: Recorder) {
     func fontURL(_ filename: String) -> URL? {
         let manager = FileManager.default
         if let bundled = Bundle.main.url(forResource: filename, withExtension: "ttf"),
@@ -54,5 +54,5 @@ func probe_UIKit_UIFontMetrics_rescale_capped_at_base_size(_ r: Recorder) {
     let metrics = UIFontMetrics(forTextStyle: .body)
     let traits = UITraitCollection(preferredContentSizeCategory: .accessibilityExtraExtraExtraLarge)
     let input = metrics.scaledFont(for: base, maximumPointSize: 17, compatibleWith: traits)
-    r.record("pointSize", Double(metrics.scaledFont(for: input, compatibleWith: traits).pointSize))
+    r.record("pointSize", Double(input.pointSize))
 }
