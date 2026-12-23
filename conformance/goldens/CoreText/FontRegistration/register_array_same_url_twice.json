@@ -1,0 +1,35 @@
+{
+  "probe": "CoreText/FontRegistration/register_array_same_url_twice",
+  "records": [
+    {
+      "key": "register.count",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "register.calls",
+      "kind": "value",
+      "value": [
+        {
+          "done": true,
+          "errors": [
+            {
+              "code": 105,
+              "domain": "com.apple.CoreText.CTFontManagerErrorDomain",
+              "keys": ["CTFontManagerErrorFontURLs", "NSLocalizedDescription"],
+              "urls": ["LiberationSans-Regular.ttf"]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "found",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1dff17534599ac1c5f37284a9f9c56aa7d2011e6caece6cf8f10f20caeae9962"
+}

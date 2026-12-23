@@ -1,0 +1,13 @@
+{
+  "probe": "CoreText/FontRegistration/compile_CTFontManagerRegisterFontURLs",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "667a4449b077a6859f35c4a2a4ab4d14717b058064ef557c40218327f6bfa8bf"
+}

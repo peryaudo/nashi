@@ -1,0 +1,29 @@
+{
+  "probe": "CoreText/FontRegistration/unregister_deleted_file",
+  "records": [
+    {
+      "key": "register",
+      "kind": "value",
+      "value": {
+        "hasError": false,
+        "success": true
+      }
+    },
+    {
+      "key": "unregister",
+      "kind": "value",
+      "value": {
+        "hasError": false,
+        "success": true
+      }
+    },
+    {
+      "key": "found",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "4ac869093864d97661bcc634e44c789f01d43d5b93368e8eed781b453608fa1f"
+}

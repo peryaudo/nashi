@@ -1,0 +1,13 @@
+{
+  "probe": "CoreText/FontRegistration/compile_CTFontManagerCopyAvailableFontFamilyNames",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c8bb0ca44dc9f43d8b103f77a85adbd8ac367949b78d80d2ba739130ee8fb582"
+}

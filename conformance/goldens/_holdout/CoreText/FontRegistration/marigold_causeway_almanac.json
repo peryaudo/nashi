@@ -1,0 +1,28 @@
+{
+  "probe": "CoreText/FontRegistration/marigold_causeway_almanac",
+  "records": [
+    {
+      "key": "out.count",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "out.calls",
+      "kind": "value",
+      "value": [
+        {
+          "done": true,
+          "errors": []
+        }
+      ]
+    },
+    {
+      "key": "found",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f877dec86bebe3a723cfa5ef5db4965621cf71ec1f7e801e67df6a3aeb425ea4"
+}

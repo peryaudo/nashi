@@ -1,0 +1,36 @@
+{
+  "probe": "CoreText/FontRegistration/error_urls_mixed_causes",
+  "records": [
+    {
+      "key": "register.count",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "register.calls",
+      "kind": "value",
+      "value": [
+        {
+          "done": true,
+          "errors": [
+            {
+              "code": 101,
+              "domain": "com.apple.CoreText.CTFontManagerErrorDomain",
+              "keys": ["CTFontManagerErrorFontURLs", "NSLocalizedDescription"],
+              "urls": ["gone.ttf"]
+            },
+            {
+              "code": 104,
+              "domain": "com.apple.CoreText.CTFontManagerErrorDomain",
+              "keys": ["CTFontManagerErrorFontURLs", "NSLocalizedDescription"],
+              "urls": ["text.ttf"]
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b17f27fee3fe8f3dd668fd0cfc98dee4d39021321272134d2705838efd394385"
+}

@@ -1,0 +1,62 @@
+{
+  "probe": "CoreText/FontRegistration/copy_with_same_name",
+  "records": [
+    {
+      "key": "original",
+      "kind": "value",
+      "value": {
+        "hasError": false,
+        "success": true
+      }
+    },
+    {
+      "key": "copy",
+      "kind": "value",
+      "value": {
+        "error": {
+          "code": 305,
+          "domain": "com.apple.CoreText.CTFontManagerErrorDomain",
+          "keys": ["CTFontManagerErrorFontURLs", "NSLocalizedDescription"],
+          "urls": ["twin.ttf"]
+        },
+        "hasError": true,
+        "success": false
+      }
+    },
+    {
+      "key": "unregisterOriginal",
+      "kind": "value",
+      "value": {
+        "hasError": false,
+        "success": true
+      }
+    },
+    {
+      "key": "foundAfterOriginal",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "unregisterCopy",
+      "kind": "value",
+      "value": {
+        "error": {
+          "code": 201,
+          "domain": "com.apple.CoreText.CTFontManagerErrorDomain",
+          "keys": ["CTFontManagerErrorFontURLs", "NSLocalizedDescription"],
+          "urls": ["twin.ttf"]
+        },
+        "hasError": true,
+        "success": false
+      }
+    },
+    {
+      "key": "foundAfterCopy",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "dcab10a38276494ae41d2964bb6702d164aa1e3333854842fdae8de6f44f1f61"
+}

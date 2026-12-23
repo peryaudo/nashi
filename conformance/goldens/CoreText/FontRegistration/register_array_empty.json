@@ -1,0 +1,50 @@
+{
+  "probe": "CoreText/FontRegistration/register_array_empty",
+  "records": [
+    {
+      "key": "register.count",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "register.calls",
+      "kind": "value",
+      "value": [
+        {
+          "done": true,
+          "errors": [
+            {
+              "code": 22,
+              "domain": "NSPOSIXErrorDomain",
+              "keys": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "unregister.count",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "unregister.calls",
+      "kind": "value",
+      "value": [
+        {
+          "done": true,
+          "errors": [
+            {
+              "code": 22,
+              "domain": "NSPOSIXErrorDomain",
+              "keys": []
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "824c47f66d20bcff5752a30b458d0df70b7af512a7a19fb46671d7c779b2e574"
+}

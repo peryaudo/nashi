@@ -1,0 +1,23 @@
+{
+  "probe": "CoreText/FontRegistration/list_bundled_app_fonts",
+  "records": [
+    {
+      "key": "regular",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "bold",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "family",
+      "kind": "value",
+      "value": 1
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "76a2877595d2ce527e33c656dc4d63fb08cdb39bb41d5f9b8cc0e3864309cc71"
+}

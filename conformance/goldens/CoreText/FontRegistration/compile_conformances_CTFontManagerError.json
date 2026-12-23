@@ -1,0 +1,13 @@
+{
+  "probe": "CoreText/FontRegistration/compile_conformances_CTFontManagerError",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8dd160d73a30edbd2f448de78e7ecea21ff63d25855161f3663067d0119ba727"
+}

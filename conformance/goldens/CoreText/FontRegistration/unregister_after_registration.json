@@ -1,0 +1,29 @@
+{
+  "probe": "CoreText/FontRegistration/unregister_after_registration",
+  "records": [
+    {
+      "key": "register",
+      "kind": "value",
+      "value": {
+        "hasError": false,
+        "success": true
+      }
+    },
+    {
+      "key": "unregister",
+      "kind": "value",
+      "value": {
+        "hasError": false,
+        "success": true
+      }
+    },
+    {
+      "key": "found",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8108d3eaf4310493c092b943f937208585a37912510346658653753a264cd9cb"
+}

@@ -1,0 +1,44 @@
+{
+  "probe": "CoreText/FontRegistration/non_file_url",
+  "records": [
+    {
+      "key": "single",
+      "kind": "value",
+      "value": {
+        "error": {
+          "code": 101,
+          "domain": "com.apple.CoreText.CTFontManagerErrorDomain",
+          "keys": ["CTFontManagerErrorFontURLs", "NSLocalizedDescription"],
+          "urls": ["nashi-face.ttf"]
+        },
+        "hasError": true,
+        "success": false
+      }
+    },
+    {
+      "key": "array.count",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "array.calls",
+      "kind": "value",
+      "value": [
+        {
+          "done": true,
+          "errors": [
+            {
+              "code": 101,
+              "domain": "com.apple.CoreText.CTFontManagerErrorDomain",
+              "keys": ["CTFontManagerErrorFontURLs", "NSLocalizedDescription"],
+              "urls": ["nashi-face.ttf"]
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f367155032f7fcfcbcd2c1cc00cd1d532fa6a533c68d918be497ccf4c4526882"
+}

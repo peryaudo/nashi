@@ -1,0 +1,43 @@
+{
+  "probe": "CoreText/FontRegistration/silver_thistle_station",
+  "records": [
+    {
+      "key": "first",
+      "kind": "value",
+      "value": {
+        "hasError": false,
+        "success": true
+      }
+    },
+    {
+      "key": "out.count",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "out.calls",
+      "kind": "value",
+      "value": [
+        {
+          "done": true,
+          "errors": [
+            {
+              "code": 201,
+              "domain": "com.apple.CoreText.CTFontManagerErrorDomain",
+              "keys": ["CTFontManagerErrorFontURLs", "NSLocalizedDescription"],
+              "urls": ["LiberationSans-Bold.ttf"]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "found",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8c10e076d78f9ef220691041c19a15b7de9b4c468f1460a11bb4b82853419de4"
+}

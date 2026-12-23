@@ -1,0 +1,38 @@
+{
+  "probe": "CoreText/FontRegistration/unregister_array_two_files",
+  "records": [
+    {
+      "key": "registered",
+      "kind": "value",
+      "value": [true, true]
+    },
+    {
+      "key": "calledBeforeReturn",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "unregister.count",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "unregister.calls",
+      "kind": "value",
+      "value": [
+        {
+          "done": true,
+          "errors": []
+        }
+      ]
+    },
+    {
+      "key": "after.found",
+      "kind": "value",
+      "value": [false, false]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "3c8a4b2bce9b2d529f1aaabf6bfef2fd758ecda608b2b826a54694c1de4fbdb8"
+}

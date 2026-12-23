@@ -1,0 +1,23 @@
+{
+  "probe": "CoreText/FontRegistration/unregister_array_nil_handler",
+  "records": [
+    {
+      "key": "registered",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "found",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "registersAgain",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d842ec0704dfdaacb01d6737cb148dba8ff0b559e83213c01277aeba4fbf7054"
+}

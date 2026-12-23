@@ -1,0 +1,49 @@
+{
+  "probe": "CoreText/FontRegistration/hazel_pier_mosaic",
+  "records": [
+    {
+      "key": "otherScope.count",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "otherScope.calls",
+      "kind": "value",
+      "value": [
+        {
+          "done": true,
+          "errors": [
+            {
+              "code": 201,
+              "domain": "com.apple.CoreText.CTFontManagerErrorDomain",
+              "keys": ["CTFontManagerErrorFontURLs", "NSLocalizedDescription"],
+              "urls": ["LiberationSans-Bold.ttf"]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "found",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "ownScope",
+      "kind": "value",
+      "value": {
+        "error": {
+          "code": 307,
+          "domain": "com.apple.CoreText.CTFontManagerErrorDomain",
+          "keys": ["CTFontManagerErrorFontURLs", "NSLocalizedDescription"],
+          "urls": ["LiberationSans-Bold.ttf"]
+        },
+        "hasError": true,
+        "success": false
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7631b57e2f31903ab55cba54380756cb77ee8f3b408e52f89a3b8a876fbe1f22"
+}

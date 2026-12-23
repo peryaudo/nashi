@@ -1,0 +1,28 @@
+{
+  "probe": "CoreText/FontRegistration/error_constants",
+  "records": [
+    {
+      "key": "domain",
+      "kind": "value",
+      "value": "com.apple.CoreText.CTFontManagerErrorDomain"
+    },
+    {
+      "key": "urlsKey",
+      "kind": "value",
+      "value": "CTFontManagerErrorFontURLs"
+    },
+    {
+      "key": "success",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "domainEqual",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "87007875b594a8b69c5f8da720a0d885529ce168363c0a8c209d35a7d4f59f4a"
+}

@@ -1,0 +1,43 @@
+{
+  "probe": "CoreText/FontRegistration/cross_scope_process_persistent",
+  "records": [
+    {
+      "key": "register",
+      "kind": "value",
+      "value": {
+        "hasError": false,
+        "success": true
+      }
+    },
+    {
+      "key": "otherScope",
+      "kind": "value",
+      "value": {
+        "error": {
+          "code": 307,
+          "domain": "com.apple.CoreText.CTFontManagerErrorDomain",
+          "keys": ["CTFontManagerErrorFontURLs", "NSLocalizedDescription"],
+          "urls": ["LiberationSans-Regular.ttf"]
+        },
+        "hasError": true,
+        "success": false
+      }
+    },
+    {
+      "key": "found",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "ownScope",
+      "kind": "value",
+      "value": {
+        "hasError": false,
+        "success": true
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "fbc377f6c8d5fbb8e9d6f0477aa8479ee7a50bedf3f87c823d94595394be6888"
+}

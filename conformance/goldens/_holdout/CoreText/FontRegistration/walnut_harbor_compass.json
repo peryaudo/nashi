@@ -1,0 +1,48 @@
+{
+  "probe": "CoreText/FontRegistration/walnut_harbor_compass",
+  "records": [
+    {
+      "key": "in.count",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "in.calls",
+      "kind": "value",
+      "value": [
+        {
+          "done": true,
+          "errors": []
+        }
+      ]
+    },
+    {
+      "key": "foundIn",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "out.count",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "out.calls",
+      "kind": "value",
+      "value": [
+        {
+          "done": true,
+          "errors": []
+        }
+      ]
+    },
+    {
+      "key": "foundOut",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "9e7f4779bdc790077a082b35cec9746a0cc710a6c7a0b1561b26ba373d2cbb1f"
+}

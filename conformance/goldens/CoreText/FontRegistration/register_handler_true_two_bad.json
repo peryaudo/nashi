@@ -1,0 +1,36 @@
+{
+  "probe": "CoreText/FontRegistration/register_handler_true_two_bad",
+  "records": [
+    {
+      "key": "register.count",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "register.calls",
+      "kind": "value",
+      "value": [
+        {
+          "done": true,
+          "errors": [
+            {
+              "code": 101,
+              "domain": "com.apple.CoreText.CTFontManagerErrorDomain",
+              "keys": ["CTFontManagerErrorFontURLs", "NSLocalizedDescription"],
+              "urls": ["first-absent.ttf"]
+            },
+            {
+              "code": 104,
+              "domain": "com.apple.CoreText.CTFontManagerErrorDomain",
+              "keys": ["CTFontManagerErrorFontURLs", "NSLocalizedDescription"],
+              "urls": ["second-text.ttf"]
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "6c44b98d07ab82ad9cf44c4402364e6db33b1f3f77620c2535b5fcd7a3ed7f87"
+}

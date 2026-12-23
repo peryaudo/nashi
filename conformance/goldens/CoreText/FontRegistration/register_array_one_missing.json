@@ -1,0 +1,35 @@
+{
+  "probe": "CoreText/FontRegistration/register_array_one_missing",
+  "records": [
+    {
+      "key": "register.count",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "register.calls",
+      "kind": "value",
+      "value": [
+        {
+          "done": true,
+          "errors": [
+            {
+              "code": 101,
+              "domain": "com.apple.CoreText.CTFontManagerErrorDomain",
+              "keys": ["CTFontManagerErrorFontURLs", "NSLocalizedDescription"],
+              "urls": ["nashi-absent-face.ttf"]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "found",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "9dd485a6f13552b1f69995e2053ddc6bdab72b1101e05b0ff95af5b134801434"
+}

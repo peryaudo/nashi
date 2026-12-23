@@ -1,0 +1,34 @@
+{
+  "probe": "CoreText/FontRegistration/font_kept_after_unregistration",
+  "records": [
+    {
+      "key": "register",
+      "kind": "value",
+      "value": {
+        "hasError": false,
+        "success": true
+      }
+    },
+    {
+      "key": "unregister",
+      "kind": "value",
+      "value": {
+        "hasError": false,
+        "success": true
+      }
+    },
+    {
+      "key": "name",
+      "kind": "value",
+      "value": "LiberationSans"
+    },
+    {
+      "key": "widths",
+      "kind": "geometry",
+      "value": [111.181641, 111.181641]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "3fed145f83b227438c3eed9ea57ee116cb0cd76c2b78d847c0b42bb52d58c33c"
+}

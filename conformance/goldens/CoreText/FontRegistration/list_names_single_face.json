@@ -1,0 +1,83 @@
+{
+  "probe": "CoreText/FontRegistration/list_names_single_face",
+  "records": [
+    {
+      "key": "registered",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "unregistered",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "before.regular",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "before.bold",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "before.family",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "during.regular",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "during.bold",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "during.family",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "after.regular",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "after.bold",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "after.family",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "psAdded",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "psRemaining",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "familiesAdded",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "familiesRemaining",
+      "kind": "value",
+      "value": 0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "944c018f01b1d6f80ef66d4e00efbd431b6c21e06ee9d014446367f6f849279a"
+}

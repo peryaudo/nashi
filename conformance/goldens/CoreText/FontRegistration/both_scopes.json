@@ -1,0 +1,62 @@
+{
+  "probe": "CoreText/FontRegistration/both_scopes",
+  "records": [
+    {
+      "key": "process",
+      "kind": "value",
+      "value": {
+        "hasError": false,
+        "success": true
+      }
+    },
+    {
+      "key": "persistent",
+      "kind": "value",
+      "value": {
+        "error": {
+          "code": 307,
+          "domain": "com.apple.CoreText.CTFontManagerErrorDomain",
+          "keys": ["CTFontManagerErrorFontURLs", "NSLocalizedDescription"],
+          "urls": ["LiberationSans-Regular.ttf"]
+        },
+        "hasError": true,
+        "success": false
+      }
+    },
+    {
+      "key": "undoProcess",
+      "kind": "value",
+      "value": {
+        "hasError": false,
+        "success": true
+      }
+    },
+    {
+      "key": "foundAfterProcess",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "undoPersistent",
+      "kind": "value",
+      "value": {
+        "error": {
+          "code": 307,
+          "domain": "com.apple.CoreText.CTFontManagerErrorDomain",
+          "keys": ["CTFontManagerErrorFontURLs", "NSLocalizedDescription"],
+          "urls": ["LiberationSans-Regular.ttf"]
+        },
+        "hasError": true,
+        "success": false
+      }
+    },
+    {
+      "key": "foundAfterBoth",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "35f779f0dbd0bee4f0b411ec6787563af6150305200bf94df5662810aaaef18c"
+}

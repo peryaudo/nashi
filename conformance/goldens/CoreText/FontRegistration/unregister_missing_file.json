@@ -1,0 +1,22 @@
+{
+  "probe": "CoreText/FontRegistration/unregister_missing_file",
+  "records": [
+    {
+      "key": "unregister",
+      "kind": "value",
+      "value": {
+        "error": {
+          "code": 201,
+          "domain": "com.apple.CoreText.CTFontManagerErrorDomain",
+          "keys": ["CTFontManagerErrorFontURLs", "NSLocalizedDescription"],
+          "urls": ["never-was.ttf"]
+        },
+        "hasError": true,
+        "success": false
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8516500cce06f1a107092fccbf12a66c25f22ebe05091c2a0fc5989ee74dc088"
+}

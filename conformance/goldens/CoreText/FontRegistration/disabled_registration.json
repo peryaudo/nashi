@@ -1,0 +1,73 @@
+{
+  "probe": "CoreText/FontRegistration/disabled_registration",
+  "records": [
+    {
+      "key": "register.count",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "register.calls",
+      "kind": "value",
+      "value": [
+        {
+          "done": true,
+          "errors": []
+        }
+      ]
+    },
+    {
+      "key": "found",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "listed",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "familyListed",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "enabledAfter.count",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "enabledAfter.calls",
+      "kind": "value",
+      "value": [
+        {
+          "done": true,
+          "errors": [
+            {
+              "code": 105,
+              "domain": "com.apple.CoreText.CTFontManagerErrorDomain",
+              "keys": ["CTFontManagerErrorFontURLs", "NSLocalizedDescription"],
+              "urls": ["LiberationSans-Regular.ttf"]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "foundAfterEnabled",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "unregister",
+      "kind": "value",
+      "value": {
+        "hasError": false,
+        "success": true
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a746d571aa96e56704463b2f940f111c68dc8e1b3e7147f8ed033d95f5d47400"
+}

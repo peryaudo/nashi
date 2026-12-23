@@ -1,0 +1,22 @@
+{
+  "probe": "CoreText/FontRegistration/indigo_moth_granary",
+  "records": [
+    {
+      "key": "undo",
+      "kind": "value",
+      "value": {
+        "error": {
+          "code": 201,
+          "domain": "com.apple.CoreText.CTFontManagerErrorDomain",
+          "keys": ["CTFontManagerErrorFontURLs", "NSLocalizedDescription"],
+          "urls": ["hollow.ttf"]
+        },
+        "hasError": true,
+        "success": false
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "6005d0a223ebb1826ea8d24748529fac516f9b105ba1b21395fdccc68ec6fde7"
+}

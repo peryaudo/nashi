@@ -1,0 +1,41 @@
+{
+  "probe": "CoreText/FontRegistration/outside_bundle_persistent",
+  "records": [
+    {
+      "key": "register",
+      "kind": "value",
+      "value": {
+        "error": {
+          "code": 307,
+          "domain": "com.apple.CoreText.CTFontManagerErrorDomain",
+          "keys": ["CTFontManagerErrorFontURLs", "NSLocalizedDescription"],
+          "urls": ["outside.ttf"]
+        },
+        "hasError": true,
+        "success": false
+      }
+    },
+    {
+      "key": "found",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "unregister",
+      "kind": "value",
+      "value": {
+        "error": {
+          "code": 307,
+          "domain": "com.apple.CoreText.CTFontManagerErrorDomain",
+          "keys": ["CTFontManagerErrorFontURLs", "NSLocalizedDescription"],
+          "urls": ["outside.ttf"]
+        },
+        "hasError": true,
+        "success": false
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "149c0906e3ef8edaa6f29d78051d730162f65eefe16b51ad2142de20f2d625ab"
+}

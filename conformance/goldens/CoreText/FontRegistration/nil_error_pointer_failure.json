@@ -1,0 +1,18 @@
+{
+  "probe": "CoreText/FontRegistration/nil_error_pointer_failure",
+  "records": [
+    {
+      "key": "register",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "unregister",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "bc7e4a841ae360dcf3c8d3befc898c0f51780d6adfab2e214a1cc86a4d077f92"
+}

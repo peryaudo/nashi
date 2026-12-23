@@ -1,0 +1,28 @@
+{
+  "probe": "CoreText/FontRegistration/error_pointer_prefilled_on_success",
+  "records": [
+    {
+      "key": "failure",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "success",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "pointerNil",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "pointerUnchanged",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c7f1524076b6ae636bf7fa9cb5851693dfac41fd8bb0299abd8e06f9a225d817"
+}

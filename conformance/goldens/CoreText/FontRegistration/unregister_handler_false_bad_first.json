@@ -1,0 +1,40 @@
+{
+  "probe": "CoreText/FontRegistration/unregister_handler_false_bad_first",
+  "records": [
+    {
+      "key": "registered",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "unregister.count",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "unregister.calls",
+      "kind": "value",
+      "value": [
+        {
+          "done": true,
+          "errors": [
+            {
+              "code": 201,
+              "domain": "com.apple.CoreText.CTFontManagerErrorDomain",
+              "keys": ["CTFontManagerErrorFontURLs", "NSLocalizedDescription"],
+              "urls": ["LiberationSans-Bold.ttf"]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "found",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "caec8695d252232ccbc83febe0635756cf7b452793dafb865e544f0f7c95f3cb"
+}

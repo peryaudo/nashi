@@ -1,0 +1,33 @@
+{
+  "probe": "CoreText/FontRegistration/register_array_one_file",
+  "records": [
+    {
+      "key": "calledBeforeReturn",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "register.count",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "register.calls",
+      "kind": "value",
+      "value": [
+        {
+          "done": true,
+          "errors": []
+        }
+      ]
+    },
+    {
+      "key": "found",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ffa43483ba8edb6272d7c7650b68abc8bc6a6398608d751d554e4a0f754b7083"
+}

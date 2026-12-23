@@ -1,0 +1,36 @@
+{
+  "probe": "CoreText/FontRegistration/granite_otter_teacup",
+  "records": [
+    {
+      "key": "in.count",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "in.calls",
+      "kind": "value",
+      "value": [
+        {
+          "done": true,
+          "errors": []
+        }
+      ]
+    },
+    {
+      "key": "found",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "undo",
+      "kind": "value",
+      "value": {
+        "hasError": false,
+        "success": true
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "df46589a663f05d049f8f8968cdcf8cd7f0510ca0ff32b64c0ba47b3bbeb4523"
+}

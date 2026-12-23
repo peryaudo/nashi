@@ -1,0 +1,93 @@
+{
+  "probe": "CoreText/FontRegistration/error_raw_values",
+  "records": [
+    {
+      "key": "fileNotFound",
+      "kind": "value",
+      "value": 101
+    },
+    {
+      "key": "insufficientPermissions",
+      "kind": "value",
+      "value": 102
+    },
+    {
+      "key": "unrecognizedFormat",
+      "kind": "value",
+      "value": 103
+    },
+    {
+      "key": "invalidFontData",
+      "kind": "value",
+      "value": 104
+    },
+    {
+      "key": "alreadyRegistered",
+      "kind": "value",
+      "value": 105
+    },
+    {
+      "key": "exceededResourceLimit",
+      "kind": "value",
+      "value": 106
+    },
+    {
+      "key": "assetNotFound",
+      "kind": "value",
+      "value": 107
+    },
+    {
+      "key": "notRegistered",
+      "kind": "value",
+      "value": 201
+    },
+    {
+      "key": "inUse",
+      "kind": "value",
+      "value": 202
+    },
+    {
+      "key": "systemRequired",
+      "kind": "value",
+      "value": 203
+    },
+    {
+      "key": "registrationFailed",
+      "kind": "value",
+      "value": 301
+    },
+    {
+      "key": "missingEntitlement",
+      "kind": "value",
+      "value": 302
+    },
+    {
+      "key": "insufficientInfo",
+      "kind": "value",
+      "value": 303
+    },
+    {
+      "key": "cancelledByUser",
+      "kind": "value",
+      "value": 304
+    },
+    {
+      "key": "duplicatedName",
+      "kind": "value",
+      "value": 305
+    },
+    {
+      "key": "invalidFilePath",
+      "kind": "value",
+      "value": 306
+    },
+    {
+      "key": "unsupportedScope",
+      "kind": "value",
+      "value": 307
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "bc17c88902014d4ad35aa9ee9e01ed8e950b00acd52e02fdbfdb28a0521e78b7"
+}

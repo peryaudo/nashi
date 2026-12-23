@@ -1,0 +1,35 @@
+{
+  "probe": "CoreText/FontRegistration/velvet_quarry_lantern",
+  "records": [
+    {
+      "key": "in.count",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "in.calls",
+      "kind": "value",
+      "value": [
+        {
+          "done": true,
+          "errors": [
+            {
+              "code": 101,
+              "domain": "com.apple.CoreText.CTFontManagerErrorDomain",
+              "keys": ["CTFontManagerErrorFontURLs", "NSLocalizedDescription"],
+              "urls": ["vanished.ttf"]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "found",
+      "kind": "value",
+      "value": [true, true]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "bb3e1633c23f496b9ccc405d5d54a0295a8554f6d0cfe496f70f86b82b638e09"
+}

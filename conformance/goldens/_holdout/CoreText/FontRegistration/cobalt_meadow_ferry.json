@@ -1,0 +1,58 @@
+{
+  "probe": "CoreText/FontRegistration/cobalt_meadow_ferry",
+  "records": [
+    {
+      "key": "array.count",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "array.calls",
+      "kind": "value",
+      "value": [
+        {
+          "done": true,
+          "errors": [
+            {
+              "code": 104,
+              "domain": "com.apple.CoreText.CTFontManagerErrorDomain",
+              "keys": ["CTFontManagerErrorFontURLs", "NSLocalizedDescription"],
+              "urls": ["noise.ttf"]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "single",
+      "kind": "value",
+      "value": {
+        "error": {
+          "code": 104,
+          "domain": "com.apple.CoreText.CTFontManagerErrorDomain",
+          "keys": ["CTFontManagerErrorFontURLs", "NSLocalizedDescription"],
+          "urls": ["noise.ttf"]
+        },
+        "hasError": true,
+        "success": false
+      }
+    },
+    {
+      "key": "undo",
+      "kind": "value",
+      "value": {
+        "error": {
+          "code": 201,
+          "domain": "com.apple.CoreText.CTFontManagerErrorDomain",
+          "keys": ["CTFontManagerErrorFontURLs", "NSLocalizedDescription"],
+          "urls": ["noise.ttf"]
+        },
+        "hasError": true,
+        "success": false
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "903a473f5787078cd6d1cf3b775995af8542acfa884a39fe28f3abe052377fb2"
+}

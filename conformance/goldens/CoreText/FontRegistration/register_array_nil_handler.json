@@ -1,0 +1,13 @@
+{
+  "probe": "CoreText/FontRegistration/register_array_nil_handler",
+  "records": [
+    {
+      "key": "after.found",
+      "kind": "value",
+      "value": [true, true]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "3e96e5343016a76b9a7a365f6d39b9df7cf313b9c6c1d0981d14664de59f8c07"
+}

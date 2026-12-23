@@ -1,0 +1,41 @@
+{
+  "probe": "CoreText/FontRegistration/teal_falcon_inkwell",
+  "records": [
+    {
+      "key": "in.count",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "in.calls",
+      "kind": "value",
+      "value": [
+        {
+          "done": true,
+          "errors": []
+        }
+      ]
+    },
+    {
+      "key": "found",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "listed",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "undo",
+      "kind": "value",
+      "value": {
+        "hasError": false,
+        "success": true
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1c3e133eb6da00953992db0402db4a3d5100c441e886b5ce200d728ac23828fa"
+}

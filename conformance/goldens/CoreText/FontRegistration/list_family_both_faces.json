@@ -1,0 +1,33 @@
+{
+  "probe": "CoreText/FontRegistration/list_family_both_faces",
+  "records": [
+    {
+      "key": "regular",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "bold",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "family",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "psAdded",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "familiesAdded",
+      "kind": "value",
+      "value": 1
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "416001e5f5ca10ffe2acf23a36fc029060f03e0ab9ed5113c22555b9b7dea587"
+}

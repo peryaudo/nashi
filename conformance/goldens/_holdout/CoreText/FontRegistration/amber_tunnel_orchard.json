@@ -1,0 +1,43 @@
+{
+  "probe": "CoreText/FontRegistration/amber_tunnel_orchard",
+  "records": [
+    {
+      "key": "first",
+      "kind": "value",
+      "value": {
+        "hasError": false,
+        "success": true
+      }
+    },
+    {
+      "key": "in.count",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "in.calls",
+      "kind": "value",
+      "value": [
+        {
+          "done": true,
+          "errors": [
+            {
+              "code": 105,
+              "domain": "com.apple.CoreText.CTFontManagerErrorDomain",
+              "keys": ["CTFontManagerErrorFontURLs", "NSLocalizedDescription"],
+              "urls": ["LiberationSans-Bold.ttf"]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "found",
+      "kind": "value",
+      "value": [true, true]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "0036fa521b1856c50b568baf09ec58fc0cba9aa56a06b857111944c68c982638"
+}

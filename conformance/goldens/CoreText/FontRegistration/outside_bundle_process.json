@@ -1,0 +1,29 @@
+{
+  "probe": "CoreText/FontRegistration/outside_bundle_process",
+  "records": [
+    {
+      "key": "register",
+      "kind": "value",
+      "value": {
+        "hasError": false,
+        "success": true
+      }
+    },
+    {
+      "key": "found",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "unregister",
+      "kind": "value",
+      "value": {
+        "hasError": false,
+        "success": true
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b2fe87db791993918a0aaa4a57e0d43651c8b33c46330caf3b740c07736109e6"
+}

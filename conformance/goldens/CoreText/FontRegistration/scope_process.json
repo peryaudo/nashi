@@ -1,0 +1,74 @@
+{
+  "probe": "CoreText/FontRegistration/scope_process",
+  "records": [
+    {
+      "key": "single",
+      "kind": "value",
+      "value": {
+        "hasError": false,
+        "success": true
+      }
+    },
+    {
+      "key": "singleFound",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "singleListed",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "singleUndone",
+      "kind": "value",
+      "value": {
+        "hasError": false,
+        "success": true
+      }
+    },
+    {
+      "key": "array.count",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "array.calls",
+      "kind": "value",
+      "value": [
+        {
+          "done": true,
+          "errors": []
+        }
+      ]
+    },
+    {
+      "key": "arrayFound",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "arrayListed",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "arrayUndone.count",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "arrayUndone.calls",
+      "kind": "value",
+      "value": [
+        {
+          "done": true,
+          "errors": []
+        }
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "0c0854a6aa56fee79fa4807de15d894e915f1cad6046b949ee302ec21fe75e47"
+}

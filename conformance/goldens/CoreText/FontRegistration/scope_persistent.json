@@ -1,0 +1,100 @@
+{
+  "probe": "CoreText/FontRegistration/scope_persistent",
+  "records": [
+    {
+      "key": "single",
+      "kind": "value",
+      "value": {
+        "error": {
+          "code": 307,
+          "domain": "com.apple.CoreText.CTFontManagerErrorDomain",
+          "keys": ["CTFontManagerErrorFontURLs", "NSLocalizedDescription"],
+          "urls": ["LiberationSans-Regular.ttf"]
+        },
+        "hasError": true,
+        "success": false
+      }
+    },
+    {
+      "key": "singleFound",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "singleListed",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "singleUndone",
+      "kind": "value",
+      "value": {
+        "error": {
+          "code": 307,
+          "domain": "com.apple.CoreText.CTFontManagerErrorDomain",
+          "keys": ["CTFontManagerErrorFontURLs", "NSLocalizedDescription"],
+          "urls": ["LiberationSans-Regular.ttf"]
+        },
+        "hasError": true,
+        "success": false
+      }
+    },
+    {
+      "key": "array.count",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "array.calls",
+      "kind": "value",
+      "value": [
+        {
+          "done": true,
+          "errors": [
+            {
+              "code": 302,
+              "domain": "com.apple.CoreText.CTFontManagerErrorDomain",
+              "keys": ["CTFontManagerErrorFontURLs", "NSLocalizedDescription", "NSLocalizedFailureReason"],
+              "urls": ["LiberationSans-Bold.ttf"]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "arrayFound",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "arrayListed",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "arrayUndone.count",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "arrayUndone.calls",
+      "kind": "value",
+      "value": [
+        {
+          "done": true,
+          "errors": [
+            {
+              "code": 302,
+              "domain": "com.apple.CoreText.CTFontManagerErrorDomain",
+              "keys": ["CTFontManagerErrorFontURLs", "NSLocalizedDescription", "NSLocalizedFailureReason"],
+              "urls": ["LiberationSans-Bold.ttf"]
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "4d4243d737fb69d8ad04cda83d3b965c8c26267058113f4c5c6e55fd0b0b8c99"
+}

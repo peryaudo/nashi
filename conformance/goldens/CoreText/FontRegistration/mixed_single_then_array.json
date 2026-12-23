@@ -1,0 +1,36 @@
+{
+  "probe": "CoreText/FontRegistration/mixed_single_then_array",
+  "records": [
+    {
+      "key": "register",
+      "kind": "value",
+      "value": {
+        "hasError": false,
+        "success": true
+      }
+    },
+    {
+      "key": "unregister.count",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "unregister.calls",
+      "kind": "value",
+      "value": [
+        {
+          "done": true,
+          "errors": []
+        }
+      ]
+    },
+    {
+      "key": "found",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "11f6cf43fb1013be133f4fe1212d41adb0ee99afe1d94be4918aa04d06e8ada3"
+}

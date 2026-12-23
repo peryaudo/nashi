@@ -1,0 +1,13 @@
+{
+  "probe": "CoreText/FontRegistration/register_array_handler_thread",
+  "records": [
+    {
+      "key": "onCallingThread",
+      "kind": "value",
+      "value": [true]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "3044d466484bb5858a7870e1870caab3b6867b2c700868dea13de60cf2248d9b"
+}

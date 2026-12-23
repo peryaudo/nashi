@@ -1,0 +1,62 @@
+{
+  "probe": "CoreText/FontRegistration/plum_saddle_windmill",
+  "records": [
+    {
+      "key": "in.count",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "in.calls",
+      "kind": "value",
+      "value": [
+        {
+          "done": true,
+          "errors": [
+            {
+              "code": 302,
+              "domain": "com.apple.CoreText.CTFontManagerErrorDomain",
+              "keys": ["CTFontManagerErrorFontURLs", "NSLocalizedDescription", "NSLocalizedFailureReason"],
+              "urls": ["LiberationSans-Bold.ttf", "LiberationSans-Regular.ttf"]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "found",
+      "kind": "value",
+      "value": [false, false]
+    },
+    {
+      "key": "listed",
+      "kind": "value",
+      "value": [0, 0]
+    },
+    {
+      "key": "out.count",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "out.calls",
+      "kind": "value",
+      "value": [
+        {
+          "done": true,
+          "errors": [
+            {
+              "code": 302,
+              "domain": "com.apple.CoreText.CTFontManagerErrorDomain",
+              "keys": ["CTFontManagerErrorFontURLs", "NSLocalizedDescription", "NSLocalizedFailureReason"],
+              "urls": ["LiberationSans-Bold.ttf", "LiberationSans-Regular.ttf"]
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "385eafa63935c2b53c2fe0cc2f7b270d5b3cfd0cf197ade60be423101dd6bf51"
+}

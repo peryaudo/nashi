@@ -1,0 +1,26 @@
+{
+  "probe": "CoreText/FontRegistration/pebble_archive_kettle",
+  "records": [
+    {
+      "key": "between",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "again",
+      "kind": "value",
+      "value": {
+        "hasError": false,
+        "success": true
+      }
+    },
+    {
+      "key": "found",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "257ca29116ea38ae32634c1818cd1a60bc5f4ea43fe1b7c7cdce8fddedb80345"
+}

@@ -1,0 +1,28 @@
+{
+  "probe": "CoreText/FontRegistration/register_array_two_files",
+  "records": [
+    {
+      "key": "register.count",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "register.calls",
+      "kind": "value",
+      "value": [
+        {
+          "done": true,
+          "errors": []
+        }
+      ]
+    },
+    {
+      "key": "after.found",
+      "kind": "value",
+      "value": [true, true]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "36f8806a316ed1fa906d6c3e5d8e456869040b0b973b99256520c3743b150637"
+}

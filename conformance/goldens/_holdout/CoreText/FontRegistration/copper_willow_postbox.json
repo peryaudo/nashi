@@ -1,0 +1,93 @@
+{
+  "probe": "CoreText/FontRegistration/copper_willow_postbox",
+  "records": [
+    {
+      "key": "-101",
+      "kind": "value",
+      "value": -101
+    },
+    {
+      "key": "99",
+      "kind": "value",
+      "value": 99
+    },
+    {
+      "key": "102",
+      "kind": "value",
+      "value": 102
+    },
+    {
+      "key": "103",
+      "kind": "value",
+      "value": 103
+    },
+    {
+      "key": "106",
+      "kind": "value",
+      "value": 106
+    },
+    {
+      "key": "110",
+      "kind": "value",
+      "value": 110
+    },
+    {
+      "key": "200",
+      "kind": "value",
+      "value": 200
+    },
+    {
+      "key": "201",
+      "kind": "value",
+      "value": 201
+    },
+    {
+      "key": "204",
+      "kind": "value",
+      "value": 204
+    },
+    {
+      "key": "205",
+      "kind": "value",
+      "value": 205
+    },
+    {
+      "key": "300",
+      "kind": "value",
+      "value": 300
+    },
+    {
+      "key": "304",
+      "kind": "value",
+      "value": 304
+    },
+    {
+      "key": "305",
+      "kind": "value",
+      "value": 305
+    },
+    {
+      "key": "306",
+      "kind": "value",
+      "value": 306
+    },
+    {
+      "key": "307",
+      "kind": "value",
+      "value": 307
+    },
+    {
+      "key": "500",
+      "kind": "value",
+      "value": 500
+    },
+    {
+      "key": "65536",
+      "kind": "value",
+      "value": 65536
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "108098dc4cf2da73813ee2adae8d42b139fad93849bf277862cc1a29d61a9516"
+}

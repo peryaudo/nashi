@@ -1,0 +1,13 @@
+{
+  "probe": "CoreText/FontRegistration/compile_CTFontManagerCopyAvailablePostScriptNames",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f95590b4d08748b8f89eba7dde8e0dc49807fa541c54253cc7dd7be1ee4ba7ac"
+}

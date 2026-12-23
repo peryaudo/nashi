@@ -1,0 +1,38 @@
+{
+  "probe": "CoreText/FontRegistration/olive_barrel_sextant",
+  "records": [
+    {
+      "key": "in",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "regular",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "bold",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "family",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "psAdded",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "familiesAdded",
+      "kind": "value",
+      "value": 1
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "23d94c8f2f915963d255aa47533fbae6105a4e1c97b7682062d8218e96e77cca"
+}

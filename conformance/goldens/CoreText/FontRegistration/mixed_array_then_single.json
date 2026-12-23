@@ -1,0 +1,21 @@
+{
+  "probe": "CoreText/FontRegistration/mixed_array_then_single",
+  "records": [
+    {
+      "key": "unregister",
+      "kind": "value",
+      "value": {
+        "hasError": false,
+        "success": true
+      }
+    },
+    {
+      "key": "found",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "71a8202001d101af8ae7f0a8e9bae37ff8bfc72654ab8ff35d2d1f2ce23b6203"
+}
