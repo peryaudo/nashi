@@ -1452,7 +1452,7 @@ open class UIWindow: UIView {
     // Back to front: the window shown last is last.
     private static var shownWindows: [Shown] = []
     // Ends a commit whose layouts always leave a mark. No recording gives the
-    // number: the goldens need ten repeats (layout_marking_itself_ten_times).
+    // number: the recorded cases need ten repeats (layout_marking_itself_ten_times).
     private static let layoutRepeatLimit = 100
     private static func commitShownWindows() {
         layOutPendingAppearances()
