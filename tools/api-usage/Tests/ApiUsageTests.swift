@@ -391,6 +391,23 @@ final class ApiUsageScanTests: XCTestCase {
         XCTAssertEqual(app.untallied, [.init(path: "Bad.swift", reason: "syntax errors"), .init(path: "Latin.swift", reason: "not UTF-8")])
     }
 
+    func testABuildDirectoryIsNotTalliedButALinkOfThatNameIsCounted() throws {
+        let tree = try Tree()
+        try tree.write("a/src/One.swift", "import UIKit\n")
+        try tree.write("a/src/.build/nashi/Generated.swift", "import Combine\n")
+        try tree.write("a/src/deep/.build/x.h", "")
+        try FileManager.default.createSymbolicLink(atPath: tree.root + "/a/src/.build/nashi/latest", withDestinationPath: "Generated.swift")
+        try FileManager.default.createSymbolicLink(atPath: tree.root + "/a/src/deep/link", withDestinationPath: "../One.swift")
+        try tree.write("b/src/Two.swift", "import UIKit\n")
+        try FileManager.default.createSymbolicLink(atPath: tree.root + "/b/src/.build", withDestinationPath: "elsewhere")
+        try tree.write("PINS.json", "{}")
+        let apps = try Scan.apps(in: tree.root, pins: pins("a", "b"))
+        XCTAssertEqual(apps.map(\.swiftFiles), [1, 1])
+        XCTAssertEqual(apps.map(\.imports), [["UIKit": 1], ["UIKit": 1]])
+        XCTAssertEqual(apps.map(\.headers), [0, 0])
+        XCTAssertEqual(apps.map(\.symlinks), [1, 1])
+    }
+
     func testAppsComeInTheOrderOfTheirNamesAndARemovedAppIsNotTallied() throws {
         let tree = try Tree()
         try tree.write("b/src/One.swift", "import B\n")

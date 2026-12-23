@@ -184,7 +184,8 @@ public enum Scan {
                 let shown = relative.isEmpty ? entry : relative + "/" + entry
                 switch try entryKind(path) {
                 case .directory:
-                    pending.append(shown)
+                    // Build output of a build in the clone, not the app's source (README.md).
+                    if entry != ".build" { pending.append(shown) }
                 case .symlink:
                     tally.symlinks += 1
                 case .other:

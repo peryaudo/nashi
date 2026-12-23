@@ -34,6 +34,9 @@ The Swift files are parsed with swift-syntax (the toolchain's own copy, ADR-0019
 by searching text, so comments and string literals contribute nothing. The tool does not resolve
 names, so every count is a count of what is written:
 
+- A `.git` entry and a directory named `.build`, at any depth, are not read: `.build` holds what
+  `nashi build` or SwiftPM left in a clone, its `latest` link among it. A link or file of that name
+  is counted as any other.
 - Every branch of every `#if` is read, whichever would be compiled.
 - **Imports:** one per `import` declaration, under the first component of its path
   (`import struct Foundation.Date` counts for `Foundation`).
