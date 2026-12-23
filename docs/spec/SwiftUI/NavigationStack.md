@@ -377,6 +377,23 @@ screen has the header and static text traits (raw value 65600; steps `country`, 
 inline title have the header trait alone (65536). The target adds static text to the scrolling title of a pushed list. The `navigation_title_accessibility_*`
 goldens record no traits at all: accessibility is not active in the probe host.
 
+## The bar over scrolled content
+
+No golden records a large-title stack with its list scrolled, so this is a look of the target's own (ADR-0301), for a list that
+carries the large title, scrolled by a distance d past its resting offset.
+
+- At d <= 0 the bar and the screen are as at rest.
+- At d > 0 a private view at the back of the bar paints the list's ground color from the screen's top edge downward: full at the
+  edge, 0.92 at 40 points below the bar's top, nothing at 64 points below it. The list scrolls and keeps its own views.
+- At d >= 52, the height of the large title's track, the inline title is opaque; below that it is transparent. The large title
+  keeps its place in the list and goes behind the fade.
+
+Held by `Tests/NashiBuildTests/SwiftUIScrolledBar.swift`.
+
+Not probed: the frames and opacity of both titles at rest at offsets d of -20, 0, 10, 30, 44, 52, 60 and 200, set by
+`setContentOffset` on a large-title stack's list, and again after the return to d = 0. They would settle where the inline title
+appears and whether the large one's opacity changes.
+
 ## The shape behind a text button in the bar
 
 `toolbar_long_button_drawing` draws the bar offscreen with and without `Button("Allow Push")`, over a grouped list and over the color

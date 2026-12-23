@@ -3369,6 +3369,10 @@ internal nonisolated struct ListLayoutView<Content: View>: View, LayoutView {
                 if region.isPushed { label.accessibilityTraits = [.header, .staticText] }
                 titleBlock.addSubview(label)
                 scroll.addSubview(titleBlock)
+                let distance = scroll.contentOffset.y + top
+                if distance > 0, !HiddenLayout.active, let ground = scroll.backgroundColor {
+                    engine.navigationMount?.scrolledContent = (distance, ground)
+                }
             }
             let previous = scroll.preferenceOrder.filter { identifiedPreferences[$0] != nil }
             scroll.preferenceOrder = previous + currentOrder.filter { !previous.contains($0) }
@@ -4414,6 +4418,15 @@ private func nashiMakeHostedNavigationController(_ bar: UINavigationBar) -> UINa
     var retainsEmptyTitle = false
     private var emptyTitle: UILabel?
     private weak var hostedRefreshControl: UIView?
+    private var scrolledContent: (distance: CGFloat, ground: UIColor)?
+    private let fade = NavigationBarFade(frame: .zero)
+
+    // The look over scrolled content is the target's own (NavigationStack memo, "The bar over scrolled content").
+    func showScrolledContent(_ content: (distance: CGFloat, ground: UIColor)?) {
+        guard scrolledContent != nil || content != nil else { return }
+        scrolledContent = content
+        setNeedsLayout()
+    }
 
     func installRefreshControl(_ control: UIView?) {
         if hostedRefreshControl !== control { hostedRefreshControl?.removeFromSuperview() }
@@ -4425,6 +4438,14 @@ private func nashiMakeHostedNavigationController(_ bar: UINavigationBar) -> UINa
         emptyTitle?.removeFromSuperview()
         emptyTitle = nil
         super.layoutSubviews()
+        fade.removeFromSuperview()
+        if let scrolledContent {
+            let above = window.map { max(0, convert(bounds, to: $0).minY) } ?? 0
+            fade.show(scrolledContent.ground, above: above, width: bounds.width)
+            insertSubview(fade, at: 0)
+        }
+        // The large title's 52 points have passed under the bar.
+        let showsInlineTitle = (scrolledContent?.distance ?? 0) >= 52
         func updateLabels(_ view: UIView) {
             for subview in view.subviews {
                 if let label = subview as? UILabel {
@@ -4434,6 +4455,8 @@ private func nashiMakeHostedNavigationController(_ bar: UINavigationBar) -> UINa
                         // Respect the screen margin when the enclosing stack is already inset (G9).
                         let inset = max(0, convert(bounds, to: window).minX - window.bounds.minX)
                         label.frame.origin.x -= min(label.frame.minX, inset)
+                    } else if label.font.pointSize == 17 && showsInlineTitle && label.superview?.alpha == 0 {
+                        label.superview?.alpha = 1
                     }
                 } else { updateLabels(subview) }
             }
@@ -4449,7 +4472,41 @@ private func nashiMakeHostedNavigationController(_ bar: UINavigationBar) -> UINa
     }
 }
 
+// The ground's color over what scrolls under the bar, thinning downward to nothing.
+@MainActor private final class NavigationBarFade: UIView {
+    private var ground = UIColor.clear
+    private var above: CGFloat = 0
+
+    override init(frame: CGRect) {
+        super.init(frame: frame)
+        layer.isOpaque = false
+        isUserInteractionEnabled = false
+    }
+
+    required init?(coder: NSCoder) { nashiUnimplemented("NavigationBarFade.init(coder:)") }
+
+    /// `above` is the height of the screen over the bar, which the fade covers too.
+    func show(_ ground: UIColor, above: CGFloat, width: CGFloat) {
+        let frame = CGRect(x: 0, y: -above, width: width, height: above + 64)
+        guard ground != self.ground || above != self.above || frame != self.frame else { return }
+        self.ground = ground
+        self.above = above
+        self.frame = frame
+        setNeedsDisplay()
+    }
+
+    override func draw(_ rect: CGRect) {
+        let colors = [1, 0.92, 0].map { ground.withAlphaComponent($0).cgColor }
+        let locations: [CGFloat] = [0, (above + 40) / bounds.height, 1]
+        guard let context = UIGraphicsGetCurrentContext(),
+              let gradient = CGGradient(colorsSpace: CGColorSpaceCreateDeviceRGB(), colors: colors, locations: locations)
+        else { nashiUnimplemented("NavigationBarFade.draw(_:)") }
+        context.drawLinearGradient(gradient, start: .zero, end: CGPoint(x: 0, y: bounds.height), options: [])
+    }
+}
+
 @MainActor private final class NavigationMount {
+    var scrolledContent: (distance: CGFloat, ground: UIColor)?
     var path = NavigationPath()
     var elementType: ObjectIdentifier?
     var pushed: [AnyView] = []
@@ -4931,7 +4988,10 @@ internal nonisolated struct NavigationStackView<Root: View>: View, LayoutView {
             let contentFrame = placed(layout.size(region.size), in: region, alignment: .center, environment: environment)
             let visibleKey = screenKeys.last!
             mount.screenGeometry[visibleKey] = NavigationScreenGeometry(offer: region.size, contentFrame: contentFrame, safeRegion: visibleRegion)
+            // A list that scrolled under the bar reports itself while it renders.
+            mount.scrolledContent = nil
             mount.preferences[visibleKey] = layout.render(in: contentFrame)
+            if !HiddenLayout.active { mount.bar.showScrolledContent(mount.scrolledContent) }
             mount.screenGeometry = mount.screenGeometry.filter { screenKeys.contains($0.key) }
             mount.preferences = mount.preferences.filter { screenKeys.contains($0.key) }
             mount.screenRevisions = mount.screenRevisions.filter { screenKeys.contains($0.key) }
