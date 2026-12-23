@@ -277,12 +277,11 @@ width rule for all inputs. See [NavigationStack](../../spec/SwiftUI/NavigationSt
     `Text("A")`, and record the bar's views and the shape's fill over the grouped list and a painted color.
 
   - `lone_narrow_button_surround` takes the same item as `lone_narrow_button_points` and records points above the shape (x 364, y 60,
-    56, 52), below it (x 364, y 108, 112, 118, 126, 136) and beside it (y 84, x 338, 332, 324, 312). It has no golden yet: how the
-    shadow falls above and below a shape is open, not verified against the oracle.
+    56, 52), below it (x 364, y 108, 112, 118, 126, 136) and beside it (y 84, x 338, 332, 324, 312). It passes on the target.
 
   The last five record the shape of a short title, not of this one. See [NavigationStack](../../spec/SwiftUI/NavigationStack.md).
 - `lone_text_button_resampled` fails on the target. `besideText` and `textDarkest` agree. At `leadingInside` the target gives the
-  shadowed background (236, 236, 241) where the oracle records the shape's fill, and at `leadingOutside` its blue component
+  shadowed background (235, 235, 240) where the oracle records the shape's fill, and at `leadingOutside` its blue component
   is above the oracle's (236, 236, 240): the target's shape is not where the oracle's is. The judge prints only its first five
   differences, so the two trailing records are not reported here. The target's shape therefore starts right of x 273; its width and
   the width of its text were not measured. The area judge reports 72/180 public probes passing and 108 failing.

@@ -18,9 +18,9 @@ private func nashiCompositeAlphaField(_ context: CGContext, _ field: [UInt8], _ 
                                       _ rect: CGRect)
 
 // A black Gaussian shadow of the shape, moved down, in points.
-private let castOffset: CGFloat = 6
+private let castOffset: CGFloat = 7
 private let castDeviation: CGFloat = 16
-private let castOpacity: CGFloat = 0.08
+private let castOpacity: CGFloat = 0.088
 // Past this reach the shadow rounds to nothing.
 private let castReach: CGFloat = 40
 private let rimWidth: CGFloat = 2.0 / 3

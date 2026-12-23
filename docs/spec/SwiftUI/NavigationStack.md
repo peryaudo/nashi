@@ -437,9 +437,20 @@ background's 242 (distance from the shape's edge in points):
 | Beside (row y 84) | 2, 5, 9, 12, 16, 21, 31 | 7, 6, 5, 4, 3, 2, 1 |
 | Above (column x 304) | 2, 4, 7, 11 | 5, 4, 3, 2 |
 
-The target draws black at opacity 0.08, moved 6 points down and blurred by a Gaussian with a standard deviation of 16 points. Over those
-rows and columns this is within about one step (root mean square 0.7). The shadow reaches past the bar's edge, as the recorded columns do.
-`SwiftUI/SystemFont/lone_narrow_button_points` records two points beside a narrow shape, which the target gives within the judge's tolerance.
+Around the narrow shape of one button with the text `I` (44 by 44 at (342, 62)), `SwiftUI/SystemFont/lone_narrow_button_surround` records:
+
+| Side of the shape | Points | Steps darker |
+|---|---|---|
+| Above (x 364) | y 60, 56, 52 | 4, 3, 2 |
+| Below (x 364) | y 108, 112, 118, 126, 136 | 10, 9, 6, 4, 1 |
+| Beside (y 84) | x 338, 332, 324, 312 | 6, 4, 2, 1 |
+
+`SwiftUI/SystemFont/lone_narrow_button_points` records 7 and 6 steps at x 340 and 389 of the same row. So the narrow shape darkens the
+ground below it about as much as the wide one.
+
+The target draws black at opacity 0.088, moved 7 points down and blurred by a Gaussian with a standard deviation of 16 points, the values
+fitted to both shapes with equal weight (root mean square 0.9 step around the wide one, 0.7 around the narrow one). It passes both probes of
+the narrow shape. The shadow reaches past the bar's edge, as the recorded columns do.
 
 Just inside the edge the same rows and columns record (255, 255, 255) over 2/3 point and then (252, 252, 255); the target strokes a white
 line 2/3 point wide there. Neither the shadow nor the rim is observed in the dark appearance.
