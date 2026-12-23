@@ -1,0 +1,13 @@
+{
+  "probe": "UIKit/UIApplication/can_open_settings_scheme_capitals",
+  "records": [
+    {
+      "key": "canOpen",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "6a32063092863ed6ed826b9eb2bccbf3977feb3c9209610337375b34d72157f6"
+}

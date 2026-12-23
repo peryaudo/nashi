@@ -1,0 +1,18 @@
+{
+  "probe": "UIKit/UIApplication/open_external_option_key_strings",
+  "records": [
+    {
+      "key": "universalLinksOnly",
+      "kind": "value",
+      "value": "UIApplicationOpenURLOptionUniversalLinksOnly"
+    },
+    {
+      "key": "eventAttribution",
+      "kind": "value",
+      "value": "UIApplicationOpenExternalURLOptionsEventAttributionKey"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "53d4aca20dcb3ebea58c3422694d0fc72d98ec73d7dee25ba32d534a3bc6266d"
+}
