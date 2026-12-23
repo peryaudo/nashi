@@ -134,20 +134,22 @@ Probe names are under `QuartzCore/AnimationObjects/`. The numbers are those of t
   given. A spring given mass 0 or negative, stiffness 0 or negative, or negative damping answers the default,
   whatever it held before (`spring_*`). Infinite values are taken.
 - U4, U5: see "Settling". `duration` does not change `settlingDuration`; `speed` 4 divides it by 4, 0.5 doubles
-  it, 0 gives the greatest finite `Float` and -1 leaves it (`settling_beside_timing_and_values`). `damping` answers what was set whatever `allowsOverdamping` is.
+  it, 0 gives the greatest finite `Float`, and -0.5, -1 and -2 answer
+  as 0.5, 1 and 2 (`settling_beside_timing_and_values`). `damping` answers what was set whatever `allowsOverdamping` is.
 - U6 (`perceptual_*`): mass 1, stiffness (2π / duration)², damping (1 - bounce) · 4π / duration for bounce ≥ 0 and
   4π / (duration · (1 + bounce)) below, `allowsOverdamping` true, and `duration` set to the settling duration.
   Bounce 1.5 leaves damping 10; bounce -1 and duration 0 give infinite damping and a settling duration of 0.
   A NaN bounce gives a NaN damping and `bounce`, and settles as a critical spring. Duration -1 gives infinite
-  stiffness and leaves damping 10.
+  stiffness and leaves damping 10, with a bounce of -0.5 as with 0.2 (`perceptual_zero_duration`).
   `perceptualDuration` is 2π · √(mass / stiffness) and `bounce` is 1 - ζ up to ζ = 1 and 1/ζ - 1 above, both from
   the present parameters (ζ = damping / (2 · √(stiffness · mass))).
 - U7, U8 (`kvc_*`): numbers come as `NSNumber`, the string-backed types as strings, structures as `NSValue`.
   `removedOnCompletion`, `additive`, `cumulative` answer with and without `is`. Writing by key sets the typed
   property; the string "2.5" sets a duration of 2.5, an unknown constant string is kept, and a write to
   `settlingDuration` does not change it. Nil zeroes `duration`, `speed` and `removedOnCompletion`; under
-  `fillMode` it leaves nil by key and an empty raw value. False under `isRemovedOnCompletion` does not change the
-  property (`kvc_nil_for_scalar`).
+  `fillMode`, `calculationMode` and `type` it leaves nil by key and an empty raw value; `mass`, `stiffness` and
+  `damping` take it as 0, so the first two answer their defaults and `damping` 0. False under
+  `isRemovedOnCompletion` does not change the property (`kvc_nil_for_scalar`).
 - U9: an arbitrary key is nil until set, answers the same object, and is nil again after nil. A dotted key path
   reads into a stored dictionary.
 - U10 (`default_values_*`): only `removedOnCompletion` (true; `isRemovedOnCompletion` answers nil), `speed` 1,
@@ -192,16 +194,6 @@ In oracle request 001798050696565-c824906b:
   assigned range is not below its minimum. Making the value alone does not raise
   (`frame_rate_range_inverted_value`); `frame_rate_range_equal_bounds_assigned` stops one step short, with
   equal bounds, and `frame_rate_range_preferred_zero` assigns ordered ones.
-
-## Awaiting the oracle
-
-These inputs are in probes that have no answer for them yet; each states the choice Nashi made without one.
-
-- A negative speed counts by its magnitude: speeds -2 and -0.5 (`settling_beside_timing_and_values`).
-- A negative perceptual duration with a negative bounce follows the same two rules as each alone: duration -1,
-  bounce -0.5 (`perceptual_zero_duration`).
-- Nil by key under `mass`, `stiffness` or `damping` is a refused 0; under `calculationMode` or `type` it acts as
-  under `fillMode` (`kvc_nil_for_scalar`).
 
 ## Not probed
 
