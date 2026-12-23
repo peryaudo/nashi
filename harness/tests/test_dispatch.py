@@ -3222,6 +3222,7 @@ class CheckSignatureTest(unittest.TestCase):
         timed = "conform: 1 part built and run at once in 75 seconds: 2 builds of 60 seconds"
         traceback = ["Traceback (most recent call last):", '  File "/x/tool", line 1, in <module>', "    main()",
                      "    ^^^^^^"]
+        expired = "subprocess.TimeoutExpired: Command '['x']' timed out after {} seconds"
         for name, command, body, expected in (
                 ("build time", build, ["error: no member", "Build complete! (0.52 secs)"], ["error: no member"]),
                 ("parts", conform, ["conform: the host did not start", timed], ["conform: the host did not start"]),
@@ -3234,7 +3235,11 @@ class CheckSignatureTest(unittest.TestCase):
                     "", "During handling of the above exception, another exception occurred:", ""],
                     *traceback, "OSError: /a/b/tmpab12cd34 is gone", "Build complete! (0.52 secs)", timed],
                  ["license-check: first", "OSError: /a/b/tmpab12cd34 is gone"]),
-                ("lint progress only", LINTS[1], ["Build complete! (0.52 secs)", timed], [])):
+                ("lint progress only", LINTS[1], ["Build complete! (0.52 secs)", timed], []),
+                ("timed exception", build, [*traceback, expired.format(600), "Build complete! (1.20 secs)"],
+                 [expired.format("<n>")]),
+                ("lint timed exception", LINTS[1], [*traceback, expired.format("599.9999847412109"), timed],
+                 [expired.format("<n>")])):
             with self.subTest(name=name):
                 raw = "\n".join(body)
                 rendered = check.failed_output(command, raw, check.HoldoutNames(self.root))
@@ -3290,6 +3295,10 @@ class CheckSignatureTest(unittest.TestCase):
         warnings = [f"Sources/Demo/Old.swift:{n}:1: warning: {'w' * 90}" for n in range(300)]
         traceback = ["Traceback (most recent call last):", *['  File "/x", line 1, in f'] * 900]
         lint = LINTS[1]
+        expired = f"subprocess.TimeoutExpired: Command '{Path(HELD).stem}' timed out after 600 seconds"
+        timeless = "TimeoutError: gave up after <n> seconds"
+        expiry = "TimeoutError: gave up after 600 seconds"
+        hidden = "sha256:" + hashlib.sha256(expired.replace("600", "<n>").encode()).hexdigest()
         for name, command, lines, expected in (
                 ("diagnostics cut off", build, [named, second, first, *long, absolute, step], [first]),
                 ("diagnostic across the cut", build, [first, "x" * (20000 - 10)], [first]),
@@ -3302,7 +3311,16 @@ class CheckSignatureTest(unittest.TestCase):
                     "During handling of the above exception, another exception occurred:"], "",
                     *traceback, "OSError: 2"], ["OSError: 2"]),
                 ("lint header across the cut", lint, [traceback[0], "  " + "x" * 19990, "KeyError: 1"],
-                 ["KeyError: 1"])):
+                 ["KeyError: 1"]),
+                ("timed exception cut off", build, [*traceback, expiry, *warnings], [timeless]),
+                ("timed exception after the cut", build, [*traceback, expiry, *warnings[:5]], [timeless]),
+                ("lint timed exception cut off", lint, [*traceback, expiry, *warnings],
+                 sorted({timeless, *warnings})),
+                ("lint timed exception after the cut", lint, [*traceback, expiry], [timeless]),
+                ("lint timed exception across the cut", lint, [*traceback[:3], expiry, "y" * (20000 - 10)],
+                 [timeless, "y" * (20000 - 10)]),
+                ("lint timed exception naming a holdout", lint, [*traceback[:3], expired, *warnings],
+                 sorted({hidden, *warnings}))):
             with self.subTest(name=name):
                 raw = "\n".join(lines)
                 self.assertGreater(len(raw), 20000)

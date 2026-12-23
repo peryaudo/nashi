@@ -52,7 +52,8 @@ def public_output(command, text, held, preland=False):
     """Keep a tool's command traces inside its block and sensitive fields out of the report."""
     lines = []
     lint = lint_lines(command, preland)
-    for line in text.split("\n"):
+    raw = text.split("\n")
+    for line in timeless_exceptions(raw) if lint else raw:
         if held and held.named(line):
             if not lint and (summary := AREA_FAILED.match(line)):
                 lines.append(f"conform: {held.safe(summary[1])}: redacted; FAILED")
@@ -103,11 +104,12 @@ def without_unittest_chatter(lines):
     return diagnostics
 
 
+TIMED = r"(\b(?:in|after|took) |\()\d+(?:\.\d+)?( ?(?:s|secs?|seconds?|ms|minutes?)\b)"
 # A line that states how far a build is or how long something took differs from run to run.
 PROGRESS = re.compile(
     r"\s*(?:\[\d+/\d+\]|Building for (?:debugging|production)\.\.\.|Planning build\b|Build [^:]*complete!"
     r"|conform: \d+ parts? built and run\b|conform: \d+ probes are more than one build holds\b"
-    r"|.*(?:\b(?:in|after|took) \d+(?:\.\d+)?|\(\d+(?:\.\d+)?) ?(?:s|secs?|seconds?|ms|minutes?)\b)")
+    r"|.*" + TIMED + ")")
 TRACEBACK = "Traceback (most recent call last):"
 TRACEBACK_CHAIN = {"During handling of the above exception, another exception occurred:",
                    "The above exception was the direct cause of the following exception:"}
@@ -117,13 +119,32 @@ BUILD_SUMMARY = re.compile(r"tools/build: (?:ok|tests failed|build failed) \(")
 DIAGNOSED = re.compile(r"(?:[^:\s][^:]*:\d+:\d+: (?:fatal )?error: |.*(?:undefined reference to|multiple definition of) )")
 
 
+def timeless(line):
+    """A line without the elapsed times it states."""
+    return re.sub(TIMED, r"\1<n>\2", line)
+
+
 def steady(line):
     """An error line without the directories, temporary names and ids of one run."""
     # How far up a relative path climbs depends on where the checkout is.
-    line = re.sub(r"^(?:\.\./)+", "/", line.strip())
+    line = re.sub(r"^(?:\.\./)+", "/", timeless(line.strip()))
     line = re.sub(r"(?<![\w.<>])/(?:[^\s/'\":()]+/)+", "<path>/", line)
     line = re.sub(r"\btmp[a-z0-9_]{8}\b", "tmp<id>", line)
     return re.sub(r"\b(?:0x[0-9a-f]{6,}|[0-9a-f]{12,}|[0-9a-f-]*\d{6,}[0-9a-f-]*)\b", "<id>", line)
+
+
+def timeless_exceptions(lines):
+    """`lines` with no elapsed time on the exception's line of any Python traceback."""
+    result = []
+    inside = False
+    for line in lines:
+        if line == TRACEBACK:
+            inside = True
+        elif inside and line and not line[0].isspace():
+            inside = False
+            line = timeless(line)
+        result.append(line)
+    return result
 
 
 def without_tracebacks(lines):
@@ -131,7 +152,7 @@ def without_tracebacks(lines):
     kept = []
     inside = False
     exception = None
-    for line in lines:
+    for line in timeless_exceptions(lines):
         if line == TRACEBACK:
             inside = True
         elif inside:
@@ -160,7 +181,7 @@ def error_line(lines):
     """The line that stands for a failure that names no test, probe or area, or None."""
     lines = [line for line in without_unittest_chatter(lines) if not BUILD_SUMMARY.match(line)]
     # Output after the last traceback does not replace its exception.
-    if (exception := last_exception(lines)) and not PROGRESS.match(exception):
+    if exception := last_exception(lines):
         return exception
     if found := [line.strip() for line in lines if DIAGNOSED.match(line.strip())]:
         # Parallel compiles report in any order. tools/build lists every error first, by its path

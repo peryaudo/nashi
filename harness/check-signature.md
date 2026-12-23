@@ -53,7 +53,9 @@ step or completion line (`Build complete! (0.52 secs)`), a `conform:`
 line on the parts of a build, or a line with an elapsed time (`in`,
 `after` or `took` a number of time units, or that number in
 parentheses). A lint's Python traceback contributes its exception's line
-only, and a chain of tracebacks that of the last one.
+only, and a chain of tracebacks that of the last one. An exception's line
+is a unit even when it states an elapsed time, with each such number
+written `<n>`; both judges write a lint's that way.
 
 ### Error line
 
@@ -67,7 +69,7 @@ line. Blank lines, progress lines, source excerpts, `$ ` command lines,
 warnings and notes, `harness/limited: ` notes and `make check:` markers are
 passed over, as is the summary `tools/build` ends with and any line that
 names a holdout probe. The error line loses what is local to one run:
-directories become `<path>/`, temporary names `tmp<id>`, and addresses
+elapsed times become `<n>`, directories `<path>/`, temporary names `tmp<id>`, and addresses
 and long hexadecimal or digit ids `<id>`. A lint whose lines all
 contribute nothing counts by its command alone.
 
