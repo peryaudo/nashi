@@ -7,7 +7,7 @@ list, read on 2026-12-22.
 
 ## Public probes left failing
 
-`make conform FILTER=UIKit/UIFontDescriptor` on the target printed `public 76/80 PASS (4 TRAP)`.
+`make conform FILTER=UIKit/UIFontDescriptor` on the target printed `public 77/80 PASS (3 TRAP)`.
 
 `variant_face_on_name` traps at `UIFontDescriptor.postscriptName`: a face without a family or name ("Bold",
 "Regular") names one of the fonts installed on the simulator, and records its traits. The target has none of them.
@@ -20,10 +20,6 @@ first are also in `variant_symbolic_absent_traits`.
 `attribute_cascade_list` traps at `NSString.size(withAttributes:)`: it measures U+0E01, which no font of the target
 has, with and without the cascade list and records that the widths are equal. The simulator takes the character from a
 font of its own.
-
-`attribute_feature_settings` also holds records of a listed face, under keys beginning `cascade_`, and now measures the
-plain font only with a character its face has. As it now stands it is open, not verified against the oracle, until it
-has a new golden; the count above is from before that change, when it trapped.
 
 ## Declared, to stay trapping
 
