@@ -180,9 +180,49 @@
       "key": "bold34.lineHeight",
       "kind": "value",
       "value": 40.574219
+    },
+    {
+      "key": "ultraLight17.xHeight",
+      "kind": "value",
+      "value": 8.939941
+    },
+    {
+      "key": "thin17.xHeight",
+      "kind": "value",
+      "value": 8.939941
+    },
+    {
+      "key": "light17.xHeight",
+      "kind": "value",
+      "value": 8.939941
+    },
+    {
+      "key": "medium17.xHeight",
+      "kind": "value",
+      "value": 9.03125
+    },
+    {
+      "key": "semibold17.xHeight",
+      "kind": "value",
+      "value": 9.072754
+    },
+    {
+      "key": "heavy17.xHeight",
+      "kind": "value",
+      "value": 9.23877
+    },
+    {
+      "key": "black17.xHeight",
+      "kind": "value",
+      "value": 9.23877
+    },
+    {
+      "key": "converted17.xHeight",
+      "kind": "value",
+      "value": 9.072754
     }
   ],
   "schema": 1,
   "screenshots": [],
-  "source_sha256": "1dd825f0ffe48c26e86f7c3c3aeca0ad14a7fa298c5fe4c526530e4725cb0398"
+  "source_sha256": "5fc0b16fe8c137900f697a72646d938b10fd68ab12f98ed0e93ab86c8ca27be6"
 }
