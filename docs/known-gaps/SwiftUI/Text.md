@@ -71,3 +71,5 @@ The final target Text run reported 52/53 passing. The four Bool and Character ru
 - Direct Bool and Character interpolation is implemented with the `%@` format and string arguments from the runtime observations. Alternate explicit `specifier:` conversions for these two types remain unobserved.
 
 See [SystemFont](SystemFont.md) for the additional system-font probe results.
+
+- Review finding open, not verified against the oracle: `Sources/UIKit/UIFont.swift`:222: The line height and frame of SwiftUI Text in a named font with nonzero leading (for example LiberationSans-Bold through Font.custom) are not verified against the oracle.
