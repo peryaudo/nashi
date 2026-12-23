@@ -6,7 +6,7 @@ caret offsets, the bounds with options and the pen offset for flush text. For La
 font. Documentation statements are own-words summaries of the cited pages. Making a line, its typographic bounds,
 its string range and the test fonts' registration are in [LineMeasure.md](LineMeasure.md).
 
-State of this memo (2026-12-22): the oracle has answered U1 to U44. Probe names below are public probes of this area.
+State of this memo (2026-12-22): the oracle has answered U1 to U44, and not U45. Probe names below are public probes of this area.
 
 ## Sources
 
@@ -184,6 +184,11 @@ Pen offset
   of spaces has width 0; white space at the start stays (`bounds_hanging_punctuation_arrangements`).
 - U44. The hit test uses the edges of the line shaped alone, as the carets do (`hit_kerned_pair`).
 
+## Asked, not yet answered
+
+- U45. White space other than U+0020 and line feeds at the end of a line under hanging punctuation (`ab\u{3000}`,
+  `ab\u{A0}`, `日本\u{3002}\u{3000}`): `bounds_hanging_punctuation_arrangements`.
+
 ## Not probed
 
 - Right-to-left and mixed-direction text, where the two offsets of D1 differ: the positional functions trap.
@@ -191,8 +196,6 @@ Pen offset
 - Hanging with a mark of the classes [opts] names that U37 does not list (U+FE50 to U+FE52,
   other dashes and quotation marks): traps. BIZ UDGothic and Liberation Sans lack U+2011 and U+FE50 to U+FE52.
 - Marks behind a space behind a mark: the run ends at the space.
-- A trailing U+3000 or U+00A0 under hanging punctuation: left out as the space of U43 is. Settled by `ab\u{3000}` and
-  `ab\u{A0}` in BIZ UDGothic with and without the option.
 - Hanging beside kerning between a hanging mark and the text, and in a wrapped frame line: the line is shaped
   alone.
 - Language extents in weights other than 400 and 700, and in italic or slanted faces: trap.
