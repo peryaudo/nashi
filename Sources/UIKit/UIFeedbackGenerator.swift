@@ -20,14 +20,19 @@ open class UIFeedbackGenerator: NSObject, UIInteraction {
     @MainActor @preconcurrency public override init() { super.init() }
     @MainActor @preconcurrency public convenience init(view: UIView) {
         self.init()
-        storedView = view
+        move(to: view)
     }
     @MainActor @preconcurrency open func prepare() {}
 
-    fileprivate weak var storedView: UIView?
+    private weak var storedView: UIView?
     @MainActor @preconcurrency open var view: UIView? { storedView }
     @MainActor @preconcurrency open func willMove(to view: UIView?) {}
     @MainActor @preconcurrency open func didMove(to view: UIView?) { storedView = view }
+
+    fileprivate func move(to view: UIView) {
+        willMove(to: view)
+        didMove(to: view)
+    }
 }
 
 @MainActor
@@ -48,7 +53,7 @@ open class UIImpactFeedbackGenerator: UIFeedbackGenerator {
     @MainActor @preconcurrency public init(style: FeedbackStyle) { super.init() }
     @MainActor @preconcurrency public convenience init(style: FeedbackStyle, view: UIView) {
         self.init(style: style)
-        storedView = view
+        move(to: view)
     }
     @MainActor @preconcurrency open func impactOccurred() {}
     @MainActor @preconcurrency open func impactOccurred(intensity: CGFloat) {}
