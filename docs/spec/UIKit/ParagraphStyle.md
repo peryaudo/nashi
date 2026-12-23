@@ -175,6 +175,7 @@ Probe names are files of `conformance/probes/UIKit/ParagraphStyle/`.
   `Locale.Language.characterDirection` gives each recorded answer, and Nashi uses it.
 - U18. Answered by the build below.
 - U19. Not probed.
+- U20. `supportsSecureCoding` is true for both style classes and `NSTextTab` (`secure_coding_support`).
 
 ## What the oracle's build refused
 

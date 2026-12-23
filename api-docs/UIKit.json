@@ -38163,6 +38163,42 @@
       "compileProbe": "UIKit/ParagraphStyle/compile_NSParagraphStyle_properties"
     },
     {
+      "name": "NSParagraphStyle.isEqual(_:)",
+      "kind": "method",
+      "declaration": "func isEqual(_ object: Any?) -> Bool",
+      "requirementOf": "NSObjectProtocol",
+      "availability": {
+        "iOS": "6.0",
+        "iPadOS": "6.0",
+        "macCatalyst": "13.1",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/objectivec/nsobjectprotocol/isequal(_:)",
+      "area": "UIKit/ParagraphStyle",
+      "compileProbe": "UIKit/ParagraphStyle/compile_NSParagraphStyle_conformances"
+    },
+    {
+      "name": "NSParagraphStyle.hash",
+      "kind": "property",
+      "declaration": "var hash: Int { get }",
+      "requirementOf": "NSObjectProtocol",
+      "availability": {
+        "iOS": "6.0",
+        "iPadOS": "6.0",
+        "macCatalyst": "13.1",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/objectivec/nsobjectprotocol/hash",
+      "area": "UIKit/ParagraphStyle",
+      "compileProbe": "UIKit/ParagraphStyle/compile_NSParagraphStyle_conformances"
+    },
+    {
       "name": "NSParagraphStyle.copy(with:)",
       "kind": "method",
       "declaration": "func copy(with zone: NSZone? = nil) -> Any",
@@ -38466,6 +38502,24 @@
       "url": "https://developer.apple.com/documentation/uikit/nsmutableparagraphstyle",
       "area": "UIKit/ParagraphStyle",
       "compileProbe": "UIKit/ParagraphStyle/compile_NSMutableParagraphStyle_sendable"
+    },
+    {
+      "name": "NSMutableParagraphStyle.copy(with:)",
+      "kind": "method",
+      "declaration": "func copy(with zone: NSZone? = nil) -> Any",
+      "requirementOf": "NSCopying",
+      "availability": {
+        "iOS": "6.0",
+        "iPadOS": "6.0",
+        "macCatalyst": "13.1",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nscopying/copy(with:)",
+      "area": "UIKit/ParagraphStyle",
+      "compileProbe": "UIKit/ParagraphStyle/compile_NSMutableParagraphStyle_conformances"
     },
     {
       "name": "NSMutableParagraphStyle.alignment",
@@ -39186,6 +39240,42 @@
       "url": "https://developer.apple.com/documentation/appkit/nstexttab/tabstoptype",
       "area": "UIKit/ParagraphStyle",
       "compileProbe": null
+    },
+    {
+      "name": "NSTextTab.isEqual(_:)",
+      "kind": "method",
+      "declaration": "func isEqual(_ object: Any?) -> Bool",
+      "requirementOf": "NSObjectProtocol",
+      "availability": {
+        "iOS": "7.0",
+        "iPadOS": "7.0",
+        "macCatalyst": "13.1",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/objectivec/nsobjectprotocol/isequal(_:)",
+      "area": "UIKit/ParagraphStyle",
+      "compileProbe": "UIKit/ParagraphStyle/compile_NSTextTab_conformances"
+    },
+    {
+      "name": "NSTextTab.hash",
+      "kind": "property",
+      "declaration": "var hash: Int { get }",
+      "requirementOf": "NSObjectProtocol",
+      "availability": {
+        "iOS": "7.0",
+        "iPadOS": "7.0",
+        "macCatalyst": "13.1",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/objectivec/nsobjectprotocol/hash",
+      "area": "UIKit/ParagraphStyle",
+      "compileProbe": "UIKit/ParagraphStyle/compile_NSTextTab_conformances"
     },
     {
       "name": "NSTextTab.copy(with:)",

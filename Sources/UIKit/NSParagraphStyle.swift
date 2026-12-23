@@ -93,6 +93,7 @@ open class NSTextTab: NSObject, NSCopying, NSSecureCoding {
 
     open func copy(with zone: NSZone? = nil) -> Any { self }
     open func encode(with coder: NSCoder) { nashiUnimplemented("NSTextTab.encode(with:)") }
+    // docs/spec/UIKit/ParagraphStyle.md, U20.
     open class var supportsSecureCoding: Bool { true }
 }
 
@@ -207,6 +208,7 @@ open class NSParagraphStyle: NSObject, NSCopying, NSMutableCopying, NSSecureCodi
     }
 
     open func encode(with coder: NSCoder) { nashiUnimplemented("NSParagraphStyle.encode(with:)") }
+    // docs/spec/UIKit/ParagraphStyle.md, U20.
     open class var supportsSecureCoding: Bool { true }
 }
 
