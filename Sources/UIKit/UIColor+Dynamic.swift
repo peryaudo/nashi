@@ -16,6 +16,8 @@ open class UITraitCollection: NSObject, @unchecked Sendable {
 
     internal let contentSizeCategory: UIContentSizeCategory
 
+    public override init() { nashiUnimplemented("UITraitCollection.init()") }
+
     public convenience init(userInterfaceStyle: UIUserInterfaceStyle) {
         self.init(userInterfaceStyle: userInterfaceStyle, contentSizeCategory: .unspecified)
     }

@@ -2755,7 +2755,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/uikit/uitraitcollection",
       "area": "UIKit/UITraitCollection",
-      "membersTranscribed": false,
+      "membersTranscribed": true,
       "compileProbe": "UIKit/UIColor/compile_type_UITraitCollection"
     },
     {
@@ -49182,6 +49182,4987 @@
       "area": "UIKit/LayoutConstraints",
       "compileProbe": "UIKit/LayoutConstraints/compile_UILayoutPriority",
       "requirementOf": "RawRepresentable"
+    },
+    {
+      "name": "UITraitCollection:CVarArg",
+      "kind": "conformance",
+      "declaration": "extension UITraitCollection : CVarArg",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uitraitcollection",
+      "area": "UIKit/UITraitCollection",
+      "compileProbe": null
+    },
+    {
+      "name": "UITraitCollection:CustomDebugStringConvertible",
+      "kind": "conformance",
+      "declaration": "extension UITraitCollection : CustomDebugStringConvertible",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uitraitcollection",
+      "area": "UIKit/UITraitCollection",
+      "compileProbe": null
+    },
+    {
+      "name": "UITraitCollection:CustomStringConvertible",
+      "kind": "conformance",
+      "declaration": "extension UITraitCollection : CustomStringConvertible",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uitraitcollection",
+      "area": "UIKit/UITraitCollection",
+      "compileProbe": null
+    },
+    {
+      "name": "UITraitCollection:Equatable",
+      "kind": "conformance",
+      "declaration": "extension UITraitCollection : Equatable",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uitraitcollection",
+      "area": "UIKit/UITraitCollection",
+      "compileProbe": null
+    },
+    {
+      "name": "UITraitCollection:Hashable",
+      "kind": "conformance",
+      "declaration": "extension UITraitCollection : Hashable",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uitraitcollection",
+      "area": "UIKit/UITraitCollection",
+      "compileProbe": null
+    },
+    {
+      "name": "UITraitCollection:NSCoding",
+      "kind": "conformance",
+      "declaration": "extension UITraitCollection : NSCoding",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uitraitcollection",
+      "area": "UIKit/UITraitCollection",
+      "compileProbe": null
+    },
+    {
+      "name": "UITraitCollection:NSCopying",
+      "kind": "conformance",
+      "declaration": "extension UITraitCollection : NSCopying",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uitraitcollection",
+      "area": "UIKit/UITraitCollection",
+      "compileProbe": null
+    },
+    {
+      "name": "UITraitCollection:NSObjectProtocol",
+      "kind": "conformance",
+      "declaration": "extension UITraitCollection : NSObjectProtocol",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uitraitcollection",
+      "area": "UIKit/UITraitCollection",
+      "compileProbe": null
+    },
+    {
+      "name": "UITraitCollection:NSSecureCoding",
+      "kind": "conformance",
+      "declaration": "extension UITraitCollection : NSSecureCoding",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uitraitcollection",
+      "area": "UIKit/UITraitCollection",
+      "compileProbe": null
+    },
+    {
+      "name": "UITraitCollection:Sendable",
+      "kind": "conformance",
+      "declaration": "extension UITraitCollection : Sendable",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uitraitcollection",
+      "area": "UIKit/UITraitCollection",
+      "compileProbe": null
+    },
+    {
+      "name": "UITraitCollection:SendableMetatype",
+      "kind": "conformance",
+      "declaration": "extension UITraitCollection : SendableMetatype",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uitraitcollection",
+      "area": "UIKit/UITraitCollection",
+      "compileProbe": null
+    },
+    {
+      "name": "UITraitCollection.current",
+      "kind": "property",
+      "declaration": "class var current: UITraitCollection { get set }",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.1",
+        "tvOS": "13.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uitraitcollection/current",
+      "area": "UIKit/UITraitCollection",
+      "compileProbe": null
+    },
+    {
+      "name": "UITraitCollection.systemTraitsAffectingColorAppearance",
+      "kind": "property",
+      "declaration": "static var systemTraitsAffectingColorAppearance: [UITrait] { get }",
+      "availability": {
+        "iOS": "17.0",
+        "iPadOS": "17.0",
+        "macCatalyst": "17.0",
+        "tvOS": "17.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uitraitcollection/systemtraitsaffectingcolorappearance-64z7q",
+      "area": "UIKit/UITraitCollection",
+      "compileProbe": null
+    },
+    {
+      "name": "UITraitCollection.systemTraitsAffectingImageLookup",
+      "kind": "property",
+      "declaration": "static var systemTraitsAffectingImageLookup: [UITrait] { get }",
+      "availability": {
+        "iOS": "17.0",
+        "iPadOS": "17.0",
+        "macCatalyst": "17.0",
+        "tvOS": "17.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uitraitcollection/systemtraitsaffectingimagelookup-4jv5",
+      "area": "UIKit/UITraitCollection",
+      "compileProbe": null
+    },
+    {
+      "name": "UITraitCollection.systemTraitsAffectingVerticalBarEdge",
+      "kind": "property",
+      "declaration": "static var systemTraitsAffectingVerticalBarEdge: [UITrait] { get }",
+      "availability": {
+        "iOS": "27.1",
+        "iPadOS": "27.1",
+        "macCatalyst": "27.1",
+        "tvOS": "27.1"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uitraitcollection/systemtraitsaffectingverticalbaredge-475st",
+      "area": "UIKit/UITraitCollection",
+      "compileProbe": null
+    },
+    {
+      "name": "UITraitCollection.init(mutations:)",
+      "kind": "init",
+      "declaration": "convenience init(mutations: UITraitCollection.TraitMutations)",
+      "availability": {
+        "iOS": "17.0",
+        "iPadOS": "17.0",
+        "macCatalyst": "17.0",
+        "tvOS": "17.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uitraitcollection/init(mutations:)",
+      "area": "UIKit/UITraitCollection",
+      "compileProbe": null
+    },
+    {
+      "name": "UITraitCollection.modifyingTraits(_:)",
+      "kind": "method",
+      "declaration": "func modifyingTraits(_ mutations: UITraitCollection.TraitMutations) -> UITraitCollection",
+      "availability": {
+        "iOS": "17.0",
+        "iPadOS": "17.0",
+        "macCatalyst": "17.0",
+        "tvOS": "17.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uitraitcollection/modifyingtraits(_:)",
+      "area": "UIKit/UITraitCollection",
+      "compileProbe": null
+    },
+    {
+      "name": "UITraitCollection.TraitMutations",
+      "kind": "typealias",
+      "declaration": "typealias TraitMutations = (inout any UIMutableTraits) -> Void",
+      "availability": {
+        "iOS": "17.0",
+        "iPadOS": "17.0",
+        "macCatalyst": "17.0",
+        "tvOS": "17.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uitraitcollection/traitmutations",
+      "area": "UIKit/UITraitCollection",
+      "compileProbe": null
+    },
+    {
+      "name": "UITraitCollection.changedTraits(from:)",
+      "kind": "method",
+      "declaration": "func changedTraits(from traitCollection: UITraitCollection?) -> [UITrait]",
+      "availability": {
+        "iOS": "17.0",
+        "iPadOS": "17.0",
+        "macCatalyst": "17.0",
+        "tvOS": "17.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uitraitcollection/changedtraits(from:)",
+      "area": "UIKit/UITraitCollection",
+      "compileProbe": null
+    },
+    {
+      "name": "UITraitCollection.hasDifferentColorAppearance(comparedTo:)",
+      "kind": "method",
+      "declaration": "func hasDifferentColorAppearance(comparedTo traitCollection: UITraitCollection?) -> Bool",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.1",
+        "tvOS": "13.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uitraitcollection/hasdifferentcolorappearance(comparedto:)",
+      "area": "UIKit/UITraitCollection",
+      "compileProbe": null
+    },
+    {
+      "name": "UITraitCollection.performAsCurrent(_:)",
+      "kind": "method",
+      "declaration": "func performAsCurrent(_ actions: () -> Void)",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.1",
+        "tvOS": "13.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uitraitcollection/performascurrent(_:)",
+      "area": "UIKit/UITraitCollection",
+      "compileProbe": null
+    },
+    {
+      "name": "UITraitCollection.horizontalSizeClass",
+      "kind": "property",
+      "declaration": "var horizontalSizeClass: UIUserInterfaceSizeClass { get }",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uitraitcollection/horizontalsizeclass",
+      "area": "UIKit/UITraitCollection",
+      "compileProbe": null
+    },
+    {
+      "name": "UITraitCollection.verticalSizeClass",
+      "kind": "property",
+      "declaration": "var verticalSizeClass: UIUserInterfaceSizeClass { get }",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uitraitcollection/verticalsizeclass",
+      "area": "UIKit/UITraitCollection",
+      "compileProbe": null
+    },
+    {
+      "name": "UITraitCollection.displayScale",
+      "kind": "property",
+      "declaration": "var displayScale: CGFloat { get }",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uitraitcollection/displayscale",
+      "area": "UIKit/UITraitCollection",
+      "compileProbe": null
+    },
+    {
+      "name": "UITraitCollection.displayGamut",
+      "kind": "property",
+      "declaration": "var displayGamut: UIDisplayGamut { get }",
+      "availability": {
+        "iOS": "10.0",
+        "iPadOS": "10.0",
+        "macCatalyst": "13.1",
+        "tvOS": "10.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uitraitcollection/displaygamut",
+      "area": "UIKit/UITraitCollection",
+      "compileProbe": null
+    },
+    {
+      "name": "UITraitCollection.userInterfaceIdiom",
+      "kind": "property",
+      "declaration": "var userInterfaceIdiom: UIUserInterfaceIdiom { get }",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uitraitcollection/userinterfaceidiom",
+      "area": "UIKit/UITraitCollection",
+      "compileProbe": null
+    },
+    {
+      "name": "UITraitCollection.userInterfaceLevel",
+      "kind": "property",
+      "declaration": "var userInterfaceLevel: UIUserInterfaceLevel { get }",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uitraitcollection/userinterfacelevel",
+      "area": "UIKit/UITraitCollection",
+      "compileProbe": null
+    },
+    {
+      "name": "UITraitCollection.layoutDirection",
+      "kind": "property",
+      "declaration": "var layoutDirection: UITraitEnvironmentLayoutDirection { get }",
+      "availability": {
+        "iOS": "10.0",
+        "iPadOS": "10.0",
+        "macCatalyst": "13.1",
+        "tvOS": "10.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uitraitcollection/layoutdirection",
+      "area": "UIKit/UITraitCollection",
+      "compileProbe": null
+    },
+    {
+      "name": "UITraitCollection.resolvesNaturalAlignmentWithBaseWritingDirection",
+      "kind": "property",
+      "declaration": "var resolvesNaturalAlignmentWithBaseWritingDirection: Bool { get }",
+      "availability": {
+        "iOS": "26.0",
+        "iPadOS": "26.0",
+        "macCatalyst": "26.0",
+        "tvOS": "26.0",
+        "visionOS": "26.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uitraitcollection/resolvesnaturalalignmentwithbasewritingdirection-58wlh",
+      "area": "UIKit/UITraitCollection",
+      "compileProbe": null
+    },
+    {
+      "name": "UITraitCollection.accessibilityContrast",
+      "kind": "property",
+      "declaration": "var accessibilityContrast: UIAccessibilityContrast { get }",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.1",
+        "tvOS": "13.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uitraitcollection/accessibilitycontrast",
+      "area": "UIKit/UITraitCollection",
+      "compileProbe": null
+    },
+    {
+      "name": "UITraitCollection.legibilityWeight",
+      "kind": "property",
+      "declaration": "var legibilityWeight: UILegibilityWeight { get }",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.1",
+        "tvOS": "13.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uitraitcollection/legibilityweight",
+      "area": "UIKit/UITraitCollection",
+      "compileProbe": null
+    },
+    {
+      "name": "UITraitCollection.activeAppearance",
+      "kind": "property",
+      "declaration": "var activeAppearance: UIUserInterfaceActiveAppearance { get }",
+      "availability": {
+        "iOS": "14.0",
+        "iPadOS": "14.0",
+        "macCatalyst": "14.0",
+        "tvOS": "14.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uitraitcollection/activeappearance",
+      "area": "UIKit/UITraitCollection",
+      "compileProbe": null
+    },
+    {
+      "name": "UITraitCollection.toolbarItemPresentationSize",
+      "kind": "property",
+      "declaration": "var toolbarItemPresentationSize: UINSToolbarItemPresentationSize { get }",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "16.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uitraitcollection/toolbaritempresentationsize",
+      "area": "UIKit/UITraitCollection",
+      "compileProbe": null
+    },
+    {
+      "name": "UITraitCollection.hdrHeadroomUsageLimit",
+      "kind": "property",
+      "declaration": "var hdrHeadroomUsageLimit: UIHDRHeadroomUsageLimit { get }",
+      "availability": {
+        "iOS": "26.0",
+        "iPadOS": "26.0",
+        "macCatalyst": "26.0",
+        "tvOS": "26.0",
+        "visionOS": "26.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uitraitcollection/hdrheadroomusagelimit",
+      "area": "UIKit/UITraitCollection",
+      "compileProbe": null
+    },
+    {
+      "name": "UITraitCollection.verticalBarEdge",
+      "kind": "property",
+      "declaration": "var verticalBarEdge: UIVerticalBarEdge { get }",
+      "availability": {
+        "iOS": "27.1",
+        "iPadOS": "27.1",
+        "macCatalyst": "27.1",
+        "tvOS": "27.1",
+        "visionOS": "27.1"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uitraitcollection/verticalbaredge",
+      "area": "UIKit/UITraitCollection",
+      "compileProbe": null
+    },
+    {
+      "name": "UITraitCollection.forceTouchCapability",
+      "kind": "property",
+      "declaration": "var forceTouchCapability: UIForceTouchCapability { get }",
+      "availability": {
+        "iOS": "9.0",
+        "iPadOS": "9.0",
+        "macCatalyst": "13.1",
+        "tvOS": "9.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uitraitcollection/forcetouchcapability",
+      "area": "UIKit/UITraitCollection",
+      "compileProbe": null
+    },
+    {
+      "name": "UITraitCollection.listEnvironment",
+      "kind": "property",
+      "declaration": "var listEnvironment: UIListEnvironment { get }",
+      "availability": {
+        "iOS": "18.0",
+        "iPadOS": "18.0",
+        "macCatalyst": "18.0",
+        "tvOS": "18.0",
+        "visionOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uitraitcollection/listenvironment",
+      "area": "UIKit/UITraitCollection",
+      "compileProbe": null
+    },
+    {
+      "name": "UITraitCollection.splitViewControllerLayoutEnvironment",
+      "kind": "property",
+      "declaration": "var splitViewControllerLayoutEnvironment: UISplitViewController.LayoutEnvironment { get }",
+      "availability": {
+        "iOS": "26.0",
+        "iPadOS": "26.0",
+        "macCatalyst": "26.0",
+        "tvOS": "26.0",
+        "visionOS": "26.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uitraitcollection/splitviewcontrollerlayoutenvironment",
+      "area": "UIKit/UITraitCollection",
+      "compileProbe": null
+    },
+    {
+      "name": "UITraitCollection.tabAccessoryEnvironment",
+      "kind": "property",
+      "declaration": "var tabAccessoryEnvironment: UITabAccessory.Environment { get }",
+      "availability": {
+        "iOS": "26.0",
+        "iPadOS": "26.0",
+        "macCatalyst": "26.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uitraitcollection/tabaccessoryenvironment",
+      "area": "UIKit/UITraitCollection",
+      "compileProbe": null
+    },
+    {
+      "name": "UITraitCollection.sceneCaptureState",
+      "kind": "property",
+      "declaration": "var sceneCaptureState: UISceneCaptureState { get }",
+      "availability": {
+        "iOS": "17.0",
+        "iPadOS": "17.0",
+        "macCatalyst": "17.0",
+        "tvOS": "17.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uitraitcollection/scenecapturestate",
+      "area": "UIKit/UITraitCollection",
+      "compileProbe": null
+    },
+    {
+      "name": "UITraitCollection.imageDynamicRange",
+      "kind": "property",
+      "declaration": "var imageDynamicRange: UIImage.DynamicRange { get }",
+      "availability": {
+        "iOS": "17.0",
+        "iPadOS": "17.0",
+        "macCatalyst": "17.0",
+        "tvOS": "17.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uitraitcollection/imagedynamicrange",
+      "area": "UIKit/UITraitCollection",
+      "compileProbe": null
+    },
+    {
+      "name": "UITraitCollection.typesettingLanguage",
+      "kind": "property",
+      "declaration": "var typesettingLanguage: Locale.Language? { get }",
+      "availability": {
+        "iOS": "17.0",
+        "iPadOS": "17.0",
+        "macCatalyst": "17.0",
+        "tvOS": "17.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uitraitcollection/typesettinglanguage-6i635",
+      "area": "UIKit/UITraitCollection",
+      "compileProbe": null
+    },
+    {
+      "name": "UITraitCollection.imageConfiguration",
+      "kind": "property",
+      "declaration": "var imageConfiguration: UIImage.Configuration { get }",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.1",
+        "tvOS": "13.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uitraitcollection/imageconfiguration",
+      "area": "UIKit/UITraitCollection",
+      "compileProbe": null
+    },
+    {
+      "name": "UITraitCollection.init()",
+      "kind": "init",
+      "declaration": "init()",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uitraitcollection/init()",
+      "area": "UIKit/UITraitCollection",
+      "compileProbe": null
+    },
+    {
+      "name": "UITraitCollection.init(userInterfaceIdiom:)",
+      "kind": "init",
+      "declaration": "init(userInterfaceIdiom idiom: UIUserInterfaceIdiom)",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uitraitcollection/init(userinterfaceidiom:)",
+      "area": "UIKit/UITraitCollection",
+      "compileProbe": null
+    },
+    {
+      "name": "UITraitCollection.init(horizontalSizeClass:)",
+      "kind": "init",
+      "declaration": "init(horizontalSizeClass: UIUserInterfaceSizeClass)",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uitraitcollection/init(horizontalsizeclass:)",
+      "area": "UIKit/UITraitCollection",
+      "compileProbe": null
+    },
+    {
+      "name": "UITraitCollection.init(verticalSizeClass:)",
+      "kind": "init",
+      "declaration": "init(verticalSizeClass: UIUserInterfaceSizeClass)",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uitraitcollection/init(verticalsizeclass:)",
+      "area": "UIKit/UITraitCollection",
+      "compileProbe": null
+    },
+    {
+      "name": "UITraitCollection.init(accessibilityContrast:)",
+      "kind": "init",
+      "declaration": "init(accessibilityContrast: UIAccessibilityContrast)",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.1",
+        "tvOS": "13.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uitraitcollection/init(accessibilitycontrast:)",
+      "area": "UIKit/UITraitCollection",
+      "compileProbe": null
+    },
+    {
+      "name": "UITraitCollection.init(userInterfaceLevel:)",
+      "kind": "init",
+      "declaration": "init(userInterfaceLevel: UIUserInterfaceLevel)",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uitraitcollection/init(userinterfacelevel:)",
+      "area": "UIKit/UITraitCollection",
+      "compileProbe": null
+    },
+    {
+      "name": "UITraitCollection.init(legibilityWeight:)",
+      "kind": "init",
+      "declaration": "init(legibilityWeight: UILegibilityWeight)",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.1",
+        "tvOS": "13.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uitraitcollection/init(legibilityweight:)",
+      "area": "UIKit/UITraitCollection",
+      "compileProbe": null
+    },
+    {
+      "name": "UITraitCollection.init(forceTouchCapability:)",
+      "kind": "init",
+      "declaration": "init(forceTouchCapability capability: UIForceTouchCapability)",
+      "availability": {
+        "iOS": "9.0",
+        "iPadOS": "9.0",
+        "macCatalyst": "13.1",
+        "tvOS": "9.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uitraitcollection/init(forcetouchcapability:)",
+      "area": "UIKit/UITraitCollection",
+      "compileProbe": null
+    },
+    {
+      "name": "UITraitCollection.init(displayScale:)",
+      "kind": "init",
+      "declaration": "init(displayScale scale: CGFloat)",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uitraitcollection/init(displayscale:)",
+      "area": "UIKit/UITraitCollection",
+      "compileProbe": null
+    },
+    {
+      "name": "UITraitCollection.init(displayGamut:)",
+      "kind": "init",
+      "declaration": "init(displayGamut: UIDisplayGamut)",
+      "availability": {
+        "iOS": "10.0",
+        "iPadOS": "10.0",
+        "macCatalyst": "13.1",
+        "tvOS": "10.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uitraitcollection/init(displaygamut:)",
+      "area": "UIKit/UITraitCollection",
+      "compileProbe": null
+    },
+    {
+      "name": "UITraitCollection.init(layoutDirection:)",
+      "kind": "init",
+      "declaration": "init(layoutDirection: UITraitEnvironmentLayoutDirection)",
+      "availability": {
+        "iOS": "10.0",
+        "iPadOS": "10.0",
+        "macCatalyst": "13.1",
+        "tvOS": "10.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uitraitcollection/init(layoutdirection:)",
+      "area": "UIKit/UITraitCollection",
+      "compileProbe": null
+    },
+    {
+      "name": "UITraitCollection.init(activeAppearance:)",
+      "kind": "init",
+      "declaration": "init(activeAppearance userInterfaceActiveAppearance: UIUserInterfaceActiveAppearance)",
+      "availability": {
+        "iOS": "14.0",
+        "iPadOS": "14.0",
+        "macCatalyst": "14.0",
+        "tvOS": "14.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uitraitcollection/init(activeappearance:)",
+      "area": "UIKit/UITraitCollection",
+      "compileProbe": null
+    },
+    {
+      "name": "UITraitCollection.init(toolbarItemPresentationSize:)",
+      "kind": "init",
+      "declaration": "init(toolbarItemPresentationSize: UINSToolbarItemPresentationSize)",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "16.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uitraitcollection/init(toolbaritempresentationsize:)",
+      "area": "UIKit/UITraitCollection",
+      "compileProbe": null
+    },
+    {
+      "name": "UITraitCollection.init(hdrHeadroomUsageLimit:)",
+      "kind": "init",
+      "declaration": "init(hdrHeadroomUsageLimit: UIHDRHeadroomUsageLimit)",
+      "availability": {
+        "iOS": "26.0",
+        "iPadOS": "26.0",
+        "macCatalyst": "26.0",
+        "tvOS": "26.0",
+        "visionOS": "26.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uitraitcollection/init(hdrheadroomusagelimit:)-5zqph",
+      "area": "UIKit/UITraitCollection",
+      "compileProbe": null
+    },
+    {
+      "name": "UITraitCollection.init(imageDynamicRange:)",
+      "kind": "init",
+      "declaration": "init(imageDynamicRange: UIImage.DynamicRange)",
+      "availability": {
+        "iOS": "17.0",
+        "iPadOS": "17.0",
+        "macCatalyst": "17.0",
+        "tvOS": "17.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uitraitcollection/init(imagedynamicrange:)",
+      "area": "UIKit/UITraitCollection",
+      "compileProbe": null
+    },
+    {
+      "name": "UITraitCollection.init(listEnvironment:)",
+      "kind": "init",
+      "declaration": "init(listEnvironment: UIListEnvironment)",
+      "availability": {
+        "iOS": "18.0",
+        "iPadOS": "18.0",
+        "macCatalyst": "18.0",
+        "tvOS": "18.0",
+        "visionOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uitraitcollection/init(listenvironment:)",
+      "area": "UIKit/UITraitCollection",
+      "compileProbe": null
+    },
+    {
+      "name": "UITraitCollection.init(resolvesNaturalAlignmentWithBaseWritingDirection:)",
+      "kind": "init",
+      "declaration": "convenience init(resolvesNaturalAlignmentWithBaseWritingDirection: Bool)",
+      "availability": {
+        "iOS": "26.0",
+        "iPadOS": "26.0",
+        "macCatalyst": "26.0",
+        "tvOS": "26.0",
+        "visionOS": "26.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uitraitcollection/init(resolvesnaturalalignmentwithbasewritingdirection:)",
+      "area": "UIKit/UITraitCollection",
+      "compileProbe": null
+    },
+    {
+      "name": "UITraitCollection.init(sceneCaptureState:)",
+      "kind": "init",
+      "declaration": "init(sceneCaptureState: UISceneCaptureState)",
+      "availability": {
+        "iOS": "17.0",
+        "iPadOS": "17.0",
+        "macCatalyst": "17.0",
+        "tvOS": "17.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uitraitcollection/init(scenecapturestate:)",
+      "area": "UIKit/UITraitCollection",
+      "compileProbe": null
+    },
+    {
+      "name": "UITraitCollection.init(tabAccessoryEnvironment:)",
+      "kind": "init",
+      "declaration": "init(tabAccessoryEnvironment: UITabAccessory.Environment)",
+      "availability": {
+        "iOS": "26.0",
+        "iPadOS": "26.0",
+        "macCatalyst": "26.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uitraitcollection/init(tabaccessoryenvironment:)",
+      "area": "UIKit/UITraitCollection",
+      "compileProbe": null
+    },
+    {
+      "name": "UITraitCollection.init(typesettingLanguage:)",
+      "kind": "init",
+      "declaration": "convenience init(typesettingLanguage: Locale.Language?)",
+      "availability": {
+        "iOS": "17.0",
+        "iPadOS": "17.0",
+        "macCatalyst": "17.0",
+        "tvOS": "17.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uitraitcollection/init(typesettinglanguage:)",
+      "area": "UIKit/UITraitCollection",
+      "compileProbe": null
+    },
+    {
+      "name": "UITraitCollection.init(coder:)",
+      "kind": "init",
+      "declaration": "init?(coder: NSCoder)",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uitraitcollection/init(coder:)",
+      "area": "UIKit/UITraitCollection",
+      "compileProbe": null
+    },
+    {
+      "name": "UITraitCollection.containsTraits(in:)",
+      "kind": "method",
+      "declaration": "func containsTraits(in trait: UITraitCollection?) -> Bool",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0"
+      },
+      "deprecated": true,
+      "url": "https://developer.apple.com/documentation/uikit/uitraitcollection/containstraits(in:)",
+      "area": "UIKit/UITraitCollection",
+      "compileProbe": null
+    },
+    {
+      "name": "UITraitCollection.init(traitsFrom:)",
+      "kind": "init",
+      "declaration": "init(traitsFrom traitCollections: [UITraitCollection])",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0"
+      },
+      "deprecated": true,
+      "url": "https://developer.apple.com/documentation/uikit/uitraitcollection/init(traitsfrom:)",
+      "area": "UIKit/UITraitCollection",
+      "compileProbe": null
+    },
+    {
+      "name": "UITraitCollection.init(traitsFromCollections:)",
+      "kind": "init",
+      "declaration": "init(traitsFromCollections traitCollections: [UITraitCollection])",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0"
+      },
+      "deprecated": true,
+      "url": "https://developer.apple.com/documentation/uikit/uitraitcollection/init(traitsfromcollections:)",
+      "area": "UIKit/UITraitCollection",
+      "compileProbe": null
+    },
+    {
+      "name": "UITraitCollection.init(HDRHeadroomUsageLimit:)",
+      "kind": "init",
+      "declaration": "init(HDRHeadroomUsageLimit hdrHeadroomUsageLimit: UIHDRHeadroomUsageLimit)",
+      "availability": {
+        "iOS": "26.0",
+        "iPadOS": "26.0",
+        "macCatalyst": "26.0",
+        "tvOS": "26.0",
+        "visionOS": "26.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uitraitcollection/init(hdrheadroomusagelimit:)-3nnko",
+      "area": "UIKit/UITraitCollection",
+      "compileProbe": null
+    },
+    {
+      "name": "UITraitCollection.init(_:value:)",
+      "kind": "init",
+      "declaration": "convenience init<T>(_ trait: T.Type, value: T.Value) where T : UITraitDefinition, T.Value == Bool",
+      "availability": {
+        "iOS": "17.0",
+        "iPadOS": "17.0",
+        "macCatalyst": "17.0",
+        "tvOS": "17.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uitraitcollection/init(_:value:)-3as8f",
+      "area": "UIKit/UITraitCollection",
+      "compileProbe": null
+    },
+    {
+      "name": "UITraitCollection.init(_:value:)",
+      "kind": "init",
+      "declaration": "convenience init<T>(_ trait: T.Type, value: T.Value) where T : UITraitDefinition, T.Value == Int",
+      "availability": {
+        "iOS": "17.0",
+        "iPadOS": "17.0",
+        "macCatalyst": "17.0",
+        "tvOS": "17.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uitraitcollection/init(_:value:)-3fg2",
+      "area": "UIKit/UITraitCollection",
+      "compileProbe": null
+    },
+    {
+      "name": "UITraitCollection.init(_:value:)",
+      "kind": "init",
+      "declaration": "convenience init<T>(_ trait: T.Type, value: T.Value) where T : UITraitDefinition",
+      "availability": {
+        "iOS": "17.0",
+        "iPadOS": "17.0",
+        "macCatalyst": "17.0",
+        "tvOS": "17.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uitraitcollection/init(_:value:)-4100d",
+      "area": "UIKit/UITraitCollection",
+      "compileProbe": null
+    },
+    {
+      "name": "UITraitCollection.init(_:value:)",
+      "kind": "init",
+      "declaration": "convenience init<T>(_ trait: T.Type, value: T.Value) where T : _UICustomRawRepresentableTraitDefinition",
+      "availability": {
+        "iOS": "17.0",
+        "iPadOS": "17.0",
+        "macCatalyst": "17.0",
+        "tvOS": "17.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uitraitcollection/init(_:value:)-48zja",
+      "area": "UIKit/UITraitCollection",
+      "compileProbe": null
+    },
+    {
+      "name": "UITraitCollection.init(_:value:)",
+      "kind": "init",
+      "declaration": "convenience init<T>(_ trait: T.Type, value: T.Value) where T : UITraitDefinition, T.Value == Int?",
+      "availability": {
+        "iOS": "17.0",
+        "iPadOS": "17.0",
+        "macCatalyst": "17.0",
+        "tvOS": "17.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uitraitcollection/init(_:value:)-4shto",
+      "area": "UIKit/UITraitCollection",
+      "compileProbe": null
+    },
+    {
+      "name": "UITraitCollection.init(_:value:)",
+      "kind": "init",
+      "declaration": "convenience init<T>(_ trait: T.Type, value: T.Value) where T : UITraitDefinition, T.Value == Double?",
+      "availability": {
+        "iOS": "17.0",
+        "iPadOS": "17.0",
+        "macCatalyst": "17.0",
+        "tvOS": "17.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uitraitcollection/init(_:value:)-4slti",
+      "area": "UIKit/UITraitCollection",
+      "compileProbe": null
+    },
+    {
+      "name": "UITraitCollection.init(_:value:)",
+      "kind": "init",
+      "declaration": "convenience init<T>(_ trait: T.Type, value: T.Value) where T : UITraitDefinition, T.Value == CGFloat",
+      "availability": {
+        "iOS": "17.0",
+        "iPadOS": "17.0",
+        "macCatalyst": "17.0",
+        "tvOS": "17.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uitraitcollection/init(_:value:)-55rvq",
+      "area": "UIKit/UITraitCollection",
+      "compileProbe": null
+    },
+    {
+      "name": "UITraitCollection.init(_:value:)",
+      "kind": "init",
+      "declaration": "convenience init<T>(_ trait: T.Type, value: T.Value) where T : _UICustomRawRepresentableTraitDefinition, T._CustomRawValue == CGFloat",
+      "availability": {
+        "iOS": "17.0",
+        "iPadOS": "17.0",
+        "macCatalyst": "17.0",
+        "tvOS": "17.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uitraitcollection/init(_:value:)-58ia2",
+      "area": "UIKit/UITraitCollection",
+      "compileProbe": null
+    },
+    {
+      "name": "UITraitCollection.init(_:value:)",
+      "kind": "init",
+      "declaration": "convenience init<T>(_ trait: T.Type, value: T.Value) where T : _UICustomRawRepresentableTraitDefinition, T._CustomRawValue == Double",
+      "availability": {
+        "iOS": "17.0",
+        "iPadOS": "17.0",
+        "macCatalyst": "17.0",
+        "tvOS": "17.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uitraitcollection/init(_:value:)-59di1",
+      "area": "UIKit/UITraitCollection",
+      "compileProbe": null
+    },
+    {
+      "name": "UITraitCollection.init(_:value:)",
+      "kind": "init",
+      "declaration": "convenience init<T>(_ trait: T.Type, value: T.Value) where T : UITraitDefinition, T.Value : RawRepresentable, T.Value.RawValue == Double",
+      "availability": {
+        "iOS": "17.0",
+        "iPadOS": "17.0",
+        "macCatalyst": "17.0",
+        "tvOS": "17.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uitraitcollection/init(_:value:)-59u4e",
+      "area": "UIKit/UITraitCollection",
+      "compileProbe": null
+    },
+    {
+      "name": "UITraitCollection.init(_:value:)",
+      "kind": "init",
+      "declaration": "convenience init<T>(_ trait: T.Type, value: T.Value) where T : UITraitDefinition, T.Value == Double",
+      "availability": {
+        "iOS": "17.0",
+        "iPadOS": "17.0",
+        "macCatalyst": "17.0",
+        "tvOS": "17.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uitraitcollection/init(_:value:)-6h22m",
+      "area": "UIKit/UITraitCollection",
+      "compileProbe": null
+    },
+    {
+      "name": "UITraitCollection.init(_:value:)",
+      "kind": "init",
+      "declaration": "convenience init<T>(_ trait: T.Type, value: T.Value) where T : _UICustomRawRepresentableTraitDefinition, T._CustomRawValue == Int",
+      "availability": {
+        "iOS": "17.0",
+        "iPadOS": "17.0",
+        "macCatalyst": "17.0",
+        "tvOS": "17.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uitraitcollection/init(_:value:)-7sd52",
+      "area": "UIKit/UITraitCollection",
+      "compileProbe": null
+    },
+    {
+      "name": "UITraitCollection.init(_:value:)",
+      "kind": "init",
+      "declaration": "convenience init<T>(_ trait: T.Type, value: T.Value) where T : UITraitDefinition, T.Value : RawRepresentable, T.Value.RawValue == CGFloat",
+      "availability": {
+        "iOS": "17.0",
+        "iPadOS": "17.0",
+        "macCatalyst": "17.0",
+        "tvOS": "17.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uitraitcollection/init(_:value:)-7toc9",
+      "area": "UIKit/UITraitCollection",
+      "compileProbe": null
+    },
+    {
+      "name": "UITraitCollection.init(_:value:)",
+      "kind": "init",
+      "declaration": "convenience init<T>(_ trait: T.Type, value: T.Value) where T : UITraitDefinition, T.Value : RawRepresentable",
+      "availability": {
+        "iOS": "17.0",
+        "iPadOS": "17.0",
+        "macCatalyst": "17.0",
+        "tvOS": "17.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uitraitcollection/init(_:value:)-836bk",
+      "area": "UIKit/UITraitCollection",
+      "compileProbe": null
+    },
+    {
+      "name": "UITraitCollection.init(_:value:)",
+      "kind": "init",
+      "declaration": "convenience init<T>(_ trait: T.Type, value: T.Value) where T : UITraitDefinition, T.Value == CGFloat?",
+      "availability": {
+        "iOS": "17.0",
+        "iPadOS": "17.0",
+        "macCatalyst": "17.0",
+        "tvOS": "17.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uitraitcollection/init(_:value:)-8k1t1",
+      "area": "UIKit/UITraitCollection",
+      "compileProbe": null
+    },
+    {
+      "name": "UITraitCollection.init(_:value:)",
+      "kind": "init",
+      "declaration": "convenience init<T>(_ trait: T.Type, value: T.Value) where T : UITraitDefinition, T.Value : RawRepresentable, T.Value.RawValue == Int",
+      "availability": {
+        "iOS": "17.0",
+        "iPadOS": "17.0",
+        "macCatalyst": "17.0",
+        "tvOS": "17.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uitraitcollection/init(_:value:)-vvgw",
+      "area": "UIKit/UITraitCollection",
+      "compileProbe": null
+    },
+    {
+      "name": "UITraitCollection.init(systemPrefersReducedResourceUsage:)",
+      "kind": "init",
+      "declaration": "convenience init(systemPrefersReducedResourceUsage: Bool)",
+      "availability": {
+        "iOS": "27.0",
+        "iPadOS": "27.0",
+        "macCatalyst": "27.0",
+        "tvOS": "27.0",
+        "visionOS": "27.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uitraitcollection/init(systemprefersreducedresourceusage:)",
+      "area": "UIKit/UITraitCollection",
+      "compileProbe": null
+    },
+    {
+      "name": "UITraitCollection.navigationTitleAlignment",
+      "kind": "property",
+      "declaration": "var navigationTitleAlignment: UINavigationItem.TitleAlignment { get }",
+      "availability": {
+        "iOS": "27.2",
+        "iPadOS": "27.2",
+        "macCatalyst": "27.2",
+        "tvOS": "27.2",
+        "visionOS": "27.2"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uitraitcollection/navigationtitlealignment",
+      "area": "UIKit/UITraitCollection",
+      "compileProbe": null
+    },
+    {
+      "name": "UITraitCollection.systemPrefersReducedResourceUsage",
+      "kind": "property",
+      "declaration": "var systemPrefersReducedResourceUsage: Bool { get }",
+      "availability": {
+        "iOS": "27.0",
+        "iPadOS": "27.0",
+        "macCatalyst": "27.0",
+        "tvOS": "27.0",
+        "visionOS": "27.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uitraitcollection/systemprefersreducedresourceusage-1yl57",
+      "area": "UIKit/UITraitCollection",
+      "compileProbe": null
+    },
+    {
+      "name": "UITraitCollection.replacing(_:value:)",
+      "kind": "method",
+      "declaration": "func replacing<T>(_ trait: T.Type, value: T.Value) -> UITraitCollection where T : UITraitDefinition, T.Value : RawRepresentable, T.Value.RawValue == CGFloat",
+      "availability": {
+        "iOS": "17.0",
+        "iPadOS": "17.0",
+        "macCatalyst": "17.0",
+        "tvOS": "17.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uitraitcollection/replacing(_:value:)-162et",
+      "area": "UIKit/UITraitCollection",
+      "compileProbe": null
+    },
+    {
+      "name": "UITraitCollection.replacing(_:value:)",
+      "kind": "method",
+      "declaration": "func replacing<T>(_ trait: T.Type, value: T.Value) -> UITraitCollection where T : UITraitDefinition, T.Value : RawRepresentable, T.Value.RawValue == Double",
+      "availability": {
+        "iOS": "17.0",
+        "iPadOS": "17.0",
+        "macCatalyst": "17.0",
+        "tvOS": "17.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uitraitcollection/replacing(_:value:)-1n0uk",
+      "area": "UIKit/UITraitCollection",
+      "compileProbe": null
+    },
+    {
+      "name": "UITraitCollection.replacing(_:value:)",
+      "kind": "method",
+      "declaration": "func replacing<T>(_ trait: T.Type, value: T.Value) -> UITraitCollection where T : _UICustomRawRepresentableTraitDefinition, T._CustomRawValue == Int",
+      "availability": {
+        "iOS": "17.0",
+        "iPadOS": "17.0",
+        "macCatalyst": "17.0",
+        "tvOS": "17.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uitraitcollection/replacing(_:value:)-1wvrv",
+      "area": "UIKit/UITraitCollection",
+      "compileProbe": null
+    },
+    {
+      "name": "UITraitCollection.replacing(_:value:)",
+      "kind": "method",
+      "declaration": "func replacing<T>(_ trait: T.Type, value: T.Value) -> UITraitCollection where T : UITraitDefinition, T.Value == Int",
+      "availability": {
+        "iOS": "17.0",
+        "iPadOS": "17.0",
+        "macCatalyst": "17.0",
+        "tvOS": "17.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uitraitcollection/replacing(_:value:)-227ps",
+      "area": "UIKit/UITraitCollection",
+      "compileProbe": null
+    },
+    {
+      "name": "UITraitCollection.replacing(_:value:)",
+      "kind": "method",
+      "declaration": "func replacing<T>(_ trait: T.Type, value: T.Value) -> UITraitCollection where T : UITraitDefinition, T.Value == Double",
+      "availability": {
+        "iOS": "17.0",
+        "iPadOS": "17.0",
+        "macCatalyst": "17.0",
+        "tvOS": "17.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uitraitcollection/replacing(_:value:)-3p47",
+      "area": "UIKit/UITraitCollection",
+      "compileProbe": null
+    },
+    {
+      "name": "UITraitCollection.replacing(_:value:)",
+      "kind": "method",
+      "declaration": "func replacing<T>(_ trait: T.Type, value: T.Value) -> UITraitCollection where T : UITraitDefinition",
+      "availability": {
+        "iOS": "17.0",
+        "iPadOS": "17.0",
+        "macCatalyst": "17.0",
+        "tvOS": "17.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uitraitcollection/replacing(_:value:)-418p6",
+      "area": "UIKit/UITraitCollection",
+      "compileProbe": null
+    },
+    {
+      "name": "UITraitCollection.replacing(_:value:)",
+      "kind": "method",
+      "declaration": "func replacing<T>(_ trait: T.Type, value: T.Value) -> UITraitCollection where T : _UICustomRawRepresentableTraitDefinition, T._CustomRawValue == Double",
+      "availability": {
+        "iOS": "17.0",
+        "iPadOS": "17.0",
+        "macCatalyst": "17.0",
+        "tvOS": "17.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uitraitcollection/replacing(_:value:)-4c3s8",
+      "area": "UIKit/UITraitCollection",
+      "compileProbe": null
+    },
+    {
+      "name": "UITraitCollection.replacing(_:value:)",
+      "kind": "method",
+      "declaration": "func replacing<T>(_ trait: T.Type, value: T.Value) -> UITraitCollection where T : _UICustomRawRepresentableTraitDefinition",
+      "availability": {
+        "iOS": "17.0",
+        "iPadOS": "17.0",
+        "macCatalyst": "17.0",
+        "tvOS": "17.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uitraitcollection/replacing(_:value:)-5swjm",
+      "area": "UIKit/UITraitCollection",
+      "compileProbe": null
+    },
+    {
+      "name": "UITraitCollection.replacing(_:value:)",
+      "kind": "method",
+      "declaration": "func replacing<T>(_ trait: T.Type, value: T.Value) -> UITraitCollection where T : UITraitDefinition, T.Value : RawRepresentable",
+      "availability": {
+        "iOS": "17.0",
+        "iPadOS": "17.0",
+        "macCatalyst": "17.0",
+        "tvOS": "17.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uitraitcollection/replacing(_:value:)-7jssv",
+      "area": "UIKit/UITraitCollection",
+      "compileProbe": null
+    },
+    {
+      "name": "UITraitCollection.replacing(_:value:)",
+      "kind": "method",
+      "declaration": "func replacing<T>(_ trait: T.Type, value: T.Value) -> UITraitCollection where T : UITraitDefinition, T.Value == Double?",
+      "availability": {
+        "iOS": "17.0",
+        "iPadOS": "17.0",
+        "macCatalyst": "17.0",
+        "tvOS": "17.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uitraitcollection/replacing(_:value:)-8gf97",
+      "area": "UIKit/UITraitCollection",
+      "compileProbe": null
+    },
+    {
+      "name": "UITraitCollection.replacing(_:value:)",
+      "kind": "method",
+      "declaration": "func replacing<T>(_ trait: T.Type, value: T.Value) -> UITraitCollection where T : UITraitDefinition, T.Value == CGFloat",
+      "availability": {
+        "iOS": "17.0",
+        "iPadOS": "17.0",
+        "macCatalyst": "17.0",
+        "tvOS": "17.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uitraitcollection/replacing(_:value:)-8yat4",
+      "area": "UIKit/UITraitCollection",
+      "compileProbe": null
+    },
+    {
+      "name": "UITraitCollection.replacing(_:value:)",
+      "kind": "method",
+      "declaration": "func replacing<T>(_ trait: T.Type, value: T.Value) -> UITraitCollection where T : UITraitDefinition, T.Value : RawRepresentable, T.Value.RawValue == Int",
+      "availability": {
+        "iOS": "17.0",
+        "iPadOS": "17.0",
+        "macCatalyst": "17.0",
+        "tvOS": "17.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uitraitcollection/replacing(_:value:)-8z10u",
+      "area": "UIKit/UITraitCollection",
+      "compileProbe": null
+    },
+    {
+      "name": "UITraitCollection.replacing(_:value:)",
+      "kind": "method",
+      "declaration": "func replacing<T>(_ trait: T.Type, value: T.Value) -> UITraitCollection where T : UITraitDefinition, T.Value == Int?",
+      "availability": {
+        "iOS": "17.0",
+        "iPadOS": "17.0",
+        "macCatalyst": "17.0",
+        "tvOS": "17.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uitraitcollection/replacing(_:value:)-8z152",
+      "area": "UIKit/UITraitCollection",
+      "compileProbe": null
+    },
+    {
+      "name": "UITraitCollection.replacing(_:value:)",
+      "kind": "method",
+      "declaration": "func replacing<T>(_ trait: T.Type, value: T.Value) -> UITraitCollection where T : _UICustomRawRepresentableTraitDefinition, T._CustomRawValue == CGFloat",
+      "availability": {
+        "iOS": "17.0",
+        "iPadOS": "17.0",
+        "macCatalyst": "17.0",
+        "tvOS": "17.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uitraitcollection/replacing(_:value:)-8zl00",
+      "area": "UIKit/UITraitCollection",
+      "compileProbe": null
+    },
+    {
+      "name": "UITraitCollection.replacing(_:value:)",
+      "kind": "method",
+      "declaration": "func replacing<T>(_ trait: T.Type, value: T.Value) -> UITraitCollection where T : UITraitDefinition, T.Value == Bool",
+      "availability": {
+        "iOS": "17.0",
+        "iPadOS": "17.0",
+        "macCatalyst": "17.0",
+        "tvOS": "17.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uitraitcollection/replacing(_:value:)-9op5s",
+      "area": "UIKit/UITraitCollection",
+      "compileProbe": null
+    },
+    {
+      "name": "UITraitCollection.replacing(_:value:)",
+      "kind": "method",
+      "declaration": "func replacing<T>(_ trait: T.Type, value: T.Value) -> UITraitCollection where T : UITraitDefinition, T.Value == CGFloat?",
+      "availability": {
+        "iOS": "17.0",
+        "iPadOS": "17.0",
+        "macCatalyst": "17.0",
+        "tvOS": "17.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uitraitcollection/replacing(_:value:)-o6qa",
+      "area": "UIKit/UITraitCollection",
+      "compileProbe": null
+    },
+    {
+      "name": "UITraitCollection.subscript(_:)",
+      "kind": "subscript",
+      "declaration": "subscript<T>(trait: T.Type) -> T.Value where T : UITraitDefinition, T.Value : RawRepresentable, T.Value.RawValue == CGFloat { get }",
+      "availability": {
+        "iOS": "17.0",
+        "iPadOS": "17.0",
+        "macCatalyst": "17.0",
+        "tvOS": "17.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uitraitcollection/subscript(_:)-10ujz",
+      "area": "UIKit/UITraitCollection",
+      "compileProbe": null
+    },
+    {
+      "name": "UITraitCollection.subscript(_:)",
+      "kind": "subscript",
+      "declaration": "subscript<T>(trait: T.Type) -> T.Value where T : UITraitDefinition, T.Value == Double? { get }",
+      "availability": {
+        "iOS": "17.0",
+        "iPadOS": "17.0",
+        "macCatalyst": "17.0",
+        "tvOS": "17.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uitraitcollection/subscript(_:)-1kkve",
+      "area": "UIKit/UITraitCollection",
+      "compileProbe": null
+    },
+    {
+      "name": "UITraitCollection.subscript(_:)",
+      "kind": "subscript",
+      "declaration": "subscript<T>(trait: T.Type) -> T.Value where T : UITraitDefinition, T.Value == Double { get }",
+      "availability": {
+        "iOS": "17.0",
+        "iPadOS": "17.0",
+        "macCatalyst": "17.0",
+        "tvOS": "17.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uitraitcollection/subscript(_:)-1n030",
+      "area": "UIKit/UITraitCollection",
+      "compileProbe": null
+    },
+    {
+      "name": "UITraitCollection.subscript(_:)",
+      "kind": "subscript",
+      "declaration": "subscript<T>(trait: T.Type) -> T.Value where T : _UICustomRawRepresentableTraitDefinition, T._CustomRawValue == Double { get }",
+      "availability": {
+        "iOS": "17.0",
+        "iPadOS": "17.0",
+        "macCatalyst": "17.0",
+        "tvOS": "17.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uitraitcollection/subscript(_:)-2bvk",
+      "area": "UIKit/UITraitCollection",
+      "compileProbe": null
+    },
+    {
+      "name": "UITraitCollection.subscript(_:)",
+      "kind": "subscript",
+      "declaration": "subscript<T>(trait: T.Type) -> T.Value where T : UITraitDefinition, T.Value == Int { get }",
+      "availability": {
+        "iOS": "17.0",
+        "iPadOS": "17.0",
+        "macCatalyst": "17.0",
+        "tvOS": "17.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uitraitcollection/subscript(_:)-32r6h",
+      "area": "UIKit/UITraitCollection",
+      "compileProbe": null
+    },
+    {
+      "name": "UITraitCollection.subscript(_:)",
+      "kind": "subscript",
+      "declaration": "subscript<T>(trait: T.Type) -> T.Value where T : UITraitDefinition, T.Value == Bool { get }",
+      "availability": {
+        "iOS": "17.0",
+        "iPadOS": "17.0",
+        "macCatalyst": "17.0",
+        "tvOS": "17.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uitraitcollection/subscript(_:)-3ztj",
+      "area": "UIKit/UITraitCollection",
+      "compileProbe": null
+    },
+    {
+      "name": "UITraitCollection.subscript(_:)",
+      "kind": "subscript",
+      "declaration": "subscript<T>(trait: T.Type) -> T.Value where T : UITraitDefinition { get }",
+      "availability": {
+        "iOS": "17.0",
+        "iPadOS": "17.0",
+        "macCatalyst": "17.0",
+        "tvOS": "17.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uitraitcollection/subscript(_:)-43in7",
+      "area": "UIKit/UITraitCollection",
+      "compileProbe": null
+    },
+    {
+      "name": "UITraitCollection.subscript(_:)",
+      "kind": "subscript",
+      "declaration": "subscript<T>(trait: T.Type) -> T.Value where T : _UICustomRawRepresentableTraitDefinition, T._CustomRawValue == CGFloat { get }",
+      "availability": {
+        "iOS": "17.0",
+        "iPadOS": "17.0",
+        "macCatalyst": "17.0",
+        "tvOS": "17.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uitraitcollection/subscript(_:)-4gjs6",
+      "area": "UIKit/UITraitCollection",
+      "compileProbe": null
+    },
+    {
+      "name": "UITraitCollection.subscript(_:)",
+      "kind": "subscript",
+      "declaration": "subscript<T>(trait: T.Type) -> T.Value where T : UITraitDefinition, T.Value : RawRepresentable, T.Value.RawValue == Int { get }",
+      "availability": {
+        "iOS": "17.0",
+        "iPadOS": "17.0",
+        "macCatalyst": "17.0",
+        "tvOS": "17.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uitraitcollection/subscript(_:)-4zpi4",
+      "area": "UIKit/UITraitCollection",
+      "compileProbe": null
+    },
+    {
+      "name": "UITraitCollection.subscript(_:)",
+      "kind": "subscript",
+      "declaration": "subscript<T>(trait: T.Type) -> T.Value where T : UITraitDefinition, T.Value == CGFloat { get }",
+      "availability": {
+        "iOS": "17.0",
+        "iPadOS": "17.0",
+        "macCatalyst": "17.0",
+        "tvOS": "17.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uitraitcollection/subscript(_:)-5wwet",
+      "area": "UIKit/UITraitCollection",
+      "compileProbe": null
+    },
+    {
+      "name": "UITraitCollection.subscript(_:)",
+      "kind": "subscript",
+      "declaration": "subscript<T>(trait: T.Type) -> T.Value where T : UITraitDefinition, T.Value : RawRepresentable { get }",
+      "availability": {
+        "iOS": "17.0",
+        "iPadOS": "17.0",
+        "macCatalyst": "17.0",
+        "tvOS": "17.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uitraitcollection/subscript(_:)-6cdgq",
+      "area": "UIKit/UITraitCollection",
+      "compileProbe": null
+    },
+    {
+      "name": "UITraitCollection.subscript(_:)",
+      "kind": "subscript",
+      "declaration": "subscript<T>(trait: T.Type) -> T.Value where T : _UICustomRawRepresentableTraitDefinition, T._CustomRawValue == Int { get }",
+      "availability": {
+        "iOS": "17.0",
+        "iPadOS": "17.0",
+        "macCatalyst": "17.0",
+        "tvOS": "17.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uitraitcollection/subscript(_:)-6jr9c",
+      "area": "UIKit/UITraitCollection",
+      "compileProbe": null
+    },
+    {
+      "name": "UITraitCollection.subscript(_:)",
+      "kind": "subscript",
+      "declaration": "subscript<T>(trait: T.Type) -> T.Value where T : UITraitDefinition, T.Value : RawRepresentable, T.Value.RawValue == Double { get }",
+      "availability": {
+        "iOS": "17.0",
+        "iPadOS": "17.0",
+        "macCatalyst": "17.0",
+        "tvOS": "17.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uitraitcollection/subscript(_:)-8rqo4",
+      "area": "UIKit/UITraitCollection",
+      "compileProbe": null
+    },
+    {
+      "name": "UITraitCollection.subscript(_:)",
+      "kind": "subscript",
+      "declaration": "subscript<T>(trait: T.Type) -> T.Value where T : _UICustomRawRepresentableTraitDefinition { get }",
+      "availability": {
+        "iOS": "17.0",
+        "iPadOS": "17.0",
+        "macCatalyst": "17.0",
+        "tvOS": "17.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uitraitcollection/subscript(_:)-90z0t",
+      "area": "UIKit/UITraitCollection",
+      "compileProbe": null
+    },
+    {
+      "name": "UITraitCollection.subscript(_:)",
+      "kind": "subscript",
+      "declaration": "subscript<T>(trait: T.Type) -> T.Value where T : UITraitDefinition, T.Value == Int? { get }",
+      "availability": {
+        "iOS": "17.0",
+        "iPadOS": "17.0",
+        "macCatalyst": "17.0",
+        "tvOS": "17.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uitraitcollection/subscript(_:)-96v58",
+      "area": "UIKit/UITraitCollection",
+      "compileProbe": null
+    },
+    {
+      "name": "UITraitCollection.subscript(_:)",
+      "kind": "subscript",
+      "declaration": "subscript<T>(trait: T.Type) -> T.Value where T : UITraitDefinition, T.Value == CGFloat? { get }",
+      "availability": {
+        "iOS": "17.0",
+        "iPadOS": "17.0",
+        "macCatalyst": "17.0",
+        "tvOS": "17.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uitraitcollection/subscript(_:)-9nfd8",
+      "area": "UIKit/UITraitCollection",
+      "compileProbe": null
+    },
+    {
+      "name": "UIUserInterfaceSizeClass",
+      "kind": "enum",
+      "declaration": "enum UIUserInterfaceSizeClass",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiuserinterfacesizeclass",
+      "area": "UIKit/UITraitCollection",
+      "compileProbe": null,
+      "membersTranscribed": true
+    },
+    {
+      "name": "UIUserInterfaceSizeClass:BitwiseCopyable",
+      "kind": "conformance",
+      "declaration": "extension UIUserInterfaceSizeClass : BitwiseCopyable",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiuserinterfacesizeclass",
+      "area": "UIKit/UITraitCollection",
+      "compileProbe": null
+    },
+    {
+      "name": "UIUserInterfaceSizeClass:Equatable",
+      "kind": "conformance",
+      "declaration": "extension UIUserInterfaceSizeClass : Equatable",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiuserinterfacesizeclass",
+      "area": "UIKit/UITraitCollection",
+      "compileProbe": null
+    },
+    {
+      "name": "UIUserInterfaceSizeClass:Hashable",
+      "kind": "conformance",
+      "declaration": "extension UIUserInterfaceSizeClass : Hashable",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiuserinterfacesizeclass",
+      "area": "UIKit/UITraitCollection",
+      "compileProbe": null
+    },
+    {
+      "name": "UIUserInterfaceSizeClass:RawRepresentable",
+      "kind": "conformance",
+      "declaration": "extension UIUserInterfaceSizeClass : RawRepresentable",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiuserinterfacesizeclass",
+      "area": "UIKit/UITraitCollection",
+      "compileProbe": null
+    },
+    {
+      "name": "UIUserInterfaceSizeClass:Sendable",
+      "kind": "conformance",
+      "declaration": "extension UIUserInterfaceSizeClass : Sendable",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiuserinterfacesizeclass",
+      "area": "UIKit/UITraitCollection",
+      "compileProbe": null
+    },
+    {
+      "name": "UIUserInterfaceSizeClass:SendableMetatype",
+      "kind": "conformance",
+      "declaration": "extension UIUserInterfaceSizeClass : SendableMetatype",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiuserinterfacesizeclass",
+      "area": "UIKit/UITraitCollection",
+      "compileProbe": null
+    },
+    {
+      "name": "UIUserInterfaceSizeClass.unspecified",
+      "kind": "case",
+      "declaration": "case unspecified",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiuserinterfacesizeclass/unspecified",
+      "area": "UIKit/UITraitCollection",
+      "compileProbe": null
+    },
+    {
+      "name": "UIUserInterfaceSizeClass.compact",
+      "kind": "case",
+      "declaration": "case compact",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiuserinterfacesizeclass/compact",
+      "area": "UIKit/UITraitCollection",
+      "compileProbe": null
+    },
+    {
+      "name": "UIUserInterfaceSizeClass.regular",
+      "kind": "case",
+      "declaration": "case regular",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiuserinterfacesizeclass/regular",
+      "area": "UIKit/UITraitCollection",
+      "compileProbe": null
+    },
+    {
+      "name": "UIUserInterfaceSizeClass.init(_:)",
+      "kind": "init",
+      "declaration": "init(_ sizeClass: UserInterfaceSizeClass?)",
+      "availability": {
+        "iOS": "14.0",
+        "iPadOS": "14.0",
+        "macCatalyst": "14.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiuserinterfacesizeclass/init(_:)",
+      "area": "UIKit/UITraitCollection",
+      "compileProbe": null
+    },
+    {
+      "name": "UIUserInterfaceSizeClass.init(rawValue:)",
+      "kind": "init",
+      "declaration": "init?(rawValue: Int)",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiuserinterfacesizeclass/init(rawvalue:)",
+      "area": "UIKit/UITraitCollection",
+      "compileProbe": null
+    },
+    {
+      "name": "UIUserInterfaceSizeClass.rawValue",
+      "kind": "property",
+      "declaration": "var rawValue: Int { get }",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swift/rawrepresentable/rawvalue-swift.property",
+      "area": "UIKit/UITraitCollection",
+      "compileProbe": null,
+      "requirementOf": "RawRepresentable"
+    },
+    {
+      "name": "UIDisplayGamut",
+      "kind": "enum",
+      "declaration": "enum UIDisplayGamut",
+      "availability": {
+        "iOS": "10.0",
+        "iPadOS": "10.0",
+        "macCatalyst": "13.1",
+        "tvOS": "10.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uidisplaygamut",
+      "area": "UIKit/UITraitCollection",
+      "compileProbe": null,
+      "membersTranscribed": true
+    },
+    {
+      "name": "UIDisplayGamut:BitwiseCopyable",
+      "kind": "conformance",
+      "declaration": "extension UIDisplayGamut : BitwiseCopyable",
+      "availability": {
+        "iOS": "10.0",
+        "iPadOS": "10.0",
+        "macCatalyst": "13.1",
+        "tvOS": "10.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uidisplaygamut",
+      "area": "UIKit/UITraitCollection",
+      "compileProbe": null
+    },
+    {
+      "name": "UIDisplayGamut:Equatable",
+      "kind": "conformance",
+      "declaration": "extension UIDisplayGamut : Equatable",
+      "availability": {
+        "iOS": "10.0",
+        "iPadOS": "10.0",
+        "macCatalyst": "13.1",
+        "tvOS": "10.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uidisplaygamut",
+      "area": "UIKit/UITraitCollection",
+      "compileProbe": null
+    },
+    {
+      "name": "UIDisplayGamut:Hashable",
+      "kind": "conformance",
+      "declaration": "extension UIDisplayGamut : Hashable",
+      "availability": {
+        "iOS": "10.0",
+        "iPadOS": "10.0",
+        "macCatalyst": "13.1",
+        "tvOS": "10.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uidisplaygamut",
+      "area": "UIKit/UITraitCollection",
+      "compileProbe": null
+    },
+    {
+      "name": "UIDisplayGamut:RawRepresentable",
+      "kind": "conformance",
+      "declaration": "extension UIDisplayGamut : RawRepresentable",
+      "availability": {
+        "iOS": "10.0",
+        "iPadOS": "10.0",
+        "macCatalyst": "13.1",
+        "tvOS": "10.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uidisplaygamut",
+      "area": "UIKit/UITraitCollection",
+      "compileProbe": null
+    },
+    {
+      "name": "UIDisplayGamut:Sendable",
+      "kind": "conformance",
+      "declaration": "extension UIDisplayGamut : Sendable",
+      "availability": {
+        "iOS": "10.0",
+        "iPadOS": "10.0",
+        "macCatalyst": "13.1",
+        "tvOS": "10.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uidisplaygamut",
+      "area": "UIKit/UITraitCollection",
+      "compileProbe": null
+    },
+    {
+      "name": "UIDisplayGamut:SendableMetatype",
+      "kind": "conformance",
+      "declaration": "extension UIDisplayGamut : SendableMetatype",
+      "availability": {
+        "iOS": "10.0",
+        "iPadOS": "10.0",
+        "macCatalyst": "13.1",
+        "tvOS": "10.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uidisplaygamut",
+      "area": "UIKit/UITraitCollection",
+      "compileProbe": null
+    },
+    {
+      "name": "UIDisplayGamut.unspecified",
+      "kind": "case",
+      "declaration": "case unspecified",
+      "availability": {
+        "iOS": "10.0",
+        "iPadOS": "10.0",
+        "macCatalyst": "13.1",
+        "tvOS": "10.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uidisplaygamut/unspecified",
+      "area": "UIKit/UITraitCollection",
+      "compileProbe": null
+    },
+    {
+      "name": "UIDisplayGamut.SRGB",
+      "kind": "case",
+      "declaration": "case SRGB",
+      "availability": {
+        "iOS": "10.0",
+        "iPadOS": "10.0",
+        "macCatalyst": "13.1",
+        "tvOS": "10.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uidisplaygamut/srgb",
+      "area": "UIKit/UITraitCollection",
+      "compileProbe": null
+    },
+    {
+      "name": "UIDisplayGamut.P3",
+      "kind": "case",
+      "declaration": "case P3",
+      "availability": {
+        "iOS": "10.0",
+        "iPadOS": "10.0",
+        "macCatalyst": "13.1",
+        "tvOS": "10.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uidisplaygamut/p3",
+      "area": "UIKit/UITraitCollection",
+      "compileProbe": null
+    },
+    {
+      "name": "UIDisplayGamut.init(rawValue:)",
+      "kind": "init",
+      "declaration": "init?(rawValue: Int)",
+      "availability": {
+        "iOS": "10.0",
+        "iPadOS": "10.0",
+        "macCatalyst": "13.1",
+        "tvOS": "10.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uidisplaygamut/init(rawvalue:)",
+      "area": "UIKit/UITraitCollection",
+      "compileProbe": null
+    },
+    {
+      "name": "UIDisplayGamut.rawValue",
+      "kind": "property",
+      "declaration": "var rawValue: Int { get }",
+      "availability": {
+        "iOS": "10.0",
+        "iPadOS": "10.0",
+        "macCatalyst": "13.1",
+        "tvOS": "10.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swift/rawrepresentable/rawvalue-swift.property",
+      "area": "UIKit/UITraitCollection",
+      "compileProbe": null,
+      "requirementOf": "RawRepresentable"
+    },
+    {
+      "name": "UIUserInterfaceIdiom",
+      "kind": "enum",
+      "declaration": "enum UIUserInterfaceIdiom",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiuserinterfaceidiom",
+      "area": "UIKit/UITraitCollection",
+      "compileProbe": null,
+      "membersTranscribed": true
+    },
+    {
+      "name": "UIUserInterfaceIdiom:BitwiseCopyable",
+      "kind": "conformance",
+      "declaration": "extension UIUserInterfaceIdiom : BitwiseCopyable",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiuserinterfaceidiom",
+      "area": "UIKit/UITraitCollection",
+      "compileProbe": null
+    },
+    {
+      "name": "UIUserInterfaceIdiom:Equatable",
+      "kind": "conformance",
+      "declaration": "extension UIUserInterfaceIdiom : Equatable",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiuserinterfaceidiom",
+      "area": "UIKit/UITraitCollection",
+      "compileProbe": null
+    },
+    {
+      "name": "UIUserInterfaceIdiom:Hashable",
+      "kind": "conformance",
+      "declaration": "extension UIUserInterfaceIdiom : Hashable",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiuserinterfaceidiom",
+      "area": "UIKit/UITraitCollection",
+      "compileProbe": null
+    },
+    {
+      "name": "UIUserInterfaceIdiom:RawRepresentable",
+      "kind": "conformance",
+      "declaration": "extension UIUserInterfaceIdiom : RawRepresentable",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiuserinterfaceidiom",
+      "area": "UIKit/UITraitCollection",
+      "compileProbe": null
+    },
+    {
+      "name": "UIUserInterfaceIdiom:Sendable",
+      "kind": "conformance",
+      "declaration": "extension UIUserInterfaceIdiom : Sendable",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiuserinterfaceidiom",
+      "area": "UIKit/UITraitCollection",
+      "compileProbe": null
+    },
+    {
+      "name": "UIUserInterfaceIdiom:SendableMetatype",
+      "kind": "conformance",
+      "declaration": "extension UIUserInterfaceIdiom : SendableMetatype",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiuserinterfaceidiom",
+      "area": "UIKit/UITraitCollection",
+      "compileProbe": null
+    },
+    {
+      "name": "UIUserInterfaceIdiom.unspecified",
+      "kind": "case",
+      "declaration": "case unspecified",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiuserinterfaceidiom/unspecified",
+      "area": "UIKit/UITraitCollection",
+      "compileProbe": null
+    },
+    {
+      "name": "UIUserInterfaceIdiom.phone",
+      "kind": "case",
+      "declaration": "case phone",
+      "availability": {
+        "iOS": "3.2",
+        "iPadOS": "3.2",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiuserinterfaceidiom/phone",
+      "area": "UIKit/UITraitCollection",
+      "compileProbe": null
+    },
+    {
+      "name": "UIUserInterfaceIdiom.pad",
+      "kind": "case",
+      "declaration": "case pad",
+      "availability": {
+        "iOS": "3.2",
+        "iPadOS": "3.2",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiuserinterfaceidiom/pad",
+      "area": "UIKit/UITraitCollection",
+      "compileProbe": null
+    },
+    {
+      "name": "UIUserInterfaceIdiom.tv",
+      "kind": "case",
+      "declaration": "case tv",
+      "availability": {
+        "iOS": "9.0",
+        "iPadOS": "9.0",
+        "macCatalyst": "13.1",
+        "tvOS": "9.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiuserinterfaceidiom/tv",
+      "area": "UIKit/UITraitCollection",
+      "compileProbe": null
+    },
+    {
+      "name": "UIUserInterfaceIdiom.carPlay",
+      "kind": "case",
+      "declaration": "case carPlay",
+      "availability": {
+        "iOS": "9.0",
+        "iPadOS": "9.0",
+        "macCatalyst": "13.1",
+        "tvOS": "9.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiuserinterfaceidiom/carplay",
+      "area": "UIKit/UITraitCollection",
+      "compileProbe": null
+    },
+    {
+      "name": "UIUserInterfaceIdiom.mac",
+      "kind": "case",
+      "declaration": "case mac",
+      "availability": {
+        "iOS": "14.0",
+        "iPadOS": "14.0",
+        "macCatalyst": "14.0",
+        "tvOS": "14.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiuserinterfaceidiom/mac",
+      "area": "UIKit/UITraitCollection",
+      "compileProbe": null
+    },
+    {
+      "name": "UIUserInterfaceIdiom.vision",
+      "kind": "case",
+      "declaration": "case vision",
+      "availability": {
+        "iOS": "17.0",
+        "iPadOS": "17.0",
+        "macCatalyst": "17.0",
+        "tvOS": "17.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiuserinterfaceidiom/vision",
+      "area": "UIKit/UITraitCollection",
+      "compileProbe": null
+    },
+    {
+      "name": "UIUserInterfaceIdiom.init(rawValue:)",
+      "kind": "init",
+      "declaration": "init?(rawValue: Int)",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiuserinterfaceidiom/init(rawvalue:)",
+      "area": "UIKit/UITraitCollection",
+      "compileProbe": null
+    },
+    {
+      "name": "UIUserInterfaceIdiom.rawValue",
+      "kind": "property",
+      "declaration": "var rawValue: Int { get }",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swift/rawrepresentable/rawvalue-swift.property",
+      "area": "UIKit/UITraitCollection",
+      "compileProbe": null,
+      "requirementOf": "RawRepresentable"
+    },
+    {
+      "name": "UIUserInterfaceLevel",
+      "kind": "enum",
+      "declaration": "enum UIUserInterfaceLevel",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiuserinterfacelevel",
+      "area": "UIKit/UITraitCollection",
+      "compileProbe": null,
+      "membersTranscribed": true
+    },
+    {
+      "name": "UIUserInterfaceLevel:BitwiseCopyable",
+      "kind": "conformance",
+      "declaration": "extension UIUserInterfaceLevel : BitwiseCopyable",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiuserinterfacelevel",
+      "area": "UIKit/UITraitCollection",
+      "compileProbe": null
+    },
+    {
+      "name": "UIUserInterfaceLevel:Equatable",
+      "kind": "conformance",
+      "declaration": "extension UIUserInterfaceLevel : Equatable",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiuserinterfacelevel",
+      "area": "UIKit/UITraitCollection",
+      "compileProbe": null
+    },
+    {
+      "name": "UIUserInterfaceLevel:Hashable",
+      "kind": "conformance",
+      "declaration": "extension UIUserInterfaceLevel : Hashable",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiuserinterfacelevel",
+      "area": "UIKit/UITraitCollection",
+      "compileProbe": null
+    },
+    {
+      "name": "UIUserInterfaceLevel:RawRepresentable",
+      "kind": "conformance",
+      "declaration": "extension UIUserInterfaceLevel : RawRepresentable",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiuserinterfacelevel",
+      "area": "UIKit/UITraitCollection",
+      "compileProbe": null
+    },
+    {
+      "name": "UIUserInterfaceLevel:Sendable",
+      "kind": "conformance",
+      "declaration": "extension UIUserInterfaceLevel : Sendable",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiuserinterfacelevel",
+      "area": "UIKit/UITraitCollection",
+      "compileProbe": null
+    },
+    {
+      "name": "UIUserInterfaceLevel:SendableMetatype",
+      "kind": "conformance",
+      "declaration": "extension UIUserInterfaceLevel : SendableMetatype",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiuserinterfacelevel",
+      "area": "UIKit/UITraitCollection",
+      "compileProbe": null
+    },
+    {
+      "name": "UIUserInterfaceLevel.unspecified",
+      "kind": "case",
+      "declaration": "case unspecified",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiuserinterfacelevel/unspecified",
+      "area": "UIKit/UITraitCollection",
+      "compileProbe": null
+    },
+    {
+      "name": "UIUserInterfaceLevel.base",
+      "kind": "case",
+      "declaration": "case base",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiuserinterfacelevel/base",
+      "area": "UIKit/UITraitCollection",
+      "compileProbe": null
+    },
+    {
+      "name": "UIUserInterfaceLevel.elevated",
+      "kind": "case",
+      "declaration": "case elevated",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiuserinterfacelevel/elevated",
+      "area": "UIKit/UITraitCollection",
+      "compileProbe": null
+    },
+    {
+      "name": "UIUserInterfaceLevel.init(rawValue:)",
+      "kind": "init",
+      "declaration": "init?(rawValue: Int)",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiuserinterfacelevel/init(rawvalue:)",
+      "area": "UIKit/UITraitCollection",
+      "compileProbe": null
+    },
+    {
+      "name": "UIUserInterfaceLevel.rawValue",
+      "kind": "property",
+      "declaration": "var rawValue: Int { get }",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swift/rawrepresentable/rawvalue-swift.property",
+      "area": "UIKit/UITraitCollection",
+      "compileProbe": null,
+      "requirementOf": "RawRepresentable"
+    },
+    {
+      "name": "UITraitEnvironmentLayoutDirection",
+      "kind": "enum",
+      "declaration": "enum UITraitEnvironmentLayoutDirection",
+      "availability": {
+        "iOS": "10.0",
+        "iPadOS": "10.0",
+        "macCatalyst": "13.1",
+        "tvOS": "10.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uitraitenvironmentlayoutdirection",
+      "area": "UIKit/UITraitCollection",
+      "compileProbe": null,
+      "membersTranscribed": true
+    },
+    {
+      "name": "UITraitEnvironmentLayoutDirection:BitwiseCopyable",
+      "kind": "conformance",
+      "declaration": "extension UITraitEnvironmentLayoutDirection : BitwiseCopyable",
+      "availability": {
+        "iOS": "10.0",
+        "iPadOS": "10.0",
+        "macCatalyst": "13.1",
+        "tvOS": "10.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uitraitenvironmentlayoutdirection",
+      "area": "UIKit/UITraitCollection",
+      "compileProbe": null
+    },
+    {
+      "name": "UITraitEnvironmentLayoutDirection:Equatable",
+      "kind": "conformance",
+      "declaration": "extension UITraitEnvironmentLayoutDirection : Equatable",
+      "availability": {
+        "iOS": "10.0",
+        "iPadOS": "10.0",
+        "macCatalyst": "13.1",
+        "tvOS": "10.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uitraitenvironmentlayoutdirection",
+      "area": "UIKit/UITraitCollection",
+      "compileProbe": null
+    },
+    {
+      "name": "UITraitEnvironmentLayoutDirection:Hashable",
+      "kind": "conformance",
+      "declaration": "extension UITraitEnvironmentLayoutDirection : Hashable",
+      "availability": {
+        "iOS": "10.0",
+        "iPadOS": "10.0",
+        "macCatalyst": "13.1",
+        "tvOS": "10.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uitraitenvironmentlayoutdirection",
+      "area": "UIKit/UITraitCollection",
+      "compileProbe": null
+    },
+    {
+      "name": "UITraitEnvironmentLayoutDirection:RawRepresentable",
+      "kind": "conformance",
+      "declaration": "extension UITraitEnvironmentLayoutDirection : RawRepresentable",
+      "availability": {
+        "iOS": "10.0",
+        "iPadOS": "10.0",
+        "macCatalyst": "13.1",
+        "tvOS": "10.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uitraitenvironmentlayoutdirection",
+      "area": "UIKit/UITraitCollection",
+      "compileProbe": null
+    },
+    {
+      "name": "UITraitEnvironmentLayoutDirection:Sendable",
+      "kind": "conformance",
+      "declaration": "extension UITraitEnvironmentLayoutDirection : Sendable",
+      "availability": {
+        "iOS": "10.0",
+        "iPadOS": "10.0",
+        "macCatalyst": "13.1",
+        "tvOS": "10.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uitraitenvironmentlayoutdirection",
+      "area": "UIKit/UITraitCollection",
+      "compileProbe": null
+    },
+    {
+      "name": "UITraitEnvironmentLayoutDirection:SendableMetatype",
+      "kind": "conformance",
+      "declaration": "extension UITraitEnvironmentLayoutDirection : SendableMetatype",
+      "availability": {
+        "iOS": "10.0",
+        "iPadOS": "10.0",
+        "macCatalyst": "13.1",
+        "tvOS": "10.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uitraitenvironmentlayoutdirection",
+      "area": "UIKit/UITraitCollection",
+      "compileProbe": null
+    },
+    {
+      "name": "UITraitEnvironmentLayoutDirection.unspecified",
+      "kind": "case",
+      "declaration": "case unspecified",
+      "availability": {
+        "iOS": "10.0",
+        "iPadOS": "10.0",
+        "macCatalyst": "13.1",
+        "tvOS": "10.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uitraitenvironmentlayoutdirection/unspecified",
+      "area": "UIKit/UITraitCollection",
+      "compileProbe": null
+    },
+    {
+      "name": "UITraitEnvironmentLayoutDirection.leftToRight",
+      "kind": "case",
+      "declaration": "case leftToRight",
+      "availability": {
+        "iOS": "10.0",
+        "iPadOS": "10.0",
+        "macCatalyst": "13.1",
+        "tvOS": "10.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uitraitenvironmentlayoutdirection/lefttoright",
+      "area": "UIKit/UITraitCollection",
+      "compileProbe": null
+    },
+    {
+      "name": "UITraitEnvironmentLayoutDirection.rightToLeft",
+      "kind": "case",
+      "declaration": "case rightToLeft",
+      "availability": {
+        "iOS": "10.0",
+        "iPadOS": "10.0",
+        "macCatalyst": "13.1",
+        "tvOS": "10.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uitraitenvironmentlayoutdirection/righttoleft",
+      "area": "UIKit/UITraitCollection",
+      "compileProbe": null
+    },
+    {
+      "name": "UITraitEnvironmentLayoutDirection.init(_:)",
+      "kind": "init",
+      "declaration": "init(_ layoutDirection: LayoutDirection)",
+      "availability": {
+        "iOS": "14.0",
+        "iPadOS": "14.0",
+        "macCatalyst": "14.0",
+        "tvOS": "14.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uitraitenvironmentlayoutdirection/init(_:)",
+      "area": "UIKit/UITraitCollection",
+      "compileProbe": null
+    },
+    {
+      "name": "UITraitEnvironmentLayoutDirection.init(rawValue:)",
+      "kind": "init",
+      "declaration": "init?(rawValue: Int)",
+      "availability": {
+        "iOS": "10.0",
+        "iPadOS": "10.0",
+        "macCatalyst": "13.1",
+        "tvOS": "10.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uitraitenvironmentlayoutdirection/init(rawvalue:)",
+      "area": "UIKit/UITraitCollection",
+      "compileProbe": null
+    },
+    {
+      "name": "UITraitEnvironmentLayoutDirection.rawValue",
+      "kind": "property",
+      "declaration": "var rawValue: Int { get }",
+      "availability": {
+        "iOS": "10.0",
+        "iPadOS": "10.0",
+        "macCatalyst": "13.1",
+        "tvOS": "10.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swift/rawrepresentable/rawvalue-swift.property",
+      "area": "UIKit/UITraitCollection",
+      "compileProbe": null,
+      "requirementOf": "RawRepresentable"
+    },
+    {
+      "name": "UIAccessibilityContrast",
+      "kind": "enum",
+      "declaration": "enum UIAccessibilityContrast",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.1",
+        "tvOS": "13.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiaccessibilitycontrast",
+      "area": "UIKit/UITraitCollection",
+      "compileProbe": null,
+      "membersTranscribed": true
+    },
+    {
+      "name": "UIAccessibilityContrast:BitwiseCopyable",
+      "kind": "conformance",
+      "declaration": "extension UIAccessibilityContrast : BitwiseCopyable",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.1",
+        "tvOS": "13.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiaccessibilitycontrast",
+      "area": "UIKit/UITraitCollection",
+      "compileProbe": null
+    },
+    {
+      "name": "UIAccessibilityContrast:Equatable",
+      "kind": "conformance",
+      "declaration": "extension UIAccessibilityContrast : Equatable",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.1",
+        "tvOS": "13.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiaccessibilitycontrast",
+      "area": "UIKit/UITraitCollection",
+      "compileProbe": null
+    },
+    {
+      "name": "UIAccessibilityContrast:Hashable",
+      "kind": "conformance",
+      "declaration": "extension UIAccessibilityContrast : Hashable",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.1",
+        "tvOS": "13.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiaccessibilitycontrast",
+      "area": "UIKit/UITraitCollection",
+      "compileProbe": null
+    },
+    {
+      "name": "UIAccessibilityContrast:RawRepresentable",
+      "kind": "conformance",
+      "declaration": "extension UIAccessibilityContrast : RawRepresentable",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.1",
+        "tvOS": "13.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiaccessibilitycontrast",
+      "area": "UIKit/UITraitCollection",
+      "compileProbe": null
+    },
+    {
+      "name": "UIAccessibilityContrast:Sendable",
+      "kind": "conformance",
+      "declaration": "extension UIAccessibilityContrast : Sendable",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.1",
+        "tvOS": "13.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiaccessibilitycontrast",
+      "area": "UIKit/UITraitCollection",
+      "compileProbe": null
+    },
+    {
+      "name": "UIAccessibilityContrast:SendableMetatype",
+      "kind": "conformance",
+      "declaration": "extension UIAccessibilityContrast : SendableMetatype",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.1",
+        "tvOS": "13.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiaccessibilitycontrast",
+      "area": "UIKit/UITraitCollection",
+      "compileProbe": null
+    },
+    {
+      "name": "UIAccessibilityContrast.unspecified",
+      "kind": "case",
+      "declaration": "case unspecified",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.1",
+        "tvOS": "13.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiaccessibilitycontrast/unspecified",
+      "area": "UIKit/UITraitCollection",
+      "compileProbe": null
+    },
+    {
+      "name": "UIAccessibilityContrast.normal",
+      "kind": "case",
+      "declaration": "case normal",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.1",
+        "tvOS": "13.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiaccessibilitycontrast/normal",
+      "area": "UIKit/UITraitCollection",
+      "compileProbe": null
+    },
+    {
+      "name": "UIAccessibilityContrast.high",
+      "kind": "case",
+      "declaration": "case high",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.1",
+        "tvOS": "13.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiaccessibilitycontrast/high",
+      "area": "UIKit/UITraitCollection",
+      "compileProbe": null
+    },
+    {
+      "name": "UIAccessibilityContrast.init(_:)",
+      "kind": "init",
+      "declaration": "init(_ colorSchemeContrast: ColorSchemeContrast?)",
+      "availability": {
+        "iOS": "14.0",
+        "iPadOS": "14.0",
+        "macCatalyst": "14.0",
+        "tvOS": "14.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiaccessibilitycontrast/init(_:)",
+      "area": "UIKit/UITraitCollection",
+      "compileProbe": null
+    },
+    {
+      "name": "UIAccessibilityContrast.init(rawValue:)",
+      "kind": "init",
+      "declaration": "init?(rawValue: Int)",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.1",
+        "tvOS": "13.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiaccessibilitycontrast/init(rawvalue:)",
+      "area": "UIKit/UITraitCollection",
+      "compileProbe": null
+    },
+    {
+      "name": "UIAccessibilityContrast.rawValue",
+      "kind": "property",
+      "declaration": "var rawValue: Int { get }",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.1",
+        "tvOS": "13.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swift/rawrepresentable/rawvalue-swift.property",
+      "area": "UIKit/UITraitCollection",
+      "compileProbe": null,
+      "requirementOf": "RawRepresentable"
+    },
+    {
+      "name": "UILegibilityWeight",
+      "kind": "enum",
+      "declaration": "enum UILegibilityWeight",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.1",
+        "tvOS": "13.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uilegibilityweight",
+      "area": "UIKit/UITraitCollection",
+      "compileProbe": null,
+      "membersTranscribed": true
+    },
+    {
+      "name": "UILegibilityWeight:BitwiseCopyable",
+      "kind": "conformance",
+      "declaration": "extension UILegibilityWeight : BitwiseCopyable",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.1",
+        "tvOS": "13.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uilegibilityweight",
+      "area": "UIKit/UITraitCollection",
+      "compileProbe": null
+    },
+    {
+      "name": "UILegibilityWeight:Equatable",
+      "kind": "conformance",
+      "declaration": "extension UILegibilityWeight : Equatable",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.1",
+        "tvOS": "13.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uilegibilityweight",
+      "area": "UIKit/UITraitCollection",
+      "compileProbe": null
+    },
+    {
+      "name": "UILegibilityWeight:Hashable",
+      "kind": "conformance",
+      "declaration": "extension UILegibilityWeight : Hashable",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.1",
+        "tvOS": "13.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uilegibilityweight",
+      "area": "UIKit/UITraitCollection",
+      "compileProbe": null
+    },
+    {
+      "name": "UILegibilityWeight:RawRepresentable",
+      "kind": "conformance",
+      "declaration": "extension UILegibilityWeight : RawRepresentable",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.1",
+        "tvOS": "13.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uilegibilityweight",
+      "area": "UIKit/UITraitCollection",
+      "compileProbe": null
+    },
+    {
+      "name": "UILegibilityWeight:Sendable",
+      "kind": "conformance",
+      "declaration": "extension UILegibilityWeight : Sendable",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.1",
+        "tvOS": "13.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uilegibilityweight",
+      "area": "UIKit/UITraitCollection",
+      "compileProbe": null
+    },
+    {
+      "name": "UILegibilityWeight:SendableMetatype",
+      "kind": "conformance",
+      "declaration": "extension UILegibilityWeight : SendableMetatype",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.1",
+        "tvOS": "13.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uilegibilityweight",
+      "area": "UIKit/UITraitCollection",
+      "compileProbe": null
+    },
+    {
+      "name": "UILegibilityWeight.unspecified",
+      "kind": "case",
+      "declaration": "case unspecified",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.1",
+        "tvOS": "13.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uilegibilityweight/unspecified",
+      "area": "UIKit/UITraitCollection",
+      "compileProbe": null
+    },
+    {
+      "name": "UILegibilityWeight.regular",
+      "kind": "case",
+      "declaration": "case regular",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.1",
+        "tvOS": "13.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uilegibilityweight/regular",
+      "area": "UIKit/UITraitCollection",
+      "compileProbe": null
+    },
+    {
+      "name": "UILegibilityWeight.bold",
+      "kind": "case",
+      "declaration": "case bold",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.1",
+        "tvOS": "13.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uilegibilityweight/bold",
+      "area": "UIKit/UITraitCollection",
+      "compileProbe": null
+    },
+    {
+      "name": "UILegibilityWeight.init(_:)",
+      "kind": "init",
+      "declaration": "init(_ legibilityWeight: LegibilityWeight?)",
+      "availability": {
+        "iOS": "14.0",
+        "iPadOS": "14.0",
+        "macCatalyst": "14.0",
+        "tvOS": "14.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uilegibilityweight/init(_:)",
+      "area": "UIKit/UITraitCollection",
+      "compileProbe": null
+    },
+    {
+      "name": "UILegibilityWeight.init(rawValue:)",
+      "kind": "init",
+      "declaration": "init?(rawValue: Int)",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.1",
+        "tvOS": "13.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uilegibilityweight/init(rawvalue:)",
+      "area": "UIKit/UITraitCollection",
+      "compileProbe": null
+    },
+    {
+      "name": "UILegibilityWeight.rawValue",
+      "kind": "property",
+      "declaration": "var rawValue: Int { get }",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.1",
+        "tvOS": "13.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swift/rawrepresentable/rawvalue-swift.property",
+      "area": "UIKit/UITraitCollection",
+      "compileProbe": null,
+      "requirementOf": "RawRepresentable"
+    },
+    {
+      "name": "UIUserInterfaceActiveAppearance",
+      "kind": "enum",
+      "declaration": "enum UIUserInterfaceActiveAppearance",
+      "availability": {
+        "iOS": "14.0",
+        "iPadOS": "14.0",
+        "macCatalyst": "14.0",
+        "tvOS": "14.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiuserinterfaceactiveappearance",
+      "area": "UIKit/UITraitCollection",
+      "compileProbe": null,
+      "membersTranscribed": true
+    },
+    {
+      "name": "UIUserInterfaceActiveAppearance:BitwiseCopyable",
+      "kind": "conformance",
+      "declaration": "extension UIUserInterfaceActiveAppearance : BitwiseCopyable",
+      "availability": {
+        "iOS": "14.0",
+        "iPadOS": "14.0",
+        "macCatalyst": "14.0",
+        "tvOS": "14.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiuserinterfaceactiveappearance",
+      "area": "UIKit/UITraitCollection",
+      "compileProbe": null
+    },
+    {
+      "name": "UIUserInterfaceActiveAppearance:Equatable",
+      "kind": "conformance",
+      "declaration": "extension UIUserInterfaceActiveAppearance : Equatable",
+      "availability": {
+        "iOS": "14.0",
+        "iPadOS": "14.0",
+        "macCatalyst": "14.0",
+        "tvOS": "14.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiuserinterfaceactiveappearance",
+      "area": "UIKit/UITraitCollection",
+      "compileProbe": null
+    },
+    {
+      "name": "UIUserInterfaceActiveAppearance:Hashable",
+      "kind": "conformance",
+      "declaration": "extension UIUserInterfaceActiveAppearance : Hashable",
+      "availability": {
+        "iOS": "14.0",
+        "iPadOS": "14.0",
+        "macCatalyst": "14.0",
+        "tvOS": "14.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiuserinterfaceactiveappearance",
+      "area": "UIKit/UITraitCollection",
+      "compileProbe": null
+    },
+    {
+      "name": "UIUserInterfaceActiveAppearance:RawRepresentable",
+      "kind": "conformance",
+      "declaration": "extension UIUserInterfaceActiveAppearance : RawRepresentable",
+      "availability": {
+        "iOS": "14.0",
+        "iPadOS": "14.0",
+        "macCatalyst": "14.0",
+        "tvOS": "14.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiuserinterfaceactiveappearance",
+      "area": "UIKit/UITraitCollection",
+      "compileProbe": null
+    },
+    {
+      "name": "UIUserInterfaceActiveAppearance:Sendable",
+      "kind": "conformance",
+      "declaration": "extension UIUserInterfaceActiveAppearance : Sendable",
+      "availability": {
+        "iOS": "14.0",
+        "iPadOS": "14.0",
+        "macCatalyst": "14.0",
+        "tvOS": "14.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiuserinterfaceactiveappearance",
+      "area": "UIKit/UITraitCollection",
+      "compileProbe": null
+    },
+    {
+      "name": "UIUserInterfaceActiveAppearance:SendableMetatype",
+      "kind": "conformance",
+      "declaration": "extension UIUserInterfaceActiveAppearance : SendableMetatype",
+      "availability": {
+        "iOS": "14.0",
+        "iPadOS": "14.0",
+        "macCatalyst": "14.0",
+        "tvOS": "14.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiuserinterfaceactiveappearance",
+      "area": "UIKit/UITraitCollection",
+      "compileProbe": null
+    },
+    {
+      "name": "UIUserInterfaceActiveAppearance.unspecified",
+      "kind": "case",
+      "declaration": "case unspecified",
+      "availability": {
+        "iOS": "14.0",
+        "iPadOS": "14.0",
+        "macCatalyst": "14.0",
+        "tvOS": "14.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiuserinterfaceactiveappearance/unspecified",
+      "area": "UIKit/UITraitCollection",
+      "compileProbe": null
+    },
+    {
+      "name": "UIUserInterfaceActiveAppearance.inactive",
+      "kind": "case",
+      "declaration": "case inactive",
+      "availability": {
+        "iOS": "14.0",
+        "iPadOS": "14.0",
+        "macCatalyst": "14.0",
+        "tvOS": "14.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiuserinterfaceactiveappearance/inactive",
+      "area": "UIKit/UITraitCollection",
+      "compileProbe": null
+    },
+    {
+      "name": "UIUserInterfaceActiveAppearance.active",
+      "kind": "case",
+      "declaration": "case active",
+      "availability": {
+        "iOS": "14.0",
+        "iPadOS": "14.0",
+        "macCatalyst": "14.0",
+        "tvOS": "14.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiuserinterfaceactiveappearance/active",
+      "area": "UIKit/UITraitCollection",
+      "compileProbe": null
+    },
+    {
+      "name": "UIUserInterfaceActiveAppearance.init(rawValue:)",
+      "kind": "init",
+      "declaration": "init?(rawValue: Int)",
+      "availability": {
+        "iOS": "14.0",
+        "iPadOS": "14.0",
+        "macCatalyst": "14.0",
+        "tvOS": "14.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiuserinterfaceactiveappearance/init(rawvalue:)",
+      "area": "UIKit/UITraitCollection",
+      "compileProbe": null
+    },
+    {
+      "name": "UIUserInterfaceActiveAppearance.rawValue",
+      "kind": "property",
+      "declaration": "var rawValue: Int { get }",
+      "availability": {
+        "iOS": "14.0",
+        "iPadOS": "14.0",
+        "macCatalyst": "14.0",
+        "tvOS": "14.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swift/rawrepresentable/rawvalue-swift.property",
+      "area": "UIKit/UITraitCollection",
+      "compileProbe": null,
+      "requirementOf": "RawRepresentable"
+    },
+    {
+      "name": "UINSToolbarItemPresentationSize",
+      "kind": "enum",
+      "declaration": "enum UINSToolbarItemPresentationSize",
+      "availability": {
+        "macCatalyst": "16.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uinstoolbaritempresentationsize",
+      "area": "UIKit/UITraitCollection",
+      "compileProbe": null,
+      "membersTranscribed": true
+    },
+    {
+      "name": "UINSToolbarItemPresentationSize:BitwiseCopyable",
+      "kind": "conformance",
+      "declaration": "extension UINSToolbarItemPresentationSize : BitwiseCopyable",
+      "availability": {
+        "macCatalyst": "16.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uinstoolbaritempresentationsize",
+      "area": "UIKit/UITraitCollection",
+      "compileProbe": null
+    },
+    {
+      "name": "UINSToolbarItemPresentationSize:Equatable",
+      "kind": "conformance",
+      "declaration": "extension UINSToolbarItemPresentationSize : Equatable",
+      "availability": {
+        "macCatalyst": "16.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uinstoolbaritempresentationsize",
+      "area": "UIKit/UITraitCollection",
+      "compileProbe": null
+    },
+    {
+      "name": "UINSToolbarItemPresentationSize:Hashable",
+      "kind": "conformance",
+      "declaration": "extension UINSToolbarItemPresentationSize : Hashable",
+      "availability": {
+        "macCatalyst": "16.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uinstoolbaritempresentationsize",
+      "area": "UIKit/UITraitCollection",
+      "compileProbe": null
+    },
+    {
+      "name": "UINSToolbarItemPresentationSize:RawRepresentable",
+      "kind": "conformance",
+      "declaration": "extension UINSToolbarItemPresentationSize : RawRepresentable",
+      "availability": {
+        "macCatalyst": "16.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uinstoolbaritempresentationsize",
+      "area": "UIKit/UITraitCollection",
+      "compileProbe": null
+    },
+    {
+      "name": "UINSToolbarItemPresentationSize:Sendable",
+      "kind": "conformance",
+      "declaration": "extension UINSToolbarItemPresentationSize : Sendable",
+      "availability": {
+        "macCatalyst": "16.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uinstoolbaritempresentationsize",
+      "area": "UIKit/UITraitCollection",
+      "compileProbe": null
+    },
+    {
+      "name": "UINSToolbarItemPresentationSize:SendableMetatype",
+      "kind": "conformance",
+      "declaration": "extension UINSToolbarItemPresentationSize : SendableMetatype",
+      "availability": {
+        "macCatalyst": "16.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uinstoolbaritempresentationsize",
+      "area": "UIKit/UITraitCollection",
+      "compileProbe": null
+    },
+    {
+      "name": "UINSToolbarItemPresentationSize.regular",
+      "kind": "case",
+      "declaration": "case regular",
+      "availability": {
+        "macCatalyst": "16.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uinstoolbaritempresentationsize/regular",
+      "area": "UIKit/UITraitCollection",
+      "compileProbe": null
+    },
+    {
+      "name": "UINSToolbarItemPresentationSize.small",
+      "kind": "case",
+      "declaration": "case small",
+      "availability": {
+        "macCatalyst": "16.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uinstoolbaritempresentationsize/small",
+      "area": "UIKit/UITraitCollection",
+      "compileProbe": null
+    },
+    {
+      "name": "UINSToolbarItemPresentationSize.large",
+      "kind": "case",
+      "declaration": "case large",
+      "availability": {
+        "macCatalyst": "16.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uinstoolbaritempresentationsize/large",
+      "area": "UIKit/UITraitCollection",
+      "compileProbe": null
+    },
+    {
+      "name": "UINSToolbarItemPresentationSize.unspecified",
+      "kind": "case",
+      "declaration": "case unspecified",
+      "availability": {
+        "macCatalyst": "16.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uinstoolbaritempresentationsize/unspecified",
+      "area": "UIKit/UITraitCollection",
+      "compileProbe": null
+    },
+    {
+      "name": "UINSToolbarItemPresentationSize.init(rawValue:)",
+      "kind": "init",
+      "declaration": "init?(rawValue: Int)",
+      "availability": {
+        "macCatalyst": "16.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uinstoolbaritempresentationsize/init(rawvalue:)",
+      "area": "UIKit/UITraitCollection",
+      "compileProbe": null
+    },
+    {
+      "name": "UINSToolbarItemPresentationSize.rawValue",
+      "kind": "property",
+      "declaration": "var rawValue: Int { get }",
+      "availability": {
+        "macCatalyst": "16.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swift/rawrepresentable/rawvalue-swift.property",
+      "area": "UIKit/UITraitCollection",
+      "compileProbe": null,
+      "requirementOf": "RawRepresentable"
+    },
+    {
+      "name": "UIHDRHeadroomUsageLimit",
+      "kind": "enum",
+      "declaration": "enum UIHDRHeadroomUsageLimit",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uihdrheadroomusagelimit",
+      "area": "UIKit/UITraitCollection",
+      "compileProbe": null,
+      "membersTranscribed": true
+    },
+    {
+      "name": "UIHDRHeadroomUsageLimit:BitwiseCopyable",
+      "kind": "conformance",
+      "declaration": "extension UIHDRHeadroomUsageLimit : BitwiseCopyable",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uihdrheadroomusagelimit",
+      "area": "UIKit/UITraitCollection",
+      "compileProbe": null
+    },
+    {
+      "name": "UIHDRHeadroomUsageLimit:Equatable",
+      "kind": "conformance",
+      "declaration": "extension UIHDRHeadroomUsageLimit : Equatable",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uihdrheadroomusagelimit",
+      "area": "UIKit/UITraitCollection",
+      "compileProbe": null
+    },
+    {
+      "name": "UIHDRHeadroomUsageLimit:Hashable",
+      "kind": "conformance",
+      "declaration": "extension UIHDRHeadroomUsageLimit : Hashable",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uihdrheadroomusagelimit",
+      "area": "UIKit/UITraitCollection",
+      "compileProbe": null
+    },
+    {
+      "name": "UIHDRHeadroomUsageLimit:RawRepresentable",
+      "kind": "conformance",
+      "declaration": "extension UIHDRHeadroomUsageLimit : RawRepresentable",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uihdrheadroomusagelimit",
+      "area": "UIKit/UITraitCollection",
+      "compileProbe": null
+    },
+    {
+      "name": "UIHDRHeadroomUsageLimit:Sendable",
+      "kind": "conformance",
+      "declaration": "extension UIHDRHeadroomUsageLimit : Sendable",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uihdrheadroomusagelimit",
+      "area": "UIKit/UITraitCollection",
+      "compileProbe": null
+    },
+    {
+      "name": "UIHDRHeadroomUsageLimit:SendableMetatype",
+      "kind": "conformance",
+      "declaration": "extension UIHDRHeadroomUsageLimit : SendableMetatype",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uihdrheadroomusagelimit",
+      "area": "UIKit/UITraitCollection",
+      "compileProbe": null
+    },
+    {
+      "name": "UIHDRHeadroomUsageLimit.active",
+      "kind": "case",
+      "declaration": "case active",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uihdrheadroomusagelimit/active",
+      "area": "UIKit/UITraitCollection",
+      "compileProbe": null
+    },
+    {
+      "name": "UIHDRHeadroomUsageLimit.inactive",
+      "kind": "case",
+      "declaration": "case inactive",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uihdrheadroomusagelimit/inactive",
+      "area": "UIKit/UITraitCollection",
+      "compileProbe": null
+    },
+    {
+      "name": "UIHDRHeadroomUsageLimit.unspecified",
+      "kind": "case",
+      "declaration": "case unspecified",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uihdrheadroomusagelimit/unspecified",
+      "area": "UIKit/UITraitCollection",
+      "compileProbe": null
+    },
+    {
+      "name": "UIHDRHeadroomUsageLimit.init(rawValue:)",
+      "kind": "init",
+      "declaration": "init?(rawValue: Int)",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uihdrheadroomusagelimit/init(rawvalue:)",
+      "area": "UIKit/UITraitCollection",
+      "compileProbe": null
+    },
+    {
+      "name": "UIHDRHeadroomUsageLimit.rawValue",
+      "kind": "property",
+      "declaration": "var rawValue: Int { get }",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swift/rawrepresentable/rawvalue-swift.property",
+      "area": "UIKit/UITraitCollection",
+      "compileProbe": null,
+      "requirementOf": "RawRepresentable"
+    },
+    {
+      "name": "UIForceTouchCapability",
+      "kind": "enum",
+      "declaration": "enum UIForceTouchCapability",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiforcetouchcapability",
+      "area": "UIKit/UITraitCollection",
+      "compileProbe": null,
+      "membersTranscribed": true
+    },
+    {
+      "name": "UIForceTouchCapability:BitwiseCopyable",
+      "kind": "conformance",
+      "declaration": "extension UIForceTouchCapability : BitwiseCopyable",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiforcetouchcapability",
+      "area": "UIKit/UITraitCollection",
+      "compileProbe": null
+    },
+    {
+      "name": "UIForceTouchCapability:Equatable",
+      "kind": "conformance",
+      "declaration": "extension UIForceTouchCapability : Equatable",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiforcetouchcapability",
+      "area": "UIKit/UITraitCollection",
+      "compileProbe": null
+    },
+    {
+      "name": "UIForceTouchCapability:Hashable",
+      "kind": "conformance",
+      "declaration": "extension UIForceTouchCapability : Hashable",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiforcetouchcapability",
+      "area": "UIKit/UITraitCollection",
+      "compileProbe": null
+    },
+    {
+      "name": "UIForceTouchCapability:RawRepresentable",
+      "kind": "conformance",
+      "declaration": "extension UIForceTouchCapability : RawRepresentable",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiforcetouchcapability",
+      "area": "UIKit/UITraitCollection",
+      "compileProbe": null
+    },
+    {
+      "name": "UIForceTouchCapability:Sendable",
+      "kind": "conformance",
+      "declaration": "extension UIForceTouchCapability : Sendable",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiforcetouchcapability",
+      "area": "UIKit/UITraitCollection",
+      "compileProbe": null
+    },
+    {
+      "name": "UIForceTouchCapability:SendableMetatype",
+      "kind": "conformance",
+      "declaration": "extension UIForceTouchCapability : SendableMetatype",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiforcetouchcapability",
+      "area": "UIKit/UITraitCollection",
+      "compileProbe": null
+    },
+    {
+      "name": "UIForceTouchCapability.unknown",
+      "kind": "case",
+      "declaration": "case unknown",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiforcetouchcapability/unknown",
+      "area": "UIKit/UITraitCollection",
+      "compileProbe": null
+    },
+    {
+      "name": "UIForceTouchCapability.available",
+      "kind": "case",
+      "declaration": "case available",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiforcetouchcapability/available",
+      "area": "UIKit/UITraitCollection",
+      "compileProbe": null
+    },
+    {
+      "name": "UIForceTouchCapability.unavailable",
+      "kind": "case",
+      "declaration": "case unavailable",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiforcetouchcapability/unavailable",
+      "area": "UIKit/UITraitCollection",
+      "compileProbe": null
+    },
+    {
+      "name": "UIForceTouchCapability.init(rawValue:)",
+      "kind": "init",
+      "declaration": "init?(rawValue: Int)",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiforcetouchcapability/init(rawvalue:)",
+      "area": "UIKit/UITraitCollection",
+      "compileProbe": null
+    },
+    {
+      "name": "UIForceTouchCapability.rawValue",
+      "kind": "property",
+      "declaration": "var rawValue: Int { get }",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swift/rawrepresentable/rawvalue-swift.property",
+      "area": "UIKit/UITraitCollection",
+      "compileProbe": null,
+      "requirementOf": "RawRepresentable"
+    },
+    {
+      "name": "UIListEnvironment",
+      "kind": "enum",
+      "declaration": "enum UIListEnvironment",
+      "availability": {
+        "iOS": "18.0",
+        "iPadOS": "18.0",
+        "macCatalyst": "18.0",
+        "tvOS": "18.0",
+        "visionOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uilistenvironment",
+      "area": "UIKit/UITraitCollection",
+      "compileProbe": null,
+      "membersTranscribed": true
+    },
+    {
+      "name": "UIListEnvironment:BitwiseCopyable",
+      "kind": "conformance",
+      "declaration": "extension UIListEnvironment : BitwiseCopyable",
+      "availability": {
+        "iOS": "18.0",
+        "iPadOS": "18.0",
+        "macCatalyst": "18.0",
+        "tvOS": "18.0",
+        "visionOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uilistenvironment",
+      "area": "UIKit/UITraitCollection",
+      "compileProbe": null
+    },
+    {
+      "name": "UIListEnvironment:Equatable",
+      "kind": "conformance",
+      "declaration": "extension UIListEnvironment : Equatable",
+      "availability": {
+        "iOS": "18.0",
+        "iPadOS": "18.0",
+        "macCatalyst": "18.0",
+        "tvOS": "18.0",
+        "visionOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uilistenvironment",
+      "area": "UIKit/UITraitCollection",
+      "compileProbe": null
+    },
+    {
+      "name": "UIListEnvironment:Hashable",
+      "kind": "conformance",
+      "declaration": "extension UIListEnvironment : Hashable",
+      "availability": {
+        "iOS": "18.0",
+        "iPadOS": "18.0",
+        "macCatalyst": "18.0",
+        "tvOS": "18.0",
+        "visionOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uilistenvironment",
+      "area": "UIKit/UITraitCollection",
+      "compileProbe": null
+    },
+    {
+      "name": "UIListEnvironment:RawRepresentable",
+      "kind": "conformance",
+      "declaration": "extension UIListEnvironment : RawRepresentable",
+      "availability": {
+        "iOS": "18.0",
+        "iPadOS": "18.0",
+        "macCatalyst": "18.0",
+        "tvOS": "18.0",
+        "visionOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uilistenvironment",
+      "area": "UIKit/UITraitCollection",
+      "compileProbe": null
+    },
+    {
+      "name": "UIListEnvironment:Sendable",
+      "kind": "conformance",
+      "declaration": "extension UIListEnvironment : Sendable",
+      "availability": {
+        "iOS": "18.0",
+        "iPadOS": "18.0",
+        "macCatalyst": "18.0",
+        "tvOS": "18.0",
+        "visionOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uilistenvironment",
+      "area": "UIKit/UITraitCollection",
+      "compileProbe": null
+    },
+    {
+      "name": "UIListEnvironment:SendableMetatype",
+      "kind": "conformance",
+      "declaration": "extension UIListEnvironment : SendableMetatype",
+      "availability": {
+        "iOS": "18.0",
+        "iPadOS": "18.0",
+        "macCatalyst": "18.0",
+        "tvOS": "18.0",
+        "visionOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uilistenvironment",
+      "area": "UIKit/UITraitCollection",
+      "compileProbe": null
+    },
+    {
+      "name": "UIListEnvironment.unspecified",
+      "kind": "case",
+      "declaration": "case unspecified",
+      "availability": {
+        "iOS": "18.0",
+        "iPadOS": "18.0",
+        "macCatalyst": "18.0",
+        "tvOS": "18.0",
+        "visionOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uilistenvironment/unspecified",
+      "area": "UIKit/UITraitCollection",
+      "compileProbe": null
+    },
+    {
+      "name": "UIListEnvironment.none",
+      "kind": "case",
+      "declaration": "case none",
+      "availability": {
+        "iOS": "18.0",
+        "iPadOS": "18.0",
+        "macCatalyst": "18.0",
+        "tvOS": "18.0",
+        "visionOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uilistenvironment/none",
+      "area": "UIKit/UITraitCollection",
+      "compileProbe": null
+    },
+    {
+      "name": "UIListEnvironment.plain",
+      "kind": "case",
+      "declaration": "case plain",
+      "availability": {
+        "iOS": "18.0",
+        "iPadOS": "18.0",
+        "macCatalyst": "18.0",
+        "tvOS": "18.0",
+        "visionOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uilistenvironment/plain",
+      "area": "UIKit/UITraitCollection",
+      "compileProbe": null
+    },
+    {
+      "name": "UIListEnvironment.grouped",
+      "kind": "case",
+      "declaration": "case grouped",
+      "availability": {
+        "iOS": "18.0",
+        "iPadOS": "18.0",
+        "macCatalyst": "18.0",
+        "tvOS": "18.0",
+        "visionOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uilistenvironment/grouped",
+      "area": "UIKit/UITraitCollection",
+      "compileProbe": null
+    },
+    {
+      "name": "UIListEnvironment.insetGrouped",
+      "kind": "case",
+      "declaration": "case insetGrouped",
+      "availability": {
+        "iOS": "18.0",
+        "iPadOS": "18.0",
+        "macCatalyst": "18.0",
+        "visionOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uilistenvironment/insetgrouped",
+      "area": "UIKit/UITraitCollection",
+      "compileProbe": null
+    },
+    {
+      "name": "UIListEnvironment.sidebar",
+      "kind": "case",
+      "declaration": "case sidebar",
+      "availability": {
+        "iOS": "18.0",
+        "iPadOS": "18.0",
+        "macCatalyst": "18.0",
+        "visionOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uilistenvironment/sidebar",
+      "area": "UIKit/UITraitCollection",
+      "compileProbe": null
+    },
+    {
+      "name": "UIListEnvironment.sidebarPlain",
+      "kind": "case",
+      "declaration": "case sidebarPlain",
+      "availability": {
+        "iOS": "18.0",
+        "iPadOS": "18.0",
+        "macCatalyst": "18.0",
+        "visionOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uilistenvironment/sidebarplain",
+      "area": "UIKit/UITraitCollection",
+      "compileProbe": null
+    },
+    {
+      "name": "UIListEnvironment.init(rawValue:)",
+      "kind": "init",
+      "declaration": "init?(rawValue: Int)",
+      "availability": {
+        "iOS": "18.0",
+        "iPadOS": "18.0",
+        "macCatalyst": "18.0",
+        "tvOS": "18.0",
+        "visionOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uilistenvironment/init(rawvalue:)",
+      "area": "UIKit/UITraitCollection",
+      "compileProbe": null
+    },
+    {
+      "name": "UIListEnvironment.rawValue",
+      "kind": "property",
+      "declaration": "var rawValue: Int { get }",
+      "availability": {
+        "iOS": "18.0",
+        "iPadOS": "18.0",
+        "macCatalyst": "18.0",
+        "tvOS": "18.0",
+        "visionOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swift/rawrepresentable/rawvalue-swift.property",
+      "area": "UIKit/UITraitCollection",
+      "compileProbe": null,
+      "requirementOf": "RawRepresentable"
+    },
+    {
+      "name": "UISceneCaptureState",
+      "kind": "enum",
+      "declaration": "enum UISceneCaptureState",
+      "availability": {
+        "iOS": "17.0",
+        "iPadOS": "17.0",
+        "macCatalyst": "17.0",
+        "tvOS": "17.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiscenecapturestate",
+      "area": "UIKit/UITraitCollection",
+      "compileProbe": null,
+      "membersTranscribed": true
+    },
+    {
+      "name": "UISceneCaptureState:BitwiseCopyable",
+      "kind": "conformance",
+      "declaration": "extension UISceneCaptureState : BitwiseCopyable",
+      "availability": {
+        "iOS": "17.0",
+        "iPadOS": "17.0",
+        "macCatalyst": "17.0",
+        "tvOS": "17.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiscenecapturestate",
+      "area": "UIKit/UITraitCollection",
+      "compileProbe": null
+    },
+    {
+      "name": "UISceneCaptureState:Equatable",
+      "kind": "conformance",
+      "declaration": "extension UISceneCaptureState : Equatable",
+      "availability": {
+        "iOS": "17.0",
+        "iPadOS": "17.0",
+        "macCatalyst": "17.0",
+        "tvOS": "17.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiscenecapturestate",
+      "area": "UIKit/UITraitCollection",
+      "compileProbe": null
+    },
+    {
+      "name": "UISceneCaptureState:Hashable",
+      "kind": "conformance",
+      "declaration": "extension UISceneCaptureState : Hashable",
+      "availability": {
+        "iOS": "17.0",
+        "iPadOS": "17.0",
+        "macCatalyst": "17.0",
+        "tvOS": "17.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiscenecapturestate",
+      "area": "UIKit/UITraitCollection",
+      "compileProbe": null
+    },
+    {
+      "name": "UISceneCaptureState:RawRepresentable",
+      "kind": "conformance",
+      "declaration": "extension UISceneCaptureState : RawRepresentable",
+      "availability": {
+        "iOS": "17.0",
+        "iPadOS": "17.0",
+        "macCatalyst": "17.0",
+        "tvOS": "17.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiscenecapturestate",
+      "area": "UIKit/UITraitCollection",
+      "compileProbe": null
+    },
+    {
+      "name": "UISceneCaptureState:Sendable",
+      "kind": "conformance",
+      "declaration": "extension UISceneCaptureState : Sendable",
+      "availability": {
+        "iOS": "17.0",
+        "iPadOS": "17.0",
+        "macCatalyst": "17.0",
+        "tvOS": "17.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiscenecapturestate",
+      "area": "UIKit/UITraitCollection",
+      "compileProbe": null
+    },
+    {
+      "name": "UISceneCaptureState:SendableMetatype",
+      "kind": "conformance",
+      "declaration": "extension UISceneCaptureState : SendableMetatype",
+      "availability": {
+        "iOS": "17.0",
+        "iPadOS": "17.0",
+        "macCatalyst": "17.0",
+        "tvOS": "17.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiscenecapturestate",
+      "area": "UIKit/UITraitCollection",
+      "compileProbe": null
+    },
+    {
+      "name": "UISceneCaptureState.active",
+      "kind": "case",
+      "declaration": "case active",
+      "availability": {
+        "iOS": "17.0",
+        "iPadOS": "17.0",
+        "macCatalyst": "17.0",
+        "tvOS": "17.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiscenecapturestate/active",
+      "area": "UIKit/UITraitCollection",
+      "compileProbe": null
+    },
+    {
+      "name": "UISceneCaptureState.inactive",
+      "kind": "case",
+      "declaration": "case inactive",
+      "availability": {
+        "iOS": "17.0",
+        "iPadOS": "17.0",
+        "macCatalyst": "17.0",
+        "tvOS": "17.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiscenecapturestate/inactive",
+      "area": "UIKit/UITraitCollection",
+      "compileProbe": null
+    },
+    {
+      "name": "UISceneCaptureState.unspecified",
+      "kind": "case",
+      "declaration": "case unspecified",
+      "availability": {
+        "iOS": "17.0",
+        "iPadOS": "17.0",
+        "macCatalyst": "17.0",
+        "tvOS": "17.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiscenecapturestate/unspecified",
+      "area": "UIKit/UITraitCollection",
+      "compileProbe": null
+    },
+    {
+      "name": "UISceneCaptureState.init(rawValue:)",
+      "kind": "init",
+      "declaration": "init?(rawValue: Int)",
+      "availability": {
+        "iOS": "17.0",
+        "iPadOS": "17.0",
+        "macCatalyst": "17.0",
+        "tvOS": "17.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiscenecapturestate/init(rawvalue:)",
+      "area": "UIKit/UITraitCollection",
+      "compileProbe": null
+    },
+    {
+      "name": "UISceneCaptureState.rawValue",
+      "kind": "property",
+      "declaration": "var rawValue: Int { get }",
+      "availability": {
+        "iOS": "17.0",
+        "iPadOS": "17.0",
+        "macCatalyst": "17.0",
+        "tvOS": "17.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swift/rawrepresentable/rawvalue-swift.property",
+      "area": "UIKit/UITraitCollection",
+      "compileProbe": null,
+      "requirementOf": "RawRepresentable"
+    },
+    {
+      "name": "UIMutableTraits",
+      "kind": "protocol",
+      "declaration": "protocol UIMutableTraits",
+      "availability": {
+        "iOS": "17.0",
+        "iPadOS": "17.0",
+        "macCatalyst": "17.0",
+        "tvOS": "17.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uimutabletraits-13ja5",
+      "area": "UIKit/UITraitCollection",
+      "compileProbe": null,
+      "membersTranscribed": true
+    },
+    {
+      "name": "UITraitDefinition",
+      "kind": "protocol",
+      "declaration": "protocol UITraitDefinition",
+      "availability": {
+        "iOS": "17.0",
+        "iPadOS": "17.0",
+        "macCatalyst": "17.0",
+        "tvOS": "17.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uitraitdefinition-64c15",
+      "area": "UIKit/UITraitCollection",
+      "compileProbe": null,
+      "membersTranscribed": true
+    },
+    {
+      "name": "UITrait",
+      "kind": "typealias",
+      "declaration": "typealias UITrait = any UITraitDefinition.Type",
+      "availability": {
+        "iOS": "17.0",
+        "iPadOS": "17.0",
+        "macCatalyst": "17.0",
+        "tvOS": "17.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uitrait-9423",
+      "area": "UIKit/UITraitCollection",
+      "compileProbe": null
+    },
+    {
+      "name": "UIMutableTraits.accessibilityContrast",
+      "kind": "property",
+      "declaration": "var accessibilityContrast: UIAccessibilityContrast { get set }",
+      "availability": {
+        "iOS": "17.0",
+        "iPadOS": "17.0",
+        "macCatalyst": "17.0",
+        "tvOS": "17.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uimutabletraits-13ja5/accessibilitycontrast",
+      "area": "UIKit/UITraitCollection",
+      "compileProbe": null
+    },
+    {
+      "name": "UIMutableTraits.activeAppearance",
+      "kind": "property",
+      "declaration": "var activeAppearance: UIUserInterfaceActiveAppearance { get set }",
+      "availability": {
+        "iOS": "17.0",
+        "iPadOS": "17.0",
+        "macCatalyst": "17.0",
+        "tvOS": "17.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uimutabletraits-13ja5/activeappearance",
+      "area": "UIKit/UITraitCollection",
+      "compileProbe": null
+    },
+    {
+      "name": "UIMutableTraits.displayGamut",
+      "kind": "property",
+      "declaration": "var displayGamut: UIDisplayGamut { get set }",
+      "availability": {
+        "iOS": "17.0",
+        "iPadOS": "17.0",
+        "macCatalyst": "17.0",
+        "tvOS": "17.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uimutabletraits-13ja5/displaygamut",
+      "area": "UIKit/UITraitCollection",
+      "compileProbe": null
+    },
+    {
+      "name": "UIMutableTraits.displayScale",
+      "kind": "property",
+      "declaration": "var displayScale: CGFloat { get set }",
+      "availability": {
+        "iOS": "17.0",
+        "iPadOS": "17.0",
+        "macCatalyst": "17.0",
+        "tvOS": "17.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uimutabletraits-13ja5/displayscale",
+      "area": "UIKit/UITraitCollection",
+      "compileProbe": null
+    },
+    {
+      "name": "UIMutableTraits.forceTouchCapability",
+      "kind": "property",
+      "declaration": "var forceTouchCapability: UIForceTouchCapability { get set }",
+      "availability": {
+        "iOS": "17.0",
+        "iPadOS": "17.0",
+        "macCatalyst": "17.0",
+        "tvOS": "17.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uimutabletraits-13ja5/forcetouchcapability",
+      "area": "UIKit/UITraitCollection",
+      "compileProbe": null
+    },
+    {
+      "name": "UIMutableTraits.headroomUsageLimit",
+      "kind": "property",
+      "declaration": "var headroomUsageLimit: UITraitHDRHeadroomUsageLimit.Value { get set }",
+      "availability": {
+        "iOS": "26.0",
+        "iPadOS": "26.0",
+        "macCatalyst": "26.0",
+        "visionOS": "26.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uimutabletraits-13ja5/headroomusagelimit",
+      "area": "UIKit/UITraitCollection",
+      "compileProbe": null
+    },
+    {
+      "name": "UIMutableTraits.horizontalSizeClass",
+      "kind": "property",
+      "declaration": "var horizontalSizeClass: UIUserInterfaceSizeClass { get set }",
+      "availability": {
+        "iOS": "17.0",
+        "iPadOS": "17.0",
+        "macCatalyst": "17.0",
+        "tvOS": "17.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uimutabletraits-13ja5/horizontalsizeclass",
+      "area": "UIKit/UITraitCollection",
+      "compileProbe": null
+    },
+    {
+      "name": "UIMutableTraits.imageDynamicRange",
+      "kind": "property",
+      "declaration": "var imageDynamicRange: UIImage.DynamicRange { get set }",
+      "availability": {
+        "iOS": "17.0",
+        "iPadOS": "17.0",
+        "macCatalyst": "17.0",
+        "tvOS": "17.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uimutabletraits-13ja5/imagedynamicrange",
+      "area": "UIKit/UITraitCollection",
+      "compileProbe": null
+    },
+    {
+      "name": "UIMutableTraits.layoutDirection",
+      "kind": "property",
+      "declaration": "var layoutDirection: UITraitEnvironmentLayoutDirection { get set }",
+      "availability": {
+        "iOS": "17.0",
+        "iPadOS": "17.0",
+        "macCatalyst": "17.0",
+        "tvOS": "17.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uimutabletraits-13ja5/layoutdirection",
+      "area": "UIKit/UITraitCollection",
+      "compileProbe": null
+    },
+    {
+      "name": "UIMutableTraits.legibilityWeight",
+      "kind": "property",
+      "declaration": "var legibilityWeight: UILegibilityWeight { get set }",
+      "availability": {
+        "iOS": "17.0",
+        "iPadOS": "17.0",
+        "macCatalyst": "17.0",
+        "tvOS": "17.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uimutabletraits-13ja5/legibilityweight",
+      "area": "UIKit/UITraitCollection",
+      "compileProbe": null
+    },
+    {
+      "name": "UIMutableTraits.listEnvironment",
+      "kind": "property",
+      "declaration": "var listEnvironment: UIListEnvironment { get set }",
+      "availability": {
+        "iOS": "18.0",
+        "iPadOS": "18.0",
+        "macCatalyst": "18.0",
+        "tvOS": "18.0",
+        "visionOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uimutabletraits-13ja5/listenvironment",
+      "area": "UIKit/UITraitCollection",
+      "compileProbe": null
+    },
+    {
+      "name": "UIMutableTraits.preferredContentSizeCategory",
+      "kind": "property",
+      "declaration": "var preferredContentSizeCategory: UIContentSizeCategory { get set }",
+      "availability": {
+        "iOS": "17.0",
+        "iPadOS": "17.0",
+        "macCatalyst": "17.0",
+        "tvOS": "17.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uimutabletraits-13ja5/preferredcontentsizecategory",
+      "area": "UIKit/UITraitCollection",
+      "compileProbe": null
+    },
+    {
+      "name": "UIMutableTraits.resolvesNaturalAlignmentWithBaseWritingDirection",
+      "kind": "property",
+      "declaration": "var resolvesNaturalAlignmentWithBaseWritingDirection: Bool { get set }",
+      "availability": {
+        "iOS": "26.0",
+        "iPadOS": "26.0",
+        "macCatalyst": "26.0",
+        "tvOS": "26.0",
+        "visionOS": "26.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uimutabletraits-13ja5/resolvesnaturalalignmentwithbasewritingdirection",
+      "area": "UIKit/UITraitCollection",
+      "compileProbe": null
+    },
+    {
+      "name": "UIMutableTraits.sceneCaptureState",
+      "kind": "property",
+      "declaration": "var sceneCaptureState: UISceneCaptureState { get set }",
+      "availability": {
+        "iOS": "17.0",
+        "iPadOS": "17.0",
+        "macCatalyst": "17.0",
+        "tvOS": "17.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uimutabletraits-13ja5/scenecapturestate",
+      "area": "UIKit/UITraitCollection",
+      "compileProbe": null
+    },
+    {
+      "name": "UIMutableTraits.splitViewControllerLayoutEnvironment",
+      "kind": "property",
+      "declaration": "var splitViewControllerLayoutEnvironment: UISplitViewController.LayoutEnvironment { get set }",
+      "availability": {
+        "iOS": "26.0",
+        "iPadOS": "26.0",
+        "macCatalyst": "26.0",
+        "tvOS": "26.0",
+        "visionOS": "26.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uimutabletraits-13ja5/splitviewcontrollerlayoutenvironment",
+      "area": "UIKit/UITraitCollection",
+      "compileProbe": null
+    },
+    {
+      "name": "UIMutableTraits.tabAccessoryEnvironment",
+      "kind": "property",
+      "declaration": "var tabAccessoryEnvironment: UITabAccessory.Environment { get set }",
+      "availability": {
+        "iOS": "26.0",
+        "iPadOS": "26.0",
+        "macCatalyst": "26.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uimutabletraits-13ja5/tabaccessoryenvironment",
+      "area": "UIKit/UITraitCollection",
+      "compileProbe": null
+    },
+    {
+      "name": "UIMutableTraits.toolbarItemPresentationSize",
+      "kind": "property",
+      "declaration": "var toolbarItemPresentationSize: UINSToolbarItemPresentationSize { get set }",
+      "availability": {
+        "iOS": "17.0",
+        "iPadOS": "17.0",
+        "macCatalyst": "17.0",
+        "tvOS": "17.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uimutabletraits-13ja5/toolbaritempresentationsize",
+      "area": "UIKit/UITraitCollection",
+      "compileProbe": null
+    },
+    {
+      "name": "UIMutableTraits.typesettingLanguage",
+      "kind": "property",
+      "declaration": "var typesettingLanguage: Locale.Language? { get set }",
+      "availability": {
+        "iOS": "17.0",
+        "iPadOS": "17.0",
+        "macCatalyst": "17.0",
+        "tvOS": "17.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uimutabletraits-13ja5/typesettinglanguage",
+      "area": "UIKit/UITraitCollection",
+      "compileProbe": null
+    },
+    {
+      "name": "UIMutableTraits.userInterfaceIdiom",
+      "kind": "property",
+      "declaration": "var userInterfaceIdiom: UIUserInterfaceIdiom { get set }",
+      "availability": {
+        "iOS": "17.0",
+        "iPadOS": "17.0",
+        "macCatalyst": "17.0",
+        "tvOS": "17.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uimutabletraits-13ja5/userinterfaceidiom",
+      "area": "UIKit/UITraitCollection",
+      "compileProbe": null
+    },
+    {
+      "name": "UIMutableTraits.userInterfaceLevel",
+      "kind": "property",
+      "declaration": "var userInterfaceLevel: UIUserInterfaceLevel { get set }",
+      "availability": {
+        "iOS": "17.0",
+        "iPadOS": "17.0",
+        "macCatalyst": "17.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uimutabletraits-13ja5/userinterfacelevel",
+      "area": "UIKit/UITraitCollection",
+      "compileProbe": null
+    },
+    {
+      "name": "UIMutableTraits.userInterfaceStyle",
+      "kind": "property",
+      "declaration": "var userInterfaceStyle: UIUserInterfaceStyle { get set }",
+      "availability": {
+        "iOS": "17.0",
+        "iPadOS": "17.0",
+        "macCatalyst": "17.0",
+        "tvOS": "17.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uimutabletraits-13ja5/userinterfacestyle",
+      "area": "UIKit/UITraitCollection",
+      "compileProbe": null
+    },
+    {
+      "name": "UIMutableTraits.verticalSizeClass",
+      "kind": "property",
+      "declaration": "var verticalSizeClass: UIUserInterfaceSizeClass { get set }",
+      "availability": {
+        "iOS": "17.0",
+        "iPadOS": "17.0",
+        "macCatalyst": "17.0",
+        "tvOS": "17.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uimutabletraits-13ja5/verticalsizeclass",
+      "area": "UIKit/UITraitCollection",
+      "compileProbe": null
+    },
+    {
+      "name": "UIMutableTraits.navigationTitleAlignment",
+      "kind": "property",
+      "declaration": "var navigationTitleAlignment: UINavigationItem.TitleAlignment { get set }",
+      "availability": {
+        "iOS": "27.2",
+        "iPadOS": "27.2",
+        "macCatalyst": "27.2",
+        "tvOS": "27.2",
+        "visionOS": "27.2"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uimutabletraits-13ja5/navigationtitlealignment",
+      "area": "UIKit/UITraitCollection",
+      "compileProbe": null
+    },
+    {
+      "name": "UIMutableTraits.systemPrefersReducedResourceUsage",
+      "kind": "property",
+      "declaration": "var systemPrefersReducedResourceUsage: Bool { get set }",
+      "availability": {
+        "iOS": "27.0",
+        "iPadOS": "27.0",
+        "macCatalyst": "27.0",
+        "tvOS": "27.0",
+        "visionOS": "27.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uimutabletraits-13ja5/systemprefersreducedresourceusage",
+      "area": "UIKit/UITraitCollection",
+      "compileProbe": null
+    },
+    {
+      "name": "UIMutableTraits.subscript(_:)",
+      "kind": "subscript",
+      "declaration": "subscript<T>(trait: T.Type) -> T.Value where T : _UICustomRawRepresentableTraitDefinition, T._CustomRawValue == CGFloat { get set }",
+      "availability": {
+        "iOS": "17.0",
+        "iPadOS": "17.0",
+        "macCatalyst": "17.0",
+        "tvOS": "17.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uimutabletraits-13ja5/subscript(_:)-19j2e",
+      "area": "UIKit/UITraitCollection",
+      "compileProbe": null
+    },
+    {
+      "name": "UIMutableTraits.subscript(_:)",
+      "kind": "subscript",
+      "declaration": "subscript<T>(trait: T.Type) -> T.Value where T : UITraitDefinition, T.Value == Bool { get set }",
+      "availability": {
+        "iOS": "17.0",
+        "iPadOS": "17.0",
+        "macCatalyst": "17.0",
+        "tvOS": "17.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uimutabletraits-13ja5/subscript(_:)-1b2k9",
+      "area": "UIKit/UITraitCollection",
+      "compileProbe": null
+    },
+    {
+      "name": "UIMutableTraits.subscript(_:)",
+      "kind": "subscript",
+      "declaration": "subscript<T>(trait: T.Type) -> T.Value where T : UITraitDefinition, T.Value : RawRepresentable, T.Value.RawValue == Int { get set }",
+      "availability": {
+        "iOS": "17.0",
+        "iPadOS": "17.0",
+        "macCatalyst": "17.0",
+        "tvOS": "17.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uimutabletraits-13ja5/subscript(_:)-1k64j",
+      "area": "UIKit/UITraitCollection",
+      "compileProbe": null
+    },
+    {
+      "name": "UIMutableTraits.subscript(_:)",
+      "kind": "subscript",
+      "declaration": "subscript<T>(trait: T.Type) -> T.Value where T : _UICustomRawRepresentableTraitDefinition, T._CustomRawValue == Double { get set }",
+      "availability": {
+        "iOS": "17.0",
+        "iPadOS": "17.0",
+        "macCatalyst": "17.0",
+        "tvOS": "17.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uimutabletraits-13ja5/subscript(_:)-2n1bn",
+      "area": "UIKit/UITraitCollection",
+      "compileProbe": null
+    },
+    {
+      "name": "UIMutableTraits.subscript(_:)",
+      "kind": "subscript",
+      "declaration": "subscript<T>(trait: T.Type) -> T.Value where T : UITraitDefinition, T.Value == CGFloat? { get set }",
+      "availability": {
+        "iOS": "17.0",
+        "iPadOS": "17.0",
+        "macCatalyst": "17.0",
+        "tvOS": "17.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uimutabletraits-13ja5/subscript(_:)-2tbov",
+      "area": "UIKit/UITraitCollection",
+      "compileProbe": null
+    },
+    {
+      "name": "UIMutableTraits.subscript(_:)",
+      "kind": "subscript",
+      "declaration": "subscript<T>(trait: T.Type) -> T.Value where T : UITraitDefinition, T.Value : RawRepresentable { get set }",
+      "availability": {
+        "iOS": "17.0",
+        "iPadOS": "17.0",
+        "macCatalyst": "17.0",
+        "tvOS": "17.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uimutabletraits-13ja5/subscript(_:)-4tqsr",
+      "area": "UIKit/UITraitCollection",
+      "compileProbe": null
+    },
+    {
+      "name": "UIMutableTraits.subscript(_:)",
+      "kind": "subscript",
+      "declaration": "subscript<T>(trait: T.Type) -> T.Value where T : UITraitDefinition, T.Value : RawRepresentable, T.Value.RawValue == CGFloat { get set }",
+      "availability": {
+        "iOS": "17.0",
+        "iPadOS": "17.0",
+        "macCatalyst": "17.0",
+        "tvOS": "17.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uimutabletraits-13ja5/subscript(_:)-5h7go",
+      "area": "UIKit/UITraitCollection",
+      "compileProbe": null
+    },
+    {
+      "name": "UIMutableTraits.subscript(_:)",
+      "kind": "subscript",
+      "declaration": "subscript<T>(trait: T.Type) -> T.Value where T : UITraitDefinition { get set }",
+      "availability": {
+        "iOS": "17.0",
+        "iPadOS": "17.0",
+        "macCatalyst": "17.0",
+        "tvOS": "17.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uimutabletraits-13ja5/subscript(_:)-6s6f5",
+      "area": "UIKit/UITraitCollection",
+      "compileProbe": null
+    },
+    {
+      "name": "UIMutableTraits.subscript(_:)",
+      "kind": "subscript",
+      "declaration": "subscript<T>(trait: T.Type) -> T.Value where T : UITraitDefinition, T.Value == Double { get set }",
+      "availability": {
+        "iOS": "17.0",
+        "iPadOS": "17.0",
+        "macCatalyst": "17.0",
+        "tvOS": "17.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uimutabletraits-13ja5/subscript(_:)-7jap6",
+      "area": "UIKit/UITraitCollection",
+      "compileProbe": null
+    },
+    {
+      "name": "UIMutableTraits.subscript(_:)",
+      "kind": "subscript",
+      "declaration": "subscript<T>(trait: T.Type) -> T.Value where T : _UICustomRawRepresentableTraitDefinition, T._CustomRawValue == Int { get set }",
+      "availability": {
+        "iOS": "17.0",
+        "iPadOS": "17.0",
+        "macCatalyst": "17.0",
+        "tvOS": "17.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uimutabletraits-13ja5/subscript(_:)-7kxs",
+      "area": "UIKit/UITraitCollection",
+      "compileProbe": null
+    },
+    {
+      "name": "UIMutableTraits.subscript(_:)",
+      "kind": "subscript",
+      "declaration": "subscript<T>(trait: T.Type) -> T.Value where T : UITraitDefinition, T.Value == Int { get set }",
+      "availability": {
+        "iOS": "17.0",
+        "iPadOS": "17.0",
+        "macCatalyst": "17.0",
+        "tvOS": "17.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uimutabletraits-13ja5/subscript(_:)-7m9p0",
+      "area": "UIKit/UITraitCollection",
+      "compileProbe": null
+    },
+    {
+      "name": "UIMutableTraits.subscript(_:)",
+      "kind": "subscript",
+      "declaration": "subscript<T>(trait: T.Type) -> T.Value where T : _UICustomRawRepresentableTraitDefinition { get set }",
+      "availability": {
+        "iOS": "17.0",
+        "iPadOS": "17.0",
+        "macCatalyst": "17.0",
+        "tvOS": "17.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uimutabletraits-13ja5/subscript(_:)-8vqxe",
+      "area": "UIKit/UITraitCollection",
+      "compileProbe": null
+    },
+    {
+      "name": "UIMutableTraits.subscript(_:)",
+      "kind": "subscript",
+      "declaration": "subscript<T>(trait: T.Type) -> T.Value where T : UITraitDefinition, T.Value == Double? { get set }",
+      "availability": {
+        "iOS": "17.0",
+        "iPadOS": "17.0",
+        "macCatalyst": "17.0",
+        "tvOS": "17.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uimutabletraits-13ja5/subscript(_:)-9ld0y",
+      "area": "UIKit/UITraitCollection",
+      "compileProbe": null
+    },
+    {
+      "name": "UIMutableTraits.subscript(_:)",
+      "kind": "subscript",
+      "declaration": "subscript<T>(trait: T.Type) -> T.Value where T : UITraitDefinition, T.Value == Int? { get set }",
+      "availability": {
+        "iOS": "17.0",
+        "iPadOS": "17.0",
+        "macCatalyst": "17.0",
+        "tvOS": "17.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uimutabletraits-13ja5/subscript(_:)-9za2c",
+      "area": "UIKit/UITraitCollection",
+      "compileProbe": null
+    },
+    {
+      "name": "UIMutableTraits.subscript(_:)",
+      "kind": "subscript",
+      "declaration": "subscript<T>(trait: T.Type) -> T.Value where T : UITraitDefinition, T.Value == CGFloat { get set }",
+      "availability": {
+        "iOS": "17.0",
+        "iPadOS": "17.0",
+        "macCatalyst": "17.0",
+        "tvOS": "17.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uimutabletraits-13ja5/subscript(_:)-dwij",
+      "area": "UIKit/UITraitCollection",
+      "compileProbe": null
+    },
+    {
+      "name": "UIMutableTraits.subscript(_:)",
+      "kind": "subscript",
+      "declaration": "subscript<T>(trait: T.Type) -> T.Value where T : UITraitDefinition, T.Value : RawRepresentable, T.Value.RawValue == Double { get set }",
+      "availability": {
+        "iOS": "17.0",
+        "iPadOS": "17.0",
+        "macCatalyst": "17.0",
+        "tvOS": "17.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uimutabletraits-13ja5/subscript(_:)-ve6h",
+      "area": "UIKit/UITraitCollection",
+      "compileProbe": null
+    },
+    {
+      "name": "UITraitDefinition.Value",
+      "kind": "associatedtype",
+      "declaration": "associatedtype Value",
+      "availability": {
+        "iOS": "17.0",
+        "iPadOS": "17.0",
+        "macCatalyst": "17.0",
+        "tvOS": "17.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uitraitdefinition-64c15/value",
+      "area": "UIKit/UITraitCollection",
+      "compileProbe": null
+    },
+    {
+      "name": "UITraitDefinition.affectsColorAppearance",
+      "kind": "property",
+      "declaration": "static var affectsColorAppearance: Bool { get }",
+      "availability": {
+        "iOS": "17.0",
+        "iPadOS": "17.0",
+        "macCatalyst": "17.0",
+        "tvOS": "17.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uitraitdefinition-64c15/affectscolorappearance",
+      "area": "UIKit/UITraitCollection",
+      "compileProbe": null
+    },
+    {
+      "name": "UITraitDefinition.defaultValue",
+      "kind": "property",
+      "declaration": "static var defaultValue: Self.Value { get }",
+      "availability": {
+        "iOS": "17.0",
+        "iPadOS": "17.0",
+        "macCatalyst": "17.0",
+        "tvOS": "17.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uitraitdefinition-64c15/defaultvalue",
+      "area": "UIKit/UITraitCollection",
+      "compileProbe": null
+    },
+    {
+      "name": "UITraitDefinition.identifier",
+      "kind": "property",
+      "declaration": "static var identifier: String { get }",
+      "availability": {
+        "iOS": "17.0",
+        "iPadOS": "17.0",
+        "macCatalyst": "17.0",
+        "tvOS": "17.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uitraitdefinition-64c15/identifier",
+      "area": "UIKit/UITraitCollection",
+      "compileProbe": null
+    },
+    {
+      "name": "UITraitDefinition.name",
+      "kind": "property",
+      "declaration": "static var name: String { get }",
+      "availability": {
+        "iOS": "17.0",
+        "iPadOS": "17.0",
+        "macCatalyst": "17.0",
+        "tvOS": "17.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uitraitdefinition-64c15/name",
+      "area": "UIKit/UITraitCollection",
+      "compileProbe": null
     }
   ]
 }
