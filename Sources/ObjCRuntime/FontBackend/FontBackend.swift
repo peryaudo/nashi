@@ -211,17 +211,18 @@ public final class FontFace: @unchecked Sendable {
         return (glyphs.reduce(0) { $0 + $1.advance }, glyphs.count)
     }
 
-    /// The ink box of a glyph in font units, around its own origin.
-    public func inkBounds(_ glyph: UInt32, member: String) -> CGRect {
+    /// The ink box of a glyph in font units: its lower left corner from the glyph's origin, and
+    /// its size.
+    public func inkBox(_ glyph: UInt32, member: String) -> (x: CGFloat, y: CGFloat, width: CGFloat, height: CGFloat) {
         var extents = hb_glyph_extents_t()
         guard hb_font_get_glyph_extents(font, glyph, &extents) != 0 else { nashiUnimplemented(member) }
-        return CGRect(x: CGFloat(extents.x_bearing), y: CGFloat(extents.y_bearing + extents.height),
-                      width: CGFloat(extents.width), height: CGFloat(-extents.height))
+        return (CGFloat(extents.x_bearing), CGFloat(extents.y_bearing + extents.height),
+                CGFloat(extents.width), CGFloat(-extents.height))
     }
 }
 
 /// One glyph of a shaped string, in font units. `cluster` counts UTF-16 code units.
-public struct ShapedGlyph: Sendable {
+public struct ShapedGlyph {
     public let glyph: UInt32
     public var cluster: Int
     public let advance: CGFloat

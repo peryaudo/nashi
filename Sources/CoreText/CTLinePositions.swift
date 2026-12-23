@@ -129,8 +129,9 @@ private extension CTLine {
         var bounds: CGRect?
         var x: CGFloat = 0
         for glyph in glyphs(member: member) {
-            let box = font.face.inkBounds(glyph.glyph, member: member)
-                .offsetBy(dx: x + glyph.offset.x, dy: glyph.offset.y)
+            let ink = font.face.inkBox(glyph.glyph, member: member)
+            let box = CGRect(x: ink.x + x + glyph.offset.x, y: ink.y + glyph.offset.y,
+                             width: ink.width, height: ink.height)
                 .applying(CGAffineTransform(scaleX: font.scale, y: font.scale))
             x += glyph.advance
             guard kept(glyph.cluster) else { continue }
