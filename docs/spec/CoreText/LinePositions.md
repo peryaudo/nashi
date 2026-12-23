@@ -170,4 +170,4 @@ Pen offset
 - A line without string access (D2, D5): no public way to make one is documented here.
 - An invalid line (D9): the Swift signature takes a non-optional line.
 
-All of U1 to U36 are not probed yet.
+The public probes cover U1 to U36; the oracle has not answered any of them yet.
