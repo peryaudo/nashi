@@ -1,0 +1,13 @@
+{
+  "probe": "QuartzCore/CATransaction/layout_shown_sibling_order",
+  "records": [
+    {
+      "key": "flush",
+      "kind": "value",
+      "value": ["layoutSubviews second", "layoutSubviews secondChild", "layoutSubviews first", "layoutSubviews firstChild"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "847eece220300fbd3f2b156e381b814608be305bd5dd41908205d3628499707c"
+}
