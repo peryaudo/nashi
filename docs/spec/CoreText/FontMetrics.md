@@ -148,7 +148,8 @@ Bounding rectangles
 - U17. The overall rectangle of `A`, `g`: the union of the rectangles each at the origin, or of the glyphs laid out
   by their advances. The same with a nil array. Count 0: null or zero rectangle.
 - U18. With `vertical` orientation: the rectangles of `A` and `g`, BIZ and Liberation, and of Liberation's empty
-  glyph of U+00A0.
+  glyph of U+00A0. Further glyphs without an outline, both orientations at size 2048
+  (font units): space and U+00A0 of the three faces, U+2002 and U+2003 of Liberation Regular, U+3000 of BIZ.
 - U19. A glyph number beyond the font (the glyph count, 65535), for advances and rectangles: the values, the null
   rectangle, or the end of the process; a probe of its own. The same with `vertical` for 2620 and 65535.
 
