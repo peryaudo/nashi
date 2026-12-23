@@ -45,3 +45,14 @@ Each names types or protocols the target does not declare (table and list above)
 - `compile_UIBarButtonItem_symbol_effects`: the `SymbolEffect` protocols and `SymbolEffectOptions`.
 - `compile_UIBarButtonItem_appearance_protocols`: `UIAccessibilityIdentification`, `UIAppearance`,
   `UIPopoverPresentationControllerSourceItem`, `UISpringLoadedInteractionSupporting`.
+
+## Open, not verified against the oracle
+
+Asked by the second review round, when the probe set was closed (PROMPT.md §7.6, ADR-0276); no probe was added or changed.
+
+- Whether `imageInsets`, `landscapeImagePhoneInsets` and `largeContentSizeImageInsets` assigned to a system item (`.add`,
+  `.fixedSpace`), and `landscapeImagePhone` and `largeContentSizeImage` assigned to a `.fixedSpace` item, read back. The nearest
+  recordings are `image_slots_and_insets_readback` (insets and image slots of an item from `init()`) and
+  `assignment_to_system_item` (`title` and `image` on `.fixedSpace`, the two other image slots on `.add`).
+- What `init(customView:)` leaves in the `isEnabled` of a `UIControl` that was disabled beforehand. The nearest recording is
+  `custom_view_added_to_disabled_item`, which assigns a disabled control to the `customView` of an enabled item.
