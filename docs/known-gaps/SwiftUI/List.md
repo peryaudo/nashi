@@ -275,8 +275,15 @@ reports 61/67 with one quarantined. Beside the four scrolling probes above, one 
 
 | Public probe | What differs or is waited for |
 |---|---|
-| `indicator_search` | Quarantined, without a golden. Its first recording counted two scroll views while the search is presented, the target has one, and what the second one is stays open, so none is made up. |
+| `indicator_search` | Quarantined, without a golden ([below](#the-quarantined-search-probe)). The probe counted two scroll views while the search is presented, the target has one, and what the second one is stays open, so none is made up. |
 | `indicator_sheet` | The probe names `NavigationBarItem.TitleDisplayMode` through `navigationBarTitleDisplayMode(.large)`, which the target does not declare. |
+
+### The quarantined search probe
+
+The oracle's runs agreed on `indicator_search` before it recorded the class, superview, frame, content size and visibility
+of the scroll views after the first (commit `04e72bce49`, golden removed by `adce0af826`), and did not agree once it did.
+The quarantine line does not say which record varied. To clear it, the stable records and each of the added ones have to
+be asked in separate probes, so that a varying one does not suppress the rest.
 
 A touch in a list whose rows fit gives its indicator a new frame (`Tests/HiddenIndicatorApp/recorded-trees.json`,
 step `touch`). The same recording shows 24 points in step `push`, right after the list is pushed; the target keeps 7
