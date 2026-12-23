@@ -115,4 +115,6 @@ func probe_CoreText_Typesetter_shape_triangles(_ r: Recorder) {
     let text = words(100)
     shape(polygon([(0, 0), (200, 0), (100, 200)]), text, "tipUp")
     shape(polygon([(0, 200), (200, 200), (100, 0)]), text, "tipDown")
+    // Liberation Sans has leading, which BIZ UDGothic lacks.
+    inspect(frame(CTFramesetterCreateWithAttributedString(attributed(text, sans)), polygon([(0, 0), (200, 0), (100, 200)])), "sans")
 }

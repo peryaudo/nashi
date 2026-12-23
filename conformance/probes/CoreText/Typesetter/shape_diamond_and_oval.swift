@@ -115,4 +115,16 @@ func probe_CoreText_Typesetter_shape_diamond_and_oval(_ r: Recorder) {
     let text = words(100)
     shape(polygon([(100, 0), (200, 100), (100, 200), (0, 100)]), text, "diamond")
     shape(CGPath(ellipseIn: CGRect(x: 0, y: 0, width: 200, height: 160), transform: nil), text, "oval")
+    shape(CGPath(ellipseIn: CGRect(x: 0, y: 0, width: 120, height: 120), transform: nil), text, "circle")
+    // One character per break, over growing circles: a row's length steps where its stretch gains 10 points.
+    let solid = framesetter(String(repeating: "a", count: 200))
+    for step in 0...40 {
+        let side = 120 + CGFloat(step) * 0.25
+        let made = frame(solid, CGPath(ellipseIn: CGRect(x: 0, y: 0, width: side, height: side), transform: nil))
+        guard let lines = CTFrameGetLines(made) as? [CTLine] else { r.record("sweep.cast", false); return }
+        r.record("sweep\(step)", lines.map { line -> [Int] in
+            let range = CTLineGetStringRange(line)
+            return [range.location, range.length]
+        })
+    }
 }

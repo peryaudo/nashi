@@ -120,4 +120,9 @@ func probe_CoreText_Typesetter_shape_two_rects_abreast(_ r: Recorder) {
     staggered.addRect(CGRect(x: 0, y: 0, width: 80, height: 70))
     staggered.addRect(CGRect(x: 120, y: 13, width: 80, height: 70))
     shape(staggered, words(60), "staggered")
+    let mixed = polygon([(0, 0), (80, 0), (80, 70), (0, 70)])
+    mixed.move(to: CGPoint(x: 100, y: 0))
+    mixed.addLine(to: CGPoint(x: 220, y: 0))
+    mixed.addLine(to: CGPoint(x: 160, y: 100))
+    shape(mixed, words(60), "closedBesideOpen")
 }

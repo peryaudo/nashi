@@ -167,6 +167,21 @@ Frames in other paths
 - U37. Ranges and origins read as for a rectangle, and a frame from the visible end continues the text
   [shape_continuation_frame].
 
+## Asked again
+
+Cases added to probes after the answers above; the oracle has not answered them.
+
+- U27: a 100 by 60 rectangle drawn by hand beside `CGPath(rect:)` (two lines by the rectangle's rule or three by
+  the rows'), and a rectangle's four sides back to the start without a close [shape_rect_drawn_by_hand]. A closed
+  rectangle beside an open triangle in one path [shape_two_rects_abreast]. The answers above say an open subpath
+  counts for nothing only of the unclosed three-sided case.
+- U29, U30: the flattening threshold. The recorded origins put it between 0.212 and 0.53. A circle of side 120,
+  and line ranges over circles from 120 to 130 in steps of 0.25 with one character per break
+  [shape_diamond_and_oval].
+- U29: rows with Liberation Sans 16, which has leading, in a triangle and an L-shaped path [shape_triangles,
+  shape_step_narrow_above].
+- U5: the lines of "\u{301}b" and of U+309A alone as whole strings [line_split_composed_character].
+
 ## Not probed
 
 - Ranges and start indexes outside the string (D3 says the line call fails, and the Swift result is not
@@ -179,12 +194,4 @@ Frames in other paths
 - A NaN width of a suggested break traps, as do the breaks of a rotated or sheared font.
 - The glyph of half a surrogate pair is taken to be the font's missing glyph. A font whose missing glyph and
   U+2000B differ in width would tell: BIZ's are both 20. Positions on and drawing of such a line trap.
-- An open subpath counts for nothing, also one that ends at its start, or one beside closed subpaths. Inputs: the
-  rectangle's four sides back to the start without a close; a closed rectangle and an open triangle.
-- The flattening threshold lies between 0.212 and 0.53 by the recorded origins; 0.25 is taken. A curve whose
-  segment count differs between 0.25 and 0.5 would settle it (a quarter ellipse with radii 60 and 60).
-- A rectangle is told by its shape, however drawn. A hand-drawn 100 by 60 rectangle would show whether the
-  rectangle rule (two lines) or the row rule (three) holds for it.
-- The rows of other paths are recorded with BIZ alone, which has no leading: a path with Liberation Sans 16
-  (ascent 14.48, descent 3.39, leading 0.52) would show how each metric rounds.
 - A path without finite bounds, or with more than 100,000 rows, traps.

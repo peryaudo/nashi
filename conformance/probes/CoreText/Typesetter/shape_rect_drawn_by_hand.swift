@@ -121,4 +121,9 @@ func probe_CoreText_Typesetter_shape_rect_drawn_by_hand(_ r: Recorder) {
         ("unclosed", polygon([(10, 20), (110, 20), (110, 90), (10, 90)], closed: false)),
     ]
     for (name, path) in cases { shape(path, text, name) }
+    // A height of exactly three line steps.
+    shape(rect(0, 0, 100, 60), text, "reference60")
+    shape(polygon([(0, 0), (100, 0), (100, 60), (0, 60)]), text, "drawn60")
+    // All four sides back to the start, without a close.
+    shape(polygon([(10, 20), (110, 20), (110, 90), (10, 90), (10, 20)], closed: false), text, "returned")
 }

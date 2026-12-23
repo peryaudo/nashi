@@ -117,4 +117,6 @@ func probe_CoreText_Typesetter_shape_step_narrow_above(_ r: Recorder) {
         let path = polygon([(0, 0), (200, 0), (200, step), (100, step), (100, 200), (0, 200)])
         shape(path, text, "step\(Int(step * 10))")
     }
+    // Liberation Sans has leading, which BIZ UDGothic lacks.
+    inspect(frame(CTFramesetterCreateWithAttributedString(attributed(text, sans)), polygon([(0, 0), (200, 0), (200, 130), (100, 130), (100, 200), (0, 200)])), "sans")
 }

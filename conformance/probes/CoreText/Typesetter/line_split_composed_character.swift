@@ -79,4 +79,7 @@ func probe_CoreText_Typesetter_line_split_composed_character(_ r: Recorder) {
     let setter = typesetter("ae\u{301}b", biz)
     part(setter, 0, 2, "base")
     part(setter, 2, 2, "mark")
+    // A string that begins with a combining mark, not cut from a longer one.
+    describe(CTLineCreateWithAttributedString(attributed("\u{301}b", biz)), "leadingAcute")
+    describe(CTLineCreateWithAttributedString(attributed("\u{309A}", biz)), "loneHandakuten")
 }
