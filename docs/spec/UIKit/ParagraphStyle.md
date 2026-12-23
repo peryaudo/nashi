@@ -142,8 +142,9 @@ Probe names are files of `conformance/probes/UIKit/ParagraphStyle/`.
 - U8. The setter keeps the given order (`tab_stops_unsorted`, `tab_stops_equal_locations`): the
   simulator contradicts "sorted by location". `addTabStop(_:)` puts a stop after those at its
   location, in a sorted array (`add_tab_stop_to_default`, `add_tab_stop_to_empty`). Added to
-  90, 20, 55, a stop at 40 goes before 55 (`add_tab_stop_unsorted`); a NaN location goes to the
-  front (`add_tab_stop_nan_location`).
+  90, 20, 55, a stop at 40 goes before 55, and added to 30, 90, 10 it goes to the end: after the
+  last stop, from the end, that is no farther from the margin (`add_tab_stop_unsorted`). A NaN
+  location goes to the front (`add_tab_stop_nan_location`).
 - U9. `removeTabStop(_:)` removes the first stop equal to the argument, options included; another
   alignment or other options match nothing (`remove_tab_stop_*`). The page names only location and
   type.
@@ -156,12 +157,16 @@ Probe names are files of `conformance/probes/UIKit/ParagraphStyle/`.
   with it, with an equal hash (`equality_by_different_routes`, `set_paragraph_style_replaces`).
   It equals its copies, another receiver of the same source and a style that replaced from it;
   later setters do not end the difference from an unreplaced style (`replaced_style_equality`).
-- U13. Equality ignores the class and compares every property (`equality_*`).
+- U13. Equality ignores the class and compares every property (`equality_*`): tab stops in their
+  order and the stored hyphenation factor, so an unset factor and an explicit 0.9 differ though
+  both read 0.9. A style holding NaN equals itself but not its copies (`equality_by_different_routes`).
 - U14. Of the properties, only alignment, the two head indents and the tab stops changed the hash
   in `equality_single_property`. Equally many stops at other locations or alignments gave one hash.
 - U15. A tab is equal by alignment, location and options; tabs that differ only in an option's value
   have one hash, as do tabs with one option each under different keys. `copy()` is the receiver; `init` keeps every alignment and a negative location
-  (`tab_equality`, `tab_copy`, `tab_init_values`, `tab_options_round_trip`).
+  (`tab_equality`, `tab_copy`, `tab_init_values`, `tab_options_round_trip`). A tab at NaN equals
+  itself, which its copy is, but not another tab at NaN; their hashes are equal
+  (`equality_by_different_routes`).
 - U16. One character: the locale's decimal separator, `.` for `en_US` and for `nil` on the oracle
   host and for `de_CH` and `es_MX`, `,` for `de_DE`, `fr_FR` and `en_DE`, U+066B for `ar_SA`
   (`column_terminators_*`).
@@ -218,13 +223,7 @@ Where Nashi had to choose:
 
 - What sets a style apart after `setParagraphStyle(_:)` is not observable. Nashi keeps a mark
   that equality compares, copies carry and setters leave (`replaced_style_equality`).
-- `addTabStop(_:)` on an unsorted array: Nashi inserts after the last stop, from the end, that is
-  no farther from the margin. Adding 40 to stops at 30, 90, 10 tells this apart from a binary
-  search (`add_tab_stop_unsorted`).
 - The hash counts the tab stops and no more of them; a tab's hash counts its options.
-- A style or tab holding NaN equals itself by identity; its copy compares by value, so it differs.
-  Stored hyphenation factors are compared, not readings, and tab stops in their order. All three
-  are asked by `equality_by_different_routes`.
 - `defaultWritingDirection(forLanguage:)` outside the recorded inputs follows
   swift-foundation; for `nil` Nashi uses the current locale's language.
 - `columnTerminators(for:)` of other locales follows their decimal separator, and traps when a

@@ -40379,8 +40379,8 @@
       "kind": "init",
       "declaration": "init()",
       "availability": {
-        "iOS": "6.0",
-        "iPadOS": "6.0",
+        "iOS": null,
+        "iPadOS": null,
         "macCatalyst": "13.1",
         "tvOS": "9.0",
         "visionOS": "1.0",
