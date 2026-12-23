@@ -204,20 +204,24 @@ The public probes are in `conformance/probes/UIKit/ParagraphStyle/`. The holdout
 ## Not probed
 
 `description` (U19), archiving, the macOS-only members, and everything a style does to layout.
-`NSTextList` is never constructed, so only empty `textLists` arrays are probed. Where Nashi had to
-choose:
+`NSTextList` is never constructed, so only empty `textLists` arrays are probed.
+
+## Choices not yet settled by a golden
+
+Where Nashi had to choose:
 
 - What sets a style apart after `setParagraphStyle(_:)`: Nashi keeps a mark that equality compares
-  and copies carry, and that a later setter does not clear. Settled by comparing two styles that
-  both replaced from one source, such a style against its source after setters, and a replacement
-  from such a style.
+  and copies carry, and that a later setter does not clear. Asked by
+  `replaced_style_equality`.
 - `addTabStop(_:)` on an unsorted array: Nashi inserts before the first stop farther from the
   margin. A NaN location therefore goes to the end.
-- The hash counts the tab stops and no more of them; a tab's hash counts its options. Settled by
-  the hash of styles with equally many, different stops and of tabs with different option keys.
+  Asked by `add_tab_stop_unsorted` and `add_tab_stop_nan_location`.
+- The hash counts the tab stops and no more of them; a tab's hash counts its options. Asked by
+  `equality_single_property` and `tab_equality`.
 - A style or tab holding NaN equals itself by identity; its copy compares by value, so it differs.
 - `hyphenationFactor` of -0.0 or NaN with `usesDefaultHyphenation`: -0.0 reads 0.9, NaN stays.
+  Asked, with -0.5, by `default_hyphenation_reading`.
 - `defaultWritingDirection(forLanguage:)` outside the recorded inputs follows
   swift-foundation; for `nil` Nashi uses the current locale's language.
 - `columnTerminators(for:)` of other locales follows their decimal separator, and traps when a
-  locale has none.
+  locale has none. `column_terminators_locales` asks `de_CH`, `en_DE` and `es_MX`.

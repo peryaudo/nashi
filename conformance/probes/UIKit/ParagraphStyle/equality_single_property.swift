@@ -37,4 +37,12 @@ func probe_UIKit_ParagraphStyle_equality_single_property(_ r: Recorder) {
         change(b)
         compare(name, a, b)
     }
+    func stops(_ first: NSTextAlignment, _ location: CGFloat) -> NSMutableParagraphStyle {
+        let s = NSMutableParagraphStyle()
+        s.tabStops = [NSTextTab(textAlignment: first, location: 10, options: [:]),
+                      NSTextTab(textAlignment: .left, location: location, options: [:])]
+        return s
+    }
+    compare("sameCountOtherLocation", stops(.left, 20), stops(.left, 30))
+    compare("sameCountOtherAlignment", stops(.left, 20), stops(.right, 20))
 }

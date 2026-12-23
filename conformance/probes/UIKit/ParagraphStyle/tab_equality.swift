@@ -23,6 +23,10 @@ func probe_UIKit_ParagraphStyle_tab_equality(_ r: Recorder) {
     compare("optionPresence", tab(.left, 10, nil), tab(.left, 10, "."))
     compare("optionValue", tab(.left, 10, ","), tab(.left, 10, "."))
     compare("optionSame", tab(.left, 10, "."), tab(.left, 10, "."))
+    func keyed(_ key: String) -> NSTextTab {
+        NSTextTab(textAlignment: .left, location: 10, options: [NSTextTab.OptionKey(rawValue: key): "value"])
+    }
+    compare("otherKeySameCount", keyed("first"), keyed("second"))
     r.record("againstNil", tab(.left, 10, nil).isEqual(nil))
     r.record("againstString", tab(.left, 10, nil).isEqual("tab"))
 }

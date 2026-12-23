@@ -14,7 +14,7 @@ func probe_UIKit_ParagraphStyle_column_terminators_locales(_ r: Recorder) {
             r.record(key + "." + name, set.contains(scalar))
         }
     }
-    for identifier in ["en_US", "de_DE", "fr_FR", "ar_SA"] {
+    for identifier in ["en_US", "de_DE", "fr_FR", "ar_SA", "de_CH", "en_DE", "es_MX"] {
         members(identifier, NSTextTab.columnTerminators(for: Locale(identifier: identifier)))
     }
 }
