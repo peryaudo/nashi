@@ -458,9 +458,55 @@
       "key": "emptyThenLetter.vertical.eachIsNull",
       "kind": "value",
       "value": [false, false]
+    },
+    {
+      "key": "descenderThenEmpty.vertical.overall",
+      "kind": "value",
+      "value": [392.0, -483.0, 1524.0, 921.0]
+    },
+    {
+      "key": "descenderThenEmpty.vertical.overallIsNull",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "descenderThenEmpty.vertical.each",
+      "kind": "value",
+      "value": [
+        [392.0, -483.0, 1524.0, 921.0],
+        [102.0, -284.0, 0.0, 0.0]
+      ]
+    },
+    {
+      "key": "descenderThenEmpty.vertical.eachIsNull",
+      "kind": "value",
+      "value": [false, false]
+    },
+    {
+      "key": "emptyThenDescender.vertical.overall",
+      "kind": "value",
+      "value": [392.0, -483.0, 1524.0, 921.0]
+    },
+    {
+      "key": "emptyThenDescender.vertical.overallIsNull",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "emptyThenDescender.vertical.each",
+      "kind": "value",
+      "value": [
+        [102.0, -284.0, 0.0, 0.0],
+        [392.0, -483.0, 1524.0, 921.0]
+      ]
+    },
+    {
+      "key": "emptyThenDescender.vertical.eachIsNull",
+      "kind": "value",
+      "value": [false, false]
     }
   ],
   "schema": 1,
   "screenshots": [],
-  "source_sha256": "6d64e8de21bc7090ab0f15a7ec66a6cbf1973c479a2a2c34f14bfc85dcd227a4"
+  "source_sha256": "3f1d8b169db2f1ce37b1c643ed2563dfbb43e4af730c12a93395423b8cccd2fa"
 }
