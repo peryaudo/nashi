@@ -508,7 +508,9 @@ nashi clean [<path>]                 Delete build products
 nashi run [<path>] [--name <session>] [--device <preset>] [--appearance light|dark]
           [--locale <id>] [--timezone <id>] [--text-size <category>]
           [--arg <a>]... [--env <K=V>]... [--url <url>] [--window]
+          [--network stub|live] [--audio off|device]
                                      Build (if needed), launch, and print the session ID. With --window, also open a GTK window
+                                     Defaults: stub answers requests by injected responses only, off opens no sound device (ADR-0313)
 nashi sessions                       List running sessions
 nashi stop [<session>] [--all]       Terminate a session
 nashi relaunch [--keep-data]         Relaunch the app with the same settings
