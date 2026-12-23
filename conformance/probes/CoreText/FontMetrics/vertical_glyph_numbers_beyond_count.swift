@@ -62,9 +62,9 @@ func probe_CoreText_FontMetrics_vertical_glyph_numbers_beyond_count(_ r: Recorde
         r.record(key + ".eachIsNull", values.map { $0.isNull })
     }
     if let font = face("LiberationSans", 16) {
-        advances(font, [2620], "atCount", .vertical)
-        rects(font, [2620], "atCount", .vertical)
-        advances(font, [65535], "largest", .vertical)
-        rects(font, [65535], "largest", .vertical)
+        advances(font, [2620], "atCountAdvance", .vertical)
+        rects(font, [2620], "atCountRect", .vertical)
+        advances(font, [65535], "largestAdvance", .vertical)
+        rects(font, [65535], "largestRect", .vertical)
     }
 }
