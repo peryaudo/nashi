@@ -15,9 +15,24 @@
       "key": "fixed",
       "kind": "value",
       "value": 25.0
+    },
+    {
+      "key": "done",
+      "kind": "value",
+      "value": 0.0
+    },
+    {
+      "key": "save",
+      "kind": "value",
+      "value": 0.0
+    },
+    {
+      "key": "close",
+      "kind": "value",
+      "value": 0.0
     }
   ],
   "schema": 1,
   "screenshots": [],
-  "source_sha256": "5a278cd810399d9dcc11c21f9a02ac7f3d027cbdc654f5e1ed464d322a07b60e"
+  "source_sha256": "f1d8fba5e8a93edc663427c024713e8c7a48c5a42d55fab3c0fdeb885edda50e"
 }

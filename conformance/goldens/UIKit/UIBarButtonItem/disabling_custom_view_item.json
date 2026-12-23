@@ -15,9 +15,19 @@
       "key": "interaction",
       "kind": "value",
       "value": true
+    },
+    {
+      "key": "reenabledItem",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "reenabledControl",
+      "kind": "value",
+      "value": true
     }
   ],
   "schema": 1,
   "screenshots": [],
-  "source_sha256": "fab7e682e4444ac45b2b6fdffb1caaf44ecc564683cb0d7801140f2dd5204e49"
+  "source_sha256": "be6f67ccd7e556871b63a010148425f8ceb3cbf69af7b3a27794602a9a597242"
 }

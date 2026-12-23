@@ -25,9 +25,14 @@
       "key": "base",
       "kind": "value",
       "value": false
+    },
+    {
+      "key": "systemAdd",
+      "kind": "value",
+      "value": false
     }
   ],
   "schema": 1,
   "screenshots": [],
-  "source_sha256": "9bd4ba897748c07427616a665b2470788706d33c52069661f8a8e6022bd0a940"
+  "source_sha256": "0502208a76db6581efeed05ba0da0b0f0c84b73fc2f7dfd085247fe855baa623"
 }

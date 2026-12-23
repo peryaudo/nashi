@@ -65,9 +65,129 @@
       "key": "background",
       "kind": "value",
       "value": 0.0
+    },
+    {
+      "key": "promptOnly.regular",
+      "kind": "value",
+      "value": 0.0
+    },
+    {
+      "key": "promptOnly.compact",
+      "kind": "value",
+      "value": 0.0
+    },
+    {
+      "key": "promptOnly.prompt",
+      "kind": "value",
+      "value": 4.0
+    },
+    {
+      "key": "promptOnly.compactPrompt",
+      "kind": "value",
+      "value": 0.0
+    },
+    {
+      "key": "bothPrompts.regular",
+      "kind": "value",
+      "value": 0.0
+    },
+    {
+      "key": "bothPrompts.compact",
+      "kind": "value",
+      "value": 0.0
+    },
+    {
+      "key": "bothPrompts.prompt",
+      "kind": "value",
+      "value": 4.0
+    },
+    {
+      "key": "bothPrompts.compactPrompt",
+      "kind": "value",
+      "value": -7.0
+    },
+    {
+      "key": "regularPair.prompt.regular",
+      "kind": "value",
+      "value": 0.0
+    },
+    {
+      "key": "regularPair.prompt.compact",
+      "kind": "value",
+      "value": 0.0
+    },
+    {
+      "key": "regularPair.prompt.prompt",
+      "kind": "value",
+      "value": 2.0
+    },
+    {
+      "key": "regularPair.prompt.compactPrompt",
+      "kind": "value",
+      "value": 0.0
+    },
+    {
+      "key": "regularPair.base.regular",
+      "kind": "value",
+      "value": 8.0
+    },
+    {
+      "key": "regularPair.base.compact",
+      "kind": "value",
+      "value": 0.0
+    },
+    {
+      "key": "regularPair.base.prompt",
+      "kind": "value",
+      "value": 2.0
+    },
+    {
+      "key": "regularPair.base.compactPrompt",
+      "kind": "value",
+      "value": 0.0
+    },
+    {
+      "key": "compactPair.prompt.regular",
+      "kind": "value",
+      "value": 0.0
+    },
+    {
+      "key": "compactPair.prompt.compact",
+      "kind": "value",
+      "value": 0.0
+    },
+    {
+      "key": "compactPair.prompt.prompt",
+      "kind": "value",
+      "value": 0.0
+    },
+    {
+      "key": "compactPair.prompt.compactPrompt",
+      "kind": "value",
+      "value": 2.0
+    },
+    {
+      "key": "compactPair.base.regular",
+      "kind": "value",
+      "value": 0.0
+    },
+    {
+      "key": "compactPair.base.compact",
+      "kind": "value",
+      "value": 8.0
+    },
+    {
+      "key": "compactPair.base.prompt",
+      "kind": "value",
+      "value": 0.0
+    },
+    {
+      "key": "compactPair.base.compactPrompt",
+      "kind": "value",
+      "value": 2.0
     }
   ],
   "schema": 1,
   "screenshots": [],
-  "source_sha256": "4d7511852b8c1f5d71deacd20f71e5c298626924a9c39a4e9720fda279e7b62a"
+  "source_sha256": "dadfd34402ce9a65ee4a122e86b2d7042a6f166ebbdb77e37d845d20dfa105d4"
 }

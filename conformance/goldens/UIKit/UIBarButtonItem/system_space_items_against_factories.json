@@ -1,0 +1,38 @@
+{
+  "probe": "UIKit/UIBarButtonItem/system_space_items_against_factories",
+  "records": [
+    {
+      "key": "flexible.hidesShared",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "fixed.hidesShared",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "flexibleFactory.hidesShared",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "fixedFactory.hidesShared",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "flexibleEqualsFactory",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "fixedEqualsFactory",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "bb24a4ad06f21867bab617a019ae679a97fe04d1580d51233ae20593427eb8ff"
+}

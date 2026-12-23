@@ -30,9 +30,29 @@
       "key": "action",
       "kind": "value",
       "value": true
+    },
+    {
+      "key": "space.title",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "space.sameImage",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "add.sameLandscape",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "add.sameLarge",
+      "kind": "value",
+      "value": false
     }
   ],
   "schema": 1,
   "screenshots": [],
-  "source_sha256": "031f23bf1c69f3e29c0f0cc6d4e3b9f110395b2655f278e31277765c353bf68e"
+  "source_sha256": "0186bbcc3e4ad256bb2bf756d514e7584bc6a2dc3182adafa6635f1f709cb7e5"
 }

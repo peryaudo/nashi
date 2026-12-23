@@ -135,9 +135,14 @@
       "key": "emptyTitle",
       "kind": "value",
       "value": ""
+    },
+    {
+      "key": "borderedStyle",
+      "kind": "value",
+      "value": 0
     }
   ],
   "schema": 1,
   "screenshots": [],
-  "source_sha256": "9654cd7a5e63622110dc560911ef6ba45d0ecd7b79c52672c12f827cc8d8cd4f"
+  "source_sha256": "6d8c8e24cc0960a76eaeaee6ef21a6355421c371ab0f2b1cec84e8120c56664d"
 }

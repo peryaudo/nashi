@@ -60,9 +60,29 @@
       "key": "again.rights",
       "kind": "value",
       "value": ["c", "a", "b"]
+    },
+    {
+      "key": "repeated.left",
+      "kind": "value",
+      "value": "b"
+    },
+    {
+      "key": "repeated.lefts",
+      "kind": "value",
+      "value": ["b", "a", "b"]
+    },
+    {
+      "key": "repeated.right",
+      "kind": "value",
+      "value": "c"
+    },
+    {
+      "key": "repeated.rights",
+      "kind": "value",
+      "value": ["c", "a", "b"]
     }
   ],
   "schema": 1,
   "screenshots": [],
-  "source_sha256": "f2e435a2e9dea4dc2b8772cdc39ab5260d7c13a56b03f75b8d57b3cd7b7a2998"
+  "source_sha256": "d690168c7a356cefb75a66297b543654323a72a4501b3ee28c586cf5ec02b285"
 }

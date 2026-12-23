@@ -15,9 +15,19 @@
       "key": "interaction",
       "kind": "value",
       "value": true
+    },
+    {
+      "key": "enabledItem",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "disabledControl",
+      "kind": "value",
+      "value": true
     }
   ],
   "schema": 1,
   "screenshots": [],
-  "source_sha256": "b7178306831e361c89a7ebc4886829c72400db58bf5cf1c3daf6f0f43ecb2627"
+  "source_sha256": "415185f9fdcf84d5e2db1809d0964b485d72871f38de114f774ec2ecdd83e7b3"
 }
