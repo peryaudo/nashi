@@ -57918,6 +57918,40 @@
       "url": "https://developer.apple.com/documentation/swift/equatable/==(_:_:)",
       "area": "UIKit/UIBarButtonItem",
       "compileProbe": "UIKit/UIBarButtonItem/compile_UIBarButtonItem_Badge"
+    },
+    {
+      "name": "UIBarButtonItem.isEqual(_:)",
+      "kind": "method",
+      "declaration": "func isEqual(_ object: Any?) -> Bool",
+      "requirementOf": "NSObjectProtocol",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/objectivec/nsobjectprotocol/isequal(_:)",
+      "area": "UIKit/UIBarButtonItem",
+      "compileProbe": "UIKit/UIBarButtonItem/equality_of_equal_items"
+    },
+    {
+      "name": "UIBarButtonItem.hash",
+      "kind": "property",
+      "declaration": "var hash: Int { get }",
+      "requirementOf": "NSObjectProtocol",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/objectivec/nsobjectprotocol/hash",
+      "area": "UIKit/UIBarButtonItem",
+      "compileProbe": "UIKit/UIBarButtonItem/equality_of_spaces"
     }
   ]
 }

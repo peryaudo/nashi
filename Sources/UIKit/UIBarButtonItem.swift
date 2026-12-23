@@ -13,38 +13,67 @@ open class UIBarItem: NSObject, @preconcurrency NSCoding {
     @MainActor @preconcurrency public override init() { super.init() }
     public required init?(coder: NSCoder) { nashiUnimplemented("UIBarItem.init(coder:)") }
     public nonisolated func encode(with coder: NSCoder) { nashiUnimplemented("UIBarItem.encode(with:)") }
+    /// What a button item holds and the abstract class does not.
+    internal struct ButtonContent {
+        var title: String?
+        var image: UIImage?
+        var landscapeImagePhone: UIImage?
+        var imageInsets = UIEdgeInsets.zero
+        var landscapeImagePhoneInsets = UIEdgeInsets.zero
+        var isEnabled = true
+    }
+    internal var buttonContent: ButtonContent?
+    /// Whether what is assigned as the title or an image is dropped, as a system item does.
+    internal var ignoresContent: Bool { false }
+    internal func enabledChanged() {}
+
     // The abstract class answers only the large content size image, its insets and the tag; a
     // message for another accessor ends the process (memo, "Ended the process").
     open var title: String? {
-        get { unrecognized("title") }
-        set { unrecognized("setTitle:") }
+        get { content("title").title }
+        set { update("setTitle:") { if !ignoresContent { $0.title = newValue } } }
     }
     open var image: UIImage? {
-        get { unrecognized("image") }
-        set { unrecognized("setImage:") }
+        get { content("image").image }
+        set { update("setImage:") { if !ignoresContent { $0.image = newValue } } }
     }
     open var landscapeImagePhone: UIImage? {
-        get { unrecognized("landscapeImagePhone") }
-        set { unrecognized("setLandscapeImagePhone:") }
+        get { content("landscapeImagePhone").landscapeImagePhone }
+        set { update("setLandscapeImagePhone:") { if !ignoresContent { $0.landscapeImagePhone = newValue } } }
     }
-    @objc open var largeContentSizeImage: UIImage?
+    private var storedLargeContentSizeImage: UIImage?
+    @objc open var largeContentSizeImage: UIImage? {
+        get { storedLargeContentSizeImage }
+        set { if !ignoresContent { storedLargeContentSizeImage = newValue } }
+    }
     open var imageInsets: UIEdgeInsets {
-        get { unrecognized("imageInsets") }
-        set { unrecognized("setImageInsets:") }
+        get { content("imageInsets").imageInsets }
+        set { update("setImageInsets:") { $0.imageInsets = newValue } }
     }
     open var landscapeImagePhoneInsets: UIEdgeInsets {
-        get { unrecognized("landscapeImagePhoneInsets") }
-        set { unrecognized("setLandscapeImagePhoneInsets:") }
+        get { content("landscapeImagePhoneInsets").landscapeImagePhoneInsets }
+        set { update("setLandscapeImagePhoneInsets:") { $0.landscapeImagePhoneInsets = newValue } }
     }
     @objc open var largeContentSizeImageInsets: UIEdgeInsets = .zero
     open var isEnabled: Bool {
-        get { unrecognized("isEnabled") }
-        set { unrecognized("setEnabled:") }
+        get { content("isEnabled").isEnabled }
+        set {
+            update("setEnabled:") { $0.isEnabled = newValue }
+            enabledChanged()
+        }
     }
     @objc open var tag: Int = 0
 
-    private func unrecognized(_ selector: String) -> Never {
-        preconditionFailure("-[\(type(of: self)) \(selector)]: unrecognized selector")
+    private func content(_ selector: String) -> ButtonContent {
+        guard let buttonContent else {
+            preconditionFailure("-[\(type(of: self)) \(selector)]: unrecognized selector")
+        }
+        return buttonContent
+    }
+    private func update(_ selector: String, _ change: (inout ButtonContent) -> Void) {
+        var changed = content(selector)
+        change(&changed)
+        buttonContent = changed
     }
 }
 
@@ -53,12 +82,6 @@ open class UIBarItem: NSObject, @preconcurrency NSCoding {
 open class UIBarButtonItem: UIBarItem {
     /// The system item this was made as; nil for the others.
     private var systemItem: SystemItem?
-    private var storedTitle: String?
-    private var storedImage: UIImage?
-    private var storedLandscapeImagePhone: UIImage?
-    private var storedImageInsets = UIEdgeInsets.zero
-    private var storedLandscapeImagePhoneInsets = UIEdgeInsets.zero
-    private var storedIsEnabled = true
     private var storedStyle = Style.plain
     private var storedWidth: CGFloat = 0
     private weak var storedTarget: AnyObject?
@@ -66,7 +89,10 @@ open class UIBarButtonItem: UIBarItem {
     private var backButtonBackgroundAdjustments = MetricsAdjustments()
     internal weak var group: UIBarButtonItemGroup?
 
-    @MainActor @preconcurrency public override init() { super.init() }
+    @MainActor @preconcurrency public override init() {
+        super.init()
+        buttonContent = ButtonContent()
+    }
     public required init?(coder: NSCoder) { nashiUnimplemented("UIBarButtonItem.init(coder:)") }
     public convenience init(title: String?, style: UIBarButtonItem.Style, target: Any?, action: Selector?) {
         self.init()
@@ -130,37 +156,35 @@ open class UIBarButtonItem: UIBarItem {
         UIBarButtonItemGroup(barButtonItems: [self], representativeItem: nil)
     }
 
-    @objc open override var title: String? {
-        get { storedTitle }
-        set { if systemItem == nil { storedTitle = newValue } }
+    internal override var ignoresContent: Bool { systemItem != nil }
+    internal override func enabledChanged() { (customView as? UIControl)?.isEnabled = isEnabled }
+
+    // The selectors of the inherited accessors, which a button item answers and UIBarItem does not.
+    @objc private var selectorTitle: String? {
+        @objc(title) get { title }
+        @objc(setTitle:) set { title = newValue }
     }
-    @objc open override var image: UIImage? {
-        get { storedImage }
-        set { if systemItem == nil { storedImage = newValue } }
+    @objc private var selectorImage: UIImage? {
+        @objc(image) get { image }
+        @objc(setImage:) set { image = newValue }
     }
-    @objc open override var landscapeImagePhone: UIImage? {
-        get { storedLandscapeImagePhone }
-        set { if systemItem == nil { storedLandscapeImagePhone = newValue } }
+    @objc private var selectorLandscapeImagePhone: UIImage? {
+        @objc(landscapeImagePhone) get { landscapeImagePhone }
+        @objc(setLandscapeImagePhone:) set { landscapeImagePhone = newValue }
     }
-    @objc open override var largeContentSizeImage: UIImage? {
-        get { super.largeContentSizeImage }
-        set { if systemItem == nil { super.largeContentSizeImage = newValue } }
+    @objc private var selectorImageInsets: UIEdgeInsets {
+        @objc(imageInsets) get { imageInsets }
+        @objc(setImageInsets:) set { imageInsets = newValue }
     }
-    @objc open override var imageInsets: UIEdgeInsets {
-        get { storedImageInsets }
-        set { storedImageInsets = newValue }
+    @objc private var selectorLandscapeImagePhoneInsets: UIEdgeInsets {
+        @objc(landscapeImagePhoneInsets) get { landscapeImagePhoneInsets }
+        @objc(setLandscapeImagePhoneInsets:) set { landscapeImagePhoneInsets = newValue }
     }
-    @objc open override var landscapeImagePhoneInsets: UIEdgeInsets {
-        get { storedLandscapeImagePhoneInsets }
-        set { storedLandscapeImagePhoneInsets = newValue }
+    @objc private var selectorIsEnabled: Bool {
+        @objc(isEnabled) get { isEnabled }
+        @objc(setEnabled:) set { isEnabled = newValue }
     }
-    @objc open override var isEnabled: Bool {
-        @objc(isEnabled) get { storedIsEnabled }
-        @objc(setEnabled:) set {
-            storedIsEnabled = newValue
-            (customView as? UIControl)?.isEnabled = newValue
-        }
-    }
+
     open var customView: UIView? {
         didSet { (customView as? UIControl)?.isEnabled = isEnabled }
     }
