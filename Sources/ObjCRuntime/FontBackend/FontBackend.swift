@@ -377,7 +377,9 @@ private struct GlyphOutline {
     }
 
     mutating func close() {
-        if let last = commands.last, last.0 == 1, last.1.first == start { commands.removeLast() }
+        if let last = commands.last, last.0 == 1, let end = last.1.first, let start, end.x == start.x, end.y == start.y {
+            commands.removeLast()
+        }
         commands.append((4, []))
     }
 }
