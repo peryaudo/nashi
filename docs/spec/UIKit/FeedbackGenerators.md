@@ -5,7 +5,8 @@ Spec memo for `UIFeedbackGenerator`, `UIImpactFeedbackGenerator`, `UINotificatio
 `UISelectionFeedbackGenerator`, the enumerations `FeedbackStyle` and `FeedbackType`, and the protocol
 `UIInteraction` that the generators conform to.
 
-State of this memo (2026-12-23): documentation only. The oracle has not been asked about the behavior.
+State of this memo (2026-12-23): documentation and the goldens of the thirty public probes under
+`conformance/goldens/UIKit/FeedbackGenerators/`.
 
 ## Sources
 
@@ -59,28 +60,40 @@ Read 2026-12-23 from developer.apple.com, at most one page per second, in their 
 - B4. The intensity of `impactOccurred(intensity:)` is described as a value from 0.0 to 1.0 [hit].
 - B5. No page says that a generator draws anything.
 
-## Unspecified: confirm with a probe
+## Unspecified: the oracle's answers
 
-Each probe runs in the test app on the main actor. "Returns" means the next statement runs.
+Probe names are under `UIKit/FeedbackGenerators/`.
 
-- U1. Whether `init()` of the three concrete classes and `init(style:)` for each of the five styles return,
-  and whether `init(view:)` and `init(style:view:)` return for a view in a window and for a view in none.
-- U2. Whether `UIFeedbackGenerator()` itself, and `UIFeedbackGenerator(view:)`, return a generator or end
-  the process, and if they return, whether `prepare()` does.
-- U3. What `view` reads after `init()`, after `init(view:)` and after `init(style:view:)`: nil, or the
-  identical view. Whether it reads nil once the last other reference to that view is gone.
-- U4. What `view` reads after the app calls `willMove(to:)` and `didMove(to:)` itself, with another view and
-  with nil, on a generator made with and without a view: unchanged, the argument, or nil.
-- U5. Whether `prepare()` returns when called once, twice in a row, and after an event.
-- U6. Whether each event method returns without a preceding `prepare()`, repeatedly, and, for the forms
-  with a location, for points inside and outside the view's bounds and on a generator made without a view.
-- U7. What `impactOccurred(intensity:)` does with -1, 0, 1, 2, infinity and NaN: returns or ends the
-  process.
-- U8. The raw value of each case of `FeedbackStyle` and `FeedbackType`. Which `Int`s `init(rawValue:)`
-  maps to a case, and whether it gives nil or a non-nil value equal to no case for the others (-1, the
-  count of cases, `Int.max`). Both tables are finite and must be recorded whole.
-- U9. Whether making a generator with a view, preparing it and reporting each event leaves the view's
-  subviews, sublayers and drawn pixels as they were.
+- U1. The initializers of the three concrete classes return, with and without a view, for a view in a
+  window or in none (`init_without_view_reads_nil`, `init_view_in_window_reads_that_view`,
+  `init_view_outside_window_reads_that_view`, `init_style_view_reads_that_view`). The compile probe
+  `compile_members_UIImpactFeedbackGenerator` shows that `UIImpactFeedbackGenerator()` compiles.
+- U2. `UIFeedbackGenerator()` and `UIFeedbackGenerator(view:)` return a generator whose `prepare()`
+  returns (`base_init_prepare_returns`, `base_init_view_prepare_returns`), despite B1.
+- U3. `view` reads nil without a view, else the identical view (the probes of U1). It reads nil once the
+  last other reference is gone (`view_released_reads_nil`).
+- U4. `willMove(to:)` leaves `view` as it was; `didMove(to:)` makes it the argument, nil included
+  (`move_calls_on_generator_with_view`, `move_calls_on_generator_without_view`).
+- U5. `prepare()` returns once, twice and after an event (`prepare_once_and_twice_returns`,
+  `prepare_after_event_returns`).
+- U6. The event methods return without `prepare()`, repeatedly, at points inside and outside the view and
+  without a view (`events_without_prepare_repeat`, `events_at_points_with_view`,
+  `events_at_points_without_view`).
+- U7. -1, 0, 0.5, 1, 2, infinity and NaN all return (`intensity_within_range_returns`,
+  `intensity_outside_range_returns`, `intensity_nonfinite_returns`).
+- U8. The raw values count from zero in declaration order. `init(rawValue:)` gives a value for every
+  `Int` tried, keeping the raw value; outside the cases it equals none of them (`feedback_style_raw_values`,
+  `feedback_type_raw_values`). The target therefore declares both types as open-raw-value structs, as
+  `UIModalPresentationStyle` is.
+- U9. The view's subviews, sublayers and pixels stay as they were (`events_leave_view_structure_alone`,
+  `events_leave_view_pixels_alone`).
+
+## Not probed
+
+- Whether an initializer with a view, or `didMove(to:)`, has effects on the view's interactions; the
+  members of `UIView` that would show them are not declared. The target only holds the view weakly.
+- Whether an initializer with a view calls an override of `willMove(to:)` or `didMove(to:)`; a subclass
+  recording the calls would settle it. The target calls neither.
 
 ## Probes
 

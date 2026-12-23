@@ -209,3 +209,4 @@ CoreText/Truncation
 CoreText/Typesetter
 UIKit/UITraitCollection
 UIKit/SystemFontMetrics
+UIKit/FeedbackGenerators
