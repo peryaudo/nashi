@@ -1,0 +1,13 @@
+{
+  "probe": "UIKit/UIApplication/open_async_unknown_scheme",
+  "records": [
+    {
+      "key": "results",
+      "kind": "value",
+      "value": [false]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "cd888f7f064e2b3621cf12248b1c74611e7eaac05067cfd72d7fba52a5ac37be"
+}

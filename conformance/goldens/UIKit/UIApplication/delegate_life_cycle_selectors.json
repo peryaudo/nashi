@@ -1,0 +1,13 @@
+{
+  "probe": "UIKit/UIApplication/delegate_life_cycle_selectors",
+  "records": [
+    {
+      "key": "responds",
+      "kind": "value",
+      "value": [true, true, true, true, true, true, true]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "af38e05106b26e2a636b5d934c5d60ce9e5307fd56e7265d143a2461d7a53f99"
+}

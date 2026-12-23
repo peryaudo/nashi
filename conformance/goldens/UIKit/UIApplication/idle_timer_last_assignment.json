@@ -1,0 +1,13 @@
+{
+  "probe": "UIKit/UIApplication/idle_timer_last_assignment",
+  "records": [
+    {
+      "key": "twiceTrueOnceFalse",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "91313f6a8191b3806a176e3e8692c6c6bc46a3f0c714c82f144260025208eec0"
+}

@@ -1,0 +1,18 @@
+{
+  "probe": "UIKit/UIApplication/scene_collection_after_extra_windows",
+  "records": [
+    {
+      "key": "unchanged",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "shareScene",
+      "kind": "value",
+      "value": [true, true]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "cc87909bf5ba378fbd56766a17d89472798bd63ed1b77503bb121ebab5a09493"
+}

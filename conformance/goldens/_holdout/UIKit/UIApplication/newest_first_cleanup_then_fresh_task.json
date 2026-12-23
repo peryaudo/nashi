@@ -1,0 +1,18 @@
+{
+  "probe": "UIKit/UIApplication/newest_first_cleanup_then_fresh_task",
+  "records": [
+    {
+      "key": "seenBefore",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "aboveBatch",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "9ce79d40f40d0823a35b78469a42266a414bf9000a6bb6d88a97e81a444fb66e"
+}

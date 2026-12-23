@@ -1,0 +1,18 @@
+{
+  "probe": "UIKit/UIApplication/open_unknown_scheme_delivery",
+  "records": [
+    {
+      "key": "calledBeforeReturn",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "onMain",
+      "kind": "value",
+      "value": [true]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2cfb47882124796da4e9d92761007c1439b6a686319567766bb257c57557630e"
+}

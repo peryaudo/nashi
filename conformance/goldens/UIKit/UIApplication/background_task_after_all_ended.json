@@ -1,0 +1,23 @@
+{
+  "probe": "UIKit/UIApplication/background_task_after_all_ended",
+  "records": [
+    {
+      "key": "laterInvalid",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "reused",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "greaterThanAll",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b99a350af3766c489df2dbde2dcc154322b339ac0b012dab0e789a98601c0dbe"
+}

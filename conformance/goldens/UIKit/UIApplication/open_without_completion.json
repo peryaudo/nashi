@@ -1,0 +1,13 @@
+{
+  "probe": "UIKit/UIApplication/open_without_completion",
+  "records": [
+    {
+      "key": "returned",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2b7000b4738a3a49a49c39dd17b1b913636e3294e9cad439e60d18fccaf74619"
+}

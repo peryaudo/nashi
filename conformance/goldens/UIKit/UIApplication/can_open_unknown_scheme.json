@@ -1,0 +1,13 @@
+{
+  "probe": "UIKit/UIApplication/can_open_unknown_scheme",
+  "records": [
+    {
+      "key": "canOpen",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c9a2e0ca832ec4aa58033b1729fee717c8ae6557362796ddabfd264e4f101481"
+}

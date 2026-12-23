@@ -1,0 +1,18 @@
+{
+  "probe": "UIKit/UIApplication/background_task_names",
+  "records": [
+    {
+      "key": "invalid",
+      "kind": "value",
+      "value": [false, false, false]
+    },
+    {
+      "key": "distinctCount",
+      "kind": "value",
+      "value": 3
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b0e029270cafadd24a096ffdfd2078afe6d4c6bbe8b980b310625fa9f1f05d0c"
+}

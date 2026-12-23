@@ -1,0 +1,13 @@
+{
+  "probe": "UIKit/UIApplication/open_unknown_scheme_posts_no_life_cycle",
+  "records": [
+    {
+      "key": "posted",
+      "kind": "value",
+      "value": []
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ea29ad81a1ba1b5342f8b55420a9d5a38ad252540dea986ce913e21081678150"
+}

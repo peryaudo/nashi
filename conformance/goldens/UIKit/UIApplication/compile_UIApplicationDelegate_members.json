@@ -1,0 +1,13 @@
+{
+  "probe": "UIKit/UIApplication/compile_UIApplicationDelegate_members",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "60ebea5ab7102a79fc22d5374cc1b72876b7ce0c3c7453926ed4510d97d74b85"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "UIKit/UIApplication/settings_string_text",
+  "records": [
+    {
+      "key": "text",
+      "kind": "value",
+      "value": "app-settings:"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "6d81383991e34495def484a50a9b23cd7697b6fbf5306de50930927d94d9a29a"
+}

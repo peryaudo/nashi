@@ -1,0 +1,13 @@
+{
+  "probe": "UIKit/UIApplication/background_task_shared_sequence",
+  "records": [
+    {
+      "key": "differences",
+      "kind": "value",
+      "value": [1, 1]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ac6d5e4e8d8d93a520c892e41e666b69f264b00278bf12a88014094d15156e9a"
+}

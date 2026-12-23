@@ -1,0 +1,13 @@
+{
+  "probe": "UIKit/UIApplication/background_task_posts_no_life_cycle",
+  "records": [
+    {
+      "key": "posted",
+      "kind": "value",
+      "value": []
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ed138f11254ecbdab18a3f0810234e8165c2122e52c092a1597c6ce6f1e40598"
+}

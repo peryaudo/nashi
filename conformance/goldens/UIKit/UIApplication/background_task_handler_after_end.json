@@ -1,0 +1,13 @@
+{
+  "probe": "UIKit/UIApplication/background_task_handler_after_end",
+  "records": [
+    {
+      "key": "calls",
+      "kind": "value",
+      "value": 0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "021bd278fbef88ccc6991169ad671a10dab44a076a44bfcbc8e97e8531dcb261"
+}

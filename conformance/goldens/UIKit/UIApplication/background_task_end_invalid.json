@@ -1,0 +1,13 @@
+{
+  "probe": "UIKit/UIApplication/background_task_end_invalid",
+  "records": [
+    {
+      "key": "returned",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "0a9a7e685660d4ebbf9ff1cd1a21715d1e78d98da0fe1f5586e32076c0bfd78a"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "UIKit/UIApplication/notification_names_background",
+  "records": [
+    {
+      "key": "names",
+      "kind": "value",
+      "value": ["UIApplicationDidEnterBackgroundNotification", "UIApplicationWillEnterForegroundNotification", "UIApplicationWillResignActiveNotification", "UIApplicationWillTerminateNotification"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "84c15368d92683331ee7b4534680f2af5b21eed3760d6210f283ef1a8a531a56"
+}

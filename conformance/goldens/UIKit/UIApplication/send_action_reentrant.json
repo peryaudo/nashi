@@ -1,0 +1,23 @@
+{
+  "probe": "UIKit/UIApplication/send_action_reentrant",
+  "records": [
+    {
+      "key": "outerResult",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "innerResult",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "log",
+      "kind": "value",
+      "value": ["outerStart", "inner", "outerEnd"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "74a95bcfd43957ba05dd3715d6fd360a3f43ca5ef9eead56bf96de1f3ce10b9b"
+}

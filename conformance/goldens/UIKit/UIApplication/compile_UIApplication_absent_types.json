@@ -1,0 +1,13 @@
+{
+  "probe": "UIKit/UIApplication/compile_UIApplication_absent_types",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "6597ea108a7d15222c4e602cf95ed97f63a1f9d633c1564637e38565de5a538a"
+}

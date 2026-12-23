@@ -1,0 +1,18 @@
+{
+  "probe": "UIKit/UIApplication/connected_scenes_after_run_loop",
+  "records": [
+    {
+      "key": "present",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "sameElement",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "6c3e20e043cc75bb6209adedfd5c944fddbc79e2026e5734b642ee6a9ae87b29"
+}

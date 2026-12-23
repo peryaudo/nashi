@@ -1,0 +1,13 @@
+{
+  "probe": "UIKit/UIApplication/unclaimed_opaque_links_are_queried",
+  "records": [
+    {
+      "key": "answers",
+      "kind": "value",
+      "value": [false, false, false]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "5930bd1e09d988f06ff1b6668c2efd31dacdb8207f8efb30c2f2af14922b9552"
+}

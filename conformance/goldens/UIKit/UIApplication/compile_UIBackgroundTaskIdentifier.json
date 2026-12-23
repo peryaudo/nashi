@@ -1,0 +1,13 @@
+{
+  "probe": "UIKit/UIApplication/compile_UIBackgroundTaskIdentifier",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "62a6297ee9559fda6e8f006e39b8275d3fd733c7989f96194b93957bb80e8c4d"
+}

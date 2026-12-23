@@ -1,0 +1,18 @@
+{
+  "probe": "UIKit/UIApplication/pair_of_unclaimed_requests_each_answered",
+  "records": [
+    {
+      "key": "left",
+      "kind": "value",
+      "value": [false]
+    },
+    {
+      "key": "right",
+      "kind": "value",
+      "value": [false]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "16684a340de5987bc530caa6282b16d011deac46e5227b91c8d86045a7d25456"
+}

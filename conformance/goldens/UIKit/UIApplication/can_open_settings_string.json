@@ -1,0 +1,13 @@
+{
+  "probe": "UIKit/UIApplication/can_open_settings_string",
+  "records": [
+    {
+      "key": "canOpen",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "bcbe10f503bdb75394b181f0b5042d2b55ca6fec7e62e9b229444bd6504f4463"
+}

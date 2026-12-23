@@ -1,0 +1,13 @@
+{
+  "probe": "UIKit/UIApplication/background_task_end_twice",
+  "records": [
+    {
+      "key": "returned",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "82179e3ecc660be33c79ca64b94a67de39f1988a52ce14c508480de2f6647695"
+}

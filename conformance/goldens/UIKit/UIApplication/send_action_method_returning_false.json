@@ -1,0 +1,18 @@
+{
+  "probe": "UIKit/UIApplication/send_action_method_returning_false",
+  "records": [
+    {
+      "key": "handled",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "calls",
+      "kind": "value",
+      "value": 1
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "bd6955e66555e2b475c60af38105613d577986fd54b62057d3845e89707440dc"
+}

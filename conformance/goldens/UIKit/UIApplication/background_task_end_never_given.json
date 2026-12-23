@@ -1,0 +1,13 @@
+{
+  "probe": "UIKit/UIApplication/background_task_end_never_given",
+  "records": [
+    {
+      "key": "returned",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "97a44e530502a30e034748ba943a1fe11b6c407659c6729254a98d699e965105"
+}

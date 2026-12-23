@@ -1,0 +1,13 @@
+{
+  "probe": "UIKit/UIApplication/compile_UIApplication_messages",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b686d0def44053191aaa269b5f7a71ad23285e96be09d02ae952342a280c5c71"
+}

@@ -1,0 +1,18 @@
+{
+  "probe": "UIKit/UIApplication/background_task_same_name_twice",
+  "records": [
+    {
+      "key": "same",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "difference",
+      "kind": "value",
+      "value": 1
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "6afd2258ba4293c87b8cc3d01e1dd59f9520667ffa6f9d66408dc72e59f7fc0c"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "UIKit/UIApplication/alternating_screen_awake_requests",
+  "records": [
+    {
+      "key": "seen",
+      "kind": "value",
+      "value": [false, true, false, true]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "dcf0447de3ebf731a942a61e116831d04a3fe482d139b1798e2142fc0bb71067"
+}

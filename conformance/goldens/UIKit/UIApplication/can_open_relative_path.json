@@ -1,0 +1,13 @@
+{
+  "probe": "UIKit/UIApplication/can_open_relative_path",
+  "records": [
+    {
+      "key": "canOpen",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e78d6385e429464f102614c81dcd3a41bba590d118b018a55404d94e7fb86a11"
+}

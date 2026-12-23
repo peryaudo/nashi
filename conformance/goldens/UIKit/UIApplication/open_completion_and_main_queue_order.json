@@ -1,0 +1,13 @@
+{
+  "probe": "UIKit/UIApplication/open_completion_and_main_queue_order",
+  "records": [
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["queued", "completion"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1670aa86b2a2a28a5f2b69f41f70654481ecacc5531759a2d9a7d704b098e87b"
+}

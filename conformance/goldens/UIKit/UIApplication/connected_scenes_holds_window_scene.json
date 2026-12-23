@@ -1,0 +1,23 @@
+{
+  "probe": "UIKit/UIApplication/connected_scenes_holds_window_scene",
+  "records": [
+    {
+      "key": "hasWindowScene",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "contained",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 1
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c444be0f97d93ea34d19a3684cf4a5fe74dbdf42aca20f4ff698b8d0fc59db2a"
+}

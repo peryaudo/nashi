@@ -1,0 +1,18 @@
+{
+  "probe": "UIKit/UIApplication/mixed_batch_of_named_tasks",
+  "records": [
+    {
+      "key": "invalid",
+      "kind": "value",
+      "value": [false, false, false, false]
+    },
+    {
+      "key": "differences",
+      "kind": "value",
+      "value": [1, 1, 1]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "5329cc23e6b3105d04fd85ec5fb34acbf19fcc49e333a5914018804ca904bc46"
+}

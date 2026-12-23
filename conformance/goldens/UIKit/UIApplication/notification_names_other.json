@@ -1,0 +1,13 @@
+{
+  "probe": "UIKit/UIApplication/notification_names_other",
+  "records": [
+    {
+      "key": "names",
+      "kind": "value",
+      "value": ["UIApplicationDidBecomeActiveNotification", "UIApplicationDidFinishLaunchingNotification", "UIApplicationDidReceiveMemoryWarningNotification", "UIApplicationSignificantTimeChangeNotification"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "03d83b54b2ce50606a9b00a40200587ada08aca244b27a29d154b8783399a2be"
+}

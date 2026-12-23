@@ -1,0 +1,23 @@
+{
+  "probe": "UIKit/UIApplication/opaque_link_reply_arrives_once",
+  "records": [
+    {
+      "key": "immediate",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "replies",
+      "kind": "value",
+      "value": [false]
+    },
+    {
+      "key": "onMain",
+      "kind": "value",
+      "value": [true]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1db25d697713721a5f8cde5a3fb56e074938fd0b1b974ea9c1cdcbfd1a3a81f1"
+}

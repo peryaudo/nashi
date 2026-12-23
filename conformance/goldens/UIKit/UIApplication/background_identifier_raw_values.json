@@ -1,0 +1,13 @@
+{
+  "probe": "UIKit/UIApplication/background_identifier_raw_values",
+  "records": [
+    {
+      "key": "readBack",
+      "kind": "value",
+      "value": [0, 1, -1, 9223372036854775807, -9223372036854775808]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "005ec745031865f693a98fb6a79423493a2e463e91558ff9b69d56c75fb03917"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "UIKit/UIApplication/delegate_without_life_cycle_methods",
+  "records": [
+    {
+      "key": "responds",
+      "kind": "value",
+      "value": [false, false, false]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a9692ca8d4dbd679f32c15776d9fb080f2d71fbcb4f97ba3df74e8eca7b9acea"
+}

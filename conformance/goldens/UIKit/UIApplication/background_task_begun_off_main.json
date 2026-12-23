@@ -1,0 +1,13 @@
+{
+  "probe": "UIKit/UIApplication/background_task_begun_off_main",
+  "records": [
+    {
+      "key": "validOffMain",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "fb679054ff6886231f8f25858fa49c27abc0cec45d7dded00308df3763289553"
+}

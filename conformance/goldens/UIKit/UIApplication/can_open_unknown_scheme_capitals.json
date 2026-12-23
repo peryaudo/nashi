@@ -1,0 +1,13 @@
+{
+  "probe": "UIKit/UIApplication/can_open_unknown_scheme_capitals",
+  "records": [
+    {
+      "key": "canOpen",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "647c99c490cc17b6b765d2af0db637fbb0b015eaaebf9e75981239e14098db98"
+}

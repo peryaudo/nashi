@@ -1,0 +1,23 @@
+{
+  "probe": "UIKit/UIApplication/settings_string_url",
+  "records": [
+    {
+      "key": "accepted",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "scheme",
+      "kind": "value",
+      "value": "app-settings"
+    },
+    {
+      "key": "absolute",
+      "kind": "value",
+      "value": "app-settings:"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "68079b06a89614f3cc3daf7923ec7696684a48ab57fa789318d3ad5ccf27d69e"
+}

@@ -1,0 +1,18 @@
+{
+  "probe": "UIKit/UIApplication/connected_scenes_same_element",
+  "records": [
+    {
+      "key": "equalSets",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "sameElement",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "421647411236dd4447cf19439ab89180c7a371325da9c587a354a5bb115916af"
+}

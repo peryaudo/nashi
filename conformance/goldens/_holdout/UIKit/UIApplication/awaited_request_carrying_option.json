@@ -1,0 +1,13 @@
+{
+  "probe": "UIKit/UIApplication/awaited_request_carrying_option",
+  "records": [
+    {
+      "key": "replies",
+      "kind": "value",
+      "value": [false]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7d7e505644281a44242926a338c2fc4ab2dd48b4dcfa0e1fe40e27ca9440cb95"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "UIKit/UIApplication/repeated_finish_of_placeholder_identifier",
+  "records": [
+    {
+      "key": "stillInvalid",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "affcb347c475213f484d4acdd493f8509558abc82da8379ea5897b3bc575869c"
+}

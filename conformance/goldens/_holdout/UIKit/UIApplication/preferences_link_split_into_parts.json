@@ -1,0 +1,23 @@
+{
+  "probe": "UIKit/UIApplication/preferences_link_split_into_parts",
+  "records": [
+    {
+      "key": "parsed",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "scheme",
+      "kind": "value",
+      "value": "app-settings"
+    },
+    {
+      "key": "path",
+      "kind": "value",
+      "value": ""
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "10a8786b8c89d5a646978d37ebb8c5bff240dd02dff2392abe9c2fb1993ec411"
+}

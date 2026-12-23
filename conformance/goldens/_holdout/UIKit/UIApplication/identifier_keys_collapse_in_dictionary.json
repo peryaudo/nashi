@@ -1,0 +1,23 @@
+{
+  "probe": "UIKit/UIApplication/identifier_keys_collapse_in_dictionary",
+  "records": [
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "underFive",
+      "kind": "value",
+      "value": "third"
+    },
+    {
+      "key": "underInvalid",
+      "kind": "value",
+      "value": null
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "df597d2e37957763d5478c15fc7a433a6ae14d6e8a182c326c6aac4af5840167"
+}

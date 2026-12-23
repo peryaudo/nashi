@@ -1,0 +1,23 @@
+{
+  "probe": "UIKit/UIApplication/background_task_sequence",
+  "records": [
+    {
+      "key": "invalid",
+      "kind": "value",
+      "value": [false, false, false]
+    },
+    {
+      "key": "distinctCount",
+      "kind": "value",
+      "value": 3
+    },
+    {
+      "key": "differences",
+      "kind": "value",
+      "value": [1, 1]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e4f86358c2a2e7b447f30747ecf9fbcf9f495582f3c31b339604efcb6c31c0f7"
+}

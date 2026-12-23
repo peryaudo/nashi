@@ -1,0 +1,23 @@
+{
+  "probe": "UIKit/UIApplication/relayed_sender_through_nested_dispatch",
+  "records": [
+    {
+      "key": "accepted",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "nestedAccepted",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "received",
+      "kind": "value",
+      "value": [true]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c361314737e482c61bf5897188880e426d89e1bd6321b938e499760ff7d9fce9"
+}

@@ -1,0 +1,18 @@
+{
+  "probe": "UIKit/UIApplication/quiet_expiry_blocks_for_several_tasks",
+  "records": [
+    {
+      "key": "whileRunning",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "afterEnding",
+      "kind": "value",
+      "value": []
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "40c663233e0b68bbef5661d9d76b8b1fb0fab69a6bc8750f47fc7063ada09197"
+}

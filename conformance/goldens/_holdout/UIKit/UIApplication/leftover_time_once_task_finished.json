@@ -1,0 +1,18 @@
+{
+  "probe": "UIKit/UIApplication/leftover_time_once_task_finished",
+  "records": [
+    {
+      "key": "finite",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "greatest",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "072aa549ed4b7d553e052a3f07ef053c7c212f34b24c62ba2f24e842b12341a0"
+}

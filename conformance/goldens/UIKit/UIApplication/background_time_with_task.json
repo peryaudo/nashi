@@ -1,0 +1,18 @@
+{
+  "probe": "UIKit/UIApplication/background_time_with_task",
+  "records": [
+    {
+      "key": "finite",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "greatest",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ebd47a4bfbd6c79b300a7b7c3115256ee7fe20925b8c97e71330fc603df2e39e"
+}

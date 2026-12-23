@@ -1,0 +1,18 @@
+{
+  "probe": "UIKit/UIApplication/send_action_nil_sender_argument",
+  "records": [
+    {
+      "key": "handled",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "senderWasNil",
+      "kind": "value",
+      "value": [true]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "66d1b23e162ec9358f540a6834047b1aaf748fb7ccfdc67669fc4d5dd67732ba"
+}

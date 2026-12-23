@@ -1,0 +1,13 @@
+{
+  "probe": "UIKit/UIApplication/idle_timer_across_run_loop",
+  "records": [
+    {
+      "key": "afterTurns",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "40e3822b81143e3e2fde1a44d8fad0cb89a37ad7162a6b63f41d36b15a49b15a"
+}

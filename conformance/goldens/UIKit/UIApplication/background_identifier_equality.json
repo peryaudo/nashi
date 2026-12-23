@@ -1,0 +1,28 @@
+{
+  "probe": "UIKit/UIApplication/background_identifier_equality",
+  "records": [
+    {
+      "key": "equal",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "unequal",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "equalHashes",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "setCount",
+      "kind": "value",
+      "value": 2
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "5e6ec76d96383333084a88baa6253970512e28a0a8cfc73a59628c974370e9de"
+}

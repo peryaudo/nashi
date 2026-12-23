@@ -1,0 +1,13 @@
+{
+  "probe": "UIKit/UIApplication/open_relative_path",
+  "records": [
+    {
+      "key": "results",
+      "kind": "value",
+      "value": [false]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "85d8d507fa45d8cce8d20ff6db02bcac19216d43fa401553c812e9de5e6320f9"
+}

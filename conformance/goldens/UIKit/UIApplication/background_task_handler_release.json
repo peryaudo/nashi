@@ -1,0 +1,18 @@
+{
+  "probe": "UIKit/UIApplication/background_task_handler_release",
+  "records": [
+    {
+      "key": "retainedBeforeEnd",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "retainedAfterEnd",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1265176a4cbb5c3df145d0d6484ba7d8a3270d8adc863f13c9544a7c34ec0b8d"
+}

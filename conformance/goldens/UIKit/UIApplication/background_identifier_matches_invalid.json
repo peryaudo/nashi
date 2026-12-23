@@ -1,0 +1,13 @@
+{
+  "probe": "UIKit/UIApplication/background_identifier_matches_invalid",
+  "records": [
+    {
+      "key": "equalsInvalid",
+      "kind": "value",
+      "value": [true, false, false, false]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8ac2f5e43bb17c989883052e70cb2a24c3ce4beee55405357c04d8290ca9d616"
+}

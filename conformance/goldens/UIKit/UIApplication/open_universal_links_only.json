@@ -1,0 +1,13 @@
+{
+  "probe": "UIKit/UIApplication/open_universal_links_only",
+  "records": [
+    {
+      "key": "results",
+      "kind": "value",
+      "value": [false]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2cdd58e725386f3907a6883b4ee1871f27036d38da2b6e868d0ea917cb59d5f7"
+}

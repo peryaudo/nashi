@@ -1,0 +1,18 @@
+{
+  "probe": "UIKit/UIApplication/idle_timer_set_false_again",
+  "records": [
+    {
+      "key": "afterFalse",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "afterSecondFalse",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "cabb713c3f4c9e25fc42bfd342da131a89e801e9351eab96e02e9c93dd85ecc7"
+}

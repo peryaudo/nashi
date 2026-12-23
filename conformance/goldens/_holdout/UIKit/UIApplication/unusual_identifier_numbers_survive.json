@@ -1,0 +1,18 @@
+{
+  "probe": "UIKit/UIApplication/unusual_identifier_numbers_survive",
+  "records": [
+    {
+      "key": "readBack",
+      "kind": "value",
+      "value": [42, -99, 1099511627776, 9223372036854775806, -9223372036854775807]
+    },
+    {
+      "key": "equalsInvalid",
+      "kind": "value",
+      "value": [false, false, false, false, false]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1f490d9a2621706a0f8269f269fa35aa18e2ee14b06c276dabbee77c53ecbc62"
+}
