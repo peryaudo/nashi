@@ -5,7 +5,7 @@ Spec memo for the start of a minimal app that has no scenes: the entry point, th
 its delegate, the main screen, a window with a root view controller, and the loading and sizing of that
 controller's view (PROMPT.md §7.6 step 2). Statements under "Documented behavior" are own-words summaries
 of the cited pages. The public probe goldens record the answers listed
-below. What only an app's own launch shows is not verified against the oracle; see "Standalone launch".
+below. What only an app's own launch shows is recorded from apps of Nashi's own; see "Standalone launch".
 
 ## Sources
 
@@ -108,7 +108,8 @@ Launch callbacks
 - D9. A sceneless app is inactive at launch [state], in particular during the `will` method [will].
 - D10. The launch options are a dictionary of the reasons for the launch. Both pages allow it to have no entries when
   the app was launched directly, and name nil only for an app that supports scenes [will], [did]. So in this
-  area, sceneless and launched directly, both methods get an empty dictionary and not nil. See Q4.
+  area, sceneless and launched directly, the pages permit an empty dictionary. The simulator contradicts that reading: both
+  methods get nil (see "Standalone launch").
 - D11. The methods' results matter only for a URL or an activity the app was opened with [will], [did].
 - D12. `makeKeyAndVisible()` during the launch methods does not put the window on the screen at once; UIKit waits for
   the `did` method to finish [will]. See Q9 for what this means for the callbacks and the properties.
@@ -542,35 +543,23 @@ order and key status, with their answers under Q15. The holdout samples one of t
 
 ## Standalone launch
 
-Probes run in a host that has already launched, so the points here have no golden. They are not verified against the
-oracle and no statement below says that the target matches it. `docs/known-gaps/UIKit/AppLaunch.md` names them.
-This area asks for no probe or oracle request for these standalone-launch points.
+Probes run in a host that has already launched, so these points have no golden. The oracle's launch logs of two sceneless
+apps of Nashi's own hold them: `Tests/LaunchCallApp.recorded-launch.json`, which calls `UIApplicationMain`, and
+`Tests/LaunchDelegateApp.recorded-launch.json`, whose delegate is `@main`. `tools/app-launch-log` compares the target with
+both, and `test_standalone_launch_logs_match_oracle` runs that comparison. Both entry points give the same records.
 
-Where the documentation speaks, the target has to follow it:
+- The application object exists in the delegate's `init()`, with `shared.delegate` not yet set, `applicationState`
+  `background` and no connected scene (Q5).
+- In `will` and `did` the launch options are nil (Q4), the object passed is `shared`, its class is `UIApplication`,
+  `shared.delegate` is the delegate, the state is `inactive`, and one window scene is connected, `foregroundInactive`.
+- A window made in the `did` method has that scene. It begins hidden and not key with the screen's frame. Setting its root
+  controller while it is hidden loads nothing (Q11).
+- `makeKeyAndVisible()` there calls `loadView()`, `viewDidLoad()` and `viewWillAppear(_:)` before it returns, with the view
+  not yet in the window. On return the window is shown and key, and the root view is loaded and in the window, with the
+  screen's frame, though not the window's direct subview (Q9).
+- After `did` has returned: `didFinishLaunchingNotification` (object the application, no `userInfo`);
+  `viewIsAppearing(_:)`, `viewWillLayoutSubviews()`, `viewDidLayoutSubviews()` and `viewDidAppear(_:)`, the state still
+  `inactive`; then `applicationDidBecomeActive(_:)` and `didBecomeActiveNotification`, the state `active` and the scene
+  `foregroundActive` (Q8).
 
-| Point | Rule |
-|---|---|
-| Making of the application and the delegate, and setting `delegate` | D1, D4, D5; the delegate exists before the `will` method, D6 |
-| Launch options of `will` and `did` (Q4) | an empty dictionary in both, D10 |
-| Order of the delegate's callbacks and the launch notification | `will`, `did`, then the notification after `did` has returned, D6, D7 |
-| `userInfo` and `object` of the launch notification | no `userInfo`, the application object, D7 |
-| Activation | `applicationDidBecomeActive(_:)`, then its notification, both after `did` has returned, D6, D8 |
-| `applicationState` in the `will` method | inactive, D9 |
-| Window shown in the `did` method | on the screen only after the method has finished, D12 |
-| Order of the appearance and layout callbacks among themselves | D28 |
-
-The pages read do not say the following. The target's answer is a choice, not a specification:
-
-- Q5: whether `shared.delegate` is already set while the delegate's `init()` runs.
-- Q8: how the launch notification and the activation callbacks interleave with the controller's loading, appearance and
-  layout callbacks, and the state at each entry other than that of D9.
-- Q9: `isHidden`, `isKeyWindow`, and the loading and attachment of the root view directly after `makeKeyAndVisible()`
-  in the `did` method, and which appearance callbacks have come by then. In the running host `makeKeyAndVisible()` loads the
-  view and calls `viewWillAppear(_:)` before it returns, and the rest follow at a turn of the run loop (Q15); that a
-  launch does the same is an assumption.
-
-The unit test `UIKitAppLaunchTests.testBothApplicationEntryPoints` starts an app by each of the two entry points and
-checks the documented order on the target, including a non-nil empty dictionary in both launch methods. It also checks
-the target's choice to make the window key and unhidden and attach and size the root view synchronously in the `did`
-method. Appearance completion takes place on the run loop. The test imposes no order between activation and appearance.
-These assertions describe target behavior; the standalone oracle gaps remain as listed above.
+`UIKitAppLaunchTests.testBothApplicationEntryPoints` holds the target to the same nil options and states.

@@ -34,31 +34,20 @@ These have `membersTranscribed` false in `api-docs/UIKit.json`; the area of the 
 | `UISceneDelegate`, `UIWindowSceneDelegate` | the connection, the foreground, the two activation callbacks, `window` | every other method |
 | `UIApplicationDelegate` | `application(_:configurationForConnecting:options:)`, besides those of `AppLaunch` | see `AppLaunch.md` |
 
-## Not verified against the oracle: launch, configuration choice, interruption
+## Not verified against the oracle: other configurations, other interruptions
 
-The points below are implemented after the documentation. No oracle record exists for them, so they are not claimed to match
-the simulator. The probe host is an app that has already launched, so a probe inside it cannot see UIKit ask for a
-configuration, make a scene delegate or call it, and no public call starts or ends an interruption. This entry is the answer
-to a finding that asks for their oracle record: this area adds no probe and no oracle request for them.
+The launch of an app whose delegate returns a configuration with a `delegateClass` alone, and the way out of the active
+state when the app opens Settings, are recorded and matched (memo, "Recorded launch"). These are not:
 
-Unit tests of the target hold it to the documented order. `UIKitSceneLifecycleTests.testSceneLaunchAndInterruption` logs
-the callbacks, root controller callbacks and notifications together. `testSceneConfigurationSelection` exercises the method
-alone, a manifest with two configurations alone, both, and neither. These tests have no oracle record.
-
-- **Order at launch.** The order of callbacks and notifications of a standalone launch of a scene-based app, from the
-  application delegate's `init()` to `sceneDidBecomeActive(_:)`; the root controller's callbacks among them; and the states of
-  the application and the scene at each entry. The pages give the order of the steps. The order inside a step (state, then
-  callback, then the scene's notification, then the application's) is a choice of the target.
-- **Choice of the configuration at launch.** The first configuration of the manifest for the role, or the result of
-  `application(_:configurationForConnecting:options:)`; what a configuration name that the manifest has resolves to; the scene
-  made for a nil `sceneClass`; a nil or a wrong `delegateClass`; and whether the method counts without the manifest, which
-  the target assumes. A subclass of `UIWindowScene` as `sceneClass` is not supported and ends in `nashiUnimplemented`.
-  Manifest class names resolve through the Objective-C runtime or a module-qualified Swift type name. In a target
-  launch test, lookup of a Swift delegate by its unqualified custom Objective-C name failed. The configuration tests
-  use module-qualified Swift class names.
-- **Interruption.** `sceneWillResignActive(_:)`, its notifications, the state inside the callback and the return to the active
-  state. The target has no interruption of its own: only a request inside UIKit, by the host process or a unit test, causes it.
-
-The memo lists the open answers as Q15 to Q18 and the target's choices as C1 to C4. `UIKit/AppLaunchStandalone` in the backlog
-records the launch of a scene-based app on the oracle, and the interruption if the oracle can produce one, and then removes
-these entries or keeps them with the reason.
+- **Other choices of the configuration.** The first configuration of a manifest that lists some, what a name the manifest
+  has resolves to, an explicit `sceneClass`, a nil or a wrong `delegateClass`, and the method without the manifest, which the
+  target counts. Kept: an oracle request records one app, and each case needs an app of its own. A subclass of
+  `UIWindowScene` as `sceneClass` is not supported and ends in `nashiUnimplemented`. Manifest class names resolve through
+  the Objective-C runtime or a module-qualified Swift type name. In a target launch test, lookup of a Swift delegate by its
+  unqualified custom Objective-C name failed. The configuration tests use module-qualified Swift class names.
+- **The return from an interruption, and other causes of one.** Whether `sceneWillEnterForeground(_:)` comes again, and the
+  order of the activation at the end. Kept: the oracle's app-launch request cannot tap a system alert or reopen the app.
+- **Causing an interruption on the target.** An app cannot: `UIApplication.openSettingsURLString` and opening URLs are
+  unimplemented, and there is no other app, alert or Home button. Only a request inside UIKit, by the host process or a unit
+  test, causes it.
+- **A SwiftUI app's launch.** It takes the same path (memo, C3), without a recording of these states.

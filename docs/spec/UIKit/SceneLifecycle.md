@@ -4,8 +4,8 @@
 Spec memo for the one window scene of an app that adopts scenes: how it is configured by the application
 delegate, how its delegate is made, and the callbacks from the connection to the active state and out of it.
 Statements under "Documented behavior" are own-words summaries of the cited pages. The public value probes have
-oracle records. The launch sequence, the choice of the configuration at launch and the interruption have none: the target
-follows the documentation there, and `docs/known-gaps/UIKit/SceneLifecycle.md` names them as not verified.
+oracle records. The launch sequence and one way out of the active state are recorded from apps of Nashi's own; see
+"Recorded launch". What that leaves open is named in `docs/known-gaps/UIKit/SceneLifecycle.md`.
 
 ## Sources
 
@@ -147,8 +147,8 @@ Scenes and windows
 
 ## The order a scene-based launch has to have
 
-This follows from D2, D6 to D9, D12 and D14. Entries of one step are not ordered against each other by the pages; what the
-target does there is a choice, made under "Choices of the target", until a launch log of the oracle settles it (Q15 to Q17).
+This follows from D2, D6 to D9, D12 and D14. Entries of one step are not ordered against each other by the pages;
+"Recorded launch" has the order and the states the oracle logged.
 
 1. application delegate made
 2. `application(_:willFinishLaunchingWithOptions:)`, options nil
@@ -166,6 +166,50 @@ On an interruption: `sceneWillResignActive(_:)` with `UIScene.willDeactivateNoti
 The target has no system alert and no Home button, so nothing in a plain `nashi run` takes the active state away. The
 callback has to be implemented as a transition inside UIKit that the host process or a unit test can ask for. That request
 is not public API, and no probe calls it.
+
+## Recorded launch
+
+`Tests/LaunchSceneApp.recorded-launch.json` is the oracle's log of an app with a scene manifest that lists no
+configuration, whose delegate returns one with a `delegateClass` alone, and whose scene delegate shows a window in the
+connection callback. `Tests/LaunchResignApp.recorded-launch.json` is the same app, which then opens the Settings app.
+`tools/app-launch-log` compares the target with the first. The second the target cannot run to its end, since
+`UIApplication.openSettingsURLString` is unimplemented; `UIKitSceneLifecycleTests.testSceneLaunchAndInterruption` holds the
+target's transition to what it records.
+
+`app` is `applicationState`, `scene` the scene's `activationState`.
+
+| Step | app | scene |
+|---|---|---|
+| delegate `init()`, `will`, `did` (options nil), `didFinishLaunchingNotification` | background | none connected |
+| `configurationForConnecting`, scene delegate `init()` | background | none connected |
+| `scene(_:willConnectTo:options:)`; the window's `loadView`, `viewDidLoad`, `viewWillAppear` | background | unattached, connected |
+| `willConnectNotification` | background | unattached |
+| `sceneWillEnterForeground(_:)`, `willEnterForegroundNotification` | background | unattached |
+| `viewIsAppearing`, the two layout callbacks, `viewDidAppear` | inactive | foregroundInactive |
+| `sceneDidBecomeActive(_:)`, `didActivateNotification` | inactive | foregroundActive |
+| `UIApplication.didBecomeActiveNotification` | active | foregroundActive |
+
+- `session.scene` is nil in the connection callback and in `willConnectNotification`, and is the scene from
+  `sceneWillEnterForeground(_:)` on. `scene.delegate` and `connectedScenes` hold already in the connection callback.
+- The session passed to `configurationForConnecting` has the application role and no name, scene class, delegate class or
+  scene. The returned configuration's `delegateClass` is in `session.configuration` in the connection callback, and a nil
+  `sceneClass` gives a `UIWindowScene`.
+- `didActivateNotification` is not posted with `willEnterForegroundNotification`, although the page of
+  `sceneWillEnterForeground(_:)` names it (D14). The simulator contradicts that statement.
+- The simulator contradicts D13's second half: the controller's appearance is complete before `sceneDidBecomeActive(_:)`.
+- The application's state follows the scene's later than D16 suggests, as the table shows.
+- `applicationDidBecomeActive(_:)` is not called (D15).
+
+On the way to Settings:
+
+| Step | app | scene |
+|---|---|---|
+| `sceneWillResignActive(_:)`, `willDeactivateNotification` | active | foregroundActive |
+| `UIApplication.willResignActiveNotification` | active | foregroundInactive |
+| a second later | inactive | foregroundInactive |
+
+The target has no system alert, no Home button and no other app, so nothing in a plain `nashi run` takes the active state
+away. The transition is inside UIKit, for the host process or a unit test to ask for. That request is not public API.
 
 ## Unspecified: confirm with a probe
 
@@ -239,25 +283,12 @@ An app's own launch only. No probe can ask these; see "Order of the callbacks".
 ## Order of the callbacks
 
 The probe host is a sceneless app that has already launched when a probe runs, and UIKit asks for a configuration and makes
-a scene delegate only for a scene that it is about to connect. No page read gives an app with one scene a public call that
-connects it again, or that takes the active state away and gives it back. So Q15 to Q18 get no golden from a probe, like the
-standalone launch of `UIKit/AppLaunch`. They need the launch log of an app of Nashi's own, the ability that
-`harness/oracle-app-launch-log` in the backlog describes. The app to log:
-
-- an Info.plist with a scene manifest, no configurations and no support for multiple scenes;
-- an application delegate that logs its `init()`, the two launch methods, `configurationForConnecting` and
-  `applicationDidBecomeActive(_:)`, and returns a configuration with the session's role and a logging `delegateClass`;
-- a scene delegate that logs its `init()` and the four callbacks, and makes the window of D10 with a root controller that logs;
-- observers of the notifications of D14, of `willConnectNotification` and of `didFinishLaunchingNotification`, registered in
-  the application delegate's `init()` with a nil queue, so that they are called inside the posting.
-
-That log is the work of `UIKit/AppLaunchStandalone` in the backlog, not of this area, and no probe or oracle request of this
-area is needed for Q15 to Q18. Until then the target is held to the documented order by unit tests, which are no record of
-the oracle.
+a scene delegate only for a scene that it is about to connect. So Q15 to Q18 get no golden from a probe. The logs of apps
+of Nashi's own under "Recorded launch" answer Q15, Q17, the way out of Q18 and one case of Q16.
 
 ## Choices of the target
 
-Where the pages leave the launch open, the target does the following. None of it is an oracle answer.
+Where neither the pages nor a recording settles a case, the target does the following. None of it is an oracle answer.
 
 - C1. Scene callbacks are used by an app that has a scene manifest or whose delegate implements
   `application(_:configurationForConnecting:options:)`. That the method counts without the manifest is a choice (Q16).
@@ -265,18 +296,13 @@ Where the pages leave the launch open, the target does the following. None of it
   application callbacks of `UIKit/AppLaunch`.
 - C2. The session first holds the first configuration of the manifest for the role `windowApplication`, if there is one
   (D1, D2). If the method is implemented, its result takes the place of that one (D5); otherwise it stays.
-- C3. Within a step the state changes first, then the scene delegate is called, then the notifications are posted, the
-  scene's before the application's. So `activationState` is already `foregroundInactive` in `sceneWillResignActive(_:)`.
-- C4. The end of an interruption repeats step 8 alone, without `sceneWillEnterForeground(_:)`, since the scene never left
-  the foreground (D12, D17).
+- C3. A SwiftUI app connects its scene in the same way, its window shown before the connection callback. No recording of a
+  SwiftUI app holds the states at these steps.
+- C4. The end of an interruption repeats the activation alone, `sceneDidBecomeActive(_:)` and the two notifications, without
+  `sceneWillEnterForeground(_:)`, since the scene never left the foreground (D12, D17).
 
-What the unit tests have to show on the target:
-
-- steps 1 to 8 in their order, with the notifications in the same log, nil launch options, and no
-  `applicationDidBecomeActive(_:)`;
-- the choice of C2 in each case: the method alone, the manifest alone with the first of two configurations taken, and both
-  with the method's result taken; and the launch of C1 with neither;
-- one interruption and its end, with the two states and the notifications of D14 in the order of C3.
+`UIKitSceneLifecycleTests` shows on the target the recorded order and states with the notifications in the same log, the
+choice of C2 in each case, the launch of C1 with neither, and one interruption and its end.
 
 ## Advice to the probe author
 
@@ -344,13 +370,11 @@ using alternate inputs. The public oracle run has supplied the answers below.
 
 ## Not probed
 
-The first two points are the work of `UIKit/AppLaunchStandalone`, which has the oracle log the launch of an app of Nashi's own.
-
-- Q15 to Q17. The app described under "Order of the callbacks" settles Q15 and Q17; variants of it, one for each case named,
-  settle Q16. A further variant has two named configurations in its manifest and returns
-  `UISceneConfiguration(name:sessionRole:)` with the name of the second, with an unknown name and with nil: which `name`,
-  `sceneClass` and `delegateClass` the result has. Q1 is answered for an app without a manifest only.
-- Q18. A system alert raised by the app and dismissed, or the app left by Home and opened again.
+- Q16. Variants of `Tests/LaunchSceneApp`, one for each case named. A further variant has two named configurations in its
+  manifest and returns `UISceneConfiguration(name:sessionRole:)` with the name of the second, with an unknown name and with
+  nil: which `name`, `sceneClass` and `delegateClass` the result has. Q1 is answered for an app without a manifest only.
+- Q18, the return. A system alert raised by the app and dismissed, or the app left and opened again. The oracle's app-launch
+  request cannot tap the alert or reopen the app.
 - D16 for more than one scene: an app with two scenes in different states.
 - A configuration with a storyboard, and the window that comes from it: an app with a storyboard in its manifest.
 - A subclass of `UIWindowScene` as `sceneClass` that overrides the initializer: the app above with such a class.
