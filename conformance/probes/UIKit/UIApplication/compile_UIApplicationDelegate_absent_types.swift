@@ -5,6 +5,15 @@ import Intents
 import UIKit
 import ProbeKit
 
+// Calling an async requirement that returns a value crashes the Swift 6.2 compiler, so these forms
+// are checked by conformance: #selector accepts a method only when it matches a requirement.
+private final class AsyncAbsentTypesDelegate: NSObject, UIApplicationDelegate {
+    func application(_ application: UIApplication, didReceiveRemoteNotification userInfo: [AnyHashable: Any]) async -> UIBackgroundFetchResult { .noData }
+    func application(_ application: UIApplication, handleWatchKitExtensionRequest userInfo: [AnyHashable: Any]?) async -> [AnyHashable: Any]? { nil }
+    func application(_ application: UIApplication, handle intent: INIntent) async -> INIntentResponse { INIntentResponse() }
+    func application(_ application: UIApplication, performActionFor shortcutItem: UIApplicationShortcutItem) async -> Bool { false }
+}
+
 @MainActor
 func probe_UIKit_UIApplication_compile_UIApplicationDelegate_absent_types(_ r: Recorder) {
     let _: (any UIApplicationDelegate, UIApplication, String) async -> Void? = { d, a, x0 in
@@ -19,20 +28,6 @@ func probe_UIKit_UIApplication_compile_UIApplicationDelegate_absent_types(_ r: R
         d.application?(a, didReceiveRemoteNotification: x0, fetchCompletionHandler: x1)
 #else
         d.application(a, didReceiveRemoteNotification: x0, fetchCompletionHandler: x1)
-#endif
-    }
-    let _: (any UIApplicationDelegate, UIApplication, [AnyHashable: Any]) async -> UIBackgroundFetchResult? = { d, a, x0 in
-#if canImport(ObjectiveC)
-        await d.application?(a, didReceiveRemoteNotification: x0)
-#else
-        await d.application(a, didReceiveRemoteNotification: x0)
-#endif
-    }
-    let _: (any UIApplicationDelegate, UIApplication, [AnyHashable: Any]?) async -> [AnyHashable: Any]?? = { d, a, x0 in
-#if canImport(ObjectiveC)
-        await d.application?(a, handleWatchKitExtensionRequest: x0)
-#else
-        await d.application(a, handleWatchKitExtensionRequest: x0)
 #endif
     }
     let _: (any UIApplicationDelegate, UIApplication, INIntent) -> Any?? = { d, a, x0 in
@@ -91,13 +86,6 @@ func probe_UIKit_UIApplication_compile_UIApplicationDelegate_absent_types(_ r: R
         d.application(a, handle: x0, completionHandler: x1)
 #endif
     }
-    let _: (any UIApplicationDelegate, UIApplication, INIntent) async -> INIntentResponse? = { d, a, x0 in
-#if canImport(ObjectiveC)
-        await d.application?(a, handle: x0)
-#else
-        await d.application(a, handle: x0)
-#endif
-    }
     let _: (any UIApplicationDelegate, UIApplication, @escaping (UIBackgroundFetchResult) -> Void) -> Void? = { d, a, x0 in
 #if canImport(ObjectiveC)
         d.application?(a, performFetchWithCompletionHandler: x0)
@@ -119,13 +107,6 @@ func probe_UIKit_UIApplication_compile_UIApplicationDelegate_absent_types(_ r: R
         d.application(a, performActionFor: x0, completionHandler: x1)
 #endif
     }
-    let _: (any UIApplicationDelegate, UIApplication, UIApplicationShortcutItem) async -> Bool? = { d, a, x0 in
-#if canImport(ObjectiveC)
-        await d.application?(a, performActionFor: x0)
-#else
-        await d.application(a, performActionFor: x0)
-#endif
-    }
     let _: (any UIApplicationDelegate, UIApplication, CKShare.Metadata) -> Void? = { d, a, x0 in
 #if canImport(ObjectiveC)
         d.application?(a, userDidAcceptCloudKitShareWith: x0)
@@ -140,5 +121,9 @@ func probe_UIKit_UIApplication_compile_UIApplicationDelegate_absent_types(_ r: R
         d.application(a, supportedInterfaceOrientationsFor: x0)
 #endif
     }
+    let _: Selector = #selector(AsyncAbsentTypesDelegate.application(_:didReceiveRemoteNotification:))
+    let _: Selector = #selector(AsyncAbsentTypesDelegate.application(_:handleWatchKitExtensionRequest:))
+    let _: Selector = #selector(AsyncAbsentTypesDelegate.application(_:handle:))
+    let _: Selector = #selector(AsyncAbsentTypesDelegate.application(_:performActionFor:))
     r.record("compiled", true)
 }
