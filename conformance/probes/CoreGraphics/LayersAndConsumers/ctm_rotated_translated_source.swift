@@ -84,6 +84,53 @@ private func observeEdges(_ r: Recorder, _ current: CGContext, _ scale: Int) {
     }
 }
 
+// Shapes other than a straight edge of an opaque fill, each drawn through a layer of the view's context
+// into a bitmap context, and filled or stroked into a bitmap context directly, at the same place.
+private func observeShapes(_ r: Recorder, _ current: CGContext) {
+    func flippedBitmap() -> CGContext {
+        let c = CGContext(data: nil, width: 16, height: 16, bitsPerComponent: 8, bytesPerRow: 0, space: CGColorSpaceCreateDeviceRGB(), bitmapInfo: CGImageAlphaInfo.premultipliedLast.rawValue)!
+        c.translateBy(x: 0, y: 16)
+        c.scaleBy(x: 1, y: -1)
+        return c
+    }
+    // The alpha of the 8 by 8 pixels from (2, 2), row by row.
+    func block(_ c: CGContext) -> [Double] {
+        let bytes = c.data!.assumingMemoryBound(to: UInt8.self)
+        return (2..<10).flatMap { y in (2..<10).map { x in Double(bytes[y * c.bytesPerRow + x * 4 + 3]) / 255 } }
+    }
+    let shapes: [(String, (CGContext) -> Void)] = [
+        ("corner", { $0.fill(CGRect(x: 0, y: 0, width: 4.5, height: 4.5)) }),
+        ("ellipse", { $0.fillEllipse(in: CGRect(x: 0, y: 0, width: 7, height: 7)) }),
+        ("stroke", { c in
+            c.setLineWidth(1)
+            c.move(to: CGPoint(x: 0, y: 3))
+            c.addLine(to: CGPoint(x: 7, y: 3))
+            c.strokePath()
+        }),
+        ("translucent", { c in
+            c.setFillColor(red: 1, green: 0, blue: 0, alpha: 0.5)
+            c.fill(CGRect(x: 0, y: 0, width: 4.5, height: 4.5))
+        }),
+    ]
+    for (name, draw) in shapes {
+        let layer = CGLayer(current, size: CGSize(width: 10, height: 8), auxiliaryInfo: nil)!
+        let inner = layer.context!
+        inner.setFillColor(red: 1, green: 0, blue: 0, alpha: 1)
+        inner.setStrokeColor(red: 1, green: 0, blue: 0, alpha: 1)
+        draw(inner)
+        let drawn = flippedBitmap()
+        drawn.draw(layer, at: CGPoint(x: 2, y: 2))
+        r.record(name + "Layer", block(drawn), as: .sample)
+        let direct = flippedBitmap()
+        direct.translateBy(x: 2, y: 2)
+        direct.setFillColor(red: 1, green: 0, blue: 0, alpha: 1)
+        direct.setStrokeColor(red: 1, green: 0, blue: 0, alpha: 1)
+        draw(direct)
+        r.record(name + "Direct", block(direct), as: .sample)
+        withExtendedLifetime((drawn, direct)) {}
+    }
+}
+
 @MainActor
 private final class LayerDrawingView: UIView {
     var observe: ((CGContext) -> Void)?
@@ -124,6 +171,9 @@ func probe_CoreGraphics_LayersAndConsumers_ctm_rotated_translated_source(_ r: Re
         view.observe = {
             observeLayer(r, "view\(scale)", $0, scale)
             observeEdges(r, $0, scale)
+            if scale == 1 {
+                observeShapes(r, $0)
+            }
         }
         view.layer.setNeedsDisplay()
         view.layer.displayIfNeeded()

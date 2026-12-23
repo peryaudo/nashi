@@ -181,6 +181,16 @@ Values and identity:
 - A file URL that names a FIFO or a socket gives nil on the target.
 - What a finalize that fails leaves in a consumer: the target writes nothing.
 
+## Asked after the fourth answers
+
+Probe names are under `CoreGraphics/LayersAndConsumers`; no answer is recorded here yet.
+
+- A view's layer at scale 1: a corner, an ellipse, a stroke along half pixels and a translucent
+  fill, through the layer and directly (`ctm_rotated_translated_source`).
+- Layers of the contexts of a `CALayer`'s `draw(in:)`, of a view's backing layer (a `layerClass`
+  that overrides `draw(in:)`) at scales 1 and 2, and of a view's `draw(_:)` at scale 1.5
+  (`size_source_ctm`).
+
 ## Ended the process
 
 - A `CGDataConsumer` made by `init(info:cbks:)` with `putBytes` nil, a `releaseConsumer` and a
