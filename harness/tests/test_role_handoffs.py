@@ -38,7 +38,7 @@ class HandoffSteps(Steps):
     def answer(self, role, prompt):
         answer = next(self.answers[role])
         if role == "nashi-reviewer":
-            self.findings = answer["findings"]
+            self.findings = answer.get("findings", [])
         return answer
 
     def command(self, directory, command):
@@ -91,10 +91,133 @@ def work(summary="Committed.", **fields):
     return dict(summary=summary, **fields)
 
 
+GAPS = "docs/known-gaps/Foundation/Demo.md"
+GAP = "The callback result of Demo.run with empty input."
+DISPUTED = f"answered probe finding raised again: {FINDING}\n{DISPUTE}\nProbe author's answer:\n{REFUSAL}"
+MARKER = f"Disputed probe finding {digest(DISPUTED)}"
+
+
+def classified(kind="probe-only", number=1, **fields):
+    entry = dict(number=number, gaps=GAPS, gap=GAP, **{"class": kind})
+    entry.update(fields)
+    return {"disputes": [entry]}
+
+
+class GateSteps(HandoffSteps):
+    """`written` is git grep's exit status for the gaps entry."""
+
+    def __init__(self, classification, written=0, *, implementers=None, authors=None, names=()):
+        super().__init__(
+            implementers or [work(probeFindings=[FINDING]), work(raisedAgain=[1], raisedAgainReasons=[DISPUTE]), work()],
+            authors or [work(REFUSAL)], [{"findings": []}, classification], [])
+        self.written, self.names = written, names
+
+    def names_holdout(self, directory, text):
+        return any(name in text for name in self.names)
+
+    def command(self, directory, command):
+        if command.startswith("git grep "):
+            return dict(exit=self.written, json="", tail="")
+        return super().command(directory, command)
+
+
+class DisputeGate(unittest.TestCase):
+    def run_gate(self, steps, kind="fix"):
+        run = steps.run(dict(id="Foundation/Demo", kind=kind, milestone=4, goal="Demo"))
+        self.result, self.events = run["result"], run["events"]
+
+    def tasks(self, role):
+        return [event["prompt"] for event in self.events if event["type"] == "nashi-" + role]
+
+    def commands(self, start):
+        return [i for i, e in enumerate(self.events) if e.get("command", "").startswith(start)]
+
+    def test_probe_only_dispute_is_written_as_open_and_lands(self):
+        self.run_gate(GateSteps(classified()))
+        self.assertEqual((self.result["status"], self.result["reason"]), ("landed", "abc"))
+        first, classification, second = self.tasks("reviewer")
+        self.assertIn(f"Dispute 1:\n{DISPUTED}", classification)
+        self.assertNotIn("Dispute 1:", first + second)
+        repair = self.tasks("implementer")[-1]
+        for part in (GAPS, GAP, MARKER, DISPUTED, "When no rule explains the recordings"):
+            self.assertIn(part, repair)
+        grep, = self.commands("git grep ")
+        self.assertEqual(self.events[grep]["command"], f"git grep -q -F -e '{MARKER}' HEAD -- {GAPS}")
+        land, = self.commands("harness/land ")
+        self.assertLess(grep, land)
+
+    def test_dispute_the_author_identifies_lands_too(self):
+        reworded = "Could this API be probed?"
+        reason = f"answered probe finding raised again: {reworded}\nProbe author's answer:\n{REFUSAL}"
+        steps = GateSteps(classified(number=1), implementers=[
+            work(probeFindings=[FINDING]), work(probeFindings=[reworded]), work(), work()],
+            authors=[work(REFUSAL), work("Same question", alreadyAnswered=[1], alreadyAnsweredCurrent=[2])])
+        self.run_gate(steps)
+        self.assertEqual(self.result["status"], "landed", self.result)
+        self.assertIn(f"Dispute 1:\n{reason}", self.tasks("reviewer")[1])
+        self.assertIn(f"Disputed probe finding {digest(reason)}", self.tasks("implementer")[-1])
+
+    def test_area_item_past_its_second_round_lands(self):
+        steps = GateSteps(classified())
+        # Two rounds of an earlier run of a kept branch.
+        steps.rounds["Foundation/Demo"] = 2
+        steps.reset_review_rounds = lambda item: None
+        self.run_gate(steps, kind="area")
+        self.assertEqual(self.result["status"], "landed", self.result)
+
+    def test_other_classes_and_no_class_end_the_run(self):
+        answers = [classified(kind) for kind in ("violation", "crash", "lost-data", "wrong-result")]
+        for answer in (*answers, {"disputes": []}):
+            with self.subTest(answer=answer):
+                self.run_gate(GateSteps(answer))
+                self.assertEqual((self.result["status"], self.result["reason"]), ("stuck", DISPUTED))
+                self.assertEqual(len(self.tasks("implementer")), 2)
+                self.assertEqual(len(self.tasks("reviewer")), 2)
+                self.assertEqual(self.commands("harness/land "), [])
+
+    def test_missing_gaps_entry_ends_the_run(self):
+        self.run_gate(GateSteps(classified(), written=1))
+        self.assertEqual((self.result["status"], self.result["reason"]),
+                         ("stuck", f'{DISPUTED}\n\nthe gaps entry "{MARKER}" is missing from {GAPS}'))
+        self.assertEqual(len(self.tasks("implementer")), 3)
+        self.assertEqual(self.commands("harness/land "), [])
+
+    def test_failed_search_for_the_entry_ends_the_run(self):
+        self.run_gate(GateSteps(classified(), written=128))
+        self.assertEqual((self.result["status"], self.result["_end_kind"]), ("stuck", "item"))
+        self.assertIn(f"git grep could not look for the gaps entry in {GAPS}", self.result["reason"])
+        self.assertEqual(self.commands("harness/land "), [])
+
+    def test_invalid_classification_is_refused(self):
+        twice = {"disputes": classified()["disputes"] * 2}
+        for answer, diagnostic in (
+            ({}, "missing or invalid disputes array"),
+            (classified(number=2), "one of the dispute numbers"),
+            (classified(number=True), "one of the dispute numbers"),
+            (twice, "one of the dispute numbers"),
+            (classified("harmless"), "invalid or missing disputes\\[0\\].class"),
+            (classified(gaps="Sources/Demo.swift"), "gaps must be docs/known-gaps"),
+            (classified(gap=" "), "gap must state what is open"),
+        ):
+            with self.subTest(answer=answer):
+                with self.assertRaisesRegex(AssertionError, diagnostic):
+                    self.run_gate(GateSteps(answer))
+
+    def test_classification_naming_a_holdout_probe_is_refused(self):
+        with self.assertRaisesRegex(AssertionError, "HoldoutAnswer"):
+            self.run_gate(GateSteps(classified(gap="what probe_secret records"), names=["probe_secret"]))
+
+    def test_dispute_naming_a_holdout_probe_is_not_recorded(self):
+        self.run_gate(GateSteps(classified(), names=[DISPUTE]))
+        self.assertEqual((self.result["status"], self.result["reason"]),
+                         ("stuck", "a repeated probe finding names a holdout probe"))
+        self.assertEqual(self.tasks("reviewer"), [])
+
+
 class RoleHandoffs(unittest.TestCase):
-    def run_flow(self, implementers, authors, reviews=(), lands=()):
+    def run_flow(self, implementers, authors, reviews=(), lands=(), kind="fix"):
         steps = HandoffSteps(implementers, authors, list(reviews), lands)
-        run = steps.run(dict(id="Foundation/Demo", kind="fix", milestone=4, goal="Demo"))
+        run = steps.run(dict(id="Foundation/Demo", kind=kind, milestone=4, goal="Demo"))
         self.result = run["result"]
         self.events = run["events"]
 
@@ -158,14 +281,14 @@ class RoleHandoffs(unittest.TestCase):
 
     def test_implementer_raises_answered_finding_by_number(self):
         self.run_flow([work(probeFindings=[FINDING]), work(raisedAgain=[1], raisedAgainReasons=[DISPUTE])],
-                      [work(REFUSAL, probeFindings=[NEXT], areas=[])])
+                      [work(REFUSAL, probeFindings=[NEXT], areas=[])], kind="area")
         self.assert_answered_stop(FINDING, DISPUTE + "\n")
         self.assertEqual(len(self.tasks("probe-author")), 1)
         self.assertEqual(self.tasks("reviewer"), [])
 
     def test_answered_finding_stops_even_with_unmet(self):
         self.run_flow([work(probeFindings=[FINDING]), work(raisedAgain=[1], raisedAgainReasons=[DISPUTE], unmet="Still blocked.")],
-                      [work(REFUSAL)])
+                      [work(REFUSAL)], kind="area")
         self.assert_answered_stop(FINDING, DISPUTE + "\n")
         self.assertEqual(len(self.tasks("implementer")), 2)
         self.assertEqual(len(self.tasks("probe-author")), 1)
@@ -179,7 +302,8 @@ class RoleHandoffs(unittest.TestCase):
 
     def test_author_identifies_reworded_finding(self):
         self.run_flow([work(probeFindings=[FINDING]), work(probeFindings=["Could this API be probed?"])],
-                      [work(REFUSAL), work("Same question", alreadyAnswered=[1], alreadyAnsweredCurrent=[2])])
+                      [work(REFUSAL), work("Same question", alreadyAnswered=[1], alreadyAnsweredCurrent=[2])],
+                      kind="area")
         self.assert_answered_stop("Could this API be probed?")
         self.assertEqual(len(self.tasks("probe-author")), 2)
         self.assertEqual(self.tasks("reviewer"), [])
@@ -192,7 +316,7 @@ class RoleHandoffs(unittest.TestCase):
             work(probeFindings=[reworded, NEXT], raisedAgain=[1], raisedAgainReasons=[DISPUTE]),
             work(),
         ], [work(REFUSAL), work(SECOND, areas=["Foundation/Demo"],
-                                alreadyAnswered=[2], alreadyAnsweredCurrent=[3])])
+                                alreadyAnswered=[2], alreadyAnsweredCurrent=[3])], kind="area")
         self.assertEqual((self.result["status"], self.result["reason"]), (
             "stuck",
             f"answered probe finding raised again: {FINDING}\n{DISPUTE}\nProbe author's answer:\n{REFUSAL}\n\n"

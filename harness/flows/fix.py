@@ -43,6 +43,20 @@ REVIEW = {
 }
 
 
+# The classes of a dispute (harness/item-result.md). Only the first lets the item go on.
+PROBE_ONLY = 'probe-only'
+CLASSIFICATION = {
+    'type': 'object',
+    'properties': { 'disputes': { 'type': 'array', 'items': { 'type': 'object', 'properties': {
+        'number': { 'type': 'integer' },
+        'class': { 'type': 'string', 'enum': [PROBE_ONLY, 'violation', 'crash', 'lost-data', 'wrong-result'] },
+        'gaps': { 'type': 'string', 'description': 'probe-only: the gaps file of the area' },
+        'gap': { 'type': 'string', 'description': 'probe-only: the behavior left open, without holdout names, source or values' },
+    }, 'required': ['number', 'class'] } } },
+    'required': ['disputes'],
+}
+
+
 AREA_OF_FILE = re.compile(
     r"(?:^|/)(?:conformance/(?:probes|holdout|goldens(?:/_holdout)?|regressions)/([A-Za-z0-9_][^/\s]*/[A-Za-z0-9_][^/\s]*)/"
     r"|docs/spec/([A-Za-z0-9_][^/\s]*/[A-Za-z0-9_][^/\s]*)\.md\Z)")
@@ -99,6 +113,26 @@ def review_error(answer):
             return f"findings[{index}].gap must state what is unverified"
 
 
+def classification_error(answer, numbers):
+    if not isinstance(answer, dict) or not isinstance(answer.get("disputes"), list):
+        return "missing or invalid disputes array"
+    seen = set()
+    for index, entry in enumerate(answer["disputes"]):
+        if not isinstance(entry, dict):
+            return f"disputes[{index}] must be an object"
+        number = entry.get("number")
+        if type(number) is not int or number not in numbers or number in seen:
+            return f"disputes[{index}].number must be one of the dispute numbers, each once"
+        seen.add(number)
+        if entry.get("class") not in CLASSIFICATION["properties"]["disputes"]["items"]["properties"]["class"]["enum"]:
+            return f"invalid or missing disputes[{index}].class"
+        if entry["class"] == PROBE_ONLY:
+            if not (isinstance(entry.get("gaps"), str) and GAPS_FILE.fullmatch(entry["gaps"])):
+                return f"disputes[{index}].gaps must be docs/known-gaps/<Module>/<Area>.md"
+            if not text(entry.get("gap")):
+                return f"disputes[{index}].gap must state what is open"
+
+
 class History:
     """ADR-0122. Two successive repeats mean the worker already got the warning."""
 
@@ -126,7 +160,7 @@ class Item(ItemStart):
         if oracle_repair:
             task += "\n" + QUARANTINED
 
-        available = frozenset(self.probe_answers.keys() - self.disputes.keys()) if current else frozenset()
+        available = frozenset(self.probe_answers.keys() - self.disputed()) if current else frozenset()
         task += "\n" + finding_number_task(ALREADY_ANSWERED, available)
 
         def validate(answer):
@@ -141,7 +175,7 @@ class Item(ItemStart):
                     or open_point_error(self.steps, self.wt, answer))
 
         exchanges = (f"Probe finding {number}:\n{exchange}" for number, exchange in self.probe_answers.items()
-                     if number not in self.disputes)
+                     if number not in self.disputed())
         handoff_task = task if oracle_repair else f"{task}\n{QUARANTINED}"
         answer = self.steps.agent("nashi-probe-author", task, self.phase, f"probe-author: {self.item}",
                                   HOLDOUT_AUTHOR_WORK if sealed else HANDOFF_WORK, validate=validate,
@@ -479,7 +513,7 @@ class Item(ItemStart):
             self.stuck(unmet)
         areas = list(authored.get("areas", []))
         if (disputed and not (current or areas or task or holdouts or refresh or authored.get("open"))
-                and prior_tip == self.steps.branch_tip(self.wt)):
+                and prior_tip == self.steps.branch_tip(self.wt) and not self.probes_closed()):
             self.stuck("")
         summary = authored["summary"]
         if holdouts:
@@ -734,10 +768,6 @@ class Item(ItemStart):
             self.planner.update(item=self.item, note="review findings in probes of areas not in conformance/TARGET_AREAS.txt, "
                                 "which this item changing Sources/ may not answer (ADR-0055 (b) 2); queue a baseline item of each area")
         return remaining
-
-    def probes_closed(self):
-        """PROMPT.md §7.6, "Bound of the review"."""
-        return self.kind in ("fix", "app") or self.review_round >= 2
 
     def record_gaps(self, findings):
         expected = digest(canonical(findings))
@@ -1010,9 +1040,69 @@ class Item(ItemStart):
             self.answered_holdouts.update(probes)
         return task, []
 
-    def land(self):
-        if self.disputes:
+    def settle_disputes(self):
+        """The dispute gate before Land (harness/item-result.md).
+
+        Return the implementer task that writes the gaps entries of newly classified
+        disputes, or None when no dispute keeps the item from Land.
+        """
+        new = {number: reason for number, reason in self.disputes.items() if number not in self.gap_entries}
+        if new:
+            if not self.probes_closed():
+                self.stuck("")
+            return self.classify_disputes(new)
+        for number, (path, marker) in self.gap_entries.items():
+            ran = self.run(self.wt, f"git grep -q -F -e {quote(marker)} HEAD -- {path}", True)
+            if not ran or ran.get("exit") not in (0, 1):
+                self.defect(f"git grep could not look for the gaps entry in {path}")
+            if ran["exit"] == 1:
+                if number in self.settled:
+                    self.disputes[number] = self.settled.pop(number)
+                self.stuck(f"the gaps entry \"{marker}\" is missing from {path}")
+        self.settled.update(self.disputes)
+        self.disputes.clear()
+
+    def classify_disputes(self, disputes):
+        self.enter("Review")
+        task = ("Classify the disputes below between the implementer and the probe author. This is no review "
+                "of the diff: raise no finding and write no findings file. The probe set of the item is closed "
+                "(PROMPT.md §7.6, Bound of the review). Give each dispute by its number one class. probe-only: "
+                "it asks only for a probe or a recording the closed set does not allow. violation: it shows a "
+                "violation of §2.3. crash: a crash or a hang. lost-data: lost data. wrong-result: a wrong result "
+                "in ordinary use that a probe or golden on the branch, or the item's own command, shows. Leave "
+                "out a dispute you cannot classify. With probe-only give gaps, the area's gaps file as "
+                "docs/known-gaps/<Module>/<Area>.md, and gap, one public statement of the behavior left open "
+                "(the member and the inputs), without a holdout probe's name, path, source or values.\n\n"
+                + "\n\n".join(f"Dispute {number}:\n{reason}" for number, reason in disputes.items())
+                + f"\nGoal of the item: {self.goal}\nITEM: {self.item}")
+
+        def validate(answer):
+            if reason := classification_error(answer, disputes.keys()):
+                return reason
+            if self.steps.names_holdout(self.wt, compact(answer)):
+                return HoldoutAnswer("the reviewer's classification of the disputes names a holdout probe")
+
+        answer = self.steps.agent("nashi-reviewer", task, self.phase, f"disputes: {self.item}",
+                                  CLASSIFICATION, validate=validate)
+        entries = {entry["number"]: entry for entry in answer["disputes"] if entry["class"] == PROBE_ONLY}
+        if entries.keys() != disputes.keys():
             self.stuck("")
+        writes = []
+        for number, reason in disputes.items():
+            path, marker = entries[number]["gaps"], f"Disputed probe finding {digest(reason)}"
+            self.gap_entries[number] = path, marker
+            writes.append(f"In {path}, a line holding `{marker}` for: {entries[number]['gap']}\n{reason}")
+        task = ("The reviewer classified the disputes below as asking only for a probe or a recording the closed "
+                "probe set does not allow. Write each into its gaps file as open and commit, as PROMPT.md §7.6, "
+                "\"When no rule explains the recordings\", says: what the oracle records, what the target gives "
+                "and which recording could settle it. A new file starts with the SPDX comment and "
+                "`# <Module>/<Area>`. Keep the quoted marker in each entry.\n\n" + "\n\n".join(writes))
+        self.last_judge = task
+        return task
+
+    def land(self):
+        if task := self.settle_disputes():
+            return task, []
         # Retry a varying-only failure without another review.
         previous_varying = None
         previous_base = None
@@ -1212,6 +1302,7 @@ class Item(ItemStart):
         self.returned_landings = set()
         self.landing_summaries = []
         self.review_holdouts = ()
+        self.gap_entries = {}
         initial = self.args.get("initial")
         self.oracle_paths = [oracle_path(initial["oracle"])] if initial else []
         self.requested_areas = {self.item} if initial else set()

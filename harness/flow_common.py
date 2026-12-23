@@ -436,6 +436,9 @@ class ItemStart:
         self.planner = {}
         self.probe_answers = {}
         self.disputes = steps.disputes
+        # Disputes whose gaps entry Land has seen; they end no run.
+        self.settled = {}
+        self.review_round = 0
         self.next_probe_number = 1
         self.work_probe_numbers = set()
         self.open_points = list(args.get("open_points", []))
@@ -536,6 +539,13 @@ class ItemStart:
     def with_open_points(self, task):
         return with_history(task, "Open goal points reported by workers:", self.open_points)
 
+    def probes_closed(self):
+        """PROMPT.md §7.6, "Bound of the review"."""
+        return self.kind in ("fix", "app") or self.review_round >= 2
+
+    def disputed(self):
+        return self.disputes.keys() | self.settled.keys()
+
     def record_dispute(self, number, finding, explanation=None):
         parts = [f"answered probe finding raised again: {finding}"]
         if explanation:
@@ -555,7 +565,7 @@ class ItemStart:
                                        answer.get(RAISED_AGAIN_REASONS, [])):
             self.record_dispute(number, self.probe_answers[number].finding, explanation)
         if (answer.get(RAISED_AGAIN) and not answer.get("probeFindings") and not answer.get("open")
-                and before == self.steps.branch_tip(self.wt)):
+                and before == self.steps.branch_tip(self.wt) and not self.probes_closed()):
             self.stuck("")
 
     def records_apps(self):
@@ -570,7 +580,7 @@ class ItemStart:
 
     def implement(self, task, phase="Work"):
         self.enter(phase)
-        given = frozenset(self.work_probe_numbers - self.disputes.keys())
+        given = frozenset(self.work_probe_numbers - self.disputed())
 
         def validate(answer):
             return (work_error(answer) or open_point_error(self.steps, self.wt, answer)
@@ -602,7 +612,7 @@ class ItemStart:
             self.open_points.extend(open_points("implementer", done))
             question = ("Could a probe settle what you reported in unmet? "
                         "If so, return it in probeFindings. Otherwise, return the remaining unmet.")
-            given = given - self.disputes.keys()
+            given = given - self.disputed()
             retry_numbers = finding_number_task(RAISED_AGAIN, given)
             retry = f"{question}\n{OBSERVATION_GUIDANCE}\n{retry_numbers}"
             retry_task = f"{task.removesuffix(numbers)}{retry_numbers}\nPrior unmet:\n{done['unmet']}\n{question}"

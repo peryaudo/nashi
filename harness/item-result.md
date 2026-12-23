@@ -375,11 +375,36 @@ holdout names before recording each entry.
 
 Disputed findings are withheld from further exchanges. The flow
 continues with other findings, requested oracle runs, Work and Review.
-A step that returns only disputes ends the run immediately. Committed
-work, new findings, requested oracle areas and open goal points are
-processed when supplied alongside a dispute. Before entering Land,
-the flow ends `stuck` with all recorded disputes in its reason. No run
-lands with a dispute open. The separate three-in-a-row rule still applies.
+While the item's probe set is open (PROMPT.md §7.6, "Bound of the
+review"), a step that returns only disputes ends the run immediately;
+in a closed set the run goes on. Committed work, new findings, requested
+oracle areas and open goal points are processed when supplied alongside
+a dispute. No run lands with a dispute open. The separate
+three-in-a-row rule still applies.
+
+Before entering Land with the set open, the flow ends `stuck` with all
+recorded disputes in its reason. With the set closed, it asks the
+reviewer once about the disputes it has not asked about, apart from the
+review of the diff. The reviewer answers `disputes`, one entry per
+classified dispute with its `number` and `class`: `probe-only` (it asks
+only for a probe or a recording the closed set does not allow),
+`violation` (of §2.3), `crash` (a crash or a hang), `lost-data` or
+`wrong-result` (a wrong result in ordinary use). A `probe-only` entry
+also has `gaps`, a `docs/known-gaps/<Module>/<Area>.md`, and `gap`, a
+public statement of the behavior left open. An answer of another form,
+or one that names a holdout probe, is invalid. A dispute of any other
+class, or one left out, ends the run `stuck` with all recorded disputes.
+
+Otherwise the implementer writes each dispute into its gaps file as
+open, as the paragraph "When no rule explains the recordings" of
+PROMPT.md §7.6 says, on a line that holds `Disputed probe finding
+<digest>` (the digest of the dispute's text, as in
+[review findings](review-findings.md)). The run goes on by its usual
+steps. Before Land the flow looks for each such line in the committed
+file (`git grep -F` at `HEAD`). A missing line ends the run `stuck` with
+the disputes and the missing line in its reason; a search that fails also
+ends the run. Disputes whose lines are there no longer end the run,
+and their findings stay withheld from later exchanges.
 
 Each task that accepts a repeat field lists the earlier numbers available
 to that role, including on continuation, and asks for an empty array if

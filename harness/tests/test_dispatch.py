@@ -35,6 +35,7 @@ from threading import Event
 from unittest.mock import Mock, call, patch
 
 sys.path.append(str(Path(__file__).resolve().parents[2] / "harness"))
+from flow_common import digest
 from hang_limit import HANG_LIMIT
 
 HARNESS = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -487,6 +488,13 @@ class Scratch(ScratchDirectory):
         self.assertEqual(ran.returncode, 0, ran.stderr)
         return json.loads(ran.stdout.strip().splitlines()[-1])
 
+    def add_item_worktree(self):
+        git(self.root, "worktree", "add", "-qb", "item/Foundation_Demo", ".worktrees/Foundation_Demo")
+
+    def open_work_flow(self):
+        self.add_item_worktree()
+        return self.flow("fix", OPEN_WORK_ARGS)
+
     # -- the dispatcher, as a process
     def dispatch(self, *argv):
         return subprocess.run([os.path.join(self.root, "tools/dispatch"), *argv], cwd=self.root, env=scratch_env(),
@@ -566,6 +574,8 @@ class ScratchStateIsolationTest(ScratchDirectory):
 
 
 ARGS = {"id": ITEM, "kind": "fix", "goal": "make the demo true", "milestone": 4}
+# An item at Work whose probe set is still open (PROMPT.md §7.6).
+OPEN_WORK_ARGS = dict(ARGS, kind="area", started=True, resume="Work")
 
 
 class ConsoleNameTests(unittest.TestCase):
@@ -1258,7 +1268,7 @@ sys.exit(1)
             ]},
             "probe-author": {"summary": "Oracle cannot measure it"},
         })
-        result = self.flow("fix", ARGS)
+        result = self.open_work_flow()
         self.assertEqual((result["status"], result["reason"]),
                          ("stuck", "answered probe finding raised again: Missing coverage\n"
                           "The new golden omits the result.\n"
@@ -1283,7 +1293,7 @@ sys.exit(1)
             ]},
             "probe-author": {"summary": "Oracle cannot measure it"},
         })
-        result = self.flow("fix", ARGS)
+        result = self.open_work_flow()
         self.assertEqual((result["status"], result["reason"]),
                          ("stuck", "answered probe finding raised again: Missing coverage\n"
                           "The new golden omits the result.\n"
@@ -1292,6 +1302,48 @@ sys.exit(1)
                          ["implementer", "probe-author", "implementer", "reviewer"])
         log = Path(self.root, "harness/state/runs/Foundation_Demo/log").read_text()
         self.assertNotIn(" phase Land\n", log)
+
+    def closed_dispute(self, entry_turn):
+        self.scenario({
+            "implementer": {"turns": [
+                {"probeFindings": ["Missing coverage"]},
+                {"output": '{"summary":"Implemented the remaining behavior","raisedAgain":[1],'
+                           '"raisedAgainReasons":["The new golden omits the result."]}'},
+                entry_turn,
+            ]},
+            "probe-author": {"summary": "Oracle cannot measure it"},
+            "reviewer": {"turns": [
+                {"findings": []},
+                {"output": json.dumps({"disputes": [{"number": 1, "class": "probe-only", "gap": "The callback.",
+                                                      "gaps": "docs/known-gaps/Foundation/Demo.md"}]})},
+                {"findings": []},
+            ]},
+        })
+        return self.flow("fix", ARGS)
+
+    def test_fix_without_the_gaps_entry_of_a_classified_dispute_does_not_land(self):
+        dispute = ("answered probe finding raised again: Missing coverage\n"
+                   "The new golden omits the result.\n"
+                   "Probe author's answer:\nOracle cannot measure it")
+        result = self.closed_dispute({"noWrite": True, "summary": "Wrote nothing"})
+        self.assertEqual(result["status"], "stuck", result)
+        self.assertEqual(result["reason"],
+                         f'{dispute}\n\nthe gaps entry "Disputed probe finding {digest(dispute)}" '
+                         "is missing from docs/known-gaps/Foundation/Demo.md")
+        self.assertEqual([call["role"] for call in self.calls()],
+                         ["implementer", "probe-author", "implementer", "reviewer", "reviewer",
+                          "implementer", "reviewer"])
+        log = Path(self.root, "harness/state/runs/Foundation_Demo/log").read_text()
+        self.assertNotIn(" phase Land\n", log)
+
+    def test_fix_lands_with_the_gaps_entry_of_a_classified_dispute(self):
+        dispute = ("answered probe finding raised again: Missing coverage\n"
+                   "The new golden omits the result.\n"
+                   "Probe author's answer:\nOracle cannot measure it")
+        entry = "docs/known-gaps/Foundation/Demo.md"
+        result = self.closed_dispute({"write": entry, "contents": f"- Open. Disputed probe finding {digest(dispute)}\n"})
+        self.assertEqual(result["status"], "landed", result)
+        self.assertIn(digest(dispute), git(self.root, "show", f"main:{entry}"))
 
     def test_fix_reports_disputes_when_a_later_worker_step_fails(self):
         self.scenario({
