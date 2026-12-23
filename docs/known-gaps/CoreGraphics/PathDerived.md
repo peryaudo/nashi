@@ -92,15 +92,12 @@ Each line gives what the oracle records and what the target gives.
 The probe set of the set operations item is closed (PROMPT.md §7.6, Bound of the review). Each point
 below needs a new probe or a new oracle request.
 
-- Start vertex and contour order of merged or crossing polygons: no probe records whole element lists
-  for two rectangles merged along a side in both operand orders and at several places, merged
-  triangles and concave polygons, or two crossing contours mirrored and swapped. The goldens in
-  "Start vertex and order" above show differences but do not determine a rule.
-- When `symmetricDifference` and `normalized` give contours that touch at a vertex as one subpath:
-  no probe records element lists of two squares touching at one and at two corners produced by each
-  operation. The self-crossing cubic and the star under even-odd are each observed by one public
-  golden (`normalize_curve_crossing_cubic`, `normalize_star_evenOdd`), which do not determine the
-  rule.
+- Start vertex, contour order, contours that touch and points on straight sides: the `order_*`
+  probes (U63–U69 of the memo) ask them for polygons and await the oracle. No probe records the
+  start or order of merged or separate contours that hold curves.
+- When contours that hold curves and touch at a vertex come out as one subpath: the self-crossing
+  cubic is observed by one public golden (`normalize_curve_crossing_cubic`), which does not
+  determine the rule.
 - `CGPath.contains(_:using:)` on `lineSubtracting` and `lineIntersection` results with several open
   subpaths: no probe records points on and off each piece for horizontal, vertical and slanted
   pieces in both directions under both rules.

@@ -316,6 +316,33 @@ All derived paths
 - U62. The results do not follow later changes of a mutable receiver or other operand, and the operands
   are left unchanged. One stroked copy and one union are enough.
 
+### Order of set results
+
+Start vertex, contour order and points on straight sides. Each probe records, for every case, the
+number of subpaths and the whole element list. "High" and "low" are larger and smaller coordinates.
+No rule is stated until the oracle has answered.
+
+- U63. Start vertex of one convex contour under `normalized`: a quadrilateral with four different
+  extreme vertices and its two mirror images, with every vertex first in both directions; triangles
+  and rectangles with a horizontal or vertical side at each extreme.
+  `order_start_convex_{quadrilateral,flat_sides}`.
+- U64. Start vertex of one concave contour: a notched square opening each way, an L in four
+  rotations, two combs with arms of unequal length, and one notch with every vertex first in both
+  directions. `order_start_concave_{shapes,turns}`.
+- U65. Merged and crossing polygons: the four operations in both operand orders on squares offset
+  along each diagonal and on two crossing triangles and their mirror images; a bowtie, mirrored and
+  with the axes exchanged, normalized and separated. `order_merged_squares_{high,low}`,
+  `order_crossing_{triangles,bowtie}`.
+- U66. One shared side: union and symmetric difference with a full and a partial neighbour on each
+  side, and union with copies offset by 1e-6. `order_shared_{full_side,partial_side,sliver_sides}`.
+- U67. Order of contours that do not meet: pairs placed level, stacked and diagonal, three squares
+  in every input order, and outlines with two holes. `order_contours_{two_apart,several}`.
+- U68. Contours that touch at vertices: squares at each diagonal, triangles apex to apex, a
+  difference touching at two points, and holes touching their outline.
+  `order_touching_{square_corners,other_shapes}`.
+- U69. Points kept on straight sides: nested squares cut by a band through each side, and a square
+  with one collinear point on each side. `order_straight_side_points`.
+
 ## Recorded oracle answers
 
 All citations in this section are public golden basenames under
