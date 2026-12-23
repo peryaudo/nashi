@@ -3753,9 +3753,12 @@ extension Button: NavigationToolbarButton {}
     let revision: Int
 
     var isButton: Bool { view is any NavigationToolbarButton }
+    var isTextButton: Bool { view is Button<Text> }
 
-    func measure(_ layout: ViewLayout, width: CGFloat) -> (size: CGSize, capsuleWidth: CGFloat) {
-        let inset: CGFloat = isButton ? 10 : 4
+    // The text of a button alone in the bar stands 14 points inside the shape behind it, 4 outside
+    // the 10 of other buttons (NavigationStack memo, "The shape behind a text button").
+    func measure(_ layout: ViewLayout, width: CGFloat, alone: Bool) -> (size: CGSize, capsuleWidth: CGFloat) {
+        let inset: CGFloat = isButton ? (alone && isTextButton ? 14 : 10) : 4
         let size = layout.size(CGSize(width: max(0, width - 32 - 2 * inset), height: 36))
         return (size, max(44, size.width + 2 * inset))
     }
@@ -3915,21 +3918,25 @@ private struct NavigationScreenIdentity: Hashable {
     private var buttonShape: CALayer?
 
     // The shape behind a text button (NavigationStack memo, "The shape behind a text button"):
-    // it ends where the item's capsule of the layout ends and is at least as wide, and four
-    // points outside a content of ten points around the text. A layer adds no view to the tree.
+    // the item's capsule of the layout, 44 points high. A layer adds no view to the tree.
     func showsButtonShape(_ capsuleWidth: CGFloat?) {
         buttonShape?.removeFromSuperlayer()
         buttonShape = nil
         guard let capsuleWidth else { return }
-        let trailing = (capsuleWidth + bounds.width) / 2
-        let width = max(capsuleWidth, bounds.width + 28)
-        let shape = CALayer()
-        shape.frame = CGRect(x: trailing - width, y: (bounds.height - 44) / 2, width: width, height: 44)
-        shape.cornerRadius = 22
-        shape.backgroundColor = UIColor(red: 251/255, green: 251/255, blue: 1, alpha: 1).cgColor
+        let shape = barShapeLayer(CGRect(x: (bounds.width - capsuleWidth) / 2, y: (bounds.height - 44) / 2,
+                                         width: capsuleWidth, height: 44))
         layer.insertSublayer(shape, at: 0)
         buttonShape = shape
     }
+}
+
+// The fill and round ends of the shape behind a bar's button and of the search field.
+@MainActor private func barShapeLayer(_ frame: CGRect) -> CALayer {
+    let shape = CALayer()
+    shape.frame = frame
+    shape.cornerRadius = frame.height / 2
+    shape.backgroundColor = UIColor(red: 251/255, green: 251/255, blue: 1, alpha: 1).cgColor
+    return shape
 }
 @MainActor private final class NavigationSearchFieldContent: UISearchTextField {
     weak var session: SearchSession?
@@ -4153,6 +4160,8 @@ private struct NavigationScreenIdentity: Hashable {
     private let field = NavigationSearchFieldContent(frame: .zero)
     private let icon = UIImageView(frame: .zero)
     private let label = nashiMakeSearchLabel(.zero)
+    private var fill: CALayer?
+    private var paintedTint: UIColor?
     private var clearAccessory: NavigationSearchClearAccessory?
     private var previousQuery: String?
     private var usesCompactMagnifier = false
@@ -4160,14 +4169,11 @@ private struct NavigationScreenIdentity: Hashable {
 
     override init(frame: CGRect) {
         super.init(frame: frame)
-        backgroundColor = .white
-        layer.cornerRadius = Self.height / 2
         addSubview(field)
         field.addSubview(icon)
         field.addSubview(label)
         icon.isUserInteractionEnabled = false
         label.isUserInteractionEnabled = false
-        icon.image = Self.magnifierImage()
         icon.tintColor = .black
         label.font = .systemFont(ofSize: 17)
     }
@@ -4205,6 +4211,10 @@ private struct NavigationScreenIdentity: Hashable {
         field.placeholder = search.prompt.isEmpty ? nil : search.prompt
         label.text = value.isEmpty ? search.prompt : value
         nashiSetSearchLabelShowsQuery(label, !value.isEmpty)
+        fill?.removeFromSuperlayer()
+        let shape = barShapeLayer(bounds)
+        layer.insertSublayer(shape, at: 0)
+        fill = shape
         field.frame = bounds.insetBy(dx: 5, dy: 5)
         // The compact accessories also follow the first change of the query and a presented search.
         if search.session.active || previousQuery.map({ $0 != value }) == true { usesCompactMagnifier = true }
@@ -4256,6 +4266,10 @@ private struct NavigationScreenIdentity: Hashable {
     }
 
     private func layoutMagnifier() {
+        if paintedTint != icon.tintColor {
+            paintedTint = icon.tintColor
+            icon.image = Self.magnifierImage(tint: icon.tintColor)
+        }
         icon.frame = usesCompactMagnifier
             ? CGRect(x: 13, y: CGFloat(28) / 3, width: CGFloat(61) / 3, height: CGFloat(56) / 3)
             : CGRect(x: 13, y: 9, width: CGFloat(62) / 3, height: CGFloat(58) / 3)
@@ -4285,19 +4299,19 @@ private struct NavigationScreenIdentity: Hashable {
         return UIImage(cgImage: image, scale: 3, orientation: .up)
     }
 
-    private static func magnifierImage() -> UIImage? {
-        // A ring and handle drawn locally, using the search icon's observed extent.
+    private static func magnifierImage(tint: UIColor) -> UIImage? {
+        // A thin ring and handle drawn locally, using the search icon's observed extent.
         guard let context = CGContext(data: nil, width: 62, height: 58, bitsPerComponent: 8, bytesPerRow: 0,
                                       space: CGColorSpaceCreateDeviceRGB(), bitmapInfo: CGImageAlphaInfo.premultipliedLast.rawValue) else { return nil }
         context.scaleBy(x: 3, y: 3)
-        context.setFillColor(gray: 0.45, alpha: 1)
+        context.setFillColor(tint.cgColor)
         context.addEllipse(in: CGRect(x: 0, y: 4, width: 15, height: 15))
-        context.addEllipse(in: CGRect(x: 2, y: 6, width: 11, height: 11))
+        context.addEllipse(in: CGRect(x: 1.5, y: 5.5, width: 12, height: 12))
         context.fillPath(using: .evenOdd)
-        context.move(to: CGPoint(x: 12, y: 6))
-        context.addLine(to: CGPoint(x: 14, y: 8))
-        context.addLine(to: CGPoint(x: 20, y: 2))
-        context.addLine(to: CGPoint(x: 18, y: 0))
+        context.move(to: CGPoint(x: 11.75, y: 6.2))
+        context.addLine(to: CGPoint(x: 12.8, y: 7.25))
+        context.addLine(to: CGPoint(x: 19.55, y: 1.25))
+        context.addLine(to: CGPoint(x: 18.5, y: 0.2))
         context.closePath()
         context.fillPath()
         guard let image = context.makeImage() else { return nil }
@@ -4889,7 +4903,8 @@ internal nonisolated struct NavigationStackView<Root: View>: View, LayoutView {
                 var trailing = rect.maxX - 16
                 for item in screens[index].toolbar {
                     let layout = item.layout
-                    let (size, capsuleWidth) = item.input.measure(layout, width: rect.width)
+                    let alone = screens[index].toolbar.count == 1
+                    let (size, capsuleWidth) = item.input.measure(layout, width: rect.width, alone: alone)
                     let y = (shown ? barFrame.minY : 0) + (44 - size.height) / 2
                     let frame = CGRect(x: trailing - (capsuleWidth + size.width) / 2, y: y, width: size.width, height: size.height)
                     engine.navigationScreen = screens[index]
@@ -4905,7 +4920,7 @@ internal nonisolated struct NavigationStackView<Root: View>: View, LayoutView {
                         merge(&preferences, layout.render(in: frame))
                         engine.drawingView = oldDrawingView
                         // Only a single text button's shape is recorded, in the light appearance.
-                        let shaped = screens[index].toolbar.count == 1 && item.input.view is Button<Text>
+                        let shaped = alone && item.input.isTextButton
                             && item.input.environment.colorScheme == .light && layout.count > 0
                         itemView.showsButtonShape(shaped ? capsuleWidth : nil)
                     } else {
@@ -4924,7 +4939,7 @@ internal nonisolated struct NavigationStackView<Root: View>: View, LayoutView {
                     var trailing = rect.maxX - 16
                     for item in items {
                         let layout = engine.build(item.view, node: item.node, environment: item.environment, revision: item.revision)
-                        let (size, capsuleWidth) = item.measure(layout, width: rect.width)
+                        let (size, capsuleWidth) = item.measure(layout, width: rect.width, alone: items.count == 1)
                         let frame = CGRect(x: trailing - (capsuleWidth + size.width) / 2, y: (44 - size.height) / 2, width: size.width, height: size.height)
                         _ = HiddenLayout.$active.withValue(true) { layout.render(in: frame) }
                         trailing -= capsuleWidth + 8

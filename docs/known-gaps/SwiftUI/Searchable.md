@@ -45,6 +45,11 @@ the material; editing views of a `UITextField` outside search (none are added); 
 - The keyboard itself (nothing is drawn in its place) and the clear-image tap action. The resting clear-image geometry is modeled from the SystemFont transitions.
 - Search in a `NavigationSplitView`, in a `TabView`'s search tab, on iPad and Mac.
 
+## A query written while no body reads it
+
+A state written after mount and passed to `searchable` only as a binding does not reach the field on the target: no body depends on the
+value, so none is evaluated again. The behavior on the oracle is not probed.
+
 ## Feedback and degenerate input
 
 - A binding whose setter changes the value it is given, so that field and state may not come to rest, and very long or non-printing text: at most the probes the first review

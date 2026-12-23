@@ -333,6 +333,17 @@ screen both when the field was last presented and now. Its own reevaluations (me
 The arrival of an accessibility client changes `accessibilityEnabled` above every screen, which this rule covers; the test runner's client arrives
 under the presented field of the launch-order app.
 
+## The field's fill and magnifier
+
+The target fills the field's capsule, round at both ends, with the color of the shape behind a bar's button, (251, 251, 255)
+([NavigationStack](NavigationStack.md#the-shape-behind-a-text-button-in-the-bar)). The recorded trees give the views of the field no
+background color and no corner radius, so the fill is a layer. The oracle's own fill of the field is not sampled. The rim, the shadow and
+the dependence on the backdrop belong to the material and are not drawn (PROMPT.md §8, L5).
+
+The recorded trees give the magnifier's `UIImageView` the tint (0, 0, 0, 1) in the light style
+(`SwiftUI/SystemFont/resting_searchable_titled`). The target paints in that view's tint a thin outline of its own, a ring and a handle of
+1.5 points (PROMPT.md §2.1.8). The darkest point the oracle draws in the image's box is not sampled.
+
 ## The placeholder's drawing
 
 An empty field draws its prompt. The color is `UIColor.placeholderText`, documented as the color of placeholder text in controls
@@ -347,6 +358,8 @@ observed.
 
 ## Not probed
 
+- The fill of the field over the grouped background, the darkest point in the magnifier's box and in the placeholder's, and the fill and
+  the magnifier's tint in the dark style: sample points of an empty field drawn by `drawHierarchy(in:afterScreenUpdates:)`.
 - The drawn color and baseline of the placeholder: sample points of an empty field with a prompt, drawn by `drawHierarchy(in:afterScreenUpdates:)`.
 - What sets the time at which the test runner's client arrives. Recordings of apps whose list comes at several times between 0.2 and 3 seconds
   after the first screen would bound it for one oracle run.

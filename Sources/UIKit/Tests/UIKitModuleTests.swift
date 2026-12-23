@@ -2672,6 +2672,148 @@ final class SwiftUIAppSceneTests: XCTestCase {
         XCTAssertEqual(ended.status, 0, ended.everything)
     }
 
+    // Pixels of a bar's own views: the text of a lone button in the middle of its shape, the
+    // search field's fill and its magnifier, a thin outline in the image view's tint.
+    func testNavigationBarButtonAndSearchFieldContentPixels() throws {
+        let build = try ModuleBuild.made()
+        let flags = try Flags.read(repository.appendingPathComponent(".build/nashi-target"))
+        let source = #"""
+            import SwiftUI
+            import UIKit
+            import CoreGraphics
+            import Foundation
+
+            let fill = [251, 251, 255]
+            func near(_ a: [Int], _ b: [Int]) -> Bool { zip(a, b).allSatisfy { abs($0 - $1) <= 1 } }
+
+            @MainActor func verify(_ title: String, _ change: () -> Void) {
+                let scene = UIApplication.shared.connectedScenes.first as! UIWindowScene
+                let window = scene.keyWindow!
+                func settle() {
+                    for _ in 0..<5 {
+                        RunLoop.main.run(until: Date().addingTimeInterval(0.05))
+                        window.layoutIfNeeded()
+                    }
+                }
+                // The window's drawing at three pixels per point; reads in points.
+                func canvas() -> (Double, Double) -> [Int] {
+                    let format = UIGraphicsImageRendererFormat()
+                    format.scale = 3
+                    format.preferredRange = .standard
+                    let image = UIGraphicsImageRenderer(size: window.bounds.size, format: format).image { _ in
+                        precondition(window.drawHierarchy(in: window.bounds, afterScreenUpdates: true))
+                    }.cgImage!
+                    let context = CGContext(data: nil, width: image.width, height: image.height, bitsPerComponent: 8,
+                                            bytesPerRow: image.width * 4, space: CGColorSpaceCreateDeviceRGB(),
+                                            bitmapInfo: CGImageAlphaInfo.premultipliedLast.rawValue)!
+                    context.draw(image, in: CGRect(x: 0, y: 0, width: image.width, height: image.height))
+                    return { x, y in
+                        let bytes = context.data!.assumingMemoryBound(to: UInt8.self)
+                        let offset = Int(y * 3) * context.bytesPerRow + Int(x * 3) * 4
+                        return (0..<3).map { Int(bytes[offset + $0]) }
+                    }
+                }
+                func views(_ view: UIView) -> [UIView] { [view] + view.subviews.flatMap(views) }
+                settle()
+                let pixel = canvas()
+                let bar = views(window).compactMap { $0 as? UINavigationBar }.first { !$0.isHidden }!
+                let line = bar.convert(bar.bounds, to: window).minY + 22
+                let background = pixel(2, line)
+                precondition(!near(background, fill), "background \(background)")
+                let step = 1.0 / 3
+                let columns = stride(from: window.bounds.width / 3, to: window.bounds.width, by: step).map { Double($0) }
+                let painted = columns.filter { !near(pixel($0 + step / 2, line), background) }
+                let inked = columns.filter { pixel($0 + step / 2, line - 4).max()! < 100
+                    || pixel($0 + step / 2, line).max()! < 100 || pixel($0 + step / 2, line + 4).max()! < 100 }
+                let text = (title as NSString).size(withAttributes: [.font: UIFont.systemFont(ofSize: 17)]).width
+                let left = painted.first!, right = painted.last! + step
+                precondition(abs(right - left - max(44, Double(text) + 28)) <= 1, "shape \(left) \(right) for \(text)")
+                precondition(abs(right - (Double(window.bounds.width) - 16)) <= 0.5, "shape ends \(right)")
+                let middle = (inked.first! + inked.last! + step) / 2
+                precondition(abs(middle - (left + right) / 2) <= 1.5, "text \(middle) in \(left) \(right)")
+
+                let field = views(window).compactMap { $0 as? UISearchTextField }.first!
+                let box = field.convert(field.bounds, to: window)
+                let capsule = box.insetBy(dx: -5, dy: -5)
+                precondition(near(pixel(capsule.maxX - 40, capsule.midY), fill), "field \(pixel(capsule.maxX - 40, capsule.midY))")
+                precondition(near(pixel(capsule.midX, capsule.minY + 1), fill))
+                precondition(!near(pixel(capsule.minX + 3, capsule.minY + 3), fill), "square corner")
+                precondition(!near(pixel(capsule.midX, capsule.minY - 1), fill), "fill outside the field")
+
+                let icon = views(field).compactMap { $0 as? UIImageView }.first { $0.image != nil && abs($0.frame.minX - 13) < 0.01 }!
+                func darkest(_ read: (Double, Double) -> [Int]) -> [Int] {
+                    let frame = icon.convert(icon.bounds, to: window)
+                    var found = [255, 255, 255]
+                    for y in stride(from: frame.minY + step / 2, to: frame.maxY, by: step) {
+                        for x in stride(from: frame.minX + step / 2, to: frame.maxX, by: step) {
+                            let value = read(x, y)
+                            if value.reduce(0, +) < found.reduce(0, +) { found = value }
+                        }
+                    }
+                    return found
+                }
+                precondition(darkest(pixel).max()! <= 10, "magnifier \(darkest(pixel))")
+                // Thin: the ring's left side is at most two points wide and its middle is the field's fill.
+                let frame = icon.convert(icon.bounds, to: window)
+                let across = frame.minY + frame.height * (7.8 / (58.0 / 3))
+                let ring = stride(from: step / 2, to: 7.0, by: step).filter { pixel(frame.minX + $0, across).max()! < 128 }
+                precondition(ring.count >= 2 && ring.count <= 6, "ring \(ring)")
+                precondition(near(pixel(frame.minX + frame.width * (7.5 / (62.0 / 3)), across), fill), "filled ring")
+
+                icon.tintColor = .red
+                change()
+                settle()
+                precondition(field.text == "a")
+                let repainted = darkest(canvas())
+                precondition(repainted[0] >= 245 && repainted[1] <= 80 && repainted[2] <= 80, "tinted \(repainted)")
+                print("content verified")
+                exit(0)
+            }
+
+            @MainActor final class Steps { var change: () -> Void = {} }
+
+            struct Shelf: View {
+                let title: String
+                let steps: Steps
+                @State var query = ""
+                var body: some View {
+                    steps.change = { query = "a" }
+                    _ = query  // The body reads what the step writes.
+                    return NavigationStack {
+                        List { Color.clear.frame(height: 44) }
+                            .searchable(text: $query, prompt: Text("Hunt"))
+                            .navigationTitle("Shelf")
+                            .toolbar { ToolbarItem { Button(action: {}, label: { Text(title) }) } }
+                    }
+                }
+            }
+
+            @main @MainActor struct Demo: App {
+                let steps = Steps()
+                var body: some Scene {
+                    WindowGroup {
+                        let title = CommandLine.arguments[1]
+                        let _ = RunLoop.main.perform {
+                            RunLoop.main.perform { MainActor.assumeIsolated { verify(title) { steps.change() } } }
+                        }
+                        Shelf(title: title, steps: steps)
+                    }
+                }
+            }
+            """#
+        let compiled = try build.compile(source, name: "swiftui-bar-content", with: flags, parseAsLibrary: true)
+        XCTAssertTrue(compiled.ended.silentSuccess, compiled.ended.everything)
+        let fonts = repository.appendingPathComponent("ThirdParty/liberation-fonts")
+        for title in ["Arrange shelves", "Sort"] {
+            let ran = try execute(["/usr/bin/env",
+                                   "NASHI_SYSTEM_FONT_REGULAR=\(fonts.appendingPathComponent("LiberationSans-Regular.ttf").path)",
+                                   "NASHI_SYSTEM_FONT_BOLD=\(fonts.appendingPathComponent("LiberationSans-Bold.ttf").path)",
+                                   compiled.program.path, title], seconds: 20)
+            XCTAssertEqual(ran.status, 0, "\(title): \(ran.everything)")
+            XCTAssertFalse(ran.signalled, "\(title): \(ran.everything)")
+            XCTAssertEqual(ran.output, "content verified\n", title)
+        }    }
+
     func testHostedFormControlBindingsByTouch() throws {
         let build = try ModuleBuild.made()
         var flags = try Flags.read(repository.appendingPathComponent(".build/nashi-target"))

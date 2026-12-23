@@ -236,35 +236,6 @@ width rule for all inputs. See [NavigationStack](../../spec/SwiftUI/NavigationSt
   `navigationBarTitleDisplayMode(_:)` nor its `NavigationBarItem.TitleDisplayMode`, which belong to another area.
 - Review finding open, not verified against the oracle: `conformance/probes/SwiftUI/SystemFont/arriving_search_seen_button_empty_list_material.swift`:63: The bounds and window-coordinate frames of the image views outside the search field are not recorded for an empty searchable List that replaces a ProgressView after a conditional toolbar button was seen, neither while the list is empty nor after its rows arrive.
 
-## Verdict depends on which probes share the host process (runner)
-
-The oracle app declares the two BIZ UDGothic files of `oracle/ORACLE_ENV.json`
-in `UIAppFonts` (`oracle/OracleHost/run.py`, `bundle`), so every probe on the
-simulator has them from launch. The Linux probe host registers no font:
-`conformance/ProbeKit/Linux/Host/main.swift` writes an `Info.plist` with a
-bundle identifier alone and calls no registration before the first probe, and
-`runner.py` (`host_environment`) sets only the system font replacements. The
-target does not read `UIAppFonts` either. A probe that names
-`BIZUDGothic-Regular` without registering it therefore measures the fallback
-face until an earlier probe of the same process has registered the file.
-
-Two listed public probes show it:
-`search_transition_clear_binding_view_frames` and
-`search_transition_dismiss_inactive_view_frames`. Each fails under
-`tools/conform --filter SwiftUI/SystemFont/<name>` (`Apricot` 53.0 points
-wide, golden 59.666667) and passes under the area's filter, where probes that
-register the font run first. On a host holding the `SwiftUI` public probes,
-each probe in a process of its own was compared with 121 orders of one
-process (96 shuffles of this area, 24 of the module and one in id order, the
-area's own in id order too), up to 24 processes at once. Only these two
-records differed. A run of this area, of `SwiftUI`, or of a check built in
-parts differs in which probes precede a probe in its process; that the area's
-holdout fails for the same reason is inferred and was not observed.
-
-The repair belongs to the runner: the host registers the two files before the
-first probe, as the oracle app's launch does. No framework state is wrong
-(registration with process scope is meant to last), so `Sources/` is unchanged.
-
 ## The toolbar button's drawing
 
 - `toolbar_long_button_drawing` does not build: the target declares no `Button.init(_:action:)` with a title string. It also records the
