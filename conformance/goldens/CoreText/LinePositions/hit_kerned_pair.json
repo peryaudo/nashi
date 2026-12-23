@@ -65,9 +65,99 @@
       "key": "to.hits",
       "kind": "value",
       "value": [0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2]
+    },
+    {
+      "key": "wrapped12.metrics",
+      "kind": "geometry",
+      "value": [14.484375, 3.390625, 0.523438]
+    },
+    {
+      "key": "wrapped12.glyphs",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "wrapped12.measure",
+      "kind": "text",
+      "value": {
+        "height": 18.398438,
+        "lines": [
+          {
+            "height": 18.398438,
+            "range": [0, 1],
+            "width": 9.484375
+          }
+        ],
+        "width": 9.484375
+      }
+    },
+    {
+      "key": "wrapped12.edges",
+      "kind": "geometry",
+      "value": [0.0, 10.671875]
+    },
+    {
+      "key": "wrapped12.half.first",
+      "kind": "geometry",
+      "value": 3.75
+    },
+    {
+      "key": "wrapped12.half.hits",
+      "kind": "value",
+      "value": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1]
+    },
+    {
+      "key": "wrapped22.metrics",
+      "kind": "geometry",
+      "value": [14.484375, 3.390625, 0.523438]
+    },
+    {
+      "key": "wrapped22.glyphs",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "wrapped22.measure",
+      "kind": "text",
+      "value": {
+        "height": 18.398438,
+        "lines": [
+          {
+            "height": 18.398438,
+            "range": [0, 2],
+            "width": 18.96875
+          }
+        ],
+        "width": 18.96875
+      }
+    },
+    {
+      "key": "wrapped22.edges",
+      "kind": "geometry",
+      "value": [0.0, 10.078125, 10.078125, 20.15625]
+    },
+    {
+      "key": "wrapped22.half.first",
+      "kind": "geometry",
+      "value": 8.5
+    },
+    {
+      "key": "wrapped22.half.hits",
+      "kind": "value",
+      "value": [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1]
+    },
+    {
+      "key": "wrapped22.lastCharacter.first",
+      "kind": "geometry",
+      "value": 13.5
+    },
+    {
+      "key": "wrapped22.lastCharacter.hits",
+      "kind": "value",
+      "value": [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2]
     }
   ],
   "schema": 1,
   "screenshots": [],
-  "source_sha256": "7646bfab99d9163025370afcd1bbd99d664977535abd6fafce8325879cf5398a"
+  "source_sha256": "4d69594dd99193104c739dbae15262c0ec6e891bbf2bab3623e18e9301733371"
 }

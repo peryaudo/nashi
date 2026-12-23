@@ -282,6 +282,111 @@
       "value": [10.0, -2.402344, -10.0, 20.0]
     },
     {
+      "key": "bareTail.metrics",
+      "kind": "geometry",
+      "value": [17.597656, 2.402344, 0.0]
+    },
+    {
+      "key": "bareTail.glyphs",
+      "kind": "value",
+      "value": 3
+    },
+    {
+      "key": "bareTail.measure",
+      "kind": "text",
+      "value": {
+        "height": 20.0,
+        "lines": [
+          {
+            "height": 20.0,
+            "range": [0, 3],
+            "width": 30.0
+          }
+        ],
+        "width": 30.0
+      }
+    },
+    {
+      "key": "bareTail.none",
+      "kind": "geometry",
+      "value": [0.0, -2.402344, 30.0, 20.0]
+    },
+    {
+      "key": "bareTail.hanging",
+      "kind": "geometry",
+      "value": [0.0, -2.402344, 20.0, 20.0]
+    },
+    {
+      "key": "bareHead.metrics",
+      "kind": "geometry",
+      "value": [17.597656, 2.402344, 0.0]
+    },
+    {
+      "key": "bareHead.glyphs",
+      "kind": "value",
+      "value": 3
+    },
+    {
+      "key": "bareHead.measure",
+      "kind": "text",
+      "value": {
+        "height": 20.0,
+        "lines": [
+          {
+            "height": 20.0,
+            "range": [0, 3],
+            "width": 30.0
+          }
+        ],
+        "width": 30.0
+      }
+    },
+    {
+      "key": "bareHead.none",
+      "kind": "geometry",
+      "value": [0.0, -2.402344, 30.0, 20.0]
+    },
+    {
+      "key": "bareHead.hanging",
+      "kind": "geometry",
+      "value": [0.0, -2.402344, 30.0, 20.0]
+    },
+    {
+      "key": "bareBlank.metrics",
+      "kind": "geometry",
+      "value": [17.597656, 2.402344, 0.0]
+    },
+    {
+      "key": "bareBlank.glyphs",
+      "kind": "value",
+      "value": 3
+    },
+    {
+      "key": "bareBlank.measure",
+      "kind": "text",
+      "value": {
+        "height": 20.0,
+        "lines": [
+          {
+            "height": 20.0,
+            "range": [0, 3],
+            "width": 30.0
+          }
+        ],
+        "width": 30.0
+      }
+    },
+    {
+      "key": "bareBlank.none",
+      "kind": "geometry",
+      "value": [0.0, -2.402344, 30.0, 20.0]
+    },
+    {
+      "key": "bareBlank.hanging",
+      "kind": "geometry",
+      "value": [0.0, -2.402344, 0.0, 20.0]
+    },
+    {
       "key": "kernStop.metrics",
       "kind": "geometry",
       "value": [14.484375, 3.390625, 0.523438]
@@ -459,5 +564,5 @@
   ],
   "schema": 1,
   "screenshots": [],
-  "source_sha256": "9a8fb57d40366ea6d75d9aa52ab071bc9255d08ba351b7118f85eaf95d2de070"
+  "source_sha256": "0901e2ed9fc34d7eba17debc30489475461db638c33c47a7a4d4bb0a97c5834f"
 }

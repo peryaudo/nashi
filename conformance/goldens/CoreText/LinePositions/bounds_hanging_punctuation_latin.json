@@ -667,41 +667,6 @@
       "value": [0.0, -2.402344, 40.0, 20.0]
     },
     {
-      "key": "figureDash.metrics",
-      "kind": "geometry",
-      "value": [18.564453, 4.716797, 0.0]
-    },
-    {
-      "key": "figureDash.glyphs",
-      "kind": "value",
-      "value": 4
-    },
-    {
-      "key": "figureDash.measure",
-      "kind": "text",
-      "value": {
-        "height": 23.28125,
-        "lines": [
-          {
-            "height": 23.28125,
-            "range": [0, 4],
-            "width": 44.082031
-          }
-        ],
-        "width": 44.082031
-      }
-    },
-    {
-      "key": "figureDash.none",
-      "kind": "geometry",
-      "value": [0.0, -4.716797, 44.082031, 23.28125]
-    },
-    {
-      "key": "figureDash.hanging",
-      "kind": "geometry",
-      "value": [0.0, -4.716797, 44.082031, 23.28125]
-    },
-    {
       "key": "enDash.metrics",
       "kind": "geometry",
       "value": [17.597656, 2.402344, 0.0]
@@ -770,9 +735,114 @@
       "key": "bar.hanging",
       "kind": "geometry",
       "value": [0.0, -2.402344, 60.0, 20.0]
+    },
+    {
+      "key": "figureDash.metrics",
+      "kind": "geometry",
+      "value": [14.484375, 3.390625, 0.523438]
+    },
+    {
+      "key": "figureDash.glyphs",
+      "kind": "value",
+      "value": 4
+    },
+    {
+      "key": "figureDash.measure",
+      "kind": "text",
+      "value": {
+        "height": 18.398438,
+        "lines": [
+          {
+            "height": 18.398438,
+            "range": [0, 4],
+            "width": 35.59375
+          }
+        ],
+        "width": 35.59375
+      }
+    },
+    {
+      "key": "figureDash.none",
+      "kind": "geometry",
+      "value": [0.0, -3.914063, 35.59375, 18.398438]
+    },
+    {
+      "key": "figureDash.hanging",
+      "kind": "geometry",
+      "value": [0.0, -3.914063, 35.59375, 18.398438]
+    },
+    {
+      "key": "reversedSingle.metrics",
+      "kind": "geometry",
+      "value": [14.484375, 3.390625, 0.523438]
+    },
+    {
+      "key": "reversedSingle.glyphs",
+      "kind": "value",
+      "value": 4
+    },
+    {
+      "key": "reversedSingle.measure",
+      "kind": "text",
+      "value": {
+        "height": 18.398438,
+        "lines": [
+          {
+            "height": 18.398438,
+            "range": [0, 4],
+            "width": 24.90625
+          }
+        ],
+        "width": 24.90625
+      }
+    },
+    {
+      "key": "reversedSingle.none",
+      "kind": "geometry",
+      "value": [0.0, -3.914063, 24.90625, 18.398438]
+    },
+    {
+      "key": "reversedSingle.hanging",
+      "kind": "geometry",
+      "value": [3.554688, -3.914063, 21.351563, 18.398438]
+    },
+    {
+      "key": "reversedDouble.metrics",
+      "kind": "geometry",
+      "value": [14.484375, 3.390625, 0.523438]
+    },
+    {
+      "key": "reversedDouble.glyphs",
+      "kind": "value",
+      "value": 4
+    },
+    {
+      "key": "reversedDouble.measure",
+      "kind": "text",
+      "value": {
+        "height": 18.398438,
+        "lines": [
+          {
+            "height": 18.398438,
+            "range": [0, 4],
+            "width": 28.453125
+          }
+        ],
+        "width": 28.453125
+      }
+    },
+    {
+      "key": "reversedDouble.none",
+      "kind": "geometry",
+      "value": [0.0, -3.914063, 28.453125, 18.398438]
+    },
+    {
+      "key": "reversedDouble.hanging",
+      "kind": "geometry",
+      "value": [5.328125, -3.914063, 23.125, 18.398438]
     }
   ],
   "schema": 1,
   "screenshots": [],
-  "source_sha256": "c7d24fb07c3b1fb3a6d3512e5cd701138b4432feca1fe49b09d471b55dcc0401"
+  "source_sha256": "0513d651a373239d7ecc99119d01e8fb8923d9bdb5f329b6fbe06ec080300a6d"
 }
