@@ -48,14 +48,22 @@ The oracle records converted components; the target ends with `nashiUnimplemente
 
 `indexed_conversion_lab_table_2`. Table entry 0, bytes (88, 118, 140), converts to sRGB as
 [72, 85, 61] bytes on the oracle and [71, 85, 61] on the target, whose red is 71.4 before rounding.
-The other recorded entries agree (memo, "Lab").
+The other recorded entries agree (memo, "Lab"). Open, not verified against the oracle: the byte
+rounding. To record: the sRGB and extended sRGB components of a 256-entry table that steps one byte
+at a time around (88, 118, 140) in L, a and b separately and holds far out-of-gamut entries such as
+(128, 255, 0) and (128, 0, 255).
 
-## Lab (no public probe)
+## Lab
 
 These stay open; the inputs to record are under "Lab", "Not probed", of the memo.
 
 - `CGColor.init(colorSpace:components:)` in a Lab space with L outside 0 to 100 or a or b outside
-  -128 to 127 (NaN and infinities among them) ends with `nashiUnimplemented`.
+  -128 to 127 (NaN and infinities among them) ends with `nashiUnimplemented`. The probes
+  `lab_lightness_range`, `lab_chroma_range` and `lab_nonfinite_components` record these; they have
+  no golden yet.
+- A space recreated from the profile of generic Lab has one recorded color. Open, not verified
+  against the oracle. To record: components and conversions to sRGB and extended sRGB of
+  (25, -60, 40, 1), (75, 0, 0, 1) and (50, -100, 100, 1) from it, beside the named space.
 - Conversions of Lab colors into other spaces than sRGB and extended sRGB are not verified against
   the oracle, and those of indexed Lab colors end with `nashiUnimplemented`.
 - `UIColor.description` of a Lab color ends with `nashiUnimplemented`.

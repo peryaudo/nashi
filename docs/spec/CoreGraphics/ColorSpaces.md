@@ -562,11 +562,16 @@ Indexed colors over generic Lab
   gives a red of 71.4 bytes and the oracle records 72; no rule found explains it.
 
 Not probed, with the choice made
-- Components outside L 0 to 100 and a, b -128 to 127, NaN and infinities. The target traps. The
-  components and the sRGB conversion of colors with L -10, 150 and NaN, and a and b -200, -128,
-  127, 200 and infinite, would settle it.
-- A second color of a recreated Lab space, to separate its a + 0.5 from other readings. Converting
-  (25, -60, 40) and (75, 0, 0) from it would settle it.
+- Components outside L 0 to 100 and a, b -128 to 127, NaN and infinities. The target traps until
+  the goldens of `lab_lightness_range`, `lab_chroma_range` and `lab_nonfinite_components` give the
+  rule. They record the stored components and the conversions to sRGB and extended sRGB.
+- A second color of a recreated Lab space, to separate its a + 0.5 from other readings. Not verified
+  against the oracle. Components and conversions to sRGB and extended sRGB of (25, -60, 40),
+  (75, 0, 0) and (50, -100, 100) from it, beside the same from the named space, would settle it.
+- The byte rounding of indexed Lab colors, which entry (88, 118, 140) above leaves open. Not
+  verified against the oracle. A 256-entry table that steps L, a and b one byte at a time, each
+  apart, around it, with far out-of-gamut entries such as (128, 255, 0) and (128, 0, 255),
+  converted to sRGB and extended sRGB, would settle it.
 - Lab colors converted into other spaces than sRGB and extended sRGB. The target continues from
   linear sRGB as for other sources. Indexed Lab colors into other spaces trap. Converting both
   into Display P3, linear sRGB, gray and generic RGB, and an out-of-gamut entry into extended sRGB,
