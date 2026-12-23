@@ -104,7 +104,7 @@ private struct Listed: View {
 }
 
 @MainActor
-func probe_SwiftUI_SystemFont_lone_text_button_points(_ r: Recorder) {
+func probe_SwiftUI_SystemFont_lone_text_button_resampled(_ r: Recorder) {
     let root = NavigationStack {
         Listed().toolbar {
             ToolbarItem { Button(action: {}, label: { Text("Allow Push") }) }

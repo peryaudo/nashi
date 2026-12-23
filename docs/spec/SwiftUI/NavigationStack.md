@@ -405,5 +405,6 @@ over the color. The target keeps its one fill, (251, 251, 255).
 `SwiftUI/SystemFont/lone_narrow_button_points` records the bar's row at y 84 around the text `I`: (251, 251, 255) at x 344, 348, 354, 374,
 380 and 384, inside a shape 44 wide that ends at 386, and (235, 235, 240) at x 340 and (236, 236, 241) at x 389, outside it, where the
 material's shadow darkens the grouped background. The target gives the six inner points and draws no shadow.
-`SwiftUI/SystemFont/lone_text_button_points` is quarantined (three oracle runs did not agree); the long title's shape and text are those of
+`SwiftUI/SystemFont/lone_text_button_points` was quarantined (three oracle runs did not agree) and is asked again as
+`SwiftUI/SystemFont/lone_text_button_resampled`, not yet verified; the long title's shape and text are those of
 `toolbar_long_button_drawing`, which does not build on the target because it makes its button from a title string.

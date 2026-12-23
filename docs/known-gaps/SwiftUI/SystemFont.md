@@ -83,7 +83,7 @@ The seven listed public recordings vary on the simulator itself. Their transitio
 
 One distinct unanswered observation is whether any body evaluations occur in an unchanged interval after the final clear or dismissal has settled. Under ADR-0075, six quarantined count recordings were discarded with `tools/conform --discard` and replaced once under names ending in `settled_body_evaluations`. The new probes preserve the original setup, queries and row orders, including the binding-clear setup without an appearance callback and the inactive dismissal setup. After each assignment or dismissal, the probes lay out the window and drive the run loop for 0.12 seconds. After the final settling interval they clear the evaluation counters, lay out and drive the run loop for another 0.12 seconds without a model assignment, then record a Boolean for the owner, content and every named row. Each key explicitly records false when that body did not evaluate during the second interval.
 
-`search_transition_clear_ch_row_lifecycle` stays quarantined under §7.2. Its cumulative body and appearance totals varied on the simulator itself, and the distinct settled-state question for its setup is covered by `search_transition_clear_ch_row_settled_body_evaluations`. The returning-row appearance question already has a repeatable golden in `search_transition_clear_ch_row_appearances`. The six discarded transition-total recordings likewise varied on the simulator and cannot establish exact transition evaluation counts. No new probe records those totals.
+`search_transition_clear_ch_row_lifecycle` was quarantined under §7.2 because its cumulative body and appearance totals varied on the simulator itself. A later oracle request agreed across its three runs, which does not show the totals to be repeatable, and the oracle refuses a golden for a quarantined id, so the probe is discarded (ADR-0075) and its totals are no longer asked for. The distinct settled-state question for its setup is covered by `search_transition_clear_ch_row_settled_body_evaluations`. The returning-row appearance question already has a repeatable golden in `search_transition_clear_ch_row_appearances`. The six discarded transition-total recordings likewise varied on the simulator and cannot establish exact transition evaluation counts. No new probe records those totals.
 
 The oracle produced goldens for all six settled-state replacements:
 
@@ -94,7 +94,7 @@ The oracle produced goldens for all six settled-state replacements:
 - `search_transition_clear_ch_row_settled_body_evaluations`
 - `search_transition_dismiss_inactive_settled_body_evaluations`
 
-Each records false for the owner, content, Apple, Apricot, Banana and Cherry during the second 0.12-second interval. These observations establish quiescence for the tested sequences after settling. They leave the cumulative transition evaluation counts unspecified. The only remaining public quarantine for this repair is `search_transition_clear_ch_row_lifecycle`.
+Each records false for the owner, content, Apple, Apricot, Banana and Cherry during the second 0.12-second interval. These observations establish quiescence for the tested sequences after settling. They leave the cumulative transition evaluation counts unspecified.
 
 The follow-up SystemFont judge reports 33/85 passing, 51 failures and one quarantined. This is six more passes than the preceding judge with the same number of failures. The existing implementation already exhibits the settled-state behavior. The earlier system-font metric and preference-delivery differences remain as recorded above and in the linked area memos.
 
@@ -259,12 +259,13 @@ width rule for all inputs. See [NavigationStack](../../spec/SwiftUI/NavigationSt
   x 200, so the first run scanned a different box. The three runs inside each request agreed, so §7.2 did not quarantine the probe. The
   cause is not known and no record of one request shows it. The values of `inkBounds` and `labelFrame` here, and of `labelFrames` in
   `search_prompt_field_layout`, are each one request's observation and may change on the next.
-- `lone_text_button_points` stays quarantined (§7.2): three runs of the simulator did not agree on its records, so it has no
-  golden. It draws the window of a screen over a grouped list whose only toolbar item is
+- `lone_text_button_points` was quarantined (§7.2) because three runs of the simulator did not agree on its records. A later
+  request's three runs agreed, and the oracle refuses a golden for a quarantined id, so it is discarded (ADR-0075) and its source is
+  asked again, unchanged but for the name, as `lone_text_button_resampled`; that answer is open. The probe draws the window of a screen over a grouped list whose only toolbar item is
   `Button(action: {}, label: { Text("Allow Push") })`, and samples at y 84: `besideText` at x 277, `leadingInside` at 273,
   `leadingOutside` at 268, `trailingInside` at 383.666667 and `trailingOutside` at 388.666667, with `textDarkest`, the darkest
   pixel of the box 87.333333 by 20 at (284.666667, 74). Which record varied is not known. These steady probes, each with a golden,
-  record the button's shape in its place:
+  also record the button's shape:
   - `toolbar_long_button_drawing` takes the same title, through `Button("Allow Push") {}`, over the grouped list and over a painted
     background: the bar's views (the shape's are 115.333333 by 44 at (270.666667, 62), with a corner radius of 22 on one), the
     outline of what the item changes, and full pixel lines, among them the row at y 84, which crosses all five sample positions and the
