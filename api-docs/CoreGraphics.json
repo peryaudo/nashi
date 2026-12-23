@@ -16763,7 +16763,8 @@
       "availability": {},
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/coregraphics/cgfontindex",
-      "area": "CoreGraphics/CGContext"
+      "area": "CoreGraphics/CGContext",
+      "compileProbe": "CoreGraphics/CGContext/compile_type_CGFontIndex"
     },
     {
       "name": "CGGlyph",
@@ -16772,7 +16773,8 @@
       "availability": {},
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/coregraphics/cgglyph",
-      "area": "CoreGraphics/CGContext"
+      "area": "CoreGraphics/CGContext",
+      "compileProbe": "CoreGraphics/CGContext/compile_type_CGGlyph"
     }
   ]
 }

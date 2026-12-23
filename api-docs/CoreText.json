@@ -1782,7 +1782,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/coretext/ctfontgetboundingbox(_:)",
-      "area": "CoreText/FontMetrics"
+      "area": "CoreText/FontMetrics",
+      "compileProbe": "CoreText/FontMetrics/compile_CTFontGetBoundingBox"
     },
     {
       "name": "CTFontGetUnderlinePosition(_:)",
@@ -1799,7 +1800,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/coretext/ctfontgetunderlineposition(_:)",
-      "area": "CoreText/FontMetrics"
+      "area": "CoreText/FontMetrics",
+      "compileProbe": "CoreText/FontMetrics/compile_CTFontGetUnderlinePosition"
     },
     {
       "name": "CTFontGetUnderlineThickness(_:)",
@@ -1816,7 +1818,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/coretext/ctfontgetunderlinethickness(_:)",
-      "area": "CoreText/FontMetrics"
+      "area": "CoreText/FontMetrics",
+      "compileProbe": "CoreText/FontMetrics/compile_CTFontGetUnderlineThickness"
     },
     {
       "name": "CTFontGetSlantAngle(_:)",
@@ -1833,7 +1836,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/coretext/ctfontgetslantangle(_:)",
-      "area": "CoreText/FontMetrics"
+      "area": "CoreText/FontMetrics",
+      "compileProbe": "CoreText/FontMetrics/compile_CTFontGetSlantAngle"
     },
     {
       "name": "CTFontCopyFullName(_:)",
@@ -1850,7 +1854,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/coretext/ctfontcopyfullname(_:)",
-      "area": "CoreText/FontMetrics"
+      "area": "CoreText/FontMetrics",
+      "compileProbe": "CoreText/FontMetrics/compile_CTFontCopyFullName"
     },
     {
       "name": "CTFontCopyDisplayName(_:)",
@@ -1867,7 +1872,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/coretext/ctfontcopydisplayname(_:)",
-      "area": "CoreText/FontMetrics"
+      "area": "CoreText/FontMetrics",
+      "compileProbe": "CoreText/FontMetrics/compile_CTFontCopyDisplayName"
     },
     {
       "name": "CTFontCopyName(_:_:)",
@@ -1884,7 +1890,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/coretext/ctfontcopyname(_:_:)",
-      "area": "CoreText/FontMetrics"
+      "area": "CoreText/FontMetrics",
+      "compileProbe": "CoreText/FontMetrics/compile_CTFontCopyName"
     },
     {
       "name": "CTFontGetGlyphsForCharacters(_:_:_:_:)",
@@ -1901,7 +1908,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/coretext/ctfontgetglyphsforcharacters(_:_:_:_:)",
-      "area": "CoreText/FontMetrics"
+      "area": "CoreText/FontMetrics",
+      "compileProbe": "CoreText/FontMetrics/compile_CTFontGetGlyphsForCharacters"
     },
     {
       "name": "CTFontGetAdvancesForGlyphs(_:_:_:_:_:)",
@@ -1918,7 +1926,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/coretext/ctfontgetadvancesforglyphs(_:_:_:_:_:)",
-      "area": "CoreText/FontMetrics"
+      "area": "CoreText/FontMetrics",
+      "compileProbe": "CoreText/FontMetrics/compile_CTFontGetAdvancesForGlyphs"
     },
     {
       "name": "CTFontGetBoundingRectsForGlyphs(_:_:_:_:_:)",
@@ -1935,7 +1944,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/coretext/ctfontgetboundingrectsforglyphs(_:_:_:_:_:)",
-      "area": "CoreText/FontMetrics"
+      "area": "CoreText/FontMetrics",
+      "compileProbe": "CoreText/FontMetrics/compile_CTFontGetBoundingRectsForGlyphs"
     },
     {
       "name": "CTFontCreateCopyWithAttributes(_:_:_:_:)",
@@ -1952,7 +1962,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/coretext/ctfontcreatecopywithattributes(_:_:_:_:)",
-      "area": "CoreText/FontMetrics"
+      "area": "CoreText/FontMetrics",
+      "compileProbe": "CoreText/FontMetrics/compile_CTFontCreateCopyWithAttributes"
     },
     {
       "name": "kCTFontCopyrightNameKey",
@@ -1969,7 +1980,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/coretext/kctfontcopyrightnamekey",
-      "area": "CoreText/FontMetrics"
+      "area": "CoreText/FontMetrics",
+      "compileProbe": "CoreText/FontMetrics/compile_name_key_constants"
     },
     {
       "name": "kCTFontFamilyNameKey",
@@ -1986,7 +1998,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/coretext/kctfontfamilynamekey",
-      "area": "CoreText/FontMetrics"
+      "area": "CoreText/FontMetrics",
+      "compileProbe": "CoreText/FontMetrics/compile_name_key_constants"
     },
     {
       "name": "kCTFontSubFamilyNameKey",
@@ -2003,7 +2016,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/coretext/kctfontsubfamilynamekey",
-      "area": "CoreText/FontMetrics"
+      "area": "CoreText/FontMetrics",
+      "compileProbe": "CoreText/FontMetrics/compile_name_key_constants"
     },
     {
       "name": "kCTFontStyleNameKey",
@@ -2020,7 +2034,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/coretext/kctfontstylenamekey",
-      "area": "CoreText/FontMetrics"
+      "area": "CoreText/FontMetrics",
+      "compileProbe": "CoreText/FontMetrics/compile_name_key_constants"
     },
     {
       "name": "kCTFontUniqueNameKey",
@@ -2037,7 +2052,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/coretext/kctfontuniquenamekey",
-      "area": "CoreText/FontMetrics"
+      "area": "CoreText/FontMetrics",
+      "compileProbe": "CoreText/FontMetrics/compile_name_key_constants"
     },
     {
       "name": "kCTFontFullNameKey",
@@ -2054,7 +2070,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/coretext/kctfontfullnamekey",
-      "area": "CoreText/FontMetrics"
+      "area": "CoreText/FontMetrics",
+      "compileProbe": "CoreText/FontMetrics/compile_name_key_constants"
     },
     {
       "name": "kCTFontVersionNameKey",
@@ -2071,7 +2088,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/coretext/kctfontversionnamekey",
-      "area": "CoreText/FontMetrics"
+      "area": "CoreText/FontMetrics",
+      "compileProbe": "CoreText/FontMetrics/compile_name_key_constants"
     },
     {
       "name": "kCTFontPostScriptNameKey",
@@ -2088,7 +2106,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/coretext/kctfontpostscriptnamekey",
-      "area": "CoreText/FontMetrics"
+      "area": "CoreText/FontMetrics",
+      "compileProbe": "CoreText/FontMetrics/compile_name_key_constants"
     },
     {
       "name": "kCTFontTrademarkNameKey",
@@ -2105,7 +2124,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/coretext/kctfonttrademarknamekey",
-      "area": "CoreText/FontMetrics"
+      "area": "CoreText/FontMetrics",
+      "compileProbe": "CoreText/FontMetrics/compile_name_key_constants"
     },
     {
       "name": "kCTFontManufacturerNameKey",
@@ -2122,7 +2142,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/coretext/kctfontmanufacturernamekey",
-      "area": "CoreText/FontMetrics"
+      "area": "CoreText/FontMetrics",
+      "compileProbe": "CoreText/FontMetrics/compile_name_key_constants"
     },
     {
       "name": "kCTFontDesignerNameKey",
@@ -2139,7 +2160,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/coretext/kctfontdesignernamekey",
-      "area": "CoreText/FontMetrics"
+      "area": "CoreText/FontMetrics",
+      "compileProbe": "CoreText/FontMetrics/compile_name_key_constants"
     },
     {
       "name": "kCTFontDescriptionNameKey",
@@ -2156,7 +2178,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/coretext/kctfontdescriptionnamekey",
-      "area": "CoreText/FontMetrics"
+      "area": "CoreText/FontMetrics",
+      "compileProbe": "CoreText/FontMetrics/compile_name_key_constants"
     },
     {
       "name": "kCTFontVendorURLNameKey",
@@ -2173,7 +2196,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/coretext/kctfontvendorurlnamekey",
-      "area": "CoreText/FontMetrics"
+      "area": "CoreText/FontMetrics",
+      "compileProbe": "CoreText/FontMetrics/compile_name_key_constants"
     },
     {
       "name": "kCTFontDesignerURLNameKey",
@@ -2190,7 +2214,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/coretext/kctfontdesignerurlnamekey",
-      "area": "CoreText/FontMetrics"
+      "area": "CoreText/FontMetrics",
+      "compileProbe": "CoreText/FontMetrics/compile_name_key_constants"
     },
     {
       "name": "kCTFontLicenseNameKey",
@@ -2207,7 +2232,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/coretext/kctfontlicensenamekey",
-      "area": "CoreText/FontMetrics"
+      "area": "CoreText/FontMetrics",
+      "compileProbe": "CoreText/FontMetrics/compile_name_key_constants"
     },
     {
       "name": "kCTFontLicenseURLNameKey",
@@ -2224,7 +2250,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/coretext/kctfontlicenseurlnamekey",
-      "area": "CoreText/FontMetrics"
+      "area": "CoreText/FontMetrics",
+      "compileProbe": "CoreText/FontMetrics/compile_name_key_constants"
     },
     {
       "name": "kCTFontSampleTextNameKey",
@@ -2241,7 +2268,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/coretext/kctfontsampletextnamekey",
-      "area": "CoreText/FontMetrics"
+      "area": "CoreText/FontMetrics",
+      "compileProbe": "CoreText/FontMetrics/compile_name_key_constants"
     },
     {
       "name": "kCTFontPostScriptCIDNameKey",
@@ -2258,7 +2286,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/coretext/kctfontpostscriptcidnamekey",
-      "area": "CoreText/FontMetrics"
+      "area": "CoreText/FontMetrics",
+      "compileProbe": "CoreText/FontMetrics/compile_name_key_constants"
     },
     {
       "name": "CTFontOrientation",
@@ -2268,7 +2297,8 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/coretext/ctfontorientation",
       "area": "CoreText/FontMetrics",
-      "membersTranscribed": true
+      "membersTranscribed": true,
+      "compileProbe": "CoreText/FontMetrics/compile_type_CTFontOrientation"
     },
     {
       "name": "CTFontOrientation:BitwiseCopyable",
@@ -2277,7 +2307,8 @@
       "availability": {},
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/coretext/ctfontorientation",
-      "area": "CoreText/FontMetrics"
+      "area": "CoreText/FontMetrics",
+      "compileProbe": "CoreText/FontMetrics/compile_conformances_CTFontOrientation"
     },
     {
       "name": "CTFontOrientation:Equatable",
@@ -2286,7 +2317,8 @@
       "availability": {},
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/coretext/ctfontorientation",
-      "area": "CoreText/FontMetrics"
+      "area": "CoreText/FontMetrics",
+      "compileProbe": "CoreText/FontMetrics/compile_conformances_CTFontOrientation"
     },
     {
       "name": "CTFontOrientation:Hashable",
@@ -2295,7 +2327,8 @@
       "availability": {},
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/coretext/ctfontorientation",
-      "area": "CoreText/FontMetrics"
+      "area": "CoreText/FontMetrics",
+      "compileProbe": "CoreText/FontMetrics/compile_conformances_CTFontOrientation"
     },
     {
       "name": "CTFontOrientation:RawRepresentable",
@@ -2304,7 +2337,8 @@
       "availability": {},
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/coretext/ctfontorientation",
-      "area": "CoreText/FontMetrics"
+      "area": "CoreText/FontMetrics",
+      "compileProbe": "CoreText/FontMetrics/compile_conformances_CTFontOrientation"
     },
     {
       "name": "CTFontOrientation:Sendable",
@@ -2313,7 +2347,8 @@
       "availability": {},
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/coretext/ctfontorientation",
-      "area": "CoreText/FontMetrics"
+      "area": "CoreText/FontMetrics",
+      "compileProbe": "CoreText/FontMetrics/compile_conformances_CTFontOrientation"
     },
     {
       "name": "CTFontOrientation.default",
@@ -2322,7 +2357,8 @@
       "availability": {},
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/coretext/ctfontorientation/default",
-      "area": "CoreText/FontMetrics"
+      "area": "CoreText/FontMetrics",
+      "compileProbe": "CoreText/FontMetrics/compile_CTFontOrientation_cases"
     },
     {
       "name": "CTFontOrientation.horizontal",
@@ -2331,7 +2367,8 @@
       "availability": {},
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/coretext/ctfontorientation/horizontal",
-      "area": "CoreText/FontMetrics"
+      "area": "CoreText/FontMetrics",
+      "compileProbe": "CoreText/FontMetrics/compile_CTFontOrientation_cases"
     },
     {
       "name": "CTFontOrientation.vertical",
@@ -2340,7 +2377,8 @@
       "availability": {},
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/coretext/ctfontorientation/vertical",
-      "area": "CoreText/FontMetrics"
+      "area": "CoreText/FontMetrics",
+      "compileProbe": "CoreText/FontMetrics/compile_CTFontOrientation_cases"
     },
     {
       "name": "CTFontOrientation.kCTFontDefaultOrientation",
@@ -2362,7 +2400,8 @@
         "macCatalyst": "13.1",
         "macOS": "10.11",
         "visionOS": "1.0"
-      }
+      },
+      "compileProbe": "CoreText/FontMetrics/compile_CTFontOrientation_deprecated_constants"
     },
     {
       "name": "CTFontOrientation.kCTFontHorizontalOrientation",
@@ -2384,7 +2423,8 @@
         "macCatalyst": "13.1",
         "macOS": "10.11",
         "visionOS": "1.0"
-      }
+      },
+      "compileProbe": "CoreText/FontMetrics/compile_CTFontOrientation_deprecated_constants"
     },
     {
       "name": "CTFontOrientation.kCTFontVerticalOrientation",
@@ -2406,7 +2446,8 @@
         "macCatalyst": "13.1",
         "macOS": "10.11",
         "visionOS": "1.0"
-      }
+      },
+      "compileProbe": "CoreText/FontMetrics/compile_CTFontOrientation_deprecated_constants"
     },
     {
       "name": "CTFontOrientation.init(rawValue:)",
@@ -2415,7 +2456,8 @@
       "availability": {},
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/coretext/ctfontorientation/init(rawvalue:)",
-      "area": "CoreText/FontMetrics"
+      "area": "CoreText/FontMetrics",
+      "compileProbe": "CoreText/FontMetrics/compile_CTFontOrientation_raw_value"
     },
     {
       "name": "CTFontOrientation.rawValue",
@@ -2425,7 +2467,8 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swift/rawrepresentable/rawvalue-swift.property",
       "area": "CoreText/FontMetrics",
-      "requirementOf": "RawRepresentable"
+      "requirementOf": "RawRepresentable",
+      "compileProbe": "CoreText/FontMetrics/compile_CTFontOrientation_raw_value"
     },
     {
       "name": "CTFontDescriptor",
@@ -2434,7 +2477,8 @@
       "availability": {},
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/coretext/ctfontdescriptor",
-      "area": "CoreText/FontMetrics"
+      "area": "CoreText/FontMetrics",
+      "compileProbe": "CoreText/FontMetrics/compile_type_CTFontDescriptor"
     },
     {
       "name": "UniChar",
@@ -2443,7 +2487,8 @@
       "availability": {},
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/kernel/unichar",
-      "area": "CoreText/FontMetrics"
+      "area": "CoreText/FontMetrics",
+      "compileProbe": "CoreText/FontMetrics/compile_type_UniChar"
     }
   ]
 }
