@@ -368,9 +368,135 @@
       "key": "mixed.much.ink",
       "kind": "geometry",
       "value": [0.878906, -2.382813, 257.919922, 19.482422]
+    },
+    {
+      "key": "squeeze1.asked",
+      "kind": "geometry",
+      "value": 119.0
+    },
+    {
+      "key": "squeeze1.isNil",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "squeeze1.sameObject",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "squeeze1.equal",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "squeeze1.metrics",
+      "kind": "geometry",
+      "value": [119.0, 17.597656, 2.402344, 0.0, 0.0]
+    },
+    {
+      "key": "squeeze1.range",
+      "kind": "value",
+      "value": [0, 6]
+    },
+    {
+      "key": "squeeze1.glyphs",
+      "kind": "value",
+      "value": 6
+    },
+    {
+      "key": "squeeze1.carets",
+      "kind": "value",
+      "value": [
+        [0, 1],
+        [0, 0],
+        [1, 1],
+        [1, 0],
+        [2, 1],
+        [2, 0],
+        [3, 1],
+        [3, 0],
+        [4, 1],
+        [4, 0],
+        [5, 1],
+        [5, 0]
+      ]
+    },
+    {
+      "key": "squeeze1.caretOffsets",
+      "kind": "geometry",
+      "value": [0.0, 20.0, 20.0, 40.0, 40.0, 59.75, 59.75, 79.25, 79.25, 99.0, 99.0, 119.0]
+    },
+    {
+      "key": "squeeze1.ink",
+      "kind": "geometry",
+      "value": [2.675781, -1.904297, 115.826172, 19.003906]
+    },
+    {
+      "key": "squeeze3.asked",
+      "kind": "geometry",
+      "value": 117.0
+    },
+    {
+      "key": "squeeze3.isNil",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "squeeze3.sameObject",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "squeeze3.equal",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "squeeze3.metrics",
+      "kind": "geometry",
+      "value": [117.0, 17.597656, 2.402344, 0.0, 0.0]
+    },
+    {
+      "key": "squeeze3.range",
+      "kind": "value",
+      "value": [0, 6]
+    },
+    {
+      "key": "squeeze3.glyphs",
+      "kind": "value",
+      "value": 6
+    },
+    {
+      "key": "squeeze3.carets",
+      "kind": "value",
+      "value": [
+        [0, 1],
+        [0, 0],
+        [1, 1],
+        [1, 0],
+        [2, 1],
+        [2, 0],
+        [3, 1],
+        [3, 0],
+        [4, 1],
+        [4, 0],
+        [5, 1],
+        [5, 0]
+      ]
+    },
+    {
+      "key": "squeeze3.caretOffsets",
+      "kind": "geometry",
+      "value": [0.0, 20.0, 20.0, 40.0, 40.0, 59.25, 59.25, 77.75, 77.75, 97.0, 97.0, 117.0]
+    },
+    {
+      "key": "squeeze3.ink",
+      "kind": "geometry",
+      "value": [2.675781, -1.904297, 113.826172, 19.003906]
     }
   ],
   "schema": 1,
   "screenshots": [],
-  "source_sha256": "aa70f400ded0e15cd489425e2e37ed5b76306182d75cd5adfc8c6f477c64ad9e"
+  "source_sha256": "810107de693fdfbe0f239bed713cc7f9db82c69ff754be0ae4d629b500795e97"
 }

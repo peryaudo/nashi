@@ -1067,9 +1067,182 @@
       "key": "paired3.above.ink",
       "kind": "geometry",
       "value": [0.03125, 0.0, 42.25, 11.007813]
+    },
+    {
+      "key": "noToken.start2.asked",
+      "kind": "geometry",
+      "value": 20.16625
+    },
+    {
+      "key": "noToken.start2.isNil",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "noToken.start2.sameObject",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "noToken.start2.equal",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "noToken.start2.metrics",
+      "kind": "geometry",
+      "value": [20.15625, 14.484375, 3.390625, 0.523438, 0.0]
+    },
+    {
+      "key": "noToken.start2.range",
+      "kind": "value",
+      "value": [0, 8]
+    },
+    {
+      "key": "noToken.start2.glyphs",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "noToken.start2.carets",
+      "kind": "value",
+      "value": [
+        [6, 1],
+        [6, 0],
+        [7, 1],
+        [7, 0]
+      ]
+    },
+    {
+      "key": "noToken.start2.caretOffsets",
+      "kind": "geometry",
+      "value": [0.0, 4.742188, 4.742188, 20.15625]
+    },
+    {
+      "key": "noToken.start2.ink",
+      "kind": "geometry",
+      "value": [0.03125, 0.0, 20.054688, 11.007813]
+    },
+    {
+      "key": "noToken.start3.asked",
+      "kind": "geometry",
+      "value": 29.650625
+    },
+    {
+      "key": "noToken.start3.isNil",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "noToken.start3.sameObject",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "noToken.start3.equal",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "noToken.start3.metrics",
+      "kind": "geometry",
+      "value": [29.640625, 14.484375, 3.390625, 0.523438, 0.0]
+    },
+    {
+      "key": "noToken.start3.range",
+      "kind": "value",
+      "value": [0, 8]
+    },
+    {
+      "key": "noToken.start3.glyphs",
+      "kind": "value",
+      "value": 3
+    },
+    {
+      "key": "noToken.start3.carets",
+      "kind": "value",
+      "value": [
+        [5, 1],
+        [5, 0],
+        [6, 1],
+        [6, 0],
+        [7, 1],
+        [7, 0]
+      ]
+    },
+    {
+      "key": "noToken.start3.caretOffsets",
+      "kind": "geometry",
+      "value": [0.0, 3.161458, 3.161458, 6.322917, 6.322917, 29.640625]
+    },
+    {
+      "key": "noToken.start3.ink",
+      "kind": "geometry",
+      "value": [0.070313, 0.0, 29.5, 11.007813]
+    },
+    {
+      "key": "noToken.start5.asked",
+      "kind": "geometry",
+      "value": 48.619375
+    },
+    {
+      "key": "noToken.start5.isNil",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "noToken.start5.sameObject",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "noToken.start5.equal",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "noToken.start5.metrics",
+      "kind": "geometry",
+      "value": [48.609375, 14.484375, 3.390625, 0.523438, 0.0]
+    },
+    {
+      "key": "noToken.start5.range",
+      "kind": "value",
+      "value": [0, 8]
+    },
+    {
+      "key": "noToken.start5.glyphs",
+      "kind": "value",
+      "value": 5
+    },
+    {
+      "key": "noToken.start5.carets",
+      "kind": "value",
+      "value": [
+        [3, 1],
+        [3, 0],
+        [4, 1],
+        [4, 0],
+        [5, 1],
+        [5, 0],
+        [6, 1],
+        [6, 0],
+        [7, 1],
+        [7, 0]
+      ]
+    },
+    {
+      "key": "noToken.start5.caretOffsets",
+      "kind": "geometry",
+      "value": [0.0, 1.896875, 1.896875, 3.79375, 3.79375, 5.690625, 5.690625, 7.5875, 7.5875, 48.609375]
+    },
+    {
+      "key": "noToken.start5.ink",
+      "kind": "geometry",
+      "value": [0.070313, 0.0, 48.46875, 11.007813]
     }
   ],
   "schema": 1,
   "screenshots": [],
-  "source_sha256": "88e4a65dabc5a6110af7c6c78e0f211994f49c3e7198ffcdaadb6884ab21f8cd"
+  "source_sha256": "096c86722000139fc3573b74737d39bfff9b1d85eec723d642a5e695e620421f"
 }

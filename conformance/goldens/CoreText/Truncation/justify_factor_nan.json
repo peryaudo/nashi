@@ -65,9 +65,68 @@
       "key": "nan.ink",
       "kind": "geometry",
       "value": [1.103516, -0.839844, 24.023438, 15.761719]
+    },
+    {
+      "key": "word.asked",
+      "kind": "geometry",
+      "value": 120.0
+    },
+    {
+      "key": "word.isNil",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "word.sameObject",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "word.equal",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "word.metrics",
+      "kind": "value",
+      "value": ["nan", "17.59765625", "2.40234375", "0.0", "0.0"]
+    },
+    {
+      "key": "word.range",
+      "kind": "value",
+      "value": [0, 4]
+    },
+    {
+      "key": "word.glyphs",
+      "kind": "value",
+      "value": 4
+    },
+    {
+      "key": "word.carets",
+      "kind": "value",
+      "value": [
+        [0, 1],
+        [0, 0],
+        [1, 1],
+        [1, 0],
+        [2, 1],
+        [2, 0],
+        [3, 1],
+        [3, 0]
+      ]
+    },
+    {
+      "key": "word.caretOffsets",
+      "kind": "value",
+      "value": ["0.0", "nan", "nan", "nan", "nan", "nan", "nan", "nan"]
+    },
+    {
+      "key": "word.ink",
+      "kind": "geometry",
+      "value": [0.878906, -0.839844, 8.134766, 17.441406]
     }
   ],
   "schema": 1,
   "screenshots": [],
-  "source_sha256": "3a81682053af478065d13d1384fd5a72eca6a6e97ed9d54f28162416b9a98c56"
+  "source_sha256": "50bcf1cd6a8cd750fc69d460a479186ee667d0f431009e11aaa3ec94aba7c965"
 }
