@@ -200,17 +200,18 @@ Traits
 
 Font data
 - U22. The counts are those of `maxp` (`glyph_counts_of_test_faces`).
-- U23. The set holds what the `cmap` maps, its variation selectors, tab, the line breaks and the separators, and
-  U+2011 where U+2010 is mapped. The oracle's sets also hold U+A789 for `BIZUDGothic`, and U+2060 and U+FEFF for
-  `LiberationSans`, none of them mapped; what adds them is not established (`character_set_of_japanese`,
-  `character_set_of_liberation`, `character_set_against_glyph_lookup`).
+- U23. The set holds what the `cmap` maps, its variation selectors, tab, the line breaks and the separators; U+2010
+  and U+2011, also with U+2010 unmapped; U+A789 where U+003A is mapped; and U+2060 and U+FEFF where the zero-width
+  characters are mapped (`character_set_of_japanese`, `character_set_of_liberation`,
+  `character_set_against_glyph_lookup`). Nashi ties the hyphens to U+002D and the last two to U+200B.
 - U24. The tables are the file's bytes; a table the font lacks and tag 0 give nil (`table_bytes_of_common_tags`,
   `table_cmap_and_absent_tags`).
 
 ## Unspecified: confirm with a probe
 
 - The languages and features of a face.
-- What adds U+A789, U+2060 and U+FEFF to a face's character set.
+- Whether the hyphens need U+002D, and which of U+200B to U+200F brings U+2060 and U+FEFF: the probes remove the
+  five together and never U+002D. Also glyph lookup of these unmapped members, which Nashi leaves unmapped.
 - Other metrics, glyph rectangles, a matrix and text layout of a vertically oriented font: Nashi traps.
 - The weight trait of weight classes but 400 and 700, the width trait of width classes but 5, slant of a slanted face.
 - Full or family names under the name attribute, traits in matching beside a name, a style or traits that no face of

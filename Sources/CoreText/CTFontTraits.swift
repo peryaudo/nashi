@@ -68,8 +68,11 @@ extension FontFace {
         }
         var others = variationSelectors
         if nominalGlyph(0x20) != nil { others += spaceGlyphScalars }
-        // The non-breaking hyphen is served by the hyphen's glyph (U23).
-        if nominalGlyph(0x2010) != nil { others.append(0x2011) }
+        // Unmapped characters the set holds beside a mapped relative (U23).
+        for (mapped, added) in [(0x2D, [0x2010, 0x2011]), (0x3A, [0xA789]), (0x200B, [0x2060, 0xFEFF])] as [(UInt32, [UInt32])]
+        where nominalGlyph(mapped) != nil {
+            others += added
+        }
         for scalar in others {
             set.addCharacters(in: NSRange(location: Int(scalar), length: 1))
         }
