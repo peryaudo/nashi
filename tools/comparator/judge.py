@@ -544,7 +544,7 @@ def document_of(probe_id, suffix=".json"):
 
 
 def usable_golden(root, kind, probe_id):
-    """(the golden, the hash of the probe source, None), or (None, None, (result, details)) when
+    """(the golden, the bytes of the probe source, None), or (None, None, (result, details)) when
     the probe has no golden to be judged by: NO_GOLDEN when there is none or it is of another
     version of the source, FAIL when the golden or the source is unreadable or malformed."""
     golden, unreadable = load_document(root, GOLDEN_DIRS[kind], document_of(probe_id), "golden", secret=kind == HOLDOUT)
@@ -568,7 +568,7 @@ def usable_golden(root, kind, probe_id):
         compare.golden_records(golden)
     except compare.Malformed as error:
         return None, None, (FAIL, ["malformed %s" % error])
-    return golden, source_hash, None
+    return golden, source, None
 
 
 def judge_probe(root, kind, probe_id, quarantine, results_dir):
@@ -593,7 +593,7 @@ def examine(root, kind, probe_id, quarantine, results_dir):
     quarantined probe."""
     if probe_id in quarantine:
         return QUARANTINED, [], False
-    golden, source_hash, refused = usable_golden(root, kind, probe_id)
+    golden, source, refused = usable_golden(root, kind, probe_id)
     if refused:
         # A missing golden cannot decide conformance, but a current public build error
         # still explains why the probe could not run.
@@ -607,6 +607,7 @@ def examine(root, kind, probe_id, quarantine, results_dir):
                 if source is not None and not check_document(actual, probe_id, hashlib.sha256(source).hexdigest(), "Linux result"):
                     return refused[0], refused[1] + [build_error_detail(actual)], False
         return refused + (False,)
+    source_hash = hashlib.sha256(source).hexdigest()
     actual, unreadable = load_document(results_dir, (), RESULT_DIRS[kind] + document_of(probe_id), "Linux result", secret=kind == HOLDOUT)
     if unreadable:
         return FAIL, [unreadable], False
@@ -625,7 +626,8 @@ def examine(root, kind, probe_id, quarantine, results_dir):
         return FAIL, [build_error_detail(actual)], isinstance(detail, str) and bool(detail)
     if status != "ok":
         return FAIL, ["the probe did not finish on Linux: status %s %s" % (compare.show(status), compare.show(actual.get("detail", "")))], True
-    differences = compare.compare_documents(golden, actual, system_font=probe_id.split("/")[1] == "SystemFont")
+    differences = compare.compare_documents(golden, actual, system_font=probe_id.split("/")[1] == "SystemFont",
+                                            jpeg=compare.jpeg_fields(probe_id, source))
     return (FAIL, differences, True) if differences else (PASS, [], True)
 
 

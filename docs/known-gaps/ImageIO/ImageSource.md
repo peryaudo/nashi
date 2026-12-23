@@ -121,10 +121,36 @@ an image comes back.
   (https://developer.apple.com/documentation/corefoundation) have no entries. Option values can be
   written as Swift `Bool` and `Int` in a dictionary cast to `CFDictionary`.
 
+## JPEG reduced beyond rounding
+
+The comparator allows 2 steps of 255 on pixels decoded from a JPEG (ADR-0303, ADR-0304;
+`tools/comparator/README.md`, "Pixels of a JPEG"). With libjpeg-turbo alone, without the
+target's own inverse transform and color conversion, the public probes below differ by more
+at a reduced scale. All pass with the target's present arithmetic, so each would fail when
+that arithmetic is removed (`ImageIO/LibraryJPEG`). Measured 2026-12-22. Only
+`subsample_jpeg_odd_8` also passed under the exact comparison.
+
+| Probe | Records | Values beyond 2 | Largest difference |
+| --- | --- | --- | --- |
+| `subsample_jpeg_alternating_even_rows`, passes today | `factor_2_rows`, `factor_3_rows` | 432 of 768 each | 14 |
+| | `factor_4_rows` | 96 of 192 | 4 |
+| `subsample_jpeg_alternating_odd_rows`, passes today | `factor_2_rows`, `factor_3_rows` | 432 of 768 each | 14 |
+| | `factor_4_rows` | 96 of 192 | 4 |
+| `subsample_jpeg_gradient_even_rows`, passes today | `factor_2_rows`, `factor_3_rows` | 8 of 768 each | 3 |
+| | `factor_4_rows` | 90 of 192 | 4 |
+| `subsample_jpeg_gradient_odd_rows`, passes today | `factor_2_rows`, `factor_3_rows` | 4 of 768 each | 3 |
+| | `factor_4_rows` | 61 of 192 | 5 |
+| `subsample_jpeg_impulse_even_rows`, passes today | `factor_2_rows`, `factor_3_rows` | 24 of 768 each | 21 |
+| | `factor_4_rows` | 12 of 192 | 7 |
+| `subsample_jpeg_impulse_odd_rows`, passes today | `factor_2_rows`, `factor_3_rows` | 24 of 768 each | 21 |
+| | `factor_4_rows` | 12 of 192 | 7 |
+| `subsample_jpeg_odd_4`, passes today | `image_provider`, `image_drawn` | 4 of 16 each | 8 |
+| `subsample_jpeg_odd_8`, passes today | `image_provider`, `image_drawn` | 2 of 16 each | 4 |
+
 ## Decode remainder verdicts (2026-12-22)
 
-The target build passed with zero errors and warnings. The twenty public
-probes below were run one at a time and all remain failing with their goldens.
+The target build passed with zero errors and warnings. The nine public
+probes below remain failing with their goldens.
 Rows and bytes are zero-based and omit stride padding. The letters refer to
 the list under the table. The memo's Not probed section says what the records
 show so far.
@@ -135,17 +161,6 @@ show so far.
 | `decode_jpeg_cmyk` | `image_drawn`, first sample | (0.733333, 0.27451, 0.282353, 1) | trap in `CGContext.draw(_:in:byTiling:)` | B and C |
 | `jpeg_cmyk_conversion_ramps` | `rgb_0` | (1, 0.998662, 0.996269, 1) | trap in `CGColor.converted(to:intent:options:)` | B |
 | `jpeg_cmyk_drawn_ramps` | `drawn`, first pixel | (255, 255, 254, 255) | trap in `CGContext.draw(_:in:byTiling:)` | B and C |
-| `jpeg_gray_ac_half_dc` | row 0, byte 59 | 122 | 121 | D |
-| `jpeg_gray_ac_large` | row 0, byte 8 | 106 | 105 | D |
-| `jpeg_gray_ac_negative` | row 0, byte 38 | 130 | 129 | D |
-| `jpeg_gray_ac_positive` | row 0, byte 33 | 130 | 129 | D |
-| `subsample_jpeg_alternating_even_rows` | factor 2, row 0, byte 8 | 124 | 123 | E |
-| `subsample_jpeg_alternating_odd_rows` | factor 2, row 0, byte 8 | 124 | 123 | E |
-| `subsample_jpeg_gradient_even_rows` | factor 1, row 2, byte 32 | 65 | 66 | D, then E |
-| `subsample_jpeg_gradient_odd_rows` | factor 1, row 0, byte 12 | 23 | 22 | D, then E |
-| `subsample_jpeg_impulse_even_rows` | factor 1, row 1, byte 20 | 1 | 0 | D, then E |
-| `subsample_jpeg_impulse_odd_rows` | factor 1, row 1, byte 20 | 1 | 0 | D, then E |
-| `subsample_jpeg_odd_4` | `image_provider`, sample 0, red | 207 | 206 | E |
 | `subsample_png_alternating_even_rows` | factor 16, row 0, byte 0 | 130 | 128 | F |
 | `subsample_png_alternating_odd_rows` | factor 2, row 9, byte 1 | 127 | 128 | F |
 | `subsample_png_gradient_even_rows` | factor 2, row 2, byte 42 | 118 | 117 | F |
@@ -162,11 +177,6 @@ show so far.
   Apple asset (PROMPT.md §2.1.8), so no recording of that kind is asked for.
 - C, the quantization of CMYK drawing: constant CMYK blocks whose converted
   components lie on either side of byte boundaries, converted and drawn.
-- D, the full-scale inverse transform: grayscale blocks with one coefficient at
-  many magnitudes and with two coefficients, including samples near 0 and 255.
-- E, the scaled JPEG inverse transform: the D blocks in grayscale at factors 2,
-  4 and 8, at even and odd dimensions, then the same blocks in one color
-  component at a time.
 - F, the PNG reduction filter: single impulses of several amplitudes at every
   position modulo the factor, edges included, in rows and in columns, at factors
   2 to 16, with widths and heights of mixed parity to separate the pass order.

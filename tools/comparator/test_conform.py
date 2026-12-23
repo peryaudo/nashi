@@ -438,6 +438,21 @@ class FiveResults(Case):
         self.assertEqual(set(self.tree.results_by_id().values()), {"FAIL"})
 
 
+class JpegPixels(Case):
+    def judged(self, probe_id, kind, source, actual):
+        self.tree.write(self.tree.source(probe_id, kind), source)
+        for path, value in ((self.tree.golden_path(probe_id, kind), 100), (self.tree.result_path(probe_id, kind), actual)):
+            self.tree.document(path, probe_id, kind, records=[{"key": "image_provider", "value": [value]}])
+        return judge.judge_probe(self.tree.root, kind, probe_id, set(), self.tree.results)[0]
+
+    def test_public_and_holdout_probes_are_judged_by_their_source_alike(self):
+        for kind in (PUBLIC, HOLDOUT):
+            jpeg, png = 'let d = "/9j/4AAQ"\n', 'let d = "iVBORw0KGgo"\n'
+            self.assertEqual(self.judged("M/A/p", kind, jpeg, 102), "PASS")
+            self.assertEqual(self.judged("M/A/p", kind, jpeg, 103), "FAIL")
+            self.assertEqual(self.judged("M/A/p", kind, png, 101), "FAIL")
+
+
 class Discovery(Case):
     def test_only_swift_files_are_probes_and_ids_come_from_paths(self):
         self.tree.probe("M/A/p")

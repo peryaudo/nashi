@@ -984,5 +984,124 @@ class Duplicates(unittest.TestCase):
         self.assertEqual(compare.loads('{"a": {"b": 1}, "c": {"b": 1}}'), {"a": {"b": 1}, "c": {"b": 1}})
 
 
+class JpegRounding(Base):
+    """Pixels decoded from a JPEG may differ by 2 steps of 255 (ADR-0303, ADR-0304)."""
+
+    JPEG = b'let data = Data(base64Encoded: "/9j/4AAQSkZJRg")!'
+    LIST = b"let data = Data([\n    255,216,255,224, 0, 16])"
+    PNG = b'let data = Data(base64Encoded: "iVBORw0KGgoAAAANS")!'
+
+    def fields(self, source=JPEG, probe="ImageIO/ImageSource/p"):
+        return compare.jpeg_fields(probe, source)
+
+    def judged(self, golden, actual, key="image_provider", kind=None, **options):
+        return compare.compare_documents(doc(rec(key, golden, kind)), doc(rec(key, actual, kind)),
+                                         jpeg=self.fields(**options))
+
+    def passes(self, *args, **options):
+        self.assertEqual(self.judged(*args, **options), [])
+
+    def fails(self, *args, **options):
+        self.assertTrue(self.judged(*args, **options), "the documents were judged equal")
+
+    def test_bytes_pass_at_two_steps_and_fail_at_three(self):
+        for actual in (98, 99, 100, 101, 102):
+            self.passes([[100]], [[actual]])
+        self.fails([[100]], [[97]])
+        self.fails([[100]], [[103]])
+
+    def test_components_pass_at_two_steps_and_fail_at_three(self):
+        for kind in (None, "sample", "color"):
+            self.passes([0.0], [2 / 255 - 1e-9], kind=kind)
+            self.fails([0.0], [3 / 255], kind=kind)
+            self.fails([1.0], [1 - 3 / 255], kind=kind)
+
+    def test_every_listed_key_counts(self):
+        for key in ("image_drawn", "thumbnail_provider", "thumbnail_drawn", "partial_provider", "retained_drawn",
+                    "complete_provider", "frame_0_provider", "frame_12_drawn", "image_rows", "rows", "factor_16_rows"):
+            self.passes([10], [12], key=key)
+            self.fails([10], [13], key=key)
+
+    def test_a_field_outside_the_list_is_exact(self):
+        for key in ("image_layout", "count", "size", "rows_count", "image_provider_size", "input_frame_0_provider", "pixels"):
+            self.fails([100], [101], key=key)
+
+    def test_a_record_of_another_key_beside_a_pixel_record_is_exact(self):
+        golden = doc(rec("image_provider", [100]), rec("image_layout", [4, 2, 8, 32, 16, 5, 5]))
+        for index in range(7):
+            layout = [4, 2, 8, 32, 16, 5, 5]
+            layout[index] += 1
+            differences = compare.compare_documents(golden, doc(rec("image_provider", [101]), rec("image_layout", layout)),
+                                                    jpeg=self.fields())
+            self.assertEqual(len(differences), 1, differences)
+            self.assertIn('"image_layout".value[%d]' % index, differences[0])
+
+    def test_orientation_and_color_space_are_exact(self):
+        self.fails(1, 2, key="orientation")
+        self.fails("kCGColorSpaceSRGB", "kCGColorSpaceDisplayP3", key="image_space")
+        self.fails("kCGColorSpaceSRGB", "kCGColorSpaceDisplayP3")
+
+    def test_a_wrong_color_fails(self):
+        self.fails([[210, 60, 20, 255]], [[20, 60, 210, 255]])
+        self.fails([[0.8, 0.2, 0.1, 1.0]], [[0.1, 0.2, 0.8, 1.0]], kind="sample")
+
+    def test_a_picture_shifted_by_one_pixel_fails(self):
+        row = [20, 20, 20, 255, 20, 20, 20, 255, 230, 230, 230, 255, 230, 230, 230, 255]
+        self.fails([row], [row[4:] + row[-4:]], key="rows")
+        self.fails([row], [row[:4] + row[:-4]], key="rows")
+
+    def test_a_wrong_alpha_byte_and_another_size_fail(self):
+        self.fails([[10, 20, 30, 255]], [[10, 20, 30, 0]])
+        self.fails([[10, 20, 30]], [[10, 20, 30, 255]])
+        self.fails([[1, 2], [3, 4]], [[1, 2]], key="rows")
+
+    def test_only_bytes_and_numbers_of_the_same_type_are_loosened(self):
+        self.fails([256], [257])
+        self.fails([-1], [0])
+        self.fails([255], [256])
+        self.fails([1], [1.5])
+        self.fails([1], [True])
+        self.fails([True], [False])
+        self.fails(["100"], ["101"])
+
+    def test_the_envelope_is_exact(self):
+        golden, actual = doc(rec("rows", [1], extra=1)), doc(rec("rows", [1], extra=2))
+        self.assertTrue(compare.compare_documents(golden, actual, jpeg=self.fields()))
+
+    def test_other_kinds_keep_their_rules(self):
+        self.fails([1.0], [1.5], kind="geometry")
+        view = {"class": "UIView", "alpha": 1.0}
+        self.fails(view, {"class": "UIView", "alpha": 0.999}, kind="snapshot")
+
+    def test_a_png_is_exact(self):
+        self.fails([100], [101], source=self.PNG)
+
+    def test_a_source_with_two_formats_has_no_field(self):
+        for other in (self.PNG, b'"R0lGODlh"', b'"UklGRiQ"', b'"SUkqAAgA"', b'"TU0AKgAA"',
+                      b"[137, 80, 78, 71]", b"[71,73,70,56]", b"[82,73,70,70]",
+                      b"[0x89, 0x50, 0x4E, 0x47]", b"let i = CGImage(width: 4, height: 2)"):
+            self.fails([100], [101], source=self.JPEG + b"\n" + other)
+
+    def test_a_source_without_a_picture_has_no_field(self):
+        for source in (b"", b'CGImageDestinationCreateWithData(d, "public.jpeg" as CFString, 1, nil)',
+                       b"[1255, 216, 255]", b"[255, 216, 2550]"):
+            self.fails([100], [101], source=source)
+
+    def test_a_jpeg_spelled_as_bytes_counts(self):
+        self.passes([100], [102], source=self.LIST)
+        self.passes([100], [102], source=b"[0xFF, 0xd8, 0xff, 0xe0]")
+
+    def test_a_transcode_counts_its_frames_only(self):
+        probe = "ImageIO/ImageDestination/jpeg_to_png_nil"
+        self.passes([100], [102], key="frame_0_provider", source=b"", probe=probe)
+        self.fails([100], [103], key="frame_0_provider", source=b"", probe=probe)
+        self.fails([100], [101], key="image_provider", source=b"", probe=probe)
+        for other in ("ImageIO/ImageDestination/png_to_png_nil", "ImageIO/ImageSource/jpeg_to_png_nil"):
+            self.fails([100], [101], key="frame_0_provider", source=b"", probe=other)
+
+    def test_without_the_probe_nothing_is_loosened(self):
+        self.differ(doc(rec("image_provider", [100])), doc(rec("image_provider", [101])))
+
+
 if __name__ == "__main__":
     unittest.main()

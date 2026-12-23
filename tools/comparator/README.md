@@ -193,6 +193,8 @@ and a missing kind is `value`. Nothing is inferred from key names outside a snap
 | `geometry` | any JSON | Every number within one pixel, 1/scale pt |
 | `color` | any JSON, components in 0...1 | Every number within 1/255 |
 | `sample` | any JSON, components in 0...1 | Every number within 2/255 |
+
+Records that hold pixels decoded from a JPEG have one tolerance of their own (below).
 | `text` | object with `"lines"` | See below |
 | `snapshot` | a node or an array of nodes | See below |
 
@@ -203,6 +205,53 @@ only be too strict.
 The limits are those of the §7.3 table exactly (1/3, 1/255, 2/255 as fractions, not rounded). Recorded
 values are rounded to 6 decimal places (§7.1), and the limits are not widened for that: two recorded
 values pass only if their own difference is within the limit.
+
+### Pixels of a JPEG
+
+Decoders round differently, so a field that holds pixels decoded from a JPEG may differ by 2 steps
+of a byte: a whole number in 0...255 by 2, any other number by 2/255 (PROMPT.md §7.3, ADR-0303,
+ADR-0304). 2 steps and 2/255 pass; 3 fail. It applies to every number of the `value`, `color` and
+`sample` records below and to nothing else: not to their envelope, to other records of the same
+probe, or to strings, booleans, shapes and lengths. So a size, stride, alpha kind, orientation or
+color space recorded in a field of its own stays exact.
+
+Which records count is decided from the probe's id and source, the same way for public and holdout
+probes (`compare.jpeg_fields`):
+
+| Probe | Record keys |
+|---|---|
+| The source spells a JPEG's first bytes (`"/9j/…`, or a list `255, 216, 255` in decimal or hex), no other format's (a PNG, GIF, WebP or TIFF string, a PNG, GIF or WebP list) and builds no picture with `CGImage(width:` | `{image,thumbnail,partial,retained,complete}_{provider,drawn}`, `frame_<n>_{provider,drawn}`, `image_rows`, `rows`, `factor_<n>_rows` |
+| `ImageIO/ImageDestination/jpeg_to_png_…`, which encodes its own JPEG and records it written as a PNG | `frame_<n>_{provider,drawn}` |
+
+A probe that carries pictures of two formats has no such field: its records do not say which picture
+they come from. A probe that records JPEG pixels under another key is compared exactly until the
+key is added here.
+
+#### The measurement
+
+2026-12-22, on x86_64 with the target toolchain's libjpeg-turbo and its default inverse transform
+and chroma upsampling, asked for gray, CMYK or RGBA samples, in a build that did not land: without
+`nashi_jpeg_dct`, `nashi_jpeg_block`, `nashi_jpeg_basis` and `nashi_jpeg_channel` of
+`Sources/ImageIO/Codecs/shim.h`. Counted are the public goldens' numbers in the records above, CMYK
+probes apart, by their difference from the goldens in steps of 1/255. Full size is factor 1 or no
+factor (thumbnails included); reduced is a subsample factor of 2 or more.
+
+| Difference | Full size, bytes | Full size, components | Reduced, bytes | Reduced, components |
+|---|---|---|---|---|
+| 0 | 41069 | 848 | 6284 | 108 |
+| 1 | 2732 | 120 | 1832 | 12 |
+| 2 | 131 | 0 | 735 | 2 |
+| 3 | 0 | 0 | 728 | 2 |
+| 4 | 0 | 0 | 355 | 1 |
+| 5 | 0 | 0 | 296 | 1 |
+| 6 | 0 | 0 | 97 | 1 |
+| 7 | 0 | 0 | 120 | 0 |
+| 8 | 0 | 0 | 193 | 1 |
+| 10 | 0 | 0 | 204 | 0 |
+| 11 to 21 | 0 | 0 | 228 | 0 |
+
+The tolerance is the largest difference at full size. The reduced cases beyond it are more than
+rounding and are named in `docs/known-gaps/ImageIO/ImageSource.md`.
 
 ### Text measurement
 

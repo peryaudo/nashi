@@ -6,11 +6,12 @@ of human-readable differences; an empty list means the two documents agree under
 
 Numbers are compared as exact decimals against the limits of the §7.3 table as they stand; no
 limit is widened for the 6-decimal rounding of recorded values (§7.1). An integer matches only the
-same integer in probe documents, so a tolerance never reaches a count or an index. App scenario
-label coordinates are the exception described in ADR-0275.
+same integer in probe documents, so a tolerance never reaches a count or an index; the exceptions are
+the pixel bytes of a JPEG (`jpeg_fields`, ADR-0303) and app scenario label coordinates (ADR-0275).
 """
 import decimal
 import json
+import re
 from decimal import Context, Decimal
 
 FLOAT_TOLERANCE = Decimal("0.000001")
@@ -79,6 +80,41 @@ TEXT_SIZE = absolute(Decimal("0.5"))
 SYSTEM_FONT_SIZE = ("system-font-size",)
 APP_LABEL_FRAME = ("app-label-frame",)
 
+# The rounding of a JPEG decoder (§7.3, ADR-0303): 2 steps of a byte, 2/255 of a component.
+JPEG_STEPS = 2
+JPEG = absolute(CONTEXT.divide(Decimal(JPEG_STEPS), Decimal(255)))
+# Which record fields hold decoded pixels (tools/comparator/README.md, "Pixels of a JPEG").
+JPEG_PIXEL_KEY = re.compile(r"(?:image|thumbnail|partial|retained|complete)_(?:provider|drawn)"
+                            r"|frame_[0-9]+_(?:provider|drawn)|image_rows|rows|factor_[0-9]+_rows")
+# Probes that encode their own JPEG, so no literal shows it, and record it transcoded.
+JPEG_TRANSCODES = "ImageIO/ImageDestination/jpeg_to_png_"
+TRANSCODED_KEY = re.compile(r"frame_[0-9]+_(?:provider|drawn)")
+
+
+def byte_list(*signature):
+    spelled = (rb"(?:%d|0[xX]0*(?i:%X))" % (byte, byte) for byte in signature)
+    return rb"(?<![0-9A-Za-z_])" + rb"\s*,\s*".join(spelled) + rb"(?![0-9A-Za-z_])"
+
+
+# How a probe source spells the first bytes of a picture: a base64 string or a list of bytes.
+# A picture built from the probe's own pixels counts as one of another format.
+JPEG_DATA = re.compile(rb'"/9j/|' + byte_list(255, 216, 255))
+OTHER_PICTURE_DATA = re.compile(rb'"(?:iVBORw0KG|R0lGOD|UklGR|SUkqA|TU0AK)|\bCGImage\(\s*width:|'
+                                + b"|".join((byte_list(137, 80, 78), byte_list(71, 73, 70, 56), byte_list(82, 73, 70, 70))))
+
+
+def jpeg_fields(probe_id, source):
+    """The test of a record key for "holds pixels decoded from a JPEG" in this probe, whose
+    source is `source` (bytes). A source that also carries a picture of another format has no
+    such field, since its records do not say which picture they come from."""
+    if probe_id.startswith(JPEG_TRANSCODES):
+        pattern = TRANSCODED_KEY
+    elif JPEG_DATA.search(source) and not OTHER_PICTURE_DATA.search(source):
+        pattern = JPEG_PIXEL_KEY
+    else:
+        return lambda key: False
+    return lambda key: pattern.fullmatch(key) is not None
+
 
 def is_number(value):
     return type(value) in (int, Decimal)
@@ -88,6 +124,8 @@ def numbers_match(golden, actual, rule):
     if rule is APP_LABEL_FRAME:
         golden, actual = Decimal(golden), Decimal(actual)
         rule = SYSTEM_FONT_SIZE
+    if rule is JPEG and type(golden) is type(actual) is int and 0 <= golden <= 255 and 0 <= actual <= 255:
+        return abs(golden - actual) <= JPEG_STEPS
     if type(golden) is int or type(actual) is int:
         return type(golden) is type(actual) and golden == actual
     if not (golden.is_finite() and actual.is_finite()):
@@ -323,7 +361,7 @@ def golden_records(document):
     return records
 
 
-def compare_record(golden, actual, path, out, system_font):
+def compare_record(golden, actual, path, out, system_font, jpeg):
     kind = golden.get("kind", "value")
     if kind != actual.get("kind", "value"):
         out.append("%s: expected a %s record, got a %s record" % (path, kind, actual.get("kind", "value")))
@@ -331,7 +369,9 @@ def compare_record(golden, actual, path, out, system_font):
     envelope = [{k: v for k, v in record.items() if k not in ("value", "kind")} for record in (golden, actual)]
     walk(envelope[0], envelope[1], path, out)
     g, a, value_path = golden["value"], actual["value"], path + ".value"
-    if kind == "value":
+    if jpeg and kind in ("value", "color", "sample"):
+        walk(g, a, value_path, out, JPEG)
+    elif kind == "value":
         walk(g, a, value_path, out)
     elif kind == "color":
         walk(g, a, value_path, out, COLOR)
@@ -347,9 +387,10 @@ def compare_record(golden, actual, path, out, system_font):
             compare_snapshot(g, a, value_path, out, pixel)
 
 
-def compare_documents(golden, actual, system_font=False):
+def compare_documents(golden, actual, system_font=False, jpeg=None):
     """Differences between a golden and a result document; [] means PASS. `system_font` selects
-    the looser text-measurement rule for probes under <Module>/SystemFont/."""
+    the looser text-measurement rule for probes under <Module>/SystemFont/; `jpeg` is what
+    `jpeg_fields` gave for the probe, and without it no field has the JPEG tolerance."""
     out = []
     try:
         g_records, a_records = golden_records(golden), records_of(actual, "result")
@@ -357,7 +398,8 @@ def compare_documents(golden, actual, system_font=False):
             out.append("records: expected keys %s, got %s" % (show([r["key"] for r in g_records]), show([r["key"] for r in a_records])))
             return out
         for index, (g, a) in enumerate(zip(g_records, a_records)):
-            compare_record(g, a, "records[%d] %s" % (index, show(g["key"])), out, system_font)
+            compare_record(g, a, "records[%d] %s" % (index, show(g["key"])), out, system_font,
+                           jpeg is not None and jpeg(g["key"]))
     except Malformed as error:
         out.append("malformed %s" % error)
     except decimal.DecimalException as error:
