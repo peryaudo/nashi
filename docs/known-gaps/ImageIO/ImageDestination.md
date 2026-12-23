@@ -93,3 +93,4 @@ Each needs a changed or new probe and an oracle answer. The item's goal admits n
   `kCGImagePropertyAPNGLoopCount` given as 2.5, NaN and 1e30: the finalize result and the container's
   `LoopCount`. The target ignores a value that is not a whole number in `Int`'s range. A whole
   floating-point value is established by `png_animation_destination_delay`.
+- Review finding open, not verified against the oracle: `Sources/ImageIO/ImageDestination.swift`:184: CGImageDestinationAddImage with Boolean options given as the numbers 0 and 1 (kCGImageDestinationEmbedThumbnail, kCGImageDestinationOptimizeColorForSharing, kCGImagePropertyJFIFIsProgressive): whether the written file takes 1 as true.
