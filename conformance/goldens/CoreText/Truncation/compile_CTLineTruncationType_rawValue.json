@@ -1,0 +1,13 @@
+{
+  "probe": "CoreText/Truncation/compile_CTLineTruncationType_rawValue",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "81dac23215d4918f18d9d1ff0efae4bbfabb1e067a5b9092b8fa8ca5486571b2"
+}

@@ -1,0 +1,183 @@
+{
+  "probe": "CoreText/Truncation/justify_single_word",
+  "records": [
+    {
+      "key": "source.metrics",
+      "kind": "geometry",
+      "value": [64.890625, 14.484375, 3.390625, 0.523438, 0.0]
+    },
+    {
+      "key": "source.range",
+      "kind": "value",
+      "value": [0, 7]
+    },
+    {
+      "key": "source.glyphs",
+      "kind": "value",
+      "value": 7
+    },
+    {
+      "key": "source.carets",
+      "kind": "value",
+      "value": [
+        [0, 1],
+        [0, 0],
+        [1, 1],
+        [1, 0],
+        [2, 1],
+        [2, 0],
+        [3, 1],
+        [3, 0],
+        [4, 1],
+        [4, 0],
+        [5, 1],
+        [5, 0],
+        [6, 1],
+        [6, 0]
+      ]
+    },
+    {
+      "key": "source.caretOffsets",
+      "kind": "geometry",
+      "value": [0.0, 13.328125, 13.328125, 16.882813, 16.882813, 25.78125, 25.78125, 29.335938, 29.335938, 42.664063, 42.664063, 51.5625, 51.5625, 64.890625]
+    },
+    {
+      "key": "source.ink",
+      "kind": "geometry",
+      "value": [1.0625, -0.15625, 62.773438, 11.75]
+    },
+    {
+      "key": "little.asked",
+      "kind": "geometry",
+      "value": 67.890625
+    },
+    {
+      "key": "little.isNil",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "little.sameObject",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "little.equal",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "little.metrics",
+      "kind": "geometry",
+      "value": [67.890625, 14.484375, 3.390625, 0.523438, 0.0]
+    },
+    {
+      "key": "little.range",
+      "kind": "value",
+      "value": [0, 7]
+    },
+    {
+      "key": "little.glyphs",
+      "kind": "value",
+      "value": 7
+    },
+    {
+      "key": "little.carets",
+      "kind": "value",
+      "value": [
+        [0, 1],
+        [0, 0],
+        [1, 1],
+        [1, 0],
+        [2, 1],
+        [2, 0],
+        [3, 1],
+        [3, 0],
+        [4, 1],
+        [4, 0],
+        [5, 1],
+        [5, 0],
+        [6, 1],
+        [6, 0]
+      ]
+    },
+    {
+      "key": "little.caretOffsets",
+      "kind": "geometry",
+      "value": [0.0, 13.578125, 13.578125, 17.632813, 17.632813, 27.03125, 27.03125, 31.085938, 31.085938, 44.914063, 44.914063, 54.3125, 54.3125, 67.890625]
+    },
+    {
+      "key": "little.ink",
+      "kind": "geometry",
+      "value": [1.0625, -0.15625, 65.773438, 11.75]
+    },
+    {
+      "key": "much.asked",
+      "kind": "geometry",
+      "value": 194.671875
+    },
+    {
+      "key": "much.isNil",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "much.sameObject",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "much.equal",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "much.metrics",
+      "kind": "geometry",
+      "value": [194.671875, 14.484375, 3.390625, 0.523438, 0.0]
+    },
+    {
+      "key": "much.range",
+      "kind": "value",
+      "value": [0, 7]
+    },
+    {
+      "key": "much.glyphs",
+      "kind": "value",
+      "value": 7
+    },
+    {
+      "key": "much.carets",
+      "kind": "value",
+      "value": [
+        [0, 1],
+        [0, 0],
+        [1, 1],
+        [1, 0],
+        [2, 1],
+        [2, 0],
+        [3, 1],
+        [3, 0],
+        [4, 1],
+        [4, 0],
+        [5, 1],
+        [5, 0],
+        [6, 1],
+        [6, 0]
+      ]
+    },
+    {
+      "key": "much.caretOffsets",
+      "kind": "geometry",
+      "value": [0.0, 24.143229, 24.143229, 49.328125, 49.328125, 79.856771, 79.856771, 105.041667, 105.041667, 140.0, 140.0, 170.528646, 170.528646, 194.671875]
+    },
+    {
+      "key": "much.ink",
+      "kind": "geometry",
+      "value": [1.0625, -0.15625, 192.554688, 11.75]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ccb2d92961e5fd46e5b6bf34c2d565ae029a8c9da320b5ff9ce01bc56661ec30"
+}

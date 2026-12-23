@@ -1,0 +1,61 @@
+{
+  "probe": "CoreText/Truncation/justify_empty_line",
+  "records": [
+    {
+      "key": "positive.asked",
+      "kind": "geometry",
+      "value": 100.0
+    },
+    {
+      "key": "positive.isNil",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "positive.sameObject",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "positive.equal",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "positive.metrics",
+      "kind": "geometry",
+      "value": [0.0, 0.0, 0.0, 0.0, 0.0]
+    },
+    {
+      "key": "positive.range",
+      "kind": "value",
+      "value": [0, 0]
+    },
+    {
+      "key": "positive.glyphs",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "positive.carets",
+      "kind": "value",
+      "value": [
+        [0, 1],
+        [-1, 0]
+      ]
+    },
+    {
+      "key": "positive.caretOffsets",
+      "kind": "geometry",
+      "value": [0.0, 0.0]
+    },
+    {
+      "key": "positive.ink",
+      "kind": "geometry",
+      "value": [0.0, 0.0, 0.0, 0.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "6dd8be4c325995514e53c6b3cf5247ebdc81ef2277a37294430524c7c0650ec9"
+}

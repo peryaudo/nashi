@@ -1,0 +1,1078 @@
+{
+  "probe": "CoreText/Truncation/middle_rooms_even",
+  "records": [
+    {
+      "key": "room0.asked",
+      "kind": "geometry",
+      "value": 20.0
+    },
+    {
+      "key": "room0.isNil",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "room0.sameObject",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "room0.equal",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "room0.metrics",
+      "kind": "geometry",
+      "value": [20.0, 17.597656, 2.402344, 0.0, 0.0]
+    },
+    {
+      "key": "room0.range",
+      "kind": "value",
+      "value": [0, 10]
+    },
+    {
+      "key": "room0.glyphs",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "room0.carets",
+      "kind": "value",
+      "value": [
+        [0, 1],
+        [9, 0]
+      ]
+    },
+    {
+      "key": "room0.caretOffsets",
+      "kind": "geometry",
+      "value": [0.0, 20.0]
+    },
+    {
+      "key": "room0.ink",
+      "kind": "geometry",
+      "value": [2.138672, 6.396484, 15.722656, 2.402344]
+    },
+    {
+      "key": "room1.asked",
+      "kind": "geometry",
+      "value": 30.0
+    },
+    {
+      "key": "room1.isNil",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "room1.sameObject",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "room1.equal",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "room1.metrics",
+      "kind": "geometry",
+      "value": [20.0, 17.597656, 2.402344, 0.0, 0.0]
+    },
+    {
+      "key": "room1.range",
+      "kind": "value",
+      "value": [0, 10]
+    },
+    {
+      "key": "room1.glyphs",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "room1.carets",
+      "kind": "value",
+      "value": [
+        [0, 1],
+        [9, 0]
+      ]
+    },
+    {
+      "key": "room1.caretOffsets",
+      "kind": "geometry",
+      "value": [0.0, 20.0]
+    },
+    {
+      "key": "room1.ink",
+      "kind": "geometry",
+      "value": [2.138672, 6.396484, 15.722656, 2.402344]
+    },
+    {
+      "key": "room2.asked",
+      "kind": "geometry",
+      "value": 40.0
+    },
+    {
+      "key": "room2.isNil",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "room2.sameObject",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "room2.equal",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "room2.metrics",
+      "kind": "geometry",
+      "value": [40.0, 17.597656, 2.402344, 0.0, 0.0]
+    },
+    {
+      "key": "room2.range",
+      "kind": "value",
+      "value": [0, 10]
+    },
+    {
+      "key": "room2.glyphs",
+      "kind": "value",
+      "value": 3
+    },
+    {
+      "key": "room2.carets",
+      "kind": "value",
+      "value": [
+        [0, 1],
+        [0, 0],
+        [1, 1],
+        [8, 0],
+        [9, 1],
+        [9, 0]
+      ]
+    },
+    {
+      "key": "room2.caretOffsets",
+      "kind": "geometry",
+      "value": [0.0, 10.0, 10.0, 30.0, 30.0, 40.0]
+    },
+    {
+      "key": "room2.ink",
+      "kind": "geometry",
+      "value": [0.878906, -2.382813, 35.117188, 18.378906]
+    },
+    {
+      "key": "room3.asked",
+      "kind": "geometry",
+      "value": 50.0
+    },
+    {
+      "key": "room3.isNil",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "room3.sameObject",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "room3.equal",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "room3.metrics",
+      "kind": "geometry",
+      "value": [40.0, 17.597656, 2.402344, 0.0, 0.0]
+    },
+    {
+      "key": "room3.range",
+      "kind": "value",
+      "value": [0, 10]
+    },
+    {
+      "key": "room3.glyphs",
+      "kind": "value",
+      "value": 3
+    },
+    {
+      "key": "room3.carets",
+      "kind": "value",
+      "value": [
+        [0, 1],
+        [0, 0],
+        [1, 1],
+        [8, 0],
+        [9, 1],
+        [9, 0]
+      ]
+    },
+    {
+      "key": "room3.caretOffsets",
+      "kind": "geometry",
+      "value": [0.0, 10.0, 10.0, 30.0, 30.0, 40.0]
+    },
+    {
+      "key": "room3.ink",
+      "kind": "geometry",
+      "value": [0.878906, -2.382813, 35.117188, 18.378906]
+    },
+    {
+      "key": "room4.asked",
+      "kind": "geometry",
+      "value": 60.0
+    },
+    {
+      "key": "room4.isNil",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "room4.sameObject",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "room4.equal",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "room4.metrics",
+      "kind": "geometry",
+      "value": [60.0, 17.597656, 2.402344, 0.0, 0.0]
+    },
+    {
+      "key": "room4.range",
+      "kind": "value",
+      "value": [0, 10]
+    },
+    {
+      "key": "room4.glyphs",
+      "kind": "value",
+      "value": 5
+    },
+    {
+      "key": "room4.carets",
+      "kind": "value",
+      "value": [
+        [0, 1],
+        [0, 0],
+        [1, 1],
+        [1, 0],
+        [2, 1],
+        [7, 0],
+        [8, 1],
+        [8, 0],
+        [9, 1],
+        [9, 0]
+      ]
+    },
+    {
+      "key": "room4.caretOffsets",
+      "kind": "geometry",
+      "value": [0.0, 10.0, 10.0, 20.0, 20.0, 40.0, 40.0, 50.0, 50.0, 60.0]
+    },
+    {
+      "key": "room4.ink",
+      "kind": "geometry",
+      "value": [0.878906, -2.382813, 55.117188, 18.984375]
+    },
+    {
+      "key": "room5.asked",
+      "kind": "geometry",
+      "value": 70.0
+    },
+    {
+      "key": "room5.isNil",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "room5.sameObject",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "room5.equal",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "room5.metrics",
+      "kind": "geometry",
+      "value": [60.0, 17.597656, 2.402344, 0.0, 0.0]
+    },
+    {
+      "key": "room5.range",
+      "kind": "value",
+      "value": [0, 10]
+    },
+    {
+      "key": "room5.glyphs",
+      "kind": "value",
+      "value": 5
+    },
+    {
+      "key": "room5.carets",
+      "kind": "value",
+      "value": [
+        [0, 1],
+        [0, 0],
+        [1, 1],
+        [1, 0],
+        [2, 1],
+        [7, 0],
+        [8, 1],
+        [8, 0],
+        [9, 1],
+        [9, 0]
+      ]
+    },
+    {
+      "key": "room5.caretOffsets",
+      "kind": "geometry",
+      "value": [0.0, 10.0, 10.0, 20.0, 20.0, 40.0, 40.0, 50.0, 50.0, 60.0]
+    },
+    {
+      "key": "room5.ink",
+      "kind": "geometry",
+      "value": [0.878906, -2.382813, 55.117188, 18.984375]
+    },
+    {
+      "key": "room6.asked",
+      "kind": "geometry",
+      "value": 80.0
+    },
+    {
+      "key": "room6.isNil",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "room6.sameObject",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "room6.equal",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "room6.metrics",
+      "kind": "geometry",
+      "value": [80.0, 17.597656, 2.402344, 0.0, 0.0]
+    },
+    {
+      "key": "room6.range",
+      "kind": "value",
+      "value": [0, 10]
+    },
+    {
+      "key": "room6.glyphs",
+      "kind": "value",
+      "value": 7
+    },
+    {
+      "key": "room6.carets",
+      "kind": "value",
+      "value": [
+        [0, 1],
+        [0, 0],
+        [1, 1],
+        [1, 0],
+        [2, 1],
+        [2, 0],
+        [3, 1],
+        [6, 0],
+        [7, 1],
+        [7, 0],
+        [8, 1],
+        [8, 0],
+        [9, 1],
+        [9, 0]
+      ]
+    },
+    {
+      "key": "room6.caretOffsets",
+      "kind": "geometry",
+      "value": [0.0, 10.0, 10.0, 20.0, 20.0, 30.0, 30.0, 50.0, 50.0, 60.0, 60.0, 70.0, 70.0, 80.0]
+    },
+    {
+      "key": "room6.ink",
+      "kind": "geometry",
+      "value": [0.878906, -2.382813, 75.117188, 18.984375]
+    },
+    {
+      "key": "room7.asked",
+      "kind": "geometry",
+      "value": 90.0
+    },
+    {
+      "key": "room7.isNil",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "room7.sameObject",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "room7.equal",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "room7.metrics",
+      "kind": "geometry",
+      "value": [80.0, 17.597656, 2.402344, 0.0, 0.0]
+    },
+    {
+      "key": "room7.range",
+      "kind": "value",
+      "value": [0, 10]
+    },
+    {
+      "key": "room7.glyphs",
+      "kind": "value",
+      "value": 7
+    },
+    {
+      "key": "room7.carets",
+      "kind": "value",
+      "value": [
+        [0, 1],
+        [0, 0],
+        [1, 1],
+        [1, 0],
+        [2, 1],
+        [2, 0],
+        [3, 1],
+        [6, 0],
+        [7, 1],
+        [7, 0],
+        [8, 1],
+        [8, 0],
+        [9, 1],
+        [9, 0]
+      ]
+    },
+    {
+      "key": "room7.caretOffsets",
+      "kind": "geometry",
+      "value": [0.0, 10.0, 10.0, 20.0, 20.0, 30.0, 30.0, 50.0, 50.0, 60.0, 60.0, 70.0, 70.0, 80.0]
+    },
+    {
+      "key": "room7.ink",
+      "kind": "geometry",
+      "value": [0.878906, -2.382813, 75.117188, 18.984375]
+    },
+    {
+      "key": "room8.asked",
+      "kind": "geometry",
+      "value": 100.0
+    },
+    {
+      "key": "room8.isNil",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "room8.sameObject",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "room8.equal",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "room8.metrics",
+      "kind": "geometry",
+      "value": [100.0, 17.597656, 2.402344, 0.0, 0.0]
+    },
+    {
+      "key": "room8.range",
+      "kind": "value",
+      "value": [0, 10]
+    },
+    {
+      "key": "room8.glyphs",
+      "kind": "value",
+      "value": 10
+    },
+    {
+      "key": "room8.carets",
+      "kind": "value",
+      "value": [
+        [0, 1],
+        [0, 0],
+        [1, 1],
+        [1, 0],
+        [2, 1],
+        [2, 0],
+        [3, 1],
+        [3, 0],
+        [4, 1],
+        [4, 0],
+        [5, 1],
+        [5, 0],
+        [6, 1],
+        [6, 0],
+        [7, 1],
+        [7, 0],
+        [8, 1],
+        [8, 0],
+        [9, 1],
+        [9, 0]
+      ]
+    },
+    {
+      "key": "room8.caretOffsets",
+      "kind": "geometry",
+      "value": [0.0, 10.0, 10.0, 20.0, 20.0, 30.0, 30.0, 40.0, 40.0, 50.0, 50.0, 60.0, 60.0, 70.0, 70.0, 80.0, 80.0, 90.0, 90.0, 100.0]
+    },
+    {
+      "key": "room8.ink",
+      "kind": "geometry",
+      "value": [0.878906, -2.382813, 95.117188, 18.984375]
+    },
+    {
+      "key": "room9.asked",
+      "kind": "geometry",
+      "value": 110.0
+    },
+    {
+      "key": "room9.isNil",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "room9.sameObject",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "room9.equal",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "room9.metrics",
+      "kind": "geometry",
+      "value": [100.0, 17.597656, 2.402344, 0.0, 0.0]
+    },
+    {
+      "key": "room9.range",
+      "kind": "value",
+      "value": [0, 10]
+    },
+    {
+      "key": "room9.glyphs",
+      "kind": "value",
+      "value": 10
+    },
+    {
+      "key": "room9.carets",
+      "kind": "value",
+      "value": [
+        [0, 1],
+        [0, 0],
+        [1, 1],
+        [1, 0],
+        [2, 1],
+        [2, 0],
+        [3, 1],
+        [3, 0],
+        [4, 1],
+        [4, 0],
+        [5, 1],
+        [5, 0],
+        [6, 1],
+        [6, 0],
+        [7, 1],
+        [7, 0],
+        [8, 1],
+        [8, 0],
+        [9, 1],
+        [9, 0]
+      ]
+    },
+    {
+      "key": "room9.caretOffsets",
+      "kind": "geometry",
+      "value": [0.0, 10.0, 10.0, 20.0, 20.0, 30.0, 30.0, 40.0, 40.0, 50.0, 50.0, 60.0, 60.0, 70.0, 70.0, 80.0, 80.0, 90.0, 90.0, 100.0]
+    },
+    {
+      "key": "room9.ink",
+      "kind": "geometry",
+      "value": [0.878906, -2.382813, 95.117188, 18.984375]
+    },
+    {
+      "key": "room1.below.asked",
+      "kind": "geometry",
+      "value": 29.99
+    },
+    {
+      "key": "room1.below.isNil",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "room1.below.sameObject",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "room1.below.equal",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "room1.below.metrics",
+      "kind": "geometry",
+      "value": [20.0, 17.597656, 2.402344, 0.0, 0.0]
+    },
+    {
+      "key": "room1.below.range",
+      "kind": "value",
+      "value": [0, 10]
+    },
+    {
+      "key": "room1.below.glyphs",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "room1.below.carets",
+      "kind": "value",
+      "value": [
+        [0, 1],
+        [9, 0]
+      ]
+    },
+    {
+      "key": "room1.below.caretOffsets",
+      "kind": "geometry",
+      "value": [0.0, 20.0]
+    },
+    {
+      "key": "room1.below.ink",
+      "kind": "geometry",
+      "value": [2.138672, 6.396484, 15.722656, 2.402344]
+    },
+    {
+      "key": "room1.above.asked",
+      "kind": "geometry",
+      "value": 30.01
+    },
+    {
+      "key": "room1.above.isNil",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "room1.above.sameObject",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "room1.above.equal",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "room1.above.metrics",
+      "kind": "geometry",
+      "value": [20.0, 17.597656, 2.402344, 0.0, 0.0]
+    },
+    {
+      "key": "room1.above.range",
+      "kind": "value",
+      "value": [0, 10]
+    },
+    {
+      "key": "room1.above.glyphs",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "room1.above.carets",
+      "kind": "value",
+      "value": [
+        [0, 1],
+        [9, 0]
+      ]
+    },
+    {
+      "key": "room1.above.caretOffsets",
+      "kind": "geometry",
+      "value": [0.0, 20.0]
+    },
+    {
+      "key": "room1.above.ink",
+      "kind": "geometry",
+      "value": [2.138672, 6.396484, 15.722656, 2.402344]
+    },
+    {
+      "key": "room2.below.asked",
+      "kind": "geometry",
+      "value": 39.99
+    },
+    {
+      "key": "room2.below.isNil",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "room2.below.sameObject",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "room2.below.equal",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "room2.below.metrics",
+      "kind": "geometry",
+      "value": [20.0, 17.597656, 2.402344, 0.0, 0.0]
+    },
+    {
+      "key": "room2.below.range",
+      "kind": "value",
+      "value": [0, 10]
+    },
+    {
+      "key": "room2.below.glyphs",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "room2.below.carets",
+      "kind": "value",
+      "value": [
+        [0, 1],
+        [9, 0]
+      ]
+    },
+    {
+      "key": "room2.below.caretOffsets",
+      "kind": "geometry",
+      "value": [0.0, 20.0]
+    },
+    {
+      "key": "room2.below.ink",
+      "kind": "geometry",
+      "value": [2.138672, 6.396484, 15.722656, 2.402344]
+    },
+    {
+      "key": "room2.above.asked",
+      "kind": "geometry",
+      "value": 40.01
+    },
+    {
+      "key": "room2.above.isNil",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "room2.above.sameObject",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "room2.above.equal",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "room2.above.metrics",
+      "kind": "geometry",
+      "value": [40.0, 17.597656, 2.402344, 0.0, 0.0]
+    },
+    {
+      "key": "room2.above.range",
+      "kind": "value",
+      "value": [0, 10]
+    },
+    {
+      "key": "room2.above.glyphs",
+      "kind": "value",
+      "value": 3
+    },
+    {
+      "key": "room2.above.carets",
+      "kind": "value",
+      "value": [
+        [0, 1],
+        [0, 0],
+        [1, 1],
+        [8, 0],
+        [9, 1],
+        [9, 0]
+      ]
+    },
+    {
+      "key": "room2.above.caretOffsets",
+      "kind": "geometry",
+      "value": [0.0, 10.0, 10.0, 30.0, 30.0, 40.0]
+    },
+    {
+      "key": "room2.above.ink",
+      "kind": "geometry",
+      "value": [0.878906, -2.382813, 35.117188, 18.378906]
+    },
+    {
+      "key": "room3.below.asked",
+      "kind": "geometry",
+      "value": 49.99
+    },
+    {
+      "key": "room3.below.isNil",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "room3.below.sameObject",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "room3.below.equal",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "room3.below.metrics",
+      "kind": "geometry",
+      "value": [40.0, 17.597656, 2.402344, 0.0, 0.0]
+    },
+    {
+      "key": "room3.below.range",
+      "kind": "value",
+      "value": [0, 10]
+    },
+    {
+      "key": "room3.below.glyphs",
+      "kind": "value",
+      "value": 3
+    },
+    {
+      "key": "room3.below.carets",
+      "kind": "value",
+      "value": [
+        [0, 1],
+        [0, 0],
+        [1, 1],
+        [8, 0],
+        [9, 1],
+        [9, 0]
+      ]
+    },
+    {
+      "key": "room3.below.caretOffsets",
+      "kind": "geometry",
+      "value": [0.0, 10.0, 10.0, 30.0, 30.0, 40.0]
+    },
+    {
+      "key": "room3.below.ink",
+      "kind": "geometry",
+      "value": [0.878906, -2.382813, 35.117188, 18.378906]
+    },
+    {
+      "key": "room3.above.asked",
+      "kind": "geometry",
+      "value": 50.01
+    },
+    {
+      "key": "room3.above.isNil",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "room3.above.sameObject",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "room3.above.equal",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "room3.above.metrics",
+      "kind": "geometry",
+      "value": [40.0, 17.597656, 2.402344, 0.0, 0.0]
+    },
+    {
+      "key": "room3.above.range",
+      "kind": "value",
+      "value": [0, 10]
+    },
+    {
+      "key": "room3.above.glyphs",
+      "kind": "value",
+      "value": 3
+    },
+    {
+      "key": "room3.above.carets",
+      "kind": "value",
+      "value": [
+        [0, 1],
+        [0, 0],
+        [1, 1],
+        [8, 0],
+        [9, 1],
+        [9, 0]
+      ]
+    },
+    {
+      "key": "room3.above.caretOffsets",
+      "kind": "geometry",
+      "value": [0.0, 10.0, 10.0, 30.0, 30.0, 40.0]
+    },
+    {
+      "key": "room3.above.ink",
+      "kind": "geometry",
+      "value": [0.878906, -2.382813, 35.117188, 18.378906]
+    },
+    {
+      "key": "room6.below.asked",
+      "kind": "geometry",
+      "value": 79.99
+    },
+    {
+      "key": "room6.below.isNil",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "room6.below.sameObject",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "room6.below.equal",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "room6.below.metrics",
+      "kind": "geometry",
+      "value": [60.0, 17.597656, 2.402344, 0.0, 0.0]
+    },
+    {
+      "key": "room6.below.range",
+      "kind": "value",
+      "value": [0, 10]
+    },
+    {
+      "key": "room6.below.glyphs",
+      "kind": "value",
+      "value": 5
+    },
+    {
+      "key": "room6.below.carets",
+      "kind": "value",
+      "value": [
+        [0, 1],
+        [0, 0],
+        [1, 1],
+        [1, 0],
+        [2, 1],
+        [7, 0],
+        [8, 1],
+        [8, 0],
+        [9, 1],
+        [9, 0]
+      ]
+    },
+    {
+      "key": "room6.below.caretOffsets",
+      "kind": "geometry",
+      "value": [0.0, 10.0, 10.0, 20.0, 20.0, 40.0, 40.0, 50.0, 50.0, 60.0]
+    },
+    {
+      "key": "room6.below.ink",
+      "kind": "geometry",
+      "value": [0.878906, -2.382813, 55.117188, 18.984375]
+    },
+    {
+      "key": "room6.above.asked",
+      "kind": "geometry",
+      "value": 80.01
+    },
+    {
+      "key": "room6.above.isNil",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "room6.above.sameObject",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "room6.above.equal",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "room6.above.metrics",
+      "kind": "geometry",
+      "value": [80.0, 17.597656, 2.402344, 0.0, 0.0]
+    },
+    {
+      "key": "room6.above.range",
+      "kind": "value",
+      "value": [0, 10]
+    },
+    {
+      "key": "room6.above.glyphs",
+      "kind": "value",
+      "value": 7
+    },
+    {
+      "key": "room6.above.carets",
+      "kind": "value",
+      "value": [
+        [0, 1],
+        [0, 0],
+        [1, 1],
+        [1, 0],
+        [2, 1],
+        [2, 0],
+        [3, 1],
+        [6, 0],
+        [7, 1],
+        [7, 0],
+        [8, 1],
+        [8, 0],
+        [9, 1],
+        [9, 0]
+      ]
+    },
+    {
+      "key": "room6.above.caretOffsets",
+      "kind": "geometry",
+      "value": [0.0, 10.0, 10.0, 20.0, 20.0, 30.0, 30.0, 50.0, 50.0, 60.0, 60.0, 70.0, 70.0, 80.0]
+    },
+    {
+      "key": "room6.above.ink",
+      "kind": "geometry",
+      "value": [0.878906, -2.382813, 75.117188, 18.984375]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "3c2586cc812619cb9bc8d85455bd3d2962fccd890665d9555b1e501c77925936"
+}

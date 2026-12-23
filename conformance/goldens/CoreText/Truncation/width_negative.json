@@ -1,0 +1,38 @@
+{
+  "probe": "CoreText/Truncation/width_negative",
+  "records": [
+    {
+      "key": "start.asked",
+      "kind": "geometry",
+      "value": -5.0
+    },
+    {
+      "key": "start.isNil",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "end.asked",
+      "kind": "geometry",
+      "value": -5.0
+    },
+    {
+      "key": "end.isNil",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "middle.asked",
+      "kind": "geometry",
+      "value": -5.0
+    },
+    {
+      "key": "middle.isNil",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "088726aafe8468f920fae2dd09ac913c2744749e6aaaf3dfa462ccd8e19c4dc4"
+}

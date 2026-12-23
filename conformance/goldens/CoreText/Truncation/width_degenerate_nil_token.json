@@ -1,0 +1,68 @@
+{
+  "probe": "CoreText/Truncation/width_degenerate_nil_token",
+  "records": [
+    {
+      "key": "start.zero.asked",
+      "kind": "geometry",
+      "value": 0.0
+    },
+    {
+      "key": "start.zero.isNil",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "start.negative.asked",
+      "kind": "geometry",
+      "value": -5.0
+    },
+    {
+      "key": "start.negative.isNil",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "end.zero.asked",
+      "kind": "geometry",
+      "value": 0.0
+    },
+    {
+      "key": "end.zero.isNil",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "end.negative.asked",
+      "kind": "geometry",
+      "value": -5.0
+    },
+    {
+      "key": "end.negative.isNil",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "middle.zero.asked",
+      "kind": "geometry",
+      "value": 0.0
+    },
+    {
+      "key": "middle.zero.isNil",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "middle.negative.asked",
+      "kind": "geometry",
+      "value": -5.0
+    },
+    {
+      "key": "middle.negative.isNil",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "26d8126e64a69a085f5ddf4e1f3bb4f8d5cef0c5bacb68ffe30c15beda7b8bce"
+}

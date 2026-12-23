@@ -1,0 +1,171 @@
+{
+  "probe": "CoreText/Truncation/justify_single_and_blank",
+  "records": [
+    {
+      "key": "one.asked",
+      "kind": "geometry",
+      "value": 100.0
+    },
+    {
+      "key": "one.isNil",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "one.sameObject",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "one.equal",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "one.metrics",
+      "kind": "geometry",
+      "value": [10.0, 17.597656, 2.402344, 0.0, 0.0]
+    },
+    {
+      "key": "one.range",
+      "kind": "value",
+      "value": [0, 1]
+    },
+    {
+      "key": "one.glyphs",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "one.carets",
+      "kind": "value",
+      "value": [
+        [0, 1],
+        [0, 0]
+      ]
+    },
+    {
+      "key": "one.caretOffsets",
+      "kind": "geometry",
+      "value": [0.0, 10.0]
+    },
+    {
+      "key": "one.ink",
+      "kind": "geometry",
+      "value": [0.878906, -0.839844, 8.134766, 12.421875]
+    },
+    {
+      "key": "oneKana.asked",
+      "kind": "geometry",
+      "value": 100.0
+    },
+    {
+      "key": "oneKana.isNil",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "oneKana.sameObject",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "oneKana.equal",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "oneKana.metrics",
+      "kind": "geometry",
+      "value": [20.0, 17.597656, 2.402344, 0.0, 0.0]
+    },
+    {
+      "key": "oneKana.range",
+      "kind": "value",
+      "value": [0, 1]
+    },
+    {
+      "key": "oneKana.glyphs",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "oneKana.carets",
+      "kind": "value",
+      "value": [
+        [0, 1],
+        [0, 0]
+      ]
+    },
+    {
+      "key": "oneKana.caretOffsets",
+      "kind": "geometry",
+      "value": [0.0, 20.0]
+    },
+    {
+      "key": "oneKana.ink",
+      "kind": "geometry",
+      "value": [1.777344, -0.957031, 16.484375, 17.470703]
+    },
+    {
+      "key": "spaces.asked",
+      "kind": "geometry",
+      "value": 100.0
+    },
+    {
+      "key": "spaces.isNil",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "spaces.sameObject",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "spaces.equal",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "spaces.metrics",
+      "kind": "geometry",
+      "value": [30.0, 17.597656, 2.402344, 0.0, 30.0]
+    },
+    {
+      "key": "spaces.range",
+      "kind": "value",
+      "value": [0, 3]
+    },
+    {
+      "key": "spaces.glyphs",
+      "kind": "value",
+      "value": 3
+    },
+    {
+      "key": "spaces.carets",
+      "kind": "value",
+      "value": [
+        [0, 1],
+        [0, 0],
+        [1, 1],
+        [1, 0],
+        [2, 1],
+        [2, 0]
+      ]
+    },
+    {
+      "key": "spaces.caretOffsets",
+      "kind": "geometry",
+      "value": [0.0, 10.0, 10.0, 20.0, 20.0, 30.0]
+    },
+    {
+      "key": "spaces.ink",
+      "kind": "geometry",
+      "value": [20.0, 0.0, 0.0, 0.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2fa8cbc798bedfa66c1f76b3856a016bf0768b8ac31311e2fd9f2b23039b23fe"
+}

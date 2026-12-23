@@ -1,0 +1,252 @@
+{
+  "probe": "CoreText/Truncation/justify_far_widths",
+  "records": [
+    {
+      "key": "huge.asked",
+      "kind": "geometry",
+      "value": 1000000.0
+    },
+    {
+      "key": "huge.isNil",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "huge.sameObject",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "huge.equal",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "huge.metrics",
+      "kind": "geometry",
+      "value": [1000000.0, 17.597656, 2.402344, 0.0, 0.0]
+    },
+    {
+      "key": "huge.range",
+      "kind": "value",
+      "value": [0, 5]
+    },
+    {
+      "key": "huge.glyphs",
+      "kind": "value",
+      "value": 5
+    },
+    {
+      "key": "huge.carets",
+      "kind": "value",
+      "value": [
+        [0, 1],
+        [0, 0],
+        [1, 1],
+        [1, 0],
+        [2, 1],
+        [2, 0],
+        [3, 1],
+        [3, 0],
+        [4, 1],
+        [4, 0]
+      ]
+    },
+    {
+      "key": "huge.caretOffsets",
+      "kind": "geometry",
+      "value": [0.0, 12.890625, 12.890625, 25.78125, 25.78125, 500005.0, 500005.0, 999987.109375, 999987.109375, 1000000.0]
+    },
+    {
+      "key": "huge.ink",
+      "kind": "geometry",
+      "value": [0.878906, -0.839844, 999997.636719, 17.441406]
+    },
+    {
+      "key": "tenfold.asked",
+      "kind": "geometry",
+      "value": 500.0
+    },
+    {
+      "key": "tenfold.isNil",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "tenfold.sameObject",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "tenfold.equal",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "tenfold.metrics",
+      "kind": "geometry",
+      "value": [500.0, 17.597656, 2.402344, 0.0, 0.0]
+    },
+    {
+      "key": "tenfold.range",
+      "kind": "value",
+      "value": [0, 5]
+    },
+    {
+      "key": "tenfold.glyphs",
+      "kind": "value",
+      "value": 5
+    },
+    {
+      "key": "tenfold.carets",
+      "kind": "value",
+      "value": [
+        [0, 1],
+        [0, 0],
+        [1, 1],
+        [1, 0],
+        [2, 1],
+        [2, 0],
+        [3, 1],
+        [3, 0],
+        [4, 1],
+        [4, 0]
+      ]
+    },
+    {
+      "key": "tenfold.caretOffsets",
+      "kind": "geometry",
+      "value": [0.0, 12.890625, 12.890625, 25.78125, 25.78125, 255.0, 255.0, 487.109375, 487.109375, 500.0]
+    },
+    {
+      "key": "tenfold.ink",
+      "kind": "geometry",
+      "value": [0.878906, -0.839844, 497.636719, 17.441406]
+    },
+    {
+      "key": "tiny.asked",
+      "kind": "geometry",
+      "value": 0.01
+    },
+    {
+      "key": "tiny.isNil",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "tiny.sameObject",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "tiny.equal",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "tiny.metrics",
+      "kind": "geometry",
+      "value": [0.01, 17.597656, 2.402344, 0.0, 0.0]
+    },
+    {
+      "key": "tiny.range",
+      "kind": "value",
+      "value": [0, 5]
+    },
+    {
+      "key": "tiny.glyphs",
+      "kind": "value",
+      "value": 5
+    },
+    {
+      "key": "tiny.carets",
+      "kind": "value",
+      "value": [
+        [3, 1],
+        [3, 0],
+        [4, 1],
+        [4, 0],
+        [0, 1],
+        [0, 0],
+        [1, 1],
+        [1, 0],
+        [2, 1],
+        [2, 0]
+      ]
+    },
+    {
+      "key": "tiny.caretOffsets",
+      "kind": "geometry",
+      "value": [-18.27125, -9.130625, -9.130625, 0.005, 0.005, 9.140625, 9.140625, 18.28125, 18.28125, 28.28125]
+    },
+    {
+      "key": "tiny.ink",
+      "kind": "geometry",
+      "value": [-17.148203, -0.839844, 34.452891, 17.441406]
+    },
+    {
+      "key": "tenth.asked",
+      "kind": "geometry",
+      "value": 5.0
+    },
+    {
+      "key": "tenth.isNil",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "tenth.sameObject",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "tenth.equal",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "tenth.metrics",
+      "kind": "geometry",
+      "value": [5.0, 17.597656, 2.402344, 0.0, 0.0]
+    },
+    {
+      "key": "tenth.range",
+      "kind": "value",
+      "value": [0, 5]
+    },
+    {
+      "key": "tenth.glyphs",
+      "kind": "value",
+      "value": 5
+    },
+    {
+      "key": "tenth.carets",
+      "kind": "value",
+      "value": [
+        [3, 1],
+        [3, 0],
+        [4, 1],
+        [4, 0],
+        [0, 1],
+        [0, 0],
+        [1, 1],
+        [1, 0],
+        [2, 1],
+        [2, 0]
+      ]
+    },
+    {
+      "key": "tenth.caretOffsets",
+      "kind": "geometry",
+      "value": [-13.28125, -4.140625, -4.140625, 2.5, 2.5, 9.140625, 9.140625, 18.28125, 18.28125, 28.28125]
+    },
+    {
+      "key": "tenth.ink",
+      "kind": "geometry",
+      "value": [-12.158203, -0.839844, 29.462891, 17.441406]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "054d361ddecdaf94c37e59cfb47009a586483eba457691b3ed03658647e50e86"
+}

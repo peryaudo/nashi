@@ -1,0 +1,13 @@
+{
+  "probe": "CoreText/Truncation/compile_CTLineTruncationType_middle",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "4619d94ca2fab26938358fa934268cd19160a048c0e2438f05b20affd678e5c3"
+}

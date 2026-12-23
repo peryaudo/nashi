@@ -1,0 +1,68 @@
+{
+  "probe": "CoreText/Truncation/empty_source_narrow",
+  "records": [
+    {
+      "key": "start.zero.asked",
+      "kind": "geometry",
+      "value": 0.0
+    },
+    {
+      "key": "start.zero.isNil",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "start.negative.asked",
+      "kind": "geometry",
+      "value": -5.0
+    },
+    {
+      "key": "start.negative.isNil",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "end.zero.asked",
+      "kind": "geometry",
+      "value": 0.0
+    },
+    {
+      "key": "end.zero.isNil",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "end.negative.asked",
+      "kind": "geometry",
+      "value": -5.0
+    },
+    {
+      "key": "end.negative.isNil",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "middle.zero.asked",
+      "kind": "geometry",
+      "value": 0.0
+    },
+    {
+      "key": "middle.zero.isNil",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "middle.negative.asked",
+      "kind": "geometry",
+      "value": -5.0
+    },
+    {
+      "key": "middle.negative.isNil",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c1f91731c6649c085298dcfb04f63af8fb011dda89ad19ebb19cf55df85f87b8"
+}

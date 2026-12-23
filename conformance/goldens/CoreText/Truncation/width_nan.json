@@ -1,0 +1,38 @@
+{
+  "probe": "CoreText/Truncation/width_nan",
+  "records": [
+    {
+      "key": "start.asked",
+      "kind": "value",
+      "value": "nan"
+    },
+    {
+      "key": "start.isNil",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "end.asked",
+      "kind": "value",
+      "value": "nan"
+    },
+    {
+      "key": "end.isNil",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "middle.asked",
+      "kind": "value",
+      "value": "nan"
+    },
+    {
+      "key": "middle.isNil",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "62b573db571a49f77c3767f4ce386161d92a4340c6dd9ea3362ff214b9647f6c"
+}

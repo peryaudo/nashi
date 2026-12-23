@@ -1,0 +1,13 @@
+{
+  "probe": "CoreText/Truncation/compile_CTLineCreateJustifiedLine",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7ae444b271035bab42035e898bb8c9e3a8b6499650cce99300397516e596861e"
+}

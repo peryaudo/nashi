@@ -1,0 +1,38 @@
+{
+  "probe": "CoreText/Truncation/type_raw_values",
+  "records": [
+    {
+      "key": "cases",
+      "kind": "value",
+      "value": [0, 1, 2]
+    },
+    {
+      "key": "raw0",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "raw1",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "raw2",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "raw3",
+      "kind": "value",
+      "value": 3
+    },
+    {
+      "key": "raw4294967295",
+      "kind": "value",
+      "value": 4294967295
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "602b389142d7ba54a3a72e2e8f2339f899203af5d825c05335d5cf7fa9368dcd"
+}

@@ -1,0 +1,79 @@
+{
+  "probe": "CoreText/Truncation/justify_zero_negative",
+  "records": [
+    {
+      "key": "zero.asked",
+      "kind": "geometry",
+      "value": 0.0
+    },
+    {
+      "key": "zero.isNil",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "zero.sameObject",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "zero.equal",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "zero.metrics",
+      "kind": "geometry",
+      "value": [0.0, 17.597656, 2.402344, 0.0, 0.0]
+    },
+    {
+      "key": "zero.range",
+      "kind": "value",
+      "value": [0, 5]
+    },
+    {
+      "key": "zero.glyphs",
+      "kind": "value",
+      "value": 5
+    },
+    {
+      "key": "zero.carets",
+      "kind": "value",
+      "value": [
+        [3, 1],
+        [3, 0],
+        [4, 1],
+        [4, 0],
+        [0, 1],
+        [0, 0],
+        [1, 1],
+        [1, 0],
+        [2, 1],
+        [2, 0]
+      ]
+    },
+    {
+      "key": "zero.caretOffsets",
+      "kind": "geometry",
+      "value": [-18.28125, -9.140625, -9.140625, 0.0, 0.0, 9.140625, 9.140625, 18.28125, 18.28125, 28.28125]
+    },
+    {
+      "key": "zero.ink",
+      "kind": "geometry",
+      "value": [-17.158203, -0.839844, 34.462891, 17.441406]
+    },
+    {
+      "key": "negative.asked",
+      "kind": "geometry",
+      "value": -10.0
+    },
+    {
+      "key": "negative.isNil",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "294f6663714b4ab7b9a6d284df95385def3c134b4638aab3959184437b588fc8"
+}

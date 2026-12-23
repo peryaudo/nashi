@@ -1,0 +1,363 @@
+{
+  "probe": "CoreText/Truncation/teal_harbor_yearbook",
+  "records": [
+    {
+      "key": "source.metrics",
+      "kind": "geometry",
+      "value": [164.53125, 21.726563, 5.085938, 0.785156, 0.0]
+    },
+    {
+      "key": "source.range",
+      "kind": "value",
+      "value": [0, 14]
+    },
+    {
+      "key": "source.glyphs",
+      "kind": "value",
+      "value": 14
+    },
+    {
+      "key": "source.carets",
+      "kind": "value",
+      "value": [
+        [0, 1],
+        [0, 0],
+        [1, 1],
+        [1, 0],
+        [2, 1],
+        [2, 0],
+        [3, 1],
+        [3, 0],
+        [4, 1],
+        [4, 0],
+        [5, 1],
+        [5, 0],
+        [6, 1],
+        [6, 0],
+        [7, 1],
+        [7, 0],
+        [8, 1],
+        [8, 0],
+        [9, 1],
+        [9, 0],
+        [10, 1],
+        [10, 0],
+        [11, 1],
+        [11, 0],
+        [12, 1],
+        [12, 0],
+        [13, 1],
+        [13, 0]
+      ]
+    },
+    {
+      "key": "source.caretOffsets",
+      "kind": "geometry",
+      "value": [0.0, 13.330078, 13.330078, 25.347656, 25.347656, 32.015625, 32.015625, 54.222656, 54.222656, 67.125, 67.125, 79.125, 79.125, 92.472656, 92.472656, 98.478516, 98.478516, 112.933594, 112.933594, 126.949219, 126.949219, 132.515625, 132.515625, 139.183594, 139.183594, 152.53125, 152.53125, 164.53125]
+    },
+    {
+      "key": "source.ink",
+      "kind": "geometry",
+      "value": [0.539063, -0.234375, 164.027344, 17.625]
+    },
+    {
+      "key": "stretch.asked",
+      "kind": "geometry",
+      "value": 230.34375
+    },
+    {
+      "key": "stretch.isNil",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "stretch.sameObject",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "stretch.equal",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "stretch.metrics",
+      "kind": "geometry",
+      "value": [230.34375, 21.726563, 5.085938, 0.785156, 0.0]
+    },
+    {
+      "key": "stretch.range",
+      "kind": "value",
+      "value": [0, 14]
+    },
+    {
+      "key": "stretch.glyphs",
+      "kind": "value",
+      "value": 14
+    },
+    {
+      "key": "stretch.carets",
+      "kind": "value",
+      "value": [
+        [0, 1],
+        [0, 0],
+        [1, 1],
+        [1, 0],
+        [2, 1],
+        [2, 0],
+        [3, 1],
+        [3, 0],
+        [4, 1],
+        [4, 0],
+        [5, 1],
+        [5, 0],
+        [6, 1],
+        [6, 0],
+        [7, 1],
+        [7, 0],
+        [8, 1],
+        [8, 0],
+        [9, 1],
+        [9, 0],
+        [10, 1],
+        [10, 0],
+        [11, 1],
+        [11, 0],
+        [12, 1],
+        [12, 0],
+        [13, 1],
+        [13, 0]
+      ]
+    },
+    {
+      "key": "stretch.caretOffsets",
+      "kind": "geometry",
+      "value": [0.0, 15.083755, 15.083755, 28.855009, 28.855009, 42.399816, 42.399816, 73.237362, 73.237362, 89.647059, 89.647059, 105.154412, 105.154412, 120.255744, 120.255744, 133.138442, 133.138442, 156.224035, 156.224035, 173.747013, 173.747013, 181.067096, 181.067096, 194.611903, 194.611903, 216.590074, 216.590074, 230.34375]
+    },
+    {
+      "key": "stretch.ink",
+      "kind": "geometry",
+      "value": [0.539063, -0.234375, 229.839844, 17.625]
+    },
+    {
+      "key": "stretch.offsets",
+      "kind": "geometry",
+      "value": [0.0, 15.083755, 28.855009, 42.399816, 73.237362, 89.647059, 105.154412, 120.255744, 133.138442, 156.224035, 173.747013, 181.067096, 194.611903, 216.590074, 230.34375]
+    },
+    {
+      "key": "stretch.cut.asked",
+      "kind": "geometry",
+      "value": 98.71875
+    },
+    {
+      "key": "stretch.cut.isNil",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "stretch.cut.sameObject",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "stretch.cut.equal",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "stretch.cut.metrics",
+      "kind": "geometry",
+      "value": [98.545726, 21.726563, 5.085938, 0.785156, 0.0]
+    },
+    {
+      "key": "stretch.cut.range",
+      "kind": "value",
+      "value": [0, 14]
+    },
+    {
+      "key": "stretch.cut.glyphs",
+      "kind": "value",
+      "value": 5
+    },
+    {
+      "key": "stretch.cut.carets",
+      "kind": "value",
+      "value": [
+        [0, 1],
+        [0, 0],
+        [1, 1],
+        [1, 0],
+        [2, 1],
+        [2, 0],
+        [3, 1],
+        [3, 0],
+        [4, 1],
+        [13, 0]
+      ]
+    },
+    {
+      "key": "stretch.cut.caretOffsets",
+      "kind": "geometry",
+      "value": [0.0, 15.083755, 15.083755, 28.855009, 28.855009, 42.399816, 42.399816, 73.237362, 73.237362, 98.545726]
+    },
+    {
+      "key": "stretch.cut.ink",
+      "kind": "geometry",
+      "value": [0.539063, -0.234375, 94.748851, 16.746094]
+    },
+    {
+      "key": "squeeze.asked",
+      "kind": "geometry",
+      "value": 115.171875
+    },
+    {
+      "key": "squeeze.isNil",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "squeeze.sameObject",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "squeeze.equal",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "squeeze.metrics",
+      "kind": "geometry",
+      "value": [115.171675, 21.726563, 5.085938, 0.785156, 0.0]
+    },
+    {
+      "key": "squeeze.range",
+      "kind": "value",
+      "value": [0, 14]
+    },
+    {
+      "key": "squeeze.glyphs",
+      "kind": "value",
+      "value": 14
+    },
+    {
+      "key": "squeeze.carets",
+      "kind": "value",
+      "value": [
+        [0, 1],
+        [0, 0],
+        [1, 1],
+        [1, 0],
+        [3, 1],
+        [3, 0],
+        [2, 1],
+        [2, 0],
+        [4, 1],
+        [4, 0],
+        [5, 1],
+        [5, 0],
+        [6, 1],
+        [6, 0],
+        [8, 1],
+        [8, 0],
+        [7, 1],
+        [7, 0],
+        [9, 1],
+        [9, 0],
+        [10, 1],
+        [10, 0],
+        [12, 1],
+        [12, 0],
+        [11, 1],
+        [11, 0],
+        [13, 1],
+        [13, 0]
+      ]
+    },
+    {
+      "key": "squeeze.caretOffsets",
+      "kind": "geometry",
+      "value": [0.0, 12.298828, 12.298828, 20.798828, 20.798828, 32.125, 32.125, 33.982422, 33.982422, 50.328125, 50.328125, 60.265625, 60.265625, 69.433594, 69.433594, 77.4375, 77.4375, 78.849609, 78.849609, 92.324219, 92.324219, 94.373047, 94.373047, 101.046875, 101.046875, 103.349609, 103.349609, 115.171875]
+    },
+    {
+      "key": "squeeze.ink",
+      "kind": "geometry",
+      "value": [0.539063, -0.234375, 114.667969, 17.625]
+    },
+    {
+      "key": "squeeze.offsets",
+      "kind": "geometry",
+      "value": [0.0, 12.298828, 32.125, 20.798828, 33.982422, 50.328125, 60.265625, 77.4375, 69.433594, 78.849609, 92.324219, 101.046875, 94.373047, 103.349609, 115.171875]
+    },
+    {
+      "key": "squeeze.cut.asked",
+      "kind": "geometry",
+      "value": 98.71875
+    },
+    {
+      "key": "squeeze.cut.isNil",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "squeeze.cut.sameObject",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "squeeze.cut.equal",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "squeeze.cut.metrics",
+      "kind": "geometry",
+      "value": [96.582031, 21.726563, 5.085938, 0.785156, 0.0]
+    },
+    {
+      "key": "squeeze.cut.range",
+      "kind": "value",
+      "value": [0, 13]
+    },
+    {
+      "key": "squeeze.cut.glyphs",
+      "kind": "value",
+      "value": 8
+    },
+    {
+      "key": "squeeze.cut.carets",
+      "kind": "value",
+      "value": [
+        [0, 1],
+        [0, 0],
+        [1, 1],
+        [1, 0],
+        [3, 1],
+        [3, 0],
+        [2, 1],
+        [2, 0],
+        [4, 1],
+        [4, 0],
+        [5, 1],
+        [5, 0],
+        [6, 1],
+        [6, 0],
+        [7, 1],
+        [12, 0]
+      ]
+    },
+    {
+      "key": "squeeze.cut.caretOffsets",
+      "kind": "geometry",
+      "value": [0.0, 12.298828, 12.298828, 20.798828, 20.798828, 32.125, 32.125, 33.982422, 33.982422, 50.328125, 50.328125, 60.265625, 60.265625, 72.582031, 72.582031, 96.582031]
+    },
+    {
+      "key": "squeeze.cut.ink",
+      "kind": "geometry",
+      "value": [0.539063, -0.234375, 92.785156, 16.746094]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "262db515a3709ef8a3620c71735792939f13c7754536f1ca8ccd356eaf1b75ac"
+}
