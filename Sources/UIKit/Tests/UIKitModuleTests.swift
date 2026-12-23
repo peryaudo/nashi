@@ -6139,6 +6139,146 @@ final class UIKitNavigationTests: XCTestCase {
         XCTAssertTrue(ended.silentSuccess, ended.everything)
     }
 
+    func testNavigationBackButtonAndSheetTextButtonHaveTheShapeBehindThem() throws {
+        let build = try ModuleBuild.made()
+        var flags = try Flags.read(repository.appendingPathComponent(".build/nashi-target"))
+        flags.swiftc_flags += ["-package-name", "NashiUI"]
+        let source = #"""
+            import SwiftUI
+            import UIKit
+            import CoreGraphics
+            import Foundation
+
+            let fill = [251, 251, 255]
+            func near(_ a: [Int], _ b: [Int]) -> Bool { zip(a, b).allSatisfy { abs($0 - $1) <= 1 } }
+            @MainActor func views(_ view: UIView) -> [UIView] { [view] + view.subviews.flatMap(views) }
+            @MainActor func settle(_ window: UIWindow) {
+                for _ in 0..<5 {
+                    RunLoop.main.run(until: Date().addingTimeInterval(0.05))
+                    window.layoutIfNeeded()
+                }
+            }
+            // The window's drawing at three pixels per point; reads in points.
+            @MainActor func canvas(_ window: UIWindow) -> (Double, Double) -> [Int] {
+                let format = UIGraphicsImageRendererFormat()
+                format.scale = 3
+                format.preferredRange = .standard
+                let image = UIGraphicsImageRenderer(size: window.bounds.size, format: format).image { _ in
+                    precondition(window.drawHierarchy(in: window.bounds, afterScreenUpdates: true))
+                }.cgImage!
+                let context = CGContext(data: nil, width: image.width, height: image.height, bitsPerComponent: 8,
+                                        bytesPerRow: image.width * 4, space: CGColorSpaceCreateDeviceRGB(),
+                                        bitmapInfo: CGImageAlphaInfo.premultipliedLast.rawValue)!
+                context.draw(image, in: CGRect(x: 0, y: 0, width: image.width, height: image.height))
+                return { x, y in
+                    let bytes = context.data!.assumingMemoryBound(to: UInt8.self)
+                    let offset = Int(y * 3) * context.bytesPerRow + Int(x * 3) * 4
+                    return (0..<3).map { Int(bytes[offset + $0]) }
+                }
+            }
+
+            @MainActor func verifyBack() {
+                let below = UIViewController()
+                let above = UIViewController()
+                for controller in [below, above] { controller.view.backgroundColor = .red }
+                let navigation = UINavigationController(rootViewController: below)
+                let window = UIWindow(frame: UIScreen.main.bounds)
+                window.rootViewController = navigation
+                window.makeKeyAndVisible()
+                defer { window.isHidden = true; window.rootViewController = nil }
+                navigation.pushViewController(above, animated: false)
+                settle(window)
+                let bar = navigation.navigationBar
+                let origin = bar.convert(CGPoint(x: 16, y: 0), to: window)
+                // Inside the circle of radius 22 at its four ends and on a diagonal, clear of the mark.
+                let inside: [(Double, Double)] = [(2, 22), (42, 22), (22, 2), (22, 42), (8, 8), (36, 36)]
+                // The corners of the square around it, and past each side.
+                let outside: [(Double, Double)] = [(3, 3), (41, 3), (3, 41), (41, 41), (-2, 22), (46, 22), (22, 46)]
+                @MainActor func filled(_ points: [(Double, Double)]) -> [Bool] {
+                    let pixel = canvas(window)
+                    return points.map { near(pixel(Double(origin.x) + $0.0, Double(origin.y) + $0.1), fill) }
+                }
+                precondition(filled(inside).allSatisfy { $0 }, "inside \(filled(inside))")
+                precondition(filled(outside).allSatisfy { !$0 }, "outside \(filled(outside))")
+                let mark = views(bar).compactMap { $0 as? UIImageView }.last!
+                precondition(abs(mark.frame.width - 49.0 / 3) < 0.001 && mark.frame.height == 23)
+                // The mark is a thin line: tinted where it turns, the shape's fill inside its angle.
+                let box = mark.convert(mark.bounds, to: window)
+                let pixel = canvas(window)
+                let tip = pixel(Double(box.minX) + 1, Double(box.midY))
+                precondition(tip[2] > 200 && tip[0] < 60, "tip \(tip)")
+                precondition(near(pixel(Double(box.minX) + 5, Double(box.midY)), fill))
+
+                window.overrideUserInterfaceStyle = .dark
+                settle(window)
+                precondition(filled(inside).allSatisfy { !$0 }, "dark")
+                window.overrideUserInterfaceStyle = .light
+                settle(window)
+                precondition(filled(inside).allSatisfy { $0 }, "light again")
+
+                below.navigationItem.backButtonTitle = "Up"
+                settle(window)
+                precondition(filled(inside).allSatisfy { !$0 }, "beside a title")
+                below.navigationItem.backButtonTitle = nil
+                above.navigationItem.hidesBackButton = true
+                settle(window)
+                precondition(filled(inside).allSatisfy { !$0 }, "hidden")
+            }
+
+            struct Shelf: View {
+                var body: some View {
+                    Color.clear.sheet(isPresented: .constant(true)) {
+                        NavigationStack {
+                            List { Color.clear.frame(height: 44) }
+                                .navigationTitle(" ")
+                                .toolbar { ToolbarItem { Button(action: {}, label: { Text("Shut") }) } }
+                        }
+                    }
+                }
+            }
+
+            @MainActor func verifySheet() {
+                let window = UIWindow(frame: UIScreen.main.bounds)
+                window.rootViewController = UIHostingController(rootView: Shelf())
+                window.makeKeyAndVisible()
+                defer { window.isHidden = true; window.rootViewController = nil }
+                settle(window)
+                // The item's view holds the button's text, 14 points inside each end of the shape.
+                let items = views(window).filter { String(describing: type(of: $0)).contains("NavigationToolbarHostingView") }
+                precondition(items.count == 1, "\(views(window).map { String(describing: type(of: $0)) })")
+                let text = items[0].convert(items[0].bounds, to: window)
+                let pixel = canvas(window)
+                let line = Double(text.midY)
+                let background = pixel(2, line)
+                precondition(!near(background, fill), "background \(background)")
+                precondition(near(pixel(Double(text.minX) - 12, line), fill))
+                precondition(near(pixel(Double(text.maxX) + 12, line), fill))
+                precondition(!near(pixel(Double(text.minX) - 16, line), fill))
+                precondition(!near(pixel(Double(text.maxX) + 16, line), fill))
+                precondition(near(pixel(Double(text.midX), line - 20), fill))
+                precondition(!near(pixel(Double(text.midX), line - 24), fill))
+                precondition(near(pixel(Double(text.midX), line + 20), fill))
+                precondition(!near(pixel(Double(text.midX), line + 24), fill))
+            }
+
+            MainActor.assumeIsolated {
+                verifyBack()
+                verifySheet()
+                print("shapes verified")
+            }
+            """#
+        let (compiled, program) = try build.compile(source, name: "navigation-bar-shapes", with: flags)
+        XCTAssertTrue(compiled.silentSuccess, compiled.everything)
+        guard compiled.silentSuccess else { return }
+        let fonts = repository.appendingPathComponent("ThirdParty/liberation-fonts")
+        let ended = try execute(["/usr/bin/env",
+            "NASHI_SYSTEM_FONT_REGULAR=\(fonts.appendingPathComponent("LiberationSans-Regular.ttf").path)",
+            "NASHI_SYSTEM_FONT_BOLD=\(fonts.appendingPathComponent("LiberationSans-Bold.ttf").path)",
+            program.path], seconds: 20)
+        XCTAssertEqual(ended.status, 0, ended.everything)
+        XCTAssertEqual(ended.output, "shapes verified\n", ended.everything)
+    }
+
     // The order of a shown window's drawing cycle and the scale a drawing view takes there
     // (docs/spec/UIKit/DrawRect.md Q14 and Q16).
     func testShownWindowDrawsMarkedViewsInTheRecordedOrder() throws {

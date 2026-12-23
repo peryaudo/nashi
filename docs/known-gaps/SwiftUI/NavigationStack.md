@@ -56,6 +56,8 @@ The entries of the types named here that exist are under `SwiftUI/<Type>`, which
   the rim, the shadow and the dependence on the backdrop (255, 220, 173 over the probe's painted color) belong to the material and are not
   drawn (PROMPT.md §8, L5). It is left out in the dark appearance, for several items, and for a button whose label is not a plain `Text`;
   none of these is observed.
+- The circle behind the back button is drawn the same way and left out in the dark appearance and beside a back title. The color of the back
+  button's mark is not observed: the target paints the image view's tint ([memo](../../spec/SwiftUI/NavigationStack.md#the-shape-behind-the-back-button)).
 
 ## Beyond the bound of the item
 

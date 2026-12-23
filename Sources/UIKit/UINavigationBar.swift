@@ -35,7 +35,8 @@ open class UINavigationBar: UIView {
         backTitleContainer = nil
         let backWidth = layoutBackTitle()
         backButton.frame = CGRect(x: horizontalMargin, y: 0, width: backWidth, height: 44)
-        // Where the indicator stands beside a back title is not recorded.
+        // Where the indicator stands beside a back title is not recorded, nor the shape of such a button.
+        backButton.showsShape = showsBackButton && backTitleContainer == nil
         if showsBackButton && backTitleContainer == nil {
             backButton.addSubview(backIndicator)
         } else {
@@ -258,8 +259,37 @@ private final class NavigationBarContent: UIView {}
 @MainActor
 private final class NavigationBackButton: UIView {
     weak var bar: UINavigationBar?
+    var showsShape = false { didSet { updateShape() } }
+    private var shape: CALayer?
+
+    override func userInterfaceStyleDidChange() {
+        super.userInterfaceStyleDidChange()
+        updateShape()
+    }
+
+    // The shape is recorded in the light appearance only (NavigationStack memo, "The shape behind the back button").
+    private func updateShape() {
+        shape?.removeFromSuperlayer()
+        shape = nil
+        guard showsShape, styleTraits.userInterfaceStyle != .dark else { return }
+        let added = nashiMakeBarShapeLayer(bounds)
+        layer.insertSublayer(added, at: 0)
+        shape = added
+    }
+
     override func touchesEnded(_ touches: Set<UITouch>, with event: UIEvent?) {
         guard touches.contains(where: { bounds.contains($0.location(in: self)) }) else { return }
         bar?.owner?.popViewController(animated: true)
     }
+}
+
+// The fill and round ends of the shape behind a bar's button and of the search field.
+@_silgen_name("_NashiMakeBarShapeLayer")
+@usableFromInline
+@MainActor internal func nashiMakeBarShapeLayer(_ frame: CGRect) -> CALayer {
+    let shape = CALayer()
+    shape.frame = frame
+    shape.cornerRadius = frame.height / 2
+    shape.backgroundColor = UIColor(red: 251/255, green: 251/255, blue: 1, alpha: 1).cgColor
+    return shape
 }

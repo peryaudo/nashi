@@ -3978,21 +3978,13 @@ private struct NavigationScreenIdentity: Hashable {
         buttonShape?.removeFromSuperlayer()
         buttonShape = nil
         guard let capsuleWidth else { return }
-        let shape = barShapeLayer(CGRect(x: (bounds.width - capsuleWidth) / 2, y: (bounds.height - 44) / 2,
+        let shape = nashiMakeBarShapeLayer(CGRect(x: (bounds.width - capsuleWidth) / 2, y: (bounds.height - 44) / 2,
                                          width: capsuleWidth, height: 44))
         layer.insertSublayer(shape, at: 0)
         buttonShape = shape
     }
 }
 
-// The fill and round ends of the shape behind a bar's button and of the search field.
-@MainActor private func barShapeLayer(_ frame: CGRect) -> CALayer {
-    let shape = CALayer()
-    shape.frame = frame
-    shape.cornerRadius = frame.height / 2
-    shape.backgroundColor = UIColor(red: 251/255, green: 251/255, blue: 1, alpha: 1).cgColor
-    return shape
-}
 @MainActor private final class NavigationSearchFieldContent: UISearchTextField {
     weak var session: SearchSession?
 
@@ -4270,7 +4262,7 @@ private struct NavigationScreenIdentity: Hashable {
         label.text = value.isEmpty ? search.prompt : value
         nashiSetSearchLabelShowsQuery(label, !value.isEmpty)
         fill?.removeFromSuperlayer()
-        let shape = barShapeLayer(bounds)
+        let shape = nashiMakeBarShapeLayer(bounds)
         layer.insertSublayer(shape, at: 0)
         fill = shape
         field.frame = bounds.insetBy(dx: 5, dy: 5)
@@ -4387,6 +4379,10 @@ private func nashiKeyboardFrame() -> CGRect
 private func nashiKeyboardIsUp() -> Bool
 
 // Internal Swift ABI entry points defined in UIKit's navigation implementation.
+@_silgen_name("_NashiMakeBarShapeLayer")
+@MainActor
+private func nashiMakeBarShapeLayer(_ frame: CGRect) -> CALayer
+
 @_silgen_name("_NashiMakeNavigationLabel")
 @MainActor
 private func nashiMakeNavigationLabel(_ frame: CGRect) -> UILabel

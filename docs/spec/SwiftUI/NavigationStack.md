@@ -410,3 +410,22 @@ material's shadow darkens the grouped background. The target gives the six inner
 (236, 236, 240) at x 268 and 388.666667, and black as the darkest pixel of the text's box. The target gives the background at x 273.
 The long title's shape and text are also those of
 `toolbar_long_button_drawing`, which does not build on the target because it makes its button from a title string.
+
+A sheet's bar is the same bar: the first app's `flag` step ([trees](../../first-app-trees.md)) records the views of its `Close` item as 75 by
+44 at (311, 78), with the content 67 by 36 inside them. The target's rule above covers it, and a unit test reads the pixels of a sheet's
+button.
+
+## The shape behind the back button
+
+The first app's `country` step records the views of the back button without a text as 44 by 44 at (16, 62), with a corner radius of 22, and
+its mark's image view as 16.333333 by 23 at (29.666667, 72.666667). The target fills that circle in the light appearance with the fill of the
+text button's shape, (251, 251, 255), as a layer, on every bar that shows such a button, SwiftUI's or UIKit's. The rim, the shadow and the
+dependence on the backdrop belong to the material and are not drawn (PROMPT.md §8, L5). No shape is drawn beside a back title, which no
+observation records. The mark is a thin angle of Nashi's own, three points across, that fills the recorded box (PROMPT.md §2.1.8).
+
+### Not probed
+
+- The color of the mark's darkest point, and whether it follows the tint of its image view. The target paints the tint until a drawing of a
+  pushed screen's bar, with the default tint and with another, records it.
+- The fill of either shape, the back button's and the sheet button's, at sample points; the dark appearance.
+- The shape behind several items, or behind one whose label is not a plain `Text`. The target draws none.

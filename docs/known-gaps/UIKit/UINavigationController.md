@@ -40,7 +40,9 @@ An entry named here has no specified behavior: it is inventory. "Traps" means `n
 
 - A back button without a text has the views the oracle records (memo, N36). A button that shows a back title has no image view: no
   observation places the indicator beside a text, so none is drawn there either.
-- The chevron is Nashi's own path. Its shape and pixels are compared with no observation. The image is painted in the tint as an
+- Behind a back button without a text is a circle of 44 points in the light appearance
+  ([memo](../../spec/SwiftUI/NavigationStack.md#the-shape-behind-the-back-button)); its pixels are compared with no observation.
+- The chevron is Nashi's own path, a thin angle. Its shape and pixels are compared with no observation. The image is painted in the tint as an
   ordinary image, since `CALayer` does not render template contents; the oracle's `image` and `renderingMode` are not recorded.
 - The hidden image view has no image. Its white tint and the white view beside it are fixed; no dark-style observation exists.
 - The indicator is not mirrored for right-to-left layout.
