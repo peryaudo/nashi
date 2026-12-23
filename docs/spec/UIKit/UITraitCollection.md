@@ -152,7 +152,8 @@ Each answer names the public probe under `conformance/probes/UIKit/UITraitCollec
   face, which here is the bold face.
 - U12. The raw values are those of `CoreGraphics/UIKitTypes.h` (`raw_values_of_*`). `init(rawValue:)` keeps any value
   and never gives nil (`raw_value_initializer_outside_*`). `UIImage.DynamicRange` has -1, 0, 1 and 2
-  (`raw_values_of_newer_trait_enumerations`); it keeps other values as the other enumerations do, which is not probed.
+  (`raw_values_of_newer_trait_enumerations`) and keeps other values too
+  (`raw_value_initializer_outside_newer_cases`).
 - U13. `copy()` gives the receiver, the description names the style `UserInterfaceStyle` with `Dark`
   (`description_and_copy`), and secure coding gives an equal collection (`secure_coding_round_trip`).
 - U14. `changedTraits(from:)` lists the system traits in one order, that of `TraitField.all` but for headroom, which
