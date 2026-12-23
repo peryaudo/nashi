@@ -29,14 +29,24 @@ open class UILabel: UIView {
 
     public override init(frame: CGRect) {
         drawingColor = nil
+        storedTextColor = .label
         super.init(frame: frame)
     }
     public required init?(coder: NSCoder) { nashiUnimplemented("UILabel.init(coder:)") }
     internal init(navigationFrame: CGRect, drawingColor: UIColor? = nil) {
         self.drawingColor = drawingColor
+        storedTextColor = drawingColor ?? .label
         super.init(frame: navigationFrame)
     }
     open var text: String? { didSet { if drawingColor != nil { setNeedsLayout() } } }
+    fileprivate var storedTextColor: UIColor
+    open var textColor: UIColor! {
+        get { storedTextColor }
+        set {
+            storedTextColor = newValue ?? .label
+            if drawingColor != nil { drawingColor = storedTextColor }
+        }
+    }
     private var storedFont = UIFont.systemFont(ofSize: 17)
     open var font: UIFont! {
         get { storedFont }
@@ -102,7 +112,10 @@ internal func nashiMakeNavigationLabel(_ frame: CGRect) -> UILabel {
 @usableFromInline
 @MainActor
 internal func nashiMakeSearchLabel(_ frame: CGRect) -> UILabel {
-    SearchPlaceholderLabel(navigationFrame: frame, drawingColor: SearchPlaceholderLabel.promptColor)
+    let label = SearchPlaceholderLabel(navigationFrame: frame, drawingColor: SearchPlaceholderLabel.promptColor)
+    // The color a prompt's label reports differs from the one its pixels have (SearchableField memo).
+    label.storedTextColor = .secondaryLabel
+    return label
 }
 
 @_silgen_name("_NashiSetSearchLabelShowsQuery")
@@ -111,6 +124,7 @@ internal func nashiMakeSearchLabel(_ frame: CGRect) -> UILabel {
 internal func nashiSetSearchLabelShowsQuery(_ label: UILabel, _ showsQuery: Bool) {
     guard let label = label as? SearchPlaceholderLabel, label.showsQuery != showsQuery else { return }
     label.showsQuery = showsQuery
+    label.storedTextColor = showsQuery ? .label : .secondaryLabel
     label.drawingColor = showsQuery ? .label : SearchPlaceholderLabel.promptColor
 }
 

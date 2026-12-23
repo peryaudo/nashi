@@ -1059,6 +1059,7 @@ open class UIView: UIResponder, @preconcurrency NSCoding {
     }
     internal var userInterfaceStyleHandler: (() -> Void)?
     internal var styleTraits: UITraitCollection { UITraitCollection(userInterfaceStyle: effectiveUserInterfaceStyle) }
+    open var traitCollection: UITraitCollection { styleTraits }
     // Runs when the effective style may have changed: an override or a new superview.
     internal func userInterfaceStyleDidChange() {
         resolveDynamicBackground()

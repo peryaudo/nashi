@@ -468,6 +468,36 @@ final class UIKitImportTests: XCTestCase {
         XCTAssertTrue(ran.silentSuccess, ran.everything)
     }
 
+    func testLabelTextColorAndViewTraitCollection() throws {
+        let build = try ModuleBuild.made()
+        let source = """
+            import UIKit
+            @MainActor func check() {
+            let label = UILabel()
+            precondition(label.textColor === UIColor.label)
+            label.textColor = .systemRed
+            precondition(label.textColor === UIColor.systemRed)
+            label.textColor = nil
+            precondition(label.textColor === UIColor.label)
+
+            let parent = UIView()
+            parent.addSubview(label)
+            precondition(label.traitCollection.userInterfaceStyle == .light)
+            parent.overrideUserInterfaceStyle = .dark
+            precondition(label.traitCollection.userInterfaceStyle == .dark)
+            }
+            MainActor.assumeIsolated { check() }
+            """
+        let compiled = try build.compile(source, name: "label-color-traits", with: build.flags)
+        XCTAssertTrue(compiled.ended.silentSuccess, compiled.ended.everything)
+        let fonts = repository.appendingPathComponent("ThirdParty/liberation-fonts")
+        let ran = try execute(["/usr/bin/env",
+                               "NASHI_SYSTEM_FONT_REGULAR=\(fonts.appendingPathComponent("LiberationSans-Regular.ttf").path)",
+                               "NASHI_SYSTEM_FONT_BOLD=\(fonts.appendingPathComponent("LiberationSans-Bold.ttf").path)",
+                               compiled.program.path])
+        XCTAssertTrue(ran.silentSuccess, ran.everything)
+    }
+
     func testDynamicColorEquality() throws {
         let build = try ModuleBuild.made()
         let source = """
