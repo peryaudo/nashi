@@ -9,7 +9,7 @@ func probe_QuartzCore_AnimationObjects_compile_type_CAAnimationGroup(_ r: Record
     func require<T: CAAction & CAMediaTiming & NSCoding & NSCopying & NSSecureCoding & CVarArg
         & CustomDebugStringConvertible & CustomStringConvertible & Equatable & Hashable
         & NSObjectProtocol
-        & Sendable & SendableMetatype>(_: T.Type) {}
+        & SendableMetatype>(_: T.Type) {}
     require(CAAnimationGroup.self)
     let _: (CAAnimationGroup) -> Void = { a in
         let _: [CAAnimation]? = a.animations

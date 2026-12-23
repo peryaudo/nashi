@@ -47,7 +47,10 @@ Class tree
   `NSSecureCoding`; apps create its concrete subclasses, not it [A]. `CAPropertyAnimation` is likewise
   abstract in intent; `CABasicAnimation` and `CAKeyframeAnimation` derive from it [P], `CASpringAnimation`
   from `CABasicAnimation` [S], `CAAnimationGroup` and `CATransition` from `CAAnimation` [Gr] [T].
-- The pages of the subclasses list `Sendable`; that of `CAAnimation` does not [A] [P].
+- The pages of the subclasses list `Sendable`; that of `CAAnimation` does not [A] [P]. The oracle build
+  rejects it: the `Sendable` conformance of `CAAnimation` is explicitly unavailable in iOS, and the
+  subclasses inherit that, so none of them satisfies a `Sendable` requirement (request
+  001798050696565-c824906b). `api-docs/QuartzCore.json` therefore lists no `Sendable` conformance for them.
 
 Timing [MT]
 
@@ -169,6 +172,17 @@ Other types
   0, and `==` between them; `preferred` 0 passed in; minimum above maximum, which may end the process.
 - U18. Whether `init(keyPath: nil)`, `init()` and `init(keyPath:)` of each subclass give the same defaults
   but for `keyPath`.
+
+## Ended the process
+
+In oracle request 001798050696565-c824906b:
+
+- Assigning `preferredFrameRateRange` on a new detached `CABasicAnimation` the value
+  `CAFrameRateRange(minimum: 90, maximum: 10)` (`preferred` not given) raised
+  `NSInvalidArgumentException` (invalid range) and ended the process. Precondition: the maximum of an
+  assigned range is not below its minimum. Making the value alone does not raise
+  (`frame_rate_range_inverted_value`); `frame_rate_range_equal_bounds_assigned` stops one step short, with
+  equal bounds, and `frame_rate_range_preferred_zero` assigns ordered ones.
 
 ## Not probed
 

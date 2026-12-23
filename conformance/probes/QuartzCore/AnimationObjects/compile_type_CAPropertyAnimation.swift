@@ -9,7 +9,7 @@ func probe_QuartzCore_AnimationObjects_compile_type_CAPropertyAnimation(_ r: Rec
     func require<T: CAAction & CAMediaTiming & NSCoding & NSCopying & NSSecureCoding & CVarArg
         & CustomDebugStringConvertible & CustomStringConvertible & Equatable & Hashable
         & NSObjectProtocol
-        & Sendable & SendableMetatype>(_: T.Type) {}
+        & SendableMetatype>(_: T.Type) {}
     require(CAPropertyAnimation.self)
     let _: (String?) -> CAPropertyAnimation = { CAPropertyAnimation(keyPath: $0) }
     let _: (CAPropertyAnimation) -> Void = { a in

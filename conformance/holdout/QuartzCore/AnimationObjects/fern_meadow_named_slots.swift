@@ -36,7 +36,7 @@ func probe_QuartzCore_AnimationObjects_fern_meadow_named_slots(_ r: Recorder) {
     a.setValue(true, forKey: "additive")
     r.record("typed", [a.mass, a.stiffness, a.damping, a.initialVelocity, CGFloat(a.beginTime),
                        CGFloat(a.repeatCount)])
-    r.record("additive", a.isAdditive)
+    r.record("typedAdditive", a.isAdditive)
     for key in ["mass", "beginTime", "repeatCount", "additive", "isAdditive", "keyPath",
                 "settlingDuration", "allowsOverdamping"] {
         r.record(key, seen(a.value(forKey: key)))

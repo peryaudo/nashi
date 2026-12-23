@@ -38,7 +38,7 @@ func probe_QuartzCore_AnimationObjects_set_spring_parameters(_ r: Recorder) {
     a.initialVelocity = -3
     a.allowsOverdamping = true
     r.record("spring", spring(a))
-    r.record("allowsOverdamping", a.allowsOverdamping)
+    r.record("typedAllowsOverdamping", a.allowsOverdamping)
     r.record("duration", a.duration)
     a.setValue(1.5, forKey: "mass")
     a.setValue(220, forKey: "stiffness")

@@ -9,7 +9,7 @@ func probe_QuartzCore_AnimationObjects_compile_type_CATransition(_ r: Recorder) 
     func require<T: CAAction & CAMediaTiming & NSCoding & NSCopying & NSSecureCoding & CVarArg
         & CustomDebugStringConvertible & CustomStringConvertible & Equatable & Hashable
         & NSObjectProtocol
-        & Sendable & SendableMetatype>(_: T.Type) {}
+        & SendableMetatype>(_: T.Type) {}
     require(CATransition.self)
     let _: (CATransition) -> Void = { a in
         let _: CATransitionType = a.type

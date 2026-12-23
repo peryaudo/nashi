@@ -6356,23 +6356,6 @@
       "compileProbe": "QuartzCore/AnimationObjects/compile_type_CAPropertyAnimation"
     },
     {
-      "name": "CAPropertyAnimation:Sendable",
-      "kind": "conformance",
-      "declaration": "extension CAPropertyAnimation : Sendable",
-      "availability": {
-        "iOS": "2.0",
-        "iPadOS": "2.0",
-        "macCatalyst": "13.1",
-        "macOS": "10.5",
-        "tvOS": "9.0",
-        "visionOS": "1.0"
-      },
-      "deprecated": false,
-      "url": "https://developer.apple.com/documentation/quartzcore/capropertyanimation",
-      "area": "QuartzCore/AnimationObjects",
-      "compileProbe": "QuartzCore/AnimationObjects/compile_type_CAPropertyAnimation"
-    },
-    {
       "name": "CAPropertyAnimation:SendableMetatype",
       "kind": "conformance",
       "declaration": "extension CAPropertyAnimation : SendableMetatype",
@@ -6666,23 +6649,6 @@
       "name": "CABasicAnimation:NSObjectProtocol",
       "kind": "conformance",
       "declaration": "extension CABasicAnimation : NSObjectProtocol",
-      "availability": {
-        "iOS": "2.0",
-        "iPadOS": "2.0",
-        "macCatalyst": "13.1",
-        "macOS": "10.5",
-        "tvOS": "9.0",
-        "visionOS": "1.0"
-      },
-      "deprecated": false,
-      "url": "https://developer.apple.com/documentation/quartzcore/cabasicanimation",
-      "area": "QuartzCore/AnimationObjects",
-      "compileProbe": "QuartzCore/AnimationObjects/compile_type_CABasicAnimation"
-    },
-    {
-      "name": "CABasicAnimation:Sendable",
-      "kind": "conformance",
-      "declaration": "extension CABasicAnimation : Sendable",
       "availability": {
         "iOS": "2.0",
         "iPadOS": "2.0",
@@ -7365,23 +7331,6 @@
       "compileProbe": "QuartzCore/AnimationObjects/compile_type_CAKeyframeAnimation"
     },
     {
-      "name": "CAKeyframeAnimation:Sendable",
-      "kind": "conformance",
-      "declaration": "extension CAKeyframeAnimation : Sendable",
-      "availability": {
-        "iOS": "2.0",
-        "iPadOS": "2.0",
-        "macCatalyst": "13.1",
-        "macOS": "10.5",
-        "tvOS": "9.0",
-        "visionOS": "1.0"
-      },
-      "deprecated": false,
-      "url": "https://developer.apple.com/documentation/quartzcore/cakeyframeanimation",
-      "area": "QuartzCore/AnimationObjects",
-      "compileProbe": "QuartzCore/AnimationObjects/compile_type_CAKeyframeAnimation"
-    },
-    {
       "name": "CAKeyframeAnimation:SendableMetatype",
       "kind": "conformance",
       "declaration": "extension CAKeyframeAnimation : SendableMetatype",
@@ -7757,23 +7706,6 @@
       "compileProbe": "QuartzCore/AnimationObjects/compile_type_CASpringAnimation"
     },
     {
-      "name": "CASpringAnimation:Sendable",
-      "kind": "conformance",
-      "declaration": "extension CASpringAnimation : Sendable",
-      "availability": {
-        "iOS": "9.0",
-        "iPadOS": "9.0",
-        "macCatalyst": "13.1",
-        "macOS": "10.11",
-        "tvOS": "9.0",
-        "visionOS": "1.0"
-      },
-      "deprecated": false,
-      "url": "https://developer.apple.com/documentation/quartzcore/caspringanimation",
-      "area": "QuartzCore/AnimationObjects",
-      "compileProbe": "QuartzCore/AnimationObjects/compile_type_CASpringAnimation"
-    },
-    {
       "name": "CASpringAnimation:SendableMetatype",
       "kind": "conformance",
       "declaration": "extension CASpringAnimation : SendableMetatype",
@@ -8135,23 +8067,6 @@
       "name": "CAAnimationGroup:NSObjectProtocol",
       "kind": "conformance",
       "declaration": "extension CAAnimationGroup : NSObjectProtocol",
-      "availability": {
-        "iOS": "2.0",
-        "iPadOS": "2.0",
-        "macCatalyst": "13.1",
-        "macOS": "10.5",
-        "tvOS": "9.0",
-        "visionOS": "1.0"
-      },
-      "deprecated": false,
-      "url": "https://developer.apple.com/documentation/quartzcore/caanimationgroup",
-      "area": "QuartzCore/AnimationObjects",
-      "compileProbe": "QuartzCore/AnimationObjects/compile_type_CAAnimationGroup"
-    },
-    {
-      "name": "CAAnimationGroup:Sendable",
-      "kind": "conformance",
-      "declaration": "extension CAAnimationGroup : Sendable",
       "availability": {
         "iOS": "2.0",
         "iPadOS": "2.0",
@@ -8803,23 +8718,6 @@
       "name": "CATransition:NSObjectProtocol",
       "kind": "conformance",
       "declaration": "extension CATransition : NSObjectProtocol",
-      "availability": {
-        "iOS": "2.0",
-        "iPadOS": "2.0",
-        "macCatalyst": "13.1",
-        "macOS": "10.5",
-        "tvOS": "9.0",
-        "visionOS": "1.0"
-      },
-      "deprecated": false,
-      "url": "https://developer.apple.com/documentation/quartzcore/catransition",
-      "area": "QuartzCore/AnimationObjects",
-      "compileProbe": "QuartzCore/AnimationObjects/compile_type_CATransition"
-    },
-    {
-      "name": "CATransition:Sendable",
-      "kind": "conformance",
-      "declaration": "extension CATransition : Sendable",
       "availability": {
         "iOS": "2.0",
         "iPadOS": "2.0",
