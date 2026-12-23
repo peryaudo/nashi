@@ -1,0 +1,232 @@
+{
+  "probe": "CoreGraphics/PathDerived/order_shared_full_side",
+  "records": [
+    {
+      "key": "highX_ab_union",
+      "kind": "value",
+      "value": {
+        "elements": [
+          [0.0, 0.0, 0.0],
+          [1.0, 200.0, 0.0],
+          [1.0, 200.0, 100.0],
+          [1.0, 0.0, 100.0],
+          [4.0]
+        ],
+        "subpaths": 1
+      }
+    },
+    {
+      "key": "highX_ab_symmetricDifference",
+      "kind": "value",
+      "value": {
+        "elements": [
+          [0.0, 0.0, 0.0],
+          [1.0, 200.0, 0.0],
+          [1.0, 200.0, 100.0],
+          [1.0, 0.0, 100.0],
+          [4.0]
+        ],
+        "subpaths": 1
+      }
+    },
+    {
+      "key": "highX_ba_union",
+      "kind": "value",
+      "value": {
+        "elements": [
+          [0.0, 0.0, 0.0],
+          [1.0, 200.0, 0.0],
+          [1.0, 200.0, 100.0],
+          [1.0, 0.0, 100.0],
+          [4.0]
+        ],
+        "subpaths": 1
+      }
+    },
+    {
+      "key": "highX_ba_symmetricDifference",
+      "kind": "value",
+      "value": {
+        "elements": [
+          [0.0, 0.0, 0.0],
+          [1.0, 200.0, 0.0],
+          [1.0, 200.0, 100.0],
+          [1.0, 0.0, 100.0],
+          [4.0]
+        ],
+        "subpaths": 1
+      }
+    },
+    {
+      "key": "lowX_ab_union",
+      "kind": "value",
+      "value": {
+        "elements": [
+          [0.0, -100.0, 0.0],
+          [1.0, 100.0, 0.0],
+          [1.0, 100.0, 100.0],
+          [1.0, -100.0, 100.0],
+          [4.0]
+        ],
+        "subpaths": 1
+      }
+    },
+    {
+      "key": "lowX_ab_symmetricDifference",
+      "kind": "value",
+      "value": {
+        "elements": [
+          [0.0, -100.0, 0.0],
+          [1.0, 100.0, 0.0],
+          [1.0, 100.0, 100.0],
+          [1.0, -100.0, 100.0],
+          [4.0]
+        ],
+        "subpaths": 1
+      }
+    },
+    {
+      "key": "lowX_ba_union",
+      "kind": "value",
+      "value": {
+        "elements": [
+          [0.0, -100.0, 0.0],
+          [1.0, 100.0, 0.0],
+          [1.0, 100.0, 100.0],
+          [1.0, -100.0, 100.0],
+          [4.0]
+        ],
+        "subpaths": 1
+      }
+    },
+    {
+      "key": "lowX_ba_symmetricDifference",
+      "kind": "value",
+      "value": {
+        "elements": [
+          [0.0, -100.0, 0.0],
+          [1.0, 100.0, 0.0],
+          [1.0, 100.0, 100.0],
+          [1.0, -100.0, 100.0],
+          [4.0]
+        ],
+        "subpaths": 1
+      }
+    },
+    {
+      "key": "highY_ab_union",
+      "kind": "value",
+      "value": {
+        "elements": [
+          [0.0, 100.0, 0.0],
+          [1.0, 100.0, 200.0],
+          [1.0, 0.0, 200.0],
+          [1.0, 0.0, 0.0],
+          [4.0]
+        ],
+        "subpaths": 1
+      }
+    },
+    {
+      "key": "highY_ab_symmetricDifference",
+      "kind": "value",
+      "value": {
+        "elements": [
+          [0.0, 100.0, 0.0],
+          [1.0, 100.0, 200.0],
+          [1.0, 0.0, 200.0],
+          [1.0, 0.0, 0.0],
+          [4.0]
+        ],
+        "subpaths": 1
+      }
+    },
+    {
+      "key": "highY_ba_union",
+      "kind": "value",
+      "value": {
+        "elements": [
+          [0.0, 100.0, 0.0],
+          [1.0, 100.0, 200.0],
+          [1.0, 0.0, 200.0],
+          [1.0, 0.0, 0.0],
+          [4.0]
+        ],
+        "subpaths": 1
+      }
+    },
+    {
+      "key": "highY_ba_symmetricDifference",
+      "kind": "value",
+      "value": {
+        "elements": [
+          [0.0, 100.0, 0.0],
+          [1.0, 100.0, 200.0],
+          [1.0, 0.0, 200.0],
+          [1.0, 0.0, 0.0],
+          [4.0]
+        ],
+        "subpaths": 1
+      }
+    },
+    {
+      "key": "lowY_ab_union",
+      "kind": "value",
+      "value": {
+        "elements": [
+          [0.0, 100.0, -100.0],
+          [1.0, 100.0, 100.0],
+          [1.0, 0.0, 100.0],
+          [1.0, 0.0, -100.0],
+          [4.0]
+        ],
+        "subpaths": 1
+      }
+    },
+    {
+      "key": "lowY_ab_symmetricDifference",
+      "kind": "value",
+      "value": {
+        "elements": [
+          [0.0, 100.0, -100.0],
+          [1.0, 100.0, 100.0],
+          [1.0, 0.0, 100.0],
+          [1.0, 0.0, -100.0],
+          [4.0]
+        ],
+        "subpaths": 1
+      }
+    },
+    {
+      "key": "lowY_ba_union",
+      "kind": "value",
+      "value": {
+        "elements": [
+          [0.0, 100.0, -100.0],
+          [1.0, 100.0, 100.0],
+          [1.0, 0.0, 100.0],
+          [1.0, 0.0, -100.0],
+          [4.0]
+        ],
+        "subpaths": 1
+      }
+    },
+    {
+      "key": "lowY_ba_symmetricDifference",
+      "kind": "value",
+      "value": {
+        "elements": [
+          [0.0, 100.0, -100.0],
+          [1.0, 100.0, 100.0],
+          [1.0, 0.0, 100.0],
+          [1.0, 0.0, -100.0],
+          [4.0]
+        ],
+        "subpaths": 1
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2881917bb2a3aae4f41690c53182fa882d79d676dcb47c17bca4a7096eac85da"
+}

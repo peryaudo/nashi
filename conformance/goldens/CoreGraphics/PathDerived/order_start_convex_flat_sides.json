@@ -1,0 +1,558 @@
+{
+  "probe": "CoreGraphics/PathDerived/order_start_convex_flat_sides",
+  "records": [
+    {
+      "key": "triangleLowY_f0",
+      "kind": "value",
+      "value": {
+        "elements": [
+          [0.0, 30.0, 80.0],
+          [1.0, 0.0, 0.0],
+          [1.0, 100.0, 0.0],
+          [4.0]
+        ],
+        "subpaths": 1
+      }
+    },
+    {
+      "key": "triangleLowY_b0",
+      "kind": "value",
+      "value": {
+        "elements": [
+          [0.0, 30.0, 80.0],
+          [1.0, 0.0, 0.0],
+          [1.0, 100.0, 0.0],
+          [4.0]
+        ],
+        "subpaths": 1
+      }
+    },
+    {
+      "key": "triangleLowY_f1",
+      "kind": "value",
+      "value": {
+        "elements": [
+          [0.0, 30.0, 80.0],
+          [1.0, 0.0, 0.0],
+          [1.0, 100.0, 0.0],
+          [4.0]
+        ],
+        "subpaths": 1
+      }
+    },
+    {
+      "key": "triangleLowY_b1",
+      "kind": "value",
+      "value": {
+        "elements": [
+          [0.0, 30.0, 80.0],
+          [1.0, 0.0, 0.0],
+          [1.0, 100.0, 0.0],
+          [4.0]
+        ],
+        "subpaths": 1
+      }
+    },
+    {
+      "key": "triangleLowY_f2",
+      "kind": "value",
+      "value": {
+        "elements": [
+          [0.0, 30.0, 80.0],
+          [1.0, 0.0, 0.0],
+          [1.0, 100.0, 0.0],
+          [4.0]
+        ],
+        "subpaths": 1
+      }
+    },
+    {
+      "key": "triangleLowY_b2",
+      "kind": "value",
+      "value": {
+        "elements": [
+          [0.0, 30.0, 80.0],
+          [1.0, 0.0, 0.0],
+          [1.0, 100.0, 0.0],
+          [4.0]
+        ],
+        "subpaths": 1
+      }
+    },
+    {
+      "key": "triangleHighY_f0",
+      "kind": "value",
+      "value": {
+        "elements": [
+          [0.0, 100.0, 80.0],
+          [1.0, 0.0, 80.0],
+          [1.0, 70.0, 0.0],
+          [4.0]
+        ],
+        "subpaths": 1
+      }
+    },
+    {
+      "key": "triangleHighY_b0",
+      "kind": "value",
+      "value": {
+        "elements": [
+          [0.0, 100.0, 80.0],
+          [1.0, 0.0, 80.0],
+          [1.0, 70.0, 0.0],
+          [4.0]
+        ],
+        "subpaths": 1
+      }
+    },
+    {
+      "key": "triangleHighY_f1",
+      "kind": "value",
+      "value": {
+        "elements": [
+          [0.0, 100.0, 80.0],
+          [1.0, 0.0, 80.0],
+          [1.0, 70.0, 0.0],
+          [4.0]
+        ],
+        "subpaths": 1
+      }
+    },
+    {
+      "key": "triangleHighY_b1",
+      "kind": "value",
+      "value": {
+        "elements": [
+          [0.0, 100.0, 80.0],
+          [1.0, 0.0, 80.0],
+          [1.0, 70.0, 0.0],
+          [4.0]
+        ],
+        "subpaths": 1
+      }
+    },
+    {
+      "key": "triangleHighY_f2",
+      "kind": "value",
+      "value": {
+        "elements": [
+          [0.0, 100.0, 80.0],
+          [1.0, 0.0, 80.0],
+          [1.0, 70.0, 0.0],
+          [4.0]
+        ],
+        "subpaths": 1
+      }
+    },
+    {
+      "key": "triangleHighY_b2",
+      "kind": "value",
+      "value": {
+        "elements": [
+          [0.0, 100.0, 80.0],
+          [1.0, 0.0, 80.0],
+          [1.0, 70.0, 0.0],
+          [4.0]
+        ],
+        "subpaths": 1
+      }
+    },
+    {
+      "key": "triangleLowX_f0",
+      "kind": "value",
+      "value": {
+        "elements": [
+          [0.0, 80.0, 30.0],
+          [1.0, 0.0, 100.0],
+          [1.0, 0.0, 0.0],
+          [4.0]
+        ],
+        "subpaths": 1
+      }
+    },
+    {
+      "key": "triangleLowX_b0",
+      "kind": "value",
+      "value": {
+        "elements": [
+          [0.0, 80.0, 30.0],
+          [1.0, 0.0, 100.0],
+          [1.0, 0.0, 0.0],
+          [4.0]
+        ],
+        "subpaths": 1
+      }
+    },
+    {
+      "key": "triangleLowX_f1",
+      "kind": "value",
+      "value": {
+        "elements": [
+          [0.0, 80.0, 30.0],
+          [1.0, 0.0, 100.0],
+          [1.0, 0.0, 0.0],
+          [4.0]
+        ],
+        "subpaths": 1
+      }
+    },
+    {
+      "key": "triangleLowX_b1",
+      "kind": "value",
+      "value": {
+        "elements": [
+          [0.0, 80.0, 30.0],
+          [1.0, 0.0, 100.0],
+          [1.0, 0.0, 0.0],
+          [4.0]
+        ],
+        "subpaths": 1
+      }
+    },
+    {
+      "key": "triangleLowX_f2",
+      "kind": "value",
+      "value": {
+        "elements": [
+          [0.0, 80.0, 30.0],
+          [1.0, 0.0, 100.0],
+          [1.0, 0.0, 0.0],
+          [4.0]
+        ],
+        "subpaths": 1
+      }
+    },
+    {
+      "key": "triangleLowX_b2",
+      "kind": "value",
+      "value": {
+        "elements": [
+          [0.0, 80.0, 30.0],
+          [1.0, 0.0, 100.0],
+          [1.0, 0.0, 0.0],
+          [4.0]
+        ],
+        "subpaths": 1
+      }
+    },
+    {
+      "key": "triangleHighX_f0",
+      "kind": "value",
+      "value": {
+        "elements": [
+          [0.0, 80.0, 100.0],
+          [1.0, 0.0, 70.0],
+          [1.0, 80.0, 0.0],
+          [4.0]
+        ],
+        "subpaths": 1
+      }
+    },
+    {
+      "key": "triangleHighX_b0",
+      "kind": "value",
+      "value": {
+        "elements": [
+          [0.0, 80.0, 100.0],
+          [1.0, 0.0, 70.0],
+          [1.0, 80.0, 0.0],
+          [4.0]
+        ],
+        "subpaths": 1
+      }
+    },
+    {
+      "key": "triangleHighX_f1",
+      "kind": "value",
+      "value": {
+        "elements": [
+          [0.0, 80.0, 100.0],
+          [1.0, 0.0, 70.0],
+          [1.0, 80.0, 0.0],
+          [4.0]
+        ],
+        "subpaths": 1
+      }
+    },
+    {
+      "key": "triangleHighX_b1",
+      "kind": "value",
+      "value": {
+        "elements": [
+          [0.0, 80.0, 100.0],
+          [1.0, 0.0, 70.0],
+          [1.0, 80.0, 0.0],
+          [4.0]
+        ],
+        "subpaths": 1
+      }
+    },
+    {
+      "key": "triangleHighX_f2",
+      "kind": "value",
+      "value": {
+        "elements": [
+          [0.0, 80.0, 100.0],
+          [1.0, 0.0, 70.0],
+          [1.0, 80.0, 0.0],
+          [4.0]
+        ],
+        "subpaths": 1
+      }
+    },
+    {
+      "key": "triangleHighX_b2",
+      "kind": "value",
+      "value": {
+        "elements": [
+          [0.0, 80.0, 100.0],
+          [1.0, 0.0, 70.0],
+          [1.0, 80.0, 0.0],
+          [4.0]
+        ],
+        "subpaths": 1
+      }
+    },
+    {
+      "key": "wide_f0",
+      "kind": "value",
+      "value": {
+        "elements": [
+          [0.0, 100.0, 40.0],
+          [1.0, 0.0, 40.0],
+          [1.0, 0.0, 0.0],
+          [1.0, 100.0, 0.0],
+          [4.0]
+        ],
+        "subpaths": 1
+      }
+    },
+    {
+      "key": "wide_b0",
+      "kind": "value",
+      "value": {
+        "elements": [
+          [0.0, 100.0, 40.0],
+          [1.0, 0.0, 40.0],
+          [1.0, 0.0, 0.0],
+          [1.0, 100.0, 0.0],
+          [4.0]
+        ],
+        "subpaths": 1
+      }
+    },
+    {
+      "key": "wide_f1",
+      "kind": "value",
+      "value": {
+        "elements": [
+          [0.0, 100.0, 40.0],
+          [1.0, 0.0, 40.0],
+          [1.0, 0.0, 0.0],
+          [1.0, 100.0, 0.0],
+          [4.0]
+        ],
+        "subpaths": 1
+      }
+    },
+    {
+      "key": "wide_b1",
+      "kind": "value",
+      "value": {
+        "elements": [
+          [0.0, 100.0, 40.0],
+          [1.0, 0.0, 40.0],
+          [1.0, 0.0, 0.0],
+          [1.0, 100.0, 0.0],
+          [4.0]
+        ],
+        "subpaths": 1
+      }
+    },
+    {
+      "key": "wide_f2",
+      "kind": "value",
+      "value": {
+        "elements": [
+          [0.0, 100.0, 40.0],
+          [1.0, 0.0, 40.0],
+          [1.0, 0.0, 0.0],
+          [1.0, 100.0, 0.0],
+          [4.0]
+        ],
+        "subpaths": 1
+      }
+    },
+    {
+      "key": "wide_b2",
+      "kind": "value",
+      "value": {
+        "elements": [
+          [0.0, 100.0, 40.0],
+          [1.0, 0.0, 40.0],
+          [1.0, 0.0, 0.0],
+          [1.0, 100.0, 0.0],
+          [4.0]
+        ],
+        "subpaths": 1
+      }
+    },
+    {
+      "key": "wide_f3",
+      "kind": "value",
+      "value": {
+        "elements": [
+          [0.0, 100.0, 40.0],
+          [1.0, 0.0, 40.0],
+          [1.0, 0.0, 0.0],
+          [1.0, 100.0, 0.0],
+          [4.0]
+        ],
+        "subpaths": 1
+      }
+    },
+    {
+      "key": "wide_b3",
+      "kind": "value",
+      "value": {
+        "elements": [
+          [0.0, 100.0, 40.0],
+          [1.0, 0.0, 40.0],
+          [1.0, 0.0, 0.0],
+          [1.0, 100.0, 0.0],
+          [4.0]
+        ],
+        "subpaths": 1
+      }
+    },
+    {
+      "key": "tall_f0",
+      "kind": "value",
+      "value": {
+        "elements": [
+          [0.0, 40.0, 100.0],
+          [1.0, 0.0, 100.0],
+          [1.0, 0.0, 0.0],
+          [1.0, 40.0, 0.0],
+          [4.0]
+        ],
+        "subpaths": 1
+      }
+    },
+    {
+      "key": "tall_b0",
+      "kind": "value",
+      "value": {
+        "elements": [
+          [0.0, 40.0, 100.0],
+          [1.0, 0.0, 100.0],
+          [1.0, 0.0, 0.0],
+          [1.0, 40.0, 0.0],
+          [4.0]
+        ],
+        "subpaths": 1
+      }
+    },
+    {
+      "key": "tall_f1",
+      "kind": "value",
+      "value": {
+        "elements": [
+          [0.0, 40.0, 100.0],
+          [1.0, 0.0, 100.0],
+          [1.0, 0.0, 0.0],
+          [1.0, 40.0, 0.0],
+          [4.0]
+        ],
+        "subpaths": 1
+      }
+    },
+    {
+      "key": "tall_b1",
+      "kind": "value",
+      "value": {
+        "elements": [
+          [0.0, 40.0, 100.0],
+          [1.0, 0.0, 100.0],
+          [1.0, 0.0, 0.0],
+          [1.0, 40.0, 0.0],
+          [4.0]
+        ],
+        "subpaths": 1
+      }
+    },
+    {
+      "key": "tall_f2",
+      "kind": "value",
+      "value": {
+        "elements": [
+          [0.0, 40.0, 100.0],
+          [1.0, 0.0, 100.0],
+          [1.0, 0.0, 0.0],
+          [1.0, 40.0, 0.0],
+          [4.0]
+        ],
+        "subpaths": 1
+      }
+    },
+    {
+      "key": "tall_b2",
+      "kind": "value",
+      "value": {
+        "elements": [
+          [0.0, 40.0, 100.0],
+          [1.0, 0.0, 100.0],
+          [1.0, 0.0, 0.0],
+          [1.0, 40.0, 0.0],
+          [4.0]
+        ],
+        "subpaths": 1
+      }
+    },
+    {
+      "key": "tall_f3",
+      "kind": "value",
+      "value": {
+        "elements": [
+          [0.0, 40.0, 100.0],
+          [1.0, 0.0, 100.0],
+          [1.0, 0.0, 0.0],
+          [1.0, 40.0, 0.0],
+          [4.0]
+        ],
+        "subpaths": 1
+      }
+    },
+    {
+      "key": "tall_b3",
+      "kind": "value",
+      "value": {
+        "elements": [
+          [0.0, 40.0, 100.0],
+          [1.0, 0.0, 100.0],
+          [1.0, 0.0, 0.0],
+          [1.0, 40.0, 0.0],
+          [4.0]
+        ],
+        "subpaths": 1
+      }
+    },
+    {
+      "key": "builtRect",
+      "kind": "value",
+      "value": {
+        "elements": [
+          [0.0, 100.0, 40.0],
+          [1.0, 0.0, 40.0],
+          [1.0, 0.0, 0.0],
+          [1.0, 100.0, 0.0],
+          [4.0]
+        ],
+        "subpaths": 1
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "5802dad52a1269b14299a967941f8e75ac376c450277568d388ff1469e89f934"
+}
