@@ -30,7 +30,13 @@ func probe_CoreGraphics_LayersAndConsumers_copper_meadow_stretch(_ r: Recorder) 
     let points = [(5, 16), (5, 17), (5, 18), (5, 19), (16, 10), (17, 10)]
     r.record("layer", pixels(target, points), as: .sample)
     target.clear(CGRect(x: 0, y: 0, width: 32, height: 32))
-    target.draw(layer.context!.makeImage()!, in: rect)
+    let drawn = bitmap(6, 10)
+    drawn.setFillColor(red: 0, green: 1, blue: 1, alpha: 1)
+    drawn.fill(CGRect(x: 0, y: 0, width: 6, height: 5))
+    drawn.setFillColor(red: 1, green: 0, blue: 1, alpha: 1)
+    drawn.fill(CGRect(x: 0, y: 5, width: 6, height: 5))
+    r.record("contextHasImage", layer.context!.makeImage() != nil)
+    target.draw(drawn.makeImage()!, in: rect)
     r.record("image", pixels(target, points), as: .sample)
     withExtendedLifetime(target) {}
 }
