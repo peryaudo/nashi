@@ -211,7 +211,7 @@ private extension View {
                 List { Text("Oak") }.navigationTitle("Grove").toolbar { ToolbarItem { item } }
             }
         }
-        @MainActor func inspect<V: View>(_ root: V, shaped: Bool) {
+        @MainActor func inspect<V: View>(_ root: V, inset: CGFloat = 14, shaped: Bool) {
             mounted(root) { host, window in
                 let bar = descendants(host.view, of: UINavigationBar.self).first!
                 // The item's view has the frame of its text.
@@ -219,8 +219,8 @@ private extension View {
                     String(describing: type(of: $0)) == "NavigationToolbarHostingView"
                 }!
                 let text = item.convert(item.bounds, to: window)
-                // The text in its middle, 28 wider than the text, 44 high, ending 16 from the bar's edge.
-                let shape = CGRect(x: text.minX - 14, y: text.midY - 22, width: text.width + 28, height: 44)
+                // The text in its middle, `inset` past it on each side, 44 high, ending 16 from the bar's edge.
+                let shape = CGRect(x: text.minX - inset, y: text.midY - 22, width: text.width + 2 * inset, height: 44)
                 precondition(!shaped || abs(shape.maxX - (window.bounds.maxX - 16)) < 0.5, "the shape ends at \(shape.maxX)")
                 let inside = drawing(window, at: [
                     CGPoint(x: shape.minX + 3, y: shape.midY), CGPoint(x: shape.maxX - 4, y: shape.midY),
@@ -234,7 +234,9 @@ private extension View {
             }
         }
         inspect(content(Button(action: {}) { Text("Plant") }), shaped: true)
-        inspect(content(Text("Plant")), shaped: false)
+        // An item that is no button has the shape 4 past it; a hidden one has none.
+        inspect(content(Text("Plant")), inset: 4, shaped: true)
+        inspect(content(Text("Plant").hidden()), inset: 4, shaped: false)
         // A text too narrow to fill the item's capsule: the shape is that capsule, 44 wide around it.
         mounted(content(Button(action: {}) { Text("A") })) { host, window in
             let bar = descendants(host.view, of: UINavigationBar.self).first!
