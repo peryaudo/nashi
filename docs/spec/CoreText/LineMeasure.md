@@ -304,18 +304,18 @@ using different strings and dimensions from the public probes.
 ## How the public probes find the font
 
 For BIZ-only measurement probes the file lookup tries the app bundle and, on the target, searches the
-ancestors of ProbeHost's working directory for `conformance/fonts/`. The runner launches the host in an
+ancestors of ProbeHost's working directory for `conformance/fonts/`. The public probes that name Liberation
+Sans do the same on the target and keep their source-path lookup after it. The runner launches the host in an
 empty directory beneath the checkout and compiles staged copies of probe sources, so a fixed number of
 source-path parents or a checkout-relative path from the working directory cannot reliably locate the fonts.
 An existing file is required before registration. Each registered face is checked by its PostScript name,
 including when repeat registration returns false. If a file or face cannot be had, the probe records its
-unavailability instead of measuring a fallback. The existing Liberation Sans probes and the registration
-experiment retain their original lookup and source as required by the item scope.
+unavailability instead of measuring a fallback.
 
 On the simulator (`canImport(Darwin)`), a successful explicit process registration is undone at the end of a probe with
 [`CTFontManagerUnregisterFontsForURL`](https://developer.apple.com/documentation/coretext/ctfontmanagerunregisterfontsforurl(_:_:_:)).
-A registration that was already present is left in place. On the target the registration lasts as long as the process (D5);
-unregistration is in the gaps file. No probe records a filesystem path.
+A registration that was already present is left in place. The probes that register Liberation Sans undo it on the
+target too, since the probes of a run share a process; the other probes leave their registration there. No probe records a filesystem path.
 
 ## Oracle answers
 
@@ -451,4 +451,6 @@ still record unavailability, so their passing results do not verify proportional
 
 - The oracle's app holds the Liberation files as unregistered resources (ADR-0296). The probes named in the gaps file are still to
   be recorded with them, which also lets a successful first registration be seen (U4).
+  `line_unregistered_file_kerning` also records whether the name is found before the registration; it is to be read
+  only under the standing state, in which every probe that registered the file has unregistered it.
 - Matrices other than the identity, and nonfinite or negative sizes and dimensions, are not observed.

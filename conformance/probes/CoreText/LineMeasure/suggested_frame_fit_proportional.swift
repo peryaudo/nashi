@@ -1,4 +1,5 @@
 // SPDX-License-Identifier: Apache-2.0
+// The oracle's app holds the Liberation Sans files, not registered with the system (ADR-0296).
 import CoreText
 import CoreGraphics
 import Foundation
@@ -9,6 +10,18 @@ func probe_CoreText_LineMeasure_suggested_frame_fit_proportional(_ r: Recorder) 
         if let bundled = Bundle.main.url(forResource: filename, withExtension: "ttf") {
             return bundled
         }
+        #if !canImport(Darwin)
+        // The target's host runs in a directory beneath the checkout and builds staged
+        // copies of the sources, so the file is found from the working directory.
+        var directory = URL(fileURLWithPath: FileManager.default.currentDirectoryPath, isDirectory: true)
+        for _ in 0..<32 {
+            let candidate = directory.appendingPathComponent("conformance/fonts/" + filename + ".ttf")
+            if FileManager.default.fileExists(atPath: candidate.path) { return candidate }
+            let parent = directory.deletingLastPathComponent()
+            if parent.path == directory.path { break }
+            directory = parent
+        }
+        #endif
         var source = URL(fileURLWithPath: #filePath)
         for _ in 0..<4 { source.deleteLastPathComponent() }
         let fromSource = source.appendingPathComponent("fonts/" + filename + ".ttf")
@@ -24,11 +37,9 @@ func probe_CoreText_LineMeasure_suggested_frame_fit_proportional(_ r: Recorder) 
         }
     }
     defer {
-        #if canImport(Darwin)
         for url in registered {
             _ = CTFontManagerUnregisterFontsForURL(url as CFURL, .process, nil)
         }
-        #endif
     }
     func checkedFont(_ name: String, _ size: CGFloat) -> CTFont? {
         let font = CTFontCreateWithName(name as CFString, size, nil)

@@ -29,7 +29,7 @@ says so. Read from the topic lists under https://developer.apple.com/documentati
   features, tables, character sets, glyph lookup, advances and bounds; the full, display and localized names;
   the bounding box, underline and slant metrics. A font matrix other than nil or the identity.
 - **Font manager**: everything but `CTFontManagerRegisterFontsForURL` in the process scope: registration of
-  several files, unregistration, the persistent and user scopes, descriptors from files or data, and error cases beyond the three
+  several files, unregistration (but for the call the probes make to restore the process), the persistent and user scopes, descriptors from files or data, and error cases beyond the three
   process registration errors observed in `registration_error_details`.
 - `CTFontManagerScope.session` has an entry for macOS only and no declaration.
 - The type identifiers (`CTFontGetTypeID` and the like) and the functions of `CFArray`, `CFAttributedString` and
@@ -47,10 +47,11 @@ that the simulator answers the same. Open are kerning, the table the metrics com
 0 in line heights, and breaks in a kerned paragraph.
 
 The simulator's app now also holds the two Liberation Sans files, not registered with the system
-(ADR-0296). These public probes name Liberation Sans, and their goldens were recorded before that: they
-record the font as unavailable until the oracle runs them again, which takes a change of each probe's source,
-since an unchanged probe is answered from the cache:
+(ADR-0296). The public probes that name the font, and `line_unregistered_file_kerning`, have changed
+sources and wait for the oracle. Until their new goldens are recorded, the old goldens say the font is
+unavailable, and none of this is verified:
 
+- `line_unregistered_file_kerning`
 - `font_metrics_proportional`, `font_name_proportional`, `registration_results`
 - `line_pair_kerning`, `line_space_kerning`, `line_ligatures`
 - `break_paragraph_regular`, `break_paragraph_bold`
@@ -58,6 +59,12 @@ since an unchanged probe is answered from the cache:
 - `frame_origins_proportional`, `suggested_frame_fit_proportional`
 
 `font_name_matching` has the name too, but only in the list that a fallback is compared with, and its golden holds.
+
+These probes now call `CTFontManagerUnregisterFontsForURL` on the target too, which the target does not
+yet declare, so they do not build there until it does. Without it a registration would stay for the later
+probes of the same process, and `registration_results` and `line_unregistered_file_kerning` would depend on
+their order. Open, not verified against the oracle: an entry for the function in `api-docs/CoreText.json`
+and its compile probe.
 
 ## Probe setup outside the single-font scope
 
