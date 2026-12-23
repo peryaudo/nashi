@@ -73,3 +73,4 @@ The final target Text run reported 52/53 passing. The four Bool and Character ru
 See [SystemFont](SystemFont.md) for the additional system-font probe results.
 
 - Review finding open, not verified against the oracle: `Sources/UIKit/UIFont.swift`:222: The line height and frame of SwiftUI Text in a named font with nonzero leading (for example LiberationSans-Bold through Font.custom) are not verified against the oracle.
+- Review finding open, not verified against the oracle: `Sources/UIKit/UIFont.swift`:184: `Text` in `Font.custom(_:fixedSize:)` with a registered face that has a line gap (Liberation Sans), one and several lines: the line height is not verified against the oracle.

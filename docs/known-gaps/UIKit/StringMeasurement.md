@@ -26,3 +26,7 @@ inferred from records.
 ## Not declared
 
 `NSStringDrawingContext.minimumTrackingAdjustment` and `actualTrackingAdjustment`: their pages name watchOS only.
+
+- Review finding open, not verified against the oracle: `Sources/UIKit/NSStringDrawing.swift`:114: `boundingRect(with:options:attributes:context:)` and `boundingRect(with:options:context:)` with U+00A0, U+2007 or U+202F at a wrap point, at the end of a kept line or before an ellipsis: whether they count as trailing white space is not verified against the oracle.
+- Review finding open, not verified against the oracle: `Sources/UIKit/NSStringDrawing.swift`:391: `NSAttributedString.boundingRect(with:options:context:)` with a `minimumScaleFactor` so small that a scaled point size rounds to 0 traps; the target behavior is not verified against the oracle.
+- Review finding open, not verified against the oracle: `Sources/UIKit/UIFont.swift`:345: `NSString.size(withAttributes:)` of the empty string with `nil` or empty attributes traps; its size is not verified against the oracle.
