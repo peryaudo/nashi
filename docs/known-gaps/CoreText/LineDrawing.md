@@ -23,3 +23,4 @@
   recorded sign changes (U45 of the memo) all have a = d, so whether b is compared with a or with d, and what
   happens at equality, is not established. The target traps on these metrics. Settling it takes new records and
   an oracle run.
+- Review finding open, not verified against the oracle: `Sources/CoreText/LineDrawing.swift`:69: CTLineDraw of a line whose first range has a foreground color attribute and whose second range has kCTForegroundColorFromContextAttributeName true, with a context fill color differing from both: the color of the second range.
