@@ -21,7 +21,7 @@ struct RampCells {
     // The cell, counted from 1, of a parameter within the ramp.
     func cell(_ t: Double) -> Double {
         let parameter = (t * Self.parameterSteps).rounded(.down) / Self.parameterSteps
-        return (parameter * (count - Self.shortfall)).rounded(.down) + 1
+        return max(1, (parameter * (count - Self.shortfall)).rounded(.down) + 1)
     }
 
     // Cell 0 and cell `count` + 1 lie just beyond the ramp's ends.
