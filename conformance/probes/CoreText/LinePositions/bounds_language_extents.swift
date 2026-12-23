@@ -32,7 +32,7 @@ func probe_CoreText_LinePositions_bounds_language_extents(_ r: Recorder) {
         }
         #endif
     }
-    for file in ["BIZUDGothic-Regular", "LiberationSans-Regular"] {
+    for file in ["BIZUDGothic-Regular", "LiberationSans-Regular", "BIZUDGothic-Bold", "LiberationSans-Bold"] {
         guard let url = fontURL(file) else {
             r.record("testFontAvailable", false)
             return
@@ -86,4 +86,44 @@ func probe_CoreText_LinePositions_bounds_language_extents(_ r: Recorder) {
     describe(sans, "sans")
     bounds(sans, "sans.none", [])
     bounds(sans, "sans.extents", .includeLanguageExtents)
+    guard let bizFont10 = checkedFont("BIZUDGothic-Regular", 10) else { return }
+    let bizLine10 = makeLine("Hello", bizFont10)
+    describe(bizLine10, "bizLine10")
+    bounds(bizLine10, "bizLine10.none", [])
+    bounds(bizLine10, "bizLine10.extents", .includeLanguageExtents)
+    guard let bizFont40 = checkedFont("BIZUDGothic-Regular", 40) else { return }
+    let bizLine40 = makeLine("Hello", bizFont40)
+    describe(bizLine40, "bizLine40")
+    bounds(bizLine40, "bizLine40.none", [])
+    bounds(bizLine40, "bizLine40.extents", .includeLanguageExtents)
+    guard let libFont10 = checkedFont("LiberationSans", 10) else { return }
+    let libLine10 = makeLine("Typography", libFont10)
+    describe(libLine10, "libLine10")
+    bounds(libLine10, "libLine10.none", [])
+    bounds(libLine10, "libLine10.extents", .includeLanguageExtents)
+    guard let libFont40 = checkedFont("LiberationSans", 40) else { return }
+    let libLine40 = makeLine("Typography", libFont40)
+    describe(libLine40, "libLine40")
+    bounds(libLine40, "libLine40.none", [])
+    bounds(libLine40, "libLine40.extents", .includeLanguageExtents)
+    guard let bizBoldFont10 = checkedFont("BIZUDGothic-Bold", 10) else { return }
+    let bizBoldLine10 = makeLine("日本\u{8A9E}\u{3002}", bizBoldFont10)
+    describe(bizBoldLine10, "bizBoldLine10")
+    bounds(bizBoldLine10, "bizBoldLine10.none", [])
+    bounds(bizBoldLine10, "bizBoldLine10.extents", .includeLanguageExtents)
+    guard let bizBoldFont40 = checkedFont("BIZUDGothic-Bold", 40) else { return }
+    let bizBoldLine40 = makeLine("日本\u{8A9E}\u{3002}", bizBoldFont40)
+    describe(bizBoldLine40, "bizBoldLine40")
+    bounds(bizBoldLine40, "bizBoldLine40.none", [])
+    bounds(bizBoldLine40, "bizBoldLine40.extents", .includeLanguageExtents)
+    guard let libBoldFont10 = checkedFont("LiberationSans-Bold", 10) else { return }
+    let libBoldLine10 = makeLine("Typography", libBoldFont10)
+    describe(libBoldLine10, "libBoldLine10")
+    bounds(libBoldLine10, "libBoldLine10.none", [])
+    bounds(libBoldLine10, "libBoldLine10.extents", .includeLanguageExtents)
+    guard let libBoldFont40 = checkedFont("LiberationSans-Bold", 40) else { return }
+    let libBoldLine40 = makeLine("Typography", libBoldFont40)
+    describe(libBoldLine40, "libBoldLine40")
+    bounds(libBoldLine40, "libBoldLine40.none", [])
+    bounds(libBoldLine40, "libBoldLine40.extents", .includeLanguageExtents)
 }
