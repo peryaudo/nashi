@@ -2082,18 +2082,23 @@ open class UIWindow: UIView {
 
 @MainActor
 internal final class WindowPresentationView: UIView {
-    // docs/spec/SwiftUI/Sheet.md, "Drawing": neither is a layer value of the tree.
+    // docs/spec/SwiftUI/Sheet.md, "Drawing": none of these is a layer value of the tree.
     internal var dimsBehindSheet = false { didSet { updateDimming() } }
     internal func cutSheetCorners() {
-        layer.nashiCornerCut = { bounds in
-            let radius: CGFloat = 38
+        layer.nashiCornerCut = Self.smoothCut(radius: 38, atBottom: false)
+        layer.nashiScreenCornerCut = Self.smoothCut(radius: 62, atBottom: true)
+    }
+    private static func smoothCut(radius: CGFloat, atBottom: Bool) -> (CGRect) -> (outline: CGPath, corners: [CGRect]) {
+        { bounds in
             let path = CGMutablePath()
-            path.addContinuousRoundedRect(bounds, corners: [.topLeft, .topRight], radius: radius)
+            path.addContinuousRoundedRect(bounds, corners: atBottom ? [.bottomLeft, .bottomRight] : [.topLeft, .topRight],
+                                          radius: radius)
             // A smooth corner reaches 1.528665 radii along each side.
             let side = (1.528665 * radius).rounded(.up)
             let width = min(side, bounds.width), height = min(side, bounds.height)
-            return (path, [CGRect(x: bounds.minX, y: bounds.minY, width: width, height: height),
-                           CGRect(x: bounds.maxX - width, y: bounds.minY, width: width, height: height)])
+            let y = atBottom ? bounds.maxY - height : bounds.minY
+            return (path, [CGRect(x: bounds.minX, y: y, width: width, height: height),
+                           CGRect(x: bounds.maxX - width, y: y, width: width, height: height)])
         }
     }
     internal override func userInterfaceStyleDidChange() {

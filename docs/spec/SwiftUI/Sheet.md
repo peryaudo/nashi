@@ -165,6 +165,13 @@ So the target draws the top corners as the smooth corners of `UIBezierPath(round
 are the sheet's recorded ones within a pixel, those of a quarter circle of 38 are 3 points short on the first line. The radius is an inference from the agreement with the control. The dimming and the cut
 are drawing only: no view or layer value changes. The dimming's alpha follows the user interface style of the view that holds the sheet, under `overrideUserInterfaceStyle`.
 
+### The picture of the screen
+
+The simulator's picture of the whole screen differs from its offscreen drawing: in the first app's `flag` step (bucket key `shots/mac/549b181107a6e0b776acf2bdf61b64b39a1ec3e628b39c5e1d201efaa4bcfcd4/apps/clean-architecture-swiftui/24a788323d398db2870891fde41a6849c30b49230aae319a8508fadcff080831/flag.png`) the two
+bottom corners are cut too, and the dimmed presenter shows in the cuts. The pictures of the steps without a sheet have no such cut, so it is the sheet's shape and not the display's. Read from the edge of the cut in that
+picture, the bottom corners fit the same smooth curve with a radius of about 62 points (the same reading gives 38.5 for the top corners). The target takes 62 and cuts the bottom corners only in the picture that
+`nashi screenshot` takes; `drawHierarchy(in:afterScreenUpdates:)` and `layer.render(in:)` keep them square (W1). One picture of one screen size fixes the radius; it is a plausible look (ADR-0301), not a matched value.
+
 ## Probe coverage
 
 The compile probe checks the omitted callback, an explicit nil callback with multiple builder children, and an explicit callback. The public behavioral probes mount in a visible window and record the window tree, controller existence, style and frame, local and outer preference frames, body counts, environment readings, and the binding and lifecycle journal after each settled step. Animations are disabled for the duration of each scenario and restored afterward, so these records describe the settled presentation rather than the transition.

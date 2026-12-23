@@ -47,9 +47,11 @@ open class CALayer: NSObject, NSSecureCoding {
     open var isHidden = false
     open var masksToBounds = false
     // Drawing that is no layer value: the black laid over the superlayer behind this layer,
-    // and the outline that cuts this layer and its sublayers within the corner rectangles.
+    // and the outlines that cut this layer and its sublayers within the corner rectangles.
+    // The screen's cut shows only in a picture of the screen.
     package var nashiBackdropAlpha: CGFloat = 0
     package var nashiCornerCut: ((CGRect) -> (outline: CGPath, corners: [CGRect]))?
+    package var nashiScreenCornerCut: ((CGRect) -> (outline: CGPath, corners: [CGRect]))?
     open var backgroundColor: CGColor?
     open var borderWidth: CGFloat = 0
     open var borderColor: CGColor? = CGColor(srgbRed: 0, green: 0, blue: 0, alpha: 1)
@@ -920,12 +922,15 @@ open class CALayer: NSObject, NSSecureCoding {
             ctx.setFillColor(CGColor(srgbRed: 0, green: 0, blue: 0, alpha: nashiBackdropAlpha))
             ctx.fill(superlayer.bounds.offsetBy(dx: bounds.minX - frame.minX, dy: bounds.minY - frame.minY))
         }
-        if let cut = nashiCornerCut?(bounds) {
-            ctx.clip(to: bounds)
-            ctx.drawCut(by: cut.outline, at: cut.corners) { renderComposed(in: ctx) }
-        } else {
-            renderComposed(in: ctx)
-        }
+        let screenCut = ctx.nashiPicturesScreen ? nashiScreenCornerCut?(bounds) : nil
+        let cuts = [nashiCornerCut?(bounds), screenCut].compactMap { $0 }
+        if !cuts.isEmpty { ctx.clip(to: bounds) }
+        renderComposed(in: ctx, cutBy: cuts[...])
+    }
+
+    private func renderComposed(in ctx: CGContext, cutBy cuts: ArraySlice<(outline: CGPath, corners: [CGRect])>) {
+        guard let cut = cuts.first else { return renderComposed(in: ctx) }
+        ctx.drawCut(by: cut.outline, at: cut.corners) { renderComposed(in: ctx, cutBy: cuts.dropFirst()) }
     }
 
     private func renderComposed(in ctx: CGContext) {

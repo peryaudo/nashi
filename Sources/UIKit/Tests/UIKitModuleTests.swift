@@ -2718,6 +2718,123 @@ final class SwiftUIAppSceneTests: XCTestCase {
         XCTAssertTrue(ended.silentSuccess, ended.everything)
     }
 
+    func testSessionScreenshotCutsTheSheetsBottomCorners() throws {
+        let build = try ModuleBuild.made()
+        let flags = try Flags.read(repository.appendingPathComponent(".build/nashi-target"))
+        let source = """
+            import UIKit
+            import ImageIO
+            import Foundation
+            import Glibc
+            // The session's picture, asked for over the socket `nashi screenshot` uses.
+            func request(_ directory: String) -> [UInt8] {
+                let descriptor = open(directory, O_RDONLY | O_DIRECTORY)
+                let client = socket(AF_UNIX, Int32(SOCK_STREAM.rawValue), 0)
+                precondition(descriptor >= 0 && client >= 0)
+                var address = sockaddr_un()
+                address.sun_family = sa_family_t(AF_UNIX)
+                withUnsafeMutableBytes(of: &address.sun_path) {
+                    $0.copyBytes(from: "/proc/self/fd/\\(descriptor)/requests.sock".utf8)
+                }
+                let connected = withUnsafePointer(to: &address) {
+                    $0.withMemoryRebound(to: sockaddr.self, capacity: 1) {
+                        connect(client, $0, socklen_t(MemoryLayout<sockaddr_un>.size))
+                    }
+                }
+                var screenshot: UInt8 = 2
+                precondition(connected == 0 && send(client, &screenshot, 1, 0) == 1)
+                var response: [UInt8] = []
+                var chunk = [UInt8](repeating: 0, count: 65536)
+                while true {
+                    let count = recv(client, &chunk, chunk.count, 0)
+                    precondition(count >= 0)
+                    if count == 0 { break }
+                    response += chunk[0..<count]
+                }
+                close(client)
+                close(descriptor)
+                precondition(response.count > 9 && response[0] == 0, "no screenshot")
+                return Array(response[9...])
+            }
+            func bitmap(_ width: Int, _ height: Int) -> CGContext {
+                CGContext(data: nil, width: width, height: height, bitsPerComponent: 8, bytesPerRow: width * 4,
+                          space: CGColorSpaceCreateDeviceRGB(),
+                          bitmapInfo: CGBitmapInfo.byteOrder32Big.rawValue | CGImageAlphaInfo.premultipliedLast.rawValue)!
+            }
+            func pixel(_ context: CGContext, _ x: Int, _ y: Int) -> [Int] {
+                let bytes = context.data!.assumingMemoryBound(to: UInt8.self)
+                return (0..<3).map { Int(bytes[y * context.bytesPerRow + x * 4 + $0]) }
+            }
+            @MainActor func verify(_ png: [UInt8], _ window: UIWindow) {
+                let source = CGImageSourceCreateWithData(Data(png) as CFData, nil)!
+                let image = CGImageSourceCreateImageAtIndex(source, 0, nil)!
+                let width = image.width, height = image.height
+                precondition(width == 1206 && height == 2622)
+                let picture = bitmap(width, height)
+                picture.draw(image, in: CGRect(x: 0, y: 0, width: width, height: height))
+                // The ground is the green presenter under the sheet's dimming; the sheet is blue.
+                let ground = [0, 204, 0], blue = [0, 0, 255]
+                precondition(pixel(picture, 3, 3) == ground, "\\(pixel(picture, 3, 3))")
+                for (edge, step) in [(0, 1), (width - 1, -1)] {
+                    for inset in [0, 40] {
+                        let found = pixel(picture, edge + step * inset, height - 1 - inset)
+                        precondition(found == ground, "bottom corner at \\(inset): \\(found)")
+                    }
+                    precondition(pixel(picture, edge + step * 70, height - 71) == blue)
+                    precondition(pixel(picture, edge, height - 300) == blue)
+                }
+                precondition(pixel(picture, width / 2, height - 1) == blue)
+
+                // Drawing the window is not a picture of the screen: its bottom corners stay square.
+                let size = window.bounds.size
+                let drawn = bitmap(Int(size.width), Int(size.height))
+                drawn.translateBy(x: 0, y: size.height)
+                drawn.scaleBy(x: 1, y: -1)
+                UIGraphicsPushContext(drawn)
+                precondition(window.drawHierarchy(in: window.bounds, afterScreenUpdates: true))
+                UIGraphicsPopContext()
+                for x in [0, Int(size.width) - 1] {
+                    precondition(pixel(drawn, x, Int(size.height) - 1) == blue, "drawn \\(pixel(drawn, x, Int(size.height) - 1))")
+                }
+            }
+            class Delegate: UIResponder, UIApplicationDelegate {
+                var window: UIWindow?
+                func application(_ application: UIApplication, didFinishLaunchingWithOptions options: [UIApplication.LaunchOptionsKey: Any]?) -> Bool {
+                    let window = UIWindow(frame: UIScreen.main.bounds)
+                    let presenter = UIViewController()
+                    presenter.view.backgroundColor = UIColor(red: 0, green: 1, blue: 0, alpha: 1)
+                    window.rootViewController = presenter
+                    self.window = window
+                    window.makeKeyAndVisible()
+                    let sheet = UIViewController()
+                    sheet.modalPresentationStyle = .pageSheet
+                    sheet.view.backgroundColor = UIColor(red: 0, green: 0, blue: 1, alpha: 1)
+                    presenter.present(sheet, animated: false) {
+                        let directory = String(cString: getenv("NASHI_SESSION_DIRECTORY")!)
+                        Thread.detachNewThread {
+                            let png = request(directory)
+                            DispatchQueue.main.async {
+                                MainActor.assumeIsolated { verify(png, window) }
+                                try! FileManager.default.removeItem(atPath: directory)
+                                exit(0)
+                            }
+                        }
+                    }
+                    return true
+                }
+            }
+            var template = Array("/tmp/nashi-sheet-XXXXXX".utf8CString)
+            precondition(template.withUnsafeMutableBufferPointer { mkdtemp($0.baseAddress!) != nil })
+            setenv("NASHI_SESSION_DIRECTORY", String(decoding: template.dropLast().map { UInt8(bitPattern: $0) }, as: UTF8.self), 1)
+            _ = UIApplicationMain(CommandLine.argc, CommandLine.unsafeArgv, nil, NSStringFromClass(Delegate.self))
+            """
+        let (compiled, program) = try build.compile(source, name: "sheet-screenshot", with: flags)
+        XCTAssertTrue(compiled.silentSuccess, compiled.everything)
+        guard compiled.silentSuccess else { return }
+        let ended = try execute([program.path])
+        XCTAssertTrue(ended.silentSuccess, ended.everything)
+    }
+
     func testHostedSwitchWrittenInOnAppearShowsNoChange() throws {
         let build = try ModuleBuild.made()
         var flags = try Flags.read(repository.appendingPathComponent(".build/nashi-target"))

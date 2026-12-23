@@ -112,6 +112,7 @@ private func screenshot(_ window: UIWindow) -> SessionResponse {
     context.scaleBy(x: scale, y: -scale)
     context.translateBy(x: -bounds.origin.x, y: -bounds.origin.y)
     window.requireStillImages()
+    context.nashiPicturesScreen = true
     window.layer.render(in: context)
     var rgba = withExtendedLifetime(context) {
         Array(UnsafeRawBufferPointer(start: data, count: byteCount))

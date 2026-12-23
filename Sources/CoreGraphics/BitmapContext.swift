@@ -21,6 +21,8 @@ fileprivate struct UnboundedRectangle {
 }
 
 public final class CGContext: Hashable {
+    // Set on the bitmap that becomes a picture of the screen (CALayer.nashiScreenCornerCut).
+    package var nashiPicturesScreen = false
     package internal(set) var imageWeightComputations = 0
     package internal(set) var imageComponentConversions = 0
 

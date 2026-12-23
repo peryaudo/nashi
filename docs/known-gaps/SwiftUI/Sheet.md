@@ -41,7 +41,8 @@ At most the probes of the first review round cover these. Such probes may fail o
 
 ## Drawing
 
-- The bottom corners are drawn square: the simulator's offscreen drawing does not cut them ([memo](../../spec/SwiftUI/Sheet.md#drawing), W1).
+- The bottom corners are cut only in the picture `nashi screenshot` takes; drawing the window keeps them square, as the simulator's offscreen drawing does ([memo](../../spec/SwiftUI/Sheet.md#the-picture-of-the-screen)).
+  Their radius of 62 points is read from one picture of one screen, and is not established for another screen size.
 - `drawn_mask_control` does not build on the target: it names `CALayer.cornerCurve` with `.continuous`, of the type `CALayerCornerCurve`, which the target does not declare
   ([QuartzCore/CALayer](../QuartzCore/CALayer.md)). The corner radius of a view's own mask is drawn as before.
 - The dark style changes only the dimming, `UIView.backgroundColor` given a dynamic color, a `UILabel` the target draws and SwiftUI's `colorScheme`; the colors the target's controls and bars are drawn with stay
