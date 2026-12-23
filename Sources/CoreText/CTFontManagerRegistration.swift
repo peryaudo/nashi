@@ -41,14 +41,16 @@ public func CTFontManagerRegisterFontURLs(
     _ registrationHandler: ((CFArray, Bool) -> Bool)?
 ) {
     // `enabled` false leaves the fonts findable and listed (disabled_registration).
-    perform(fontURLs, scope, registrationHandler, member: "CTFontManagerRegisterFontURLs(_:_:_:_:)", register)
+    perform(fontURLs, scope, registrationHandler, .registration,
+            member: "CTFontManagerRegisterFontURLs(_:_:_:_:)", register)
 }
 
 public func CTFontManagerUnregisterFontURLs(
     _ fontURLs: CFArray, _ scope: CTFontManagerScope,
     _ registrationHandler: ((CFArray, Bool) -> Bool)?
 ) {
-    perform(fontURLs, scope, registrationHandler, member: "CTFontManagerUnregisterFontURLs(_:_:_:)", unregister)
+    perform(fontURLs, scope, registrationHandler, .unregistration,
+            member: "CTFontManagerUnregisterFontURLs(_:_:_:)", unregister)
 }
 
 public func CTFontManagerCopyAvailablePostScriptNames() -> CFArray {
@@ -59,37 +61,38 @@ public func CTFontManagerCopyAvailableFontFamilyNames() -> CFArray {
     Set(fontRegistry.registeredFaces().map(\.family)).sorted() as NSArray
 }
 
+enum FontManagerAction: String {
+    case registration, unregistration
+}
+
 // The handler is called once, on the calling thread, before the call returns, so its answer has
 // nothing left to stop (register_handler_false_bad_first).
 private func perform(
     _ fontURLs: CFArray, _ scope: CTFontManagerScope, _ handler: ((CFArray, Bool) -> Bool)?,
-    member: String, _ operation: (URL) -> CTFontManagerError?
+    _ action: FontManagerAction, member: String, _ operation: (URL) -> CTFontManagerError?
 ) {
     let urls = (fontURLs as [AnyObject]).map { element -> URL in
         guard let url = element as? URL else { nashiUnimplemented(member) }
         return url
     }
     let errors: [NSError]
-    if urls.isEmpty {
+    if scope == .persistent {
+        // One error holds every file, and no file makes no error (scope_persistent, register_array_empty).
+        errors = urls.isEmpty ? [] : [fontError(.missingEntitlement, urls, action)]
+    } else if let refused = refusal(of: scope) {
+        errors = urls.map { fontError(refused, [$0], action) }
+    } else if urls.isEmpty {
         errors = [NSError(domain: NSPOSIXErrorDomain, code: Int(EINVAL), userInfo: nil)]
-    } else if scope == .persistent {
-        errors = urls.map { fontError(.missingEntitlement, $0) }
-    } else if let refused = refusal(of: scope, member: member) {
-        errors = urls.map { fontError(refused, $0) }
     } else {
-        errors = urls.compactMap { url in operation(url).map { fontError($0, url) } }
+        errors = urls.compactMap { url in operation(url).map { fontError($0, [url], action) } }
     }
     _ = handler?(errors as NSArray, true)
 }
 
-// Scopes `none` and `process` are accepted, `persistent` and 3 refused (scope_none to
-// scope_raw_three). No other raw value is observed.
-func refusal(of scope: CTFontManagerScope, member: String) -> CTFontManagerError? {
-    switch scope.rawValue {
-    case 0, 1: nil
-    case 2, 3: .unsupportedScope
-    default: nashiUnimplemented(member)
-    }
+// `none` and `process` are one accepted scope (cross_scope_*); every other value sampled is
+// refused (scope_persistent, scope_raw_three).
+func refusal(of scope: CTFontManagerScope) -> CTFontManagerError? {
+    scope == .none || scope == .process ? nil : .unsupportedScope
 }
 
 func register(_ url: URL) -> CTFontManagerError? {
@@ -101,21 +104,15 @@ func unregister(_ url: URL) -> CTFontManagerError? {
     url.isFileURL && fontRegistry.unregister(url.path) ? nil : .notRegistered
 }
 
-// The descriptions are Nashi's own words: the goldens record only the keys.
-func fontError(_ code: CTFontManagerError, _ url: URL) -> NSError {
-    let description = switch code {
-    case .fileNotFound: "The font file was not found."
-    case .insufficientPermissions: "The font file cannot be read."
-    case .invalidFontData: "The file holds no usable font."
-    case .alreadyRegistered: "The font file is already registered."
-    case .notRegistered: "The font file is not registered."
-    case .missingEntitlement: "Registering the font needs an entitlement."
-    case .duplicatedName: "A font of the same name is already registered."
-    default: "The registration scope is not supported."
-    }
-    var userInfo: [String: Any] = [kCTFontManagerErrorFontURLsKey as String: [url], NSLocalizedDescriptionKey: description]
+func fontError(_ code: CTFontManagerError, _ urls: [URL], _ action: FontManagerAction) -> NSError {
+    let unsuccessful = "Font \(action.rawValue) was unsuccessful."
+    var userInfo: [String: Any] = [kCTFontManagerErrorFontURLsKey as String: urls,
+                                   NSLocalizedDescriptionKey: unsuccessful]
     if code == .missingEntitlement {
-        userInfo[NSLocalizedFailureReasonErrorKey] = "The app lacks the entitlement."
+        let subject = urls.count == 1 ? "The file" : "\(urls.count) files"
+        userInfo[NSLocalizedDescriptionKey] =
+            "\(subject) could not be processed because the provider does not have a necessary entitlement."
+        userInfo[NSLocalizedFailureReasonErrorKey] = unsuccessful
     }
     return NSError(domain: kCTFontManagerErrorDomain as String, code: code.rawValue, userInfo: userInfo)
 }

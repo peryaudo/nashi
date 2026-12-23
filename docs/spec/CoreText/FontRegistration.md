@@ -117,7 +117,12 @@ Goldens in `conformance/goldens/CoreText/LineMeasure/`.
 Goldens in `conformance/goldens/CoreText/FontRegistration/`; each answer names the probe of that name. All errors
 below, but the POSIX one, have the domain `com.apple.CoreText.CTFontManagerErrorDomain` (`error_constants`, the
 text of `kCTFontManagerErrorDomain`; `kCTFontManagerErrorFontURLsKey` is `CTFontManagerErrorFontURLs`) and hold
-under that key an array of one URL, and a localized description.
+under that key an array of URLs, one but for the persistent array calls (U18).
+
+The localized description of the codes 101, 104, 105, 305 and 307 is "Font registration was unsuccessful." from a
+registration and "Font unregistration was unsuccessful." from an unregistration, the latter also for 201; these
+errors have no failure reason (`register_array_*`, `unregister_array_not_registered`, `copy_with_same_name`,
+`scope_*`). For 302 see U18.
 
 Values
 
@@ -131,13 +136,13 @@ The handler
 - U3. One call, `done` true, before the call returns, on the calling thread; no errors for good files
   (`register_array_one_file`, `register_array_two_files`, `register_array_handler_thread`,
   `unregister_array_two_files`). An empty array, registering or unregistering: one error of `NSPOSIXErrorDomain`
-  22 with no `userInfo` (`register_array_empty`).
+  22 with no `userInfo` in the process scope, and no error in the persistent scope (`register_array_empty`).
 - U4. The good file is registered; still one call (`register_array_one_missing`).
 - U5. The returned value changes nothing: a good file after a bad one is registered either way
   (`register_handler_false_bad_first`, `register_handler_true_bad_first`, the two `two_bad` probes).
 - U6. A nil handler still registers and unregisters (`register_array_nil_handler`, `unregister_array_nil_handler`).
-- U7. One error for each failing URL, in the order of the input, each with its one URL (`error_urls_same_cause`,
-  `error_urls_mixed_causes`).
+- U7. But for the persistent array calls (U18), one error for each failing URL, in the order of the input, each
+  with its one URL (`error_urls_same_cause`, `error_urls_mixed_causes`).
 
 Registration
 
@@ -164,11 +169,14 @@ Unregistration
 
 Scopes
 
-- U18. `none` and `process` are accepted. `persistent` is refused: the single-URL calls, registering and
-  unregistering, answer 307; the array calls answer 302 with a localized failure reason. The raw value 3 is
-  refused with 307 by both (`scope_*`).
-- U19. A registration in `process` is not undone by `persistent`, which answers 307; after a refused persistent
-  registration `process` unregistration answers 201 (`cross_scope_*`, `both_scopes`).
+- U18. `none` and `process` are accepted. `persistent` is refused: the single-URL calls answer 307, also for a
+  missing file and a text file. The array calls answer one error of 302 holding every URL; its description is "The
+  file could not be processed because the provider does not have a necessary entitlement.", with "2 files" in place
+  of "The file" for two, and its failure reason is the unsuccessful sentence above. The raw values 3, 4, 5 and
+  `UInt32.max` are refused with 307 by all four calls, one error for each URL (`scope_*`, `register_array_*`).
+- U19. `none` and `process` undo each other's registrations (`cross_scope_*`). A registration in `process` is not
+  undone by `persistent`, which answers 307; after a refused persistent registration `process` unregistration
+  answers 201 (`cross_scope_*`, `both_scopes`).
 - U20. A file outside the bundle registers in the process scope and answers 307 in the persistent one
   (`outside_bundle_*`).
 
@@ -176,30 +184,24 @@ The lists
 
 - U21. A registered face adds its PostScript name and its family name, each once; two faces of one family add the
   family once; unregistration removes them (`list_names_single_face`, `list_family_both_faces`).
+  The PostScript names have `LiberationSans` before `LiberationSans-Bold`, also with the bold file first in the
+  array, and the family names `BIZ UDGothic` before `Liberation Sans` (`list_family_both_faces`).
 - U22. The fonts of `UIAppFonts` are listed (`list_bundled_app_fonts`).
 - U23. A font registered with `enabled` false is listed (`disabled_registration`); a persistent registration is
   refused, so it adds nothing (`scope_persistent`).
-
-## Asked, not yet answered
-
-The goldens predate these records; the target's present choice is named with each.
-
-- The localized description and failure reason of the codes 101, 104, 105, 201, 302, 305 and 307. The target's
-  words are its own.
-- `none` against `process`: whether one undoes the other's registration (`cross_scope_*`). The target treats them
-  as one.
-- The raw values 4, 5 and `UInt32.max` in the four calls (`scope_raw_three`). The target traps.
-- The persistent scope with a missing file or a text file (`register_array_missing_file`,
-  `register_array_text_file`), two URLs (`scope_persistent`) and an empty array (`register_array_empty`). The
-  target answers for the scope, gives one error of 302 for each URL and the POSIX error for the empty array.
-- Which of two test families, and of two faces, comes first in the lists (`list_family_both_faces`). The target
-  sorts both by `String` order.
 
 ## Not probed
 
 The target's choice is named with each; the inputs given would settle it.
 
-- The raw value 3 with a missing file or a file that is no font: the target answers for the scope.
+- The order of the lists beyond the two pairs of U21. The target sorts by `String` order; only registered fonts
+  are listed. Record names that differ in letter case or hold digits.
+- A scope of a raw value from 6 to `UInt32.max` - 1: the target answers 307, as for the sampled values.
+- An empty array in the scope `none`: the target gives the POSIX error, as in `process`. In a scope of raw value 3
+  or more: the target gives no error, as in `persistent`.
+- The persistent array calls with three or more URLs, or one URL twice: the target counts the URLs of the array.
+- The description of 102: the target gives the unsuccessful sentence of the call.
+- The raw value 3 or more with a missing file or a file that is no font: the target answers for the scope.
 - A file that may not be read: the target answers 102 (D8's `insufficientPermissions`).
 - Unregistering a URL that is not a file URL: the target answers 201.
 - The same file by another spelling of its path: the target compares the path text, so registering it answers 305

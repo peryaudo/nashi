@@ -22,23 +22,22 @@ public func CTFontManagerRegisterFontsForURL(
     _ fontURL: CFURL, _ scope: CTFontManagerScope,
     _ error: UnsafeMutablePointer<Unmanaged<CFError>?>?
 ) -> Bool {
-    let failure = refusal(of: scope, member: "CTFontManagerRegisterFontsForURL(_:_:_:)") ?? register(fontURL)
-    return answer(failure, fontURL, error)
+    answer(refusal(of: scope) ?? register(fontURL), fontURL, .registration, error)
 }
 
 public func CTFontManagerUnregisterFontsForURL(
     _ fontURL: CFURL, _ scope: CTFontManagerScope,
     _ error: UnsafeMutablePointer<Unmanaged<CFError>?>?
 ) -> Bool {
-    let failure = refusal(of: scope, member: "CTFontManagerUnregisterFontsForURL(_:_:_:)") ?? unregister(fontURL)
-    return answer(failure, fontURL, error)
+    answer(refusal(of: scope) ?? unregister(fontURL), fontURL, .unregistration, error)
 }
 
 private func answer(
-    _ failure: CTFontManagerError?, _ url: URL, _ error: UnsafeMutablePointer<Unmanaged<CFError>?>?
+    _ failure: CTFontManagerError?, _ url: URL, _ action: FontManagerAction,
+    _ error: UnsafeMutablePointer<Unmanaged<CFError>?>?
 ) -> Bool {
     guard let failure else { return true }
     // The pointer is left alone on success (error_pointer_prefilled_on_success).
-    error?.pointee = Unmanaged.passRetained(unsafeBitCast(fontError(failure, url), to: CFError.self))
+    error?.pointee = Unmanaged.passRetained(unsafeBitCast(fontError(failure, [url], action), to: CFError.self))
     return false
 }

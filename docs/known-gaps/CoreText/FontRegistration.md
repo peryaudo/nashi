@@ -9,9 +9,8 @@ All public probes of the area pass.
 
 ## Inputs that trap
 
-No golden or page read decides these, so they reach `nashiUnimplemented`:
+No golden or page read decides this, so it reaches `nashiUnimplemented`:
 
-- a scope of a raw value above 3, in all four registration calls;
 - an element of `fontURLs` that is not a URL.
 
 ## Needs CGFont
