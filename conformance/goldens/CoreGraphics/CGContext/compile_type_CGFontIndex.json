@@ -1,0 +1,13 @@
+{
+  "probe": "CoreGraphics/CGContext/compile_type_CGFontIndex",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d5429dbdcce9e56f61abdede7bb5e23d1761a4188ab940c1a0436f9a9ac906aa"
+}

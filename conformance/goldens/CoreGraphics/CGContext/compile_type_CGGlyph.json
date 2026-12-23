@@ -1,0 +1,13 @@
+{
+  "probe": "CoreGraphics/CGContext/compile_type_CGGlyph",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "415de8dda84ee169bc5c9c8d3a12f8e2a12fec51d2fe13fcefc59b734cfa28b4"
+}
