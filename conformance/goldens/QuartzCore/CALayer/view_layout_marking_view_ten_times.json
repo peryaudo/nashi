@@ -1,0 +1,28 @@
+{
+  "probe": "QuartzCore/CALayer/view_layout_marking_view_ten_times",
+  "records": [
+    {
+      "key": "firstCalls",
+      "kind": "value",
+      "value": 11
+    },
+    {
+      "key": "firstNeedsLayout",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "secondCalls",
+      "kind": "value",
+      "value": 11
+    },
+    {
+      "key": "secondNeedsLayout",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "754dc8cdbed8bafe7e8a5241726783e65a24a7dd79ae01d4e1d906ace878f7ec"
+}

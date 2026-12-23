@@ -1,0 +1,28 @@
+{
+  "probe": "QuartzCore/CALayer/layout_marking_itself_ten_times",
+  "records": [
+    {
+      "key": "firstCalls",
+      "kind": "value",
+      "value": 11
+    },
+    {
+      "key": "firstNeedsLayout",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "secondCalls",
+      "kind": "value",
+      "value": 11
+    },
+    {
+      "key": "secondNeedsLayout",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7720f59a7dd077b8844ff848da15f650e0a0cbfc675cf633731f7ca1949562ed"
+}
