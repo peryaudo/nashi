@@ -784,6 +784,11 @@ def build_app(args, *, quiet=False):
         for filename in ("LiberationSans-Regular.ttf", "LiberationSans-Bold.ttf",
                          "LiberationSans-Italic.ttf", "LiberationSans-BoldItalic.ttf", "LICENSE.txt"):
             shutil.copyfile(regular_file(font_source / filename), font_bundle / filename)
+        fallback_source = Path(__file__).resolve().parent / "ThirdParty/biz-udgothic"
+        fallback_bundle = staged / ".nashi-fallback-fonts"
+        fallback_bundle.mkdir()
+        for filename in ("BIZUDGothic-Regular.ttf", "BIZUDGothic-Bold.ttf", "LICENSE.txt"):
+            shutil.copyfile(regular_file(fallback_source / filename), fallback_bundle / filename)
         command = [flags["swiftc"], "-target", flags["triple"], "-module-name", target["c99name"],
                    "-swift-version", language_mode,
                    "-O" if args.configuration == "release" else "-Onone",

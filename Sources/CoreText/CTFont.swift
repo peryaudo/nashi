@@ -34,9 +34,23 @@ public class CTFont: Hashable {
         hasher.combine(size)
     }
 
+    // Only the system font cascades: docs/spec/UIKit/system-font-fallback.md.
+    internal func runs(_ text: String) -> [(face: FontFace, text: String)]? {
+        face.runs(text, then: isSystem ? SystemFontFaces.cascade(bold: false) : []) {
+            [$0.precomposedStringWithCanonicalMapping, $0.decomposedStringWithCanonicalMapping]
+        }
+    }
+
     internal func measure(_ text: String, following: String = "", member: String) -> (CGFloat, Int) {
-        let (width, count) = face.measure(text, following: following, member: member)
-        return (width * scale, count)
+        guard let runs = runs(text) else { nashiUnimplemented(member) }
+        // The text that follows is context for the last run only, and only as far as the same face draws it.
+        let next = self.runs(following)?.first
+        return runs.enumerated().reduce((0, 0)) { total, item in
+            let (index, run) = item
+            let joins = index == runs.count - 1 && next?.face.postScript == run.face.postScript
+            let (width, count) = run.face.measure(run.text, following: joins ? next?.text ?? "" : "", member: member)
+            return (total.0 + width * size / CGFloat(run.face.units), total.1 + count)
+        }
     }
 }
 

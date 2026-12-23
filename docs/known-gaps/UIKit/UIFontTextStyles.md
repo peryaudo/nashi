@@ -49,6 +49,18 @@ The compile probes `compile_UIFont_TextStyle_metrics` and
 `compile_UIFont_Weight_symbolWeight` wait for `UIFontMetrics` and
 `UIImage.SymbolWeight`, respectively.
 
+## Japanese text in the system font
+
+The fallback is `docs/spec/UIKit/system-font-fallback.md`. No oracle record of Japanese text exists yet, so which of the
+values it cannot match is not known. These are the limits of what it does:
+
+- Widths come from BIZ UDGothic, not from the face the simulator falls back to.
+- `ascender`, `descender`, `lineHeight` and the line height of measured text stay those of the Latin face, whatever the string holds.
+- Only the weights regular and bold exist. An italic system font draws Japanese upright.
+- BIZ UDGothic lacks Hangul, many Chinese characters and emoji; such text stays unimplemented (a `UILabel` draws the Latin
+  face's missing glyph, as before).
+- SwiftUI `Text` wraps at spaces and hyphens, and otherwise wherever the width is exceeded, without Japanese prohibition rules.
+
 ## Public judge results
 
 With the four faces of the setting (T6 of the memo), the Nashi-target judge reports 553/561 PASS and 8 FAIL: the two

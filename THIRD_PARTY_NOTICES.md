@@ -67,6 +67,7 @@ inside it, where they show as a diff against the release placed there unmodified
 | Liberation Sans | 2.1.5 | OFL-1.1 | test-only | Ubuntu package fonts-liberation 1:2.1.5-3 (https://github.com/liberationfonts) | Regular and Bold test fonts in `conformance/fonts/`, license `LiberationSans-OFL.txt`, ADR-0264 |
 
 | liberation-fonts | 2.1.5 | OFL-1.1 | vendored | Ubuntu package fonts-liberation 1:2.1.5-3 (https://github.com/liberationfonts) | Liberation Sans Regular, Bold, Italic and Bold Italic system faces, `ThirdParty/liberation-fonts/LICENSE.txt`, ADR-0271 |
+| biz-udgothic | 1.05 | OFL-1.1 | vendored | Ubuntu package fonts-morisawa-bizud-gothic 1.05-2 (upstream https://github.com/googlefonts/morisawa-biz-ud-gothic) | BIZ UDGothic Regular and Bold, unmodified, the Japanese faces the system font falls back to, `ThirdParty/biz-udgothic/LICENSE.txt`, ADR-0295 |
 
 ## Linked libraries
 

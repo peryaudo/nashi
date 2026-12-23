@@ -106,37 +106,26 @@ extension Text {
         layout(text, font: font, face: face, proposal: proposal, alignment: alignment, direction: direction).size
     }
 
+    // A named face falls back to the system font's Latin face, then both to its cascade.
+    private static func runs(_ text: String, font: UIFont, face: FontFace) -> [(face: FontFace, text: String)]? {
+        let bold = font.fontDescriptor.symbolicTraits.contains(.traitBold)
+        return face.runs(text, then: [{ bold ? SystemFontFaces.bold : SystemFontFaces.regular }]
+                         + SystemFontFaces.cascade(bold: bold)) {
+            [$0.precomposedStringWithCanonicalMapping, $0.decomposedStringWithCanonicalMapping]
+        }
+    }
+
     @MainActor private static func layout(_ text: String, font: UIFont, face: FontFace, proposal: CGSize,
                                           alignment: TextAlignment, direction: LayoutDirection) -> (size: CGSize, lines: [(String, CGRect)]) {
         let scale = UIScreen.main.scale
         func rounded(_ value: CGFloat) -> CGFloat { (value * scale).rounded(.up) / scale }
         guard !text.isEmpty else { return (CGSize(width: 0, height: 14), []) }
-        func supports(_ face: FontFace, _ text: String) -> Bool {
-            face.supports(text, canonicalForms: {
-                [$0.precomposedStringWithCanonicalMapping, $0.decomposedStringWithCanonicalMapping]
-            })
-        }
         func advance(_ text: String, in face: FontFace) -> CGFloat {
             face.measure(text, member: "Text glyph measurement").0 * font.pointSize / CGFloat(face.units)
         }
         func widthWithFallback(_ text: String) -> CGFloat {
-            if supports(face, text) { return advance(text, in: face) }
-            let fallback = font.fontDescriptor.symbolicTraits.contains(.traitBold) ? SystemFontFaces.bold : SystemFontFaces.regular
-            var width: CGFloat = 0
-            var run = ""
-            var current = face
-            for character in text {
-                let cluster = String(character)
-                let selected = supports(face, cluster) ? face : fallback
-                guard supports(selected, cluster) else { nashiUnimplemented("Text glyph fallback") }
-                if selected !== current {
-                    width += advance(run, in: current)
-                    run = ""
-                    current = selected
-                }
-                run += cluster
-            }
-            return width + advance(run, in: current)
+            guard let runs = runs(text, font: font, face: face) else { nashiUnimplemented("Text glyph fallback") }
+            return runs.reduce(0) { $0 + advance($1.text, in: $1.face) }
         }
         func width(_ line: String) -> CGFloat {
             let segments = line.split(separator: "\t", omittingEmptySubsequences: false)
@@ -219,36 +208,23 @@ extension Text {
                             alignment: environment.multilineTextAlignment, direction: environment.layoutDirection)
         context.scaleBy(x: scale, y: scale)
         context.setFillColor(color.cgColor)
-        let fallback = font.fontDescriptor.symbolicTraits.contains(.traitBold) ? SystemFontFaces.bold : SystemFontFaces.regular
         for (line, frame) in layout.lines {
-            var x = rect.minX - visible.minX + frame.minX
+            let start = rect.minX - visible.minX + frame.minX
+            var x = start
             let baseline = visible.height + (visible.minY - rect.minY) - frame.minY - font.ascender
-            var run = ""
-            var current = face
-            func flush() {
-                guard !run.isEmpty else { return }
-                context.saveGState()
-                context.translateBy(x: x, y: baseline)
-                let ratio = font.pointSize / CGFloat(current.units)
-                context.scaleBy(x: ratio, y: ratio)
-                nashiFillGlyphOutlines(context, current.outlines(run))
-                context.restoreGState()
-                x += current.measure(run, member: "Text glyph outlines").0 * ratio
-                run = ""
-            }
-            for character in line {
-                if character == "\t" {
-                    flush()
-                    let start = rect.minX - visible.minX + frame.minX
-                    x = start + ((x - start) / 28).rounded(.down) * 28 + 28
-                    continue
+            for (index, segment) in line.split(separator: "\t", omittingEmptySubsequences: false).enumerated() {
+                if index > 0 { x = start + ((x - start) / 28).rounded(.down) * 28 + 28 }
+                guard let runs = runs(String(segment), font: font, face: face) else { nashiUnimplemented("Text glyph fallback") }
+                for run in runs where !run.text.isEmpty {
+                    context.saveGState()
+                    context.translateBy(x: x, y: baseline)
+                    let ratio = font.pointSize / CGFloat(run.face.units)
+                    context.scaleBy(x: ratio, y: ratio)
+                    nashiFillGlyphOutlines(context, run.face.outlines(run.text))
+                    context.restoreGState()
+                    x += run.face.measure(run.text, member: "Text glyph outlines").0 * ratio
                 }
-                let cluster = String(character)
-                let selected = face.supports(cluster, canonicalForms: { [$0.precomposedStringWithCanonicalMapping, $0.decomposedStringWithCanonicalMapping] }) ? face : fallback
-                if selected !== current { flush(); current = selected }
-                run += cluster
             }
-            flush()
         }
         guard let image = context.makeImage() else { return nil }
         return UIImage(cgImage: image, scale: scale, orientation: .up)

@@ -281,6 +281,52 @@ class BuildTests(unittest.TestCase):
                         self.assertNotEqual(result.returncode, 0)
                         self.assertIn(f"{variable} {diagnostic}", result.stderr)
 
+    def test_default_system_font_falls_back_for_japanese(self):
+        with tempfile.TemporaryDirectory(prefix="nashi-fallback-fonts-") as scratch:
+            package = self.make_package(scratch)
+            shutil.copyfile(HERE / "DefaultFallbackFonts.swift", package / "Sources/MinimalApp/main.swift")
+            environment = {key: value for key, value in os.environ.items()
+                           if not key.startswith("NASHI_SYSTEM_FONT_")}
+            built = subprocess.run([REPOSITORY / "nashi", "build", package, "--json"],
+                                   env=environment, capture_output=True, text=True, timeout=120)
+            self.assertEqual(built.returncode, 0, built.stderr)
+            paths = json.loads(built.stdout)
+            fonts = REPOSITORY / "ThirdParty/biz-udgothic"
+            bundled = Path(paths["bundle"]) / ".nashi-fallback-fonts"
+            self.assertEqual({p.name for p in bundled.iterdir()}, {p.name for p in fonts.iterdir()})
+            for file in fonts.iterdir():
+                self.assertEqual((bundled / file.name).read_bytes(), file.read_bytes())
+
+            def run(mode, **settings):
+                return subprocess.run([paths["executable"], mode, REPOSITORY], cwd=scratch,
+                                      env=dict(environment, **settings), capture_output=True, text=True, timeout=10)
+
+            def trapped(result, member):
+                self.assertNotEqual(result.returncode, 0)
+                self.assertIn(f"nashi: unimplemented API reached: {member} (declared at ", result.stderr)
+
+            verified = run("verify")
+            self.assertEqual(verified.returncode, 0, verified.stderr)
+            self.assertEqual(verified.stdout, "fallback verified\n")
+            # A named font does not cascade.
+            trapped(run("named"), "NSString.size(withAttributes:)")
+            variable = "NASHI_SYSTEM_FONT_JAPANESE_REGULAR"
+            latin = REPOSITORY / "ThirdParty/liberation-fonts/LiberationSans-Regular.ttf"
+            trapped(run("system", **{variable: str(latin)}), "NSString.size(withAttributes:)")
+            for value, diagnostic in (("", "is empty"), ("relative.ttf", "is not an absolute path"),
+                                      (str(Path(scratch) / "missing.ttf"), "names no readable font file")):
+                with self.subTest(value=value):
+                    result = run("system", **{variable: value})
+                    self.assertNotEqual(result.returncode, 0)
+                    self.assertIn(f"{variable} {diagnostic}", result.stderr)
+            staged = bundled / "BIZUDGothic-Regular.ttf"
+            staged.write_text("not a font")
+            damaged = run("system")
+            self.assertNotEqual(damaged.returncode, 0)
+            self.assertIn(f"{variable} is absent and no readable default font exists at", damaged.stderr)
+            staged.unlink()
+            trapped(run("system"), "NSString.size(withAttributes:)")
+
     def test_session_requests(self):
         with tempfile.TemporaryDirectory(prefix="nashi-requests-") as scratch:
             scratch = Path(scratch) / ("nested-" + "x" * 100)

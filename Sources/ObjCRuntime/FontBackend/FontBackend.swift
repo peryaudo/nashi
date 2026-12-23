@@ -100,6 +100,32 @@ public final class FontFace: @unchecked Sendable {
         }
     }
 
+    // Splits text where the face that serves it changes. A character goes to the first of this
+    // face and the later ones that has it; a later face is asked for only when this one lacks a
+    // character. Nil when no face has a character.
+    public func runs(_ text: String, then later: [() -> FontFace?],
+                     canonicalForms: (String) -> [String]) -> [(face: FontFace, text: String)]? {
+        func serves(_ face: FontFace, _ text: String) -> Bool {
+            face.supports(text, canonicalForms: canonicalForms)
+        }
+        if serves(self, text) { return [(self, text)] }
+        var runs: [(face: FontFace, text: String)] = []
+        for character in text {
+            let cluster = String(character)
+            var selected = serves(self, cluster) ? self : nil
+            for next in later where selected == nil {
+                if let face = next(), serves(face, cluster) { selected = face }
+            }
+            guard let selected else { return nil }
+            if runs.last?.face === selected {
+                runs[runs.count - 1].text += cluster
+            } else {
+                runs.append((selected, cluster))
+            }
+        }
+        return runs
+    }
+
     // Shape outlines in the same font units as measurement. The graphics
     // backend rasterizes the quadratic and cubic contours.
     public func outlines(_ text: String) -> [(UInt8, [CGPoint])] {
@@ -190,18 +216,37 @@ public enum FontRegistrationFailure: Int {
 
 // Each configured face is loaded lazily, at the first request for that face.
 public enum SystemFontFaces {
-    public static let regular = load("NASHI_SYSTEM_FONT_REGULAR", style: "Regular")
-    public static let bold = load("NASHI_SYSTEM_FONT_BOLD", style: "Bold")
-    public static let italic = load("NASHI_SYSTEM_FONT_ITALIC", style: "Italic")
-    public static let boldItalic = load("NASHI_SYSTEM_FONT_BOLD_ITALIC", style: "BoldItalic")
+    public static let regular = required("NASHI_SYSTEM_FONT_REGULAR", style: "Regular")
+    public static let bold = required("NASHI_SYSTEM_FONT_BOLD", style: "Bold")
+    public static let italic = required("NASHI_SYSTEM_FONT_ITALIC", style: "Italic")
+    public static let boldItalic = required("NASHI_SYSTEM_FONT_BOLD_ITALIC", style: "BoldItalic")
 
-    private static func load(_ variable: String, style: String) -> FontFace {
+    // docs/spec/UIKit/system-font-fallback.md. Nil when no setting names the face and the
+    // app carries none: the caller then traps on the character it cannot serve.
+    private static let japaneseRegular = load("NASHI_SYSTEM_FONT_JAPANESE_REGULAR",
+                                              bundled: ".nashi-fallback-fonts/BIZUDGothic-Regular.ttf").face
+    private static let japaneseBold = load("NASHI_SYSTEM_FONT_JAPANESE_BOLD",
+                                           bundled: ".nashi-fallback-fonts/BIZUDGothic-Bold.ttf").face
+
+    // The faces that serve what the system font's Latin face lacks.
+    public static func cascade(bold: Bool) -> [() -> FontFace?] {
+        [{ bold ? japaneseBold : japaneseRegular }]
+    }
+
+    private static func required(_ variable: String, style: String) -> FontFace {
+        let (face, path) = load(variable, bundled: ".nashi-system-fonts/LiberationSans-\(style).ttf")
+        guard let face else { fatalError("\(variable) is absent and no readable default font exists at \(path)") }
+        return face
+    }
+
+    // The face a setting names, else the one staged with the app; the path is the one tried.
+    private static func load(_ variable: String, bundled: String) -> (face: FontFace?, path: String) {
         if let value = getenv(variable) {
             let path = String(cString: value)
             guard !path.isEmpty else { fatalError("\(variable) is empty") }
             guard path.hasPrefix("/") else { fatalError("\(variable) is not an absolute path") }
             guard let face = FontFace(path: path) else { fatalError("\(variable) names no readable font file") }
-            return face
+            return (face, path)
         }
         // ADR-0271: nashi build stages these files beside the executable.
         guard let executable = realpath("/proc/self/exe", nil) else {
@@ -209,11 +254,13 @@ public enum SystemFontFaces {
         }
         defer { free(executable) }
         let directory = String(cString: executable).split(separator: "/", omittingEmptySubsequences: false).dropLast().joined(separator: "/")
-        let path = directory + "/.nashi-system-fonts/LiberationSans-\(style).ttf"
-        guard let face = FontFace(path: path) else {
+        let path = directory + "/" + bundled
+        let face = FontFace(path: path)
+        // A damaged staged file is not an absent one.
+        guard face != nil || access(path, F_OK) != 0 else {
             fatalError("\(variable) is absent and no readable default font exists at \(path)")
         }
-        return face
+        return (face, path)
     }
 }
 

@@ -75,9 +75,18 @@ open class UILabel: UIView {
         context.scaleBy(x: scale, y: scale)
         context.setFillColor(drawingColor.resolvedColor(with: styleTraits).cgColor)
         context.translateBy(x: 0, y: (bounds.height - font.ascender - font.descender) / 2)
-        let ratio = font.pointSize / CGFloat(font.face.units)
-        context.scaleBy(x: ratio, y: ratio)
-        nashiFillGlyphOutlines(context, font.face.outlines(line))
+        // A label with a character no face has draws the font's own glyphs, missing ones included.
+        let runs = font.runs(line) ?? [(font.face, line)]
+        for run in runs {
+            let ratio = font.pointSize / CGFloat(run.face.units)
+            context.saveGState()
+            context.scaleBy(x: ratio, y: ratio)
+            nashiFillGlyphOutlines(context, run.face.outlines(run.text))
+            context.restoreGState()
+            if runs.count > 1 {
+                context.translateBy(x: run.face.measure(run.text, member: "UILabel text drawing").0 * ratio, y: 0)
+            }
+        }
         layer.contentsScale = scale
         layer.contents = context.makeImage()
     }

@@ -2120,6 +2120,8 @@ class Runner:
         fonts = os.path.join(self.root, "conformance", "fonts")
         environment["NASHI_SYSTEM_FONT_REGULAR"] = os.path.join(fonts, "LiberationSans-Regular.ttf")
         environment["NASHI_SYSTEM_FONT_BOLD"] = os.path.join(fonts, "LiberationSans-Bold.ttf")
+        environment["NASHI_SYSTEM_FONT_JAPANESE_REGULAR"] = os.path.join(fonts, "BIZUDGothic-Regular.ttf")
+        environment["NASHI_SYSTEM_FONT_JAPANESE_BOLD"] = os.path.join(fonts, "BIZUDGothic-Bold.ttf")
         # The oracle app has these from its launch (`UIAppFonts` in oracle/OracleHost/run.py).
         environment[HOST_FONTS] = os.pathsep.join(TEST_FONTS)
         # The italic faces of the same release lie with the bundled defaults (ADR-0271).

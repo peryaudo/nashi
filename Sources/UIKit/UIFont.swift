@@ -85,6 +85,14 @@ open class UIFont: NSObject, NSCopying, NSSecureCoding, @unchecked Sendable {
     internal static func navigationFont(ofSize size: CGFloat, weight: Weight) -> UIFont {
         system(size: size, weight: weight, isNavigationFont: true)
     }
+    // The faces that draw the text in this font, or nil if a character has none. Only the
+    // system font cascades: docs/spec/UIKit/system-font-fallback.md.
+    internal func runs(_ text: String) -> [(face: FontFace, text: String)]? {
+        face.runs(text, then: isSystem ? SystemFontFaces.cascade(bold: weight >= .semibold) : []) {
+            [$0.precomposedStringWithCanonicalMapping, $0.decomposedStringWithCanonicalMapping]
+        }
+    }
+
     internal var traits: UIFontDescriptor.SymbolicTraits {
         var result: UIFontDescriptor.SymbolicTraits = []
         if weight >= .semibold { result.insert(.traitBold) }
@@ -354,12 +362,11 @@ extension NSString {
         }
         let lines = (self as String).split(omittingEmptySubsequences: false, whereSeparator: { $0.isNewline })
         let width = lines.map { line -> CGFloat in
-            let text = String(line)
-            guard font.face.supports(text, canonicalForms: {
-                [$0.precomposedStringWithCanonicalMapping, $0.decomposedStringWithCanonicalMapping]
-            }) else { nashiUnimplemented("NSString.size(withAttributes:)") }
-            return font.face.measure(text, member: "NSString.size(withAttributes:)").0
-                * font.pointSize / CGFloat(font.face.units)
+            let member = "NSString.size(withAttributes:)"
+            guard let runs = font.runs(String(line)) else { nashiUnimplemented(member) }
+            return runs.reduce(0) { total, run in
+                total + run.face.measure(run.text, member: member).0 * font.pointSize / CGFloat(run.face.units)
+            }
         }.max() ?? 0
         return CGSize(width: width, height: CGFloat(max(1, lines.count)) * font.lineHeight)
     }

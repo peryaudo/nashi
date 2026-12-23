@@ -188,7 +188,7 @@ The target has no Apple font. These are choices of Nashi, not statements about A
 - T9. The sources of the backend under `Sources/ObjCRuntime` use no `NSLock`, `FileManager` or other Foundation-only API where the value types are built
   without Foundation, or lie outside that build.
 - T10. Who gives the setting: for probes the environment of the probe host (`conformance/ProbeKit/Linux`, all four faces), for unit tests the test
-  itself. `nashi build` bundles the four defaults and their license; `nashi run` hands its own environment on to the app. The tools that run an app for comparison
+  itself. What the system font does for characters those faces lack is [system-font-fallback](system-font-fallback.md). `nashi build` bundles the four defaults and their license; `nashi run` hands its own environment on to the app. The tools that run an app for comparison
   (`tools/app-scenario` and its like) are outside this area; `fix harness/app-scenario-fonts` in `BACKLOG.md` makes them give it.
 
 ## How the probes are to record
