@@ -51,4 +51,3 @@ line is gone. A completed milestone is one line under "Completed milestones". Ot
 
 ## M6 Harness
 
-- [ ] fix harness/build-limit-without-parts -- The bound on the builds of one run of the probes (`MAX_BUILDS` in `conformance/ProbeKit/Linux/runner.py`) limits the search for probes that do not compile and nothing else: the first build of each part no longer counts toward it, as its seconds do not count toward `MAX_BUILD_SECONDS`, so that a tree that grows into more parts leaves the search as many builds as before; the bound keeps its number, still ends a search that does not end, and its message gives the builds of parts and of the search apart. `tools/nightly` reports of a failed judge the sentence that names the cause and the first failing build, however long the output is. `conformance/ProbeKit/Linux/README.md` states the rule, and tests cover a run with more parts than the bound, a search that reaches it, and a long judge output.
