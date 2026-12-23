@@ -146,15 +146,15 @@ any case. Only finite inputs are generated, although operations may produce
 nonfinite outputs. One exclusion the simulator trial added is stated
 under "Path sequences".
 
-No operand of `pathUnion`, `pathIntersection`, `pathSubtracting`, `pathSymmetricDifference` or
-`pathNormalized` has a line, quadratic or cubic that follows a close without a move between them
+No operand of `pathUnion`, `pathIntersection`, `pathSubtracting`, `pathSymmetricDifference`,
+`pathNormalized`, `pathIntersects` or `pathComponents` has a line, quadratic or cubic that follows a close without a move between them
 (`pathClose` and `pathRect` close; `pathArc`, `pathRelativeArc` and `pathTangentArc` begin with a
 line). The generator marks these operations with `"reopen": true`, and the interpreter then puts a
 move to the closed subpath's start before such a segment in the operands it hands over. The reason:
 what the simulator answers for such a segment has no known rule ([known
 gaps](../../docs/known-gaps/CoreGraphics/PathDerived.md), "Segment after a close"). The exclusion
-changes an operand in 576 of the cases of seeds 0...999 (57.6%), which the self-check requires.
-The path sequence, `pathIntersects` and `pathComponents` keep such paths, and so does an operation
+changes an operand in 630 of the cases of seeds 0...999 (63.0%), which the self-check requires.
+The path sequence keeps such paths, and so does an operation
 without the mark, as in the regression cases recorded before it. The mark stays with its
 operation, so it holds for a minimized sequence too.
 

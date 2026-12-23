@@ -13,7 +13,8 @@ What a set operation or `normalized` does with a line, quadratic or cubic that f
 without a move between them is open; no rule is searched for. The target goes on from the closed
 subpath's start through its last point to the segment, which agrees with what the simulator
 recorded for the seeds 1006, 1013 and 1015 and not for the three below. The path fuzzer gives no
-such operand to these operations (`fuzz/CoreGraphics/README.md`, "Refusals and exclusions").
+such operand to a set operation, `intersects`, `componentsSeparated` or `normalized`
+(`fuzz/CoreGraphics/README.md`, "Refusals and exclusions").
 
 The three cases are `s1003`, `s1009` and `s1012` of commit c7a50c93a0 and are not in the tree. The
 operands are those of the fuzzer's seed, cut to the operations named; the recorded answers are as

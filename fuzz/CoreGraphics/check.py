@@ -29,8 +29,8 @@ SET_OPERATIONS = {
 UNARY = {"pathNormalized", "pathComponents"}
 # The operations that get no segment right after a close, and the number of the cases of
 # seeds 0...999 in which that changes an operand.
-REOPENING = {"pathUnion", "pathIntersection", "pathSubtracting", "pathSymmetricDifference", "pathNormalized"}
-REOPENED_CASES = 576
+REOPENING = set(SET_OPERATIONS)
+REOPENED_CASES = 630
 SEGMENTS = {"pathLine", "pathQuad", "pathCubic", "pathArc", "pathRelativeArc", "pathTangentArc"}
 
 
@@ -167,9 +167,19 @@ SET_FIXED = [
     (op("pathLine", [-90, 25] + IDENTITY), [-90, 25]),
     ({**op("pathNormalized", [0]), "reopen": True}, region(first, [0, 0, 50, 50])),
     (op("pathNormalized", [0]), region(lambda x, y: first(x, y) or wedge(x, y), [-90, 0, 140, 50])),
+    ({**op("pathComponents", [0]), "reopen": True}, region(first, [0, 0, 50, 50])),
+    (op("pathComponents", [0]), region(lambda x, y: first(x, y) or wedge(x, y), [-90, 0, 140, 50])),
     (op("pathKeep", []), [0, 0]),
     ({**op("pathUnion", [0]), "reopen": True}, region(first, [0, 0, 50, 50])),
     (op("pathUnion", [0]), region(lambda x, y: first(x, y) or wedge(x, y), [-90, 0, 140, 50])),
+    # A square inside the wedge alone, kept and met by the same path.
+    (op("pathKeep", []), [0, 0]),
+    (op("pathRect", [-40, 20, 10, 10] + IDENTITY), [-40, 20]),
+    (op("pathKeep", []), [0, 0]),
+    (op("pathRect", [0, 0, 50, 50] + IDENTITY), [0, 0]),
+    (op("pathLine", [-90, 25] + IDENTITY), [-90, 25]),
+    ({**op("pathIntersects", [0]), "reopen": True}, False),
+    (op("pathIntersects", [0]), True),
 ]
 TASKS = [
     {"seeds": (0, 1000)}, {"seeds": (31, 20)},
