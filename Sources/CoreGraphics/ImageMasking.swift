@@ -27,7 +27,7 @@ struct ImageClip {
     var coverage: [UInt8]
 }
 
-private func roundedProduct(_ a: UInt8, _ b: UInt8) -> UInt8 {
+func roundedProduct(_ a: UInt8, _ b: UInt8) -> UInt8 {
     UInt8((Int(a) * Int(b) + 127) / 255)
 }
 
@@ -269,7 +269,7 @@ extension CGContext {
             let shape = rectangles([rect], clippedToViewport: false)
             intersectClipBounds(shape.finiteContours.controlBounds)
         }
-        let entry = ImageClip.Entry(mask: coverage, rect: rect, transform: ctm, antialias: antialias)
+        let entry = ImageClip.Entry(mask: coverage, rect: rect, transform: deviceTransform, antialias: antialias)
         var clip = state.imageClip ?? ImageClip(unmasked: state.clip, entries: [],
                                                  coverage: [UInt8](repeating: 255, count: pixelWidth * pixelHeight))
         clip.entries.append(entry)

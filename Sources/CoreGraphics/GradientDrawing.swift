@@ -57,7 +57,7 @@ extension CGContext {
 
     // The length in device space along which a linear ramp runs.
     func rampLength(from start: CGPoint, to end: CGPoint) -> Double {
-        let from = start.applying(ctm), to = end.applying(ctm)
+        let from = start.applying(deviceTransform), to = end.applying(deviceTransform)
         return hypot(Double(to.x - from.x), Double(to.y - from.y))
     }
 
@@ -66,9 +66,9 @@ extension CGContext {
                     to endCenter: CGPoint, radius endRadius: CGFloat) -> Double {
         // The farthest a point of the circle travels in device space: the
         // transformed center distance and the radius change at the largest stretch.
-        let from = startCenter.applying(ctm), to = endCenter.applying(ctm)
-        let squares = Double(ctm.a * ctm.a + ctm.b * ctm.b + ctm.c * ctm.c + ctm.d * ctm.d)
-        let determinant = Double(ctm.a * ctm.d - ctm.b * ctm.c)
+        let from = startCenter.applying(deviceTransform), to = endCenter.applying(deviceTransform)
+        let squares = Double(deviceTransform.a * deviceTransform.a + deviceTransform.b * deviceTransform.b + deviceTransform.c * deviceTransform.c + deviceTransform.d * deviceTransform.d)
+        let determinant = Double(deviceTransform.a * deviceTransform.d - deviceTransform.b * deviceTransform.c)
         let stretch = ((squares + max(0, squares * squares - 4 * determinant * determinant).squareRoot()) / 2)
             .squareRoot()
         let length = hypot(Double(to.x - from.x), Double(to.y - from.y))
@@ -78,7 +78,7 @@ extension CGContext {
 
     // Calls `body` for each pixel the clip covers, with its center in user space.
     func forEachClippedPixel(_ body: (_ row: Int, _ x: Int, _ amount: UInt8, _ center: CGPoint) -> Void) {
-        let inverse = ctm.inverted()
+        let inverse = deviceTransform.inverted()
         for row in 0..<pixelHeight {
             for x in 0..<pixelWidth {
                 let amount = Self.coverageProduct(255, state.clip?[row * pixelWidth + x] ?? 255)

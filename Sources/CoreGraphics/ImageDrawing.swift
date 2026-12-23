@@ -334,9 +334,9 @@ extension CGContext {
         let interpolates = interpolationQuality != .none
         let sx = rect.width / CGFloat(image.width)
         let sy = rect.height / CGFloat(image.height)
-        let a = ctm.a * sx, b = ctm.b * sx
-        let c = ctm.c * sy, d = ctm.d * sy
-        let origin = rect.origin.applying(ctm)
+        let a = deviceTransform.a * sx, b = deviceTransform.b * sx
+        let c = deviceTransform.c * sy, d = deviceTransform.d * sy
+        let origin = rect.origin.applying(deviceTransform)
         let aligned = origin.x == origin.x.rounded() && origin.y == origin.y.rounded()
         let unitMapping = aligned && ((abs(a) == 1 && b == 0 && c == 0 && abs(d) == 1) ||
                                       (a == 0 && abs(b) == 1 && abs(c) == 1 && d == 0))
@@ -364,7 +364,7 @@ extension CGContext {
         }
         let nearestX = wholeReduction(horizontalScale, aligned: aligned)
         let nearestY = wholeReduction(verticalScale, aligned: aligned)
-        let inverse = ctm.inverted()
+        let inverse = deviceTransform.inverted()
         // A tiled draw fills the clip, whose coverage then applies again
         // (BlendModes/image_tiling_multiply).
         let coverage = byTiling ? tilingCoverage : rasterCoverage(rectangles([rect]).finiteContours, rule: .winding, pathFill: false)

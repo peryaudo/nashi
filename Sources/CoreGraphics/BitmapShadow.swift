@@ -80,7 +80,7 @@ extension CGContext {
     // receives at the shadow's place.
     func castImageShadow(of image: CGImage, in rect: CGRect, byTiling: Bool, forLayer: Bool,
                          sourceMap: LayerImageSourceMap?) {
-        guard let shadow = state.shadow, byTiling || casts(rect.applying(ctm), shadow) else { return }
+        guard let shadow = state.shadow, byTiling || casts(rect.applying(deviceTransform), shadow) else { return }
         let region = shadowRegion(shadow)
         guard let scratch = CGContext(data: nil, width: region.width, height: region.height,
                                       bitsPerComponent: 8, bytesPerRow: region.width * 4,
@@ -93,7 +93,7 @@ extension CGContext {
         scratch.state.fill = state.fill
         scratch.state.shouldAntialias = state.shouldAntialias
         scratch.state.interpolationQuality = state.interpolationQuality
-        scratch.state.transform = ctm.concatenating(
+        scratch.state.transform = deviceTransform.concatenating(
             CGAffineTransform(translationX: shadow.x + margin, y: shadow.y + margin))
         scratch.drawImage(image, in: rect, byTiling: byTiling, forLayer: forLayer, sourceMap: sourceMap)
         let bytes = data.assumingMemoryBound(to: UInt8.self)

@@ -113,7 +113,7 @@ extension CGContext {
         var path = currentPath
         guard !path.elements.isEmpty || hasUnboundedPathRectangles else { return }
         guard validTransform, !hasUnboundedPathRectangles else { nashiUnimplemented(api) }
-        if ctm != .identity { path = path.applying(ctm.inverted()) }
+        if deviceTransform != .identity { path = path.applying(deviceTransform.inverted()) }
         beginPath()
         strokeUserPath(path, width: state.lineWidth)
     }
@@ -135,14 +135,14 @@ extension CGContext {
     private func strokeUserPath(_ path: PathCore, width: CGFloat) {
         guard finiteTransform else { nashiUnimplemented("CGContext stroking") }
         // An upper bound of the factor by which the CTM lengthens a distance.
-        let scale = [ctm.a, ctm.b, ctm.c, ctm.d].reduce(0) { max($0, abs($1)) } * 2
+        let scale = [deviceTransform.a, deviceTransform.b, deviceTransform.c, deviceTransform.d].reduce(0) { max($0, abs($1)) } * 2
         guard width > 0, scale > 0 else { return }
         let tolerance = 1 / (64 * scale)
         guard scale.isFinite, tolerance > 0 else { nashiUnimplemented("CGContext stroking") }
         let outline = path.strokedDashes(lengths: state.dashLengths, phase: state.dashPhase,
                                          width: width, cap: state.lineCap, join: state.lineJoin,
                                          miterLimit: state.miterLimit, tolerance: tolerance)
-        draw(outline.applying(ctm), rule: .winding, clear: false, pathFill: false,
+        draw(outline.applying(deviceTransform), rule: .winding, clear: false, pathFill: false,
              paint: state.stroke)
     }
 }

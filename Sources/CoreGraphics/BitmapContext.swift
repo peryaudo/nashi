@@ -97,9 +97,16 @@ public final class CGContext: Hashable {
     private var hidesSize = false
     // A layer's context draws as a bitmap context does and reports no bitmap (LayersAndConsumers U3).
     private var backsLayer = false
+    // The context of a layer made in a view's drawing has the view's scale, which its ctm leaves
+    // out, and applies the coverage of a shape twice (LayersAndConsumers U3, U8).
+    private var pixelsPerPoint: CGFloat = 1
+    private var squaresCoverage = false
+    // The scale a view's context has when its drawing begins.
+    private var viewScale: CGFloat = 1
     private var reportsNoBitmap: Bool { deferred || backsLayer }
     fileprivate func beginViewDrawing() {
         hidesSize = true
+        viewScale = state.transform.a
         painted = false
     }
     fileprivate var drewSinceViewDrawingBegan: Bool { painted }
@@ -194,19 +201,32 @@ public final class CGContext: Hashable {
             | CGBitmapInfo.floatComponents.rawValue | CGBitmapInfo.byteOrder16Little.rawValue)
     }
 
-    // The context of a layer made from this one, with one pixel for each point of its size.
+    // The context of a layer made from this one: in a view's drawing with the view's scale, and
+    // otherwise with one pixel for each point, whatever the scale of this context.
     func layerContext(width: Int, height: Int) -> CGContext? {
-        // The pixels of a layer made in a view's or a CALayer's drawing are not determined (U3).
-        // Any other context, whatever its scale, gets one pixel for each point.
-        guard !hidesSize, !nashiDisplaysLayer, storedBitsPerComponent == 8,
-              let space = storedColorSpace else {
+        let scale = hidesSize ? viewScale : 1
+        // A layer of a CALayer's context, of a view's layer or of a view at a fractional scale is
+        // not observed.
+        guard !nashiDisplaysLayer, !squaresCoverage, scale >= 1, scale == scale.rounded(),
+              storedBitsPerComponent == 8, let space = storedColorSpace,
+              let pointPixels = Int(exactly: scale) else {
             nashiUnimplemented("CGLayer.init(_:size:auxiliaryInfo:)")
         }
+        let (pixelsWide, wideOverflow) = width.multipliedReportingOverflow(by: pointPixels)
+        let (pixelsHigh, highOverflow) = height.multipliedReportingOverflow(by: pointPixels)
         let alpha = storedAlphaInfo == .alphaOnly ? CGImageAlphaInfo.alphaOnly : .premultipliedLast
-        let context = CGContext(data: nil, width: width, height: height, bitsPerComponent: 8, bytesPerRow: 0,
-                                space: space, bitmapInfo: alpha.rawValue)
-        context?.backsLayer = true
-        context?.spaceless = spaceless
+        guard !wideOverflow, !highOverflow,
+              let context = CGContext(data: nil, width: pixelsWide, height: pixelsHigh, bitsPerComponent: 8,
+                                      bytesPerRow: 0, space: space, bitmapInfo: alpha.rawValue) else { return nil }
+        context.backsLayer = true
+        context.spaceless = spaceless
+        if hidesSize {
+            context.squaresCoverage = true
+            context.pixelsPerPoint = scale
+            context.state.transform = CGAffineTransform(scaleX: scale, y: scale)
+            context.patternBase = context.state.transform
+            context.hasOwnedBaseSpace = true
+        }
         return context
     }
 
@@ -228,26 +248,30 @@ public final class CGContext: Hashable {
     public func hash(into hasher: inout Hasher) { hasher.combine(ObjectIdentifier(self)) }
 
     public var data: UnsafeMutableRawPointer? { backsLayer ? nil : storage }
-    public var ctm: CGAffineTransform { state.transform }
+    var deviceTransform: CGAffineTransform { state.transform }
+    public var ctm: CGAffineTransform {
+        pixelsPerPoint == 1 ? state.transform
+            : state.transform.concatenating(CGAffineTransform(scaleX: 1 / pixelsPerPoint, y: 1 / pixelsPerPoint))
+    }
     // The device space of a bitmap has its origin at the top left (memo U11, U13
     // and U30 of UIGraphicsImageRenderer).
     public var userSpaceToDeviceSpaceTransform: CGAffineTransform {
-        deferred ? ctm : ctm.concatenating(CGAffineTransform(a: 1, b: 0, c: 0, d: -1, tx: 0,
+        deferred ? deviceTransform : deviceTransform.concatenating(CGAffineTransform(a: 1, b: 0, c: 0, d: -1, tx: 0,
                                                              ty: CGFloat(pixelHeight)))
     }
     private var deviceBounds: CGRect { CGRect(x: 0, y: 0, width: pixelWidth, height: pixelHeight) }
     public var boundingBoxOfClipPath: CGRect {
         let bounds = state.clipBounds ?? deviceBounds
-        return transformDeterminant == 0 ? bounds : bounds.applying(ctm.inverted())
+        return transformDeterminant == 0 ? bounds : bounds.applying(deviceTransform.inverted())
     }
     public var isPathEmpty: Bool { currentPath.elements.isEmpty }
     public var path: CGPath? {
         guard !isPathEmpty else { return nil }
         guard validTransform else { nashiUnimplemented("CGContext.path") }
         let result = CGPath()
-        let inverse = ctm.inverted()
-        result.core = ctm == .identity ? currentPath : currentPath.applying(inverse)
-        result.unboundedRectangles = ctm == .identity ? unboundedPathRectangles :
+        let inverse = deviceTransform.inverted()
+        result.core = deviceTransform == .identity ? currentPath : currentPath.applying(inverse)
+        result.unboundedRectangles = deviceTransform == .identity ? unboundedPathRectangles :
             unboundedPathRectangles.map { $0.applying(inverse) }
         result.boundPoints = result.core.finiteContours.elements.flatMap(\.points)
         return result
@@ -323,16 +347,16 @@ public final class CGContext: Hashable {
     public func clear(_ rect: CGRect) { drawRectangles([rect], clear: true) }
 
     var finiteTransform: Bool {
-        [ctm.a, ctm.b, ctm.c, ctm.d, ctm.tx, ctm.ty].allSatisfy { $0.isFinite }
+        [deviceTransform.a, deviceTransform.b, deviceTransform.c, deviceTransform.d, deviceTransform.tx, deviceTransform.ty].allSatisfy { $0.isFinite }
     }
-    private var transformDeterminant: CGFloat { (-ctm.b * ctm.c).addingProduct(ctm.a, ctm.d) }
+    private var transformDeterminant: CGFloat { (-deviceTransform.b * deviceTransform.c).addingProduct(deviceTransform.a, deviceTransform.d) }
     var validTransform: Bool {
         finiteTransform && transformDeterminant.isFinite && transformDeterminant != 0
     }
 
     func rectangles(_ rects: [CGRect], clippedToViewport: Bool = true) -> PathCore {
         guard clippedToViewport ? validTransform : finiteTransform else { return PathCore() }
-        let viewport = validTransform ? castingBounds.applying(ctm.inverted()) : castingBounds
+        let viewport = validTransform ? castingBounds.applying(deviceTransform.inverted()) : castingBounds
         var result = PathCore()
         for rect in rects {
             if rect.isInfinite && validTransform { return PathCore.rectangle(castingBounds) }
@@ -349,7 +373,7 @@ public final class CGContext: Hashable {
             let visible = clippedToViewport || !rectangle.size.width.isFinite || !rectangle.size.height.isFinite
                 ? rectangle.intersection(viewport) : rectangle
             guard !visible.isNull, !clippedToViewport || !visible.isEmpty else { continue }
-            result.elements += PathCore.rectangle(visible).applying(ctm).elements
+            result.elements += PathCore.rectangle(visible).applying(deviceTransform).elements
         }
         return result
     }
@@ -469,7 +493,8 @@ public final class CGContext: Hashable {
             }
         }
         painted = true
-        let coverage = rasterCoverage(shape.finiteContours, rule: rule, pathFill: pathFill)
+        var coverage = rasterCoverage(shape.finiteContours, rule: rule, pathFill: pathFill)
+        if squaresCoverage && !clear { coverage = coverage.map { roundedProduct($0, $0) } }
         if paint.patternSpace != nil && !clear {
             guard state.shadow == nil else { nashiUnimplemented("CGContext.setShadow(offset:blur:color:)") }
             guard storedBitsPerComponent != 32 else { nashiUnimplemented("CGContext.setFillColor(_:)") }
@@ -665,9 +690,9 @@ public final class CGContext: Hashable {
     private static let layerRadiusExtentFactor: CGFloat = 3.05733
 
     private func layerFillExtentFits(_ rect: CGRect) -> Bool {
-        let origin = rect.origin.applying(ctm)
-        let x = ctm.a * rect.width, y = ctm.b * rect.width
-        let u = ctm.c * rect.height, v = ctm.d * rect.height
+        let origin = rect.origin.applying(deviceTransform)
+        let x = deviceTransform.a * rect.width, y = deviceTransform.b * rect.width
+        let u = deviceTransform.c * rect.height, v = deviceTransform.d * rect.height
         guard [origin.x, origin.y, x, y, u, v].allSatisfy({ $0.isFinite }) else { return false }
         let minX = min(0, origin.x + min(0, x) + min(0, u))
         let maxX = max(0, origin.x + max(0, x) + max(0, u))
@@ -694,14 +719,14 @@ public final class CGContext: Hashable {
         }
         if rect.width.isFinite && rect.height.isFinite {
             guard layerFillExtentFits(rect) else { return }
-            let sx = CGFloat(hypot(Double(ctm.a), Double(ctm.b)))
-            let sy = CGFloat(hypot(Double(ctm.c), Double(ctm.d)))
+            let sx = CGFloat(hypot(Double(deviceTransform.a), Double(deviceTransform.b)))
+            let sy = CGFloat(hypot(Double(deviceTransform.c), Double(deviceTransform.d)))
             let x = radius * sx * Self.layerRadiusExtentFactor - rect.width * sx
             let y = radius * sy * Self.layerRadiusExtentFactor - rect.height * sy
             guard x <= Self.layerFillLimit && y <= Self.layerFillLimit else { return }
         }
         let shape = PathCore.roundedRectangle(rect, radiusX: radius, radiusY: radius,
-                                              clampingRadii: false, omittingNonfiniteCorners: true).applying(ctm)
+                                              clampingRadii: false, omittingNonfiniteCorners: true).applying(deviceTransform)
         draw(shape, rule: .winding, clear: false)
     }
 
@@ -709,7 +734,7 @@ public final class CGContext: Hashable {
         beginPath()
         guard finiteTransform, rect.origin.x.isFinite, rect.origin.y.isFinite else { return }
         let shape = PathCore.roundedRectangle(rect, radiusX: radius, radiusY: radius,
-                                              clampingRadii: false, omittingNonfiniteCorners: true).applying(ctm)
+                                              clampingRadii: false, omittingNonfiniteCorners: true).applying(deviceTransform)
         intersectClip(shape, bounds: shape.finiteContours.controlBounds, rule: .winding)
     }
 
@@ -726,7 +751,7 @@ public final class CGContext: Hashable {
         }
         let coverage = rasterCoverage(currentPath.finiteContours, rule: .winding, pathFill: false)
         beginPath()
-        let boxes = corners.map { $0.applying(ctm).integral.intersection(deviceBounds) }.filter { !$0.isEmpty }
+        let boxes = corners.map { $0.applying(deviceTransform).integral.intersection(deviceBounds) }.filter { !$0.isEmpty }
         let size = drawingPixelBytes
         func eachByte(_ visit: (_ byte: Int, _ pixel: Int) -> Void) {
             for box in boxes {
@@ -950,14 +975,14 @@ public final class CGContext: Hashable {
     public func resetClip() { state.clip = nil; state.clipBounds = nil; state.imageClip = nil }
     public func beginPath() { currentPath = PathCore(); pathBounds = .null; unboundedPathRectangles = [] }
     public func move(to point: CGPoint) {
-        let p = point.applying(ctm)
+        let p = point.applying(deviceTransform)
         guard p.x.isFinite, p.y.isFinite else { return }
         currentPath.elements.append(.move(p))
         pathBounds = pathBounds.union(CGRect(origin: p, size: .zero))
     }
     public func addLine(to point: CGPoint) {
         guard !isPathEmpty else { return }
-        let p = point.applying(ctm)
+        let p = point.applying(deviceTransform)
         guard p.x.isFinite, p.y.isFinite else { return }
         currentPath.elements.append(.line(p))
         pathBounds = pathBounds.union(CGRect(origin: p, size: .zero))
@@ -974,7 +999,7 @@ public final class CGContext: Hashable {
     }
     private func addBezier(_ points: [CGPoint], api: String, element: ([CGPoint]) -> PathCore.Element) {
         guard !isPathEmpty else { return }
-        let device = points.map { $0.applying(ctm) }
+        let device = points.map { $0.applying(deviceTransform) }
         guard device.allSatisfy({ $0.x.isFinite && $0.y.isFinite }) else { nashiUnimplemented(api) }
         appendElements([element(device)])
     }
@@ -1010,7 +1035,7 @@ public final class CGContext: Hashable {
             angle += part
             sweep -= part
         } while sweep != 0
-        let device = PathCore(elements: Array(arc.elements.dropFirst(placeholder.count))).applying(ctm)
+        let device = PathCore(elements: Array(arc.elements.dropFirst(placeholder.count))).applying(deviceTransform)
         guard device.elements.allSatisfy({ $0.points.allSatisfy { $0.x.isFinite && $0.y.isFinite } })
         else { nashiUnimplemented(api) }
         appendElements(device.elements)
@@ -1031,10 +1056,10 @@ public final class CGContext: Hashable {
     }
     private func appendPath(_ path: CGPath, applyingIdentity: Bool) {
         guard finiteTransform else { return }
-        let applyTransform = ctm != .identity || applyingIdentity
-        currentPath.elements += (applyTransform ? path.core.applying(ctm) : path.core).elements
-        pathBounds = pathBounds.union(path.bounds(applying: ctm))
-        unboundedPathRectangles += applyTransform ? path.unboundedRectangles.map { $0.applying(ctm) } : path.unboundedRectangles
+        let applyTransform = deviceTransform != .identity || applyingIdentity
+        currentPath.elements += (applyTransform ? path.core.applying(deviceTransform) : path.core).elements
+        pathBounds = pathBounds.union(path.bounds(applying: deviceTransform))
+        unboundedPathRectangles += applyTransform ? path.unboundedRectangles.map { $0.applying(deviceTransform) } : path.unboundedRectangles
     }
     public func closePath() {
         guard !isPathEmpty, currentPath.elements.last != .close else { return }
