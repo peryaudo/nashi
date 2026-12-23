@@ -1,0 +1,33 @@
+{
+  "probe": "SwiftUI/Updates/hosting_appear_write_on_flush",
+  "records": [
+    {
+      "key": "shownLog",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "firstNeedsLayout",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "firstLog",
+      "kind": "value",
+      "value": ["body:0", "appear", "body:1"]
+    },
+    {
+      "key": "secondNeedsLayout",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "secondLog",
+      "kind": "value",
+      "value": ["body:0", "appear", "body:1"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "550bac9dbc1baf13561c4fa5959966cb74ec26d09eb61216188ea4816db6ccca"
+}
