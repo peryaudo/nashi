@@ -7,8 +7,9 @@ Run the Linux side for seeds 0 through 999 with
 The differential command is `fuzz/CoreGraphics/run --seeds 0 999`.
 
 The generator uses SplitMix64 independently for every seed. A case is its 24
-geometry operations followed by a path sequence, drawn from a second stream of
-the seed so that it does not change the geometry operations. Each geometry
+geometry operations followed by a path sequence and by set operations, drawn
+from a second and a third stream of the seed so that neither changes what comes
+before. Each geometry
 operation has fresh operands and no dependency on prior operations. A path
 operation works on the case's path, which starts empty, and is valid on any
 path, so removal of any operation preserves a runnable case. The format 1 operation objects contain
@@ -102,10 +103,45 @@ radii 1 through 60, angles multiples of pi/12 (start and end within two turns
 either way, delta too). The interpreter refuses a path operand beyond 1e6 in
 magnitude, an angle beyond 100, and a direction other than 0 or 1.
 
+## Set operations
+
+After the path sequence a case sets its path aside with `pathKeep`, which starts
+an empty current path, builds a second path (a move, rectangle or arc, then up to
+three of line, quad, cubic, close, rect, arc and relative arc) and has two set
+operations, each drawn evenly from the seven. The first operand is the path set
+aside and the second the current one. `pathNormalized` and `pathComponents` take
+the current path alone and stand half the time before `pathKeep`. The one operand
+`rule` is 0 for winding or 1 for even-odd. Removing `pathKeep` leaves the first
+operand empty, so every subsequence stays runnable.
+
+| Operation | Operands | API | Case share, seeds 0...999 |
+|---|---|---|---:|
+| pathKeep | none | keeps the path, starts an empty one | 100% |
+| pathUnion | rule | union(_:using:) | 26.8% |
+| pathIntersection | rule | intersection(_:using:) | 25.6% |
+| pathSubtracting | rule | subtracting(_:using:) | 27.5% |
+| pathSymmetricDifference | rule | symmetricDifference(_:using:) | 26.5% |
+| pathNormalized | rule | normalized(using:) | 26.8% |
+| pathIntersects | rule | intersects(_:using:) | 25.3% |
+| pathComponents | rule | componentsSeparated(using:) | 26.5% |
+
+`pathIntersects` records the Bool. The others record what does not depend on the
+order of vertices or contours: for each of 64 points (x and y each -87, -62, -37,
+-12, 13, 38, 63, 88, by rows) whether it lies inside the answer by the winding
+and by the even-odd rule, the tight box of the answer (`boundingBoxOfPath`), and
+whether it is empty. For `componentsSeparated` a point is inside when any
+component contains it, the box is that of all of them, and empty means that none
+has an element; their number is not recorded. A point closer than one unit to an
+edge of an operand's fill records `"near"`, by the rule of `pathQuery`: the edges
+of an answer lie on those of its operands, one unit is far beyond what flattening
+moves them, and both sides compute the rule from the operands' elements. The
+self-check requires the case shares above and that, for each operation, some
+but fewer than a twentieth of its points are left out.
+
 ## Refusals and exclusions
 
 The input decoder refuses missing and nonfinite operands, incorrect arities,
-unknown operations and invalid or duplicate case identifiers before executing
+a fill rule other than 0 or 1, unknown operations and invalid or duplicate case identifiers before executing
 any case. Only finite inputs are generated, although operations may produce
 nonfinite outputs. The exclusion the simulator trial added is stated
 under "Path sequences". Type-only conformances and unavailable APIs are outside the value

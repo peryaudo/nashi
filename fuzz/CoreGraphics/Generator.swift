@@ -64,11 +64,9 @@ private func geometryCase(_ seed: Int) -> [[String: Any]] {
     }
 }
 
-// A path sequence has its own random stream, so the geometry operations of a
-// seed do not depend on it. Every operation is usable without the others.
-private func pathCase(_ seed: Int) -> [[String: Any]] {
-    var random = GeometryRandom(state: UInt64(seed) ^ 0xA076_1D64_78BD_642F)
-
+// One drawing operation with its operands, from the stream of its caller.
+private func shape(_ random: inout GeometryRandom, _ names: [String]) -> [String: Any] {
+    let name = random.pick(names)
     func number() -> String { String(random.pick(Array(-100...100))) }
     func numbers(_ count: Int) -> [String] { (0..<count).map { _ in number() } }
     func twelfths(_ limit: Int) -> Int { random.pick(Array(-limit...limit)) }
@@ -85,34 +83,39 @@ private func pathCase(_ seed: Int) -> [[String: Any]] {
     func radius() -> String { String(random.pick(Array(1...60))) }
     func extent() -> String { String(random.pick([-80, -35, -10, 5, 20, 45, 90])) }
 
-    func build(_ name: String) -> [String: Any] {
-        var values: [String]
-        switch name {
-        case "pathMove", "pathLine": values = numbers(2) + transform()
-        case "pathQuad": values = numbers(4) + transform()
-        case "pathCubic": values = numbers(6) + transform()
-        case "pathRect": values = numbers(2) + [extent(), extent()] + transform()
-        case "pathArc":
-            let center = numbers(2), size = radius()
-            let start = twelfths(24), end = twelfths(24)
-            var clockwise = random.pick(["0", "1"])
-            // The simulator ends the process (assertion start >= end) on a clockwise arc from
-            // -5π/3 to π/3. No clockwise arc of whole turns upward from a start other than 0 is made.
-            if start != 0 && end > start && (end - start) % 24 == 0 { clockwise = "0" }
-            values = center + [size, radians(start), radians(end), clockwise] + transform()
-        case "pathRelativeArc": values = numbers(2) + [radius(), angle(24), angle(24)] + transform()
-        case "pathTangentArc":
-            var a = random.pick(Array(-60...60))
-            let b = random.pick(Array(-60...60))
-            if a == 0 && b == 0 { a = 1 }
-            // The second leg is turned by 45, 90 or 135 degrees, never along the first.
-            let turned = random.pick([(-b, a), (b, -a), (a - b, a + b), (a + b, b - a), (-a - b, a - b), (b - a, -a - b)])
-            values = [a, b, turned.0, turned.1].map { String($0) } + [radius()] + transform()
-        case "pathTransform": values = transform()
-        default: values = []
-        }
-        return ["op": name, "values": values]
+    var values: [String]
+    switch name {
+    case "pathMove", "pathLine": values = numbers(2) + transform()
+    case "pathQuad": values = numbers(4) + transform()
+    case "pathCubic": values = numbers(6) + transform()
+    case "pathRect": values = numbers(2) + [extent(), extent()] + transform()
+    case "pathArc":
+        let center = numbers(2), size = radius()
+        let start = twelfths(24), end = twelfths(24)
+        var clockwise = random.pick(["0", "1"])
+        // The simulator ends the process (assertion start >= end) on a clockwise arc from
+        // -5π/3 to π/3. No clockwise arc of whole turns upward from a start other than 0 is made.
+        if start != 0 && end > start && (end - start) % 24 == 0 { clockwise = "0" }
+        values = center + [size, radians(start), radians(end), clockwise] + transform()
+    case "pathRelativeArc": values = numbers(2) + [radius(), angle(24), angle(24)] + transform()
+    case "pathTangentArc":
+        var a = random.pick(Array(-60...60))
+        let b = random.pick(Array(-60...60))
+        if a == 0 && b == 0 { a = 1 }
+        // The second leg is turned by 45, 90 or 135 degrees, never along the first.
+        let turned = random.pick([(-b, a), (b, -a), (a - b, a + b), (a + b, b - a), (-a - b, a - b), (b - a, -a - b)])
+        values = [a, b, turned.0, turned.1].map { String($0) } + [radius()] + transform()
+    case "pathTransform": values = transform()
+    default: values = []
     }
+    return ["op": name, "values": values]
+}
+
+// A path sequence has its own random stream, so the geometry operations of a
+// seed do not depend on it. Every operation is usable without the others.
+private func pathCase(_ seed: Int) -> [[String: Any]] {
+    var random = GeometryRandom(state: UInt64(seed) ^ 0xA076_1D64_78BD_642F)
+
     func query() -> [String: Any] {
         ["op": "pathQuery", "values": (0..<12).map { _ in String(random.pick(Array(-70...70))) }]
     }
@@ -121,12 +124,34 @@ private func pathCase(_ seed: Int) -> [[String: Any]] {
         "pathMove", "pathLine", "pathLine", "pathQuad", "pathCubic", "pathClose", "pathRect",
         "pathArc", "pathRelativeArc", "pathTangentArc", "pathTransform",
     ]
-    var operations = [build(random.pick(["pathMove", "pathMove", "pathMove", "pathRect", "pathArc"]))]
-    for _ in 0..<random.pick([1, 2, 3]) { operations.append(build(random.pick(drawing))) }
+    var operations = [shape(&random, ["pathMove", "pathMove", "pathMove", "pathRect", "pathArc"])]
+    for _ in 0..<random.pick([1, 2, 3]) { operations.append(shape(&random, drawing)) }
     if random.pick([true, false, false, false]) { operations.append(query()) }
-    for _ in 0..<random.pick([1, 2, 3]) { operations.append(build(random.pick(drawing))) }
+    for _ in 0..<random.pick([1, 2, 3]) { operations.append(shape(&random, drawing)) }
     operations.append(query())
     return operations
+}
+
+// The set operations have their own stream too. They follow the path sequence:
+// pathKeep sets its path aside as the first operand and the second is built.
+private func setCase(_ seed: Int) -> [[String: Any]] {
+    var random = GeometryRandom(state: UInt64(seed) ^ 0xE703_7ED1_A0B4_28DB)
+    let chosen = (0..<2).map { _ in
+        ["op": random.pick(["pathUnion", "pathIntersection", "pathSubtracting", "pathSymmetricDifference",
+                            "pathNormalized", "pathIntersects", "pathComponents"]),
+         "values": [random.pick(["0", "1"])]] as [String: Any]
+    }
+    var before: [[String: Any]] = [], after: [[String: Any]] = []
+    for operation in chosen {
+        let unary = ["pathNormalized", "pathComponents"].contains(operation["op"] as! String)
+        if unary && random.pick([true, false]) { before.append(operation) } else { after.append(operation) }
+    }
+    var second = [shape(&random, ["pathMove", "pathMove", "pathRect", "pathArc"])]
+    for _ in 0..<random.pick([1, 2, 3]) {
+        second.append(shape(&random, ["pathLine", "pathLine", "pathLine", "pathQuad", "pathCubic",
+                                      "pathClose", "pathRect", "pathArc", "pathRelativeArc"]))
+    }
+    return before + [["op": "pathKeep", "values": [String]()]] + second + after
 }
 
 func probe_CoreGraphics_Fuzz_Generator(_ r: Recorder) {
@@ -143,6 +168,6 @@ func probe_CoreGraphics_Fuzz_Generator(_ r: Recorder) {
     let range = request.generate
     r.record("fuzz", ["format": 1, "module": "CoreGraphics", "generated": range.count])
     for seed in range.start..<(range.start + range.count) {
-        r.record("case s\(seed)", ["id": "s\(seed)", "ops": geometryCase(seed) + pathCase(seed)])
+        r.record("case s\(seed)", ["id": "s\(seed)", "ops": geometryCase(seed) + pathCase(seed) + setCase(seed)])
     }
 }

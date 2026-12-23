@@ -30,6 +30,8 @@ private struct GeometryOperation: Decodable {
         case transformComponents, transformDecompose, pointApply, sizeApply, rectApply
         case pathMove, pathLine, pathQuad, pathCubic, pathClose, pathRect
         case pathArc, pathRelativeArc, pathTangentArc, pathTransform, pathQuery
+        case pathKeep, pathUnion, pathIntersection, pathSubtracting, pathSymmetricDifference
+        case pathNormalized, pathIntersects, pathComponents
 
         var arity: Int {
             switch self {
@@ -41,7 +43,9 @@ private struct GeometryOperation: Decodable {
             case .rect, .rectUnion, .rectIntersection, .transformScale, .transformTranslate, .pointApply, .sizeApply: return 8
             case .rectContains, .rectApply: return 10
             case .transform, .transformConcat: return 12
-            case .pathClose: return 0
+            case .pathClose, .pathKeep: return 0
+            case .pathUnion, .pathIntersection, .pathSubtracting, .pathSymmetricDifference,
+                 .pathNormalized, .pathIntersects, .pathComponents: return 1
             case .pathTransform: return 6
             case .pathMove, .pathLine: return 8
             case .pathQuad, .pathRect: return 10
@@ -65,6 +69,10 @@ private struct GeometryOperation: Decodable {
                 refuseGeometry("path operand out of range")
             }
             if op == .pathArc, index == 5, value != 0, value != 1 { refuseGeometry("expected a direction of 0 or 1") }
+            if [.pathUnion, .pathIntersection, .pathSubtracting, .pathSymmetricDifference,
+                .pathNormalized, .pathIntersects, .pathComponents].contains(op), value != 0, value != 1 {
+                refuseGeometry("expected a fill rule of 0 or 1")
+            }
             if op == .integerConstruct, Int(exactly: value) == nil { refuseGeometry("expected an integer operand") }
             return CGFloat(value)
         }
@@ -114,21 +122,24 @@ private func roundTripHash<T: Hashable>(_ value: T) -> Bool {
 private func coordinates(_ p: CGPoint) -> [Any] { [Double(p.x), Double(p.y)] }
 private func box(_ r: CGRect) -> [Any] { coordinates(r.origin) + [Double(r.size.width), Double(r.size.height)] }
 
-// The distance from a point to the edges a fill of the path has, open subpaths
-// closed, taken from the reported elements. Curves are cut into 64 chords.
-private func edgeDistance(_ elements: [(type: Int, points: [CGPoint])], from q: CGPoint) -> Double {
-    var nearest = Double.infinity
+private typealias Elements = [(type: Int, points: [CGPoint])]
+
+private func elements(of path: CGPath) -> Elements {
+    var elements: Elements = []
+    path.applyWithBlock { element in
+        let type = Int(element.pointee.type.rawValue)
+        let count = [1, 1, 2, 3, 0][type]
+        elements.append((type, (0..<count).map { element.pointee.points[$0] }))
+    }
+    return elements
+}
+
+// The edges a fill of the path has, open subpaths closed, taken from the
+// reported elements. Curves are cut into 64 chords.
+private func edges(_ elements: Elements) -> [(CGPoint, CGPoint)] {
+    var edges: [(CGPoint, CGPoint)] = []
     var start = CGPoint.zero
     var current = CGPoint.zero
-    func edge(_ a: CGPoint, _ b: CGPoint) {
-        let dx = Double(b.x - a.x), dy = Double(b.y - a.y)
-        let px = Double(q.x - a.x), py = Double(q.y - a.y)
-        let squared = dx * dx + dy * dy
-        let t = squared == 0 ? 0 : min(1, max(0, (px * dx + py * dy) / squared))
-        let distance = ((px - t * dx) * (px - t * dx) + (py - t * dy) * (py - t * dy)).squareRoot()
-        // A distance that is not a number counts as near.
-        nearest = distance.isNaN ? 0 : min(nearest, distance)
-    }
     func curve(_ controls: [CGPoint]) {
         var previous = controls[0]
         for step in 1...64 {
@@ -139,26 +150,77 @@ private func edgeDistance(_ elements: [(type: Int, points: [CGPoint])], from q: 
                     CGPoint(x: a.x + (b.x - a.x) * t, y: a.y + (b.y - a.y) * t)
                 }
             }
-            edge(previous, level[0])
+            edges.append((previous, level[0]))
             previous = level[0]
         }
     }
     for element in elements {
         switch element.type {
         case 0:
-            edge(current, start)
+            edges.append((current, start))
             start = element.points[0]
             current = start
         case 4:
-            edge(current, start)
+            edges.append((current, start))
             current = start
+        case 1:
+            edges.append((current, element.points[0]))
+            current = element.points[0]
         default:
             curve([current] + element.points)
             current = element.points.last!
         }
     }
-    if !elements.isEmpty { edge(current, start) }
-    return nearest
+    if !elements.isEmpty { edges.append((current, start)) }
+    return edges
+}
+
+// Containment is compared only away from the edges, one unit or more, which is
+// far beyond what flattening a curve moves them. A distance that is not a number
+// counts as near.
+private func isNear(_ q: CGPoint, _ edges: [(CGPoint, CGPoint)]) -> Bool {
+    edges.contains { a, b in
+        let dx = Double(b.x - a.x), dy = Double(b.y - a.y)
+        let px = Double(q.x - a.x), py = Double(q.y - a.y)
+        let squared = dx * dx + dy * dy
+        let t = squared == 0 ? 0 : min(1, max(0, (px * dx + py * dy) / squared))
+        let distance = ((px - t * dx) * (px - t * dx) + (py - t * dy) * (py - t * dy)).squareRoot()
+        return !(distance >= 1)
+    }
+}
+
+// The fixed grid of the set operations: 64 integer points.
+private let grid: [CGPoint] = (0..<8).flatMap { row in
+    (0..<8).map { column in CGPoint(x: -87 + 25 * column, y: -87 + 25 * row) }
+}
+
+// What a set operation gives that does not depend on the order of vertices: for
+// each grid point whether it lies in any of the answer's paths by either rule,
+// the tight box of them all, and whether all are empty.
+private func region(_ paths: [CGPath], _ operandEdges: [(CGPoint, CGPoint)]) -> [Any] {
+    let contained = grid.map { q -> Any in
+        guard !isNear(q, operandEdges) else { return "near" }
+        return [paths.contains { $0.contains(q, using: .winding) }, paths.contains { $0.contains(q, using: .evenOdd) }]
+    }
+    let bounds = paths.reduce(CGRect.null) { $0.union($1.boundingBoxOfPath) }
+    return [contained, box(bounds), paths.allSatisfy { $0.isEmpty }]
+}
+
+private func evaluateSet(_ operation: GeometryOperation, _ v: [CGFloat], _ kept: CGPath, _ path: CGPath) -> Any {
+    let rule: CGPathFillRule = v[0] == 0 ? .winding : .evenOdd
+    // The edges of an answer lie on the edges of its operands, which both sides report alike.
+    let unary = edges(elements(of: path))
+    let binary = edges(elements(of: kept)) + unary
+    switch operation.op {
+    case .pathUnion: return region([kept.union(path, using: rule)], binary)
+    case .pathIntersection: return region([kept.intersection(path, using: rule)], binary)
+    case .pathSubtracting: return region([kept.subtracting(path, using: rule)], binary)
+    case .pathSymmetricDifference: return region([kept.symmetricDifference(path, using: rule)], binary)
+    case .pathNormalized: return region([path.normalized(using: rule)], unary)
+    case .pathComponents: return region(path.componentsSeparated(using: rule), unary)
+    case .pathIntersects: return kept.intersects(path, using: rule)
+    default: refuseGeometry("not a set operation")
+    }
 }
 
 private func evaluatePath(_ operation: GeometryOperation, _ v: [CGFloat], _ path: inout CGMutablePath) -> Any {
@@ -190,19 +252,14 @@ private func evaluatePath(_ operation: GeometryOperation, _ v: [CGFloat], _ path
         guard let copy = path.mutableCopy(using: &transform) else { return "no copy" }
         path = copy
     case .pathQuery:
-        var elements: [(type: Int, points: [CGPoint])] = []
-        path.applyWithBlock { element in
-            let type = Int(element.pointee.type.rawValue)
-            let count = [1, 1, 2, 3, 0][type]
-            elements.append((type, (0..<count).map { element.pointee.points[$0] }))
-        }
+        let reported = elements(of: path)
+        let outline = edges(reported)
         let contained = stride(from: 0, to: v.count, by: 2).map { i -> Any in
-            // Containment is compared only away from the edges, one unit or more.
-            guard edgeDistance(elements, from: p(i)) >= 1 else { return "near" }
+            guard !isNear(p(i), outline) else { return "near" }
             return [path.contains(p(i), using: .winding), path.contains(p(i), using: .evenOdd)]
         }
         return [
-            elements.map { [$0.type as Any] + $0.points.flatMap { coordinates($0) } },
+            reported.map { [$0.type as Any] + $0.points.flatMap { coordinates($0) } },
             path.isEmpty, coordinates(path.currentPoint), box(path.boundingBox), box(path.boundingBoxOfPath),
             contained,
         ] as [Any]
@@ -211,7 +268,8 @@ private func evaluatePath(_ operation: GeometryOperation, _ v: [CGFloat], _ path
     return coordinates(path.currentPoint)
 }
 
-private func evaluate(_ operation: GeometryOperation, _ v: [CGFloat], _ path: inout CGMutablePath) -> Any {
+private func evaluate(_ operation: GeometryOperation, _ v: [CGFloat], _ path: inout CGMutablePath,
+                      _ kept: inout CGMutablePath) -> Any {
     func p(_ i: Int) -> CGPoint { CGPoint(x: v[i], y: v[i + 1]) }
     func s(_ i: Int) -> CGSize { CGSize(width: v[i], height: v[i + 1]) }
     func r(_ i: Int) -> CGRect { CGRect(origin: p(i), size: s(i + 2)) }
@@ -295,6 +353,13 @@ private func evaluate(_ operation: GeometryOperation, _ v: [CGFloat], _ path: in
     case .pathMove, .pathLine, .pathQuad, .pathCubic, .pathClose, .pathRect,
          .pathArc, .pathRelativeArc, .pathTangentArc, .pathTransform, .pathQuery:
         return evaluatePath(operation, v, &path)
+    case .pathKeep:
+        kept = path
+        path = CGMutablePath()
+        return coordinates(path.currentPoint)
+    case .pathUnion, .pathIntersection, .pathSubtracting, .pathSymmetricDifference,
+         .pathNormalized, .pathIntersects, .pathComponents:
+        return evaluateSet(operation, v, kept, path)
     }
 }
 
@@ -322,8 +387,9 @@ func probe_CoreGraphics_Fuzz_Interpreter(_ recorder: Recorder) {
         let written = marker.withUnsafeBufferPointer { write(STDERR_FILENO, $0.baseAddress, $0.count - 1) }
         guard written == marker.count - 1 else { refuseGeometry("could not write case marker") }
         var path = CGMutablePath()
+        var kept = CGMutablePath()
         recorder.record("case " + item.id, item.ops.map {
-            ["op": $0.op.rawValue, "value": evaluate($0, $0.operands(), &path)] as [String: Any]
+            ["op": $0.op.rawValue, "value": evaluate($0, $0.operands(), &path, &kept)] as [String: Any]
         })
     }
 }
