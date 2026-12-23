@@ -142,3 +142,12 @@ the recorded entries.
 - A plain `UITextField` has no entry under a session. `Tests/KeyboardSafeAreaApp` records one (nil label, the
   placeholder "Name" as value, traits 262144, 2359296 while focused). Only `UISearchTextField` answers it (memo D3).
 - What D3 leaves to the recordings the memo lists under "Not probed".
+
+Open for `UISearchTextField` under an accessibility client, not verified against the oracle. No recording holds
+these states, so each needs a new recording of label, value and traits:
+
+- A placeholder other than "Search", with the field empty and with text: label and value. Nashi keeps the label
+  "Search".
+- No placeholder and no text: label and value. Nashi keeps the label "Search" and reads a nil value.
+- A field with text that is not being edited: traits.
+- A disabled field: traits.
