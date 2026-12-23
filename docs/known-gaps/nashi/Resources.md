@@ -5,3 +5,5 @@
   areas. Resource integration uses a plain localized format key and formats
   the returned string afterwards. See `docs/spec/Foundation/LocalizedStrings.md`
   for the outstanding interpolation declarations.
+- Review finding open, not verified against the oracle: `Sources/UIKit/UIColor.swift`:56: On a `UIColor(named:)` color whose set has a dark variant: `cgColor` and `set()` under dark current traits (the target uses the Any value), and `getRed(_:green:blue:alpha:)`, `getWhite(_:alpha:)`, `getHue(_:saturation:brightness:alpha:)` and `withAlphaComponent(_:)` (the target traps).
+- Review finding open, not verified against the oracle: `Sources/UIKit/UIColor.swift`:56: `isEqual(_:)` and `hash` of two `UIColor(named:)` results for the same name, for a color set with a dark variant (the target answers unequal).
