@@ -22,3 +22,20 @@ Each asks for the vertical rectangle of a composite glyph without an outline in 
 - `vertical_rects_liberation`
 - `empty_glyph_units_liberation_regular`
 - `empty_glyph_units_liberation_bold`
+
+On the target, `CTFontGetBoundingRectsForGlyphs` with `vertical` ends the process through
+`nashiUnimplemented("CTFontGetBoundingRectsForGlyphs(_:_:_:_:_:)")` as soon as it meets such a glyph. It returns no
+rectangle, and the probe records nothing from that call or after it.
+
+The goldens under `conformance/goldens/CoreText/FontMetrics/` record these, as (x, y, width, height):
+
+| Probe | Glyphs, `vertical` | Oracle | Target |
+|---|---|---|---|
+| `vertical_rects_liberation`, Regular at 16 | 98 (U+00A0), overall and each | (0.796875, -2.21875, 0, 0), not null | trap |
+| `empty_glyph_units_liberation_regular` and `_bold`, at 2048 | 98 (U+00A0), overall and each | (102, -284, 0, 0), not null | trap, the first in each probe |
+| the same two | 2037 (U+202F), overall and each | (102, -205, 0, 0), not null | not reached |
+| `empty_glyph_units_liberation_regular` | [36, 98] and [98, 36] | overall (82, -679, 1409, 1358), that of glyph 36; glyph 98 (102, -284, 0, 0) | not reached; the call would trap |
+| the same | [74, 98] and [98, 74] | overall (392, -483, 1524, 921), that of glyph 74; glyph 98 (102, -284, 0, 0) | not reached; the call would trap |
+
+The other records of these probes that the target does not reach are those of the Regular probe for U+2002,
+U+2003 and the composite U+00E9 (glyph 171); the memo's "Oracle answers" states them.
