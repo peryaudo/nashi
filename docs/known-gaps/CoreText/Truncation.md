@@ -8,8 +8,8 @@ text.
   attributes other than the font; runs (`CTRun`, `CTLineGetGlyphRuns`), so a result's glyphs are not read one by
   one.
 - Truncation by a paragraph style's line break mode in frames, and `CTTypesetter`.
-- The functions still trap for the inputs under "Added after the answers above" and some under "Not probed" in
-  [the memo](../../spec/CoreText/Truncation.md): among them other white space at a cut, trailing white space with
-  `start` or `middle`, the offsets of a line truncated without a token, and justification with tabs, several fonts
-  or consecutive spaces squeezed.
-- The probes holding the added inputs wait for the oracle and then for those cases.
+- The functions trap for the inputs under "Not probed" in [the memo](../../spec/CoreText/Truncation.md): among
+  them white space at a cut of `middle`, lines with tabs in truncation, fonts of two sizes and squeezing
+  Japanese text between kana or beside punctuation.
+- Tabs work only in a line made alone; a frame with a tab traps.
+- No public probe of the area is left failing.

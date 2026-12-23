@@ -17,6 +17,35 @@ internal extension Character {
     }
 }
 
+internal extension CTFont {
+    /// The glyphs of a line's visible text. A tab takes the pen to the next of the default tab
+    /// stops, twelve of them 28 points apart.
+    func lineGlyphs(_ text: String, member: String) -> [ShapedGlyph] {
+        guard text.contains("\t") else { return face.shape(text, member: member) }
+        guard !isSystem, hasIdentityMatrix, let space = face.shape(" ", member: member).first else { nashiUnimplemented(member) }
+        var glyphs: [ShapedGlyph] = []
+        var pen: CGFloat = 0
+        var offset = 0
+        for (number, part) in text.split(separator: "\t", omittingEmptySubsequences: false).enumerated() {
+            if number > 0 {
+                let stop = (floor(pen / 28) + 1) * 28
+                guard stop <= 12 * 28 else { nashiUnimplemented(member) }
+                glyphs.append(ShapedGlyph(glyph: space.glyph, cluster: offset, advance: (stop - pen) / scale,
+                                          adjustment: 0, offset: .zero))
+                pen = stop
+                offset += 1
+            }
+            for var glyph in face.shape(String(part), member: member) {
+                glyph.cluster += offset
+                pen += glyph.advance * scale
+                glyphs.append(glyph)
+            }
+            offset += part.utf16.count
+        }
+        return glyphs
+    }
+}
+
 // The one font of a string and the paint of each of its UTF-16 units.
 internal func lineStyle(_ text: NSAttributedString, member: String) -> (font: CTFont?, paints: [TextPaint]) {
     guard text.length > 0 else { return (nil, []) }
@@ -50,7 +79,8 @@ internal func lineStyle(_ text: NSAttributedString, member: String) -> (font: CT
         selected = font
         location = NSMaxRange(range)
     }
-    guard let selected, selected.hasMeasurableMatrix, selected.runs(text.string) != nil else { nashiUnimplemented(member) }
+    guard let selected, selected.hasMeasurableMatrix,
+          selected.runs(text.string.replacingOccurrences(of: "\t", with: "")) != nil else { nashiUnimplemented(member) }
     return (selected, paints)
 }
 
@@ -85,16 +115,31 @@ public class CTLine: Hashable {
         range = CFRangeMake(location, text.utf16.count)
         if let font {
             let visible = String(text.filter { !$0.isLineSeparator })
-            let (advance, count) = font.measure(visible, following: following, member: member)
+            let advance: CGFloat, count: Int
+            if visible.contains("\t") {
+                // White space with a tab at a line's end is not recorded.
+                guard !visible.reversed().prefix(while: { $0.isTrailingSpace }).contains("\t"),
+                      following.isEmpty else { nashiUnimplemented(member) }
+                let glyphs = font.lineGlyphs(visible, member: member)
+                (advance, count) = (glyphs.reduce(0) { $0 + $1.advance } * font.scale, glyphs.count)
+            } else {
+                (advance, count) = font.measure(visible, following: following, member: member)
+            }
             width = advance
             // Removed characters with no glyph before them to join count as one glyph.
             glyphCount = count + (visible.first?.isRemovedByShaping == true ? 1 : 0)
                 + text.filter { $0.isLineSeparator }.utf16.count
             let reversed = visible.reversed()
             let suffix = reversed.prefix(while: { $0.isTrailingSpace })
-            visibleWidth = suffix.isEmpty ? width : font.measure(String(reversed.dropFirst(suffix.count).reversed()), member: member).0
             trailing = suffix.isEmpty ? 0
                 : font.measure(String(suffix.reversed()), following: following, member: member).0
+            if suffix.isEmpty {
+                visibleWidth = width
+            } else if visible.contains("\t") {
+                visibleWidth = width - trailing
+            } else {
+                visibleWidth = font.measure(String(reversed.dropFirst(suffix.count).reversed()), member: member).0
+            }
         } else {
             width = 0
             visibleWidth = 0
@@ -152,7 +197,7 @@ public func CTLineGetTypographicBounds(
     // The bounds are those of the faces that serve the line (docs/spec/UIKit/system-font-fallback.md).
     var bounds = (ascent: line.ascent, descent: line.descent, leading: line.leading)
     if line.composition == nil, let font = line.font {
-        guard let runs = font.runs(String(line.text.filter { !$0.isLineSeparator })) else {
+        guard let runs = font.runs(String(line.text.filter { !$0.isLineSeparator && $0 != "\t" })) else {
             nashiUnimplemented("CTLineGetTypographicBounds(_:_:_:_:)")
         }
         // A font matrix can negate the vertical metrics (U45).

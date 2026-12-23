@@ -66,7 +66,7 @@ internal extension CTLine {
             }
             index += length
         }
-        return font.face.shape(visible, member: member).map {
+        return font.lineGlyphs(visible, member: member).map {
             var glyph = $0
             glyph.cluster = indexes[$0.cluster]
             return glyph
@@ -229,7 +229,9 @@ public func CTLineGetOffsetForStringIndex(
         if line.composition?.unknownOffsets?.contains(index) == true {
             nashiUnimplemented("CTLineGetOffsetForStringIndex(_:_:_:)")
         }
-        if line.composition?.zeroOffsets?.contains(index) == true {
+        // A line cut without its beginning has no caret for the indexes before the kept ones.
+        if line.composition?.zeroOffsets?.contains(index) == true
+            || line.composition != nil && units.allSatisfy({ index < $0.start }) {
             offset = 0
         } else if let unit = units.first(where: { index < $0.end }) {
             offset = index == unit.start ? unit.leading : unit.trailing
@@ -258,14 +260,22 @@ public func CTLineEnumerateCaretOffsets(
     var units = line.caretUnits(member: "CTLineEnumerateCaretOffsets(_:_:)")
     // The empty line has one caret pair, whose trailing index is the one before its location.
     if units.isEmpty { units = [CaretUnit(start: 0, end: 0)] }
+    var calls = units.flatMap {
+        [(x: $0.leading, index: $0.start, isLeading: true), (x: $0.trailing, index: $0.end - 1, isLeading: false)]
+    }
+    // A composed line's edges are called from left to right, which a character squeezed to less
+    // than no width makes differ from the characters' order.
+    if line.composition != nil && !calls.contains(where: { $0.x.isNaN }) {
+        calls = calls.enumerated().sorted {
+            ($0.element.x, $0.offset) < ($1.element.x, $1.offset)
+        }.map(\.element)
+    }
     var stop = false
-    for unit in units {
-        for (x, index, isLeading) in [(unit.leading, unit.start, true), (unit.trailing, unit.end - 1, false)] {
-            withUnsafeMutablePointer(to: &stop) {
-                block(Double(x), line.range.location + index, isLeading, $0)
-            }
-            if stop { return }
+    for call in calls {
+        withUnsafeMutablePointer(to: &stop) {
+            block(Double(call.x), line.range.location + call.index, call.isLeading, $0)
         }
+        if stop { return }
     }
 }
 

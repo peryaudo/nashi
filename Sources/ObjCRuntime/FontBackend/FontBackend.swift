@@ -359,6 +359,14 @@ public struct ShapedGlyph {
     /// What positioning added to the advance the font states for the glyph.
     public let adjustment: CGFloat
     public let offset: CGPoint
+
+    public init(glyph: UInt32, cluster: Int, advance: CGFloat, adjustment: CGFloat, offset: CGPoint) {
+        self.glyph = glyph
+        self.cluster = cluster
+        self.advance = advance
+        self.adjustment = adjustment
+        self.offset = offset
+    }
 }
 
 private struct GlyphOutline {
