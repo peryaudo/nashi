@@ -145,6 +145,16 @@ Later questions
   (`line_scaled_matrix`).
 - U30. Drawing an empty line keeps the context's fill color (`line_empty_and_newline`).
 
+## Asked, not yet answered
+
+The probes named record these; the goldens on hand do not hold the new records yet.
+
+- U31. A font matrix that only translates, rotates or shears: the typographic bounds, ascent and cap height, and
+  where `CTLineDraw` leaves the text position (`path_font_matrix_order`). The implementation takes a translating
+  matrix as no matrix; lines and vertical metrics of a rotated or sheared one are not implemented.
+- U32. Under `.fillClip`, whether the second color run of a line is painted before or after the first run clips
+  (`mode_painted_clips`). The implementation clips each run before the next is painted.
+
 ## Not probed
 
 Each names what the implementation does and the inputs that would settle it.

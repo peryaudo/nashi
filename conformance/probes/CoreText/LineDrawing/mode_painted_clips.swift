@@ -68,6 +68,8 @@ func probe_CoreText_LineDrawing_mode_painted_clips(_ r: Recorder) {
         }
         r.record(key, values, as: .sample)
     }
+    let colorKey = NSAttributedString.Key(kCTForegroundColorAttributeName as String)
+    let contextKey = NSAttributedString.Key(kCTForegroundColorFromContextAttributeName as String)
     func glyphs(_ text: String, _ font: CTFont) -> [CGGlyph] {
         let units = Array(text.utf16)
         var out = [CGGlyph](repeating: 0, count: units.count)
@@ -77,6 +79,11 @@ func probe_CoreText_LineDrawing_mode_painted_clips(_ r: Recorder) {
     func draw(_ text: String, _ font: CTFont, _ positions: [CGPoint], _ context: CGContext) {
         let found = glyphs(text, font)
         CTFontDrawGlyphs(font, found, positions, found.count, context)
+    }
+    func line(_ text: String, _ font: CTFont, _ extra: [NSAttributedString.Key: Any] = [:]) -> CTLine {
+        var attributes: [NSAttributedString.Key: Any] = [NSAttributedString.Key(kCTFontAttributeName as String): font]
+        for (key, value) in extra { attributes[key] = value }
+        return CTLineCreateWithAttributedString(NSAttributedString(string: text, attributes: attributes) as CFAttributedString)
     }
     guard let font = checkedFont(128) else { return }
     let cases: [(String, CGTextDrawingMode)] = [("fill", .fillClip), ("stroke", .strokeClip), ("both", .fillStrokeClip)]
@@ -91,4 +98,16 @@ func probe_CoreText_LineDrawing_mode_painted_clips(_ r: Recorder) {
         context.fill(CGRect(x: 0, y: 80, width: 256, height: 176))
         sample(item.0, context, [(29, 60), (37, 60), (29, 100), (37, 100), (24, 100)])
     }
+    guard let colored = canvas() else { return }
+    let text = NSMutableAttributedString(string: "II", attributes: [NSAttributedString.Key(kCTFontAttributeName as String): font])
+    text.addAttribute(colorKey, value: CGColor(red: 0.9, green: 0.2, blue: 0.1, alpha: 1), range: NSRange(location: 0, length: 1))
+    text.addAttribute(colorKey, value: CGColor(red: 0.1, green: 0.7, blue: 0.3, alpha: 1), range: NSRange(location: 1, length: 1))
+    colored.setTextDrawingMode(.fillClip)
+    colored.textPosition = CGPoint(x: 20, y: 30)
+    CTLineDraw(CTLineCreateWithAttributedString(text as CFAttributedString), colored)
+    sample("runs.painted", colored, [(37, 70), (73, 70), (55, 70)])
+    // Half alpha, so that what was painted beneath shows through wherever the clip lets the fill in.
+    colored.setFillColor(red: 0.2, green: 0.3, blue: 0.9, alpha: 0.5)
+    colored.fill(CGRect(x: 0, y: 0, width: 256, height: 256))
+    sample("runs.filled", colored, [(37, 70), (73, 70), (55, 70)])
 }

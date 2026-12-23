@@ -140,4 +140,25 @@ func probe_CoreText_LineDrawing_path_font_matrix_order(_ r: Recorder) {
         sample(name + ".line", lineCanvas, [(29, 70), (37, 70), (37, 90), (47, 70), (55, 70), (73, 70)])
         position(name + ".position", lineCanvas)
     }
+    let others: [(String, CGAffineTransform)] = [
+        ("moved", CGAffineTransform(a: 1, b: 0, c: 0, d: 1, tx: 10, ty: 5)),
+        ("turned", CGAffineTransform(a: 0.8, b: 0.6, c: -0.6, d: 0.8, tx: 0, ty: 0)),
+        ("slanted", CGAffineTransform(a: 1, b: 0, c: 0.5, d: 1, tx: 0, ty: 0)),
+        ("raised", CGAffineTransform(a: 1, b: 0.25, c: 0, d: 1, tx: 0, ty: 0)),
+    ]
+    for (name, matrix) in others {
+        var copy = matrix
+        let made = CTFontCreateWithName("LiberationSans" as CFString, 64, &copy)
+        guard let context = canvas() else { return }
+        let drawn = line("II", made)
+        var ascent: CGFloat = 0, descent: CGFloat = 0, leading: CGFloat = 0
+        let width = CTLineGetTypographicBounds(drawn, &ascent, &descent, &leading)
+        r.record(name + ".bounds", [width, Double(ascent), Double(descent), Double(leading)], as: .geometry)
+        r.record(name + ".ascent", CTFontGetAscent(made), as: .geometry)
+        r.record(name + ".capHeight", CTFontGetCapHeight(made), as: .geometry)
+        context.textPosition = CGPoint(x: 20, y: 100)
+        CTLineDraw(drawn, context)
+        position(name + ".position", context)
+        sample(name + ".pixels", context, [(13, 122), (28, 133), (29, 122), (31, 122), (39, 122), (40, 122), (46, 122), (58, 122)])
+    }
 }
