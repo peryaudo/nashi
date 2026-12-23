@@ -146,25 +146,21 @@ open class UITextField: UIControl, UIKeyInput {
         public var rawValue: Int { nashiUnimplemented("UITextField.DidEndEditingReason.rawValue") }
     }
 
-    @objc(UITextFieldBorderStyle)
-    @frozen public enum BorderStyle: Int, Sendable, BitwiseCopyable {
-        case none, line, bezel, roundedRect
+    // An imported C enumeration: any raw value makes one.
+    @frozen public struct BorderStyle: RawRepresentable, Hashable, Sendable, BitwiseCopyable {
+        public static let none = Self(rawValue: 0)!
+        public static let line = Self(rawValue: 1)!
+        public static let bezel = Self(rawValue: 2)!
+        public static let roundedRect = Self(rawValue: 3)!
 
-        // Only the raw value of `none` is recorded.
-        public init?(rawValue: Int) {
-            guard rawValue == 0 else { nashiUnimplemented("UITextField.BorderStyle.init(rawValue:)") }
-            self = .none
-        }
-        public var rawValue: Int {
-            guard self == .none else { nashiUnimplemented("UITextField.BorderStyle.rawValue") }
-            return 0
-        }
+        public init?(rawValue: Int) { self.rawValue = rawValue }
+        public let rawValue: Int
     }
 
     open var placeholder: String? { didSet { setNeedsLayout() } }
     private var storedFont: UIFont?
     open var font: UIFont? {
-        get { storedFont ?? UIFont.preferredFont(forTextStyle: .body) }
+        get { storedFont ?? UIFont.systemFont(ofSize: 17) }
         set { storedFont = newValue; setNeedsLayout() }
     }
     // The documentation says that the assignment of nil raises.
@@ -185,7 +181,7 @@ open class UITextField: UIControl, UIKeyInput {
         borderedArea(of: bounds, member: "UITextField.textRect(forBounds:)")
     }
     open func placeholderRect(forBounds bounds: CGRect) -> CGRect {
-        let area = borderedArea(of: bounds, member: "UITextField.placeholderRect(forBounds:)")
+        let area = textRect(forBounds: bounds)
         let scale = window?.screen.scale ?? UIScreen.main.scale
         var height: CGFloat = 0
         if let placeholder, !placeholder.isEmpty, let font {
@@ -197,22 +193,23 @@ open class UITextField: UIControl, UIKeyInput {
     private func borderedArea(of bounds: CGRect, member: String) -> CGRect {
         let insets: (side: CGFloat, top: CGFloat, bottom: CGFloat)
         switch borderStyle {
-        case .none: return bounds
+        case BorderStyle.none: return bounds
         case .line: insets = (2, 2, 2)
         case .bezel: insets = (7, 4, 1)
         case .roundedRect: insets = (7, 2, 2)
+        default: nashiUnimplemented(member)
         }
-        // Insets that meet leave nothing in the middle. Where the uneven ones of a bezel
-        // meet in a height above zero is not recorded.
-        let side = min(insets.side, bounds.width / 2)
-        var top = insets.top, bottom = insets.bottom
-        if bounds.height < top + bottom {
-            guard top == bottom || bounds.height == 0 else { nashiUnimplemented(member) }
-            top = bounds.height / 2
-            bottom = top
+        if bounds.size == .zero { return bounds }
+        let scale = window?.screen.scale ?? UIScreen.main.scale
+        // Edges that would cross meet half way, on the pixels around that place.
+        func span(_ start: CGFloat, _ length: CGFloat, _ low: CGFloat, _ high: CGFloat) -> (CGFloat, CGFloat) {
+            guard length < low + high else { return (start + low, length - low - high) }
+            let middle = (start + (low + length - high) / 2) * scale
+            return (middle.rounded(.down) / scale, (middle.rounded(.up) - middle.rounded(.down)) / scale)
         }
-        return CGRect(x: bounds.minX + side, y: bounds.minY + top,
-                      width: bounds.width - 2 * side, height: bounds.height - top - bottom)
+        let (x, width) = span(bounds.minX, bounds.width, insets.side, insets.side)
+        let (y, height) = span(bounds.minY, bounds.height, insets.top, insets.bottom)
+        return CGRect(x: x, y: y, width: width, height: height)
     }
 
     // The sublayer that holds what the field draws, above a subclass's draw(_:) and below its subviews.

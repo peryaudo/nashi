@@ -77,14 +77,15 @@ The members the field draws with, and where the documentation puts its picture (
 What the oracle recorded (public probes of this area; screen scale 3):
 
 - `textfield_default_appearance`: a fresh field's `textColor` resolves to black in the light style and white in the dark
-  one (the target gives `UIColor.label`), against the documented black. The font is the system's at 17 points, the
-  alignment `natural` (raw value 4), against the documented left, the border style `none` (raw value 0) and
+  one (the target gives `UIColor.label`), against the documented black. The font has 17 points and is not `==` to
+  `preferredFont(forTextStyle: .body)`, against the documented body style (the target gives `systemFont(ofSize: 17)`).
+  The alignment is `natural` (raw value 4), against the documented left, the border style `none` (raw value 0) and
   `isSecureTextEntry` false.
-- `textfield_font_after_nil`: after `nil`, `font` is the 17 point system font again, on a fresh field and after a bold one.
-  Both probes now record the size and `==` against `preferredFont(forTextStyle: .body)` or the assigned font, since the
-  target does not match a system font's name (UIFontTextStyles T7); the answers to the `==` records are not recorded yet.
-- `textfield_border_edges` asks for the raw values and `init(rawValue:)` from -1 to 4, both rectangles of a `bezel` field
-  100 wide and 1, 3, 4 and 5 high, and `placeholderRect` of a subclass whose `textRect` is the right half; not answered yet.
+- `textfield_font_after_nil`: after `nil`, `font` again has 17 points and is not the body style's, on a fresh field and
+  after another font. Neither probe records the font's name, which the target does not match (UIFontTextStyles T7).
+- `textfield_border_edges`: `line`, `bezel` and `roundedRect` have the raw values 1, 2 and 3, and `init(rawValue:)` makes
+  a value of every integer from -1 to 4 with that raw value, as an imported C enumeration does. `placeholderRect` of a
+  subclass is placed by its own `textRect`, in every border style.
 - `textfield_border_rects`, `textfield_large_font_rects`, `textfield_content_rects`, `textfield_editing_rects`: the two
   rectangles. `textRect` is the bounds less these insets; neither font, alignment, text, secure entry nor focus changes it.
 
@@ -95,8 +96,9 @@ What the oracle recorded (public probes of this area; screen scale 3):
   | `bezel` | 7 | 4 | 1 |
   | `roundedRect` | 7 | 2 | 2 |
 
-  Where the two side insets exceed the width, the rectangle has no width and stands at the middle. Zero bounds give a zero
-  rectangle.
+  Where two insets would cross, both edges stand half way between them, rounded outward to pixels: a width of 8 under
+  side insets of 7 gives no width at the middle, and a `bezel` field 1, 3 and 4 points high gives y 2, 3 and 3⅓ with the
+  heights 0, 0 and ⅓ (`textfield_border_edges`). Zero bounds give a zero rectangle.
 - The same probes: `placeholderRect` has the x and width of `textRect`. Its height is the font's line height rounded up to
   a pixel and at most the bounds' height, or 0 for a `nil` placeholder. It is centered on the `textRect`, the offset
   rounded to a pixel with halves away from zero, so with a tall font it reaches above and below the `textRect`.
@@ -374,9 +376,8 @@ The gaps file names O1 and O2 under "Not verified against the oracle".
 - `inputView`, `inputAccessoryView`, `reloadInputViews()`, and the keyboard showing on acquisition (D1, D2).
 - `textColor` after `nil`: U/uitextfield/textcolor says the assignment raises, and a probe cannot go on past an
   Objective-C exception, so none assigns it.
-- Drawing: a `bezel` field with a height above 0 and below 5 (both rectangles trap); the raw values of `line`, `bezel`
-  and `roundedRect` and `init(rawValue:)` of any value but 0 (both trap); `placeholderRect` of a subclass that overrides
-  `textRect` (the target keeps the default insets); an empty placeholder (taken as `nil`).
+- Drawing: the rectangles of a `borderStyle` whose raw value is not 0 to 3 (they trap); bounds of which only one of width
+  and height is 0 (taken by the rule for crossing insets); an empty placeholder (taken as `nil`).
 
 ## Probe coverage
 

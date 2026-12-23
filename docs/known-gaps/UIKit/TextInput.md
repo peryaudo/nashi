@@ -28,11 +28,7 @@ What the area leaves out. The memo is `docs/spec/UIKit/TextInput.md`.
 
 ## The text field's drawing
 
-- The rewritten `textfield_default_appearance` and `textfield_font_after_nil` and the new `textfield_border_edges` have no
-  current golden: what they ask is open, not verified against the oracle.
-- `textRect(forBounds:)` and `placeholderRect(forBounds:)` trap for a `bezel` field with a height above 0 and below 5,
-  and `UITextField.BorderStyle`'s `rawValue` and `init(rawValue:)` trap for every case but `none`;
-  `textfield_border_edges` asks for both.
+- A `UITextField` whose `borderStyle` has a raw value other than 0 to 3 traps in its rectangles and its drawing.
 - `textColor = nil` is documented to raise and traps here; it is not probed.
 - `editingRect(forBounds:)`, `drawText(in:)`, `drawPlaceholder(in:)` and `borderRect(forBounds:)` are not declared; the
   text stays in `textRect(forBounds:)` while the field is edited.

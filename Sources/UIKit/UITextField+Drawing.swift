@@ -16,7 +16,7 @@ extension UITextField {
     internal func contentImage(cursor: Int?) -> (image: CGImage, scale: CGFloat)? {
         let size = bounds.size, text = text ?? "", placeholder = placeholder ?? ""
         let showsPlaceholder = text.isEmpty && !placeholder.isEmpty
-        guard borderStyle != .none || !text.isEmpty || showsPlaceholder || cursor != nil else { return nil }
+        guard borderStyle != BorderStyle.none || !text.isEmpty || showsPlaceholder || cursor != nil else { return nil }
         let scale = window?.screen.scale ?? UIScreen.main.scale
         guard size.width > 0, size.height > 0, bounds.minX.isFinite, bounds.minY.isFinite,
               size.width * scale <= 16_384, size.height * scale <= 16_384 else { return nil }
@@ -104,7 +104,7 @@ extension UITextField {
             fill(color, CGRect(x: size.width - 1, y: 1, width: 1, height: size.height - 2))
         }
         switch borderStyle {
-        case .none:
+        case BorderStyle.none:
             break
         case .line:
             frame(.label)
@@ -116,6 +116,8 @@ extension UITextField {
             let rect = CGRect(origin: .zero, size: size)
             fill(.systemGray4, rect, radius: roundedCornerRadius)
             fill(backgroundColor ?? .systemBackground, rect.insetBy(dx: 1, dy: 1), radius: roundedCornerRadius - 1)
+        default:
+            nashiUnimplemented("UITextField.borderStyle")
         }
     }
 }
