@@ -21,10 +21,9 @@ first are also in `variant_symbolic_absent_traits`.
 has, with and without the cascade list and records that the widths are equal. The simulator takes the character from a
 font of its own.
 
-`attribute_feature_settings` traps at `NSString.size(withAttributes:)`: under `cascade_listedOnlySameAsPlain` it
-measures U+05D0 with BIZ UDGothic and no cascade list, a character that face lacks. The simulator takes it from a font
-of its own, whose width differs from the listed face's. Its other records match the golden when that one measurement
-is let through.
+`attribute_feature_settings` also holds records of a listed face, under keys beginning `cascade_`, and now measures the
+plain font only with a character its face has. As it now stands it is open, not verified against the oracle, until it
+has a new golden; the count above is from before that change, when it trapped.
 
 ## Declared, to stay trapping
 
