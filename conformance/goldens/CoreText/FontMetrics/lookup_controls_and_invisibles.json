@@ -62,6 +62,76 @@
       "value": [3]
     },
     {
+      "key": "regular.0.result",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "regular.0.glyphs",
+      "kind": "value",
+      "value": [0]
+    },
+    {
+      "key": "regular.11.result",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "regular.11.glyphs",
+      "kind": "value",
+      "value": [0]
+    },
+    {
+      "key": "regular.12.result",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "regular.12.glyphs",
+      "kind": "value",
+      "value": [0]
+    },
+    {
+      "key": "regular.13.result",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "regular.13.glyphs",
+      "kind": "value",
+      "value": [3]
+    },
+    {
+      "key": "regular.31.result",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "regular.31.glyphs",
+      "kind": "value",
+      "value": [0]
+    },
+    {
+      "key": "regular.127.result",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "regular.127.glyphs",
+      "kind": "value",
+      "value": [0]
+    },
+    {
+      "key": "regular.133.result",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "regular.133.glyphs",
+      "kind": "value",
+      "value": [0]
+    },
+    {
       "key": "japanese.9.result",
       "kind": "value",
       "value": true
@@ -120,9 +190,79 @@
       "key": "japanese.32.glyphs",
       "kind": "value",
       "value": [2]
+    },
+    {
+      "key": "japanese.0.result",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "japanese.0.glyphs",
+      "kind": "value",
+      "value": [0]
+    },
+    {
+      "key": "japanese.11.result",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "japanese.11.glyphs",
+      "kind": "value",
+      "value": [0]
+    },
+    {
+      "key": "japanese.12.result",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "japanese.12.glyphs",
+      "kind": "value",
+      "value": [0]
+    },
+    {
+      "key": "japanese.13.result",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "japanese.13.glyphs",
+      "kind": "value",
+      "value": [2]
+    },
+    {
+      "key": "japanese.31.result",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "japanese.31.glyphs",
+      "kind": "value",
+      "value": [0]
+    },
+    {
+      "key": "japanese.127.result",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "japanese.127.glyphs",
+      "kind": "value",
+      "value": [0]
+    },
+    {
+      "key": "japanese.133.result",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "japanese.133.glyphs",
+      "kind": "value",
+      "value": [0]
     }
   ],
   "schema": 1,
   "screenshots": [],
-  "source_sha256": "91b7bc465b07922fe27168c1ba8e7a401d56e313c8f7ecb1bdcefe785750a867"
+  "source_sha256": "63c20d9ea7f4e53aa2d6d948c42309bed1d5d42753da666dce40841635032d38"
 }

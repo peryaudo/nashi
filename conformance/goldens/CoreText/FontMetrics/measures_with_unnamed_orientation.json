@@ -1,0 +1,76 @@
+{
+  "probe": "CoreText/FontMetrics/measures_with_unnamed_orientation",
+  "records": [
+    {
+      "key": "advance.3.sum",
+      "kind": "value",
+      "value": 10.671875
+    },
+    {
+      "key": "advance.3.each",
+      "kind": "value",
+      "value": [
+        [10.671875, 0.0]
+      ]
+    },
+    {
+      "key": "rect.3.overall",
+      "kind": "value",
+      "value": [0.03125, 0.0, 10.609375, 11.007813]
+    },
+    {
+      "key": "rect.3.overallIsNull",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "rect.3.each",
+      "kind": "value",
+      "value": [
+        [0.03125, 0.0, 10.609375, 11.007813]
+      ]
+    },
+    {
+      "key": "rect.3.eachIsNull",
+      "kind": "value",
+      "value": [false]
+    },
+    {
+      "key": "advance.4294967295.sum",
+      "kind": "value",
+      "value": 10.671875
+    },
+    {
+      "key": "advance.4294967295.each",
+      "kind": "value",
+      "value": [
+        [10.671875, 0.0]
+      ]
+    },
+    {
+      "key": "rect.4294967295.overall",
+      "kind": "value",
+      "value": [0.03125, 0.0, 10.609375, 11.007813]
+    },
+    {
+      "key": "rect.4294967295.overallIsNull",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "rect.4294967295.each",
+      "kind": "value",
+      "value": [
+        [0.03125, 0.0, 10.609375, 11.007813]
+      ]
+    },
+    {
+      "key": "rect.4294967295.eachIsNull",
+      "kind": "value",
+      "value": [false]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e06c838fb71ca8f4e459ea1643bd99aa3bc5c26e230c63fe2fb762134ce2107a"
+}

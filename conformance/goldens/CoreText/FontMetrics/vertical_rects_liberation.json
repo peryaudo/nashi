@@ -67,9 +67,31 @@
       "key": "both.eachIsNull",
       "kind": "value",
       "value": [false, false]
+    },
+    {
+      "key": "noBreakSpace.overall",
+      "kind": "value",
+      "value": [0.796875, -2.21875, 0.0, 0.0]
+    },
+    {
+      "key": "noBreakSpace.overallIsNull",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "noBreakSpace.each",
+      "kind": "value",
+      "value": [
+        [0.796875, -2.21875, 0.0, 0.0]
+      ]
+    },
+    {
+      "key": "noBreakSpace.eachIsNull",
+      "kind": "value",
+      "value": [false]
     }
   ],
   "schema": 1,
   "screenshots": [],
-  "source_sha256": "c217941395e5cb990fb6328dd09f367d975e5e1c98c87c19cc29b8c3bf2b9d0c"
+  "source_sha256": "c77a575976f4a11dd6af362dcb21fc439466336270e2e06e9e78a73764963894"
 }

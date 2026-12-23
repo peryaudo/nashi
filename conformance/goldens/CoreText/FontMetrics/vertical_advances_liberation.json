@@ -25,9 +25,21 @@
       "value": [
         [4.445313, 0.0]
       ]
+    },
+    {
+      "key": "noBreakSpace.sum",
+      "kind": "value",
+      "value": 4.445313
+    },
+    {
+      "key": "noBreakSpace.each",
+      "kind": "value",
+      "value": [
+        [4.445313, 0.0]
+      ]
     }
   ],
   "schema": 1,
   "screenshots": [],
-  "source_sha256": "ea54fc15488f57768a89c4c4843003d76ee7ace7d43d457de722e5ae183549f5"
+  "source_sha256": "6c7e4f12822ca23cdd6903717e5a120a5da62000f19001bf4596b580eb9fc379"
 }
