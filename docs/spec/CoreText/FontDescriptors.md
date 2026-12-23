@@ -252,7 +252,9 @@ The set holds at most eighty public probes, so these share a probe with a neighb
 - U23, points the `cmap` does not map: the same two probes register copies of the regular faces under other names,
   their `cmap` rebuilt as one format 12 subtable, and record membership of U+003A, U+200B, U+2010, U+2011, U+2060,
   U+A789 and U+FEFF. `LiberationSans`: nothing removed (the control for the rebuild), without U+200B to U+200F,
-  without U+A789, without U+A789 and U+003A, without U+2010. `BIZUDGothic`: nothing removed, without U+003A.
+  without U+A789, without U+A789 and U+003A, without U+2010,
+  without U+002D and U+2010, without U+200B alone, without U+200C to U+200F (U+200B kept). Membership of U+002D is
+  recorded too. `BIZUDGothic`: nothing removed, without U+003A.
 
 ## Not probed
 

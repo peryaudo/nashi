@@ -271,7 +271,7 @@ func probe_CoreText_FontDescriptors_character_set_of_liberation(_ r: Recorder) {
         r.record(label + ".sameFace", isEdited)
         guard isEdited else { return }
         let set = CTFontCopyCharacterSet(font) as NSCharacterSet
-        for point in [0x3A, 0x200B, 0x2010, 0x2011, 0x2060, 0xA789, 0xFEFF] {
+        for point in [0x2D, 0x3A, 0x200B, 0x2010, 0x2011, 0x2060, 0xA789, 0xFEFF] {
             let key = label + ".u" + String(point, radix: 16)
             r.record(key + ".mapped", result.map[point] != nil)
             r.record(key + ".member", set.longCharacterIsMember(UInt32(point)))
@@ -282,4 +282,7 @@ func probe_CoreText_FontDescriptors_character_set_of_liberation(_ r: Recorder) {
     variant("noA789", "LiberationSans-Regular", [("LiberationSans", "LiberationSanx"), ("Liberation Sans", "Liberation Sanx")], [0xA789], "LiberationSanx")
     variant("noA789Colon", "LiberationSans-Regular", [("LiberationSans", "LiberationSanz"), ("Liberation Sans", "Liberation Sanz")], [0xA789, 0x3A], "LiberationSanz")
     variant("noHyphen", "LiberationSans-Regular", [("LiberationSans", "LiberationSanj"), ("Liberation Sans", "Liberation Sanj")], [0x2010], "LiberationSanj")
+    variant("noHyphenMinus", "LiberationSans-Regular", [("LiberationSans", "LiberationSank"), ("Liberation Sans", "Liberation Sank")], [0x2D, 0x2010], "LiberationSank")
+    variant("noZeroWidthSpace", "LiberationSans-Regular", [("LiberationSans", "LiberationSanm"), ("Liberation Sans", "Liberation Sanm")], [0x200B], "LiberationSanm")
+    variant("onlyZeroWidthSpace", "LiberationSans-Regular", [("LiberationSans", "LiberationSanv"), ("Liberation Sans", "Liberation Sanv")], [0x200C, 0x200D, 0x200E, 0x200F], "LiberationSanv")
 }
