@@ -12,6 +12,11 @@
       "value": [0.0, 0.0, 0.0, 0.0]
     },
     {
+      "key": "guideSolved",
+      "kind": "value",
+      "value": [2.0, 1.0, 94.0, 76.0]
+    },
+    {
       "key": "negative",
       "kind": "value",
       "value": [-5.0, -6.0, -7.0, -8.0]
@@ -34,5 +39,5 @@
   ],
   "schema": 1,
   "screenshots": [],
-  "source_sha256": "a253d666eced68504ec7ee503344e6cd8020682932272c92211a5511086cda3c"
+  "source_sha256": "13a46e8409ab266bd5788d8738681ea433b8433088e89478bc03fd054aafa9b8"
 }

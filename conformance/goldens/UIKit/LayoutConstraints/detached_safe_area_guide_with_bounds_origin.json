@@ -15,9 +15,37 @@
       "key": "insets",
       "kind": "value",
       "value": [0.0, 0.0, 0.0, 0.0]
+    },
+    {
+      "key": "safeSolved",
+      "kind": "value",
+      "value": [0.0, 0.0, 120.0, 90.0]
+    },
+    {
+      "key": "marginsSolved",
+      "kind": "value",
+      "value": [8.0, 8.0, 104.0, 74.0]
+    },
+    {
+      "key": "pinned",
+      "kind": "value",
+      "value": [
+        [0.0, 0.0, 120.0, 90.0],
+        [8.0, 8.0, 104.0, 74.0]
+      ]
+    },
+    {
+      "key": "safeConstrained",
+      "kind": "value",
+      "value": [0.0, 0.0, 120.0, 90.0]
+    },
+    {
+      "key": "marginsConstrained",
+      "kind": "value",
+      "value": [8.0, 8.0, 104.0, 74.0]
     }
   ],
   "schema": 1,
   "screenshots": [],
-  "source_sha256": "17057dee72e71f2b3604e3f550827f53fecbb9215e1e88f3115b7d48d2c216f9"
+  "source_sha256": "618a88ce1c688fc06bafa61544305bd4db5d83295b24d4d71d06eb066e22f355"
 }

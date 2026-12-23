@@ -35,9 +35,64 @@
       "key": "frame",
       "kind": "value",
       "value": [10.0, 0.0, 30.0, 30.0]
+    },
+    {
+      "key": "forcedCount",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "dirtied",
+      "kind": "value",
+      "value": [170.0, 0.0, 30.0, 30.0]
+    },
+    {
+      "key": "window_first",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "window_idle",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "window_immediately",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "window_afterConstant",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "window_sameConstant",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "window_afterSwap",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "window_frame",
+      "kind": "value",
+      "value": [170.0, 0.0, 30.0, 30.0]
+    },
+    {
+      "key": "window_forcedCount",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "window_dirtied",
+      "kind": "value",
+      "value": [170.0, 0.0, 30.0, 30.0]
     }
   ],
   "schema": 1,
   "screenshots": [],
-  "source_sha256": "bcfa1d5bbce1e2fcb62ba47ceaabbee74855ca342a7e3b449a7ed6691dd965cf"
+  "source_sha256": "1dfd66af54d9f82dce2a4cdbc273dbcc9d55954509752da53e12203037f7296f"
 }

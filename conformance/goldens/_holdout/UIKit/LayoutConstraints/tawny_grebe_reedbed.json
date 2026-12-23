@@ -15,9 +15,44 @@
       "key": "guide",
       "kind": "value",
       "value": [14.0, 6.0, 163.0, 112.0]
+    },
+    {
+      "key": "dirtied",
+      "kind": "value",
+      "value": [73.0, 70.0, 77.0, 70.0]
+    },
+    {
+      "key": "dirtiedGuide",
+      "kind": "value",
+      "value": [-4.0, 0.0, 154.0, 140.0]
+    },
+    {
+      "key": "window_first",
+      "kind": "value",
+      "value": [95.666667, 62.0, 81.333333, 56.0]
+    },
+    {
+      "key": "window_second",
+      "kind": "value",
+      "value": [73.0, 70.0, 77.0, 70.0]
+    },
+    {
+      "key": "window_guide",
+      "kind": "value",
+      "value": [-4.0, 0.0, 154.0, 140.0]
+    },
+    {
+      "key": "window_dirtied",
+      "kind": "value",
+      "value": [73.0, 70.0, 77.0, 70.0]
+    },
+    {
+      "key": "window_dirtiedGuide",
+      "kind": "value",
+      "value": [-4.0, 0.0, 154.0, 140.0]
     }
   ],
   "schema": 1,
   "screenshots": [],
-  "source_sha256": "0aa6290af8c0ba29f0f92ac1c04349b9eb946bb36b2148fe0ffde881fb60da99"
+  "source_sha256": "d82641373327d4c94cda1cc1fe940d30f3f7b757d65fff8ac41cb5f408d8f291"
 }

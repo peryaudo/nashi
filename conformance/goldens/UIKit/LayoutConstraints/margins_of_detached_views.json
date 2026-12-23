@@ -30,9 +30,19 @@
       "key": "insetsFromSafeArea",
       "kind": "value",
       "value": true
+    },
+    {
+      "key": "guideSolved",
+      "kind": "value",
+      "value": [8.0, 8.0, 84.0, 64.0]
+    },
+    {
+      "key": "childGuideSolved",
+      "kind": "value",
+      "value": [8.0, 8.0, 34.0, 24.0]
     }
   ],
   "schema": 1,
   "screenshots": [],
-  "source_sha256": "30fe6e2609bddd27bb1047eb6dc4cc5c3674496ad5a4bacbcfd91b81631e090a"
+  "source_sha256": "d98e6af26b3bceb8be42d7df3f39d48ed92837d3d52106675cd2a12a66cd7563"
 }

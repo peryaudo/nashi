@@ -15,9 +15,34 @@
       "key": "weaker",
       "kind": "value",
       "value": [125.0, 76.0, 70.0, 48.0]
+    },
+    {
+      "key": "dirtied",
+      "kind": "value",
+      "value": [100.0, 76.0, 120.0, 48.0]
+    },
+    {
+      "key": "window_a",
+      "kind": "value",
+      "value": [283.0, 6.0, 33.0, 17.0]
+    },
+    {
+      "key": "window_b",
+      "kind": "value",
+      "value": [125.0, 76.0, 70.0, 48.0]
+    },
+    {
+      "key": "window_weaker",
+      "kind": "value",
+      "value": [100.0, 76.0, 120.0, 48.0]
+    },
+    {
+      "key": "window_dirtied",
+      "kind": "value",
+      "value": [100.0, 76.0, 120.0, 48.0]
     }
   ],
   "schema": 1,
   "screenshots": [],
-  "source_sha256": "a40adc5335a6c8b399b2d0503629e524f927a3ad10d32417c56a34d8af911ed0"
+  "source_sha256": "477db59ee6cb666d03905ee96e18cc0f75b10eb16ab253a424035bf7dd6783b0"
 }

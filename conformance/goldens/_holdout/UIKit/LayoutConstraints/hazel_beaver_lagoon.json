@@ -10,9 +10,29 @@
       "key": "swapped",
       "kind": "value",
       "value": [12.0, 13.0, 180.0, 65.0]
+    },
+    {
+      "key": "dirtied",
+      "kind": "value",
+      "value": [12.0, 13.0, 30.0, 65.0]
+    },
+    {
+      "key": "window_first",
+      "kind": "value",
+      "value": [12.0, 13.0, 180.0, 65.0]
+    },
+    {
+      "key": "window_swapped",
+      "kind": "value",
+      "value": [12.0, 13.0, 30.0, 65.0]
+    },
+    {
+      "key": "window_dirtied",
+      "kind": "value",
+      "value": [12.0, 13.0, 30.0, 65.0]
     }
   ],
   "schema": 1,
   "screenshots": [],
-  "source_sha256": "f710107e8c9d9ead1f0ca9a69f84f23b6b6afa16efa998b5cbfd7fe823cbf839"
+  "source_sha256": "f17d21d1ac18aa4e0632426faba6bc324c838878fc83d77810d2439fc9e2ac7a"
 }

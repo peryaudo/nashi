@@ -25,9 +25,54 @@
       "key": "movedCenter",
       "kind": "value",
       "value": [90.0, 85.0]
+    },
+    {
+      "key": "dirtiedFrame",
+      "kind": "value",
+      "value": [30.0, 10.0, 200.0, 150.0]
+    },
+    {
+      "key": "dirtiedCenter",
+      "kind": "value",
+      "value": [130.0, 85.0]
+    },
+    {
+      "key": "window_frame",
+      "kind": "value",
+      "value": [-10.0, 10.0, 200.0, 150.0]
+    },
+    {
+      "key": "window_bounds",
+      "kind": "value",
+      "value": [0.0, 0.0, 100.0, 50.0]
+    },
+    {
+      "key": "window_center",
+      "kind": "value",
+      "value": [90.0, 85.0]
+    },
+    {
+      "key": "window_movedFrame",
+      "kind": "value",
+      "value": [30.0, 10.0, 200.0, 150.0]
+    },
+    {
+      "key": "window_movedCenter",
+      "kind": "value",
+      "value": [130.0, 85.0]
+    },
+    {
+      "key": "window_dirtiedFrame",
+      "kind": "value",
+      "value": [30.0, 10.0, 200.0, 150.0]
+    },
+    {
+      "key": "window_dirtiedCenter",
+      "kind": "value",
+      "value": [130.0, 85.0]
     }
   ],
   "schema": 1,
   "screenshots": [],
-  "source_sha256": "47541a6fd171ea0522ac6699657e984194c383bd65aa4d81be7aa372e3e6f797"
+  "source_sha256": "b7bb4e98388e57b88a07921a549c4fc41423547b99bb136c83d29ef1673ad8a2"
 }

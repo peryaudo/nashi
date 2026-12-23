@@ -23,9 +23,27 @@
       "key": "preserves",
       "kind": "value",
       "value": [true, true, true]
+    },
+    {
+      "key": "marginsSolved",
+      "kind": "value",
+      "value": [
+        [20.0, 20.0, 20.0, 20.0],
+        [10.0, 10.0, 10.0, 10.0],
+        [8.0, 8.0, 8.0, 8.0]
+      ]
+    },
+    {
+      "key": "guidesSolved",
+      "kind": "value",
+      "value": [
+        [20.0, 20.0, 160.0, 160.0],
+        [10.0, 10.0, 160.0, 160.0],
+        [8.0, 8.0, 124.0, 124.0]
+      ]
     }
   ],
   "schema": 1,
   "screenshots": [],
-  "source_sha256": "4ae3bf797d221d5c49d57c92c00503478337ad11b937b2460352cf2e8bad01f5"
+  "source_sha256": "402c0a6552008c33ed843c8d3e0e03bc074632f51c26c15fba4174b2b70890ef"
 }

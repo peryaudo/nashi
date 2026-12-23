@@ -15,9 +15,14 @@
       "key": "guide",
       "kind": "value",
       "value": [0.0, 0.0, 0.0, 0.0]
+    },
+    {
+      "key": "guideSolved",
+      "kind": "value",
+      "value": [9.0, 23.0, 122.0, 118.0]
     }
   ],
   "schema": 1,
   "screenshots": [],
-  "source_sha256": "dade153d5e9a81a1b028b3b82c70c75ac23d6ac1bb47060da152aef9e3cd84e1"
+  "source_sha256": "0b99671fd418af1352be0aac8268c05a10325e9e53530b98e099fc96dd3b1d6a"
 }

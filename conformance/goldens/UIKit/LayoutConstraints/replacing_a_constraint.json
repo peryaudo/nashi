@@ -15,9 +15,34 @@
       "key": "laidOut",
       "kind": "value",
       "value": [0.0, 10.0, 30.0, 30.0]
+    },
+    {
+      "key": "dirtied",
+      "kind": "value",
+      "value": [0.0, 160.0, 30.0, 30.0]
+    },
+    {
+      "key": "window_first",
+      "kind": "value",
+      "value": [0.0, 10.0, 30.0, 30.0]
+    },
+    {
+      "key": "window_changed",
+      "kind": "value",
+      "value": [0.0, 10.0, 30.0, 30.0]
+    },
+    {
+      "key": "window_laidOut",
+      "kind": "value",
+      "value": [0.0, 160.0, 30.0, 30.0]
+    },
+    {
+      "key": "window_dirtied",
+      "kind": "value",
+      "value": [0.0, 160.0, 30.0, 30.0]
     }
   ],
   "schema": 1,
   "screenshots": [],
-  "source_sha256": "5ccc743c54e49a4a800272d74fac91b47e4e247370b51ddf94559cff74b4a98f"
+  "source_sha256": "ae5b6748ca14a890f3b6468e3e2b448591dfff746cd08c031fc8c7054e0e9e8d"
 }

@@ -30,9 +30,47 @@
       "key": "frame",
       "kind": "value",
       "value": [0.0, 0.0, 0.0, 0.0]
+    },
+    {
+      "key": "belowRange",
+      "kind": "value",
+      "value": [
+        [60.0, 40.0],
+        [60.0, 40.0],
+        [60.0, 40.0],
+        [60.0, 40.0]
+      ]
+    },
+    {
+      "key": "aboveRange",
+      "kind": "value",
+      "value": [
+        [210.0, 100.0],
+        [210.0, 100.0],
+        [210.0, 100.0],
+        [210.0, 100.0]
+      ]
+    },
+    {
+      "key": "preferred",
+      "kind": "value",
+      "value": [
+        [150.0, 85.0],
+        [150.0, 70.0],
+        [110.0, 85.0],
+        [110.0, 70.0]
+      ]
+    },
+    {
+      "key": "aroundPreference",
+      "kind": "value",
+      "value": [
+        [110.0, 85.0],
+        [150.0, 70.0]
+      ]
     }
   ],
   "schema": 1,
   "screenshots": [],
-  "source_sha256": "c434ba94c31e4ff977f01eb3b430a3c3fc92a095a431cabf409e7264e34561a9"
+  "source_sha256": "9f0b7c87bf262e9ff119f01108e0f95ec43ffdedec57024c1415361cfa7fb6f5"
 }
