@@ -20,9 +20,34 @@
       "key": "afterTurn",
       "kind": "value",
       "value": ["main"]
+    },
+    {
+      "key": "byKeyGetterNil",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "byKeyValuePresent",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "byKeyAtOnce",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "byKeyAfterCommit",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "byKeyAfterTurn",
+      "kind": "value",
+      "value": ["byKey"]
     }
   ],
   "schema": 1,
   "screenshots": [],
-  "source_sha256": "da79ed472c518378af80653638c2ec0ab9c6b71d93eb0aad8cb8818046ed3e0a"
+  "source_sha256": "586f7ff72ec56c939b03138f282c07c7ad8c002b26cf9ac67606587ca03eb193"
 }

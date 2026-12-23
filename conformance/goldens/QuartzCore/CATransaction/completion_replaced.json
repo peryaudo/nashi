@@ -45,9 +45,39 @@
       "key": "afterNilCommit",
       "kind": "value",
       "value": ["third"]
+    },
+    {
+      "key": "keyNilAtOnce",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "keyNilGetterNil",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "keyNilValueNil",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "keyNilAfterCommit",
+      "kind": "value",
+      "value": ["cleared"]
+    },
+    {
+      "key": "keyReplaceAtOnce",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "keyReplaceAfterCommit",
+      "kind": "value",
+      "value": ["earlier", "later"]
     }
   ],
   "schema": 1,
   "screenshots": [],
-  "source_sha256": "1d342e2f5fe3ec205cd73e6e0133bf0d06927481d10418e25786c5a0456490a3"
+  "source_sha256": "11c34873df8c953f49991e63be312a71c4fb11a4e9f5599126895da56930e5a8"
 }
