@@ -111,11 +111,17 @@ PROGRESS = re.compile(
 TRACEBACK = "Traceback (most recent call last):"
 TRACEBACK_CHAIN = {"During handling of the above exception, another exception occurred:",
                    "The above exception was the direct cause of the following exception:"}
+# tools/build's last line counts the warnings of what this run compiled and names its log.
+BUILD_SUMMARY = re.compile(r"tools/build: (?:ok|tests failed|build failed) \(")
+# A compiler's or linker's line that says what is wrong, not only that a step failed.
+DIAGNOSED = re.compile(r"(?:[^:\s][^:]*:\d+:\d+: (?:fatal )?error: |.*(?:undefined reference to|multiple definition of) )")
 
 
 def steady(line):
     """An error line without the directories, temporary names and ids of one run."""
-    line = re.sub(r"(?<![\w.<>])/(?:[^\s/'\":()]+/)+", "<path>/", line.strip())
+    # How far up a relative path climbs depends on where the checkout is.
+    line = re.sub(r"^(?:\.\./)+", "/", line.strip())
+    line = re.sub(r"(?<![\w.<>])/(?:[^\s/'\":()]+/)+", "<path>/", line)
     line = re.sub(r"\btmp[a-z0-9_]{8}\b", "tmp<id>", line)
     return re.sub(r"\b(?:0x[0-9a-f]{6,}|[0-9a-f]{12,}|[0-9a-f-]*\d{6,}[0-9a-f-]*)\b", "<id>", line)
 
@@ -143,17 +149,22 @@ def without_tracebacks(lines):
 
 def error_line(lines):
     """The line that stands for a failure that names no test, probe or area, or None."""
-    lines = without_unittest_chatter(lines)
+    lines = [line for line in without_unittest_chatter(lines) if not BUILD_SUMMARY.match(line)]
     if TRACEBACK in lines:
         # Output after the last traceback does not replace its exception.
         after = lines[len(lines) - lines[::-1].index(TRACEBACK):]
         exception = next((line for line in after if line and not line[0].isspace()), None)
         if exception and not PROGRESS.match(exception):
             return exception.strip()
+    if found := [line.strip() for line in lines if DIAGNOSED.match(line.strip())]:
+        # Parallel compiles report in any order. tools/build lists every error first, by its path
+        # in the checkout; the log's tail repeats only some, by their absolute paths.
+        return min([line for line in found if not line.startswith("/")] or found, key=steady)
     for line in reversed(lines):
         if (line.strip() and not PROGRESS.match(line)
-                # Swift's source excerpts, the runner's own notes and the judges' markers.
-                and not re.match(r"\s*\d*\s*\||harness/limited: |make check: ", line)):
+                # Source excerpts, commands, warnings, the runner's notes and the judges' markers.
+                and not re.match(r"\s*\d*\s*\||\s*\$ |harness/limited: |make check: |[^:\s][^:]*:\d+:\d+: (?:warning|note): ",
+                                 line)):
             return line.strip()
 
 

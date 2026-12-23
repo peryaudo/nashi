@@ -58,10 +58,14 @@ only, and a chain of tracebacks that of the last one.
 ### Error line
 
 A failed command other than a lint that names no test, probe or area has
-as its error line the exception's line of its last Python traceback, or
-without a traceback its last line. Blank lines, progress lines, Swift
-source excerpts, `harness/limited: ` notes and `make check:` markers are
-passed over. The error line loses what is local to one run:
+as its error line the exception's line of its last Python traceback.
+Without one it is a compiler's error diagnostic (`<file>:<line>:<column>:
+error: ...`) or a linker's `undefined reference to` or `multiple
+definition of` line: of several, the first in sorting order, among those
+with a relative path if there are any. Without any of these it is the last
+line. Blank lines, progress lines, source excerpts, `$ ` command lines,
+warnings and notes, `harness/limited: ` notes and `make check:` markers are
+passed over, as is the summary `tools/build` ends with. The error line loses what is local to one run:
 directories become `<path>/`, temporary names `tmp<id>`, and addresses
 and long hexadecimal or digit ids `<id>`. A lint whose lines all
 contribute nothing counts by its command alone.

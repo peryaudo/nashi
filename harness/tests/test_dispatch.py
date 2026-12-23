@@ -3241,6 +3241,43 @@ class CheckSignatureTest(unittest.TestCase):
                 self.report.write_text(self.check([(command, rendered)]))
                 self.assert_units([[command, line] for line in expected] or [[command]])
 
+    def test_a_failed_build_counts_by_its_compile_error_not_by_its_summary(self):
+        check = load_check()
+        command = "tools/build --build-tests"
+        # The shape tools/build prints: every diagnostic, the log's tail, then its summary.
+        def output(root, errors, warnings, log):
+            found = [f"Sources/Demo/{error}" for error in errors]
+            warned = [f"Sources/Demo/Old.swift:{n}:1: warning: unused" for n in range(warnings)]
+            tail = [f"$ {root}/bin/swiftc -c {root}/Sources/Demo/{errors[-1].split(':')[0]}",
+                    f"{root}/Sources/Demo/{errors[-1]}", "1 | let a = b", "  |         `- error: no", *warned[-1:],
+                    "tools/build: error: the module Demo was not built for t: the compiler ended with status 1"]
+            summary = (f"tools/build: build failed ({len(found)} errors, {warnings} warnings; "
+                       f"log {root}/.build/logs/{log}.log)")
+            return "\n".join([*found, *warned, *tail, summary])
+
+        first, second = "A.swift:3:9: error: cannot find 'b' in scope", "B.swift:7:1: error: expected '}'"
+        other = "A.swift:3:9: error: cannot find 'c' in scope"
+        for name, raw, unit in (
+                ("landing", output("/w/item", [first, second], 12, 1790000000000000001), first),
+                ("replay in another order and tree", output("/w/.origin-1/main", [second, first], 0, 1790000000000000002),
+                 first),
+                ("another error with the same counts", output("/w/item", [other, second], 12, 1790000000000000001), other)):
+            with self.subTest(name=name):
+                rendered = check.failed_output(command, raw, check.HoldoutNames(self.root))
+                self.report.write_text(self.check([(command, rendered)]))
+                self.assert_units([[command, "Sources/Demo/" + unit]])
+        step = "tools/build: error: nothing builds Sources/Demo for the Nashi target; name it in tools/build"
+        for name, raw, unit in (
+                ("no diagnostic", f"{step}\nx.swift:1:1: warning: unused\ntools/build: build failed (0 errors, 1 warnings; log /w/1.log)",
+                 step),
+                ("linker", "/w/item/a.o:(.text+0x1234567): undefined reference to `f'\nerror: link command failed\n"
+                           "tools/build: error: swift build ended with status 1\n"
+                           "tools/build: build failed (0 errors, 0 warnings; log /w/1.log)",
+                 "<path>/a.o:(.text+<id>): undefined reference to `f'")):
+            with self.subTest(name=name):
+                self.report.write_text(self.check([(command, raw)]))
+                self.assert_units([[command, unit]])
+
     def test_a_suite_counts_only_without_a_named_case(self):
         command = "conformance/ProbeKit/check-suites Suite"
         missing = ("check-suites: the build log shows no result for the suite {}; is its test target still in "
