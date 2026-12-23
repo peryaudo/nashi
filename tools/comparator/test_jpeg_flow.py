@@ -151,6 +151,54 @@ MUTATIONS = {
         r.record("mixed", [memory[0], memory[1]])""",
 }
 
+# Containers the source makes and fills with the pixels `%(x)s` of the picture `%(picture)s`: of the JPEG they
+# keep the tolerance, of the PNG they are exact.
+CONTEXT = b"CGContext(data: %s, width: 1, height: 1, bitsPerComponent: 8, bytesPerRow: 4, space: s, bitmapInfo: i)!"
+DRAW = b".draw(%(picture)s, in: CGRect(x: 0, y: 0, width: 1, height: 1))\n"
+FILLS = {
+    "a list made of the data": b"""r.record("mixed", [UInt8](%(picture)s.dataProvider!.data! as Data))""",
+    "a list made by init": b"""r.record("mixed", [UInt8].init(%(x)s))""",
+    "an empty list appended to": b"""var out = [Int]()
+        for v in %(x)s { out.append(Int(v)) }
+        r.record("mixed", out)""",
+    "a buffer filled by subscript": b"""var out = [UInt8](repeating: 0, count: %(x)s.count)
+        for k in 0..<%(x)s.count { out[k] = %(x)s[k] }
+        r.record("mixed", out)""",
+    "a buffer filled by copyBytes": b"""var out = [UInt8](repeating: 0, count: 4)
+        %(x)s.copyBytes(to: &out, count: 4)
+        r.record("mixed", out)""",
+    "a buffer filled by memcpy": b"""var other = [UInt8](repeating: 0, count: 4)
+        memcpy(&other, %(x)s, 4)
+        r.record("mixed", other)""",
+    "a buffer drawn into": b"""var out = [UInt8](repeating: 0, count: 4)
+        let c = """ + CONTEXT % b"&out" + b"""
+        c""" + DRAW + b"""r.record("mixed", out)""",
+    "a buffer drawn into by its pointer": b"""var pixels = [UInt8](repeating: 0, count: 4)
+        let c = """ + CONTEXT % b"pixels.withUnsafeMutableBytes { $0.baseAddress }" + b"""
+        c""" + DRAW + b"""r.record("mixed", pixels)""",
+    "a buffer written through its pointer": b"""var pixels = [UInt8](repeating: 0, count: 4)
+        pixels.withUnsafeMutableBytes { %(x)s.copyBytes(to: $0) }
+        r.record("mixed", pixels)""",
+    "allocated memory": b"""let out = UnsafeMutablePointer<UInt8>.allocate(capacity: 4)
+        out.initialize(repeating: 0, count: 4)
+        out.initialize(from: %(x)s, count: 4)
+        r.record("mixed", Array(UnsafeBufferPointer(start: out, count: 4)))""",
+}
+
+# Writes through the memory of a context that drew the JPEG, with pixels `p` of the PNG.
+MEMORY = b"""let c = """ + CONTEXT % b"nil" + b"""
+        c.draw(jpeg, in: CGRect(x: 0, y: 0, width: 1, height: 1))
+        let memory = c.data!.assumingMemoryBound(to: UInt8.self)
+        %s
+        r.record("mixed", [memory[0], memory[1]])"""
+WRITES = {
+    "a pointer moved by an operator": b"(memory + 4).pointee = p[0]",
+    "a pointer advanced": b"memory.advanced(by: 4).pointee = p[0]",
+    "a subscript of a moved pointer": b"(memory + 4)[0] = p[0]",
+    "a second context on the same memory": b"""let second = """ + CONTEXT % b"c.data" + b"""
+        second.draw(png, in: CGRect(x: 0, y: 0, width: 1, height: 1))""",
+}
+
 # Sizes and counts that meet a pixel, each under the key "mixed".
 NUMBERS = {
     "a size added to a pixel": b"""r.record("mixed", Int(j[0]) + jpeg.width)""",
@@ -160,6 +208,19 @@ NUMBERS = {
         for v in j { if v > 128 { n += 1 } }
         r.record("mixed", [Int(j[0]), n])""",
     "a count by a choice": b"""r.record("mixed", j.map { $0 > 128 ? 1 : 0 })""",
+    "a count in a buffer": b"""var bins = [Int](repeating: 0, count: 2)
+        for v in j { bins[v > 128 ? 1 : 0] += 1 }
+        r.record("mixed", [bins[0], Int(j[0])])""",
+    "a size beside pixels in a buffer": b"""var out = [Int](repeating: 0, count: 2)
+        out[0] = Int(j[0])
+        out[1] = jpeg.width
+        r.record("mixed", out)""",
+    "a buffer nothing fills": b"""let out = [Int](repeating: 0, count: 2)
+        r.record("mixed", [Int(j[0])] + out)""",
+    "a size added to a pixel read through a pointer": b"""let c = CGContext(data: nil, width: 1, height: 1, bitsPerComponent: 8, bytesPerRow: 4, space: s, bitmapInfo: i)!
+        c.draw(jpeg, in: CGRect(x: 0, y: 0, width: 1, height: 1))
+        let memory = c.data!.assumingMemoryBound(to: UInt8.self)
+        r.record("mixed", Int(memory[0]) + jpeg.width)""",
 }
 
 # What the same means leave of the JPEG: the cases above are exact for what they do, not for their form.
@@ -227,6 +288,20 @@ class Forms(unittest.TestCase):
         for name, body in NUMBERS.items():
             with self.subTest(form=name):
                 self.assert_exact(source(PIXELS % body), "mixed")
+
+    def test_a_container_filled_from_the_jpeg_keeps_the_tolerance_and_from_the_png_is_exact(self):
+        for name, body in FILLS.items():
+            with self.subTest(form=name):
+                of_jpeg = source(PIXELS % (body % {b"x": b"j", b"picture": b"jpeg"}))
+                self.assertEqual(self.judged(of_jpeg, "mixed", [100], [102]), [])
+                self.assertTrue(self.judged(of_jpeg, "mixed", [100], [103]))
+                self.assert_exact(source(PIXELS % (body % {b"x": b"p", b"picture": b"png"})), "mixed")
+
+    def test_a_write_through_memory_leaves_the_record_exact(self):
+        for name, body in WRITES.items():
+            with self.subTest(form=name):
+                self.assert_exact(source(PIXELS % (MEMORY % body)), "mixed")
+        self.assertEqual(self.judged(source(PIXELS % (MEMORY % b"(memory + 4).pointee = j[0]")), "mixed", [100], [102]), [])
 
     def test_the_same_means_keep_pixels_of_one_jpeg(self):
         for name, body in KEPT.items():

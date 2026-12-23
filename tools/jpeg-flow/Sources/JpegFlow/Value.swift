@@ -12,6 +12,8 @@ struct Flags: OptionSet {
     static let plain = Flags(rawValue: 4)
     /// Numbers the source writes out, which may scale or offset a pixel.
     static let constant = Flags(rawValue: 8)
+    /// The numbers a buffer is made with before it is filled, which are none of its pixels once it is.
+    static let blank = Flags(rawValue: 16)
     static let pixels: Flags = [.jpeg, .other]
 }
 
@@ -117,7 +119,16 @@ struct Value {
     /// unless a list is put together. A size or a count stays, and makes the value no pixel.
     static func combined(_ values: [Value], keepingPlain: Bool = false) -> Value {
         var result = Value()
-        for value in values { result.merge(value) }
+        for var value in values {
+            // Put beside another value, a buffer nothing was written into is the numbers it was made with.
+            if values.count > 1 && value.flags.contains(.blank) {
+                value.flags.remove(.blank)
+                if value.pixels.isEmpty { value.flags.insert(.constant) }
+            }
+            result.merge(value)
+        }
+        // What is made of pointers is a pointer only where it is made one.
+        if values.count > 1 { result.isBuffer = false }
         if !keepingPlain, !result.pixels.isEmpty { result.flags.remove(.constant) }
         if !keepingPlain && result.flags.isEmpty && result.pixels.isEmpty && !values.isEmpty { result.flags = .plain }
         return result

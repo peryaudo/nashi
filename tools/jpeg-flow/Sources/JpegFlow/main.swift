@@ -26,7 +26,7 @@ let interpreter = Interpreter()
 interpreter.run(file)
 
 let records = interpreter.records.map { record -> [String: Any] in
-    ["key": record.key.map { $0 as Any? ?? NSNull() }, "jpeg": record.flags == .jpeg,
+    ["key": record.key.map { $0 as Any? ?? NSNull() }, "jpeg": record.flags.subtracting(.blank) == .jpeg,
      "empty": record.flags.isEmpty]
 }
 let report: [String: Any] = ["format": 1, "records": records]

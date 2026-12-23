@@ -45,10 +45,15 @@ was written into it.
 - A number the source writes out may scale or move a pixel. A size or a count beside a pixel, in one
   operation, call or list, is no pixel: so is what `reduce` gives, what a choice on a pixel picks,
   and a variable set again without a pixel.
-- Assignments, `append` and its kin, and `inout` parameters of the probe's functions are followed.
+- A type name called to make a value (`[UInt8](…)`) is no number. A buffer made of one number
+  (`repeating:`) is there to be filled: its number is none of the pixels once it is, and is a number
+  where nothing was written or beside other values.
+- Memory is shared by the variable, the pointers to it and the contexts made on it. Copies
+  (`copyBytes`, `copyMemory`, `initialize`, `update`, `memcpy`, `CFDataGetBytes`), subscript and
+  `pointee` writes through any pointer, and drawing into any context on it go into that memory.
+- Assignments, `append` and its kin, `replaceSubrange`, and `inout` parameters of the probe's functions are followed.
   Any other method call may change the variable it is called on, and code not known may write
-  into its `inout` and buffer arguments: what may be changed so is no JPEG pixel from then on, and
-  so is a variable whose mutable buffer is taken.
+  into its `inout` and buffer arguments: what may be changed so is no JPEG pixel from then on.
 
 What it does not understand it means to take as no JPEG pixel, so that a record is exact. Code in
 a type the probe declares is not run, and its records are not seen.
