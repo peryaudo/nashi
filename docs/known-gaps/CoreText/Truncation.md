@@ -9,7 +9,6 @@ text.
   one.
 - Truncation by a paragraph style's line break mode in frames, and `CTTypesetter`.
 - The functions trap for the inputs under "Not probed" in [the memo](../../spec/CoreText/Truncation.md): among
-  them white space at a cut of `middle`, lines with tabs in truncation, fonts of two sizes and squeezing
-  Japanese text between kana or beside punctuation.
-- Tabs work only in a line made alone; a frame with a tab traps.
+  them white space at a cut of `middle` without a token, truncation of lines with tabs, tabs with the system
+  font and some squeezes of Japanese text.
 - No public probe of the area is left failing.

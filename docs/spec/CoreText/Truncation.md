@@ -102,7 +102,9 @@ Truncation: what is kept
   the cut are then left out, with or without a token. For `end` the string range shrinks by their number; for
   `start` the removed indexes cover them (`end_spaces_before_token`, `start_spaces_behind_token`).
 - T5. `middle` gives each end half of the width less the token, each filled on its own
-  (`middle_rooms_even`, `middle_uneven_widths`, `middle_latin_kana`).
+  (`middle_rooms_even`, `middle_uneven_widths`, `middle_latin_kana`). Blank characters beside the cut are left
+  out, the first end's as for `end` and the last end's as for `start`; the range shrinks by the first end's
+  number, and a character past it has no caret (`source_justified`).
 - T6. A surrogate pair, a composed character and a glyph that joins two characters are not split. Where `start`
   removes a joined glyph, the range that the token covers ends after the glyph's first character, and the second
   stays as a character of no width (`unit_surrogate`, `unit_composed`, `unit_tone_letters`).
@@ -120,19 +122,28 @@ Truncation: what is kept
 
 Truncation: what the result reports
 - T12. The string range is the source's, except as in T3. The token's characters take the removed indexes in
-  order, the last of them the rest (`result_string_indexes`). A token character whose index the kept end has,
+  order, the last of them the rest (`result_string_indexes`). A token character whose index a kept end has,
   or that is past the line, has no caret (`token_several_characters`).
 - T13. The glyph count is that of the kept and the token's glyphs. Caret edges and the hit test are as for any
   line. The offset of an index inside the indexes of the last token character, or without a token of the last
   kept one, is 0 for `end` and its trailing edge for `start` and `middle`; that of an index before all kept ones
-  is 0 (`result_queries`, `nil_token_breaks`, `token_empty_line`).
+  is 0 (`result_queries`, `nil_token_breaks`, `token_empty_line`). In a line that only lost its trailing spaces
+  the offsets past the kept characters are 0. Where a `middle` token has no caret and nothing is removed, its
+  index has the offset before the token as the primary one and the offset after it as the secondary one
+  (`trailing_spaces_compare`).
 - T14. A frame line keeps its indexes; a truncated or justified line can be cut again, or be the token
   (`source_frame_line`, `source_already_truncated`, `source_justified`).
-  - A line made by `start` without a token is cut again by its glyphs. For `end` and `middle`, the indexes
-    before its first glyph count as that glyph's: k fitting glyphs keep it and remove from index k on.
-  - A line that only lost its trailing spaces keeps, for `start` and `middle`, a space and then all its glyphs
-    as the last end, without carets; the removed range ends before as many characters as would have fitted
-    (`source_already_truncated`).
+  - A line made by `start` without a token is cut again by its glyphs. For `end` and `middle`, its first glyph
+    counts as standing at index 0, so k fitting glyphs keep those before index k and remove from k on. Without a
+    token what is kept in front is one caret pair from the first index on: for `end` to the line's end, for
+    `middle` over one index more than were removed.
+  - A line that only lost its trailing spaces keeps, for `start` and `middle`, as the last end the glyphs from
+    where the removed range ends (a space without a caret if there are none) and then all its glyphs without
+    carets; the removed range ends before as many characters as would have fitted.
+  - A token none of whose characters has a caret is left out when the line is cut again. A character without a
+    caret counts its width in the first end and none in the last one, and the range removed after it starts at
+    its index. Where a line ends in two characters without carets, the last end is the last glyph alone; with
+    one, it is taken as above (`source_already_truncated`).
 - T15. The empty line is returned itself (`empty_source`), and is nil at widths the token does not fit in
   (`empty_source_narrow`).
 
@@ -153,35 +164,44 @@ Justification: whether and how far
   between 0 and 1 gives nil (`justify_squeeze`).
 
 Justification: where the room goes (s is the font size; U+0020 and U+00A0 are spaces)
+- A gap between two glyphs has the mean of their font sizes as its size; a letter gap's share and limit are in
+  proportion to it (`source_justified`).
 - J4. Room is added after each character that is not a space and is followed by one that is not (a letter gap),
   and to each space. Nothing is added before a space or after the last visible character, nor up to the last
   tab. Spaces grow first, each up to s/2 (a space before another space up to s, and it takes twice the share of
   the others). Then every letter gap grows by d while such a space grows by s/2 + d/2 and a space before a space
   stays at s, until d = 37s/128. The rest goes to the spaces, a space before a space taking twice as much
   (`justify_latin_gaps`, `justify_factors`, `justify_exact_width`, `justify_space_kinds`, `justify_squeeze`).
-- J5. Without spaces all letter gaps take equal shares without limit. Kana, kanji, Japanese punctuation and
+- J5. Without spaces all letter gaps take shares in proportion to their sizes, without limit. Kana, kanji, Japanese punctuation and
   U+3000 count as letters (`justify_single_word`, `justify_japanese`, `justify_japanese_punctuation`).
 - J6. Leading spaces stretch. Trailing spaces other than the line's last glyph get no width, and one before a
   line feed has neither width nor advance; a single trailing U+3000 or U+00A0 keeps its width; a final line feed
   stays where the visible text ends (`justify_space_kinds`, `justify_exact_width`).
 - J7. Squeezing: spaces shrink first, each by up to 11s/256 (a space before a space twice that, with twice the
   share); then letter gaps shrink by d with spaces shrinking by 11s/256 + d/2, until d = 11s/128; the rest comes
-  from the spaces, without limit, a space before a space taking twice as much. Without a space, gaps between two
-  ideographs do not shrink (Latin gaps and those between an ideograph and a kana do), and a room beyond what
-  the gaps give gets nil (`justify_squeeze`, `justify_japanese`, `justify_single_word`,
-  `justify_japanese_punctuation`, `justify_far_widths`, `justify_space_kinds`). The limits are proportional to
-  the size at 16, 20 and 40 points. A factor of 0.25, 0.5 or 0.99 gives nil when squeezing.
+  from the spaces, without limit, a space before a space taking twice as much. The limits are proportional to
+  the size at 16, 20 and 40 points. A factor of 0.25, 0.5 or 0.99 gives nil when squeezing
+  (`justify_squeeze`, `justify_far_widths`, `justify_space_kinds`).
+  - Gaps between two ideographs or punctuation marks do not shrink. Without spaces the others (Latin, two kana,
+    kana beside an ideograph) share the whole room without limit, and a line with none gets nil
+    (`justify_japanese`, `justify_single_word`, `justify_japanese_punctuation`, `source_justified`).
+  - Beside spaces, kana gaps shrink as Latin ones do. An ideograph or punctuation mark before a space makes a
+    gap that shrinks as a space does; in such a line all of these share the room equally. When that is more
+    than 11s/256 each, a gap from a Latin letter to an ideograph, and the space before that letter, take
+    11s/256 each first (`justify_japanese`).
 - J8. Pair kerning stays, and joined glyphs stay joined (`justify_kerned_and_joined`).
 - J9. The range, glyph count, ascent, descent and leading are the source's (`justify_result_queries`). A source
-  with two faces of one size is justified as one of one face (`source_justified`).
+  of several fonts is justified as one of one font but for the sizes of its gaps (`source_justified`). A glyph
+  without a caret gets no room, and none is added after the last glyph with one (`source_already_truncated`).
 - An infinite width or a NaN factor gives a NaN width: the letter gaps take their limit and every other place is
   NaN; a glyph at a NaN position adds only its height to the ink bounds. Without spaces the letter gaps take
   the room itself, so every place after the first is infinite or NaN; an infinitely placed glyph adds nothing to
   the ink (`justify_nonfinite_width`, `justify_factor_nan`).
 
 Tabs
-- A tab moves to the next default tab stop. [tabs] documents twelve left stops 28 points apart
-  (`justify_space_kinds`).
+- A tab moves to the next default tab stop, in a line and in a frame. [tabs] documents twelve left stops
+  28 points apart; past the last one a tab has no width. A trailing tab is trailing white space
+  (`justify_space_kinds`, `source_frame_line`).
 
 Type
 - R1. `start` 0, `end` 1, `middle` 2; `init(rawValue:)` keeps any value (`type_raw_values`).
@@ -211,36 +231,20 @@ Public probes of `conformance/probes/CoreText/Truncation/`, by point.
 | J7, J8, J9 | justify_squeeze, justify_kerned_and_joined, justify_result_queries |
 | R1 | type_raw_values |
 
-## Added after the answers above, not yet answered
-
-These inputs were added to the probes named; the oracle has not answered them.
-
-| Inputs | Probes |
-|---|---|
-| "abcdefgh  " cut at 80, then cut again at 45, 60 and 70 | source_already_truncated |
-| `end` and `middle` without a token of lines made by `start` without one, keeping more or fewer glyphs than the indexes before the first | source_already_truncated |
-| Cutting and justifying results whose ends share characters or whose token has characters without carets | source_already_truncated |
-| Offsets of a `middle` result with shared ends and of lines that only lost trailing spaces | trailing_spaces_compare |
-| Justifying a source with fonts of 20 and 32 points | source_justified |
-| Squeezing Japanese lines with spaces past the spaces' first limit | justify_japanese |
-| Lines with a tab at an exact stop, two tabs, a tab past the twelfth stop, a trailing tab | justify_space_kinds |
-| Frames and suggested sizes with those tabs and with tabs where the text wraps | source_frame_line |
-
 ## Not probed
 
 Trapping unless said otherwise:
 - `CTLineCreateTruncatedLine`: a truncation type other than the three; white space other than U+0020, U+3000,
-  U+00A0 and line breaks at a cut; white space at a cut of `middle`; `start` without a token keeping a
-  supplementary character behind its first; a line with a tab; `end` or `middle` of a line made without its
-  beginning where more glyphs fit than it has indexes before the first; cutting or justifying again a line whose
-  token or ends had characters without carets.
-- The offsets where the two ends of a `middle` result share characters, and those past the kept characters of
-  a line that only lost its trailing spaces.
-- Cutting a line that only lost its trailing spaces is recorded for one line at one width per type, taken as
-  the rule (not trapped).
+  U+00A0 and line breaks at a cut; white space at a cut of `middle` without a token; `start` without a token
+  keeping a supplementary character behind its first; a line with a tab; a line ending in more than two
+  characters without carets.
+- The offsets where the two ends of a `middle` result share characters beside a token.
+- Recorded at one line each and taken as the rule (not trapped): cutting a line ending in one or in two
+  characters without carets; squeezing a Japanese line with a Latin letter before an ideograph.
 - `CTLineCreateJustifiedLine`: white space other than the recorded kinds; several of U+3000 or U+00A0 at the
-  end; fonts of two sizes; squeezing without spaces between two kana or beside punctuation, and squeezing the
-  letter gaps of other than Latin text beside spaces.
+  end; spaces of different gap sizes; squeezing without spaces between Latin and Japanese characters or between
+  a kana and punctuation; squeezing letter gaps beside spaces other than between Latin letters or between kana,
+  and in a line with a gap that shrinks as a space any other than those above.
 - Tabs with the system font.
 - Right-to-left, mixed-direction and complex scripts, and removed characters such as U+00AD: the positional
   functions that look into a result do not cover them on the target.

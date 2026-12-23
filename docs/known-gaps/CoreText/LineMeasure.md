@@ -31,8 +31,8 @@ says so. Read from the topic lists under https://developer.apple.com/documentati
 - The type identifiers (`CTFontGetTypeID` and the like) and the functions of `CFArray`, `CFAttributedString` and
   `CFURL`.
 - **Scripts**: right-to-left and complex scripts, Japanese line breaking, vertical text, font fallback for
-  characters the font lacks, hyphenation, tabs. Tabs and characters requiring fallback now reach `nashiUnimplemented`
-  during line or framesetter creation. The exceptions for line separators, zero-width default-ignorable characters and
+  characters the font lacks, hyphenation. Characters requiring fallback, and tabs with the system font, reach
+  `nashiUnimplemented` during line or framesetter creation; other tabs move to the default stops. The exceptions for line separators, zero-width default-ignorable characters and
   the U+2011 hyphen substitution are described in the spec memo.
 
 ## The system font's `CTFont`

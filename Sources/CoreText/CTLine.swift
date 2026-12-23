@@ -19,23 +19,25 @@ internal extension Character {
 
 internal extension CTFont {
     /// The glyphs of a line's visible text. A tab takes the pen to the next of the default tab
-    /// stops, twelve of them 28 points apart.
-    func lineGlyphs(_ text: String, member: String) -> [ShapedGlyph] {
-        guard text.contains("\t") else { return face.shape(text, member: member) }
-        guard !isSystem, hasIdentityMatrix, let space = face.shape(" ", member: member).first else { nashiUnimplemented(member) }
+    /// stops, twelve of them 28 points apart; past the last one it has no width.
+    func lineGlyphs(_ text: String, following: String = "", member: String) -> [ShapedGlyph] {
+        guard text.contains("\t") else { return face.shape(text, following: following, member: member) }
+        guard hasIdentityMatrix, let space = face.shape(" ", member: member).first else { nashiUnimplemented(member) }
         var glyphs: [ShapedGlyph] = []
         var pen: CGFloat = 0
         var offset = 0
-        for (number, part) in text.split(separator: "\t", omittingEmptySubsequences: false).enumerated() {
+        let parts = text.split(separator: "\t", omittingEmptySubsequences: false)
+        for (number, part) in parts.enumerated() {
             if number > 0 {
-                let stop = (floor(pen / 28) + 1) * 28
-                guard stop <= 12 * 28 else { nashiUnimplemented(member) }
+                let next = (floor(pen / 28) + 1) * 28
+                let stop = next <= 12 * 28 ? next : pen
                 glyphs.append(ShapedGlyph(glyph: space.glyph, cluster: offset, advance: (stop - pen) / scale,
                                           adjustment: 0, offset: .zero))
                 pen = stop
                 offset += 1
             }
-            for var glyph in face.shape(String(part), member: member) {
+            let after = number == parts.count - 1 ? following : ""
+            for var glyph in face.shape(String(part), following: after, member: member) {
                 glyph.cluster += offset
                 pen += glyph.advance * scale
                 glyphs.append(glyph)
@@ -79,7 +81,8 @@ internal func lineStyle(_ text: NSAttributedString, member: String) -> (font: CT
         selected = font
         location = NSMaxRange(range)
     }
-    guard let selected, selected.hasMeasurableMatrix,
+    // Tabs with the system font are not recorded.
+    guard let selected, selected.hasMeasurableMatrix, !(selected.isSystem && text.string.contains("\t")),
           selected.runs(text.string.replacingOccurrences(of: "\t", with: "")) != nil else { nashiUnimplemented(member) }
     return (selected, paints)
 }
@@ -117,10 +120,7 @@ public class CTLine: Hashable {
             let visible = String(text.filter { !$0.isLineSeparator })
             let advance: CGFloat, count: Int
             if visible.contains("\t") {
-                // White space with a tab at a line's end is not recorded.
-                guard !visible.reversed().prefix(while: { $0.isTrailingSpace }).contains("\t"),
-                      following.isEmpty else { nashiUnimplemented(member) }
-                let glyphs = font.lineGlyphs(visible, member: member)
+                let glyphs = font.lineGlyphs(visible, following: following, member: member)
                 (advance, count) = (glyphs.reduce(0) { $0 + $1.advance } * font.scale, glyphs.count)
             } else {
                 (advance, count) = font.measure(visible, following: following, member: member)
@@ -131,14 +131,17 @@ public class CTLine: Hashable {
                 + text.filter { $0.isLineSeparator }.utf16.count
             let reversed = visible.reversed()
             let suffix = reversed.prefix(while: { $0.isTrailingSpace })
-            trailing = suffix.isEmpty ? 0
-                : font.measure(String(suffix.reversed()), following: following, member: member).0
+            let shown = String(reversed.dropFirst(suffix.count).reversed())
             if suffix.isEmpty {
                 visibleWidth = width
+                trailing = 0
             } else if visible.contains("\t") {
-                visibleWidth = width - trailing
+                // A tab's width depends on where it stands, so it is not measured by itself.
+                visibleWidth = font.lineGlyphs(shown, member: member).reduce(0) { $0 + $1.advance } * font.scale
+                trailing = width - visibleWidth
             } else {
-                visibleWidth = font.measure(String(reversed.dropFirst(suffix.count).reversed()), member: member).0
+                visibleWidth = font.measure(shown, member: member).0
+                trailing = font.measure(String(suffix.reversed()), following: following, member: member).0
             }
         } else {
             width = 0

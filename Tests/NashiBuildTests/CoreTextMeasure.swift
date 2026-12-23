@@ -131,6 +131,27 @@ func testMeasurement() {
     precondition(CTLineGetStringRange(stopLines[0]).location == 0 && CTLineGetStringRange(stopLines[0]).length == 5)
     precondition(CTFrameGetVisibleStringRange(stopFrame).length == 6)
 
+    // A tab moves to the next of twelve stops 28 points apart and has no width past them
+    // (docs/spec/CoreText/Truncation.md, "Tabs").
+    let letter = width("A")
+    let tabbed = line("A\tB")
+    precondition(width("A\tB") == 28 + width("B"))
+    precondition(CTLineGetGlyphCount(tabbed) == 3 && CTLineGetStringRange(tabbed).length == 3)
+    precondition(CTLineGetOffsetForStringIndex(tabbed, 1, nil) == CGFloat(letter))
+    precondition(CTLineGetOffsetForStringIndex(tabbed, 2, nil) == 28)
+    precondition(CTLineGetTrailingWhitespaceWidth(tabbed) == 0)
+    precondition(width("A\t") == 28 && CTLineGetTrailingWhitespaceWidth(line("A\t")) == 28 - letter)
+    precondition(width(String(repeating: "\t", count: 12)) == 336)
+    precondition(width(String(repeating: "\t", count: 13)) == 336)
+    let tabSetter = CTFramesetterCreateWithAttributedString(attributed("A\tB"))
+    let tabSize = CTFramesetterSuggestFrameSizeWithConstraints(tabSetter, CFRangeMake(0, 0), nil,
+        CGSize(width: 100, height: 0), &fit)
+    precondition(fit.location == 0 && fit.length == 3 && tabSize.width == CGFloat(28 + width("B")))
+    let tabFrame = CTFramesetterCreateFrame(tabSetter, CFRangeMake(0, 0),
+        CGPath(rect: CGRect(x: 0, y: 0, width: 100, height: 100), transform: nil), nil)
+    let tabLines = CTFrameGetLines(tabFrame) as! [CTLine]
+    precondition(tabLines.count == 1 && CTLineGetOffsetForStringIndex(tabLines[0], 2, nil) == 28)
+
     precondition(CTFontManagerUnregisterFontsForURL(url, .process, nil))
     precondition(CTFontCopyPostScriptName(CTFontCreateWithName("LiberationSans", 16, nil)) == "NashiSystemFont-Regular")
     precondition(width("AV") == 20.15625, "a font made before keeps its face")
@@ -266,10 +287,16 @@ func testUnsupported(_ mode: String) {
     case "otherAttribute":
         attributed.addAttribute(NSAttributedString.Key("NSKern"), value: 1, range: NSRange(location: 1, length: 1))
         _ = CTLineCreateWithAttributedString(attributed)
-    case "tabLine":
-        _ = CTLineCreateWithAttributedString(NSAttributedString(string: "A\tB", attributes: [key: font]))
-    case "tabFrame":
-        _ = CTFramesetterCreateWithAttributedString(NSAttributedString(string: "A\tB", attributes: [key: font]))
+    case "tabLine", "tabFrame":
+        // Tabs with the system font are not recorded.
+        let system = CTFontCreateWithName("NoSuchFont", 16, nil)
+        precondition(CTFontCopyPostScriptName(system) == "NashiSystemFont-Regular")
+        let text = NSAttributedString(string: "A\tB", attributes: [key: system])
+        if mode == "tabFrame" {
+            _ = CTFramesetterCreateWithAttributedString(text)
+        } else {
+            _ = CTLineCreateWithAttributedString(text)
+        }
     case "unmappedLine", "unmappedFrame", "narrowSpace":
         let bundledURL = URL(fileURLWithPath: CommandLine.arguments[2])
         precondition(CTFontManagerRegisterFontsForURL(bundledURL, .process, nil))

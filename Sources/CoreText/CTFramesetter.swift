@@ -27,8 +27,6 @@ public class CTFramesetter: Hashable {
         precondition(length <= text.length - requested.location)
         let range = CFRangeMake(requested.location, length)
         let substring = text.attributedSubstring(from: NSRange(location: range.location, length: range.length))
-        // Tab stops in a frame are not recorded.
-        guard !substring.string.contains("\t") else { nashiUnimplemented(member) }
         guard let font, length > 0, width > 0, height > 0 else {
             return CTFrame(range: range, lines: [], origins: [])
         }

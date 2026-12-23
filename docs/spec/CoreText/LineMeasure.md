@@ -443,8 +443,8 @@ font fallback for U+202F is outside this item's single-font scope; no fallback f
 Nonempty attributed strings require a CTFont everywhere and a single equal font value throughout, with no other attributes.
 Missing fonts, mixed fonts and other attributes reach `nashiUnimplemented`; the empty string still has no metrics.
 Before measurement, the target checks the font's nominal glyph coverage, including canonical composition and decomposition.
-Tabs and other non-line-separator controls, and characters needing fallback, reach `nashiUnimplemented` at line or framesetter
-creation. The actual shaped glyphs are also checked for glyph zero. Line separators follow U15 and U23. The shaper removes
+Non-line-separator controls other than the tab, and characters needing fallback, reach `nashiUnimplemented` at line or framesetter
+creation. A tab moves to the default tab stops ([Truncation.md](Truncation.md), "Tabs"); with the system font it traps. The actual shaped glyphs are also checked for glyph zero. Line separators follow U15 and U23. The shaper removes
 default-ignorable characters, including U+200B and U+00AD (U22 and U41). U+2011 may use the font's U+2010 glyph,
 consistent with the BIZ metrics in U45. The target checks the font's coverage before HarfBuzz can synthesize a space for a
 missing character such as U+202F. Other default-ignorable inputs, for example U+2060 between Latin words, remain unobserved.

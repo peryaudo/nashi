@@ -42,7 +42,11 @@ internal struct LineGroup {
     var glyphCount: Int
     var kind: Kind
     var character: Character
+    /// A token none of whose characters has a caret: cutting the line again leaves it out.
+    var isDiscarded = false
 
+    var isHidden: Bool { !pieces.isEmpty && pieces.allSatisfy(\.isHidden) }
+    var length: Int { pieces.reduce(0) { $0 + $1.end - $1.start } }
     var advance: CGFloat { pieces.reduce(0) { $0 + $1.advance } }
 }
 
@@ -58,6 +62,8 @@ internal final class LineComposition {
     var unknownOffsets: Range<Int>?
     /// String indexes, from the line's start, whose offset is 0.
     var zeroOffsets: Range<Int>?
+    /// The index where a token without carets stands between its two offsets.
+    var splitOffset: (index: Int, primary: CGFloat, secondary: CGFloat)?
 
     init(_ groups: [LineGroup]) { self.groups = groups }
 
@@ -149,11 +155,7 @@ private func kind(of character: Character) -> LineGroup.Kind {
 
 private extension CTLine {
     func groups(member: String) -> [LineGroup] {
-        if let composition {
-            guard !composition.groups.contains(where: { $0.pieces.contains(where: \.isHidden) })
-            else { nashiUnimplemented(member) }
-            return composition.groups
-        }
+        if let composition { return composition.groups }
         guard let font else { return [] }
         let shaped = Dictionary(grouping: glyphs(member: member), by: \.cluster)
         var groups: [LineGroup] = []
@@ -231,7 +233,7 @@ public func CTLineCreateTruncatedLine(
     guard width >= 0, !(tokenWidth > width) else { return nil }
     if line.width <= width { return line }
     guard [.start, .end, .middle].contains(truncationType) else { nashiUnimplemented(member) }
-    let groups = line.groups(member: member)
+    let groups = line.groups(member: member).filter { !$0.isDiscarded }
     guard !groups.contains(where: { $0.kind == .tab }) else { nashiUnimplemented(member) }
     let length = line.range.length
     // Only the trailing white space overflows: the line loses it and gets no token.
@@ -239,8 +241,8 @@ public func CTLineCreateTruncatedLine(
         let kept = Array(groups.reversed().drop { $0.kind.isBlank }.reversed())
         let composition = LineComposition(kept)
         composition.isStripped = true
-        let removedFrom = (kept.last?.pieces.last?.end ?? 0) + 1
-        composition.unknownOffsets = removedFrom..<max(length, removedFrom)
+        let keptEnd = kept.last?.pieces.last?.end ?? 0
+        composition.zeroOffsets = keptEnd..<max(length + 1, keptEnd)
         return composed(line, composition, length: length)
     }
     // The white space the line ends in does not count against the room.
@@ -262,110 +264,147 @@ public func CTLineCreateTruncatedLine(
     // A glyph cut off before the kept end leaves its later characters behind, without width.
     var leftover: LineGroup?
 
-    /// The kept beginning within `room` and where the removed range begins.
-    func beginning(_ room: CGFloat) -> (groups: [LineGroup], end: Int) {
+    /// Keeps the beginning within `room`, without the blank characters at the cut.
+    func keepBeginning(_ room: CGFloat) {
         let count = fitting(groups, room)
-        if lostBeginning > 0 && count > 0 {
-            guard count <= lostBeginning else { nashiUnimplemented(member) }
-            return ([groups[0]], count)
+        if lostBeginning > 0 {
+            head = groups.enumerated().filter { ($0.offset == 0 ? 0 : $0.element.pieces[0].start) < count }
+                .map(\.element)
+            removedStart = count
+        } else {
+            head = Array(groups.prefix(count))
+            // A character without a caret gives its own index to what follows it.
+            let last = head.last?.pieces.last
+            removedStart = (last?.isHidden == true ? last?.start : last?.end) ?? 0
         }
-        let kept = Array(groups.prefix(count))
-        return (kept, kept.last?.pieces.last?.end ?? 0)
+        var trimmed = 0
+        while head.last?.kind.isBlank == true { trimmed += head.removeLast().length }
+        if trimmed > 0 {
+            removedStart = head.last?.pieces.last?.end ?? 0
+            newLength = length - trimmed
+        }
     }
 
-    /// Takes the end of the line from the `from`th group on.
-    func end(from: Int) {
+    /// Keeps the end of the line from the `from`th group on, without the blank characters at the cut.
+    func keepEnd(from: Int) {
+        var from = from
+        var trimmed = false
+        while from < groups.count && (groups[from].kind.isBlank || groups[from].isHidden) {
+            trimmed = trimmed || groups[from].kind.isBlank
+            from += 1
+        }
         tail = Array(groups[from...])
         removedEnd = tail.first?.pieces.first?.start ?? length
-        guard from > 0, !tail.isEmpty else { return }
+        guard !trimmed, from > 0, !tail.isEmpty else { return }
         let last = groups[from - 1]
-        guard last.pieces.count > 1 else { return }
+        guard last.pieces.count > 1, !last.isHidden else { return }
         removedEnd = last.pieces[0].end
         let rest = last.pieces.dropFirst().map { LinePiece(start: $0.start, end: $0.end, natural: 0, advance: 0) }
         leftover = LineGroup(pieces: rest, glyphs: [], glyphCount: 0, kind: .ordinary, character: last.character)
     }
 
-    /// As recorded for a line that only lost its trailing spaces: the kept end is a space and then
-    /// the whole line, none of it with carets.
-    func strippedEnd(_ room: CGFloat) {
-        guard let font = line.font else { nashiUnimplemented(member) }
-        removedEnd = length - groups.suffix(fitting(groups.reversed(), room))
-            .reduce(0) { $0 + $1.pieces.reduce(0) { $0 + $1.end - $1.start } }
-        let space = CTLine(text: " ", font: font, location: 0, member: member).groups(member: member)
-        tail = (space + groups).map { group in
-            var group = group
-            for place in group.pieces.indices { group.pieces[place].isHidden = true }
-            return group
+    /// Keeps the end within `room`. A character without a caret takes no room here.
+    func keepEnd(within room: CGFloat) {
+        if isStripped { return keepStrippedEnd(room) }
+        // The end is measured without the white space the line ends in, and takes it along.
+        let blanks = trailing > 0 ? groups.reversed().prefix { $0.kind.isBlank }.count : 0
+        var fitted: CGFloat = 0
+        var from = groups.count - blanks
+        while from > 0 {
+            let group = groups[from - 1]
+            fitted += group.isHidden ? 0 : group.advance
+            guard fitted <= room else { break }
+            from -= 1
         }
+        if blanks > 0 && from == groups.count - blanks { nashiUnimplemented(member) }
+        keepEnd(from: from)
+        // As recorded for a line that ends in characters without carets: with one the end is as
+        // above, with two it is the last glyph alone. More are not recorded.
+        switch groups.reversed().prefix(while: \.isHidden).count {
+        case 0, 1: break
+        case 2: if !tail.isEmpty { tail = [groups[groups.count - 1]] }
+        default: nashiUnimplemented(member)
+        }
+    }
+
+    /// As recorded for a line that only lost its trailing spaces: the kept end is the glyphs from
+    /// where the removed range ends, or a space without a caret if there are none, and then the
+    /// whole line without carets.
+    func keepStrippedEnd(_ room: CGFloat) {
+        guard let font = line.font else { nashiUnimplemented(member) }
+        removedEnd = length - groups.suffix(fitting(groups.reversed(), room)).reduce(0) { $0 + $1.length }
+        func hidden(_ groups: [LineGroup]) -> [LineGroup] {
+            groups.map { group in
+                var group = group
+                for place in group.pieces.indices { group.pieces[place].isHidden = true }
+                return group
+            }
+        }
+        var first = groups.filter { $0.pieces[0].start >= removedEnd }
+        if first.isEmpty {
+            first = hidden(CTLine(text: " ", font: font, location: 0, member: member).groups(member: member))
+        }
+        tail = first + hidden(groups)
     }
 
     switch truncationType {
     case .end:
-        var (kept, start) = beginning(room)
-        let keptEnd = kept.last?.pieces.last?.end ?? 0
-        var trimmed = false
-        while kept.last?.kind.isBlank == true {
-            kept.removeLast()
-            trimmed = true
-        }
-        head = kept
-        removedStart = trimmed ? kept.last?.pieces.last?.end ?? 0 : start
-        removedEnd = lostBeginning > 0 ? length : removedStart + length - keptEnd
-        newLength = removedEnd
+        keepBeginning(room)
+        removedEnd = newLength
     case .start:
-        if isStripped {
-            strippedEnd(room)
-            break
-        }
-        var from = groups.count - fitting(groups.reversed(), room)
-        var trimmed = false
-        while from < groups.count && groups[from].kind.isBlank {
-            from += 1
-            trimmed = true
-        }
-        if trimmed {
-            tail = Array(groups[from...])
-            removedEnd = tail.first?.pieces.first?.start ?? length
-        } else {
-            end(from: from)
-        }
+        keepEnd(within: room - trailing)
     default:
-        let half = room / 2
-        (head, removedStart) = beginning(half)
-        if head.last?.kind.isBlank == true { nashiUnimplemented(member) }
-        if isStripped {
-            strippedEnd(half)
-            break
-        }
-        // The end is measured without the white space the line ends in, and takes it along. The
-        // two ends may then share characters.
-        let blanks = trailing > 0 ? groups.reversed().prefix { $0.kind.isBlank }.count : 0
-        let count = fitting(groups.dropLast(blanks).reversed(), half)
-        if blanks > 0 && count == 0 { nashiUnimplemented(member) }
-        end(from: groups.count - blanks - count)
-        if tail.first?.kind.isBlank == true { nashiUnimplemented(member) }
+        keepBeginning(room / 2)
+        keepEnd(within: room / 2)
+        // Spaces left out beside the cut without a token are not recorded for `middle`.
+        if !hasToken && newLength != length { nashiUnimplemented(member) }
     }
     if (head + tail).contains(where: { $0.kind == .otherBlank }) { nashiUnimplemented(member) }
 
-    // Where the two ends share characters, the beginning keeps the caret.
-    let headEnd = head.last?.pieces.last?.end ?? 0
+    // Without a token, the beginning of a line that had lost its own is one caret pair: to the
+    // line's end, or for `middle` over one index more than were removed.
+    if !hasToken && lostBeginning > 0, let first = head.first {
+        var x: CGFloat = 0
+        var glyphs: [(glyph: ShapedGlyph, font: CTFont, x: CGFloat)] = []
+        for group in head {
+            glyphs += group.glyphs.map { ($0.glyph, $0.font, x + $0.x) }
+            x += group.advance
+        }
+        let start = first.pieces[0].start
+        let end = truncationType == .end ? length : min(length, start + removedEnd - removedStart + 1)
+        let piece = LinePiece(start: start, end: end, natural: x, advance: x)
+        head = [LineGroup(pieces: [piece], glyphs: glyphs, glyphCount: head.reduce(0) { $0 + $1.glyphCount },
+                          kind: first.kind, character: first.character)]
+    }
+
+    // Where the two ends share characters, the beginning keeps the caret; characters past the
+    // line's length have none.
+    let shownHead = head.flatMap(\.pieces).filter { !$0.isHidden }
+    let headEnd = shownHead.map(\.end).max() ?? 0
     for index in tail.indices {
-        for place in tail[index].pieces.indices where tail[index].pieces[place].start < headEnd {
-            tail[index].pieces[place].isHidden = true
+        for place in tail[index].pieces.indices {
+            let start = tail[index].pieces[place].start
+            if start < headEnd || start >= newLength { tail[index].pieces[place].isHidden = true }
         }
     }
     let composition: LineComposition
     if hasToken {
-        // A token character whose index the kept end has, or that is past the line, has no caret.
-        let taken = tail.first?.pieces.first(where: { !$0.isHidden })?.start ?? length
+        // A token character whose index a kept end has, or that is past the line, has no caret.
+        let taken = tail.flatMap(\.pieces).first { !$0.isHidden }?.start ?? newLength
         var inserted = token.map { group in
             var group = group
             for place in group.pieces.indices {
                 group.pieces[place].start += removedStart
                 group.pieces[place].end += removedStart
-                group.pieces[place].isHidden = group.pieces[place].start >= taken
+                let start = group.pieces[place].start
+                group.pieces[place].isHidden = start >= taken
+                    || shownHead.contains { $0.start <= start && start < $0.end }
             }
             return group
+        }
+        let discarded = inserted.allSatisfy(\.isHidden)
+        if discarded {
+            for index in inserted.indices { inserted[index].isDiscarded = true }
         }
         let last = inserted.count - 1
         let piece = inserted[last].pieces.count - 1
@@ -377,6 +416,12 @@ public func CTLineCreateTruncatedLine(
         }
         composition = LineComposition(head + inserted + (leftover.map { [$0] } ?? []) + tail)
         composition.zeroOffsets = zero
+        if discarded && removedStart == removedEnd {
+            let before = head.reduce(0) { $0 + $1.advance }
+            composition.splitOffset = (removedStart, before, before + tokenWidth)
+        }
+        // Offsets where the two ends share characters beside a token are not recorded.
+        if !tail.isEmpty && removedEnd < removedStart { composition.unknownOffsets = 0..<length + 1 }
     } else if head.isEmpty {
         // Without a token a line that keeps nothing is no line.
         if tail.isEmpty { return nil }
@@ -387,48 +432,67 @@ public func CTLineCreateTruncatedLine(
         let last = head.count - 1
         let piece = head[last].pieces.count - 1
         let start = head[last].pieces[piece].start
-        head[last].pieces[piece].end = max(head[last].pieces[piece].end, removedEnd)
+        if lostBeginning == 0 { head[last].pieces[piece].end = max(head[last].pieces[piece].end, removedEnd) }
         composition = LineComposition(head + (leftover.map { [$0] } ?? []) + tail)
         if truncationType == .end { composition.zeroOffsets = start + 1..<max(removedEnd, start + 1) }
     }
-    // Offsets where the two ends share characters are not recorded.
-    if !tail.isEmpty && removedEnd < removedStart { composition.unknownOffsets = 0..<length + 1 }
     return composed(line, composition, length: newLength)
 }
 
 /// What each kind of gap gets of the room to add, which is negative to squeeze: a letter before a
-/// letter, a space before a letter and a space before a space. The sizes are per point of the font.
+/// letter, a space before a letter and a space before a space. The sizes are per point of the
+/// spaces' size, and `letters` counts the letter gaps in that size.
 private func shares(
-    _ room: CGFloat, size: CGFloat, letters: Int, spaces: Int, doubled: Int
+    _ room: CGFloat, size: CGFloat, letters: CGFloat, spaces: Int, doubled: Int
 ) -> (letter: CGFloat, space: CGFloat, double: CGFloat) {
-    let wordSpaces = CGFloat(spaces), letterCount = CGFloat(letters)
+    let wordSpaces = CGFloat(spaces)
     // A space before a space counts twice.
     let weight = wordSpaces + 2 * CGFloat(doubled)
-    if weight == 0 { return (room / letterCount, 0, 0) }
+    if weight == 0 { return (room / letters, 0, 0) }
     let quantum = size * (room > 0 ? 1.0 / 2 : 11.0 / 256)
     let limit = size * (room > 0 ? 37.0 : 11.0) / 128
     let sign: CGFloat = room > 0 ? 1 : -1
     let amount = abs(room), base = weight * quantum
     if amount <= base || letters == 0 { return (0, room / weight, 2 * room / weight) }
-    let letter = min((amount - base) / (letterCount + wordSpaces / 2), limit)
+    let letter = min((amount - base) / (letters + wordSpaces / 2), limit)
     if letter < limit { return (sign * letter, sign * (quantum + letter / 2), sign * 2 * quantum) }
     let space = quantum + limit / 2
-    let excess = (amount - letterCount * limit - wordSpaces * space - CGFloat(doubled) * 2 * quantum) / weight
+    let excess = (amount - letters * limit - wordSpaces * space - CGFloat(doubled) * 2 * quantum) / weight
     return (sign * limit, sign * (space + excess), sign * (2 * quantum + 2 * excess))
 }
 
-/// Whether squeezing moves the gap between two characters: it does between Latin ones and between
-/// an ideograph and a kana, and does not between two ideographs. Other pairs are not recorded.
+private enum Script {
+    case latin, kana, ideograph, punctuation, other
+
+    init(_ character: Character) {
+        let scalar = character.unicodeScalars.first!
+        switch scalar.value {
+        case ..<0x2E80: self = .latin
+        case 0x3041...0x3096, 0x30A1...0x30FA: self = .kana
+        default:
+            if scalar.properties.isIdeographic {
+                self = .ideograph
+            } else {
+                switch scalar.properties.generalCategory {
+                case .openPunctuation, .closePunctuation, .otherPunctuation: self = .punctuation
+                default: self = .other
+                }
+            }
+        }
+    }
+
+    var isFullWidth: Bool { self == .ideograph || self == .punctuation }
+}
+
+/// Whether squeezing a line without spaces moves the gap between two characters: it does between
+/// Latin ones and beside a kana next to a kana or an ideograph, and does not between ideographs and
+/// punctuation. Other pairs are not recorded.
 private func squeezes(_ first: Character, _ second: Character, member: String) -> Bool {
-    let scalars = [first.unicodeScalars.first!, second.unicodeScalars.first!]
-    if scalars.allSatisfy({ $0.value < 0x2E80 }) { return true }
-    let ideographs = scalars.filter { $0.properties.isIdeographic }.count
-    if ideographs == 2 { return false }
-    // Hiragana and katakana letters.
-    guard ideographs == 1, scalars.contains(where: {
-        (0x3041...0x3096).contains($0.value) || (0x30A1...0x30FA).contains($0.value)
-    }) else { nashiUnimplemented(member) }
-    return true
+    switch (Script(first), Script(second)) {
+    case let (a, b) where a.isFullWidth && b.isFullWidth: return false
+    case (.latin, .latin), (.kana, .kana), (.kana, .ideograph), (.ideograph, .kana): return true
+    default: nashiUnimplemented(member)
+    }
 }
 
 public func CTLineCreateJustifiedLine(
@@ -452,23 +516,33 @@ public func CTLineCreateJustifiedLine(
     guard !groups.contains(where: { $0.kind == .otherBlank }),
           blanks.count <= 1 || blanks.drop(while: { $0.kind == .space }).allSatisfy({ $0.kind == .newline })
     else { nashiUnimplemented(member) }
-    // Nothing up to the last tab moves.
+    // Nothing up to the last tab moves, nor a glyph without a caret, nor the last one with a caret.
     let first = groups[..<last].lastIndex { $0.kind == .tab }.map { $0 + 1 } ?? 0
-    var letters: [Int] = [], spaces: [Int] = [], doubled: [Int] = []
-    for index in first..<last {
+    let shown = max(groups[...last].lastIndex { !$0.isHidden } ?? first, first)
+    var letters: [Int] = [], spaces: [Int] = [], doubled: [Int] = [], fullWidth: [Int] = []
+    for index in first..<shown where !groups[index].isHidden {
         if groups[index].kind.isSpace {
             if groups[index + 1].kind.isSpace { doubled.append(index) } else { spaces.append(index) }
         } else if !groups[index + 1].kind.isSpace {
             letters.append(index)
+        } else if room < 0 && Script(groups[index].character).isFullWidth {
+            // Squeezing takes from a full-width character before a space as from a space.
+            fullWidth.append(index)
         }
     }
-    let gaps = letters.count + spaces.count + doubled.count
-    if gaps == 0 {
+    if letters.count + spaces.count + doubled.count + fullWidth.count == 0 {
         guard room > 0, first == 0 else { nashiUnimplemented(member) }
         return CTLine(copying: line)
     }
-    let fonts = groups.flatMap { $0.glyphs.map(\.font) }
-    guard let size = fonts.first?.size, fonts.allSatisfy({ $0.size == size }) else { nashiUnimplemented(member) }
+    func size(_ index: Int) -> CGFloat {
+        guard let size = groups[index].glyphs.first?.font.size ?? line.font?.size else { nashiUnimplemented(member) }
+        return size
+    }
+    // A gap has the mean size of the glyphs beside it.
+    func gap(_ index: Int) -> CGFloat { (size(index) + size(index + 1)) / 2 }
+    let spaceSizes = Set((spaces + doubled + fullWidth).map(gap))
+    guard spaceSizes.count <= 1 else { nashiUnimplemented(member) }
+    let unit = spaceSizes.first ?? size(first)
 
     var added = Array(repeating: CGFloat(0), count: last)
     if !room.isFinite && spaces.count + doubled.count > 0 {
@@ -476,23 +550,43 @@ public func CTLineCreateJustifiedLine(
         // everything else is NaN.
         guard !spaces.isEmpty, doubled.isEmpty, !letters.isEmpty else { nashiUnimplemented(member) }
         added = Array(repeating: .nan, count: last)
-        for index in letters { added[index] = size * (room.isNaN ? -11.0 / 128 : 37.0 / 128) }
+        for index in letters { added[index] = gap(index) * (room.isNaN ? -11.0 / 128 : 37.0 / 128) }
+    } else if !fullWidth.isEmpty {
+        // Beside full-width characters before spaces the only letter gaps recorded are those
+        // between full-width ones, which stay, and one from a Latin letter to an ideograph.
+        letters.removeAll {
+            Script(groups[$0].character).isFullWidth && Script(groups[$0 + 1].character).isFullWidth
+        }
+        guard doubled.isEmpty, letters.allSatisfy({
+            Script(groups[$0].character) == .latin && Script(groups[$0 + 1].character) == .ideograph
+                && spaces.contains($0 - 1)
+        }) else { nashiUnimplemented(member) }
+        let quantum = unit * 11 / 256
+        let gaps = spaces + fullWidth
+        var amount = -room
+        if amount > CGFloat(gaps.count) * quantum {
+            for index in letters {
+                added[index] -= quantum
+                added[index - 1] -= quantum
+                amount -= 2 * quantum
+            }
+        }
+        for index in gaps { added[index] -= amount / CGFloat(gaps.count) }
     } else {
         if room < 0 && spaces.isEmpty && doubled.isEmpty {
-            // Without a space the letters give no more than their limit.
-            let limit = size * 11 / 128
-            if -room > CGFloat(letters.count) * limit { return nil }
             letters = letters.filter { squeezes(groups[$0].character, groups[$0 + 1].character, member: member) }
-            if -room > CGFloat(letters.count) * limit { return nil }
+            if letters.isEmpty { return nil }
         }
-        let share = shares(room, size: size, letters: letters.count, spaces: spaces.count, doubled: doubled.count)
-        // How squeezing shares letter gaps beside spaces is recorded for Latin characters only.
+        let count = letters.reduce(0) { $0 + gap($1) / unit }
+        let share = shares(room, size: unit, letters: count, spaces: spaces.count, doubled: doubled.count)
+        // Beside spaces, squeezing letter gaps is recorded between Latin letters and between kana.
         if room < 0 && share.letter != 0 && spaces.count + doubled.count > 0 && !letters.allSatisfy({
-            [groups[$0], groups[$0 + 1]].allSatisfy { $0.character.unicodeScalars.first!.value < 0x2E80 }
+            let pair = (Script(groups[$0].character), Script(groups[$0 + 1].character))
+            return pair == (.latin, .latin) || pair == (.kana, .kana)
         }) {
             nashiUnimplemented(member)
         }
-        for index in letters { added[index] = share.letter }
+        for index in letters { added[index] = share.letter * gap(index) / unit }
         for index in spaces { added[index] = share.space }
         for index in doubled { added[index] = share.double }
     }

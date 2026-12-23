@@ -223,6 +223,10 @@ public func CTLineGetOffsetForStringIndex(
     _ line: CTLine, _ charIndex: CFIndex, _ secondaryOffset: UnsafeMutablePointer<CGFloat>?
 ) -> CGFloat {
     var offset: CGFloat = 0
+    if let split = line.composition?.splitOffset, charIndex - line.range.location == split.index {
+        secondaryOffset?.pointee = split.secondary
+        return split.primary
+    }
     if charIndex > line.range.location {
         let units = line.caretUnits(member: "CTLineGetOffsetForStringIndex(_:_:_:)")
         let index = charIndex - line.range.location
