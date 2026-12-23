@@ -3211,10 +3211,35 @@ class CheckSignatureTest(unittest.TestCase):
         self.report.write_text(self.check(reports))
         self.assert_units([[conform, "Demo/One/alpha"], [conform, "Demo/Two"], [conform, "Demo/Three"],
                            [conform, "Demo/1-case.x"], [tests, "test_x (Suite.test_x)"], [tests, "test_y (Suite.test_y)"],
-                           [unit, "Suite.testOne"], [unit, "Other"], ["tools/build --build-tests"],
+                           [unit, "Suite.testOne"], [unit, "Other"], ["tools/build --build-tests", "build failed"],
                            ["tools/conform --target-areas", "Demo/Lost"]])
         self.report.write_text(self.check([("tools/conform --goldens", "NO_GOLDEN Demo/One/p: stale")]))
         self.assert_units([["tools/conform --goldens", "Demo/One/p"]])
+
+    def test_a_failure_that_names_nothing_counts_by_its_last_error_line(self):
+        check = load_check()
+        build, conform = "tools/build --build-tests", "tools/conform --changed Demo"
+        timed = "conform: 1 part built and run at once in 75 seconds: 2 builds of 60 seconds"
+        traceback = ["Traceback (most recent call last):", '  File "/x/tool", line 1, in <module>', "    main()",
+                     "    ^^^^^^"]
+        for name, command, body, expected in (
+                ("build time", build, ["error: no member", "Build complete! (0.52 secs)"], ["error: no member"]),
+                ("parts", conform, ["conform: the host did not start", timed], ["conform: the host did not start"]),
+                ("only progress", build, ["[3/7] Compiling Demo", "Build complete! (0.52 secs)", timed], []),
+                ("traceback", build, [*traceback, "ValueError: bad input", "Build complete! (1.20 secs)",
+                                      "a later note"], ["ValueError: bad input"]),
+                ("source excerpt", build, ["/a/b/F.swift:3:5: error: no member", "3 | x.y", "  |   ^"],
+                 ["<path>/F.swift:3:5: error: no member"]),
+                ("lint traceback", LINTS[1], ["license-check: first", *traceback, "KeyError: 1", *[
+                    "", "During handling of the above exception, another exception occurred:", ""],
+                    *traceback, "OSError: /a/b/tmpab12cd34 is gone", "Build complete! (0.52 secs)", timed],
+                 ["license-check: first", "OSError: /a/b/tmpab12cd34 is gone"]),
+                ("lint progress only", LINTS[1], ["Build complete! (0.52 secs)", timed], [])):
+            with self.subTest(name=name):
+                raw = "\n".join(body)
+                rendered = check.failed_output(command, raw, check.HoldoutNames(self.root))
+                self.report.write_text(self.check([(command, rendered)]))
+                self.assert_units([[command, line] for line in expected] or [[command]])
 
     def test_a_suite_counts_only_without_a_named_case(self):
         command = "conformance/ProbeKit/check-suites Suite"
@@ -4041,7 +4066,7 @@ if {trigger} and not listing.exists():
         expected = [
             {"unit": [test_command, "invalid case"], "reason": "failure does not identify a valid test case"},
             {"unit": [outside_command, case], "reason": "command is outside the observation command list"},
-            {"unit": [self.build], "reason": "failure has no case or probe identifier"},
+            {"unit": [self.build, "build failed"], "reason": "failure has no case or probe identifier"},
             {"unit": [self.command, "unscoped failure"], "reason": "conformance failure does not identify a probe area"},
         ]
         step, = self.run_dir.glob("*.origin.json")
@@ -4097,6 +4122,24 @@ if {trigger} and not listing.exists():
         origin()
         self.assertEqual(len(ledger.read_bytes().splitlines()), 1)
 
+    def test_timed_lines_do_not_make_a_plain_failure_vary(self):
+        # Both replays fail alike, with a time that is never the report's.
+        write(self.path / "tools/conform", "#!/bin/sh\n# SPDX-License-Identifier: Apache-2.0\n"
+              "echo 'conform: the host did not start'\necho 'Build complete! (0.52 secs)'\n"
+              "echo \"conform: 1 part built and run at once in $$ seconds\"\nexit 1\n", 0o755)
+        git(self.root, "commit", "-qm", "a run that names nothing", "--", "tools/conform")
+        subprocess.run(["harness/item", "start", ITEM], cwd=self.root, check=True, capture_output=True)
+        report = self.wt / ".build/check.out"
+        write(report, CheckSignatureTest.check([(self.command, "conform: the host did not start\n"
+                                                 "conform: 1 part built and run at once in 75 seconds")]))
+        env = dict(scratch_env(), REPLAYS=str(self.log), BUILD_STATUS="0", ITEM_FAILURES="", MAIN_FAILURES="")
+        ran = subprocess.run(["harness/failure-origin", ITEM], cwd=self.root, capture_output=True,
+                             text=True, env=env, timeout=HANG_LIMIT)
+        self.assertEqual((ran.returncode, ran.stderr), (0, ""))
+        answer = json.loads(ran.stdout)
+        self.assertEqual((answer["main"], answer["item"], answer["varying"]),
+                         ([[self.command, "conform: the host did not start"]], [], []), answer)
+
     def test_missing_checkout_falls_back_and_next_invocation_reads_the_new_report(self):
         subprocess.run(["harness/item", "start", ITEM], cwd=self.root, check=True, capture_output=True)
         report = self.wt / ".build/check.out"
@@ -4120,8 +4163,8 @@ exec "$REAL_GIT" "$@"
         self.assertEqual(origin(missing), {"item": [[self.command, ITEM + "/old"]], "main": [], "varying": [],
                                            "unavailable": "checkout or replay unavailable"})
         write(report, CheckSignatureTest.check([(self.build, "build failed")]))
-        self.assertEqual(origin(env), {"item": [], "main": [], "varying": [[self.build]],
-                                       "unobserved": [{"unit": [self.build],
+        self.assertEqual(origin(env), {"item": [], "main": [], "varying": [[self.build, "build failed"]],
+                                       "unobserved": [{"unit": [self.build, "build failed"],
                                                        "reason": "failure has no case or probe identifier"}]})
         self.assertEqual([line.split("|")[-1] for line in self.log.read_text().splitlines()],
                          [self.command, self.build, self.build])

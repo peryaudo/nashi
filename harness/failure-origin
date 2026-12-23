@@ -159,9 +159,11 @@ def recheck(revision, units, item=None):
         if status != "results":
             raise Unavailable(replay_reason(status, results, "main"))
         failures = {command: output.split("\n") for command, code, output in results if code}
-        observed = signature["failure_units"](failures, False, HoldoutNames(tree))
+        held = HoldoutNames(tree)
+        observed = signature["failure_units"](failures, False, held)
+        unnamed = {held.safe(command) for command, lines in failures.items() if not details(command, lines, False)}
     # A failed command with no details cannot establish that any of its units passed.
-    return all(unit not in observed and unit[:1] not in observed
+    return all(unit not in observed and unit[0] not in unnamed
                and (len(unit) > 1 or unit[0] not in failures) for unit in wanted)
 
 
@@ -186,6 +188,7 @@ def classify(item):
     held = HoldoutNames(wt)
 
     original = signature["failure_units"](commands, False, held)
+    originally_named = {held.safe(command) for command, lines in commands.items() if details(command, lines, False)}
     previous, memory_error = [], None
     try:
         previous = recall(slug, landing_time)
@@ -211,8 +214,13 @@ def classify(item):
         observed = signature["failure_units"](failed, False, held)
         if any(len(unit) == 1 and unit not in original for unit in observed):
             raise Unavailable("replay did not identify the failing units")
-        # A command that originally counted alone still failed if it now has details.
-        return observed | {unit[:1] for unit in observed}
+        named = {held.safe(command) for command, lines in failed.items() if details(command, lines, False)}
+        unnamed = {held.safe(command) for command in failed} - named
+        if unnamed & originally_named:
+            raise Unavailable("replay did not identify the failing units")
+        # A command that originally named nothing still failed if it now has details.
+        return (observed | {unit[:1] for unit in observed}
+                | {unit for unit in original if unit[0] in named and unit[0] not in originally_named})
 
     try:
         status, item_results = worker(wt, "item", requests)

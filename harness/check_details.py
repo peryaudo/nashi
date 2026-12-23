@@ -103,6 +103,60 @@ def without_unittest_chatter(lines):
     return diagnostics
 
 
+# A line that states how far a build is or how long something took differs from run to run.
+PROGRESS = re.compile(
+    r"\s*(?:\[\d+/\d+\]|Building for (?:debugging|production)\.\.\.|Planning build\b|Build [^:]*complete!"
+    r"|conform: \d+ parts? built and run\b|conform: \d+ probes are more than one build holds\b"
+    r"|.*(?:\b(?:in|after|took) \d+(?:\.\d+)?|\(\d+(?:\.\d+)?) ?(?:s|secs?|seconds?|ms|minutes?)\b)")
+TRACEBACK = "Traceback (most recent call last):"
+TRACEBACK_CHAIN = {"During handling of the above exception, another exception occurred:",
+                   "The above exception was the direct cause of the following exception:"}
+
+
+def steady(line):
+    """An error line without the directories, temporary names and ids of one run."""
+    line = re.sub(r"(?<![\w.<>])/(?:[^\s/'\":()]+/)+", "<path>/", line.strip())
+    line = re.sub(r"\btmp[a-z0-9_]{8}\b", "tmp<id>", line)
+    return re.sub(r"\b(?:0x[0-9a-f]{6,}|[0-9a-f]{12,}|[0-9a-f-]*\d{6,}[0-9a-f-]*)\b", "<id>", line)
+
+
+def without_tracebacks(lines):
+    """Keep only the exception's line of each Python traceback, or of each chain of them."""
+    kept = []
+    inside = False
+    exception = None
+    for line in lines:
+        if line == TRACEBACK:
+            inside = True
+        elif inside:
+            if line and not line[0].isspace():
+                inside = False
+                exception = len(kept)
+                kept.append(line)
+        elif line in TRACEBACK_CHAIN and exception is not None:
+            del kept[exception]
+            exception = None
+        else:
+            kept.append(line)
+    return kept
+
+
+def error_line(lines):
+    """The line that stands for a failure that names no test, probe or area, or None."""
+    lines = without_unittest_chatter(lines)
+    if TRACEBACK in lines:
+        # Output after the last traceback does not replace its exception.
+        after = lines[len(lines) - lines[::-1].index(TRACEBACK):]
+        exception = next((line for line in after if line and not line[0].isspace()), None)
+        if exception and not PROGRESS.match(exception):
+            return exception.strip()
+    for line in reversed(lines):
+        if (line.strip() and not PROGRESS.match(line)
+                # Swift's source excerpts, the runner's own notes and the judges' markers.
+                and not re.match(r"\s*\d*\s*\||harness/limited: |make check: ", line)):
+            return line.strip()
+
+
 # What a failed run of the live scenario judge says it failed on: the step and its action, or the
 # check of the recording, without the coordinates or paths that change from run to run. A failure
 # of another kind than the one its owner answered is then no repeat of it.
@@ -146,7 +200,8 @@ def details(command, lines, preland):
         return oracle_live_details(lines)
     if lint_lines(command, preland):
         return {(case[1] if (case := UNITTEST.fullmatch(line)) else line.strip())
-                for line in without_unittest_chatter(lines) if line.strip()
+                for line in without_tracebacks(without_unittest_chatter(lines))
+                if line.strip() and not PROGRESS.match(line)
                 and not (command == "tools/api-docs-check --check"
                          and line.startswith(("api-docs-check: main: ", "api-docs-check: later than oracle: ")))
                 and not line.startswith(("thirdparty-similarity: code of another project belongs in ",

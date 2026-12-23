@@ -83,7 +83,9 @@ older file.
 - `main` means the unit failed again on both trees.
 - `item` means it failed again on the item alone.
 
-Only original units count. A command originally reported without details
+Only original units count. Units include the
+[error line](check-signature.md#error-line) of a command that names no
+details, so another error is another unit. Such a command
 still fails if its replay names details. If a failed replay loses all
 details of a command that originally named units, the comparison is
 unavailable. A checkout, build or replay error also makes it unavailable.

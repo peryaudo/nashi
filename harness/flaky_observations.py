@@ -10,7 +10,7 @@ import subprocess
 import stat
 import tempfile
 
-from check_details import AREA, AREA_FAILED, PROBE as PROBE_FAILURE, REDACTED_PROBE
+from check_details import AREA, AREA_FAILED, PROBE as PROBE_FAILURE, REDACTED_PROBE, details
 from check_worker import unique_fields
 from flaky_tests import CASE_ID, ITEM_ID
 
@@ -177,10 +177,11 @@ def landing_rows(root, item, branch, main, time_ns, varying, commands):
               if any(len(unit) == 2 and CASE_ID.fullmatch(unit[1]) for unit in varying) else set())
     area_units = {command: probe_areas(lines) for command, lines in commands.items()
                   if command.split()[0] == "tools/conform"}
+    unnamed = {command for command, lines in commands.items() if not details(command, lines, False)}
     rows, unobserved = [], []
     for unit in varying:
         command = unit[0]
-        if len(unit) == 1:
+        if len(unit) == 1 or command in unnamed:
             unobserved.append(dict(unit=unit, reason="failure has no case or probe identifier"))
             continue
         name = unit[1]

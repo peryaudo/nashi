@@ -13,7 +13,8 @@ on every invocation and writes one JSON line on success (exit 0).
 `units` is a nonempty sorted set of distinct arrays of nonempty strings.
 Every array starts with the failed command. A second string identifies
 one failing probe, area, regression case, test case, suite or lint line.
-If the report identifies none, the command alone counts as one unit.
+If the report identifies none, the second string is the command's
+[error line](#error-line); without one the command alone counts as one unit.
 Repeated diagnostics for one unit count once. Each field naming a
 holdout probe under the shared `holdout_names.py` rules becomes
 `sha256:` followed by the lowercase hexadecimal SHA-256 of its UTF-8
@@ -43,6 +44,31 @@ errored test contributes its case ID. Its traceback and any accompanying
 lint self-test failure summary contribute no additional units. `tools/check` normalizes the unittest transcript before truncating lint
 output. The pre-landing report keeps complete redacted output, and the
 signature reader and failure replay apply the same rules to its transcript.
+
+### Progress and tracebacks
+
+A progress line states how far a build is or how long something took,
+so it differs from run to run and is never a unit. It is a Swift build
+step or completion line (`Build complete! (0.52 secs)`), a `conform:`
+line on the parts of a build, or a line with an elapsed time (`in`,
+`after` or `took` a number of time units, or that number in
+parentheses). A lint's Python traceback contributes its exception's line
+only, and a chain of tracebacks that of the last one.
+
+### Error line
+
+A failed command other than a lint that names no test, probe or area has
+as its error line the exception's line of its last Python traceback, or
+without a traceback its last line. Blank lines, progress lines, Swift
+source excerpts, `harness/limited: ` notes and `make check:` markers are
+passed over. The error line loses what is local to one run:
+directories become `<path>/`, temporary names `tmp<id>`, and addresses
+and long hexadecimal or digit ids `<id>`. A lint whose lines all
+contribute nothing counts by its command alone.
+
+A replay that loses the names of a command which had them is unavailable
+to [failure origin](failure-origin.md), and a replay with only an error
+line never shows that a command's held units passed.
 
 For `tools/api-docs-check --check`, lines starting with
 `api-docs-check: main: ` report merge-base findings outside the item's

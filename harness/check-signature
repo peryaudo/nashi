@@ -10,7 +10,8 @@ import sys
 
 # The flow runs the root checkout's script from a separate item worktree.
 sys.dont_write_bytecode = True
-from check_details import CUT, HOLDOUT_NAMES_LINT, PRELAND_COMPLETE, PRELAND_REPORT, details
+from check_details import (CUT, HOLDOUT_NAMES_LINT, PRELAND_COMPLETE, PRELAND_REPORT, details, error_line,
+                           lint_lines, steady)
 from holdout_names import HoldoutNames, fail
 
 
@@ -97,9 +98,14 @@ def failure_units(records, preland, held):
     units = set()
     for command, lines in records.items():
         names = details(command, lines, preland)
+        fields = {held.safe(name) for name in names}
+        # Every line of a lint is already a name, so a lint that names nothing printed no error.
+        if not names and not lint_lines(command, preland) and (line := error_line(lines)):
+            field = held.safe(line)
+            fields = {steady(line) if field == line else field}
         command = held.safe(command)
-        if names:
-            units.update((command, held.safe(name)) for name in names)
+        if fields:
+            units.update((command, field) for field in fields)
         else:
             units.add((command,))
     return units
