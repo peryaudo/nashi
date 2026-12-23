@@ -33,6 +33,8 @@ The standard of correctness: **matching the behavior of the latest officially re
 
 **The rounding of a JPEG decoder is not a goal either.** Decoders may round differently, and the difference cannot be seen. The target takes the pixels that the adopted library (§2.2 item 2) decodes at full size, and carries no inverse transform or color conversion of its own to come closer to the simulator's there. The one exception is a picture decoded at a reduced scale: the library's own scaling differs from the simulator's by more than rounding, so the reduction that `ImageIO` has stays, and no further work goes into it. Size, layout, orientation, color space, metadata and which files decode must still match, and so must the picture itself: §7.3 allows the difference of rounding, not a wrong color or a shifted pixel.
 
+**The last bits of a color conversion are not a goal either.** The simulator's own arithmetic leaves an error in the last bits of a `Float` component that `CGColor.converted(to:intent:options:)` returns, and nobody can see it. The target computes the published transfer curves and matrices; no code and no work goes into reproducing that error. The numbers must still match within the general tolerance of §7.3.
+
 Final goal (the completion condition of M14): of the 20 `TARGET_APPS` in §9.2, 15 or more build with unmodified source, run the defined interaction scenarios to completion, and at every step have a view tree that structurally matches the simulator's recording.
 
 Implementation order is always decided by "frequency of use across the target apps". Exhaustive coverage of all APIs is not the goal.
@@ -396,6 +398,8 @@ func probe_Combine_Operators_map_basic(_ r: Recorder) {
 | `<private>` nodes | Their existence and the structure of their children are not compared. Public-class nodes beneath them are compared by their frame in the window coordinate system. In the tree of an app (`tools/app-scenario`) also the product of their `alpha`, 0 where hidden, down to the public node is compared, as `alpha` is (ADR-0283) |
 
 Pixels decoded from a JPEG are compared with a tolerance for the decoder's rounding (§1, ADR-0303), whether a probe records them as bytes or as components. Its size is measured, no larger than the adopted library needs, and it applies to the fields that hold such pixels and to nothing else.
+
+A component of a converted color that a probe records by its bits is compared as the number those bits stand for, by the general floating-point rule above (§1, ADR-0311). This applies to the fields that hold the bits of such components and to nothing else; NaN and infinity must match in kind and sign.
 
 Results are `PASS` / `FAIL` / `NO_GOLDEN` / `QUARANTINED` / `TRAP`. A change that loosens a tolerance requires writing an ADR and is limited to the smallest directory unit.
 
