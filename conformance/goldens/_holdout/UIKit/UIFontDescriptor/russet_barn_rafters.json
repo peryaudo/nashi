@@ -1,0 +1,47 @@
+{
+  "probe": "UIKit/UIFontDescriptor/russet_barn_rafters",
+  "records": [
+    {
+      "key": "footnote",
+      "kind": "value",
+      "value": {
+        "pointSize": 13.0,
+        "symbolicTraits": 0.0
+      }
+    },
+    {
+      "key": "footnoteRebuilt",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "thin",
+      "kind": "value",
+      "value": {
+        "pointSize": 44.0,
+        "symbolicTraits": 0.0
+      }
+    },
+    {
+      "key": "thinRebuilt",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "italic",
+      "kind": "value",
+      "value": {
+        "pointSize": 26.0,
+        "symbolicTraits": 1.0
+      }
+    },
+    {
+      "key": "italicRebuilt",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1b27505d5ff28c990e2348ae24fd178bdd5526b64c2f718b9233b36986744b72"
+}

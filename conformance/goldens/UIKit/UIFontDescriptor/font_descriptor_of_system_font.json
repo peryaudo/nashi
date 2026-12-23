@@ -52,9 +52,22 @@
       "key": "preferredRebuilt",
       "kind": "value",
       "value": true
+    },
+    {
+      "key": "italicByTraits",
+      "kind": "value",
+      "value": {
+        "pointSize": 18.0,
+        "symbolicTraits": 1.0
+      }
+    },
+    {
+      "key": "italicByTraitsRebuilt",
+      "kind": "value",
+      "value": true
     }
   ],
   "schema": 1,
   "screenshots": [],
-  "source_sha256": "7267b73f3c1e26f8e10a15557bf56398efefd8e618ec04548d7c3fe80255eea5"
+  "source_sha256": "63928b3d7955dfa753ebba301b72625d584a7cf848b3c9de78a3d22cc9c2bbd5"
 }

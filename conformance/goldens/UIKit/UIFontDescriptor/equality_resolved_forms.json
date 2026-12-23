@@ -15,9 +15,99 @@
       "key": "namedOfFont",
       "kind": "value",
       "value": true
+    },
+    {
+      "key": "systemTwice",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "systemTwiceSameHash",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "systemResized",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "systemResizedSameHash",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "systemResizedBack",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "systemResizedBackSameHash",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "systemOwnSize",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "systemOwnSizeSameHash",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "systemAddedSize",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "systemAddedSizeSameHash",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "systemAddedNothing",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "systemAddedNothingSameHash",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "systemFromFontAtSize",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "systemFromFontAtSizeSameHash",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "styleOwnSize",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "styleOwnSizeSameHash",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "styleTwice",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "styleTwiceSameHash",
+      "kind": "value",
+      "value": true
     }
   ],
   "schema": 1,
   "screenshots": [],
-  "source_sha256": "55ab52e6c814f917b891074e4b0cb0519e44ce93dae2672830717cbdf60e3779"
+  "source_sha256": "9fa3c4c27d7b23d1b1eedcfdb25e64de4f32b893c38967932dad51d367b7851f"
 }

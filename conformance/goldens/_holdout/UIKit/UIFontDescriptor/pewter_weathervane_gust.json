@@ -1,0 +1,38 @@
+{
+  "probe": "UIKit/UIFontDescriptor/pewter_weathervane_gust",
+  "records": [
+    {
+      "key": "familyAgain",
+      "kind": "value",
+      "value": {
+        "attributes": {
+          "NSFontFamilyAttribute": "BIZ UDGothic",
+          "NSFontSizeAttribute": 27.0
+        },
+        "font": {
+          "fontName": "BIZUDGothic-Regular",
+          "pointSize": 27.0
+        },
+        "pointSize": 27.0,
+        "postscriptName": "BIZUDGothic-Regular",
+        "symbolicTraits": 1024.0
+      }
+    },
+    {
+      "key": "facedAttributes",
+      "kind": "value",
+      "value": {
+        "NSFontFaceAttribute": "Regular",
+        "NSFontSizeAttribute": 27.0
+      }
+    },
+    {
+      "key": "facedPointSize",
+      "kind": "value",
+      "value": 27.0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "09c462c80f3253857573fc2c9ae3b76666fc04c4c38695f2285e8f9505f5c0b4"
+}

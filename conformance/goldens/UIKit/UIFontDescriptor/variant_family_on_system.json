@@ -26,9 +26,219 @@
       "key": "equalsReceiver",
       "kind": "value",
       "value": false
+    },
+    {
+      "key": "weightBoldFamilyPointSize",
+      "kind": "value",
+      "value": 22.0
+    },
+    {
+      "key": "weightBoldFamilyFontTraits",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "weightBoldFamilyEqualsSourceFont",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "weightBoldFamilyEqualsSystem",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "weightBoldFamilyEqualsBoldSystem",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "weightBoldFamilyEqualsTestRegular",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "weightBoldFamilyEqualsTestBold",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "weightBoldAddedPointSize",
+      "kind": "value",
+      "value": 22.0
+    },
+    {
+      "key": "weightBoldAddedFontTraits",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "weightBoldAddedEqualsSourceFont",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "weightBoldAddedEqualsSystem",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "weightBoldAddedEqualsBoldSystem",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "weightBoldAddedEqualsTestRegular",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "weightBoldAddedEqualsTestBold",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "italicFamilyPointSize",
+      "kind": "value",
+      "value": 22.0
+    },
+    {
+      "key": "italicFamilyFontTraits",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "italicFamilyEqualsSourceFont",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "italicFamilyEqualsSystem",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "italicFamilyEqualsBoldSystem",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "italicFamilyEqualsTestRegular",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "italicFamilyEqualsTestBold",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "italicAddedPointSize",
+      "kind": "value",
+      "value": 22.0
+    },
+    {
+      "key": "italicAddedFontTraits",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "italicAddedEqualsSourceFont",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "italicAddedEqualsSystem",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "italicAddedEqualsBoldSystem",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "italicAddedEqualsTestRegular",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "italicAddedEqualsTestBold",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "bodyFamilyPointSize",
+      "kind": "value",
+      "value": 17.0
+    },
+    {
+      "key": "bodyFamilyFontTraits",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "bodyFamilyEqualsSourceFont",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "bodyFamilyEqualsSystem",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "bodyFamilyEqualsBoldSystem",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "bodyFamilyEqualsTestRegular",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "bodyFamilyEqualsTestBold",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "bodyAddedPointSize",
+      "kind": "value",
+      "value": 17.0
+    },
+    {
+      "key": "bodyAddedFontTraits",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "bodyAddedEqualsSourceFont",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "bodyAddedEqualsSystem",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "bodyAddedEqualsBoldSystem",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "bodyAddedEqualsTestRegular",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "bodyAddedEqualsTestBold",
+      "kind": "value",
+      "value": false
     }
   ],
   "schema": 1,
   "screenshots": [],
-  "source_sha256": "d9e675af41636a01a1f0fe7af0697980165155c93ba54671ab982d5547c0e165"
+  "source_sha256": "cfc7d5ea1b6ba7722fad78ff233fee8a9da11656f71efaac73ebb4fd978ba4b7"
 }

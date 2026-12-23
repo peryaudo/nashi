@@ -498,9 +498,549 @@
         "pointSize": 11.0,
         "symbolicTraits": 0.0
       }
+    },
+    {
+      "key": "bodyDescriptor_bold",
+      "kind": "value",
+      "value": {
+        "pointSize": 17.0,
+        "symbolicTraits": 16386.0
+      }
+    },
+    {
+      "key": "bodyDescriptor_bold_default",
+      "kind": "value",
+      "value": {
+        "pointSize": 17.0,
+        "symbolicTraits": 0.0
+      }
+    },
+    {
+      "key": "bodyDescriptor_bold_defaultEqualsOtherOrder",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "bodyDescriptor_bold_rounded",
+      "kind": "value",
+      "value": {
+        "pointSize": 17.0,
+        "symbolicTraits": 0.0
+      }
+    },
+    {
+      "key": "bodyDescriptor_bold_roundedEqualsOtherOrder",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "bodyDescriptor_bold_monospaced",
+      "kind": "value",
+      "value": {
+        "pointSize": 17.0,
+        "symbolicTraits": 0.0
+      }
+    },
+    {
+      "key": "bodyDescriptor_bold_monospacedEqualsOtherOrder",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "bodyDescriptor_bold_serif",
+      "kind": "value",
+      "value": {
+        "pointSize": 17.0,
+        "symbolicTraits": 0.0
+      }
+    },
+    {
+      "key": "bodyDescriptor_bold_serifEqualsOtherOrder",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "bodyDescriptor_italic",
+      "kind": "value",
+      "value": {
+        "pointSize": 17.0,
+        "symbolicTraits": 16385.0
+      }
+    },
+    {
+      "key": "bodyDescriptor_italic_default",
+      "kind": "value",
+      "value": {
+        "pointSize": 17.0,
+        "symbolicTraits": 0.0
+      }
+    },
+    {
+      "key": "bodyDescriptor_italic_defaultEqualsOtherOrder",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "bodyDescriptor_italic_rounded",
+      "kind": "value",
+      "value": {
+        "pointSize": 17.0,
+        "symbolicTraits": 0.0
+      }
+    },
+    {
+      "key": "bodyDescriptor_italic_roundedEqualsOtherOrder",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "bodyDescriptor_italic_monospaced",
+      "kind": "value",
+      "value": {
+        "pointSize": 17.0,
+        "symbolicTraits": 0.0
+      }
+    },
+    {
+      "key": "bodyDescriptor_italic_monospacedEqualsOtherOrder",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "bodyDescriptor_italic_serif",
+      "kind": "value",
+      "value": {
+        "pointSize": 17.0,
+        "symbolicTraits": 0.0
+      }
+    },
+    {
+      "key": "bodyDescriptor_italic_serifEqualsOtherOrder",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "bodyDescriptor_boldItalic",
+      "kind": "value",
+      "value": {
+        "pointSize": 17.0,
+        "symbolicTraits": 16387.0
+      }
+    },
+    {
+      "key": "bodyDescriptor_boldItalic_default",
+      "kind": "value",
+      "value": {
+        "pointSize": 17.0,
+        "symbolicTraits": 0.0
+      }
+    },
+    {
+      "key": "bodyDescriptor_boldItalic_defaultEqualsOtherOrder",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "bodyDescriptor_boldItalic_rounded",
+      "kind": "value",
+      "value": {
+        "pointSize": 17.0,
+        "symbolicTraits": 0.0
+      }
+    },
+    {
+      "key": "bodyDescriptor_boldItalic_roundedEqualsOtherOrder",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "bodyDescriptor_boldItalic_monospaced",
+      "kind": "value",
+      "value": {
+        "pointSize": 17.0,
+        "symbolicTraits": 0.0
+      }
+    },
+    {
+      "key": "bodyDescriptor_boldItalic_monospacedEqualsOtherOrder",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "bodyDescriptor_boldItalic_serif",
+      "kind": "value",
+      "value": {
+        "pointSize": 17.0,
+        "symbolicTraits": 0.0
+      }
+    },
+    {
+      "key": "bodyDescriptor_boldItalic_serifEqualsOtherOrder",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "headlineFont_bold",
+      "kind": "value",
+      "value": {
+        "pointSize": 17.0,
+        "symbolicTraits": 16386.0
+      }
+    },
+    {
+      "key": "headlineFont_bold_default",
+      "kind": "value",
+      "value": {
+        "pointSize": 17.0,
+        "symbolicTraits": 0.0
+      }
+    },
+    {
+      "key": "headlineFont_bold_defaultEqualsOtherOrder",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "headlineFont_bold_rounded",
+      "kind": "value",
+      "value": {
+        "pointSize": 17.0,
+        "symbolicTraits": 0.0
+      }
+    },
+    {
+      "key": "headlineFont_bold_roundedEqualsOtherOrder",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "headlineFont_bold_monospaced",
+      "kind": "value",
+      "value": {
+        "pointSize": 17.0,
+        "symbolicTraits": 0.0
+      }
+    },
+    {
+      "key": "headlineFont_bold_monospacedEqualsOtherOrder",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "headlineFont_bold_serif",
+      "kind": "value",
+      "value": {
+        "pointSize": 17.0,
+        "symbolicTraits": 0.0
+      }
+    },
+    {
+      "key": "headlineFont_bold_serifEqualsOtherOrder",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "headlineFont_italic",
+      "kind": "value",
+      "value": {
+        "pointSize": 17.0,
+        "symbolicTraits": 16387.0
+      }
+    },
+    {
+      "key": "headlineFont_italic_default",
+      "kind": "value",
+      "value": {
+        "pointSize": 17.0,
+        "symbolicTraits": 0.0
+      }
+    },
+    {
+      "key": "headlineFont_italic_defaultEqualsOtherOrder",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "headlineFont_italic_rounded",
+      "kind": "value",
+      "value": {
+        "pointSize": 17.0,
+        "symbolicTraits": 0.0
+      }
+    },
+    {
+      "key": "headlineFont_italic_roundedEqualsOtherOrder",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "headlineFont_italic_monospaced",
+      "kind": "value",
+      "value": {
+        "pointSize": 17.0,
+        "symbolicTraits": 0.0
+      }
+    },
+    {
+      "key": "headlineFont_italic_monospacedEqualsOtherOrder",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "headlineFont_italic_serif",
+      "kind": "value",
+      "value": {
+        "pointSize": 17.0,
+        "symbolicTraits": 0.0
+      }
+    },
+    {
+      "key": "headlineFont_italic_serifEqualsOtherOrder",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "headlineFont_boldItalic",
+      "kind": "value",
+      "value": {
+        "pointSize": 17.0,
+        "symbolicTraits": 16387.0
+      }
+    },
+    {
+      "key": "headlineFont_boldItalic_default",
+      "kind": "value",
+      "value": {
+        "pointSize": 17.0,
+        "symbolicTraits": 0.0
+      }
+    },
+    {
+      "key": "headlineFont_boldItalic_defaultEqualsOtherOrder",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "headlineFont_boldItalic_rounded",
+      "kind": "value",
+      "value": {
+        "pointSize": 17.0,
+        "symbolicTraits": 0.0
+      }
+    },
+    {
+      "key": "headlineFont_boldItalic_roundedEqualsOtherOrder",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "headlineFont_boldItalic_monospaced",
+      "kind": "value",
+      "value": {
+        "pointSize": 17.0,
+        "symbolicTraits": 0.0
+      }
+    },
+    {
+      "key": "headlineFont_boldItalic_monospacedEqualsOtherOrder",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "headlineFont_boldItalic_serif",
+      "kind": "value",
+      "value": {
+        "pointSize": 17.0,
+        "symbolicTraits": 0.0
+      }
+    },
+    {
+      "key": "headlineFont_boldItalic_serifEqualsOtherOrder",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "sized_bold",
+      "kind": "value",
+      "value": {
+        "pointSize": 15.0,
+        "symbolicTraits": 16386.0
+      }
+    },
+    {
+      "key": "sized_bold_default",
+      "kind": "value",
+      "value": {
+        "pointSize": 15.0,
+        "symbolicTraits": 16386.0
+      }
+    },
+    {
+      "key": "sized_bold_defaultEqualsOtherOrder",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "sized_bold_rounded",
+      "kind": "value",
+      "value": {
+        "pointSize": 15.0,
+        "symbolicTraits": 16386.0
+      }
+    },
+    {
+      "key": "sized_bold_roundedEqualsOtherOrder",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "sized_bold_monospaced",
+      "kind": "value",
+      "value": {
+        "pointSize": 15.0,
+        "symbolicTraits": 16386.0
+      }
+    },
+    {
+      "key": "sized_bold_monospacedEqualsOtherOrder",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "sized_bold_serif",
+      "kind": "value",
+      "value": {
+        "pointSize": 15.0,
+        "symbolicTraits": 16386.0
+      }
+    },
+    {
+      "key": "sized_bold_serifEqualsOtherOrder",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "sized_italic",
+      "kind": "value",
+      "value": {
+        "pointSize": 15.0,
+        "symbolicTraits": 16385.0
+      }
+    },
+    {
+      "key": "sized_italic_default",
+      "kind": "value",
+      "value": {
+        "pointSize": 15.0,
+        "symbolicTraits": 16385.0
+      }
+    },
+    {
+      "key": "sized_italic_defaultEqualsOtherOrder",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "sized_italic_rounded",
+      "kind": "value",
+      "value": {
+        "pointSize": 15.0,
+        "symbolicTraits": 16385.0
+      }
+    },
+    {
+      "key": "sized_italic_roundedEqualsOtherOrder",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "sized_italic_monospaced",
+      "kind": "value",
+      "value": {
+        "pointSize": 15.0,
+        "symbolicTraits": 16385.0
+      }
+    },
+    {
+      "key": "sized_italic_monospacedEqualsOtherOrder",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "sized_italic_serif",
+      "kind": "value",
+      "value": {
+        "pointSize": 15.0,
+        "symbolicTraits": 16385.0
+      }
+    },
+    {
+      "key": "sized_italic_serifEqualsOtherOrder",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "sized_boldItalic",
+      "kind": "value",
+      "value": {
+        "pointSize": 15.0,
+        "symbolicTraits": 16387.0
+      }
+    },
+    {
+      "key": "sized_boldItalic_default",
+      "kind": "value",
+      "value": {
+        "pointSize": 15.0,
+        "symbolicTraits": 16387.0
+      }
+    },
+    {
+      "key": "sized_boldItalic_defaultEqualsOtherOrder",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "sized_boldItalic_rounded",
+      "kind": "value",
+      "value": {
+        "pointSize": 15.0,
+        "symbolicTraits": 16387.0
+      }
+    },
+    {
+      "key": "sized_boldItalic_roundedEqualsOtherOrder",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "sized_boldItalic_monospaced",
+      "kind": "value",
+      "value": {
+        "pointSize": 15.0,
+        "symbolicTraits": 16387.0
+      }
+    },
+    {
+      "key": "sized_boldItalic_monospacedEqualsOtherOrder",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "sized_boldItalic_serif",
+      "kind": "value",
+      "value": {
+        "pointSize": 15.0,
+        "symbolicTraits": 16387.0
+      }
+    },
+    {
+      "key": "sized_boldItalic_serifEqualsOtherOrder",
+      "kind": "value",
+      "value": false
     }
   ],
   "schema": 1,
   "screenshots": [],
-  "source_sha256": "43dacd798bf9a3b53b690fc1d73e44d318605af2a4fb206b3eafa072d9d07682"
+  "source_sha256": "94669e4847e19392c2e595cdacb20f2cf1b2675258a7d1b0fd3e0c3b6af8a3f4"
 }

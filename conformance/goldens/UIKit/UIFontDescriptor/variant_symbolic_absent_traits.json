@@ -69,9 +69,162 @@
       "key": "boldCondensed",
       "kind": "value",
       "value": null
+    },
+    {
+      "key": "system_condensed",
+      "kind": "value",
+      "value": {
+        "pointSize": 19.0,
+        "symbolicTraits": 16448.0
+      }
+    },
+    {
+      "key": "system_condensedEqualsReceiver",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "system_expanded",
+      "kind": "value",
+      "value": {
+        "pointSize": 19.0,
+        "symbolicTraits": 16384.0
+      }
+    },
+    {
+      "key": "system_expandedEqualsReceiver",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "system_monoSpace",
+      "kind": "value",
+      "value": {
+        "pointSize": 19.0,
+        "symbolicTraits": 17408.0
+      }
+    },
+    {
+      "key": "system_monoSpaceEqualsReceiver",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "system_vertical",
+      "kind": "value",
+      "value": {
+        "pointSize": 19.0,
+        "symbolicTraits": 2048.0
+      }
+    },
+    {
+      "key": "system_verticalEqualsReceiver",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "system_optimized",
+      "kind": "value",
+      "value": {
+        "pointSize": 19.0,
+        "symbolicTraits": 16384.0
+      }
+    },
+    {
+      "key": "system_optimizedEqualsReceiver",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "system_serifClass",
+      "kind": "value",
+      "value": {
+        "pointSize": 19.0,
+        "symbolicTraits": 16384.0
+      }
+    },
+    {
+      "key": "system_serifClassEqualsReceiver",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "system_expandedFontPointSize",
+      "kind": "value",
+      "value": 19.0
+    },
+    {
+      "key": "system_expandedLineHeightChange",
+      "kind": "value",
+      "value": 0.0
+    },
+    {
+      "key": "system_expandedLeadingChange",
+      "kind": "value",
+      "value": 0.0
+    },
+    {
+      "key": "system_expandedSameWidth",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "system_expandedFontEqualsBase",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "system_optimizedFontPointSize",
+      "kind": "value",
+      "value": 19.0
+    },
+    {
+      "key": "system_optimizedLineHeightChange",
+      "kind": "value",
+      "value": 0.0
+    },
+    {
+      "key": "system_optimizedLeadingChange",
+      "kind": "value",
+      "value": 0.0
+    },
+    {
+      "key": "system_optimizedSameWidth",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "system_optimizedFontEqualsBase",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "system_serifClassFontPointSize",
+      "kind": "value",
+      "value": 19.0
+    },
+    {
+      "key": "system_serifClassLineHeightChange",
+      "kind": "value",
+      "value": 0.0
+    },
+    {
+      "key": "system_serifClassLeadingChange",
+      "kind": "value",
+      "value": 0.0
+    },
+    {
+      "key": "system_serifClassSameWidth",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "system_serifClassFontEqualsBase",
+      "kind": "value",
+      "value": true
     }
   ],
   "schema": 1,
   "screenshots": [],
-  "source_sha256": "6f0fad8814b2325ec2fa9e8dbe77a66a3647056fe54c07b3a229e86f842aaa6e"
+  "source_sha256": "34cc54c7a8fef972ace7df7c80ed1d3dfb934b89b5df9f4724fde66f4583c4ea"
 }
