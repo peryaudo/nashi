@@ -2,9 +2,9 @@
 
 /// Apple's symbol names and the icons of Material Symbols (ThirdParty/material-symbols) that stand
 /// for them (PROMPT.md §2.2 item 10): by meaning first and likeness second, for the marks of the
-/// system's controls, the status bar, and every name the apps of apps/ write as a string literal that
-/// has a fitting icon: first those of `systemName:` and `systemImage:` arguments, then the others, each
-/// group most used first. docs/known-gaps/UIKit/UIImage.md lists those without one.
+/// system's controls, the status bar, every literal of a `systemName:` or `systemImage:` argument in
+/// the apps of apps/ that has a fitting icon, and other names those apps write.
+/// docs/known-gaps/UIKit/UIImage.md lists those without one.
 package enum SystemIconTable {
     /// A name is in one of the two: the set's outlined form or its filled form.
     package static let outlined: [String: String] = [
