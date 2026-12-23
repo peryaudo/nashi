@@ -139,4 +139,53 @@ func probe_CoreText_StringAttributes_underline_under_scaling(_ r: Recorder) {
             column("ctm" + String(Double(sx)) + "x" + String(Double(sy)) + ".size" + String(size), context, Int(10 * sx) + 3)
         }
     }
+    // A wider canvas: with no paint for the glyphs only the underline shows. Each entry of "rows" is
+    // [first row, last row, then the first and last pixel of every painted run] of equal adjacent rows.
+    func underline(_ name: String, _ string: NSAttributedString, _ sx: CGFloat, _ sy: CGFloat) {
+        let context = CGContext(data: nil, width: 384, height: 256, bitsPerComponent: 8, bytesPerRow: 0,
+                                space: CGColorSpaceCreateDeviceRGB(),
+                                bitmapInfo: CGImageAlphaInfo.premultipliedLast.rawValue)!
+        context.setFillColor(red: 1, green: 1, blue: 1, alpha: 1)
+        context.fill(CGRect(x: 0, y: 0, width: 384, height: 256))
+        context.scaleBy(x: sx, y: sy)
+        context.textPosition = CGPoint(x: 4, y: 30)
+        CTLineDraw(line(string), context)
+        let bytes = context.data!.assumingMemoryBound(to: UInt8.self)
+        let stride = context.bytesPerRow
+        func dark(_ x: Int, _ y: Int) -> Bool { bytes[(255 - y) * stride + x * 4] < 128 }
+        let height = Int(45 * sy)
+        r.record(name + ".column", runs(height) { dark(Int(6 * sx), $0) })
+        var groups: [[Int]] = []
+        for y in 0..<height {
+            let found = runs(384) { dark($0, y) }.flatMap { $0 }
+            if found.isEmpty { continue }
+            if let last = groups.last, last[1] == y - 1, Array(last.dropFirst(2)) == found {
+                groups[groups.count - 1][1] = y
+            } else {
+                groups.append([y, y] + found)
+            }
+        }
+        r.record(name + ".rows", groups)
+    }
+    let single = CTUnderlineStyle.single.rawValue
+    let variants: [(String, String, Int32, Double)] = [("thick", "I I", 2, 0), ("double", "I I", 9, 0),
+                                                       ("dot", "III", single | CTUnderlineStyleModifiers.patternDot.rawValue, 0),
+                                                       ("dash", "III", single | CTUnderlineStyleModifiers.patternDash.rawValue, 0),
+                                                       ("raised", "I I", single, 10), ("lowered", "I I", single, -10),
+                                                       ("descenders", "gyp", single, 0)]
+    let contextScales: [(CGFloat, CGFloat)] = [(2, 2), (3, 3), (1, 2)]
+    for (face, faceName) in [(regular, "regular"), (gothic, "gothic")] {
+        for size in [40, 64] {
+            for (sx, sy) in contextScales {
+                for (name, words, raw, offset) in variants {
+                    var extra: A = [key(kCTUnderlineStyleAttributeName): Int(raw),
+                                    key(kCTForegroundColorAttributeName): CGColor(red: 0, green: 0, blue: 0, alpha: 0),
+                                    key(kCTUnderlineColorAttributeName): CGColor(red: 0, green: 0, blue: 0, alpha: 1)]
+                    if offset != 0 { extra[key(kCTBaselineOffsetAttributeName)] = offset }
+                    underline("clear." + faceName + String(size) + ".ctm" + String(Int(sx)) + "x" + String(Int(sy)) + "." + name,
+                              text(words, font(face, CGFloat(size)), extra), sx, sy)
+                }
+            }
+        }
+    }
 }

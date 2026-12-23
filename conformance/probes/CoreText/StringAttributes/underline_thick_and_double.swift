@@ -127,4 +127,9 @@ func probe_CoreText_StringAttributes_underline_thick_and_double(_ r: Recorder) {
             }
         }
     }
+    for raw in [3, 4, 5, 10, 13, 14] {
+        let context = canvas()
+        draw(text("I", font(gothic, 24), [key(kCTUnderlineStyleAttributeName): raw]), context, 20, 120)
+        column("gothic24.raw" + String(raw), context, 21)
+    }
 }
