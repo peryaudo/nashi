@@ -147,7 +147,7 @@ Underline
   `single` is a stroke T wide whose middle is 1.5 C below the baseline, or P rounded down less C/2 where that is
   lower. `thick` is 2T plus the smallest of P, 1 and T rounded less 1, rounded down, wide. A double line of n
   has lines of 0.75 n T rounded and a gap as wide but at most n T rounded less 1; where T rounds to 1, BIZ
-  UDGothic at 24 points gave for n of 3 and 4 what n of 1 gives. For 8 the lines and the gap are D/4 wide and the
+  UDGothic at 24 points gave for n of 2 to 6 what n of 1 gives. For 8 the lines and the gap are D/4 wide and the
   second line begins on a whole point. `thick` and double begin C below the baseline, or higher than that lower
   so that they end at P rounded down. 3, 4 and 5 gave 3T, 4T and 5T rounded down. These roundings are read from
   Liberation Sans, its bold and BIZ UDGothic at 24, 40, 96, 128 and 200 points
@@ -159,17 +159,23 @@ Underline
 - O18. Its color is the underline color, else the foreground color, else black; with from-context it is the
   context's stroke color whatever the attributes say (`underline_color_*`).
 - O19. Each line of it keeps its own width, counted as whole points, clear of the glyphs' ink within that line on
-  either side, and a scrap left between gaps is not drawn (`underline_beside_descenders`).
+  either side. A short piece left beside a gap is not drawn: one of two thirds of the line's width fits every
+  record, where pieces up to 0.61 of it are missing and those from 0.79 are there
+  (`underline_beside_descenders`, `underline_under_scaling`). A pixel the underline covers by just half is not
+  painted (`underline_under_scaling`).
 - O20. Dashes are counted from x 0 of the context, not from the text, and cover every point they enter. In units
   of C for `single`, of half the thick width in whole points, and of the double line's width: 3 3, 10 5,
   10 3 3 3 and 10 3 3 3 3 3 (`underline_patterns`).
-- O21. A baseline offset b moves a `single` underline by b, down for a negative one; a raised one stops at the
-  descent left to the line (rounded down, less C/2, and at most 2 points above the unraised middle) and at the
-  baseline (`underline_with_baseline_offset`, `frame_draw_underline_and_offset`).
+- O21. A baseline offset b moves a `single` underline by b, down for a negative one, and moves P before it is
+  taken down to a whole pixel. A raised one stops at the descent left to the line (rounded down, less C/2, and
+  at most 2 points above the unraised middle) and at the baseline (`underline_with_baseline_offset`,
+  `frame_draw_underline_and_offset`, `underline_under_scaling`).
 - O22. Under a text matrix that scales both ways alike the middle of a `single` underline scales and its
-  thickness does not. Under a context scaled by x and y, with k the root of x y, a `single` underline's C is
-  the thickness in whole pixels, T k rounded up and divided by k, and so is its width; at k = 1 the width is T
-  (`underline_under_scaling`, Liberation Sans at 40, 64 and 128 points and six scales).
+  thickness does not. Under a context scaled by x and y, with k the root of x y, T, P, D and the offset are
+  taken times k, every rounding of O16, O19 and O21 is made there, and the result is divided by k: a `single`
+  underline is then as wide as T k rounded up, and dashes cover whole such pixels. The two lines of a `double`
+  also stand k times as far apart about their unscaled middle (`underline_under_scaling`, Liberation Sans and
+  BIZ UDGothic at 40 and 64 points under scales 2 2, 3 3 and 1 2).
 
 ## Not probed
 
@@ -182,15 +188,11 @@ Nashi takes the following without an observation.
 - A color of another kind under a stroke or underline name, a `UIFont` of the system or with descriptor
   settings, and the keys of paragraph style, writing direction, attachment, language and run delegate trap.
 - Where both Core Text's and UIKit's key give a color or offset, Core Text's is taken.
-- A scrap between gaps counts as one when shorter than the line; only scraps of about 1 point and of 9 points and
-  more are recorded.
-- Under a scaled context `thick` and double are placed in points as at scale 1, P is rounded in points, and the
-  gaps of a `single` one keep its width in whole pixels clear of glyphs. A turned context takes k from the
-  area it gives a unit square.
-- A double of multiple 2, 5 or 6 where T rounds to 1 takes the multiple 1, as 3 and 4 do.
+- A turned context takes k from the area it gives a unit square. Under a scaled one, 3 to 5 and 10 to 14 are
+  worked out as `thick` and the `double` of 1 are, a raised `single` keeps its 2 points, and value 8 traps.
 - Patterns of more than two thicknesses and of double lines of more than two, raised `thick` and double, a
   scaling text matrix with anything but a plain single underline clear of glyphs, and a turning, shearing or
-  unevenly scaling text matrix trap. Values 3 to 5, 10, 13 and 14 are recorded at one size and face.
+  unevenly scaling text matrix trap. Values 3 to 5, 10, 13 and 14 are recorded at two sizes at most.
 - A character cluster whose characters ask for different kern or tracking and do not have one glyph each traps.
 - Separators take the kern or tracking of their character; the trailing width of a line with negative tracking
   and white space is the spaces' advances.

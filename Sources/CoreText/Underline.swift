@@ -30,13 +30,18 @@ private struct UnderlineShape {
     let dashes: [CGFloat]?
     /// Whether the style is `single`, with or without a pattern.
     let isSingle: Bool
+    /// The pixels of a point, which dashes are rounded to.
+    let device: CGFloat
 
     /// `thickness` is the font's, and `position` how far below the baseline it puts an underline.
     /// `offset` is the baseline offset of the text and `descent` what the text then has below the
     /// line's baseline; `fontDescent` is the font's own. `device` is how many pixels the context
-    /// makes of a point, over both directions. Nil where the style draws nothing.
+    /// makes of a point, over both directions: the lines are worked out in pixels and given in
+    /// points. Nil where the style draws nothing.
     init?(style: Int32, thickness: CGFloat, position: CGFloat, offset: CGFloat, descent: CGFloat,
           fontDescent: CGFloat, device: CGFloat, member: String) {
+        // A turned context's factor is 1 but for the last digits.
+        let device = abs(device - 1) < 1e-9 ? 1 : device
         // The low four bits are the style, three more the pattern; the rest change nothing.
         let code = style & 0xF
         let double = code >= 8 && code < 15
@@ -46,6 +51,10 @@ private struct UnderlineShape {
         let pattern = code == 8 ? 0 : style & 0x700
         guard double || lines <= 5 else { nashiUnimplemented(member) }
         isSingle = code == 1
+        self.device = device
+        let exact = thickness
+        let thickness = thickness * device, position = position * device
+        let offset = offset * device, descent = descent * device
         let whole = thickness.rounded(.up)
         let points = thickness.rounded()
         let unit: CGFloat
@@ -54,17 +63,20 @@ private struct UnderlineShape {
             // or as much lower as ends at the font's position. A raised text takes it up, but
             // not above the descent left to the line, nor above the baseline. It is as wide as
             // the font's thickness, in whole pixels where the context scales.
-            let stroke = (thickness * device).rounded(.up) / device
-            let drawn = abs(device - 1) < 1e-9 ? thickness : stroke
-            let center = max(1.5 * stroke, position.rounded(.down) - stroke / 2)
-            let moved = max(center - offset, min(descent.rounded(.down) - stroke / 2, center - 2), 0)
-            bands = [UnderlineBand(top: moved - drawn / 2, bottom: moved + drawn / 2, margin: stroke)]
-            unit = stroke
+            let drawn = device == 1 ? exact : whole
+            let center = max(1.5 * whole, position.rounded(.down) - whole / 2)
+            // An offset moves the position before it is taken to a whole pixel.
+            let shifted = max(1.5 * whole - offset, (position - offset).rounded(.down) - whole / 2)
+            let moved = max(shifted, min(descent.rounded(.down) - whole / 2, center - 2 * device), 0)
+            bands = [UnderlineBand(top: moved - drawn / 2, bottom: moved + drawn / 2, margin: whole)]
+            unit = whole
         } else {
             guard offset <= 0 else { nashiUnimplemented(member) }
             let width: CGFloat
             let gap: CGFloat
             let height: CGFloat
+            // The descent's double line is observed in a context of points only.
+            guard code != 8 || device == 1 else { nashiUnimplemented(member) }
             if double {
                 // The double of no multiple has lines a quarter of the font's descent wide. A
                 // multiple counts only where the thickness is more than a point.
@@ -89,6 +101,17 @@ private struct UnderlineShape {
                 UnderlineBand(top: double && lines == 0 && index == 1 ? begins.rounded() : begins,
                               bottom: begins + width, margin: width.rounded(.up))
             }
+            // A context's scale also spreads the two lines from the middle between them.
+            if double, device != 1 {
+                let apart = (device - 1) * (width + gap) / 2
+                bands[0].top -= apart
+                bands[0].bottom -= apart
+                bands[1].top += apart
+                bands[1].bottom += apart
+            }
+        }
+        bands = bands.map {
+            UnderlineBand(top: $0.top / device, bottom: $0.bottom / device, margin: $0.margin / device)
         }
         let measures: [CGFloat]
         switch pattern {
@@ -102,7 +125,7 @@ private struct UnderlineShape {
         default: nashiUnimplemented(member)
         }
         guard lines == 1 || lines == 2 else { nashiUnimplemented(member) }
-        dashes = measures.map { $0 * unit }
+        dashes = measures.map { $0 * unit / device }
     }
 
     /// The stretches of `from..<to` that are painted.
@@ -115,8 +138,9 @@ private struct UnderlineShape {
         var start = (from / period).rounded(.down) * period
         while start < to {
             for (index, length) in dashes.enumerated() {
-                // A dash covers every point it enters.
-                let first = max(start.rounded(.down), from), last = min((start + length).rounded(.up), to)
+                // A dash covers every pixel it enters; the last digits of a product do not count.
+                let first = max((start * device + 1e-6).rounded(.down) / device, from)
+                let last = min(((start + length) * device - 1e-6).rounded(.up) / device, to)
                 if index % 2 == 0, last > first {
                     found.append((first, last))
                 }
@@ -192,18 +216,18 @@ private func trailingStart(_ text: String) -> Int {
 }
 
 /// What is left of `piece` between the gaps, which are in the order of their beginnings. A scrap
-/// beside a gap that is shorter than `margin` is not drawn.
+/// beside a gap that is shorter than two thirds of `margin` is not drawn.
 private func clear(_ piece: (CGFloat, CGFloat), of gaps: [(CGFloat, CGFloat)],
                    margin: CGFloat) -> [(CGFloat, CGFloat)] {
     var from = piece.0
     var cut = false
     var found: [(CGFloat, CGFloat)] = []
     for gap in gaps where gap.1 > from && gap.0 < piece.1 {
-        if gap.0 - from >= margin { found.append((from, gap.0)) }
+        if gap.0 - from >= margin * 2 / 3 { found.append((from, gap.0)) }
         from = gap.1
         cut = true
     }
-    if from < piece.1, !cut || piece.1 - from >= margin { found.append((from, piece.1)) }
+    if from < piece.1, !cut || piece.1 - from >= margin * 2 / 3 { found.append((from, piece.1)) }
     return found
 }
 
@@ -291,9 +315,13 @@ internal func drawUnderlines(_ line: CTLine, _ placed: [PlacedGlyph], _ context:
             // No gap is observed under a scaling text matrix.
             guard scale == 1 || gaps.isEmpty else { nashiUnimplemented(member) }
             gaps.sort { $0.0 < $1.0 }
-            // The stroke's middle moves with the text matrix and its thickness does not.
+            // The stroke's middle moves with the text matrix and its thickness does not. A pixel
+            // the underline covers by just half stays on the ground's side, so each edge is drawn
+            // a 256th of a pixel in.
+            let inset = 1 / (256 * device)
             let half = (band.bottom - band.top) / 2
             let center = matrix.ty - (band.top + half) * scale
+            let reach = half - inset
             for (number, run) in colored.enumerated() {
                 // A run of another color begins on the whole point its first glyph is drawn from,
                 // over the one before it. Its width is counted in whole points from a whole point.
@@ -302,9 +330,10 @@ internal func drawUnderlines(_ line: CTLine, _ placed: [PlacedGlyph], _ context:
                 let to = from.rounded(.up) + ((run.to - run.from) * scale).rounded(.up)
                 for dash in shape.painted(from: from, to: to, member: member) {
                     for piece in clear(dash, of: gaps, margin: band.margin) {
+                        let left = piece.0 + inset, right = piece.1 - inset
                         rects.append((run.color, (CGPoint(x: matrix.tx, y: matrix.ty), [
-                            (0, [CGPoint(x: piece.0, y: center - half)]), (1, [CGPoint(x: piece.1, y: center - half)]),
-                            (1, [CGPoint(x: piece.1, y: center + half)]), (1, [CGPoint(x: piece.0, y: center + half)]),
+                            (0, [CGPoint(x: left, y: center - reach)]), (1, [CGPoint(x: right, y: center - reach)]),
+                            (1, [CGPoint(x: right, y: center + reach)]), (1, [CGPoint(x: left, y: center + reach)]),
                             (4, []),
                         ])))
                     }
