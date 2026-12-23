@@ -1767,8 +1767,9 @@ private struct SafeArea {
     }
 
     /// Nashi's own chevron at the trailing edge of a linked list row, pointing away from the leading edge.
-    fileprivate func drawDisclosureMark(in row: CGRect, environment: EnvironmentValues) {
-        let size = CGSize(width: 8, height: 14), line: CGFloat = 2
+    /// Its box, insets and color are those of the SwiftUI/List/link_mark_* recordings.
+    fileprivate func drawDisclosureMark(in row: CGRect, enabled: Bool, environment: EnvironmentValues) {
+        let size = CGSize(width: 7, height: 12)
         let scale = UIScreen.main.scale
         let context = CGContext(data: nil, width: Int((size.width * scale).rounded()), height: Int((size.height * scale).rounded()),
                                 bitsPerComponent: 8, bytesPerRow: 0, space: CGColorSpaceCreateDeviceRGB(),
@@ -1780,16 +1781,19 @@ private struct SafeArea {
             context.scaleBy(x: -1, y: 1)
         }
         let traits = UITraitCollection(userInterfaceStyle: environment.colorScheme == .dark ? .dark : .light)
-        context.setStrokeColor(UIColor.tertiaryLabel.resolvedColor(with: traits).cgColor)
-        context.setLineWidth(line)
-        context.move(to: CGPoint(x: line / 2, y: line / 2))
-        context.addLine(to: CGPoint(x: size.width - line, y: size.height / 2))
-        context.addLine(to: CGPoint(x: line / 2, y: size.height - line / 2))
-        context.strokePath()
-        let x = rightToLeft ? row.minX : row.maxX - size.width
-        let y = ((row.midY - size.height / 2) * scale).rounded() / scale
+        let color = UIColor.tertiaryLabel.resolvedColor(with: traits).cgColor
+        context.setFillColor(enabled ? color : color.copy(alpha: color.alpha / 2)!)
+        context.move(to: .zero)
+        for point in [(2, 0), (7, 5.5), (7, 6.5), (2, 12), (0, 12), (5, 6.5), (5, 5.5)] as [(CGFloat, CGFloat)] {
+            context.addLine(to: CGPoint(x: point.0, y: point.1))
+        }
+        context.closePath()
+        context.fillPath()
+        // The recorded insets differ by a pixel between the two directions.
+        let x = rightToLeft ? row.minX + 8 / 3 : row.maxX - 7 / 3 - size.width
+        let origin = CGPoint(x: (x * scale).rounded() / scale, y: ((row.midY - size.height / 2) * scale).rounded() / scale)
         drawImage(UIImage(cgImage: context.makeImage()!, scale: scale, orientation: .up),
-                  in: CGRect(origin: CGPoint(x: (x * scale).rounded() / scale, y: y), size: size))
+                  in: CGRect(origin: origin, size: size))
     }
 
     fileprivate func drawIndicator(in rect: CGRect) {
@@ -4653,9 +4657,12 @@ internal nonisolated struct NavigationLinkView<Label: View>: View, LayoutView {
         guard engine.isBuildingList else { return child }
         let disclosureWidth: CGFloat = 22
         var result = child
+        // A linked row fills the width it is offered, so that its mark stands at the row's edge.
         result.sizing = { offer in
-            let size = child.size(CGSize(width: max(0, offer.width - disclosureWidth), height: offer.height))
-            return CGSize(width: size.width + disclosureWidth, height: size.height)
+            let unspecified = offer.width.isNaN || offer.width == .greatestFiniteMagnitude
+            let size = child.size(CGSize(width: offer.width.isNaN ? .nan : max(0, offer.width - disclosureWidth), height: offer.height))
+            let width = size.width + disclosureWidth
+            return CGSize(width: unspecified ? width : max(width, offer.width), height: size.height)
         }
         result.draw = { rect, _ in
             let width = max(0, rect.width - disclosureWidth)
@@ -4664,8 +4671,9 @@ internal nonisolated struct NavigationLinkView<Label: View>: View, LayoutView {
             if labelEnvironment.isEnabled && !HiddenLayout.active {
                 engine.tapRegions.append(.init(node: ObjectIdentifier(node), rect: rect, count: 1, action: action))
             }
-            let preferences = child.render(in: frame)
-            engine.drawDisclosureMark(in: rect, environment: environment)
+            let size = child.size(frame.size)
+            let preferences = child.render(in: placed(size, in: frame, alignment: .leading, environment: environment))
+            engine.drawDisclosureMark(in: rect, enabled: labelEnvironment.isEnabled, environment: environment)
             return preferences
         }
         result.finish = { $0 }

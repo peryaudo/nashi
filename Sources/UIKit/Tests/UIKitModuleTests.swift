@@ -3417,7 +3417,7 @@ final class SwiftUIAppSceneTests: XCTestCase {
         XCTAssertTrue(ended.silentSuccess, ended.everything)
     }
 
-    // The mark's color, box and vertical place are Nashi's own until probes record them.
+    // The box, place and colors asserted are those of the SwiftUI/List/link_mark_* recordings.
     func testListRowLinksDrawADisclosureChevronInTheirReservedSpace() throws {
         let build = try ModuleBuild.made()
         var flags = try Flags.read(repository.appendingPathComponent(".build/nashi-target"))
@@ -3537,9 +3537,62 @@ final class SwiftUIAppSceneTests: XCTestCase {
                 expectChevrons([3], "filtered")
                 precondition(ink(space(third)).isEmpty, "a mark left where a row was filtered away")
             }
+            struct Short: View {
+                let journal: Journal
+                var body: some View {
+                    NavigationStack {
+                        List {
+                            NavigationLink(value: 1) { Marked(journal: journal, id: 1).frame(width: 50) }
+                            NavigationLink(value: nil as Int?) { Marked(journal: journal, id: 2).frame(width: 90) }
+                        }
+                        .navigationDestination(for: Int.self) { _ in SwiftUI.Color(UIColor.green) }
+                    }
+                }
+            }
+            /// A link narrower than its row still stands its mark at the row's edge.
+            @MainActor func verifyShort(style: UIUserInterfaceStyle, card: [Int], mark: [Int], inactive: [Int]) {
+                let journal = Journal()
+                let window = UIWindow(frame: UIScreen.main.bounds)
+                window.overrideUserInterfaceStyle = style
+                window.rootViewController = UIHostingController(rootView: Short(journal: journal))
+                window.makeKeyAndVisible()
+                defer { window.isHidden = true; window.rootViewController = nil }
+                window.layoutIfNeeded()
+                RunLoop.main.run(until: Date(timeIntervalSinceNow: 0.5))
+                window.layoutIfNeeded()
+                let width = Int(window.bounds.width) * 3, height = Int(window.bounds.height) * 3
+                let context = CGContext(data: nil, width: width, height: height, bitsPerComponent: 8,
+                    bytesPerRow: width * 4, space: CGColorSpaceCreateDeviceRGB(),
+                    bitmapInfo: CGImageAlphaInfo.premultipliedLast.rawValue)!
+                context.translateBy(x: 0, y: CGFloat(height))
+                context.scaleBy(x: 3, y: -3)
+                window.layer.render(in: context)
+                func pixel(_ x: Int, _ y: Int) -> [Int] {
+                    (0..<3).map { Int(context.data!.load(fromByteOffset: (y * width + x) * 4 + $0, as: UInt8.self)) }
+                }
+                func near(_ a: [Int], _ b: [Int]) -> Bool { zip(a, b).allSatisfy { abs($0 - $1) <= 2 } }
+                for (id, color) in [(1, mark), (2, inactive)] {
+                    let label = journal.frames[id]!
+                    precondition(label.minX == 32, "label \(label)")
+                    // The row's content ends 32 points from the window's edge.
+                    let end = (Int(window.bounds.width) - 32) * 3, middle = Int(label.midY * 3)
+                    var inked: [(x: Int, y: Int)] = []
+                    for y in middle - 30..<middle + 30 {
+                        for x in end - 90..<end where !near(pixel(x, y), card) { inked.append((x, y)) }
+                    }
+                    let xs = inked.map(\.x), ys = inked.map(\.y)
+                    precondition(end - xs.max()! - 1 == 7 && xs.max()! - xs.min()! + 1 == 21, "across \(xs.min()!) \(xs.max()!) \(end)")
+                    precondition(ys.min()! == middle - 18 && ys.max()! == middle + 17, "down \(ys.min()!) \(ys.max()!) \(middle)")
+                    let tip = pixel(xs.max()! - 2, middle)
+                    precondition(near(tip, color), "row \(id): \(tip)")
+                    precondition(near(pixel(end - 45, middle), card), "card \(pixel(end - 45, middle))")
+                }
+            }
             MainActor.assumeIsolated {
                 verify(direction: .leftToRight)
                 verify(direction: .rightToLeft)
+                verifyShort(style: .light, card: [255, 255, 255], mark: [197, 197, 199], inactive: [226, 226, 227])
+                verifyShort(style: .dark, card: [28, 28, 30], mark: [90, 90, 94], inactive: [59, 59, 62])
             }
             """#
         let (compiled, program) = try build.compile(source, name: "swiftui-link-row-disclosure", with: flags)

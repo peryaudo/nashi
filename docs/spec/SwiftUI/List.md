@@ -360,12 +360,21 @@ Not probed, with what the target does:
 
 ## A linked row's disclosure mark
 
-`NavigationStack/link_list_row` records that a link in a row reserves 22 points beside its label. The target draws in them a mark of its own,
-taken from no Apple symbol: a two-point stroked chevron in a box 8 by 14 points, at the trailing edge of the link's frame and centered on it
-vertically, pointing away from the leading edge, so mirrored from right to left. It is a layer, not a view. A row without a link has none.
+`NavigationStack/link_list_row` records that a link in a row reserves 22 points beside its label. The five probes below draw rows of a
+`NavigationStack` list offscreen at three pixels a point and read the mark from the pixels of the row's card.
 
-Five probes draw rows of a `NavigationStack` list offscreen at three pixels a point and read the mark from the pixels of the row's card. No golden
-of theirs is recorded yet, so the values above are not verified.
+- A linked row has a mark and a row without a link has none (`link_mark_row_heights`).
+- Its box is 7 by 12 points, centered vertically on the link's content at every recorded height. It ends 18.333333 points inside the card's
+  trailing edge from left to right (`link_mark_row_heights`) and 18.666667 from right to left (`link_mark_right_to_left`), and it points away
+  from the leading edge.
+- Its color is that of `UIColor.tertiaryLabel` over the card, in the light and the dark style (`link_mark_row_heights`, `link_mark_dark`).
+  A `nil` value and a disabled link draw it at half that strength; a value without a destination does not (`link_mark_inactive_links`).
+- A link that is part of a row fills the width left to it, so that its mark stands at its trailing edge and its label at its leading edge: one
+  between two colored views, and each of two stacked links (`link_mark_partial_rows`).
+- In the dark style the ground is black and the card (28, 28, 30), the colors of `systemGroupedBackground` and `secondarySystemGroupedBackground`
+  (`link_mark_dark`).
+
+The target draws a path of its own in that box, taken from no Apple symbol, as a layer rather than a view.
 
 | Probe | Question |
 |---|---|
@@ -379,3 +388,7 @@ A box is that of the pixels standing out from the card by at least half as much 
 anti-aliased. The direction is recorded only as the side on which the middle third of the box lies against the other two thirds, and no profile
 of pixels is kept: the target's mark is a path of its own, and a system drawing is not compared pixel by pixel. The holdout set samples light
 rows of other content heights in both layout directions; it does not sample the dark style, inactive links or links that are part of a row.
+
+Not probed: the mark's color in a disabled row under the dark style (the target halves it there too), the mark of a link that is a section's
+header, and of a link holding a `Text` beside other content. In the dark style the separators and an empty list's background are not recorded;
+the target keeps their light colors.
