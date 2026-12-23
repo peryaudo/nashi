@@ -164,17 +164,22 @@ Probe names are under `QuartzCore/CATransaction/`.
 - A layer attached in a transaction, and its parent, stay alive until the commit
   (`QuartzCore/CALayer/sublayers_lifetime`, `superlayer_lifetime`, `superlayer_lifetime_flushed`).
 
+## Awaiting an oracle answer
+
+The statements about the target say what these probes are to check; none is a fact about the simulator.
+
+- U18. `layoutSublayers()` called by the app on a view's backing layer
+  (`QuartzCore/CALayer/backing_layer_layoutSublayers_direct_call`); the target lays the view out at once.
+- U10. Whether setting a layer property to the value it has opens a transaction
+  (`QuartzCore/CALayer/same_value_change_before_commit`); the target opens one.
+
 ## Not probed
 
 - Threads other than the main thread, and `lock()` contention: inputs would be two threads changing one layer.
 - Completion blocks waiting for animations: no animation is played in this area.
 - Archiving of `CAMediaTimingFunction` (`init(coder:)`, `NSCoding`): inputs would be an archive round trip.
-- `layoutSublayers()` of a backing layer called by the app: the target lays the view out; inputs would be that
-  call on a view's layer and a `layoutSubviews()` log.
 - A navigation bar that SwiftUI places keeps that frame through a later layout on the target; inputs would be
   a hosted bar's frame before and after a layout turn.
-- A layer property set to the value it has: the target opens a transaction for it; inputs would be that,
-  `begin()`, a mark, `commit()` and a layout log.
 - `setValue(_:forKey:)` of the completion block key, and a duration that is neither number nor string: the
   target traps.
 - A flush or commit made from inside layout or drawing: the target leaves it to the next run loop turn.
