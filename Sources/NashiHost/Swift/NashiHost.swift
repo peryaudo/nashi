@@ -49,6 +49,8 @@ public final class SessionRequestServer {
                 return tap(x, y) ? .success([]) : .failure("session rejected tap")
             case .type(let text):
                 return type(text) ? .success([]) : .failure("session rejected text input")
+            case .background, .foreground, .terminate:
+                return .failure("session provides no life cycle")
             @unknown default:
                 return .failure("unknown session request")
             }

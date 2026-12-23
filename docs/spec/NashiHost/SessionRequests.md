@@ -33,6 +33,14 @@ It prints the tree document directly and writes the PNG to the requested
 path. An unavailable provider or session request server produces a diagnostic
 and a failing exit status. Connection retries allow the app time to start.
 
+## Life cycle requests
+
+Request bytes 9, 10 and 11 (`nashi lifecycle background|foreground|terminate`) carry no payload and succeed with an
+empty one. A UIKit app answers them after its launch
+([UIApplication](../UIKit/UIApplication.md)); for terminate it announces the end, answers, and exits with status 0.
+While the app is off the screen, tap and text requests fail. An explicit host server has no life cycle and answers with
+an error. `nashi lifecycle memory-warning` sends nothing and reports the unimplemented delivery.
+
 ## Running UIKit apps
 
 UIApplicationMain installs a request source on the main queue when the launcher

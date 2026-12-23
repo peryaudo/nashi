@@ -133,12 +133,21 @@ Actions
 ## What the target has to do
 
 - The target has no other app, Settings, Home button or system alert. A scheme nobody handles is therefore every scheme
-  an app does not handle itself; what the oracle answers for it is U9 to U12.
-- The transitions into the background and back, and termination, have to be implemented as transitions inside UIKit that
-  the host process or a unit test can ask for, as `SceneLifecycle` does for the interruption. The request is not public
-  API and no probe calls it. The way into the background
+  that neither the app itself nor a system app of D19 handles; what the oracle answers for it is U9 to U12.
+- The transitions into the background and back, and termination, are transitions inside UIKit that the host asks for
+  (`nashi lifecycle`, PROMPT.md §8.1). The request is not public API and no probe calls it. The way into the background
   follows "Recorded launch"; the return and termination follow D3, D4 and D8.
 - Nothing suspends a process on the target and no background time runs out unasked.
+
+## Schemes of system apps
+
+- D19. Apple's apps handle `mailto`, `tel`, `sms`, `facetime` and `facetime-audio`, and web addresses (`http`, `https`)
+  go to Safari or to Maps, YouTube and the like
+  (https://developer.apple.com/documentation/xcode/defining-a-custom-url-scheme-for-your-app,
+  https://developer.apple.com/library/archive/featuredarticles/iPhoneURLScheme_Reference/). No golden records what
+  `canOpenURL` or `open` answer for them, and the target has none of those apps: both members end in
+  `nashiUnimplemented` for these schemes. Schemes of system apps that those pages do not name are answered as schemes
+  nobody handles.
 
 ## Oracle answers
 
@@ -202,12 +211,15 @@ In `applicationDidEnterBackground(_:)` a task just begun is valid and `backgroun
 A probe runs in a host that is already active and cannot send it to the background, and the recorded app is one
 configuration. These need further apps of Nashi's own:
 
-- An app with a scene delegate, with `sceneDidEnterBackground(_:)` and its notification, and a task begun there. The
-  target ends the transitions of such an app in `nashiUnimplemented`.
+- An app with a scene delegate that goes to the background and back: the target posts the application's notifications
+  after the scene's own callbacks, as the recorded resignation of `UIKit/SceneLifecycle` does, and calls none of the
+  delegate's transition methods (D1). Its `open` of the Settings URL stops at the resignation, where that recording
+  ends, and calls the completion with true there as the sceneless recording does; the background follows when the
+  host asks.
 - A delegate that has `applicationDidFinishLaunching(_:)` besides a launch method with options: the target calls it only
   when `application(_:didFinishLaunchingWithOptions:)` is missing, in an app with scenes too.
 - The return to the foreground, a memory warning and termination: the oracle's app-launch request has no way to cause
-  them. The target follows D3, D4 and D8.
+  them. The target follows D3, D4 and D8 when `nashi lifecycle` asks for the return or the end.
 - `backgroundTimeRemaining` later in the background: the target ends there in `nashiUnimplemented`.
 - `open` of the Settings URL from an app that is not active, or with `universalLinksOnly`: the same.
 - `canOpenURL` for a declared scheme that no app handles: an app with `LSApplicationQueriesSchemes`.

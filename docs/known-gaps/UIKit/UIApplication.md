@@ -59,20 +59,21 @@ cycle (these are never called).
 
 ## Life cycle
 
-- The host process and unit tests move an app without scenes to the background, back and to termination
-  (`enterBackground`, `enterForeground`, `terminate`, not public). No host command calls them yet.
-- With scenes these end in `nashiUnimplemented`: the scene delegate's background methods and notifications belong to
-  `UIKit/SceneLifecycle`.
-- A memory warning and a significant time change are never caused: `applicationDidReceiveMemoryWarning(_:)`,
-  `applicationSignificantTimeChange(_:)` and their notifications do not happen.
+- `nashi lifecycle background|foreground|terminate` moves a running app. `memory-warning` is not delivered:
+  `applicationDidReceiveMemoryWarning(_:)`, `applicationSignificantTimeChange(_:)` and their notifications do not
+  happen.
+- With scenes, an app's `sceneDidEnterBackground(_:)` and `sceneDidDisconnect(_:)` are never called and their
+  notifications are not posted: `UIKit/SceneLifecycle` leaves them out.
 - `backgroundTimeRemaining` in the background, after the calls that announce it, ends in `nashiUnimplemented`.
 - Suspension, the expiry of background time and the end of the process for an unended task.
 
 ## Behavior not specified or not verified
 
-- `open` of `openSettingsURLString` takes an active app without scenes to the background, and nothing shows Settings or
-  brings the app back; in other states, with scenes or with `universalLinksOnly` it ends in `nashiUnimplemented`.
-- `canOpenURL(_:)` and `open` for a scheme that the app itself declares in `CFBundleURLTypes` end in
-  `nashiUnimplemented`; a scheme that another app of a device handles (`https`, `mailto`) is one nobody handles here.
+- `open` of `openSettingsURLString` leaves an active app, and nothing shows Settings. An app without scenes goes to the
+  background; one with scenes resigns and waits for the host. In other states, or with `universalLinksOnly`, it ends in
+  `nashiUnimplemented`.
+- `canOpenURL(_:)` and `open` end in `nashiUnimplemented` for a scheme the app declares in `CFBundleURLTypes` and for
+  `http`, `https`, `mailto`, `tel`, `sms`, `facetime` and `facetime-audio`, which system apps handle. Any other scheme
+  is one nobody handles, system apps' undocumented ones included.
 - The return to the foreground and termination have no recording: see "Not probed" in the memo.
 - What `isIdleTimerDisabled` does to a screen: the target never dims.

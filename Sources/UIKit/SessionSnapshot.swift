@@ -29,7 +29,26 @@ private func noteSessionReading(_ window: UIWindow) throws {
 // The session tree schema is described in docs/spec/NashiHost/SessionRequests.md.
 @MainActor
 internal func sessionSnapshotResponse(_ request: SessionRequest) -> SessionResponse {
+    let application = UIApplication.shared
     switch request {
+    case .tap, .focus, .type:
+        if application.isAway { return .failure("app is not in the foreground") }
+    default:
+        break
+    }
+    switch request {
+    case .background, .foreground, .terminate:
+        guard application.hasLaunched else { return .failure("app has not finished launching") }
+        if case .background = request {
+            application.enterBackground()
+        } else if case .foreground = request {
+            application.enterForeground()
+        } else {
+            application.terminate()
+            // After the answer has gone out.
+            DispatchQueue.main.async { exit(0) }
+        }
+        return .success([])
     case .tree, .elements, .unobservedTree, .clientTree:
         guard let window = UIWindow.keyWindow else { return .failure("session provides no tree") }
         window.layoutIfNeeded()

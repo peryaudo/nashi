@@ -523,6 +523,54 @@ UIApplicationMain(CommandLine.argc, CommandLine.unsafeArgv, nil, NSStringFromCla
             finally:
                 os.kill(pid, signal.SIGTERM)
 
+    def test_lifecycle_command_moves_a_running_app(self):
+        with tempfile.TemporaryDirectory(prefix="nashi-app-lifecycle-") as scratch:
+            package = self.make_package(scratch)
+            log = Path(scratch) / "lifecycle.log"
+            (package / "Sources/MinimalApp/main.swift").write_text("""import Foundation
+import UIKit
+
+func note(_ name: String) {
+    let text = (try? String(contentsOfFile: %(log)s, encoding: .utf8)) ?? ""
+    try! (text + name + "\\n").write(toFile: %(log)s, atomically: true, encoding: .utf8)
+}
+
+class LifeCycleDelegate: UIResponder, UIApplicationDelegate {
+    var window: UIWindow?
+    func application(_ application: UIApplication, didFinishLaunchingWithOptions options: [UIApplication.LaunchOptionsKey: Any]?) -> Bool {
+        let window = UIWindow(frame: UIScreen.main.bounds)
+        window.rootViewController = UIViewController()
+        self.window = window
+        window.makeKeyAndVisible()
+        return true
+    }
+    func applicationDidEnterBackground(_ application: UIApplication) { note("background") }
+    func applicationWillEnterForeground(_ application: UIApplication) { note("foreground") }
+    func applicationWillTerminate(_ application: UIApplication) { note("terminate") }
+}
+UIApplicationMain(CommandLine.argc, CommandLine.unsafeArgv, nil, NSStringFromClass(LifeCycleDelegate.self))
+""" % {"log": json.dumps(str(log))})
+
+            def command(*arguments, status=0):
+                result = subprocess.run([REPOSITORY / "nashi", *arguments], cwd=package,
+                                        capture_output=True, text=True, timeout=HANG_LIMIT)
+                self.assertEqual(result.returncode, status, result.stderr)
+                return result.stderr
+
+            command("build")
+            command("run")
+            command("tree")
+            command("lifecycle", "background")
+            self.assertEqual(log.read_text(), "background\n")
+            self.assertIn("not in the foreground", command("tap", "10,10", status=1))
+            command("lifecycle", "foreground")
+            self.assertEqual(log.read_text(), "background\nforeground\n")
+            command("tap", "10,10")
+            self.assertIn("memory-warning", command("lifecycle", "memory-warning", status=4))
+            command("lifecycle", "terminate")
+            self.assertEqual(log.read_text(), "background\nforeground\nterminate\n")
+            command("tree", status=1)
+
     def test_running_minimal_app_tap_and_type(self):
         with tempfile.TemporaryDirectory(prefix="nashi-app-input-") as scratch:
             package = self.make_package(scratch)
@@ -1681,7 +1729,7 @@ _ = UIApplicationMain(CommandLine.argc, CommandLine.unsafeArgv, nil, NSStringFro
 
     def test_standalone_launch_logs_match_oracle(self):
         with tempfile.TemporaryDirectory(prefix="nashi-launch-logs-") as scratch:
-            for name in ("LaunchCallApp", "LaunchDelegateApp", "LaunchSceneApp", "LifeCycleApp"):
+            for name in ("LaunchCallApp", "LaunchDelegateApp", "LaunchSceneApp", "LaunchResignApp", "LifeCycleApp"):
                 with self.subTest(app=name):
                     result = subprocess.run(
                         [REPOSITORY / "tools/app-launch-log", REPOSITORY / "Tests" / name,

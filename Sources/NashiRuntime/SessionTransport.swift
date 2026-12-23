@@ -18,6 +18,7 @@ public enum SessionRequest {
     case tap(Double, Double)
     case focus(Double, Double)
     case type(String)
+    case background, foreground, terminate
 }
 
 // Wire format: docs/spec/NashiHost/SessionRequests.md.
@@ -99,6 +100,9 @@ public final class SessionTransport {
         case 5: decoded = .elements
         case 7: decoded = .unobservedTree
         case 8: decoded = .clientTree
+        case 9: decoded = .background
+        case 10: decoded = .foreground
+        case 11: decoded = .terminate
         case 3, 4, 6:
             guard let size = readBytes(client, count: 4) else {
                 sendResponse(client, status: 1, bytes: Array("incomplete input length".utf8))

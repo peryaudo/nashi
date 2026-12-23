@@ -1333,6 +1333,17 @@ def input_point(directory, selector, nth):
     return matches[(nth or 1) - 1]
 
 
+def lifecycle_session(root, args):
+    # Wire format: docs/spec/NashiHost/SessionRequests.md.
+    if args.state == "memory-warning":
+        raise UnimplementedInput("unimplemented API reached: nashi lifecycle memory-warning (memory warning delivery)")
+    request = {"background": 9, "foreground": 10, "terminate": 11}[args.state]
+    if session_request(session_directory(root, args.session), request, "life cycle"):
+        raise ValueError("invalid life cycle response")
+    if args.json or os.environ.get("NASHI_OUTPUT") == "json":
+        print(json.dumps({"ok": True}))
+
+
 def positive_integer(value):
     number = int(value)
     if number <= 0:
@@ -1412,7 +1423,9 @@ def main():
     type_text.add_argument("--into")
     type_text.add_argument("--submit", action="store_true")
     type_text.add_argument("--nth", type=positive_integer)
-    for command in (tree, screenshot, tap, type_text):
+    lifecycle = commands.add_parser("lifecycle", help="move the session's app through its life cycle")
+    lifecycle.add_argument("state", choices=("background", "foreground", "terminate", "memory-warning"))
+    for command in (tree, screenshot, tap, type_text, lifecycle):
         command.add_argument("--session", type=session_id)
     fs = commands.add_parser("fs")
     paths = fs.add_subparsers(dest="operation", required=True)
@@ -1420,7 +1433,7 @@ def main():
     selection = path.add_mutually_exclusive_group()
     selection.add_argument("--session", type=session_id)
     selection.add_argument("--app", type=app_id)
-    for command in (build, install, run, path, tree, screenshot, tap, type_text):
+    for command in (build, install, run, path, tree, screenshot, tap, type_text, lifecycle):
         command.add_argument("--json", action="store_true")
     args = parser.parse_args()
 
@@ -1436,6 +1449,8 @@ def main():
             observe_session(root, args)
         elif args.command in ("tap", "type"):
             input_session(root, args)
+        elif args.command == "lifecycle":
+            lifecycle_session(root, args)
         elif args.command == "fs":
             name = args.app or app_for_session(root, args.session)
             _, container = installed_app(private_directory(root), name)

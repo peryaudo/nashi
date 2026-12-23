@@ -16,8 +16,8 @@ What the area leaves out. The memo is `docs/spec/UIKit/SceneLifecycle.md`.
 - The other reasons for a connection in `UIScene.ConnectionOptions`: user activities, Handoff, shortcut items, notification
   responses, CloudKit shares and the rest. The class has no members here.
 - User activities in the scene's delegate.
-- The background and the end of a scene: `sceneDidEnterBackground(_:)`, `sceneDidDisconnect(_:)` and their notifications,
-  with `applicationWillResignActive(_:)` and the other transitions of an app without scenes.
+- The background and the end of a scene: `sceneDidEnterBackground(_:)`, `sceneDidDisconnect(_:)` and their
+  notifications.
 - Storyboards: `UISceneConfiguration.storyboard` and the window that comes from one.
 
 ## Types transcribed in part
@@ -47,7 +47,7 @@ state when the app opens Settings, are recorded and matched (memo, "Recorded lau
   unqualified custom Objective-C name failed. The configuration tests use module-qualified Swift class names.
 - **The return from an interruption, and other causes of one.** Whether `sceneWillEnterForeground(_:)` comes again, and the
   order of the activation at the end. Kept: the oracle's app-launch request cannot tap a system alert or reopen the app.
-- **Causing an interruption on the target.** An app with scenes cannot: opening
-  `UIApplication.openSettingsURLString` is unimplemented there, and there is no other app, alert or Home button. Only a request inside UIKit, by the host process or a unit
-  test, causes it.
+- **Causing an interruption on the target.** An app causes one by opening
+  `UIApplication.openSettingsURLString`; there is no other app, alert or Home button, and `nashi lifecycle foreground`
+  ends it.
 - **A SwiftUI app's launch.** It takes the same path (memo, C3), without a recording of these states.

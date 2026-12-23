@@ -2318,6 +2318,95 @@ final class UIKitAppLaunchTests: XCTestCase {
         XCTAssertEqual(ran.output, "transitions verified\n")
     }
 
+    // With scenes the application posts its notifications and hears only of its end (D1, D5, D8).
+    func testLifeCycleTransitionsOfAnAppWithScenes() throws {
+        let build = try ModuleBuild.made()
+        var flags = build.flags
+        flags.swiftc_flags += ["-package-name", "NashiUI", "-module-name", "SceneLifeCycle"]
+        let source = """
+            import UIKit
+            import Glibc
+
+            @MainActor enum Trace { static var events: [String] = [] }
+
+            @MainActor func note(_ name: String) {
+                let app = UIApplication.shared
+                Trace.events.append("\\(name) \\(app.applicationState.rawValue) \\(app.connectedScenes.first!.activationState.rawValue)")
+            }
+
+            final class SceneDelegate: UIResponder, UIWindowSceneDelegate {
+                func sceneWillEnterForeground(_ scene: UIScene) { note("sceneForeground") }
+                func sceneDidBecomeActive(_ scene: UIScene) { note("sceneActive") }
+                func sceneWillResignActive(_ scene: UIScene) { note("sceneResign") }
+            }
+
+            @main final class AppDelegate: UIResponder, UIApplicationDelegate {
+                var started = false
+
+                func application(_ app: UIApplication, configurationForConnecting session: UISceneSession,
+                                 options: UIScene.ConnectionOptions) -> UISceneConfiguration {
+                    let configuration = UISceneConfiguration(name: nil, sessionRole: session.role)
+                    configuration.delegateClass = SceneDelegate.self
+                    for name in [UIApplication.willResignActiveNotification, UIApplication.didEnterBackgroundNotification,
+                                 UIApplication.willEnterForegroundNotification, UIApplication.didBecomeActiveNotification,
+                                 UIApplication.willTerminateNotification] {
+                        NotificationCenter.default.addObserver(forName: name, object: nil, queue: nil) { notification in
+                            let posted = notification.name.rawValue
+                            MainActor.assumeIsolated {
+                                note(posted)
+                                if posted == "UIApplicationDidBecomeActiveNotification" && !self.started {
+                                    self.started = true
+                                    RunLoop.main.perform { MainActor.assumeIsolated { self.run() } }
+                                }
+                            }
+                        }
+                    }
+                    return configuration
+                }
+
+                func applicationWillResignActive(_ app: UIApplication) { preconditionFailure("resign") }
+                func applicationDidEnterBackground(_ app: UIApplication) { preconditionFailure("background") }
+                func applicationWillEnterForeground(_ app: UIApplication) { preconditionFailure("foreground") }
+                func applicationDidBecomeActive(_ app: UIApplication) { preconditionFailure("active") }
+                func applicationWillTerminate(_ app: UIApplication) { note("terminate") }
+
+                func run() {
+                    let app = UIApplication.shared
+                    Trace.events = []
+                    app.enterBackground()
+                    app.enterForeground()
+                    app.terminate()
+                    precondition(Trace.events == [
+                        "sceneResign 0 0", "UIApplicationWillResignActiveNotification 0 1",
+                        "UIApplicationDidEnterBackgroundNotification 2 2",
+                        "sceneForeground 2 2", "UIApplicationWillEnterForegroundNotification 2 2",
+                        "sceneActive 1 0", "UIApplicationDidBecomeActiveNotification 0 0",
+                        "terminate 0 0", "UIApplicationWillTerminateNotification 0 0"
+                    ], "\\(Trace.events)")
+                    // Settings leaves an app with scenes resigned; the host brings it back.
+                    Trace.events = []
+                    app.open(URL(string: UIApplication.openSettingsURLString)!, options: [:]) { opened in
+                        precondition(opened)
+                        note("opened")
+                        app.enterForeground()
+                        precondition(Trace.events == [
+                            "sceneResign 0 0", "UIApplicationWillResignActiveNotification 0 1", "opened 1 1",
+                            "sceneActive 1 0", "UIApplicationDidBecomeActiveNotification 0 0"
+                        ], "\\(Trace.events)")
+                        print("scene transitions verified")
+                        exit(0)
+                    }
+                }
+            }
+            """
+        let compiled = try build.compile(source, name: "scene-life-cycle", with: flags, parseAsLibrary: true)
+        XCTAssertTrue(compiled.ended.silentSuccess, compiled.ended.everything)
+        let ran = try execute([compiled.program.path], seconds: hungProgramSeconds)
+        XCTAssertEqual(ran.status, 0, ran.everything)
+        XCTAssertFalse(ran.signalled, ran.everything)
+        XCTAssertEqual(ran.output, "scene transitions verified\n")
+    }
+
     // Retained scroll-view insets must be determined by hierarchy and geometry,
     // independent of whether a client has read the safe-area property.
     func testSafeAreaRetentionDoesNotDependOnReading() throws {

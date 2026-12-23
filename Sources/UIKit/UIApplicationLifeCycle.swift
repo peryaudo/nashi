@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: Apache-2.0
 
-// The transitions of an app without scenes, the background tasks and the URL requests
+// The transitions to the background and back, termination, the background tasks and the URL requests
 // (docs/spec/UIKit/UIApplication.md).
 import Foundation
 internal import NashiRuntime
@@ -45,9 +45,8 @@ final class BackgroundTaskRegistry: @unchecked Sendable {
 }
 
 extension UIApplication {
-    /// Leaves the foreground for the background, for the host process and tests: the target has no Home button.
+    /// Leaves the foreground for the background. The host asks it: the target has no Home button.
     package func enterBackground() {
-        requireSceneless("UIApplication.enterBackground()")
         guard !hasLeft else { return }
         resignForBackground()
         finishEnteringBackground()
@@ -55,6 +54,11 @@ extension UIApplication {
 
     private func resignForBackground() {
         hasLeft = true
+        // An app with scenes hears of it from the scene's delegate, not from its own.
+        if usesScenes {
+            setSceneActive(false)
+            return
+        }
         windowScene?.activationState = .foregroundInactive
         delegate?.applicationWillResignActive?(self)
         NotificationCenter.default.post(name: Self.willResignActiveNotification, object: self)
@@ -65,33 +69,65 @@ extension UIApplication {
     private func finishEnteringBackground() {
         guard hasLeft else { return }
         setState(.background, sceneState: .background)
-        delegate?.applicationDidEnterBackground?(self)
+        if !usesScenes { delegate?.applicationDidEnterBackground?(self) }
         NotificationCenter.default.post(name: Self.didEnterBackgroundNotification, object: self)
         backgroundTasks.isRemainingTimeUnknown = hasLeft
     }
 
-    /// Comes back from `enterBackground()`.
+    /// Comes back to the foreground, from the background or from the page in Settings.
     package func enterForeground() {
-        requireSceneless("UIApplication.enterForeground()")
-        guard hasLeft else { return }
+        guard hasLeft else {
+            // An app with scenes that opened Settings has resigned and gone no further.
+            if isAway { setSceneActive(true) }
+            return
+        }
         hasLeft = false
         backgroundTasks.isRemainingTimeUnknown = false
+        if usesScenes, let scene = connectedScenes.first {
+            scene.delegate?.sceneWillEnterForeground?(scene)
+            NotificationCenter.default.post(name: UIScene.willEnterForegroundNotification, object: scene)
+        }
         NotificationCenter.default.post(name: Self.willEnterForegroundNotification, object: self)
-        delegate?.applicationWillEnterForeground?(self)
+        if !usesScenes { delegate?.applicationWillEnterForeground?(self) }
         guard !hasLeft else { return }
-        setState(.active, sceneState: .foregroundActive)
-        delegate?.applicationDidBecomeActive?(self)
-        NotificationCenter.default.post(name: Self.didBecomeActiveNotification, object: self)
+        if usesScenes {
+            setState(.inactive, sceneState: .foregroundInactive)
+            setSceneActive(true)
+        } else {
+            setState(.active, sceneState: .foregroundActive)
+            delegate?.applicationDidBecomeActive?(self)
+            NotificationCenter.default.post(name: Self.didBecomeActiveNotification, object: self)
+        }
     }
+
+    /// Announces the end of the process; ending it is the caller's part.
+    package func terminate() {
+        delegate?.applicationWillTerminate?(self)
+        NotificationCenter.default.post(name: Self.willTerminateNotification, object: self)
+    }
+
+    /// Whether the app is off the screen, so that no input reaches it.
+    var isAway: Bool {
+        hasLeft || (usesScenes && applicationState == .inactive && !connectedScenes.isEmpty)
+    }
+
+    /// Whether the launch has come far enough for the host to move the app.
+    var hasLaunched: Bool { isAway || applicationState == .active }
 
     /// Opening the app's page in Settings leaves the app: the recorded way out (memo, "Recorded launch").
     func openSettings(universalLinksOnly: Bool, completion: (@MainActor @Sendable (Bool) -> Void)?) {
         let member = "UIApplication.open(_:options:completionHandler:)"
-        // Recorded from an active app without scenes alone, and without the option.
-        if usesScenes || applicationState != .active || universalLinksOnly { nashiUnimplemented(member) }
+        // Recorded from an active app, and without the option.
+        if applicationState != .active || universalLinksOnly { nashiUnimplemented(member) }
         DispatchQueue.main.async {
             MainActor.assumeIsolated {
-                if self.hasLeft { nashiUnimplemented(member) }
+                if self.isAway { nashiUnimplemented(member) }
+                // With scenes the record ends at the resignation: the background waits for the host.
+                if self.usesScenes {
+                    self.setSceneActive(false)
+                    completion?(true)
+                    return
+                }
                 self.resignForBackground()
                 completion?(true)
                 DispatchQueue.main.async { MainActor.assumeIsolated { self.finishEnteringBackground() } }
@@ -99,23 +135,13 @@ extension UIApplication {
         }
     }
 
-    /// Announces the end of the process; ending it is the caller's part.
-    package func terminate() {
-        requireSceneless("UIApplication.terminate()")
-        delegate?.applicationWillTerminate?(self)
-        NotificationCenter.default.post(name: Self.willTerminateNotification, object: self)
-    }
-
-    private func requireSceneless(_ member: String) {
-        // The scene delegate's side of these transitions is not there (docs/known-gaps).
-        if usesScenes { nashiUnimplemented(member) }
-    }
-
     /// Ends the process for a URL whose answer the target does not have.
     nonisolated func requireNobodyHandles(_ url: URL, _ member: String) {
         guard let scheme = url.scheme?.lowercased() else { return }
+        // The schemes Apple documents for its own apps (memo, D19).
+        let system = ["http", "https", "mailto", "tel", "sms", "facetime", "facetime-audio"]
         let types = Bundle.main.object(forInfoDictionaryKey: "CFBundleURLTypes") as? [[String: Any]] ?? []
         let own = types.flatMap { $0["CFBundleURLSchemes"] as? [String] ?? [] }
-        if own.contains(where: { $0.lowercased() == scheme }) { nashiUnimplemented(member) }
+        if (system + own).contains(where: { $0.lowercased() == scheme }) { nashiUnimplemented(member) }
     }
 }
