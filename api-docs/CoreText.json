@@ -5405,6 +5405,494 @@
       "url": "https://developer.apple.com/documentation/swift/hashable/hashvalue",
       "area": "CoreText/FontDescriptors",
       "compileProbe": "CoreText/FontDescriptors/compile_equatable_members"
+    },
+    {
+      "name": "kCTKernAttributeName",
+      "kind": "property",
+      "declaration": "let kCTKernAttributeName: CFString",
+      "availability": {
+        "iOS": "3.2",
+        "iPadOS": "3.2",
+        "macCatalyst": "13.1",
+        "macOS": "10.5",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coretext/kctkernattributename",
+      "area": "CoreText/StringAttributes",
+      "compileProbe": "CoreText/StringAttributes/compile_attribute_names"
+    },
+    {
+      "name": "kCTLigatureAttributeName",
+      "kind": "property",
+      "declaration": "let kCTLigatureAttributeName: CFString",
+      "availability": {
+        "iOS": "3.2",
+        "iPadOS": "3.2",
+        "macCatalyst": "13.1",
+        "macOS": "10.5",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coretext/kctligatureattributename",
+      "area": "CoreText/StringAttributes",
+      "compileProbe": "CoreText/StringAttributes/compile_attribute_names"
+    },
+    {
+      "name": "kCTTrackingAttributeName",
+      "kind": "property",
+      "declaration": "let kCTTrackingAttributeName: CFString",
+      "availability": {
+        "iOS": "10.0",
+        "iPadOS": "10.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.12",
+        "tvOS": "10.0",
+        "visionOS": "1.0",
+        "watchOS": "3.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coretext/kcttrackingattributename",
+      "area": "CoreText/StringAttributes",
+      "compileProbe": "CoreText/StringAttributes/compile_attribute_names"
+    },
+    {
+      "name": "kCTBaselineOffsetAttributeName",
+      "kind": "property",
+      "declaration": "let kCTBaselineOffsetAttributeName: CFString",
+      "availability": {
+        "iOS": "11.0",
+        "iPadOS": "11.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.13",
+        "tvOS": "11.0",
+        "visionOS": "1.0",
+        "watchOS": "4.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coretext/kctbaselineoffsetattributename",
+      "area": "CoreText/StringAttributes",
+      "compileProbe": "CoreText/StringAttributes/compile_attribute_names"
+    },
+    {
+      "name": "kCTSuperscriptAttributeName",
+      "kind": "property",
+      "declaration": "let kCTSuperscriptAttributeName: CFString",
+      "availability": {
+        "iOS": "3.2",
+        "iPadOS": "3.2",
+        "macCatalyst": "13.1",
+        "macOS": "10.5",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coretext/kctsuperscriptattributename",
+      "area": "CoreText/StringAttributes",
+      "compileProbe": "CoreText/StringAttributes/compile_attribute_names"
+    },
+    {
+      "name": "kCTStrokeColorAttributeName",
+      "kind": "property",
+      "declaration": "let kCTStrokeColorAttributeName: CFString",
+      "availability": {
+        "iOS": "3.2",
+        "iPadOS": "3.2",
+        "macCatalyst": "13.1",
+        "macOS": "10.6",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coretext/kctstrokecolorattributename",
+      "area": "CoreText/StringAttributes",
+      "compileProbe": "CoreText/StringAttributes/compile_attribute_names"
+    },
+    {
+      "name": "kCTStrokeWidthAttributeName",
+      "kind": "property",
+      "declaration": "let kCTStrokeWidthAttributeName: CFString",
+      "availability": {
+        "iOS": "3.2",
+        "iPadOS": "3.2",
+        "macCatalyst": "13.1",
+        "macOS": "10.6",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coretext/kctstrokewidthattributename",
+      "area": "CoreText/StringAttributes",
+      "compileProbe": "CoreText/StringAttributes/compile_attribute_names"
+    },
+    {
+      "name": "kCTUnderlineStyleAttributeName",
+      "kind": "property",
+      "declaration": "let kCTUnderlineStyleAttributeName: CFString",
+      "availability": {
+        "iOS": "3.2",
+        "iPadOS": "3.2",
+        "macCatalyst": "13.1",
+        "macOS": "10.5",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coretext/kctunderlinestyleattributename",
+      "area": "CoreText/StringAttributes",
+      "compileProbe": "CoreText/StringAttributes/compile_attribute_names"
+    },
+    {
+      "name": "kCTUnderlineColorAttributeName",
+      "kind": "property",
+      "declaration": "let kCTUnderlineColorAttributeName: CFString",
+      "availability": {
+        "iOS": "3.2",
+        "iPadOS": "3.2",
+        "macCatalyst": "13.1",
+        "macOS": "10.5",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coretext/kctunderlinecolorattributename",
+      "area": "CoreText/StringAttributes",
+      "compileProbe": "CoreText/StringAttributes/compile_attribute_names"
+    },
+    {
+      "name": "CTUnderlineStyle",
+      "kind": "struct",
+      "declaration": "struct CTUnderlineStyle",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coretext/ctunderlinestyle",
+      "area": "CoreText/StringAttributes",
+      "compileProbe": "CoreText/StringAttributes/compile_CTUnderlineStyle",
+      "membersTranscribed": true
+    },
+    {
+      "name": "CTUnderlineStyle:BitwiseCopyable",
+      "kind": "conformance",
+      "declaration": "extension CTUnderlineStyle : BitwiseCopyable",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coretext/ctunderlinestyle",
+      "area": "CoreText/StringAttributes",
+      "compileProbe": "CoreText/StringAttributes/compile_conformances_underline"
+    },
+    {
+      "name": "CTUnderlineStyle:Equatable",
+      "kind": "conformance",
+      "declaration": "extension CTUnderlineStyle : Equatable",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coretext/ctunderlinestyle",
+      "area": "CoreText/StringAttributes",
+      "compileProbe": "CoreText/StringAttributes/compile_conformances_underline"
+    },
+    {
+      "name": "CTUnderlineStyle:ExpressibleByArrayLiteral",
+      "kind": "conformance",
+      "declaration": "extension CTUnderlineStyle : ExpressibleByArrayLiteral",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coretext/ctunderlinestyle",
+      "area": "CoreText/StringAttributes",
+      "compileProbe": "CoreText/StringAttributes/compile_conformances_underline"
+    },
+    {
+      "name": "CTUnderlineStyle:OptionSet",
+      "kind": "conformance",
+      "declaration": "extension CTUnderlineStyle : OptionSet",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coretext/ctunderlinestyle",
+      "area": "CoreText/StringAttributes",
+      "compileProbe": "CoreText/StringAttributes/compile_conformances_underline"
+    },
+    {
+      "name": "CTUnderlineStyle:RawRepresentable",
+      "kind": "conformance",
+      "declaration": "extension CTUnderlineStyle : RawRepresentable",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coretext/ctunderlinestyle",
+      "area": "CoreText/StringAttributes",
+      "compileProbe": "CoreText/StringAttributes/compile_conformances_underline"
+    },
+    {
+      "name": "CTUnderlineStyle:Sendable",
+      "kind": "conformance",
+      "declaration": "extension CTUnderlineStyle : Sendable",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coretext/ctunderlinestyle",
+      "area": "CoreText/StringAttributes",
+      "compileProbe": "CoreText/StringAttributes/compile_conformances_underline"
+    },
+    {
+      "name": "CTUnderlineStyle:SendableMetatype",
+      "kind": "conformance",
+      "declaration": "extension CTUnderlineStyle : SendableMetatype",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coretext/ctunderlinestyle",
+      "area": "CoreText/StringAttributes",
+      "compileProbe": "CoreText/StringAttributes/compile_conformances_underline"
+    },
+    {
+      "name": "CTUnderlineStyle:SetAlgebra",
+      "kind": "conformance",
+      "declaration": "extension CTUnderlineStyle : SetAlgebra",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coretext/ctunderlinestyle",
+      "area": "CoreText/StringAttributes",
+      "compileProbe": "CoreText/StringAttributes/compile_conformances_underline"
+    },
+    {
+      "name": "CTUnderlineStyle.single",
+      "kind": "property",
+      "declaration": "static var single: CTUnderlineStyle { get }",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coretext/ctunderlinestyle/single",
+      "area": "CoreText/StringAttributes",
+      "compileProbe": "CoreText/StringAttributes/compile_CTUnderlineStyle"
+    },
+    {
+      "name": "CTUnderlineStyle.thick",
+      "kind": "property",
+      "declaration": "static var thick: CTUnderlineStyle { get }",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coretext/ctunderlinestyle/thick",
+      "area": "CoreText/StringAttributes",
+      "compileProbe": "CoreText/StringAttributes/compile_CTUnderlineStyle"
+    },
+    {
+      "name": "CTUnderlineStyle.double",
+      "kind": "property",
+      "declaration": "static var double: CTUnderlineStyle { get }",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coretext/ctunderlinestyle/double",
+      "area": "CoreText/StringAttributes",
+      "compileProbe": "CoreText/StringAttributes/compile_CTUnderlineStyle"
+    },
+    {
+      "name": "CTUnderlineStyle.init(rawValue:)",
+      "kind": "init",
+      "declaration": "init(rawValue: Int32)",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coretext/ctunderlinestyle/init(rawvalue:)",
+      "area": "CoreText/StringAttributes",
+      "compileProbe": "CoreText/StringAttributes/compile_CTUnderlineStyle"
+    },
+    {
+      "name": "CTUnderlineStyle.rawValue",
+      "kind": "property",
+      "declaration": "var rawValue: Int32 { get }",
+      "requirementOf": "RawRepresentable",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swift/rawrepresentable/rawvalue-swift.property",
+      "area": "CoreText/StringAttributes",
+      "compileProbe": "CoreText/StringAttributes/compile_CTUnderlineStyle"
+    },
+    {
+      "name": "CTUnderlineStyle.init()",
+      "kind": "init",
+      "declaration": "init()",
+      "requirementOf": "SetAlgebra",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swift/setalgebra/init()",
+      "area": "CoreText/StringAttributes",
+      "compileProbe": "CoreText/StringAttributes/compile_CTUnderlineStyle"
+    },
+    {
+      "name": "CTUnderlineStyleModifiers",
+      "kind": "struct",
+      "declaration": "struct CTUnderlineStyleModifiers",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coretext/ctunderlinestylemodifiers",
+      "area": "CoreText/StringAttributes",
+      "compileProbe": "CoreText/StringAttributes/compile_CTUnderlineStyleModifiers",
+      "membersTranscribed": true
+    },
+    {
+      "name": "CTUnderlineStyleModifiers:BitwiseCopyable",
+      "kind": "conformance",
+      "declaration": "extension CTUnderlineStyleModifiers : BitwiseCopyable",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coretext/ctunderlinestylemodifiers",
+      "area": "CoreText/StringAttributes",
+      "compileProbe": "CoreText/StringAttributes/compile_conformances_underline"
+    },
+    {
+      "name": "CTUnderlineStyleModifiers:Equatable",
+      "kind": "conformance",
+      "declaration": "extension CTUnderlineStyleModifiers : Equatable",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coretext/ctunderlinestylemodifiers",
+      "area": "CoreText/StringAttributes",
+      "compileProbe": "CoreText/StringAttributes/compile_conformances_underline"
+    },
+    {
+      "name": "CTUnderlineStyleModifiers:ExpressibleByArrayLiteral",
+      "kind": "conformance",
+      "declaration": "extension CTUnderlineStyleModifiers : ExpressibleByArrayLiteral",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coretext/ctunderlinestylemodifiers",
+      "area": "CoreText/StringAttributes",
+      "compileProbe": "CoreText/StringAttributes/compile_conformances_underline"
+    },
+    {
+      "name": "CTUnderlineStyleModifiers:OptionSet",
+      "kind": "conformance",
+      "declaration": "extension CTUnderlineStyleModifiers : OptionSet",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coretext/ctunderlinestylemodifiers",
+      "area": "CoreText/StringAttributes",
+      "compileProbe": "CoreText/StringAttributes/compile_conformances_underline"
+    },
+    {
+      "name": "CTUnderlineStyleModifiers:RawRepresentable",
+      "kind": "conformance",
+      "declaration": "extension CTUnderlineStyleModifiers : RawRepresentable",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coretext/ctunderlinestylemodifiers",
+      "area": "CoreText/StringAttributes",
+      "compileProbe": "CoreText/StringAttributes/compile_conformances_underline"
+    },
+    {
+      "name": "CTUnderlineStyleModifiers:Sendable",
+      "kind": "conformance",
+      "declaration": "extension CTUnderlineStyleModifiers : Sendable",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coretext/ctunderlinestylemodifiers",
+      "area": "CoreText/StringAttributes",
+      "compileProbe": "CoreText/StringAttributes/compile_conformances_underline"
+    },
+    {
+      "name": "CTUnderlineStyleModifiers:SendableMetatype",
+      "kind": "conformance",
+      "declaration": "extension CTUnderlineStyleModifiers : SendableMetatype",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coretext/ctunderlinestylemodifiers",
+      "area": "CoreText/StringAttributes",
+      "compileProbe": "CoreText/StringAttributes/compile_conformances_underline"
+    },
+    {
+      "name": "CTUnderlineStyleModifiers:SetAlgebra",
+      "kind": "conformance",
+      "declaration": "extension CTUnderlineStyleModifiers : SetAlgebra",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coretext/ctunderlinestylemodifiers",
+      "area": "CoreText/StringAttributes",
+      "compileProbe": "CoreText/StringAttributes/compile_conformances_underline"
+    },
+    {
+      "name": "CTUnderlineStyleModifiers.patternSolid",
+      "kind": "property",
+      "declaration": "static var patternSolid: CTUnderlineStyleModifiers { get }",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coretext/ctunderlinestylemodifiers/patternsolid",
+      "area": "CoreText/StringAttributes",
+      "compileProbe": "CoreText/StringAttributes/compile_CTUnderlineStyleModifiers"
+    },
+    {
+      "name": "CTUnderlineStyleModifiers.patternDot",
+      "kind": "property",
+      "declaration": "static var patternDot: CTUnderlineStyleModifiers { get }",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coretext/ctunderlinestylemodifiers/patterndot",
+      "area": "CoreText/StringAttributes",
+      "compileProbe": "CoreText/StringAttributes/compile_CTUnderlineStyleModifiers"
+    },
+    {
+      "name": "CTUnderlineStyleModifiers.patternDash",
+      "kind": "property",
+      "declaration": "static var patternDash: CTUnderlineStyleModifiers { get }",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coretext/ctunderlinestylemodifiers/patterndash",
+      "area": "CoreText/StringAttributes",
+      "compileProbe": "CoreText/StringAttributes/compile_CTUnderlineStyleModifiers"
+    },
+    {
+      "name": "CTUnderlineStyleModifiers.patternDashDot",
+      "kind": "property",
+      "declaration": "static var patternDashDot: CTUnderlineStyleModifiers { get }",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coretext/ctunderlinestylemodifiers/patterndashdot",
+      "area": "CoreText/StringAttributes",
+      "compileProbe": "CoreText/StringAttributes/compile_CTUnderlineStyleModifiers"
+    },
+    {
+      "name": "CTUnderlineStyleModifiers.patternDashDotDot",
+      "kind": "property",
+      "declaration": "static var patternDashDotDot: CTUnderlineStyleModifiers { get }",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coretext/ctunderlinestylemodifiers/patterndashdotdot",
+      "area": "CoreText/StringAttributes",
+      "compileProbe": "CoreText/StringAttributes/compile_CTUnderlineStyleModifiers"
+    },
+    {
+      "name": "CTUnderlineStyleModifiers.init(rawValue:)",
+      "kind": "init",
+      "declaration": "init(rawValue: Int32)",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coretext/ctunderlinestylemodifiers/init(rawvalue:)",
+      "area": "CoreText/StringAttributes",
+      "compileProbe": "CoreText/StringAttributes/compile_CTUnderlineStyleModifiers"
+    },
+    {
+      "name": "CTUnderlineStyleModifiers.rawValue",
+      "kind": "property",
+      "declaration": "var rawValue: Int32 { get }",
+      "requirementOf": "RawRepresentable",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swift/rawrepresentable/rawvalue-swift.property",
+      "area": "CoreText/StringAttributes",
+      "compileProbe": "CoreText/StringAttributes/compile_CTUnderlineStyleModifiers"
+    },
+    {
+      "name": "CTUnderlineStyleModifiers.init()",
+      "kind": "init",
+      "declaration": "init()",
+      "requirementOf": "SetAlgebra",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swift/setalgebra/init()",
+      "area": "CoreText/StringAttributes",
+      "compileProbe": "CoreText/StringAttributes/compile_CTUnderlineStyleModifiers"
     }
   ]
 }
