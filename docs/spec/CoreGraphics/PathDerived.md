@@ -2,7 +2,7 @@
 # CoreGraphics/PathDerived
 
 Spec memo for the paths `CGPath` derives from a path: the transformed, stroked and dashed copies,
-and the operations added in iOS 16 (PROMPT.md §7.6). The target implements the copies, flattening and components (see "Implemented rules").
+and the operations added in iOS 16 (PROMPT.md §7.6). The target implements all thirteen (see "Implemented rules"; differences in the known gaps).
 "Documented behavior" is an own-words summary of the cited pages. "Candidate rules" is Nashi's own
 derivation, evaluated against the public oracle recordings below.
 
@@ -597,9 +597,22 @@ Read from the goldens named above; where they stop, the choice is Nashi's and is
   power of two with n² · |threshold| ≥ d(d−1)/8 · M, M the longest second difference of the
   control points. A NaN or infinite threshold gives n = 1, zero gives n = 2^17
   (`flatten_threshold_zero`). A recognized rectangle stays one, without the builder's equality.
-- Components (U55–U57): contours that bound a filled region, outlines with positive area starting
-  at the rightmost, then highest vertex, holes reversed from the leftmost, then lowest; collinear
-  lines joined; deeper outlines first, then higher, then further left.
+- Set operations (U29–U47): Clipper2 (ADR-0289) on each curve cut at equal parameter steps into
+  chords within a millionth of the operands' size. Vertices carry tags naming their chords, and a
+  run of edges on one curve becomes that part of the curve; where two curves cross, the point is
+  refined on both. Open subpaths are closed, contours with non-finite points left out (U42, U47).
+  Quadratics come out as cubics (U34), collinear lines as one. The line back to a contour's start is
+  left to the close. A convex polygon starts at its rightmost, then highest vertex, a hole at its
+  leftmost, then lowest; other contours start where Clipper2 starts them. A rectangle in an answer
+  satisfies `isRect`. `intersects` is true where the intersection is not empty (U61).
+- Line operations (U48–U54): the parts of each segment inside the normalized mask, by Clipper2,
+  in the receiver's order; `lineSubtracting` keeps the rest, and a part along a straight side of the
+  mask is outside. A closed subpath left whole stays closed, a cut one goes on through its start.
+  A mask without area gives an empty path for both. `contains` does not count the lines of the open
+  subpaths of such a result (`clip_lineIntersection_cross`), and the result is unequal to a built
+  path with the same elements (`clip_lineIntersection_inside`).
+- Components (U55–U57): the contours of the normalized path, each outline with its holes; deeper
+  outlines first, then higher, then further left.
 
 ## Ended the process
 
@@ -625,11 +638,15 @@ stands for its input only.
   with a pattern of infinite length, and a segment whose length overflows.
 - The most chords for a positive threshold: the target stops at 2^17 per curve, as for zero.
 - `copy(using:)` with an infinite transform: only NaN is recorded to give nil.
-- Components: the start vertex of an outline that is not a rectangle or triangle, the order of
-  several holes and of components beyond the arrangements of U55–U57, and contours that touch a
-  side at one point. A contour that passes one vertex twice, or two that cross at a vertex, trap as
-  contours that need normalizing. So do coordinates that are not finite or beyond 1e100, and a
-  contour narrower or lower than 1e-100 but not flat, where areas cannot be computed.
+- The start vertex and order of contours in an answer that the operation cut or merged, and whether
+  contours that touch at a vertex are one: element lists of further crossing, merged and touching
+  polygons would settle it.
+- Set operations on curves that nearly touch or nearly coincide: boxes, counts and containment of a
+  circle with itself turned by 1e-9 and 1e-3, and with a circle tangent to it.
+- Components: the order of several holes and of components beyond the arrangements of U55–U57, and
+  contours that touch a side at one point.
+- `contains` on the lines of open subpaths of an area operation's operand or of a `lineSubtracting`
+  result with several pieces.
 - Infinite dash phase on a 100-point line with lengths [30,10]: the oracle timed out,
   so the probe was discarded. No numerical result is recorded.
 - The exact continuous maximum deviation of each original Bézier from the

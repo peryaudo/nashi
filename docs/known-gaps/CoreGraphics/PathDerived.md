@@ -3,25 +3,69 @@
 
 - 2026-12-19 (spec) The C functions that derive a path (`CGPathCreateCopyByStrokingPath`, `CGPathCreateCopyByDashingPath`, `CGPathCreateCopyByUnioningPath`, `CGPathIntersectsPath` and the others cited in `docs/spec/CoreGraphics/PathDerived.md`, "Sources") have no `api-docs` entry: their pages show an Objective-C declaration only, and the thirteen members of `CGPath` cover what they do.
 
-- 2026-12-21 (target build) `make conform FILTER=CoreGraphics/PathDerived` judges the area on the
-  target: public 133/344 PASS, 7 FAIL, 204 TRAP. Every probe not passing is named below.
+- 2026-12-22 (set operations) `make conform FILTER=CoreGraphics/PathDerived` judges the area on the
+  target: public 304/344 PASS. The 40 that do not pass are named below.
 
-## Waiting for the set operations
+## Set operations
 
-These members are declared with `nashiUnimplemented`, and so are the components of contours that
-cross, overlap or share a side, which need normalizing. The ways to get them are compared in
-`docs/spec/CoreGraphics/path-sets-trial.md`, which also found that the line members' goldens need
-`CGPath.contains(_:using:)` to answer false for a point on an open line, where the target answers true.
+The set operations, the line operations, `intersects` and `componentsSeparated` work by Clipper2 on
+curves flattened to a millionth of the operands' size. Every probe of theirs that differs is listed
+here with what the oracle records and what the target gives. Paths are written as move, line, curve
+and close.
 
-- `CGPath.componentsSeparated(using:)`: `components_crossing`, `components_overlap`, `components_side`.
-- `CGPath.intersection(_:using:)`: `compile_CGPath_intersection_using`, `set_intersection_circles`, `set_intersection_clockwise`, `set_intersection_contained`, `set_intersection_corner`, `set_intersection_disjoint`, `set_intersection_empty_left`, `set_intersection_empty_right`, `set_intersection_equal`, `set_intersection_half_plane`, `set_intersection_inside`, `set_intersection_line`, `set_intersection_move`, `set_intersection_nested_evenOdd`, `set_intersection_nested_reverse_evenOdd`, `set_intersection_nested_reverse_winding`, `set_intersection_nested_winding`, `set_intersection_open`, `set_intersection_overlap`, `set_intersection_partial_side`, `set_intersection_reverse`, `set_intersection_same_object`, `set_intersection_scale_large`, `set_intersection_scale_small`, `set_intersection_side`.
-- `CGPath.intersects(_:using:)`: `compile_CGPath_intersects_using`, `meeting_across`, `meeting_both_empty`, `meeting_box_overlap`, `meeting_contained`, `meeting_corner`, `meeting_crossing_lines`, `meeting_disjoint`, `meeting_empty`, `meeting_equal`, `meeting_hole_evenOdd`, `meeting_hole_winding`, `meeting_inside_line`, `meeting_move`, `meeting_overlap`, `meeting_side`, `meeting_tolerance_micro`, `meeting_tolerance_milli`, `meeting_tolerance_nano`.
-- `CGPath.lineIntersection(_:using:)`: `clip_lineIntersection_circle`, `clip_lineIntersection_closed`, `clip_lineIntersection_closed_inside`, `clip_lineIntersection_closed_outside`, `clip_lineIntersection_corner`, `clip_lineIntersection_cross`, `clip_lineIntersection_empty_left`, `clip_lineIntersection_empty_right`, `clip_lineIntersection_extended_side`, `clip_lineIntersection_inside`, `clip_lineIntersection_mask_circle`, `clip_lineIntersection_mask_line`, `clip_lineIntersection_move`, `clip_lineIntersection_nested_evenOdd`, `clip_lineIntersection_nested_winding`, `clip_lineIntersection_outside`, `clip_lineIntersection_quadratic`, `clip_lineIntersection_repeat`, `clip_lineIntersection_reverse`, `clip_lineIntersection_self_crossing`, `clip_lineIntersection_side`, `compile_CGPath_lineIntersection_using`.
-- `CGPath.lineSubtracting(_:using:)`: `clip_lineSubtracting_circle`, `clip_lineSubtracting_closed`, `clip_lineSubtracting_closed_inside`, `clip_lineSubtracting_closed_outside`, `clip_lineSubtracting_corner`, `clip_lineSubtracting_cross`, `clip_lineSubtracting_empty_left`, `clip_lineSubtracting_empty_right`, `clip_lineSubtracting_extended_side`, `clip_lineSubtracting_inside`, `clip_lineSubtracting_mask_circle`, `clip_lineSubtracting_mask_line`, `clip_lineSubtracting_move`, `clip_lineSubtracting_nested_evenOdd`, `clip_lineSubtracting_nested_winding`, `clip_lineSubtracting_outside`, `clip_lineSubtracting_quadratic`, `clip_lineSubtracting_repeat`, `clip_lineSubtracting_reverse`, `clip_lineSubtracting_self_crossing`, `clip_lineSubtracting_side`, `compile_CGPath_lineSubtracting_using`.
-- `CGPath.normalized(using:)`: `compile_CGPath_normalized_using`, `normalize_clockwise`, `normalize_crossing`, `normalize_curve_circle`, `normalize_curve_crossing_cubic`, `normalize_curve_quadratic`, `normalize_degenerate_empty`, `normalize_degenerate_line`, `normalize_degenerate_move`, `normalize_degenerate_reversal`, `normalize_degenerate_zero_width`, `normalize_equal_evenOdd`, `normalize_equal_winding`, `normalize_extra`, `normalize_nested_opposite_evenOdd`, `normalize_nested_opposite_winding`, `normalize_nested_same_evenOdd`, `normalize_nested_same_winding`, `normalize_open`, `normalize_overlap_evenOdd`, `normalize_overlap_winding`, `normalize_rect`, `normalize_stability_crossing`, `normalize_stability_star`, `normalize_star_evenOdd`, `normalize_star_winding`.
-- `CGPath.subtracting(_:using:)`: `compile_CGPath_subtracting_using`, `set_subtracting_circles`, `set_subtracting_clockwise`, `set_subtracting_contained`, `set_subtracting_corner`, `set_subtracting_disjoint`, `set_subtracting_empty_left`, `set_subtracting_empty_right`, `set_subtracting_equal`, `set_subtracting_half_plane`, `set_subtracting_inside`, `set_subtracting_line`, `set_subtracting_move`, `set_subtracting_nested_evenOdd`, `set_subtracting_nested_reverse_evenOdd`, `set_subtracting_nested_reverse_winding`, `set_subtracting_nested_winding`, `set_subtracting_open`, `set_subtracting_overlap`, `set_subtracting_partial_side`, `set_subtracting_reverse`, `set_subtracting_same_object`, `set_subtracting_scale_large`, `set_subtracting_scale_small`, `set_subtracting_side`, `set_subtracting_sliver_micro`, `set_subtracting_sliver_milli`, `set_subtracting_sliver_nano`, `set_subtracting_sliver_tenth`.
-- `CGPath.symmetricDifference(_:using:)`: `compile_CGPath_symmetricDifference_using`, `set_symmetricDifference_circles`, `set_symmetricDifference_clockwise`, `set_symmetricDifference_contained`, `set_symmetricDifference_corner`, `set_symmetricDifference_disjoint`, `set_symmetricDifference_empty_left`, `set_symmetricDifference_empty_right`, `set_symmetricDifference_equal`, `set_symmetricDifference_half_plane`, `set_symmetricDifference_inside`, `set_symmetricDifference_line`, `set_symmetricDifference_move`, `set_symmetricDifference_nested_evenOdd`, `set_symmetricDifference_nested_reverse_evenOdd`, `set_symmetricDifference_nested_reverse_winding`, `set_symmetricDifference_nested_winding`, `set_symmetricDifference_open`, `set_symmetricDifference_overlap`, `set_symmetricDifference_partial_side`, `set_symmetricDifference_reverse`, `set_symmetricDifference_same_object`, `set_symmetricDifference_scale_large`, `set_symmetricDifference_scale_small`, `set_symmetricDifference_side`.
-- `CGPath.union(_:using:)`: `compile_CGPath_union_using`, `independence_union`, `set_union_circles`, `set_union_clockwise`, `set_union_contained`, `set_union_corner`, `set_union_disjoint`, `set_union_empty_left`, `set_union_empty_right`, `set_union_equal`, `set_union_half_plane`, `set_union_infinite`, `set_union_inside`, `set_union_line`, `set_union_move`, `set_union_nan`, `set_union_nested_evenOdd`, `set_union_nested_reverse_evenOdd`, `set_union_nested_reverse_winding`, `set_union_nested_winding`, `set_union_null`, `set_union_open`, `set_union_overlap`, `set_union_partial_side`, `set_union_reverse`, `set_union_same_object`, `set_union_scale_large`, `set_union_scale_small`, `set_union_side`, `set_union_sliver_micro`, `set_union_sliver_milli`, `set_union_sliver_nano`, `set_union_sliver_tenth`.
+Start vertex and order. The region and the elements agree; where a contour starts, or which contour
+comes first, does not. Apple's rule is not determined: convex polygons start at their rightmost,
+then highest vertex on the target, which the goldens of rectangles that meet nothing show, but
+merged rectangles start elsewhere in them.
+
+- `set_union_side`, `set_symmetricDifference_side`, `components_side`: oracle starts `M(0 0) L(200 0)`,
+  target `M(200 100) L(0 100)`.
+- `set_union_sliver_milli`, `set_union_sliver_tenth`: oracle starts `M(0 0)`, target at the upper
+  right corner.
+- `set_union_partial_side`, `set_symmetricDifference_partial_side`: oracle starts `M(0 100) L(0 0)`,
+  target `M(100 25) L(200 25)`.
+- `set_symmetricDifference_clockwise`: first contour, oracle from (150, 150), target from (150, 50).
+- `normalize_crossing`, `normalize_stability_crossing`, `components_crossing`: oracle gives the right
+  triangle first, target the left one.
+
+Points and contours. Regions agree.
+
+- `set_union_sliver_nano`, `set_union_sliver_micro`: the oracle keeps a fifth point on the left side
+  (`L(0 100) L(0 100)`, `L(1e-06 100) L(0 100)`), target four.
+- `set_intersection_nested_winding`, `set_intersection_nested_reverse_winding`,
+  `set_subtracting_nested_winding`: the oracle keeps the point (75, 40) inside a straight side,
+  target one line.
+- `set_symmetricDifference_nested_winding`, `..._nested_evenOdd`, `..._nested_reverse_winding`,
+  `..._nested_reverse_evenOdd`, `set_symmetricDifference_half_plane`, `normalize_star_evenOdd`,
+  `normalize_curve_crossing_cubic`: the oracle runs contours that touch at a vertex as one (one or
+  two subpaths), target as separate ones (two to five). For the crossing cubic the oracle records one
+  subpath of 1 line and 3 cubics with box height 74.981963, target two subpaths of 3 cubics and
+  height 75.
+- `set_intersection_half_plane`, `normalize_curve_quadratic`: the oracle has a line element the
+  target leaves to the close (counts 1 line, target 0).
+
+Values.
+
+- `set_intersection_circles`: oracle box (0, -86.512562, 100, 173.025124), target
+  (0, -86.62178, 100, 173.243561), where the two circles of cubics cross. Apple's curves here are
+  coarser.
+- `set_subtracting_sliver_nano`: the oracle's sliver is 9.4991229e-8 wide (`widthBits`
+  `3e797fbf60000000`), the target's 1e-9 (`3e112e0be826d695`), the displacement of the operands.
+- `normalize_equal_winding`: oracle `isRect` false for the union of two equal rectangles, target true.
+- `clip_lineSubtracting_repeat`: oracle `M(-50 50) L(0 50) M(100 50) L(100 50) M(0 50) L(-50 50)`,
+  target has `M(100 50) L(150 50) L(100 50)` for the middle piece.
+- `clip_lineSubtracting_corner`: oracle `equalsFirst` true for a line that only touches the mask's
+  corner, target false, as for every other line the mask leaves whole.
+- `clip_lineSubtracting_reverse`: oracle contains (25, 50) and (75, 50), which lie on neither piece;
+  target does not.
+- `clip_lineIntersection_self_crossing`: oracle contains (25, 50), target does not.
+- `clip_lineSubtracting_self_crossing`: oracle contains (25, 50), target does not. Which open
+  subpaths Apple closes is not settled, as under `pattern_closed`.
+
+Nearly touching curves. Operands whose curves nearly run along one another, such as a circle and the
+same circle turned by 1e-9, give a region right within the flattening tolerance, but as thousands of
+short elements. Slivers between curves thinner than that tolerance may be lost or kept. No probe
+records such inputs.
 
 ## Values that differ
 

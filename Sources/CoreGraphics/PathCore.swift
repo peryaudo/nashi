@@ -236,13 +236,14 @@ struct PathCore {
     // query closes only the last one, and counts a segment's upper end in y
     // instead of its lower one, which shows where a subpath stays open.
     func contains(_ point: CGPoint, rule: FillRule, includingBoundary: Bool = false,
-                  asPathQuery: Bool = false) -> Bool {
+                  includingOpenLines: Bool = true, asPathQuery: Bool = false) -> Bool {
         guard point.x.isFinite && point.y.isFinite else { return false }
         var winding = 0
         let subpaths = subpaths
         for (index, subpath) in subpaths.enumerated() {
+            let onLines = includingBoundary && (includingOpenLines || subpath.closed)
             for curve in subpath.curves {
-                if includingBoundary && curve.onBoundary(point) { return true }
+                if onLines && curve.onBoundary(point) { return true }
                 winding += curve.crossings(at: point, countingUpperEnd: asPathQuery)
             }
             // A lone move keeps its degenerate edge, and so contains itself.
@@ -250,7 +251,7 @@ struct PathCore {
                 continue
             }
             let closing = Bezier(points: [subpath.end, subpath.start])
-            if includingBoundary && closing.onBoundary(point) { return true }
+            if onLines && closing.onBoundary(point) { return true }
             winding += closing.crossings(at: point, countingUpperEnd: asPathQuery)
         }
         return rule == .evenOdd ? winding % 2 != 0 : winding != 0

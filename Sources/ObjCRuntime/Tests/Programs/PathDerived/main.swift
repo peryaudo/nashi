@@ -31,22 +31,6 @@ if CommandLine.arguments.count > 1 {
         long.move(to: CGPoint(x: -1e308, y: 0))
         long.addLine(to: CGPoint(x: 1e308, y: 0))
         _ = long.copy(dashingWithPhase: 0, lengths: [30, 10])
-    case "twice-through-vertex":
-        _ = polygon([(0, 0), (50, 50), (100, 100), (100, 0), (50, 50), (0, 100)]).componentsSeparated()
-    case "crossing-at-vertex":
-        let first = polygon([(0, 0), (50, 50), (100, 100), (100, 0)])
-        _ = polygon([(100, 25), (50, 50), (0, 75), (0, 25)], into: first).componentsSeparated()
-    case "huge-square":
-        _ = polygon([(-1e308, -1e308), (1e308, -1e308), (1e308, 1e308), (-1e308, 1e308)]).componentsSeparated()
-    case "huge-crossing", "tiny-crossing":
-        let s: CGFloat = CommandLine.arguments[1] == "huge-crossing" ? 1e200 : 1e-200
-        let first = polygon([(0, 0), (2 * s, 0), (2 * s, 2 * s), (0, 2 * s)])
-        _ = polygon([(s, s), (3 * s, s), (3 * s, 3 * s), (s, 3 * s)], into: first).componentsSeparated()
-    case "nan-control":
-        let curve = polygon([(0, 0), (100, 0), (100, 100)])
-        curve.move(to: CGPoint(x: 200, y: 0))
-        curve.addQuadCurve(to: CGPoint(x: 300, y: 0), control: CGPoint(x: CGFloat.nan, y: 50))
-        _ = curve.componentsSeparated()
     default:
         break
     }
@@ -63,6 +47,35 @@ check(polygon([(100, 100), (150, 100), (150, 150), (100, 150)], into: corner).co
 let small = polygon([(0, 0), (2e-90, 0), (2e-90, 2e-90), (0, 2e-90)])
 check(polygon([(3e-90, 0), (4e-90, 0), (4e-90, 1e-90), (3e-90, 1e-90)], into: small).componentsSeparated().count == 2,
       "small disjoint squares")
+
+// Contours that meet, and ones whose areas would overflow or vanish as they are
+// given, are normalized before they are separated (PathDerived memo U57).
+check(polygon([(0, 0), (50, 50), (100, 100), (100, 0), (50, 50), (0, 100)]).componentsSeparated().count == 2,
+      "twice through a vertex")
+let through = polygon([(0, 0), (50, 50), (100, 100), (100, 0)])
+// The two run in opposite directions, so where they overlap is not filled.
+check(polygon([(100, 25), (50, 50), (0, 75), (0, 25)], into: through).componentsSeparated().count == 2,
+      "crossing at a vertex")
+let huge = polygon([(-1e308, -1e308), (1e308, -1e308), (1e308, 1e308), (-1e308, 1e308)]).componentsSeparated()
+var corners: Set<[CGFloat]> = []
+huge.first?.applyWithBlock { pointer in
+    if pointer.pointee.type != .closeSubpath {
+        corners.insert([pointer.pointee.points[0].x, pointer.pointee.points[0].y])
+    }
+}
+check(huge.count == 1 && corners == [[-1e308, -1e308], [1e308, -1e308], [1e308, 1e308], [-1e308, 1e308]],
+      "huge square")
+for s: CGFloat in [1e200, 1e-200] {
+    let first = polygon([(0, 0), (2 * s, 0), (2 * s, 2 * s), (0, 2 * s)])
+    let parts = polygon([(s, s), (3 * s, s), (3 * s, 3 * s), (s, 3 * s)], into: first).componentsSeparated()
+    check(parts.count == 1 && abs(parts[0].boundingBoxOfPath.width / s - 3) < 1e-9, "crossing squares of side \(s)")
+}
+let nan = polygon([(0, 0), (100, 0), (100, 100)])
+nan.move(to: CGPoint(x: 200, y: 0))
+nan.addQuadCurve(to: CGPoint(x: 300, y: 0), control: CGPoint(x: CGFloat.nan, y: 50))
+let finite = nan.componentsSeparated()
+check(finite.count == 1 && finite[0].boundingBoxOfPath == CGRect(x: 0, y: 0, width: 100, height: 100),
+      "a contour with a NaN is left out")
 
 // Every dash of no length is 2^-16 long (PathDerived memo U22).
 var points: [CGPoint] = []

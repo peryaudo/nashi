@@ -1043,6 +1043,9 @@ public class CGPath: Hashable {
     // A stroked or dashed copy is not empty even without elements, and is
     // unequal to a built path with the same ones (PathDerived U12, U21, U26).
     var isStroked = false
+    // A line cut by a mask is unequal to a built path with the same elements,
+    // and the lines of its open subpaths are not inside it (PathDerived U48–U52).
+    var isClippedLine = false
     fileprivate var unboundedRectangles: [UnboundedRectangle] = []
     fileprivate var boundPoints: [CGPoint] = []
     var rectangleDescriptor: (bounds: CGRect, positiveOrientation: Bool)?
@@ -1073,6 +1076,7 @@ public class CGPath: Hashable {
     }
     fileprivate func invalidateShape() {
         isStroked = false
+        isClippedLine = false
         rectangleDescriptor = nil
         exactShapeBounds = nil
         shapeControlBounds = nil
@@ -1246,10 +1250,12 @@ public class CGPath: Hashable {
     public func contains(_ point: CGPoint, using rule: CGPathFillRule = .winding,
                          transform: CGAffineTransform = .identity) -> Bool {
         core.finiteContours.contains(point.applying(transform), rule: rule == .winding ? .winding : .evenOdd,
-                                     includingBoundary: true, asPathQuery: true)
+                                     includingBoundary: true, includingOpenLines: !isClippedLine,
+                                     asPathQuery: true)
     }
     func transfer(to result: CGPath, transform: CGAffineTransform?) {
         result.isStroked = isStroked
+        result.isClippedLine = isClippedLine
         result.core = transform.map { core.applying($0) } ?? core
         result.boundPoints = transform.map { t in boundPoints.map { $0.applying(t) } } ?? boundPoints
         result.unboundedRectangles = transform.map { t in unboundedRectangles.map { $0.applying(t) } } ?? unboundedRectangles
@@ -1292,7 +1298,7 @@ public class CGPath: Hashable {
     }
     public static func == (lhs: CGPath, rhs: CGPath) -> Bool {
         if lhs === rhs { return true }
-        guard lhs.isStroked == rhs.isStroked else { return false }
+        guard lhs.isStroked == rhs.isStroked, lhs.isClippedLine == rhs.isClippedLine else { return false }
         guard lhs.core.elements == rhs.core.elements else { return false }
         if lhs.rectangleStarts == rhs.rectangleStarts && lhs.recognizedRect == rhs.recognizedRect {
             return true

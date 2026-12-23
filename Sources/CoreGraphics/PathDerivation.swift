@@ -44,46 +44,58 @@ extension CGPath {
     }
 
     public func componentsSeparated(using rule: CGPathFillRule = .winding) -> [CGPath] {
-        guard let components = core.separatedComponents(rule: rule) else {
-            nashiUnimplemented("CGPath.componentsSeparated(using:)")
-        }
-        return components.map { component in
-            let result = CGPath()
-            result.core = component
-            return result
-        }
+        PathSets(self).components(of: core, rule: rule).map(Self.derived)
     }
 
     public func normalized(using rule: CGPathFillRule = .winding) -> CGPath {
-        nashiUnimplemented("CGPath.normalized(using:)")
+        combined(.union, with: CGPath(), rule: rule)
     }
 
     public func union(_ other: CGPath, using rule: CGPathFillRule = .winding) -> CGPath {
-        nashiUnimplemented("CGPath.union(_:using:)")
+        combined(.union, with: other, rule: rule)
     }
 
     public func intersection(_ other: CGPath, using rule: CGPathFillRule = .winding) -> CGPath {
-        nashiUnimplemented("CGPath.intersection(_:using:)")
+        combined(.intersection, with: other, rule: rule)
     }
 
     public func subtracting(_ other: CGPath, using rule: CGPathFillRule = .winding) -> CGPath {
-        nashiUnimplemented("CGPath.subtracting(_:using:)")
+        combined(.difference, with: other, rule: rule)
     }
 
     public func symmetricDifference(_ other: CGPath, using rule: CGPathFillRule = .winding) -> CGPath {
-        nashiUnimplemented("CGPath.symmetricDifference(_:using:)")
+        combined(.symmetricDifference, with: other, rule: rule)
     }
 
     public func lineIntersection(_ other: CGPath, using rule: CGPathFillRule = .winding) -> CGPath {
-        nashiUnimplemented("CGPath.lineIntersection(_:using:)")
+        clipped(by: other, keepingInside: true, rule: rule)
     }
 
     public func lineSubtracting(_ other: CGPath, using rule: CGPathFillRule = .winding) -> CGPath {
-        nashiUnimplemented("CGPath.lineSubtracting(_:using:)")
+        clipped(by: other, keepingInside: false, rule: rule)
     }
 
     public func intersects(_ other: CGPath, using rule: CGPathFillRule = .winding) -> Bool {
-        nashiUnimplemented("CGPath.intersects(_:using:)")
+        !intersection(other, using: rule).isEmpty
+    }
+
+    private func combined(_ operation: PathSets.Operation, with other: CGPath, rule: CGPathFillRule) -> CGPath {
+        Self.derived(PathSets(self, other).combined(operation, core, other.core, rule: rule))
+    }
+
+    private func clipped(by other: CGPath, keepingInside: Bool, rule: CGPathFillRule) -> CGPath {
+        let result = Self.derived(PathSets(self, other).clippedLines(of: core, by: other.core,
+                                                                    keepingInside: keepingInside, rule: rule))
+        result.isClippedLine = !result.isEmpty
+        return result
+    }
+
+    private static func derived(_ core: PathCore) -> CGPath {
+        let result = CGPath()
+        result.core = core
+        // An answer that is a rectangle counts as one (PathDerived U29).
+        if let bounds = core.rectangleBounds { result.rectangleDescriptor = (bounds, true) }
+        return result
     }
 }
 
@@ -140,192 +152,17 @@ extension PathCore {
         }
         return result
     }
+}
 
-    private struct Contour {
-        var curves: [Bezier]
-        var polygon: [CGPoint]
-        var area: CGFloat {
-            zip(polygon.dropFirst(), polygon.dropFirst(2)).reduce(0) {
-                $0 + ($1.0 - polygon[0]).cross($1.1 - polygon[0])
-            } / 2
-        }
-        var bounds: CGRect { PathCore.pointBounds(polygon) }
-
-        // Winding containment of a point that is not on this contour.
-        func contains(_ point: CGPoint) -> Bool {
-            var path = PathCore(elements: [.move(curves[0].points[0])])
-            for curve in curves {
-                let p = curve.points
-                path.elements.append(p.count == 2 ? .line(p[1]) : p.count == 3
-                    ? .quad(control: p[1], end: p[2]) : .cubic(control1: p[1], control2: p[2], end: p[3]))
-            }
-            return path.contains(point, rule: .winding)
-        }
-    }
-
-    // The filled regions of contours that do not cross or share an edge, each
-    // outline with its holes. Others need the paths normalized: nil.
-    func separatedComponents(rule: CGPathFillRule) -> [PathCore]? {
-        // Areas are products of coordinate differences, which must neither
-        // overflow nor vanish. Non-finite coordinates fail the bound too.
-        guard elements.allSatisfy({ $0.pointList.allSatisfy { abs($0.x) <= 1e100 && abs($0.y) <= 1e100 } })
+private extension PathCore {
+    // The bounds of a single closed axis-aligned rectangle of positive area.
+    var rectangleBounds: CGRect? {
+        guard elements.count == 5, elements[4] == .close, case .move(let a) = elements[0],
+              case .line(let b) = elements[1], case .line(let c) = elements[2],
+              case .line(let d) = elements[3], (b - a).cross(c - b) > 0,
+              a.y == b.y && b.x == c.x && c.y == d.y && d.x == a.x
+                  || a.x == b.x && b.y == c.y && c.x == d.x && d.y == a.y
         else { return nil }
-        var contours: [Contour] = []
-        for subpath in subpaths {
-            var curves = subpath.curves
-            if subpath.end != subpath.start { curves.append(Bezier(points: [subpath.end, subpath.start])) }
-            curves.removeAll { curve in curve.points.allSatisfy { $0 == curve.points[0] } }
-            guard !curves.isEmpty else { continue }
-            let extent = PathCore.pointBounds(curves.flatMap(\.points))
-            guard [extent.width, extent.height].allSatisfy({ $0 == 0 || $0 >= 1e-100 }) else { return nil }
-            let tolerance = max(extent.width, extent.height) / 1024
-            var polygon = [curves[0].points[0]]
-            for curve in curves { curve.flatten(tolerance: tolerance, near: nil, into: &polygon) }
-            polygon = polygon.indices.filter { polygon[$0] != polygon[($0 + 1) % polygon.count] }
-                .map { polygon[$0] }
-            guard !polygon.isEmpty else { continue }
-            contours.append(Contour(curves: curves, polygon: polygon))
-        }
-        // Vertices on one line enclose nothing.
-        let solid = contours.filter { contour in
-            let a = contour.polygon[0]
-            guard let b = contour.polygon.first(where: { $0 != a }) else { return false }
-            return contour.polygon.contains { (b - a).cross($0 - a) != 0 }
-        }
-        guard !Self.meet(solid) else { return nil }
-
-        struct Boundary {
-            var contour: Contour
-            var depth: Int
-            var isHole: Bool
-        }
-        func filled(_ winding: Int) -> Bool { rule == .evenOdd ? winding % 2 != 0 : winding != 0 }
-        var boundaries: [Boundary] = []
-        for (index, contour) in solid.enumerated() {
-            let a = contour.polygon[0], b = contour.polygon[1]
-            let sample = CGPoint(x: (a.x + b.x) / 2, y: (a.y + b.y) / 2)
-            var outside = 0, depth = 0
-            for (other, container) in solid.enumerated() where other != index && container.contains(sample) {
-                outside += container.area > 0 ? 1 : -1
-                depth += 1
-            }
-            let inside = outside + (contour.area > 0 ? 1 : -1)
-            if filled(inside) != filled(outside) {
-                boundaries.append(Boundary(contour: contour, depth: depth, isHole: !filled(inside)))
-            }
-        }
-        // Deeper outlines come first, then the higher, then the one further left.
-        let outlines = boundaries.filter { !$0.isHole }.sorted {
-            let a = $0.contour.bounds, b = $1.contour.bounds
-            return ($1.depth, b.maxY, a.minX) < ($0.depth, a.maxY, b.minX)
-        }
-        var holes: [[Contour]] = outlines.map { _ in [] }
-        for hole in boundaries where hole.isHole {
-            let a = hole.contour.polygon[0], b = hole.contour.polygon[1]
-            let sample = CGPoint(x: (a.x + b.x) / 2, y: (a.y + b.y) / 2)
-            let owner = outlines.indices.filter {
-                outlines[$0].depth < hole.depth && outlines[$0].contour.contains(sample)
-            }.max { outlines[$0].depth < outlines[$1].depth }
-            guard let owner else { return nil }
-            holes[owner].append(hole.contour)
-        }
-        return zip(outlines, holes).map { outline, holes in
-            var result = PathCore()
-            result.addNormalized(outline.contour, isHole: false)
-            for hole in holes { result.addNormalized(hole, isHole: true) }
-            return result
-        }
-    }
-
-    // Whether any contour passes a vertex twice, two cross at one, or any two
-    // edges cross, overlap or touch other than at two vertices.
-    private static func meet(_ contours: [Contour]) -> Bool {
-        var passes: [CGPoint: [(contour: Int, before: CGPoint, after: CGPoint)]] = [:]
-        for (number, contour) in contours.enumerated() {
-            let points = contour.polygon
-            for i in points.indices {
-                passes[points[i], default: []].append(
-                    (number, points[(i + points.count - 1) % points.count], points[(i + 1) % points.count]))
-            }
-        }
-        for (p, shared) in passes {
-            func angle(_ q: CGPoint) -> Double { atan2(Double(q.y - p.y), Double(q.x - p.x)) }
-            for (i, first) in shared.enumerated() {
-                let start = angle(first.before)
-                func turn(_ q: CGPoint) -> Double {
-                    let difference = angle(q) - start
-                    return difference < 0 ? difference + 2 * .pi : difference
-                }
-                let end = turn(first.after)
-                for second in shared.dropFirst(i + 1) {
-                    // Two passes cross when one's ends lie on both sides of the other.
-                    if second.contour == first.contour ||
-                        (turn(second.before) < end) != (turn(second.after) < end) { return true }
-                }
-            }
-        }
-        let edges = contours.enumerated().flatMap { number, contour in
-            contour.polygon.indices.map { i in
-                (number, i, contour.polygon[i], contour.polygon[(i + 1) % contour.polygon.count])
-            }
-        }
-        func side(_ a: CGPoint, _ b: CGPoint, _ p: CGPoint) -> CGFloat { (b - a).cross(p - a) }
-        func interior(_ a: CGPoint, _ b: CGPoint, _ p: CGPoint) -> Bool {
-            side(a, b, p) == 0 && p != a && p != b &&
-                p.x >= min(a.x, b.x) && p.x <= max(a.x, b.x) && p.y >= min(a.y, b.y) && p.y <= max(a.y, b.y)
-        }
-        for (i, first) in edges.enumerated() {
-            for second in edges.dropFirst(i + 1) {
-                let (_, _, a, b) = first, (_, _, c, d) = second
-                if max(a.x, b.x) < min(c.x, d.x) || max(c.x, d.x) < min(a.x, b.x) ||
-                    max(a.y, b.y) < min(c.y, d.y) || max(c.y, d.y) < min(a.y, b.y) { continue }
-                if interior(a, b, c) || interior(a, b, d) || interior(c, d, a) || interior(c, d, b) { return true }
-                if (a == c && b == d) || (a == d && b == c) { return true }
-                // Signs are compared, since a product of two sides can vanish.
-                func apart(_ s: CGFloat, _ t: CGFloat) -> Bool { s < 0 && t > 0 || s > 0 && t < 0 }
-                if apart(side(a, b, c), side(a, b, d)) && apart(side(c, d, a), side(c, d, b)) { return true }
-            }
-        }
-        return false
-    }
-
-    // An outline runs with positive area from its rightmost, then highest
-    // vertex; a hole runs the other way from its leftmost, then lowest.
-    private mutating func addNormalized(_ contour: Contour, isHole: Bool) {
-        var curves = contour.curves
-        if (contour.area > 0) == isHole {
-            curves = curves.reversed().map { Bezier(points: $0.points.reversed()) }
-        }
-        // Lines that go straight on are one line.
-        var i = 0
-        while curves.count > 2 && i < curves.count {
-            let a = curves[i], j = (i + 1) % curves.count, b = curves[j]
-            let u = a.points.last! - a.points[0], v = b.points.last! - b.points[0]
-            if a.points.count == 2 && b.points.count == 2 && u.cross(v) == 0 && u.x * v.x + u.y * v.y > 0 {
-                curves[i] = Bezier(points: [a.points[0], b.points[1]])
-                curves.remove(at: j)
-                if j < i { i -= 1 }
-            } else {
-                i += 1
-            }
-        }
-        let order = curves.indices.sorted {
-            let a = curves[$0].points[0], b = curves[$1].points[0]
-            return (a.x, a.y) < (b.x, b.y)
-        }
-        let first = isHole ? order.first! : order.last!
-        let rotated = curves[first...] + curves[..<first]
-        elements.append(.move(curves[first].points[0]))
-        for (index, curve) in rotated.enumerated() {
-            let p = curve.points
-            if p.count == 2 {
-                if index + 1 < rotated.count { elements.append(.line(p[1])) }
-            } else if p.count == 3 {
-                elements.append(.quad(control: p[1], end: p[2]))
-            } else {
-                elements.append(.cubic(control1: p[1], control2: p[2], end: p[3]))
-            }
-        }
-        elements.append(.close)
+        return Self.pointBounds([a, b, c, d])
     }
 }
