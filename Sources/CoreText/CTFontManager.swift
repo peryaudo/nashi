@@ -33,3 +33,14 @@ public func CTFontManagerRegisterFontsForURL(
     }
     return false
 }
+
+public func CTFontManagerUnregisterFontsForURL(
+    _ fontURL: CFURL, _ scope: CTFontManagerScope,
+    _ error: UnsafeMutablePointer<Unmanaged<CFError>?>?
+) -> Bool {
+    // The error of a URL that nothing was registered from is not observed.
+    guard scope == .process, fontURL.isFileURL, FontRegistry.shared.unregister(fontURL.path) else {
+        nashiUnimplemented("CTFontManagerUnregisterFontsForURL(_:_:_:)")
+    }
+    return true
+}

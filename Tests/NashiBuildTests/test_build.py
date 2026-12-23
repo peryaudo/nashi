@@ -218,6 +218,7 @@ class BuildTests(unittest.TestCase):
             for mode, member in (("missingFont", "CTLineCreateWithAttributedString(_:)"),
                                  ("mixedFonts", "CTFramesetterCreateWithAttributedString(_:)"),
                                  ("otherAttribute", "CTLineCreateWithAttributedString(_:)"),
+                                 ("unregisterTwice", "CTFontManagerUnregisterFontsForURL(_:_:_:)"),
                                  ("tabLine", "CTLineCreateWithAttributedString(_:)"),
                                  ("tabFrame", "CTFramesetterCreateWithAttributedString(_:)"),
                                  ("unmappedLine", "CTLineCreateWithAttributedString(_:)"),

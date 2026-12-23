@@ -263,6 +263,24 @@
       "compileProbe": "CoreText/LineMeasure/compile_CTFontManagerRegisterFontsForURL"
     },
     {
+      "name": "CTFontManagerUnregisterFontsForURL(_:_:_:)",
+      "kind": "function",
+      "declaration": "func CTFontManagerUnregisterFontsForURL(_ fontURL: CFURL, _ scope: CTFontManagerScope, _ error: UnsafeMutablePointer<Unmanaged<CFError>?>?) -> Bool",
+      "availability": {
+        "iOS": "4.1",
+        "iPadOS": "4.1",
+        "macCatalyst": "13.1",
+        "macOS": "10.6",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coretext/ctfontmanagerunregisterfontsforurl(_:_:_:)",
+      "area": "CoreText/LineMeasure",
+      "compileProbe": "CoreText/LineMeasure/line_unregistered_file_kerning"
+    },
+    {
       "name": "CTFontManagerScope",
       "kind": "enum",
       "declaration": "enum CTFontManagerScope",

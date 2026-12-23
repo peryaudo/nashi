@@ -5,8 +5,8 @@ Spec memo for measuring a Latin string set in one test font: a `CTFont` by name 
 bounds of a `CTLine`, and the size, the line breaks and the line origins that a `CTFramesetter` gives for a width
 (PROMPT.md §7.6 step 2). Documentation statements are own-words summaries of the cited pages.
 
-State of this memo (2026-12-19): what the simulator answered is under "Oracle answers", each point with its golden.
-Only BIZ UDGothic was measured there. Everything said of Liberation Sans is a hypothesis about Apple's behavior.
+State of this memo (2026-12-22): what the simulator answered is under "Oracle answers", each point with its golden,
+for BIZ UDGothic and for Liberation Sans.
 
 ## Sources
 
@@ -128,12 +128,11 @@ How a probe comes to a test font
 - The oracle's app bundles the two BIZ files `oracle/ORACLE_ENV.json` pins under `test_fonts` and names them in
   `UIAppFonts` (`oracle/OracleHost/run.py`, `bundle`), so `CTFontCreateWithName` finds them there.
 - The two Liberation Sans files are in the oracle's app and not listed in `UIAppFonts` (ADR-0296): a probe gets
-  their URLs from `Bundle.main` and registers them itself. The public probes that name the font recorded it as
-  unavailable before the files were there; the gaps file lists them.
+  their URLs from `Bundle.main` and registers them itself.
 - On the Linux target nothing is registered before the probe. Each probe that uses a font registers it first, in the process
   scope, and ignores the answer (U4), then checks the PostScript name of the font it got before it
   measures. A wrong name means a fallback font, whose numbers must not become a golden of a test font.
-- Questions marked **L** need a proportional font and stay open until those probes are recorded with it.
+- Questions marked **L** need a proportional font; "Oracle answers" has them for Liberation Sans.
 
 ## Expected values
 
@@ -298,6 +297,14 @@ using different strings and dimensions from the public probes.
   `CTFont`: no page allows them, and each may end the process. Inputs that would settle them: the range (12, 0)
   and (0, 12) in an 11-character string; a `String` under the font key.
 - The persistent and user scopes, which change the device beyond the process.
+- `CTFontManagerUnregisterFontsForURL` ([unreg](https://developer.apple.com/documentation/coretext/ctfontmanagerunregisterfontsforurl(_:_:_:)),
+  true on success, false otherwise): the probes ignore its result. The target returns true for a URL registered by
+  the same path in the process scope and otherwise reaches `nashiUnimplemented`. Settled by the result and error of a
+  first and a second unregistration of one file, and by the lookup of its name afterwards.
+- A kerning pair across a break that does not follow a space: the target keeps it in the width of the earlier line,
+  as after a space. Settled by a frame that breaks "AVAVAVAV" in Liberation Sans between characters.
+- Whether the pair of a last letter with its trailing space counts in the width that must fit, and in the suggested
+  width. Settled by "STOP A" in Liberation Sans at widths just below and above that of "STOP".
 - Other default-ignorable characters. A BIZ line at size 20 containing `aaa\u{2060}bbb` would settle the glyph count
   and width for a word joiner; a frame of width 50 would settle its break behavior.
 
@@ -329,7 +336,7 @@ Fonts
   bold face the bold one. An unknown or empty name gives neither test face.
 - U4. `registration_results`: false with the error filled for a file already registered, a missing file and a file that is no
   font. `registration_error_details` gives domain `com.apple.CoreText.CTFontManagerErrorDomain` in all three cases, with
-  codes 105, 101 and 104, respectively. Successful first registration was not observed.
+  codes 105, 101 and 104, respectively. A successful first registration is shown under Liberation Sans below.
 - U5. `font_metrics_default_fractional`: size 0 reads back as 12 with the metrics of 12; 12.5 is kept.
 - U6. `object_equality`: fonts are equal by face and size. Two framesetters of one string are unequal. Two lines, and two frames, with
   the same content are equal, yet their hashes differ: a pair that breaks the contract of `Hashable`, and is right here.
@@ -402,22 +409,32 @@ Additional observations
 - U46. `suggest_zero_width`: zero width and the largest finite width give identical fit ranges and sizes at each tested
   height; zero width means unlimited width for suggested-size measurement.
 
-Not answered: U10, U11, U12, U25 and the Liberation parts of U1, U28 and U33, for want of the font.
+Liberation Sans, registered from the unregistered file of the oracle's app, size 16 unless a size is named
+- `line_unregistered_file_kerning`: the name `LiberationSans` is not found before the file is registered.
+- U1, U2. `font_metrics_proportional`: at sizes 10, 12, 16, 17 and 100, both faces, the ascent, descent and leading are the
+  `hhea` values times size / 2048 and the cap height and x-height the `OS/2` values, none rounded.
+- U3. `font_name_proportional`: the family name gives the regular face, "Liberation Sans Bold" the bold one, and the
+  PostScript name matches in another letter case.
+- U4. `registration_results`: a first registration of a file returns true and fills no error.
+- U10, U11. `line_pair_kerning`, `line_space_kerning`: pair kerning is on without an attribute, pairs with a space
+  included ("AV" 20.15625, "P A" 24.617188, less than its three characters alone by the pairs of -37 and -113).
+- U12. `line_ligatures`: "fi" has 2 glyphs and "office" 6.
+- U25. `break_paragraph_regular`, `break_paragraph_bold`, `suggested_frame_fit_proportional`: lines are filled one after
+  another. A line's width and trailing white space width keep the kerning of its last space with the first glyph of
+  the next line: "the lazy dog. " before "A" has the trailing width 3.5625, a space (4.445313) less the space-A pair.
+- U28. `suggest_line_heights_proportional`, `suggest_line_heights_proportional_fractional`: 18, 36, 54 and 180 for 1, 2, 3
+  and 10 lines at 16; 19, 39, 59 and 199 at 17. So the leading is rounded and added to the rounded ascent and descent
+  in the step between lines, and is not added after the last line.
+- U33. `frame_origins_proportional`: in a height of 200 the first y is 186 at 16 and 185 at 17, the steps 18 and 20.
 
-## A proportional font, on the target only
+## Target tests with a proportional font
 
-Unit tests on the target measure Liberation Sans. They show that kerned, proportional advances are handled as this memo assumes;
-they do not show that Core Text does the same, and no text may call it matching. Expected values come from the files, by these assumptions:
+`Tests/NashiBuildTests/CoreTextMeasure.swift` measures Liberation Sans on the target. Its values agree with the answers
+above where the two overlap. Two of its expectations have no oracle answer:
 
-- A1. Ascent, descent and leading are the `hhea` values (N1).
-- A2. Pair kerning is on without an attribute (N2, U10), a pair with a space included (U11). At 16: "AV" 20.15625, "To" 16.8984375, "11" 16.609375,
-  "Wa" 23.40625. The sum of the single advances is larger by 1.1875, 1.7734375, 1.1875 and 0.59375.
-- A3. "fi" and "office" have as many glyphs as characters (U12), as the font has no `liga`.
-- A4. Lines break by the rules of U18 to U20, with the width of the kerned text after removing trailing white space **before shaping**.
-  In particular, the `STOP ` line can kern its final P with the space; its fitting width still equals the width of `STOP` alone.
-  The width of trailing white space itself is measured independently. The oracle has not answered its treatment of kerning (U11).
-
-How a leading other than 0 enters the line height and the suggested height is unobserved. The target currently adds rounded leading to the rounded ascent and descent for the baseline step. The target test checks that a frame of its suggested size shows all of the text, with no fixed expected height. The font has to be found by explicit registration of its file (D5).
+- The width that decides whether text fits a line excludes the trailing white space before shaping, so a kerning pair
+  of the last letter with that space (P-space) does not narrow the preceding word.
+- Unregistration removes the face from lookup by name; a font made before keeps it.
 
 ## Implementation scope
 
@@ -440,17 +457,11 @@ reach `nashiUnimplemented`, as does a non-nil frame attributes argument to sugge
 
 After the BIZ lookup repair and oracle refresh, `make conform FILTER=CoreText/LineMeasure` reported 133/133 PASS.
 After the review changes, five additional probes and the refreshed U+00A0 case of `break_nonbreaking_variants`,
-it reported 138/138 PASS. `Tests/NashiBuildTests/CoreTextMeasure.swift`, driven by
+it reported 138/138 PASS. With the Liberation goldens recorded it reported 139/139 PASS. `Tests/NashiBuildTests/CoreTextMeasure.swift`, driven by
 `test_coretext_liberation_sans_measurement`, passed with explicit registration of the Liberation Sans regular face,
 including the P-space fitting-width regression and the unsupported layout diagnostics. After adding glyph-coverage
 checks, all 138 public probes and the same target test passed, including the tab, unmapped emoji and U+202F rejection cases.
-The unchanged proportional-font public probes
-still record unavailability, so their passing results do not verify proportional measurement against the oracle.
 
 ## Remaining observation needs
 
-- The oracle's app holds the Liberation files as unregistered resources (ADR-0296). The probes named in the gaps file are still to
-  be recorded with them, which also lets a successful first registration be seen (U4).
-  `line_unregistered_file_kerning` also records whether the name is found before the registration; it is to be read
-  only under the standing state, in which every probe that registered the file has unregistered it.
 - Matrices other than the identity, and nonfinite or negative sizes and dimensions, are not observed.

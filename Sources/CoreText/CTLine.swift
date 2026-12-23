@@ -44,19 +44,21 @@ public class CTLine: Hashable {
     internal var descent: CGFloat { font.map(CTFontGetDescent) ?? 0 }
     internal var leading: CGFloat { font.map(CTFontGetLeading) ?? 0 }
 
-    internal init(text: String, font: CTFont?, location: Int, member: String) {
+    /// `following` is what comes after the line in its paragraph.
+    internal init(text: String, font: CTFont?, location: Int, following: String = "", member: String) {
         self.text = text
         self.font = font
         range = CFRangeMake(location, text.utf16.count)
         if let font {
             let visible = String(text.filter { !$0.isLineSeparator })
-            let (advance, count) = font.measure(visible, member: member)
+            let (advance, count) = font.measure(visible, following: following, member: member)
             width = advance
             glyphCount = count + text.filter { $0.isLineSeparator }.utf16.count
             let reversed = visible.reversed()
             let suffix = reversed.prefix(while: { $0.isTrailingSpace })
             visibleWidth = suffix.isEmpty ? width : font.measure(String(reversed.dropFirst(suffix.count).reversed()), member: member).0
-            trailing = suffix.isEmpty ? 0 : font.measure(String(suffix.reversed()), member: member).0
+            trailing = suffix.isEmpty ? 0
+                : font.measure(String(suffix.reversed()), following: following, member: member).0
         } else {
             width = 0
             visibleWidth = 0

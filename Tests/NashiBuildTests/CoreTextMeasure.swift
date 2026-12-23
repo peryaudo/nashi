@@ -102,6 +102,9 @@ func testMeasurement() {
         precondition(CTLineGetTypographicBounds(line, nil, nil, nil) - CTLineGetTrailingWhitespaceWidth(line) == 20.15625)
     }
     precondition(CTFrameGetVisibleStringRange(frame).length == 8)
+    // A line keeps the kerning of its trailing space with the next line's first glyph.
+    precondition(lines.map { CTLineGetTrailingWhitespaceWidth($0) } == [3.5625, 3.5625, 0])
+    precondition(width(" ") == 569.0 / 128)
 
     // A4: the fitting width excludes trailing whitespace before shaping, so
     // the P-space pair adjustment cannot make the preceding word too narrow.
@@ -117,6 +120,12 @@ func testMeasurement() {
     precondition(stopLines.count == 2)
     precondition(CTLineGetStringRange(stopLines[0]).location == 0 && CTLineGetStringRange(stopLines[0]).length == 5)
     precondition(CTFrameGetVisibleStringRange(stopFrame).length == 6)
+
+    precondition(CTFontManagerUnregisterFontsForURL(url, .process, nil))
+    precondition(CTFontCopyPostScriptName(CTFontCreateWithName("LiberationSans", 16, nil)) == "NashiSystemFont-Regular")
+    precondition(width("AV") == 20.15625, "a font made before keeps its face")
+    precondition(CTFontManagerRegisterFontsForURL(url, .process, nil))
+    precondition(CTFontCopyPostScriptName(CTFontCreateWithName("LiberationSans", 16, nil)) == "LiberationSans")
 }
 func testUnsupported(_ mode: String) {
     let url = URL(fileURLWithPath: CommandLine.arguments[1])
@@ -134,6 +143,9 @@ func testUnsupported(_ mode: String) {
     case "otherAttribute":
         attributed.addAttribute(NSAttributedString.Key("NSKern"), value: 1, range: NSRange(location: 1, length: 1))
         _ = CTLineCreateWithAttributedString(attributed)
+    case "unregisterTwice":
+        precondition(CTFontManagerUnregisterFontsForURL(url, .process, nil))
+        _ = CTFontManagerUnregisterFontsForURL(url, .process, nil)
     case "tabLine":
         _ = CTLineCreateWithAttributedString(NSAttributedString(string: "A\tB", attributes: [key: font]))
     case "tabFrame":

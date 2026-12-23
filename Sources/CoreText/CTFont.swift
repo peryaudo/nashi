@@ -29,8 +29,8 @@ public class CTFont: Hashable {
         hasher.combine(size)
     }
 
-    internal func measure(_ text: String, member: String) -> (CGFloat, Int) {
-        let (width, count) = face.measure(text, member: member)
+    internal func measure(_ text: String, following: String = "", member: String) -> (CGFloat, Int) {
+        let (width, count) = face.measure(text, following: following, member: member)
         return (width * scale, count)
     }
 }

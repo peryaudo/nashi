@@ -144,11 +144,14 @@ public final class FontFace: @unchecked Sendable {
         return outline.commands
     }
 
-    public func measure(_ text: String, member: String) -> (CGFloat, Int) {
-        guard let length = Int32(exactly: text.utf8.count) else { nashiUnimplemented(member) }
+    /// The advance and glyph count of `text`, shaped together with `following` so that the last
+    /// glyph keeps its kerning with what comes after it.
+    public func measure(_ text: String, following: String = "", member: String) -> (CGFloat, Int) {
+        let shaped = text + following
+        guard let length = Int32(exactly: shaped.utf8.count) else { nashiUnimplemented(member) }
         let buffer = hb_buffer_create()!
         defer { hb_buffer_destroy(buffer) }
-        hb_buffer_add_utf8(buffer, text, length, 0, length)
+        hb_buffer_add_utf8(buffer, shaped, length, 0, length)
         hb_buffer_guess_segment_properties(buffer)
         hb_buffer_set_flags(buffer, HB_BUFFER_FLAG_REMOVE_DEFAULT_IGNORABLES)
         hb_shape(font, buffer, nil, 0)
@@ -159,11 +162,13 @@ public final class FontFace: @unchecked Sendable {
             nashiUnimplemented(member)
         }
         var advance: CGFloat = 0
-        for index in 0..<Int(count) {
+        var own = 0
+        for index in 0..<Int(count) where glyphs[index].cluster < text.utf8.count {
             guard glyphs[index].codepoint != 0 else { nashiUnimplemented(member) }
             advance += CGFloat(positions[index].x_advance)
+            own += 1
         }
-        return (advance, Int(count))
+        return (advance, own)
     }
 }
 
@@ -214,7 +219,7 @@ public enum SystemFontFaces {
 
 public final class FontRegistry: Sendable {
     public static let shared = FontRegistry()
-    private let faces = Mutex<[String: FontFace]>([:])
+    private let faces = Mutex<[String: (face: FontFace, path: String)]>([:])
 
     public func register(_ path: String) -> FontRegistrationFailure? {
         guard let face = FontFace(path: path) else {
@@ -223,17 +228,27 @@ public final class FontRegistry: Sendable {
         return faces.withLock { faces in
             let key = face.postScript.lowercased()
             guard faces[key] == nil else { return .alreadyRegistered }
-            faces[key] = face
+            faces[key] = (face, path)
             return nil
+        }
+    }
+
+    /// Removes the registration made from exactly this path. False when there is none.
+    public func unregister(_ path: String) -> Bool {
+        faces.withLock { faces in
+            guard let key = faces.first(where: { $0.value.path == path })?.key else { return false }
+            faces[key] = nil
+            return true
         }
     }
 
     public func lookup(_ name: String) -> FontFace? {
         faces.withLock { faces in
             let key = name.lowercased()
-            if let exact = faces[key] { return exact }
-            if let full = faces.values.first(where: { $0.fullName.lowercased() == key }) { return full }
-            let family = faces.values.filter { $0.family.lowercased() == key }
+            if let exact = faces[key] { return exact.face }
+            let registered = faces.values.map(\.face)
+            if let full = registered.first(where: { $0.fullName.lowercased() == key }) { return full }
+            let family = registered.filter { $0.family.lowercased() == key }
             if let regular = family.first(where: { $0.subfamily.lowercased() == "regular" }) { return regular }
             return family.sorted(by: { $0.postScript < $1.postScript }).first
         }
@@ -241,7 +256,7 @@ public final class FontRegistry: Sendable {
 
     public func variant(of face: FontFace, bold: Bool, italic: Bool) -> FontFace? {
         faces.withLock { faces in
-            faces.values.filter {
+            faces.values.map(\.face).filter {
                 let subfamily = $0.subfamily.lowercased()
                 return $0.family == face.family
                     && subfamily.contains("bold") == bold

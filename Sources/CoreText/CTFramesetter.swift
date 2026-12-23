@@ -83,7 +83,8 @@ public class CTFramesetter: Hashable {
                     opportunity = end
                 }
             }
-            let line = CTLine(text: String(chars[start..<end]), font: font, location: location, member: member)
+            let line = CTLine(text: String(chars[start..<end]), font: font, location: location,
+                              following: end < chars.count ? String(chars[end]) : "", member: member)
             lines.append(line)
             origins.append(CGPoint(x: 0, y: height - offset))
             location += line.range.length
