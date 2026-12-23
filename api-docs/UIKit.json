@@ -38031,8 +38031,8 @@
       "kind": "property",
       "declaration": "var textBlocks: [NSTextBlock] { get }",
       "availability": {
-        "iOS": "6.0",
-        "iPadOS": "6.0",
+        "iOS": null,
+        "iPadOS": null,
         "macCatalyst": "13.1",
         "tvOS": "9.0",
         "visionOS": "1.0",
@@ -38041,7 +38041,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/uikit/nsparagraphstyle/textblocks",
       "area": "UIKit/ParagraphStyle",
-      "compileProbe": "UIKit/ParagraphStyle/compile_NSParagraphStyle_textBlocks"
+      "compileProbe": null
     },
     {
       "name": "NSParagraphStyle.textLists",
@@ -38451,23 +38451,6 @@
       "compileProbe": "UIKit/ParagraphStyle/compile_NSMutableParagraphStyle_conformances"
     },
     {
-      "name": "NSMutableParagraphStyle:Sendable",
-      "kind": "conformance",
-      "declaration": "extension NSMutableParagraphStyle : Sendable",
-      "availability": {
-        "iOS": "6.0",
-        "iPadOS": "6.0",
-        "macCatalyst": "13.1",
-        "tvOS": "9.0",
-        "visionOS": "1.0",
-        "watchOS": "2.0"
-      },
-      "deprecated": false,
-      "url": "https://developer.apple.com/documentation/uikit/nsmutableparagraphstyle",
-      "area": "UIKit/ParagraphStyle",
-      "compileProbe": "UIKit/ParagraphStyle/compile_NSMutableParagraphStyle_sendable"
-    },
-    {
       "name": "NSMutableParagraphStyle:SendableMetatype",
       "kind": "conformance",
       "declaration": "extension NSMutableParagraphStyle : SendableMetatype",
@@ -38693,8 +38676,8 @@
       "kind": "property",
       "declaration": "var textBlocks: [NSTextBlock] { get set }",
       "availability": {
-        "iOS": "6.0",
-        "iPadOS": "6.0",
+        "iOS": null,
+        "iPadOS": null,
         "macCatalyst": "13.1",
         "tvOS": "9.0",
         "visionOS": "1.0",
@@ -38703,7 +38686,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/uikit/nsmutableparagraphstyle/textblocks",
       "area": "UIKit/ParagraphStyle",
-      "compileProbe": "UIKit/ParagraphStyle/compile_NSParagraphStyle_textBlocks"
+      "compileProbe": null
     },
     {
       "name": "NSMutableParagraphStyle.textLists",
@@ -40378,8 +40361,8 @@
       "kind": "class",
       "declaration": "class NSTextBlock",
       "availability": {
-        "iOS": "6.0",
-        "iPadOS": "6.0",
+        "iOS": null,
+        "iPadOS": null,
         "macCatalyst": "13.1",
         "tvOS": "9.0",
         "visionOS": "1.0",

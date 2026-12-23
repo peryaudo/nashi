@@ -3,8 +3,8 @@
 
 Spec memo for `NSParagraphStyle`, `NSMutableParagraphStyle` and `NSTextTab` as values, with the
 enumerations and option types their members use. What a style does to a layout belongs to later
-areas. No oracle observation has been made: every statement under "Documented behavior" is an
-own-words summary of the cited page.
+areas. Every statement under "Documented behavior" is an own-words summary of the cited page;
+where a golden disagrees, the golden decides.
 
 ## Sources
 
@@ -164,6 +164,20 @@ recorded whole (every ISO 639-1 code, written as a literal list in the probe).
 - U19. `description` of a style and of a tab is not specified by any page read; a probe of it is
   optional.
 
+## What the oracle's build refused
+
+These are facts of the oracle's compiler and override the pages (PROMPT.md §7.5). The `api-docs`
+entries are corrected.
+
+- `NSTextBlock` is not found in scope, and `textBlocks` is not a member of `NSParagraphStyle` or
+  `NSMutableParagraphStyle`. The three entries have no iOS availability, and nothing should be
+  declared for them. The two probes that named them were removed. `NSTextList` and `textLists`
+  build.
+- `NSMutableParagraphStyle` does not satisfy a `Sendable` requirement: the conformance of
+  `NSParagraphStyle` to `Sendable` is unavailable in iOS (`@_nonSendable(_assumed)`). The
+  `NSMutableParagraphStyle:Sendable` entry is removed. `SendableMetatype` is still required by
+  `compile_NSMutableParagraphStyle_sendable`.
+
 ## Declarations
 
 `Sources/UIKit/NSParagraphStyle.swift`. Points where they may differ from Apple's and what settles
@@ -179,8 +193,7 @@ them:
 
 ## Probes
 
-The public probes are in `conformance/probes/UIKit/ParagraphStyle/`. No golden exists yet. The
-holdout set repeats a sample of the public behaviors with other inputs.
+The public probes are in `conformance/probes/UIKit/ParagraphStyle/`. The holdout set repeats a sample of the public behaviors with other inputs.
 
 - `column_terminators_current_locale` and `writing_direction_nil` record what the oracle host's
   standing locale and language settings give; no probe changes them.
@@ -192,4 +205,4 @@ holdout set repeats a sample of the public behaviors with other inputs.
 ## Not probed
 
 `description` (U19), archiving, the macOS-only members, and everything a style does to layout.
-`NSTextBlock` and `NSTextList` are never constructed, so only empty arrays of them are probed.
+`NSTextList` is never constructed, so only empty `textLists` arrays are probed.
