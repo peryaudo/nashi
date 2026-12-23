@@ -25,9 +25,34 @@
       "key": "notification_override_calls",
       "kind": "value",
       "value": ["willMove:that_view", "didMove:that_view"]
+    },
+    {
+      "key": "impact_override_reads",
+      "kind": "value",
+      "value": ["willMove:before_super:nil", "willMove:after_super:nil", "didMove:before_super:nil", "didMove:after_super:that_view"]
+    },
+    {
+      "key": "impact_view_after",
+      "kind": "value",
+      "value": "that_view"
+    },
+    {
+      "key": "skipping_super_calls",
+      "kind": "value",
+      "value": ["willMove:that_view", "didMove:that_view"]
+    },
+    {
+      "key": "skipping_super_reads",
+      "kind": "value",
+      "value": ["willMove:nil", "didMove:nil"]
+    },
+    {
+      "key": "skipping_super_view_after",
+      "kind": "value",
+      "value": "nil"
     }
   ],
   "schema": 1,
   "screenshots": [],
-  "source_sha256": "81f738546331fde6f7b4d79ffd0cd6cb2a42febf48647345d09cf89ab728fe0c"
+  "source_sha256": "dfc6776c42cb9f244792cc4ed26b614b031722db7076db9a762504c89d30c587"
 }

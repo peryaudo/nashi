@@ -60,9 +60,59 @@
       "key": "detached_override_calls",
       "kind": "value",
       "value": ["willMove:that_view", "didMove:that_view"]
+    },
+    {
+      "key": "attached_override_reads",
+      "kind": "value",
+      "value": ["willMove:before_super:nil", "willMove:after_super:nil", "didMove:before_super:nil", "didMove:after_super:that_view"]
+    },
+    {
+      "key": "attached_view_after",
+      "kind": "value",
+      "value": "that_view"
+    },
+    {
+      "key": "attached_skipping_super_calls",
+      "kind": "value",
+      "value": ["willMove:that_view", "didMove:that_view"]
+    },
+    {
+      "key": "attached_skipping_super_reads",
+      "kind": "value",
+      "value": ["willMove:nil", "didMove:nil"]
+    },
+    {
+      "key": "attached_skipping_super_view_after",
+      "kind": "value",
+      "value": "nil"
+    },
+    {
+      "key": "detached_override_reads",
+      "kind": "value",
+      "value": ["willMove:before_super:nil", "willMove:after_super:nil", "didMove:before_super:nil", "didMove:after_super:that_view"]
+    },
+    {
+      "key": "detached_view_after",
+      "kind": "value",
+      "value": "that_view"
+    },
+    {
+      "key": "detached_skipping_super_calls",
+      "kind": "value",
+      "value": ["willMove:that_view", "didMove:that_view"]
+    },
+    {
+      "key": "detached_skipping_super_reads",
+      "kind": "value",
+      "value": ["willMove:nil", "didMove:nil"]
+    },
+    {
+      "key": "detached_skipping_super_view_after",
+      "kind": "value",
+      "value": "nil"
     }
   ],
   "schema": 1,
   "screenshots": [],
-  "source_sha256": "330196c63e5814a8a0f1f2467a4330c92ead13ba96e18910d30d0b74a100c706"
+  "source_sha256": "fe6259c6cb84bf5743dbc28bbd2a91a52b063866a0a637906a14a6bdb8912ee7"
 }

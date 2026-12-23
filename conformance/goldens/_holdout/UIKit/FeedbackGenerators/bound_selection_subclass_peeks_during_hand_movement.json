@@ -1,0 +1,33 @@
+{
+  "probe": "UIKit/FeedbackGenerators/bound_selection_subclass_peeks_during_hand_movement",
+  "records": [
+    {
+      "key": "peeking_reads",
+      "kind": "value",
+      "value": ["willMove:before_super:nil", "willMove:after_super:nil", "didMove:before_super:nil", "didMove:after_super:that_view"]
+    },
+    {
+      "key": "peeking_view",
+      "kind": "value",
+      "value": "that_view"
+    },
+    {
+      "key": "mute_calls",
+      "kind": "value",
+      "value": ["willMove:that_view", "didMove:that_view"]
+    },
+    {
+      "key": "mute_reads",
+      "kind": "value",
+      "value": ["willMove:nil", "didMove:nil"]
+    },
+    {
+      "key": "mute_view",
+      "kind": "value",
+      "value": "nil"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "9f02b8e574c47f6caddf4a6e9d8fd890719308ac8aa3c3704a0ae2012401e815"
+}
