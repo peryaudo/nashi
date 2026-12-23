@@ -171,8 +171,8 @@ The host's injection (PROMPT.md §8 L7) makes one touch, `began` and then `ended
 
 What the recording shows, by the ids of its steps:
 
-- O1. Hit-testing and the delegate's two `shouldReceive` methods (event, then touch, recognizer by recognizer) come before
-  `UIApplication.sendEvent(_:)`; the application and the window get an event whose touch has its `view` (`plain`, `tap`).
+- O1. Hit-testing, the delegate's two `shouldReceive` methods (event, then touch, recognizer by recognizer) and the change
+  of the key window come before `UIApplication.sendEvent(_:)` (`front-window-view`); the application and the window get an event whose touch has its `view` (`plain`, `tap`).
 - O2. The shown windows are asked `hitTest(_:with:)` with the event from the front until one gives a view, and that window is
   asked twice (every step, `passes-through`, `front-window-view`). The tapped window becomes the key window: the tree
   captured after `front-window-view` is that window's.
@@ -182,8 +182,10 @@ What the recording shows, by the ids of its steps:
 - O4. `gestureRecognizerShouldBegin(_:)` is asked of the hit view, not of the recognizer's view (`on-superview`,
   `parent-and-child`), and before the delegate; a view that says no keeps the delegate from being asked (`view-refuses`).
   It is not asked for a recognizer whose `cancelsTouchesInView` is false (`keeps-touches`).
-- O5. All recognizers are asked before any action: the hit view's first, then its ancestors' (`parent-and-child`). Two that
-  may recognize together are asked from the outer view inwards (`simultaneous`).
+- O5. All competing recognizers are asked before any action, in no fixed order: the recordings committed by 79a118897c and
+  d59274f840 ask them in opposite orders in `parent-and-child`, `required-fails` and `delegate-requires`, with the same winners.
+  The app therefore logs these questions by recognizer name. The target asks from the hit view outwards, and from the outer
+  view inwards for recognizers that all recognize together, which gives the order of their actions (O7).
 - O6. Of two recognizers on one view the one added second wins (`two-on-one`); of one on a view and one on its superview,
   the view's (`parent-and-child`). A recognizer that must wait for another to fail loses when the other wins, and wins when the
   other is refused (`requires-failure`, `required-fails`, `delegate-requires`).

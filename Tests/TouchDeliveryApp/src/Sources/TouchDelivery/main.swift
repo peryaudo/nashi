@@ -17,7 +17,20 @@ enum Log {
     static var event: ObjectIdentifier?
     static var taps = 0
 
+    // The order in which competing recognizers are asked whether to begin differs between runs of the
+    // simulator, so those lines wait for the next other one and are written by recognizer.
+    static var asked: [(name: String, text: String)] = []
+
+    static func ask(_ name: String, _ text: String) { asked.append((name, text)) }
+
     static func line(_ text: String) {
+        let waiting = asked.enumerated().sorted { ($0.element.name, $0.offset) < ($1.element.name, $1.offset) }
+        asked = []
+        for entry in waiting { write(entry.element.text) }
+        write(text)
+    }
+
+    static func write(_ text: String) {
         print("NASHI_TOUCH: \(text)")
         fflush(nil)
     }
@@ -124,7 +137,7 @@ final class LogView: UIView {
     }
     override func gestureRecognizerShouldBegin(_ gestureRecognizer: UIGestureRecognizer) -> Bool {
         guard let name = Log.own(gestureRecognizer) else { return super.gestureRecognizerShouldBegin(gestureRecognizer) }
-        Log.line("\(label) viewShouldBegin \(name)")
+        Log.ask(name, "\(label) viewShouldBegin \(name)")
         return begins
     }
 }
@@ -248,7 +261,8 @@ final class Asked: NSObject, UIGestureRecognizerDelegate {
         return receives
     }
     func gestureRecognizerShouldBegin(_ gestureRecognizer: UIGestureRecognizer) -> Bool {
-        Log.line("delegate shouldBegin \(gestureRecognizer.name ?? "?") state=\(gestureRecognizer.state.rawValue)")
+        let name = gestureRecognizer.name ?? "?"
+        Log.ask(name, "delegate shouldBegin \(name) state=\(gestureRecognizer.state.rawValue)")
         return begins
     }
 }

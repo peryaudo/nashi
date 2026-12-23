@@ -1639,12 +1639,12 @@ open class UIWindow: UIView {
                 && (rec.delegate?.gestureRecognizer?(rec, shouldReceive: touch) ?? true)
         }
         for rec in touch.recognizers ?? [] { rec.activeTouch = touch }
+        if canBecomeKey, !isKeyWindow { makeKey() }
     }
     open func sendEvent(_ event: UIEvent) {
         guard let touch = event.touch else { return }
         switch touch.phase {
         case .began:
-            if canBecomeKey, !isKeyWindow { makeKey() }
             guard let hit = touch.view else { return }
             if !(touch.recognizers ?? []).contains(where: { $0.delaysTouchesBegan }) {
                 event.beganDelivered = true

@@ -1619,6 +1619,9 @@ _ = UIApplicationMain(CommandLine.argc, CommandLine.unsafeArgv, nil, NSStringFro
                     self.assertEqual(result.returncode, 0, result.stderr)
 
     def test_touch_delivery_matches_recording(self):
+        from contextlib import redirect_stdout
+        import io
+
         runner = runpy.run_path(str(REPOSITORY / "tools/app-scenario"))
         with tempfile.TemporaryDirectory(prefix="nashi-touch-delivery-") as scratch:
             app = Path(scratch) / "TouchDeliveryApp"
