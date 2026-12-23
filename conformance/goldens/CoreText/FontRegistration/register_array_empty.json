@@ -72,9 +72,93 @@
           "errors": []
         }
       ]
+    },
+    {
+      "key": "none.register.count",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "none.register.calls",
+      "kind": "value",
+      "value": [
+        {
+          "done": true,
+          "errors": [
+            {
+              "code": 22,
+              "domain": "NSPOSIXErrorDomain",
+              "keys": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "none.unregister.count",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "none.unregister.calls",
+      "kind": "value",
+      "value": [
+        {
+          "done": true,
+          "errors": [
+            {
+              "code": 22,
+              "domain": "NSPOSIXErrorDomain",
+              "keys": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "three.register.count",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "three.register.calls",
+      "kind": "value",
+      "value": [
+        {
+          "done": true,
+          "errors": [
+            {
+              "code": 22,
+              "domain": "NSPOSIXErrorDomain",
+              "keys": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "three.unregister.count",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "three.unregister.calls",
+      "kind": "value",
+      "value": [
+        {
+          "done": true,
+          "errors": [
+            {
+              "code": 22,
+              "domain": "NSPOSIXErrorDomain",
+              "keys": []
+            }
+          ]
+        }
+      ]
     }
   ],
   "schema": 1,
   "screenshots": [],
-  "source_sha256": "8629e8cef4c7477f43ac8f0cc9020370ae63d6ef415ca72a88a64d089ccbdde3"
+  "source_sha256": "5afb05eab8d6907db914210f2be5bed9a925099d2fa3317222a08a4cf77c3d43"
 }
