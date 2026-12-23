@@ -53,6 +53,9 @@ func probe_CoreText_StringAttributes_no_font_frame_lines(_ r: Recorder) {
         if let face { attributes[NSAttributedString.Key(kCTFontAttributeName as String)] = face }
         return NSMutableAttributedString(string: string, attributes: attributes)
     }
+    func line(_ string: NSAttributedString) -> CTLine {
+        CTLineCreateWithAttributedString(string as CFAttributedString)
+    }
     func measure(_ name: String, _ made: CTLine) {
         var ascent: CGFloat = 0, descent: CGFloat = 0, leading: CGFloat = 0
         let width = CTLineGetTypographicBounds(made, &ascent, &descent, &leading)
