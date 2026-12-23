@@ -96,8 +96,14 @@ verified against the oracle.
 
 `CGContext.draw(_:in:byTiling:)` draws RGB and RGB indexed images whose samples are in Display P3,
 BT.2020, BT.709, Core Media 709 or linear sRGB, or an extended form of one, into the bitmaps it
-drew into before. The samples convert as the memo says ("Wide spaces"). These stay unimplemented,
-since no golden or documentation page establishes their layout:
+drew into before. The samples convert as the memo says ("Wide spaces"). `CoreGraphics/WideSpaceConversions`
+adds no probe, so the drawn bytes are not verified against the oracle. To record: the bytes in an
+sRGB bitmap after drawing a one-pixel image of (0.2, 0.4, 0.6), opaque and half transparent
+premultiplied, in `linearSRGB`, `linearDisplayP3`, `itur_2020`, `linearITUR_2020`,
+`itur_2020_sRGBGamma`, `itur_709`, `coreMedia709` and the extended forms.
+
+These stay unimplemented and open, not verified against the oracle, since no golden or
+documentation page establishes their layout:
 
 - `CGContext.init(data:width:height:bitsPerComponent:bytesPerRow:space:bitmapInfo:)` with an 8-bit
   bitmap in BT.2020, BT.709, Core Media 709, XYZ or a linear or extended form, so nothing draws into
