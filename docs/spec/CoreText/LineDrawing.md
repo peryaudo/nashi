@@ -136,3 +136,12 @@ Drawing mode
 - U24. With `stroke` mode and a color attribute, which color the outline takes.
 - U25. For the clip modes, whether the glyphs of one call join into one clip region (two glyphs apart, then a
   fill: both show), and whether `restoreGState` removes the clip.
+
+## Probes
+
+The probes draw into a 256 by 256 bitmap filled white and record single pixels, inside stems and outside
+glyphs, at least a pixel from the edges of the placements that the open points allow. Liberation Sans is used
+where a rectangular stem or bar is needed, BIZ UDGothic for a curved outline, a kana and a surrogate pair. The
+sample points follow from the glyph tables of the test fonts. Font registration follows
+`docs/spec/CoreText/LineMeasure.md` and is undone at the end of each probe. The holdout observes behaviors of
+the public set with other inputs.
