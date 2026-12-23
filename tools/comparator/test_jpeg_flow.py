@@ -411,6 +411,13 @@ class Forms(unittest.TestCase):
             with self.assertRaises(jpeg_flow.Failed, msg=output):
                 jpeg_flow.parse(output)
 
+    def test_a_record_compared_with_no_fields_of_a_jpeg_is_compared_by_its_kind(self):
+        golden, actual = rec("k", [100]), rec("k", [101])
+        for none in (None, False):
+            out = []
+            compare.compare_record(golden, actual, "case", out, system_font=False, jpeg=none)
+            self.assertEqual(len(out), 1, out)
+
     def test_a_key_no_record_gives_is_left_to_the_literal_rule(self):
         self.assertIsNone(jpeg_flow.holds(source(FORMS["a literal under keys of its own"][0]), "rows_count_x"))
         self.assertIsNone(jpeg_flow.holds(b'let data = Data(base64Encoded: "/9j/4AAQ")', "rows"))

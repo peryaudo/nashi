@@ -7,12 +7,14 @@ import os
 import re
 import resource
 import subprocess
+import sys
 import tempfile
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+sys.path.insert(0, os.path.join(ROOT, "harness"))
+from hang_limit import HANG_LIMIT  # noqa: E402
+
 FORMAT = 1
-TIMEOUT = 120
-BUILD_TIMEOUT = 900
 # A source without one of these has no JPEG to decode, and one without a recording call holds nothing to
 # compare: the tool is not asked about either.
 MENTIONS_JPEG = re.compile(rb"(?i)jpe?g|/9j/|\b255\s*,\s*216\b|\b0xff\s*,\s*0xd8\b")
@@ -62,7 +64,7 @@ def build():
     if resource.getrlimit(resource.RLIMIT_AS)[0] != resource.RLIM_INFINITY:
         raise Failed("tools/jpeg-flow is not built and cannot be under a limit of the address space: "
                      "run `swift build --product jpeg-flow` first")
-    run(["bash", "-c", ". harness/env.sh && swift build --product jpeg-flow"], BUILD_TIMEOUT,
+    run(["bash", "-c", ". harness/env.sh && swift build --product jpeg-flow"], HANG_LIMIT,
         "swift build --product jpeg-flow", cwd=ROOT)
     try:
         os.utime(BINARY)  # a build that had nothing to link leaves the file as old as it was
@@ -115,7 +117,7 @@ def report(source):
             path = os.path.join(directory, "probe.swift")
             with open(path, "wb") as file:
                 file.write(source)
-            _reports[source] = parse(run([tool(), path], TIMEOUT, "tools/jpeg-flow"))
+            _reports[source] = parse(run([tool(), path], HANG_LIMIT, "tools/jpeg-flow"))
     return _reports[source]
 
 

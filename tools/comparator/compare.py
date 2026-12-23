@@ -400,7 +400,7 @@ def compare_record(golden, actual, path, out, system_font, jpeg):
     found = []
     compare_value(golden, g, a, kind, value_path, found, system_font)
     # The tolerance of a JPEG widens those rules, so only a difference asks what the key holds.
-    if found and jpeg is not None and kind in ("value", "color", "sample") and jpeg(golden["key"]):
+    if found and jpeg and kind in ("value", "color", "sample") and jpeg(golden["key"]):
         found = []
         walk(g, a, value_path, found, JPEG)
     out.extend(found)
