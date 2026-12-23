@@ -51,57 +51,57 @@ Read 2026-12-22, one page at a time, in their JSON form under `https://developer
   value [cat][auto].
 - `UITraitCollection(preferredContentSizeCategory:)` holds only that trait; `preferredContentSizeCategory` reads it [traits].
 
-## Domain to record
+## Domain recorded
 
-No page gives a rule from text style, category and input to the result. Unless a rule over the oracle's records is shown to
-generate them, the answers are one datum per point, and the domain must be recorded whole: every text style (the eleven of
-iOS 13 and earlier, `extraLargeTitle`, `extraLargeTitle2`) at each of the twelve sized categories, with inputs large enough
-to expose the factor. One probe may record a whole table, which keeps the count within the item's limit of eighty.
+No page gives a rule from text style, category and input to the result. The goldens do: see "Scaling". The
+`value_table_*` probes record every text style at each of the twelve sized categories with inputs 17, 100 and 1000, and
+`category_raw_values` the thirteen raw values. Widths are recorded only for test fonts loaded by name.
 
-The raw values of the thirteen category constants are also one datum each, and all are to be recorded.
+## Scaling
 
-Widths are recorded only for test fonts loaded by name. A probe that takes a system or preferred font records its sizes and
-vertical metrics, not widths.
+A value is `value * h(category) / h(large)`, rounded to the nearest third of a point, where `h` is one whole line height per
+text style and category. The rows of `h` are the whole numbers that reproduce all three inputs of each `value_table_*`
+golden. With a `large` entry from 10 to 59 each row has one solution (`caption2` has a second, its doubles,
+which gives the same ratios). Several entries differ from [hig], for example `headline` at
+`accessibilityExtraExtraLarge` (51, the page has 56), so the rows are kept apart from the preferred fonts' table.
 
-## Unspecified: confirm with a probe
+The point size of a scaled font is that value rounded to the nearest whole number; no third lies halfway. A positive
+`maximumPointSize` is then applied to the rounded size, without rounding again.
 
-Scaled values:
+## Answers from the oracle
 
-1. U1. How `scaledValue(for: v, compatibleWith:)` depends on `v` for one style and category: a factor times `v`, a fixed
-   amount added to `v`, or something else. Probe several `v`, among them 1, 17, 100 and 1000, in one category.
-2. U2. If it is a factor, whether it is the ratio of the style's preferred point size to that at `large`, the ratio of line
-   heights, or neither. Body at `accessibilityExtraExtraExtraLarge` with `v` = 1000 tells these apart.
-3. U3. The rounding of the result (none, to a whole number, a half or a third of a point; nearest, up or down). Probe
-   fractional `v` such as 0.1, 1, 10.5 and 17.3, at `large` too, to see whether `large` returns `v` unchanged.
-4. U4. Zero and negative `v`: zero, the negation of the positive answer, a differently rounded value, or a clamp. Probe `v`
-   and `-v` with a `v` whose answer is rounded.
-5. U5. Whether the rounding follows a display scale. Probe the same input with a trait collection that holds only the category,
-   and as the form without a trait collection.
+- U1, U2, U3: as in "Scaling" (`value_inputs_*`, `value_table_*`, `value_fractions_*`).
+- U4: zero stays zero, and `-v` gives the negation of `v` (`value_zero_negative_*`).
+- U5: the oracle's results are thirds of a point, with a collection that holds only the category as with the form without
+  traits (`value_without_traits`). Nashi uses thirds always.
+- U6: `nil`, a collection without a category, `unspecified` and an unknown category give the `large` values
+  (`value_nil_traits`, `value_traits_without_category`, `value_unspecified_category`, `value_unknown_category`,
+  `font_traits_without_size`). `preferredContentSizeCategory` of a collection made with an unknown category reads
+  `unspecified` (`category_traits_read_back`).
+- U7: each form without traits equals its form with `large` traits (`value_without_traits`, `font_without_traits`).
+- U8: `default` is one object. Each `init` and each `metrics` call gives a new object, unequal to the others
+  (`object_identity`).
+- U9: a metrics object of an unknown text style gives 17 and 1000 back at the largest size, and the process goes on
+  (`value_unknown_style`).
+- U10: as in "Scaling" (`font_point_sizes_by_category`, `font_point_sizes_by_style`).
+- U11: the result has the base's name and family and the metrics of the named font at its point size. It is not equal to
+  that named font or to the base, also at `large` (`font_metrics_*`). The forms with and without traits give equal fonts
+  (`font_without_traits`); a result capped at 200 is not equal to the uncapped one of the same size
+  (`maximum_above_scaled_size`). `lineHeight` of a named font excludes its leading (`font_metrics_bold_extra_small`).
+- U12: a system, bold system or preferred base keeps its face and takes the new size; a preferred font's leading grows in
+  proportion to the size (`system_font_base`, `bold_system_font_base`, `preferred_font_base`).
+- U13: the cap holds below the base size, also at `large`, and a fractional cap is the point size itself. Zero and negative
+  maximums are no limit (`maximum_*`).
+- U14: see "Ended the process".
 
-Traits and objects:
+## Not probed
 
-6. U6. What a `nil` trait collection, a collection without a content size category, and `unspecified` answer: the `large`
-   values, the current setting, or something else.
-7. U7. Whether the current setting of a probe process is `large`, so that each form without traits equals its form with
-   `large` traits.
-8. U8. Whether `default`, `UIFontMetrics(forTextStyle: .body)` and `UIFont.TextStyle.body.metrics` are one object, equal but
-   distinct, or unequal, and the same question for two calls of each.
-9. U9. What a metrics object of a text style with an unknown raw value answers, or whether the process ends.
-
-Scaled fonts:
-
-10. U10. The point size of `scaledFont(for:)`: equal to `scaledValue(for:)` of the font's point size, or rounded differently.
-    Probe fractional base sizes such as 10.5 and 17.3, at `large` and at other categories.
-11. U11. The result's font name, family, ascender, descender, line height, leading and descriptor text style, compared with
-    the test font of the same size from `UIFont(name:size:)`. At `large`, whether the result is the given object, equal to it,
-    or distinct.
-12. U12. The same for a system font, a bold system font, and a `preferredFont(forTextStyle:)` font given as the base.
-13. U13. With `maximumPointSize`: whether the cap holds when it is below the base size, also at `large`; what zero and a
-    negative maximum mean (no limit, or a size); and whether a fractional maximum is applied before or after rounding. A cap
-    above the scaled size tells whether the answer equals the uncapped one.
-14. U14. Which inputs count as already scaled and end the process: the result of each of the four forms, also at `large` where
-    the size did not change, a `preferredFont` font, `withSize(_:)` of a scaled font, and a font made from a scaled font's
-    descriptor. Of a case where the process ends, record only that it ended, with its precondition (R66).
+- NaN and infinite values (Nashi: NaN stays NaN, an infinity stays itself) and NaN or infinite maximums (NaN is no limit).
+- Rounding under an unknown text style (Nashi: to thirds, as for the others).
+- Equality of scaled fonts that differ only in the metrics' text style, the base size, or a maximum of zero or less
+  (Nashi: equal when the fonts and the positive maximums are equal).
+- A base whose scaled size rounds to zero (Nashi: the point size is zero).
+- `traitCollection.preferredContentSizeCategory` of a view (Nashi: `large`, its one setting).
 
 ## Probe coverage notes
 

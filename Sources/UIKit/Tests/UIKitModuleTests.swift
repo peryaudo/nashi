@@ -502,6 +502,40 @@ final class UIKitImportTests: XCTestCase {
         XCTAssertTrue(ran.silentSuccess, ran.everything)
     }
 
+    func testFontMetricsNonFiniteInputsAndTheTrapOnScalingAgain() throws {
+        let build = try ModuleBuild.made()
+        let source = """
+            import UIKit
+            @MainActor func check() {
+            let metrics = UIFontMetrics.default
+            let traits = UITraitCollection(preferredContentSizeCategory: .accessibilityExtraExtraExtraLarge)
+            precondition(metrics.scaledValue(for: .nan, compatibleWith: traits).isNaN)
+            precondition(metrics.scaledValue(for: .infinity, compatibleWith: traits) == .infinity)
+            precondition(metrics.scaledValue(for: -.infinity, compatibleWith: traits) == -.infinity)
+            let base = UIFont.systemFont(ofSize: 17)
+            for maximum in [CGFloat.nan, .infinity, -.infinity, 0] {
+                let font = metrics.scaledFont(for: base, maximumPointSize: maximum, compatibleWith: traits)
+                precondition(font.pointSize == 48, "\\(maximum) \\(font.pointSize)")
+            }
+            print("scaled once")
+            fflush(stdout)
+            _ = metrics.scaledFont(for: metrics.scaledFont(for: base))
+            }
+            MainActor.assumeIsolated { check() }
+            """
+        let compiled = try build.compile(source, name: "font-metrics-inputs", with: build.flags)
+        XCTAssertTrue(compiled.ended.silentSuccess, compiled.ended.everything)
+        guard compiled.ended.silentSuccess else { return }
+        let fonts = repository.appendingPathComponent("ThirdParty/liberation-fonts")
+        let ran = try execute(["/usr/bin/env",
+                               "NASHI_SYSTEM_FONT_REGULAR=\(fonts.appendingPathComponent("LiberationSans-Regular.ttf").path)",
+                               "NASHI_SYSTEM_FONT_BOLD=\(fonts.appendingPathComponent("LiberationSans-Bold.ttf").path)",
+                               compiled.program.path])
+        XCTAssertTrue(ran.signalled, ran.everything)
+        XCTAssertTrue(ran.everything.contains("scaled once"), ran.everything)
+        XCTAssertTrue(ran.everything.contains("a font returned by UIFontMetrics was scaled again"), ran.everything)
+    }
+
     func testDynamicColorEquality() throws {
         let build = try ModuleBuild.made()
         let source = """

@@ -14,8 +14,15 @@ public enum UIUserInterfaceStyle: Int, Equatable, Sendable {
 open class UITraitCollection: NSObject, @unchecked Sendable {
     public let userInterfaceStyle: UIUserInterfaceStyle
 
-    public init(userInterfaceStyle: UIUserInterfaceStyle) {
+    internal let contentSizeCategory: UIContentSizeCategory
+
+    public convenience init(userInterfaceStyle: UIUserInterfaceStyle) {
+        self.init(userInterfaceStyle: userInterfaceStyle, contentSizeCategory: .unspecified)
+    }
+
+    internal init(userInterfaceStyle: UIUserInterfaceStyle, contentSizeCategory: UIContentSizeCategory) {
         self.userInterfaceStyle = userInterfaceStyle
+        self.contentSizeCategory = contentSizeCategory
         super.init()
     }
 }

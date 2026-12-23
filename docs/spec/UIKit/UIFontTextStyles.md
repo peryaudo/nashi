@@ -247,7 +247,9 @@ The target has no Apple font. These are choices of Nashi, not statements about A
   `preferred_resize` and `bold_resize` record copy equality and equality
   of resized fonts. Preferred body leading scales with its original size
   in the recorded resize. Preferred lineHeight excludes leading, even
-  when leading is nonzero, qualifying D11.
+  when leading is nonzero, qualifying D11. A named font's does too:
+  `UIKit/UIFontMetrics/font_metrics_bold_extra_small` records it for
+  LiberationSans-Bold, whose leading is nonzero.
 
 The default-style size and leading table comes from these public records.
 The S16 and S22 samples establish a model of x-height in design units:

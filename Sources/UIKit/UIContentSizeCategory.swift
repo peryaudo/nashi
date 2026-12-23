@@ -4,43 +4,46 @@
 internal import NashiRuntime
 
 public struct UIContentSizeCategory: RawRepresentable, Hashable, Sendable {
-    public init(rawValue: String) { nashiUnimplemented("UIContentSizeCategory.init(rawValue:)") }
+    public init(rawValue: String) { self.rawValue = rawValue }
     public let rawValue: String
 
-    public static var unspecified: UIContentSizeCategory { nashiUnimplemented("UIContentSizeCategory.unspecified") }
-    public static var extraSmall: UIContentSizeCategory { nashiUnimplemented("UIContentSizeCategory.extraSmall") }
-    public static var small: UIContentSizeCategory { nashiUnimplemented("UIContentSizeCategory.small") }
-    public static var medium: UIContentSizeCategory { nashiUnimplemented("UIContentSizeCategory.medium") }
-    public static var large: UIContentSizeCategory { nashiUnimplemented("UIContentSizeCategory.large") }
-    public static var extraLarge: UIContentSizeCategory { nashiUnimplemented("UIContentSizeCategory.extraLarge") }
-    public static var extraExtraLarge: UIContentSizeCategory {
-        nashiUnimplemented("UIContentSizeCategory.extraExtraLarge")
-    }
-    public static var extraExtraExtraLarge: UIContentSizeCategory {
-        nashiUnimplemented("UIContentSizeCategory.extraExtraExtraLarge")
-    }
+    public static var unspecified: UIContentSizeCategory { .init(rawValue: "_UICTContentSizeCategoryUnspecified") }
+    public static var extraSmall: UIContentSizeCategory { .init(rawValue: "UICTContentSizeCategoryXS") }
+    public static var small: UIContentSizeCategory { .init(rawValue: "UICTContentSizeCategoryS") }
+    public static var medium: UIContentSizeCategory { .init(rawValue: "UICTContentSizeCategoryM") }
+    public static var large: UIContentSizeCategory { .init(rawValue: "UICTContentSizeCategoryL") }
+    public static var extraLarge: UIContentSizeCategory { .init(rawValue: "UICTContentSizeCategoryXL") }
+    public static var extraExtraLarge: UIContentSizeCategory { .init(rawValue: "UICTContentSizeCategoryXXL") }
+    public static var extraExtraExtraLarge: UIContentSizeCategory { .init(rawValue: "UICTContentSizeCategoryXXXL") }
     public static var accessibilityMedium: UIContentSizeCategory {
-        nashiUnimplemented("UIContentSizeCategory.accessibilityMedium")
+        .init(rawValue: "UICTContentSizeCategoryAccessibilityM")
     }
     public static var accessibilityLarge: UIContentSizeCategory {
-        nashiUnimplemented("UIContentSizeCategory.accessibilityLarge")
+        .init(rawValue: "UICTContentSizeCategoryAccessibilityL")
     }
     public static var accessibilityExtraLarge: UIContentSizeCategory {
-        nashiUnimplemented("UIContentSizeCategory.accessibilityExtraLarge")
+        .init(rawValue: "UICTContentSizeCategoryAccessibilityXL")
     }
     public static var accessibilityExtraExtraLarge: UIContentSizeCategory {
-        nashiUnimplemented("UIContentSizeCategory.accessibilityExtraExtraLarge")
+        .init(rawValue: "UICTContentSizeCategoryAccessibilityXXL")
     }
     public static var accessibilityExtraExtraExtraLarge: UIContentSizeCategory {
-        nashiUnimplemented("UIContentSizeCategory.accessibilityExtraExtraExtraLarge")
+        .init(rawValue: "UICTContentSizeCategoryAccessibilityXXXL")
     }
+
+    /// The sized categories, smallest first.
+    internal static let sized: [UIContentSizeCategory] = [
+        .extraSmall, .small, .medium, .large, .extraLarge, .extraExtraLarge, .extraExtraExtraLarge,
+        .accessibilityMedium, .accessibilityLarge, .accessibilityExtraLarge, .accessibilityExtraExtraLarge,
+        .accessibilityExtraExtraExtraLarge,
+    ]
 }
 
 extension UITraitCollection {
     public convenience init(preferredContentSizeCategory: UIContentSizeCategory) {
-        nashiUnimplemented("UITraitCollection.init(preferredContentSizeCategory:)")
+        let known = UIContentSizeCategory.sized.contains(preferredContentSizeCategory)
+        self.init(userInterfaceStyle: .unspecified,
+                  contentSizeCategory: known ? preferredContentSizeCategory : .unspecified)
     }
-    public var preferredContentSizeCategory: UIContentSizeCategory {
-        nashiUnimplemented("UITraitCollection.preferredContentSizeCategory")
-    }
+    public var preferredContentSizeCategory: UIContentSizeCategory { contentSizeCategory }
 }

@@ -1070,7 +1070,10 @@ open class UIView: UIResponder, @preconcurrency NSCoding {
         ownUserInterfaceStyle != .unspecified ? ownUserInterfaceStyle : superview?.effectiveUserInterfaceStyle ?? .light
     }
     internal var userInterfaceStyleHandler: (() -> Void)?
-    internal var styleTraits: UITraitCollection { UITraitCollection(userInterfaceStyle: effectiveUserInterfaceStyle) }
+    internal var styleTraits: UITraitCollection {
+        // The one content size setting (docs/spec/UIKit/UIFontMetrics.md U7).
+        UITraitCollection(userInterfaceStyle: effectiveUserInterfaceStyle, contentSizeCategory: .large)
+    }
     open var traitCollection: UITraitCollection { styleTraits }
     // Runs when the effective style may have changed: an override or a new superview.
     internal func userInterfaceStyleDidChange() {

@@ -22,10 +22,16 @@ open class UIFont: NSObject, NSCopying, NSSecureCoding, @unchecked Sendable {
     internal let category: Int
     internal let boldFactory: Bool
     private let isNavigationFont: Bool
+    /// Set on the fonts a `UIFontMetrics` returns, which it refuses to scale again.
+    private let scaling: Scaling?
+
+    private struct Scaling: Hashable {
+        let maximumPointSize: CGFloat?
+    }
 
     private init(size: CGFloat, weight: Weight, face: FontFace, isSystem: Bool,
                  style: TextStyle? = nil, category: Int = TextStyle.largeCategory,
-                 boldFactory: Bool = false, isNavigationFont: Bool = false) {
+                 boldFactory: Bool = false, isNavigationFont: Bool = false, scaling: Scaling? = nil) {
         self.face = face
         self.isSystem = isSystem
         self.size = size
@@ -34,7 +40,17 @@ open class UIFont: NSObject, NSCopying, NSSecureCoding, @unchecked Sendable {
         self.category = category
         self.boldFactory = boldFactory
         self.isNavigationFont = isNavigationFont
+        self.scaling = scaling
         super.init()
+    }
+
+    internal var isScaled: Bool { scaling != nil }
+
+    /// This font at `pointSize` as a `UIFontMetrics` result made with the cap `maximumPointSize`.
+    internal func scaled(to pointSize: CGFloat, maximumPointSize: CGFloat?) -> UIFont {
+        UIFont(size: pointSize, weight: weight, face: face, isSystem: isSystem, style: style, category: category,
+               boldFactory: boldFactory, isNavigationFont: isNavigationFont,
+               scaling: Scaling(maximumPointSize: maximumPointSize))
     }
 
     public convenience init?(name fontName: String, size fontSize: CGFloat) {
@@ -194,10 +210,8 @@ open class UIFont: NSObject, NSCopying, NSSecureCoding, @unchecked Sendable {
         if isUnknownStyle { return pointSize * 6.275391 / 12 }
         return pointSize * weight.xHeightUnits(at: pointSize) / 2048
     }
-    open var lineHeight: CGFloat {
-        if !isSystem && pointSize.isFinite { return ascender - descender + leading }
-        return ascender - descender
-    }
+    // Without the leading (docs/spec/UIKit/UIFontTextStyles.md S15).
+    open var lineHeight: CGFloat { ascender - descender }
 
     open class var labelFontSize: CGFloat { 17 } // docs/spec/UIKit/UIFontTextStyles.md S3
     open class var buttonFontSize: CGFloat { 18 } // docs/spec/UIKit/UIFontTextStyles.md S3
@@ -210,7 +224,7 @@ open class UIFont: NSObject, NSCopying, NSSecureCoding, @unchecked Sendable {
     open func copy(with zone: NSZone? = nil) -> Any { self }
     open override func isEqual(_ object: Any?) -> Bool {
         guard let other = object as? UIFont else { return false }
-        return size == other.size && face.postScript == other.face.postScript && isSystem == other.isSystem && weight == other.weight && style == other.style && category == other.category && boldFactory == other.boldFactory && isNavigationFont == other.isNavigationFont
+        return size == other.size && face.postScript == other.face.postScript && isSystem == other.isSystem && weight == other.weight && style == other.style && category == other.category && boldFactory == other.boldFactory && isNavigationFont == other.isNavigationFont && scaling == other.scaling
     }
     open override var hash: Int {
         var hasher = Hasher()
@@ -222,6 +236,7 @@ open class UIFont: NSObject, NSCopying, NSSecureCoding, @unchecked Sendable {
         hasher.combine(category)
         hasher.combine(boldFactory)
         hasher.combine(isNavigationFont)
+        hasher.combine(scaling)
         return hasher.finalize()
     }
 }
