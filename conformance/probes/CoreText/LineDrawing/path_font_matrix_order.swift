@@ -44,11 +44,47 @@ func probe_CoreText_LineDrawing_path_font_matrix_order(_ r: Recorder) {
         if !matches { r.record("testFontAvailable", false) }
         return matches ? font : nil
     }
+    // A 256 by 256 white bitmap; sample points are in its own coordinates, y upward from the bottom.
+    func canvas() -> CGContext? {
+        guard let context = CGContext(data: nil, width: 256, height: 256, bitsPerComponent: 8, bytesPerRow: 0,
+                                      space: CGColorSpaceCreateDeviceRGB(),
+                                      bitmapInfo: CGImageAlphaInfo.premultipliedLast.rawValue) else {
+            r.record("context", false)
+            return nil
+        }
+        context.saveGState()
+        context.setFillColor(red: 1, green: 1, blue: 1, alpha: 1)
+        context.fill(CGRect(x: 0, y: 0, width: 256, height: 256))
+        context.restoreGState()
+        return context
+    }
+    func sample(_ key: String, _ context: CGContext, _ points: [(Double, Double)]) {
+        guard let data = context.data else { r.record(key + ".data", false); return }
+        let bytes = data.assumingMemoryBound(to: UInt8.self)
+        let stride = context.bytesPerRow
+        let values: [[Double]] = points.map { point in
+            let offset = (255 - Int(point.1)) * stride + Int(point.0) * 4
+            return (0..<4).map { Double(bytes[offset + $0]) / 255 }
+        }
+        r.record(key, values, as: .sample)
+    }
+    func position(_ key: String, _ context: CGContext) {
+        r.record(key, context.textPosition, as: .geometry)
+    }
     func glyphs(_ text: String, _ font: CTFont) -> [CGGlyph] {
         let units = Array(text.utf16)
         var out = [CGGlyph](repeating: 0, count: units.count)
         _ = CTFontGetGlyphsForCharacters(font, units, &out, units.count)
         return out
+    }
+    func draw(_ text: String, _ font: CTFont, _ positions: [CGPoint], _ context: CGContext) {
+        let found = glyphs(text, font)
+        CTFontDrawGlyphs(font, found, positions, found.count, context)
+    }
+    func line(_ text: String, _ font: CTFont, _ extra: [NSAttributedString.Key: Any] = [:]) -> CTLine {
+        var attributes: [NSAttributedString.Key: Any] = [NSAttributedString.Key(kCTFontAttributeName as String): font]
+        for (key, value) in extra { attributes[key] = value }
+        return CTLineCreateWithAttributedString(NSAttributedString(string: text, attributes: attributes) as CFAttributedString)
     }
     func elements(_ key: String, _ path: CGPath?) {
         guard let path else { r.record(key, nil as Int?); return }
@@ -86,4 +122,22 @@ func probe_CoreText_LineDrawing_path_font_matrix_order(_ r: Recorder) {
     var extra = CGAffineTransform(a: 1, b: 0, c: 0, d: 3, tx: 20, ty: 0)
     box("fontOnly", CTFontCreatePathForGlyph(font, glyphs("I", font)[0], nil))
     box("both", CTFontCreatePathForGlyph(font, glyphs("I", font)[0], &extra))
+    var stretch = CGAffineTransform(a: 2, b: 0, c: 0, d: 1.5, tx: 0, ty: 0)
+    var shifted = CGAffineTransform(a: 2, b: 0, c: 0, d: 1.5, tx: 10, ty: 5)
+    for (name, matrix) in [("stretch", stretch), ("shifted", shifted)] {
+        var copy = matrix
+        let made = CTFontCreateWithName("LiberationSans" as CFString, 64, &copy)
+        guard let glyphCanvas = canvas(), let lineCanvas = canvas() else { return }
+        draw("II", made, [CGPoint(x: 20, y: 30), CGPoint(x: 100, y: 30)], glyphCanvas)
+        sample(name + ".glyphs", glyphCanvas, [(29, 70), (37, 70), (37, 90), (47, 70), (57, 70), (117, 70), (217, 70)])
+        let drawn = line("II", made)
+        var ascent: CGFloat = 0, descent: CGFloat = 0, leading: CGFloat = 0
+        let width = CTLineGetTypographicBounds(drawn, &ascent, &descent, &leading)
+        r.record(name + ".bounds", [width, Double(ascent), Double(descent), Double(leading)], as: .geometry)
+        r.record(name + ".ascent", CTFontGetAscent(made), as: .geometry)
+        lineCanvas.textPosition = CGPoint(x: 20, y: 30)
+        CTLineDraw(drawn, lineCanvas)
+        sample(name + ".line", lineCanvas, [(29, 70), (37, 70), (37, 90), (47, 70), (55, 70), (73, 70)])
+        position(name + ".position", lineCanvas)
+    }
 }

@@ -134,20 +134,29 @@ Drawing mode
 - U25. A clip mode paints, then intersects the clip with the glyphs' fill; the glyphs of one call join, and
   `restoreGState` removes the clip (`mode_painted_clips`, `mode_clip_joins_glyphs`, `mode_clip_restored`).
 
+## Asked, not yet answered
+
+The probes named record these; the goldens on hand do not hold the new records yet.
+
+- U26. A font with a matrix, (2, 1.5) alone and with a translation: whether it shapes outlines only or also
+  moves the positions given to `CTFontDrawGlyphs` and the advances of `CTLineDraw`, and what the typographic
+  bounds and `CTFontGetAscent` read (`path_font_matrix_order`). The implementation applies the linear part to
+  outlines only; metrics and lines of such a font are not implemented.
+- U27. Under `.clip`, whether the two colors of a line and the two lines of a frame join into one region or
+  intersect (`mode_clip_joins_glyphs`). The implementation joins the colors; such a frame is not implemented.
+- U28. Under `.clip`, whether a line of one space leaves everything or nothing to paint (`mode_line_clip`). Not
+  implemented.
+- U29. Whether the offset the shaper gives a combining mark passes through a text matrix of scale 2
+  (`line_scaled_matrix`). The implementation does not pass it through.
+- U30. Whether drawing an empty line keeps the context's fill color (`line_empty_and_newline`). The
+  implementation keeps it.
+
 ## Not probed
 
 Each names what the implementation does and the inputs that would settle it.
 
-- A font with a non-identity matrix: paths and drawing apply its linear part to outlines, not to positions
-  (draw with scale (2, 1) through `CTFontDrawGlyphs` and `CTLineDraw`); its metrics and lines of it are not
-  implemented.
-- A clip mode on a line of two colors joins them into one region; on a frame of two or more lines, and on a call
-  without any outline (a space alone), it is not implemented (draw each, then fill).
 - A clip mode together with `invisible` or a count of 0 keeping the clip: count 0 changes nothing here (count 0
   under `.clip`, then fill).
-- A glyph offset of the shaper (combining marks) does not pass through the text matrix in `CTLineDraw` (a
-  combining mark under a scaled matrix).
-- An empty line leaves the fill color (set a color, draw "", fill).
 - A negative glyph or character count, a non-finite position, matrix or font size, a drawing mode beyond 7, and
   an attribute value of another type are not implemented.
 

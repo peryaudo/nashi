@@ -88,4 +88,10 @@ func probe_CoreText_LineDrawing_line_empty_and_newline(_ r: Recorder) {
         sample(item.0 + ".pixels", context, [(37, 70), (73, 70)])
         position(item.0 + ".position", context)
     }
+    guard let kept = canvas() else { return }
+    kept.setFillColor(red: 1, green: 0, blue: 0, alpha: 1)
+    kept.textPosition = CGPoint(x: 20, y: 30)
+    CTLineDraw(line("", font), kept)
+    kept.fill(CGRect(x: 180, y: 180, width: 40, height: 40))
+    sample("empty.fillColor", kept, [(200, 200)])
 }

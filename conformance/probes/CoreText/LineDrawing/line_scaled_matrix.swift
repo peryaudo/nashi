@@ -86,4 +86,9 @@ func probe_CoreText_LineDrawing_line_scaled_matrix(_ r: Recorder) {
     sample("pixels", context, [(37, 70), (55, 70), (73, 70)])
     position("position", context)
     matrix("matrix", context)
+    guard let marked = canvas() else { return }
+    marked.textMatrix = CGAffineTransform(a: 2, b: 0, c: 0, d: 2, tx: 20, ty: 30)
+    CTLineDraw(line("T\u{0304}", font), marked)
+    sample("mark.pixels", marked, [(12, 131), (30, 131), (50, 131), (70, 131), (25, 122), (50, 122)])
+    position("mark.position", marked)
 }

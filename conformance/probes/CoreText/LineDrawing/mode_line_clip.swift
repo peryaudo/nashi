@@ -88,4 +88,12 @@ func probe_CoreText_LineDrawing_mode_line_clip(_ r: Recorder) {
     context.setFillColor(red: 0.9, green: 0.2, blue: 0.1, alpha: 1)
     context.fill(CGRect(x: 0, y: 0, width: 256, height: 256))
     sample("pixels", context, [(37, 70), (26, 70), (50, 70), (37, 125)])
+    guard let blank = canvas() else { return }
+    blank.setTextDrawingMode(.clip)
+    blank.textPosition = CGPoint(x: 20, y: 30)
+    CTLineDraw(line(" ", font), blank)
+    position("space.position", blank)
+    blank.setFillColor(red: 0.9, green: 0.2, blue: 0.1, alpha: 1)
+    blank.fill(CGRect(x: 0, y: 0, width: 256, height: 256))
+    sample("space.pixels", blank, [(37, 70), (200, 200)])
 }
