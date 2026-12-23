@@ -164,4 +164,11 @@ func probe_CoreText_FontDescriptors_font_from_empty_descriptor(_ r: Recorder) {
     faceInfo("boldTraitOnly", [kCTFontTraitsAttribute as String: bold])
     faceInfo("weightTraitOnly", [kCTFontTraitsAttribute as String: heavy])
     faceInfo("boldStyleOnly", [kCTFontStyleNameAttribute as String: "Bold"])
+    let alone: [(String, CTFontSymbolicTraits)] = [
+        ("italicOnly", [.traitItalic]), ("monoSpaceOnly", [.traitMonoSpace]), ("boldMonoSpace", [.traitBold, .traitMonoSpace]),
+    ]
+    for (label, value) in alone {
+        let wanted: [String: Any] = [kCTFontSymbolicTrait as String: NSNumber(value: value.rawValue)]
+        faceInfo(label, [kCTFontTraitsAttribute as String: wanted])
+    }
 }

@@ -280,7 +280,8 @@ The set holds at most eighty public probes, so these share a probe with a neighb
   recorded by `font_matrix_from_call_and_descriptor`.
 - U15, traits without a face or a family: the font for the family `Liberation Sans` with italic and with bold and
   italic is recorded by `font_from_family_and_symbolic_bold`; for a descriptor with only a bold symbolic trait, only
-  the weight trait 0.4 or only the style `Bold`, by `font_from_empty_descriptor`. Each records whether the font is a
+  the weight trait 0.4 or only the style `Bold`, and only the symbolic traits italic, monospace, or bold and
+  monospace, by `font_from_empty_descriptor`. Each records whether the font is a
   test font, its name if so, its size and its symbolic traits; the goldens are the answer.
 
 ## Not probed
