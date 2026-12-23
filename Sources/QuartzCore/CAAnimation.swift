@@ -79,8 +79,8 @@ open class CAAnimation: NSObject, NSSecureCoding, NSCopying, CAMediaTiming, CAAc
     // answers its class's default, and nil or zero without one.
     private var storage: [String: Any] = [:]
 
-    // A convenience initializer, so that `init()` stays the inherited one.
-    public required convenience init?(coder: NSCoder) { nashiUnimplemented("CAAnimation.init(coder:)") }
+    public override init() { super.init() }
+    public required init?(coder: NSCoder) { nashiUnimplemented("CAAnimation.init(coder:)") }
     open func encode(with coder: NSCoder) { nashiUnimplemented("CAAnimation.encode(with:)") }
     // https://developer.apple.com/documentation/foundation/nssecurecoding/supportssecurecoding
     open class var supportsSecureCoding: Bool { true }
@@ -98,6 +98,10 @@ open class CAAnimation: NSObject, NSSecureCoding, NSCopying, CAMediaTiming, CAAc
         case "removedOnCompletion": return NSNumber(value: true)
         case "speed": return NSNumber(value: Float(1))
         case "fillMode": return CAMediaTimingFillMode.removed.rawValue
+        // Every class answers these three, whether or not it has the property.
+        case "calculationMode": return CAAnimationCalculationMode.linear.rawValue
+        case "type": return CATransitionType.fade.rawValue
+        case "endProgress": return NSNumber(value: Float(1))
         default: return nil
         }
     }
@@ -302,10 +306,6 @@ public struct CAAnimationRotationMode: RawRepresentable, Hashable, Sendable {
 
 @objc(CAKeyframeAnimation)
 open class CAKeyframeAnimation: CAPropertyAnimation {
-    override class func classDefault(_ key: String) -> Any? {
-        key == "calculationMode" ? CAAnimationCalculationMode.linear.rawValue : super.classDefault(key)
-    }
-
     @objc open var values: [Any]? {
         get { stored("values") }
         set { store(newValue, "values") }
@@ -452,14 +452,6 @@ public struct CATransitionSubtype: RawRepresentable, Hashable, Sendable {
 
 @objc(CATransition)
 open class CATransition: CAAnimation {
-    override class func classDefault(_ key: String) -> Any? {
-        switch key {
-        case "type": return CATransitionType.fade.rawValue
-        case "endProgress": return NSNumber(value: Float(1))
-        default: return super.classDefault(key)
-        }
-    }
-
     open var type: CATransitionType {
         get { CATransitionType(rawValue: stored("type") ?? "") }
         set { store(newValue.rawValue, "type") }

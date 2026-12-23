@@ -5291,6 +5291,23 @@
       "compileProbe": "QuartzCore/AnimationObjects/compile_type_CAAnimation"
     },
     {
+      "name": "CAAnimation.init()",
+      "kind": "init",
+      "declaration": "init()",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.5",
+        "tvOS": "9.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/objectivec/nsobject-swift.class/init()",
+      "area": "QuartzCore/AnimationObjects",
+      "compileProbe": "QuartzCore/AnimationObjects/defaults_abstract_classes"
+    },
+    {
       "name": "CAAnimation.init(coder:)",
       "kind": "init",
       "declaration": "init?(coder: NSCoder)",
