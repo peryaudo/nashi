@@ -140,7 +140,11 @@ open class UIBarButtonItem: UIBarItem {
     }
     @objc open override var landscapeImagePhone: UIImage? {
         get { storedLandscapeImagePhone }
-        set { storedLandscapeImagePhone = newValue }
+        set { if systemItem == nil { storedLandscapeImagePhone = newValue } }
+    }
+    @objc open override var largeContentSizeImage: UIImage? {
+        get { super.largeContentSizeImage }
+        set { if systemItem == nil { super.largeContentSizeImage = newValue } }
     }
     @objc open override var imageInsets: UIEdgeInsets {
         get { storedImageInsets }
@@ -158,7 +162,7 @@ open class UIBarButtonItem: UIBarItem {
         }
     }
     open var customView: UIView? {
-        didSet { if !isEnabled { (customView as? UIControl)?.isEnabled = false } }
+        didSet { (customView as? UIControl)?.isEnabled = isEnabled }
     }
     open var changesSelectionAsPrimaryAction = false
     open var action: Selector?

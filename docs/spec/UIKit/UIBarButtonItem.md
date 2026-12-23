@@ -100,18 +100,22 @@ Assignment
 7. `target` is weak; a value passed as `target:` reads nil afterwards (`target_weak_reference`, `target_value_type`).
 8. An ordinary item keeps any width. A flexible space and the `.add` item ignore an assigned width; a fixed space keeps it
    (`width_assignment_range`, `width_on_spaces_and_system_item`).
-9. A system item ignores assigned `title` and `image` and takes `style` and `action`; so does a flexible space the title, which
-   contradicts nothing documented. A custom view item keeps all four, and assigning a view keeps the title (`assignment_to_*`,
-   `custom_view_assigned_to_titled_item`).
-10. `.done` equals `.prominent`. Assigning `.bordered` reads back `.plain` (`Style_done_equality`, `style_assignment_readback`).
-11. A disabled item disables a `UIControl` that is or becomes its custom view; `isUserInteractionEnabled` stays
-    (`disabling_custom_view_item`, `custom_view_added_to_disabled_item`).
+9. A system item, spaces included, ignores assigned `title` and `image` and takes `style` and `action`; `.add` also ignores
+   `landscapeImagePhone` and `largeContentSizeImage`. A custom view item keeps title, image, style and action, and assigning a view
+   keeps the title (`assignment_to_*`, `custom_view_assigned_to_titled_item`). `width` assigned to `.done`, `.save` and `.close` is
+   ignored as well (`width_on_spaces_and_system_item`).
+10. `.done` equals `.prominent`. `.bordered`, assigned or passed to the title initializer, reads back `.plain`
+    (`Style_done_equality`, `style_assignment_readback`, `title_initializer_nil_arguments`).
+11. A `UIControl` that is or becomes the custom view takes the item's `isEnabled`, so re-enabling the item enables it and an
+    enabled item enables a disabled control; `isUserInteractionEnabled` stays (`disabling_custom_view_item`,
+    `custom_view_added_to_disabled_item`).
 12. `tintColor` reads nil until assigned and after nil; it does not change the custom view's (`tintColor_*`).
 13. `possibleTitles` (also empty), `identifier`, `tag`, the images and insets read back (`possibleTitles_readback`,
     `tag_title_identifier_readback`, `image_slots_and_insets_readback`).
 - Selection and hiding are kept on spaces and custom view items too (`selection_on_space_and_custom_view`).
 - The vertical adjustments are kept per metrics, the background and the back button apart. After setting `.default` or `.compact`
-  alone, the prompt metric of the same size reads the same value; the other size does not change (`*_vertical_adjustment_per_metrics`).
+  alone, the prompt metric of the same size reads the same value; the other size does not change. A prompt metric set on its own
+  keeps its value, also when its base metric is set later, and leaves the base metric alone (`*_vertical_adjustment_per_metrics`).
 
 Raw values
 
@@ -123,7 +127,9 @@ Raw values
 Equality and groups
 
 14. Items with equal properties are unequal, but two flexible spaces are equal, and two fixed spaces of one width
-    (`equality_of_equal_items`, `equality_of_spaces`).
+    (`equality_of_equal_items`, `equality_of_spaces`). Two `.add` items are unequal, as are fixed spaces of different widths and a
+    flexible against a fixed space; `tag`, `tintColor` and `isEnabled` do not tell spaces apart. A space made from its system
+    item equals the factory's and hides the shared background too (`system_space_items_against_factories`).
 15. A group method makes a group that `buttonGroup` reads, a second call moves the item, the group retains the item and the item does
     not retain the group (`*_group_membership`, `group_release_and_item_retention`).
 
@@ -139,36 +145,21 @@ Navigation item
 18. Both arrays are nil until assigned and after assigning nil (`navigation_initial_and_nil_assignment`).
 19. An assigned `[]` reads `[]` (`navigation_empty_array`).
 20. Assigning the single property gives `[item]` on a nil array and replaces the first element; an item already in the array is moved
-    to the front, the others kept. Nil removes the first element, and removing the last leaves nil (`navigation_single_*`).
+    to the front, the others kept (of a repeated item the first occurrence). Nil leaves `[]` as it is and otherwise removes the first element, and removing the last leaves nil (`navigation_single_*`).
 21. An item may repeat in an array and be in both sides and in two navigation items (`navigation_duplicate_items`).
 22. The `set…(_:animated:)` methods leave the state of assignment (`navigation_*_with_animation_flag`).
 23. The navigation item retains its items; the array is a value (`navigation_item_retention`, `navigation_array_copy`).
 24. `leftItemsSupplementBackButton` reads back with no bar (`navigation_supplement_back_button_flag`).
 
-Further inputs of the items above
-
-25. System space items against the factories: `hidesSharedBackground`, and `==` with `flexibleSpace()` and `fixedSpace(0)`
-    (items 4 and 14). `isEqual` of spaces that differ in width, kind, `tag`, `tintColor` or `isEnabled`, and of two `.add` items.
-26. `width` assigned to `.done`, `.save` and `.close`; `title` and `image` assigned to a `.fixedSpace` item, the other two image
-    slots to `.add`; the style read after the title initializer is given `.bordered`.
-27. Vertical adjustments with only prompt metrics set, and with a prompt metric set before its base metric.
-28. A custom-view control after its item is re-enabled; a disabled control given to an enabled item.
-29. `leftBarButtonItem = b` on `[a, b, b]`, and `= nil` on `[]`.
-
 ## Not probed
 
 What Nashi does is in brackets; each is settled by reading the same property on the inputs named.
 
-- Spaces made by `init(barButtonSystemItem: .flexibleSpace / .fixedSpace, …)`: `hidesSharedBackground` and equality [as the factories].
-- `isEqual` of fixed spaces of different widths, of a space with differing `tag`, `tintColor` or `isEnabled`, and of two equal
-  non-space system items [unequal widths unequal; other properties not compared; system items by identity].
-- `width` assigned to system items other than `.add`, `.flexibleSpace` and `.fixedSpace` [ignored, as `.add`]; `title` and `image`
-  assigned to a fixed space [ignored]; `landscapeImagePhone` and `largeContentSizeImage` assigned to a system item [kept].
-- `style: .bordered` passed to an initializer [plain, as assignment].
-- A prompt metric set on its own, or before its base metric [it keeps its own value].
-- Enabling a disabled item with a control, or giving an enabled item a disabled control [enabling enables; assigning leaves it].
+- `width` assigned to system items other than `.add`, `.done`, `.save`, `.close` and the two spaces [ignored].
+- `landscapeImagePhone` and `largeContentSizeImage` assigned to system items other than `.add` [ignored, as `.add`]; the three
+  inset properties assigned to a system item [kept].
+- `init(customView:)` with a disabled `UIControl` [enabled, as assignment to an enabled item].
 - `Badge.stringValue` of larger counts, and in another locale [the locale's integer format].
-- The single property assigned on an array holding the item twice [the first occurrence moves]; nil assigned on `[]` [stays `[]`].
 - No public call taps a bar button item in the oracle's host app, so B5, B8 and B12 are not observed.
 
 ## Ended the process
