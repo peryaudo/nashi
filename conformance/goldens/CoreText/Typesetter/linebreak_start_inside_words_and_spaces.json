@@ -1,0 +1,38 @@
+{
+  "probe": "CoreText/Typesetter/linebreak_start_inside_words_and_spaces",
+  "records": [
+    {
+      "key": "start1",
+      "kind": "value",
+      "value": [5, 5, 5]
+    },
+    {
+      "key": "start2",
+      "kind": "value",
+      "value": [4, 4, 8]
+    },
+    {
+      "key": "start3",
+      "kind": "value",
+      "value": [3, 3, 7]
+    },
+    {
+      "key": "start4",
+      "kind": "value",
+      "value": [2, 6, 6]
+    },
+    {
+      "key": "start5",
+      "kind": "value",
+      "value": [1, 5, 5]
+    },
+    {
+      "key": "start6",
+      "kind": "value",
+      "value": [4, 4, 7]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c4bd08f3650f89b6b9749043b0bc2d6e6c602821fc782157df44c6451354238a"
+}

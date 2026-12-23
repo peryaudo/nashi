@@ -1,0 +1,176 @@
+{
+  "probe": "CoreText/Typesetter/shape_two_rects_abreast",
+  "records": [
+    {
+      "key": "level.stringRange",
+      "kind": "value",
+      "value": [0, 239]
+    },
+    {
+      "key": "level.visibleRange",
+      "kind": "value",
+      "value": [0, 48]
+    },
+    {
+      "key": "level.count",
+      "kind": "value",
+      "value": 6
+    },
+    {
+      "key": "level.origins",
+      "kind": "geometry",
+      "value": [
+        [0.0, 52.0],
+        [120.0, 52.0],
+        [0.0, 32.0],
+        [120.0, 32.0],
+        [0.0, 12.0],
+        [120.0, 12.0]
+      ]
+    },
+    {
+      "key": "level.ranges",
+      "kind": "value",
+      "value": [
+        [0, 8],
+        [8, 8],
+        [16, 8],
+        [24, 8],
+        [32, 8],
+        [40, 8]
+      ]
+    },
+    {
+      "key": "level.trailing",
+      "kind": "geometry",
+      "value": [10.0, 10.0, 10.0, 10.0, 10.0, 10.0]
+    },
+    {
+      "key": "level.lines",
+      "kind": "text",
+      "value": {
+        "height": 120.0,
+        "lines": [
+          {
+            "height": 20.0,
+            "range": [0, 8],
+            "width": 80.0
+          },
+          {
+            "height": 20.0,
+            "range": [8, 8],
+            "width": 80.0
+          },
+          {
+            "height": 20.0,
+            "range": [16, 8],
+            "width": 80.0
+          },
+          {
+            "height": 20.0,
+            "range": [24, 8],
+            "width": 80.0
+          },
+          {
+            "height": 20.0,
+            "range": [32, 8],
+            "width": 80.0
+          },
+          {
+            "height": 20.0,
+            "range": [40, 8],
+            "width": 80.0
+          }
+        ],
+        "width": 80.0
+      }
+    },
+    {
+      "key": "staggered.stringRange",
+      "kind": "value",
+      "value": [0, 239]
+    },
+    {
+      "key": "staggered.visibleRange",
+      "kind": "value",
+      "value": [0, 48]
+    },
+    {
+      "key": "staggered.count",
+      "kind": "value",
+      "value": 6
+    },
+    {
+      "key": "staggered.origins",
+      "kind": "geometry",
+      "value": [
+        [120.0, 65.0],
+        [0.0, 45.0],
+        [120.0, 45.0],
+        [0.0, 25.0],
+        [120.0, 25.0],
+        [0.0, 5.0]
+      ]
+    },
+    {
+      "key": "staggered.ranges",
+      "kind": "value",
+      "value": [
+        [0, 8],
+        [8, 8],
+        [16, 8],
+        [24, 8],
+        [32, 8],
+        [40, 8]
+      ]
+    },
+    {
+      "key": "staggered.trailing",
+      "kind": "geometry",
+      "value": [10.0, 10.0, 10.0, 10.0, 10.0, 10.0]
+    },
+    {
+      "key": "staggered.lines",
+      "kind": "text",
+      "value": {
+        "height": 120.0,
+        "lines": [
+          {
+            "height": 20.0,
+            "range": [0, 8],
+            "width": 80.0
+          },
+          {
+            "height": 20.0,
+            "range": [8, 8],
+            "width": 80.0
+          },
+          {
+            "height": 20.0,
+            "range": [16, 8],
+            "width": 80.0
+          },
+          {
+            "height": 20.0,
+            "range": [24, 8],
+            "width": 80.0
+          },
+          {
+            "height": 20.0,
+            "range": [32, 8],
+            "width": 80.0
+          },
+          {
+            "height": 20.0,
+            "range": [40, 8],
+            "width": 80.0
+          }
+        ],
+        "width": 80.0
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "eb650c1c7f9852b926b66c0818ece9348a2faee56cf365c4912cc7d8d53331df"
+}

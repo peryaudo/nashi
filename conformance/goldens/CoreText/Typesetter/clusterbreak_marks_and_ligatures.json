@@ -1,0 +1,28 @@
+{
+  "probe": "CoreText/Typesetter/clusterbreak_marks_and_ligatures",
+  "records": [
+    {
+      "key": "handakuten",
+      "kind": "value",
+      "value": [1, 1, 1, 1, 3]
+    },
+    {
+      "key": "dakuten",
+      "kind": "value",
+      "value": [1, 1, 1, 1, 3]
+    },
+    {
+      "key": "ash",
+      "kind": "value",
+      "value": [1, 1, 3, 4, 4]
+    },
+    {
+      "key": "tones",
+      "kind": "value",
+      "value": [1, 1, 2, 3, 4]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "11a3ad5492398f628adea8abd7119e0d662c118e8656ab5c3e3fd1f6e4be47fe"
+}

@@ -1,0 +1,18 @@
+{
+  "probe": "CoreText/Typesetter/cobalt_pillow_dispatch",
+  "records": [
+    {
+      "key": "counts",
+      "kind": "value",
+      "value": [4, 2, 3, 1]
+    },
+    {
+      "key": "wide",
+      "kind": "value",
+      "value": [4, 3, 2]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "57a1acec00c6db6b993fd3c46667fdccfa45505000927b845a355067d579f72b"
+}

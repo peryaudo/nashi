@@ -1,0 +1,28 @@
+{
+  "probe": "CoreText/Typesetter/amber_lantern_ferry",
+  "records": [
+    {
+      "key": "selfEqual",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "otherEqual",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "otherHashEqual",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "setCount",
+      "kind": "value",
+      "value": 2
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c9dbf17218d141173e6e392e369ac0c0c3f7852fbfb92e0412b60012ff1ceb44"
+}

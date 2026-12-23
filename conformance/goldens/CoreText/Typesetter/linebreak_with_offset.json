@@ -1,0 +1,33 @@
+{
+  "probe": "CoreText/Typesetter/linebreak_with_offset",
+  "records": [
+    {
+      "key": "count0",
+      "kind": "value",
+      "value": 8
+    },
+    {
+      "key": "count1",
+      "kind": "value",
+      "value": 8
+    },
+    {
+      "key": "count2",
+      "kind": "value",
+      "value": 8
+    },
+    {
+      "key": "count3",
+      "kind": "value",
+      "value": 8
+    },
+    {
+      "key": "plain",
+      "kind": "value",
+      "value": 8
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1d312fa6ec12745e8befed0b24d3da179b31118e2c2726f6a3838a819602cb36"
+}

@@ -1,0 +1,78 @@
+{
+  "probe": "CoreText/Typesetter/line_length_zero_runs_to_end",
+  "records": [
+    {
+      "key": "zero.range",
+      "kind": "value",
+      "value": [0, 7]
+    },
+    {
+      "key": "zero.metrics",
+      "kind": "geometry",
+      "value": [17.597656, 2.402344, 0.0]
+    },
+    {
+      "key": "zero.glyphs",
+      "kind": "value",
+      "value": 7
+    },
+    {
+      "key": "zero.trailing",
+      "kind": "geometry",
+      "value": 0.0
+    },
+    {
+      "key": "zero.measure",
+      "kind": "text",
+      "value": {
+        "height": 20.0,
+        "lines": [
+          {
+            "height": 20.0,
+            "range": [0, 7],
+            "width": 70.0
+          }
+        ],
+        "width": 70.0
+      }
+    },
+    {
+      "key": "four.range",
+      "kind": "value",
+      "value": [4, 3]
+    },
+    {
+      "key": "four.metrics",
+      "kind": "geometry",
+      "value": [17.597656, 2.402344, 0.0]
+    },
+    {
+      "key": "four.glyphs",
+      "kind": "value",
+      "value": 3
+    },
+    {
+      "key": "four.trailing",
+      "kind": "geometry",
+      "value": 0.0
+    },
+    {
+      "key": "four.measure",
+      "kind": "text",
+      "value": {
+        "height": 20.0,
+        "lines": [
+          {
+            "height": 20.0,
+            "range": [4, 3],
+            "width": 30.0
+          }
+        ],
+        "width": 30.0
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "36f62689c487dc23b2b995de9e38f161e35684165c81b226132c47a474444309"
+}

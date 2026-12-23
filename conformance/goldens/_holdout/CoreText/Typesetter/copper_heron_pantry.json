@@ -1,0 +1,78 @@
+{
+  "probe": "CoreText/Typesetter/copper_heron_pantry",
+  "records": [
+    {
+      "key": "whole.range",
+      "kind": "value",
+      "value": [0, 7]
+    },
+    {
+      "key": "whole.metrics",
+      "kind": "geometry",
+      "value": [14.484375, 3.390625, 0.523438]
+    },
+    {
+      "key": "whole.glyphs",
+      "kind": "value",
+      "value": 7
+    },
+    {
+      "key": "whole.trailing",
+      "kind": "geometry",
+      "value": 0.0
+    },
+    {
+      "key": "whole.measure",
+      "kind": "text",
+      "value": {
+        "height": 18.398438,
+        "lines": [
+          {
+            "height": 18.398438,
+            "range": [0, 7],
+            "width": 51.59375
+          }
+        ],
+        "width": 51.59375
+      }
+    },
+    {
+      "key": "through.range",
+      "kind": "value",
+      "value": [0, 4]
+    },
+    {
+      "key": "through.metrics",
+      "kind": "geometry",
+      "value": [14.484375, 3.390625, 0.523438]
+    },
+    {
+      "key": "through.glyphs",
+      "kind": "value",
+      "value": 4
+    },
+    {
+      "key": "through.trailing",
+      "kind": "geometry",
+      "value": 0.0
+    },
+    {
+      "key": "through.measure",
+      "kind": "text",
+      "value": {
+        "height": 18.398438,
+        "lines": [
+          {
+            "height": 18.398438,
+            "range": [0, 4],
+            "width": 26.695313
+          }
+        ],
+        "width": 26.695313
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "fdbf875c1dc9736de3683032c36c992eee2bc819233f94be10cbac239f64765f"
+}

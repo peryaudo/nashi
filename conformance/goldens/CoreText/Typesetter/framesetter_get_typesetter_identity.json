@@ -1,0 +1,23 @@
+{
+  "probe": "CoreText/Typesetter/framesetter_get_typesetter_identity",
+  "records": [
+    {
+      "key": "sameAsGiven",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "equalToGiven",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "stableAcrossCalls",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2c4db3952f7734281cb29e5165f2e520379edab5856eb1331d4fc5bae081d037"
+}

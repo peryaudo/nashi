@@ -1,0 +1,28 @@
+{
+  "probe": "CoreText/Typesetter/linebreak_multiple_spaces",
+  "records": [
+    {
+      "key": "count0",
+      "kind": "value",
+      "value": 7
+    },
+    {
+      "key": "count1",
+      "kind": "value",
+      "value": 7
+    },
+    {
+      "key": "count2",
+      "kind": "value",
+      "value": 7
+    },
+    {
+      "key": "count3",
+      "kind": "value",
+      "value": 14
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "54faa8e1a562ebb11acc26cf98c0c1c99ad84b4f637d4300cf8c048587bbb837"
+}

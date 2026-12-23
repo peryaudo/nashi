@@ -1,0 +1,28 @@
+{
+  "probe": "CoreText/Typesetter/linebreak_start_at_hard_break",
+  "records": [
+    {
+      "key": "start3",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "start4",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "start5",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "start6",
+      "kind": "value",
+      "value": 1
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "15f1fc96dc00ba02995b6f09f316ab06ea7c57566b7effa40b604fb61420cc1f"
+}

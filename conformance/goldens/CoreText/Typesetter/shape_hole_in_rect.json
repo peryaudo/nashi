@@ -1,0 +1,260 @@
+{
+  "probe": "CoreText/Typesetter/shape_hole_in_rect",
+  "records": [
+    {
+      "key": "sameDirection.stringRange",
+      "kind": "value",
+      "value": [0, 479]
+    },
+    {
+      "key": "sameDirection.visibleRange",
+      "kind": "value",
+      "value": [0, 112]
+    },
+    {
+      "key": "sameDirection.count",
+      "kind": "value",
+      "value": 12
+    },
+    {
+      "key": "sameDirection.origins",
+      "kind": "geometry",
+      "value": [
+        [0.0, 142.0],
+        [0.0, 122.0],
+        [0.0, 102.0],
+        [140.0, 102.0],
+        [0.0, 82.0],
+        [140.0, 82.0],
+        [0.0, 62.0],
+        [140.0, 62.0],
+        [0.0, 42.0],
+        [140.0, 42.0],
+        [0.0, 22.0],
+        [0.0, 2.0]
+      ]
+    },
+    {
+      "key": "sameDirection.ranges",
+      "kind": "value",
+      "value": [
+        [0, 20],
+        [20, 20],
+        [40, 4],
+        [44, 4],
+        [48, 4],
+        [52, 4],
+        [56, 4],
+        [60, 4],
+        [64, 4],
+        [68, 4],
+        [72, 20],
+        [92, 20]
+      ]
+    },
+    {
+      "key": "sameDirection.trailing",
+      "kind": "geometry",
+      "value": [10.0, 10.0, 10.0, 10.0, 10.0, 10.0, 10.0, 10.0, 10.0, 10.0, 10.0, 10.0]
+    },
+    {
+      "key": "sameDirection.lines",
+      "kind": "text",
+      "value": {
+        "height": 240.0,
+        "lines": [
+          {
+            "height": 20.0,
+            "range": [0, 20],
+            "width": 200.0
+          },
+          {
+            "height": 20.0,
+            "range": [20, 20],
+            "width": 200.0
+          },
+          {
+            "height": 20.0,
+            "range": [40, 4],
+            "width": 40.0
+          },
+          {
+            "height": 20.0,
+            "range": [44, 4],
+            "width": 40.0
+          },
+          {
+            "height": 20.0,
+            "range": [48, 4],
+            "width": 40.0
+          },
+          {
+            "height": 20.0,
+            "range": [52, 4],
+            "width": 40.0
+          },
+          {
+            "height": 20.0,
+            "range": [56, 4],
+            "width": 40.0
+          },
+          {
+            "height": 20.0,
+            "range": [60, 4],
+            "width": 40.0
+          },
+          {
+            "height": 20.0,
+            "range": [64, 4],
+            "width": 40.0
+          },
+          {
+            "height": 20.0,
+            "range": [68, 4],
+            "width": 40.0
+          },
+          {
+            "height": 20.0,
+            "range": [72, 20],
+            "width": 200.0
+          },
+          {
+            "height": 20.0,
+            "range": [92, 20],
+            "width": 200.0
+          }
+        ],
+        "width": 200.0
+      }
+    },
+    {
+      "key": "opposite.stringRange",
+      "kind": "value",
+      "value": [0, 479]
+    },
+    {
+      "key": "opposite.visibleRange",
+      "kind": "value",
+      "value": [0, 112]
+    },
+    {
+      "key": "opposite.count",
+      "kind": "value",
+      "value": 12
+    },
+    {
+      "key": "opposite.origins",
+      "kind": "geometry",
+      "value": [
+        [0.0, 142.0],
+        [0.0, 122.0],
+        [0.0, 102.0],
+        [140.0, 102.0],
+        [0.0, 82.0],
+        [140.0, 82.0],
+        [0.0, 62.0],
+        [140.0, 62.0],
+        [0.0, 42.0],
+        [140.0, 42.0],
+        [0.0, 22.0],
+        [0.0, 2.0]
+      ]
+    },
+    {
+      "key": "opposite.ranges",
+      "kind": "value",
+      "value": [
+        [0, 20],
+        [20, 20],
+        [40, 4],
+        [44, 4],
+        [48, 4],
+        [52, 4],
+        [56, 4],
+        [60, 4],
+        [64, 4],
+        [68, 4],
+        [72, 20],
+        [92, 20]
+      ]
+    },
+    {
+      "key": "opposite.trailing",
+      "kind": "geometry",
+      "value": [10.0, 10.0, 10.0, 10.0, 10.0, 10.0, 10.0, 10.0, 10.0, 10.0, 10.0, 10.0]
+    },
+    {
+      "key": "opposite.lines",
+      "kind": "text",
+      "value": {
+        "height": 240.0,
+        "lines": [
+          {
+            "height": 20.0,
+            "range": [0, 20],
+            "width": 200.0
+          },
+          {
+            "height": 20.0,
+            "range": [20, 20],
+            "width": 200.0
+          },
+          {
+            "height": 20.0,
+            "range": [40, 4],
+            "width": 40.0
+          },
+          {
+            "height": 20.0,
+            "range": [44, 4],
+            "width": 40.0
+          },
+          {
+            "height": 20.0,
+            "range": [48, 4],
+            "width": 40.0
+          },
+          {
+            "height": 20.0,
+            "range": [52, 4],
+            "width": 40.0
+          },
+          {
+            "height": 20.0,
+            "range": [56, 4],
+            "width": 40.0
+          },
+          {
+            "height": 20.0,
+            "range": [60, 4],
+            "width": 40.0
+          },
+          {
+            "height": 20.0,
+            "range": [64, 4],
+            "width": 40.0
+          },
+          {
+            "height": 20.0,
+            "range": [68, 4],
+            "width": 40.0
+          },
+          {
+            "height": 20.0,
+            "range": [72, 20],
+            "width": 200.0
+          },
+          {
+            "height": 20.0,
+            "range": [92, 20],
+            "width": 200.0
+          }
+        ],
+        "width": 200.0
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "960026fd08c875671d3670abe9f5f15632a2a10e37d260e86fd1eebbd864c9b6"
+}

@@ -1,0 +1,33 @@
+{
+  "probe": "CoreText/Typesetter/line_equality_with_direct_line",
+  "records": [
+    {
+      "key": "directEqual",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "directHashEqual",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "explicitLengthEqual",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "repeatedEqual",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "sameObject",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e98e649aab094ed2295c564b7169204bd08928ac36609eed08b623a8b87152c2"
+}

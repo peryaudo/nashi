@@ -1,0 +1,183 @@
+{
+  "probe": "CoreText/Typesetter/shape_hard_breaks_around_hole",
+  "records": [
+    {
+      "key": "hole.stringRange",
+      "kind": "value",
+      "value": [0, 30]
+    },
+    {
+      "key": "hole.visibleRange",
+      "kind": "value",
+      "value": [0, 23]
+    },
+    {
+      "key": "hole.count",
+      "kind": "value",
+      "value": 8
+    },
+    {
+      "key": "hole.origins",
+      "kind": "geometry",
+      "value": [
+        [0.0, 142.0],
+        [0.0, 122.0],
+        [0.0, 102.0],
+        [0.0, 82.0],
+        [0.0, 62.0],
+        [0.0, 42.0],
+        [0.0, 22.0],
+        [0.0, 2.0]
+      ]
+    },
+    {
+      "key": "hole.ranges",
+      "kind": "value",
+      "value": [
+        [0, 4],
+        [4, 1],
+        [5, 4],
+        [9, 4],
+        [13, 1],
+        [14, 1],
+        [15, 4],
+        [19, 4]
+      ]
+    },
+    {
+      "key": "hole.trailing",
+      "kind": "geometry",
+      "value": [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0]
+    },
+    {
+      "key": "hole.lines",
+      "kind": "text",
+      "value": {
+        "height": 160.0,
+        "lines": [
+          {
+            "height": 20.0,
+            "range": [0, 4],
+            "width": 30.0
+          },
+          {
+            "height": 20.0,
+            "range": [4, 1],
+            "width": 0.0
+          },
+          {
+            "height": 20.0,
+            "range": [5, 4],
+            "width": 30.0
+          },
+          {
+            "height": 20.0,
+            "range": [9, 4],
+            "width": 30.0
+          },
+          {
+            "height": 20.0,
+            "range": [13, 1],
+            "width": 0.0
+          },
+          {
+            "height": 20.0,
+            "range": [14, 1],
+            "width": 0.0
+          },
+          {
+            "height": 20.0,
+            "range": [15, 4],
+            "width": 30.0
+          },
+          {
+            "height": 20.0,
+            "range": [19, 4],
+            "width": 30.0
+          }
+        ],
+        "width": 30.0
+      }
+    },
+    {
+      "key": "abreast.stringRange",
+      "kind": "value",
+      "value": [0, 17]
+    },
+    {
+      "key": "abreast.visibleRange",
+      "kind": "value",
+      "value": [0, 14]
+    },
+    {
+      "key": "abreast.count",
+      "kind": "value",
+      "value": 5
+    },
+    {
+      "key": "abreast.origins",
+      "kind": "geometry",
+      "value": [
+        [0.0, 82.0],
+        [0.0, 62.0],
+        [0.0, 42.0],
+        [0.0, 22.0],
+        [0.0, 2.0]
+      ]
+    },
+    {
+      "key": "abreast.ranges",
+      "kind": "value",
+      "value": [
+        [0, 4],
+        [4, 1],
+        [5, 4],
+        [9, 4],
+        [13, 1]
+      ]
+    },
+    {
+      "key": "abreast.trailing",
+      "kind": "geometry",
+      "value": [0.0, 0.0, 0.0, 0.0, 0.0]
+    },
+    {
+      "key": "abreast.lines",
+      "kind": "text",
+      "value": {
+        "height": 100.0,
+        "lines": [
+          {
+            "height": 20.0,
+            "range": [0, 4],
+            "width": 30.0
+          },
+          {
+            "height": 20.0,
+            "range": [4, 1],
+            "width": 0.0
+          },
+          {
+            "height": 20.0,
+            "range": [5, 4],
+            "width": 30.0
+          },
+          {
+            "height": 20.0,
+            "range": [9, 4],
+            "width": 30.0
+          },
+          {
+            "height": 20.0,
+            "range": [13, 1],
+            "width": 0.0
+          }
+        ],
+        "width": 30.0
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ac46906aa9958c8cd41c103d66429dc2a7fcdae0452dc13e8b2f8dc702dad2d9"
+}

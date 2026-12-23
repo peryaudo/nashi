@@ -1,0 +1,162 @@
+{
+  "probe": "CoreText/Typesetter/shape_continuation_frame",
+  "records": [
+    {
+      "key": "first.stringRange",
+      "kind": "value",
+      "value": [0, 239]
+    },
+    {
+      "key": "first.visibleRange",
+      "kind": "value",
+      "value": [0, 32]
+    },
+    {
+      "key": "first.count",
+      "kind": "value",
+      "value": 5
+    },
+    {
+      "key": "first.origins",
+      "kind": "geometry",
+      "value": [
+        [58.333333, 82.0],
+        [46.666667, 62.0],
+        [35.0, 42.0],
+        [23.333333, 22.0],
+        [11.666667, 2.0]
+      ]
+    },
+    {
+      "key": "first.ranges",
+      "kind": "value",
+      "value": [
+        [0, 2],
+        [2, 2],
+        [4, 8],
+        [12, 8],
+        [20, 12]
+      ]
+    },
+    {
+      "key": "first.trailing",
+      "kind": "geometry",
+      "value": [0.0, 10.0, 10.0, 10.0, 10.0]
+    },
+    {
+      "key": "first.lines",
+      "kind": "text",
+      "value": {
+        "height": 100.0,
+        "lines": [
+          {
+            "height": 20.0,
+            "range": [0, 2],
+            "width": 20.0
+          },
+          {
+            "height": 20.0,
+            "range": [2, 2],
+            "width": 20.0
+          },
+          {
+            "height": 20.0,
+            "range": [4, 8],
+            "width": 80.0
+          },
+          {
+            "height": 20.0,
+            "range": [12, 8],
+            "width": 80.0
+          },
+          {
+            "height": 20.0,
+            "range": [20, 12],
+            "width": 120.0
+          }
+        ],
+        "width": 120.0
+      }
+    },
+    {
+      "key": "second.stringRange",
+      "kind": "value",
+      "value": [32, 207]
+    },
+    {
+      "key": "second.visibleRange",
+      "kind": "value",
+      "value": [32, 32]
+    },
+    {
+      "key": "second.count",
+      "kind": "value",
+      "value": 5
+    },
+    {
+      "key": "second.origins",
+      "kind": "geometry",
+      "value": [
+        [58.333333, 82.0],
+        [46.666667, 62.0],
+        [35.0, 42.0],
+        [23.333333, 22.0],
+        [11.666667, 2.0]
+      ]
+    },
+    {
+      "key": "second.ranges",
+      "kind": "value",
+      "value": [
+        [32, 2],
+        [34, 2],
+        [36, 8],
+        [44, 8],
+        [52, 12]
+      ]
+    },
+    {
+      "key": "second.trailing",
+      "kind": "geometry",
+      "value": [0.0, 10.0, 10.0, 10.0, 10.0]
+    },
+    {
+      "key": "second.lines",
+      "kind": "text",
+      "value": {
+        "height": 100.0,
+        "lines": [
+          {
+            "height": 20.0,
+            "range": [32, 2],
+            "width": 20.0
+          },
+          {
+            "height": 20.0,
+            "range": [34, 2],
+            "width": 20.0
+          },
+          {
+            "height": 20.0,
+            "range": [36, 8],
+            "width": 80.0
+          },
+          {
+            "height": 20.0,
+            "range": [44, 8],
+            "width": 80.0
+          },
+          {
+            "height": 20.0,
+            "range": [52, 12],
+            "width": 120.0
+          }
+        ],
+        "width": 120.0
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "993f4b28f0a59f4863c51a01e0854f9e6c6b0db2104d1155466789816a9ab54f"
+}

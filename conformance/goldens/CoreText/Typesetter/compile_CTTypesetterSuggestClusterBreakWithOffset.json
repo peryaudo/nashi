@@ -1,0 +1,13 @@
+{
+  "probe": "CoreText/Typesetter/compile_CTTypesetterSuggestClusterBreakWithOffset",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "eb1cb530315c80930a186c953299127e57096e0ac5df06baca1b556e72ea570c"
+}

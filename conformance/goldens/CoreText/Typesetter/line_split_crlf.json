@@ -1,0 +1,78 @@
+{
+  "probe": "CoreText/Typesetter/line_split_crlf",
+  "records": [
+    {
+      "key": "cr.range",
+      "kind": "value",
+      "value": [0, 3]
+    },
+    {
+      "key": "cr.metrics",
+      "kind": "geometry",
+      "value": [17.597656, 2.402344, 0.0]
+    },
+    {
+      "key": "cr.glyphs",
+      "kind": "value",
+      "value": 3
+    },
+    {
+      "key": "cr.trailing",
+      "kind": "geometry",
+      "value": 0.0
+    },
+    {
+      "key": "cr.measure",
+      "kind": "text",
+      "value": {
+        "height": 20.0,
+        "lines": [
+          {
+            "height": 20.0,
+            "range": [0, 3],
+            "width": 20.0
+          }
+        ],
+        "width": 20.0
+      }
+    },
+    {
+      "key": "lf.range",
+      "kind": "value",
+      "value": [3, 3]
+    },
+    {
+      "key": "lf.metrics",
+      "kind": "geometry",
+      "value": [17.597656, 2.402344, 0.0]
+    },
+    {
+      "key": "lf.glyphs",
+      "kind": "value",
+      "value": 3
+    },
+    {
+      "key": "lf.trailing",
+      "kind": "geometry",
+      "value": 0.0
+    },
+    {
+      "key": "lf.measure",
+      "kind": "text",
+      "value": {
+        "height": 20.0,
+        "lines": [
+          {
+            "height": 20.0,
+            "range": [3, 3],
+            "width": 20.0
+          }
+        ],
+        "width": 20.0
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "192e8ac8e7e03fa6011e915eb8da450fa3c2eac12977917576517b7b1b7de94e"
+}

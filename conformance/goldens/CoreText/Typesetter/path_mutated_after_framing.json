@@ -1,0 +1,88 @@
+{
+  "probe": "CoreText/Typesetter/path_mutated_after_framing",
+  "records": [
+    {
+      "key": "sameBefore",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "equalAfter",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "path.types",
+      "kind": "value",
+      "value": ["move", "line", "line", "line", "close", "move", "line", "line", "line", "close"]
+    },
+    {
+      "key": "path.points",
+      "kind": "geometry",
+      "value": [
+        [0.0, 0.0],
+        [100.0, 0.0],
+        [100.0, 40.0],
+        [0.0, 40.0],
+        [],
+        [200.0, 0.0],
+        [300.0, 0.0],
+        [300.0, 40.0],
+        [200.0, 40.0],
+        []
+      ]
+    },
+    {
+      "key": "frame.stringRange",
+      "kind": "value",
+      "value": [0, 79]
+    },
+    {
+      "key": "frame.visibleRange",
+      "kind": "value",
+      "value": [0, 8]
+    },
+    {
+      "key": "frame.count",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "frame.origins",
+      "kind": "geometry",
+      "value": [
+        [0.0, 22.0]
+      ]
+    },
+    {
+      "key": "frame.ranges",
+      "kind": "value",
+      "value": [
+        [0, 8]
+      ]
+    },
+    {
+      "key": "frame.trailing",
+      "kind": "geometry",
+      "value": [10.0]
+    },
+    {
+      "key": "frame.lines",
+      "kind": "text",
+      "value": {
+        "height": 20.0,
+        "lines": [
+          {
+            "height": 20.0,
+            "range": [0, 8],
+            "width": 80.0
+          }
+        ],
+        "width": 80.0
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "82a7d10bf66dd3c41b08890e99bcf5c16cfaf67f0f2fa8132948460f859df4f8"
+}

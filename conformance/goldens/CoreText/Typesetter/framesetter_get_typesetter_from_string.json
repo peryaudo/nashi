@@ -1,0 +1,53 @@
+{
+  "probe": "CoreText/Typesetter/framesetter_get_typesetter_from_string",
+  "records": [
+    {
+      "key": "stableAcrossCalls",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "breaks",
+      "kind": "value",
+      "value": [4, 8, 11]
+    },
+    {
+      "key": "middle.range",
+      "kind": "value",
+      "value": [4, 3]
+    },
+    {
+      "key": "middle.metrics",
+      "kind": "geometry",
+      "value": [17.597656, 2.402344, 0.0]
+    },
+    {
+      "key": "middle.glyphs",
+      "kind": "value",
+      "value": 3
+    },
+    {
+      "key": "middle.trailing",
+      "kind": "geometry",
+      "value": 0.0
+    },
+    {
+      "key": "middle.measure",
+      "kind": "text",
+      "value": {
+        "height": 20.0,
+        "lines": [
+          {
+            "height": 20.0,
+            "range": [4, 3],
+            "width": 30.0
+          }
+        ],
+        "width": 30.0
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "00dda6ee692d581cfce00a8f577705f8c2f5c732d436d1e4306056eba1c48bdd"
+}

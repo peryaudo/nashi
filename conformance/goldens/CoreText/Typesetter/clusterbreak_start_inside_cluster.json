@@ -1,0 +1,23 @@
+{
+  "probe": "CoreText/Typesetter/clusterbreak_start_inside_cluster",
+  "records": [
+    {
+      "key": "surrogate",
+      "kind": "value",
+      "value": [1, 1, 4]
+    },
+    {
+      "key": "composed",
+      "kind": "value",
+      "value": [1, 2, 4]
+    },
+    {
+      "key": "crlf",
+      "kind": "value",
+      "value": [1, 1, 1]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "da0ac9d8418a006246b8f3e973e78f4a05b2cfba42c8e0a3f4ab376c687ed732"
+}

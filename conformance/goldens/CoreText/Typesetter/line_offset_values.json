@@ -1,0 +1,188 @@
+{
+  "probe": "CoreText/Typesetter/line_offset_values",
+  "records": [
+    {
+      "key": "case0.range",
+      "kind": "value",
+      "value": [0, 7]
+    },
+    {
+      "key": "case0.metrics",
+      "kind": "geometry",
+      "value": [17.597656, 2.402344, 0.0]
+    },
+    {
+      "key": "case0.glyphs",
+      "kind": "value",
+      "value": 7
+    },
+    {
+      "key": "case0.trailing",
+      "kind": "geometry",
+      "value": 0.0
+    },
+    {
+      "key": "case0.measure",
+      "kind": "text",
+      "value": {
+        "height": 20.0,
+        "lines": [
+          {
+            "height": 20.0,
+            "range": [0, 7],
+            "width": 70.0
+          }
+        ],
+        "width": 70.0
+      }
+    },
+    {
+      "key": "case0.first",
+      "kind": "geometry",
+      "value": 0.0
+    },
+    {
+      "key": "case0.bounds",
+      "kind": "geometry",
+      "value": [0.0, -2.402344, 70.0, 20.0]
+    },
+    {
+      "key": "case1.range",
+      "kind": "value",
+      "value": [0, 7]
+    },
+    {
+      "key": "case1.metrics",
+      "kind": "geometry",
+      "value": [17.597656, 2.402344, 0.0]
+    },
+    {
+      "key": "case1.glyphs",
+      "kind": "value",
+      "value": 7
+    },
+    {
+      "key": "case1.trailing",
+      "kind": "geometry",
+      "value": 0.0
+    },
+    {
+      "key": "case1.measure",
+      "kind": "text",
+      "value": {
+        "height": 20.0,
+        "lines": [
+          {
+            "height": 20.0,
+            "range": [0, 7],
+            "width": 70.0
+          }
+        ],
+        "width": 70.0
+      }
+    },
+    {
+      "key": "case1.first",
+      "kind": "geometry",
+      "value": 0.0
+    },
+    {
+      "key": "case1.bounds",
+      "kind": "geometry",
+      "value": [0.0, -2.402344, 70.0, 20.0]
+    },
+    {
+      "key": "case2.range",
+      "kind": "value",
+      "value": [0, 7]
+    },
+    {
+      "key": "case2.metrics",
+      "kind": "geometry",
+      "value": [17.597656, 2.402344, 0.0]
+    },
+    {
+      "key": "case2.glyphs",
+      "kind": "value",
+      "value": 7
+    },
+    {
+      "key": "case2.trailing",
+      "kind": "geometry",
+      "value": 0.0
+    },
+    {
+      "key": "case2.measure",
+      "kind": "text",
+      "value": {
+        "height": 20.0,
+        "lines": [
+          {
+            "height": 20.0,
+            "range": [0, 7],
+            "width": 70.0
+          }
+        ],
+        "width": 70.0
+      }
+    },
+    {
+      "key": "case2.first",
+      "kind": "geometry",
+      "value": 0.0
+    },
+    {
+      "key": "case2.bounds",
+      "kind": "geometry",
+      "value": [0.0, -2.402344, 70.0, 20.0]
+    },
+    {
+      "key": "case3.range",
+      "kind": "value",
+      "value": [0, 7]
+    },
+    {
+      "key": "case3.metrics",
+      "kind": "geometry",
+      "value": [17.597656, 2.402344, 0.0]
+    },
+    {
+      "key": "case3.glyphs",
+      "kind": "value",
+      "value": 7
+    },
+    {
+      "key": "case3.trailing",
+      "kind": "geometry",
+      "value": 0.0
+    },
+    {
+      "key": "case3.measure",
+      "kind": "text",
+      "value": {
+        "height": 20.0,
+        "lines": [
+          {
+            "height": 20.0,
+            "range": [0, 7],
+            "width": 70.0
+          }
+        ],
+        "width": 70.0
+      }
+    },
+    {
+      "key": "case3.first",
+      "kind": "geometry",
+      "value": 0.0
+    },
+    {
+      "key": "case3.bounds",
+      "kind": "geometry",
+      "value": [0.0, -2.402344, 70.0, 20.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b57d1c2bb4627a9617183f7bc11f0e1154aaa8d8505ee778cbd41e8ccd6c54a8"
+}

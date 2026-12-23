@@ -1,0 +1,28 @@
+{
+  "probe": "CoreText/Typesetter/linebreak_exact_widths",
+  "records": [
+    {
+      "key": "count0",
+      "kind": "value",
+      "value": 8
+    },
+    {
+      "key": "count1",
+      "kind": "value",
+      "value": 4
+    },
+    {
+      "key": "count2",
+      "kind": "value",
+      "value": 4
+    },
+    {
+      "key": "count3",
+      "kind": "value",
+      "value": 2
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "4517f4f10169d9b0b89f88a743f7cab0d1206544f3506924c14650b1f6ec801f"
+}

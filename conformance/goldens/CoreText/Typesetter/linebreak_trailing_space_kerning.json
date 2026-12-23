@@ -1,0 +1,28 @@
+{
+  "probe": "CoreText/Typesetter/linebreak_trailing_space_kerning",
+  "records": [
+    {
+      "key": "stopWidth",
+      "kind": "geometry",
+      "value": 43.273438
+    },
+    {
+      "key": "count0",
+      "kind": "value",
+      "value": 5
+    },
+    {
+      "key": "count1",
+      "kind": "value",
+      "value": 5
+    },
+    {
+      "key": "count2",
+      "kind": "value",
+      "value": 3
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "be867dff56e53f3475c7d24fbe2411a80fb0f9000263a4a63805f0b781e304d4"
+}

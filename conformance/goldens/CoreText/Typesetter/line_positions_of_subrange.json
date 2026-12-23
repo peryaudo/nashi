@@ -1,0 +1,48 @@
+{
+  "probe": "CoreText/Typesetter/line_positions_of_subrange",
+  "records": [
+    {
+      "key": "offset0",
+      "kind": "geometry",
+      "value": 0.0
+    },
+    {
+      "key": "offset3",
+      "kind": "geometry",
+      "value": 0.0
+    },
+    {
+      "key": "offset5",
+      "kind": "geometry",
+      "value": 20.0
+    },
+    {
+      "key": "offset7",
+      "kind": "geometry",
+      "value": 40.0
+    },
+    {
+      "key": "offset8",
+      "kind": "geometry",
+      "value": 40.0
+    },
+    {
+      "key": "hit0",
+      "kind": "value",
+      "value": 3
+    },
+    {
+      "key": "hit1",
+      "kind": "value",
+      "value": 4
+    },
+    {
+      "key": "hit2",
+      "kind": "value",
+      "value": 7
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "bff2032f76cece8c8f98e15669afd00e4715435576bd4f73d9a3e342e1a0c8e2"
+}

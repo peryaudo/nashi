@@ -1,0 +1,13 @@
+{
+  "probe": "CoreText/Typesetter/compile_type_CTTypesetter",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "3f199096b6b538be4b34bcf2b72501522c608e52cdff1965b4edc1659cfe40ec"
+}

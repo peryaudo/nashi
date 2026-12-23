@@ -1,0 +1,106 @@
+{
+  "probe": "CoreText/Typesetter/shape_squashed_donut",
+  "records": [
+    {
+      "key": "frame.stringRange",
+      "kind": "value",
+      "value": [0, 399]
+    },
+    {
+      "key": "frame.visibleRange",
+      "kind": "value",
+      "value": [0, 48]
+    },
+    {
+      "key": "frame.count",
+      "kind": "value",
+      "value": 8
+    },
+    {
+      "key": "frame.origins",
+      "kind": "geometry",
+      "value": [
+        [30.079204, 102.0],
+        [9.752942, 82.0],
+        [136.6231, 82.0],
+        [1.136116, 62.0],
+        [140.0, 62.0],
+        [9.752942, 42.0],
+        [136.6231, 42.0],
+        [30.079204, 22.0]
+      ]
+    },
+    {
+      "key": "frame.ranges",
+      "kind": "value",
+      "value": [
+        [0, 12],
+        [12, 4],
+        [16, 4],
+        [20, 4],
+        [24, 4],
+        [28, 4],
+        [32, 4],
+        [36, 12]
+      ]
+    },
+    {
+      "key": "frame.trailing",
+      "kind": "geometry",
+      "value": [10.0, 10.0, 10.0, 10.0, 10.0, 10.0, 10.0, 10.0]
+    },
+    {
+      "key": "frame.lines",
+      "kind": "text",
+      "value": {
+        "height": 160.0,
+        "lines": [
+          {
+            "height": 20.0,
+            "range": [0, 12],
+            "width": 120.0
+          },
+          {
+            "height": 20.0,
+            "range": [12, 4],
+            "width": 40.0
+          },
+          {
+            "height": 20.0,
+            "range": [16, 4],
+            "width": 40.0
+          },
+          {
+            "height": 20.0,
+            "range": [20, 4],
+            "width": 40.0
+          },
+          {
+            "height": 20.0,
+            "range": [24, 4],
+            "width": 40.0
+          },
+          {
+            "height": 20.0,
+            "range": [28, 4],
+            "width": 40.0
+          },
+          {
+            "height": 20.0,
+            "range": [32, 4],
+            "width": 40.0
+          },
+          {
+            "height": 20.0,
+            "range": [36, 12],
+            "width": 120.0
+          }
+        ],
+        "width": 120.0
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "20c5f623458b2c398e1eb3aab8d1f19512da3bbb611d027a87323de01816c7d0"
+}

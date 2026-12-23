@@ -1,0 +1,76 @@
+{
+  "probe": "CoreText/Typesetter/path_elements_of_shapes",
+  "records": [
+    {
+      "key": "negative.types",
+      "kind": "value",
+      "value": ["move", "line", "line", "line", "close"]
+    },
+    {
+      "key": "negative.points",
+      "kind": "geometry",
+      "value": [
+        [20.0, 20.0],
+        [120.0, 20.0],
+        [120.0, 80.0],
+        [20.0, 80.0],
+        []
+      ]
+    },
+    {
+      "key": "oval.types",
+      "kind": "value",
+      "value": ["move", "cubic", "cubic", "cubic", "cubic", "close"]
+    },
+    {
+      "key": "oval.points",
+      "kind": "geometry",
+      "value": [
+        [100.0, 40.0],
+        [100.0, 62.09139, 77.614237, 80.0, 50.0, 80.0],
+        [22.385763, 80.0, 0.0, 62.09139, 0.0, 40.0],
+        [0.0, 17.90861, 22.385763, 0.0, 50.0, 0.0],
+        [77.614237, 0.0, 100.0, 17.90861, 100.0, 40.0],
+        []
+      ]
+    },
+    {
+      "key": "open.types",
+      "kind": "value",
+      "value": ["move", "line", "line"]
+    },
+    {
+      "key": "open.points",
+      "kind": "geometry",
+      "value": [
+        [0.0, 0.0],
+        [100.0, 0.0],
+        [100.0, 60.0]
+      ]
+    },
+    {
+      "key": "two.types",
+      "kind": "value",
+      "value": ["move", "line", "line", "line", "close", "move", "line", "line", "line", "close"]
+    },
+    {
+      "key": "two.points",
+      "kind": "geometry",
+      "value": [
+        [0.0, 0.0],
+        [80.0, 0.0],
+        [80.0, 40.0],
+        [0.0, 40.0],
+        [],
+        [100.0, 60.0],
+        [180.0, 60.0],
+        [180.0, 100.0],
+        [100.0, 100.0],
+        []
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ef03ebb872bb7e20e266309a1c915f8426a9cc907be14ea0b587f9c7ac1a85a8"
+}

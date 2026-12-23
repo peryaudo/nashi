@@ -1,0 +1,154 @@
+{
+  "probe": "CoreText/Typesetter/framesetter_from_typesetter_matches",
+  "records": [
+    {
+      "key": "typesetter.size",
+      "kind": "geometry",
+      "value": [110.0, 61.0]
+    },
+    {
+      "key": "typesetter.fit",
+      "kind": "value",
+      "value": [0, 36]
+    },
+    {
+      "key": "typesetter.stringRange",
+      "kind": "value",
+      "value": [0, 79]
+    },
+    {
+      "key": "typesetter.visibleRange",
+      "kind": "value",
+      "value": [0, 36]
+    },
+    {
+      "key": "typesetter.count",
+      "kind": "value",
+      "value": 3
+    },
+    {
+      "key": "typesetter.origins",
+      "kind": "geometry",
+      "value": [
+        [0.0, 62.0],
+        [0.0, 42.0],
+        [0.0, 22.0]
+      ]
+    },
+    {
+      "key": "typesetter.ranges",
+      "kind": "value",
+      "value": [
+        [0, 12],
+        [12, 12],
+        [24, 12]
+      ]
+    },
+    {
+      "key": "typesetter.trailing",
+      "kind": "geometry",
+      "value": [10.0, 10.0, 10.0]
+    },
+    {
+      "key": "typesetter.lines",
+      "kind": "text",
+      "value": {
+        "height": 60.0,
+        "lines": [
+          {
+            "height": 20.0,
+            "range": [0, 12],
+            "width": 120.0
+          },
+          {
+            "height": 20.0,
+            "range": [12, 12],
+            "width": 120.0
+          },
+          {
+            "height": 20.0,
+            "range": [24, 12],
+            "width": 120.0
+          }
+        ],
+        "width": 120.0
+      }
+    },
+    {
+      "key": "string.size",
+      "kind": "geometry",
+      "value": [110.0, 61.0]
+    },
+    {
+      "key": "string.fit",
+      "kind": "value",
+      "value": [0, 36]
+    },
+    {
+      "key": "string.stringRange",
+      "kind": "value",
+      "value": [0, 79]
+    },
+    {
+      "key": "string.visibleRange",
+      "kind": "value",
+      "value": [0, 36]
+    },
+    {
+      "key": "string.count",
+      "kind": "value",
+      "value": 3
+    },
+    {
+      "key": "string.origins",
+      "kind": "geometry",
+      "value": [
+        [0.0, 62.0],
+        [0.0, 42.0],
+        [0.0, 22.0]
+      ]
+    },
+    {
+      "key": "string.ranges",
+      "kind": "value",
+      "value": [
+        [0, 12],
+        [12, 12],
+        [24, 12]
+      ]
+    },
+    {
+      "key": "string.trailing",
+      "kind": "geometry",
+      "value": [10.0, 10.0, 10.0]
+    },
+    {
+      "key": "string.lines",
+      "kind": "text",
+      "value": {
+        "height": 60.0,
+        "lines": [
+          {
+            "height": 20.0,
+            "range": [0, 12],
+            "width": 120.0
+          },
+          {
+            "height": 20.0,
+            "range": [12, 12],
+            "width": 120.0
+          },
+          {
+            "height": 20.0,
+            "range": [24, 12],
+            "width": 120.0
+          }
+        ],
+        "width": 120.0
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d2f6fdd19633d2fe5b0a69c2a889dac1f351f79f3c1d9f86b17ad054e6a91dad"
+}

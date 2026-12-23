@@ -1,0 +1,274 @@
+{
+  "probe": "CoreText/Typesetter/russet_anvil_picnic",
+  "records": [
+    {
+      "key": "wedge.stringRange",
+      "kind": "value",
+      "value": [0, 359]
+    },
+    {
+      "key": "wedge.visibleRange",
+      "kind": "value",
+      "value": [0, 44]
+    },
+    {
+      "key": "wedge.count",
+      "kind": "value",
+      "value": 6
+    },
+    {
+      "key": "wedge.origins",
+      "kind": "geometry",
+      "value": [
+        [0.0, 112.0],
+        [0.0, 92.0],
+        [0.0, 72.0],
+        [0.0, 52.0],
+        [0.0, 32.0],
+        [0.0, 12.0]
+      ]
+    },
+    {
+      "key": "wedge.ranges",
+      "kind": "value",
+      "value": [
+        [0, 2],
+        [2, 2],
+        [4, 8],
+        [12, 8],
+        [20, 12],
+        [32, 12]
+      ]
+    },
+    {
+      "key": "wedge.trailing",
+      "kind": "geometry",
+      "value": [0.0, 10.0, 10.0, 10.0, 10.0, 10.0]
+    },
+    {
+      "key": "wedge.lines",
+      "kind": "text",
+      "value": {
+        "height": 120.0,
+        "lines": [
+          {
+            "height": 20.0,
+            "range": [0, 2],
+            "width": 20.0
+          },
+          {
+            "height": 20.0,
+            "range": [2, 2],
+            "width": 20.0
+          },
+          {
+            "height": 20.0,
+            "range": [4, 8],
+            "width": 80.0
+          },
+          {
+            "height": 20.0,
+            "range": [12, 8],
+            "width": 80.0
+          },
+          {
+            "height": 20.0,
+            "range": [20, 12],
+            "width": 120.0
+          },
+          {
+            "height": 20.0,
+            "range": [32, 12],
+            "width": 120.0
+          }
+        ],
+        "width": 120.0
+      }
+    },
+    {
+      "key": "egg.stringRange",
+      "kind": "value",
+      "value": [0, 359]
+    },
+    {
+      "key": "egg.visibleRange",
+      "kind": "value",
+      "value": [0, 56]
+    },
+    {
+      "key": "egg.count",
+      "kind": "value",
+      "value": 8
+    },
+    {
+      "key": "egg.origins",
+      "kind": "geometry",
+      "value": [
+        [21.325934, 152.0],
+        [10.209032, 132.0],
+        [3.902979, 112.0],
+        [0.751089, 92.0],
+        [1.988874, 72.0],
+        [6.559376, 52.0],
+        [14.964603, 32.0],
+        [30.545588, 12.0]
+      ]
+    },
+    {
+      "key": "egg.ranges",
+      "kind": "value",
+      "value": [
+        [0, 4],
+        [4, 8],
+        [12, 8],
+        [20, 8],
+        [28, 8],
+        [36, 8],
+        [44, 8],
+        [52, 4]
+      ]
+    },
+    {
+      "key": "egg.trailing",
+      "kind": "geometry",
+      "value": [10.0, 10.0, 10.0, 10.0, 10.0, 10.0, 10.0, 10.0]
+    },
+    {
+      "key": "egg.lines",
+      "kind": "text",
+      "value": {
+        "height": 160.0,
+        "lines": [
+          {
+            "height": 20.0,
+            "range": [0, 4],
+            "width": 40.0
+          },
+          {
+            "height": 20.0,
+            "range": [4, 8],
+            "width": 80.0
+          },
+          {
+            "height": 20.0,
+            "range": [12, 8],
+            "width": 80.0
+          },
+          {
+            "height": 20.0,
+            "range": [20, 8],
+            "width": 80.0
+          },
+          {
+            "height": 20.0,
+            "range": [28, 8],
+            "width": 80.0
+          },
+          {
+            "height": 20.0,
+            "range": [36, 8],
+            "width": 80.0
+          },
+          {
+            "height": 20.0,
+            "range": [44, 8],
+            "width": 80.0
+          },
+          {
+            "height": 20.0,
+            "range": [52, 4],
+            "width": 40.0
+          }
+        ],
+        "width": 80.0
+      }
+    },
+    {
+      "key": "kite.stringRange",
+      "kind": "value",
+      "value": [0, 359]
+    },
+    {
+      "key": "kite.visibleRange",
+      "kind": "value",
+      "value": [0, 42]
+    },
+    {
+      "key": "kite.count",
+      "kind": "value",
+      "value": 6
+    },
+    {
+      "key": "kite.origins",
+      "kind": "geometry",
+      "value": [
+        [60.0, 112.0],
+        [40.0, 92.0],
+        [20.0, 72.0],
+        [22.857143, 52.0],
+        [45.714286, 32.0],
+        [68.571429, 12.0]
+      ]
+    },
+    {
+      "key": "kite.ranges",
+      "kind": "value",
+      "value": [
+        [0, 4],
+        [4, 8],
+        [12, 12],
+        [24, 12],
+        [36, 4],
+        [40, 2]
+      ]
+    },
+    {
+      "key": "kite.trailing",
+      "kind": "geometry",
+      "value": [10.0, 10.0, 10.0, 10.0, 10.0, 0.0]
+    },
+    {
+      "key": "kite.lines",
+      "kind": "text",
+      "value": {
+        "height": 120.0,
+        "lines": [
+          {
+            "height": 20.0,
+            "range": [0, 4],
+            "width": 40.0
+          },
+          {
+            "height": 20.0,
+            "range": [4, 8],
+            "width": 80.0
+          },
+          {
+            "height": 20.0,
+            "range": [12, 12],
+            "width": 120.0
+          },
+          {
+            "height": 20.0,
+            "range": [24, 12],
+            "width": 120.0
+          },
+          {
+            "height": 20.0,
+            "range": [36, 4],
+            "width": 40.0
+          },
+          {
+            "height": 20.0,
+            "range": [40, 2],
+            "width": 20.0
+          }
+        ],
+        "width": 120.0
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "0ed14da0756ee13a2c11d8c709e1bea5486a8b0ae4f03b57574a76c285cd7d76"
+}

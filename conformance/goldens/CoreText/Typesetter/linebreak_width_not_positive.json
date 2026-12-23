@@ -1,0 +1,18 @@
+{
+  "probe": "CoreText/Typesetter/linebreak_width_not_positive",
+  "records": [
+    {
+      "key": "zero",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "negative",
+      "kind": "value",
+      "value": 1
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "66540adf4054329d344e747b6d85e40247d3640b62c7ac6b49de00455b17325d"
+}

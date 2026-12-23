@@ -1,0 +1,113 @@
+{
+  "probe": "CoreText/Typesetter/velvet_compass_meadow",
+  "records": [
+    {
+      "key": "one.range",
+      "kind": "value",
+      "value": [1, 1]
+    },
+    {
+      "key": "one.metrics",
+      "kind": "geometry",
+      "value": [14.484375, 3.390625, 0.523438]
+    },
+    {
+      "key": "one.glyphs",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "one.trailing",
+      "kind": "geometry",
+      "value": 0.0
+    },
+    {
+      "key": "one.measure",
+      "kind": "text",
+      "value": {
+        "height": 18.398438,
+        "lines": [
+          {
+            "height": 18.398438,
+            "range": [1, 1],
+            "width": 9.484375
+          }
+        ],
+        "width": 9.484375
+      }
+    },
+    {
+      "key": "three.range",
+      "kind": "value",
+      "value": [1, 3]
+    },
+    {
+      "key": "three.metrics",
+      "kind": "geometry",
+      "value": [14.484375, 3.390625, 0.523438]
+    },
+    {
+      "key": "three.glyphs",
+      "kind": "value",
+      "value": 3
+    },
+    {
+      "key": "three.trailing",
+      "kind": "geometry",
+      "value": 0.0
+    },
+    {
+      "key": "three.measure",
+      "kind": "text",
+      "value": {
+        "height": 18.398438,
+        "lines": [
+          {
+            "height": 18.398438,
+            "range": [1, 3],
+            "width": 28.757813
+          }
+        ],
+        "width": 28.757813
+      }
+    },
+    {
+      "key": "spaced.range",
+      "kind": "value",
+      "value": [0, 5]
+    },
+    {
+      "key": "spaced.metrics",
+      "kind": "geometry",
+      "value": [14.484375, 3.390625, 0.523438]
+    },
+    {
+      "key": "spaced.glyphs",
+      "kind": "value",
+      "value": 5
+    },
+    {
+      "key": "spaced.trailing",
+      "kind": "geometry",
+      "value": 4.445313
+    },
+    {
+      "key": "spaced.measure",
+      "kind": "text",
+      "value": {
+        "height": 18.398438,
+        "lines": [
+          {
+            "height": 18.398438,
+            "range": [0, 5],
+            "width": 42.6875
+          }
+        ],
+        "width": 42.6875
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "0ef9981868cc076bb98875d7170dab64c445f8ebdb44e5ce6c23e4fd5ac0f543"
+}

@@ -1,0 +1,113 @@
+{
+  "probe": "CoreText/Typesetter/line_subrange_of_latin",
+  "records": [
+    {
+      "key": "middle.range",
+      "kind": "value",
+      "value": [3, 4]
+    },
+    {
+      "key": "middle.metrics",
+      "kind": "geometry",
+      "value": [17.597656, 2.402344, 0.0]
+    },
+    {
+      "key": "middle.glyphs",
+      "kind": "value",
+      "value": 4
+    },
+    {
+      "key": "middle.trailing",
+      "kind": "geometry",
+      "value": 0.0
+    },
+    {
+      "key": "middle.measure",
+      "kind": "text",
+      "value": {
+        "height": 20.0,
+        "lines": [
+          {
+            "height": 20.0,
+            "range": [3, 4],
+            "width": 40.0
+          }
+        ],
+        "width": 40.0
+      }
+    },
+    {
+      "key": "head.range",
+      "kind": "value",
+      "value": [0, 1]
+    },
+    {
+      "key": "head.metrics",
+      "kind": "geometry",
+      "value": [17.597656, 2.402344, 0.0]
+    },
+    {
+      "key": "head.glyphs",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "head.trailing",
+      "kind": "geometry",
+      "value": 0.0
+    },
+    {
+      "key": "head.measure",
+      "kind": "text",
+      "value": {
+        "height": 20.0,
+        "lines": [
+          {
+            "height": 20.0,
+            "range": [0, 1],
+            "width": 10.0
+          }
+        ],
+        "width": 10.0
+      }
+    },
+    {
+      "key": "tail.range",
+      "kind": "value",
+      "value": [7, 1]
+    },
+    {
+      "key": "tail.metrics",
+      "kind": "geometry",
+      "value": [17.597656, 2.402344, 0.0]
+    },
+    {
+      "key": "tail.glyphs",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "tail.trailing",
+      "kind": "geometry",
+      "value": 0.0
+    },
+    {
+      "key": "tail.measure",
+      "kind": "text",
+      "value": {
+        "height": 20.0,
+        "lines": [
+          {
+            "height": 20.0,
+            "range": [7, 1],
+            "width": 10.0
+          }
+        ],
+        "width": 10.0
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "5be6edb6ae3753f8b823f0da7c0106c18f6f04f88c0c80fe0b856a021d413376"
+}

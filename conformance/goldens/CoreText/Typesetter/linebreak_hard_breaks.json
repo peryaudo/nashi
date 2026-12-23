@@ -1,0 +1,83 @@
+{
+  "probe": "CoreText/Typesetter/linebreak_hard_breaks",
+  "records": [
+    {
+      "key": "lf.wide",
+      "kind": "value",
+      "value": 4
+    },
+    {
+      "key": "lf.exact",
+      "kind": "value",
+      "value": 4
+    },
+    {
+      "key": "lf.short",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "cr.wide",
+      "kind": "value",
+      "value": 4
+    },
+    {
+      "key": "cr.exact",
+      "kind": "value",
+      "value": 4
+    },
+    {
+      "key": "cr.short",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "crlf.wide",
+      "kind": "value",
+      "value": 5
+    },
+    {
+      "key": "crlf.exact",
+      "kind": "value",
+      "value": 5
+    },
+    {
+      "key": "crlf.short",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "lineSeparator.wide",
+      "kind": "value",
+      "value": 4
+    },
+    {
+      "key": "lineSeparator.exact",
+      "kind": "value",
+      "value": 4
+    },
+    {
+      "key": "lineSeparator.short",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "paragraphSeparator.wide",
+      "kind": "value",
+      "value": 4
+    },
+    {
+      "key": "paragraphSeparator.exact",
+      "kind": "value",
+      "value": 4
+    },
+    {
+      "key": "paragraphSeparator.short",
+      "kind": "value",
+      "value": 2
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c2dbdbf0a89eef6906b53221102367c9658934e0b4e061b3787eff32b8fe15d4"
+}

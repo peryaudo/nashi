@@ -1,0 +1,28 @@
+{
+  "probe": "CoreText/Typesetter/linebreak_punctuation",
+  "records": [
+    {
+      "key": "hyphen",
+      "kind": "value",
+      "value": [4, 8, 8]
+    },
+    {
+      "key": "slash",
+      "kind": "value",
+      "value": [4, 8, 8]
+    },
+    {
+      "key": "comma",
+      "kind": "value",
+      "value": [5, 8, 9]
+    },
+    {
+      "key": "commaSpace",
+      "kind": "value",
+      "value": [5, 5, 10]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "fb52bba80b8bbf3ee7aab25dfd02531eff0a3e77c082619fbe2f1cc40d91b392"
+}

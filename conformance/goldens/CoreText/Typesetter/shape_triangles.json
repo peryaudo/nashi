@@ -1,0 +1,218 @@
+{
+  "probe": "CoreText/Typesetter/shape_triangles",
+  "records": [
+    {
+      "key": "tipUp.stringRange",
+      "kind": "value",
+      "value": [0, 399]
+    },
+    {
+      "key": "tipUp.visibleRange",
+      "kind": "value",
+      "value": [0, 80]
+    },
+    {
+      "key": "tipUp.count",
+      "kind": "value",
+      "value": 9
+    },
+    {
+      "key": "tipUp.origins",
+      "kind": "geometry",
+      "value": [
+        [90.0, 162.0],
+        [80.0, 142.0],
+        [70.0, 122.0],
+        [60.0, 102.0],
+        [50.0, 82.0],
+        [40.0, 62.0],
+        [30.0, 42.0],
+        [20.0, 22.0],
+        [10.0, 2.0]
+      ]
+    },
+    {
+      "key": "tipUp.ranges",
+      "kind": "value",
+      "value": [
+        [0, 2],
+        [2, 2],
+        [4, 4],
+        [8, 8],
+        [16, 8],
+        [24, 12],
+        [36, 12],
+        [48, 16],
+        [64, 16]
+      ]
+    },
+    {
+      "key": "tipUp.trailing",
+      "kind": "geometry",
+      "value": [0.0, 10.0, 10.0, 10.0, 10.0, 10.0, 10.0, 10.0, 10.0]
+    },
+    {
+      "key": "tipUp.lines",
+      "kind": "text",
+      "value": {
+        "height": 180.0,
+        "lines": [
+          {
+            "height": 20.0,
+            "range": [0, 2],
+            "width": 20.0
+          },
+          {
+            "height": 20.0,
+            "range": [2, 2],
+            "width": 20.0
+          },
+          {
+            "height": 20.0,
+            "range": [4, 4],
+            "width": 40.0
+          },
+          {
+            "height": 20.0,
+            "range": [8, 8],
+            "width": 80.0
+          },
+          {
+            "height": 20.0,
+            "range": [16, 8],
+            "width": 80.0
+          },
+          {
+            "height": 20.0,
+            "range": [24, 12],
+            "width": 120.0
+          },
+          {
+            "height": 20.0,
+            "range": [36, 12],
+            "width": 120.0
+          },
+          {
+            "height": 20.0,
+            "range": [48, 16],
+            "width": 160.0
+          },
+          {
+            "height": 20.0,
+            "range": [64, 16],
+            "width": 160.0
+          }
+        ],
+        "width": 160.0
+      }
+    },
+    {
+      "key": "tipDown.stringRange",
+      "kind": "value",
+      "value": [0, 399]
+    },
+    {
+      "key": "tipDown.visibleRange",
+      "kind": "value",
+      "value": [0, 82]
+    },
+    {
+      "key": "tipDown.count",
+      "kind": "value",
+      "value": 9
+    },
+    {
+      "key": "tipDown.origins",
+      "kind": "geometry",
+      "value": [
+        [10.0, 182.0],
+        [20.0, 162.0],
+        [30.0, 142.0],
+        [40.0, 122.0],
+        [50.0, 102.0],
+        [60.0, 82.0],
+        [70.0, 62.0],
+        [80.0, 42.0],
+        [90.0, 22.0]
+      ]
+    },
+    {
+      "key": "tipDown.ranges",
+      "kind": "value",
+      "value": [
+        [0, 16],
+        [16, 16],
+        [32, 12],
+        [44, 12],
+        [56, 8],
+        [64, 8],
+        [72, 4],
+        [76, 4],
+        [80, 2]
+      ]
+    },
+    {
+      "key": "tipDown.trailing",
+      "kind": "geometry",
+      "value": [10.0, 10.0, 10.0, 10.0, 10.0, 10.0, 10.0, 10.0, 0.0]
+    },
+    {
+      "key": "tipDown.lines",
+      "kind": "text",
+      "value": {
+        "height": 180.0,
+        "lines": [
+          {
+            "height": 20.0,
+            "range": [0, 16],
+            "width": 160.0
+          },
+          {
+            "height": 20.0,
+            "range": [16, 16],
+            "width": 160.0
+          },
+          {
+            "height": 20.0,
+            "range": [32, 12],
+            "width": 120.0
+          },
+          {
+            "height": 20.0,
+            "range": [44, 12],
+            "width": 120.0
+          },
+          {
+            "height": 20.0,
+            "range": [56, 8],
+            "width": 80.0
+          },
+          {
+            "height": 20.0,
+            "range": [64, 8],
+            "width": 80.0
+          },
+          {
+            "height": 20.0,
+            "range": [72, 4],
+            "width": 40.0
+          },
+          {
+            "height": 20.0,
+            "range": [76, 4],
+            "width": 40.0
+          },
+          {
+            "height": 20.0,
+            "range": [80, 2],
+            "width": 20.0
+          }
+        ],
+        "width": 160.0
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8889dd9a551781866db9c644823b764c712d0af7058da8d1eb29164b0c740f3a"
+}

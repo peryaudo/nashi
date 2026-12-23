@@ -1,0 +1,58 @@
+{
+  "probe": "CoreText/Typesetter/thistle_wagon_register",
+  "records": [
+    {
+      "key": "word",
+      "kind": "value",
+      "value": [3, 5, 10]
+    },
+    {
+      "key": "cluster",
+      "kind": "value",
+      "value": [3, 5, 9]
+    },
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "piece.range",
+      "kind": "value",
+      "value": [5, 2]
+    },
+    {
+      "key": "piece.metrics",
+      "kind": "geometry",
+      "value": [14.484375, 3.390625, 0.523438]
+    },
+    {
+      "key": "piece.glyphs",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "piece.trailing",
+      "kind": "geometry",
+      "value": 0.0
+    },
+    {
+      "key": "piece.measure",
+      "kind": "text",
+      "value": {
+        "height": 18.398438,
+        "lines": [
+          {
+            "height": 18.398438,
+            "range": [5, 2],
+            "width": 24.585938
+          }
+        ],
+        "width": 24.585938
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "0221069e503ec53057634c24ee11b4b87925f5064fcf6723f0f6fb09868cdf59"
+}

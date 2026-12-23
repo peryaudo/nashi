@@ -1,0 +1,88 @@
+{
+  "probe": "CoreText/Typesetter/maple_tunnel_almanac",
+  "records": [
+    {
+      "key": "case0.range",
+      "kind": "value",
+      "value": [6, 5]
+    },
+    {
+      "key": "case0.metrics",
+      "kind": "geometry",
+      "value": [14.484375, 3.390625, 0.523438]
+    },
+    {
+      "key": "case0.glyphs",
+      "kind": "value",
+      "value": 5
+    },
+    {
+      "key": "case0.trailing",
+      "kind": "geometry",
+      "value": 0.0
+    },
+    {
+      "key": "case0.measure",
+      "kind": "text",
+      "value": {
+        "height": 18.398438,
+        "lines": [
+          {
+            "height": 18.398438,
+            "range": [6, 5],
+            "width": 39.140625
+          }
+        ],
+        "width": 39.140625
+      }
+    },
+    {
+      "key": "first0",
+      "kind": "geometry",
+      "value": 0.0
+    },
+    {
+      "key": "case1.range",
+      "kind": "value",
+      "value": [6, 5]
+    },
+    {
+      "key": "case1.metrics",
+      "kind": "geometry",
+      "value": [14.484375, 3.390625, 0.523438]
+    },
+    {
+      "key": "case1.glyphs",
+      "kind": "value",
+      "value": 5
+    },
+    {
+      "key": "case1.trailing",
+      "kind": "geometry",
+      "value": 0.0
+    },
+    {
+      "key": "case1.measure",
+      "kind": "text",
+      "value": {
+        "height": 18.398438,
+        "lines": [
+          {
+            "height": 18.398438,
+            "range": [6, 5],
+            "width": 39.140625
+          }
+        ],
+        "width": 39.140625
+      }
+    },
+    {
+      "key": "first1",
+      "kind": "geometry",
+      "value": 0.0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "fb94773ce074db316e6fb9648b1c84c06943c9a854d897300a944b3539fe1dd7"
+}

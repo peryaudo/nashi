@@ -1,0 +1,28 @@
+{
+  "probe": "CoreText/Typesetter/framesetter_two_of_one_typesetter",
+  "records": [
+    {
+      "key": "equal",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "same",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "hashEqual",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "typesettersSame",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b4bfe7360a8c12fd3785e8cab3836c3caa6a085b46304c76653b1b8d1bc85e4d"
+}

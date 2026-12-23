@@ -1,0 +1,18 @@
+{
+  "probe": "CoreText/Typesetter/juniper_kettle_parade",
+  "records": [
+    {
+      "key": "counts",
+      "kind": "value",
+      "value": [6, 9, 20]
+    },
+    {
+      "key": "later",
+      "kind": "value",
+      "value": [6, 10, 8]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e4ab2a69a48aadbdc1b28385023f1c37e12e64235697fe2f699c02ed6e32d342"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "CoreText/Typesetter/compile_CTTypesetterSuggestLineBreak",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "02df02ba6d901bf21fefad66b1e7a3a8c075b52505ce6c733163c87160f0d1d1"
+}

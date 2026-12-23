@@ -1,0 +1,78 @@
+{
+  "probe": "CoreText/Typesetter/granite_orchard_whistle",
+  "records": [
+    {
+      "key": "middle.range",
+      "kind": "value",
+      "value": [2, 3]
+    },
+    {
+      "key": "middle.metrics",
+      "kind": "geometry",
+      "value": [17.597656, 2.402344, 0.0]
+    },
+    {
+      "key": "middle.glyphs",
+      "kind": "value",
+      "value": 3
+    },
+    {
+      "key": "middle.trailing",
+      "kind": "geometry",
+      "value": 0.0
+    },
+    {
+      "key": "middle.measure",
+      "kind": "text",
+      "value": {
+        "height": 20.0,
+        "lines": [
+          {
+            "height": 20.0,
+            "range": [2, 3],
+            "width": 60.0
+          }
+        ],
+        "width": 60.0
+      }
+    },
+    {
+      "key": "rest.range",
+      "kind": "value",
+      "value": [5, 3]
+    },
+    {
+      "key": "rest.metrics",
+      "kind": "geometry",
+      "value": [17.597656, 2.402344, 0.0]
+    },
+    {
+      "key": "rest.glyphs",
+      "kind": "value",
+      "value": 3
+    },
+    {
+      "key": "rest.trailing",
+      "kind": "geometry",
+      "value": 0.0
+    },
+    {
+      "key": "rest.measure",
+      "kind": "text",
+      "value": {
+        "height": 20.0,
+        "lines": [
+          {
+            "height": 20.0,
+            "range": [5, 3],
+            "width": 60.0
+          }
+        ],
+        "width": 60.0
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "5fec671ef956efbddd996441b7878000ef37294eaa09dc3c8b0c1f00645e407b"
+}

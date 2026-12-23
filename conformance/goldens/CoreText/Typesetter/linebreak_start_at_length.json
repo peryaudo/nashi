@@ -1,0 +1,28 @@
+{
+  "probe": "CoreText/Typesetter/linebreak_start_at_length",
+  "records": [
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "cluster",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "emptyCount",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "emptyCluster",
+      "kind": "value",
+      "value": 0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d7b6d1306af46e7a9efb382cff20d5d012ce6c04eebb06697f5332189d788e6b"
+}

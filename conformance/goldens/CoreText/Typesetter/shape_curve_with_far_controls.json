@@ -1,0 +1,137 @@
+{
+  "probe": "CoreText/Typesetter/shape_curve_with_far_controls",
+  "records": [
+    {
+      "key": "boundingBox",
+      "kind": "geometry",
+      "value": [-200.0, 50.0, 700.0, 300.0]
+    },
+    {
+      "key": "boundingBoxOfPath",
+      "kind": "geometry",
+      "value": [-4.85562, 50.0, 309.711241, 225.0]
+    },
+    {
+      "key": "frame.stringRange",
+      "kind": "value",
+      "value": [0, 479]
+    },
+    {
+      "key": "frame.visibleRange",
+      "kind": "value",
+      "value": [0, 260]
+    },
+    {
+      "key": "frame.count",
+      "kind": "value",
+      "value": 11
+    },
+    {
+      "key": "frame.origins",
+      "kind": "geometry",
+      "value": [
+        [300.691566, 202.0],
+        [246.43352, 182.0],
+        [220.419427, 162.0],
+        [205.554712, 142.0],
+        [197.813978, 122.0],
+        [196.84897, 102.0],
+        [202.037038, 82.0],
+        [210.247596, 62.0],
+        [221.045943, 42.0],
+        [234.522041, 22.0],
+        [250.0, 2.0]
+      ]
+    },
+    {
+      "key": "frame.ranges",
+      "kind": "value",
+      "value": [
+        [0, 8],
+        [8, 20],
+        [28, 24],
+        [52, 28],
+        [80, 28],
+        [108, 28],
+        [136, 28],
+        [164, 28],
+        [192, 24],
+        [216, 24],
+        [240, 20]
+      ]
+    },
+    {
+      "key": "frame.trailing",
+      "kind": "geometry",
+      "value": [10.0, 10.0, 10.0, 10.0, 10.0, 10.0, 10.0, 10.0, 10.0, 10.0, 10.0]
+    },
+    {
+      "key": "frame.lines",
+      "kind": "text",
+      "value": {
+        "height": 220.0,
+        "lines": [
+          {
+            "height": 20.0,
+            "range": [0, 8],
+            "width": 80.0
+          },
+          {
+            "height": 20.0,
+            "range": [8, 20],
+            "width": 200.0
+          },
+          {
+            "height": 20.0,
+            "range": [28, 24],
+            "width": 240.0
+          },
+          {
+            "height": 20.0,
+            "range": [52, 28],
+            "width": 280.0
+          },
+          {
+            "height": 20.0,
+            "range": [80, 28],
+            "width": 280.0
+          },
+          {
+            "height": 20.0,
+            "range": [108, 28],
+            "width": 280.0
+          },
+          {
+            "height": 20.0,
+            "range": [136, 28],
+            "width": 280.0
+          },
+          {
+            "height": 20.0,
+            "range": [164, 28],
+            "width": 280.0
+          },
+          {
+            "height": 20.0,
+            "range": [192, 24],
+            "width": 240.0
+          },
+          {
+            "height": 20.0,
+            "range": [216, 24],
+            "width": 240.0
+          },
+          {
+            "height": 20.0,
+            "range": [240, 20],
+            "width": 200.0
+          }
+        ],
+        "width": 280.0
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c71b6081680e639bd01cd9135a6382a1f815a48ecce7011eb973a95c62d71176"
+}

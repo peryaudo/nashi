@@ -1,0 +1,23 @@
+{
+  "probe": "CoreText/Typesetter/clusterbreak_spaces_at_edge",
+  "records": [
+    {
+      "key": "count0",
+      "kind": "value",
+      "value": 3
+    },
+    {
+      "key": "count1",
+      "kind": "value",
+      "value": 4
+    },
+    {
+      "key": "count2",
+      "kind": "value",
+      "value": 6
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d99784807ede322182bb2e9716a9b080ba74eba2d18b5e16388c5e69e5fcf81c"
+}

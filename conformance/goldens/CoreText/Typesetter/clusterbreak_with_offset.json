@@ -1,0 +1,33 @@
+{
+  "probe": "CoreText/Typesetter/clusterbreak_with_offset",
+  "records": [
+    {
+      "key": "count0",
+      "kind": "value",
+      "value": 7
+    },
+    {
+      "key": "count1",
+      "kind": "value",
+      "value": 7
+    },
+    {
+      "key": "count2",
+      "kind": "value",
+      "value": 7
+    },
+    {
+      "key": "count3",
+      "kind": "value",
+      "value": 7
+    },
+    {
+      "key": "plain",
+      "kind": "value",
+      "value": 7
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "154c6b2db9ec48f833749ab58d1d362acb842ae3dd3d6a6f554f67dd5f622e13"
+}

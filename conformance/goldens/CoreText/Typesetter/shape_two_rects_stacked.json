@@ -1,0 +1,85 @@
+{
+  "probe": "CoreText/Typesetter/shape_two_rects_stacked",
+  "records": [
+    {
+      "key": "frame.stringRange",
+      "kind": "value",
+      "value": [0, 399]
+    },
+    {
+      "key": "frame.visibleRange",
+      "kind": "value",
+      "value": [0, 48]
+    },
+    {
+      "key": "frame.count",
+      "kind": "value",
+      "value": 5
+    },
+    {
+      "key": "frame.origins",
+      "kind": "geometry",
+      "value": [
+        [0.0, 149.0],
+        [0.0, 129.0],
+        [0.0, 109.0],
+        [0.0, 29.0],
+        [0.0, 9.0]
+      ]
+    },
+    {
+      "key": "frame.ranges",
+      "kind": "value",
+      "value": [
+        [0, 8],
+        [8, 8],
+        [16, 8],
+        [24, 12],
+        [36, 12]
+      ]
+    },
+    {
+      "key": "frame.trailing",
+      "kind": "geometry",
+      "value": [10.0, 10.0, 10.0, 10.0, 10.0]
+    },
+    {
+      "key": "frame.lines",
+      "kind": "text",
+      "value": {
+        "height": 100.0,
+        "lines": [
+          {
+            "height": 20.0,
+            "range": [0, 8],
+            "width": 80.0
+          },
+          {
+            "height": 20.0,
+            "range": [8, 8],
+            "width": 80.0
+          },
+          {
+            "height": 20.0,
+            "range": [16, 8],
+            "width": 80.0
+          },
+          {
+            "height": 20.0,
+            "range": [24, 12],
+            "width": 120.0
+          },
+          {
+            "height": 20.0,
+            "range": [36, 12],
+            "width": 120.0
+          }
+        ],
+        "width": 120.0
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1419ccd45984982b84994abd554eb05470bf58a1bb28f3a56878170f1b4945bd"
+}

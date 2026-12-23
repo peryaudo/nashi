@@ -1,0 +1,23 @@
+{
+  "probe": "CoreText/Typesetter/walrus_tambourine_eve",
+  "records": [
+    {
+      "key": "counts",
+      "kind": "value",
+      "value": [1, 1, 1]
+    },
+    {
+      "key": "clusters",
+      "kind": "value",
+      "value": [1, 1, 1]
+    },
+    {
+      "key": "atEnd",
+      "kind": "value",
+      "value": 0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8ea85523110dc8cdb5c307a147c1ab7b7f34e866e8da19af1adf58588670f653"
+}

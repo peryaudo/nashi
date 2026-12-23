@@ -1,0 +1,78 @@
+{
+  "probe": "CoreText/Typesetter/line_empty_range_at_end",
+  "records": [
+    {
+      "key": "atLength.range",
+      "kind": "value",
+      "value": [0, 0]
+    },
+    {
+      "key": "atLength.metrics",
+      "kind": "geometry",
+      "value": [0.0, 0.0, 0.0]
+    },
+    {
+      "key": "atLength.glyphs",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "atLength.trailing",
+      "kind": "geometry",
+      "value": 0.0
+    },
+    {
+      "key": "atLength.measure",
+      "kind": "text",
+      "value": {
+        "height": 0.0,
+        "lines": [
+          {
+            "height": 0.0,
+            "range": [0, 0],
+            "width": 0.0
+          }
+        ],
+        "width": 0.0
+      }
+    },
+    {
+      "key": "emptyString.range",
+      "kind": "value",
+      "value": [0, 0]
+    },
+    {
+      "key": "emptyString.metrics",
+      "kind": "geometry",
+      "value": [0.0, 0.0, 0.0]
+    },
+    {
+      "key": "emptyString.glyphs",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "emptyString.trailing",
+      "kind": "geometry",
+      "value": 0.0
+    },
+    {
+      "key": "emptyString.measure",
+      "kind": "text",
+      "value": {
+        "height": 0.0,
+        "lines": [
+          {
+            "height": 0.0,
+            "range": [0, 0],
+            "width": 0.0
+          }
+        ],
+        "width": 0.0
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "66bf665ffbaa5e050306a7ca7ffc5cda1d74b40e93f88b064c9dc0db9fc978d1"
+}

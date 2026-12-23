@@ -1,0 +1,18 @@
+{
+  "probe": "CoreText/Typesetter/linebreak_width_below_one_character",
+  "records": [
+    {
+      "key": "five",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "fiveLater",
+      "kind": "value",
+      "value": 1
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "4023021eef63e5b5a04e8d467ab5a38e3cca37ffb190441faaf013b9721f42b0"
+}

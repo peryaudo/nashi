@@ -1,0 +1,28 @@
+{
+  "probe": "CoreText/Typesetter/birch_saddle_notebook",
+  "records": [
+    {
+      "key": "word0",
+      "kind": "value",
+      "value": 8
+    },
+    {
+      "key": "cluster0",
+      "kind": "value",
+      "value": 9
+    },
+    {
+      "key": "word1",
+      "kind": "value",
+      "value": 8
+    },
+    {
+      "key": "cluster1",
+      "kind": "value",
+      "value": 9
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "6e0e5b96257f42e54d5bde5cd4847a17f56cffe5e1d0e4b8f099e785b7a3a2c7"
+}

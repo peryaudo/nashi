@@ -1,0 +1,58 @@
+{
+  "probe": "CoreText/Typesetter/clusterbreak_hard_breaks",
+  "records": [
+    {
+      "key": "lf",
+      "kind": "value",
+      "value": [4, 4, 4, 4]
+    },
+    {
+      "key": "lf.atBreak",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "cr",
+      "kind": "value",
+      "value": [4, 4, 4, 4]
+    },
+    {
+      "key": "cr.atBreak",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "crlf",
+      "kind": "value",
+      "value": [4, 4, 4, 4]
+    },
+    {
+      "key": "crlf.atBreak",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "lineSeparator",
+      "kind": "value",
+      "value": [4, 4, 4, 4]
+    },
+    {
+      "key": "lineSeparator.atBreak",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "paragraphSeparator",
+      "kind": "value",
+      "value": [4, 4, 4, 4]
+    },
+    {
+      "key": "paragraphSeparator.atBreak",
+      "kind": "value",
+      "value": 1
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "491248c3fb75f4f276168d6d4d99ea8d1fac24833ca1bb258a414bbf219c8fe7"
+}

@@ -1,0 +1,128 @@
+{
+  "probe": "CoreText/Typesetter/linebreak_soft_and_zero_width_marks",
+  "records": [
+    {
+      "key": "soft",
+      "kind": "value",
+      "value": [4, 4, 8]
+    },
+    {
+      "key": "soft.line.range",
+      "kind": "value",
+      "value": [0, 4]
+    },
+    {
+      "key": "soft.line.metrics",
+      "kind": "geometry",
+      "value": [17.597656, 2.402344, 0.0]
+    },
+    {
+      "key": "soft.line.glyphs",
+      "kind": "value",
+      "value": 3
+    },
+    {
+      "key": "soft.line.trailing",
+      "kind": "geometry",
+      "value": 0.0
+    },
+    {
+      "key": "soft.line.measure",
+      "kind": "text",
+      "value": {
+        "height": 20.0,
+        "lines": [
+          {
+            "height": 20.0,
+            "range": [0, 4],
+            "width": 30.0
+          }
+        ],
+        "width": 30.0
+      }
+    },
+    {
+      "key": "zeroWidth",
+      "kind": "value",
+      "value": [4, 4, 8]
+    },
+    {
+      "key": "zeroWidth.line.range",
+      "kind": "value",
+      "value": [0, 4]
+    },
+    {
+      "key": "zeroWidth.line.metrics",
+      "kind": "geometry",
+      "value": [17.597656, 2.402344, 0.0]
+    },
+    {
+      "key": "zeroWidth.line.glyphs",
+      "kind": "value",
+      "value": 3
+    },
+    {
+      "key": "zeroWidth.line.trailing",
+      "kind": "geometry",
+      "value": 0.0
+    },
+    {
+      "key": "zeroWidth.line.measure",
+      "kind": "text",
+      "value": {
+        "height": 20.0,
+        "lines": [
+          {
+            "height": 20.0,
+            "range": [0, 4],
+            "width": 30.0
+          }
+        ],
+        "width": 30.0
+      }
+    },
+    {
+      "key": "noBreak",
+      "kind": "value",
+      "value": [4, 5, 8]
+    },
+    {
+      "key": "noBreak.line.range",
+      "kind": "value",
+      "value": [0, 5]
+    },
+    {
+      "key": "noBreak.line.metrics",
+      "kind": "geometry",
+      "value": [17.597656, 2.402344, 0.0]
+    },
+    {
+      "key": "noBreak.line.glyphs",
+      "kind": "value",
+      "value": 5
+    },
+    {
+      "key": "noBreak.line.trailing",
+      "kind": "geometry",
+      "value": 0.0
+    },
+    {
+      "key": "noBreak.line.measure",
+      "kind": "text",
+      "value": {
+        "height": 20.0,
+        "lines": [
+          {
+            "height": 20.0,
+            "range": [0, 5],
+            "width": 50.0
+          }
+        ],
+        "width": 50.0
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8126632dfb96286fcd0dd6ac568b18d949d501d4ecef712cacaf5ddf1e22c9e1"
+}

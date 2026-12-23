@@ -1,0 +1,38 @@
+{
+  "probe": "CoreText/Typesetter/clusterbreak_against_linebreak",
+  "records": [
+    {
+      "key": "cluster0",
+      "kind": "value",
+      "value": 5
+    },
+    {
+      "key": "word0",
+      "kind": "value",
+      "value": 4
+    },
+    {
+      "key": "cluster1",
+      "kind": "value",
+      "value": 7
+    },
+    {
+      "key": "word1",
+      "kind": "value",
+      "value": 8
+    },
+    {
+      "key": "cluster2",
+      "kind": "value",
+      "value": 4
+    },
+    {
+      "key": "word2",
+      "kind": "value",
+      "value": 4
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "29a1ac022ca13a760593ecfcccd07f5ca236723e4fe719e98b3a8d8e90b0ca60"
+}

@@ -1,0 +1,23 @@
+{
+  "probe": "CoreText/Typesetter/linebreak_width_huge",
+  "records": [
+    {
+      "key": "finite",
+      "kind": "value",
+      "value": 12
+    },
+    {
+      "key": "infinite",
+      "kind": "value",
+      "value": 12
+    },
+    {
+      "key": "infiniteLater",
+      "kind": "value",
+      "value": 3
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "69cd7b48812cd9e7cd6d0cbd984217e83a2d72670d854f462ac44a5bb4c8ef23"
+}

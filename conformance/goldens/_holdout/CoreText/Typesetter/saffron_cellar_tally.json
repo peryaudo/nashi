@@ -1,0 +1,78 @@
+{
+  "probe": "CoreText/Typesetter/saffron_cellar_tally",
+  "records": [
+    {
+      "key": "split.range",
+      "kind": "value",
+      "value": [2, 3]
+    },
+    {
+      "key": "split.metrics",
+      "kind": "geometry",
+      "value": [17.597656, 2.402344, 0.0]
+    },
+    {
+      "key": "split.glyphs",
+      "kind": "value",
+      "value": 3
+    },
+    {
+      "key": "split.trailing",
+      "kind": "geometry",
+      "value": 0.0
+    },
+    {
+      "key": "split.measure",
+      "kind": "text",
+      "value": {
+        "height": 20.0,
+        "lines": [
+          {
+            "height": 20.0,
+            "range": [2, 3],
+            "width": 40.0
+          }
+        ],
+        "width": 40.0
+      }
+    },
+    {
+      "key": "head.range",
+      "kind": "value",
+      "value": [0, 4]
+    },
+    {
+      "key": "head.metrics",
+      "kind": "geometry",
+      "value": [17.597656, 2.402344, 0.0]
+    },
+    {
+      "key": "head.glyphs",
+      "kind": "value",
+      "value": 3
+    },
+    {
+      "key": "head.trailing",
+      "kind": "geometry",
+      "value": 0.0
+    },
+    {
+      "key": "head.measure",
+      "kind": "text",
+      "value": {
+        "height": 20.0,
+        "lines": [
+          {
+            "height": 20.0,
+            "range": [0, 4],
+            "width": 40.0
+          }
+        ],
+        "width": 40.0
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "07771852ea1f1ca082f5be02a4254c3343a3876b355a57f0c52a5d9dfaedbe13"
+}

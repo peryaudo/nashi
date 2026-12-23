@@ -1,0 +1,103 @@
+{
+  "probe": "CoreText/Typesetter/create_options_nil_matches_plain",
+  "records": [
+    {
+      "key": "exists",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "options.count0",
+      "kind": "value",
+      "value": 8
+    },
+    {
+      "key": "plain.count0",
+      "kind": "value",
+      "value": 8
+    },
+    {
+      "key": "options.count1",
+      "kind": "value",
+      "value": 4
+    },
+    {
+      "key": "plain.count1",
+      "kind": "value",
+      "value": 4
+    },
+    {
+      "key": "options.range",
+      "kind": "value",
+      "value": [4, 3]
+    },
+    {
+      "key": "options.metrics",
+      "kind": "geometry",
+      "value": [17.597656, 2.402344, 0.0]
+    },
+    {
+      "key": "options.glyphs",
+      "kind": "value",
+      "value": 3
+    },
+    {
+      "key": "options.trailing",
+      "kind": "geometry",
+      "value": 0.0
+    },
+    {
+      "key": "options.measure",
+      "kind": "text",
+      "value": {
+        "height": 20.0,
+        "lines": [
+          {
+            "height": 20.0,
+            "range": [4, 3],
+            "width": 30.0
+          }
+        ],
+        "width": 30.0
+      }
+    },
+    {
+      "key": "plain.range",
+      "kind": "value",
+      "value": [4, 3]
+    },
+    {
+      "key": "plain.metrics",
+      "kind": "geometry",
+      "value": [17.597656, 2.402344, 0.0]
+    },
+    {
+      "key": "plain.glyphs",
+      "kind": "value",
+      "value": 3
+    },
+    {
+      "key": "plain.trailing",
+      "kind": "geometry",
+      "value": 0.0
+    },
+    {
+      "key": "plain.measure",
+      "kind": "text",
+      "value": {
+        "height": 20.0,
+        "lines": [
+          {
+            "height": 20.0,
+            "range": [4, 3],
+            "width": 30.0
+          }
+        ],
+        "width": 30.0
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "df66f752ea1c7017c8c905c34eec07bf82fc8c36cee47e151f177fe18762aa67"
+}

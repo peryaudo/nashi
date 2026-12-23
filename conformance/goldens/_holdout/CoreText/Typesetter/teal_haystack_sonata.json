@@ -1,0 +1,162 @@
+{
+  "probe": "CoreText/Typesetter/teal_haystack_sonata",
+  "records": [
+    {
+      "key": "pair.stringRange",
+      "kind": "value",
+      "value": [0, 199]
+    },
+    {
+      "key": "pair.visibleRange",
+      "kind": "value",
+      "value": [0, 56]
+    },
+    {
+      "key": "pair.count",
+      "kind": "value",
+      "value": 7
+    },
+    {
+      "key": "pair.origins",
+      "kind": "geometry",
+      "value": [
+        [0.0, 98.0],
+        [0.0, 78.0],
+        [0.0, 58.0],
+        [90.0, 58.0],
+        [0.0, 38.0],
+        [90.0, 38.0],
+        [90.0, 18.0]
+      ]
+    },
+    {
+      "key": "pair.ranges",
+      "kind": "value",
+      "value": [
+        [0, 8],
+        [8, 8],
+        [16, 8],
+        [24, 8],
+        [32, 8],
+        [40, 8],
+        [48, 8]
+      ]
+    },
+    {
+      "key": "pair.trailing",
+      "kind": "geometry",
+      "value": [10.0, 10.0, 10.0, 10.0, 10.0, 10.0, 10.0]
+    },
+    {
+      "key": "pair.lines",
+      "kind": "text",
+      "value": {
+        "height": 140.0,
+        "lines": [
+          {
+            "height": 20.0,
+            "range": [0, 8],
+            "width": 80.0
+          },
+          {
+            "height": 20.0,
+            "range": [8, 8],
+            "width": 80.0
+          },
+          {
+            "height": 20.0,
+            "range": [16, 8],
+            "width": 80.0
+          },
+          {
+            "height": 20.0,
+            "range": [24, 8],
+            "width": 80.0
+          },
+          {
+            "height": 20.0,
+            "range": [32, 8],
+            "width": 80.0
+          },
+          {
+            "height": 20.0,
+            "range": [40, 8],
+            "width": 80.0
+          },
+          {
+            "height": 20.0,
+            "range": [48, 8],
+            "width": 80.0
+          }
+        ],
+        "width": 80.0
+      }
+    },
+    {
+      "key": "stack.stringRange",
+      "kind": "value",
+      "value": [0, 199]
+    },
+    {
+      "key": "stack.visibleRange",
+      "kind": "value",
+      "value": [0, 16]
+    },
+    {
+      "key": "stack.count",
+      "kind": "value",
+      "value": 3
+    },
+    {
+      "key": "stack.origins",
+      "kind": "geometry",
+      "value": [
+        [0.0, 92.0],
+        [0.0, 72.0],
+        [40.0, 12.0]
+      ]
+    },
+    {
+      "key": "stack.ranges",
+      "kind": "value",
+      "value": [
+        [0, 4],
+        [4, 4],
+        [8, 8]
+      ]
+    },
+    {
+      "key": "stack.trailing",
+      "kind": "geometry",
+      "value": [10.0, 10.0, 10.0]
+    },
+    {
+      "key": "stack.lines",
+      "kind": "text",
+      "value": {
+        "height": 60.0,
+        "lines": [
+          {
+            "height": 20.0,
+            "range": [0, 4],
+            "width": 40.0
+          },
+          {
+            "height": 20.0,
+            "range": [4, 4],
+            "width": 40.0
+          },
+          {
+            "height": 20.0,
+            "range": [8, 8],
+            "width": 80.0
+          }
+        ],
+        "width": 80.0
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "40718adbe034892799d70fb588f1fbbb585ae27f435996048104e421b55b75ef"
+}

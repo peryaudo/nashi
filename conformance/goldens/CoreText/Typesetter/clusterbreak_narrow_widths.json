@@ -1,0 +1,23 @@
+{
+  "probe": "CoreText/Typesetter/clusterbreak_narrow_widths",
+  "records": [
+    {
+      "key": "five",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "zero",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "negative",
+      "kind": "value",
+      "value": 1
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7924d0ad891284e871e03844ee9ed3c988f9660478120e6445751f5d1fec174f"
+}

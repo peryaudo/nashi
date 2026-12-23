@@ -1,0 +1,28 @@
+{
+  "probe": "CoreText/Typesetter/linebreak_forced_inside_cluster",
+  "records": [
+    {
+      "key": "surrogate",
+      "kind": "value",
+      "value": [2, 2, 2, 2]
+    },
+    {
+      "key": "composed",
+      "kind": "value",
+      "value": [2, 2, 4, 6]
+    },
+    {
+      "key": "ligature",
+      "kind": "value",
+      "value": [1, 1, 2, 2]
+    },
+    {
+      "key": "kana",
+      "kind": "value",
+      "value": [2, 2, 2, 2]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "85ce73913890056a40f88ca6274875503ad1cce50e11a480070a18c59955bde1"
+}

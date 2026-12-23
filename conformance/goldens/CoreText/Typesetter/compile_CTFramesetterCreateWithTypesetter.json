@@ -1,0 +1,13 @@
+{
+  "probe": "CoreText/Typesetter/compile_CTFramesetterCreateWithTypesetter",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d1e3f0f2ff9c65f1814bd40540839737ab4c0d607b5312425112c6c8963f662b"
+}

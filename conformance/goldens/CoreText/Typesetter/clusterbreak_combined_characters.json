@@ -1,0 +1,23 @@
+{
+  "probe": "CoreText/Typesetter/clusterbreak_combined_characters",
+  "records": [
+    {
+      "key": "composed",
+      "kind": "value",
+      "value": [1, 3, 4]
+    },
+    {
+      "key": "surrogate",
+      "kind": "value",
+      "value": [1, 1, 3]
+    },
+    {
+      "key": "variation",
+      "kind": "value",
+      "value": [1, 1, 4]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ff6de161cec629bbcc265dfed8c8e6e6332be4492f794641852931c0e14a326b"
+}

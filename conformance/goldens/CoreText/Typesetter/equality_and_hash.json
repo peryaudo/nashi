@@ -1,0 +1,38 @@
+{
+  "probe": "CoreText/Typesetter/equality_and_hash",
+  "records": [
+    {
+      "key": "selfEqual",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "sameStringEqual",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "selfHashStable",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "sameStringHashEqual",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "sameStringHashValueEqual",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "setCount",
+      "kind": "value",
+      "value": 2
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "df3b5e3be070964a3bcfa4f4c771db9e8f093535f0788377751d1eec91cd25b2"
+}
