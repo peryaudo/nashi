@@ -39,8 +39,19 @@ expect.
 OFL 1.1, with their license files). From `App.init` it logs what `UIFont(name:size:)` and
 `CTFontCreateWithName` give for each name, with the width of one string at size 20, and whether registering
 the root file again succeeds; from its first screen it logs the width of a `Text` in `Font.custom` of each
-name, or that it is as wide as with a name no font has. `Tests/NashiBuildTests/test_build.py` compares the
-target's log with the oracle's recording, `Tests/AppFontsApp/recorded-launch.json`.
+name `UIFont` finds, and for another name whether it is as wide as with a name no font has.
+`Tests/NashiBuildTests/test_build.py` compares the target's log with the oracle's recording,
+`Tests/AppFontsApp/recorded-launch.json`.
+
+The recording shows R1 to R3 for these four names: the face at the root and the one in `Fonts` are found by
+`UIFont` and `CTFontCreateWithName`, the file the bundle does not hold and the one named without its folder
+are not, and registering the root file again fails. `Font.custom` uses the face in `Fonts` (164.666667 wide).
+
+A first recording, of the app before it logged the width of every face `UIFont` finds, showed `Text` in
+`LiberationSans` as wide as `Text` in
+a name no font has, for this string at size 20. So what SwiftUI shows for an unknown name may have the
+advances of that face; Nashi uses the system font, and this area does not settle it
+([Text](../SwiftUI/Text.md) F6).
 
 ## Not probed
 

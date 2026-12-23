@@ -52,7 +52,9 @@ enum Widths {
         let plain = values[unknown]!
         for name in names {
             let width = values[name]!
-            if width == plain {
+            // What a name no font has shows is the system's choice, so a face that is there is not
+            // compared with it: its width may be the same.
+            if UIFont(name: name, size: size) == nil && width == plain {
                 log("Font.custom \(name): as for a name no font has")
             } else {
                 log("Font.custom \(name): width \(number(Double(width)))")
