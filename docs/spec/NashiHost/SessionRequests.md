@@ -163,16 +163,17 @@ in the decoded PNG from a launched minimal app.
 Request bytes 3 (tap) and 4 (type) are followed by a four-byte unsigned
 big-endian payload length and that many UTF-8 bytes. Payloads must contain
 1 through 1,048,576 bytes. Tap payloads contain two finite decimal point
-coordinates separated by a comma, in key-window coordinates. Text payloads
+coordinates separated by a comma, in screen coordinates. Text payloads
 contain the text to deliver to the focused input. A successful input response
 has an empty payload. An invalid payload, unavailable provider or rejected
 input returns a failure diagnostic using the same response header.
 
 `nashi tap x,y` and `nashi type text` select the session as observation commands
 do. The explicit NashiHost server can supply tap and text providers returning
-whether delivery succeeded. UIKit takes a tap's point in the key window, gives it to the
-frontmost shown window it hits, with `systemUptime` as the touch's time, through
-its existing touch injection path (docs/spec/UIKit/TouchEvents.md). UIKit delivers text to the key window’s focused `UIKeyInput` via `insertText(_:)`.
+whether delivery succeeded. `x,y` are points of the screen, whichever window is key: a tap makes
+the window it hits key, and the next one still reaches any shown window. UIKit gives a tap to the
+frontmost shown window it hits, rejects a point outside the screen, takes `systemUptime` as the
+touch's time, and delivers through its existing touch injection path (docs/spec/UIKit/TouchEvents.md). UIKit delivers text to the key window’s focused `UIKeyInput` via `insertText(_:)`.
 Without such a provider it rejects the request with `session has no text input provider`.
 Focus and direct editing observations are in `docs/spec/UIKit/TextInput.md`.
 
@@ -186,14 +187,16 @@ Request byte 5 (elements) has no payload. It returns a tree for selector
 resolution, using the same node geometry as request 1. UIKit includes concrete
 class names and, for labels and text fields, the current text string. An explicit
 host server supplies its tree document for both requests. Request byte 6 (focus)
-uses the same point payload as tap. UIKit hit-tests the point and looks for a
-key-input view along its ancestor chain, requests first-responder focus, and
+uses the same point payload as tap. UIKit hit-tests the point in the frontmost shown window
+that has a view there, looks for a key-input view along its ancestor chain, makes its window key,
+requests first-responder focus, and
 checks that it acquired focus. Explicit host servers use their tap provider to
 handle focus requests.
 
 For element selectors, the launcher reads request 5, visits visible nodes in
 preorder, matches the selector exactly and uses the center of the matching
-rootFrame. Ambiguity produces a diagnostic listing candidate centers. `--nth`
+rootFrame, moved by the origin of the document root's `frame` when it has one (the key window's
+place on the screen). Ambiguity produces a diagnostic listing candidate centers. `--nth`
 selects a one-based candidate. The launcher accepts `--count` with a positive
 integer, `--long` with finite positive seconds, and `type --submit`. Counts
 above one, long taps and submission report unimplemented (exit 4) before

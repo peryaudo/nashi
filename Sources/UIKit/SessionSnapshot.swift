@@ -44,10 +44,9 @@ internal func sessionSnapshotResponse(_ request: SessionRequest) -> SessionRespo
         guard let window = UIWindow.keyWindow else { return .failure("session has no key window") }
         let point = CGPoint(x: x, y: y)
         window.layoutIfNeeded()
-        guard window.bounds.contains(point) else { return .failure("tap lies outside the key window") }
-        let screen = CGPoint(x: point.x + window.frame.minX, y: point.y + window.frame.minY)
+        guard window.screen.bounds.contains(point) else { return .failure("tap lies outside the screen") }
         // TouchEvents D15: a touch's time is on the scale of systemUptime.
-        UIApplication.shared.injectTap(onScreenAt: screen, otherwise: window,
+        UIApplication.shared.injectTap(onScreenAt: point, otherwise: window,
                                        timestamp: ProcessInfo.processInfo.systemUptime)
         return .success([])
     case .type(let text):
@@ -60,10 +59,12 @@ internal func sessionSnapshotResponse(_ request: SessionRequest) -> SessionRespo
     case .focus(let x, let y):
         guard let window = UIWindow.keyWindow else { return .failure("session has no key window") }
         window.layoutIfNeeded()
-        var candidate = window.hitTest(CGPoint(x: x, y: y), with: nil)
+        var candidate = UIWindow.hitView(onScreenAt: CGPoint(x: x, y: y))
         while let view = candidate {
             if view is any UIKeyInput {
-                guard view.becomeFirstResponder(), window.focusedResponder === view else {
+                // Text goes to the key window, which a tap on the element would make its own.
+                view.window?.makeKey()
+                guard view.becomeFirstResponder(), view.window?.focusedResponder === view else {
                     return .failure("element refused text input focus")
                 }
                 return .success([])

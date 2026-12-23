@@ -1401,6 +1401,14 @@ open class UIWindow: UIView {
         }
     }
     // A tap on the screen goes to the frontmost shown window that it hits.
+    // The view a point of the screen hits in the frontmost shown window that has one there.
+    internal static func hitView(onScreenAt point: CGPoint) -> UIView? {
+        for window in shownWindows.reversed().compactMap(\.window) where !window.isHidden {
+            let local = CGPoint(x: point.x - window.frame.minX, y: point.y - window.frame.minY)
+            if let view = window.hitTest(local, with: nil) { return view }
+        }
+        return nil
+    }
     internal static func receiver(of point: CGPoint, for touch: UITouch, with event: UIEvent) -> Bool {
         for window in shownWindows.reversed().compactMap(\.window) where !window.isHidden {
             touch.position = CGPoint(x: point.x - window.frame.minX, y: point.y - window.frame.minY)

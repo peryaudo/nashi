@@ -1279,7 +1279,15 @@ def input_point(directory, selector, nth):
             visit(child)
 
     for node in document if isinstance(document, list) else [document]:
+        first = len(matches)
         visit(node)
+        # rootFrame is in the window's coordinates and a tap takes the screen's: add the window's origin.
+        if isinstance(node, dict) and "frame" in node:
+            frame = node["frame"]
+            if (not isinstance(frame, list) or len(frame) != 4 or
+                    any(type(component) not in (int, float) or not math.isfinite(component) for component in frame)):
+                raise ValueError("invalid window frame")
+            matches[first:] = [(x + frame[0], y + frame[1]) for x, y in matches[first:]]
     if not matches or (nth is not None and nth > len(matches)):
         raise ValueError(f"element not found: {selector}")
     if nth is None and len(matches) != 1:

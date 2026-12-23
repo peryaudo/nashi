@@ -1632,6 +1632,41 @@ _ = UIApplicationMain(CommandLine.argc, CommandLine.unsafeArgv, nil, NSStringFro
             self.assertEqual(status, 0, output.getvalue())
             self.assertEqual(output.getvalue(), "".join(f"{step}: PASS\n" for step in steps))
 
+    def test_tap_reaches_every_window_after_the_key_window_changes(self):
+        runner = runpy.run_path(str(REPOSITORY / "tools/app-scenario"))
+        with tempfile.TemporaryDirectory(prefix="nashi-tap-windows-") as scratch:
+            app = Path(scratch) / "TouchDeliveryApp"
+            shutil.copytree(REPOSITORY / "Tests/TouchDeliveryApp", app, ignore=shutil.ignore_patterns(".build"))
+            environment = runner["run_environment"]({"timezone": "UTC"})
+
+            def command(*args):
+                result = subprocess.run([REPOSITORY / "nashi", *args], cwd=app, env=environment,
+                                        capture_output=True, text=True, timeout=180)
+                self.assertEqual(result.returncode, 0, result.stderr)
+                return result.stdout
+
+            session = json.loads(command("run", app / "src", "--json"))["session"]
+            directory = app / ".nashi/sessions" / session
+            pid = int((directory / "pid").read_text())
+
+            def tap(selector, *options):
+                before = len((directory / "output.log").read_text().splitlines())
+                command("tap", selector, *options)
+                return (directory / "output.log").read_text().splitlines()[before:]
+
+            try:
+                command("tree")
+                # window2 is 160 by 44 at (20,742); the tap makes it the key window.
+                self.assertIn("NASHI_TOUCH: window2 becomeKey", tap("60,764"))
+                # Its tree is the key window's: the second LogView is its view, at (0,0) in it.
+                self.assertIn("NASHI_TOUCH: window2 hitTest (40,22) -> window2.view",
+                              tap("type=LogView", "--nth", "2"))
+                lines = tap("100,88")
+                self.assertIn("NASHI_TOUCH: window hitTest (100,88) -> c0", lines)
+                self.assertIn("NASHI_TOUCH: window becomeKey", lines)
+            finally:
+                os.kill(pid, signal.SIGTERM)
+
     def test_accessibility_recording_app_launches(self):
         runner = runpy.run_path(str(REPOSITORY / "tools/app-scenario"))
         with tempfile.TemporaryDirectory(prefix="nashi-accessibility-app-") as scratch:
