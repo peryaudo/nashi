@@ -6600,19 +6600,20 @@
     ],
     "tintColor": null
    },
+   "waitHeldAtFirstReading": false,
    "logs": [
-    "NASHI_CLIENT: 538.287 accessibility enabled is false",
-    "NASHI_CLIENT: 538.442 the progress view appeared",
-    "NASHI_CLIENT: 639.494 no search field",
-    "NASHI_CLIENT: 1686.711 accessibility enabled is true",
-    "NASHI_CLIENT: 3645.054 the load ended",
-    "NASHI_CLIENT: 3706.374 accessibility enabled is true",
-    "NASHI_CLIENT: 3706.458 the list appeared",
-    "NASHI_CLIENT: 3882.813 image 20.666667 x 19.333333"
+    "NASHI_CLIENT: 564.003 accessibility enabled is false",
+    "NASHI_CLIENT: 564.161 the progress view appeared",
+    "NASHI_CLIENT: 686.294 no search field",
+    "NASHI_CLIENT: 1739.529 accessibility enabled is true",
+    "NASHI_CLIENT: 3730.247 the load ended",
+    "NASHI_CLIENT: 3788.394 accessibility enabled is true",
+    "NASHI_CLIENT: 3788.483 the list appeared",
+    "NASHI_CLIENT: 3937.767 image 20.666667 x 19.333333"
    ]
   }
  ],
  "unmatched_requests": [],
- "id": "001797984596777-4424123c",
+ "id": "001797988409122-1e5ab6f4",
  "kind": "app-scenario"
 }
