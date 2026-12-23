@@ -155,20 +155,29 @@ Probe names are under `QuartzCore/CATransaction/`.
 - A layer attached in a transaction, and its parent, stay alive until the commit
   (`QuartzCore/CALayer/sublayers_lifetime`, `superlayer_lifetime`, `superlayer_lifetime_flushed`).
 
+## Awaiting an oracle answer
+
+The statements about the target say what these probes are to check; none is a fact about the simulator.
+
+- U18. Order of layout among marked sibling views and their children (`layout_shown_sibling_order`); the target
+  takes the frontmost sibling first.
+- U18. `setNeedsLayout()` on a view's backing layer, and a `layerClass` that overrides `layoutSublayers()`
+  (`QuartzCore/CALayer/backing_layer_setNeedsLayout`, `backing_layer_layoutSublayers_override`); the target
+  marks the view and does not call the override.
+- U10. Whether a layer property change that marks nothing opens a transaction that holds a later `commit()`
+  (`QuartzCore/CALayer/property_change_holds_later_commit`); the target opens none.
+- A frame an app gives a navigation bar, after a layout turn
+  (`UIKit/UINavigationController/bar_frame_set_by_app`).
+
 ## Not probed
 
 - Threads other than the main thread, and `lock()` contention: inputs would be two threads changing one layer.
 - Completion blocks waiting for animations: no animation is played in this area.
 - Archiving of `CAMediaTimingFunction` (`init(coder:)`, `NSCoding`): inputs would be an archive round trip.
-- The order of layout between sibling views in a commit: the target takes the frontmost first, as drawing
-  does; inputs would be two marked sibling views with `layoutSubviews()` logs.
-- `setNeedsLayout()` on a view's backing layer: the target marks the view; inputs would be that call and a
-  flush. `layoutSublayers()` of a backing layer called by the app, or overridden in a view's `layerClass`:
-  the target traps the first and never calls the override.
+- `layoutSublayers()` of a backing layer called by the app: the target traps; inputs would be that call on a
+  view's layer.
 - `setValue(_:forKey:)` of the completion block key, and a duration that is neither number nor string: the
   target traps.
-- A layer property change other than a marked display or layout, or an attachment, opens no implicit
-  transaction on the target; inputs would be such a change, `begin()`, `commit()` and a layout log.
 - A flush or commit made from inside layout or drawing: the target leaves it to the next run loop turn.
 - A marked layer of the class `CALayer` itself in a shown window: its `display()` traps as it does when called.
 - An `unlock()` without a `lock()`: its inputs would change the process-wide lock that later probes of the
@@ -190,7 +199,7 @@ Probe names are under `QuartzCore/CATransaction/`.
 
 ## Probe coverage
 
-Every public probe has a golden. Each behavior probe starts with `flush()`, except those that only build
+Every public probe has a golden except those under "Awaiting an oracle answer". Each behavior probe starts with `flush()`, except those that only build
 timing functions or names, and closes what it opens.
 
 Compile probes named in `api-docs/QuartzCore.json`: `compile_type_CATransaction`,
@@ -212,7 +221,7 @@ Compile probes named in `api-docs/QuartzCore.json`: `compile_type_CATransaction`
 | U12 | `commit_of_implicit`, `commit_without_transaction` |
 | U13–U16 | `completion_timing`, `completion_nested_order`, `completion_replaced`, `completion_implicit_and_reentrant` |
 | U17 | `lock_nested_around_setter` |
-| U18 | `layout_detached_layer`, `layout_detached_and_hidden_view`, `layout_shown_on_flush`, `layout_shown_on_turn` |
+| U18 | `layout_detached_layer`, `layout_detached_and_hidden_view`, `layout_shown_on_flush`, `layout_shown_on_turn`, `layout_shown_sibling_order` |
 | U19 | `layout_shown_on_commit`, `layout_shown_flush_inside_explicit` |
 | U20 | `layout_detached_layer`, `layer_display_shown_on_flush` |
 | U21 | `timing_function_identity` |
