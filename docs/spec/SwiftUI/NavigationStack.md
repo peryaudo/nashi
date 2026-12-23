@@ -405,7 +405,7 @@ over the color. The target keeps its one fill, (251, 251, 255).
 `SwiftUI/SystemFont/lone_narrow_button_points` records the bar's row at y 84 around the text `I`: (251, 251, 255) at x 344, 348, 354, 374,
 380 and 384, inside a shape 44 wide that ends at 386, and (235, 235, 240) at x 340 and (236, 236, 241) at x 389, outside it, where the
 material's shadow darkens the grouped background. The target gives the six inner points and draws no shadow.
-`SwiftUI/SystemFont/lone_text_button_points` was quarantined (three oracle runs did not agree) and is asked again as
+`SwiftUI/SystemFont/lone_text_button_points` was discarded after three oracle runs did not agree and is asked again as
 `SwiftUI/SystemFont/lone_text_button_resampled`, which records (251, 251, 255) at x 273, 277 and 383.666667 of the row at y 84,
 (236, 236, 240) at x 268 and 388.666667, and black as the darkest pixel of the text's box. The target gives the background at x 273.
 The long title's shape and text are also those of
@@ -428,11 +428,12 @@ observation records. The mark is a thin angle of Nashi's own, three points acros
 Probes of `SwiftUI/SystemFont`, in the light appearance, drawn offscreen at three pixels per point; no golden records them yet, so nothing
 here is verified against the oracle beyond the recorded frames.
 
-- `return_mark_ink_default` and `return_mark_ink_tinted`: the darkest point in the mark's box, and the frame and `tintColor` of each shown
-  image view of the bar, with the default tint and with a tint on the stack.
+- `return_mark_dark_standing` and `return_mark_ink_tinted`: the darkest point in the mark's box and the frame of each shown image view of
+  the bar, with the default tint and with a tint on the stack; the tinted one also records `tintColor`. An earlier probe of the default tint
+  that recorded `tintColor` too did not agree over three oracle runs, so no probe records the default tint.
 - `return_circle_fill_points`: four points inside the circle clear of the mark, and whether a corner of its box and a point beside it are
   darker than the fill. Their own colors are not recorded, since the material's shadow decides them.
-- `sheet_close_capsule_points`: the frames of the bar views 44 points high in a sheet with `Close`, points inside and outside the widest,
+- `sheet_close_fill_settled`: the frames of the bar views 44 points high in a sheet with `Close`, points inside and outside the widest,
   and the darkest point of the text.
 - `paired_text_capsule_points` and `swatch_label_capsule_points`: the same frames and points for two text buttons and for a button whose
   label is a colored rectangle. The target draws no shape behind either.

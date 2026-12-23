@@ -118,57 +118,29 @@ private func shown(_ view: UIView, inBar: Bool) -> [UIView] {
     return (bar ? [view] : []) + view.subviews.flatMap { shown($0, inBar: bar) }
 }
 
-// The distinct frames, leading first, of bar views that are 44 points high and narrower than half the screen.
-@MainActor
-private func shapeFrames(_ window: UIWindow) -> [[Double]] {
-    var found: [[Double]] = []
-    for view in shown(window, inBar: false) {
-        let frame = view.convert(view.bounds, to: window)
-        let box = [frame.minX, frame.minY, frame.width, frame.height].map {
-            (Double($0) * 1_000_000).rounded() / 1_000_000
-        }
-        if abs(box[3] - 44) < 0.5 && box[2] > 0 && box[2] < 200 && !found.contains(box) { found.append(box) }
-    }
-    return found.sorted { ($0[0], $0[2]) < ($1[0], $1[2]) }
-}
-
-private struct Presenter: View {
-    let journal: Journal
-    @State private var presented = false
-
+private struct Pushed: View {
     var body: some View {
-        journal.setShown = { presented = $0 }
-        return Color.white.sheet(isPresented: $presented) {
-            NavigationStack {
-                Listed().toolbar {
-                    ToolbarItem { Button(action: {}, label: { Text("Close") }) }
-                }
-            }
+        NavigationStack(path: .constant([1])) {
+            Color.clear.navigationDestination(for: Int.self) { _ in Listed() }
         }
     }
 }
 
 @MainActor
-func probe_SwiftUI_SystemFont_sheet_close_capsule_points(_ r: Recorder) {
-    let journal = Journal()
-    present(Presenter(journal: journal), journal: journal) { window in
-        let frames = shapeFrames(window)
-        r.record("shapeFrames", frames, as: .geometry)
-        guard let canvas = draw(window), let box = frames.max(by: { $0[2] < $1[2] }) else {
+func probe_SwiftUI_SystemFont_return_mark_dark_standing(_ r: Recorder) {
+    present(Pushed(), journal: Journal()) { window in
+        // A further settling interval before anything is read.
+        ProbeRunLoop.run(for: 0.3)
+        window.layoutIfNeeded()
+        guard let canvas = draw(window) else {
             r.record("drawn", false)
             return
         }
-        let (x, y, width, height) = (box[0], box[1], box[2], box[3])
-        let fill = point(canvas, x + 4, y + height / 2)
-        r.record("leadingInside", fill, as: .sample)
-        r.record("trailingInside", point(canvas, x + width - 4, y + height / 2), as: .sample)
-        r.record("topInside", point(canvas, x + width / 2, y + 4), as: .sample)
-        r.record("bottomInside", point(canvas, x + width / 2, y + height - 4), as: .sample)
-        let outside = [("leadingDarker", x - 5, y + height / 2), ("trailingDarker", x + width + 5, y + height / 2),
-                       ("aboveDarker", x + width / 2, y - 5), ("belowDarker", x + width / 2, y + height + 5)]
-        for (key, outsideX, outsideY) in outside {
-            r.record(key, point(canvas, outsideX, outsideY)[1] < fill[1] - 0.02)
-        }
-        r.record("textDarkest", darkest(canvas, [x + 12, y + 12, width - 24, height - 24]), as: .sample)
+        r.record("markDarkest", darkest(canvas, [29.666667, 72.666667, 16.333333, 23]), as: .sample)
+        let marks = shown(window, inBar: false).compactMap { $0 as? UIImageView }.filter { $0.image != nil }
+        r.record("markFrames", marks.map { view -> [Double] in
+            let frame = view.convert(view.bounds, to: window)
+            return [Double(frame.minX), Double(frame.minY), Double(frame.width), Double(frame.height)]
+        }, as: .geometry)
     }
 }

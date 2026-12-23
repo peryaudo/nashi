@@ -294,3 +294,10 @@ The eight `list_header_*` probes fail on the target: `list_header_color_inset_gr
 and glyph extents of the replacement font; their color samples agree. See [List](List.md#section-header-text-and-styles-m14).
 
 - Review finding open, not verified against the oracle: `Sources/UIKit/UILabel.swift`:127: `UILabel.textColor` of the label inside a searchable field's `UISearchTextField` while the field holds a non-empty query: the target reports `UIColor.label`.
+
+## Discarded after disagreeing oracle runs
+
+`search_transition_clear_ch_row_lifecycle`, `search_prompt_drawing`, `toolbar_short_button_drawing`, `lone_text_button_points`,
+`return_mark_ink_default` and `sheet_close_capsule_points` were quarantined and are discarded with `tools/conform --discard`; where the
+text above calls one of them quarantined, it is history. What the last two asked is asked again by `return_mark_dark_standing` and
+`sheet_close_fill_settled`, which wait longer before reading; why the earlier runs disagreed is not known.
