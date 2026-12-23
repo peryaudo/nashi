@@ -1361,9 +1361,246 @@
       "value": [
         [46, 52, 33, 36, 55, 68, 81, 99]
       ]
+    },
+    {
+      "key": "clear.regular40.ctm2x2.raw8.column",
+      "kind": "value",
+      "value": [
+        [37, 40],
+        [54, 57]
+      ]
+    },
+    {
+      "key": "clear.regular40.ctm2x2.raw8.rows",
+      "kind": "value",
+      "value": [
+        [37, 40, 8, 75],
+        [54, 57, 8, 75]
+      ]
+    },
+    {
+      "key": "clear.regular40.ctm2x2.raw3.column",
+      "kind": "value",
+      "value": [
+        [37, 53]
+      ]
+    },
+    {
+      "key": "clear.regular40.ctm2x2.raw3.rows",
+      "kind": "value",
+      "value": [
+        [37, 53, 8, 75]
+      ]
+    },
+    {
+      "key": "clear.regular40.ctm2x2.raw5.column",
+      "kind": "value",
+      "value": [
+        [25, 53]
+      ]
+    },
+    {
+      "key": "clear.regular40.ctm2x2.raw5.rows",
+      "kind": "value",
+      "value": [
+        [25, 53, 8, 75]
+      ]
+    },
+    {
+      "key": "clear.regular40.ctm2x2.raw10.column",
+      "kind": "value",
+      "value": [
+        [18, 26]
+      ]
+    },
+    {
+      "key": "clear.regular40.ctm2x2.raw10.rows",
+      "kind": "value",
+      "value": [
+        [18, 26, 8, 75],
+        [54, 62, 32, 50]
+      ]
+    },
+    {
+      "key": "clear.regular40.ctm3x3.raw8.column",
+      "kind": "value",
+      "value": [
+        [49, 55]
+      ]
+    },
+    {
+      "key": "clear.regular40.ctm3x3.raw8.rows",
+      "kind": "value",
+      "value": [
+        [49, 55, 12, 113],
+        [87, 87, 41, 82, 108, 113],
+        [88, 92, 41, 82, 107, 113],
+        [93, 93, 41, 82, 108, 113]
+      ]
+    },
+    {
+      "key": "clear.regular40.ctm3x3.raw3.column",
+      "kind": "value",
+      "value": [
+        [55, 80]
+      ]
+    },
+    {
+      "key": "clear.regular40.ctm3x3.raw3.rows",
+      "kind": "value",
+      "value": [
+        [55, 80, 12, 113]
+      ]
+    },
+    {
+      "key": "clear.regular40.ctm3x3.raw5.column",
+      "kind": "value",
+      "value": [
+        [38, 80]
+      ]
+    },
+    {
+      "key": "clear.regular40.ctm3x3.raw5.rows",
+      "kind": "value",
+      "value": [
+        [38, 80, 12, 113]
+      ]
+    },
+    {
+      "key": "clear.regular40.ctm3x3.raw10.column",
+      "kind": "value",
+      "value": [
+        [16, 28]
+      ]
+    },
+    {
+      "key": "clear.regular40.ctm3x3.raw10.rows",
+      "kind": "value",
+      "value": [
+        [16, 28, 12, 113],
+        [94, 106, 47, 76]
+      ]
+    },
+    {
+      "key": "clear.gothic40.ctm2x2.raw8.column",
+      "kind": "value",
+      "value": [
+        [46, 48],
+        [56, 57]
+      ]
+    },
+    {
+      "key": "clear.gothic40.ctm2x2.raw8.rows",
+      "kind": "value",
+      "value": [
+        [46, 48, 8, 127],
+        [56, 57, 8, 15, 40, 95, 120, 127]
+      ]
+    },
+    {
+      "key": "clear.gothic40.ctm2x2.raw3.column",
+      "kind": "value",
+      "value": [
+        [45, 55]
+      ]
+    },
+    {
+      "key": "clear.gothic40.ctm2x2.raw3.rows",
+      "kind": "value",
+      "value": [
+        [45, 55, 8, 127]
+      ]
+    },
+    {
+      "key": "clear.gothic40.ctm2x2.raw5.column",
+      "kind": "value",
+      "value": [
+        [37, 55]
+      ]
+    },
+    {
+      "key": "clear.gothic40.ctm2x2.raw5.rows",
+      "kind": "value",
+      "value": [
+        [37, 55, 8, 127]
+      ]
+    },
+    {
+      "key": "clear.gothic40.ctm2x2.raw10.column",
+      "kind": "value",
+      "value": [
+        [32, 37]
+      ]
+    },
+    {
+      "key": "clear.gothic40.ctm2x2.raw10.rows",
+      "kind": "value",
+      "value": [
+        [32, 37, 8, 127],
+        [56, 61, 44, 91]
+      ]
+    },
+    {
+      "key": "clear.gothic40.ctm3x3.raw8.column",
+      "kind": "value",
+      "value": [
+        [66, 69],
+        [88, 90]
+      ]
+    },
+    {
+      "key": "clear.gothic40.ctm3x3.raw8.rows",
+      "kind": "value",
+      "value": [
+        [66, 69, 12, 191],
+        [88, 90, 12, 22, 61, 142, 181, 191]
+      ]
+    },
+    {
+      "key": "clear.gothic40.ctm3x3.raw3.column",
+      "kind": "value",
+      "value": [
+        [67, 83]
+      ]
+    },
+    {
+      "key": "clear.gothic40.ctm3x3.raw3.rows",
+      "kind": "value",
+      "value": [
+        [67, 83, 12, 191]
+      ]
+    },
+    {
+      "key": "clear.gothic40.ctm3x3.raw5.column",
+      "kind": "value",
+      "value": [
+        [55, 83]
+      ]
+    },
+    {
+      "key": "clear.gothic40.ctm3x3.raw5.rows",
+      "kind": "value",
+      "value": [
+        [55, 83, 12, 191]
+      ]
+    },
+    {
+      "key": "clear.gothic40.ctm3x3.raw10.column",
+      "kind": "value",
+      "value": [
+        [39, 47]
+      ]
+    },
+    {
+      "key": "clear.gothic40.ctm3x3.raw10.rows",
+      "kind": "value",
+      "value": [
+        [39, 47, 12, 191],
+        [93, 101, 66, 137]
+      ]
     }
   ],
   "schema": 1,
   "screenshots": [],
-  "source_sha256": "3b276f1426758c98f8c3f607954bbd6291e91d2ec22b389832aba8a32b20bc79"
+  "source_sha256": "2ead9f379e12acac308c465e606fa92c263584cf7a20713003927883bec68420"
 }
