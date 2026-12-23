@@ -175,6 +175,13 @@ Frames in other paths
 - U37. Ranges and origins read as for a rectangle, and a frame from the visible end continues the text
   [shape_continuation_frame].
 
+## Asked again
+
+Cases added after the answers above; the oracle has not answered them.
+
+- A row that crosses an odd number of edges: the open triangle left of the closed rectangle, and two closed
+  rectangles beside one open triangle (five edges) [shape_two_rects_abreast].
+
 ## Not probed
 
 - Ranges and start indexes outside the string (D3 says the line call fails, and the Swift result is not
@@ -188,6 +195,5 @@ Frames in other paths
 - The glyph of half a surrogate pair is taken to be the font's missing glyph. A font whose missing glyph and
   U+2000B differ in width would tell: BIZ's are both 20. Positions on and drawing of such a line trap.
 - A path without finite bounds, or with more than 100,000 rows, traps.
-- A row that crosses an odd number of edges above three traps: two rectangles beside an open triangle would tell.
 - A path whose four sides return to the start without a close is laid out by rows; at 100 by 60 that would tell
   it from the rectangle's rule.
