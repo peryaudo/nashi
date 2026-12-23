@@ -7192,6 +7192,51 @@ final class UIKitNavigationTests: XCTestCase {
         XCTAssertTrue(ended.silentSuccess, ended.everything)
     }
 
+    // Marking the backing layer lays the view out without calling an override of
+    // setNeedsLayout(), so an override that marks the layer ends.
+    func testAnOverrideOfSetNeedsLayoutMayMarkItsLayer() throws {
+        let build = try ModuleBuild.made()
+        let source = #"""
+            import UIKit
+            import Foundation
+
+            final class Marking: UIView {
+                var overrides = 0
+                var layouts = 0
+                override func setNeedsLayout() {
+                    overrides += 1
+                    precondition(overrides < 100, "setNeedsLayout() recurses")
+                    super.setNeedsLayout()
+                    layer.setNeedsLayout()
+                }
+                override func layoutSubviews() { layouts += 1 }
+            }
+            MainActor.assumeIsolated {
+                let view = Marking(frame: CGRect(x: 0, y: 0, width: 20, height: 20))
+                let window = UIWindow(frame: CGRect(x: 0, y: 0, width: 100, height: 100))
+                window.addSubview(view)
+                window.isHidden = false
+                CATransaction.flush()
+                view.overrides = 0
+                view.layouts = 0
+                view.setNeedsLayout()
+                CATransaction.flush()
+                precondition(view.overrides == 1 && view.layouts == 1, "\(view.overrides) \(view.layouts)")
+                view.layer.setNeedsLayout()
+                CATransaction.flush()
+                precondition(view.overrides == 1 && view.layouts == 2, "\(view.overrides) \(view.layouts)")
+                print("laid out")
+            }
+            """#
+        let (compiled, program) = try build.compile(source, name: "layer-mark-reentrancy", with: build.flags)
+        XCTAssertTrue(compiled.silentSuccess, compiled.everything)
+        guard compiled.silentSuccess else { return }
+        let ended = try execute([program.path])
+        XCTAssertFalse(ended.signalled, ended.everything)
+        XCTAssertEqual(ended.status, 0, ended.everything)
+        XCTAssertTrue(ended.output.contains("laid out"), ended.everything)
+    }
+
     // Only a plain view and an app's subclass of it draw nothing quietly; the
     // framework's own views keep their traps (docs/spec/UIKit/DrawRect.md, "Not probed").
     func testViewsWithContentOfTheirOwnKeepTheirDrawingTraps() throws {

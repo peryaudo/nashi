@@ -164,27 +164,31 @@ Probe names are under `QuartzCore/CATransaction/`.
 - U10. Setting a layer property to the value it has opens no transaction: a following `commit()` lays out
   (`QuartzCore/CALayer/same_value_change_before_commit`, with `borderWidth`; the target treats every layer
   property so).
+- U18. A plain layer is marked for layout by a change of its bounds size and by an added or removed sublayer,
+  not by a move; `needsLayout()` then returns true and a flush lays it out
+  (`QuartzCore/CALayer/plain_layer_resize_then_flush`, `plain_layer_move_then_flush`,
+  `plain_layer_child_added_then_flush`, `plain_layer_child_removed_then_flush`).
+- U20. A flush displays a marked standalone layer, which then holds contents, also when it is of the class
+  `CALayer` or its `draw(in:)` draws nothing. A view's `layerClass` that overrides only `draw(in:)` has it
+  called and holds none when it draws nothing (`QuartzCore/CALayer/marked_base_class_layer_flush`,
+  `marked_drawing_layer_flush`, `view_drawing_layer_class_flush`).
 - A navigation controller's layout turn replaces a frame the app gave its navigation bar
   (`UIKit/UINavigationController/bar_frame_set_by_app`).
 - A layer attached in a transaction, and its parent, stay alive until the commit
   (`QuartzCore/CALayer/sublayers_lifetime`, `superlayer_lifetime`, `superlayer_lifetime_flushed`).
 
-## Awaiting an oracle answer
-
-The statements about the target say what these probes are to check; none is a fact about the simulator. All
-probes are under `QuartzCore/CALayer/`.
-
-- U18. Whether a flush lays out a plain layer of a shown window again after its bounds size or position
-  changes, or a sublayer is added or removed (`plain_layer_resize_then_flush`, `plain_layer_move_then_flush`,
-  `plain_layer_child_added_then_flush`, `plain_layer_child_removed_then_flush`); the target marks a layer
-  for layout only when it is new or on `setNeedsLayout()`.
-- U20. What a flush does for a marked layer of the class `CALayer` itself (`marked_base_class_layer_flush`;
-  the target traps in its `display()`), for a subclass that overrides only `draw(in:)`
-  (`marked_drawing_layer_flush`), and for such a class as the `layerClass` of a view without `draw(_:)`
-  (`view_drawing_layer_class_flush`; the target never displays it).
-
 ## Not probed
 
+- A layer of no size that no sublayer change marked: the target does not lay it out, and `needsLayout()` of a
+  new layer is false; inputs would be a new layer, `needsLayout()`, and a flush in a shown window.
+- A change of only the bounds origin (the target marks nothing), a reorder of sublayers (the target marks the
+  parent), and `needsLayout()` of a view's layer (the target traps).
+- A plain sublayer added to or removed from a view's layer: the target does not mark the view; inputs would be
+  that change, a flush and a `layoutSubviews()` log.
+- Whether `setNeedsLayout()` of a view's layer calls an override of the view's `setNeedsLayout()`: the target
+  does not; inputs would be an override with a log and that call.
+- The pixels a marked standalone layer of the class `CALayer` holds after a display: the target's are blank.
+- A view's `layerClass` whose `draw(in:)` draws something: the target keeps the drawn image as contents.
 - Threads other than the main thread, and `lock()` contention: inputs would be two threads changing one layer.
 - Completion blocks waiting for animations: no animation is played in this area.
 - Archiving of `CAMediaTimingFunction` (`init(coder:)`, `NSCoding`): inputs would be an archive round trip.

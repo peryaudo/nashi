@@ -705,7 +705,9 @@ open class UIView: UIResponder, @preconcurrency NSCoding {
         guard let source = view ?? window else { return rect }
         return layer.convert(rect, from: source.layer)
     }
-    open func setNeedsLayout() {
+    open func setNeedsLayout() { nashiLayerNeedsLayout() }
+    // The layer's mark stops here: an override of setNeedsLayout() may mark the layer.
+    package func nashiLayerNeedsLayout() {
         layoutPending = true
         if window != nil { CATransaction.nashiNeedsCommit() }
     }
@@ -1389,7 +1391,8 @@ extension UIView {
     fileprivate static func displayCommitted(_ layer: CALayer) {
         if let view = layer.backingView as? UIView {
             guard view.isDisplayable else { return }
-            if view.nashiDrawsContent && layer.needsDisplay() {
+            // A view's own layer class draws without draw(_:) (view_drawing_layer_class_flush).
+            if (view.nashiDrawsContent || type(of: layer) != CALayer.self) && layer.needsDisplay() {
                 layer.nashiCommitDisplay()
                 layer.nashiContentsShown = true
             }

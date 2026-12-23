@@ -33,6 +33,7 @@ open class CALayer: NSObject, NSSecureCoding {
         didSet {
             bounds = Self.standardize(bounds)
             modelChanged(unless: bounds == oldValue)
+            if bounds.size != oldValue.size { markLayout() }
             // DrawRect Q18.
             if needsDisplayOnBoundsChange && bounds != oldValue { setNeedsDisplay() }
         }
@@ -131,6 +132,7 @@ open class CALayer: NSObject, NSSecureCoding {
             let next = newValue ?? []
             for child in next { validateInsertion(child) }
             let previous = children
+            if !next.elementsEqual(previous, by: ===) { markLayout() }
             let nextViews = next.compactMap { $0.backingView }
             for child in previous where child.parent === self { child.parent = nil }
             children = []
@@ -163,6 +165,7 @@ open class CALayer: NSObject, NSSecureCoding {
         children.insert(layer, at: destination)
         layer.parent = self
         retainedViews[ObjectIdentifier(layer)] = view
+        markLayout()
         CATransaction.nashiRetainUntilCommit([self, layer])
     }
     open func addSublayer(_ layer: CALayer) { insert(layer, at: children.count) }
@@ -181,6 +184,7 @@ open class CALayer: NSObject, NSSecureCoding {
         if let previous, let index = previous.index(of: self) {
             previous.children.remove(at: index)
             previous.retainedViews.removeValue(forKey: ObjectIdentifier(self))
+            previous.markLayout()
             modelChanged()
         }
     }
@@ -196,6 +200,7 @@ open class CALayer: NSObject, NSSecureCoding {
         newLayer.parent = self
         retainedViews[ObjectIdentifier(newLayer)] = view
         retainedViews.removeValue(forKey: ObjectIdentifier(oldLayer))
+        markLayout()
         CATransaction.nashiRetainUntilCommit([self, newLayer])
     }
 
@@ -348,8 +353,8 @@ open class CALayer: NSObject, NSSecureCoding {
                 return
             }
         }
-        // What a plain layer without a delegate keeps in contents is not observed.
-        guard type(of: self) != CALayer.self else { nashiUnimplemented("CALayer.display()") }
+        // What a framework view's own layer keeps in contents is not observed.
+        guard backingView == nil || type(of: self) != CALayer.self else { nashiUnimplemented("CALayer.display()") }
         // Nor is the orientation of the drawing context below flipped geometry.
         if ancestry.contains(where: { $0.isGeometryFlipped }) {
             nashiUnimplemented("CALayer.isGeometryFlipped")
@@ -358,8 +363,7 @@ open class CALayer: NSObject, NSSecureCoding {
         drawBackingStore()
     }
     // The default draws nothing: https://developer.apple.com/documentation/quartzcore/calayer/draw(in:)
-    open func draw(in ctx: CGContext) { reachedBaseDraw = true }
-    private var reachedBaseDraw = false
+    open func draw(in ctx: CGContext) {}
 
     // LayerContents U33: the drawn pixels become contents; an opaque layer has no alpha.
     private func drawBackingStore() {
@@ -377,15 +381,14 @@ open class CALayer: NSObject, NSSecureCoding {
         context.translateBy(x: 0, y: height)
         context.scaleBy(x: contentsScale, y: -contentsScale)
         context.translateBy(x: -bounds.minX, y: -bounds.minY)
-        let outer = reachedBaseDraw
-        reachedBaseDraw = false
         draw(in: context)
-        // A subclass that leaves drawing to the base is as unobserved as a plain layer.
-        let blank = context.data.map { data in
-            UnsafeRawBufferPointer(start: data, count: context.bytesPerRow * context.height).allSatisfy { $0 == 0 }
-        } ?? true
-        if reachedBaseDraw && blank { nashiUnimplemented("CALayer.display()") }
-        reachedBaseDraw = outer
+        // A standalone layer keeps even a blank image; a view's layer that drew nothing
+        // keeps none (marked_base_class_layer_flush, view_drawing_layer_class_flush).
+        if backingView != nil, let data = context.data,
+           UnsafeRawBufferPointer(start: data, count: context.bytesPerRow * context.height).allSatisfy({ $0 == 0 }) {
+            contents = nil
+            return
+        }
         guard let image = context.makeImage() else { nashiUnimplemented("CALayer.display()") }
         contents = image
     }
@@ -479,15 +482,20 @@ open class CALayer: NSObject, NSSecureCoding {
     open func removeAllAnimations() { nashiUnimplemented("CALayer.removeAllAnimations()") }
     open func removeAnimation(forKey key: String) { nashiUnimplemented("CALayer.removeAnimation(forKey:)") }
     open func animationKeys() -> [String]? { nashiUnimplemented("CALayer.animationKeys()") }
-    // A new layer has its first layout still to come (CATransaction layout_shown_on_flush).
-    private var layoutPending = true
+    private var layoutPending = false
     open func setNeedsLayout() {
         if let view = backingView as? NashiLayerViewDrawing {
             view.nashiLayerNeedsLayout()
         } else {
-            layoutPending = true
-            CATransaction.nashiNeedsCommit()
+            markLayout()
         }
+    }
+    // A change of size or of the sublayers marks a plain layer, a move does not
+    // (plain_layer_*_then_flush). It does not go through the overridable method.
+    private func markLayout() {
+        guard backingView == nil else { return }
+        layoutPending = true
+        CATransaction.nashiNeedsCommit()
     }
     // The default asks the delegate, which for a backing layer is the view
     // (backing_layer_layoutSublayers_override).
@@ -503,7 +511,11 @@ open class CALayer: NSObject, NSSecureCoding {
         display()
     }
     open func layoutIfNeeded() { nashiUnimplemented("CALayer.layoutIfNeeded()") }
-    open func needsLayout() -> Bool { nashiUnimplemented("CALayer.needsLayout()") }
+    open func needsLayout() -> Bool {
+        // Whether a view's layer reports the view's mark is not observed.
+        if backingView != nil { nashiUnimplemented("CALayer.needsLayout() of a view's layer") }
+        return layoutPending
+    }
     open func preferredFrameSize() -> CGSize { nashiUnimplemented("CALayer.preferredFrameSize()") }
     open func convertTime(_ t: Double, from l: CALayer?) -> Double { nashiUnimplemented("CALayer.convertTime(_:from:)") }
     open func convertTime(_ t: Double, to l: CALayer?) -> Double { nashiUnimplemented("CALayer.convertTime(_:to:)") }
