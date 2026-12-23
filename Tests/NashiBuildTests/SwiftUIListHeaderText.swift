@@ -100,17 +100,22 @@ private struct Screen {
             let point = place(result.frames["view"]!)
             return result.color(point.x, point.y)
         }
-        // The line is a third of a point: the brightest pixel of the column around it is its color.
+        // The line is one pixel: the brightest pixel of the column around it is its color.
         let line = screen(VStack { Divider().padding(4).measured("view") }, dark: true, height: 240)
         let area = line.frames["view"]!
         let brightest = stride(from: area.minY, to: area.maxY, by: 1.0 / 3).map { line.color(area.midX, $0) }
             .max { $0[0] < $1[0] }!
-        precondition(brightest[0] > 20 && brightest[0] <= 57, "A dark divider: \(brightest)")
+        near(brightest, [50, 50, 53], "A dark divider")
         let toggle = { (value: Bool) in Toggle(isOn: .constant(value)) { Text("Marsh") } }
-        near(sample(toggle(true)) { CGPoint(x: $0.maxX - 30, y: $0.midY) }, [48, 209, 88], "A dark switch that is on")
-        near(sample(toggle(false)) { CGPoint(x: $0.maxX - 30, y: $0.midY) }, [71, 71, 73], "A dark switch that is off")
-        near(sample(Slider(value: .constant(0))) { CGPoint(x: $0.maxX - 30, y: $0.midY) }, [43, 43, 46],
+        near(sample(toggle(true)) { CGPoint(x: $0.maxX - 50, y: $0.midY) }, [48, 209, 88], "A dark switch that is on")
+        near(sample(toggle(false)) { CGPoint(x: $0.maxX - 12, y: $0.midY) }, [70, 70, 73], "A dark switch that is off")
+        near(sample(toggle(false)) { CGPoint(x: $0.maxX - 40, y: $0.midY) }, [255, 255, 255], "A dark switch's thumb")
+        near(sample(Slider(value: .constant(0))) { CGPoint(x: $0.maxX - 30, y: $0.midY) }, [25, 25, 25],
              "A dark slider's track")
+        near(sample(Slider(value: .constant(0.5))) { CGPoint(x: $0.midX, y: $0.midY) }, [255, 255, 255],
+             "A dark slider's thumb")
+        near(sample(Slider(value: .constant(0.5))) { CGPoint(x: $0.minX + 60, y: $0.midY) }, [0, 145, 255],
+             "A dark slider's filled track")
         let picker = Picker("Marsh", selection: .constant(0)) {
             Text("MMM").tag(0)
             Text("MMM").tag(1)
@@ -128,13 +133,18 @@ private struct Screen {
             }
         }, dark: true)
         let button = bar.frames["button"]!
-        near(bar.color(button.minX - 8, button.midY), [28, 28, 30], "The shape behind a dark bar button")
+        near(bar.color(button.minX - 8, button.midY), [25, 25, 25], "The shape behind a dark bar button")
 
         let pushed = screen(NavigationStack(path: .constant([1])) {
             Color.clear.navigationDestination(for: Int.self) { _ in Color.clear }
         }, dark: true)
-        precondition((0..<200).contains { pushed.color(22, CGFloat($0)) == [28, 28, 30] },
+        precondition((0..<200).contains { pushed.color(22, CGFloat($0)) == [25, 25, 25] },
                      "The circle behind a dark back button")
+        // The mark's box begins 29 points from the leading edge and is 16 wide.
+        let mark = stride(from: CGFloat(30), to: 46, by: 1.0 / 3).contains { x in
+            stride(from: CGFloat(0), to: 100, by: 1.0 / 3).contains { pushed.color(x, $0) == [244, 243, 244] }
+        }
+        precondition(mark, "A dark back button's mark")
 
         for dark in [false, true] {
             let search = screen(NavigationStack {
@@ -143,7 +153,7 @@ private struct Screen {
             // A column through the field, right of its prompt, near the bottom of the screen.
             let column = (440..<640).map { search.color(300, CGFloat($0)) }
             if dark {
-                precondition(column.contains([28, 28, 30]), "A dark search field has its fill")
+                precondition(column.contains([25, 25, 25]), "A dark search field has its fill")
                 precondition(column.allSatisfy { $0[0] < 80 }, "No part of a dark search field stays light")
             } else {
                 precondition(column.contains([251, 251, 255]), "A light search field keeps its fill")

@@ -239,16 +239,16 @@ use a 0.1-second linear animation with a 0.2-second delay to leave settling marg
 ## Dark style of the system's parts (M10)
 
 `UIUserInterfaceStyle.dark` set on the window ([overrideUserInterfaceStyle](https://developer.apple.com/documentation/uikit/uiview/overrideuserinterfacestyle)) is
-observed by pixels of `drawHierarchy`. No oracle answer is recorded yet.
+observed by pixels of `drawHierarchy`. Values are in steps of 255, over the black ground.
 
-| Public probe | Records |
+| Public probe | Answer |
 |---|---|
-| `SystemFont/dark_navigation_bar_points` | inside, outside and rim points of a text button's shape; brightest pixel of its text and of the large title |
-| `SystemFont/dark_back_button_points` | four points inside the back button's circle, one outside and the brightest pixel of the mark, with and without `tint(.red)` |
-| `SystemFont/dark_search_field_points` | fill points of the field, brightest pixel at the magnifier, the prompt or query and the clear mark |
-| `SystemFont/dark_segmented_spinner_points` | track, selected segment, segment borders, titles of a segmented picker; brightest spoke of `ProgressView` |
-| `Appearance/dark_lines_grounds_points` | a list's separator, row and ground, a `Divider`, an empty list's ground |
-| `Appearance/dark_toggle_slider_points` | points of both switch states and of a slider's thumb and tracks |
+| `SystemFont/dark_navigation_bar_points` | a text button's shape is (25, 25, 25) inside, its top rim (50, 50, 50), its text at most (243, 243, 243); the large title is white |
+| `SystemFont/dark_back_button_points` | the back button's circle is (25, 25, 25) and the brightest pixel of its mark (244, 243, 244), with and without `tint(.red)` on the stack |
+| `Appearance/dark_lines_grounds_points` | a list's separator is (56, 56, 59), its row (28, 28, 30), its ground and an empty list's black; a `Divider` is (50, 50, 53) |
+| `Appearance/dark_toggle_slider_points` | a switch's track is (48, 209, 88) on and (70, 70, 73) off, its thumb white; a slider's thumb is white, its filled track (0, 145, 255), the rest (25, 25, 25) |
+| `SystemFont/dark_search_field_points` | none: the oracle's runs did not agree (quarantined) |
+| `SystemFont/dark_segmented_spinner_points` | none: the oracle's runs did not agree (quarantined) |
 
 The holdout samples the segmented picker and `ProgressView`, and the switches and the slider, with other inputs.
 

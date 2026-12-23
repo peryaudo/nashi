@@ -24,8 +24,6 @@ https://developer.apple.com/documentation/swiftui, whose topic lists name the re
 - Row and section settings: `listRowInsets`, `listRowSpacing`, `listSectionSpacing`, `listSectionMargins`, `listRowBackground`, `listRowSeparator` and `listSectionSeparator` with their tints, `listItemTint`,
   `headerProminence`, `badge`, the section index, hover effects; `defaultMinListRowHeight` and `defaultMinListHeaderHeight` in the environment.
 - The look and the touch region of a `Button` or a `NavigationLink` in a row, other than the disclosure mark.
-- Not verified against the oracle: the separators and an empty list's background in the dark style. The target draws `UIColor.separator` and
-  `UIColor.systemBackground` resolved dark.
 - Open, not verified against the oracle: the mark of a link used as a section's header, and of a link holding a `Text` beside other content; the
   mark's color in a disabled row under the dark style.
 - Open, on the target only, cause not examined: after a tap on a value link in a row of a `List` in a `NavigationStack` without a path, an injected

@@ -87,7 +87,7 @@ extension CALayer {
         let radius = max(0, min(materialRadius - rimWidth / 2, line.width / 2, line.height / 2))
         ctx.saveGState()
         let darkFill = (backgroundColor?.components?.first ?? 1) < 0.5
-        ctx.setStrokeColor(CGColor(srgbRed: 1, green: 1, blue: 1, alpha: darkFill ? 0.12 : 1))
+        ctx.setStrokeColor(CGColor(srgbRed: 1, green: 1, blue: 1, alpha: darkFill ? 0.11 : 1))
         ctx.setLineWidth(rimWidth)
         ctx.addPath(CGPath(roundedRect: line, cornerWidth: radius, cornerHeight: radius, transform: nil))
         ctx.strokePath()

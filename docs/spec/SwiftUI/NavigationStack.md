@@ -489,8 +489,9 @@ fitted to both shapes with equal weight (root mean square 0.9 step around the wi
 the narrow shape. The shadow reaches past the bar's edge, as the recorded columns do.
 
 Just inside the edge the same rows and columns record (255, 255, 255) over 2/3 point and then (252, 252, 255); the target strokes a white
-line 2/3 point wide there. Neither the shadow nor the rim is observed in the dark appearance. There the target fills the shapes with
-`UIColor.secondarySystemBackground` and strokes the line in white at alpha 0.12 (ADR-0301).
+line 2/3 point wide there. In the dark style `SwiftUI/SystemFont/dark_navigation_bar_points` records (25, 25, 25) inside a text button's shape, black above it
+and (50, 50, 50) at its top edge; the target fills the shape so and strokes the line in white at alpha 0.11. The shadow is not observed
+over black.
 
 ## The shape behind the back button
 
@@ -504,9 +505,9 @@ observation records.
 `SwiftUI/SystemFont/return_mark_dark_standing` records the darkest point of the mark's box as (25, 25, 29), and `return_mark_ink_tinted`
 records (25, 25, 28) with a tint on the stack, under which the image view's `tintColor` is that tint. The target's mark is the icon that the
 table of `Sources/UIKit/SystemIcons` gives `chevron.backward`, from Material Symbols (PROMPT.md §2.2 item 10), as large as the image view
-allows. In the light style it paints it (25, 25, 29), whatever the tint. Not probed: the mark in the dark style, where the target paints the
-image view's tint, and under `UINavigationBar.tintColor` in UIKit; the darkest or lightest point of the mark's box in each would settle
-them.
+allows. In the light style it paints it (25, 25, 29), whatever the tint. In the dark style `dark_back_button_points` records (244, 243, 244) as the brightest point of the mark, also under `tint(.red)`, and
+(25, 25, 25) inside the circle; the target paints both for a SwiftUI stack. Not probed: the mark of UIKit's own bar in the dark style, where the target paints
+the tint, and under `UINavigationBar.tintColor` in either style; the darkest or lightest point of the mark's box would settle it.
 
 ### Several items, and a label that is not a `Text`
 
@@ -535,7 +536,7 @@ an image label by 4, the content view's inset, to at least 44. That padding is n
 
 ### Not probed
 
-- The dark appearance, and a back button that shows a title.
+- A back button that shows a title.
 - The shape around a button behind modifiers or a view of its own, and around a hidden button: the bar's views with `Done` under
   `disabled(true)`, under `padding()` and under `hidden()` beside a second button would settle them.
 - The font and width of a bar button's text, and the 14 points on each side of it: the global frames of the label's text and of the shape for

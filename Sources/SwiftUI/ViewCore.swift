@@ -3651,10 +3651,18 @@ private func nashiDrawDarkSegments(_ control: UISegmentedControl)
     return part
 }
 
-@MainActor private func formThumb(in parent: UIView, frame: CGRect, tint: UIColor? = nil) {
+/// `drawn` paints the white thumb in a layer, so that the views are those of either style; only the
+/// dark style's recordings have been followed so far (SwiftUI/Appearance/dark_toggle_slider_points).
+@MainActor private func formThumb(in parent: UIView, frame: CGRect, tint: UIColor? = nil, drawn: Bool = false) {
     let container = formPart(in: parent, frame: frame)
     container.tintColor = tint
     _ = formPart(in: container, frame: container.bounds, color: .white, radius: .nan)
+    guard drawn, container.bounds.width > 0, container.bounds.height > 0 else { return }
+    let thumb = CALayer()
+    thumb.frame = container.bounds
+    thumb.cornerRadius = container.bounds.height / 2
+    thumb.backgroundColor = UIColor.white.cgColor
+    container.layer.addSublayer(thumb)
 }
 
 extension Divider: LayoutView {
@@ -3664,7 +3672,16 @@ extension Divider: LayoutView {
         return ViewLayout(count: 1, sizing: { offer in
             vertical ? CGSize(width: pixel, height: idealDimension(offer.height)) : CGSize(width: idealDimension(offer.width), height: pixel)
         }, draw: { rect, _ in
-            engine.drawColor(environment.colorScheme == .dark ? environment.resolved(.opaqueSeparator) : .gray, in: rect)
+            // The dark color is SwiftUI/Appearance/dark_lines_grounds_points over black.
+            guard environment.colorScheme == .dark else {
+                engine.drawColor(.gray, in: rect)
+                return [:]
+            }
+            // The recorded line covers one whole pixel.
+            var line = rect
+            let scale = UIScreen.main.scale
+            line.origin = CGPoint(x: (rect.minX * scale).rounded() / scale, y: (rect.minY * scale).rounded() / scale)
+            engine.drawColor(UIColor(red: 84.0 / 255, green: 84.0 / 255, blue: 88.0 / 255, alpha: 0.6), in: line)
             return [:]
         })
     }
@@ -3724,7 +3741,7 @@ extension Toggle: LayoutView {
             on.tintColor = .white
             on.alpha = value ? 1 : 0
             symbols.addSubview(on)
-            formThumb(in: control, frame: CGRect(x: value ? 24 : 2, y: 2, width: 37, height: 24), tint: value ? green : gray)
+            formThumb(in: control, frame: CGRect(x: value ? 24 : 2, y: 2, width: 37, height: 24), tint: value ? green : gray, drawn: dark)
             engine.drawControl(control, in: slot, overhang: CGSize(width: 2, height: 0))
             if control.isEnabled {
                 engine.tapRegions.append(.init(node: ObjectIdentifier(node), rect: controlRect, count: 1, action: .button {
@@ -3763,13 +3780,15 @@ extension Slider: LayoutView {
             let radius: CGFloat = rect.width > 0 ? 3 : 0
             let track = formPart(in: slider, frame: CGRect(x: 0, y: 12.5, width: rect.width, height: 6), radius: radius)
             _ = formPart(in: track, frame: track.bounds, color: environment.colorScheme == .dark
-                ? environment.resolved(.systemFill) : UIColor(white: 0, alpha: 0.1))
+                ? UIColor(white: 1, alpha: 0.1) : UIColor(white: 0, alpha: 0.1))
             // The filled part ends at the thumb's center, but is empty at the minimum and whole at the maximum.
             // In a slider without width it is as high as the value (FormControls slider_narrower_than_thumb).
             let filled = rect.width == 0 || fraction == 0 ? 0 : fraction == 1 ? rect.width : max(0, inset + offset)
             let filledHeight = rect.width > 0 ? 6 : 6 * fraction
-            _ = formPart(in: track, frame: CGRect(x: 0, y: 6 - filledHeight, width: filled, height: filledHeight), color: slider.tintColor, radius: radius)
-            formThumb(in: slider, frame: CGRect(x: offset.rounded(), y: 4, width: 2 * inset, height: 24))
+            _ = formPart(in: track, frame: CGRect(x: 0, y: 6 - filledHeight, width: filled, height: filledHeight), color: environment.colorScheme == .dark
+                ? environment.resolved(.tintColor) : slider.tintColor, radius: radius)
+            formThumb(in: slider, frame: CGRect(x: offset.rounded(), y: 4, width: 2 * inset, height: 24),
+                      drawn: environment.colorScheme == .dark)
             engine.dragRegions.append(FormDragRegion(thumb: thumb, editing: editing, move: { point in
                 guard travel > 0 else { return }
                 writeFraction(min(1, max(0, (point.x - rect.minX - inset) / travel)))
@@ -4124,7 +4143,7 @@ private struct NavigationScreenIdentity: Hashable {
         }
         let dark = traitCollection.userInterfaceStyle == .dark
         closeButton?.superview?.backgroundColor = dark
-            ? UIColor.secondarySystemBackground.resolvedColor(with: traitCollection) : .white
+            ? UIColor(white: 25.0 / 255, alpha: 1) : .white
         closeButton?.draw(dark: dark)
         closeButton?.session = search.session
         closeButton?.superview?.frame = CGRect(x: bounds.width - NavigationSearchView.presentedMargin - NavigationSearchView.height,
@@ -4727,8 +4746,15 @@ internal nonisolated struct NavigationToolbarView<Content: View, Items: ToolbarC
         let itemLayout = engine.build(item.itemView, node: itemNode, environment: environment, revision: revision)
         engine.appendRemovals(contentRemovals)
         if let screen = engine.navigationScreen {
-            let input = NavigationToolbarInput(view: item.itemView, node: itemNode, environment: environment, revision: revision)
-            screen.toolbar.append(NavigationToolbarLayout(layout: itemLayout, input: input))
+            // A dark bar's button text is a little short of white (SwiftUI/SystemFont/dark_navigation_bar_points).
+            var barEnvironment = environment
+            var barLayout = itemLayout
+            if environment.colorScheme == .dark && environment.foregroundPaint == nil {
+                barEnvironment.foregroundPaint = .fixed(UIColor(white: 243.0 / 255, alpha: 1))
+                barLayout = engine.build(item.itemView, node: itemNode, environment: barEnvironment, revision: revision)
+            }
+            let input = NavigationToolbarInput(view: item.itemView, node: itemNode, environment: barEnvironment, revision: revision)
+            screen.toolbar.append(NavigationToolbarLayout(layout: barLayout, input: input))
             return child
         }
         // An unattached toolbar still measures its content and contributes preferences (U7).

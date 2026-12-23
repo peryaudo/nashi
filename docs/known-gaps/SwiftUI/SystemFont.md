@@ -332,3 +332,11 @@ is asked:
 - An image label. Its padding is not verified: the one observation, an image 30 by 20 in a shape 44 wide, is from a golden since removed
   ([memo](../../spec/SwiftUI/NavigationStack.md#several-items-and-a-label-that-is-not-a-text)); the target pads an image by 4 to at least 44.
   Wider images are not recorded.
+
+## The dark style (M10)
+
+The answers are in [the Appearance memo](../../spec/SwiftUI/Appearance.md#dark-style-of-the-systems-parts-m10).
+
+- `dark_navigation_bar_points` fails to build on the target: it names `Button(_:action:)` with a title, which is not declared.
+- `dark_back_button_points` traps at `View.tint(_:)` around a `NavigationStack`, so its untinted half is not judged either.
+- `dark_search_field_points` and `dark_segmented_spinner_points` are quarantined: the oracle's runs did not agree.

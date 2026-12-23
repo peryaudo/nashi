@@ -287,6 +287,7 @@ open class UINavigationController: UIViewController {
 @usableFromInline
 @MainActor
 internal func nashiMakeHostedNavigationController(_ bar: UINavigationBar) -> UINavigationController {
+    bar.usesRecordedDarkBackMark()
     let controller = UINavigationController(navigationBar: bar)
     controller.hostPlacesBar = true
     return controller

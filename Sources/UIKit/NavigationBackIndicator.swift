@@ -12,6 +12,9 @@ internal final class NavigationBackIndicator: UIView {
     private let visible = NavigationBackDecoration(frame: CGRect(x: 0, y: CGFloat(32) / 3, width: 44, height: 23))
     private let glyph = UIImageView(frame: CGRect(x: CGFloat(41) / 3, y: 0, width: CGFloat(49) / 3, height: 23))
 
+    /// Whether the bar is a SwiftUI stack's, whose dark mark is recorded.
+    var hasRecordedDarkColor = false
+
     override init(frame: CGRect) {
         super.init(frame: frame)
         isUserInteractionEnabled = false
@@ -40,10 +43,17 @@ internal final class NavigationBackIndicator: UIView {
 
     // The set's chevron in the image view's whole box (PROMPT.md §2.2 item 10). In the light style it
     // has the darkest color of SwiftUI/SystemFont/return_mark_dark_standing, under a tint too
-    // (return_mark_ink_tinted); the dark style, which is not observed, keeps the tint.
+    // (return_mark_ink_tinted). A SwiftUI stack's mark has the recorded color of dark_back_button_points
+    // in the dark style; UIKit's bar, which is not observed there, keeps the tint.
     private func mark() -> UIImage? {
-        let color = effectiveUserInterfaceStyle == .dark
-            ? tintColor.cgColor : UIColor(red: 25.0 / 255, green: 25.0 / 255, blue: 29.0 / 255, alpha: 1).cgColor
+        let color: CGColor
+        if effectiveUserInterfaceStyle != .dark {
+            color = UIColor(red: 25.0 / 255, green: 25.0 / 255, blue: 29.0 / 255, alpha: 1).cgColor
+        } else if hasRecordedDarkColor {
+            color = UIColor(red: 244.0 / 255, green: 243.0 / 255, blue: 244.0 / 255, alpha: 1).cgColor
+        } else {
+            color = tintColor.cgColor
+        }
         return SystemIcon.image(named: "chevron.backward", weight: .regular, size: glyph.bounds.size,
                                 fitting: glyph.bounds, color: color,
                                 scale: window?.screen.scale ?? UIScreen.main.scale)

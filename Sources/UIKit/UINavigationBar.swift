@@ -17,6 +17,7 @@ open class UINavigationBar: UIView {
     private var titleContainers: [UIView] = []
     private var backTitleContainer: UIView?
     private let backIndicator = NavigationBackIndicator(frame: CGRect(x: 0, y: 0, width: 44, height: 44))
+    internal func usesRecordedDarkBackMark() { backIndicator.hasRecordedDarkColor = true }
     public override init(frame: CGRect) {
         super.init(frame: frame)
         addSubview(content)
@@ -292,8 +293,8 @@ private final class NavigationBackButton: UIView {
     let shape = CALayer()
     shape.frame = frame
     shape.cornerRadius = frame.height / 2
-    // The light fill is recorded; the dark one is the dynamic secondary background (ADR-0301).
-    let fill = dark ? UIColor.secondarySystemBackground.resolvedColor(with: UITraitCollection(userInterfaceStyle: .dark))
+    // Both fills are recorded (SwiftUI/SystemFont/dark_navigation_bar_points for the dark one).
+    let fill = dark ? UIColor(white: 25.0 / 255, alpha: 1)
         : UIColor(red: 251/255, green: 251/255, blue: 1, alpha: 1)
     shape.backgroundColor = fill.cgColor
     nashiSetLayerMaterialEdge(shape)
