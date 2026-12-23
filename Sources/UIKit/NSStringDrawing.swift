@@ -273,7 +273,7 @@ struct TextMeasurement {
             let scale = font.pointSize / CGFloat(font.face.units)
             let (boxes, advance) = font.face.inkBoxes(stretch, member: member)
             for box in boxes {
-                let placed = CGRect(x: x + box.origin.x * scale, y: box.origin.y * scale,
+                let placed = CGRect(x: x + box.x * scale, y: box.y * scale,
                                     width: box.width * scale, height: box.height * scale)
                 if union == .zero {
                     union = placed

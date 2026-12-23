@@ -223,7 +223,8 @@ public final class FontFace: @unchecked Sendable {
     /// The ink rectangle of every glyph of `text` at its shaped position, and the advance of
     /// the whole, in font units with y up from the baseline. A blank glyph has an empty
     /// rectangle at its pen position.
-    public func inkBoxes(_ text: String, member: String) -> (boxes: [CGRect], advance: CGFloat) {
+    public func inkBoxes(_ text: String, member: String) 
+            -> (boxes: [(x: CGFloat, y: CGFloat, width: CGFloat, height: CGFloat)], advance: CGFloat) {
         guard let length = Int32(exactly: text.utf8.count) else { nashiUnimplemented(member) }
         let buffer = hb_buffer_create()!
         defer { hb_buffer_destroy(buffer) }
@@ -237,7 +238,7 @@ public final class FontFace: @unchecked Sendable {
         guard let glyphs, let positions = hb_buffer_get_glyph_positions(buffer, nil) else {
             nashiUnimplemented(member)
         }
-        var boxes: [CGRect] = []
+        var boxes: [(x: CGFloat, y: CGFloat, width: CGFloat, height: CGFloat)] = []
         var pen: CGFloat = 0
         for index in 0..<Int(count) {
             var extents = hb_glyph_extents_t()
@@ -248,11 +249,11 @@ public final class FontFace: @unchecked Sendable {
             let position = positions[index]
             let x = pen + CGFloat(position.x_offset) + CGFloat(extents.x_bearing)
             if extents.width == 0 || extents.height == 0 {
-                boxes.append(CGRect(x: pen, y: 0, width: 0, height: 0))
+                boxes.append((pen, 0, 0, 0))
             } else {
                 // HarfBuzz gives the top edge and a negative height.
-                boxes.append(CGRect(x: x, y: CGFloat(position.y_offset) + CGFloat(extents.y_bearing + extents.height),
-                                    width: CGFloat(extents.width), height: -CGFloat(extents.height)))
+                boxes.append((x, CGFloat(position.y_offset) + CGFloat(extents.y_bearing + extents.height),
+                              CGFloat(extents.width), -CGFloat(extents.height)))
             }
             pen += CGFloat(position.x_advance)
         }
