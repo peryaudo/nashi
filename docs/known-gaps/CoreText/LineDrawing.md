@@ -15,3 +15,6 @@
 - 2026-12-22 (impl): of fonts with a matrix, those with a or d not positive have no lines or vertical
   metrics, rotated and sheared ones no frames, and x height and suggested frame sizes are unimplemented for any
   (the memo, "Not probed").
+- Review finding open, not verified against the oracle: `Sources/ObjCRuntime/FontBackend/FontBackend.swift`:156: CTLineDraw and CTFrameDraw of a line that mixes left-to-right and right-to-left text ("ab" followed by Hebrew letters in LiberationSans): the visual order of the glyphs.
+- Review finding open, not verified against the oracle: `Sources/CoreGraphics/TextDrawing.swift`:52: The context's fill color after CTLineDraw under the invisible, stroke, strokeClip and clip text drawing modes, with and without a foreground color attribute.
+- Review finding open, not verified against the oracle: `Sources/CoreText/LineDrawing.swift`:51: CTLineDraw when a foreground color range starts inside a grapheme ("T\u{0304}" with the mark in another color) or inside a ligature: which color each glyph or part takes.
