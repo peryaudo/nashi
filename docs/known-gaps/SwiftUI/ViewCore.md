@@ -24,8 +24,11 @@ The behavior this area covers is in [the memo](../../spec/SwiftUI/ViewCore.md). 
 The rules are in the memo, section "Rules beyond views at rest", and the public probes they cite pass on the target. Not matched:
 
 - After how many passes the oracle ends a feedback loop, if it does. The longest recorded loop has 300 writes. The target cuts
-  one render at 1024 passes and schedules the rest, which no recording backs.
-- The raw values of `UISemanticContentAttribute`: the type does not conform to `RawRepresentable`.
+  one render at 1024 passes and schedules the rest, which no recording backs. `preference_feedback_five_thousand` asks this and
+  has no golden yet.
+- The raw values of `UISemanticContentAttribute`: the type does not conform to `RawRepresentable`. Open, not verified against the
+  oracle: no probe records `rawValue` of `unspecified`, `playback`, `spatial`, `forceLeftToRight` and `forceRightToLeft`, or what
+  `init(rawValue:)` gives for -1, 0 to 5, `Int.min` and `Int.max`. The conformance waits for those recordings.
 - `UIView.semanticContentAttribute = .forceRightToLeft` ends the process on every view but the hosting view, since nothing
   mirrors a view's content.
 - By which rule the oracle counts an unchangeable dynamic property as changed once is not known beyond the recorded cases
@@ -87,4 +90,5 @@ conformances declared here. Those lists predate this area and have not been judg
 
 ## Public conformance
 
-All 235 public probes of SwiftUI/ViewCore pass on the target.
+The 235 public probes of SwiftUI/ViewCore that have a golden pass on the target. `preference_feedback_five_thousand` has no
+golden yet and has not been judged.

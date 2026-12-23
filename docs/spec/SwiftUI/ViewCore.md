@@ -466,6 +466,8 @@ no late evaluation was recorded in these probes.
   For an action that raises the state behind its preference on each delivery, record delivery and body counts
   when layout returns and after bounded run-loop turns. Compare the fifty-write cap with a separate three-hundred-write
   cap (`preference_feedback_three_hundred`). All 301 passes complete before layout returns, establishing a lower bound on synchronous passes.
+  `preference_feedback_five_thousand` raises the cap to 5000 writes, far above the target's 1024, and records body, delivery and
+  write counts and the last delivered value after attach, after layout and after each of five later turns; no golden yet.
 - P2. The order and number of `reduce` calls for three siblings, and whether a sibling without a value takes part.
 - P3. Two `preference` modifiers for one key on one view: which value reaches the parent.
 - P4. Whether `EmptyView().preference(...)` gives a value.
@@ -493,9 +495,8 @@ no late evaluation was recorded in these probes.
 
 These points have no probe. Those on colors belong to `SwiftUI/Color`.
 
-- The synchronous preference feedback limit, if any, above 301 evaluations (F2). Record counts immediately after layout and after
-  later turns for a loop bounded far above 1024 writes.
-- The raw values of `UISemanticContentAttribute`, and `init(rawValue:)` outside them (M3).
+- The raw values of `UISemanticContentAttribute`, and `init(rawValue:)` outside them (M3). Open, not verified against the oracle: record
+  `rawValue` of the five cases, and the case or nil that `init(rawValue:)` gives for -1, 0 to 5, `Int.min` and `Int.max`.
 - `.forceRightToLeft` on a view other than the hosting view, and on the hosting view after mounting (M3).
 
 - Direct State and Environment custom Equatable payloads with reference-valued fields, and their first equal assignment followed by ignored-field changes.
