@@ -120,9 +120,99 @@
       "key": "ar_SA.digit",
       "kind": "value",
       "value": false
+    },
+    {
+      "key": "de_CH.period",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "de_CH.comma",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "de_CH.arabicDecimal",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "de_CH.tab",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "de_CH.newline",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "de_CH.digit",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "en_DE.period",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "en_DE.comma",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "en_DE.arabicDecimal",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "en_DE.tab",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "en_DE.newline",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "en_DE.digit",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "es_MX.period",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "es_MX.comma",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "es_MX.arabicDecimal",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "es_MX.tab",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "es_MX.newline",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "es_MX.digit",
+      "kind": "value",
+      "value": false
     }
   ],
   "schema": 1,
   "screenshots": [],
-  "source_sha256": "5df9ba2b53f7eb22effa868b206d213aea0c4b247df8bc016b551281910d2615"
+  "source_sha256": "891ff1f4be796a44510109668435e34105596bdcb043e153828f0fd03fafe291"
 }

@@ -1,0 +1,173 @@
+{
+  "probe": "UIKit/ParagraphStyle/replaced_style_equality",
+  "records": [
+    {
+      "key": "twoFromOneSource.isEqual",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "twoFromOneSource.reversed",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "twoFromOneSource.hashEqual",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "receiverAndSource.isEqual",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "receiverAndSource.reversed",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "receiverAndSource.hashEqual",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "fromReplaced.againstItsSource.isEqual",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "fromReplaced.againstItsSource.reversed",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "fromReplaced.againstItsSource.hashEqual",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "fromReplaced.againstOriginal.isEqual",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "fromReplaced.againstOriginal.reversed",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "fromReplaced.againstOriginal.hashEqual",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "replacedAndCopy.isEqual",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "replacedAndCopy.reversed",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "replacedAndCopy.hashEqual",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "replacedAndMutableCopy.isEqual",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "replacedAndMutableCopy.reversed",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "replacedAndMutableCopy.hashEqual",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "selfReplacedAndUntouched.isEqual",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "selfReplacedAndUntouched.reversed",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "selfReplacedAndUntouched.hashEqual",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "fromDefault.againstDefault.isEqual",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "fromDefault.againstDefault.reversed",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "fromDefault.againstDefault.hashEqual",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "fromDefault.againstFresh.isEqual",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "fromDefault.againstFresh.reversed",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "fromDefault.againstFresh.hashEqual",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "afterSameSetterOnBoth.isEqual",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "afterSameSetterOnBoth.reversed",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "afterSameSetterOnBoth.hashEqual",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "afterSetterAndRestore.isEqual",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "afterSetterAndRestore.reversed",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "afterSetterAndRestore.hashEqual",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7cdb8fba990ed064d57ac89ab96cfe70223d9ead5478c9e41f10ae10d4e6cc8c"
+}

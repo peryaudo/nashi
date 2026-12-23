@@ -1,0 +1,28 @@
+{
+  "probe": "UIKit/ParagraphStyle/add_tab_stop_nan_location",
+  "records": [
+    {
+      "key": "added.locations",
+      "kind": "value",
+      "value": ["NaN", 10.0, 30.0]
+    },
+    {
+      "key": "added.alignments",
+      "kind": "value",
+      "value": [2, 0, 0]
+    },
+    {
+      "key": "addedAfter.locations",
+      "kind": "value",
+      "value": ["NaN", 10.0, 20.0, 30.0]
+    },
+    {
+      "key": "addedAfter.alignments",
+      "kind": "value",
+      "value": [2, 0, 1, 0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "55221fc05f94f342938d7254cef1109cfaccaee3e982710a16815151714b578a"
+}

@@ -12,6 +12,11 @@
       "value": 0.9
     },
     {
+      "key": "0.0.onSignMinus",
+      "kind": "value",
+      "value": false
+    },
+    {
       "key": "0.0.offAgain",
       "kind": "value",
       "value": 0.0
@@ -27,12 +32,72 @@
       "value": 0.5
     },
     {
+      "key": "0.5.onSignMinus",
+      "kind": "value",
+      "value": false
+    },
+    {
       "key": "0.5.offAgain",
       "kind": "value",
       "value": 0.5
+    },
+    {
+      "key": "-0.0.off",
+      "kind": "value",
+      "value": 0.0
+    },
+    {
+      "key": "-0.0.on",
+      "kind": "value",
+      "value": 0.9
+    },
+    {
+      "key": "-0.0.onSignMinus",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "-0.0.offAgain",
+      "kind": "value",
+      "value": 0.0
+    },
+    {
+      "key": "-0.5.off",
+      "kind": "value",
+      "value": -0.5
+    },
+    {
+      "key": "-0.5.on",
+      "kind": "value",
+      "value": -0.5
+    },
+    {
+      "key": "-0.5.onSignMinus",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "-0.5.offAgain",
+      "kind": "value",
+      "value": -0.5
+    },
+    {
+      "key": "nan.off",
+      "kind": "value",
+      "value": "NaN"
+    },
+    {
+      "key": "nan.on",
+      "kind": "value",
+      "value": "NaN"
+    },
+    {
+      "key": "nan.offAgain",
+      "kind": "value",
+      "value": "NaN"
     }
   ],
   "schema": 1,
   "screenshots": [],
-  "source_sha256": "3662b66cebe3896e20b3d191d0e9037c3bbaf8cd1f6865aca12269c720f9c5b5"
+  "source_sha256": "c73fc242436a3ba544f4f1c4bf3e48f21b912de373f9fa60b44edf5c0cad08cb"
 }

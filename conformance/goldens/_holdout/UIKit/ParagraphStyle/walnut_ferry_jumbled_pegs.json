@@ -1,0 +1,28 @@
+{
+  "probe": "UIKit/ParagraphStyle/walnut_ferry_jumbled_pegs",
+  "records": [
+    {
+      "key": "first.locations",
+      "kind": "value",
+      "value": [12.0, 200.0, 4.0, 150.0, 160.0]
+    },
+    {
+      "key": "first.alignments",
+      "kind": "value",
+      "value": [2, 0, 1, 0, 2]
+    },
+    {
+      "key": "second.locations",
+      "kind": "value",
+      "value": [1.0, 12.0, 200.0, 4.0, 150.0, 160.0]
+    },
+    {
+      "key": "second.alignments",
+      "kind": "value",
+      "value": [0, 2, 0, 1, 0, 2]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "eb32a3b4df9808703a799215fb0c27767bb8658d5f22dff17fc21982396bd9a7"
+}

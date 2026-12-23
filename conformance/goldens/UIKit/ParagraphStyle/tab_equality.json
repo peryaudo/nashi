@@ -92,6 +92,21 @@
       "value": true
     },
     {
+      "key": "otherKeySameCount.isEqual",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "otherKeySameCount.operator",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "otherKeySameCount.hashEqual",
+      "kind": "value",
+      "value": true
+    },
+    {
       "key": "againstNil",
       "kind": "value",
       "value": false
@@ -104,5 +119,5 @@
   ],
   "schema": 1,
   "screenshots": [],
-  "source_sha256": "574d4b6b93b36e8777e2cdc953c4e892ef29ede06420c2b73154048af04defa4"
+  "source_sha256": "fb349ebf1b1c34af0692b57afcbbab7bdf77c611f51659f08df032884c65352f"
 }

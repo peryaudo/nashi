@@ -62,22 +62,22 @@
       "value": false
     },
     {
-      "key": "de_CH.period",
-      "kind": "value",
-      "value": true
-    },
-    {
-      "key": "de_CH.comma",
+      "key": "de_AT.period",
       "kind": "value",
       "value": false
     },
     {
-      "key": "de_CH.apostrophe",
+      "key": "de_AT.comma",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "de_AT.apostrophe",
       "kind": "value",
       "value": false
     }
   ],
   "schema": 1,
   "screenshots": [],
-  "source_sha256": "8dbb2d6517b16e071926255bf9b9ee624a622b797e1baf8809d933b1d4dd8d54"
+  "source_sha256": "684e3eefab544fe7ceb6b061386c365b437d8d9635f0085ce9730003ed0c6a33"
 }

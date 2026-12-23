@@ -1,0 +1,28 @@
+{
+  "probe": "UIKit/ParagraphStyle/add_tab_stop_unsorted",
+  "records": [
+    {
+      "key": "between.locations",
+      "kind": "value",
+      "value": [90.0, 20.0, 40.0, 55.0]
+    },
+    {
+      "key": "between.alignments",
+      "kind": "value",
+      "value": [2, 1, 0, 0]
+    },
+    {
+      "key": "beyondAll.locations",
+      "kind": "value",
+      "value": [90.0, 20.0, 40.0, 55.0, 100.0]
+    },
+    {
+      "key": "beyondAll.alignments",
+      "kind": "value",
+      "value": [2, 1, 0, 0, 2]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "376125aac2b3e749b95aa10c86fe69f0879470492fb492a821b85486596b84f0"
+}

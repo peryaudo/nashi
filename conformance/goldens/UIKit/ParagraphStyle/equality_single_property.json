@@ -360,9 +360,49 @@
       "key": "baseWritingDirection.hashEqual",
       "kind": "value",
       "value": true
+    },
+    {
+      "key": "sameCountOtherLocation.isEqual",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "sameCountOtherLocation.operator",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "sameCountOtherLocation.reversed",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "sameCountOtherLocation.hashEqual",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "sameCountOtherAlignment.isEqual",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "sameCountOtherAlignment.operator",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "sameCountOtherAlignment.reversed",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "sameCountOtherAlignment.hashEqual",
+      "kind": "value",
+      "value": true
     }
   ],
   "schema": 1,
   "screenshots": [],
-  "source_sha256": "b335248f820061deb83058b59d3d70a20759d86935288b51fd67b3ef5fbe2817"
+  "source_sha256": "06f32158360158cceff800cd5934cd0b2c205738b755e129848e8bbe769ae5de"
 }

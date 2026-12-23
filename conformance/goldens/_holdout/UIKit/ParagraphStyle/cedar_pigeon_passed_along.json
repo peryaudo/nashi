@@ -1,0 +1,53 @@
+{
+  "probe": "UIKit/ParagraphStyle/cedar_pigeon_passed_along",
+  "records": [
+    {
+      "key": "chain.isEqual",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "chain.reversed",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "chain.hashEqual",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "frozen.isEqual",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "frozen.reversed",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "frozen.hashEqual",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "edited.isEqual",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "edited.reversed",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "edited.hashEqual",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b415624b1967c67048803c4bacb9fc2e990d747968825e08beff7e309c95e8ea"
+}
