@@ -145,7 +145,9 @@ Making a descriptor (P4-P8)
   (`attributes_*`, `font_without_size_attribute`).
 - P7, text style. A headline style given by the user, typed or as its raw string, outranks a name: `pointSize` is the
   size attribute or 0, the traits are bold alone, and the font has the size or 12 points and is neither test face
-  (`preferred_descriptor_nil_traits_unknown`).
+  (`preferred_descriptor_nil_traits_unknown`). Each of the other twelve styles, typed, alone and with a size, does the
+  same with its own traits (bold for the two extra large titles, none for the rest), and the font equals the style's
+  preferred font at that size (`preferred_descriptor_against_font`).
 - P8. All are read back. `fixedAdvance` replaces each glyph's advance. A feature setting and a cascade list keep the
   face, and so do a character set alone and the face's full name as visible name. Another visible name leaves no
   font: the descriptor's traits are 0, and the descriptor of the font made reports `classSansSerif`. A character the
@@ -200,9 +202,6 @@ Fonts (P19-P22)
   regular then bold, ignores case, and is empty for a PostScript, empty or unknown name. After unregistering it
   still lists both faces (`names_*`).
 
-Also asked and not yet answered: a text style given to `init(fontAttributes:)` for the twelve styles other than
-headline, alone and with a size (`preferred_descriptor_against_font`).
-
 ## Ended the process
 
 Both are on a descriptor made with `init(fontAttributes:)` of a family and a traits dictionary whose `weight` is a
@@ -249,8 +248,8 @@ Not statements about Apple.
 - A face without a family: which font it names depends on the fonts installed on the simulator.
   `variant_face_on_name` records it, and `variant_face_on_family` asks the descriptor's keys and `pointSize` alone.
 - A weight trait with `withDesign`.
-- A user-given text style other than headline as its raw string or beside a name, family or traits:
-  `preferred_descriptor_against_font` asks each style typed, alone and with a size.
+- A user-given text style other than headline as its raw string or beside a name, and any style beside a family or
+  traits.
 - The line height of text that a cascade list serves, and a listed descriptor at another size than the font.
 - A cascade list with a character neither face has: the width itself, which would come from the simulator's installed
   fonts; only its equality with the width without the list is asked.
