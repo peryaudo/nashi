@@ -10,13 +10,40 @@ internal import NashiRuntime
 @objc(UIImage)
 open class UIImage: NSObject, NSSecureCoding, NSItemProviderReading, NSItemProviderWriting, @unchecked Sendable {
     // Type references from the UIImage inventory; their own member inventories remain open.
-    open class Configuration: NSObject {}
-    open class SymbolConfiguration: Configuration {}
-    public struct DynamicRange {
-        // The cases await their api-docs entries (docs/known-gaps/UIKit/UITraitCollection.md).
-        internal let index: Int
-        internal static var unspecified: DynamicRange { DynamicRange(index: 0) }
-        internal static var standard: DynamicRange { DynamicRange(index: 1) }
+    open class Configuration: NSObject, NSCopying, NSSecureCoding, @unchecked Sendable {
+        private let storedTraits: UITraitCollection?
+
+        private init(storedTraits: UITraitCollection?) {
+            self.storedTraits = storedTraits
+            super.init()
+        }
+        public convenience init(traitCollection: UITraitCollection?) { self.init(storedTraits: traitCollection) }
+        public convenience init(locale: Locale?) { nashiUnimplemented("UIImage.Configuration.init(locale:)") }
+        public required init?(coder: NSCoder) { nashiUnimplemented("UIImage.Configuration.init(coder:)") }
+
+        public static var supportsSecureCoding: Bool { true }
+        open func encode(with coder: NSCoder) { nashiUnimplemented("UIImage.Configuration.encode(with:)") }
+        open func copy(with zone: NSZone? = nil) -> Any { self }
+
+        public var traitCollection: UITraitCollection? { storedTraits }
+        public var locale: Locale? { nashiUnimplemented("UIImage.Configuration.locale") }
+        public func applying(_ otherConfiguration: UIImage.Configuration?) -> Self {
+            nashiUnimplemented("UIImage.Configuration.applying(_:)")
+        }
+        public func withTraitCollection(_ traitCollection: UITraitCollection?) -> Self {
+            nashiUnimplemented("UIImage.Configuration.withTraitCollection(_:)")
+        }
+        public func withLocale(_ locale: Locale?) -> Self { nashiUnimplemented("UIImage.Configuration.withLocale(_:)") }
+    }
+    open class SymbolConfiguration: Configuration, @unchecked Sendable {}
+    // The raw values are the oracle's (docs/spec/UIKit/UITraitCollection.md, U12).
+    @frozen public struct DynamicRange: RawRepresentable, Hashable, Sendable, BitwiseCopyable {
+        public let rawValue: Int
+        public init?(rawValue: Int) { self.rawValue = rawValue }
+        public static let unspecified = Self(rawValue: -1)!
+        public static let standard = Self(rawValue: 0)!
+        public static let constrainedHigh = Self(rawValue: 1)!
+        public static let high = Self(rawValue: 2)!
     }
 
     @frozen public struct Orientation: RawRepresentable, Hashable, Sendable, BitwiseCopyable {

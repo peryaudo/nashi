@@ -347,6 +347,13 @@ open class UIFontDescriptor: NSObject, NSCopying, NSSecureCoding, @unchecked Sen
             if anAttribute == .size { return pointSize }
             if anAttribute == .textStyle, let style = system.font.style { return style.rawValue }
             if anAttribute == .family, let family = system.family { return family }
+            // Recorded for the upright fonts of text styles (docs/spec/UIKit/UITraitCollection.md, U11).
+            let font = system.font
+            if anAttribute == .traits, font.style != nil, font.design == .proportional, !font.boldFactory,
+               !system.traits.contains(.traitItalic) {
+                return [TraitKey.symbolic: system.traits.rawValue, .weight: font.weight.rawValue,
+                        .width: CGFloat(0), .slant: CGFloat(0)] as [TraitKey: Any]
+            }
             nashiUnimplemented(member)
         case .attributes(let attributes):
             if let value = attributes[anAttribute] { return value }

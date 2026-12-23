@@ -170,9 +170,7 @@ extension UITraitCollection {
     public class var current: UITraitCollection {
         get { UITraitCollection(values: assigned?.values ?? .device) }
         set {
-            var filled = TraitValues.filled
-            filled.merge(newValue.values)
-            assigned = UITraitCollection(values: filled)
+            assigned = UITraitCollection(values: newValue.values.filling(from: .filled))
         }
     }
     public static var systemTraitsAffectingColorAppearance: [UITrait] {
@@ -217,9 +215,9 @@ extension UITraitCollection {
     public var forceTouchCapability: UIForceTouchCapability { values.forceTouchCapability }
     public var listEnvironment: UIListEnvironment { values.listEnvironment }
     public var sceneCaptureState: UISceneCaptureState { values.sceneCaptureState }
-    public var imageDynamicRange: UIImage.DynamicRange { UIImage.DynamicRange(index: values.imageDynamicRange) }
+    public var imageDynamicRange: UIImage.DynamicRange { values.imageDynamicRange }
     public var typesettingLanguage: Locale.Language? { values.typesettingLanguage }
-    public var imageConfiguration: UIImage.Configuration { UIImage.Configuration() }
+    public var imageConfiguration: UIImage.Configuration { UIImage.Configuration(traitCollection: self) }
     public convenience init(userInterfaceIdiom idiom: UIUserInterfaceIdiom) { self.init(\.userInterfaceIdiom, idiom) }
     public convenience init(horizontalSizeClass: UIUserInterfaceSizeClass) { self.init(\.horizontalSizeClass, horizontalSizeClass) }
     public convenience init(verticalSizeClass: UIUserInterfaceSizeClass) { self.init(\.verticalSizeClass, verticalSizeClass) }
@@ -240,7 +238,7 @@ extension UITraitCollection {
     public convenience init(activeAppearance userInterfaceActiveAppearance: UIUserInterfaceActiveAppearance) { self.init(\.activeAppearance, userInterfaceActiveAppearance) }
     public convenience init(toolbarItemPresentationSize: UINSToolbarItemPresentationSize) { self.init(\.toolbarItemPresentationSize, toolbarItemPresentationSize) }
     public convenience init(hdrHeadroomUsageLimit: UIHDRHeadroomUsageLimit) { self.init(\.hdrHeadroomUsageLimit, hdrHeadroomUsageLimit) }
-    public convenience init(imageDynamicRange: UIImage.DynamicRange) { self.init(\.imageDynamicRange, imageDynamicRange.index) }
+    public convenience init(imageDynamicRange: UIImage.DynamicRange) { self.init(\.imageDynamicRange, imageDynamicRange) }
     public convenience init(listEnvironment: UIListEnvironment) { self.init(\.listEnvironment, listEnvironment) }
     public convenience init(resolvesNaturalAlignmentWithBaseWritingDirection: Bool) {
         self.init(\.resolvesNaturalAlignmentWithBaseWritingDirection, resolvesNaturalAlignmentWithBaseWritingDirection)
@@ -256,8 +254,8 @@ extension UITraitCollection {
             self.init(sharing: traitCollections[0] as! Self)
             return
         }
-        var values = TraitValues()
-        for collection in traitCollections { values.merge(collection.values) }
+        var values = traitCollections.first?.values ?? TraitValues()
+        for collection in traitCollections.dropFirst() { values.merge(collection.values) }
         if traitCollections.isEmpty { self.init(shared: values) } else { self.init(values: values) }
     }
     public convenience init<T>(_ trait: T.Type, value: T.Value)

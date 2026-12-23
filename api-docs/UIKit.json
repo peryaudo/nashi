@@ -54742,6 +54742,60 @@
       "url": "https://developer.apple.com/documentation/uikit/uiimage/dynamicrange",
       "area": "UIKit/UIImage",
       "compileProbe": "UIKit/UITraitCollection/compile_UIImage_DynamicRange_members"
+    },
+    {
+      "name": "UIImage.Configuration.encode(with:)",
+      "kind": "method",
+      "declaration": "func encode(with coder: NSCoder)",
+      "requirementOf": "NSCoding",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.1",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nscoding/encode(with:)",
+      "area": "UIKit/UIImage",
+      "compileProbe": "UIKit/UITraitCollection/compile_UITraitCollection_coding"
+    },
+    {
+      "name": "UIImage.Configuration.supportsSecureCoding",
+      "kind": "property",
+      "declaration": "class var supportsSecureCoding: Bool { get }",
+      "requirementOf": "NSSecureCoding",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.1",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nssecurecoding/supportssecurecoding",
+      "area": "UIKit/UIImage",
+      "compileProbe": "UIKit/UITraitCollection/compile_UITraitCollection_coding"
+    },
+    {
+      "name": "UIImage.Configuration.copy(with:)",
+      "kind": "method",
+      "declaration": "func copy(with zone: NSZone? = nil) -> Any",
+      "requirementOf": "NSCopying",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.1",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nscopying/copy(with:)",
+      "area": "UIKit/UIImage",
+      "compileProbe": "UIKit/UITraitCollection/compile_UITraitCollection_coding"
     }
   ]
 }

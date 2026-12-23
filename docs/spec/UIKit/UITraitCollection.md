@@ -116,8 +116,9 @@ Each answer names the public probe under `conformance/probes/UIKit/UITraitCollec
   (`empty_collection_traits`, `empty_collection_newer_traits`, the `single_*` probes).
 - U3. An unspecified value in a later element does not override (`merge_unspecified_after_value`). An empty array
   equals `init()`, and an array of one collection gives that collection itself (`merge_empty_and_single_element`).
-  A custom trait that two elements hold keeps the earlier value, against the documented rule
-  (`custom_trait_mutations_merge_and_equality`).
+  Of custom traits the result holds the first element's. A later element replaces or adds one only when its value is
+  optional and not nil, against the documented rule (`custom_trait_merge_of_several_elements`,
+  `custom_trait_mutations_merge_and_equality`).
 - U4. `init(mutations:)` starts from unspecified values, inside `performAsCurrent` too
   (`mutations_values_before_set`). `modifyingTraits(_:)` starts from the receiver
   (`modifying_keeps_other_traits`), and a trait set back to unspecified is gone
@@ -137,19 +138,25 @@ Each answer names the public probe under `conformance/probes/UIKit/UITraitCollec
   `current`; the previous one returns afterwards (`perform_*`).
 - U9. `hasDifferentColorAppearance(comparedTo:)` is true for nil. It is true when style, contrast, level, gamut, idiom
   or list environment differ, unspecified counting as a value of its own, and false for size classes, category, scale,
-  direction, legibility weight and active appearance (`color_difference_*`). A custom trait counts when it affects
+  direction, legibility weight, active appearance, force touch, toolbar item size, scene capture, image dynamic range,
+  typesetting language, natural alignment and headroom (`color_difference_*`). A custom trait counts when it affects
   color appearance (`custom_trait_color_appearance`).
 - U10. `resolvedColor(with:)` hands the provider the collection passed, once (`resolved_color_without_style`).
-  `cgColor` and components use `current` (`dynamic_color_components_follow_current`). High contrast and the elevated
-  level change system colors (`resolved_system_colors_contrast_and_level`).
+  `cgColor` and components use `current` (`dynamic_color_components_follow_current`). The elevated level leaves light
+  colors as they are and changes, in the dark, the backgrounds only; high contrast changes most system colors
+  (`resolved_system_colors_contrast_and_level`, every system color in the eight combinations).
 - U11. Nil traits and traits without a category give the device's `large`, whatever `current` holds
-  (`preferred_font_without_category`, `preferred_font_unspecified_category`). With `legibilityWeight: .bold`, body and
-  title 1 are semibold and headline is heavy (`preferred_font_bold_legibility`).
+  (`preferred_font_without_category`, `preferred_font_unspecified_category`). With `legibilityWeight: .bold` the line
+  metrics, the bold symbolic trait and the descriptor's weight stay those of the style: 0, 0.3 for headline, 0.4 for
+  the extra large titles (`preferred_font_bold_legibility`, all thirteen styles). The documentation makes it a bolder
+  face, which here is the bold face.
 - U12. The raw values are those of `CoreGraphics/UIKitTypes.h` (`raw_values_of_*`). `init(rawValue:)` keeps any value
-  and never gives nil (`raw_value_initializer_outside_*`).
+  and never gives nil (`raw_value_initializer_outside_*`). `UIImage.DynamicRange` has -1, 0, 1 and 2
+  (`raw_values_of_newer_trait_enumerations`); it keeps other values as the other enumerations do, which is not probed.
 - U13. `copy()` gives the receiver, the description names the style `UserInterfaceStyle` with `Dark`
   (`description_and_copy`), and secure coding gives an equal collection (`secure_coding_round_trip`).
-- U14. `changedTraits(from:)` lists style, display scale, horizontal size class and category in that order, and nil
+- U14. `changedTraits(from:)` lists the system traits in one order, that of `TraitField.all` but for headroom, which
+  was not among them, and then custom traits in the order they were set, neither by name nor against identifier; nil
   stands for an empty collection (`changed_traits_names_and_order`). The two trait lists are in `system_trait_lists`.
   `imageConfiguration` carries the collection (`image_configuration_traits`).
 - U15. `name` defaults to the type's name, `identifier` to the empty string and `affectsColorAppearance` to false
@@ -158,17 +165,20 @@ Each answer names the public probe under `conformance/probes/UIKit/UITraitCollec
 
 ## Not probed
 
-- Merging custom traits: three elements, and values of other types. The earlier value is kept.
-- The order of traits `changedTraits(from:)` was not shown to order, among them custom ones (listed last, by name), and
-  the `name` and `identifier` of system traits beyond those recorded (taken from the trait type's name).
-- Whether the newer traits, force touch and toolbar size change color appearance. They do not here.
-- Which newer traits a collection made current takes from the device. It takes none.
+- Merging custom traits whose values are optionals other than `Int?`, or are objects or structures, and an optional
+  trait that only a later element holds. Optionals follow `Int?`; the others are taken from the first element only.
+- The order of custom traits in `changedTraits(from:)` when the order of first use and of identifiers differ (first
+  use is taken here), and the place of the headroom trait (last of the system's).
+- Which newer traits a collection made current takes from the device beyond those recorded: none.
 - A view's `traitCollection` in this area's terms; here it is the device's traits with the view's style.
 - A NaN display scale: kept as given, and the collection equals only itself.
 - Custom values that are not `Equatable` equal only themselves; archiving custom traits traps.
 - The description of traits other than the style.
-- System colors in high contrast or elevated level other than the recorded ones, and bold preferred fonts of other
-  styles: these trap.
+- With bold legibility: the face's weight, whether the font equals the one without it (a headline or extra large
+  title does here), and its variants made through descriptors.
+- The descriptor traits of system fonts other than the upright ones of text styles: these trap.
+- `UIImage.Configuration` beyond the traits `imageConfiguration` carries: locales, `applying(_:)`,
+  `withTraitCollection(_:)`, `withLocale(_:)`, coding and equality. All but equality trap.
 
 ## Probes
 

@@ -26,7 +26,7 @@ remains outside the M6 construction slice.
   `animatedResizableImageNamed(_:capInsets:resizingMode:duration:)`.
 - Image readers: `UIImageReader`.
 - Baseline: `withBaselineOffset(fromBottom:)`, `imageWithoutBaseline()`.
-- Dynamic range: `imageRestrictedToStandardDynamicRange()`, `UIImage.DynamicRange`, and `heicData()`, whose
+- Dynamic range: `imageRestrictedToStandardDynamicRange()` and `heicData()`, whose
   codec falls under PROMPT.md §2.3a.
 - Deprecated: `stretchableImage(withLeftCapWidth:topCapHeight:)`, `leftCapWidth`, `topCapHeight`.
 - Renamed spellings listed under "Initializers": `init(CGImage:)`, `init(CGImage:scale:orientation:)`,
@@ -42,8 +42,9 @@ remains outside the M6 construction slice.
 Xcode 26.3 and Swift 6.2.4, so it cannot verify this conformance. The class inventory omits this
 conformance until the oracle supports it, as for CGImage in `docs/spec/CoreGraphics/CGImageInventory.md`.
 
-The newly listed `UIImage.Configuration`, `UIImage.SymbolConfiguration`, `UIImage.DynamicRange`
-and `UIImageReader` have type compile probes. Their own member inventories remain open.
+The newly listed `UIImage.SymbolConfiguration` and `UIImageReader` have type compile probes. Their own member
+inventories remain open. `UIImage.Configuration` and `UIImage.DynamicRange` are covered by
+`UIKit/UITraitCollection`.
 The two asynchronous preparation forms are also transcribed and probed. Oracle request
 `001797767881306-45606a48` rejected all six alternate initializer spellings as renamed. Their entries
 were removed and their probes repaired to reference the current initializer signatures directly.

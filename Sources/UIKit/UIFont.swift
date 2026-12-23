@@ -151,16 +151,9 @@ open class UIFont: NSObject, NSCopying, NSSecureCoding, @unchecked Sendable {
         guard let metrics = style.metrics(category: category) else {
             nashiUnimplemented("UIFont.preferredFont(forTextStyle:compatibleWith:)")
         }
-        var weight = style.baseWeight
-        if traitCollection.legibilityWeight == .bold {
-            // Only the styles the oracle gave the bold weight of (docs/spec/UIKit/UITraitCollection.md, U11).
-            switch style {
-            case .body, .title1: weight = .semibold
-            case .headline: weight = .heavy
-            default: nashiUnimplemented("UIFont.preferredFont(forTextStyle:compatibleWith:)")
-            }
-        }
-        return system(size: metrics.size, weight: weight, style: style, category: category)
+        // Bold text takes the bolder face; the font still reports its style's weight.
+        return system(size: metrics.size, weight: style.baseWeight, style: style, category: category,
+                      boldLegibility: traitCollection.legibilityWeight == .bold)
     }
     open class func systemFont(ofSize fontSize: CGFloat) -> UIFont {
         system(size: fontSize >= 0 ? fontSize : 12, weight: .regular)
@@ -179,9 +172,9 @@ open class UIFont: NSObject, NSCopying, NSSecureCoding, @unchecked Sendable {
 
     internal static func system(size: CGFloat, weight: Weight, style: TextStyle? = nil,
                                 category: Int = TextStyle.largeCategory, boldFactory: Bool = false, italic: Bool = false, isNavigationFont: Bool = false,
-                                design: Design = .proportional) -> UIFont {
+                                design: Design = .proportional, boldLegibility: Bool = false) -> UIFont {
         let effectiveWeight = weight.clampedToSystemRange
-        let bold = effectiveWeight >= .semibold
+        let bold = boldLegibility || effectiveWeight >= .semibold
         let face: FontFace
         switch design {
         case .proportional where italic: face = bold ? SystemFontFaces.boldItalic : SystemFontFaces.italic

@@ -25,7 +25,7 @@ internal struct TraitValues: Hashable {
     var activeAppearance = UIUserInterfaceActiveAppearance.unspecified
     var toolbarItemPresentationSize = UINSToolbarItemPresentationSize.unspecified
     var listEnvironment = UIListEnvironment.unspecified
-    var imageDynamicRange = UIImage.DynamicRange.unspecified.index
+    var imageDynamicRange = UIImage.DynamicRange.unspecified
     var sceneCaptureState = UISceneCaptureState.unspecified
     var typesettingLanguage: Locale.Language?
     var resolvesNaturalAlignmentWithBaseWritingDirection: Bool?
@@ -41,17 +41,26 @@ internal struct TraitValues: Hashable {
         hasher.combine(Set(custom.keys))
     }
 
-    /// Takes the traits `other` specifies. Of a custom trait that both hold, the earlier value stays.
+    /// Takes the traits a later element of a merge specifies. Of its custom traits only those with an optional
+    /// value are taken.
     mutating func merge(_ other: TraitValues) {
         for field in TraitField.all where field.isSpecified(other) { field.copy(other, &self) }
-        custom.merge(other.custom) { earlier, _ in earlier }
+        custom.merge(other.custom.filter { $0.value.isOptional }) { _, later in later }
+    }
+
+    /// These traits, with those of `defaults` where they specify none.
+    func filling(from defaults: TraitValues) -> TraitValues {
+        var values = self
+        for field in TraitField.all where !field.isSpecified(self) { field.copy(defaults, &values) }
+        return values
     }
 
     subscript<T: UITraitDefinition>(custom trait: T.Type) -> T.Value {
         get { custom[ObjectIdentifier(trait)].map { $0.value as! T.Value } ?? T.defaultValue }
         set {
             let isDefault = CustomTraitValue.equal(newValue, T.defaultValue)
-            custom[ObjectIdentifier(trait)] = isDefault ? nil : CustomTraitValue(trait: trait, value: newValue)
+            custom[ObjectIdentifier(trait)] = isDefault ? nil : CustomTraitValue(
+                trait: trait, value: newValue, isOptional: T.Value.self is any OptionalValue.Type)
         }
     }
 
@@ -59,8 +68,8 @@ internal struct TraitValues: Hashable {
     func changedTraits(from other: TraitValues) -> [UITrait] {
         let system: [UITrait] = TraitField.all.filter { !$0.equal(self, other) }.map { $0.trait }
         let keys = Set(custom.keys).union(other.custom.keys).filter { custom[$0] != other.custom[$0] }
-        let own: [UITrait] = keys.compactMap { (custom[$0] ?? other.custom[$0])?.trait }
-        return system + own.sorted { $0.name < $1.name }
+        let own = keys.compactMap { custom[$0] ?? other.custom[$0] }.sorted { $0.order < $1.order }
+        return system + own.map(\.trait)
     }
 
     /// The device as it stands: what `current` holds before anything sets it.
@@ -72,7 +81,7 @@ internal struct TraitValues: Hashable {
         values.forceTouchCapability = .unavailable
         values.hdrHeadroomUsageLimit = .active
         values.sceneCaptureState = .inactive
-        values.imageDynamicRange = UIImage.DynamicRange.standard.index
+        values.imageDynamicRange = .standard
         return values
     }()
 
@@ -92,14 +101,31 @@ internal struct TraitValues: Hashable {
     }()
 }
 
+private protocol OptionalValue {}
+extension Optional: OptionalValue {}
+
 /// The value of a custom trait. A value that is not `Equatable` equals only itself.
 internal final class CustomTraitValue: Equatable {
     let trait: UITrait
     let value: Any
+    let isOptional: Bool
+    /// The place of the trait among the custom traits, in the order they were first given a value.
+    let order: Int
 
-    init(trait: UITrait, value: Any) {
+    private static let registryLock = NSLock()
+    nonisolated(unsafe) private static var registry: [ObjectIdentifier: Int] = [:]
+
+    init(trait: UITrait, value: Any, isOptional: Bool) {
         self.trait = trait
         self.value = value
+        self.isOptional = isOptional
+        let key = ObjectIdentifier(trait)
+        order = Self.registryLock.withLock {
+            if let order = Self.registry[key] { return order }
+            let order = Self.registry.count
+            Self.registry[key] = order
+            return order
+        }
     }
 
     static func equal(_ lhs: Any, _ rhs: Any) -> Bool {
@@ -162,6 +188,7 @@ internal struct TraitField {
                    decode: { CGFloat($0.decodeDouble(forKey: $1)) }),
         number(SystemTraits.HorizontalSizeClass.self, \.horizontalSizeClass),
         number(SystemTraits.VerticalSizeClass.self, \.verticalSizeClass),
+        number(SystemTraits.ForceTouchCapability.self, \.forceTouchCapability),
         TraitField(SystemTraits.PreferredContentSizeCategory.self, \.preferredContentSizeCategory,
                    encode: { $1.encode($0.rawValue as NSString, forKey: $2) },
                    decode: { string($0, $1).map { UIContentSizeCategory(rawValue: $0) } }),
@@ -169,13 +196,11 @@ internal struct TraitField {
         number(SystemTraits.AccessibilityContrast.self, \.accessibilityContrast),
         number(SystemTraits.UserInterfaceLevel.self, \.userInterfaceLevel),
         number(SystemTraits.LegibilityWeight.self, \.legibilityWeight),
-        number(SystemTraits.ForceTouchCapability.self, \.forceTouchCapability),
         number(SystemTraits.ActiveAppearance.self, \.activeAppearance),
         number(SystemTraits.ToolbarItemPresentationSize.self, \.toolbarItemPresentationSize),
-        number(SystemTraits.ListEnvironment.self, \.listEnvironment),
-        TraitField(SystemTraits.ImageDynamicRange.self, \.imageDynamicRange,
-                   encode: { $1.encode($0, forKey: $2) }, decode: { $0.decodeInteger(forKey: $1) }),
+        number(SystemTraits.ImageDynamicRange.self, \.imageDynamicRange),
         number(SystemTraits.SceneCaptureState.self, \.sceneCaptureState),
+        number(SystemTraits.ListEnvironment.self, \.listEnvironment),
         TraitField(SystemTraits.TypesettingLanguage.self, \.typesettingLanguage,
                    encode: { if let language = $0 { $1.encode(language.maximalIdentifier as NSString, forKey: $2) } },
                    decode: { coder, key in string(coder, key).map { Locale.Language(identifier: $0) } }),
@@ -294,8 +319,8 @@ internal struct MutableTraits: UIMutableTraits {
         set { values.listEnvironment = newValue }
     }
     var imageDynamicRange: UIImage.DynamicRange {
-        get { UIImage.DynamicRange(index: values.imageDynamicRange) }
-        set { values.imageDynamicRange = newValue.index }
+        get { values.imageDynamicRange }
+        set { values.imageDynamicRange = newValue }
     }
     var sceneCaptureState: UISceneCaptureState {
         get { values.sceneCaptureState }
