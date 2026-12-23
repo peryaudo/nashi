@@ -105,4 +105,13 @@ func probe_CoreText_LinePositions_hit_composed_character(_ r: Recorder) {
     let softKana = makeLine("\u{65E5}\u{AD}\u{672C}", biz20)
     describe(softKana, "softKana")
     hits(softKana, "softKana.hits", steps(-1, 41, 2.5))
+    let doubleStart = makeLine("\u{AD}\u{200B}ab", lib16)
+    describe(doubleStart, "doubleStart")
+    hits(doubleStart, "doubleStart.hits", steps(-1, 24, 0.625))
+    let softAlone = makeLine("\u{AD}", lib16)
+    describe(softAlone, "softAlone")
+    hits(softAlone, "softAlone.hits", steps(-1, 12, 0.5))
+    let softPair = makeLine("A\u{AD}V", lib16)
+    describe(softPair, "softPair")
+    hits(softPair, "softPair.hits", steps(-1, 24, 0.625))
 }

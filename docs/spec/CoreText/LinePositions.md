@@ -6,7 +6,7 @@ caret offsets, the bounds with options and the pen offset for flush text. For La
 font. Documentation statements are own-words summaries of the cited pages. Making a line, its typographic bounds,
 its string range and the test fonts' registration are in [LineMeasure.md](LineMeasure.md).
 
-State of this memo (2026-12-22): the oracle has answered U1 to U48. Probe names below are public probes of this area.
+State of this memo (2026-12-22): the oracle has answered U1 to U48, and not U49. Probe names below are public probes of this area.
 
 ## Sources
 
@@ -195,6 +195,12 @@ Pen offset
   (`pen_offset_factors`).
 - U48. A space between two marks at an end stops the run, and a wrapped frame line's marks hang by their
   advances in the line shaped alone (`bounds_hanging_punctuation_arrangements`).
+
+## Asked, not yet answered
+
+- U49. Removed characters in Liberation Sans in further arrangements: two at the start (`\u{AD}\u{200B}ab`), one
+  alone (`\u{AD}`) and one between a kerned pair (`A\u{AD}V`), with glyph counts, offsets, carets and hits:
+  `offset_composed_character`, `carets_composed_character`, `hit_composed_character`.
 
 ## Not probed
 

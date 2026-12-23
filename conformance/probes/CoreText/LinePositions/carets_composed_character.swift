@@ -114,4 +114,13 @@ func probe_CoreText_LinePositions_carets_composed_character(_ r: Recorder) {
     let softKana = makeLine("\u{65E5}\u{AD}\u{672C}", biz20)
     describe(softKana, "softKana")
     carets(softKana, "softKana")
+    let doubleStart = makeLine("\u{AD}\u{200B}ab", lib16)
+    describe(doubleStart, "doubleStart")
+    carets(doubleStart, "doubleStart")
+    let softAlone = makeLine("\u{AD}", lib16)
+    describe(softAlone, "softAlone")
+    carets(softAlone, "softAlone")
+    let softPair = makeLine("A\u{AD}V", lib16)
+    describe(softPair, "softPair")
+    carets(softPair, "softPair")
 }
