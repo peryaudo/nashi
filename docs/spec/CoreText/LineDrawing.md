@@ -168,6 +168,17 @@ Later questions
   do not say where, so a line of a rotated or sheared font with an offset glyph is not implemented. Two colors
   that split a kerning pair keep the width and end position (`line_scaled_matrix`).
 
+## Asked, not yet answered
+
+The probes named record these; the goldens on hand do not hold the new records yet.
+
+- U41. Where a line places a shaper-offset mark (T with U+0304) in a font with a matrix: plain, stretched,
+  sheared by c = 1 and c = -0.5, and rotated (`line_scaled_matrix`). Sample points cannot be placed clear of
+  edges before the origin is known, so the probe records the origin itself, from the centroid of the mark's ink:
+  the line's ink less that of the T drawn alone, against the same mark drawn alone at a known position.
+  `inkRatio` near 1 says that the mark lay apart from the T and inside the bitmap; otherwise the origin of
+  that matrix is not to be used.
+
 ## Not probed
 
 Each names what the implementation does and the inputs that would settle it.
