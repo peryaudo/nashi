@@ -164,7 +164,7 @@ final class GIFAnimation: ImageSourceAnimation {
         return properties
     }
 
-    private func composedThrough(_ index: Int) -> CFData? {
+    private func composedThrough(_ index: Int) -> Data? {
         if index < composed - 1 || reader == nil { restart() }
         while composed <= index {
             guard compose() else {
@@ -175,7 +175,7 @@ final class GIFAnimation: ImageSourceAnimation {
         return canvas
     }
 
-    private func isOpaque(_ canvas: CFData?) -> Bool {
+    private func isOpaque(_ canvas: Data?) -> Bool {
         guard let canvas else { return false }
         return stride(from: 3, to: canvas.count, by: 4).allSatisfy { canvas[$0] == 255 }
     }

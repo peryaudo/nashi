@@ -7,16 +7,16 @@ internal import Synchronization
 
 /// A source's bytes, which its partial images read again after each update, on any thread.
 final class ImageSourceData: Sendable {
-    private let storage: Mutex<CFData>
-    init(_ bytes: CFData) { storage = Mutex(bytes) }
-    var bytes: CFData {
+    private let storage: Mutex<Data>
+    init(_ bytes: Data) { storage = Mutex(bytes) }
+    var bytes: Data {
         get { storage.withLock { $0 } }
         set { storage.withLock { $0 = newValue } }
     }
 }
 
 /// Whether the data states an 8-bit RGB PNG without a transparency chunk.
-func isOpaqueRGBPNG(_ data: CFData) -> Bool {
+func isOpaqueRGBPNG(_ data: Data) -> Bool {
     let header = [UInt8](data.prefix(26))
     guard header.count == 26, header[24] == 8, header[25] == 2 else { return false }
     return !PNGChunk.all([UInt8](data)).contains { $0.kind == "tRNS" }
@@ -26,7 +26,7 @@ func isOpaqueRGBPNG(_ data: CFData) -> Bool {
 private final class PartialImage: Sendable {
     private struct Decoded {
         var count: Int
-        var pixels: CFData
+        var pixels: Data
     }
     private let source: ImageSourceData
     private let type: CFString
@@ -34,7 +34,7 @@ private final class PartialImage: Sendable {
     private let height: Int
     private let decoded: Mutex<Decoded>
 
-    init(source: ImageSourceData, type: CFString, width: Int, height: Int, count: Int, pixels: CFData) {
+    init(source: ImageSourceData, type: CFString, width: Int, height: Int, count: Int, pixels: Data) {
         self.source = source
         self.type = type
         self.width = width
@@ -43,7 +43,7 @@ private final class PartialImage: Sendable {
     }
 
     /// Data of another size or format leaves the last pixels.
-    func current() -> CFData {
+    func current() -> Data {
         decoded.withLock { decoded in
             let bytes = source.bytes
             if bytes.count != decoded.count {
@@ -58,7 +58,7 @@ private final class PartialImage: Sendable {
 }
 
 /// The size of an RGB JPEG, the rows its data holds, and whether it ends where its first scan begins.
-private func receivedJPEG(_ data: CFData) -> (width: Int, height: Int, rows: Int, emptyScan: Bool)? {
+private func receivedJPEG(_ data: Data) -> (width: Int, height: Int, rows: Int, emptyScan: Bool)? {
     var width = 0, height = 0, rows = 0, emptyScan: Int32 = 0
     let success = data.withUnsafeBytes {
         nashi_jpeg_received($0.bindMemory(to: UInt8.self).baseAddress, $0.count, &width, &height, &rows, &emptyScan)
@@ -67,7 +67,7 @@ private func receivedJPEG(_ data: CFData) -> (width: Int, height: Int, rows: Int
 }
 
 // U65: a whole file's JPEG with no scan data has an image whose provider gives nothing.
-func scanlessJPEGImage(_ data: CFData) -> CGImage? {
+func scanlessJPEGImage(_ data: Data) -> CGImage? {
     guard let (width, height, _, emptyScan) = receivedJPEG(data), emptyScan,
           let space = CGColorSpace(name: CGColorSpace.sRGB) else { return nil }
     var callbacks = CGDataProviderDirectCallbacks(
@@ -84,7 +84,7 @@ func scanlessJPEGImage(_ data: CFData) -> CGImage? {
 
 /// Straight-alpha RGBA rows with transparent zero where nothing has arrived, or nil
 /// for data that has no such layout or has not reached its image data.
-private func partialPixels(_ data: CFData, type: CFString) -> (width: Int, height: Int, pixels: CFData)? {
+private func partialPixels(_ data: Data, type: CFString) -> (width: Int, height: Int, pixels: Data)? {
     switch type {
     case "public.png" where isOpaqueRGBPNG(data):
         var decoded = NashiSourcePixels()
@@ -94,12 +94,12 @@ private func partialPixels(_ data: CFData, type: CFString) -> (width: Int, heigh
         guard success != 0, let pixels = decoded.pixels else { return nil }
         defer { nashi_source_free(pixels) }
         return (Int(decoded.width), Int(decoded.height),
-                CFData(bytes: pixels, count: Int(decoded.stride) * Int(decoded.height)))
+                Data(bytes: pixels, count: Int(decoded.stride) * Int(decoded.height)))
     case "public.jpeg":
         guard let (width, height, rows, _) = receivedJPEG(data), let canvas = emptySourceCanvas(width: width, height: height) else { return nil }
         var pixels = canvas
         if rows > 0, let image = decodeSourceImage(data, type: type, allowTruncatedJPEG: true),
-           image.width == width, image.bitsPerPixel == 32, let bytes = image.dataProvider?.data {
+           image.width == width, image.bitsPerPixel == 32, let bytes = image.dataProvider?.nashiBytes {
             let count = min(rows, height) * width * 4
             pixels.replaceSubrange(0..<count, with: bytes.prefix(count))
         }

@@ -12,7 +12,7 @@ public func CGImageSourceCreateThumbnailAtIndex(_ source: CGImageSource, _ index
     if limit != nil && always == false && ifAbsent == false { return nil }
     // A thumbnail needs pixels to be made from.
     guard let image = CGImageSourceCreateImageAtIndex(source, index, options),
-          image.dataProvider?.data != nil else { return nil }
+          image.dataProvider?.nashiBytes != nil else { return nil }
 
     var width = Double(image.width), height = Double(image.height)
     var orientation = 1
@@ -66,7 +66,7 @@ private func renderedThumbnail(_ image: CGImage, width: Int, height: Int, orient
           let memory = context.data else { return nil }
     context.draw(image, in: CGRect(x: 0, y: 0, width: width, height: height))
     let stored = memory.assumingMemoryBound(to: UInt32.self)
-    var pixels = CFData(count: stride * shownHeight)
+    var pixels = Data(count: stride * shownHeight)
     pixels.withUnsafeMutableBytes { bytes in
         for y in 0..<shownHeight {
             for x in 0..<shownWidth {
@@ -86,7 +86,7 @@ private func renderedThumbnail(_ image: CGImage, width: Int, height: Int, orient
             }
         }
     }
-    guard let provider = CGDataProvider(data: pixels) else { return nil }
+    guard let provider = CGDataProvider(bytes: pixels) else { return nil }
     return CGImage(width: shownWidth, height: shownHeight, bitsPerComponent: 8, bitsPerPixel: 32,
                    bytesPerRow: stride, space: space, bitmapInfo: CGBitmapInfo(rawValue: alpha.rawValue),
                    provider: provider, decode: nil, shouldInterpolate: true, intent: .defaultIntent)

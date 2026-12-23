@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: Apache-2.0
 public import CoreGraphics
+@_exported import class CoreGraphics.CFMutableData
 @_exported import typealias CoreGraphics.CFTypeID
 @_exported import typealias Foundation.CFArray
 internal import CNashiImageCodecs

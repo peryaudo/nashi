@@ -26,7 +26,7 @@
 ## On the Nashi target
 
 `ImageIO/ImageDestination` is in `conformance/TARGET_AREAS.txt`. The writer is
-`Sources/ImageIO/ImageDestination.swift`. 388 of the 451 public probes pass. The other 63 are these.
+`Sources/ImageIO/ImageDestination.swift`. 390 of the 451 public probes pass. The other 61 are these.
 
 ### Orientation given as a floating-point number
 
@@ -47,9 +47,8 @@ the target writes and reads back `Orientation`. The writer cannot tell the two a
 | `png_layout_p3` | drawn (195,46,111) | (196,47,111) | Drawing converts Display P3 to sRGB one step off (`CoreGraphics`). The written samples agree. |
 | `png_physical` | `ProfileName` Calibrated RGB Colorspace, drawn (215,37,78) | no name, (210,35,70) | The source applies no gamma or chromaticities of a PNG (`ImageIO/ImageSource`). |
 | `png_layout_mask` | `ProfileName` Generic Gray Gamma 2.2 Profile | none | `png_layout_gray_alpha`, the same layout, has no name; no golden says what the file holds. |
-| `{png,jpeg}_mutable_provider_after_add` | the provider follows its `NSMutableData` | a copy | `CFData` is `Data` on the target. |
 | `png_layout_cmyk`, `jpeg_layout_cmyk` | drawn (184,114,117) | trap in finalize | Needs the conversion of Apple's CMYK profile. |
-| `reflected_names` | `__C.CGImageDestinationRef`, `__C.CFMutableDataRef` | `ImageIO.CGImageDestination`, `Foundation.NSMutableData` | Swift's names of classes whose Objective-C names differ. |
+| `reflected_names` | `__C.CGImageDestinationRef` | `ImageIO.CGImageDestination` | Swift's name of a class whose Objective-C name differs. |
 
 ### Traps
 

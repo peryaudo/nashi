@@ -920,7 +920,7 @@ final class UIKitImportTests: XCTestCase {
             let source = CGImage(width: 2, height: 1, bitsPerComponent: 8, bitsPerPixel: 32,
                                  bytesPerRow: 8, space: CGColorSpaceCreateDeviceRGB(),
                                  bitmapInfo: CGBitmapInfo(rawValue: CGImageAlphaInfo.premultipliedLast.rawValue),
-                                 provider: CGDataProvider(data: bytes)!, decode: nil,
+                                 provider: CGDataProvider(data: bytes as CFData)!, decode: nil,
                                  shouldInterpolate: false, intent: .defaultIntent)!
             func samples(_ image: UIImage) -> [UInt8] {
                 let cg = image.cgImage!

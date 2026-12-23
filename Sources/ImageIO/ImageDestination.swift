@@ -5,8 +5,6 @@ public import Foundation
 internal import CNashiImageCodecs
 internal import NashiRuntime
 
-public typealias CFMutableData = NSMutableData
-
 // U1.
 public let kCGImageDestinationLossyCompressionQuality: CFString = "kCGImageDestinationLossyCompressionQuality"
 public let kCGImageDestinationBackgroundColor: CFString = "kCGImageDestinationBackgroundColor"
@@ -160,7 +158,7 @@ public final class CGImageDestination: Hashable {
 
 public func CGImageDestinationCreateWithData(_ data: CFMutableData, _ type: CFString, _ count: Int,
                                              _ options: CFDictionary?) -> CGImageDestination? {
-    CGImageDestination(.data(data), type: type, count: count, member: "CGImageDestinationCreateWithData")
+    CGImageDestination(.data(data as NSMutableData), type: type, count: count, member: "CGImageDestinationCreateWithData")
 }
 public func CGImageDestinationCreateWithURL(_ url: CFURL, _ type: CFString, _ count: Int,
                                             _ options: CFDictionary?) -> CGImageDestination? {
@@ -338,7 +336,7 @@ struct Raster {
         case (16, 4096): littleWords = true
         default: nashiUnimplemented(unsupported)
         }
-        guard let data = image.dataProvider?.data else { return nil }
+        guard let data = image.dataProvider?.nashiBytes else { return nil }
         let row = (image.width * pixel + 7) / 8
         let (before, overflow) = (image.height - 1).multipliedReportingOverflow(by: image.bytesPerRow)
         guard !overflow, data.count >= row, before <= data.count - row else { return nil }

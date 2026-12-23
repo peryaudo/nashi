@@ -27,7 +27,7 @@ private let destinationProgram = #"""
     func first(_ data: Data, _ index: Int = 0) -> (size: [Int], alpha: UInt32, pixel: [UInt8]) {
         let source = CGImageSourceCreateWithData(data as CFData, nil)!
         let image = CGImageSourceCreateImageAtIndex(source, index, nil)!
-        let bytes = image.dataProvider!.data!
+        let bytes = image.dataProvider!.data! as Data
         return ([image.width, image.height], image.alphaInfo.rawValue, Array(bytes.prefix(image.bitsPerPixel / 8)))
     }
     func near(_ a: [UInt8], _ b: [UInt8]) -> Bool { a.count == b.count && zip(a, b).allSatisfy { abs(Int($0) - Int($1)) <= 2 } }
@@ -85,7 +85,7 @@ private let destinationProgram = #"""
         provider: CGDataProvider(data: Data((0..<12288).map { UInt8(($0 * 37) % 251) }) as CFData)!, decode: nil,
         shouldInterpolate: false, intent: .defaultIntent)!], [kCGImageDestinationLossyCompressionQuality: 0.0]).1
     func pixels(_ data: Data) -> Data {
-        CGImageSourceCreateImageAtIndex(CGImageSourceCreateWithData(data as CFData, nil)!, 0, nil)!.dataProvider!.data!
+        CGImageSourceCreateImageAtIndex(CGImageSourceCreateWithData(data as CFData, nil)!, 0, nil)!.dataProvider!.data! as Data
     }
     func copy(_ data: Data, to type: String, _ properties: [String: Any]? = nil) -> Data {
         let result = NSMutableData()
