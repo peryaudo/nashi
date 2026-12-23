@@ -57,11 +57,11 @@ public class CTFont: Hashable {
 public func CTFontCreateWithName(
     _ name: CFString, _ size: CGFloat, _ matrix: UnsafePointer<CGAffineTransform>?
 ) -> CTFont {
-    precondition(size.isFinite && size >= 0)
+    precondition(size.isFinite)
     let transform = matrix?.pointee ?? .identity
     guard transform == .identity else { nashiUnimplemented("CTFontCreateWithName(_:_:_:)") }
     let face = fontRegistry.lookup(name)
-    return CTFont(face: face ?? SystemFontFaces.regular, size: size == 0 ? 12 : size,
+    return CTFont(face: face ?? SystemFontFaces.regular, size: size > 0 ? size : 12,
                   matrix: transform, isSystem: face == nil)
 }
 
@@ -86,64 +86,170 @@ public func CTFontCopyPostScriptName(_ font: CTFont) -> CFString { font.isSystem
 public func CTFontCopyFamilyName(_ font: CTFont) -> CFString { font.isSystem ? "NashiSystemFont" : font.face.family }
 public let kCTFontAttributeName: CFString = "NSFont"
 
+private func tableValue<Value>(_ value: Value?, _ member: String) -> Value {
+    guard let value else { nashiUnimplemented(member) }
+    return value
+}
+
+private func scaled(_ rect: CGRect, by scale: CGFloat) -> CGRect {
+    CGRect(x: rect.origin.x * scale, y: rect.origin.y * scale,
+           width: rect.size.width * scale, height: rect.size.height * scale)
+}
+
 public func CTFontGetBoundingBox(_ font: CTFont) -> CGRect {
-    nashiUnimplemented("CTFontGetBoundingBox(_:)")
+    scaled(tableValue(font.face.boundingBox, "CTFontGetBoundingBox(_:)"), by: font.scale)
 }
 public func CTFontGetUnderlinePosition(_ font: CTFont) -> CGFloat {
-    nashiUnimplemented("CTFontGetUnderlinePosition(_:)")
+    tableValue(font.face.underlinePosition, "CTFontGetUnderlinePosition(_:)") * font.scale
 }
 public func CTFontGetUnderlineThickness(_ font: CTFont) -> CGFloat {
-    nashiUnimplemented("CTFontGetUnderlineThickness(_:)")
+    tableValue(font.face.underlineThickness, "CTFontGetUnderlineThickness(_:)") * font.scale
 }
 public func CTFontGetSlantAngle(_ font: CTFont) -> CGFloat {
-    nashiUnimplemented("CTFontGetSlantAngle(_:)")
+    tableValue(font.face.italicAngle, "CTFontGetSlantAngle(_:)")
 }
+
+// The names of the substitute for a system font are not the system font's.
+private func name(_ id: UInt32, of font: CTFont, _ member: String) -> String? {
+    guard !font.isSystem else { nashiUnimplemented(member) }
+    return font.face.nameEntry(id)
+}
+
 public func CTFontCopyFullName(_ font: CTFont) -> CFString {
-    nashiUnimplemented("CTFontCopyFullName(_:)")
+    let member = "CTFontCopyFullName(_:)"
+    return tableValue(name(4, of: font, member), member)
 }
 public func CTFontCopyDisplayName(_ font: CTFont) -> CFString {
-    nashiUnimplemented("CTFontCopyDisplayName(_:)")
+    let member = "CTFontCopyDisplayName(_:)"
+    return tableValue(name(4, of: font, member), member)
 }
+
+// Name table IDs by key (spec memo U6). The style and subfamily keys are one string.
+private let nameIDs: [CFString: UInt32] = [
+    kCTFontCopyrightNameKey: 0, kCTFontFamilyNameKey: 1, kCTFontSubFamilyNameKey: 2,
+    kCTFontUniqueNameKey: 3, kCTFontFullNameKey: 4, kCTFontVersionNameKey: 5, kCTFontPostScriptNameKey: 6,
+    kCTFontTrademarkNameKey: 7, kCTFontManufacturerNameKey: 8, kCTFontDesignerNameKey: 9,
+    kCTFontDescriptionNameKey: 10, kCTFontVendorURLNameKey: 11, kCTFontDesignerURLNameKey: 12,
+    kCTFontLicenseNameKey: 13, kCTFontLicenseURLNameKey: 14, kCTFontSampleTextNameKey: 19,
+    kCTFontPostScriptCIDNameKey: 20,
+]
+
 public func CTFontCopyName(_ font: CTFont, _ nameKey: CFString) -> CFString? {
-    nashiUnimplemented("CTFontCopyName(_:_:)")
+    guard let id = nameIDs[nameKey] else { return nil }
+    return name(id, of: font, "CTFontCopyName(_:_:)")
 }
+
 public func CTFontGetGlyphsForCharacters(
     _ font: CTFont, _ characters: UnsafePointer<UniChar>, _ glyphs: UnsafeMutablePointer<CGGlyph>, _ count: CFIndex
 ) -> Bool {
-    nashiUnimplemented("CTFontGetGlyphsForCharacters(_:_:_:_:)")
+    let member = "CTFontGetGlyphsForCharacters(_:_:_:_:)"
+    precondition(count >= 0)
+    let units = UnsafeBufferPointer(start: characters, count: count)
+    var complete = true
+    for index in units.indices {
+        let unit = units[index]
+        // A pair the font maps is unrecorded: which slot takes the glyph, and the result.
+        if UTF16.isLeadSurrogate(unit), index + 1 < units.count, UTF16.isTrailSurrogate(units[index + 1]) {
+            let scalar = 0x10000 + (UInt32(unit) - 0xD800) << 10 + (UInt32(units[index + 1]) - 0xDC00)
+            guard font.face.nominalGlyph(scalar) == nil else { nashiUnimplemented(member) }
+        }
+        var glyph = font.face.nominalGlyph(UInt32(unit))
+        if glyph == nil, unit <= 0x1F || (0x7F...0x9F).contains(unit) {
+            // Tab and line feed take the space glyph; other unmapped controls are unrecorded.
+            guard unit == 0x09 || unit == 0x0A else { nashiUnimplemented(member) }
+            glyph = font.face.nominalGlyph(0x20)
+        }
+        glyphs[index] = glyph ?? 0
+        if glyph == nil { complete = false }
+    }
+    return complete
 }
+
+private func isVertical(_ orientation: CTFontOrientation, _ member: String) -> Bool {
+    switch orientation.rawValue {
+    case CTFontOrientation.default.rawValue, CTFontOrientation.horizontal.rawValue: return false
+    case CTFontOrientation.vertical.rawValue: return true
+    default: nashiUnimplemented(member)
+    }
+}
+
 public func CTFontGetAdvancesForGlyphs(
     _ font: CTFont, _ orientation: CTFontOrientation, _ glyphs: UnsafePointer<CGGlyph>,
     _ advances: UnsafeMutablePointer<CGSize>?, _ count: CFIndex
 ) -> Double {
-    nashiUnimplemented("CTFontGetAdvancesForGlyphs(_:_:_:_:_:)")
+    let member = "CTFontGetAdvancesForGlyphs(_:_:_:_:_:)"
+    precondition(count >= 0)
+    let vertical = isVertical(orientation, member)
+    var sum: CGFloat = 0
+    for index in 0..<count {
+        let glyph = glyphs[index]
+        var units: CGFloat = 0
+        if Int(glyph) < font.face.glyphCount {
+            units = font.face.horizontalAdvance(glyph)
+            // A glyph without an outline keeps its horizontal advance.
+            if vertical, tableValue(font.face.glyphBox(glyph), member) != .zero {
+                units = tableValue(font.face.verticalAdvance(glyph), member)
+            }
+        }
+        let advance = units * font.scale
+        advances?[index] = CGSize(width: advance, height: 0)
+        sum += advance
+    }
+    return Double(sum)
 }
+
 public func CTFontGetBoundingRectsForGlyphs(
     _ font: CTFont, _ orientation: CTFontOrientation, _ glyphs: UnsafePointer<CGGlyph>,
     _ boundingRects: UnsafeMutablePointer<CGRect>?, _ count: CFIndex
 ) -> CGRect {
-    nashiUnimplemented("CTFontGetBoundingRectsForGlyphs(_:_:_:_:_:)")
+    let member = "CTFontGetBoundingRectsForGlyphs(_:_:_:_:_:)"
+    precondition(count >= 0)
+    let vertical = isVertical(orientation, member)
+    var overall = count == 0 ? CGRect.null : CGRect.zero
+    for index in 0..<count {
+        let glyph = glyphs[index]
+        var rect = CGRect.zero
+        if Int(glyph) < font.face.glyphCount {
+            rect = tableValue(font.face.glyphBox(glyph), member)
+            if vertical, rect != .zero {
+                // The glyph lies on its side, hung from the ascender and centred on its advance.
+                let ascender = tableValue(font.face.typographicAscender, member)
+                let half = (font.face.horizontalAdvance(glyph) / 2).rounded(.down)
+                rect = CGRect(x: ascender - rect.maxY, y: rect.minX - half, width: rect.height, height: rect.width)
+            }
+            rect = scaled(rect, by: font.scale)
+        }
+        boundingRects?[index] = rect
+        if rect != .zero { overall = overall == .zero ? rect : overall.union(rect) }
+    }
+    return overall
 }
+
 public func CTFontCreateCopyWithAttributes(
     _ font: CTFont, _ size: CGFloat, _ matrix: UnsafePointer<CGAffineTransform>?, _ attributes: CTFontDescriptor?
 ) -> CTFont {
-    nashiUnimplemented("CTFontCreateCopyWithAttributes(_:_:_:_:)")
+    precondition(size.isFinite)
+    let transform = matrix?.pointee ?? font.matrix
+    guard transform == .identity, attributes == nil else {
+        nashiUnimplemented("CTFontCreateCopyWithAttributes(_:_:_:_:)")
+    }
+    return CTFont(face: font.face, size: size > 0 ? size : font.size, matrix: transform, isSystem: font.isSystem)
 }
-public var kCTFontCopyrightNameKey: CFString { nashiUnimplemented("kCTFontCopyrightNameKey") }
-public var kCTFontFamilyNameKey: CFString { nashiUnimplemented("kCTFontFamilyNameKey") }
-public var kCTFontSubFamilyNameKey: CFString { nashiUnimplemented("kCTFontSubFamilyNameKey") }
-public var kCTFontStyleNameKey: CFString { nashiUnimplemented("kCTFontStyleNameKey") }
-public var kCTFontUniqueNameKey: CFString { nashiUnimplemented("kCTFontUniqueNameKey") }
-public var kCTFontFullNameKey: CFString { nashiUnimplemented("kCTFontFullNameKey") }
-public var kCTFontVersionNameKey: CFString { nashiUnimplemented("kCTFontVersionNameKey") }
-public var kCTFontPostScriptNameKey: CFString { nashiUnimplemented("kCTFontPostScriptNameKey") }
-public var kCTFontTrademarkNameKey: CFString { nashiUnimplemented("kCTFontTrademarkNameKey") }
-public var kCTFontManufacturerNameKey: CFString { nashiUnimplemented("kCTFontManufacturerNameKey") }
-public var kCTFontDesignerNameKey: CFString { nashiUnimplemented("kCTFontDesignerNameKey") }
-public var kCTFontDescriptionNameKey: CFString { nashiUnimplemented("kCTFontDescriptionNameKey") }
-public var kCTFontVendorURLNameKey: CFString { nashiUnimplemented("kCTFontVendorURLNameKey") }
-public var kCTFontDesignerURLNameKey: CFString { nashiUnimplemented("kCTFontDesignerURLNameKey") }
-public var kCTFontLicenseNameKey: CFString { nashiUnimplemented("kCTFontLicenseNameKey") }
-public var kCTFontLicenseURLNameKey: CFString { nashiUnimplemented("kCTFontLicenseURLNameKey") }
-public var kCTFontSampleTextNameKey: CFString { nashiUnimplemented("kCTFontSampleTextNameKey") }
-public var kCTFontPostScriptCIDNameKey: CFString { nashiUnimplemented("kCTFontPostScriptCIDNameKey") }
+public let kCTFontCopyrightNameKey: CFString = "CTFontCopyrightName"
+public let kCTFontFamilyNameKey: CFString = "CTFontFamilyName"
+public let kCTFontSubFamilyNameKey: CFString = "CTFontSubFamilyName"
+public let kCTFontStyleNameKey: CFString = "CTFontSubFamilyName"
+public let kCTFontUniqueNameKey: CFString = "CTFontUniqueName"
+public let kCTFontFullNameKey: CFString = "CTFontFullName"
+public let kCTFontVersionNameKey: CFString = "CTFontVersionName"
+public let kCTFontPostScriptNameKey: CFString = "CTFontPostScriptName"
+public let kCTFontTrademarkNameKey: CFString = "CTFontTrademarkName"
+public let kCTFontManufacturerNameKey: CFString = "CTFontManufacturerName"
+public let kCTFontDesignerNameKey: CFString = "CTFontDesignerName"
+public let kCTFontDescriptionNameKey: CFString = "CTFontDescriptionName"
+public let kCTFontVendorURLNameKey: CFString = "CTFontVendorURLName"
+public let kCTFontDesignerURLNameKey: CFString = "CTFontDesignerURLName"
+public let kCTFontLicenseNameKey: CFString = "CTFontLicenseNameName"
+public let kCTFontLicenseURLNameKey: CFString = "CTFontLicenseURLName"
+public let kCTFontSampleTextNameKey: CFString = "CTFontSampleTextName"
+public let kCTFontPostScriptCIDNameKey: CFString = "CTFontPostScriptCIDName"

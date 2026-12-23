@@ -201,3 +201,4 @@ UIKit/StringMeasurement
 CoreText/FontRegistration
 UIKit/UIFontDescriptor
 CoreGraphics/LayersAndConsumers
+CoreText/FontMetrics

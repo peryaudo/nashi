@@ -3,7 +3,7 @@
 
 What a `CTFont` answers about its font file: font-wide metrics, names, the glyphs of characters, the advances and
 bounding boxes of glyphs, and a copy at another size. Documentation statements are own-words summaries of the cited
-pages. State (2026-12-22): the oracle has not run for this area; "Oracle answers" is empty.
+pages. State (2026-12-22): the oracle has run; its answers are under "Oracle answers".
 
 The ascent, descent, leading, cap height, x-height, units per em, PostScript and family names, the lookup by name and
 the registration of files are specified in [LineMeasure.md](LineMeasure.md), with its goldens. That memo's section
@@ -39,8 +39,7 @@ Read 2026-12-22 as DocC data, at most one page per second. `CT` is
   `CoreGraphics/CGContext`, whose glyph methods use them.
 - `CGFontIndex` is `UInt16` and `CGGlyph` is `CGFontIndex` [glyphtype]. `UniChar` is `UInt16` [unichar]; its page
   lists macOS only, while the iOS signature of [glyphs] names it, so the entry has no platform versions.
-- The name keys are declared as computed variables until their strings are recorded (U5); the documentation
-  declares them `let` [keys].
+- The name keys are `let` constants [keys] holding the recorded strings (U5).
 
 ## Documented behavior
 
@@ -159,11 +158,67 @@ Orientation values
 
 ## Not probed
 
-- A matrix other than nil or the identity: the target does not support one (LineMeasure.md, gaps). Inputs that would
-  settle D3 and the scaling of D1, D2, D7, D8: a skew of 0.25 and a scale of 2 by 3.
+The target takes the choice that assumes least, or reaches `nashiUnimplemented`, in each of these.
+
+- A matrix other than nil or the identity: unsupported (LineMeasure.md, gaps). Inputs that would settle D3 and the
+  scaling of D1, D2, D7, D8: a skew of 0.25 and a scale of 2 by 3.
+- A nonzero slant angle and its sign: the target returns the `post` italic angle. Settled by an italic test font.
 - A copy with a non-nil descriptor: no descriptor can be made yet.
-- NaN and infinite sizes. Buffers shorter than the count: outside the memory contract.
+- NaN and infinite sizes trap, as does a negative count. Buffers shorter than the count are outside the memory
+  contract.
+- A negative size by name: the target gives 12, as for 0. -12 cannot tell that from the absolute value; -20 would.
+- Glyph lookup of a control character the font does not map, other than U+0009 and U+000A (for example U+0000,
+  U+000B, U+000C, U+000D, U+007F, U+0085): `nashiUnimplemented`.
+- Glyph lookup of a surrogate pair the font maps (U+2000B in BIZ UDGothic): `nashiUnimplemented`.
+- Vertical advance of an empty glyph other than the space (U+00A0, glyph 98 in Liberation Sans): the target takes
+  an empty outline to keep the horizontal advance. Vertical rectangle of an empty glyph: zero. Vertical measures of
+  a glyph beyond the font: zero.
+- A face with vertical metrics whose `vmtx` advance or vertical origin differs from its typographic height and
+  ascender (BIZ UDGothic has them equal for the recorded glyphs): the target takes `vmtx` for the advance and the
+  typographic ascender for the rectangle.
+- An orientation raw value above 2 given to the advances or rectangles functions: `nashiUnimplemented`.
+- Full name, display name and `CTFontCopyName` of a font that stands in for a system font: `nashiUnimplemented`.
 
 ## Oracle answers
 
-None yet.
+Public probes of `CoreText/FontMetrics`; `s` as above.
+
+- U1, U2, E1, E2: the `head` box and the `post` position and thickness times `s`, unrounded, sign kept
+  (`box_liberation`, `box_japanese`, `underline_liberation`, `underline_japanese`). U3: 0 for the three faces
+  (`slant_angle_test_faces`).
+- U4: proportional from 0.001 to 1000000, size read back unchanged (`metrics_small_sizes`,
+  `metrics_large_sizes`, `glyph_measures_extreme_sizes`, `copy_with_extreme_sizes`). Size -12 by name gives a font
+  of size 12; -12 to the copy keeps the original's 16 (`negative_size_by_name`, `negative_size_copy`).
+- U5: the strings are `CTFont…Name` after the key, except that the style key is `CTFontSubFamilyName` and the
+  license key `CTFontLicenseNameName` (`name_key_strings`).
+- U6: the keys read name IDs 0 to 14, 19 and 20 in the order of the specifiers, family 1, subfamily and style 2; an
+  absent entry, an unknown key and the empty string give nil (`names_by_key_regular`, `names_by_key_bold`,
+  `names_by_key_japanese`, `name_for_unknown_key`). U7: full and display names are the English name ID 4
+  (`full_and_display_names`).
+- U8, U9, U11: each UTF-16 unit maps through `cmap`; a missing one gives 0 and false while the others are written,
+  with no fallback; surrogates of U+1F600 give 0, 0; a decomposed accent gives two glyphs
+  (`lookup_latin_letters`, `lookup_missing_between_present`, `lookup_surrogate_pair`, `lookup_lone_surrogates`,
+  `lookup_decomposed_accent`).
+- U10: U+0009 and U+000A, unmapped in both files, give the space glyph and true; U+200B and U+00AD give the `cmap`
+  glyph, or 0 and false where there is none (`lookup_controls_and_invisibles`). U12: count 0 is true and writes
+  nothing (`lookup_zero_count`).
+- U13, E3: `hmtx` times `s`, no kerning or rounding, the sum with or without the array
+  (`advances_liberation_regular`, `advances_japanese`, `advances_without_array`, `advances_zero_count`).
+- U14: `default` equals `horizontal` (`default_against_horizontal`). With `vertical` the advance is in the width:
+  the `vmtx` advance in BIZ, the typographic ascender minus descender in Liberation, and for the space the
+  horizontal advance in both (`vertical_advances_japanese`, `vertical_advances_liberation`).
+- U15, U16, U17, E4: the glyph box times `s`; an empty glyph gives the zero rectangle and takes no part in the
+  overall rectangle, which is the union of the rectangles each at the origin; count 0 gives the null rectangle
+  (`rects_liberation_glyphs`, `rects_japanese_glyphs`, `rects_empty_glyph`, `rects_overall_of_several`,
+  `rects_zero_count`).
+- U18: with `vertical` the box (x0, y0, x1, y1) becomes x from A - y1 to A - y0 and y from x0 - h to x1 - h, with A
+  the typographic ascender and h half the horizontal advance rounded down, in font units
+  (`vertical_rects_liberation`, `vertical_rects_japanese`).
+- U19: a glyph number at or beyond the glyph count has zero advance and the zero rectangle, not the null one
+  (`advance_of_glyph_at_count`, `advance_of_glyph_largest_number`, `rect_of_glyph_at_count`,
+  `rect_of_glyph_largest_number`).
+- U20: size 0 keeps the size; other sizes scale every metric; copies are equal to, and hash as, fonts of the same
+  face and size (`copy_with_new_sizes`, `copy_with_zero_size`, `copy_equality`).
+- U21: `default` 0, `horizontal` 1, `vertical` 2, the deprecated constants the same, and `init(rawValue:)` gives a
+  value for 0 to 3 and `UInt32.max` (`orientation_raw_values`, `orientation_deprecated_constant_values`,
+  `orientation_from_raw_value`).

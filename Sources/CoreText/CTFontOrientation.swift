@@ -1,24 +1,23 @@
 // SPDX-License-Identifier: Apache-2.0
 
-internal import NashiRuntime
-
+@frozen
 public struct CTFontOrientation: RawRepresentable, Hashable, Sendable, BitwiseCopyable {
     public let rawValue: UInt32
 
     public init?(rawValue: UInt32) {
-        nashiUnimplemented("CTFontOrientation.init(rawValue:)")
+        self.rawValue = rawValue
     }
 
-    public static var `default`: CTFontOrientation { nashiUnimplemented("CTFontOrientation.default") }
-    public static var horizontal: CTFontOrientation { nashiUnimplemented("CTFontOrientation.horizontal") }
-    public static var vertical: CTFontOrientation { nashiUnimplemented("CTFontOrientation.vertical") }
+    public static var `default`: CTFontOrientation { CTFontOrientation(rawValue: 0)! }
+    public static var horizontal: CTFontOrientation { CTFontOrientation(rawValue: 1)! }
+    public static var vertical: CTFontOrientation { CTFontOrientation(rawValue: 2)! }
 
     @available(iOS, introduced: 3.2, deprecated: 9.0)
-    public static var kCTFontDefaultOrientation: CTFontOrientation { nashiUnimplemented("CTFontOrientation.kCTFontDefaultOrientation") }
+    public static var kCTFontDefaultOrientation: CTFontOrientation { CTFontOrientation(rawValue: 0)! }
     @available(iOS, introduced: 3.2, deprecated: 9.0)
-    public static var kCTFontHorizontalOrientation: CTFontOrientation { nashiUnimplemented("CTFontOrientation.kCTFontHorizontalOrientation") }
+    public static var kCTFontHorizontalOrientation: CTFontOrientation { CTFontOrientation(rawValue: 1)! }
     @available(iOS, introduced: 3.2, deprecated: 9.0)
-    public static var kCTFontVerticalOrientation: CTFontOrientation { nashiUnimplemented("CTFontOrientation.kCTFontVerticalOrientation") }
+    public static var kCTFontVerticalOrientation: CTFontOrientation { CTFontOrientation(rawValue: 2)! }
 }
 
 public class CTFontDescriptor {}

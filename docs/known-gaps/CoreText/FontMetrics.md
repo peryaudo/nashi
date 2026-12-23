@@ -12,3 +12,6 @@ tables and features are named in [LineMeasure.md](LineMeasure.md).
 - `CTFontGetGlyphCount`, `CTFontGetGlyphWithName`, `CTFontGetOpticalBoundsForGlyphs`,
   `CTFontGetVerticalTranslationsForGlyphs`, `CTFontGetLigatureCaretPositions`, `CTFontGetMatrix`,
   `CTFontGetStringEncoding`, `CTFontCopyCharacterSet`, `CTFontCopySupportedLanguages`.
+
+All public probes of the area pass; none is left failing. Inputs that reach `nashiUnimplemented` for want of an
+oracle observation are under "Not probed" in [the memo](../../spec/CoreText/FontMetrics.md).
