@@ -43,4 +43,26 @@ func probe_QuartzCore_CATransaction_completion_replaced(_ r: Recorder) {
     CATransaction.flush()
     ProbeRunLoop.run(for: 0.05)
     r.record("afterNilCommit", log.entries)
+    log.entries = []
+    CATransaction.begin()
+    CATransaction.setCompletionBlock { log.entries.append("cleared") }
+    CATransaction.setValue(nil, forKey: kCATransactionCompletionBlock)
+    r.record("keyNilAtOnce", log.entries)
+    r.record("keyNilGetterNil", CATransaction.completionBlock() == nil)
+    r.record("keyNilValueNil", CATransaction.value(forKey: kCATransactionCompletionBlock) == nil)
+    CATransaction.commit()
+    CATransaction.flush()
+    ProbeRunLoop.run(for: 0.05)
+    r.record("keyNilAfterCommit", log.entries)
+    log.entries = []
+    let earlier: @convention(block) () -> Void = { log.entries.append("earlier") }
+    let later: @convention(block) () -> Void = { log.entries.append("later") }
+    CATransaction.begin()
+    CATransaction.setValue(earlier, forKey: kCATransactionCompletionBlock)
+    CATransaction.setValue(later, forKey: kCATransactionCompletionBlock)
+    r.record("keyReplaceAtOnce", log.entries)
+    CATransaction.commit()
+    CATransaction.flush()
+    ProbeRunLoop.run(for: 0.05)
+    r.record("keyReplaceAfterCommit", log.entries)
 }

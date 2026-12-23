@@ -21,4 +21,16 @@ func probe_QuartzCore_CATransaction_completion_timing(_ r: Recorder) {
     r.record("afterFlush", log.entries)
     ProbeRunLoop.run(for: 0.05)
     r.record("afterTurn", log.entries)
+    log.entries = []
+    let block: @convention(block) () -> Void = { log.entries.append("byKey") }
+    CATransaction.begin()
+    CATransaction.setValue(block, forKey: kCATransactionCompletionBlock)
+    r.record("byKeyGetterNil", CATransaction.completionBlock() == nil)
+    r.record("byKeyValuePresent", CATransaction.value(forKey: kCATransactionCompletionBlock) != nil)
+    r.record("byKeyAtOnce", log.entries)
+    CATransaction.commit()
+    r.record("byKeyAfterCommit", log.entries)
+    CATransaction.flush()
+    ProbeRunLoop.run(for: 0.05)
+    r.record("byKeyAfterTurn", log.entries)
 }

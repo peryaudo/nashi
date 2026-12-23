@@ -177,6 +177,22 @@ Probe names are under `QuartzCore/CATransaction/`.
 - A layer attached in a transaction, and its parent, stay alive until the commit
   (`QuartzCore/CALayer/sublayers_lifetime`, `superlayer_lifetime`, `superlayer_lifetime_flushed`).
 
+## Also awaiting an oracle answer
+
+The statements about the target say what these probes are to check; none is a fact about the simulator.
+
+- U13, U15. A `@convention(block)` value set, cleared with nil and replaced under
+  `kCATransactionCompletionBlock` (`completion_timing`, `completion_replaced`).
+- U18. `setNeedsLayout()` on the backing layer of a view that overrides `setNeedsLayout()`
+  (`QuartzCore/CALayer/backing_layer_mark_view_override`); the target does not call the override.
+- U18. `needsLayout()` of a new layer, and layout of an added layer with no size
+  (`QuartzCore/CALayer/new_layer_needsLayout_state`, `frameless_layer_added_layout`); the target gives false
+  and lays nothing out.
+- U18. A plain sublayer added to and removed from a view's layer
+  (`QuartzCore/CALayer/view_layer_sublayer_change_layout`); the target does not mark the view.
+- U20. `contents` of a view's `layerClass` layer whose `draw(in:)` fills a rectangle
+  (`QuartzCore/CALayer/view_layer_class_filled_contents`); the target keeps the drawn image.
+
 ## Not probed
 
 - A layer of no size that no sublayer change marked: the target does not lay it out, and `needsLayout()` of a
@@ -194,8 +210,10 @@ Probe names are under `QuartzCore/CATransaction/`.
 - Archiving of `CAMediaTimingFunction` (`init(coder:)`, `NSCoding`): inputs would be an archive round trip.
 - A navigation bar that SwiftUI places keeps that frame through a later layout on the target; inputs would be
   a hosted bar's frame before and after a layout turn.
-- `setValue(_:forKey:)` of the completion block key, and a duration that is neither number nor string: the
-  target traps.
+- A duration under its key that is neither number nor string: the target traps.
+- A plain Swift closure under the completion block key: it is not a block, and the run loop turn after the
+  commit would call what was stored, so the probe may end the process. It would need a probe of its own, and
+  the area is at its 40 public probes; in an existing probe it would risk that probe's records.
 - A flush or commit made from inside layout or drawing: the target leaves it to the next run loop turn.
 - An `unlock()` without a `lock()`: its inputs would change the process-wide lock that later probes of the
   same process use, with no way to restore it.
