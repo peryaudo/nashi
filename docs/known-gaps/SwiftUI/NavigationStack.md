@@ -139,3 +139,5 @@ cases remain unverified.
 
 - Review finding open, not verified against the oracle: `Sources/SwiftUI/ViewCore.swift`:3742: The width and position of the shape behind a navigation bar text button whose title is narrower than 16 points, such as Button(action:label:) with Text("A") in a ToolbarItem.
 - A review finding that names a holdout probe is open, not verified against the oracle: The drawn color, size and position of the shape behind a navigation bar text button, compared with an oracle drawing on the target, such as for Button(action:label:) with a plain Text in a ToolbarItem.
+- Review finding open, not verified against the oracle: `Sources/SwiftUI/ViewCore.swift`:2226: The shape around a toolbar item that is hidden and then decorated, such as Button(action:label:).hidden().background(Color) or .overlay, in a ToolbarItem.
+- Review finding open, not verified against the oracle: `Sources/SwiftUI/ViewCore.swift`:2648: The shape around a toolbar Button whose label alone is hidden, such as Button(action:label:) with Text("x").hidden() as the label.
