@@ -150,8 +150,15 @@ open class UITextField: UIControl, UIKeyInput {
     @frozen public enum BorderStyle: Int, Sendable, BitwiseCopyable {
         case none, line, bezel, roundedRect
 
-        public init?(rawValue: Int) { nashiUnimplemented("UITextField.BorderStyle.init(rawValue:)") }
-        public var rawValue: Int { nashiUnimplemented("UITextField.BorderStyle.rawValue") }
+        // Only the raw value of `none` is recorded.
+        public init?(rawValue: Int) {
+            guard rawValue == 0 else { nashiUnimplemented("UITextField.BorderStyle.init(rawValue:)") }
+            self = .none
+        }
+        public var rawValue: Int {
+            guard self == .none else { nashiUnimplemented("UITextField.BorderStyle.rawValue") }
+            return 0
+        }
     }
 
     open var placeholder: String? { didSet { setNeedsLayout() } }
@@ -160,8 +167,8 @@ open class UITextField: UIControl, UIKeyInput {
         get { storedFont ?? UIFont.preferredFont(forTextStyle: .body) }
         set { storedFont = newValue; setNeedsLayout() }
     }
-    // The documentation names black as the default and refuses nil.
-    private var storedTextColor = UIColor.black
+    // The documentation says that the assignment of nil raises.
+    private var storedTextColor = UIColor.label
     open var textColor: UIColor? {
         get { storedTextColor }
         set {
@@ -170,17 +177,42 @@ open class UITextField: UIControl, UIKeyInput {
             setNeedsLayout()
         }
     }
-    open var textAlignment = NSTextAlignment.left { didSet { setNeedsLayout() } }
+    open var textAlignment = NSTextAlignment.natural { didSet { setNeedsLayout() } }
     open var borderStyle = BorderStyle.none { didSet { setNeedsLayout() } }
     open var isSecureTextEntry = false { didSet { setNeedsLayout() } }
-    // How a border narrows these two is not recorded yet.
+    // docs/spec/UIKit/TextInput.md, "Drawing".
     open func textRect(forBounds bounds: CGRect) -> CGRect {
-        guard borderStyle == .none else { nashiUnimplemented("UITextField.textRect(forBounds:)") }
-        return bounds
+        borderedArea(of: bounds, member: "UITextField.textRect(forBounds:)")
     }
     open func placeholderRect(forBounds bounds: CGRect) -> CGRect {
-        guard borderStyle == .none else { nashiUnimplemented("UITextField.placeholderRect(forBounds:)") }
-        return bounds
+        let area = borderedArea(of: bounds, member: "UITextField.placeholderRect(forBounds:)")
+        let scale = window?.screen.scale ?? UIScreen.main.scale
+        var height: CGFloat = 0
+        if let placeholder, !placeholder.isEmpty, let font {
+            height = min((font.lineHeight * scale).rounded(.up) / scale, bounds.height)
+        }
+        let offset = ((area.height - height) * scale / 2).rounded() / scale
+        return CGRect(x: area.minX, y: area.minY + offset, width: area.width, height: height)
+    }
+    private func borderedArea(of bounds: CGRect, member: String) -> CGRect {
+        let insets: (side: CGFloat, top: CGFloat, bottom: CGFloat)
+        switch borderStyle {
+        case .none: return bounds
+        case .line: insets = (2, 2, 2)
+        case .bezel: insets = (7, 4, 1)
+        case .roundedRect: insets = (7, 2, 2)
+        }
+        // Insets that meet leave nothing in the middle. Where the uneven ones of a bezel
+        // meet in a height above zero is not recorded.
+        let side = min(insets.side, bounds.width / 2)
+        var top = insets.top, bottom = insets.bottom
+        if bounds.height < top + bottom {
+            guard top == bottom || bounds.height == 0 else { nashiUnimplemented(member) }
+            top = bounds.height / 2
+            bottom = top
+        }
+        return CGRect(x: bounds.minX + side, y: bounds.minY + top,
+                      width: bounds.width - 2 * side, height: bounds.height - top - bottom)
     }
 
     // The sublayer that holds what the field draws, above a subclass's draw(_:) and below its subviews.

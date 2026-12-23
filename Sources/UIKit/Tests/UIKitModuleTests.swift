@@ -598,6 +598,15 @@ final class UIKitImportTests: XCTestCase {
                 rounded.borderStyle = .none
                 precondition(ink(rounded, painted).xs.isEmpty)
 
+                rounded.textColor = .red
+                rounded.text = String(repeating: "H", count: 40)
+                for style in [UITextField.BorderStyle.line, .bezel, .roundedRect] {
+                    rounded.borderStyle = style
+                    let inside = ink(rounded, red)
+                    let side = style == .line ? 2 : 7
+                    precondition(!inside.xs.isEmpty && inside.xs.min()! >= side && inside.xs.max()! < 100 - side)
+                }
+
                 let window = UIWindow(frame: frame)
                 let focused = UITextField(frame: frame)
                 focused.tintColor = .green

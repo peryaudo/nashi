@@ -74,30 +74,39 @@ The members the field draws with, and where the documentation puts its picture (
 | `placeholderRect(forBounds:)` | U/uitextfield/placeholderrect(forbounds:) | Where the placeholder is drawn; not called for a `nil` or empty placeholder. |
 | `isSecureTextEntry` | U/uikit/uitextinputtraits/issecuretextentry | `false` by default; a field with `true` obscures what is entered. |
 
-These public probes ask the oracle about drawing; none has a golden yet, so nothing below is verified:
+What the oracle recorded (public probes of this area; screen scale 3):
 
-| Probe | Records |
-|---|---|
-| `textfield_default_appearance` | A fresh field's `textColor` in the light and dark style, font name and size, alignment, border style, secure flag; names `BorderStyle`'s conformances and `init(rawValue:)`. |
-| `textfield_font_after_nil` | `font` after `nil`, on a fresh field and after another font. |
-| `textfield_border_rects` | Both rectangles for each border style at six bounds, among them empty and non-zero-origin ones. |
-| `textfield_large_font_rects` | Both rectangles with a 40 point test font. |
-| `textfield_content_rects` | Both rectangles with a placeholder, right alignment, text, and secure text. |
-| `textfield_editing_rects` | Both rectangles while first responder, empty and filled. |
-| `textfield_placeholder_pixels` | The darkest and lightest pixel in the placeholder's rectangle of a borderless field, on white and black, light and dark. |
+- `textfield_default_appearance`: a fresh field's `textColor` resolves to black in the light style and white in the dark
+  one (the target gives `UIColor.label`), against the documented black. The font is `.SFUI-Regular` at 17 points, the
+  alignment `natural` (raw value 4), against the documented left, the border style `none` (raw value 0) and
+  `isSecureTextEntry` false.
+- `textfield_font_after_nil`: after `nil`, `font` is the 17 point system font again, on a fresh field and after a bold one.
+- `textfield_border_rects`, `textfield_large_font_rects`, `textfield_content_rects`, `textfield_editing_rects`: the two
+  rectangles. `textRect` is the bounds less these insets; neither font, alignment, text, secure entry nor focus changes it.
 
-The font is the system's in the first two, at the content size category the simulator stands at.
+  | Border style | Left and right | Top | Bottom |
+  |---|---|---|---|
+  | `none` | 0 | 0 | 0 |
+  | `line` | 2 | 2 | 2 |
+  | `bezel` | 7 | 4 | 1 |
+  | `roundedRect` | 7 | 2 | 2 |
 
-What the target does, none of it observed yet:
+  Where the two side insets exceed the width, the rectangle has no width and stands at the middle. Zero bounds give a zero
+  rectangle.
+- The same probes: `placeholderRect` has the x and width of `textRect`. Its height is the font's line height rounded up to
+  a pixel and at most the bounds' height, or 0 for a `nil` placeholder. It is centered on the `textRect`, the offset
+  rounded to a pixel with halves away from zero, so with a tall font it reaches above and below the `textRect`.
+- `textfield_placeholder_pixels`: the darkest or lightest pixel of a placeholder is that of `UIColor.placeholderText` over
+  white and black, within the sample tolerance.
 
-- Without a border both rectangles are the bounds. With a border style they are unimplemented until a probe records them.
-- One line in `font`, centered in its rectangle, aligned by `textAlignment` (`natural` and `justified` as left), clipped
-  to the rectangle. An empty field shows the placeholder in `UIColor.placeholderText`, also while it is first responder.
-  Secure text is one bullet for each character.
+What the target does beyond the records:
+
+- One line in `font`, centered in its rectangle, `natural` and `justified` aligned as left, clipped to the rectangle. An
+  empty field shows the placeholder, also while it is first responder. Secure text is one bullet for each character.
 - While first responder, a bar two points wide in the tint color stands at the insertion position (R9), and the line
   shifts left so that it stays inside the rectangle. It does not blink.
 - The borders are a look of our own (ADR-0301).
-- `UIColor.black` is the default `textColor`, and setting `nil` traps. Setting `font` to `nil` restores the default.
+- Setting `textColor` to `nil` traps, as the documentation says it raises.
 
 ## Documented behavior
 
@@ -361,6 +370,9 @@ The gaps file names O1 and O2 under "Not verified against the oracle".
 - `inputView`, `inputAccessoryView`, `reloadInputViews()`, and the keyboard showing on acquisition (D1, D2).
 - `textColor` after `nil`: U/uitextfield/textcolor says the assignment raises, and a probe cannot go on past an
   Objective-C exception, so none assigns it.
+- Drawing: a `bezel` field with a height above 0 and below 5 (both rectangles trap); the raw values of `line`, `bezel`
+  and `roundedRect` and `init(rawValue:)` of any value but 0 (both trap); `placeholderRect` of a subclass that overrides
+  `textRect` (the target keeps the default insets); an empty placeholder (taken as `nil`).
 
 ## Probe coverage
 

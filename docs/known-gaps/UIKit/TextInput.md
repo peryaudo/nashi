@@ -28,12 +28,10 @@ What the area leaves out. The memo is `docs/spec/UIKit/TextInput.md`.
 
 ## The text field's drawing
 
-- `textRect(forBounds:)` and `placeholderRect(forBounds:)` are unimplemented for `line`, `bezel` and `roundedRect`, so a
-  field with a border traps when it draws a text, a placeholder or the insertion point. Without a border they are the
-  bounds, which is not verified against the oracle.
-- The `textfield_*` probes of this area (memo, "Drawing") have no golden yet: the rectangles, the default appearance, the
-  font after `nil` and the placeholder's color are open, not verified against the oracle. Those that read a bordered
-  field's rectangles, or `BorderStyle.rawValue`, stop at `nashiUnimplemented` on the target until they are implemented.
+- `textfield_default_appearance` and `textfield_font_after_nil` fail: they record the system font's `fontName`
+  (`.SFUI-Regular`, `.SFUI-Semibold`), which the target does not match (`NashiSystemFont-`, memo UIFontTextStyles T7).
+- `textRect(forBounds:)` and `placeholderRect(forBounds:)` trap for a `bezel` field with a height above 0 and below 5,
+  and `UITextField.BorderStyle`'s `rawValue` and `init(rawValue:)` trap for every case but `none`; neither is recorded.
 - `textColor = nil` is documented to raise and traps here; it is not probed.
 - `editingRect(forBounds:)`, `drawText(in:)`, `drawPlaceholder(in:)` and `borderRect(forBounds:)` are not declared; the
   text stays in `textRect(forBounds:)` while the field is edited.

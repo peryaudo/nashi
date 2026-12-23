@@ -75,7 +75,7 @@ extension UITextField {
                 draw(placeholder, in: placeholderArea, color: .placeholderText, caret: nil)
             }
             if usable(textArea) {
-                draw(shown, in: textArea, color: textColor ?? .black, caret: cursor)
+                draw(shown, in: textArea, color: textColor ?? .label, caret: cursor)
             }
         }
         guard let image = context.makeImage() else { nashiUnimplemented("UITextField drawing") }
