@@ -150,4 +150,27 @@ func probe_CoreText_Truncation_justify_squeeze(_ r: Recorder) {
             justify("large\(change)", large, 1, measured(large) + Double(change))
         }
     }
+    do {
+        guard let biz20 = checkedFont("BIZUDGothic-Regular", 20) else { return }
+        func squeeze(_ key: String, _ text: String, _ amounts: [Double]) {
+            let line = makeLine(text, biz20)
+            describe(line, key + ".source")
+            for less in amounts {
+                justify("\(key).less\(Int(less))", line, 1, measured(line) - less)
+            }
+        }
+        let texts: [(String, String)] = [("sentence", "Item 12, total: 345!"), ("list", "a,b;c-d"), ("mixed", "\u{65E5}12\u{672C} (3)"), ("digits", "0123456789"), ("digitsSpaced", "a 01 b23 45c 6 \u{65E5}7 \u{3042}89"), ("digitsUnspaced", "ab01\u{65E5}23\u{3042}45cd")]
+        for (name, text) in texts {
+            squeeze("ascii.\(name)", text, [1, 4, 8, 20, 40])
+        }
+        for value in (0x21...0x7E) {
+            guard let scalar = Unicode.Scalar(value) else { continue }
+            let character = Character(scalar)
+            if character.isLetter || character.isNumber || character == "." { continue }
+            let m = String(character)
+            let key = "ascii.mark" + String(value, radix: 16)
+            squeeze(key + ".unspaced", "ab" + m + m + "1" + m + "\u{65E5}" + m + "\u{3042}", [1, 4, 20])
+            squeeze(key + ".spaced", "x" + m + " " + m + "y 1" + m + " " + m + "2 \u{65E5}" + m + " \u{3042}", [1, 4, 20])
+        }
+    }
 }
