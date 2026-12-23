@@ -81,3 +81,5 @@ With the Liberation Sans goldens recorded, the judge reported 139/139 PASS; no p
 After adopting the shared CoreGraphics `CFURL = URL` alias, `make conform FILTER=CoreText/LineMeasure`
 reported 138/138 PASS, including `object_equality`. No current public probe requires a CFURL reference type
 to pass. Its reference representation remains deferred to `CoreFoundation/TypesTrial`.
+
+- Review finding open, not verified against the oracle: `Sources/CoreText/CTFramesetter.swift`:87: `CTFramesetterCreateFrame` with kerned text across a hard line break ("A\nV" and "A \nV" in Liberation Sans 16): whether the earlier line's typographic width and trailing white space width are free of the pair with the next paragraph's first glyph is not verified against the oracle; the target currently includes that pair.
