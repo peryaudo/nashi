@@ -145,8 +145,33 @@ Type
 - R1. The raw values of `start`, `end` and `middle`, and `init(rawValue:)` for 0 to 3 and `UInt32.max` (nil or a
   value). No rule is documented to generate them, so the domain is recorded whole.
 
+## Probes
+
+Public probes of `conformance/probes/CoreText/Truncation/`, by point. None has a golden yet.
+
+| Point | Probes |
+|---|---|
+| T1 | fit_widths |
+| T2 | trailing_spaces_compare, trailing_space_kinds |
+| T3 | end_breaks_fixed, end_word_boundaries, end_spaces_before_token, end_proportional |
+| T4 | start_breaks_fixed, start_spaces_behind_token |
+| T5 | middle_rooms_even, middle_uneven_widths, middle_latin_kana |
+| T6 | unit_surrogate, unit_composed, unit_tone_letters |
+| T7, T8 | token_width_edges, width_zero, width_negative, width_nan, width_infinite, width_degenerate_nil_token |
+| T9 | nil_token_breaks |
+| T10 | token_several_characters, token_empty_line, token_other_font |
+| T11 | kerning_end, kerning_token_pair |
+| T12, T13 | result_string_indexes, result_queries |
+| T14 | source_frame_line, source_already_truncated, source_justified |
+| T15 | empty_source, empty_source_narrow |
+| J1 | justify_far_widths, justify_zero_negative, justify_nonfinite_width, justify_empty_line, justify_single_and_blank |
+| J2, J3 | justify_exact_width, justify_factors, justify_factor_nan |
+| J4, J5, J6 | justify_latin_gaps, justify_single_word, justify_japanese, justify_japanese_punctuation, justify_space_kinds |
+| J7, J8, J9 | justify_squeeze, justify_kerned_and_joined, justify_result_queries |
+| R1 | type_raw_values |
+
 ## Not probed
 
-Nothing has been probed. Beyond the points above:
+Beyond the points above:
 - Right-to-left, mixed-direction and complex scripts, and removed characters such as U+00AD: the positional
   functions that look into a result do not cover them on the target.
