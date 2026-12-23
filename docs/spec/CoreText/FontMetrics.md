@@ -127,8 +127,8 @@ Glyph lookup
 - U8. Glyph numbers and result for "A V g é": those of the file's `cmap`, result true.
 - U9. A character the font lacks (U+3042 in Liberation) between two it has: glyph 0 for it, the others still
   written, result false; no other font consulted.
-- U10. U+0009, U+000A, U+200B and U+00AD, and the controls U+0000, U+000B, U+000C, U+000D, U+001F, U+007F and
-  U+0085: the glyph of the file, 0, or another; the result.
+- U10. Every control of C0 (U+0000 to U+001F), DEL, every control of C1 (U+0080 to U+009F), U+2028, U+2029, U+200B
+  and U+00AD, on Liberation Regular and BIZ: the glyph of the file, 0, or another; the result.
 - U11. A surrogate pair for a character neither face has (U+1F600), and one for a character BIZ maps (U+2000B): the
   two glyph slots and the result. The
   decomposed `e` + U+0301: two glyphs, or composed. A lone surrogate.
@@ -151,7 +151,8 @@ Bounding rectangles
   glyph of U+00A0. Further glyphs without an outline, both orientations at size 2048
   (font units): space and U+00A0 of the three faces, U+2002 and U+2003 of Liberation Regular, U+3000 of BIZ; also U+202F of both Liberation faces, a
   composite of U+2009 without an outline, with the advances of these Liberation glyphs. With `vertical` at 2048 in
-  Liberation Regular also U+00E9 (glyph 171, a composite with an outline) and the pairs [36, 98] and [98, 36].
+  Liberation Regular also U+00E9 (glyph 171, a composite with an outline) and the pairs [36, 98], [98, 36], [74, 98] and
+  [98, 74]; the last two tell whether a zero-sized rectangle joins the overall one.
 - U19. A glyph number beyond the font (the glyph count, 65535), for advances and rectangles: the values, the null
   rectangle, or the end of the process; a probe of its own. The same with `vertical` for 2620 and 65535.
 
@@ -174,16 +175,10 @@ The target takes the choice that assumes least, or reaches `nashiUnimplemented`,
 - A copy with a non-nil descriptor: no descriptor can be made yet.
 - NaN and infinite sizes trap, as does a negative count. Buffers shorter than the count are outside the memory
   contract.
-- Glyph lookup of the controls U+0001 to U+0008, U+000E to U+001E, U+0080 to U+0084 and U+0086 to U+009F: the
-  target gives what [glyphs] says of any character, the `cmap` glyph or 0.
 - Vertical rectangle of a composite glyph without an outline in a face of another em than 2048 units:
   `nashiUnimplemented`. In a face of 2048 units the target gives x = 102 units as recorded in Liberation Sans. What
   the 102 is stays unknown: both faces' `OS/2` strikeout size is 102, and a twentieth of the em is 102.4. A face with
   such a glyph and another em or strikeout size would settle it; no test font is one.
-- Whether a composite glyph without an outline takes part in the overall vertical rectangle of several glyphs: the
-  target unites every rectangle that is not zero at the origin. With glyph 36 the recorded point lies inside the
-  letter's rectangle, so both rules give the recording. Glyphs 74 and 98 of Liberation Sans would tell them apart:
-  the point lies left of the rectangle of `g`.
 - Vertical rectangle of an empty glyph of a face without `glyf` outlines: `nashiUnimplemented`.
 - A face with vertical metrics whose `vmtx` advance or vertical origin differs from its typographic height and
   ascender (BIZ UDGothic has them equal for the recorded glyphs): the target takes `vmtx` for the advance and the

@@ -53,13 +53,16 @@ func probe_CoreText_FontMetrics_lookup_controls_and_invisibles(_ r: Recorder) {
         r.record(key + ".result", result)
         r.record(key + ".glyphs", glyphs)
     }
+    var asked: [UniChar] = Array(0x0...0x1F)
+    asked += Array(0x7F...0x9F)
+    asked += [0x20, 0xA0, 0xAD, 0x200B, 0x2028, 0x2029]
     if let regular = face("LiberationSans", 16) {
-        for unit in [UniChar(0x9), 0xA, 0x200B, 0xAD, 0xA0, 0x20, 0x0, 0xB, 0xC, 0xD, 0x1F, 0x7F, 0x85] {
+        for unit in asked {
             lookup(regular, [unit], "regular." + String(unit))
         }
     }
     if let japanese = face("BIZUDGothic-Regular", 20) {
-        for unit in [UniChar(0x9), 0xA, 0x200B, 0xAD, 0xA0, 0x20, 0x0, 0xB, 0xC, 0xD, 0x1F, 0x7F, 0x85] {
+        for unit in asked {
             lookup(japanese, [unit], "japanese." + String(unit))
         }
     }
