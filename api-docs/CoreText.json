@@ -1123,6 +1123,289 @@
       "url": "https://developer.apple.com/documentation/corefoundation/cfrangemake(_:_:)",
       "area": "CoreText/LineMeasure",
       "compileProbe": "CoreText/LineMeasure/compile_CFRangeMake"
+    },
+    {
+      "name": "CTLineGetOffsetForStringIndex(_:_:_:)",
+      "kind": "function",
+      "declaration": "func CTLineGetOffsetForStringIndex(_ line: CTLine, _ charIndex: CFIndex, _ secondaryOffset: UnsafeMutablePointer<CGFloat>?) -> CGFloat",
+      "availability": {
+        "iOS": "3.2",
+        "iPadOS": "3.2",
+        "macCatalyst": "13.1",
+        "macOS": "10.5",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coretext/ctlinegetoffsetforstringindex(_:_:_:)",
+      "area": "CoreText/LinePositions",
+      "compileProbe": "CoreText/LinePositions/compile_CTLineGetOffsetForStringIndex"
+    },
+    {
+      "name": "CTLineGetStringIndexForPosition(_:_:)",
+      "kind": "function",
+      "declaration": "func CTLineGetStringIndexForPosition(_ line: CTLine, _ position: CGPoint) -> CFIndex",
+      "availability": {
+        "iOS": "3.2",
+        "iPadOS": "3.2",
+        "macCatalyst": "13.1",
+        "macOS": "10.5",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coretext/ctlinegetstringindexforposition(_:_:)",
+      "area": "CoreText/LinePositions",
+      "compileProbe": "CoreText/LinePositions/compile_CTLineGetStringIndexForPosition"
+    },
+    {
+      "name": "CTLineEnumerateCaretOffsets(_:_:)",
+      "kind": "function",
+      "declaration": "func CTLineEnumerateCaretOffsets(_ line: CTLine, _ block: @escaping (Double, CFIndex, Bool, UnsafeMutablePointer<Bool>) -> Void)",
+      "availability": {
+        "iOS": "9.0",
+        "iPadOS": "9.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.11",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coretext/ctlineenumeratecaretoffsets(_:_:)",
+      "area": "CoreText/LinePositions",
+      "compileProbe": "CoreText/LinePositions/compile_CTLineEnumerateCaretOffsets"
+    },
+    {
+      "name": "CTLineGetBoundsWithOptions(_:_:)",
+      "kind": "function",
+      "declaration": "func CTLineGetBoundsWithOptions(_ line: CTLine, _ options: CTLineBoundsOptions) -> CGRect",
+      "availability": {
+        "iOS": "6.0",
+        "iPadOS": "6.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.8",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coretext/ctlinegetboundswithoptions(_:_:)",
+      "area": "CoreText/LinePositions",
+      "compileProbe": "CoreText/LinePositions/compile_CTLineGetBoundsWithOptions"
+    },
+    {
+      "name": "CTLineGetPenOffsetForFlush(_:_:_:)",
+      "kind": "function",
+      "declaration": "func CTLineGetPenOffsetForFlush(_ line: CTLine, _ flushFactor: CGFloat, _ flushWidth: Double) -> Double",
+      "availability": {
+        "iOS": "3.2",
+        "iPadOS": "3.2",
+        "macCatalyst": "13.1",
+        "macOS": "10.5",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coretext/ctlinegetpenoffsetforflush(_:_:_:)",
+      "area": "CoreText/LinePositions",
+      "compileProbe": "CoreText/LinePositions/compile_CTLineGetPenOffsetForFlush"
+    },
+    {
+      "name": "CTLineBoundsOptions",
+      "kind": "struct",
+      "declaration": "struct CTLineBoundsOptions",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coretext/ctlineboundsoptions",
+      "area": "CoreText/LinePositions",
+      "compileProbe": "CoreText/LinePositions/compile_type_CTLineBoundsOptions",
+      "membersTranscribed": true
+    },
+    {
+      "name": "CTLineBoundsOptions:BitwiseCopyable",
+      "kind": "conformance",
+      "declaration": "extension CTLineBoundsOptions : BitwiseCopyable",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coretext/ctlineboundsoptions",
+      "area": "CoreText/LinePositions",
+      "compileProbe": "CoreText/LinePositions/compile_conformances_CTLineBoundsOptions"
+    },
+    {
+      "name": "CTLineBoundsOptions:Equatable",
+      "kind": "conformance",
+      "declaration": "extension CTLineBoundsOptions : Equatable",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coretext/ctlineboundsoptions",
+      "area": "CoreText/LinePositions",
+      "compileProbe": "CoreText/LinePositions/compile_conformances_CTLineBoundsOptions"
+    },
+    {
+      "name": "CTLineBoundsOptions:ExpressibleByArrayLiteral",
+      "kind": "conformance",
+      "declaration": "extension CTLineBoundsOptions : ExpressibleByArrayLiteral",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coretext/ctlineboundsoptions",
+      "area": "CoreText/LinePositions",
+      "compileProbe": "CoreText/LinePositions/compile_conformances_CTLineBoundsOptions"
+    },
+    {
+      "name": "CTLineBoundsOptions:OptionSet",
+      "kind": "conformance",
+      "declaration": "extension CTLineBoundsOptions : OptionSet",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coretext/ctlineboundsoptions",
+      "area": "CoreText/LinePositions",
+      "compileProbe": "CoreText/LinePositions/compile_conformances_CTLineBoundsOptions"
+    },
+    {
+      "name": "CTLineBoundsOptions:RawRepresentable",
+      "kind": "conformance",
+      "declaration": "extension CTLineBoundsOptions : RawRepresentable",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coretext/ctlineboundsoptions",
+      "area": "CoreText/LinePositions",
+      "compileProbe": "CoreText/LinePositions/compile_conformances_CTLineBoundsOptions"
+    },
+    {
+      "name": "CTLineBoundsOptions:Sendable",
+      "kind": "conformance",
+      "declaration": "extension CTLineBoundsOptions : Sendable",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coretext/ctlineboundsoptions",
+      "area": "CoreText/LinePositions",
+      "compileProbe": "CoreText/LinePositions/compile_conformances_CTLineBoundsOptions"
+    },
+    {
+      "name": "CTLineBoundsOptions:SendableMetatype",
+      "kind": "conformance",
+      "declaration": "extension CTLineBoundsOptions : SendableMetatype",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coretext/ctlineboundsoptions",
+      "area": "CoreText/LinePositions",
+      "compileProbe": "CoreText/LinePositions/compile_conformances_CTLineBoundsOptions"
+    },
+    {
+      "name": "CTLineBoundsOptions:SetAlgebra",
+      "kind": "conformance",
+      "declaration": "extension CTLineBoundsOptions : SetAlgebra",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coretext/ctlineboundsoptions",
+      "area": "CoreText/LinePositions",
+      "compileProbe": "CoreText/LinePositions/compile_conformances_CTLineBoundsOptions"
+    },
+    {
+      "name": "CTLineBoundsOptions.excludeTypographicLeading",
+      "kind": "property",
+      "declaration": "static var excludeTypographicLeading: CTLineBoundsOptions { get }",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coretext/ctlineboundsoptions/excludetypographicleading",
+      "area": "CoreText/LinePositions",
+      "compileProbe": "CoreText/LinePositions/compile_CTLineBoundsOptions_excludeTypographicLeading"
+    },
+    {
+      "name": "CTLineBoundsOptions.excludeTypographicShifts",
+      "kind": "property",
+      "declaration": "static var excludeTypographicShifts: CTLineBoundsOptions { get }",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coretext/ctlineboundsoptions/excludetypographicshifts",
+      "area": "CoreText/LinePositions",
+      "compileProbe": "CoreText/LinePositions/compile_CTLineBoundsOptions_excludeTypographicShifts"
+    },
+    {
+      "name": "CTLineBoundsOptions.useHangingPunctuation",
+      "kind": "property",
+      "declaration": "static var useHangingPunctuation: CTLineBoundsOptions { get }",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coretext/ctlineboundsoptions/usehangingpunctuation",
+      "area": "CoreText/LinePositions",
+      "compileProbe": "CoreText/LinePositions/compile_CTLineBoundsOptions_useHangingPunctuation"
+    },
+    {
+      "name": "CTLineBoundsOptions.useGlyphPathBounds",
+      "kind": "property",
+      "declaration": "static var useGlyphPathBounds: CTLineBoundsOptions { get }",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coretext/ctlineboundsoptions/useglyphpathbounds",
+      "area": "CoreText/LinePositions",
+      "compileProbe": "CoreText/LinePositions/compile_CTLineBoundsOptions_useGlyphPathBounds"
+    },
+    {
+      "name": "CTLineBoundsOptions.useOpticalBounds",
+      "kind": "property",
+      "declaration": "static var useOpticalBounds: CTLineBoundsOptions { get }",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coretext/ctlineboundsoptions/useopticalbounds",
+      "area": "CoreText/LinePositions",
+      "compileProbe": "CoreText/LinePositions/compile_CTLineBoundsOptions_useOpticalBounds"
+    },
+    {
+      "name": "CTLineBoundsOptions.includeLanguageExtents",
+      "kind": "property",
+      "declaration": "static var includeLanguageExtents: CTLineBoundsOptions { get }",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coretext/ctlineboundsoptions/includelanguageextents",
+      "area": "CoreText/LinePositions",
+      "compileProbe": "CoreText/LinePositions/compile_CTLineBoundsOptions_includeLanguageExtents"
+    },
+    {
+      "name": "CTLineBoundsOptions.init(rawValue:)",
+      "kind": "init",
+      "declaration": "init(rawValue: CFOptionFlags)",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coretext/ctlineboundsoptions/init(rawvalue:)",
+      "area": "CoreText/LinePositions",
+      "compileProbe": "CoreText/LinePositions/compile_CTLineBoundsOptions_init_rawValue"
+    },
+    {
+      "name": "CTLineBoundsOptions.rawValue",
+      "kind": "property",
+      "declaration": "let rawValue: CFOptionFlags",
+      "requirementOf": "RawRepresentable",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swift/rawrepresentable/rawvalue-swift.property",
+      "area": "CoreText/LinePositions",
+      "compileProbe": "CoreText/LinePositions/compile_CTLineBoundsOptions_rawValue"
+    },
+    {
+      "name": "CTLineBoundsOptions.init()",
+      "kind": "init",
+      "declaration": "init()",
+      "requirementOf": "SetAlgebra",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swift/setalgebra/init()",
+      "area": "CoreText/LinePositions",
+      "compileProbe": "CoreText/LinePositions/compile_CTLineBoundsOptions_init"
+    },
+    {
+      "name": "CFOptionFlags",
+      "kind": "typealias",
+      "declaration": "typealias CFOptionFlags = UInt",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/corefoundation/cfoptionflags",
+      "area": "CoreText/LinePositions",
+      "compileProbe": "CoreText/LinePositions/compile_type_CFOptionFlags"
     }
   ]
 }

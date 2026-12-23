@@ -1,0 +1,10 @@
+<!-- SPDX-License-Identifier: Apache-2.0 -->
+# Known gaps: CoreText/LinePositions
+
+The area covers positions in a single-font, left-to-right line of Latin or Japanese text.
+
+- Right-to-left, mixed-direction and complex scripts; vertical text; lines of more than one font or with
+  attributes other than the font; runs (`CTRun`, `CTLineGetGlyphRuns`).
+- `CTLineGetImageBounds`, `CTLineDraw`, `CTLineGetTypeID`, truncated and justified lines, the typesetter.
+- `kCFNotFound`, which the hit test's page names as its answer for a line without string access, is not declared.
+- `CTLineBoundsOptions` has no member pages for `rawValue` and the set operations; they come from the protocols.
