@@ -387,6 +387,111 @@
       "value": [0.0, -2.402344, 0.0, 20.0]
     },
     {
+      "key": "wideTail.metrics",
+      "kind": "geometry",
+      "value": [17.597656, 2.402344, 0.0]
+    },
+    {
+      "key": "wideTail.glyphs",
+      "kind": "value",
+      "value": 3
+    },
+    {
+      "key": "wideTail.measure",
+      "kind": "text",
+      "value": {
+        "height": 20.0,
+        "lines": [
+          {
+            "height": 20.0,
+            "range": [0, 3],
+            "width": 40.0
+          }
+        ],
+        "width": 40.0
+      }
+    },
+    {
+      "key": "wideTail.none",
+      "kind": "geometry",
+      "value": [0.0, -2.402344, 40.0, 20.0]
+    },
+    {
+      "key": "wideTail.hanging",
+      "kind": "geometry",
+      "value": [0.0, -2.402344, 20.0, 20.0]
+    },
+    {
+      "key": "solidTail.metrics",
+      "kind": "geometry",
+      "value": [17.597656, 2.402344, 0.0]
+    },
+    {
+      "key": "solidTail.glyphs",
+      "kind": "value",
+      "value": 3
+    },
+    {
+      "key": "solidTail.measure",
+      "kind": "text",
+      "value": {
+        "height": 20.0,
+        "lines": [
+          {
+            "height": 20.0,
+            "range": [0, 3],
+            "width": 30.0
+          }
+        ],
+        "width": 30.0
+      }
+    },
+    {
+      "key": "solidTail.none",
+      "kind": "geometry",
+      "value": [0.0, -2.402344, 30.0, 20.0]
+    },
+    {
+      "key": "solidTail.hanging",
+      "kind": "geometry",
+      "value": [0.0, -2.402344, 20.0, 20.0]
+    },
+    {
+      "key": "stopWideTail.metrics",
+      "kind": "geometry",
+      "value": [17.597656, 2.402344, 0.0]
+    },
+    {
+      "key": "stopWideTail.glyphs",
+      "kind": "value",
+      "value": 4
+    },
+    {
+      "key": "stopWideTail.measure",
+      "kind": "text",
+      "value": {
+        "height": 20.0,
+        "lines": [
+          {
+            "height": 20.0,
+            "range": [0, 4],
+            "width": 80.0
+          }
+        ],
+        "width": 80.0
+      }
+    },
+    {
+      "key": "stopWideTail.none",
+      "kind": "geometry",
+      "value": [0.0, -2.402344, 80.0, 20.0]
+    },
+    {
+      "key": "stopWideTail.hanging",
+      "kind": "geometry",
+      "value": [0.0, -2.402344, 60.0, 20.0]
+    },
+    {
       "key": "kernStop.metrics",
       "kind": "geometry",
       "value": [14.484375, 3.390625, 0.523438]
@@ -564,5 +669,5 @@
   ],
   "schema": 1,
   "screenshots": [],
-  "source_sha256": "0901e2ed9fc34d7eba17debc30489475461db638c33c47a7a4d4bb0a97c5834f"
+  "source_sha256": "54a8641cb994e6f79156ca5fb1cae66ffe1e48b55981c22c921d53ea0517419c"
 }
