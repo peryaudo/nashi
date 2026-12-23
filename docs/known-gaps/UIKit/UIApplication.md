@@ -46,9 +46,6 @@ An app's method with one of these names is only a method of its own class on the
 
 - `compile_UIApplication_absent_types`, `compile_UIApplicationDelegate_absent_types`: they name the types of the first
   section above, and modules the target does not have (CloudKit among them).
-- `compile_UIApplication_core`, `compile_UIApplication_deprecated`, `compile_UIApplication_members`,
-  `compile_UIApplication_messages`, `compile_UIApplication_types`: they compile, and then read members at run time whose
-  values no golden records, so they end in `nashiUnimplemented`.
 
 ## Declared, without behavior
 
@@ -56,9 +53,9 @@ Alternate icons, remote notifications and remote control events, state restorati
 content size category, default-app categories, protected data, scene session refresh, open sessions, multiple scene
 support, the typed messages, the deprecated status bar, interaction, keep-alive and badge members, `openURL(_:)`,
 `backgroundFetchIntervalMinimum`/`Never`, the background refresh, protected data and screenshot notification names, the
-notification settings and default applications URL strings, the `rawValue` of the `OpenExternalURLOptionsKey`
-constants, `eventAttribution` among its constants, and every delegate method outside the life cycle (these are never
-called).
+notification settings and default applications URL strings, the constants of `LaunchOptionsKey` beyond those of
+`UIKit/AppLaunch`, of `OpenURLOptionsKey` and of `ExtensionPointIdentifier`, and every delegate method outside the life
+cycle (these are never called).
 
 ## Life cycle
 

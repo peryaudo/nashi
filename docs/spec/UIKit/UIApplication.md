@@ -160,15 +160,15 @@ The questions U1 to U16 and what the goldens of the named probes (`UIKit/UIAppli
 - U8. In the foreground `backgroundTimeRemaining` is `Double.greatestFiniteMagnitude`, with a task and without
   (`background_time_without_task`, `..._with_task`).
 - U9. `canOpenURL` is false for the made-up scheme, in capitals too, and for a relative path, and true for
-  `openSettingsURLString` (`can_open_*`). `can_open_settings_scheme_capitals` asks the same of `APP-SETTINGS:`;
-  it has no golden yet.
+  `openSettingsURLString` (`can_open_*`). It is false for `APP-SETTINGS:` (`can_open_settings_scheme_capitals`).
 - U10 to U12. `open` of the made-up scheme or of a relative path completes with false, also with `universalLinksOnly`
   and in the asynchronous form. The completion runs on the main thread, not before `open` returns, and after a block
   queued on the main queue just after `open`. A nil completion is accepted. No life cycle notification follows
   (`open_*`); none follows a background task either (`background_task_posts_no_life_cycle`).
 - U13. `openSettingsURLString` is `app-settings:`, which `URL(string:)` takes with the scheme `app-settings`
-  (`settings_string_text`, `settings_string_url`). `open_external_option_key_strings` records the `rawValue` of
-  `OpenExternalURLOptionsKey.universalLinksOnly` and `.eventAttribution`; it has no golden yet.
+  (`settings_string_text`, `settings_string_url`). The `rawValue` of
+  `OpenExternalURLOptionsKey.universalLinksOnly` is `UIApplicationOpenURLOptionUniversalLinksOnly`, that of
+  `.eventAttribution` is `UIApplicationOpenExternalURLOptionsEventAttributionKey` (`open_external_option_key_strings`).
 - U14. `connectedScenes` gives the same object each time (`connected_scenes_same_element`, `..._after_run_loop`).
 - U15. A `sendAction` from inside an action is delivered at once; both calls return true (`send_action_reentrant`).
   A method returning false still counts as handled (`send_action_method_returning_false`).

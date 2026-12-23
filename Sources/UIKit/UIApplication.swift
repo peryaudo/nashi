@@ -64,21 +64,10 @@ open class UIApplication: UIResponder {
 
     // Declaration-only members from docs/spec/UIKit/FirstAppInventory.md.
     public struct OpenExternalURLOptionsKey: RawRepresentable, Hashable, Sendable {
-        // No source gives the text of the system's keys, so a constant has an identity and no raw value.
-        private enum Storage: Hashable { case text(String), universalLinksOnly }
-        private let storage: Storage
-        private init(_ storage: Storage) { self.storage = storage }
-        public init(rawValue: String) { storage = .text(rawValue) }
-        public var rawValue: String {
-            guard case .text(let text) = storage else { nashiUnimplemented("UIApplication.OpenExternalURLOptionsKey.rawValue") }
-            return text
-        }
-        public static var universalLinksOnly: Self { Self(.universalLinksOnly) }
-        // RawRepresentable's own hashing and equality would read the raw value.
-        public static func == (lhs: Self, rhs: Self) -> Bool { lhs.storage == rhs.storage }
-        public func hash(into hasher: inout Hasher) { hasher.combine(storage) }
-        public var hashValue: Int { storage.hashValue }
-        public static var eventAttribution: Self { nashiUnimplemented("UIApplication.OpenExternalURLOptionsKey.eventAttribution") }
+        public init(rawValue: String) { self.rawValue = rawValue }
+        public let rawValue: String
+        public static var universalLinksOnly: Self { Self(rawValue: "UIApplicationOpenURLOptionUniversalLinksOnly") }
+        public static var eventAttribution: Self { Self(rawValue: "UIApplicationOpenExternalURLOptionsEventAttributionKey") }
     }
 
     nonisolated public class var openSettingsURLString: String { "app-settings:" }
@@ -279,7 +268,7 @@ open class UIApplication: UIResponder {
 
     // Deprecated members.
     nonisolated open func canOpenURL(_ url: URL) -> Bool {
-        if url.scheme?.lowercased() == "app-settings" { return true }
+        if url.scheme == "app-settings" { return true }
         requireNobodyHandles(url, "UIApplication.canOpenURL(_:)")
         return false
     }

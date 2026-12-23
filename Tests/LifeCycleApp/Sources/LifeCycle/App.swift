@@ -2,7 +2,7 @@
 import Foundation
 import UIKit
 
-// An app without scenes that opens its page in Settings: the order of the way to the background
+// An app without scenes, with the older launch method alone, that opens its page in Settings
 // (docs/spec/UIKit/UIApplication.md, "Not probed").
 // Each record is one line of the launch log (oracle/README.md, "Standalone app launch log").
 func record(_ text: String) {
@@ -23,9 +23,10 @@ final class AppDelegate: UIResponder, UIApplicationDelegate {
     var window: UIWindow?
     private var opened = false
 
-    func application(_ application: UIApplication,
-                     didFinishLaunchingWithOptions launchOptions: [UIApplication.LaunchOptionsKey: Any]?) -> Bool {
-        record("did \(states())")
+    // The observers are registered here, so that the log arrives whether or not the launch method is called.
+    override init() {
+        super.init()
+        record("delegate init \(states())")
         // Observers with a nil queue run inside the posting, so their records stand where the notification was posted.
         let names = [("didFinishLaunching", UIApplication.didFinishLaunchingNotification),
                      ("didBecomeActive", UIApplication.didBecomeActiveNotification),
@@ -42,17 +43,24 @@ final class AppDelegate: UIResponder, UIApplicationDelegate {
                 }
             }
         }
+    }
+
+    func applicationDidFinishLaunching(_ application: UIApplication) {
+        record("applicationDidFinishLaunching \(states())")
         let window = UIWindow(frame: UIScreen.main.bounds)
         window.rootViewController = UIViewController()
         window.makeKeyAndVisible()
         self.window = window
-        return true
     }
 
     func applicationDidBecomeActive(_ application: UIApplication) {
         record("applicationDidBecomeActive \(states())")
         guard !opened else { return }
         opened = true
+        // The first task of the process.
+        let first = application.beginBackgroundTask(expirationHandler: nil)
+        record("first task rawValue=\(first.rawValue)")
+        application.endBackgroundTask(first)
         DispatchQueue.main.asyncAfter(deadline: .now() + 1) {
             MainActor.assumeIsolated {
                 record("opening Settings \(states())")
