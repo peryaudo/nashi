@@ -51,6 +51,7 @@ It reimplements Apple's frameworks from official documentation and oracle observ
 - When documentation and simulator disagree, the simulator is right, even if it looks like a bug.
 - Report what a judge printed, not what you expect; a self-report never decides pass or fail.
 - Screenshots never enter git; they go only to the R2 bucket through the oracle daemon.
+- Nothing of a private app (`peryaudo/fizzlemo-ios`, PROMPT.md §9.2) enters git: invent fixtures and examples from the public format's or API's documentation, never cut them down from the app's files, since a commit keeps what a later one removes.
 - When code disagrees with what `PROMPT.md`, `CLAUDE.md`, or a spec memo requires, change the code, never the requirement.
 - A flaky test or probe is disabled as soon as it is found and never blocks product work; a `fix` item to repair and re-enable it is always queued.
 - Never delete, invert, or loosen a test or check an earlier commit added; a replacement drives the same entry point and asserts at least as much. Checks that enforce PROMPT.md §2 (hook tests, `tools/lint-integrity`, `tools/claudemd-check`, tolerances, probes, goldens, quarantine) never change this way.
