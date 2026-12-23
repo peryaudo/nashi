@@ -56,3 +56,15 @@ Asked by the second review round, when the probe set was closed (PROMPT.md §7.6
   `assignment_to_system_item` (`title` and `image` on `.fixedSpace`, the two other image slots on `.add`).
 - What `init(customView:)` leaves in the `isEnabled` of a `UIControl` that was disabled beforehand. The nearest recording is
   `custom_view_added_to_disabled_item`, which assigns a disabled control to the `customView` of an enabled item.
+
+Asked by a later review round, with the set still closed:
+
+- Assignment to the system items that no public probe assigns to: the target applies the rule of the recorded ones to all, so it
+  ignores `width` (but on `.fixedSpace`), `title`, `image`, `landscapeImagePhone` and `largeContentSizeImage`, and keeps the three
+  insets. Reading each back after assigning it over all 26 system items would settle it.
+- `init(customView:)` with a disabled `UIControl` (second entry above): the target gives the control the item's `isEnabled`, so it
+  comes out enabled, by analogy with `custom_view_added_to_disabled_item`. Reading the control's `isEnabled` right after the
+  initializer would settle it.
+- `UIBarButtonItemGroup(barButtonItems:representativeItem:)`: only compiled by probes. On the target each listed item's
+  `buttonGroup` reads the new group and leaves its old one, and the representative item is not joined. Reading `buttonGroup` of the
+  listed items, one already grouped, and of the representative item would settle it.

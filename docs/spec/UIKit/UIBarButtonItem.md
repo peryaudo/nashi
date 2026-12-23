@@ -100,10 +100,11 @@ Assignment
 7. `target` is weak; a value passed as `target:` reads nil afterwards (`target_weak_reference`, `target_value_type`).
 8. An ordinary item keeps any width. A flexible space and the `.add` item ignore an assigned width; a fixed space keeps it
    (`width_assignment_range`, `width_on_spaces_and_system_item`).
-9. A system item, spaces included, ignores assigned `title` and `image` and takes `style` and `action`; `.add` also ignores
-   `landscapeImagePhone` and `largeContentSizeImage`. A custom view item keeps title, image, style and action, and assigning a view
-   keeps the title (`assignment_to_*`, `custom_view_assigned_to_titled_item`). `width` assigned to `.done`, `.save` and `.close` is
-   ignored as well (`width_on_spaces_and_system_item`).
+9. Recorded on three system items only: `.done` ignores assigned `title` and `image` and takes `style` and `action`; a
+   `.fixedSpace` item ignores `title` and `image`; `.add` ignores `landscapeImagePhone` and `largeContentSizeImage`. A flexible
+   space from the factory ignores an assigned title and takes style and action. A custom view item keeps title, image, style and
+   action, and assigning a view keeps the title (`assignment_to_*`, `custom_view_assigned_to_titled_item`). `width` assigned to
+   `.done`, `.save` and `.close` is ignored as well (`width_on_spaces_and_system_item`). Other system items are under "Not probed".
 10. `.done` equals `.prominent`. `.bordered`, assigned or passed to the title initializer, reads back `.plain`
     (`Style_done_equality`, `style_assignment_readback`, `title_initializer_nil_arguments`).
 11. A `UIControl` that is or becomes the custom view takes the item's `isEnabled`, so re-enabling the item enables it and an
@@ -156,6 +157,9 @@ Navigation item
 What Nashi does is in brackets; each is settled by reading the same property on the inputs named.
 
 - `width` assigned to system items other than `.add`, `.done`, `.save`, `.close` and the two spaces [ignored].
+- `title` and `image` assigned to system items other than `.done` and `.fixedSpace` [ignored].
+- `UIBarButtonItemGroup(barButtonItems:representativeItem:)` at run time [the listed items' `buttonGroup` reads the new group and
+  they leave their old one; the representative item is not joined].
 - `landscapeImagePhone` and `largeContentSizeImage` assigned to system items other than `.add` [ignored, as `.add`]; the three
   inset properties assigned to a system item [kept].
 - `init(customView:)` with a disabled `UIControl` [enabled, as assignment to an enabled item].
