@@ -149,13 +149,8 @@ Later questions
   that only translates measures and advances the position as no matrix (`path_font_matrix_order`).
 - U32. Under `.fillClip` the second color run of a line is painted after the first run clips, so it does not
   show, and the two clips intersect (`mode_painted_clips`).
-
-## Asked, not yet answered
-
-The probes named record these; the goldens on hand do not hold the new records yet.
-
-- U33. A frame of a font with a matrix (2, 1.5): the line origins, and where its lines are drawn
-  (`frame_two_lines`). The implementation does not implement such a frame.
+- U33. A frame of a font with a matrix (2, 1.5) lays out its lines by the scaled ascent, descent and leading,
+  rounded as for any font, and draws them there (`frame_two_lines`).
 
 ## Not probed
 
@@ -166,6 +161,10 @@ Each names what the implementation does and the inputs that would settle it.
 - The x height of a font with a matrix, and the offset of a combining mark in a line of one, are not observed:
   the x height is not implemented, and the offset goes by a and d (read the x height and draw a mark with the
   matrix (0.8, 0.6, -0.6, 0.8)).
+- A frame of a rotated or sheared font, and the frame size suggested for a font with any matrix, are not
+  implemented (lay out "I\nI" with (0.8, 0.6, -0.6, 0.8), and ask the size with (2, 1.5)).
+- The text position after `CTFrameDraw` of a font with a matrix is the last line's origin, since its lines leave
+  the position (draw such a frame and read it).
 - Under a clip mode, a `CTFontDrawGlyphs` call without any outline leaves nothing to paint, as the space line
   does, and `strokeClip` and `fillStrokeClip` clip each color run before the next is painted, as `fillClip` does (a
   space glyph, and a line of two colors, then a fill).

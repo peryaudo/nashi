@@ -19,6 +19,7 @@ public class CTFont: Hashable {
     internal var scale: CGFloat { size / CGFloat(face.units) }
     internal var hasIdentityMatrix: Bool { matrix == .identity }
     // Widths go by the matrix's a and vertical metrics by its d, both observed positive (LineDrawing U31).
+    internal var isUpright: Bool { matrix.b == 0 && matrix.c == 0 }
     internal var hasMeasurableMatrix: Bool { matrix.a > 0 && matrix.d > 0 }
     internal var horizontalScale: CGFloat { scale * matrix.a }
     internal var verticalScale: CGFloat { scale * matrix.d }

@@ -14,8 +14,8 @@ public class CTFramesetter: Hashable {
         self.text = NSAttributedString(attributedString: text)
         let member = "CTFramesetterCreateWithAttributedString(_:)"
         (font, paints) = lineStyle(self.text, member: member)
-        // Frames of a font with a matrix are not observed.
-        guard font?.hasIdentityMatrix != false else { nashiUnimplemented(member) }
+        // Frames of a rotated or sheared font are not observed.
+        guard font?.isUpright != false else { nashiUnimplemented(member) }
     }
 
     public static func == (lhs: CTFramesetter, rhs: CTFramesetter) -> Bool { lhs === rhs }
@@ -89,7 +89,10 @@ public func CTFramesetterSuggestFrameSizeWithConstraints(
     _ framesetter: CTFramesetter, _ stringRange: CFRange, _ frameAttributes: CFDictionary?,
     _ constraints: CGSize, _ fitRange: UnsafeMutablePointer<CFRange>?
 ) -> CGSize {
-    guard frameAttributes == nil else { nashiUnimplemented("CTFramesetterSuggestFrameSizeWithConstraints(_:_:_:_:_:)") }
+    // Nor is the size suggested for a font with a matrix.
+    guard frameAttributes == nil, framesetter.font?.hasIdentityMatrix != false else {
+        nashiUnimplemented("CTFramesetterSuggestFrameSizeWithConstraints(_:_:_:_:_:)")
+    }
     let frame = framesetter.layout(stringRange,
         width: constraints.width == 0 ? .greatestFiniteMagnitude : constraints.width,
         height: constraints.height == 0 ? .greatestFiniteMagnitude : constraints.height,

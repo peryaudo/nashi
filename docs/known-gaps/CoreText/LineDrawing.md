@@ -10,10 +10,8 @@
 - 2026-12-22 (spec): `UniChar` has a documentation page for its Objective-C spelling only
   (https://developer.apple.com/documentation/kernel/unichar); its Swift spelling is taken from the documented
   declaration of `CTFontGetGlyphsForCharacters`.
-- 2026-12-22 (impl): all public probes pass. `setFontSize(_:)` is stored, as `glyphs_context_font_size` needs
+- 2026-12-22 (impl): `setFontSize(_:)` is stored, as `glyphs_context_font_size` needs
   the call, and nothing draws with it yet. The cases without an oracle answer are under "Not probed" in the memo.
 - 2026-12-22 (impl): of fonts with a matrix, those with a or d not positive have no lines or vertical
-  metrics, and x height and frames are unimplemented for any (the memo, "Not probed").
-- 2026-12-22 (impl): `path_font_matrix_order` is left failing on one channel triple, `turned.pixels` at
-  (31, 122). The pixel's center is about 0.55 px inside a slanted edge of the second glyph, where edge coverage is
-  not claimed: the golden records 0.110 and the target's area coverage gives 0.024.
+  metrics, rotated and sheared ones no frames, and x height and suggested frame sizes are unimplemented for any
+  (the memo, "Not probed").
