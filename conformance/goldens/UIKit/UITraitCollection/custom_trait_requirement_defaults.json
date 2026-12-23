@@ -1,0 +1,48 @@
+{
+  "probe": "UIKit/UITraitCollection/custom_trait_requirement_defaults",
+  "records": [
+    {
+      "key": "plainName",
+      "kind": "value",
+      "value": "Bare"
+    },
+    {
+      "key": "plainIdentifier",
+      "kind": "value",
+      "value": ""
+    },
+    {
+      "key": "plainAffects",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "chosenName",
+      "kind": "value",
+      "value": "Chosen name"
+    },
+    {
+      "key": "chosenIdentifier",
+      "kind": "value",
+      "value": "example.nashi.chosen"
+    },
+    {
+      "key": "chosenAffects",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "emptyRead",
+      "kind": "value",
+      "value": 41
+    },
+    {
+      "key": "otherTraitRead",
+      "kind": "value",
+      "value": "unset"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "48d998280279ec0bb1843cb0c408ba092f4751593740de5d8a167154edb8fa1b"
+}

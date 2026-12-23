@@ -1,0 +1,27 @@
+{
+  "probe": "UIKit/UITraitCollection/single_category_accessibility_large",
+  "records": [
+    {
+      "key": "traits",
+      "kind": "value",
+      "value": {
+        "appearance": -1,
+        "category": "UICTContentSizeCategoryAccessibilityL",
+        "contrast": -1,
+        "direction": -1,
+        "forceTouch": 0,
+        "gamut": -1,
+        "horizontal": 0,
+        "idiom": -1,
+        "level": -1,
+        "scale": 0.0,
+        "style": 0,
+        "vertical": 0,
+        "weight": -1
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "3879385986d510413cd9c19b0ce3c140fa250f39c7350546b67a31400d3bc746"
+}

@@ -1,0 +1,53 @@
+{
+  "probe": "UIKit/UITraitCollection/raw_values_of_trait_enumerations",
+  "records": [
+    {
+      "key": "UIUserInterfaceStyle",
+      "kind": "value",
+      "value": [0, 1, 2]
+    },
+    {
+      "key": "UIUserInterfaceSizeClass",
+      "kind": "value",
+      "value": [0, 1, 2]
+    },
+    {
+      "key": "UIDisplayGamut",
+      "kind": "value",
+      "value": [-1, 0, 1]
+    },
+    {
+      "key": "UIUserInterfaceIdiom",
+      "kind": "value",
+      "value": [-1, 0, 1, 2, 3, 5, 6]
+    },
+    {
+      "key": "UIUserInterfaceLevel",
+      "kind": "value",
+      "value": [-1, 0, 1]
+    },
+    {
+      "key": "UITraitEnvironmentLayoutDirection",
+      "kind": "value",
+      "value": [-1, 0, 1]
+    },
+    {
+      "key": "UIAccessibilityContrast",
+      "kind": "value",
+      "value": [-1, 0, 1]
+    },
+    {
+      "key": "UILegibilityWeight",
+      "kind": "value",
+      "value": [-1, 0, 1]
+    },
+    {
+      "key": "UIUserInterfaceActiveAppearance",
+      "kind": "value",
+      "value": [-1, 0, 1]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "559bd99d545e69d458af23822b8351df631429c8673ad8f17dd484f5556583d4"
+}

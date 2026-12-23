@@ -1,0 +1,51 @@
+{
+  "probe": "UIKit/UITraitCollection/modifying_keeps_other_traits",
+  "records": [
+    {
+      "key": "seenInClosure",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "changed",
+      "kind": "value",
+      "value": {
+        "appearance": -1,
+        "category": "_UICTContentSizeCategoryUnspecified",
+        "contrast": -1,
+        "direction": -1,
+        "forceTouch": 0,
+        "gamut": -1,
+        "horizontal": 1,
+        "idiom": -1,
+        "level": -1,
+        "scale": 3.0,
+        "style": 2,
+        "vertical": 0,
+        "weight": -1
+      }
+    },
+    {
+      "key": "original",
+      "kind": "value",
+      "value": {
+        "appearance": -1,
+        "category": "_UICTContentSizeCategoryUnspecified",
+        "contrast": -1,
+        "direction": -1,
+        "forceTouch": 0,
+        "gamut": -1,
+        "horizontal": 1,
+        "idiom": -1,
+        "level": -1,
+        "scale": 3.0,
+        "style": 1,
+        "vertical": 0,
+        "weight": -1
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2e4b4e63d7b4748e4a0bf49e0b26ffde5bc80cef53ebaa67f5e6115f072cc65c"
+}

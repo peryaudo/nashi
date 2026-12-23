@@ -1,0 +1,28 @@
+{
+  "probe": "UIKit/UITraitCollection/equality_unspecified_value_and_empty",
+  "records": [
+    {
+      "key": "style",
+      "kind": "value",
+      "value": [true, true, false, true, true, true]
+    },
+    {
+      "key": "scale",
+      "kind": "value",
+      "value": [true, true, false, true, true, true]
+    },
+    {
+      "key": "category",
+      "kind": "value",
+      "value": [true, true, false, true, true, true]
+    },
+    {
+      "key": "idiom",
+      "kind": "value",
+      "value": [true, true, false, true, true, true]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c2202bd72bed605e2762591ae4e407fcae4ad5ab6905078b69c794c2aeaa1fbb"
+}

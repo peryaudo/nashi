@@ -1,0 +1,28 @@
+{
+  "probe": "UIKit/UITraitCollection/russet_glacier_pennant",
+  "records": [
+    {
+      "key": "changed",
+      "kind": "value",
+      "value": ["DisplayScale", "AccessibilityContrast", "UserInterfaceLevel"]
+    },
+    {
+      "key": "fromNil",
+      "kind": "value",
+      "value": ["DisplayScale", "AccessibilityContrast", "UserInterfaceLevel"]
+    },
+    {
+      "key": "copy",
+      "kind": "value",
+      "value": [true, true]
+    },
+    {
+      "key": "description",
+      "kind": "value",
+      "value": [true, true]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f42e684ed6a54face251d2864454e2f7e31533e5e5a57600683edd598ea088ec"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "UIKit/UITraitCollection/compile_undeclared_trait_members",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d87d2a9f3086005756353d0b8ae9835457e2df92309c689760462997fd9a3e6e"
+}

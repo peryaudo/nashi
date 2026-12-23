@@ -1,0 +1,21 @@
+{
+  "probe": "UIKit/UITraitCollection/empty_collection_newer_traits",
+  "records": [
+    {
+      "key": "empty",
+      "kind": "value",
+      "value": {
+        "capture": -1,
+        "headroom": -1,
+        "language": "nil",
+        "list": 0,
+        "natural": true,
+        "range": 0,
+        "toolbar": -1
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "5bfeb1fc91276119d9caf3c5903974f5056432e16709511fa63bd7e81c198e57"
+}

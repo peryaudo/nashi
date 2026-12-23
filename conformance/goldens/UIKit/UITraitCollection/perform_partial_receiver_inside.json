@@ -1,0 +1,61 @@
+{
+  "probe": "UIKit/UITraitCollection/perform_partial_receiver_inside",
+  "records": [
+    {
+      "key": "inside",
+      "kind": "value",
+      "value": {
+        "appearance": -1,
+        "category": "UICTContentSizeCategoryL",
+        "contrast": 0,
+        "direction": 0,
+        "forceTouch": 0,
+        "gamut": 1,
+        "horizontal": 0,
+        "idiom": 0,
+        "level": 0,
+        "scale": 3.0,
+        "style": 2,
+        "vertical": 0,
+        "weight": 0
+      }
+    },
+    {
+      "key": "sameObject",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "equalReceiver",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "after",
+      "kind": "value",
+      "value": {
+        "appearance": -1,
+        "category": "UICTContentSizeCategoryL",
+        "contrast": 0,
+        "direction": 0,
+        "forceTouch": 0,
+        "gamut": 1,
+        "horizontal": 0,
+        "idiom": 1,
+        "level": 0,
+        "scale": 1.0,
+        "style": 1,
+        "vertical": 0,
+        "weight": 0
+      }
+    },
+    {
+      "key": "restoredObject",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "64be0a875c1f926c65737dea7fa8070aac41a0fa9734fdd02b3bfa4788e1d949"
+}

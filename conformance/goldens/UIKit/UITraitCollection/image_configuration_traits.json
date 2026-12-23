@@ -1,0 +1,37 @@
+{
+  "probe": "UIKit/UITraitCollection/image_configuration_traits",
+  "records": [
+    {
+      "key": "hasTraits",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "equal",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "traits",
+      "kind": "value",
+      "value": {
+        "appearance": -1,
+        "category": "_UICTContentSizeCategoryUnspecified",
+        "contrast": -1,
+        "direction": -1,
+        "forceTouch": 0,
+        "gamut": -1,
+        "horizontal": 0,
+        "idiom": -1,
+        "level": -1,
+        "scale": 3.0,
+        "style": 2,
+        "vertical": 0,
+        "weight": -1
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "11e9303ca50bc9b3d6a3e78bfca52c2be259b5c7ac037eccbc79d3f6cf359e2e"
+}

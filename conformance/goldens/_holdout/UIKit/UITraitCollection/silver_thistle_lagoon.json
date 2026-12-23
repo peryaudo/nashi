@@ -1,0 +1,47 @@
+{
+  "probe": "UIKit/UITraitCollection/silver_thistle_lagoon",
+  "records": [
+    {
+      "key": "list",
+      "kind": "value",
+      "value": {
+        "capture": -1,
+        "headroom": -1,
+        "language": "nil",
+        "list": 3,
+        "natural": true,
+        "range": 0,
+        "toolbar": -1
+      }
+    },
+    {
+      "key": "language",
+      "kind": "value",
+      "value": {
+        "capture": -1,
+        "headroom": -1,
+        "language": "nil",
+        "list": 0,
+        "natural": true,
+        "range": 0,
+        "toolbar": -1
+      }
+    },
+    {
+      "key": "capture",
+      "kind": "value",
+      "value": {
+        "capture": 0,
+        "headroom": -1,
+        "language": "nil",
+        "list": 0,
+        "natural": true,
+        "range": 0,
+        "toolbar": -1
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "21b6b02eafe45d60d2d5678d38dee81f7498a985c33287f32d9ee6d5f36aa5e5"
+}

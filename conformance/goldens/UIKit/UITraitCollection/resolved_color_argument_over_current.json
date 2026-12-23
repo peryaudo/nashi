@@ -1,0 +1,18 @@
+{
+  "probe": "UIKit/UITraitCollection/resolved_color_argument_over_current",
+  "records": [
+    {
+      "key": "light",
+      "kind": "color",
+      "value": [1.0, 0.0, 1.0, 1.0]
+    },
+    {
+      "key": "dark",
+      "kind": "color",
+      "value": [0.0, 1.0, 0.0, 1.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8b7e21cc4959dbfc4301b3d68348cf77fe65ddab849e6ad7756e060d2da65ad6"
+}

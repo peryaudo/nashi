@@ -1,0 +1,13 @@
+{
+  "probe": "UIKit/UITraitCollection/compile_UITraitCollection_custom_inits",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "6a4f95077eee3355b61b5346b6c1987225c2b27c1b5d0f20ce6a5a83170e29ff"
+}

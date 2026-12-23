@@ -1,0 +1,28 @@
+{
+  "probe": "UIKit/UITraitCollection/color_difference_unspecified_style",
+  "records": [
+    {
+      "key": "emptyLight",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "emptyDark",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "lightEmpty",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "emptyUnspecified",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "bfb83f67be943ff935759067024434864e031f57ce71836403dc8361037e6743"
+}

@@ -1,0 +1,61 @@
+{
+  "probe": "UIKit/UITraitCollection/merge_empty_and_single_element",
+  "records": [
+    {
+      "key": "empty",
+      "kind": "value",
+      "value": {
+        "appearance": -1,
+        "category": "_UICTContentSizeCategoryUnspecified",
+        "contrast": -1,
+        "direction": -1,
+        "forceTouch": 0,
+        "gamut": -1,
+        "horizontal": 0,
+        "idiom": -1,
+        "level": -1,
+        "scale": 0.0,
+        "style": 0,
+        "vertical": 0,
+        "weight": -1
+      }
+    },
+    {
+      "key": "emptyEqualsInit",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "single",
+      "kind": "value",
+      "value": {
+        "appearance": -1,
+        "category": "_UICTContentSizeCategoryUnspecified",
+        "contrast": -1,
+        "direction": -1,
+        "forceTouch": 0,
+        "gamut": -1,
+        "horizontal": 0,
+        "idiom": -1,
+        "level": -1,
+        "scale": 0.0,
+        "style": 1,
+        "vertical": 0,
+        "weight": -1
+      }
+    },
+    {
+      "key": "singleEquals",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "singleIdentical",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e297ff3a6c870580b834341adfb5348cf47b449fa15d8ef81bd25ee4f86dd1f2"
+}

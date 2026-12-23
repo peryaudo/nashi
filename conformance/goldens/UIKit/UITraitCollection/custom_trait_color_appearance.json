@@ -1,0 +1,33 @@
+{
+  "probe": "UIKit/UITraitCollection/custom_trait_color_appearance",
+  "records": [
+    {
+      "key": "affecting",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "affectingFromEmpty",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "quiet",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "resolvedSet",
+      "kind": "color",
+      "value": [1.0, 1.0, 0.0, 1.0]
+    },
+    {
+      "key": "resolvedEmpty",
+      "kind": "color",
+      "value": [0.0, 1.0, 1.0, 1.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7af924fc49494b80cfed30ac3986eba35cf03531f5de8ec96028a53fca29b16b"
+}

@@ -1,0 +1,28 @@
+{
+  "probe": "UIKit/UITraitCollection/dynamic_color_components_follow_current",
+  "records": [
+    {
+      "key": "dark.components",
+      "kind": "color",
+      "value": [0.25, 0.5, 0.75, 1.0]
+    },
+    {
+      "key": "dark.cgColor",
+      "kind": "color",
+      "value": [0.25, 0.5, 0.75, 1.0]
+    },
+    {
+      "key": "light.components",
+      "kind": "color",
+      "value": [0.75, 0.5, 0.25, 1.0]
+    },
+    {
+      "key": "light.cgColor",
+      "kind": "color",
+      "value": [0.75, 0.5, 0.25, 1.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "939d53bd90f70cb243280bcf58a2ad4e6b2772a5a4d0089b776cabf97a7af216"
+}

@@ -1,0 +1,27 @@
+{
+  "probe": "UIKit/UITraitCollection/single_style_dark",
+  "records": [
+    {
+      "key": "traits",
+      "kind": "value",
+      "value": {
+        "appearance": -1,
+        "category": "_UICTContentSizeCategoryUnspecified",
+        "contrast": -1,
+        "direction": -1,
+        "forceTouch": 0,
+        "gamut": -1,
+        "horizontal": 0,
+        "idiom": -1,
+        "level": -1,
+        "scale": 0.0,
+        "style": 2,
+        "vertical": 0,
+        "weight": -1
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "fb06965b8fb4630e45eea5e449434b338430dd83ea1338a8db6b77ca42a1a460"
+}

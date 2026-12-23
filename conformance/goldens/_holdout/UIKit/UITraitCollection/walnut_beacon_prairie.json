@@ -1,0 +1,27 @@
+{
+  "probe": "UIKit/UITraitCollection/walnut_beacon_prairie",
+  "records": [
+    {
+      "key": "merged",
+      "kind": "value",
+      "value": {
+        "appearance": -1,
+        "category": "_UICTContentSizeCategoryUnspecified",
+        "contrast": -1,
+        "direction": -1,
+        "forceTouch": 0,
+        "gamut": -1,
+        "horizontal": 1,
+        "idiom": 1,
+        "level": -1,
+        "scale": 0.0,
+        "style": 1,
+        "vertical": 0,
+        "weight": -1
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "05a05460c7f2dbcce323185065a0315c52548ab4d13478ce0fad8aa2d787c597"
+}

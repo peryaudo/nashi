@@ -1,0 +1,65 @@
+{
+  "probe": "UIKit/UITraitCollection/single_contrast_level_weight",
+  "records": [
+    {
+      "key": "contrast",
+      "kind": "value",
+      "value": {
+        "appearance": -1,
+        "category": "_UICTContentSizeCategoryUnspecified",
+        "contrast": 1,
+        "direction": -1,
+        "forceTouch": 0,
+        "gamut": -1,
+        "horizontal": 0,
+        "idiom": -1,
+        "level": -1,
+        "scale": 0.0,
+        "style": 0,
+        "vertical": 0,
+        "weight": -1
+      }
+    },
+    {
+      "key": "level",
+      "kind": "value",
+      "value": {
+        "appearance": -1,
+        "category": "_UICTContentSizeCategoryUnspecified",
+        "contrast": -1,
+        "direction": -1,
+        "forceTouch": 0,
+        "gamut": -1,
+        "horizontal": 0,
+        "idiom": -1,
+        "level": 1,
+        "scale": 0.0,
+        "style": 0,
+        "vertical": 0,
+        "weight": -1
+      }
+    },
+    {
+      "key": "weight",
+      "kind": "value",
+      "value": {
+        "appearance": -1,
+        "category": "_UICTContentSizeCategoryUnspecified",
+        "contrast": -1,
+        "direction": -1,
+        "forceTouch": 0,
+        "gamut": -1,
+        "horizontal": 0,
+        "idiom": -1,
+        "level": -1,
+        "scale": 0.0,
+        "style": 0,
+        "vertical": 0,
+        "weight": 1
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "0c52e1d41f454c2a673cc0c29fe2a1e4ca1435b44cd6a27ced2e6b0e9d57c60d"
+}

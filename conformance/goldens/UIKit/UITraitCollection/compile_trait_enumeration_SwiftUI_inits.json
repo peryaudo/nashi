@@ -1,0 +1,13 @@
+{
+  "probe": "UIKit/UITraitCollection/compile_trait_enumeration_SwiftUI_inits",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "3b65f0f1185cf6ba0ab8faf13f37ee9d3316fcc61df0217e5b1e964bbc4bf2ba"
+}

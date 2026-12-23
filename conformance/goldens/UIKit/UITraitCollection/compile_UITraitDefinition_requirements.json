@@ -1,0 +1,13 @@
+{
+  "probe": "UIKit/UITraitCollection/compile_UITraitDefinition_requirements",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b470f19263a39e2ea4e040a36eed4058f92f2ab94eedb432862175238991cb65"
+}

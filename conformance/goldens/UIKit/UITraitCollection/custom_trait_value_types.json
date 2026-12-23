@@ -1,0 +1,68 @@
+{
+  "probe": "UIKit/UITraitCollection/custom_trait_value_types",
+  "records": [
+    {
+      "key": "PlainTrait",
+      "kind": "value",
+      "value": ["plain", "x", "x"]
+    },
+    {
+      "key": "BoolTrait",
+      "kind": "value",
+      "value": [false, true, true]
+    },
+    {
+      "key": "IntTrait",
+      "kind": "value",
+      "value": [3, 7, 7]
+    },
+    {
+      "key": "DoubleTrait",
+      "kind": "value",
+      "value": [0.5, 2.25, 2.25]
+    },
+    {
+      "key": "FloatTrait",
+      "kind": "value",
+      "value": [1.5, 2.75, 2.75]
+    },
+    {
+      "key": "OptionalIntTrait",
+      "kind": "value",
+      "value": [null, 4, 4]
+    },
+    {
+      "key": "OptionalDoubleTrait",
+      "kind": "value",
+      "value": [null, 4.5, 4.5]
+    },
+    {
+      "key": "OptionalFloatTrait",
+      "kind": "value",
+      "value": [null, 5.5, 5.5]
+    },
+    {
+      "key": "IntRawTrait",
+      "kind": "value",
+      "value": [1, 2, 2]
+    },
+    {
+      "key": "DoubleRawTrait",
+      "kind": "value",
+      "value": [1.0, 2.0, 2.0]
+    },
+    {
+      "key": "FloatRawTrait",
+      "kind": "value",
+      "value": [1.0, 2.0, 2.0]
+    },
+    {
+      "key": "TextRawTrait",
+      "kind": "value",
+      "value": ["first", "second", "second"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d370b2b4583920bee8c9337ae3fbae7d75ca125e156ff39e9d4c197f16d6abf0"
+}

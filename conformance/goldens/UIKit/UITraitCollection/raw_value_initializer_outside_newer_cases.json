@@ -1,0 +1,58 @@
+{
+  "probe": "UIKit/UITraitCollection/raw_value_initializer_outside_newer_cases",
+  "records": [
+    {
+      "key": "UINSToolbarItemPresentationSize",
+      "kind": "value",
+      "value": [-2, -1, 7, 100]
+    },
+    {
+      "key": "UINSToolbarItemPresentationSize.isNil",
+      "kind": "value",
+      "value": [false, false, false, false]
+    },
+    {
+      "key": "UIHDRHeadroomUsageLimit",
+      "kind": "value",
+      "value": [-2, -1, 7, 100]
+    },
+    {
+      "key": "UIHDRHeadroomUsageLimit.isNil",
+      "kind": "value",
+      "value": [false, false, false, false]
+    },
+    {
+      "key": "UIForceTouchCapability",
+      "kind": "value",
+      "value": [-2, -1, 7, 100]
+    },
+    {
+      "key": "UIForceTouchCapability.isNil",
+      "kind": "value",
+      "value": [false, false, false, false]
+    },
+    {
+      "key": "UIListEnvironment",
+      "kind": "value",
+      "value": [-2, -1, 7, 100]
+    },
+    {
+      "key": "UIListEnvironment.isNil",
+      "kind": "value",
+      "value": [false, false, false, false]
+    },
+    {
+      "key": "UISceneCaptureState",
+      "kind": "value",
+      "value": [-2, -1, 7, 100]
+    },
+    {
+      "key": "UISceneCaptureState.isNil",
+      "kind": "value",
+      "value": [false, false, false, false]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "bb74659f244bc5494acc24d943d392cc5bb017cc3e15686d8d77a89a5be3ca37"
+}

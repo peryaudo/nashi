@@ -1,0 +1,18 @@
+{
+  "probe": "UIKit/UITraitCollection/perform_current_set_inside",
+  "records": [
+    {
+      "key": "inside",
+      "kind": "value",
+      "value": [2.0, 3.0]
+    },
+    {
+      "key": "after",
+      "kind": "value",
+      "value": 1.0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "5e6d93f4c5e89098c477048af5cc7692ed2a2f3d59d9171d7660bff5cc422df7"
+}

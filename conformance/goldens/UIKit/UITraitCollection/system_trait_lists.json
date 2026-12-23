@@ -1,0 +1,23 @@
+{
+  "probe": "UIKit/UITraitCollection/system_trait_lists",
+  "records": [
+    {
+      "key": "color",
+      "kind": "value",
+      "value": ["UserInterfaceIdiom", "UserInterfaceStyle", "DisplayGamut", "AccessibilityContrast", "UserInterfaceLevel", "Vibrancy", "UserInterfaceRenderingMode", "SelectionIsKey"]
+    },
+    {
+      "key": "colorIdentifiers",
+      "kind": "value",
+      "value": ["UITraitUserInterfaceIdiom", "UITraitUserInterfaceStyle", "UITraitDisplayGamut", "UITraitAccessibilityContrast", "UITraitUserInterfaceLevel", "UITraitVibrancy", "UITraitUserInterfaceRenderingMode", "UITraitSelectionIsKey"]
+    },
+    {
+      "key": "image",
+      "kind": "value",
+      "value": ["UserInterfaceIdiom", "UserInterfaceStyle", "LayoutDirection", "DisplayScale", "HorizontalSizeClass", "VerticalSizeClass", "PreferredContentSizeCategory", "DisplayGamut", "AccessibilityContrast", "LegibilityWeight", "ArtworkSubtype"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "260c18f241e4a60a87840a06468e4ec47f7eb59891c4149a5566837ca700eb04"
+}

@@ -1,0 +1,28 @@
+{
+  "probe": "UIKit/UITraitCollection/current_is_per_thread",
+  "records": [
+    {
+      "key": "finished",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "otherBeforeSet",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "otherAfterSet",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "here",
+      "kind": "value",
+      "value": 1
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "4687e53e6e87624839b0dca64ea8be537b1e640fbfdb39cefccdf3f5a671f4b7"
+}

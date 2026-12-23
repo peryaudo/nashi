@@ -1,0 +1,27 @@
+{
+  "probe": "UIKit/UITraitCollection/merge_distinct_traits",
+  "records": [
+    {
+      "key": "merged",
+      "kind": "value",
+      "value": {
+        "appearance": -1,
+        "category": "UICTContentSizeCategoryXXL",
+        "contrast": -1,
+        "direction": -1,
+        "forceTouch": 0,
+        "gamut": -1,
+        "horizontal": 1,
+        "idiom": 0,
+        "level": -1,
+        "scale": 0.0,
+        "style": 2,
+        "vertical": 2,
+        "weight": -1
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d48b78e8065a95e0f7c6d61d4c3c33d7d31b013a6c004a84c1c62b56693dddce"
+}

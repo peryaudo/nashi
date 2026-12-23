@@ -1,0 +1,27 @@
+{
+  "probe": "UIKit/UITraitCollection/mutations_set_several_traits",
+  "records": [
+    {
+      "key": "made",
+      "kind": "value",
+      "value": {
+        "appearance": 1,
+        "category": "UICTContentSizeCategoryXL",
+        "contrast": 1,
+        "direction": 1,
+        "forceTouch": 1,
+        "gamut": 0,
+        "horizontal": 2,
+        "idiom": 0,
+        "level": 0,
+        "scale": 2.0,
+        "style": 2,
+        "vertical": 1,
+        "weight": 1
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "4a079d53edee5971fa43cb2059b346c5771ed6f63d2f2e85d85a52a1ef974cc8"
+}

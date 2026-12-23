@@ -1,0 +1,18 @@
+{
+  "probe": "UIKit/UITraitCollection/equality_extra_trait",
+  "records": [
+    {
+      "key": "extra",
+      "kind": "value",
+      "value": [false, false, true, false, false, false]
+    },
+    {
+      "key": "notAnObject",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e38e87433e1343570b347bfb51fcba28d822192d3fcfdf47d7766dcb0cd7664d"
+}

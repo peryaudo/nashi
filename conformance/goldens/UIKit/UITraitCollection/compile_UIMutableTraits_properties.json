@@ -1,0 +1,13 @@
+{
+  "probe": "UIKit/UITraitCollection/compile_UIMutableTraits_properties",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "0097dcdcef9b0cf7c78393d2e4cfe44b6e6ffb1a831f1f66de2a4476ed665665"
+}

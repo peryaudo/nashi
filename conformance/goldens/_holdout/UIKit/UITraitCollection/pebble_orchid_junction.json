@@ -1,0 +1,35 @@
+{
+  "probe": "UIKit/UITraitCollection/pebble_orchid_junction",
+  "records": [
+    {
+      "key": "callout",
+      "kind": "value",
+      "value": {
+        "lineHeight": 15.513672,
+        "name": ".SFUI-Regular",
+        "pointSize": 13.0
+      }
+    },
+    {
+      "key": "subheadline",
+      "kind": "value",
+      "value": {
+        "lineHeight": 22.673828,
+        "name": ".SFUI-Semibold",
+        "pointSize": 19.0
+      }
+    },
+    {
+      "key": "caption",
+      "kind": "value",
+      "value": {
+        "lineHeight": 13.126953,
+        "name": ".SFUI-Regular",
+        "pointSize": 11.0
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e33434724621e6685a6b0315e523ae5a0a51c001a5165327d537eb011f0e4343"
+}

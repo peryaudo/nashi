@@ -1,0 +1,13 @@
+{
+  "probe": "UIKit/UITraitCollection/perform_nesting_restores",
+  "records": [
+    {
+      "key": "steps",
+      "kind": "value",
+      "value": [1, 2, 1, 2, 1]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "320690cbf8b6d2acf45d1101f22e5317df213658ce7a65109f19f9991daa9b4d"
+}

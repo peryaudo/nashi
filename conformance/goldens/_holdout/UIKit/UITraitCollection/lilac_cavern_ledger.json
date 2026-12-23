@@ -1,0 +1,56 @@
+{
+  "probe": "UIKit/UITraitCollection/lilac_cavern_ledger",
+  "records": [
+    {
+      "key": "first",
+      "kind": "value",
+      "value": {
+        "appearance": 1,
+        "category": "UICTContentSizeCategoryL",
+        "contrast": 0,
+        "direction": 0,
+        "forceTouch": 1,
+        "gamut": 1,
+        "horizontal": 1,
+        "idiom": 0,
+        "level": 0,
+        "scale": 3.0,
+        "style": 1,
+        "vertical": 2,
+        "weight": 0
+      }
+    },
+    {
+      "key": "set",
+      "kind": "value",
+      "value": {
+        "appearance": -1,
+        "category": "UICTContentSizeCategoryL",
+        "contrast": 0,
+        "direction": 0,
+        "forceTouch": 0,
+        "gamut": 1,
+        "horizontal": 0,
+        "idiom": 1,
+        "level": 0,
+        "scale": 3.0,
+        "style": 2,
+        "vertical": 0,
+        "weight": 0
+      }
+    },
+    {
+      "key": "identity",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "restored",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8d25e59da5e1246df1ec8a41f91cbdc6111431ca6d0c5b83ed0e26118180ad93"
+}

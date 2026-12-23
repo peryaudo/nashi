@@ -1,0 +1,65 @@
+{
+  "probe": "UIKit/UITraitCollection/single_display_scale_values",
+  "records": [
+    {
+      "key": "zero",
+      "kind": "value",
+      "value": {
+        "appearance": -1,
+        "category": "_UICTContentSizeCategoryUnspecified",
+        "contrast": -1,
+        "direction": -1,
+        "forceTouch": 0,
+        "gamut": -1,
+        "horizontal": 0,
+        "idiom": -1,
+        "level": -1,
+        "scale": 0.0,
+        "style": 0,
+        "vertical": 0,
+        "weight": -1
+      }
+    },
+    {
+      "key": "fraction",
+      "kind": "value",
+      "value": {
+        "appearance": -1,
+        "category": "_UICTContentSizeCategoryUnspecified",
+        "contrast": -1,
+        "direction": -1,
+        "forceTouch": 0,
+        "gamut": -1,
+        "horizontal": 0,
+        "idiom": -1,
+        "level": -1,
+        "scale": 1.5,
+        "style": 0,
+        "vertical": 0,
+        "weight": -1
+      }
+    },
+    {
+      "key": "negative",
+      "kind": "value",
+      "value": {
+        "appearance": -1,
+        "category": "_UICTContentSizeCategoryUnspecified",
+        "contrast": -1,
+        "direction": -1,
+        "forceTouch": 0,
+        "gamut": -1,
+        "horizontal": 0,
+        "idiom": -1,
+        "level": -1,
+        "scale": -2.0,
+        "style": 0,
+        "vertical": 0,
+        "weight": -1
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c1454be6737a299e13f314e3dc3b384fd002be130091ca4659904e76313df694"
+}

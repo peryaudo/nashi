@@ -1,0 +1,27 @@
+{
+  "probe": "UIKit/UITraitCollection/single_vertical_regular",
+  "records": [
+    {
+      "key": "traits",
+      "kind": "value",
+      "value": {
+        "appearance": -1,
+        "category": "_UICTContentSizeCategoryUnspecified",
+        "contrast": -1,
+        "direction": -1,
+        "forceTouch": 0,
+        "gamut": -1,
+        "horizontal": 0,
+        "idiom": -1,
+        "level": -1,
+        "scale": 0.0,
+        "style": 0,
+        "vertical": 2,
+        "weight": -1
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "be3800b01c0d2a2af38bf542c96f0b57aa5d0abd76214a769d4574adf2888ee3"
+}

@@ -1,0 +1,21 @@
+{
+  "probe": "UIKit/UITraitCollection/mutations_newer_traits",
+  "records": [
+    {
+      "key": "made",
+      "kind": "value",
+      "value": {
+        "capture": 0,
+        "headroom": -1,
+        "language": "th",
+        "list": 5,
+        "natural": true,
+        "range": 3,
+        "toolbar": 3
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "cf52aa37da737f6a806fffe2f053193d6af059e0ee0a7724a45baf755aa4fa00"
+}

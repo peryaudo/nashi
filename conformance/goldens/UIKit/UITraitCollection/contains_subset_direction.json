@@ -1,0 +1,23 @@
+{
+  "probe": "UIKit/UITraitCollection/contains_subset_direction",
+  "records": [
+    {
+      "key": "bothContainsStyle",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "styleContainsBoth",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "self",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "dea9b4daa7fefce93f53af56f335e3400b50b8386231b1dcf39f4e74c76755ec"
+}

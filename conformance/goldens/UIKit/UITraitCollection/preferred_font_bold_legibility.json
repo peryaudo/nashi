@@ -1,0 +1,35 @@
+{
+  "probe": "UIKit/UITraitCollection/preferred_font_bold_legibility",
+  "records": [
+    {
+      "key": "body",
+      "kind": "value",
+      "value": {
+        "lineHeight": 20.287109,
+        "name": ".SFUI-Semibold",
+        "pointSize": 17.0
+      }
+    },
+    {
+      "key": "headline",
+      "kind": "value",
+      "value": {
+        "lineHeight": 20.287109,
+        "name": ".SFUI-Heavy",
+        "pointSize": 17.0
+      }
+    },
+    {
+      "key": "title1",
+      "kind": "value",
+      "value": {
+        "lineHeight": 33.414063,
+        "name": ".SFUI-Semibold",
+        "pointSize": 28.0
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "cea3cf3543b524f2e630f06b238a84fc8592698c8fd5f9e8887a42d5fec69144"
+}

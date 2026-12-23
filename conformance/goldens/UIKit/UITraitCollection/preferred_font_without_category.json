@@ -1,0 +1,44 @@
+{
+  "probe": "UIKit/UITraitCollection/preferred_font_without_category",
+  "records": [
+    {
+      "key": "nil",
+      "kind": "value",
+      "value": {
+        "lineHeight": 20.287109,
+        "name": ".SFUI-Regular",
+        "pointSize": 17.0
+      }
+    },
+    {
+      "key": "empty",
+      "kind": "value",
+      "value": {
+        "lineHeight": 20.287109,
+        "name": ".SFUI-Regular",
+        "pointSize": 17.0
+      }
+    },
+    {
+      "key": "otherTrait",
+      "kind": "value",
+      "value": {
+        "lineHeight": 20.287109,
+        "name": ".SFUI-Regular",
+        "pointSize": 17.0
+      }
+    },
+    {
+      "key": "noArgument",
+      "kind": "value",
+      "value": {
+        "lineHeight": 20.287109,
+        "name": ".SFUI-Regular",
+        "pointSize": 17.0
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ef17fd7bac90d44c5bd161003fd2e4561bf21bf74809fd29ea5c9f84b33c967e"
+}

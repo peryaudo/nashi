@@ -1,0 +1,27 @@
+{
+  "probe": "UIKit/UITraitCollection/single_horizontal_compact",
+  "records": [
+    {
+      "key": "traits",
+      "kind": "value",
+      "value": {
+        "appearance": -1,
+        "category": "_UICTContentSizeCategoryUnspecified",
+        "contrast": -1,
+        "direction": -1,
+        "forceTouch": 0,
+        "gamut": -1,
+        "horizontal": 1,
+        "idiom": -1,
+        "level": -1,
+        "scale": 0.0,
+        "style": 0,
+        "vertical": 0,
+        "weight": -1
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "59226f9eebaedbd8ac388c78ae12f12e52b942e7f77e8bd73c04770894be6f88"
+}

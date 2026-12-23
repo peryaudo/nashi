@@ -1,0 +1,46 @@
+{
+  "probe": "UIKit/UITraitCollection/merge_later_element_wins",
+  "records": [
+    {
+      "key": "darkThenLight",
+      "kind": "value",
+      "value": {
+        "appearance": -1,
+        "category": "_UICTContentSizeCategoryUnspecified",
+        "contrast": -1,
+        "direction": -1,
+        "forceTouch": 0,
+        "gamut": -1,
+        "horizontal": 0,
+        "idiom": -1,
+        "level": -1,
+        "scale": 0.0,
+        "style": 1,
+        "vertical": 0,
+        "weight": -1
+      }
+    },
+    {
+      "key": "lightThenDark",
+      "kind": "value",
+      "value": {
+        "appearance": -1,
+        "category": "_UICTContentSizeCategoryUnspecified",
+        "contrast": -1,
+        "direction": -1,
+        "forceTouch": 0,
+        "gamut": -1,
+        "horizontal": 0,
+        "idiom": -1,
+        "level": -1,
+        "scale": 0.0,
+        "style": 2,
+        "vertical": 0,
+        "weight": -1
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e6a97cf6a0ed4e7181672559c5513733b815700e53dee4f45cbfbb45a6fb457c"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "UIKit/UITraitCollection/compile_UIMutableTraits_subscripts",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "df5a17249c3e0a113be55cc6e4a6bac1594ff98f994578f98add78eb29150dcf"
+}

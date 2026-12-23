@@ -1,0 +1,28 @@
+{
+  "probe": "UIKit/UITraitCollection/changed_traits_names_and_order",
+  "records": [
+    {
+      "key": "forward",
+      "kind": "value",
+      "value": ["UserInterfaceStyle", "HorizontalSizeClass", "PreferredContentSizeCategory"]
+    },
+    {
+      "key": "backward",
+      "kind": "value",
+      "value": ["UserInterfaceStyle", "HorizontalSizeClass", "PreferredContentSizeCategory"]
+    },
+    {
+      "key": "same",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "nil",
+      "kind": "value",
+      "value": ["UserInterfaceStyle", "DisplayScale", "HorizontalSizeClass", "PreferredContentSizeCategory"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "24a06948f3a22a44899a65a8b9690128a80be69e07e15c9e95eff5e4c052331d"
+}

@@ -1,0 +1,38 @@
+{
+  "probe": "UIKit/UITraitCollection/description_and_copy",
+  "records": [
+    {
+      "key": "namesClass",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "mentionsDark",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "mentionsStyle",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "emptyMentionsStyle",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "copyIdentical",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "copyEqual",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "faa7c917d2285ac90f87f544e62e16f63875c25a0167be8c3d11217930d4a9e1"
+}

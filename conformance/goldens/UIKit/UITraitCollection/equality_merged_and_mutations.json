@@ -1,0 +1,18 @@
+{
+  "probe": "UIKit/UITraitCollection/equality_merged_and_mutations",
+  "records": [
+    {
+      "key": "mergedAndMade",
+      "kind": "value",
+      "value": [true, true, false, true, false, true]
+    },
+    {
+      "key": "setCount",
+      "kind": "value",
+      "value": 1
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "0a0d738ee00fffc47ffb0cb1de428258d86d2c0db78a183c28540a8549aa8de6"
+}

@@ -1,0 +1,28 @@
+{
+  "probe": "UIKit/UITraitCollection/hollow_saffron_viaduct",
+  "records": [
+    {
+      "key": "empty",
+      "kind": "color",
+      "value": [0.0, 0.5, 0.5, 1.0]
+    },
+    {
+      "key": "dark",
+      "kind": "color",
+      "value": [0.0, 0.5, 0.5, 1.0]
+    },
+    {
+      "key": "grouped",
+      "kind": "color",
+      "value": [0.172549, 0.172549, 0.180392, 1.0]
+    },
+    {
+      "key": "separator",
+      "kind": "color",
+      "value": [0.235294, 0.235294, 0.262745, 0.12]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ff6d681de8d1c8d11ca620247225bc1227314cb41084d338e7365adb2535748d"
+}

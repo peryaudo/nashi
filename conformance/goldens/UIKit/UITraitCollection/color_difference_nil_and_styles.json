@@ -1,0 +1,43 @@
+{
+  "probe": "UIKit/UITraitCollection/color_difference_nil_and_styles",
+  "records": [
+    {
+      "key": "nil",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "darkNil",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "emptyNil",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "lightDark",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "darkLight",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "lightLight",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "self",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "cb105876d8feecd936b31d3210db2cd21c915f7d6e584c763d195db20eea664b"
+}

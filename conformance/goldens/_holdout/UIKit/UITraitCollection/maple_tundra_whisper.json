@@ -1,0 +1,46 @@
+{
+  "probe": "UIKit/UITraitCollection/maple_tundra_whisper",
+  "records": [
+    {
+      "key": "inside",
+      "kind": "value",
+      "value": {
+        "appearance": -1,
+        "category": "UICTContentSizeCategoryL",
+        "contrast": 0,
+        "direction": 0,
+        "forceTouch": 0,
+        "gamut": 1,
+        "horizontal": 0,
+        "idiom": 0,
+        "level": 0,
+        "scale": 3.0,
+        "style": 1,
+        "vertical": 1,
+        "weight": 0
+      }
+    },
+    {
+      "key": "after",
+      "kind": "value",
+      "value": {
+        "appearance": -1,
+        "category": "UICTContentSizeCategoryS",
+        "contrast": 0,
+        "direction": 0,
+        "forceTouch": 0,
+        "gamut": 1,
+        "horizontal": 2,
+        "idiom": 0,
+        "level": 0,
+        "scale": 3.0,
+        "style": 1,
+        "vertical": 0,
+        "weight": 0
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "4dce4f63c614e0eb7554921b8df5e5e7db4cd106f596f3cce7e76394a485610c"
+}

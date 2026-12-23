@@ -1,0 +1,26 @@
+{
+  "probe": "UIKit/UITraitCollection/ochre_pinnacle_drifter",
+  "records": [
+    {
+      "key": "subheadline",
+      "kind": "value",
+      "value": {
+        "lineHeight": 17.900391,
+        "name": ".SFUI-Regular",
+        "pointSize": 15.0
+      }
+    },
+    {
+      "key": "title3",
+      "kind": "value",
+      "value": {
+        "lineHeight": 23.867188,
+        "name": ".SFUI-Regular",
+        "pointSize": 20.0
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a0ce1329c70078c2c69f64c6a438684dd298c397b692878607d3b59e4ec5bd43"
+}

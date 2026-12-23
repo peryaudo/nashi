@@ -1,0 +1,42 @@
+{
+  "probe": "UIKit/UITraitCollection/quartz_bramble_station",
+  "records": [
+    {
+      "key": "equal",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "traits",
+      "kind": "value",
+      "value": {
+        "appearance": -1,
+        "category": "_UICTContentSizeCategoryUnspecified",
+        "contrast": -1,
+        "direction": -1,
+        "forceTouch": 0,
+        "gamut": -1,
+        "horizontal": 0,
+        "idiom": -1,
+        "level": -1,
+        "scale": 0.0,
+        "style": 0,
+        "vertical": 0,
+        "weight": -1
+      }
+    },
+    {
+      "key": "containsUnspecified",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "containsSize",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7c33da26bc7556daa3594cd2e7d924840639a163e38a857bd78e9a4ac4e5d987"
+}

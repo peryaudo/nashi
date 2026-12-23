@@ -1,0 +1,48 @@
+{
+  "probe": "UIKit/UITraitCollection/tangerine_fjord_almanac",
+  "records": [
+    {
+      "key": "seen",
+      "kind": "value",
+      "value": ["none"]
+    },
+    {
+      "key": "read",
+      "kind": "value",
+      "value": "keen"
+    },
+    {
+      "key": "replaced",
+      "kind": "value",
+      "value": "calm"
+    },
+    {
+      "key": "original",
+      "kind": "value",
+      "value": "keen"
+    },
+    {
+      "key": "empty",
+      "kind": "value",
+      "value": "none"
+    },
+    {
+      "key": "name",
+      "kind": "value",
+      "value": "Mood"
+    },
+    {
+      "key": "affects",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "equalEmpty",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "be7f585db51359cfccb22b6d8fd329a63694cfd2681d708094e8b289ad619a45"
+}

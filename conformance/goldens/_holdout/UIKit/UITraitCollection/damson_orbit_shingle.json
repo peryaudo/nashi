@@ -1,0 +1,33 @@
+{
+  "probe": "UIKit/UITraitCollection/damson_orbit_shingle",
+  "records": [
+    {
+      "key": "read",
+      "kind": "value",
+      "value": 20
+    },
+    {
+      "key": "empty",
+      "kind": "value",
+      "value": 10
+    },
+    {
+      "key": "replaced",
+      "kind": "value",
+      "value": 10
+    },
+    {
+      "key": "equalDefault",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "differs",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7c3561e95fd224372285408104651c7cd25bc9876944a86fe1e74a88f8895c99"
+}

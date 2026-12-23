@@ -1,0 +1,27 @@
+{
+  "probe": "UIKit/UITraitCollection/empty_collection_traits",
+  "records": [
+    {
+      "key": "empty",
+      "kind": "value",
+      "value": {
+        "appearance": -1,
+        "category": "_UICTContentSizeCategoryUnspecified",
+        "contrast": -1,
+        "direction": -1,
+        "forceTouch": 0,
+        "gamut": -1,
+        "horizontal": 0,
+        "idiom": -1,
+        "level": -1,
+        "scale": 0.0,
+        "style": 0,
+        "vertical": 0,
+        "weight": -1
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "4b6bbdecdfa33e740d36a42fb4a7da412e997a70c0a04438a4bc07163c77162c"
+}

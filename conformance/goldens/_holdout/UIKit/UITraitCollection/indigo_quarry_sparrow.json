@@ -1,0 +1,28 @@
+{
+  "probe": "UIKit/UITraitCollection/indigo_quarry_sparrow",
+  "records": [
+    {
+      "key": "contrastAdded",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "categoryAdded",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "nil",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "empty",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "43317c9aa3f480e9f9dac10477607805b4502bcf225766b850b6e17d9300b7ff"
+}

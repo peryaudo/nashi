@@ -1,0 +1,28 @@
+{
+  "probe": "UIKit/UITraitCollection/frosted_lantern_estuary",
+  "records": [
+    {
+      "key": "same",
+      "kind": "value",
+      "value": [true, true, false]
+    },
+    {
+      "key": "fewer",
+      "kind": "value",
+      "value": [false, false]
+    },
+    {
+      "key": "contains",
+      "kind": "value",
+      "value": [true, false, true]
+    },
+    {
+      "key": "unspecified",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "62fa5eda2d08bf573c043d45cb87247b9f6dc463e434aa008ee769b77beaeec9"
+}

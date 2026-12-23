@@ -1,0 +1,18 @@
+{
+  "probe": "UIKit/UITraitCollection/cinder_willow_parapet",
+  "records": [
+    {
+      "key": "values",
+      "kind": "value",
+      "value": [1, 5, 1, -1]
+    },
+    {
+      "key": "missing",
+      "kind": "value",
+      "value": [false, false, false, false, false]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "bfec92b778745338b2cf0ab85c37adbeef84fb485bf2cac23e899dc9557173cf"
+}

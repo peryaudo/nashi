@@ -1,0 +1,28 @@
+{
+  "probe": "UIKit/UITraitCollection/equality_same_initializer",
+  "records": [
+    {
+      "key": "style",
+      "kind": "value",
+      "value": [true, true, false, true, true, true]
+    },
+    {
+      "key": "scale",
+      "kind": "value",
+      "value": [true, true, false, true, true, true]
+    },
+    {
+      "key": "different",
+      "kind": "value",
+      "value": [false, false, true, false, false, false]
+    },
+    {
+      "key": "empty",
+      "kind": "value",
+      "value": [true, true, false, true, true, true]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "49a5242fdfa55dde0910b9d9721ecaac329edd9a2bb9b34490b21299cc466fc4"
+}

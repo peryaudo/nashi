@@ -1,0 +1,13 @@
+{
+  "probe": "UIKit/UITraitCollection/compile_newer_trait_enumeration_members",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "56cfb42b960b7ebcc7c5ef61118bf068d17ff7b90fd03938fa5f9a247cc7c5fa"
+}

@@ -1,0 +1,26 @@
+{
+  "probe": "UIKit/UITraitCollection/preferred_font_category_from_merge_and_mutations",
+  "records": [
+    {
+      "key": "merged",
+      "kind": "value",
+      "value": {
+        "lineHeight": 25.060547,
+        "name": ".SFUI-Semibold",
+        "pointSize": 21.0
+      }
+    },
+    {
+      "key": "made",
+      "kind": "value",
+      "value": {
+        "lineHeight": 39.380859,
+        "name": ".SFUI-Regular",
+        "pointSize": 33.0
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "0a280402e06a5a25877e7fa92902940ca4d47a45a41729d31ee11a3b850155dc"
+}

@@ -1,0 +1,33 @@
+{
+  "probe": "UIKit/UITraitCollection/contains_unspecified_and_differing_values",
+  "records": [
+    {
+      "key": "unspecifiedStyle",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "unspecifiedOtherTrait",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "otherValue",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "absentTrait",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "zeroScale",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "fd73695c4bd84c485af12bf719e58dcd4bdab0bcc216a032519c5532e53de9f3"
+}

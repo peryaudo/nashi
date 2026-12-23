@@ -1,0 +1,99 @@
+{
+  "probe": "UIKit/UITraitCollection/single_newer_traits",
+  "records": [
+    {
+      "key": "list",
+      "kind": "value",
+      "value": {
+        "capture": -1,
+        "headroom": -1,
+        "language": "nil",
+        "list": 4,
+        "natural": true,
+        "range": 0,
+        "toolbar": -1
+      }
+    },
+    {
+      "key": "capture",
+      "kind": "value",
+      "value": {
+        "capture": 1,
+        "headroom": -1,
+        "language": "nil",
+        "list": 0,
+        "natural": true,
+        "range": 0,
+        "toolbar": -1
+      }
+    },
+    {
+      "key": "language",
+      "kind": "value",
+      "value": {
+        "capture": -1,
+        "headroom": -1,
+        "language": "ja",
+        "list": 0,
+        "natural": true,
+        "range": 0,
+        "toolbar": -1
+      }
+    },
+    {
+      "key": "range",
+      "kind": "value",
+      "value": {
+        "capture": -1,
+        "headroom": -1,
+        "language": "nil",
+        "list": 0,
+        "natural": true,
+        "range": 2,
+        "toolbar": -1
+      }
+    },
+    {
+      "key": "natural",
+      "kind": "value",
+      "value": {
+        "capture": -1,
+        "headroom": -1,
+        "language": "nil",
+        "list": 0,
+        "natural": true,
+        "range": 0,
+        "toolbar": -1
+      }
+    },
+    {
+      "key": "toolbar",
+      "kind": "value",
+      "value": {
+        "capture": -1,
+        "headroom": -1,
+        "language": "nil",
+        "list": 0,
+        "natural": true,
+        "range": 0,
+        "toolbar": 1
+      }
+    },
+    {
+      "key": "headroom",
+      "kind": "value",
+      "value": {
+        "capture": -1,
+        "headroom": 0,
+        "language": "nil",
+        "list": 0,
+        "natural": true,
+        "range": 0,
+        "toolbar": -1
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "3671024467146d81a5be72c9fc15b97962947c0c7a7601912f793053e8bed033"
+}

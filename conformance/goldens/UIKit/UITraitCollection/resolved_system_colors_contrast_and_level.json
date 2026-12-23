@@ -1,0 +1,108 @@
+{
+  "probe": "UIKit/UITraitCollection/resolved_system_colors_contrast_and_level",
+  "records": [
+    {
+      "key": "lightNormalBase.background",
+      "kind": "color",
+      "value": [1.0, 1.0, 1.0, 1.0]
+    },
+    {
+      "key": "lightNormalBase.label",
+      "kind": "color",
+      "value": [0.0, 0.0, 0.0, 1.0]
+    },
+    {
+      "key": "lightNormalBase.secondary",
+      "kind": "color",
+      "value": [0.235294, 0.235294, 0.262745, 0.6]
+    },
+    {
+      "key": "lightNormalBase.blue",
+      "kind": "color",
+      "value": [0.0, 0.533333, 1.0, 1.0]
+    },
+    {
+      "key": "lightHighBase.background",
+      "kind": "color",
+      "value": [1.0, 1.0, 1.0, 1.0]
+    },
+    {
+      "key": "lightHighBase.label",
+      "kind": "color",
+      "value": [0.0, 0.0, 0.0, 1.0]
+    },
+    {
+      "key": "lightHighBase.secondary",
+      "kind": "color",
+      "value": [0.235294, 0.235294, 0.262745, 0.8]
+    },
+    {
+      "key": "lightHighBase.blue",
+      "kind": "color",
+      "value": [0.117647, 0.431373, 0.956863, 1.0]
+    },
+    {
+      "key": "darkNormalBase.background",
+      "kind": "color",
+      "value": [0.0, 0.0, 0.0, 1.0]
+    },
+    {
+      "key": "darkNormalBase.label",
+      "kind": "color",
+      "value": [1.0, 1.0, 1.0, 1.0]
+    },
+    {
+      "key": "darkNormalBase.secondary",
+      "kind": "color",
+      "value": [0.921569, 0.921569, 0.960784, 0.6]
+    },
+    {
+      "key": "darkNormalBase.blue",
+      "kind": "color",
+      "value": [0.0, 0.568627, 1.0, 1.0]
+    },
+    {
+      "key": "darkNormalElevated.background",
+      "kind": "color",
+      "value": [0.109804, 0.109804, 0.117647, 1.0]
+    },
+    {
+      "key": "darkNormalElevated.label",
+      "kind": "color",
+      "value": [1.0, 1.0, 1.0, 1.0]
+    },
+    {
+      "key": "darkNormalElevated.secondary",
+      "kind": "color",
+      "value": [0.921569, 0.921569, 0.960784, 0.6]
+    },
+    {
+      "key": "darkNormalElevated.blue",
+      "kind": "color",
+      "value": [0.0, 0.568627, 1.0, 1.0]
+    },
+    {
+      "key": "darkHighElevated.background",
+      "kind": "color",
+      "value": [0.141176, 0.141176, 0.14902, 1.0]
+    },
+    {
+      "key": "darkHighElevated.label",
+      "kind": "color",
+      "value": [1.0, 1.0, 1.0, 1.0]
+    },
+    {
+      "key": "darkHighElevated.secondary",
+      "kind": "color",
+      "value": [0.921569, 0.921569, 0.960784, 0.698039]
+    },
+    {
+      "key": "darkHighElevated.blue",
+      "kind": "color",
+      "value": [0.360784, 0.721569, 1.0, 1.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "6c0d05f33e748dda8a6e4b385758a3d98ce6ea25ac522e4fd1d108b9757c917d"
+}

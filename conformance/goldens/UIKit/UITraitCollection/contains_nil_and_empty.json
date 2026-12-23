@@ -1,0 +1,33 @@
+{
+  "probe": "UIKit/UITraitCollection/contains_nil_and_empty",
+  "records": [
+    {
+      "key": "nil",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "emptyArgument",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "emptyReceiver",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "emptyBoth",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "emptyReceiverNil",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "08e54146a0be8b145aeaed1d4f3a4879fe6b8446fc8dc4bd398c102a7383c6b1"
+}

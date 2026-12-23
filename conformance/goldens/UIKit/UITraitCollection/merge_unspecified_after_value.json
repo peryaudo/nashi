@@ -1,0 +1,27 @@
+{
+  "probe": "UIKit/UITraitCollection/merge_unspecified_after_value",
+  "records": [
+    {
+      "key": "merged",
+      "kind": "value",
+      "value": {
+        "appearance": -1,
+        "category": "UICTContentSizeCategoryS",
+        "contrast": -1,
+        "direction": -1,
+        "forceTouch": 0,
+        "gamut": -1,
+        "horizontal": 2,
+        "idiom": -1,
+        "level": -1,
+        "scale": 3.0,
+        "style": 2,
+        "vertical": 0,
+        "weight": -1
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "504a994b5248fa14435f6ee3a2702c80ff7502490f0ac9547c71ba5bc6221968"
+}

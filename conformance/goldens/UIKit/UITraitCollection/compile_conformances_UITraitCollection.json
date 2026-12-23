@@ -1,0 +1,13 @@
+{
+  "probe": "UIKit/UITraitCollection/compile_conformances_UITraitCollection",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "49978dfe99a3f6c02fe21069074d93216a20cfdb8cc5b56ff72e42351ef34380"
+}

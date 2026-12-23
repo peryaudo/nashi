@@ -1,0 +1,50 @@
+{
+  "probe": "UIKit/UITraitCollection/current_outside_callbacks",
+  "records": [
+    {
+      "key": "traits",
+      "kind": "value",
+      "value": {
+        "appearance": 1,
+        "category": "UICTContentSizeCategoryL",
+        "contrast": 0,
+        "direction": 0,
+        "forceTouch": 1,
+        "gamut": 1,
+        "horizontal": 1,
+        "idiom": 0,
+        "level": 0,
+        "scale": 3.0,
+        "style": 1,
+        "vertical": 2,
+        "weight": 0
+      }
+    },
+    {
+      "key": "newer",
+      "kind": "value",
+      "value": {
+        "capture": 0,
+        "headroom": 0,
+        "language": "nil",
+        "list": 0,
+        "natural": true,
+        "range": 1,
+        "toolbar": -1
+      }
+    },
+    {
+      "key": "sameObject",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "equal",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "946cd10780903518fca10240d2ad527d9b4b35ecf9e85c4fd2d58eb3dc8b9928"
+}

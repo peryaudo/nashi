@@ -1,0 +1,48 @@
+{
+  "probe": "UIKit/UITraitCollection/custom_trait_mutations_merge_and_equality",
+  "records": [
+    {
+      "key": "closure",
+      "kind": "value",
+      "value": [0, 5]
+    },
+    {
+      "key": "merged",
+      "kind": "value",
+      "value": 5
+    },
+    {
+      "key": "mergedWithDefault",
+      "kind": "value",
+      "value": 5
+    },
+    {
+      "key": "equalSame",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "equalOther",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "defaultEqualsEmpty",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "contains",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "changed",
+      "kind": "value",
+      "value": ["Level"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7536599820ffebda4e8009c2bd2e4866aef94901b3ee838fc1fb1a8aaf66c5f5"
+}

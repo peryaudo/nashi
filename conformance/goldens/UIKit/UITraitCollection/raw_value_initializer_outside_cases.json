@@ -1,0 +1,98 @@
+{
+  "probe": "UIKit/UITraitCollection/raw_value_initializer_outside_cases",
+  "records": [
+    {
+      "key": "UIUserInterfaceStyle",
+      "kind": "value",
+      "value": [-2, -1, 7, 100]
+    },
+    {
+      "key": "UIUserInterfaceStyle.isNil",
+      "kind": "value",
+      "value": [false, false, false, false]
+    },
+    {
+      "key": "UIUserInterfaceSizeClass",
+      "kind": "value",
+      "value": [-2, -1, 7, 100]
+    },
+    {
+      "key": "UIUserInterfaceSizeClass.isNil",
+      "kind": "value",
+      "value": [false, false, false, false]
+    },
+    {
+      "key": "UIDisplayGamut",
+      "kind": "value",
+      "value": [-2, -1, 7, 100]
+    },
+    {
+      "key": "UIDisplayGamut.isNil",
+      "kind": "value",
+      "value": [false, false, false, false]
+    },
+    {
+      "key": "UIUserInterfaceIdiom",
+      "kind": "value",
+      "value": [-2, -1, 7, 100]
+    },
+    {
+      "key": "UIUserInterfaceIdiom.isNil",
+      "kind": "value",
+      "value": [false, false, false, false]
+    },
+    {
+      "key": "UIUserInterfaceLevel",
+      "kind": "value",
+      "value": [-2, -1, 7, 100]
+    },
+    {
+      "key": "UIUserInterfaceLevel.isNil",
+      "kind": "value",
+      "value": [false, false, false, false]
+    },
+    {
+      "key": "UITraitEnvironmentLayoutDirection",
+      "kind": "value",
+      "value": [-2, -1, 7, 100]
+    },
+    {
+      "key": "UITraitEnvironmentLayoutDirection.isNil",
+      "kind": "value",
+      "value": [false, false, false, false]
+    },
+    {
+      "key": "UIAccessibilityContrast",
+      "kind": "value",
+      "value": [-2, -1, 7, 100]
+    },
+    {
+      "key": "UIAccessibilityContrast.isNil",
+      "kind": "value",
+      "value": [false, false, false, false]
+    },
+    {
+      "key": "UILegibilityWeight",
+      "kind": "value",
+      "value": [-2, -1, 7, 100]
+    },
+    {
+      "key": "UILegibilityWeight.isNil",
+      "kind": "value",
+      "value": [false, false, false, false]
+    },
+    {
+      "key": "UIUserInterfaceActiveAppearance",
+      "kind": "value",
+      "value": [-2, -1, 7, 100]
+    },
+    {
+      "key": "UIUserInterfaceActiveAppearance.isNil",
+      "kind": "value",
+      "value": [false, false, false, false]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "5ad2ac1628db250b1b71f98997211effd3b1db21118d54533f58b85e8185d1a1"
+}

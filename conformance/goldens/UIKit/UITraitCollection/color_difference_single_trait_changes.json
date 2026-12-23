@@ -1,0 +1,68 @@
+{
+  "probe": "UIKit/UITraitCollection/color_difference_single_trait_changes",
+  "records": [
+    {
+      "key": "contrast",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "level",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "gamut",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "weight",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "category",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "horizontal",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "vertical",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "idiom",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "scale",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "direction",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "appearance",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "list",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "3e14ed08ee89272e393283648a3230c4ad8f45f79ee32690917f5e479935cf4b"
+}

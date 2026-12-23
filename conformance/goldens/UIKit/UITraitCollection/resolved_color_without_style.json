@@ -1,0 +1,38 @@
+{
+  "probe": "UIKit/UITraitCollection/resolved_color_without_style",
+  "records": [
+    {
+      "key": "color",
+      "kind": "color",
+      "value": [1.0, 0.0, 0.0, 1.0]
+    },
+    {
+      "key": "calls",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "receivedStyle",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "receivedCategory",
+      "kind": "value",
+      "value": "UICTContentSizeCategoryS"
+    },
+    {
+      "key": "receivedSameObject",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "receivedIdiom",
+      "kind": "value",
+      "value": -1
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f822f066b88403602175ea3cbc0e7109cfec9fb5ac928d708d71c8605cf29073"
+}
