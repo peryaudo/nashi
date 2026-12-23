@@ -1,0 +1,33 @@
+{
+  "probe": "UIKit/LayoutConstraints/priority_construction_and_order",
+  "records": [
+    {
+      "key": "kept",
+      "kind": "value",
+      "value": [0.0, -1.0, 1001.0, 999.5]
+    },
+    {
+      "key": "labelled",
+      "kind": "value",
+      "value": [0.0, -1.0, 1001.0, 999.5]
+    },
+    {
+      "key": "less",
+      "kind": "value",
+      "value": [true, true, true, false]
+    },
+    {
+      "key": "equal",
+      "kind": "value",
+      "value": [true, false]
+    },
+    {
+      "key": "set",
+      "kind": "value",
+      "value": 2
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "592e0620b63d9be597b3089f7bbcd59a019653374e9b041b74a0d40629d44ed2"
+}
