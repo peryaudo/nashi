@@ -39,10 +39,11 @@ class BuildToolsSilentTests(unittest.TestCase):
         self.script("fake-swiftc", 'for arg in "$@"; do if [ "${output:-}" = yes ]; then touch "$arg"; exit 0; fi; if [ "$arg" = -o ]; then output=yes; fi; done; exit 1\n')
         self.script("harness/limited", 'printf "limiter notice\\n" >&2\n'
                     'if [ "$1" = swift ]; then exit 0; fi\nexec "$@"\n')
-        self.script(FRAMEWORKS, "exit 0\n")
         self.script("tools/build-harfbuzz", "printf '%s\\n' '{\"swiftc_flags\":[],\"link_flags\":[]}'\n")
         flags = dict(version=1, triple="stand-in", swiftc=str(self.tree / "fake-swiftc"), clang="/bin/true",
                      swiftc_flags=[], clang_flags=[], link_flags=[])
+        self.script(FRAMEWORKS, 'mkdir -p "$2"\n'
+                    f"""printf '%s\\n' '{json.dumps(flags)}' > "$2/flags.json"\n""")
         self.script(UIKIT, 'mkdir -p "$4"\n'
                     f"""printf '%s\\n' '{json.dumps(flags)}' > "$4/flags.json"\n""")
         probekit = self.tree / "conformance/ProbeKit/Linux/target.py"
@@ -71,9 +72,12 @@ class BuildToolsSilentTests(unittest.TestCase):
         self.assertIn(b"\nlimiter notice\n", log)
         commands = [line for line in log.splitlines() if line.startswith(b"$ ")]
         ordered = [next(i for i, line in enumerate(commands) if marker in line) for marker in (
-            FRAMEWORKS.encode(), b"--module QuartzCore", b"--frameworks " + str(self.tree / ".build/nashi-target/QuartzCore").encode(),
+            FRAMEWORKS.encode(), b"-module-name Symbols", b"-module-name CoreImage", b"--module QuartzCore",
+            b"--frameworks " + str(self.tree / ".build/nashi-target/QuartzCore").encode(),
             b"-module-name Combine", b"-module-name CoreText", b"-module-name SwiftUI",
-            b"-module-name SwiftData", b"-module-name UserNotifications", b"-module-name NashiHost", b"-module-name nashi ")]
+            b"-module-name SwiftData", b"-module-name UserNotifications", b"-module-name AVFAudio ", b"-module-name AVFoundation",
+            b"-module-name Network", b"-module-name Security", b"-module-name CryptoKit", b"-module-name DeviceCheck",
+            b"-module-name NashiHost", b"-module-name nashi ")]
         self.assertEqual(ordered, sorted(set(ordered)))
         self.assertTrue((self.tree / ".build/nashi-target/bin/nashi").is_file())
         _, log = self.build(0)

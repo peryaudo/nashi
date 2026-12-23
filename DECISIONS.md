@@ -1793,3 +1793,10 @@ expression is compiled in Foundation to reuse the overlay's locale-aware search.
 - Decision (7), modules: `harness/system-modules` registers all at once, those of M6 too. `CryptoKit` takes its hashes from OpenSSL's `libcrypto`, which `libcurl` already brings, and not from `swift-crypto`, whose BoringSSL would be a large vendored tree for three hash functions.
 - Decision (8), optional codecs: `libheif` for HEIC. For AAC no library is chosen: `libavcodec` may be built under the GPL, which §2.2.5 excludes, so an item reads the license of the installed build first. The app's own art and sounds are HEIC and AAC and are not to be had here (survey), so nothing of the scenario waits for either.
 - Not verified: the licenses as shipped by the system's packages; that GTK 4 can be installed here (its development files are missing on 2026-12-23, and only the human can install them); that the app's server answers without App Attest.
+
+## ADR-0315 — The system modules are registered as modules of the Nashi target, with no target in Package.swift
+
+- Purpose: let probes and apps import `AVFAudio`, `AVFoundation`, `Network`, `Security`, `CryptoKit`, `DeviceCheck`, `CoreImage` and `Symbols` (ADR-0313, decision 6). Source: item `harness/system-modules`; PROMPT.md §6.3.
+- Decision (1): each has a directory under `Sources/` and a line in `harness/target_modules.py`, which `tools/build` and the judges read, as `CoreText` and `SwiftUI` do. `Package.swift` only says so in a comment. Rejected: package targets built by the official toolchain, which would stop building as soon as a module declares an `@objc` class over Nashi's Foundation, in a file no area item may edit.
+- Decision (2): `Symbols` and `CoreImage` are built after the frameworks and before `QuartzCore` and `UIKit`, because `UIImageView` and `UIImage` name their types. The other six are built after `UIKit`.
+- Consequence: an area of one of these modules is judged on the target once it is listed in `conformance/TARGET_AREAS.txt`.

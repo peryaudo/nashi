@@ -243,6 +243,21 @@ class CheckOwners(unittest.TestCase):
         self.assertEqual(modules(["Sources/CoreFoundation/CoreFoundation.swift"], available), ["CoreFoundation"])
         self.assertEqual(modules(["Sources/Combine/Publisher.swift"], available), ["Combine"])
 
+    def test_system_module_dependencies_select_clients(self):
+        modules = CHECK["affected_modules"]
+        system = {"AVFAudio", "AVFoundation", "Network", "Security", "CryptoKit", "DeviceCheck", "CoreImage", "Symbols"}
+        available = system | {"SwiftUI", "UIKit"}
+        for module, clients in (
+            ("Foundation", sorted(available - {"Symbols"})),
+            ("AVFAudio", ["AVFAudio", "AVFoundation"]),
+            ("AVFoundation", ["AVFoundation"]),
+            ("CoreImage", ["CoreImage", "SwiftUI", "UIKit"]),
+            ("Symbols", ["SwiftUI", "Symbols", "UIKit"]),
+            ("Network", ["Network"]),
+        ):
+            with self.subTest(module=module):
+                self.assertEqual(modules([f"Sources/{module}/{module}.swift"], available), clients)
+
     def test_first_app_module_dependencies_select_clients(self):
         modules = CHECK["affected_modules"]
         available = {"CoreText", "SwiftUI", "SwiftData", "UserNotifications"}

@@ -125,10 +125,14 @@ def affected_modules(changed, with_probes):
         modules.add("ImageIO")
     if modules & {"Foundation", "ImageIO", "QuartzCore"}:
         modules.add("UIKit")
+    if modules & {"CoreImage", "Symbols"}:
+        modules.add("UIKit")
     if modules & {"CoreGraphics", "Foundation"}:
         modules.add("CoreText")
     if "Foundation" in modules:
-        modules.update(("SwiftData", "UserNotifications"))
+        modules.update(("SwiftData", "UserNotifications", "AVFAudio", "Network", "Security", "CryptoKit", "DeviceCheck", "CoreImage"))
+    if "AVFAudio" in modules:
+        modules.add("AVFoundation")
     if modules & {"Combine", "UIKit"}:
         modules.add("SwiftUI")
     return sorted((modules | recorded) & with_probes)

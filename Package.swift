@@ -43,7 +43,9 @@ let package = Package(
         // into UIKit and copies the icons beside its library.
         .target(name: "SystemIcons", path: "Sources/UIKit/SystemIcons", exclude: ["Tests"]),
         .testTarget(name: "SystemIconsTests", dependencies: ["SystemIcons"], path: "Sources/UIKit/SystemIcons/Tests"),
-        // The framework modules, each named as Apple's is (PROMPT.md §6.1).
+        // The framework modules, each named as Apple's is (PROMPT.md §6.1). Besides Combine, those of
+        // harness/target_modules.py are built for the Nashi target alone and have no target here:
+        // the official toolchain cannot compile what imports Nashi's Foundation (ADR-0315).
         .target(name: "Combine", dependencies: ["NashiRuntime"]),
         // ObjectiveC (Sources/ObjCRuntime) and Foundation (Sources/Foundation) need Objective-C interop,
         // which the official toolchain that builds this package does not have: Sources/ObjCRuntime/build-frameworks
