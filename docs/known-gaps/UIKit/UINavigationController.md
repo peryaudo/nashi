@@ -126,6 +126,22 @@ The target ends each change at once and does not reproduce that state: the cause
 `push_animated` and `pop_animated` also read the stack at the return, where the oracle already gives the new one. No current probe reads an
 unfinished stack.
 
+Open, not verified against the oracle: `viewControllers`, `children` and `navigationBar.items` while a transition is unfinished. The two
+goldens of `db7445c7e9` give `viewControllers` only. To settle it, record all three at the return of `setViewControllers([D, A, B], animated:
+true)` from a shown stack A, B, C, and after an unanimated push made while an animated push runs, then again once the transition completes.
+
+## Fit of a back title: unverified cases
+
+The fit rule of the memo ("Layout rule of the title and back labels") comes from bars with an inline title shown as it was set. Each case
+below is open, not verified against the oracle.
+
+- Large titles. No golden establishes whether the rule reserves the width of the transparent inline title. To settle it, with
+  `prefersLargeTitles` true push a controller whose previous item has a long explicit `backButtonTitle`, and record whether a back label
+  exists and its frame at window widths around button width + inline title width + 2 * (side margin + 12), by font-relative relations.
+- A current title that is shown altered. No golden fixes which string's width the bar reserves when the title is whitespace only (shown
+  quoted) or holds a line break (shown on one line). To settle it, record near the boundary whether a long explicit back title is taken
+  with each of these two current titles.
+
 ## Entries without a compile probe
 
 - Later than the pinned iOS 26.2: `barContainerBehavior`, `titleAlignment` with `TitleAlignment`, `verticalBarCompressionBehavior`,
