@@ -241,7 +241,11 @@ width rule for all inputs. See [NavigationStack](../../spec/SwiftUI/NavigationSt
 - `toolbar_long_button_drawing` does not build: the target declares no `Button.init(_:action:)` with a title string. It also records the
   frames of the system's private bar views and the pixels of a material and its shadow, which the target does not have
   (see [NavigationStack](NavigationStack.md)).
-- `toolbar_short_button_drawing` and `search_prompt_drawing` are quarantined.
+- `toolbar_short_button_drawing` and `search_prompt_drawing` were quarantined (three oracle runs did not agree) and are discarded
+  (ADR-0075). Which record varied is not known. Their replacements record one family each and are open, not verified against the oracle:
+  `toolbar_letter_button_layout`, `toolbar_letter_button_grouped_fill`, `toolbar_letter_button_painted_fill`,
+  `search_prompt_field_layout` and `search_prompt_inked_box`. The drawn outline of the button's shape, its shadow and rim pixels, and the
+  prompt's full pixel row are no longer asked for.
 - `lone_text_button_points` is quarantined: three oracle runs did not agree.
 - `lone_narrow_button_points` fails at `at340` and `at389`, two points just outside the shape: the oracle records (235, 235, 240) and
   (236, 236, 241), the material's shadow over the grouped background, and the target gives the background (242, 242, 247). The shadow is not

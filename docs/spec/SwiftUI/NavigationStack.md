@@ -394,8 +394,11 @@ The target gives the only toolbar item of a screen, when it is a `Button<Text>`,
 text on each side and at least 44, so the text is in its middle and the capsule is 115.333333 wide for a text of 87.333333, ending 16 points
 from the bar's edge. In the light appearance it fills that capsule, 44 high, with (251, 251, 255). The fill is a layer, so the view tree is
 unchanged. For a title narrower than 16 points the shape is 44 wide around the text.
-`toolbar_short_button_drawing` ("A") is quarantined: three oracle runs did not agree. The rim, the shadow and the dependence on the
-backdrop belong to the material and are not drawn (PROMPT.md §8, L5).
+The rim, the shadow and the dependence on the backdrop belong to the material and are not drawn (PROMPT.md §8, L5).
+
+A probe of the shape around `A`, `toolbar_short_button_drawing`, was discarded after three oracle runs did not agree (ADR-0075).
+`SwiftUI/SystemFont/toolbar_letter_button_layout`, `toolbar_letter_button_grouped_fill` and `toolbar_letter_button_painted_fill` ask for the
+bar's layout and for the fill over each backdrop. None has an oracle answer yet.
 
 `SwiftUI/SystemFont/lone_narrow_button_points` records the bar's row at y 84 around the text `I`: (251, 251, 255) at x 344, 348, 354, 374,
 380 and 384, inside a shape 44 wide that ends at 386, and (235, 235, 240) at x 340 and (236, 236, 241) at x 389, outside it, where the

@@ -62,14 +62,6 @@ private func box(_ view: UIView, in window: UIWindow) -> [Double] {
     return [Double(rect.minX), Double(rect.minY), Double(rect.width), Double(rect.height)]
 }
 
-// Frame, corner radius and clipping flag of every view under `root` that has a corner radius.
-@MainActor
-private func rounded(_ root: UIView, in window: UIWindow) -> [[Double]] {
-    descendants(root).filter { $0.layer.cornerRadius > 0 }.map { view in
-        box(view, in: window) + [Double(view.layer.cornerRadius), view.clipsToBounds ? 1 : 0]
-    }
-}
-
 @MainActor
 private func present<V: View>(_ root: V, inspect: (UIWindow) -> Void) {
     let host = UIHostingController(rootView: root.environment(\.locale, Locale(identifier: "en_US")))
@@ -93,7 +85,7 @@ private func present<V: View>(_ root: V, inspect: (UIWindow) -> Void) {
 }
 
 @MainActor
-func probe_SwiftUI_SystemFont_search_prompt_drawing(_ r: Recorder) {
+func probe_SwiftUI_SystemFont_search_prompt_inked_box(_ r: Recorder) {
     let root = NavigationStack {
         List { Color.clear.frame(height: 40) }
             .navigationTitle("Root")
@@ -103,51 +95,25 @@ func probe_SwiftUI_SystemFont_search_prompt_drawing(_ r: Recorder) {
         let fields = descendants(window).compactMap { $0 as? UISearchTextField }
         r.record("fieldCount", fields.count)
         guard let field = fields.first, let canvas = draw(window) else { return }
+        let label = descendants(field).compactMap { $0 as? UILabel }.first { $0.text == "Search products" }
+        r.record("labelFound", label != nil)
+        guard let label else { return }
         let frame = box(field, in: window)
-        r.record("fieldFrame", frame, as: .geometry)
-        r.record("placeholder", field.placeholder ?? "")
-        let labels = descendants(field).compactMap { $0 as? UILabel }
-        r.record("labelTexts", labels.map { $0.text ?? "" })
-        r.record("labelFrames", labels.map { box($0, in: window) }, as: labels.isEmpty ? .value : .geometry)
-        r.record("labelColors", labels.map { label -> [Double] in
-            var red: CGFloat = 0, green: CGFloat = 0, blue: CGFloat = 0, alpha: CGFloat = 0
-            label.textColor.resolvedColor(with: label.traitCollection)
-                .getRed(&red, green: &green, blue: &blue, alpha: &alpha)
-            return [Double(red), Double(green), Double(blue), Double(alpha)]
-        }, as: labels.isEmpty ? .value : .color)
-        let middle = Int((frame[1] + frame[3] / 2) * 3)
-        let end = Int((frame[0] + frame[2]) * 3)
-        let ground = canvas.at(end - 180, middle)
-        r.record("besideColors", [canvas.unit(end - 180, middle), canvas.unit(end - 300, middle),
-                                  canvas.unit(end - 180, Int((frame[1] + 4) * 3))], as: .sample)
-        let xs = Int((frame[0] + 10) * 3)..<(end - 30)
-        let ys = (middle - 33)..<(middle + 33)
-        var ink: [[Double]] = []
-        var darkest: (sum: Int, x: Int, y: Int)?
-        var bounds: [Int]?
-        for x in xs {
-            var rows: [Int] = []
-            for y in ys {
-                let pixel = canvas.at(x, y)
-                if distance(pixel, ground) > 12 { rows.append(y) }
-                let sum = pixel[0] + pixel[1] + pixel[2]
-                if darkest == nil || sum < darkest!.sum { darkest = (sum, x, y) }
-            }
-            if let first = rows.first, let last = rows.last {
-                ink.append([Double(first) / 3, Double(last + 1) / 3])
-                let old = bounds ?? [x, first, x + 1, last + 1]
-                bounds = [min(old[0], x), min(old[1], first), max(old[2], x + 1), max(old[3], last + 1)]
-            } else {
-                ink.append([-1, -1])
+        let area = box(label, in: window)
+        // The field ground on the label's middle row, 60 points before the field's trailing end.
+        let ground = canvas.at(Int((frame[0] + frame[2] - 60) * 3), Int((area[1] + area[3] / 2) * 3))
+        var left = Int.max, top = Int.max, right = Int.min, bottom = Int.min
+        for y in Int(area[1] * 3)..<Int((area[1] + area[3]) * 3) {
+            for x in Int(area[0] * 3)..<Int((area[0] + area[2]) * 3) where distance(canvas.at(x, y), ground) > 60 {
+                left = min(left, x)
+                top = min(top, y)
+                right = max(right, x + 1)
+                bottom = max(bottom, y + 1)
             }
         }
-        r.record("inkColumns", ink, as: ink.isEmpty ? .value : .geometry)
-        r.record("inked", bounds != nil)
-        if let bounds { r.record("inkBounds", bounds.map { Double($0) / 3 }, as: .geometry) }
-        if let darkest {
-            r.record("darkestPoint", [Double(darkest.x) / 3, Double(darkest.y) / 3], as: .geometry)
-            r.record("darkestColor", canvas.unit(darkest.x, darkest.y), as: .sample)
+        r.record("inked", right > left)
+        if right > left {
+            r.record("inkBounds", [left, top, right, bottom].map { Double($0) / 3 }, as: .geometry)
         }
-        r.record("middleRow", xs.map { canvas.unit($0, middle) }, as: .sample)
     }
 }

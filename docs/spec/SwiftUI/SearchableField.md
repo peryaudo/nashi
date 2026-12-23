@@ -354,8 +354,9 @@ light style as (113, 113, 115). The target draws the prompt in that color, opaqu
 (https://developer.apple.com/documentation/uikit/uicolor/placeholdertext) gives over the capsule. In the dark style, which is not observed,
 the target draws the prompt in `UIColor.placeholderText`.
 
-The earlier `SwiftUI/SystemFont/search_prompt_drawing`, which also asks for the prompt's position, is quarantined: three oracle runs did not
-agree.
+An earlier probe, `search_prompt_drawing`, asked for the field's layout and the prompt's pixels together and was discarded after three oracle
+runs did not agree (ADR-0075). `SwiftUI/SystemFont/search_prompt_field_layout` asks for the field's and labels' layout and colors, and
+`SwiftUI/SystemFont/search_prompt_inked_box` for the box of the prompt's drawn pixels. Neither has an oracle answer yet.
 
 A field holding a query draws it in `UIColor.label` in place of the prompt. Neither the color nor the position of a drawn query is
 observed.
