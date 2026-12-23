@@ -3,3 +3,4 @@ SwiftUI/List/searchable_second_scroll_content oracle: 3 runs did not agree
 SwiftUI/List/searchable_second_scroll_frame oracle: 3 runs did not agree
 SwiftUI/SystemFont/nonbutton_item_capsule_points oracle: 3 runs did not agree
 SwiftUI/SystemFont/several_item_capsule_points oracle: 3 runs did not agree
+SwiftUI/SystemFont/drawn_label_capsule_points oracle: 3 runs did not agree
