@@ -1,0 +1,18 @@
+{
+  "probe": "UIKit/SystemFont/monospaced_digit_factory_widths",
+  "records": [
+    {
+      "key": "digits",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "letters",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "75b4dffc5fd13cdab3aedc5b10cb28dce2fd5e5766143f6713a289d7a720a55c"
+}

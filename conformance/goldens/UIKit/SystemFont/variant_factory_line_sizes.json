@@ -1,0 +1,53 @@
+{
+  "probe": "UIKit/SystemFont/variant_factory_line_sizes",
+  "records": [
+    {
+      "key": "italic",
+      "kind": "text",
+      "value": {
+        "height": 20.287109,
+        "lines": [
+          {
+            "height": 20.287109,
+            "range": [0, 15],
+            "width": 126.22998
+          }
+        ],
+        "width": 126.22998
+      }
+    },
+    {
+      "key": "monospaced",
+      "kind": "text",
+      "value": {
+        "height": 20.287109,
+        "lines": [
+          {
+            "height": 20.287109,
+            "range": [0, 14],
+            "width": 147.123047
+          }
+        ],
+        "width": 147.123047
+      }
+    },
+    {
+      "key": "digits",
+      "kind": "text",
+      "value": {
+        "height": 20.287109,
+        "lines": [
+          {
+            "height": 20.287109,
+            "range": [0, 14],
+            "width": 132.015625
+          }
+        ],
+        "width": 132.015625
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "22626fd22dc6538e6900d2de686f308f4e948d6ca59629b7a4302f88ce5d14f4"
+}

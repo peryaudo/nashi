@@ -1,0 +1,68 @@
+{
+  "probe": "UIKit/SystemFont/standard_width_factory",
+  "records": [
+    {
+      "key": "regular.pointSize",
+      "kind": "value",
+      "value": 17.0
+    },
+    {
+      "key": "regular.traits",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "regular.equalsWeighted",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "bold.pointSize",
+      "kind": "value",
+      "value": 17.0
+    },
+    {
+      "key": "bold.traits",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "bold.equalsWeighted",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "zero.pointSize",
+      "kind": "value",
+      "value": 12.0
+    },
+    {
+      "key": "zero.traits",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "zero.equalsWeighted",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "negative.pointSize",
+      "kind": "value",
+      "value": 12.0
+    },
+    {
+      "key": "negative.traits",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "negative.equalsWeighted",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "543846e31a8e886bfaf6dfc360119ecd20a23d5bfbfe9d1ad2c9421596d2b154"
+}

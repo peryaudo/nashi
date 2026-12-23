@@ -1,0 +1,188 @@
+{
+  "probe": "UIKit/SystemFont/monospaced_factory_vertical_metrics",
+  "records": [
+    {
+      "key": "regular12.ascender",
+      "kind": "value",
+      "value": 11.425781
+    },
+    {
+      "key": "regular12.descender",
+      "kind": "value",
+      "value": -2.894531
+    },
+    {
+      "key": "regular12.capHeight",
+      "kind": "value",
+      "value": 8.455078
+    },
+    {
+      "key": "regular12.xHeight",
+      "kind": "value",
+      "value": 6.345703
+    },
+    {
+      "key": "regular12.leading",
+      "kind": "value",
+      "value": 0.0
+    },
+    {
+      "key": "regular12.lineHeight",
+      "kind": "value",
+      "value": 14.320313
+    },
+    {
+      "key": "bold12.ascender",
+      "kind": "value",
+      "value": 11.425781
+    },
+    {
+      "key": "bold12.descender",
+      "kind": "value",
+      "value": -2.894531
+    },
+    {
+      "key": "bold12.capHeight",
+      "kind": "value",
+      "value": 8.455078
+    },
+    {
+      "key": "bold12.xHeight",
+      "kind": "value",
+      "value": 6.445313
+    },
+    {
+      "key": "bold12.leading",
+      "kind": "value",
+      "value": 0.0
+    },
+    {
+      "key": "bold12.lineHeight",
+      "kind": "value",
+      "value": 14.320313
+    },
+    {
+      "key": "regular17.ascender",
+      "kind": "value",
+      "value": 16.186523
+    },
+    {
+      "key": "regular17.descender",
+      "kind": "value",
+      "value": -4.100586
+    },
+    {
+      "key": "regular17.capHeight",
+      "kind": "value",
+      "value": 11.978027
+    },
+    {
+      "key": "regular17.xHeight",
+      "kind": "value",
+      "value": 8.989746
+    },
+    {
+      "key": "regular17.leading",
+      "kind": "value",
+      "value": 0.0
+    },
+    {
+      "key": "regular17.lineHeight",
+      "kind": "value",
+      "value": 20.287109
+    },
+    {
+      "key": "bold17.ascender",
+      "kind": "value",
+      "value": 16.186523
+    },
+    {
+      "key": "bold17.descender",
+      "kind": "value",
+      "value": -4.100586
+    },
+    {
+      "key": "bold17.capHeight",
+      "kind": "value",
+      "value": 11.978027
+    },
+    {
+      "key": "bold17.xHeight",
+      "kind": "value",
+      "value": 9.130859
+    },
+    {
+      "key": "bold17.leading",
+      "kind": "value",
+      "value": 0.0
+    },
+    {
+      "key": "bold17.lineHeight",
+      "kind": "value",
+      "value": 20.287109
+    },
+    {
+      "key": "regular34.ascender",
+      "kind": "value",
+      "value": 32.373047
+    },
+    {
+      "key": "regular34.descender",
+      "kind": "value",
+      "value": -8.201172
+    },
+    {
+      "key": "regular34.capHeight",
+      "kind": "value",
+      "value": 23.956055
+    },
+    {
+      "key": "regular34.xHeight",
+      "kind": "value",
+      "value": 17.979492
+    },
+    {
+      "key": "regular34.leading",
+      "kind": "value",
+      "value": 0.0
+    },
+    {
+      "key": "regular34.lineHeight",
+      "kind": "value",
+      "value": 40.574219
+    },
+    {
+      "key": "bold34.ascender",
+      "kind": "value",
+      "value": 32.373047
+    },
+    {
+      "key": "bold34.descender",
+      "kind": "value",
+      "value": -8.201172
+    },
+    {
+      "key": "bold34.capHeight",
+      "kind": "value",
+      "value": 23.956055
+    },
+    {
+      "key": "bold34.xHeight",
+      "kind": "value",
+      "value": 18.261719
+    },
+    {
+      "key": "bold34.leading",
+      "kind": "value",
+      "value": 0.0
+    },
+    {
+      "key": "bold34.lineHeight",
+      "kind": "value",
+      "value": 40.574219
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1dd825f0ffe48c26e86f7c3c3aeca0ad14a7fa298c5fe4c526530e4725cb0398"
+}

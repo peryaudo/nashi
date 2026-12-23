@@ -1,0 +1,23 @@
+{
+  "probe": "UIKit/SystemFont/italic_factory_equality",
+  "records": [
+    {
+      "key": "itself",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "plain",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "descriptor",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "343ae5196a6fb0f34a8c571cbd1841e1b941ab09124d1a7572dd1bf05131a785"
+}

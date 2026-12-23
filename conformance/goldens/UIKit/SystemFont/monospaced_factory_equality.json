@@ -1,0 +1,28 @@
+{
+  "probe": "UIKit/SystemFont/monospaced_factory_equality",
+  "records": [
+    {
+      "key": "itself",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "system",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "monospacedDigit",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "descriptorRoundTrip",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "bf8be7b566736fe6cb2c8f042be829faebed2d0773fb712f25825b4107cfbdcf"
+}

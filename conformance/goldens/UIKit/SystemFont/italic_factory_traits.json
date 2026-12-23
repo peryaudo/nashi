@@ -1,0 +1,48 @@
+{
+  "probe": "UIKit/SystemFont/italic_factory_traits",
+  "records": [
+    {
+      "key": "size17.pointSize",
+      "kind": "value",
+      "value": 17.0
+    },
+    {
+      "key": "size17.traits",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "size12_5.pointSize",
+      "kind": "value",
+      "value": 12.5
+    },
+    {
+      "key": "size12_5.traits",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "zero.pointSize",
+      "kind": "value",
+      "value": 0.0
+    },
+    {
+      "key": "zero.traits",
+      "kind": "value",
+      "value": 2147483648
+    },
+    {
+      "key": "negative.pointSize",
+      "kind": "value",
+      "value": 12.0
+    },
+    {
+      "key": "negative.traits",
+      "kind": "value",
+      "value": 1
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "3ec888aaeee52644611c5b339250cbf0ea8b6a9c005d2f8a084a834b9553a55b"
+}

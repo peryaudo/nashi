@@ -1,0 +1,18 @@
+{
+  "probe": "UIKit/SystemFont/monospaced_factory_italic_conversion",
+  "records": [
+    {
+      "key": "isNil",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "traits",
+      "kind": "value",
+      "value": 17409
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "bd0d435a12042ac2ff241dd567a6bccfbb2af976cdb43cf5d351b943009ed23d"
+}

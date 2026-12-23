@@ -1,0 +1,68 @@
+{
+  "probe": "UIKit/SystemFont/monospaced_factory_one_width",
+  "records": [
+    {
+      "key": "regular.digits",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "regular.i",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "regular.M",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "regular.W",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "regular.period",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "regular.space",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "bold.digits",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "bold.i",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "bold.M",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "bold.W",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "bold.period",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "bold.space",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ed755a1e58359fce36dac5502d39c24e897fc753fc36befc61887dd10be33934"
+}

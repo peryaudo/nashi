@@ -1,0 +1,28 @@
+{
+  "probe": "UIKit/SystemFont/ledger_harbor_figures",
+  "records": [
+    {
+      "key": "figures",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "letters",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "plain",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "traits",
+      "kind": "value",
+      "value": 2
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a5095d0b39bb42a6f955a82cd5c550b7f6cf0b9ccb7d9eeb6cd89660a4b0eed3"
+}

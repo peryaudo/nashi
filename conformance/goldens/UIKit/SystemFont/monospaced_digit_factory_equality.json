@@ -1,0 +1,28 @@
+{
+  "probe": "UIKit/SystemFont/monospaced_digit_factory_equality",
+  "records": [
+    {
+      "key": "itself",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "system",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "ascender",
+      "kind": "value",
+      "value": 16.186523
+    },
+    {
+      "key": "descender",
+      "kind": "value",
+      "value": -4.100586
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "6bab6ae5fe7a95f128cc372b26944bb2e8ba54b90c328991c2d389ae7e7c8324"
+}

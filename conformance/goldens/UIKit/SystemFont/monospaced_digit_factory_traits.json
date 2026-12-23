@@ -1,0 +1,48 @@
+{
+  "probe": "UIKit/SystemFont/monospaced_digit_factory_traits",
+  "records": [
+    {
+      "key": "regular.pointSize",
+      "kind": "value",
+      "value": 17.0
+    },
+    {
+      "key": "regular.traits",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "bold.pointSize",
+      "kind": "value",
+      "value": 17.0
+    },
+    {
+      "key": "bold.traits",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "zero.pointSize",
+      "kind": "value",
+      "value": 12.0
+    },
+    {
+      "key": "zero.traits",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "negative.pointSize",
+      "kind": "value",
+      "value": 12.0
+    },
+    {
+      "key": "negative.traits",
+      "kind": "value",
+      "value": 0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8c5c431fe9e6ed9af3fb8c9800f8eb65126be2442085fc57986c07e66b055466"
+}

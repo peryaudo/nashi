@@ -1,0 +1,28 @@
+{
+  "probe": "UIKit/SystemFont/typewriter_orchard_columns",
+  "records": [
+    {
+      "key": "narrowAndWide",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "punctuationAndDigits",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "traits",
+      "kind": "value",
+      "value": 17410
+    },
+    {
+      "key": "pointSize",
+      "kind": "value",
+      "value": 23.0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "bd59f21266144848b4491501f286da4ab352fe44affa97d84436cf705d2656d9"
+}

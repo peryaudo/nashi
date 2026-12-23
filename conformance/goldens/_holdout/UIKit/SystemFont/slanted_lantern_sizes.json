@@ -1,0 +1,38 @@
+{
+  "probe": "UIKit/SystemFont/slanted_lantern_sizes",
+  "records": [
+    {
+      "key": "size28.pointSize",
+      "kind": "value",
+      "value": 28.0
+    },
+    {
+      "key": "size28.traits",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "size9_5.pointSize",
+      "kind": "value",
+      "value": 9.5
+    },
+    {
+      "key": "size9_5.traits",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "negative.pointSize",
+      "kind": "value",
+      "value": 12.0
+    },
+    {
+      "key": "negative.traits",
+      "kind": "value",
+      "value": 1
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "651f7dcf9fc84884213968197f3d0c8f6cc81438201ce19441ed234f6b997bc0"
+}
