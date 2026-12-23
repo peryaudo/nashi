@@ -517,7 +517,7 @@ def compile_image_set(path, name, bundle):
     intent = properties.get("template-rendering-intent", "automatic")
     if set(properties) - {"template-rendering-intent"} or intent not in ("automatic", "original", "template"):
         raise ValueError(f"{path}: unsupported image set properties")
-    if not isinstance(contents["images"], list):
+    if not isinstance(contents.get("images"), list):
         raise ValueError(f"{path}: expected images")
     variants = []
     filenames = set()
