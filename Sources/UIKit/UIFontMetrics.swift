@@ -72,7 +72,7 @@ open class UIFontMetrics: NSObject, @unchecked Sendable {
     private func scaled(_ font: UIFont, maximumPointSize: CGFloat?, traits: UITraitCollection?) -> UIFont {
         // docs/spec/UIKit/UIFontMetrics.md, "Ended the process".
         if font.isScaled {
-            fatalError("NSInvalidArgumentException: a font returned by UIFontMetrics was scaled again")
+            fatalError("UIFontMetrics: a font returned by UIFontMetrics was scaled again")
         }
         // Only a positive maximum limits the size. A negative one still tells the result apart (U13).
         let maximum = maximumPointSize.flatMap { $0 == 0 || $0.isNaN ? nil : $0 }
