@@ -1,0 +1,23 @@
+{
+  "probe": "UIKit/TextInput/textfield_font_after_nil",
+  "records": [
+    {
+      "key": "freshAfterNil",
+      "kind": "value",
+      "value": [".SFUI-Regular", "17000"]
+    },
+    {
+      "key": "assigned",
+      "kind": "value",
+      "value": [".SFUI-Semibold", "30000"]
+    },
+    {
+      "key": "assignedAfterNil",
+      "kind": "value",
+      "value": [".SFUI-Regular", "17000"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "03dac6fd46c9042f41fe4f83e868f0fa2f38e69d41ed070b2e8268bcf8f13179"
+}

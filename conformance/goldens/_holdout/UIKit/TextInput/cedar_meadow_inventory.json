@@ -1,0 +1,63 @@
+{
+  "probe": "UIKit/TextInput/cedar_meadow_inventory",
+  "records": [
+    {
+      "key": "textColorLight",
+      "kind": "value",
+      "value": [0.0, 0.0, 0.0, 1.0]
+    },
+    {
+      "key": "textColorDark",
+      "kind": "value",
+      "value": [1.0, 1.0, 1.0, 1.0]
+    },
+    {
+      "key": "fontName",
+      "kind": "value",
+      "value": ".SFUI-Regular"
+    },
+    {
+      "key": "fontSize",
+      "kind": "value",
+      "value": 17.0
+    },
+    {
+      "key": "alignment",
+      "kind": "value",
+      "value": 4
+    },
+    {
+      "key": "borderStyle",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "secure",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "lightOnGray_darkest",
+      "kind": "sample",
+      "value": [0.482353, 0.482353, 0.490196]
+    },
+    {
+      "key": "lightOnGray_lightest",
+      "kind": "sample",
+      "value": [0.607843, 0.607843, 0.607843]
+    },
+    {
+      "key": "darkOnGray_darkest",
+      "kind": "sample",
+      "value": [0.286275, 0.286275, 0.286275]
+    },
+    {
+      "key": "darkOnGray_lightest",
+      "kind": "sample",
+      "value": [0.501961, 0.501961, 0.513725]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "9ed18884a275462c73cc3ce1d55bef95a1777b3b6b98bb30c218cbeefdd2e151"
+}

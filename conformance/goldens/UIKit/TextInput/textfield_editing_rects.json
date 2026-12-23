@@ -1,0 +1,176 @@
+{
+  "probe": "UIKit/TextInput/textfield_editing_rects",
+  "records": [
+    {
+      "key": "none_emptyFocused",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "none_emptyText",
+      "kind": "value",
+      "value": [
+        [0.0, 0.0, 200.0, 34.0],
+        [13.0, 27.0, 180.0, 44.0]
+      ]
+    },
+    {
+      "key": "none_emptyPlaceholder",
+      "kind": "value",
+      "value": [
+        [0.0, 7.0, 200.0, 20.333333],
+        [13.0, 39.0, 180.0, 20.333333]
+      ]
+    },
+    {
+      "key": "none_filledFocused",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "none_filledText",
+      "kind": "value",
+      "value": [
+        [0.0, 0.0, 200.0, 34.0],
+        [13.0, 27.0, 180.0, 44.0]
+      ]
+    },
+    {
+      "key": "none_filledPlaceholder",
+      "kind": "value",
+      "value": [
+        [0.0, 7.0, 200.0, 20.333333],
+        [13.0, 39.0, 180.0, 20.333333]
+      ]
+    },
+    {
+      "key": "line_emptyFocused",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "line_emptyText",
+      "kind": "value",
+      "value": [
+        [2.0, 2.0, 196.0, 30.0],
+        [15.0, 29.0, 176.0, 40.0]
+      ]
+    },
+    {
+      "key": "line_emptyPlaceholder",
+      "kind": "value",
+      "value": [
+        [2.0, 7.0, 196.0, 20.333333],
+        [15.0, 39.0, 176.0, 20.333333]
+      ]
+    },
+    {
+      "key": "line_filledFocused",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "line_filledText",
+      "kind": "value",
+      "value": [
+        [2.0, 2.0, 196.0, 30.0],
+        [15.0, 29.0, 176.0, 40.0]
+      ]
+    },
+    {
+      "key": "line_filledPlaceholder",
+      "kind": "value",
+      "value": [
+        [2.0, 7.0, 196.0, 20.333333],
+        [15.0, 39.0, 176.0, 20.333333]
+      ]
+    },
+    {
+      "key": "bezel_emptyFocused",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "bezel_emptyText",
+      "kind": "value",
+      "value": [
+        [7.0, 4.0, 186.0, 29.0],
+        [20.0, 31.0, 166.0, 39.0]
+      ]
+    },
+    {
+      "key": "bezel_emptyPlaceholder",
+      "kind": "value",
+      "value": [
+        [7.0, 8.333333, 186.0, 20.333333],
+        [20.0, 40.333333, 166.0, 20.333333]
+      ]
+    },
+    {
+      "key": "bezel_filledFocused",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "bezel_filledText",
+      "kind": "value",
+      "value": [
+        [7.0, 4.0, 186.0, 29.0],
+        [20.0, 31.0, 166.0, 39.0]
+      ]
+    },
+    {
+      "key": "bezel_filledPlaceholder",
+      "kind": "value",
+      "value": [
+        [7.0, 8.333333, 186.0, 20.333333],
+        [20.0, 40.333333, 166.0, 20.333333]
+      ]
+    },
+    {
+      "key": "roundedRect_emptyFocused",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "roundedRect_emptyText",
+      "kind": "value",
+      "value": [
+        [7.0, 2.0, 186.0, 30.0],
+        [20.0, 29.0, 166.0, 40.0]
+      ]
+    },
+    {
+      "key": "roundedRect_emptyPlaceholder",
+      "kind": "value",
+      "value": [
+        [7.0, 7.0, 186.0, 20.333333],
+        [20.0, 39.0, 166.0, 20.333333]
+      ]
+    },
+    {
+      "key": "roundedRect_filledFocused",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "roundedRect_filledText",
+      "kind": "value",
+      "value": [
+        [7.0, 2.0, 186.0, 30.0],
+        [20.0, 29.0, 166.0, 40.0]
+      ]
+    },
+    {
+      "key": "roundedRect_filledPlaceholder",
+      "kind": "value",
+      "value": [
+        [7.0, 7.0, 186.0, 20.333333],
+        [20.0, 39.0, 166.0, 20.333333]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d39fde616f1d3b10c397692774fa85378e541a89ae7fa6b53e4c3909ab433d7f"
+}

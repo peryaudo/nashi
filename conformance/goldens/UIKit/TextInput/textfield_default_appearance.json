@@ -1,0 +1,43 @@
+{
+  "probe": "UIKit/TextInput/textfield_default_appearance",
+  "records": [
+    {
+      "key": "textColorLight",
+      "kind": "value",
+      "value": [0.0, 0.0, 0.0, 1.0]
+    },
+    {
+      "key": "textColorDark",
+      "kind": "value",
+      "value": [1.0, 1.0, 1.0, 1.0]
+    },
+    {
+      "key": "fontName",
+      "kind": "value",
+      "value": ".SFUI-Regular"
+    },
+    {
+      "key": "fontSize",
+      "kind": "value",
+      "value": 17.0
+    },
+    {
+      "key": "alignment",
+      "kind": "value",
+      "value": 4
+    },
+    {
+      "key": "borderStyle",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "secure",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "846249970d1f5254914290210a58140e4edf9c58c2f99e3e519645b48a9c962b"
+}

@@ -1,0 +1,48 @@
+{
+  "probe": "UIKit/TextInput/textfield_placeholder_pixels",
+  "records": [
+    {
+      "key": "lightOnWhite_darkest",
+      "kind": "sample",
+      "value": [0.756863, 0.756863, 0.764706]
+    },
+    {
+      "key": "lightOnWhite_lightest",
+      "kind": "sample",
+      "value": [1.0, 1.0, 1.0]
+    },
+    {
+      "key": "lightOnBlack_darkest",
+      "kind": "sample",
+      "value": [0.0, 0.0, 0.0]
+    },
+    {
+      "key": "lightOnBlack_lightest",
+      "kind": "sample",
+      "value": [0.07451, 0.07451, 0.082353]
+    },
+    {
+      "key": "darkOnWhite_darkest",
+      "kind": "sample",
+      "value": [0.976471, 0.976471, 0.988235]
+    },
+    {
+      "key": "darkOnWhite_lightest",
+      "kind": "sample",
+      "value": [1.0, 1.0, 1.0]
+    },
+    {
+      "key": "darkOnBlack_darkest",
+      "kind": "sample",
+      "value": [0.0, 0.0, 0.0]
+    },
+    {
+      "key": "darkOnBlack_lightest",
+      "kind": "sample",
+      "value": [0.294118, 0.294118, 0.305882]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "9edd57882957b615e6a980a8f8ed5f519143e94269ea996677d8118554e6fd4e"
+}
