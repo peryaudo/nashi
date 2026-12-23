@@ -196,6 +196,16 @@ Probe names are under `QuartzCore/CATransaction/`.
 - A new bounds size set on a view's layer, not through the view, marks the view, which lays out once at the
   next flush (U18: `QuartzCore/CALayer/view_layer_bounds_set_directly`).
 
+## Awaiting an oracle answer
+
+The statements about the target say what these probes are to check; none is a fact about the simulator. All
+probes are under `QuartzCore/CALayer/`.
+
+- U18. Whether `setNeedsLayout()` called during a layer's or view's own layout marks it again
+  (`layout_marking_itself_repeat`, `view_layout_marking_layer_repeat`, `view_layout_marking_view_repeat`), and
+  whether a view's layout that changes only its bounds origin does (`view_layout_moving_origin_repeat`); the
+  target marks it again in each.
+
 ## Not probed
 
 - `setNeedsLayout()` that a layer's own `layoutSublayers()` (or a view's own `layoutSubviews()`) calls: the
