@@ -39,3 +39,5 @@ The goldens under `conformance/goldens/CoreText/FontMetrics/` record these, as (
 
 The other records of these probes that the target does not reach are those of the Regular probe for U+2002,
 U+2003 and the composite U+00E9 (glyph 171); the memo's "Oracle answers" states them.
+
+- Review finding open, not verified against the oracle: `Sources/CoreText/CTFont.swift`:104: `CTFontGetBoundingBox`, `CTFontGetUnderlinePosition`, `CTFontGetUnderlineThickness`, `CTFontGetSlantAngle`, `CTFontGetGlyphsForCharacters`, `CTFontGetAdvancesForGlyphs` and `CTFontGetBoundingRectsForGlyphs` on a font that stands in for a system font (created by a name no registered font has) answer from the substitute face.
