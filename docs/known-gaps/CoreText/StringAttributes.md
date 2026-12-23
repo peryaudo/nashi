@@ -21,7 +21,6 @@ Without a documentation page:
 
 ## Public probes left failing
 
-- `underline_beside_descenders`: in one row of the double underline five edge pixels of the glyphs' own ink,
-  not of the underline, differ.
-- `underline_under_scaling`: under a CTM scaled by (1.5, 2) the recorded underline is one row thicker; under
-  (2, 2) and under text matrices it is as recorded.
+- `underline_beside_descenders`: in one row of the double underline five edge pixels of the glyphs' own ink
+  differ. The rows drawn with a transparent foreground, which hold the underline only, are as recorded; what
+  is left is how the glyphs are rasterized.

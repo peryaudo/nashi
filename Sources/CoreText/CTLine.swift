@@ -95,12 +95,10 @@ public class CTLine: Hashable {
 
     /// The line's metrics as a frame lays it out: those of its fonts, moved by their offsets.
     internal var ascent: CGFloat { metric(CTFontGetAscent) { $0 } }
-    /// The ascent a frame spaces baselines by. A frame gives Helvetica a fifth of its height
-    /// more, which is recorded at 12 points.
-    internal func layoutAscent(member: String) -> CGFloat {
+    /// The ascent a frame spaces baselines by. A frame gives Helvetica a fifth of its height more.
+    internal var layoutAscent: CGFloat {
         metric({ font in
             guard font.isHelvetica else { return CTFontGetAscent(font) }
-            guard font.size == 12 else { nashiUnimplemented(member) }
             return CTFontGetAscent(font) + (CTFontGetAscent(font) + CTFontGetDescent(font)) / 5
         }, shift: { $0 })
     }

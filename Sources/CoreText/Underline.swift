@@ -33,9 +33,10 @@ private struct UnderlineShape {
 
     /// `thickness` is the font's, and `position` how far below the baseline it puts an underline.
     /// `offset` is the baseline offset of the text and `descent` what the text then has below the
-    /// line's baseline. Nil where the style draws nothing.
+    /// line's baseline; `fontDescent` is the font's own. `device` is how many pixels the context
+    /// makes of a point, over both directions. Nil where the style draws nothing.
     init?(style: Int32, thickness: CGFloat, position: CGFloat, offset: CGFloat, descent: CGFloat,
-          member: String) {
+          fontDescent: CGFloat, device: CGFloat, member: String) {
         // The low four bits are the style, three more the pattern; the rest change nothing.
         let code = style & 0xF
         let double = code >= 8 && code < 15
@@ -49,22 +50,28 @@ private struct UnderlineShape {
         let points = thickness.rounded()
         let unit: CGFloat
         if isSingle {
-            // A stroke of the font's thickness, one and a half thicknesses below the baseline or
-            // as much lower as ends at the font's position. A raised text takes it up, but not
-            // above the descent left to the line, nor above the baseline.
-            let center = max(1.5 * whole, position.rounded(.down) - whole / 2)
-            let moved = max(center - offset, min(descent.rounded(.down) - whole / 2, center - 2), 0)
-            bands = [UnderlineBand(top: moved - thickness / 2, bottom: moved + thickness / 2, margin: whole)]
-            unit = whole
+            // A stroke one and a half thicknesses below the baseline, counted in whole pixels,
+            // or as much lower as ends at the font's position. A raised text takes it up, but
+            // not above the descent left to the line, nor above the baseline. It is as wide as
+            // the font's thickness, in whole pixels where the context scales.
+            let stroke = (thickness * device).rounded(.up) / device
+            let drawn = abs(device - 1) < 1e-9 ? thickness : stroke
+            let center = max(1.5 * stroke, position.rounded(.down) - stroke / 2)
+            let moved = max(center - offset, min(descent.rounded(.down) - stroke / 2, center - 2), 0)
+            bands = [UnderlineBand(top: moved - drawn / 2, bottom: moved + drawn / 2, margin: stroke)]
+            unit = stroke
         } else {
             guard offset <= 0 else { nashiUnimplemented(member) }
             let width: CGFloat
             let gap: CGFloat
             let height: CGFloat
             if double {
-                width = lines == 0 ? 0.75 * thickness.rounded(.down) : (0.75 * CGFloat(lines) * thickness).rounded()
+                // The double of no multiple has lines a quarter of the font's descent wide. A
+                // multiple counts only where the thickness is more than a point.
+                let multiple = points > 1 ? CGFloat(lines) : 1
+                width = lines == 0 ? fontDescent / 4 : (0.75 * multiple * thickness).rounded()
                 // The gap is as wide as a line, but a point less than the thickness at most.
-                gap = lines == 0 ? width : min(width, max(0, (CGFloat(lines) * thickness).rounded() - 1))
+                gap = lines == 0 ? width : min(width, max(0, (multiple * thickness).rounded() - 1))
                 height = 2 * width + gap
                 unit = width
             } else {
@@ -213,6 +220,10 @@ internal func drawUnderlines(_ line: CTLine, _ placed: [PlacedGlyph], _ context:
         stretches[stretches.count - 1].append(item)
         previous = style
     }
+    let ctm = context.ctm
+    let device = abs(ctm.a * ctm.d - ctm.b * ctm.c).squareRoot()
+    // A context that flattens the plane shows nothing.
+    guard device > 0, device.isFinite else { return }
     var rects: [(CGColor?, (origin: CGPoint, commands: [(UInt8, [CGPoint])]))] = []
     for stretch in stretches {
         let asked = stretch.map { line.attributes[$0.glyph.cluster] }
@@ -226,7 +237,8 @@ internal func drawUnderlines(_ line: CTLine, _ placed: [PlacedGlyph], _ context:
             guard let next = UnderlineShape(
                 style: attributes.underline, thickness: CTFontGetUnderlineThickness(font),
                 position: -CTFontGetUnderlinePosition(font), offset: offset,
-                descent: max(0, CTFontGetDescent(font) - offset), member: member) else { break }
+                descent: max(0, CTFontGetDescent(font) - offset), fontDescent: CTFontGetDescent(font),
+                device: device, member: member) else { break }
             guard let last = found else {
                 found = next
                 continue

@@ -196,8 +196,8 @@ private func features(_ text: String, _ attributes: [LineAttributes]) -> [Shapin
     }
 }
 
-/// The text with Helvetica's "fi" ligature, which the substitute face holds as one character and
-/// forms under no feature, and the unit of `text` that each unit of the result stands at.
+/// The text with Helvetica's "fi" and "fl" ligatures, which the substitute face holds as one
+/// character each and forms under no feature, and the unit of `text` that each unit of the result stands at.
 private func ligatured(_ text: String, _ attributes: [LineAttributes]) -> (String, [Int]) {
     let units = Array(text.utf16)
     var result: [UInt16] = []
@@ -206,10 +206,11 @@ private func ligatured(_ text: String, _ attributes: [LineAttributes]) -> (Strin
     while index < units.count {
         let asked = attributes[index]
         // Tracking and a ligature setting of 0 leave the two apart, as they do any ligature.
-        let joins = index + 1 < units.count && units[index] == 0x66 && units[index + 1] == 0x69
-            && attributes[index + 1] == asked
+        let next = index + 1 < units.count && units[index] == 0x66 ? units[index + 1] : 0
+        let ligature: UInt16? = next == 0x69 ? 0xFB01 : next == 0x6C ? 0xFB02 : nil
+        let joins = ligature != nil && attributes[index + 1] == asked
             && asked.ligatures.map({ $0 > 0 }) ?? ((asked.tracking ?? 0) == 0)
-        result.append(joins ? 0xFB01 : units[index])
+        result.append(joins ? ligature! : units[index])
         places.append(index)
         index += joins ? 2 : 1
     }
