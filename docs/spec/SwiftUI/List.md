@@ -337,14 +337,14 @@ The goldens of the `list_header_*` probes, recorded after the questions above, a
   header's box; the present probe starts its regions below it.
 
 The target follows these: a header's text is in the headline font and one label level below other content, a font or foreground of the app replaces the default, and `.red` is `systemRed`. The color
-scheme of a window's content follows `UIWindow.overrideUserInterfaceStyle`. A shape that is given no paint takes the foreground style, without one the label color of its place and color scheme.
+scheme of hosted content follows `overrideUserInterfaceStyle` of its view or of one above it. A shape that is given no paint takes the foreground style, without one the label color of its place and color scheme.
 
 ### Ended the process
 
 - `Font.system(size:weight:design:)` with a size that is not finite or not above zero, or with a design other than the default.
 - The `ShapeStyle` colors other than `.black`, `.clear`, `.red` and `.white`, whose values no source read here gives, and the `Font.Weight` members `ultraLight`, `thin`, `medium`, `heavy` and `black`.
-- A view that draws light colors of its own in a window whose style is dark: a control, a navigation bar (so a `NavigationStack`), a search bar, a text view, a template image, the white behind a
-  sheet. Other dynamic `backgroundColor`s resolve with the window's style.
+- A view that draws light colors of its own, shown under a dark style: a control, a navigation bar (so a `NavigationStack`), a search bar, a text view, a template image. Dynamic
+  `backgroundColor`s resolve with the style.
 - What SwiftUI draws in fixed light colors, under a dark color scheme: `Divider`, `ProgressView`, `Toggle`, `Slider`, a segmented `Picker` and `NavigationStack` with its bar and search field.
 - `foregroundStyle(_:)` with a style other than a `Color`, `.primary` or `.secondary`; `.secondary` over a color set around it; `fill(_:style:)` with a hierarchical style.
 
