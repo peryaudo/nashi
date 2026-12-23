@@ -364,7 +364,18 @@ Not probed, with what the target does:
 taken from no Apple symbol: a two-point stroked chevron in a box 8 by 14 points, at the trailing edge of the link's frame and centered on it
 vertically, pointing away from the leading edge, so mirrored from right to left. It is a layer, not a view. A row without a link has none.
 
-Not probed: the mark's color (the target takes `UIColor.tertiaryLabel` in the environment's color scheme, as Nashi's own choice), its box and
-its vertical place, in rows of several heights and in both layout directions; its color in a disabled row or for a link with a `nil` value; where
-it stands when the link is only part of a row (beside another view in an `HStack`, or two links in one row) or is a section's header. Rows of
-a `List` drawn offscreen, sampled around the trailing edge as `card_corner_row_heights` samples corners, would settle each.
+Five probes draw rows of a `NavigationStack` list offscreen at three pixels a point and read the mark from the pixels of the row's card. No golden
+of theirs is recorded yet, so the values above are not verified.
+
+| Probe | Question |
+|---|---|
+| `link_mark_row_heights` | box, strongest color and tip side in cells whose content is 14, 44 and 100 high, and no mark in a plain row |
+| `link_mark_right_to_left` | the same from the leading 40 points with a right-to-left layout direction |
+| `link_mark_dark` | color, box and card in the dark style |
+| `link_mark_inactive_links` | a `nil` value, a value with no destination, and a disabled link, beside an enabled one |
+| `link_mark_partial_rows` | marks of a link between two colored views, and of two links stacked in one row |
+
+A box is that of the pixels standing out from the card by at least half as much as the strongest one, so that it does not turn on how an edge is
+anti-aliased. The direction is recorded only as the side on which the middle third of the box lies against the other two thirds, and no profile
+of pixels is kept: the target's mark is a path of its own, and a system drawing is not compared pixel by pixel. The holdout set samples light
+rows of other content heights in both layout directions; it does not sample the dark style, inactive links or links that are part of a row.
