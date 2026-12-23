@@ -1681,7 +1681,7 @@ _ = UIApplicationMain(CommandLine.argc, CommandLine.unsafeArgv, nil, NSStringFro
 
     def test_standalone_launch_logs_match_oracle(self):
         with tempfile.TemporaryDirectory(prefix="nashi-launch-logs-") as scratch:
-            for name in ("LaunchCallApp", "LaunchDelegateApp", "LaunchSceneApp"):
+            for name in ("LaunchCallApp", "LaunchDelegateApp", "LaunchSceneApp", "LifeCycleApp"):
                 with self.subTest(app=name):
                     result = subprocess.run(
                         [REPOSITORY / "tools/app-launch-log", REPOSITORY / "Tests" / name,

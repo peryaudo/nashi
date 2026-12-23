@@ -136,8 +136,8 @@ Actions
   an app does not handle itself; what the oracle answers for it is U9 to U12.
 - The transitions into the background and back, and termination, have to be implemented as transitions inside UIKit that
   the host process or a unit test can ask for, as `SceneLifecycle` does for the interruption. The request is not public
-  API and no probe calls it. Their order is the one an app launch on the oracle records ("Not probed"); until then it
-  is D2 to D4.
+  API and no probe calls it. The way into the background
+  follows "Recorded launch"; the return and termination follow D3, D4 and D8.
 - Nothing suspends a process on the target and no background time runs out unasked.
 
 ## Oracle answers
@@ -178,37 +178,39 @@ The questions U1 to U16 and what the goldens of the named probes (`UIKit/UIAppli
 A nil target and a target that does not implement the selector are answered by `TouchEvents` (Q11 and "Ended the
 process"): the latter ends the process.
 
+## Recorded launch
+
+`Tests/LifeCycleApp.recorded-launch.json` is the log of `Tests/LifeCycleApp`: an app without scenes, whose delegate has
+`applicationDidFinishLaunching(_:)` and neither launch method with options, and which opens `openSettingsURLString` a
+second after it became active. Application states and scene activation states are those of each line.
+
+| Records, in order | `applicationState` | scene |
+|---|---|---|
+| delegate `init()` | background | none connected |
+| `applicationDidFinishLaunching(_:)`, `didFinishLaunchingNotification` | inactive | foregroundInactive |
+| `applicationDidBecomeActive(_:)`, then the first task's `rawValue`, 3, then `didBecomeActiveNotification` | active | foregroundActive |
+| `open` of the Settings URL returns | active | foregroundActive |
+| `applicationWillResignActive(_:)`, `willResignActiveNotification` | active | foregroundInactive |
+| the completion of `open`, with true | inactive | foregroundInactive |
+| `applicationDidEnterBackground(_:)`, `didEnterBackgroundNotification` | background | background |
+
+In `applicationDidEnterBackground(_:)` a task just begun is valid and `backgroundTimeRemaining` is still
+`Double.greatestFiniteMagnitude`. Both notifications of the way out have the application as object and no `userInfo`.
+
 ## Not probed
 
-A probe runs in a host that is already active and cannot send it to the background. A probe that calls delegate methods
-itself shows only its own order. These need apps of Nashi's own whose launch is logged, as `AppLaunch` and
-`SceneLifecycle` use:
+A probe runs in a host that is already active and cannot send it to the background, and the recorded app is one
+configuration. These need further apps of Nashi's own:
 
-- A sceneless app that logs every delegate call and notification of D1 to D5 with `applicationState`, and then opens
-  `openSettingsURLString`: the order on the way out, including where `didEnterBackgroundNotification` stands
-  relative to the call.
-- The same for an app with a scene delegate, with `sceneDidEnterBackground(_:)` and its notification.
-- In the same apps a background task begun in `applicationDidEnterBackground` or its scene counterpart:
-  `backgroundTimeRemaining` there, and whether the identifier differs from `invalid`.
+- An app with a scene delegate, with `sceneDidEnterBackground(_:)` and its notification, and a task begun there. The
+  target ends the transitions of such an app in `nashiUnimplemented`.
+- A delegate that has `applicationDidFinishLaunching(_:)` besides a launch method with options: the target calls it only
+  when `application(_:didFinishLaunchingWithOptions:)` is missing, in an app with scenes too.
 - The return to the foreground, a memory warning and termination: the oracle's app-launch request has no way to cause
-  them. Settles D3, D7 and D8.
+  them. The target follows D3, D4 and D8.
+- `backgroundTimeRemaining` later in the background: the target ends there in `nashiUnimplemented`.
+- `open` of the Settings URL from an app that is not active, or with `universalLinksOnly`: the same.
 - `canOpenURL` for a declared scheme that no app handles: an app with `LSApplicationQueriesSchemes`.
-- Whether `applicationDidFinishLaunching(_:)` is called for a delegate that does not implement
-  `application(_:didFinishLaunchingWithOptions:)`, and where it stands. The sceneless app above has that shape: it
-  implements `applicationDidFinishLaunching(_:)` and neither `application(_:willFinishLaunchingWithOptions:)` nor
-  `application(_:didFinishLaunchingWithOptions:)`. It logs the call and sets up its window there, and registers its
-  notification observers in the delegate's `init()`, so that the rest of the log arrives whether or not the method is
-  called. No probe can show this: the probe host has launched before a probe runs.
-- The raw value of the first identifier of a process. The same app, on its first `applicationDidBecomeActive`, before
-  anything else begins a task, calls `beginBackgroundTask(expirationHandler:)`, logs the identifier's `rawValue` and
-  ends the task. No probe can record it: the oracle runs the probes of a request in one process, so the value a probe
-  sees depends on the tasks begun before it. The probes record the differences between successive identifiers.
-
-Until the first identifier is recorded, the target's counting from 1 is Nashi's own choice.
-
-`Tests/LifeCycleApp` is the sceneless app of the first item above; `Tests/app-recordings/UIKit_UIApplication.json` asks
-for its recording; the two items before this paragraph are part of what it has to log. Until that is committed, the target's order is D2 to D4, with the delegate method before the
-notification where D4 leaves it open (the way into the background).
 
 ## Advice to the probe author
 

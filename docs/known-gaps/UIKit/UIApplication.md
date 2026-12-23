@@ -65,14 +65,14 @@ cycle (these are never called).
   `UIKit/SceneLifecycle`.
 - A memory warning and a significant time change are never caused: `applicationDidReceiveMemoryWarning(_:)`,
   `applicationSignificantTimeChange(_:)` and their notifications do not happen.
-- `applicationDidFinishLaunching(_:)` is never called; when iOS calls it is not specified in the memo.
-- `backgroundTimeRemaining` in the background ends in `nashiUnimplemented`.
+- `backgroundTimeRemaining` in the background, after the calls that announce it, ends in `nashiUnimplemented`.
 - Suspension, the expiry of background time and the end of the process for an unended task.
 
 ## Behavior not specified or not verified
 
-- `open` of `openSettingsURLString` ends in `nashiUnimplemented`: the target has no Settings.
+- `open` of `openSettingsURLString` takes an active app without scenes to the background, and nothing shows Settings or
+  brings the app back; in other states, with scenes or with `universalLinksOnly` it ends in `nashiUnimplemented`.
 - `canOpenURL(_:)` and `open` for a scheme that the app itself declares in `CFBundleURLTypes` end in
   `nashiUnimplemented`; a scheme that another app of a device handles (`https`, `mailto`) is one nobody handles here.
-- The order of the transitions has no recording yet: see "Not probed" in the memo.
+- The return to the foreground and termination have no recording: see "Not probed" in the memo.
 - What `isIdleTimerDisabled` does to a screen: the target never dims.

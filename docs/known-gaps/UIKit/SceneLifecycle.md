@@ -47,7 +47,7 @@ state when the app opens Settings, are recorded and matched (memo, "Recorded lau
   unqualified custom Objective-C name failed. The configuration tests use module-qualified Swift class names.
 - **The return from an interruption, and other causes of one.** Whether `sceneWillEnterForeground(_:)` comes again, and the
   order of the activation at the end. Kept: the oracle's app-launch request cannot tap a system alert or reopen the app.
-- **Causing an interruption on the target.** An app cannot: opening `UIApplication.openSettingsURLString` is
-  unimplemented, and there is no other app, alert or Home button. Only a request inside UIKit, by the host process or a unit
+- **Causing an interruption on the target.** An app with scenes cannot: opening
+  `UIApplication.openSettingsURLString` is unimplemented there, and there is no other app, alert or Home button. Only a request inside UIKit, by the host process or a unit
   test, causes it.
 - **A SwiftUI app's launch.** It takes the same path (memo, C3), without a recording of these states.

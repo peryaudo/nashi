@@ -2282,7 +2282,7 @@ final class UIKitAppLaunchTests: XCTestCase {
                     app.enterForeground()
                     app.terminate()
                     precondition(events == [
-                        "resign 0 0", "UIApplicationWillResignActiveNotification 0 0",
+                        "resign 0 1", "UIApplicationWillResignActiveNotification 0 1",
                         "background 2 2", "UIApplicationDidEnterBackgroundNotification 2 2",
                         "UIApplicationWillEnterForegroundNotification 2 2", "foreground 2 2",
                         "active 0 0", "UIApplicationDidBecomeActiveNotification 0 0",
@@ -2293,7 +2293,7 @@ final class UIKitAppLaunchTests: XCTestCase {
                     returnsAtOnce = true
                     app.enterBackground()
                     precondition(events == [
-                        "resign 0 0", "UIApplicationWillEnterForegroundNotification 0 0", "foreground 0 0",
+                        "resign 0 1", "UIApplicationWillEnterForegroundNotification 0 1", "foreground 0 1",
                         "active 0 0", "UIApplicationDidBecomeActiveNotification 0 0",
                         "UIApplicationWillResignActiveNotification 0 0"
                     ], "\\(events)")

@@ -8,9 +8,10 @@ internal import NashiRuntime
 /// The background tasks of the application; the methods that reach it may run on any thread.
 final class BackgroundTaskRegistry: @unchecked Sendable {
     private let lock = NSLock()
-    private var lastIdentifier = 0
+    // The first task an app began was given 3 (memo, "Recorded launch").
+    private var lastIdentifier = 2
     private var handlers: [Int: (@MainActor @Sendable () -> Void)?] = [:]
-    private var backgrounded = false
+    private var timeUnknown = false
 
     func begin(_ handler: (@MainActor @Sendable () -> Void)?) -> UIBackgroundTaskIdentifier {
         lock.lock()
@@ -28,16 +29,17 @@ final class BackgroundTaskRegistry: @unchecked Sendable {
         withExtendedLifetime(removed) {}
     }
 
-    var isBackgrounded: Bool {
+    /// Whether the app has been in the background for longer than the calls that announce it.
+    var isRemainingTimeUnknown: Bool {
         get {
             lock.lock()
             defer { lock.unlock() }
-            return backgrounded
+            return timeUnknown
         }
         set {
             lock.lock()
             defer { lock.unlock() }
-            backgrounded = newValue
+            timeUnknown = newValue
         }
     }
 }
@@ -46,28 +48,55 @@ extension UIApplication {
     /// Leaves the foreground for the background, for the host process and tests: the target has no Home button.
     package func enterBackground() {
         requireSceneless("UIApplication.enterBackground()")
-        guard !backgroundTasks.isBackgrounded else { return }
-        backgroundTasks.isBackgrounded = true
+        guard !hasLeft else { return }
+        resignForBackground()
+        finishEnteringBackground()
+    }
+
+    private func resignForBackground() {
+        hasLeft = true
+        windowScene?.activationState = .foregroundInactive
         delegate?.applicationWillResignActive?(self)
         NotificationCenter.default.post(name: Self.willResignActiveNotification, object: self)
         // A callback may have brought the app back.
-        guard backgroundTasks.isBackgrounded else { return }
+        if hasLeft { setState(.inactive, sceneState: .foregroundInactive) }
+    }
+
+    private func finishEnteringBackground() {
+        guard hasLeft else { return }
         setState(.background, sceneState: .background)
         delegate?.applicationDidEnterBackground?(self)
         NotificationCenter.default.post(name: Self.didEnterBackgroundNotification, object: self)
+        backgroundTasks.isRemainingTimeUnknown = hasLeft
     }
 
     /// Comes back from `enterBackground()`.
     package func enterForeground() {
         requireSceneless("UIApplication.enterForeground()")
-        guard backgroundTasks.isBackgrounded else { return }
-        backgroundTasks.isBackgrounded = false
+        guard hasLeft else { return }
+        hasLeft = false
+        backgroundTasks.isRemainingTimeUnknown = false
         NotificationCenter.default.post(name: Self.willEnterForegroundNotification, object: self)
         delegate?.applicationWillEnterForeground?(self)
-        guard !backgroundTasks.isBackgrounded else { return }
+        guard !hasLeft else { return }
         setState(.active, sceneState: .foregroundActive)
         delegate?.applicationDidBecomeActive?(self)
         NotificationCenter.default.post(name: Self.didBecomeActiveNotification, object: self)
+    }
+
+    /// Opening the app's page in Settings leaves the app: the recorded way out (memo, "Recorded launch").
+    func openSettings(universalLinksOnly: Bool, completion: (@MainActor @Sendable (Bool) -> Void)?) {
+        let member = "UIApplication.open(_:options:completionHandler:)"
+        // Recorded from an active app without scenes alone, and without the option.
+        if usesScenes || applicationState != .active || universalLinksOnly { nashiUnimplemented(member) }
+        DispatchQueue.main.async {
+            MainActor.assumeIsolated {
+                if self.hasLeft { nashiUnimplemented(member) }
+                self.resignForBackground()
+                completion?(true)
+                DispatchQueue.main.async { MainActor.assumeIsolated { self.finishEnteringBackground() } }
+            }
+        }
     }
 
     /// Announces the end of the process; ending it is the caller's part.

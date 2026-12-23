@@ -84,8 +84,10 @@ open class UIApplication: UIResponder {
         windowReferences.append(WindowReference(window))
     }
     open func open(_ url: URL, options: [OpenExternalURLOptionsKey: Any] = [:], completionHandler completion: (@MainActor @Sendable (Bool) -> Void)? = nil) {
-        // The target has no Settings to leave for.
-        if url.scheme?.lowercased() == "app-settings" { nashiUnimplemented("UIApplication.open(_:options:completionHandler:)") }
+        if url.scheme == "app-settings" {
+            openSettings(universalLinksOnly: options[.universalLinksOnly] as? Bool == true, completion: completion)
+            return
+        }
         requireNobodyHandles(url, "UIApplication.open(_:options:completionHandler:)")
         // The answer comes from outside the process: after what the caller queues on the main queue next.
         DispatchQueue.main.async {
@@ -113,6 +115,7 @@ open class UIApplication: UIResponder {
     }
     private var sceneWindow: UIWindow?
     private var idleTimerDisabled = false
+    internal var hasLeft = false
     private var sceneWindowFactory: (@MainActor (UIWindowScene) -> UIWindow)?
     private var sessionRequests: DispatchSourceRead?
 
@@ -245,7 +248,7 @@ open class UIApplication: UIResponder {
     open var isRegisteredForRemoteNotifications: Bool { nashiUnimplemented("UIApplication.isRegisteredForRemoteNotifications") }
     nonisolated open var isProtectedDataAvailable: Bool { nashiUnimplemented("UIApplication.isProtectedDataAvailable") }
     nonisolated open var backgroundTimeRemaining: TimeInterval {
-        if backgroundTasks.isBackgrounded { nashiUnimplemented("UIApplication.backgroundTimeRemaining") }
+        if backgroundTasks.isRemainingTimeUnknown { nashiUnimplemented("UIApplication.backgroundTimeRemaining") }
         return .greatestFiniteMagnitude
     }
     open var supportsAlternateIcons: Bool { nashiUnimplemented("UIApplication.supportsAlternateIcons") }
@@ -336,7 +339,12 @@ open class UIApplication: UIResponder {
             state = .inactive
         }
         _ = delegate.application?(self, willFinishLaunchingWithOptions: nil)
-        _ = delegate.application?(self, didFinishLaunchingWithOptions: nil)
+        // The older method stands in only where the one with the options is missing.
+        if delegate.responds(to: #selector(UIApplicationDelegate.application(_:didFinishLaunchingWithOptions:))) {
+            _ = delegate.application?(self, didFinishLaunchingWithOptions: nil)
+        } else {
+            delegate.applicationDidFinishLaunching?(self)
+        }
         NotificationCenter.default.post(name: Self.didFinishLaunchingNotification, object: self)
         RunLoop.main.perform { [self] in
             MainActor.assumeIsolated {
