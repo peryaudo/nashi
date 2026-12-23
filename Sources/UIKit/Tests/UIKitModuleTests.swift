@@ -3004,14 +3004,8 @@ final class SwiftUIAppSceneTests: XCTestCase {
             @MainActor func verify(_ title: String, _ change: () -> Void) {
                 let scene = UIApplication.shared.connectedScenes.first as! UIWindowScene
                 let window = scene.keyWindow!
-                func settle() {
-                    for _ in 0..<5 {
-                        RunLoop.main.run(until: Date().addingTimeInterval(0.05))
-                        window.layoutIfNeeded()
-                    }
-                }
                 // The window's drawing at three pixels per point; reads in points.
-                func canvas() -> (Double, Double) -> [Int] {
+                func canvas() -> (bytes: Data, read: (Double, Double) -> [Int]) {
                     let format = UIGraphicsImageRendererFormat()
                     format.scale = 3
                     format.preferredRange = .standard
@@ -3022,24 +3016,67 @@ final class SwiftUIAppSceneTests: XCTestCase {
                                             bytesPerRow: image.width * 4, space: CGColorSpaceCreateDeviceRGB(),
                                             bitmapInfo: CGImageAlphaInfo.premultipliedLast.rawValue)!
                     context.draw(image, in: CGRect(x: 0, y: 0, width: image.width, height: image.height))
-                    return { x, y in
+                    let drawing = Data(bytes: context.data!, count: context.bytesPerRow * context.height)
+                    return (drawing, { x, y in
                         let bytes = context.data!.assumingMemoryBound(to: UInt8.self)
                         let offset = Int(y * 3) * context.bytesPerRow + Int(x * 3) * 4
                         return (0..<3).map { Int(bytes[offset + $0]) }
-                    }
+                    })
                 }
                 func views(_ view: UIView) -> [UIView] { [view] + view.subviews.flatMap(views) }
-                settle()
-                let pixel = canvas()
-                let bar = views(window).compactMap { $0 as? UINavigationBar }.first { !$0.isHidden }!
-                let line = bar.convert(bar.bounds, to: window).minY + 22
-                let background = pixel(2, line)
-                precondition(!near(background, fill), "background \(background)")
                 let step = 1.0 / 3
-                let columns = stride(from: window.bounds.width / 3, to: window.bounds.width, by: step).map { Double($0) }
-                let painted = columns.filter { !near(pixel($0 + step / 2, line), background) }
-                let inked = columns.filter { pixel($0 + step / 2, line - 4).max()! < 100
-                    || pixel($0 + step / 2, line).max()! < 100 || pixel($0 + step / 2, line + 4).max()! < 100 }
+                func darkest(of view: UIView, _ read: (Double, Double) -> [Int]) -> [Int] {
+                    let frame = view.convert(view.bounds, to: window)
+                    var found = [255, 255, 255]
+                    for y in stride(from: frame.minY + step / 2, to: frame.maxY, by: step) {
+                        for x in stride(from: frame.minX + step / 2, to: frame.maxX, by: step) {
+                            let value = read(x, y)
+                            if value.reduce(0, +) < found.reduce(0, +) { found = value }
+                        }
+                    }
+                    return found
+                }
+                // Darker than the field's fill by far: a glyph or an outline has been drawn there.
+                func marked(_ view: UIView, _ read: (Double, Double) -> [Int]) -> Bool { darkest(of: view, read).reduce(0, +) < 600 }
+                func parts() -> (bar: UINavigationBar, field: UISearchTextField, prompt: UILabel, icon: UIImageView)? {
+                    guard let bar = views(window).compactMap({ $0 as? UINavigationBar }).first(where: { !$0.isHidden }),
+                          let field = views(window).compactMap({ $0 as? UISearchTextField }).first,
+                          let prompt = views(field).compactMap({ $0 as? UILabel }).first(where: { $0.text == "Hunt" }),
+                          let icon = views(field).compactMap({ $0 as? UIImageView }).first(where: { $0.image != nil && abs($0.frame.minX - 13) < 0.01 })
+                    else { return nil }
+                    return (bar, field, prompt, icon)
+                }
+                func across(_ bar: UINavigationBar, _ pixel: (Double, Double) -> [Int])
+                    -> (background: [Int], painted: [Double], inked: [Double]) {
+                    let line = bar.convert(bar.bounds, to: window).minY + 22
+                    let background = pixel(2, line)
+                    let columns = stride(from: window.bounds.width / 3, to: window.bounds.width, by: step).map { Double($0) }
+                    let painted = columns.filter { !near(pixel($0 + step / 2, line), background) }
+                    let inked = columns.filter { pixel($0 + step / 2, line - 4).max()! < 100
+                        || pixel($0 + step / 2, line).max()! < 100 || pixel($0 + step / 2, line + 4).max()! < 100 }
+                    return (background, painted, inked)
+                }
+                // Turns the loop until `ready` holds for a drawing that the next turn repeats, or a minute has
+                // passed; the assertions on the returned drawing then say what is missing.
+                func drawn(_ ready: ((Double, Double) -> [Int]) -> Bool) -> (Double, Double) -> [Int] {
+                    let limit = Date().addingTimeInterval(60)
+                    var last = Data()
+                    while true {
+                        RunLoop.main.run(until: Date().addingTimeInterval(0.05))
+                        window.layoutIfNeeded()
+                        let (bytes, read) = canvas()
+                        if (bytes == last && ready(read)) || Date() > limit { return read }
+                        last = bytes
+                    }
+                }
+                let pixel = drawn { pixel in
+                    guard let (bar, _, prompt, icon) = parts() else { return false }
+                    let shape = across(bar, pixel)
+                    return !shape.painted.isEmpty && !shape.inked.isEmpty && marked(prompt, pixel) && marked(icon, pixel)
+                }
+                let bar = views(window).compactMap { $0 as? UINavigationBar }.first { !$0.isHidden }!
+                let (background, painted, inked) = across(bar, pixel)
+                precondition(!near(background, fill), "background \(background)")
                 let text = (title as NSString).size(withAttributes: [.font: UIFont.systemFont(ofSize: 17)]).width
                 let left = painted.first!, right = painted.last! + step
                 precondition(abs(right - left - max(44, Double(text) + 28)) <= 1, "shape \(left) \(right) for \(text)")
@@ -3055,17 +3092,6 @@ final class SwiftUIAppSceneTests: XCTestCase {
                 precondition(!near(pixel(capsule.minX + 3, capsule.minY + 3), fill), "square corner")
                 precondition(!near(pixel(capsule.midX, capsule.minY - 1), fill), "fill outside the field")
 
-                func darkest(of view: UIView, _ read: (Double, Double) -> [Int]) -> [Int] {
-                    let frame = view.convert(view.bounds, to: window)
-                    var found = [255, 255, 255]
-                    for y in stride(from: frame.minY + step / 2, to: frame.maxY, by: step) {
-                        for x in stride(from: frame.minX + step / 2, to: frame.maxX, by: step) {
-                            let value = read(x, y)
-                            if value.reduce(0, +) < found.reduce(0, +) { found = value }
-                        }
-                    }
-                    return found
-                }
                 let prompt = views(field).compactMap { $0 as? UILabel }.first { $0.text == "Hunt" }!
                 let ink = darkest(of: prompt, pixel)
                 precondition(zip(ink, [113, 113, 115]).allSatisfy { abs($0 - $1) <= 2 }, "prompt \(ink)")
@@ -3081,9 +3107,10 @@ final class SwiftUIAppSceneTests: XCTestCase {
 
                 icon.tintColor = .red
                 change()
-                settle()
+                // The magnifier's ink is no longer black once the tint is drawn.
+                let after = drawn { field.text == "a" && marked(icon, $0) && darkest(of: icon, $0)[0] > 10 }
                 precondition(field.text == "a")
-                let repainted = darkest(of: icon, canvas())
+                let repainted = darkest(of: icon, after)
                 precondition(repainted[0] >= 245 && repainted[1] <= 80 && repainted[2] <= 80, "tinted \(repainted)")
                 print("content verified")
                 exit(0)
