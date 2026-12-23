@@ -20,9 +20,10 @@ typedef struct {
 } NashiPNGText;
 
 typedef struct {
-    int gray, alpha, depth, filters, interlace;
+    int gray, alpha, depth, filters, interlace; /* depth 1: one byte of 0 or 1 per sample */
     int display_p3;             /* a cICP chunk naming Display P3 */
     int srgb_intent;            /* negative: no sRGB chunk */
+    int plain_srgb;             /* an sRGB chunk without gAMA and cHRM */
     double gamma;               /* zero: no gAMA chunk */
     const double *chromaticity; /* eight values, or NULL for none */
     uint32_t pixels_per_meter_x, pixels_per_meter_y; /* zero: no pHYs chunk */
@@ -79,7 +80,10 @@ static inline int nashi_destination_png(const unsigned char *pixels, uint32_t wi
                  options->interlace ? PNG_INTERLACE_ADAM7 : PNG_INTERLACE_NONE,
                  PNG_COMPRESSION_TYPE_DEFAULT, PNG_FILTER_TYPE_DEFAULT);
     if (options->filters) png_set_filter(png, PNG_FILTER_TYPE_BASE, options->filters);
-    if (options->srgb_intent >= 0) png_set_sRGB_gAMA_and_cHRM(png, info, options->srgb_intent);
+    if (options->srgb_intent >= 0) {
+        if (options->plain_srgb) png_set_sRGB(png, info, options->srgb_intent);
+        else png_set_sRGB_gAMA_and_cHRM(png, info, options->srgb_intent);
+    }
     if (options->gamma > 0) png_set_gAMA(png, info, options->gamma);
     if (options->chromaticity) {
         const double *c = options->chromaticity;
@@ -100,8 +104,9 @@ static inline int nashi_destination_png(const unsigned char *pixels, uint32_t wi
     /* PNG (Third Edition) cICP: P3-D65 primaries, sRGB transfer, RGB, full range. */
     if (options->display_p3)
         png_write_chunk(png, (png_const_bytep)"cICP", (png_const_bytep)"\x0c\x0d\x00\x01", 4);
+    if (options->depth == 1) png_set_packing(png);
     int passes = png_set_interlace_handling(png);
-    size_t stride = png_get_rowbytes(png, info);
+    size_t stride = options->depth == 1 ? width : png_get_rowbytes(png, info);
     for (int pass = 0; pass < passes; ++pass)
         for (uint32_t y = 0; y < height; ++y) png_write_row(png, pixels + (size_t)y * stride);
     png_write_end(png, info);
@@ -111,7 +116,7 @@ static inline int nashi_destination_png(const unsigned char *pixels, uint32_t wi
 }
 
 typedef struct {
-    int quality, progressive;
+    int quality, progressive, subsampled; /* subsampled: libjpeg's default chroma */
     unsigned density_x, density_y;
     const unsigned char *exif; /* the APP1 body, or NULL */
     size_t exif_size;
@@ -170,7 +175,7 @@ static inline int nashi_destination_jpeg(const unsigned char *pixels, uint32_t w
     jpeg_set_quality(jpeg, options->quality, TRUE);
     /* Full chroma: the colors on both sides of an edge stay apart. */
     for (int c = 0; c < jpeg->num_components; ++c)
-        jpeg->comp_info[c].h_samp_factor = jpeg->comp_info[c].v_samp_factor = 1;
+        if (!options->subsampled) jpeg->comp_info[c].h_samp_factor = jpeg->comp_info[c].v_samp_factor = 1;
     if (components != 4) {
         jpeg->JFIF_major_version = 1;
         jpeg->JFIF_minor_version = 1;

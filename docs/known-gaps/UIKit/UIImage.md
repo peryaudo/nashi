@@ -71,9 +71,9 @@ absence of the JournalingSuggestions module, also observed in oracle request
 
 ## M6 target slice
 
-The target implements the construction, attribute, resizing, tint copy and drawing APIs. Encoding
-is partial. The public probes below are unedited and unskipped. The target judge
-(`make conform FILTER=UIKit/UIImage`) reported `public 264/292 PASS (18 FAIL, 10 TRAP)`. IDs are
+The target implements the construction, attribute, resizing, tint copy, drawing and encoding APIs,
+the last by `ImageIO`'s writer. The public probes below are unedited and unskipped. The target judge
+(`make conform FILTER=UIKit/UIImage`) reported `public 270/292 PASS (21 FAIL, 1 TRAP)`. IDs are
 relative to `UIKit/UIImage/`. Besides the nine compile probes above, these remain.
 
 ### One sample of a stretched part is between two source pixels
@@ -92,34 +92,30 @@ decoder recovers the rows from the first half of this file. The goldens do not s
 a cut file the simulator keeps when drawing, and the decoder belongs to `ImageIO/ImageSource`
 (its U32).
 
-### Fails to build: cannot convert value of type `CGBitmapInfo` to expected argument type `UInt32`
-
-- `encode_format_alpha_only` — also `nil` for the color space, both of `CGContext.init`.
-
-### Traps in `UIImage.pngData()`
-
-- `encode_format_cmyk`
-- `encode_format_float_gray`
-- `encode_format_gray_one`
-- `encode_format_gray_sixteen`
-- `encode_format_mask`
-- `encode_format_wide_sixteen`
-- `encode_orientation_png`
-- `png_roundtrip_gray_sixteen`
-- `png_roundtrip_wide_sixteen`
-
-### Traps in `UIImage.jpegData(compressionQuality:)`
-
-- `encode_orientation_jpeg`
-
 ### Encoded data differs
 
-- `png_header`, `encode_format_gray_eight`: the oracle's files have the chunks IHDR, sRGB, eXIf,
-  pHYs, iDOT, IDAT (and more IDAT), IEND; the target's have four chunks.
-- `png_scale_density`: the oracle records a pHYs of three values, the target writes none.
-- `jpeg_quality`, `jpeg_quality_negative_infinity`, `jpeg_quality_positive_infinity`: the oracle's
-  data has an Exif segment and a JFIF density of 72, and 933 bytes at quality 0; the target's has
-  no Exif, density 1, 663 bytes at quality 0, and other decoded samples.
+The depth and color type of every PNG agree; the chunk lists differ. `iDOT` is a chunk of Apple's
+whose contents no source allowed here describes, and the number of `IDAT` chunks goes with it. No
+golden records the bytes of an `iCCP` chunk.
+
+| Probe | Oracle's chunks | Target's chunks |
+|---|---|---|
+| `png_header` | `IHDR,sRGB,eXIf,pHYs,iDOT,IDAT,IDAT,IEND` | `IHDR,sRGB,eXIf,pHYs,IDAT,IEND` |
+| `encode_format_gray_one`, `_gray_eight`, `_gray_sixteen`, `_float_gray` | `IHDR,eXIf,pHYs,iDOT,IDAT,IDAT,IEND` | `IHDR,eXIf,pHYs,IDAT,IEND` |
+| `encode_format_mask`, `_alpha_only` | `IHDR,iCCP,eXIf,pHYs,iDOT,IDAT,IDAT,IEND` | `IHDR,eXIf,pHYs,IDAT,IEND` |
+| `encode_format_wide_sixteen` | `IHDR,iCCP,cICP,eXIf,pHYs,iDOT,IDAT,IDAT,IEND` | `IHDR,cICP,eXIf,pHYs,IDAT,IEND` |
+
+- `jpeg_quality`, `jpeg_quality_negative_infinity`: at quality 0 the oracle records 933 bytes and
+  the target writes 793, and the decoded samples differ (first sample: oracle
+  (0.807843, 0.247059, 0.05098), target (0.992157, 0.129412, ...)). The scale over libjpeg's is
+  not established. The file's segments, sampling and densities agree.
+
+### `UIImage.pngData()` of a CMYK image traps
+
+`encode_format_cmyk`: the oracle records an 8-bit RGB PNG with an `sRGB` chunk. The conversion is
+through Apple's CMYK profile, which the target does not have (`ImageIO/ImageDestination`'s gap too).
+`jpegData` of a device or generic CMYK image writes a four-component JPEG without a profile; the
+probe traps before it reaches that call, and nothing decodes the oracle's file.
 
 ### Files, thumbnails and right-to-left copies
 
@@ -143,6 +139,9 @@ Open, not verified against the oracle, since the item's probes are all used:
 
 Besides those:
 
+- `pngData()` also traps for a masked image (`masking(_:)`), and both encoders for a float image
+  other than 32-bit gray without alpha or half-float extended sRGB, and for one wider or taller
+  than 65500 pixels. `jpegData` traps for a half-float image and for CMYK with alpha.
 - A thumbnail of a wide-color image is made in sRGB, and one of more than 16384 pixels on an axis,
   or of an animated image, traps.
 - The target has no right-to-left layout: `UIImageView` does not mirror a flagged image.

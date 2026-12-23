@@ -208,7 +208,7 @@ private func integer(_ value: Any?) -> Int? {
 }
 
 /// What the properties of one image put into its file.
-private struct ImageMetadata {
+struct ImageMetadata {
     var orientation: Int?
     var dpi: (x: Double, y: Double)?
     var resolution: (x: Double, y: Double)?
@@ -270,7 +270,7 @@ private func dictionary(_ properties: [AnyHashable: Any], _ name: String, _ know
 // MARK: - Pixels
 
 /// Samples of 8 or 16 bits, the color components of each pixel followed by its alpha.
-private struct Raster {
+struct Raster {
     var width: Int
     var height: Int
     let colors: Int
@@ -293,8 +293,8 @@ private struct Raster {
     }
 
     /// Nil when the provider does not hold the image's bytes.
-    init?(_ image: CGImage) {
-        let unsupported = "CGImageDestinationFinalize"
+    /// `deviceCMYK` takes that space's four components as they are, which only a JPEG can hold.
+    init?(_ image: CGImage, unsupported: String = "CGImageDestinationFinalize", deviceCMYK: Bool = false) {
         let bits = image.bitsPerComponent, pixel = image.bitsPerPixel
         let alpha = Int(image.bitmapInfo.rawValue & 31)
         let order = image.bitmapInfo.rawValue & 28672
@@ -318,6 +318,7 @@ private struct Raster {
                 displayP3 = true
             case "kCGColorSpaceDeviceGray", CGColorSpace.genericGrayGamma2_2: colors = 1
             case CGColorSpace.genericCMYK: colors = 4
+            case "kCGColorSpaceDeviceCMYK" where deviceCMYK: colors = 4
             default: nashiUnimplemented(unsupported)
             }
         }
@@ -499,7 +500,9 @@ private func raster(_ image: CGImage, _ options: [AnyHashable: Any]) -> Raster? 
 
 // MARK: - PNG
 
-private func encodePNG(_ raster: Raster, _ properties: [AnyHashable: Any], animationFrame: Bool) -> [UInt8]? {
+/// `plainSRGB` writes the sRGB chunk without gAMA and cHRM; `oneBit` packs gray samples of 0 and the maximum.
+func encodePNG(_ raster: Raster, _ properties: [AnyHashable: Any], animationFrame: Bool,
+               plainSRGB: Bool = false, oneBit: Bool = false) -> [UInt8]? {
     var pixels = raster
     let metadata = ImageMetadata(properties)
     let png = properties[kCGImagePropertyPNGDictionary] as? [AnyHashable: Any] ?? [:]
@@ -508,6 +511,7 @@ private func encodePNG(_ raster: Raster, _ properties: [AnyHashable: Any], anima
     var bytes = pixels.packed(alpha: pixels.hasAlpha)
     var gray = pixels.colors == 1
     var alpha = pixels.hasAlpha
+    if oneBit { bytes = bytes.map { $0 == 0 ? 0 : 1 } }
     // The frames of an animation share one header: all are RGB with alpha (U13).
     if animationFrame {
         if pixels.depth != 8 { nashiUnimplemented("CGImageDestinationFinalize") }
@@ -523,7 +527,7 @@ private func encodePNG(_ raster: Raster, _ properties: [AnyHashable: Any], anima
     options.display_p3 = pixels.displayP3 ? 1 : 0
     options.gray = gray ? 1 : 0
     options.alpha = alpha ? 1 : 0
-    options.depth = Int32(pixels.depth)
+    options.depth = oneBit ? 1 : Int32(pixels.depth)
     options.filters = (integer(png[kCGImagePropertyPNGCompressionFilter]) ?? 0) > 0
         ? Int32(integer(png[kCGImagePropertyPNGCompressionFilter])! & 0xf8) : 0
     options.interlace = integer(png[kCGImagePropertyPNGInterlaceType]) == 1 && !animationFrame ? 1 : 0
@@ -536,6 +540,7 @@ private func encodePNG(_ raster: Raster, _ properties: [AnyHashable: Any], anima
     let intent = integer(png[kCGImagePropertyPNGsRGBIntent]).flatMap { (0...3).contains($0) ? $0 : nil } ?? 0
     options.srgb_intent = gray || pixels.displayP3 || gamma != nil || chromaticity != nil ? -1 : Int32(intent)
     options.gamma = gamma ?? 0
+    options.plain_srgb = plainSRGB ? 1 : 0
     if let dpi = metadata.dpi {
         func perMeter(_ value: Double) -> UInt32 { UInt32(min(max((value / 0.0254).rounded(), 1), Double(Int32.max))) }
         options.pixels_per_meter_x = perMeter(dpi.x)
@@ -656,7 +661,7 @@ private func encodeJPEG(_ image: CGImage, _ metadata: ImageMetadata, _ propertie
 }
 
 /// What a JPEG file says beside its pixels, or nil when a block is larger than a marker segment holds.
-private func jpegSegments(_ metadata: ImageMetadata, _ properties: [AnyHashable: Any], _ image: ExifImage,
+func jpegSegments(_ metadata: ImageMetadata, _ properties: [AnyHashable: Any], _ image: ExifImage,
                           thumbnail: [UInt8]?)
     -> (progressive: Bool, density: (Int, Int), exif: [UInt8]?, iptc: [UInt8]?)? {
     let app1: [UInt8]? = Array("Exif\0\0".utf8) + exifData(metadata, image, thumbnail: thumbnail, iptc: false)
@@ -718,8 +723,8 @@ private func background(_ properties: [AnyHashable: Any], colors: Int, maximum: 
     return components.prefix(colors).map { Raster.scaled(Double($0), maximum) }
 }
 
-private func jpegStream(_ pixels: Raster, quality: Int, progressive: Bool, density: (Int, Int),
-                        exif: [UInt8]?, iptc: [UInt8]?) -> [UInt8]? {
+func jpegStream(_ pixels: Raster, quality: Int, progressive: Bool, density: (Int, Int),
+                exif: [UInt8]?, iptc: [UInt8]?, subsampled: Bool = false) -> [UInt8]? {
     var bytes: [UInt8] = []
     bytes.reserveCapacity(pixels.width * pixels.height * pixels.colors)
     for start in stride(from: 0, to: pixels.samples.count, by: pixels.colors + 1) {
@@ -731,7 +736,8 @@ private func jpegStream(_ pixels: Raster, quality: Int, progressive: Bool, densi
     }
     return withJPEGOptions(quality: quality, progressive: progressive, density: density, exif: exif,
                            iptc: iptc) { options, encoded in
-        (pixels.displayP3 ? displayP3Profile : []).withUnsafeBufferPointer { profile in
+        options.pointee.subsampled = subsampled ? 1 : 0
+        return (pixels.displayP3 ? displayP3Profile : []).withUnsafeBufferPointer { profile in
             options.pointee.icc = profile.baseAddress
             options.pointee.icc_size = profile.count
             return bytes.withUnsafeBufferPointer {
@@ -785,7 +791,7 @@ private func directory(_ entries: [ExifEntry], at offset: Int, next: Int) -> [UI
 }
 
 /// What Exif says of the image itself.
-private struct ExifImage {
+struct ExifImage {
     let width: Int
     let height: Int
     let srgb: Bool

@@ -151,8 +151,9 @@ No behavior of any member is probed here. The area that owns it, of those in `BA
 | text and fonts; `CGLayer` drawing; PDF contexts and pages; tone mapping, `AuxiliaryInfo`, `synchronizeAttributes()`, `setEDRTargetHeadroom(_:)` | none |
 
 On the target, a declared member that no area implements ends the process with `nashiUnimplemented`,
-as does the initializer with a `CGBitmapInfo` when `space` is nil (an alpha-only bitmap). With a
-color space it is the `UInt32` initializer. `typeID` is the number `CFGetTypeID` answers for a
+as does the initializer with a `CGBitmapInfo` when `space` is nil, unless it asks for an 8-bit
+alpha-only bitmap; that context has no color space, and its image is a mask
+(`UIKit/UIImage/encode_format_alpha_only`). With a color space it is the `UInt32` initializer. `typeID` is the number `CFGetTypeID` answers for a
 context ([Basics.md](../CoreFoundation/Basics.md)); only equality means anything.
 
 Not settled by any probe of this area:

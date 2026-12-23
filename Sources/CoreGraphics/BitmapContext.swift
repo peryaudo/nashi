@@ -103,7 +103,9 @@ public final class CGContext: Hashable {
     public var bitsPerComponent: Int { deferred ? 0 : storedBitsPerComponent }
     public var bitsPerPixel: Int { deferred || hidesSize ? 0 : storedBitsPerPixel }
     public var bytesPerRow: Int { deferred ? 0 : storedBytesPerRow }
-    public var colorSpace: CGColorSpace? { deferred ? nil : storedColorSpace }
+    /// The context was made without a color space; `storedColorSpace` is what it draws in.
+    var spaceless = false
+    public var colorSpace: CGColorSpace? { deferred || spaceless ? nil : storedColorSpace }
     public var bitmapInfo: CGBitmapInfo { deferred ? [] : storedBitmapInfo }
     public var alphaInfo: CGImageAlphaInfo { deferred ? .none : storedAlphaInfo }
     public init?(data: UnsafeMutableRawPointer?, width: Int, height: Int,

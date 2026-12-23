@@ -534,7 +534,17 @@ scan warning, as in U8. Rendering mode copies, mirrored orientation and alignmen
 the backing (U13–U14, U26, U53–U54). The image renderer format uses the backing alpha format and
 scale (U49). `withTintColor` keeps the backing and records the tint, which image views draw
 ([UIImageView](UIImageView.md) Q28). `animatedImage(with:duration:)` keeps its frames
-([UIImageView](UIImageView.md) Q37). Encoding is partial (see the known gaps).
+([UIImageView](UIImageView.md) Q37).
+
+Encoding goes through ImageIO's writer. It writes one-bit gray at one bit, other gray at 8 or 16
+bits, 32-bit float gray as 16 bits, 16-bit Display P3 at 16 bits with `cICP`, and a mask as gray
+with alpha (U48); a PNG says 72 pixels per inch per unit of scale (U45), a JPEG the same number in
+JFIF (U45, U47), and both say the orientation in Exif (U43, U44). JPEG subsamples chroma below
+quality 1 (U47). Where no golden decides, the target clips float gray to 0...1 (NaN is 0), takes the
+mask's samples as ImageIO's writer does (the sample is the coverage of black,
+[ImageDestination](../ImageIO/ImageDestination.md) U36), writes no density for a scale that is not
+finite, and leaves the orientation out for `up`. The chunk lists differ and a CMYK PNG traps (see
+the known gaps).
 
 Drawing puts the stored pixels through the orientation of D9 into the destination, under the
 call's blend mode and alpha (U16, U17, U21). A tinted image draws the tint through its alpha
@@ -691,6 +701,11 @@ simulator's behavior is not observed.
   flag, also after `withRenderingMode(_:)` and `withHorizontallyFlippedOrientation()`,
   `isEqual(_:)` of the copy and its source, `cgImage` identity, orientation and samples of
   `draw(at:)`. It would take one bitmap image and its copy.
+- Encoding, further inputs: the decoded samples of the PNG and JPEG data of a mask, an alpha-only
+  image, a float gray image with values below 0, above 1 and NaN, and CMYK images over several
+  colors; the depth and color type for 2- and 4-bit gray, indexed images, gray with alpha and a
+  `decode` array; `pHYs` and the JFIF density at scales that are not whole, and the Exif orientation
+  and resolution tags; `pngData()` of a masked image and of a half-float image with extended range.
 - U48: encoding a genuine non-mask CGImage with alphaInfo.alphaOnly.
   The direct gray-space CGImage initializer returned nil in the initial
   UIImage oracle run. The optional nil-space CGContext initializer followed

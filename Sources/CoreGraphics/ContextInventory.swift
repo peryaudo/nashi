@@ -12,15 +12,17 @@ extension CGContext {
         public init() { nashiUnimplemented("CGContext.AuxiliaryInfo.init()") }
     }
 
-    // Without a color space (an alpha-only bitmap) the initializer is not implemented.
+    // Without a color space only an 8-bit alpha-only bitmap is made.
     public convenience init?(data: UnsafeMutableRawPointer?, width: Int, height: Int,
                              bitsPerComponent: Int, bytesPerRow: Int, space: CGColorSpace?,
                              bitmapInfo: CGBitmapInfo) {
-        guard let space else {
+        if space == nil && (bitmapInfo.rawValue != CGImageAlphaInfo.alphaOnly.rawValue || bitsPerComponent != 8) {
             nashiUnimplemented("CGContext.init(data:width:height:bitsPerComponent:bytesPerRow:space:bitmapInfo:)")
         }
         self.init(data: data, width: width, height: height, bitsPerComponent: bitsPerComponent,
-                  bytesPerRow: bytesPerRow, space: space, bitmapInfo: bitmapInfo.rawValue)
+                  bytesPerRow: bytesPerRow, space: space ?? CGColorSpaceCreateDeviceGray(),
+                  bitmapInfo: bitmapInfo.rawValue)
+        spaceless = space == nil
     }
     public convenience init?(data: UnsafeMutableRawPointer?, width: Int, height: Int,
                              bitsPerComponent: Int, bytesPerRow: Int, space: CGColorSpace?,

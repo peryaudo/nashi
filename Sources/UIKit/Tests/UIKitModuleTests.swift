@@ -1023,6 +1023,92 @@ final class UIKitImportTests: XCTestCase {
         XCTAssertTrue(ran.silentSuccess, ran.everything)
     }
 
+    // UIImage.md U43-U48: what the encoders take and what their files say of scale and orientation.
+    func testImageEncodingFormatsOrientationsAndDensity() throws {
+        let build = try ModuleBuild.made()
+        let source = """
+            import Foundation
+            import UIKit
+            func expect(_ condition: Bool, _ line: UInt = #line) { precondition(condition, "line \\(line)") }
+            func image(_ bytes: [UInt8], bits: Int, space: CGColorSpace, info: UInt32 = 0) -> CGImage {
+                CGImage(width: 8, height: 2, bitsPerComponent: bits, bitsPerPixel: bits, bytesPerRow: bits,
+                        space: space, bitmapInfo: CGBitmapInfo(rawValue: info),
+                        provider: CGDataProvider(data: Data(bytes) as CFData)!, decode: nil,
+                        shouldInterpolate: false, intent: .defaultIntent)!
+            }
+            func chunk(_ name: String, _ data: Data) -> [UInt8]? {
+                let bytes = [UInt8](data)
+                var offset = 8
+                while offset + 12 <= bytes.count {
+                    let length = bytes[offset..<offset + 4].reduce(0) { $0 * 256 + Int($1) }
+                    if Array(bytes[offset + 4..<offset + 8]) == Array(name.utf8) {
+                        return Array(bytes[offset + 8..<offset + 8 + length])
+                    }
+                    offset += length + 12
+                }
+                return nil
+            }
+            func gray(_ image: UIImage) -> [UInt8] {
+                let cg = image.cgImage!
+                let context = CGContext(data: nil, width: cg.width, height: cg.height, bitsPerComponent: 8,
+                                        bytesPerRow: cg.width, space: CGColorSpaceCreateDeviceGray(),
+                                        bitmapInfo: CGImageAlphaInfo.none.rawValue)!
+                context.draw(cg, in: CGRect(x: 0, y: 0, width: cg.width, height: cg.height))
+                let data = context.data!.assumingMemoryBound(to: UInt8.self)
+                return Array(UnsafeBufferPointer(start: data, count: cg.width * cg.height))
+            }
+
+            // One bit per pixel stays one bit.
+            let oneBit = image([0b10101010, 0b01010101], bits: 1, space: CGColorSpaceCreateDeviceGray())
+            let packed = UIImage(cgImage: oneBit).pngData()!
+            expect(chunk("IHDR", packed)!.suffix(5) == [1, 0, 0, 0, 0])
+            expect(gray(UIImage(data: packed)!) == (0..<16).map { ($0 + $0 / 8) % 2 == 0 ? 255 : 0 })
+
+            // Float gray is clipped to 16-bit gray.
+            let floats: [Float] = [-1, 0, 0.5, 1, 2, .nan, .infinity, -.infinity]
+            let words = (floats + floats).flatMap { value in
+                (0..<4).map { UInt8(truncatingIfNeeded: value.bitPattern >> (24 - 8 * $0)) }
+            }
+            let float = image(words, bits: 32, space: CGColorSpaceCreateDeviceGray(),
+                              info: CGBitmapInfo.floatComponents.rawValue)
+            let deep = UIImage(data: UIImage(cgImage: float).pngData()!)!
+            expect(deep.cgImage!.bitsPerComponent == 16)
+            expect(gray(deep) == gray(deep).indices.map { [0, 0, 128, 255, 255, 0, 255, 0][$0 % 8] })
+            expect(UIImage(cgImage: float).jpegData(compressionQuality: 1) != nil)
+
+            // Every orientation returns, and the density is 72 per inch at scale 1.
+            let plain = image([0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], bits: 8,
+                              space: CGColorSpaceCreateDeviceGray())
+            for raw in 0..<8 {
+                let turned = UIImage(cgImage: plain, scale: 3, orientation: UIImage.Orientation(rawValue: raw)!)
+                let png = turned.pngData()!
+                expect(UIImage(data: png)!.imageOrientation.rawValue == raw)
+                expect(UIImage(data: turned.jpegData(compressionQuality: 1)!)!.imageOrientation.rawValue == raw)
+                expect(chunk("pHYs", png) == [0, 0, 33, 56, 0, 0, 33, 56, 1])
+            }
+            // A scale that is no density leaves none.
+            for scale in [CGFloat.nan, .infinity, 1e308] {
+                let odd = UIImage(cgImage: plain, scale: scale, orientation: .up)
+                expect(chunk("pHYs", odd.pngData()!) == nil)
+                expect(odd.jpegData(compressionQuality: 1) != nil)
+            }
+
+            // An alpha-only context made without a color space keeps none and gives a mask.
+            let context = CGContext(data: nil, width: 4, height: 4, bitsPerComponent: 8, bytesPerRow: 4,
+                                    space: nil, bitmapInfo: CGBitmapInfo(rawValue: CGImageAlphaInfo.alphaOnly.rawValue))!
+            expect(context.colorSpace == nil)
+            context.setFillColor(gray: 1, alpha: 0.5)
+            context.fill(CGRect(x: 0, y: 0, width: 4, height: 4))
+            let mask = context.makeImage()!
+            expect(mask.isMask)
+            expect(chunk("IHDR", UIImage(cgImage: mask).pngData()!)!.suffix(5) == [8, 4, 0, 0, 0])
+            """
+        let compiled = try build.compile(source, name: "image-encoding", with: build.flags)
+        XCTAssertTrue(compiled.ended.silentSuccess, compiled.ended.everything)
+        let ran = try execute([compiled.program.path])
+        XCTAssertTrue(ran.silentSuccess, ran.everything)
+    }
+
     // UIImageView Q48, `cap_zero_center_outer_edge`: the stretched rows at y = 6.
     func testImageViewZeroCapCenterAtOuterEdge() throws {
         let build = try ModuleBuild.made()

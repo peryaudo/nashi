@@ -30,9 +30,9 @@ Encoders.
 
 - `png_header`: only the chunk lists differ; depth, color type, decoded image, samples and repeat
   equality agree (U33). For the 8-bit ranges the oracle records
-  `IHDR,sRGB,eXIf,pHYs,iDOT,IDAT,IDAT,IEND` and the target writes `IHDR,sRGB,IDAT,IEND`; for the
-  extended range `IHDR,iCCP,cICP,eXIf,pHYs,iDOT,IDAT,IDAT,IEND` against `IHDR,cICP,IDAT,IEND`.
-  The contents of `iCCP`, `eXIf`, `pHYs` and `iDOT` are not recorded. A reader that ignores `cICP`
+  `IHDR,sRGB,eXIf,pHYs,iDOT,IDAT,IDAT,IEND` and the target writes `IHDR,sRGB,eXIf,pHYs,IDAT,IEND`; for the
+  extended range `IHDR,iCCP,cICP,eXIf,pHYs,iDOT,IDAT,IDAT,IEND` against
+  `IHDR,cICP,eXIf,pHYs,IDAT,IEND`. The contents of `iCCP` and `iDOT` are not recorded. A reader that ignores `cICP`
   takes the target's extended-range samples for sRGB.
 - `jpeg_header`: at quality 0 the decoded samples differ; the encoder's quantization at each quality
   is not established. Nontransparent/opaque, first sample: oracle (0.458824, 0.243137, 0.74902),

@@ -410,16 +410,21 @@ open class UIImage: NSObject, NSSecureCoding, NSItemProviderReading, NSItemProvi
     open func drawAsPattern(in rect: CGRect) { nashiDrawPattern(in: rect) }
     public func pngData() -> Data? {
         guard let backing else { return nil }
-        guard orientation == .up, let data = nashiPNGData(backing) else { nashiUnimplemented("UIImage.pngData()") }
+        guard let data = nashiPNGData(backing, orientation: exifOrientation, scale: storedScale) else {
+            nashiUnimplemented("UIImage.pngData()")
+        }
         return data
     }
     public func jpegData(compressionQuality: CGFloat) -> Data? {
         guard let backing else { return nil }
-        guard orientation == .up, let data = nashiJPEGData(backing, quality: compressionQuality) else {
+        guard let data = nashiJPEGData(backing, quality: compressionQuality,
+                                       orientation: exifOrientation, scale: storedScale) else {
             nashiUnimplemented("UIImage.jpegData(compressionQuality:)")
         }
         return data
     }
+    // Indexed by `Orientation`'s raw value: the inverse of `decode`'s mapping.
+    private var exifOrientation: Int { [1, 3, 8, 6, 2, 4, 5, 7][orientation.rawValue] }
 }
 
 public struct UIImageReader {}
