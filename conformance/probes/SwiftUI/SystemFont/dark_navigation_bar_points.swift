@@ -96,7 +96,7 @@ func probe_SwiftUI_SystemFont_dark_navigation_bar_points(_ r: Recorder) {
     let root = NavigationStack {
         List { Color.clear.frame(height: 40) }
             .navigationTitle("Harbor")
-            .toolbar { ToolbarItem { Button("Quail", action: {}) } }
+            .toolbar { ToolbarItem { Button(action: {}, label: { Text("Quail") }) } }
     }
     present(root) { window in
         guard let canvas = draw(window) else {

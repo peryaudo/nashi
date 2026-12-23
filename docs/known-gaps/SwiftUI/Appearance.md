@@ -57,10 +57,10 @@ neither the thumbs of `Toggle` and `Slider` nor anything of a segmented `Picker`
 in the environment alone does not reach the parts UIKit's traits color: the bar's titles, the back button and the search field. Views of
 UIKit that SwiftUI does not host are outside this list.
 
-Two public probes with recorded answers do not run on the target: `SystemFont/dark_navigation_bar_points` names
-`Button(_:action:)` with a title, which the target does not declare, and `SystemFont/dark_back_button_points` traps at
-`View.tint(_:)` around a `NavigationStack`. Their values other than the tinted ones were compared by hand with the same views built
-with `Button(action:label:)` and without the tint, and agree.
+Open, not verified against the oracle on the target: the back button under `tint(.red)` on a `NavigationStack`. The oracle recorded the
+same circle and mark as without it ([memo](../../spec/SwiftUI/Appearance.md#dark-style-of-the-systems-parts-m10)), but
+`View.tint(_:)` around a `NavigationStack` traps on the target, and a probe of its own would pass the item's bound of six.
+`SystemFont/dark_back_button_points` now asks the untinted case only.
 
 ## Public judge
 

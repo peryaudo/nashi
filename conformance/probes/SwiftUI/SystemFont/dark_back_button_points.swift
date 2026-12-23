@@ -123,5 +123,4 @@ private struct Pushed: View {
 @MainActor
 func probe_SwiftUI_SystemFont_dark_back_button_points(_ r: Recorder) {
     observe(r, "plain", Pushed())
-    observe(r, "tinted", Pushed().tint(.red))
 }

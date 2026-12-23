@@ -337,6 +337,6 @@ is asked:
 
 The answers are in [the Appearance memo](../../spec/SwiftUI/Appearance.md#dark-style-of-the-systems-parts-m10).
 
-- `dark_navigation_bar_points` fails to build on the target: it names `Button(_:action:)` with a title, which is not declared.
-- `dark_back_button_points` traps at `View.tint(_:)` around a `NavigationStack`, so its untinted half is not judged either.
+- Open, not verified against the oracle on the target: the back button under `tint(.red)`, since `View.tint(_:)` around a
+  `NavigationStack` traps there. No probe asks it now.
 - `dark_search_field_points` and `dark_segmented_spinner_points` are quarantined: the oracle's runs did not agree.
