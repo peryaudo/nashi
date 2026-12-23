@@ -12,6 +12,30 @@
       "value": 3
     },
     {
+      "key": "space.defaultAdvance.sum",
+      "kind": "value",
+      "value": 569.0
+    },
+    {
+      "key": "space.defaultAdvance.each",
+      "kind": "value",
+      "value": [
+        [569.0, 0.0]
+      ]
+    },
+    {
+      "key": "space.verticalAdvance.sum",
+      "kind": "value",
+      "value": 569.0
+    },
+    {
+      "key": "space.verticalAdvance.each",
+      "kind": "value",
+      "value": [
+        [569.0, 0.0]
+      ]
+    },
+    {
       "key": "space.default.overall",
       "kind": "value",
       "value": [0.0, 0.0, 0.0, 0.0]
@@ -66,6 +90,30 @@
       "value": 98
     },
     {
+      "key": "noBreakSpace.defaultAdvance.sum",
+      "kind": "value",
+      "value": 569.0
+    },
+    {
+      "key": "noBreakSpace.defaultAdvance.each",
+      "kind": "value",
+      "value": [
+        [569.0, 0.0]
+      ]
+    },
+    {
+      "key": "noBreakSpace.verticalAdvance.sum",
+      "kind": "value",
+      "value": 569.0
+    },
+    {
+      "key": "noBreakSpace.verticalAdvance.each",
+      "kind": "value",
+      "value": [
+        [569.0, 0.0]
+      ]
+    },
+    {
       "key": "noBreakSpace.default.overall",
       "kind": "value",
       "value": [0.0, 0.0, 0.0, 0.0]
@@ -110,6 +158,84 @@
       "value": [false]
     },
     {
+      "key": "narrowNoBreakSpace.found",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "narrowNoBreakSpace.glyph",
+      "kind": "value",
+      "value": 2037
+    },
+    {
+      "key": "narrowNoBreakSpace.defaultAdvance.sum",
+      "kind": "value",
+      "value": 410.0
+    },
+    {
+      "key": "narrowNoBreakSpace.defaultAdvance.each",
+      "kind": "value",
+      "value": [
+        [410.0, 0.0]
+      ]
+    },
+    {
+      "key": "narrowNoBreakSpace.verticalAdvance.sum",
+      "kind": "value",
+      "value": 410.0
+    },
+    {
+      "key": "narrowNoBreakSpace.verticalAdvance.each",
+      "kind": "value",
+      "value": [
+        [410.0, 0.0]
+      ]
+    },
+    {
+      "key": "narrowNoBreakSpace.default.overall",
+      "kind": "value",
+      "value": [0.0, 0.0, 0.0, 0.0]
+    },
+    {
+      "key": "narrowNoBreakSpace.default.overallIsNull",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "narrowNoBreakSpace.default.each",
+      "kind": "value",
+      "value": [
+        [0.0, 0.0, 0.0, 0.0]
+      ]
+    },
+    {
+      "key": "narrowNoBreakSpace.default.eachIsNull",
+      "kind": "value",
+      "value": [false]
+    },
+    {
+      "key": "narrowNoBreakSpace.vertical.overall",
+      "kind": "value",
+      "value": [102.0, -205.0, 0.0, 0.0]
+    },
+    {
+      "key": "narrowNoBreakSpace.vertical.overallIsNull",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "narrowNoBreakSpace.vertical.each",
+      "kind": "value",
+      "value": [
+        [102.0, -205.0, 0.0, 0.0]
+      ]
+    },
+    {
+      "key": "narrowNoBreakSpace.vertical.eachIsNull",
+      "kind": "value",
+      "value": [false]
+    },
+    {
       "key": "enSpace.found",
       "kind": "value",
       "value": true
@@ -118,6 +244,30 @@
       "key": "enSpace.glyph",
       "kind": "value",
       "value": 1999
+    },
+    {
+      "key": "enSpace.defaultAdvance.sum",
+      "kind": "value",
+      "value": 1024.0
+    },
+    {
+      "key": "enSpace.defaultAdvance.each",
+      "kind": "value",
+      "value": [
+        [1024.0, 0.0]
+      ]
+    },
+    {
+      "key": "enSpace.verticalAdvance.sum",
+      "kind": "value",
+      "value": 1024.0
+    },
+    {
+      "key": "enSpace.verticalAdvance.each",
+      "kind": "value",
+      "value": [
+        [1024.0, 0.0]
+      ]
     },
     {
       "key": "enSpace.default.overall",
@@ -174,6 +324,30 @@
       "value": 2000
     },
     {
+      "key": "emSpace.defaultAdvance.sum",
+      "kind": "value",
+      "value": 2048.0
+    },
+    {
+      "key": "emSpace.defaultAdvance.each",
+      "kind": "value",
+      "value": [
+        [2048.0, 0.0]
+      ]
+    },
+    {
+      "key": "emSpace.verticalAdvance.sum",
+      "kind": "value",
+      "value": 2048.0
+    },
+    {
+      "key": "emSpace.verticalAdvance.each",
+      "kind": "value",
+      "value": [
+        [2048.0, 0.0]
+      ]
+    },
+    {
       "key": "emSpace.default.overall",
       "kind": "value",
       "value": [0.0, 0.0, 0.0, 0.0]
@@ -220,5 +394,5 @@
   ],
   "schema": 1,
   "screenshots": [],
-  "source_sha256": "f1fcc00505541ccda7d955554a19fa3c07035770c9d511b91273c0bf0027a423"
+  "source_sha256": "6c7e1139155ceb20fd9dabf5bff5a108856f905b94dd4736902a29f9296c814a"
 }

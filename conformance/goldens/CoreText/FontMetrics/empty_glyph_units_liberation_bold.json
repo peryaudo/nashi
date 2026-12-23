@@ -12,6 +12,30 @@
       "value": 3
     },
     {
+      "key": "space.defaultAdvance.sum",
+      "kind": "value",
+      "value": 569.0
+    },
+    {
+      "key": "space.defaultAdvance.each",
+      "kind": "value",
+      "value": [
+        [569.0, 0.0]
+      ]
+    },
+    {
+      "key": "space.verticalAdvance.sum",
+      "kind": "value",
+      "value": 569.0
+    },
+    {
+      "key": "space.verticalAdvance.each",
+      "kind": "value",
+      "value": [
+        [569.0, 0.0]
+      ]
+    },
+    {
       "key": "space.default.overall",
       "kind": "value",
       "value": [0.0, 0.0, 0.0, 0.0]
@@ -66,6 +90,30 @@
       "value": 98
     },
     {
+      "key": "noBreakSpace.defaultAdvance.sum",
+      "kind": "value",
+      "value": 569.0
+    },
+    {
+      "key": "noBreakSpace.defaultAdvance.each",
+      "kind": "value",
+      "value": [
+        [569.0, 0.0]
+      ]
+    },
+    {
+      "key": "noBreakSpace.verticalAdvance.sum",
+      "kind": "value",
+      "value": 569.0
+    },
+    {
+      "key": "noBreakSpace.verticalAdvance.each",
+      "kind": "value",
+      "value": [
+        [569.0, 0.0]
+      ]
+    },
+    {
       "key": "noBreakSpace.default.overall",
       "kind": "value",
       "value": [0.0, 0.0, 0.0, 0.0]
@@ -108,9 +156,87 @@
       "key": "noBreakSpace.vertical.eachIsNull",
       "kind": "value",
       "value": [false]
+    },
+    {
+      "key": "narrowNoBreakSpace.found",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "narrowNoBreakSpace.glyph",
+      "kind": "value",
+      "value": 2037
+    },
+    {
+      "key": "narrowNoBreakSpace.defaultAdvance.sum",
+      "kind": "value",
+      "value": 410.0
+    },
+    {
+      "key": "narrowNoBreakSpace.defaultAdvance.each",
+      "kind": "value",
+      "value": [
+        [410.0, 0.0]
+      ]
+    },
+    {
+      "key": "narrowNoBreakSpace.verticalAdvance.sum",
+      "kind": "value",
+      "value": 410.0
+    },
+    {
+      "key": "narrowNoBreakSpace.verticalAdvance.each",
+      "kind": "value",
+      "value": [
+        [410.0, 0.0]
+      ]
+    },
+    {
+      "key": "narrowNoBreakSpace.default.overall",
+      "kind": "value",
+      "value": [0.0, 0.0, 0.0, 0.0]
+    },
+    {
+      "key": "narrowNoBreakSpace.default.overallIsNull",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "narrowNoBreakSpace.default.each",
+      "kind": "value",
+      "value": [
+        [0.0, 0.0, 0.0, 0.0]
+      ]
+    },
+    {
+      "key": "narrowNoBreakSpace.default.eachIsNull",
+      "kind": "value",
+      "value": [false]
+    },
+    {
+      "key": "narrowNoBreakSpace.vertical.overall",
+      "kind": "value",
+      "value": [102.0, -205.0, 0.0, 0.0]
+    },
+    {
+      "key": "narrowNoBreakSpace.vertical.overallIsNull",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "narrowNoBreakSpace.vertical.each",
+      "kind": "value",
+      "value": [
+        [102.0, -205.0, 0.0, 0.0]
+      ]
+    },
+    {
+      "key": "narrowNoBreakSpace.vertical.eachIsNull",
+      "kind": "value",
+      "value": [false]
     }
   ],
   "schema": 1,
   "screenshots": [],
-  "source_sha256": "f30bc1c7b9e10a51d92851eafbbf1d64a0fb094f599ee2b527b8cd6690463017"
+  "source_sha256": "bc972cb7777bcc6218c0e5ba9fd5e141712d5217991fdb6bb35b65a08cb18720"
 }
