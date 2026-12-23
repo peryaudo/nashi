@@ -188,6 +188,108 @@ class DisputeGate(unittest.TestCase):
         self.assertIn(f"git grep could not look for the gaps entry in {GAPS}", self.result["reason"])
         self.assertEqual(self.commands("harness/land "), [])
 
+    def assert_waits_then_lands(self, steps, status):
+        """A run that waits keeps the dispute; the next run of the kept branch settles it before Land."""
+        self.run_gate(steps)
+        self.assertEqual(self.result["status"], status, self.result)
+        self.assertNotIn("answered probe finding", self.result["reason"])
+        (number, reason, _), = steps.kept_records["Foundation/Demo"]
+        self.assertEqual((number, reason), (1, DISPUTED))
+
+        later = GateSteps(classified(), implementers=[work(), work()], authors=[])
+        later.kept_records = steps.kept_records
+        later.kept_branch = lambda slug: True
+        later.behind_main = lambda directory: False
+        # Only a record without a classification is put to the reviewer and the implementer again.
+        classification = steps.kept_records["Foundation/Demo"][0][2]
+        if classification:
+            later.answers["nashi-reviewer"] = iter([{"findings": []}] * 2)
+        self.run_gate(later)
+        self.assertEqual(self.result["status"], "landed", self.result)
+        self.assertEqual(len(self.tasks("reviewer")), 1 if classification else 3)
+        self.assertEqual(any(MARKER in task for task in self.tasks("implementer")), not classification)
+        grep = self.commands("git grep ")[-1]
+        self.assertLess(grep, self.commands("harness/land ")[0])
+        self.assertEqual(later.kept_records, {})
+
+    def waiting_steps(self, written=0):
+        steps = GateSteps(classified(), written)
+        steps.answers["nashi-reviewer"] = iter([{"findings": []}])
+        return steps
+
+    def test_app_recording_wait_keeps_the_dispute(self):
+        steps = self.waiting_steps()
+        steps.app_recording_requested = lambda directory, slug: steps.implementers_done() == 2
+        steps.implementers_done = lambda: sum(e["type"] == "nashi-implementer" for e in steps.events)
+        command = steps.command
+        steps.command = lambda directory, line: (
+            dict(exit=0, json='{"status":"waiting","paths":[]}', tail="")
+            if line.startswith("../../harness/app-recording ") else command(directory, line))
+        self.assert_waits_then_lands(steps, "waiting-for-oracle")
+
+    def test_unreachable_mac_keeps_the_dispute(self):
+        steps = self.waiting_steps()
+        steps.answers["nashi-probe-author"] = iter(
+            [work(REFUSAL), work(SECOND, areas=["Foundation/Demo"])])
+        steps.answers["nashi-implementer"] = iter([
+            work(probeFindings=[FINDING]),
+            work(probeFindings=[NEXT], raisedAgain=[1], raisedAgainReasons=[DISPUTE])])
+        command = steps.command
+        steps.command = lambda directory, line: (
+            dict(exit=6, json="", tail="") if line.startswith("harness/oracle-request ") else command(directory, line))
+        self.assert_waits_then_lands(steps, "waiting-for-oracle")
+
+    def test_undetermined_codex_check_keeps_the_dispute(self):
+        steps = self.waiting_steps()
+        steps.branch_changes = lambda directory, paths: (
+            "harness/long-run" in paths and sum(e["type"] == "nashi-implementer" for e in steps.events) == 2)
+        command = steps.command
+
+        def check(directory, line):
+            if line == "git rev-parse --verify HEAD":
+                return dict(exit=0, output="a" * 40, tail="")
+            if line.startswith("git status "):
+                return dict(exit=0, output="", tail="")
+            if line.startswith("harness/agent-run --check-"):
+                reply = '{"status":"undetermined","reason":"usage limit"}'
+                return dict(exit=75, json=reply, output=reply, tail=reply)
+            return command(directory, line)
+
+        steps.command = check
+        self.assert_waits_then_lands(steps, "blocked")
+
+    def test_landing_wait_keeps_the_classified_dispute(self):
+        steps = GateSteps(classified())
+        steps.lands = iter([{"status": "waiting-for-oracle", "phases": {"oracle_waiting": True}}])
+        self.assert_waits_then_lands(steps, "waiting-for-oracle")
+
+    def test_kept_classified_dispute_without_its_entry_is_asked_for_once(self):
+        steps = GateSteps(classified(), written=1, implementers=[work(), work()], authors=[])
+        steps.answers["nashi-reviewer"] = iter([{"findings": []}] * 2)
+        steps.kept_records["Foundation/Demo"] = [[1, DISPUTED, [GAPS, GAP]]]
+        steps.kept_branch = lambda slug: True
+        steps.behind_main = lambda directory: False
+        self.run_gate(steps)
+        self.assertEqual((self.result["status"], self.result["reason"]),
+                         ("stuck", f'{DISPUTED}\n\nthe gaps entry "{MARKER}" is missing from {GAPS}'))
+        self.assertEqual(sum(MARKER in task for task in self.tasks("implementer")), 1)
+        self.assertEqual(self.commands("harness/land "), [])
+        self.assertEqual(steps.kept_records, {})
+
+    def test_new_branch_drops_the_kept_disputes(self):
+        steps = GateSteps(classified(), implementers=[work()], authors=[])
+        steps.kept_records["Foundation/Demo"] = [[1, DISPUTED, None]]
+        self.run_gate(steps)
+        self.assertEqual(self.result["status"], "landed", self.result)
+        self.assertEqual(self.commands("git grep "), [])
+        self.assertEqual(steps.kept_records, {})
+
+    def test_stuck_dispute_is_not_kept(self):
+        steps = GateSteps(classified("crash"))
+        self.run_gate(steps)
+        self.assertEqual(self.result["status"], "stuck")
+        self.assertEqual(steps.kept_records, {})
+
     def test_invalid_classification_is_refused(self):
         twice = {"disputes": classified()["disputes"] * 2}
         for answer, diagnostic in (

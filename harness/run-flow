@@ -187,6 +187,37 @@ class Driver:
     def reset_review_rounds(self, item):
         self.review_rounds_path(item).unlink(missing_ok=True)
 
+    def disputes_path(self, item):
+        return self.state_dir / "disputes" / (item.replace("/", "_") + ".json")
+
+    def kept_disputes(self, item):
+        """The disputes a closed set keeps between runs (harness/item-result.md, kept disputes)."""
+        path = self.disputes_path(item)
+        try:
+            record = self.resume.decode(self.resume.read_text(path))
+            if record.keys() == {"version", "item", "disputes"} and record["version"] == 1 and record["item"] == item:
+                numbers = set()
+                for number, reason, entry in record["disputes"]:
+                    if not (type(number) is int and number > 0 and number not in numbers and self.common.text(reason)
+                            and (entry is None or len(entry) == 2 and self.common.text(entry[1])
+                                 and re.fullmatch(r"docs/known-gaps/" + self.common.AREA + r"\.md", entry[0]))):
+                        break
+                    numbers.add(number)
+                else:
+                    if numbers:
+                        return record["disputes"]
+        except FileNotFoundError:
+            return []
+        except (OSError, ValueError, TypeError, KeyError, AttributeError, RecursionError):
+            pass
+        raise HarnessDefect(f"unreadable or inconsistent kept dispute record: {path}")
+
+    def keep_disputes(self, item, disputes):
+        self.resume.write(self.disputes_path(item), dict(version=1, item=item, disputes=disputes))
+
+    def drop_disputes(self, item):
+        self.disputes_path(item).unlink(missing_ok=True)
+
     def behind_main(self, directory):
         return self.start_git(directory, "merge-base", "--is-ancestor", "main", f"refs/heads/item/{self.slug}",
                               exits=(0, 1)).returncode == 1

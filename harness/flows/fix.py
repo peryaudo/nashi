@@ -545,8 +545,12 @@ class Item(ItemStart):
             self.stuck("--record-only is no longer supported by fuzz items")
         self.resume = self.args.get("resume", "Oracle")
         restored_areas = self.args.get("restored_areas", [])
-        if not self.args.get("started"):
-            if self.start_worktree():
+        if self.args.get("started"):
+            self.restore_disputes()
+        else:
+            behind = self.start_worktree()
+            self.restore_disputes()
+            if behind:
                 restored_areas = self.start_rebase()
             self.resume = self.resume_from()
             if self.resume != "Work":
@@ -782,6 +786,7 @@ class Item(ItemStart):
         self.reviews += 1
         self.review_round = self.steps.review_rounds(self.item) + 1
         closed = self.probes_closed()
+        self.keep_disputes()
         file = f"{self.wt}/conformance/holdout/.review-findings.json"
         task = (f"Review the item's diff. Before you answer, write the findings of your answer to {file}, "
                 "below the repository root, with the Write tool, as harness/review-findings.md states.")
@@ -1043,24 +1048,52 @@ class Item(ItemStart):
     def settle_disputes(self):
         """The dispute gate before Land (harness/item-result.md).
 
-        Return the implementer task that writes the gaps entries of newly classified
+        Return the implementer task that writes the missing gaps entries of classified
         disputes, or None when no dispute keeps the item from Land.
         """
         new = {number: reason for number, reason in self.disputes.items() if number not in self.gap_entries}
         if new:
             if not self.probes_closed():
                 self.stuck("")
-            return self.classify_disputes(new)
-        for number, (path, marker) in self.gap_entries.items():
-            ran = self.run(self.wt, f"git grep -q -F -e {quote(marker)} HEAD -- {path}", True)
-            if not ran or ran.get("exit") not in (0, 1):
-                self.defect(f"git grep could not look for the gaps entry in {path}")
-            if ran["exit"] == 1:
+            self.classify_disputes(new)
+            self.keep_disputes()
+        unwritten = [number for number in self.gap_entries
+                     if number in new or not self.entry_written(number)]
+        for number in unwritten:
+            if number in self.handed:
+                path = self.gap_entries[number][0]
                 if number in self.settled:
                     self.disputes[number] = self.settled.pop(number)
-                self.stuck(f"the gaps entry \"{marker}\" is missing from {path}")
+                self.stuck(f"the gaps entry \"{self.marker(number)}\" is missing from {path}")
+        if unwritten:
+            self.handed.update(unwritten)
+            return self.gaps_task(unwritten)
         self.settled.update(self.disputes)
         self.disputes.clear()
+        self.keep_disputes()
+
+    def marker(self, number):
+        return f"Disputed probe finding {digest({**self.settled, **self.disputes}[number])}"
+
+    def entry_written(self, number):
+        path = self.gap_entries[number][0]
+        ran = self.run(self.wt, f"git grep -q -F -e {quote(self.marker(number))} HEAD -- {path}", True)
+        if not ran or ran.get("exit") not in (0, 1):
+            self.defect(f"git grep could not look for the gaps entry in {path}")
+        return ran["exit"] == 0
+
+    def gaps_task(self, numbers):
+        writes = []
+        for number in numbers:
+            path, gap = self.gap_entries[number]
+            writes.append(f"In {path}, a line holding `{self.marker(number)}` for: {gap}\n{self.disputes.get(number) or self.settled[number]}")
+        task = ("The reviewer classified the disputes below as asking only for a probe or a recording the closed "
+                "probe set does not allow. Write each into its gaps file as open and commit, as PROMPT.md §7.6, "
+                "\"When no rule explains the recordings\", says: what the oracle records, what the target gives "
+                "and which recording could settle it. A new file starts with the SPDX comment and "
+                "`# <Module>/<Area>`. Keep the quoted marker in each entry.\n\n" + "\n\n".join(writes))
+        self.last_judge = task
+        return task
 
     def classify_disputes(self, disputes):
         self.enter("Review")
@@ -1087,18 +1120,8 @@ class Item(ItemStart):
         entries = {entry["number"]: entry for entry in answer["disputes"] if entry["class"] == PROBE_ONLY}
         if entries.keys() != disputes.keys():
             self.stuck("")
-        writes = []
-        for number, reason in disputes.items():
-            path, marker = entries[number]["gaps"], f"Disputed probe finding {digest(reason)}"
-            self.gap_entries[number] = path, marker
-            writes.append(f"In {path}, a line holding `{marker}` for: {entries[number]['gap']}\n{reason}")
-        task = ("The reviewer classified the disputes below as asking only for a probe or a recording the closed "
-                "probe set does not allow. Write each into its gaps file as open and commit, as PROMPT.md §7.6, "
-                "\"When no rule explains the recordings\", says: what the oracle records, what the target gives "
-                "and which recording could settle it. A new file starts with the SPDX comment and "
-                "`# <Module>/<Area>`. Keep the quoted marker in each entry.\n\n" + "\n\n".join(writes))
-        self.last_judge = task
-        return task
+        for number in disputes:
+            self.gap_entries[number] = entries[number]["gaps"], entries[number]["gap"]
 
     def land(self):
         if task := self.settle_disputes():
@@ -1302,7 +1325,6 @@ class Item(ItemStart):
         self.returned_landings = set()
         self.landing_summaries = []
         self.review_holdouts = ()
-        self.gap_entries = {}
         initial = self.args.get("initial")
         self.oracle_paths = [oracle_path(initial["oracle"])] if initial else []
         self.requested_areas = {self.item} if initial else set()

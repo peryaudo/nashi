@@ -406,6 +406,18 @@ the disputes and the missing line in its reason; a search that fails also
 ends the run. Disputes whose lines are there no longer end the run,
 and their findings stay withheld from later exchanges.
 
+In a closed set, a run that ends `waiting-for-oracle`, `blocked` or
+`conflict-limit` keeps that status with disputes open. The flow keeps
+them, version 1, in `disputes/<slug>.json` of the state directory:
+`{"version":1,"item":<id>,"disputes":[[<number>,<text>,null or
+[<gaps file>,<gap>]], ...]}`, written whenever they change. The next run
+of the kept branch reads them, treats the set as closed, and settles
+them before Land: it asks the reviewer about those without a
+classification and the implementer to write any missing line. The record
+is removed when the item lands, when a flow step ends the run `stuck`
+with disputes in its reason, and when an item starts on a new branch. An unreadable or
+inconsistent record is a harness defect.
+
 Each task that accepts a repeat field lists the earlier numbers available
 to that role, including on continuation, and asks for an empty array if
 there are none. The probe author's task lists the assigned numbers of

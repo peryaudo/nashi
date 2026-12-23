@@ -15,6 +15,7 @@ class Steps:
         self.sessions = set()
         self.implementers = 0
         self.rounds = {}
+        self.kept_records = {}
 
     def run(self, args):
         self.sessions.clear()
@@ -33,6 +34,15 @@ class Steps:
 
     def reset_review_rounds(self, item):
         self.rounds.pop(item, None)
+
+    def kept_disputes(self, item):
+        return self.kept_records.get(item, [])
+
+    def keep_disputes(self, item, disputes):
+        self.kept_records[item] = [list(entry) for entry in disputes]
+
+    def drop_disputes(self, item):
+        self.kept_records.pop(item, None)
 
     def review_state(self, directory):
         return self.branch_tip(directory), "tree", "changes"

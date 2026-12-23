@@ -1345,6 +1345,36 @@ sys.exit(1)
         self.assertEqual(result["status"], "landed", result)
         self.assertIn(digest(dispute), git(self.root, "show", f"main:{entry}"))
 
+    def test_kept_disputes_are_read_back_or_refused(self):
+        flow = self.load_script("harness/run-flow")
+        driver = flow.Driver.__new__(flow.Driver)
+        driver.state_dir = Path(self.root, "harness/state")
+        driver.common = driver.load_helper("flow_common")
+        driver.resume = driver.load_helper("phase_resume")
+        self.assertEqual(driver.kept_disputes(ITEM), [])
+        entry = ["docs/known-gaps/Foundation/Demo.md", "The callback."]
+        kept = [[1, "reason", None], [2, "other", entry]]
+        driver.keep_disputes(ITEM, kept)
+        self.assertEqual(driver.kept_disputes(ITEM), kept)
+        path = driver.disputes_path(ITEM)
+        good = dict(version=1, item=ITEM, disputes=kept)
+        for bad in ("{", "[]", json.dumps(dict(good, version=2)), json.dumps(dict(good, item="A/B")),
+                    json.dumps(dict(good, disputes=[])), json.dumps(dict(good, disputes=[[1, "r", None]] * 2)),
+                    json.dumps(dict(good, disputes=[[True, "r", None]])),
+                    json.dumps(dict(good, disputes=[[1, " ", None]])),
+                    json.dumps(dict(good, disputes=[[1, "r", ["Sources/x.md", "gap"]]]))):
+            with self.subTest(bad=bad):
+                path.write_text(bad)
+                with self.assertRaisesRegex(flow.HarnessDefect, "kept dispute record"):
+                    driver.kept_disputes(ITEM)
+        path.unlink()
+        path.mkdir()
+        with self.assertRaisesRegex(flow.HarnessDefect, "kept dispute record"):
+            driver.kept_disputes(ITEM)
+        path.rmdir()
+        driver.drop_disputes(ITEM)
+        self.assertEqual(driver.kept_disputes(ITEM), [])
+
     def test_fix_reports_disputes_when_a_later_worker_step_fails(self):
         self.scenario({
             "implementer": {"turns": [

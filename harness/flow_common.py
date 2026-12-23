@@ -302,6 +302,8 @@ HANDOFF_WORK = {
     },
 }
 
+# Endings after which a later run goes on with the item.
+WAITING = ("waiting-for-oracle", "blocked", "conflict-limit")
 MAX_CODEX_CHECK_FAILURES = 8
 LONG_RUN_PATHS = (
     "harness/long-run",
@@ -438,6 +440,11 @@ class ItemStart:
         self.disputes = steps.disputes
         # Disputes whose gaps entry Land has seen; they end no run.
         self.settled = {}
+        # Classified disputes, number to (gaps file, gap), and those this run asked the implementer to write.
+        self.gap_entries = {}
+        self.handed = set()
+        # An earlier run kept disputes of a closed set.
+        self.restored_closed = False
         self.review_round = 0
         self.next_probe_number = 1
         self.work_probe_numbers = set()
@@ -469,7 +476,13 @@ class ItemStart:
             result["_end_failure"] = failure
         if self.planner:
             result["forPlanner"] = self.planner
-        raise Finished(include_disputes(result, self.disputes))
+        if status in WAITING and self.probes_closed():
+            self.keep_disputes()
+            raise Finished(result)
+        result = include_disputes(result, self.disputes)
+        if result["status"] == "landed" or result["status"] == "stuck" and self.disputes:
+            self.steps.drop_disputes(self.item)
+        raise Finished(result)
 
     def stuck(self, reason, *, failure=None):
         self.finish("stuck", reason, failure=failure)
@@ -541,10 +554,25 @@ class ItemStart:
 
     def probes_closed(self):
         """PROMPT.md §7.6, "Bound of the review"."""
-        return self.kind in ("fix", "app") or self.review_round >= 2
+        return self.restored_closed or self.kind in ("fix", "app") or self.review_round >= 2
 
     def disputed(self):
         return self.disputes.keys() | self.settled.keys()
+
+    def keep_disputes(self):
+        """Disputes of a closed set outlive the run (harness/item-result.md, kept disputes)."""
+        reasons = {**self.settled, **self.disputes}
+        if reasons and self.probes_closed():
+            self.steps.keep_disputes(self.item, [[number, reasons[number], self.gap_entries.get(number)]
+                                                 for number in sorted(reasons)])
+
+    def restore_disputes(self):
+        for number, reason, entry in self.steps.kept_disputes(self.item):
+            self.disputes[number] = reason
+            if entry:
+                self.gap_entries[number] = tuple(entry)
+            self.restored_closed = True
+            self.next_probe_number = max(self.next_probe_number, number + 1)
 
     def record_dispute(self, number, finding, explanation=None):
         parts = [f"answered probe finding raised again: {finding}"]
@@ -555,6 +583,7 @@ class ItemStart:
         if self.steps.names_holdout(self.wt, reason):
             self.stuck("a repeated probe finding names a holdout probe")
         self.disputes[number] = reason.encode("utf-8", "backslashreplace").decode("utf-8")
+        self.keep_disputes()
 
     def collect_implementer_disputes(self, answer, before):
         if any(isinstance(reason, WithheldFinding) for reason in answer.get(RAISED_AGAIN_REASONS, [])):
@@ -702,6 +731,7 @@ class ItemStart:
         self.kept = self.steps.kept_branch(self.slug)
         if not self.kept:
             self.steps.reset_review_rounds(self.item)
+            self.steps.drop_disputes(self.item)
         self.enter("Start")
         # Check stdout separately before the driver combines it with diagnostics.
         command = (f'worktree=$(harness/item start {self.item}) || '
