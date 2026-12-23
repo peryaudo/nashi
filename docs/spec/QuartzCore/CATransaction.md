@@ -201,27 +201,20 @@ Probe names are under `QuartzCore/CATransaction/`.
   `view_layout_marking_view_repeat`).
 - A view's layout that changes only its bounds origin does not mark it (U18:
   `QuartzCore/CALayer/view_layout_moving_origin_repeat`).
-
-## Awaiting an oracle answer
-
-The statements about the target say what these probes are to check; none is a fact about the simulator.
-Probes without an area are under `QuartzCore/CALayer/`.
-
-- U18. A layout that calls `setNeedsLayout()` on each of its first ten calls
-  (`layout_marking_itself_ten_times`, `view_layout_marking_view_ten_times`); the target repeats it within the
-  first flush until nothing is marked.
-- U18. A hosted SwiftUI view that writes its state from `onAppear`, over two flushes
-  (`SwiftUI/Updates/hosting_appear_write_on_flush`); the target leaves the further layout to the next run loop
-  turn.
+- A layout that calls `setNeedsLayout()` on each of its first ten calls is run eleven times within the first
+  flush, which leaves no mark (U18: `QuartzCore/CALayer/layout_marking_itself_ten_times`,
+  `view_layout_marking_view_ten_times`).
+- A hosted SwiftUI view that writes its state from `onAppear` is rendered with the new value within the first
+  flush, which leaves its hosting view unmarked (U18: `SwiftUI/Updates/hosting_appear_write_on_flush`).
 
 ## Not probed
 
-- A layout that marks itself on every call, or two layouts that keep marking each other: the target repeats the
+- A layout that marks itself without end, or two layouts that keep marking each other: the target repeats the
   layout of a shown window until nothing is marked, so it does not return; inputs would be a `layoutSubviews()`
-  that calls `setNeedsLayout()` on its first ten calls, and the count after each of two flushes.
-- A `setNeedsLayout()` that a view of SwiftUI's own receives during a commit: the target lays it out again on
-  the next turn of the run loop, not in the same flush; inputs would be a hosted view whose rendering changes
-  its own state, and the layout calls of its hosting view after one flush.
+  that calls `setNeedsLayout()` on its first thousand calls, and the count after one flush.
+- A further `setNeedsLayout()` on a view of SwiftUI's own after its layout in a commit: the target lays it out
+  on the next turn of the run loop; inputs would be a hosted view whose state is written from each layout
+  callback, and the body log after one flush.
 - A change of only the bounds origin (the target marks nothing) and a reorder of sublayers (the target marks
   the parent).
 - The pixels a marked standalone layer of the class `CALayer` holds after a display: the target's are blank.
