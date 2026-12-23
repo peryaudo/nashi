@@ -112,11 +112,11 @@ func probe_UIKit_UIFontDescriptor_attribute_feature_settings(_ r: Recorder) {
     func width(_ text: String, _ font: UIFont) -> Double {
         return Double((text as NSString).size(withAttributes: [.font: font]).width)
     }
-    // U+05D0 is in the listed face only. Every character measured here is in one of the test faces.
+    // U+05D0 is in the listed face only, so the plain font is measured with "A" alone.
     r.record("cascade_listedOnlyWidth", width("A\u{05D0}", cascading))
-    r.record("cascade_listedOnlySameAsPlain", width("A\u{05D0}", cascading) == width("A\u{05D0}", plain))
     r.record("cascade_listedOnlyIsListedFace", width("\u{05D0}", cascading) == width("\u{05D0}", liberation))
     r.record("cascade_coveredWidth", width("A", cascading))
+    r.record("cascade_coveredSameAsPlain", width("A", cascading) == width("A", plain))
     r.record("cascade_equalsPlain", cascading == plain)
     let kept = cascading.fontDescriptor.object(forKey: .cascadeList) as? [UIFontDescriptor]
     r.record("cascade_keptCount", kept?.count)
