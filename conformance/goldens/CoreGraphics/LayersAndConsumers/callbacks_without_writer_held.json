@@ -1,0 +1,23 @@
+{
+  "probe": "CoreGraphics/LayersAndConsumers/callbacks_without_writer_held",
+  "records": [
+    {
+      "key": "withReleaseCreated",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "withoutReleaseCreated",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "releasedWhileHeld",
+      "kind": "value",
+      "value": 0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c4d35925cc5aaa92044b714dcb2ee38641ce5f5b68f394c447d1dd90e0901c29"
+}
