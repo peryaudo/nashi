@@ -54,6 +54,9 @@ The entries of the types named here that exist are under `SwiftUI/<Type>`, which
 - Open, not verified against the oracle: whether `setContentOffset` at d = 49, 50 or 51 past rest collapses an expanded large
   title (the goldens bound this by 48 and 52), and at any d above 44 and below 60 expands a collapsed one (a collapsed title
   expands at 44 and stays at 60; the target switches at 52); and the list's `adjustedContentInset` and the navigation bar's frame at d = 60.
+- Open, not verified against the oracle: a set of 60 past rest on a large-title list whose content fits (2 rows of 44 points),
+  and a long list collapsed at 200 past rest whose rows are then reduced to 2: the offset past rest and both titles' frames and
+  opacity at rest. A review finding reports that the target returns to the resting offset with the large title expanded.
 - Public `scrolled_title_small_offsets`, `scrolled_title_switch_offsets`, `scrolled_title_far_offset`,
   `scrolled_title_descending_offsets` and `scrolled_title_fine_offsets` fail by the x and width of the title labels alone, from
   the replacement font's advances (below).
