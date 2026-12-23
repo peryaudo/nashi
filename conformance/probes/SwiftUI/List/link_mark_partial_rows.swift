@@ -276,9 +276,9 @@ func probe_SwiftUI_List_link_mark_partial_rows(_ r: Recorder) {
             Section {
                 Color.clear.frame(height: 20)
                 Measured(journal: journal, id: 0, content: HStack(spacing: 8) {
-                    Fixed(journal: journal, id: 10, color: Color.red, width: 60)
+                    Fixed(journal: journal, id: 10, color: Color(UIColor(red: 1, green: 0, blue: 0, alpha: 1)), width: 60)
                     NavigationLink(value: 1) { RowLabel(journal: journal, id: 20, width: 80) }
-                    Fixed(journal: journal, id: 11, color: Color.blue, width: 40)
+                    Fixed(journal: journal, id: 11, color: Color(UIColor(red: 0, green: 0, blue: 1, alpha: 1)), width: 40)
                 })
                 Measured(journal: journal, id: 1, content: VStack(alignment: .leading, spacing: 8) {
                     NavigationLink(value: 2) { RowLabel(journal: journal, id: 21, width: 80) }
