@@ -1,0 +1,21 @@
+{
+  "probe": "UIKit/LayoutConstraints/leading_under_right_to_left_ancestors",
+  "records": [
+    {
+      "key": "siblings",
+      "kind": "value",
+      "value": [
+        [120.0, 0.0, 40.0, 10.0],
+        [80.0, 0.0, 30.0, 10.0]
+      ]
+    },
+    {
+      "key": "acrossGrandparent",
+      "kind": "value",
+      "value": [195.0, 0.0, 50.0, 10.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7679ffd55998ea77fad1bc8bd200f3719b7c917fae8953e566554b98d6f11b3e"
+}

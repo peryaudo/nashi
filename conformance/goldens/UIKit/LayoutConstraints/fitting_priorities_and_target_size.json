@@ -68,9 +68,14 @@
         [110.0, 85.0],
         [150.0, 70.0]
       ]
+    },
+    {
+      "key": "oneArgumentPreferred",
+      "kind": "value",
+      "value": [110.0, 70.0]
     }
   ],
   "schema": 1,
   "screenshots": [],
-  "source_sha256": "9f0b7c87bf262e9ff119f01108e0f95ec43ffdedec57024c1415361cfa7fb6f5"
+  "source_sha256": "a57e3066fb8ba2981e2c9cfc8fd26c50482572b48e9a59ecf77dde22e94792ce"
 }

@@ -2,17 +2,69 @@
   "probe": "UIKit/LayoutConstraints/intrinsic_size_with_corner_pins",
   "records": [
     {
+      "key": "countsBeforeLayout",
+      "kind": "value",
+      "value": [0, 0, 0]
+    },
+    {
       "key": "frame",
       "kind": "value",
       "value": [10.0, 20.0, 70.0, 35.0]
     },
     {
+      "key": "sizedEntries",
+      "kind": "value",
+      "value": [
+        {
+          "constant": 70.0,
+          "firstAttribute": 7,
+          "hasSecond": false,
+          "multiplier": 1.0,
+          "ownFirst": true,
+          "priority": 1000.0,
+          "relation": 0,
+          "secondAttribute": 0
+        },
+        {
+          "constant": 35.0,
+          "firstAttribute": 8,
+          "hasSecond": false,
+          "multiplier": 1.0,
+          "ownFirst": true,
+          "priority": 1000.0,
+          "relation": 0,
+          "secondAttribute": 0
+        }
+      ]
+    },
+    {
+      "key": "plainEntries",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "noMetricEntries",
+      "kind": "value",
+      "value": [
+        {
+          "constant": 25.0,
+          "firstAttribute": 8,
+          "hasSecond": false,
+          "multiplier": 1.0,
+          "ownFirst": true,
+          "priority": 1000.0,
+          "relation": 0,
+          "secondAttribute": 0
+        }
+      ]
+    },
+    {
       "key": "constraints",
       "kind": "value",
-      "value": [2, 2]
+      "value": [9, 2]
     }
   ],
   "schema": 1,
   "screenshots": [],
-  "source_sha256": "bc0247ea3c87b33d360bd0bc05f675741a92414ab1a1277d947553d8307e638a"
+  "source_sha256": "7e4f0eb4c6150efd27a75aeb626a25d13c3f6554c9129c3264300aa1b5b94442"
 }

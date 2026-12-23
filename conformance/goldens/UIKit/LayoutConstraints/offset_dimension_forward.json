@@ -35,9 +35,29 @@
         "second": "nil",
         "secondAttribute": 0
       }
+    },
+    {
+      "key": "widthHolder",
+      "kind": "value",
+      "value": ["root"]
+    },
+    {
+      "key": "heightHolder",
+      "kind": "value",
+      "value": ["root"]
+    },
+    {
+      "key": "nestedConstantHolder",
+      "kind": "value",
+      "value": ["group"]
+    },
+    {
+      "key": "nestedPairHolder",
+      "kind": "value",
+      "value": ["root"]
     }
   ],
   "schema": 1,
   "screenshots": [],
-  "source_sha256": "41b9111f1f3a45f3003bb93eef6b92c70dce40bdd5fa7d89174e1913a7293540"
+  "source_sha256": "0827bd3ca33c0199b89e5f6ad23ee8842be1e675fd0a7ebcf49462fa308aa188"
 }

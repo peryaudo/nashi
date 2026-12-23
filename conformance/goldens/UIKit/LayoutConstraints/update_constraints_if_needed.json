@@ -20,9 +20,34 @@
       "key": "needs",
       "kind": "value",
       "value": false
+    },
+    {
+      "key": "windowSettledNeeds",
+      "kind": "value",
+      "value": [true, true]
+    },
+    {
+      "key": "windowClean",
+      "kind": "value",
+      "value": ["update:child", "update:parent"]
+    },
+    {
+      "key": "windowRequested",
+      "kind": "value",
+      "value": [true, true]
+    },
+    {
+      "key": "windowRan",
+      "kind": "value",
+      "value": ["update:child", "update:parent"]
+    },
+    {
+      "key": "windowNeedsAfter",
+      "kind": "value",
+      "value": [false, false]
     }
   ],
   "schema": 1,
   "screenshots": [],
-  "source_sha256": "bf929db42ea5639c1bcce970cf350fa789ea83769fd11a6c4f67b98ee22f3577"
+  "source_sha256": "2b73b2a4d70658d06240f95032a208fbd540f96a05113cd8bf6bbd29121e5f38"
 }

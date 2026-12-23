@@ -1,0 +1,28 @@
+{
+  "probe": "UIKit/LayoutConstraints/system_spacing_from_baselines_and_centers",
+  "records": [
+    {
+      "key": "frames",
+      "kind": "value",
+      "value": [
+        [100.0, 68.0, 20.0, 20.0],
+        [130.0, 40.0, 20.0, 20.0],
+        [40.0, 200.0, 20.0, 20.0],
+        [160.0, 30.0, 20.0, 20.0]
+      ]
+    },
+    {
+      "key": "constants",
+      "kind": "value",
+      "value": [8.0, 0.0, 0.0, 0.0]
+    },
+    {
+      "key": "multipliers",
+      "kind": "value",
+      "value": [1.0, 1.0, 1.0, 1.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "19747f70922c7e38d85e6cb6323e79c30a009e1e33c98ef7871de1568d32e712"
+}
