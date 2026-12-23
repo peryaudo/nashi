@@ -1,0 +1,108 @@
+{
+  "probe": "UIKit/SystemFont/japanese_ctline_17",
+  "records": [
+    {
+      "key": "postScriptName",
+      "kind": "value",
+      "value": "Helvetica"
+    },
+    {
+      "key": "ascent",
+      "kind": "value",
+      "value": 13.090332
+    },
+    {
+      "key": "descent",
+      "kind": "value",
+      "value": 3.909668
+    },
+    {
+      "key": "leading",
+      "kind": "value",
+      "value": 0.0
+    },
+    {
+      "key": "latin.metrics",
+      "kind": "value",
+      "value": [13.090332, 3.909668, 0.0]
+    },
+    {
+      "key": "latin.measure",
+      "kind": "text",
+      "value": {
+        "height": 17.0,
+        "lines": [
+          {
+            "height": 17.0,
+            "range": [0, 5],
+            "width": 44.40918
+          }
+        ],
+        "width": 44.40918
+      }
+    },
+    {
+      "key": "kana.metrics",
+      "kind": "value",
+      "value": [14.96, 2.04, 8.5]
+    },
+    {
+      "key": "kana.measure",
+      "kind": "text",
+      "value": {
+        "height": 25.5,
+        "lines": [
+          {
+            "height": 25.5,
+            "range": [0, 8],
+            "width": 136.0
+          }
+        ],
+        "width": 136.0
+      }
+    },
+    {
+      "key": "kanji.metrics",
+      "kind": "value",
+      "value": [18.02, 5.78, 0.0]
+    },
+    {
+      "key": "kanji.measure",
+      "kind": "text",
+      "value": {
+        "height": 23.8,
+        "lines": [
+          {
+            "height": 23.8,
+            "range": [0, 6],
+            "width": 102.0
+          }
+        ],
+        "width": 102.0
+      }
+    },
+    {
+      "key": "mixed.metrics",
+      "kind": "value",
+      "value": [18.02, 5.78, 8.5]
+    },
+    {
+      "key": "mixed.measure",
+      "kind": "text",
+      "value": {
+        "height": 32.3,
+        "lines": [
+          {
+            "height": 32.3,
+            "range": [0, 11],
+            "width": 134.132324
+          }
+        ],
+        "width": 134.132324
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8c9c57e1e311f1182969ace45cbabb7b77f89b30e19e134453fbc4dfc46eb7e4"
+}

@@ -1,0 +1,23 @@
+{
+  "probe": "UIKit/SystemFont/japanese_halfwidth_katakana",
+  "records": [
+    {
+      "key": "halfwidth.measure",
+      "kind": "text",
+      "value": {
+        "height": 20.287109,
+        "lines": [
+          {
+            "height": 20.287109,
+            "range": [0, 5],
+            "width": 40.686095
+          }
+        ],
+        "width": 40.686095
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7d91671905134d970c0651ab86951731d2e3bee5b3ddab934765856e3e56b202"
+}

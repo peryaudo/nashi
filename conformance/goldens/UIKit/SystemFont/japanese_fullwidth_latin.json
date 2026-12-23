@@ -1,0 +1,23 @@
+{
+  "probe": "UIKit/SystemFont/japanese_fullwidth_latin",
+  "records": [
+    {
+      "key": "fullwidth.measure",
+      "kind": "text",
+      "value": {
+        "height": 20.287109,
+        "lines": [
+          {
+            "height": 20.287109,
+            "range": [0, 3],
+            "width": 50.553502
+          }
+        ],
+        "width": 50.553502
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "5a3d4418160207edf2aeba094a6c71cc1ff9d9f001f84b83a378916ad65e7fed"
+}

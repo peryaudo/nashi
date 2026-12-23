@@ -1,0 +1,88 @@
+{
+  "probe": "UIKit/SystemFont/cedar_meadow_twilight",
+  "records": [
+    {
+      "key": "ascender",
+      "kind": "value",
+      "value": 13.330078
+    },
+    {
+      "key": "descender",
+      "kind": "value",
+      "value": -3.376953
+    },
+    {
+      "key": "lineHeight",
+      "kind": "value",
+      "value": 16.707031
+    },
+    {
+      "key": "leading",
+      "kind": "value",
+      "value": 0.0
+    },
+    {
+      "key": "latin.measure",
+      "kind": "text",
+      "value": {
+        "height": 16.707031,
+        "lines": [
+          {
+            "height": 16.707031,
+            "range": [0, 5],
+            "width": 41.859096
+          }
+        ],
+        "width": 41.859096
+      }
+    },
+    {
+      "key": "kana.measure",
+      "kind": "text",
+      "value": {
+        "height": 16.707031,
+        "lines": [
+          {
+            "height": 16.707031,
+            "range": [0, 6],
+            "width": 79.720973
+          }
+        ],
+        "width": 79.720973
+      }
+    },
+    {
+      "key": "kanji.measure",
+      "kind": "text",
+      "value": {
+        "height": 16.707031,
+        "lines": [
+          {
+            "height": 16.707031,
+            "range": [0, 6],
+            "width": 83.346304
+          }
+        ],
+        "width": 83.346304
+      }
+    },
+    {
+      "key": "mixed.measure",
+      "kind": "text",
+      "value": {
+        "height": 16.707031,
+        "lines": [
+          {
+            "height": 16.707031,
+            "range": [0, 11],
+            "width": 113.080991
+          }
+        ],
+        "width": 113.080991
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ba02098018b8bcfef14b3607fc5b1bef628849a1b7526097651272d13c920695"
+}

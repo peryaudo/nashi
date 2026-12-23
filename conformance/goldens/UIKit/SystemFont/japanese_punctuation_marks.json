@@ -1,0 +1,23 @@
+{
+  "probe": "UIKit/SystemFont/japanese_punctuation_marks",
+  "records": [
+    {
+      "key": "punctuation.measure",
+      "kind": "text",
+      "value": {
+        "height": 20.287109,
+        "lines": [
+          {
+            "height": 20.287109,
+            "range": [0, 4],
+            "width": 67.404669
+          }
+        ],
+        "width": 67.404669
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "71dfc1ea4944952f7dc60e550bd89f9f92974dcd36fa2e14408d72e33aedc6f4"
+}

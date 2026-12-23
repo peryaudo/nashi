@@ -1,0 +1,53 @@
+{
+  "probe": "UIKit/SystemFont/juniper_coast_lantern",
+  "records": [
+    {
+      "key": "halfwidth.measure",
+      "kind": "text",
+      "value": {
+        "height": 25.060547,
+        "lines": [
+          {
+            "height": 25.060547,
+            "range": [0, 5],
+            "width": 50.114732
+          }
+        ],
+        "width": 50.114732
+      }
+    },
+    {
+      "key": "punctuation.measure",
+      "kind": "text",
+      "value": {
+        "height": 25.060547,
+        "lines": [
+          {
+            "height": 25.060547,
+            "range": [0, 4],
+            "width": 80.049588
+          }
+        ],
+        "width": 80.049588
+      }
+    },
+    {
+      "key": "fullwidth.measure",
+      "kind": "text",
+      "value": {
+        "height": 25.060547,
+        "lines": [
+          {
+            "height": 25.060547,
+            "range": [0, 6],
+            "width": 120.315789
+          }
+        ],
+        "width": 120.315789
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "975f46c4c488dce01f2c3a6a239ab569afb46132585ef4278683e0e7a5e9099c"
+}

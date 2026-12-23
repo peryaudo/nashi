@@ -1,0 +1,88 @@
+{
+  "probe": "UIKit/SystemFont/japanese_system_34",
+  "records": [
+    {
+      "key": "ascender",
+      "kind": "value",
+      "value": 32.373047
+    },
+    {
+      "key": "descender",
+      "kind": "value",
+      "value": -8.201172
+    },
+    {
+      "key": "lineHeight",
+      "kind": "value",
+      "value": 40.574219
+    },
+    {
+      "key": "leading",
+      "kind": "value",
+      "value": 0.0
+    },
+    {
+      "key": "latin.measure",
+      "kind": "text",
+      "value": {
+        "height": 40.574219,
+        "lines": [
+          {
+            "height": 40.574219,
+            "range": [0, 5],
+            "width": 85.647461
+          }
+        ],
+        "width": 85.647461
+      }
+    },
+    {
+      "key": "kana.measure",
+      "kind": "text",
+      "value": {
+        "height": 40.574219,
+        "lines": [
+          {
+            "height": 40.574219,
+            "range": [0, 8],
+            "width": 256.646168
+          }
+        ],
+        "width": 256.646168
+      }
+    },
+    {
+      "key": "kanji.measure",
+      "kind": "text",
+      "value": {
+        "height": 40.574219,
+        "lines": [
+          {
+            "height": 40.574219,
+            "range": [0, 6],
+            "width": 193.263158
+          }
+        ],
+        "width": 193.263158
+      }
+    },
+    {
+      "key": "mixed.measure",
+      "kind": "text",
+      "value": {
+        "height": 40.574219,
+        "lines": [
+          {
+            "height": 40.574219,
+            "range": [0, 11],
+            "width": 253.665319
+          }
+        ],
+        "width": 253.665319
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f1384b84805337bce24f16d4d2a150d0a8f496c444b5b9b15cef4a2063c7c9ff"
+}
