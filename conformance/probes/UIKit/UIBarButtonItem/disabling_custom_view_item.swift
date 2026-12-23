@@ -11,4 +11,7 @@ func probe_UIKit_UIBarButtonItem_disabling_custom_view_item(_ r: Recorder) {
     r.record("item", item.isEnabled)
     r.record("controlEnabled", control.isEnabled)
     r.record("interaction", control.isUserInteractionEnabled)
+    item.isEnabled = true
+    r.record("reenabledItem", item.isEnabled)
+    r.record("reenabledControl", control.isEnabled)
 }

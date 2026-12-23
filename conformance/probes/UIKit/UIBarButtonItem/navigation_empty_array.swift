@@ -26,4 +26,6 @@ func probe_UIKit_UIBarButtonItem_navigation_empty_array(_ r: Recorder) {
     nav.leftBarButtonItems = [a]
     nav.leftBarButtonItems = []
     state(r, "emptied", nav, known)
+    nav.leftBarButtonItem = nil
+    state(r, "nilOnEmpty", nav, known)
 }

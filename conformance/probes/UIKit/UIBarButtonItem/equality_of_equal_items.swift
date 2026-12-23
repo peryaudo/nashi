@@ -13,4 +13,7 @@ func probe_UIKit_UIBarButtonItem_equality_of_equal_items(_ r: Recorder) {
     r.record("nil", first.isEqual(nil))
     let a = UIBarItem(), b = UIBarItem()
     r.record("base", a == b)
+    let add = UIBarButtonItem(barButtonSystemItem: .add, target: nil, action: nil)
+    let otherAdd = UIBarButtonItem(barButtonSystemItem: .add, target: nil, action: nil)
+    r.record("systemAdd", add.isEqual(otherAdd))
 }

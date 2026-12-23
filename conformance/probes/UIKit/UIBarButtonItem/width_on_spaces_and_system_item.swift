@@ -12,4 +12,9 @@ func probe_UIKit_UIBarButtonItem_width_on_spaces_and_system_item(_ r: Recorder) 
         item.width = 25
         r.record(name, item.width)
     }
+    for (name, kind) in [("done", UIBarButtonItem.SystemItem.done), ("save", .save), ("close", .close)] {
+        let item = UIBarButtonItem(barButtonSystemItem: kind, target: nil, action: nil)
+        item.width = 25
+        r.record(name, item.width)
+    }
 }

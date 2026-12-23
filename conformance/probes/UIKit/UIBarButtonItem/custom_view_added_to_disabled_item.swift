@@ -12,4 +12,10 @@ func probe_UIKit_UIBarButtonItem_custom_view_added_to_disabled_item(_ r: Recorde
     r.record("item", item.isEnabled)
     r.record("controlEnabled", control.isEnabled)
     r.record("interaction", control.isUserInteractionEnabled)
+    let off = UIControl(frame: CGRect(x: 0, y: 0, width: 20, height: 20))
+    off.isEnabled = false
+    let enabled = UIBarButtonItem()
+    enabled.customView = off
+    r.record("enabledItem", enabled.isEnabled)
+    r.record("disabledControl", off.isEnabled)
 }

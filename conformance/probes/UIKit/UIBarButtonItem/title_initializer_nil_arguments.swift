@@ -44,4 +44,6 @@ func probe_UIKit_UIBarButtonItem_title_initializer_nil_arguments(_ r: Recorder) 
     button(r, "item", item)
     let empty = UIBarButtonItem(title: "", style: .plain, target: nil, action: nil)
     r.record("emptyTitle", empty.title)
+    let bordered = UIBarButtonItem(title: "B", style: .bordered, target: nil, action: nil)
+    r.record("borderedStyle", bordered.style.rawValue)
 }

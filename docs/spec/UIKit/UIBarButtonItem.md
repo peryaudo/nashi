@@ -145,6 +145,16 @@ Navigation item
 23. The navigation item retains its items; the array is a value (`navigation_item_retention`, `navigation_array_copy`).
 24. `leftItemsSupplementBackButton` reads back with no bar (`navigation_supplement_back_button_flag`).
 
+Further inputs of the items above
+
+25. System space items against the factories: `hidesSharedBackground`, and `==` with `flexibleSpace()` and `fixedSpace(0)`
+    (items 4 and 14). `isEqual` of spaces that differ in width, kind, `tag`, `tintColor` or `isEnabled`, and of two `.add` items.
+26. `width` assigned to `.done`, `.save` and `.close`; `title` and `image` assigned to a `.fixedSpace` item, the other two image
+    slots to `.add`; the style read after the title initializer is given `.bordered`.
+27. Vertical adjustments with only prompt metrics set, and with a prompt metric set before its base metric.
+28. A custom-view control after its item is re-enabled; a disabled control given to an enabled item.
+29. `leftBarButtonItem = b` on `[a, b, b]`, and `= nil` on `[]`.
+
 ## Not probed
 
 What Nashi does is in brackets; each is settled by reading the same property on the inputs named.

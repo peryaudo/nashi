@@ -28,4 +28,7 @@ func probe_UIKit_UIBarButtonItem_navigation_single_with_existing_item(_ r: Recor
     state(r, "last", nav, known)
     nav.rightBarButtonItem = c
     state(r, "again", nav, known)
+    nav.leftBarButtonItems = [a, b, b]
+    nav.leftBarButtonItem = b
+    state(r, "repeated", nav, known)
 }
