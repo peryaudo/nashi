@@ -8,7 +8,7 @@ a model. The results of the area's earlier baseline probes are under `QuartzCore
 
 ## Target result
 
-`make conform FILTER=QuartzCore/CALayer` reported public 400/413 PASS (13 FAIL).
+`make conform FILTER=QuartzCore/CALayer` reported public 405/418 PASS (13 FAIL).
 All probes below remain unskipped.
 
 ## Pending target declarations

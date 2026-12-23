@@ -172,29 +172,31 @@ Probe names are under `QuartzCore/CATransaction/`.
   `CALayer` or its `draw(in:)` draws nothing. A view's `layerClass` that overrides only `draw(in:)` has it
   called and holds none when it draws nothing (`QuartzCore/CALayer/marked_base_class_layer_flush`,
   `marked_drawing_layer_flush`, `view_drawing_layer_class_flush`).
+- U13, U15. A `@convention(block)` value under `kCATransactionCompletionBlock` is the completion block: the
+  getter and `value(forKey:)` then give it, and nil or a second value replaces it as `setCompletionBlock` does,
+  the replaced block still being called (`completion_timing`, `completion_replaced`). The target traps on a
+  value that is no block.
+- U18. `setNeedsLayout()` on the backing layer of a view does not call the view's override of
+  `setNeedsLayout()` (`QuartzCore/CALayer/backing_layer_mark_view_override`).
+- U18. A new layer, and an added layer with no size, need no layout; a size does mark
+  (`QuartzCore/CALayer/new_layer_needsLayout_state`, `frameless_layer_added_layout`).
+- U18. A plain sublayer added to or removed from a view's layer marks the view: `needsLayout()` of its layer
+  is true and a flush lays it out, without a call of `setNeedsLayout()`
+  (`QuartzCore/CALayer/view_layer_sublayer_change_layout`).
+- U20. A view's `layerClass` whose `draw(in:)` fills a rectangle holds contents after a flush
+  (`QuartzCore/CALayer/view_layer_class_filled_contents`).
 - A navigation controller's layout turn replaces a frame the app gave its navigation bar
   (`UIKit/UINavigationController/bar_frame_set_by_app`).
 - A layer attached in a transaction, and its parent, stay alive until the commit
   (`QuartzCore/CALayer/sublayers_lifetime`, `superlayer_lifetime`, `superlayer_lifetime_flushed`).
 
-## Also awaiting an oracle answer
-
-The statements about the target say what these probes are to check; none is a fact about the simulator.
-
-- U13, U15. A `@convention(block)` value set, cleared with nil and replaced under
-  `kCATransactionCompletionBlock` (`completion_timing`, `completion_replaced`).
-- U18. `setNeedsLayout()` on the backing layer of a view that overrides `setNeedsLayout()`
-  (`QuartzCore/CALayer/backing_layer_mark_view_override`); the target does not call the override.
-- U18. `needsLayout()` of a new layer, and layout of an added layer with no size
-  (`QuartzCore/CALayer/new_layer_needsLayout_state`, `frameless_layer_added_layout`); the target gives false
-  and lays nothing out.
-- U18. A plain sublayer added to and removed from a view's layer
-  (`QuartzCore/CALayer/view_layer_sublayer_change_layout`); the target does not mark the view.
-- U20. `contents` of a view's `layerClass` layer whose `draw(in:)` fills a rectangle
-  (`QuartzCore/CALayer/view_layer_class_filled_contents`); the target keeps the drawn image.
-
 ## Not probed
 
+- A size or sublayer change that a layer's own `layoutSublayers()` makes (a view's `layoutSubviews()` among
+  them): the target does not mark the layer again, which would lay it out at every turn; inputs would be a
+  `layoutSubviews()` that adds and removes a sublayer of its layer, two flushes and the log.
+- A size given to a view's layer directly: the target marks the view, as for a plain layer; inputs would be
+  that change, a flush and a `layoutSubviews()` log.
 - A change of only the bounds origin (the target marks nothing) and a reorder of sublayers (the target marks
   the parent).
 - The pixels a marked standalone layer of the class `CALayer` holds after a display: the target's are blank.

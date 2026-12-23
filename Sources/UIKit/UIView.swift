@@ -706,6 +706,7 @@ open class UIView: UIResponder, @preconcurrency NSCoding {
         return layer.convert(rect, from: source.layer)
     }
     open func setNeedsLayout() { nashiLayerNeedsLayout() }
+    package var nashiViewNeedsLayout: Bool { layoutPending }
     // The layer's mark stops here: an override of setNeedsLayout() may mark the layer.
     package func nashiLayerNeedsLayout() {
         layoutPending = true
@@ -728,7 +729,7 @@ open class UIView: UIResponder, @preconcurrency NSCoding {
         let needsLayout = layoutPending
         layoutPending = false
         let attachmentLayout = owningController?.beginAttachmentLayout() == true
-        if needsLayout || attachmentLayout { backingLayer.layoutSublayers() }
+        if needsLayout || attachmentLayout { backingLayer.nashiLayOut() }
     }
     // What the backing layer's default layoutSublayers() asks of its view.
     package func nashiLayoutSublayers() {

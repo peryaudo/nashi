@@ -13,6 +13,7 @@ package protocol NashiLayerViewDrawing: AnyObject {
     func nashiDisplay(_ layer: CALayer) -> Bool
     func nashiLayerNeedsDisplay()
     func nashiLayerNeedsLayout()
+    var nashiViewNeedsLayout: Bool { get }
     func nashiLayoutSublayers()
 }
 
@@ -483,19 +484,19 @@ open class CALayer: NSObject, NSSecureCoding {
     open func removeAnimation(forKey key: String) { nashiUnimplemented("CALayer.removeAnimation(forKey:)") }
     open func animationKeys() -> [String]? { nashiUnimplemented("CALayer.animationKeys()") }
     private var layoutPending = false
-    open func setNeedsLayout() {
+    open func setNeedsLayout() { markLayout() }
+    // A change of size or of the sublayers marks a layer, a move does not
+    // (plain_layer_*_then_flush, view_layer_sublayer_change_layout). The mark of a
+    // view's layer is the view's, and passes no overridable method.
+    private func markLayout() {
+        // A layout that arranges its own sublayers does not ask for another.
+        if layingOut { return }
         if let view = backingView as? NashiLayerViewDrawing {
             view.nashiLayerNeedsLayout()
         } else {
-            markLayout()
+            layoutPending = true
+            CATransaction.nashiNeedsCommit()
         }
-    }
-    // A change of size or of the sublayers marks a plain layer, a move does not
-    // (plain_layer_*_then_flush). It does not go through the overridable method.
-    private func markLayout() {
-        guard backingView == nil else { return }
-        layoutPending = true
-        CATransaction.nashiNeedsCommit()
     }
     // The default asks the delegate, which for a backing layer is the view
     // (backing_layer_layoutSublayers_override).
@@ -504,7 +505,14 @@ open class CALayer: NSObject, NSSecureCoding {
     package func nashiCommitLayout() {
         guard layoutPending else { return }
         layoutPending = false
+        nashiLayOut()
+    }
+    private var layingOut = false
+    package func nashiLayOut() {
+        let outer = layingOut
+        layingOut = true
         layoutSublayers()
+        layingOut = outer
     }
     package func nashiCommitDisplay() {
         displayPending = false
@@ -512,9 +520,7 @@ open class CALayer: NSObject, NSSecureCoding {
     }
     open func layoutIfNeeded() { nashiUnimplemented("CALayer.layoutIfNeeded()") }
     open func needsLayout() -> Bool {
-        // Whether a view's layer reports the view's mark is not observed.
-        if backingView != nil { nashiUnimplemented("CALayer.needsLayout() of a view's layer") }
-        return layoutPending
+        (backingView as? NashiLayerViewDrawing)?.nashiViewNeedsLayout ?? layoutPending
     }
     open func preferredFrameSize() -> CGSize { nashiUnimplemented("CALayer.preferredFrameSize()") }
     open func convertTime(_ t: Double, from l: CALayer?) -> Double { nashiUnimplemented("CALayer.convertTime(_:from:)") }

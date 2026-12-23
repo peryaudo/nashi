@@ -159,14 +159,27 @@ open class CATransaction: NSObject {
     }
 
     open override class func value(forKey key: String) -> Any? {
-        if key == kCATransactionCompletionBlock { return completionBlock() }
+        // Handed out as a block, so that setValue(_:forKey:) takes it back.
+        if key == kCATransactionCompletionBlock {
+            return completionBlock().map { $0 as @convention(block) () -> Void }
+        }
         return TransactionStack.current.value(forKey: key)
     }
     open override class func setValue(_ anObject: Any?, forKey key: String) {
         var stored = anObject
         switch key {
         case kCATransactionCompletionBlock:
-            nashiUnimplemented("CATransaction.setValue(_:forKey:) of the completion block")
+            // The same as setCompletionBlock(_:) (completion_timing, completion_replaced).
+            // A block arrives from Objective-C dispatch as its object, which no cast turns
+            // into a function; its class says what it is.
+            setCompletionBlock(anObject.map { object -> () -> Void in
+                let block = object as AnyObject
+                guard let blockClass = NSClassFromString("NSBlock"), block.isKind(of: blockClass) else {
+                    nashiUnimplemented("CATransaction.setValue(_:forKey:) of what is not a block")
+                }
+                return unsafeBitCast(block, to: (@convention(block) () -> Void).self)
+            })
+            return
         case kCATransactionAnimationDuration:
             if let anObject {
                 if let number = anObject as? NSNumber {
