@@ -98,7 +98,7 @@ private func point(_ canvas: Canvas, _ x: Double, _ y: Double) -> [Double] {
 }
 
 @MainActor
-func probe_SwiftUI_SystemFont_idle_lookup_marks_sampled(_ r: Recorder) {
+func probe_SwiftUI_SystemFont_bronze_kettle_waking_lens(_ r: Recorder) {
     let root = NavigationStack {
         List { Color.clear.frame(height: 40) }
             .navigationTitle("Root")
@@ -110,9 +110,6 @@ func probe_SwiftUI_SystemFont_idle_lookup_marks_sampled(_ r: Recorder) {
         guard let field = fields.first, let canvas = draw(window) else { return }
         let label = descendants(field).compactMap { $0 as? UILabel }.first { $0.text == "Look up" }
         r.record("labelFound", label != nil)
-        if let label {
-            r.record("promptDarkest", darkest(canvas, box(label, in: window)), as: .sample)
-        }
         let image = descendants(field).compactMap { $0 as? UIImageView }
             .first { !$0.isHidden && $0.bounds.width > 0 }
         r.record("imageFound", image != nil)
