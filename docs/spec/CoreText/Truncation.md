@@ -104,7 +104,8 @@ Truncation: what is kept
 - T5. `middle` gives each end half of the width less the token, each filled on its own
   (`middle_rooms_even`, `middle_uneven_widths`, `middle_latin_kana`). Blank characters beside the cut are left
   out, the first end's as for `end` and the last end's as for `start`; the range shrinks by the first end's
-  number, and a character past it has no caret (`source_justified`).
+  number, and a character past it has no caret (`source_justified`). This holds without a token too
+  (`trailing_space_kinds`).
 - T6. A surrogate pair, a composed character and a glyph that joins two characters are not split. Where `start`
   removes a joined glyph, the range that the token covers ends after the glyph's first character, and the second
   stays as a character of no width (`unit_surrogate`, `unit_composed`, `unit_tone_letters`).
@@ -112,7 +113,8 @@ Truncation: what is kept
   last kept character takes the string indexes of the removed ones, in `middle` the last of the head. In `start`,
   and in `middle` when nothing is kept in front, the carets of the k kept characters are not where the glyphs
   are: the first k - 1 each have a kth of the first glyph's advance, and the last has the rest. A supplementary
-  character in front gives them all one caret pair (`nil_token_breaks`, `token_empty_line`, `kerning_end`,
+  character in front, or a tab among them, gives them all one caret pair (`trailing_space_kinds`,
+  `nil_token_breaks`, `token_empty_line`, `kerning_end`,
   `unit_surrogate`, `unit_composed`, `unit_tone_letters`, `middle_uneven_widths`).
 - With a token that keeps nothing beside it, the result is the token over the whole range (`token_width_edges`).
 - T10. The whole token is inserted and its full width, trailing spaces included, counts; ascent, descent and
@@ -142,8 +144,9 @@ Truncation: what the result reports
     carets; the removed range ends before as many characters as would have fitted.
   - A token none of whose characters has a caret is left out when the line is cut again. A character without a
     caret counts its width in the first end and none in the last one, and the range removed after it starts at
-    its index. Where a line ends in two characters without carets, the last end is the last glyph alone; with
-    one, it is taken as above (`source_already_truncated`).
+    its index. Where a line ends in two or three characters without carets, the last end is the last glyph
+    alone; with one, it is taken as above. Where that glyph is all that is left, without a token, its one caret
+    pair has the indexes 0 and 4294967295 (`source_already_truncated`).
 - T15. The empty line is returned itself (`empty_source`), and is nil at widths the token does not fit in
   (`empty_source_narrow`).
 
@@ -187,8 +190,10 @@ Justification: where the room goes (s is the font size; U+0020 and U+00A0 are sp
     (`justify_japanese`, `justify_single_word`, `justify_japanese_punctuation`, `source_justified`).
   - Beside spaces, kana gaps shrink as Latin ones do. An ideograph or punctuation mark before a space makes a
     gap that shrinks as a space does; in such a line all of these share the room equally. When that is more
-    than 11s/256 each, a gap from a Latin letter to an ideograph, and the space before that letter, take
-    11s/256 each first (`justify_japanese`).
+    than 11s/256 each, a gap from an ideograph to a Latin letter, and a gap from a Latin letter to an
+    ideograph together with the space before that letter, first take up to 11s/256 each of what is beyond
+    that. A full-width character before a space does not shrink where a Latin letter stands before it, and the
+    gap from a Latin letter that begins the line to an ideograph does not shrink (`justify_japanese`).
 - J8. Pair kerning stays, and joined glyphs stay joined (`justify_kerned_and_joined`).
 - J9. The range, glyph count, ascent, descent and leading are the source's (`justify_result_queries`). A source
   of several fonts is justified as one of one font but for the sizes of its gaps (`source_justified`). A glyph
@@ -202,6 +207,8 @@ Tabs
 - A tab moves to the next default tab stop, in a line and in a frame. [tabs] documents twelve left stops
   28 points apart; past the last one a tab has no width. A trailing tab is trailing white space
   (`justify_space_kinds`, `source_frame_line`).
+- A truncated line takes a tab for a blank character at a cut, and a kept tab keeps the advance it had in the
+  source (`trailing_space_kinds`).
 
 Type
 - R1. `start` 0, `end` 1, `middle` 2; `init(rawValue:)` keeps any value (`type_raw_values`).
@@ -231,31 +238,23 @@ Public probes of `conformance/probes/CoreText/Truncation/`, by point.
 | J7, J8, J9 | justify_squeeze, justify_kerned_and_joined, justify_result_queries |
 | R1 | type_raw_values |
 
-## Added after the answers above, not yet answered
-
-These inputs were added to the probes named; the oracle has not answered them.
-
-| Inputs | Probes |
-|---|---|
-| Cutting again a line ending in three or more characters without carets (seven-dot token) | source_already_truncated |
-| Squeezing spaced text where Latin letters and ideographs meet, in both orders | justify_japanese |
-| Fonts of 20 and 32 points with a 32-point space beside the larger glyph, stretched and squeezed | source_justified |
-| Cutting a line with a tab, each type, with and without a token | trailing_space_kinds |
-
 ## Not probed
 
 Trapping unless said otherwise:
 - `CTLineCreateTruncatedLine`: a truncation type other than the three; white space other than U+0020, U+3000,
-  U+00A0 and line breaks at a cut; white space at a cut of `middle` without a token; `start` without a token
-  keeping a supplementary character behind its first; a line with a tab; a line ending in more than two
-  characters without carets.
+  U+00A0, tabs and line breaks at a cut; `start` without a token keeping a supplementary character behind its
+  first.
 - The offsets where the two ends of a `middle` result share characters beside a token.
-- Recorded at one line each and taken as the rule (not trapped): cutting a line ending in one or in two
-  characters without carets; squeezing a Japanese line with a Latin letter before an ideograph.
+- Recorded at one or two lines and taken as the rule (not trapped): cutting a line ending in one, two or three
+  characters without carets, and more than three as three; the one caret pair of a kept tab; blank characters
+  beside the cut of `middle` without a token (recorded with a tab).
 - `CTLineCreateJustifiedLine`: white space other than the recorded kinds; several of U+3000 or U+00A0 at the
-  end; spaces of different gap sizes; squeezing without spaces between Latin and Japanese characters or between
+  end; spaces of different gap sizes (the inputs of
+  `source_justified` with spaces in a 32-point token ask 115 points of a 110-point line, which stays whole, so
+  they make no such line); squeezing without spaces between Latin and Japanese characters or between
   a kana and punctuation; squeezing letter gaps beside spaces other than between Latin letters or between kana,
-  and in a line with a gap that shrinks as a space any other than those above.
+  and in a line with a gap that shrinks as a space a gap between Latin and Japanese characters other than those
+  above (among them a Latin letter after another letter, before an ideograph).
 - Tabs with the system font: not probed here, since the area measures with the test fonts only and the target
   declares no call that makes a system `CTFont`. A tab in such a line stops with `nashiUnimplemented`.
 - Right-to-left, mixed-direction and complex scripts, and removed characters such as U+00AD: the positional

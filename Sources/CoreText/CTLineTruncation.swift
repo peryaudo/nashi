@@ -72,12 +72,16 @@ internal final class LineComposition {
 
     /// As recorded for `sharesFirstWidth`: the first group's advance is shared among all the
     /// characters, and the last of them takes the rest of the line. A supplementary character in
-    /// front takes all of them into one caret pair.
+    /// front, or a tab among them, takes all of them into one caret pair. Where none of them has a
+    /// caret, the one pair has the indexes 0 and 4294967295.
     private func sharedPieces(member: String) -> [LinePiece] {
         var pieces = groups.flatMap(\.pieces)
         let total = pieces.reduce(0) { $0 + $1.advance }
         let supplementary = groups.map { $0.character.unicodeScalars.contains { $0.value > 0xFFFF } }
-        if supplementary.first == true {
+        if pieces.allSatisfy(\.isHidden) {
+            return [LinePiece(start: 0, end: 1 << 32, natural: total, advance: total)]
+        }
+        if supplementary.first == true || groups.contains(where: { $0.kind == .tab }) {
             return [LinePiece(start: pieces[0].start, end: pieces[pieces.count - 1].end,
                               natural: total, advance: total)]
         }
@@ -234,7 +238,6 @@ public func CTLineCreateTruncatedLine(
     if line.width <= width { return line }
     guard [.start, .end, .middle].contains(truncationType) else { nashiUnimplemented(member) }
     let groups = line.groups(member: member).filter { !$0.isDiscarded }
-    guard !groups.contains(where: { $0.kind == .tab }) else { nashiUnimplemented(member) }
     let length = line.range.length
     // Only the trailing white space overflows: the line loses it and gets no token.
     if line.visibleWidth <= width {
@@ -319,12 +322,8 @@ public func CTLineCreateTruncatedLine(
         if blanks > 0 && from == groups.count - blanks { nashiUnimplemented(member) }
         keepEnd(from: from)
         // As recorded for a line that ends in characters without carets: with one the end is as
-        // above, with two it is the last glyph alone. More are not recorded.
-        switch groups.reversed().prefix(while: \.isHidden).count {
-        case 0, 1: break
-        case 2: if !tail.isEmpty { tail = [groups[groups.count - 1]] }
-        default: nashiUnimplemented(member)
-        }
+        // above, with two or three it is the last glyph alone.
+        if groups.suffix(2).allSatisfy(\.isHidden) && !tail.isEmpty { tail = [groups[groups.count - 1]] }
     }
 
     /// As recorded for a line that only lost its trailing spaces: the kept end is the glyphs from
@@ -356,8 +355,6 @@ public func CTLineCreateTruncatedLine(
     default:
         keepBeginning(room / 2)
         keepEnd(within: room / 2)
-        // Spaces left out beside the cut without a token are not recorded for `middle`.
-        if !hasToken && newLength != length { nashiUnimplemented(member) }
     }
     if (head + tail).contains(where: { $0.kind == .otherBlank }) { nashiUnimplemented(member) }
 
@@ -538,6 +535,11 @@ public func CTLineCreateJustifiedLine(
         guard let size = groups[index].glyphs.first?.font.size ?? line.font?.size else { nashiUnimplemented(member) }
         return size
     }
+    /// Whether the gap is between a Latin letter and an ideograph.
+    func mixes(_ index: Int) -> Bool {
+        let pair = (Script(groups[index].character), Script(groups[index + 1].character))
+        return pair == (.latin, .ideograph) || pair == (.ideograph, .latin)
+    }
     // A gap has the mean size of the glyphs beside it.
     func gap(_ index: Int) -> CGFloat { (size(index) + size(index + 1)) / 2 }
     let spaceSizes = Set((spaces + doubled + fullWidth).map(gap))
@@ -551,26 +553,44 @@ public func CTLineCreateJustifiedLine(
         guard !spaces.isEmpty, doubled.isEmpty, !letters.isEmpty else { nashiUnimplemented(member) }
         added = Array(repeating: .nan, count: last)
         for index in letters { added[index] = gap(index) * (room.isNaN ? -11.0 / 128 : 37.0 / 128) }
-    } else if !fullWidth.isEmpty {
-        // Beside full-width characters before spaces the only letter gaps recorded are those
-        // between full-width ones, which stay, and one from a Latin letter to an ideograph.
-        letters.removeAll {
-            Script(groups[$0].character).isFullWidth && Script(groups[$0 + 1].character).isFullWidth
-        }
-        guard doubled.isEmpty, letters.allSatisfy({
-            Script(groups[$0].character) == .latin && Script(groups[$0 + 1].character) == .ideograph
-                && spaces.contains($0 - 1)
-        }) else { nashiUnimplemented(member) }
-        let quantum = unit * 11 / 256
-        let gaps = spaces + fullWidth
-        var amount = -room
-        if amount > CGFloat(gaps.count) * quantum {
-            for index in letters {
-                added[index] -= quantum
-                added[index - 1] -= quantum
-                amount -= 2 * quantum
+    } else if room < 0 && spaces.count + doubled.count > 0
+                && (!fullWidth.isEmpty || letters.contains(where: { mixes($0) })) {
+        guard doubled.isEmpty else { nashiUnimplemented(member) }
+        func script(_ index: Int) -> Script { Script(groups[index].character) }
+        // A full-width character before a space gives as a space does, but not one behind a Latin
+        // letter.
+        var gaps = spaces
+        for index in fullWidth {
+            if index > 0 && script(index - 1) == .latin {
+                guard script(index) == .ideograph else { nashiUnimplemented(member) }
+            } else {
+                gaps.append(index)
             }
         }
+        // Between full-width characters nothing moves. From an ideograph to a Latin letter the gap
+        // gives; from a Latin letter to an ideograph it gives only with a space before the letter,
+        // which gives as much again.
+        var narrowed: [[Int]] = []
+        for index in letters {
+            switch (script(index), script(index + 1)) {
+            case let (a, b) where a.isFullWidth && b.isFullWidth: continue
+            case (.ideograph, .latin): narrowed.append([index])
+            case (.latin, .ideograph) where index == first: continue
+            case (.latin, .ideograph) where spaces.contains(index - 1): narrowed.append([index, index - 1])
+            default: nashiUnimplemented(member)
+            }
+        }
+        // Spaces give up to their first limit, then those gaps up to as much, then the spaces.
+        let quantum = unit * 11 / 256
+        var amount = -room
+        let beyond = amount - CGFloat(gaps.count) * quantum
+        let targets = narrowed.flatMap { $0 }
+        if beyond > 0 && !targets.isEmpty {
+            let each = min(quantum, beyond / CGFloat(targets.count))
+            for index in targets { added[index] -= each }
+            amount -= each * CGFloat(targets.count)
+        }
+        guard !gaps.isEmpty else { nashiUnimplemented(member) }
         for index in gaps { added[index] -= amount / CGFloat(gaps.count) }
     } else {
         if room < 0 && spaces.isEmpty && doubled.isEmpty {
