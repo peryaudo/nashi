@@ -148,7 +148,8 @@ extension CTFontDescriptor {
             kCTFontRegistrationScopeAttribute, kCTFontPriorityAttribute, kCTFontEnabledAttribute,
             kCTFontDownloadableAttribute, kCTFontDownloadedAttribute,
         ]
-        if key == kCTFontLanguagesAttribute || key == kCTFontFeaturesAttribute { nashiUnimplemented(member) }
+        if key == kCTFontLanguagesAttribute { nashiUnimplemented("\(member) kCTFontLanguagesAttribute") }
+        if key == kCTFontFeaturesAttribute { nashiUnimplemented("\(member) kCTFontFeaturesAttribute") }
         guard keys.contains(key) else { return nil }
         guard let face = face(member) else { nashiUnimplemented(member) }
         switch key {

@@ -34,7 +34,7 @@ https://developer.apple.com/documentation/coretext/ctfont on 2026-12-23.
 ## Languages
 
 - Reading `kCTFontLanguagesAttribute` (https://developer.apple.com/documentation/coretext/kctfontlanguagesattribute)
-  traps with its name. It is a rare input whose recordings no rule explains (PROMPT.md §7.6): a face's list follows
+  traps, naming the key. It is a rare input whose recordings no rule explains (PROMPT.md §7.6): a face's list follows
   from what its `cmap` maps, but the code points each language needs are in no source and only partly recorded.
 
 ## Attributes not applied
@@ -64,4 +64,5 @@ What the oracle records:
 
 Its other keys: the features are a gap above and trap too. The 22 keys but languages and features of a name and
 size are read by `name_and_size_attributes`, and those of the family by `copy_attribute_each_key_family`; those two
-probes are where their agreement is judged.
+probes are where their agreement is judged, and Nashi passes both. They are the only probe records of those keys:
+none of `copy_attribute_each_key_named_japanese` itself is judged.
