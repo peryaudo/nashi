@@ -1,0 +1,126 @@
+{
+  "probe": "SwiftUI/List/link_mark_partial_rows",
+  "records": [
+    {
+      "key": "frameCount",
+      "kind": "value",
+      "value": 7
+    },
+    {
+      "key": "besideCell",
+      "kind": "geometry",
+      "value": [16.0, 149.0, 370.0, 51.0]
+    },
+    {
+      "key": "besideCardColor",
+      "kind": "sample",
+      "value": [1.0, 1.0, 1.0, 1.0]
+    },
+    {
+      "key": "besideGroundColor",
+      "kind": "sample",
+      "value": [0.94902, 0.94902, 0.968627, 1.0]
+    },
+    {
+      "key": "besideLabelFrames",
+      "kind": "geometry",
+      "value": [
+        [84.0, 16.0, 80.0, 20.0]
+      ]
+    },
+    {
+      "key": "besideColorFrames",
+      "kind": "geometry",
+      "value": [
+        [16.0, 16.0, 60.0, 20.0],
+        [314.0, 16.0, 40.0, 20.0]
+      ]
+    },
+    {
+      "key": "besideMarkCount",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "besideMark0Box",
+      "kind": "geometry",
+      "value": [296.666667, 66.333333, 20.0, 7.0, 12.0]
+    },
+    {
+      "key": "besideMark0Color",
+      "kind": "sample",
+      "value": [0.772549, 0.772549, 0.780392, 1.0]
+    },
+    {
+      "key": "besideMark0Tip",
+      "kind": "value",
+      "value": "right"
+    },
+    {
+      "key": "stackedCell",
+      "kind": "geometry",
+      "value": [16.0, 201.0, 370.0, 77.0]
+    },
+    {
+      "key": "stackedCardColor",
+      "kind": "sample",
+      "value": [1.0, 1.0, 1.0, 1.0]
+    },
+    {
+      "key": "stackedGroundColor",
+      "kind": "sample",
+      "value": [0.94902, 0.94902, 0.968627, 1.0]
+    },
+    {
+      "key": "stackedLabelFrames",
+      "kind": "geometry",
+      "value": [
+        [16.0, 15.0, 80.0, 20.0],
+        [16.0, 43.0, 120.0, 20.0]
+      ]
+    },
+    {
+      "key": "stackedColorFrames",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "stackedMarkCount",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "stackedMark0Box",
+      "kind": "geometry",
+      "value": [344.666667, 18.333333, 19.0, 7.0, 12.0]
+    },
+    {
+      "key": "stackedMark0Color",
+      "kind": "sample",
+      "value": [0.772549, 0.772549, 0.780392, 1.0]
+    },
+    {
+      "key": "stackedMark0Tip",
+      "kind": "value",
+      "value": "right"
+    },
+    {
+      "key": "stackedMark1Box",
+      "kind": "geometry",
+      "value": [344.666667, 18.333333, 47.0, 7.0, 12.0]
+    },
+    {
+      "key": "stackedMark1Color",
+      "kind": "sample",
+      "value": [0.772549, 0.772549, 0.780392, 1.0]
+    },
+    {
+      "key": "stackedMark1Tip",
+      "kind": "value",
+      "value": "right"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "850303946e84515197501004775b6e5043d12e0c0058e1284145ba9186be8cc4"
+}

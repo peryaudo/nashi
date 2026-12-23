@@ -1,0 +1,213 @@
+{
+  "probe": "SwiftUI/List/link_mark_inactive_links",
+  "records": [
+    {
+      "key": "rowCount",
+      "kind": "value",
+      "value": 4
+    },
+    {
+      "key": "nilValueLabel",
+      "kind": "geometry",
+      "value": [32.0, 164.0, 316.0, 30.0]
+    },
+    {
+      "key": "nilValueCell",
+      "kind": "geometry",
+      "value": [16.0, 149.0, 370.0, 59.0]
+    },
+    {
+      "key": "nilValueCardColor",
+      "kind": "sample",
+      "value": [1.0, 1.0, 1.0, 1.0]
+    },
+    {
+      "key": "nilValueGroundColor",
+      "kind": "sample",
+      "value": [0.94902, 0.94902, 0.968627, 1.0]
+    },
+    {
+      "key": "nilValueHasMark",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "nilValueMarkBox",
+      "kind": "geometry",
+      "value": [18.333333, 24.0, 23.0, 7.0, 12.0]
+    },
+    {
+      "key": "nilValueMarkColor",
+      "kind": "sample",
+      "value": [0.886275, 0.886275, 0.890196, 1.0]
+    },
+    {
+      "key": "nilValueMarkTip",
+      "kind": "value",
+      "value": "right"
+    },
+    {
+      "key": "nilValueAroundColors",
+      "kind": "sample",
+      "value": [
+        [1.0, 1.0, 1.0, 1.0],
+        [1.0, 1.0, 1.0, 1.0],
+        [1.0, 1.0, 1.0, 1.0],
+        [1.0, 1.0, 1.0, 1.0]
+      ]
+    },
+    {
+      "key": "unmatchedLabel",
+      "kind": "geometry",
+      "value": [32.0, 224.0, 316.0, 30.0]
+    },
+    {
+      "key": "unmatchedCell",
+      "kind": "geometry",
+      "value": [16.0, 209.0, 370.0, 59.0]
+    },
+    {
+      "key": "unmatchedCardColor",
+      "kind": "sample",
+      "value": [1.0, 1.0, 1.0, 1.0]
+    },
+    {
+      "key": "unmatchedGroundColor",
+      "kind": "sample",
+      "value": [0.94902, 0.94902, 0.968627, 1.0]
+    },
+    {
+      "key": "unmatchedHasMark",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "unmatchedMarkBox",
+      "kind": "geometry",
+      "value": [18.333333, 24.0, 23.0, 7.0, 12.0]
+    },
+    {
+      "key": "unmatchedMarkColor",
+      "kind": "sample",
+      "value": [0.772549, 0.772549, 0.780392, 1.0]
+    },
+    {
+      "key": "unmatchedMarkTip",
+      "kind": "value",
+      "value": "right"
+    },
+    {
+      "key": "unmatchedAroundColors",
+      "kind": "sample",
+      "value": [
+        [1.0, 1.0, 1.0, 1.0],
+        [1.0, 1.0, 1.0, 1.0],
+        [1.0, 1.0, 1.0, 1.0],
+        [1.0, 1.0, 1.0, 1.0]
+      ]
+    },
+    {
+      "key": "disabledLabel",
+      "kind": "geometry",
+      "value": [32.0, 284.0, 316.0, 30.0]
+    },
+    {
+      "key": "disabledCell",
+      "kind": "geometry",
+      "value": [16.0, 269.0, 370.0, 59.0]
+    },
+    {
+      "key": "disabledCardColor",
+      "kind": "sample",
+      "value": [1.0, 1.0, 1.0, 1.0]
+    },
+    {
+      "key": "disabledGroundColor",
+      "kind": "sample",
+      "value": [0.94902, 0.94902, 0.968627, 1.0]
+    },
+    {
+      "key": "disabledHasMark",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "disabledMarkBox",
+      "kind": "geometry",
+      "value": [18.333333, 24.0, 23.0, 7.0, 12.0]
+    },
+    {
+      "key": "disabledMarkColor",
+      "kind": "sample",
+      "value": [0.886275, 0.886275, 0.890196, 1.0]
+    },
+    {
+      "key": "disabledMarkTip",
+      "kind": "value",
+      "value": "right"
+    },
+    {
+      "key": "disabledAroundColors",
+      "kind": "sample",
+      "value": [
+        [1.0, 1.0, 1.0, 1.0],
+        [1.0, 1.0, 1.0, 1.0],
+        [1.0, 1.0, 1.0, 1.0],
+        [1.0, 1.0, 1.0, 1.0]
+      ]
+    },
+    {
+      "key": "enabledLabel",
+      "kind": "geometry",
+      "value": [32.0, 344.0, 316.0, 30.0]
+    },
+    {
+      "key": "enabledCell",
+      "kind": "geometry",
+      "value": [16.0, 329.0, 370.0, 59.0]
+    },
+    {
+      "key": "enabledCardColor",
+      "kind": "sample",
+      "value": [1.0, 1.0, 1.0, 1.0]
+    },
+    {
+      "key": "enabledGroundColor",
+      "kind": "sample",
+      "value": [0.94902, 0.94902, 0.968627, 1.0]
+    },
+    {
+      "key": "enabledHasMark",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "enabledMarkBox",
+      "kind": "geometry",
+      "value": [18.333333, 24.0, 23.0, 7.0, 12.0]
+    },
+    {
+      "key": "enabledMarkColor",
+      "kind": "sample",
+      "value": [0.772549, 0.772549, 0.780392, 1.0]
+    },
+    {
+      "key": "enabledMarkTip",
+      "kind": "value",
+      "value": "right"
+    },
+    {
+      "key": "enabledAroundColors",
+      "kind": "sample",
+      "value": [
+        [1.0, 1.0, 1.0, 1.0],
+        [1.0, 1.0, 1.0, 1.0],
+        [1.0, 1.0, 1.0, 1.0],
+        [1.0, 1.0, 1.0, 1.0]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1d67a06dda61afeddff49499c58311aafe5af9ae1434f154cc08b615d03f5f91"
+}

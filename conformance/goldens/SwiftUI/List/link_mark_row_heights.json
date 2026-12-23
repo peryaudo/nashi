@@ -1,0 +1,193 @@
+{
+  "probe": "SwiftUI/List/link_mark_row_heights",
+  "records": [
+    {
+      "key": "rowCount",
+      "kind": "value",
+      "value": 4
+    },
+    {
+      "key": "lowLabel",
+      "kind": "geometry",
+      "value": [32.0, 168.0, 316.0, 14.0]
+    },
+    {
+      "key": "lowCell",
+      "kind": "geometry",
+      "value": [16.0, 149.0, 370.0, 51.0]
+    },
+    {
+      "key": "lowCardColor",
+      "kind": "sample",
+      "value": [1.0, 1.0, 1.0, 1.0]
+    },
+    {
+      "key": "lowGroundColor",
+      "kind": "sample",
+      "value": [0.94902, 0.94902, 0.968627, 1.0]
+    },
+    {
+      "key": "lowHasMark",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "lowMarkBox",
+      "kind": "geometry",
+      "value": [18.333333, 20.0, 19.0, 7.0, 12.0]
+    },
+    {
+      "key": "lowMarkColor",
+      "kind": "sample",
+      "value": [0.772549, 0.772549, 0.780392, 1.0]
+    },
+    {
+      "key": "lowMarkTip",
+      "kind": "value",
+      "value": "right"
+    },
+    {
+      "key": "lowAroundColors",
+      "kind": "sample",
+      "value": [
+        [1.0, 1.0, 1.0, 1.0],
+        [1.0, 1.0, 1.0, 1.0],
+        [1.0, 1.0, 1.0, 1.0],
+        [1.0, 1.0, 1.0, 1.0]
+      ]
+    },
+    {
+      "key": "middleLabel",
+      "kind": "geometry",
+      "value": [32.0, 216.0, 316.0, 44.0]
+    },
+    {
+      "key": "middleCell",
+      "kind": "geometry",
+      "value": [16.0, 201.0, 370.0, 73.0]
+    },
+    {
+      "key": "middleCardColor",
+      "kind": "sample",
+      "value": [1.0, 1.0, 1.0, 1.0]
+    },
+    {
+      "key": "middleGroundColor",
+      "kind": "sample",
+      "value": [0.94902, 0.94902, 0.968627, 1.0]
+    },
+    {
+      "key": "middleHasMark",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "middleMarkBox",
+      "kind": "geometry",
+      "value": [18.333333, 31.0, 30.0, 7.0, 12.0]
+    },
+    {
+      "key": "middleMarkColor",
+      "kind": "sample",
+      "value": [0.772549, 0.772549, 0.780392, 1.0]
+    },
+    {
+      "key": "middleMarkTip",
+      "kind": "value",
+      "value": "right"
+    },
+    {
+      "key": "middleAroundColors",
+      "kind": "sample",
+      "value": [
+        [1.0, 1.0, 1.0, 1.0],
+        [1.0, 1.0, 1.0, 1.0],
+        [1.0, 1.0, 1.0, 1.0],
+        [1.0, 1.0, 1.0, 1.0]
+      ]
+    },
+    {
+      "key": "tallLabel",
+      "kind": "geometry",
+      "value": [32.0, 290.0, 316.0, 100.0]
+    },
+    {
+      "key": "tallCell",
+      "kind": "geometry",
+      "value": [16.0, 275.0, 370.0, 129.0]
+    },
+    {
+      "key": "tallCardColor",
+      "kind": "sample",
+      "value": [1.0, 1.0, 1.0, 1.0]
+    },
+    {
+      "key": "tallGroundColor",
+      "kind": "sample",
+      "value": [0.94902, 0.94902, 0.968627, 1.0]
+    },
+    {
+      "key": "tallHasMark",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "tallMarkBox",
+      "kind": "geometry",
+      "value": [18.333333, 59.0, 58.0, 7.0, 12.0]
+    },
+    {
+      "key": "tallMarkColor",
+      "kind": "sample",
+      "value": [0.772549, 0.772549, 0.780392, 1.0]
+    },
+    {
+      "key": "tallMarkTip",
+      "kind": "value",
+      "value": "right"
+    },
+    {
+      "key": "tallAroundColors",
+      "kind": "sample",
+      "value": [
+        [1.0, 1.0, 1.0, 1.0],
+        [1.0, 1.0, 1.0, 1.0],
+        [1.0, 1.0, 1.0, 1.0],
+        [1.0, 1.0, 1.0, 1.0]
+      ]
+    },
+    {
+      "key": "plainLabel",
+      "kind": "geometry",
+      "value": [32.0, 420.0, 338.0, 30.0]
+    },
+    {
+      "key": "plainCell",
+      "kind": "geometry",
+      "value": [16.0, 405.0, 370.0, 59.0]
+    },
+    {
+      "key": "plainCardColor",
+      "kind": "sample",
+      "value": [1.0, 1.0, 1.0, 1.0]
+    },
+    {
+      "key": "plainGroundColor",
+      "kind": "sample",
+      "value": [0.94902, 0.94902, 0.968627, 1.0]
+    },
+    {
+      "key": "plainHasMark",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "plainTrailingCardColor",
+      "kind": "sample",
+      "value": [1.0, 1.0, 1.0, 1.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "4d62beebf1d31392b43e5545d21bf097fbeb4b2e3e2083687b879b13b149e040"
+}

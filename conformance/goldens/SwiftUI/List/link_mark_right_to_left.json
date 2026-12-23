@@ -1,0 +1,143 @@
+{
+  "probe": "SwiftUI/List/link_mark_right_to_left",
+  "records": [
+    {
+      "key": "rowCount",
+      "kind": "value",
+      "value": 3
+    },
+    {
+      "key": "lowLabel",
+      "kind": "geometry",
+      "value": [54.0, 168.0, 316.0, 14.0]
+    },
+    {
+      "key": "lowCell",
+      "kind": "geometry",
+      "value": [16.0, 149.0, 370.0, 51.0]
+    },
+    {
+      "key": "lowCardColor",
+      "kind": "sample",
+      "value": [1.0, 1.0, 1.0, 1.0]
+    },
+    {
+      "key": "lowGroundColor",
+      "kind": "sample",
+      "value": [0.94902, 0.94902, 0.968627, 1.0]
+    },
+    {
+      "key": "lowHasMark",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "lowMarkBox",
+      "kind": "geometry",
+      "value": [18.666667, 20.0, 19.0, 7.0, 12.0]
+    },
+    {
+      "key": "lowMarkColor",
+      "kind": "sample",
+      "value": [0.772549, 0.772549, 0.780392, 1.0]
+    },
+    {
+      "key": "lowMarkTip",
+      "kind": "value",
+      "value": "left"
+    },
+    {
+      "key": "lowAroundColors",
+      "kind": "sample",
+      "value": [
+        [1.0, 1.0, 1.0, 1.0],
+        [1.0, 1.0, 1.0, 1.0],
+        [1.0, 1.0, 1.0, 1.0],
+        [1.0, 1.0, 1.0, 1.0]
+      ]
+    },
+    {
+      "key": "tallLabel",
+      "kind": "geometry",
+      "value": [54.0, 216.0, 316.0, 100.0]
+    },
+    {
+      "key": "tallCell",
+      "kind": "geometry",
+      "value": [16.0, 201.0, 370.0, 129.0]
+    },
+    {
+      "key": "tallCardColor",
+      "kind": "sample",
+      "value": [1.0, 1.0, 1.0, 1.0]
+    },
+    {
+      "key": "tallGroundColor",
+      "kind": "sample",
+      "value": [0.94902, 0.94902, 0.968627, 1.0]
+    },
+    {
+      "key": "tallHasMark",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "tallMarkBox",
+      "kind": "geometry",
+      "value": [18.666667, 59.0, 58.0, 7.0, 12.0]
+    },
+    {
+      "key": "tallMarkColor",
+      "kind": "sample",
+      "value": [0.772549, 0.772549, 0.780392, 1.0]
+    },
+    {
+      "key": "tallMarkTip",
+      "kind": "value",
+      "value": "left"
+    },
+    {
+      "key": "tallAroundColors",
+      "kind": "sample",
+      "value": [
+        [1.0, 1.0, 1.0, 1.0],
+        [1.0, 1.0, 1.0, 1.0],
+        [1.0, 1.0, 1.0, 1.0],
+        [1.0, 1.0, 1.0, 1.0]
+      ]
+    },
+    {
+      "key": "plainLabel",
+      "kind": "geometry",
+      "value": [32.0, 346.0, 338.0, 30.0]
+    },
+    {
+      "key": "plainCell",
+      "kind": "geometry",
+      "value": [16.0, 331.0, 370.0, 59.0]
+    },
+    {
+      "key": "plainCardColor",
+      "kind": "sample",
+      "value": [1.0, 1.0, 1.0, 1.0]
+    },
+    {
+      "key": "plainGroundColor",
+      "kind": "sample",
+      "value": [0.94902, 0.94902, 0.968627, 1.0]
+    },
+    {
+      "key": "plainHasMark",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "plainTrailingCardColor",
+      "kind": "sample",
+      "value": [1.0, 1.0, 1.0, 1.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "cacd74603a0838562d0a8c6fee78b6dcd66088b249a6be446c74263b4072360a"
+}

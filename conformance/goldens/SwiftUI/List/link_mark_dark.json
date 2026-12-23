@@ -1,0 +1,93 @@
+{
+  "probe": "SwiftUI/List/link_mark_dark",
+  "records": [
+    {
+      "key": "rowCount",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "linkedLabel",
+      "kind": "geometry",
+      "value": [32.0, 164.0, 316.0, 44.0]
+    },
+    {
+      "key": "linkedCell",
+      "kind": "geometry",
+      "value": [16.0, 149.0, 370.0, 73.0]
+    },
+    {
+      "key": "linkedCardColor",
+      "kind": "sample",
+      "value": [0.109804, 0.109804, 0.117647, 1.0]
+    },
+    {
+      "key": "linkedGroundColor",
+      "kind": "sample",
+      "value": [0.0, 0.0, 0.0, 1.0]
+    },
+    {
+      "key": "linkedHasMark",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "linkedMarkBox",
+      "kind": "geometry",
+      "value": [18.333333, 31.0, 30.0, 7.0, 12.0]
+    },
+    {
+      "key": "linkedMarkColor",
+      "kind": "sample",
+      "value": [0.352941, 0.352941, 0.368627, 1.0]
+    },
+    {
+      "key": "linkedMarkTip",
+      "kind": "value",
+      "value": "right"
+    },
+    {
+      "key": "linkedAroundColors",
+      "kind": "sample",
+      "value": [
+        [0.109804, 0.109804, 0.117647, 1.0],
+        [0.109804, 0.109804, 0.117647, 1.0],
+        [0.109804, 0.109804, 0.117647, 1.0],
+        [0.109804, 0.109804, 0.117647, 1.0]
+      ]
+    },
+    {
+      "key": "plainLabel",
+      "kind": "geometry",
+      "value": [32.0, 238.0, 338.0, 30.0]
+    },
+    {
+      "key": "plainCell",
+      "kind": "geometry",
+      "value": [16.0, 223.0, 370.0, 59.0]
+    },
+    {
+      "key": "plainCardColor",
+      "kind": "sample",
+      "value": [0.109804, 0.109804, 0.117647, 1.0]
+    },
+    {
+      "key": "plainGroundColor",
+      "kind": "sample",
+      "value": [0.0, 0.0, 0.0, 1.0]
+    },
+    {
+      "key": "plainHasMark",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "plainTrailingCardColor",
+      "kind": "sample",
+      "value": [0.109804, 0.109804, 0.117647, 1.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "48d7c9b478ec2983b33e812b31870305bb8150ef36e612300e090c5070c3b5af"
+}

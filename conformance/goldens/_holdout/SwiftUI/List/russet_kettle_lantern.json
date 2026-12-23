@@ -1,0 +1,143 @@
+{
+  "probe": "SwiftUI/List/russet_kettle_lantern",
+  "records": [
+    {
+      "key": "rowCount",
+      "kind": "value",
+      "value": 3
+    },
+    {
+      "key": "firstLabel",
+      "kind": "geometry",
+      "value": [32.0, 164.0, 316.0, 62.0]
+    },
+    {
+      "key": "firstCell",
+      "kind": "geometry",
+      "value": [16.0, 149.0, 370.0, 91.0]
+    },
+    {
+      "key": "firstCardColor",
+      "kind": "sample",
+      "value": [1.0, 1.0, 1.0, 1.0]
+    },
+    {
+      "key": "firstGroundColor",
+      "kind": "sample",
+      "value": [0.94902, 0.94902, 0.968627, 1.0]
+    },
+    {
+      "key": "firstHasMark",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "firstMarkBox",
+      "kind": "geometry",
+      "value": [18.333333, 40.0, 39.0, 7.0, 12.0]
+    },
+    {
+      "key": "firstMarkColor",
+      "kind": "sample",
+      "value": [0.772549, 0.772549, 0.780392, 1.0]
+    },
+    {
+      "key": "firstMarkTip",
+      "kind": "value",
+      "value": "right"
+    },
+    {
+      "key": "firstAroundColors",
+      "kind": "sample",
+      "value": [
+        [1.0, 1.0, 1.0, 1.0],
+        [1.0, 1.0, 1.0, 1.0],
+        [1.0, 1.0, 1.0, 1.0],
+        [1.0, 1.0, 1.0, 1.0]
+      ]
+    },
+    {
+      "key": "secondLabel",
+      "kind": "geometry",
+      "value": [32.0, 256.0, 316.0, 26.0]
+    },
+    {
+      "key": "secondCell",
+      "kind": "geometry",
+      "value": [16.0, 241.0, 370.0, 55.0]
+    },
+    {
+      "key": "secondCardColor",
+      "kind": "sample",
+      "value": [1.0, 1.0, 1.0, 1.0]
+    },
+    {
+      "key": "secondGroundColor",
+      "kind": "sample",
+      "value": [0.94902, 0.94902, 0.968627, 1.0]
+    },
+    {
+      "key": "secondHasMark",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "secondMarkBox",
+      "kind": "geometry",
+      "value": [18.333333, 22.0, 21.0, 7.0, 12.0]
+    },
+    {
+      "key": "secondMarkColor",
+      "kind": "sample",
+      "value": [0.772549, 0.772549, 0.780392, 1.0]
+    },
+    {
+      "key": "secondMarkTip",
+      "kind": "value",
+      "value": "right"
+    },
+    {
+      "key": "secondAroundColors",
+      "kind": "sample",
+      "value": [
+        [1.0, 1.0, 1.0, 1.0],
+        [1.0, 1.0, 1.0, 1.0],
+        [1.0, 1.0, 1.0, 1.0],
+        [1.0, 1.0, 1.0, 1.0]
+      ]
+    },
+    {
+      "key": "plainLabel",
+      "kind": "geometry",
+      "value": [32.0, 312.0, 338.0, 48.0]
+    },
+    {
+      "key": "plainCell",
+      "kind": "geometry",
+      "value": [16.0, 297.0, 370.0, 77.0]
+    },
+    {
+      "key": "plainCardColor",
+      "kind": "sample",
+      "value": [1.0, 1.0, 1.0, 1.0]
+    },
+    {
+      "key": "plainGroundColor",
+      "kind": "sample",
+      "value": [0.94902, 0.94902, 0.968627, 1.0]
+    },
+    {
+      "key": "plainHasMark",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "plainTrailingCardColor",
+      "kind": "sample",
+      "value": [1.0, 1.0, 1.0, 1.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "9857e20a22e239ae8ca3dabbe4ed3b2d364ec59fb2c2991642c3234ca91edb0a"
+}
