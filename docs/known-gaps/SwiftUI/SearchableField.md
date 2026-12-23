@@ -106,7 +106,8 @@ The remaining three SystemFont failures predate these resting snapshots and are 
 Under the UI test runner the image shrinks when the accessibility client arrives under the presented field, shown by the recordings of
 `Tests/LaunchOrderApp` ([memo](../../spec/SwiftUI/SearchableField.md#the-launch-of-a-list-that-is-loaded-written-and-then-queried)), and the target
 follows it. With that rule, `tools/clone-apps clean-architecture-swiftui && tools/app-scenario clean-architecture-swiftui --steps 0` exits 0 and
-prints `launch: PASS` (run three times from the item worktree, 2026-12-22).
+prints `launch: PASS` (twelve times in a row from the item worktree on a loaded machine, 2026-12-22,
+with the recording that holds `waitHeldAtFirstReading` true).
 
 - A plain `nashi tree` brings the target's client with a reading that finds the screen as the one before left it. In the
   recordings the test runner's client arrived about 1.1 to 1.2 seconds after the app first read the value, during a load too

@@ -11264,7 +11264,8 @@
      874.0
     ],
     "tintColor": null
-   }
+   },
+   "waitHeldAtFirstReading": true
   },
   {
    "id": "search",
@@ -76319,6 +76320,6 @@
   }
  ],
  "unmatched_requests": [],
- "id": "001797810013941-621be50f",
+ "id": "001797991650201-83750688",
  "kind": "app-scenario"
 }
