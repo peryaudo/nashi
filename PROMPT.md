@@ -31,6 +31,8 @@ The standard of correctness: **matching the behavior of the latest officially re
 
 **Pixel-level matching is not a goal.** What is compared is return values, event sequences, view and layer structure, frames, property values such as colors, and the accessibility tree. For the appearance of system UI (bars, materials such as Liquid Glass), match only the publicly exposed structure, frames, and effect on the safe area; the rendering may be "a plausible look of our own". Plausible means present: an agent that writes an app and looks at its screenshots on Nashi must not be misled, so a part of system UI that a user of iOS sees (the shape, rim and soft shadow of a bar's button, a round corner, a bar under a dark style) is drawn in a simple form and not left out. What is not drawn yet is a gap, named as one. This changes no judge: pictures decide nothing (§7.3), and a probe that asks for a material's exact pixels may stay a named gap.
 
+**The rounding of a JPEG decoder is not a goal either.** Decoders may round differently, and the difference cannot be seen. The target takes the pixels that the adopted library (§2.2 item 2) decodes, at full and at reduced scale, and carries no inverse transform or color conversion of its own to come closer to the simulator's. Size, layout, orientation, color space, metadata and which files decode must still match, and so must the picture itself: §7.3 allows the difference of rounding, not a wrong color or a shifted pixel.
+
 Final goal (the completion condition of M14): of the 20 `TARGET_APPS` in §9.2, 15 or more build with unmodified source, run the defined interaction scenarios to completion, and at every step have a view tree that structurally matches the simulator's recording.
 
 Implementation order is always decided by "frequency of use across the target apps". Exhaustive coverage of all APIs is not the goal.
@@ -392,6 +394,8 @@ func probe_Combine_Operators_map_basic(_ r: Recorder) {
 | Text measurement with the test fonts | Number of lines and per-line character ranges match exactly; differences in width and height of 0.5pt or less |
 | Under `SystemFont/` | Number of lines matches; size difference in each component no more than the larger of 5% or 2pt |
 | `<private>` nodes | Their existence and the structure of their children are not compared. Public-class nodes beneath them are compared by their frame in the window coordinate system. In the tree of an app (`tools/app-scenario`) also the product of their `alpha`, 0 where hidden, down to the public node is compared, as `alpha` is (ADR-0283) |
+
+Pixels decoded from a JPEG are compared with a tolerance for the decoder's rounding (§1, ADR-0303), whether a probe records them as bytes or as components. Its size is measured, no larger than the adopted library needs, and it applies to the fields that hold such pixels and to nothing else.
 
 Results are `PASS` / `FAIL` / `NO_GOLDEN` / `QUARANTINED` / `TRAP`. A change that loosens a tolerance requires writing an ADR and is limited to the smallest directory unit.
 
