@@ -540,8 +540,12 @@ What a color in generic Lab, in a space recreated from its profile, and an index
 generic Lab convert to. The rules below are inferred from the goldens; no documentation gives them.
 
 Components
-- The components L, a and b of a generic Lab color are kept as given (`indexed_lab_color`, L 25 to
-  75, a and b 0 or 16; `icc_color_roundtrip_lab`, (50, 16, -16)).
+- A generic Lab color keeps L within 0 to 100 and a and b within -128 to 128: a value beyond, an
+  infinity included, is stored as the nearer end (`lab_lightness_range`, `lab_chroma_range`,
+  `lab_nonfinite_components`). 128 is kept, above the 127 that a table byte reaches.
+- NaN is stored as given, and then all three converted components are NaN, alpha staying 1
+  (`lab_nonfinite_components`).
+- A converted color outside 0 to 1 is clipped in sRGB and kept in extended sRGB (`lab_chroma_range`).
 
 Conversion to sRGB and extended sRGB
 - L*a*b* is inverted by the CIE 1976 formulas to XYZ relative to the white, which goes to linear sRGB
@@ -562,9 +566,9 @@ Indexed colors over generic Lab
   gives a red of 71.4 bytes and the oracle records 72; no rule found explains it.
 
 Not probed, with the choice made
-- Components outside L 0 to 100 and a, b -128 to 127, NaN and infinities. The target traps until
-  the goldens of `lab_lightness_range`, `lab_chroma_range` and `lab_nonfinite_components` give the
-  rule. They record the stored components and the conversions to sRGB and extended sRGB.
+- Components of a recreated Lab space outside L 0 to 100 and a, b -128 to 127, NaN and infinities
+  among them. The target traps. The inputs of `lab_chroma_range`, `lab_lightness_range` and
+  `lab_nonfinite_components` from a recreated space would settle it.
 - A second color of a recreated Lab space, to separate its a + 0.5 from other readings. Not verified
   against the oracle. Components and conversions to sRGB and extended sRGB of (25, -60, 40),
   (75, 0, 0) and (50, -100, 100) from it, beside the same from the named space, would settle it.

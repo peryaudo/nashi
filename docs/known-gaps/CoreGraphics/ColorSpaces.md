@@ -1,7 +1,7 @@
 <!-- SPDX-License-Identifier: Apache-2.0 -->
 # CoreGraphics/ColorSpaces gaps
 
-`make conform FILTER=CoreGraphics/ColorSpaces` reports `public 312/329 PASS (11 FAIL, 6 TRAP)`
+`make conform FILTER=CoreGraphics/ColorSpaces` reports `public 315/332 PASS (11 FAIL, 6 TRAP)`
 (2026-12-23). The 17 public probes left, by cause:
 
 ## Profile bytes (6 FAIL)
@@ -57,10 +57,9 @@ at a time around (88, 118, 140) in L, a and b separately and holds far out-of-ga
 
 These stay open; the inputs to record are under "Lab", "Not probed", of the memo.
 
-- `CGColor.init(colorSpace:components:)` in a Lab space with L outside 0 to 100 or a or b outside
-  -128 to 127 (NaN and infinities among them) ends with `nashiUnimplemented`. The probes
-  `lab_lightness_range`, `lab_chroma_range` and `lab_nonfinite_components` record these; they have
-  no golden yet.
+- `CGColor.init(colorSpace:components:)` in a space recreated from the generic Lab profile with L
+  outside 0 to 100 or a or b outside -128 to 127 (NaN and infinities among them) ends with
+  `nashiUnimplemented`.
 - A space recreated from the profile of generic Lab has one recorded color. Open, not verified
   against the oracle. To record: components and conversions to sRGB and extended sRGB of
   (25, -60, 40, 1), (75, 0, 0, 1) and (50, -100, 100, 1) from it, beside the named space.

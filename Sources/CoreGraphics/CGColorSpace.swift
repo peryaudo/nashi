@@ -326,6 +326,23 @@ public final class CGColorSpace: @unchecked Sendable, Hashable, SharedInstanceIn
         }
     }
 
+    /// L, a and b as a color of a Lab space keeps them, nil where that is not recorded
+    /// (ColorSpaces memo, "Lab"). NaN is kept.
+    func storedLab(_ components: [CGFloat]) -> [CGFloat]? {
+        let ranges: [ClosedRange<CGFloat>] = [0...100, -128...128, -128...128]
+        switch kind {
+        case .system(let definition) where definition.model == .lab:
+            return zip(components, ranges).map { value, range in
+                value < range.lowerBound ? range.lowerBound : value > range.upperBound ? range.upperBound : value
+            }
+        // A recreated space has one recorded color, so only the encodable range is taken.
+        case .recreated(let definition) where definition.model == .lab:
+            let encodable: [ClosedRange<CGFloat>] = [0...100, -128...127, -128...127]
+            return zip(components, encodable).allSatisfy { $1.contains($0) } ? components : nil
+        default: return nil
+        }
+    }
+
     /// The a or b by which generic Lab converts a stored one, nil for any other space
     /// (ColorSpaces memo, "Lab").
     func convertedLabChroma(_ value: Double) -> Double? {

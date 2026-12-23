@@ -31,12 +31,10 @@ public final class CGColor: @unchecked Sendable, Hashable {
         }
         let components = values.dropLast()
         if space.model == .lab {
-            // What becomes of components outside these ranges is not recorded.
-            guard space.convertedLabChroma(0) != nil, (0...100).contains(values[0]),
-                  values[1...2].allSatisfy({ (-128...127).contains($0) }) else {
+            guard let kept = space.storedLab(Array(components)) else {
                 nashiUnimplemented("CGColor.init(colorSpace:components:)")
             }
-            return components + [alpha]
+            return kept + [alpha]
         }
         switch space.componentRange {
         case .unbounded: return components + [alpha]
