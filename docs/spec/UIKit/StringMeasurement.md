@@ -173,7 +173,8 @@ Probes are of `conformance/probes/UIKit/StringMeasurement/`; BIZ is BIZ UDGothic
   space does not count in the fit. The width is the widest line with its trailing space, cut to the limit; the origin is
   (0, 0) (`wrap_word_widths`, `wrap_runs_of_spaces`, `wrap_long_word`, `wrap_punctuation`, `wrap_proportional`).
   When a height limit drops later lines, the last kept line leaves its trailing space out of the width
-  (`dropped_lines_trailing_space_square`, `dropped_lines_trailing_space_proportional`).
+  (`dropped_lines_trailing_space_square`, `dropped_lines_trailing_space_proportional`); the lines kept before it keep
+  theirs (`dropped_lines_earlier_kept_space`).
 - U8. A width of 0, a negative width, `.greatestFiniteMagnitude` and `.infinity` set no limit, and so does a height of
   0. A negative height keeps one line (`limit_zero_width`, `limit_negative`, `limit_greatest_finite`,
   `limit_infinite`, `limit_zero_height`, `height_not_positive_several_lines`).
@@ -247,9 +248,5 @@ Also not probed, with what was chosen:
 - Shrinking with a minimum close to 1: the same rule.
 - Shrinking an empty string: it is not shrunk.
 - Device metrics of one line wider than the width limit in fragment mode: "a" in Liberation at width 5.
-
-Asked after a further review, awaiting the oracle; until it answers, the target keeps the choice named:
-
-- When a height limit keeps several lines and drops later ones, whether the lines before the last kept one keep their
-  trailing space in the width (`dropped_lines_earlier_kept_space`): they do. With device metrics the last kept line
-  keeps its space, which is not probed.
+- With device metrics, when a height limit drops lines: the last kept line keeps its trailing space in the target.
+  "aaa bbb ccc" in Liberation at 16 at width 40 and height 36.
