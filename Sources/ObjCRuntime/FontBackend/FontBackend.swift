@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: Apache-2.0
 
 import CoreGraphics
+import Foundation
 import Glibc
 internal import Synchronization
 internal import NashiRuntime
@@ -218,8 +219,23 @@ public enum SystemFontFaces {
 }
 
 public final class FontRegistry: Sendable {
-    public static let shared = FontRegistry()
+    // Every user of a font comes through here, so the app's own fonts are there before the first use.
+    public static let shared: FontRegistry = {
+        let registry = FontRegistry()
+        registry.registerAppFonts(of: .main)
+        return registry
+    }()
     private let faces = Mutex<[String: (face: FontFace, path: String)]>([:])
+
+    // docs/spec/UIKit/AppFonts.md: each UIAppFonts entry is a path from the bundle's resources.
+    private func registerAppFonts(of bundle: Bundle) {
+        guard let entries = bundle.infoDictionary?["UIAppFonts"] as? [Any],
+              let root = bundle.resourcePath else { return }
+        for case let entry as String in entries
+        where !entry.utf8.contains(0) && !entry.split(separator: "/").contains("..") {
+            _ = register(root + "/" + entry)
+        }
+    }
 
     public func register(_ path: String) -> FontRegistrationFailure? {
         guard let face = FontFace(path: path) else {

@@ -634,6 +634,33 @@ def compile_string_catalog(path, bundle):
     return source_language
 
 
+def copy_folder(source, destination):
+    destination.mkdir()
+    names = set()
+    for child in sorted(source.iterdir()):
+        if child.name.casefold() in names:
+            raise ValueError(f"{source}: names that differ only in case")
+        names.add(child.name.casefold())
+        if stat.S_ISDIR(child.lstat().st_mode):
+            copy_folder(child, destination / child.name)
+        else:
+            shutil.copyfile(regular_file(child), destination / child.name)
+
+
+def copy_resource(path, bundle):
+    # A font file goes to the bundle's root; a folder reference keeps its name and what it holds.
+    folder = stat.S_ISDIR(path.lstat().st_mode)
+    if path.suffix in (".lproj", ".bundle") or not folder and path.suffix.lower() not in (".ttf", ".otf", ".ttc"):
+        raise ValueError(f"{path}: unsupported resource kind {path.suffix or path.name}")
+    taken = {entry.name.casefold() for entry in bundle.iterdir()}
+    if path.name.casefold() in taken | {"info.plist", "nashicolors", "nashiappicons", ".nashi-system-fonts"}:
+        raise ValueError(f"{path}: another resource has the bundle path {path.name}")
+    if folder:
+        copy_folder(path, bundle / path.name)
+    else:
+        shutil.copyfile(regular_file(path), bundle / path.name)
+
+
 def compile_resources(resources, bundle, info):
     # Bundle resource format and consumers: docs/spec/nashi/Resources.md.
     languages = set()
@@ -646,7 +673,7 @@ def compile_resources(resources, bundle, info):
             elif path.suffix == ".png":
                 compile_loose_image(path, bundle)
             else:
-                raise ValueError(f"{path}: unsupported resource kind {path.suffix or path.name}")
+                copy_resource(path, bundle)
         except (KeyError, TypeError, AttributeError, OverflowError) as error:
             raise ValueError(f"{path}: malformed resource: {error}") from error
     if len(languages) > 1:
@@ -964,6 +991,8 @@ def build_xcode_app(args, project, *, quiet=False):
         staged = scratch / bundle.name
         staged.mkdir()
         compile_resources(resources, staged, info)
+        if name.casefold() in {entry.name.casefold() for entry in staged.iterdir()}:
+            raise ValueError(f"a resource has the bundle path of the executable {name}")
         objects = [compile_package(package, dep, scratch, flags, args.configuration)
                    for dep in target["package_dependencies"]]
         mode = {"5.0": "5", "6.0": "6"}.get(settings["SWIFT_VERSION"], settings["SWIFT_VERSION"])

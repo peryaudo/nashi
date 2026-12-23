@@ -2848,6 +2848,85 @@ import CoreGraphics
                 capture_output=True, text=True, timeout=400)
             self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
 
+    def test_app_fonts_app_logs_what_the_oracle_recorded(self):
+        fonts = REPOSITORY / "conformance/fonts"
+        environment = dict(os.environ,
+                           NASHI_SYSTEM_FONT_REGULAR=str(fonts / "BIZUDGothic-Regular.ttf"),
+                           NASHI_SYSTEM_FONT_BOLD=str(fonts / "BIZUDGothic-Bold.ttf"))
+        with tempfile.TemporaryDirectory(prefix="nashi-app-fonts-") as scratch:
+            source = Path(scratch) / "src"
+            shutil.copytree(REPOSITORY / "Tests/AppFontsApp/src", source,
+                            ignore=shutil.ignore_patterns(".build"))
+
+            def command(*arguments):
+                result = subprocess.run([REPOSITORY / "nashi", *arguments], cwd=scratch, env=environment,
+                                        capture_output=True, text=True, timeout=180)
+                self.assertEqual(result.returncode, 0, result.stderr)
+                return result.stdout
+
+            bundle = Path(json.loads(command("build", source, "--json"))["bundle"])
+            self.assertEqual(sorted(path.relative_to(bundle).as_posix() for path in bundle.rglob("*.ttf")),
+                             ["Fonts/BIZUDGothic-Regular.ttf", "Fonts/LiberationSans-Bold.ttf",
+                              "LiberationSans-Regular.ttf"])
+            session = json.loads(command("run", source, "--json"))["session"]
+            running = Path(scratch) / ".nashi/sessions" / session
+            pid = int((running / "pid").read_text())
+            try:
+                deadline = time.monotonic() + 30
+                log = ""
+                while "NASHI_LAUNCH_ACTIVE\n" not in log:
+                    self.assertLess(time.monotonic(), deadline, log)
+                    time.sleep(0.05)
+                    log = (running / "output.log").read_text()
+            finally:
+                os.kill(pid, signal.SIGKILL)
+            recording = json.loads((REPOSITORY / "Tests/AppFontsApp/recorded-launch.json").read_bytes())
+            self.assertEqual([line for line in log.splitlines() if line.startswith("NASHI_LAUNCH: ")],
+                             ["NASHI_LAUNCH: " + line for line in recording["lines"]])
+
+    def test_resource_compiler_copies_fonts_and_folders(self):
+        compile_resources = runpy.run_path(str(REPOSITORY / "nashi"))["compile_resources"]
+        with tempfile.TemporaryDirectory(prefix="nashi-font-resources-") as scratch:
+            root = Path(scratch)
+            (root / "One").mkdir()
+            (root / "Fonts/Inner").mkdir(parents=True)
+            (root / "One/Face.OTF").write_bytes(b"face")
+            (root / "Fonts/Inner/.hidden").write_bytes(b"hidden")
+            bundle = root / "App.app"
+            bundle.mkdir()
+            compile_resources([root / "One/Face.OTF", root / "Fonts"], bundle, {})
+            self.assertEqual((bundle / "Face.OTF").read_bytes(), b"face")
+            self.assertEqual((bundle / "Fonts/Inner/.hidden").read_bytes(), b"hidden")
+
+    def test_resource_compiler_rejects_font_and_folder_inputs(self):
+        compile_resources = runpy.run_path(str(REPOSITORY / "nashi"))["compile_resources"]
+        with tempfile.TemporaryDirectory(prefix="nashi-font-resources-") as scratch:
+            root = Path(scratch)
+            for directory in ("a", "b", "Text.lproj", "Linked", "Piped", "Cased"):
+                (root / directory).mkdir()
+            for name in ("a/Face.ttf", "b/face.ttf", "a/Info.plist", "a/Note.txt",
+                         "Cased/Name", "Cased/name"):
+                (root / name).write_bytes(b"x")
+            (root / "Linked/link").symlink_to(root / "a/Face.ttf")
+            os.mkfifo(root / "Piped/pipe.ttf")
+            (root / "Link.ttf").symlink_to(root / "a/Face.ttf")
+            cases = (
+                (["a/Face.ttf", "b/face.ttf"], "another resource has the bundle path"),
+                (["a/Info.plist"], "unsupported resource kind"),
+                (["a/Note.txt"], "unsupported resource kind"),
+                (["Text.lproj"], "unsupported resource kind"),
+                (["Linked"], "must be a regular file"),
+                (["Piped"], "must be a regular file"),
+                (["Link.ttf"], "must be a regular file"),
+                (["Cased"], "differ only in case"),
+            )
+            for index, (names, message) in enumerate(cases):
+                with self.subTest(names=names):
+                    bundle = root / f"App{index}.app"
+                    bundle.mkdir()
+                    with self.assertRaisesRegex(ValueError, message):
+                        compile_resources([root / name for name in names], bundle, {})
+
     def test_resource_compiler_rejects_unsupported_color_variants(self):
         compile_resources = runpy.run_path(str(REPOSITORY / "nashi"))["compile_resources"]
         color = {"color-space": "srgb", "components": {"red": "0", "green": "0", "blue": "0", "alpha": "1"}}

@@ -8,6 +8,13 @@ function accepts the paths produced by the Xcode project plan (see
 `docs/spec/nashi/XcodeProjReader.md`). Xcode target compilation is a subsequent
 item. Resources are written to the staged app bundle before publishing it.
 
+A font file (`.ttf`, `.otf` or `.ttc`) among an Xcode target's resources is
+copied unchanged to the bundle's root, wherever it lies in the project. A folder
+reference is copied with its name and everything in it, hidden files too.
+Entries that are not regular files or directories, two names that differ only
+in case, and a name already taken at the bundle's root (by another resource,
+`Info.plist`, Nashi's own directories or the executable) fail.
+
 This is Nashi's bundle representation. The producer is `compile_resources` in
 `nashi`. The resource lookup test in `Tests/NashiBuildTests/test_build.py`
 consumes it through UIKit's named color lookup and Foundation's localized string
