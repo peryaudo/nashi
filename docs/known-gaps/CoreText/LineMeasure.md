@@ -84,3 +84,4 @@ reported 138/138 PASS, including `object_equality`. No current public probe requ
 to pass. Its reference representation remains deferred to `CoreFoundation/TypesTrial`.
 
 - Review finding open, not verified against the oracle: `Sources/CoreText/CTFramesetter.swift`:87: `CTFramesetterCreateFrame` with kerned text across a hard line break ("A\nV" and "A \nV" in Liberation Sans 16): whether the earlier line's typographic width and trailing white space width are free of the pair with the next paragraph's first glyph is not verified against the oracle; the target currently includes that pair.
+- Review finding open, not verified against the oracle: `fuzz/CoreText/README.md`:71: The CoreText differential fuzzer (fuzz/CoreText/run) has not been run against the simulator: whether its interpreter builds there, finds the four test fonts, and what differences it reports for seeds 0 through 999 are not verified.
