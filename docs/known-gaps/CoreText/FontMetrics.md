@@ -13,12 +13,5 @@ tables and features are named in [LineMeasure.md](LineMeasure.md).
   `CTFontGetVerticalTranslationsForGlyphs`, `CTFontGetLigatureCaretPositions`, `CTFontGetMatrix`,
   `CTFontGetStringEncoding`, `CTFontCopyCharacterSet`, `CTFontCopySupportedLanguages`.
 
-## Probes left failing
-
-Each asks for the vertical rectangle of U+00A0 in Liberation Sans, a composite glyph without an outline, which
-reaches `nashiUnimplemented`: the recorded origin follows from no known rule
-([the memo](../../spec/CoreText/FontMetrics.md), "Not probed").
-
-- `vertical_rects_liberation`
-- `empty_glyph_units_liberation_regular`
-- `empty_glyph_units_liberation_bold`
+All public probes of the area pass; none is left failing. Inputs without an oracle observation are under "Not
+probed" in [the memo](../../spec/CoreText/FontMetrics.md).
