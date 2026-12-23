@@ -7,7 +7,7 @@ list, read on 2026-12-22.
 
 ## Public probes left failing
 
-`make conform FILTER=UIKit/UIFontDescriptor` on the target printed `public 79/80 PASS (1 TRAP)`.
+`make conform FILTER=UIKit/UIFontDescriptor` on the target printed `public 78/80 PASS (2 TRAP)`.
 
 `variant_face_on_name` traps at `UIFontDescriptor.postscriptName`: a face without a family or name ("Bold",
 "Regular") names one of the fonts installed on the simulator, and records its traits. The target has none of them.
