@@ -15,9 +15,27 @@
       "key": "position",
       "kind": "geometry",
       "value": [55.5625, 30.0]
+    },
+    {
+      "key": "textMatrix.width",
+      "kind": "sample",
+      "value": [
+        [1.0, 1.0, 1.0, 1.0],
+        [0.901961, 0.2, 0.101961, 1.0],
+        [1.0, 1.0, 1.0, 1.0]
+      ]
+    },
+    {
+      "key": "fontMatrix.width",
+      "kind": "sample",
+      "value": [
+        [1.0, 1.0, 1.0, 1.0],
+        [0.901961, 0.2, 0.101961, 1.0],
+        [1.0, 1.0, 1.0, 1.0]
+      ]
     }
   ],
   "schema": 1,
   "screenshots": [],
-  "source_sha256": "721aa29f73fa4fe941dac130aae41fca4934d586a19e933dda2331580e2b471d"
+  "source_sha256": "559e255b3f968b915304e23755975fa0ebf6be5785b1687f3148903f0a7e1092"
 }

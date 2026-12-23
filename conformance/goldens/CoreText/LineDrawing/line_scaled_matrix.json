@@ -36,9 +36,59 @@
       "key": "mark.position",
       "kind": "geometry",
       "value": [59.09375, 30.0]
+    },
+    {
+      "key": "stretchedFont.pixels",
+      "kind": "sample",
+      "value": [
+        [0.0, 0.0, 0.0, 1.0],
+        [1.0, 1.0, 1.0, 1.0],
+        [0.0, 0.0, 0.0, 1.0],
+        [1.0, 1.0, 1.0, 1.0],
+        [1.0, 1.0, 1.0, 1.0]
+      ]
+    },
+    {
+      "key": "stretchedFont.width",
+      "kind": "geometry",
+      "value": 78.1875
+    },
+    {
+      "key": "shearedFont.pixels",
+      "kind": "sample",
+      "value": [
+        [1.0, 1.0, 1.0, 1.0],
+        [1.0, 1.0, 1.0, 1.0],
+        [0.0, 0.0, 0.0, 1.0]
+      ]
+    },
+    {
+      "key": "shearedFont.width",
+      "kind": "geometry",
+      "value": 39.09375
+    },
+    {
+      "key": "pair.plain.width",
+      "kind": "geometry",
+      "value": 80.625
+    },
+    {
+      "key": "pair.plain.position",
+      "kind": "geometry",
+      "value": [100.625, 30.0]
+    },
+    {
+      "key": "pair.colored.width",
+      "kind": "geometry",
+      "value": 80.625
+    },
+    {
+      "key": "pair.colored.position",
+      "kind": "geometry",
+      "value": [100.625, 30.0]
     }
   ],
   "schema": 1,
   "screenshots": [],
-  "source_sha256": "2923b93f1bca9580633b9009519a61c65b8f0a36db0b4f9b3006ef53d98d805a"
+  "source_sha256": "019bfd7ed2401a6098a2000780e8b63d1d8cbe0ba0db6f3cdb5528a32f873c31"
 }

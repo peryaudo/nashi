@@ -236,9 +236,116 @@
         [0.0, 0.0, 0.0, 1.0],
         [1.0, 1.0, 1.0, 1.0]
       ]
+    },
+    {
+      "key": "turnedBack.bounds",
+      "kind": "geometry",
+      "value": [28.45, 46.35, 10.85, 1.675]
+    },
+    {
+      "key": "turnedBack.metrics",
+      "kind": "geometry",
+      "value": [46.35, 10.85, 1.675, 35.225]
+    },
+    {
+      "key": "lowered.bounds",
+      "kind": "geometry",
+      "value": [35.5625, 57.9375, 13.5625, 2.09375]
+    },
+    {
+      "key": "lowered.metrics",
+      "kind": "geometry",
+      "value": [57.9375, 13.5625, 2.09375, 44.03125]
+    },
+    {
+      "key": "backslanted.bounds",
+      "kind": "geometry",
+      "value": [35.5625, 57.9375, 13.5625, 2.09375]
+    },
+    {
+      "key": "backslanted.metrics",
+      "kind": "geometry",
+      "value": [57.9375, 13.5625, 2.09375, 44.03125]
+    },
+    {
+      "key": "opposed.bounds",
+      "kind": "geometry",
+      "value": [35.5625, 57.9375, 13.5625, 2.09375]
+    },
+    {
+      "key": "opposed.metrics",
+      "kind": "geometry",
+      "value": [57.9375, 13.5625, 2.09375, 44.03125]
+    },
+    {
+      "key": "flipped.box.empty",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "flipped.box",
+      "kind": "geometry",
+      "value": [5.90625, -44.03125, 5.96875, 44.03125]
+    },
+    {
+      "key": "flipped.pixels",
+      "kind": "sample",
+      "value": [
+        [1.0, 1.0, 1.0, 1.0],
+        [0.0, 0.0, 0.0, 1.0],
+        [1.0, 1.0, 1.0, 1.0]
+      ]
+    },
+    {
+      "key": "mirrored.box.empty",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "mirrored.box",
+      "kind": "geometry",
+      "value": [-11.875, 0.0, 5.96875, 44.03125]
+    },
+    {
+      "key": "mirrored.pixels",
+      "kind": "sample",
+      "value": [
+        [0.0, 0.0, 0.0, 1.0],
+        [1.0, 1.0, 1.0, 1.0],
+        [1.0, 1.0, 1.0, 1.0]
+      ]
+    },
+    {
+      "key": "flat.box.empty",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "flat.box",
+      "kind": "geometry",
+      "value": [5.90625, 0.0, 5.96875, 0.0]
+    },
+    {
+      "key": "flat.pixels",
+      "kind": "sample",
+      "value": [
+        [1.0, 1.0, 1.0, 1.0],
+        [1.0, 1.0, 1.0, 1.0],
+        [1.0, 1.0, 1.0, 1.0]
+      ]
+    },
+    {
+      "key": "translation.equalsPlain",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "translation.equalsOther",
+      "kind": "value",
+      "value": true
     }
   ],
   "schema": 1,
   "screenshots": [],
-  "source_sha256": "306c73c2c085d7ac4c3950c1a0bfffa49000c860fdec3045eaf1f4087d49d87e"
+  "source_sha256": "6e37d06a36bedfaebc324ea3e9f9292773efd11409adf5a8bd93b0e53bbb397c"
 }
