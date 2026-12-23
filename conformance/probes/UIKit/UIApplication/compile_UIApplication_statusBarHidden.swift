@@ -5,6 +5,6 @@ import ProbeKit
 
 @MainActor
 func probe_UIKit_UIApplication_compile_UIApplication_statusBarHidden(_ r: Recorder) {
-    let _: (UIApplication, Bool) -> Bool = { app, x0 in app.statusBarHidden = x0; return app.statusBarHidden }
+    let _: (UIApplication, Bool) -> Bool = { app, x0 in app.isStatusBarHidden = x0; return app.isStatusBarHidden }
     r.record("compiled", true)
 }

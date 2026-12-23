@@ -63,39 +63,11 @@ func probe_UIKit_UIApplication_compile_UIApplicationDelegate_absent_types(_ r: R
         d.application(a, handleActionWithIdentifier: x0, for: x1, completionHandler: x2)
 #endif
     }
-    let _: (any UIApplicationDelegate, UIApplication, String?, UILocalNotification) async -> Void? = { d, a, x0, x1 in
-#if canImport(ObjectiveC)
-        await d.application?(a, handleActionWithIdentifier: x0, for: x1)
-#else
-        await d.application(a, handleActionWithIdentifier: x0, for: x1)
-#endif
-    }
     let _: (any UIApplicationDelegate, UIApplication, String?, UILocalNotification, [AnyHashable: Any], @escaping () -> Void) -> Void? = { d, a, x0, x1, x2, x3 in
 #if canImport(ObjectiveC)
         d.application?(a, handleActionWithIdentifier: x0, for: x1, withResponseInfo: x2, completionHandler: x3)
 #else
         d.application(a, handleActionWithIdentifier: x0, for: x1, withResponseInfo: x2, completionHandler: x3)
-#endif
-    }
-    let _: (any UIApplicationDelegate, UIApplication, String?, UILocalNotification, [AnyHashable: Any]) async -> Void? = { d, a, x0, x1, x2 in
-#if canImport(ObjectiveC)
-        await d.application?(a, handleActionWithIdentifier: x0, for: x1, withResponseInfo: x2)
-#else
-        await d.application(a, handleActionWithIdentifier: x0, for: x1, withResponseInfo: x2)
-#endif
-    }
-    let _: (any UIApplicationDelegate, UIApplication, String?, [AnyHashable: Any]) async -> Void? = { d, a, x0, x1 in
-#if canImport(ObjectiveC)
-        await d.application?(a, handleActionWithIdentifier: x0, forRemoteNotification: x1)
-#else
-        await d.application(a, handleActionWithIdentifier: x0, forRemoteNotification: x1)
-#endif
-    }
-    let _: (any UIApplicationDelegate, UIApplication, String?, [AnyHashable: Any], [AnyHashable: Any]) async -> Void? = { d, a, x0, x1, x2 in
-#if canImport(ObjectiveC)
-        await d.application?(a, handleActionWithIdentifier: x0, forRemoteNotification: x1, withResponseInfo: x2)
-#else
-        await d.application(a, handleActionWithIdentifier: x0, forRemoteNotification: x1, withResponseInfo: x2)
 #endif
     }
     let _: (any UIApplicationDelegate, UIApplication, UIInterfaceOrientation, TimeInterval) -> Void? = { d, a, x0, x1 in
@@ -154,7 +126,7 @@ func probe_UIKit_UIApplication_compile_UIApplicationDelegate_absent_types(_ r: R
         await d.application(a, performActionFor: x0)
 #endif
     }
-    let _: (any UIApplicationDelegate, UIApplication, CKShareMetadata) -> Void? = { d, a, x0 in
+    let _: (any UIApplicationDelegate, UIApplication, CKShare.Metadata) -> Void? = { d, a, x0 in
 #if canImport(ObjectiveC)
         d.application?(a, userDidAcceptCloudKitShareWith: x0)
 #else

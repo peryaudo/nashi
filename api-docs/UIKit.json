@@ -59190,7 +59190,8 @@
       },
       "url": "https://developer.apple.com/documentation/uikit/uiapplication/isstatusbarhidden",
       "area": "UIKit/UIApplication",
-      "compileProbe": "UIKit/UIApplication/compile_UIApplication_statusBarHidden"
+      "compileProbe": "UIKit/UIApplication/compile_UIApplication_statusBarHidden",
+      "note": "Not a Swift name: the compiler says statusBarHidden was renamed to isStatusBarHidden (oracle diagnostic, iOS 26.2 SDK); the compile probe asserts the renamed property."
     },
     {
       "name": "UIApplication.keyWindow",
@@ -59788,7 +59789,7 @@
       },
       "url": "https://developer.apple.com/documentation/uikit/uiapplicationdelegate/application(_:handleactionwithidentifier:for:completionhandler:)",
       "area": "UIKit/UIApplicationDelegate",
-      "compileProbe": "UIKit/UIApplication/compile_UIApplicationDelegate_absent_types"
+      "note": "Unavailable in iOS in Swift: the compiler rejects this form (oracle diagnostic, iOS 26.2 SDK), so it has no compile probe."
     },
     {
       "name": "UIApplicationDelegate.application(_:handleActionWithIdentifier:for:withResponseInfo:completionHandler:)",
@@ -59826,7 +59827,7 @@
       },
       "url": "https://developer.apple.com/documentation/uikit/uiapplicationdelegate/application(_:handleactionwithidentifier:for:withresponseinfo:completionhandler:)",
       "area": "UIKit/UIApplicationDelegate",
-      "compileProbe": "UIKit/UIApplication/compile_UIApplicationDelegate_absent_types"
+      "note": "Unavailable in iOS in Swift: the compiler rejects this form (oracle diagnostic, iOS 26.2 SDK), so it has no compile probe."
     },
     {
       "name": "UIApplicationDelegate.application(_:handleActionWithIdentifier:forRemoteNotification:completionHandler:)",
@@ -59864,7 +59865,7 @@
       },
       "url": "https://developer.apple.com/documentation/uikit/uiapplicationdelegate/application(_:handleactionwithidentifier:forremotenotification:completionhandler:)",
       "area": "UIKit/UIApplicationDelegate",
-      "compileProbe": "UIKit/UIApplication/compile_UIApplicationDelegate_absent_types"
+      "note": "Unavailable in iOS in Swift: the compiler rejects this form (oracle diagnostic, iOS 26.2 SDK), so it has no compile probe."
     },
     {
       "name": "UIApplicationDelegate.application(_:handleActionWithIdentifier:forRemoteNotification:withResponseInfo:completionHandler:)",
@@ -59902,7 +59903,7 @@
       },
       "url": "https://developer.apple.com/documentation/uikit/uiapplicationdelegate/application(_:handleactionwithidentifier:forremotenotification:withresponseinfo:completionhandler:)",
       "area": "UIKit/UIApplicationDelegate",
-      "compileProbe": "UIKit/UIApplication/compile_UIApplicationDelegate_absent_types"
+      "note": "Unavailable in iOS in Swift: the compiler rejects this form (oracle diagnostic, iOS 26.2 SDK), so it has no compile probe."
     },
     {
       "name": "UIApplicationDelegate.application(_:handleOpen:)",
@@ -60327,29 +60328,6 @@
       "url": "https://developer.apple.com/documentation/uikit/uiapplicationdelegate/application(_:open:options:)",
       "area": "UIKit/UIApplicationDelegate",
       "compileProbe": "UIKit/UIApplication/compile_UIApplicationDelegate_other"
-    },
-    {
-      "name": "UIApplicationDelegate.application(_:userDidAcceptCloudKitShareWith:)",
-      "kind": "method",
-      "declaration": "optional func application(_ application: UIApplication, userDidAcceptCloudKitShareWith cloudKitShareMetadata: CKShareMetadata)",
-      "availability": {
-        "iOS": "10.0",
-        "iPadOS": "10.0",
-        "macCatalyst": "13.1",
-        "tvOS": "10.0",
-        "visionOS": "1.0"
-      },
-      "deprecated": true,
-      "deprecatedAt": {
-        "iOS": "26.0",
-        "iPadOS": "26.0",
-        "macCatalyst": "26.0",
-        "tvOS": "26.0",
-        "visionOS": "26.0"
-      },
-      "url": "https://developer.apple.com/documentation/uikit/uiapplicationdelegate/application(_:userdidacceptcloudkitsharewith:)",
-      "area": "UIKit/UIApplicationDelegate",
-      "compileProbe": "UIKit/UIApplication/compile_UIApplicationDelegate_absent_types"
     },
     {
       "name": "UIApplicationDelegate.application(_:supportedInterfaceOrientationsFor:)",
@@ -63594,6 +63572,29 @@
       "url": "https://developer.apple.com/documentation/swift/rawrepresentable/rawvalue-swift.property",
       "area": "UIKit/UIBackgroundTaskIdentifier",
       "compileProbe": "UIKit/UIApplication/compile_UIBackgroundTaskIdentifier"
+    },
+    {
+      "name": "UIApplicationDelegate.application(_:userDidAcceptCloudKitShareWith:)",
+      "kind": "method",
+      "declaration": "optional func application(_ application: UIApplication, userDidAcceptCloudKitShareWith cloudKitShareMetadata: CKShare.Metadata)",
+      "availability": {
+        "iOS": "10.0",
+        "iPadOS": "10.0",
+        "macCatalyst": "13.1",
+        "tvOS": "10.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": true,
+      "deprecatedAt": {
+        "iOS": "26.0",
+        "iPadOS": "26.0",
+        "macCatalyst": "26.0",
+        "tvOS": "26.0",
+        "visionOS": "26.0"
+      },
+      "url": "https://developer.apple.com/documentation/uikit/uiapplicationdelegate/application(_:userdidacceptcloudkitsharewith:)",
+      "area": "UIKit/UIApplicationDelegate",
+      "compileProbe": "UIKit/UIApplication/compile_UIApplicationDelegate_absent_types"
     }
   ]
 }
