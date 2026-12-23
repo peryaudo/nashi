@@ -2514,6 +2514,50 @@ final class SwiftUIAppSceneTests: XCTestCase {
         }
     }
 
+    func testFeedbackThatDoesNotRestGivesUpTheTurnAndGoesOn() throws {
+        let build = try ModuleBuild.made()
+        let flags = try Flags.read(repository.appendingPathComponent(".build/nashi-target"))
+        let source = """
+            import UIKit
+            import SwiftUI
+            import Foundation
+            struct Count: PreferenceKey {
+                static let defaultValue = 0
+                static func reduce(value: inout Int, nextValue: () -> Int) { value += nextValue() }
+            }
+            @MainActor final class Journal { var writes = 0 }
+            struct Endless: View {
+                let journal: Journal
+                @State private var value = 1
+                var body: some View {
+                    SwiftUI.Color.clear.preference(key: Count.self, value: value)
+                        .onPreferenceChange(Count.self) { next in
+                            journal.writes += 1
+                            value = next + 1
+                        }
+                }
+            }
+            @MainActor func verify() {
+                let journal = Journal()
+                let window = UIWindow(frame: UIScreen.main.bounds)
+                window.rootViewController = UIHostingController(rootView: Endless(journal: journal))
+                window.makeKeyAndVisible()
+                window.layoutIfNeeded()
+                precondition(journal.writes == 1 << 16, "\\(journal.writes)")
+                RunLoop.main.run(mode: .default, before: Date(timeIntervalSinceNow: 0.01))
+                precondition(journal.writes > 1 << 16 && journal.writes % (1 << 16) == 0, "\\(journal.writes)")
+                print("yielded")
+            }
+            MainActor.assumeIsolated { verify() }
+            """
+        let (compiled, program) = try build.compile(source, name: "endless-feedback", with: flags)
+        XCTAssertTrue(compiled.silentSuccess, compiled.everything)
+        guard compiled.silentSuccess else { return }
+        let result = try execute([program.path])
+        XCTAssertTrue(result.status == 0 && !result.signalled, result.everything)
+        XCTAssertTrue(result.everything.contains("yielded"), result.everything)
+    }
+
     func testForcedRightToLeftIsKeptByTheHostingViewOnly() throws {
         let build = try ModuleBuild.made()
         let flags = try Flags.read(repository.appendingPathComponent(".build/nashi-target"))

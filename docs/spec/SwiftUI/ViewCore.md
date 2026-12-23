@@ -229,7 +229,7 @@ area. The [known gaps](../../known-gaps/SwiftUI/ViewCore.md#members-of-this-area
 - V8: `child_bool_string_payload` records one initial evaluation of each child, including the child receiving the same stored Bool-and-short-String value. Both children evaluate once more on the first unrelated parent update and remain at two on the next two unrelated updates. Changes to either stored field in the rebuilt payload then evaluate its child once each, while the stored child stays at two. The initial extra evaluation also occurs for the reused value, unlike the reused reference in `child_reference_custom_equality`.
 - P6: `geometry_content_two`, `geometry_content_three` and `geometry_content_group` record all the content views in the full reader rectangle, overlaid with no internal spacing.
 - H2: `hosting_size_wrapped_group` records zero-proposal heights of 8 and 16 for a wrapped pair and beside another flexible child, and unbounded heights of 28 and 46. In `wrapped_group_member_frames`, the wrapped pair and a sibling each receive the same flexible height per leaf, with two 8-point gaps. In `group_wrapping_modifier`, a wrapper containing the content placeholder and another view allocates two equal slots; the pair inside the placeholder then divides its own slot.
-- V7, P1: `body_repeated_state_writes` records one body, one attempted write and delivery of the original value across the sampled turns. `preference_repeated_state_writes` records 51 body evaluations and deliveries during the first layout before its 50-write limit stops further feedback. `preference_feedback_three_hundred` records all 301 evaluations and deliveries in the first layout, with no changes during the subsequent turns. `preference_feedback_five_thousand` records 5001 evaluations and deliveries and 5000 writes, the last delivery 5001, all before `layoutIfNeeded()` returns and unchanged over five later turns. No recording shows a limit, and the target has none.
+- V7, P1: `body_repeated_state_writes` records one body, one attempted write and delivery of the original value across the sampled turns. `preference_repeated_state_writes` records 51 body evaluations and deliveries during the first layout before its 50-write limit stops further feedback. `preference_feedback_three_hundred` records all 301 evaluations and deliveries in the first layout, with no changes during the subsequent turns. `preference_feedback_five_thousand` records 5001 evaluations and deliveries and 5000 writes, the last delivery 5001, all before `layoutIfNeeded()` returns and unchanged over five later turns. No recording shows a limit. The target's own safety budget is under F2.
 - E5: `environment_default_locale_and_traits` records an empty, non-current locale for a standalone EnvironmentValues, current locale in the hosting view, and a mounted dark scheme and an opaque black hosting background when the window's interface style is overridden. Forcing right-to-left semantics on the hosting view leaves the mounted layout direction left-to-right. The rules are M1 to M3 below.
 - V8: `child_reordered_padded_payloads` records the fields of four Equatable structures of a Bool and a String, two of them with a UInt16 between. With the Bool first there is
   an alignment gap between fields (String at offset 8, UInt16 at 2); with the String first (Bool at 16, or UInt16 at 16 and Bool at 18) the only padding is
@@ -250,7 +250,8 @@ Feedback, where an update writes the state that causes the next update:
 - F2. A preference action that changes the state behind its preference causes the next evaluation and delivery within the same
   layout. 50, 300 and 5000 successive writes all finish before `layoutIfNeeded()` returns, and later turns add nothing
   (`preference_repeated_state_writes`, `preference_feedback_three_hundred`, `preference_feedback_five_thousand`). No recording
-  shows a limit, so the target has none: a loop that never comes to rest does not return from layout.
+  shows a limit, nor what the oracle does with a loop that never rests. As a safety measure of its own, not an oracle limit, the
+  target gives up the turn after 65536 passes of one render and schedules the rest on a later run-loop turn.
 
 Traits of the mounted hosting controller (`environment_default_locale_and_traits`):
 
@@ -496,8 +497,8 @@ no late evaluation was recorded in these probes.
 
 These points have no probe. Those on colors belong to `SwiftUI/Color`.
 
-- A preference feedback loop of more than 5001 evaluations, or one without a bound (F2). The target runs the latter without
-  returning from layout.
+- A preference feedback loop of more than 5001 evaluations, or one without a bound (F2). Past 65536 passes the
+  target's layout returns and the loop goes on in later turns.
 - The raw values of `UISemanticContentAttribute`, and `init(rawValue:)` outside them (M3). Open, not verified against the oracle: record
   `rawValue` of the five cases, and the case or nil that `init(rawValue:)` gives for -1, 0 to 5, `Int.min` and `Int.max`.
 - `.forceRightToLeft` on a view other than the hosting view, and on the hosting view after mounting (M3).

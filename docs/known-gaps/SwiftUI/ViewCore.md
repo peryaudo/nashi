@@ -23,8 +23,9 @@ The behavior this area covers is in [the memo](../../spec/SwiftUI/ViewCore.md). 
 
 The rules are in the memo, section "Rules beyond views at rest", and the public probes they cite pass on the target. Not matched:
 
-- Whether the oracle ends a feedback loop after more than 5001 passes. No recording shows a limit, so the target has none, and a
-  loop that never comes to rest does not return from layout.
+- Whether the oracle ends or interrupts a feedback loop after more than 5001 passes. No recording shows a limit. The target's
+  layout returns after 65536 passes of one render and the loop goes on in later run-loop turns: a safety measure of the target,
+  not an oracle limit.
 - The raw values of `UISemanticContentAttribute`: the type does not conform to `RawRepresentable`. Open, not verified against the
   oracle: no probe records `rawValue` of `unspecified`, `playback`, `spatial`, `forceLeftToRight` and `forceRightToLeft`, or what
   `init(rawValue:)` gives for -1, 0 to 5, `Int.min` and `Int.max`. The conformance waits for those recordings.

@@ -1440,8 +1440,12 @@ private struct SafeArea {
         defer { rendering = false; hasRendered = true }
         var currentView = view
         var currentFrame = rect
-        // Feedback runs until it rests: no recording shows a limit (ViewCore F2).
+        // A target safety measure, not an oracle limit (ViewCore F2): a loop that does not
+        // rest gives up the turn and goes on in a later one.
+        let passBudget = 1 << 16
+        var passes = 0
         repeat {
+            passes += 1
             renderRequested = false
             requestedFrame = nil
             passFollowsChange = changePending
@@ -1487,8 +1491,9 @@ private struct SafeArea {
                 currentView = host?.root ?? currentView
                 currentFrame = requestedFrame ?? currentFrame
             }
-        } while renderRequested
+        } while renderRequested && passes < passBudget
         passFollowsChange = false
+        if renderRequested { invalidate() }
         releaseAccessibilityWrites()
     }
 
