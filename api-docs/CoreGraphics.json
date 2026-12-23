@@ -9276,6 +9276,28 @@
       "compileProbe": "CoreGraphics/Shading/compile_type_CGShading"
     },
     {
+      "name": "CGShading.==(_:_:)",
+      "kind": "operator",
+      "declaration": "static func == (lhs: CGShading, rhs: CGShading) -> Bool",
+      "requirementOf": "Equatable",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swift/equatable/==(_:_:)",
+      "area": "CoreGraphics/Shading",
+      "compileProbe": "CoreGraphics/Shading/compile_conformances_CGShading"
+    },
+    {
+      "name": "CGShading.hash(into:)",
+      "kind": "method",
+      "declaration": "func hash(into hasher: inout Hasher)",
+      "requirementOf": "Hashable",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swift/hashable/hash(into:)",
+      "area": "CoreGraphics/Shading",
+      "compileProbe": "CoreGraphics/Shading/compile_conformances_CGShading"
+    },
+    {
       "name": "CGShading:Equatable",
       "kind": "conformance",
       "declaration": "extension CGShading : Equatable",
@@ -9409,6 +9431,28 @@
       "url": "https://developer.apple.com/documentation/coregraphics/cgfunction",
       "area": "CoreGraphics/Shading",
       "compileProbe": "CoreGraphics/Shading/compile_type_CGFunction"
+    },
+    {
+      "name": "CGFunction.==(_:_:)",
+      "kind": "operator",
+      "declaration": "static func == (lhs: CGFunction, rhs: CGFunction) -> Bool",
+      "requirementOf": "Equatable",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swift/equatable/==(_:_:)",
+      "area": "CoreGraphics/Shading",
+      "compileProbe": "CoreGraphics/Shading/compile_conformances_CGFunction"
+    },
+    {
+      "name": "CGFunction.hash(into:)",
+      "kind": "method",
+      "declaration": "func hash(into hasher: inout Hasher)",
+      "requirementOf": "Hashable",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swift/hashable/hash(into:)",
+      "area": "CoreGraphics/Shading",
+      "compileProbe": "CoreGraphics/Shading/compile_conformances_CGFunction"
     },
     {
       "name": "CGFunction:Equatable",
