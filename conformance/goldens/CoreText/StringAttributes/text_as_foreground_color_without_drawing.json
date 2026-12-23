@@ -1,0 +1,38 @@
+{
+  "probe": "CoreText/StringAttributes/text_as_foreground_color_without_drawing",
+  "records": [
+    {
+      "key": "textColor.metrics",
+      "kind": "geometry",
+      "value": [36.210938, 8.476563, 1.308594]
+    },
+    {
+      "key": "textColor.trailing",
+      "kind": "geometry",
+      "value": 0.0
+    },
+    {
+      "key": "textColor.glyphs",
+      "kind": "value",
+      "value": 3
+    },
+    {
+      "key": "textColor.measure",
+      "kind": "text",
+      "value": {
+        "height": 45.996094,
+        "lines": [
+          {
+            "height": 45.996094,
+            "range": [0, 3],
+            "width": 74.101563
+          }
+        ],
+        "width": 74.101563
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2403b1a021b3aee326448df516b3f1555869b494a765cbb5cc257a7ab601ddcc"
+}
