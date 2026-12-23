@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: Apache-2.0
 
-// docs/spec/UIKit/FeedbackGenerators.md. An event report has no effect an app can observe.
+// Declarations from docs/spec/UIKit/FeedbackGenerators.md.
 import Foundation
 import CoreGraphics
 
@@ -22,10 +22,12 @@ open class UIFeedbackGenerator: NSObject, UIInteraction {
         self.init()
         move(to: view)
     }
+    // docs/spec/UIKit/FeedbackGenerators.md, U5.
     @MainActor @preconcurrency open func prepare() {}
 
     private weak var storedView: UIView?
     @MainActor @preconcurrency open var view: UIView? { storedView }
+    // docs/spec/UIKit/FeedbackGenerators.md, U4.
     @MainActor @preconcurrency open func willMove(to view: UIView?) {}
     @MainActor @preconcurrency open func didMove(to view: UIView?) { storedView = view }
 
@@ -55,9 +57,13 @@ open class UIImpactFeedbackGenerator: UIFeedbackGenerator {
         self.init(style: style)
         move(to: view)
     }
+    // docs/spec/UIKit/FeedbackGenerators.md, U6 and U9.
     @MainActor @preconcurrency open func impactOccurred() {}
+    // docs/spec/UIKit/FeedbackGenerators.md, U7 and U9.
     @MainActor @preconcurrency open func impactOccurred(intensity: CGFloat) {}
+    // docs/spec/UIKit/FeedbackGenerators.md, U6 and U9.
     @MainActor @preconcurrency open func impactOccurred(at location: CGPoint) {}
+    // docs/spec/UIKit/FeedbackGenerators.md, U7 and U9.
     @MainActor @preconcurrency open func impactOccurred(intensity: CGFloat, at location: CGPoint) {}
 }
 
@@ -74,13 +80,17 @@ open class UINotificationFeedbackGenerator: UIFeedbackGenerator {
     }
 
     @MainActor @preconcurrency public override init() { super.init() }
+    // docs/spec/UIKit/FeedbackGenerators.md, U6 and U9.
     @MainActor @preconcurrency open func notificationOccurred(_ notificationType: FeedbackType) {}
+    // docs/spec/UIKit/FeedbackGenerators.md, U6 and U9.
     @MainActor @preconcurrency open func notificationOccurred(_ notificationType: FeedbackType, at location: CGPoint) {}
 }
 
 @MainActor
 @objc(UISelectionFeedbackGenerator)
 open class UISelectionFeedbackGenerator: UIFeedbackGenerator {
+    // docs/spec/UIKit/FeedbackGenerators.md, U6 and U9.
     @MainActor @preconcurrency open func selectionChanged() {}
+    // docs/spec/UIKit/FeedbackGenerators.md, U6 and U9.
     @MainActor @preconcurrency open func selectionChanged(at location: CGPoint) {}
 }

@@ -97,6 +97,9 @@ Probe names are under `UIKit/FeedbackGenerators/`.
   and `skipping_super` in the same three probes; impact subclass). So the view is stored only by
   `UIFeedbackGenerator.didMove(to:)`.
 
+The target therefore gives `prepare()`, `willMove(to:)` and the event methods empty bodies: it has no
+haptic hardware, and no probe records an effect of theirs (U4 to U7, U9).
+
 ## Not probed
 
 - Whether an initializer with a view, or `didMove(to:)`, has effects on the view's interactions; the
