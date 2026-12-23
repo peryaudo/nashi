@@ -114,9 +114,713 @@
       "key": "suggested.fit",
       "kind": "value",
       "value": [0, 19]
+    },
+    {
+      "key": "helvetica10.visible",
+      "kind": "value",
+      "value": [0, 19]
+    },
+    {
+      "key": "helvetica10.origins",
+      "kind": "geometry",
+      "value": [
+        [0.0, 990.0],
+        [0.0, 978.0],
+        [0.0, 966.0]
+      ]
+    },
+    {
+      "key": "helvetica10.line0.metrics",
+      "kind": "geometry",
+      "value": [7.700195, 2.299805, 0.0]
+    },
+    {
+      "key": "helvetica10.line0.trailing",
+      "kind": "geometry",
+      "value": 0.0
+    },
+    {
+      "key": "helvetica10.line0.glyphs",
+      "kind": "value",
+      "value": 6
+    },
+    {
+      "key": "helvetica10.line0.measure",
+      "kind": "text",
+      "value": {
+        "height": 10.0,
+        "lines": [
+          {
+            "height": 10.0,
+            "range": [0, 6],
+            "width": 22.788086
+          }
+        ],
+        "width": 22.788086
+      }
+    },
+    {
+      "key": "helvetica10.line1.metrics",
+      "kind": "geometry",
+      "value": [7.700195, 2.299805, 0.0]
+    },
+    {
+      "key": "helvetica10.line1.trailing",
+      "kind": "geometry",
+      "value": 0.0
+    },
+    {
+      "key": "helvetica10.line1.glyphs",
+      "kind": "value",
+      "value": 7
+    },
+    {
+      "key": "helvetica10.line1.measure",
+      "kind": "text",
+      "value": {
+        "height": 10.0,
+        "lines": [
+          {
+            "height": 10.0,
+            "range": [6, 7],
+            "width": 37.060547
+          }
+        ],
+        "width": 37.060547
+      }
+    },
+    {
+      "key": "helvetica10.line2.metrics",
+      "kind": "geometry",
+      "value": [7.700195, 2.299805, 0.0]
+    },
+    {
+      "key": "helvetica10.line2.trailing",
+      "kind": "geometry",
+      "value": 0.0
+    },
+    {
+      "key": "helvetica10.line2.glyphs",
+      "kind": "value",
+      "value": 5
+    },
+    {
+      "key": "helvetica10.line2.measure",
+      "kind": "text",
+      "value": {
+        "height": 10.0,
+        "lines": [
+          {
+            "height": 10.0,
+            "range": [13, 6],
+            "width": 23.901367
+          }
+        ],
+        "width": 23.901367
+      }
+    },
+    {
+      "key": "helvetica10.suggested.size",
+      "kind": "geometry",
+      "value": [37.060547, 37.0]
+    },
+    {
+      "key": "helvetica10.suggested.fit",
+      "kind": "value",
+      "value": [0, 19]
+    },
+    {
+      "key": "helvetica14.visible",
+      "kind": "value",
+      "value": [0, 19]
+    },
+    {
+      "key": "helvetica14.origins",
+      "kind": "geometry",
+      "value": [
+        [0.0, 986.0],
+        [0.0, 969.0],
+        [0.0, 952.0]
+      ]
+    },
+    {
+      "key": "helvetica14.line0.metrics",
+      "kind": "geometry",
+      "value": [10.780273, 3.219727, 0.0]
+    },
+    {
+      "key": "helvetica14.line0.trailing",
+      "kind": "geometry",
+      "value": 0.0
+    },
+    {
+      "key": "helvetica14.line0.glyphs",
+      "kind": "value",
+      "value": 6
+    },
+    {
+      "key": "helvetica14.line0.measure",
+      "kind": "text",
+      "value": {
+        "height": 14.0,
+        "lines": [
+          {
+            "height": 14.0,
+            "range": [0, 6],
+            "width": 31.90332
+          }
+        ],
+        "width": 31.90332
+      }
+    },
+    {
+      "key": "helvetica14.line1.metrics",
+      "kind": "geometry",
+      "value": [10.780273, 3.219727, 0.0]
+    },
+    {
+      "key": "helvetica14.line1.trailing",
+      "kind": "geometry",
+      "value": 0.0
+    },
+    {
+      "key": "helvetica14.line1.glyphs",
+      "kind": "value",
+      "value": 7
+    },
+    {
+      "key": "helvetica14.line1.measure",
+      "kind": "text",
+      "value": {
+        "height": 14.0,
+        "lines": [
+          {
+            "height": 14.0,
+            "range": [6, 7],
+            "width": 51.884766
+          }
+        ],
+        "width": 51.884766
+      }
+    },
+    {
+      "key": "helvetica14.line2.metrics",
+      "kind": "geometry",
+      "value": [10.780273, 3.219727, 0.0]
+    },
+    {
+      "key": "helvetica14.line2.trailing",
+      "kind": "geometry",
+      "value": 0.0
+    },
+    {
+      "key": "helvetica14.line2.glyphs",
+      "kind": "value",
+      "value": 5
+    },
+    {
+      "key": "helvetica14.line2.measure",
+      "kind": "text",
+      "value": {
+        "height": 14.0,
+        "lines": [
+          {
+            "height": 14.0,
+            "range": [13, 6],
+            "width": 33.461914
+          }
+        ],
+        "width": 33.461914
+      }
+    },
+    {
+      "key": "helvetica14.suggested.size",
+      "kind": "geometry",
+      "value": [51.884766, 52.0]
+    },
+    {
+      "key": "helvetica14.suggested.fit",
+      "kind": "value",
+      "value": [0, 19]
+    },
+    {
+      "key": "helvetica17.visible",
+      "kind": "value",
+      "value": [0, 19]
+    },
+    {
+      "key": "helvetica17.origins",
+      "kind": "geometry",
+      "value": [
+        [0.0, 984.0],
+        [0.0, 964.0],
+        [0.0, 944.0]
+      ]
+    },
+    {
+      "key": "helvetica17.line0.metrics",
+      "kind": "geometry",
+      "value": [13.090332, 3.909668, 0.0]
+    },
+    {
+      "key": "helvetica17.line0.trailing",
+      "kind": "geometry",
+      "value": 0.0
+    },
+    {
+      "key": "helvetica17.line0.glyphs",
+      "kind": "value",
+      "value": 6
+    },
+    {
+      "key": "helvetica17.line0.measure",
+      "kind": "text",
+      "value": {
+        "height": 17.0,
+        "lines": [
+          {
+            "height": 17.0,
+            "range": [0, 6],
+            "width": 38.739746
+          }
+        ],
+        "width": 38.739746
+      }
+    },
+    {
+      "key": "helvetica17.line1.metrics",
+      "kind": "geometry",
+      "value": [13.090332, 3.909668, 0.0]
+    },
+    {
+      "key": "helvetica17.line1.trailing",
+      "kind": "geometry",
+      "value": 0.0
+    },
+    {
+      "key": "helvetica17.line1.glyphs",
+      "kind": "value",
+      "value": 7
+    },
+    {
+      "key": "helvetica17.line1.measure",
+      "kind": "text",
+      "value": {
+        "height": 17.0,
+        "lines": [
+          {
+            "height": 17.0,
+            "range": [6, 7],
+            "width": 63.00293
+          }
+        ],
+        "width": 63.00293
+      }
+    },
+    {
+      "key": "helvetica17.line2.metrics",
+      "kind": "geometry",
+      "value": [13.090332, 3.909668, 0.0]
+    },
+    {
+      "key": "helvetica17.line2.trailing",
+      "kind": "geometry",
+      "value": 0.0
+    },
+    {
+      "key": "helvetica17.line2.glyphs",
+      "kind": "value",
+      "value": 5
+    },
+    {
+      "key": "helvetica17.line2.measure",
+      "kind": "text",
+      "value": {
+        "height": 17.0,
+        "lines": [
+          {
+            "height": 17.0,
+            "range": [13, 6],
+            "width": 40.632324
+          }
+        ],
+        "width": 40.632324
+      }
+    },
+    {
+      "key": "helvetica17.suggested.size",
+      "kind": "geometry",
+      "value": [63.00293, 60.0]
+    },
+    {
+      "key": "helvetica17.suggested.fit",
+      "kind": "value",
+      "value": [0, 19]
+    },
+    {
+      "key": "helvetica24.visible",
+      "kind": "value",
+      "value": [0, 19]
+    },
+    {
+      "key": "helvetica24.origins",
+      "kind": "geometry",
+      "value": [
+        [0.0, 977.0],
+        [0.0, 948.0],
+        [0.0, 919.0]
+      ]
+    },
+    {
+      "key": "helvetica24.line0.metrics",
+      "kind": "geometry",
+      "value": [18.480469, 5.519531, 0.0]
+    },
+    {
+      "key": "helvetica24.line0.trailing",
+      "kind": "geometry",
+      "value": 0.0
+    },
+    {
+      "key": "helvetica24.line0.glyphs",
+      "kind": "value",
+      "value": 6
+    },
+    {
+      "key": "helvetica24.line0.measure",
+      "kind": "text",
+      "value": {
+        "height": 24.0,
+        "lines": [
+          {
+            "height": 24.0,
+            "range": [0, 6],
+            "width": 54.691406
+          }
+        ],
+        "width": 54.691406
+      }
+    },
+    {
+      "key": "helvetica24.line1.metrics",
+      "kind": "geometry",
+      "value": [18.480469, 5.519531, 0.0]
+    },
+    {
+      "key": "helvetica24.line1.trailing",
+      "kind": "geometry",
+      "value": 0.0
+    },
+    {
+      "key": "helvetica24.line1.glyphs",
+      "kind": "value",
+      "value": 7
+    },
+    {
+      "key": "helvetica24.line1.measure",
+      "kind": "text",
+      "value": {
+        "height": 24.0,
+        "lines": [
+          {
+            "height": 24.0,
+            "range": [6, 7],
+            "width": 88.945313
+          }
+        ],
+        "width": 88.945313
+      }
+    },
+    {
+      "key": "helvetica24.line2.metrics",
+      "kind": "geometry",
+      "value": [18.480469, 5.519531, 0.0]
+    },
+    {
+      "key": "helvetica24.line2.trailing",
+      "kind": "geometry",
+      "value": 0.0
+    },
+    {
+      "key": "helvetica24.line2.glyphs",
+      "kind": "value",
+      "value": 5
+    },
+    {
+      "key": "helvetica24.line2.measure",
+      "kind": "text",
+      "value": {
+        "height": 24.0,
+        "lines": [
+          {
+            "height": 24.0,
+            "range": [13, 6],
+            "width": 57.363281
+          }
+        ],
+        "width": 57.363281
+      }
+    },
+    {
+      "key": "helvetica24.suggested.size",
+      "kind": "geometry",
+      "value": [88.945313, 87.0]
+    },
+    {
+      "key": "helvetica24.suggested.fit",
+      "kind": "value",
+      "value": [0, 19]
+    },
+    {
+      "key": "helvetica36.visible",
+      "kind": "value",
+      "value": [0, 19]
+    },
+    {
+      "key": "helvetica36.origins",
+      "kind": "geometry",
+      "value": [
+        [0.0, 965.0],
+        [0.0, 922.0],
+        [0.0, 879.0]
+      ]
+    },
+    {
+      "key": "helvetica36.line0.metrics",
+      "kind": "geometry",
+      "value": [27.720703, 8.279297, 0.0]
+    },
+    {
+      "key": "helvetica36.line0.trailing",
+      "kind": "geometry",
+      "value": 0.0
+    },
+    {
+      "key": "helvetica36.line0.glyphs",
+      "kind": "value",
+      "value": 6
+    },
+    {
+      "key": "helvetica36.line0.measure",
+      "kind": "text",
+      "value": {
+        "height": 36.0,
+        "lines": [
+          {
+            "height": 36.0,
+            "range": [0, 6],
+            "width": 82.037109
+          }
+        ],
+        "width": 82.037109
+      }
+    },
+    {
+      "key": "helvetica36.line1.metrics",
+      "kind": "geometry",
+      "value": [27.720703, 8.279297, 0.0]
+    },
+    {
+      "key": "helvetica36.line1.trailing",
+      "kind": "geometry",
+      "value": 0.0
+    },
+    {
+      "key": "helvetica36.line1.glyphs",
+      "kind": "value",
+      "value": 7
+    },
+    {
+      "key": "helvetica36.line1.measure",
+      "kind": "text",
+      "value": {
+        "height": 36.0,
+        "lines": [
+          {
+            "height": 36.0,
+            "range": [6, 7],
+            "width": 133.417969
+          }
+        ],
+        "width": 133.417969
+      }
+    },
+    {
+      "key": "helvetica36.line2.metrics",
+      "kind": "geometry",
+      "value": [27.720703, 8.279297, 0.0]
+    },
+    {
+      "key": "helvetica36.line2.trailing",
+      "kind": "geometry",
+      "value": 0.0
+    },
+    {
+      "key": "helvetica36.line2.glyphs",
+      "kind": "value",
+      "value": 5
+    },
+    {
+      "key": "helvetica36.line2.measure",
+      "kind": "text",
+      "value": {
+        "height": 36.0,
+        "lines": [
+          {
+            "height": 36.0,
+            "range": [13, 6],
+            "width": 86.044922
+          }
+        ],
+        "width": 86.044922
+      }
+    },
+    {
+      "key": "helvetica36.suggested.size",
+      "kind": "geometry",
+      "value": [133.417969, 130.0]
+    },
+    {
+      "key": "helvetica36.suggested.fit",
+      "kind": "value",
+      "value": [0, 19]
+    },
+    {
+      "key": "helvetica100.visible",
+      "kind": "value",
+      "value": [0, 19]
+    },
+    {
+      "key": "helvetica100.origins",
+      "kind": "geometry",
+      "value": [
+        [0.0, 903.0],
+        [0.0, 783.0],
+        [0.0, 663.0]
+      ]
+    },
+    {
+      "key": "helvetica100.line0.metrics",
+      "kind": "geometry",
+      "value": [77.001953, 22.998047, 0.0]
+    },
+    {
+      "key": "helvetica100.line0.trailing",
+      "kind": "geometry",
+      "value": 0.0
+    },
+    {
+      "key": "helvetica100.line0.glyphs",
+      "kind": "value",
+      "value": 6
+    },
+    {
+      "key": "helvetica100.line0.measure",
+      "kind": "text",
+      "value": {
+        "height": 100.0,
+        "lines": [
+          {
+            "height": 100.0,
+            "range": [0, 6],
+            "width": 227.880859
+          }
+        ],
+        "width": 227.880859
+      }
+    },
+    {
+      "key": "helvetica100.line1.metrics",
+      "kind": "geometry",
+      "value": [77.001953, 22.998047, 0.0]
+    },
+    {
+      "key": "helvetica100.line1.trailing",
+      "kind": "geometry",
+      "value": 0.0
+    },
+    {
+      "key": "helvetica100.line1.glyphs",
+      "kind": "value",
+      "value": 7
+    },
+    {
+      "key": "helvetica100.line1.measure",
+      "kind": "text",
+      "value": {
+        "height": 100.0,
+        "lines": [
+          {
+            "height": 100.0,
+            "range": [6, 7],
+            "width": 370.605469
+          }
+        ],
+        "width": 370.605469
+      }
+    },
+    {
+      "key": "helvetica100.line2.metrics",
+      "kind": "geometry",
+      "value": [77.001953, 22.998047, 0.0]
+    },
+    {
+      "key": "helvetica100.line2.trailing",
+      "kind": "geometry",
+      "value": 0.0
+    },
+    {
+      "key": "helvetica100.line2.glyphs",
+      "kind": "value",
+      "value": 5
+    },
+    {
+      "key": "helvetica100.line2.measure",
+      "kind": "text",
+      "value": {
+        "height": 100.0,
+        "lines": [
+          {
+            "height": 100.0,
+            "range": [13, 6],
+            "width": 239.013672
+          }
+        ],
+        "width": 239.013672
+      }
+    },
+    {
+      "key": "helvetica100.suggested.size",
+      "kind": "geometry",
+      "value": [370.605469, 360.0]
+    },
+    {
+      "key": "helvetica100.suggested.fit",
+      "kind": "value",
+      "value": [0, 19]
+    },
+    {
+      "key": "float.named.glyphs",
+      "kind": "value",
+      "value": 4
+    },
+    {
+      "key": "float.absent.glyphs",
+      "kind": "value",
+      "value": 4
+    },
+    {
+      "key": "office.named.glyphs",
+      "kind": "value",
+      "value": 5
+    },
+    {
+      "key": "office.absent.glyphs",
+      "kind": "value",
+      "value": 5
     }
   ],
   "schema": 1,
   "screenshots": [],
-  "source_sha256": "3bb5faea086110cefd857cd8abf7c04f887a72864b21eb91e640ddea0ca65d25"
+  "source_sha256": "a883a36d26f2c4b0c47ba8892218709c31955879a33bd359920024f4f8a740d2"
 }

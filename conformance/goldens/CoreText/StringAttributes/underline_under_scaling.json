@@ -84,9 +84,114 @@
       "value": [
         [20, 55]
       ]
+    },
+    {
+      "key": "ctm1.0x2.0.size40",
+      "kind": "value",
+      "value": [
+        [66, 72]
+      ]
+    },
+    {
+      "key": "ctm1.0x2.0.size64",
+      "kind": "value",
+      "value": [
+        [60, 69]
+      ]
+    },
+    {
+      "key": "ctm1.0x2.0.size128",
+      "kind": "value",
+      "value": [
+        [40, 59]
+      ]
+    },
+    {
+      "key": "ctm2.0x1.0.size40",
+      "kind": "value",
+      "value": [
+        [33, 35]
+      ]
+    },
+    {
+      "key": "ctm2.0x1.0.size64",
+      "kind": "value",
+      "value": [
+        [30, 34]
+      ]
+    },
+    {
+      "key": "ctm2.0x1.0.size128",
+      "kind": "value",
+      "value": [
+        [20, 29]
+      ]
+    },
+    {
+      "key": "ctm1.5x1.0.size40",
+      "kind": "value",
+      "value": [
+        [33, 36]
+      ]
+    },
+    {
+      "key": "ctm1.5x1.0.size64",
+      "kind": "value",
+      "value": [
+        [30, 34]
+      ]
+    },
+    {
+      "key": "ctm1.5x1.0.size128",
+      "kind": "value",
+      "value": [
+        [20, 29]
+      ]
+    },
+    {
+      "key": "ctm2.0x1.5.size40",
+      "kind": "value",
+      "value": [
+        [50, 54]
+      ]
+    },
+    {
+      "key": "ctm2.0x1.5.size64",
+      "kind": "value",
+      "value": [
+        [44, 51]
+      ]
+    },
+    {
+      "key": "ctm2.0x1.5.size128",
+      "kind": "value",
+      "value": [
+        [31, 44]
+      ]
+    },
+    {
+      "key": "ctm3.0x2.0.size40",
+      "kind": "value",
+      "value": [
+        [67, 72]
+      ]
+    },
+    {
+      "key": "ctm3.0x2.0.size64",
+      "kind": "value",
+      "value": [
+        [60, 69]
+      ]
+    },
+    {
+      "key": "ctm3.0x2.0.size128",
+      "kind": "value",
+      "value": [
+        [42, 60]
+      ]
     }
   ],
   "schema": 1,
   "screenshots": [],
-  "source_sha256": "c7ca42bea2090d80400c1869dddac2d9f145e8ef27dc6142b64276453eb458e3"
+  "source_sha256": "78fbc35498cdcfdb473f4fbb6492e40561cb8037ebfb939b915499a3f3859fb2"
 }

@@ -264,9 +264,219 @@
         [140, 151],
         [159, 233]
       ]
+    },
+    {
+      "key": "single.clear.solid",
+      "kind": "value",
+      "value": [
+        [60, 69]
+      ]
+    },
+    {
+      "key": "gyp.single.clear.row0",
+      "kind": "value",
+      "value": [
+        [135, 153],
+        [185, 226]
+      ]
+    },
+    {
+      "key": "gyp.single.clear.row1",
+      "kind": "value",
+      "value": [
+        [135, 153],
+        [185, 226]
+      ]
+    },
+    {
+      "key": "jq.single.clear.row0",
+      "kind": "value",
+      "value": [
+        [50, 89]
+      ]
+    },
+    {
+      "key": "jq.single.clear.row1",
+      "kind": "value",
+      "value": [
+        [50, 89]
+      ]
+    },
+    {
+      "key": "aga.single.clear.row0",
+      "kind": "value",
+      "value": [
+        [20, 88],
+        [162, 233]
+      ]
+    },
+    {
+      "key": "aga.single.clear.row1",
+      "kind": "value",
+      "value": [
+        [20, 88],
+        [162, 233]
+      ]
+    },
+    {
+      "key": "thick.clear.solid",
+      "kind": "value",
+      "value": [
+        [51, 69]
+      ]
+    },
+    {
+      "key": "gyp.thick.clear.row0",
+      "kind": "value",
+      "value": [
+        [194, 226]
+      ]
+    },
+    {
+      "key": "gyp.thick.clear.row1",
+      "kind": "value",
+      "value": [
+        [194, 226]
+      ]
+    },
+    {
+      "key": "jq.thick.clear.row0",
+      "kind": "value",
+      "value": [
+        [59, 80]
+      ]
+    },
+    {
+      "key": "jq.thick.clear.row1",
+      "kind": "value",
+      "value": [
+        [59, 80]
+      ]
+    },
+    {
+      "key": "aga.thick.clear.row0",
+      "kind": "value",
+      "value": [
+        [20, 79],
+        [171, 233]
+      ]
+    },
+    {
+      "key": "aga.thick.clear.row1",
+      "kind": "value",
+      "value": [
+        [20, 79],
+        [171, 233]
+      ]
+    },
+    {
+      "key": "double.clear.solid",
+      "kind": "value",
+      "value": [
+        [49, 55],
+        [63, 69]
+      ]
+    },
+    {
+      "key": "gyp.double.clear.row0",
+      "kind": "value",
+      "value": [
+        [20, 32],
+        [76, 87],
+        [120, 156],
+        [182, 226]
+      ]
+    },
+    {
+      "key": "gyp.double.clear.row1",
+      "kind": "value",
+      "value": [
+        [20, 32],
+        [76, 87],
+        [120, 156],
+        [182, 226]
+      ]
+    },
+    {
+      "key": "gyp.double.clear.row2",
+      "kind": "value",
+      "value": [
+        [88, 97],
+        [132, 156],
+        [182, 226]
+      ]
+    },
+    {
+      "key": "gyp.double.clear.row3",
+      "kind": "value",
+      "value": [
+        [88, 97],
+        [132, 156],
+        [182, 226]
+      ]
+    },
+    {
+      "key": "jq.double.clear.row0",
+      "kind": "value",
+      "value": [
+        [41, 92]
+      ]
+    },
+    {
+      "key": "jq.double.clear.row1",
+      "kind": "value",
+      "value": [
+        [41, 92]
+      ]
+    },
+    {
+      "key": "jq.double.clear.row2",
+      "kind": "value",
+      "value": [
+        [47, 92]
+      ]
+    },
+    {
+      "key": "jq.double.clear.row3",
+      "kind": "value",
+      "value": [
+        [47, 92]
+      ]
+    },
+    {
+      "key": "aga.double.clear.row0",
+      "kind": "value",
+      "value": [
+        [20, 103],
+        [147, 233]
+      ]
+    },
+    {
+      "key": "aga.double.clear.row1",
+      "kind": "value",
+      "value": [
+        [20, 103],
+        [147, 233]
+      ]
+    },
+    {
+      "key": "aga.double.clear.row2",
+      "kind": "value",
+      "value": [
+        [20, 91],
+        [159, 233]
+      ]
+    },
+    {
+      "key": "aga.double.clear.row3",
+      "kind": "value",
+      "value": [
+        [20, 91],
+        [159, 233]
+      ]
     }
   ],
   "schema": 1,
   "screenshots": [],
-  "source_sha256": "0f155d61b1b2ee9ed3e528034da28708fe6549981443df1ab433365ab6a877f4"
+  "source_sha256": "2e88f3ad145fbae0d71b3a6470914b7618c4dc70d68a871fa61ac1fe473c468d"
 }
