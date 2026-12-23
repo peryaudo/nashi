@@ -12,3 +12,5 @@
   declaration of `CTFontGetGlyphsForCharacters`.
 - 2026-12-22 (impl): all public probes pass. `setFontSize(_:)` is stored, as `glyphs_context_font_size` needs
   the call, and nothing draws with it yet. The cases without an oracle answer are under "Not probed" in the memo.
+- 2026-12-22 (impl): of fonts with a matrix, only stretching matrices have lines and vertical metrics; cap
+  height, x height and frames of such fonts are unimplemented (the memo, "Not probed").

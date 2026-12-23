@@ -12,7 +12,10 @@ public class CTFramesetter: Hashable {
 
     internal init(_ text: NSAttributedString) {
         self.text = NSAttributedString(attributedString: text)
-        (font, paints) = lineStyle(self.text, member: "CTFramesetterCreateWithAttributedString(_:)")
+        let member = "CTFramesetterCreateWithAttributedString(_:)"
+        (font, paints) = lineStyle(self.text, member: member)
+        // Frames of a font with a matrix are not observed.
+        guard font?.hasIdentityMatrix != false else { nashiUnimplemented(member) }
     }
 
     public static func == (lhs: CTFramesetter, rhs: CTFramesetter) -> Bool { lhs === rhs }

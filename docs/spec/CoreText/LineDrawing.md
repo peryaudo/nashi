@@ -131,30 +131,34 @@ Drawing mode
   stroke color and line width; `fillStroke` fills, then strokes (`mode_glyphs`, `mode_line_invisible`,
   `mode_line_stroke`, `mode_line_fill_stroke`, `mode_frame`, `mode_line_clip`).
 - U24. The stroke color, not the color attribute (`mode_stroke_color_attribute`).
-- U25. A clip mode paints, then intersects the clip with the glyphs' fill; the glyphs of one call join, and
-  `restoreGState` removes the clip (`mode_painted_clips`, `mode_clip_joins_glyphs`, `mode_clip_restored`).
+- U25. A clip mode paints, then intersects the clip with the glyphs' fill; the glyphs of one
+  `CTFontDrawGlyphs` call join, and `restoreGState` removes the clip (`mode_painted_clips`, `mode_clip_joins_glyphs`, `mode_clip_restored`).
 
-## Asked, not yet answered
-
-The probes named record these; the goldens on hand do not hold the new records yet.
-
-- U26. A font with a matrix, (2, 1.5) alone and with a translation: whether it shapes outlines only or also
-  moves the positions given to `CTFontDrawGlyphs` and the advances of `CTLineDraw`, and what the typographic
-  bounds and `CTFontGetAscent` read (`path_font_matrix_order`). The implementation applies the linear part to
-  outlines only; metrics and lines of such a font are not implemented.
-- U27. Under `.clip`, whether the two colors of a line and the two lines of a frame join into one region or
-  intersect (`mode_clip_joins_glyphs`). The implementation joins the colors; such a frame is not implemented.
-- U28. Under `.clip`, whether a line of one space leaves everything or nothing to paint (`mode_line_clip`). Not
-  implemented.
-- U29. Whether the offset the shaper gives a combining mark passes through a text matrix of scale 2
-  (`line_scaled_matrix`). The implementation does not pass it through.
-- U30. Whether drawing an empty line keeps the context's fill color (`line_empty_and_newline`). The
-  implementation keeps it.
+Later questions
+- U26. A font with a matrix (2, 1.5), with or without a translation: `CTFontDrawGlyphs` applies it to outlines,
+  not to positions. A line of it has its advances and width doubled, its ascent, descent and leading 1.5 times,
+  and `CTLineDraw` leaves the text position where it was (`path_font_matrix_order`).
+- U27. Under `.clip` the two colors of a line, and the two lines of a frame, intersect: a fill afterwards shows
+  nothing inside either (`mode_clip_joins_glyphs`).
+- U28. Under `.clip` a line of one space advances and leaves nothing to paint (`mode_line_clip`).
+- U29. The shaper's offset of a combining mark does not pass through a text matrix of scale 2
+  (`line_scaled_matrix`).
+- U30. Drawing an empty line keeps the context's fill color (`line_empty_and_newline`).
 
 ## Not probed
 
 Each names what the implementation does and the inputs that would settle it.
 
+- A font matrix with rotation, shear, a negative or a zero factor: paths and `CTFontDrawGlyphs` apply it to
+  outlines; its lines and vertical metrics are not implemented. Cap height, x height and frames of a font with
+  any matrix are not implemented (draw and measure with each).
+- A font matrix that only translates is taken as no matrix, so its line advances the text position (draw a line
+  of such a font and read the position).
+- Under a clip mode, a `CTFontDrawGlyphs` call without any outline leaves nothing to paint, as the space line
+  does, and the painting modes `fillClip`, `strokeClip` and `fillStrokeClip` clip each color run before the next
+  is painted (a space glyph, and a line of two colors, then a fill).
+- Ranges that all take the context's color but differ in their color attribute are one run (two such ranges
+  under `.clip`).
 - A clip mode together with `invisible` or a count of 0 keeping the clip: count 0 changes nothing here (count 0
   under `.clip`, then fill).
 - A negative glyph or character count, a non-finite position, matrix or font size, a drawing mode beyond 7, and

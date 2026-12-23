@@ -14,8 +14,6 @@ public let kCTForegroundColorFromContextAttributeName: CFString = "CTForegroundC
 // CoreGraphics paints glyph outlines, whose state its public members do not show.
 @_silgen_name("_NashiDrawGlyphRuns")
 private func nashiDrawGlyphRuns(_ context: CGContext, _ runs: [(CGColor?, [(UInt8, [CGPoint])])])
-@_silgen_name("_NashiTextDrawingClips")
-private func nashiTextDrawingClips(_ context: CGContext) -> Bool
 
 /// The color a UTF-16 unit of a line is drawn in.
 internal enum TextPaint: Equatable {
@@ -58,7 +56,8 @@ public func CTLineDraw(_ line: CTLine, _ context: CGContext) {
         if runs.last?.paint != paint { runs.append((paint, [])) }
         // The text matrix shapes the glyph; the advances do not pass through it (U15).
         let move = matrix.withoutTranslation.concatenating(CGAffineTransform(
-            translationX: matrix.tx + glyph.origin.x * font.scale, y: matrix.ty + glyph.origin.y * font.scale))
+            translationX: matrix.tx + glyph.origin.x * font.horizontalScale,
+            y: matrix.ty + glyph.origin.y * font.verticalScale))
         runs[runs.count - 1].commands += font.outline(glyph.glyph, applying: move)
     }
     if !runs.isEmpty {
@@ -67,14 +66,11 @@ public func CTLineDraw(_ line: CTLine, _ context: CGContext) {
             return (nil, run.commands)
         })
     }
-    context.textPosition.x += line.width
+    // A line of a font with a matrix leaves the position (U26).
+    if font.hasIdentityMatrix { context.textPosition.x += line.width }
 }
 
 public func CTFrameDraw(_ frame: CTFrame, _ context: CGContext) {
-    // Whether the lines of a frame join into one clip is not observed.
-    guard frame.lines.count <= 1 || !nashiTextDrawingClips(context) else {
-        nashiUnimplemented("CTFrameDraw(_:_:)")
-    }
     for (line, origin) in zip(frame.lines, frame.origins) {
         context.textPosition = CGPoint(x: frame.pathOrigin.x + origin.x, y: frame.pathOrigin.y + origin.y)
         CTLineDraw(line, context)

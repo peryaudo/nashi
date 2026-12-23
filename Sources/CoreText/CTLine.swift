@@ -49,7 +49,7 @@ internal func lineStyle(_ text: NSAttributedString, member: String) -> (font: CT
         selected = font
         location = NSMaxRange(range)
     }
-    guard let selected, selected.hasIdentityMatrix, selected.runs(text.string) != nil else { nashiUnimplemented(member) }
+    guard let selected, selected.stretchesAxes, selected.runs(text.string) != nil else { nashiUnimplemented(member) }
     return (selected, paints)
 }
 
@@ -121,7 +121,7 @@ public func CTLineGetTypographicBounds(
         guard let runs = font.runs(String(line.text.filter { !$0.isLineSeparator })) else {
             nashiUnimplemented("CTLineGetTypographicBounds(_:_:_:_:)")
         }
-        let scale = { (face: FontFace) in font.size / CGFloat(face.units) }
+        let scale = { (face: FontFace) in font.size / CGFloat(face.units) * font.matrix.d }
         bounds = (runs.map { $0.face.ascender * scale($0.face) }.max() ?? bounds.ascent,
                   runs.map { -$0.face.descender * scale($0.face) }.max() ?? bounds.descent,
                   runs.map { $0.face.leading * scale($0.face) }.max() ?? bounds.leading)

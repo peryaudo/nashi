@@ -23,33 +23,24 @@ extension CGContext {
     }
 }
 
-// Internal Swift ABI entry points for CoreText.
-@_silgen_name("_NashiTextDrawingClips")
-@usableFromInline
-internal func nashiTextDrawingClips(_ context: CGContext) -> Bool {
-    context.state.textDrawingMode.rawValue >= CGTextDrawingMode.fillClip.rawValue
-}
-
-// Paints one call's glyph outlines, given in user space, as the text drawing mode says. A run
-// with a color sets the fill color, which stays set. The current path is left alone.
+// Internal Swift ABI entry point for CoreText: paints the glyph outlines of runs, given in user
+// space, as the text drawing mode says. A run with a color sets the fill color, which stays set.
+// Under a clip mode each run intersects the clip by itself, to nothing if it has no outline. The
+// current path is left alone.
 @_silgen_name("_NashiDrawGlyphRuns")
 @usableFromInline
 internal func nashiDrawGlyphRuns(_ context: CGContext, _ runs: [(CGColor?, [(UInt8, [CGPoint])])]) {
     let mode = context.state.textDrawingMode
     let fills = [CGTextDrawingMode.fill, .fillStroke, .fillClip, .fillStrokeClip].contains(mode)
     let strokes = [CGTextDrawingMode.stroke, .fillStroke, .strokeClip, .fillStrokeClip].contains(mode)
-    var all = PathCore()
+    let clips = [CGTextDrawingMode.fillClip, .strokeClip, .fillStrokeClip, .clip].contains(mode)
     for (color, commands) in runs {
         if let color { context.setFillColor(color) }
-        guard !commands.isEmpty, context.finiteTransform else { continue }
+        guard context.finiteTransform else { continue }
         let path = pathCore(from: commands)
-        all.elements += path.elements
-        if fills { context.draw(path.applying(context.ctm), rule: .winding, clear: false) }
-        if strokes { context.strokeUserPath(path, width: context.state.lineWidth) }
+        let shape = path.applying(context.ctm)
+        if fills { context.draw(shape, rule: .winding, clear: false) }
+        if strokes && !commands.isEmpty { context.strokeUserPath(path, width: context.state.lineWidth) }
+        if clips { context.intersectClip(shape, bounds: shape.finiteContours.controlBounds, rule: .winding) }
     }
-    guard nashiTextDrawingClips(context) else { return }
-    // What a clip mode makes of a call without outlines is not observed.
-    guard !all.elements.isEmpty else { nashiUnimplemented("CGContext text clipping") }
-    let shape = all.applying(context.ctm)
-    context.intersectClip(shape, bounds: shape.finiteContours.controlBounds, rule: .winding)
 }

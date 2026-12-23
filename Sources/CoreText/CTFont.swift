@@ -18,6 +18,10 @@ public class CTFont: Hashable {
     internal let matrix: CGAffineTransform
     internal var scale: CGFloat { size / CGFloat(face.units) }
     internal var hasIdentityMatrix: Bool { matrix == .identity }
+    // Metrics and lines are observed for a matrix that only stretches the axes (LineDrawing U26).
+    internal var stretchesAxes: Bool { matrix.b == 0 && matrix.c == 0 && matrix.a > 0 && matrix.d > 0 }
+    internal var horizontalScale: CGFloat { scale * matrix.a }
+    internal var verticalScale: CGFloat { scale * matrix.d }
 
     internal init(face: FontFace, size: CGFloat, matrix: CGAffineTransform, isSystem: Bool = false) {
         self.face = face
@@ -51,7 +55,7 @@ public class CTFont: Hashable {
             let (index, run) = item
             let joins = index == runs.count - 1 && next?.face.postScript == run.face.postScript
             let (width, count) = run.face.measure(run.text, following: joins ? next?.text ?? "" : "", member: member)
-            return (total.0 + width * size / CGFloat(run.face.units), total.1 + count)
+            return (total.0 + width * size / CGFloat(run.face.units) * matrix.a, total.1 + count)
         }
     }
 }
@@ -74,16 +78,16 @@ public func CTFontCreateWithName(
 
 public func CTFontGetSize(_ font: CTFont) -> CGFloat { font.size }
 public func CTFontGetAscent(_ font: CTFont) -> CGFloat {
-    guard font.hasIdentityMatrix else { nashiUnimplemented("CTFontGetAscent(_:)") }
-    return font.face.ascender * font.scale
+    guard font.stretchesAxes else { nashiUnimplemented("CTFontGetAscent(_:)") }
+    return font.face.ascender * font.verticalScale
 }
 public func CTFontGetDescent(_ font: CTFont) -> CGFloat {
-    guard font.hasIdentityMatrix else { nashiUnimplemented("CTFontGetDescent(_:)") }
-    return -font.face.descender * font.scale
+    guard font.stretchesAxes else { nashiUnimplemented("CTFontGetDescent(_:)") }
+    return -font.face.descender * font.verticalScale
 }
 public func CTFontGetLeading(_ font: CTFont) -> CGFloat {
-    guard font.hasIdentityMatrix else { nashiUnimplemented("CTFontGetLeading(_:)") }
-    return font.face.leading * font.scale
+    guard font.stretchesAxes else { nashiUnimplemented("CTFontGetLeading(_:)") }
+    return font.face.leading * font.verticalScale
 }
 public func CTFontGetUnitsPerEm(_ font: CTFont) -> UInt32 { font.face.units }
 public func CTFontGetCapHeight(_ font: CTFont) -> CGFloat {
