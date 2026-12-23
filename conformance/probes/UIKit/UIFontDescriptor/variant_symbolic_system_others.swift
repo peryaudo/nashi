@@ -55,4 +55,16 @@ func probe_UIKit_UIFontDescriptor_variant_symbolic_system_others(_ r: Recorder) 
         r.record(label, result.map { system($0) })
         r.record(label + "EqualsReceiver", result.map { $0 == base })
     }
+    let text = "Hamburgefons 0123" as NSString
+    let baseFont = UIFont(descriptor: base, size: 0)
+    let baseWidth = text.size(withAttributes: [.font: baseFont]).width
+    for (label, traits) in cases {
+        guard let result = base.withSymbolicTraits(traits) else { continue }
+        let font = UIFont(descriptor: result, size: 0)
+        r.record(label + "FontPointSize", Double(font.pointSize))
+        r.record(label + "LineHeightChange", Double(font.lineHeight - baseFont.lineHeight))
+        r.record(label + "LeadingChange", Double(font.leading - baseFont.leading))
+        r.record(label + "SameWidth", text.size(withAttributes: [.font: font]).width == baseWidth)
+        r.record(label + "FontEqualsBase", font == baseFont)
+    }
 }

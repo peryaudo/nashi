@@ -187,6 +187,12 @@ Fonts (P19-P22)
 - P22. `familyNames` holds the registered family once, still after unregistering. `fontNames(forFamilyName:)` gives
   regular then bold, ignores case, and is empty for a PostScript, empty or unknown name (`names_*`).
 
+Asked and not yet answered: a character set and a visible name each alone
+(`attribute_character_set_visible_name`); `withDesign` of all thirteen text styles and of a bold system font
+(`design_*`); the font made from the other trait combinations of P11 on a system font, relative to the base font
+(`variant_symbolic_system_others`); `fontNames(forFamilyName:)` after unregistering
+(`names_family_after_registration`).
+
 ## Choices of Nashi
 
 Not statements about Apple.
@@ -205,14 +211,13 @@ Not statements about Apple.
 
 ## Not probed
 
-- A face without a family: the oracle's answer depends on its installed fonts (`variant_face_on_name` records it).
-  The keys and `pointSize` alone would settle the descriptor's side.
-- A character set and a visible name each alone: whether either leaves no font.
-- `withDesign` of the other eleven text styles, and of a weight trait; taken as P14 says for text styles.
-- Trait combinations on a system font other than those of P11, a font made from a condensed, expanded, monospace,
-  vertical, UI-optimized or class descriptor, and leading on a test font or on a system font without a style.
-- `familyNames` before any registration and `fontNames(forFamilyName:)` after unregistering; the order of families and
-  of italic faces.
+- A face without a family: which font it names depends on the fonts installed on the simulator.
+  `variant_face_on_name` records it, and `variant_face_on_family` asks the descriptor's keys and `pointSize` alone.
+- A weight trait with `withDesign`.
+- Trait combinations on a system font other than those of P11, and leading on a test font.
+- `familyNames` before any registration: the probes of a run share a process, and a family once registered stays
+  listed after it is unregistered (`names_family_after_registration`), so the answer would depend on which probe ran
+  first. The order of families and of italic faces.
 - The metrics of a matrix font's `leading` and `xHeight`, and the `fontDescriptor` of a font with a matrix or a fixed
   advance (taken to hold them).
 - `preferredFontDescriptor(withTextStyle:compatibleWith:)` with traits: the target declares no initializer of

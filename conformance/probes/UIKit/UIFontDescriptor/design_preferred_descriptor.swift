@@ -60,4 +60,16 @@ func probe_UIKit_UIFontDescriptor_design_preferred_descriptor(_ r: Recorder) {
             r.record(first.0 + "_" + second.0, first.1 != nil && first.1 == second.1)
         }
     }
+    let styles: [(String, UIFont.TextStyle)] = [
+        ("extraLargeTitle", .extraLargeTitle), ("extraLargeTitle2", .extraLargeTitle2), ("largeTitle", .largeTitle),
+        ("title1", .title1), ("title2", .title2), ("title3", .title3), ("headline", .headline), ("body", .body),
+        ("callout", .callout), ("subheadline", .subheadline), ("footnote", .footnote), ("caption1", .caption1),
+        ("caption2", .caption2)]
+    for (styleLabel, style) in styles {
+        let styled = UIFontDescriptor.preferredFontDescriptor(withTextStyle: style)
+        for (label, design) in [("default", UIFontDescriptor.SystemDesign.default), ("rounded", .rounded),
+                                ("monospaced", .monospaced), ("serif", .serif)] {
+            r.record(styleLabel + "_" + label, styled.withDesign(design).map { system($0) })
+        }
+    }
 }

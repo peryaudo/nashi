@@ -96,4 +96,10 @@ func probe_UIKit_UIFontDescriptor_variant_face_on_family(_ r: Recorder) {
     let base = UIFontDescriptor(fontAttributes: [.family: "BIZ UDGothic", .size: 21])
     r.record("bold", summary(base.withFace("Bold")))
     r.record("backToRegular", summary(base.withFace("Bold").withFace("Regular")))
+    let named = UIFontDescriptor(name: "BIZUDGothic-Regular", size: 18)
+    for face in ["Bold", "Regular"] {
+        let result = named.withFace(face)
+        r.record("onName" + face + "Attributes", attributes(result))
+        r.record("onName" + face + "PointSize", Double(result.pointSize))
+    }
 }

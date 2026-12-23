@@ -60,4 +60,15 @@ func probe_UIKit_UIFontDescriptor_attribute_character_set_visible_name(_ r: Reco
     r.record("visibleName", (descriptor.object(forKey: .visibleName) as? String).map { safe($0) })
     r.record("postscriptName", safe(descriptor.postscriptName))
     r.record("font", face(UIFont(descriptor: descriptor, size: 14)))
+    let alone: [(String, UIFontDescriptor.AttributeName, Any)] = [
+        ("characterSetAlone", .characterSet, CharacterSet(charactersIn: "abc")),
+        ("fullNameAlone", .visibleName, "BIZ UDGothic"),
+        ("otherNameAlone", .visibleName, "Another Label")]
+    for (label, key, value) in alone {
+        let single = UIFontDescriptor(fontAttributes: [.name: "BIZUDGothic-Regular", key: value])
+        let made = UIFont(descriptor: single, size: 14)
+        r.record(label + "Font", safe(made.fontName))
+        r.record(label + "Traits", single.symbolicTraits.rawValue)
+        r.record(label + "FontTraits", made.fontDescriptor.symbolicTraits.rawValue)
+    }
 }

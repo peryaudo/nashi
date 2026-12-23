@@ -56,4 +56,11 @@ func probe_UIKit_UIFontDescriptor_names_family_after_registration(_ r: Recorder)
         registered.append(url)
     }
     r.record("registeredAgain", count())
+    for url in registered {
+        _ = CTFontManagerUnregisterFontsForURL(url as CFURL, .process, nil)
+    }
+    registered = []
+    let remaining = UIFont.fontNames(forFamilyName: "BIZ UDGothic")
+    r.record("namesUnregisteredCount", min(remaining.count, 9))
+    r.record("namesUnregistered", remaining.prefix(8).map { $0.hasPrefix("BIZ") ? $0 : "other" })
 }

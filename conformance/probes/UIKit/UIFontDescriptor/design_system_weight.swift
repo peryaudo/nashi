@@ -60,4 +60,11 @@ func probe_UIKit_UIFontDescriptor_design_system_weight(_ r: Recorder) {
             r.record(first.0 + "_" + second.0, first.1 != nil && first.1 == second.1)
         }
     }
+    let boldBase = UIFont.boldSystemFont(ofSize: 23).fontDescriptor
+    for (label, design) in [("default", UIFontDescriptor.SystemDesign.default), ("rounded", .rounded),
+                            ("monospaced", .monospaced), ("serif", .serif)] {
+        let result = boldBase.withDesign(design)
+        r.record("boldSystem_" + label, result.map { system($0) })
+        r.record("boldSystem_" + label + "EqualsReceiver", result.map { $0 == boldBase })
+    }
 }
