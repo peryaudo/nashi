@@ -22,6 +22,8 @@ open class UIFontDescriptor: NSObject, NSCopying, NSSecureCoding, @unchecked Sen
         var size: CGFloat?
         var family: String?
         var design: SystemDesign?
+        /// The simulator tells a design followed by traits from the other order.
+        var traitsFollowDesign = false
         /// The requested traits other than bold and italic.
         var requested: SymbolicTraits = []
     }
@@ -59,7 +61,8 @@ open class UIFontDescriptor: NSObject, NSCopying, NSSecureCoding, @unchecked Sen
             attributes[.coreTextMatrix] = matrix
         }
         if let advance = font.adjustment.fixedAdvance { attributes[.fixedAdvance] = advance }
-        if let settings = font.adjustment.featureSettings { attributes[.featureSettings] = settings.base }
+        if let settings = font.adjustment.featureSettings { attributes[.featureSettings] = settings.value }
+        if let cascade = font.adjustment.cascadeList { attributes[.cascadeList] = cascade.value }
         self.init(source: .attributes(attributes))
     }
 
@@ -95,7 +98,11 @@ open class UIFontDescriptor: NSObject, NSCopying, NSSecureCoding, @unchecked Sen
 
     open var pointSize: CGFloat {
         switch source {
-        case .attributes(let attributes): return requiredNumber(attributes[.size], "UIFontDescriptor.pointSize") ?? 0
+        case .attributes(let attributes):
+            let member = "UIFontDescriptor.pointSize"
+            if let size = requiredNumber(attributes[.size], member) { return size }
+            rejectTextStyle(attributes, member)
+            return 0
         case .system(let system): return system.size ?? system.font.pointSize
         }
     }
@@ -105,6 +112,7 @@ open class UIFontDescriptor: NSObject, NSCopying, NSSecureCoding, @unchecked Sen
         case .system(let system): return system.font.fontName
         case .attributes(let attributes):
             let member = "UIFontDescriptor.postscriptName"
+            rejectTextStyle(attributes, member)
             if let name = string(attributes[.name], member) { return fontRegistry.lookup(name)?.postScript ?? name }
             switch resolve(attributes, member) {
             case .face(let face): return face.postScript
@@ -193,6 +201,7 @@ open class UIFontDescriptor: NSObject, NSCopying, NSSecureCoding, @unchecked Sen
         result.preferred = false
         result.traits = traits
         result.requested = other
+        result.traitsFollowDesign = system.design != nil
         return result
     }
 
@@ -203,8 +212,8 @@ open class UIFontDescriptor: NSObject, NSCopying, NSSecureCoding, @unchecked Sen
         case .system(var system):
             let member = "UIFontDescriptor.addingAttributes(_:)"
             for (key, value) in attributes {
-                if key == .size {
-                    system.size = requiredNumber(value, member)
+                if key == .size, let size = requiredNumber(value, member) {
+                    resize(&system, to: size)
                 } else if key == .family {
                     system.family = string(value, member)
                 } else {
@@ -218,6 +227,7 @@ open class UIFontDescriptor: NSObject, NSCopying, NSSecureCoding, @unchecked Sen
     open func withDesign(_ design: UIFontDescriptor.SystemDesign) -> UIFontDescriptor? {
         guard case .system(var system) = source else { return nil }
         system.design = design
+        system.traitsFollowDesign = false
         system.preferred = false
         // A text style's descriptor reports no traits afterwards; another system font keeps its own.
         system.traits = system.font.style == nil ? system.traits.union(.systemDescriptor) : []
@@ -258,8 +268,18 @@ open class UIFontDescriptor: NSObject, NSCopying, NSSecureCoding, @unchecked Sen
             attributes[.size] = newPointSize
             return UIFontDescriptor(fontAttributes: attributes)
         case .system(var system):
-            system.size = newPointSize
+            resize(&system, to: newPointSize)
             return UIFontDescriptor(source: .system(system))
+        }
+    }
+
+    /// A size above 0 is the font's own: the descriptor equals one made at that size.
+    private func resize(_ system: inout System, to size: CGFloat) {
+        if size > 0 {
+            system.font = system.font.adjusted(size: size, leading: system.font.adjustment.leading)
+            system.size = nil
+        } else {
+            system.size = size
         }
     }
 
@@ -271,6 +291,7 @@ open class UIFontDescriptor: NSObject, NSCopying, NSSecureCoding, @unchecked Sen
         guard case .attributes(let attributes) = source, !identifying.isDisjoint(with: attributes.keys),
               (mandatoryKeys ?? []).isSubset(of: identifying.union([.size])
                   .union(AttributeName.all.filter { attributes[$0] == nil })) else { nashiUnimplemented(member) }
+        rejectTextStyle(attributes, member)
         var faces: [FontFace]
         if attributes[.name] != nil {
             switch resolve(attributes, member) {
@@ -361,7 +382,7 @@ open class UIFontDescriptor: NSObject, NSCopying, NSSecureCoding, @unchecked Sen
             return [canonical(attributes, member)]
         case .system(let system):
             return [system.preferred, system.font, system.traits.rawValue, system.size, system.family,
-                    system.design?.rawValue, system.requested.rawValue]
+                    system.design?.rawValue, system.requested.rawValue, system.traitsFollowDesign]
         }
     }
 
@@ -371,9 +392,6 @@ open class UIFontDescriptor: NSObject, NSCopying, NSSecureCoding, @unchecked Sen
         switch source {
         case .system(let system):
             let size = requested > 0 ? requested : system.size.map { $0 > 0 ? $0 : 12 } ?? system.font.pointSize
-            if system.family != nil {
-                return UIFont.custom(face: SystemFontFaces.regular, size: size, adjustment: UIFont.Adjustment())
-            }
             let leading: CGFloat
             switch system.requested {
             case .traitTightLeading: leading = -2
@@ -399,7 +417,12 @@ open class UIFontDescriptor: NSObject, NSCopying, NSSecureCoding, @unchecked Sen
                 guard advance > 0, advance.isFinite else { nashiUnimplemented(member) }
                 adjustment.fixedAdvance = advance
             }
-            adjustment.featureSettings = attributes[.featureSettings].map { canonical($0, member) }
+            adjustment.featureSettings = attributes[.featureSettings].map {
+                UIFont.Kept(value: $0, canonical: canonical($0, member))
+            }
+            adjustment.cascadeList = attributes[.cascadeList].map {
+                UIFont.Kept(value: $0, canonical: canonical($0, member))
+            }
             let face: FontFace
             if case .face(let found) = resolve(attributes, member) {
                 face = found
@@ -410,7 +433,15 @@ open class UIFontDescriptor: NSObject, NSCopying, NSSecureCoding, @unchecked Sen
         }
     }
 
+    /// What a known text style among user-given attributes names has not been observed.
+    private func rejectTextStyle(_ attributes: [AttributeName: Any], _ member: String) {
+        guard let value = attributes[.textStyle] else { return }
+        let style = value as? UIFont.TextStyle ?? string(value, member).map { UIFont.TextStyle(rawValue: $0) }
+        guard style?.metricsAtDefaultSize == nil else { nashiUnimplemented(member) }
+    }
+
     private func resolve(_ attributes: [AttributeName: Any], _ member: String) -> Resolution {
+        rejectTextStyle(attributes, member)
         let name = string(attributes[.name], member)
         let family = string(attributes[.family], member)
         let subfamily = string(attributes[.face], member)
@@ -481,6 +512,8 @@ open class UIFontDescriptor: NSObject, NSCopying, NSSecureCoding, @unchecked Sen
         if let n = value as? UInt32 { return CGFloat(n) }
         if let n = value as? UInt { return CGFloat(n) }
         if let n = value as? NSNumber { return CGFloat(n.doubleValue) }
+        if let weight = value as? UIFont.Weight { return weight.rawValue }
+        if let width = value as? UIFont.Width { return width.rawValue }
         return nil
     }
     private func requiredNumber(_ value: Any?, _ member: String) -> CGFloat? {
@@ -503,6 +536,7 @@ open class UIFontDescriptor: NSObject, NSCopying, NSSecureCoding, @unchecked Sen
     /// An attribute value as Equatable data: numbers of any type compare by value.
     private func canonical(_ value: Any, _ member: String) -> AnyHashable {
         if let text = value as? String { return text }
+        if let style = value as? UIFont.TextStyle { return style.rawValue }
         if let descriptor = value as? UIFontDescriptor { return descriptor as NSObject }
         if let set = value as? CharacterSet { return set }
         if let m = value as? CGAffineTransform { return [m.a, m.b, m.c, m.d, m.tx, m.ty] }

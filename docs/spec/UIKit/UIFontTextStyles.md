@@ -177,8 +177,9 @@ The target has no Apple font. These are choices of Nashi, not statements about A
   No other face or host font directory is tried. The trap comes where the font is asked for, not at its first metric or measurement.
   The files given are not registered: a lookup by name does not find them.
   UIKit and CoreText share the process font registry and the HarfBuzz shaper through the private backend of ADR-0267.
-- T7. `fontName` and `familyName` of a system font are not matched: the target has another font. They trap until an area
-  needs them.
+- T7. `fontName` and `familyName` of a system font are not matched: the target has another font. `fontName` gives
+  `NashiSystemFont-` and the style of the face, as T8 does for `CTFont`, since
+  [UIFontDescriptor](UIFontDescriptor.md) reaches it through a descriptor; `familyName` traps until an area needs it.
 - T8. `CTFontCreateWithName` always gives a font (D1 of [LineMeasure](../CoreText/LineMeasure.md)). For a name that matches none it
   gives the regular face resolved by T6.
   This font is the system font and not the face of that name, so `CTFontCopyPostScriptName` gives `NashiSystemFont-Regular` and

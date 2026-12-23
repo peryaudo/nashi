@@ -39,23 +39,36 @@ open class UIFont: NSObject, NSCopying, NSSecureCoding, @unchecked Sendable {
     /// What a descriptor adds to a face.
     internal let adjustment: Adjustment
 
+    /// An attribute value as given, compared by its canonical form.
+    internal struct Kept: Hashable {
+        let value: Any
+        let canonical: AnyHashable
+
+        static func == (lhs: Kept, rhs: Kept) -> Bool { lhs.canonical == rhs.canonical }
+        func hash(into hasher: inout Hasher) { hasher.combine(canonical) }
+    }
+
     internal struct Adjustment: Hashable {
         /// Scales advances by `a` and vertical metrics by `d`.
         var matrix: CGAffineTransform?
         var fixedAdvance: CGFloat?
         /// Kept for the descriptor; nothing here shapes with them.
-        var featureSettings: AnyHashable?
+        var featureSettings: Kept?
+        /// Kept for the descriptor; a character the face lacks does not cascade to it.
+        var cascadeList: Kept?
         /// The points tight or loose leading adds to the style's leading.
         var leading: CGFloat = 0
 
         static func == (lhs: Adjustment, rhs: Adjustment) -> Bool {
             lhs.matrix == rhs.matrix && lhs.fixedAdvance == rhs.fixedAdvance
-                && lhs.featureSettings == rhs.featureSettings && lhs.leading == rhs.leading
+                && lhs.featureSettings == rhs.featureSettings && lhs.cascadeList == rhs.cascadeList
+                && lhs.leading == rhs.leading
         }
         func hash(into hasher: inout Hasher) {
             hasher.combine(matrix.map { [$0.a, $0.b, $0.c, $0.d, $0.tx, $0.ty] })
             hasher.combine(fixedAdvance)
             hasher.combine(featureSettings)
+            hasher.combine(cascadeList)
             hasher.combine(leading)
         }
     }
@@ -165,9 +178,11 @@ open class UIFont: NSObject, NSCopying, NSSecureCoding, @unchecked Sendable {
         return faceRuns(text)
     }
     fileprivate func faceRuns(_ text: String) -> [(face: FontFace, text: String)]? {
-        face.runs(text, then: isSystem ? SystemFontFaces.cascade(bold: weight >= .semibold) : []) {
+        let runs = face.runs(text, then: isSystem ? SystemFontFaces.cascade(bold: weight >= .semibold) : []) {
             [$0.precomposedStringWithCanonicalMapping, $0.decomposedStringWithCanonicalMapping]
         }
+        guard runs != nil || adjustment.cascadeList == nil else { nashiUnimplemented("UIFont.init(descriptor:size:)") }
+        return runs
     }
 
     internal var traits: UIFontDescriptor.SymbolicTraits {
@@ -233,7 +248,11 @@ open class UIFont: NSObject, NSCopying, NSSecureCoding, @unchecked Sendable {
         return face.family
     }
     open var fontName: String {
-        guard !isSystem else { nashiUnimplemented("UIFont.fontName") }
+        // Nashi's name for its system font (T7 of docs/spec/UIKit/UIFontTextStyles.md).
+        guard !isSystem else {
+            let style = face.subfamily.filter { $0 != " " }
+            return "NashiSystemFont-" + style
+        }
         return face.postScript
     }
 

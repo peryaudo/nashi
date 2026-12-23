@@ -149,9 +149,11 @@ Making a descriptor (P4-P8)
 Variants (P9-P14)
 - P9. `withFamily` and `withFace` drop the name; the weight of the dropped name is not kept. A face without a family
   names no test face. An unknown family or face leaves an empty `postscriptName` and traits 0. On a system font
-  `withFamily` keeps size and traits, adds bit 14, and the font made is not the family's
+  `withFamily` keeps size and traits and adds bit 14; the font made from that descriptor, or from one given the
+  family by `addingAttributes`, is the system font of the receiver
   (`variant_family_*`, `variant_face_*`, `variant_unknown_family_face`).
-- P10. `withSize` replaces the size, zero and negative included (`variant_size_values`).
+- P10. `withSize` replaces the size, zero and negative included (`variant_size_values`). A resized system descriptor
+  equals one made at that size (`equality_resolved_forms`).
 - P11. On a test face bold and italic choose the face and set the name; condensed and expanded give nil; monospace,
   a class and UI-optimized are ignored; vertical is stored as a symbolic trait and not reported. On a system font of
   19 points: condensed and monospace are reported with bit 14, expanded, UI-optimized and a class are not, vertical is
@@ -163,7 +165,8 @@ Variants (P9-P14)
 - P14. `withDesign` is nil for a descriptor by name, by family and empty. For a system font every design, an unknown
   one too, gives a descriptor unequal to the receiver and to the others. From each of the thirteen text styles, by
   either source, it reports no traits; from a system font by size and weight, or bold, its traits with bit 14
-  (`design_*`).
+  (`design_*`). The same holds after bold and italic; a design followed by traits is unequal to the traits
+  followed by the design (`design_preferred_descriptor`).
 
 Matching (P15)
 - The test family gives the regular and then the bold face, each with the name alone and `pointSize` 0, whatever size
@@ -175,12 +178,13 @@ Queries, equality and copies (P16-P18)
   and text style stay nil. The traits dictionary holds symbolic, weight (0 or 0.4), width 0 and slant 0
   (`query_absent_and_derived_keys`, `query_traits_of_face`).
 - P17. Equality is that of the attributes: a family and a name that resolve to one face differ, and so does a name in
-  other case. A name descriptor equals the `fontDescriptor` of its font (`equality_*`).
+  other case. A name descriptor equals the `fontDescriptor` of its font. System font descriptors of one font and size
+  are equal however they were made, with equal hashes (`equality_*`).
 - P18. `copy(with:)` gives the receiver, and `supportsSecureCoding` is true (`copy_of_descriptor`).
 
 Fonts (P19-P22)
 - P19. A test font's descriptor holds name and size; a system font's rebuilds an equal font
-  (`font_descriptor_of_test_font`, `font_descriptor_of_system_font`).
+  (`font_descriptor_of_test_font`, `font_descriptor_of_system_font`), an italic one made by traits included.
 - P20. An unknown name or family gives a font that is neither a test face nor the system font, at the descriptor's
   size (`font_from_unresolved_descriptor`).
 - P21. A preferred descriptor has the style's point size, the style's raw value under `textStyle`, and the font's
@@ -190,11 +194,6 @@ Fonts (P19-P22)
   regular then bold, ignores case, and is empty for a PostScript, empty or unknown name. After unregistering it
   still lists both faces (`names_*`).
 
-Also asked and not yet answered: equality of system font descriptors made in different ways (`equality_resolved_forms`,
-P17); a design after bold or italic (`design_preferred_descriptor`, P14); the font of a system descriptor given a
-family (`variant_family_on_system`, P9). `variant_symbolic_absent_traits` repeats what P11 asks of system fonts and
-needs no face the target lacks.
-
 ## Choices of Nashi
 
 Not statements about Apple.
@@ -202,6 +201,9 @@ Not statements about Apple.
 - A descriptor that names no font of the target makes a font of the system font's regular file (T6 of
   [UIFontTextStyles](UIFontTextStyles.md)), which is not a system font: its `fontName` is that file's.
 - A preferred descriptor of an unknown style holds only the text style.
+- A `UIFont.Weight` or `UIFont.Width` given as an attribute or trait value is its raw number.
+- A system font's `fontName` is `NashiSystemFont-` and its style (T7 of [UIFontTextStyles](UIFontTextStyles.md)).
+- A cascade list is kept with the font; text with a character the face lacks then ends the process.
 - `familyNames` lists, in alphabetical order, the families registered so far; the target has no installed fonts.
 - The name of the system font's regular file, used without a registration of that name, names the default font.
 - Text with a matrix or a fixed advance is measured by `NSString.size(withAttributes:)`; other measuring and drawing
@@ -211,13 +213,17 @@ Not statements about Apple.
   process.
 - A size attribute that is NaN or not above 0 gives a font of 12 points.
 - A query this memo cannot answer ends the process: a face without family or name that some font has, traits or a
-  weight without name or family, the attributes of a system font, and trait combinations outside P11.
+  weight without name or family, a known text style among user-given attributes, the attributes of a system font, and
+  trait combinations outside P11.
 
 ## Not probed
 
 - A face without a family: which font it names depends on the fonts installed on the simulator.
   `variant_face_on_name` records it, and `variant_face_on_family` asks the descriptor's keys and `pointSize` alone.
 - A weight trait with `withDesign`.
+- A text style given to `init(fontAttributes:)` or `addingAttributes`: `pointSize`, `symbolicTraits` and the font made
+  for each style, alone and with a name, would settle it.
+- A cascade list with a character the face lacks: the width of such text and equality with the plain font.
 - Trait combinations on a system font other than those of P11, and leading on a test font.
 - `familyNames` before any registration: the probes of a run share a process, and a family once registered stays
   listed after it is unregistered (`names_family_after_registration`), so the answer would depend on which probe ran

@@ -14,7 +14,7 @@ Outside the goal of the area; each reaches `nashiUnimplemented`.
   an italic system descriptor conversion uses the italic faces of the setting (T6 of the memo).
 - Named italic conversions return nil if the requested face is unavailable, as observed for the BIZ faces; what
   else of `UIFontDescriptor` traps is in [UIFontDescriptor](UIFontDescriptor.md).
-- `fontName` and `familyName` of a system font, whose face on the target is another one.
+- `familyName` of a system font, whose face on the target is another one (`fontName` gives Nashi's name, T7).
 - Archiving: `init(coder:)` and `encode(with:)`.
 - `preferredFont(forTextStyle:compatibleWith:)` with traits that are not nil. `UITraitCollection` has no initializer on the target, so no
   app code can reach it yet. The seven baseline probes of `UIKit/SystemFontMetrics` need
