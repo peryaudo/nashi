@@ -209,14 +209,14 @@ public func CTFontGetBoundingRectsForGlyphs(
         var rect = CGRect.zero
         if Int(glyph) < font.face.glyphCount {
             rect = tableValue(cgRect(font.face.glyphBox(glyph)), member)
-            // A glyph without a record has the zero rectangle in both orientations.
-            if vertical, tableValue(font.face.hasOutlineRecord(glyph), member) {
+            if vertical, rect != .zero {
                 // The glyph lies on its side, hung from the ascender and centred on its advance.
                 let half = (font.face.horizontalAdvance(glyph) / 2).rounded(.down)
-                // Where the rectangle of a composite without an outline lies is not established.
-                guard rect != .zero else { nashiUnimplemented(member) }
                 let ascender = tableValue(font.face.typographicAscender, member)
                 rect = CGRect(x: ascender - rect.maxY, y: rect.minX - half, width: rect.height, height: rect.width)
+            } else if vertical, tableValue(font.face.hasOutlineRecord(glyph), member) {
+                // A glyph without a record has the zero rectangle; where a composite without an outline lies is not established.
+                nashiUnimplemented(member)
             }
             rect = scaled(rect, by: font.scale)
         }

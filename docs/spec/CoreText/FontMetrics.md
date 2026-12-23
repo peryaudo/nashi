@@ -179,7 +179,8 @@ The target takes the choice that assumes least, or reaches `nashiUnimplemented`,
   Liberation Sans record x = 102 font units and y = minus half the advance in both faces. No rule here gives the 102
   from the file: both faces' `OS/2` strikeout size is 102 and a twentieth of their em is 102.4, and no test face has
   such a glyph with another strikeout size or em, which is what would settle it.
-- Vertical rectangle of an empty glyph of a face without `glyf` outlines: `nashiUnimplemented`.
+- Vertical rectangles of a face without `glyf` outlines (CFF): a glyph with an outline is placed as in a `glyf` face,
+  an empty glyph is `nashiUnimplemented`. A CFF test font would settle both.
 - A face with vertical metrics whose `vmtx` advance or vertical origin differs from its typographic height and
   ascender (BIZ UDGothic has them equal for the recorded glyphs): the target takes `vmtx` for the advance and the
   typographic ascender for the rectangle.
