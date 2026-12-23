@@ -1,0 +1,18 @@
+{
+  "probe": "UIKit/FeedbackGenerators/base_init_prepare_returns",
+  "records": [
+    {
+      "key": "view_is_nil",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "prepare_returned",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "eb2a36a162dd07b0368c7d88172457604f249b4a5ee279d45127907f75c21006"
+}

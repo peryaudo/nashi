@@ -1,0 +1,23 @@
+{
+  "probe": "UIKit/FeedbackGenerators/selection_bound_to_nested_child_reads_same_child",
+  "records": [
+    {
+      "key": "is_inner",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "still_inner",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "after_removal",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "4cd5fc5bdfbddaab50cf1d281d61931844d015aa35668df17fd3ba2eca522041"
+}

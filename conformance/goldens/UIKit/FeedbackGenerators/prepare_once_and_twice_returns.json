@@ -1,0 +1,38 @@
+{
+  "probe": "UIKit/FeedbackGenerators/prepare_once_and_twice_returns",
+  "records": [
+    {
+      "key": "impact_once",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "impact_twice",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "notification_once",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "notification_twice",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "selection_once",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "selection_twice",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "581e82d6496f0ffbeff060d2423f57eba894a5704f7beb0e6ef4d4aab2e9ae51"
+}

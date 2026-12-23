@@ -1,0 +1,23 @@
+{
+  "probe": "UIKit/FeedbackGenerators/remote_points_are_accepted_by_reports",
+  "records": [
+    {
+      "key": "impact",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "notification",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "selection",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "52a7830a0e5e967d908e47ae835e53dffe181d4e08269ebbf03cd8024329649d"
+}

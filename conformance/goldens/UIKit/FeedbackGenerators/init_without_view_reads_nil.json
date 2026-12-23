@@ -1,0 +1,48 @@
+{
+  "probe": "UIKit/FeedbackGenerators/init_without_view_reads_nil",
+  "records": [
+    {
+      "key": "impact",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "notification",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "selection",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "style_light",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "style_medium",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "style_heavy",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "style_soft",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "style_rigid",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "333028683bd7f7b00bbbd3d35e2f33bac071357000e55858bbf01618f30124aa"
+}

@@ -1,0 +1,23 @@
+{
+  "probe": "UIKit/FeedbackGenerators/init_view_in_window_reads_that_view",
+  "records": [
+    {
+      "key": "impact",
+      "kind": "value",
+      "value": "first"
+    },
+    {
+      "key": "notification",
+      "kind": "value",
+      "value": "first"
+    },
+    {
+      "key": "selection",
+      "kind": "value",
+      "value": "first"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "5110c6489b6a39ebef0979a7e6a2b48139e92b804b6f16cf1de423af449e2568"
+}

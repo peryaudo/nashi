@@ -1,0 +1,26 @@
+{
+  "probe": "UIKit/FeedbackGenerators/child_and_layer_survive_reporting_from_parent",
+  "records": [
+    {
+      "key": "subviews",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "sublayers",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "colors",
+      "kind": "sample",
+      "value": [
+        [0.0, 0.0, 0.0, 1.0],
+        [1.0, 1.0, 0.0, 1.0]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "dc7a4a450d92f8e25c7f143e36c184e9710281b9f3cddf4827ca3dac065bc89f"
+}

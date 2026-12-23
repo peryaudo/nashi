@@ -1,0 +1,33 @@
+{
+  "probe": "UIKit/FeedbackGenerators/unusual_strength_amounts_are_tolerated",
+  "records": [
+    {
+      "key": "negative_zero",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "quarter",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "hundred",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "huge",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "negative_infinity",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "166e6eeb67250dc13f5de1ed41949d2adcdac2720ac760494ac3e5fd26afc1e8"
+}

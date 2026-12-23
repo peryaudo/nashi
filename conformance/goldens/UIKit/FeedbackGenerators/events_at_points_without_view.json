@@ -1,0 +1,28 @@
+{
+  "probe": "UIKit/FeedbackGenerators/events_at_points_without_view",
+  "records": [
+    {
+      "key": "impact",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "notification",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "selection",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "views_nil",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "4b08eda1a04cbe5a264e2482bdb78ef0c6bc1f5c6fcac751a85acb2fed73e5dd"
+}

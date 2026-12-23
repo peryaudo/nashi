@@ -1,0 +1,23 @@
+{
+  "probe": "UIKit/FeedbackGenerators/repeated_hand_movement_calls_keep_binding",
+  "records": [
+    {
+      "key": "bound_home",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "bound_away",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "loose_nil",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f2ca9fb54b8753c4cd123d257b82dc73659feb6b8c56b96ac13c3ba34666a8b7"
+}

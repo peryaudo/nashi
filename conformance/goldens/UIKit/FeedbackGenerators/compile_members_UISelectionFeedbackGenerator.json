@@ -1,0 +1,13 @@
+{
+  "probe": "UIKit/FeedbackGenerators/compile_members_UISelectionFeedbackGenerator",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ee4f9c1273a94bb618e1c48d04f948dc26433aa0107a9e9510ef0e11ef200542"
+}

@@ -1,0 +1,23 @@
+{
+  "probe": "UIKit/FeedbackGenerators/view_released_reads_nil",
+  "records": [
+    {
+      "key": "view_init",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "style_view_init",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "selection",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c38671a3b15407298b35c8300d7b4bebbb4107bf663ea1cb8f87cd8dd74c12c6"
+}

@@ -1,0 +1,23 @@
+{
+  "probe": "UIKit/FeedbackGenerators/intensity_within_range_returns",
+  "records": [
+    {
+      "key": "zero",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "half",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "one",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b1d5a923fe510196e8f9736907f8a342ac4f952dd1188251b9b775dec3a53a9d"
+}

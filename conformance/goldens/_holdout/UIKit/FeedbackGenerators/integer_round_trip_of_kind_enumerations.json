@@ -1,0 +1,63 @@
+{
+  "probe": "UIKit/FeedbackGenerators/integer_round_trip_of_kind_enumerations",
+  "records": [
+    {
+      "key": "style_-1000",
+      "kind": "value",
+      "value": "-1000"
+    },
+    {
+      "key": "kind_-1000",
+      "kind": "value",
+      "value": "-1000"
+    },
+    {
+      "key": "style_7",
+      "kind": "value",
+      "value": "7"
+    },
+    {
+      "key": "kind_7",
+      "kind": "value",
+      "value": "7"
+    },
+    {
+      "key": "style_11",
+      "kind": "value",
+      "value": "11"
+    },
+    {
+      "key": "kind_11",
+      "kind": "value",
+      "value": "11"
+    },
+    {
+      "key": "style_1048576",
+      "kind": "value",
+      "value": "1048576"
+    },
+    {
+      "key": "kind_1048576",
+      "kind": "value",
+      "value": "1048576"
+    },
+    {
+      "key": "rigid_back",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "warning_back",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "style_hashes_distinct",
+      "kind": "value",
+      "value": 5
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d937fc128ffa22060d0ea701a4bd9eda667811a056466e8196daa4a9f83fa85d"
+}

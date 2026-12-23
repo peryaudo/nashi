@@ -1,0 +1,58 @@
+{
+  "probe": "UIKit/FeedbackGenerators/init_style_view_reads_that_view",
+  "records": [
+    {
+      "key": "attached_light",
+      "kind": "value",
+      "value": "first"
+    },
+    {
+      "key": "detached_light",
+      "kind": "value",
+      "value": "first"
+    },
+    {
+      "key": "attached_medium",
+      "kind": "value",
+      "value": "first"
+    },
+    {
+      "key": "detached_medium",
+      "kind": "value",
+      "value": "first"
+    },
+    {
+      "key": "attached_heavy",
+      "kind": "value",
+      "value": "first"
+    },
+    {
+      "key": "detached_heavy",
+      "kind": "value",
+      "value": "first"
+    },
+    {
+      "key": "attached_soft",
+      "kind": "value",
+      "value": "first"
+    },
+    {
+      "key": "detached_soft",
+      "kind": "value",
+      "value": "first"
+    },
+    {
+      "key": "attached_rigid",
+      "kind": "value",
+      "value": "first"
+    },
+    {
+      "key": "detached_rigid",
+      "kind": "value",
+      "value": "first"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "88e6cd2ed13756faaff36504ed64e94003c6ae963865ecf317d2fe67ddefd3e2"
+}

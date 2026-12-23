@@ -1,0 +1,13 @@
+{
+  "probe": "UIKit/FeedbackGenerators/compile_members_UIImpactFeedbackGenerator",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f07bd222631ad6c3521d544181c09eafa2ca4848292fcf8d005061023f4c5018"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "UIKit/FeedbackGenerators/compile_conformances_UINotificationFeedbackGenerator",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f008a78b2bf297fb7f209f0301cdc3f8bb8dfe7ec4de225c38aacff86f338f64"
+}

@@ -1,0 +1,18 @@
+{
+  "probe": "UIKit/FeedbackGenerators/notification_and_styled_owners_forget_departed_view",
+  "records": [
+    {
+      "key": "notification_nil",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "impact_nil",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b8afb1a652fd58ac536c4607efdb562c473c14a944e623d9efb82728607aafa4"
+}

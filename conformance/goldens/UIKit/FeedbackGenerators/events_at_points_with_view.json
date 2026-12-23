@@ -1,0 +1,43 @@
+{
+  "probe": "UIKit/FeedbackGenerators/events_at_points_with_view",
+  "records": [
+    {
+      "key": "impact_inside",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "notification_inside",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "selection_inside",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "impact_outside",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "notification_outside",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "selection_outside",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "view_kept",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8bee7bcc333824e57388b2813707a288f4598a11c4565965bc1cb6ec61cbe03e"
+}

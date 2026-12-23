@@ -1,0 +1,23 @@
+{
+  "probe": "UIKit/FeedbackGenerators/prepare_after_event_returns",
+  "records": [
+    {
+      "key": "impact",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "notification",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "selection",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2433d7082e95dc32ba2814391dadb9ac5ea91855beb89d9916fe5c03cb84ba7a"
+}

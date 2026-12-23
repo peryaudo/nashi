@@ -1,0 +1,93 @@
+{
+  "probe": "UIKit/FeedbackGenerators/feedback_style_raw_values",
+  "records": [
+    {
+      "key": "raw_light",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "raw_medium",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "raw_heavy",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "raw_soft",
+      "kind": "value",
+      "value": 3
+    },
+    {
+      "key": "raw_rigid",
+      "kind": "value",
+      "value": 4
+    },
+    {
+      "key": "init_-9223372036854775808",
+      "kind": "value",
+      "value": ["unlisted", "-9223372036854775808"]
+    },
+    {
+      "key": "init_-2",
+      "kind": "value",
+      "value": ["unlisted", "-2"]
+    },
+    {
+      "key": "init_-1",
+      "kind": "value",
+      "value": ["unlisted", "-1"]
+    },
+    {
+      "key": "init_0",
+      "kind": "value",
+      "value": ["light", "0"]
+    },
+    {
+      "key": "init_1",
+      "kind": "value",
+      "value": ["medium", "1"]
+    },
+    {
+      "key": "init_2",
+      "kind": "value",
+      "value": ["heavy", "2"]
+    },
+    {
+      "key": "init_3",
+      "kind": "value",
+      "value": ["soft", "3"]
+    },
+    {
+      "key": "init_4",
+      "kind": "value",
+      "value": ["rigid", "4"]
+    },
+    {
+      "key": "init_5",
+      "kind": "value",
+      "value": ["unlisted", "5"]
+    },
+    {
+      "key": "init_6",
+      "kind": "value",
+      "value": ["unlisted", "6"]
+    },
+    {
+      "key": "init_100",
+      "kind": "value",
+      "value": ["unlisted", "100"]
+    },
+    {
+      "key": "init_9223372036854775807",
+      "kind": "value",
+      "value": ["unlisted", "9223372036854775807"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b4ec2b65d89ae28729170c62e7d24d06f98ed686b873f723d24d9bc99499638f"
+}

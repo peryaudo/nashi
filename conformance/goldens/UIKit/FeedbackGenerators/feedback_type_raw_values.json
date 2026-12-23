@@ -1,0 +1,73 @@
+{
+  "probe": "UIKit/FeedbackGenerators/feedback_type_raw_values",
+  "records": [
+    {
+      "key": "raw_success",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "raw_warning",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "raw_error",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "init_-9223372036854775808",
+      "kind": "value",
+      "value": ["unlisted", "-9223372036854775808"]
+    },
+    {
+      "key": "init_-2",
+      "kind": "value",
+      "value": ["unlisted", "-2"]
+    },
+    {
+      "key": "init_-1",
+      "kind": "value",
+      "value": ["unlisted", "-1"]
+    },
+    {
+      "key": "init_0",
+      "kind": "value",
+      "value": ["success", "0"]
+    },
+    {
+      "key": "init_1",
+      "kind": "value",
+      "value": ["warning", "1"]
+    },
+    {
+      "key": "init_2",
+      "kind": "value",
+      "value": ["error", "2"]
+    },
+    {
+      "key": "init_3",
+      "kind": "value",
+      "value": ["unlisted", "3"]
+    },
+    {
+      "key": "init_4",
+      "kind": "value",
+      "value": ["unlisted", "4"]
+    },
+    {
+      "key": "init_100",
+      "kind": "value",
+      "value": ["unlisted", "100"]
+    },
+    {
+      "key": "init_9223372036854775807",
+      "kind": "value",
+      "value": ["unlisted", "9223372036854775807"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ce67102996afec10bde3c11f86d06563c7bd268615e493a528bc72e4562ca3ff"
+}

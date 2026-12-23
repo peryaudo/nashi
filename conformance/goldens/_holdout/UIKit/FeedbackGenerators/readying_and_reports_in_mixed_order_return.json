@@ -1,0 +1,18 @@
+{
+  "probe": "UIKit/FeedbackGenerators/readying_and_reports_in_mixed_order_return",
+  "records": [
+    {
+      "key": "notification",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "selection",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d3369268d3e82bc0e47d176c83ba1047f275ae958720d63d5f8fa8046082eb04"
+}

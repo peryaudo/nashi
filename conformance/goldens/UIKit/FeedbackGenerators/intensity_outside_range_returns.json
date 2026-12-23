@@ -1,0 +1,28 @@
+{
+  "probe": "UIKit/FeedbackGenerators/intensity_outside_range_returns",
+  "records": [
+    {
+      "key": "minus_one",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "two",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "minus_one_at",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "two_at",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b981019a4f0b666f9c7df2f53b1506c5d5ab4a390667e954565a36514d2439c8"
+}

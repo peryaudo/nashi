@@ -1,0 +1,28 @@
+{
+  "probe": "UIKit/FeedbackGenerators/move_calls_on_generator_without_view",
+  "records": [
+    {
+      "key": "after_will_view",
+      "kind": "value",
+      "value": "nil"
+    },
+    {
+      "key": "after_did_view",
+      "kind": "value",
+      "value": "first"
+    },
+    {
+      "key": "after_will_nil",
+      "kind": "value",
+      "value": "first"
+    },
+    {
+      "key": "after_did_nil",
+      "kind": "value",
+      "value": "nil"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "98736bec844d964bc770de7ca869b96eef32d64b8825e8043b8143a9a5a14fda"
+}

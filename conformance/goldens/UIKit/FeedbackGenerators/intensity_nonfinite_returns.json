@@ -1,0 +1,23 @@
+{
+  "probe": "UIKit/FeedbackGenerators/intensity_nonfinite_returns",
+  "records": [
+    {
+      "key": "infinity",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "nan",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "nan_at",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e8cf5f0daa395401954b201d8fb33805dd3cd7f83be800c9196373f6370b3f1d"
+}
