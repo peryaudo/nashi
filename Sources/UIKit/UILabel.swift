@@ -11,6 +11,23 @@ import QuartzCore
 @_silgen_name("_NashiFillGlyphOutlines")
 internal func nashiFillGlyphOutlines(_ context: CGContext, _ commands: [(UInt8, [CGPoint])])
 
+// The line's glyphs from the context's origin on the baseline, y up, in the current fill color.
+@MainActor
+internal func nashiFillText(_ line: String, font: UIFont, in context: CGContext, member: String) {
+    // Text with a character no face has draws the font's own glyphs, missing ones included.
+    let runs = font.runs(line) ?? [(font.face, line)]
+    for run in runs {
+        let ratio = font.pointSize / CGFloat(run.face.units)
+        context.saveGState()
+        context.scaleBy(x: ratio, y: ratio)
+        nashiFillGlyphOutlines(context, run.face.outlines(run.text))
+        context.restoreGState()
+        if runs.count > 1 {
+            context.translateBy(x: run.face.measure(run.text, member: member).0 * ratio, y: 0)
+        }
+    }
+}
+
 /// Text and font storage, with single-line drawing for labels configured by their owner.
 @MainActor
 @objc(UILabel)
@@ -76,17 +93,7 @@ open class UILabel: UIView {
         context.setFillColor(drawingColor.resolvedColor(with: styleTraits).cgColor)
         context.translateBy(x: 0, y: (bounds.height - font.ascender - font.descender) / 2)
         // A label with a character no face has draws the font's own glyphs, missing ones included.
-        let runs = font.runs(line) ?? [(font.face, line)]
-        for run in runs {
-            let ratio = font.pointSize / CGFloat(run.face.units)
-            context.saveGState()
-            context.scaleBy(x: ratio, y: ratio)
-            nashiFillGlyphOutlines(context, run.face.outlines(run.text))
-            context.restoreGState()
-            if runs.count > 1 {
-                context.translateBy(x: run.face.measure(run.text, member: "UILabel text drawing").0 * ratio, y: 0)
-            }
-        }
+        nashiFillText(line, font: font, in: context, member: "UILabel text drawing")
         layer.contentsScale = scale
         layer.contents = context.makeImage()
     }

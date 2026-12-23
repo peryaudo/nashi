@@ -502,6 +502,147 @@ final class UIKitImportTests: XCTestCase {
         XCTAssertTrue(ran.silentSuccess, ran.everything)
     }
 
+    func testTextFieldDrawsItsContentBorderAndInsertionPoint() throws {
+        let build = try ModuleBuild.made()
+        let source = """
+            import UIKit
+            struct Ink { var xs: [Int] = [], ys: [Int] = [] }
+            // The pixels of a 100 by 40 field, row 0 at the top, that the test accepts.
+            @MainActor func ink(_ field: UITextField, _ wanted: (Int, Int, Int, Int) -> Bool) -> Ink {
+                field.layoutIfNeeded()
+                let context = CGContext(data: nil, width: 100, height: 40, bitsPerComponent: 8, bytesPerRow: 400,
+                                        space: CGColorSpaceCreateDeviceRGB(),
+                                        bitmapInfo: CGImageAlphaInfo.premultipliedLast.rawValue)!
+                context.translateBy(x: 0, y: 40)
+                context.scaleBy(x: 1, y: -1)
+                field.layer.render(in: context)
+                let bytes = context.data!.assumingMemoryBound(to: UInt8.self)
+                var found = Ink()
+                for y in 0..<40 {
+                    for x in 0..<100 {
+                        let at = y * 400 + x * 4
+                        if wanted(Int(bytes[at]), Int(bytes[at + 1]), Int(bytes[at + 2]), Int(bytes[at + 3])) {
+                            found.xs.append(x)
+                            found.ys.append(y)
+                        }
+                    }
+                }
+                return found
+            }
+            func red(_ r: Int, _ g: Int, _ b: Int, _ a: Int) -> Bool { r > 100 && g < 40 && b < 40 }
+            func green(_ r: Int, _ g: Int, _ b: Int, _ a: Int) -> Bool { g > 200 && r < 40 && b < 40 }
+            func painted(_ r: Int, _ g: Int, _ b: Int, _ a: Int) -> Bool { a > 0 }
+            func height(_ ink: Ink) -> Int { ink.ys.max()! - ink.ys.min()! + 1 }
+            final class RightHalf: UITextField {
+                override func textRect(forBounds bounds: CGRect) -> CGRect {
+                    CGRect(x: bounds.midX, y: bounds.minY, width: bounds.width / 2, height: bounds.height)
+                }
+            }
+            @MainActor func check() {
+                let frame = CGRect(x: 0, y: 0, width: 100, height: 40)
+                let field = UITextField(frame: frame)
+                precondition(ink(field, painted).xs.isEmpty)
+                precondition((field.layer.sublayers ?? []).isEmpty)
+
+                field.textColor = .red
+                field.text = "HH"
+                let left = ink(field, red)
+                precondition(!left.xs.isEmpty && left.xs.max()! < 40, "left \\(left.xs.max() ?? -1)")
+                precondition(left.ys.min()! >= 8 && left.ys.max()! <= 31)
+                field.textAlignment = .right
+                let right = ink(field, red)
+                precondition(!right.xs.isEmpty && right.xs.min()! > 60)
+                field.textAlignment = .center
+                let center = ink(field, red)
+                precondition(center.xs.min()! > left.xs.max()! - 10 && center.xs.max()! < right.xs.min()! + 10)
+                field.textAlignment = .left
+                field.font = UIFont.systemFont(ofSize: 30)
+                precondition(height(ink(field, red)) > height(left) + 5)
+                field.font = nil
+                precondition(height(ink(field, red)) == height(left))
+                field.isSecureTextEntry = true
+                let dots = ink(field, red)
+                precondition(!dots.xs.isEmpty && height(dots) < height(left) / 2 + 1, "dots \\(height(dots))")
+                field.isSecureTextEntry = false
+
+                field.text = ""
+                field.placeholder = "HH"
+                let prompt = ink(field, painted)
+                precondition(!prompt.xs.isEmpty && ink(field, red).xs.isEmpty)
+                field.text = "H"
+                precondition(ink(field, red).xs.count > 0 && ink(field, painted).xs.max()! < prompt.xs.max()!)
+                field.placeholder = nil
+
+                // A text longer than the field stays inside it.
+                field.text = String(repeating: "H", count: 40)
+                precondition(ink(field, red).xs.max()! >= 85)
+
+                let narrowed = RightHalf(frame: frame)
+                narrowed.textColor = .red
+                narrowed.text = "HH"
+                precondition(ink(narrowed, red).xs.min()! >= 50)
+
+                let rounded = UITextField(frame: frame)
+                rounded.borderStyle = .roundedRect
+                let shape = ink(rounded, painted)
+                precondition(!zip(shape.xs, shape.ys).contains { $0 == (0, 0) }, "square corner")
+                precondition(!ink(rounded, { r, g, b, a in a == 255 && r == 255 && g == 255 && b == 255 }).xs.isEmpty)
+                let edge = ink(rounded, { r, g, b, a in a == 255 && r > 190 && r < 230 })
+                precondition(zip(edge.xs, edge.ys).contains { $0 == (50, 0) })
+                for style in [UITextField.BorderStyle.line, .bezel] {
+                    rounded.borderStyle = style
+                    let framed = ink(rounded, painted)
+                    precondition(zip(framed.xs, framed.ys).contains { $0 == (0, 0) })
+                    precondition(!zip(framed.xs, framed.ys).contains { $0 == (50, 20) })
+                }
+                rounded.borderStyle = .none
+                precondition(ink(rounded, painted).xs.isEmpty)
+
+                let window = UIWindow(frame: frame)
+                let focused = UITextField(frame: frame)
+                focused.tintColor = .green
+                focused.textColor = .red
+                window.addSubview(focused)
+                window.makeKeyAndVisible()
+                precondition(ink(focused, green).xs.isEmpty)
+                precondition(focused.becomeFirstResponder())
+                let start = ink(focused, green)
+                precondition(!start.xs.isEmpty && start.xs.max()! <= 2 && height(start) >= 14)
+                focused.insertText("HH")
+                let after = ink(focused, green)
+                precondition(!after.xs.isEmpty && after.xs.min()! >= ink(focused, red).xs.max()!)
+                focused.deleteBackward()
+                precondition(ink(focused, green).xs.min()! < after.xs.min()!)
+                focused.tintColor = .red
+                precondition(ink(focused, green).xs.isEmpty)
+                focused.tintColor = .green
+                focused.text = String(repeating: "H", count: 40)
+                precondition(!ink(focused, green).xs.isEmpty)
+
+                // Subview indices pass over what the field draws.
+                let first = UIView(), second = UIView(), third = UIView()
+                focused.addSubview(first)
+                focused.insertSubview(second, at: 1)
+                focused.insertSubview(third, at: 0)
+                precondition(focused.subviews == [third, first, second])
+                focused.exchangeSubview(at: 0, withSubviewAt: 2)
+                precondition(focused.subviews == [second, first, third])
+
+                precondition(focused.resignFirstResponder())
+                precondition(ink(focused, green).xs.isEmpty)
+            }
+            MainActor.assumeIsolated { check() }
+            """
+        let compiled = try build.compile(source, name: "text-field-drawing", with: build.flags)
+        XCTAssertTrue(compiled.ended.silentSuccess, compiled.ended.everything)
+        let fonts = repository.appendingPathComponent("ThirdParty/liberation-fonts")
+        let ran = try execute(["/usr/bin/env",
+                               "NASHI_SYSTEM_FONT_REGULAR=\(fonts.appendingPathComponent("LiberationSans-Regular.ttf").path)",
+                               "NASHI_SYSTEM_FONT_BOLD=\(fonts.appendingPathComponent("LiberationSans-Bold.ttf").path)",
+                               compiled.program.path])
+        XCTAssertTrue(ran.silentSuccess, ran.everything)
+    }
+
     func testFontMetricsNonFiniteInputsAndTheTrapOnScalingAgain() throws {
         let build = try ModuleBuild.made()
         let source = """

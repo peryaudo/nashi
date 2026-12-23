@@ -40,6 +40,7 @@ open class UIResponder: NSObject {
     internal var focusEligibility: Bool { /* TextInput R1. */ false }
     open var canBecomeFirstResponder: Bool { focusEligibility }
     internal var focusResignationEligibility: Bool { true }
+    internal func focusDidChange() {}
     open var canResignFirstResponder: Bool { focusResignationEligibility }
     open var isFirstResponder: Bool { focusOwner?.focusedResponder === self }
     // TextInput R4: custom key-input views participate in window-wide eligibility reads.
@@ -387,7 +388,9 @@ open class UIView: UIResponder, @preconcurrency NSCoding {
         tintColorDidChange()
         for child in subviews where child.ownTintAdjustment == .automatic { child.notifyTintAdjustmentChange() }
     }
+    internal func tintDidChange() {}
     private func notifyTintChange() {
+        tintDidChange()
         tintColorDidChange()
         for child in subviews where child.ownTint == nil { child.notifyTintChange() }
     }
@@ -605,9 +608,17 @@ open class UIView: UIResponder, @preconcurrency NSCoding {
         }
     }
     open func addSubview(_ view: UIView) { attach(view) { $0.count } }
+    // A sublayer that a framework class draws into: subview indices pass over it.
+    internal var privateSublayer: CALayer? { nil }
+    private func sublayerIndices(_ layers: [CALayer]) -> [Int] {
+        layers.indices.filter { layers[$0] !== privateSublayer }
+    }
     open func insertSubview(_ view: UIView, at index: Int) {
         guard index >= 0 else { return }
-        attach(view) { min(index, $0.count) }
+        attach(view) { layers in
+            let indices = self.sublayerIndices(layers)
+            return index < indices.count ? indices[index] : layers.count
+        }
     }
     private func insert(_ view: UIView, relativeTo sibling: UIView, above: Bool) {
         guard view !== sibling else { return }
@@ -635,8 +646,9 @@ open class UIView: UIResponder, @preconcurrency NSCoding {
     }
     open func exchangeSubview(at index1: Int, withSubviewAt index2: Int) {
         var layers = layer.sublayers ?? []
-        guard layers.indices.contains(index1), layers.indices.contains(index2) else { return }
-        layers.swapAt(index1, index2)
+        let indices = sublayerIndices(layers)
+        guard indices.indices.contains(index1), indices.indices.contains(index2) else { return }
+        layers.swapAt(indices[index1], indices[index2])
         layer.sublayers = layers
         cachedSubviews = nil
         setNeedsLayout()
@@ -1433,7 +1445,15 @@ open class UIWindow: UIView {
         }
         return false
     }
-    internal weak var focusedResponder: UIResponder? { didSet { Self.updateKeyboard() } }
+    internal weak var focusedResponder: UIResponder? {
+        didSet {
+            if oldValue !== focusedResponder {
+                oldValue?.focusDidChange()
+                focusedResponder?.focusDidChange()
+            }
+            Self.updateKeyboard()
+        }
+    }
     private var controller: UIViewController?
     private var presentedController: UIViewController?
     private var presentationContainer: UIView?

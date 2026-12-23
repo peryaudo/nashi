@@ -10,8 +10,8 @@ What the area leaves out. The memo is `docs/spec/UIKit/TextInput.md`.
   `UITextField.textDidBeginEditingNotification` and its siblings. The delegate's should-begin and should-end decisions
   are consulted for acquisition and resignation respectively.
 - Focus by tapping a field (memo D12, U12): the target delivers no touch to a field's control tracking.
-- `attributedText`, `placeholder`, `font`, `textColor`, `textAlignment`, `clearButtonMode`, `clearsOnBeginEditing` and the
-  overlay views are not declared.
+- `attributedText`, `attributedPlaceholder`, `clearButtonMode`, `clearsOnBeginEditing` and the overlay views are not
+  declared.
 
 ## Selection
 
@@ -28,7 +28,15 @@ What the area leaves out. The memo is `docs/spec/UIKit/TextInput.md`.
 
 ## The text field's drawing
 
-- A `UITextField` draws nothing of its text, border, placeholder or cursor; snapshots of a field are not compared.
+- `textRect(forBounds:)` and `placeholderRect(forBounds:)` are unimplemented for `line`, `bezel` and `roundedRect`, so a
+  field with a border traps when it draws a text, a placeholder or the insertion point. Without a border they are the
+  bounds, which is not verified against the oracle.
+- `editingRect(forBounds:)`, `drawText(in:)`, `drawPlaceholder(in:)` and `borderRect(forBounds:)` are not declared; the
+  text stays in `textRect(forBounds:)` while the field is edited.
+- A long text is clipped without an ellipsis; `natural` alignment does not follow a right-to-left text or layout.
+- A disabled field looks like an enabled one. The insertion point does not blink, and there is no selection.
+- The borders, the insertion point and the vertical place of the line are our own look (ADR-0301).
+- The field of SwiftUI's search bar draws nothing itself; SwiftUI shows its text.
 
 ## `UITextView`
 

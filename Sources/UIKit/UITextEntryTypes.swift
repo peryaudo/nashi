@@ -3,6 +3,7 @@
 // Their behavior belongs to UIKit/TextInput. What is left out is in docs/known-gaps/UIKit/KeyboardNotifications.md.
 import Foundation
 import CoreGraphics
+import QuartzCore
 internal import NashiRuntime
 
 @objc
@@ -145,7 +146,48 @@ open class UITextField: UIControl, UIKeyInput {
         public var rawValue: Int { nashiUnimplemented("UITextField.DidEndEditingReason.rawValue") }
     }
 
-    open var placeholder: String?
+    @objc(UITextFieldBorderStyle)
+    @frozen public enum BorderStyle: Int, Sendable, BitwiseCopyable {
+        case none, line, bezel, roundedRect
+
+        public init?(rawValue: Int) { nashiUnimplemented("UITextField.BorderStyle.init(rawValue:)") }
+        public var rawValue: Int { nashiUnimplemented("UITextField.BorderStyle.rawValue") }
+    }
+
+    open var placeholder: String? { didSet { setNeedsLayout() } }
+    private var storedFont: UIFont?
+    open var font: UIFont? {
+        get { storedFont ?? UIFont.preferredFont(forTextStyle: .body) }
+        set { storedFont = newValue; setNeedsLayout() }
+    }
+    // The documentation names black as the default and refuses nil.
+    private var storedTextColor = UIColor.black
+    open var textColor: UIColor? {
+        get { storedTextColor }
+        set {
+            guard let newValue else { nashiUnimplemented("UITextField.textColor") }
+            storedTextColor = newValue
+            setNeedsLayout()
+        }
+    }
+    open var textAlignment = NSTextAlignment.left { didSet { setNeedsLayout() } }
+    open var borderStyle = BorderStyle.none { didSet { setNeedsLayout() } }
+    open var isSecureTextEntry = false { didSet { setNeedsLayout() } }
+    // How a border narrows these two is not recorded yet.
+    open func textRect(forBounds bounds: CGRect) -> CGRect {
+        guard borderStyle == .none else { nashiUnimplemented("UITextField.textRect(forBounds:)") }
+        return bounds
+    }
+    open func placeholderRect(forBounds bounds: CGRect) -> CGRect {
+        guard borderStyle == .none else { nashiUnimplemented("UITextField.placeholderRect(forBounds:)") }
+        return bounds
+    }
+
+    // The sublayer that holds what the field draws, above a subclass's draw(_:) and below its subviews.
+    private var contentLayer: CALayer?
+    internal override var privateSublayer: CALayer? { contentLayer }
+    // Set for a field whose owner shows the text and the insertion point itself.
+    internal var isContentHosted = false { didSet { setNeedsLayout() } }
     open weak var delegate: (any UITextFieldDelegate)?
     private var storedText = ""
     private var cursor = 0
@@ -163,6 +205,7 @@ open class UITextField: UIControl, UIKeyInput {
         set {
             storedText = singleLine(newValue ?? "")
             cursor = isFirstResponder ? storedText.count : 0
+            setNeedsLayout()
         }
     }
     internal override var focusEligibility: Bool {
@@ -186,12 +229,38 @@ open class UITextField: UIControl, UIKeyInput {
         let prefix = String(storedText[..<index]) + insertion
         storedText = prefix + storedText[index...]
         cursor = min(prefix.count, storedText.count)
+        setNeedsLayout()
     }
     open func deleteBackward() {
         guard cursor > 0 else { return }
         let index = storedText.index(storedText.startIndex, offsetBy: cursor)
         storedText.remove(at: storedText.index(before: index))
         cursor = min(cursor - 1, storedText.count)
+        setNeedsLayout()
+    }
+
+    internal override func focusDidChange() { setNeedsLayout() }
+    internal override func tintDidChange() { setNeedsLayout() }
+    internal override func userInterfaceStyleDidChange() {
+        super.userInterfaceStyleDidChange()
+        setNeedsLayout()
+    }
+    internal override func layoutBackingContents() {
+        // Every app callback runs before the layers change.
+        let image = isContentHosted ? nil : contentImage(cursor: isFirstResponder ? cursor : nil)
+        guard let image else {
+            contentLayer?.removeFromSuperlayer()
+            contentLayer = nil
+            return
+        }
+        let target = contentLayer ?? CALayer()
+        if contentLayer == nil {
+            contentLayer = target
+            layer.insertSublayer(target, at: 0)
+        }
+        target.frame = bounds
+        target.contentsScale = image.scale
+        target.contents = image.image
     }
 }
 

@@ -4210,6 +4210,7 @@ private struct NavigationScreenIdentity: Hashable {
 
     override init(frame: CGRect) {
         super.init(frame: frame)
+        nashiSetFieldContentHosted(field)
         addSubview(field)
         field.addSubview(icon)
         field.addSubview(label)
@@ -4352,6 +4353,10 @@ private func nashiMakeNavigationLabel(_ frame: CGRect) -> UILabel
 @_silgen_name("_NashiMakeSearchLabel")
 @MainActor
 private func nashiMakeSearchLabel(_ frame: CGRect) -> UILabel
+
+@_silgen_name("_NashiSetFieldContentHosted")
+@MainActor
+private func nashiSetFieldContentHosted(_ field: UITextField)
 
 @_silgen_name("_NashiSetSearchLabelShowsQuery")
 @MainActor

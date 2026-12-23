@@ -236,6 +236,20 @@ public final class FontFace: @unchecked Sendable {
         return outline.commands
     }
 
+    /// The advance of what `outlines` draws of `text`, missing glyphs included, in font units.
+    public func drawnAdvance(_ text: String) -> CGFloat {
+        guard let length = Int32(exactly: text.utf8.count) else { nashiUnimplemented("Text glyph outlines") }
+        let buffer = hb_buffer_create()!
+        defer { hb_buffer_destroy(buffer) }
+        hb_buffer_add_utf8(buffer, text, length, 0, length)
+        hb_buffer_guess_segment_properties(buffer)
+        hb_buffer_set_flags(buffer, HB_BUFFER_FLAG_REMOVE_DEFAULT_IGNORABLES)
+        hb_shape(font, buffer, nil, 0)
+        var count: UInt32 = 0
+        guard let positions = hb_buffer_get_glyph_positions(buffer, &count) else { return 0 }
+        return (0..<Int(count)).reduce(0) { $0 + CGFloat(positions[$1].x_advance) }
+    }
+
     /// The glyphs of `text`, shaped together with `following` so that the last glyph keeps its
     /// kerning with what comes after it.
     public func shape(_ text: String, following: String = "", member: String) -> [ShapedGlyph] {

@@ -60,6 +60,31 @@ property ([isEnabled](https://developer.apple.com/documentation/uikit/uicontrol/
 page gives (iOS 2.0, iPadOS 2.0, Mac Catalyst 13.1, visionOS 1.0). The member compile probe checks both accessors on `UIControl` itself.
 `control_enabled_default` records true on a fresh `UIControl(frame:)`. `control_enabled_assignment` records false after assigning false and true after assigning true. `compile_UIControl_isEnabled` records successful compilation.
 
+## Drawing
+
+The members the field draws with, and where the documentation puts its picture (read 2026-12-23; `U` as above).
+
+| Member | Page | Documented |
+|---|---|---|
+| `font: UIFont?` | U/uitextfield/font | The whole text and the placeholder; the body style of the system font by default. |
+| `textColor: UIColor?` | U/uitextfield/textcolor | Black by default; setting `nil` raises. |
+| `textAlignment` | U/uitextfield/textalignment | Text and placeholder; left by default. |
+| `borderStyle: UITextField.BorderStyle` | U/uitextfield/borderstyle-swift.property | `none` by default; the cases are `none`, `line`, `bezel`, `roundedRect` (U/uitextfield/borderstyle-swift.enum). |
+| `textRect(forBounds:)` | U/uitextfield/textrect(forbounds:) | Where the text is drawn: derived from the bounds without the border and the overlay views. A subclass may override it. |
+| `placeholderRect(forBounds:)` | U/uitextfield/placeholderrect(forbounds:) | Where the placeholder is drawn; not called for a `nil` or empty placeholder. |
+| `isSecureTextEntry` | U/uikit/uitextinputtraits/issecuretextentry | `false` by default; a field with `true` obscures what is entered. |
+
+What the target does, none of it observed yet:
+
+- Without a border both rectangles are the bounds. With a border style they are unimplemented until a probe records them.
+- One line in `font`, centered in its rectangle, aligned by `textAlignment` (`natural` and `justified` as left), clipped
+  to the rectangle. An empty field shows the placeholder in `UIColor.placeholderText`, also while it is first responder.
+  Secure text is one bullet for each character.
+- While first responder, a bar two points wide in the tint color stands at the insertion position (R9), and the line
+  shifts left so that it stays inside the rectangle. It does not blink.
+- The borders are a look of our own (ADR-0301).
+- `UIColor.black` is the default `textColor`, and setting `nil` traps. Setting `font` to `nil` restores the default.
+
 ## Documented behavior
 
 - D1 [become]. The call asks to make the receiver its window's first responder and answers whether it now is. The
@@ -320,6 +345,9 @@ The gaps file names O1 and O2 under "Not verified against the oracle".
   `harness/tests/minimal_scenario.py`, see the TouchEvents memo): log each `insertText(_:)` argument per typed key.
 - `attributedText` after `text` is set (D11), and the field's display of the text.
 - `inputView`, `inputAccessoryView`, `reloadInputViews()`, and the keyboard showing on acquisition (D1, D2).
+- Drawing: `textRect(forBounds:)` and `placeholderRect(forBounds:)` of a fresh field for each border style at several
+  bounds sizes; the default `textColor`, `font`, `textAlignment`, `borderStyle` and `isSecureTextEntry`; the darkest
+  point of a placeholder in the light and dark style; `textColor` and `font` after `nil`.
 
 ## Probe coverage
 
