@@ -64,15 +64,15 @@ struct ImagePixels {
     private let table: [UInt8]?
     private let decode: [(Double, Double)]?
     private let halfFloat: Bool
-    private let fromP3: Bool
-    private let toP3: Bool
-    // A half-float or Display P3 source can hold colors outside sRGB.
-    var hasWideRange: Bool { halfFloat || fromP3 }
+    private let colorimetry: Colorimetry
+    private let target: Colorimetry
+    // A half-float source, or one with wider primaries, can hold colors outside sRGB.
+    var hasWideRange: Bool { halfFloat || [.displayP3, .itur2020].contains(colorimetry.primaries) }
 
     // nil for a layout, color space or decode array that is not implemented.
-    init?(_ image: CGImage, paint: SIMD4<Double>, toP3: Bool) {
+    // Without a target the samples stay in the image's own space.
+    init?(_ image: CGImage, paint: SIMD4<Double>, target: Colorimetry? = nil) {
         self.image = image
-        self.toP3 = toP3
         halfFloat = image.bitmapInfo.contains(.floatComponents) && image.bitsPerComponent == 16
         self.paint = paint
         let cropped = image.croppedBits
@@ -82,11 +82,11 @@ struct ImagePixels {
         bitOffset = cropped?.offset ?? 0
 
         var table: [UInt8]?
-        var fromP3 = false
+        var colorimetry = Colorimetry()
         if let space = image.colorSpace {
             guard let sampleSpace = space.model == .indexed ? space.baseColorSpace : space,
                   sampleSpace == CGColorSpaceCreateDeviceRGB() || sampleSpace.name == CGColorSpace.sRGB ||
-                  sampleSpace.name == CGColorSpace.extendedSRGB || sampleSpace.name == CGColorSpace.displayP3 ||
+                  sampleSpace.name == CGColorSpace.extendedSRGB || sampleSpace.sampleColorimetry != nil ||
                   (space.model != .indexed && (sampleSpace == CGColorSpaceCreateDeviceGray() ||
                    sampleSpace.name == CGColorSpace.genericGrayGamma2_2)) else { return nil }
             if space.model == .indexed {
@@ -95,12 +95,13 @@ struct ImagePixels {
                 table = entries
             }
             colorants = space.model == .rgb ? 3 : 1
-            fromP3 = sampleSpace.name == CGColorSpace.displayP3
+            colorimetry = sampleSpace.sampleColorimetry ?? colorimetry
         } else {
             colorants = 1
         }
         self.table = table
-        self.fromP3 = fromP3
+        self.colorimetry = colorimetry
+        self.target = target ?? colorimetry
 
         let bits = image.bitsPerComponent
         let order = image.bitmapInfo.rawValue & 0x7000
@@ -246,10 +247,10 @@ struct ImagePixels {
             if premultiplied { color *= alpha }
         }
         if !premultiplied { color *= alpha }
-        if halfFloat || fromP3 != toP3 {
+        if halfFloat || colorimetry != target {
             // The premultiplied values convert, then stay within alpha
             // (UIGraphicsImageRenderer memo U33).
-            let converted = CGColor.nashiConvertRGB([color.x, color.y, color.z], fromP3: fromP3, toP3: toP3)
+            let converted = CGColor.convertRGB([color.x, color.y, color.z], from: colorimetry, to: target)
             color = SIMD3(min(alpha, max(0, converted[0])), min(alpha, max(0, converted[1])),
                           min(alpha, max(0, converted[2])))
         }
@@ -318,8 +319,8 @@ extension CGContext {
         guard !(image.isMask && !forLayer && fill.patternSpace != nil),
               drawingPixelBytes == 4 || drawsGray, !forLayer || layerSamples && !drawsGray,
               !drawsGray || plainSource && [8, 16].contains(image.bitsPerComponent),
-              let source = ImagePixels(image, paint: paint,
-                                       toP3: storedColorSpace?.name == CGColorSpace.displayP3),
+              let source = ImagePixels(image, paint: paint, target: Colorimetry(
+                  primaries: storedColorSpace?.name == CGColorSpace.displayP3 ? .displayP3 : .sRGB)),
               // A deferred bitmap would have to take the source's range.
               !(deferred && source.hasWideRange),
               let w = Int32(exactly: pixelWidth), let h = Int32(exactly: pixelHeight),

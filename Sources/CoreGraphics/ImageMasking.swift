@@ -74,7 +74,7 @@ private struct MaskSamples {
         // The samples are read the same in every gray space (U25).
         let readable = image.isMask ? image : image.copy(colorSpace: CGColorSpaceCreateDeviceGray())
         guard !image.bitmapInfo.contains(.floatComponents), let readable,
-              let pixels = ImagePixels(readable, paint: .zero, toP3: false) else { nashiUnimplemented(api) }
+              let pixels = ImagePixels(readable, paint: .zero) else { nashiUnimplemented(api) }
         self.pixels = pixels
     }
 
@@ -103,7 +103,7 @@ extension CGImage {
         guard model == .monochrome && (!float || bitsPerComponent == 32) ||
                   model == .rgb && (float ? bitsPerComponent == 32 : [5, 8].contains(bitsPerComponent)),
               let components = colorSpace?.numberOfComponents, maskingColorComponents.count >= 2 * components,
-              ImagePixels(self, paint: .zero, toP3: false) != nil,
+              ImagePixels(self, paint: .zero) != nil,
               let result = copy() else { nashiUnimplemented(api) }
         result.maskState = .colors(Array(maskingColorComponents.prefix(2 * components)))
         return result
@@ -147,8 +147,7 @@ extension CGImage {
         let gray = sampleSpace.model == .monochrome
         let outputSpace = sampleSpace.name == CGColorSpace.extendedSRGB
             ? CGColorSpace(name: CGColorSpace.sRGB)! : sampleSpace
-        guard let pixels = ImagePixels(self, paint: .zero,
-                                       toP3: sampleSpace.name == CGColorSpace.displayP3) else {
+        guard let pixels = ImagePixels(self, paint: .zero) else {
             nashiUnimplemented(api)
         }
         var outputWidth = width, outputHeight = height
@@ -213,7 +212,7 @@ extension CGImage {
         if maskState != nil || hasAlphaSamples {
             // U24 and U26: the alpha decides.
             let image = composedForDrawing(api: api)
-            guard let pixels = ImagePixels(image, paint: .zero, toP3: false) else { nashiUnimplemented(api) }
+            guard let pixels = ImagePixels(image, paint: .zero) else { nashiUnimplemented(api) }
             plane = CoveragePlane(width: image.width, height: image.height, api: api) { byte(pixels.pixel($0, $1).0.w) }
         } else if isMask {
             let samples = MaskSamples(self, api: api)
@@ -242,7 +241,7 @@ extension CGImage {
         } else {
             // U23: an RGB mask counts as its gray.
             guard let space = colorSpace, space.model == .rgb, bitsPerComponent == 8, decode == nil,
-                  let pixels = ImagePixels(self, paint: .zero, toP3: space.name == CGColorSpace.displayP3) else {
+                  let pixels = ImagePixels(self, paint: .zero) else {
                 nashiUnimplemented(api)
             }
             let gray = CGColorSpaceCreateDeviceGray()

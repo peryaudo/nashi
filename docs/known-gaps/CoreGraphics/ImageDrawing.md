@@ -31,8 +31,9 @@ the spec memo.
 
 ## Unimplemented
 
-- Source color spaces other than device RGB, sRGB, extended sRGB, Display P3, device gray, generic gray
-  gamma 2.2 and RGB indexed palettes; CMYK and generic RGB need color
+- Source color spaces other than device RGB, sRGB, extended sRGB, Display P3, BT.2020, BT.709, Core
+  Media 709, linear sRGB and their extended forms, device gray, generic gray gamma 2.2 and RGB
+  indexed palettes (`CoreGraphics/ColorSpaces.md`, "Drawing in the wide spaces"); CMYK and generic RGB need color
   conversion (`ImageIO/ImageSource/decode_jpeg_cmyk`,
   `jpeg_cmyk_drawn_ramps`).
 - Destinations without four bytes per pixel.

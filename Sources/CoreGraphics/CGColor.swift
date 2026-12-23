@@ -269,11 +269,26 @@ public final class CGColor: @unchecked Sendable, Hashable {
         matrix.map { $0[0] * rgb[0] + $0[1] * rgb[1] + $0[2] * rgb[2] }
     }
 
-    // Converts encoded components between the bitmap RGB spaces. Both curves are
-    // sRGB's, mirrored for negative extended values.
+    // Converts encoded RGB samples, without the rounding of a color's components.
+    // Negative extended values mirror the curves.
+    static func convertRGB(_ rgb: [Double], from source: Colorimetry, to target: Colorimetry) -> [Double] {
+        guard source != target else { return rgb }
+        var channels = rgb
+        if let gamma = source.gamma {
+            channels = rgb.map { power($0, gamma: gamma) }
+        } else if !source.linear {
+            channels = rgb.map { linear($0, gray: false) }
+        }
+        if source.primaries != target.primaries {
+            channels = fromSRGB(toSRGB(channels, from: source.primaries), to: target.primaries)
+        }
+        if let gamma = target.gamma { return channels.map { power($0, gamma: 1 / gamma) } }
+        return target.linear ? channels : channels.map(encoded)
+    }
+
     package static func nashiConvertRGB(_ rgb: [Double], fromP3: Bool, toP3: Bool) -> [Double] {
-        guard fromP3 != toP3 else { return rgb }
-        return apply(fromP3 ? p3ToSRGB : sRGBToP3, rgb.map { linear($0, gray: false) }).map(encoded)
+        convertRGB(rgb, from: Colorimetry(primaries: fromP3 ? .displayP3 : .sRGB),
+                   to: Colorimetry(primaries: toP3 ? .displayP3 : .sRGB))
     }
 
     public func converted(

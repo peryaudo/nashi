@@ -16,7 +16,7 @@ extension SharedInstanceInitializable {
 private enum Transfer { case pq, hlg }
 
 /// What CGColor converts a space by (memo, "Wide spaces").
-struct Colorimetry {
+struct Colorimetry: Equatable {
     enum Primaries { case sRGB, displayP3, itur2020, xyz }
     var primaries = Primaries.sRGB
     var linear = false
@@ -324,6 +324,14 @@ public final class CGColorSpace: @unchecked Sendable, Hashable, SharedInstanceIn
         case .indexed, .pattern: return .unit
         case .system, .recreated, .derived: return usesExtendedRange ? .unbounded : .unit
         }
+    }
+
+    // The colorimetry of RGB samples that image drawing converts besides device RGB
+    // and sRGB: spaces with other primaries or another curve.
+    var sampleColorimetry: Colorimetry? {
+        guard model == .rgb, self != CGColorSpace.linearGenericRGB, let colorimetry,
+              colorimetry != Colorimetry() else { return nil }
+        return colorimetry
     }
 
     // nil when CGColor has no conversion arithmetic for the space.

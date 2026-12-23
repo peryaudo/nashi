@@ -526,5 +526,10 @@ Not probed, with the choice made
 - NaN, infinite and very large components in these spaces. The target's arithmetic carries them;
   an infinity can become NaN in a matrix. The inputs of U28 and U31 from each space would settle it.
 - Indexed spaces over generic XYZ: the scale of a table byte. The target traps.
-- Image drawing from samples in BT.2020, BT.709, linear or XYZ spaces, and bitmap contexts in these
-  spaces, stay unimplemented.
+- Image drawing from samples in these spaces. As Display P3 and half-float samples do
+  (`UIKit/UIGraphicsImageRenderer.md`, U33), the premultiplied samples convert by the decoding,
+  primaries and encoding above, then stay within alpha; a float sample of 32 bits is read within
+  0 to 1 first. Drawing a one-pixel image of (0.2, 0.4, 0.6), opaque and half transparent, from each
+  space into an sRGB bitmap would settle it.
+- Image drawing from generic XYZ samples, and 8-bit bitmap contexts in BT.2020, BT.709, linear,
+  extended or XYZ spaces: the target traps (`docs/known-gaps/CoreGraphics/ColorSpaces.md`).

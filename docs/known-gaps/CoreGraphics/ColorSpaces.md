@@ -92,6 +92,23 @@ verified against the oracle.
 - An indexed color over `genericXYZ`: how a table byte scales into XYZ is not established and the
   target traps. To record: the conversion of entries with table bytes 0, 128 and 255.
 
+## Drawing in the wide spaces (open, no public probe)
+
+`CGContext.draw(_:in:byTiling:)` draws RGB and RGB indexed images whose samples are in Display P3,
+BT.2020, BT.709, Core Media 709 or linear sRGB, or an extended form of one, into the bitmaps it
+drew into before. The samples convert as the memo says ("Wide spaces"). These stay unimplemented,
+since no golden or documentation page establishes their layout:
+
+- `CGContext.init(data:width:height:bitsPerComponent:bytesPerRow:space:bitmapInfo:)` with an 8-bit
+  bitmap in BT.2020, BT.709, Core Media 709, XYZ or a linear or extended form, so nothing draws into
+  these spaces through it. To record: which of these spaces and layouts it accepts, and the bytes
+  after filling each with a color, setting `setFillColor(gray:alpha:)` and
+  `setFillColor(red:green:blue:alpha:)` and drawing an sRGB image.
+- Drawing an image whose samples are in generic XYZ: how a sample scales into XYZ is not
+  established. To record: the sRGB bytes after drawing samples 0, 128 and 255.
+- Drawing an image in these spaces into a gray or alpha-only bitmap under the modes that observe
+  plain device and sRGB sources only.
+
 ## Base space of a space without one (4 FAIL)
 
 `variant_named_comparison_1_5`, `variant_named_comparison_2_5`, `variant_named_comparison_3_5`,

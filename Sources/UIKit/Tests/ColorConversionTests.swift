@@ -11,6 +11,7 @@ final class ColorConversionTests: XCTestCase {
         let flags = try Flags.read(repository.appendingPathComponent(".build/nashi-target"))
         let source = """
             import CoreGraphics
+            import Foundation
             func space(_ name: CFString) -> CGColorSpace { CGColorSpace(name: name)! }
             func convert(_ values: [CGFloat], _ from: CGColorSpace, _ to: CGColorSpace) -> [Double] {
                 CGColor(colorSpace: from, components: values)!
@@ -80,6 +81,35 @@ final class ColorConversionTests: XCTestCase {
             let bytes = context.data!.assumingMemoryBound(to: UInt8.self)
             let pixel = (0..<4).map { Int(bytes[$0]) }
             precondition(pixel == [40, 94, 147, 255], "pixel \\(pixel)")
+
+            // An image's samples convert as a color does, plain, indexed or masked.
+            func image(_ bytes: [UInt8], _ name: CGColorSpace, bits: Int) -> CGImage {
+                CGImage(width: 1, height: 1, bitsPerComponent: 8, bitsPerPixel: bits, bytesPerRow: bits / 8,
+                        space: name,
+                        bitmapInfo: CGBitmapInfo(rawValue: (bits == 32 ? CGImageAlphaInfo.noneSkipLast
+                                                            : CGImageAlphaInfo.none).rawValue),
+                        provider: CGDataProvider(data: Data(bytes) as CFData)!, decode: nil,
+                        shouldInterpolate: false, intent: .defaultIntent)!
+            }
+            func drawn(_ image: CGImage) -> [Int] {
+                context.clear(CGRect(x: 0, y: 0, width: 1, height: 1))
+                context.draw(image, in: CGRect(x: 0, y: 0, width: 1, height: 1))
+                return (0..<4).map { Int(bytes[$0]) }
+            }
+            for (name, want, _) in recorded where name != CGColorSpace.genericXYZ {
+                let got = drawn(image([51, 102, 153, 0], space(name), bits: 32))
+                let levels = want.map { Int(($0 * 255).rounded()) } + [255]
+                precondition(zip(got, levels).allSatisfy { abs($0 - $1) <= 1 }, "image \\(name): \\(got)")
+            }
+            let table: [UInt8] = [51, 102, 153]
+            let indexed = CGColorSpace(indexedBaseSpace: space(CGColorSpace.itur_709), last: 0, colorTable: table)!
+            precondition(drawn(image([0], indexed, bits: 8)) == [40, 94, 147, 255], "indexed")
+            let opaque: [UInt8] = [0]
+            let mask = CGImage(maskWidth: 1, height: 1, bitsPerComponent: 8, bitsPerPixel: 8, bytesPerRow: 1,
+                               provider: CGDataProvider(data: Data(opaque) as CFData)!, decode: nil,
+                               shouldInterpolate: false)!
+            let masked = image([51, 102, 153, 0], space(CGColorSpace.itur_709), bits: 32).masking(mask)!
+            precondition(drawn(masked) == [40, 94, 147, 255], "masked \\(drawn(masked))")
             """
         let (compiled, program) = try build.compile(source, name: "wide-color-conversions", with: flags)
         XCTAssertTrue(compiled.silentSuccess, compiled.everything)
