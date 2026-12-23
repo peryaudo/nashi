@@ -91,7 +91,8 @@ Truncation: whether there is one
   cuts as usual.
 - Below the visible width, the trailing white space does not count against the room: the room is the width less
   the token plus that white space, so "Hello   " at just under 50 gives "Hello…". `start` keeps the longest end
-  that fits the room. `middle` gives each end half of it, measures the last end without its trailing white space
+  that fits the room; where no visible character fits it, the white space goes too and `start` leaves the token
+  alone (`trailing_space_kinds`). `middle` gives each end half of it, measures the last end without its trailing white space
   and takes that along; the two ends can then share characters. A shared index has one caret, the first end's
   before the last end's before the token's; all the glyphs stay (`trailing_spaces_compare`).
 
@@ -104,7 +105,8 @@ Truncation: what is kept
 - T5. `middle` gives each end half of the width less the token, each filled on its own
   (`middle_rooms_even`, `middle_uneven_widths`, `middle_latin_kana`). Blank characters beside the cut are left
   out, the first end's as for `end` and the last end's as for `start`; the range shrinks by the first end's
-  number, and a character past it has no caret (`source_justified`). This holds without a token too
+  number, and a character past it has no caret (`source_justified`). This holds without a token too, a tab
+  counting as blank; a first end that loses all it had leaves the last end one caret pair over the string range
   (`trailing_space_kinds`).
 - T6. A surrogate pair, a composed character and a glyph that joins two characters are not split. Where `start`
   removes a joined glyph, the range that the token covers ends after the glyph's first character, and the second
@@ -160,7 +162,8 @@ Carets of a composed line (`justify_squeeze`, `justify_far_widths`, `justify_spa
 Justification: whether and how far
 - J1. A negative or NaN width gives nil. A line with nothing to move (empty, only spaces, one character) comes
   back equal and not identical (`justify_zero_negative`, `justify_nonfinite_width`, `justify_empty_line`,
-  `justify_single_and_blank`). Width 0 is justified.
+  `justify_single_and_blank`). Squeezing a line with no gap to shrink gives nil. Width 0 is justified
+  (`justify_single_and_blank`).
 - J2, J3. The room is the width less the line's width without trailing white space, times the factor limited to
   1; the result's width is that visible width plus the room, and its trailing white space width 0. A factor of 0
   or less, or no room, gives an equal line (`justify_exact_width`, `justify_factors`). Squeezing with a factor
@@ -177,32 +180,36 @@ Justification: where the room goes (s is the font size; U+0020 and U+00A0 are sp
   (`justify_latin_gaps`, `justify_factors`, `justify_exact_width`, `justify_space_kinds`, `justify_squeeze`).
 - J5. Without spaces all letter gaps take shares in proportion to their sizes, without limit. Kana, kanji, Japanese punctuation and
   U+3000 count as letters (`justify_single_word`, `justify_japanese`, `justify_japanese_punctuation`).
-- J6. Leading spaces stretch. Trailing spaces other than the line's last glyph get no width, and one before a
-  line feed has neither width nor advance; a single trailing U+3000 or U+00A0 keeps its width; a final line feed
+- J6. Leading spaces stretch. Trailing spaces, U+3000 and U+00A0 other than the line's last glyph get no
+  width, and a space before a line feed has neither width nor advance; a final line feed
   stays where the visible text ends (`justify_space_kinds`, `justify_exact_width`).
 - J7. Squeezing: spaces shrink first, each by up to 11s/256 (a space before a space twice that, with twice the
   share); then letter gaps shrink by d with spaces shrinking by 11s/256 + d/2, until d = 11s/128; the rest comes
   from the spaces, without limit, a space before a space taking twice as much. The limits are proportional to
   the size at 16, 20 and 40 points. A factor of 0.25, 0.5 or 0.99 gives nil when squeezing
   (`justify_squeeze`, `justify_far_widths`, `justify_space_kinds`).
-  - Below, a letter is a Latin character (U+2026 among them) or a kana, the iteration marks U+309D, U+309E,
-    U+30FD and U+30FE and small kana included; U+3005 counts as an ideograph, and the prolonged sound mark
-    U+30FC and the wave dash as punctuation marks. A gap between two letters has one share; a gap between a
-    letter and an ideograph or punctuation mark half a share; a gap between two ideographs or punctuation marks
-    none. A gap between two fullwidth Latin letters has one share; one between two fullwidth digits, or between
-    a fullwidth letter or digit and an ideograph, none. Without spaces the gaps share the whole room in these
-    proportions without limit, and a line with none that shrinks gets nil (`justify_japanese`,
-    `justify_single_word`, `justify_japanese_punctuation`, `source_justified`).
+  - Squeezing knows these characters (`justify_japanese`, `justify_japanese_punctuation`,
+    `justify_kerned_and_joined`). Letters: A to Z, a to z, the full stop, U+02E5, U+02E9, the quotes and dashes
+    U+2010, U+2013 to U+2016, U+2018, U+2019, U+201C, U+201D, U+2025, U+2026, U+2212, the kana with U+309D,
+    U+309E, U+30FD and U+30FE, and the fullwidth Latin letters. Ideographs, U+3005 among them. Punctuation
+    marks: U+3001, U+3002, U+300C to U+3011, U+301C, U+30A0, U+30FB, U+30FC, U+FF01, U+FF08, U+FF09, U+FF0C,
+    U+FF0E, U+FF1A, U+FF1B, U+FF1F and U+FF5E. Fullwidth digits.
+  - A gap between two letters has one share; a gap between a letter and an ideograph or punctuation mark, or
+    between a fullwidth letter and a fullwidth digit, half a share; a gap between two ideographs or punctuation
+    marks, between two fullwidth digits, or between a fullwidth digit and an ideograph, none. Without spaces
+    the gaps share the whole room in these proportions without limit, and a line with none that shrinks gets
+    nil (`justify_japanese`, `justify_single_word`, `justify_single_and_blank`, `source_justified`).
   - Beside spaces, gaps between letters shrink as Latin ones do. An ideograph or punctuation mark before a
     space makes a gap that shrinks as a space does, but not where a letter stands before it, and a fullwidth
-    digit before a space makes none. In a line with
-    characters other than letters, the spaces and these gaps shrink first, equally, each by up to 11s/256 (a
-    space before a space twice that, with twice the share). Then a gap of one share shrinks by d and one of
-    half a share by d/2, except that a gap from a letter to an ideograph or punctuation mark that stands before
-    a space does not shrink, and d/2 is also taken from each space before a letter, until d = 11s/128. A space
-    before an ideograph or punctuation mark gives no such d/2. This holds where no letter gap shrinks too: a
-    space before a letter then gives up to 11s/256 more. The rest comes from the spaces and the gaps that
-    shrink as they do, equally, a space before a space taking twice as much (`justify_japanese`).
+    digit before a space makes none. In a line with ideographs, punctuation marks or fullwidth characters, the
+    spaces and these gaps shrink first, equally, each by up to 11s/256 (a space before a space twice that, with
+    twice the share). Then a gap of one share shrinks by d and one of half a share by d/2, except that a gap
+    from a letter to a run of ideographs, punctuation marks and fullwidth digits that ends before a space does
+    not shrink, and d/2 is also taken from each space before a letter, until d = 11s/128. A space before an
+    ideograph or punctuation mark gives no such d/2. This holds where no letter gap shrinks too: a space before
+    a letter then gives up to 11s/256 more. The rest comes from the spaces and the gaps that shrink as they do,
+    equally, a space before a space taking twice as much (`justify_japanese`,
+    `justify_japanese_punctuation`).
 - J8. Pair kerning stays, and joined glyphs stay joined (`justify_kerned_and_joined`).
 - J9. The range, glyph count, ascent, descent and leading are the source's (`justify_result_queries`). A source
   of several fonts is justified as one of one font but for the sizes of its gaps (`source_justified`). A glyph
@@ -247,19 +254,6 @@ Public probes of `conformance/probes/CoreText/Truncation/`, by point.
 | J7, J8, J9 | justify_squeeze, justify_kerned_and_joined, justify_result_queries |
 | R1 | type_raw_values |
 
-## Added after the answers above, not yet answered
-
-These inputs were added to the probes named; the oracle has not answered them.
-
-| Inputs | Probes |
-|---|---|
-| Cutting a line that ends in white space where no visible character fits the last end, each type, with and without a token | trailing_space_kinds |
-| Kept tabs at other places; blank characters beside a `middle` cut without a token | trailing_space_kinds |
-| Cutting again a line ending in four to six characters without carets | source_already_truncated |
-| Squeezing lines with no gap to shrink: one character, one behind a tab, one beside a space | justify_single_and_blank |
-| Two blank characters at the end among U+0020, U+3000 and U+00A0 | justify_space_kinds |
-| Squeezing beside the punctuation marks and dashes U+2010, U+2013 to U+2019, U+201C, U+201D, U+2025, U+2212, U+3001, U+3002, U+300C to U+300F, U+3010, U+3011, U+301C, U+30A0, U+30FB, U+FF01, U+FF08, U+FF09, U+FF0C, U+FF0E, U+FF1A, U+FF1B, U+FF1F, U+FF5E; all fullwidth Latin letters | justify_japanese_punctuation |
-
 ## Not probed
 
 Trapping unless said otherwise:
@@ -267,18 +261,18 @@ Trapping unless said otherwise:
   U+00A0, tabs and line breaks at a cut; `start` without a token keeping a supplementary character behind its
   first.
 - The offsets where the two ends of a `middle` result share characters beside a token.
-- Recorded at one or two lines and taken as the rule: cutting a line ending in one, two or three characters
-  without carets.
-- `CTLineCreateJustifiedLine`: white space other than the recorded kinds; more than two blank characters
-  at the end; spaces of different gap sizes (the inputs of
+- Recorded at one or two lines and taken as the rule: cutting a line ending in one to six characters without
+  carets; a gap from a letter to a longer run that ends before a space (recorded with a fullwidth letter before
+  a kanji and two digits).
+- A line ending in more than six characters without carets.
+- `CTLineCreateJustifiedLine`: white space other than the recorded kinds; more than two blank characters at
+  the end other than spaces and then line breaks; spaces of different gap sizes (the inputs of
   `source_justified` with spaces in a 32-point token ask 115 points of a 110-point line, which stays whole, so
-  they make no such line); squeezes of any other mix of characters than those of J7, among them
-  a fullwidth letter or digit beside a kana, a Latin letter or a punctuation mark, a fullwidth letter beside a space, a
-  punctuation mark before a space behind a letter (other than U+30FC), other scripts, half-width kana and
-  other symbols. These are not enumerated further.
-- Open classes: for U+30FC's place (a punctuation mark) and the wave dash's (a dash), only the marks named in
-  "Added after the answers above" are asked. Every other punctuation mark and dash is to trap.
-- Lines ending in more than six characters without carets are not asked and are to trap.
+  they make no such line).
+- Squeezing a line with any character J7 does not name (among them ASCII digits and punctuation other than the
+  full stop, accented letters, other scripts, half-width kana and other symbols and dashes); a gap between a
+  fullwidth letter and a half-width Latin letter or a punctuation mark, or between a fullwidth digit and a
+  kana, a half-width letter or a punctuation mark.
 - Tabs with the system font: not probed here, since the area measures with the test fonts only and the target
   declares no call that makes a system `CTFont`. A tab in such a line stops with `nashiUnimplemented`.
 - Right-to-left, mixed-direction and complex scripts, and removed characters such as U+00AD: the positional

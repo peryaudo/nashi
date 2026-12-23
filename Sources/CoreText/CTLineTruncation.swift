@@ -227,6 +227,19 @@ private func composed(_ source: CTLine, _ composition: LineComposition, length: 
     return CTLine(of: source, composition: composition, length: length, width: width, trailing: trailing)
 }
 
+/// The glyphs of `groups` as one group with one caret pair.
+private func onePair(_ groups: [LineGroup], from start: Int, to end: Int) -> LineGroup {
+    var x: CGFloat = 0
+    var glyphs: [(glyph: ShapedGlyph, font: CTFont, x: CGFloat)] = []
+    for group in groups {
+        glyphs += group.glyphs.map { ($0.glyph, $0.font, x + $0.x) }
+        x += group.advance
+    }
+    return LineGroup(pieces: [LinePiece(start: start, end: end, natural: x, advance: x)], glyphs: glyphs,
+                     glyphCount: groups.reduce(0) { $0 + $1.glyphCount }, kind: groups[0].kind,
+                     character: groups[0].character)
+}
+
 public func CTLineCreateTruncatedLine(
     _ line: CTLine, _ width: Double, _ truncationType: CTLineTruncationType, _ truncationToken: CTLine?
 ) -> CTLine? {
@@ -319,10 +332,15 @@ public func CTLineCreateTruncatedLine(
             guard fitted <= room else { break }
             from -= 1
         }
-        if blanks > 0 && from == groups.count - blanks { nashiUnimplemented(member) }
+        // Where no visible character fits, the white space the line ends in goes too.
+        if blanks > 0 && from == groups.count - blanks {
+            removedEnd = groups[from].pieces[0].start
+            return
+        }
         keepEnd(from: from)
         // As recorded for a line that ends in characters without carets: with one the end is as
-        // above, with two or three it is the last glyph alone.
+        // above, with two to six it is the last glyph alone. More are not recorded.
+        guard groups.reversed().prefix(while: \.isHidden).count <= 6 else { nashiUnimplemented(member) }
         if groups.suffix(2).allSatisfy(\.isHidden) && !tail.isEmpty { tail = [groups[groups.count - 1]] }
     }
 
@@ -361,17 +379,9 @@ public func CTLineCreateTruncatedLine(
     // Without a token, the beginning of a line that had lost its own is one caret pair: to the
     // line's end, or for `middle` over one index more than were removed.
     if !hasToken && lostBeginning > 0, let first = head.first {
-        var x: CGFloat = 0
-        var glyphs: [(glyph: ShapedGlyph, font: CTFont, x: CGFloat)] = []
-        for group in head {
-            glyphs += group.glyphs.map { ($0.glyph, $0.font, x + $0.x) }
-            x += group.advance
-        }
         let start = first.pieces[0].start
         let end = truncationType == .end ? length : min(length, start + removedEnd - removedStart + 1)
-        let piece = LinePiece(start: start, end: end, natural: x, advance: x)
-        head = [LineGroup(pieces: [piece], glyphs: glyphs, glyphCount: head.reduce(0) { $0 + $1.glyphCount },
-                          kind: first.kind, character: first.character)]
+        head = [onePair(head, from: start, to: end)]
     }
 
     // Where the two ends share characters, the beginning keeps the caret; characters past the
@@ -422,8 +432,14 @@ public func CTLineCreateTruncatedLine(
     } else if head.isEmpty {
         // Without a token a line that keeps nothing is no line.
         if tail.isEmpty { return nil }
-        composition = LineComposition((leftover.map { [$0] } ?? []) + tail)
-        composition.sharesFirstWidth = true
+        let kept = (leftover.map { [$0] } ?? []) + tail
+        if newLength < length {
+            // A beginning of blank characters only, left out again, gives the end one caret pair.
+            composition = LineComposition([onePair(kept, from: 0, to: newLength)])
+        } else {
+            composition = LineComposition(kept)
+            composition.sharesFirstWidth = true
+        }
     } else {
         // The last character before the removed ones takes their indexes.
         let last = head.count - 1
@@ -461,45 +477,43 @@ private func shares(
 private enum Script {
     case latin, kana, ideograph, punctuation, fullwidthLatin, fullwidthDigit, other
 
+    /// The classes hold the characters squeezing is recorded for; every other one is `other`. Among
+    /// the Latin ones are quotes and dashes that squeeze as letters do.
     init(_ character: Character) {
         let scalar = character.unicodeScalars.first!
         switch scalar.value {
-        case ..<0x2E80: self = .latin
+        case 0x41...0x5A, 0x61...0x7A, 0x2E, 0x2E5, 0x2E9, 0x2010, 0x2013...0x2016, 0x2018, 0x2019, 0x201C, 0x201D,
+             0x2025, 0x2026, 0x2212:
+            self = character.unicodeScalars.count == 1 ? .latin : .other
         case 0x3041...0x3096, 0x309D...0x309E, 0x30A1...0x30FA, 0x30FD...0x30FE: self = .kana
-        case 0x3005: self = .ideograph
-        case 0x30FC: self = .punctuation
+        case 0x3001, 0x3002, 0x300C...0x3011, 0x301C, 0x30A0, 0x30FB, 0x30FC, 0xFF01, 0xFF08, 0xFF09, 0xFF0C,
+             0xFF0E, 0xFF1A, 0xFF1B, 0xFF1F, 0xFF5E:
+            self = .punctuation
         case 0xFF10...0xFF19: self = .fullwidthDigit
         case 0xFF21...0xFF3A, 0xFF41...0xFF5A: self = .fullwidthLatin
-        default:
-            if scalar.properties.isIdeographic {
-                self = .ideograph
-            } else {
-                switch scalar.properties.generalCategory {
-                case .openPunctuation, .closePunctuation, .otherPunctuation, .dashPunctuation: self = .punctuation
-                default: self = .other
-                }
-            }
+        default: self = scalar.value == 0x3005 || scalar.properties.isIdeographic ? .ideograph : .other
         }
     }
 
     var isFullWidth: Bool { self == .ideograph || self == .punctuation }
-    var isLetter: Bool { self == .latin || self == .kana }
+    var isLetter: Bool { self == .latin || self == .kana || self == .fullwidthLatin }
 
     /// How much the gap between two characters gives when a line is squeezed, against the gap between
     /// two Latin letters; nil for a pair that is not recorded.
     static func giving(_ first: Script, _ second: Script) -> CGFloat? {
+        switch (first, second) {
+        case (.fullwidthLatin, .latin), (.latin, .fullwidthLatin), (.fullwidthLatin, .punctuation),
+             (.punctuation, .fullwidthLatin):
+            return nil
+        case (.fullwidthDigit, .fullwidthDigit), (.fullwidthDigit, .ideograph), (.ideograph, .fullwidthDigit):
+            return 0
+        case (.fullwidthDigit, .fullwidthLatin), (.fullwidthLatin, .fullwidthDigit): return 0.5
+        default: break
+        }
         if first.isFullWidth && second.isFullWidth { return 0 }
         if first.isLetter && second.isLetter { return 1 }
         if first.isLetter && second.isFullWidth || first.isFullWidth && second.isLetter { return 0.5 }
-        // Fullwidth Latin letters give as Latin ones do between themselves and, as fullwidth digits,
-        // not at all beside an ideograph.
-        switch (first, second) {
-        case (.fullwidthLatin, .fullwidthLatin): return 1
-        case (.fullwidthDigit, .fullwidthDigit), (.fullwidthLatin, .ideograph), (.ideograph, .fullwidthLatin),
-             (.fullwidthDigit, .ideograph), (.ideograph, .fullwidthDigit):
-            return 0
-        default: return nil
-        }
+        return nil
     }
 }
 
@@ -522,7 +536,8 @@ public func CTLineCreateJustifiedLine(
     // At the end: spaces and then line breaks, or one other blank character.
     let blanks = groups[(last + 1)...]
     guard !groups.contains(where: { $0.kind == .otherBlank }),
-          blanks.count <= 1 || blanks.drop(while: { $0.kind == .space }).allSatisfy({ $0.kind == .newline })
+          blanks.count <= 1 || blanks.count == 2 && blanks.allSatisfy({ $0.kind.isSpace || $0.kind == .ideographicSpace })
+            || blanks.drop(while: { $0.kind == .space }).allSatisfy({ $0.kind == .newline })
     else { nashiUnimplemented(member) }
     // Nothing up to the last tab moves, nor a glyph without a caret, nor the last one with a caret.
     let first = groups[..<last].lastIndex { $0.kind == .tab }.map { $0 + 1 } ?? 0
@@ -539,8 +554,13 @@ public func CTLineCreateJustifiedLine(
         }
     }
     if letters.count + spaces.count + doubled.count + fullWidth.count == 0 {
-        guard room > 0, first == 0 else { nashiUnimplemented(member) }
+        if room < 0 { return nil }
+        guard first == 0 else { nashiUnimplemented(member) }
         return CTLine(copying: line)
+    }
+    // What squeezing does with any other character, the spaces beside it included, is not recorded.
+    if room < 0 && groups[first...shown].contains(where: { !$0.kind.isBlank && Script($0.character) == .other }) {
+        nashiUnimplemented(member)
     }
     func size(_ index: Int) -> CGFloat {
         guard let size = groups[index].glyphs.first?.font.size ?? line.font?.size else { nashiUnimplemented(member) }
@@ -564,24 +584,21 @@ public func CTLineCreateJustifiedLine(
                     [.ideograph, .punctuation, .fullwidthLatin, .fullwidthDigit].contains(Script($0.character))
                 }) {
         func script(_ index: Int) -> Script { Script(groups[index].character) }
-        // A full-width character before a space gives as a space does, but not one behind a Latin
-        // letter or a kana, nor a fullwidth digit. A fullwidth letter before a space is not recorded.
-        for index in first..<shown where groups[index + 1].kind.isSpace && script(index) == .fullwidthLatin {
-            nashiUnimplemented(member)
-        }
+        // A full-width character before a space gives as a space does, but not one behind a letter.
         var gaps = spaces + doubled
-        for index in fullWidth {
-            if index > 0 && !groups[index - 1].kind.isSpace && script(index - 1).isLetter {
-                guard script(index) == .ideograph || groups[index].character == "\u{30FC}" else {
-                    nashiUnimplemented(member)
-                }
-            } else {
-                gaps.append(index)
-            }
+        for index in fullWidth
+        where index == 0 || groups[index - 1].kind.isSpace || !script(index - 1).isLetter {
+            gaps.append(index)
+        }
+        /// Whether a run of full-width characters and digits from here ends before a space.
+        func standsBeforeSpace(_ start: Int) -> Bool {
+            var end = start
+            while end < shown && (script(end).isFullWidth || script(end) == .fullwidthDigit) { end += 1 }
+            return end > start && groups[end].kind.isSpace
         }
         // Those give up to their first limit, a space before a space twice as much. Then letter gaps
-        // give in proportion to `Script.giving`, none from a letter to an ideograph that stands before a
-        // space, and a space before a Latin letter or a kana gives half as much as a Latin letter gap.
+        // give in proportion to `Script.giving`, none from a letter to full-width characters that stand before
+        // a space, and a space before a Latin letter or a kana gives half as much as a Latin letter gap.
         // The rest comes from the first ones.
         let quantum = unit * 11 / 256
         var amount = -room
@@ -592,7 +609,7 @@ public func CTLineCreateJustifiedLine(
                 guard let giving = Script.giving(script(index), script(index + 1)) else {
                     nashiUnimplemented(member)
                 }
-                if giving == 0 || script(index).isLetter && fullWidth.contains(index + 1) { continue }
+                if giving == 0 || script(index).isLetter && standsBeforeSpace(index + 1) { continue }
                 weights.append((index, giving * gap(index) / unit))
             }
             for index in spaces {
@@ -640,7 +657,8 @@ public func CTLineCreateJustifiedLine(
         for place in groups[index].pieces.indices { groups[index].pieces[place].advance += added[index] / count }
     }
     // Trailing spaces before the line's end take no width; one before a line break has none either.
-    for index in groups.indices.dropFirst(last + 1).dropLast() where groups[index].kind == .space {
+    for index in groups.indices.dropFirst(last + 1).dropLast()
+    where groups[index].kind.isSpace || groups[index].kind == .ideographicSpace {
         for place in groups[index].pieces.indices {
             groups[index].pieces[place].advance = 0
             if groups[index + 1].kind == .newline { groups[index].pieces[place].natural = 0 }
