@@ -166,25 +166,13 @@ Later questions
 - U40. In a font stretched by (2, 1.5) a mark's offset is stretched with it. In a font sheared with c = 1 the
   mark is drawn neither at its unsheared offset nor at the offset passed through the matrix (U41 says where). Two colors
   that split a kerning pair keep the width and end position (`line_scaled_matrix`).
-- U41. A shaper offset (ox, oy) in a line of a font with `b` = 0 moves the glyph by (a ox + 2 c oy, d oy)
-  (`line_scaled_matrix`: c = 0, 1 and -0.5). The recorded origins are whole pixels, less than one pixel left of
-  and below that place, which the implementation does not round to. The rotated font's origin, the one record
-  with `b` not 0, gives no rule for `b`.
-
-## Asked, not yet answered
-
-The probes named record these; the goldens on hand do not hold the new records yet.
-
-- U42. Whether a glyph's origin is rounded to whole device pixels: the ink's origin of one glyph drawn with
-  `CTFontDrawGlyphs` at fractions 0.1 to 0.9 of x and y, plain and under a CTM of scale 2
-  (`glyphs_fractional_position`). U41's recorded origins are whole pixels, so this memo claims the placement of
-  glyphs to the pixel and asks here for the rule; the origins stay as the records of what was observed.
-- U43. The shaper offset in fonts with matrices (1, 0.25, 0, 1) and (1, -0.25, 0, 1): the mark's origin, and
-  samples that tell apart an offset whose y takes `b` times its x not at all, once or twice
-  (`line_scaled_matrix`). With `b` = 0.25 and once, the T hides the mark, so neither sample of it is dark, and an
-  `inkRatio` below 1 says that the recorded origin is not to be used. U41's marks are sampled there too, at
-  points at least a pixel from the edges of the rounded and the unrounded placement. The implementation does
-  not place a mark in a font with `b` not 0.
+- U41. A shaper offset (ox, oy) in a line of a font with a matrix moves the glyph by
+  (a ox + 2 c oy, (b + d) oy) before rounding (U42): `line_scaled_matrix` shows c = 1 and -0.5 and b = 0.25,
+  -0.25 and 0.6.
+- U42. Each glyph's origin is taken down to the whole device pixel, in x and y, at identity and under a CTM of
+  scale 2 (`glyphs_fractional_position`, and the marks' origins of `line_scaled_matrix`). The text position is
+  not rounded.
+- U43. The answers for `b` = 0.25 and -0.25 are those of U41 (`line_scaled_matrix`).
 
 ## Not probed
 
@@ -195,6 +183,9 @@ Each names what the implementation does and the inputs that would settle it.
 - The x height of a font with a matrix is not implemented (read it with the matrix (0.8, 0.6, -0.6, 0.8)).
 - A frame of a rotated or sheared font, and the frame size suggested for a font with any matrix, are not
   implemented (lay out "I\nI" with (0.8, 0.6, -0.6, 0.8), and ask the size with (2, 1.5)).
+- The rounding of U42 under a rotated or flipped CTM, at negative device coordinates and through `CTFrameDraw`
+  is taken to be the same, downward in the bitmap's y-up pixels (one glyph at fractional positions under each).
+  A CTM without an inverse rounds nothing. The text of UIKit and SwiftUI does not go through this rounding.
 - A negative glyph or character count, a non-finite position, matrix or font size, a drawing mode beyond 7, and
   an attribute value of another type are not implemented.
 

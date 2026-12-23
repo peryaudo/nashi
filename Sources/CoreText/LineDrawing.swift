@@ -13,7 +13,8 @@ public let kCTForegroundColorFromContextAttributeName: CFString = "CTForegroundC
 
 // CoreGraphics paints glyph outlines, whose state its public members do not show.
 @_silgen_name("_NashiDrawGlyphRuns")
-private func nashiDrawGlyphRuns(_ context: CGContext, _ runs: [(CGColor?, [(UInt8, [CGPoint])])])
+private func nashiDrawGlyphRuns(_ context: CGContext,
+                                _ runs: [(CGColor?, [(origin: CGPoint, commands: [(UInt8, [CGPoint])])])])
 
 /// The color attributes of a UTF-16 unit of a line. Units that differ in either are drawn as
 /// separate runs, even in the same color (U37).
@@ -51,24 +52,22 @@ public func CTLineDraw(_ line: CTLine, _ context: CGContext) {
         }
         unit += character.utf16.count
     }
-    var runs: [(paint: TextPaint, commands: [(UInt8, [CGPoint])])] = []
+    var runs: [(paint: TextPaint, glyphs: [(origin: CGPoint, commands: [(UInt8, [CGPoint])])])] = []
     for glyph in font.face.shape(visible, following: line.following, member: member) {
-        // How a font matrix with b moves a glyph the shaper offset is not established (U41).
-        guard glyph.offset == .zero || font.matrix.b == 0 else { nashiUnimplemented(member) }
         let paint = paints[glyph.cluster]
         if runs.last?.paint != paint { runs.append((paint, [])) }
+        // A font matrix moves a shaper offset by its b and twice its c (U41).
+        let x = glyph.origin.x * font.horizontalScale + 2 * font.matrix.c * glyph.offset.y * font.scale
+        let y = glyph.origin.y * font.verticalScale + font.matrix.b * glyph.offset.y * font.scale
+        let origin = CGPoint(x: matrix.tx + x, y: matrix.ty + y)
         // The text matrix shapes the glyph; the advances do not pass through it (U15).
-        let move = matrix.withoutTranslation.concatenating(CGAffineTransform(
-            // The offset's height shears it sideways twice as far as c alone would (U41).
-            translationX: matrix.tx + glyph.origin.x * font.horizontalScale
-                + 2 * font.matrix.c * glyph.offset.y * font.scale,
-            y: matrix.ty + glyph.origin.y * font.verticalScale))
-        runs[runs.count - 1].commands += font.outline(glyph.glyph, applying: move)
+        let move = matrix.withoutTranslation.concatenating(CGAffineTransform(translationX: origin.x, y: origin.y))
+        runs[runs.count - 1].glyphs.append((origin, font.outline(glyph.glyph, applying: move)))
     }
     if !runs.isEmpty {
         nashiDrawGlyphRuns(context, runs.map { run in
             let color = run.paint.fromContext == true ? nil : run.paint.color ?? CGColor(gray: 0, alpha: 1)
-            return (color, run.commands)
+            return (color, run.glyphs)
         })
     }
     // A line of a font with a matrix leaves the position (U26).
@@ -90,14 +89,14 @@ public func CTFontDrawGlyphs(
     let matrix = context.textMatrix
     guard count >= 0, matrix.isFinite else { nashiUnimplemented(member) }
     guard count > 0 else { return }
-    var commands: [(UInt8, [CGPoint])] = []
+    var drawn: [(origin: CGPoint, commands: [(UInt8, [CGPoint])])] = []
     for index in 0..<count {
         let position = positions[index]
         guard position.x.isFinite, position.y.isFinite else { nashiUnimplemented(member) }
         let move = CGAffineTransform(translationX: position.x, y: position.y).concatenating(matrix)
-        commands += font.outline(UInt32(glyphs[index]), applying: move)
+        drawn.append((position.applying(matrix), font.outline(UInt32(glyphs[index]), applying: move)))
     }
-    nashiDrawGlyphRuns(context, [(nil, commands)])
+    nashiDrawGlyphRuns(context, [(nil, drawn)])
 }
 
 public func CTFontCreatePathForGlyph(
