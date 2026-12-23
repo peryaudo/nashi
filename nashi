@@ -1061,8 +1061,9 @@ def published_executable(products):
 
 
 def run_app(root, args):
-    # A package manifest distinguishes a project path from an installed app ID.
-    if args.path is not None and not os.path.lexists(Path(args.path) / "Package.swift"):
+    # A package manifest or an Xcode project distinguishes a project path from an installed app ID.
+    if args.path is not None and not (os.path.lexists(Path(args.path) / "Package.swift")
+                                      or any(Path(args.path).glob("*.xcodeproj"))):
         if re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9._-]{0,127}", args.path):
             if os.path.lexists(root / "apps" / args.path):
                 return launch(root, args, args.path)

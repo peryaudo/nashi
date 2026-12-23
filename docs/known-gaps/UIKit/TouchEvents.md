@@ -71,3 +71,19 @@ The target judge passed all 185 public TouchEvents probes. The focused `UIKitTou
 ## First-responder focus and key input
 
 The `UIKit/TextInput` implementation supplies these APIs and focused nil-target action dispatch. `make conform FILTER=UIKit/TouchEvents` reported 213/213 PASS, including all `focus_*`, `key_input_*` and first-responder compile probes. Remaining editing interaction, selection, keyboard and drawing gaps are in [TextInput](TextInput.md).
+
+## SwiftUI behavior unverified under a tap or typed text
+
+For a backlog line of its own. `Tests/TouchDeliveryApp` covers UIKit delivery alone; these need SwiftUI apps under the
+oracle's taps and typing. The named files say what the target does.
+
+| Gaps file (`docs/known-gaps/SwiftUI/`) | Unverified |
+|---|---|
+| `Appearance.md` | no action under `disabled(true)`; the tap region of an offset view; a tap on a view at opacity 0 or under an overlay |
+| `Controls.md` | `Button` and `onTapGesture(count:perform:)` actions, their count and moment; tap region and nested gestures; pressed look |
+| `FormControls.md` | tap on a `Toggle` and its label; `Slider` drag and `onEditingChanged`; segmented `Picker` taps; look while touched |
+| `List.md` | touch region of a `Button` or `NavigationLink` row; scrolling by finger; the indicator frame after a touch on the list, its empty area or a control in a row |
+| `NavigationStack.md`, `NavigationView.md` | push and pop by tap and the path writes; disabled links; a tap on a row beside its label |
+| `Searchable.md`, `SearchableField.md` | focus by tap, typing, cancel and `dismissSearch`; the binding writes and their order; the clear image's tap; pull to refresh |
+| `Shapes.md` | the tap region under `contentShape(_:eoFill:)` |
+| `Sheet.md` | interactive dismissal by a swipe and `interactiveDismissDisabled(_:)` |

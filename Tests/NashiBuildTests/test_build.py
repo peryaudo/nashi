@@ -1618,6 +1618,17 @@ _ = UIApplicationMain(CommandLine.argc, CommandLine.unsafeArgv, nil, NSStringFro
                         capture_output=True, text=True, timeout=400)
                     self.assertEqual(result.returncode, 0, result.stderr)
 
+    def test_touch_delivery_matches_recording(self):
+        runner = runpy.run_path(str(REPOSITORY / "tools/app-scenario"))
+        with tempfile.TemporaryDirectory(prefix="nashi-touch-delivery-") as scratch:
+            app = Path(scratch) / "TouchDeliveryApp"
+            shutil.copytree(REPOSITORY / "Tests/TouchDeliveryApp", app, ignore=shutil.ignore_patterns(".build"))
+            steps = [step["id"] for step in json.loads((app / "scenario.json").read_text())["steps"]]
+            with redirect_stdout(io.StringIO()) as output:
+                status = runner["replay"](app, None)
+            self.assertEqual(status, 0, output.getvalue())
+            self.assertEqual(output.getvalue(), "".join(f"{step}: PASS\n" for step in steps))
+
     def test_accessibility_recording_app_launches(self):
         runner = runpy.run_path(str(REPOSITORY / "tools/app-scenario"))
         with tempfile.TemporaryDirectory(prefix="nashi-accessibility-app-") as scratch:

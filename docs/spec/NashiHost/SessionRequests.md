@@ -170,7 +170,8 @@ input returns a failure diagnostic using the same response header.
 
 `nashi tap x,y` and `nashi type text` select the session as observation commands
 do. The explicit NashiHost server can supply tap and text providers returning
-whether delivery succeeded. UIKit handles a tap in the key window through
+whether delivery succeeded. UIKit takes a tap's point in the key window, gives it to the
+frontmost shown window it hits, with `systemUptime` as the touch's time, through
 its existing touch injection path (docs/spec/UIKit/TouchEvents.md). UIKit delivers text to the key window’s focused `UIKeyInput` via `insertText(_:)`.
 Without such a provider it rejects the request with `session has no text input provider`.
 Focus and direct editing observations are in `docs/spec/UIKit/TextInput.md`.

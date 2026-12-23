@@ -1400,6 +1400,14 @@ open class UIWindow: UIView {
             window.displayPendingDrawing()
         }
     }
+    // A tap on the screen goes to the frontmost shown window that it hits.
+    internal static func receiver(of point: CGPoint) -> (window: UIWindow, point: CGPoint)? {
+        for window in shownWindows.reversed().compactMap(\.window) where !window.isHidden {
+            let local = CGPoint(x: point.x - window.frame.minX, y: point.y - window.frame.minY)
+            if window.hitTest(local, with: nil) != nil { return (window, local) }
+        }
+        return nil
+    }
     internal weak var focusedResponder: UIResponder? { didSet { Self.updateKeyboard() } }
     private var controller: UIViewController?
     private var presentedController: UIViewController?
