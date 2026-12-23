@@ -1,0 +1,18 @@
+{
+  "probe": "UIKit/StringMeasurement/truncation_without_fragment_origin",
+  "records": [
+    {
+      "key": "alone",
+      "kind": "value",
+      "value": [0.0, -2.402344, 50.0, 20.0]
+    },
+    {
+      "key": "plain",
+      "kind": "value",
+      "value": [0.0, -2.402344, 50.0, 20.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "4d35d1064c7dba6869c5ca268c43361d33f287bcc5bd81ffea6bc44d6ea2945f"
+}

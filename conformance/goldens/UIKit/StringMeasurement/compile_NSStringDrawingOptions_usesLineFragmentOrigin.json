@@ -1,0 +1,13 @@
+{
+  "probe": "UIKit/StringMeasurement/compile_NSStringDrawingOptions_usesLineFragmentOrigin",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f89816fda9e52679dd5f8da4d0e56c5f7efa81521c98904dcf3452dc933a076a"
+}

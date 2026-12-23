@@ -1,0 +1,28 @@
+{
+  "probe": "UIKit/StringMeasurement/mixed_fonts_on_line_feed",
+  "records": [
+    {
+      "key": "size",
+      "kind": "value",
+      "value": [20.0, 40.0]
+    },
+    {
+      "key": "plain",
+      "kind": "value",
+      "value": [0.0, -2.402344, 20.0, 20.0]
+    },
+    {
+      "key": "fragment",
+      "kind": "value",
+      "value": [0.0, 0.0, 20.0, 40.0]
+    },
+    {
+      "key": "leading",
+      "kind": "value",
+      "value": [0.0, 0.0, 20.0, 40.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "3becf7c40001944f1bf9e5f20fcfdedd8d00faf28ff4b94560b87ea816c7cd54"
+}

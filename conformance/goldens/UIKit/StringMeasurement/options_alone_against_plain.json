@@ -1,0 +1,28 @@
+{
+  "probe": "UIKit/StringMeasurement/options_alone_against_plain",
+  "records": [
+    {
+      "key": "plain",
+      "kind": "value",
+      "value": [0.0, -3.390625, 30.0, 17.875]
+    },
+    {
+      "key": "leading",
+      "kind": "value",
+      "value": [0.0, -3.914063, 30.0, 18.398438]
+    },
+    {
+      "key": "truncates",
+      "kind": "value",
+      "value": [0.0, -3.390625, 30.0, 17.875]
+    },
+    {
+      "key": "natural",
+      "kind": "value",
+      "value": [0.0, -3.390625, 30.0, 17.875]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2d077c56ab65ea4d46c442213f49fb00f1bde4e4da3ca1e06ddee7e1a673935f"
+}

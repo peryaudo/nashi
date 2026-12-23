@@ -1,0 +1,24 @@
+{
+  "probe": "UIKit/StringMeasurement/plain_with_newline",
+  "records": [
+    {
+      "key": "0",
+      "kind": "value",
+      "value": [
+        [0.0, -2.402344, 20.0, 20.0],
+        [0.0, -2.402344, 20.0, 20.0]
+      ]
+    },
+    {
+      "key": "1",
+      "kind": "value",
+      "value": [
+        [0.0, -2.402344, 40.0, 20.0],
+        [0.0, -2.402344, 40.0, 20.0]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b98c760cc5dd2d7a4ca22bdc85dd086e6af51bbfa483afcf79107fa9d105ea7a"
+}

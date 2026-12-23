@@ -1,0 +1,28 @@
+{
+  "probe": "UIKit/StringMeasurement/mixed_fonts_larger_second_line",
+  "records": [
+    {
+      "key": "size",
+      "kind": "value",
+      "value": [35.59375, 75.75]
+    },
+    {
+      "key": "plain",
+      "kind": "value",
+      "value": [0.0, -2.402344, 20.0, 20.0]
+    },
+    {
+      "key": "fragment",
+      "kind": "value",
+      "value": [0.0, 0.0, 35.59375, 75.75]
+    },
+    {
+      "key": "leading",
+      "kind": "value",
+      "value": [0.0, 0.0, 35.59375, 76.796875]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "882aca381749f77e8465fcc3aa909c0f12f169972638676303b122cb9e96c902"
+}

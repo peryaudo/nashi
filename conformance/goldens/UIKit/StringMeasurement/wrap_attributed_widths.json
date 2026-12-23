@@ -1,0 +1,23 @@
+{
+  "probe": "UIKit/StringMeasurement/wrap_attributed_widths",
+  "records": [
+    {
+      "key": "0",
+      "kind": "value",
+      "value": [0.0, 0.0, 30.0, 80.0]
+    },
+    {
+      "key": "1",
+      "kind": "value",
+      "value": [0.0, 0.0, 70.0, 40.0]
+    },
+    {
+      "key": "2",
+      "kind": "value",
+      "value": [0.0, 0.0, 80.0, 40.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "afa512842b16bd5b2df576c62c8d9a0a5adae398a41a21db66e854399d7c3fc0"
+}

@@ -1,0 +1,26 @@
+{
+  "probe": "UIKit/StringMeasurement/limit_greatest_finite",
+  "records": [
+    {
+      "key": "0",
+      "kind": "value",
+      "value": [
+        [0.0, -2.402344, 70.0, 20.0],
+        [0.0, 0.0, 70.0, 20.0],
+        [0.0, 0.0, 70.0, 20.0]
+      ]
+    },
+    {
+      "key": "1",
+      "kind": "value",
+      "value": [
+        [0.0, -2.402344, 50.0, 20.0],
+        [0.0, 0.0, 40.0, 40.0],
+        [0.0, 0.0, 40.0, 40.0]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f4d2d5ba8a69cdb4bfc5bf8fd1747c7561bedb17f783c8e8de9dd96e120b0f09"
+}

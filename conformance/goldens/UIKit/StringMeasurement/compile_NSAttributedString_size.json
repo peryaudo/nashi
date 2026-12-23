@@ -1,0 +1,13 @@
+{
+  "probe": "UIKit/StringMeasurement/compile_NSAttributedString_size",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1498b46d50e6d9208e71f8217feaf9e64b78ca703b79d4a0a66a140908f607be"
+}

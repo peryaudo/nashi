@@ -1,0 +1,32 @@
+{
+  "probe": "UIKit/StringMeasurement/hollow_tapir_mirror",
+  "records": [
+    {
+      "key": "0",
+      "kind": "value",
+      "value": [
+        [20.55, 54.8],
+        [0.0, 0.0, 20.55, 54.8]
+      ]
+    },
+    {
+      "key": "1",
+      "kind": "value",
+      "value": [
+        [14.85, 39.6],
+        [0.0, 0.0, 14.85, 39.6]
+      ]
+    },
+    {
+      "key": "2",
+      "kind": "value",
+      "value": [
+        [32.025, 85.4],
+        [0.0, 0.0, 32.025, 85.4]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8fc432d2dedd6e515038dca2a356c5621bab33927149d423af777703f50f60cd"
+}

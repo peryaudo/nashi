@@ -1,0 +1,18 @@
+{
+  "probe": "UIKit/StringMeasurement/truncation_long_word",
+  "records": [
+    {
+      "key": "0",
+      "kind": "value",
+      "value": [0.0, 0.0, 50.0, 20.0]
+    },
+    {
+      "key": "1",
+      "kind": "value",
+      "value": [0.0, 0.0, 50.0, 40.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "006421109e71d6daab0e049105afe872ac17806072f83f499efefe99dc3e53c3"
+}

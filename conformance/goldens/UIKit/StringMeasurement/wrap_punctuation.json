@@ -1,0 +1,23 @@
+{
+  "probe": "UIKit/StringMeasurement/wrap_punctuation",
+  "records": [
+    {
+      "key": "0",
+      "kind": "value",
+      "value": [0.0, 0.0, 30.0, 60.0]
+    },
+    {
+      "key": "1",
+      "kind": "value",
+      "value": [0.0, 0.0, 30.0, 60.0]
+    },
+    {
+      "key": "2",
+      "kind": "value",
+      "value": [0.0, 0.0, 60.0, 40.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "82dd21fbaf8f3bef6fa3bcd82909df34b32bc3af9c50ddc5a9804e8b484e885d"
+}

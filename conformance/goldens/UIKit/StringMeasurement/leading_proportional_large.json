@@ -1,0 +1,33 @@
+{
+  "probe": "UIKit/StringMeasurement/leading_proportional_large",
+  "records": [
+    {
+      "key": "lineHeight",
+      "kind": "value",
+      "value": [53.625, 1.570313]
+    },
+    {
+      "key": "0",
+      "kind": "value",
+      "value": [
+        [0.0, 0.0, 58.710938, 53.625],
+        [0.0, 0.0, 58.710938, 55.195313],
+        [58.710938, 53.625],
+        [58.710938, 53.625]
+      ]
+    },
+    {
+      "key": "1",
+      "kind": "value",
+      "value": [
+        [0.0, 0.0, 58.710938, 160.875],
+        [0.0, 0.0, 58.710938, 165.585938],
+        [58.710938, 160.875],
+        [58.710938, 160.875]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "3c1cf590357bb55fd0ba9c5f8168d9edbd434bc53345a5ca606a04765d2c3cc7"
+}

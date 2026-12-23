@@ -1,0 +1,32 @@
+{
+  "probe": "UIKit/StringMeasurement/plain_small_limits",
+  "records": [
+    {
+      "key": "0",
+      "kind": "value",
+      "value": [
+        [0.0, -2.402344, 50.0, 20.0],
+        [0.0, -2.402344, 50.0, 20.0]
+      ]
+    },
+    {
+      "key": "1",
+      "kind": "value",
+      "value": [
+        [0.0, -2.402344, 110.0, 20.0],
+        [0.0, -2.402344, 110.0, 20.0]
+      ]
+    },
+    {
+      "key": "2",
+      "kind": "value",
+      "value": [
+        [0.0, -2.402344, 50.0, 20.0],
+        [0.0, -2.402344, 50.0, 20.0]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b2fbfc6843bf0c2d88f9e6713f4c8ccff90d9cf1fc41ea73b3661386018629c5"
+}

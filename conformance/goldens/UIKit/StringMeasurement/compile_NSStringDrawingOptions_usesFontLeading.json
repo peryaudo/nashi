@@ -1,0 +1,13 @@
+{
+  "probe": "UIKit/StringMeasurement/compile_NSStringDrawingOptions_usesFontLeading",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f4d3951db35554f4eee571bf988ae342998abf9e154e72379e991f2510faddee"
+}

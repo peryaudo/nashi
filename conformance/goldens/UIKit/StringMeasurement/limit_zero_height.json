@@ -1,0 +1,26 @@
+{
+  "probe": "UIKit/StringMeasurement/limit_zero_height",
+  "records": [
+    {
+      "key": "0",
+      "kind": "value",
+      "value": [
+        [0.0, -2.402344, 70.0, 20.0],
+        [0.0, 0.0, 70.0, 20.0],
+        [0.0, 0.0, 70.0, 20.0]
+      ]
+    },
+    {
+      "key": "1",
+      "kind": "value",
+      "value": [
+        [0.0, -2.402344, 70.0, 20.0],
+        [0.0, 0.0, 70.0, 20.0],
+        [0.0, 0.0, 70.0, 20.0]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "18e34f5218d93a151979a2a67fdd9ace85b0e0e5e2e1854998a867a8aa09657f"
+}

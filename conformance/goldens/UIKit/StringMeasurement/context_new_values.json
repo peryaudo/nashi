@@ -1,0 +1,23 @@
+{
+  "probe": "UIKit/StringMeasurement/context_new_values",
+  "records": [
+    {
+      "key": "minimum",
+      "kind": "value",
+      "value": 0.0
+    },
+    {
+      "key": "actual",
+      "kind": "value",
+      "value": 0.0
+    },
+    {
+      "key": "total",
+      "kind": "value",
+      "value": [0.0, 0.0, 0.0, 0.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "53fa6cd40113a0277f254288d05c8c52c8c363d55981b215a64a72af9e1018ef"
+}

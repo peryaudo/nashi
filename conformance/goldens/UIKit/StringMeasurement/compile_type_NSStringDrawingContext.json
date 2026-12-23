@@ -1,0 +1,13 @@
+{
+  "probe": "UIKit/StringMeasurement/compile_type_NSStringDrawingContext",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a5caf3436467e02326e80b69ac40a721a0224bba6ff6723d0a67c0d1544c4675"
+}

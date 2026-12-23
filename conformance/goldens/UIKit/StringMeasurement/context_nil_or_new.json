@@ -1,0 +1,28 @@
+{
+  "probe": "UIKit/StringMeasurement/context_nil_or_new",
+  "records": [
+    {
+      "key": "plain.nil",
+      "kind": "value",
+      "value": [0.0, -2.402344, 40.0, 20.0]
+    },
+    {
+      "key": "plain.new",
+      "kind": "value",
+      "value": [0.0, -2.402344, 40.0, 20.0]
+    },
+    {
+      "key": "fragment.nil",
+      "kind": "value",
+      "value": [0.0, 0.0, 40.0, 40.0]
+    },
+    {
+      "key": "fragment.new",
+      "kind": "value",
+      "value": [0.0, 0.0, 40.0, 40.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "239bf0a7ae878f6819d2945030e3ffbd94acf893af9fa5175e10581e9e1dda50"
+}

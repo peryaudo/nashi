@@ -1,0 +1,32 @@
+{
+  "probe": "UIKit/StringMeasurement/size_fractional_point_sizes",
+  "records": [
+    {
+      "key": "0",
+      "kind": "value",
+      "value": [
+        [56.25, 12.5],
+        [56.25, 12.5]
+      ]
+    },
+    {
+      "key": "1",
+      "kind": "value",
+      "value": [
+        [58.5, 13.0],
+        [58.5, 13.0]
+      ]
+    },
+    {
+      "key": "2",
+      "kind": "value",
+      "value": [
+        [64.8, 14.4],
+        [64.8, 14.4]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "4bc25120e48459464e0ba9bbc790909637a547b153ab0dd75c0b18afed7a3753"
+}

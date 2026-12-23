@@ -1,0 +1,40 @@
+{
+  "probe": "UIKit/StringMeasurement/silver_walrus_kettle",
+  "records": [
+    {
+      "key": "0",
+      "kind": "value",
+      "value": [
+        [0.0, 0.0, 20.0, 154.0],
+        [0.0, 0.0, 20.0, 154.0]
+      ]
+    },
+    {
+      "key": "1",
+      "kind": "value",
+      "value": [
+        [0.0, 0.0, 28.0, 98.0],
+        [0.0, 0.0, 28.0, 98.0]
+      ]
+    },
+    {
+      "key": "2",
+      "kind": "value",
+      "value": [
+        [0.0, 0.0, 35.0, 84.0],
+        [0.0, 0.0, 35.0, 84.0]
+      ]
+    },
+    {
+      "key": "3",
+      "kind": "value",
+      "value": [
+        [0.0, 0.0, 56.0, 56.0],
+        [0.0, 0.0, 56.0, 56.0]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2e21ccc891de71c19a37e0247e95bb94a81edc201b590130590823f5f16fe2b6"
+}

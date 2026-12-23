@@ -1,0 +1,33 @@
+{
+  "probe": "UIKit/StringMeasurement/marble_gecko_violin",
+  "records": [
+    {
+      "key": "0",
+      "kind": "value",
+      "value": [0.0, 0.0, 37.5, 30.0]
+    },
+    {
+      "key": "1",
+      "kind": "value",
+      "value": [0.0, 0.0, 37.5, 15.0]
+    },
+    {
+      "key": "2",
+      "kind": "value",
+      "value": [0.0, 0.0, 37.5, 15.0]
+    },
+    {
+      "key": "3",
+      "kind": "value",
+      "value": [0.0, 0.0, 37.5, 30.0]
+    },
+    {
+      "key": "4",
+      "kind": "value",
+      "value": [0.0, 0.0, 37.5, 15.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d079212cc2f0314d4203a84ecceccb0b6a24f7360bcf9d6699ba06d0d5e8bfd7"
+}

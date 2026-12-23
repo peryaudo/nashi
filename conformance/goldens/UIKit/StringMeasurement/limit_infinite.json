@@ -1,0 +1,26 @@
+{
+  "probe": "UIKit/StringMeasurement/limit_infinite",
+  "records": [
+    {
+      "key": "0",
+      "kind": "value",
+      "value": [
+        [0.0, -2.402344, 70.0, 20.0],
+        [0.0, 0.0, 70.0, 20.0],
+        [0.0, 0.0, 70.0, 20.0]
+      ]
+    },
+    {
+      "key": "1",
+      "kind": "value",
+      "value": [
+        [0.0, -2.402344, 50.0, 20.0],
+        [0.0, 0.0, 40.0, 40.0],
+        [0.0, 0.0, 40.0, 40.0]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "76292485e8d05462cb55037a9b821664f2a6730bc5fd381ab3f17918e727ede1"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "UIKit/StringMeasurement/compile_NSStringDrawingContext_minimumScaleFactor",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "723ad6ff35a5b07b4e071d22d0f7eaa78639ead86d48fd0f60a041cbf752c655"
+}

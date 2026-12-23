@@ -1,0 +1,33 @@
+{
+  "probe": "UIKit/StringMeasurement/leading_without_gap",
+  "records": [
+    {
+      "key": "lineHeight",
+      "kind": "value",
+      "value": [20.0, 0.0]
+    },
+    {
+      "key": "0",
+      "kind": "value",
+      "value": [
+        [0.0, 0.0, 20.0, 20.0],
+        [0.0, 0.0, 20.0, 20.0],
+        [20.0, 20.0],
+        [20.0, 20.0]
+      ]
+    },
+    {
+      "key": "1",
+      "kind": "value",
+      "value": [
+        [0.0, 0.0, 20.0, 60.0],
+        [0.0, 0.0, 20.0, 60.0],
+        [20.0, 60.0],
+        [20.0, 60.0]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "acf5a9c066928bc47fb1248c1fbb2269e4437faa70e758a4c77c856d3fa34bf1"
+}

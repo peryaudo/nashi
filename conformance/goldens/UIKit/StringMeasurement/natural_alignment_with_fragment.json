@@ -1,0 +1,24 @@
+{
+  "probe": "UIKit/StringMeasurement/natural_alignment_with_fragment",
+  "records": [
+    {
+      "key": "0",
+      "kind": "value",
+      "value": [
+        [0.0, 0.0, 40.0, 60.0],
+        [0.0, 0.0, 40.0, 60.0]
+      ]
+    },
+    {
+      "key": "1",
+      "kind": "value",
+      "value": [
+        [0.0, 0.0, 40.0, 40.0],
+        [0.0, 0.0, 40.0, 40.0]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7b7cbeb542dbf234d05a72b2ed1a06c8baaa9062f784667e133dd24af0ec9ef0"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "UIKit/StringMeasurement/compile_NSStringDrawingOptions_optionsResolvesNaturalAlignmentWithBaseWritingDirection",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "46e89e8b594e63ffa08918caab627ca72ce21621f6e6742fe2eacbadc4eafe59"
+}

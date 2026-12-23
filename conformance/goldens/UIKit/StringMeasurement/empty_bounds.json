@@ -1,0 +1,48 @@
+{
+  "probe": "UIKit/StringMeasurement/empty_bounds",
+  "records": [
+    {
+      "key": "plain.attributedBare",
+      "kind": "value",
+      "value": [0.0, -2.759766, 0.0, 13.8]
+    },
+    {
+      "key": "plain.attributedFont",
+      "kind": "value",
+      "value": [0.0, -2.759766, 0.0, 13.8]
+    },
+    {
+      "key": "plain.stringBare",
+      "kind": "value",
+      "value": [0.0, -2.759766, 0.0, 13.8]
+    },
+    {
+      "key": "plain.stringFont",
+      "kind": "value",
+      "value": [0.0, -2.402344, 0.0, 20.0]
+    },
+    {
+      "key": "fragment.attributedBare",
+      "kind": "value",
+      "value": [0.0, 0.0, 0.0, 13.8]
+    },
+    {
+      "key": "fragment.attributedFont",
+      "kind": "value",
+      "value": [0.0, 0.0, 0.0, 13.8]
+    },
+    {
+      "key": "fragment.stringBare",
+      "kind": "value",
+      "value": [0.0, 0.0, 0.0, 13.8]
+    },
+    {
+      "key": "fragment.stringFont",
+      "kind": "value",
+      "value": [0.0, 0.0, 0.0, 20.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a4518333876c212ce670d55e8ac876f1a7b4093aa4de14d408c5fc8e3289ca03"
+}

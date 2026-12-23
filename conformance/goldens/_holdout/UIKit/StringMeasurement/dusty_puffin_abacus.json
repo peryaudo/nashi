@@ -1,0 +1,26 @@
+{
+  "probe": "UIKit/StringMeasurement/dusty_puffin_abacus",
+  "records": [
+    {
+      "key": "0",
+      "kind": "value",
+      "value": [
+        [0.0, 0.0, 11.617676, 12.289063],
+        [0.0, 0.0, 11.617676, 12.648926],
+        [11.617676, 12.289063]
+      ]
+    },
+    {
+      "key": "1",
+      "kind": "value",
+      "value": [
+        [0.0, 0.0, 11.617676, 49.15625],
+        [0.0, 0.0, 11.617676, 50.595703],
+        [11.617676, 49.15625]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "08f9c9f7bab6fe9abc60ad0cde052dbdc58737301d7d3feaa5158580e6c6b547"
+}

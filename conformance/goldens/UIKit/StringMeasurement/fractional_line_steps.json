@@ -1,0 +1,35 @@
+{
+  "probe": "UIKit/StringMeasurement/fractional_line_steps",
+  "records": [
+    {
+      "key": "0",
+      "kind": "value",
+      "value": [
+        14.4,
+        [7.2, 43.2],
+        [0.0, 0.0, 7.2, 43.2]
+      ]
+    },
+    {
+      "key": "1",
+      "kind": "value",
+      "value": [
+        12.25,
+        [6.125, 36.75],
+        [0.0, 0.0, 6.125, 36.75]
+      ]
+    },
+    {
+      "key": "2",
+      "kind": "value",
+      "value": [
+        17.1,
+        [8.55, 51.3],
+        [0.0, 0.0, 8.55, 51.3]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "175e6625d3ab76a20bd6979be37fc80b1e976a13567c544462ccda7620603faf"
+}

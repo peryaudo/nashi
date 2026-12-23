@@ -1,0 +1,35 @@
+{
+  "probe": "UIKit/StringMeasurement/fractional_widths",
+  "records": [
+    {
+      "key": "0",
+      "kind": "value",
+      "value": [
+        [36.0, 14.4],
+        [0.0, -1.729688, 36.0, 14.4],
+        [36.0, 14.4]
+      ]
+    },
+    {
+      "key": "1",
+      "kind": "value",
+      "value": [
+        [42.75, 17.1],
+        [0.0, -2.054004, 42.75, 17.1],
+        [42.75, 17.1]
+      ]
+    },
+    {
+      "key": "2",
+      "kind": "value",
+      "value": [
+        [28.25, 11.3],
+        [0.0, -1.357324, 28.25, 11.3],
+        [28.25, 11.3]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "71f06124e1f464d33f9c6e1ac8566741dfdebee2c24895c7af4fca365965901e"
+}

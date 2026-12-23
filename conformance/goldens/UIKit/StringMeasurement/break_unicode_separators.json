@@ -1,0 +1,40 @@
+{
+  "probe": "UIKit/StringMeasurement/break_unicode_separators",
+  "records": [
+    {
+      "key": "0",
+      "kind": "value",
+      "value": [
+        [20.0, 40.0],
+        [0.0, 0.0, 20.0, 40.0]
+      ]
+    },
+    {
+      "key": "1",
+      "kind": "value",
+      "value": [
+        [20.0, 40.0],
+        [0.0, 0.0, 20.0, 40.0]
+      ]
+    },
+    {
+      "key": "2",
+      "kind": "value",
+      "value": [
+        [20.0, 40.0],
+        [0.0, 0.0, 20.0, 40.0]
+      ]
+    },
+    {
+      "key": "3",
+      "kind": "value",
+      "value": [
+        [20.0, 40.0],
+        [0.0, 0.0, 20.0, 40.0]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a87a16b0ebbbaf106df5aac2a4c50faedaa9f75b0678a765ac66f19fd562106a"
+}

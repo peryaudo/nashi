@@ -1,0 +1,40 @@
+{
+  "probe": "UIKit/StringMeasurement/copper_ibis_satchel",
+  "records": [
+    {
+      "key": "0",
+      "kind": "value",
+      "value": [
+        [6.0, 36.0],
+        [0.0, 0.0, 6.0, 36.0]
+      ]
+    },
+    {
+      "key": "1",
+      "kind": "value",
+      "value": [
+        [6.0, 36.0],
+        [0.0, 0.0, 6.0, 36.0]
+      ]
+    },
+    {
+      "key": "2",
+      "kind": "value",
+      "value": [
+        [6.0, 24.0],
+        [0.0, 0.0, 6.0, 24.0]
+      ]
+    },
+    {
+      "key": "3",
+      "kind": "value",
+      "value": [
+        [6.0, 36.0],
+        [0.0, 0.0, 6.0, 36.0]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a777c9aa79d3f3110e0a1324854a30458dc4472fd916f090f492847b7def8f3c"
+}

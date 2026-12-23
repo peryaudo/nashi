@@ -1,0 +1,28 @@
+{
+  "probe": "UIKit/StringMeasurement/empty_size",
+  "records": [
+    {
+      "key": "bare",
+      "kind": "value",
+      "value": [0.0, 13.8]
+    },
+    {
+      "key": "font",
+      "kind": "value",
+      "value": [0.0, 13.8]
+    },
+    {
+      "key": "mutable",
+      "kind": "value",
+      "value": [0.0, 13.8]
+    },
+    {
+      "key": "string",
+      "kind": "value",
+      "value": [0.0, 20.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "27ca850ebcb7fe974aa1c88d36093d803e9375541da95646348e91b8215d8c78"
+}

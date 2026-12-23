@@ -1,0 +1,23 @@
+{
+  "probe": "UIKit/StringMeasurement/crimson_egret_thimble",
+  "records": [
+    {
+      "key": "size",
+      "kind": "value",
+      "value": [65.349609, 27.929688]
+    },
+    {
+      "key": "plain",
+      "kind": "value",
+      "value": [0.0, -5.297852, 40.0, 27.929688]
+    },
+    {
+      "key": "wrapped",
+      "kind": "value",
+      "value": [0.0, 0.0, 33.349609, 45.929688]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "157cd79e5905bf2174cd0b546e4b592c5944261c114c837eed00f13fe70b25a9"
+}

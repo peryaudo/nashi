@@ -1,0 +1,26 @@
+{
+  "probe": "UIKit/StringMeasurement/quiet_badger_orchard",
+  "records": [
+    {
+      "key": "0",
+      "kind": "value",
+      "value": [
+        [57.937988, 25.695313],
+        [57.937988, 25.695313],
+        [0.0, 0.0, 57.937988, 25.695313]
+      ]
+    },
+    {
+      "key": "1",
+      "kind": "value",
+      "value": [
+        [143.615234, 25.695313],
+        [143.615234, 25.695313],
+        [0.0, 0.0, 143.615234, 25.695313]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "9bbf4e3fc4e0ef07ed564a8a764ad76566fe9667445f1fd4e43c91dfc7249bb7"
+}

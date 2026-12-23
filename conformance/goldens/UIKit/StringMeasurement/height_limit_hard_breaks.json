@@ -1,0 +1,32 @@
+{
+  "probe": "UIKit/StringMeasurement/height_limit_hard_breaks",
+  "records": [
+    {
+      "key": "0",
+      "kind": "value",
+      "value": [
+        [0.0, 0.0, 10.0, 20.0],
+        [0.0, 0.0, 10.0, 20.0]
+      ]
+    },
+    {
+      "key": "1",
+      "kind": "value",
+      "value": [
+        [0.0, 0.0, 10.0, 20.0],
+        [0.0, 0.0, 10.0, 20.0]
+      ]
+    },
+    {
+      "key": "2",
+      "kind": "value",
+      "value": [
+        [0.0, 0.0, 10.0, 40.0],
+        [0.0, 0.0, 10.0, 40.0]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e22408f150ef70ff6657b7ea629388cda88384beb1d180cee36dccbddb880f0f"
+}

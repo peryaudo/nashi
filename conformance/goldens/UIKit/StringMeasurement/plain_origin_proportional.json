@@ -1,0 +1,24 @@
+{
+  "probe": "UIKit/StringMeasurement/plain_origin_proportional",
+  "records": [
+    {
+      "key": "0",
+      "kind": "value",
+      "value": [
+        [0.0, -3.390625, 68.476563, 17.875],
+        [0.0, -3.390625, 68.476563, 17.875]
+      ]
+    },
+    {
+      "key": "1",
+      "kind": "value",
+      "value": [
+        [0.0, -3.390625, 19.570313, 17.875],
+        [0.0, -3.390625, 19.570313, 17.875]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "eac9311c956e10ca3f378cab23df6f16cfdb5b32dc3263c8e863c5e463e553ae"
+}

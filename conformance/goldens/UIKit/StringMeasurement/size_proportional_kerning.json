@@ -1,0 +1,48 @@
+{
+  "probe": "UIKit/StringMeasurement/size_proportional_kerning",
+  "records": [
+    {
+      "key": "0",
+      "kind": "value",
+      "value": [
+        [20.15625, 17.875],
+        [20.15625, 17.875]
+      ]
+    },
+    {
+      "key": "1",
+      "kind": "value",
+      "value": [
+        [16.898438, 17.875],
+        [16.898438, 17.875]
+      ]
+    },
+    {
+      "key": "2",
+      "kind": "value",
+      "value": [
+        [86.84375, 17.875],
+        [86.84375, 17.875]
+      ]
+    },
+    {
+      "key": "3",
+      "kind": "value",
+      "value": [
+        [10.671875, 17.875],
+        [10.671875, 17.875]
+      ]
+    },
+    {
+      "key": "4",
+      "kind": "value",
+      "value": [
+        [10.671875, 17.875],
+        [10.671875, 17.875]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a6ceb9b1cf977235de27681e35f5c209a0ec5a6eb0303a4715f0a157630c1f5b"
+}

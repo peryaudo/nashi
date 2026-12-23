@@ -1,0 +1,23 @@
+{
+  "probe": "UIKit/StringMeasurement/option_set_union",
+  "records": [
+    {
+      "key": "literal",
+      "kind": "value",
+      "value": 3
+    },
+    {
+      "key": "edited",
+      "kind": "value",
+      "value": 9
+    },
+    {
+      "key": "same",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ca9c14c8525e605b33391c2c18a9a56b06b511ac37f27837cbcb001b5197e4af"
+}

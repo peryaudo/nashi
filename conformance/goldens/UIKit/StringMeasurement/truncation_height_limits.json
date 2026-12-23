@@ -1,0 +1,23 @@
+{
+  "probe": "UIKit/StringMeasurement/truncation_height_limits",
+  "records": [
+    {
+      "key": "0",
+      "kind": "value",
+      "value": [0.0, 0.0, 50.0, 20.0]
+    },
+    {
+      "key": "1",
+      "kind": "value",
+      "value": [0.0, 0.0, 50.0, 40.0]
+    },
+    {
+      "key": "2",
+      "kind": "value",
+      "value": [0.0, 0.0, 40.0, 80.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "3010dbad052f342504c022d21bf433628a8f3f697834c90612fbd4d128642f26"
+}

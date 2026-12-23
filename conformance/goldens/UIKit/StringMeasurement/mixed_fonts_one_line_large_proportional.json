@@ -1,0 +1,28 @@
+{
+  "probe": "UIKit/StringMeasurement/mixed_fonts_one_line_large_proportional",
+  "records": [
+    {
+      "key": "size",
+      "kind": "value",
+      "value": [55.59375, 35.75]
+    },
+    {
+      "key": "plain",
+      "kind": "value",
+      "value": [0.0, -6.78125, 55.59375, 35.75]
+    },
+    {
+      "key": "fragment",
+      "kind": "value",
+      "value": [0.0, 0.0, 55.59375, 35.75]
+    },
+    {
+      "key": "leading",
+      "kind": "value",
+      "value": [0.0, 0.0, 55.59375, 36.796875]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b2dcdec9e8fda3f3ad18f06a138cc3e28548546eb6ca887a2e45a4e69816596e"
+}

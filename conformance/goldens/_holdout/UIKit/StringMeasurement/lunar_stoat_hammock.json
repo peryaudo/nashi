@@ -1,0 +1,23 @@
+{
+  "probe": "UIKit/StringMeasurement/lunar_stoat_hammock",
+  "records": [
+    {
+      "key": "whole",
+      "kind": "value",
+      "value": [25.347656, 26.8125]
+    },
+    {
+      "key": "split",
+      "kind": "value",
+      "value": [25.347656, 26.8125]
+    },
+    {
+      "key": "wrapped",
+      "kind": "value",
+      "value": [0.0, 0.0, 25.347656, 80.4375]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f5a6b44e6a11046551e75e1f4567f747635d1f6d6205f1a18556542d5e7dd909"
+}

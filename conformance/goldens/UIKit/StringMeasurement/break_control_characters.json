@@ -1,0 +1,40 @@
+{
+  "probe": "UIKit/StringMeasurement/break_control_characters",
+  "records": [
+    {
+      "key": "0",
+      "kind": "value",
+      "value": [
+        [40.0, 20.0],
+        [0.0, 0.0, 40.0, 20.0]
+      ]
+    },
+    {
+      "key": "1",
+      "kind": "value",
+      "value": [
+        [20.0, 40.0],
+        [0.0, 0.0, 20.0, 40.0]
+      ]
+    },
+    {
+      "key": "2",
+      "kind": "value",
+      "value": [
+        [20.0, 40.0],
+        [0.0, 0.0, 20.0, 40.0]
+      ]
+    },
+    {
+      "key": "3",
+      "kind": "value",
+      "value": [
+        [48.0, 20.0],
+        [0.0, 0.0, 48.0, 20.0]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2a5170fffe82957cebc19cde8eeb39ecd760b200422b7c4c7e01678b8dbb1e8c"
+}

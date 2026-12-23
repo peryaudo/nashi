@@ -1,0 +1,32 @@
+{
+  "probe": "UIKit/StringMeasurement/amber_otter_ledger",
+  "records": [
+    {
+      "key": "0",
+      "kind": "value",
+      "value": [
+        [39.0, 13.0],
+        [39.0, 13.0]
+      ]
+    },
+    {
+      "key": "1",
+      "kind": "value",
+      "value": [
+        [26.0, 13.0],
+        [26.0, 13.0]
+      ]
+    },
+    {
+      "key": "2",
+      "kind": "value",
+      "value": [
+        [6.5, 13.0],
+        [6.5, 13.0]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "27fa30725140b609d9c547133d0ff4527161604392ef65cd1ca3a6ec3f5a2dab"
+}

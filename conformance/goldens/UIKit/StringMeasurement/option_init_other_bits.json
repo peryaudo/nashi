@@ -1,0 +1,33 @@
+{
+  "probe": "UIKit/StringMeasurement/option_init_other_bits",
+  "records": [
+    {
+      "key": "0",
+      "kind": "value",
+      "value": [0, 0, 1]
+    },
+    {
+      "key": "1",
+      "kind": "value",
+      "value": [-1, 1, 0]
+    },
+    {
+      "key": "2",
+      "kind": "value",
+      "value": [1024, 0, 0]
+    },
+    {
+      "key": "3",
+      "kind": "value",
+      "value": [65, 1, 0]
+    },
+    {
+      "key": "4",
+      "kind": "value",
+      "value": [4, 0, 0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c3c9247c7c271497b9f9408c4d43a8970d577d7ef9c1e332587f20d5751fc88c"
+}

@@ -1,0 +1,28 @@
+{
+  "probe": "UIKit/StringMeasurement/pebble_marten_lantern",
+  "records": [
+    {
+      "key": "attributed",
+      "kind": "value",
+      "value": [0.0, 13.8]
+    },
+    {
+      "key": "string",
+      "kind": "value",
+      "value": [0.0, 23.460938]
+    },
+    {
+      "key": "fragment",
+      "kind": "value",
+      "value": [0.0, 0.0, 0.0, 23.460938]
+    },
+    {
+      "key": "plain",
+      "kind": "value",
+      "value": [0.0, -2.759766, 0.0, 13.8]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "6cf5bf8d33e975679f829227119211b028563d3300ede263b5cc8fa479ebd494"
+}

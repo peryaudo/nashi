@@ -1,0 +1,33 @@
+{
+  "probe": "UIKit/StringMeasurement/wrap_runs_of_spaces",
+  "records": [
+    {
+      "key": "0",
+      "kind": "value",
+      "value": [0.0, 0.0, 30.0, 40.0]
+    },
+    {
+      "key": "1",
+      "kind": "value",
+      "value": [0.0, 0.0, 50.0, 40.0]
+    },
+    {
+      "key": "2",
+      "kind": "value",
+      "value": [0.0, 0.0, 100.0, 20.0]
+    },
+    {
+      "key": "trailingWide",
+      "kind": "value",
+      "value": [0.0, 0.0, 50.0, 20.0]
+    },
+    {
+      "key": "trailingNarrow",
+      "kind": "value",
+      "value": [0.0, 0.0, 20.0, 20.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "4dfebbd8e10578e32691337063bc97e9b0b4ddf010bd67adfcd13144d0824f48"
+}

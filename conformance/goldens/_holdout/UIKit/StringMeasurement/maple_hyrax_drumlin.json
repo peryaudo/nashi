@@ -1,0 +1,23 @@
+{
+  "probe": "UIKit/StringMeasurement/maple_hyrax_drumlin",
+  "records": [
+    {
+      "key": "all",
+      "kind": "value",
+      "value": 555
+    },
+    {
+      "key": "outside",
+      "kind": "value",
+      "value": 258
+    },
+    {
+      "key": "meet",
+      "kind": "value",
+      "value": 9
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "09e9ff2d7aeb7d8d3d3a838b7be1c9e1c3291556f2c22d8a0590ba486360c663"
+}

@@ -1,0 +1,23 @@
+{
+  "probe": "UIKit/StringMeasurement/ochre_quail_bellows",
+  "records": [
+    {
+      "key": "size",
+      "kind": "value",
+      "value": [30.0, 70.21875]
+    },
+    {
+      "key": "fragment",
+      "kind": "value",
+      "value": [0.0, 0.0, 30.0, 70.21875]
+    },
+    {
+      "key": "leading",
+      "kind": "value",
+      "value": [0.0, 0.0, 30.0, 71.396484]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "0843242a2201b40098bdcd378b6927010b1b74418c20c30fe4acd2003af6e3ec"
+}

@@ -1,0 +1,33 @@
+{
+  "probe": "UIKit/StringMeasurement/wrap_word_widths",
+  "records": [
+    {
+      "key": "0",
+      "kind": "value",
+      "value": [0.0, 0.0, 30.0, 60.0]
+    },
+    {
+      "key": "1",
+      "kind": "value",
+      "value": [0.0, 0.0, 40.0, 60.0]
+    },
+    {
+      "key": "2",
+      "kind": "value",
+      "value": [0.0, 0.0, 70.0, 40.0]
+    },
+    {
+      "key": "3",
+      "kind": "value",
+      "value": [0.0, 0.0, 71.0, 40.0]
+    },
+    {
+      "key": "4",
+      "kind": "value",
+      "value": [0.0, 0.0, 110.0, 20.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "5d81081bae95b222eff944e8f37612b3d8c1cb2a9579de66dd11a339403cf2f2"
+}

@@ -1,0 +1,48 @@
+{
+  "probe": "UIKit/StringMeasurement/break_carriage_returns",
+  "records": [
+    {
+      "key": "0",
+      "kind": "value",
+      "value": [
+        [20.0, 40.0],
+        [0.0, 0.0, 20.0, 40.0]
+      ]
+    },
+    {
+      "key": "1",
+      "kind": "value",
+      "value": [
+        [20.0, 40.0],
+        [0.0, 0.0, 20.0, 40.0]
+      ]
+    },
+    {
+      "key": "2",
+      "kind": "value",
+      "value": [
+        [20.0, 40.0],
+        [0.0, 0.0, 20.0, 40.0]
+      ]
+    },
+    {
+      "key": "3",
+      "kind": "value",
+      "value": [
+        [20.0, 40.0],
+        [0.0, 0.0, 20.0, 40.0]
+      ]
+    },
+    {
+      "key": "4",
+      "kind": "value",
+      "value": [
+        [20.0, 60.0],
+        [0.0, 0.0, 20.0, 60.0]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "836fb384b32dff84ffa9c8056ffdd486eb5b50795ea87f8ae2868c14572c6736"
+}

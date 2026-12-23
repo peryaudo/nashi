@@ -1,0 +1,18 @@
+{
+  "probe": "UIKit/StringMeasurement/wrap_long_word",
+  "records": [
+    {
+      "key": "long",
+      "kind": "value",
+      "value": [0.0, 0.0, 30.0, 60.0]
+    },
+    {
+      "key": "narrow",
+      "kind": "value",
+      "value": [0.0, 0.0, 5.0, 60.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "34d7fd146b35e580eda36196c4ee91200222da64b3f4dcae79b1be83795a003d"
+}

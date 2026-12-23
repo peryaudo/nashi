@@ -1,0 +1,26 @@
+{
+  "probe": "UIKit/StringMeasurement/walnut_heron_parcel",
+  "records": [
+    {
+      "key": "0",
+      "kind": "value",
+      "value": [
+        [40.0, 48.0],
+        [40.0, 48.0],
+        [0.0, 0.0, 40.0, 48.0]
+      ]
+    },
+    {
+      "key": "1",
+      "kind": "value",
+      "value": [
+        [8.0, 48.0],
+        [8.0, 48.0],
+        [0.0, 0.0, 8.0, 48.0]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "05ddcde5743d673c21f078cd413083ff5b9c45b5e07a1afa585de8e4e8bcce5b"
+}

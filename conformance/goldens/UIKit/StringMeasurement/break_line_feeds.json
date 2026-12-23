@@ -1,0 +1,40 @@
+{
+  "probe": "UIKit/StringMeasurement/break_line_feeds",
+  "records": [
+    {
+      "key": "0",
+      "kind": "value",
+      "value": [
+        [0.0, 40.0],
+        [0.0, 0.0, 0.0, 40.0]
+      ]
+    },
+    {
+      "key": "1",
+      "kind": "value",
+      "value": [
+        [20.0, 40.0],
+        [0.0, 0.0, 20.0, 40.0]
+      ]
+    },
+    {
+      "key": "2",
+      "kind": "value",
+      "value": [
+        [20.0, 60.0],
+        [0.0, 0.0, 20.0, 60.0]
+      ]
+    },
+    {
+      "key": "3",
+      "kind": "value",
+      "value": [
+        [30.0, 60.0],
+        [0.0, 0.0, 30.0, 60.0]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "49beb9cb53dfe4c3d17b7edeef08a0efe0cdd487325c42991253085ee1a3bdd1"
+}

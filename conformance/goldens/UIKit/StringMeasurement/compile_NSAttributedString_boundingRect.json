@@ -1,0 +1,13 @@
+{
+  "probe": "UIKit/StringMeasurement/compile_NSAttributedString_boundingRect",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "0ab3a51ecd2c0e63c952a8ccc243fc5f0f268ea1a9bd8966a3faeaecba0bbde9"
+}

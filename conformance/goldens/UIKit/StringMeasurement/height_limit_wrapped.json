@@ -1,0 +1,43 @@
+{
+  "probe": "UIKit/StringMeasurement/height_limit_wrapped",
+  "records": [
+    {
+      "key": "0",
+      "kind": "value",
+      "value": [0.0, 0.0, 30.0, 20.0]
+    },
+    {
+      "key": "1",
+      "kind": "value",
+      "value": [0.0, 0.0, 30.0, 20.0]
+    },
+    {
+      "key": "2",
+      "kind": "value",
+      "value": [0.0, 0.0, 30.0, 20.0]
+    },
+    {
+      "key": "3",
+      "kind": "value",
+      "value": [0.0, 0.0, 30.0, 20.0]
+    },
+    {
+      "key": "4",
+      "kind": "value",
+      "value": [0.0, 0.0, 30.0, 40.0]
+    },
+    {
+      "key": "5",
+      "kind": "value",
+      "value": [0.0, 0.0, 30.0, 40.0]
+    },
+    {
+      "key": "6",
+      "kind": "value",
+      "value": [0.0, 0.0, 30.0, 60.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "bca40282e22d2721154477cf79dc323ae015c7cfde7d8c18eea784b597d6021d"
+}

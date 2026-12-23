@@ -1,0 +1,17 @@
+{
+  "probe": "UIKit/StringMeasurement/limit_zero_width",
+  "records": [
+    {
+      "key": "0",
+      "kind": "value",
+      "value": [
+        [0.0, -2.402344, 70.0, 20.0],
+        [0.0, 0.0, 70.0, 20.0],
+        [0.0, 0.0, 70.0, 20.0]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "79158fd0ac4ed43ee79102cf8bb3689cf37bbb7da54508656cef862f3be7161a"
+}

@@ -1,0 +1,24 @@
+{
+  "probe": "UIKit/StringMeasurement/context_after_measuring",
+  "records": [
+    {
+      "key": "string",
+      "kind": "value",
+      "value": [
+        1.0,
+        [0.0, 0.0, 40.0, 40.0]
+      ]
+    },
+    {
+      "key": "attributed",
+      "kind": "value",
+      "value": [
+        1.0,
+        [0.0, -2.402344, 30.0, 20.0]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "75319a1eb47164e5f3e738ecfe968de918b06cd9a7c7c09573f6cb51c0ece836"
+}

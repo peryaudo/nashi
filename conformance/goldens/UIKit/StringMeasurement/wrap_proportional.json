@@ -1,0 +1,23 @@
+{
+  "probe": "UIKit/StringMeasurement/wrap_proportional",
+  "records": [
+    {
+      "key": "0",
+      "kind": "value",
+      "value": [0.0, 0.0, 45.351563, 35.75]
+    },
+    {
+      "key": "1",
+      "kind": "value",
+      "value": [0.0, 0.0, 86.84375, 17.875]
+    },
+    {
+      "key": "2",
+      "kind": "value",
+      "value": [0.0, 0.0, 36.460938, 71.5]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b3f1004057133dfb898eb1f5396f0da2187cd3716cb67c6e7ebda59082c9e001"
+}

@@ -1,0 +1,24 @@
+{
+  "probe": "UIKit/StringMeasurement/plain_origin_square_face",
+  "records": [
+    {
+      "key": "0",
+      "kind": "value",
+      "value": [
+        [0.0, -2.402344, 90.0, 20.0],
+        [0.0, -2.402344, 90.0, 20.0]
+      ]
+    },
+    {
+      "key": "1",
+      "kind": "value",
+      "value": [
+        [0.0, -2.402344, 20.0, 20.0],
+        [0.0, -2.402344, 20.0, 20.0]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "cf1ce2a78890b19354386fab3214acdb8486e8c4bca8e743dfa12cccda0968a8"
+}

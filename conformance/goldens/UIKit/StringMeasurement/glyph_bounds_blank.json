@@ -1,0 +1,32 @@
+{
+  "probe": "UIKit/StringMeasurement/glyph_bounds_blank",
+  "records": [
+    {
+      "key": "0",
+      "kind": "value",
+      "value": [
+        [0.0, 0.0, 0.0, 0.0],
+        [0.0, 0.0, 0.0, 0.0]
+      ]
+    },
+    {
+      "key": "1",
+      "kind": "value",
+      "value": [
+        [0.0, 0.0, 0.0, 0.0],
+        [0.0, 0.0, 0.0, 0.0]
+      ]
+    },
+    {
+      "key": "2",
+      "kind": "value",
+      "value": [
+        [4.445313, 0.0, 4.445313, 0.0],
+        [4.445313, 0.0, 4.445313, 0.0]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "5102d45755e1c12078b3ab7a8c3c581de682de1a0608e368a215d90f6bba40ab"
+}

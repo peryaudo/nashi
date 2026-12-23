@@ -1,0 +1,32 @@
+{
+  "probe": "UIKit/StringMeasurement/size_multiple_lines",
+  "records": [
+    {
+      "key": "0",
+      "kind": "value",
+      "value": [
+        [20.0, 40.0],
+        [20.0, 40.0]
+      ]
+    },
+    {
+      "key": "1",
+      "kind": "value",
+      "value": [
+        [30.0, 40.0],
+        [30.0, 40.0]
+      ]
+    },
+    {
+      "key": "2",
+      "kind": "value",
+      "value": [
+        [40.0, 60.0],
+        [40.0, 60.0]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8d6e6249f549ee92d0081f952eda7aa54d899f70ee9b7ca9b15a59ac26227242"
+}

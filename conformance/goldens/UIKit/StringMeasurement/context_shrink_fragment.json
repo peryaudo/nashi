@@ -1,0 +1,23 @@
+{
+  "probe": "UIKit/StringMeasurement/context_shrink_fragment",
+  "records": [
+    {
+      "key": "bounds",
+      "kind": "value",
+      "value": [0.0, 0.0, 39.375, 40.0]
+    },
+    {
+      "key": "actual",
+      "kind": "value",
+      "value": 0.5625
+    },
+    {
+      "key": "total",
+      "kind": "value",
+      "value": [0.0, 0.0, 39.375, 40.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8f15085358928b477e2609313164e2ec361999538cc4af5619eea24a63ce8ae5"
+}

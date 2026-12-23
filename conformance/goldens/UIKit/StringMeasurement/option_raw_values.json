@@ -1,0 +1,33 @@
+{
+  "probe": "UIKit/StringMeasurement/option_raw_values",
+  "records": [
+    {
+      "key": "fragment",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "leading",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "device",
+      "kind": "value",
+      "value": 8
+    },
+    {
+      "key": "truncates",
+      "kind": "value",
+      "value": 32
+    },
+    {
+      "key": "natural",
+      "kind": "value",
+      "value": 512
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ca617ea843213fd6d530398d3a40499d88f7ec68c2facc9f0b52c2c1e66991f6"
+}

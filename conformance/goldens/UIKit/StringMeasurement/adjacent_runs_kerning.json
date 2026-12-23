@@ -1,0 +1,28 @@
+{
+  "probe": "UIKit/StringMeasurement/adjacent_runs_kerning",
+  "records": [
+    {
+      "key": "whole",
+      "kind": "value",
+      "value": [20.15625, 17.875]
+    },
+    {
+      "key": "splitSameFont",
+      "kind": "value",
+      "value": [20.15625, 17.875]
+    },
+    {
+      "key": "splitOtherSize",
+      "kind": "value",
+      "value": [22.010742, 18.992188]
+    },
+    {
+      "key": "splitBold",
+      "kind": "value",
+      "value": [16.0, 16.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "5f1fe22f4b81ed605b1f1fbc63bb807e91a586db45d9ad0c4ce019180166b4bc"
+}

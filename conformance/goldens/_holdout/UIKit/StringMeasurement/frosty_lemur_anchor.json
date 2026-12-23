@@ -1,0 +1,28 @@
+{
+  "probe": "UIKit/StringMeasurement/frosty_lemur_anchor",
+  "records": [
+    {
+      "key": "0",
+      "kind": "value",
+      "value": [0.0, 0.0, 63.0, 18.0]
+    },
+    {
+      "key": "1",
+      "kind": "value",
+      "value": [0.0, 0.0, 63.0, 36.0]
+    },
+    {
+      "key": "2",
+      "kind": "value",
+      "value": [0.0, 0.0, 54.0, 72.0]
+    },
+    {
+      "key": "alone",
+      "kind": "value",
+      "value": [0.0, -2.162109, 72.0, 18.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "fb1e46d7dfb7b6ce712b2b13ec333a3a01ef26cbf9dbfb8c8b8dbf7a7cebad11"
+}
