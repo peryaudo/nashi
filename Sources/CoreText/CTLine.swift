@@ -49,7 +49,7 @@ internal func lineStyle(_ text: NSAttributedString, member: String) -> (font: CT
         selected = font
         location = NSMaxRange(range)
     }
-    guard let selected, selected.stretchesAxes, selected.runs(text.string) != nil else { nashiUnimplemented(member) }
+    guard let selected, selected.hasMeasurableMatrix, selected.runs(text.string) != nil else { nashiUnimplemented(member) }
     return (selected, paints)
 }
 

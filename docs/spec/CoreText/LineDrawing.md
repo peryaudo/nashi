@@ -144,29 +144,24 @@ Later questions
 - U29. The shaper's offset of a combining mark does not pass through a text matrix of scale 2
   (`line_scaled_matrix`).
 - U30. Drawing an empty line keeps the context's fill color (`line_empty_and_newline`).
-
-## Asked, not yet answered
-
-The probes named record these; the goldens on hand do not hold the new records yet.
-
-- U31. A font matrix that only translates, rotates or shears: the typographic bounds, ascent and cap height, and
-  where `CTLineDraw` leaves the text position (`path_font_matrix_order`). The implementation takes a translating
-  matrix as no matrix; lines and vertical metrics of a rotated or sheared one are not implemented.
-- U32. Under `.fillClip`, whether the second color run of a line is painted before or after the first run clips
-  (`mode_painted_clips`). The implementation clips each run before the next is painted.
+- U31. Font matrices that rotate, shear or stretch: widths and advances are multiplied by a, ascent, descent,
+  leading and cap height by d, advances stay horizontal, and `CTLineDraw` leaves the text position. A matrix
+  that only translates measures and advances the position as no matrix (`path_font_matrix_order`).
+- U32. Under `.fillClip` the second color run of a line is painted after the first run clips, so it does not
+  show, and the two clips intersect (`mode_painted_clips`).
 
 ## Not probed
 
 Each names what the implementation does and the inputs that would settle it.
 
-- A font matrix with rotation, shear, a negative or a zero factor: paths and `CTFontDrawGlyphs` apply it to
-  outlines; its lines and vertical metrics are not implemented. Cap height, x height and frames of a font with
-  any matrix are not implemented (draw and measure with each).
-- A font matrix that only translates is taken as no matrix, so its line advances the text position (draw a line
-  of such a font and read the position).
+- A font matrix whose a or d is zero or negative: paths and `CTFontDrawGlyphs` apply it to outlines; its
+  lines and vertical metrics are not implemented (draw and measure with a = -1, then d = 0).
+- The x height and frames of a font with a matrix, and the offset of a combining mark in a line of one, are not
+  observed: x height and frames are not implemented, and the offset goes by a and d (read the x height, lay out
+  a frame, and draw a mark, with the matrix (0.8, 0.6, -0.6, 0.8)).
 - Under a clip mode, a `CTFontDrawGlyphs` call without any outline leaves nothing to paint, as the space line
-  does, and the painting modes `fillClip`, `strokeClip` and `fillStrokeClip` clip each color run before the next
-  is painted (a space glyph, and a line of two colors, then a fill).
+  does, and `strokeClip` and `fillStrokeClip` clip each color run before the next is painted, as `fillClip` does (a
+  space glyph, and a line of two colors, then a fill).
 - Ranges that all take the context's color but differ in their color attribute are one run (two such ranges
   under `.clip`).
 - A clip mode together with `invisible` or a count of 0 keeping the clip: count 0 changes nothing here (count 0
