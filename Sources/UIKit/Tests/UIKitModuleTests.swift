@@ -13,6 +13,10 @@
 import Foundation
 import XCTest
 
+/// The hang limit of a compiled test program. It only ends a program that hangs: 20 seconds ended
+/// one that was still running on a fully loaded machine.
+private let hungProgramSeconds = 300
+
 private let repository = URL(fileURLWithPath: #filePath).deletingLastPathComponent().deletingLastPathComponent()
     .deletingLastPathComponent().deletingLastPathComponent()
 private let moduleTool = repository.appendingPathComponent("Sources/UIKit/build-module").path
@@ -1812,7 +1816,7 @@ final class UIKitAppLaunchTests: XCTestCase {
                 : trace + "\n" + delegate + "\n_ = UIApplicationMain(CommandLine.argc, CommandLine.unsafeArgv, nil, NSStringFromClass(LaunchDelegate.self))"
             let compiled = try build.compile(source, name: "launch-\(useMain)", with: build.flags, parseAsLibrary: useMain)
             XCTAssertTrue(compiled.ended.silentSuccess, compiled.ended.everything)
-            let ran = try execute([compiled.program.path], seconds: 10)
+            let ran = try execute([compiled.program.path], seconds: hungProgramSeconds)
             XCTAssertEqual(ran.status, 0, ran.everything)
             XCTAssertFalse(ran.signalled, ran.everything)
             XCTAssertEqual(ran.output, "launch verified\n")
@@ -1874,7 +1878,7 @@ final class UIKitAppLaunchTests: XCTestCase {
             XCTFail(compiled.ended.everything)
             return
         }
-        let ran = try execute([compiled.program.path], seconds: 10)
+        let ran = try execute([compiled.program.path], seconds: hungProgramSeconds)
         XCTAssertTrue(ran.silentSuccess, ran.everything)
     }
 
@@ -1927,7 +1931,7 @@ final class UIKitAppLaunchTests: XCTestCase {
             XCTFail(compiled.ended.everything)
             return
         }
-        let ran = try execute([compiled.program.path], seconds: 10)
+        let ran = try execute([compiled.program.path], seconds: hungProgramSeconds)
         XCTAssertTrue(ran.silentSuccess, ran.everything)
     }
 
@@ -2226,7 +2230,7 @@ final class UIKitAppLaunchTests: XCTestCase {
             """
         let compiled = try build.compile(source, name: "root-reentrancy", with: build.flags)
         XCTAssertTrue(compiled.ended.silentSuccess, compiled.ended.everything)
-        let ran = try execute([compiled.program.path], seconds: 10)
+        let ran = try execute([compiled.program.path], seconds: hungProgramSeconds)
         XCTAssertEqual(ran.status, 0, ran.everything)
         XCTAssertFalse(ran.signalled, ran.everything)
         XCTAssertEqual(ran.output, "reentrancy verified\n")
@@ -2847,7 +2851,7 @@ final class SwiftUIAppSceneTests: XCTestCase {
             let ran = try execute(["/usr/bin/env",
                                    "NASHI_SYSTEM_FONT_REGULAR=\(fonts.appendingPathComponent("LiberationSans-Regular.ttf").path)",
                                    "NASHI_SYSTEM_FONT_BOLD=\(fonts.appendingPathComponent("LiberationSans-Bold.ttf").path)",
-                                   compiled.program.path, title], seconds: 20)
+                                   compiled.program.path, title], seconds: hungProgramSeconds)
             XCTAssertEqual(ran.status, 0, "\(title): \(ran.everything)")
             XCTAssertFalse(ran.signalled, "\(title): \(ran.everything)")
             XCTAssertEqual(ran.output, "content verified\n", title)
@@ -3592,7 +3596,7 @@ final class SwiftUIAppSceneTests: XCTestCase {
             """#
         let compiled = try build.compile(source, name: "swiftui-scene-state", with: flags, parseAsLibrary: true)
         XCTAssertTrue(compiled.ended.silentSuccess, compiled.ended.everything)
-        let ran = try execute([compiled.program.path], seconds: 10)
+        let ran = try execute([compiled.program.path], seconds: hungProgramSeconds)
         XCTAssertEqual(ran.status, 0, ran.everything)
         XCTAssertFalse(ran.signalled, ran.everything)
         XCTAssertEqual(ran.output, "SwiftUI scene state verified\n")
@@ -3675,7 +3679,7 @@ final class SwiftUIAppSceneTests: XCTestCase {
             """#
         let compiled = try build.compile(source, name: "swiftui-app-state", with: flags, parseAsLibrary: true)
         XCTAssertTrue(compiled.ended.silentSuccess, compiled.ended.everything)
-        let ran = try execute([compiled.program.path], seconds: 10)
+        let ran = try execute([compiled.program.path], seconds: hungProgramSeconds)
         XCTAssertEqual(ran.status, 0, ran.everything)
         XCTAssertFalse(ran.signalled, ran.everything)
         XCTAssertEqual(ran.output, "SwiftUI app state verified\n")
@@ -3783,7 +3787,7 @@ final class SwiftUIAppSceneTests: XCTestCase {
             let ran = try execute(["/usr/bin/env",
                                    "NASHI_SYSTEM_FONT_REGULAR=\(fonts.appendingPathComponent("LiberationSans-Regular.ttf").path)",
                                    "NASHI_SYSTEM_FONT_BOLD=\(fonts.appendingPathComponent("LiberationSans-Bold.ttf").path)",
-                                   compiled.program.path, kind], seconds: 10)
+                                   compiled.program.path, kind], seconds: hungProgramSeconds)
             XCTAssertEqual(ran.status, 0, "\(kind): \(ran.everything)")
             XCTAssertFalse(ran.signalled, "\(kind): \(ran.everything)")
             XCTAssertEqual(ran.output, "inline title verified\n", kind)
@@ -3891,7 +3895,7 @@ final class SwiftUIAppSceneTests: XCTestCase {
             let ran = try execute(["/usr/bin/env",
                                    "NASHI_SYSTEM_FONT_REGULAR=\(fonts.appendingPathComponent("LiberationSans-Regular.ttf").path)",
                                    "NASHI_SYSTEM_FONT_BOLD=\(fonts.appendingPathComponent("LiberationSans-Bold.ttf").path)",
-                                   compiled.program.path, kind], seconds: 10)
+                                   compiled.program.path, kind], seconds: hungProgramSeconds)
             XCTAssertEqual(ran.status, 0, "\(kind): \(ran.everything)")
             XCTAssertFalse(ran.signalled, "\(kind): \(ran.everything)")
             XCTAssertEqual(ran.output, "magnifier verified\n", kind)
@@ -4032,7 +4036,7 @@ final class SwiftUIAppSceneTests: XCTestCase {
             let ran = try execute(["/usr/bin/env",
                                    "NASHI_SYSTEM_FONT_REGULAR=\(fonts.appendingPathComponent("LiberationSans-Regular.ttf").path)",
                                    "NASHI_SYSTEM_FONT_BOLD=\(fonts.appendingPathComponent("LiberationSans-Bold.ttf").path)",
-                                   compiled.program.path, kind], seconds: 10)
+                                   compiled.program.path, kind], seconds: hungProgramSeconds)
             XCTAssertEqual(ran.status, 0, "\(kind): \(ran.everything)")
             XCTAssertFalse(ran.signalled, "\(kind): \(ran.everything)")
             XCTAssertEqual(ran.output, "magnifier verified\n", kind)
@@ -4161,7 +4165,7 @@ final class SwiftUIAppSceneTests: XCTestCase {
             let ran = try execute(["/usr/bin/env",
                                    "NASHI_SYSTEM_FONT_REGULAR=\(fonts.appendingPathComponent("LiberationSans-Regular.ttf").path)",
                                    "NASHI_SYSTEM_FONT_BOLD=\(fonts.appendingPathComponent("LiberationSans-Bold.ttf").path)",
-                                   compiled.program.path, kind], seconds: 20)
+                                   compiled.program.path, kind], seconds: hungProgramSeconds)
             XCTAssertEqual(ran.status, 0, "\(kind): \(ran.everything)")
             XCTAssertFalse(ran.signalled, "\(kind): \(ran.everything)")
             XCTAssertEqual(ran.output, "magnifier verified\n", kind)
@@ -4291,7 +4295,7 @@ final class SwiftUIAppSceneTests: XCTestCase {
             let ran = try execute(["/usr/bin/env",
                                    "NASHI_SYSTEM_FONT_REGULAR=\(fonts.appendingPathComponent("LiberationSans-Regular.ttf").path)",
                                    "NASHI_SYSTEM_FONT_BOLD=\(fonts.appendingPathComponent("LiberationSans-Bold.ttf").path)",
-                                   compiled.program.path, kind], seconds: 20)
+                                   compiled.program.path, kind], seconds: hungProgramSeconds)
             XCTAssertEqual(ran.status, 0, "\(kind): \(ran.everything)")
             XCTAssertFalse(ran.signalled, "\(kind): \(ran.everything)")
             XCTAssertEqual(ran.output, "magnifier verified\n", kind)
@@ -4392,7 +4396,7 @@ final class SwiftUIAppSceneTests: XCTestCase {
             let ran = try execute(["/usr/bin/env",
                                    "NASHI_SYSTEM_FONT_REGULAR=\(fonts.appendingPathComponent("LiberationSans-Regular.ttf").path)",
                                    "NASHI_SYSTEM_FONT_BOLD=\(fonts.appendingPathComponent("LiberationSans-Bold.ttf").path)",
-                                   compiled.program.path, kind], seconds: 10)
+                                   compiled.program.path, kind], seconds: hungProgramSeconds)
             XCTAssertEqual(ran.status, 0, ran.everything)
             XCTAssertFalse(ran.signalled, ran.everything)
             XCTAssertEqual(ran.output, "large title verified\n")
@@ -4430,7 +4434,7 @@ final class SwiftUIAppSceneTests: XCTestCase {
             """#
         let compiled = try build.compile(source, name: "swiftui-window", with: flags, parseAsLibrary: true)
         XCTAssertTrue(compiled.ended.silentSuccess, compiled.ended.everything)
-        let ran = try execute([compiled.program.path], seconds: 10)
+        let ran = try execute([compiled.program.path], seconds: hungProgramSeconds)
         XCTAssertEqual(ran.status, 0, ran.everything)
         XCTAssertFalse(ran.signalled, ran.everything)
         XCTAssertEqual(ran.output, "SwiftUI window verified\n")
@@ -4520,7 +4524,7 @@ final class SwiftUIAppSceneTests: XCTestCase {
             """#
         let compiled = try build.compile(source, name: "swiftui-launch", with: flags, parseAsLibrary: true)
         XCTAssertTrue(compiled.ended.silentSuccess, compiled.ended.everything)
-        let ran = try execute([compiled.program.path], seconds: 10)
+        let ran = try execute([compiled.program.path], seconds: hungProgramSeconds)
         XCTAssertEqual(ran.status, 0, ran.everything)
         XCTAssertFalse(ran.signalled, ran.everything)
         XCTAssertEqual(ran.output, "SwiftUI launch verified\n")
@@ -4666,7 +4670,7 @@ final class UIKitSceneLifecycleTests: XCTestCase {
             """
         let compiled = try build.compile(source, name: "scene-launch", with: flags, parseAsLibrary: true)
         XCTAssertTrue(compiled.ended.silentSuccess, compiled.ended.everything)
-        let ran = try execute([compiled.program.path], seconds: 10)
+        let ran = try execute([compiled.program.path], seconds: hungProgramSeconds)
         XCTAssertEqual(ran.status, 0, ran.everything)
         XCTAssertFalse(ran.signalled, ran.everything)
         XCTAssertEqual(ran.output, "scene verified\n")
@@ -4742,7 +4746,7 @@ final class UIKitSceneLifecycleTests: XCTestCase {
                     let data = try PropertyListSerialization.data(fromPropertyList: info, format: .xml, options: 0)
                     try data.write(to: compiled.program.deletingLastPathComponent().appendingPathComponent("Info.plist"))
                 }
-                let ran = try execute([compiled.program.path], seconds: 10)
+                let ran = try execute([compiled.program.path], seconds: hungProgramSeconds)
                 XCTAssertEqual(ran.status, 0, ran.everything)
                 XCTAssertFalse(ran.signalled, ran.everything)
                 XCTAssertEqual(ran.output, "configuration verified\n")
