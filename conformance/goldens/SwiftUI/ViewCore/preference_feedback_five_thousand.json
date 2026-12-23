@@ -1,0 +1,148 @@
+{
+  "probe": "SwiftUI/ViewCore/preference_feedback_five_thousand",
+  "records": [
+    {
+      "key": "attachBodyCount",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "attachDeliveryCount",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "attachWrites",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "attachLastDelivered",
+      "kind": "value",
+      "value": -1
+    },
+    {
+      "key": "layoutBodyCount",
+      "kind": "value",
+      "value": 5001
+    },
+    {
+      "key": "layoutDeliveryCount",
+      "kind": "value",
+      "value": 5001
+    },
+    {
+      "key": "layoutWrites",
+      "kind": "value",
+      "value": 5000
+    },
+    {
+      "key": "layoutLastDelivered",
+      "kind": "value",
+      "value": 5001
+    },
+    {
+      "key": "turn0BodyCount",
+      "kind": "value",
+      "value": 5001
+    },
+    {
+      "key": "turn0DeliveryCount",
+      "kind": "value",
+      "value": 5001
+    },
+    {
+      "key": "turn0Writes",
+      "kind": "value",
+      "value": 5000
+    },
+    {
+      "key": "turn0LastDelivered",
+      "kind": "value",
+      "value": 5001
+    },
+    {
+      "key": "turn1BodyCount",
+      "kind": "value",
+      "value": 5001
+    },
+    {
+      "key": "turn1DeliveryCount",
+      "kind": "value",
+      "value": 5001
+    },
+    {
+      "key": "turn1Writes",
+      "kind": "value",
+      "value": 5000
+    },
+    {
+      "key": "turn1LastDelivered",
+      "kind": "value",
+      "value": 5001
+    },
+    {
+      "key": "turn2BodyCount",
+      "kind": "value",
+      "value": 5001
+    },
+    {
+      "key": "turn2DeliveryCount",
+      "kind": "value",
+      "value": 5001
+    },
+    {
+      "key": "turn2Writes",
+      "kind": "value",
+      "value": 5000
+    },
+    {
+      "key": "turn2LastDelivered",
+      "kind": "value",
+      "value": 5001
+    },
+    {
+      "key": "turn3BodyCount",
+      "kind": "value",
+      "value": 5001
+    },
+    {
+      "key": "turn3DeliveryCount",
+      "kind": "value",
+      "value": 5001
+    },
+    {
+      "key": "turn3Writes",
+      "kind": "value",
+      "value": 5000
+    },
+    {
+      "key": "turn3LastDelivered",
+      "kind": "value",
+      "value": 5001
+    },
+    {
+      "key": "turn4BodyCount",
+      "kind": "value",
+      "value": 5001
+    },
+    {
+      "key": "turn4DeliveryCount",
+      "kind": "value",
+      "value": 5001
+    },
+    {
+      "key": "turn4Writes",
+      "kind": "value",
+      "value": 5000
+    },
+    {
+      "key": "turn4LastDelivered",
+      "kind": "value",
+      "value": 5001
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "51f13d651b6346d721bbad3bc876972b34a50253390c1fcf6212551280a331eb"
+}
