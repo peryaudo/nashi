@@ -302,9 +302,9 @@ open class NSMutableParagraphStyle: NSParagraphStyle {
         values.isReplaced = true
     }
 
-    /// Inserts before the first stop farther from the margin, after those at the same location.
+    /// Inserts after the last stop no farther from the margin, looking from the end: the array may be unsorted.
     open func addTabStop(_ anObject: NSTextTab) {
-        let index = values.tabStops.firstIndex { $0.location > anObject.location } ?? values.tabStops.endIndex
+        let index = values.tabStops.lastIndex { $0.location <= anObject.location }.map { $0 + 1 } ?? 0
         values.tabStops.insert(anObject, at: index)
     }
 
