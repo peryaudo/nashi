@@ -203,7 +203,7 @@ def differences(mac, linux):
     out = []
     try:
         golden, actual = (compare.loads(json.dumps(dict(side["record"], key="case"))) for side in (mac, linux))
-        compare.compare_record(golden, actual, "case", out, False)
+        compare.compare_record(golden, actual, "case", out, system_font=False, jpeg=False)
     except (ValueError, compare.Malformed) as error:
         out.append("malformed record: %s" % error)
     except decimal.DecimalException as error:
