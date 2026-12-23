@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # SPDX-License-Identifier: Apache-2.0
-"""Clone the 20 TARGET_APPS at pinned commits (PROMPT.md §9.2, §9.1 M1).
+"""Clone the 21 TARGET_APPS at pinned commits (PROMPT.md §9.2, §9.1 M1).
 
     tools/clone-apps [<name>...]            clone the apps (all, or those named) and pin new ones
     tools/clone-apps --check                check apps/PINS.json and the clones that are there
@@ -18,9 +18,9 @@ apps/PINS.json (schema 1)
 This docstring is the one statement of the file's format, for this tool and for every reader
 (tools/api-usage, the app workflows); its number rises with every incompatible change.
 
-    {"schema": 1, "apps": [<entry>, ... 20 entries, in the order of §9.2]}
+    {"schema": 1, "apps": [<entry>, ... 21 entries, in the order of §9.2]}
 
-Every entry has `index` (1 to 20), `name` (the directory below apps/), `repository` (owner/name
+Every entry has `index` (1 to 21), `name` (the directory below apps/), `repository` (owner/name
 on github.com), and `status`, and by status:
 
 - `pinned`: `commit`, the 40 lower-case hexadecimal digits of the commit the app was at when it
@@ -53,6 +53,10 @@ Package pins are saved before fetching their repositories, so retries use the sa
 Each package checkout follows the cloning and submodule rules below.
 --check reports the package pins even when their app is absent, and checks the package clones
 when present. If the app is present, every declared package must be pinned and cloned.
+
+git runs without the user's credentials, except for the repositories of PRIVATE_APPS, which the
+human named: only the two commands that name such a repository's own URL (ls-remote and fetch)
+may use them, never a package or a submodule of it.
 
 A new app is pinned to the commit its default branch has at that moment. A pinned app is fetched
 at exactly its pin. The clone is shallow (that one commit), has no remote, and takes no Git LFS
@@ -141,7 +145,11 @@ TARGET_APPS = (
     ("pocket-casts-ios", "Automattic/pocket-casts-ios"),
     ("kickstarter-ios-oss", "kickstarter/ios-oss"),
     ("firefox-ios", "mozilla-mobile/firefox-ios"),
+    ("fizzlemo-ios", "peryaudo/fizzlemo-ios"),
 )
+
+# The repositories that need the user's GitHub sign-in to be read (ADR-0312).
+PRIVATE_APPS = ("peryaudo/fizzlemo-ios",)
 
 
 def github_url(repository):
@@ -343,7 +351,9 @@ def clean_environment():
 
 def run_git(arguments, cwd, timeout):
     """git's (exit status, standard output, standard error); a ToolError when it cannot be run."""
-    command = ["git", "-c", "core.hooksPath=/dev/null", "-c", "credential.helper=", "-c", "core.fsmonitor=false",
+    private = any(github_url(repository) in arguments for repository in PRIVATE_APPS)
+    command = ["git", "-c", "core.hooksPath=/dev/null", *([] if private else ["-c", "credential.helper="]),
+               "-c", "core.fsmonitor=false",
                "-c", "advice.detachedHead=false", "-c", "init.defaultBranch=main",
                "-c", "protocol.ext.allow=never"] + list(arguments)
     try:
@@ -1299,18 +1309,35 @@ class SelfTest(unittest.TestCase):
             text = f.read()
         section = text.split("\n### 9.2 TARGET_APPS (fixed)\n", 1)[1].split("\nEach app is pinned", 1)[0]
         numbered = re.findall(r"^(\d+)\. (\S+)$", section, re.M)
-        self.assertEqual([int(n) for n, _ in numbered], list(range(1, 21)))
+        self.assertEqual([int(n) for n, _ in numbered], list(range(1, 22)))
         self.assertEqual([repository for _, repository in TARGET_APPS], [r for _, r in numbered])
 
     def test_names_are_distinct_directories_on_any_file_system(self):
         names = [name for name, _ in TARGET_APPS]
-        self.assertEqual(len({name.lower() for name in names}), 20)
+        self.assertEqual(len({name.lower() for name in names}), 21)
         for name, repository in TARGET_APPS:
             self.assertRegex(name, r"\A[A-Za-z0-9][A-Za-z0-9-]*\Z")
             self.assertTrue(name.lower().endswith(repository.split("/")[1].lower()), name)
         self.assertEqual(github_url("nextcloud/ios"), "https://github.com/nextcloud/ios.git")
         self.assertIs(Apps(self.root).table, TARGET_APPS)
         self.assertIs(Apps(self.root).url_of, github_url)
+
+    def test_only_the_url_of_a_private_app_may_use_the_users_credentials(self):
+        self.assertEqual(PRIVATE_APPS, ("peryaudo/fizzlemo-ios",))
+        self.assertLessEqual(set(PRIVATE_APPS), {repository for _, repository in TARGET_APPS})
+        url = github_url(PRIVATE_APPS[0])
+        for arguments, allowed in ((["ls-remote", "--exit-code", url, "HEAD"], True),
+                                   (["fetch", "--depth", "1", url, "0" * 40], True),
+                                   (["ls-remote", github_url("mozilla-mobile/firefox-ios"), "HEAD"], False),
+                                   (["ls-remote", url + "/", "HEAD"], False),
+                                   (["ls-remote", "https://example.com/?" + url, "HEAD"], False),
+                                   (["init", "--quiet"], False)):
+            with unittest.mock.patch("subprocess.run") as run:
+                run.return_value = subprocess.CompletedProcess([], 0, b"", b"")
+                run_git(arguments, self.root, 1)
+            command = run.call_args.args[0]
+            self.assertEqual("credential.helper=" not in command, allowed, arguments)
+            self.assertEqual(command[-len(arguments):], arguments)
 
     # --- cloning and pinning
 

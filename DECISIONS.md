@@ -1764,3 +1764,14 @@ expression is compiled in Foundation to reuse the overlay's locale-aware search.
 - Bounds: probes and goldens stay as recorded, and the tolerance is the general one, not a wider one. A probe whose numbers differ by more, such as the sweeps of very large components, stays failing as a named gap. A probe that passes today still passes (§2.3 item 4). The completion condition of M6 is unchanged.
 - Rejected: exempting the whole area or every recorded bit string, which would hide faults in places where the bits are the behavior asked for (`CGFloat`, archives, hashes).
 - Not verified: how many of the 86 pass by the rule; the item counts them.
+
+## ADR-0312 — The human's app fizzlemo-ios is target app 21 and comes after the first app
+
+- Purpose: after the first app, the work goes to an app the human wrote and uses, until it fully works.
+- 2026-12-23 (console, on the human's instruction: "after FirstApp can you prioritize making https://github.com/peryaudo/fizzlemo-ios fully work? Add it to a target app. It's my own private repo but you should be able to check out", and then "Including networking and audio").
+- Decision: PROMPT.md §9.2 has it as number 21, and §9 says what fully works means and when its turn comes. It takes the place of the second app, so the survey of three others (`nashi/SecondApp`) is dropped.
+- The count: the final goal stays 15 of the first 20. Counting 21 would let the new app stand in for one of them, which the human did not ask.
+- Networking and audio: §8 L2 has response injection and L6 a fake `AVFoundation`. Both stay the default, since tests must be repeatable; real requests and audible sound come on top, switched on by the run. Libraries follow §2.2 (allowlisted, or optional and dynamically linked); the planner records the choice.
+- The clone: `tools/clone-apps` runs git without the user's credentials. It lets them through for this repository's own URL alone, which the human allowed; packages, submodules and every other app stay without.
+- Privacy: the source stays in the ignored `apps/fizzlemo-ios/src`. Documents name Apple's API it uses, never its code, texts or assets. Recorded trees hold an app's texts, so the planner decides where they are kept before any is recorded: not in git.
+- Not verified: that its assets, which its own tool builds and which are not in its repository, can be had here; what App Attest answers without Apple's hardware (the app has a debug path for its server).

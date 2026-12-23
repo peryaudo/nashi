@@ -638,6 +638,8 @@ For each milestone, once all completion conditions are satisfied or the plateau 
 
 **First app first.** From M6 on, the first goal is that `nalexn/clean-architecture-swiftui` (§9.2) works: built unmodified by `nashi build`, it launches, and the trees of its scenario (M14: list, search, detail, flag sheet, back, with the network stubbed) match the simulator's at every step. The items this app needs, of any milestone from M6 to M14, come before the items it does not need; an area is taken only as far as the app uses it, and what is left of the area is a later item. The completion conditions of the milestones stay as they are. While this app's items cannot fill the machine, M6's items run beside them, whether the app needs them or not; items of later milestones that the app does not need wait until its first screen matches (ADR-0278). The order of work is all that changes: §2, the probes and the judges hold as for every item, and nothing is made for this app alone.
 
+**Then the human's app.** When the first app's scenario matches, the first goal is that `peryaudo/fizzlemo-ios` (§9.2, app 21) fully works, networking and audio included, by the same order of work: its items, of any milestone, come before those it does not need (ADR-0312). Until then its items run beside the first app's and M6's where there is room. Fully means: built unmodified by `nashi build`; the trees of a scenario through its screens match the simulator's at every step; its requests reach a real server over the network when the run allows it; and its music and sounds are decoded and can be heard on a machine with a sound device. Tests stay headless and repeatable: they use injected responses, need no network and no sound device, and check the audio by the player's public state.
+
 ### 9.1 List
 
 **M0 Bootstrap**
@@ -741,4 +743,7 @@ UIKit-centric:
 19. kickstarter/ios-oss
 20. mozilla-mobile/firefox-ios
 
-Each app is pinned to the commit at the time it was cloned in M1. An app that cannot be obtained, or that turns out to be unable in principle to run on Linux because of a dependency on prebuilt binaries for iOS, is removed from the targets with the reason written in `known-gaps.md`, and the denominator is still counted as 20. Do not include the apps' source or screenshots in this repository.
+The human's own app, added on 2026-12-23 (ADR-0312):
+21. peryaudo/fizzlemo-ios
+
+Each app is pinned to the commit at the time it was cloned in M1. An app that cannot be obtained, or that turns out to be unable in principle to run on Linux because of a dependency on prebuilt binaries for iOS, is removed from the targets with the reason written in `known-gaps.md`, and the denominator is still counted as 20: app 21 is not counted in the 15 of 20 (§1), it has to work besides them. Its repository is private, so nothing of its source, texts or assets enters a document, a commit message or a test either. Do not include the apps' source or screenshots in this repository.

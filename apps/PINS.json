@@ -1809,6 +1809,13 @@
           "commit": "1fe824b80d89201652e7eca7c9252269a1d85e25"
         }
       ]
+    },
+    {
+      "index": 21,
+      "name": "fizzlemo-ios",
+      "repository": "peryaudo/fizzlemo-ios",
+      "status": "pinned",
+      "commit": "54c43d6433eb6b8b58c62eba78fcf0a09e9f7f5b"
     }
   ]
 }
