@@ -432,17 +432,7 @@ def asset_metadata(path):
     return contents
 
 
-def compile_color_set(path, bundle):
-    contents = asset_metadata(path)
-    colors = contents["colors"]
-    if not isinstance(colors, list) or len(colors) != 1:
-        raise ValueError(f"{path}: unsupported color variants")
-    entry = colors[0]
-    if entry.get("idiom") != "universal" or set(entry) - {"idiom", "color"}:
-        raise ValueError(f"{path}: unsupported color variant")
-    if "color" not in entry:
-        return  # An unassigned color slot contains no color resource.
-    color = entry["color"]
+def color_record(path, color):
     space = color["color-space"]
     if space != "srgb":
         raise ValueError(f"{path}: unsupported color space {space}")
@@ -461,8 +451,34 @@ def compile_color_set(path, bundle):
         if not math.isfinite(number) or not 0 <= number <= 1:
             raise ValueError(f"{path}: invalid {channel} component")
         components.append(number)
-    write_resource_plist(bundle / "NashiColors" / (path.stem + ".plist"),
-                         {"colorSpace": space, "components": components})
+    return {"colorSpace": space, "components": components}
+
+
+def compile_color_set(path, bundle):
+    colors = asset_metadata(path)["colors"]
+    if not isinstance(colors, list):
+        raise ValueError(f"{path}: unsupported color variants")
+    dark_appearance = [{"appearance": "luminosity", "value": "dark"}]
+    slots = {}
+    for entry in colors:
+        if entry.get("idiom") != "universal" or set(entry) - {"idiom", "color", "appearances"}:
+            raise ValueError(f"{path}: unsupported color variant")
+        if "appearances" in entry and entry["appearances"] != dark_appearance:
+            raise ValueError(f"{path}: unsupported color variant")
+        slot = "dark" if "appearances" in entry else "any"
+        if slot in slots:
+            raise ValueError(f"{path}: unsupported color variants")
+        slots[slot] = color_record(path, entry["color"]) if "color" in entry else None
+    if "any" not in slots:
+        raise ValueError(f"{path}: unsupported color variants")
+    record, dark = slots["any"], slots.get("dark")
+    if record is None:
+        if dark is not None:
+            raise ValueError(f"{path}: unsupported color variants")
+        return  # An unassigned color set contains no color resource.
+    if dark is not None:
+        record["dark"] = dark
+    write_resource_plist(bundle / "NashiColors" / (path.stem + ".plist"), record)
 
 
 def compile_icon_set(path, bundle):
@@ -965,7 +981,8 @@ def run_app(root, args):
             if os.path.lexists(root / "apps" / args.path):
                 return launch(root, args, args.path)
     package = Path(args.path or ".").resolve(strict=True)
-    regular_file(package / "Package.swift")
+    if not any(package.glob("*.xcodeproj")):
+        regular_file(package / "Package.swift")
     executable = built_executable(package)
     if executable is None:
         build = argparse.Namespace(path=package, configuration="debug", json=args.json)

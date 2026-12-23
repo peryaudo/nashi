@@ -48,7 +48,8 @@ form (`baseConfigurationReferenceAnchor` and `baseConfigurationReferenceRelative
 Either field of the synchronized-folder form also triggers a diagnostic when the
 other field is missing. The plan describes the project graph. The directory
 build entry point evaluates the supported settings and executes the build as
-described below.
+described below. `nashi run` accepts the same directory, with or without a
+package manifest, and launches what was built.
 
 
 `nashi build <directory>` selects the single Xcode project in the directory when

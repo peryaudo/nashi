@@ -88,9 +88,9 @@ other probes of the area, and must not bend a conversion to the recorded samples
 Named asset colors [Named]
 - `init?(named name: String)` looks up a color by its asset name and uses the asset's specified
   color space. The oracle golden for `compile_UIColor_init_named` records successful compilation.
-  Both `named_color_empty` and `named_color_missing` record a nil result. A successful lookup of a universal sRGB asset requires the oracle host to build
-  an asset catalog into its main bundle. The current Swift-only host has no such fixture facility
-  (see `docs/spec/nashi/Resources.md`).
+  Both `named_color_empty` and `named_color_missing` record a nil result. A successful lookup needs an
+  asset catalog in the app's main bundle, which the probes' host does not have; the test app
+  `Tests/NamedColorApp` observes it (see `docs/spec/nashi/Resources.md`).
 
 The type
 - A color is a class instance derived from `NSObject`; [C] lists it as `Sendable`, and asks that what a

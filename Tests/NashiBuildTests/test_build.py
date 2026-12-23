@@ -2712,6 +2712,65 @@ import CoreGraphics
             self.assertEqual(run.returncode, 0, run.stderr)
             self.assertEqual(run.stdout, "")
 
+    def test_named_color_app_runs_from_its_xcode_project_directory(self):
+        with tempfile.TemporaryDirectory(prefix="nashi-named-color-") as scratch:
+            source = Path(scratch) / "src"
+            shutil.copytree(REPOSITORY / "Tests/NamedColorApp/src", source,
+                            ignore=shutil.ignore_patterns(".build"))
+            self.assertFalse((source / "Package.swift").exists())
+
+            def command(*arguments):
+                result = subprocess.run([REPOSITORY / "nashi", *arguments], cwd=scratch,
+                                        capture_output=True, text=True, timeout=180)
+                self.assertEqual(result.returncode, 0, result.stderr)
+                return result.stdout
+
+            command("build", source)
+            session = json.loads(command("run", source, "--json"))["session"]
+            running = Path(scratch) / ".nashi/sessions" / session
+            pid = int((running / "pid").read_text())
+            try:
+                deadline = time.monotonic() + 30
+                log = ""
+                while "NASHI_LAUNCH_ACTIVE\n" not in log:
+                    self.assertLess(time.monotonic(), deadline, log)
+                    time.sleep(0.05)
+                    log = (running / "output.log").read_text()
+            finally:
+                os.kill(pid, signal.SIGKILL)
+            self.assertEqual([line for line in log.splitlines() if line.startswith("NASHI_LAUNCH: ")], [
+                "NASHI_LAUNCH: Fixed light kCGColorSpaceSRGB 0.200000 0.400000 0.700000 0.500000",
+                "NASHI_LAUNCH: Fixed dark kCGColorSpaceSRGB 0.200000 0.400000 0.700000 0.500000",
+                "NASHI_LAUNCH: Adaptive light kCGColorSpaceSRGB 0.066667 0.533333 0.933333 1.000000",
+                "NASHI_LAUNCH: Adaptive dark kCGColorSpaceSRGB 0.900000 0.350000 0.123000 0.800000",
+                "NASHI_LAUNCH: Absent is nil",
+            ])
+
+    def test_resource_compiler_rejects_unsupported_color_variants(self):
+        compile_resources = runpy.run_path(str(REPOSITORY / "nashi"))["compile_resources"]
+        color = {"color-space": "srgb", "components": {"red": "0", "green": "0", "blue": "0", "alpha": "1"}}
+        any_slot = {"idiom": "universal", "color": color}
+
+        def appearance(value, name="luminosity"):
+            return {**any_slot, "appearances": [{"appearance": name, "value": value}]}
+
+        cases = (
+            [any_slot, appearance("light")], [any_slot, appearance("high", "contrast")],
+            [any_slot, any_slot], [any_slot, appearance("dark"), appearance("dark")],
+            [appearance("dark")], [{"idiom": "universal"}, appearance("dark")],
+            [{**any_slot, "idiom": "iphone"}], [],
+        )
+        for colors in cases:
+            with self.subTest(colors=colors), tempfile.TemporaryDirectory(prefix="nashi-colors-") as scratch:
+                root = Path(scratch)
+                assets = root / "Assets.xcassets"
+                (assets / "Accent.colorset").mkdir(parents=True)
+                metadata = {"info": {"author": "xcode", "version": 1}}
+                (assets / "Contents.json").write_text(json.dumps(metadata))
+                (assets / "Accent.colorset/Contents.json").write_text(json.dumps({**metadata, "colors": colors}))
+                with self.assertRaisesRegex(ValueError, "unsupported color variant"):
+                    compile_resources([assets], root / "App.app", {})
+
     def test_resource_compiler_rejects_invalid_inputs(self):
         compile_resources = runpy.run_path(str(REPOSITORY / "nashi"))["compile_resources"]
         with tempfile.TemporaryDirectory(prefix="nashi-resource-validation-") as scratch:

@@ -1,7 +1,8 @@
 <!-- SPDX-License-Identifier: Apache-2.0 -->
-# Nashi built resource format, version 1
+# Nashi built resource format, version 2
 
-`nashi build` processes SwiftPM `.process` resource declarations naming an
+`nashi run` takes a directory with a package manifest or with an Xcode
+project. `nashi build` processes SwiftPM `.process` resource declarations naming an
 `.xcassets` directory or an `.xcstrings` file. The same resource compilation
 function accepts the paths produced by the Xcode project plan (see
 `docs/spec/nashi/XcodeProjReader.md`). Xcode target compilation is a subsequent
@@ -13,12 +14,16 @@ consumes it through UIKit's named color lookup and Foundation's localized string
 lookup.
 
 - `NashiColors/<name>.plist` is a binary property list with `colorSpace` (the
-  identifier `srgb`) and `components` (four real numbers in red,
-  green, blue, alpha order, each in 0...1). A color set with an unassigned
-  universal slot has no output. The supported input is a single universal
-  color, with decimal or hexadecimal byte components. Other variants and spaces
-  are diagnosed, including Display P3 until the CoreGraphics color space is
-  implemented.
+  identifier `srgb`) and `components` (four real numbers in red, green, blue,
+  alpha order, each in 0...1). A color set with a dark appearance adds `dark`,
+  a dictionary with the same two keys. The input is a color set whose universal
+  entries are one without appearance ("Any") and optionally one with the
+  `luminosity` appearance `dark`, as laid out in
+  https://developer.apple.com/library/archive/documentation/Xcode/Reference/xcode_ref-Asset_Catalog_Format/
+  with decimal or hexadecimal byte components. A color set whose only entry is
+  unassigned has no output. Other variants, a dark color without an Any color,
+  and other spaces are diagnosed, including Display P3 until the CoreGraphics
+  color space is implemented.
 - `NashiAppIcons/<name>/Contents.plist` holds the app icon set metadata as a
   binary property list. Referenced PNG files are copied beside it using their
   original names, once per filename. Unassigned icon slots have no image.
@@ -46,13 +51,23 @@ format key followed by
 
 The declaration of `UIColor.init(named:)` is documented at
 https://developer.apple.com/documentation/uikit/uicolor/init(named:). Its
-compile and missing-name probes are in UIKit/UIColor. A successful lookup needs
-a compiled color asset in the oracle host's main bundle. The oracle's current
-Swift-only host build has no asset-catalog compilation or resource fixture
-input (`oracle/OracleHost/run.py`, `build_host`). A positive universal sRGB
-lookup requires that facility before it can be observed on both platforms.
-The successful named-color result remains unverified against the oracle and
-is tracked in `docs/known-gaps/nashi/Resources.md`.
+compile and missing-name probes are in UIKit/UIColor. A successful lookup is
+observed by the test app `Tests/NamedColorApp`, whose asset catalog holds a
+color set without appearance variants and one with a dark variant. It logs at
+launch, for light and dark traits, the color space and components of each, and
+the result for a name the catalog does not have; `nashi build` builds the same
+source for the target. The probes' host has no asset catalog.
+
+On the target a color set without a dark variant gives a fixed sRGB color and
+one with a dark variant a dynamic color whose dark traits select the dark
+value and all others the Any value. A dynamic color has the limits stated in
+`docs/spec/UIKit/UIColor.md`.
+
+Not probed: a name that differs only in case (the target's answer depends on
+the file system), color spaces other than sRGB, component values outside
+0...1, Light and high-contrast variants, idiom-specific entries, color sets in
+folders that provide a namespace, and `UIColor(named:in:compatibleWith:)`. An
+app with color sets for these, launched on the oracle, would settle them.
 
 Apple documents interpolated localized values at
 https://developer.apple.com/documentation/swift/string/localizationvalue.

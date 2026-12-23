@@ -44,14 +44,30 @@ open class UIColor: NSObject, NSCopying, @unchecked Sendable {
               let url = Bundle.main.url(forResource: name, withExtension: "plist", subdirectory: "NashiColors"),
               let data = try? Data(contentsOf: url),
               let record = try? PropertyListDecoder().decode(NamedColorRecord.self, from: data),
-              record.colorSpace == "srgb", record.components.count == 4,
-              record.components.allSatisfy({ $0.isFinite && (0...1).contains($0) }) else { return nil }
-        self.init(cgColor: Self.makeColor(CGColorSpace.sRGB, record.components.map { CGFloat($0) }))
+              let any = Self.namedColor(record.colorSpace, record.components) else { return nil }
+        guard let variant = record.dark else {
+            self.init(cgColor: any)
+            return
+        }
+        guard let dark = Self.namedColor(variant.colorSpace, variant.components) else { return nil }
+        let colors = (any: UIColor(cgColor: any), dark: UIColor(cgColor: dark))
+        self.init(dynamicProvider: { $0.userInterfaceStyle == .dark ? colors.dark : colors.any })
+    }
+
+    private static func namedColor(_ space: String, _ components: [Double]) -> CGColor? {
+        guard space == "srgb", components.count == 4,
+              components.allSatisfy({ $0.isFinite && (0...1).contains($0) }) else { return nil }
+        return makeColor(CGColorSpace.sRGB, components.map { CGFloat($0) })
     }
 
     private struct NamedColorRecord: Decodable {
+        struct Variant: Decodable {
+            let colorSpace: String
+            let components: [Double]
+        }
         let colorSpace: String
         let components: [Double]
+        let dark: Variant?
     }
 
     public init(white: CGFloat, alpha: CGFloat) {
