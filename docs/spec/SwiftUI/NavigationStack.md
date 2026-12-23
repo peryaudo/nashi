@@ -513,16 +513,22 @@ them.
 (251, 251, 255) or (252, 252, 255). The rule above gives 50 for the swatch. For the two buttons it gives one shape that ends at 386 as
 recorded and is 107.666667 wide, since the replacement font draws the two texts narrower.
 
+Three probes ask the simulator what these two goldens leave open; their goldens are not recorded yet. Each presents its screens in turn
+over a grouped list in the light style and records the frames of the bar's 44-point-high views, the global frame of each item's content or
+label, and points inside the shapes and above and below the middle of each noted frame (y 66 and 102).
+
+- `nonbutton_item_capsule_points`: the only item as a `NavigationLink`, a `Text` and a colored rectangle, and a button beside a rectangle.
+- `several_item_capsule_points`: two buttons with a short and a long title, and three buttons, each from its own `toolbar` modifier.
+- `drawn_label_capsule_points`: button labels that are an image, a `Path` rectangle 40 and 100 wide, and an `HStack` of a text and a rectangle.
+
+Holdout samples observe the same kinds of screen with other titles and sizes.
+
 ### Not probed
 
 - The dark appearance, and a back button that shows a title.
-- The shape around a button behind modifiers or a view of its own, around a hidden button, and around an item that is not a button: the bar's
-  views with `Done` under `disabled(true)`, under `padding()`, under `hidden()` beside a second button, and with a `NavigationLink`, a `Text`
-  or a colored rectangle as the item would settle them. The padding of those last three on the target is its own choice.
+- The shape around a button behind modifiers or a view of its own, and around a hidden button: the bar's views with `Done` under
+  `disabled(true)`, under `padding()` and under `hidden()` beside a second button would settle them.
 - The font and width of a bar button's text, and the 14 points on each side of it: the global frames of the label's text and of the shape for
   `Text` labels `Close`, `Allow Push` and `Done` as the only item, on a root screen and in a sheet, beside the widths of those texts at
   regular, medium and semibold weight would settle them.
-- The shape around several items: its frame and the labels' for two buttons with other titles and for three, from separate `toolbar` modifiers
-  and from one `ToolbarItemGroup`; and for a button beside a view that is not a button.
-- Whether items that share a group can have a shape each: items of other kinds side by side would settle it.
-- The shape around a label that is not a `Text`: its frame and the label's for colored rectangles 10, 40 and 100 wide.
+- The shape around items of one `ToolbarItemGroup`: its frame and the labels' would settle it.

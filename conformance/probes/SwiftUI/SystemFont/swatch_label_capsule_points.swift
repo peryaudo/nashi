@@ -136,7 +136,7 @@ private func shapeFrames(_ window: UIWindow) -> [[Double]] {
 func probe_SwiftUI_SystemFont_swatch_label_capsule_points(_ r: Recorder) {
     let root = NavigationStack {
         Listed()
-            .toolbar { ToolbarItem { Button(action: {}, label: { Color(.sRGB, red: 0.2, green: 0.5, blue: 0.3).frame(width: 30, height: 20) }) } }
+            .toolbar { ToolbarItem { Button(action: {}, label: { Color(UIColor(red: 0.2, green: 0.5, blue: 0.3, alpha: 1)).frame(width: 30, height: 20) }) } }
     }
     present(root, journal: Journal()) { window in
         let frames = shapeFrames(window)
