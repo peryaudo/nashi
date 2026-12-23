@@ -77,5 +77,8 @@ func probe_CoreText_FontMetrics_empty_glyph_units_liberation_regular(_ r: Record
             rects(font, glyphs, label + ".default", .default)
             rects(font, glyphs, label + ".vertical", .vertical)
         }
+        rects(font, [171], "compositeOutline.vertical", .vertical)
+        rects(font, [36, 98], "letterThenEmpty.vertical", .vertical)
+        rects(font, [98, 36], "emptyThenLetter.vertical", .vertical)
     }
 }
