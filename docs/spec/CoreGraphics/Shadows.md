@@ -394,9 +394,13 @@ the context's blend mode and clip.
   layer group casts by its own alpha bytes (U5, U17, U19).
 - A finite blur below 0.5 reaches no pixel; any other reaches `ceil(blur)` pixels on each side
   (U20, U26, M9).
-- The filter is a Gaussian with standard deviation half that reach, cut off at it. This is a
-  chosen filter, not an established one: M1–M12 pass with it, and M13 differs by up to 5 bytes
-  ([gaps](../../known-gaps/CoreGraphics/Shadows.md)).
+- The filter is separable. Its weights are a Gaussian with standard deviation half the reach,
+  cut off at the reach, normalized to a sum of 1 and each rounded down to a multiple of 2^-14.
+  The mask's bytes are filtered along x and rounded to bytes, then along y and rounded again.
+  No page states this filter; it was chosen by comparison with the goldens, and it reproduces
+  every byte recorded by M1–M13. The weights' lost remainders make the peak of a large shadow
+  fall short of 255 (`m13_large_blur_48`: 253), and the order of the passes gives the one-byte
+  difference between the axes of `m2_impulse_4`.
 
 ## Ended the process
 
@@ -561,9 +565,11 @@ Each is "Unspecified: confirm with a probe"; the inputs named would settle it.
 
 - The precise gray transfer function (U12): the four measured gray values establish samples,
   with other values and alpha combinations outside the measure.
-- Exact analytic kernel, rounding of spatially varying alpha and boundaries of blur quantization
-  (U20–U23): M9 and M10 establish the tested profiles and grids, with unmeasured fractional
-  values between the tested steps and other alpha distributions still unspecified.
+- Boundaries of blur quantization (U20): M9 establishes the tested profiles, with unmeasured
+  fractional values between the tested steps still unspecified.
+- The filter on a mask that is not uniform within a rectangle, such as an antialiased curve at
+  a large blur, for the order and rounding of the two passes (U20–U23): an ellipse filled in
+  M13's bitmap at blurs 16 and 128, with the whole shadow's alpha recorded on several rows.
 - Other fractional offset magnitudes and fractions closer to integer or half-integer boundaries
   (U24): M11 establishes the tested offsets on both axes.
 - The behavior beyond blur 1000 (U28): M13 measures up to 1000; larger blur values and a

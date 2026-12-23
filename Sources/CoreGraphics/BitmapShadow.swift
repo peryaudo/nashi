@@ -117,37 +117,39 @@ extension CGContext {
         compositeCoverage(blurred(mask, shadow), paint: shadow.color, clear: false)
     }
 
-    // Filters the region's mask with a Gaussian cut off at the radius, its
-    // standard deviation half of it, and keeps the bitmap's part.
+    // Filters the region's mask and keeps the bitmap's part: a Gaussian cut off
+    // at the radius, its standard deviation half of it, in weights of 14 bits
+    // rounded down, along x and then along y, each pass rounded to bytes.
     private func blurred(_ mask: [UInt8], _ shadow: Shadow) -> [UInt8] {
         let radius = shadow.radius
         if radius == 0 { return mask }
         let region = shadowRegion(shadow)
         let sigma = Double(radius) / 2
+        let gaussian = (-radius...radius).map { exp(-Double($0 * $0) / (2 * sigma * sigma)) }
+        let total = gaussian.reduce(0, +)
+        let one = 1 << 14
         // sums[k] is the total of the first k weights.
-        var sums: [Double] = [0]
-        for k in -radius...radius { sums.append(sums.last! + exp(-Double(k * k) / (2 * sigma * sigma))) }
-        let total = sums.last!
-        sums = sums.map { $0 / total }
+        var sums = [0]
+        for value in gaussian { sums.append(sums.last! + Int(value / total * Double(one))) }
 
         // Convolves a line run by run, writing the `output.count` values that
         // lie `radius` from its start.
-        var runs: [(start: Int, end: Int, value: Double)] = []
-        func convolve(count: Int, _ input: (Int) -> Double, _ output: inout [Double]) {
+        var runs: [(start: Int, end: Int, value: Int)] = []
+        func convolve(count: Int, _ input: (Int) -> UInt8, _ output: inout [UInt8]) {
             runs.removeAll(keepingCapacity: true)
             var start = 0
             while start < count {
                 let value = input(start)
                 var end = start + 1
                 while end < count && input(end) == value { end += 1 }
-                if value != 0 { runs.append((start, end, value)) }
+                if value != 0 { runs.append((start, end, Int(value))) }
                 start = end
             }
             var first = 0
             for index in output.indices {
                 // The window covers the inputs from `index` to `index + 2 * radius`.
                 while first < runs.count && runs[first].end <= index { first += 1 }
-                var value = 0.0
+                var value = 0
                 var run = first
                 while run < runs.count && runs[run].start <= index + 2 * radius {
                     let low = max(0, runs[run].start - index)
@@ -155,21 +157,21 @@ extension CGContext {
                     value += runs[run].value * (sums[high] - sums[low])
                     run += 1
                 }
-                output[index] = value
+                output[index] = UInt8((value + one / 2) / one)
             }
         }
 
-        var rows = [Double](repeating: 0, count: region.height * pixelWidth)
-        var line = [Double](repeating: 0, count: pixelWidth)
+        var rows = [UInt8](repeating: 0, count: region.height * pixelWidth)
+        var line = [UInt8](repeating: 0, count: pixelWidth)
         for row in 0..<region.height {
-            convolve(count: region.width, { Double(mask[row * region.width + $0]) }, &line)
+            convolve(count: region.width, { mask[row * region.width + $0] }, &line)
             rows.replaceSubrange(row * pixelWidth..<(row + 1) * pixelWidth, with: line)
         }
         var result = [UInt8](repeating: 0, count: pixelWidth * pixelHeight)
-        var column = [Double](repeating: 0, count: pixelHeight)
+        var column = [UInt8](repeating: 0, count: pixelHeight)
         for x in 0..<pixelWidth {
             convolve(count: region.height, { rows[$0 * pixelWidth + x] }, &column)
-            for row in 0..<pixelHeight { result[row * pixelWidth + x] = UInt8(clamping: Int(column[row].rounded())) }
+            for row in 0..<pixelHeight { result[row * pixelWidth + x] = column[row] }
         }
         return result
     }
