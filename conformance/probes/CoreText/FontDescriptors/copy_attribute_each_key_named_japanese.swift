@@ -5,7 +5,7 @@ import CoreGraphics
 import Foundation
 import ProbeKit
 
-func probe_CoreText_FontDescriptors_copy_attribute_each_key_sized(_ r: Recorder) {
+func probe_CoreText_FontDescriptors_copy_attribute_each_key_named_japanese(_ r: Recorder) {
     let testNames = ["LiberationSans", "LiberationSans-Bold", "BIZUDGothic-Regular", "BIZUDGothic-Bold"]
     let testFamilies = ["Liberation Sans", "BIZ UDGothic"]
     func fontURL(_ filename: String) -> URL? {
@@ -57,6 +57,7 @@ func probe_CoreText_FontDescriptors_copy_attribute_each_key_sized(_ r: Recorder)
     func face(_ name: String, _ size: CGFloat) -> CTFont {
         return CTFontCreateWithName(name as CFString, size, nil)
     }
+    func dict(_ entries: [String: Any]) -> CFDictionary { entries as CFDictionary }
     func members(_ set: NSCharacterSet) -> [String: Bool] {
         let points: [(String, UInt32)] = [
             ("A", 0x41), ("eAcute", 0xE9), ("hiraganaA", 0x3042), ("U2000B", 0x2000B), ("null", 0),
@@ -125,11 +126,17 @@ func probe_CoreText_FontDescriptors_copy_attribute_each_key_sized(_ r: Recorder)
         r.record(key + ".attributes", out)
     }
     let d = CTFontDescriptorCreateWithNameAndSize("BIZUDGothic-Regular" as CFString, 20)
-
     let keys: [(String, CFString)] = [("URL", kCTFontURLAttribute), ("Name", kCTFontNameAttribute), ("DisplayName", kCTFontDisplayNameAttribute), ("FamilyName", kCTFontFamilyNameAttribute), ("StyleName", kCTFontStyleNameAttribute), ("Traits", kCTFontTraitsAttribute), ("Variation", kCTFontVariationAttribute), ("Size", kCTFontSizeAttribute), ("Matrix", kCTFontMatrixAttribute), ("CascadeList", kCTFontCascadeListAttribute), ("CharacterSet", kCTFontCharacterSetAttribute), ("Languages", kCTFontLanguagesAttribute), ("BaselineAdjust", kCTFontBaselineAdjustAttribute), ("MacintoshEncodings", kCTFontMacintoshEncodingsAttribute), ("Features", kCTFontFeaturesAttribute), ("FeatureSettings", kCTFontFeatureSettingsAttribute), ("FixedAdvance", kCTFontFixedAdvanceAttribute), ("Orientation", kCTFontOrientationAttribute), ("Format", kCTFontFormatAttribute), ("RegistrationScope", kCTFontRegistrationScopeAttribute), ("Priority", kCTFontPriorityAttribute), ("Enabled", kCTFontEnabledAttribute), ("Downloadable", kCTFontDownloadableAttribute), ("Downloaded", kCTFontDownloadedAttribute)]
     for (label, key) in keys {
         let value = CTFontDescriptorCopyAttribute(d, key)
         r.record(label + ".present", value != nil)
-        if let value { r.record(label, encodeAttribute(key as String, value as AnyObject)) }
+        guard let value else { continue }
+        if label == "Languages", let list = value as? NSArray {
+            r.record(label, list.compactMap { $0 as? String }.sorted())
+        } else if label == "Features" || label == "FeatureSettings", let list = value as? NSArray {
+            r.record(label + ".count", list.count)
+        } else {
+            r.record(label, encodeAttribute(key as String, value as AnyObject))
+        }
     }
 }

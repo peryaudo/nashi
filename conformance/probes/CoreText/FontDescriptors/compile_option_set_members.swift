@@ -32,6 +32,5 @@ func probe_CoreText_FontDescriptors_compile_option_set_members(_ r: Recorder) {
     let _: CTFontStylisticClass = .classOrnamentals
     let _: CTFontStylisticClass = .classScripts
     let _: CTFontStylisticClass = .classSymbolic
-    let _: CTFontTableOptions = .excludeSynthetic
     r.record("compiled", true)
 }

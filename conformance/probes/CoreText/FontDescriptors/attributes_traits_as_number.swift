@@ -153,5 +153,9 @@ func probe_CoreText_FontDescriptors_attributes_traits_as_number(_ r: Recorder) {
         kCTFontNameAttribute as String: "LiberationSans", kCTFontTraitsAttribute as String: NSNumber(value: 2),
     ]))
     r.record("traits", CTFontDescriptorCopyAttribute(d, kCTFontTraitsAttribute).map { encode($0 as AnyObject) })
-    fontInfo("font", CTFontCreateWithFontDescriptor(d, 14, nil))
+    let traits: [String: Any] = [kCTFontSymbolicTrait as String: NSNumber(value: 2)]
+    let near = CTFontDescriptorCreateWithAttributes(dict([
+        kCTFontNameAttribute as String: "LiberationSans", kCTFontTraitsAttribute as String: traits,
+    ]))
+    fontInfo("dictionaryFont", CTFontCreateWithFontDescriptor(near, 14, nil))
 }

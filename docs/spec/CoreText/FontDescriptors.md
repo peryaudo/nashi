@@ -40,7 +40,8 @@ Entries of area `CoreText/FontDescriptors` in `api-docs/CoreText.json`:
 - Ten functions of the descriptor and nine of `CTFont`.
 - The 24 attribute keys, the four trait keys, `kCTFontClassMaskShift`.
 - `CTFontSymbolicTraits` and `CTFontStylisticClass`, whole, with the deprecated names of each [sym] [class].
-- `CTFontTableTag` (a `FourCharCode` [tags]) with its 56 constants, `CTFontTableOptions` with `excludeSynthetic`.
+- `CTFontTableTag` (a `FourCharCode` [tags]) with its 56 constants, `CTFontTableOptions` (its member
+  `excludeSynthetic` is unavailable in iOS, "What the oracle's build refused").
 - `CFSet` and `CFCharacterSet`, which the signatures name. Both are toll-free bridged with `NSSet` and
   `NSCharacterSet` [CFset] and are declared as aliases of those classes, as `CFArray` is
   ([LineMeasure](LineMeasure.md), "Core Foundation types"). No other area owns them yet.
@@ -191,6 +192,25 @@ Font data
   answers with the space glyph in places.
 - U24. `CTFontCopyTable` for `head`, `maxp`, `name`, `OS/2`, `cmap`, a table the font lacks (`CFF`, `morx`), tag 0:
   the bytes (equal to the file's), or nil; with `excludeSynthetic` the same or not.
+
+## What the oracle's build refused
+
+`CTFontTableOptions.excludeSynthetic` is marked unavailable in iOS by the compiler, although the pages give it an
+iOS version. Its `api-docs` entry is corrected (no iOS availability, no compile probe) and no probe names it, so
+its raw value in U3 and its effect in U24 are not observed.
+
+## Ended the process
+
+- `CTFontCreateWithFontDescriptor` on a descriptor whose `traits` attribute is a number instead of a dictionary
+  (name `LiberationSans`, size argument 14) raised `NSInvalidArgumentException`. Precondition: the value under
+  `kCTFontTraitsAttribute` is a dictionary. `attributes_traits_as_number` reads the attribute back from such a
+  descriptor and makes a font from the nearest input, a traits dictionary.
+
+## Unstable on the oracle
+
+Reading each of the 24 keys of a descriptor made from `BIZUDGothic-Regular` and size 20 did not record the same in
+three runs (which key differed is not known). `copy_attribute_each_key_named_japanese` sorts the languages and
+records only the count of the feature arrays.
 
 ## Not probed
 

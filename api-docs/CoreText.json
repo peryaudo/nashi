@@ -4701,15 +4701,14 @@
       "kind": "property",
       "declaration": "static var excludeSynthetic: CTFontTableOptions { get }",
       "availability": {
-        "iOS": "3.2",
-        "iPadOS": "3.2",
+        "iOS": null,
+        "iPadOS": null,
         "macCatalyst": "3.2",
         "visionOS": "1.0"
       },
       "deprecated": true,
       "url": "https://developer.apple.com/documentation/coretext/ctfonttableoptions/excludesynthetic",
-      "area": "CoreText/FontDescriptors",
-      "compileProbe": "CoreText/FontDescriptors/compile_option_set_members"
+      "area": "CoreText/FontDescriptors"
     },
     {
       "name": "CTFontTableTag",

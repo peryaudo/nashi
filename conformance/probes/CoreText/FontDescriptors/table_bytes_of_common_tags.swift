@@ -74,5 +74,4 @@ func probe_CoreText_FontDescriptors_table_bytes_of_common_tags(_ r: Recorder) {
     table("maxp", font, CTFontTableTag(kCTFontTableMaxp))
     table("name", font, CTFontTableTag(kCTFontTableName))
     table("os2", font, CTFontTableTag(kCTFontTableOS2))
-    table("headExcludingSynthetic", font, CTFontTableTag(kCTFontTableHead), .excludeSynthetic)
 }
