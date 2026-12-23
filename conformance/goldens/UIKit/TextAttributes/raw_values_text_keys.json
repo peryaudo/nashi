@@ -1,0 +1,53 @@
+{
+  "probe": "UIKit/TextAttributes/raw_values_text_keys",
+  "records": [
+    {
+      "key": "link",
+      "kind": "value",
+      "value": "NSLink"
+    },
+    {
+      "key": "replacementIndex",
+      "kind": "value",
+      "value": "NSReplacementIndex"
+    },
+    {
+      "key": "shadow",
+      "kind": "value",
+      "value": "NSShadow"
+    },
+    {
+      "key": "textEffect",
+      "kind": "value",
+      "value": "NSTextEffect"
+    },
+    {
+      "key": "textHighlightColorScheme",
+      "kind": "value",
+      "value": "NSTextHighlightColorScheme"
+    },
+    {
+      "key": "textHighlightStyle",
+      "kind": "value",
+      "value": "NSTextHighlightStyle"
+    },
+    {
+      "key": "textItemTag",
+      "kind": "value",
+      "value": "UITextItemTagAttribute"
+    },
+    {
+      "key": "adaptiveImageGlyph",
+      "kind": "value",
+      "value": "CTAdaptiveImageProvider"
+    },
+    {
+      "key": "attachment",
+      "kind": "value",
+      "value": "NSAttachment"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d5efdba37310c11bcfbd1647a90bcb215b453069d3a178a85b21a8e00760696a"
+}

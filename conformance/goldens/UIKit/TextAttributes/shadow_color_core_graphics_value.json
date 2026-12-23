@@ -1,0 +1,23 @@
+{
+  "probe": "UIKit/TextAttributes/shadow_color_core_graphics_value",
+  "records": [
+    {
+      "key": "isUIColor",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "model",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "components",
+      "kind": "color",
+      "value": [1.0, 0.5, 0.0, 1.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7e7e610f80e8903ab54ef1732d86dd7825ae661b58a6ea9bf02b50c77436ad3e"
+}
