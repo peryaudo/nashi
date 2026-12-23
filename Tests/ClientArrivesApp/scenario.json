@@ -1,0 +1,22 @@
+{
+  "version": 1,
+  "project": "ClientArrives.xcodeproj",
+  "target": "ClientArrives",
+  "fixtures": [],
+  "logPrefix": "NASHI_CLIENT: ",
+  "steps": [
+    {
+      "id": "launch",
+      "action": "launch",
+      "wait": {
+        "snapshot": {
+          "fixtures": [],
+          "changed": false,
+          "match": [
+            {"width": [335.5, 336.5], "height": [37.5, 38.5], "region": [0, 0, 1, 1]}
+          ]
+        }
+      }
+    }
+  ]
+}
