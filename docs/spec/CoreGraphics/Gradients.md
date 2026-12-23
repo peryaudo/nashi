@@ -561,7 +561,10 @@ Choices Nashi makes where nothing above decides:
   and between 254 and 255, with all interior samples recorded.
 - U15. The precise boundary threshold and its dependence on length and
   cell index: repeat the fractional-cell probes with finer offsets between
-  +0.001 and +0.01 at several cells of each ramp.
+  +0.001 and +0.01 at several cells of each ramp. The 24 `quantization_fractional_*`
+  goldens are not explained together by cutting or rounding `t` or `N*t` to a multiple of
+  2^-k (k from 8 to 32), by a table of 2^n or 2^n - 1 parameters, or by snapping the
+  geometry's points to a 2^-k pixel grid (k from 3 to 24).
 - U15. Whether the bounding-box-relative rounding table also fits other
   directions, clips and transforms: record equivalent interior strips
   for vertical, reversed and diagonal linear ramps, and for linear and
