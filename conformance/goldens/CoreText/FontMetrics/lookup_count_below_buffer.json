@@ -1,0 +1,18 @@
+{
+  "probe": "CoreText/FontMetrics/lookup_count_below_buffer",
+  "records": [
+    {
+      "key": "result",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "glyphs",
+      "kind": "value",
+      "value": [36, 57, 65535]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "53fe886e008b061fd74f0af0d898140bf69e12bbaa6898a843403506d7818b1c"
+}

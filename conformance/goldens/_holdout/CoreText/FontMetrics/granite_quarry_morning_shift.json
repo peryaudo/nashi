@@ -1,0 +1,18 @@
+{
+  "probe": "CoreText/FontMetrics/granite_quarry_morning_shift",
+  "records": [
+    {
+      "key": "phrase.result",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "phrase.glyphs",
+      "kind": "value",
+      "value": [52, 88, 68, 85, 87, 93, 26, 4]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "190964fbb8a99e6ebc2d9f9c474c7da85c25c4b9f30256c3200cf49db1204a55"
+}

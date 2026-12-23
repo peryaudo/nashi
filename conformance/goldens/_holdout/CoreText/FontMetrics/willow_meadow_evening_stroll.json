@@ -1,0 +1,173 @@
+{
+  "probe": "CoreText/FontMetrics/willow_meadow_evening_stroll",
+  "records": [
+    {
+      "key": "first.size",
+      "kind": "value",
+      "value": 0.01
+    },
+    {
+      "key": "first.unitsPerEm",
+      "kind": "value",
+      "value": 2048
+    },
+    {
+      "key": "first.ascent",
+      "kind": "value",
+      "value": 0.009053
+    },
+    {
+      "key": "first.descent",
+      "kind": "value",
+      "value": 0.002119
+    },
+    {
+      "key": "first.leading",
+      "kind": "value",
+      "value": 0.000327
+    },
+    {
+      "key": "first.capHeight",
+      "kind": "value",
+      "value": 0.00688
+    },
+    {
+      "key": "first.xHeight",
+      "kind": "value",
+      "value": 0.005283
+    },
+    {
+      "key": "first.box",
+      "kind": "value",
+      "value": [-0.004819, -0.003765, 0.017861, 0.014097]
+    },
+    {
+      "key": "first.underlinePosition",
+      "kind": "value",
+      "value": -0.00001
+    },
+    {
+      "key": "first.underlineThickness",
+      "kind": "value",
+      "value": 0.00105
+    },
+    {
+      "key": "first.slant",
+      "kind": "value",
+      "value": 0.0
+    },
+    {
+      "key": "second.size",
+      "kind": "value",
+      "value": 9.75
+    },
+    {
+      "key": "second.unitsPerEm",
+      "kind": "value",
+      "value": 2048
+    },
+    {
+      "key": "second.ascent",
+      "kind": "value",
+      "value": 8.578857
+    },
+    {
+      "key": "second.descent",
+      "kind": "value",
+      "value": 1.171143
+    },
+    {
+      "key": "second.leading",
+      "kind": "value",
+      "value": 0.0
+    },
+    {
+      "key": "second.capHeight",
+      "kind": "value",
+      "value": 7.460083
+    },
+    {
+      "key": "second.xHeight",
+      "kind": "value",
+      "value": 5.274902
+    },
+    {
+      "key": "second.box",
+      "kind": "value",
+      "value": [0.0, -1.171143, 9.75, 9.75]
+    },
+    {
+      "key": "second.underlinePosition",
+      "kind": "value",
+      "value": -1.171143
+    },
+    {
+      "key": "second.underlineThickness",
+      "kind": "value",
+      "value": 0.485596
+    },
+    {
+      "key": "second.slant",
+      "kind": "value",
+      "value": 0.0
+    },
+    {
+      "key": "third.size",
+      "kind": "value",
+      "value": 250000.0
+    },
+    {
+      "key": "third.unitsPerEm",
+      "kind": "value",
+      "value": 2048
+    },
+    {
+      "key": "third.ascent",
+      "kind": "value",
+      "value": 226318.359375
+    },
+    {
+      "key": "third.descent",
+      "kind": "value",
+      "value": 52978.515625
+    },
+    {
+      "key": "third.leading",
+      "kind": "value",
+      "value": 8178.710938
+    },
+    {
+      "key": "third.capHeight",
+      "kind": "value",
+      "value": 171997.070313
+    },
+    {
+      "key": "third.xHeight",
+      "kind": "value",
+      "value": 132080.078125
+    },
+    {
+      "key": "third.box",
+      "kind": "value",
+      "value": [-120483.398438, -94116.210938, 446533.203125, 352416.992188]
+    },
+    {
+      "key": "third.underlinePosition",
+      "kind": "value",
+      "value": -244.140625
+    },
+    {
+      "key": "third.underlineThickness",
+      "kind": "value",
+      "value": 26245.117188
+    },
+    {
+      "key": "third.slant",
+      "kind": "value",
+      "value": 0.0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d651fdc05180e010c6654d36992ab7ed949a78c65e582dccc729e08e0e563ee1"
+}

@@ -1,0 +1,20 @@
+{
+  "probe": "CoreText/FontMetrics/advance_of_glyph_at_count",
+  "records": [
+    {
+      "key": "beyond.sum",
+      "kind": "value",
+      "value": 0.0
+    },
+    {
+      "key": "beyond.each",
+      "kind": "value",
+      "value": [
+        [0.0, 0.0]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f70e09a5765b9dd880c8b765bbd00d2401f0b1f514b49ddf9291c19f350cf626"
+}

@@ -1,0 +1,86 @@
+{
+  "probe": "CoreText/FontMetrics/bamboo_forest_quiet_path",
+  "records": [
+    {
+      "key": "matchesOther",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "matchesSource",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "larger.size",
+      "kind": "value",
+      "value": 27.25
+    },
+    {
+      "key": "larger.unitsPerEm",
+      "kind": "value",
+      "value": 2048
+    },
+    {
+      "key": "larger.ascent",
+      "kind": "value",
+      "value": 24.668701
+    },
+    {
+      "key": "larger.descent",
+      "kind": "value",
+      "value": 5.774658
+    },
+    {
+      "key": "larger.leading",
+      "kind": "value",
+      "value": 0.891479
+    },
+    {
+      "key": "larger.capHeight",
+      "kind": "value",
+      "value": 18.747681
+    },
+    {
+      "key": "larger.xHeight",
+      "kind": "value",
+      "value": 14.396729
+    },
+    {
+      "key": "larger.box",
+      "kind": "value",
+      "value": [-13.13269, -10.258667, 48.672119, 38.413452]
+    },
+    {
+      "key": "larger.underlinePosition",
+      "kind": "value",
+      "value": -0.026611
+    },
+    {
+      "key": "larger.underlineThickness",
+      "kind": "value",
+      "value": 2.860718
+    },
+    {
+      "key": "larger.slant",
+      "kind": "value",
+      "value": 0.0
+    },
+    {
+      "key": "pair.sum",
+      "kind": "value",
+      "value": 37.854614
+    },
+    {
+      "key": "pair.each",
+      "kind": "value",
+      "value": [
+        [19.679077, 0.0],
+        [18.175537, 0.0]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "dd7f04a15deb9159cf112a33a6993f2df759594693d6584c4d8adcda08a9c07a"
+}

@@ -1,0 +1,28 @@
+{
+  "probe": "CoreText/FontMetrics/underline_japanese",
+  "records": [
+    {
+      "key": "twenty.position",
+      "kind": "value",
+      "value": -2.402344
+    },
+    {
+      "key": "twenty.thickness",
+      "kind": "value",
+      "value": 0.996094
+    },
+    {
+      "key": "sixteen.position",
+      "kind": "value",
+      "value": -1.921875
+    },
+    {
+      "key": "sixteen.thickness",
+      "kind": "value",
+      "value": 0.796875
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "561480aafb37a31779a17dd4cc7f52def5984f6ca990bc92bcc2608019035780"
+}

@@ -1,0 +1,49 @@
+{
+  "probe": "CoreText/FontMetrics/saffron_market_spice_stall",
+  "records": [
+    {
+      "key": "found",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "tall.sum",
+      "kind": "value",
+      "value": 52.0
+    },
+    {
+      "key": "tall.each",
+      "kind": "value",
+      "value": [
+        [26.0, 0.0],
+        [26.0, 0.0]
+      ]
+    },
+    {
+      "key": "tallInk.overall",
+      "kind": "value",
+      "value": [2.462891, -5.306641, 23.511719, 11.387695]
+    },
+    {
+      "key": "tallInk.overallIsNull",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "tallInk.each",
+      "kind": "value",
+      "value": [
+        [2.462891, -5.306641, 21.061523, 11.387695],
+        [7.769531, -4.811523, 18.205078, 10.15625]
+      ]
+    },
+    {
+      "key": "tallInk.eachIsNull",
+      "kind": "value",
+      "value": [false, false]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "3dbdf2d17642a41c4c0276f046efe9bbc1cff0e6a7e7a04f8c451d59d960943f"
+}

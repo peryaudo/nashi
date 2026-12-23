@@ -1,0 +1,28 @@
+{
+  "probe": "CoreText/FontMetrics/underline_liberation",
+  "records": [
+    {
+      "key": "regular.position",
+      "kind": "value",
+      "value": -0.523438
+    },
+    {
+      "key": "regular.thickness",
+      "kind": "value",
+      "value": 1.171875
+    },
+    {
+      "key": "bold.position",
+      "kind": "value",
+      "value": -0.015625
+    },
+    {
+      "key": "bold.thickness",
+      "kind": "value",
+      "value": 1.679688
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "93befa18a5405c7ba76c7a1dcd7c9654a2a5a89bbdc8953cb8b3781c814bef76"
+}

@@ -1,0 +1,34 @@
+{
+  "probe": "CoreText/FontMetrics/advances_pair_fractional_size",
+  "records": [
+    {
+      "key": "regular.sum",
+      "kind": "value",
+      "value": 23.07793
+    },
+    {
+      "key": "regular.each",
+      "kind": "value",
+      "value": [
+        [11.538965, 0.0],
+        [11.538965, 0.0]
+      ]
+    },
+    {
+      "key": "bold.sum",
+      "kind": "value",
+      "value": 24.032471
+    },
+    {
+      "key": "bold.each",
+      "kind": "value",
+      "value": [
+        [12.493506, 0.0],
+        [11.538965, 0.0]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "fedfac346fb2c20b21e1fea8983b44774a8a93c1962ccd3d0e0dd5b6b109f13b"
+}

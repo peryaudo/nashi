@@ -1,0 +1,28 @@
+{
+  "probe": "CoreText/FontMetrics/name_for_unknown_key",
+  "records": [
+    {
+      "key": "unknown",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "unknown.present",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "empty",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "empty.present",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "99cbf9b33f2a2e5c1195d1df61691ef70bb4669ca9da950e158758551e65b0ff"
+}

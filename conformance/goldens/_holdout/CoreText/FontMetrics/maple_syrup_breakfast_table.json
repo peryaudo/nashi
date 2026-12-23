@@ -1,0 +1,33 @@
+{
+  "probe": "CoreText/FontMetrics/maple_syrup_breakfast_table",
+  "records": [
+    {
+      "key": "found",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "digits.sum",
+      "kind": "value",
+      "value": 30.032227
+    },
+    {
+      "key": "digits.each",
+      "kind": "value",
+      "value": [
+        [7.508057, 0.0],
+        [7.508057, 0.0],
+        [7.508057, 0.0],
+        [7.508057, 0.0]
+      ]
+    },
+    {
+      "key": "sumAlone",
+      "kind": "value",
+      "value": 30.032227
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "bfa9737856779b37513b51ec547f0408011d5a315bf31fb690e0b97cee6cd0ae"
+}

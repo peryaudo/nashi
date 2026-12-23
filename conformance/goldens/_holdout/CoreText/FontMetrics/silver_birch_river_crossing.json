@@ -1,0 +1,28 @@
+{
+  "probe": "CoreText/FontMetrics/silver_birch_river_crossing",
+  "records": [
+    {
+      "key": "ideograph.result",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "ideograph.glyphs",
+      "kind": "value",
+      "value": [80, 0, 90]
+    },
+    {
+      "key": "gaps.result",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "gaps.glyphs",
+      "kind": "value",
+      "value": [3, 2006]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "401859e7630f94d5c7687f885b34002b5906f1754790c96909251b1316a017ec"
+}

@@ -1,0 +1,38 @@
+{
+  "probe": "CoreText/FontMetrics/full_and_display_names",
+  "records": [
+    {
+      "key": "regular.full",
+      "kind": "value",
+      "value": "Liberation Sans"
+    },
+    {
+      "key": "regular.display",
+      "kind": "value",
+      "value": "Liberation Sans"
+    },
+    {
+      "key": "bold.full",
+      "kind": "value",
+      "value": "Liberation Sans Bold"
+    },
+    {
+      "key": "bold.display",
+      "kind": "value",
+      "value": "Liberation Sans Bold"
+    },
+    {
+      "key": "japanese.full",
+      "kind": "value",
+      "value": "BIZ UDGothic"
+    },
+    {
+      "key": "japanese.display",
+      "kind": "value",
+      "value": "BIZ UDGothic"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "03d57d060292284e427e377f3bdda5ee348a8bb26afe7901e7e1546d3eea328b"
+}

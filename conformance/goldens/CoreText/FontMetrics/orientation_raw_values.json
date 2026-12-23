@@ -1,0 +1,28 @@
+{
+  "probe": "CoreText/FontMetrics/orientation_raw_values",
+  "records": [
+    {
+      "key": "default",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "horizontal",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "vertical",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "defaultEqualsHorizontal",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "cbe1a26c0231197cf96e10726d62d48a81bac21c5ca243eb2ca84296c051cde2"
+}

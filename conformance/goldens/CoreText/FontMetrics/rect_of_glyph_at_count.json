@@ -1,0 +1,30 @@
+{
+  "probe": "CoreText/FontMetrics/rect_of_glyph_at_count",
+  "records": [
+    {
+      "key": "beyond.overall",
+      "kind": "value",
+      "value": [0.0, 0.0, 0.0, 0.0]
+    },
+    {
+      "key": "beyond.overallIsNull",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "beyond.each",
+      "kind": "value",
+      "value": [
+        [0.0, 0.0, 0.0, 0.0]
+      ]
+    },
+    {
+      "key": "beyond.eachIsNull",
+      "kind": "value",
+      "value": [false]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "caca012b8773eec20756fc3a2fcb981a693e8f3a36916dee5193b6ec263b7e44"
+}

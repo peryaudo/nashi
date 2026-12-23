@@ -1,0 +1,44 @@
+{
+  "probe": "CoreText/FontMetrics/cobblestone_alley_rain_puddle",
+  "records": [
+    {
+      "key": "found",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "plain.sum",
+      "kind": "value",
+      "value": 14.0
+    },
+    {
+      "key": "plain.each",
+      "kind": "value",
+      "value": [
+        [7.0, 0.0],
+        [7.0, 0.0]
+      ]
+    },
+    {
+      "key": "flat.sum",
+      "kind": "value",
+      "value": 14.0
+    },
+    {
+      "key": "flat.each",
+      "kind": "value",
+      "value": [
+        [7.0, 0.0],
+        [7.0, 0.0]
+      ]
+    },
+    {
+      "key": "run",
+      "kind": "value",
+      "value": 14.0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "16f375c1139a33efe88ceed5d3cc8ce18560ea4a416071d72ed3ad8fec4fde26"
+}

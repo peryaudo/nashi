@@ -1,0 +1,38 @@
+{
+  "probe": "CoreText/FontMetrics/lookup_latin_letters",
+  "records": [
+    {
+      "key": "regular.result",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "regular.glyphs",
+      "kind": "value",
+      "value": [36, 57, 74, 171]
+    },
+    {
+      "key": "bold.result",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "bold.glyphs",
+      "kind": "value",
+      "value": [36, 57, 74, 171]
+    },
+    {
+      "key": "japanese.result",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "japanese.glyphs",
+      "kind": "value",
+      "value": [35, 56, 73, 878]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "eab8677b5a352868e6fef7d403fcfc83b3696934bfed1eb9e4b940d104d418fb"
+}

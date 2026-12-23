@@ -1,0 +1,38 @@
+{
+  "probe": "CoreText/FontMetrics/amber_lantern_autumn_festival",
+  "records": [
+    {
+      "key": "present.4",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "raw.4",
+      "kind": "value",
+      "value": 4
+    },
+    {
+      "key": "present.7",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "raw.7",
+      "kind": "value",
+      "value": 7
+    },
+    {
+      "key": "present.65536",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "raw.65536",
+      "kind": "value",
+      "value": 65536
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2e0e76596d256001ba847c849d2ec8ea129b607e17856ff5971160a2d3b1222f"
+}

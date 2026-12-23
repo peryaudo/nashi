@@ -1,0 +1,82 @@
+{
+  "probe": "CoreText/FontMetrics/rects_overall_of_several",
+  "records": [
+    {
+      "key": "upperThenLower.overall",
+      "kind": "value",
+      "value": [0.195313, -20.751953, 66.308594, 89.550781]
+    },
+    {
+      "key": "upperThenLower.overallIsNull",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "upperThenLower.each",
+      "kind": "value",
+      "value": [
+        [0.195313, 0.0, 66.308594, 68.798828],
+        [4.199219, -20.751953, 44.970703, 74.414063]
+      ]
+    },
+    {
+      "key": "upperThenLower.eachIsNull",
+      "kind": "value",
+      "value": [false, false]
+    },
+    {
+      "key": "lowerThenUpper.overall",
+      "kind": "value",
+      "value": [0.195313, -20.751953, 66.308594, 89.550781]
+    },
+    {
+      "key": "lowerThenUpper.overallIsNull",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "lowerThenUpper.each",
+      "kind": "value",
+      "value": [
+        [4.199219, -20.751953, 44.970703, 74.414063],
+        [0.195313, 0.0, 66.308594, 68.798828]
+      ]
+    },
+    {
+      "key": "lowerThenUpper.eachIsNull",
+      "kind": "value",
+      "value": [false, false]
+    },
+    {
+      "key": "repeated.overall",
+      "kind": "value",
+      "value": [0.195313, 0.0, 66.308594, 68.798828]
+    },
+    {
+      "key": "repeated.overallIsNull",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "repeated.each",
+      "kind": "value",
+      "value": [
+        [0.195313, 0.0, 66.308594, 68.798828],
+        [0.195313, 0.0, 66.308594, 68.798828]
+      ]
+    },
+    {
+      "key": "repeated.eachIsNull",
+      "kind": "value",
+      "value": [false, false]
+    },
+    {
+      "key": "withoutArray",
+      "kind": "value",
+      "value": [0.195313, -20.751953, 66.308594, 89.550781]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "9e5373ac519da2657a7d9c29a863ec7903e6efae88b7ddae645249103fe852c5"
+}

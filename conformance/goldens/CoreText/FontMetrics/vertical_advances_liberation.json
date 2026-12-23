@@ -1,0 +1,33 @@
+{
+  "probe": "CoreText/FontMetrics/vertical_advances_liberation",
+  "records": [
+    {
+      "key": "several.sum",
+      "kind": "value",
+      "value": 30.03125
+    },
+    {
+      "key": "several.each",
+      "kind": "value",
+      "value": [
+        [15.015625, 0.0],
+        [15.015625, 0.0]
+      ]
+    },
+    {
+      "key": "space.sum",
+      "kind": "value",
+      "value": 4.445313
+    },
+    {
+      "key": "space.each",
+      "kind": "value",
+      "value": [
+        [4.445313, 0.0]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ea54fc15488f57768a89c4c4843003d76ee7ace7d43d457de722e5ae183549f5"
+}

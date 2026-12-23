@@ -1,0 +1,13 @@
+{
+  "probe": "CoreText/FontMetrics/compile_CTFontOrientation_deprecated_constants",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "793441d331829030a09323e6b30e0d843e33f5fdf7d377fcb6db279c2e39a417"
+}

@@ -1,0 +1,38 @@
+{
+  "probe": "CoreText/FontMetrics/copy_equality",
+  "records": [
+    {
+      "key": "sameEqualsOriginal",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "zeroEqualsOriginal",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "biggerEqualsOriginal",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "biggerEqualsNamed",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "sameHashMatches",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "biggerHashMatchesNamed",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "36e7a0603686a899321861da5d44a5b5f6aa939b62d8590739014df83658f7b9"
+}

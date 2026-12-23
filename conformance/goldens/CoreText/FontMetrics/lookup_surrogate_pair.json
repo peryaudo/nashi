@@ -1,0 +1,28 @@
+{
+  "probe": "CoreText/FontMetrics/lookup_surrogate_pair",
+  "records": [
+    {
+      "key": "regular.result",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "regular.glyphs",
+      "kind": "value",
+      "value": [0, 0]
+    },
+    {
+      "key": "japanese.result",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "japanese.glyphs",
+      "kind": "value",
+      "value": [0, 0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f01622261976173d17fd9c31925f8ebd8ef38cd076180ac7699577dfb37bf28c"
+}

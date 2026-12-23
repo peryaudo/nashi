@@ -1,0 +1,37 @@
+{
+  "probe": "CoreText/FontMetrics/advances_japanese",
+  "records": [
+    {
+      "key": "several.sum",
+      "kind": "value",
+      "value": 80.0
+    },
+    {
+      "key": "several.each",
+      "kind": "value",
+      "value": [
+        [10.0, 0.0],
+        [10.0, 0.0],
+        [10.0, 0.0],
+        [10.0, 0.0],
+        [20.0, 0.0],
+        [20.0, 0.0]
+      ]
+    },
+    {
+      "key": "one.sum",
+      "kind": "value",
+      "value": 10.0
+    },
+    {
+      "key": "one.each",
+      "kind": "value",
+      "value": [
+        [10.0, 0.0]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "357cd950a77257c4128cb71f343f79425ad9d552b4ed0e6fa587c546a8b1b5a1"
+}

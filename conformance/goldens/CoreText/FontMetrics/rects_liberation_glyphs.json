@@ -1,0 +1,118 @@
+{
+  "probe": "CoreText/FontMetrics/rects_liberation_glyphs",
+  "records": [
+    {
+      "key": "upperA.overall",
+      "kind": "value",
+      "value": [0.03125, 0.0, 10.609375, 11.007813]
+    },
+    {
+      "key": "upperA.overallIsNull",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "upperA.each",
+      "kind": "value",
+      "value": [
+        [0.03125, 0.0, 10.609375, 11.007813]
+      ]
+    },
+    {
+      "key": "upperA.eachIsNull",
+      "kind": "value",
+      "value": [false]
+    },
+    {
+      "key": "upperV.overall",
+      "kind": "value",
+      "value": [0.070313, 0.0, 10.53125, 11.007813]
+    },
+    {
+      "key": "upperV.overallIsNull",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "upperV.each",
+      "kind": "value",
+      "value": [
+        [0.070313, 0.0, 10.53125, 11.007813]
+      ]
+    },
+    {
+      "key": "upperV.eachIsNull",
+      "kind": "value",
+      "value": [false]
+    },
+    {
+      "key": "lowerG.overall",
+      "kind": "value",
+      "value": [0.671875, -3.320313, 7.195313, 11.90625]
+    },
+    {
+      "key": "lowerG.overallIsNull",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "lowerG.each",
+      "kind": "value",
+      "value": [
+        [0.671875, -3.320313, 7.195313, 11.90625]
+      ]
+    },
+    {
+      "key": "lowerG.eachIsNull",
+      "kind": "value",
+      "value": [false]
+    },
+    {
+      "key": "accented.overall",
+      "kind": "value",
+      "value": [0.679688, -0.15625, 7.507813, 11.9375]
+    },
+    {
+      "key": "accented.overallIsNull",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "accented.each",
+      "kind": "value",
+      "value": [
+        [0.679688, -0.15625, 7.507813, 11.9375]
+      ]
+    },
+    {
+      "key": "accented.eachIsNull",
+      "kind": "value",
+      "value": [false]
+    },
+    {
+      "key": "missing.overall",
+      "kind": "value",
+      "value": [1.601563, 0.0, 8.789063, 11.007813]
+    },
+    {
+      "key": "missing.overallIsNull",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "missing.each",
+      "kind": "value",
+      "value": [
+        [1.601563, 0.0, 8.789063, 11.007813]
+      ]
+    },
+    {
+      "key": "missing.eachIsNull",
+      "kind": "value",
+      "value": [false]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ebba9965436d73f1a52a8c08ece6983a3792ec5ffe74d48e5effca164e48950f"
+}

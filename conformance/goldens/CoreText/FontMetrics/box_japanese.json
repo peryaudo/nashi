@@ -1,0 +1,18 @@
+{
+  "probe": "CoreText/FontMetrics/box_japanese",
+  "records": [
+    {
+      "key": "twenty",
+      "kind": "value",
+      "value": [0.0, -2.402344, 20.0, 20.0]
+    },
+    {
+      "key": "sixteen",
+      "kind": "value",
+      "value": [0.0, -1.921875, 16.0, 16.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "37965258e3b6b634ece3bb4db13c96f3e473c920ef5e3d09b09a6a721bcd3982"
+}

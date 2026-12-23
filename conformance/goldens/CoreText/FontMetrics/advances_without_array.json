@@ -1,0 +1,13 @@
+{
+  "probe": "CoreText/FontMetrics/advances_without_array",
+  "records": [
+    {
+      "key": "sum",
+      "kind": "value",
+      "value": 30.242188
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "14a4d379bb1cce147532e3d11d515d08edb831b4e17c88e8c05b679198e06f02"
+}

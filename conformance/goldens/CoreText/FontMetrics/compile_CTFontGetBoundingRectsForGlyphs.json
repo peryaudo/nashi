@@ -1,0 +1,13 @@
+{
+  "probe": "CoreText/FontMetrics/compile_CTFontGetBoundingRectsForGlyphs",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "73e4499c4979691b6154a28da44684129581698fef8a1b0b3eda6429094b599d"
+}

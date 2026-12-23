@@ -1,0 +1,118 @@
+{
+  "probe": "CoreText/FontMetrics/metrics_large_sizes",
+  "records": [
+    {
+      "key": "thousand.size",
+      "kind": "value",
+      "value": 1000.0
+    },
+    {
+      "key": "thousand.unitsPerEm",
+      "kind": "value",
+      "value": 2048
+    },
+    {
+      "key": "thousand.ascent",
+      "kind": "value",
+      "value": 905.273438
+    },
+    {
+      "key": "thousand.descent",
+      "kind": "value",
+      "value": 211.914063
+    },
+    {
+      "key": "thousand.leading",
+      "kind": "value",
+      "value": 32.714844
+    },
+    {
+      "key": "thousand.capHeight",
+      "kind": "value",
+      "value": 687.988281
+    },
+    {
+      "key": "thousand.xHeight",
+      "kind": "value",
+      "value": 528.320313
+    },
+    {
+      "key": "thousand.box",
+      "kind": "value",
+      "value": [-543.945313, -303.222656, 1845.703125, 1283.203125]
+    },
+    {
+      "key": "thousand.underlinePosition",
+      "kind": "value",
+      "value": -32.714844
+    },
+    {
+      "key": "thousand.underlineThickness",
+      "kind": "value",
+      "value": 73.242188
+    },
+    {
+      "key": "thousand.slant",
+      "kind": "value",
+      "value": 0.0
+    },
+    {
+      "key": "million.size",
+      "kind": "value",
+      "value": 1000000.0
+    },
+    {
+      "key": "million.unitsPerEm",
+      "kind": "value",
+      "value": 2048
+    },
+    {
+      "key": "million.ascent",
+      "kind": "value",
+      "value": 905273.4375
+    },
+    {
+      "key": "million.descent",
+      "kind": "value",
+      "value": 211914.0625
+    },
+    {
+      "key": "million.leading",
+      "kind": "value",
+      "value": 32714.84375
+    },
+    {
+      "key": "million.capHeight",
+      "kind": "value",
+      "value": 687988.28125
+    },
+    {
+      "key": "million.xHeight",
+      "kind": "value",
+      "value": 528320.3125
+    },
+    {
+      "key": "million.box",
+      "kind": "value",
+      "value": [-543945.3125, -303222.65625, 1845703.125, 1283203.125]
+    },
+    {
+      "key": "million.underlinePosition",
+      "kind": "value",
+      "value": -32714.84375
+    },
+    {
+      "key": "million.underlineThickness",
+      "kind": "value",
+      "value": 73242.1875
+    },
+    {
+      "key": "million.slant",
+      "kind": "value",
+      "value": 0.0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "294b35d7d25839db192d6bd9004af2ea52cb07fc0deea7fb687c0139ca9e234f"
+}

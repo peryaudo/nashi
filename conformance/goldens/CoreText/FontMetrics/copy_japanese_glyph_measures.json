@@ -1,0 +1,59 @@
+{
+  "probe": "CoreText/FontMetrics/copy_japanese_glyph_measures",
+  "records": [
+    {
+      "key": "size",
+      "kind": "value",
+      "value": 17.3
+    },
+    {
+      "key": "lookup.result",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "lookup.glyphs",
+      "kind": "value",
+      "value": [35, 375]
+    },
+    {
+      "key": "advance.sum",
+      "kind": "value",
+      "value": 25.95
+    },
+    {
+      "key": "advance.each",
+      "kind": "value",
+      "value": [
+        [8.65, 0.0],
+        [17.3, 0.0]
+      ]
+    },
+    {
+      "key": "rect.overall",
+      "kind": "value",
+      "value": [0.27876, -0.827832, 15.517627, 15.112158]
+    },
+    {
+      "key": "rect.overallIsNull",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "rect.each",
+      "kind": "value",
+      "value": [
+        [0.27876, -0.430811, 8.117822, 14.090039],
+        [1.537402, -0.827832, 14.258984, 15.112158]
+      ]
+    },
+    {
+      "key": "rect.eachIsNull",
+      "kind": "value",
+      "value": [false, false]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d4d4a655dc348d4dade8dde0281668673288c62e09111783732472eb82160b2c"
+}

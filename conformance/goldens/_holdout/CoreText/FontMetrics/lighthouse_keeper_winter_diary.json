@@ -1,0 +1,79 @@
+{
+  "probe": "CoreText/FontMetrics/lighthouse_keeper_winter_diary",
+  "records": [
+    {
+      "key": "found",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "mark0.overall",
+      "kind": "value",
+      "value": [1.96875, -9.445313, 33.351563, 42.960938]
+    },
+    {
+      "key": "mark0.overallIsNull",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "mark0.each",
+      "kind": "value",
+      "value": [
+        [1.96875, -9.445313, 33.351563, 42.960938]
+      ]
+    },
+    {
+      "key": "mark0.eachIsNull",
+      "kind": "value",
+      "value": [false]
+    },
+    {
+      "key": "mark1.overall",
+      "kind": "value",
+      "value": [0.375, -9.960938, 26.0625, 35.320313]
+    },
+    {
+      "key": "mark1.overallIsNull",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "mark1.each",
+      "kind": "value",
+      "value": [
+        [0.375, -9.960938, 26.0625, 35.320313]
+      ]
+    },
+    {
+      "key": "mark1.eachIsNull",
+      "kind": "value",
+      "value": [false]
+    },
+    {
+      "key": "mark2.overall",
+      "kind": "value",
+      "value": [3.257813, -7.429688, 6.867188, 14.578125]
+    },
+    {
+      "key": "mark2.overallIsNull",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "mark2.each",
+      "kind": "value",
+      "value": [
+        [3.257813, -7.429688, 6.867188, 14.578125]
+      ]
+    },
+    {
+      "key": "mark2.eachIsNull",
+      "kind": "value",
+      "value": [false]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "63455dc110c65ae5a004633065a714fcf381886cedf3057fe63e48357d4dbaaf"
+}

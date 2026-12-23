@@ -1,0 +1,48 @@
+{
+  "probe": "CoreText/FontMetrics/kettle_harbour_brass_lantern",
+  "records": [
+    {
+      "key": "first.box",
+      "kind": "value",
+      "value": [-11.084473, -8.658691, 41.081055, 32.422363]
+    },
+    {
+      "key": "first.position",
+      "kind": "value",
+      "value": -0.022461
+    },
+    {
+      "key": "first.thickness",
+      "kind": "value",
+      "value": 2.414551
+    },
+    {
+      "key": "first.slant",
+      "kind": "value",
+      "value": 0.0
+    },
+    {
+      "key": "second.box",
+      "kind": "value",
+      "value": [-0.242188, -3.723633, 31.242188, 31.0]
+    },
+    {
+      "key": "second.position",
+      "kind": "value",
+      "value": -3.723633
+    },
+    {
+      "key": "second.thickness",
+      "kind": "value",
+      "value": 1.543945
+    },
+    {
+      "key": "second.slant",
+      "kind": "value",
+      "value": 0.0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d8dcc8b1d5597bfb1b32476760b6e1f15a9ec9b6ec7275f2837ed76acb868fc8"
+}

@@ -1,0 +1,173 @@
+{
+  "probe": "CoreText/FontMetrics/metrics_small_sizes",
+  "records": [
+    {
+      "key": "tiny.size",
+      "kind": "value",
+      "value": 0.001
+    },
+    {
+      "key": "tiny.unitsPerEm",
+      "kind": "value",
+      "value": 2048
+    },
+    {
+      "key": "tiny.ascent",
+      "kind": "value",
+      "value": 0.000905
+    },
+    {
+      "key": "tiny.descent",
+      "kind": "value",
+      "value": 0.000212
+    },
+    {
+      "key": "tiny.leading",
+      "kind": "value",
+      "value": 0.000033
+    },
+    {
+      "key": "tiny.capHeight",
+      "kind": "value",
+      "value": 0.000688
+    },
+    {
+      "key": "tiny.xHeight",
+      "kind": "value",
+      "value": 0.000528
+    },
+    {
+      "key": "tiny.box",
+      "kind": "value",
+      "value": [-0.000544, -0.000303, 0.001846, 0.001283]
+    },
+    {
+      "key": "tiny.underlinePosition",
+      "kind": "value",
+      "value": -0.000033
+    },
+    {
+      "key": "tiny.underlineThickness",
+      "kind": "value",
+      "value": 0.000073
+    },
+    {
+      "key": "tiny.slant",
+      "kind": "value",
+      "value": 0.0
+    },
+    {
+      "key": "half.size",
+      "kind": "value",
+      "value": 0.5
+    },
+    {
+      "key": "half.unitsPerEm",
+      "kind": "value",
+      "value": 2048
+    },
+    {
+      "key": "half.ascent",
+      "kind": "value",
+      "value": 0.452637
+    },
+    {
+      "key": "half.descent",
+      "kind": "value",
+      "value": 0.105957
+    },
+    {
+      "key": "half.leading",
+      "kind": "value",
+      "value": 0.016357
+    },
+    {
+      "key": "half.capHeight",
+      "kind": "value",
+      "value": 0.343994
+    },
+    {
+      "key": "half.xHeight",
+      "kind": "value",
+      "value": 0.26416
+    },
+    {
+      "key": "half.box",
+      "kind": "value",
+      "value": [-0.271973, -0.151611, 0.922852, 0.641602]
+    },
+    {
+      "key": "half.underlinePosition",
+      "kind": "value",
+      "value": -0.016357
+    },
+    {
+      "key": "half.underlineThickness",
+      "kind": "value",
+      "value": 0.036621
+    },
+    {
+      "key": "half.slant",
+      "kind": "value",
+      "value": 0.0
+    },
+    {
+      "key": "fraction.size",
+      "kind": "value",
+      "value": 17.3
+    },
+    {
+      "key": "fraction.unitsPerEm",
+      "kind": "value",
+      "value": 2048
+    },
+    {
+      "key": "fraction.ascent",
+      "kind": "value",
+      "value": 15.66123
+    },
+    {
+      "key": "fraction.descent",
+      "kind": "value",
+      "value": 3.666113
+    },
+    {
+      "key": "fraction.leading",
+      "kind": "value",
+      "value": 0.565967
+    },
+    {
+      "key": "fraction.capHeight",
+      "kind": "value",
+      "value": 11.902197
+    },
+    {
+      "key": "fraction.xHeight",
+      "kind": "value",
+      "value": 9.139941
+    },
+    {
+      "key": "fraction.box",
+      "kind": "value",
+      "value": [-9.410254, -5.245752, 31.930664, 22.199414]
+    },
+    {
+      "key": "fraction.underlinePosition",
+      "kind": "value",
+      "value": -0.565967
+    },
+    {
+      "key": "fraction.underlineThickness",
+      "kind": "value",
+      "value": 1.26709
+    },
+    {
+      "key": "fraction.slant",
+      "kind": "value",
+      "value": 0.0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "bd36890b0c1027b29eeeb8d8ea0375890f88ce93b5b58d1756579582d278dc24"
+}

@@ -1,0 +1,75 @@
+{
+  "probe": "CoreText/FontMetrics/vertical_rects_japanese",
+  "records": [
+    {
+      "key": "upperA.overall",
+      "kind": "value",
+      "value": [1.806641, -4.677734, 16.289063, 9.384766]
+    },
+    {
+      "key": "upperA.overallIsNull",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "upperA.each",
+      "kind": "value",
+      "value": [
+        [1.806641, -4.677734, 16.289063, 9.384766]
+      ]
+    },
+    {
+      "key": "upperA.eachIsNull",
+      "kind": "value",
+      "value": [false]
+    },
+    {
+      "key": "lowerG.overall",
+      "kind": "value",
+      "value": [6.015625, -3.886719, 13.964844, 7.685547]
+    },
+    {
+      "key": "lowerG.overallIsNull",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "lowerG.each",
+      "kind": "value",
+      "value": [
+        [6.015625, -3.886719, 13.964844, 7.685547]
+      ]
+    },
+    {
+      "key": "lowerG.eachIsNull",
+      "kind": "value",
+      "value": [false]
+    },
+    {
+      "key": "both.overall",
+      "kind": "value",
+      "value": [1.806641, -4.677734, 18.173828, 9.384766]
+    },
+    {
+      "key": "both.overallIsNull",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "both.each",
+      "kind": "value",
+      "value": [
+        [1.806641, -4.677734, 16.289063, 9.384766],
+        [6.015625, -3.886719, 13.964844, 7.685547]
+      ]
+    },
+    {
+      "key": "both.eachIsNull",
+      "kind": "value",
+      "value": [false, false]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "5b3696dafcf744bb0a87d07597451e6f595e6947baf8e755562c4b152034c4d3"
+}

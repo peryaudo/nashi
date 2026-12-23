@@ -1,0 +1,152 @@
+{
+  "probe": "CoreText/FontMetrics/default_against_horizontal",
+  "records": [
+    {
+      "key": "regular.defaultAdvance.sum",
+      "kind": "value",
+      "value": 19.570313
+    },
+    {
+      "key": "regular.defaultAdvance.each",
+      "kind": "value",
+      "value": [
+        [10.671875, 0.0],
+        [8.898438, 0.0]
+      ]
+    },
+    {
+      "key": "regular.horizontalAdvance.sum",
+      "kind": "value",
+      "value": 19.570313
+    },
+    {
+      "key": "regular.horizontalAdvance.each",
+      "kind": "value",
+      "value": [
+        [10.671875, 0.0],
+        [8.898438, 0.0]
+      ]
+    },
+    {
+      "key": "regular.defaultRect.overall",
+      "kind": "value",
+      "value": [0.03125, -3.320313, 10.609375, 14.328125]
+    },
+    {
+      "key": "regular.defaultRect.overallIsNull",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "regular.defaultRect.each",
+      "kind": "value",
+      "value": [
+        [0.03125, 0.0, 10.609375, 11.007813],
+        [0.671875, -3.320313, 7.195313, 11.90625]
+      ]
+    },
+    {
+      "key": "regular.defaultRect.eachIsNull",
+      "kind": "value",
+      "value": [false, false]
+    },
+    {
+      "key": "regular.horizontalRect.overall",
+      "kind": "value",
+      "value": [0.03125, -3.320313, 10.609375, 14.328125]
+    },
+    {
+      "key": "regular.horizontalRect.overallIsNull",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "regular.horizontalRect.each",
+      "kind": "value",
+      "value": [
+        [0.03125, 0.0, 10.609375, 11.007813],
+        [0.671875, -3.320313, 7.195313, 11.90625]
+      ]
+    },
+    {
+      "key": "regular.horizontalRect.eachIsNull",
+      "kind": "value",
+      "value": [false, false]
+    },
+    {
+      "key": "japanese.defaultAdvance.sum",
+      "kind": "value",
+      "value": 20.0
+    },
+    {
+      "key": "japanese.defaultAdvance.each",
+      "kind": "value",
+      "value": [
+        [10.0, 0.0],
+        [10.0, 0.0]
+      ]
+    },
+    {
+      "key": "japanese.horizontalAdvance.sum",
+      "kind": "value",
+      "value": 20.0
+    },
+    {
+      "key": "japanese.horizontalAdvance.each",
+      "kind": "value",
+      "value": [
+        [10.0, 0.0],
+        [10.0, 0.0]
+      ]
+    },
+    {
+      "key": "japanese.defaultRect.overall",
+      "kind": "value",
+      "value": [1.201172, -0.498047, 7.841797, 17.099609]
+    },
+    {
+      "key": "japanese.defaultRect.overallIsNull",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "japanese.defaultRect.each",
+      "kind": "value",
+      "value": [
+        [1.201172, -0.498047, 7.841797, 16.201172],
+        [1.523438, -0.498047, 6.982422, 17.099609]
+      ]
+    },
+    {
+      "key": "japanese.defaultRect.eachIsNull",
+      "kind": "value",
+      "value": [false, false]
+    },
+    {
+      "key": "japanese.horizontalRect.overall",
+      "kind": "value",
+      "value": [1.201172, -0.498047, 7.841797, 17.099609]
+    },
+    {
+      "key": "japanese.horizontalRect.overallIsNull",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "japanese.horizontalRect.each",
+      "kind": "value",
+      "value": [
+        [1.201172, -0.498047, 7.841797, 16.201172],
+        [1.523438, -0.498047, 6.982422, 17.099609]
+      ]
+    },
+    {
+      "key": "japanese.horizontalRect.eachIsNull",
+      "kind": "value",
+      "value": [false, false]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "6ef3e013ea066100176762ab784163c221904e17c8431af7531d0f1c5fe7916d"
+}

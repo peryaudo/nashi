@@ -1,0 +1,13 @@
+{
+  "probe": "CoreText/FontMetrics/compile_CTFontCreateCopyWithAttributes",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "cc121f4447100d9a531637232a414f566865c87972e12ec6a36ef13c920cbb2d"
+}

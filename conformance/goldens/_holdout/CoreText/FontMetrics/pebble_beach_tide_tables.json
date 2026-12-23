@@ -1,0 +1,64 @@
+{
+  "probe": "CoreText/FontMetrics/pebble_beach_tide_tables",
+  "records": [
+    {
+      "key": "found",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "forward.overall",
+      "kind": "value",
+      "value": [0.5, -13.28125, 37.90625, 57.3125]
+    },
+    {
+      "key": "forward.overallIsNull",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "forward.each",
+      "kind": "value",
+      "value": [
+        [0.5, -13.28125, 34.75, 47.09375],
+        [0.71875, 0.0, 37.6875, 44.03125]
+      ]
+    },
+    {
+      "key": "forward.eachIsNull",
+      "kind": "value",
+      "value": [false, false]
+    },
+    {
+      "key": "backward.overall",
+      "kind": "value",
+      "value": [0.5, -13.28125, 37.90625, 57.3125]
+    },
+    {
+      "key": "backward.overallIsNull",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "backward.each",
+      "kind": "value",
+      "value": [
+        [0.71875, 0.0, 37.6875, 44.03125],
+        [0.5, -13.28125, 34.75, 47.09375]
+      ]
+    },
+    {
+      "key": "backward.eachIsNull",
+      "kind": "value",
+      "value": [false, false]
+    },
+    {
+      "key": "bare",
+      "kind": "value",
+      "value": [0.5, -13.28125, 37.90625, 57.3125]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "15f3b87dc8df83cfebef2b6fb84e927353bae3d6d717ca3c948c36b7316f1936"
+}

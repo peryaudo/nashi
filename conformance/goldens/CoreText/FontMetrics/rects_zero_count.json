@@ -1,0 +1,35 @@
+{
+  "probe": "CoreText/FontMetrics/rects_zero_count",
+  "records": [
+    {
+      "key": "overall",
+      "kind": "value",
+      "value": ["+Infinity", "+Infinity", 0.0, 0.0]
+    },
+    {
+      "key": "overallIsNull",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "values",
+      "kind": "value",
+      "value": [
+        [-7.0, -7.0, -7.0, -7.0]
+      ]
+    },
+    {
+      "key": "withoutArray",
+      "kind": "value",
+      "value": ["+Infinity", "+Infinity", 0.0, 0.0]
+    },
+    {
+      "key": "withoutArrayIsNull",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "18960d98a71ee4799be11dc7447e5b023cedc648b6a0ee9c83ba76519664ab16"
+}

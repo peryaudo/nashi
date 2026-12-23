@@ -1,0 +1,28 @@
+{
+  "probe": "CoreText/FontMetrics/full_and_display_names_extreme_sizes",
+  "records": [
+    {
+      "key": "small.full",
+      "kind": "value",
+      "value": "BIZ UDGothic"
+    },
+    {
+      "key": "small.display",
+      "kind": "value",
+      "value": "BIZ UDGothic"
+    },
+    {
+      "key": "large.full",
+      "kind": "value",
+      "value": "Liberation Sans Bold"
+    },
+    {
+      "key": "large.display",
+      "kind": "value",
+      "value": "Liberation Sans Bold"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "52eb16db4ff897580bc61dda48bc3850764373aa60051dbcac107ae11d17ba0e"
+}

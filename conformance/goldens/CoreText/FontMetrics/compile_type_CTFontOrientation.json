@@ -1,0 +1,13 @@
+{
+  "probe": "CoreText/FontMetrics/compile_type_CTFontOrientation",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ccd4acde30c055e7c8eab753eb4168101745ecfca3e00724ab59cbfc0fc3b25d"
+}

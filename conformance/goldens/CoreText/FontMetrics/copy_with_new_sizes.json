@@ -1,0 +1,224 @@
+{
+  "probe": "CoreText/FontMetrics/copy_with_new_sizes",
+  "records": [
+    {
+      "key": "same.postScript",
+      "kind": "value",
+      "value": "LiberationSans"
+    },
+    {
+      "key": "same.size",
+      "kind": "value",
+      "value": 16.0
+    },
+    {
+      "key": "same.unitsPerEm",
+      "kind": "value",
+      "value": 2048
+    },
+    {
+      "key": "same.ascent",
+      "kind": "value",
+      "value": 14.484375
+    },
+    {
+      "key": "same.descent",
+      "kind": "value",
+      "value": 3.390625
+    },
+    {
+      "key": "same.leading",
+      "kind": "value",
+      "value": 0.523438
+    },
+    {
+      "key": "same.capHeight",
+      "kind": "value",
+      "value": 11.007813
+    },
+    {
+      "key": "same.xHeight",
+      "kind": "value",
+      "value": 8.453125
+    },
+    {
+      "key": "same.box",
+      "kind": "value",
+      "value": [-8.703125, -4.851563, 29.53125, 20.53125]
+    },
+    {
+      "key": "same.underlinePosition",
+      "kind": "value",
+      "value": -0.523438
+    },
+    {
+      "key": "same.underlineThickness",
+      "kind": "value",
+      "value": 1.171875
+    },
+    {
+      "key": "same.slant",
+      "kind": "value",
+      "value": 0.0
+    },
+    {
+      "key": "same.advance.sum",
+      "kind": "value",
+      "value": 10.671875
+    },
+    {
+      "key": "same.advance.each",
+      "kind": "value",
+      "value": [
+        [10.671875, 0.0]
+      ]
+    },
+    {
+      "key": "double.postScript",
+      "kind": "value",
+      "value": "LiberationSans"
+    },
+    {
+      "key": "double.size",
+      "kind": "value",
+      "value": 32.0
+    },
+    {
+      "key": "double.unitsPerEm",
+      "kind": "value",
+      "value": 2048
+    },
+    {
+      "key": "double.ascent",
+      "kind": "value",
+      "value": 28.96875
+    },
+    {
+      "key": "double.descent",
+      "kind": "value",
+      "value": 6.78125
+    },
+    {
+      "key": "double.leading",
+      "kind": "value",
+      "value": 1.046875
+    },
+    {
+      "key": "double.capHeight",
+      "kind": "value",
+      "value": 22.015625
+    },
+    {
+      "key": "double.xHeight",
+      "kind": "value",
+      "value": 16.90625
+    },
+    {
+      "key": "double.box",
+      "kind": "value",
+      "value": [-17.40625, -9.703125, 59.0625, 41.0625]
+    },
+    {
+      "key": "double.underlinePosition",
+      "kind": "value",
+      "value": -1.046875
+    },
+    {
+      "key": "double.underlineThickness",
+      "kind": "value",
+      "value": 2.34375
+    },
+    {
+      "key": "double.slant",
+      "kind": "value",
+      "value": 0.0
+    },
+    {
+      "key": "double.advance.sum",
+      "kind": "value",
+      "value": 21.34375
+    },
+    {
+      "key": "double.advance.each",
+      "kind": "value",
+      "value": [
+        [21.34375, 0.0]
+      ]
+    },
+    {
+      "key": "fraction.postScript",
+      "kind": "value",
+      "value": "LiberationSans"
+    },
+    {
+      "key": "fraction.size",
+      "kind": "value",
+      "value": 12.5
+    },
+    {
+      "key": "fraction.unitsPerEm",
+      "kind": "value",
+      "value": 2048
+    },
+    {
+      "key": "fraction.ascent",
+      "kind": "value",
+      "value": 11.315918
+    },
+    {
+      "key": "fraction.descent",
+      "kind": "value",
+      "value": 2.648926
+    },
+    {
+      "key": "fraction.leading",
+      "kind": "value",
+      "value": 0.408936
+    },
+    {
+      "key": "fraction.capHeight",
+      "kind": "value",
+      "value": 8.599854
+    },
+    {
+      "key": "fraction.xHeight",
+      "kind": "value",
+      "value": 6.604004
+    },
+    {
+      "key": "fraction.box",
+      "kind": "value",
+      "value": [-6.799316, -3.790283, 23.071289, 16.040039]
+    },
+    {
+      "key": "fraction.underlinePosition",
+      "kind": "value",
+      "value": -0.408936
+    },
+    {
+      "key": "fraction.underlineThickness",
+      "kind": "value",
+      "value": 0.915527
+    },
+    {
+      "key": "fraction.slant",
+      "kind": "value",
+      "value": 0.0
+    },
+    {
+      "key": "fraction.advance.sum",
+      "kind": "value",
+      "value": 8.337402
+    },
+    {
+      "key": "fraction.advance.each",
+      "kind": "value",
+      "value": [
+        [8.337402, 0.0]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8e72b18a11f95483e654ce4cb2e7608aaff0e4c4a51e9c29ccc41ec3a2fc7b3d"
+}

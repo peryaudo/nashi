@@ -1,0 +1,208 @@
+{
+  "probe": "CoreText/FontMetrics/copper_teapot_on_windowsill",
+  "records": [
+    {
+      "key": "heavy.Copyright",
+      "kind": "value",
+      "value": "Copyright 2022 The BIZ UDGothic Project Authors (https://github.com/googlefonts/morisawa-biz-ud-gothic)"
+    },
+    {
+      "key": "heavy.Copyright.present",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "heavy.Family",
+      "kind": "value",
+      "value": "BIZ UDGothic"
+    },
+    {
+      "key": "heavy.Family.present",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "heavy.SubFamily",
+      "kind": "value",
+      "value": "Bold"
+    },
+    {
+      "key": "heavy.SubFamily.present",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "heavy.Style",
+      "kind": "value",
+      "value": "Bold"
+    },
+    {
+      "key": "heavy.Style.present",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "heavy.Unique",
+      "kind": "value",
+      "value": "001;MRSW;BIZ-UDGothic-Bold"
+    },
+    {
+      "key": "heavy.Unique.present",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "heavy.Full",
+      "kind": "value",
+      "value": "BIZ UDGothic Bold"
+    },
+    {
+      "key": "heavy.Full.present",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "heavy.Version",
+      "kind": "value",
+      "value": "Version 1.05"
+    },
+    {
+      "key": "heavy.Version.present",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "heavy.PostScript",
+      "kind": "value",
+      "value": "BIZUDGothic-Bold"
+    },
+    {
+      "key": "heavy.PostScript.present",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "heavy.Trademark",
+      "kind": "value",
+      "value": "BIZ UDGothic is a trademark of Morisawa Inc."
+    },
+    {
+      "key": "heavy.Trademark.present",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "heavy.Manufacturer",
+      "kind": "value",
+      "value": "Morisawa Inc."
+    },
+    {
+      "key": "heavy.Manufacturer.present",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "heavy.Designer",
+      "kind": "value",
+      "value": "TypeBank Co., Ltd."
+    },
+    {
+      "key": "heavy.Designer.present",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "heavy.Description",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "heavy.Description.present",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "heavy.VendorURL",
+      "kind": "value",
+      "value": "http://www.morisawa.co.jp/"
+    },
+    {
+      "key": "heavy.VendorURL.present",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "heavy.DesignerURL",
+      "kind": "value",
+      "value": "http://www.morisawa.co.jp/"
+    },
+    {
+      "key": "heavy.DesignerURL.present",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "heavy.License",
+      "kind": "value",
+      "value": "This Font Software is licensed under the SIL Open Font License, Version 1.1. This license is available with a FAQ at: https://scripts.sil.org/OFL"
+    },
+    {
+      "key": "heavy.License.present",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "heavy.LicenseURL",
+      "kind": "value",
+      "value": "https://scripts.sil.org/OFL"
+    },
+    {
+      "key": "heavy.LicenseURL.present",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "heavy.SampleText",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "heavy.SampleText.present",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "heavy.PostScriptCID",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "heavy.PostScriptCID.present",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "heavy.postScript",
+      "kind": "value",
+      "value": "BIZUDGothic-Bold"
+    },
+    {
+      "key": "heavy.family",
+      "kind": "value",
+      "value": "BIZ UDGothic"
+    },
+    {
+      "key": "heavy.shown",
+      "kind": "value",
+      "value": "BIZ UDGothic Bold"
+    },
+    {
+      "key": "heavy.whole",
+      "kind": "value",
+      "value": "BIZ UDGothic Bold"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "5a3cd419a4604b8b89e7d0e5c37bb330a7d2b18cc3c99cfbfe5024a4e1d11763"
+}

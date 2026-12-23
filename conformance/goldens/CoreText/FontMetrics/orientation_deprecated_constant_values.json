@@ -1,0 +1,23 @@
+{
+  "probe": "CoreText/FontMetrics/orientation_deprecated_constant_values",
+  "records": [
+    {
+      "key": "oldDefault",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "oldHorizontal",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "oldVertical",
+      "kind": "value",
+      "value": 2
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "120a43c536e0584873a7f3698573ddfae02c86b91df74e2126b900f036a1e947"
+}

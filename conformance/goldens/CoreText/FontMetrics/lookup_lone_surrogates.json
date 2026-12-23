@@ -1,0 +1,38 @@
+{
+  "probe": "CoreText/FontMetrics/lookup_lone_surrogates",
+  "records": [
+    {
+      "key": "high.result",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "high.glyphs",
+      "kind": "value",
+      "value": [0]
+    },
+    {
+      "key": "low.result",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "low.glyphs",
+      "kind": "value",
+      "value": [0]
+    },
+    {
+      "key": "between.result",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "between.glyphs",
+      "kind": "value",
+      "value": [36, 0, 57]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a2b110d1a423a357614be99bf020915af56119d7cf35a0606f6b975126b6a510"
+}

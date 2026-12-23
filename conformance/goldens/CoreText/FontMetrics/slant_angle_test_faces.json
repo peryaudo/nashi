@@ -1,0 +1,23 @@
+{
+  "probe": "CoreText/FontMetrics/slant_angle_test_faces",
+  "records": [
+    {
+      "key": "regular",
+      "kind": "value",
+      "value": 0.0
+    },
+    {
+      "key": "bold",
+      "kind": "value",
+      "value": 0.0
+    },
+    {
+      "key": "japanese",
+      "kind": "value",
+      "value": 0.0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "df20b0712e6d693e434dfd1d95c961c04aab6ab67f3f24c36f898ed9252fe345"
+}

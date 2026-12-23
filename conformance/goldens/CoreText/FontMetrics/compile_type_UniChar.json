@@ -1,0 +1,13 @@
+{
+  "probe": "CoreText/FontMetrics/compile_type_UniChar",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "281135a891ee287370df07c7638e8a8085a593c6f55207161da1543e1b7fbbe7"
+}

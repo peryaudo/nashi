@@ -1,0 +1,198 @@
+{
+  "probe": "CoreText/FontMetrics/names_by_key_regular",
+  "records": [
+    {
+      "key": "regular.Copyright",
+      "kind": "value",
+      "value": "Digitized data copyright (c) 2010 Google Corporation. \nCopyright (c) 2012 Red Hat, Inc."
+    },
+    {
+      "key": "regular.Copyright.present",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "regular.Family",
+      "kind": "value",
+      "value": "Liberation Sans"
+    },
+    {
+      "key": "regular.Family.present",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "regular.SubFamily",
+      "kind": "value",
+      "value": "Regular"
+    },
+    {
+      "key": "regular.SubFamily.present",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "regular.Style",
+      "kind": "value",
+      "value": "Regular"
+    },
+    {
+      "key": "regular.Style.present",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "regular.Unique",
+      "kind": "value",
+      "value": "Ascender - Liberation Sans"
+    },
+    {
+      "key": "regular.Unique.present",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "regular.Full",
+      "kind": "value",
+      "value": "Liberation Sans"
+    },
+    {
+      "key": "regular.Full.present",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "regular.Version",
+      "kind": "value",
+      "value": "Version 2.1.5"
+    },
+    {
+      "key": "regular.Version.present",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "regular.PostScript",
+      "kind": "value",
+      "value": "LiberationSans"
+    },
+    {
+      "key": "regular.PostScript.present",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "regular.Trademark",
+      "kind": "value",
+      "value": "Liberation is a trademark of Red Hat, Inc. registered in U.S. Patent and Trademark Office and certain other jurisdictions."
+    },
+    {
+      "key": "regular.Trademark.present",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "regular.Manufacturer",
+      "kind": "value",
+      "value": "Ascender Corporation"
+    },
+    {
+      "key": "regular.Manufacturer.present",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "regular.Designer",
+      "kind": "value",
+      "value": "Steve Matteson"
+    },
+    {
+      "key": "regular.Designer.present",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "regular.Description",
+      "kind": "value",
+      "value": "Based on Arimo, which was designed by Steve Matteson as an innovative, refreshing sans serif design that is metrically compatible with Arial™. Arimo offers improved on-screen readability characteristics and the pan-European WGL character set and solves the needs of developers looking for width-compatible fonts to address document portability across platforms."
+    },
+    {
+      "key": "regular.Description.present",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "regular.VendorURL",
+      "kind": "value",
+      "value": "http://www.ascendercorp.com/"
+    },
+    {
+      "key": "regular.VendorURL.present",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "regular.DesignerURL",
+      "kind": "value",
+      "value": "http://www.ascendercorp.com/typedesigners.html"
+    },
+    {
+      "key": "regular.DesignerURL.present",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "regular.License",
+      "kind": "value",
+      "value": "Licensed under the SIL Open Font License, Version 1.1"
+    },
+    {
+      "key": "regular.License.present",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "regular.LicenseURL",
+      "kind": "value",
+      "value": "http://scripts.sil.org/OFL"
+    },
+    {
+      "key": "regular.LicenseURL.present",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "regular.SampleText",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "regular.SampleText.present",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "regular.PostScriptCID",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "regular.PostScriptCID.present",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "regular.postScript",
+      "kind": "value",
+      "value": "LiberationSans"
+    },
+    {
+      "key": "regular.family",
+      "kind": "value",
+      "value": "Liberation Sans"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "cac847e3c64445ad7f909264a737a1a7ebac997d60158717cf15fe72abd96acb"
+}

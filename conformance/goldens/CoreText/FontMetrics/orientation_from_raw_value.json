@@ -1,0 +1,58 @@
+{
+  "probe": "CoreText/FontMetrics/orientation_from_raw_value",
+  "records": [
+    {
+      "key": "present.0",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "raw.0",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "present.1",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "raw.1",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "present.2",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "raw.2",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "present.3",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "raw.3",
+      "kind": "value",
+      "value": 3
+    },
+    {
+      "key": "present.4294967295",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "raw.4294967295",
+      "kind": "value",
+      "value": 4294967295
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "6b34b2d2eac20a3595478e0e88ec80b88f3853f5162c739761703f988e29a6fb"
+}

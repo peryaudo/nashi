@@ -1,0 +1,18 @@
+{
+  "probe": "CoreText/FontMetrics/box_liberation",
+  "records": [
+    {
+      "key": "regular",
+      "kind": "value",
+      "value": [-8.703125, -4.851563, 29.53125, 20.53125]
+    },
+    {
+      "key": "bold",
+      "kind": "value",
+      "value": [-7.710938, -6.023438, 28.578125, 22.554688]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "552e98b216fe56049f2e4b5a5e24565d9d95defab4df978a20eaaef62644160c"
+}

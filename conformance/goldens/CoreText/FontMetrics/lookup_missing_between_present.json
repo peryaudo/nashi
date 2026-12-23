@@ -1,0 +1,38 @@
+{
+  "probe": "CoreText/FontMetrics/lookup_missing_between_present",
+  "records": [
+    {
+      "key": "middle.result",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "middle.glyphs",
+      "kind": "value",
+      "value": [36, 0, 57]
+    },
+    {
+      "key": "first.result",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "first.glyphs",
+      "kind": "value",
+      "value": [0, 36]
+    },
+    {
+      "key": "alone.result",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "alone.glyphs",
+      "kind": "value",
+      "value": [0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "49380e605456d13c1124d0e7d18798e9ed0855a2a2c98ccc7a86970b09a6d2a8"
+}

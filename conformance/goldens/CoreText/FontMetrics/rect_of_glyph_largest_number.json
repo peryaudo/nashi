@@ -1,0 +1,30 @@
+{
+  "probe": "CoreText/FontMetrics/rect_of_glyph_largest_number",
+  "records": [
+    {
+      "key": "beyond.overall",
+      "kind": "value",
+      "value": [0.0, 0.0, 0.0, 0.0]
+    },
+    {
+      "key": "beyond.overallIsNull",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "beyond.each",
+      "kind": "value",
+      "value": [
+        [0.0, 0.0, 0.0, 0.0]
+      ]
+    },
+    {
+      "key": "beyond.eachIsNull",
+      "kind": "value",
+      "value": [false]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "582569ccf21fa58a3be2aaae9ebf919dce356ec500ba3ef187f8a162795283c0"
+}

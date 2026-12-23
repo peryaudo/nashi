@@ -1,0 +1,198 @@
+{
+  "probe": "CoreText/FontMetrics/names_by_key_bold",
+  "records": [
+    {
+      "key": "bold.Copyright",
+      "kind": "value",
+      "value": "Digitized data copyright (c) 2010 Google Corporation.\nCopyright (c) 2012 Red Hat, Inc."
+    },
+    {
+      "key": "bold.Copyright.present",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "bold.Family",
+      "kind": "value",
+      "value": "Liberation Sans"
+    },
+    {
+      "key": "bold.Family.present",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "bold.SubFamily",
+      "kind": "value",
+      "value": "Bold"
+    },
+    {
+      "key": "bold.SubFamily.present",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "bold.Style",
+      "kind": "value",
+      "value": "Bold"
+    },
+    {
+      "key": "bold.Style.present",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "bold.Unique",
+      "kind": "value",
+      "value": "Ascender - Liberation Sans"
+    },
+    {
+      "key": "bold.Unique.present",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "bold.Full",
+      "kind": "value",
+      "value": "Liberation Sans Bold"
+    },
+    {
+      "key": "bold.Full.present",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "bold.Version",
+      "kind": "value",
+      "value": "Version 2.1.5"
+    },
+    {
+      "key": "bold.Version.present",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "bold.PostScript",
+      "kind": "value",
+      "value": "LiberationSans-Bold"
+    },
+    {
+      "key": "bold.PostScript.present",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "bold.Trademark",
+      "kind": "value",
+      "value": "Liberation is a trademark of Red Hat, Inc. registered in U.S. Patent and Trademark Office and certain other jurisdictions."
+    },
+    {
+      "key": "bold.Trademark.present",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "bold.Manufacturer",
+      "kind": "value",
+      "value": "Ascender Corporation"
+    },
+    {
+      "key": "bold.Manufacturer.present",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "bold.Designer",
+      "kind": "value",
+      "value": "Steve Matteson"
+    },
+    {
+      "key": "bold.Designer.present",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "bold.Description",
+      "kind": "value",
+      "value": "Based on Arimo, which was designed by Steve Matteson as an innovative, refreshing sans serif design that is metrically compatible with Arial™. Arimo offers improved on-screen readability characteristics and the pan-European WGL character set and solves the needs of developers looking for width-compatible fonts to address document portability across platforms."
+    },
+    {
+      "key": "bold.Description.present",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "bold.VendorURL",
+      "kind": "value",
+      "value": "http://www.ascendercorp.com/"
+    },
+    {
+      "key": "bold.VendorURL.present",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "bold.DesignerURL",
+      "kind": "value",
+      "value": "http://www.ascendercorp.com/typedesigners.html"
+    },
+    {
+      "key": "bold.DesignerURL.present",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "bold.License",
+      "kind": "value",
+      "value": "Licensed under the SIL Open Font License, Version 1.1"
+    },
+    {
+      "key": "bold.License.present",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "bold.LicenseURL",
+      "kind": "value",
+      "value": "http://scripts.sil.org/OFL"
+    },
+    {
+      "key": "bold.LicenseURL.present",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "bold.SampleText",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "bold.SampleText.present",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "bold.PostScriptCID",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "bold.PostScriptCID.present",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "bold.postScript",
+      "kind": "value",
+      "value": "LiberationSans-Bold"
+    },
+    {
+      "key": "bold.family",
+      "kind": "value",
+      "value": "Liberation Sans"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "465fa04357709329d6ce30c9cd170d4ae93258e5fa625e13d98508d02154b96f"
+}

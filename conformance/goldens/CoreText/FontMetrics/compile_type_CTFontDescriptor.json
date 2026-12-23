@@ -1,0 +1,13 @@
+{
+  "probe": "CoreText/FontMetrics/compile_type_CTFontDescriptor",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b449953841ca4a05406d901f3eef8d3bcb24bac24f15665b4bcb3e71b8be18fa"
+}

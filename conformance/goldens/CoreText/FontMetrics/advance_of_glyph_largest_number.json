@@ -1,0 +1,20 @@
+{
+  "probe": "CoreText/FontMetrics/advance_of_glyph_largest_number",
+  "records": [
+    {
+      "key": "beyond.sum",
+      "kind": "value",
+      "value": 0.0
+    },
+    {
+      "key": "beyond.each",
+      "kind": "value",
+      "value": [
+        [0.0, 0.0]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ad72ecf9d9ee1585900c32a9791ad5a179e8f8c03ead1c00ad6bb65f774c49a4"
+}

@@ -1,0 +1,23 @@
+{
+  "probe": "CoreText/FontMetrics/code_unit_and_glyph_number_widths",
+  "records": [
+    {
+      "key": "codeUnitMax",
+      "kind": "value",
+      "value": 65535
+    },
+    {
+      "key": "glyphMax",
+      "kind": "value",
+      "value": 65535
+    },
+    {
+      "key": "indexMax",
+      "kind": "value",
+      "value": 65535
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "02460e4dce6c3a14282a2eeb7e0be657c24953976087a69f0dfbfd96fe5bff02"
+}

@@ -1,0 +1,73 @@
+{
+  "probe": "CoreText/FontMetrics/juniper_cabin_snowfall_evening",
+  "records": [
+    {
+      "key": "matchesSource",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "kind",
+      "kind": "value",
+      "value": "BIZUDGothic-Bold"
+    },
+    {
+      "key": "kept.size",
+      "kind": "value",
+      "value": 41.5
+    },
+    {
+      "key": "kept.unitsPerEm",
+      "kind": "value",
+      "value": 2048
+    },
+    {
+      "key": "kept.ascent",
+      "kind": "value",
+      "value": 36.515137
+    },
+    {
+      "key": "kept.descent",
+      "kind": "value",
+      "value": 4.984863
+    },
+    {
+      "key": "kept.leading",
+      "kind": "value",
+      "value": 0.0
+    },
+    {
+      "key": "kept.capHeight",
+      "kind": "value",
+      "value": 31.753174
+    },
+    {
+      "key": "kept.xHeight",
+      "kind": "value",
+      "value": 22.452148
+    },
+    {
+      "key": "kept.box",
+      "kind": "value",
+      "value": [-0.324219, -4.984863, 41.824219, 41.5]
+    },
+    {
+      "key": "kept.underlinePosition",
+      "kind": "value",
+      "value": -4.984863
+    },
+    {
+      "key": "kept.underlineThickness",
+      "kind": "value",
+      "value": 2.066895
+    },
+    {
+      "key": "kept.slant",
+      "kind": "value",
+      "value": 0.0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "37e6056ee90869abdf28240f6f9430afb8c81b1532a6cd150a7fbeeeaf509b48"
+}

@@ -1,0 +1,198 @@
+{
+  "probe": "CoreText/FontMetrics/names_by_key_japanese",
+  "records": [
+    {
+      "key": "japanese.Copyright",
+      "kind": "value",
+      "value": "Copyright 2022 The BIZ UDGothic Project Authors (https://github.com/googlefonts/morisawa-biz-ud-gothic)"
+    },
+    {
+      "key": "japanese.Copyright.present",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "japanese.Family",
+      "kind": "value",
+      "value": "BIZ UDGothic"
+    },
+    {
+      "key": "japanese.Family.present",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "japanese.SubFamily",
+      "kind": "value",
+      "value": "Regular"
+    },
+    {
+      "key": "japanese.SubFamily.present",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "japanese.Style",
+      "kind": "value",
+      "value": "Regular"
+    },
+    {
+      "key": "japanese.Style.present",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "japanese.Unique",
+      "kind": "value",
+      "value": "001;MRSW;BIZ-UDGothic"
+    },
+    {
+      "key": "japanese.Unique.present",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "japanese.Full",
+      "kind": "value",
+      "value": "BIZ UDGothic"
+    },
+    {
+      "key": "japanese.Full.present",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "japanese.Version",
+      "kind": "value",
+      "value": "Version 1.05"
+    },
+    {
+      "key": "japanese.Version.present",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "japanese.PostScript",
+      "kind": "value",
+      "value": "BIZUDGothic-Regular"
+    },
+    {
+      "key": "japanese.PostScript.present",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "japanese.Trademark",
+      "kind": "value",
+      "value": "BIZ UDGothic is a trademark of Morisawa Inc."
+    },
+    {
+      "key": "japanese.Trademark.present",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "japanese.Manufacturer",
+      "kind": "value",
+      "value": "Morisawa Inc."
+    },
+    {
+      "key": "japanese.Manufacturer.present",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "japanese.Designer",
+      "kind": "value",
+      "value": "TypeBank Co., Ltd."
+    },
+    {
+      "key": "japanese.Designer.present",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "japanese.Description",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "japanese.Description.present",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "japanese.VendorURL",
+      "kind": "value",
+      "value": "http://www.morisawa.co.jp/"
+    },
+    {
+      "key": "japanese.VendorURL.present",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "japanese.DesignerURL",
+      "kind": "value",
+      "value": "http://www.morisawa.co.jp/"
+    },
+    {
+      "key": "japanese.DesignerURL.present",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "japanese.License",
+      "kind": "value",
+      "value": "This Font Software is licensed under the SIL Open Font License, Version 1.1. This license is available with a FAQ at: https://scripts.sil.org/OFL"
+    },
+    {
+      "key": "japanese.License.present",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "japanese.LicenseURL",
+      "kind": "value",
+      "value": "https://scripts.sil.org/OFL"
+    },
+    {
+      "key": "japanese.LicenseURL.present",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "japanese.SampleText",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "japanese.SampleText.present",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "japanese.PostScriptCID",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "japanese.PostScriptCID.present",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "japanese.postScript",
+      "kind": "value",
+      "value": "BIZUDGothic-Regular"
+    },
+    {
+      "key": "japanese.family",
+      "kind": "value",
+      "value": "BIZ UDGothic"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f9b91a6f83f75a47babcd628238f54f5a3dc83e61aac98b111d440bf3106833f"
+}

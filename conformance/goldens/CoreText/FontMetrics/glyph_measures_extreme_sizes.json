@@ -1,0 +1,178 @@
+{
+  "probe": "CoreText/FontMetrics/glyph_measures_extreme_sizes",
+  "records": [
+    {
+      "key": "tiny.advance.sum",
+      "kind": "value",
+      "value": 0.000667
+    },
+    {
+      "key": "tiny.advance.each",
+      "kind": "value",
+      "value": [
+        [0.000667, 0.0]
+      ]
+    },
+    {
+      "key": "tiny.rect.overall",
+      "kind": "value",
+      "value": [0.000042, -0.000208, 0.00045, 0.000744]
+    },
+    {
+      "key": "tiny.rect.overallIsNull",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "tiny.rect.each",
+      "kind": "value",
+      "value": [
+        [0.000042, -0.000208, 0.00045, 0.000744]
+      ]
+    },
+    {
+      "key": "tiny.rect.eachIsNull",
+      "kind": "value",
+      "value": [false]
+    },
+    {
+      "key": "half.advance.sum",
+      "kind": "value",
+      "value": 0.333496
+    },
+    {
+      "key": "half.advance.each",
+      "kind": "value",
+      "value": [
+        [0.333496, 0.0]
+      ]
+    },
+    {
+      "key": "half.rect.overall",
+      "kind": "value",
+      "value": [0.020996, -0.10376, 0.224854, 0.37207]
+    },
+    {
+      "key": "half.rect.overallIsNull",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "half.rect.each",
+      "kind": "value",
+      "value": [
+        [0.020996, -0.10376, 0.224854, 0.37207]
+      ]
+    },
+    {
+      "key": "half.rect.eachIsNull",
+      "kind": "value",
+      "value": [false]
+    },
+    {
+      "key": "fraction.advance.sum",
+      "kind": "value",
+      "value": 11.538965
+    },
+    {
+      "key": "fraction.advance.each",
+      "kind": "value",
+      "value": [
+        [11.538965, 0.0]
+      ]
+    },
+    {
+      "key": "fraction.rect.overall",
+      "kind": "value",
+      "value": [0.726465, -3.590088, 7.779932, 12.873633]
+    },
+    {
+      "key": "fraction.rect.overallIsNull",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "fraction.rect.each",
+      "kind": "value",
+      "value": [
+        [0.726465, -3.590088, 7.779932, 12.873633]
+      ]
+    },
+    {
+      "key": "fraction.rect.eachIsNull",
+      "kind": "value",
+      "value": [false]
+    },
+    {
+      "key": "thousand.advance.sum",
+      "kind": "value",
+      "value": 666.992188
+    },
+    {
+      "key": "thousand.advance.each",
+      "kind": "value",
+      "value": [
+        [666.992188, 0.0]
+      ]
+    },
+    {
+      "key": "thousand.rect.overall",
+      "kind": "value",
+      "value": [41.992188, -207.519531, 449.707031, 744.140625]
+    },
+    {
+      "key": "thousand.rect.overallIsNull",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "thousand.rect.each",
+      "kind": "value",
+      "value": [
+        [41.992188, -207.519531, 449.707031, 744.140625]
+      ]
+    },
+    {
+      "key": "thousand.rect.eachIsNull",
+      "kind": "value",
+      "value": [false]
+    },
+    {
+      "key": "million.advance.sum",
+      "kind": "value",
+      "value": 666992.1875
+    },
+    {
+      "key": "million.advance.each",
+      "kind": "value",
+      "value": [
+        [666992.1875, 0.0]
+      ]
+    },
+    {
+      "key": "million.rect.overall",
+      "kind": "value",
+      "value": [41992.1875, -207519.53125, 449707.03125, 744140.625]
+    },
+    {
+      "key": "million.rect.overallIsNull",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "million.rect.each",
+      "kind": "value",
+      "value": [
+        [41992.1875, -207519.53125, 449707.03125, 744140.625]
+      ]
+    },
+    {
+      "key": "million.rect.eachIsNull",
+      "kind": "value",
+      "value": [false]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "cbeb68e550de6b8da0ebbe4520072516c0f5b81e979cff63d1ec0dd5446bb09f"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "CoreText/FontMetrics/compile_CTFontGetBoundingBox",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "3e68df8b7b0d6b31745a6787b69f2a8434d63fb7e4b6d1e8688297c6904d7108"
+}

@@ -1,0 +1,26 @@
+{
+  "probe": "CoreText/FontMetrics/advances_against_line_width",
+  "records": [
+    {
+      "key": "advance.sum",
+      "kind": "value",
+      "value": 21.34375
+    },
+    {
+      "key": "advance.each",
+      "kind": "value",
+      "value": [
+        [10.671875, 0.0],
+        [10.671875, 0.0]
+      ]
+    },
+    {
+      "key": "lineWidth",
+      "kind": "value",
+      "value": 20.15625
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d45c0aa853ae3869ba75240b0eb5d578631baf02ac39d96e368b02b80e87e587"
+}

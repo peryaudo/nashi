@@ -1,0 +1,190 @@
+{
+  "probe": "CoreText/FontMetrics/rects_empty_glyph",
+  "records": [
+    {
+      "key": "regular.alone.overall",
+      "kind": "value",
+      "value": [0.0, 0.0, 0.0, 0.0]
+    },
+    {
+      "key": "regular.alone.overallIsNull",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "regular.alone.each",
+      "kind": "value",
+      "value": [
+        [0.0, 0.0, 0.0, 0.0]
+      ]
+    },
+    {
+      "key": "regular.alone.eachIsNull",
+      "kind": "value",
+      "value": [false]
+    },
+    {
+      "key": "regular.before.overall",
+      "kind": "value",
+      "value": [0.03125, 0.0, 10.609375, 11.007813]
+    },
+    {
+      "key": "regular.before.overallIsNull",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "regular.before.each",
+      "kind": "value",
+      "value": [
+        [0.0, 0.0, 0.0, 0.0],
+        [0.03125, 0.0, 10.609375, 11.007813]
+      ]
+    },
+    {
+      "key": "regular.before.eachIsNull",
+      "kind": "value",
+      "value": [false, false]
+    },
+    {
+      "key": "regular.after.overall",
+      "kind": "value",
+      "value": [0.03125, 0.0, 10.609375, 11.007813]
+    },
+    {
+      "key": "regular.after.overallIsNull",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "regular.after.each",
+      "kind": "value",
+      "value": [
+        [0.03125, 0.0, 10.609375, 11.007813],
+        [0.0, 0.0, 0.0, 0.0]
+      ]
+    },
+    {
+      "key": "regular.after.eachIsNull",
+      "kind": "value",
+      "value": [false, false]
+    },
+    {
+      "key": "regular.twice.overall",
+      "kind": "value",
+      "value": [0.0, 0.0, 0.0, 0.0]
+    },
+    {
+      "key": "regular.twice.overallIsNull",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "regular.twice.each",
+      "kind": "value",
+      "value": [
+        [0.0, 0.0, 0.0, 0.0],
+        [0.0, 0.0, 0.0, 0.0]
+      ]
+    },
+    {
+      "key": "regular.twice.eachIsNull",
+      "kind": "value",
+      "value": [false, false]
+    },
+    {
+      "key": "japanese.alone.overall",
+      "kind": "value",
+      "value": [0.0, 0.0, 0.0, 0.0]
+    },
+    {
+      "key": "japanese.alone.overallIsNull",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "japanese.alone.each",
+      "kind": "value",
+      "value": [
+        [0.0, 0.0, 0.0, 0.0]
+      ]
+    },
+    {
+      "key": "japanese.alone.eachIsNull",
+      "kind": "value",
+      "value": [false]
+    },
+    {
+      "key": "japanese.before.overall",
+      "kind": "value",
+      "value": [0.322266, -0.498047, 9.384766, 16.289063]
+    },
+    {
+      "key": "japanese.before.overallIsNull",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "japanese.before.each",
+      "kind": "value",
+      "value": [
+        [0.0, 0.0, 0.0, 0.0],
+        [0.322266, -0.498047, 9.384766, 16.289063]
+      ]
+    },
+    {
+      "key": "japanese.before.eachIsNull",
+      "kind": "value",
+      "value": [false, false]
+    },
+    {
+      "key": "japanese.after.overall",
+      "kind": "value",
+      "value": [0.322266, -0.498047, 9.384766, 16.289063]
+    },
+    {
+      "key": "japanese.after.overallIsNull",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "japanese.after.each",
+      "kind": "value",
+      "value": [
+        [0.322266, -0.498047, 9.384766, 16.289063],
+        [0.0, 0.0, 0.0, 0.0]
+      ]
+    },
+    {
+      "key": "japanese.after.eachIsNull",
+      "kind": "value",
+      "value": [false, false]
+    },
+    {
+      "key": "japanese.twice.overall",
+      "kind": "value",
+      "value": [0.0, 0.0, 0.0, 0.0]
+    },
+    {
+      "key": "japanese.twice.overallIsNull",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "japanese.twice.each",
+      "kind": "value",
+      "value": [
+        [0.0, 0.0, 0.0, 0.0],
+        [0.0, 0.0, 0.0, 0.0]
+      ]
+    },
+    {
+      "key": "japanese.twice.eachIsNull",
+      "kind": "value",
+      "value": [false, false]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "30d147677e5c19ba45daeda5f4a3e653579ac2bcd99c3f2a51166b0892d18be7"
+}

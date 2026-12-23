@@ -1,0 +1,128 @@
+{
+  "probe": "CoreText/FontMetrics/lookup_controls_and_invisibles",
+  "records": [
+    {
+      "key": "regular.9.result",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "regular.9.glyphs",
+      "kind": "value",
+      "value": [3]
+    },
+    {
+      "key": "regular.10.result",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "regular.10.glyphs",
+      "kind": "value",
+      "value": [3]
+    },
+    {
+      "key": "regular.8203.result",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "regular.8203.glyphs",
+      "kind": "value",
+      "value": [2008]
+    },
+    {
+      "key": "regular.173.result",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "regular.173.glyphs",
+      "kind": "value",
+      "value": [111]
+    },
+    {
+      "key": "regular.160.result",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "regular.160.glyphs",
+      "kind": "value",
+      "value": [98]
+    },
+    {
+      "key": "regular.32.result",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "regular.32.glyphs",
+      "kind": "value",
+      "value": [3]
+    },
+    {
+      "key": "japanese.9.result",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "japanese.9.glyphs",
+      "kind": "value",
+      "value": [2]
+    },
+    {
+      "key": "japanese.10.result",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "japanese.10.glyphs",
+      "kind": "value",
+      "value": [2]
+    },
+    {
+      "key": "japanese.8203.result",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "japanese.8203.glyphs",
+      "kind": "value",
+      "value": [0]
+    },
+    {
+      "key": "japanese.173.result",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "japanese.173.glyphs",
+      "kind": "value",
+      "value": [1252]
+    },
+    {
+      "key": "japanese.160.result",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "japanese.160.glyphs",
+      "kind": "value",
+      "value": [1247]
+    },
+    {
+      "key": "japanese.32.result",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "japanese.32.glyphs",
+      "kind": "value",
+      "value": [2]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "91b7bc465b07922fe27168c1ba8e7a401d56e313c8f7ecb1bdcefe785750a867"
+}

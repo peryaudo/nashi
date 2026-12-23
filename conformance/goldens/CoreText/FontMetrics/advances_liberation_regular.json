@@ -1,0 +1,36 @@
+{
+  "probe": "CoreText/FontMetrics/advances_liberation_regular",
+  "records": [
+    {
+      "key": "several.sum",
+      "kind": "value",
+      "value": 46.6875
+    },
+    {
+      "key": "several.each",
+      "kind": "value",
+      "value": [
+        [10.671875, 0.0],
+        [10.671875, 0.0],
+        [4.445313, 0.0],
+        [8.898438, 0.0],
+        [12.0, 0.0]
+      ]
+    },
+    {
+      "key": "one.sum",
+      "kind": "value",
+      "value": 10.671875
+    },
+    {
+      "key": "one.each",
+      "kind": "value",
+      "value": [
+        [10.671875, 0.0]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "bac06f086d265220e67781c7ec9d7bfa11fbaed38cfd29338302d482232d85c4"
+}

@@ -1,0 +1,80 @@
+{
+  "probe": "CoreText/FontMetrics/copy_with_zero_size",
+  "records": [
+    {
+      "key": "zero.postScript",
+      "kind": "value",
+      "value": "LiberationSans"
+    },
+    {
+      "key": "zero.size",
+      "kind": "value",
+      "value": 16.0
+    },
+    {
+      "key": "zero.unitsPerEm",
+      "kind": "value",
+      "value": 2048
+    },
+    {
+      "key": "zero.ascent",
+      "kind": "value",
+      "value": 14.484375
+    },
+    {
+      "key": "zero.descent",
+      "kind": "value",
+      "value": 3.390625
+    },
+    {
+      "key": "zero.leading",
+      "kind": "value",
+      "value": 0.523438
+    },
+    {
+      "key": "zero.capHeight",
+      "kind": "value",
+      "value": 11.007813
+    },
+    {
+      "key": "zero.xHeight",
+      "kind": "value",
+      "value": 8.453125
+    },
+    {
+      "key": "zero.box",
+      "kind": "value",
+      "value": [-8.703125, -4.851563, 29.53125, 20.53125]
+    },
+    {
+      "key": "zero.underlinePosition",
+      "kind": "value",
+      "value": -0.523438
+    },
+    {
+      "key": "zero.underlineThickness",
+      "kind": "value",
+      "value": 1.171875
+    },
+    {
+      "key": "zero.slant",
+      "kind": "value",
+      "value": 0.0
+    },
+    {
+      "key": "zero.advance.sum",
+      "kind": "value",
+      "value": 10.671875
+    },
+    {
+      "key": "zero.advance.each",
+      "kind": "value",
+      "value": [
+        [10.671875, 0.0]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "09a7ef04d9a82c8179a28aa72f43dd19ed84c5eebf30936ac7249abe4a92dafe"
+}

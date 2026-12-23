@@ -1,0 +1,42 @@
+{
+  "probe": "CoreText/FontMetrics/marble_fountain_village_square",
+  "records": [
+    {
+      "key": "far.sum",
+      "kind": "value",
+      "value": 0.0
+    },
+    {
+      "key": "far.each",
+      "kind": "value",
+      "value": [
+        [0.0, 0.0]
+      ]
+    },
+    {
+      "key": "farInk.overall",
+      "kind": "value",
+      "value": [0.0, 0.0, 0.0, 0.0]
+    },
+    {
+      "key": "farInk.overallIsNull",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "farInk.each",
+      "kind": "value",
+      "value": [
+        [0.0, 0.0, 0.0, 0.0]
+      ]
+    },
+    {
+      "key": "farInk.eachIsNull",
+      "kind": "value",
+      "value": [false]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e7646e8270d483657804f190afe406aef7337fd574bbc1ffe69306f32bf6441d"
+}

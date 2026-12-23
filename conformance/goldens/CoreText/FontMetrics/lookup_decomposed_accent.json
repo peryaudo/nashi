@@ -1,0 +1,28 @@
+{
+  "probe": "CoreText/FontMetrics/lookup_decomposed_accent",
+  "records": [
+    {
+      "key": "regular.result",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "regular.glyphs",
+      "kind": "value",
+      "value": [72, 707]
+    },
+    {
+      "key": "japanese.result",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "japanese.glyphs",
+      "kind": "value",
+      "value": [71, 1052]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "799dbabb13a2a93071385f08208b2a8908d7b2b848d00d4b1fc372f4c34bf6df"
+}

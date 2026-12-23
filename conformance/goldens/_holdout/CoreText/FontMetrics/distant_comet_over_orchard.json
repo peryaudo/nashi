@@ -1,0 +1,28 @@
+{
+  "probe": "CoreText/FontMetrics/distant_comet_over_orchard",
+  "records": [
+    {
+      "key": "ancient.result",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "ancient.glyphs",
+      "kind": "value",
+      "value": [0, 0]
+    },
+    {
+      "key": "marked.result",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "marked.glyphs",
+      "kind": "value",
+      "value": [81, 1067]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "fd91d2357708f8856e2295abf455530d12542c50ae7d49f824487045cc57e4c7"
+}

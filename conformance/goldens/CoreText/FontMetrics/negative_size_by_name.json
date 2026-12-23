@@ -1,0 +1,18 @@
+{
+  "probe": "CoreText/FontMetrics/negative_size_by_name",
+  "records": [
+    {
+      "key": "size",
+      "kind": "value",
+      "value": 12.0
+    },
+    {
+      "key": "ascent",
+      "kind": "value",
+      "value": 10.863281
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7b7a13a7f2830b7ae48c48003755d93c4db6f5ac79221fcc41e7e2850e0fe1fc"
+}

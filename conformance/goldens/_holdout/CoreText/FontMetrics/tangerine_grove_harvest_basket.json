@@ -1,0 +1,28 @@
+{
+  "probe": "CoreText/FontMetrics/tangerine_grove_harvest_basket",
+  "records": [
+    {
+      "key": "some",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "after",
+      "kind": "value",
+      "value": [78, 912, 913]
+    },
+    {
+      "key": "none",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "still",
+      "kind": "value",
+      "value": [78, 912, 913]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "fa5862d37e4cbfc37ef79a28542b254c9aadeae5ca2be6e4f2058e881533429d"
+}

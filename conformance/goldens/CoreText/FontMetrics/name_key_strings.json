@@ -1,0 +1,98 @@
+{
+  "probe": "CoreText/FontMetrics/name_key_strings",
+  "records": [
+    {
+      "key": "Copyright",
+      "kind": "value",
+      "value": "CTFontCopyrightName"
+    },
+    {
+      "key": "Family",
+      "kind": "value",
+      "value": "CTFontFamilyName"
+    },
+    {
+      "key": "SubFamily",
+      "kind": "value",
+      "value": "CTFontSubFamilyName"
+    },
+    {
+      "key": "Style",
+      "kind": "value",
+      "value": "CTFontSubFamilyName"
+    },
+    {
+      "key": "Unique",
+      "kind": "value",
+      "value": "CTFontUniqueName"
+    },
+    {
+      "key": "Full",
+      "kind": "value",
+      "value": "CTFontFullName"
+    },
+    {
+      "key": "Version",
+      "kind": "value",
+      "value": "CTFontVersionName"
+    },
+    {
+      "key": "PostScript",
+      "kind": "value",
+      "value": "CTFontPostScriptName"
+    },
+    {
+      "key": "Trademark",
+      "kind": "value",
+      "value": "CTFontTrademarkName"
+    },
+    {
+      "key": "Manufacturer",
+      "kind": "value",
+      "value": "CTFontManufacturerName"
+    },
+    {
+      "key": "Designer",
+      "kind": "value",
+      "value": "CTFontDesignerName"
+    },
+    {
+      "key": "Description",
+      "kind": "value",
+      "value": "CTFontDescriptionName"
+    },
+    {
+      "key": "VendorURL",
+      "kind": "value",
+      "value": "CTFontVendorURLName"
+    },
+    {
+      "key": "DesignerURL",
+      "kind": "value",
+      "value": "CTFontDesignerURLName"
+    },
+    {
+      "key": "License",
+      "kind": "value",
+      "value": "CTFontLicenseNameName"
+    },
+    {
+      "key": "LicenseURL",
+      "kind": "value",
+      "value": "CTFontLicenseURLName"
+    },
+    {
+      "key": "SampleText",
+      "kind": "value",
+      "value": "CTFontSampleTextName"
+    },
+    {
+      "key": "PostScriptCID",
+      "kind": "value",
+      "value": "CTFontPostScriptCIDName"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "66a1b3d9fb0bd669cb7091ce8715859c314b9acd65a5e124939214fa114bcd9b"
+}

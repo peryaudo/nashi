@@ -1,0 +1,25 @@
+{
+  "probe": "CoreText/FontMetrics/advances_zero_count",
+  "records": [
+    {
+      "key": "sum",
+      "kind": "value",
+      "value": 0.0
+    },
+    {
+      "key": "values",
+      "kind": "value",
+      "value": [
+        [-7.0, -7.0]
+      ]
+    },
+    {
+      "key": "sumWithoutArray",
+      "kind": "value",
+      "value": 0.0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "da47b1efa4c392d05cf4cce765e3c37a37aa8ff8dd0403e340756cec8e87a937"
+}
