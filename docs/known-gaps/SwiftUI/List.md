@@ -289,3 +289,5 @@ there until a touch.
 - Review finding open, not verified against the oracle: `Sources/SwiftUI/ViewCore.swift`:3380: The pixels of a Rectangle filled with .red or Color.red.
 - Review finding open, not verified against the oracle: `Sources/SwiftUI/SwiftUI.swift`:974: The color of a Text with foregroundStyle(.primary) inside a view with foregroundStyle(.secondary).
 - Review finding open, not verified against the oracle: `docs/spec/SwiftUI/List.md`:339: The position and side insets of the separator that closes the last row of a section in a plain List; no golden in the tree records it.
+- Review finding open, not verified against the oracle: `Sources/SwiftUI/ViewCore.swift`:4533: The width of a `NavigationLink` in a `List` row beside a `Spacer` or another width-flexible view in an `HStack`, with a label of fixed width.
+- Review finding open, not verified against the oracle: `Sources/SwiftUI/ViewCore.swift`:2975: The ground and row background colors of a `List` with `listStyle(.grouped)` in the dark style.
