@@ -35,9 +35,34 @@
       "key": "changed.hasWrapper",
       "kind": "value",
       "value": false
+    },
+    {
+      "key": "freshTyped.image",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "freshTyped.contents",
+      "kind": "value",
+      "value": 74
+    },
+    {
+      "key": "freshTyped.sameBytes",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "freshTyped.fileType",
+      "kind": "value",
+      "value": "public.jpeg"
+    },
+    {
+      "key": "freshTyped.hasWrapper",
+      "kind": "value",
+      "value": true
     }
   ],
   "schema": 1,
   "screenshots": [],
-  "source_sha256": "7a4c48ea8d6324529e2c4004e8b54f0f66be8b3bb113f305061cb03e99850362"
+  "source_sha256": "c8348dab149e12f0cba6f0e4ca7a4857f7e0de2d8c9d0a3f7e8166b545e1004b"
 }

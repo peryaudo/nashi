@@ -15,9 +15,19 @@
       "key": "isUIColor",
       "kind": "value",
       "value": false
+    },
+    {
+      "key": "mutable.same",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "mutable.content",
+      "kind": "value",
+      "value": "plum"
     }
   ],
   "schema": 1,
   "screenshots": [],
-  "source_sha256": "7dda422becefe2436ce829a221688203ef89e2f295319b76fd6d3d2f88e5f8c5"
+  "source_sha256": "c53f26c7d1ac7d9c75c68a174cc10430c05ce074824e3fe2172e46f1e6ee5fc3"
 }
