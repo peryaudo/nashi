@@ -69,7 +69,7 @@ public class CTFramesetter: Hashable {
             let bottom = baseline - metrics.descent.rounded()
             // The band of the last row ends on the lowest point of the path, within rounding.
             guard bottom > bounds.minY - 0.5 else { break }
-            for span in shape.spans(from: bottom, to: baseline + metrics.ascent) where location < limit {
+            for span in shape.spans(from: bottom, to: baseline + metrics.ascent, member: member) where location < limit {
                 let next = line(&location, limit: limit, width: span.maxX - span.minX,
                                 emptyBelowOne: true, member: member)
                 lines.append(next.line)

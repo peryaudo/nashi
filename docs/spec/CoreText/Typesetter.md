@@ -102,7 +102,8 @@ Lines
   (3, 0) of "abc" [line_length_zero_runs_to_end, line_empty_range_at_end].
 - U5. A range may cut a character. Each half of U+2000B takes one glyph of width 20; a combining mark, or U+309A,
   at the start of a line takes a glyph of its own width; the two tone letters apart are 10 wide each, so a line
-  does not take in the ligature its last character makes with the next one [the line_split_ probes].
+  does not take in the ligature its last character makes with the next one [the line_split_ probes]. So do
+  "\u{301}b" (20 wide, 2 glyphs) and U+309A alone (20, 1) as whole strings [line_split_composed_character].
 - U6. A range over a line feed makes one line; (0, 3) of "ab\ncd" is 20 wide with 3 glyphs
   [line_range_over_line_feed].
 - U7. A line of the whole string equals that of `CTLineCreateWithAttributedString`, with another hash; two lines
@@ -148,17 +149,24 @@ Framesetter and typesetter
 
 Frames in other paths
 - U27. A rectangle drawn by hand, either way round and from either corner, gives the lines of `CGPath(rect:)`.
-  Without the close it gives no line [shape_rect_drawn_by_hand, shape_rect_transformed_and_negative].
+  Three sides without a close give no line; all four back to the start give the rectangle's lines without one. A
+  hand-drawn 100 by 60 rectangle gives the two lines of `CGPath(rect:)`
+  [shape_rect_drawn_by_hand, shape_rect_transformed_and_negative].
 - U28. Origins are measured from the `boundingBox`, control points included, and the rows of lines too: the
   baselines are the rounded ascent below its top and then one line step apart [shape_curve_with_far_controls].
 - U29, U30. Each row takes the stretches of x inside the path at every height from the rounded descent below its
   baseline to the rounded ascent above. A curve counts as chords of equal parameter steps, 16 for a quarter of
-  the 200 by 160 ellipse, 64 for the far curve, which `CGPath.flattened(threshold:)` of 0.25 gives. A row with
+  the 200 by 160 ellipse, 64 for the far curve, 8 for a quarter of the circles of side 120 to 130, which
+  `CGPath.flattened(threshold:)` of 0.5 gives. A row with
   no stretch is passed over. A stretch too narrow for the next character gets an empty line at that location
   [shape_step_narrow_above, …_wide_above, shape_triangles, shape_diamond_and_oval,
-  shape_neck_narrower_than_character].
+  shape_neck_narrower_than_character]. Liberation Sans 16, which has leading, follows the same rows
+  [shape_triangles, shape_step_narrow_above].
 - U31, U32. One grid of rows serves all subpaths; a row's stretches fill from left to right, each with its own
   `CTLine` [shape_two_rects_stacked, shape_two_rects_abreast].
+- A closed rectangle beside a triangle whose third side is not drawn: each row fills the rectangle and, as a
+  stretch of its own, from the rectangle's right side to the triangle's slanted side. So an open subpath is not
+  closed, and where a row then crosses three edges, both neighbouring pairs fill [shape_two_rects_abreast].
 - U33, U34. The fill is even-odd whatever the directions: holes and overlaps stay empty. Slanted sides follow
   U29 [shape_hole_in_rect, shape_squashed_donut, shape_overlapping_rects, shape_parallelogram_and_rotated].
 - U35. The empty path, a segment and a 100 by 10 rectangle give no line. A rectangle of width 0 and height 100
@@ -166,21 +174,6 @@ Frames in other paths
 - U36. What follows a hard break starts on the next row [shape_hard_breaks_around_hole].
 - U37. Ranges and origins read as for a rectangle, and a frame from the visible end continues the text
   [shape_continuation_frame].
-
-## Asked again
-
-Cases added to probes after the answers above; the oracle has not answered them.
-
-- U27: a 100 by 60 rectangle drawn by hand beside `CGPath(rect:)` (two lines by the rectangle's rule or three by
-  the rows'), and a rectangle's four sides back to the start without a close [shape_rect_drawn_by_hand]. A closed
-  rectangle beside an open triangle in one path [shape_two_rects_abreast]. The answers above say an open subpath
-  counts for nothing only of the unclosed three-sided case.
-- U29, U30: the flattening threshold. The recorded origins put it between 0.212 and 0.53. A circle of side 120,
-  and line ranges over circles from 120 to 130 in steps of 0.25 with one character per break
-  [shape_diamond_and_oval].
-- U29: rows with Liberation Sans 16, which has leading, in a triangle and an L-shaped path [shape_triangles,
-  shape_step_narrow_above].
-- U5: the lines of "\u{301}b" and of U+309A alone as whole strings [line_split_composed_character].
 
 ## Not probed
 
@@ -195,3 +188,6 @@ Cases added to probes after the answers above; the oracle has not answered them.
 - The glyph of half a surrogate pair is taken to be the font's missing glyph. A font whose missing glyph and
   U+2000B differ in width would tell: BIZ's are both 20. Positions on and drawing of such a line trap.
 - A path without finite bounds, or with more than 100,000 rows, traps.
+- A row that crosses an odd number of edges above three traps: two rectangles beside an open triangle would tell.
+- A path whose four sides return to the start without a close is laid out by rows; at 100 by 60 that would tell
+  it from the rectangle's rule.
