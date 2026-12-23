@@ -6,41 +6,183 @@ internal import NashiRuntime
 
 public typealias CFTimeInterval = Double
 
+private final class CompletionBlock: @unchecked Sendable {
+    let block: () -> Void
+    init(_ block: @escaping () -> Void) { self.block = block }
+    func schedule() { DispatchQueue.main.async { self.block() } }
+}
+
+// The transactions of one thread. The first scope may be the implicit one.
+private final class TransactionStack: @unchecked Sendable {
+    // A key present with nil hides the value of an enclosing scope.
+    var scopes: [[String: Any?]] = []
+    var hasImplicit = false
+    // A flush inside an explicit transaction waits for the outermost commit.
+    var flushPending = false
+    // Numbers the implicit transactions, so that a commit queued for one leaves a later one open.
+    var implicitNumber = 0
+    var committing = false
+    var retained: [AnyObject] = []
+
+    static var current: TransactionStack {
+        let dictionary = Thread.current.threadDictionary
+        if let stack = dictionary["NashiTransactionStack"] as? TransactionStack { return stack }
+        let stack = TransactionStack()
+        dictionary["NashiTransactionStack"] = stack
+        return stack
+    }
+
+    var explicitDepth: Int { scopes.count - (hasImplicit ? 1 : 0) }
+
+    func openImplicit() {
+        guard scopes.isEmpty else { return }
+        scopes = [[:]]
+        hasImplicit = true
+        implicitNumber += 1
+        let number = implicitNumber
+        RunLoop.current.perform {
+            if self.hasImplicit && self.implicitNumber == number { self.flush() }
+        }
+    }
+
+    func commit() {
+        guard let scope = scopes.popLast() else { return }
+        completionBlock(of: scope)?.schedule()
+        if scopes.isEmpty {
+            hasImplicit = false
+            commitTrees()
+        } else if flushPending && explicitDepth == 0 {
+            commit()
+        }
+    }
+
+    func flush() {
+        if explicitDepth > 0 {
+            flushPending = hasImplicit
+        } else if hasImplicit {
+            commit()
+        } else {
+            commitTrees()
+        }
+    }
+
+    private func commitTrees() {
+        flushPending = false
+        let held = retained
+        retained = []
+        if committing {
+            // A commit made while laying out or drawing leaves its changes to the next one.
+            openImplicit()
+        } else if Thread.isMainThread {
+            committing = true
+            CATransaction.nashiCommitTrees?()
+            committing = false
+        }
+        withExtendedLifetime(held) {}
+    }
+
+    func completionBlock(of scope: [String: Any?]) -> CompletionBlock? {
+        scope[kCATransactionCompletionBlock].flatMap { $0 as? CompletionBlock }
+    }
+
+    func value(forKey key: String) -> Any? {
+        for scope in scopes.reversed() {
+            if let entry = scope[key] { return entry }
+        }
+        switch key {
+        case kCATransactionAnimationDuration: return NSNumber(value: 0.25)
+        case kCATransactionDisableActions: return NSNumber(value: false)
+        default: return nil
+        }
+    }
+
+    func set(_ value: Any?, forKey key: String) {
+        openImplicit()
+        scopes[scopes.count - 1].updateValue(value, forKey: key)
+    }
+}
+
 open class CATransaction: NSObject {
-    open class func begin() { nashiUnimplemented("CATransaction.begin()") }
-    open class func commit() { nashiUnimplemented("CATransaction.commit()") }
-    open class func flush() { nashiUnimplemented("CATransaction.flush()") }
-    open class func lock() { nashiUnimplemented("CATransaction.lock()") }
-    open class func unlock() { nashiUnimplemented("CATransaction.unlock()") }
+    /// Lays out and draws what the shown windows hold; UIKit provides it.
+    nonisolated(unsafe) package static var nashiCommitTrees: (() -> Void)?
+    /// Records a change of a layer tree, which the next commit carries out.
+    package static func nashiNeedsCommit() { TransactionStack.current.openImplicit() }
+    /// Keeps the objects of a change alive until it is committed.
+    static func nashiRetainUntilCommit(_ objects: [AnyObject]) {
+        let stack = TransactionStack.current
+        stack.openImplicit()
+        stack.retained.append(contentsOf: objects)
+    }
+
+    open class func begin() { TransactionStack.current.scopes.append([:]) }
+    open class func commit() { TransactionStack.current.commit() }
+    open class func flush() { TransactionStack.current.flush() }
+
+    private static let spinLock = NSRecursiveLock()
+    open class func lock() { spinLock.lock() }
+    open class func unlock() { spinLock.unlock() }
 
     open class func animationDuration() -> CFTimeInterval {
-        nashiUnimplemented("CATransaction.animationDuration()")
+        (TransactionStack.current.value(forKey: kCATransactionAnimationDuration) as? NSNumber)?.doubleValue ?? 0
     }
     open class func setAnimationDuration(_ dur: CFTimeInterval) {
-        nashiUnimplemented("CATransaction.setAnimationDuration(_:)")
+        TransactionStack.current.set(NSNumber(value: dur), forKey: kCATransactionAnimationDuration)
     }
+    // The value is handed out as stored, whatever its class (wrong_type_timing).
     open class func animationTimingFunction() -> CAMediaTimingFunction? {
-        nashiUnimplemented("CATransaction.animationTimingFunction()")
+        TransactionStack.current.value(forKey: kCATransactionAnimationTimingFunction)
+            .map { unsafeBitCast($0 as AnyObject, to: CAMediaTimingFunction.self) }
     }
     open class func setAnimationTimingFunction(_ function: CAMediaTimingFunction?) {
-        nashiUnimplemented("CATransaction.setAnimationTimingFunction(_:)")
+        TransactionStack.current.set(function, forKey: kCATransactionAnimationTimingFunction)
     }
-    open class func disableActions() -> Bool { nashiUnimplemented("CATransaction.disableActions()") }
-    open class func setDisableActions(_ flag: Bool) { nashiUnimplemented("CATransaction.setDisableActions(_:)") }
-    open class func completionBlock() -> (() -> Void)? { nashiUnimplemented("CATransaction.completionBlock()") }
+    open class func disableActions() -> Bool {
+        (TransactionStack.current.value(forKey: kCATransactionDisableActions) as? NSNumber)?.boolValue ?? false
+    }
+    open class func setDisableActions(_ flag: Bool) {
+        TransactionStack.current.set(NSNumber(value: flag), forKey: kCATransactionDisableActions)
+    }
+    open class func completionBlock() -> (() -> Void)? {
+        (TransactionStack.current.value(forKey: kCATransactionCompletionBlock) as? CompletionBlock)?.block
+    }
+    // A block that is replaced, also by nil, is called without waiting for the commit.
     open class func setCompletionBlock(_ block: (() -> Void)?) {
-        nashiUnimplemented("CATransaction.setCompletionBlock(_:)")
+        let stack = TransactionStack.current
+        let replaced = stack.scopes.last.flatMap { stack.completionBlock(of: $0) }
+        stack.set(block.map { CompletionBlock($0) }, forKey: kCATransactionCompletionBlock)
+        replaced?.schedule()
     }
 
-    open class func value(forKey key: String) -> Any? { nashiUnimplemented("CATransaction.value(forKey:)") }
-    open class func setValue(_ anObject: Any?, forKey key: String) {
-        nashiUnimplemented("CATransaction.setValue(_:forKey:)")
+    open override class func value(forKey key: String) -> Any? {
+        if key == kCATransactionCompletionBlock { return completionBlock() }
+        return TransactionStack.current.value(forKey: key)
+    }
+    open override class func setValue(_ anObject: Any?, forKey key: String) {
+        var stored = anObject
+        switch key {
+        case kCATransactionCompletionBlock:
+            nashiUnimplemented("CATransaction.setValue(_:forKey:) of the completion block")
+        case kCATransactionAnimationDuration:
+            if let anObject {
+                if let number = anObject as? NSNumber {
+                    stored = NSNumber(value: number.doubleValue)
+                } else if let string = anObject as? String {
+                    stored = NSNumber(value: (string as NSString).doubleValue)
+                } else {
+                    nashiUnimplemented("CATransaction.setValue(_:forKey:) of this duration")
+                }
+            }
+        case kCATransactionDisableActions:
+            precondition(anObject == nil || anObject is NSNumber,
+                         "The value for disableActions must answer charValue")
+        default:
+            break
+        }
+        TransactionStack.current.set(stored, forKey: key)
     }
 }
 
-public var kCATransactionAnimationDuration: String { nashiUnimplemented("kCATransactionAnimationDuration") }
-public var kCATransactionDisableActions: String { nashiUnimplemented("kCATransactionDisableActions") }
-public var kCATransactionAnimationTimingFunction: String {
-    nashiUnimplemented("kCATransactionAnimationTimingFunction")
-}
-public var kCATransactionCompletionBlock: String { nashiUnimplemented("kCATransactionCompletionBlock") }
+public let kCATransactionAnimationDuration: String = "animationDuration"
+public let kCATransactionDisableActions: String = "disableActions"
+public let kCATransactionAnimationTimingFunction: String = "animationTimingFunction"
+public let kCATransactionCompletionBlock: String = "completionBlock"

@@ -27,6 +27,8 @@ extension UIView: @preconcurrency NashiLayerViewDrawing {
         if nashiDrawsContent { UIView.scheduleDrawing() }
     }
 
+    package func nashiLayerNeedsLayout() { setNeedsLayout() }
+
     package func nashiDisplay(_ layer: CALayer) -> Bool {
         // A label draws its text itself; how a subclass's drawing joins it is not observed.
         if self is UILabel { nashiUnimplemented("UILabel.draw(_:)") }

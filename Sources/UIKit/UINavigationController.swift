@@ -15,6 +15,8 @@ public protocol UINavigationControllerDelegate: NSObjectProtocol {}
 open class UINavigationController: UIViewController {
     private var stack: [UIViewController] = []
     private let bar: UINavigationBar
+    // A hosting framework places its own bar; a later layout keeps that place.
+    fileprivate var hostPlacesBar = false
     private weak var displayed: UIViewController?
     private var preparing = false
     internal private(set) var managingTopAppearance = false
@@ -227,7 +229,9 @@ open class UINavigationController: UIViewController {
         guard let root = viewIfLoaded else { return }
         let height: CGFloat = root.window == nil ? 44 : 54
         let top = max(root.safeAreaInsets.top, 10)
-        bar.frame = CGRect(x: 0, y: top, width: root.bounds.width, height: height + (bar.usesLargeTitle ? 52 : 0))
+        if !hostPlacesBar || bar.frame.isEmpty {
+            bar.frame = CGRect(x: 0, y: top, width: root.bounds.width, height: height + (bar.usesLargeTitle ? 52 : 0))
+        }
         if let content = displayed?.viewIfLoaded, content.frame != root.bounds { content.frame = root.bounds }
         bar.setNeedsLayout()
         displayed?.viewIfLoaded?.refreshSafeArea()
@@ -283,7 +287,9 @@ open class UINavigationController: UIViewController {
 @usableFromInline
 @MainActor
 internal func nashiMakeHostedNavigationController(_ bar: UINavigationBar) -> UINavigationController {
-    UINavigationController(navigationBar: bar)
+    let controller = UINavigationController(navigationBar: bar)
+    controller.hostPlacesBar = true
+    return controller
 }
 
 @MainActor

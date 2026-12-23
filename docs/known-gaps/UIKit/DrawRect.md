@@ -2,25 +2,7 @@
 # UIKit/DrawRect
 
 `make conform FILTER=UIKit/DrawRect` on the target printed
-`UIKit/DrawRect: public 462/469 PASS (7 FAIL)`. The seven failures are below.
-
-## `CATransaction` is not declared
-
-`first_detached_flush`, `first_hidden_window_flush`, `first_shown_window_flush` and
-`hierarchy_order_window_flush` call `CATransaction.flush()`. `api-docs/QuartzCore.json` has no
-`CATransaction`, so the target declares none and gives no record for any of the four: they do not
-compile (`cannot find 'CATransaction' in scope`). The oracle records:
-
-| Probe | Records |
-|---|---|
-| `first_detached_flush` | `before` `[]`, `calls` `[]`, `contexts` `[]` |
-| `first_hidden_window_flush` | `before` `[]`, `calls` `[]`, `contexts` `[]` |
-| `first_shown_window_flush` | `before` `[]`, `calls` `[[0, 0, 60, 40]]`, `contexts` `[[3, 0, 0, -3, 0, 120, 0, 0, 60, 40, 0, 0, 0]]` |
-| `hierarchy_order_window_flush` | `order` `[0, 2, 1, 3]` |
-
-They wait for an area that inventories and declares the type. The shown window's cycle runs from the main run loop (`first_shown_window_turn`); the unit test
-`testShownWindowDrawsMarkedViewsInTheRecordedOrder` drives it in the order of
-`hierarchy_order_window_flush`.
+`UIKit/DrawRect: public 466/469 PASS (3 FAIL)`. The three failures are below.
 
 ## Rendering a hierarchy draws the root once
 

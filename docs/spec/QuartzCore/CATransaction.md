@@ -2,8 +2,8 @@
 # QuartzCore/CATransaction
 
 Spec memo for `CATransaction` without animation. Statements under "Documented behavior" are own-words
-summaries of the cited pages. No probe of this area has run; the only oracle answers are those the
-goldens of other areas record, listed under "Oracle answers".
+summaries of the cited pages. What the oracle answered is under "Oracle answers", with the public probe
+that records it.
 
 ## Sources
 
@@ -113,66 +113,64 @@ Recorded by goldens of other areas (public probes).
   Without a flush such a layer is still alive after the pool drains (`sublayers_lifetime`,
   `superlayer_lifetime`).
 
-## Unspecified: confirm with a probe
+## Answered by the probes of this area
 
-Each probe records values before it changes anything, and calls `flush()` where it needs a known state.
-Record types with `is`/`as?`, never descriptions or addresses. Use detached layers only, except in U18–U20.
+Probe names are under `QuartzCore/CATransaction/`.
 
-- U1. Default `animationDuration()` with no transaction, after `begin()`, and after `flush()`: 0, 0.25 or
-  another number.
-- U2. Default of `value(forKey:)` for each of the four keys, outside and inside `begin()`: nil or a value;
-  for a value, its number. `animationTimingFunction()` and `completionBlock()` unset: nil or an object.
-- U3. The four constants' strings.
-- U4. After each convenience setter, what `value(forKey:)` returns under the constant: non-nil, `is NSNumber`,
-  the number or flag, the identical object (`===`). The reverse: `setValue` with an `Int`, `Double`, `Bool`
-  or `NSNumber`, then the convenience getter.
-- U5. Wrong type under a known key (the `String` "2" for the duration and for disable-actions, an `Int` for
-  the timing function): the getter gives the parsed value or the default, or the process ends; and what
-  `value(forKey:)` then gives.
-- U6. Negative, infinite and NaN durations: stored as given, clamped, or replaced.
-- U7. An arbitrary key: stored and read back (same object, for a class instance) or not; an unset key gives nil
-  or the process ends.
-- U8. Nesting: whether the inner getter shows the outer's duration, flag, timing function, block and custom
-  key, or the default; after the inner `commit()`, whether the outer value is unchanged and a value set only
-  in the inner one is gone.
-- U9. `setValue(nil, forKey:)` and `setAnimationTimingFunction(nil)` in an inner scope with an outer value:
-  the outer value shows again, or nil.
-- U10. Implicit transaction: a value set with no `begin()`, read back at once, after `flush()`, and after one
-  run loop turn without flush. Whether a following `begin()` sees it. Whether a transaction opened by a layer
-  change behaves as one opened by a setter.
-- U11. `flush()` inside an explicit transaction: explicit values kept or reset. An explicit transaction with a
-  flush inside, opened over an implicit value: after its commit, the implicit value remains or is reset.
-- U12. `commit()` with nothing open, and with only an implicit transaction (after a setter): returns (and
-  whether the value is reset), or the process ends. Also a second `commit()` after one `begin()`.
-- U13. Completion block with no animation: the number of calls right after `setCompletionBlock`, right after
-  `commit()`, after `flush()`, and after a run loop turn; `Thread.isMainThread` inside it.
-- U14. Nested transactions that each have a block: the inner one called at its own commit, or both at the
-  outer commit, and which first.
-- U15. Setting a second block, or nil, before commit: whether the first is called at replacement, at commit, or
-  never. `completionBlock()` in the same and in an inner scope: nil or a block, and calling it shows which.
-- U16. A block set in the implicit transaction: called at `flush()` or at the run loop turn. A block set from
-  inside a block: when it is called.
-- U17. `lock()`/`unlock()` nested twice around a setter: returns, and whether the value read after `unlock()`
-  differs from one set with no lock.
-- U18. Layout on flush: the log of `layoutSubviews()` / `layoutSublayers()` for a marked view or layer,
-  detached, in a hidden window and in a shown window, with flush and with a run loop turn; and whether layout
-  precedes `draw(_:)`.
-- U19. Whether the outermost `commit()` alone lays out or draws in the shown window, or only a later flush or
-  run loop turn does; the same for an inner commit, and for a flush inside an explicit transaction.
-- U20. A plain `CALayer` subclass marked with `setNeedsDisplay()`, attached to a shown window: `display()` on
-  flush or not; detached: not or once.
-- U21. `animationTimingFunction()` after setting an instance: the identical object or another.
-- U22. `getControlPoint` for indices 0 to 3 of each name and of `init(controlPoints:)`, including control
-  points outside 0...1 (stored as given or clamped).
-- U23. The raw strings of the five names; a `CAMediaTimingFunctionName` with another raw value given to
-  `init(name:)`: an object (with which points) or the process ends. Whether two `init(name:)` calls with one
-  name give the same instance or `==` objects.
+- U1, U2. Outside and inside a transaction the duration is 0.25 and disable-actions false; `value(forKey:)`
+  gives 0.25 and 0 under those two keys and nil under the other two and under an unset key; the timing function
+  and the block are nil (`duration_default`, `values_default`, `custom_key_storage`).
+- U3, U4. The constants are "animationDuration", "disableActions", "animationTimingFunction" and
+  "completionBlock". The setters' values are `NSNumber`s, the function object itself, and a non-nil block; the
+  getters read what `setValue` stored, a non-zero number being true (`setters_under_keys`, `values_to_getters`).
+- U5. The string "2" under the duration key reads back as the number 2. An `Int` under the timing key is stored,
+  and the getter returns it, not nil (`wrong_type_strings`, `wrong_type_timing`).
+- U6. -1, infinities and NaN are stored as given (`duration_unusual_values`).
+- U7. An arbitrary key keeps the object (`custom_key_storage`).
+- U8, U9. An inner transaction reads the outer values; what it sets is gone after its commit. Setting nil in it
+  hides the outer value until that commit: the duration reads 0 (`nesting_inner_reads`,
+  `nesting_outer_restored`, `nil_in_inner_scope`).
+- U10, U11. A setter with no transaction opens one that `begin()` nests in, that `flush()` and a run loop turn
+  commit, and that a flush inside an explicit transaction commits with the outermost commit
+  (`implicit_value_lifetime`, `implicit_from_layer_change`, `flush_with_explicit_open`).
+- U12. The simulator contradicts [commit]: `commit()` with no transaction returns, and with only the implicit
+  one commits it (`commit_without_transaction`, `commit_of_implicit`).
+- U13, U14, U16. A block is not called during `commit()` or `flush()`; it is called on the main thread by a
+  later run loop turn, an inner transaction's before the outer's. A block set inside a block is called too
+  (`completion_timing`, `completion_nested_order`, `completion_implicit_and_reentrant`).
+- U15. A block that is replaced, also by nil, is still called, before the one that replaced it. An inner
+  transaction's `completionBlock()` gives the outer block (`completion_replaced`).
+- U17. `lock()` nests and changes no value (`lock_nested_around_setter`).
+- U18, U19. The outermost `commit()`, a `flush()` with no explicit transaction, and a run loop turn lay out and
+  then draw a shown window; an inner commit and a flush inside an explicit transaction do not. A plain layer
+  added to the window's layer after a view is laid out before that view. A new layer is laid out without
+  `setNeedsLayout()`. Detached layers and views, and those in a hidden window, are neither laid out nor drawn
+  (`layout_*`).
+- U20. A marked plain layer in a shown window gets `display()` once (`layer_display_shown_on_flush`).
+- U21. The getter returns the instance that was set (`timing_function_identity`).
+- U22. Points 0 and 3 are (0,0) and (1,1); 1 and 2 are the floats given, also outside 0...1
+  (`control_points_named`, `control_points_outside_unit`).
+- U23. The raw values are the names; `init(name:)` gives one instance per name, and a function with the same
+  points is `==` to it (`name_strings_and_equality`).
+- A layer attached in a transaction, and its parent, stay alive until the commit
+  (`QuartzCore/CALayer/sublayers_lifetime`, `superlayer_lifetime`, `superlayer_lifetime_flushed`).
 
 ## Not probed
 
 - Threads other than the main thread, and `lock()` contention: inputs would be two threads changing one layer.
 - Completion blocks waiting for animations: no animation is played in this area.
 - Archiving of `CAMediaTimingFunction` (`init(coder:)`, `NSCoding`): inputs would be an archive round trip.
+- The order of layout between sibling views in a commit: the target takes the frontmost first, as drawing
+  does; inputs would be two marked sibling views with `layoutSubviews()` logs.
+- `setNeedsLayout()` on a view's backing layer: the target marks the view; inputs would be that call and a
+  flush. `layoutSublayers()` of a backing layer called by the app, or overridden in a view's `layerClass`:
+  the target traps the first and never calls the override.
+- `setValue(_:forKey:)` of the completion block key, and a duration that is neither number nor string: the
+  target traps.
+- A layer property change other than a marked display or layout, or an attachment, opens no implicit
+  transaction on the target; inputs would be such a change, `begin()`, `commit()` and a layout log.
+- A flush or commit made from inside layout or drawing: the target leaves it to the next run loop turn.
+- A marked layer of the class `CALayer` itself in a shown window: its `display()` traps as it does when called.
 - An `unlock()` without a `lock()`: its inputs would change the process-wide lock that later probes of the
   same process use, with no way to restore it.
 - `getControlPoint(at:values:)` with an index outside 0...3: documented as outside the range [F]; the input
@@ -192,7 +190,7 @@ Record types with `is`/`as?`, never descriptions or addresses. Use detached laye
 
 ## Probe coverage
 
-Goldens exist for part of the probes; the oracle's answers are in them. Each behavior probe starts with `flush()`, except those that only build
+Every public probe has a golden. Each behavior probe starts with `flush()`, except those that only build
 timing functions or names, and closes what it opens.
 
 Compile probes named in `api-docs/QuartzCore.json`: `compile_type_CATransaction`,

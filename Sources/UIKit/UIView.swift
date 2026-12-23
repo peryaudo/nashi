@@ -705,7 +705,10 @@ open class UIView: UIResponder, @preconcurrency NSCoding {
         guard let source = view ?? window else { return rect }
         return layer.convert(rect, from: source.layer)
     }
-    open func setNeedsLayout() { layoutPending = true }
+    open func setNeedsLayout() {
+        layoutPending = true
+        if window != nil { CATransaction.nashiNeedsCommit() }
+    }
     open func layoutIfNeeded() {
         if let window = self as? UIWindow {
             window.layoutWindowIfNeeded()
@@ -714,6 +717,10 @@ open class UIView: UIResponder, @preconcurrency NSCoding {
         }
     }
     fileprivate func layoutViewHierarchyIfNeeded() {
+        layoutOwnViewIfNeeded()
+        for child in subviews { child.layoutIfNeeded() }
+    }
+    fileprivate func layoutOwnViewIfNeeded() {
         ((self as? UIWindow) ?? window)?.hasEstablishedSafeArea = true
         retainSafeAreaInsets()
         let needsLayout = layoutPending
@@ -726,7 +733,6 @@ open class UIView: UIResponder, @preconcurrency NSCoding {
             layoutBackingContents()
             controller?.viewDidLayoutSubviews()
         }
-        for child in subviews { child.layoutIfNeeded() }
     }
 
     // The drawing state is observed for plain views and the app's subclasses of
@@ -1361,32 +1367,35 @@ open class UIView: UIResponder, @preconcurrency NSCoding {
 }
 
 @MainActor
-// The drawing cycle of shown windows.
+// What a commit lays out and draws (docs/spec/QuartzCore/CATransaction.md).
 extension UIView {
-    private static var drawingScheduled = false
-    internal static func scheduleDrawing() {
-        guard !drawingScheduled else { return }
-        drawingScheduled = true
-        RunLoop.main.perform {
-            MainActor.assumeIsolated {
-                drawingScheduled = false
-                UIWindow.displayShownWindows()
-            }
-        }
-    }
+    internal static func scheduleDrawing() { CATransaction.nashiNeedsCommit() }
     private var isDisplayable: Bool { !isHidden && alpha > 0 }
     fileprivate var hasPendingDrawing: Bool {
         guard isDisplayable else { return false }
         return nashiDrawsContent && layer.needsDisplay() || subviews.contains { $0.hasPendingDrawing }
     }
-    // Preorder with the frontmost sibling first (DrawRect Q16).
-    fileprivate func displayPendingDrawing() {
-        guard isDisplayable else { return }
-        if nashiDrawsContent && layer.needsDisplay() {
-            layer.displayIfNeeded()
-            layer.nashiContentsShown = true
+    // Preorder with the frontmost sibling first, for layout as for drawing (DrawRect Q16).
+    fileprivate static func layOutCommitted(_ layer: CALayer) {
+        if let view = layer.backingView as? UIView {
+            view.layoutOwnViewIfNeeded()
+        } else {
+            layer.nashiCommitLayout()
         }
-        for child in subviews.reversed() { child.displayPendingDrawing() }
+        for child in (layer.sublayers ?? []).reversed() { layOutCommitted(child) }
+    }
+    fileprivate static func displayCommitted(_ layer: CALayer) {
+        if let view = layer.backingView as? UIView {
+            guard view.isDisplayable else { return }
+            if view.nashiDrawsContent && layer.needsDisplay() {
+                layer.nashiCommitDisplay()
+                layer.nashiContentsShown = true
+            }
+        } else {
+            guard !layer.isHidden && layer.opacity > 0 else { return }
+            if layer.needsDisplay() { layer.nashiCommitDisplay() }
+        }
+        for child in (layer.sublayers ?? []).reversed() { displayCommitted(child) }
     }
 }
 
@@ -1422,10 +1431,12 @@ open class UIWindow: UIView {
     private struct Shown { weak var window: UIWindow? }
     // Back to front: the window shown last is last.
     private static var shownWindows: [Shown] = []
-    fileprivate static func displayShownWindows() {
-        for window in shownWindows.compactMap(\.window) where !window.isHidden && window.hasPendingDrawing {
-            window.layoutIfNeeded()
-            window.displayPendingDrawing()
+    private static func commitShownWindows() {
+        layOutPendingAppearances()
+        for window in shownWindows.compactMap(\.window) where !window.isHidden {
+            if !window.retainedRootAppearances.isEmpty { window.layoutIfNeeded() }
+            layOutCommitted(window.layer)
+            displayCommitted(window.layer)
         }
     }
     // A tap on the screen goes to the frontmost shown window that it hits.
@@ -1661,7 +1672,8 @@ open class UIWindow: UIView {
                 hasEstablishedSafeArea = true
                 refreshRetainedSafeAreaInsets()
                 presentRoot()
-                if hasPendingDrawing { UIView.scheduleDrawing() }
+                CATransaction.nashiCommitTrees = { MainActor.assumeIsolated { UIWindow.commitShownWindows() } }
+                CATransaction.nashiNeedsCommit()
                 if !isHidden, Self.keyWindow == nil, hiddenWhileKey { makeKey() }
             }
         }

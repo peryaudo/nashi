@@ -12,6 +12,7 @@ package protocol NashiLayerViewDrawing: AnyObject {
     /// Draws the view's content into its layer; true when the layer stays marked.
     func nashiDisplay(_ layer: CALayer) -> Bool
     func nashiLayerNeedsDisplay()
+    func nashiLayerNeedsLayout()
 }
 
 @objc(CALayer)
@@ -129,6 +130,7 @@ open class CALayer: NSObject, NSSecureCoding {
             children = next
             retainedViews = [:]
             for child in next { retainView(of: child) }
+            if !next.isEmpty { CATransaction.nashiRetainUntilCommit([self] + next) }
             withExtendedLifetime((previous, previousViews, nextViews)) {}
         }
     }
@@ -149,6 +151,7 @@ open class CALayer: NSObject, NSSecureCoding {
         children.insert(layer, at: destination)
         layer.parent = self
         retainedViews[ObjectIdentifier(layer)] = view
+        CATransaction.nashiRetainUntilCommit([self, layer])
     }
     open func addSublayer(_ layer: CALayer) { insert(layer, at: children.count) }
     open func insertSublayer(_ layer: CALayer, at idx: UInt32) { insert(layer, at: Int(idx)) }
@@ -180,6 +183,7 @@ open class CALayer: NSObject, NSSecureCoding {
         newLayer.parent = self
         retainedViews[ObjectIdentifier(newLayer)] = view
         retainedViews.removeValue(forKey: ObjectIdentifier(oldLayer))
+        CATransaction.nashiRetainUntilCommit([self, newLayer])
     }
 
     // Each edge projects onto the parent plane before proceeding to the next edge.
@@ -447,6 +451,7 @@ open class CALayer: NSObject, NSSecureCoding {
     open var contentsScale: CGFloat = 1
     open func setNeedsDisplay() {
         displayPending = true
+        CATransaction.nashiNeedsCommit()
         (backingView as? NashiLayerViewDrawing)?.nashiLayerNeedsDisplay()
     }
     // A view's layer redraws whole whatever the rectangle (DrawRect Q24–Q28).
@@ -458,8 +463,30 @@ open class CALayer: NSObject, NSSecureCoding {
     open func removeAllAnimations() { nashiUnimplemented("CALayer.removeAllAnimations()") }
     open func removeAnimation(forKey key: String) { nashiUnimplemented("CALayer.removeAnimation(forKey:)") }
     open func animationKeys() -> [String]? { nashiUnimplemented("CALayer.animationKeys()") }
-    open func setNeedsLayout() { nashiUnimplemented("CALayer.setNeedsLayout()") }
-    open func layoutSublayers() { nashiUnimplemented("CALayer.layoutSublayers()") }
+    // A new layer has its first layout still to come (CATransaction layout_shown_on_flush).
+    private var layoutPending = true
+    open func setNeedsLayout() {
+        if let view = backingView as? NashiLayerViewDrawing {
+            view.nashiLayerNeedsLayout()
+        } else {
+            layoutPending = true
+            CATransaction.nashiNeedsCommit()
+        }
+    }
+    // Without a delegate the default has nothing to lay out.
+    open func layoutSublayers() {
+        if backingView != nil { nashiUnimplemented("CALayer.layoutSublayers() of a view's layer") }
+    }
+    /// The layout and the display a commit gives a layer of a shown window.
+    package func nashiCommitLayout() {
+        guard layoutPending else { return }
+        layoutPending = false
+        layoutSublayers()
+    }
+    package func nashiCommitDisplay() {
+        displayPending = false
+        display()
+    }
     open func layoutIfNeeded() { nashiUnimplemented("CALayer.layoutIfNeeded()") }
     open func needsLayout() -> Bool { nashiUnimplemented("CALayer.needsLayout()") }
     open func preferredFrameSize() -> CGSize { nashiUnimplemented("CALayer.preferredFrameSize()") }

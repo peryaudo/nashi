@@ -204,3 +204,4 @@ UIKit/UIFontDescriptor
 CoreGraphics/LayersAndConsumers
 CoreText/FontMetrics
 UIKit/TextAttributes
+QuartzCore/CATransaction

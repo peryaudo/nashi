@@ -8,30 +8,21 @@ a model. The results of the area's earlier baseline probes are under `QuartzCore
 
 ## Target result
 
-`make conform FILTER=QuartzCore/CALayer` reported public 381/401 PASS (20 FAIL).
+`make conform FILTER=QuartzCore/CALayer` reported public 388/401 PASS (13 FAIL).
 All probes below remain unskipped.
 
-## Pending target declarations and transaction behavior
+## Pending target declarations
 
 These probes await QuartzCore types that have no target declaration in this area:
 
 - `compile_CALayer_conforms_CAMediaTiming` — CAMediaTiming.
 - `compile_CALayer_delegate` — CALayerDelegate.
-- `compile_CALayer_contentsGravity` — CALayerContentsGravity.
 - `compile_CALayer_maskedCorners` — CACornerMask.
-- `compile_CALayer_minificationFilter`, `compile_CALayer_magnificationFilter` — CALayerContentsFilter.
 - `compile_CALayer_edgeAntialiasingMask` — CAEdgeAntialiasingMask.
 - `compile_CALayer_contentsFormat` — CALayerContentsFormat.
 - `compile_CALayer_add_forKey`, `compile_CALayer_animation_forKey` — CAAnimation.
 - `compile_CALayer_action_forKey`, `compile_CALayer_actions`, `compile_CALayer_defaultAction_forKey` — CAAction.
 - `compile_CALayer_cornerCurve`, `compile_CALayer_cornerCurveExpansionFactor` — CALayerCornerCurve.
-- `sublayers_lifetime_flushed`, `sublayers_lifetime_repeated_commits`,
-  `superlayer_lifetime_flushed` — CATransaction.
-
-The model tree holds children strongly and parents weakly. The unflushed
-`superlayer_lifetime` probe observes additional temporary parent retention,
-and `sublayers_lifetime` observes temporary child retention after removal.
-Both await transaction lifetime behavior, including release at flush or commit.
 
 - `class_names` — the Objective-C name matches, but Swift reflects `QuartzCore.CALayer`
   on the target and `CALayer` on the oracle.
