@@ -19,9 +19,6 @@ func probe_QuartzCore_CATransaction_wrong_type_strings(_ r: Recorder) {
     CATransaction.setValue("2", forKey: kCATransactionAnimationDuration)
     r.record("duration", CATransaction.animationDuration())
     r.record("durationStored", seen(CATransaction.value(forKey: kCATransactionAnimationDuration)))
-    CATransaction.setValue("2", forKey: kCATransactionDisableActions)
-    r.record("disabled", CATransaction.disableActions())
-    r.record("disabledStored", seen(CATransaction.value(forKey: kCATransactionDisableActions)))
     CATransaction.commit()
     CATransaction.flush()
 }

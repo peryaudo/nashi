@@ -20,8 +20,6 @@ func probe_QuartzCore_CATransaction_quiet_orchard_flag_bridging(_ r: Recorder) {
     r.record("number", CATransaction.disableActions())
     CATransaction.setValue(Double(0), forKey: kCATransactionDisableActions)
     r.record("zero", CATransaction.disableActions())
-    CATransaction.setValue("0", forKey: kCATransactionDisableActions)
-    r.record("textZero", CATransaction.disableActions())
     CATransaction.setDisableActions(true)
     r.record("stored", seen(CATransaction.value(forKey: kCATransactionDisableActions)))
     CATransaction.setValue(Int(9), forKey: kCATransactionAnimationDuration)

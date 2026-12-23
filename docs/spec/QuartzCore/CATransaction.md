@@ -178,9 +178,21 @@ Record types with `is`/`as?`, never descriptions or addresses. Use detached laye
 - `getControlPoint(at:values:)` with an index outside 0...3: documented as outside the range [F]; the input
   would be index -1 or 4.
 
+## Ended the process
+
+- `wrong_type_strings` called the class method `CATransaction.setValue(_:forKey:)` inside `begin()` with the
+  string "2" under `kCATransactionDisableActions`. The oracle raised `NSInvalidArgumentException`
+  (`charValue` not recognized by the string) and ended the process. Precondition: the value under that key
+  answers `charValue`, as a number does. The repaired probe stops one step short, with the string under the
+  duration key only; `values_to_getters` sets `Bool`, `Int` and `NSNumber` under the flag key.
+- `name_unknown_raw_value` called `CAMediaTimingFunction(name:)` with the raw value "probeUnknownName". The
+  oracle raised `CAMediaTimingFunctionInvalid` (unknown timing function name) and ended the process.
+  Precondition: the raw value is that of a named function. The repaired probe builds the unknown name without
+  passing it on, and passes a name rebuilt from a known raw value.
+
 ## Probe coverage
 
-No probe has an oracle answer yet. Each behavior probe starts with `flush()`, except those that only build
+Goldens exist for part of the probes; the oracle's answers are in them. Each behavior probe starts with `flush()`, except those that only build
 timing functions or names, and closes what it opens.
 
 Compile probes named in `api-docs/QuartzCore.json`: `compile_type_CATransaction`,

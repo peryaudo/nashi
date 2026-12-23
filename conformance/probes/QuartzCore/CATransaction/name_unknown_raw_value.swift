@@ -16,6 +16,9 @@ private func points(_ function: CAMediaTimingFunction) -> [[Float]] {
 
 @MainActor
 func probe_QuartzCore_CATransaction_name_unknown_raw_value(_ r: Recorder) {
-    let function = CAMediaTimingFunction(name: CAMediaTimingFunctionName(rawValue: "probeUnknownName"))
-    r.record("points", points(function))
+    let unknown = CAMediaTimingFunctionName(rawValue: "probeUnknownName")
+    r.record("unknownRaw", unknown.rawValue)
+    r.record("unknownIsDefault", unknown == .default)
+    let rebuilt = CAMediaTimingFunctionName(rawValue: CAMediaTimingFunctionName.default.rawValue)
+    r.record("rebuiltPoints", points(CAMediaTimingFunction(name: rebuilt)))
 }

@@ -15,26 +15,26 @@ private final class Log: @unchecked Sendable {
 
 private final class WatchedLayer: CALayer {
     var log: Log?
-    var tag = ""
+    var label = ""
     override func layoutSublayers() {
         super.layoutSublayers()
-        log?.entries.append("layoutSublayers " + tag)
+        log?.entries.append("layoutSublayers " + label)
     }
     override func display() {
-        log?.entries.append("display " + tag)
+        log?.entries.append("display " + label)
     }
 }
 
 @MainActor
 private final class WatchedView: UIView {
     var log: Log?
-    var tag = ""
+    var label = ""
     override func layoutSubviews() {
         super.layoutSubviews()
-        log?.entries.append("layoutSubviews " + tag)
+        log?.entries.append("layoutSubviews " + label)
     }
     override func draw(_ rect: CGRect) {
-        log?.entries.append("draw " + tag)
+        log?.entries.append("draw " + label)
     }
 }
 
@@ -42,7 +42,7 @@ private final class WatchedView: UIView {
 private func watchedView(_ log: Log, _ tag: String, _ frame: CGRect) -> WatchedView {
     let view = WatchedView(frame: frame)
     view.log = log
-    view.tag = tag
+    view.label = tag
     return view
 }
 
