@@ -45,6 +45,82 @@ extension PathCore {
         return (points, tags, contours)
     }
 
+    // Curves as the chords the simulator's edge coverage measures (CurveCoverage
+    // memo, R1 and R2): a cubic in device space is halved until neither second
+    // difference of its control points exceeds 1/16 in x or y.
+    private func chorded(near region: CGRect) -> PathCore {
+        var result = PathCore()
+        var current = CGPoint.zero
+        var start = CGPoint.zero
+        for element in elements {
+            switch element {
+            case .move(let point):
+                start = point
+                current = point
+                result.elements.append(element)
+            case .close:
+                current = start
+                result.elements.append(element)
+            case .line(let end):
+                current = end
+                result.elements.append(element)
+            case .quad(let control, let end):
+                // The same curve as a cubic, so that one rule cuts both.
+                func toward(_ from: CGPoint) -> CGPoint {
+                    CGPoint(x: from.x / 3 + control.x * (2 / 3), y: from.y / 3 + control.y * (2 / 3))
+                }
+                Self.appendChords([current, toward(current), toward(end), end], near: region, to: &result)
+                current = end
+            case .cubic(let a, let b, let end):
+                Self.appendChords([current, a, b, end], near: region, to: &result)
+                current = end
+            }
+        }
+        return result
+    }
+
+    private static func appendChords(_ points: [CGPoint], near region: CGRect, to path: inout PathCore) {
+        func isFlat(_ a: CGPoint, _ b: CGPoint, _ c: CGPoint) -> Bool {
+            abs(a.x - 2 * b.x + c.x) <= 1 / 16 && abs(a.y - 2 * b.y + c.y) <= 1 / 16
+        }
+        // A part wholly to one side of the region winds round it as its chord does.
+        if points.allSatisfy({ $0.x < region.minX }) || points.allSatisfy({ $0.x > region.maxX }) ||
+            points.allSatisfy({ $0.y < region.minY }) || points.allSatisfy({ $0.y > region.maxY }) ||
+            (isFlat(points[0], points[1], points[2]) && isFlat(points[1], points[2], points[3])) {
+            path.elements.append(.line(points[3]))
+            return
+        }
+        let (left, right) = Bezier(points: points).split(at: 0.5)
+        for part in [left, right] {
+            // Stop if halving can no longer change floating-point coordinates.
+            if part.points == points { path.elements.append(.line(part.points[3])) }
+            else { appendChords(part.points, near: region, to: &path) }
+        }
+    }
+
+    // The sides of a chorded shape as filling closes them.
+    private var sides: [(a: CGPoint, b: CGPoint)] {
+        flattened(tolerance: 1).flatMap { polyline -> [(a: CGPoint, b: CGPoint)] in
+            guard let last = polyline.points.last else { return [] }
+            return zip([last] + polyline.points.dropLast(), polyline.points).map { (a: $0, b: $1) }
+        }
+    }
+
+    // The coverage of a tile that no side enters, or nil when one may.
+    private static func uniformCoverage(of sides: [(a: CGPoint, b: CGPoint)], in tile: CGRect,
+                                        rule: CGPathFillRule) -> UInt8? {
+        let x = tile.midX, y = tile.midY
+        var winding = 0
+        for (a, b) in sides {
+            if max(a.x, b.x) > tile.minX && min(a.x, b.x) < tile.maxX &&
+                max(a.y, b.y) > tile.minY && min(a.y, b.y) < tile.maxY { return nil }
+            if (a.y <= y) != (b.y <= y) && a.x + (y - a.y) / (b.y - a.y) * (b.x - a.x) > x {
+                winding += b.y > a.y ? 1 : -1
+            }
+        }
+        return (rule == .evenOdd ? winding % 2 != 0 : winding != 0) ? 255 : 0
+    }
+
     // FreeType's 26.6 outline bounding box is limited to 0x1000000 units.
     // Preserve native curves where they can be passed directly; otherwise
     // flatten around the tile and clip each closed contour to a rectangle.
@@ -154,7 +230,8 @@ extension PathCore {
         return result
     }
 
-    enum ScanQuantization { case nearest, truncate, fixedPoint }
+    // `area` is the covered area in 256ths, rounded down, of a curved contour.
+    enum ScanQuantization { case nearest, truncate, fixedPoint, area }
 
     private struct ScanEdge: Hashable {
         let x0: Int
@@ -240,6 +317,7 @@ extension PathCore {
                 case .nearest: byte = (fraction * 255).rounded()
                 case .truncate: byte = (fraction * 255).rounded(.down)
                 case .fixedPoint: byte = (fraction * 256).rounded()
+                case .area: byte = (fraction * 256).rounded(.down)
                 }
                 bitmap[(height - row - 1) * width + column] = UInt8(clamping: Int(byte))
             }
@@ -254,10 +332,12 @@ extension PathCore {
         let width: Int
         let height: Int
         let scale: Int
+        let floorsArea: Bool
         var partial: [Int]
         var difference: [Int]
 
-        init(width: Int, height: Int, scale: Int) {
+        init(width: Int, height: Int, scale: Int, floorsArea: Bool) {
+            self.floorsArea = floorsArea
             self.width = width
             self.height = height
             self.scale = scale
@@ -278,7 +358,10 @@ extension PathCore {
                 let start = Int(span.x), end = start + Int(span.len)
                 guard start < end else { continue }
                 let first = start / scale, last = (end - 1) / scale
-                let coverage = Int(span.coverage)
+                // FreeType rounds a sample's area down to 256ths and stops at 255.
+                // For a floored average, count twice the middle of that step.
+                var coverage = Int(span.coverage)
+                if floorsArea { coverage = coverage == 255 ? 512 : 2 * coverage + 1 }
                 if first == last {
                     partial[offset + first] += coverage * (end - start)
                 } else {
@@ -298,7 +381,8 @@ extension PathCore {
                 for column in 0..<width {
                     full += difference[row * (width + 1) + column]
                     let offset = row * width + column
-                    result[offset] = UInt8((partial[offset] + full + samples / 2) / samples)
+                    let sum = partial[offset] + full
+                    result[offset] = UInt8(floorsArea ? min(255, sum / (2 * samples)) : (sum + samples / 2) / samples)
                 }
             }
             return result
@@ -306,13 +390,13 @@ extension PathCore {
     }
 
     private static func supersampledCoverage(library: FT_Library, outline: inout FT_Outline,
-                                             width: Int, height: Int, scale: Int) -> [UInt8] {
-        var coverage = SpanCoverage(width: width, height: height, scale: scale)
+                                             width: Int, height: Int, scale: Int, floorsArea: Bool) -> [UInt8] {
+        var coverage = SpanCoverage(width: width, height: height, scale: scale, floorsArea: floorsArea)
         // FreeType's cell pool overflows where many edges cross a scanline. Such a box is rendered in halves.
         var boxes = [FT_BBox(xMin: 0, yMin: 0, xMax: width * scale, yMax: height * scale)]
         var split = false
         while let box = boxes.popLast() {
-            var part = SpanCoverage(width: width, height: height, scale: scale)
+            var part = SpanCoverage(width: width, height: height, scale: scale, floorsArea: floorsArea)
             let error = withUnsafeMutablePointer(to: &part) { accumulator in
                 var params = FT_Raster_Params()
                 params.flags = FT_RASTER_FLAG_AA | FT_RASTER_FLAG_DIRECT | FT_RASTER_FLAG_CLIP
@@ -349,20 +433,28 @@ extension PathCore {
     func coverage(width: Int, height: Int, rule: CGPathFillRule, quantization: ScanQuantization? = nil) -> [UInt8] {
         var result = [UInt8](repeating: 0, count: width * height)
         guard !elements.isEmpty else { return result }
-        let original = outline()
+        var shape = self
+        var original = outline()
         guard !original.points.isEmpty else { return result }
+        let curved = quantization == nil && original.tags.contains { $0 != 1 }
+        if curved {
+            shape = chorded(near: CGRect(x: -1, y: -1, width: width + 2, height: height + 2))
+            original = shape.outline()
+        }
         var library: FT_Library?
         guard FT_Init_FreeType(&library) == 0, let library else {
             nashiUnimplemented("CGContext path rasterization")
         }
         defer { FT_Done_FreeType(library) }
-        // Straight edges need finer device coordinates than FreeType's native
-        // 26.6 grid to reproduce the area coverage observed in U6. Render on a
-        // finer grid and average its coverage back to device pixels. Keep the
-        // raster tiles bounded independently of this scale.
-        let scale = quantization == nil && original.tags.allSatisfy({ $0 == 1 }) ? 16 : 1
+        // Edges need finer device coordinates than FreeType's native 26.6 grid
+        // to reproduce the area coverage observed. Render on a finer grid and
+        // average its coverage back to device pixels. Keep the raster tiles
+        // bounded independently of this scale.
+        // A floored area needs the finer grid: an error of 1/1024 pixel in a
+        // chord's end can already move it across a whole 256th.
+        let scale = quantization != nil ? 1 : curved ? 64 : 16
         let units = 64 * scale
-        let tileSize = scale == 1 ? 16_384 : 2_048 / scale
+        let tileSize = scale == 1 ? 16_384 : curved ? 32 : 128
         var leftmost = 0, rightmost = width, bottommost = 0, topmost = height
         if scale > 1 {
             // Clamp extrema before converting to Int, even for paths with
@@ -376,9 +468,19 @@ extension PathCore {
             bottommost = Int(max(0, min(CGFloat(height), minY.rounded(.down))))
             topmost = Int(max(0, min(CGFloat(height), maxY.rounded(.up))))
         }
+        // A curved shape's fine grid is rendered only where its outline runs.
+        let outlineSides = curved ? shape.sides : []
         for bottom in stride(from: bottommost, to: topmost, by: tileSize) {
             for left in stride(from: leftmost, to: rightmost, by: tileSize) {
                 let w = min(tileSize, rightmost - left), h = min(tileSize, topmost - bottom)
+                if curved, let value = Self.uniformCoverage(of: outlineSides,
+                                                            in: CGRect(x: left, y: bottom, width: w, height: h), rule: rule) {
+                    for row in 0..<h {
+                        let offset = (height - bottom - h + row) * width + left
+                        result.replaceSubrange(offset..<(offset + w), with: repeatElement(value, count: w))
+                    }
+                    continue
+                }
                 // Each coordinate and the total extent must fit the rasterizer's
                 // signed range, even for paths originating far from this tile.
                 let safeRadius = CGFloat(0x1000000 / (2 * units) - 1)
@@ -386,7 +488,7 @@ extension PathCore {
                     abs($0.x - CGFloat(left)) <= safeRadius && abs($0.y - CGFloat(bottom)) <= safeRadius
                 }
                 let region = CGRect(x: left - 1, y: bottom - 1, width: w + 2, height: h + 2)
-                let clippedPath = direct ? self : clippedForRaster(in: region)
+                let clippedPath = direct ? shape : shape.clippedForRaster(in: region)
                 let clipped = direct ? original : clippedPath.outline()
                 let points = clipped.points
                 guard !points.isEmpty else { continue }
@@ -406,7 +508,8 @@ extension PathCore {
                                     contours: ends.baseAddress, flags: rule == .evenOdd ? 2 : 0)
                                 if scale > 1 {
                                     return Self.supersampledCoverage(library: library, outline: &outline,
-                                                                     width: w, height: h, scale: scale)
+                                                                     width: w, height: h, scale: scale,
+                                                                     floorsArea: curved)
                                 }
                                 var raster = [UInt8](repeating: 0, count: w * h)
                                 let error = raster.withUnsafeMutableBufferPointer { bytes in
@@ -422,7 +525,8 @@ extension PathCore {
                     }
                 } else {
                     tile = clippedPath.denseCoverage(left: left, bottom: bottom, width: w, height: h, rule: rule,
-                                                     quantization: quantization ?? .nearest, units: units)
+                                                     quantization: quantization ?? (curved ? .area : .nearest),
+                                                     units: min(units, 1_024))
                 }
                 for row in 0..<h {
                     let offset = (height - bottom - h + row) * width + left
