@@ -76,13 +76,14 @@ private func perform(
         return url
     }
     let errors: [NSError]
-    if scope == .persistent {
-        // One error holds every file, and no file makes no error (scope_persistent, register_array_empty).
-        errors = urls.isEmpty ? [] : [fontError(.missingEntitlement, urls, action)]
+    if urls.isEmpty {
+        // Only the persistent scope takes no files without an error (register_array_empty).
+        errors = scope == .persistent ? [] : [NSError(domain: NSPOSIXErrorDomain, code: Int(EINVAL), userInfo: nil)]
+    } else if scope == .persistent {
+        // One error holds every file (scope_persistent).
+        errors = [fontError(.missingEntitlement, urls, action)]
     } else if let refused = refusal(of: scope) {
         errors = urls.map { fontError(refused, [$0], action) }
-    } else if urls.isEmpty {
-        errors = [NSError(domain: NSPOSIXErrorDomain, code: Int(EINVAL), userInfo: nil)]
     } else {
         errors = urls.compactMap { url in operation(url).map { fontError($0, [url], action) } }
     }

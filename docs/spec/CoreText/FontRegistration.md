@@ -136,7 +136,8 @@ The handler
 - U3. One call, `done` true, before the call returns, on the calling thread; no errors for good files
   (`register_array_one_file`, `register_array_two_files`, `register_array_handler_thread`,
   `unregister_array_two_files`). An empty array, registering or unregistering: one error of `NSPOSIXErrorDomain`
-  22 with no `userInfo` in the process scope, and no error in the persistent scope (`register_array_empty`).
+  22 with no `userInfo` in the scopes `none`, `process` and raw value 3, and no error in the persistent scope
+  (`register_array_empty`).
 - U4. The good file is registered; still one call (`register_array_one_missing`).
 - U5. The returned value changes nothing: a good file after a bad one is registered either way
   (`register_handler_false_bad_first`, `register_handler_true_bad_first`, the two `two_bad` probes).
@@ -171,9 +172,10 @@ Scopes
 
 - U18. `none` and `process` are accepted. `persistent` is refused: the single-URL calls answer 307, also for a
   missing file and a text file. The array calls answer one error of 302 holding every URL; its description is "The
-  file could not be processed because the provider does not have a necessary entitlement.", with "2 files" in place
-  of "The file" for two, and its failure reason is the unsuccessful sentence above. The raw values 3, 4, 5 and
-  `UInt32.max` are refused with 307 by all four calls, one error for each URL (`scope_*`, `register_array_*`).
+  file could not be processed because the provider does not have a necessary entitlement.", with "2 files" or
+  "3 files" in place of "The file" for two or three, and its failure reason is the unsuccessful sentence above.
+  The raw values 3, 4, 5 and `UInt32.max` are refused with 307 by all four calls, one error for each URL
+  (`scope_*`, `register_array_*`).
 - U19. `none` and `process` undo each other's registrations (`cross_scope_*`). A registration in `process` is not
   undone by `persistent`, which answers 307; after a refused persistent registration `process` unregistration
   answers 201 (`cross_scope_*`, `both_scopes`).
@@ -190,15 +192,6 @@ The lists
 - U23. A font registered with `enabled` false is listed (`disabled_registration`); a persistent registration is
   refused, so it adds nothing (`scope_persistent`).
 
-## Asked, not yet answered
-
-The goldens predate these records; the target's present choice is named with each.
-
-- An empty array in the scope `none` and the raw value 3 (`register_array_empty`). The target gives the POSIX error
-  for `none` and no error for 3.
-- Three test-font URLs in the persistent array calls (`scope_persistent`). The target gives one error of 302 and
-  writes "3 files" in its description.
-
 ## Not probed
 
 The target's choice is named with each; the inputs given would settle it.
@@ -206,6 +199,8 @@ The target's choice is named with each; the inputs given would settle it.
 - The order of the lists beyond the two pairs of U21. The target sorts by `String` order; only registered fonts
   are listed. Record names that differ in letter case or hold digits.
 - A scope of a raw value from 6 to `UInt32.max` - 1: the target answers 307, as for the sampled values.
+- An empty array in a scope of raw value 4 or more: the target gives the POSIX error, as for 3.
+- The persistent array calls with four or more URLs, or one URL twice: the target counts the URLs of the array.
 - The description of 102: the target gives the unsuccessful sentence of the call.
 - The raw value 3 or more with a missing file or a file that is no font: the target answers for the scope.
 - A file that may not be read: the target answers 102 (D8's `insufficientPermissions`).
