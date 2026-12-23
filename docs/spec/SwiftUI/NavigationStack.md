@@ -423,9 +423,22 @@ text button's shape, (251, 251, 255), as a layer, on every bar that shows such a
 dependence on the backdrop belong to the material and are not drawn (PROMPT.md §8, L5). No shape is drawn beside a back title, which no
 observation records. The mark is a thin angle of Nashi's own, three points across, that fills the recorded box (PROMPT.md §2.1.8).
 
+### Probes
+
+Probes of `SwiftUI/SystemFont`, in the light appearance, drawn offscreen at three pixels per point; no golden records them yet, so nothing
+here is verified against the oracle beyond the recorded frames.
+
+- `return_mark_ink_default` and `return_mark_ink_tinted`: the darkest point in the mark's box, and the frame and `tintColor` of each shown
+  image view of the bar, with the default tint and with a tint on the stack.
+- `return_circle_fill_points`: four points inside the circle clear of the mark, and whether a corner of its box and a point beside it are
+  darker than the fill. Their own colors are not recorded, since the material's shadow decides them.
+- `sheet_close_capsule_points`: the frames of the bar views 44 points high in a sheet with `Close`, points inside and outside the widest,
+  and the darkest point of the text.
+- `paired_text_capsule_points` and `swatch_label_capsule_points`: the same frames and points for two text buttons and for a button whose
+  label is a colored rectangle. The target draws no shape behind either.
+
+The holdout samples two of these behaviors with other inputs: the mark under a tint, and the text button of a sheet.
+
 ### Not probed
 
-- The color of the mark's darkest point, and whether it follows the tint of its image view. The target paints the tint until a drawing of a
-  pushed screen's bar, with the default tint and with another, records it.
-- The fill of either shape, the back button's and the sheet button's, at sample points; the dark appearance.
-- The shape behind several items, or behind one whose label is not a plain `Text`. The target draws none.
+- The dark appearance, and a back button that shows a title.

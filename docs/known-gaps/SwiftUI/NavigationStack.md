@@ -57,7 +57,9 @@ The entries of the types named here that exist are under `SwiftUI/<Type>`, which
   drawn (PROMPT.md §8, L5). It is left out in the dark appearance, for several items, and for a button whose label is not a plain `Text`;
   none of these is observed.
 - The circle behind the back button is drawn the same way and left out in the dark appearance and beside a back title. The color of the back
-  button's mark is not observed: the target paints the image view's tint ([memo](../../spec/SwiftUI/NavigationStack.md#the-shape-behind-the-back-button)).
+  button's mark is open, not verified against the oracle: the target paints the image view's tint until the goldens of the probes in the
+  [memo](../../spec/SwiftUI/NavigationStack.md#the-shape-behind-the-back-button) record it. The same holds for the fill of the circle and of
+  a sheet's button, and for the shapes behind two text buttons and behind a label that is not a `Text`.
 
 ## Beyond the bound of the item
 
