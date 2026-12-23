@@ -69,11 +69,15 @@ keys that no probe sets.
 
 ### Open, not verified against the oracle
 
-Each needs a changed or new probe and an oracle answer. The item's goal admits neither.
+Each needs an oracle answer. `jpeg_tables_by_quality` (qualities 0.991 to 0.994) and
+`jpeg_tables_cmyk_and_thumbnail` (CMYK and the embedded thumbnail) ask for the second and third and
+have no golden yet. The others need a changed or new probe, which the item's goal does not admit.
 
 - JPEG at quality 0.1 from a JPEG source, and at 0 from an image: the marker segments with their
-  lengths and the bytes of the scan. They would say why decoded samples differ under the same tables.
+  lengths and the bytes of the scan, and the same of the quality-1 input file. They would say why
+  decoded samples differ under the same tables.
 - JPEG qualities 0.991 to 0.994: the tables and sampling, where all entries become 1.
+- A CMYK JPEG and an embedded thumbnail: the tables and sampling factors.
 - PNG from an image mask and from a gray-alpha image: the chunk types and the bodies of `iCCP`,
   `gAMA` and `cHRM`. They would say why only the mask reads back a `ProfileName`.
 - PNG written with an Author and a Copyright text: the chunk types and the text chunk keywords. They

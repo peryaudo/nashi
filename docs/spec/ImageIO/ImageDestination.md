@@ -437,8 +437,9 @@ Nothing above decides these; each is the writer's own.
 - A loop count set between the first and the second image.
 - The sample depth of a 16-bit frame in a PNG sequence, which traps here.
 - JPEG qualities between 0.99 and 0.995: where the tables become all 1 and the subsampling ends.
-  Here that is at 0.995.
-- The tables of a CMYK JPEG and of an embedded thumbnail, at any quality.
+  Here that is at 0.995. `jpeg_tables_by_quality` asks this at 0.991 to 0.994.
+- The tables and sampling of a CMYK JPEG and of an embedded thumbnail.
+  `jpeg_tables_cmyk_and_thumbnail` asks this without a quality and over 0 to 1.
 - The coded data of a JPEG: with the recorded tables and sampling, decoded samples at qualities 0 and
   0.1 still differ by more than 2/255, and the oracle's file is longer (known gaps). The marker
   segments with their lengths and the bytes of the scan would show what differs.
