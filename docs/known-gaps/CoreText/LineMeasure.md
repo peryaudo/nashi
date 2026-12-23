@@ -13,8 +13,6 @@ says so. Read from the topic lists under https://developer.apple.com/documentati
   than one font. The default font of text without the attribute, which the documentation names as Helvetica 12
   and which is no test font. Nonempty strings with these unsupported attributes or without the font attribute reach
   `nashiUnimplemented`.
-- **Truncation and justification**: `CTLineCreateTruncatedLine`, `CTLineTruncationType`,
-  `CTLineCreateJustifiedLine`.
 - **Runs**: `CTRun`, `CTLineGetGlyphRuns`.
 - **Drawing**: `CTLineDraw`, `CTFrameDraw`, `CTFontDrawGlyphs`, `CTFontCreatePathForGlyph`.
 - **Other measures of a line**: `CTLineGetImageBounds`. Positions, bounds with options and the flush offset are

@@ -2597,6 +2597,164 @@
       "url": "https://developer.apple.com/documentation/coretext/kctforegroundcolorfromcontextattributename",
       "area": "CoreText/LineDrawing",
       "compileProbe": "CoreText/LineDrawing/compile_kCTForegroundColorFromContextAttributeName"
+    },
+    {
+      "name": "CTLineTruncationType",
+      "kind": "enum",
+      "declaration": "enum CTLineTruncationType",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coretext/ctlinetruncationtype",
+      "area": "CoreText/Truncation",
+      "compileProbe": "CoreText/Truncation/compile_type_CTLineTruncationType",
+      "membersTranscribed": true
+    },
+    {
+      "name": "CTLineTruncationType:BitwiseCopyable",
+      "kind": "conformance",
+      "declaration": "extension CTLineTruncationType : BitwiseCopyable",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coretext/ctlinetruncationtype",
+      "area": "CoreText/Truncation",
+      "compileProbe": "CoreText/Truncation/compile_conformances_CTLineTruncationType"
+    },
+    {
+      "name": "CTLineTruncationType:Equatable",
+      "kind": "conformance",
+      "declaration": "extension CTLineTruncationType : Equatable",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coretext/ctlinetruncationtype",
+      "area": "CoreText/Truncation",
+      "compileProbe": "CoreText/Truncation/compile_conformances_CTLineTruncationType"
+    },
+    {
+      "name": "CTLineTruncationType:Hashable",
+      "kind": "conformance",
+      "declaration": "extension CTLineTruncationType : Hashable",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coretext/ctlinetruncationtype",
+      "area": "CoreText/Truncation",
+      "compileProbe": "CoreText/Truncation/compile_conformances_CTLineTruncationType"
+    },
+    {
+      "name": "CTLineTruncationType:RawRepresentable",
+      "kind": "conformance",
+      "declaration": "extension CTLineTruncationType : RawRepresentable",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coretext/ctlinetruncationtype",
+      "area": "CoreText/Truncation",
+      "compileProbe": "CoreText/Truncation/compile_conformances_CTLineTruncationType"
+    },
+    {
+      "name": "CTLineTruncationType:Sendable",
+      "kind": "conformance",
+      "declaration": "extension CTLineTruncationType : Sendable",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coretext/ctlinetruncationtype",
+      "area": "CoreText/Truncation",
+      "compileProbe": "CoreText/Truncation/compile_conformances_CTLineTruncationType"
+    },
+    {
+      "name": "CTLineTruncationType:SendableMetatype",
+      "kind": "conformance",
+      "declaration": "extension CTLineTruncationType : SendableMetatype",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coretext/ctlinetruncationtype",
+      "area": "CoreText/Truncation",
+      "compileProbe": "CoreText/Truncation/compile_conformances_CTLineTruncationType"
+    },
+    {
+      "name": "CTLineTruncationType.start",
+      "kind": "case",
+      "declaration": "case start",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coretext/ctlinetruncationtype/start",
+      "area": "CoreText/Truncation",
+      "compileProbe": "CoreText/Truncation/compile_CTLineTruncationType_start"
+    },
+    {
+      "name": "CTLineTruncationType.end",
+      "kind": "case",
+      "declaration": "case end",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coretext/ctlinetruncationtype/end",
+      "area": "CoreText/Truncation",
+      "compileProbe": "CoreText/Truncation/compile_CTLineTruncationType_end"
+    },
+    {
+      "name": "CTLineTruncationType.middle",
+      "kind": "case",
+      "declaration": "case middle",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coretext/ctlinetruncationtype/middle",
+      "area": "CoreText/Truncation",
+      "compileProbe": "CoreText/Truncation/compile_CTLineTruncationType_middle"
+    },
+    {
+      "name": "CTLineTruncationType.init(rawValue:)",
+      "kind": "init",
+      "declaration": "init?(rawValue: UInt32)",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coretext/ctlinetruncationtype/init(rawvalue:)",
+      "area": "CoreText/Truncation",
+      "compileProbe": "CoreText/Truncation/compile_CTLineTruncationType_init_rawValue"
+    },
+    {
+      "name": "CTLineTruncationType.rawValue",
+      "kind": "property",
+      "declaration": "var rawValue: UInt32 { get }",
+      "requirementOf": "RawRepresentable",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swift/rawrepresentable/rawvalue-swift.property",
+      "area": "CoreText/Truncation",
+      "compileProbe": "CoreText/Truncation/compile_CTLineTruncationType_rawValue"
+    },
+    {
+      "name": "CTLineCreateTruncatedLine(_:_:_:_:)",
+      "kind": "function",
+      "declaration": "func CTLineCreateTruncatedLine(_ line: CTLine, _ width: Double, _ truncationType: CTLineTruncationType, _ truncationToken: CTLine?) -> CTLine?",
+      "availability": {
+        "iOS": "3.2",
+        "iPadOS": "3.2",
+        "macCatalyst": "13.1",
+        "macOS": "10.5",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coretext/ctlinecreatetruncatedline(_:_:_:_:)",
+      "area": "CoreText/Truncation",
+      "compileProbe": "CoreText/Truncation/compile_CTLineCreateTruncatedLine"
+    },
+    {
+      "name": "CTLineCreateJustifiedLine(_:_:_:)",
+      "kind": "function",
+      "declaration": "func CTLineCreateJustifiedLine(_ line: CTLine, _ justificationFactor: CGFloat, _ justificationWidth: Double) -> CTLine?",
+      "availability": {
+        "iOS": "3.2",
+        "iPadOS": "3.2",
+        "macCatalyst": "13.1",
+        "macOS": "10.5",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coretext/ctlinecreatejustifiedline(_:_:_:)",
+      "area": "CoreText/Truncation",
+      "compileProbe": "CoreText/Truncation/compile_CTLineCreateJustifiedLine"
     }
   ]
 }
