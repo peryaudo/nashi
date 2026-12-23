@@ -146,7 +146,7 @@ Creation and reading back
   60000, enabled true, downloadable and downloaded false; size, matrix, variation, cascade list, baseline adjust,
   Macintosh encodings, feature settings, fixed advance and orientation stay absent
   (`copy_attribute_each_key_family`, `copy_attribute_each_key_named_japanese`). A family alone stands for its
-  regular face. Both probes also record the languages and the features, whose rules one face each does not give.
+  regular face. The rules for the languages and the features are not established.
 - U6. A custom attribute is kept and returned, an unknown key is nil, and the descriptor of a font drops the custom
   one (`unknown_and_custom_attribute_keys`).
 - U7. The given attributes are read back (`attributes_empty_dictionary`, `attributes_family_only`,
@@ -182,8 +182,9 @@ Fonts
   ascent, also with a slant `c` (`font_matrix_from_call_and_descriptor`, `font_descriptor_with_matrix_round_trip`).
 - U17. A character set restricts glyph lookup and the font's character set; a fixed advance is each glyph's advance
   as stated, not scaled (`font_with_character_set_attribute`, `font_with_fixed_advance_attribute`). A cascade list
-  changes neither lookup nor set; orientation 2 changes ascent and advances
-  (`font_with_cascade_list_and_orientation`).
+  changes neither lookup nor set (`font_with_character_set_attribute`). With orientation 2 ascent and descent are each
+  half the width of the `head` box, leading is 0, the bounding box stays, default advances are the vertical ones and
+  horizontal ones can still be asked for (`font_with_cascade_list_and_orientation`).
 - U18. The descriptor of a font holds name and size, and the matrix as data when it is not the identity
   (`font_descriptor_of_named_font_sizes`, `font_descriptor_with_matrix_round_trip`).
 - U19. The descriptor's face wins; its size counts only when the size argument is 0
@@ -193,25 +194,25 @@ Traits
 - U20. The four test faces have bold by face, mono space for BIZ, class 8 for Liberation, weight 0 or 0.4, width and
   slant 0 (`symbolic_traits_of_test_faces`, `traits_dictionary_of_test_faces`). Nashi reads these from `OS/2`
   (selection, class, weight 400 or 700, width 5) and `post`.
-- U21. A symbolic copy keeps size 0 and gives nil without a face; a mask of 0 gives an equal font. A family copy
-  without a matrix has **none**: the original's is dropped, which contradicts D17
+- U21. A symbolic copy keeps the matrix and size 0 and gives nil without a face; a mask of 0 gives an equal font. A
+  family copy without a matrix has **none**: the original's is dropped, which contradicts D17
   (`font_symbolic_copy_bold`, `font_symbolic_copy_missing_and_empty`, `font_family_copy_with_matrix`).
 
 Font data
 - U22. The counts are those of `maxp` (`glyph_counts_of_test_faces`).
-- U23. The set holds what the `cmap` maps and tab, the line breaks and the separators
-  (`character_set_of_liberation`, `character_set_against_glyph_lookup`). For `BIZUDGothic-Regular` the oracle's BMP
-  count is 11436, four more than that (`character_set_of_japanese`); which points they are is not recorded.
+- U23. The set holds what the `cmap` maps, its variation selectors, tab, the line breaks and the separators, and
+  U+2011 where U+2010 is mapped. The oracle's sets also hold U+A789 for `BIZUDGothic`, and U+2060 and U+FEFF for
+  `LiberationSans`, none of them mapped; what adds them is not established (`character_set_of_japanese`,
+  `character_set_of_liberation`, `character_set_against_glyph_lookup`).
 - U24. The tables are the file's bytes; a table the font lacks and tag 0 give nil (`table_bytes_of_common_tags`,
   `table_cmap_and_absent_tags`).
 
 ## Unspecified: confirm with a probe
 
 - The languages and features of a face.
-- The points beyond the `cmap` in a face's character set.
-- The metrics of a font with the vertical orientation.
+- What adds U+A789, U+2060 and U+FEFF to a face's character set.
+- Other metrics, glyph rectangles, a matrix and text layout of a vertically oriented font: Nashi traps.
 - The weight trait of weight classes but 400 and 700, the width trait of width classes but 5, slant of a slanted face.
-- A symbolic-trait copy of a font with a matrix: Nashi keeps it, as D17 says.
 - Full or family names under the name attribute, traits in matching beside a name, a style or traits that no face of
   a family has, without a mandatory key; other attributes on a matched or copied descriptor. Nashi traps on these.
 - Text layout with a character set, a fixed advance or a cascade list: Nashi traps.

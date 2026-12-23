@@ -10,9 +10,11 @@ internal struct FontOptions: Equatable {
     var characterSet: NSCharacterSet?
     var fixedAdvance: CGFloat?
     var cascadeList: NSArray?
+    var isVertical = false
 
     static func == (lhs: FontOptions, rhs: FontOptions) -> Bool {
         lhs.characterSet == rhs.characterSet && lhs.fixedAdvance == rhs.fixedAdvance && lhs.cascadeList == rhs.cascadeList
+            && lhs.isVertical == rhs.isVertical
     }
 }
 
@@ -64,10 +66,12 @@ extension FontFace {
         for range in scalarRanges {
             set.addCharacters(in: NSRange(location: Int(range.lowerBound), length: range.count))
         }
-        if nominalGlyph(0x20) != nil {
-            for scalar in spaceGlyphScalars {
-                set.addCharacters(in: NSRange(location: Int(scalar), length: 1))
-            }
+        var others = variationSelectors
+        if nominalGlyph(0x20) != nil { others += spaceGlyphScalars }
+        // The non-breaking hyphen is served by the hyphen's glyph (U23).
+        if nominalGlyph(0x2010) != nil { others.append(0x2011) }
+        for scalar in others {
+            set.addCharacters(in: NSRange(location: Int(scalar), length: 1))
         }
         if let only { set.formIntersection(with: only as CharacterSet) }
         return set.copy() as! NSCharacterSet
@@ -105,13 +109,16 @@ private func matrixAttribute(_ descriptor: CTFontDescriptor, _ member: String) -
 }
 
 private func options(_ descriptor: CTFontDescriptor, _ member: String) -> FontOptions {
-    // Vertically oriented fonts have metrics that are not established (U17).
-    if let orientation = descriptor[kCTFontOrientationAttribute] {
-        guard let number = orientation as? NSNumber, [0, 1].contains(number.doubleValue) else {
+    var options = FontOptions()
+    if let value = descriptor[kCTFontOrientationAttribute] {
+        guard let number = value as? NSNumber,
+              let orientation = [CTFontOrientation.default, .horizontal, .vertical].first(where: {
+                  Double($0.rawValue) == number.doubleValue
+              }) else {
             nashiUnimplemented(member)
         }
+        options.isVertical = orientation == .vertical
     }
-    var options = FontOptions()
     if let value = descriptor[kCTFontCharacterSetAttribute] {
         guard let set = value as? NSCharacterSet else { nashiUnimplemented(member) }
         options.characterSet = (set.copy() as! NSCharacterSet)
@@ -162,6 +169,9 @@ public func CTFontCopyFontDescriptor(_ font: CTFont) -> CTFontDescriptor {
     attributes[kCTFontCharacterSetAttribute] = font.options.characterSet
     attributes[kCTFontFixedAdvanceAttribute] = font.options.fixedAdvance.map { NSNumber(value: Double($0)) }
     attributes[kCTFontCascadeListAttribute] = font.options.cascadeList
+    if font.options.isVertical {
+        attributes[kCTFontOrientationAttribute] = NSNumber(value: CTFontOrientation.vertical.rawValue)
+    }
     return CTFontDescriptor(attributes as NSDictionary)
 }
 

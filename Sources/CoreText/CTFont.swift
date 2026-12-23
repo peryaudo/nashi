@@ -28,10 +28,16 @@ public class CTFont: Hashable {
     // Vertical metrics are negated where -b outweighs the diagonal (U45). Which of a and d it has
     // to outweigh is not observed.
     fileprivate func metricScale(_ member: String) -> CGFloat {
-        guard hasMeasurableMatrix else { nashiUnimplemented(member) }
+        guard hasMeasurableMatrix, !options.isVertical else { nashiUnimplemented(member) }
         if matrix.b > -min(matrix.a, matrix.d) { return verticalScale }
         guard matrix.b < -max(matrix.a, matrix.d) else { nashiUnimplemented(member) }
         return -verticalScale
+    }
+
+    // A vertically oriented font has half the width of the face's box on either side (U17).
+    fileprivate func verticalHalfWidth(_ member: String) -> CGFloat {
+        guard hasIdentityMatrix, let box = face.boundingBox else { nashiUnimplemented(member) }
+        return (box.high.x - box.low.x) / 2 * scale
     }
 
     internal init(face: FontFace, size: CGFloat, matrix: CGAffineTransform, isSystem: Bool = false,
@@ -101,14 +107,17 @@ internal func fontMatrix(_ matrix: CGAffineTransform, _ member: String) -> CGAff
 
 public func CTFontGetSize(_ font: CTFont) -> CGFloat { font.size }
 public func CTFontGetAscent(_ font: CTFont) -> CGFloat {
+    if font.options.isVertical { return font.verticalHalfWidth("CTFontGetAscent(_:)") }
     let scale = font.metricScale("CTFontGetAscent(_:)")
     return font.face.ascender * scale
 }
 public func CTFontGetDescent(_ font: CTFont) -> CGFloat {
+    if font.options.isVertical { return font.verticalHalfWidth("CTFontGetDescent(_:)") }
     let scale = font.metricScale("CTFontGetDescent(_:)")
     return -font.face.descender * scale
 }
 public func CTFontGetLeading(_ font: CTFont) -> CGFloat {
+    if font.options.isVertical && font.hasIdentityMatrix { return 0 }
     let scale = font.metricScale("CTFontGetLeading(_:)")
     return font.face.leading * scale
 }
@@ -118,7 +127,7 @@ public func CTFontGetCapHeight(_ font: CTFont) -> CGFloat {
     return font.face.capHeight * scale
 }
 public func CTFontGetXHeight(_ font: CTFont) -> CGFloat {
-    guard font.hasIdentityMatrix else { nashiUnimplemented("CTFontGetXHeight(_:)") }
+    guard font.hasIdentityMatrix, !font.options.isVertical else { nashiUnimplemented("CTFontGetXHeight(_:)") }
     return font.face.xHeight * font.scale
 }
 public func CTFontCopyPostScriptName(_ font: CTFont) -> CFString { font.isSystem ? "NashiSystemFont-Regular" : font.face.postScript }
@@ -144,15 +153,15 @@ public func CTFontGetBoundingBox(_ font: CTFont) -> CGRect {
     return scaled(tableValue(cgRect(font.face.boundingBox), "CTFontGetBoundingBox(_:)"), by: font.scale)
 }
 public func CTFontGetUnderlinePosition(_ font: CTFont) -> CGFloat {
-    guard font.hasIdentityMatrix else { nashiUnimplemented("CTFontGetUnderlinePosition(_:)") }
+    guard font.hasIdentityMatrix, !font.options.isVertical else { nashiUnimplemented("CTFontGetUnderlinePosition(_:)") }
     return tableValue(font.face.underlinePosition, "CTFontGetUnderlinePosition(_:)") * font.scale
 }
 public func CTFontGetUnderlineThickness(_ font: CTFont) -> CGFloat {
-    guard font.hasIdentityMatrix else { nashiUnimplemented("CTFontGetUnderlineThickness(_:)") }
+    guard font.hasIdentityMatrix, !font.options.isVertical else { nashiUnimplemented("CTFontGetUnderlineThickness(_:)") }
     return tableValue(font.face.underlineThickness, "CTFontGetUnderlineThickness(_:)") * font.scale
 }
 public func CTFontGetSlantAngle(_ font: CTFont) -> CGFloat {
-    guard font.hasIdentityMatrix else { nashiUnimplemented("CTFontGetSlantAngle(_:)") }
+    guard font.hasIdentityMatrix, !font.options.isVertical else { nashiUnimplemented("CTFontGetSlantAngle(_:)") }
     return tableValue(font.face.italicAngle, "CTFontGetSlantAngle(_:)")
 }
 
@@ -215,14 +224,15 @@ public func CTFontGetGlyphsForCharacters(
     return complete
 }
 
-// Every orientation but the vertical one measures as the horizontal one.
+// Every orientation but the vertical one measures as the horizontal one. A vertically
+// oriented font measures vertically unless the horizontal one is asked for (U17).
 public func CTFontGetAdvancesForGlyphs(
     _ font: CTFont, _ orientation: CTFontOrientation, _ glyphs: UnsafePointer<CGGlyph>,
     _ advances: UnsafeMutablePointer<CGSize>?, _ count: CFIndex
 ) -> Double {
     let member = "CTFontGetAdvancesForGlyphs(_:_:_:_:_:)"
     precondition(count >= 0)
-    let vertical = orientation == .vertical
+    let vertical = orientation == .vertical || font.options.isVertical && orientation != .horizontal
     // A matrix's a widens the advances, with or without a slant (FontDescriptors U16).
     guard font.hasIdentityMatrix || (!vertical && font.matrix.b == 0 && font.hasMeasurableMatrix) else {
         nashiUnimplemented(member)
@@ -254,7 +264,7 @@ public func CTFontGetBoundingRectsForGlyphs(
 ) -> CGRect {
     let member = "CTFontGetBoundingRectsForGlyphs(_:_:_:_:_:)"
     precondition(count >= 0)
-    guard font.hasIdentityMatrix else { nashiUnimplemented(member) }
+    guard font.hasIdentityMatrix, !font.options.isVertical else { nashiUnimplemented(member) }
     let vertical = orientation == .vertical
     var overall = count == 0 ? CGRect.null : CGRect.zero
     for index in 0..<count {

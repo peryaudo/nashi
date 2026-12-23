@@ -115,6 +115,17 @@ extension FontFace {
         words("post", at: [12, 14]).map { $0 != [0, 0] }
     }
 
+    /// The variation selectors of the character map's variation sequences.
+    public var variationSelectors: [UInt32] {
+        let set = hb_set_create()!
+        defer { hb_set_destroy(set) }
+        hb_face_collect_variation_selectors(face, set)
+        var selectors: [UInt32] = []
+        var selector = hb_codepoint_t.max // HB_SET_VALUE_INVALID starts the walk.
+        while hb_set_next(set, &selector) != 0 { selectors.append(selector) }
+        return selectors
+    }
+
     public func hasTable(_ tag: UInt32) -> Bool {
         var tags = [hb_tag_t](repeating: 0, count: Int(hb_face_get_table_tags(face, 0, nil, nil)))
         var count = UInt32(tags.count)
