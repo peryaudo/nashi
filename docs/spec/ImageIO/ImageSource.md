@@ -957,3 +957,8 @@ index zero, and neither format is subsampled (U29).
 Thumbnails are in `Thumbnail.swift` (U64), partial images in
 `Incremental.swift` (U63) and the GIF and WebP dictionaries beside their
 readers (U60–U62). This supersedes the lists above of operations that remain.
+
+Not probed: option values reach the source as `NSNumber`, which converts to the type the source asks
+for where the value is exact. A probe would give `kCGImageSourceSubsampleFactor` 2.0 and 2.5,
+`kCGImageSourceShouldCache` and `kCGImageSourceCreateThumbnailWithTransform` 0 and 1, and
+`kCGImageSourceThumbnailMaxPixelSize` `true`, and record the size of the image each call returns.
