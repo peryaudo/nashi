@@ -4068,6 +4068,7 @@ private struct NavigationScreenIdentity: Hashable {
             let circle = NavigationSearchCloseCapsule(frame: .zero)
             circle.backgroundColor = .white
             circle.layer.cornerRadius = NavigationSearchView.height / 2
+            nashiSetLayerMaterialEdge(circle.layer)
             let button = NavigationSearchCloseButton(frame: CGRect(x: 5, y: 5, width: 38, height: 38))
             circle.addSubview(button)
             addSubview(circle)
@@ -4345,6 +4346,9 @@ private func nashiKeyboardIsUp() -> Bool
 @_silgen_name("_NashiMakeBarShapeLayer")
 @MainActor
 private func nashiMakeBarShapeLayer(_ frame: CGRect) -> CALayer
+
+@_silgen_name("_NashiSetLayerMaterialEdge")
+private func nashiSetLayerMaterialEdge(_ layer: CALayer)
 
 @_silgen_name("_NashiMakeNavigationLabel")
 @MainActor

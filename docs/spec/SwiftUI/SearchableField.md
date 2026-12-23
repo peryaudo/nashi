@@ -345,8 +345,9 @@ under the presented field of the launch-order app.
 
 The target fills the capsule, round at both ends, with the color of the shape behind a bar's button, (251, 251, 255)
 ([NavigationStack](NavigationStack.md#the-shape-behind-a-text-button-in-the-bar)), one step from the field's recorded value. The recorded
-trees give the views of the field no background color and no corner radius, so the fill is a layer. The rim, the shadow and the dependence
-on the backdrop belong to the material and are not drawn (PROMPT.md §8, L5).
+trees give the views of the field no background color and no corner radius, so the fill is a layer. The capsule and the close button of
+a presented search have the bar's [shadow and rim](NavigationStack.md#the-shadow-and-the-rim). The dependence on the backdrop belongs to
+the material and is not drawn (PROMPT.md §8, L5).
 
 The recorded trees give the magnifier's `UIImageView` the tint (0, 0, 0, 1) in the light style
 (`SwiftUI/SystemFont/resting_searchable_titled`). The target paints in that view's tint the icon that the table of

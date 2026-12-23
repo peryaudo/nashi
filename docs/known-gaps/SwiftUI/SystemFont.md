@@ -239,7 +239,7 @@ width rule for all inputs. See [NavigationStack](../../spec/SwiftUI/NavigationSt
 ## The toolbar button's drawing
 
 - `toolbar_long_button_drawing` does not build: the target declares no `Button.init(_:action:)` with a title string. It also records the
-  frames of the system's private bar views and the pixels of a material and its shadow, which the target does not have
+  frames of the system's private bar views and the pixels of a material and its shadow, which the target draws only in a simple form
   (see [NavigationStack](NavigationStack.md)).
 - `toolbar_short_button_drawing` and `search_prompt_drawing` were quarantined (three oracle runs did not agree) and are discarded
   (ADR-0075). Which record varied is not known. Their replacements record one family each and all have goldens, so both quarantine lines
@@ -278,13 +278,12 @@ width rule for all inputs. See [NavigationStack](../../spec/SwiftUI/NavigationSt
 
   The last four record the shape of a short title, not of this one. See [NavigationStack](../../spec/SwiftUI/NavigationStack.md).
 - `lone_text_button_resampled` fails on the target. `besideText` and `textDarkest` agree. At `leadingInside` the target gives the
-  grouped background (242, 242, 247) where the oracle records the shape's fill, and at `leadingOutside` it gives the same background
-  where the oracle records the material's shadow, which is not drawn (PROMPT.md §8, L5). The judge prints only its first five
+  shadowed background (236, 236, 241) where the oracle records the shape's fill, and at `leadingOutside` its blue component
+  is above the oracle's (236, 236, 240): the target's shape is not where the oracle's is. The judge prints only its first five
   differences, so the two trailing records are not reported here. The target's shape therefore starts right of x 273; its width and
   the width of its text were not measured. The area judge reports 72/180 public probes passing and 108 failing.
-- `lone_narrow_button_points` fails at `at340` and `at389`, two points just outside the shape: the oracle records (235, 235, 240) and
-  (236, 236, 241), the material's shadow over the grouped background, and the target gives the background (242, 242, 247). The shadow is not
-  drawn (PROMPT.md §8, L5). Its six points inside the shape agree.
+- `lone_narrow_button_points` passes: beside the shape the target draws one simple
+  [shadow](../../spec/SwiftUI/NavigationStack.md#the-shadow-and-the-rim), which is not the material's.
 - Review finding open, not verified against the oracle: `conformance/probes/SwiftUI/SystemFont/toolbar_letter_button_layout.swift`:67: A `ToolbarItem` holding `Button(_:action:)` with the title "A", as the only toolbar item: its bar layout and fill are recorded only for `Button(action:label:)` with a `Text("A")` label.
 
 ## Section header probes (M14)

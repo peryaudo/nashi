@@ -47,8 +47,9 @@ The navigation list has resting material regions with image views, but their mat
   position is not observed, and its dark color is the documented `UIColor.placeholderText`. A prompt wider than the field is cut off and
   gets no ellipsis.
 - The color and position of a drawn query are not observed: it is drawn in `UIColor.label` with the label's font.
-- The field's capsule is one color, (251, 251, 255), in both appearances: the rim, the shadow and the dependence on the backdrop belong to
-  the material and are not drawn (PROMPT.md §8, L5). The dark appearance is not observed.
+- The field's capsule is one color, (251, 251, 255), in both appearances, with the bar's one simple
+  [shadow and rim](../../spec/SwiftUI/NavigationStack.md#the-shadow-and-the-rim): the dependence on the backdrop belongs to the material
+  and is not drawn (PROMPT.md §8, L5). The dark appearance is not observed.
 - The magnifier, the clear mark and the close mark are icons of Material Symbols (PROMPT.md §2.2 item 10), not Apple's symbols; their
   drawings are compared with no observation. The magnifier is repainted when the field is laid out again; a tint assigned to
   its image view without that stays unpainted until then.

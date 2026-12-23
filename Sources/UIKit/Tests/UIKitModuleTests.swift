@@ -3510,7 +3510,10 @@ final class SwiftUIAppSceneTests: XCTestCase {
                     let line = bar.convert(bar.bounds, to: window).minY + 22
                     let background = pixel(2, line)
                     let columns = stride(from: window.bounds.width / 3, to: window.bounds.width, by: step).map { Double($0) }
-                    let painted = columns.filter { !near(pixel($0 + step / 2, line), background) }
+                    // The shape and what is in it: lighter than the ground, or darker than a bar shape's shadow makes it.
+                    let painted = columns.filter { column in
+                        zip(pixel(column + step / 2, line), background).contains { $0 - $1 > 1 || $1 - $0 > 10 }
+                    }
                     let inked = columns.filter { pixel($0 + step / 2, line - 4).max()! < 100
                         || pixel($0 + step / 2, line).max()! < 100 || pixel($0 + step / 2, line + 4).max()! < 100 }
                     return (background, painted, inked)
@@ -6574,6 +6577,131 @@ final class UIKitNavigationTests: XCTestCase {
             }
             """#
         let (compiled, program) = try build.compile(source, name: "navigation-back-indicator", with: flags)
+        XCTAssertTrue(compiled.silentSuccess, compiled.everything)
+        guard compiled.silentSuccess else { return }
+        let fonts = repository.appendingPathComponent("ThirdParty/liberation-fonts")
+        let ended = try execute(["/usr/bin/env",
+            "NASHI_SYSTEM_FONT_REGULAR=\(fonts.appendingPathComponent("LiberationSans-Regular.ttf").path)",
+            "NASHI_SYSTEM_FONT_BOLD=\(fonts.appendingPathComponent("LiberationSans-Bold.ttf").path)",
+            program.path])
+        XCTAssertTrue(ended.silentSuccess, ended.everything)
+    }
+
+    // The ground beside a shape on a bar's material: darker than far from it, fading with the
+    // distance, darker below than above, and not cut at the bar's edge; a white rim inside.
+    func testBarShapesCastAShadowAndHaveARim() throws {
+        let build = try ModuleBuild.made()
+        var flags = try Flags.read(repository.appendingPathComponent(".build/nashi-target"))
+        flags.swiftc_flags += ["-package-name", "NashiUI"]
+        let source = #"""
+            import SwiftUI
+            import UIKit
+            import CoreGraphics
+            import Foundation
+
+            @MainActor func views(_ view: UIView) -> [UIView] { [view] + view.subviews.flatMap(views) }
+            @MainActor func settle(_ window: UIWindow) {
+                for _ in 0..<5 {
+                    RunLoop.main.run(until: Date().addingTimeInterval(0.05))
+                    window.layoutIfNeeded()
+                }
+            }
+            // The red component of the window's drawing at three pixels per point; reads in points.
+            @MainActor func canvas(_ window: UIWindow) -> (CGFloat, CGFloat) -> Int {
+                let format = UIGraphicsImageRendererFormat()
+                format.scale = 3
+                format.preferredRange = .standard
+                let image = UIGraphicsImageRenderer(size: window.bounds.size, format: format).image { _ in
+                    precondition(window.drawHierarchy(in: window.bounds, afterScreenUpdates: true))
+                }.cgImage!
+                let context = CGContext(data: nil, width: image.width, height: image.height, bitsPerComponent: 8,
+                                        bytesPerRow: image.width * 4, space: CGColorSpaceCreateDeviceRGB(),
+                                        bitmapInfo: CGImageAlphaInfo.premultipliedLast.rawValue)!
+                context.draw(image, in: CGRect(x: 0, y: 0, width: image.width, height: image.height))
+                return { x, y in
+                    let bytes = context.data!.assumingMemoryBound(to: UInt8.self)
+                    return Int(bytes[Int(y * 3) * context.bytesPerRow + Int(x * 3) * 4])
+                }
+            }
+            // `shape` in the window over a ground that is even far from it; `bar` is its bar's edge.
+            @MainActor func verify(_ name: String, _ window: UIWindow, shape: CGRect) {
+                let pixel = canvas(window)
+                let y = shape.midY, far = pixel(shape.minX - 120, y)
+                let beside = [3, 14, 26].map { far - pixel(shape.minX - CGFloat($0), y) }
+                precondition(beside[0] >= 4 && beside[0] <= 10 && beside[0] > beside[1] && beside[1] > beside[2]
+                             && beside[2] > 0, "\(name) beside \(beside)")
+                // Past the edge of the bar's 54 points of items, over the ground in the same row.
+                let past = [11, 22].map { pixel(shape.minX - 120, shape.maxY + CGFloat($0))
+                    - pixel(shape.midX, shape.maxY + CGFloat($0)) }
+                precondition(past[0] >= 4 && past[0] > past[1] && past[1] > 0, "\(name) past the bar \(past)")
+                let above = far - pixel(shape.midX, shape.minY - 4)
+                let below = far - pixel(shape.midX, shape.maxY + 4)
+                precondition(above > 0 && below > above + 2, "\(name) above \(above) below \(below)")
+                let rim = pixel(shape.minX + 0.34, y), inside = pixel(shape.minX + 4, y)
+                precondition(rim == 255 && inside == 251, "\(name) rim \(rim) inside \(inside)")
+            }
+
+            @MainActor func verifyBack() {
+                let below = UIViewController()
+                let above = UIViewController()
+                for controller in [below, above] {
+                    controller.view.backgroundColor = UIColor(red: 0.8, green: 0.8, blue: 0.8, alpha: 1)
+                }
+                let navigation = UINavigationController(rootViewController: below)
+                let window = UIWindow(frame: UIScreen.main.bounds)
+                window.rootViewController = navigation
+                window.makeKeyAndVisible()
+                defer { window.isHidden = true; window.rootViewController = nil }
+                navigation.pushViewController(above, animated: false)
+                settle(window)
+                let bar = navigation.navigationBar
+                let frame = bar.convert(bar.bounds, to: window)
+                let circle = CGRect(x: frame.minX + 16, y: frame.minY, width: 44, height: 44)
+                // The circle stands 16 points from the edge: its ground is read on its right.
+                let pixel = canvas(window)
+                let y = circle.midY, far = pixel(circle.maxX + 120, y)
+                let beside = [3, 14, 26].map { far - pixel(circle.maxX + CGFloat($0), y) }
+                precondition(beside[0] >= 4 && beside[0] > beside[1] && beside[1] > beside[2] && beside[2] > 0,
+                             "back beside \(beside)")
+                precondition(frame.height == 54, "back bar \(frame)")
+                let past = [frame.maxY + 1, frame.maxY + 12].map { far - pixel(circle.midX, $0) }
+                precondition(past[0] >= 4 && past[0] > past[1] && past[1] > 0, "back past the bar \(past)")
+                precondition(pixel(circle.maxX - 0.34, y) == 255, "back rim")
+            }
+
+            struct Listed: View {
+                var body: some View {
+                    NavigationStack {
+                        List { Color.clear.frame(height: 44) }
+                            .navigationTitle(" ")
+                            .toolbar { ToolbarItem { Button(action: {}, label: { Text("Shelve") }) } }
+                    }
+                }
+            }
+
+            struct Sheeted: View {
+                var body: some View { Color.clear.sheet(isPresented: .constant(true)) { Listed() } }
+            }
+
+            @MainActor func verifyText<V: View>(_ name: String, _ root: V) {
+                let window = UIWindow(frame: UIScreen.main.bounds)
+                window.rootViewController = UIHostingController(rootView: root)
+                window.makeKeyAndVisible()
+                defer { window.isHidden = true; window.rootViewController = nil }
+                settle(window)
+                let shape = views(window).first {
+                    String(describing: type(of: $0)).contains("NavigationButtonShapeView")
+                }!
+                verify(name, window, shape: shape.convert(shape.bounds, to: window))
+            }
+
+            MainActor.assumeIsolated {
+                verifyBack()
+                verifyText("screen", Listed())
+                verifyText("sheet", Sheeted())
+            }
+            """#
+        let (compiled, program) = try build.compile(source, name: "bar-shadows", with: flags)
         XCTAssertTrue(compiled.silentSuccess, compiled.everything)
         guard compiled.silentSuccess else { return }
         let fonts = repository.appendingPathComponent("ThirdParty/liberation-fonts")

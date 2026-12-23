@@ -399,7 +399,8 @@ When every toolbar item of the screen is a `Button`, the target fills one shape,
 A bar with an item that is not a `Button` has no shape.
 A `Button` stays one behind view modifiers, a modifier's body or a view of its own that holds nothing else; a hidden one has no shape and
 leaves the others theirs.
-The rim, the shadow and the dependence on the backdrop belong to the material and are not drawn (PROMPT.md §8, L5).
+The target draws the shape's shadow and rim in a simple form ([below](#the-shadow-and-the-rim)). The dependence on the backdrop belongs to
+the material and is not drawn (PROMPT.md §8, L5).
 
 A probe of the shape around `A`, `toolbar_short_button_drawing`, was discarded after three oracle runs did not agree (ADR-0075).
 `SwiftUI/SystemFont/toolbar_letter_button_layout` records the shape around `A` as 44 by 44 at (342, 62), with a corner radius of 22 on one
@@ -409,7 +410,7 @@ over the color. The target keeps its one fill, (251, 251, 255).
 
 `SwiftUI/SystemFont/lone_narrow_button_points` records the bar's row at y 84 around the text `I`: (251, 251, 255) at x 344, 348, 354, 374,
 380 and 384, inside a shape 44 wide that ends at 386, and (235, 235, 240) at x 340 and (236, 236, 241) at x 389, outside it, where the
-material's shadow darkens the grouped background. The target gives the six inner points and draws no shadow.
+material's shadow darkens the grouped background. The target gives all eight points.
 `SwiftUI/SystemFont/lone_text_button_points` was discarded after three oracle runs did not agree and is asked again as
 `SwiftUI/SystemFont/lone_text_button_resampled`, which records (251, 251, 255) at x 273, 277 and 383.666667 of the row at y 84,
 (236, 236, 240) at x 268 and 388.666667, and black as the darkest pixel of the text's box. The target gives the background at x 273.
@@ -422,13 +423,34 @@ A sheet's bar is the same bar: the first app's `flag` step ([trees](../../first-
 71.666667 wide at x 314.333333, 28 points wider than its text `Close` in the replacement font
 ([known gaps](../../known-gaps/SwiftUI/SystemFont.md#the-shapes-behind-the-bars-buttons)).
 
+## The shadow and the rim
+
+One shadow and one rim stand for every shape on a bar's material (ADR-0301): the shape behind the text buttons, the back button's
+circle, and the search field and its close button, in the bars of screens and sheets. The values are read from the public golden
+`SwiftUI/SystemFont/toolbar_long_button_drawing`, whose full rows and columns cross the shape of one button (115.333333 by 44 at
+(270.666667, 62)) over the grouped background. Its probe does not build on the target. The red component lies this far under the
+background's 242 (distance from the shape's edge in points):
+
+| Side of the shape | Distances | Steps darker |
+|---|---|---|
+| Below (column x 304) | 0.5, 2, 5, 7, 10, 12 | 11, 10, 9, 8, 7, 6 |
+| Beside (row y 84) | 2, 5, 9, 12, 16, 21, 31 | 7, 6, 5, 4, 3, 2, 1 |
+| Above (column x 304) | 2, 4, 7, 11 | 5, 4, 3, 2 |
+
+The target draws black at opacity 0.08, moved 6 points down and blurred by a Gaussian with a standard deviation of 16 points. Over those
+rows and columns this is within about one step (root mean square 0.7). The shadow reaches past the bar's edge, as the recorded columns do.
+`SwiftUI/SystemFont/lone_narrow_button_points` records two points beside a narrow shape, which the target gives within the judge's tolerance.
+
+Just inside the edge the same rows and columns record (255, 255, 255) over 2/3 point and then (252, 252, 255); the target strokes a white
+line 2/3 point wide there. Neither the shadow nor the rim is observed in the dark appearance.
+
 ## The shape behind the back button
 
 The first app's `country` step records the views of the back button without a text as 44 by 44 at (16, 62), with a corner radius of 22, and
 its mark's image view as 16.333333 by 23 at (29.666667, 72.666667). `SwiftUI/SystemFont/return_circle_fill_points` records (251, 251, 255) at
 four points inside the circle and darker pixels at a corner of its box and beside it. The target fills that circle in the light appearance with
-the fill of the text button's shape, as a layer, on every bar that shows such a button, SwiftUI's or UIKit's. The rim, the shadow and the
-dependence on the backdrop belong to the material and are not drawn (PROMPT.md §8, L5). No shape is drawn beside a back title, which no
+the fill of the text button's shape, as a layer, on every bar that shows such a button, SwiftUI's or UIKit's, with its
+[shadow and rim](#the-shadow-and-the-rim). The dependence on the backdrop belongs to the material and is not drawn (PROMPT.md §8, L5). No shape is drawn beside a back title, which no
 observation records.
 
 `SwiftUI/SystemFont/return_mark_dark_standing` records the darkest point of the mark's box as (25, 25, 29), and `return_mark_ink_tinted`

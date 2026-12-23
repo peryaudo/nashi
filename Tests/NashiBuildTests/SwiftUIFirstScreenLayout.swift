@@ -202,6 +202,10 @@ private extension View {
 
     private static func toolbarButtonShapePixels() {
         let shapeColor = [251, 251, 255, 255], ground = [242, 242, 247, 255]
+        // The ground under a shape's soft shadow.
+        func shaded(_ pixel: [Int]) -> Bool {
+            pixel[3] == 255 && (0..<3).allSatisfy { (2...12).contains(ground[$0] - pixel[$0]) }
+        }
         func content<Item: View>(_ item: Item) -> some View {
             NavigationStack {
                 List { Text("Oak") }.navigationTitle("Grove").toolbar { ToolbarItem { item } }
@@ -226,7 +230,7 @@ private extension View {
                     CGPoint(x: shape.midX, y: shape.minY - 2), CGPoint(x: shape.minX + 3, y: shape.minY + 3),
                     CGPoint(x: shape.maxX - 4, y: shape.maxY - 4)])
                 precondition(inside.allSatisfy { $0 == (shaped ? shapeColor : ground) }, "behind the button: \(inside)")
-                precondition(outside.allSatisfy { $0 == ground }, "around the button: \(outside)")
+                precondition(outside.allSatisfy { shaped ? shaded($0) : $0 == ground }, "around the button: \(outside)")
             }
         }
         inspect(content(Button(action: {}) { Text("Plant") }), shaped: true)
@@ -248,7 +252,7 @@ private extension View {
                 CGPoint(x: shape.minX - 2, y: shape.midY), CGPoint(x: shape.maxX + 2, y: shape.midY),
                 CGPoint(x: shape.minX + 4, y: shape.minY + 4), CGPoint(x: shape.maxX - 5, y: shape.minY + 4),
                 CGPoint(x: shape.minX + 4, y: shape.maxY - 5), CGPoint(x: shape.maxX - 5, y: shape.maxY - 5)])
-            precondition(outside.allSatisfy { $0 == ground }, "around the narrow button: \(outside)")
+            precondition(outside.allSatisfy(shaded), "around the narrow button: \(outside)")
         }
     }
 

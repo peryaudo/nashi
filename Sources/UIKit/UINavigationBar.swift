@@ -283,7 +283,7 @@ private final class NavigationBackButton: UIView {
     }
 }
 
-// The fill and round ends of the shape behind a bar's button and of the search field.
+// The fill, round ends, shadow and rim of the shape behind a bar's button and of the search field.
 @_silgen_name("_NashiMakeBarShapeLayer")
 @usableFromInline
 @MainActor internal func nashiMakeBarShapeLayer(_ frame: CGRect) -> CALayer {
@@ -291,5 +291,10 @@ private final class NavigationBackButton: UIView {
     shape.frame = frame
     shape.cornerRadius = frame.height / 2
     shape.backgroundColor = UIColor(red: 251/255, green: 251/255, blue: 1, alpha: 1).cgColor
+    nashiSetLayerMaterialEdge(shape)
     return shape
 }
+
+// Internal Swift ABI entry point defined in QuartzCore/MaterialEdge.swift.
+@_silgen_name("_NashiSetLayerMaterialEdge")
+private func nashiSetLayerMaterialEdge(_ layer: CALayer)

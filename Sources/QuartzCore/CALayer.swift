@@ -52,6 +52,8 @@ open class CALayer: NSObject, NSSecureCoding {
     package var nashiBackdropAlpha: CGFloat = 0
     package var nashiCornerCut: ((CGRect) -> (outline: CGPath, corners: [CGRect]))?
     package var nashiScreenCornerCut: ((CGRect) -> (outline: CGPath, corners: [CGRect]))?
+    // A shape on a bar's material casts a soft shadow and has a thin rim (MaterialEdge.swift).
+    var nashiHasMaterialEdge = false
     open var backgroundColor: CGColor?
     open var borderWidth: CGFloat = 0
     open var borderColor: CGColor? = CGColor(srgbRed: 0, green: 0, blue: 0, alpha: 1)
@@ -949,6 +951,7 @@ open class CALayer: NSObject, NSSecureCoding {
         // SolidColorViews U24: even negative finite radii beyond Float's
         // range draw a rectangular background. U21 excludes negative infinity.
         let finiteRenderingRadius = cornerRadius.isFinite
+        if nashiHasMaterialEdge { renderMaterialShadow(in: ctx) }
         if finiteRenderingRadius, let backgroundColor, !contentsHoldBackground {
             ctx.setFillColor(backgroundColor)
             ctx.fillLayerBounds(bounds, radius: cornerRadius)
@@ -956,6 +959,7 @@ open class CALayer: NSObject, NSSecureCoding {
         if masksToBounds && finiteRenderingRadius && cornerRadius > 0 {
             ctx.clipLayerBounds(bounds, radius: cornerRadius)
         }
+        if nashiHasMaterialEdge { renderMaterialRim(in: ctx) }
         renderContents(in: ctx)
         if contents != nil { nashiContentsShown = true }
         for child in children {
