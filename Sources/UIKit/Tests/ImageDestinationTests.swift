@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: Apache-2.0
-// CGImageDestination on the Nashi target (docs/spec/ImageIO/ImageDestination.md). The area's read-back probes
-// import CoreFoundation, which the target lacks, so a program here reads back what the destination writes.
+// CGImageDestination on the Nashi target (docs/spec/ImageIO/ImageDestination.md): a program writes files and
+// looks at the samples read back and at the bytes of their blocks.
 import XCTest
 
 private let destinationProgram = #"""
@@ -120,7 +120,8 @@ private let destinationProgram = #"""
     let dpi: [String: Any] = [kCGImagePropertyDPIWidth: 300, kCGImagePropertyDPIHeight: 150]
     print("pHYs", after("pHYs", write("public.png", [opaque], dpi).1, 9) ?? [])
     print("JFIF", after("JFIF\0", write("public.jpeg", [opaque], dpi).1, 7) ?? [])
-    // The Exif directory's first entry: tag 0x112 as a SHORT of one value.
+    // The Exif directory's first entry: tag 0x112 as a SHORT of one value, or, without an orientation,
+    // the pointer to the Exif sub-directory (tag 0x8769) that every file has.
     for value in [6 as Any, 6.0 as Any] {
         print("orientation", after("MM\0*\0\0\0\u{8}", write("public.jpeg", [opaque], [kCGImagePropertyOrientation: value]).1, 12) ?? [])
     }
@@ -166,15 +167,15 @@ final class ImageDestinationTests: XCTestCase {
             source true true
             source false false
             kept true true false
-            inherited [0, 5, 1, 18, 0, 3, 0, 0, 0, 1, 0, 6] [1, 1, 0, 0, 144, 0, 72] true
+            inherited [0, 6, 1, 18, 0, 3, 0, 0, 0, 1, 0, 6] [1, 1, 0, 0, 144, 0, 72] true
             overridden [0, 0, 46, 35, 0, 0, 23, 18, 1] [87, 114, 105, 116, 101, 114]
             uneven true 1 [24, 16]
             frames true 2 [25, 80, 220, 255]
             delay [0, 100, 3, 232]
             pHYs [0, 0, 46, 35, 0, 0, 23, 18, 1]
             JFIF [1, 1, 0, 1, 44, 0, 150]
-            orientation [0, 1, 1, 18, 0, 3, 0, 0, 0, 1, 0, 6]
-            orientation []
+            orientation [0, 2, 1, 18, 0, 3, 0, 0, 0, 1, 0, 6]
+            orientation [0, 1, 135, 105, 0, 4, 0, 0, 0, 1, 0, 0]
             text [68, 105, 115, 116, 105, 110, 99, 116]
             file false true [48, 32]
             parent true
