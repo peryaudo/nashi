@@ -49,6 +49,17 @@ if mode == "named" {
     precondition(close(CGFloat(width(system)),
                        CGFloat(width(line(latin, "LiberationSans")) + width(line(japanese, "BIZUDGothic-Regular")))))
     precondition(CTLineGetGlyphCount(system) == 13)
+    // Ascent, descent and leading are the largest among the faces that serve the line, and no others.
+    func metrics(_ line: CTLine) -> [CGFloat] {
+        var ascent: CGFloat = 0, descent: CGFloat = 0, leading: CGFloat = 0
+        _ = CTLineGetTypographicBounds(line, &ascent, &descent, &leading)
+        return [ascent, descent, leading]
+    }
+    let latinMetrics = metrics(line(latin, "LiberationSans"))
+    let japaneseMetrics = metrics(line(japanese, "BIZUDGothic-Regular"))
+    precondition(latinMetrics != japaneseMetrics)
+    precondition(metrics(line(japanese, "no font of this name")) == japaneseMetrics)
+    precondition(metrics(system) == zip(latinMetrics, japaneseMetrics).map { max($0, $1) })
     MainActor.assumeIsolated {
         let host = UIHostingController(rootView: Text(mixed).font(.body))
         let fitted = host.sizeThatFits(in: CGSize(width: 1000, height: 1000))

@@ -25,3 +25,39 @@ printed by the judge.
 | weighted_light_accent | 74.183285 | 78.450684 |
 
 These are replacement-face differences under T1–T5 of the spec memo.
+
+## Japanese text
+
+The answers are A1–A5 of [system-font-fallback](../../spec/UIKit/system-font-fallback.md). The three probes of other
+character classes pass; the twelve below fail. Widths are of `NSString.size(withAttributes:)`; "Tokyo" is set in
+Liberation Sans, and differs as the Latin strings above do.
+
+| Probe | String | Oracle width | Target width |
+|---|---|---:|---:|
+| japanese_system_12 | Latin | 33.410156 | 31.347656 |
+| japanese_system_12 | kana | 91.153740 | 96 |
+| japanese_system_17 | kana | 129.009637 | 136 |
+| japanese_system_34 | kana | 256.646168 | 272 |
+| japanese_system_34 | kanji | 193.263158 | 204 |
+| japanese_system_34 | mixed | 253.665319 | 268.264648 |
+| japanese_bold_system_12 | kana | 91.153740 | 96 |
+| japanese_bold_system_17 | kana | 129.009637 | 136 |
+| japanese_bold_system_34 | Latin | 90.552140 | 97.600586 |
+| japanese_bold_system_34 | kana | 256.646168 | 272 |
+| japanese_bold_system_34 | kanji | 193.263158 | 204 |
+| japanese_bold_system_34 | mixed | 258.412292 | 277.046875 |
+| japanese_preferred_body | kana | 129.009637 | 136 |
+| japanese_preferred_headline | kana | 129.009637 | 136 |
+| japanese_preferred_caption1 | Latin | 33.410156 | 31.347656 |
+| japanese_preferred_caption1 | kana | 91.153740 | 96 |
+
+`japanese_ctline_12`, `japanese_ctline_17` and `japanese_ctline_34` record the font of an unknown name. The oracle's is
+Helvetica; the target keeps its system face there, named `NashiSystemFont-Regular`, and no face with Helvetica's vertical
+metrics. The widths of their lines match. In em:
+
+| Value | Oracle | Target |
+|---|---|---|
+| Ascent, descent, leading of the font and of the Latin line | 0.770, 0.230, 0 | 0.905, 0.212, 0.033 |
+| Kana line | 0.880, 0.120, 0.5 | 0.880, 0.120, 0 |
+| Kanji line | 1.060, 0.340, 0 | 0.880, 0.120, 0 |
+| Mixed line | 1.060, 0.340, 0.5 | 0.905, 0.212, 0.033 |

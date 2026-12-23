@@ -83,9 +83,20 @@ public func CTLineGetTypographicBounds(
     _ line: CTLine, _ ascent: UnsafeMutablePointer<CGFloat>?,
     _ descent: UnsafeMutablePointer<CGFloat>?, _ leading: UnsafeMutablePointer<CGFloat>?
 ) -> Double {
-    ascent?.pointee = line.ascent
-    descent?.pointee = line.descent
-    leading?.pointee = line.leading
+    // The bounds are those of the faces that serve the line (docs/spec/UIKit/system-font-fallback.md).
+    var bounds = (ascent: line.ascent, descent: line.descent, leading: line.leading)
+    if let font = line.font {
+        guard let runs = font.runs(String(line.text.filter { !$0.isLineSeparator })) else {
+            nashiUnimplemented("CTLineGetTypographicBounds(_:_:_:_:)")
+        }
+        let scale = { (face: FontFace) in font.size / CGFloat(face.units) }
+        bounds = (runs.map { $0.face.ascender * scale($0.face) }.max() ?? bounds.ascent,
+                  runs.map { -$0.face.descender * scale($0.face) }.max() ?? bounds.descent,
+                  runs.map { $0.face.leading * scale($0.face) }.max() ?? bounds.leading)
+    }
+    ascent?.pointee = bounds.ascent
+    descent?.pointee = bounds.descent
+    leading?.pointee = bounds.leading
     return Double(line.width)
 }
 

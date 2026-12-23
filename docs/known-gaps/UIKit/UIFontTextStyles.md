@@ -51,12 +51,18 @@ The compile probes `compile_UIFont_TextStyle_metrics` and
 
 ## Japanese text in the system font
 
-The fallback is `docs/spec/UIKit/system-font-fallback.md`. The `japanese_*` probes of `UIKit/SystemFont` have no oracle
-record yet, so which of the values it cannot match is open, not verified against the oracle. These are the limits of what
-it does:
+The fallback is `docs/spec/UIKit/system-font-fallback.md` (answers A1–A5). What it cannot match of the recorded values,
+with both values per probe in [SystemFont](SystemFont.md):
 
-- Widths come from BIZ UDGothic, not from the face the simulator falls back to.
-- `ascender`, `descender`, `lineHeight` and the line height of measured text stay those of the Latin face, whatever the string holds.
+- Kana widths of `NSString.size(withAttributes:)`: the oracle's are narrower than one em, BIZ UDGothic's are one em.
+- Kanji widths at 34: 193.263158 on the oracle, 204 on the target; a mixed string at 34 differs with them.
+- Ascent, descent and leading of a `CTLine` with kana or kanji: BIZ UDGothic has 0.880, 0.120 and 0 em for both, the
+  oracle's kana face a leading of 0.5 em and its kanji face 1.06 and 0.34 em.
+
+Height and vertical metrics of the system `UIFont` match.
+
+Limits that no record covers:
+
 - Only the weights regular and bold exist. An italic system font draws Japanese upright.
 - BIZ UDGothic lacks Hangul, many Chinese characters and emoji; such text stays unimplemented (a `UILabel` draws the Latin
   face's missing glyph, as before).

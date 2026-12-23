@@ -19,7 +19,22 @@ text, nor whether such a face changes the measured height of a line.
 
 ## Oracle answers
 
-None yet: the probes below wait for their first oracle run.
+From the goldens of the `japanese_*` probes of `UIKit/SystemFont`. Sizes are in points.
+
+- A1. `ascender`, `descender`, `lineHeight` and `leading` of the system font and of the preferred fonts do not depend on
+  the strings, and the height `NSString.size(withAttributes:)` gives for the kana, kanji and mixed strings is the Latin
+  string's, the font's `lineHeight` (`japanese_system_17`: 20.287109; `japanese_preferred_body`).
+- A2. Kana in the system font are narrower than one em, by an amount that is not the same at every size: the eight kana
+  are 91.15374 at 12, 129.009637 at 17 and 256.646168 at 34. The six kanji are 71.509728, 101.107004 and 193.263158. Regular
+  and bold give the same kana and kanji widths (`japanese_system_*`, `japanese_bold_system_*`).
+- A3. At 17, five half-width katakana are 40.686095, four punctuation marks 67.404669 and three full-width Latin letters
+  50.553502 (`japanese_halfwidth_katakana`, `japanese_punctuation_marks`, `japanese_fullwidth_latin`).
+- A4. `CTFontCreateWithName` with a name that finds no font gives Helvetica, not the system font: PostScript name
+  `Helvetica`, ascent 13.090332, descent 3.909668 and leading 0 at 17 (`japanese_ctline_17`).
+- A5. In a `CTLine` of that font, kana and kanji advance by one em. The typographic bounds are those of the faces that
+  serve the line, each of ascent, descent and leading the largest among them, and the line's own font counts only where it
+  serves a character. At 17 the kana line has 14.96, 2.04 and 8.5, the kanji line 18.02, 5.78 and 0, and the mixed line
+  18.02, 5.78 and 8.5 (`japanese_ctline_*`).
 
 ## Probes
 
@@ -37,14 +52,17 @@ character classes, with other sizes and strings. It has no preferred font.
 
 ## The target
 
-The face is BIZ UDGothic (ADR-0295); this is a choice of Nashi's, not an observation.
+The face is BIZ UDGothic (ADR-0295); this is a choice of Nashi's, not an observation. Where it differs from A2, A4 and A5
+is listed in [the gaps of SystemFont](../../known-gaps/UIKit/SystemFont.md).
 
 - The system font (`UIFont`'s system factories and text styles, a `CTFont` whose name finds no registered font, SwiftUI's
   system `Font`) draws each character with Liberation Sans if it has it, else with BIZ UDGothic. A SwiftUI named font
   goes to its own face, then Liberation Sans, then BIZ UDGothic. A `UIFont` or `CTFont` by name does not cascade.
 - Semibold and heavier weights take BIZ UDGothic Bold, the others Regular; a `CTFont` takes Regular.
 - A width is the sum of the widths of the runs, each shaped in its own face. No kerning or shaping crosses two faces.
-- `ascender`, `descender`, `leading`, `lineHeight` and the typographic bounds of a line stay those of the Latin face.
+- `ascender`, `descender`, `leading`, `lineHeight` and the height of measured text stay those of the Latin face (A1).
+- `CTLineGetTypographicBounds` takes ascent, descent and leading from the faces that serve the line (A5). Frames of a
+  `CTFramesetter` keep the line spacing of the font.
 - The faces are the ones `nashi build` stages, or those `NASHI_SYSTEM_FONT_JAPANESE_REGULAR` and
   `NASHI_SYSTEM_FONT_JAPANESE_BOLD` name.
 
@@ -57,7 +75,9 @@ measures or draws it; `UILabel` drawing instead draws the Latin face's missing g
 
 Each would be settled by one record on the simulator.
 
+- The `CTFont` of the system font itself: the probes made a font by an unknown name, which is Helvetica (A4). Its values
+  would be settled by the same records of `CTFontCreateUIFontForLanguage(.system, 17, nil)`.
+- The line spacing of a `CTFramesetter` and the height of SwiftUI `Text` for Japanese strings.
 - Japanese text in weights other than regular and bold, and in an italic system font.
 - Which face serves each character: the public values above are sizes and metrics only.
 - Characters that BIZ UDGothic lacks, such as Hangul and emoji.
-- `CTFontCreateUIFontForLanguage`, which the target does not declare.
