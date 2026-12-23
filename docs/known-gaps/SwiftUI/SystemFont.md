@@ -312,3 +312,17 @@ text above calls one of them quarantined, it is history. What the last two asked
   the area `SwiftUI/Color`. It also records a shape 50 wide around a label that is not a `Text`, which the target does not draw.
 - Open for `SwiftUI/ControlIcons`: `return_mark_dark_standing` fails on the mark's color, (25, 25, 29) on the oracle and the tint on the target.
   `return_mark_ink_tinted`, which records the same under a tint, does not build for the missing `Color.RGBColorSpace`.
+
+Open, not verified against the oracle. The item's probe set is closed and its probes and goldens are reused as they are, so none of these
+is asked:
+
+- The width rule of a text button's shape. For `Button(action:label:)` with `Text(t)` as the only `ToolbarItem`, on a root screen and in a
+  sheet, no golden records the label text's global frame beside the shape's frame, for `t` = "Close", "Allow Push" and "Done", nor the
+  widths of those texts as `Text(t).font(.body.weight(w))` for regular, medium and semibold. The label's font and the padding around it are
+  therefore not established, and 28 points is the target's choice.
+- Two or more toolbar items. `paired_text_capsule_points` records one shape around `Edit` and `Add` from two `toolbar` modifiers. Not
+  recorded: the shape and label frames for two buttons with other titles, short and long, and for three buttons, each from separate
+  `toolbar` modifiers and from one `ToolbarItemGroup`.
+- A button whose label is not a `Text`. `swatch_label_capsule_points` records the shape for one swatch, 30 by 20, and not the label's frame.
+  Not recorded: the shape and label frames for colored rectangles 10, 40 and 100 wide. A probe asking them needs a color initializer that
+  the target declares, in place of `Color(.sRGB, red:green:blue:)`.
