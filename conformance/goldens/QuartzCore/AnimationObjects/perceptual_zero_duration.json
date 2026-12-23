@@ -30,9 +30,24 @@
         "settlingDuration": 3.4028234663852886e+38,
         "stiffness": "+Infinity"
       }
+    },
+    {
+      "key": "negativeBoth",
+      "kind": "value",
+      "value": {
+        "allowsOverdamping": true,
+        "bounce": 1.0,
+        "damping": 10.0,
+        "duration": 3.4028234663852886e+38,
+        "initialVelocity": 0.0,
+        "mass": 1.0,
+        "perceptualDuration": 0.0,
+        "settlingDuration": 3.4028234663852886e+38,
+        "stiffness": "+Infinity"
+      }
     }
   ],
   "schema": 1,
   "screenshots": [],
-  "source_sha256": "b3603f847537699dd7c2deca71025bdbb0c7b5d8ce7a89db2ce4fa7f676d6ef2"
+  "source_sha256": "0ba23b7577c321068dba2021522f7b5c3b10f8a86f753622ac4aeee5bca66375"
 }

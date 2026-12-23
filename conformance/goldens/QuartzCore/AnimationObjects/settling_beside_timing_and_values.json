@@ -60,9 +60,19 @@
       "key": "madeAtSpeedTwo",
       "kind": "value",
       "value": [0.462846, 0.925691]
+    },
+    {
+      "key": "speed-2.0",
+      "kind": "value",
+      "value": [-2.0, 0.73635, 0.0]
+    },
+    {
+      "key": "speed-0.5",
+      "kind": "value",
+      "value": [-0.5, 2.945401, 0.0]
     }
   ],
   "schema": 1,
   "screenshots": [],
-  "source_sha256": "d68c5f84b17070db1d182feba67a6699daa8fd47586fdab1260adcb6fe6ae1e9"
+  "source_sha256": "f1294389548a87080d58b4e3fdb704c817211ec3ba4b32fdb0da35020cf37ade"
 }

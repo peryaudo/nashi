@@ -53,9 +53,49 @@
         ["number", 1.0],
         ["number", 1.0]
       ]
+    },
+    {
+      "key": "massKeyed",
+      "kind": "value",
+      "value": ["number", 1.0]
+    },
+    {
+      "key": "stiffnessKeyed",
+      "kind": "value",
+      "value": ["number", 100.0]
+    },
+    {
+      "key": "dampingKeyed",
+      "kind": "value",
+      "value": ["number", 0.0]
+    },
+    {
+      "key": "springTyped",
+      "kind": "value",
+      "value": [1.0, 100.0, 0.0]
+    },
+    {
+      "key": "calculationModeKeyed",
+      "kind": "value",
+      "value": ["nil"]
+    },
+    {
+      "key": "calculationModeTyped",
+      "kind": "value",
+      "value": ""
+    },
+    {
+      "key": "typeKeyed",
+      "kind": "value",
+      "value": ["nil"]
+    },
+    {
+      "key": "typeTyped",
+      "kind": "value",
+      "value": ""
     }
   ],
   "schema": 1,
   "screenshots": [],
-  "source_sha256": "9225b93b7bdcacedbb85b7d0aac364647866bc503a6bbf2cb7ed2866fe2e7fe7"
+  "source_sha256": "d53adfa08baffe31163c3acfc2d58659ea9e9c09eaeb66eb79a6f9fe37d25e58"
 }
