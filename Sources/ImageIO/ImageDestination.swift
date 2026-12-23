@@ -897,3 +897,9 @@ private let displayP3Profile: [UInt8] = {
     header += Array(repeating: 0, count: 128 - header.count)
     return header + table + data
 }()
+
+// docs/spec/CoreGraphics/LayersAndConsumers.md.
+public func CGImageDestinationCreateWithDataConsumer(_ consumer: CGDataConsumer, _ type: CFString, _ count: Int,
+                                                     _ options: CFDictionary?) -> CGImageDestination? {
+    nashiUnimplemented("CGImageDestinationCreateWithDataConsumer(_:_:_:_:)")
+}

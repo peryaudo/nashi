@@ -2755,6 +2755,24 @@
       "compileProbe": "ImageIO/ImageDestination/compile_CGImageDestinationCreateWithData"
     },
     {
+      "name": "CGImageDestinationCreateWithDataConsumer(_:_:_:_:)",
+      "kind": "function",
+      "declaration": "func CGImageDestinationCreateWithDataConsumer(_ consumer: CGDataConsumer, _ type: CFString, _ count: Int, _ options: CFDictionary?) -> CGImageDestination?",
+      "availability": {
+        "iOS": "4.0",
+        "iPadOS": "4.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.4",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/imageio/cgimagedestinationcreatewithdataconsumer(_:_:_:_:)",
+      "area": "ImageIO/ImageDestination",
+      "compileProbe": "CoreGraphics/LayersAndConsumers/compile_CGImageDestination_consumer"
+    },
+    {
       "name": "CGImageDestinationCreateWithURL(_:_:_:_:)",
       "kind": "function",
       "declaration": "func CGImageDestinationCreateWithURL(_ url: CFURL, _ type: CFString, _ count: Int, _ options: CFDictionary?) -> CGImageDestination?",
@@ -3131,36 +3149,6 @@
       "url": "https://developer.apple.com/documentation/imageio/imageio_png_filter_paeth",
       "area": "ImageIO/ImageDestination",
       "compileProbe": "ImageIO/ImageDestination/compile_constant_IMAGEIO_PNG_FILTER_PAETH"
-    },
-    {
-      "name": "CFMutableData",
-      "kind": "class",
-      "declaration": "class CFMutableData",
-      "availability": {},
-      "deprecated": false,
-      "url": "https://developer.apple.com/documentation/corefoundation/cfmutabledata",
-      "area": "ImageIO/ImageDestination",
-      "compileProbe": "ImageIO/ImageDestination/compile_type_CFMutableData"
-    },
-    {
-      "name": "CFMutableData:Equatable",
-      "kind": "conformance",
-      "declaration": "extension CFMutableData : Equatable",
-      "availability": {},
-      "deprecated": false,
-      "url": "https://developer.apple.com/documentation/corefoundation/cfmutabledata",
-      "area": "ImageIO/ImageDestination",
-      "compileProbe": "ImageIO/ImageDestination/compile_conformances_CFMutableData"
-    },
-    {
-      "name": "CFMutableData:Hashable",
-      "kind": "conformance",
-      "declaration": "extension CFMutableData : Hashable",
-      "availability": {},
-      "deprecated": false,
-      "url": "https://developer.apple.com/documentation/corefoundation/cfmutabledata",
-      "area": "ImageIO/ImageDestination",
-      "compileProbe": "ImageIO/ImageDestination/compile_conformances_CFMutableData"
     }
   ]
 }

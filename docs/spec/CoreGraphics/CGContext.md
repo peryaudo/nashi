@@ -148,7 +148,8 @@ No behavior of any member is probed here. The area that owns it, of those in `BA
 | `draw(_:in:byTiling:)`, `interpolationQuality` | `CoreGraphics/ImageDrawing` |
 | `clip(to:mask:)` | `CoreGraphics/ClipMasks` |
 | the initializers with a release callback; curves, arcs, `addLines(between:)`, `addRects(_:)`; `path`, `boundingBoxOfPath`, `currentPointOfPath`, `pathContains(_:mode:)`, `replacePathWithStrokedPath()`; the conversions between user and device space and `userSpaceToDeviceSpaceTransform`; the component and CMYK colors; `setFlatness(_:)`, `setRenderingIntent(_:)`, `flush()`, `synchronize()`, `typeID` | none |
-| text and fonts; `CGLayer` drawing; PDF contexts and pages; tone mapping, `AuxiliaryInfo`, `synchronizeAttributes()`, `setEDRTargetHeadroom(_:)` | none |
+| `draw(_:at:)`, `draw(_:in:)` of a `CGLayer` | `CoreGraphics/LayersAndConsumers` |
+| text and fonts; PDF contexts and pages; tone mapping, `AuxiliaryInfo`, `synchronizeAttributes()`, `setEDRTargetHeadroom(_:)` | none |
 
 On the target, a declared member that no area implements ends the process with `nashiUnimplemented`,
 as does the initializer with a `CGBitmapInfo` when `space` is nil, unless it asks for an 8-bit

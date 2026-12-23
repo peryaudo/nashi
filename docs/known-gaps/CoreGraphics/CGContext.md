@@ -16,6 +16,10 @@
   than the pinned simulator, nor for the six text members deprecated in iOS 7.0, which the Swift
   importer makes unavailable (the memo, "Entries without a compile probe").
 
+- 2026-12-22 (spec): `CGLayer`, `CGDataConsumer`, `CGToneMapping`, `CGContentToneMappingInfo` and
+  `CGComponent` now have entries under `CoreGraphics/LayersAndConsumers` and declarations. The table
+  below is as measured before that; no probe was run for this note.
+
 ## Probes left failing on the target
 
 `make conform FILTER=CoreGraphics/CGContext` passes 70 of 82. Each of the other 12 has a golden that

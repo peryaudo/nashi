@@ -10,6 +10,13 @@ public typealias CGBitmapContextReleaseDataCallback = (UnsafeMutableRawPointer?,
 extension CGContext {
     public struct AuxiliaryInfo: Hashable, Sendable {
         public init() { nashiUnimplemented("CGContext.AuxiliaryInfo.init()") }
+        public init(maximumBitDepth: CGComponent = .float16Bit) {
+            nashiUnimplemented("CGContext.AuxiliaryInfo.init(maximumBitDepth:)")
+        }
+        public var maximumBitDepth: CGComponent {
+            get { nashiUnimplemented("CGContext.AuxiliaryInfo.maximumBitDepth") }
+            set { nashiUnimplemented("CGContext.AuxiliaryInfo.maximumBitDepth") }
+        }
     }
 
     // Without a color space only an 8-bit alpha-only bitmap is made.

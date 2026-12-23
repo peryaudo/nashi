@@ -34,16 +34,17 @@ per second. `IO` is https://developer.apple.com/documentation/imageio.
 
 ## Scope
 
-The 31 entries of `api-docs/ImageIO.json` with `"area": "ImageIO/ImageDestination"`:
+The 29 entries of `api-docs/ImageIO.json` with `"area": "ImageIO/ImageDestination"`:
 
-- `CGImageDestination` with its two conformances and their three members, and eight functions:
-  creation with data and with a URL, adding an image and an image of a source, setting properties,
+- `CGImageDestination` with its two conformances and their three members, and nine functions:
+  creation with data, with a data consumer (`CoreGraphics/LayersAndConsumers`) and with a URL, adding an image and an image of a source, setting properties,
   finalizing, the supported types, the type ID.
 - Seven option keys: quality, background color, date and time, embedded thumbnail, maximum pixel
   size, color for sharing, orientation.
 - `kCGImagePropertyPNGCompressionFilter` and the six filter constants.
-- `CFMutableData` with its two conformances, as a name a signature needs. Its members come from
-  `CFData`, which has entries from `CoreGraphics/CGImage`.
+
+`CFMutableData`, a name the signatures need, is declared in `Foundation` and has its entries in
+`api-docs/Foundation.json`. Its members come from `CFData`, of `CoreGraphics/CGImage`.
 
 How the entries were transcribed: signatures and availability are what each page states, and a
 platform without a version is left out; `==`, `hash(into:)` and `hashValue` carry `requirementOf`

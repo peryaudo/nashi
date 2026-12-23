@@ -15034,6 +15034,1709 @@
       "url": "https://developer.apple.com/documentation/swift/optionset/init()",
       "area": "CoreGraphics/CGImage",
       "compileProbe": "CoreGraphics/BitmapContext/compile_conformances_CGBitmapInfo"
+    },
+    {
+      "name": "CGLayer",
+      "kind": "class",
+      "declaration": "class CGLayer",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coregraphics/cglayer",
+      "area": "CoreGraphics/LayersAndConsumers",
+      "compileProbe": "CoreGraphics/LayersAndConsumers/compile_CGLayer",
+      "membersTranscribed": true
+    },
+    {
+      "name": "CGLayer:Equatable",
+      "kind": "conformance",
+      "declaration": "extension CGLayer : Equatable",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coregraphics/cglayer",
+      "area": "CoreGraphics/LayersAndConsumers",
+      "compileProbe": "CoreGraphics/LayersAndConsumers/compile_CGLayer"
+    },
+    {
+      "name": "CGLayer:Hashable",
+      "kind": "conformance",
+      "declaration": "extension CGLayer : Hashable",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coregraphics/cglayer",
+      "area": "CoreGraphics/LayersAndConsumers",
+      "compileProbe": "CoreGraphics/LayersAndConsumers/compile_CGLayer"
+    },
+    {
+      "name": "CGLayer.==(_:_:)",
+      "kind": "operator",
+      "declaration": "static func == (lhs: CGLayer, rhs: CGLayer) -> Bool",
+      "requirementOf": "Equatable",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swift/equatable/==(_:_:)",
+      "area": "CoreGraphics/LayersAndConsumers",
+      "compileProbe": "CoreGraphics/LayersAndConsumers/compile_CGLayer"
+    },
+    {
+      "name": "CGLayer.hashValue",
+      "kind": "property",
+      "declaration": "var hashValue: Int { get }",
+      "requirementOf": "Hashable",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swift/hashable/hashvalue",
+      "area": "CoreGraphics/LayersAndConsumers",
+      "compileProbe": "CoreGraphics/LayersAndConsumers/compile_CGLayer"
+    },
+    {
+      "name": "CGLayer.hash(into:)",
+      "kind": "method",
+      "declaration": "func hash(into hasher: inout Hasher)",
+      "requirementOf": "Hashable",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swift/hashable/hash(into:)",
+      "area": "CoreGraphics/LayersAndConsumers",
+      "compileProbe": "CoreGraphics/LayersAndConsumers/compile_CGLayer"
+    },
+    {
+      "name": "CGLayer.init(_:size:auxiliaryInfo:)",
+      "kind": "init",
+      "declaration": "init?(_ context: CGContext, size: CGSize, auxiliaryInfo: CFDictionary?)",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.4",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coregraphics/cglayer/init(_:size:auxiliaryinfo:)",
+      "area": "CoreGraphics/LayersAndConsumers",
+      "compileProbe": "CoreGraphics/LayersAndConsumers/compile_CGLayer"
+    },
+    {
+      "name": "CGLayer.context",
+      "kind": "property",
+      "declaration": "var context: CGContext? { get }",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.4",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coregraphics/cglayer/context",
+      "area": "CoreGraphics/LayersAndConsumers",
+      "compileProbe": "CoreGraphics/LayersAndConsumers/compile_CGLayer"
+    },
+    {
+      "name": "CGLayer.size",
+      "kind": "property",
+      "declaration": "var size: CGSize { get }",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.4",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coregraphics/cglayer/size",
+      "area": "CoreGraphics/LayersAndConsumers",
+      "compileProbe": "CoreGraphics/LayersAndConsumers/compile_CGLayer"
+    },
+    {
+      "name": "CGLayer.typeID",
+      "kind": "property",
+      "declaration": "class var typeID: CFTypeID { get }",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.4",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coregraphics/cglayer/typeid",
+      "area": "CoreGraphics/LayersAndConsumers",
+      "compileProbe": "CoreGraphics/LayersAndConsumers/compile_CGLayer"
+    },
+    {
+      "name": "CGDataConsumer",
+      "kind": "class",
+      "declaration": "class CGDataConsumer",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coregraphics/cgdataconsumer",
+      "area": "CoreGraphics/LayersAndConsumers",
+      "compileProbe": "CoreGraphics/LayersAndConsumers/compile_CGDataConsumer",
+      "membersTranscribed": true
+    },
+    {
+      "name": "CGDataConsumer:Equatable",
+      "kind": "conformance",
+      "declaration": "extension CGDataConsumer : Equatable",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coregraphics/cgdataconsumer",
+      "area": "CoreGraphics/LayersAndConsumers",
+      "compileProbe": "CoreGraphics/LayersAndConsumers/compile_CGDataConsumer"
+    },
+    {
+      "name": "CGDataConsumer:Hashable",
+      "kind": "conformance",
+      "declaration": "extension CGDataConsumer : Hashable",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coregraphics/cgdataconsumer",
+      "area": "CoreGraphics/LayersAndConsumers",
+      "compileProbe": "CoreGraphics/LayersAndConsumers/compile_CGDataConsumer"
+    },
+    {
+      "name": "CGDataConsumer.==(_:_:)",
+      "kind": "operator",
+      "declaration": "static func == (lhs: CGDataConsumer, rhs: CGDataConsumer) -> Bool",
+      "requirementOf": "Equatable",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swift/equatable/==(_:_:)",
+      "area": "CoreGraphics/LayersAndConsumers",
+      "compileProbe": "CoreGraphics/LayersAndConsumers/compile_CGDataConsumer"
+    },
+    {
+      "name": "CGDataConsumer.hashValue",
+      "kind": "property",
+      "declaration": "var hashValue: Int { get }",
+      "requirementOf": "Hashable",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swift/hashable/hashvalue",
+      "area": "CoreGraphics/LayersAndConsumers",
+      "compileProbe": "CoreGraphics/LayersAndConsumers/compile_CGDataConsumer"
+    },
+    {
+      "name": "CGDataConsumer.hash(into:)",
+      "kind": "method",
+      "declaration": "func hash(into hasher: inout Hasher)",
+      "requirementOf": "Hashable",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swift/hashable/hash(into:)",
+      "area": "CoreGraphics/LayersAndConsumers",
+      "compileProbe": "CoreGraphics/LayersAndConsumers/compile_CGDataConsumer"
+    },
+    {
+      "name": "CGDataConsumer.init(info:cbks:)",
+      "kind": "init",
+      "declaration": "init?(info: UnsafeMutableRawPointer?, cbks: UnsafePointer<CGDataConsumerCallbacks>)",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coregraphics/cgdataconsumer/init(info:cbks:)",
+      "area": "CoreGraphics/LayersAndConsumers",
+      "compileProbe": "CoreGraphics/LayersAndConsumers/compile_CGDataConsumer"
+    },
+    {
+      "name": "CGDataConsumer.init(url:)",
+      "kind": "init",
+      "declaration": "init?(url: CFURL)",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coregraphics/cgdataconsumer/init(url:)",
+      "area": "CoreGraphics/LayersAndConsumers",
+      "compileProbe": "CoreGraphics/LayersAndConsumers/compile_CGDataConsumer"
+    },
+    {
+      "name": "CGDataConsumer.init(data:)",
+      "kind": "init",
+      "declaration": "init?(data: CFMutableData)",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.4",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coregraphics/cgdataconsumer/init(data:)",
+      "area": "CoreGraphics/LayersAndConsumers",
+      "compileProbe": "CoreGraphics/LayersAndConsumers/compile_CGDataConsumer_init_data"
+    },
+    {
+      "name": "CGDataConsumer.typeID",
+      "kind": "property",
+      "declaration": "class var typeID: CFTypeID { get }",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.2",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coregraphics/cgdataconsumer/typeid",
+      "area": "CoreGraphics/LayersAndConsumers",
+      "compileProbe": "CoreGraphics/LayersAndConsumers/compile_CGDataConsumer"
+    },
+    {
+      "name": "CGDataConsumerPutBytesCallback",
+      "kind": "typealias",
+      "declaration": "typealias CGDataConsumerPutBytesCallback = (UnsafeMutableRawPointer?, UnsafeRawPointer, Int) -> Int",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coregraphics/cgdataconsumerputbytescallback",
+      "area": "CoreGraphics/LayersAndConsumers",
+      "compileProbe": "CoreGraphics/LayersAndConsumers/compile_CGDataConsumerCallbacks"
+    },
+    {
+      "name": "CGDataConsumerReleaseInfoCallback",
+      "kind": "typealias",
+      "declaration": "typealias CGDataConsumerReleaseInfoCallback = (UnsafeMutableRawPointer?) -> Void",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coregraphics/cgdataconsumerreleaseinfocallback",
+      "area": "CoreGraphics/LayersAndConsumers",
+      "compileProbe": "CoreGraphics/LayersAndConsumers/compile_CGDataConsumerCallbacks"
+    },
+    {
+      "name": "CGDataConsumerCallbacks",
+      "kind": "struct",
+      "declaration": "struct CGDataConsumerCallbacks",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coregraphics/cgdataconsumercallbacks",
+      "area": "CoreGraphics/LayersAndConsumers",
+      "compileProbe": "CoreGraphics/LayersAndConsumers/compile_CGDataConsumerCallbacks",
+      "membersTranscribed": true
+    },
+    {
+      "name": "CGDataConsumerCallbacks:BitwiseCopyable",
+      "kind": "conformance",
+      "declaration": "extension CGDataConsumerCallbacks : BitwiseCopyable",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coregraphics/cgdataconsumercallbacks",
+      "area": "CoreGraphics/LayersAndConsumers",
+      "compileProbe": "CoreGraphics/LayersAndConsumers/compile_CGDataConsumerCallbacks"
+    },
+    {
+      "name": "CGDataConsumerCallbacks:Sendable",
+      "kind": "conformance",
+      "declaration": "extension CGDataConsumerCallbacks : Sendable",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coregraphics/cgdataconsumercallbacks",
+      "area": "CoreGraphics/LayersAndConsumers",
+      "compileProbe": "CoreGraphics/LayersAndConsumers/compile_CGDataConsumerCallbacks"
+    },
+    {
+      "name": "CGDataConsumerCallbacks.init()",
+      "kind": "init",
+      "declaration": "init()",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coregraphics/cgdataconsumercallbacks/init()",
+      "area": "CoreGraphics/LayersAndConsumers",
+      "compileProbe": "CoreGraphics/LayersAndConsumers/compile_CGDataConsumerCallbacks"
+    },
+    {
+      "name": "CGDataConsumerCallbacks.init(putBytes:releaseConsumer:)",
+      "kind": "init",
+      "declaration": "init(putBytes: CGDataConsumerPutBytesCallback?, releaseConsumer: CGDataConsumerReleaseInfoCallback?)",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coregraphics/cgdataconsumercallbacks/init(putbytes:releaseconsumer:)",
+      "area": "CoreGraphics/LayersAndConsumers",
+      "compileProbe": "CoreGraphics/LayersAndConsumers/compile_CGDataConsumerCallbacks"
+    },
+    {
+      "name": "CGDataConsumerCallbacks.putBytes",
+      "kind": "property",
+      "declaration": "var putBytes: CGDataConsumerPutBytesCallback?",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coregraphics/cgdataconsumercallbacks/putbytes",
+      "area": "CoreGraphics/LayersAndConsumers",
+      "compileProbe": "CoreGraphics/LayersAndConsumers/compile_CGDataConsumerCallbacks"
+    },
+    {
+      "name": "CGDataConsumerCallbacks.releaseConsumer",
+      "kind": "property",
+      "declaration": "var releaseConsumer: CGDataConsumerReleaseInfoCallback?",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coregraphics/cgdataconsumercallbacks/releaseconsumer",
+      "area": "CoreGraphics/LayersAndConsumers",
+      "compileProbe": "CoreGraphics/LayersAndConsumers/compile_CGDataConsumerCallbacks"
+    },
+    {
+      "name": "CGToneMapping",
+      "kind": "enum",
+      "declaration": "enum CGToneMapping",
+      "availability": {
+        "iOS": "18.0",
+        "iPadOS": "18.0",
+        "macCatalyst": "18.0",
+        "macOS": "15.0",
+        "tvOS": "18.0",
+        "visionOS": "2.0",
+        "watchOS": "11.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coregraphics/cgtonemapping",
+      "area": "CoreGraphics/LayersAndConsumers",
+      "compileProbe": "CoreGraphics/LayersAndConsumers/compile_CGToneMapping",
+      "membersTranscribed": true
+    },
+    {
+      "name": "CGToneMapping:BitwiseCopyable",
+      "kind": "conformance",
+      "declaration": "extension CGToneMapping : BitwiseCopyable",
+      "availability": {
+        "iOS": "18.0",
+        "iPadOS": "18.0",
+        "macCatalyst": "18.0",
+        "macOS": "15.0",
+        "tvOS": "18.0",
+        "visionOS": "2.0",
+        "watchOS": "11.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coregraphics/cgtonemapping",
+      "area": "CoreGraphics/LayersAndConsumers",
+      "compileProbe": "CoreGraphics/LayersAndConsumers/compile_CGToneMapping"
+    },
+    {
+      "name": "CGToneMapping:Equatable",
+      "kind": "conformance",
+      "declaration": "extension CGToneMapping : Equatable",
+      "availability": {
+        "iOS": "18.0",
+        "iPadOS": "18.0",
+        "macCatalyst": "18.0",
+        "macOS": "15.0",
+        "tvOS": "18.0",
+        "visionOS": "2.0",
+        "watchOS": "11.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coregraphics/cgtonemapping",
+      "area": "CoreGraphics/LayersAndConsumers",
+      "compileProbe": "CoreGraphics/LayersAndConsumers/compile_CGToneMapping"
+    },
+    {
+      "name": "CGToneMapping:Hashable",
+      "kind": "conformance",
+      "declaration": "extension CGToneMapping : Hashable",
+      "availability": {
+        "iOS": "18.0",
+        "iPadOS": "18.0",
+        "macCatalyst": "18.0",
+        "macOS": "15.0",
+        "tvOS": "18.0",
+        "visionOS": "2.0",
+        "watchOS": "11.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coregraphics/cgtonemapping",
+      "area": "CoreGraphics/LayersAndConsumers",
+      "compileProbe": "CoreGraphics/LayersAndConsumers/compile_CGToneMapping"
+    },
+    {
+      "name": "CGToneMapping:RawRepresentable",
+      "kind": "conformance",
+      "declaration": "extension CGToneMapping : RawRepresentable",
+      "availability": {
+        "iOS": "18.0",
+        "iPadOS": "18.0",
+        "macCatalyst": "18.0",
+        "macOS": "15.0",
+        "tvOS": "18.0",
+        "visionOS": "2.0",
+        "watchOS": "11.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coregraphics/cgtonemapping",
+      "area": "CoreGraphics/LayersAndConsumers",
+      "compileProbe": "CoreGraphics/LayersAndConsumers/compile_CGToneMapping"
+    },
+    {
+      "name": "CGToneMapping:Sendable",
+      "kind": "conformance",
+      "declaration": "extension CGToneMapping : Sendable",
+      "availability": {
+        "iOS": "18.0",
+        "iPadOS": "18.0",
+        "macCatalyst": "18.0",
+        "macOS": "15.0",
+        "tvOS": "18.0",
+        "visionOS": "2.0",
+        "watchOS": "11.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coregraphics/cgtonemapping",
+      "area": "CoreGraphics/LayersAndConsumers",
+      "compileProbe": "CoreGraphics/LayersAndConsumers/compile_CGToneMapping"
+    },
+    {
+      "name": "CGToneMapping.default",
+      "kind": "case",
+      "declaration": "case `default`",
+      "availability": {
+        "iOS": "18.0",
+        "iPadOS": "18.0",
+        "macCatalyst": "18.0",
+        "macOS": "15.0",
+        "tvOS": "18.0",
+        "visionOS": "2.0",
+        "watchOS": "11.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coregraphics/cgtonemapping/default",
+      "area": "CoreGraphics/LayersAndConsumers",
+      "compileProbe": "CoreGraphics/LayersAndConsumers/compile_CGToneMapping"
+    },
+    {
+      "name": "CGToneMapping.imageSpecificLumaScaling",
+      "kind": "case",
+      "declaration": "case imageSpecificLumaScaling",
+      "availability": {
+        "iOS": "18.0",
+        "iPadOS": "18.0",
+        "macCatalyst": "18.0",
+        "macOS": "15.0",
+        "tvOS": "18.0",
+        "visionOS": "2.0",
+        "watchOS": "11.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coregraphics/cgtonemapping/imagespecificlumascaling",
+      "area": "CoreGraphics/LayersAndConsumers",
+      "compileProbe": "CoreGraphics/LayersAndConsumers/compile_CGToneMapping"
+    },
+    {
+      "name": "CGToneMapping.referenceWhiteBased",
+      "kind": "case",
+      "declaration": "case referenceWhiteBased",
+      "availability": {
+        "iOS": "18.0",
+        "iPadOS": "18.0",
+        "macCatalyst": "18.0",
+        "macOS": "15.0",
+        "tvOS": "18.0",
+        "visionOS": "2.0",
+        "watchOS": "11.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coregraphics/cgtonemapping/referencewhitebased",
+      "area": "CoreGraphics/LayersAndConsumers",
+      "compileProbe": "CoreGraphics/LayersAndConsumers/compile_CGToneMapping"
+    },
+    {
+      "name": "CGToneMapping.ituRecommended",
+      "kind": "case",
+      "declaration": "case ituRecommended",
+      "availability": {
+        "iOS": "18.0",
+        "iPadOS": "18.0",
+        "macCatalyst": "18.0",
+        "macOS": "15.0",
+        "tvOS": "18.0",
+        "visionOS": "2.0",
+        "watchOS": "11.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coregraphics/cgtonemapping/iturecommended",
+      "area": "CoreGraphics/LayersAndConsumers",
+      "compileProbe": "CoreGraphics/LayersAndConsumers/compile_CGToneMapping"
+    },
+    {
+      "name": "CGToneMapping.exrGamma",
+      "kind": "case",
+      "declaration": "case exrGamma",
+      "availability": {
+        "iOS": "18.0",
+        "iPadOS": "18.0",
+        "macCatalyst": "18.0",
+        "macOS": "15.0",
+        "tvOS": "18.0",
+        "visionOS": "2.0",
+        "watchOS": "11.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coregraphics/cgtonemapping/exrgamma",
+      "area": "CoreGraphics/LayersAndConsumers",
+      "compileProbe": "CoreGraphics/LayersAndConsumers/compile_CGToneMapping"
+    },
+    {
+      "name": "CGToneMapping.none",
+      "kind": "case",
+      "declaration": "case none",
+      "availability": {
+        "iOS": "18.0",
+        "iPadOS": "18.0",
+        "macCatalyst": "18.0",
+        "macOS": "15.0",
+        "tvOS": "18.0",
+        "visionOS": "2.0",
+        "watchOS": "11.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coregraphics/cgtonemapping/none",
+      "area": "CoreGraphics/LayersAndConsumers",
+      "compileProbe": "CoreGraphics/LayersAndConsumers/compile_CGToneMapping"
+    },
+    {
+      "name": "CGToneMapping.headroomAdaptiveGainCurve",
+      "kind": "case",
+      "declaration": "case headroomAdaptiveGainCurve",
+      "availability": {
+        "iOS": "27.0",
+        "iPadOS": "27.0",
+        "macCatalyst": "27.0",
+        "macOS": "27.0",
+        "tvOS": "27.0",
+        "visionOS": "27.0",
+        "watchOS": "27.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coregraphics/cgtonemapping/headroomadaptivegaincurve",
+      "area": "CoreGraphics/LayersAndConsumers",
+      "compileProbe": null
+    },
+    {
+      "name": "CGToneMapping.init(rawValue:)",
+      "kind": "init",
+      "declaration": "init?(rawValue: UInt32)",
+      "availability": {
+        "iOS": "18.0",
+        "iPadOS": "18.0",
+        "macCatalyst": "18.0",
+        "macOS": "15.0",
+        "tvOS": "18.0",
+        "visionOS": "2.0",
+        "watchOS": "11.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coregraphics/cgtonemapping/init(rawvalue:)",
+      "area": "CoreGraphics/LayersAndConsumers",
+      "compileProbe": "CoreGraphics/LayersAndConsumers/compile_CGToneMapping"
+    },
+    {
+      "name": "CGToneMapping.rawValue",
+      "kind": "property",
+      "declaration": "var rawValue: UInt32 { get }",
+      "requirementOf": "RawRepresentable",
+      "availability": {
+        "iOS": "18.0",
+        "iPadOS": "18.0",
+        "macCatalyst": "18.0",
+        "macOS": "15.0",
+        "tvOS": "18.0",
+        "visionOS": "2.0",
+        "watchOS": "11.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swift/rawrepresentable/rawvalue-swift.property",
+      "area": "CoreGraphics/LayersAndConsumers",
+      "compileProbe": "CoreGraphics/LayersAndConsumers/compile_CGToneMapping"
+    },
+    {
+      "name": "CGToneMapping.==(_:_:)",
+      "kind": "operator",
+      "declaration": "static func == (lhs: CGToneMapping, rhs: CGToneMapping) -> Bool",
+      "requirementOf": "Equatable",
+      "availability": {
+        "iOS": "18.0",
+        "iPadOS": "18.0",
+        "macCatalyst": "18.0",
+        "macOS": "15.0",
+        "tvOS": "18.0",
+        "visionOS": "2.0",
+        "watchOS": "11.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swift/equatable/==(_:_:)",
+      "area": "CoreGraphics/LayersAndConsumers",
+      "compileProbe": "CoreGraphics/LayersAndConsumers/compile_CGToneMapping"
+    },
+    {
+      "name": "CGToneMapping.hashValue",
+      "kind": "property",
+      "declaration": "var hashValue: Int { get }",
+      "requirementOf": "Hashable",
+      "availability": {
+        "iOS": "18.0",
+        "iPadOS": "18.0",
+        "macCatalyst": "18.0",
+        "macOS": "15.0",
+        "tvOS": "18.0",
+        "visionOS": "2.0",
+        "watchOS": "11.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swift/hashable/hashvalue",
+      "area": "CoreGraphics/LayersAndConsumers",
+      "compileProbe": "CoreGraphics/LayersAndConsumers/compile_CGToneMapping"
+    },
+    {
+      "name": "CGToneMapping.hash(into:)",
+      "kind": "method",
+      "declaration": "func hash(into hasher: inout Hasher)",
+      "requirementOf": "Hashable",
+      "availability": {
+        "iOS": "18.0",
+        "iPadOS": "18.0",
+        "macCatalyst": "18.0",
+        "macOS": "15.0",
+        "tvOS": "18.0",
+        "visionOS": "2.0",
+        "watchOS": "11.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swift/hashable/hash(into:)",
+      "area": "CoreGraphics/LayersAndConsumers",
+      "compileProbe": "CoreGraphics/LayersAndConsumers/compile_CGToneMapping"
+    },
+    {
+      "name": "CGComponent",
+      "kind": "enum",
+      "declaration": "enum CGComponent",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coregraphics/cgcomponent",
+      "area": "CoreGraphics/LayersAndConsumers",
+      "compileProbe": "CoreGraphics/LayersAndConsumers/compile_CGComponent",
+      "membersTranscribed": true
+    },
+    {
+      "name": "CGComponent:BitwiseCopyable",
+      "kind": "conformance",
+      "declaration": "extension CGComponent : BitwiseCopyable",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coregraphics/cgcomponent",
+      "area": "CoreGraphics/LayersAndConsumers",
+      "compileProbe": "CoreGraphics/LayersAndConsumers/compile_CGComponent"
+    },
+    {
+      "name": "CGComponent:Equatable",
+      "kind": "conformance",
+      "declaration": "extension CGComponent : Equatable",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coregraphics/cgcomponent",
+      "area": "CoreGraphics/LayersAndConsumers",
+      "compileProbe": "CoreGraphics/LayersAndConsumers/compile_CGComponent"
+    },
+    {
+      "name": "CGComponent:Hashable",
+      "kind": "conformance",
+      "declaration": "extension CGComponent : Hashable",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coregraphics/cgcomponent",
+      "area": "CoreGraphics/LayersAndConsumers",
+      "compileProbe": "CoreGraphics/LayersAndConsumers/compile_CGComponent"
+    },
+    {
+      "name": "CGComponent:RawRepresentable",
+      "kind": "conformance",
+      "declaration": "extension CGComponent : RawRepresentable",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coregraphics/cgcomponent",
+      "area": "CoreGraphics/LayersAndConsumers",
+      "compileProbe": "CoreGraphics/LayersAndConsumers/compile_CGComponent"
+    },
+    {
+      "name": "CGComponent:Sendable",
+      "kind": "conformance",
+      "declaration": "extension CGComponent : Sendable",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coregraphics/cgcomponent",
+      "area": "CoreGraphics/LayersAndConsumers",
+      "compileProbe": "CoreGraphics/LayersAndConsumers/compile_CGComponent"
+    },
+    {
+      "name": "CGComponent.unknown",
+      "kind": "case",
+      "declaration": "case unknown",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coregraphics/cgcomponent/unknown",
+      "area": "CoreGraphics/LayersAndConsumers",
+      "compileProbe": "CoreGraphics/LayersAndConsumers/compile_CGComponent"
+    },
+    {
+      "name": "CGComponent.integer8Bit",
+      "kind": "case",
+      "declaration": "case integer8Bit",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coregraphics/cgcomponent/integer8bit",
+      "area": "CoreGraphics/LayersAndConsumers",
+      "compileProbe": "CoreGraphics/LayersAndConsumers/compile_CGComponent"
+    },
+    {
+      "name": "CGComponent.integer10Bit",
+      "kind": "case",
+      "declaration": "case integer10Bit",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coregraphics/cgcomponent/integer10bit",
+      "area": "CoreGraphics/LayersAndConsumers",
+      "compileProbe": "CoreGraphics/LayersAndConsumers/compile_CGComponent"
+    },
+    {
+      "name": "CGComponent.integer16Bit",
+      "kind": "case",
+      "declaration": "case integer16Bit",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coregraphics/cgcomponent/integer16bit",
+      "area": "CoreGraphics/LayersAndConsumers",
+      "compileProbe": "CoreGraphics/LayersAndConsumers/compile_CGComponent"
+    },
+    {
+      "name": "CGComponent.integer32Bit",
+      "kind": "case",
+      "declaration": "case integer32Bit",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coregraphics/cgcomponent/integer32bit",
+      "area": "CoreGraphics/LayersAndConsumers",
+      "compileProbe": "CoreGraphics/LayersAndConsumers/compile_CGComponent"
+    },
+    {
+      "name": "CGComponent.float16Bit",
+      "kind": "case",
+      "declaration": "case float16Bit",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coregraphics/cgcomponent/float16bit",
+      "area": "CoreGraphics/LayersAndConsumers",
+      "compileProbe": "CoreGraphics/LayersAndConsumers/compile_CGComponent"
+    },
+    {
+      "name": "CGComponent.float32Bit",
+      "kind": "case",
+      "declaration": "case float32Bit",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coregraphics/cgcomponent/float32bit",
+      "area": "CoreGraphics/LayersAndConsumers",
+      "compileProbe": "CoreGraphics/LayersAndConsumers/compile_CGComponent"
+    },
+    {
+      "name": "CGComponent.init(rawValue:)",
+      "kind": "init",
+      "declaration": "init?(rawValue: UInt32)",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coregraphics/cgcomponent/init(rawvalue:)",
+      "area": "CoreGraphics/LayersAndConsumers",
+      "compileProbe": "CoreGraphics/LayersAndConsumers/compile_CGComponent"
+    },
+    {
+      "name": "CGComponent.rawValue",
+      "kind": "property",
+      "declaration": "var rawValue: UInt32 { get }",
+      "requirementOf": "RawRepresentable",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swift/rawrepresentable/rawvalue-swift.property",
+      "area": "CoreGraphics/LayersAndConsumers",
+      "compileProbe": "CoreGraphics/LayersAndConsumers/compile_CGComponent"
+    },
+    {
+      "name": "CGComponent.==(_:_:)",
+      "kind": "operator",
+      "declaration": "static func == (lhs: CGComponent, rhs: CGComponent) -> Bool",
+      "requirementOf": "Equatable",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swift/equatable/==(_:_:)",
+      "area": "CoreGraphics/LayersAndConsumers",
+      "compileProbe": "CoreGraphics/LayersAndConsumers/compile_CGComponent"
+    },
+    {
+      "name": "CGComponent.hashValue",
+      "kind": "property",
+      "declaration": "var hashValue: Int { get }",
+      "requirementOf": "Hashable",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swift/hashable/hashvalue",
+      "area": "CoreGraphics/LayersAndConsumers",
+      "compileProbe": "CoreGraphics/LayersAndConsumers/compile_CGComponent"
+    },
+    {
+      "name": "CGComponent.hash(into:)",
+      "kind": "method",
+      "declaration": "func hash(into hasher: inout Hasher)",
+      "requirementOf": "Hashable",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swift/hashable/hash(into:)",
+      "area": "CoreGraphics/LayersAndConsumers",
+      "compileProbe": "CoreGraphics/LayersAndConsumers/compile_CGComponent"
+    },
+    {
+      "name": "CGContentToneMappingInfo",
+      "kind": "enum",
+      "declaration": "enum CGContentToneMappingInfo",
+      "availability": {
+        "iOS": "26.0",
+        "iPadOS": "26.0",
+        "macCatalyst": "26.0",
+        "macOS": "26.0",
+        "tvOS": "26.0",
+        "visionOS": "26.0",
+        "watchOS": "26.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coregraphics/cgcontenttonemappinginfo-swift.enum",
+      "area": "CoreGraphics/LayersAndConsumers",
+      "compileProbe": "CoreGraphics/LayersAndConsumers/compile_CGContentToneMappingInfo",
+      "membersTranscribed": true
+    },
+    {
+      "name": "CGContentToneMappingInfo:Equatable",
+      "kind": "conformance",
+      "declaration": "extension CGContentToneMappingInfo : Equatable",
+      "availability": {
+        "iOS": "26.0",
+        "iPadOS": "26.0",
+        "macCatalyst": "26.0",
+        "macOS": "26.0",
+        "tvOS": "26.0",
+        "visionOS": "26.0",
+        "watchOS": "26.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coregraphics/cgcontenttonemappinginfo-swift.enum",
+      "area": "CoreGraphics/LayersAndConsumers",
+      "compileProbe": "CoreGraphics/LayersAndConsumers/compile_CGContentToneMappingInfo"
+    },
+    {
+      "name": "CGContentToneMappingInfo:Hashable",
+      "kind": "conformance",
+      "declaration": "extension CGContentToneMappingInfo : Hashable",
+      "availability": {
+        "iOS": "26.0",
+        "iPadOS": "26.0",
+        "macCatalyst": "26.0",
+        "macOS": "26.0",
+        "tvOS": "26.0",
+        "visionOS": "26.0",
+        "watchOS": "26.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coregraphics/cgcontenttonemappinginfo-swift.enum",
+      "area": "CoreGraphics/LayersAndConsumers",
+      "compileProbe": "CoreGraphics/LayersAndConsumers/compile_CGContentToneMappingInfo"
+    },
+    {
+      "name": "CGContentToneMappingInfo:Identifiable",
+      "kind": "conformance",
+      "declaration": "extension CGContentToneMappingInfo : Identifiable",
+      "availability": {
+        "iOS": "26.0",
+        "iPadOS": "26.0",
+        "macCatalyst": "26.0",
+        "macOS": "26.0",
+        "tvOS": "26.0",
+        "visionOS": "26.0",
+        "watchOS": "26.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coregraphics/cgcontenttonemappinginfo-swift.enum",
+      "area": "CoreGraphics/LayersAndConsumers",
+      "compileProbe": "CoreGraphics/LayersAndConsumers/compile_CGContentToneMappingInfo_Identifiable"
+    },
+    {
+      "name": "CGContentToneMappingInfo.default(_:)",
+      "kind": "case",
+      "declaration": "case `default`(CGContentToneMappingInfo.DefaultOptions)",
+      "availability": {
+        "iOS": "26.0",
+        "iPadOS": "26.0",
+        "macCatalyst": "26.0",
+        "macOS": "26.0",
+        "tvOS": "26.0",
+        "visionOS": "26.0",
+        "watchOS": "26.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coregraphics/cgcontenttonemappinginfo-swift.enum/default(_:)",
+      "area": "CoreGraphics/LayersAndConsumers",
+      "compileProbe": "CoreGraphics/LayersAndConsumers/compile_CGContentToneMappingInfo"
+    },
+    {
+      "name": "CGContentToneMappingInfo.imageSpecificLumaScaling(_:)",
+      "kind": "case",
+      "declaration": "case imageSpecificLumaScaling(CGContentToneMappingInfo.DefaultOptions)",
+      "availability": {
+        "iOS": "26.0",
+        "iPadOS": "26.0",
+        "macCatalyst": "26.0",
+        "macOS": "26.0",
+        "tvOS": "26.0",
+        "visionOS": "26.0",
+        "watchOS": "26.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coregraphics/cgcontenttonemappinginfo-swift.enum/imagespecificlumascaling(_:)",
+      "area": "CoreGraphics/LayersAndConsumers",
+      "compileProbe": "CoreGraphics/LayersAndConsumers/compile_CGContentToneMappingInfo"
+    },
+    {
+      "name": "CGContentToneMappingInfo.referenceWhiteBased(_:)",
+      "kind": "case",
+      "declaration": "case referenceWhiteBased(CGContentToneMappingInfo.DefaultOptions)",
+      "availability": {
+        "iOS": "26.0",
+        "iPadOS": "26.0",
+        "macCatalyst": "26.0",
+        "macOS": "26.0",
+        "tvOS": "26.0",
+        "visionOS": "26.0",
+        "watchOS": "26.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coregraphics/cgcontenttonemappinginfo-swift.enum/referencewhitebased(_:)",
+      "area": "CoreGraphics/LayersAndConsumers",
+      "compileProbe": "CoreGraphics/LayersAndConsumers/compile_CGContentToneMappingInfo"
+    },
+    {
+      "name": "CGContentToneMappingInfo.ituRecommended(_:)",
+      "kind": "case",
+      "declaration": "case ituRecommended(CGContentToneMappingInfo.ITURecommendedOptions)",
+      "availability": {
+        "iOS": "26.0",
+        "iPadOS": "26.0",
+        "macCatalyst": "26.0",
+        "macOS": "26.0",
+        "tvOS": "26.0",
+        "visionOS": "26.0",
+        "watchOS": "26.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coregraphics/cgcontenttonemappinginfo-swift.enum/iturecommended(_:)",
+      "area": "CoreGraphics/LayersAndConsumers",
+      "compileProbe": "CoreGraphics/LayersAndConsumers/compile_CGContentToneMappingInfo"
+    },
+    {
+      "name": "CGContentToneMappingInfo.exrGamma(_:)",
+      "kind": "case",
+      "declaration": "case exrGamma(CGContentToneMappingInfo.EXRGammaOptions)",
+      "availability": {
+        "iOS": "26.0",
+        "iPadOS": "26.0",
+        "macCatalyst": "26.0",
+        "macOS": "26.0",
+        "tvOS": "26.0",
+        "visionOS": "26.0",
+        "watchOS": "26.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coregraphics/cgcontenttonemappinginfo-swift.enum/exrgamma(_:)",
+      "area": "CoreGraphics/LayersAndConsumers",
+      "compileProbe": "CoreGraphics/LayersAndConsumers/compile_CGContentToneMappingInfo"
+    },
+    {
+      "name": "CGContentToneMappingInfo.none",
+      "kind": "case",
+      "declaration": "case none",
+      "availability": {
+        "iOS": "26.0",
+        "iPadOS": "26.0",
+        "macCatalyst": "26.0",
+        "macOS": "26.0",
+        "tvOS": "26.0",
+        "visionOS": "26.0",
+        "watchOS": "26.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coregraphics/cgcontenttonemappinginfo-swift.enum/none",
+      "area": "CoreGraphics/LayersAndConsumers",
+      "compileProbe": "CoreGraphics/LayersAndConsumers/compile_CGContentToneMappingInfo"
+    },
+    {
+      "name": "CGContentToneMappingInfo.DynamicRange",
+      "kind": "enum",
+      "declaration": "enum DynamicRange",
+      "availability": {
+        "iOS": "26.0",
+        "iPadOS": "26.0",
+        "macCatalyst": "26.0",
+        "macOS": "26.0",
+        "tvOS": "26.0",
+        "visionOS": "26.0",
+        "watchOS": "26.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coregraphics/cgcontenttonemappinginfo-swift.enum/dynamicrange",
+      "area": "CoreGraphics/LayersAndConsumers",
+      "compileProbe": "CoreGraphics/LayersAndConsumers/compile_CGContentToneMappingInfo_DynamicRange",
+      "membersTranscribed": true
+    },
+    {
+      "name": "CGContentToneMappingInfo.DynamicRange:Equatable",
+      "kind": "conformance",
+      "declaration": "extension CGContentToneMappingInfo.DynamicRange : Equatable",
+      "availability": {
+        "iOS": "26.0",
+        "iPadOS": "26.0",
+        "macCatalyst": "26.0",
+        "macOS": "26.0",
+        "tvOS": "26.0",
+        "visionOS": "26.0",
+        "watchOS": "26.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coregraphics/cgcontenttonemappinginfo-swift.enum/dynamicrange",
+      "area": "CoreGraphics/LayersAndConsumers",
+      "compileProbe": "CoreGraphics/LayersAndConsumers/compile_CGContentToneMappingInfo_DynamicRange"
+    },
+    {
+      "name": "CGContentToneMappingInfo.DynamicRange:Hashable",
+      "kind": "conformance",
+      "declaration": "extension CGContentToneMappingInfo.DynamicRange : Hashable",
+      "availability": {
+        "iOS": "26.0",
+        "iPadOS": "26.0",
+        "macCatalyst": "26.0",
+        "macOS": "26.0",
+        "tvOS": "26.0",
+        "visionOS": "26.0",
+        "watchOS": "26.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coregraphics/cgcontenttonemappinginfo-swift.enum/dynamicrange",
+      "area": "CoreGraphics/LayersAndConsumers",
+      "compileProbe": "CoreGraphics/LayersAndConsumers/compile_CGContentToneMappingInfo_DynamicRange"
+    },
+    {
+      "name": "CGContentToneMappingInfo.DynamicRange.standard",
+      "kind": "case",
+      "declaration": "case standard",
+      "availability": {
+        "iOS": "26.0",
+        "iPadOS": "26.0",
+        "macCatalyst": "26.0",
+        "macOS": "26.0",
+        "tvOS": "26.0",
+        "visionOS": "26.0",
+        "watchOS": "26.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coregraphics/cgcontenttonemappinginfo-swift.enum/dynamicrange/standard",
+      "area": "CoreGraphics/LayersAndConsumers",
+      "compileProbe": "CoreGraphics/LayersAndConsumers/compile_CGContentToneMappingInfo_DynamicRange"
+    },
+    {
+      "name": "CGContentToneMappingInfo.DynamicRange.constrained",
+      "kind": "case",
+      "declaration": "case constrained",
+      "availability": {
+        "iOS": "26.0",
+        "iPadOS": "26.0",
+        "macCatalyst": "26.0",
+        "macOS": "26.0",
+        "tvOS": "26.0",
+        "visionOS": "26.0",
+        "watchOS": "26.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coregraphics/cgcontenttonemappinginfo-swift.enum/dynamicrange/constrained",
+      "area": "CoreGraphics/LayersAndConsumers",
+      "compileProbe": "CoreGraphics/LayersAndConsumers/compile_CGContentToneMappingInfo_DynamicRange"
+    },
+    {
+      "name": "CGContentToneMappingInfo.DynamicRange.high",
+      "kind": "case",
+      "declaration": "case high",
+      "availability": {
+        "iOS": "26.0",
+        "iPadOS": "26.0",
+        "macCatalyst": "26.0",
+        "macOS": "26.0",
+        "tvOS": "26.0",
+        "visionOS": "26.0",
+        "watchOS": "26.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coregraphics/cgcontenttonemappinginfo-swift.enum/dynamicrange/high",
+      "area": "CoreGraphics/LayersAndConsumers",
+      "compileProbe": "CoreGraphics/LayersAndConsumers/compile_CGContentToneMappingInfo_DynamicRange"
+    },
+    {
+      "name": "CGContentToneMappingInfo.LightLevel",
+      "kind": "enum",
+      "declaration": "enum LightLevel",
+      "availability": {
+        "iOS": "26.0",
+        "iPadOS": "26.0",
+        "macCatalyst": "26.0",
+        "macOS": "26.0",
+        "tvOS": "26.0",
+        "visionOS": "26.0",
+        "watchOS": "26.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coregraphics/cgcontenttonemappinginfo-swift.enum/lightlevel",
+      "area": "CoreGraphics/LayersAndConsumers",
+      "compileProbe": "CoreGraphics/LayersAndConsumers/compile_CGContentToneMappingInfo_LightLevel",
+      "membersTranscribed": true
+    },
+    {
+      "name": "CGContentToneMappingInfo.LightLevel:Equatable",
+      "kind": "conformance",
+      "declaration": "extension CGContentToneMappingInfo.LightLevel : Equatable",
+      "availability": {
+        "iOS": "26.0",
+        "iPadOS": "26.0",
+        "macCatalyst": "26.0",
+        "macOS": "26.0",
+        "tvOS": "26.0",
+        "visionOS": "26.0",
+        "watchOS": "26.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coregraphics/cgcontenttonemappinginfo-swift.enum/lightlevel",
+      "area": "CoreGraphics/LayersAndConsumers",
+      "compileProbe": "CoreGraphics/LayersAndConsumers/compile_CGContentToneMappingInfo_LightLevel"
+    },
+    {
+      "name": "CGContentToneMappingInfo.LightLevel:Hashable",
+      "kind": "conformance",
+      "declaration": "extension CGContentToneMappingInfo.LightLevel : Hashable",
+      "availability": {
+        "iOS": "26.0",
+        "iPadOS": "26.0",
+        "macCatalyst": "26.0",
+        "macOS": "26.0",
+        "tvOS": "26.0",
+        "visionOS": "26.0",
+        "watchOS": "26.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coregraphics/cgcontenttonemappinginfo-swift.enum/lightlevel",
+      "area": "CoreGraphics/LayersAndConsumers",
+      "compileProbe": "CoreGraphics/LayersAndConsumers/compile_CGContentToneMappingInfo_LightLevel"
+    },
+    {
+      "name": "CGContentToneMappingInfo.LightLevel.relative(_:)",
+      "kind": "case",
+      "declaration": "case relative(Float)",
+      "availability": {
+        "iOS": "26.0",
+        "iPadOS": "26.0",
+        "macCatalyst": "26.0",
+        "macOS": "26.0",
+        "tvOS": "26.0",
+        "visionOS": "26.0",
+        "watchOS": "26.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coregraphics/cgcontenttonemappinginfo-swift.enum/lightlevel/relative(_:)",
+      "area": "CoreGraphics/LayersAndConsumers",
+      "compileProbe": "CoreGraphics/LayersAndConsumers/compile_CGContentToneMappingInfo_LightLevel"
+    },
+    {
+      "name": "CGContentToneMappingInfo.LightLevel.nits(_:)",
+      "kind": "case",
+      "declaration": "case nits(Int)",
+      "availability": {
+        "iOS": "26.0",
+        "iPadOS": "26.0",
+        "macCatalyst": "26.0",
+        "macOS": "26.0",
+        "tvOS": "26.0",
+        "visionOS": "26.0",
+        "watchOS": "26.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coregraphics/cgcontenttonemappinginfo-swift.enum/lightlevel/nits(_:)",
+      "area": "CoreGraphics/LayersAndConsumers",
+      "compileProbe": "CoreGraphics/LayersAndConsumers/compile_CGContentToneMappingInfo_LightLevel"
+    },
+    {
+      "name": "CGContentToneMappingInfo.DefaultOptions",
+      "kind": "struct",
+      "declaration": "struct DefaultOptions",
+      "availability": {
+        "iOS": "26.0",
+        "iPadOS": "26.0",
+        "macCatalyst": "26.0",
+        "macOS": "26.0",
+        "tvOS": "26.0",
+        "visionOS": "26.0",
+        "watchOS": "26.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coregraphics/cgcontenttonemappinginfo-swift.enum/defaultoptions",
+      "area": "CoreGraphics/LayersAndConsumers",
+      "compileProbe": "CoreGraphics/LayersAndConsumers/compile_CGContentToneMappingInfo_DefaultOptions",
+      "membersTranscribed": true
+    },
+    {
+      "name": "CGContentToneMappingInfo.DefaultOptions:Equatable",
+      "kind": "conformance",
+      "declaration": "extension CGContentToneMappingInfo.DefaultOptions : Equatable",
+      "availability": {
+        "iOS": "26.0",
+        "iPadOS": "26.0",
+        "macCatalyst": "26.0",
+        "macOS": "26.0",
+        "tvOS": "26.0",
+        "visionOS": "26.0",
+        "watchOS": "26.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coregraphics/cgcontenttonemappinginfo-swift.enum/defaultoptions",
+      "area": "CoreGraphics/LayersAndConsumers",
+      "compileProbe": "CoreGraphics/LayersAndConsumers/compile_CGContentToneMappingInfo_DefaultOptions"
+    },
+    {
+      "name": "CGContentToneMappingInfo.DefaultOptions:Hashable",
+      "kind": "conformance",
+      "declaration": "extension CGContentToneMappingInfo.DefaultOptions : Hashable",
+      "availability": {
+        "iOS": "26.0",
+        "iPadOS": "26.0",
+        "macCatalyst": "26.0",
+        "macOS": "26.0",
+        "tvOS": "26.0",
+        "visionOS": "26.0",
+        "watchOS": "26.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coregraphics/cgcontenttonemappinginfo-swift.enum/defaultoptions",
+      "area": "CoreGraphics/LayersAndConsumers",
+      "compileProbe": "CoreGraphics/LayersAndConsumers/compile_CGContentToneMappingInfo_DefaultOptions"
+    },
+    {
+      "name": "CGContentToneMappingInfo.DefaultOptions.init()",
+      "kind": "init",
+      "declaration": "init()",
+      "availability": {
+        "iOS": "26.0",
+        "iPadOS": "26.0",
+        "macCatalyst": "26.0",
+        "macOS": "26.0",
+        "tvOS": "26.0",
+        "visionOS": "26.0",
+        "watchOS": "26.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coregraphics/cgcontenttonemappinginfo-swift.enum/defaultoptions/init()",
+      "area": "CoreGraphics/LayersAndConsumers",
+      "compileProbe": "CoreGraphics/LayersAndConsumers/compile_CGContentToneMappingInfo_DefaultOptions"
+    },
+    {
+      "name": "CGContentToneMappingInfo.DefaultOptions.init(contentAverageLightLevel:preferredDynamicRange:)",
+      "kind": "init",
+      "declaration": "init(contentAverageLightLevel: CGContentToneMappingInfo.LightLevel = .relative(0.0), preferredDynamicRange: CGContentToneMappingInfo.DynamicRange = .standard)",
+      "availability": {
+        "iOS": "26.0",
+        "iPadOS": "26.0",
+        "macCatalyst": "26.0",
+        "macOS": "26.0",
+        "tvOS": "26.0",
+        "visionOS": "26.0",
+        "watchOS": "26.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coregraphics/cgcontenttonemappinginfo-swift.enum/defaultoptions/init(contentaveragelightlevel:preferreddynamicrange:)",
+      "area": "CoreGraphics/LayersAndConsumers",
+      "compileProbe": "CoreGraphics/LayersAndConsumers/compile_CGContentToneMappingInfo_DefaultOptions"
+    },
+    {
+      "name": "CGContentToneMappingInfo.DefaultOptions.contentAverageLightLevel",
+      "kind": "property",
+      "declaration": "var contentAverageLightLevel: CGContentToneMappingInfo.LightLevel",
+      "availability": {
+        "iOS": "26.0",
+        "iPadOS": "26.0",
+        "macCatalyst": "26.0",
+        "macOS": "26.0",
+        "tvOS": "26.0",
+        "visionOS": "26.0",
+        "watchOS": "26.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coregraphics/cgcontenttonemappinginfo-swift.enum/defaultoptions/contentaveragelightlevel",
+      "area": "CoreGraphics/LayersAndConsumers",
+      "compileProbe": "CoreGraphics/LayersAndConsumers/compile_CGContentToneMappingInfo_DefaultOptions"
+    },
+    {
+      "name": "CGContentToneMappingInfo.DefaultOptions.preferredDynamicRange",
+      "kind": "property",
+      "declaration": "var preferredDynamicRange: CGContentToneMappingInfo.DynamicRange",
+      "availability": {
+        "iOS": "26.0",
+        "iPadOS": "26.0",
+        "macCatalyst": "26.0",
+        "macOS": "26.0",
+        "tvOS": "26.0",
+        "visionOS": "26.0",
+        "watchOS": "26.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coregraphics/cgcontenttonemappinginfo-swift.enum/defaultoptions/preferreddynamicrange",
+      "area": "CoreGraphics/LayersAndConsumers",
+      "compileProbe": "CoreGraphics/LayersAndConsumers/compile_CGContentToneMappingInfo_DefaultOptions"
+    },
+    {
+      "name": "CGContentToneMappingInfo.EXRGammaOptions",
+      "kind": "struct",
+      "declaration": "struct EXRGammaOptions",
+      "availability": {
+        "iOS": "26.0",
+        "iPadOS": "26.0",
+        "macCatalyst": "26.0",
+        "macOS": "26.0",
+        "tvOS": "26.0",
+        "visionOS": "26.0",
+        "watchOS": "26.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coregraphics/cgcontenttonemappinginfo-swift.enum/exrgammaoptions",
+      "area": "CoreGraphics/LayersAndConsumers",
+      "compileProbe": "CoreGraphics/LayersAndConsumers/compile_CGContentToneMappingInfo_EXRGammaOptions",
+      "membersTranscribed": true
+    },
+    {
+      "name": "CGContentToneMappingInfo.EXRGammaOptions:Equatable",
+      "kind": "conformance",
+      "declaration": "extension CGContentToneMappingInfo.EXRGammaOptions : Equatable",
+      "availability": {
+        "iOS": "26.0",
+        "iPadOS": "26.0",
+        "macCatalyst": "26.0",
+        "macOS": "26.0",
+        "tvOS": "26.0",
+        "visionOS": "26.0",
+        "watchOS": "26.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coregraphics/cgcontenttonemappinginfo-swift.enum/exrgammaoptions",
+      "area": "CoreGraphics/LayersAndConsumers",
+      "compileProbe": "CoreGraphics/LayersAndConsumers/compile_CGContentToneMappingInfo_EXRGammaOptions"
+    },
+    {
+      "name": "CGContentToneMappingInfo.EXRGammaOptions:Hashable",
+      "kind": "conformance",
+      "declaration": "extension CGContentToneMappingInfo.EXRGammaOptions : Hashable",
+      "availability": {
+        "iOS": "26.0",
+        "iPadOS": "26.0",
+        "macCatalyst": "26.0",
+        "macOS": "26.0",
+        "tvOS": "26.0",
+        "visionOS": "26.0",
+        "watchOS": "26.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coregraphics/cgcontenttonemappinginfo-swift.enum/exrgammaoptions",
+      "area": "CoreGraphics/LayersAndConsumers",
+      "compileProbe": "CoreGraphics/LayersAndConsumers/compile_CGContentToneMappingInfo_EXRGammaOptions"
+    },
+    {
+      "name": "CGContentToneMappingInfo.EXRGammaOptions.init()",
+      "kind": "init",
+      "declaration": "init()",
+      "availability": {
+        "iOS": "26.0",
+        "iPadOS": "26.0",
+        "macCatalyst": "26.0",
+        "macOS": "26.0",
+        "tvOS": "26.0",
+        "visionOS": "26.0",
+        "watchOS": "26.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coregraphics/cgcontenttonemappinginfo-swift.enum/exrgammaoptions/init()",
+      "area": "CoreGraphics/LayersAndConsumers",
+      "compileProbe": "CoreGraphics/LayersAndConsumers/compile_CGContentToneMappingInfo_EXRGammaOptions"
+    },
+    {
+      "name": "CGContentToneMappingInfo.EXRGammaOptions.init(defog:exposure:kneeHigh:kneeLow:)",
+      "kind": "init",
+      "declaration": "init(defog: Float = 0.0, exposure: Float = 0.0, kneeHigh: Float = 5.0, kneeLow: Float = 0.0)",
+      "availability": {
+        "iOS": "26.0",
+        "iPadOS": "26.0",
+        "macCatalyst": "26.0",
+        "macOS": "26.0",
+        "tvOS": "26.0",
+        "visionOS": "26.0",
+        "watchOS": "26.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coregraphics/cgcontenttonemappinginfo-swift.enum/exrgammaoptions/init(defog:exposure:kneehigh:kneelow:)",
+      "area": "CoreGraphics/LayersAndConsumers",
+      "compileProbe": "CoreGraphics/LayersAndConsumers/compile_CGContentToneMappingInfo_EXRGammaOptions"
+    },
+    {
+      "name": "CGContentToneMappingInfo.EXRGammaOptions.defog",
+      "kind": "property",
+      "declaration": "var defog: Float",
+      "availability": {
+        "iOS": "26.0",
+        "iPadOS": "26.0",
+        "macCatalyst": "26.0",
+        "macOS": "26.0",
+        "tvOS": "26.0",
+        "visionOS": "26.0",
+        "watchOS": "26.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coregraphics/cgcontenttonemappinginfo-swift.enum/exrgammaoptions/defog",
+      "area": "CoreGraphics/LayersAndConsumers",
+      "compileProbe": "CoreGraphics/LayersAndConsumers/compile_CGContentToneMappingInfo_EXRGammaOptions"
+    },
+    {
+      "name": "CGContentToneMappingInfo.EXRGammaOptions.exposure",
+      "kind": "property",
+      "declaration": "var exposure: Float",
+      "availability": {
+        "iOS": "26.0",
+        "iPadOS": "26.0",
+        "macCatalyst": "26.0",
+        "macOS": "26.0",
+        "tvOS": "26.0",
+        "visionOS": "26.0",
+        "watchOS": "26.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coregraphics/cgcontenttonemappinginfo-swift.enum/exrgammaoptions/exposure",
+      "area": "CoreGraphics/LayersAndConsumers",
+      "compileProbe": "CoreGraphics/LayersAndConsumers/compile_CGContentToneMappingInfo_EXRGammaOptions"
+    },
+    {
+      "name": "CGContentToneMappingInfo.EXRGammaOptions.kneeHigh",
+      "kind": "property",
+      "declaration": "var kneeHigh: Float",
+      "availability": {
+        "iOS": "26.0",
+        "iPadOS": "26.0",
+        "macCatalyst": "26.0",
+        "macOS": "26.0",
+        "tvOS": "26.0",
+        "visionOS": "26.0",
+        "watchOS": "26.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coregraphics/cgcontenttonemappinginfo-swift.enum/exrgammaoptions/kneehigh",
+      "area": "CoreGraphics/LayersAndConsumers",
+      "compileProbe": "CoreGraphics/LayersAndConsumers/compile_CGContentToneMappingInfo_EXRGammaOptions"
+    },
+    {
+      "name": "CGContentToneMappingInfo.EXRGammaOptions.kneeLow",
+      "kind": "property",
+      "declaration": "var kneeLow: Float",
+      "availability": {
+        "iOS": "26.0",
+        "iPadOS": "26.0",
+        "macCatalyst": "26.0",
+        "macOS": "26.0",
+        "tvOS": "26.0",
+        "visionOS": "26.0",
+        "watchOS": "26.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coregraphics/cgcontenttonemappinginfo-swift.enum/exrgammaoptions/kneelow",
+      "area": "CoreGraphics/LayersAndConsumers",
+      "compileProbe": "CoreGraphics/LayersAndConsumers/compile_CGContentToneMappingInfo_EXRGammaOptions"
+    },
+    {
+      "name": "CGContentToneMappingInfo.ITURecommendedOptions",
+      "kind": "struct",
+      "declaration": "struct ITURecommendedOptions",
+      "availability": {
+        "iOS": "26.0",
+        "iPadOS": "26.0",
+        "macCatalyst": "26.0",
+        "macOS": "26.0",
+        "tvOS": "26.0",
+        "visionOS": "26.0",
+        "watchOS": "26.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coregraphics/cgcontenttonemappinginfo-swift.enum/iturecommendedoptions",
+      "area": "CoreGraphics/LayersAndConsumers",
+      "compileProbe": "CoreGraphics/LayersAndConsumers/compile_CGContentToneMappingInfo_ITURecommendedOptions",
+      "membersTranscribed": true
+    },
+    {
+      "name": "CGContentToneMappingInfo.ITURecommendedOptions:Equatable",
+      "kind": "conformance",
+      "declaration": "extension CGContentToneMappingInfo.ITURecommendedOptions : Equatable",
+      "availability": {
+        "iOS": "26.0",
+        "iPadOS": "26.0",
+        "macCatalyst": "26.0",
+        "macOS": "26.0",
+        "tvOS": "26.0",
+        "visionOS": "26.0",
+        "watchOS": "26.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coregraphics/cgcontenttonemappinginfo-swift.enum/iturecommendedoptions",
+      "area": "CoreGraphics/LayersAndConsumers",
+      "compileProbe": "CoreGraphics/LayersAndConsumers/compile_CGContentToneMappingInfo_ITURecommendedOptions"
+    },
+    {
+      "name": "CGContentToneMappingInfo.ITURecommendedOptions:Hashable",
+      "kind": "conformance",
+      "declaration": "extension CGContentToneMappingInfo.ITURecommendedOptions : Hashable",
+      "availability": {
+        "iOS": "26.0",
+        "iPadOS": "26.0",
+        "macCatalyst": "26.0",
+        "macOS": "26.0",
+        "tvOS": "26.0",
+        "visionOS": "26.0",
+        "watchOS": "26.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coregraphics/cgcontenttonemappinginfo-swift.enum/iturecommendedoptions",
+      "area": "CoreGraphics/LayersAndConsumers",
+      "compileProbe": "CoreGraphics/LayersAndConsumers/compile_CGContentToneMappingInfo_ITURecommendedOptions"
+    },
+    {
+      "name": "CGContentToneMappingInfo.ITURecommendedOptions.init()",
+      "kind": "init",
+      "declaration": "init()",
+      "availability": {
+        "iOS": "26.0",
+        "iPadOS": "26.0",
+        "macCatalyst": "26.0",
+        "macOS": "26.0",
+        "tvOS": "26.0",
+        "visionOS": "26.0",
+        "watchOS": "26.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coregraphics/cgcontenttonemappinginfo-swift.enum/iturecommendedoptions/init()",
+      "area": "CoreGraphics/LayersAndConsumers",
+      "compileProbe": "CoreGraphics/LayersAndConsumers/compile_CGContentToneMappingInfo_ITURecommendedOptions"
+    },
+    {
+      "name": "CGContentToneMappingInfo.ITURecommendedOptions.init(skipBoostToHDR:use100nitsHLGOOTF:useBT1886ForCoreVideoGamma:useLegacyHDREcosystem:)",
+      "kind": "init",
+      "declaration": "init(skipBoostToHDR: Bool = true, use100nitsHLGOOTF: Bool = true, useBT1886ForCoreVideoGamma: Bool = true, useLegacyHDREcosystem: Bool = true)",
+      "availability": {
+        "iOS": "26.0",
+        "iPadOS": "26.0",
+        "macCatalyst": "26.0",
+        "macOS": "26.0",
+        "tvOS": "26.0",
+        "visionOS": "26.0",
+        "watchOS": "26.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coregraphics/cgcontenttonemappinginfo-swift.enum/iturecommendedoptions/init(skipboosttohdr:use100nitshlgootf:usebt1886forcorevideogamma:uselegacyhdrecosystem:)",
+      "area": "CoreGraphics/LayersAndConsumers",
+      "compileProbe": "CoreGraphics/LayersAndConsumers/compile_CGContentToneMappingInfo_ITURecommendedOptions"
+    },
+    {
+      "name": "CGContentToneMappingInfo.ITURecommendedOptions.skipBoostToHDR",
+      "kind": "property",
+      "declaration": "var skipBoostToHDR: Bool",
+      "availability": {
+        "iOS": "26.0",
+        "iPadOS": "26.0",
+        "macCatalyst": "26.0",
+        "macOS": "26.0",
+        "tvOS": "26.0",
+        "visionOS": "26.0",
+        "watchOS": "26.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coregraphics/cgcontenttonemappinginfo-swift.enum/iturecommendedoptions/skipboosttohdr",
+      "area": "CoreGraphics/LayersAndConsumers",
+      "compileProbe": "CoreGraphics/LayersAndConsumers/compile_CGContentToneMappingInfo_ITURecommendedOptions"
+    },
+    {
+      "name": "CGContentToneMappingInfo.ITURecommendedOptions.use100nitsHLGOOTF",
+      "kind": "property",
+      "declaration": "var use100nitsHLGOOTF: Bool",
+      "availability": {
+        "iOS": "26.0",
+        "iPadOS": "26.0",
+        "macCatalyst": "26.0",
+        "macOS": "26.0",
+        "tvOS": "26.0",
+        "visionOS": "26.0",
+        "watchOS": "26.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coregraphics/cgcontenttonemappinginfo-swift.enum/iturecommendedoptions/use100nitshlgootf",
+      "area": "CoreGraphics/LayersAndConsumers",
+      "compileProbe": "CoreGraphics/LayersAndConsumers/compile_CGContentToneMappingInfo_ITURecommendedOptions"
+    },
+    {
+      "name": "CGContentToneMappingInfo.ITURecommendedOptions.useBT1886ForCoreVideoGamma",
+      "kind": "property",
+      "declaration": "var useBT1886ForCoreVideoGamma: Bool",
+      "availability": {
+        "iOS": "26.0",
+        "iPadOS": "26.0",
+        "macCatalyst": "26.0",
+        "macOS": "26.0",
+        "tvOS": "26.0",
+        "visionOS": "26.0",
+        "watchOS": "26.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coregraphics/cgcontenttonemappinginfo-swift.enum/iturecommendedoptions/usebt1886forcorevideogamma",
+      "area": "CoreGraphics/LayersAndConsumers",
+      "compileProbe": "CoreGraphics/LayersAndConsumers/compile_CGContentToneMappingInfo_ITURecommendedOptions"
+    },
+    {
+      "name": "CGContentToneMappingInfo.ITURecommendedOptions.useLegacyHDREcosystem",
+      "kind": "property",
+      "declaration": "var useLegacyHDREcosystem: Bool",
+      "availability": {
+        "iOS": "26.0",
+        "iPadOS": "26.0",
+        "macCatalyst": "26.0",
+        "macOS": "26.0",
+        "tvOS": "26.0",
+        "visionOS": "26.0",
+        "watchOS": "26.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coregraphics/cgcontenttonemappinginfo-swift.enum/iturecommendedoptions/uselegacyhdrecosystem",
+      "area": "CoreGraphics/LayersAndConsumers",
+      "compileProbe": "CoreGraphics/LayersAndConsumers/compile_CGContentToneMappingInfo_ITURecommendedOptions"
     }
   ]
 }

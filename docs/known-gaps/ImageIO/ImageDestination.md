@@ -16,9 +16,6 @@
 - 2026-12-19 (spec) Out of the item's goal, PNG and JPEG:
   `CGImageDestinationAddAuxiliaryDataInfo(_:_:_:)` (depth and matte data) and
   `kCGImageDestinationPreserveGainMap` (gain maps of HEIF).
-- 2026-12-19 (spec) `CGImageDestinationCreateWithDataConsumer(_:_:_:_:)` needs `CGDataConsumer`
-  (https://developer.apple.com/documentation/coregraphics/cgdataconsumer), a type of CoreGraphics
-  without entries. Creation from mutable data and from a URL covers the same output.
 - 2026-12-19 (spec) The functions on `CFMutableData`
   (https://developer.apple.com/documentation/corefoundation/cfmutabledata) have no entries. A value
   is made by casting an `NSMutableData`.
