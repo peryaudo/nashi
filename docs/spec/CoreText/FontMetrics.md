@@ -112,7 +112,8 @@ Metrics and sizes
 - U4. Extreme sizes, for every metric above, the metrics of LineMeasure, one advance and one glyph rectangle:
   at 0.001, 0.5, 17.3, 1000 and 1000000, exactly proportional to the size, or rounded, clamped or replaced. Also the
   size read back. A negative size (-12) given to `CTFontCreateWithName` and to the copy: the size read back and the
-  ascent; this may end the process, so it goes in a probe of its own.
+  ascent; this may end the process, so it goes in a probe of its own. Also -20 by name, which tells a replaced size from
+  the absolute value.
 
 Names
 - U5. The string of each of the eighteen name keys. No rule generates them, so the domain is recorded whole.
@@ -126,8 +127,10 @@ Glyph lookup
 - U8. Glyph numbers and result for "A V g é": those of the file's `cmap`, result true.
 - U9. A character the font lacks (U+3042 in Liberation) between two it has: glyph 0 for it, the others still
   written, result false; no other font consulted.
-- U10. U+0009, U+000A, U+200B and U+00AD: the glyph of the file, 0, or another; the result.
-- U11. A surrogate pair for a character neither face has (U+1F600): the two glyph slots and the result. The
+- U10. U+0009, U+000A, U+200B and U+00AD, and the controls U+0000, U+000B, U+000C, U+000D, U+001F, U+007F and
+  U+0085: the glyph of the file, 0, or another; the result.
+- U11. A surrogate pair for a character neither face has (U+1F600), and one for a character BIZ maps (U+2000B): the
+  two glyph slots and the result. The
   decomposed `e` + U+0301: two glyphs, or composed. A lone surrogate.
 - U12. Count 0: the result, and that the buffer is untouched.
 
@@ -135,7 +138,8 @@ Advances
 - U13. E3, against rounding or kerning, for `A`, `V`, space, U+00E9 and glyph 0; the returned sum for several
   glyphs; the same sum with a nil array; count 0.
 - U14. Orientation: `default` against `horizontal`; with `vertical`, the returned sum and which field of the size
-  holds the advance, for BIZ (which has vertical metrics) and Liberation (which has none).
+  holds the advance, for BIZ (which has vertical metrics) and Liberation (which has none, also for the empty glyph
+  of U+00A0). Raw values 3 and `UInt32.max`: the advance and rectangle, or the end of the process.
 
 Bounding rectangles
 - U15. E4, against rounding outward or padding, for the glyphs of the table above.
@@ -143,9 +147,10 @@ Bounding rectangles
   part in the overall rectangle with `A`.
 - U17. The overall rectangle of `A`, `g`: the union of the rectangles each at the origin, or of the glyphs laid out
   by their advances. The same with a nil array. Count 0: null or zero rectangle.
-- U18. With `vertical` orientation: the rectangles of `A` and `g`, BIZ and Liberation.
+- U18. With `vertical` orientation: the rectangles of `A` and `g`, BIZ and Liberation, and of Liberation's empty
+  glyph of U+00A0.
 - U19. A glyph number beyond the font (the glyph count, 65535), for advances and rectangles: the values, the null
-  rectangle, or the end of the process; a probe of its own.
+  rectangle, or the end of the process; a probe of its own. The same with `vertical` for 2620 and 65535.
 
 The copy
 - U20. Copy of a Liberation font of size 16 with size 0, 16, 32 and 12.5 and nil matrix and attributes: size read

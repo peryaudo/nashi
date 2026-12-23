@@ -59,5 +59,6 @@ func probe_CoreText_FontMetrics_vertical_rects_liberation(_ r: Recorder) {
         rects(font, [36], "upperA", .vertical)
         rects(font, [74], "lowerG", .vertical)
         rects(font, [36, 74], "both", .vertical)
+        rects(font, [98], "noBreakSpace", .vertical)
     }
 }

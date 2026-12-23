@@ -56,5 +56,6 @@ func probe_CoreText_FontMetrics_vertical_advances_liberation(_ r: Recorder) {
     if let font = face("LiberationSans", 16) {
         advances(font, [36, 74], "several", .vertical)
         advances(font, [3], "space", .vertical)
+        advances(font, [98], "noBreakSpace", .vertical)
     }
 }

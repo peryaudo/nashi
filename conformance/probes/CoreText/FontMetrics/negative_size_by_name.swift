@@ -51,4 +51,8 @@ func probe_CoreText_FontMetrics_negative_size_by_name(_ r: Recorder) {
         r.record("size", CTFontGetSize(font))
         r.record("ascent", CTFontGetAscent(font))
     }
+    if let font = face("LiberationSans", -20) {
+        r.record("twenty.size", CTFontGetSize(font))
+        r.record("twenty.ascent", CTFontGetAscent(font))
+    }
 }

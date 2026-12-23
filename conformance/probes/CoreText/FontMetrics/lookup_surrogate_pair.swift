@@ -58,5 +58,6 @@ func probe_CoreText_FontMetrics_lookup_surrogate_pair(_ r: Recorder) {
     }
     if let japanese = face("BIZUDGothic-Regular", 20) {
         lookup(japanese, Array("\u{1F600}".utf16), "japanese")
+        lookup(japanese, Array("\u{2000B}".utf16), "japaneseMapped")
     }
 }
