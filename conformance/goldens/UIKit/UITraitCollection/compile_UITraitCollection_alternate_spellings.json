@@ -1,0 +1,13 @@
+{
+  "probe": "UIKit/UITraitCollection/compile_UITraitCollection_alternate_spellings",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "784a1196f3c0ce3e6810b88ee666ab7434b3804a5e9ba57b40404e6f282eef60"
+}
