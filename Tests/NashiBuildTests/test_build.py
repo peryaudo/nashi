@@ -16,6 +16,8 @@ import unittest
 
 HERE = Path(__file__).resolve().parent
 REPOSITORY = HERE.parent.parent
+# Ends only what hangs: on a fully loaded machine a test program has outrun limits of 30 and 120 seconds.
+HANG_LIMIT = 300
 MANIFEST = """// swift-tools-version: 6.0
 // SPDX-License-Identifier: Apache-2.0
 import PackageDescription
@@ -43,14 +45,14 @@ class BuildTests(unittest.TestCase):
                 [flags["swiftc"], "-target", flags["triple"], "-swift-version", "6",
                  "-parse-as-library", *flags["swiftc_flags"], str(HERE / "SwiftDataDiskApp.swift"),
                  *flags["link_flags"], "-o", str(executable)],
-                capture_output=True, text=True, timeout=120)
+                capture_output=True, text=True, timeout=HANG_LIMIT)
             self.assertEqual(compiled.returncode, 0, compiled.stderr)
 
             def run(mode, directory, succeeds=True):
                 directory.mkdir(exist_ok=True)
                 result = subprocess.run([executable, mode], cwd=scratch,
                                         env=dict(os.environ, NASHI_DATA_CONTAINER=str(directory)),
-                                        capture_output=True, text=True, timeout=10)
+                                        capture_output=True, text=True, timeout=HANG_LIMIT)
                 if succeeds:
                     self.assertEqual(result.returncode, 0, result.stderr)
                 else:
@@ -106,12 +108,12 @@ class BuildTests(unittest.TestCase):
                 [flags["swiftc"], "-target", flags["triple"], "-swift-version", "6",
                  *flags["swiftc_flags"], str(HERE / "NetworkFixtureApp.swift"),
                  *flags["link_flags"], "-o", str(executable)],
-                capture_output=True, text=True, timeout=120)
+                capture_output=True, text=True, timeout=HANG_LIMIT)
             self.assertEqual(compiled.returncode, 0, compiled.stderr)
 
             def command(*args, status=0):
                 result = subprocess.run([REPOSITORY / "nashi", *args], cwd=scratch,
-                                        capture_output=True, text=True, timeout=10)
+                                        capture_output=True, text=True, timeout=HANG_LIMIT)
                 self.assertEqual(result.returncode, status, result.stderr)
                 return result
 
@@ -181,14 +183,14 @@ class BuildTests(unittest.TestCase):
                 [flags["swiftc"], "-target", flags["triple"], "-swift-version", "6",
                  *flags["swiftc_flags"], str(HERE / "CoreTextMeasure.swift"),
                  *flags["link_flags"], "-o", str(executable)],
-                capture_output=True, text=True, timeout=120)
+                capture_output=True, text=True, timeout=HANG_LIMIT)
             self.assertEqual(compiled.returncode, 0, compiled.stderr)
             command = [executable, REPOSITORY / "conformance/fonts/LiberationSans-Regular.ttf",
                        REPOSITORY / "conformance/fonts/BIZUDGothic-Regular.ttf"]
             environment = dict(os.environ,
                                NASHI_SYSTEM_FONT_REGULAR=str(REPOSITORY / "conformance/fonts/LiberationSans-Regular.ttf"),
                                NASHI_SYSTEM_FONT_BOLD=str(REPOSITORY / "conformance/fonts/LiberationSans-Bold.ttf"))
-            result = subprocess.run(command, env=environment, capture_output=True, text=True, timeout=10)
+            result = subprocess.run(command, env=environment, capture_output=True, text=True, timeout=HANG_LIMIT)
             self.assertEqual(result.returncode, 0, result.stderr)
             self.assertEqual(result.stdout, "")
             self.assertEqual(result.stderr, "")
@@ -199,7 +201,7 @@ class BuildTests(unittest.TestCase):
                     settings = {key: value for key, value in environment.items()
                                 if not key.startswith("NASHI_SYSTEM_FONT_") or key == variable}
                     accepted = subprocess.run([*command, mode], cwd=scratch, env=settings,
-                                              capture_output=True, text=True, timeout=10)
+                                              capture_output=True, text=True, timeout=HANG_LIMIT)
                     self.assertEqual(accepted.returncode, 0, accepted.stderr)
                 for value, diagnostic in ((None, "is absent"), ("", "is empty"),
                                           ("relative.ttf", "is not an absolute path"),
@@ -212,7 +214,7 @@ class BuildTests(unittest.TestCase):
                         else:
                             settings[variable] = value
                         rejected = subprocess.run([*command, mode], cwd=scratch, env=settings,
-                                                  capture_output=True, text=True, timeout=10)
+                                                  capture_output=True, text=True, timeout=HANG_LIMIT)
                         self.assertNotEqual(rejected.returncode, 0)
                         self.assertIn(f"{variable} {diagnostic}", rejected.stderr)
             for mode, member in (("missingFont", "CTLineCreateWithAttributedString(_:)"),
@@ -227,7 +229,7 @@ class BuildTests(unittest.TestCase):
                                  ("ellipse", "CTFramesetterCreateFrame(_:_:_:_:)")):
                 with self.subTest(mode=mode):
                     rejected = subprocess.run([*command, mode], cwd=scratch, env=environment,
-                                              capture_output=True, text=True, timeout=10)
+                                              capture_output=True, text=True, timeout=HANG_LIMIT)
                     self.assertNotEqual(rejected.returncode, 0)
                     self.assertIn(f"nashi: unimplemented API reached: {member} (declared at ", rejected.stderr)
 
@@ -239,7 +241,7 @@ class BuildTests(unittest.TestCase):
             environment = {key: value for key, value in os.environ.items()
                            if not key.startswith("NASHI_SYSTEM_FONT_")}
             built = subprocess.run([REPOSITORY / "nashi", "build", package, "--json"],
-                                   env=environment, capture_output=True, text=True, timeout=120)
+                                   env=environment, capture_output=True, text=True, timeout=HANG_LIMIT)
             self.assertEqual(built.returncode, 0, built.stderr)
             paths = json.loads(built.stdout)
             fonts = REPOSITORY / "ThirdParty/liberation-fonts"
@@ -260,12 +262,12 @@ class BuildTests(unittest.TestCase):
                         if setting is not None:
                             settings[variable] = setting
                         result = subprocess.run([paths["executable"], style, expected], cwd=scratch,
-                                                env=settings, capture_output=True, text=True, timeout=10)
+                                                env=settings, capture_output=True, text=True, timeout=HANG_LIMIT)
                         self.assertEqual(result.returncode, 0, result.stderr)
                         self.assertEqual(result.stdout, "font verified\n")
                 launched = subprocess.run([REPOSITORY / "nashi", "run", package, "--wait", "--arg", style,
                                            "--arg", fonts / f"LiberationSans-{style}.ttf"], cwd=scratch,
-                                          env=environment, capture_output=True, text=True, timeout=10)
+                                          env=environment, capture_output=True, text=True, timeout=HANG_LIMIT)
                 self.assertEqual(launched.returncode, 0, launched.stderr)
                 log = Path(scratch) / ".nashi/sessions" / launched.stdout.strip() / "output.log"
                 self.assertEqual(log.read_text(), "font verified\n")
@@ -275,7 +277,7 @@ class BuildTests(unittest.TestCase):
                     with self.subTest(style=style, value=value):
                         settings = dict(environment, **{variable: value})
                         result = subprocess.run([paths["executable"], style, override], cwd=scratch,
-                                                env=settings, capture_output=True, text=True, timeout=10)
+                                                env=settings, capture_output=True, text=True, timeout=HANG_LIMIT)
                         self.assertNotEqual(result.returncode, 0)
                         self.assertIn(f"{variable} {diagnostic}", result.stderr)
 
@@ -289,12 +291,12 @@ class BuildTests(unittest.TestCase):
                 [flags["swiftc"], "-target", flags["triple"], "-swift-version", "6",
                  *flags["swiftc_flags"], str(HERE / "SessionProvider.swift"),
                  *flags["link_flags"], "-o", str(executable)],
-                capture_output=True, text=True, timeout=120)
+                capture_output=True, text=True, timeout=HANG_LIMIT)
             self.assertEqual(compiled.returncode, 0, compiled.stderr)
 
             def command(*args, status=0):
                 result = subprocess.run([REPOSITORY / "nashi", *args], cwd=scratch,
-                                        capture_output=True, text=True, timeout=10)
+                                        capture_output=True, text=True, timeout=HANG_LIMIT)
                 self.assertEqual(result.returncode, status, result.stderr)
                 return result
 
@@ -313,7 +315,7 @@ class BuildTests(unittest.TestCase):
                 image = scratch / "capture.png"
                 self.assertEqual(command("screenshot", "-o", image).stdout, str(image) + "\n")
                 verified = subprocess.run([executable, "verify", image], capture_output=True,
-                                          text=True, timeout=10)
+                                          text=True, timeout=HANG_LIMIT)
                 self.assertEqual(verified.returncode, 0, verified.stderr)
 
                 launch("--arg", "empty")
@@ -431,12 +433,12 @@ UIApplicationMain(CommandLine.argc, CommandLine.unsafeArgv, nil, NSStringFromCla
                 [flags["swiftc"], "-target", flags["triple"], "-swift-version", "6",
                  *flags["swiftc_flags"], str(HERE / "SessionProvider.swift"),
                  *flags["link_flags"], "-o", str(verifier)],
-                capture_output=True, text=True, timeout=120)
+                capture_output=True, text=True, timeout=HANG_LIMIT)
             self.assertEqual(compiled.returncode, 0, compiled.stderr)
 
             def command(*arguments):
                 result = subprocess.run([REPOSITORY / "nashi", *arguments, "--json"], cwd=package,
-                                        capture_output=True, text=True, timeout=120)
+                                        capture_output=True, text=True, timeout=HANG_LIMIT)
                 self.assertEqual(result.returncode, 0, result.stderr)
                 return json.loads(result.stdout)
 
@@ -447,7 +449,7 @@ UIApplicationMain(CommandLine.argc, CommandLine.unsafeArgv, nil, NSStringFromCla
                 image = Path(scratch) / "window.png"
                 self.assertEqual(command("screenshot", "-o", image)["path"], str(image))
                 verified = subprocess.run([verifier, "verify-window", image], capture_output=True,
-                                          text=True, timeout=10)
+                                          text=True, timeout=HANG_LIMIT)
                 self.assertEqual(verified.returncode, 0, verified.stderr)
             finally:
                 os.kill(pid, signal.SIGTERM)
@@ -490,7 +492,7 @@ UIApplicationMain(CommandLine.argc, CommandLine.unsafeArgv, nil, NSStringFromCla
 
             def command(*arguments, status=0):
                 result = subprocess.run([REPOSITORY / "nashi", *arguments, "--json"], cwd=package,
-                                        capture_output=True, text=True, timeout=120)
+                                        capture_output=True, text=True, timeout=HANG_LIMIT)
                 self.assertEqual(result.returncode, status, result.stderr)
                 if status:
                     self.assertEqual(result.stdout, "")
@@ -619,7 +621,7 @@ UIApplicationMain(CommandLine.argc, CommandLine.unsafeArgv, nil, NSStringFromCla
 """)
             def command(*arguments, status=0):
                 result = subprocess.run([REPOSITORY / "nashi", *arguments, "--json"], cwd=package,
-                                        capture_output=True, text=True, timeout=120)
+                                        capture_output=True, text=True, timeout=HANG_LIMIT)
                 self.assertEqual(result.returncode, status, result.stderr)
                 return json.loads(result.stdout) if status == 0 else None
 
@@ -732,7 +734,7 @@ UIApplicationMain(CommandLine.argc, CommandLine.unsafeArgv, nil, NSStringFromCla
 
             def command(*arguments):
                 result = subprocess.run([REPOSITORY / "nashi", *arguments, "--json"], cwd=package,
-                                        capture_output=True, text=True, timeout=120)
+                                        capture_output=True, text=True, timeout=HANG_LIMIT)
                 self.assertEqual(result.returncode, 0, result.stderr)
                 return json.loads(result.stdout)
 
@@ -839,7 +841,7 @@ UIApplicationMain(CommandLine.argc, CommandLine.unsafeArgv, nil, NSStringFromCla
 
             def command(*arguments):
                 result = subprocess.run([REPOSITORY / "nashi", *arguments, "--json"], cwd=package,
-                                        capture_output=True, text=True, timeout=120)
+                                        capture_output=True, text=True, timeout=HANG_LIMIT)
                 self.assertEqual(result.returncode, 0, result.stderr)
                 return json.loads(result.stdout)
 
@@ -1012,7 +1014,7 @@ UIApplicationMain(CommandLine.argc, CommandLine.unsafeArgv, nil, NSStringFromCla
 
             def command(*arguments):
                 result = subprocess.run([REPOSITORY / "nashi", *arguments, "--json"], cwd=package,
-                                        capture_output=True, text=True, timeout=120)
+                                        capture_output=True, text=True, timeout=HANG_LIMIT)
                 self.assertEqual(result.returncode, 0, result.stderr)
                 return json.loads(result.stdout)
 
@@ -1080,7 +1082,7 @@ UIApplicationMain(CommandLine.argc, CommandLine.unsafeArgv, nil, NSStringFromCla
 
             def command(*arguments):
                 result = subprocess.run([REPOSITORY / "nashi", *arguments, "--json"], cwd=package,
-                                        capture_output=True, text=True, timeout=120)
+                                        capture_output=True, text=True, timeout=HANG_LIMIT)
                 self.assertEqual(result.returncode, 0, result.stderr)
                 return result.stdout
 
@@ -1171,7 +1173,7 @@ _ = UIApplicationMain(CommandLine.argc, CommandLine.unsafeArgv, nil, NSStringFro
 
             def command(*args):
                 result = subprocess.run([REPOSITORY / "nashi", *args, "--json"], cwd=package,
-                                        capture_output=True, text=True, timeout=120)
+                                        capture_output=True, text=True, timeout=HANG_LIMIT)
                 self.assertEqual(result.returncode, 0, result.stderr)
                 return result.stdout
 
@@ -1263,7 +1265,7 @@ _ = UIApplicationMain(CommandLine.argc, CommandLine.unsafeArgv, nil, NSStringFro
 
             def command(*args):
                 result = subprocess.run([REPOSITORY / "nashi", *args, "--json"], cwd=package,
-                                        capture_output=True, text=True, timeout=120)
+                                        capture_output=True, text=True, timeout=HANG_LIMIT)
                 self.assertEqual(result.returncode, 0, result.stderr)
                 return result.stdout
 
@@ -1348,7 +1350,7 @@ _ = UIApplicationMain(CommandLine.argc, CommandLine.unsafeArgv, nil, NSStringFro
 
             def command(*args):
                 result = subprocess.run([REPOSITORY / "nashi", *args, "--json"], cwd=package,
-                                        capture_output=True, text=True, timeout=120)
+                                        capture_output=True, text=True, timeout=HANG_LIMIT)
                 self.assertEqual(result.returncode, 0, result.stderr)
                 return result.stdout
 
@@ -1419,7 +1421,7 @@ _ = UIApplicationMain(CommandLine.argc, CommandLine.unsafeArgv, nil, NSStringFro
 
             def command(*args):
                 result = subprocess.run([REPOSITORY / "nashi", *args, "--json"], cwd=package,
-                                        capture_output=True, text=True, timeout=120)
+                                        capture_output=True, text=True, timeout=HANG_LIMIT)
                 self.assertEqual(result.returncode, 0, result.stderr)
                 return json.loads(result.stdout)
 
@@ -1487,7 +1489,7 @@ _ = UIApplicationMain(CommandLine.argc, CommandLine.unsafeArgv, nil, NSStringFro
 
             def command(*args, status=0):
                 result = subprocess.run([REPOSITORY / "nashi", *args], cwd=package,
-                                        capture_output=True, text=True, timeout=120)
+                                        capture_output=True, text=True, timeout=HANG_LIMIT)
                 self.assertEqual(result.returncode, status, result.stderr)
                 return result
 
@@ -1642,7 +1644,7 @@ _ = UIApplicationMain(CommandLine.argc, CommandLine.unsafeArgv, nil, NSStringFro
 
             def command(*args):
                 result = subprocess.run([REPOSITORY / "nashi", *args], cwd=app, env=environment,
-                                        capture_output=True, text=True, timeout=180)
+                                        capture_output=True, text=True, timeout=HANG_LIMIT)
                 self.assertEqual(result.returncode, 0, result.stderr)
                 return result.stdout
 
@@ -1679,7 +1681,7 @@ _ = UIApplicationMain(CommandLine.argc, CommandLine.unsafeArgv, nil, NSStringFro
 
             def command(*args):
                 result = subprocess.run([REPOSITORY / "nashi", *args], cwd=app, env=environment,
-                                        capture_output=True, text=True, timeout=120)
+                                        capture_output=True, text=True, timeout=HANG_LIMIT)
                 self.assertEqual(result.returncode, 0, result.stderr)
                 return result.stdout
 
@@ -1800,7 +1802,7 @@ _ = UIApplicationMain(CommandLine.argc, CommandLine.unsafeArgv, nil, NSStringFro
 
             def command(*args, status=0):
                 result = subprocess.run([REPOSITORY / "nashi", *args], cwd=app,
-                                        capture_output=True, text=True, timeout=120)
+                                        capture_output=True, text=True, timeout=HANG_LIMIT)
                 self.assertEqual(result.returncode, status, result.stderr)
                 return result
 
@@ -1964,7 +1966,7 @@ if CommandLine.arguments.contains("wait") {
             def command(*arguments):
                 result = subprocess.run([launcher, *arguments, "--json"], cwd=package,
                                         capture_output=True, text=True,
-                                        timeout=120 if arguments[0] == "build" else 10)
+                                        timeout=HANG_LIMIT)
                 self.assertEqual(result.returncode, 0, result.stderr)
                 return json.loads(result.stdout)
 
@@ -2002,7 +2004,7 @@ if CommandLine.arguments.contains("wait") {
 
             def command(*arguments):
                 result = subprocess.run([launcher, *arguments, "--json"], cwd=scratch,
-                                        capture_output=True, text=True, timeout=120)
+                                        capture_output=True, text=True, timeout=HANG_LIMIT)
                 self.assertEqual(result.returncode, 0, result.stderr)
                 return json.loads(result.stdout)
 
@@ -2041,7 +2043,7 @@ if CommandLine.arguments.contains("wait") {
             self.assertEqual(command("fs", "path")["path"], installed)
             self.assertNotEqual(command("fs", "path", "--session", session)["path"], installed)
             missing = subprocess.run([launcher, "fs", "path", "--session", "0" * 32, "--json"],
-                                     cwd=scratch, capture_output=True, text=True, timeout=10)
+                                     cwd=scratch, capture_output=True, text=True, timeout=HANG_LIMIT)
             self.assertEqual(missing.returncode, 5, missing.stderr)
             self.assertEqual(missing.stdout, "")
             self.assertEqual(json.loads(missing.stderr)["error"]["code"], 5)
@@ -2052,7 +2054,7 @@ if CommandLine.arguments.contains("wait") {
             command("install", "broken.app", bad_executable)
             before = set(sessions.iterdir())
             failed = subprocess.run([launcher, "run", "broken.app", "--json"], cwd=scratch,
-                                    capture_output=True, text=True, timeout=10)
+                                    capture_output=True, text=True, timeout=HANG_LIMIT)
             self.assertEqual(failed.returncode, 1, failed.stderr)
             self.assertEqual(failed.stdout, "")
             self.assertEqual(set(sessions.iterdir()), before)
@@ -2067,7 +2069,7 @@ if CommandLine.arguments.contains("wait") {
             command = [REPOSITORY / "nashi", "run", package]
 
             def rejected(path, message):
-                result = subprocess.run(command, cwd=scratch, capture_output=True, text=True, timeout=10)
+                result = subprocess.run(command, cwd=scratch, capture_output=True, text=True, timeout=HANG_LIMIT)
                 self.assertEqual(result.returncode, 1, result.stderr)
                 self.assertEqual(result.stdout, "")
                 self.assertEqual(result.stderr, f"nashi: {path} {message}\n")
@@ -2106,7 +2108,7 @@ if CommandLine.arguments.contains("wait") {
 
             def command(*arguments, status=0):
                 result = subprocess.run([launcher, *arguments, "--json"], cwd=package,
-                                        capture_output=True, text=True, timeout=120)
+                                        capture_output=True, text=True, timeout=HANG_LIMIT)
                 self.assertEqual(result.returncode, status, result.stderr)
                 if status == 0:
                     return json.loads(result.stdout)
@@ -2346,31 +2348,31 @@ precondition(englishSize == untranslated.sizeThatFits(in: proposed))
 precondition(germanSize.width > englishSize.width)
 ''')
             command = [REPOSITORY / "nashi", "build", package, "--json"]
-            built = subprocess.run(command, capture_output=True, text=True, timeout=120)
+            built = subprocess.run(command, capture_output=True, text=True, timeout=HANG_LIMIT)
             self.assertEqual(built.returncode, 0, built.stderr)
             products = json.loads(built.stdout)
             bundle = Path(products["bundle"])
             self.assertEqual((bundle / "NashiAppIcons/AppIcon/AppIcon.png").read_bytes(), image)
             self.assertEqual(plistlib.loads((bundle / "Info.plist").read_bytes())["CFBundleDevelopmentRegion"], "en")
-            run = subprocess.run([products["executable"]], capture_output=True, text=True, timeout=10)
+            run = subprocess.run([products["executable"]], capture_output=True, text=True, timeout=HANG_LIMIT)
             self.assertEqual(run.returncode, 0, run.stderr)
             self.assertEqual(run.stdout, "Hello\nHello Ada\nHallo\nHallo Ada\n")
 
             unsupported = assets / "Photo.imageset"
             write_json(unsupported / "Contents.json", metadata)
-            rejected = subprocess.run(command, capture_output=True, text=True, timeout=120)
+            rejected = subprocess.run(command, capture_output=True, text=True, timeout=HANG_LIMIT)
             self.assertEqual(rejected.returncode, 1, rejected.stderr)
             self.assertIn("Photo.imageset: expected images", rejected.stderr)
             shutil.rmtree(unsupported)
             unsupported = assets / "Glyph.symbolset"
             write_json(unsupported / "Contents.json", metadata)
-            rejected = subprocess.run(command, capture_output=True, text=True, timeout=120)
+            rejected = subprocess.run(command, capture_output=True, text=True, timeout=HANG_LIMIT)
             self.assertEqual(rejected.returncode, 1, rejected.stderr)
             self.assertIn("unsupported asset kind .symbolset", rejected.stderr)
             shutil.rmtree(unsupported)
             strings["strings"]["Hello"]["localizations"]["de"] = {"variations": {"plural": {}}}
             write_json(catalog, strings)
-            rejected = subprocess.run(command, capture_output=True, text=True, timeout=120)
+            rejected = subprocess.run(command, capture_output=True, text=True, timeout=HANG_LIMIT)
             self.assertEqual(rejected.returncode, 1, rejected.stderr)
             self.assertIn("unsupported string catalog kind variations", rejected.stderr)
             self.assertEqual((bundle / "NashiAppIcons/AppIcon/AppIcon.png").read_bytes(), image)
@@ -2384,9 +2386,9 @@ precondition(germanSize.width > englishSize.width)
                  "-parse-as-library", *flags["swiftc_flags"],
                  str(HERE / "SwiftUIEnvironmentComparison.swift"),
                  *flags["link_flags"], "-o", str(executable)],
-                capture_output=True, text=True, timeout=120)
+                capture_output=True, text=True, timeout=HANG_LIMIT)
             self.assertEqual(compiled.returncode, 0, compiled.stderr)
-            run = subprocess.run([executable], capture_output=True, text=True, timeout=10)
+            run = subprocess.run([executable], capture_output=True, text=True, timeout=HANG_LIMIT)
             self.assertEqual(run.returncode, 0, run.stderr)
 
     def test_swiftui_first_screen_layout(self):
@@ -2398,12 +2400,12 @@ precondition(germanSize.width > englishSize.width)
                  "-parse-as-library", *flags["swiftc_flags"],
                  str(HERE / "SwiftUIFirstScreenLayout.swift"),
                  *flags["link_flags"], "-o", str(executable)],
-                capture_output=True, text=True, timeout=120)
+                capture_output=True, text=True, timeout=HANG_LIMIT)
             self.assertEqual(compiled.returncode, 0, compiled.stderr)
             environment = dict(os.environ,
                                NASHI_SYSTEM_FONT_REGULAR=str(REPOSITORY / "conformance/fonts/LiberationSans-Regular.ttf"),
                                NASHI_SYSTEM_FONT_BOLD=str(REPOSITORY / "conformance/fonts/LiberationSans-Bold.ttf"))
-            run = subprocess.run([executable], env=environment, capture_output=True, text=True, timeout=10)
+            run = subprocess.run([executable], env=environment, capture_output=True, text=True, timeout=HANG_LIMIT)
             self.assertEqual(run.returncode, 0, run.stderr)
 
     def test_swiftui_shape_drawing(self):
@@ -2415,7 +2417,7 @@ precondition(germanSize.width > englishSize.width)
                  "-parse-as-library", *flags["swiftc_flags"],
                  str(HERE / "SwiftUIShapeDrawing.swift"),
                  *flags["link_flags"], "-o", str(executable)],
-                capture_output=True, text=True, timeout=120)
+                capture_output=True, text=True, timeout=HANG_LIMIT)
             self.assertEqual(compiled.returncode, 0, compiled.stderr)
             fonts = dict(os.environ,
                          NASHI_SYSTEM_FONT_REGULAR=str(REPOSITORY / "conformance/fonts/LiberationSans-Regular.ttf"),
@@ -2423,7 +2425,7 @@ precondition(germanSize.width > englishSize.width)
             for section in ("fills", "strokes", "composition", "wide-curves", "buttons", "styles",
                             "updates", "mirroring"):
                 with self.subTest(section):
-                    run = subprocess.run([executable, section], capture_output=True, text=True, timeout=30)
+                    run = subprocess.run([executable, section], capture_output=True, text=True, timeout=HANG_LIMIT)
                     self.assertEqual(run.returncode, 0, run.stderr)
             for given, diagnostic in (
                     ("negative-width", "Shape.stroke(_:style:)"),
@@ -2441,7 +2443,7 @@ precondition(germanSize.width > englishSize.width)
                     ("tinted-search", "View.tint(_:)")):
                 with self.subTest(given):
                     run = subprocess.run([executable, given], env=fonts, capture_output=True, text=True,
-                                         timeout=30)
+                                         timeout=HANG_LIMIT)
                     self.assertNotEqual(run.returncode, 0)
                     self.assertIn(f'unimplemented API reached: {diagnostic} (', run.stderr)
 
@@ -2454,19 +2456,19 @@ precondition(germanSize.width > englishSize.width)
                  "-parse-as-library", *flags["swiftc_flags"],
                  str(HERE / "SwiftUIListHeaderText.swift"),
                  *flags["link_flags"], "-o", str(executable)],
-                capture_output=True, text=True, timeout=120)
+                capture_output=True, text=True, timeout=HANG_LIMIT)
             self.assertEqual(compiled.returncode, 0, compiled.stderr)
             environment = dict(os.environ,
                                NASHI_SYSTEM_FONT_REGULAR=str(REPOSITORY / "conformance/fonts/LiberationSans-Regular.ttf"),
                                NASHI_SYSTEM_FONT_BOLD=str(REPOSITORY / "conformance/fonts/LiberationSans-Bold.ttf"))
-            run = subprocess.run([executable], env=environment, capture_output=True, text=True, timeout=120)
+            run = subprocess.run([executable], env=environment, capture_output=True, text=True, timeout=HANG_LIMIT)
             self.assertEqual(run.returncode, 0, run.stderr)
             for case, member in (("system-size", "Font.system(size:weight:design:)"),
                                  ("system-design", "Font.system(size:weight:design:)"),
                                  ("secondary-of-color", "ShapeStyle.secondary of a color"),
                                  ("color-name", "ShapeStyle.blue"),
                                  ("font-weight", "Font.Weight.medium")):
-                trapped = subprocess.run([executable, case], env=environment, capture_output=True, text=True, timeout=30)
+                trapped = subprocess.run([executable, case], env=environment, capture_output=True, text=True, timeout=HANG_LIMIT)
                 self.assertLess(trapped.returncode, 0, case)
                 self.assertIn(f"unimplemented API reached: {member} (declared at", trapped.stderr, case)
 
@@ -2479,12 +2481,12 @@ precondition(germanSize.width > englishSize.width)
                  "-parse-as-library", *flags["swiftc_flags"],
                  str(HERE / "SwiftUIOverlayControlFrames.swift"),
                  *flags["link_flags"], "-o", str(executable)],
-                capture_output=True, text=True, timeout=120)
+                capture_output=True, text=True, timeout=HANG_LIMIT)
             self.assertEqual(compiled.returncode, 0, compiled.stderr)
             environment = dict(os.environ,
                                NASHI_SYSTEM_FONT_REGULAR=str(REPOSITORY / "conformance/fonts/LiberationSans-Regular.ttf"),
                                NASHI_SYSTEM_FONT_BOLD=str(REPOSITORY / "conformance/fonts/LiberationSans-Bold.ttf"))
-            run = subprocess.run([executable], env=environment, capture_output=True, text=True, timeout=10)
+            run = subprocess.run([executable], env=environment, capture_output=True, text=True, timeout=HANG_LIMIT)
             self.assertEqual(run.returncode, 0, run.stderr)
 
     def test_swiftui_pushed_screens(self):
@@ -2496,12 +2498,12 @@ precondition(germanSize.width > englishSize.width)
                  "-parse-as-library", *flags["swiftc_flags"],
                  str(HERE / "SwiftUIPushedScreens.swift"),
                  *flags["link_flags"], "-o", str(executable)],
-                capture_output=True, text=True, timeout=120)
+                capture_output=True, text=True, timeout=HANG_LIMIT)
             self.assertEqual(compiled.returncode, 0, compiled.stderr)
             environment = dict(os.environ,
                                NASHI_SYSTEM_FONT_REGULAR=str(REPOSITORY / "conformance/fonts/LiberationSans-Regular.ttf"),
                                NASHI_SYSTEM_FONT_BOLD=str(REPOSITORY / "conformance/fonts/LiberationSans-Bold.ttf"))
-            run = subprocess.run([executable], env=environment, capture_output=True, text=True, timeout=10)
+            run = subprocess.run([executable], env=environment, capture_output=True, text=True, timeout=HANG_LIMIT)
             self.assertEqual(run.returncode, 0, run.stderr)
 
     def test_swiftui_accessibility_environment(self):
@@ -2513,12 +2515,12 @@ precondition(germanSize.width > englishSize.width)
                  "-parse-as-library", *flags["swiftc_flags"],
                  str(HERE / "SwiftUIAccessibilityEnvironment.swift"),
                  *flags["link_flags"], "-o", str(executable)],
-                capture_output=True, text=True, timeout=120)
+                capture_output=True, text=True, timeout=HANG_LIMIT)
             self.assertEqual(compiled.returncode, 0, compiled.stderr)
             environment = dict(os.environ,
                                NASHI_SYSTEM_FONT_REGULAR=str(REPOSITORY / "conformance/fonts/LiberationSans-Regular.ttf"),
                                NASHI_SYSTEM_FONT_BOLD=str(REPOSITORY / "conformance/fonts/LiberationSans-Bold.ttf"))
-            run = subprocess.run([executable], env=environment, capture_output=True, text=True, timeout=10)
+            run = subprocess.run([executable], env=environment, capture_output=True, text=True, timeout=HANG_LIMIT)
             self.assertEqual(run.returncode, 0, run.stderr)
 
     def test_swiftui_accessibility_client_under_search_field(self):
@@ -2530,7 +2532,7 @@ precondition(germanSize.width > englishSize.width)
                  "-parse-as-library", *flags["swiftc_flags"],
                  str(HERE / "SwiftUIAccessibilityClientField.swift"),
                  *flags["link_flags"], "-o", str(executable)],
-                capture_output=True, text=True, timeout=120)
+                capture_output=True, text=True, timeout=HANG_LIMIT)
             self.assertEqual(compiled.returncode, 0, compiled.stderr)
             environment = dict(os.environ,
                                NASHI_SYSTEM_FONT_REGULAR=str(REPOSITORY / "conformance/fonts/LiberationSans-Regular.ttf"),
@@ -2538,7 +2540,7 @@ precondition(germanSize.width > englishSize.width)
 
             def command(*args):
                 result = subprocess.run([REPOSITORY / "nashi", *args], cwd=scratch, env=environment,
-                                        capture_output=True, text=True, timeout=30)
+                                        capture_output=True, text=True, timeout=HANG_LIMIT)
                 self.assertEqual(result.returncode, 0, result.stderr)
                 return result.stdout
 
@@ -2568,7 +2570,7 @@ precondition(germanSize.width > englishSize.width)
                  "-parse-as-library", *flags["swiftc_flags"],
                  str(HERE / "SwiftUIAccessibilityClient.swift"),
                  *flags["link_flags"], "-o", str(executable)],
-                capture_output=True, text=True, timeout=120)
+                capture_output=True, text=True, timeout=HANG_LIMIT)
             self.assertEqual(compiled.returncode, 0, compiled.stderr)
             environment = dict(os.environ,
                                NASHI_SYSTEM_FONT_REGULAR=str(REPOSITORY / "conformance/fonts/LiberationSans-Regular.ttf"),
@@ -2576,7 +2578,7 @@ precondition(germanSize.width > englishSize.width)
 
             def command(*args):
                 result = subprocess.run([REPOSITORY / "nashi", *args], cwd=scratch, env=environment,
-                                        capture_output=True, text=True, timeout=30)
+                                        capture_output=True, text=True, timeout=HANG_LIMIT)
                 self.assertEqual(result.returncode, 0, result.stderr)
                 return result.stdout
 
@@ -2593,7 +2595,7 @@ precondition(germanSize.width > englishSize.width)
             runner = subprocess.Popen([REPOSITORY / "nashi", "run", "accessibility-client", "--wait"], cwd=scratch,
                                       env=environment, stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True)
             try:
-                deadline = time.monotonic() + 20
+                deadline = time.monotonic() + HANG_LIMIT
                 while len(readings()) < 2 and runner.poll() is None and time.monotonic() < deadline:
                     time.sleep(0.05)
                 self.assertIsNone(runner.poll(), readings())
@@ -2602,7 +2604,7 @@ precondition(germanSize.width > englishSize.width)
                 self.assertEqual(sorted(readings()), ["reading root appear false", "reading written appear false"],
                                  path.read_text())
                 command("tree")
-                _, errors = runner.communicate(timeout=20)
+                _, errors = runner.communicate(timeout=HANG_LIMIT)
                 log = path.read_text()
                 self.assertEqual(runner.returncode, 0, errors + log)
             finally:
@@ -2627,11 +2629,11 @@ precondition(germanSize.width > englishSize.width)
         runner = subprocess.Popen([REPOSITORY / "nashi", "run", name, "--wait"], cwd=scratch, env=environment,
                                   stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True)
         try:
-            deadline = time.monotonic() + 30
+            deadline = time.monotonic() + HANG_LIMIT
             while runner.poll() is None and time.monotonic() < deadline:
                 # A read fails before the app serves it and once it has ended; its exit status is what counts.
                 subprocess.run([REPOSITORY / "nashi", "tree"], cwd=scratch, env=environment,
-                               capture_output=True, timeout=30)
+                               capture_output=True, timeout=HANG_LIMIT)
                 time.sleep(0.5)
             _, errors = runner.communicate(timeout=1)
             log = (latest / "output.log").read_text()
@@ -2654,7 +2656,7 @@ precondition(germanSize.width > englishSize.width)
                  "-parse-as-library", *flags["swiftc_flags"],
                  str(HERE / "SwiftUIWrittenAccessibility.swift"),
                  *flags["link_flags"], "-o", str(executable)],
-                capture_output=True, text=True, timeout=120)
+                capture_output=True, text=True, timeout=HANG_LIMIT)
             self.assertEqual(compiled.returncode, 0, compiled.stderr)
             environment = dict(os.environ,
                                NASHI_SYSTEM_FONT_REGULAR=str(REPOSITORY / "conformance/fonts/LiberationSans-Regular.ttf"),
@@ -2662,7 +2664,7 @@ precondition(germanSize.width > englishSize.width)
 
             def command(*args):
                 result = subprocess.run([REPOSITORY / "nashi", *args], cwd=scratch, env=environment,
-                                        capture_output=True, text=True, timeout=30)
+                                        capture_output=True, text=True, timeout=HANG_LIMIT)
                 self.assertEqual(result.returncode, 0, result.stderr)
                 return result.stdout
 
@@ -2691,7 +2693,7 @@ precondition(germanSize.width > englishSize.width)
                  "-parse-as-library", *flags["swiftc_flags"],
                  str(HERE / "SwiftUIScreenSheetAccessibility.swift"),
                  *flags["link_flags"], "-o", str(executable)],
-                capture_output=True, text=True, timeout=120)
+                capture_output=True, text=True, timeout=HANG_LIMIT)
             self.assertEqual(compiled.returncode, 0, compiled.stderr)
             environment = dict(os.environ,
                                NASHI_SYSTEM_FONT_REGULAR=str(REPOSITORY / "conformance/fonts/LiberationSans-Regular.ttf"),
@@ -2699,7 +2701,7 @@ precondition(germanSize.width > englishSize.width)
 
             def command(*args):
                 result = subprocess.run([REPOSITORY / "nashi", *args], cwd=scratch, env=environment,
-                                        capture_output=True, text=True, timeout=30)
+                                        capture_output=True, text=True, timeout=HANG_LIMIT)
                 self.assertEqual(result.returncode, 0, result.stderr)
                 return result.stdout
 
@@ -2728,12 +2730,12 @@ precondition(germanSize.width > englishSize.width)
                  "-parse-as-library", *flags["swiftc_flags"],
                  str(HERE / "SwiftUILaunchOrder.swift"),
                  *flags["link_flags"], "-o", str(executable)],
-                capture_output=True, text=True, timeout=120)
+                capture_output=True, text=True, timeout=HANG_LIMIT)
             self.assertEqual(compiled.returncode, 0, compiled.stderr)
             environment = dict(os.environ,
                                NASHI_SYSTEM_FONT_REGULAR=str(REPOSITORY / "conformance/fonts/LiberationSans-Regular.ttf"),
                                NASHI_SYSTEM_FONT_BOLD=str(REPOSITORY / "conformance/fonts/LiberationSans-Bold.ttf"))
-            run = subprocess.run([executable], env=environment, capture_output=True, text=True, timeout=10)
+            run = subprocess.run([executable], env=environment, capture_output=True, text=True, timeout=HANG_LIMIT)
             self.assertEqual(run.returncode, 0, run.stdout + run.stderr)
             self.assertEqual(run.stdout.splitlines(), ["launch order checked"])
 
@@ -2764,7 +2766,7 @@ struct CustomShape: Shape {
                 [flags["swiftc"], "-target", flags["triple"], "-swift-version", "6",
                  "-parse-as-library", *flags["swiftc_flags"], str(source),
                  *flags["link_flags"], "-o", str(Path(scratch) / "shape-body")],
-                capture_output=True, text=True, timeout=120)
+                capture_output=True, text=True, timeout=HANG_LIMIT)
             self.assertEqual(compiled.returncode, 0, compiled.stderr)
 
     def test_swiftui_text_line_alignment(self):
@@ -2800,9 +2802,9 @@ import CoreGraphics
                  "-module-name", "SwiftUI", "-parse-as-library", *flags["swiftc_flags"],
                  *(str(path) for path in sorted(module_sources.glob("*.swift")) if path.is_file()),
                  str(source), *flags["link_flags"],
-                 "-o", str(executable)], capture_output=True, text=True, timeout=120)
+                 "-o", str(executable)], capture_output=True, text=True, timeout=HANG_LIMIT)
             self.assertEqual(compiled.returncode, 0, compiled.stderr)
-            run = subprocess.run([executable], capture_output=True, text=True, timeout=10)
+            run = subprocess.run([executable], capture_output=True, text=True, timeout=HANG_LIMIT)
             self.assertEqual(run.returncode, 0, run.stderr)
             self.assertEqual(run.stdout, "")
 
@@ -2815,7 +2817,7 @@ import CoreGraphics
 
             def command(*arguments):
                 result = subprocess.run([REPOSITORY / "nashi", *arguments], cwd=scratch,
-                                        capture_output=True, text=True, timeout=180)
+                                        capture_output=True, text=True, timeout=HANG_LIMIT)
                 self.assertEqual(result.returncode, 0, result.stderr)
                 return result.stdout
 
@@ -2824,7 +2826,7 @@ import CoreGraphics
             running = Path(scratch) / ".nashi/sessions" / session
             pid = int((running / "pid").read_text())
             try:
-                deadline = time.monotonic() + 30
+                deadline = time.monotonic() + HANG_LIMIT
                 log = ""
                 while "NASHI_LAUNCH_ACTIVE\n" not in log:
                     self.assertLess(time.monotonic(), deadline, log)
@@ -2860,7 +2862,7 @@ import CoreGraphics
 
             def command(*arguments):
                 result = subprocess.run([REPOSITORY / "nashi", *arguments], cwd=scratch, env=environment,
-                                        capture_output=True, text=True, timeout=180)
+                                        capture_output=True, text=True, timeout=HANG_LIMIT)
                 self.assertEqual(result.returncode, 0, result.stderr)
                 return result.stdout
 
@@ -3015,12 +3017,12 @@ import CoreGraphics
             source = Path(scratch) / "src"
             shutil.copytree(app / "src", source, ignore=shutil.ignore_patterns(".build"))
             started = subprocess.run([REPOSITORY / "nashi", "run", source, "--json"], cwd=scratch,
-                                     capture_output=True, text=True, timeout=180)
+                                     capture_output=True, text=True, timeout=HANG_LIMIT)
             self.assertEqual(started.returncode, 0, started.stdout + started.stderr)
             session = Path(scratch) / ".nashi/sessions" / json.loads(started.stdout)["session"]
             pid = int((session / "pid").read_text())
             try:
-                deadline = time.monotonic() + 30
+                deadline = time.monotonic() + HANG_LIMIT
                 while b"NASHI_LAUNCH_ACTIVE\n" not in (log := (session / "output.log").read_bytes()):
                     self.assertLess(time.monotonic(), deadline, log)
                     time.sleep(0.05)
