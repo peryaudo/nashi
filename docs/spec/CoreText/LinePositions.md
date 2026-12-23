@@ -6,7 +6,7 @@ caret offsets, the bounds with options and the pen offset for flush text. For La
 font. Documentation statements are own-words summaries of the cited pages. Making a line, its typographic bounds,
 its string range and the test fonts' registration are in [LineMeasure.md](LineMeasure.md).
 
-State of this memo (2026-12-22): the oracle has answered U1 to U44, and not U45. Probe names below are public probes of this area.
+State of this memo (2026-12-22): the oracle has answered U1 to U45. Probe names below are public probes of this area.
 
 ## Sources
 
@@ -183,11 +183,8 @@ Pen offset
 - U43. White space at the end of a line is left out under hanging punctuation with or without a mark, so a line
   of spaces has width 0; white space at the start stays (`bounds_hanging_punctuation_arrangements`).
 - U44. The hit test uses the edges of the line shaped alone, as the carets do (`hit_kerned_pair`).
-
-## Asked, not yet answered
-
-- U45. White space other than U+0020 and line feeds at the end of a line under hanging punctuation (`ab\u{3000}`,
-  `ab\u{A0}`, `日本\u{3002}\u{3000}`): `bounds_hanging_punctuation_arrangements`.
+- U45. U+3000 and U+00A0 at the end of a line are left out under hanging punctuation as a space is; 。 before a
+  U+3000 stays in (`bounds_hanging_punctuation_arrangements`).
 
 ## Not probed
 
