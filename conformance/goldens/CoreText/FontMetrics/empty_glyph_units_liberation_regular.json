@@ -390,9 +390,77 @@
       "key": "emSpace.vertical.eachIsNull",
       "kind": "value",
       "value": [false]
+    },
+    {
+      "key": "compositeOutline.vertical.overall",
+      "kind": "value",
+      "value": [-17.0, -482.0, 1528.0, 961.0]
+    },
+    {
+      "key": "compositeOutline.vertical.overallIsNull",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "compositeOutline.vertical.each",
+      "kind": "value",
+      "value": [
+        [-17.0, -482.0, 1528.0, 961.0]
+      ]
+    },
+    {
+      "key": "compositeOutline.vertical.eachIsNull",
+      "kind": "value",
+      "value": [false]
+    },
+    {
+      "key": "letterThenEmpty.vertical.overall",
+      "kind": "value",
+      "value": [82.0, -679.0, 1409.0, 1358.0]
+    },
+    {
+      "key": "letterThenEmpty.vertical.overallIsNull",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "letterThenEmpty.vertical.each",
+      "kind": "value",
+      "value": [
+        [82.0, -679.0, 1409.0, 1358.0],
+        [102.0, -284.0, 0.0, 0.0]
+      ]
+    },
+    {
+      "key": "letterThenEmpty.vertical.eachIsNull",
+      "kind": "value",
+      "value": [false, false]
+    },
+    {
+      "key": "emptyThenLetter.vertical.overall",
+      "kind": "value",
+      "value": [82.0, -679.0, 1409.0, 1358.0]
+    },
+    {
+      "key": "emptyThenLetter.vertical.overallIsNull",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "emptyThenLetter.vertical.each",
+      "kind": "value",
+      "value": [
+        [102.0, -284.0, 0.0, 0.0],
+        [82.0, -679.0, 1409.0, 1358.0]
+      ]
+    },
+    {
+      "key": "emptyThenLetter.vertical.eachIsNull",
+      "kind": "value",
+      "value": [false, false]
     }
   ],
   "schema": 1,
   "screenshots": [],
-  "source_sha256": "6c7e1139155ceb20fd9dabf5bff5a108856f905b94dd4736902a29f9296c814a"
+  "source_sha256": "6d64e8de21bc7090ab0f15a7ec66a6cbf1973c479a2a2c34f14bfc85dcd227a4"
 }
