@@ -459,13 +459,14 @@ private func shares(
 }
 
 private enum Script {
-    case latin, kana, ideograph, punctuation, other
+    case latin, kana, prolongedSoundMark, ideograph, punctuation, other
 
     init(_ character: Character) {
         let scalar = character.unicodeScalars.first!
         switch scalar.value {
         case ..<0x2E80: self = .latin
         case 0x3041...0x3096, 0x30A1...0x30FA: self = .kana
+        case 0x30FC: self = .prolongedSoundMark
         default:
             if scalar.properties.isIdeographic {
                 self = .ideograph
@@ -479,17 +480,33 @@ private enum Script {
     }
 
     var isFullWidth: Bool { self == .ideograph || self == .punctuation }
+    var isLetter: Bool { self == .latin || self == .kana }
+
+    /// How much the gap between two characters gives when a line is squeezed, against the gap between
+    /// two Latin letters; nil for a pair that is not recorded.
+    static func giving(_ first: Script, _ second: Script) -> CGFloat? {
+        if first.isFullWidth && second.isFullWidth { return 0 }
+        if first.isLetter && second.isLetter { return 1 }
+        switch (first, second) {
+        case (.ideograph, .latin), (.latin, .ideograph), (.ideograph, .kana), (.kana, .ideograph),
+             (.punctuation, .kana), (.kana, .punctuation), (.prolongedSoundMark, .kana), (.kana, .prolongedSoundMark):
+            return 0.5
+        default: return nil
+        }
+    }
 }
 
-/// Whether squeezing a line without spaces moves the gap between two characters: it does between
-/// Latin ones and beside a kana next to a kana or an ideograph, and does not between ideographs and
-/// punctuation. Other pairs are not recorded.
-private func squeezes(_ first: Character, _ second: Character, member: String) -> Bool {
-    switch (Script(first), Script(second)) {
-    case let (a, b) where a.isFullWidth && b.isFullWidth: return false
-    case (.latin, .latin), (.kana, .kana), (.kana, .ideograph), (.ideograph, .kana): return true
+/// What a gap of a line without spaces gives. Latin letters beside Japanese characters and kana beside
+/// punctuation are not recorded in one.
+private func unspacedGiving(_ first: Character, _ second: Character, member: String) -> CGFloat {
+    let pair = (Script(first), Script(second))
+    switch pair {
+    case (.latin, .latin), (.kana, .kana), (.kana, .ideograph), (.ideograph, .kana): break
+    case let (a, b) where a.isFullWidth && b.isFullWidth: break
     default: nashiUnimplemented(member)
     }
+    guard let giving = Script.giving(pair.0, pair.1) else { nashiUnimplemented(member) }
+    return giving
 }
 
 public func CTLineCreateJustifiedLine(
@@ -550,42 +567,45 @@ public func CTLineCreateJustifiedLine(
         for index in letters { added[index] = gap(index) * (room.isNaN ? -11.0 / 128 : 37.0 / 128) }
     } else if room < 0 && spaces.count + doubled.count > 0
                 && (!fullWidth.isEmpty || letters.contains(where: {
-                    Script(groups[$0].character).isFullWidth || Script(groups[$0 + 1].character).isFullWidth
+                    [$0, $0 + 1].contains { !Script(groups[$0].character).isLetter
+                        && Script(groups[$0].character) != .other }
                 })) {
         func script(_ index: Int) -> Script { Script(groups[index].character) }
         // A full-width character before a space gives as a space does, but not one behind a Latin
-        // letter.
+        // letter or a kana. A prolonged sound mark before a space is not recorded.
+        for index in first..<shown where script(index) == .prolongedSoundMark && groups[index + 1].kind.isSpace {
+            nashiUnimplemented(member)
+        }
         var gaps = spaces + doubled
         for index in fullWidth {
-            if index > 0 && !groups[index - 1].kind.isSpace && script(index - 1) == .latin {
+            if index > 0 && !groups[index - 1].kind.isSpace && script(index - 1).isLetter {
                 guard script(index) == .ideograph else { nashiUnimplemented(member) }
             } else {
                 gaps.append(index)
             }
         }
-        // Those give up to their first limit, a space before a space twice as much. Then Latin letter gaps give d, and d/2 is given by a
-        // gap between a Latin letter and an ideograph (none where the ideograph stands before a
-        // space) and by a space before a Latin letter. The rest comes from the first ones.
+        // Those give up to their first limit, a space before a space twice as much. Then letter gaps
+        // give in proportion to `Script.giving`, none from a letter to an ideograph that stands before a
+        // space, and a space before a Latin letter or a kana gives half as much as a Latin letter gap.
+        // The rest comes from the first ones.
         let quantum = unit * 11 / 256
         var amount = -room
         let count = CGFloat(gaps.count + doubled.count)
         if amount > count * quantum {
             var weights: [(index: Int, weight: CGFloat)] = []
             for index in letters {
-                switch (script(index), script(index + 1)) {
-                case let (a, b) where a.isFullWidth && b.isFullWidth: continue
-                case (.latin, .latin): weights.append((index, gap(index) / unit))
-                case (.ideograph, .latin): weights.append((index, gap(index) / unit / 2))
-                case (.latin, .ideograph):
-                    if !fullWidth.contains(index + 1) { weights.append((index, gap(index) / unit / 2)) }
-                default: nashiUnimplemented(member)
+                guard let giving = Script.giving(script(index), script(index + 1)) else {
+                    nashiUnimplemented(member)
                 }
+                if giving == 0 || script(index).isLetter && fullWidth.contains(index + 1) { continue }
+                weights.append((index, giving * gap(index) / unit))
             }
             for index in spaces {
-                switch script(index + 1) {
-                case .latin: weights.append((index, 0.5))
-                case .ideograph, .punctuation: continue
-                default: nashiUnimplemented(member)
+                let next = script(index + 1)
+                if next.isLetter {
+                    weights.append((index, 0.5))
+                } else if !next.isFullWidth {
+                    nashiUnimplemented(member)
                 }
             }
             let total = weights.reduce(0) { $0 + $1.weight }
@@ -598,20 +618,23 @@ public func CTLineCreateJustifiedLine(
         for index in gaps { added[index] -= amount / count }
         for index in doubled { added[index] -= amount / count }
     } else {
+        var giving: [Int: CGFloat] = [:]
         if room < 0 && spaces.isEmpty && doubled.isEmpty {
-            letters = letters.filter { squeezes(groups[$0].character, groups[$0 + 1].character, member: member) }
+            for index in letters {
+                giving[index] = unspacedGiving(groups[index].character, groups[index + 1].character, member: member)
+            }
+            letters = letters.filter { giving[$0] != 0 }
             if letters.isEmpty { return nil }
         }
-        let count = letters.reduce(0) { $0 + gap($1) / unit }
+        let count = letters.reduce(0) { $0 + giving[$1, default: 1] * gap($1) / unit }
         let share = shares(room, size: unit, letters: count, spaces: spaces.count, doubled: doubled.count)
         // Beside spaces, squeezing letter gaps is recorded between Latin letters and between kana.
         if room < 0 && share.letter != 0 && spaces.count + doubled.count > 0 && !letters.allSatisfy({
-            let pair = (Script(groups[$0].character), Script(groups[$0 + 1].character))
-            return pair == (.latin, .latin) || pair == (.kana, .kana)
+            Script(groups[$0].character).isLetter && Script(groups[$0 + 1].character).isLetter
         }) {
             nashiUnimplemented(member)
         }
-        for index in letters { added[index] = share.letter * gap(index) / unit }
+        for index in letters { added[index] = share.letter * giving[index, default: 1] * gap(index) / unit }
         for index in spaces { added[index] = share.space }
         for index in doubled { added[index] = share.double }
     }
