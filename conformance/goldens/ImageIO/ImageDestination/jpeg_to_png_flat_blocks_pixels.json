@@ -17,7 +17,7 @@
       "value": [8, 32, 5]
     },
     {
-      "key": "pixels",
+      "key": "frame_0_provider",
       "kind": "value",
       "value": [
         [194, 61, 110],
@@ -31,5 +31,5 @@
   ],
   "schema": 1,
   "screenshots": [],
-  "source_sha256": "8bd497023d54bcb1a83602fb233b91cdadaae9b8e68aa1c0ba013f72c7f3ed78"
+  "source_sha256": "c044572a26eda867c38573098d6cf92e35abb71c31c6be738ffc141d91b671fe"
 }
