@@ -1,0 +1,143 @@
+{
+  "probe": "CoreText/FontDescriptors/character_set_against_glyph_lookup",
+  "records": [
+    {
+      "key": "u0.member",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "u0.found",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "u0.glyph",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "u9.member",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "u9.found",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "u9.glyph",
+      "kind": "value",
+      "value": 3
+    },
+    {
+      "key": "u10.member",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "u10.found",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "u10.glyph",
+      "kind": "value",
+      "value": 3
+    },
+    {
+      "key": "u13.member",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "u13.found",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "u13.glyph",
+      "kind": "value",
+      "value": 3
+    },
+    {
+      "key": "u31.member",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "u31.found",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "u31.glyph",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "u127.member",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "u127.found",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "u127.glyph",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "u133.member",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "u133.found",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "u133.glyph",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "u8203.member",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "u8203.found",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "u8203.glyph",
+      "kind": "value",
+      "value": 2008
+    },
+    {
+      "key": "u8232.member",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "u8232.found",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "u8232.glyph",
+      "kind": "value",
+      "value": 3
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f36f07b793cb6b79e0be3d78a77060848e883953895fbf4a8233c4f897fad110"
+}

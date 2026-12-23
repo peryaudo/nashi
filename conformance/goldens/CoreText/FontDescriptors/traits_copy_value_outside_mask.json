@@ -1,0 +1,26 @@
+{
+  "probe": "CoreText/FontDescriptors/traits_copy_value_outside_mask",
+  "records": [
+    {
+      "key": "copy.nil",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "copy.testFont",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "copy.attributes",
+      "kind": "value",
+      "value": {
+        "NSFontNameAttribute": "BIZUDGothic-Bold",
+        "NSFontSizeAttribute": 16.0
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d13bf5075316fcd8334e07c03ce102a0f0ea2d77dc1b690e7ba288e82194cc1a"
+}

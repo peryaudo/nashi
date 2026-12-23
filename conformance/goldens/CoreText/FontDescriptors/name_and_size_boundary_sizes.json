@@ -1,0 +1,45 @@
+{
+  "probe": "CoreText/FontDescriptors/name_and_size_boundary_sizes",
+  "records": [
+    {
+      "key": "zero.attributes",
+      "kind": "value",
+      "value": {
+        "NSFontNameAttribute": "LiberationSans"
+      }
+    },
+    {
+      "key": "zero.size",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "negative.attributes",
+      "kind": "value",
+      "value": {
+        "NSFontNameAttribute": "LiberationSans"
+      }
+    },
+    {
+      "key": "negative.size",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "fraction.attributes",
+      "kind": "value",
+      "value": {
+        "NSFontNameAttribute": "LiberationSans",
+        "NSFontSizeAttribute": 12.5
+      }
+    },
+    {
+      "key": "fraction.size",
+      "kind": "value",
+      "value": 12.5
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "91ef8320da2109d5280e01943fcc44eba1212f3b9a6bf9d84b890ee3a68365b0"
+}

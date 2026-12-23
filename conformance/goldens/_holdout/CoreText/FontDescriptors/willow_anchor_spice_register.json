@@ -1,0 +1,48 @@
+{
+  "probe": "CoreText/FontDescriptors/willow_anchor_spice_register",
+  "records": [
+    {
+      "key": "BIZUDGothic-Bold.symbolic",
+      "kind": "value",
+      "value": 1026
+    },
+    {
+      "key": "BIZUDGothic-Bold.traits",
+      "kind": "value",
+      "value": {
+        "NSCTFontProportionTrait": 0.0,
+        "NSCTFontSlantTrait": 0.0,
+        "NSCTFontSymbolicTrait": 1026.0,
+        "NSCTFontWeightTrait": 0.4
+      }
+    },
+    {
+      "key": "BIZUDGothic-Bold.glyphs",
+      "kind": "value",
+      "value": 13932
+    },
+    {
+      "key": "LiberationSans-Bold.symbolic",
+      "kind": "value",
+      "value": 2147483650
+    },
+    {
+      "key": "LiberationSans-Bold.traits",
+      "kind": "value",
+      "value": {
+        "NSCTFontProportionTrait": 0.0,
+        "NSCTFontSlantTrait": 0.0,
+        "NSCTFontSymbolicTrait": 2147483650.0,
+        "NSCTFontWeightTrait": 0.4
+      }
+    },
+    {
+      "key": "LiberationSans-Bold.glyphs",
+      "kind": "value",
+      "value": 2620
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "137feb57d553926c934e7b6cac5a82a278f51199b07af906734d6de720cd29bd"
+}

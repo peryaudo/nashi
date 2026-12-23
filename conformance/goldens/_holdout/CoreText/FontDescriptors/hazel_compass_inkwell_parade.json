@@ -1,0 +1,33 @@
+{
+  "probe": "CoreText/FontDescriptors/hazel_compass_inkwell_parade",
+  "records": [
+    {
+      "key": "hhea.length",
+      "kind": "value",
+      "value": 36
+    },
+    {
+      "key": "hhea.checksum",
+      "kind": "value",
+      "value": 1090281215
+    },
+    {
+      "key": "post.length",
+      "kind": "value",
+      "value": 27021
+    },
+    {
+      "key": "post.checksum",
+      "kind": "value",
+      "value": 2618090123
+    },
+    {
+      "key": "vhea.nil",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "6a1e3fd636251b67e8c6658e1087a6fc1bf1fc8af3d3747637a528bf7495c5d3"
+}

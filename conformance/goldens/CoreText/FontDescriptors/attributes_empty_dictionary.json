@@ -1,0 +1,23 @@
+{
+  "probe": "CoreText/FontDescriptors/attributes_empty_dictionary",
+  "records": [
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "sizePresent",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "namePresent",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "40c64341065fb48fe5cea3300e68a26bbf843c2f402b973b834d5bf2f6c9a252"
+}

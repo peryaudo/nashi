@@ -1,0 +1,43 @@
+{
+  "probe": "CoreText/FontDescriptors/table_cmap_and_absent_tags",
+  "records": [
+    {
+      "key": "cmap.nil",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "cmap.length",
+      "kind": "value",
+      "value": 1688
+    },
+    {
+      "key": "cmap.checksum",
+      "kind": "value",
+      "value": 539900551
+    },
+    {
+      "key": "cmap.leading",
+      "kind": "value",
+      "value": [0, 0, 0, 3, 0, 0, 0, 3]
+    },
+    {
+      "key": "cff.nil",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "morx.nil",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "zero.nil",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "00c2b0fdf80af6753cccf4255d5c5bcf4789f0ed84715d1d1dfa09f3efcf01ac"
+}

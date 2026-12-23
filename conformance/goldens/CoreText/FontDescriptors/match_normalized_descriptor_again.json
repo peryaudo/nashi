@@ -1,0 +1,40 @@
+{
+  "probe": "CoreText/FontDescriptors/match_normalized_descriptor_again",
+  "records": [
+    {
+      "key": "first.nil",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "first.testFont",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "first.attributes",
+      "kind": "value",
+      "value": {
+        "NSFontNameAttribute": "LiberationSans"
+      }
+    },
+    {
+      "key": "list.nil",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "list.count",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "list.firstEqual",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "dc007ee924353f053418d0077927d6884017237c54104302004ec72de563737a"
+}

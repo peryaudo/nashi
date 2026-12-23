@@ -1,0 +1,113 @@
+{
+  "probe": "CoreText/FontDescriptors/symbolic_trait_raw_values",
+  "records": [
+    {
+      "key": "traitItalic",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "traitBold",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "traitExpanded",
+      "kind": "value",
+      "value": 32
+    },
+    {
+      "key": "traitCondensed",
+      "kind": "value",
+      "value": 64
+    },
+    {
+      "key": "traitMonoSpace",
+      "kind": "value",
+      "value": 1024
+    },
+    {
+      "key": "traitVertical",
+      "kind": "value",
+      "value": 2048
+    },
+    {
+      "key": "traitUIOptimized",
+      "kind": "value",
+      "value": 4096
+    },
+    {
+      "key": "traitColorGlyphs",
+      "kind": "value",
+      "value": 8192
+    },
+    {
+      "key": "traitComposite",
+      "kind": "value",
+      "value": 16384
+    },
+    {
+      "key": "traitClassMask",
+      "kind": "value",
+      "value": 4026531840
+    },
+    {
+      "key": "italicTrait",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "boldTrait",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "expandedTrait",
+      "kind": "value",
+      "value": 32
+    },
+    {
+      "key": "condensedTrait",
+      "kind": "value",
+      "value": 64
+    },
+    {
+      "key": "monoSpaceTrait",
+      "kind": "value",
+      "value": 1024
+    },
+    {
+      "key": "verticalTrait",
+      "kind": "value",
+      "value": 2048
+    },
+    {
+      "key": "uiOptimizedTrait",
+      "kind": "value",
+      "value": 4096
+    },
+    {
+      "key": "colorGlyphsTrait",
+      "kind": "value",
+      "value": 8192
+    },
+    {
+      "key": "compositeTrait",
+      "kind": "value",
+      "value": 16384
+    },
+    {
+      "key": "classMaskTrait",
+      "kind": "value",
+      "value": 4026531840
+    },
+    {
+      "key": "empty",
+      "kind": "value",
+      "value": 0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "89233345b916ce86bad07dd07311f808beff24daf8a285749144d8c60b85e753"
+}

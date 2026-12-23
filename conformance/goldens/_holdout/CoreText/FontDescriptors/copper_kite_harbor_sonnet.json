@@ -1,0 +1,21 @@
+{
+  "probe": "CoreText/FontDescriptors/copper_kite_harbor_sonnet",
+  "records": [
+    {
+      "key": "descriptor.attributes",
+      "kind": "value",
+      "value": {
+        "NSFontFamilyAttribute": "BIZ UDGothic",
+        "NashiSecondAttribute": 7.0
+      }
+    },
+    {
+      "key": "custom",
+      "kind": "value",
+      "value": 7.0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "3ccf9d31a68723e352998113b350843459b6d95c6602b3c1714adb267bdfc07a"
+}

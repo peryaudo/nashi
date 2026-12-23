@@ -1,0 +1,30 @@
+{
+  "probe": "CoreText/FontDescriptors/family_copy_unknown_and_own",
+  "records": [
+    {
+      "key": "unknown.nil",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "own.nil",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "own.testFont",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "own.attributes",
+      "kind": "value",
+      "value": {
+        "NSFontNameAttribute": "LiberationSans"
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d99dcd1f71eff3607c903bf4f5dc065612aea87efe01dd7cf8a1fc99c1f5e77f"
+}

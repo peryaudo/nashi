@@ -1,0 +1,98 @@
+{
+  "probe": "CoreText/FontDescriptors/font_matrix_from_call_and_descriptor",
+  "records": [
+    {
+      "key": "descriptorOnly.nil",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "descriptorOnly.testFont",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "descriptorOnly.size",
+      "kind": "value",
+      "value": 20.0
+    },
+    {
+      "key": "descriptorOnly.name",
+      "kind": "value",
+      "value": "LiberationSans"
+    },
+    {
+      "key": "descriptorOnly.ascent",
+      "kind": "value",
+      "value": 54.316406
+    },
+    {
+      "key": "descriptorOnly.advanceA",
+      "kind": "value",
+      "value": [26.679688, 0.0]
+    },
+    {
+      "key": "both.nil",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "both.testFont",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "both.size",
+      "kind": "value",
+      "value": 20.0
+    },
+    {
+      "key": "both.name",
+      "kind": "value",
+      "value": "LiberationSans"
+    },
+    {
+      "key": "both.ascent",
+      "kind": "value",
+      "value": 9.052734
+    },
+    {
+      "key": "both.advanceA",
+      "kind": "value",
+      "value": [6.669922, 0.0]
+    },
+    {
+      "key": "callOnly.nil",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "callOnly.testFont",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "callOnly.size",
+      "kind": "value",
+      "value": 20.0
+    },
+    {
+      "key": "callOnly.name",
+      "kind": "value",
+      "value": "LiberationSans"
+    },
+    {
+      "key": "callOnly.ascent",
+      "kind": "value",
+      "value": 9.052734
+    },
+    {
+      "key": "callOnly.advanceA",
+      "kind": "value",
+      "value": [6.669922, 0.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c2cec30fb4a8032beeebdebf31c821aa0325560e250327da28d689ec0a6946ce"
+}

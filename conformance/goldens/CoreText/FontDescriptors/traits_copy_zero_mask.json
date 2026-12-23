@@ -1,0 +1,29 @@
+{
+  "probe": "CoreText/FontDescriptors/traits_copy_zero_mask",
+  "records": [
+    {
+      "key": "copy.nil",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "copy.testFont",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "copy.attributes",
+      "kind": "value",
+      "value": {
+        "NSCTFontTraitsAttribute": {
+          "NSCTFontSymbolicTrait": 2.0
+        },
+        "NSFontNameAttribute": "LiberationSans",
+        "NSFontSizeAttribute": 21.0
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "9b3317ee3d67a0765d64a7cd2f898b5fc5af5097dc357959f49de585b3b80b3d"
+}

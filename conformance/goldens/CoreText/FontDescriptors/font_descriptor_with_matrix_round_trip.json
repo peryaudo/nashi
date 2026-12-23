@@ -1,0 +1,57 @@
+{
+  "probe": "CoreText/FontDescriptors/font_descriptor_with_matrix_round_trip",
+  "records": [
+    {
+      "key": "descriptor.attributes",
+      "kind": "value",
+      "value": {
+        "NSCTFontMatrixAttribute": {
+          "data": {
+            "doubles": [1.5, 0.0, 0.25, 1.0, 0.0, 0.0],
+            "length": 48
+          }
+        },
+        "NSFontNameAttribute": "LiberationSans-Bold",
+        "NSFontSizeAttribute": 16.0
+      }
+    },
+    {
+      "key": "again.nil",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "again.testFont",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "again.size",
+      "kind": "value",
+      "value": 16.0
+    },
+    {
+      "key": "again.name",
+      "kind": "value",
+      "value": "LiberationSans-Bold"
+    },
+    {
+      "key": "again.ascent",
+      "kind": "value",
+      "value": 14.484375
+    },
+    {
+      "key": "again.advanceA",
+      "kind": "value",
+      "value": [17.332031, 0.0]
+    },
+    {
+      "key": "equalFonts",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "071ea38193f5b819061246e6dd52c5b274b3a1db704a814169a8b447dd8ce550"
+}

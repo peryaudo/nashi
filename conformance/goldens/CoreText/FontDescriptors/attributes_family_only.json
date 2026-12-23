@@ -1,0 +1,15 @@
+{
+  "probe": "CoreText/FontDescriptors/attributes_family_only",
+  "records": [
+    {
+      "key": "descriptor.attributes",
+      "kind": "value",
+      "value": {
+        "NSFontFamilyAttribute": "BIZ UDGothic"
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "5ae5588f3dc902e70b019040d361bd3569b61daf010754b135cf50444c0dfceb"
+}

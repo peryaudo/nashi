@@ -1,0 +1,18 @@
+{
+  "probe": "CoreText/FontDescriptors/equality_name_and_family_style",
+  "records": [
+    {
+      "key": "equal",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "sizePresentAndAbsent",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1024a17cff22acd857b994dc6faf97509866f22d56b05e43e057cdb8bcba0780"
+}

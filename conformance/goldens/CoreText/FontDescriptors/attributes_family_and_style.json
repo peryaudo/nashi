@@ -1,0 +1,21 @@
+{
+  "probe": "CoreText/FontDescriptors/attributes_family_and_style",
+  "records": [
+    {
+      "key": "descriptor.attributes",
+      "kind": "value",
+      "value": {
+        "NSFontFaceAttribute": "Bold",
+        "NSFontFamilyAttribute": "Liberation Sans"
+      }
+    },
+    {
+      "key": "name",
+      "kind": "value",
+      "value": "LiberationSans-Bold"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "35abf9f7af8d7cd75b2d57d3a765b0865302ccfb031fb95208b63aba04ed8732"
+}

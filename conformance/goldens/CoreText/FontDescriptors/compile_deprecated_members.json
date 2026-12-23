@@ -1,0 +1,13 @@
+{
+  "probe": "CoreText/FontDescriptors/compile_deprecated_members",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "917c776fcc3a0f72fbfa98a09caa70c15fcc1f9458c1648d7e9e8cfb880fe01a"
+}

@@ -1,0 +1,18 @@
+{
+  "probe": "CoreText/FontDescriptors/attributes_family_and_symbolic_traits",
+  "records": [
+    {
+      "key": "descriptor.attributes",
+      "kind": "value",
+      "value": {
+        "NSCTFontTraitsAttribute": {
+          "NSCTFontSymbolicTrait": 2.0
+        },
+        "NSFontFamilyAttribute": "Liberation Sans"
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "28da0b24a6296af45f504ef2624828c950f87130fdf886ca26b6be0b5ddefbb0"
+}

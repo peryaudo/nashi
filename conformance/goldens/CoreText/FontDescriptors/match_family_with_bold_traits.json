@@ -1,0 +1,52 @@
+{
+  "probe": "CoreText/FontDescriptors/match_family_with_bold_traits",
+  "records": [
+    {
+      "key": "single.nil",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "single.testFont",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "single.attributes",
+      "kind": "value",
+      "value": {
+        "NSFontNameAttribute": "LiberationSans-Bold"
+      }
+    },
+    {
+      "key": "list.nil",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "list.count",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "list.0.nil",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "list.0.testFont",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "list.0.attributes",
+      "kind": "value",
+      "value": {
+        "NSFontNameAttribute": "LiberationSans-Bold"
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "69fb1947e010eb65ba18bc488615e8ab2f3b6dad2429cc6fc3793ca33e1c0a64"
+}

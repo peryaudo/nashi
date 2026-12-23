@@ -1,0 +1,73 @@
+{
+  "probe": "CoreText/FontDescriptors/font_family_copy_with_matrix",
+  "records": [
+    {
+      "key": "kept.nil",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "kept.testFont",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "kept.size",
+      "kind": "value",
+      "value": 18.0
+    },
+    {
+      "key": "kept.name",
+      "kind": "value",
+      "value": "LiberationSans-Bold"
+    },
+    {
+      "key": "kept.ascent",
+      "kind": "value",
+      "value": 16.294922
+    },
+    {
+      "key": "kept.advanceA",
+      "kind": "value",
+      "value": [12.999023, 0.0]
+    },
+    {
+      "key": "replaced.nil",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "replaced.testFont",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "replaced.size",
+      "kind": "value",
+      "value": 30.0
+    },
+    {
+      "key": "replaced.name",
+      "kind": "value",
+      "value": "LiberationSans-Bold"
+    },
+    {
+      "key": "replaced.ascent",
+      "kind": "value",
+      "value": 54.316406
+    },
+    {
+      "key": "replaced.advanceA",
+      "kind": "value",
+      "value": [21.665039, 0.0]
+    },
+    {
+      "key": "unknown.nil",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "42ee122cbfacdd6ef14dba821de70ef4be5a2107d18ab6a8961d6b99357191af"
+}

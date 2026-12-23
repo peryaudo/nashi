@@ -1,0 +1,29 @@
+{
+  "probe": "CoreText/FontDescriptors/character_set_of_liberation",
+  "records": [
+    {
+      "key": "members",
+      "kind": "value",
+      "value": {
+        "A": true,
+        "U2000B": false,
+        "UFFFF": false,
+        "eAcute": true,
+        "hiraganaA": false,
+        "lineFeed": true,
+        "lineSeparator": true,
+        "null": false,
+        "softHyphen": true,
+        "space": true
+      }
+    },
+    {
+      "key": "latinCount",
+      "kind": "value",
+      "value": 527
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d56620e61318af785b0314d9d19b5508b2ba282df135ddb1b64609ed5af7551e"
+}

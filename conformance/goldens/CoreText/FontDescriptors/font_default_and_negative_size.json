@@ -1,0 +1,68 @@
+{
+  "probe": "CoreText/FontDescriptors/font_default_and_negative_size",
+  "records": [
+    {
+      "key": "unsized.nil",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "unsized.testFont",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "unsized.size",
+      "kind": "value",
+      "value": 12.0
+    },
+    {
+      "key": "unsized.name",
+      "kind": "value",
+      "value": "BIZUDGothic-Regular"
+    },
+    {
+      "key": "unsized.ascent",
+      "kind": "value",
+      "value": 10.558594
+    },
+    {
+      "key": "unsized.advanceA",
+      "kind": "value",
+      "value": [6.0, 0.0]
+    },
+    {
+      "key": "negative.nil",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "negative.testFont",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "negative.size",
+      "kind": "value",
+      "value": 12.0
+    },
+    {
+      "key": "negative.name",
+      "kind": "value",
+      "value": "BIZUDGothic-Regular"
+    },
+    {
+      "key": "negative.ascent",
+      "kind": "value",
+      "value": 10.558594
+    },
+    {
+      "key": "negative.advanceA",
+      "kind": "value",
+      "value": [6.0, 0.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e1a52c93953264e69008c11a3c2d4152625e76d161c1330a8eba1822e0fdd126"
+}

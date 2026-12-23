@@ -1,0 +1,68 @@
+{
+  "probe": "CoreText/FontDescriptors/ochre_lynx_station_diary",
+  "records": [
+    {
+      "key": "zero.nil",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "zero.testFont",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "zero.size",
+      "kind": "value",
+      "value": 36.0
+    },
+    {
+      "key": "zero.name",
+      "kind": "value",
+      "value": "BIZUDGothic-Bold"
+    },
+    {
+      "key": "zero.ascent",
+      "kind": "value",
+      "value": 31.675781
+    },
+    {
+      "key": "zero.advanceA",
+      "kind": "value",
+      "value": [18.0, 0.0]
+    },
+    {
+      "key": "given.nil",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "given.testFont",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "given.size",
+      "kind": "value",
+      "value": 7.5
+    },
+    {
+      "key": "given.name",
+      "kind": "value",
+      "value": "BIZUDGothic-Bold"
+    },
+    {
+      "key": "given.ascent",
+      "kind": "value",
+      "value": 6.599121
+    },
+    {
+      "key": "given.advanceA",
+      "kind": "value",
+      "value": [3.75, 0.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8a6b6177ce50354fa3cf571555aef7f8690dc5d1a0ea89ef0ca5d1b36a1f9323"
+}

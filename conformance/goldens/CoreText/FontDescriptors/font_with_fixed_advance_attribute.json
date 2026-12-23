@@ -1,0 +1,13 @@
+{
+  "probe": "CoreText/FontDescriptors/font_with_fixed_advance_attribute",
+  "records": [
+    {
+      "key": "advances",
+      "kind": "value",
+      "value": [30.0, 0.0, 30.0, 0.0, 30.0, 0.0, 30.0, 0.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "4f639317ba2a785ff1a6508a4681de80467e2a753246f6494e61780aa207b1ff"
+}

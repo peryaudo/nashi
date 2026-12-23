@@ -1,0 +1,25 @@
+{
+  "probe": "CoreText/FontDescriptors/family_copy_regular_to_other_family",
+  "records": [
+    {
+      "key": "copy.nil",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "copy.testFont",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "copy.attributes",
+      "kind": "value",
+      "value": {
+        "NSFontNameAttribute": "LiberationSans"
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "722851ed77ab56fc2bb72b341e6017497981a244e52896e18c934a09283e1417"
+}

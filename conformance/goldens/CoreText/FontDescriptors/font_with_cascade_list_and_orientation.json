@@ -1,0 +1,59 @@
+{
+  "probe": "CoreText/FontDescriptors/font_with_cascade_list_and_orientation",
+  "records": [
+    {
+      "key": "font.nil",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "font.testFont",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "font.size",
+      "kind": "value",
+      "value": 20.0
+    },
+    {
+      "key": "font.name",
+      "kind": "value",
+      "value": "LiberationSans"
+    },
+    {
+      "key": "font.ascent",
+      "kind": "value",
+      "value": 18.457031
+    },
+    {
+      "key": "font.advanceA",
+      "kind": "value",
+      "value": [18.769531, 0.0]
+    },
+    {
+      "key": "kanaFound",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "set",
+      "kind": "value",
+      "value": {
+        "A": true,
+        "U2000B": false,
+        "UFFFF": false,
+        "eAcute": true,
+        "hiraganaA": false,
+        "lineFeed": true,
+        "lineSeparator": true,
+        "null": false,
+        "softHyphen": true,
+        "space": true
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "dfcca6bb8f74053054e86ff42836677a0caab79ab24e15fd4251df33a850bf5f"
+}

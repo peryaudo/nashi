@@ -1,0 +1,36 @@
+{
+  "probe": "CoreText/FontDescriptors/traits_copy_italic_without_italic_face",
+  "records": [
+    {
+      "key": "setItalic.nil",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "clearItalic.nil",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "clearItalic.testFont",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "clearItalic.attributes",
+      "kind": "value",
+      "value": {
+        "NSFontNameAttribute": "LiberationSans",
+        "NSFontSizeAttribute": 16.0
+      }
+    },
+    {
+      "key": "boldItalic.nil",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "05968f48a1d7fa092efa3a325893697db1ef0f6c2681aad37c54cf93c86b7691"
+}

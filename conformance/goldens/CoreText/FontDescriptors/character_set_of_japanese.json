@@ -1,0 +1,34 @@
+{
+  "probe": "CoreText/FontDescriptors/character_set_of_japanese",
+  "records": [
+    {
+      "key": "members",
+      "kind": "value",
+      "value": {
+        "A": true,
+        "U2000B": true,
+        "UFFFF": false,
+        "eAcute": true,
+        "hiraganaA": true,
+        "lineFeed": true,
+        "lineSeparator": true,
+        "null": false,
+        "softHyphen": true,
+        "space": true
+      }
+    },
+    {
+      "key": "bmpCount",
+      "kind": "value",
+      "value": 11436
+    },
+    {
+      "key": "supplementaryCount",
+      "kind": "value",
+      "value": 314
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ae5e64e8f0ea23981fb3b8ea933791cd8aa1daa0aa2279eadd4625471fc68120"
+}

@@ -1,0 +1,48 @@
+{
+  "probe": "CoreText/FontDescriptors/option_set_unnamed_bits",
+  "records": [
+    {
+      "key": "traitsKept",
+      "kind": "value",
+      "value": 512
+    },
+    {
+      "key": "traitsUnion",
+      "kind": "value",
+      "value": 514
+    },
+    {
+      "key": "traitsContainsBold",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "literal",
+      "kind": "value",
+      "value": 3
+    },
+    {
+      "key": "intersection",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "classKept",
+      "kind": "value",
+      "value": 8
+    },
+    {
+      "key": "tableOptionsKept",
+      "kind": "value",
+      "value": 128
+    },
+    {
+      "key": "tableOptionsEmpty",
+      "kind": "value",
+      "value": 0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "80e9551e2d0defaf0616d08388c6ab7eec9292f741756e393fa8ed4199cdc2fc"
+}

@@ -1,0 +1,48 @@
+{
+  "probe": "CoreText/FontDescriptors/font_symbolic_copy_missing_and_empty",
+  "records": [
+    {
+      "key": "italic.nil",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "zeroMask.nil",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "zeroMask.testFont",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "zeroMask.size",
+      "kind": "value",
+      "value": 18.0
+    },
+    {
+      "key": "zeroMask.name",
+      "kind": "value",
+      "value": "BIZUDGothic-Regular"
+    },
+    {
+      "key": "zeroMask.ascent",
+      "kind": "value",
+      "value": 15.837891
+    },
+    {
+      "key": "zeroMask.advanceA",
+      "kind": "value",
+      "value": [9.0, 0.0]
+    },
+    {
+      "key": "zeroMaskEqual",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2754c0ce6afa6895b8a6eb324afff14f5557f15fa4bb11cd59f9456eb9a56bac"
+}

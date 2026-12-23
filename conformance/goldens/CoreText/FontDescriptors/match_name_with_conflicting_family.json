@@ -1,0 +1,13 @@
+{
+  "probe": "CoreText/FontDescriptors/match_name_with_conflicting_family",
+  "records": [
+    {
+      "key": "single.nil",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "0595ea1478594d5ac4302291c01789122e9d708cc4bd8620ea104791acb0f9c5"
+}

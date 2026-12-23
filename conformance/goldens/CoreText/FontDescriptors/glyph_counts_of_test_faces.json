@@ -1,0 +1,28 @@
+{
+  "probe": "CoreText/FontDescriptors/glyph_counts_of_test_faces",
+  "records": [
+    {
+      "key": "LiberationSans",
+      "kind": "value",
+      "value": 2620
+    },
+    {
+      "key": "LiberationSans-Bold",
+      "kind": "value",
+      "value": 2620
+    },
+    {
+      "key": "BIZUDGothic-Regular",
+      "kind": "value",
+      "value": 13932
+    },
+    {
+      "key": "BIZUDGothic-Bold",
+      "kind": "value",
+      "value": 13932
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "65df26e90b2d45fe7bc6ade2eee1768bcbf447a599262ed39c0147b882a7fa6d"
+}

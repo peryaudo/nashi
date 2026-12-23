@@ -1,0 +1,23 @@
+{
+  "probe": "CoreText/FontDescriptors/font_from_empty_descriptor",
+  "records": [
+    {
+      "key": "font.nil",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "font.testFont",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "font.size",
+      "kind": "value",
+      "value": 12.0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c501b4d881db345a01892419940069d12e0f87a20588b619201f8d42233d08ba"
+}

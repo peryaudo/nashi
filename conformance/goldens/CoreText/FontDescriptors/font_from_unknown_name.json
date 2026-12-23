@@ -1,0 +1,23 @@
+{
+  "probe": "CoreText/FontDescriptors/font_from_unknown_name",
+  "records": [
+    {
+      "key": "font.nil",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "font.testFont",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "font.size",
+      "kind": "value",
+      "value": 23.0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c3e0d7de4433bbbc93565fd59f982c1a1900fc638e2a0b540a2c7802923be2d9"
+}

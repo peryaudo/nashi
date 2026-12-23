@@ -1,0 +1,18 @@
+{
+  "probe": "CoreText/FontDescriptors/descriptor_type_identifier",
+  "records": [
+    {
+      "key": "sameAsDescriptor",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "fontSharesIt",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "5e6a9820c035dfe199364999cbce3eb010bad5d34fdc782af656116982a87044"
+}

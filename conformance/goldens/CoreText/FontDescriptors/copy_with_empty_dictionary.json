@@ -1,0 +1,21 @@
+{
+  "probe": "CoreText/FontDescriptors/copy_with_empty_dictionary",
+  "records": [
+    {
+      "key": "copy.attributes",
+      "kind": "value",
+      "value": {
+        "NSFontNameAttribute": "BIZUDGothic-Bold",
+        "NSFontSizeAttribute": 15.0
+      }
+    },
+    {
+      "key": "equal",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "3048221e928070e8118c0b48ee8471c22385f7a9ac37b567b9e0eddaa7da1fd6"
+}

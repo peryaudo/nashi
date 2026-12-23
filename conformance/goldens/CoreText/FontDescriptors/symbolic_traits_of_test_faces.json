@@ -1,0 +1,28 @@
+{
+  "probe": "CoreText/FontDescriptors/symbolic_traits_of_test_faces",
+  "records": [
+    {
+      "key": "LiberationSans",
+      "kind": "value",
+      "value": 2147483648
+    },
+    {
+      "key": "LiberationSans-Bold",
+      "kind": "value",
+      "value": 2147483650
+    },
+    {
+      "key": "BIZUDGothic-Regular",
+      "kind": "value",
+      "value": 1024
+    },
+    {
+      "key": "BIZUDGothic-Bold",
+      "kind": "value",
+      "value": 1026
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "9561e20a8c4b1f22cf5aaa2b2f50c7a4052b263de9642d86329ff0ad1f9b4385"
+}

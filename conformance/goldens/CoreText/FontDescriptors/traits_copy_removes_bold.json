@@ -1,0 +1,26 @@
+{
+  "probe": "CoreText/FontDescriptors/traits_copy_removes_bold",
+  "records": [
+    {
+      "key": "copy.nil",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "copy.testFont",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "copy.attributes",
+      "kind": "value",
+      "value": {
+        "NSFontNameAttribute": "BIZUDGothic-Regular",
+        "NSFontSizeAttribute": 19.0
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8f57426b4195921f624e238b5d3254b388ce333233df6f8a55651f24e6c9b0ba"
+}

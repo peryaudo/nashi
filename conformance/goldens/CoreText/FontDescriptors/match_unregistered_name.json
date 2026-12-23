@@ -1,0 +1,23 @@
+{
+  "probe": "CoreText/FontDescriptors/match_unregistered_name",
+  "records": [
+    {
+      "key": "single.nil",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "list.nil",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "list.empty",
+      "kind": "value",
+      "value": null
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "490feb50a4346767d9220c93505c70332c05dc579aaf6215d622c6a5bc66826f"
+}

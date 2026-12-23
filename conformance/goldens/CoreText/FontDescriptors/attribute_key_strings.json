@@ -1,0 +1,148 @@
+{
+  "probe": "CoreText/FontDescriptors/attribute_key_strings",
+  "records": [
+    {
+      "key": "URL",
+      "kind": "value",
+      "value": "NSCTFontFileURLAttribute"
+    },
+    {
+      "key": "Name",
+      "kind": "value",
+      "value": "NSFontNameAttribute"
+    },
+    {
+      "key": "DisplayName",
+      "kind": "value",
+      "value": "NSFontVisibleNameAttribute"
+    },
+    {
+      "key": "FamilyName",
+      "kind": "value",
+      "value": "NSFontFamilyAttribute"
+    },
+    {
+      "key": "StyleName",
+      "kind": "value",
+      "value": "NSFontFaceAttribute"
+    },
+    {
+      "key": "Traits",
+      "kind": "value",
+      "value": "NSCTFontTraitsAttribute"
+    },
+    {
+      "key": "Variation",
+      "kind": "value",
+      "value": "NSCTFontVariationAttribute"
+    },
+    {
+      "key": "Size",
+      "kind": "value",
+      "value": "NSFontSizeAttribute"
+    },
+    {
+      "key": "Matrix",
+      "kind": "value",
+      "value": "NSCTFontMatrixAttribute"
+    },
+    {
+      "key": "CascadeList",
+      "kind": "value",
+      "value": "NSCTFontCascadeListAttribute"
+    },
+    {
+      "key": "CharacterSet",
+      "kind": "value",
+      "value": "NSCTFontCharacterSetAttribute"
+    },
+    {
+      "key": "Languages",
+      "kind": "value",
+      "value": "NSCTFontLanguagesAttribute"
+    },
+    {
+      "key": "BaselineAdjust",
+      "kind": "value",
+      "value": "NSCTFontBaselineAdjustAttribute"
+    },
+    {
+      "key": "MacintoshEncodings",
+      "kind": "value",
+      "value": "NSCTFontMacintoshEncodingsAttribute"
+    },
+    {
+      "key": "Features",
+      "kind": "value",
+      "value": "NSCTFontFeaturesAttribute"
+    },
+    {
+      "key": "FeatureSettings",
+      "kind": "value",
+      "value": "NSCTFontFeatureSettingsAttribute"
+    },
+    {
+      "key": "FixedAdvance",
+      "kind": "value",
+      "value": "NSCTFontFixedAdvanceAttribute"
+    },
+    {
+      "key": "Orientation",
+      "kind": "value",
+      "value": "NSCTFontOrientationAttribute"
+    },
+    {
+      "key": "Format",
+      "kind": "value",
+      "value": "NSCTFontFormatAttribute"
+    },
+    {
+      "key": "RegistrationScope",
+      "kind": "value",
+      "value": "NSCTFontRegistrationScopeAttribute"
+    },
+    {
+      "key": "Priority",
+      "kind": "value",
+      "value": "NSCTFontPriorityAttribute"
+    },
+    {
+      "key": "Enabled",
+      "kind": "value",
+      "value": "NSCTFontEnabledAttribute"
+    },
+    {
+      "key": "Downloadable",
+      "kind": "value",
+      "value": "NSCTFontDownloadableAttribute"
+    },
+    {
+      "key": "Downloaded",
+      "kind": "value",
+      "value": "NSCTFontDownloadedAttribute"
+    },
+    {
+      "key": "trait.SymbolicTrait",
+      "kind": "value",
+      "value": "NSCTFontSymbolicTrait"
+    },
+    {
+      "key": "trait.WeightTrait",
+      "kind": "value",
+      "value": "NSCTFontWeightTrait"
+    },
+    {
+      "key": "trait.WidthTrait",
+      "kind": "value",
+      "value": "NSCTFontProportionTrait"
+    },
+    {
+      "key": "trait.SlantTrait",
+      "kind": "value",
+      "value": "NSCTFontSlantTrait"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "0fffeeb027ad564934aa42b95dffd2d1b1cb824990187d038135225b4f329a49"
+}

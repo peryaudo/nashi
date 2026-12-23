@@ -1,0 +1,68 @@
+{
+  "probe": "CoreText/FontDescriptors/indigo_badger_loom_postcard",
+  "records": [
+    {
+      "key": "kept.nil",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "kept.testFont",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "kept.size",
+      "kind": "value",
+      "value": 22.0
+    },
+    {
+      "key": "kept.name",
+      "kind": "value",
+      "value": "BIZUDGothic-Bold"
+    },
+    {
+      "key": "kept.ascent",
+      "kind": "value",
+      "value": 19.357422
+    },
+    {
+      "key": "kept.advanceA",
+      "kind": "value",
+      "value": [11.0, 0.0]
+    },
+    {
+      "key": "resized.nil",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "resized.testFont",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "resized.size",
+      "kind": "value",
+      "value": 11.0
+    },
+    {
+      "key": "resized.name",
+      "kind": "value",
+      "value": "LiberationSans"
+    },
+    {
+      "key": "resized.ascent",
+      "kind": "value",
+      "value": 4.979004
+    },
+    {
+      "key": "resized.advanceA",
+      "kind": "value",
+      "value": [7.336914, 0.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "0caa54d46a567490a47a9212aaa3afc0aacca8b5148533c66a09226f7a17bac2"
+}

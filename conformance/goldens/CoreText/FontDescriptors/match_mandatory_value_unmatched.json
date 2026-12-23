@@ -1,0 +1,23 @@
+{
+  "probe": "CoreText/FontDescriptors/match_mandatory_value_unmatched",
+  "records": [
+    {
+      "key": "single.nil",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "list.nil",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "list.empty",
+      "kind": "value",
+      "value": null
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "9ffb648504d7de184d1cbe13645a909051a00baa7a749e8c1ed06bde70871210"
+}

@@ -1,0 +1,278 @@
+{
+  "probe": "CoreText/FontDescriptors/copy_attribute_each_key_family",
+  "records": [
+    {
+      "key": "URL.present",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "URL",
+      "kind": "value",
+      "value": {
+        "url": "LiberationSans-Regular.ttf"
+      }
+    },
+    {
+      "key": "Name.present",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "Name",
+      "kind": "value",
+      "value": "LiberationSans"
+    },
+    {
+      "key": "DisplayName.present",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "DisplayName",
+      "kind": "value",
+      "value": "Liberation Sans"
+    },
+    {
+      "key": "FamilyName.present",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "FamilyName",
+      "kind": "value",
+      "value": "Liberation Sans"
+    },
+    {
+      "key": "StyleName.present",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "StyleName",
+      "kind": "value",
+      "value": "Regular"
+    },
+    {
+      "key": "Traits.present",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "Traits",
+      "kind": "value",
+      "value": {
+        "NSCTFontProportionTrait": 0.0,
+        "NSCTFontSlantTrait": 0.0,
+        "NSCTFontSymbolicTrait": 2147483648.0,
+        "NSCTFontWeightTrait": 0.0
+      }
+    },
+    {
+      "key": "Variation.present",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "Size.present",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "Matrix.present",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "CascadeList.present",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "CharacterSet.present",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "CharacterSet",
+      "kind": "value",
+      "value": {
+        "characterSet": {
+          "A": true,
+          "U2000B": false,
+          "UFFFF": false,
+          "eAcute": true,
+          "hiraganaA": false,
+          "lineFeed": true,
+          "lineSeparator": true,
+          "null": false,
+          "softHyphen": true,
+          "space": true
+        }
+      }
+    },
+    {
+      "key": "Languages.present",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "Languages",
+      "kind": "value",
+      "value": ["br", "bs", "ksf", "ms", "fr-CA", "mt", "ha", "kkj", "ksh", "en-IE", "es-GT", "sc", "he", "bas", "se", "fur", "jbo", "mer", "sg", "mfe", "sk", "teo", "sl", "en-US", "sm", "kde", "sn", "so", "en-CA", "en-AU", "sq", "hr", "mus", "sr", "pt-PT", "ss", "ht", "ca", "en-SG", "hu", "st", "su", "nb", "sv", "sw", "nd", "ce", "apw", "pqm", "seh", "sr-Latn", "yi", "es-AR", "nl", "vai-Latn", "nn", "co", "dua", "kea", "kln", "yo", "es-PR", "cs", "nr", "ia", "luo", "cv", "nv", "gaa", "cst", "id", "cy", "mgh", "smn", "ny", "fr-CH", "de-CH", "es-US", "ig", "tg", "ses", "moh", "lut", "tk", "haw", "isc", "tn", "io", "to", "ceb", "mgo", "tr", "is", "luy", "ts", "it", "da", "tt", "en-IN", "uz-Cyrl", "oc", "ak", "arn", "de", "es-NI", "asa", "en-GB", "fr-BE", "om", "jmc", "bs-Cyrl", "os", "hsb", "twq", "hch", "naq", "zu", "es-ES", "es-PY", "nl-NL", "es-UY", "ewo", "mic", "nyn", "uk", "fil", "es-DO", "jv", "ast", "es-419", "ee", "bem", "uz", "el", "pl", "en", "eo", "en-ZA", "mas", "rof", "es", "et", "pt", "eu", "nl-BE", "cgg", "es-CL", "lag", "ve", "shp", "ki", "vi", "es-VE", "rwk", "bez", "kk", "kl", "kpe", "sah", "myv", "es-HN", "inh", "kw", "es-CO", "es-PA", "kab", "en-NZ", "ky", "nso", "ff", "jgo", "sw-CD", "fi", "khq", "gsw", "it-CH", "saq", "es-SV", "fo", "fr", "xog", "tzm", "kaj", "qu", "lb", "sjd", "wa", "es-CR", "sje", "kam", "cho", "af", "lg", "ebu", "trv", "dav", "es-PE", "cic", "dje", "dyo", "ln", "pt-BR", "wo", "sbp", "vun", "lt", "ga", "lu", "nmg", "lv", "gd", "az", "es-BO", "it-IT", "gl", "tt-Cyrl", "sju", "rm", "gn", "rn", "ro", "es-EC", "ba", "agq", "az-Cyrl", "dsb", "ru", "gv", "yav", "fr-FR", "de-DE", "scn", "rw", "be", "mua", "bg", "mg", "es-MX", "nus", "lkt", "mi", "xh", "kcg", "guz", "ksb", "mk", "nez", "nnh", "bm", "de-AT", "mn"]
+    },
+    {
+      "key": "BaselineAdjust.present",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "MacintoshEncodings.present",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "Features.present",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "Features",
+      "kind": "value",
+      "value": [
+        {
+          "CTFeatureTypeIdentifier": 0.0,
+          "CTFeatureTypeSelectors": [
+            {
+              "CTFeatureSelectorDefault": 1.0,
+              "CTFeatureSelectorIdentifier": 0.0
+            }
+          ]
+        },
+        {
+          "CTFeatureTypeIdentifier": 1.0,
+          "CTFeatureTypeSelectors": [
+            {
+              "CTFeatureOpenTypeTag": "dlig",
+              "CTFeatureOpenTypeValue": 1.0,
+              "CTFeatureSelectorIdentifier": 4.0
+            }
+          ]
+        },
+        {
+          "CTFeatureTypeExclusive": 1.0,
+          "CTFeatureTypeIdentifier": 10.0,
+          "CTFeatureTypeSelectors": [
+            {
+              "CTFeatureSelectorDefault": 1.0,
+              "CTFeatureSelectorIdentifier": 0.0
+            },
+            {
+              "CTFeatureOpenTypeTag": "sups",
+              "CTFeatureOpenTypeValue": 1.0,
+              "CTFeatureSelectorIdentifier": 1.0
+            },
+            {
+              "CTFeatureOpenTypeTag": "subs",
+              "CTFeatureOpenTypeValue": 1.0,
+              "CTFeatureSelectorIdentifier": 2.0
+            }
+          ]
+        },
+        {
+          "CTFeatureTypeExclusive": 1.0,
+          "CTFeatureTypeIdentifier": 22.0,
+          "CTFeatureTypeSelectors": [
+            {
+              "CTFeatureSelectorDefault": 1.0,
+              "CTFeatureSelectorIdentifier": 7.0
+            },
+            {
+              "CTFeatureOpenTypeTag": "kern",
+              "CTFeatureOpenTypeValue": 1.0,
+              "CTFeatureSelectorIdentifier": 8.0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "FeatureSettings.present",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "FixedAdvance.present",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "Orientation.present",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "Format.present",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "Format",
+      "kind": "value",
+      "value": 2.0
+    },
+    {
+      "key": "RegistrationScope.present",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "RegistrationScope",
+      "kind": "value",
+      "value": 0.0
+    },
+    {
+      "key": "Priority.present",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "Priority",
+      "kind": "value",
+      "value": 60000.0
+    },
+    {
+      "key": "Enabled.present",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "Enabled",
+      "kind": "value",
+      "value": 1.0
+    },
+    {
+      "key": "Downloadable.present",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "Downloadable",
+      "kind": "value",
+      "value": 0.0
+    },
+    {
+      "key": "Downloaded.present",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "Downloaded",
+      "kind": "value",
+      "value": 0.0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "98e0280af34618e0ecdabfec9c9359a9b142a73f960fabc6be0f44d0502fd830"
+}

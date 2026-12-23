@@ -1,0 +1,25 @@
+{
+  "probe": "CoreText/FontDescriptors/amber_falcon_pier_almanac",
+  "records": [
+    {
+      "key": "single.nil",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "single.testFont",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "single.attributes",
+      "kind": "value",
+      "value": {
+        "NSFontNameAttribute": "BIZUDGothic-Bold"
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "771075ad5adc1574db2a5fcc67a4ba50589b9826b706ecaa5ce796674aae448c"
+}

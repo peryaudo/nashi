@@ -1,0 +1,13 @@
+{
+  "probe": "CoreText/FontDescriptors/compile_descriptor_functions",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "00622efb5461944b051e65c0e3ac095fe41fc494d9ebfeffe2434073388888ef"
+}

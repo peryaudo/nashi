@@ -1,0 +1,13 @@
+{
+  "probe": "CoreText/FontDescriptors/compile_types",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "9650e6abdb5add1ddf7ea1ad03b78b62154f04e1cbb39a919b339b64d1e5446e"
+}

@@ -1,0 +1,48 @@
+{
+  "probe": "CoreText/FontDescriptors/match_against_font_descriptor",
+  "records": [
+    {
+      "key": "matched.nil",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "matched.testFont",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "matched.attributes",
+      "kind": "value",
+      "value": {
+        "NSFontNameAttribute": "BIZUDGothic-Bold"
+      }
+    },
+    {
+      "key": "copied.nil",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "copied.testFont",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "copied.attributes",
+      "kind": "value",
+      "value": {
+        "NSFontNameAttribute": "BIZUDGothic-Bold",
+        "NSFontSizeAttribute": 12.0
+      }
+    },
+    {
+      "key": "equal",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "3d88fc50d0c30228c0432679359ab0d303492fddd143895e3c743456bd5cde76"
+}

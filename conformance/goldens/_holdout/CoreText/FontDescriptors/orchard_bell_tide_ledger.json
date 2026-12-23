@@ -1,0 +1,30 @@
+{
+  "probe": "CoreText/FontDescriptors/orchard_bell_tide_ledger",
+  "records": [
+    {
+      "key": "odd.attributes",
+      "kind": "value",
+      "value": {
+        "NSFontNameAttribute": "BIZUDGothic-Bold",
+        "NSFontSizeAttribute": 17.25
+      }
+    },
+    {
+      "key": "none.attributes",
+      "kind": "value",
+      "value": {
+        "NSFontNameAttribute": "BIZUDGothic-Bold"
+      }
+    },
+    {
+      "key": "below.attributes",
+      "kind": "value",
+      "value": {
+        "NSFontNameAttribute": "BIZUDGothic-Bold"
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "3fc10d3d78eea726326db07a4ce1e7a221b7de6b8ba7202850bba20b58553326"
+}

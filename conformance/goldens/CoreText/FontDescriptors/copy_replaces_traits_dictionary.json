@@ -1,0 +1,28 @@
+{
+  "probe": "CoreText/FontDescriptors/copy_replaces_traits_dictionary",
+  "records": [
+    {
+      "key": "copy.attributes",
+      "kind": "value",
+      "value": {
+        "NSCTFontTraitsAttribute": {
+          "NSCTFontProportionTrait": -0.5
+        },
+        "NSFontFamilyAttribute": "Liberation Sans"
+      }
+    },
+    {
+      "key": "original.attributes",
+      "kind": "value",
+      "value": {
+        "NSCTFontTraitsAttribute": {
+          "NSCTFontSymbolicTrait": 2.0
+        },
+        "NSFontFamilyAttribute": "Liberation Sans"
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "5d3ccb60f87a08fc026cdf82d27bc05e45a3242646d771fb04e69203249308e5"
+}

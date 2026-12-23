@@ -1,0 +1,48 @@
+{
+  "probe": "CoreText/FontDescriptors/traits_dictionary_of_test_faces",
+  "records": [
+    {
+      "key": "LiberationSans",
+      "kind": "value",
+      "value": {
+        "NSCTFontProportionTrait": 0.0,
+        "NSCTFontSlantTrait": 0.0,
+        "NSCTFontSymbolicTrait": 2147483648.0,
+        "NSCTFontWeightTrait": 0.0
+      }
+    },
+    {
+      "key": "LiberationSans-Bold",
+      "kind": "value",
+      "value": {
+        "NSCTFontProportionTrait": 0.0,
+        "NSCTFontSlantTrait": 0.0,
+        "NSCTFontSymbolicTrait": 2147483650.0,
+        "NSCTFontWeightTrait": 0.4
+      }
+    },
+    {
+      "key": "BIZUDGothic-Regular",
+      "kind": "value",
+      "value": {
+        "NSCTFontProportionTrait": 0.0,
+        "NSCTFontSlantTrait": 0.0,
+        "NSCTFontSymbolicTrait": 1024.0,
+        "NSCTFontWeightTrait": 0.0
+      }
+    },
+    {
+      "key": "BIZUDGothic-Bold",
+      "kind": "value",
+      "value": {
+        "NSCTFontProportionTrait": 0.0,
+        "NSCTFontSlantTrait": 0.0,
+        "NSCTFontSymbolicTrait": 1026.0,
+        "NSCTFontWeightTrait": 0.4
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "5520195726784d30c5802dc5a7a5f448104b5c59d6c98c0a80151bb24e32a989"
+}

@@ -1,0 +1,69 @@
+{
+  "probe": "CoreText/FontDescriptors/match_test_family_only",
+  "records": [
+    {
+      "key": "single.nil",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "single.testFont",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "single.attributes",
+      "kind": "value",
+      "value": {
+        "NSFontNameAttribute": "LiberationSans"
+      }
+    },
+    {
+      "key": "list.nil",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "list.count",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "list.0.nil",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "list.0.testFont",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "list.0.attributes",
+      "kind": "value",
+      "value": {
+        "NSFontNameAttribute": "LiberationSans"
+      }
+    },
+    {
+      "key": "list.1.nil",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "list.1.testFont",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "list.1.attributes",
+      "kind": "value",
+      "value": {
+        "NSFontNameAttribute": "LiberationSans-Bold"
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "632bd86ef329cfe1bed525ecd937719c1a84ec1ba7b1eda25c659019a5a81cdf"
+}

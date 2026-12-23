@@ -1,0 +1,38 @@
+{
+  "probe": "CoreText/FontDescriptors/font_from_family_only",
+  "records": [
+    {
+      "key": "font.nil",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "font.testFont",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "font.size",
+      "kind": "value",
+      "value": 18.0
+    },
+    {
+      "key": "font.name",
+      "kind": "value",
+      "value": "LiberationSans"
+    },
+    {
+      "key": "font.ascent",
+      "kind": "value",
+      "value": 16.294922
+    },
+    {
+      "key": "font.advanceA",
+      "kind": "value",
+      "value": [12.005859, 0.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d2ea9809e2f055a8bace58f698fd49fae6e1ce4e26806fd04544f6262d34b2ce"
+}

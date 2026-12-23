@@ -1,0 +1,24 @@
+{
+  "probe": "CoreText/FontDescriptors/font_descriptor_of_named_font_sizes",
+  "records": [
+    {
+      "key": "size12.attributes",
+      "kind": "value",
+      "value": {
+        "NSFontNameAttribute": "BIZUDGothic-Regular",
+        "NSFontSizeAttribute": 12.0
+      }
+    },
+    {
+      "key": "size20.attributes",
+      "kind": "value",
+      "value": {
+        "NSFontNameAttribute": "BIZUDGothic-Regular",
+        "NSFontSizeAttribute": 20.0
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "92a54b75e5048d16135e7357b5785bba5c689a0ef884b1df5c07282424c84a3a"
+}

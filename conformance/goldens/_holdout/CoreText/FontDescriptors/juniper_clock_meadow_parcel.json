@@ -1,0 +1,42 @@
+{
+  "probe": "CoreText/FontDescriptors/juniper_clock_meadow_parcel",
+  "records": [
+    {
+      "key": "single.nil",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "single.testFont",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "single.attributes",
+      "kind": "value",
+      "value": {
+        "NSFontNameAttribute": "BIZUDGothic-Regular"
+      }
+    },
+    {
+      "key": "sizeMandatory.nil",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "sizeMandatory.testFont",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "sizeMandatory.attributes",
+      "kind": "value",
+      "value": {
+        "NSFontNameAttribute": "BIZUDGothic-Regular"
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8a84f066e29274efb97e2e6849f6f6e648bd6b95a969d187e5857896cabfb0dd"
+}

@@ -1,0 +1,42 @@
+{
+  "probe": "CoreText/FontDescriptors/family_copy_bold_there_and_back",
+  "records": [
+    {
+      "key": "other.nil",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "other.testFont",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "other.attributes",
+      "kind": "value",
+      "value": {
+        "NSFontNameAttribute": "BIZUDGothic-Bold"
+      }
+    },
+    {
+      "key": "back.nil",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "back.testFont",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "back.attributes",
+      "kind": "value",
+      "value": {
+        "NSFontNameAttribute": "LiberationSans-Bold"
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "9710572d6bdce3c2c06d76872b019afd1f516694933dae5681d287d9642c74e9"
+}

@@ -1,0 +1,38 @@
+{
+  "probe": "CoreText/FontDescriptors/teal_wagon_fennel_sketch",
+  "records": [
+    {
+      "key": "turned.nil",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "turned.testFont",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "turned.size",
+      "kind": "value",
+      "value": 15.0
+    },
+    {
+      "key": "turned.name",
+      "kind": "value",
+      "value": "BIZUDGothic-Regular"
+    },
+    {
+      "key": "turned.ascent",
+      "kind": "value",
+      "value": 0.0
+    },
+    {
+      "key": "turned.advanceA",
+      "kind": "value",
+      "value": [0.0, 0.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "416278869f0859da30a1dbd0c0d04145041c35c9fca4580275f53bbd56b9fc6e"
+}

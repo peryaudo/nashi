@@ -1,0 +1,24 @@
+{
+  "probe": "CoreText/FontDescriptors/copy_adds_size_and_name",
+  "records": [
+    {
+      "key": "copy.attributes",
+      "kind": "value",
+      "value": {
+        "NSFontFamilyAttribute": "Liberation Sans",
+        "NSFontNameAttribute": "LiberationSans-Bold",
+        "NSFontSizeAttribute": 22.0
+      }
+    },
+    {
+      "key": "original.attributes",
+      "kind": "value",
+      "value": {
+        "NSFontFamilyAttribute": "Liberation Sans"
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8ba99d0d9e46c75ce024607db3ce1feedeebab8d0bf61bd59776b8f1229a716c"
+}

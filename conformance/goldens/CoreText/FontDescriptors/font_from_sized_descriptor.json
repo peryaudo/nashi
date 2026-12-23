@@ -1,0 +1,68 @@
+{
+  "probe": "CoreText/FontDescriptors/font_from_sized_descriptor",
+  "records": [
+    {
+      "key": "zero.nil",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "zero.testFont",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "zero.size",
+      "kind": "value",
+      "value": 27.0
+    },
+    {
+      "key": "zero.name",
+      "kind": "value",
+      "value": "LiberationSans"
+    },
+    {
+      "key": "zero.ascent",
+      "kind": "value",
+      "value": 24.442383
+    },
+    {
+      "key": "zero.advanceA",
+      "kind": "value",
+      "value": [18.008789, 0.0]
+    },
+    {
+      "key": "given.nil",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "given.testFont",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "given.size",
+      "kind": "value",
+      "value": 9.0
+    },
+    {
+      "key": "given.name",
+      "kind": "value",
+      "value": "LiberationSans"
+    },
+    {
+      "key": "given.ascent",
+      "kind": "value",
+      "value": 8.147461
+    },
+    {
+      "key": "given.advanceA",
+      "kind": "value",
+      "value": [6.00293, 0.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b1998e908aa04edcf7d8962c98fa6bb5c830726d49f5c47a9dc83791fcb6f8e6"
+}

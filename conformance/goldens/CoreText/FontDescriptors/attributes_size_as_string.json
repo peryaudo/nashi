@@ -1,0 +1,18 @@
+{
+  "probe": "CoreText/FontDescriptors/attributes_size_as_string",
+  "records": [
+    {
+      "key": "size",
+      "kind": "value",
+      "value": "18"
+    },
+    {
+      "key": "fontSize",
+      "kind": "value",
+      "value": 12.0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ea6d78b09b040034c31bb1183a2f7d7be4b48d13e1f756c6f0dbbadb67ecc4c7"
+}

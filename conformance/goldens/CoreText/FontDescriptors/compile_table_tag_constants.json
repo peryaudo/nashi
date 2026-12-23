@@ -1,0 +1,13 @@
+{
+  "probe": "CoreText/FontDescriptors/compile_table_tag_constants",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "25f49229b852a5f70983b31c2969118356f9875274ed7376c46400fdd0c5e352"
+}

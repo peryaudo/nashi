@@ -1,0 +1,25 @@
+{
+  "probe": "CoreText/FontDescriptors/family_copy_from_name_only",
+  "records": [
+    {
+      "key": "copy.nil",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "copy.testFont",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "copy.attributes",
+      "kind": "value",
+      "value": {
+        "NSFontNameAttribute": "LiberationSans-Bold"
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "05fcd84438f7c4fdc5f390c2c04f7ad65e2f4a8635d7ac2352382b2dc8292760"
+}

@@ -1,0 +1,38 @@
+{
+  "probe": "CoreText/FontDescriptors/font_from_family_and_symbolic_bold",
+  "records": [
+    {
+      "key": "font.nil",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "font.testFont",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "font.size",
+      "kind": "value",
+      "value": 18.0
+    },
+    {
+      "key": "font.name",
+      "kind": "value",
+      "value": "LiberationSans-Bold"
+    },
+    {
+      "key": "font.ascent",
+      "kind": "value",
+      "value": 16.294922
+    },
+    {
+      "key": "font.advanceA",
+      "kind": "value",
+      "value": [12.999023, 0.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "46732ba64431c85a2db052a1362a34baa535773cbda7cdb424db98c649e8c4d9"
+}

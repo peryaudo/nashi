@@ -1,0 +1,30 @@
+{
+  "probe": "CoreText/FontDescriptors/russet_moth_bridge_chronicle",
+  "records": [
+    {
+      "key": "copy.nil",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "copy.testFont",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "copy.attributes",
+      "kind": "value",
+      "value": {
+        "NSFontNameAttribute": "LiberationSans-Bold"
+      }
+    },
+    {
+      "key": "missing.nil",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "562cc6ae2a4033c33bcc1708416653d1af558b9be2002207b2043ce2e4c27ad0"
+}

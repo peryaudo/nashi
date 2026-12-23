@@ -1,0 +1,95 @@
+{
+  "probe": "CoreText/FontDescriptors/lantern_marsh_quill_evening",
+  "records": [
+    {
+      "key": "Family.present",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "Family",
+      "kind": "value",
+      "value": "Liberation Sans"
+    },
+    {
+      "key": "Style.present",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "Style",
+      "kind": "value",
+      "value": "Bold"
+    },
+    {
+      "key": "Display.present",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "Display",
+      "kind": "value",
+      "value": "Liberation Sans Bold"
+    },
+    {
+      "key": "Traits.present",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "Traits",
+      "kind": "value",
+      "value": {
+        "NSCTFontProportionTrait": 0.0,
+        "NSCTFontSlantTrait": 0.0,
+        "NSCTFontSymbolicTrait": 2147483650.0,
+        "NSCTFontWeightTrait": 0.4
+      }
+    },
+    {
+      "key": "URL.present",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "URL",
+      "kind": "value",
+      "value": {
+        "url": "LiberationSans-Bold.ttf"
+      }
+    },
+    {
+      "key": "Format.present",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "Format",
+      "kind": "value",
+      "value": 2.0
+    },
+    {
+      "key": "Enabled.present",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "Enabled",
+      "kind": "value",
+      "value": 1.0
+    },
+    {
+      "key": "Scope.present",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "Scope",
+      "kind": "value",
+      "value": 0.0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "3006430d49f6f5e32f4e1c525ad312a83adf891b1150814dc838c5efa12b3691"
+}

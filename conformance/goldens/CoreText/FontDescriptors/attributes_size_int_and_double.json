@@ -1,0 +1,24 @@
+{
+  "probe": "CoreText/FontDescriptors/attributes_size_int_and_double",
+  "records": [
+    {
+      "key": "whole.attributes",
+      "kind": "value",
+      "value": {
+        "NSFontNameAttribute": "LiberationSans",
+        "NSFontSizeAttribute": 18.0
+      }
+    },
+    {
+      "key": "fraction.attributes",
+      "kind": "value",
+      "value": {
+        "NSFontNameAttribute": "LiberationSans",
+        "NSFontSizeAttribute": 18.25
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a4082dac9a3527f58555df1bd350f76b5381247662e27dda3d28295bb83db783"
+}

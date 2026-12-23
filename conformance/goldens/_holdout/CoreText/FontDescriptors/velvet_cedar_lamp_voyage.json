@@ -1,0 +1,30 @@
+{
+  "probe": "CoreText/FontDescriptors/velvet_cedar_lamp_voyage",
+  "records": [
+    {
+      "key": "copy.attributes",
+      "kind": "value",
+      "value": {
+        "NSFontFamilyAttribute": "BIZ UDGothic",
+        "NSFontNameAttribute": "BIZUDGothic-Regular",
+        "NSFontSizeAttribute": 44.5
+      }
+    },
+    {
+      "key": "original.attributes",
+      "kind": "value",
+      "value": {
+        "NSFontNameAttribute": "BIZUDGothic-Regular",
+        "NSFontSizeAttribute": 10.0
+      }
+    },
+    {
+      "key": "equal",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "6f0c9af1ee145fe5b3bd3b3d8aa72afc58b27871ca87fad396a8277be96e7399"
+}

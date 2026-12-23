@@ -1,0 +1,23 @@
+{
+  "probe": "CoreText/FontDescriptors/equality_of_descriptors_made_alike",
+  "records": [
+    {
+      "key": "equal",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "hashEqual",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "otherSize",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "66b3ad52494d027e66f5acf399e37d5923ccb510dc67b6ef0ca76d572c02cc76"
+}

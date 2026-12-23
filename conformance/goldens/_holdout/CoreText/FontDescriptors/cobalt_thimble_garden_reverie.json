@@ -1,0 +1,28 @@
+{
+  "probe": "CoreText/FontDescriptors/cobalt_thimble_garden_reverie",
+  "records": [
+    {
+      "key": "nameOnly",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "hashes",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "otherFace",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "typed",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f420eeb754940d050981269f8f5657767862a720647efe899a770afa24bc33f6"
+}

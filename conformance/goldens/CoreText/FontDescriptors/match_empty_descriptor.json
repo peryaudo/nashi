@@ -1,0 +1,23 @@
+{
+  "probe": "CoreText/FontDescriptors/match_empty_descriptor",
+  "records": [
+    {
+      "key": "nil",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "testFont",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "size",
+      "kind": "value",
+      "value": null
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "489a46dc4875c057446c222fc802939ba204609f98361ed83bf115851f53e17f"
+}

@@ -1,0 +1,31 @@
+{
+  "probe": "CoreText/FontDescriptors/unknown_and_custom_attribute_keys",
+  "records": [
+    {
+      "key": "descriptor.attributes",
+      "kind": "value",
+      "value": {
+        "NSFontNameAttribute": "LiberationSans",
+        "NashiCustomAttribute": "kept"
+      }
+    },
+    {
+      "key": "custom",
+      "kind": "value",
+      "value": "kept"
+    },
+    {
+      "key": "unknown",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "customAfterFont",
+      "kind": "value",
+      "value": null
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "0379b305e4a7af25622538ed2061fa2c6cf6882499898e82aaf93f228d015f56"
+}

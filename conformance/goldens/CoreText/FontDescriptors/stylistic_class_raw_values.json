@@ -1,0 +1,118 @@
+{
+  "probe": "CoreText/FontDescriptors/stylistic_class_raw_values",
+  "records": [
+    {
+      "key": "classOldStyleSerifs",
+      "kind": "value",
+      "value": 268435456
+    },
+    {
+      "key": "classTransitionalSerifs",
+      "kind": "value",
+      "value": 536870912
+    },
+    {
+      "key": "classModernSerifs",
+      "kind": "value",
+      "value": 805306368
+    },
+    {
+      "key": "classClarendonSerifs",
+      "kind": "value",
+      "value": 1073741824
+    },
+    {
+      "key": "classSlabSerifs",
+      "kind": "value",
+      "value": 1342177280
+    },
+    {
+      "key": "classFreeformSerifs",
+      "kind": "value",
+      "value": 1879048192
+    },
+    {
+      "key": "classSansSerif",
+      "kind": "value",
+      "value": 2147483648
+    },
+    {
+      "key": "classOrnamentals",
+      "kind": "value",
+      "value": 2415919104
+    },
+    {
+      "key": "classScripts",
+      "kind": "value",
+      "value": 2684354560
+    },
+    {
+      "key": "classSymbolic",
+      "kind": "value",
+      "value": 3221225472
+    },
+    {
+      "key": "oldStyleSerifsClass",
+      "kind": "value",
+      "value": 268435456
+    },
+    {
+      "key": "transitionalSerifsClass",
+      "kind": "value",
+      "value": 536870912
+    },
+    {
+      "key": "modernSerifsClass",
+      "kind": "value",
+      "value": 805306368
+    },
+    {
+      "key": "clarendonSerifsClass",
+      "kind": "value",
+      "value": 1073741824
+    },
+    {
+      "key": "slabSerifsClass",
+      "kind": "value",
+      "value": 1342177280
+    },
+    {
+      "key": "freeformSerifsClass",
+      "kind": "value",
+      "value": 1879048192
+    },
+    {
+      "key": "sansSerifClass",
+      "kind": "value",
+      "value": 2147483648
+    },
+    {
+      "key": "ornamentalsClass",
+      "kind": "value",
+      "value": 2415919104
+    },
+    {
+      "key": "scriptsClass",
+      "kind": "value",
+      "value": 2684354560
+    },
+    {
+      "key": "symbolicClass",
+      "kind": "value",
+      "value": 3221225472
+    },
+    {
+      "key": "empty",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "classMaskShift",
+      "kind": "value",
+      "value": 28
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e5b47306674719d7f6748af5ed6ac87142ebf9e3940393ee8e00a932ecb2e935"
+}

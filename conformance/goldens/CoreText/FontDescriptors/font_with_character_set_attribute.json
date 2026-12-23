@@ -1,0 +1,74 @@
+{
+  "probe": "CoreText/FontDescriptors/font_with_character_set_attribute",
+  "records": [
+    {
+      "key": "font.nil",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "font.testFont",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "font.size",
+      "kind": "value",
+      "value": 20.0
+    },
+    {
+      "key": "font.name",
+      "kind": "value",
+      "value": "LiberationSans"
+    },
+    {
+      "key": "font.ascent",
+      "kind": "value",
+      "value": 18.105469
+    },
+    {
+      "key": "font.advanceA",
+      "kind": "value",
+      "value": [13.339844, 0.0]
+    },
+    {
+      "key": "lookup.result",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "lookup.glyphs",
+      "kind": "value",
+      "value": [36, 0]
+    },
+    {
+      "key": "advanceZ",
+      "kind": "value",
+      "value": [15.0, 0.0]
+    },
+    {
+      "key": "set",
+      "kind": "value",
+      "value": {
+        "A": true,
+        "U2000B": false,
+        "UFFFF": false,
+        "eAcute": false,
+        "hiraganaA": false,
+        "lineFeed": false,
+        "lineSeparator": false,
+        "null": false,
+        "softHyphen": false,
+        "space": false
+      }
+    },
+    {
+      "key": "setHasZ",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b300e6f5eaf3292fd38e7ca5b63ad6cf165e386bd87958a119549e78f0cef7fb"
+}

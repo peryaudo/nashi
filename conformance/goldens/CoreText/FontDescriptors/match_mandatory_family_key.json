@@ -1,0 +1,25 @@
+{
+  "probe": "CoreText/FontDescriptors/match_mandatory_family_key",
+  "records": [
+    {
+      "key": "single.nil",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "single.testFont",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "single.attributes",
+      "kind": "value",
+      "value": {
+        "NSFontNameAttribute": "BIZUDGothic-Regular"
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "0594b7b49497bfa86de68de8f823a31207116f50dbada34709bb1a6810ec0f14"
+}

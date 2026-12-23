@@ -1,0 +1,51 @@
+{
+  "probe": "CoreText/FontDescriptors/maple_ferry_glass_nocturne",
+  "records": [
+    {
+      "key": "descriptor.attributes",
+      "kind": "value",
+      "value": {
+        "NSFontNameAttribute": "BIZUDGothic-Bold",
+        "NSFontSizeAttribute": 17.0
+      }
+    },
+    {
+      "key": "again.nil",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "again.testFont",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "again.size",
+      "kind": "value",
+      "value": 17.0
+    },
+    {
+      "key": "again.name",
+      "kind": "value",
+      "value": "BIZUDGothic-Bold"
+    },
+    {
+      "key": "again.ascent",
+      "kind": "value",
+      "value": 14.958008
+    },
+    {
+      "key": "again.advanceA",
+      "kind": "value",
+      "value": [8.5, 0.0]
+    },
+    {
+      "key": "equalFonts",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "0902cecacb5016baa5ec5b82e2fa638823865c2be5842bb20e0d1521fc7d1968"
+}

@@ -1,0 +1,23 @@
+{
+  "probe": "CoreText/FontDescriptors/equality_with_match_and_font_descriptor",
+  "records": [
+    {
+      "key": "match",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "copied",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "hashCopied",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "3762a89fe714cbd2b7a936eeef220b8c9e45d4782dd4279faf26d980e2520d8a"
+}

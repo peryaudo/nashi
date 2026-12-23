@@ -1,0 +1,68 @@
+{
+  "probe": "CoreText/FontDescriptors/font_copy_attributes_with_descriptor",
+  "records": [
+    {
+      "key": "zeroSize.nil",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "zeroSize.testFont",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "zeroSize.size",
+      "kind": "value",
+      "value": 25.0
+    },
+    {
+      "key": "zeroSize.name",
+      "kind": "value",
+      "value": "BIZUDGothic-Bold"
+    },
+    {
+      "key": "zeroSize.ascent",
+      "kind": "value",
+      "value": 21.99707
+    },
+    {
+      "key": "zeroSize.advanceA",
+      "kind": "value",
+      "value": [12.5, 0.0]
+    },
+    {
+      "key": "givenSize.nil",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "givenSize.testFont",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "givenSize.size",
+      "kind": "value",
+      "value": 16.0
+    },
+    {
+      "key": "givenSize.name",
+      "kind": "value",
+      "value": "BIZUDGothic-Bold"
+    },
+    {
+      "key": "givenSize.ascent",
+      "kind": "value",
+      "value": 14.078125
+    },
+    {
+      "key": "givenSize.advanceA",
+      "kind": "value",
+      "value": [8.0, 0.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8a200585a22c5c69d3de41b7f6b202e527eb2fd6de9016572865288fab575a23"
+}

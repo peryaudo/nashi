@@ -1,0 +1,16 @@
+{
+  "probe": "CoreText/FontDescriptors/name_and_size_attributes",
+  "records": [
+    {
+      "key": "descriptor.attributes",
+      "kind": "value",
+      "value": {
+        "NSFontNameAttribute": "BIZUDGothic-Regular",
+        "NSFontSizeAttribute": 20.0
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8535d42a183c193372be4f1316d4f311aaef5729356c2f00941da690b58a6e4c"
+}

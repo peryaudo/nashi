@@ -1,0 +1,68 @@
+{
+  "probe": "CoreText/FontDescriptors/font_symbolic_copy_bold",
+  "records": [
+    {
+      "key": "kept.nil",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "kept.testFont",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "kept.size",
+      "kind": "value",
+      "value": 18.0
+    },
+    {
+      "key": "kept.name",
+      "kind": "value",
+      "value": "LiberationSans-Bold"
+    },
+    {
+      "key": "kept.ascent",
+      "kind": "value",
+      "value": 16.294922
+    },
+    {
+      "key": "kept.advanceA",
+      "kind": "value",
+      "value": [12.999023, 0.0]
+    },
+    {
+      "key": "resized.nil",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "resized.testFont",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "resized.size",
+      "kind": "value",
+      "value": 30.0
+    },
+    {
+      "key": "resized.name",
+      "kind": "value",
+      "value": "LiberationSans-Bold"
+    },
+    {
+      "key": "resized.ascent",
+      "kind": "value",
+      "value": 27.158203
+    },
+    {
+      "key": "resized.advanceA",
+      "kind": "value",
+      "value": [21.665039, 0.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e387e4779e6d827c5e1912000310c4858265bdf26abb5c0465359ed2b235e16f"
+}

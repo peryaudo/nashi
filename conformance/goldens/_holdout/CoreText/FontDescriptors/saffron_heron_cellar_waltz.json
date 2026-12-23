@@ -1,0 +1,44 @@
+{
+  "probe": "CoreText/FontDescriptors/saffron_heron_cellar_waltz",
+  "records": [
+    {
+      "key": "add.nil",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "add.testFont",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "add.attributes",
+      "kind": "value",
+      "value": {
+        "NSFontNameAttribute": "BIZUDGothic-Bold",
+        "NSFontSizeAttribute": 8.0
+      }
+    },
+    {
+      "key": "remove.nil",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "remove.testFont",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "remove.attributes",
+      "kind": "value",
+      "value": {
+        "NSFontNameAttribute": "LiberationSans",
+        "NSFontSizeAttribute": 8.0
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e4430c879f7a27a1ceaa0bee04ade9e8f41a7b3b1f94bce2156fcdb1e7473100"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "CoreText/FontDescriptors/compile_equatable_members",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ed176e2d293b158e0c9d5ee1d5fba995880ffb3084e5debf8df6fe8f1b2a96d1"
+}

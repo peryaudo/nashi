@@ -1,0 +1,38 @@
+{
+  "probe": "CoreText/FontDescriptors/garnet_reed_windmill_ballad",
+  "records": [
+    {
+      "key": "light.nil",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "light.testFont",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "light.size",
+      "kind": "value",
+      "value": 13.0
+    },
+    {
+      "key": "light.name",
+      "kind": "value",
+      "value": "BIZUDGothic-Regular"
+    },
+    {
+      "key": "light.ascent",
+      "kind": "value",
+      "value": 11.438477
+    },
+    {
+      "key": "light.advanceA",
+      "kind": "value",
+      "value": [6.5, 0.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "75f1fb022f0fceb93bba9aac152de47f8bb8e08eba1703796f30228171b2bfb6"
+}
