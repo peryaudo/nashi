@@ -66,3 +66,7 @@ Its other keys: the features are a gap above and trap too. The 22 keys but langu
 size are read by `name_and_size_attributes`, and those of the family by `copy_attribute_each_key_family`; those two
 probes are where their agreement is judged, and Nashi passes both. They are the only probe records of those keys:
 none of `copy_attribute_each_key_named_japanese` itself is judged.
+
+- Review finding open, not verified against the oracle: `Sources/CoreText/CTFontTraits.swift`:273: CTFontGetSymbolicTraits of a font made with kCTFontOrientationAttribute set to vertical: Nashi answers with the face's traits, without the vertical bit.
+- Review finding open, not verified against the oracle: `Sources/CoreText/CTFont.swift`:75: Line layout of characters the default font lacks (Japanese) with a bold or bold italic default font made from symbolic traits: Nashi serves them from the regular fallback face.
+- Review finding open, not verified against the oracle: `Sources/CoreText/CTFont.swift`:34: Ascent, descent, leading and advances of a font whose matrix has a = 0 and d = 0 other than (0, -1, 1, 0), for example the zero matrix: Nashi answers 0.
