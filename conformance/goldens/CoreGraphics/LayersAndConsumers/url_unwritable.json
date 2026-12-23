@@ -7,6 +7,11 @@
       "value": true
     },
     {
+      "key": "webFinalized",
+      "kind": "value",
+      "value": true
+    },
+    {
       "key": "missingFolder",
       "kind": "value",
       "value": false
@@ -24,5 +29,5 @@
   ],
   "schema": 1,
   "screenshots": [],
-  "source_sha256": "01988fd9b51abfefe2c315a738cec17dd88519d42fa8e11eae7f6efd1b4f780c"
+  "source_sha256": "47ead8d13f36fb014822e95fb92378f09ca58e73609eb1f19ecbb8d7930a6078"
 }

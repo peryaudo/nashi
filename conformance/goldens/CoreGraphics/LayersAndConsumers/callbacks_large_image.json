@@ -12,12 +12,12 @@
       "value": false
     },
     {
-      "key": "largestCall",
+      "key": "largestCallIsWholeFile",
       "kind": "value",
-      "value": 233058
+      "value": true
     }
   ],
   "schema": 1,
   "screenshots": [],
-  "source_sha256": "67c9f2a6671f282b21e84ca84d08593eefd474665fc8885f446de034d350b2a1"
+  "source_sha256": "3dfe502f2d80041b36473e229bd35a095b7c2ceb3a99bc4b5a015a90ca4060b4"
 }

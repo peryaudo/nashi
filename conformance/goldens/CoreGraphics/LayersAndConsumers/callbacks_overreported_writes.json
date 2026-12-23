@@ -10,9 +10,19 @@
       "key": "askedExactlyAll",
       "kind": "value",
       "value": false
+    },
+    {
+      "key": "calls",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "counts",
+      "kind": "value",
+      "value": ["whole", "-7"]
     }
   ],
   "schema": 1,
   "screenshots": [],
-  "source_sha256": "5be4eb5ad67dbfeb960d46df8e410b48cdbc9cca09a67390e44030e2e6855b75"
+  "source_sha256": "4a063ca2c6a2f55e7c677b03ad97a87091e55cac1a7629a446db905eb2413d4d"
 }

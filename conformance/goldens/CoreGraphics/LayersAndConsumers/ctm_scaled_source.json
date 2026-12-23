@@ -30,9 +30,213 @@
       "key": "unevenPixels",
       "kind": "value",
       "value": [0, 0]
+    },
+    {
+      "key": "renderer1Size",
+      "kind": "value",
+      "value": [10.0, 8.0]
+    },
+    {
+      "key": "renderer1CTM",
+      "kind": "value",
+      "value": [1.0, 0.0, 0.0, 1.0, 0.0, 0.0]
+    },
+    {
+      "key": "renderer1Clip",
+      "kind": "geometry",
+      "value": [0.0, 0.0, 10.0, 8.0]
+    },
+    {
+      "key": "renderer1Dimensions",
+      "kind": "value",
+      "value": [0, 0]
+    },
+    {
+      "key": "renderer1Pixels",
+      "kind": "sample",
+      "value": [
+        [1.0, 0.0, 0.0, 1.0],
+        [1.0, 0.0, 0.0, 1.0],
+        [0.498039, 0.0, 0.0, 0.498039],
+        [0.0, 0.0, 0.0, 0.0],
+        [0.0, 0.0, 0.0, 0.0],
+        [0.0, 0.0, 0.0, 0.0],
+        [0.0, 0.0, 0.0, 0.0],
+        [0.0, 0.0, 0.0, 0.0]
+      ]
+    },
+    {
+      "key": "imageContext1Size",
+      "kind": "value",
+      "value": [10.0, 8.0]
+    },
+    {
+      "key": "imageContext1CTM",
+      "kind": "value",
+      "value": [1.0, 0.0, 0.0, 1.0, 0.0, 0.0]
+    },
+    {
+      "key": "imageContext1Clip",
+      "kind": "geometry",
+      "value": [0.0, 0.0, 10.0, 8.0]
+    },
+    {
+      "key": "imageContext1Dimensions",
+      "kind": "value",
+      "value": [0, 0]
+    },
+    {
+      "key": "imageContext1Pixels",
+      "kind": "sample",
+      "value": [
+        [1.0, 0.0, 0.0, 1.0],
+        [1.0, 0.0, 0.0, 1.0],
+        [0.498039, 0.0, 0.0, 0.498039],
+        [0.0, 0.0, 0.0, 0.0],
+        [0.0, 0.0, 0.0, 0.0],
+        [0.0, 0.0, 0.0, 0.0],
+        [0.0, 0.0, 0.0, 0.0],
+        [0.0, 0.0, 0.0, 0.0]
+      ]
+    },
+    {
+      "key": "view1Size",
+      "kind": "value",
+      "value": [10.0, 8.0]
+    },
+    {
+      "key": "view1CTM",
+      "kind": "value",
+      "value": [1.0, 0.0, 0.0, 1.0, 0.0, 0.0]
+    },
+    {
+      "key": "view1Clip",
+      "kind": "geometry",
+      "value": [0.0, 0.0, 10.0, 8.0]
+    },
+    {
+      "key": "view1Dimensions",
+      "kind": "value",
+      "value": [0, 0]
+    },
+    {
+      "key": "view1Pixels",
+      "kind": "sample",
+      "value": [
+        [1.0, 0.0, 0.0, 1.0],
+        [1.0, 0.0, 0.0, 1.0],
+        [0.247059, 0.0, 0.0, 0.247059],
+        [0.0, 0.0, 0.0, 0.0],
+        [0.0, 0.0, 0.0, 0.0],
+        [0.0, 0.0, 0.0, 0.0],
+        [0.0, 0.0, 0.0, 0.0],
+        [0.0, 0.0, 0.0, 0.0]
+      ]
+    },
+    {
+      "key": "renderer2Size",
+      "kind": "value",
+      "value": [10.0, 8.0]
+    },
+    {
+      "key": "renderer2CTM",
+      "kind": "value",
+      "value": [1.0, 0.0, 0.0, 1.0, 0.0, 0.0]
+    },
+    {
+      "key": "renderer2Clip",
+      "kind": "geometry",
+      "value": [0.0, 0.0, 10.0, 8.0]
+    },
+    {
+      "key": "renderer2Dimensions",
+      "kind": "value",
+      "value": [0, 0]
+    },
+    {
+      "key": "renderer2Pixels",
+      "kind": "sample",
+      "value": [
+        [0.937255, 0.0, 0.0, 0.937255],
+        [0.560784, 0.0, 0.0, 0.560784],
+        [0.435294, 0.0, 0.0, 0.435294],
+        [0.058824, 0.0, 0.0, 0.058824],
+        [0.0, 0.0, 0.0, 0.0],
+        [0.0, 0.0, 0.0, 0.0],
+        [0.0, 0.0, 0.0, 0.0],
+        [0.0, 0.0, 0.0, 0.0]
+      ]
+    },
+    {
+      "key": "imageContext2Size",
+      "kind": "value",
+      "value": [10.0, 8.0]
+    },
+    {
+      "key": "imageContext2CTM",
+      "kind": "value",
+      "value": [1.0, 0.0, 0.0, 1.0, 0.0, 0.0]
+    },
+    {
+      "key": "imageContext2Clip",
+      "kind": "geometry",
+      "value": [0.0, 0.0, 10.0, 8.0]
+    },
+    {
+      "key": "imageContext2Dimensions",
+      "kind": "value",
+      "value": [0, 0]
+    },
+    {
+      "key": "imageContext2Pixels",
+      "kind": "sample",
+      "value": [
+        [0.937255, 0.0, 0.0, 0.937255],
+        [0.560784, 0.0, 0.0, 0.560784],
+        [0.435294, 0.0, 0.0, 0.435294],
+        [0.058824, 0.0, 0.0, 0.058824],
+        [0.0, 0.0, 0.0, 0.0],
+        [0.0, 0.0, 0.0, 0.0],
+        [0.0, 0.0, 0.0, 0.0],
+        [0.0, 0.0, 0.0, 0.0]
+      ]
+    },
+    {
+      "key": "view2Size",
+      "kind": "value",
+      "value": [10.0, 8.0]
+    },
+    {
+      "key": "view2CTM",
+      "kind": "value",
+      "value": [1.0, 0.0, 0.0, 1.0, 0.0, 0.0]
+    },
+    {
+      "key": "view2Clip",
+      "kind": "geometry",
+      "value": [0.0, 0.0, 10.0, 8.0]
+    },
+    {
+      "key": "view2Dimensions",
+      "kind": "value",
+      "value": [0, 0]
+    },
+    {
+      "key": "view2Pixels",
+      "kind": "sample",
+      "value": [
+        [1.0, 0.0, 0.0, 1.0],
+        [1.0, 0.0, 0.0, 1.0],
+        [0.0, 0.0, 0.0, 0.0],
+        [0.0, 0.0, 0.0, 0.0],
+        [0.0, 0.0, 0.0, 0.0],
+        [0.0, 0.0, 0.0, 0.0],
+        [0.0, 0.0, 0.0, 0.0],
+        [0.0, 0.0, 0.0, 0.0]
+      ]
     }
   ],
   "schema": 1,
   "screenshots": [],
-  "source_sha256": "351715c9f63a963f20de3dc9fdb3f29d1a24368f51907dc73c382bdbd7d04166"
+  "source_sha256": "b53aff5fa59e36110f468e84d463ecf6dd0523d57e75dd1bfb3e5e910ffb81d6"
 }

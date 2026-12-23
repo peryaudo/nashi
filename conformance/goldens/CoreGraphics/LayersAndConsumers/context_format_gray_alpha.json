@@ -60,9 +60,19 @@
       "key": "maskHasData",
       "kind": "value",
       "value": false
+    },
+    {
+      "key": "drawnMask",
+      "kind": "sample",
+      "value": [
+        [0.25098, 0.501961, 1.0, 1.0],
+        [0.12549, 0.25098, 0.501961, 0.501961],
+        [0.0, 0.0, 0.0, 0.0],
+        [0.0, 0.0, 0.0, 0.0]
+      ]
     }
   ],
   "schema": 1,
   "screenshots": [],
-  "source_sha256": "3ad69f5587647847afbf5207549771fef6d8e0fdc787686a8678c376029e3284"
+  "source_sha256": "8c789137b7d1f93bad990643c666ea43b0e49e49613c9c670140872816f1ca42"
 }
