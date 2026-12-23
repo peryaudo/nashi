@@ -55,16 +55,6 @@ The documentation is silent or disagrees on these; whatever the target does is a
 the order of the action and `touchesCancelled`; `UITouch.view` after recognition; whether the delegate or the view is asked first
 by `gestureRecognizerShouldBegin(_:)`; which of several recognizers wins; how often the window hit-tests for one tap.
 
-## Not established: the button range of `UIEvent.ButtonMask.button(_:)`
-
-The documentation gives no limits for the button number. The goldens of the `button_mask_*` probes record masks for -1, for
-0 to 65, and for `Int.min` and `Int.max`; the target gives what they record. The range between the observed values, from 66 up to
-`Int.max` - 1 and from `Int.min` + 1 up to -2, is **not established**, and neither is a rule for which numbers are supported.
-The target returns an empty mask for those unobserved numbers as a target-only choice. This entry answers any request for more
-observations of the range: the area adds no probe of button masks, of integer extremes or of non-finite points (ADR-0261,
-amendments of 2026-12-20).
-`UIKit/ButtonMaskRange` takes the question and removes this entry.
-
 ## Unimplemented for want of a source
 
 - A touch delivered to a tap recognizer with `numberOfTapsRequired` or `numberOfTouchesRequired` above 1 ends in
