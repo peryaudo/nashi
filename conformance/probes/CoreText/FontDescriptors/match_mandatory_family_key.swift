@@ -146,4 +146,15 @@ func probe_CoreText_FontDescriptors_match_mandatory_family_key(_ r: Recorder) {
     let d = CTFontDescriptorCreateWithAttributes(dict([kCTFontFamilyNameAttribute as String: "BIZ UDGothic"]))
     let keys = NSSet(array: [kCTFontFamilyNameAttribute as String]) as CFSet
     show("single", CTFontDescriptorCreateMatchingFontDescriptor(d, keys))
+    let sizeKey = NSSet(array: [kCTFontSizeAttribute as String]) as CFSet
+    let sized = CTFontDescriptorCreateWithNameAndSize("LiberationSans-Bold" as CFString, 29)
+    show("sizeMandatory", CTFontDescriptorCreateMatchingFontDescriptor(sized, sizeKey))
+    let list = CTFontDescriptorCreateMatchingFontDescriptors(sized, sizeKey)
+    r.record("sizeMandatoryList.nil", list == nil)
+    if let list {
+        let items = (list as NSArray).map { $0 as! CTFontDescriptor }
+        r.record("sizeMandatoryList.count", items.count)
+        for (index, item) in items.enumerated() { show("sizeMandatoryList.\(index)", item) }
+    }
+    show("sizeLacking", CTFontDescriptorCreateMatchingFontDescriptor(d, sizeKey))
 }

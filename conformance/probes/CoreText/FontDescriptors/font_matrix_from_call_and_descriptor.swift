@@ -159,4 +159,18 @@ func probe_CoreText_FontDescriptors_font_matrix_from_call_and_descriptor(_ r: Re
     fontInfo("both", CTFontCreateWithFontDescriptor(d, 20, &given))
     let plain = CTFontDescriptorCreateWithNameAndSize("LiberationSans" as CFString, 20)
     fontInfo("callOnly", CTFontCreateWithFontDescriptor(plain, 0, &given))
+    let turns: [(String, CGAffineTransform)] = [
+        ("quarterTurn", CGAffineTransform(a: 0, b: -1, c: 1, d: 0, tx: 0, ty: 0)),
+        ("slantedBaseline", CGAffineTransform(a: 1, b: 0.5, c: 0, d: 1, tx: 0, ty: 0)),
+    ]
+    for (label, turn) in turns {
+        var value = turn
+        let data = withUnsafeBytes(of: &value) { Data($0) }
+        let turned = CTFontDescriptorCreateWithAttributes(dict([
+            kCTFontNameAttribute as String: "LiberationSans", kCTFontMatrixAttribute as String: data,
+        ]))
+        let font = CTFontCreateWithFontDescriptor(turned, 24, nil)
+        fontInfo(label, font)
+        r.record(label + ".descent", Double(CTFontGetDescent(font)))
+    }
 }

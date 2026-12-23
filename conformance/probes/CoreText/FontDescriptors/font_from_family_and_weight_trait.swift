@@ -155,4 +155,16 @@ func probe_CoreText_FontDescriptors_font_from_family_and_weight_trait(_ r: Recor
         kCTFontTraitsAttribute as String: traits,
     ]))
     fontInfo("font", CTFontCreateWithFontDescriptor(d, 18, nil))
+    for (label, family, weight) in [("lighter", "Liberation Sans", -0.6), ("heavier", "BIZ UDGothic", 0.8)] {
+        let unmatched: [String: Any] = [kCTFontWeightTrait as String: NSNumber(value: weight)]
+        let near = CTFontDescriptorCreateWithAttributes(dict([
+            kCTFontFamilyNameAttribute as String: family, kCTFontTraitsAttribute as String: unmatched,
+        ]))
+        fontInfo(label, CTFontCreateWithFontDescriptor(near, 21, nil))
+    }
+    let styled = CTFontDescriptorCreateWithAttributes(dict([
+        kCTFontFamilyNameAttribute as String: "Liberation Sans",
+        kCTFontStyleNameAttribute as String: "Nashi No Such Style",
+    ]))
+    fontInfo("unknownStyle", CTFontCreateWithFontDescriptor(styled, 21, nil))
 }

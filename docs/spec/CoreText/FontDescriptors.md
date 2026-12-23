@@ -255,6 +255,13 @@ The set holds at most eighty public probes, so these share a probe with a neighb
   without U+A789, without U+A789 and U+003A, without U+2010,
   without U+002D and U+2010, without U+200B alone, without U+200C to U+200F (U+200B kept). Membership of U+002D is
   recorded too. `BIZUDGothic`: nothing removed, without U+003A.
+- U12, a mandatory size: whether the match of a sized descriptor keeps the size, or is nil, when the mandatory set
+  holds `kCTFontSizeAttribute` (and the same for a descriptor without a size) is recorded by
+  `match_mandatory_family_key`; its golden is the answer.
+- U15, a trait or style no face has: D15's best match for a family with weight -0.6 or 0.8 and for an unknown style
+  is recorded by `font_from_family_and_weight_trait`.
+- U16, a rotating or baseline-slanting matrix (`b` not 0) in the descriptor: ascent, descent and advance are
+  recorded by `font_matrix_from_call_and_descriptor`.
 
 ## Not probed
 
