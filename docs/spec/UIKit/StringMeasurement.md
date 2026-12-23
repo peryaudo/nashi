@@ -247,6 +247,9 @@ Also not probed, with what was chosen:
 - Shrinking with a minimum close to 1: the same rule.
 - Shrinking an empty string: it is not shrunk.
 - Device metrics of one line wider than the width limit in fragment mode: "a" in Liberation at width 5.
-- When a height limit drops lines: whether kept lines before the last one keep their trailing space in the width (they
-  do in the target): "aaa bbb ccc" in BIZ at width 40 and height 40, which is 40 wide if the first of the two kept
-  lines keeps its space and 30 if not. With device metrics the last kept line keeps its space in the target.
+
+Asked after a further review, awaiting the oracle; until it answers, the target keeps the choice named:
+
+- When a height limit keeps several lines and drops later ones, whether the lines before the last kept one keep their
+  trailing space in the width (`dropped_lines_earlier_kept_space`): they do. With device metrics the last kept line
+  keeps its space, which is not probed.
