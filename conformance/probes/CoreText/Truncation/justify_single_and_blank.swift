@@ -125,4 +125,16 @@ func probe_CoreText_Truncation_justify_single_and_blank(_ r: Recorder) {
     justify("one", makeLine("a", biz20), 1, 100)
     justify("oneKana", makeLine("\u{3042}", biz20), 1, 100)
     justify("spaces", makeLine("   ", biz20), 1, 100)
+    do {
+        guard let biz20 = checkedFont("BIZUDGothic-Regular", 20) else { return }
+        let texts: [(String, String)] = [("latin", "a"), ("kana", "\u{3042}"), ("afterTab", "ab\tc"), ("leadingTab", "\ta"), ("spaceBehind", "a "), ("spaceBefore", " a")]
+        for (name, text) in texts {
+            let line = makeLine(text, biz20)
+            describe(line, "squeeze.\(name).source")
+            let visible = measured(line) - CTLineGetTrailingWhitespaceWidth(line)
+            for (at, width) in [("one", visible - 1), ("five", visible - 5), ("small", 5.0), ("zero", 0.0)] {
+                justify("squeeze.\(name).\(at)", line, 1, width)
+            }
+        }
+    }
 }

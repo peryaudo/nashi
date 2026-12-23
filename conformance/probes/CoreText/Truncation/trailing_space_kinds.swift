@@ -140,4 +140,37 @@ func probe_CoreText_Truncation_trailing_space_kinds(_ r: Recorder) {
             }
         }
     }
+    do {
+        let kinds: [(String, CTLineTruncationType)] = [("start", .start), ("end", .end), ("middle", .middle)]
+
+        for (name, text) in [("oneSpace", "Hello "), ("threeSpaces", "Hello   "), ("ideographicEnd", "Hello\u{3000}"), ("noBreakEnd", "Hello\u{A0}"), ("tabEnd", "Hello\t")] {
+            let line = makeLine(text, biz20)
+            describe(line, "noRoom.\(name).source")
+            for (typeName, type) in kinds {
+                for width in [20.01, 22, 25, 29.99] {
+                    cut("noRoom.\(name).\(typeName)\(Int(width * 100))", line, width, type, token)
+                }
+                for width in [2.0, 5, 9.99] {
+                    cut("noRoom.\(name).noToken.\(typeName)\(Int(width * 100))", line, width, type, nil)
+                }
+            }
+        }
+        for (name, text) in [("second", "a\tbcdefg"), ("first", "\tabcdef"), ("late", "abcdef\tg")] {
+            let line = makeLine(text, biz20)
+            describe(line, "keptTab.\(name).source")
+            for width in [30.0, 50, 70] {
+                for (typeName, type) in kinds {
+                    cut("keptTab.\(name).\(typeName)\(Int(width))", line, width, type, token)
+                    cut("keptTab.\(name).noToken.\(typeName)\(Int(width))", line, width, type, nil)
+                }
+            }
+        }
+        for (name, blank) in [("space", " "), ("ideographic", "\u{3000}"), ("noBreak", "\u{A0}"), ("lineFeed", "\n"), ("run", "  \u{3000}")] {
+            let line = makeLine("abc" + blank + "defghij" + blank + "klm", biz20)
+            describe(line, "middleBlank.\(name).source")
+            for width in [60.0, 80, 90, 100] {
+                cut("middleBlank.\(name).\(Int(width))", line, width, .middle, nil)
+            }
+        }
+    }
 }

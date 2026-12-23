@@ -122,7 +122,7 @@ func probe_CoreText_Truncation_maple_signal_workbook(_ r: Recorder) {
     guard let biz32 = checkedFont("BIZUDGothic-Regular", 32) else { return }
     let token = makeLine("\u{2026}", biz32)
 
-    let line = makeLine("m\u{1F600}\u{1F600}n\u{3055}\u{3099}o\r\npq", biz32)
+    let line = makeLine("m\u{2123D}\u{2123D}n\u{3055}\u{3099}o\r\npq", biz32)
     for room in [32, 48, 80, 112, 144] {
         if measured(token) + Double(room) < measured(line) {
             cut("end\(room)", line, measured(token) + Double(room), .end, token)

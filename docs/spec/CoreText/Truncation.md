@@ -247,6 +247,19 @@ Public probes of `conformance/probes/CoreText/Truncation/`, by point.
 | J7, J8, J9 | justify_squeeze, justify_kerned_and_joined, justify_result_queries |
 | R1 | type_raw_values |
 
+## Added after the answers above, not yet answered
+
+These inputs were added to the probes named; the oracle has not answered them.
+
+| Inputs | Probes |
+|---|---|
+| Cutting a line that ends in white space where no visible character fits the last end, each type, with and without a token | trailing_space_kinds |
+| Kept tabs at other places; blank characters beside a `middle` cut without a token | trailing_space_kinds |
+| Cutting again a line ending in four to six characters without carets | source_already_truncated |
+| Squeezing lines with no gap to shrink: one character, one behind a tab, one beside a space | justify_single_and_blank |
+| Two blank characters at the end among U+0020, U+3000 and U+00A0 | justify_space_kinds |
+| Squeezing beside the punctuation marks and dashes U+2010, U+2013 to U+2019, U+201C, U+201D, U+2025, U+2212, U+3001, U+3002, U+300C to U+300F, U+3010, U+3011, U+301C, U+30A0, U+30FB, U+FF01, U+FF08, U+FF09, U+FF0C, U+FF0E, U+FF1A, U+FF1B, U+FF1F, U+FF5E; all fullwidth Latin letters | justify_japanese_punctuation |
+
 ## Not probed
 
 Trapping unless said otherwise:
@@ -254,19 +267,18 @@ Trapping unless said otherwise:
   U+00A0, tabs and line breaks at a cut; `start` without a token keeping a supplementary character behind its
   first.
 - The offsets where the two ends of a `middle` result share characters beside a token.
-- Recorded at one or two lines and taken as the rule (not trapped): cutting a line ending in one, two or three
-  characters without carets, and more than three as three; the one caret pair of a kept tab; blank characters
-  beside the cut of `middle` without a token (recorded with a tab).
-- `CTLineCreateJustifiedLine`: white space other than the recorded kinds; several of U+3000 or U+00A0 at the
-  end; spaces of different gap sizes (the inputs of
+- Recorded at one or two lines and taken as the rule: cutting a line ending in one, two or three characters
+  without carets.
+- `CTLineCreateJustifiedLine`: white space other than the recorded kinds; more than two blank characters
+  at the end; spaces of different gap sizes (the inputs of
   `source_justified` with spaces in a 32-point token ask 115 points of a 110-point line, which stays whole, so
   they make no such line); squeezes of any other mix of characters than those of J7, among them
   a fullwidth letter or digit beside a kana, a Latin letter or a punctuation mark, a fullwidth letter beside a space, a
   punctuation mark before a space behind a letter (other than U+30FC), other scripts, half-width kana and
   other symbols. These are not enumerated further.
-- `CTLineCreateJustifiedLine`, recorded on one side or for part of a class and taken as the rule (not
-  trapped): a punctuation mark for U+30FC in the pairs not recorded with it, lowercase fullwidth letters as
-  capitals, and other dashes as the wave dash.
+- Open classes: for U+30FC's place (a punctuation mark) and the wave dash's (a dash), only the marks named in
+  "Added after the answers above" are asked. Every other punctuation mark and dash is to trap.
+- Lines ending in more than six characters without carets are not asked and are to trap.
 - Tabs with the system font: not probed here, since the area measures with the test fonts only and the target
   declares no call that makes a system `CTFont`. A tab in such a line stops with `nashiUnimplemented`.
 - Right-to-left, mixed-direction and complex scripts, and removed characters such as U+00AD: the positional

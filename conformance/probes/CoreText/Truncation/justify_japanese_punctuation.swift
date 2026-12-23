@@ -127,4 +127,32 @@ func probe_CoreText_Truncation_justify_japanese_punctuation(_ r: Recorder) {
     justify("little", line, 1, measured(line) + 6)
     justify("much", line, 1, measured(line) + 90)
     justify("squeezed", line, 1, measured(line) - 20)
+    do {
+        guard let biz20 = checkedFont("BIZUDGothic-Regular", 20) else { return }
+        let marks: [UInt32] = [0x3001, 0x3002, 0xFF0C, 0xFF0E, 0x30FB, 0xFF1A, 0xFF1B, 0xFF1F, 0xFF01, 0xFF08, 0xFF09, 0x300C, 0x300D, 0x300E, 0x300F, 0x3010, 0x3011, 0x2018, 0x2019, 0x201C, 0x201D, 0x2025, 0x2010, 0x2013, 0x2014, 0x2015, 0x2016, 0x2212, 0x301C, 0xFF5E, 0x30A0]
+        for value in marks {
+            guard let scalar = Unicode.Scalar(value) else { continue }
+            let m = String(Character(scalar))
+            let text = "\u{3042}" + m + "\u{6F22}" + m + "a" + m + " " + m + "\u{5B57}" + m + " \u{3044}"
+            let line = makeLine(text, biz20)
+            let key = "mark" + String(value, radix: 16)
+            describe(line, key + ".source")
+            for less in [1.0, 4, 20] {
+                justify("\(key).less\(Int(less))", line, 1, measured(line) - less)
+            }
+        }
+        var lower = ""
+        var upper = ""
+        for offset in 0..<26 {
+            lower.unicodeScalars.append(Unicode.Scalar(0xFF41 + UInt32(offset))!)
+            upper.unicodeScalars.append(Unicode.Scalar(0xFF21 + UInt32(offset))!)
+        }
+        for (name, text) in [("lower", lower), ("upper", upper), ("lowerMixed", "\u{FF41}\u{FF42}\u{6F22}\u{FF43}\u{FF11}\u{FF44} \u{FF45}\u{3042}")] {
+            let line = makeLine(text, biz20)
+            describe(line, "fullwidth." + name + ".source")
+            for less in [1.0, 4, 20] {
+                justify("fullwidth.\(name).less\(Int(less))", line, 1, measured(line) - less)
+            }
+        }
+    }
 }

@@ -185,4 +185,15 @@ func probe_CoreText_Truncation_source_already_truncated(_ r: Recorder) {
             }
         }
     }
+    do {
+        let ten = makeLine("\u{3042}\u{3044}\u{3046}\u{3048}\u{304A}\u{304B}\u{304D}\u{304F}\u{3051}\u{3053}", biz20)
+        for dots in [12, 13, 15] {
+            let many = makeLine(String(repeating: ".", count: dots), biz20)
+            guard let made = cut("manyDots\(dots)", ten, 171, .end, many) else { continue }
+            for (name, type) in types {
+                cut("manyDots\(dots).again.\(name)", made, 55, type, token)
+                cut("manyDots\(dots).againNoToken.\(name)", made, 55, type, nil)
+            }
+        }
+    }
 }

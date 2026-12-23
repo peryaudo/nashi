@@ -149,4 +149,14 @@ func probe_CoreText_Truncation_justify_space_kinds(_ r: Recorder) {
             describe(line, "made." + name)
         }
     }
+    do {
+        let endings: [(String, String)] = [("ideographicSpace", "a b\u{3000} "), ("spaceIdeographic", "a b \u{3000}"), ("noBreakSpace", "a b\u{A0} "), ("spaceNoBreak", "a b \u{A0}"), ("twoIdeographic", "a b\u{3000}\u{3000}"), ("twoNoBreak", "a b\u{A0}\u{A0}"), ("ideographicNoBreak", "a b\u{3000}\u{A0}"), ("noBreakIdeographic", "a b\u{A0}\u{3000}"), ("bothSides", "\u{3000} cd ef\u{3000} ")]
+        for (name, text) in endings {
+            let line = makeLine(text, biz20)
+            describe(line, "ending.\(name).source")
+            for change in [-20, -3, 3, 60] {
+                justify("ending.\(name)\(change)", line, 1, measured(line) + Double(change))
+            }
+        }
+    }
 }
