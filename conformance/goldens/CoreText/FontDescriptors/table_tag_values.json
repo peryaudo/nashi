@@ -1,0 +1,288 @@
+{
+  "probe": "CoreText/FontDescriptors/table_tag_values",
+  "records": [
+    {
+      "key": "BASE",
+      "kind": "value",
+      "value": 1111577413
+    },
+    {
+      "key": "CFF",
+      "kind": "value",
+      "value": 1128678944
+    },
+    {
+      "key": "DSIG",
+      "kind": "value",
+      "value": 1146308935
+    },
+    {
+      "key": "EBDT",
+      "kind": "value",
+      "value": 1161970772
+    },
+    {
+      "key": "EBLC",
+      "kind": "value",
+      "value": 1161972803
+    },
+    {
+      "key": "EBSC",
+      "kind": "value",
+      "value": 1161974595
+    },
+    {
+      "key": "GDEF",
+      "kind": "value",
+      "value": 1195656518
+    },
+    {
+      "key": "GPOS",
+      "kind": "value",
+      "value": 1196445523
+    },
+    {
+      "key": "GSUB",
+      "kind": "value",
+      "value": 1196643650
+    },
+    {
+      "key": "JSTF",
+      "kind": "value",
+      "value": 1246975046
+    },
+    {
+      "key": "LTSH",
+      "kind": "value",
+      "value": 1280594760
+    },
+    {
+      "key": "OS2",
+      "kind": "value",
+      "value": 1330851634
+    },
+    {
+      "key": "PCLT",
+      "kind": "value",
+      "value": 1346587732
+    },
+    {
+      "key": "VDMX",
+      "kind": "value",
+      "value": 1447316824
+    },
+    {
+      "key": "VORG",
+      "kind": "value",
+      "value": 1448038983
+    },
+    {
+      "key": "Zapf",
+      "kind": "value",
+      "value": 1516335206
+    },
+    {
+      "key": "Acnt",
+      "kind": "value",
+      "value": 1633906292
+    },
+    {
+      "key": "Avar",
+      "kind": "value",
+      "value": 1635148146
+    },
+    {
+      "key": "Bdat",
+      "kind": "value",
+      "value": 1650745716
+    },
+    {
+      "key": "Bhed",
+      "kind": "value",
+      "value": 1651008868
+    },
+    {
+      "key": "Bloc",
+      "kind": "value",
+      "value": 1651273571
+    },
+    {
+      "key": "Bsln",
+      "kind": "value",
+      "value": 1651731566
+    },
+    {
+      "key": "Cmap",
+      "kind": "value",
+      "value": 1668112752
+    },
+    {
+      "key": "Cvar",
+      "kind": "value",
+      "value": 1668702578
+    },
+    {
+      "key": "Cvt",
+      "kind": "value",
+      "value": 1668707360
+    },
+    {
+      "key": "Fdsc",
+      "kind": "value",
+      "value": 1717859171
+    },
+    {
+      "key": "Feat",
+      "kind": "value",
+      "value": 1717920116
+    },
+    {
+      "key": "Fmtx",
+      "kind": "value",
+      "value": 1718449272
+    },
+    {
+      "key": "Fpgm",
+      "kind": "value",
+      "value": 1718642541
+    },
+    {
+      "key": "Fvar",
+      "kind": "value",
+      "value": 1719034226
+    },
+    {
+      "key": "Gasp",
+      "kind": "value",
+      "value": 1734439792
+    },
+    {
+      "key": "Glyf",
+      "kind": "value",
+      "value": 1735162214
+    },
+    {
+      "key": "Gvar",
+      "kind": "value",
+      "value": 1735811442
+    },
+    {
+      "key": "Hdmx",
+      "kind": "value",
+      "value": 1751412088
+    },
+    {
+      "key": "Head",
+      "kind": "value",
+      "value": 1751474532
+    },
+    {
+      "key": "Hhea",
+      "kind": "value",
+      "value": 1751672161
+    },
+    {
+      "key": "Hmtx",
+      "kind": "value",
+      "value": 1752003704
+    },
+    {
+      "key": "Hsty",
+      "kind": "value",
+      "value": 1752396921
+    },
+    {
+      "key": "Just",
+      "kind": "value",
+      "value": 1786082164
+    },
+    {
+      "key": "Kern",
+      "kind": "value",
+      "value": 1801810542
+    },
+    {
+      "key": "Kerx",
+      "kind": "value",
+      "value": 1801810552
+    },
+    {
+      "key": "Lcar",
+      "kind": "value",
+      "value": 1818452338
+    },
+    {
+      "key": "Loca",
+      "kind": "value",
+      "value": 1819239265
+    },
+    {
+      "key": "Maxp",
+      "kind": "value",
+      "value": 1835104368
+    },
+    {
+      "key": "Mort",
+      "kind": "value",
+      "value": 1836020340
+    },
+    {
+      "key": "Morx",
+      "kind": "value",
+      "value": 1836020344
+    },
+    {
+      "key": "Name",
+      "kind": "value",
+      "value": 1851878757
+    },
+    {
+      "key": "Opbd",
+      "kind": "value",
+      "value": 1869636196
+    },
+    {
+      "key": "Post",
+      "kind": "value",
+      "value": 1886352244
+    },
+    {
+      "key": "Prep",
+      "kind": "value",
+      "value": 1886545264
+    },
+    {
+      "key": "Prop",
+      "kind": "value",
+      "value": 1886547824
+    },
+    {
+      "key": "Sbit",
+      "kind": "value",
+      "value": 1935829364
+    },
+    {
+      "key": "Sbix",
+      "kind": "value",
+      "value": 1935829368
+    },
+    {
+      "key": "Trak",
+      "kind": "value",
+      "value": 1953653099
+    },
+    {
+      "key": "Vhea",
+      "kind": "value",
+      "value": 1986553185
+    },
+    {
+      "key": "Vmtx",
+      "kind": "value",
+      "value": 1986884728
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "6f9811a38dbbcb036d8765f17c0a2db7bb9ffe4b31bce6c76307b6187a73a80f"
+}

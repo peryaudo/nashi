@@ -1,0 +1,228 @@
+{
+  "probe": "CoreText/FontDescriptors/copy_attribute_each_key_named_japanese",
+  "records": [
+    {
+      "key": "URL.present",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "URL",
+      "kind": "value",
+      "value": {
+        "url": "BIZUDGothic-Regular.ttf"
+      }
+    },
+    {
+      "key": "Name.present",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "Name",
+      "kind": "value",
+      "value": "BIZUDGothic-Regular"
+    },
+    {
+      "key": "DisplayName.present",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "DisplayName",
+      "kind": "value",
+      "value": "BIZ UDGothic"
+    },
+    {
+      "key": "FamilyName.present",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "FamilyName",
+      "kind": "value",
+      "value": "BIZ UDGothic"
+    },
+    {
+      "key": "StyleName.present",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "StyleName",
+      "kind": "value",
+      "value": "Regular"
+    },
+    {
+      "key": "Traits.present",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "Traits",
+      "kind": "value",
+      "value": {
+        "NSCTFontProportionTrait": 0.0,
+        "NSCTFontSlantTrait": 0.0,
+        "NSCTFontSymbolicTrait": 1024.0,
+        "NSCTFontWeightTrait": 0.0
+      }
+    },
+    {
+      "key": "Variation.present",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "Size.present",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "Size",
+      "kind": "value",
+      "value": 20.0
+    },
+    {
+      "key": "Matrix.present",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "CascadeList.present",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "CharacterSet.present",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "CharacterSet",
+      "kind": "value",
+      "value": {
+        "characterSet": {
+          "A": true,
+          "U2000B": true,
+          "UFFFF": false,
+          "eAcute": true,
+          "hiraganaA": true,
+          "lineFeed": true,
+          "lineSeparator": true,
+          "null": false,
+          "softHyphen": true,
+          "space": true
+        }
+      }
+    },
+    {
+      "key": "Languages.present",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "Languages",
+      "kind": "value",
+      "value": ["af", "agq", "ain", "ak", "apw", "arn", "asa", "ast", "az", "ba", "bas", "be", "bem", "bez", "bg", "blo", "bm", "br", "bs", "ca", "ce", "ceb", "cgg", "cho", "cic", "co", "cs", "cst", "cv", "cy", "da", "dav", "de", "dje", "dsb", "dua", "dyo", "ebu", "ee", "el", "en", "en", "eo", "es", "et", "eu", "ewo", "ff", "fi", "fil", "fo", "fr", "fur", "fy", "ga", "gaa", "gd", "gl", "gn", "gsw", "guz", "gv", "ha", "haw", "hch", "hr", "hsb", "ht", "hu", "ia", "id", "ie", "ig", "inh", "io", "is", "isc", "it", "ja", "ja", "ja", "jbo", "jgo", "jmc", "jv", "kab", "kaj", "kam", "kcg", "kde", "kea", "kgp", "khq", "ki", "kk", "kkj", "kl", "kln", "kpe", "ksb", "ksf", "ksh", "ku", "kw", "kxv", "ky", "lag", "lb", "lg", "lij", "lkt", "lmo", "ln", "lt", "lu", "luo", "lut", "luy", "lv", "mas", "mer", "mfe", "mg", "mgh", "mgo", "mi", "mic", "mk", "mn", "moh", "ms", "mt", "mua", "mus", "myv", "naq", "nb", "nd", "nds", "nez", "nl", "nmg", "nn", "nnh", "no", "nr", "nso", "nus", "nv", "ny", "nyn", "oc", "om", "os", "pcm", "pl", "pqm", "prg", "pt", "qu", "rej", "rm", "rn", "ro", "rof", "ru", "rw", "rwk", "sah", "saq", "sbp", "sc", "scn", "se", "seh", "ses", "sg", "shp", "sjd", "sje", "sju", "sk", "sl", "sm", "smn", "sn", "so", "sq", "sr", "ss", "st", "su", "sv", "sw", "szl", "teo", "tg", "tk", "tn", "to", "tok", "tr", "trv", "ts", "tt", "twq", "tzm", "uk", "uz", "ve", "vec", "vi", "vmw", "vun", "wa", "wae", "wo", "xh", "xog", "yav", "yo", "yrl", "za", "zu"]
+    },
+    {
+      "key": "BaselineAdjust.present",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "MacintoshEncodings.present",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "Features.present",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "Features.count",
+      "kind": "value",
+      "value": 13
+    },
+    {
+      "key": "FeatureSettings.present",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "FixedAdvance.present",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "Orientation.present",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "Format.present",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "Format",
+      "kind": "value",
+      "value": 2.0
+    },
+    {
+      "key": "RegistrationScope.present",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "RegistrationScope",
+      "kind": "value",
+      "value": 0.0
+    },
+    {
+      "key": "Priority.present",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "Priority",
+      "kind": "value",
+      "value": 60000.0
+    },
+    {
+      "key": "Enabled.present",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "Enabled",
+      "kind": "value",
+      "value": 1.0
+    },
+    {
+      "key": "Downloadable.present",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "Downloadable",
+      "kind": "value",
+      "value": 0.0
+    },
+    {
+      "key": "Downloaded.present",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "Downloaded",
+      "kind": "value",
+      "value": 0.0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "5d75c96fd3277dfd8a081d6200719dce859c0a2f6beeef668e872a3d7360472d"
+}

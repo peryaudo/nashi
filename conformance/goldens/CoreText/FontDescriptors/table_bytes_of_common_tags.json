@@ -1,0 +1,88 @@
+{
+  "probe": "CoreText/FontDescriptors/table_bytes_of_common_tags",
+  "records": [
+    {
+      "key": "head.nil",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "head.length",
+      "kind": "value",
+      "value": 54
+    },
+    {
+      "key": "head.checksum",
+      "kind": "value",
+      "value": 386744257
+    },
+    {
+      "key": "head.leading",
+      "kind": "value",
+      "value": [0, 1, 0, 0, 0, 2, 25, 153]
+    },
+    {
+      "key": "maxp.nil",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "maxp.length",
+      "kind": "value",
+      "value": 32
+    },
+    {
+      "key": "maxp.checksum",
+      "kind": "value",
+      "value": 1057205741
+    },
+    {
+      "key": "maxp.leading",
+      "kind": "value",
+      "value": [0, 1, 0, 0, 10, 60, 1, 82]
+    },
+    {
+      "key": "name.nil",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "name.length",
+      "kind": "value",
+      "value": 2952
+    },
+    {
+      "key": "name.checksum",
+      "kind": "value",
+      "value": 1324566223
+    },
+    {
+      "key": "name.leading",
+      "kind": "value",
+      "value": [0, 0, 0, 30, 1, 110, 0, 1]
+    },
+    {
+      "key": "os2.nil",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "os2.length",
+      "kind": "value",
+      "value": 96
+    },
+    {
+      "key": "os2.checksum",
+      "kind": "value",
+      "value": 2256290438
+    },
+    {
+      "key": "os2.leading",
+      "kind": "value",
+      "value": [0, 3, 4, 163, 1, 144, 0, 5]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "9b0fcc2e97166ab88b3c4dc0fff8e3b5baba27cb23c200635959282810e5cfbd"
+}

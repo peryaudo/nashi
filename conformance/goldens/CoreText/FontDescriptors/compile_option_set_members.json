@@ -1,0 +1,13 @@
+{
+  "probe": "CoreText/FontDescriptors/compile_option_set_members",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "58d38d8246ce2c94e27c040948ac84d18581e1c0860a0065ae577a7101eeafeb"
+}

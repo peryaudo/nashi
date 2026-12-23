@@ -1,0 +1,43 @@
+{
+  "probe": "CoreText/FontDescriptors/attributes_traits_as_number",
+  "records": [
+    {
+      "key": "traits",
+      "kind": "value",
+      "value": 2.0
+    },
+    {
+      "key": "dictionaryFont.nil",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "dictionaryFont.testFont",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "dictionaryFont.size",
+      "kind": "value",
+      "value": 14.0
+    },
+    {
+      "key": "dictionaryFont.name",
+      "kind": "value",
+      "value": "LiberationSans"
+    },
+    {
+      "key": "dictionaryFont.ascent",
+      "kind": "value",
+      "value": 12.673828
+    },
+    {
+      "key": "dictionaryFont.advanceA",
+      "kind": "value",
+      "value": [9.337891, 0.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "913962d61ee35de58b6ace771bcb3a5e999041c15a7398a7a19927d25f2b5dde"
+}
