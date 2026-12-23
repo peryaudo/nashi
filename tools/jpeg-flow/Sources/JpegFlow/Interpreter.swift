@@ -386,6 +386,10 @@ final class Interpreter {
             var held = owner.values[name.baseName.text]!
             // Setting a property of a context changes how it draws, not what it holds.
             if held.isContext, let property, property != "pointee" { return }
+            if held.isView, let property {
+                show(property, value, on: held)
+                return
+            }
             if !held.cells.isEmpty {
                 if added.pixels.isEmpty && !held.pixels.isEmpty { added.flags = .other }
                 for cell in held.cells { cell.value.merge(added) }
@@ -399,6 +403,24 @@ final class Interpreter {
             // A pointer that no variable is: what is written goes to the memory it points into.
             for cell in evaluate(expression, scope).cells { Self.put(added, into: cell) }
         }
+    }
+
+    /// Properties of a view that place its picture and add none of their own.
+    private static let placing: Set<String> = [
+        "frame", "bounds", "center", "position", "anchorPoint", "origin", "size", "width", "height", "x", "y",
+        "contentMode", "contentsGravity", "contentsScale", "contentScaleFactor", "magnificationFilter",
+        "minificationFilter", "clipsToBounds", "masksToBounds", "isOpaque", "autoresizingMask",
+        "translatesAutoresizingMaskIntoConstraints", "accessibilityIdentifier",
+    ]
+
+    /// Setting a property of a view: a picture it then shows, or something of the probe's own.
+    private func show(_ property: String, _ value: Value, on view: Value) {
+        if Self.placing.contains(property) { return }
+        let held = value.resolved
+        // `nil` and the clear color show nothing.
+        if held.flags.isEmpty && held.format.isEmpty { return }
+        let picture: Flags = property == "image" || property == "highlightedImage" || property == "contents" ? value.picture : .other
+        draw(picture, into: view.cells)
     }
 
     /// The pixels of `source` copied into what `target` points at, whose value is `destination`.
@@ -435,11 +457,12 @@ final class Interpreter {
 
     private func member(_ access: MemberAccessExprSyntax, _ scope: Scope) -> Value {
         let name = access.declName.baseName.text
-        guard let base = access.base else { return .plain }
+        guard let base = access.base else { return name == "clear" ? Value() : .plain }
+        if name == "clear" && base.trimmedDescription == "UIColor" { return Value() }
         // A uniform type is its identifier, which names a file format.
         if base.as(DeclReferenceExprSyntax.self)?.baseName.text == "UTType" { return .text("public." + name) }
         var value = evaluate(base, scope)
-        if Int(name) != nil || name == "self" || (name == "identifier" && !value.strings.isEmpty) { return value }
+        if Int(name) != nil || name == "self" || (name == "layer" && value.isView) || (name == "identifier" && !value.strings.isEmpty) { return value }
         if !Self.carriers.contains(name) { return .plain }
         value.isCollection = false
         if name == "pointee" { return Self.element(value) }
@@ -649,6 +672,15 @@ final class Interpreter {
             var result = Value.combined(arguments)
             result.isCollection = true
             return result
+        case "UIView", "UIImageView", "CALayer":
+            let cell = Cell()
+            var view = Value(cells: [cell])
+            view.isView = true
+            // A copy of another layer shows what is not followed.
+            for (index, label) in labels.enumerated() where label != "frame" {
+                show(label, arguments[index], on: view)
+            }
+            return view
         case "CFDataCreateMutable", "CFDataCreateMutableCopy":
             let cell = Cell()
             if name == "CFDataCreateMutableCopy" && arguments.count > 2 { cell.value = arguments[2].resolved }
@@ -797,6 +829,29 @@ final class Interpreter {
         if name == "record" && arguments.count > 1 && labels[0].isEmpty {
             record(first, arguments[1])
             return Value()
+        }
+        if name == "samples" && labels == ["", "", "size", "points"] {
+            // What a view shows is what its points are read from; anything but a view is not followed.
+            let view = arguments[1]
+            record(first, view.isView && !view.pixels.isEmpty ? .pixelData(view.pixels) : .pixelData(.other))
+            return Value()
+        }
+        if receiver.isView {
+            switch name {
+            case "addSubview", "addSublayer", "insertSubview", "insertSublayer":
+                if first.isView {
+                    for cell in receiver.cells {
+                        cell.value.cells += first.cells.filter { added in added !== cell }
+                    }
+                } else {
+                    draw(.other, into: receiver.cells)
+                }
+                return .plain
+            case "layoutIfNeeded", "setNeedsLayout", "setNeedsDisplay", "sizeToFit", "removeFromSuperview",
+                 "removeFromSuperlayer", "bringSubviewToFront", "sendSubviewToBack":
+                return .plain
+            default: break
+            }
         }
         switch name {
         case "append", "insert", "updateValue", "formUnion":

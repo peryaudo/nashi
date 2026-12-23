@@ -199,6 +199,50 @@ WRITES = {
         second.draw(png, in: CGRect(x: 0, y: 0, width: 1, height: 1))""",
 }
 
+# A view recorded by its sample points, showing `%(x)s`, the picture of the JPEG or of the PNG.
+SAMPLES = b"""r.samples("mixed", view, size: CGSize(width: 1, height: 1), points: [CGPoint(x: 0, y: 0)])"""
+VIEWS = {
+    "an image view": b"""let view = UIImageView(image: UIImage(cgImage: %(x)s))
+        view.frame = CGRect(x: 0, y: 0, width: 1, height: 1)
+        """,
+    "an image set later": b"""let view = UIImageView(frame: CGRect(x: 0, y: 0, width: 1, height: 1))
+        view.backgroundColor = .clear
+        view.contentMode = .scaleToFill
+        view.image = UIImage(cgImage: %(x)s)
+        """,
+    "a subview": b"""let view = UIView()
+        let inner = UIImageView()
+        view.addSubview(inner)
+        inner.image = UIImage(cgImage: %(x)s)
+        """,
+    "the contents of a layer": b"""let view = UIView()
+        view.layer.contents = %(x)s
+        """,
+    "a picture of jpegData": b"""let view = UIImageView(image: UIImage(data: UIImage(cgImage: %(x)s).jpegData(compressionQuality: 1)!))
+        """,
+}
+# Views that show something else beside, or in place of, the JPEG.
+OTHER_VIEWS = {
+    "a background color": b"""let view = UIImageView(image: UIImage(cgImage: jpeg))
+        view.backgroundColor = .red
+        """,
+    "a subview of another kind": b"""let view = UIImageView(image: UIImage(cgImage: jpeg))
+        view.addSubview(UILabel())
+        """,
+    "a view of the probe's own": b"""let view = Chart(UIImage(cgImage: jpeg))
+        """,
+    "nothing": b"""let view = UIView()
+        """,
+    "a PNG under the key of a record of the JPEG": b"""r.record("mixed", j)
+        let view = UIImageView(image: UIImage(cgImage: png))
+        """,
+}
+
+
+def sampled(view):
+    return source(PIXELS % (view + SAMPLES))
+
+
 # A destination spelled in other ways: its data `%(data)s` and the type `%(type)s` it writes.
 DESTINATION = b"""%(before)s
         let data = %(data)s
@@ -332,6 +376,24 @@ class Forms(unittest.TestCase):
                     self.assertEqual(self.judged(jpeg, key, [100], [102]), [])
                     self.assertTrue(self.judged(jpeg, key, [100], [103]))
                     self.assert_exact(spelled(parts, b"png"), key)
+
+    def test_sample_points_of_a_view_take_the_origin_of_what_it_shows(self):
+        for name, body in VIEWS.items():
+            with self.subTest(form=name):
+                # Only jpegData makes a JPEG of the PNG.
+                of_jpeg = sampled(body % {b"x": b"jpeg"})
+                self.assertIs(jpeg_flow.holds(of_jpeg, "mixed"), True)
+                self.assertEqual(self.judged(of_jpeg, "mixed", [0.0], [2 / 255 - 1e-9], "sample"), [])
+                self.assertTrue(self.judged(of_jpeg, "mixed", [0.0], [3 / 255], "sample"))
+                of_png = sampled(body % {b"x": b"png"})
+                self.assertIs(jpeg_flow.holds(of_png, "mixed"), name == "a picture of jpegData")
+
+    def test_sample_points_of_a_view_that_shows_anything_else_are_exact(self):
+        for name, body in OTHER_VIEWS.items():
+            with self.subTest(form=name):
+                text = sampled(body)
+                self.assertIs(jpeg_flow.holds(text, "mixed"), False)
+                self.assertTrue(self.judged(text, "mixed", [100], [101]))
 
     def test_the_same_means_keep_pixels_of_one_jpeg(self):
         for name, body in KEPT.items():

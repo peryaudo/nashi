@@ -1,7 +1,7 @@
 <!-- SPDX-License-Identifier: Apache-2.0 -->
 # tools/jpeg-flow
 
-Says, for each key a probe records, whether the value holds pixels read after decoding a JPEG and
+Says, for each key a probe records (`record` or `samples`), whether the value holds pixels read after decoding a JPEG and
 nothing else. `tools/comparator` asks it (`tools/comparator/jpeg_flow.py`; its rule is in the
 comparator's README, "Pixels of a JPEG"). It reads the source with swift-syntax (the toolchain's
 own copy, ADR-0019).
@@ -19,7 +19,7 @@ exit status 0.
 {"format": 1, "records": [{"key": [<part>...], "jpeg": <bool>, "empty": <bool>}...]}
 ```
 
-One record for each key the probe's `record(_:_:)` calls give, as far as the source tells: `key` is
+One record for each key the probe's `record(_:_:)` and `samples(_:_:size:points:)` calls give, as far as the source tells: `key` is
 its text in parts, a string, or `null` for a part the source does not fix. `jpeg` is true when every
 value recorded under the key holds only pixels of a decoded JPEG; `empty` when every one holds no
 value at all (`nil`, `[]`). The calls of one key are one record.
@@ -51,6 +51,10 @@ was written into it.
 - Memory is shared by the variable, the pointers to it and the contexts made on it. Copies
   (`copyBytes`, `copyMemory`, `initialize`, `update`, `memcpy`, `CFDataGetBytes`), subscript and
   `pointee` writes through any pointer, and drawing into any context on it go into that memory.
+- `samples(_:_:size:points:)` records what its view shows. A `UIView`, `UIImageView` or `CALayer`
+  the probe makes shows the pictures set as its `image` or `contents` and those of its subviews and
+  sublayers; any other property but one that places them (a color, an alpha), any other method, and
+  a view of another type are pixels of the probe's own.
 - Assignments, `append` and its kin, `replaceSubrange`, and `inout` parameters of the probe's functions are followed.
   Any other method call may change the variable it is called on, and code not known may write
   into its `inout` and buffer arguments: what may be changed so is no JPEG pixel from then on.

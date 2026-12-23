@@ -43,6 +43,8 @@ struct Value {
     var strings: [Pattern] = []
     var functions: [Function] = []
     var isContext = false
+    /// A view or a layer: its cells hold the pixels of what it shows.
+    var isView = false
     /// A pointer or buffer, which code not known may write through.
     var isBuffer = false
     var isCollection = false
@@ -76,6 +78,7 @@ struct Value {
             functions.append(function)
         }
         isContext = isContext || other.isContext
+        isView = isView || other.isView
         isBuffer = isBuffer || other.isBuffer
         isCollection = isCollection || other.isCollection
     }

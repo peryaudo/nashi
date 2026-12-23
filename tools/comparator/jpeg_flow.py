@@ -13,10 +13,10 @@ ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)
 FORMAT = 1
 TIMEOUT = 120
 BUILD_TIMEOUT = 900
-# A source without one of these has no JPEG to decode, and one without a record holds nothing to
+# A source without one of these has no JPEG to decode, and one without a recording call holds nothing to
 # compare: the tool is not asked about either.
 MENTIONS_JPEG = re.compile(rb"(?i)jpe?g|/9j/|\b255\s*,\s*216\b|\b0xff\s*,\s*0xd8\b")
-RECORDS = re.compile(rb"\brecord\b")
+RECORDS = re.compile(rb"\b(?:record|samples)\b")
 
 
 class Failed(Exception):
