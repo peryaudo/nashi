@@ -69,7 +69,7 @@ func probe_CoreText_Typesetter_shape_without_room(_ r: Recorder) {
                 CTFrameGetLineOrigins(frame, CFRangeMake(0, 0), $0.baseAddress!)
             }
         }
-        r.record(key + ".origins", origins.prefix(lines.count).map { [Double($0.x), Double($0.y)] }, as: .geometry)
+        if !lines.isEmpty { r.record(key + ".origins", origins.prefix(lines.count).map { [Double($0.x), Double($0.y)] }, as: .geometry) }
         var ranges: [[Int]] = []
         var trailing: [Double] = []
         var measured: [TextMeasurement.Line] = []
@@ -82,7 +82,7 @@ func probe_CoreText_Typesetter_shape_without_room(_ r: Recorder) {
             measured.append(.init(location: range.location, length: range.length, width: width, height: Double(ascent + descent + leading)))
         }
         r.record(key + ".ranges", ranges)
-        r.record(key + ".trailing", trailing, as: .geometry)
+        if !lines.isEmpty { r.record(key + ".trailing", trailing, as: .geometry) }
         r.record(key + ".lines", text: TextMeasurement(lines: measured, width: measured.map { $0.width }.max() ?? 0, height: measured.reduce(0) { $0 + $1.height }))
     }
     func words(_ count: Int) -> String {
