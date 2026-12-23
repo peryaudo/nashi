@@ -30,7 +30,13 @@ https://developer.apple.com/documentation/coretext/ctfont on 2026-12-23.
 - `CTFontCopyAttribute`, `CTFontCopyAvailableTables`, `CTFontGetMatrix`, `CTFontCreateWithNameAndOptions`,
   `CTFontCreateWithFontDescriptorAndOptions`.
 
+## Attributes not applied
+
+- Making a font from a descriptor with features, feature settings, variation, baseline adjust or languages traps,
+  as does one whose face only a URL or a display name picks.
+
 ## Public probes left failing
 
 - `copy_attribute_each_key_named_japanese`: it reads `kCTFontLanguagesAttribute` and `kCTFontFeaturesAttribute`,
-  which trap. Features are a gap above; the rule for a face's languages is in no source.
+  which trap. Features are a gap above. Languages are not a gap the goal allows: no source gives the rule by which a
+  face gets its list, and the recorded lists of two faces do not give it.

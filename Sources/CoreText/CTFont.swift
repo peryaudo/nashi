@@ -22,16 +22,25 @@ public class CTFont: Hashable {
     // Widths go by the matrix's a and vertical metrics by its d, both observed positive (LineDrawing U31).
     internal var isUpright: Bool { matrix.b == 0 && matrix.c == 0 }
     internal var hasMeasurableMatrix: Bool { matrix.a > 0 && matrix.d > 0 }
+    // A quarter turn leaves neither a width nor a height (FontDescriptors U16).
+    private var isFlat: Bool { matrix.a == 0 && matrix.d == 0 }
     internal var horizontalScale: CGFloat { scale * matrix.a }
     internal var verticalScale: CGFloat { scale * matrix.d }
 
     // Vertical metrics are negated where -b outweighs the diagonal (U45). Which of a and d it has
     // to outweigh is not observed.
     fileprivate func metricScale(_ member: String) -> CGFloat {
-        guard hasMeasurableMatrix, !options.isVertical else { nashiUnimplemented(member) }
+        guard !options.isVertical else { nashiUnimplemented(member) }
+        if isFlat { return 0 }
+        guard hasMeasurableMatrix else { nashiUnimplemented(member) }
         if matrix.b > -min(matrix.a, matrix.d) { return verticalScale }
         guard matrix.b < -max(matrix.a, matrix.d) else { nashiUnimplemented(member) }
         return -verticalScale
+    }
+
+    // Where -b outweighs a positive diagonal the advances are not observed.
+    fileprivate var scalesAdvances: Bool {
+        isFlat || hasMeasurableMatrix && matrix.b > -min(matrix.a, matrix.d)
     }
 
     // A vertically oriented font has half the width of the face's box on either side (U17).
@@ -233,8 +242,8 @@ public func CTFontGetAdvancesForGlyphs(
     let member = "CTFontGetAdvancesForGlyphs(_:_:_:_:_:)"
     precondition(count >= 0)
     let vertical = orientation == .vertical || font.options.isVertical && orientation != .horizontal
-    // A matrix's a widens the advances, with or without a slant (FontDescriptors U16).
-    guard font.hasIdentityMatrix || (!vertical && font.matrix.b == 0 && font.hasMeasurableMatrix) else {
+    // A matrix's a widens the advances, slanted and turned ones too (FontDescriptors U16).
+    guard font.hasIdentityMatrix || (!vertical && font.scalesAdvances) else {
         nashiUnimplemented(member)
     }
     if font.options.fixedAdvance != nil, vertical || !font.hasIdentityMatrix {

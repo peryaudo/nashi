@@ -112,6 +112,8 @@ public func CTFontDrawGlyphs(
     _ context: CGContext
 ) {
     let member = "CTFontDrawGlyphs(_:_:_:_:_:)"
+    // Where a vertically oriented font puts its outlines is not established.
+    guard !font.options.isVertical else { nashiUnimplemented(member) }
     let matrix = context.textMatrix
     guard count >= 0, matrix.isFinite else { nashiUnimplemented(member) }
     guard count > 0 else { return }
@@ -129,7 +131,7 @@ public func CTFontCreatePathForGlyph(
     _ font: CTFont, _ glyph: CGGlyph, _ matrix: UnsafePointer<CGAffineTransform>?
 ) -> CGPath? {
     let transform = matrix?.pointee ?? .identity
-    guard transform.isFinite else { nashiUnimplemented("CTFontCreatePathForGlyph(_:_:_:)") }
+    guard transform.isFinite, !font.options.isVertical else { nashiUnimplemented("CTFontCreatePathForGlyph(_:_:_:)") }
     let commands = font.outline(UInt32(glyph), applying: transform)
     guard !commands.isEmpty else { return nil }
     let path = CGMutablePath()

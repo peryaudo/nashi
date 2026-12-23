@@ -111,7 +111,64 @@ private func matrixAttribute(_ descriptor: CTFontDescriptor, _ member: String) -
     return data.withUnsafeBytes { $0.loadUnaligned(as: CGAffineTransform.self) }
 }
 
+// Attributes that would change the font and are not applied.
+private let unappliedKeys = [
+    kCTFontFeaturesAttribute, kCTFontFeatureSettingsAttribute, kCTFontVariationAttribute,
+    kCTFontBaselineAdjustAttribute, kCTFontLanguagesAttribute,
+]
+
+// The best match among the faces of a family: the fewest asked-for symbolic traits missing, then
+// the nearest weight, then the family's order. A style no face has gives the default font (U15).
+private func best(_ family: [FontFace], _ descriptor: CTFontDescriptor, _ member: String) -> FontFace? {
+    let style = descriptor.string(kCTFontStyleNameAttribute)?.lowercased()
+    let faces = family.filter { style == nil || $0.subfamily.lowercased() == style }
+    var symbolic: CTFontSymbolicTraits = []
+    var weight: Double?
+    if let value = descriptor[kCTFontTraitsAttribute] as? NSDictionary {
+        for case let key as String in value.allKeys {
+            guard [kCTFontSymbolicTrait, kCTFontWeightTrait, kCTFontWidthTrait, kCTFontSlantTrait].contains(key) else {
+                continue
+            }
+            guard let number = value[key] as? NSNumber, number.doubleValue.isFinite else { nashiUnimplemented(member) }
+            switch key {
+            case kCTFontSymbolicTrait: symbolic = CTFontSymbolicTraits(rawValue: number.uint32Value)
+            case kCTFontWeightTrait: weight = number.doubleValue
+            // A width or slant chooses nothing where no face has one.
+            case kCTFontWidthTrait:
+                if number.doubleValue != 0 && !faces.allSatisfy({ $0.styleFields?.width == 5 }) { nashiUnimplemented(member) }
+            default:
+                if number.doubleValue != 0 && !faces.allSatisfy({ $0.italicAngle == 0 }) { nashiUnimplemented(member) }
+            }
+        }
+    }
+    // The vertical trait asks for another orientation, not for another face.
+    if symbolic.contains(.traitVertical) { nashiUnimplemented(member) }
+    func distance(_ face: FontFace) -> (Int, Double) {
+        let missing = symbolic.isEmpty ? 0 : symbolic.subtracting(face.symbolicTraits(member)).rawValue.nonzeroBitCount
+        return (missing, weight.map { abs(face.weightTrait(member) - $0) } ?? 0)
+    }
+    return faces.min { distance($0) < distance($1) }
+}
+
+// The face a font is made of, or nil for the default font. A name decides it (U8).
+private func creationFace(_ descriptor: CTFontDescriptor, _ member: String) -> FontFace? {
+    for key in [kCTFontNameAttribute, kCTFontFamilyNameAttribute, kCTFontStyleNameAttribute]
+    where descriptor[key] != nil && descriptor.string(key) == nil {
+        nashiUnimplemented(member)
+    }
+    if let name = descriptor.string(kCTFontNameAttribute) { return fontRegistry.lookup(name) }
+    if let family = descriptor.string(kCTFontFamilyNameAttribute) {
+        return best(fontRegistry.faces(family: family), descriptor, member)
+    }
+    // A URL or a display name alone picks a face, which is not implemented.
+    if descriptor[kCTFontURLAttribute] != nil || descriptor[kCTFontDisplayNameAttribute] != nil {
+        nashiUnimplemented(member)
+    }
+    return nil
+}
+
 private func options(_ descriptor: CTFontDescriptor, _ member: String) -> FontOptions {
+    if unappliedKeys.contains(where: { descriptor[$0] != nil }) { nashiUnimplemented(member) }
     var options = FontOptions()
     if let value = descriptor[kCTFontOrientationAttribute] {
         guard let number = value as? NSNumber,
@@ -147,12 +204,7 @@ public func CTFontCreateWithFontDescriptor(
     precondition(descriptor[kCTFontTraitsAttribute].map { $0 is NSDictionary } != false,
                  "\(member): the traits attribute is not a dictionary")
     if size < 0 && descriptor.pointSize != nil { nashiUnimplemented(member) }
-    let face: FontFace?
-    switch descriptor.match(nameDecides: true, member) {
-    case .unconstrained: face = nil
-    case .faces(let faces): face = faces.first
-    case .unmatched: nashiUnimplemented(member)
-    }
+    let face = creationFace(descriptor, member)
     let transform = matrix?.pointee ?? matrixAttribute(descriptor, member) ?? .identity
     let points = size > 0 ? size : descriptor.pointSize ?? 12
     guard points.isFinite else { nashiUnimplemented(member) }

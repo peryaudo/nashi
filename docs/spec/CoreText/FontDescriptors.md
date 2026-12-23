@@ -169,6 +169,7 @@ Matching
   before bold. A name not registered, a family the name does not belong to and an unmatched mandatory style give nil.
   A mandatory key the descriptor lacks is ignored. An empty descriptor matches a font that is no test font and has no
   size (`match_*`).
+  A mandatory size changes nothing: the match still holds the name alone (`match_mandatory_family_key`).
 - U13. It does not equal the font's descriptor, which has a size (`match_against_font_descriptor`).
 
 Equality
@@ -178,8 +179,12 @@ Equality
 Fonts
 - U15. The call's size, else the descriptor's, else 12; a negative size on an unsized descriptor gives 12. A name not
   found and an empty descriptor give a font that is no test font (`font_from_*`, `font_default_and_negative_size`).
+  So does a family with a style it has no face of; a weight no face has gives the nearest one
+  (`font_from_family_and_weight_trait`).
 - U16. The call's matrix replaces the descriptor's; translation has no effect; `a` scales advances and `d` the
   ascent, also with a slant `c` (`font_matrix_from_call_and_descriptor`, `font_descriptor_with_matrix_round_trip`).
+  With `b` = 0.5 the same holds; with the quarter turn (0, -1, 1, 0) ascent, descent and advance are 0
+  (`font_matrix_from_call_and_descriptor`).
 - U17. A character set restricts glyph lookup and the font's character set; a fixed advance is each glyph's advance
   as stated, not scaled (`font_with_character_set_attribute`, `font_with_fixed_advance_attribute`). A cascade list
   changes neither lookup nor set (`font_with_character_set_attribute`). With orientation 2 ascent and descent are each
@@ -212,10 +217,18 @@ Font data
 - The languages and features of a face.
 - Whether U+2010 without U+002D brings U+2011: Nashi adds nothing. Glyph lookup of the unmapped members, which
   Nashi leaves unmapped.
-- Other metrics, glyph rectangles, a matrix and text layout of a vertically oriented font: Nashi traps.
+- Other metrics, glyph rectangles and outlines, a matrix and text layout of a vertically oriented font: Nashi traps.
+- What a font is made of when the family lacks an asked symbolic trait. D15 gives a best match, so Nashi takes the
+  face lacking the fewest, then the nearest weight, then the family's order.
+- The face of a descriptor with a style or traits and no name or family: Nashi takes the default font (D10).
+- A name beside a family or style it does not belong to, when a font is made: Nashi lets the name decide, as it does
+  over traits.
+- A font made with features, feature settings, variation, baseline adjust or languages, or with a URL or display name
+  and no name or family: Nashi does not apply these and traps.
 - The weight trait of weight classes but 400 and 700, the width trait of width classes but 5, slant of a slanted face.
-- Full or family names under the name attribute, traits in matching beside a name, a style or traits that no face of
-  a family has, without a mandatory key; other attributes on a matched or copied descriptor. Nashi traps on these.
+- Full or family names under the name attribute and traits beside a name in matching; a style or traits that no face
+  of a family has, without a mandatory key, in matching and reading back; other attributes on a matched or copied
+  descriptor. Nashi traps on these.
 - Text layout with a character set, a fixed advance or a cascade list: Nashi traps.
 
 ## What the oracle's build refused
