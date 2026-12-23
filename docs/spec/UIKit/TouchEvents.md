@@ -182,8 +182,8 @@ What the recording shows, by the ids of its steps:
 - O4. `gestureRecognizerShouldBegin(_:)` is asked of the hit view, not of the recognizer's view (`on-superview`,
   `parent-and-child`), and before the delegate; a view that says no keeps the delegate from being asked (`view-refuses`).
   It is not asked for a recognizer whose `cancelsTouchesInView` is false (`keeps-touches`).
-- O5. All competing recognizers are asked before any action, in no fixed order: the recordings committed by 79a118897c and
-  d59274f840 ask them in opposite orders in `parent-and-child`, `required-fails` and `delegate-requires`, with the same winners.
+- O5. All competing recognizers are asked before any action, in no fixed order: the first two recordings of the app (in the
+  file's history) ask them in opposite orders in `parent-and-child`, `required-fails` and `delegate-requires`, with the same winners.
   The app therefore logs these questions by recognizer name. The target asks from the hit view outwards, and from the outer
   view inwards for recognizers that all recognize together, which gives the order of their actions (O7).
 - O6. Of two recognizers on one view the one added second wins (`two-on-one`); of one on a view and one on its superview,
@@ -343,6 +343,8 @@ The two crashing probes were discarded using `tools/conform --discard`. The repl
   `delaysTouchesBegan` or `delaysTouchesEnded` false combined with `cancelsTouchesInView` false: further cells of the test app.
   The target extends O5 to O7 by the order above, which is a choice where the recording is silent.
 - A view that leaves its window in `touchesEnded`, and cancellation by the system (D23): a tap with those causes.
+- Whether the key window changes before or after the delegate's `shouldReceive` methods: a tap on a recognizer in a window
+  that is not key. The target changes it after them, a choice.
 - Failure requirements that form a cycle: a cell with such a pair. The target fails every member of the cycle, a choice.
 - The limits of D44 (greatest duration, greatest movement, time between two taps): taps with a chosen duration, distance and pause,
   stepped across the limit; a single `tap()` cannot settle them.
