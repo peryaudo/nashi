@@ -21,8 +21,8 @@ A baseline area: nothing is implemented on the target.
 
 ## Probes failing on Linux
 
-`make conform FILTER=UIKit/LayoutConstraints` on this baseline: public 0/113 PASS, 113 FAIL, 0 TRAP. None is
-quarantined or in `conformance/PASSING.txt` by this item. Each of the 113 printed `build_error` with
+`make conform FILTER=UIKit/LayoutConstraints` on this baseline: public 0/116 PASS, 116 FAIL, 0 TRAP. None is
+quarantined or in `conformance/PASSING.txt` by this item. Each of the 116 printed `build_error` with
 `no such module 'UIKit'`; the area item owes all of them.
 
 `activation_repeated`, `add_constraint_on_closest_ancestor`, `add_constraint_on_higher_ancestor`,
@@ -48,21 +48,23 @@ quarantined or in `conformance/PASSING.txt` by this item. Each of the 113 printe
 `intrinsic_size_with_corner_pins`, `intrinsic_zero_and_negative`, `invalidated_intrinsic_size`,
 `layout_guides_order_and_system_guides`, `layout_in_a_window`, `layout_of_the_leaf_only`,
 `layout_subviews_counts_after_changes`, `leading_and_trailing_margin_attributes`,
-`leading_with_right_to_left_subview_only`, `leading_with_right_to_left_superview`,
-`left_and_right_under_right_to_left`, `lower_bound_with_optional_equality`,
-`margin_attributes_in_the_initializer`, `margin_change_moves_pinned_view`, `margins_of_detached_views`,
-`margins_set_and_negative`, `margins_without_safe_area_or_system_minimum`, `moving_a_layout_guide`,
-`moving_to_another_parent`, `multiplier_on_center_attribute`, `multiplier_on_trailing_attribute`,
-`offset_dimension_forward`, `offset_dimension_reversed`, `optional_chain_remainder`,
-`optional_equality_between_two_bounds`, `optional_priority_change`,
-`optional_width_against_intrinsic_priorities`, `preserved_superview_margins`, `priority_constants`,
-`priority_construction_and_order`, `relation_and_axis_raw_values`, `removal_from_superview`,
-`remove_constraint_from_other_view`, `removing_a_layout_guide`, `removing_a_subtree`,
-`repeated_factory_calls`, `replacing_a_constraint`, `required_size_against_intrinsic_size`,
+`leading_under_right_to_left_ancestors`, `leading_with_right_to_left_subview_only`,
+`leading_with_right_to_left_superview`, `left_and_right_under_right_to_left`,
+`lower_bound_with_optional_equality`, `margin_attributes_in_the_initializer`,
+`margin_change_moves_pinned_view`, `margins_of_detached_views`, `margins_set_and_negative`,
+`margins_without_safe_area_or_system_minimum`, `moving_a_layout_guide`, `moving_to_another_parent`,
+`multiplier_on_center_attribute`, `multiplier_on_trailing_attribute`, `offset_dimension_forward`,
+`offset_dimension_reversed`, `optional_chain_remainder`, `optional_equality_between_two_bounds`,
+`optional_priority_change`, `optional_width_against_intrinsic_priorities`, `preserved_superview_margins`,
+`priority_constants`, `priority_construction_and_order`, `relation_and_axis_raw_values`,
+`removal_from_superview`, `remove_constraint_from_other_view`, `removing_a_layout_guide`,
+`removing_a_subtree`, `repeated_factory_calls`, `replacing_a_constraint`,
+`required_size_against_intrinsic_size`, `rounding_under_a_fractional_parent`,
 `safe_area_of_root_and_children`, `size_multiplier_of_superview`, `superview_resize`,
-`system_spacing_between_siblings`, `system_spacing_constraint_data`, `system_spacing_from_container_edges`,
-`three_equal_thirds`, `transformed_constrained_view`, `translates_and_requires_defaults`,
-`update_and_layout_pass_order`, `update_and_layout_pass_order_in_window`, `update_constraints_if_needed`,
+`system_spacing_between_siblings`, `system_spacing_constraint_data`,
+`system_spacing_from_baselines_and_centers`, `system_spacing_from_container_edges`, `three_equal_thirds`,
+`transformed_constrained_view`, `translates_and_requires_defaults`, `update_and_layout_pass_order`,
+`update_and_layout_pass_order_in_window`, `update_constraints_if_needed`,
 `upper_bound_with_optional_equality`, `vertical_attribute_pairs`, `view_anchor_items_and_attributes`,
 `views_pinned_to_margins_guide`, `views_pinned_to_safe_area_guide`, `x_anchor_constraint_family`,
 `y_anchor_constraint_family`.

@@ -240,7 +240,9 @@ The oracle's display scale was 3 (`three_equal_thirds`) and its screen 402 by 87
   reversed (multiplied by -1 it gives width 40). A constraint of `c.width` to such a dimension reports first
   `c`/`width`, a nil second item, `notAnAttribute`, multiplier 1, constant 0 (`offset_dimension_forward`).
   `constraint(equalToConstant:)` on the offset dimension reports a nil first item and `notAnAttribute`
-  (`offset_dimension_reversed`).
+  (`offset_dimension_reversed`). A constraint on an offset dimension is held by the closest common
+  ancestor of all the views involved, those of both its anchors included: the parent of the two views for a
+  constant, the root when a view outside that parent is related to it (`offset_dimension_forward`).
 
 ### Activation and holding view
 
@@ -272,8 +274,11 @@ The oracle's display scale was 3 (`three_equal_thirds`) and its screen 402 by 87
   (`autoresizing_entries_in_constraints`). `translatesAutoresizingMaskIntoConstraints` defaults to true,
   with and without a frame; `UIView.requiresConstraintBasedLayout` is false
   (`translates_and_requires_defaults`).
-- A view with an intrinsic size, pinned at leading and top, has 2 entries in its own `constraints` after
-  layout, besides the 2 in the superview's (`intrinsic_size_with_corner_pins`).
+- A view of intrinsic size (70, 35), pinned at leading and top, lists no constraints before layout and 2 in
+  its own `constraints` after it: `width` = 70 and `height` = 35, each with itself as first item, no second
+  item, multiplier 1 and priority 1000. With `noIntrinsicMetric` as width it lists only `height` = 25; a
+  plain view lists none (`intrinsic_size_with_corner_pins`). The priorities read there are not those at
+  which the intrinsic size acts (U34).
 
 ### When frames change
 
@@ -307,10 +312,13 @@ The oracle's display scale was 3 (`three_equal_thirds`) and its screen 402 by 87
   (`size_multiplier_of_superview`, `aspect_ratio_on_one_view`). A location multiplier scales the
   superview attribute's distance from its origin: `centerX` 0.5 × 150, `trailing` 0.75 × 300 - 5
   (`multiplier_on_center_attribute`, `multiplier_on_trailing_attribute`).
-- U21. Each edge of the recorded frames lies on a multiple of 1/3 point, the nearest to the solved edge, and
+- U21. Each edge of a constrained frame lies on a multiple of 1/3 point, the nearest to the solved edge, and
   the size is the difference of the rounded edges; a half goes away from zero (-0.5 to -2/3)
   (`fractional_constants`, `centering_an_odd_size`). Three equal thirds of 100 are not moved
-  (`three_equal_thirds`).
+  (`three_equal_thirds`). The grid is that of the superview's coordinates: under frame-positioned parents at
+  fractional origins, in no window and in one, the children's frames are the same multiples of 1/3, their
+  positions in the root are not, and the parents' frames keep their fractions
+  (`rounding_under_a_fractional_parent`).
 - U22. A required bound holds; an optional equality inside it holds, outside it the value stops at the bound
   (`lower_bound_with_optional_equality`, `upper_bound_with_optional_equality`,
   `optional_equality_between_two_bounds`).
@@ -320,12 +328,18 @@ The oracle's display scale was 3 (`three_equal_thirds`) and its screen 402 by 87
 - U24. With the superview forced right-to-left, `leading` is measured from the right
   (`leading_with_right_to_left_superview`); with only the subview forced it stays at the left
   (`leading_with_right_to_left_subview_only`). `left` and `right` do not mirror
-  (`left_and_right_under_right_to_left`).
-- U25. The system spacing recorded is 8 per unit of multiplier: between siblings (8, 16), from the
-  superview's edge (8) and from its margins guide at 2 (16 past the margin of 8)
-  (`system_spacing_between_siblings`, `system_spacing_from_container_edges`). The constraint reports
+  (`left_and_right_under_right_to_left`). Siblings in a right-to-left parent of a left-to-right root are
+  mirrored, and so is a view's `leading` to a right-to-left grandparent's through a left-to-right parent
+  (`leading_under_right_to_left_ancestors`). Each recorded case follows the direction of the view that
+  holds the constraint.
+- U25. Between edge anchors the system spacing recorded is 8 per unit of multiplier: between siblings (8,
+  16), from the superview's edge (8) and from its margins guide at 2 (16 past the margin of 8)
+  (`system_spacing_between_siblings`, `system_spacing_from_container_edges`). Such a constraint reports
   multiplier 1 and constant 8 × the given multiplier (0.5, 1, 2, 3), between the two anchors' own items and
-  attributes (`system_spacing_constraint_data`).
+  attributes (`system_spacing_constraint_data`). Below a `lastBaselineAnchor` it is 8 too. With a center
+  anchor as the argument the constant and the distance are 0: below a `centerYAnchor`, after a
+  `centerXAnchor`, and `centerY` below `centerY` at multiplier 2; each reports multiplier 1
+  (`system_spacing_from_baselines_and_centers`).
 - U26. Two equal-width spacer guides between three 50-wide views in 310 are 80 wide each
   (`equal_spacer_guides`).
 
@@ -339,7 +353,8 @@ The oracle's display scale was 3 (`three_equal_thirds`) and its screen 402 by 87
   (`margin_attributes_in_the_initializer`, `leading_and_trailing_margin_attributes`).
 - U28. Views pinned to the margins guide move as in U15 (`margin_change_moves_pinned_view`).
 - U29. Under parent margins of 20, preserving children inset by 0, 10 and 30 have margins 20, 10 and 8
-  (`preserved_superview_margins`).
+  (`preserved_superview_margins`). At inset 10, a child whose own margins are 4 has 10 and one whose own
+  are 15 has 15; the guide is the bounds inset by them (same golden).
 - U30. In a window, the root's safe-area guide is (0, 62, 402, 778) and its margins (62, 16, 34, 16) in
   top, left, bottom, right order. A full-size child has the same guide and margins (70, 8, 42, 8); a child at
   y 20 has guide (0, 42, 100, 158) and margins (50, 8, 8, 8); a child wholly inside has its bounds and 8
@@ -379,28 +394,26 @@ The oracle's display scale was 3 (`three_equal_thirds`) and its screen 402 by 87
   parent alone then lays out, none needs an update afterwards, and a second `setNeedsLayout()` pass lays out
   the parent only (`update_and_layout_pass_order_in_window`). In no window parent and child lay out, the
   parent still needs an update, and the second pass updates it again
-  (`update_and_layout_pass_order`). `updateConstraintsIfNeeded()` in no window ran child then parent, both
-  with no explicit request after a `layoutIfNeeded()` and after the child's request
-  (`update_constraints_if_needed`).
+  (`update_and_layout_pass_order`). `updateConstraintsIfNeeded()` on the parent calls child then parent. It
+  did so in no window after a `layoutIfNeeded()`, and in a window where both still reported needing an
+  update after a layout pass; after that, a request by the child alone made both report it and both ran,
+  and in the window neither needed one afterwards (`update_constraints_if_needed`).
 - U39. A container of fixed children fits (130, 50) compressed and expanded, without changing its frame or
   the children's (`fitting_size_of_fixed_children`). Without constraints every target returns the view's own
   size (`fitting_size_without_constraints`). Within required bounds (60, 40) to (210, 100), targets are
   clamped to the bounds, and compressed and expanded give the bounds. Against optional sizes of 250, the
-  target wins on an axis fitted at required or 251, and the constraint wins at `fittingSizeLevel` or 249
+  target wins on an axis fitted at required or 251, and the constraint wins at `fittingSizeLevel` or 249.
+  The one-argument `systemLayoutSizeFitting(_:)` lets the constraints of 250 win on both axes
   (`fitting_priorities_and_target_size`).
 
 ## Not probed
 
-- What the 2 entries of U13's intrinsic-size view are (attributes, relation, constant, priority), and whether
-  they exist before layout.
-- The fitting priorities of the one-argument `systemLayoutSizeFitting(_:)`: a target against an optional size
-  of 250 would settle them.
-- Rounding under a superview at a fractional position, and at other display scales.
-- Which view's direction decides `leading` for siblings or a distant ancestor when the views differ.
-- Preserved margins when the child sets its own margins above or below the parent's remainder.
-- System spacing for baseline and center anchors.
-- The view that holds a constraint on an offset dimension.
-- Whether `updateConstraintsIfNeeded()` calls a view in a window that has already been updated.
+- Which view's direction decides `leading` when both items are forced right-to-left and the holding view is
+  not: two such siblings in a left-to-right parent would settle it.
+- Rounding under a parent that constraints themselves place at a fractional position, and at other display
+  scales.
+- System spacing with a `firstBaselineAnchor`, and from a center anchor with other relations.
+- Whether `updateConstraintsIfNeeded()` calls any view when nothing was requested since its last update.
 - Ambiguous and contradictory sets, `hasAmbiguousLayout`, `exerciseAmbiguityInLayout()`,
   `constraintsAffectingLayout(for:)`: left to a later area.
 - Documented exceptions: activation without a common ancestor, invalid attribute pairs, mixing
