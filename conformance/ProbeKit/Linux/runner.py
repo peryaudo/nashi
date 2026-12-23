@@ -2117,8 +2117,10 @@ class Runner:
         environment["NASHI_SYSTEM_FONT_BOLD"] = os.path.join(fonts, "LiberationSans-Bold.ttf")
         # The oracle app has these from its launch (`UIAppFonts` in oracle/OracleHost/run.py).
         environment[HOST_FONTS] = os.pathsep.join(TEST_FONTS)
-        environment.pop("NASHI_SYSTEM_FONT_ITALIC", None)
-        environment.pop("NASHI_SYSTEM_FONT_BOLD_ITALIC", None)
+        # The italic faces of the same release lie with the bundled defaults (ADR-0271).
+        bundled = os.path.join(self.root, "ThirdParty", "liberation-fonts")
+        environment["NASHI_SYSTEM_FONT_ITALIC"] = os.path.join(bundled, "LiberationSans-Italic.ttf")
+        environment["NASHI_SYSTEM_FONT_BOLD_ITALIC"] = os.path.join(bundled, "LiberationSans-BoldItalic.ttf")
         environment.pop(DETERMINISTIC_HASHING, None)
         if self.pinned_hashing:
             environment[DETERMINISTIC_HASHING] = "1"

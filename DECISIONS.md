@@ -1701,3 +1701,10 @@ expression is compiled in Foundation to reuse the overlay's locale-aware search.
 - Situation: on Linux a function type with a Swift class parameter cannot be `@convention(c)` (no Objective-C interop). `@convention(thin)` compiles, but the toolchain's IR generation aborts on a thin callback whose body holds a large value such as `CGAffineTransform`.
 - Decision: both aliases are ordinary function types. `CGPatternCallbacks` keeps the code pointer alone, so it is `BitwiseCopyable` as on iOS; a closure with captures, which iOS rejects at compile time, traps when stored.
 - Rejected: a C type in place of `CGContext` (the callback calls the class's members); thin functions (compiler abort).
+
+## ADR-0294 — The probe host gives the italic system faces
+
+- Purpose: let the probes that ask for an italic system font run on the target, where they ended the process for want of a face.
+- 2026-12-22 (`fix UIKit/SystemFontMetricsModel`). The probe host sets `NASHI_SYSTEM_FONT_ITALIC` and `NASHI_SYSTEM_FONT_BOLD_ITALIC` to the Liberation Sans 2.1.5 italic faces already vendored under `ThirdParty/liberation-fonts/` (ADR-0271), beside the regular and bold test copies. A caller's own settings are replaced, as for the other two.
+- No new dependency and no new file; no golden or tolerance changes.
+- Rejected: copying the two faces into `conformance/fonts/` (a second copy of the same bytes); reporting the italic trait without loading a face (the trap of T6 would move from the request to the first measurement).

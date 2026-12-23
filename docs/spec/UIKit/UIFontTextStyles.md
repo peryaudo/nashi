@@ -48,9 +48,10 @@ The other member pages of `UIFont` were read for their declarations only. Each i
   `UIFontDescriptor` and its `SymbolicTraits` stand under `UIKit/UIFontDescriptor` with `membersTranscribed` false, and only the
   members named here are entered.
 - What must match on the target, by the goal as ADR-0261's amendment on result n515 bounds it, is M1-M4 below. Everything
-  else in this memo describes what the oracle records. The probes of it stay with their goldens, may fail on the target, are named
-  in the gaps file, and get no further probes: `xHeight` and `capHeight`, fractional and very large sizes, custom weight
-  values, italic and combined traits, successive descriptor conversions, and whether text has equal width in two weights.
+  else in this memo describes what the oracle records. Its probes stay with their goldens and get no further ones. Since
+  `fix UIKit/SystemFontMetricsModel` the target matches them too (`xHeight` and `capHeight`, fractional and very large sizes,
+  custom weight values, italic and combined traits, successive descriptor conversions), except whether text has equal width
+  in two weights, which is named in the gaps file.
 - What traps or is not declared is in [the gaps file](../../known-gaps/UIKit/UIFontTextStyles.md).
 
 ## What must match
@@ -147,7 +148,8 @@ The target has no Apple font. These are choices of Nashi, not statements about A
 - T1. Nashi bundles Liberation Sans 2.1.5 by default. The host's user can override each face with its own font file path (T6).
   The advances of the glyphs, the kerning and the shaping are those of the file given, unchanged. Unit tests and probe runs
   give the regular and bold faces of Liberation Sans in `conformance/fonts/`, as the
-  [trial](system-font-trial.md) settles; every statement below on widths, and every judge result, is of these files.
+  [trial](system-font-trial.md) settles, and probe runs also the two italic faces of the same release in
+  `ThirdParty/liberation-fonts/` (ADR-0294); every statement below on widths, and every judge result, is of these files.
 - T2. The vertical metrics that `UIFont` reports for a system font are the observed ones, by the linear rule above, not those of
   the file given. The trial names this as what removes the height differences from layout. If S5 or S6 disproves the rule at a size
   or weight, what the goldens show there replaces it.
@@ -166,10 +168,10 @@ The target has no Apple font. These are choices of Nashi, not statements about A
   |---|---|---|
   | `NASHI_SYSTEM_FONT_REGULAR` | regular | `conformance/fonts/LiberationSans-Regular.ttf` |
   | `NASHI_SYSTEM_FONT_BOLD` | bold | `conformance/fonts/LiberationSans-Bold.ttf` |
-  | `NASHI_SYSTEM_FONT_ITALIC` | italic | not given: `conformance/fonts` has no such face |
-  | `NASHI_SYSTEM_FONT_BOLD_ITALIC` | bold italic | not given, for the same reason |
+  | `NASHI_SYSTEM_FONT_ITALIC` | italic | probes: `ThirdParty/liberation-fonts/LiberationSans-Italic.ttf` |
+  | `NASHI_SYSTEM_FONT_BOLD_ITALIC` | bold italic | probes: `ThirdParty/liberation-fonts/LiberationSans-BoldItalic.ttf` |
 
-  A variable is read when its face is first needed, so an app without italic text runs with the first two. When a system font is
+  A variable is read when its face is first needed. When a system font is
   asked for and the variable of its face is absent, the runtime loads the corresponding Liberation Sans file beside the
   executable in `.nashi-system-fonts` (ADR-0271). If that file cannot be loaded, or a set variable is empty, not an
   absolute path, or names no file that can be read as a font, the process ends with a message naming the variable.
@@ -185,7 +187,7 @@ The target has no Apple font. These are choices of Nashi, not statements about A
   that the fallback is none of the test faces; the oracle's own name is not recorded, and these names are Nashi's.
 - T9. The sources of the backend under `Sources/ObjCRuntime` use no `NSLock`, `FileManager` or other Foundation-only API where the value types are built
   without Foundation, or lie outside that build.
-- T10. Who gives the setting: for probes the environment of the probe host (`conformance/ProbeKit/Linux`), for unit tests the test
+- T10. Who gives the setting: for probes the environment of the probe host (`conformance/ProbeKit/Linux`, all four faces), for unit tests the test
   itself. `nashi build` bundles the four defaults and their license; `nashi run` hands its own environment on to the app. The tools that run an app for comparison
   (`tools/app-scenario` and its like) are outside this area; `fix harness/app-scenario-fonts` in `BACKLOG.md` makes them give it.
 
@@ -262,11 +264,9 @@ fractional anchors stored in the implementation. The anchors are one
 feasible set bounded by the public records; they are not values read
 from Apple font data or a uniquely recovered internal representation.
 An independent calculation reproduces all 1,384 public optical and
-custom-weight records from S16/S22. With the setting of T6 pointing to
-the regular and bold test files, the Nashi-target judge reports 451/561 PASS.
-The six width comparisons, two missing-type compile probes and 102 probes
-that need an italic or bold italic face are listed in the gaps file. All
-M1-M3 probes and the named-font measurements of M4 pass.
+custom-weight records from S16/S22. With the setting of T6, the
+Nashi-target judge reports 553/561 PASS. The six width comparisons and two
+missing-type compile probes are listed in the gaps file.
 
 ## Additional first-app oracle observations
 
@@ -432,7 +432,7 @@ and no width is corrected for a string or a golden.
   Here the inferred weights are those whose x-height matches the recorded
   font at the same size in S16. On the target an italic conversion of a
   system font needs the italic or bold italic face of the setting (T6)
-  and traps without it.
+  and traps without it. The probes give both (T6), and the target then records what the goldens of S21 and S23 do.
 
   Requests with trait bits outside bold and italic are unimplemented.
   S23 establishes named-face and successive system descriptor conversions.

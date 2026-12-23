@@ -686,6 +686,19 @@ class Launch(RunnerCase):
         self.assertTrue(all(map(os.path.isfile, expected)))
         self.assertEqual(self.tree.new_runner().host_environment("UTC")[runner.HOST_FONTS].split(os.pathsep), expected)
 
+    def test_the_host_is_given_all_four_system_font_faces_whatever_the_caller_set(self):
+        repository = os.path.dirname(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(runner.__file__)))))
+        faces = {"REGULAR": ("conformance/fonts", "Regular"), "BOLD": ("conformance/fonts", "Bold"),
+                 "ITALIC": ("ThirdParty/liberation-fonts", "Italic"), "BOLD_ITALIC": ("ThirdParty/liberation-fonts", "BoldItalic")}
+        expected = {"NASHI_SYSTEM_FONT_" + name: os.path.join(repository, directory, "LiberationSans-%s.ttf" % style)
+                    for name, (directory, style) in faces.items()}
+        self.assertTrue(all(map(os.path.isfile, expected.values())))
+        made = self.tree.new_runner()
+        made.root = repository
+        with unittest.mock.patch.dict(os.environ, {name: "/elsewhere" for name in expected}):
+            environment = made.host_environment("UTC")
+        self.assertEqual({name: environment.get(name) for name in expected}, expected)
+
     def test_a_host_that_does_not_see_the_pin_fails_the_self_check(self):
         self.tree.probe("Mod/Area/fine")
         self.tree.mode("host", "random-seed")

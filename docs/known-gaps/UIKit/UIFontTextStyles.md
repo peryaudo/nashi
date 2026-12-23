@@ -49,39 +49,10 @@ The compile probes `compile_UIFont_TextStyle_metrics` and
 `compile_UIFont_Weight_symbolWeight` wait for `UIFontMetrics` and
 `UIImage.SymbolWeight`, respectively.
 
-## Faces that `conformance/fonts` lacks
-
-`nashi build` bundles the four default faces (T6 of the memo, ADR-0271). The separately compiled probe host does not carry that bundle. `conformance/fonts` has the
-regular and the bold face of Liberation Sans. It has **no italic and no bold italic face**, so
-`NASHI_SYSTEM_FONT_ITALIC` and `NASHI_SYSTEM_FONT_BOLD_ITALIC` stay unset in tests and probes, and a system font with the
-italic trait ends the process with a message that names the variable. The probes that ask for one
-fail for this reason alone, and stay with their goldens:
-
-| Probes | The oracle records | The target gives |
-|---|---|---|
-| `style_traits_*_italic`, `weight_traits_*_italic`, `system_factory_traits_italic`, `bold_system_factory_traits_italic` | a descriptor and an italic font, with the weights of S21 | a trap naming the variable |
-| `style_chain_<style>_<sequence>` for all 13 styles | the fonts of S23 | a trap naming the variable |
-| `style_descriptor_chain_<style>_<sequence>` for body, callout, caption1, caption2, footnote, headline, title1 | the fonts of S23 | a trap naming the variable |
-| `<factory>_chain_<sequence>` and `<factory>_descriptor_chain_<sequence>` for system, bold_system, weighted_system | the fonts of S23 | a trap naming the variable |
-
-Each sequence is `bold_then_italic`, `combined_then_empty`, or `italic_then_bold`. Together with the 13 style, nine weight and two factory italic trait probes, these are the 102 traps reported by the configured-font judge.
-
-`named_descriptor_*_italic` are not among them: they ask the registered BIZ family, which gives nil. A user who sets the two variables gets the
-conversions of S21 and S23.
-
-Apps built by `nashi build` use bundled fonts for absent settings. The probe host, existing unit tests and `tools/app-scenario` continue to set the regular and bold paths to the test copies.
-
 ## Public judge results
 
-With `NASHI_SYSTEM_FONT_REGULAR` and `NASHI_SYSTEM_FONT_BOLD` set to the test
-copies, the Nashi-target judge reports 451/561 PASS and 110 FAIL. The independent
-vertical metrics for light, regular and bold at all seven first-app sizes pass,
-as do the eight preferred styles and their bold variants, the bold system factory at
-all seven first-app sizes, and the named-font
-metrics and measurements. The failures consist of the 102 italic-dependent
-probes above, the two missing-type compile probes and the six width comparisons below.
-The configured-font run of `CoreText/LineMeasure` reports 138/138 PASS, including
-`font_name_matching`. `check-suites ValueTypesTests` reports OK, 17 tests.
+With the four faces of the setting (T6 of the memo), the Nashi-target judge reports 553/561 PASS and 8 FAIL: the two
+missing-type compile probes and the six width comparisons below.
 
 The two missing-type compile probes remain known gaps:
 `compile_UIFont_TextStyle_metrics` waits for `UIFontMetrics` and
@@ -108,20 +79,3 @@ semibold, bold serves semibold and above.
 
 See [SystemFont](SystemFont.md) for the 13 shaped measurements outside
 the system-font allowance.
-
-## Beyond the goal, with probes on the branch
-
-These kinds are no part of what must match ("What must match" in the memo). Their probes
-stay unchanged with their goldens and get no further ones. By the judge run above
-the target gives what the oracle records for all of them except the width
-comparisons and the italic-dependent probes, which trap as described above. A probe of these kinds that fails in a later run is entered here with
-both values. `fix UIKit/SystemFontMetricsModel` takes up the metrics model.
-
-| Kind | Probes | What the oracle records |
-|---|---|---|
-| `xHeight` and `capHeight` with optical size | `system_xheight_*`, `optical_units_*`; also the last two values of every record of seven metrics | S5, S16, S22 |
-| Custom weight values | `system_xheight_custom_*`, `system_xheight_resize_custom`, `optical_custom_*`, `weighted_factory_*weight_*` | S16, S20, S22 |
-| Fractional, very large, zero, negative and nonfinite sizes | `system_metrics_fractional`, `system_metrics_large`, `*_factory_*`, `*_resize_*` and `*_descriptor_size_*` with such a size | S5, S17, S19 |
-| Italic and combined traits | `style_traits_*_italic`, `weight_traits_*_italic`, `*_factory_traits_italic`, `named_descriptor_*_italic` | S21, S23 |
-| Successive descriptor conversions | `*_chain_*` | S23 |
-| Width between weights | the six of the table above | S7-S9 |
