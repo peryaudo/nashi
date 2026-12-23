@@ -112,7 +112,8 @@ Layers:
   `ctm_rotated_translated_source`). So it is for the contexts of `UIGraphicsImageRenderer`,
   `UIGraphicsBeginImageContextWithOptions` and a view's `draw(_:)` at scales 1 and 2. A renderer's
   and an image context's layer has one pixel for each point whatever the scale, and is resampled when
-  drawn; a view's at scale 2 is sharp (`ctm_scaled_source`).
+  drawn; a view's at scale 2 is sharp (`ctm_scaled_source`;
+  the view records are now in `ctm_rotated_translated_source`).
 - U5. It starts with default fill color, alpha, blend mode, line width, shadow and clip
   (`state_fill_inheritance`, `state_clip_shadow_stroke`).
 - U6. A new layer is transparent, for an RGB and for a gray source (`new_layer_contents`).
@@ -171,10 +172,17 @@ Values and identity:
 - A layer made from a context of more than 8 bits per component traps.
 - A layer made while a view or a `CALayer` draws traps. At scale 2 a view's layer draws a sharp
   edge, so it has the context's scale, but at scale 1 the half-covered pixel of its edge is 0.247
-  where a renderer's and an image context's are 0.498 (`ctm_scaled_source`), and no rule for that is
+  where a renderer's and an image context's are 0.498 (`ctm_scaled_source`, the view's now in
+  `ctm_rotated_translated_source`), and no rule for that is
   established. Edges at other fractions and on both axes, at scales 1 to 3, would settle it.
 - A file URL that names a FIFO or a socket gives nil on the target.
 - What a finalize that fails leaves in a consumer: the target writes nothing.
+
+The layers of a view's `draw(_:)` are in `ctm_rotated_translated_source`, apart from the renderer
+and image contexts of `ctm_scaled_source`: at scales 1 to 3, a whole pixel row and column of squares
+of side 4.25, 4.5 and 4.75 drawn through a layer, filled directly, and drawn through the layer into
+a bitmap context. The area is at its bound of probes, so they share a probe whose bitmap-source
+facts `ctm_scaled_source` also observes in part; no answer is recorded here yet.
 
 ## Ended the process
 

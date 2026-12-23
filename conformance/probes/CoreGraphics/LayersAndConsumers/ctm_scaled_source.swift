@@ -1,7 +1,6 @@
 // SPDX-License-Identifier: Apache-2.0
 import UIKit
 import CoreGraphics
-import QuartzCore
 import ProbeKit
 
 // Makes a layer of a context UIKit made, fills a rectangle with a fractional side in it, draws it,
@@ -32,17 +31,6 @@ private func observeLayer(_ r: Recorder, _ name: String, _ source: CGContext, _ 
         return (0..<4).map { Double(bytes[row * c.bytesPerRow + x * 4 + $0]) / 255 }
     }, as: .sample)
     withExtendedLifetime(c) {}
-}
-
-@MainActor
-private final class LayerDrawingView: UIView {
-    var observe: ((CGContext) -> Void)?
-
-    override func draw(_ rect: CGRect) {
-        if let c = UIGraphicsGetCurrentContext() {
-            observe?(c)
-        }
-    }
 }
 
 @MainActor
@@ -77,12 +65,5 @@ func probe_CoreGraphics_LayersAndConsumers_ctm_scaled_source(_ r: Recorder) {
             observeLayer(r, "imageContext\(scale)", current, scale)
         }
         UIGraphicsEndImageContext()
-        let view = LayerDrawingView(frame: CGRect(origin: .zero, size: size))
-        view.isOpaque = false
-        view.backgroundColor = nil
-        view.contentScaleFactor = CGFloat(scale)
-        view.observe = { observeLayer(r, "view\(scale)", $0, scale) }
-        view.layer.setNeedsDisplay()
-        view.layer.displayIfNeeded()
     }
 }
