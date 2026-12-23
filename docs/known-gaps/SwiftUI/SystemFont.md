@@ -311,8 +311,8 @@ text above calls one of them quarantined, it is history. What the last two asked
   against 43.666667 for the text in the replacement font; no golden records the oracle's text width or font there.
 - `paired_text_capsule_points` fails on `shapeFrames` alone: the oracle's shape around `Edit` and `Add` is 112 wide at x 274, the target's
   107.666667 at 278.333333, from the replacement font's text widths.
-- `drawn_label_capsule_points` does not build: it calls `Image.renderingMode(_:)` with `Image.TemplateRenderingMode.original`, which the target
-  does not declare (the area of `Image`). Unit tests read the shapes around an image, a path 100 wide and a stack.
+- `drawn_label_capsule_points` is quarantined (three oracle runs did not agree) and has no golden. Unit tests read the shapes around an image,
+  a path 100 wide and a stack.
 - The target declares no `Circle`, of the area `SwiftUI/Shapes`, so no shape around a circle label is read.
 - Open for `SwiftUI/ControlIcons`: `return_mark_dark_standing` fails on the mark's color, (25, 25, 29) on the oracle and the tint on the target.
   `return_mark_ink_tinted`, which records the same under a tint, does not build for the missing `Color.RGBColorSpace`.
@@ -329,5 +329,6 @@ is asked:
   for a `ToolbarItemGroup`.
 - Items that are not buttons. `nonbutton_item_capsule_points` is quarantined (three oracle runs did not agree), so the shape around a
   `NavigationLink`, a `Text` or a view, and its padding, are the target's own.
-- An image label. The one recording is an image 30 by 20 in a shape 44 wide; the target pads an image by 4 to at least 44. Wider images are
-  not recorded.
+- An image label. The one recording, an image 30 by 20 in a shape 44 wide, is from a golden since removed
+  ([memo](../../spec/SwiftUI/NavigationStack.md#several-items-and-a-label-that-is-not-a-text)); the target pads an image by 4 to at least 44.
+  Wider images are not recorded.

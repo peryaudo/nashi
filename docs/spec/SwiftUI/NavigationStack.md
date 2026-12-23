@@ -514,8 +514,9 @@ them.
 (251, 251, 255) or (252, 252, 255). The rule above gives 50 for the swatch. For the two buttons it gives one shape that ends at 386 as
 recorded and is 107.666667 wide, since the replacement font draws the two texts narrower.
 
-Three probes ask the simulator what these two goldens leave open. `drawn_label_capsule_points` records, for one button each, the shape and the
-label's global frame:
+Three probes ask the simulator what these two goldens leave open, and all three are quarantined: three oracle runs did not agree. The golden of the
+first form of `drawn_label_capsule_points`, which made its image's rendering mode with `Image.renderingMode(_:)`, recorded these values for one
+button each. It was removed with the quarantine of the repaired probe and is read at commit 7d3e31fcc0:
 
 | Label | Shape | Label frame |
 |---|---|---|
@@ -527,9 +528,8 @@ label's global frame:
 So a drawn label has 10 points on each side, and an image 30 wide has a shape 44 wide, narrower than that rule's 50. The target pads an image
 label by 4, the content view's inset, to at least 44.
 
-The goldens of `nonbutton_item_capsule_points` (a `NavigationLink`, a `Text`, a colored rectangle, and a button beside a rectangle) and
-`several_item_capsule_points` (two and three buttons with other titles) are not recorded: three oracle runs did not agree, and both are
-quarantined. Which record varied is not known.
+`nonbutton_item_capsule_points` (a `NavigationLink`, a `Text`, a colored rectangle, and a button beside a rectangle) and
+`several_item_capsule_points` (two and three buttons with other titles) have no recording at all. Which records varied in the three is not known.
 
 ### Not probed
 
