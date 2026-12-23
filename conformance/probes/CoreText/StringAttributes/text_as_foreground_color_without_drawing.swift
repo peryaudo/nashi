@@ -4,7 +4,7 @@ import CoreGraphics
 import Foundation
 import ProbeKit
 
-func probe_CoreText_StringAttributes_value_types_text_for_color(_ r: Recorder) {
+func probe_CoreText_StringAttributes_text_as_foreground_color_without_drawing(_ r: Recorder) {
     func fontURL(_ filename: String) -> URL {
         if let bundled = Bundle.main.url(forResource: filename, withExtension: "ttf") {
             return bundled
@@ -57,30 +57,19 @@ func probe_CoreText_StringAttributes_value_types_text_for_color(_ r: Recorder) {
     func line(_ string: NSAttributedString) -> CTLine {
         CTLineCreateWithAttributedString(string as CFAttributedString)
     }
-    // A 256 by 256 white bitmap; points are in its own coordinates, y upward from the bottom.
-    func canvas() -> CGContext {
-        let context = CGContext(data: nil, width: 256, height: 256, bitsPerComponent: 8, bytesPerRow: 0,
-                                space: CGColorSpaceCreateDeviceRGB(),
-                                bitmapInfo: CGImageAlphaInfo.premultipliedLast.rawValue)!
-        context.saveGState()
-        context.setFillColor(red: 1, green: 1, blue: 1, alpha: 1)
-        context.fill(CGRect(x: 0, y: 0, width: 256, height: 256))
-        context.restoreGState()
-        return context
+    func measure(_ name: String, _ made: CTLine) {
+        var ascent: CGFloat = 0, descent: CGFloat = 0, leading: CGFloat = 0
+        let width = CTLineGetTypographicBounds(made, &ascent, &descent, &leading)
+        let range = CTLineGetStringRange(made)
+        r.record(name + ".metrics", [Double(ascent), Double(descent), Double(leading)], as: .geometry)
+        r.record(name + ".trailing", Double(CTLineGetTrailingWhitespaceWidth(made)), as: .geometry)
+        r.record(name + ".glyphs", CTLineGetGlyphCount(made))
+        let height = Double(ascent + descent + leading)
+        r.record(name + ".measure", text: TextMeasurement(lines: [
+            .init(location: range.location, length: range.length, width: width, height: height)
+        ], width: width, height: height))
     }
-    func draw(_ string: NSAttributedString, _ context: CGContext, _ x: CGFloat = 20, _ y: CGFloat = 80) {
-        context.textPosition = CGPoint(x: x, y: y)
-        CTLineDraw(line(string), context)
-    }
-    func pixel(_ context: CGContext, _ x: Int, _ y: Int) -> [Double] {
-        let bytes = context.data!.assumingMemoryBound(to: UInt8.self)
-        let offset = (255 - y) * context.bytesPerRow + x * 4
-        return (0..<4).map { Double(bytes[offset + $0]) / 255 }
-    }
-    func sample(_ name: String, _ context: CGContext, _ points: [(Int, Int)]) {
-        r.record(name, points.map { pixel(context, $0.0, $0.1) }, as: .sample)
-    }
-    let context = canvas()
-    draw(text("I", font(regular, 128), [key(kCTForegroundColorAttributeName): "red"]), context)
-    sample("pixels", context, [(37, 120), (24, 120)])
+    let face = font(regular, 40)
+    let made = line(text("AVA", face, [key(kCTForegroundColorAttributeName): "red"]))
+    measure("textColor", made)
 }

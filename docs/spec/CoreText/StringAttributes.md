@@ -140,6 +140,19 @@ Drawing
 - U19. Frames: whether `CTFrameDraw` draws each of these as `CTLineDraw` does, and whether an underline or
   stroke changes frame layout.
 
+## Ended the process
+
+Oracle result `001798041410417-dade575d` (iOS simulator).
+
+- Call: `CTLineDraw` into a bitmap `CGContext`. Receiver: a `CTLine` of one "I" in Liberation Sans 128 whose
+  `kCTForegroundColorAttributeName` value is the string "red". The process ended with an uncaught
+  `NSInvalidArgumentException` (`CGColor` sent to a string).
+- Precondition: the line holds a foreground color value that is not a `CGColor` object and does not answer
+  `CGColor`, and the line is drawn. Only a string was observed.
+- One step short: `text_as_foreground_color_without_drawing` creates and measures such a line. Nearest other
+  inputs that are drawn: a `UIColor` (`value_types_uicolor_foreground`) and a `CGColor`
+  (`uikit_foreground_color_key`).
+
 ## Declarations
 
 In `Sources/CoreText/StringAttributes.swift`: the nine names, declared as computed variables until their values
