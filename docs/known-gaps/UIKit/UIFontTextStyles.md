@@ -51,8 +51,9 @@ The compile probes `compile_UIFont_TextStyle_metrics` and
 
 ## Japanese text in the system font
 
-The fallback is `docs/spec/UIKit/system-font-fallback.md`. No oracle record of Japanese text exists yet, so which of the
-values it cannot match is not known. These are the limits of what it does:
+The fallback is `docs/spec/UIKit/system-font-fallback.md`. The `japanese_*` probes of `UIKit/SystemFont` have no oracle
+record yet, so which of the values it cannot match is open, not verified against the oracle. These are the limits of what
+it does:
 
 - Widths come from BIZ UDGothic, not from the face the simulator falls back to.
 - `ascender`, `descender`, `lineHeight` and the line height of measured text stay those of the Latin face, whatever the string holds.

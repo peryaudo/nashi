@@ -19,7 +19,21 @@ text, nor whether such a face changes the measured height of a line.
 
 ## Oracle answers
 
-None yet: no probe records Japanese text in the system font.
+None yet: the probes below wait for their first oracle run.
+
+## Probes
+
+Under `conformance/probes/UIKit/SystemFont/`, so compared with the `SystemFont/` tolerances. The strings are "Tokyo",
+"ひらがなカタカナ", "東京都渋谷区" and "Tokyo 東京のかな".
+
+- `japanese_system_<size>` and `japanese_bold_system_<size>` at 12, 17 and 34, and `japanese_preferred_<style>` for body,
+  headline and caption1: the font's `ascender`, `descender`, `lineHeight` and `leading`, and the size of each string.
+- `japanese_ctline_<size>` at 12, 17 and 34: the `CTFont` of a name that finds no font, its PostScript name, ascent,
+  descent and leading, and the typographic bounds of a `CTLine` of each string.
+- `japanese_halfwidth_katakana`, `japanese_punctuation_marks` and `japanese_fullwidth_latin`: sizes at 17.
+
+The holdout covers the regular and bold system factories, the `CTFont` with its lines, and the widths of the three other
+character classes, with other sizes and strings. It has no preferred font.
 
 ## The target
 
@@ -43,9 +57,7 @@ measures or draws it; `UILabel` drawing instead draws the Latin face's missing g
 
 Each would be settled by one record on the simulator.
 
-- `ascender`, `descender`, `lineHeight` and `leading` of `UIFont.systemFont(ofSize:)` and of the preferred fonts, and
-  `CTFontGetAscent`, `CTFontGetDescent` and `CTFontGetLeading` of the system `CTFont`.
-- The size of `NSString.size(withAttributes:)` for a kana string, a kanji string and a mixed string, at several sizes and
-  in regular and bold: the width, and whether the height differs from that of a Latin string.
-- The typographic bounds of a `CTLine` of the same strings: width, ascent, descent and leading.
-- Widths of half-width katakana and of Japanese punctuation.
+- Japanese text in weights other than regular and bold, and in an italic system font.
+- Which face serves each character: the public values above are sizes and metrics only.
+- Characters that BIZ UDGothic lacks, such as Hangul and emoji.
+- `CTFontCreateUIFontForLanguage`, which the target does not declare.
