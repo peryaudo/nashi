@@ -100,6 +100,7 @@ PLANNER_DISCARD = {"/dev/null"}
 # The dispatcher runs the loop. Workers start and steer no item, flow or agent session.
 LOOP_PROGRAMS = {"tools/dispatch", "harness/run-flow", "harness/agent-run"}
 LOOP_MESSAGE = "a worker starts and steers no item, flow or agent session; the dispatcher does (PROMPT.md §4)."
+DEV_MESSAGE = "./dev starts the loop and its console; the human runs it, never an agent (PROMPT.md §4.6)."
 FABLE_MESSAGE = "the planner, the spec author, and the reviewer run no build, test, or oracle request; the flow does (PROMPT.md §4)."
 # The reviewer's Write tool writes the review findings file of an existing item worktree
 # (harness/review-findings.md) and nothing else; Edit, MultiEdit and NotebookEdit are refused it. Its
@@ -1713,6 +1714,10 @@ def check_bash(event, role):
                 deny(FABLE_MESSAGE)
             if role not in PRIVILEGED_ROLES and "/".join(os.path.normpath(words[i]).split("/")[-2:]) in LOOP_PROGRAMS:
                 deny(LOOP_MESSAGE)
+            # By its spelling, since the directory may not be known; /dev is another thing.
+            if (role not in PRIVILEGED_ROLES and base == "dev" and os.path.normpath(words[i]) != "/dev"
+                    and ("/" in words[i] or i == start or prog in SHELLS)):
+                deny(DEV_MESSAGE)
             if base in EXTRACT_ALWAYS:
                 deny("API extraction tools are prohibited (PROMPT.md §2.1 item 2).")
             if base in PUBLISHERS or (base in PUBLISH_VERBS and PUBLISH_VERBS[base] & set(later)):

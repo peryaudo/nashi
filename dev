@@ -6,7 +6,22 @@
 # console. New instructions can be typed into its prompt at any time. The dispatcher outlives the
 # console: `tools/dispatch stop` ends it, and running ./dev again attaches a new console to it.
 set -uo pipefail
-cd "$(dirname "$0")"
+usage="usage: ./dev    (no arguments; from a terminal, in the root checkout; PROMPT.md §4.6)"
+case "$#:${1:-}" in
+  0:) ;;
+  1:-h | 1:--help) echo "$usage"; exit 0 ;;
+  *) echo "$usage" >&2; exit 2 ;;
+esac
+cd "$(dirname "$0")" || exit 1
+# In a worktree .git is a file. Its dispatcher state and setup are not the loop's.
+if [ ! -d .git ]; then
+  echo "./dev: this is not the root checkout" >&2
+  exit 2
+fi
+if [ ! -t 0 ] || [ ! -t 1 ]; then
+  echo "./dev: the console needs a terminal; tools/dispatch start starts the dispatcher alone" >&2
+  exit 2
+fi
 make -s setup || exit 1
 . harness/env.sh
 port="${NASHI_PROFILER_PORT:-8765}"

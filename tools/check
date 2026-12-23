@@ -59,7 +59,7 @@ LAND_ONLY_LINTS = (
     "tools/hook-test",  # 129.4 s to run the hook subprocess cases.
 )
 # The self-tests of the tools and judges, run when a path of TOOL_PATHS changed.
-TOOL_PATHS = re.compile(r"(tools/|harness/|\.claude/|Makefile|conformance/ProbeKit/|oracle/|fuzz/)")
+TOOL_PATHS = re.compile(r"(tools/|harness/|\.claude/|Makefile|dev\Z|conformance/ProbeKit/|oracle/|fuzz/)")
 # What the unit tests of the package (Package.swift) build or read: its targets, the sources the
 # Nashi target is built from, the command nashi and the tools that build it.
 UNIT_PATHS = re.compile(r"(Sources/|Tests/|nashi$|ThirdParty/|toolchain/|conformance/ProbeKit/|oracle/OracleHost/|tools/api-usage/"
@@ -83,7 +83,7 @@ TOOL_TESTS = ["python3 harness/tests/test_oracle_app_launch.py", "python3 harnes
               API_DOCS_MERGE_TEST, "python3 harness/tests/test_lines_merge.py", "python3 harness/tests/test_appends_merge.py", "python3 harness/tests/test_adr_number.py", "python3 harness/tests/test_adr_purpose.py", "python3 harness/tests/test_long_run.py", "python3 harness/tests/test_next_work.py", "python3 harness/tests/test_run_priority.py", "python3 harness/tests/test_oracle_goldens.py", "python3 harness/tests/test_oracle_app_tree.py", "python3 harness/tests/test_findings_holdout.py", "python3 harness/tests/test_holdout_names_check.py", "python3 harness/tests/test_r2_exists.py", "python3 harness/tests/test_quarantined_probe_repair.py", SIMILARITY_TEST, "python3 harness/tests/test_dispatch.py", "python3 harness/tests/test_profiler.py",
               "python3 harness/tests/test_role_handoffs.py", "python3 -B harness/tests/test_app_recording.py", "python3 -B harness/tests/test_hook_state.py", "python3 harness/tests/test_flaky_tests.py", "python3 harness/tests/test_flaky_loop.py",
               "python3 -B harness/tests/test_module_cache.py", "python3 -B harness/tests/test_hang_limits.py",
-              "python3 -B harness/tests/test_check.py", "python3 -B harness/tests/test_fuzz_flow.py",
+              "python3 -B harness/tests/test_check.py", "python3 -B harness/tests/test_dev.py", "python3 -B harness/tests/test_fuzz_flow.py",
               BUILD_TOOLS_SILENT_TEST, "python3 -B harness/tests/test_in_parts.py",
               "python3 oracle/OracleHost/pytests/test_run.py", "tools/conform --selftest"]
 TOOLCHAIN_TESTS = ["python3 toolchain/tests/test_fetch.py", "python3 toolchain/tests/test_build.py", "python3 toolchain/acceptance/runner-tests/test_run.py"]

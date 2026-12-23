@@ -115,6 +115,10 @@ LOOP_COMMANDS = ["tools/dispatch cancel Foundation/NSSet", "tools/dispatch pause
 LOOP_CASES = (
     [(DENY, role, bash(command), "%s runs %s" % (role, command), LOOP) for role in SUBAGENTS for command in LOOP_COMMANDS]
     + [(ALLOW, "", bash(command), "the console runs %s" % command) for command in LOOP_COMMANDS]
+    + [(DENY, role, bash(command), "%s runs %s" % (role, command), "never an agent")
+       for role in SUBAGENTS for command in ("./dev", "./dev --help", "bash dev", "bash ./dev --help", "timeout 5 ./dev", "../../dev")]
+    + [(ALLOW, "implementer", bash(command), "implementer runs %s" % command)
+       for command in ("cat dev", "grep -n setup dev", "ls /dev", "echo x > /dev/null")]
 )
 # The Fable roles run no build, test, or oracle request.
 FABLE_COMMANDS = ["make build", "make check", "make test", "make conform FILTER=Combine/Operators", "tools/build", "./tools/build Foundation",
