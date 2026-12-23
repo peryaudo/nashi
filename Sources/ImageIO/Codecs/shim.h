@@ -512,7 +512,8 @@ static inline int nashi_source_jpeg(const unsigned char *bytes, size_t size, Nas
     for (int c = 0; fullChroma && c < jpeg->num_components; ++c)
         fullChroma = jpeg->comp_info[c].h_samp_factor == jpeg->max_h_samp_factor &&
                      jpeg->comp_info[c].v_samp_factor == jpeg->max_v_samp_factor;
-    int directDCT = (ycbcr && jpeg->num_components == 3) || (out->gray && jpeg->num_components == 1);
+    // Full size is the library's own pixels (ADR-0303); only reduced pictures use ours (U29).
+    int directDCT = factor > 1 && ((ycbcr && jpeg->num_components == 3) || (out->gray && jpeg->num_components == 1));
     for (int c = 0; directDCT && c < jpeg->num_components; ++c) {
         int h = jpeg->comp_info[c].h_samp_factor * factor;
         int v = jpeg->comp_info[c].v_samp_factor * factor;
@@ -527,13 +528,13 @@ static inline int nashi_source_jpeg(const unsigned char *bytes, size_t size, Nas
         free(jpeg);
         return 1;
     }
-    jpeg->out_color_space = out->gray ? JCS_GRAYSCALE : (out->cmyk ? JCS_CMYK : (ycbcr ? JCS_YCbCr : JCS_EXT_RGBA));
+    jpeg->out_color_space = out->gray ? JCS_GRAYSCALE : (out->cmyk ? JCS_CMYK : JCS_EXT_RGBA);
     jpeg->scale_num = 1;
     jpeg->scale_denom = factor;
     jpeg_start_decompress(jpeg);
     out->width = jpeg->output_width;
     out->height = jpeg->output_height;
-    out->channels = ycbcr ? 4 : jpeg->output_components;
+    out->channels = jpeg->output_components;
     out->depth = 8;
     out->bitmap = out->gray || out->cmyk ? 0 : 5;
     out->stride = out->width * out->channels;
@@ -543,16 +544,6 @@ static inline int nashi_source_jpeg(const unsigned char *bytes, size_t size, Nas
     while (jpeg->output_scanline < jpeg->output_height) {
         JSAMPROW row = out->pixels + jpeg->output_scanline * out->stride;
         jpeg_read_scanlines(jpeg, &row, 1);
-        if (ycbcr) {
-            // Expand backwards so the source triples are not overwritten.
-            for (size_t x = out->width; x-- > 0;) {
-                int y = row[3*x], cb = row[3*x+1] - 128, cr = row[3*x+2] - 128;
-                row[4*x] = nashi_jpeg_channel(y, 179*cr);
-                row[4*x+1] = nashi_jpeg_channel(y, -44*cb - 91*cr);
-                row[4*x+2] = nashi_jpeg_channel(y, 227*cb);
-                row[4*x+3] = 255;
-            }
-        }
     }
     jpeg_finish_decompress(jpeg);
     size_t width = jpeg->image_width / factor, height = jpeg->image_height / factor;

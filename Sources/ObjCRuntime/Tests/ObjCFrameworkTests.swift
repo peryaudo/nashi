@@ -179,7 +179,7 @@ final class FrameworkBuildTests: FrameworkTestCase {
     func testImageCodecsDecodeFixturesAndEncodeJPEG() throws {
         let frameworks = try frameworks()
         let executable = frameworks.built.appendingPathComponent("obj/image-codecs-test")
-        try expectChecks(4, of: executable)
+        try expectChecks(7, of: executable)
     }
 
     func testAnimatedImageSourcesComposeFramesInAnyOrder() throws {

@@ -654,17 +654,13 @@ dictionaries, layouts and sample values.
   frame using each disposal operation. The target composites encoded
   frames through the mapped index as with an included default image.
 - Use from several threads.
-- The inverse transform of JPEG with several precisions of fixed point. In `jpeg_gray_ac_half_dc`,
-  `_large`, `_negative` and `_positive`, a sample that differs from the rounded exact transform is
-  above it, with exact fractions from about 0.427 rounding up, but equal fractions do not all round
-  alike. The three transforms of libjpeg-turbo and fixed-point matrix, AAN and Loeffler variants
-  were each compared with these records and `jpeg_gray_ac_unit`; none reproduces all five.
 - APNG composition after earlier requests. In `frame_order_png_over`, frame 2 requested after
   frames 0 and 1 has one more red level than frame 2 requested first, at a sample its rectangle
   leaves untouched.
-- The GenericCMYK to sRGB transform, the quantization of CMYK drawing, the scaled JPEG inverse
-  transform and the PNG reduction filter. The table gives each probe that shows one of these or
-  one of the two points above, and the list under it the observation that would settle the rule.
+- The GenericCMYK to sRGB transform, the quantization of CMYK drawing and the PNG reduction
+  filter. The table gives each probe that shows one of these or the point above, and the list
+  under it the observation that would settle the rule. The rounding of the simulator's JPEG
+  decoder is not a goal (PROMPT.md §1, ADR-0303) and nothing is asked for it.
 
 | Probe | Where (first difference) | Oracle records | Target gives | Observation that would settle the rule |
 | --- | --- | --- | --- | --- |
@@ -672,17 +668,6 @@ dictionaries, layouts and sample values.
 | `decode_jpeg_cmyk` | `image_drawn`, first sample | (0.733333, 0.27451, 0.282353, 1) | trap in `CGContext.draw(_:in:byTiling:)` | B and C |
 | `jpeg_cmyk_conversion_ramps` | `rgb_0` | (1, 0.998662, 0.996269, 1) | trap in `CGColor.converted(to:intent:options:)` | B |
 | `jpeg_cmyk_drawn_ramps` | `drawn`, first pixel | (255, 255, 254, 255) | trap in `CGContext.draw(_:in:byTiling:)` | B and C |
-| `jpeg_gray_ac_half_dc` | row 0, byte 59 | 122 | 121 | D |
-| `jpeg_gray_ac_large` | row 0, byte 8 | 106 | 105 | D |
-| `jpeg_gray_ac_negative` | row 0, byte 38 | 130 | 129 | D |
-| `jpeg_gray_ac_positive` | row 0, byte 33 | 130 | 129 | D |
-| `subsample_jpeg_alternating_even_rows` | factor 2, row 0, byte 8 | 124 | 123 | E |
-| `subsample_jpeg_alternating_odd_rows` | factor 2, row 0, byte 8 | 124 | 123 | E |
-| `subsample_jpeg_gradient_even_rows` | factor 1, row 2, byte 32 | 65 | 66 | D, then E |
-| `subsample_jpeg_gradient_odd_rows` | factor 1, row 0, byte 12 | 23 | 22 | D, then E |
-| `subsample_jpeg_impulse_even_rows` | factor 1, row 1, byte 20 | 1 | 0 | D, then E |
-| `subsample_jpeg_impulse_odd_rows` | factor 1, row 1, byte 20 | 1 | 0 | D, then E |
-| `subsample_jpeg_odd_4` | `image_provider`, sample 0, red | 207 | 206 | E |
 | `subsample_png_alternating_even_rows` | factor 16, row 0, byte 0 | 130 | 128 | F |
 | `subsample_png_alternating_odd_rows` | factor 2, row 9, byte 1 | 127 | 128 | F |
 | `subsample_png_gradient_even_rows` | factor 2, row 2, byte 42 | 118 | 117 | F |
@@ -699,11 +684,6 @@ dictionaries, layouts and sample values.
   Apple asset (PROMPT.md §2.1.8), so no recording of that kind is asked for.
 - C, the quantization of CMYK drawing: constant CMYK blocks whose converted
   components lie on either side of byte boundaries, converted and drawn.
-- D, the full-scale inverse transform: grayscale blocks with one coefficient at
-  many magnitudes and with two coefficients, including samples near 0 and 255.
-- E, the scaled JPEG inverse transform: the D blocks in grayscale at factors 2,
-  4 and 8, at even and odd dimensions, then the same blocks in one color
-  component at a time.
 - F, the PNG reduction filter: single impulses of several amplitudes at every
   position modulo the factor, edges included, in rows and in columns, at factors
   2 to 16, with widths and heights of mixed parity to separate the pass order.
@@ -719,7 +699,9 @@ dictionaries, layouts and sample values.
   bits: add the rounded contributions 179 Cr / 128,
   (-44 Cb - 91 Cr) / 128 and 227 Cb / 128 to luma, respectively,
   then clamp each result to a byte. The controlled fixture and the earlier
-  flat-quadrant RGB JPEG provider probes agree with this conversion.
+  flat-quadrant RGB JPEG provider probes agree with this conversion. The target
+  uses it for reduced pictures only; full size takes libjpeg-turbo's conversion,
+  within the 2 steps of 255 the comparator allows (ADR-0303, ADR-0304).
 - U26: `apng_over_rounding_rows` uses two successive over blends with full
   frame rectangles, several opaque and translucent backdrop colors and
   alpha values from zero through 255. Independent sources request the
@@ -747,7 +729,7 @@ dictionaries, layouts and sample values.
   the lowest N by N coefficients, with N = 8 / factor, accounts for the
   observed shape. The older odd-dimension JPEG fixture with half-resolution
   chroma also responds to sampling the retained coefficients at the scaled
-  component grid. Exact inverse-transform rounding remains unsettled.
+  component grid. Exact inverse-transform rounding is not a goal (ADR-0303).
   The PNG impulse rows show positive lobes beyond four scaled pixels.
   Odd-gradient horizontal rows span the full width, while their vertical
   rows advance by the integer factor. A separable five-lobe windowed-sinc
@@ -897,6 +879,15 @@ U1 establishes UIKit import visibility. The target re-exports ImageIO from
 UIKit. Source identity and default image caching follow U6 and U31; the status
 and orientation raw representations follow U2 and U4.
 
+libjpeg-turbo alone decodes a JPEG at full size (factor 1, thumbnails and partial
+images included) and converts its colors (ADR-0303). `Codecs/shim.h` keeps arithmetic of
+our own for a subsample factor of 2 or more: `nashi_jpeg_dct` with `nashi_jpeg_basis` and
+`nashi_jpeg_block`, which retain the low coefficients as U29 describes, and
+`nashi_jpeg_channel` (U24), which converts that transform's components. It stays because
+the library's scaled decoding differs from the `subsample_jpeg_*` records by up to 21
+steps of 255. Where that transform does not apply (CMYK, factor 8 of gray and 4:4:4, and
+samplings it cannot divide), the library's scaled decoding and color conversion are used.
+
 `Properties.swift` builds the PNG and JPEG dictionaries (U50–U56): PNG chunks
 are read there, JPEG markers through libjpeg-turbo, and the TIFF directories of
 Exif data by a small reader that `UIImage`'s orientation shares. Image drawing for RGB, gray and indexed images uses the target bitmap
@@ -942,7 +933,7 @@ this selection.
 
 The decode-on-target milestone takes the ordinary PNG and JPEG
 implementation as recorded above. Animated PNG composition, CMYK drawing,
-and exact PNG/JPEG subsampling and JPEG inverse-transform rounding remain
+and exact PNG subsampling remain
 tracked in `docs/known-gaps/ImageIO/ImageSource.md`, together with the
 CoreFoundation-importing probes and the remaining GIF, WebP, thumbnail,
 GIF and WebP property and incremental operations. The area is registered in

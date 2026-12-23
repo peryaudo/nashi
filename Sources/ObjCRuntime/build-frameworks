@@ -1072,7 +1072,7 @@ def build(out, swiftc, timeout, third_party, official, foundation_sources, earli
     codec_test = os.path.join(HERE, "Tests", "Programs", "ImageCodecs", "main.c")
     steps.append(Step(lambda: run([clang, "-target", triple, "-Wall", "-Werror",
                                   "-I", os.path.join(SOURCES, "ImageIO", "Codecs"), *codec_cflags,
-                                  codec_test, *codec_libraries, "-Wl,--no-as-needed",
+                                  codec_test, *codec_libraries, "-lm", "-Wl,--no-as-needed",
                                   "-L", os.path.join(objects, "objc4", "lib"), "-lobjc",
                                   "-Wl,-rpath,$ORIGIN/objc4/lib", "-o", os.path.join(objects, "image-codecs-test")],
                                  timeout), 1))

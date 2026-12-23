@@ -103,6 +103,64 @@ static void encode_jpeg(void) {
     free(bytes);
 }
 
+// Noise, so that another inverse transform or color conversion than the library's shows.
+static void full_size_is_the_librarys(int gray, int chroma_factor) {
+    enum { width = 33, height = 17 };
+    struct jpeg_compress_struct encoder;
+    struct jpeg_error_mgr errors;
+    encoder.err = jpeg_std_error(&errors);
+    jpeg_create_compress(&encoder);
+    unsigned char *bytes = NULL;
+    unsigned long size = 0;
+    jpeg_mem_dest(&encoder, &bytes, &size);
+    encoder.image_width = width;
+    encoder.image_height = height;
+    encoder.input_components = gray ? 1 : 3;
+    encoder.in_color_space = gray ? JCS_GRAYSCALE : JCS_RGB;
+    jpeg_set_defaults(&encoder);
+    jpeg_set_quality(&encoder, 90, TRUE);
+    if (!gray) {
+        encoder.comp_info[0].h_samp_factor = chroma_factor;
+        encoder.comp_info[0].v_samp_factor = chroma_factor;
+    }
+    jpeg_start_compress(&encoder, TRUE);
+    unsigned char line[width * 3];
+    unsigned seed = 1;
+    for (size_t y = 0; y < height; ++y) {
+        for (size_t x = 0; x < sizeof(line); ++x) {
+            seed = seed * 1103515245u + 12345u;
+            line[x] = (unsigned char)(seed >> 16);
+        }
+        JSAMPROW row = line;
+        assert(jpeg_write_scanlines(&encoder, &row, 1) == 1);
+    }
+    jpeg_finish_compress(&encoder);
+    jpeg_destroy_compress(&encoder);
+
+    struct jpeg_decompress_struct decoder;
+    decoder.err = jpeg_std_error(&errors);
+    jpeg_create_decompress(&decoder);
+    jpeg_mem_src(&decoder, bytes, size);
+    assert(jpeg_read_header(&decoder, TRUE) == JPEG_HEADER_OK);
+    decoder.out_color_space = gray ? JCS_GRAYSCALE : JCS_EXT_RGBA;
+    assert(jpeg_start_decompress(&decoder));
+    size_t stride = (size_t)width * (gray ? 1 : 4);
+    unsigned char library[width * height * 4];
+    while (decoder.output_scanline < decoder.output_height) {
+        JSAMPROW row = library + decoder.output_scanline * stride;
+        assert(jpeg_read_scanlines(&decoder, &row, 1) == 1);
+    }
+    assert(jpeg_finish_decompress(&decoder));
+    jpeg_destroy_decompress(&decoder);
+
+    NashiSourcePixels ours = {0};
+    assert(nashi_source_jpeg(bytes, size, &ours, 1, 0));
+    assert(ours.width == width && ours.height == height && ours.stride == stride);
+    assert(memcmp(ours.pixels, library, stride * height) == 0);
+    nashi_source_free(ours.pixels);
+    free(bytes);
+}
+
 struct gif_input { size_t offset; };
 static int read_gif(GifFileType *file, GifByteType *bytes, int count) {
     struct gif_input *input = file->UserData;
@@ -157,6 +215,9 @@ int main(void) {
     encode_jpeg();
     decode_gif();
     decode_webp();
-    puts("checks: 4");
+    full_size_is_the_librarys(1, 1);
+    full_size_is_the_librarys(0, 1);
+    full_size_is_the_librarys(0, 2);
+    puts("checks: 7");
     return 0;
 }

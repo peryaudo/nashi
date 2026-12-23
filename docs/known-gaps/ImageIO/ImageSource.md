@@ -123,29 +123,32 @@ an image comes back.
 
 ## JPEG reduced beyond rounding
 
-The comparator allows 2 steps of 255 on pixels decoded from a JPEG (ADR-0303, ADR-0304;
-`tools/comparator/README.md`, "Pixels of a JPEG"). With libjpeg-turbo alone, without the
-target's own inverse transform and color conversion, the public probes below differ by more
-at a reduced scale. All pass with the target's present arithmetic, so each would fail when
-that arithmetic is removed (`ImageIO/LibraryJPEG`). Measured 2026-12-22. Only
-`subsample_jpeg_odd_8` also passed under the exact comparison.
+libjpeg-turbo alone decodes a JPEG at full size and converts its colors (ADR-0303). For a
+subsample factor of 2 or more, `Sources/ImageIO/Codecs/shim.h` keeps arithmetic of our own:
+the inverse transform of the low coefficients (`nashi_jpeg_dct`, `nashi_jpeg_block`,
+`nashi_jpeg_basis`) and the conversion of its components (`nashi_jpeg_channel`). It stays
+because the public probes below pass by it, and with the library's scaled decoding they differ
+by more than the 2 steps of 255 the comparator allows (ADR-0304; `tools/comparator/README.md`,
+"Pixels of a JPEG"). All of them pass on the target. The table gives the library's distance,
+measured 2026-12-22. Where that transform does not apply (CMYK, factor 8 of gray and 4:4:4,
+and samplings it cannot divide), the library's scaled decoding and color conversion are used.
 
 | Probe | Records | Values beyond 2 | Largest difference |
 | --- | --- | --- | --- |
-| `subsample_jpeg_alternating_even_rows`, passes today | `factor_2_rows`, `factor_3_rows` | 432 of 768 each | 14 |
+| `subsample_jpeg_alternating_even_rows` | `factor_2_rows`, `factor_3_rows` | 432 of 768 each | 14 |
 | | `factor_4_rows` | 96 of 192 | 4 |
-| `subsample_jpeg_alternating_odd_rows`, passes today | `factor_2_rows`, `factor_3_rows` | 432 of 768 each | 14 |
+| `subsample_jpeg_alternating_odd_rows` | `factor_2_rows`, `factor_3_rows` | 432 of 768 each | 14 |
 | | `factor_4_rows` | 96 of 192 | 4 |
-| `subsample_jpeg_gradient_even_rows`, passes today | `factor_2_rows`, `factor_3_rows` | 8 of 768 each | 3 |
+| `subsample_jpeg_gradient_even_rows` | `factor_2_rows`, `factor_3_rows` | 8 of 768 each | 3 |
 | | `factor_4_rows` | 90 of 192 | 4 |
-| `subsample_jpeg_gradient_odd_rows`, passes today | `factor_2_rows`, `factor_3_rows` | 4 of 768 each | 3 |
+| `subsample_jpeg_gradient_odd_rows` | `factor_2_rows`, `factor_3_rows` | 4 of 768 each | 3 |
 | | `factor_4_rows` | 61 of 192 | 5 |
-| `subsample_jpeg_impulse_even_rows`, passes today | `factor_2_rows`, `factor_3_rows` | 24 of 768 each | 21 |
+| `subsample_jpeg_impulse_even_rows` | `factor_2_rows`, `factor_3_rows` | 24 of 768 each | 21 |
 | | `factor_4_rows` | 12 of 192 | 7 |
-| `subsample_jpeg_impulse_odd_rows`, passes today | `factor_2_rows`, `factor_3_rows` | 24 of 768 each | 21 |
+| `subsample_jpeg_impulse_odd_rows` | `factor_2_rows`, `factor_3_rows` | 24 of 768 each | 21 |
 | | `factor_4_rows` | 12 of 192 | 7 |
-| `subsample_jpeg_odd_4`, passes today | `image_provider`, `image_drawn` | 4 of 16 each | 8 |
-| `subsample_jpeg_odd_8`, passes today | `image_provider`, `image_drawn` | 2 of 16 each | 4 |
+| `subsample_jpeg_odd_4` | `image_provider`, `image_drawn` | 4 of 16 each | 8 |
+| `subsample_jpeg_odd_8` | `image_provider`, `image_drawn` | 2 of 16 each | 4 |
 
 ## Decode remainder verdicts (2026-12-22)
 
