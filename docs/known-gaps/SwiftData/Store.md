@@ -69,22 +69,34 @@ constraints remain outside the implemented runtime behavior.
 The observed cases are matched; the rule is in the memo under
 [Reconciliation of competing saves](../../spec/SwiftData/Store.md#reconciliation-of-competing-saves).
 
-Not observed, and not claimed to match: competing edits of one-to-one, many-to-many or unpaired
-relationships, a to-one reference assigned again the parent already held, a deletion against other
-changes than those probed, competing values of a unique attribute, and more than two contexts. A
-one-to-one save leaves the partner another context linked still referring to the moved model.
+Not observed, and not claimed to match: competing edits of unpaired relationships, a deletion
+against other changes than those probed, competing values of a unique attribute, and more than two
+contexts.
 
-## Open, without a probe
+## Open, not verified against the oracle
 
-The memo gives the inputs under "Not probed".
+No probe records the following, and the set of probes of this area is closed. Each would need a new
+probe and an oracle request.
 
-- After `context_sequential_required_child_parent_fetch` the held parent's array no longer shows the
-  pending child. The target restores pending required inverse additions for save validation and storage,
-  including after further membership edits. An explicitly removed required inverse still fails validation.
-  No probe saves from that state, so the oracle's held membership after the save remains open.
-- `context_sequential_required_child_insert_delete` stores the parent name the saving context held,
-  overwriting the one another context saved before, whereas `context_sequential_required_child_parent_name`
-  stores the other context's name. The rule that separates the two beyond these inputs is not known.
+- **One-to-one and many-to-many competing edits.** Two contexts point one model at different partners,
+  or edit one many-to-many membership from both ends, and save in turn. To record: the second save's
+  outcome and both sides of every partner in a third context. The target's to-one rule covers only a
+  to-many inverse, so a one-to-one save leaves the partner the other context linked still referring to
+  the moved model.
+- **Reassignment of the held parent.** The first context moves a child and saves; the second assigns
+  the child the parent it already holds and saves. To record, for optional and required references:
+  the outcome, the stored child's parent and both parents' memberships. The target lets the second
+  context's parent decide, as for a different parent; that answer is an extrapolation.
+- **A save after `context_sequential_required_child_parent_fetch`.** After the fetch the held parent's
+  array no longer shows the pending child. To record: whether the child is stored with its parent, and
+  both parents' held and stored arrays. The target restores pending required inverse additions for save
+  validation and storage, including after further membership edits. An explicitly removed required
+  inverse still fails validation.
+- **A child deletion under a parent whose name another context saved.** To record: the stored name for
+  deletion alone, and for insertion plus deletion with an optional inverse.
+  `context_sequential_required_child_insert_delete` stores the name the saving context held,
+  whereas `context_sequential_required_child_parent_name` stores the other context's name. The rule
+  that separates the two beyond these inputs is not known.
 
 ## Probe status
 

@@ -1103,7 +1103,8 @@ every stored inverse follows it, including that of a parent the saving
 context did not touch.
 
 The implementation applies this to every changed to-one reference with a to-many inverse, also to
-one assigned the value the context already held. A to-one inverse keeps no such rule.
+one assigned the value the context already held; that last case is not verified against the oracle.
+A to-one inverse keeps no such rule.
 
 ## Unique collisions with required and unpaired references
 
