@@ -1,0 +1,18 @@
+{
+  "probe": "QuartzCore/CALayer/property_change_holds_later_commit",
+  "records": [
+    {
+      "key": "commit",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "flush",
+      "kind": "value",
+      "value": ["layoutSubviews view"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "981cf39d276f574dd1fc6131dc5d3a8914c7f63a874138547c579fc52c317be2"
+}
