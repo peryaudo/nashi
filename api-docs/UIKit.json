@@ -59190,7 +59190,7 @@
       },
       "url": "https://developer.apple.com/documentation/uikit/uiapplication/isstatusbarhidden",
       "area": "UIKit/UIApplication",
-      "compileProbe": "UIKit/UIApplication/compile_UIApplication_deprecated"
+      "compileProbe": "UIKit/UIApplication/compile_UIApplication_statusBarHidden"
     },
     {
       "name": "UIApplication.keyWindow",
