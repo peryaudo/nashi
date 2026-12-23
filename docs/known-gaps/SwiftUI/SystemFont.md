@@ -259,6 +259,7 @@ width rule for all inputs. See [NavigationStack](../../spec/SwiftUI/NavigationSt
 - `lone_narrow_button_points` fails at `at340` and `at389`, two points just outside the shape: the oracle records (235, 235, 240) and
   (236, 236, 241), the material's shadow over the grouped background, and the target gives the background (242, 242, 247). The shadow is not
   drawn (PROMPT.md §8, L5). Its six points inside the shape agree.
+- Review finding open, not verified against the oracle: `conformance/probes/SwiftUI/SystemFont/toolbar_letter_button_layout.swift`:67: A `ToolbarItem` holding `Button(_:action:)` with the title "A", as the only toolbar item: its bar layout and fill are recorded only for `Button(action:label:)` with a `Text("A")` label.
 
 ## Section header probes (M14)
 
