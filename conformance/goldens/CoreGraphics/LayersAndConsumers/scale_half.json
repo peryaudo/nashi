@@ -1,0 +1,62 @@
+{
+  "probe": "CoreGraphics/LayersAndConsumers/scale_half",
+  "records": [
+    {
+      "key": "halfNoneContextHasImage",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "halfNoneLayer",
+      "kind": "sample",
+      "value": [
+        [0.0, 0.0, 1.0, 1.0],
+        [0.0, 0.0, 1.0, 1.0],
+        [1.0, 1.0, 0.0, 1.0],
+        [1.0, 1.0, 0.0, 1.0],
+        [0.0, 0.0, 0.0, 0.0]
+      ]
+    },
+    {
+      "key": "halfNoneImage",
+      "kind": "sample",
+      "value": [
+        [0.0, 0.0, 1.0, 1.0],
+        [0.0, 0.0, 1.0, 1.0],
+        [1.0, 1.0, 0.0, 1.0],
+        [1.0, 1.0, 0.0, 1.0],
+        [0.0, 0.0, 0.0, 0.0]
+      ]
+    },
+    {
+      "key": "halfDefaultContextHasImage",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "halfDefaultLayer",
+      "kind": "sample",
+      "value": [
+        [0.0, 0.0, 1.0, 1.0],
+        [0.0, 0.0, 1.0, 1.0],
+        [1.0, 1.0, 0.0, 1.0],
+        [1.0, 1.0, 0.0, 1.0],
+        [0.0, 0.0, 0.0, 0.0]
+      ]
+    },
+    {
+      "key": "halfDefaultImage",
+      "kind": "sample",
+      "value": [
+        [0.0, 0.0, 1.0, 1.0],
+        [0.066667, 0.066667, 0.933333, 1.0],
+        [0.933333, 0.933333, 0.066667, 1.0],
+        [1.0, 1.0, 0.0, 1.0],
+        [0.0, 0.0, 0.0, 0.0]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f94fa03661f3a394f9262cd23c9cc3cc72d4ad9bb85a11293279276dadd37319"
+}

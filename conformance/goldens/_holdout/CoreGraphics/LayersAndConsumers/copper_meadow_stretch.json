@@ -1,0 +1,37 @@
+{
+  "probe": "CoreGraphics/LayersAndConsumers/copper_meadow_stretch",
+  "records": [
+    {
+      "key": "layer",
+      "kind": "sample",
+      "value": [
+        [1.0, 0.0, 1.0, 1.0],
+        [1.0, 0.0, 1.0, 1.0],
+        [0.0, 1.0, 1.0, 1.0],
+        [0.0, 1.0, 1.0, 1.0],
+        [1.0, 0.0, 1.0, 1.0],
+        [0.0, 0.0, 0.0, 0.0]
+      ]
+    },
+    {
+      "key": "contextHasImage",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "image",
+      "kind": "sample",
+      "value": [
+        [1.0, 0.0, 1.0, 1.0],
+        [1.0, 0.0, 1.0, 1.0],
+        [0.0, 1.0, 1.0, 1.0],
+        [0.0, 1.0, 1.0, 1.0],
+        [1.0, 0.0, 1.0, 1.0],
+        [0.0, 0.0, 0.0, 0.0]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8fd09cc7ffc0779ac5ba8f793864aba115d1b66e26eae0b4f109f7874db3915e"
+}

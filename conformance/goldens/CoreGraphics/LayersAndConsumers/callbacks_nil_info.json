@@ -1,0 +1,18 @@
+{
+  "probe": "CoreGraphics/LayersAndConsumers/callbacks_nil_info",
+  "records": [
+    {
+      "key": "nilInfoCreated",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "finalized",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "61bfd6998753dd5a1ae0f73a06874ae52ba5b8417ad586da74da72d1dd50973e"
+}

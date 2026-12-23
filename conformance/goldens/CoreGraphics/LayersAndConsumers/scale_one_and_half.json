@@ -1,0 +1,70 @@
+{
+  "probe": "CoreGraphics/LayersAndConsumers/scale_one_and_half",
+  "records": [
+    {
+      "key": "oneAndHalfNoneContextHasImage",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "oneAndHalfNoneLayer",
+      "kind": "sample",
+      "value": [
+        [0.0, 0.0, 1.0, 1.0],
+        [0.0, 0.0, 1.0, 1.0],
+        [0.0, 0.0, 1.0, 1.0],
+        [1.0, 1.0, 0.0, 1.0],
+        [1.0, 1.0, 0.0, 1.0],
+        [1.0, 1.0, 0.0, 1.0],
+        [0.0, 0.0, 0.0, 0.0]
+      ]
+    },
+    {
+      "key": "oneAndHalfNoneImage",
+      "kind": "sample",
+      "value": [
+        [0.0, 0.0, 1.0, 1.0],
+        [0.0, 0.0, 1.0, 1.0],
+        [0.0, 0.0, 1.0, 1.0],
+        [1.0, 1.0, 0.0, 1.0],
+        [1.0, 1.0, 0.0, 1.0],
+        [1.0, 1.0, 0.0, 1.0],
+        [0.0, 0.0, 0.0, 0.0]
+      ]
+    },
+    {
+      "key": "oneAndHalfDefaultContextHasImage",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "oneAndHalfDefaultLayer",
+      "kind": "sample",
+      "value": [
+        [0.0, 0.0, 1.0, 1.0],
+        [0.0, 0.0, 1.0, 1.0],
+        [0.058824, 0.058824, 0.941176, 1.0],
+        [0.941176, 0.941176, 0.058824, 1.0],
+        [1.0, 1.0, 0.0, 1.0],
+        [1.0, 1.0, 0.0, 1.0],
+        [0.0, 0.0, 0.0, 0.0]
+      ]
+    },
+    {
+      "key": "oneAndHalfDefaultImage",
+      "kind": "sample",
+      "value": [
+        [0.0, 0.0, 1.0, 1.0],
+        [0.0, 0.0, 1.0, 1.0],
+        [0.058824, 0.058824, 0.941176, 1.0],
+        [0.941176, 0.941176, 0.058824, 1.0],
+        [1.0, 1.0, 0.0, 1.0],
+        [1.0, 1.0, 0.0, 1.0],
+        [0.0, 0.0, 0.0, 0.0]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "09f71432d433121ed2663fa32448fdea341fb4931ac04d882a8a9d3fffd15ed9"
+}
