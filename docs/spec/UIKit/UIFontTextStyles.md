@@ -200,9 +200,19 @@ The target has no Apple font. These are choices of Nashi, not statements about A
   (ADR-0307). Each variant is unequal to the plain system font of its size and weight.
 - T12. The monospaced faces are named by `NASHI_SYSTEM_FONT_MONOSPACED_REGULAR` and `..._BOLD`, under the rules of T6; with
   neither a setting nor a staged file, the file beside the face of `NASHI_SYSTEM_FONT_ITALIC` is taken (ADR-0307).
-- Not probed, for T11: a size that is not above 0 or is NaN (`italicSystemFont` takes `systemFont(ofSize:)`'s rule, the two
-  weighted factories `systemFont(ofSize:weight:)`'s); the traits and equality of each variant; the vertical metrics of the
-  italic and monospaced fonts at several sizes and weights; an italic conversion of the two monospaced variants.
+- Probes for T11, under `conformance/probes/UIKit/SystemFont/`, not yet answered by the oracle:
+  `italic_factory_traits` and `italic_factory_equality` (sizes 17, 12.5, 0 and -1; equality with the plain font and with
+  the descriptor conversion); `monospaced_factory_traits`, `monospaced_factory_one_width`,
+  `monospaced_factory_equality` and `monospaced_factory_vertical_metrics` (12, 17 and 34 points, regular and bold);
+  `monospaced_digit_factory_traits`, `monospaced_digit_factory_widths` and `monospaced_digit_factory_equality`;
+  `standard_width_factory`; `variant_factory_line_sizes` (one line per variant).
+- Unspecified by the pages read: the vertical metrics of the monospaced system font
+  (`monospaced_factory_vertical_metrics` records them) and whether it has an italic conversion
+  (`monospaced_factory_italic_conversion` records nil or the traits).
+- Holdout samples of the italic sizes and of the two fixed-width factories at other sizes and weights are under
+  `conformance/holdout/`.
+- Not probed, for T11: NaN as a size, other widths than `.standard` (the target traps), and an italic conversion of the
+  monospaced-digit variant.
 
 ## How the probes are to record
 

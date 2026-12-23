@@ -71,4 +71,9 @@ metrics. The widths of their lines match. In em:
 - An italic monospaced system font (`withSymbolicTraits` on `monospacedSystemFont`'s descriptor) ends the process: there
   is no italic monospaced face.
 - The monospaced system font is Liberation Mono with that face's vertical metrics; advances and line heights differ from
-  Apple's face, and none are recorded. T11 of the [memo](../../spec/UIKit/UIFontTextStyles.md) lists what is not probed.
+  Apple's face. `monospaced_factory_vertical_metrics` asks for them; its answer is not yet recorded, so the difference is
+  not verified against the oracle.
+- `monospaced_factory_italic_conversion` asks for the italic conversion above and ends the target's process; it waits for
+  an italic monospaced face. What the oracle gives is not yet verified.
+- The other variant probes that T11 of the [memo](../../spec/UIKit/UIFontTextStyles.md) names are not yet verified against
+  the oracle. T11 also lists what is not probed.
