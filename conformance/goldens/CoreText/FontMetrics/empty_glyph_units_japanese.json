@@ -1,0 +1,170 @@
+{
+  "probe": "CoreText/FontMetrics/empty_glyph_units_japanese",
+  "records": [
+    {
+      "key": "space.found",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "space.glyph",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "space.default.overall",
+      "kind": "value",
+      "value": [0.0, 0.0, 0.0, 0.0]
+    },
+    {
+      "key": "space.default.overallIsNull",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "space.default.each",
+      "kind": "value",
+      "value": [
+        [0.0, 0.0, 0.0, 0.0]
+      ]
+    },
+    {
+      "key": "space.default.eachIsNull",
+      "kind": "value",
+      "value": [false]
+    },
+    {
+      "key": "space.vertical.overall",
+      "kind": "value",
+      "value": [0.0, 0.0, 0.0, 0.0]
+    },
+    {
+      "key": "space.vertical.overallIsNull",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "space.vertical.each",
+      "kind": "value",
+      "value": [
+        [0.0, 0.0, 0.0, 0.0]
+      ]
+    },
+    {
+      "key": "space.vertical.eachIsNull",
+      "kind": "value",
+      "value": [false]
+    },
+    {
+      "key": "noBreakSpace.found",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "noBreakSpace.glyph",
+      "kind": "value",
+      "value": 1247
+    },
+    {
+      "key": "noBreakSpace.default.overall",
+      "kind": "value",
+      "value": [0.0, 0.0, 0.0, 0.0]
+    },
+    {
+      "key": "noBreakSpace.default.overallIsNull",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "noBreakSpace.default.each",
+      "kind": "value",
+      "value": [
+        [0.0, 0.0, 0.0, 0.0]
+      ]
+    },
+    {
+      "key": "noBreakSpace.default.eachIsNull",
+      "kind": "value",
+      "value": [false]
+    },
+    {
+      "key": "noBreakSpace.vertical.overall",
+      "kind": "value",
+      "value": [0.0, 0.0, 0.0, 0.0]
+    },
+    {
+      "key": "noBreakSpace.vertical.overallIsNull",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "noBreakSpace.vertical.each",
+      "kind": "value",
+      "value": [
+        [0.0, 0.0, 0.0, 0.0]
+      ]
+    },
+    {
+      "key": "noBreakSpace.vertical.eachIsNull",
+      "kind": "value",
+      "value": [false]
+    },
+    {
+      "key": "ideographicSpace.found",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "ideographicSpace.glyph",
+      "kind": "value",
+      "value": 97
+    },
+    {
+      "key": "ideographicSpace.default.overall",
+      "kind": "value",
+      "value": [0.0, 0.0, 0.0, 0.0]
+    },
+    {
+      "key": "ideographicSpace.default.overallIsNull",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "ideographicSpace.default.each",
+      "kind": "value",
+      "value": [
+        [0.0, 0.0, 0.0, 0.0]
+      ]
+    },
+    {
+      "key": "ideographicSpace.default.eachIsNull",
+      "kind": "value",
+      "value": [false]
+    },
+    {
+      "key": "ideographicSpace.vertical.overall",
+      "kind": "value",
+      "value": [0.0, 0.0, 0.0, 0.0]
+    },
+    {
+      "key": "ideographicSpace.vertical.overallIsNull",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "ideographicSpace.vertical.each",
+      "kind": "value",
+      "value": [
+        [0.0, 0.0, 0.0, 0.0]
+      ]
+    },
+    {
+      "key": "ideographicSpace.vertical.eachIsNull",
+      "kind": "value",
+      "value": [false]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "9a1be1e020043d8a320acb226d1c11202628612b74e4f7c3c273d70a88092511"
+}

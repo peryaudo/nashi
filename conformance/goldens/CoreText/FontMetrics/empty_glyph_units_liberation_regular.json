@@ -1,0 +1,224 @@
+{
+  "probe": "CoreText/FontMetrics/empty_glyph_units_liberation_regular",
+  "records": [
+    {
+      "key": "space.found",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "space.glyph",
+      "kind": "value",
+      "value": 3
+    },
+    {
+      "key": "space.default.overall",
+      "kind": "value",
+      "value": [0.0, 0.0, 0.0, 0.0]
+    },
+    {
+      "key": "space.default.overallIsNull",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "space.default.each",
+      "kind": "value",
+      "value": [
+        [0.0, 0.0, 0.0, 0.0]
+      ]
+    },
+    {
+      "key": "space.default.eachIsNull",
+      "kind": "value",
+      "value": [false]
+    },
+    {
+      "key": "space.vertical.overall",
+      "kind": "value",
+      "value": [0.0, 0.0, 0.0, 0.0]
+    },
+    {
+      "key": "space.vertical.overallIsNull",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "space.vertical.each",
+      "kind": "value",
+      "value": [
+        [0.0, 0.0, 0.0, 0.0]
+      ]
+    },
+    {
+      "key": "space.vertical.eachIsNull",
+      "kind": "value",
+      "value": [false]
+    },
+    {
+      "key": "noBreakSpace.found",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "noBreakSpace.glyph",
+      "kind": "value",
+      "value": 98
+    },
+    {
+      "key": "noBreakSpace.default.overall",
+      "kind": "value",
+      "value": [0.0, 0.0, 0.0, 0.0]
+    },
+    {
+      "key": "noBreakSpace.default.overallIsNull",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "noBreakSpace.default.each",
+      "kind": "value",
+      "value": [
+        [0.0, 0.0, 0.0, 0.0]
+      ]
+    },
+    {
+      "key": "noBreakSpace.default.eachIsNull",
+      "kind": "value",
+      "value": [false]
+    },
+    {
+      "key": "noBreakSpace.vertical.overall",
+      "kind": "value",
+      "value": [102.0, -284.0, 0.0, 0.0]
+    },
+    {
+      "key": "noBreakSpace.vertical.overallIsNull",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "noBreakSpace.vertical.each",
+      "kind": "value",
+      "value": [
+        [102.0, -284.0, 0.0, 0.0]
+      ]
+    },
+    {
+      "key": "noBreakSpace.vertical.eachIsNull",
+      "kind": "value",
+      "value": [false]
+    },
+    {
+      "key": "enSpace.found",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "enSpace.glyph",
+      "kind": "value",
+      "value": 1999
+    },
+    {
+      "key": "enSpace.default.overall",
+      "kind": "value",
+      "value": [0.0, 0.0, 0.0, 0.0]
+    },
+    {
+      "key": "enSpace.default.overallIsNull",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "enSpace.default.each",
+      "kind": "value",
+      "value": [
+        [0.0, 0.0, 0.0, 0.0]
+      ]
+    },
+    {
+      "key": "enSpace.default.eachIsNull",
+      "kind": "value",
+      "value": [false]
+    },
+    {
+      "key": "enSpace.vertical.overall",
+      "kind": "value",
+      "value": [0.0, 0.0, 0.0, 0.0]
+    },
+    {
+      "key": "enSpace.vertical.overallIsNull",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "enSpace.vertical.each",
+      "kind": "value",
+      "value": [
+        [0.0, 0.0, 0.0, 0.0]
+      ]
+    },
+    {
+      "key": "enSpace.vertical.eachIsNull",
+      "kind": "value",
+      "value": [false]
+    },
+    {
+      "key": "emSpace.found",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "emSpace.glyph",
+      "kind": "value",
+      "value": 2000
+    },
+    {
+      "key": "emSpace.default.overall",
+      "kind": "value",
+      "value": [0.0, 0.0, 0.0, 0.0]
+    },
+    {
+      "key": "emSpace.default.overallIsNull",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "emSpace.default.each",
+      "kind": "value",
+      "value": [
+        [0.0, 0.0, 0.0, 0.0]
+      ]
+    },
+    {
+      "key": "emSpace.default.eachIsNull",
+      "kind": "value",
+      "value": [false]
+    },
+    {
+      "key": "emSpace.vertical.overall",
+      "kind": "value",
+      "value": [0.0, 0.0, 0.0, 0.0]
+    },
+    {
+      "key": "emSpace.vertical.overallIsNull",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "emSpace.vertical.each",
+      "kind": "value",
+      "value": [
+        [0.0, 0.0, 0.0, 0.0]
+      ]
+    },
+    {
+      "key": "emSpace.vertical.eachIsNull",
+      "kind": "value",
+      "value": [false]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f1fcc00505541ccda7d955554a19fa3c07035770c9d511b91273c0bf0027a423"
+}
