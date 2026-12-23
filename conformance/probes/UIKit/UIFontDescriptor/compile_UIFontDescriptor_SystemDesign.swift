@@ -6,11 +6,11 @@ import CoreText
 import ProbeKit
 
 func probe_UIKit_UIFontDescriptor_compile_UIFontDescriptor_SystemDesign(_ r: Recorder) {
-    func equatable<T: Equatable>(_ type: T.SystemDesignype) {}
-    func hashable<T: Hashable>(_ type: T.SystemDesignype) {}
-    func representable<T: RawRepresentable>(_ type: T.SystemDesignype) {}
-    func sendable<T: Sendable>(_ type: T.SystemDesignype) {}
-    func metatype<T: SendableMetatype>(_ type: T.SystemDesignype) {}
+    func equatable<T: Equatable>(_ type: T.Type) {}
+    func hashable<T: Hashable>(_ type: T.Type) {}
+    func representable<T: RawRepresentable>(_ type: T.Type) {}
+    func sendable<T: Sendable>(_ type: T.Type) {}
+    func metatype<T: SendableMetatype>(_ type: T.Type) {}
     equatable(UIFontDescriptor.SystemDesign.self)
     hashable(UIFontDescriptor.SystemDesign.self)
     representable(UIFontDescriptor.SystemDesign.self)

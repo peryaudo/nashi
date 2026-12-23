@@ -6,11 +6,11 @@ import CoreText
 import ProbeKit
 
 func probe_UIKit_UIFontDescriptor_compile_UIFontDescriptor_TraitKey(_ r: Recorder) {
-    func equatable<T: Equatable>(_ type: T.TraitKeyype) {}
-    func hashable<T: Hashable>(_ type: T.TraitKeyype) {}
-    func representable<T: RawRepresentable>(_ type: T.TraitKeyype) {}
-    func sendable<T: Sendable>(_ type: T.TraitKeyype) {}
-    func metatype<T: SendableMetatype>(_ type: T.TraitKeyype) {}
+    func equatable<T: Equatable>(_ type: T.Type) {}
+    func hashable<T: Hashable>(_ type: T.Type) {}
+    func representable<T: RawRepresentable>(_ type: T.Type) {}
+    func sendable<T: Sendable>(_ type: T.Type) {}
+    func metatype<T: SendableMetatype>(_ type: T.Type) {}
     equatable(UIFontDescriptor.TraitKey.self)
     hashable(UIFontDescriptor.TraitKey.self)
     representable(UIFontDescriptor.TraitKey.self)
