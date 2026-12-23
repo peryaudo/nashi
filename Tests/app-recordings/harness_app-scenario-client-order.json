@@ -1,2 +1,2 @@
-{"version": 1, "source": "Tests/ClientArrivesApp",
- "recordings": [{"kind": "app-scenario"}]}
+{"version": 1, "source": "Tests/TouchDeliveryApp",
+ "recordings": [{"kind": "app-scenario", "steps": 29}]}
