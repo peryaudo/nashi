@@ -1,11 +1,11 @@
 <!-- SPDX-License-Identifier: Apache-2.0 -->
 # Known gaps: CoreGraphics/Gradients
 
-5 of 278 public probes fail on the target.
+1 of 282 public probes fails on the target.
 
 | Probe | What the oracle records | What the target gives | Why |
 |---|---|---|---|
-| `headroom_curve_2_bounded`, `headroom_curve_2_extended`, `headroom_curve_4_bounded`, `headroom_curve_4_extended`, `headroom_paint` | Tone-mapped, darker ramps for a content headroom of 2 or 4 (memo, U14). | The drawing call traps with `nashiUnimplemented`. | The mapping from color and headroom to the drawn value is not determined. |
+| `headroom_solid_curve` | Grays above SDR white at headroom 16 and 100 (memo, U35): for example 1.5 at 16 gives byte 197.5 and at 100 byte 178.3, in the mean of 16 pixels. | The drawing call traps with `nashiUnimplemented`, so none of the probe's records is compared. | No curve found explains the highlights of a headroom above 8. Grays at many values between 1 and the headroom, for several headrooms from 9 to 100, could settle it. |
 
 Also open, with no probe that fails:
 
@@ -18,10 +18,8 @@ Also open, with no probe that fails:
 The item's probe set is closed (PROMPT.md §7.6, Bound of the review). These measurements have
 no probe and no golden; each would need a new probe and an oracle request.
 
-- Headroom above 1 (memo, U14): the solid ramps are recorded by `headroom_solid_gray`,
-  `headroom_solid_channels`, `headroom_solid_mixed` and `headroom_solid_curve`; they have no
-  golden until the oracle answers, and the mapping from color and headroom to the drawn byte is
-  not yet determined. The target traps.
+- Headroom above 1 (memo, U35): other extended spaces, other bitmap spaces and alpha below 1.
+  Solid ramps of each would settle them.
 - Radial cell count (memo, U15): the ramp length that selects the number of cells for eccentric
   circles of different radii under rotation, nonuniform scale and shear. It would take strips for
   centers 40 apart with radii 4 and 30 under the identity, a (2, 1) scale and a shear. The target's

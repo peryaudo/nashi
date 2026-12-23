@@ -96,8 +96,10 @@ extension CGContext {
                        member: String, parameter: (CGPoint) -> Double?) {
         // A singular transform paints nothing (U28).
         guard validTransform, length.isFinite else { return }
-        // The tone mapping of a higher headroom, and floating-point bitmaps, are not determined.
-        guard gradient.contentHeadroom <= 1, drawingPixelBytes <= 4 else { nashiUnimplemented(member) }
+        // Floating-point bitmaps are not determined.
+        guard drawingPixelBytes <= 4 else { nashiUnimplemented(member) }
+        let mapping = HeadroomMapping(headroom: gradient.contentHeadroom, space: gradient.space,
+                                      destination: storedColorSpace, member: member)
         let cells = RampCells(length: length)
         var colors: [Double: BlendPixel] = [:]
         paintSources { center in
@@ -107,7 +109,9 @@ extension CGContext {
             t = min(2, max(-1, t))
             if let known = colors[t] { return known }
             guard let components = gradient.ramp.color(at: t, extensionOptions: extensions) else { return nil }
-            let source = pixel(components.map { CGFloat($0) }, in: gradient.space, member: member)
+            var values = components.map { CGFloat($0) }
+            if let mapping { values = mapping.map(values, member: member) }
+            let source = pixel(values, in: gradient.space, member: member)
             colors[t] = source
             return source
         }

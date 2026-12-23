@@ -229,11 +229,26 @@ quantization and rounding observable beyond that threshold (U15, U17, U21).
   by default and at headroom 1, (0.463, 0.459, 0.451) at 2 and
   (0.404, 0.404, 0.396) at 4. Above-range components can remain clipped to
   1 or become visible below 1 as headroom increases. The samples establish
-  these tone-mapping changes; the continuous mapping for arbitrary colors
-  and headrooms remains undetermined. (`headroom_srgb_*`,
+  these tone-mapping changes, which U35 describes. (`headroom_srgb_*`,
   `headroom_extended_*`, `headroom_paint`, `headroom_paint_default`,
   `headroom_curve_default_*`, `headroom_curve_1_*`,
   `headroom_curve_2_*`, `headroom_curve_4_*`)
+
+- U35. Solid gradients (two equal stops) in extended sRGB, drawn into device
+  RGB, are described by the following form, fitted to all recordings at
+  headroom 8 and below, which it reproduces within 0.45 of a byte in the mean
+  of 16 adjacent pixels. Take the color as linear sRGB, with negative values
+  mirrored, and let M be its largest channel in linear BT.2020 primaries.
+  All three channels are scaled by f(M)/M, encoded and clipped. With
+  w = min(1, log2(headroom)/3) and a = 1 - 0.65 w:
+  f(M) = a M^(1 - 0.1 w) up to M = 1;
+  f(M) = a + (1 - a) ln(1 + 6.5 (M - 1)/(headroom - 1)) / ln 7.5 between 1
+  and the headroom; f(M) = 1 from the headroom on. A headroom of 1 changes
+  nothing. Constant-function shadings at headroom 2 give the same values as
+  gradients. Above headroom 8 the form holds up to M = 1 and from the
+  headroom on, but not between: at headroom 16 and 100 the recorded grays
+  above 1 follow no curve found. (`headroom_solid_gray`,
+  `headroom_solid_channels`, `headroom_solid_mixed`, `headroom_solid_curve`)
 
 ### Colors along the ramp
 
@@ -551,6 +566,15 @@ when outside 0...1 it needs the corresponding extension option.
   gives the same sample arrays as separately created gradients.
   (`reuse_across_contexts`)
 
+## Ended the process
+
+Nashi's own traps for what is not determined, in gradients and shadings with a
+content headroom above 1; no oracle run ended a process here.
+
+- A color space other than extended sRGB, or a bitmap in a space other than device RGB and sRGB.
+- A headroom above 8 and a color whose largest linear BT.2020 channel is above 1 and below the
+  headroom (U35).
+
 ## Not probed
 
 Each needs further oracle observation; the inputs named would settle it.
@@ -568,13 +592,10 @@ Choices Nashi makes where nothing above decides:
   space gives `nil` from each initializer.
 - Pixels are sampled at their centers and are covered whole, so only the clip is antialiased.
 
-- U14. The mapping from color and headroom to the drawn value: solid gradients (two equal stops)
-  in extended sRGB drawn into a device RGB bitmap, with 16 adjacent pixels recorded per color so
-  that the spatial rounding of U15 averages out. Probes record gray values from 0 to 4 and
-  single channels from 0.25 to 4 at headroom 1 to 8 (`headroom_solid_gray`,
-  `headroom_solid_channels`), mixed colors at headroom 1.5 to 8 (`headroom_solid_mixed`), and
-  grays to 8 at headroom 1.01 to 100, with constant-function shadings at headroom 2
-  (`headroom_solid_curve`). They have no golden yet.
+- U35. The highlights of a headroom above 8: solid grays at many values between 1 and the headroom,
+  for several headrooms from 9 to 100.
+- U35. A headroom above 1 in other extended spaces, in other bitmap spaces, and with alpha below 1
+  (Nashi maps the color and keeps the alpha): solid ramps of each.
 - U15. The exact grid transition for fractional device-space lengths:
   black-to-white linear and radial strips at lengths between 238 and 239
   and between 254 and 255, with all interior samples recorded.

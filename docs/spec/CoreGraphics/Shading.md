@@ -360,7 +360,8 @@ extendStart, the reverse of the single-bit suffixes in Gradients.
   `radial_extended_paint_none`, `radial_extended_paint_1`,
   `radial_extended_paint_2`). The axial headroom 2 and older initializer
   samples exactly match Gradients/`headroom_paint` and
-  Gradients/`headroom_paint_default`, respectively.
+  Gradients/`headroom_paint_default`, respectively. The mapping is that of
+  Gradients.md U35, applied to the function's colors.
 
 ## What Nashi does
 
@@ -381,7 +382,8 @@ From the observations above; each choice the goldens do not decide is listed und
 
 Nashi's own traps for what is not determined; no oracle run ended a process here.
 
-- `drawShading(_:)`: a content headroom above 1; other than one input; other than one output per
+- `drawShading(_:)`: what Gradients.md lists under "Ended the process" for a content headroom above 1,
+  and such a headroom in a 32-bit destination; other than one input; other than one output per
   color component and one for alpha; a domain that is reversed or not finite; an output that is not
   finite for a color a pixel takes; a ramp of more than 1048576 cells; a half-float destination; in a 32-bit destination, a
   blend mode other than normal and copy.

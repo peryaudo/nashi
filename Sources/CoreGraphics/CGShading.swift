@@ -213,8 +213,8 @@ public final class CGShading: Hashable {
         guard length.isFinite else { return }
         // The shadow of a shading is not determined.
         guard context.state.shadow == nil else { nashiUnimplemented("CGContext.setShadow(offset:blur:color:)") }
-        // The tone mapping of a higher headroom, and half-float bitmaps, are not determined.
-        guard contentHeadroom <= 1, function.domainDimension == 1,
+        // Half-float bitmaps are not determined.
+        guard function.domainDimension == 1,
               function.rangeDimension == space.numberOfComponents + 1,
               context.drawingPixelBytes != 8 else { nashiUnimplemented(member) }
         let colors = colors(length: length, for: context, member: member)
@@ -237,18 +237,22 @@ public final class CGShading: Hashable {
             guard value.allSatisfy(\.isFinite) else { nashiUnimplemented(member) }
             return value
         }
+        // A headroom above 1 in a floating-point bitmap is not determined.
         if context.drawingPixelBytes == 16 {
+            guard contentHeadroom <= 1 else { nashiUnimplemented(member) }
             context.paintFloatComponents(member: member) { point in
                 parameter(point).map { context.rampColor(color($0), in: space, member: member) }
             }
             return
         }
+        let mapping = HeadroomMapping(headroom: contentHeadroom, space: space,
+                                      destination: context.storedColorSpace, member: member)
         var sources: [[CGFloat]: BlendPixel] = [:]
         context.paintSources { point in
             guard let t = parameter(point) else { return nil }
             let value = color(t)
             if let known = sources[value] { return known }
-            let source = context.pixel(value, in: space, member: member)
+            let source = context.pixel(mapping?.map(value, member: member) ?? value, in: space, member: member)
             sources[value] = source
             return source
         }
