@@ -220,7 +220,6 @@ class BuildTests(unittest.TestCase):
             for mode, member in (("missingFont", "CTLineCreateWithAttributedString(_:)"),
                                  ("mixedFonts", "CTFramesetterCreateWithAttributedString(_:)"),
                                  ("otherAttribute", "CTLineCreateWithAttributedString(_:)"),
-                                 ("unregisterTwice", "CTFontManagerUnregisterFontsForURL(_:_:_:)"),
                                  ("tabLine", "CTLineCreateWithAttributedString(_:)"),
                                  ("tabFrame", "CTFramesetterCreateWithAttributedString(_:)"),
                                  ("unmappedLine", "CTLineCreateWithAttributedString(_:)"),
@@ -234,6 +233,10 @@ class BuildTests(unittest.TestCase):
                                               capture_output=True, text=True, timeout=HANG_LIMIT)
                     self.assertNotEqual(rejected.returncode, 0)
                     self.assertIn(f"nashi: unimplemented API reached: {member} (declared at ", rejected.stderr)
+            with self.subTest(mode="unregisterTwice"):
+                answered = subprocess.run([*command, "unregisterTwice"], cwd=scratch, env=environment,
+                                          capture_output=True, text=True, timeout=HANG_LIMIT)
+                self.assertEqual(answered.returncode, 0, answered.stderr)
 
     def test_default_system_fonts_and_overrides(self):
         with tempfile.TemporaryDirectory(prefix="nashi-default-fonts-") as scratch:

@@ -296,12 +296,8 @@ using different strings and dimensions from the public probes.
 - Out-of-bounds string ranges, line indexes beyond the count and attribute values of another type than
   `CTFont`: no page allows them, and each may end the process. Inputs that would settle them: the range (12, 0)
   and (0, 12) in an 11-character string; a `String` under the font key.
-- The persistent and user scopes, which change the device beyond the process.
-- `CTFontManagerUnregisterFontsForURL` ([unreg](https://developer.apple.com/documentation/coretext/ctfontmanagerunregisterfontsforurl(_:_:_:)),
-  true on success, false otherwise): the probes ignore its result. The target returns true for a URL registered by
-  the same path in the process scope and otherwise reaches `nashiUnimplemented`. Settled by the result and error of a
-  first and a second unregistration of one file, by the lookup of its name afterwards, and by the width of a
-  line made with a font created before.
+- The persistent and user scopes and `CTFontManagerUnregisterFontsForURL`: answered by
+  [FontRegistration](FontRegistration.md).
 - A kerning pair across a break that does not follow a space: the target keeps it in the width of the earlier line,
   as after a space. Settled by a frame that breaks "AVAVAVAV" in Liberation Sans between characters.
 - Whether the pair of a last letter with its trailing space counts in the width that must fit, and in the suggested

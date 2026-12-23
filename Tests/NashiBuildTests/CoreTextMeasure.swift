@@ -171,6 +171,18 @@ func testHangingMarks() {
         precondition(bounds.origin.x == x && bounds.size.width == width, "\(text) \(bounds)")
     }
 }
+// The answer of unregister_twice (docs/spec/CoreText/FontRegistration.md, U13).
+func testUnregisterTwice() {
+    let url = URL(fileURLWithPath: CommandLine.arguments[1])
+    precondition(CTFontManagerRegisterFontsForURL(url, .process, nil))
+    precondition(CTFontManagerUnregisterFontsForURL(url, .process, nil))
+    var error: Unmanaged<CFError>?
+    precondition(!CTFontManagerUnregisterFontsForURL(url, .process, &error))
+    guard let failure = error?.takeRetainedValue() as? NSError else { preconditionFailure("no error") }
+    precondition(failure.domain == kCTFontManagerErrorDomain as String)
+    precondition(failure.code == CTFontManagerError.notRegistered.rawValue && failure.code == 201)
+    precondition(failure.userInfo[kCTFontManagerErrorFontURLsKey as String] as? [URL] == [url])
+}
 func testUnsupported(_ mode: String) {
     let url = URL(fileURLWithPath: CommandLine.arguments[1])
     precondition(CTFontManagerRegisterFontsForURL(url, .process, nil))
@@ -195,9 +207,6 @@ func testUnsupported(_ mode: String) {
     case "otherAttribute":
         attributed.addAttribute(NSAttributedString.Key("NSKern"), value: 1, range: NSRange(location: 1, length: 1))
         _ = CTLineCreateWithAttributedString(attributed)
-    case "unregisterTwice":
-        precondition(CTFontManagerUnregisterFontsForURL(url, .process, nil))
-        _ = CTFontManagerUnregisterFontsForURL(url, .process, nil)
     case "tabLine":
         _ = CTLineCreateWithAttributedString(NSAttributedString(string: "A\tB", attributes: [key: font]))
     case "tabFrame":
@@ -231,6 +240,8 @@ if CommandLine.arguments.count == 4 {
         _ = UIFont.boldSystemFont(ofSize: 17)
     case "systemFallback":
         _ = CTFontCreateWithName("MissingFont", 17, nil)
+    case "unregisterTwice":
+        testUnregisterTwice()
     default:
         testUnsupported(CommandLine.arguments[3])
     }
