@@ -241,14 +241,6 @@ Public probes of `conformance/probes/CoreText/Truncation/`, by point.
 | J7, J8, J9 | justify_squeeze, justify_kerned_and_joined, justify_result_queries |
 | R1 | type_raw_values |
 
-## Added after the answers above, not yet answered
-
-These inputs were added to the probes named; the oracle has not answered them.
-
-| Inputs | Probes |
-|---|---|
-| Squeezing text with ideographs that has two or three spaces in a row, with and without Latin letter gaps | justify_japanese |
-
 ## Not probed
 
 Trapping unless said otherwise:
@@ -265,8 +257,7 @@ Trapping unless said otherwise:
   they make no such line); squeezing without spaces between Latin and Japanese characters or between
   a kana and punctuation; squeezing letter gaps beside spaces other than between Latin letters or between kana
   in a line without ideographs or punctuation; in a line with them, a gap between Latin and Japanese
-  characters other than between a Latin letter and an ideograph, a gap between kana, a space before kana,
-  and a space before a space where a letter gap shrinks.
+  characters other than between a Latin letter and an ideograph, a gap between kana, and a space before kana.
 - Tabs with the system font: not probed here, since the area measures with the test fonts only and the target
   declares no call that makes a system `CTFont`. A tab in such a line stops with `nashiUnimplemented`.
 - Right-to-left, mixed-direction and complex scripts, and removed characters such as U+00AD: the positional

@@ -581,8 +581,6 @@ public func CTLineCreateJustifiedLine(
                 default: nashiUnimplemented(member)
                 }
             }
-            // Letter gaps beside a space before a space are not recorded.
-            guard weights.isEmpty || doubled.isEmpty else { nashiUnimplemented(member) }
             for index in spaces {
                 switch script(index + 1) {
                 case .latin: weights.append((index, 0.5))
