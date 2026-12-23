@@ -74,7 +74,7 @@ final class SystemIconsTests: XCTestCase {
         let expected: [(String, String, Bool)] = [
             ("magnifyingglass", "search", false), ("xmark.circle.fill", "cancel", true), ("xmark", "close", false),
             ("chevron.right", "chevron_right", false), ("chevron.left", "chevron_left", false),
-            ("cellularbars", "signal_cellular_4_bar", true), ("wifi", "wifi", false), ("battery.100percent", "battery_full", true),
+            ("cellularbars", "signal_cellular_4_bar", true), ("wifi", "wifi", false), ("battery.100percent", "battery_android_full", true), ("battery.100", "battery_android_full", true),
         ]
         for (name, icon, filled) in expected {
             let entry = SystemIconTable.icon(for: name)
@@ -84,6 +84,14 @@ final class SystemIconsTests: XCTestCase {
         XCTAssertTrue(SystemIconTable.mirrored.allSatisfy { SystemIconTable.icon(for: $0) != nil })
         XCTAssertNil(SystemIconTable.icon(for: "no.such.name"))
         XCTAssertNil(SystemIconTable.icon(for: "Xmark"))
+    }
+
+    func testEveryBatteryNameTakesAFormThatLiesOnItsSide() {
+        let names = (Array(SystemIconTable.outlined.keys) + SystemIconTable.filled.keys).filter { $0.hasPrefix("battery.") }
+        XCTAssertFalse(names.isEmpty)
+        for name in names {
+            XCTAssertEqual(SystemIconTable.icon(for: name)?.icon.hasPrefix("battery_android_"), true, name)
+        }
     }
 
     func testFileNamesAreTheSets() {

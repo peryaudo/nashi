@@ -6793,6 +6793,14 @@ final class SystemIconDrawingTests: XCTestCase {
                 precondition(drawn("xmark", .thin, mirrored: false) != drawn("xmark", .bold, mirrored: false))
                 let box = SystemIcon.path(named: "xmark", weight: .regular, in: CGRect(x: 10, y: 20, width: 24, height: 24))!.boundingBoxOfPath
                 precondition(CGRect(x: 10, y: 20, width: 24, height: 24).contains(box) && box.width > 8)
+                // The battery lies on its side and stays in its square, so its place in the status bar holds.
+                for name in ["battery.100", "battery.100percent"] {
+                    for weight: UIFont.Weight in [.ultraLight, .thin, .light, .regular, .medium, .semibold, .bold] {
+                        let square = CGRect(x: 10, y: 20, width: 20, height: 20)
+                        let box = SystemIcon.path(named: name, weight: weight, in: square)!.boundingBoxOfPath
+                        precondition(square.contains(box) && box.width > box.height, name)
+                    }
+                }
                 precondition(SystemIcon.image(named: "no.such.name", weight: .regular, size: 24, color: .red) == nil)
                 precondition(SystemIcon.image(named: "xmark", weight: UIFont.Weight(CGFloat.nan), size: 24, color: .red) == nil)
                 for size in [CGFloat(0), -1, .nan, .infinity, 1e300, 5000] {
