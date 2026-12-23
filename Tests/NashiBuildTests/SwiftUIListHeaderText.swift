@@ -140,7 +140,8 @@ private struct Screen {
             let item = screen(NavigationStack {
                 Color.clear.toolbar {
                     ToolbarItem {
-                        VStack {
+                        // Side by side, within the shape's height: the three stand on the same ground.
+                        HStack {
                             Text("MMM").measured("primary")
                             Text("MMM").foregroundStyle(.secondary).measured("secondary")
                             VStack { Text("MMM") }.foregroundStyle(.secondary).measured("container")
