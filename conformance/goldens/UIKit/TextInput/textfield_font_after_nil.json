@@ -2,22 +2,37 @@
   "probe": "UIKit/TextInput/textfield_font_after_nil",
   "records": [
     {
-      "key": "freshAfterNil",
+      "key": "freshAfterNilSize",
       "kind": "value",
-      "value": [".SFUI-Regular", "17000"]
+      "value": 17.0
     },
     {
-      "key": "assigned",
+      "key": "freshAfterNilIsBody",
       "kind": "value",
-      "value": [".SFUI-Semibold", "30000"]
+      "value": false
     },
     {
-      "key": "assignedAfterNil",
+      "key": "assignedSize",
       "kind": "value",
-      "value": [".SFUI-Regular", "17000"]
+      "value": 30.0
+    },
+    {
+      "key": "assignedIsAssigned",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "assignedAfterNilSize",
+      "kind": "value",
+      "value": 17.0
+    },
+    {
+      "key": "assignedAfterNilIsBody",
+      "kind": "value",
+      "value": false
     }
   ],
   "schema": 1,
   "screenshots": [],
-  "source_sha256": "03dac6fd46c9042f41fe4f83e868f0fa2f38e69d41ed070b2e8268bcf8f13179"
+  "source_sha256": "f4dbcba285d6784d05e533c71055b0846146691d3ea6eb02b844e4585d8176bc"
 }

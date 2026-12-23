@@ -1,0 +1,135 @@
+{
+  "probe": "UIKit/TextInput/textfield_border_edges",
+  "records": [
+    {
+      "key": "lineRawValue",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "bezelRawValue",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "roundedRectRawValue",
+      "kind": "value",
+      "value": 3
+    },
+    {
+      "key": "initIsNil_-1",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "initRawValue_-1",
+      "kind": "value",
+      "value": -1
+    },
+    {
+      "key": "initIsNil_0",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "initRawValue_0",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "initIsNil_1",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "initRawValue_1",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "initIsNil_2",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "initRawValue_2",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "initIsNil_3",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "initRawValue_3",
+      "kind": "value",
+      "value": 3
+    },
+    {
+      "key": "initIsNil_4",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "initRawValue_4",
+      "kind": "value",
+      "value": 4
+    },
+    {
+      "key": "lowBezelText",
+      "kind": "value",
+      "value": [
+        [7.0, 2.0, 86.0, 0.0],
+        [7.0, 3.0, 86.0, 0.0],
+        [7.0, 3.333333, 86.0, 0.333333],
+        [7.0, 4.0, 86.0, 0.0]
+      ]
+    },
+    {
+      "key": "lowBezelPlaceholder",
+      "kind": "value",
+      "value": [
+        [7.0, 1.333333, 86.0, 1.0],
+        [7.0, 1.333333, 86.0, 3.0],
+        [7.0, 1.333333, 86.0, 4.0],
+        [7.0, 1.333333, 86.0, 5.0]
+      ]
+    },
+    {
+      "key": "noneOverriddenPlaceholder",
+      "kind": "value",
+      "value": [
+        [100.0, 7.0, 100.0, 20.333333],
+        [103.0, 39.0, 90.0, 20.333333]
+      ]
+    },
+    {
+      "key": "lineOverriddenPlaceholder",
+      "kind": "value",
+      "value": [
+        [100.0, 7.0, 100.0, 20.333333],
+        [103.0, 39.0, 90.0, 20.333333]
+      ]
+    },
+    {
+      "key": "bezelOverriddenPlaceholder",
+      "kind": "value",
+      "value": [
+        [100.0, 7.0, 100.0, 20.333333],
+        [103.0, 39.0, 90.0, 20.333333]
+      ]
+    },
+    {
+      "key": "roundedRectOverriddenPlaceholder",
+      "kind": "value",
+      "value": [
+        [100.0, 7.0, 100.0, 20.333333],
+        [103.0, 39.0, 90.0, 20.333333]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f621744967a30d041d37b47d532b6e6a200562eb37001a3e9009f40c7aa9d801"
+}

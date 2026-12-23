@@ -12,9 +12,9 @@
       "value": [1.0, 1.0, 1.0, 1.0]
     },
     {
-      "key": "fontName",
+      "key": "fontIsBody",
       "kind": "value",
-      "value": ".SFUI-Regular"
+      "value": false
     },
     {
       "key": "fontSize",
@@ -39,5 +39,5 @@
   ],
   "schema": 1,
   "screenshots": [],
-  "source_sha256": "846249970d1f5254914290210a58140e4edf9c58c2f99e3e519645b48a9c962b"
+  "source_sha256": "e21aa84366c3a5a61b6185c7a92e6c06cec77bae65e4349368d60a091d912654"
 }
