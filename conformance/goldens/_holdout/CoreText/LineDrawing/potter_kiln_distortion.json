@@ -1,0 +1,43 @@
+{
+  "probe": "CoreText/LineDrawing/potter_kiln_distortion",
+  "records": [
+    {
+      "key": "bounds",
+      "kind": "geometry",
+      "value": [207.984375, 65.179688, 15.257813, 2.355469]
+    },
+    {
+      "key": "ascent",
+      "kind": "geometry",
+      "value": 65.179688
+    },
+    {
+      "key": "pixels",
+      "kind": "sample",
+      "value": [
+        [0.0, 0.0, 0.0, 1.0],
+        [1.0, 1.0, 1.0, 1.0],
+        [0.0, 0.0, 0.0, 1.0],
+        [1.0, 1.0, 1.0, 1.0],
+        [1.0, 1.0, 1.0, 1.0]
+      ]
+    },
+    {
+      "key": "position",
+      "kind": "geometry",
+      "value": [14.0, 50.0]
+    },
+    {
+      "key": "clipped",
+      "kind": "sample",
+      "value": [
+        [1.0, 1.0, 1.0, 1.0],
+        [1.0, 1.0, 1.0, 1.0],
+        [1.0, 1.0, 1.0, 1.0]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d3c9a5cd83ae2b87cda2c90d2d85df8a420170d1f514f34c0afd202bba553d6c"
+}

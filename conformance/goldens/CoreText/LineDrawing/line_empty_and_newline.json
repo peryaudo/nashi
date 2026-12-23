@@ -26,9 +26,16 @@
       "key": "newline.position",
       "kind": "geometry",
       "value": [55.5625, 30.0]
+    },
+    {
+      "key": "empty.fillColor",
+      "kind": "sample",
+      "value": [
+        [1.0, 0.0, 0.0, 1.0]
+      ]
     }
   ],
   "schema": 1,
   "screenshots": [],
-  "source_sha256": "39577948105aa5cc2a0e4719d0f300520b1fc3f61dcb749aa09247d5ee073c08"
+  "source_sha256": "409fcaa0c47a7cf8327a13df204c02a9ffb5c25a2e2a20cb3d3d338f713472ee"
 }

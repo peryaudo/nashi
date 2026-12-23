@@ -19,9 +19,26 @@
       "key": "matrix",
       "kind": "geometry",
       "value": [2.0, 0.0, 0.0, 2.0, 55.5625, 30.0]
+    },
+    {
+      "key": "mark.pixels",
+      "kind": "sample",
+      "value": [
+        [1.0, 1.0, 1.0, 1.0],
+        [1.0, 1.0, 1.0, 1.0],
+        [1.0, 1.0, 1.0, 1.0],
+        [1.0, 1.0, 1.0, 1.0],
+        [0.0, 0.0, 0.0, 1.0],
+        [0.0, 0.0, 0.0, 1.0]
+      ]
+    },
+    {
+      "key": "mark.position",
+      "kind": "geometry",
+      "value": [59.09375, 30.0]
     }
   ],
   "schema": 1,
   "screenshots": [],
-  "source_sha256": "c5dc944161c32b5e8a261fad3f1874af73b8d3fbbff435b0dd6281b6005df0d0"
+  "source_sha256": "2923b93f1bca9580633b9009519a61c65b8f0a36db0b4f9b3006ef53d98d805a"
 }
