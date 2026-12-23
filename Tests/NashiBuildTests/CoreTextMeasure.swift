@@ -176,7 +176,7 @@ func testUnsupported(_ mode: String) {
     let attributed = NSMutableAttributedString(string: "AB", attributes: [key: font])
     switch mode {
     case "hangingUnrecorded", "rightToLeft":
-        let text = mode == "hangingUnrecorded" ? "A\u{201B}" : "\u{5D0}\u{5D1}"
+        let text = mode == "hangingUnrecorded" ? "A\u{2212}" : "\u{5D0}\u{5D1}"
         let line = CTLineCreateWithAttributedString(NSAttributedString(string: text, attributes: [key: font]))
         if mode == "rightToLeft" {
             _ = CTLineGetOffsetForStringIndex(line, 1, nil)

@@ -6,7 +6,7 @@ caret offsets, the bounds with options and the pen offset for flush text. For La
 font. Documentation statements are own-words summaries of the cited pages. Making a line, its typographic bounds,
 its string range and the test fonts' registration are in [LineMeasure.md](LineMeasure.md).
 
-State of this memo (2026-12-22): the oracle has answered U1 to U41, and not U42 to U44. Probe names below are public probes of this area.
+State of this memo (2026-12-22): the oracle has answered U1 to U44. Probe names below are public probes of this area.
 
 ## Sources
 
@@ -165,8 +165,7 @@ Pen offset
 - U37. Hang at both ends: `"` `'` U+2018 U+2019 U+201C « » ‹ ›. At the end only: `.` `,` `-` U+2010 U+201D. At
   the start only: U+201A U+201E. At neither: U+2013 to U+2015, `*`, 、 。 「 」 『 』 〝 〟, U+FF02 U+FF07
   U+FF0A U+FF0C U+FF0D U+FF0E U+FF61 U+FF64 (`bounds_hanging_punctuation_latin`,
-  `bounds_hanging_punctuation_japanese`). The U+2012 line recorded so far is in a
-  fallback font, BIZ UDGothic lacking the character, and settles nothing (see U42).
+  `bounds_hanging_punctuation_japanese`).
 - U38. Every mark of a run at an end hangs. Spaces or a line feed behind a mark at the end leave with it; a
   space before a mark at the start keeps the mark in. A mark that is the whole line hangs at each end it can,
   so `"` alone has a negative width. A kerned mark hangs by its advance after shaping
@@ -179,14 +178,11 @@ Pen offset
 - U41. Language extents per point of size, in both families: regular faces as U28; bold faces 0.204753 on the
   left, 0.143001 on the right, from -descent - 0.26579 to ascent + 0.157228 (`bounds_language_extents`).
 
-## Asked, not yet answered
-
-- U42. `useHangingPunctuation` with U+2012, U+201B and U+201F at both ends, in Liberation Sans:
-  `bounds_hanging_punctuation_latin`.
-- U43. Spaces at an end with no mark to hang (`ab `, ` ab`, three spaces):
-  `bounds_hanging_punctuation_arrangements`.
-- U44. The hit test on the first line of a kerned pair wrapped at widths 12 and 22, around half of the last caret
-  offset and around the middle of the last character: `hit_kerned_pair`.
+- U42. U+2012 hangs at neither end; U+201B and U+201F hang at the start only
+  (`bounds_hanging_punctuation_latin`).
+- U43. White space at the end of a line is left out under hanging punctuation with or without a mark, so a line
+  of spaces has width 0; white space at the start stays (`bounds_hanging_punctuation_arrangements`).
+- U44. The hit test uses the edges of the line shaped alone, as the carets do (`hit_kerned_pair`).
 
 ## Not probed
 

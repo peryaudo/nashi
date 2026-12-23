@@ -130,8 +130,8 @@ private extension CTLine {
         return bounds ?? .zero
     }
 
-    /// The punctuation that hangs: the marks at the start end before the string index `leading`,
-    /// and those at the end, with any white space behind them, begin at `trailing`.
+    /// What hangs: the marks at the start end before the string index `leading`; the marks at the
+    /// end, and the white space behind them or alone there, begin at `trailing`.
     func hangingMarks(member: String) -> (leading: Int, trailing: Int) {
         func hangs(_ character: Character, atEnd: Bool) -> Bool {
             guard isHangingCandidate(character) else { return false }
@@ -145,10 +145,13 @@ private extension CTLine {
         }
         var index = text.utf16.count
         var trailing = index
+        var marked = false
         for character in text.reversed() {
             index -= character.utf16.count
-            if trailing == text.utf16.count && character.isWhitespace { continue }
-            guard hangs(character, atEnd: true) else { break }
+            if marked || !character.isWhitespace {
+                guard hangs(character, atEnd: true) else { break }
+                marked = true
+            }
             trailing = index
         }
         return (leading, trailing)
@@ -170,7 +173,7 @@ private let hangingPunctuation: [Character: (leading: Bool, trailing: Bool)] = {
     var marks: [Character: (leading: Bool, trailing: Bool)] = [:]
     for mark in "\"'\u{2018}\u{2019}\u{201C}\u{AB}\u{BB}\u{2039}\u{203A}" { marks[mark] = (true, true) }
     for mark in ".,-\u{2010}\u{201D}" { marks[mark] = (false, true) }
-    for mark in "\u{201A}\u{201E}" { marks[mark] = (true, false) }
+    for mark in "\u{201A}\u{201B}\u{201E}\u{201F}" { marks[mark] = (true, false) }
     for mark in "*\u{2012}\u{2013}\u{2014}\u{2015}\u{3001}\u{3002}\u{300C}\u{300D}\u{300E}\u{300F}\u{301D}\u{301F}"
         + "\u{FF02}\u{FF07}\u{FF0A}\u{FF0C}\u{FF0D}\u{FF0E}\u{FF61}\u{FF64}" {
         marks[mark] = (false, false)
