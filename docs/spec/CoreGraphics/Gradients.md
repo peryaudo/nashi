@@ -569,9 +569,12 @@ Choices Nashi makes where nothing above decides:
 - Pixels are sampled at their centers and are covered whole, so only the clip is antialiased.
 
 - U14. The mapping from color and headroom to the drawn value: solid gradients (two equal stops)
-  in extended sRGB, gray and single-channel values from 0 to 4 and some mixed colors, at headroom
-  1.5, 2, 3, 4 and 8, drawn into a device RGB bitmap, with 16 adjacent pixels recorded per color
-  so that the spatial rounding of U15 averages out.
+  in extended sRGB drawn into a device RGB bitmap, with 16 adjacent pixels recorded per color so
+  that the spatial rounding of U15 averages out. Probes record gray values from 0 to 4 and
+  single channels from 0.25 to 4 at headroom 1 to 8 (`headroom_solid_gray`,
+  `headroom_solid_channels`), mixed colors at headroom 1.5 to 8 (`headroom_solid_mixed`), and
+  grays to 8 at headroom 1.01 to 100, with constant-function shadings at headroom 2
+  (`headroom_solid_curve`). They have no golden yet.
 - U15. The exact grid transition for fractional device-space lengths:
   black-to-white linear and radial strips at lengths between 238 and 239
   and between 254 and 255, with all interior samples recorded.
