@@ -69,9 +69,435 @@
       "value": [
         [60, 69]
       ]
+    },
+    {
+      "key": "dot.single40x3.solid",
+      "kind": "value",
+      "value": [
+        [74, 76]
+      ]
+    },
+    {
+      "key": "dot.single40x3.row0",
+      "kind": "value",
+      "value": [
+        [20, 26],
+        [36, 44]
+      ]
+    },
+    {
+      "key": "dot.single40x6.solid",
+      "kind": "value",
+      "value": [
+        [74, 76]
+      ]
+    },
+    {
+      "key": "dot.single40x6.row0",
+      "kind": "value",
+      "value": [
+        [20, 26],
+        [36, 44],
+        [54, 62],
+        [72, 80]
+      ]
+    },
+    {
+      "key": "dot.single100x3.solid",
+      "kind": "value",
+      "value": [
+        [64, 71]
+      ]
+    },
+    {
+      "key": "dot.single100x3.row0",
+      "kind": "value",
+      "value": [
+        [20, 23],
+        [48, 71],
+        [96, 103]
+      ]
+    },
+    {
+      "key": "dot.single100x6.solid",
+      "kind": "value",
+      "value": [
+        [64, 71]
+      ]
+    },
+    {
+      "key": "dot.single100x6.row0",
+      "kind": "value",
+      "value": [
+        [20, 23],
+        [48, 71],
+        [96, 119],
+        [144, 167]
+      ]
+    },
+    {
+      "key": "dot.thick.solid",
+      "kind": "value",
+      "value": [
+        [57, 71]
+      ]
+    },
+    {
+      "key": "dot.thick.row0",
+      "kind": "value",
+      "value": [
+        [20, 22],
+        [45, 67],
+        [90, 112],
+        [135, 157],
+        [180, 186]
+      ]
+    },
+    {
+      "key": "dot.double.solid",
+      "kind": "value",
+      "value": [
+        [57, 61],
+        [67, 71]
+      ]
+    },
+    {
+      "key": "dot.double.row0",
+      "kind": "value",
+      "value": [
+        [30, 44],
+        [60, 74],
+        [90, 104],
+        [120, 134],
+        [150, 164],
+        [180, 186]
+      ]
+    },
+    {
+      "key": "dot.double.row1",
+      "kind": "value",
+      "value": [
+        [30, 44],
+        [60, 74],
+        [90, 104],
+        [120, 134],
+        [150, 164],
+        [180, 186]
+      ]
+    },
+    {
+      "key": "dash.single40x3.solid",
+      "kind": "value",
+      "value": [
+        [74, 76]
+      ]
+    },
+    {
+      "key": "dash.single40x3.row0",
+      "kind": "value",
+      "value": [
+        [20, 29],
+        [45, 53]
+      ]
+    },
+    {
+      "key": "dash.single40x6.solid",
+      "kind": "value",
+      "value": [
+        [74, 76]
+      ]
+    },
+    {
+      "key": "dash.single40x6.row0",
+      "kind": "value",
+      "value": [
+        [20, 29],
+        [45, 74]
+      ]
+    },
+    {
+      "key": "dash.single100x3.solid",
+      "kind": "value",
+      "value": [
+        [64, 71]
+      ]
+    },
+    {
+      "key": "dash.single100x3.row0",
+      "kind": "value",
+      "value": [
+        [20, 79]
+      ]
+    },
+    {
+      "key": "dash.single100x6.solid",
+      "kind": "value",
+      "value": [
+        [64, 71]
+      ]
+    },
+    {
+      "key": "dash.single100x6.row0",
+      "kind": "value",
+      "value": [
+        [20, 79],
+        [120, 186]
+      ]
+    },
+    {
+      "key": "dash.thick.solid",
+      "kind": "value",
+      "value": [
+        [57, 71]
+      ]
+    },
+    {
+      "key": "dash.thick.row0",
+      "kind": "value",
+      "value": [
+        [20, 74],
+        [112, 186]
+      ]
+    },
+    {
+      "key": "dash.double.solid",
+      "kind": "value",
+      "value": [
+        [57, 61],
+        [67, 71]
+      ]
+    },
+    {
+      "key": "dash.double.row0",
+      "kind": "value",
+      "value": [
+        [20, 49],
+        [75, 124],
+        [150, 186]
+      ]
+    },
+    {
+      "key": "dash.double.row1",
+      "kind": "value",
+      "value": [
+        [20, 49],
+        [75, 124],
+        [150, 186]
+      ]
+    },
+    {
+      "key": "dashDot.single40x3.solid",
+      "kind": "value",
+      "value": [
+        [74, 76]
+      ]
+    },
+    {
+      "key": "dashDot.single40x3.row0",
+      "kind": "value",
+      "value": [
+        [20, 29],
+        [39, 47]
+      ]
+    },
+    {
+      "key": "dashDot.single40x6.solid",
+      "kind": "value",
+      "value": [
+        [74, 76]
+      ]
+    },
+    {
+      "key": "dashDot.single40x6.row0",
+      "kind": "value",
+      "value": [
+        [20, 29],
+        [39, 47],
+        [57, 86]
+      ]
+    },
+    {
+      "key": "dashDot.single100x3.solid",
+      "kind": "value",
+      "value": [
+        [64, 71]
+      ]
+    },
+    {
+      "key": "dashDot.single100x3.row0",
+      "kind": "value",
+      "value": [
+        [20, 79]
+      ]
+    },
+    {
+      "key": "dashDot.single100x6.solid",
+      "kind": "value",
+      "value": [
+        [64, 71]
+      ]
+    },
+    {
+      "key": "dashDot.single100x6.row0",
+      "kind": "value",
+      "value": [
+        [20, 79],
+        [104, 127],
+        [152, 186]
+      ]
+    },
+    {
+      "key": "dashDot.thick.solid",
+      "kind": "value",
+      "value": [
+        [57, 71]
+      ]
+    },
+    {
+      "key": "dashDot.thick.row0",
+      "kind": "value",
+      "value": [
+        [20, 74],
+        [97, 119],
+        [142, 186]
+      ]
+    },
+    {
+      "key": "dashDot.double.solid",
+      "kind": "value",
+      "value": [
+        [57, 61],
+        [67, 71]
+      ]
+    },
+    {
+      "key": "dashDot.double.row0",
+      "kind": "value",
+      "value": [
+        [20, 49],
+        [65, 79],
+        [95, 144],
+        [160, 174]
+      ]
+    },
+    {
+      "key": "dashDot.double.row1",
+      "kind": "value",
+      "value": [
+        [20, 49],
+        [65, 79],
+        [95, 144],
+        [160, 174]
+      ]
+    },
+    {
+      "key": "dashDotDot.single40x3.solid",
+      "kind": "value",
+      "value": [
+        [74, 76]
+      ]
+    },
+    {
+      "key": "dashDotDot.single40x3.row0",
+      "kind": "value",
+      "value": [
+        [20, 29],
+        [39, 47]
+      ]
+    },
+    {
+      "key": "dashDotDot.single40x6.solid",
+      "kind": "value",
+      "value": [
+        [74, 76]
+      ]
+    },
+    {
+      "key": "dashDotDot.single40x6.row0",
+      "kind": "value",
+      "value": [
+        [20, 29],
+        [39, 47],
+        [57, 65],
+        [75, 86]
+      ]
+    },
+    {
+      "key": "dashDotDot.single100x3.solid",
+      "kind": "value",
+      "value": [
+        [64, 71]
+      ]
+    },
+    {
+      "key": "dashDotDot.single100x3.row0",
+      "kind": "value",
+      "value": [
+        [20, 79]
+      ]
+    },
+    {
+      "key": "dashDotDot.single100x6.solid",
+      "kind": "value",
+      "value": [
+        [64, 71]
+      ]
+    },
+    {
+      "key": "dashDotDot.single100x6.row0",
+      "kind": "value",
+      "value": [
+        [20, 79],
+        [104, 127],
+        [152, 175]
+      ]
+    },
+    {
+      "key": "dashDotDot.thick.solid",
+      "kind": "value",
+      "value": [
+        [57, 71]
+      ]
+    },
+    {
+      "key": "dashDotDot.thick.row0",
+      "kind": "value",
+      "value": [
+        [20, 74],
+        [97, 119],
+        [142, 164]
+      ]
+    },
+    {
+      "key": "dashDotDot.double.solid",
+      "kind": "value",
+      "value": [
+        [57, 61],
+        [67, 71]
+      ]
+    },
+    {
+      "key": "dashDotDot.double.row0",
+      "kind": "value",
+      "value": [
+        [20, 49],
+        [65, 79],
+        [95, 109],
+        [125, 174]
+      ]
+    },
+    {
+      "key": "dashDotDot.double.row1",
+      "kind": "value",
+      "value": [
+        [20, 49],
+        [65, 79],
+        [95, 109],
+        [125, 174]
+      ]
     }
   ],
   "schema": 1,
   "screenshots": [],
-  "source_sha256": "51d6983224ce54745f8da75ed759baee7f958cf8b7a348d4fb7b57d047d21197"
+  "source_sha256": "0cbaef08f1e0683293e2dce1924bd89f71d80a2f8ac3739eacbdcc557bbec20a"
 }

@@ -14,9 +14,303 @@
       "value": [
         [40, 49]
       ]
+    },
+    {
+      "key": "regular64.offset0",
+      "kind": "value",
+      "value": [
+        [70, 74]
+      ]
+    },
+    {
+      "key": "regular64.offset1",
+      "kind": "value",
+      "value": [
+        [71, 75]
+      ]
+    },
+    {
+      "key": "regular64.offset5",
+      "kind": "value",
+      "value": [
+        [72, 76]
+      ]
+    },
+    {
+      "key": "regular64.offset10",
+      "kind": "value",
+      "value": [
+        [77, 81]
+      ]
+    },
+    {
+      "key": "regular64.offset20",
+      "kind": "value",
+      "value": [
+        [78, 81]
+      ]
+    },
+    {
+      "key": "regular64.offset40",
+      "kind": "value",
+      "value": [
+        [78, 81]
+      ]
+    },
+    {
+      "key": "regular64.offset-10",
+      "kind": "value",
+      "value": [
+        [60, 64]
+      ]
+    },
+    {
+      "key": "regular128.offset0",
+      "kind": "value",
+      "value": [
+        [60, 69]
+      ]
+    },
+    {
+      "key": "regular128.offset1",
+      "kind": "value",
+      "value": [
+        [61, 70]
+      ]
+    },
+    {
+      "key": "regular128.offset5",
+      "kind": "value",
+      "value": [
+        [62, 71]
+      ]
+    },
+    {
+      "key": "regular128.offset10",
+      "kind": "value",
+      "value": [
+        [63, 72]
+      ]
+    },
+    {
+      "key": "regular128.offset20",
+      "kind": "value",
+      "value": [
+        [73, 82]
+      ]
+    },
+    {
+      "key": "regular128.offset40",
+      "kind": "value",
+      "value": [
+        [75, 84]
+      ]
+    },
+    {
+      "key": "regular128.offset-10",
+      "kind": "value",
+      "value": [
+        [50, 59]
+      ]
+    },
+    {
+      "key": "bold64.offset0",
+      "kind": "value",
+      "value": [
+        [66, 72]
+      ]
+    },
+    {
+      "key": "bold64.offset1",
+      "kind": "value",
+      "value": [
+        [67, 73]
+      ]
+    },
+    {
+      "key": "bold64.offset5",
+      "kind": "value",
+      "value": [
+        [71, 77]
+      ]
+    },
+    {
+      "key": "bold64.offset10",
+      "kind": "value",
+      "value": [
+        [76, 82]
+      ]
+    },
+    {
+      "key": "bold64.offset20",
+      "kind": "value",
+      "value": [
+        [77, 82]
+      ]
+    },
+    {
+      "key": "bold64.offset40",
+      "kind": "value",
+      "value": [
+        [77, 82]
+      ]
+    },
+    {
+      "key": "bold64.offset-10",
+      "kind": "value",
+      "value": [
+        [56, 62]
+      ]
+    },
+    {
+      "key": "bold128.offset0",
+      "kind": "value",
+      "value": [
+        [52, 65]
+      ]
+    },
+    {
+      "key": "bold128.offset1",
+      "kind": "value",
+      "value": [
+        [53, 66]
+      ]
+    },
+    {
+      "key": "bold128.offset5",
+      "kind": "value",
+      "value": [
+        [57, 70]
+      ]
+    },
+    {
+      "key": "bold128.offset10",
+      "kind": "value",
+      "value": [
+        [62, 75]
+      ]
+    },
+    {
+      "key": "bold128.offset20",
+      "kind": "value",
+      "value": [
+        [72, 85]
+      ]
+    },
+    {
+      "key": "bold128.offset40",
+      "kind": "value",
+      "value": [
+        [73, 86]
+      ]
+    },
+    {
+      "key": "bold128.offset-10",
+      "kind": "value",
+      "value": [
+        [42, 55]
+      ]
+    },
+    {
+      "key": "gothic64.offset0",
+      "kind": "value",
+      "value": [
+        [72, 75]
+      ]
+    },
+    {
+      "key": "gothic64.offset1",
+      "kind": "value",
+      "value": [
+        [73, 76]
+      ]
+    },
+    {
+      "key": "gothic64.offset5",
+      "kind": "value",
+      "value": [
+        [77, 80]
+      ]
+    },
+    {
+      "key": "gothic64.offset10",
+      "kind": "value",
+      "value": [
+        [78, 81]
+      ]
+    },
+    {
+      "key": "gothic64.offset20",
+      "kind": "value",
+      "value": [
+        [78, 81]
+      ]
+    },
+    {
+      "key": "gothic64.offset40",
+      "kind": "value",
+      "value": [
+        [78, 81]
+      ]
+    },
+    {
+      "key": "gothic64.offset-10",
+      "kind": "value",
+      "value": [
+        [62, 65]
+      ]
+    },
+    {
+      "key": "gothic128.offset0",
+      "kind": "value",
+      "value": [
+        [65, 71]
+      ]
+    },
+    {
+      "key": "gothic128.offset1",
+      "kind": "value",
+      "value": [
+        [66, 72]
+      ]
+    },
+    {
+      "key": "gothic128.offset5",
+      "kind": "value",
+      "value": [
+        [70, 76]
+      ]
+    },
+    {
+      "key": "gothic128.offset10",
+      "kind": "value",
+      "value": [
+        [75, 81]
+      ]
+    },
+    {
+      "key": "gothic128.offset20",
+      "kind": "value",
+      "value": [
+        [77, 82]
+      ]
+    },
+    {
+      "key": "gothic128.offset40",
+      "kind": "value",
+      "value": [
+        [77, 82]
+      ]
+    },
+    {
+      "key": "gothic128.offset-10",
+      "kind": "value",
+      "value": [
+        [55, 61]
+      ]
     }
   ],
   "schema": 1,
   "screenshots": [],
-  "source_sha256": "d26d2c570ff7b759afa8f9fd5d06ee92866fde9a7560bdfbfee8083e0fd83c27"
+  "source_sha256": "52783aa177aa734e220aec019e0f60ebc3a39fd551cd5df2ca3c722206dfd8d4"
 }

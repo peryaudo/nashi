@@ -30,9 +30,272 @@
         [63, 66],
         [71, 74]
       ]
+    },
+    {
+      "key": "regular24.single",
+      "kind": "value",
+      "value": [
+        [76, 77]
+      ]
+    },
+    {
+      "key": "regular24.thick",
+      "kind": "value",
+      "value": [
+        [74, 77]
+      ]
+    },
+    {
+      "key": "regular24.double",
+      "kind": "value",
+      "value": [
+        [75, 75],
+        [77, 77]
+      ]
+    },
+    {
+      "key": "regular40.single",
+      "kind": "value",
+      "value": [
+        [74, 76]
+      ]
+    },
+    {
+      "key": "regular40.thick",
+      "kind": "value",
+      "value": [
+        [71, 76]
+      ]
+    },
+    {
+      "key": "regular40.double",
+      "kind": "value",
+      "value": [
+        [71, 72],
+        [75, 76]
+      ]
+    },
+    {
+      "key": "regular96.single",
+      "kind": "value",
+      "value": [
+        [64, 71]
+      ]
+    },
+    {
+      "key": "regular96.thick",
+      "kind": "value",
+      "value": [
+        [57, 71]
+      ]
+    },
+    {
+      "key": "regular96.double",
+      "kind": "value",
+      "value": [
+        [57, 61],
+        [67, 71]
+      ]
+    },
+    {
+      "key": "regular200.single",
+      "kind": "value",
+      "value": [
+        [50, 64]
+      ]
+    },
+    {
+      "key": "regular200.thick",
+      "kind": "value",
+      "value": [
+        [35, 64]
+      ]
+    },
+    {
+      "key": "regular200.double",
+      "kind": "value",
+      "value": [
+        [32, 42],
+        [54, 64]
+      ]
+    },
+    {
+      "key": "bold24.single",
+      "kind": "value",
+      "value": [
+        [74, 76]
+      ]
+    },
+    {
+      "key": "bold24.thick",
+      "kind": "value",
+      "value": [
+        [72, 76]
+      ]
+    },
+    {
+      "key": "bold24.double",
+      "kind": "value",
+      "value": [
+        [71, 72],
+        [75, 76]
+      ]
+    },
+    {
+      "key": "bold40.single",
+      "kind": "value",
+      "value": [
+        [70, 74]
+      ]
+    },
+    {
+      "key": "bold40.thick",
+      "kind": "value",
+      "value": [
+        [67, 74]
+      ]
+    },
+    {
+      "key": "bold40.double",
+      "kind": "value",
+      "value": [
+        [66, 68],
+        [72, 74]
+      ]
+    },
+    {
+      "key": "bold96.single",
+      "kind": "value",
+      "value": [
+        [58, 68]
+      ]
+    },
+    {
+      "key": "bold96.thick",
+      "kind": "value",
+      "value": [
+        [49, 68]
+      ]
+    },
+    {
+      "key": "bold96.double",
+      "kind": "value",
+      "value": [
+        [45, 52],
+        [61, 68]
+      ]
+    },
+    {
+      "key": "bold200.single",
+      "kind": "value",
+      "value": [
+        [38, 58]
+      ]
+    },
+    {
+      "key": "bold200.thick",
+      "kind": "value",
+      "value": [
+        [17, 58]
+      ]
+    },
+    {
+      "key": "bold200.double",
+      "kind": "value",
+      "value": [
+        [11, 26],
+        [43, 58]
+      ]
+    },
+    {
+      "key": "gothic24.single",
+      "kind": "value",
+      "value": [
+        [76, 77]
+      ]
+    },
+    {
+      "key": "gothic24.thick",
+      "kind": "value",
+      "value": [
+        [76, 77]
+      ]
+    },
+    {
+      "key": "gothic24.double",
+      "kind": "value",
+      "value": [
+        [76, 77]
+      ]
+    },
+    {
+      "key": "gothic40.single",
+      "kind": "value",
+      "value": [
+        [76, 77]
+      ]
+    },
+    {
+      "key": "gothic40.thick",
+      "kind": "value",
+      "value": [
+        [74, 77]
+      ]
+    },
+    {
+      "key": "gothic40.double",
+      "kind": "value",
+      "value": [
+        [75, 75],
+        [77, 77]
+      ]
+    },
+    {
+      "key": "gothic96.single",
+      "kind": "value",
+      "value": [
+        [69, 73]
+      ]
+    },
+    {
+      "key": "gothic96.thick",
+      "kind": "value",
+      "value": [
+        [65, 74]
+      ]
+    },
+    {
+      "key": "gothic96.double",
+      "kind": "value",
+      "value": [
+        [63, 66],
+        [71, 74]
+      ]
+    },
+    {
+      "key": "gothic200.single",
+      "kind": "value",
+      "value": [
+        [56, 65]
+      ]
+    },
+    {
+      "key": "gothic200.thick",
+      "kind": "value",
+      "value": [
+        [50, 69]
+      ]
+    },
+    {
+      "key": "gothic200.double",
+      "kind": "value",
+      "value": [
+        [49, 55],
+        [63, 69]
+      ]
     }
   ],
   "schema": 1,
   "screenshots": [],
-  "source_sha256": "0bc573c81f84a404488ca37638533f9379e95fab01775f9c1f5ac7f719ce12bb"
+  "source_sha256": "85e549ae9f3f10722eb48980cc9a3f46363e58f49805f71660896665afba990c"
 }

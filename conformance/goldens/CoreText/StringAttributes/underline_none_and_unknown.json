@@ -17,9 +17,45 @@
       "key": "large.unknown",
       "kind": "value",
       "value": []
+    },
+    {
+      "key": "raw3",
+      "kind": "value",
+      "value": [
+        [42, 69]
+      ]
+    },
+    {
+      "key": "raw4",
+      "kind": "value",
+      "value": [
+        [33, 69]
+      ]
+    },
+    {
+      "key": "raw5",
+      "kind": "value",
+      "value": [
+        [24, 69]
+      ]
+    },
+    {
+      "key": "raw10",
+      "kind": "value",
+      "value": [
+        [28, 41],
+        [56, 69]
+      ]
+    },
+    {
+      "key": "raw33",
+      "kind": "value",
+      "value": [
+        [60, 69]
+      ]
     }
   ],
   "schema": 1,
   "screenshots": [],
-  "source_sha256": "80f57071d459906d1b80ff9e4736068644a0a787495e8210254b8c7f0849343d"
+  "source_sha256": "15e68ee759b4e6dedd4bba1f2fd618a3d60e067ebcec206cea9d8789430fd030"
 }

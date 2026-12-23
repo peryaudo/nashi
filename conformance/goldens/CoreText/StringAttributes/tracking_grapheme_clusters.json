@@ -132,71 +132,6 @@
       "value": [0.0, 27.246094, 27.246094, 52.246094]
     },
     {
-      "key": "surrogates.plain.metrics",
-      "kind": "geometry",
-      "value": [36.210938, 9.52, 10.0]
-    },
-    {
-      "key": "surrogates.plain.trailing",
-      "kind": "geometry",
-      "value": 0.0
-    },
-    {
-      "key": "surrogates.plain.glyphs",
-      "kind": "value",
-      "value": 3
-    },
-    {
-      "key": "surrogates.plain.measure",
-      "kind": "text",
-      "value": {
-        "height": 55.730937,
-        "lines": [
-          {
-            "height": 55.730937,
-            "range": [0, 4],
-            "width": 74.452188
-          }
-        ],
-        "width": 74.452188
-      }
-    },
-    {
-      "key": "surrogates.tracked.metrics",
-      "kind": "geometry",
-      "value": [36.210938, 9.52, 10.0]
-    },
-    {
-      "key": "surrogates.tracked.trailing",
-      "kind": "geometry",
-      "value": 10.0
-    },
-    {
-      "key": "surrogates.tracked.glyphs",
-      "kind": "value",
-      "value": 3
-    },
-    {
-      "key": "surrogates.tracked.measure",
-      "kind": "text",
-      "value": {
-        "height": 55.730937,
-        "lines": [
-          {
-            "height": 55.730937,
-            "range": [0, 4],
-            "width": 104.452188
-          }
-        ],
-        "width": 104.452188
-      }
-    },
-    {
-      "key": "surrogates.offsets",
-      "kind": "geometry",
-      "value": [0.0, 27.246094, 67.206094, 67.206094, 94.452188]
-    },
-    {
       "key": "returns.plain.metrics",
       "kind": "geometry",
       "value": [36.210938, 8.476563, 1.308594]
@@ -260,9 +195,74 @@
       "key": "returns.offsets",
       "kind": "geometry",
       "value": [0.0, 27.246094, 42.246094, 52.246094, 74.492188]
+    },
+    {
+      "key": "surrogates.plain.metrics",
+      "kind": "geometry",
+      "value": [35.195313, 4.804688, 0.0]
+    },
+    {
+      "key": "surrogates.plain.trailing",
+      "kind": "geometry",
+      "value": 0.0
+    },
+    {
+      "key": "surrogates.plain.glyphs",
+      "kind": "value",
+      "value": 3
+    },
+    {
+      "key": "surrogates.plain.measure",
+      "kind": "text",
+      "value": {
+        "height": 40.0,
+        "lines": [
+          {
+            "height": 40.0,
+            "range": [0, 4],
+            "width": 80.0
+          }
+        ],
+        "width": 80.0
+      }
+    },
+    {
+      "key": "surrogates.tracked.metrics",
+      "kind": "geometry",
+      "value": [35.195313, 4.804688, 0.0]
+    },
+    {
+      "key": "surrogates.tracked.trailing",
+      "kind": "geometry",
+      "value": 10.0
+    },
+    {
+      "key": "surrogates.tracked.glyphs",
+      "kind": "value",
+      "value": 3
+    },
+    {
+      "key": "surrogates.tracked.measure",
+      "kind": "text",
+      "value": {
+        "height": 40.0,
+        "lines": [
+          {
+            "height": 40.0,
+            "range": [0, 4],
+            "width": 110.0
+          }
+        ],
+        "width": 110.0
+      }
+    },
+    {
+      "key": "surrogates.offsets",
+      "kind": "geometry",
+      "value": [0.0, 25.0, 75.0, 75.0, 100.0]
     }
   ],
   "schema": 1,
   "screenshots": [],
-  "source_sha256": "2ebd322278a26251fee6c16fde8f7a3b29c0e6ff7d6538c6025bd914f90ab8b4"
+  "source_sha256": "c0b117b0d053d1c575afebf1dd178dd3da74aa4b2de4ca033dafc9b3acdd3902"
 }

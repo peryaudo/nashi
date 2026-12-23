@@ -28,9 +28,65 @@
       "value": [
         [30, 56]
       ]
+    },
+    {
+      "key": "translated.column",
+      "kind": "value",
+      "value": [
+        [70, 74]
+      ]
+    },
+    {
+      "key": "translated.row",
+      "kind": "value",
+      "value": [
+        [20, 37]
+      ]
+    },
+    {
+      "key": "matrix15.column",
+      "kind": "value",
+      "value": [
+        [66, 70]
+      ]
+    },
+    {
+      "key": "matrix15.row",
+      "kind": "value",
+      "value": [
+        [20, 46]
+      ]
+    },
+    {
+      "key": "matrix3.column",
+      "kind": "value",
+      "value": [
+        [55, 59]
+      ]
+    },
+    {
+      "key": "matrix3.row",
+      "kind": "value",
+      "value": [
+        [20, 73]
+      ]
+    },
+    {
+      "key": "context2.column",
+      "kind": "value",
+      "value": [
+        [60, 69]
+      ]
+    },
+    {
+      "key": "context2.row",
+      "kind": "value",
+      "value": [
+        [20, 55]
+      ]
     }
   ],
   "schema": 1,
   "screenshots": [],
-  "source_sha256": "598ef7e454de2144dec083d0a07882be9c95e7f9c4a8facc5eb1a8180b600b35"
+  "source_sha256": "c7ca42bea2090d80400c1869dddac2d9f145e8ef27dc6142b64276453eb458e3"
 }

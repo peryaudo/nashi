@@ -10,9 +10,263 @@
       "key": "column",
       "kind": "value",
       "value": []
+    },
+    {
+      "key": "single.solid",
+      "kind": "value",
+      "value": [
+        [60, 69]
+      ]
+    },
+    {
+      "key": "gyp.single.row0",
+      "kind": "value",
+      "value": [
+        [33, 74],
+        [95, 117],
+        [135, 153],
+        [164, 174],
+        [185, 226]
+      ]
+    },
+    {
+      "key": "gyp.single.row1",
+      "kind": "value",
+      "value": [
+        [28, 39],
+        [69, 80],
+        [113, 123],
+        [135, 153],
+        [164, 174],
+        [185, 226]
+      ]
+    },
+    {
+      "key": "jq.single.row0",
+      "kind": "value",
+      "value": [
+        [17, 37],
+        [50, 89],
+        [99, 110]
+      ]
+    },
+    {
+      "key": "jq.single.row1",
+      "kind": "value",
+      "value": [
+        [28, 39],
+        [50, 89],
+        [99, 110]
+      ]
+    },
+    {
+      "key": "aga.single.row0",
+      "kind": "value",
+      "value": [
+        [20, 88],
+        [104, 145],
+        [162, 233]
+      ]
+    },
+    {
+      "key": "aga.single.row1",
+      "kind": "value",
+      "value": [
+        [20, 88],
+        [99, 110],
+        [140, 151],
+        [162, 233]
+      ]
+    },
+    {
+      "key": "thick.solid",
+      "kind": "value",
+      "value": [
+        [51, 69]
+      ]
+    },
+    {
+      "key": "gyp.thick.row0",
+      "kind": "value",
+      "value": [
+        [194, 226]
+      ]
+    },
+    {
+      "key": "gyp.thick.row1",
+      "kind": "value",
+      "value": [
+        [28, 39],
+        [69, 80],
+        [113, 123],
+        [164, 174],
+        [194, 226]
+      ]
+    },
+    {
+      "key": "jq.thick.row0",
+      "kind": "value",
+      "value": [
+        [59, 80]
+      ]
+    },
+    {
+      "key": "jq.thick.row1",
+      "kind": "value",
+      "value": [
+        [28, 39],
+        [59, 80],
+        [99, 110]
+      ]
+    },
+    {
+      "key": "aga.thick.row0",
+      "kind": "value",
+      "value": [
+        [20, 79],
+        [171, 233]
+      ]
+    },
+    {
+      "key": "aga.thick.row1",
+      "kind": "value",
+      "value": [
+        [20, 79],
+        [99, 110],
+        [140, 151],
+        [171, 233]
+      ]
+    },
+    {
+      "key": "double.solid",
+      "kind": "value",
+      "value": [
+        [49, 55],
+        [63, 69]
+      ]
+    },
+    {
+      "key": "gyp.double.row0",
+      "kind": "value",
+      "value": [
+        [20, 32],
+        [76, 87],
+        [120, 156],
+        [182, 226]
+      ]
+    },
+    {
+      "key": "gyp.double.row1",
+      "kind": "value",
+      "value": [
+        [20, 32],
+        [41, 66],
+        [76, 87],
+        [95, 111],
+        [120, 156],
+        [164, 174],
+        [182, 226]
+      ]
+    },
+    {
+      "key": "gyp.double.row2",
+      "kind": "value",
+      "value": [
+        [31, 46],
+        [62, 77],
+        [88, 97],
+        [106, 120],
+        [132, 156],
+        [164, 174],
+        [182, 226]
+      ]
+    },
+    {
+      "key": "gyp.double.row3",
+      "kind": "value",
+      "value": [
+        [28, 39],
+        [69, 80],
+        [88, 97],
+        [113, 123],
+        [132, 156],
+        [164, 174],
+        [182, 226]
+      ]
+    },
+    {
+      "key": "jq.double.row0",
+      "kind": "value",
+      "value": [
+        [41, 92]
+      ]
+    },
+    {
+      "key": "jq.double.row1",
+      "kind": "value",
+      "value": [
+        [17, 32],
+        [41, 92],
+        [99, 110]
+      ]
+    },
+    {
+      "key": "jq.double.row2",
+      "kind": "value",
+      "value": [
+        [25, 38],
+        [47, 92],
+        [99, 110]
+      ]
+    },
+    {
+      "key": "jq.double.row3",
+      "kind": "value",
+      "value": [
+        [28, 39],
+        [47, 92],
+        [99, 110]
+      ]
+    },
+    {
+      "key": "aga.double.row0",
+      "kind": "value",
+      "value": [
+        [20, 103],
+        [147, 233]
+      ]
+    },
+    {
+      "key": "aga.double.row1",
+      "kind": "value",
+      "value": [
+        [20, 103],
+        [112, 137],
+        [147, 233]
+      ]
+    },
+    {
+      "key": "aga.double.row2",
+      "kind": "value",
+      "value": [
+        [20, 91],
+        [102, 117],
+        [133, 148],
+        [159, 233]
+      ]
+    },
+    {
+      "key": "aga.double.row3",
+      "kind": "value",
+      "value": [
+        [20, 91],
+        [99, 110],
+        [140, 151],
+        [159, 233]
+      ]
     }
   ],
   "schema": 1,
   "screenshots": [],
-  "source_sha256": "2ec878d3bdefcc64473c6b8da898ebd76dba460de3e631d012adac5fbdf534d6"
+  "source_sha256": "0f155d61b1b2ee9ed3e528034da28708fe6549981443df1ab433365ab6a877f4"
 }
