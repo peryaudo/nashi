@@ -15,9 +15,24 @@
         "settlingDuration": 1.453602,
         "stiffness": 157.91367
       }
+    },
+    {
+      "key": "nanBounce",
+      "kind": "value",
+      "value": {
+        "allowsOverdamping": true,
+        "bounce": "NaN",
+        "damping": "NaN",
+        "duration": 0.8,
+        "initialVelocity": 0.0,
+        "mass": 1.0,
+        "perceptualDuration": 0.5,
+        "settlingDuration": 0.8,
+        "stiffness": 157.91367
+      }
     }
   ],
   "schema": 1,
   "screenshots": [],
-  "source_sha256": "ad4c61502e68954443330d4b4494a2229663aa1f65fba8fd6468f0de98099480"
+  "source_sha256": "6816e6a6d3b5250b2365c6dc959ec41a2c381e763fbed69729ad4bc3c7b2d87d"
 }

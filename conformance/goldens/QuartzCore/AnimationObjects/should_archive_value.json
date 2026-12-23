@@ -35,9 +35,14 @@
       "key": "transition",
       "kind": "value",
       "value": [false, true, false, false]
+    },
+    {
+      "key": "explicit",
+      "kind": "value",
+      "value": [true, true]
     }
   ],
   "schema": 1,
   "screenshots": [],
-  "source_sha256": "a84f883049833efe613ed9bb36a06155bc4f5ad65e3b5cf346716cf49572e8e3"
+  "source_sha256": "7f9e2f2553b94c1841594862e2b29bb6c8f1c7a2e08174f506014b0d96a1b503"
 }

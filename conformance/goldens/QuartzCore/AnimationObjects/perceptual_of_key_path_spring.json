@@ -60,9 +60,39 @@
         "settlingDuration": 2.384492,
         "stiffness": 250.0
       }
+    },
+    {
+      "key": "disallowed40.0",
+      "kind": "value",
+      "value": {
+        "allowsOverdamping": false,
+        "bounce": -0.5,
+        "damping": 40.0,
+        "duration": 0.0,
+        "initialVelocity": 0.0,
+        "mass": 1.0,
+        "perceptualDuration": 0.628319,
+        "settlingDuration": 1.0,
+        "stiffness": 100.0
+      }
+    },
+    {
+      "key": "disallowed100.0",
+      "kind": "value",
+      "value": {
+        "allowsOverdamping": false,
+        "bounce": -0.8,
+        "damping": 100.0,
+        "duration": 0.0,
+        "initialVelocity": 0.0,
+        "mass": 1.0,
+        "perceptualDuration": 0.628319,
+        "settlingDuration": 1.0,
+        "stiffness": 100.0
+      }
     }
   ],
   "schema": 1,
   "screenshots": [],
-  "source_sha256": "4d93d39678616d7b52f7064c49d3ddbb21d59c0cb2ecc9b75bda533e7ed26a9c"
+  "source_sha256": "3bf8bff1ca628549e23531f170f1d699da691caf71e93fd2f24f3a129cc13a07"
 }

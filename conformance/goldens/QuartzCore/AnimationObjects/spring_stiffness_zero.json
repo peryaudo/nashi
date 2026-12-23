@@ -11,9 +11,31 @@
         "settlingDuration": 1.4727,
         "stiffness": 100.0
       }
+    },
+    {
+      "key": "afterHeld",
+      "kind": "value",
+      "value": {
+        "damping": 10.0,
+        "initialVelocity": 0.0,
+        "mass": 1.0,
+        "settlingDuration": 1.4727,
+        "stiffness": 100.0
+      }
+    },
+    {
+      "key": "infiniteStiffness",
+      "kind": "value",
+      "value": {
+        "damping": 10.0,
+        "initialVelocity": 0.0,
+        "mass": 1.0,
+        "settlingDuration": 3.4028234663852886e+38,
+        "stiffness": "+Infinity"
+      }
     }
   ],
   "schema": 1,
   "screenshots": [],
-  "source_sha256": "ffb15a3617ff687cd5d66a8d240d32bb5784e61d546134ea178a3875ecd71f97"
+  "source_sha256": "8f2c960b06a1ae3754112e8b2457e73627640f5ad2ac9de2ab2663f5b1ecfabf"
 }

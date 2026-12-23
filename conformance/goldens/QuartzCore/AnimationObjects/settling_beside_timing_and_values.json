@@ -35,9 +35,34 @@
       "key": "afterAllowing",
       "kind": "value",
       "value": 0.255523
+    },
+    {
+      "key": "speed0.5",
+      "kind": "value",
+      "value": [0.5, 2.945401, 0.0]
+    },
+    {
+      "key": "speed0.0",
+      "kind": "value",
+      "value": [0.0, 3.4028234663852886e+38, 0.0]
+    },
+    {
+      "key": "speed-1.0",
+      "kind": "value",
+      "value": [-1.0, 1.4727, 0.0]
+    },
+    {
+      "key": "madeBefore",
+      "kind": "value",
+      "value": [0.925691, 0.925691]
+    },
+    {
+      "key": "madeAtSpeedTwo",
+      "kind": "value",
+      "value": [0.462846, 0.925691]
     }
   ],
   "schema": 1,
   "screenshots": [],
-  "source_sha256": "ed4d88c88e61ceecc40b5e3bb8b1b4f2ef56629cd92afbce6146c8fed8c1e552"
+  "source_sha256": "d68c5f84b17070db1d182feba67a6699daa8fd47586fdab1260adcb6fe6ae1e9"
 }

@@ -10,9 +10,52 @@
       "key": "keyed",
       "kind": "value",
       "value": ["number", 0.0]
+    },
+    {
+      "key": "speedKeyed",
+      "kind": "value",
+      "value": ["number", 0.0]
+    },
+    {
+      "key": "speedTyped",
+      "kind": "value",
+      "value": 0.0
+    },
+    {
+      "key": "fillModeKeyed",
+      "kind": "value",
+      "value": ["nil"]
+    },
+    {
+      "key": "fillModeTyped",
+      "kind": "value",
+      "value": ""
+    },
+    {
+      "key": "removedKeyed",
+      "kind": "value",
+      "value": ["number", 0.0]
+    },
+    {
+      "key": "removedTyped",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "prefixedTyped",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "prefixedKeys",
+      "kind": "value",
+      "value": [
+        ["number", 1.0],
+        ["number", 1.0]
+      ]
     }
   ],
   "schema": 1,
   "screenshots": [],
-  "source_sha256": "007d6123cf2c61b8e8f16102b91d67c00c5dfd95d8ba44a68c633cdce97910ec"
+  "source_sha256": "9225b93b7bdcacedbb85b7d0aac364647866bc503a6bbf2cb7ed2866fe2e7fe7"
 }
