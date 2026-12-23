@@ -1,0 +1,88 @@
+{
+  "probe": "CoreText/LineMeasure/line_unregistered_file_kerning",
+  "records": [
+    {
+      "key": "availableBeforeRegistration",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "0.metrics",
+      "kind": "value",
+      "value": [14.484375, 3.390625, 0.523438]
+    },
+    {
+      "key": "0.glyphs",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "0.measure",
+      "kind": "text",
+      "value": {
+        "height": 18.398438,
+        "lines": [
+          {
+            "height": 18.398438,
+            "range": [0, 2],
+            "width": 20.15625
+          }
+        ],
+        "width": 20.15625
+      }
+    },
+    {
+      "key": "1.metrics",
+      "kind": "value",
+      "value": [14.484375, 3.390625, 0.523438]
+    },
+    {
+      "key": "1.glyphs",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "1.measure",
+      "kind": "text",
+      "value": {
+        "height": 18.398438,
+        "lines": [
+          {
+            "height": 18.398438,
+            "range": [0, 2],
+            "width": 16.898438
+          }
+        ],
+        "width": 16.898438
+      }
+    },
+    {
+      "key": "2.metrics",
+      "kind": "value",
+      "value": [14.484375, 3.390625, 0.523438]
+    },
+    {
+      "key": "2.glyphs",
+      "kind": "value",
+      "value": 23
+    },
+    {
+      "key": "2.measure",
+      "kind": "text",
+      "value": {
+        "height": 18.398438,
+        "lines": [
+          {
+            "height": 18.398438,
+            "range": [0, 23],
+            "width": 173.484375
+          }
+        ],
+        "width": 173.484375
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "0c6171d67598a965dd149d01337233e3a2405bbaeac73719da9780baf2aa78fd"
+}

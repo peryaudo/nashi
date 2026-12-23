@@ -2,12 +2,257 @@
   "probe": "CoreText/LineMeasure/font_metrics_proportional",
   "records": [
     {
-      "key": "testFontAvailable",
+      "key": "LiberationSans.10.0.size",
       "kind": "value",
-      "value": false
+      "value": 10.0
+    },
+    {
+      "key": "LiberationSans.10.0.metrics",
+      "kind": "value",
+      "value": [9.052734, 2.119141, 0.327148, 6.879883, 5.283203]
+    },
+    {
+      "key": "LiberationSans.10.0.em",
+      "kind": "value",
+      "value": 2048
+    },
+    {
+      "key": "LiberationSans.10.0.family",
+      "kind": "value",
+      "value": "Liberation Sans"
+    },
+    {
+      "key": "LiberationSans.10.0.postscript",
+      "kind": "value",
+      "value": "LiberationSans"
+    },
+    {
+      "key": "LiberationSans.12.0.size",
+      "kind": "value",
+      "value": 12.0
+    },
+    {
+      "key": "LiberationSans.12.0.metrics",
+      "kind": "value",
+      "value": [10.863281, 2.542969, 0.392578, 8.255859, 6.339844]
+    },
+    {
+      "key": "LiberationSans.12.0.em",
+      "kind": "value",
+      "value": 2048
+    },
+    {
+      "key": "LiberationSans.12.0.family",
+      "kind": "value",
+      "value": "Liberation Sans"
+    },
+    {
+      "key": "LiberationSans.12.0.postscript",
+      "kind": "value",
+      "value": "LiberationSans"
+    },
+    {
+      "key": "LiberationSans.16.0.size",
+      "kind": "value",
+      "value": 16.0
+    },
+    {
+      "key": "LiberationSans.16.0.metrics",
+      "kind": "value",
+      "value": [14.484375, 3.390625, 0.523438, 11.007813, 8.453125]
+    },
+    {
+      "key": "LiberationSans.16.0.em",
+      "kind": "value",
+      "value": 2048
+    },
+    {
+      "key": "LiberationSans.16.0.family",
+      "kind": "value",
+      "value": "Liberation Sans"
+    },
+    {
+      "key": "LiberationSans.16.0.postscript",
+      "kind": "value",
+      "value": "LiberationSans"
+    },
+    {
+      "key": "LiberationSans.17.0.size",
+      "kind": "value",
+      "value": 17.0
+    },
+    {
+      "key": "LiberationSans.17.0.metrics",
+      "kind": "value",
+      "value": [15.389648, 3.602539, 0.556152, 11.695801, 8.981445]
+    },
+    {
+      "key": "LiberationSans.17.0.em",
+      "kind": "value",
+      "value": 2048
+    },
+    {
+      "key": "LiberationSans.17.0.family",
+      "kind": "value",
+      "value": "Liberation Sans"
+    },
+    {
+      "key": "LiberationSans.17.0.postscript",
+      "kind": "value",
+      "value": "LiberationSans"
+    },
+    {
+      "key": "LiberationSans.100.0.size",
+      "kind": "value",
+      "value": 100.0
+    },
+    {
+      "key": "LiberationSans.100.0.metrics",
+      "kind": "value",
+      "value": [90.527344, 21.191406, 3.271484, 68.798828, 52.832031]
+    },
+    {
+      "key": "LiberationSans.100.0.em",
+      "kind": "value",
+      "value": 2048
+    },
+    {
+      "key": "LiberationSans.100.0.family",
+      "kind": "value",
+      "value": "Liberation Sans"
+    },
+    {
+      "key": "LiberationSans.100.0.postscript",
+      "kind": "value",
+      "value": "LiberationSans"
+    },
+    {
+      "key": "LiberationSans-Bold.10.0.size",
+      "kind": "value",
+      "value": 10.0
+    },
+    {
+      "key": "LiberationSans-Bold.10.0.metrics",
+      "kind": "value",
+      "value": [9.052734, 2.119141, 0.327148, 6.879883, 5.283203]
+    },
+    {
+      "key": "LiberationSans-Bold.10.0.em",
+      "kind": "value",
+      "value": 2048
+    },
+    {
+      "key": "LiberationSans-Bold.10.0.family",
+      "kind": "value",
+      "value": "Liberation Sans"
+    },
+    {
+      "key": "LiberationSans-Bold.10.0.postscript",
+      "kind": "value",
+      "value": "LiberationSans-Bold"
+    },
+    {
+      "key": "LiberationSans-Bold.12.0.size",
+      "kind": "value",
+      "value": 12.0
+    },
+    {
+      "key": "LiberationSans-Bold.12.0.metrics",
+      "kind": "value",
+      "value": [10.863281, 2.542969, 0.392578, 8.255859, 6.339844]
+    },
+    {
+      "key": "LiberationSans-Bold.12.0.em",
+      "kind": "value",
+      "value": 2048
+    },
+    {
+      "key": "LiberationSans-Bold.12.0.family",
+      "kind": "value",
+      "value": "Liberation Sans"
+    },
+    {
+      "key": "LiberationSans-Bold.12.0.postscript",
+      "kind": "value",
+      "value": "LiberationSans-Bold"
+    },
+    {
+      "key": "LiberationSans-Bold.16.0.size",
+      "kind": "value",
+      "value": 16.0
+    },
+    {
+      "key": "LiberationSans-Bold.16.0.metrics",
+      "kind": "value",
+      "value": [14.484375, 3.390625, 0.523438, 11.007813, 8.453125]
+    },
+    {
+      "key": "LiberationSans-Bold.16.0.em",
+      "kind": "value",
+      "value": 2048
+    },
+    {
+      "key": "LiberationSans-Bold.16.0.family",
+      "kind": "value",
+      "value": "Liberation Sans"
+    },
+    {
+      "key": "LiberationSans-Bold.16.0.postscript",
+      "kind": "value",
+      "value": "LiberationSans-Bold"
+    },
+    {
+      "key": "LiberationSans-Bold.17.0.size",
+      "kind": "value",
+      "value": 17.0
+    },
+    {
+      "key": "LiberationSans-Bold.17.0.metrics",
+      "kind": "value",
+      "value": [15.389648, 3.602539, 0.556152, 11.695801, 8.981445]
+    },
+    {
+      "key": "LiberationSans-Bold.17.0.em",
+      "kind": "value",
+      "value": 2048
+    },
+    {
+      "key": "LiberationSans-Bold.17.0.family",
+      "kind": "value",
+      "value": "Liberation Sans"
+    },
+    {
+      "key": "LiberationSans-Bold.17.0.postscript",
+      "kind": "value",
+      "value": "LiberationSans-Bold"
+    },
+    {
+      "key": "LiberationSans-Bold.100.0.size",
+      "kind": "value",
+      "value": 100.0
+    },
+    {
+      "key": "LiberationSans-Bold.100.0.metrics",
+      "kind": "value",
+      "value": [90.527344, 21.191406, 3.271484, 68.798828, 52.832031]
+    },
+    {
+      "key": "LiberationSans-Bold.100.0.em",
+      "kind": "value",
+      "value": 2048
+    },
+    {
+      "key": "LiberationSans-Bold.100.0.family",
+      "kind": "value",
+      "value": "Liberation Sans"
+    },
+    {
+      "key": "LiberationSans-Bold.100.0.postscript",
+      "kind": "value",
+      "value": "LiberationSans-Bold"
     }
   ],
   "schema": 1,
   "screenshots": [],
-  "source_sha256": "31ec24700f89917ba169696b21b7141c714ec3fde80519f3a3b27d080b953c45"
+  "source_sha256": "ccb4ad77120f3ef2c66004f10b37e29e2f5d11bddd095ea137fd65bb38262ed8"
 }

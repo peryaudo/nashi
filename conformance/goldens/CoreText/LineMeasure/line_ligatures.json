@@ -2,12 +2,67 @@
   "probe": "CoreText/LineMeasure/line_ligatures",
   "records": [
     {
-      "key": "testFontAvailable",
+      "key": "0.metrics",
       "kind": "value",
-      "value": false
+      "value": [14.484375, 3.390625, 0.523438]
+    },
+    {
+      "key": "0.trailing",
+      "kind": "value",
+      "value": 0.0
+    },
+    {
+      "key": "0.glyphs",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "0.measure",
+      "kind": "text",
+      "value": {
+        "height": 18.398438,
+        "lines": [
+          {
+            "height": 18.398438,
+            "range": [0, 2],
+            "width": 8.0
+          }
+        ],
+        "width": 8.0
+      }
+    },
+    {
+      "key": "1.metrics",
+      "kind": "value",
+      "value": [14.484375, 3.390625, 0.523438]
+    },
+    {
+      "key": "1.trailing",
+      "kind": "value",
+      "value": 0.0
+    },
+    {
+      "key": "1.glyphs",
+      "kind": "value",
+      "value": 6
+    },
+    {
+      "key": "1.measure",
+      "kind": "text",
+      "value": {
+        "height": 18.398438,
+        "lines": [
+          {
+            "height": 18.398438,
+            "range": [0, 6],
+            "width": 37.953125
+          }
+        ],
+        "width": 37.953125
+      }
     }
   ],
   "schema": 1,
   "screenshots": [],
-  "source_sha256": "1dc826c65b128f52a15d404e118a1cb1e0ab2b2946d391eb8fa184d3545cba45"
+  "source_sha256": "a0eb3cd2ed0f8a5f2ab64da3bf084861085c395db30cb2fe70e0579f022f5d65"
 }

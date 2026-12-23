@@ -17,12 +17,12 @@
       "value": [false, true]
     },
     {
-      "key": "proportionalFileAvailable",
+      "key": "newFile",
       "kind": "value",
-      "value": false
+      "value": [true, false]
     }
   ],
   "schema": 1,
   "screenshots": [],
-  "source_sha256": "e7a114fc9f99f197a3d74c467fbe9ef5092c70b54c505a6cdedb3fb78254fcbf"
+  "source_sha256": "a4ac93907fd9cc89f0a2f7561ef32e017db50cf621e6f7051d22094fa515b918"
 }

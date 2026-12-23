@@ -2,12 +2,27 @@
   "probe": "CoreText/LineMeasure/font_name_proportional",
   "records": [
     {
-      "key": "testFontAvailable",
+      "key": "Liberation Sans",
       "kind": "value",
-      "value": false
+      "value": "LiberationSans"
+    },
+    {
+      "key": "Liberation Sans Bold",
+      "kind": "value",
+      "value": "LiberationSans-Bold"
+    },
+    {
+      "key": "liberationsans",
+      "kind": "value",
+      "value": "LiberationSans"
+    },
+    {
+      "key": "LiberationSans-Bold",
+      "kind": "value",
+      "value": "LiberationSans-Bold"
     }
   ],
   "schema": 1,
   "screenshots": [],
-  "source_sha256": "07eb91f25374099acfeb6f446e6d5875de62b3d244499ae33f8222293e6a88b2"
+  "source_sha256": "c248d8f6ddfc3dc69d5665a7d2aab2fc9ab9d3bf495d15f2aa21b8bf2577c212"
 }

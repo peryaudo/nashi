@@ -2,12 +2,63 @@
   "probe": "CoreText/LineMeasure/suggest_line_heights_proportional",
   "records": [
     {
-      "key": "testFontAvailable",
+      "key": "1.fit",
       "kind": "value",
-      "value": false
+      "value": [0, 2]
+    },
+    {
+      "key": "1.size",
+      "kind": "text",
+      "value": {
+        "height": 18.0,
+        "lines": [],
+        "width": 19.570313
+      }
+    },
+    {
+      "key": "2.fit",
+      "kind": "value",
+      "value": [0, 5]
+    },
+    {
+      "key": "2.size",
+      "kind": "text",
+      "value": {
+        "height": 36.0,
+        "lines": [],
+        "width": 19.570313
+      }
+    },
+    {
+      "key": "3.fit",
+      "kind": "value",
+      "value": [0, 8]
+    },
+    {
+      "key": "3.size",
+      "kind": "text",
+      "value": {
+        "height": 54.0,
+        "lines": [],
+        "width": 19.570313
+      }
+    },
+    {
+      "key": "10.fit",
+      "kind": "value",
+      "value": [0, 29]
+    },
+    {
+      "key": "10.size",
+      "kind": "text",
+      "value": {
+        "height": 180.0,
+        "lines": [],
+        "width": 19.570313
+      }
     }
   ],
   "schema": 1,
   "screenshots": [],
-  "source_sha256": "8a7cd2b83a6894d6709dba66c733b69c7bedc5db5a22dc582c7a6dfae9756a58"
+  "source_sha256": "ca273f4bb800d5835c804c03b68fe7aec35a3209c074c4ee0f890412d00b7d71"
 }
