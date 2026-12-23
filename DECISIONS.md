@@ -1745,6 +1745,7 @@ expression is compiled in Foundation to reuse the overlay's locale-aware search.
 
 ## ADR-0310 — A bar item that is no button has a shape too
 
+- Purpose: every item of a navigation bar on the target has a shape behind it, so that its pictures look reasonably like iOS (ADR-0301).
 - Item `SwiftUI/BarItemShapes` asks that every item of a navigation bar has a shape in the light style. Apple's page of `sharedBackgroundVisibility(_:)` says that toolbar items in an iOS navigation bar are given a glass background (NavigationStack memo, "The shape behind a text button").
 - Decision: every shown item with content has the shape, whatever it holds. Two earlier checks asserted that an item that is no button has none: the `Text` item of `Tests/NashiBuildTests/SwiftUIFirstScreenLayout.swift` and the bare view and button beside a view of `UIKitNavigationTests`. Each is replaced, through the same entry point, by checks of the shape's exact frame and pixels, and each test keeps a case without a shape, of items that show nothing.
 - Rejected: shaping buttons only, which keeps the old checks and leaves the item's goal and the documented behavior unmet.
