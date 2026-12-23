@@ -23,8 +23,8 @@ public final class CGLayer: Hashable {
     public func hash(into hasher: inout Hasher) { hasher.combine(ObjectIdentifier(self)) }
 
     fileprivate var image: CGImage {
-        // What drawing a layer of an alpha-only context gives is not observed.
-        guard backing.storedAlphaInfo != .alphaOnly, let image = backing.bitmapImage() else { nashiUnimplemented("CGContext.draw(_:in:)") }
+        // The image of an alpha-only layer is a mask, which draws in the destination's fill color.
+        guard let image = backing.bitmapImage() else { nashiUnimplemented("CGContext.draw(_:in:)") }
         return image
     }
 }

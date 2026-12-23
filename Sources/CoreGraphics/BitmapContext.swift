@@ -91,6 +91,8 @@ public final class CGContext: Hashable {
     var painted = false
     // UIKit or a layer made the context and gave it its flip and scale.
     package var hasOwnedBaseSpace = false
+    // The context a CALayer displays into.
+    package var nashiDisplaysLayer = false
     // The context a view draws in reports no size (UIKit/DrawRect Q22).
     private var hidesSize = false
     // A layer's context draws as a bitmap context does and reports no bitmap (LayersAndConsumers U3).
@@ -194,8 +196,9 @@ public final class CGContext: Hashable {
 
     // The context of a layer made from this one, with one pixel for each point of its size.
     func layerContext(width: Int, height: Int) -> CGContext? {
-        // How a layer follows the scale of a context that UIKit or a layer made is not observed.
-        guard !hasOwnedBaseSpace, storedBitsPerComponent == 8,
+        // The pixels of a layer made in a view's or a CALayer's drawing are not determined (U3).
+        // Any other context, whatever its scale, gets one pixel for each point.
+        guard !hidesSize, !nashiDisplaysLayer, storedBitsPerComponent == 8,
               let space = storedColorSpace else {
             nashiUnimplemented("CGLayer.init(_:size:auxiliaryInfo:)")
         }

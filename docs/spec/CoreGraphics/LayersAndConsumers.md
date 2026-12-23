@@ -109,7 +109,10 @@ Layers:
   are zero, the color space and `data` are nil, and `makeImage()` is nil, for RGB, gray and
   alpha-only sources (`context_format_rgba`, `context_format_gray_alpha`, `context_pixel_rounding`,
   `scale_double`). Its CTM is the identity whatever the source's (`ctm_scaled_source`,
-  `ctm_rotated_translated_source`).
+  `ctm_rotated_translated_source`). So it is for the contexts of `UIGraphicsImageRenderer`,
+  `UIGraphicsBeginImageContextWithOptions` and a view's `draw(_:)` at scales 1 and 2. A renderer's
+  and an image context's layer has one pixel for each point whatever the scale, and is resampled when
+  drawn; a view's at scale 2 is sharp (`ctm_scaled_source`).
 - U5. It starts with default fill color, alpha, blend mode, line width, shadow and clip
   (`state_fill_inheritance`, `state_clip_shadow_stroke`).
 - U6. A new layer is transparent, for an RGB and for a gray source (`new_layer_contents`).
@@ -122,7 +125,9 @@ Layers:
 - U9. A negative side is standardized, not mirrored; a zero width draws nothing
   (`draw_in_degenerate_rect`).
 - U10. The destination's alpha, blend mode, clip, rotation and shadow apply to the layer as one
-  picture (`destination_alpha_blend`, `destination_clip_rotation`, `destination_shadow`).
+  picture (`destination_alpha_blend`, `destination_clip_rotation`, `destination_shadow`). A layer of an
+  alpha-only context paints its coverage in the destination's fill color
+  (`context_format_gray_alpha`).
 - U11. Offsets tile as images do; a layer drawn again shows its new content; drawing a layer into its
   own context copies the content it had (`tiling_offsets`, `redraw_after_change`,
   `draw_into_own_context`).
@@ -135,14 +140,14 @@ Consumers:
 - U14. Bytes arrive at `Finalize`, and are those of `CGImageDestinationCreateWithData`
   (`data_arrival`, `callbacks_arrival`).
 - U15. A file URL makes or empties the file at `init`; a missing directory gives nil; a web URL gives
-  a consumer (`url_file_lifecycle`, `url_unwritable`).
+  a consumer, and finalizing into it answers true (`url_file_lifecycle`, `url_unwritable`).
 - U16. A consumer is made without `putBytes` and with a nil `info` (`callbacks_without_writer_held`,
-  `callbacks_nil_info`).
+  `callbacks_nil_info`). Without `putBytes`, `Finalize` answers false
+  (`callbacks_without_writer_finalized`).
 - U17. The bytes are offered in one call. After a partial write the rest is offered; after 0 nothing
   more is, and `Finalize` answers false (`callbacks_large_image`, `callbacks_partial_writes`).
-  A `putBytes` that takes more than offered makes `Finalize` false, and the counts it was offered do
-  not add up to the length (`callbacks_overreported_writes`); the target offers the remainder once
-  more, as the `size_t` it wraps to.
+  After a `putBytes` that takes 7 more than offered, one more call offers -7, the remainder as the
+  `size_t` it wraps to, and `Finalize` answers false (`callbacks_overreported_writes`).
 - U18. The structure is copied (`callbacks_copied_at_creation`).
 - U19. `releaseConsumer` runs once, when the last holder of the consumer goes, a destination among
   them (`release_timing`).
@@ -157,33 +162,19 @@ Values and identity:
 - U22. `CGDataConsumerCallbacks()` has both members nil (`callbacks_empty_init`).
 - U23. The empty initializers give the documented defaults (`option_defaults`).
 - U24. `ID` is `CGToneMapping`; cases that differ only in options share an `id`, and each case has its
-  own (`tone_info_identifiers`). The target takes the tone mapping of the same name, which the probe
-  does not record.
+  own: the tone mapping of the same name, `none` for `none` (`tone_info_identifiers`).
 
 ## Not probed
 
 - Layer size: a NaN or infinite side, or one beyond `Int`, gives nil on the target.
 - `auxiliaryInfo` other than nil is ignored.
-- A layer made from a context that UIKit or a layer made, or from one of more than 8 bits per
-  component, traps: a layer of a context at scale 2, its `size`, pixels and CTM, would settle it.
-- Drawing a layer of an alpha-only context traps.
-- Writing to a consumer without `putBytes`, or of a URL that names no file, traps.
+- A layer made from a context of more than 8 bits per component traps.
+- A layer made while a view or a `CALayer` draws traps. At scale 2 a view's layer draws a sharp
+  edge, so it has the context's scale, but at scale 1 the half-covered pixel of its edge is 0.247
+  where a renderer's and an image context's are 0.498 (`ctm_scaled_source`), and no rule for that is
+  established. Edges at other fractions and on both axes, at scales 1 to 3, would settle it.
 - A file URL that names a FIFO or a socket gives nil on the target.
 - What a finalize that fails leaves in a consumer: the target writes nothing.
-
-## Asked after the first answers
-
-Probe names are under `CoreGraphics/LayersAndConsumers`; no answer is recorded here yet.
-
-- Layers of contexts made by `UIGraphicsImageRenderer`, `UIGraphicsBeginImageContextWithOptions`
-  and a view's `draw(_:)`, at scales 1 and 2: size, CTM, clip and the pixels at a fractional edge
-  (`ctm_scaled_source`).
-- A layer of an alpha-only context drawn with a fill color set (`context_format_gray_alpha`).
-- The count of every `putBytes` call after one that takes more than offered
-  (`callbacks_overreported_writes`).
-- The `rawValue` of each case's `id` (`tone_info_identifiers`).
-- `Finalize` for a web URL (`url_unwritable`) and without `putBytes`
-  (`callbacks_without_writer_finalized`, which never releases the consumer).
 
 ## Ended the process
 

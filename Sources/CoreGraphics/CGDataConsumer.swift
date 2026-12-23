@@ -34,16 +34,16 @@ public final class CGDataConsumer: Hashable {
         // U18: the structure is copied.
         let callbacks = cbks.pointee
         self.init(nashiSink: { bytes in
-            // Writing without a putBytes is not observed.
-            guard let putBytes = callbacks.putBytes else { nashiUnimplemented("CGDataConsumer.init(info:cbks:)") }
+            // U16: without a putBytes nothing can be written.
+            guard let putBytes = callbacks.putBytes else { return false }
             return Self.write(bytes) { putBytes(info, $0, $1) }
         }, release: { callbacks.releaseConsumer?(info) })
     }
 
     public convenience init?(url: CFURL) {
-        // Writing to a URL that names no file is not observed.
+        // U15: what is written to a URL that names no file goes nowhere and succeeds.
         guard url.isFileURL else {
-            self.init(nashiSink: { _ in nashiUnimplemented("CGDataConsumer.init(url:)") })
+            self.init(nashiSink: { _ in true })
             return
         }
         // U15: the file is made or emptied now. Without O_NONBLOCK a FIFO would block.
