@@ -210,6 +210,7 @@ Without a delivered touch: values and types
   `button(3)`; `button(0)` and `button(-1)` as independent dangerous probes. Further button numbers are recorded by the
   `button_mask_*` probes on the branch, which stay as they are. The range of supported numbers is not settled in this area
   (ADR-0261, amendments of 2026-12-20): write no further probe of button masks, of integer extremes or of non-finite points.
+  The one addition is `button_mask_range`, which the item `UIKit/ButtonMaskRange` names: the masks of 0 to 65 in one list.
 - Q2. Whether `recognizer.state = .failed` compiles with only `import UIKit`. A compile probe of the getter passes either way, so the
   setter needs a probe of its own; its diagnostic settles whether the public declaration keeps the setter.
 - Q3. A new `UITapGestureRecognizer()`, and one made with a target and an action: `state`, `view`, `isEnabled`, the three touch flags,
