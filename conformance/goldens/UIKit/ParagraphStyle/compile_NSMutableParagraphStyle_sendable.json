@@ -1,0 +1,13 @@
+{
+  "probe": "UIKit/ParagraphStyle/compile_NSMutableParagraphStyle_sendable",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "6cf283a6afa5f7477cfbf3458d403259ec1880b25bd3e71caa6998e3c45b7642"
+}
