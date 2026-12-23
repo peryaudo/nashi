@@ -375,6 +375,7 @@ open class UIFontDescriptor: NSObject, NSCopying, NSSecureCoding, @unchecked Sen
         }
     }
 
+    // True on the simulator: docs/spec/UIKit/UIFontDescriptor.md, P18.
     open class var supportsSecureCoding: Bool { true }
     open func encode(with coder: NSCoder) {
         nashiUnimplemented("UIFontDescriptor.encode(with:)")
