@@ -1,0 +1,48 @@
+{
+  "probe": "CoreText/LinePositions/pen_offset_overflowing_width",
+  "records": [
+    {
+      "key": "word.metrics",
+      "kind": "geometry",
+      "value": [17.597656, 2.402344, 0.0]
+    },
+    {
+      "key": "word.glyphs",
+      "kind": "value",
+      "value": 11
+    },
+    {
+      "key": "word.measure",
+      "kind": "text",
+      "value": {
+        "height": 20.0,
+        "lines": [
+          {
+            "height": 20.0,
+            "range": [0, 11],
+            "width": 110.0
+          }
+        ],
+        "width": 110.0
+      }
+    },
+    {
+      "key": "narrow",
+      "kind": "geometry",
+      "value": [0.0, -30.0, -60.0]
+    },
+    {
+      "key": "zero",
+      "kind": "geometry",
+      "value": [0.0, 0.0, 0.0]
+    },
+    {
+      "key": "negative",
+      "kind": "geometry",
+      "value": [0.0, 0.0, 0.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f2786194560f03751d166eef0157c5bc2c9661e3a6116160a5e03f98c4a46ba9"
+}

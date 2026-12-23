@@ -1,0 +1,43 @@
+{
+  "probe": "CoreText/LinePositions/offset_index_far_outside_range",
+  "records": [
+    {
+      "key": "word.metrics",
+      "kind": "geometry",
+      "value": [17.597656, 2.402344, 0.0]
+    },
+    {
+      "key": "word.glyphs",
+      "kind": "value",
+      "value": 5
+    },
+    {
+      "key": "word.measure",
+      "kind": "text",
+      "value": {
+        "height": 20.0,
+        "lines": [
+          {
+            "height": 20.0,
+            "range": [0, 5],
+            "width": 50.0
+          }
+        ],
+        "width": 50.0
+      }
+    },
+    {
+      "key": "word.at-100",
+      "kind": "geometry",
+      "value": [0.0, 0.0]
+    },
+    {
+      "key": "word.at100",
+      "kind": "geometry",
+      "value": [50.0, 50.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "11806cd7c40538e050dabc6529ecf4720285ee1fa490c5db6ae38fbc2637778e"
+}

@@ -1,0 +1,98 @@
+{
+  "probe": "CoreText/LinePositions/hit_two_part_ligature",
+  "records": [
+    {
+      "key": "kana.metrics",
+      "kind": "geometry",
+      "value": [17.597656, 2.402344, 0.0]
+    },
+    {
+      "key": "kana.glyphs",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "kana.measure",
+      "kind": "text",
+      "value": {
+        "height": 20.0,
+        "lines": [
+          {
+            "height": 20.0,
+            "range": [0, 3],
+            "width": 40.0
+          }
+        ],
+        "width": 40.0
+      }
+    },
+    {
+      "key": "kana.hits",
+      "kind": "value",
+      "value": [0, 0, 0, 0, 0, 2, 2, 2, 2, 2, 2, 2, 2, 3, 3, 3, 3]
+    },
+    {
+      "key": "ash.metrics",
+      "kind": "geometry",
+      "value": [17.597656, 2.402344, 0.0]
+    },
+    {
+      "key": "ash.glyphs",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "ash.measure",
+      "kind": "text",
+      "value": {
+        "height": 20.0,
+        "lines": [
+          {
+            "height": 20.0,
+            "range": [0, 3],
+            "width": 20.0
+          }
+        ],
+        "width": 20.0
+      }
+    },
+    {
+      "key": "ash.hits",
+      "kind": "value",
+      "value": [0, 0, 0, 0, 0, 2, 2, 2, 2, 2, 2, 2, 2, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3]
+    },
+    {
+      "key": "tones.metrics",
+      "kind": "geometry",
+      "value": [17.597656, 2.402344, 0.0]
+    },
+    {
+      "key": "tones.glyphs",
+      "kind": "value",
+      "value": 3
+    },
+    {
+      "key": "tones.measure",
+      "kind": "text",
+      "value": {
+        "height": 20.0,
+        "lines": [
+          {
+            "height": 20.0,
+            "range": [0, 4],
+            "width": 40.0
+          }
+        ],
+        "width": 40.0
+      }
+    },
+    {
+      "key": "tones.hits",
+      "kind": "value",
+      "value": [0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 2, 2, 2, 2, 2, 2, 2, 2, 3, 3, 3, 3, 3, 3, 3, 3, 4, 4, 4, 4, 4]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "bcb6dbda4f333884ccd2bcf12377c2a7da84c3bdf19c050d9d6b2d7e1b77e888"
+}

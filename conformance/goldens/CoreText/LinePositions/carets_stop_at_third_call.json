@@ -1,0 +1,57 @@
+{
+  "probe": "CoreText/LinePositions/carets_stop_at_third_call",
+  "records": [
+    {
+      "key": "word.metrics",
+      "kind": "geometry",
+      "value": [17.597656, 2.402344, 0.0]
+    },
+    {
+      "key": "word.glyphs",
+      "kind": "value",
+      "value": 4
+    },
+    {
+      "key": "word.measure",
+      "kind": "text",
+      "value": {
+        "height": 20.0,
+        "lines": [
+          {
+            "height": 20.0,
+            "range": [0, 4],
+            "width": 50.0
+          }
+        ],
+        "width": 50.0
+      }
+    },
+    {
+      "key": "word.count",
+      "kind": "value",
+      "value": 3
+    },
+    {
+      "key": "word.calls",
+      "kind": "value",
+      "value": [
+        [0, 1],
+        [0, 0],
+        [1, 1]
+      ]
+    },
+    {
+      "key": "word.stopOnEntry",
+      "kind": "value",
+      "value": [false, false, false]
+    },
+    {
+      "key": "word.offsets",
+      "kind": "geometry",
+      "value": [0.0, 10.0, 10.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b99126f507d85f950136ec72bafc9c5388630be9e66de05498abe4f0bc6c44b1"
+}

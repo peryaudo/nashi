@@ -1,0 +1,128 @@
+{
+  "probe": "CoreText/LinePositions/pen_offset_white_space_kinds",
+  "records": [
+    {
+      "key": "ideographic.metrics",
+      "kind": "geometry",
+      "value": [17.597656, 2.402344, 0.0]
+    },
+    {
+      "key": "ideographic.glyphs",
+      "kind": "value",
+      "value": 3
+    },
+    {
+      "key": "ideographic.measure",
+      "kind": "text",
+      "value": {
+        "height": 20.0,
+        "lines": [
+          {
+            "height": 20.0,
+            "range": [0, 3],
+            "width": 40.0
+          }
+        ],
+        "width": 40.0
+      }
+    },
+    {
+      "key": "ideographic.pen",
+      "kind": "geometry",
+      "value": [40.0, 80.0]
+    },
+    {
+      "key": "nobreak.metrics",
+      "kind": "geometry",
+      "value": [17.597656, 2.402344, 0.0]
+    },
+    {
+      "key": "nobreak.glyphs",
+      "kind": "value",
+      "value": 3
+    },
+    {
+      "key": "nobreak.measure",
+      "kind": "text",
+      "value": {
+        "height": 20.0,
+        "lines": [
+          {
+            "height": 20.0,
+            "range": [0, 3],
+            "width": 30.0
+          }
+        ],
+        "width": 30.0
+      }
+    },
+    {
+      "key": "nobreak.pen",
+      "kind": "geometry",
+      "value": [40.0, 80.0]
+    },
+    {
+      "key": "feed.metrics",
+      "kind": "geometry",
+      "value": [17.597656, 2.402344, 0.0]
+    },
+    {
+      "key": "feed.glyphs",
+      "kind": "value",
+      "value": 3
+    },
+    {
+      "key": "feed.measure",
+      "kind": "text",
+      "value": {
+        "height": 20.0,
+        "lines": [
+          {
+            "height": 20.0,
+            "range": [0, 3],
+            "width": 20.0
+          }
+        ],
+        "width": 20.0
+      }
+    },
+    {
+      "key": "feed.pen",
+      "kind": "geometry",
+      "value": [40.0, 80.0]
+    },
+    {
+      "key": "blank.metrics",
+      "kind": "geometry",
+      "value": [17.597656, 2.402344, 0.0]
+    },
+    {
+      "key": "blank.glyphs",
+      "kind": "value",
+      "value": 3
+    },
+    {
+      "key": "blank.measure",
+      "kind": "text",
+      "value": {
+        "height": 20.0,
+        "lines": [
+          {
+            "height": 20.0,
+            "range": [0, 3],
+            "width": 30.0
+          }
+        ],
+        "width": 30.0
+      }
+    },
+    {
+      "key": "blank.pen",
+      "kind": "geometry",
+      "value": [50.0, 100.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c7a55a3d0162db85cd271783dc705fbf629abc55b002a60f04e3c7f1b1166a7a"
+}

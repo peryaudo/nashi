@@ -1,0 +1,13 @@
+{
+  "probe": "CoreText/LinePositions/compile_CTLineBoundsOptions_useOpticalBounds",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "6cb82f936e63c9fb3c1c86f4d53676f1f7115726b334a05875088d084e654dab"
+}

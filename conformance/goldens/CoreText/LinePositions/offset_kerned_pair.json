@@ -1,0 +1,88 @@
+{
+  "probe": "CoreText/LinePositions/offset_kerned_pair",
+  "records": [
+    {
+      "key": "av.metrics",
+      "kind": "geometry",
+      "value": [14.484375, 3.390625, 0.523438]
+    },
+    {
+      "key": "av.glyphs",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "av.measure",
+      "kind": "text",
+      "value": {
+        "height": 18.398438,
+        "lines": [
+          {
+            "height": 18.398438,
+            "range": [0, 2],
+            "width": 20.15625
+          }
+        ],
+        "width": 20.15625
+      }
+    },
+    {
+      "key": "av.at0",
+      "kind": "geometry",
+      "value": [0.0, 0.0]
+    },
+    {
+      "key": "av.at1",
+      "kind": "geometry",
+      "value": [10.078125, 10.078125]
+    },
+    {
+      "key": "av.at2",
+      "kind": "geometry",
+      "value": [20.15625, 20.15625]
+    },
+    {
+      "key": "to.metrics",
+      "kind": "geometry",
+      "value": [14.484375, 3.390625, 0.523438]
+    },
+    {
+      "key": "to.glyphs",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "to.measure",
+      "kind": "text",
+      "value": {
+        "height": 18.398438,
+        "lines": [
+          {
+            "height": 18.398438,
+            "range": [0, 2],
+            "width": 16.898438
+          }
+        ],
+        "width": 16.898438
+      }
+    },
+    {
+      "key": "to.at0",
+      "kind": "geometry",
+      "value": [0.0, 0.0]
+    },
+    {
+      "key": "to.at1",
+      "kind": "geometry",
+      "value": [8.886719, 8.886719]
+    },
+    {
+      "key": "to.at2",
+      "kind": "geometry",
+      "value": [16.898438, 16.898438]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "dc959cd218ad489bf782c16a5df7afefaac6a33dece39f1225f5d915b3293a7e"
+}

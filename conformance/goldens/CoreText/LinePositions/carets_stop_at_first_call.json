@@ -1,0 +1,55 @@
+{
+  "probe": "CoreText/LinePositions/carets_stop_at_first_call",
+  "records": [
+    {
+      "key": "word.metrics",
+      "kind": "geometry",
+      "value": [17.597656, 2.402344, 0.0]
+    },
+    {
+      "key": "word.glyphs",
+      "kind": "value",
+      "value": 4
+    },
+    {
+      "key": "word.measure",
+      "kind": "text",
+      "value": {
+        "height": 20.0,
+        "lines": [
+          {
+            "height": 20.0,
+            "range": [0, 4],
+            "width": 50.0
+          }
+        ],
+        "width": 50.0
+      }
+    },
+    {
+      "key": "word.count",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "word.calls",
+      "kind": "value",
+      "value": [
+        [0, 1]
+      ]
+    },
+    {
+      "key": "word.stopOnEntry",
+      "kind": "value",
+      "value": [false]
+    },
+    {
+      "key": "word.offsets",
+      "kind": "geometry",
+      "value": [0.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "6ba55eb45f297235ea235139681446f9d684654e72f02280abf0082d22c89d55"
+}

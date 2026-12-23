@@ -1,0 +1,38 @@
+{
+  "probe": "CoreText/LinePositions/lighthouse_keeper_memo",
+  "records": [
+    {
+      "key": "mix.metrics",
+      "kind": "geometry",
+      "value": [15.837891, 2.162109, 0.0]
+    },
+    {
+      "key": "mix.glyphs",
+      "kind": "value",
+      "value": 6
+    },
+    {
+      "key": "mix.measure",
+      "kind": "text",
+      "value": {
+        "height": 18.0,
+        "lines": [
+          {
+            "height": 18.0,
+            "range": [0, 6],
+            "width": 81.0
+          }
+        ],
+        "width": 81.0
+      }
+    },
+    {
+      "key": "mix.pen",
+      "kind": "geometry",
+      "value": [0.0, 45.825, 137.475, 183.3]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1265cd292a73fa6c6810e5a20a6b5c534d58a50a34b5516d1f01b6e1246fb434"
+}

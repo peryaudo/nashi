@@ -1,0 +1,13 @@
+{
+  "probe": "CoreText/LinePositions/compile_type_CTLineBoundsOptions",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "0c719468738571dedcf160b49a804b855ec90a1f9fd1b38c0dae7d0157d6e5a1"
+}

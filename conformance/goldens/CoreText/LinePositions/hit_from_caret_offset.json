@@ -1,0 +1,38 @@
+{
+  "probe": "CoreText/LinePositions/hit_from_caret_offset",
+  "records": [
+    {
+      "key": "text.metrics",
+      "kind": "geometry",
+      "value": [17.597656, 2.402344, 0.0]
+    },
+    {
+      "key": "text.glyphs",
+      "kind": "value",
+      "value": 4
+    },
+    {
+      "key": "text.measure",
+      "kind": "text",
+      "value": {
+        "height": 20.0,
+        "lines": [
+          {
+            "height": 20.0,
+            "range": [0, 5],
+            "width": 60.0
+          }
+        ],
+        "width": 60.0
+      }
+    },
+    {
+      "key": "answers",
+      "kind": "value",
+      "value": [0, 1, 2, 4, 5]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f46dfaf1564638e0686bd6babe94ce039678a82c08e03b06b15fe1d9c7fa55b8"
+}

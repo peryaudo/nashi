@@ -1,0 +1,118 @@
+{
+  "probe": "CoreText/LinePositions/harbor_lantern_survey",
+  "records": [
+    {
+      "key": "word.metrics",
+      "kind": "geometry",
+      "value": [21.726563, 5.085938, 0.785156]
+    },
+    {
+      "key": "word.glyphs",
+      "kind": "value",
+      "value": 6
+    },
+    {
+      "key": "word.measure",
+      "kind": "text",
+      "value": {
+        "height": 27.597656,
+        "lines": [
+          {
+            "height": 27.597656,
+            "range": [0, 6],
+            "width": 72.023438
+          }
+        ],
+        "width": 72.023438
+      }
+    },
+    {
+      "key": "word.at0",
+      "kind": "geometry",
+      "value": [0.0, 0.0]
+    },
+    {
+      "key": "word.at1",
+      "kind": "geometry",
+      "value": [18.667969, 18.667969]
+    },
+    {
+      "key": "word.at2",
+      "kind": "geometry",
+      "value": [32.015625, 32.015625]
+    },
+    {
+      "key": "word.at3",
+      "kind": "geometry",
+      "value": [45.363281, 45.363281]
+    },
+    {
+      "key": "word.at4",
+      "kind": "geometry",
+      "value": [53.355469, 53.355469]
+    },
+    {
+      "key": "word.at5",
+      "kind": "geometry",
+      "value": [60.023438, 60.023438]
+    },
+    {
+      "key": "word.at6",
+      "kind": "geometry",
+      "value": [72.023438, 72.023438]
+    },
+    {
+      "key": "kana.metrics",
+      "kind": "geometry",
+      "value": [12.318359, 1.681641, 0.0]
+    },
+    {
+      "key": "kana.glyphs",
+      "kind": "value",
+      "value": 4
+    },
+    {
+      "key": "kana.measure",
+      "kind": "text",
+      "value": {
+        "height": 14.0,
+        "lines": [
+          {
+            "height": 14.0,
+            "range": [0, 4],
+            "width": 56.0
+          }
+        ],
+        "width": 56.0
+      }
+    },
+    {
+      "key": "kana.at0",
+      "kind": "geometry",
+      "value": [0.0, 0.0]
+    },
+    {
+      "key": "kana.at1",
+      "kind": "geometry",
+      "value": [14.0, 14.0]
+    },
+    {
+      "key": "kana.at2",
+      "kind": "geometry",
+      "value": [28.0, 28.0]
+    },
+    {
+      "key": "kana.at3",
+      "kind": "geometry",
+      "value": [42.0, 42.0]
+    },
+    {
+      "key": "kana.at4",
+      "kind": "geometry",
+      "value": [56.0, 56.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "057c7c2abb6f031210be1893e81f2ae4e17643abb6585427a25285d1cdf9b728"
+}

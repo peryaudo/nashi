@@ -1,0 +1,68 @@
+{
+  "probe": "CoreText/LinePositions/brass_compass_notes",
+  "records": [
+    {
+      "key": "tones.metrics",
+      "kind": "geometry",
+      "value": [28.15625, 3.84375, 0.0]
+    },
+    {
+      "key": "tones.glyphs",
+      "kind": "value",
+      "value": 3
+    },
+    {
+      "key": "tones.measure",
+      "kind": "text",
+      "value": {
+        "height": 32.0,
+        "lines": [
+          {
+            "height": 32.0,
+            "range": [0, 4],
+            "width": 64.0
+          }
+        ],
+        "width": 64.0
+      }
+    },
+    {
+      "key": "tones.hits",
+      "kind": "value",
+      "value": [0, 0, 0, 1, 1, 1, 1, 2, 2, 2, 2, 3, 3, 3, 3, 4, 4]
+    },
+    {
+      "key": "voiced.metrics",
+      "kind": "geometry",
+      "value": [28.15625, 3.84375, 0.0]
+    },
+    {
+      "key": "voiced.glyphs",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "voiced.measure",
+      "kind": "text",
+      "value": {
+        "height": 32.0,
+        "lines": [
+          {
+            "height": 32.0,
+            "range": [0, 4],
+            "width": 64.0
+          }
+        ],
+        "width": 64.0
+      }
+    },
+    {
+      "key": "voiced.hits",
+      "kind": "value",
+      "value": [0, 0, 0, 0, 0, 2, 2, 2, 2, 2, 2, 2, 2, 4, 4, 4, 4]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "517712cc207421b2ee1c29f0f5813c49c3542d571d6526c0b7652960fd424e5a"
+}

@@ -1,0 +1,68 @@
+{
+  "probe": "CoreText/LinePositions/hit_japanese_middles",
+  "records": [
+    {
+      "key": "kanji.metrics",
+      "kind": "geometry",
+      "value": [17.597656, 2.402344, 0.0]
+    },
+    {
+      "key": "kanji.glyphs",
+      "kind": "value",
+      "value": 3
+    },
+    {
+      "key": "kanji.measure",
+      "kind": "text",
+      "value": {
+        "height": 20.0,
+        "lines": [
+          {
+            "height": 20.0,
+            "range": [0, 3],
+            "width": 60.0
+          }
+        ],
+        "width": 60.0
+      }
+    },
+    {
+      "key": "kanji.hits",
+      "kind": "value",
+      "value": [0, 0, 1, 1, 1, 1, 2, 2, 3, 3, 3]
+    },
+    {
+      "key": "mixed.metrics",
+      "kind": "geometry",
+      "value": [17.597656, 2.402344, 0.0]
+    },
+    {
+      "key": "mixed.glyphs",
+      "kind": "value",
+      "value": 3
+    },
+    {
+      "key": "mixed.measure",
+      "kind": "text",
+      "value": {
+        "height": 20.0,
+        "lines": [
+          {
+            "height": 20.0,
+            "range": [0, 3],
+            "width": 40.0
+          }
+        ],
+        "width": 40.0
+      }
+    },
+    {
+      "key": "mixed.hits",
+      "kind": "value",
+      "value": [0, 1, 1, 2, 2, 3, 3]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "4230aff0e8262c824d513f37cd4aec523feeca170bdeea3061d45152bba08fe2"
+}

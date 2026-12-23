@@ -1,0 +1,73 @@
+{
+  "probe": "CoreText/LinePositions/pen_offset_fraction",
+  "records": [
+    {
+      "key": "word.metrics",
+      "kind": "geometry",
+      "value": [17.597656, 2.402344, 0.0]
+    },
+    {
+      "key": "word.glyphs",
+      "kind": "value",
+      "value": 5
+    },
+    {
+      "key": "word.measure",
+      "kind": "text",
+      "value": {
+        "height": 20.0,
+        "lines": [
+          {
+            "height": 20.0,
+            "range": [0, 5],
+            "width": 50.0
+          }
+        ],
+        "width": 50.0
+      }
+    },
+    {
+      "key": "odd",
+      "kind": "geometry",
+      "value": [15.3, 25.5, 35.7, 51.0]
+    },
+    {
+      "key": "decimal",
+      "kind": "geometry",
+      "value": [25.35, 50.7]
+    },
+    {
+      "key": "small.metrics",
+      "kind": "geometry",
+      "value": [11.438477, 1.561523, 0.0]
+    },
+    {
+      "key": "small.glyphs",
+      "kind": "value",
+      "value": 3
+    },
+    {
+      "key": "small.measure",
+      "kind": "text",
+      "value": {
+        "height": 13.0,
+        "lines": [
+          {
+            "height": 13.0,
+            "range": [0, 3],
+            "width": 19.5
+          }
+        ],
+        "width": 19.5
+      }
+    },
+    {
+      "key": "small.pen",
+      "kind": "geometry",
+      "value": [9.15, 15.25, 30.5]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "40f55b71bada5809b73fa0ff2771647564e4b237efbda2fe0b6f795f1a1802f6"
+}

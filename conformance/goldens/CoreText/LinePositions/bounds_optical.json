@@ -1,0 +1,113 @@
+{
+  "probe": "CoreText/LinePositions/bounds_optical",
+  "records": [
+    {
+      "key": "latin.metrics",
+      "kind": "geometry",
+      "value": [17.597656, 2.402344, 0.0]
+    },
+    {
+      "key": "latin.glyphs",
+      "kind": "value",
+      "value": 5
+    },
+    {
+      "key": "latin.measure",
+      "kind": "text",
+      "value": {
+        "height": 20.0,
+        "lines": [
+          {
+            "height": 20.0,
+            "range": [0, 5],
+            "width": 50.0
+          }
+        ],
+        "width": 50.0
+      }
+    },
+    {
+      "key": "latin.none",
+      "kind": "geometry",
+      "value": [0.0, -2.402344, 50.0, 20.0]
+    },
+    {
+      "key": "latin.optical",
+      "kind": "geometry",
+      "value": [0.0, -2.402344, 50.0, 20.0]
+    },
+    {
+      "key": "japanese.metrics",
+      "kind": "geometry",
+      "value": [17.597656, 2.402344, 0.0]
+    },
+    {
+      "key": "japanese.glyphs",
+      "kind": "value",
+      "value": 4
+    },
+    {
+      "key": "japanese.measure",
+      "kind": "text",
+      "value": {
+        "height": 20.0,
+        "lines": [
+          {
+            "height": 20.0,
+            "range": [0, 4],
+            "width": 80.0
+          }
+        ],
+        "width": 80.0
+      }
+    },
+    {
+      "key": "japanese.none",
+      "kind": "geometry",
+      "value": [0.0, -2.402344, 80.0, 20.0]
+    },
+    {
+      "key": "japanese.optical",
+      "kind": "geometry",
+      "value": [0.0, -2.402344, 80.0, 20.0]
+    },
+    {
+      "key": "sans.metrics",
+      "kind": "geometry",
+      "value": [14.484375, 3.390625, 0.523438]
+    },
+    {
+      "key": "sans.glyphs",
+      "kind": "value",
+      "value": 10
+    },
+    {
+      "key": "sans.measure",
+      "kind": "text",
+      "value": {
+        "height": 18.398438,
+        "lines": [
+          {
+            "height": 18.398438,
+            "range": [0, 10],
+            "width": 83.609375
+          }
+        ],
+        "width": 83.609375
+      }
+    },
+    {
+      "key": "sans.none",
+      "kind": "geometry",
+      "value": [0.0, -3.914063, 83.609375, 18.398438]
+    },
+    {
+      "key": "sans.optical",
+      "kind": "geometry",
+      "value": [0.0, -3.914063, 83.609375, 18.398438]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "42601759fbc1804c4e5f4abecb5b6136d23e47794dcd6bf09a0dbf43c9685965"
+}

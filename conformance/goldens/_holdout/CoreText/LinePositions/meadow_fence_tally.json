@@ -1,0 +1,38 @@
+{
+  "probe": "CoreText/LinePositions/meadow_fence_tally",
+  "records": [
+    {
+      "key": "mix.metrics",
+      "kind": "geometry",
+      "value": [26.396484, 3.603516, 0.0]
+    },
+    {
+      "key": "mix.glyphs",
+      "kind": "value",
+      "value": 5
+    },
+    {
+      "key": "mix.measure",
+      "kind": "text",
+      "value": {
+        "height": 30.0,
+        "lines": [
+          {
+            "height": 30.0,
+            "range": [0, 5],
+            "width": 120.0
+          }
+        ],
+        "width": 120.0
+      }
+    },
+    {
+      "key": "mix.hits",
+      "kind": "value",
+      "value": [0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 2, 2, 2, 2, 2, 2, 2, 3, 3, 3, 3, 4, 4, 4, 4, 4]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "4d4f62f740f0f9e79288b14f39f25f134ed567a97631639304e6d6a3081dd88a"
+}

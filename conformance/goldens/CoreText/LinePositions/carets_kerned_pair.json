@@ -1,0 +1,108 @@
+{
+  "probe": "CoreText/LinePositions/carets_kerned_pair",
+  "records": [
+    {
+      "key": "av.metrics",
+      "kind": "geometry",
+      "value": [14.484375, 3.390625, 0.523438]
+    },
+    {
+      "key": "av.glyphs",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "av.measure",
+      "kind": "text",
+      "value": {
+        "height": 18.398438,
+        "lines": [
+          {
+            "height": 18.398438,
+            "range": [0, 2],
+            "width": 20.15625
+          }
+        ],
+        "width": 20.15625
+      }
+    },
+    {
+      "key": "av.count",
+      "kind": "value",
+      "value": 4
+    },
+    {
+      "key": "av.calls",
+      "kind": "value",
+      "value": [
+        [0, 1],
+        [0, 0],
+        [1, 1],
+        [1, 0]
+      ]
+    },
+    {
+      "key": "av.stopOnEntry",
+      "kind": "value",
+      "value": [false, false, false, false]
+    },
+    {
+      "key": "av.offsets",
+      "kind": "geometry",
+      "value": [0.0, 10.078125, 10.078125, 20.15625]
+    },
+    {
+      "key": "to.metrics",
+      "kind": "geometry",
+      "value": [14.484375, 3.390625, 0.523438]
+    },
+    {
+      "key": "to.glyphs",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "to.measure",
+      "kind": "text",
+      "value": {
+        "height": 18.398438,
+        "lines": [
+          {
+            "height": 18.398438,
+            "range": [0, 2],
+            "width": 16.898438
+          }
+        ],
+        "width": 16.898438
+      }
+    },
+    {
+      "key": "to.count",
+      "kind": "value",
+      "value": 4
+    },
+    {
+      "key": "to.calls",
+      "kind": "value",
+      "value": [
+        [0, 1],
+        [0, 0],
+        [1, 1],
+        [1, 0]
+      ]
+    },
+    {
+      "key": "to.stopOnEntry",
+      "kind": "value",
+      "value": [false, false, false, false]
+    },
+    {
+      "key": "to.offsets",
+      "kind": "geometry",
+      "value": [0.0, 8.886719, 8.886719, 16.898438]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c45c9a49734dbdf2e68fa893e6990a520097480058e1c90f6b7ddda5894a1a35"
+}

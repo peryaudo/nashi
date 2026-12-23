@@ -1,0 +1,148 @@
+{
+  "probe": "CoreText/LinePositions/bounds_hanging_punctuation_japanese",
+  "records": [
+    {
+      "key": "comma.metrics",
+      "kind": "geometry",
+      "value": [17.597656, 2.402344, 0.0]
+    },
+    {
+      "key": "comma.glyphs",
+      "kind": "value",
+      "value": 4
+    },
+    {
+      "key": "comma.measure",
+      "kind": "text",
+      "value": {
+        "height": 20.0,
+        "lines": [
+          {
+            "height": 20.0,
+            "range": [0, 4],
+            "width": 80.0
+          }
+        ],
+        "width": 80.0
+      }
+    },
+    {
+      "key": "comma.none",
+      "kind": "geometry",
+      "value": [0.0, -2.402344, 80.0, 20.0]
+    },
+    {
+      "key": "comma.hanging",
+      "kind": "geometry",
+      "value": [0.0, -2.402344, 80.0, 20.0]
+    },
+    {
+      "key": "stop.metrics",
+      "kind": "geometry",
+      "value": [17.597656, 2.402344, 0.0]
+    },
+    {
+      "key": "stop.glyphs",
+      "kind": "value",
+      "value": 4
+    },
+    {
+      "key": "stop.measure",
+      "kind": "text",
+      "value": {
+        "height": 20.0,
+        "lines": [
+          {
+            "height": 20.0,
+            "range": [0, 4],
+            "width": 80.0
+          }
+        ],
+        "width": 80.0
+      }
+    },
+    {
+      "key": "stop.none",
+      "kind": "geometry",
+      "value": [0.0, -2.402344, 80.0, 20.0]
+    },
+    {
+      "key": "stop.hanging",
+      "kind": "geometry",
+      "value": [0.0, -2.402344, 80.0, 20.0]
+    },
+    {
+      "key": "corner.metrics",
+      "kind": "geometry",
+      "value": [17.597656, 2.402344, 0.0]
+    },
+    {
+      "key": "corner.glyphs",
+      "kind": "value",
+      "value": 4
+    },
+    {
+      "key": "corner.measure",
+      "kind": "text",
+      "value": {
+        "height": 20.0,
+        "lines": [
+          {
+            "height": 20.0,
+            "range": [0, 4],
+            "width": 80.0
+          }
+        ],
+        "width": 80.0
+      }
+    },
+    {
+      "key": "corner.none",
+      "kind": "geometry",
+      "value": [0.0, -2.402344, 80.0, 20.0]
+    },
+    {
+      "key": "corner.hanging",
+      "kind": "geometry",
+      "value": [0.0, -2.402344, 80.0, 20.0]
+    },
+    {
+      "key": "paren.metrics",
+      "kind": "geometry",
+      "value": [17.597656, 2.402344, 0.0]
+    },
+    {
+      "key": "paren.glyphs",
+      "kind": "value",
+      "value": 4
+    },
+    {
+      "key": "paren.measure",
+      "kind": "text",
+      "value": {
+        "height": 20.0,
+        "lines": [
+          {
+            "height": 20.0,
+            "range": [0, 4],
+            "width": 80.0
+          }
+        ],
+        "width": 80.0
+      }
+    },
+    {
+      "key": "paren.none",
+      "kind": "geometry",
+      "value": [0.0, -2.402344, 80.0, 20.0]
+    },
+    {
+      "key": "paren.hanging",
+      "kind": "geometry",
+      "value": [0.0, -2.402344, 80.0, 20.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e63a3fb17bc3963a87651950501d8c4a34c28b852e8ca3cc5b15b5e7d3f630bc"
+}

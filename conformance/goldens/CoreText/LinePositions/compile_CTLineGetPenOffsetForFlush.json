@@ -1,0 +1,13 @@
+{
+  "probe": "CoreText/LinePositions/compile_CTLineGetPenOffsetForFlush",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ed4f3a0ad33ff797fd6055d384838f0a91cf8ef2cbce9f166f69abd50de2fadf"
+}

@@ -1,0 +1,113 @@
+{
+  "probe": "CoreText/LinePositions/bounds_glyph_path_blank_ink",
+  "records": [
+    {
+      "key": "blank.metrics",
+      "kind": "geometry",
+      "value": [17.597656, 2.402344, 0.0]
+    },
+    {
+      "key": "blank.glyphs",
+      "kind": "value",
+      "value": 3
+    },
+    {
+      "key": "blank.measure",
+      "kind": "text",
+      "value": {
+        "height": 20.0,
+        "lines": [
+          {
+            "height": 20.0,
+            "range": [0, 3],
+            "width": 30.0
+          }
+        ],
+        "width": 30.0
+      }
+    },
+    {
+      "key": "blank.none",
+      "kind": "geometry",
+      "value": [0.0, -2.402344, 30.0, 20.0]
+    },
+    {
+      "key": "blank.path",
+      "kind": "geometry",
+      "value": [20.0, 0.0, 0.0, 0.0]
+    },
+    {
+      "key": "tail.metrics",
+      "kind": "geometry",
+      "value": [17.597656, 2.402344, 0.0]
+    },
+    {
+      "key": "tail.glyphs",
+      "kind": "value",
+      "value": 3
+    },
+    {
+      "key": "tail.measure",
+      "kind": "text",
+      "value": {
+        "height": 20.0,
+        "lines": [
+          {
+            "height": 20.0,
+            "range": [0, 3],
+            "width": 30.0
+          }
+        ],
+        "width": 30.0
+      }
+    },
+    {
+      "key": "tail.none",
+      "kind": "geometry",
+      "value": [0.0, -2.402344, 30.0, 20.0]
+    },
+    {
+      "key": "tail.path",
+      "kind": "geometry",
+      "value": [0.878906, -0.839844, 8.134766, 12.421875]
+    },
+    {
+      "key": "head.metrics",
+      "kind": "geometry",
+      "value": [17.597656, 2.402344, 0.0]
+    },
+    {
+      "key": "head.glyphs",
+      "kind": "value",
+      "value": 3
+    },
+    {
+      "key": "head.measure",
+      "kind": "text",
+      "value": {
+        "height": 20.0,
+        "lines": [
+          {
+            "height": 20.0,
+            "range": [0, 3],
+            "width": 30.0
+          }
+        ],
+        "width": 30.0
+      }
+    },
+    {
+      "key": "head.none",
+      "kind": "geometry",
+      "value": [0.0, -2.402344, 30.0, 20.0]
+    },
+    {
+      "key": "head.path",
+      "kind": "geometry",
+      "value": [20.878906, -0.839844, 8.134766, 12.421875]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "259a778cd4c159c7b6265ff735e9c6223f7d681a329ba421f4f1c328c538255f"
+}

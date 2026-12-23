@@ -1,0 +1,38 @@
+{
+  "probe": "CoreText/LinePositions/offset_nil_secondary_pointer",
+  "records": [
+    {
+      "key": "word.metrics",
+      "kind": "geometry",
+      "value": [17.597656, 2.402344, 0.0]
+    },
+    {
+      "key": "word.glyphs",
+      "kind": "value",
+      "value": 4
+    },
+    {
+      "key": "word.measure",
+      "kind": "text",
+      "value": {
+        "height": 20.0,
+        "lines": [
+          {
+            "height": 20.0,
+            "range": [0, 4],
+            "width": 60.0
+          }
+        ],
+        "width": 60.0
+      }
+    },
+    {
+      "key": "primary",
+      "kind": "geometry",
+      "value": [0.0, 20.0, 40.0, 50.0, 60.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "148401a201de65a278ee428ede174c2bc2414fc4f35ee95a718cd5af53abeb6a"
+}

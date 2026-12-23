@@ -1,0 +1,60 @@
+{
+  "probe": "CoreText/LinePositions/river_ferry_timetable",
+  "records": [
+    {
+      "key": "mix.metrics",
+      "kind": "geometry",
+      "value": [21.117188, 2.882813, 0.0]
+    },
+    {
+      "key": "mix.glyphs",
+      "kind": "value",
+      "value": 3
+    },
+    {
+      "key": "mix.measure",
+      "kind": "text",
+      "value": {
+        "height": 24.0,
+        "lines": [
+          {
+            "height": 24.0,
+            "range": [0, 5],
+            "width": 60.0
+          }
+        ],
+        "width": 60.0
+      }
+    },
+    {
+      "key": "mix.count",
+      "kind": "value",
+      "value": 6
+    },
+    {
+      "key": "mix.calls",
+      "kind": "value",
+      "value": [
+        [0, 1],
+        [0, 0],
+        [1, 1],
+        [2, 0],
+        [3, 1],
+        [4, 0]
+      ]
+    },
+    {
+      "key": "mix.stopOnEntry",
+      "kind": "value",
+      "value": [false, false, false, false, false, false]
+    },
+    {
+      "key": "mix.offsets",
+      "kind": "geometry",
+      "value": [0.0, 24.0, 24.0, 48.0, 48.0, 60.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "00dac9334f9181f886c6b27657150f999a7424734e08ec0cf583c3c84582a49d"
+}

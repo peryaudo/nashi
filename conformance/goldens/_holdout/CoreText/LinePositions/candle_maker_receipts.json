@@ -1,0 +1,114 @@
+{
+  "probe": "CoreText/LinePositions/candle_maker_receipts",
+  "records": [
+    {
+      "key": "kern.metrics",
+      "kind": "geometry",
+      "value": [25.347656, 5.933594, 0.916016]
+    },
+    {
+      "key": "kern.glyphs",
+      "kind": "value",
+      "value": 5
+    },
+    {
+      "key": "kern.measure",
+      "kind": "text",
+      "value": {
+        "height": 32.197266,
+        "lines": [
+          {
+            "height": 32.197266,
+            "range": [0, 5],
+            "width": 70.574219
+          }
+        ],
+        "width": 70.574219
+      }
+    },
+    {
+      "key": "kern.count",
+      "kind": "value",
+      "value": 10
+    },
+    {
+      "key": "kern.calls",
+      "kind": "value",
+      "value": [
+        [0, 1],
+        [0, 0],
+        [1, 1],
+        [1, 0],
+        [2, 1],
+        [2, 0],
+        [3, 1],
+        [3, 0],
+        [4, 1],
+        [4, 0]
+      ]
+    },
+    {
+      "key": "kern.stopOnEntry",
+      "kind": "value",
+      "value": [false, false, false, false, false, false, false, false, false, false]
+    },
+    {
+      "key": "kern.offsets",
+      "kind": "geometry",
+      "value": [0.0, 14.533203, 14.533203, 30.344727, 30.344727, 37.871094, 37.871094, 55.774414, 55.774414, 70.574219]
+    },
+    {
+      "key": "lig.metrics",
+      "kind": "geometry",
+      "value": [21.117188, 2.882813, 0.0]
+    },
+    {
+      "key": "lig.glyphs",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "lig.measure",
+      "kind": "text",
+      "value": {
+        "height": 24.0,
+        "lines": [
+          {
+            "height": 24.0,
+            "range": [0, 4],
+            "width": 36.0
+          }
+        ],
+        "width": 36.0
+      }
+    },
+    {
+      "key": "lig.count",
+      "kind": "value",
+      "value": 4
+    },
+    {
+      "key": "lig.calls",
+      "kind": "value",
+      "value": [
+        [0, 1],
+        [1, 0],
+        [2, 1],
+        [3, 0]
+      ]
+    },
+    {
+      "key": "lig.stopOnEntry",
+      "kind": "value",
+      "value": [false, false, false, false]
+    },
+    {
+      "key": "lig.offsets",
+      "kind": "geometry",
+      "value": [0.0, 24.0, 24.0, 36.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a75bb2788143feeb4affc9f7c5221c0e4b8ab7f6cb75fe93c828d9b9c338728c"
+}

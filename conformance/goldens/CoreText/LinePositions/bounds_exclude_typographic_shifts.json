@@ -1,0 +1,113 @@
+{
+  "probe": "CoreText/LinePositions/bounds_exclude_typographic_shifts",
+  "records": [
+    {
+      "key": "accent.metrics",
+      "kind": "geometry",
+      "value": [17.597656, 2.402344, 0.0]
+    },
+    {
+      "key": "accent.glyphs",
+      "kind": "value",
+      "value": 3
+    },
+    {
+      "key": "accent.measure",
+      "kind": "text",
+      "value": {
+        "height": 20.0,
+        "lines": [
+          {
+            "height": 20.0,
+            "range": [0, 4],
+            "width": 30.0
+          }
+        ],
+        "width": 30.0
+      }
+    },
+    {
+      "key": "accent.none",
+      "kind": "geometry",
+      "value": [0.0, -2.402344, 30.0, 20.0]
+    },
+    {
+      "key": "accent.excluded",
+      "kind": "geometry",
+      "value": [0.0, -2.402344, 30.0, 20.0]
+    },
+    {
+      "key": "japanese.metrics",
+      "kind": "geometry",
+      "value": [17.597656, 2.402344, 0.0]
+    },
+    {
+      "key": "japanese.glyphs",
+      "kind": "value",
+      "value": 3
+    },
+    {
+      "key": "japanese.measure",
+      "kind": "text",
+      "value": {
+        "height": 20.0,
+        "lines": [
+          {
+            "height": 20.0,
+            "range": [0, 3],
+            "width": 60.0
+          }
+        ],
+        "width": 60.0
+      }
+    },
+    {
+      "key": "japanese.none",
+      "kind": "geometry",
+      "value": [0.0, -2.402344, 60.0, 20.0]
+    },
+    {
+      "key": "japanese.excluded",
+      "kind": "geometry",
+      "value": [0.0, -2.402344, 60.0, 20.0]
+    },
+    {
+      "key": "kerned.metrics",
+      "kind": "geometry",
+      "value": [14.484375, 3.390625, 0.523438]
+    },
+    {
+      "key": "kerned.glyphs",
+      "kind": "value",
+      "value": 4
+    },
+    {
+      "key": "kerned.measure",
+      "kind": "text",
+      "value": {
+        "height": 18.398438,
+        "lines": [
+          {
+            "height": 18.398438,
+            "range": [0, 4],
+            "width": 37.054688
+          }
+        ],
+        "width": 37.054688
+      }
+    },
+    {
+      "key": "kerned.none",
+      "kind": "geometry",
+      "value": [0.0, -3.914063, 37.054688, 18.398438]
+    },
+    {
+      "key": "kerned.excluded",
+      "kind": "geometry",
+      "value": [0.0, -3.914063, 37.054688, 18.398438]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a3ba9462961864f6a59bbc8fdcf2a3b315624d49864c904965f11a73b07176c6"
+}

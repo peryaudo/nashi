@@ -1,0 +1,13 @@
+{
+  "probe": "CoreText/LinePositions/compile_CTLineBoundsOptions_useGlyphPathBounds",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f2e3b4c4b6d1026ceb3335607f6849754eca4255b459472ca0238522d68669e5"
+}

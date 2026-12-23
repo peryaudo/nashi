@@ -1,0 +1,113 @@
+{
+  "probe": "CoreText/LinePositions/violin_case_inventory",
+  "records": [
+    {
+      "key": "kern.metrics",
+      "kind": "geometry",
+      "value": [27.158203, 6.357422, 0.981445]
+    },
+    {
+      "key": "kern.glyphs",
+      "kind": "value",
+      "value": 4
+    },
+    {
+      "key": "kern.measure",
+      "kind": "text",
+      "value": {
+        "height": 34.49707,
+        "lines": [
+          {
+            "height": 34.49707,
+            "range": [0, 4],
+            "width": 77.827148
+          }
+        ],
+        "width": 77.827148
+      }
+    },
+    {
+      "key": "kern.at0",
+      "kind": "geometry",
+      "value": [0.0, 0.0]
+    },
+    {
+      "key": "kern.at1",
+      "kind": "geometry",
+      "value": [27.758789, 27.758789]
+    },
+    {
+      "key": "kern.at2",
+      "kind": "geometry",
+      "value": [43.886719, 43.886719]
+    },
+    {
+      "key": "kern.at3",
+      "kind": "geometry",
+      "value": [62.519531, 62.519531]
+    },
+    {
+      "key": "kern.at4",
+      "kind": "geometry",
+      "value": [77.827148, 77.827148]
+    },
+    {
+      "key": "blank.metrics",
+      "kind": "geometry",
+      "value": [13.198242, 1.801758, 0.0]
+    },
+    {
+      "key": "blank.glyphs",
+      "kind": "value",
+      "value": 5
+    },
+    {
+      "key": "blank.measure",
+      "kind": "text",
+      "value": {
+        "height": 15.0,
+        "lines": [
+          {
+            "height": 15.0,
+            "range": [0, 5],
+            "width": 60.0
+          }
+        ],
+        "width": 60.0
+      }
+    },
+    {
+      "key": "blank.at0",
+      "kind": "geometry",
+      "value": [0.0, 0.0]
+    },
+    {
+      "key": "blank.at1",
+      "kind": "geometry",
+      "value": [15.0, 15.0]
+    },
+    {
+      "key": "blank.at2",
+      "kind": "geometry",
+      "value": [30.0, 30.0]
+    },
+    {
+      "key": "blank.at3",
+      "kind": "geometry",
+      "value": [37.5, 37.5]
+    },
+    {
+      "key": "blank.at4",
+      "kind": "geometry",
+      "value": [52.5, 52.5]
+    },
+    {
+      "key": "blank.at5",
+      "kind": "geometry",
+      "value": [60.0, 60.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "80a352f3bbd8804759a770c741afd2e56bff85454b8e80d907ccf0c240053268"
+}

@@ -1,0 +1,48 @@
+{
+  "probe": "CoreText/LinePositions/option_unused_raw_bit",
+  "records": [
+    {
+      "key": "word.metrics",
+      "kind": "geometry",
+      "value": [14.484375, 3.390625, 0.523438]
+    },
+    {
+      "key": "word.glyphs",
+      "kind": "value",
+      "value": 5
+    },
+    {
+      "key": "word.measure",
+      "kind": "text",
+      "value": {
+        "height": 18.398438,
+        "lines": [
+          {
+            "height": 18.398438,
+            "range": [0, 5],
+            "width": 36.460938
+          }
+        ],
+        "width": 36.460938
+      }
+    },
+    {
+      "key": "raw",
+      "kind": "value",
+      "value": 1048576
+    },
+    {
+      "key": "extra",
+      "kind": "geometry",
+      "value": [0.0, -3.914063, 36.460938, 18.398438]
+    },
+    {
+      "key": "extraWithLeading",
+      "kind": "geometry",
+      "value": [0.0, -3.390625, 36.460938, 17.875]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "057a676a248e0d1ab49368e447a07bc18d81edaf30a8ab6c97d9708ea278910d"
+}

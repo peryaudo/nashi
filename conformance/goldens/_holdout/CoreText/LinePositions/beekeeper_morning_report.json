@@ -1,0 +1,88 @@
+{
+  "probe": "CoreText/LinePositions/beekeeper_morning_report",
+  "records": [
+    {
+      "key": "mix.metrics",
+      "kind": "geometry",
+      "value": [24.636719, 3.363281, 0.0]
+    },
+    {
+      "key": "mix.glyphs",
+      "kind": "value",
+      "value": 3
+    },
+    {
+      "key": "mix.measure",
+      "kind": "text",
+      "value": {
+        "height": 28.0,
+        "lines": [
+          {
+            "height": 28.0,
+            "range": [0, 3],
+            "width": 56.0
+          }
+        ],
+        "width": 56.0
+      }
+    },
+    {
+      "key": "mix.optical",
+      "kind": "geometry",
+      "value": [0.0, -3.363281, 56.0, 28.0]
+    },
+    {
+      "key": "mix.shifts",
+      "kind": "geometry",
+      "value": [0.0, -3.363281, 56.0, 28.0]
+    },
+    {
+      "key": "mix.extents",
+      "kind": "geometry",
+      "value": [-5.222672, -10.413401, 64.3587, 39.452504]
+    },
+    {
+      "key": "sans.metrics",
+      "kind": "geometry",
+      "value": [27.158203, 6.357422, 0.981445]
+    },
+    {
+      "key": "sans.glyphs",
+      "kind": "value",
+      "value": 3
+    },
+    {
+      "key": "sans.measure",
+      "kind": "text",
+      "value": {
+        "height": 34.49707,
+        "lines": [
+          {
+            "height": 34.49707,
+            "range": [0, 3],
+            "width": 54.990234
+          }
+        ],
+        "width": 54.990234
+      }
+    },
+    {
+      "key": "sans.optical",
+      "kind": "geometry",
+      "value": [0.0, -7.338867, 54.990234, 34.49707]
+    },
+    {
+      "key": "sans.shifts",
+      "kind": "geometry",
+      "value": [0.0, -7.338867, 54.990234, 34.49707]
+    },
+    {
+      "key": "sans.extents",
+      "kind": "geometry",
+      "value": [-5.59572, -13.911122, 63.945984, 45.786165]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1e857e70537cba1bdf9da5d42dcf309f0d8d162e8799be9345f02ecb97922a44"
+}

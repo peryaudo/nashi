@@ -1,0 +1,38 @@
+{
+  "probe": "CoreText/LinePositions/quilt_square_registry",
+  "records": [
+    {
+      "key": "sans.metrics",
+      "kind": "geometry",
+      "value": [27.158203, 6.357422, 0.981445]
+    },
+    {
+      "key": "sans.glyphs",
+      "kind": "value",
+      "value": 7
+    },
+    {
+      "key": "sans.measure",
+      "kind": "text",
+      "value": {
+        "height": 34.49707,
+        "lines": [
+          {
+            "height": 34.49707,
+            "range": [0, 7],
+            "width": 101.132813
+          }
+        ],
+        "width": 101.132813
+      }
+    },
+    {
+      "key": "sans.hits",
+      "kind": "value",
+      "value": [0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 2, 2, 2, 2, 2, 2, 2, 2, 3, 3, 3, 3, 3, 3, 3, 4, 4, 4, 4, 4, 4, 5, 5, 5, 6, 6, 7, 7, 7, 7, 7, 7, 7, 7]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "23676f0e29979230baab5b231249f874cf889fba9a24d1671715d450fb156fa0"
+}

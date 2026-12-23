@@ -1,0 +1,38 @@
+{
+  "probe": "CoreText/LinePositions/pen_offset_factors",
+  "records": [
+    {
+      "key": "word.metrics",
+      "kind": "geometry",
+      "value": [17.597656, 2.402344, 0.0]
+    },
+    {
+      "key": "word.glyphs",
+      "kind": "value",
+      "value": 5
+    },
+    {
+      "key": "word.measure",
+      "kind": "text",
+      "value": {
+        "height": 20.0,
+        "lines": [
+          {
+            "height": 20.0,
+            "range": [0, 5],
+            "width": 50.0
+          }
+        ],
+        "width": 50.0
+      }
+    },
+    {
+      "key": "word.pen",
+      "kind": "geometry",
+      "value": [0.0, 0.0, 45.0, 75.0, 150.0, 150.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "46e001ac2c6dc201f1aa554d1d3f937842c77d5dad514bdaeeaddbb6c54a190c"
+}

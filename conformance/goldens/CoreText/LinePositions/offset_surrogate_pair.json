@@ -1,0 +1,58 @@
+{
+  "probe": "CoreText/LinePositions/offset_surrogate_pair",
+  "records": [
+    {
+      "key": "pair.metrics",
+      "kind": "geometry",
+      "value": [17.597656, 2.402344, 0.0]
+    },
+    {
+      "key": "pair.glyphs",
+      "kind": "value",
+      "value": 3
+    },
+    {
+      "key": "pair.measure",
+      "kind": "text",
+      "value": {
+        "height": 20.0,
+        "lines": [
+          {
+            "height": 20.0,
+            "range": [0, 4],
+            "width": 40.0
+          }
+        ],
+        "width": 40.0
+      }
+    },
+    {
+      "key": "pair.at0",
+      "kind": "geometry",
+      "value": [0.0, 0.0]
+    },
+    {
+      "key": "pair.at1",
+      "kind": "geometry",
+      "value": [10.0, 10.0]
+    },
+    {
+      "key": "pair.at2",
+      "kind": "geometry",
+      "value": [30.0, 30.0]
+    },
+    {
+      "key": "pair.at3",
+      "kind": "geometry",
+      "value": [30.0, 30.0]
+    },
+    {
+      "key": "pair.at4",
+      "kind": "geometry",
+      "value": [40.0, 40.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "930d7c1e15f5f37b7ad8b727007752671385dce3ef59243669f7463b4896415d"
+}

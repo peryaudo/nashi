@@ -1,0 +1,43 @@
+{
+  "probe": "CoreText/LinePositions/offset_index_next_to_range",
+  "records": [
+    {
+      "key": "word.metrics",
+      "kind": "geometry",
+      "value": [17.597656, 2.402344, 0.0]
+    },
+    {
+      "key": "word.glyphs",
+      "kind": "value",
+      "value": 5
+    },
+    {
+      "key": "word.measure",
+      "kind": "text",
+      "value": {
+        "height": 20.0,
+        "lines": [
+          {
+            "height": 20.0,
+            "range": [0, 5],
+            "width": 50.0
+          }
+        ],
+        "width": 50.0
+      }
+    },
+    {
+      "key": "word.at-1",
+      "kind": "geometry",
+      "value": [0.0, 0.0]
+    },
+    {
+      "key": "word.at6",
+      "kind": "geometry",
+      "value": [50.0, 50.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8b1a0b1816301c0c10a6f04ad58cdd85214f8225c34ff7648d438b4d67d7abf8"
+}

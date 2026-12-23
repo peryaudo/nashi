@@ -1,0 +1,63 @@
+{
+  "probe": "CoreText/LinePositions/kettle_whistle_diary",
+  "records": [
+    {
+      "key": "third.metrics",
+      "kind": "geometry",
+      "value": [14.078125, 1.921875, 0.0]
+    },
+    {
+      "key": "third.glyphs",
+      "kind": "value",
+      "value": 4
+    },
+    {
+      "key": "third.measure",
+      "kind": "text",
+      "value": {
+        "height": 16.0,
+        "lines": [
+          {
+            "height": 16.0,
+            "range": [5, 4],
+            "width": 32.0
+          }
+        ],
+        "width": 32.0
+      }
+    },
+    {
+      "key": "third.at2",
+      "kind": "geometry",
+      "value": [0.0, 0.0]
+    },
+    {
+      "key": "third.at5",
+      "kind": "geometry",
+      "value": [0.0, 0.0]
+    },
+    {
+      "key": "third.at6",
+      "kind": "geometry",
+      "value": [8.0, 8.0]
+    },
+    {
+      "key": "third.at7",
+      "kind": "geometry",
+      "value": [16.0, 16.0]
+    },
+    {
+      "key": "third.at8",
+      "kind": "geometry",
+      "value": [24.0, 24.0]
+    },
+    {
+      "key": "third.at9",
+      "kind": "geometry",
+      "value": [32.0, 32.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ec71526a268c048f4d098c541a00323cf62c45841e8f83f96c04480a4d3b13c4"
+}

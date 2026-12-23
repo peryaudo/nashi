@@ -1,0 +1,56 @@
+{
+  "probe": "CoreText/LinePositions/carets_empty_line",
+  "records": [
+    {
+      "key": "empty.metrics",
+      "kind": "geometry",
+      "value": [0.0, 0.0, 0.0]
+    },
+    {
+      "key": "empty.glyphs",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "empty.measure",
+      "kind": "text",
+      "value": {
+        "height": 0.0,
+        "lines": [
+          {
+            "height": 0.0,
+            "range": [0, 0],
+            "width": 0.0
+          }
+        ],
+        "width": 0.0
+      }
+    },
+    {
+      "key": "empty.count",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "empty.calls",
+      "kind": "value",
+      "value": [
+        [0, 1],
+        [-1, 0]
+      ]
+    },
+    {
+      "key": "empty.stopOnEntry",
+      "kind": "value",
+      "value": [false, false]
+    },
+    {
+      "key": "empty.offsets",
+      "kind": "geometry",
+      "value": [0.0, 0.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "0357465d7e776fd81eb68229dd7a3f6459c012ef7253a28fce57b4eab49eb9bc"
+}

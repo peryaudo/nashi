@@ -1,0 +1,13 @@
+{
+  "probe": "CoreText/LinePositions/compile_CTLineGetStringIndexForPosition",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ba9bff4a099dadd574a05d406c8f14af2a60dafb6e6856009c91a1d21fb19ceb"
+}

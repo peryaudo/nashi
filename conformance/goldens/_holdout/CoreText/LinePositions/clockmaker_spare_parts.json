@@ -1,0 +1,78 @@
+{
+  "probe": "CoreText/LinePositions/clockmaker_spare_parts",
+  "records": [
+    {
+      "key": "blank.metrics",
+      "kind": "geometry",
+      "value": [21.117188, 2.882813, 0.0]
+    },
+    {
+      "key": "blank.glyphs",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "blank.measure",
+      "kind": "text",
+      "value": {
+        "height": 24.0,
+        "lines": [
+          {
+            "height": 24.0,
+            "range": [0, 2],
+            "width": 24.0
+          }
+        ],
+        "width": 24.0
+      }
+    },
+    {
+      "key": "blank.none",
+      "kind": "geometry",
+      "value": [0.0, -2.882813, 24.0, 24.0]
+    },
+    {
+      "key": "blank.path",
+      "kind": "geometry",
+      "value": [24.0, 0.0, 0.0, 0.0]
+    },
+    {
+      "key": "sans.metrics",
+      "kind": "geometry",
+      "value": [27.158203, 6.357422, 0.981445]
+    },
+    {
+      "key": "sans.glyphs",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "sans.measure",
+      "kind": "text",
+      "value": {
+        "height": 34.49707,
+        "lines": [
+          {
+            "height": 34.49707,
+            "range": [0, 2],
+            "width": 16.669922
+          }
+        ],
+        "width": 16.669922
+      }
+    },
+    {
+      "key": "sans.none",
+      "kind": "geometry",
+      "value": [0.0, -7.338867, 16.669922, 34.49707]
+    },
+    {
+      "key": "sans.path",
+      "kind": "geometry",
+      "value": [8.334961, 0.0, 0.0, 0.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e8fa353f3b4deec987f97ad914eaeec2709d66e020bb17c48eb48f3d8e2a0d5d"
+}

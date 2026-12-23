@@ -1,0 +1,108 @@
+{
+  "probe": "CoreText/LinePositions/offset_trailing_spaces",
+  "records": [
+    {
+      "key": "latin.metrics",
+      "kind": "geometry",
+      "value": [17.597656, 2.402344, 0.0]
+    },
+    {
+      "key": "latin.glyphs",
+      "kind": "value",
+      "value": 4
+    },
+    {
+      "key": "latin.measure",
+      "kind": "text",
+      "value": {
+        "height": 20.0,
+        "lines": [
+          {
+            "height": 20.0,
+            "range": [0, 4],
+            "width": 40.0
+          }
+        ],
+        "width": 40.0
+      }
+    },
+    {
+      "key": "latin.at0",
+      "kind": "geometry",
+      "value": [0.0, 0.0]
+    },
+    {
+      "key": "latin.at1",
+      "kind": "geometry",
+      "value": [10.0, 10.0]
+    },
+    {
+      "key": "latin.at2",
+      "kind": "geometry",
+      "value": [20.0, 20.0]
+    },
+    {
+      "key": "latin.at3",
+      "kind": "geometry",
+      "value": [30.0, 30.0]
+    },
+    {
+      "key": "latin.at4",
+      "kind": "geometry",
+      "value": [40.0, 40.0]
+    },
+    {
+      "key": "ideographic.metrics",
+      "kind": "geometry",
+      "value": [17.597656, 2.402344, 0.0]
+    },
+    {
+      "key": "ideographic.glyphs",
+      "kind": "value",
+      "value": 4
+    },
+    {
+      "key": "ideographic.measure",
+      "kind": "text",
+      "value": {
+        "height": 20.0,
+        "lines": [
+          {
+            "height": 20.0,
+            "range": [0, 4],
+            "width": 80.0
+          }
+        ],
+        "width": 80.0
+      }
+    },
+    {
+      "key": "ideographic.at0",
+      "kind": "geometry",
+      "value": [0.0, 0.0]
+    },
+    {
+      "key": "ideographic.at1",
+      "kind": "geometry",
+      "value": [20.0, 20.0]
+    },
+    {
+      "key": "ideographic.at2",
+      "kind": "geometry",
+      "value": [40.0, 40.0]
+    },
+    {
+      "key": "ideographic.at3",
+      "kind": "geometry",
+      "value": [60.0, 60.0]
+    },
+    {
+      "key": "ideographic.at4",
+      "kind": "geometry",
+      "value": [80.0, 80.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1fa1a4737fab4fae5624a71a6e4a57a316e57f168a1af647109a13ffa9dcddb1"
+}

@@ -1,0 +1,68 @@
+{
+  "probe": "CoreText/LinePositions/pen_offset_trailing_spaces",
+  "records": [
+    {
+      "key": "spaces.metrics",
+      "kind": "geometry",
+      "value": [17.597656, 2.402344, 0.0]
+    },
+    {
+      "key": "spaces.glyphs",
+      "kind": "value",
+      "value": 4
+    },
+    {
+      "key": "spaces.measure",
+      "kind": "text",
+      "value": {
+        "height": 20.0,
+        "lines": [
+          {
+            "height": 20.0,
+            "range": [0, 4],
+            "width": 40.0
+          }
+        ],
+        "width": 40.0
+      }
+    },
+    {
+      "key": "spaces.pen",
+      "kind": "geometry",
+      "value": [0.0, 40.0, 80.0]
+    },
+    {
+      "key": "plain.metrics",
+      "kind": "geometry",
+      "value": [17.597656, 2.402344, 0.0]
+    },
+    {
+      "key": "plain.glyphs",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "plain.measure",
+      "kind": "text",
+      "value": {
+        "height": 20.0,
+        "lines": [
+          {
+            "height": 20.0,
+            "range": [0, 2],
+            "width": 20.0
+          }
+        ],
+        "width": 20.0
+      }
+    },
+    {
+      "key": "plain.pen",
+      "kind": "geometry",
+      "value": [0.0, 40.0, 80.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "dd41be1dc6d4de4a8dfbe53d15f95838e54a969d0bd0a2a359a434bf5dcc4eec"
+}

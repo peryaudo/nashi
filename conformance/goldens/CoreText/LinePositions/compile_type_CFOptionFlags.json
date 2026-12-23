@@ -1,0 +1,13 @@
+{
+  "probe": "CoreText/LinePositions/compile_type_CFOptionFlags",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d662546202557d57af2c71d757e9085334aa930ba0ed307932a4ba5bdd60a033"
+}

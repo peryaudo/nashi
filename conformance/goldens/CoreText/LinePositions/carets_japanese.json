@@ -1,0 +1,58 @@
+{
+  "probe": "CoreText/LinePositions/carets_japanese",
+  "records": [
+    {
+      "key": "kanji.metrics",
+      "kind": "geometry",
+      "value": [17.597656, 2.402344, 0.0]
+    },
+    {
+      "key": "kanji.glyphs",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "kanji.measure",
+      "kind": "text",
+      "value": {
+        "height": 20.0,
+        "lines": [
+          {
+            "height": 20.0,
+            "range": [0, 2],
+            "width": 40.0
+          }
+        ],
+        "width": 40.0
+      }
+    },
+    {
+      "key": "kanji.count",
+      "kind": "value",
+      "value": 4
+    },
+    {
+      "key": "kanji.calls",
+      "kind": "value",
+      "value": [
+        [0, 1],
+        [0, 0],
+        [1, 1],
+        [1, 0]
+      ]
+    },
+    {
+      "key": "kanji.stopOnEntry",
+      "kind": "value",
+      "value": [false, false, false, false]
+    },
+    {
+      "key": "kanji.offsets",
+      "kind": "geometry",
+      "value": [0.0, 20.0, 20.0, 40.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "6310382d386dc2c6d59ee66d42fcbc12ddcb6ef9c7847a9abc90441faef40d44"
+}

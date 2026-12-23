@@ -1,0 +1,88 @@
+{
+  "probe": "CoreText/LinePositions/pottery_kiln_logbook",
+  "records": [
+    {
+      "key": "mix.metrics",
+      "kind": "geometry",
+      "value": [29.916016, 4.083984, 0.0]
+    },
+    {
+      "key": "mix.glyphs",
+      "kind": "value",
+      "value": 5
+    },
+    {
+      "key": "mix.measure",
+      "kind": "text",
+      "value": {
+        "height": 34.0,
+        "lines": [
+          {
+            "height": 34.0,
+            "range": [0, 5],
+            "width": 119.0
+          }
+        ],
+        "width": 119.0
+      }
+    },
+    {
+      "key": "mix.none",
+      "kind": "geometry",
+      "value": [0.0, -4.083984, 119.0, 34.0]
+    },
+    {
+      "key": "mix.path",
+      "kind": "geometry",
+      "value": [1.045898, -4.050781, 116.426758, 33.120117]
+    },
+    {
+      "key": "mix.excluded",
+      "kind": "geometry",
+      "value": [0.0, -4.083984, 119.0, 34.0]
+    },
+    {
+      "key": "sans.metrics",
+      "kind": "geometry",
+      "value": [27.158203, 6.357422, 0.981445]
+    },
+    {
+      "key": "sans.glyphs",
+      "kind": "value",
+      "value": 3
+    },
+    {
+      "key": "sans.measure",
+      "kind": "text",
+      "value": {
+        "height": 34.49707,
+        "lines": [
+          {
+            "height": 34.49707,
+            "range": [0, 3],
+            "width": 40.019531
+          }
+        ],
+        "width": 40.019531
+      }
+    },
+    {
+      "key": "sans.none",
+      "kind": "geometry",
+      "value": [0.0, -7.338867, 40.019531, 34.49707]
+    },
+    {
+      "key": "sans.path",
+      "kind": "geometry",
+      "value": [0.46875, -6.225586, 39.594727, 27.93457]
+    },
+    {
+      "key": "sans.excluded",
+      "kind": "geometry",
+      "value": [0.0, -6.357422, 40.019531, 33.515625]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "159173c7e30194846104135dd08e89a273f0d8319c107bdc9eff8ea1d7e0fb9b"
+}

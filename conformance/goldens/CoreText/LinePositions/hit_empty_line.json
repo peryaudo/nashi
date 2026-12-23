@@ -1,0 +1,38 @@
+{
+  "probe": "CoreText/LinePositions/hit_empty_line",
+  "records": [
+    {
+      "key": "empty.metrics",
+      "kind": "geometry",
+      "value": [0.0, 0.0, 0.0]
+    },
+    {
+      "key": "empty.glyphs",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "empty.measure",
+      "kind": "text",
+      "value": {
+        "height": 0.0,
+        "lines": [
+          {
+            "height": 0.0,
+            "range": [0, 0],
+            "width": 0.0
+          }
+        ],
+        "width": 0.0
+      }
+    },
+    {
+      "key": "empty.hits",
+      "kind": "value",
+      "value": [-1, -1, -1]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "04288698a1ddbc94d4bb48695950561798a5518860ec2fa08b548d53f4bfbf86"
+}

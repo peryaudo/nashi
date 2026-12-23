@@ -1,0 +1,162 @@
+{
+  "probe": "CoreText/LinePositions/carets_two_part_ligature",
+  "records": [
+    {
+      "key": "kana.metrics",
+      "kind": "geometry",
+      "value": [17.597656, 2.402344, 0.0]
+    },
+    {
+      "key": "kana.glyphs",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "kana.measure",
+      "kind": "text",
+      "value": {
+        "height": 20.0,
+        "lines": [
+          {
+            "height": 20.0,
+            "range": [0, 3],
+            "width": 40.0
+          }
+        ],
+        "width": 40.0
+      }
+    },
+    {
+      "key": "kana.count",
+      "kind": "value",
+      "value": 4
+    },
+    {
+      "key": "kana.calls",
+      "kind": "value",
+      "value": [
+        [0, 1],
+        [1, 0],
+        [2, 1],
+        [2, 0]
+      ]
+    },
+    {
+      "key": "kana.stopOnEntry",
+      "kind": "value",
+      "value": [false, false, false, false]
+    },
+    {
+      "key": "kana.offsets",
+      "kind": "geometry",
+      "value": [0.0, 20.0, 20.0, 40.0]
+    },
+    {
+      "key": "ash.metrics",
+      "kind": "geometry",
+      "value": [17.597656, 2.402344, 0.0]
+    },
+    {
+      "key": "ash.glyphs",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "ash.measure",
+      "kind": "text",
+      "value": {
+        "height": 20.0,
+        "lines": [
+          {
+            "height": 20.0,
+            "range": [0, 3],
+            "width": 20.0
+          }
+        ],
+        "width": 20.0
+      }
+    },
+    {
+      "key": "ash.count",
+      "kind": "value",
+      "value": 4
+    },
+    {
+      "key": "ash.calls",
+      "kind": "value",
+      "value": [
+        [0, 1],
+        [1, 0],
+        [2, 1],
+        [2, 0]
+      ]
+    },
+    {
+      "key": "ash.stopOnEntry",
+      "kind": "value",
+      "value": [false, false, false, false]
+    },
+    {
+      "key": "ash.offsets",
+      "kind": "geometry",
+      "value": [0.0, 10.0, 10.0, 20.0]
+    },
+    {
+      "key": "tones.metrics",
+      "kind": "geometry",
+      "value": [17.597656, 2.402344, 0.0]
+    },
+    {
+      "key": "tones.glyphs",
+      "kind": "value",
+      "value": 3
+    },
+    {
+      "key": "tones.measure",
+      "kind": "text",
+      "value": {
+        "height": 20.0,
+        "lines": [
+          {
+            "height": 20.0,
+            "range": [0, 4],
+            "width": 40.0
+          }
+        ],
+        "width": 40.0
+      }
+    },
+    {
+      "key": "tones.count",
+      "kind": "value",
+      "value": 8
+    },
+    {
+      "key": "tones.calls",
+      "kind": "value",
+      "value": [
+        [0, 1],
+        [0, 0],
+        [1, 1],
+        [1, 0],
+        [2, 1],
+        [2, 0],
+        [3, 1],
+        [3, 0]
+      ]
+    },
+    {
+      "key": "tones.stopOnEntry",
+      "kind": "value",
+      "value": [false, false, false, false, false, false, false, false]
+    },
+    {
+      "key": "tones.offsets",
+      "kind": "geometry",
+      "value": [0.0, 10.0, 10.0, 20.0, 20.0, 30.0, 30.0, 40.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1375099590bf65d83f134002e0b4f89ae9537d0445114103cf16159fd7447736"
+}

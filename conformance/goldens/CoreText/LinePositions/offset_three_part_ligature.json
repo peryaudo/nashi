@@ -1,0 +1,63 @@
+{
+  "probe": "CoreText/LinePositions/offset_three_part_ligature",
+  "records": [
+    {
+      "key": "tones.metrics",
+      "kind": "geometry",
+      "value": [14.484375, 3.390625, 0.523438]
+    },
+    {
+      "key": "tones.glyphs",
+      "kind": "value",
+      "value": 3
+    },
+    {
+      "key": "tones.measure",
+      "kind": "text",
+      "value": {
+        "height": 18.398438,
+        "lines": [
+          {
+            "height": 18.398438,
+            "range": [0, 5],
+            "width": 26.476563
+          }
+        ],
+        "width": 26.476563
+      }
+    },
+    {
+      "key": "tones.at0",
+      "kind": "geometry",
+      "value": [0.0, 0.0]
+    },
+    {
+      "key": "tones.at1",
+      "kind": "geometry",
+      "value": [8.898438, 8.898438]
+    },
+    {
+      "key": "tones.at2",
+      "kind": "geometry",
+      "value": [11.791667, 11.791667]
+    },
+    {
+      "key": "tones.at3",
+      "kind": "geometry",
+      "value": [14.684896, 14.684896]
+    },
+    {
+      "key": "tones.at4",
+      "kind": "geometry",
+      "value": [17.578125, 17.578125]
+    },
+    {
+      "key": "tones.at5",
+      "kind": "geometry",
+      "value": [26.476563, 26.476563]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "92704ef8f4f559d44414d49135d1df005db3d0bebe805ffab66dce380d9cc72c"
+}

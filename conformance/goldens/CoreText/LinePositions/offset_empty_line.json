@@ -1,0 +1,43 @@
+{
+  "probe": "CoreText/LinePositions/offset_empty_line",
+  "records": [
+    {
+      "key": "empty.metrics",
+      "kind": "geometry",
+      "value": [0.0, 0.0, 0.0]
+    },
+    {
+      "key": "empty.glyphs",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "empty.measure",
+      "kind": "text",
+      "value": {
+        "height": 0.0,
+        "lines": [
+          {
+            "height": 0.0,
+            "range": [0, 0],
+            "width": 0.0
+          }
+        ],
+        "width": 0.0
+      }
+    },
+    {
+      "key": "empty.at0",
+      "kind": "geometry",
+      "value": [0.0, 0.0]
+    },
+    {
+      "key": "empty.at1",
+      "kind": "geometry",
+      "value": [0.0, 0.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "394f63c1ea27e2cb8dbe307a8c72bd13b127a426a13be9b8e4afd4ff0cea4c8e"
+}

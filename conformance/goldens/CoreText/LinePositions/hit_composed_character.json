@@ -1,0 +1,98 @@
+{
+  "probe": "CoreText/LinePositions/hit_composed_character",
+  "records": [
+    {
+      "key": "accent.metrics",
+      "kind": "geometry",
+      "value": [17.597656, 2.402344, 0.0]
+    },
+    {
+      "key": "accent.glyphs",
+      "kind": "value",
+      "value": 3
+    },
+    {
+      "key": "accent.measure",
+      "kind": "text",
+      "value": {
+        "height": 20.0,
+        "lines": [
+          {
+            "height": 20.0,
+            "range": [0, 4],
+            "width": 30.0
+          }
+        ],
+        "width": 30.0
+      }
+    },
+    {
+      "key": "accent.hits",
+      "kind": "value",
+      "value": [0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 3, 3, 3, 3, 3, 3, 3, 3, 4, 4, 4, 4, 4]
+    },
+    {
+      "key": "voiced.metrics",
+      "kind": "geometry",
+      "value": [17.597656, 2.402344, 0.0]
+    },
+    {
+      "key": "voiced.glyphs",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "voiced.measure",
+      "kind": "text",
+      "value": {
+        "height": 20.0,
+        "lines": [
+          {
+            "height": 20.0,
+            "range": [0, 3],
+            "width": 40.0
+          }
+        ],
+        "width": 40.0
+      }
+    },
+    {
+      "key": "voiced.hits",
+      "kind": "value",
+      "value": [0, 0, 0, 0, 0, 2, 2, 2, 2, 2, 2, 2, 2, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3]
+    },
+    {
+      "key": "selector.metrics",
+      "kind": "geometry",
+      "value": [17.597656, 2.402344, 0.0]
+    },
+    {
+      "key": "selector.glyphs",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "selector.measure",
+      "kind": "text",
+      "value": {
+        "height": 20.0,
+        "lines": [
+          {
+            "height": 20.0,
+            "range": [0, 4],
+            "width": 40.0
+          }
+        ],
+        "width": 40.0
+      }
+    },
+    {
+      "key": "selector.hits",
+      "kind": "value",
+      "value": [0, 0, 0, 0, 0, 3, 3, 3, 3, 3, 3, 3, 3, 4, 4, 4, 4]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a218709190fbeb640fd23fa21902a398e49340db5a34769ff73cd774f0df46c2"
+}

@@ -1,0 +1,113 @@
+{
+  "probe": "CoreText/LinePositions/offset_latin",
+  "records": [
+    {
+      "key": "word.metrics",
+      "kind": "geometry",
+      "value": [17.597656, 2.402344, 0.0]
+    },
+    {
+      "key": "word.glyphs",
+      "kind": "value",
+      "value": 5
+    },
+    {
+      "key": "word.measure",
+      "kind": "text",
+      "value": {
+        "height": 20.0,
+        "lines": [
+          {
+            "height": 20.0,
+            "range": [0, 5],
+            "width": 50.0
+          }
+        ],
+        "width": 50.0
+      }
+    },
+    {
+      "key": "word.at0",
+      "kind": "geometry",
+      "value": [0.0, 0.0]
+    },
+    {
+      "key": "word.at1",
+      "kind": "geometry",
+      "value": [10.0, 10.0]
+    },
+    {
+      "key": "word.at2",
+      "kind": "geometry",
+      "value": [20.0, 20.0]
+    },
+    {
+      "key": "word.at3",
+      "kind": "geometry",
+      "value": [30.0, 30.0]
+    },
+    {
+      "key": "word.at4",
+      "kind": "geometry",
+      "value": [40.0, 40.0]
+    },
+    {
+      "key": "word.at5",
+      "kind": "geometry",
+      "value": [50.0, 50.0]
+    },
+    {
+      "key": "narrow.metrics",
+      "kind": "geometry",
+      "value": [14.484375, 3.390625, 0.523438]
+    },
+    {
+      "key": "narrow.glyphs",
+      "kind": "value",
+      "value": 4
+    },
+    {
+      "key": "narrow.measure",
+      "kind": "text",
+      "value": {
+        "height": 18.398438,
+        "lines": [
+          {
+            "height": 18.398438,
+            "range": [0, 4],
+            "width": 26.65625
+          }
+        ],
+        "width": 26.65625
+      }
+    },
+    {
+      "key": "narrow.at0",
+      "kind": "geometry",
+      "value": [0.0, 0.0]
+    },
+    {
+      "key": "narrow.at1",
+      "kind": "geometry",
+      "value": [3.554688, 3.554688]
+    },
+    {
+      "key": "narrow.at2",
+      "kind": "geometry",
+      "value": [18.65625, 18.65625]
+    },
+    {
+      "key": "narrow.at3",
+      "kind": "geometry",
+      "value": [22.210938, 22.210938]
+    },
+    {
+      "key": "narrow.at4",
+      "kind": "geometry",
+      "value": [26.65625, 26.65625]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "4ca1849a155a216d09316e0cc65fa18c164078e9a30581cb80b605e715f9adc8"
+}

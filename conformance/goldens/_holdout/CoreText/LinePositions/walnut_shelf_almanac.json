@@ -1,0 +1,58 @@
+{
+  "probe": "CoreText/LinePositions/walnut_shelf_almanac",
+  "records": [
+    {
+      "key": "word.metrics",
+      "kind": "geometry",
+      "value": [15.837891, 2.162109, 0.0]
+    },
+    {
+      "key": "word.glyphs",
+      "kind": "value",
+      "value": 4
+    },
+    {
+      "key": "word.measure",
+      "kind": "text",
+      "value": {
+        "height": 18.0,
+        "lines": [
+          {
+            "height": 18.0,
+            "range": [0, 4],
+            "width": 72.0
+          }
+        ],
+        "width": 72.0
+      }
+    },
+    {
+      "key": "word.count",
+      "kind": "value",
+      "value": 4
+    },
+    {
+      "key": "word.calls",
+      "kind": "value",
+      "value": [
+        [0, 1],
+        [0, 0],
+        [1, 1],
+        [1, 0]
+      ]
+    },
+    {
+      "key": "word.stopOnEntry",
+      "kind": "value",
+      "value": [false, false, false, false]
+    },
+    {
+      "key": "word.offsets",
+      "kind": "geometry",
+      "value": [0.0, 18.0, 18.0, 36.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "4ea0b5bd25f1065189d960f83cdd239138ae34aa7aaaec69fedd7e99c221e9e0"
+}

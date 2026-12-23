@@ -1,0 +1,98 @@
+{
+  "probe": "CoreText/LinePositions/bounds_combined_options",
+  "records": [
+    {
+      "key": "word.metrics",
+      "kind": "geometry",
+      "value": [14.484375, 3.390625, 0.523438]
+    },
+    {
+      "key": "word.glyphs",
+      "kind": "value",
+      "value": 5
+    },
+    {
+      "key": "word.measure",
+      "kind": "text",
+      "value": {
+        "height": 18.398438,
+        "lines": [
+          {
+            "height": 18.398438,
+            "range": [0, 5],
+            "width": 39.132813
+          }
+        ],
+        "width": 39.132813
+      }
+    },
+    {
+      "key": "word.opticalPath",
+      "kind": "geometry",
+      "value": [0.0, -3.914063, 39.132813, 18.398438]
+    },
+    {
+      "key": "word.extentsPath",
+      "kind": "geometry",
+      "value": [0.359375, -3.320313, 37.3125, 14.328125]
+    },
+    {
+      "key": "word.leadingPath",
+      "kind": "geometry",
+      "value": [0.359375, -3.320313, 37.3125, 14.328125]
+    },
+    {
+      "key": "word.leadingExtents",
+      "kind": "geometry",
+      "value": [-2.984384, -7.419265, 43.909212, 24.419288]
+    },
+    {
+      "key": "japanese.metrics",
+      "kind": "geometry",
+      "value": [17.597656, 2.402344, 0.0]
+    },
+    {
+      "key": "japanese.glyphs",
+      "kind": "value",
+      "value": 3
+    },
+    {
+      "key": "japanese.measure",
+      "kind": "text",
+      "value": {
+        "height": 20.0,
+        "lines": [
+          {
+            "height": 20.0,
+            "range": [0, 3],
+            "width": 60.0
+          }
+        ],
+        "width": 60.0
+      }
+    },
+    {
+      "key": "japanese.opticalPath",
+      "kind": "geometry",
+      "value": [0.0, -2.402344, 60.0, 20.0]
+    },
+    {
+      "key": "japanese.extentsPath",
+      "kind": "geometry",
+      "value": [2.675781, -1.904297, 44.716797, 19.003906]
+    },
+    {
+      "key": "japanese.leadingPath",
+      "kind": "geometry",
+      "value": [2.675781, -1.904297, 44.716797, 19.003906]
+    },
+    {
+      "key": "japanese.leadingExtents",
+      "kind": "geometry",
+      "value": [-3.73048, -7.438144, 65.9705, 28.18036]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b94c41414b4cbb559dbd8a42b91f6a4b12aa67e06263b1757566d6b2fd158511"
+}

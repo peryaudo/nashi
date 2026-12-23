@@ -1,0 +1,38 @@
+{
+  "probe": "CoreText/LinePositions/mosaic_tile_census",
+  "records": [
+    {
+      "key": "sans.metrics",
+      "kind": "geometry",
+      "value": [27.158203, 6.357422, 0.981445]
+    },
+    {
+      "key": "sans.glyphs",
+      "kind": "value",
+      "value": 19
+    },
+    {
+      "key": "sans.measure",
+      "kind": "text",
+      "value": {
+        "height": 34.49707,
+        "lines": [
+          {
+            "height": 34.49707,
+            "range": [0, 19],
+            "width": 268.505859
+          }
+        ],
+        "width": 268.505859
+      }
+    },
+    {
+      "key": "sans.pen",
+      "kind": "geometry",
+      "value": [0.0, -40.458984, -161.835938]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "045c718350f5c3eccc777e2f8f2f92f6383278b19a3272b59edbf92317282604"
+}

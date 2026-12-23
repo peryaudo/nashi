@@ -1,0 +1,33 @@
+{
+  "probe": "CoreText/LinePositions/option_raw_values",
+  "records": [
+    {
+      "key": "each",
+      "kind": "value",
+      "value": [1, 2, 4, 8, 16, 32]
+    },
+    {
+      "key": "union",
+      "kind": "value",
+      "value": 63
+    },
+    {
+      "key": "emptyLiteral",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "initializer",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "zero",
+      "kind": "value",
+      "value": 0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "abdbaae0f209dab1616ead53fd40fd45872f2003c2c79b53a82b56d99d13c769"
+}

@@ -1,0 +1,28 @@
+{
+  "probe": "CoreText/LinePositions/paper_crane_catalogue",
+  "records": [
+    {
+      "key": "pair",
+      "kind": "value",
+      "value": 18
+    },
+    {
+      "key": "left",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "same",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "kept",
+      "kind": "value",
+      "value": 1073741828
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c1220e0118870c133bf52738d581c76e413d32783b27f33e4988bde82c14bde0"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "CoreText/LinePositions/compile_CTLineBoundsOptions_excludeTypographicShifts",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f88a6e1623f03cbaf057ecd7b9c5771198f23a5a3777da7723040a757d29e92a"
+}

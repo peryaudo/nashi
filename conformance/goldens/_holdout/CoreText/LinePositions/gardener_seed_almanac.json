@@ -1,0 +1,76 @@
+{
+  "probe": "CoreText/LinePositions/gardener_seed_almanac",
+  "records": [
+    {
+      "key": "nothing.metrics",
+      "kind": "geometry",
+      "value": [0.0, 0.0, 0.0]
+    },
+    {
+      "key": "nothing.glyphs",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "nothing.measure",
+      "kind": "text",
+      "value": {
+        "height": 0.0,
+        "lines": [
+          {
+            "height": 0.0,
+            "range": [0, 0],
+            "width": 0.0
+          }
+        ],
+        "width": 0.0
+      }
+    },
+    {
+      "key": "nothing.at0",
+      "kind": "geometry",
+      "value": [0.0, 0.0]
+    },
+    {
+      "key": "nothing.hits",
+      "kind": "value",
+      "value": [-1, -1]
+    },
+    {
+      "key": "nothing.carets.count",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "nothing.carets.calls",
+      "kind": "value",
+      "value": [
+        [0, 1],
+        [-1, 0]
+      ]
+    },
+    {
+      "key": "nothing.carets.stopOnEntry",
+      "kind": "value",
+      "value": [false, false]
+    },
+    {
+      "key": "nothing.carets.offsets",
+      "kind": "geometry",
+      "value": [0.0, 0.0]
+    },
+    {
+      "key": "nothing.shifts",
+      "kind": "geometry",
+      "value": [0.0, 0.0, 0.0, 0.0]
+    },
+    {
+      "key": "nothing.pen",
+      "kind": "geometry",
+      "value": [19.25, 77.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "281390261ba0f91d66c88a5abe95e5ff7e32c687dc6a523f9779ad9678d68e04"
+}

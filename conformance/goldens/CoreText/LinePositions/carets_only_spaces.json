@@ -1,0 +1,60 @@
+{
+  "probe": "CoreText/LinePositions/carets_only_spaces",
+  "records": [
+    {
+      "key": "blank.metrics",
+      "kind": "geometry",
+      "value": [17.597656, 2.402344, 0.0]
+    },
+    {
+      "key": "blank.glyphs",
+      "kind": "value",
+      "value": 3
+    },
+    {
+      "key": "blank.measure",
+      "kind": "text",
+      "value": {
+        "height": 20.0,
+        "lines": [
+          {
+            "height": 20.0,
+            "range": [0, 3],
+            "width": 40.0
+          }
+        ],
+        "width": 40.0
+      }
+    },
+    {
+      "key": "blank.count",
+      "kind": "value",
+      "value": 6
+    },
+    {
+      "key": "blank.calls",
+      "kind": "value",
+      "value": [
+        [0, 1],
+        [0, 0],
+        [1, 1],
+        [1, 0],
+        [2, 1],
+        [2, 0]
+      ]
+    },
+    {
+      "key": "blank.stopOnEntry",
+      "kind": "value",
+      "value": [false, false, false, false, false, false]
+    },
+    {
+      "key": "blank.offsets",
+      "kind": "geometry",
+      "value": [0.0, 10.0, 10.0, 20.0, 20.0, 40.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "4848590f0699c8f3049261bce01afc83de5578530e13974d33143e139000a6eb"
+}

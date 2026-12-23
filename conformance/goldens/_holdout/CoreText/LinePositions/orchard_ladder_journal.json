@@ -1,0 +1,123 @@
+{
+  "probe": "CoreText/LinePositions/orchard_ladder_journal",
+  "records": [
+    {
+      "key": "pair.metrics",
+      "kind": "geometry",
+      "value": [14.078125, 1.921875, 0.0]
+    },
+    {
+      "key": "pair.glyphs",
+      "kind": "value",
+      "value": 4
+    },
+    {
+      "key": "pair.measure",
+      "kind": "text",
+      "value": {
+        "height": 16.0,
+        "lines": [
+          {
+            "height": 16.0,
+            "range": [0, 6],
+            "width": 64.0
+          }
+        ],
+        "width": 64.0
+      }
+    },
+    {
+      "key": "pair.at0",
+      "kind": "geometry",
+      "value": [0.0, 0.0]
+    },
+    {
+      "key": "pair.at1",
+      "kind": "geometry",
+      "value": [16.0, 16.0]
+    },
+    {
+      "key": "pair.at2",
+      "kind": "geometry",
+      "value": [32.0, 32.0]
+    },
+    {
+      "key": "pair.at3",
+      "kind": "geometry",
+      "value": [32.0, 32.0]
+    },
+    {
+      "key": "pair.at4",
+      "kind": "geometry",
+      "value": [48.0, 48.0]
+    },
+    {
+      "key": "pair.at5",
+      "kind": "geometry",
+      "value": [48.0, 48.0]
+    },
+    {
+      "key": "pair.at6",
+      "kind": "geometry",
+      "value": [64.0, 64.0]
+    },
+    {
+      "key": "composed.metrics",
+      "kind": "geometry",
+      "value": [14.078125, 1.921875, 0.0]
+    },
+    {
+      "key": "composed.glyphs",
+      "kind": "value",
+      "value": 3
+    },
+    {
+      "key": "composed.measure",
+      "kind": "text",
+      "value": {
+        "height": 16.0,
+        "lines": [
+          {
+            "height": 16.0,
+            "range": [0, 5],
+            "width": 32.0
+          }
+        ],
+        "width": 32.0
+      }
+    },
+    {
+      "key": "composed.at0",
+      "kind": "geometry",
+      "value": [0.0, 0.0]
+    },
+    {
+      "key": "composed.at1",
+      "kind": "geometry",
+      "value": [8.0, 8.0]
+    },
+    {
+      "key": "composed.at2",
+      "kind": "geometry",
+      "value": [8.0, 8.0]
+    },
+    {
+      "key": "composed.at3",
+      "kind": "geometry",
+      "value": [16.0, 16.0]
+    },
+    {
+      "key": "composed.at4",
+      "kind": "geometry",
+      "value": [0.0, 0.0]
+    },
+    {
+      "key": "composed.at5",
+      "kind": "geometry",
+      "value": [32.0, 32.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "0851ee12b0f81cf8b32d754de8ac7e88329c9758c39cf90365faa43db66ce37a"
+}

@@ -1,0 +1,118 @@
+{
+  "probe": "CoreText/LinePositions/offset_japanese",
+  "records": [
+    {
+      "key": "kanji.metrics",
+      "kind": "geometry",
+      "value": [17.597656, 2.402344, 0.0]
+    },
+    {
+      "key": "kanji.glyphs",
+      "kind": "value",
+      "value": 7
+    },
+    {
+      "key": "kanji.measure",
+      "kind": "text",
+      "value": {
+        "height": 20.0,
+        "lines": [
+          {
+            "height": 20.0,
+            "range": [0, 7],
+            "width": 140.0
+          }
+        ],
+        "width": 140.0
+      }
+    },
+    {
+      "key": "kanji.at0",
+      "kind": "geometry",
+      "value": [0.0, 0.0]
+    },
+    {
+      "key": "kanji.at1",
+      "kind": "geometry",
+      "value": [20.0, 20.0]
+    },
+    {
+      "key": "kanji.at2",
+      "kind": "geometry",
+      "value": [40.0, 40.0]
+    },
+    {
+      "key": "kanji.at3",
+      "kind": "geometry",
+      "value": [60.0, 60.0]
+    },
+    {
+      "key": "kanji.at4",
+      "kind": "geometry",
+      "value": [80.0, 80.0]
+    },
+    {
+      "key": "kanji.at5",
+      "kind": "geometry",
+      "value": [100.0, 100.0]
+    },
+    {
+      "key": "kanji.at6",
+      "kind": "geometry",
+      "value": [120.0, 120.0]
+    },
+    {
+      "key": "kanji.at7",
+      "kind": "geometry",
+      "value": [140.0, 140.0]
+    },
+    {
+      "key": "mixed.metrics",
+      "kind": "geometry",
+      "value": [17.597656, 2.402344, 0.0]
+    },
+    {
+      "key": "mixed.glyphs",
+      "kind": "value",
+      "value": 3
+    },
+    {
+      "key": "mixed.measure",
+      "kind": "text",
+      "value": {
+        "height": 20.0,
+        "lines": [
+          {
+            "height": 20.0,
+            "range": [0, 3],
+            "width": 40.0
+          }
+        ],
+        "width": 40.0
+      }
+    },
+    {
+      "key": "mixed.at0",
+      "kind": "geometry",
+      "value": [0.0, 0.0]
+    },
+    {
+      "key": "mixed.at1",
+      "kind": "geometry",
+      "value": [10.0, 10.0]
+    },
+    {
+      "key": "mixed.at2",
+      "kind": "geometry",
+      "value": [30.0, 30.0]
+    },
+    {
+      "key": "mixed.at3",
+      "kind": "geometry",
+      "value": [40.0, 40.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "783c509d79e46e5a54e00bdace96f7357470af3ee9479ea11151834b51762aa9"
+}

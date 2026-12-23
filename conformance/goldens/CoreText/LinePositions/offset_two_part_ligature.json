@@ -1,0 +1,148 @@
+{
+  "probe": "CoreText/LinePositions/offset_two_part_ligature",
+  "records": [
+    {
+      "key": "kana.metrics",
+      "kind": "geometry",
+      "value": [17.597656, 2.402344, 0.0]
+    },
+    {
+      "key": "kana.glyphs",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "kana.measure",
+      "kind": "text",
+      "value": {
+        "height": 20.0,
+        "lines": [
+          {
+            "height": 20.0,
+            "range": [0, 3],
+            "width": 40.0
+          }
+        ],
+        "width": 40.0
+      }
+    },
+    {
+      "key": "kana.at0",
+      "kind": "geometry",
+      "value": [0.0, 0.0]
+    },
+    {
+      "key": "kana.at1",
+      "kind": "geometry",
+      "value": [20.0, 20.0]
+    },
+    {
+      "key": "kana.at2",
+      "kind": "geometry",
+      "value": [20.0, 20.0]
+    },
+    {
+      "key": "kana.at3",
+      "kind": "geometry",
+      "value": [40.0, 40.0]
+    },
+    {
+      "key": "ash.metrics",
+      "kind": "geometry",
+      "value": [17.597656, 2.402344, 0.0]
+    },
+    {
+      "key": "ash.glyphs",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "ash.measure",
+      "kind": "text",
+      "value": {
+        "height": 20.0,
+        "lines": [
+          {
+            "height": 20.0,
+            "range": [0, 3],
+            "width": 20.0
+          }
+        ],
+        "width": 20.0
+      }
+    },
+    {
+      "key": "ash.at0",
+      "kind": "geometry",
+      "value": [0.0, 0.0]
+    },
+    {
+      "key": "ash.at1",
+      "kind": "geometry",
+      "value": [10.0, 10.0]
+    },
+    {
+      "key": "ash.at2",
+      "kind": "geometry",
+      "value": [10.0, 10.0]
+    },
+    {
+      "key": "ash.at3",
+      "kind": "geometry",
+      "value": [20.0, 20.0]
+    },
+    {
+      "key": "tones.metrics",
+      "kind": "geometry",
+      "value": [17.597656, 2.402344, 0.0]
+    },
+    {
+      "key": "tones.glyphs",
+      "kind": "value",
+      "value": 3
+    },
+    {
+      "key": "tones.measure",
+      "kind": "text",
+      "value": {
+        "height": 20.0,
+        "lines": [
+          {
+            "height": 20.0,
+            "range": [0, 4],
+            "width": 40.0
+          }
+        ],
+        "width": 40.0
+      }
+    },
+    {
+      "key": "tones.at0",
+      "kind": "geometry",
+      "value": [0.0, 0.0]
+    },
+    {
+      "key": "tones.at1",
+      "kind": "geometry",
+      "value": [10.0, 10.0]
+    },
+    {
+      "key": "tones.at2",
+      "kind": "geometry",
+      "value": [20.0, 20.0]
+    },
+    {
+      "key": "tones.at3",
+      "kind": "geometry",
+      "value": [30.0, 30.0]
+    },
+    {
+      "key": "tones.at4",
+      "kind": "geometry",
+      "value": [40.0, 40.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "9c1c4e67d2a4e6cff4151c170fe141b8e32373a79e1c594ef2d77a856c524c4e"
+}

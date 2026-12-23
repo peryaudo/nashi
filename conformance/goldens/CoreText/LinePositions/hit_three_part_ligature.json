@@ -1,0 +1,38 @@
+{
+  "probe": "CoreText/LinePositions/hit_three_part_ligature",
+  "records": [
+    {
+      "key": "tones.metrics",
+      "kind": "geometry",
+      "value": [14.484375, 3.390625, 0.523438]
+    },
+    {
+      "key": "tones.glyphs",
+      "kind": "value",
+      "value": 3
+    },
+    {
+      "key": "tones.measure",
+      "kind": "text",
+      "value": {
+        "height": 18.398438,
+        "lines": [
+          {
+            "height": 18.398438,
+            "range": [0, 5],
+            "width": 26.476563
+          }
+        ],
+        "width": 26.476563
+      }
+    },
+    {
+      "key": "tones.hits",
+      "kind": "value",
+      "value": [0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 2, 2, 2, 3, 3, 3, 3, 4, 4, 4, 4, 4, 4, 4, 4, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "99d0c48f5cacc726e0b0ff909100a8829653ef31d6425a96e85db4d15faa15dc"
+}

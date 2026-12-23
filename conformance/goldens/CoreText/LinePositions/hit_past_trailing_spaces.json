@@ -1,0 +1,38 @@
+{
+  "probe": "CoreText/LinePositions/hit_past_trailing_spaces",
+  "records": [
+    {
+      "key": "spaces.metrics",
+      "kind": "geometry",
+      "value": [17.597656, 2.402344, 0.0]
+    },
+    {
+      "key": "spaces.glyphs",
+      "kind": "value",
+      "value": 5
+    },
+    {
+      "key": "spaces.measure",
+      "kind": "text",
+      "value": {
+        "height": 20.0,
+        "lines": [
+          {
+            "height": 20.0,
+            "range": [0, 5],
+            "width": 50.0
+          }
+        ],
+        "width": 50.0
+      }
+    },
+    {
+      "key": "spaces.hits",
+      "kind": "value",
+      "value": [2, 2, 3, 3, 4, 4, 5, 5, 5, 5]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "09495d869157abdc2046e0db829fba27d128c2f08f2c312ab4984455e553823c"
+}

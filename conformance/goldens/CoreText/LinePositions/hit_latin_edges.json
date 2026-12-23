@@ -1,0 +1,38 @@
+{
+  "probe": "CoreText/LinePositions/hit_latin_edges",
+  "records": [
+    {
+      "key": "word.metrics",
+      "kind": "geometry",
+      "value": [17.597656, 2.402344, 0.0]
+    },
+    {
+      "key": "word.glyphs",
+      "kind": "value",
+      "value": 5
+    },
+    {
+      "key": "word.measure",
+      "kind": "text",
+      "value": {
+        "height": 20.0,
+        "lines": [
+          {
+            "height": 20.0,
+            "range": [0, 5],
+            "width": 50.0
+          }
+        ],
+        "width": 50.0
+      }
+    },
+    {
+      "key": "word.hits",
+      "kind": "value",
+      "value": [0, 0, 0, 1, 1, 1, 1, 1, 1, 2, 2, 5, 5]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1091378a52c4a0b0129da6c948b8f6f579779d3ff19a5dd24f475b3294ab61b3"
+}

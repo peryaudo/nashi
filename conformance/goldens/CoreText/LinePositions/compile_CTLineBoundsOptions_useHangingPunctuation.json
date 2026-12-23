@@ -1,0 +1,13 @@
+{
+  "probe": "CoreText/LinePositions/compile_CTLineBoundsOptions_useHangingPunctuation",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b0a78bc35cc5ef9d6f9a1a853957a2ae4d44aedc64aa56219f9af9ead15e33ae"
+}

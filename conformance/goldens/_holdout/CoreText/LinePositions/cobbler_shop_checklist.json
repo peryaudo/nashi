@@ -1,0 +1,38 @@
+{
+  "probe": "CoreText/LinePositions/cobbler_shop_checklist",
+  "records": [
+    {
+      "key": "later.metrics",
+      "kind": "geometry",
+      "value": [15.837891, 2.162109, 0.0]
+    },
+    {
+      "key": "later.glyphs",
+      "kind": "value",
+      "value": 5
+    },
+    {
+      "key": "later.measure",
+      "kind": "text",
+      "value": {
+        "height": 18.0,
+        "lines": [
+          {
+            "height": 18.0,
+            "range": [3, 5],
+            "width": 63.0
+          }
+        ],
+        "width": 63.0
+      }
+    },
+    {
+      "key": "later.hits",
+      "kind": "value",
+      "value": [3, 3, 3, 4, 4, 4, 5, 6, 7, 8, 8]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ba3069eb9d32db848322cdd1290864340a0f46bb8e5305df561857ef4426716a"
+}

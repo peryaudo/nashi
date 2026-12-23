@@ -1,0 +1,48 @@
+{
+  "probe": "CoreText/LinePositions/hit_vertical_position",
+  "records": [
+    {
+      "key": "word.metrics",
+      "kind": "geometry",
+      "value": [17.597656, 2.402344, 0.0]
+    },
+    {
+      "key": "word.glyphs",
+      "kind": "value",
+      "value": 5
+    },
+    {
+      "key": "word.measure",
+      "kind": "text",
+      "value": {
+        "height": 20.0,
+        "lines": [
+          {
+            "height": 20.0,
+            "range": [0, 5],
+            "width": 50.0
+          }
+        ],
+        "width": 50.0
+      }
+    },
+    {
+      "key": "low",
+      "kind": "value",
+      "value": [0, 1, 1, 2, 2, 3, 3, 4, 4, 5]
+    },
+    {
+      "key": "base",
+      "kind": "value",
+      "value": [0, 1, 1, 2, 2, 3, 3, 4, 4, 5]
+    },
+    {
+      "key": "high",
+      "kind": "value",
+      "value": [0, 1, 1, 2, 2, 3, 3, 4, 4, 5]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "850576f78f7fac225c4ede57a1a59e7c1580fde05b2c854b8599638a5032770e"
+}

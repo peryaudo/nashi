@@ -1,0 +1,103 @@
+{
+  "probe": "CoreText/LinePositions/offset_trailing_newline",
+  "records": [
+    {
+      "key": "feed.metrics",
+      "kind": "geometry",
+      "value": [17.597656, 2.402344, 0.0]
+    },
+    {
+      "key": "feed.glyphs",
+      "kind": "value",
+      "value": 3
+    },
+    {
+      "key": "feed.measure",
+      "kind": "text",
+      "value": {
+        "height": 20.0,
+        "lines": [
+          {
+            "height": 20.0,
+            "range": [0, 3],
+            "width": 20.0
+          }
+        ],
+        "width": 20.0
+      }
+    },
+    {
+      "key": "feed.at0",
+      "kind": "geometry",
+      "value": [0.0, 0.0]
+    },
+    {
+      "key": "feed.at1",
+      "kind": "geometry",
+      "value": [10.0, 10.0]
+    },
+    {
+      "key": "feed.at2",
+      "kind": "geometry",
+      "value": [20.0, 20.0]
+    },
+    {
+      "key": "feed.at3",
+      "kind": "geometry",
+      "value": [20.0, 20.0]
+    },
+    {
+      "key": "pair.metrics",
+      "kind": "geometry",
+      "value": [17.597656, 2.402344, 0.0]
+    },
+    {
+      "key": "pair.glyphs",
+      "kind": "value",
+      "value": 4
+    },
+    {
+      "key": "pair.measure",
+      "kind": "text",
+      "value": {
+        "height": 20.0,
+        "lines": [
+          {
+            "height": 20.0,
+            "range": [0, 4],
+            "width": 20.0
+          }
+        ],
+        "width": 20.0
+      }
+    },
+    {
+      "key": "pair.at0",
+      "kind": "geometry",
+      "value": [0.0, 0.0]
+    },
+    {
+      "key": "pair.at1",
+      "kind": "geometry",
+      "value": [10.0, 10.0]
+    },
+    {
+      "key": "pair.at2",
+      "kind": "geometry",
+      "value": [20.0, 20.0]
+    },
+    {
+      "key": "pair.at3",
+      "kind": "geometry",
+      "value": [20.0, 20.0]
+    },
+    {
+      "key": "pair.at4",
+      "kind": "geometry",
+      "value": [20.0, 20.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "bd483ab9f2bfc25dcefe8274d507a234148930d1c4b06d4c7fc7ac1b80bf55f6"
+}

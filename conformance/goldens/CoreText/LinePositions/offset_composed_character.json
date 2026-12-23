@@ -1,0 +1,153 @@
+{
+  "probe": "CoreText/LinePositions/offset_composed_character",
+  "records": [
+    {
+      "key": "accent.metrics",
+      "kind": "geometry",
+      "value": [17.597656, 2.402344, 0.0]
+    },
+    {
+      "key": "accent.glyphs",
+      "kind": "value",
+      "value": 3
+    },
+    {
+      "key": "accent.measure",
+      "kind": "text",
+      "value": {
+        "height": 20.0,
+        "lines": [
+          {
+            "height": 20.0,
+            "range": [0, 4],
+            "width": 30.0
+          }
+        ],
+        "width": 30.0
+      }
+    },
+    {
+      "key": "accent.at0",
+      "kind": "geometry",
+      "value": [0.0, 0.0]
+    },
+    {
+      "key": "accent.at1",
+      "kind": "geometry",
+      "value": [10.0, 10.0]
+    },
+    {
+      "key": "accent.at2",
+      "kind": "geometry",
+      "value": [20.0, 20.0]
+    },
+    {
+      "key": "accent.at3",
+      "kind": "geometry",
+      "value": [20.0, 20.0]
+    },
+    {
+      "key": "accent.at4",
+      "kind": "geometry",
+      "value": [30.0, 30.0]
+    },
+    {
+      "key": "voiced.metrics",
+      "kind": "geometry",
+      "value": [17.597656, 2.402344, 0.0]
+    },
+    {
+      "key": "voiced.glyphs",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "voiced.measure",
+      "kind": "text",
+      "value": {
+        "height": 20.0,
+        "lines": [
+          {
+            "height": 20.0,
+            "range": [0, 3],
+            "width": 40.0
+          }
+        ],
+        "width": 40.0
+      }
+    },
+    {
+      "key": "voiced.at0",
+      "kind": "geometry",
+      "value": [0.0, 0.0]
+    },
+    {
+      "key": "voiced.at1",
+      "kind": "geometry",
+      "value": [20.0, 20.0]
+    },
+    {
+      "key": "voiced.at2",
+      "kind": "geometry",
+      "value": [20.0, 20.0]
+    },
+    {
+      "key": "voiced.at3",
+      "kind": "geometry",
+      "value": [40.0, 40.0]
+    },
+    {
+      "key": "selector.metrics",
+      "kind": "geometry",
+      "value": [17.597656, 2.402344, 0.0]
+    },
+    {
+      "key": "selector.glyphs",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "selector.measure",
+      "kind": "text",
+      "value": {
+        "height": 20.0,
+        "lines": [
+          {
+            "height": 20.0,
+            "range": [0, 4],
+            "width": 40.0
+          }
+        ],
+        "width": 40.0
+      }
+    },
+    {
+      "key": "selector.at0",
+      "kind": "geometry",
+      "value": [0.0, 0.0]
+    },
+    {
+      "key": "selector.at1",
+      "kind": "geometry",
+      "value": [20.0, 20.0]
+    },
+    {
+      "key": "selector.at2",
+      "kind": "geometry",
+      "value": [20.0, 20.0]
+    },
+    {
+      "key": "selector.at3",
+      "kind": "geometry",
+      "value": [20.0, 20.0]
+    },
+    {
+      "key": "selector.at4",
+      "kind": "geometry",
+      "value": [40.0, 40.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "778b887beba9f0480555142849dc867e9733b203c7c697a91f71b454500aab64"
+}

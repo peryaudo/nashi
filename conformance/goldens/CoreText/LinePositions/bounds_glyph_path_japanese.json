@@ -1,0 +1,113 @@
+{
+  "probe": "CoreText/LinePositions/bounds_glyph_path_japanese",
+  "records": [
+    {
+      "key": "kanji.metrics",
+      "kind": "geometry",
+      "value": [17.597656, 2.402344, 0.0]
+    },
+    {
+      "key": "kanji.glyphs",
+      "kind": "value",
+      "value": 3
+    },
+    {
+      "key": "kanji.measure",
+      "kind": "text",
+      "value": {
+        "height": 20.0,
+        "lines": [
+          {
+            "height": 20.0,
+            "range": [0, 3],
+            "width": 60.0
+          }
+        ],
+        "width": 60.0
+      }
+    },
+    {
+      "key": "kanji.none",
+      "kind": "geometry",
+      "value": [0.0, -2.402344, 60.0, 20.0]
+    },
+    {
+      "key": "kanji.path",
+      "kind": "geometry",
+      "value": [2.675781, -1.904297, 56.826172, 19.003906]
+    },
+    {
+      "key": "stop.metrics",
+      "kind": "geometry",
+      "value": [17.597656, 2.402344, 0.0]
+    },
+    {
+      "key": "stop.glyphs",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "stop.measure",
+      "kind": "text",
+      "value": {
+        "height": 20.0,
+        "lines": [
+          {
+            "height": 20.0,
+            "range": [0, 1],
+            "width": 20.0
+          }
+        ],
+        "width": 20.0
+      }
+    },
+    {
+      "key": "stop.none",
+      "kind": "geometry",
+      "value": [0.0, -2.402344, 20.0, 20.0]
+    },
+    {
+      "key": "stop.path",
+      "kind": "geometry",
+      "value": [1.357422, -1.503906, 6.035156, 6.044922]
+    },
+    {
+      "key": "kana.metrics",
+      "kind": "geometry",
+      "value": [17.597656, 2.402344, 0.0]
+    },
+    {
+      "key": "kana.glyphs",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "kana.measure",
+      "kind": "text",
+      "value": {
+        "height": 20.0,
+        "lines": [
+          {
+            "height": 20.0,
+            "range": [0, 2],
+            "width": 40.0
+          }
+        ],
+        "width": 40.0
+      }
+    },
+    {
+      "key": "kana.none",
+      "kind": "geometry",
+      "value": [0.0, -2.402344, 40.0, 20.0]
+    },
+    {
+      "key": "kana.path",
+      "kind": "geometry",
+      "value": [3.037109, -1.064453, 35.341797, 14.462891]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "79d8ed70712b3b4507083cf0aedb2fd7829283e0a11b13b2138083ad4e70a415"
+}

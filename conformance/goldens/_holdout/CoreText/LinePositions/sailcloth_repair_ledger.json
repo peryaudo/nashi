@@ -1,0 +1,78 @@
+{
+  "probe": "CoreText/LinePositions/sailcloth_repair_ledger",
+  "records": [
+    {
+      "key": "mix.metrics",
+      "kind": "geometry",
+      "value": [21.117188, 2.882813, 0.0]
+    },
+    {
+      "key": "mix.glyphs",
+      "kind": "value",
+      "value": 4
+    },
+    {
+      "key": "mix.measure",
+      "kind": "text",
+      "value": {
+        "height": 24.0,
+        "lines": [
+          {
+            "height": 24.0,
+            "range": [0, 4],
+            "width": 84.0
+          }
+        ],
+        "width": 84.0
+      }
+    },
+    {
+      "key": "mix.none",
+      "kind": "geometry",
+      "value": [0.0, -2.882813, 84.0, 24.0]
+    },
+    {
+      "key": "mix.hanging",
+      "kind": "geometry",
+      "value": [24.0, -2.882813, 24.0, 24.0]
+    },
+    {
+      "key": "sans.metrics",
+      "kind": "geometry",
+      "value": [27.158203, 6.357422, 0.981445]
+    },
+    {
+      "key": "sans.glyphs",
+      "kind": "value",
+      "value": 5
+    },
+    {
+      "key": "sans.measure",
+      "kind": "text",
+      "value": {
+        "height": 34.49707,
+        "lines": [
+          {
+            "height": 34.49707,
+            "range": [0, 5],
+            "width": 65.009766
+          }
+        ],
+        "width": 65.009766
+      }
+    },
+    {
+      "key": "sans.none",
+      "kind": "geometry",
+      "value": [0.0, -7.338867, 65.009766, 34.49707]
+    },
+    {
+      "key": "sans.hanging",
+      "kind": "geometry",
+      "value": [0.0, -7.338867, 56.674805, 34.49707]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "abcf2e2213b51184d39e600ba53459232e080a45d5715219dd05ed2d385f0db3"
+}

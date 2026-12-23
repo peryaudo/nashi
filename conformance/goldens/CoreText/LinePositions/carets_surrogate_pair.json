@@ -1,0 +1,60 @@
+{
+  "probe": "CoreText/LinePositions/carets_surrogate_pair",
+  "records": [
+    {
+      "key": "pair.metrics",
+      "kind": "geometry",
+      "value": [17.597656, 2.402344, 0.0]
+    },
+    {
+      "key": "pair.glyphs",
+      "kind": "value",
+      "value": 3
+    },
+    {
+      "key": "pair.measure",
+      "kind": "text",
+      "value": {
+        "height": 20.0,
+        "lines": [
+          {
+            "height": 20.0,
+            "range": [0, 4],
+            "width": 40.0
+          }
+        ],
+        "width": 40.0
+      }
+    },
+    {
+      "key": "pair.count",
+      "kind": "value",
+      "value": 6
+    },
+    {
+      "key": "pair.calls",
+      "kind": "value",
+      "value": [
+        [0, 1],
+        [0, 0],
+        [1, 1],
+        [2, 0],
+        [3, 1],
+        [3, 0]
+      ]
+    },
+    {
+      "key": "pair.stopOnEntry",
+      "kind": "value",
+      "value": [false, false, false, false, false, false]
+    },
+    {
+      "key": "pair.offsets",
+      "kind": "geometry",
+      "value": [0.0, 10.0, 10.0, 30.0, 30.0, 40.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c256227765a9005384a9b1192c0cb45a927b246a5d81198a3625c5baf9d85c67"
+}
