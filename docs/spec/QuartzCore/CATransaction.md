@@ -190,6 +190,18 @@ Probe names are under `QuartzCore/CATransaction/`.
 - A layer attached in a transaction, and its parent, stay alive until the commit
   (`QuartzCore/CALayer/sublayers_lifetime`, `superlayer_lifetime`, `superlayer_lifetime_flushed`).
 
+## Awaiting an oracle answer
+
+The statements about the target say what these probes are to check; none is a fact about the simulator. All
+probes are under `QuartzCore/CALayer/`.
+
+- U18. Whether a layout that adds and removes a sublayer of its own layer, or changes its own layer's bounds
+  size, marks the layer again, for a standalone layer and for a view's layer (`layout_adding_own_sublayer_repeat`,
+  `layout_resizing_own_bounds_repeat`, `view_layout_adding_sublayer_repeat`,
+  `view_layout_resizing_bounds_repeat`); the target does not mark it again.
+- U18. A new bounds size set on a view's layer, not through the view (`view_layer_bounds_set_directly`); the
+  target marks the view.
+
 ## Not probed
 
 - A size or sublayer change that a layer's own `layoutSublayers()` makes (a view's `layoutSubviews()` among
