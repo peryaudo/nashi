@@ -117,6 +117,26 @@ through Apple's CMYK profile, which the target does not have (`ImageIO/ImageDest
 `jpegData` of a device or generic CMYK image writes a four-component JPEG without a profile; the
 probe traps before it reaches that call, and nothing decodes the oracle's file.
 
+### What the goldens do not record of the encoded data
+
+No probe is added or changed by the encoding item (its goal), so these stay open, not verified
+against the oracle.
+
+- PNG chunk bodies: the `encode_format_*` goldens record the first 29 bytes (signature and `IHDR`)
+  and the chunk names. They record no chunk length and no bytes of `iDOT`, `iCCP` or `eXIf`, for
+  any input (gray, mask, alpha only, wide 16 bits, RGBA) or a second size. `png_scale_density`
+  records the `pHYs` values of an RGBA image of 40×24 at scales 1 and 2 only.
+- JPEG quantization: no golden records a `DQT` table. `jpeg_quality` records the length, frame
+  header, densities and decoded samples at qualities 0, 0.5 and 1 and at -1, 2 and NaN; 0.1,
+  0.25, 0.75 and 0.9 are not probed. The tables are what would establish the scale over
+  libjpeg's.
+- Encoded sample values: the `encode_format_*` goldens decode nothing. Unrecorded are the samples
+  of a mask and of an alpha-only image at several values; of a float gray image holding values
+  below 0, 0.25, 0.5, above 1 and NaN (the probe's bytes are all 64); and of CMYK images over
+  several component values.
+- PNG depth and color type: no golden records the `IHDR` for 2- or 4-bit gray, an indexed image,
+  gray with alpha as input, 1-bit gray with a decode array, or a `masking(_:)` image.
+
 ### Files, thumbnails and right-to-left copies
 
 What the goldens record of `init(contentsOfFile:)`, the thumbnail methods and the completions is in
