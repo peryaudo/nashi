@@ -5,6 +5,24 @@ import Foundation
 import ProbeKit
 
 func probe_CoreText_FontRegistration_register_array_text_file(_ r: Recorder) {
+    // The oracle's app holds the test fonts in its bundle; the target finds them beneath the checkout.
+    func fontURL(_ filename: String) -> URL {
+        let manager = FileManager.default
+        if let bundled = Bundle.main.url(forResource: filename, withExtension: "ttf"),
+           manager.fileExists(atPath: bundled.path) {
+            return bundled
+        }
+        var directory = URL(fileURLWithPath: manager.currentDirectoryPath, isDirectory: true)
+        for _ in 0..<32 {
+            let candidate = directory.appendingPathComponent("conformance/fonts/" + filename + ".ttf")
+            if manager.fileExists(atPath: candidate.path) { return candidate }
+            let parent = directory.deletingLastPathComponent()
+            if parent.path == directory.path { break }
+            directory = parent
+        }
+        r.record("testFontFileMissing." + filename, true)
+        return URL(fileURLWithPath: "conformance/fonts/" + filename + ".ttf")
+    }
     func cleanup(_ urls: [URL]) {
         let scopes: [CTFontManagerScope] = [.none, .process, .persistent]
         for url in urls {
@@ -124,4 +142,17 @@ func probe_CoreText_FontRegistration_register_array_text_file(_ r: Recorder) {
     cleanup([url])
     r.record("persistentSingle", registerOne(url, .persistent))
     cleanup([url])
+
+    let locked = copy(fontURL("LiberationSans-Regular"), "locked.ttf")
+    r.record("locked.modeSet", chmod(locked.path, 0) == 0)
+    defer {
+        _ = chmod(locked.path, 0o600)
+        cleanup([locked])
+    }
+    r.record("locked.single", registerOne(locked, .process))
+    let added = Log()
+    CTFontManagerRegisterFontURLs([locked] as CFArray, .process, true, handler(added))
+    settle(added, 0.15)
+    report(added, "locked.array")
+    r.record("locked.unregister", unregisterOne(locked, .process))
 }

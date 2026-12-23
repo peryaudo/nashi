@@ -103,4 +103,14 @@ func probe_CoreText_FontRegistration_unregister_through_symlink(_ r: Recorder) {
     r.record("register", registerOne(original, .process))
     r.record("unregisterLink", unregisterOne(link, .process))
     r.record("found", found("LiberationSans"))
+    guard let dotted = URL(string: original.deletingLastPathComponent().absoluteString + "./original.ttf") else {
+        r.record("dottedURL", false)
+        return
+    }
+    defer { cleanup([dotted]) }
+    r.record("dottedKept", dotted.path.contains("/./"))
+    r.record("registerLink", registerOne(link, .process))
+    r.record("registerDotted", registerOne(dotted, .process))
+    r.record("unregisterDotted", unregisterOne(dotted, .process))
+    r.record("foundAfterDotted", found("LiberationSans"))
 }

@@ -192,6 +192,17 @@ The lists
 - U23. A font registered with `enabled` false is listed (`disabled_registration`); a persistent registration is
   refused, so it adds nothing (`scope_persistent`).
 
+## Asked, not yet answered
+
+The goldens predate these records; the target's present choice is named with each.
+
+- Unregistering a URL that is not a file URL, in both calls (`non_file_url`). The target answers 201.
+- The registered file again through a symbolic link and through a path with `./`, and unregistration through the
+  latter (`unregister_through_symlink`). The target compares the path text: registering answers 305 and
+  unregistering 201.
+- A file that may not be read (`register_array_text_file`). The target answers 102 (D8's
+  `insufficientPermissions`) with the unsuccessful sentence of the call as its description.
+
 ## Not probed
 
 The target's choice is named with each; the inputs given would settle it.
@@ -201,12 +212,7 @@ The target's choice is named with each; the inputs given would settle it.
 - A scope of a raw value from 6 to `UInt32.max` - 1: the target answers 307, as for the sampled values.
 - An empty array in a scope of raw value 4 or more: the target gives the POSIX error, as for 3.
 - The persistent array calls with four or more URLs, or one URL twice: the target counts the URLs of the array.
-- The description of 102: the target gives the unsuccessful sentence of the call.
 - The raw value 3 or more with a missing file or a file that is no font: the target answers for the scope.
-- A file that may not be read: the target answers 102 (D8's `insufficientPermissions`).
-- Unregistering a URL that is not a file URL: the target answers 201.
-- The same file by another spelling of its path: the target compares the path text, so registering it answers 305
-  and unregistering it 201, as for a symbolic link.
 - Unregistering a BIZ file of `UIAppFonts`: it would change the other probes of the run. A separate app with its own
   `UIAppFonts` font would settle it.
 - Collections (TTC, OTC) (D1): there is no test collection.

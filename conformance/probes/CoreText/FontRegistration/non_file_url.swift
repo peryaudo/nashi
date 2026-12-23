@@ -88,4 +88,9 @@ func probe_CoreText_FontRegistration_non_file_url(_ r: Recorder) {
     CTFontManagerRegisterFontURLs([url] as CFArray, .process, true, handler(log))
     settle(log)
     report(log, "array")
+    r.record("unregisterSingle", unregisterOne(url, .process))
+    let removed = Log()
+    CTFontManagerUnregisterFontURLs([url] as CFArray, .process, handler(removed))
+    settle(removed)
+    report(removed, "unregisterArray")
 }
