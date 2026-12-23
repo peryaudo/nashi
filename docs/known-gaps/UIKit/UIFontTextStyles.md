@@ -102,3 +102,5 @@ semibold, bold serves semibold and above.
 
 See [SystemFont](SystemFont.md) for the 13 shaped measurements outside
 the system-font allowance.
+
+- Review finding open, not verified against the oracle: `Sources/UIKit/UIFont.swift`:404: The height NSString.size(withAttributes:) returns for a named font with nonzero leading (for example LiberationSans-Regular), with one line or several, is not verified against the oracle.
