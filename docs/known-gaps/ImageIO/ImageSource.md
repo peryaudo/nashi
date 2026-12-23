@@ -11,9 +11,19 @@ property dictionaries (memo U50–U56) match their goldens.
 
 ## Mutable data
 
-`mutable_data_ownership` waits for the mutable `CFData` bridge (ADR-0266,
-`CoreFoundation/TypesTrial`): the oracle draws the data as changed after the source was
-made, (90, 220, 40) in all four samples; the target draws the first data.
+`mutable_data_ownership` waits for `ImageIO` to keep the data object: the oracle draws the
+data as changed after the source was made, (90, 220, 40) in all four samples; the target
+copies the bytes at the call and draws the first data. The `CFData` bridge is no longer
+missing (ADR-0298).
+
+Open, not verified against the oracle (review finding): the probe replaces the data of a
+source made with `CGImageSourceCreateWithData` before the first image is asked for, and
+records neither count nor status. No golden decides these, and each needs a new probe:
+
+- an `NSMutableData` changed after `CGImageSourceUpdateData`;
+- a change after an image was already made, or one that changes the length (append,
+  shorten);
+- the source's count and status after any such change.
 
 ## PNG and JPEG property inputs without a probe
 

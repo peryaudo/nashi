@@ -19,6 +19,20 @@ declared in `Sources/CoreGraphics/CFTypes.swift`, and the other three are Swift 
 - `reflected_CGDataProvider`
 - `reflected_CGImage`
 
+## Mutable and bridged data without a probe
+
+Open, not verified against the oracle: review findings on `CGDataProvider.init(data:)`
+and `data`. `provider_mutable_false` and `provider_mutable_true` change one byte in place
+and no probe changes the length or compares `data` with the object passed in. What is
+said of the target comes from the memo. Each needs a new probe.
+
+- An `NSMutableData` appended to, or shortened below what the image needs, after the
+  provider and the image are made: the length and bytes of `provider.data` and the
+  image's pixels, read and drawn. The target reads the object as it is at each use;
+  drawing takes bytes past its end as zero.
+- Whether `data` of a provider made of a `CFData`, immutable or mutable, is `===` the
+  object passed in. The target gives that object.
+
 ## Members without specified behavior
 
 Since 2026-12-19 these have `api-docs` entries with compile probes (`docs/spec/CoreGraphics/CGImageInventory.md`).
