@@ -9,12 +9,11 @@ The area needs a few members of types that are larger than it. These types have 
 `api-docs/UIKit.json`, and the entries stand under the area of the type, which has to complete them. None of these areas, nor
 `UIKit/UIResponder`, has an item in the backlog on 2026-12-19. `UIViewController` is transcribed whole by
 `UIKit/UIViewController`; its gaps are in `docs/known-gaps/UIKit/UIViewController.md`.
+`UIApplication`, its `LaunchOptionsKey` and `UIApplicationDelegate` have since been transcribed whole by `UIKit/UIApplication`;
+their gaps are in `docs/known-gaps/UIKit/UIApplication.md`.
 
 | Type | Entries made here | Left out |
 |---|---|---|
-| `UIApplication` | `shared`, `delegate`, `applicationState`, `State` (whole), `LaunchOptionsKey`, the two notifications | scenes, background tasks, opening URLs, event and action dispatch, icons, content size, idle timer, remote events, the other notifications and the message types, the deprecated members (`windows`, `keyWindow` and so on), the conformances |
-| `UIApplication.LaunchOptionsKey` | the type, `init(rawValue:)`, `rawValue`, the conformances | the deprecated keys |
-| `UIApplicationDelegate` | the two launch methods, `applicationDidBecomeActive(_:)`, `window`, `main()` | every other method |
 | `UIScreen` | `main`, `bounds`, `scale`, `nativeBounds`, `nativeScale` | coordinate spaces, brightness, modes, overscan, EDR, latency, capture, notifications, `screens`, the conformances |
 | `UIWindow` | the two frame initializers, `rootViewController`, `screen`, the key window members, `makeKeyAndVisible()`, inherited `isHidden` and `layoutSubviews()` | `init(windowScene:)`, `windowScene`, `windowLevel` with `Level`, coordinate conversion, `sendEvent(_:)`, the notifications and message types, layout guides, the conformances |
 

@@ -10774,7 +10774,7 @@
       "url": "https://developer.apple.com/documentation/uikit/uiapplication/launchoptionskey",
       "area": "UIKit/UIApplication",
       "compileProbe": "UIKit/AppLaunch/compile_type_UIApplication_LaunchOptionsKey",
-      "membersTranscribed": false
+      "membersTranscribed": true
     },
     {
       "name": "UIApplication.LaunchOptionsKey:Equatable",
