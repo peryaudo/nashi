@@ -17,7 +17,7 @@ measurements. A piece is a Latin word or mark, a letter with its combining mark,
 space or a line break (LF, CR LF, CR, U+2028, U+2029), and in BIZ UDGothic also a kana, a kanji, a
 fullwidth form, Japanese punctuation or U+3000. One case in five takes a size, a width, a height or a
 text at the edge: a size of 0, below 0, very small or very large, a width of 0 or less, very small or
-very large, no text or only blanks. Half the texts keep their blanks apart and do not end in one.
+very large, no text or only blanks. `frame` and `suggest` pass the width and height as given. Half the texts keep their blanks apart and do not end in one.
 
 Operations change the case or measure it, and any sequence of them runs. The text starts empty, the
 font at BIZUDGothic-Regular 16 and the width at 100.

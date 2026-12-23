@@ -199,7 +199,7 @@ private func truncation(_ state: State, _ operation: LineOperation) -> [String: 
 
 private func frame(_ state: State, height: CGFloat) -> [String: Any] {
     let setter = CTFramesetterCreateWithAttributedString(state.attributed(state.text))
-    let path = CGPath(rect: CGRect(x: 0, y: 0, width: max(0, state.width), height: max(0, height)), transform: nil)
+    let path = CGPath(rect: CGRect(x: 0, y: 0, width: state.width, height: height), transform: nil)
     let frame = CTFramesetterCreateFrame(setter, CFRangeMake(0, 0), path, nil)
     let lines = CTFrameGetLines(frame) as! [CTLine]
     var origins = [CGPoint](repeating: .zero, count: lines.count)
@@ -219,7 +219,7 @@ private func suggestion(_ state: State, height: CGFloat) -> [String: Any] {
     let setter = CTFramesetterCreateWithAttributedString(state.attributed(state.text))
     var fit = CFRangeMake(0, 0)
     let size = CTFramesetterSuggestFrameSizeWithConstraints(
-        setter, CFRangeMake(0, 0), nil, CGSize(width: max(0, state.width), height: max(0, height)), &fit)
+        setter, CFRangeMake(0, 0), nil, CGSize(width: state.width, height: height), &fit)
     return ["width": Double(size.width), "height": Double(size.height), "fit": [fit.location, fit.length]]
 }
 

@@ -61,6 +61,10 @@ LEFT_OUT = [
 ]
 BLANK_END = [font("BIZUDGothic-Regular", 20), append("ab "), truncate(2, "\u2026", 0.5)]
 
+# A negative width reaches Core Text as given: a path's rectangle of it spans the same width, and a
+# constraint of it fits no line.
+NEGATIVE = KANA[:2] + [op("width", value="-50"), op("frame", height="100"), op("suggest", height="10000")]
+
 REFUSED = [
     op("unknown"),
     font("Helvetica", 12),
@@ -80,7 +84,7 @@ REFUSED = [
 TASKS = [
     {"seeds": (0, 1000)}, {"seeds": (0, 1000)}, {"seeds": (31, 20)},
     {"batch": batch(FIXED)}, {"batch": batch(CARETS)}, {"batch": batch(LEFT_OUT)}, {"batch": batch(BLANK_END)},
-    {"batch": batch([])},
+    {"batch": batch([])}, {"batch": batch(NEGATIVE)},
 ] + [{"batch": batch([operation]), "refused": True} for operation in REFUSED]
 
 
@@ -183,6 +187,10 @@ def verify(answers):
     empty = answers[7][1].get("fixed", {})
     if values(empty) != []:
         yield "an empty case did not record an empty result"
-    for operation, (_, outcome) in zip(REFUSED, answers[8:]):
+    negative = values(answers[8][1].get("fixed", {}))
+    if negative is None or [line["range"] for line in negative[-2]["lines"]] != [[0, 2], [2, 2]] \
+            or negative[-1] != {"width": 0.0, "height": 0.0, "fit": [0, 0]}:
+        yield "a negative width did not reach the frame and the suggested size"
+    for operation, (_, outcome) in zip(REFUSED, answers[9:]):
         if not outcome or "refused" not in outcome:
             yield f"a malformed operation was not refused: {operation}"
