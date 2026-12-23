@@ -43,6 +43,8 @@ public func CTLineDraw(_ line: CTLine, _ context: CGContext) {
     guard let font = line.font, !line.text.isEmpty else { return }
     let matrix = context.textMatrix
     guard matrix.isFinite else { nashiUnimplemented(member) }
+    // Nor is it recorded what a truncated or justified line, or one with a tab, draws.
+    guard line.composition == nil, !line.text.contains("\t") else { nashiUnimplemented(member) }
     // The paint of every UTF-16 unit of the text without its line separators, as glyph clusters
     // count them. A character that shaping removes takes the paint of the one behind it, whose
     // cluster starts at it.

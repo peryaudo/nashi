@@ -265,7 +265,9 @@ gives the observation that would settle each of the first four.
   another one that stands first (`unit_surrogate`, width 60), a one-glyph accented letter (`unit_composed`, widths 40
   and 50), the joined tone letters (`unit_tone_letters`, width 50) and pairs of `A` and `V` in Liberation Sans
   (`kerning_end`). Not recorded: a surrogate pair behind a first character of one UTF-16 unit; a composed character of
-  several glyphs, or the kana with U+309A behind the first; other joined glyphs and kerned pairs.
+  several glyphs, or the kana with U+309A behind the first; other joined glyphs and kerned pairs. The surrogate
+  pair and composed characters (of several glyphs, or on a letter from U+0300 on) trap; joined glyphs and kerned
+  pairs follow the recorded rule, since only their identity tells them apart.
 - White space at a `middle` cut beyond the records. Recorded without a token: U+0020, U+3000, U+00A0, a line feed, a
   run of two spaces and U+3000, and tabs (`trailing_space_kinds`). Recorded with a token: a single U+0020, U+3000,
   U+00A0 or line feed (`end_spaces_before_token`), tabs and trailing white space (`trailing_space_kinds`,
@@ -277,6 +279,9 @@ gives the observation that would settle each of the first four.
   `justify_squeeze` and `justify_single_word`. The marks that `justify_japanese_punctuation` records one by one, and
   its fullwidth letters, stand in lines with spaces (the fullwidth alphabets apart).
 - A justified line with spaces of two sizes.
+- Squeezing a line without spaces that holds only kana and Japanese punctuation.
+- The offsets of a justified truncated line, and cutting one whose source had only lost its trailing white space.
+- `CTLineDraw` of a truncated or justified line, or of a line with a tab.
 - `CTLineCreateTruncatedLine`: a truncation type other than the three; white space other than U+0020, U+3000,
   U+00A0, tabs and line breaks at a cut; `start` without a token keeping a supplementary character behind its
   first.

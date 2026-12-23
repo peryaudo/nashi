@@ -76,10 +76,7 @@ internal extension CTLine {
     /// The characters in visual order. Those that shaping joins into one glyph share its
     /// advance equally.
     func caretUnits(member: String) -> [CaretUnit] {
-        if let composition {
-            guard font?.hasIdentityMatrix != false else { nashiUnimplemented(member) }
-            return composition.caretUnits(member: member)
-        }
+        if let composition { return composition.caretUnits(member: member) }
         guard let font else { return [] }
         var advances: [Int: CGFloat] = [:]
         var adjustments: [Int: CGFloat] = [:]

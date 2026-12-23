@@ -252,6 +252,44 @@ func testDrawingColors() {
         precondition(!second.isEmpty && second.allSatisfy { $0.r == $0.g && $0.g == $0.b }, "second glyph is not black")
     }
 }
+// What the closed probe set of docs/spec/CoreText/Truncation.md leaves open.
+func testUnrecordedCut(_ mode: String, _ font: CTFont) {
+    func line(_ text: String, _ font: CTFont) -> CTLine {
+        CTLineCreateWithAttributedString(
+            NSAttributedString(string: text, attributes: [NSAttributedString.Key(kCTFontAttributeName): font]))
+    }
+    func width(_ line: CTLine) -> Double { CTLineGetTypographicBounds(line, nil, nil, nil) }
+    let token = line("\u{2026}", font)
+    let context = CGContext(data: nil, width: 64, height: 64, bitsPerComponent: 8, bytesPerRow: 0,
+        space: CGColorSpaceCreateDeviceRGB(), bitmapInfo: CGImageAlphaInfo.premultipliedLast.rawValue)!
+    switch mode {
+    case "squeezeKana":
+        precondition(CTFontManagerRegisterFontsForURL(URL(fileURLWithPath: CommandLine.arguments[2]), .process, nil))
+        let kana = line("\u{3042}\u{3044}\u{3046}", CTFontCreateWithName("BIZUDGothic-Regular", 20, nil))
+        _ = CTLineCreateJustifiedLine(kana, 1, width(kana) - 4)
+    case "cutComposed":
+        let text = line("abq\u{301}cd", font)
+        _ = CTLineCreateTruncatedLine(text, width(text) - 1, .start, nil)
+    case "cutEmSpace":
+        _ = CTLineCreateTruncatedLine(line("abc\u{2003}defghijklmnop", font), 61, .end, token)
+    case "cutSpaceRun":
+        _ = CTLineCreateTruncatedLine(line("abc   defghijklmnop", font), 106, .middle, token)
+    case "justifiedOffsets":
+        let cut = CTLineCreateTruncatedLine(line("abcdefghij", font), 60, .end, token)!
+        let justified = CTLineCreateJustifiedLine(cut, 1, width(cut) + 30)!
+        _ = CTLineGetOffsetForStringIndex(justified, 1, nil)
+    case "justifiedStrippedCut":
+        let spaced = line("Hello   ", font)
+        let trimmed = CTLineCreateTruncatedLine(spaced,
+            width(spaced) - CTLineGetTrailingWhitespaceWidth(spaced) + 1, .end, token)!
+        let justified = CTLineCreateJustifiedLine(trimmed, 1, width(trimmed) + 30)!
+        _ = CTLineCreateTruncatedLine(justified, 20, .end, token)
+    case "drawTruncated":
+        CTLineDraw(CTLineCreateTruncatedLine(line("abcdefghij", font), 60, .end, token)!, context)
+    default:
+        CTLineDraw(line("A\tB", font), context)
+    }
+}
 func testUnsupported(_ mode: String) {
     let url = URL(fileURLWithPath: CommandLine.arguments[1])
     precondition(CTFontManagerRegisterFontsForURL(url, .process, nil))
@@ -259,6 +297,9 @@ func testUnsupported(_ mode: String) {
     let key = NSAttributedString.Key(kCTFontAttributeName)
     let attributed = NSMutableAttributedString(string: "AB", attributes: [key: font])
     switch mode {
+    case "squeezeKana", "cutComposed", "cutEmSpace", "cutSpaceRun", "justifiedOffsets", "justifiedStrippedCut",
+         "drawTruncated", "drawTab":
+        testUnrecordedCut(mode, font)
     case "matrixOffset", "matrixIndex", "matrixCarets", "matrixBounds", "matrixLanguageExtents":
         var stretch = CGAffineTransform(a: 2, b: 0, c: 0, d: 1.5, tx: 0, ty: 0)
         let stretched = CTFontCreateWithName("LiberationSans", 16, &stretch)

@@ -58,6 +58,8 @@ internal final class LineComposition {
     var sharesFirstWidth = false
     /// The line only lost its trailing white space.
     var isStripped = false
+    /// The line was justified from a stripped one: what cutting it again gives is not recorded.
+    var isCutUnrecorded = false
     /// String indexes, from the line's start, whose offset is not recorded.
     var unknownOffsets: Range<Int>?
     /// String indexes, from the line's start, whose offset is 0.
@@ -249,7 +251,9 @@ public func CTLineCreateTruncatedLine(
     // A NaN width fails too.
     guard width >= 0, !(tokenWidth > width) else { return nil }
     if line.width <= width { return line }
-    guard [.start, .end, .middle].contains(truncationType) else { nashiUnimplemented(member) }
+    guard [.start, .end, .middle].contains(truncationType), line.composition?.isCutUnrecorded != true else {
+        nashiUnimplemented(member)
+    }
     let groups = line.groups(member: member).filter { !$0.isDiscarded }
     let length = line.range.length
     // Only the trailing white space overflows: the line loses it and gets no token.
@@ -280,6 +284,13 @@ public func CTLineCreateTruncatedLine(
     // A glyph cut off before the kept end leaves its later characters behind, without width.
     var leftover: LineGroup?
 
+    /// The blank characters left out at a cut. Other white space is not recorded there, nor is a
+    /// run of them beside a token at a `middle` cut.
+    func requireRecorded(_ blanks: [LineGroup.Kind]) {
+        guard !blanks.contains(.otherBlank),
+              !(truncationType == .middle && hasToken && blanks.count > 1) else { nashiUnimplemented(member) }
+    }
+
     /// Keeps the beginning within `room`, without the blank characters at the cut.
     func keepBeginning(_ room: CGFloat) {
         let count = fitting(groups, room)
@@ -294,7 +305,12 @@ public func CTLineCreateTruncatedLine(
             removedStart = (last?.isHidden == true ? last?.start : last?.end) ?? 0
         }
         var trimmed = 0
-        while head.last?.kind.isBlank == true { trimmed += head.removeLast().length }
+        var blanks: [LineGroup.Kind] = []
+        while head.last?.kind.isBlank == true {
+            blanks.append(head[head.count - 1].kind)
+            trimmed += head.removeLast().length
+        }
+        requireRecorded(blanks)
         if trimmed > 0 {
             removedStart = head.last?.pieces.last?.end ?? 0
             newLength = length - trimmed
@@ -304,11 +320,14 @@ public func CTLineCreateTruncatedLine(
     /// Keeps the end of the line from the `from`th group on, without the blank characters at the cut.
     func keepEnd(from: Int) {
         var from = from
-        var trimmed = false
+        var blanks: [LineGroup.Kind] = []
         while from < groups.count && (groups[from].kind.isBlank || groups[from].isHidden) {
-            trimmed = trimmed || groups[from].kind.isBlank
+            if groups[from].kind.isBlank { blanks.append(groups[from].kind) }
             from += 1
         }
+        // The white space the line ends in is not at a cut.
+        if from < groups.count { requireRecorded(blanks) }
+        let trimmed = !blanks.isEmpty
         tail = Array(groups[from...])
         removedEnd = tail.first?.pieces.first?.start ?? length
         guard !trimmed, from > 0, !tail.isEmpty else { return }
@@ -359,7 +378,9 @@ public func CTLineCreateTruncatedLine(
         }
         var first = groups.filter { $0.pieces[0].start >= removedEnd }
         if first.isEmpty {
-            first = hidden(CTLine(text: " ", font: font, location: 0, member: member).groups(member: member))
+            let space = CTLine(text: " ", font: font, paints: [TextPaint(color: nil, fromContext: nil)],
+                               location: 0, member: member)
+            first = hidden(space.groups(member: member))
         }
         tail = first + hidden(groups)
     }
@@ -432,6 +453,14 @@ public func CTLineCreateTruncatedLine(
     } else if head.isEmpty {
         // Without a token a line that keeps nothing is no line.
         if tail.isEmpty { return nil }
+        // Behind the first character, a composed one is recorded as one glyph on a Latin letter.
+        if tail.dropFirst().contains(where: {
+            $0.character.unicodeScalars.count > 1 && $0.kind == .ordinary
+                && ($0.glyphCount > 1 || $0.character.unicodeScalars.first!.value >= 0x300)
+                && $0.pieces.count == 1
+        }) {
+            nashiUnimplemented(member)
+        }
         let kept = (leftover.map { [$0] } ?? []) + tail
         if newLength < length {
             // A beginning of blank characters only, left out again, gives the end one caret pair.
@@ -572,6 +601,14 @@ public func CTLineCreateJustifiedLine(
     guard spaceSizes.count <= 1 else { nashiUnimplemented(member) }
     let unit = spaceSizes.first ?? size(first)
 
+    // Squeezing a line without spaces is recorded only where letters or ideographs stand in it.
+    if room < 0 && spaces.isEmpty && doubled.isEmpty {
+        let scripts = groups[first...shown].map { Script($0.character) }
+        if scripts.contains(.kana) && scripts.allSatisfy({ $0 == .kana || $0 == .punctuation }) {
+            nashiUnimplemented(member)
+        }
+    }
+
     var added = Array(repeating: CGFloat(0), count: last)
     if !room.isFinite && spaces.count + doubled.count > 0 {
         // As recorded for an infinite width and a NaN factor: the letters take their limit and
@@ -666,6 +703,13 @@ public func CTLineCreateJustifiedLine(
     }
     let composition = LineComposition(groups)
     composition.sharesFirstWidth = line.composition?.sharesFirstWidth == true
+    // The offsets and the stripped state of a truncated source are not recorded after justifying.
+    if let source = line.composition {
+        composition.isCutUnrecorded = source.isStripped || source.isCutUnrecorded
+        if source.zeroOffsets != nil || source.unknownOffsets != nil || source.splitOffset != nil {
+            composition.unknownOffsets = 0..<line.range.length + 1
+        }
+    }
     return CTLine(of: line, composition: composition, length: line.range.length,
                   width: room.isFinite ? visible + room : .nan, trailing: 0)
 }

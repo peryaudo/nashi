@@ -233,7 +233,15 @@ class BuildTests(unittest.TestCase):
                                  ("matrixIndex", "CTLineGetStringIndexForPosition(_:_:)"),
                                  ("matrixCarets", "CTLineEnumerateCaretOffsets(_:_:)"),
                                  ("matrixBounds", "CTLineGetBoundsWithOptions(_:_:)"),
-                                 ("matrixLanguageExtents", "CTLineGetBoundsWithOptions(_:_:)")):
+                                 ("matrixLanguageExtents", "CTLineGetBoundsWithOptions(_:_:)"),
+                                 ("squeezeKana", "CTLineCreateJustifiedLine(_:_:_:)"),
+                                 ("cutComposed", "CTLineCreateTruncatedLine(_:_:_:_:)"),
+                                 ("cutEmSpace", "CTLineCreateTruncatedLine(_:_:_:_:)"),
+                                 ("cutSpaceRun", "CTLineCreateTruncatedLine(_:_:_:_:)"),
+                                 ("justifiedOffsets", "CTLineGetOffsetForStringIndex(_:_:_:)"),
+                                 ("justifiedStrippedCut", "CTLineCreateTruncatedLine(_:_:_:_:)"),
+                                 ("drawTruncated", "CTLineDraw(_:_:)"),
+                                 ("drawTab", "CTLineDraw(_:_:)")):
                 with self.subTest(mode=mode):
                     rejected = subprocess.run([*command, mode], cwd=scratch, env=environment,
                                               capture_output=True, text=True, timeout=HANG_LIMIT)
