@@ -21,28 +21,31 @@ private func nonisolatedDefaultReference(_ app: UIApplication, _ category: UIApp
 
 @MainActor
 func probe_UIKit_UIApplication_compile_UIApplication_core(_ r: Recorder) {
-    let _: NSNotification.Name = UIApplication.backgroundRefreshStatusDidChangeNotification
-    let _: NSNotification.Name = UIApplication.protectedDataDidBecomeAvailableNotification
-    let _: NSNotification.Name = UIApplication.protectedDataWillBecomeUnavailableNotification
-    let _: NSNotification.Name = UIApplication.userDidTakeScreenshotNotification
-    let _: NSNotification.Name = UIApplication.didEnterBackgroundNotification
-    let _: NSNotification.Name = UIApplication.willEnterForegroundNotification
-    let _: NSNotification.Name = UIApplication.willTerminateNotification
-    let _: NSNotification.Name = UIApplication.didReceiveMemoryWarningNotification
-    let _: NSNotification.Name = UIApplication.significantTimeChangeNotification
-    let _: TimeInterval = UIApplication.backgroundFetchIntervalMinimum
-    let _: TimeInterval = UIApplication.backgroundFetchIntervalNever
-    let _: String = UIApplication.openNotificationSettingsURLString
-    if #available(iOS 18.3, *) {
-        let _: String = UIApplication.openDefaultApplicationsSettingsURLString
-    }
-    let _: NSExceptionName = UIApplication.invalidInterfaceOrientationException
-    let _: (UIApplication, Bool) -> Bool = { app, x0 in app.isIdleTimerDisabled = x0; return app.isIdleTimerDisabled }
-    let _: (UIApplication, Bool) -> Bool = { app, x0 in app.applicationSupportsShakeToEdit = x0; return app.applicationSupportsShakeToEdit }
-    let _: (UIApplication) -> UIContentSizeCategory = { app in app.preferredContentSizeCategory }
-    _ = nonisolatedReferences
-    if #available(iOS 18.2, *) {
-        _ = nonisolatedDefaultReference
+    // Never called: the references are type-checked and no value without a golden is evaluated.
+    let _: @MainActor () -> Void = {
+        let _: NSNotification.Name = UIApplication.backgroundRefreshStatusDidChangeNotification
+        let _: NSNotification.Name = UIApplication.protectedDataDidBecomeAvailableNotification
+        let _: NSNotification.Name = UIApplication.protectedDataWillBecomeUnavailableNotification
+        let _: NSNotification.Name = UIApplication.userDidTakeScreenshotNotification
+        let _: NSNotification.Name = UIApplication.didEnterBackgroundNotification
+        let _: NSNotification.Name = UIApplication.willEnterForegroundNotification
+        let _: NSNotification.Name = UIApplication.willTerminateNotification
+        let _: NSNotification.Name = UIApplication.didReceiveMemoryWarningNotification
+        let _: NSNotification.Name = UIApplication.significantTimeChangeNotification
+        let _: TimeInterval = UIApplication.backgroundFetchIntervalMinimum
+        let _: TimeInterval = UIApplication.backgroundFetchIntervalNever
+        let _: String = UIApplication.openNotificationSettingsURLString
+        if #available(iOS 18.3, *) {
+            let _: String = UIApplication.openDefaultApplicationsSettingsURLString
+        }
+        let _: NSExceptionName = UIApplication.invalidInterfaceOrientationException
+        let _: (UIApplication, Bool) -> Bool = { app, x0 in app.isIdleTimerDisabled = x0; return app.isIdleTimerDisabled }
+        let _: (UIApplication, Bool) -> Bool = { app, x0 in app.applicationSupportsShakeToEdit = x0; return app.applicationSupportsShakeToEdit }
+        let _: (UIApplication) -> UIContentSizeCategory = { app in app.preferredContentSizeCategory }
+        _ = nonisolatedReferences
+        if #available(iOS 18.2, *) {
+            _ = nonisolatedDefaultReference
+        }
     }
     r.record("compiled", true)
 }

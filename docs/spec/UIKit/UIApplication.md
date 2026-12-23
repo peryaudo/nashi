@@ -160,13 +160,15 @@ The questions U1 to U16 and what the goldens of the named probes (`UIKit/UIAppli
 - U8. In the foreground `backgroundTimeRemaining` is `Double.greatestFiniteMagnitude`, with a task and without
   (`background_time_without_task`, `..._with_task`).
 - U9. `canOpenURL` is false for the made-up scheme, in capitals too, and for a relative path, and true for
-  `openSettingsURLString` (`can_open_*`).
+  `openSettingsURLString` (`can_open_*`). `can_open_settings_scheme_capitals` asks the same of `APP-SETTINGS:`;
+  it has no golden yet.
 - U10 to U12. `open` of the made-up scheme or of a relative path completes with false, also with `universalLinksOnly`
   and in the asynchronous form. The completion runs on the main thread, not before `open` returns, and after a block
   queued on the main queue just after `open`. A nil completion is accepted. No life cycle notification follows
   (`open_*`); none follows a background task either (`background_task_posts_no_life_cycle`).
 - U13. `openSettingsURLString` is `app-settings:`, which `URL(string:)` takes with the scheme `app-settings`
-  (`settings_string_text`, `settings_string_url`).
+  (`settings_string_text`, `settings_string_url`). `open_external_option_key_strings` records the `rawValue` of
+  `OpenExternalURLOptionsKey.universalLinksOnly` and `.eventAttribution`; it has no golden yet.
 - U14. `connectedScenes` gives the same object each time (`connected_scenes_same_element`, `..._after_run_loop`).
 - U15. A `sendAction` from inside an action is delivered at once; both calls return true (`send_action_reentrant`).
   A method returning false still counts as handled (`send_action_method_returning_false`).
@@ -191,12 +193,21 @@ itself shows only its own order. These need apps of Nashi's own whose launch is 
 - The return to the foreground, a memory warning and termination: the oracle's app-launch request has no way to cause
   them. Settles D3, D7 and D8.
 - `canOpenURL` for a declared scheme that no app handles: an app with `LSApplicationQueriesSchemes`.
-- The identifier of an app's first background task (the target counts from 1) and `canOpenURL` of the Settings string
-  with its scheme in capitals (the target compares schemes without case): a probe in a process of its own for the first,
-  a probe for the second.
+- Whether `applicationDidFinishLaunching(_:)` is called for a delegate that does not implement
+  `application(_:didFinishLaunchingWithOptions:)`, and where it stands. The sceneless app above has that shape: it
+  implements `applicationDidFinishLaunching(_:)` and neither `application(_:willFinishLaunchingWithOptions:)` nor
+  `application(_:didFinishLaunchingWithOptions:)`. It logs the call and sets up its window there, and registers its
+  notification observers in the delegate's `init()`, so that the rest of the log arrives whether or not the method is
+  called. No probe can show this: the probe host has launched before a probe runs.
+- The raw value of the first identifier of a process. The same app, on its first `applicationDidBecomeActive`, before
+  anything else begins a task, calls `beginBackgroundTask(expirationHandler:)`, logs the identifier's `rawValue` and
+  ends the task. No probe can record it: the oracle runs the probes of a request in one process, so the value a probe
+  sees depends on the tasks begun before it. The probes record the differences between successive identifiers.
+
+Until the first identifier is recorded, the target's counting from 1 is Nashi's own choice.
 
 `Tests/LifeCycleApp` is the sceneless app of the first item above; `Tests/app-recordings/UIKit_UIApplication.json` asks
-for its recording. Until that is committed, the target's order is D2 to D4, with the delegate method before the
+for its recording; the two items before this paragraph are part of what it has to log. Until that is committed, the target's order is D2 to D4, with the delegate method before the
 notification where D4 leaves it open (the way into the background).
 
 ## Advice to the probe author
