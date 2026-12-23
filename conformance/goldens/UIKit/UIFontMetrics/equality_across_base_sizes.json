@@ -1,0 +1,23 @@
+{
+  "probe": "UIKit/UIFontMetrics/equality_across_base_sizes",
+  "records": [
+    {
+      "key": "scaledFaces",
+      "kind": "value",
+      "value": ["BIZUDGothic-Regular", "BIZUDGothic-Regular"]
+    },
+    {
+      "key": "scaledPointSizes",
+      "kind": "value",
+      "value": [17.0, 17.0]
+    },
+    {
+      "key": "scaled",
+      "kind": "value",
+      "value": [false, true, false]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d53fcc1a3620de3c9a8101fca7f9a9dae1d14962e8d27d38d25acf4e0b9bb179"
+}

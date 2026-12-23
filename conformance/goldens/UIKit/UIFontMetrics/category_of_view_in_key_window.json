@@ -1,0 +1,18 @@
+{
+  "probe": "UIKit/UIFontMetrics/category_of_view_in_key_window",
+  "records": [
+    {
+      "key": "inWindow",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "category",
+      "kind": "value",
+      "value": "UICTContentSizeCategoryL"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "af0bf5e299a96df54aa7098eeeb6995895bec29efd6dd70a4249bfdff2a7da17"
+}

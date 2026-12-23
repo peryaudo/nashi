@@ -1,0 +1,53 @@
+{
+  "probe": "UIKit/UIFontMetrics/equality_across_text_styles",
+  "records": [
+    {
+      "key": "headlineFaces",
+      "kind": "value",
+      "value": ["BIZUDGothic-Regular", "BIZUDGothic-Regular"]
+    },
+    {
+      "key": "headlinePointSizes",
+      "kind": "value",
+      "value": [17.0, 17.0]
+    },
+    {
+      "key": "headline",
+      "kind": "value",
+      "value": [false, false, false]
+    },
+    {
+      "key": "caption1Faces",
+      "kind": "value",
+      "value": ["BIZUDGothic-Regular", "BIZUDGothic-Regular"]
+    },
+    {
+      "key": "caption1PointSizes",
+      "kind": "value",
+      "value": [17.0, 17.0]
+    },
+    {
+      "key": "caption1",
+      "kind": "value",
+      "value": [false, false, false]
+    },
+    {
+      "key": "largeTitleFaces",
+      "kind": "value",
+      "value": ["BIZUDGothic-Regular", "BIZUDGothic-Regular"]
+    },
+    {
+      "key": "largeTitlePointSizes",
+      "kind": "value",
+      "value": [17.0, 17.0]
+    },
+    {
+      "key": "largeTitle",
+      "kind": "value",
+      "value": [false, false, false]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2d8c870b89ca207a8ab54aefa988da3906593220524f356c4e05d6c7d32252cf"
+}

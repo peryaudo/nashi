@@ -1,0 +1,38 @@
+{
+  "probe": "UIKit/UIFontMetrics/equality_with_zero_maximum",
+  "records": [
+    {
+      "key": "largeFaces",
+      "kind": "value",
+      "value": ["BIZUDGothic-Regular", "BIZUDGothic-Regular"]
+    },
+    {
+      "key": "largePointSizes",
+      "kind": "value",
+      "value": [17.0, 17.0]
+    },
+    {
+      "key": "large",
+      "kind": "value",
+      "value": [true, true, true]
+    },
+    {
+      "key": "largestFaces",
+      "kind": "value",
+      "value": ["BIZUDGothic-Regular", "BIZUDGothic-Regular"]
+    },
+    {
+      "key": "largestPointSizes",
+      "kind": "value",
+      "value": [48.0, 48.0]
+    },
+    {
+      "key": "largest",
+      "kind": "value",
+      "value": [true, true, true]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2de169e4ab504cf02751e9f1a80901eb70d5b7d271dcf5f62df8c762d15e239e"
+}

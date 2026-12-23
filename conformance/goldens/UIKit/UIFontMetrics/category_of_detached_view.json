@@ -1,0 +1,13 @@
+{
+  "probe": "UIKit/UIFontMetrics/category_of_detached_view",
+  "records": [
+    {
+      "key": "category",
+      "kind": "value",
+      "value": "UICTContentSizeCategoryL"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7a47739c232f836a8d3fc719ed470a16cd97652b4ed75c30d5e20bfe19756e8a"
+}
