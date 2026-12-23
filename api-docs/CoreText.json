@@ -2477,8 +2477,9 @@
       "availability": {},
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/coretext/ctfontdescriptor",
-      "area": "CoreText/FontMetrics",
-      "compileProbe": "CoreText/FontMetrics/compile_type_CTFontDescriptor"
+      "area": "CoreText/FontDescriptors",
+      "compileProbe": "CoreText/FontMetrics/compile_type_CTFontDescriptor",
+      "membersTranscribed": true
     },
     {
       "name": "UniChar",
@@ -3016,6 +3017,2395 @@
       "url": "https://developer.apple.com/documentation/coretext/ctframegetpath(_:)",
       "area": "CoreText/Typesetter",
       "compileProbe": "CoreText/Typesetter/compile_CTFrameGetPath"
+    },
+    {
+      "name": "CTFontDescriptor:Equatable",
+      "kind": "conformance",
+      "declaration": "extension CTFontDescriptor : Equatable",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coretext/ctfontdescriptor",
+      "area": "CoreText/FontDescriptors",
+      "compileProbe": "CoreText/FontDescriptors/compile_conformances"
+    },
+    {
+      "name": "CTFontDescriptor:Hashable",
+      "kind": "conformance",
+      "declaration": "extension CTFontDescriptor : Hashable",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coretext/ctfontdescriptor",
+      "area": "CoreText/FontDescriptors",
+      "compileProbe": "CoreText/FontDescriptors/compile_conformances"
+    },
+    {
+      "name": "CTFontDescriptor.==(_:_:)",
+      "kind": "operator",
+      "declaration": "static func == (lhs: CTFontDescriptor, rhs: CTFontDescriptor) -> Bool",
+      "requirementOf": "Equatable",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swift/equatable/==(_:_:)",
+      "area": "CoreText/FontDescriptors",
+      "compileProbe": "CoreText/FontDescriptors/compile_equatable_members"
+    },
+    {
+      "name": "CTFontDescriptor.hash(into:)",
+      "kind": "method",
+      "declaration": "func hash(into hasher: inout Hasher)",
+      "requirementOf": "Hashable",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swift/hashable/hash(into:)",
+      "area": "CoreText/FontDescriptors",
+      "compileProbe": "CoreText/FontDescriptors/compile_equatable_members"
+    },
+    {
+      "name": "CTFontDescriptor.hashValue",
+      "kind": "property",
+      "declaration": "var hashValue: Int { get }",
+      "requirementOf": "Hashable",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swift/hashable/hashvalue",
+      "area": "CoreText/FontDescriptors",
+      "compileProbe": "CoreText/FontDescriptors/compile_equatable_members"
+    },
+    {
+      "name": "CTFontDescriptorCreateWithNameAndSize(_:_:)",
+      "kind": "function",
+      "declaration": "func CTFontDescriptorCreateWithNameAndSize(_ name: CFString, _ size: CGFloat) -> CTFontDescriptor",
+      "availability": {
+        "iOS": "3.2",
+        "iPadOS": "3.2",
+        "macCatalyst": "13.1",
+        "macOS": "10.5",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coretext/ctfontdescriptorcreatewithnameandsize(_:_:)",
+      "area": "CoreText/FontDescriptors",
+      "compileProbe": "CoreText/FontDescriptors/compile_descriptor_functions"
+    },
+    {
+      "name": "CTFontDescriptorCreateWithAttributes(_:)",
+      "kind": "function",
+      "declaration": "func CTFontDescriptorCreateWithAttributes(_ attributes: CFDictionary) -> CTFontDescriptor",
+      "availability": {
+        "iOS": "3.2",
+        "iPadOS": "3.2",
+        "macCatalyst": "13.1",
+        "macOS": "10.5",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coretext/ctfontdescriptorcreatewithattributes(_:)",
+      "area": "CoreText/FontDescriptors",
+      "compileProbe": "CoreText/FontDescriptors/compile_descriptor_functions"
+    },
+    {
+      "name": "CTFontDescriptorCreateCopyWithAttributes(_:_:)",
+      "kind": "function",
+      "declaration": "func CTFontDescriptorCreateCopyWithAttributes(_ original: CTFontDescriptor, _ attributes: CFDictionary) -> CTFontDescriptor",
+      "availability": {
+        "iOS": "3.2",
+        "iPadOS": "3.2",
+        "macCatalyst": "13.1",
+        "macOS": "10.5",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coretext/ctfontdescriptorcreatecopywithattributes(_:_:)",
+      "area": "CoreText/FontDescriptors",
+      "compileProbe": "CoreText/FontDescriptors/compile_descriptor_functions"
+    },
+    {
+      "name": "CTFontDescriptorCreateCopyWithFamily(_:_:)",
+      "kind": "function",
+      "declaration": "func CTFontDescriptorCreateCopyWithFamily(_ original: CTFontDescriptor, _ family: CFString) -> CTFontDescriptor?",
+      "availability": {
+        "iOS": "7.0",
+        "iPadOS": "7.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.9",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coretext/ctfontdescriptorcreatecopywithfamily(_:_:)",
+      "area": "CoreText/FontDescriptors",
+      "compileProbe": "CoreText/FontDescriptors/compile_descriptor_functions"
+    },
+    {
+      "name": "CTFontDescriptorCreateCopyWithSymbolicTraits(_:_:_:)",
+      "kind": "function",
+      "declaration": "func CTFontDescriptorCreateCopyWithSymbolicTraits(_ original: CTFontDescriptor, _ symTraitValue: CTFontSymbolicTraits, _ symTraitMask: CTFontSymbolicTraits) -> CTFontDescriptor?",
+      "availability": {
+        "iOS": "7.0",
+        "iPadOS": "7.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.9",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coretext/ctfontdescriptorcreatecopywithsymbolictraits(_:_:_:)",
+      "area": "CoreText/FontDescriptors",
+      "compileProbe": "CoreText/FontDescriptors/compile_descriptor_functions"
+    },
+    {
+      "name": "CTFontDescriptorCreateMatchingFontDescriptors(_:_:)",
+      "kind": "function",
+      "declaration": "func CTFontDescriptorCreateMatchingFontDescriptors(_ descriptor: CTFontDescriptor, _ mandatoryAttributes: CFSet?) -> CFArray?",
+      "availability": {
+        "iOS": "3.2",
+        "iPadOS": "3.2",
+        "macCatalyst": "13.1",
+        "macOS": "10.5",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coretext/ctfontdescriptorcreatematchingfontdescriptors(_:_:)",
+      "area": "CoreText/FontDescriptors",
+      "compileProbe": "CoreText/FontDescriptors/compile_descriptor_functions"
+    },
+    {
+      "name": "CTFontDescriptorCreateMatchingFontDescriptor(_:_:)",
+      "kind": "function",
+      "declaration": "func CTFontDescriptorCreateMatchingFontDescriptor(_ descriptor: CTFontDescriptor, _ mandatoryAttributes: CFSet?) -> CTFontDescriptor?",
+      "availability": {
+        "iOS": "3.2",
+        "iPadOS": "3.2",
+        "macCatalyst": "13.1",
+        "macOS": "10.5",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coretext/ctfontdescriptorcreatematchingfontdescriptor(_:_:)",
+      "area": "CoreText/FontDescriptors",
+      "compileProbe": "CoreText/FontDescriptors/compile_descriptor_functions"
+    },
+    {
+      "name": "CTFontDescriptorCopyAttributes(_:)",
+      "kind": "function",
+      "declaration": "func CTFontDescriptorCopyAttributes(_ descriptor: CTFontDescriptor) -> CFDictionary",
+      "availability": {
+        "iOS": "3.2",
+        "iPadOS": "3.2",
+        "macCatalyst": "13.1",
+        "macOS": "10.5",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coretext/ctfontdescriptorcopyattributes(_:)",
+      "area": "CoreText/FontDescriptors",
+      "compileProbe": "CoreText/FontDescriptors/compile_descriptor_functions"
+    },
+    {
+      "name": "CTFontDescriptorCopyAttribute(_:_:)",
+      "kind": "function",
+      "declaration": "func CTFontDescriptorCopyAttribute(_ descriptor: CTFontDescriptor, _ attribute: CFString) -> CFTypeRef?",
+      "availability": {
+        "iOS": "3.2",
+        "iPadOS": "3.2",
+        "macCatalyst": "13.1",
+        "macOS": "10.5",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coretext/ctfontdescriptorcopyattribute(_:_:)",
+      "area": "CoreText/FontDescriptors",
+      "compileProbe": "CoreText/FontDescriptors/compile_descriptor_functions"
+    },
+    {
+      "name": "CTFontDescriptorGetTypeID()",
+      "kind": "function",
+      "declaration": "func CTFontDescriptorGetTypeID() -> CFTypeID",
+      "availability": {
+        "iOS": "3.2",
+        "iPadOS": "3.2",
+        "macCatalyst": "13.1",
+        "macOS": "10.5",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coretext/ctfontdescriptorgettypeid()",
+      "area": "CoreText/FontDescriptors",
+      "compileProbe": "CoreText/FontDescriptors/compile_descriptor_functions"
+    },
+    {
+      "name": "CTFontCreateWithFontDescriptor(_:_:_:)",
+      "kind": "function",
+      "declaration": "func CTFontCreateWithFontDescriptor(_ descriptor: CTFontDescriptor, _ size: CGFloat, _ matrix: UnsafePointer<CGAffineTransform>?) -> CTFont",
+      "availability": {
+        "iOS": "3.2",
+        "iPadOS": "3.2",
+        "macCatalyst": "13.1",
+        "macOS": "10.5",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coretext/ctfontcreatewithfontdescriptor(_:_:_:)",
+      "area": "CoreText/FontDescriptors",
+      "compileProbe": "CoreText/FontDescriptors/compile_font_functions"
+    },
+    {
+      "name": "CTFontCopyFontDescriptor(_:)",
+      "kind": "function",
+      "declaration": "func CTFontCopyFontDescriptor(_ font: CTFont) -> CTFontDescriptor",
+      "availability": {
+        "iOS": "3.2",
+        "iPadOS": "3.2",
+        "macCatalyst": "13.1",
+        "macOS": "10.5",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coretext/ctfontcopyfontdescriptor(_:)",
+      "area": "CoreText/FontDescriptors",
+      "compileProbe": "CoreText/FontDescriptors/compile_font_functions"
+    },
+    {
+      "name": "CTFontGetSymbolicTraits(_:)",
+      "kind": "function",
+      "declaration": "func CTFontGetSymbolicTraits(_ font: CTFont) -> CTFontSymbolicTraits",
+      "availability": {
+        "iOS": "3.2",
+        "iPadOS": "3.2",
+        "macCatalyst": "13.1",
+        "macOS": "10.5",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coretext/ctfontgetsymbolictraits(_:)",
+      "area": "CoreText/FontDescriptors",
+      "compileProbe": "CoreText/FontDescriptors/compile_font_functions"
+    },
+    {
+      "name": "CTFontCopyTraits(_:)",
+      "kind": "function",
+      "declaration": "func CTFontCopyTraits(_ font: CTFont) -> CFDictionary",
+      "availability": {
+        "iOS": "3.2",
+        "iPadOS": "3.2",
+        "macCatalyst": "13.1",
+        "macOS": "10.5",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coretext/ctfontcopytraits(_:)",
+      "area": "CoreText/FontDescriptors",
+      "compileProbe": "CoreText/FontDescriptors/compile_font_functions"
+    },
+    {
+      "name": "CTFontCreateCopyWithSymbolicTraits(_:_:_:_:_:)",
+      "kind": "function",
+      "declaration": "func CTFontCreateCopyWithSymbolicTraits(_ font: CTFont, _ size: CGFloat, _ matrix: UnsafePointer<CGAffineTransform>?, _ symTraitValue: CTFontSymbolicTraits, _ symTraitMask: CTFontSymbolicTraits) -> CTFont?",
+      "availability": {
+        "iOS": "3.2",
+        "iPadOS": "3.2",
+        "macCatalyst": "13.1",
+        "macOS": "10.5",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coretext/ctfontcreatecopywithsymbolictraits(_:_:_:_:_:)",
+      "area": "CoreText/FontDescriptors",
+      "compileProbe": "CoreText/FontDescriptors/compile_font_functions"
+    },
+    {
+      "name": "CTFontCreateCopyWithFamily(_:_:_:_:)",
+      "kind": "function",
+      "declaration": "func CTFontCreateCopyWithFamily(_ font: CTFont, _ size: CGFloat, _ matrix: UnsafePointer<CGAffineTransform>?, _ family: CFString) -> CTFont?",
+      "availability": {
+        "iOS": "3.2",
+        "iPadOS": "3.2",
+        "macCatalyst": "13.1",
+        "macOS": "10.5",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coretext/ctfontcreatecopywithfamily(_:_:_:_:)",
+      "area": "CoreText/FontDescriptors",
+      "compileProbe": "CoreText/FontDescriptors/compile_font_functions"
+    },
+    {
+      "name": "CTFontGetGlyphCount(_:)",
+      "kind": "function",
+      "declaration": "func CTFontGetGlyphCount(_ font: CTFont) -> CFIndex",
+      "availability": {
+        "iOS": "3.2",
+        "iPadOS": "3.2",
+        "macCatalyst": "13.1",
+        "macOS": "10.5",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coretext/ctfontgetglyphcount(_:)",
+      "area": "CoreText/FontDescriptors",
+      "compileProbe": "CoreText/FontDescriptors/compile_font_functions"
+    },
+    {
+      "name": "CTFontCopyCharacterSet(_:)",
+      "kind": "function",
+      "declaration": "func CTFontCopyCharacterSet(_ font: CTFont) -> CFCharacterSet",
+      "availability": {
+        "iOS": "3.2",
+        "iPadOS": "3.2",
+        "macCatalyst": "13.1",
+        "macOS": "10.5",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coretext/ctfontcopycharacterset(_:)",
+      "area": "CoreText/FontDescriptors",
+      "compileProbe": "CoreText/FontDescriptors/compile_font_functions"
+    },
+    {
+      "name": "CTFontCopyTable(_:_:_:)",
+      "kind": "function",
+      "declaration": "func CTFontCopyTable(_ font: CTFont, _ table: CTFontTableTag, _ options: CTFontTableOptions) -> CFData?",
+      "availability": {
+        "iOS": "3.2",
+        "iPadOS": "3.2",
+        "macCatalyst": "13.1",
+        "macOS": "10.5",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coretext/ctfontcopytable(_:_:_:)",
+      "area": "CoreText/FontDescriptors",
+      "compileProbe": "CoreText/FontDescriptors/compile_font_functions"
+    },
+    {
+      "name": "kCTFontURLAttribute",
+      "kind": "property",
+      "declaration": "let kCTFontURLAttribute: CFString",
+      "availability": {
+        "iOS": "3.2",
+        "iPadOS": "3.2",
+        "macCatalyst": "13.1",
+        "macOS": "10.6",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coretext/kctfonturlattribute",
+      "area": "CoreText/FontDescriptors",
+      "compileProbe": "CoreText/FontDescriptors/compile_key_constants"
+    },
+    {
+      "name": "kCTFontNameAttribute",
+      "kind": "property",
+      "declaration": "let kCTFontNameAttribute: CFString",
+      "availability": {
+        "iOS": "3.2",
+        "iPadOS": "3.2",
+        "macCatalyst": "13.1",
+        "macOS": "10.5",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coretext/kctfontnameattribute",
+      "area": "CoreText/FontDescriptors",
+      "compileProbe": "CoreText/FontDescriptors/compile_key_constants"
+    },
+    {
+      "name": "kCTFontDisplayNameAttribute",
+      "kind": "property",
+      "declaration": "let kCTFontDisplayNameAttribute: CFString",
+      "availability": {
+        "iOS": "3.2",
+        "iPadOS": "3.2",
+        "macCatalyst": "13.1",
+        "macOS": "10.5",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coretext/kctfontdisplaynameattribute",
+      "area": "CoreText/FontDescriptors",
+      "compileProbe": "CoreText/FontDescriptors/compile_key_constants"
+    },
+    {
+      "name": "kCTFontFamilyNameAttribute",
+      "kind": "property",
+      "declaration": "let kCTFontFamilyNameAttribute: CFString",
+      "availability": {
+        "iOS": "3.2",
+        "iPadOS": "3.2",
+        "macCatalyst": "13.1",
+        "macOS": "10.5",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coretext/kctfontfamilynameattribute",
+      "area": "CoreText/FontDescriptors",
+      "compileProbe": "CoreText/FontDescriptors/compile_key_constants"
+    },
+    {
+      "name": "kCTFontStyleNameAttribute",
+      "kind": "property",
+      "declaration": "let kCTFontStyleNameAttribute: CFString",
+      "availability": {
+        "iOS": "3.2",
+        "iPadOS": "3.2",
+        "macCatalyst": "13.1",
+        "macOS": "10.5",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coretext/kctfontstylenameattribute",
+      "area": "CoreText/FontDescriptors",
+      "compileProbe": "CoreText/FontDescriptors/compile_key_constants"
+    },
+    {
+      "name": "kCTFontTraitsAttribute",
+      "kind": "property",
+      "declaration": "let kCTFontTraitsAttribute: CFString",
+      "availability": {
+        "iOS": "3.2",
+        "iPadOS": "3.2",
+        "macCatalyst": "13.1",
+        "macOS": "10.5",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coretext/kctfonttraitsattribute",
+      "area": "CoreText/FontDescriptors",
+      "compileProbe": "CoreText/FontDescriptors/compile_key_constants"
+    },
+    {
+      "name": "kCTFontVariationAttribute",
+      "kind": "property",
+      "declaration": "let kCTFontVariationAttribute: CFString",
+      "availability": {
+        "iOS": "3.2",
+        "iPadOS": "3.2",
+        "macCatalyst": "13.1",
+        "macOS": "10.5",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coretext/kctfontvariationattribute",
+      "area": "CoreText/FontDescriptors",
+      "compileProbe": "CoreText/FontDescriptors/compile_key_constants"
+    },
+    {
+      "name": "kCTFontSizeAttribute",
+      "kind": "property",
+      "declaration": "let kCTFontSizeAttribute: CFString",
+      "availability": {
+        "iOS": "3.2",
+        "iPadOS": "3.2",
+        "macCatalyst": "13.1",
+        "macOS": "10.5",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coretext/kctfontsizeattribute",
+      "area": "CoreText/FontDescriptors",
+      "compileProbe": "CoreText/FontDescriptors/compile_key_constants"
+    },
+    {
+      "name": "kCTFontMatrixAttribute",
+      "kind": "property",
+      "declaration": "let kCTFontMatrixAttribute: CFString",
+      "availability": {
+        "iOS": "3.2",
+        "iPadOS": "3.2",
+        "macCatalyst": "13.1",
+        "macOS": "10.5",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coretext/kctfontmatrixattribute",
+      "area": "CoreText/FontDescriptors",
+      "compileProbe": "CoreText/FontDescriptors/compile_key_constants"
+    },
+    {
+      "name": "kCTFontCascadeListAttribute",
+      "kind": "property",
+      "declaration": "let kCTFontCascadeListAttribute: CFString",
+      "availability": {
+        "iOS": "3.2",
+        "iPadOS": "3.2",
+        "macCatalyst": "13.1",
+        "macOS": "10.5",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coretext/kctfontcascadelistattribute",
+      "area": "CoreText/FontDescriptors",
+      "compileProbe": "CoreText/FontDescriptors/compile_key_constants"
+    },
+    {
+      "name": "kCTFontCharacterSetAttribute",
+      "kind": "property",
+      "declaration": "let kCTFontCharacterSetAttribute: CFString",
+      "availability": {
+        "iOS": "3.2",
+        "iPadOS": "3.2",
+        "macCatalyst": "13.1",
+        "macOS": "10.5",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coretext/kctfontcharactersetattribute",
+      "area": "CoreText/FontDescriptors",
+      "compileProbe": "CoreText/FontDescriptors/compile_key_constants"
+    },
+    {
+      "name": "kCTFontLanguagesAttribute",
+      "kind": "property",
+      "declaration": "let kCTFontLanguagesAttribute: CFString",
+      "availability": {
+        "iOS": "3.2",
+        "iPadOS": "3.2",
+        "macCatalyst": "13.1",
+        "macOS": "10.5",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coretext/kctfontlanguagesattribute",
+      "area": "CoreText/FontDescriptors",
+      "compileProbe": "CoreText/FontDescriptors/compile_key_constants"
+    },
+    {
+      "name": "kCTFontBaselineAdjustAttribute",
+      "kind": "property",
+      "declaration": "let kCTFontBaselineAdjustAttribute: CFString",
+      "availability": {
+        "iOS": "3.2",
+        "iPadOS": "3.2",
+        "macCatalyst": "13.1",
+        "macOS": "10.5",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coretext/kctfontbaselineadjustattribute",
+      "area": "CoreText/FontDescriptors",
+      "compileProbe": "CoreText/FontDescriptors/compile_key_constants"
+    },
+    {
+      "name": "kCTFontMacintoshEncodingsAttribute",
+      "kind": "property",
+      "declaration": "let kCTFontMacintoshEncodingsAttribute: CFString",
+      "availability": {
+        "iOS": "3.2",
+        "iPadOS": "3.2",
+        "macCatalyst": "13.1",
+        "macOS": "10.5",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coretext/kctfontmacintoshencodingsattribute",
+      "area": "CoreText/FontDescriptors",
+      "compileProbe": "CoreText/FontDescriptors/compile_key_constants"
+    },
+    {
+      "name": "kCTFontFeaturesAttribute",
+      "kind": "property",
+      "declaration": "let kCTFontFeaturesAttribute: CFString",
+      "availability": {
+        "iOS": "3.2",
+        "iPadOS": "3.2",
+        "macCatalyst": "13.1",
+        "macOS": "10.5",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coretext/kctfontfeaturesattribute",
+      "area": "CoreText/FontDescriptors",
+      "compileProbe": "CoreText/FontDescriptors/compile_key_constants"
+    },
+    {
+      "name": "kCTFontFeatureSettingsAttribute",
+      "kind": "property",
+      "declaration": "let kCTFontFeatureSettingsAttribute: CFString",
+      "availability": {
+        "iOS": "3.2",
+        "iPadOS": "3.2",
+        "macCatalyst": "13.1",
+        "macOS": "10.5",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coretext/kctfontfeaturesettingsattribute",
+      "area": "CoreText/FontDescriptors",
+      "compileProbe": "CoreText/FontDescriptors/compile_key_constants"
+    },
+    {
+      "name": "kCTFontFixedAdvanceAttribute",
+      "kind": "property",
+      "declaration": "let kCTFontFixedAdvanceAttribute: CFString",
+      "availability": {
+        "iOS": "3.2",
+        "iPadOS": "3.2",
+        "macCatalyst": "13.1",
+        "macOS": "10.5",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coretext/kctfontfixedadvanceattribute",
+      "area": "CoreText/FontDescriptors",
+      "compileProbe": "CoreText/FontDescriptors/compile_key_constants"
+    },
+    {
+      "name": "kCTFontOrientationAttribute",
+      "kind": "property",
+      "declaration": "let kCTFontOrientationAttribute: CFString",
+      "availability": {
+        "iOS": "3.2",
+        "iPadOS": "3.2",
+        "macCatalyst": "13.1",
+        "macOS": "10.5",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coretext/kctfontorientationattribute",
+      "area": "CoreText/FontDescriptors",
+      "compileProbe": "CoreText/FontDescriptors/compile_key_constants"
+    },
+    {
+      "name": "kCTFontFormatAttribute",
+      "kind": "property",
+      "declaration": "let kCTFontFormatAttribute: CFString",
+      "availability": {
+        "iOS": "3.2",
+        "iPadOS": "3.2",
+        "macCatalyst": "13.1",
+        "macOS": "10.6",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coretext/kctfontformatattribute",
+      "area": "CoreText/FontDescriptors",
+      "compileProbe": "CoreText/FontDescriptors/compile_key_constants"
+    },
+    {
+      "name": "kCTFontRegistrationScopeAttribute",
+      "kind": "property",
+      "declaration": "let kCTFontRegistrationScopeAttribute: CFString",
+      "availability": {
+        "iOS": "3.2",
+        "iPadOS": "3.2",
+        "macCatalyst": "13.1",
+        "macOS": "10.6",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coretext/kctfontregistrationscopeattribute",
+      "area": "CoreText/FontDescriptors",
+      "compileProbe": "CoreText/FontDescriptors/compile_key_constants"
+    },
+    {
+      "name": "kCTFontPriorityAttribute",
+      "kind": "property",
+      "declaration": "let kCTFontPriorityAttribute: CFString",
+      "availability": {
+        "iOS": "3.2",
+        "iPadOS": "3.2",
+        "macCatalyst": "13.1",
+        "macOS": "10.6",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coretext/kctfontpriorityattribute",
+      "area": "CoreText/FontDescriptors",
+      "compileProbe": "CoreText/FontDescriptors/compile_key_constants"
+    },
+    {
+      "name": "kCTFontEnabledAttribute",
+      "kind": "property",
+      "declaration": "let kCTFontEnabledAttribute: CFString",
+      "availability": {
+        "iOS": "3.2",
+        "iPadOS": "3.2",
+        "macCatalyst": "13.1",
+        "macOS": "10.6",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coretext/kctfontenabledattribute",
+      "area": "CoreText/FontDescriptors",
+      "compileProbe": "CoreText/FontDescriptors/compile_key_constants"
+    },
+    {
+      "name": "kCTFontDownloadableAttribute",
+      "kind": "property",
+      "declaration": "let kCTFontDownloadableAttribute: CFString",
+      "availability": {
+        "iOS": "6.0",
+        "iPadOS": "6.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.8",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coretext/kctfontdownloadableattribute",
+      "area": "CoreText/FontDescriptors",
+      "compileProbe": "CoreText/FontDescriptors/compile_key_constants"
+    },
+    {
+      "name": "kCTFontDownloadedAttribute",
+      "kind": "property",
+      "declaration": "let kCTFontDownloadedAttribute: CFString",
+      "availability": {
+        "iOS": "7.0",
+        "iPadOS": "7.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.12",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coretext/kctfontdownloadedattribute",
+      "area": "CoreText/FontDescriptors",
+      "compileProbe": "CoreText/FontDescriptors/compile_key_constants"
+    },
+    {
+      "name": "kCTFontSymbolicTrait",
+      "kind": "property",
+      "declaration": "let kCTFontSymbolicTrait: CFString",
+      "availability": {
+        "iOS": "3.2",
+        "iPadOS": "3.2",
+        "macCatalyst": "13.1",
+        "macOS": "10.5",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coretext/kctfontsymbolictrait",
+      "area": "CoreText/FontDescriptors",
+      "compileProbe": "CoreText/FontDescriptors/compile_key_constants"
+    },
+    {
+      "name": "kCTFontWeightTrait",
+      "kind": "property",
+      "declaration": "let kCTFontWeightTrait: CFString",
+      "availability": {
+        "iOS": "3.2",
+        "iPadOS": "3.2",
+        "macCatalyst": "13.1",
+        "macOS": "10.5",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coretext/kctfontweighttrait",
+      "area": "CoreText/FontDescriptors",
+      "compileProbe": "CoreText/FontDescriptors/compile_key_constants"
+    },
+    {
+      "name": "kCTFontWidthTrait",
+      "kind": "property",
+      "declaration": "let kCTFontWidthTrait: CFString",
+      "availability": {
+        "iOS": "3.2",
+        "iPadOS": "3.2",
+        "macCatalyst": "13.1",
+        "macOS": "10.5",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coretext/kctfontwidthtrait",
+      "area": "CoreText/FontDescriptors",
+      "compileProbe": "CoreText/FontDescriptors/compile_key_constants"
+    },
+    {
+      "name": "kCTFontSlantTrait",
+      "kind": "property",
+      "declaration": "let kCTFontSlantTrait: CFString",
+      "availability": {
+        "iOS": "3.2",
+        "iPadOS": "3.2",
+        "macCatalyst": "13.1",
+        "macOS": "10.5",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coretext/kctfontslanttrait",
+      "area": "CoreText/FontDescriptors",
+      "compileProbe": "CoreText/FontDescriptors/compile_key_constants"
+    },
+    {
+      "name": "kCTFontClassMaskShift",
+      "kind": "property",
+      "declaration": "var kCTFontClassMaskShift: Int { get }",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coretext/kctfontclassmaskshift",
+      "area": "CoreText/FontDescriptors",
+      "compileProbe": "CoreText/FontDescriptors/compile_key_constants"
+    },
+    {
+      "name": "CTFontSymbolicTraits",
+      "kind": "struct",
+      "declaration": "struct CTFontSymbolicTraits",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coretext/ctfontsymbolictraits",
+      "area": "CoreText/FontDescriptors",
+      "compileProbe": "CoreText/FontDescriptors/compile_types",
+      "membersTranscribed": true
+    },
+    {
+      "name": "CTFontSymbolicTraits:BitwiseCopyable",
+      "kind": "conformance",
+      "declaration": "extension CTFontSymbolicTraits : BitwiseCopyable",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coretext/ctfontsymbolictraits",
+      "area": "CoreText/FontDescriptors",
+      "compileProbe": "CoreText/FontDescriptors/compile_conformances"
+    },
+    {
+      "name": "CTFontSymbolicTraits:Equatable",
+      "kind": "conformance",
+      "declaration": "extension CTFontSymbolicTraits : Equatable",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coretext/ctfontsymbolictraits",
+      "area": "CoreText/FontDescriptors",
+      "compileProbe": "CoreText/FontDescriptors/compile_conformances"
+    },
+    {
+      "name": "CTFontSymbolicTraits:ExpressibleByArrayLiteral",
+      "kind": "conformance",
+      "declaration": "extension CTFontSymbolicTraits : ExpressibleByArrayLiteral",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coretext/ctfontsymbolictraits",
+      "area": "CoreText/FontDescriptors",
+      "compileProbe": "CoreText/FontDescriptors/compile_conformances"
+    },
+    {
+      "name": "CTFontSymbolicTraits:OptionSet",
+      "kind": "conformance",
+      "declaration": "extension CTFontSymbolicTraits : OptionSet",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coretext/ctfontsymbolictraits",
+      "area": "CoreText/FontDescriptors",
+      "compileProbe": "CoreText/FontDescriptors/compile_conformances"
+    },
+    {
+      "name": "CTFontSymbolicTraits:RawRepresentable",
+      "kind": "conformance",
+      "declaration": "extension CTFontSymbolicTraits : RawRepresentable",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coretext/ctfontsymbolictraits",
+      "area": "CoreText/FontDescriptors",
+      "compileProbe": "CoreText/FontDescriptors/compile_conformances"
+    },
+    {
+      "name": "CTFontSymbolicTraits:Sendable",
+      "kind": "conformance",
+      "declaration": "extension CTFontSymbolicTraits : Sendable",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coretext/ctfontsymbolictraits",
+      "area": "CoreText/FontDescriptors",
+      "compileProbe": "CoreText/FontDescriptors/compile_conformances"
+    },
+    {
+      "name": "CTFontSymbolicTraits:SendableMetatype",
+      "kind": "conformance",
+      "declaration": "extension CTFontSymbolicTraits : SendableMetatype",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coretext/ctfontsymbolictraits",
+      "area": "CoreText/FontDescriptors",
+      "compileProbe": "CoreText/FontDescriptors/compile_conformances"
+    },
+    {
+      "name": "CTFontSymbolicTraits:SetAlgebra",
+      "kind": "conformance",
+      "declaration": "extension CTFontSymbolicTraits : SetAlgebra",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coretext/ctfontsymbolictraits",
+      "area": "CoreText/FontDescriptors",
+      "compileProbe": "CoreText/FontDescriptors/compile_conformances"
+    },
+    {
+      "name": "CTFontSymbolicTraits.init(rawValue:)",
+      "kind": "init",
+      "declaration": "init(rawValue: UInt32)",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coretext/ctfontsymbolictraits/init(rawvalue:)",
+      "area": "CoreText/FontDescriptors",
+      "compileProbe": "CoreText/FontDescriptors/compile_option_set_members"
+    },
+    {
+      "name": "CTFontSymbolicTraits.rawValue",
+      "kind": "property",
+      "declaration": "let rawValue: UInt32",
+      "requirementOf": "RawRepresentable",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swift/rawrepresentable/rawvalue-swift.property",
+      "area": "CoreText/FontDescriptors",
+      "compileProbe": "CoreText/FontDescriptors/compile_option_set_members"
+    },
+    {
+      "name": "CTFontSymbolicTraits.init()",
+      "kind": "init",
+      "declaration": "init()",
+      "requirementOf": "SetAlgebra",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swift/setalgebra/init()",
+      "area": "CoreText/FontDescriptors",
+      "compileProbe": "CoreText/FontDescriptors/compile_option_set_members"
+    },
+    {
+      "name": "CTFontSymbolicTraits.traitItalic",
+      "kind": "property",
+      "declaration": "static var traitItalic: CTFontSymbolicTraits { get }",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coretext/ctfontsymbolictraits/traititalic",
+      "area": "CoreText/FontDescriptors",
+      "compileProbe": "CoreText/FontDescriptors/compile_option_set_members"
+    },
+    {
+      "name": "CTFontSymbolicTraits.traitBold",
+      "kind": "property",
+      "declaration": "static var traitBold: CTFontSymbolicTraits { get }",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coretext/ctfontsymbolictraits/traitbold",
+      "area": "CoreText/FontDescriptors",
+      "compileProbe": "CoreText/FontDescriptors/compile_option_set_members"
+    },
+    {
+      "name": "CTFontSymbolicTraits.traitExpanded",
+      "kind": "property",
+      "declaration": "static var traitExpanded: CTFontSymbolicTraits { get }",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coretext/ctfontsymbolictraits/traitexpanded",
+      "area": "CoreText/FontDescriptors",
+      "compileProbe": "CoreText/FontDescriptors/compile_option_set_members"
+    },
+    {
+      "name": "CTFontSymbolicTraits.traitCondensed",
+      "kind": "property",
+      "declaration": "static var traitCondensed: CTFontSymbolicTraits { get }",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coretext/ctfontsymbolictraits/traitcondensed",
+      "area": "CoreText/FontDescriptors",
+      "compileProbe": "CoreText/FontDescriptors/compile_option_set_members"
+    },
+    {
+      "name": "CTFontSymbolicTraits.traitMonoSpace",
+      "kind": "property",
+      "declaration": "static var traitMonoSpace: CTFontSymbolicTraits { get }",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coretext/ctfontsymbolictraits/traitmonospace",
+      "area": "CoreText/FontDescriptors",
+      "compileProbe": "CoreText/FontDescriptors/compile_option_set_members"
+    },
+    {
+      "name": "CTFontSymbolicTraits.traitVertical",
+      "kind": "property",
+      "declaration": "static var traitVertical: CTFontSymbolicTraits { get }",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coretext/ctfontsymbolictraits/traitvertical",
+      "area": "CoreText/FontDescriptors",
+      "compileProbe": "CoreText/FontDescriptors/compile_option_set_members"
+    },
+    {
+      "name": "CTFontSymbolicTraits.traitUIOptimized",
+      "kind": "property",
+      "declaration": "static var traitUIOptimized: CTFontSymbolicTraits { get }",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coretext/ctfontsymbolictraits/traituioptimized",
+      "area": "CoreText/FontDescriptors",
+      "compileProbe": "CoreText/FontDescriptors/compile_option_set_members"
+    },
+    {
+      "name": "CTFontSymbolicTraits.traitColorGlyphs",
+      "kind": "property",
+      "declaration": "static var traitColorGlyphs: CTFontSymbolicTraits { get }",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coretext/ctfontsymbolictraits/traitcolorglyphs",
+      "area": "CoreText/FontDescriptors",
+      "compileProbe": "CoreText/FontDescriptors/compile_option_set_members"
+    },
+    {
+      "name": "CTFontSymbolicTraits.traitComposite",
+      "kind": "property",
+      "declaration": "static var traitComposite: CTFontSymbolicTraits { get }",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coretext/ctfontsymbolictraits/traitcomposite",
+      "area": "CoreText/FontDescriptors",
+      "compileProbe": "CoreText/FontDescriptors/compile_option_set_members"
+    },
+    {
+      "name": "CTFontSymbolicTraits.traitClassMask",
+      "kind": "property",
+      "declaration": "static var traitClassMask: CTFontSymbolicTraits { get }",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coretext/ctfontsymbolictraits/traitclassmask",
+      "area": "CoreText/FontDescriptors",
+      "compileProbe": "CoreText/FontDescriptors/compile_option_set_members"
+    },
+    {
+      "name": "CTFontSymbolicTraits.italicTrait",
+      "kind": "property",
+      "declaration": "static var italicTrait: CTFontSymbolicTraits { get }",
+      "availability": {},
+      "deprecated": true,
+      "url": "https://developer.apple.com/documentation/coretext/ctfontsymbolictraits/italictrait",
+      "area": "CoreText/FontDescriptors",
+      "compileProbe": "CoreText/FontDescriptors/compile_deprecated_members"
+    },
+    {
+      "name": "CTFontSymbolicTraits.boldTrait",
+      "kind": "property",
+      "declaration": "static var boldTrait: CTFontSymbolicTraits { get }",
+      "availability": {},
+      "deprecated": true,
+      "url": "https://developer.apple.com/documentation/coretext/ctfontsymbolictraits/boldtrait",
+      "area": "CoreText/FontDescriptors",
+      "compileProbe": "CoreText/FontDescriptors/compile_deprecated_members"
+    },
+    {
+      "name": "CTFontSymbolicTraits.expandedTrait",
+      "kind": "property",
+      "declaration": "static var expandedTrait: CTFontSymbolicTraits { get }",
+      "availability": {},
+      "deprecated": true,
+      "url": "https://developer.apple.com/documentation/coretext/ctfontsymbolictraits/expandedtrait",
+      "area": "CoreText/FontDescriptors",
+      "compileProbe": "CoreText/FontDescriptors/compile_deprecated_members"
+    },
+    {
+      "name": "CTFontSymbolicTraits.condensedTrait",
+      "kind": "property",
+      "declaration": "static var condensedTrait: CTFontSymbolicTraits { get }",
+      "availability": {},
+      "deprecated": true,
+      "url": "https://developer.apple.com/documentation/coretext/ctfontsymbolictraits/condensedtrait",
+      "area": "CoreText/FontDescriptors",
+      "compileProbe": "CoreText/FontDescriptors/compile_deprecated_members"
+    },
+    {
+      "name": "CTFontSymbolicTraits.monoSpaceTrait",
+      "kind": "property",
+      "declaration": "static var monoSpaceTrait: CTFontSymbolicTraits { get }",
+      "availability": {},
+      "deprecated": true,
+      "url": "https://developer.apple.com/documentation/coretext/ctfontsymbolictraits/monospacetrait",
+      "area": "CoreText/FontDescriptors",
+      "compileProbe": "CoreText/FontDescriptors/compile_deprecated_members"
+    },
+    {
+      "name": "CTFontSymbolicTraits.verticalTrait",
+      "kind": "property",
+      "declaration": "static var verticalTrait: CTFontSymbolicTraits { get }",
+      "availability": {},
+      "deprecated": true,
+      "url": "https://developer.apple.com/documentation/coretext/ctfontsymbolictraits/verticaltrait",
+      "area": "CoreText/FontDescriptors",
+      "compileProbe": "CoreText/FontDescriptors/compile_deprecated_members"
+    },
+    {
+      "name": "CTFontSymbolicTraits.uiOptimizedTrait",
+      "kind": "property",
+      "declaration": "static var uiOptimizedTrait: CTFontSymbolicTraits { get }",
+      "availability": {},
+      "deprecated": true,
+      "url": "https://developer.apple.com/documentation/coretext/ctfontsymbolictraits/uioptimizedtrait",
+      "area": "CoreText/FontDescriptors",
+      "compileProbe": "CoreText/FontDescriptors/compile_deprecated_members"
+    },
+    {
+      "name": "CTFontSymbolicTraits.colorGlyphsTrait",
+      "kind": "property",
+      "declaration": "static var colorGlyphsTrait: CTFontSymbolicTraits { get }",
+      "availability": {},
+      "deprecated": true,
+      "url": "https://developer.apple.com/documentation/coretext/ctfontsymbolictraits/colorglyphstrait",
+      "area": "CoreText/FontDescriptors",
+      "compileProbe": "CoreText/FontDescriptors/compile_deprecated_members"
+    },
+    {
+      "name": "CTFontSymbolicTraits.compositeTrait",
+      "kind": "property",
+      "declaration": "static var compositeTrait: CTFontSymbolicTraits { get }",
+      "availability": {},
+      "deprecated": true,
+      "url": "https://developer.apple.com/documentation/coretext/ctfontsymbolictraits/compositetrait",
+      "area": "CoreText/FontDescriptors",
+      "compileProbe": "CoreText/FontDescriptors/compile_deprecated_members"
+    },
+    {
+      "name": "CTFontSymbolicTraits.classMaskTrait",
+      "kind": "property",
+      "declaration": "static var classMaskTrait: CTFontSymbolicTraits { get }",
+      "availability": {},
+      "deprecated": true,
+      "url": "https://developer.apple.com/documentation/coretext/ctfontsymbolictraits/classmasktrait",
+      "area": "CoreText/FontDescriptors",
+      "compileProbe": "CoreText/FontDescriptors/compile_deprecated_members"
+    },
+    {
+      "name": "CTFontStylisticClass",
+      "kind": "struct",
+      "declaration": "struct CTFontStylisticClass",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coretext/ctfontstylisticclass",
+      "area": "CoreText/FontDescriptors",
+      "compileProbe": "CoreText/FontDescriptors/compile_types",
+      "membersTranscribed": true
+    },
+    {
+      "name": "CTFontStylisticClass:BitwiseCopyable",
+      "kind": "conformance",
+      "declaration": "extension CTFontStylisticClass : BitwiseCopyable",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coretext/ctfontstylisticclass",
+      "area": "CoreText/FontDescriptors",
+      "compileProbe": "CoreText/FontDescriptors/compile_conformances"
+    },
+    {
+      "name": "CTFontStylisticClass:Equatable",
+      "kind": "conformance",
+      "declaration": "extension CTFontStylisticClass : Equatable",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coretext/ctfontstylisticclass",
+      "area": "CoreText/FontDescriptors",
+      "compileProbe": "CoreText/FontDescriptors/compile_conformances"
+    },
+    {
+      "name": "CTFontStylisticClass:ExpressibleByArrayLiteral",
+      "kind": "conformance",
+      "declaration": "extension CTFontStylisticClass : ExpressibleByArrayLiteral",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coretext/ctfontstylisticclass",
+      "area": "CoreText/FontDescriptors",
+      "compileProbe": "CoreText/FontDescriptors/compile_conformances"
+    },
+    {
+      "name": "CTFontStylisticClass:OptionSet",
+      "kind": "conformance",
+      "declaration": "extension CTFontStylisticClass : OptionSet",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coretext/ctfontstylisticclass",
+      "area": "CoreText/FontDescriptors",
+      "compileProbe": "CoreText/FontDescriptors/compile_conformances"
+    },
+    {
+      "name": "CTFontStylisticClass:RawRepresentable",
+      "kind": "conformance",
+      "declaration": "extension CTFontStylisticClass : RawRepresentable",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coretext/ctfontstylisticclass",
+      "area": "CoreText/FontDescriptors",
+      "compileProbe": "CoreText/FontDescriptors/compile_conformances"
+    },
+    {
+      "name": "CTFontStylisticClass:Sendable",
+      "kind": "conformance",
+      "declaration": "extension CTFontStylisticClass : Sendable",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coretext/ctfontstylisticclass",
+      "area": "CoreText/FontDescriptors",
+      "compileProbe": "CoreText/FontDescriptors/compile_conformances"
+    },
+    {
+      "name": "CTFontStylisticClass:SendableMetatype",
+      "kind": "conformance",
+      "declaration": "extension CTFontStylisticClass : SendableMetatype",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coretext/ctfontstylisticclass",
+      "area": "CoreText/FontDescriptors",
+      "compileProbe": "CoreText/FontDescriptors/compile_conformances"
+    },
+    {
+      "name": "CTFontStylisticClass:SetAlgebra",
+      "kind": "conformance",
+      "declaration": "extension CTFontStylisticClass : SetAlgebra",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coretext/ctfontstylisticclass",
+      "area": "CoreText/FontDescriptors",
+      "compileProbe": "CoreText/FontDescriptors/compile_conformances"
+    },
+    {
+      "name": "CTFontStylisticClass.init(rawValue:)",
+      "kind": "init",
+      "declaration": "init(rawValue: UInt32)",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coretext/ctfontstylisticclass/init(rawvalue:)",
+      "area": "CoreText/FontDescriptors",
+      "compileProbe": "CoreText/FontDescriptors/compile_option_set_members"
+    },
+    {
+      "name": "CTFontStylisticClass.rawValue",
+      "kind": "property",
+      "declaration": "let rawValue: UInt32",
+      "requirementOf": "RawRepresentable",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swift/rawrepresentable/rawvalue-swift.property",
+      "area": "CoreText/FontDescriptors",
+      "compileProbe": "CoreText/FontDescriptors/compile_option_set_members"
+    },
+    {
+      "name": "CTFontStylisticClass.init()",
+      "kind": "init",
+      "declaration": "init()",
+      "requirementOf": "SetAlgebra",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swift/setalgebra/init()",
+      "area": "CoreText/FontDescriptors",
+      "compileProbe": "CoreText/FontDescriptors/compile_option_set_members"
+    },
+    {
+      "name": "CTFontStylisticClass.classOldStyleSerifs",
+      "kind": "property",
+      "declaration": "static var classOldStyleSerifs: CTFontStylisticClass { get }",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coretext/ctfontstylisticclass/classoldstyleserifs",
+      "area": "CoreText/FontDescriptors",
+      "compileProbe": "CoreText/FontDescriptors/compile_option_set_members"
+    },
+    {
+      "name": "CTFontStylisticClass.classTransitionalSerifs",
+      "kind": "property",
+      "declaration": "static var classTransitionalSerifs: CTFontStylisticClass { get }",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coretext/ctfontstylisticclass/classtransitionalserifs",
+      "area": "CoreText/FontDescriptors",
+      "compileProbe": "CoreText/FontDescriptors/compile_option_set_members"
+    },
+    {
+      "name": "CTFontStylisticClass.classModernSerifs",
+      "kind": "property",
+      "declaration": "static var classModernSerifs: CTFontStylisticClass { get }",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coretext/ctfontstylisticclass/classmodernserifs",
+      "area": "CoreText/FontDescriptors",
+      "compileProbe": "CoreText/FontDescriptors/compile_option_set_members"
+    },
+    {
+      "name": "CTFontStylisticClass.classClarendonSerifs",
+      "kind": "property",
+      "declaration": "static var classClarendonSerifs: CTFontStylisticClass { get }",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coretext/ctfontstylisticclass/classclarendonserifs",
+      "area": "CoreText/FontDescriptors",
+      "compileProbe": "CoreText/FontDescriptors/compile_option_set_members"
+    },
+    {
+      "name": "CTFontStylisticClass.classSlabSerifs",
+      "kind": "property",
+      "declaration": "static var classSlabSerifs: CTFontStylisticClass { get }",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coretext/ctfontstylisticclass/classslabserifs",
+      "area": "CoreText/FontDescriptors",
+      "compileProbe": "CoreText/FontDescriptors/compile_option_set_members"
+    },
+    {
+      "name": "CTFontStylisticClass.classFreeformSerifs",
+      "kind": "property",
+      "declaration": "static var classFreeformSerifs: CTFontStylisticClass { get }",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coretext/ctfontstylisticclass/classfreeformserifs",
+      "area": "CoreText/FontDescriptors",
+      "compileProbe": "CoreText/FontDescriptors/compile_option_set_members"
+    },
+    {
+      "name": "CTFontStylisticClass.classSansSerif",
+      "kind": "property",
+      "declaration": "static var classSansSerif: CTFontStylisticClass { get }",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coretext/ctfontstylisticclass/classsansserif",
+      "area": "CoreText/FontDescriptors",
+      "compileProbe": "CoreText/FontDescriptors/compile_option_set_members"
+    },
+    {
+      "name": "CTFontStylisticClass.classOrnamentals",
+      "kind": "property",
+      "declaration": "static var classOrnamentals: CTFontStylisticClass { get }",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coretext/ctfontstylisticclass/classornamentals",
+      "area": "CoreText/FontDescriptors",
+      "compileProbe": "CoreText/FontDescriptors/compile_option_set_members"
+    },
+    {
+      "name": "CTFontStylisticClass.classScripts",
+      "kind": "property",
+      "declaration": "static var classScripts: CTFontStylisticClass { get }",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coretext/ctfontstylisticclass/classscripts",
+      "area": "CoreText/FontDescriptors",
+      "compileProbe": "CoreText/FontDescriptors/compile_option_set_members"
+    },
+    {
+      "name": "CTFontStylisticClass.classSymbolic",
+      "kind": "property",
+      "declaration": "static var classSymbolic: CTFontStylisticClass { get }",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coretext/ctfontstylisticclass/classsymbolic",
+      "area": "CoreText/FontDescriptors",
+      "compileProbe": "CoreText/FontDescriptors/compile_option_set_members"
+    },
+    {
+      "name": "CTFontStylisticClass.oldStyleSerifsClass",
+      "kind": "property",
+      "declaration": "static var oldStyleSerifsClass: CTFontStylisticClass { get }",
+      "availability": {},
+      "deprecated": true,
+      "url": "https://developer.apple.com/documentation/coretext/ctfontstylisticclass/oldstyleserifsclass",
+      "area": "CoreText/FontDescriptors",
+      "compileProbe": "CoreText/FontDescriptors/compile_deprecated_members"
+    },
+    {
+      "name": "CTFontStylisticClass.transitionalSerifsClass",
+      "kind": "property",
+      "declaration": "static var transitionalSerifsClass: CTFontStylisticClass { get }",
+      "availability": {},
+      "deprecated": true,
+      "url": "https://developer.apple.com/documentation/coretext/ctfontstylisticclass/transitionalserifsclass",
+      "area": "CoreText/FontDescriptors",
+      "compileProbe": "CoreText/FontDescriptors/compile_deprecated_members"
+    },
+    {
+      "name": "CTFontStylisticClass.modernSerifsClass",
+      "kind": "property",
+      "declaration": "static var modernSerifsClass: CTFontStylisticClass { get }",
+      "availability": {},
+      "deprecated": true,
+      "url": "https://developer.apple.com/documentation/coretext/ctfontstylisticclass/modernserifsclass",
+      "area": "CoreText/FontDescriptors",
+      "compileProbe": "CoreText/FontDescriptors/compile_deprecated_members"
+    },
+    {
+      "name": "CTFontStylisticClass.clarendonSerifsClass",
+      "kind": "property",
+      "declaration": "static var clarendonSerifsClass: CTFontStylisticClass { get }",
+      "availability": {},
+      "deprecated": true,
+      "url": "https://developer.apple.com/documentation/coretext/ctfontstylisticclass/clarendonserifsclass",
+      "area": "CoreText/FontDescriptors",
+      "compileProbe": "CoreText/FontDescriptors/compile_deprecated_members"
+    },
+    {
+      "name": "CTFontStylisticClass.slabSerifsClass",
+      "kind": "property",
+      "declaration": "static var slabSerifsClass: CTFontStylisticClass { get }",
+      "availability": {},
+      "deprecated": true,
+      "url": "https://developer.apple.com/documentation/coretext/ctfontstylisticclass/slabserifsclass",
+      "area": "CoreText/FontDescriptors",
+      "compileProbe": "CoreText/FontDescriptors/compile_deprecated_members"
+    },
+    {
+      "name": "CTFontStylisticClass.freeformSerifsClass",
+      "kind": "property",
+      "declaration": "static var freeformSerifsClass: CTFontStylisticClass { get }",
+      "availability": {},
+      "deprecated": true,
+      "url": "https://developer.apple.com/documentation/coretext/ctfontstylisticclass/freeformserifsclass",
+      "area": "CoreText/FontDescriptors",
+      "compileProbe": "CoreText/FontDescriptors/compile_deprecated_members"
+    },
+    {
+      "name": "CTFontStylisticClass.sansSerifClass",
+      "kind": "property",
+      "declaration": "static var sansSerifClass: CTFontStylisticClass { get }",
+      "availability": {},
+      "deprecated": true,
+      "url": "https://developer.apple.com/documentation/coretext/ctfontstylisticclass/sansserifclass",
+      "area": "CoreText/FontDescriptors",
+      "compileProbe": "CoreText/FontDescriptors/compile_deprecated_members"
+    },
+    {
+      "name": "CTFontStylisticClass.ornamentalsClass",
+      "kind": "property",
+      "declaration": "static var ornamentalsClass: CTFontStylisticClass { get }",
+      "availability": {},
+      "deprecated": true,
+      "url": "https://developer.apple.com/documentation/coretext/ctfontstylisticclass/ornamentalsclass",
+      "area": "CoreText/FontDescriptors",
+      "compileProbe": "CoreText/FontDescriptors/compile_deprecated_members"
+    },
+    {
+      "name": "CTFontStylisticClass.scriptsClass",
+      "kind": "property",
+      "declaration": "static var scriptsClass: CTFontStylisticClass { get }",
+      "availability": {},
+      "deprecated": true,
+      "url": "https://developer.apple.com/documentation/coretext/ctfontstylisticclass/scriptsclass",
+      "area": "CoreText/FontDescriptors",
+      "compileProbe": "CoreText/FontDescriptors/compile_deprecated_members"
+    },
+    {
+      "name": "CTFontStylisticClass.symbolicClass",
+      "kind": "property",
+      "declaration": "static var symbolicClass: CTFontStylisticClass { get }",
+      "availability": {},
+      "deprecated": true,
+      "url": "https://developer.apple.com/documentation/coretext/ctfontstylisticclass/symbolicclass",
+      "area": "CoreText/FontDescriptors",
+      "compileProbe": "CoreText/FontDescriptors/compile_deprecated_members"
+    },
+    {
+      "name": "CTFontTableOptions",
+      "kind": "struct",
+      "declaration": "struct CTFontTableOptions",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coretext/ctfonttableoptions",
+      "area": "CoreText/FontDescriptors",
+      "compileProbe": "CoreText/FontDescriptors/compile_types",
+      "membersTranscribed": true
+    },
+    {
+      "name": "CTFontTableOptions:BitwiseCopyable",
+      "kind": "conformance",
+      "declaration": "extension CTFontTableOptions : BitwiseCopyable",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coretext/ctfonttableoptions",
+      "area": "CoreText/FontDescriptors",
+      "compileProbe": "CoreText/FontDescriptors/compile_conformances"
+    },
+    {
+      "name": "CTFontTableOptions:Equatable",
+      "kind": "conformance",
+      "declaration": "extension CTFontTableOptions : Equatable",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coretext/ctfonttableoptions",
+      "area": "CoreText/FontDescriptors",
+      "compileProbe": "CoreText/FontDescriptors/compile_conformances"
+    },
+    {
+      "name": "CTFontTableOptions:ExpressibleByArrayLiteral",
+      "kind": "conformance",
+      "declaration": "extension CTFontTableOptions : ExpressibleByArrayLiteral",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coretext/ctfonttableoptions",
+      "area": "CoreText/FontDescriptors",
+      "compileProbe": "CoreText/FontDescriptors/compile_conformances"
+    },
+    {
+      "name": "CTFontTableOptions:OptionSet",
+      "kind": "conformance",
+      "declaration": "extension CTFontTableOptions : OptionSet",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coretext/ctfonttableoptions",
+      "area": "CoreText/FontDescriptors",
+      "compileProbe": "CoreText/FontDescriptors/compile_conformances"
+    },
+    {
+      "name": "CTFontTableOptions:RawRepresentable",
+      "kind": "conformance",
+      "declaration": "extension CTFontTableOptions : RawRepresentable",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coretext/ctfonttableoptions",
+      "area": "CoreText/FontDescriptors",
+      "compileProbe": "CoreText/FontDescriptors/compile_conformances"
+    },
+    {
+      "name": "CTFontTableOptions:Sendable",
+      "kind": "conformance",
+      "declaration": "extension CTFontTableOptions : Sendable",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coretext/ctfonttableoptions",
+      "area": "CoreText/FontDescriptors",
+      "compileProbe": "CoreText/FontDescriptors/compile_conformances"
+    },
+    {
+      "name": "CTFontTableOptions:SendableMetatype",
+      "kind": "conformance",
+      "declaration": "extension CTFontTableOptions : SendableMetatype",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coretext/ctfonttableoptions",
+      "area": "CoreText/FontDescriptors",
+      "compileProbe": "CoreText/FontDescriptors/compile_conformances"
+    },
+    {
+      "name": "CTFontTableOptions:SetAlgebra",
+      "kind": "conformance",
+      "declaration": "extension CTFontTableOptions : SetAlgebra",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coretext/ctfonttableoptions",
+      "area": "CoreText/FontDescriptors",
+      "compileProbe": "CoreText/FontDescriptors/compile_conformances"
+    },
+    {
+      "name": "CTFontTableOptions.init(rawValue:)",
+      "kind": "init",
+      "declaration": "init(rawValue: UInt32)",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coretext/ctfonttableoptions/init(rawvalue:)",
+      "area": "CoreText/FontDescriptors",
+      "compileProbe": "CoreText/FontDescriptors/compile_option_set_members"
+    },
+    {
+      "name": "CTFontTableOptions.rawValue",
+      "kind": "property",
+      "declaration": "let rawValue: UInt32",
+      "requirementOf": "RawRepresentable",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swift/rawrepresentable/rawvalue-swift.property",
+      "area": "CoreText/FontDescriptors",
+      "compileProbe": "CoreText/FontDescriptors/compile_option_set_members"
+    },
+    {
+      "name": "CTFontTableOptions.init()",
+      "kind": "init",
+      "declaration": "init()",
+      "requirementOf": "SetAlgebra",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swift/setalgebra/init()",
+      "area": "CoreText/FontDescriptors",
+      "compileProbe": "CoreText/FontDescriptors/compile_option_set_members"
+    },
+    {
+      "name": "CTFontTableOptions.excludeSynthetic",
+      "kind": "property",
+      "declaration": "static var excludeSynthetic: CTFontTableOptions { get }",
+      "availability": {
+        "iOS": "3.2",
+        "iPadOS": "3.2",
+        "macCatalyst": "3.2",
+        "visionOS": "1.0"
+      },
+      "deprecated": true,
+      "url": "https://developer.apple.com/documentation/coretext/ctfonttableoptions/excludesynthetic",
+      "area": "CoreText/FontDescriptors",
+      "compileProbe": "CoreText/FontDescriptors/compile_option_set_members"
+    },
+    {
+      "name": "CTFontTableTag",
+      "kind": "typealias",
+      "declaration": "typealias CTFontTableTag = FourCharCode",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coretext/ctfonttabletag",
+      "area": "CoreText/FontDescriptors",
+      "compileProbe": "CoreText/FontDescriptors/compile_table_tag_constants"
+    },
+    {
+      "name": "kCTFontTableBASE",
+      "kind": "property",
+      "declaration": "var kCTFontTableBASE: Int { get }",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coretext/kctfonttablebase",
+      "area": "CoreText/FontDescriptors",
+      "compileProbe": "CoreText/FontDescriptors/compile_table_tag_constants"
+    },
+    {
+      "name": "kCTFontTableCFF",
+      "kind": "property",
+      "declaration": "var kCTFontTableCFF: Int { get }",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coretext/kctfonttablecff",
+      "area": "CoreText/FontDescriptors",
+      "compileProbe": "CoreText/FontDescriptors/compile_table_tag_constants"
+    },
+    {
+      "name": "kCTFontTableDSIG",
+      "kind": "property",
+      "declaration": "var kCTFontTableDSIG: Int { get }",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coretext/kctfonttabledsig",
+      "area": "CoreText/FontDescriptors",
+      "compileProbe": "CoreText/FontDescriptors/compile_table_tag_constants"
+    },
+    {
+      "name": "kCTFontTableEBDT",
+      "kind": "property",
+      "declaration": "var kCTFontTableEBDT: Int { get }",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coretext/kctfonttableebdt",
+      "area": "CoreText/FontDescriptors",
+      "compileProbe": "CoreText/FontDescriptors/compile_table_tag_constants"
+    },
+    {
+      "name": "kCTFontTableEBLC",
+      "kind": "property",
+      "declaration": "var kCTFontTableEBLC: Int { get }",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coretext/kctfonttableeblc",
+      "area": "CoreText/FontDescriptors",
+      "compileProbe": "CoreText/FontDescriptors/compile_table_tag_constants"
+    },
+    {
+      "name": "kCTFontTableEBSC",
+      "kind": "property",
+      "declaration": "var kCTFontTableEBSC: Int { get }",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coretext/kctfonttableebsc",
+      "area": "CoreText/FontDescriptors",
+      "compileProbe": "CoreText/FontDescriptors/compile_table_tag_constants"
+    },
+    {
+      "name": "kCTFontTableGDEF",
+      "kind": "property",
+      "declaration": "var kCTFontTableGDEF: Int { get }",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coretext/kctfonttablegdef",
+      "area": "CoreText/FontDescriptors",
+      "compileProbe": "CoreText/FontDescriptors/compile_table_tag_constants"
+    },
+    {
+      "name": "kCTFontTableGPOS",
+      "kind": "property",
+      "declaration": "var kCTFontTableGPOS: Int { get }",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coretext/kctfonttablegpos",
+      "area": "CoreText/FontDescriptors",
+      "compileProbe": "CoreText/FontDescriptors/compile_table_tag_constants"
+    },
+    {
+      "name": "kCTFontTableGSUB",
+      "kind": "property",
+      "declaration": "var kCTFontTableGSUB: Int { get }",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coretext/kctfonttablegsub",
+      "area": "CoreText/FontDescriptors",
+      "compileProbe": "CoreText/FontDescriptors/compile_table_tag_constants"
+    },
+    {
+      "name": "kCTFontTableJSTF",
+      "kind": "property",
+      "declaration": "var kCTFontTableJSTF: Int { get }",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coretext/kctfonttablejstf",
+      "area": "CoreText/FontDescriptors",
+      "compileProbe": "CoreText/FontDescriptors/compile_table_tag_constants"
+    },
+    {
+      "name": "kCTFontTableLTSH",
+      "kind": "property",
+      "declaration": "var kCTFontTableLTSH: Int { get }",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coretext/kctfonttableltsh",
+      "area": "CoreText/FontDescriptors",
+      "compileProbe": "CoreText/FontDescriptors/compile_table_tag_constants"
+    },
+    {
+      "name": "kCTFontTableOS2",
+      "kind": "property",
+      "declaration": "var kCTFontTableOS2: Int { get }",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coretext/kctfonttableos2",
+      "area": "CoreText/FontDescriptors",
+      "compileProbe": "CoreText/FontDescriptors/compile_table_tag_constants"
+    },
+    {
+      "name": "kCTFontTablePCLT",
+      "kind": "property",
+      "declaration": "var kCTFontTablePCLT: Int { get }",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coretext/kctfonttablepclt",
+      "area": "CoreText/FontDescriptors",
+      "compileProbe": "CoreText/FontDescriptors/compile_table_tag_constants"
+    },
+    {
+      "name": "kCTFontTableVDMX",
+      "kind": "property",
+      "declaration": "var kCTFontTableVDMX: Int { get }",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coretext/kctfonttablevdmx",
+      "area": "CoreText/FontDescriptors",
+      "compileProbe": "CoreText/FontDescriptors/compile_table_tag_constants"
+    },
+    {
+      "name": "kCTFontTableVORG",
+      "kind": "property",
+      "declaration": "var kCTFontTableVORG: Int { get }",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coretext/kctfonttablevorg",
+      "area": "CoreText/FontDescriptors",
+      "compileProbe": "CoreText/FontDescriptors/compile_table_tag_constants"
+    },
+    {
+      "name": "kCTFontTableZapf",
+      "kind": "property",
+      "declaration": "var kCTFontTableZapf: Int { get }",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coretext/kctfonttablezapf",
+      "area": "CoreText/FontDescriptors",
+      "compileProbe": "CoreText/FontDescriptors/compile_table_tag_constants"
+    },
+    {
+      "name": "kCTFontTableAcnt",
+      "kind": "property",
+      "declaration": "var kCTFontTableAcnt: Int { get }",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coretext/kctfonttableacnt",
+      "area": "CoreText/FontDescriptors",
+      "compileProbe": "CoreText/FontDescriptors/compile_table_tag_constants"
+    },
+    {
+      "name": "kCTFontTableAvar",
+      "kind": "property",
+      "declaration": "var kCTFontTableAvar: Int { get }",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coretext/kctfonttableavar",
+      "area": "CoreText/FontDescriptors",
+      "compileProbe": "CoreText/FontDescriptors/compile_table_tag_constants"
+    },
+    {
+      "name": "kCTFontTableBdat",
+      "kind": "property",
+      "declaration": "var kCTFontTableBdat: Int { get }",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coretext/kctfonttablebdat",
+      "area": "CoreText/FontDescriptors",
+      "compileProbe": "CoreText/FontDescriptors/compile_table_tag_constants"
+    },
+    {
+      "name": "kCTFontTableBhed",
+      "kind": "property",
+      "declaration": "var kCTFontTableBhed: Int { get }",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coretext/kctfonttablebhed",
+      "area": "CoreText/FontDescriptors",
+      "compileProbe": "CoreText/FontDescriptors/compile_table_tag_constants"
+    },
+    {
+      "name": "kCTFontTableBloc",
+      "kind": "property",
+      "declaration": "var kCTFontTableBloc: Int { get }",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coretext/kctfonttablebloc",
+      "area": "CoreText/FontDescriptors",
+      "compileProbe": "CoreText/FontDescriptors/compile_table_tag_constants"
+    },
+    {
+      "name": "kCTFontTableBsln",
+      "kind": "property",
+      "declaration": "var kCTFontTableBsln: Int { get }",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coretext/kctfonttablebsln",
+      "area": "CoreText/FontDescriptors",
+      "compileProbe": "CoreText/FontDescriptors/compile_table_tag_constants"
+    },
+    {
+      "name": "kCTFontTableCmap",
+      "kind": "property",
+      "declaration": "var kCTFontTableCmap: Int { get }",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coretext/kctfonttablecmap",
+      "area": "CoreText/FontDescriptors",
+      "compileProbe": "CoreText/FontDescriptors/compile_table_tag_constants"
+    },
+    {
+      "name": "kCTFontTableCvar",
+      "kind": "property",
+      "declaration": "var kCTFontTableCvar: Int { get }",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coretext/kctfonttablecvar",
+      "area": "CoreText/FontDescriptors",
+      "compileProbe": "CoreText/FontDescriptors/compile_table_tag_constants"
+    },
+    {
+      "name": "kCTFontTableCvt",
+      "kind": "property",
+      "declaration": "var kCTFontTableCvt: Int { get }",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coretext/kctfonttablecvt",
+      "area": "CoreText/FontDescriptors",
+      "compileProbe": "CoreText/FontDescriptors/compile_table_tag_constants"
+    },
+    {
+      "name": "kCTFontTableFdsc",
+      "kind": "property",
+      "declaration": "var kCTFontTableFdsc: Int { get }",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coretext/kctfonttablefdsc",
+      "area": "CoreText/FontDescriptors",
+      "compileProbe": "CoreText/FontDescriptors/compile_table_tag_constants"
+    },
+    {
+      "name": "kCTFontTableFeat",
+      "kind": "property",
+      "declaration": "var kCTFontTableFeat: Int { get }",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coretext/kctfonttablefeat",
+      "area": "CoreText/FontDescriptors",
+      "compileProbe": "CoreText/FontDescriptors/compile_table_tag_constants"
+    },
+    {
+      "name": "kCTFontTableFmtx",
+      "kind": "property",
+      "declaration": "var kCTFontTableFmtx: Int { get }",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coretext/kctfonttablefmtx",
+      "area": "CoreText/FontDescriptors",
+      "compileProbe": "CoreText/FontDescriptors/compile_table_tag_constants"
+    },
+    {
+      "name": "kCTFontTableFpgm",
+      "kind": "property",
+      "declaration": "var kCTFontTableFpgm: Int { get }",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coretext/kctfonttablefpgm",
+      "area": "CoreText/FontDescriptors",
+      "compileProbe": "CoreText/FontDescriptors/compile_table_tag_constants"
+    },
+    {
+      "name": "kCTFontTableFvar",
+      "kind": "property",
+      "declaration": "var kCTFontTableFvar: Int { get }",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coretext/kctfonttablefvar",
+      "area": "CoreText/FontDescriptors",
+      "compileProbe": "CoreText/FontDescriptors/compile_table_tag_constants"
+    },
+    {
+      "name": "kCTFontTableGasp",
+      "kind": "property",
+      "declaration": "var kCTFontTableGasp: Int { get }",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coretext/kctfonttablegasp",
+      "area": "CoreText/FontDescriptors",
+      "compileProbe": "CoreText/FontDescriptors/compile_table_tag_constants"
+    },
+    {
+      "name": "kCTFontTableGlyf",
+      "kind": "property",
+      "declaration": "var kCTFontTableGlyf: Int { get }",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coretext/kctfonttableglyf",
+      "area": "CoreText/FontDescriptors",
+      "compileProbe": "CoreText/FontDescriptors/compile_table_tag_constants"
+    },
+    {
+      "name": "kCTFontTableGvar",
+      "kind": "property",
+      "declaration": "var kCTFontTableGvar: Int { get }",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coretext/kctfonttablegvar",
+      "area": "CoreText/FontDescriptors",
+      "compileProbe": "CoreText/FontDescriptors/compile_table_tag_constants"
+    },
+    {
+      "name": "kCTFontTableHdmx",
+      "kind": "property",
+      "declaration": "var kCTFontTableHdmx: Int { get }",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coretext/kctfonttablehdmx",
+      "area": "CoreText/FontDescriptors",
+      "compileProbe": "CoreText/FontDescriptors/compile_table_tag_constants"
+    },
+    {
+      "name": "kCTFontTableHead",
+      "kind": "property",
+      "declaration": "var kCTFontTableHead: Int { get }",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coretext/kctfonttablehead",
+      "area": "CoreText/FontDescriptors",
+      "compileProbe": "CoreText/FontDescriptors/compile_table_tag_constants"
+    },
+    {
+      "name": "kCTFontTableHhea",
+      "kind": "property",
+      "declaration": "var kCTFontTableHhea: Int { get }",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coretext/kctfonttablehhea",
+      "area": "CoreText/FontDescriptors",
+      "compileProbe": "CoreText/FontDescriptors/compile_table_tag_constants"
+    },
+    {
+      "name": "kCTFontTableHmtx",
+      "kind": "property",
+      "declaration": "var kCTFontTableHmtx: Int { get }",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coretext/kctfonttablehmtx",
+      "area": "CoreText/FontDescriptors",
+      "compileProbe": "CoreText/FontDescriptors/compile_table_tag_constants"
+    },
+    {
+      "name": "kCTFontTableHsty",
+      "kind": "property",
+      "declaration": "var kCTFontTableHsty: Int { get }",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coretext/kctfonttablehsty",
+      "area": "CoreText/FontDescriptors",
+      "compileProbe": "CoreText/FontDescriptors/compile_table_tag_constants"
+    },
+    {
+      "name": "kCTFontTableJust",
+      "kind": "property",
+      "declaration": "var kCTFontTableJust: Int { get }",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coretext/kctfonttablejust",
+      "area": "CoreText/FontDescriptors",
+      "compileProbe": "CoreText/FontDescriptors/compile_table_tag_constants"
+    },
+    {
+      "name": "kCTFontTableKern",
+      "kind": "property",
+      "declaration": "var kCTFontTableKern: Int { get }",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coretext/kctfonttablekern",
+      "area": "CoreText/FontDescriptors",
+      "compileProbe": "CoreText/FontDescriptors/compile_table_tag_constants"
+    },
+    {
+      "name": "kCTFontTableKerx",
+      "kind": "property",
+      "declaration": "var kCTFontTableKerx: Int { get }",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coretext/kctfonttablekerx",
+      "area": "CoreText/FontDescriptors",
+      "compileProbe": "CoreText/FontDescriptors/compile_table_tag_constants"
+    },
+    {
+      "name": "kCTFontTableLcar",
+      "kind": "property",
+      "declaration": "var kCTFontTableLcar: Int { get }",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coretext/kctfonttablelcar",
+      "area": "CoreText/FontDescriptors",
+      "compileProbe": "CoreText/FontDescriptors/compile_table_tag_constants"
+    },
+    {
+      "name": "kCTFontTableLoca",
+      "kind": "property",
+      "declaration": "var kCTFontTableLoca: Int { get }",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coretext/kctfonttableloca",
+      "area": "CoreText/FontDescriptors",
+      "compileProbe": "CoreText/FontDescriptors/compile_table_tag_constants"
+    },
+    {
+      "name": "kCTFontTableMaxp",
+      "kind": "property",
+      "declaration": "var kCTFontTableMaxp: Int { get }",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coretext/kctfonttablemaxp",
+      "area": "CoreText/FontDescriptors",
+      "compileProbe": "CoreText/FontDescriptors/compile_table_tag_constants"
+    },
+    {
+      "name": "kCTFontTableMort",
+      "kind": "property",
+      "declaration": "var kCTFontTableMort: Int { get }",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coretext/kctfonttablemort",
+      "area": "CoreText/FontDescriptors",
+      "compileProbe": "CoreText/FontDescriptors/compile_table_tag_constants"
+    },
+    {
+      "name": "kCTFontTableMorx",
+      "kind": "property",
+      "declaration": "var kCTFontTableMorx: Int { get }",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coretext/kctfonttablemorx",
+      "area": "CoreText/FontDescriptors",
+      "compileProbe": "CoreText/FontDescriptors/compile_table_tag_constants"
+    },
+    {
+      "name": "kCTFontTableName",
+      "kind": "property",
+      "declaration": "var kCTFontTableName: Int { get }",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coretext/kctfonttablename",
+      "area": "CoreText/FontDescriptors",
+      "compileProbe": "CoreText/FontDescriptors/compile_table_tag_constants"
+    },
+    {
+      "name": "kCTFontTableOpbd",
+      "kind": "property",
+      "declaration": "var kCTFontTableOpbd: Int { get }",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coretext/kctfonttableopbd",
+      "area": "CoreText/FontDescriptors",
+      "compileProbe": "CoreText/FontDescriptors/compile_table_tag_constants"
+    },
+    {
+      "name": "kCTFontTablePost",
+      "kind": "property",
+      "declaration": "var kCTFontTablePost: Int { get }",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coretext/kctfonttablepost",
+      "area": "CoreText/FontDescriptors",
+      "compileProbe": "CoreText/FontDescriptors/compile_table_tag_constants"
+    },
+    {
+      "name": "kCTFontTablePrep",
+      "kind": "property",
+      "declaration": "var kCTFontTablePrep: Int { get }",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coretext/kctfonttableprep",
+      "area": "CoreText/FontDescriptors",
+      "compileProbe": "CoreText/FontDescriptors/compile_table_tag_constants"
+    },
+    {
+      "name": "kCTFontTableProp",
+      "kind": "property",
+      "declaration": "var kCTFontTableProp: Int { get }",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coretext/kctfonttableprop",
+      "area": "CoreText/FontDescriptors",
+      "compileProbe": "CoreText/FontDescriptors/compile_table_tag_constants"
+    },
+    {
+      "name": "kCTFontTableSbit",
+      "kind": "property",
+      "declaration": "var kCTFontTableSbit: Int { get }",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coretext/kctfonttablesbit",
+      "area": "CoreText/FontDescriptors",
+      "compileProbe": "CoreText/FontDescriptors/compile_table_tag_constants"
+    },
+    {
+      "name": "kCTFontTableSbix",
+      "kind": "property",
+      "declaration": "var kCTFontTableSbix: Int { get }",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coretext/kctfonttablesbix",
+      "area": "CoreText/FontDescriptors",
+      "compileProbe": "CoreText/FontDescriptors/compile_table_tag_constants"
+    },
+    {
+      "name": "kCTFontTableTrak",
+      "kind": "property",
+      "declaration": "var kCTFontTableTrak: Int { get }",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coretext/kctfonttabletrak",
+      "area": "CoreText/FontDescriptors",
+      "compileProbe": "CoreText/FontDescriptors/compile_table_tag_constants"
+    },
+    {
+      "name": "kCTFontTableVhea",
+      "kind": "property",
+      "declaration": "var kCTFontTableVhea: Int { get }",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coretext/kctfonttablevhea",
+      "area": "CoreText/FontDescriptors",
+      "compileProbe": "CoreText/FontDescriptors/compile_table_tag_constants"
+    },
+    {
+      "name": "kCTFontTableVmtx",
+      "kind": "property",
+      "declaration": "var kCTFontTableVmtx: Int { get }",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coretext/kctfonttablevmtx",
+      "area": "CoreText/FontDescriptors",
+      "compileProbe": "CoreText/FontDescriptors/compile_table_tag_constants"
+    },
+    {
+      "name": "CFSet",
+      "kind": "class",
+      "declaration": "class CFSet",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/corefoundation/cfset",
+      "area": "CoreText/FontDescriptors",
+      "compileProbe": "CoreText/FontDescriptors/compile_types"
+    },
+    {
+      "name": "CFSet:Equatable",
+      "kind": "conformance",
+      "declaration": "extension CFSet : Equatable",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/corefoundation/cfset",
+      "area": "CoreText/FontDescriptors",
+      "compileProbe": "CoreText/FontDescriptors/compile_conformances"
+    },
+    {
+      "name": "CFSet:Hashable",
+      "kind": "conformance",
+      "declaration": "extension CFSet : Hashable",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/corefoundation/cfset",
+      "area": "CoreText/FontDescriptors",
+      "compileProbe": "CoreText/FontDescriptors/compile_conformances"
+    },
+    {
+      "name": "CFSet.==(_:_:)",
+      "kind": "operator",
+      "declaration": "static func == (lhs: CFSet, rhs: CFSet) -> Bool",
+      "requirementOf": "Equatable",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swift/equatable/==(_:_:)",
+      "area": "CoreText/FontDescriptors",
+      "compileProbe": "CoreText/FontDescriptors/compile_equatable_members"
+    },
+    {
+      "name": "CFSet.hash(into:)",
+      "kind": "method",
+      "declaration": "func hash(into hasher: inout Hasher)",
+      "requirementOf": "Hashable",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swift/hashable/hash(into:)",
+      "area": "CoreText/FontDescriptors",
+      "compileProbe": "CoreText/FontDescriptors/compile_equatable_members"
+    },
+    {
+      "name": "CFSet.hashValue",
+      "kind": "property",
+      "declaration": "var hashValue: Int { get }",
+      "requirementOf": "Hashable",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swift/hashable/hashvalue",
+      "area": "CoreText/FontDescriptors",
+      "compileProbe": "CoreText/FontDescriptors/compile_equatable_members"
+    },
+    {
+      "name": "CFCharacterSet",
+      "kind": "class",
+      "declaration": "class CFCharacterSet",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/corefoundation/cfcharacterset",
+      "area": "CoreText/FontDescriptors",
+      "compileProbe": "CoreText/FontDescriptors/compile_types"
+    },
+    {
+      "name": "CFCharacterSet:Equatable",
+      "kind": "conformance",
+      "declaration": "extension CFCharacterSet : Equatable",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/corefoundation/cfcharacterset",
+      "area": "CoreText/FontDescriptors",
+      "compileProbe": "CoreText/FontDescriptors/compile_conformances"
+    },
+    {
+      "name": "CFCharacterSet:Hashable",
+      "kind": "conformance",
+      "declaration": "extension CFCharacterSet : Hashable",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/corefoundation/cfcharacterset",
+      "area": "CoreText/FontDescriptors",
+      "compileProbe": "CoreText/FontDescriptors/compile_conformances"
+    },
+    {
+      "name": "CFCharacterSet.==(_:_:)",
+      "kind": "operator",
+      "declaration": "static func == (lhs: CFCharacterSet, rhs: CFCharacterSet) -> Bool",
+      "requirementOf": "Equatable",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swift/equatable/==(_:_:)",
+      "area": "CoreText/FontDescriptors",
+      "compileProbe": "CoreText/FontDescriptors/compile_equatable_members"
+    },
+    {
+      "name": "CFCharacterSet.hash(into:)",
+      "kind": "method",
+      "declaration": "func hash(into hasher: inout Hasher)",
+      "requirementOf": "Hashable",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swift/hashable/hash(into:)",
+      "area": "CoreText/FontDescriptors",
+      "compileProbe": "CoreText/FontDescriptors/compile_equatable_members"
+    },
+    {
+      "name": "CFCharacterSet.hashValue",
+      "kind": "property",
+      "declaration": "var hashValue: Int { get }",
+      "requirementOf": "Hashable",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swift/hashable/hashvalue",
+      "area": "CoreText/FontDescriptors",
+      "compileProbe": "CoreText/FontDescriptors/compile_equatable_members"
     }
   ]
 }
