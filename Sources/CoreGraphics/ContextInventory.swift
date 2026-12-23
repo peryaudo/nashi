@@ -92,6 +92,9 @@ extension CGContext {
         get { nashiUnimplemented("CGContext.textPosition") }
         set { nashiUnimplemented("CGContext.textPosition") }
     }
+    public func setTextDrawingMode(_ mode: CGTextDrawingMode) {
+        nashiUnimplemented("CGContext.setTextDrawingMode(_:)")
+    }
     public func setCharacterSpacing(_ spacing: CGFloat) { nashiUnimplemented("CGContext.setCharacterSpacing(_:)") }
     public func setFontSize(_ size: CGFloat) { nashiUnimplemented("CGContext.setFontSize(_:)") }
     public func setAllowsFontSmoothing(_ allowsFontSmoothing: Bool) {

@@ -5,7 +5,8 @@
   entry in `api-docs/CoreGraphics.json` yet. A member that names one cannot be declared on the target
   before its type is. No line of `BACKLOG.md` names these:
   - `CGLayer` (https://developer.apple.com/documentation/coregraphics/cglayer);
-  - `CGFont`, `CGGlyph`, `CGTextDrawingMode`, `CGTextEncoding`, of the text members;
+  - `CGFont`, `CGTextEncoding`, of the text members (`CGGlyph` and `CGTextDrawingMode` have entries since
+    2026-12-22, `docs/spec/CoreText/LineDrawing.md`);
   - `CGPDFPage` and `CGDataConsumer`, of the PDF members;
   - `CGToneMapping`, `CGContentToneMappingInfo` and `CGComponent`, of the HDR members;
   - `CGPDFStructureElement`, `CGPDFTagType` and `CGPDFMarkedContentItem`, of the members new in iOS 27.0.

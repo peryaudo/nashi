@@ -16775,6 +16775,168 @@
       "url": "https://developer.apple.com/documentation/coregraphics/cgglyph",
       "area": "CoreGraphics/CGContext",
       "compileProbe": "CoreGraphics/CGContext/compile_type_CGGlyph"
+    },
+    {
+      "name": "CGTextDrawingMode",
+      "kind": "enum",
+      "declaration": "enum CGTextDrawingMode",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coregraphics/cgtextdrawingmode",
+      "area": "CoreGraphics/CGContext",
+      "compileProbe": "CoreText/LineDrawing/compile_type_CGTextDrawingMode",
+      "membersTranscribed": true
+    },
+    {
+      "name": "CGTextDrawingMode:BitwiseCopyable",
+      "kind": "conformance",
+      "declaration": "extension CGTextDrawingMode : BitwiseCopyable",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coregraphics/cgtextdrawingmode",
+      "area": "CoreGraphics/CGContext",
+      "compileProbe": "CoreText/LineDrawing/compile_conformances_CGTextDrawingMode"
+    },
+    {
+      "name": "CGTextDrawingMode:Equatable",
+      "kind": "conformance",
+      "declaration": "extension CGTextDrawingMode : Equatable",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coregraphics/cgtextdrawingmode",
+      "area": "CoreGraphics/CGContext",
+      "compileProbe": "CoreText/LineDrawing/compile_conformances_CGTextDrawingMode"
+    },
+    {
+      "name": "CGTextDrawingMode:Hashable",
+      "kind": "conformance",
+      "declaration": "extension CGTextDrawingMode : Hashable",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coregraphics/cgtextdrawingmode",
+      "area": "CoreGraphics/CGContext",
+      "compileProbe": "CoreText/LineDrawing/compile_conformances_CGTextDrawingMode"
+    },
+    {
+      "name": "CGTextDrawingMode:RawRepresentable",
+      "kind": "conformance",
+      "declaration": "extension CGTextDrawingMode : RawRepresentable",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coregraphics/cgtextdrawingmode",
+      "area": "CoreGraphics/CGContext",
+      "compileProbe": "CoreText/LineDrawing/compile_conformances_CGTextDrawingMode"
+    },
+    {
+      "name": "CGTextDrawingMode:Sendable",
+      "kind": "conformance",
+      "declaration": "extension CGTextDrawingMode : Sendable",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coregraphics/cgtextdrawingmode",
+      "area": "CoreGraphics/CGContext",
+      "compileProbe": "CoreText/LineDrawing/compile_conformances_CGTextDrawingMode"
+    },
+    {
+      "name": "CGTextDrawingMode.fill",
+      "kind": "case",
+      "declaration": "case fill",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coregraphics/cgtextdrawingmode/fill",
+      "area": "CoreGraphics/CGContext",
+      "compileProbe": "CoreText/LineDrawing/compile_CGTextDrawingMode_fill"
+    },
+    {
+      "name": "CGTextDrawingMode.stroke",
+      "kind": "case",
+      "declaration": "case stroke",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coregraphics/cgtextdrawingmode/stroke",
+      "area": "CoreGraphics/CGContext",
+      "compileProbe": "CoreText/LineDrawing/compile_CGTextDrawingMode_stroke"
+    },
+    {
+      "name": "CGTextDrawingMode.fillStroke",
+      "kind": "case",
+      "declaration": "case fillStroke",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coregraphics/cgtextdrawingmode/fillstroke",
+      "area": "CoreGraphics/CGContext",
+      "compileProbe": "CoreText/LineDrawing/compile_CGTextDrawingMode_fillStroke"
+    },
+    {
+      "name": "CGTextDrawingMode.invisible",
+      "kind": "case",
+      "declaration": "case invisible",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coregraphics/cgtextdrawingmode/invisible",
+      "area": "CoreGraphics/CGContext",
+      "compileProbe": "CoreText/LineDrawing/compile_CGTextDrawingMode_invisible"
+    },
+    {
+      "name": "CGTextDrawingMode.fillClip",
+      "kind": "case",
+      "declaration": "case fillClip",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coregraphics/cgtextdrawingmode/fillclip",
+      "area": "CoreGraphics/CGContext",
+      "compileProbe": "CoreText/LineDrawing/compile_CGTextDrawingMode_fillClip"
+    },
+    {
+      "name": "CGTextDrawingMode.strokeClip",
+      "kind": "case",
+      "declaration": "case strokeClip",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coregraphics/cgtextdrawingmode/strokeclip",
+      "area": "CoreGraphics/CGContext",
+      "compileProbe": "CoreText/LineDrawing/compile_CGTextDrawingMode_strokeClip"
+    },
+    {
+      "name": "CGTextDrawingMode.fillStrokeClip",
+      "kind": "case",
+      "declaration": "case fillStrokeClip",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coregraphics/cgtextdrawingmode/fillstrokeclip",
+      "area": "CoreGraphics/CGContext",
+      "compileProbe": "CoreText/LineDrawing/compile_CGTextDrawingMode_fillStrokeClip"
+    },
+    {
+      "name": "CGTextDrawingMode.clip",
+      "kind": "case",
+      "declaration": "case clip",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coregraphics/cgtextdrawingmode/clip",
+      "area": "CoreGraphics/CGContext",
+      "compileProbe": "CoreText/LineDrawing/compile_CGTextDrawingMode_clip"
+    },
+    {
+      "name": "CGTextDrawingMode.init(rawValue:)",
+      "kind": "init",
+      "declaration": "init?(rawValue: Int32)",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coregraphics/cgtextdrawingmode/init(rawvalue:)",
+      "area": "CoreGraphics/CGContext",
+      "compileProbe": "CoreText/LineDrawing/compile_CGTextDrawingMode_init_rawValue"
+    },
+    {
+      "name": "CGTextDrawingMode.rawValue",
+      "kind": "property",
+      "declaration": "var rawValue: Int32 { get }",
+      "requirementOf": "RawRepresentable",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swift/rawrepresentable/rawvalue-swift.property",
+      "area": "CoreGraphics/CGContext",
+      "compileProbe": "CoreText/LineDrawing/compile_CGTextDrawingMode_rawValue"
     }
   ]
 }

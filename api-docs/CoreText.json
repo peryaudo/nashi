@@ -2489,6 +2489,114 @@
       "url": "https://developer.apple.com/documentation/kernel/unichar",
       "area": "CoreText/FontMetrics",
       "compileProbe": "CoreText/FontMetrics/compile_type_UniChar"
+    },
+    {
+      "name": "CTLineDraw(_:_:)",
+      "kind": "function",
+      "declaration": "func CTLineDraw(_ line: CTLine, _ context: CGContext)",
+      "availability": {
+        "iOS": "3.2",
+        "iPadOS": "3.2",
+        "macCatalyst": "13.1",
+        "macOS": "10.5",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coretext/ctlinedraw(_:_:)",
+      "area": "CoreText/LineDrawing",
+      "compileProbe": "CoreText/LineDrawing/compile_CTLineDraw"
+    },
+    {
+      "name": "CTFrameDraw(_:_:)",
+      "kind": "function",
+      "declaration": "func CTFrameDraw(_ frame: CTFrame, _ context: CGContext)",
+      "availability": {
+        "iOS": "3.2",
+        "iPadOS": "3.2",
+        "macCatalyst": "13.1",
+        "macOS": "10.5",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coretext/ctframedraw(_:_:)",
+      "area": "CoreText/LineDrawing",
+      "compileProbe": "CoreText/LineDrawing/compile_CTFrameDraw"
+    },
+    {
+      "name": "CTFontDrawGlyphs(_:_:_:_:_:)",
+      "kind": "function",
+      "declaration": "func CTFontDrawGlyphs(_ font: CTFont, _ glyphs: UnsafePointer<CGGlyph>, _ positions: UnsafePointer<CGPoint>, _ count: Int, _ context: CGContext)",
+      "availability": {
+        "iOS": "4.2",
+        "iPadOS": "4.2",
+        "macCatalyst": "13.1",
+        "macOS": "10.7",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coretext/ctfontdrawglyphs(_:_:_:_:_:)",
+      "area": "CoreText/LineDrawing",
+      "compileProbe": "CoreText/LineDrawing/compile_CTFontDrawGlyphs"
+    },
+    {
+      "name": "CTFontCreatePathForGlyph(_:_:_:)",
+      "kind": "function",
+      "declaration": "func CTFontCreatePathForGlyph(_ font: CTFont, _ glyph: CGGlyph, _ matrix: UnsafePointer<CGAffineTransform>?) -> CGPath?",
+      "availability": {
+        "iOS": "3.2",
+        "iPadOS": "3.2",
+        "macCatalyst": "13.1",
+        "macOS": "10.5",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coretext/ctfontcreatepathforglyph(_:_:_:)",
+      "area": "CoreText/LineDrawing",
+      "compileProbe": "CoreText/LineDrawing/compile_CTFontCreatePathForGlyph"
+    },
+    {
+      "name": "kCTForegroundColorAttributeName",
+      "kind": "property",
+      "declaration": "let kCTForegroundColorAttributeName: CFString",
+      "availability": {
+        "iOS": "3.2",
+        "iPadOS": "3.2",
+        "macCatalyst": "13.1",
+        "macOS": "10.5",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coretext/kctforegroundcolorattributename",
+      "area": "CoreText/LineDrawing",
+      "compileProbe": "CoreText/LineDrawing/compile_kCTForegroundColorAttributeName"
+    },
+    {
+      "name": "kCTForegroundColorFromContextAttributeName",
+      "kind": "property",
+      "declaration": "let kCTForegroundColorFromContextAttributeName: CFString",
+      "availability": {
+        "iOS": "3.2",
+        "iPadOS": "3.2",
+        "macCatalyst": "13.1",
+        "macOS": "10.5",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coretext/kctforegroundcolorfromcontextattributename",
+      "area": "CoreText/LineDrawing",
+      "compileProbe": "CoreText/LineDrawing/compile_kCTForegroundColorFromContextAttributeName"
     }
   ]
 }
