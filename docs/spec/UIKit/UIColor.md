@@ -90,7 +90,9 @@ Named asset colors [Named]
   color space. The oracle golden for `compile_UIColor_init_named` records successful compilation.
   Both `named_color_empty` and `named_color_missing` record a nil result. A successful lookup needs an
   asset catalog in the app's main bundle, which the probes' host does not have; the test app
-  `Tests/NamedColorApp` observes it (see `docs/spec/nashi/Resources.md`).
+  `Tests/NamedColorApp` observes it: universal sRGB sets give `kCGColorSpaceSRGB` colors with the stated
+  components, a dark variant for dark traits (`Tests/NamedColorApp/recorded-launch.json`; see
+  `docs/spec/nashi/Resources.md`).
 
 The type
 - A color is a class instance derived from `NSObject`; [C] lists it as `Sendable`, and asks that what a

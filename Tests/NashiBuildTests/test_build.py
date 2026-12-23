@@ -2738,13 +2738,9 @@ import CoreGraphics
                     log = (running / "output.log").read_text()
             finally:
                 os.kill(pid, signal.SIGKILL)
-            self.assertEqual([line for line in log.splitlines() if line.startswith("NASHI_LAUNCH: ")], [
-                "NASHI_LAUNCH: Fixed light kCGColorSpaceSRGB 0.200000 0.400000 0.700000 0.500000",
-                "NASHI_LAUNCH: Fixed dark kCGColorSpaceSRGB 0.200000 0.400000 0.700000 0.500000",
-                "NASHI_LAUNCH: Adaptive light kCGColorSpaceSRGB 0.066667 0.533333 0.933333 1.000000",
-                "NASHI_LAUNCH: Adaptive dark kCGColorSpaceSRGB 0.900000 0.350000 0.123000 0.800000",
-                "NASHI_LAUNCH: Absent is nil",
-            ])
+            recording = json.loads((REPOSITORY / "Tests/NamedColorApp/recorded-launch.json").read_bytes())
+            self.assertEqual([line for line in log.splitlines() if line.startswith("NASHI_LAUNCH: ")],
+                             ["NASHI_LAUNCH: " + line for line in recording["lines"]])
 
     def test_resource_compiler_rejects_unsupported_color_variants(self):
         compile_resources = runpy.run_path(str(REPOSITORY / "nashi"))["compile_resources"]

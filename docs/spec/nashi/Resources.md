@@ -58,10 +58,14 @@ launch, for light and dark traits, the color space and components of each, and
 the result for a name the catalog does not have; `nashi build` builds the same
 source for the target. The probes' host has no asset catalog.
 
-On the target a color set without a dark variant gives a fixed sRGB color and
-one with a dark variant a dynamic color whose dark traits select the dark
-value and all others the Any value. A dynamic color has the limits stated in
-`docs/spec/UIKit/UIColor.md`.
+The oracle's recording (`Tests/NamedColorApp/recorded-launch.json`) shows, for
+both color sets, the color space `kCGColorSpaceSRGB` and the components the
+catalog states at six decimals, whether written as decimals or bytes: the set
+without a variant gives the same color for light and dark traits, the set with a
+dark variant gives its Any value for light and its dark value for dark traits,
+and the name the catalog does not have gives nil. `nashi build` of the same
+source logs the same lines on the target, where a set with a dark variant is a
+dynamic color with the limits stated in `docs/spec/UIKit/UIColor.md`.
 
 Not probed: a name that differs only in case (the target's answer depends on
 the file system), color spaces other than sRGB, component values outside
