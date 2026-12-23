@@ -447,7 +447,7 @@ Choices of the implementation where nothing above decides:
   Settled by recording those members for profiles written by the probe.
 - The variants of an unnamed variant, of a space recreated from a linear or Lab profile, and the
   profile of an unnamed variant are unimplemented.
-- `CGColor` components in a Lab space, and outside 0 to 1 in an HDR space, are unimplemented.
+- `CGColor` components outside 0 to 1 in an HDR space are unimplemented. For Lab see "Lab".
 - Every indexed space gives false for gamut and output support, which X6 shows over sRGB and
   Display P3 only. For the gamut member this agrees with D3, which speaks of RGB spaces, and with
   the false over the wide Display P3 base. Its HDR, extended-range and transfer members give false
@@ -533,3 +533,42 @@ Not probed, with the choice made
   space into an sRGB bitmap would settle it.
 - Image drawing from generic XYZ samples, and 8-bit bitmap contexts in BT.2020, BT.709, linear,
   extended or XYZ spaces: the target traps (`docs/known-gaps/CoreGraphics/ColorSpaces.md`).
+
+## Lab
+
+What a color in generic Lab, in a space recreated from its profile, and an indexed color over
+generic Lab convert to. The rules below are inferred from the goldens; no documentation gives them.
+
+Components
+- The components L, a and b of a generic Lab color are kept as given (`indexed_lab_color`, L 25 to
+  75, a and b 0 or 16; `icc_color_roundtrip_lab`, (50, 16, -16)).
+
+Conversion to sRGB and extended sRGB
+- L*a*b* is inverted by the CIE 1976 formulas to XYZ relative to the white, which goes to linear sRGB
+  by the colorants of the sRGB profile of IEC 61966-2-1 (red 0.436066, 0.222488, 0.013916; green
+  0.385147, 0.716873, 0.097076; blue 0.143066, 0.060608, 0.714096, as s15Fixed16 numbers of
+  https://www.color.org/specification/ICC.1-2022-05.pdf), scaled so that the white gives (1, 1, 1),
+  and then through the sRGB curve.
+- Generic Lab converts a stored a or b as that value times 255/256. All six colors of
+  `indexed_lab_color` and `icc_color_roundtrip_lab` agree within the six recorded decimals.
+- A space recreated from the profile of generic Lab converts them as a + 0.5 and b + 0.5
+  (`icc_color_roundtrip_lab`, one color).
+
+Indexed colors over generic Lab
+- The entry's bytes are read as L = byte * 100 / 255 and a, b = byte - 127.5, converted as above
+  without the factor 255/256, clipped to 0 to 1 and rounded to bytes. The result is the same in sRGB
+  and extended sRGB (`indexed_lab_color`, `indexed_conversion_lab_*`).
+- This gives 17 of the 18 recorded channels. In `indexed_conversion_lab_table_2`, entry (88, 118, 140)
+  gives a red of 71.4 bytes and the oracle records 72; no rule found explains it.
+
+Not probed, with the choice made
+- Components outside L 0 to 100 and a, b -128 to 127, NaN and infinities. The target traps. The
+  components and the sRGB conversion of colors with L -10, 150 and NaN, and a and b -200, -128,
+  127, 200 and infinite, would settle it.
+- A second color of a recreated Lab space, to separate its a + 0.5 from other readings. Converting
+  (25, -60, 40) and (75, 0, 0) from it would settle it.
+- Lab colors converted into other spaces than sRGB and extended sRGB. The target continues from
+  linear sRGB as for other sources. Indexed Lab colors into other spaces trap. Converting both
+  into Display P3, linear sRGB, gray and generic RGB, and an out-of-gamut entry into extended sRGB,
+  would settle it.
+- Indexed colors over a recreated Lab space: the target traps. Converting one entry would settle it.

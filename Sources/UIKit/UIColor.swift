@@ -331,6 +331,7 @@ open class UIColor: NSObject, NSCopying, @unchecked Sendable {
     open override var description: String {
         if dynamicProvider != nil { nashiUnimplemented("UIColor.description for dynamic colors") }
         guard let quartz, let space = quartz.colorSpace, let values = quartz.components else { return super.description }
+        if space.model == .lab { nashiUnimplemented("UIColor.description") }
         let label: String
         switch space.name {
         case CGColorSpace.extendedSRGB: label = "UIExtendedSRGBColorSpace"

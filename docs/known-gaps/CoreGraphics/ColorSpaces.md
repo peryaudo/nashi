@@ -1,8 +1,8 @@
 <!-- SPDX-License-Identifier: Apache-2.0 -->
 # CoreGraphics/ColorSpaces gaps
 
-`make conform FILTER=CoreGraphics/ColorSpaces` reports `public 304/329 PASS (10 FAIL, 15 TRAP)`
-(2026-12-23). The 25 public probes left, by cause:
+`make conform FILTER=CoreGraphics/ColorSpaces` reports `public 312/329 PASS (11 FAIL, 6 TRAP)`
+(2026-12-23). The 17 public probes left, by cause:
 
 ## Profile bytes (6 FAIL)
 
@@ -13,7 +13,7 @@ description tag, of 220 to 276 bytes. Apple's profiles are Apple's data and are 
 (memo, "How to record"), so the counts cannot be reproduced. Nashi's profiles carry no colorant,
 curve or table tags, so another color library cannot convert colors with them.
 
-## Conversion arithmetic (15 TRAP)
+## Conversion arithmetic (6 TRAP)
 
 The oracle records converted components; the target ends with `nashiUnimplemented`.
 
@@ -41,13 +41,24 @@ The oracle records converted components; the target ends with `nashiUnimplemente
   | `icc_color_roundtrip_5` | `itur_709_PQ` | [0.06943, 0.311412, 0.794295] |
   | `icc_color_roundtrip_cmyk` | `genericCMYK` (0.2, 0.4, 0.6, 0.1) | [0.692492, 0.537545, 0.390251] |
 
-- The same member from an indexed color over generic Lab: `indexed_conversion_lab_above_range`,
-  `indexed_conversion_lab_below_range`, `indexed_conversion_lab_nan`,
-  `indexed_conversion_lab_negative_infinity`, `indexed_conversion_lab_positive_infinity`,
-  `indexed_conversion_lab_table_1`, `indexed_conversion_lab_table_2`. An indexed color over generic
-  XYZ traps too, since how its bytes scale is not established (no public probe).
-- `CGColor.init(colorSpace:components:)` in a Lab space, whose component ranges and clamping are
-  not established: `icc_color_roundtrip_lab`, `indexed_lab_color`.
+- An indexed color over generic XYZ traps too, since how its bytes scale is not established (no
+  public probe).
+
+## Indexed color over generic Lab (1 FAIL)
+
+`indexed_conversion_lab_table_2`. Table entry 0, bytes (88, 118, 140), converts to sRGB as
+[72, 85, 61] bytes on the oracle and [71, 85, 61] on the target, whose red is 71.4 before rounding.
+The other recorded entries agree (memo, "Lab").
+
+## Lab (no public probe)
+
+These stay open; the inputs to record are under "Lab", "Not probed", of the memo.
+
+- `CGColor.init(colorSpace:components:)` in a Lab space with L outside 0 to 100 or a or b outside
+  -128 to 127 (NaN and infinities among them) ends with `nashiUnimplemented`.
+- Conversions of Lab colors into other spaces than sRGB and extended sRGB are not verified against
+  the oracle, and those of indexed Lab colors end with `nashiUnimplemented`.
+- `UIColor.description` of a Lab color ends with `nashiUnimplemented`.
 
 ## Conversions that differ within the tolerance
 

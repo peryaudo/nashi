@@ -29,8 +29,15 @@ public final class CGColor: @unchecked Sendable, Hashable {
             let index = values[0].isNaN ? 0 : min(max((values[0] + 0.5).rounded(.down), 0), CGFloat(last))
             return [index, alpha]
         }
-        if space.model == .lab { nashiUnimplemented("CGColor.init(colorSpace:components:)") }
         let components = values.dropLast()
+        if space.model == .lab {
+            // What becomes of components outside these ranges is not recorded.
+            guard space.convertedLabChroma(0) != nil, (0...100).contains(values[0]),
+                  values[1...2].allSatisfy({ (-128...127).contains($0) }) else {
+                nashiUnimplemented("CGColor.init(colorSpace:components:)")
+            }
+            return components + [alpha]
+        }
         switch space.componentRange {
         case .unbounded: return components + [alpha]
         case .unit: return components.map(Self.clamp) + [alpha]
@@ -242,6 +249,37 @@ public final class CGColor: @unchecked Sendable, Hashable {
         [0.2225045, 0.7168786, 0.0606169],
         [0.0139322, 0.0971045, 0.7141733]]
 
+    // XYZ relative to the white of Lab to linear sRGB, by the colorants of the sRGB profile
+    // of IEC 61966-2-1 in the s15Fixed16 numbers of ICC.1 (ColorSpaces memo, "Lab").
+    private static let relativeXYZToSRGB: [[Double]] = [
+        [3.0221590810, -1.6173431007, -0.4048159803],
+        [-0.9438242062, 1.9162211062, 0.0276031000],
+        [0.0694117506, -0.2289788622, 1.1595671115]]
+
+    // The CIE 1976 L*a*b* formulas, inverted.
+    private static func linearSRGB(lightness: Double, a: Double, b: Double) -> [Double] {
+        let fy = (lightness + 16) / 116
+        let edge = 6.0 / 29
+        let relative = [fy + a / 500, fy, fy - b / 200].map { f in
+            f > edge ? f * f * f : 3 * edge * edge * (f - 4.0 / 29)
+        }
+        return apply(relativeXYZToSRGB, relative)
+    }
+
+    // An indexed color over generic Lab converts into sRGB in bytes: the entry's bytes are
+    // read over L 0...100 and a, b -127.5...127.5 (ColorSpaces memo, "Lab").
+    private func converted(labEntry entry: ArraySlice<UInt8>, to destination: CGColorSpace) -> CGColor {
+        guard destination.name == CGColorSpace.sRGB || destination.name == CGColorSpace.extendedSRGB else {
+            nashiUnimplemented("CGColor.converted(to:intent:options:)")
+        }
+        let bytes = entry.map(Double.init)
+        let linear = Self.linearSRGB(lightness: bytes[0] * 100 / 255, a: bytes[1] - 127.5, b: bytes[2] - 127.5)
+        let components = linear.map { value in
+            CGFloat(Float((Self.clamp(CGFloat(Self.encoded(value))) * 255).rounded()) / 255)
+        }
+        return CGColor(space: destination, values: components + [alpha], clamp: false)
+    }
+
     private static func toSRGB(_ rgb: [Double], from primaries: Colorimetry.Primaries) -> [Double] {
         switch primaries {
         case .sRGB: return rgb
@@ -303,23 +341,32 @@ public final class CGColor: @unchecked Sendable, Hashable {
             destination = requested
         }
         if space == requested && requested == destination { return self }
-        // How a table byte scales into XYZ is not established.
-        if let table = space.colorTable, let base = space.baseColorSpace,
-           let colorimetry = base.colorimetry, colorimetry.primaries != .xyz {
+        if let table = space.colorTable, let base = space.baseColorSpace {
             // Index 0 converts as the first entry and any other as the last (ColorSpaces X8).
             let count = base.numberOfComponents
             let entry = values[0] == 0 ? table.prefix(count) : table.suffix(count)
-            let color = CGColor(space: base, values: entry.map { CGFloat($0) / 255 } + [alpha])
-            return color.converted(to: requested, intent: intent, options: options)
+            if base.name == CGColorSpace.genericLab { return converted(labEntry: entry, to: destination) }
+            // How a table byte scales into XYZ is not established.
+            if let colorimetry = base.colorimetry, colorimetry.primaries != .xyz {
+                let color = CGColor(space: base, values: entry.map { CGFloat($0) / 255 } + [alpha])
+                return color.converted(to: requested, intent: intent, options: options)
+            }
+        }
+        // Lab enters the conversion as linear sRGB.
+        var input = values.dropLast().map { Double($0) }
+        var lab: Colorimetry?
+        if space.model == .lab, let a = space.convertedLabChroma(input[1]),
+           let b = space.convertedLabChroma(input[2]) {
+            input = Self.linearSRGB(lightness: input[0], a: a, b: b)
+            lab = Colorimetry(linear: true)
         }
         // A conversion into linear generic RGB from another space is not recorded.
-        guard let source = space.colorimetry, let target = destination.colorimetry,
+        guard let source = lab ?? space.colorimetry, let target = destination.colorimetry,
               destination != CGColorSpace.linearGenericRGB else {
             nashiUnimplemented("CGColor.converted(to:intent:options:)")
         }
         let samePrimaries = source.primaries == target.primaries
         let sameCurve = source.linear == target.linear && source.gamma == target.gamma
-        let input = values.dropLast().map { Double($0) }
         let sourceGray = space.model == .monochrome
         let destinationGray = destination.model == .monochrome
         let sourceGeneric = space == CGColorSpace.genericRGB || space == CGColorSpace.genericGray
@@ -327,7 +374,7 @@ public final class CGColor: @unchecked Sendable, Hashable {
         let destinationGeneric = destination == CGColorSpace.genericRGB || destination == CGColorSpace.genericGray
 
         // The device and corresponding bounded named space share their components.
-        if sourceGray == destinationGray && !sourceGeneric && !destinationGeneric && samePrimaries &&
+        if lab == nil && sourceGray == destinationGray && !sourceGeneric && !destinationGeneric && samePrimaries &&
             sameCurve && space.componentRange == .unit && destination.componentRange == .unit {
             return CGColor(space: destination, values: values, clamp: false)
         }

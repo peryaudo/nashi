@@ -326,6 +326,16 @@ public final class CGColorSpace: @unchecked Sendable, Hashable, SharedInstanceIn
         }
     }
 
+    /// The a or b by which generic Lab converts a stored one, nil for any other space
+    /// (ColorSpaces memo, "Lab").
+    func convertedLabChroma(_ value: Double) -> Double? {
+        switch kind {
+        case .system(let definition) where definition.model == .lab: return value * 255 / 256
+        case .recreated(let definition) where definition.model == .lab: return value + 0.5
+        default: return nil
+        }
+    }
+
     // The colorimetry of RGB samples that image drawing converts besides device RGB
     // and sRGB: spaces with other primaries or another curve.
     var sampleColorimetry: Colorimetry? {
