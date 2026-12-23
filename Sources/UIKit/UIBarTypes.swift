@@ -36,12 +36,6 @@ internal import NashiRuntime
 }
 
 @MainActor
-@objc(UIBarButtonItem)
-open class UIBarButtonItem: NSObject {
-    @MainActor @preconcurrency public override init() { nashiUnimplemented("UIBarButtonItem.init()") }
-}
-
-@MainActor
 @objc(UIBarButtonItemGroup)
 open class UIBarButtonItemGroup: NSObject {
     @MainActor @preconcurrency public init(barButtonItems: [UIBarButtonItem], representativeItem: UIBarButtonItem?) {

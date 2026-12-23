@@ -82,12 +82,13 @@ probe, and have their entries under an area of their own name (`UIKit/UIBarMetri
 - `UIBarMetrics`, `UIBarPosition`, `UIBarStyle`, `UIBehavioralStyle`: every case the pages list. `init(rawValue:)`, `rawValue` and the
   deprecated names `landscapePhone`, `landscapePhonePrompt` and `blackOpaque` trap. The pages give no numbers and name a
   replacement for each deprecated name without saying that the two are equal. No golden records them.
-- `UIBarButtonItem`: `init()` only, which traps. Not declared: its other initializers, `Style`, `SystemItem`, `Badge` and every other member.
+- `UIBarButtonItem` belongs to `UIKit/UIBarButtonItem`: its gaps are in `docs/known-gaps/UIKit/UIBarButtonItem.md`.
 - `UIBarButtonItemGroup`: `init(barButtonItems:representativeItem:)` only, which traps. Not declared: `init(coder:)` and every other member.
 - `UINavigationBarAppearance`: `init()` only, which traps. Not declared: every other member, of its own or inherited.
-- The superclasses `UIBarItem` and `UIBarAppearance` are not declared. On the target the first and the third class derive from `NSObject`
-  directly, so code that passes one as its superclass does not build.
-- The conformances of the three classes (`NSCoding`, `NSCopying` and the UIKit protocols) are not declared, and they have no entries.
+- The superclass `UIBarAppearance` is not declared. On the target `UINavigationBarAppearance` derives from `NSObject` directly, so code that
+  passes it as its superclass does not build.
+- The conformances of `UIBarButtonItemGroup` and `UINavigationBarAppearance` (`NSCoding`, `NSCopying` and the UIKit protocols) are not
+  declared, and they have no entries.
 
 ## The label
 

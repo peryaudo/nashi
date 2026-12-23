@@ -1,0 +1,37 @@
+<!-- SPDX-License-Identifier: Apache-2.0 -->
+# Known gaps: UIKit/UIBarButtonItem
+
+The memo is `docs/spec/UIKit/UIBarButtonItem.md`. `api-docs/UIKit.json` holds every member that the pages of `UIBarItem` and
+`UIBarButtonItem` list (https://developer.apple.com/documentation/uikit/uibaritem, .../uibarbuttonitem, read on 2026-12-23).
+
+## Not declared: the signature names a type the target does not have
+
+| Missing type | Members of `UIBarButtonItem` unless said |
+|---|---|
+| `UIAction` | `init(title:image:primaryAction:menu:)`, `init(systemItem:primaryAction:menu:)`, `primaryAction` |
+| `UIMenu` | the two initializers above, `init(title:image:target:action:menu:)`, `menu` |
+| `UIContextMenuConfiguration.ElementOrder` | `preferredMenuElementOrder` |
+| `UIMenuElement` | `menuRepresentation` |
+| `UIControl.State` | `UIBarItem.setTitleTextAttributes(_:for:)`, `UIBarItem.titleTextAttributes(for:)`, `backgroundImage(for:barMetrics:)`, `setBackgroundImage(_:for:barMetrics:)`, `backgroundImage(for:style:barMetrics:)`, `setBackgroundImage(_:for:style:barMetrics:)`, `backButtonBackgroundImage(for:barMetrics:)`, `setBackButtonBackgroundImage(_:for:barMetrics:)` |
+| `UIOffset` | `titlePositionAdjustment(for:)`, `setTitlePositionAdjustment(_:for:)`, `backButtonTitlePositionAdjustment(for:)`, `setBackButtonTitlePositionAdjustment(_:for:)` |
+| the `SymbolEffect` protocols and `SymbolEffectOptions` | the three `addSymbolEffect`, the three `removeSymbolEffect`, `removeAllSymbolEffects(options:animated:)`, `setSymbolImage(_:contentTransition:options:)` |
+| `UIBarButtonItemVisibilityPriority` | `visibilityPriority` (iOS 27.0) |
+
+- No initializer with a primary action exists on the target for this reason, though the item's goal names one. There is no
+  `init(primaryAction:)` of its own on the pages: it is the first row's initializer with its other arguments left at their defaults.
+  An item that adds `UIAction` (`UIKit/UIControl` may) has to add these and `primaryAction`.
+- Conformances not declared, for want of the protocol: `UIAccessibilityIdentification` and `UIAppearance` of both classes,
+  `UIPopoverPresentationControllerSourceItem` and `UISpringLoadedInteractionSupporting` of `UIBarButtonItem`.
+
+## Declared with no specified behavior, or unverifiable
+
+- Introduced after the pinned iOS 26.2, so the oracle cannot build them: `axisBehavior`, `AxisBehavior` with its members (iOS 27.1) and
+  `isPaddingRemoved` (iOS 27.0). Declared, trapping.
+- Sending the action on a tap, up the responder chain for a nil target, and the toggle of `changesSelectionAsPrimaryAction`: no public
+  call in the oracle's host app taps an item.
+- Drawing of items in a bar, of system items, badges, shared backgrounds and symbol animation: not part of the area.
+- Coding: `init(coder:)` and `encode(with:)` have no specified archive form.
+- `backgroundVerticalPositionAdjustment(for:)`, `backButtonBackgroundVerticalPositionAdjustment(for:)` and their setters customize
+  drawing; their storage per `UIBarMetrics` is not specified.
+- Of `UIBarButtonItemGroup` only the initializer is declared (`docs/known-gaps/UIKit/UINavigationController.md`), so a group's items
+  cannot be read.

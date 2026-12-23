@@ -125,7 +125,7 @@ of those members; nothing here is behavior to match, and each entry gets a compi
 | `UIBarPosition` | where a bar sits in its container: not said, bottom, top, or top and joined to the screen's edge | whole |
 | `UIBarStyle` | the default look or the dark one | whole |
 | `UIBehavioralStyle` | whether a control behaves as on iPad or as on the Mac, or the system decides | whole |
-| `UIBarButtonItem` | a button for a bar | type and `init()` |
+| `UIBarButtonItem` | a button for a bar | see `docs/spec/UIKit/UIBarButtonItem.md` |
 | `UIBarButtonItemGroup` | several such buttons, with one that can stand for them | type and `init(barButtonItems:representativeItem:)` |
 | `UINavigationBarAppearance` | the look of a navigation bar as one object | type and `init()` |
 
@@ -134,7 +134,7 @@ of those members; nothing here is behavior to match, and each entry gets a compi
 - The enumerations are imported ones with a raw type: `Int` for the first three, `UInt` for `UIBehavioralStyle`. `landscapePhone` and
   `landscapePhonePrompt` (deprecated in iOS 8) and `blackOpaque` (iOS 13) are static properties; `blackTranslucent` (iOS 13) is a case.
   The pages point to `compact`, `compactPrompt` and `black` as the replacements; that a static property equals its replacement is not said.
-- `UIBarButtonItem` derives from `UIBarItem` and `UINavigationBarAppearance` from `UIBarAppearance`. Neither superclass is declared: the
+- `UINavigationBarAppearance` derives from `UIBarAppearance`, which is not declared: the
   item's goal names the types it declares, and these are not among them. The page of `UINavigationBarAppearance` lists no initializer; its
   `init()` is the convenience initializer of `UIBarAppearance`, and the entry has that page as its URL. The target
   declares it as a designated one, since it overrides the initializer of `NSObject`.

@@ -32564,7 +32564,7 @@
       "url": "https://developer.apple.com/documentation/uikit/uibarbuttonitem",
       "area": "UIKit/UIBarButtonItem",
       "compileProbe": "UIKit/UINavigationController/compile_type_UIBarButtonItem",
-      "membersTranscribed": false
+      "membersTranscribed": true
     },
     {
       "name": "UIBarButtonItem.init()",
@@ -55606,6 +55606,2164 @@
       "url": "https://developer.apple.com/documentation/uikit/uiinteraction/didmove(to:)",
       "area": "UIKit/FeedbackGenerators",
       "compileProbe": "UIKit/FeedbackGenerators/compile_UIInteraction"
+    },
+    {
+      "name": "UIBarItem",
+      "kind": "class",
+      "declaration": "@MainActor class UIBarItem",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uibaritem",
+      "area": "UIKit/UIBarButtonItem",
+      "membersTranscribed": true
+    },
+    {
+      "name": "UIBarItem:CVarArg",
+      "kind": "conformance",
+      "declaration": "extension UIBarItem : CVarArg",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uibaritem",
+      "area": "UIKit/UIBarButtonItem"
+    },
+    {
+      "name": "UIBarItem:CustomDebugStringConvertible",
+      "kind": "conformance",
+      "declaration": "extension UIBarItem : CustomDebugStringConvertible",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uibaritem",
+      "area": "UIKit/UIBarButtonItem"
+    },
+    {
+      "name": "UIBarItem:CustomStringConvertible",
+      "kind": "conformance",
+      "declaration": "extension UIBarItem : CustomStringConvertible",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uibaritem",
+      "area": "UIKit/UIBarButtonItem"
+    },
+    {
+      "name": "UIBarItem:Equatable",
+      "kind": "conformance",
+      "declaration": "extension UIBarItem : Equatable",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uibaritem",
+      "area": "UIKit/UIBarButtonItem"
+    },
+    {
+      "name": "UIBarItem:Hashable",
+      "kind": "conformance",
+      "declaration": "extension UIBarItem : Hashable",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uibaritem",
+      "area": "UIKit/UIBarButtonItem"
+    },
+    {
+      "name": "UIBarItem:NSCoding",
+      "kind": "conformance",
+      "declaration": "extension UIBarItem : NSCoding",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uibaritem",
+      "area": "UIKit/UIBarButtonItem"
+    },
+    {
+      "name": "UIBarItem:NSObjectProtocol",
+      "kind": "conformance",
+      "declaration": "extension UIBarItem : NSObjectProtocol",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uibaritem",
+      "area": "UIKit/UIBarButtonItem"
+    },
+    {
+      "name": "UIBarItem:Sendable",
+      "kind": "conformance",
+      "declaration": "extension UIBarItem : Sendable",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uibaritem",
+      "area": "UIKit/UIBarButtonItem"
+    },
+    {
+      "name": "UIBarItem:UIAccessibilityIdentification",
+      "kind": "conformance",
+      "declaration": "extension UIBarItem : UIAccessibilityIdentification",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uibaritem",
+      "area": "UIKit/UIBarButtonItem"
+    },
+    {
+      "name": "UIBarItem:UIAppearance",
+      "kind": "conformance",
+      "declaration": "extension UIBarItem : UIAppearance",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uibaritem",
+      "area": "UIKit/UIBarButtonItem"
+    },
+    {
+      "name": "UIBarItem.init()",
+      "kind": "init",
+      "declaration": "init()",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uibaritem/init()",
+      "area": "UIKit/UIBarButtonItem"
+    },
+    {
+      "name": "UIBarItem.init(coder:)",
+      "kind": "init",
+      "declaration": "init?(coder: NSCoder)",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uibaritem/init(coder:)",
+      "area": "UIKit/UIBarButtonItem"
+    },
+    {
+      "name": "UIBarItem.title",
+      "kind": "property",
+      "declaration": "var title: String? { get set }",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uibaritem/title",
+      "area": "UIKit/UIBarButtonItem"
+    },
+    {
+      "name": "UIBarItem.image",
+      "kind": "property",
+      "declaration": "var image: UIImage? { get set }",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uibaritem/image",
+      "area": "UIKit/UIBarButtonItem"
+    },
+    {
+      "name": "UIBarItem.landscapeImagePhone",
+      "kind": "property",
+      "declaration": "var landscapeImagePhone: UIImage? { get set }",
+      "availability": {
+        "iOS": "5.0",
+        "iPadOS": "5.0",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uibaritem/landscapeimagephone",
+      "area": "UIKit/UIBarButtonItem"
+    },
+    {
+      "name": "UIBarItem.largeContentSizeImage",
+      "kind": "property",
+      "declaration": "var largeContentSizeImage: UIImage? { get set }",
+      "availability": {
+        "iOS": "11.0",
+        "iPadOS": "11.0",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uibaritem/largecontentsizeimage",
+      "area": "UIKit/UIBarButtonItem"
+    },
+    {
+      "name": "UIBarItem.imageInsets",
+      "kind": "property",
+      "declaration": "var imageInsets: UIEdgeInsets { get set }",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uibaritem/imageinsets",
+      "area": "UIKit/UIBarButtonItem"
+    },
+    {
+      "name": "UIBarItem.landscapeImagePhoneInsets",
+      "kind": "property",
+      "declaration": "var landscapeImagePhoneInsets: UIEdgeInsets { get set }",
+      "availability": {
+        "iOS": "5.0",
+        "iPadOS": "5.0",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uibaritem/landscapeimagephoneinsets",
+      "area": "UIKit/UIBarButtonItem"
+    },
+    {
+      "name": "UIBarItem.largeContentSizeImageInsets",
+      "kind": "property",
+      "declaration": "var largeContentSizeImageInsets: UIEdgeInsets { get set }",
+      "availability": {
+        "iOS": "11.0",
+        "iPadOS": "11.0",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uibaritem/largecontentsizeimageinsets",
+      "area": "UIKit/UIBarButtonItem"
+    },
+    {
+      "name": "UIBarItem.isEnabled",
+      "kind": "property",
+      "declaration": "var isEnabled: Bool { get set }",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uibaritem/isenabled",
+      "area": "UIKit/UIBarButtonItem"
+    },
+    {
+      "name": "UIBarItem.tag",
+      "kind": "property",
+      "declaration": "var tag: Int { get set }",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uibaritem/tag",
+      "area": "UIKit/UIBarButtonItem"
+    },
+    {
+      "name": "UIBarItem.setTitleTextAttributes(_:for:)",
+      "kind": "method",
+      "declaration": "func setTitleTextAttributes(_ attributes: [NSAttributedString.Key : Any]?, for state: UIControl.State)",
+      "availability": {
+        "iOS": "5.0",
+        "iPadOS": "5.0",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uibaritem/settitletextattributes(_:for:)",
+      "area": "UIKit/UIBarButtonItem"
+    },
+    {
+      "name": "UIBarItem.titleTextAttributes(for:)",
+      "kind": "method",
+      "declaration": "func titleTextAttributes(for state: UIControl.State) -> [NSAttributedString.Key : Any]?",
+      "availability": {
+        "iOS": "5.0",
+        "iPadOS": "5.0",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uibaritem/titletextattributes(for:)",
+      "area": "UIKit/UIBarButtonItem"
+    },
+    {
+      "name": "UIBarItem.encode(with:)",
+      "kind": "method",
+      "declaration": "func encode(with coder: NSCoder)",
+      "requirementOf": "NSCoding",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nscoding/encode(with:)",
+      "area": "UIKit/UIBarButtonItem"
+    },
+    {
+      "name": "UIBarButtonItem:CVarArg",
+      "kind": "conformance",
+      "declaration": "extension UIBarButtonItem : CVarArg",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uibarbuttonitem",
+      "area": "UIKit/UIBarButtonItem"
+    },
+    {
+      "name": "UIBarButtonItem:CustomDebugStringConvertible",
+      "kind": "conformance",
+      "declaration": "extension UIBarButtonItem : CustomDebugStringConvertible",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uibarbuttonitem",
+      "area": "UIKit/UIBarButtonItem"
+    },
+    {
+      "name": "UIBarButtonItem:CustomStringConvertible",
+      "kind": "conformance",
+      "declaration": "extension UIBarButtonItem : CustomStringConvertible",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uibarbuttonitem",
+      "area": "UIKit/UIBarButtonItem"
+    },
+    {
+      "name": "UIBarButtonItem:Equatable",
+      "kind": "conformance",
+      "declaration": "extension UIBarButtonItem : Equatable",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uibarbuttonitem",
+      "area": "UIKit/UIBarButtonItem"
+    },
+    {
+      "name": "UIBarButtonItem:Hashable",
+      "kind": "conformance",
+      "declaration": "extension UIBarButtonItem : Hashable",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uibarbuttonitem",
+      "area": "UIKit/UIBarButtonItem"
+    },
+    {
+      "name": "UIBarButtonItem:NSCoding",
+      "kind": "conformance",
+      "declaration": "extension UIBarButtonItem : NSCoding",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uibarbuttonitem",
+      "area": "UIKit/UIBarButtonItem"
+    },
+    {
+      "name": "UIBarButtonItem:NSObjectProtocol",
+      "kind": "conformance",
+      "declaration": "extension UIBarButtonItem : NSObjectProtocol",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uibarbuttonitem",
+      "area": "UIKit/UIBarButtonItem"
+    },
+    {
+      "name": "UIBarButtonItem:Sendable",
+      "kind": "conformance",
+      "declaration": "extension UIBarButtonItem : Sendable",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uibarbuttonitem",
+      "area": "UIKit/UIBarButtonItem"
+    },
+    {
+      "name": "UIBarButtonItem:UIAccessibilityIdentification",
+      "kind": "conformance",
+      "declaration": "extension UIBarButtonItem : UIAccessibilityIdentification",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uibarbuttonitem",
+      "area": "UIKit/UIBarButtonItem"
+    },
+    {
+      "name": "UIBarButtonItem:UIAppearance",
+      "kind": "conformance",
+      "declaration": "extension UIBarButtonItem : UIAppearance",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uibarbuttonitem",
+      "area": "UIKit/UIBarButtonItem"
+    },
+    {
+      "name": "UIBarButtonItem:UIPopoverPresentationControllerSourceItem",
+      "kind": "conformance",
+      "declaration": "extension UIBarButtonItem : UIPopoverPresentationControllerSourceItem",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uibarbuttonitem",
+      "area": "UIKit/UIBarButtonItem"
+    },
+    {
+      "name": "UIBarButtonItem:UISpringLoadedInteractionSupporting",
+      "kind": "conformance",
+      "declaration": "extension UIBarButtonItem : UISpringLoadedInteractionSupporting",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uibarbuttonitem",
+      "area": "UIKit/UIBarButtonItem"
+    },
+    {
+      "name": "UIBarButtonItem.init(title:image:primaryAction:menu:)",
+      "kind": "init",
+      "declaration": "@MainActor @preconcurrency convenience init(title: String? = nil, image: UIImage? = nil, primaryAction: UIAction? = nil, menu: UIMenu? = nil)",
+      "availability": {
+        "iOS": "14.0",
+        "iPadOS": "14.0",
+        "macCatalyst": "14.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uibarbuttonitem/init(title:image:primaryaction:menu:)",
+      "area": "UIKit/UIBarButtonItem"
+    },
+    {
+      "name": "UIBarButtonItem.init(title:image:target:action:menu:)",
+      "kind": "init",
+      "declaration": "@MainActor @preconcurrency convenience init(title: String?, image: UIImage?, target: AnyObject?, action: Selector?, menu: UIMenu? = nil)",
+      "availability": {
+        "iOS": "16.0",
+        "iPadOS": "16.0",
+        "macCatalyst": "16.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uibarbuttonitem/init(title:image:target:action:menu:)",
+      "area": "UIKit/UIBarButtonItem"
+    },
+    {
+      "name": "UIBarButtonItem.init(coder:)",
+      "kind": "init",
+      "declaration": "init?(coder: NSCoder)",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uibarbuttonitem/init(coder:)",
+      "area": "UIKit/UIBarButtonItem"
+    },
+    {
+      "name": "UIBarButtonItem.init(title:style:target:action:)",
+      "kind": "init",
+      "declaration": "convenience init(title: String?, style: UIBarButtonItem.Style, target: Any?, action: Selector?)",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uibarbuttonitem/init(title:style:target:action:)",
+      "area": "UIKit/UIBarButtonItem"
+    },
+    {
+      "name": "UIBarButtonItem.init(image:style:target:action:)",
+      "kind": "init",
+      "declaration": "convenience init(image: UIImage?, style: UIBarButtonItem.Style, target: Any?, action: Selector?)",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uibarbuttonitem/init(image:style:target:action:)",
+      "area": "UIKit/UIBarButtonItem"
+    },
+    {
+      "name": "UIBarButtonItem.init(image:landscapeImagePhone:style:target:action:)",
+      "kind": "init",
+      "declaration": "convenience init(image: UIImage?, landscapeImagePhone: UIImage?, style: UIBarButtonItem.Style, target: Any?, action: Selector?)",
+      "availability": {
+        "iOS": "5.0",
+        "iPadOS": "5.0",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uibarbuttonitem/init(image:landscapeimagephone:style:target:action:)",
+      "area": "UIKit/UIBarButtonItem"
+    },
+    {
+      "name": "UIBarButtonItem.init(systemItem:primaryAction:menu:)",
+      "kind": "init",
+      "declaration": "@MainActor @preconcurrency convenience init(systemItem: UIBarButtonItem.SystemItem, primaryAction: UIAction? = nil, menu: UIMenu? = nil)",
+      "availability": {
+        "iOS": "14.0",
+        "iPadOS": "14.0",
+        "macCatalyst": "14.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uibarbuttonitem/init(systemitem:primaryaction:menu:)",
+      "area": "UIKit/UIBarButtonItem"
+    },
+    {
+      "name": "UIBarButtonItem.init(barButtonSystemItem:target:action:)",
+      "kind": "init",
+      "declaration": "convenience init(barButtonSystemItem systemItem: UIBarButtonItem.SystemItem, target: Any?, action: Selector?)",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uibarbuttonitem/init(barbuttonsystemitem:target:action:)",
+      "area": "UIKit/UIBarButtonItem"
+    },
+    {
+      "name": "UIBarButtonItem.SystemItem",
+      "kind": "enum",
+      "declaration": "enum SystemItem",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uibarbuttonitem/systemitem",
+      "area": "UIKit/UIBarButtonItem",
+      "membersTranscribed": true
+    },
+    {
+      "name": "UIBarButtonItem.init(customView:)",
+      "kind": "init",
+      "declaration": "convenience init(customView: UIView)",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uibarbuttonitem/init(customview:)",
+      "area": "UIKit/UIBarButtonItem"
+    },
+    {
+      "name": "UIBarButtonItem.fixedSpace(_:)",
+      "kind": "method",
+      "declaration": "class func fixedSpace(_ width: CGFloat) -> Self",
+      "availability": {
+        "iOS": "14.0",
+        "iPadOS": "14.0",
+        "macCatalyst": "14.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uibarbuttonitem/fixedspace(_:)",
+      "area": "UIKit/UIBarButtonItem"
+    },
+    {
+      "name": "UIBarButtonItem.fixedSpace()",
+      "kind": "method",
+      "declaration": "class func fixedSpace() -> Self",
+      "availability": {
+        "iOS": "26.0",
+        "iPadOS": "26.0",
+        "macCatalyst": "26.0",
+        "visionOS": "26.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uibarbuttonitem/fixedspace()",
+      "area": "UIKit/UIBarButtonItem"
+    },
+    {
+      "name": "UIBarButtonItem.flexibleSpace()",
+      "kind": "method",
+      "declaration": "class func flexibleSpace() -> Self",
+      "availability": {
+        "iOS": "14.0",
+        "iPadOS": "14.0",
+        "macCatalyst": "14.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uibarbuttonitem/flexiblespace()",
+      "area": "UIKit/UIBarButtonItem"
+    },
+    {
+      "name": "UIBarButtonItem.creatingOptionalGroup(customizationIdentifier:isInDefaultCustomization:)",
+      "kind": "method",
+      "declaration": "@MainActor @preconcurrency func creatingOptionalGroup(customizationIdentifier: String, isInDefaultCustomization: Bool = true) -> UIBarButtonItemGroup",
+      "availability": {
+        "iOS": "16.0",
+        "iPadOS": "16.0",
+        "macCatalyst": "16.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uibarbuttonitem/creatingoptionalgroup(customizationidentifier:isindefaultcustomization:)",
+      "area": "UIKit/UIBarButtonItem"
+    },
+    {
+      "name": "UIBarButtonItem.creatingFixedGroup()",
+      "kind": "method",
+      "declaration": "func creatingFixedGroup() -> UIBarButtonItemGroup",
+      "availability": {
+        "iOS": "16.0",
+        "iPadOS": "16.0",
+        "macCatalyst": "16.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uibarbuttonitem/creatingfixedgroup()",
+      "area": "UIKit/UIBarButtonItem"
+    },
+    {
+      "name": "UIBarButtonItem.creatingMovableGroup(customizationIdentifier:)",
+      "kind": "method",
+      "declaration": "func creatingMovableGroup(customizationIdentifier: String) -> UIBarButtonItemGroup",
+      "availability": {
+        "iOS": "16.0",
+        "iPadOS": "16.0",
+        "macCatalyst": "16.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uibarbuttonitem/creatingmovablegroup(customizationidentifier:)",
+      "area": "UIKit/UIBarButtonItem"
+    },
+    {
+      "name": "UIBarButtonItem.customView",
+      "kind": "property",
+      "declaration": "var customView: UIView? { get set }",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uibarbuttonitem/customview",
+      "area": "UIKit/UIBarButtonItem"
+    },
+    {
+      "name": "UIBarButtonItem.primaryAction",
+      "kind": "property",
+      "declaration": "@NSCopying var primaryAction: UIAction? { get set }",
+      "availability": {
+        "iOS": "14.0",
+        "iPadOS": "14.0",
+        "macCatalyst": "14.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uibarbuttonitem/primaryaction",
+      "area": "UIKit/UIBarButtonItem"
+    },
+    {
+      "name": "UIBarButtonItem.changesSelectionAsPrimaryAction",
+      "kind": "property",
+      "declaration": "var changesSelectionAsPrimaryAction: Bool { get set }",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uibarbuttonitem/changesselectionasprimaryaction",
+      "area": "UIKit/UIBarButtonItem"
+    },
+    {
+      "name": "UIBarButtonItem.action",
+      "kind": "property",
+      "declaration": "var action: Selector? { get set }",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uibarbuttonitem/action",
+      "area": "UIKit/UIBarButtonItem"
+    },
+    {
+      "name": "UIBarButtonItem.target",
+      "kind": "property",
+      "declaration": "weak var target: AnyObject? { get set }",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uibarbuttonitem/target",
+      "area": "UIKit/UIBarButtonItem"
+    },
+    {
+      "name": "UIBarButtonItem.menu",
+      "kind": "property",
+      "declaration": "@NSCopying var menu: UIMenu? { get set }",
+      "availability": {
+        "iOS": "14.0",
+        "iPadOS": "14.0",
+        "macCatalyst": "14.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uibarbuttonitem/menu",
+      "area": "UIKit/UIBarButtonItem"
+    },
+    {
+      "name": "UIBarButtonItem.preferredMenuElementOrder",
+      "kind": "property",
+      "declaration": "var preferredMenuElementOrder: UIContextMenuConfiguration.ElementOrder { get set }",
+      "availability": {
+        "iOS": "16.0",
+        "iPadOS": "16.0",
+        "macCatalyst": "16.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uibarbuttonitem/preferredmenuelementorder",
+      "area": "UIKit/UIBarButtonItem"
+    },
+    {
+      "name": "UIBarButtonItem.style",
+      "kind": "property",
+      "declaration": "var style: UIBarButtonItem.Style { get set }",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uibarbuttonitem/style-swift.property",
+      "area": "UIKit/UIBarButtonItem"
+    },
+    {
+      "name": "UIBarButtonItem.Style",
+      "kind": "enum",
+      "declaration": "enum Style",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uibarbuttonitem/style-swift.enum",
+      "area": "UIKit/UIBarButtonItem",
+      "membersTranscribed": true
+    },
+    {
+      "name": "UIBarButtonItem.tintColor",
+      "kind": "property",
+      "declaration": "var tintColor: UIColor? { get set }",
+      "availability": {
+        "iOS": "5.0",
+        "iPadOS": "5.0",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uibarbuttonitem/tintcolor",
+      "area": "UIKit/UIBarButtonItem"
+    },
+    {
+      "name": "UIBarButtonItem.isHidden",
+      "kind": "property",
+      "declaration": "var isHidden: Bool { get set }",
+      "availability": {
+        "iOS": "16.0",
+        "iPadOS": "16.0",
+        "macCatalyst": "16.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uibarbuttonitem/ishidden",
+      "area": "UIKit/UIBarButtonItem"
+    },
+    {
+      "name": "UIBarButtonItem.isSelected",
+      "kind": "property",
+      "declaration": "var isSelected: Bool { get set }",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uibarbuttonitem/isselected",
+      "area": "UIKit/UIBarButtonItem"
+    },
+    {
+      "name": "UIBarButtonItem.width",
+      "kind": "property",
+      "declaration": "var width: CGFloat { get set }",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uibarbuttonitem/width",
+      "area": "UIKit/UIBarButtonItem"
+    },
+    {
+      "name": "UIBarButtonItem.possibleTitles",
+      "kind": "property",
+      "declaration": "var possibleTitles: Set<String>? { get set }",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uibarbuttonitem/possibletitles",
+      "area": "UIKit/UIBarButtonItem"
+    },
+    {
+      "name": "UIBarButtonItem.backButtonBackgroundImage(for:barMetrics:)",
+      "kind": "method",
+      "declaration": "func backButtonBackgroundImage(for state: UIControl.State, barMetrics: UIBarMetrics) -> UIImage?",
+      "availability": {
+        "iOS": "5.0",
+        "iPadOS": "5.0",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uibarbuttonitem/backbuttonbackgroundimage(for:barmetrics:)",
+      "area": "UIKit/UIBarButtonItem"
+    },
+    {
+      "name": "UIBarButtonItem.setBackButtonBackgroundImage(_:for:barMetrics:)",
+      "kind": "method",
+      "declaration": "func setBackButtonBackgroundImage(_ backgroundImage: UIImage?, for state: UIControl.State, barMetrics: UIBarMetrics)",
+      "availability": {
+        "iOS": "5.0",
+        "iPadOS": "5.0",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uibarbuttonitem/setbackbuttonbackgroundimage(_:for:barmetrics:)",
+      "area": "UIKit/UIBarButtonItem"
+    },
+    {
+      "name": "UIBarButtonItem.backButtonTitlePositionAdjustment(for:)",
+      "kind": "method",
+      "declaration": "func backButtonTitlePositionAdjustment(for barMetrics: UIBarMetrics) -> UIOffset",
+      "availability": {
+        "iOS": "5.0",
+        "iPadOS": "5.0",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uibarbuttonitem/backbuttontitlepositionadjustment(for:)",
+      "area": "UIKit/UIBarButtonItem"
+    },
+    {
+      "name": "UIBarButtonItem.setBackButtonTitlePositionAdjustment(_:for:)",
+      "kind": "method",
+      "declaration": "func setBackButtonTitlePositionAdjustment(_ adjustment: UIOffset, for barMetrics: UIBarMetrics)",
+      "availability": {
+        "iOS": "5.0",
+        "iPadOS": "5.0",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uibarbuttonitem/setbackbuttontitlepositionadjustment(_:for:)",
+      "area": "UIKit/UIBarButtonItem"
+    },
+    {
+      "name": "UIBarButtonItem.backButtonBackgroundVerticalPositionAdjustment(for:)",
+      "kind": "method",
+      "declaration": "func backButtonBackgroundVerticalPositionAdjustment(for barMetrics: UIBarMetrics) -> CGFloat",
+      "availability": {
+        "iOS": "5.0",
+        "iPadOS": "5.0",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uibarbuttonitem/backbuttonbackgroundverticalpositionadjustment(for:)",
+      "area": "UIKit/UIBarButtonItem"
+    },
+    {
+      "name": "UIBarButtonItem.setBackButtonBackgroundVerticalPositionAdjustment(_:for:)",
+      "kind": "method",
+      "declaration": "func setBackButtonBackgroundVerticalPositionAdjustment(_ adjustment: CGFloat, for barMetrics: UIBarMetrics)",
+      "availability": {
+        "iOS": "5.0",
+        "iPadOS": "5.0",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uibarbuttonitem/setbackbuttonbackgroundverticalpositionadjustment(_:for:)",
+      "area": "UIKit/UIBarButtonItem"
+    },
+    {
+      "name": "UIBarButtonItem.backgroundVerticalPositionAdjustment(for:)",
+      "kind": "method",
+      "declaration": "func backgroundVerticalPositionAdjustment(for barMetrics: UIBarMetrics) -> CGFloat",
+      "availability": {
+        "iOS": "5.0",
+        "iPadOS": "5.0",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uibarbuttonitem/backgroundverticalpositionadjustment(for:)",
+      "area": "UIKit/UIBarButtonItem"
+    },
+    {
+      "name": "UIBarButtonItem.setBackgroundVerticalPositionAdjustment(_:for:)",
+      "kind": "method",
+      "declaration": "func setBackgroundVerticalPositionAdjustment(_ adjustment: CGFloat, for barMetrics: UIBarMetrics)",
+      "availability": {
+        "iOS": "5.0",
+        "iPadOS": "5.0",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uibarbuttonitem/setbackgroundverticalpositionadjustment(_:for:)",
+      "area": "UIKit/UIBarButtonItem"
+    },
+    {
+      "name": "UIBarButtonItem.backgroundImage(for:barMetrics:)",
+      "kind": "method",
+      "declaration": "func backgroundImage(for state: UIControl.State, barMetrics: UIBarMetrics) -> UIImage?",
+      "availability": {
+        "iOS": "5.0",
+        "iPadOS": "5.0",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uibarbuttonitem/backgroundimage(for:barmetrics:)",
+      "area": "UIKit/UIBarButtonItem"
+    },
+    {
+      "name": "UIBarButtonItem.setBackgroundImage(_:for:barMetrics:)",
+      "kind": "method",
+      "declaration": "func setBackgroundImage(_ backgroundImage: UIImage?, for state: UIControl.State, barMetrics: UIBarMetrics)",
+      "availability": {
+        "iOS": "5.0",
+        "iPadOS": "5.0",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uibarbuttonitem/setbackgroundimage(_:for:barmetrics:)",
+      "area": "UIKit/UIBarButtonItem"
+    },
+    {
+      "name": "UIBarButtonItem.backgroundImage(for:style:barMetrics:)",
+      "kind": "method",
+      "declaration": "func backgroundImage(for state: UIControl.State, style: UIBarButtonItem.Style, barMetrics: UIBarMetrics) -> UIImage?",
+      "availability": {
+        "iOS": "6.0",
+        "iPadOS": "6.0",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uibarbuttonitem/backgroundimage(for:style:barmetrics:)",
+      "area": "UIKit/UIBarButtonItem"
+    },
+    {
+      "name": "UIBarButtonItem.setBackgroundImage(_:for:style:barMetrics:)",
+      "kind": "method",
+      "declaration": "func setBackgroundImage(_ backgroundImage: UIImage?, for state: UIControl.State, style: UIBarButtonItem.Style, barMetrics: UIBarMetrics)",
+      "availability": {
+        "iOS": "6.0",
+        "iPadOS": "6.0",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uibarbuttonitem/setbackgroundimage(_:for:style:barmetrics:)",
+      "area": "UIKit/UIBarButtonItem"
+    },
+    {
+      "name": "UIBarButtonItem.titlePositionAdjustment(for:)",
+      "kind": "method",
+      "declaration": "func titlePositionAdjustment(for barMetrics: UIBarMetrics) -> UIOffset",
+      "availability": {
+        "iOS": "5.0",
+        "iPadOS": "5.0",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uibarbuttonitem/titlepositionadjustment(for:)",
+      "area": "UIKit/UIBarButtonItem"
+    },
+    {
+      "name": "UIBarButtonItem.setTitlePositionAdjustment(_:for:)",
+      "kind": "method",
+      "declaration": "func setTitlePositionAdjustment(_ adjustment: UIOffset, for barMetrics: UIBarMetrics)",
+      "availability": {
+        "iOS": "5.0",
+        "iPadOS": "5.0",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uibarbuttonitem/settitlepositionadjustment(_:for:)",
+      "area": "UIKit/UIBarButtonItem"
+    },
+    {
+      "name": "UIBarButtonItem.isSymbolAnimationEnabled",
+      "kind": "property",
+      "declaration": "var isSymbolAnimationEnabled: Bool { get set }",
+      "availability": {
+        "iOS": "17.0",
+        "iPadOS": "17.0",
+        "macCatalyst": "17.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uibarbuttonitem/issymbolanimationenabled",
+      "area": "UIKit/UIBarButtonItem"
+    },
+    {
+      "name": "UIBarButtonItem.addSymbolEffect(_:options:animated:)",
+      "kind": "method",
+      "declaration": "@MainActor @preconcurrency func addSymbolEffect(_ effect: some IndefiniteSymbolEffect & SymbolEffect, options: SymbolEffectOptions = .default, animated: Bool = true)",
+      "availability": {
+        "iOS": "17.0",
+        "iPadOS": "17.0",
+        "macCatalyst": "17.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uibarbuttonitem/addsymboleffect(_:options:animated:)-3iew0",
+      "area": "UIKit/UIBarButtonItem"
+    },
+    {
+      "name": "UIBarButtonItem.addSymbolEffect(_:options:animated:)",
+      "kind": "method",
+      "declaration": "@MainActor @preconcurrency func addSymbolEffect(_ effect: some DiscreteSymbolEffect & IndefiniteSymbolEffect & SymbolEffect, options: SymbolEffectOptions = .default, animated: Bool = true)",
+      "availability": {
+        "iOS": "17.0",
+        "iPadOS": "17.0",
+        "macCatalyst": "17.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uibarbuttonitem/addsymboleffect(_:options:animated:)-6jx3e",
+      "area": "UIKit/UIBarButtonItem"
+    },
+    {
+      "name": "UIBarButtonItem.addSymbolEffect(_:options:animated:)",
+      "kind": "method",
+      "declaration": "@MainActor @preconcurrency func addSymbolEffect(_ effect: some DiscreteSymbolEffect & SymbolEffect, options: SymbolEffectOptions = .default, animated: Bool = true)",
+      "availability": {
+        "iOS": "17.0",
+        "iPadOS": "17.0",
+        "macCatalyst": "17.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uibarbuttonitem/addsymboleffect(_:options:animated:)-9dytr",
+      "area": "UIKit/UIBarButtonItem"
+    },
+    {
+      "name": "UIBarButtonItem.setSymbolImage(_:contentTransition:options:)",
+      "kind": "method",
+      "declaration": "@MainActor @preconcurrency func setSymbolImage(_ image: UIImage, contentTransition: some ContentTransitionSymbolEffect & SymbolEffect, options: SymbolEffectOptions = .default)",
+      "availability": {
+        "iOS": "17.0",
+        "iPadOS": "17.0",
+        "macCatalyst": "17.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uibarbuttonitem/setsymbolimage(_:contenttransition:options:)",
+      "area": "UIKit/UIBarButtonItem"
+    },
+    {
+      "name": "UIBarButtonItem.removeSymbolEffect(ofType:options:animated:)",
+      "kind": "method",
+      "declaration": "@MainActor @preconcurrency func removeSymbolEffect(ofType effect: some IndefiniteSymbolEffect & SymbolEffect, options: SymbolEffectOptions = .default, animated: Bool = true)",
+      "availability": {
+        "iOS": "17.0",
+        "iPadOS": "17.0",
+        "macCatalyst": "17.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uibarbuttonitem/removesymboleffect(oftype:options:animated:)-214pl",
+      "area": "UIKit/UIBarButtonItem"
+    },
+    {
+      "name": "UIBarButtonItem.removeSymbolEffect(ofType:options:animated:)",
+      "kind": "method",
+      "declaration": "@MainActor @preconcurrency func removeSymbolEffect(ofType effect: some DiscreteSymbolEffect & IndefiniteSymbolEffect & SymbolEffect, options: SymbolEffectOptions = .default, animated: Bool = true)",
+      "availability": {
+        "iOS": "17.0",
+        "iPadOS": "17.0",
+        "macCatalyst": "17.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uibarbuttonitem/removesymboleffect(oftype:options:animated:)-7m567",
+      "area": "UIKit/UIBarButtonItem"
+    },
+    {
+      "name": "UIBarButtonItem.removeSymbolEffect(ofType:options:animated:)",
+      "kind": "method",
+      "declaration": "@MainActor @preconcurrency func removeSymbolEffect(ofType effect: some DiscreteSymbolEffect & SymbolEffect, options: SymbolEffectOptions = .default, animated: Bool = true)",
+      "availability": {
+        "iOS": "17.0",
+        "iPadOS": "17.0",
+        "macCatalyst": "17.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uibarbuttonitem/removesymboleffect(oftype:options:animated:)-8zc4d",
+      "area": "UIKit/UIBarButtonItem"
+    },
+    {
+      "name": "UIBarButtonItem.removeAllSymbolEffects(options:animated:)",
+      "kind": "method",
+      "declaration": "@MainActor @preconcurrency func removeAllSymbolEffects(options: SymbolEffectOptions = .default, animated: Bool = true)",
+      "availability": {
+        "iOS": "17.0",
+        "iPadOS": "17.0",
+        "macCatalyst": "17.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uibarbuttonitem/removeallsymboleffects(options:animated:)",
+      "area": "UIKit/UIBarButtonItem"
+    },
+    {
+      "name": "UIBarButtonItem.buttonGroup",
+      "kind": "property",
+      "declaration": "weak var buttonGroup: UIBarButtonItemGroup? { get }",
+      "availability": {
+        "iOS": "9.0",
+        "iPadOS": "9.0",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uibarbuttonitem/buttongroup",
+      "area": "UIKit/UIBarButtonItem"
+    },
+    {
+      "name": "UIBarButtonItem.menuRepresentation",
+      "kind": "property",
+      "declaration": "@NSCopying var menuRepresentation: UIMenuElement? { get set }",
+      "availability": {
+        "iOS": "16.0",
+        "iPadOS": "16.0",
+        "macCatalyst": "16.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uibarbuttonitem/menurepresentation",
+      "area": "UIKit/UIBarButtonItem"
+    },
+    {
+      "name": "UIBarButtonItem.badge",
+      "kind": "property",
+      "declaration": "@MainActor @preconcurrency var badge: UIBarButtonItem.Badge? { get set }",
+      "availability": {
+        "iOS": "26.0",
+        "iPadOS": "26.0",
+        "macCatalyst": "26.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uibarbuttonitem/badge-4sz3f",
+      "area": "UIKit/UIBarButtonItem"
+    },
+    {
+      "name": "UIBarButtonItem.Badge",
+      "kind": "struct",
+      "declaration": "@MainActor struct Badge",
+      "availability": {
+        "iOS": "26.0",
+        "iPadOS": "26.0",
+        "macCatalyst": "26.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uibarbuttonitem/badge-swift.struct",
+      "area": "UIKit/UIBarButtonItem",
+      "membersTranscribed": true
+    },
+    {
+      "name": "UIBarButtonItem.hidesSharedBackground",
+      "kind": "property",
+      "declaration": "var hidesSharedBackground: Bool { get set }",
+      "availability": {
+        "iOS": "26.0",
+        "iPadOS": "26.0",
+        "macCatalyst": "26.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uibarbuttonitem/hidessharedbackground",
+      "area": "UIKit/UIBarButtonItem"
+    },
+    {
+      "name": "UIBarButtonItem.sharesBackground",
+      "kind": "property",
+      "declaration": "var sharesBackground: Bool { get set }",
+      "availability": {
+        "iOS": "26.0",
+        "iPadOS": "26.0",
+        "macCatalyst": "26.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uibarbuttonitem/sharesbackground",
+      "area": "UIKit/UIBarButtonItem"
+    },
+    {
+      "name": "UIBarButtonItem.axisBehavior",
+      "kind": "property",
+      "declaration": "var axisBehavior: UIBarButtonItem.AxisBehavior { get set }",
+      "availability": {
+        "iOS": "27.1",
+        "iPadOS": "27.1",
+        "macCatalyst": "27.1",
+        "visionOS": "27.1"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uibarbuttonitem/axisbehavior-swift.property",
+      "area": "UIKit/UIBarButtonItem"
+    },
+    {
+      "name": "UIBarButtonItem.AxisBehavior",
+      "kind": "enum",
+      "declaration": "enum AxisBehavior",
+      "availability": {
+        "iOS": "27.1",
+        "iPadOS": "27.1",
+        "macCatalyst": "27.1",
+        "visionOS": "27.1"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uibarbuttonitem/axisbehavior-swift.enum",
+      "area": "UIKit/UIBarButtonItem",
+      "membersTranscribed": true
+    },
+    {
+      "name": "UIBarButtonItem.identifier",
+      "kind": "property",
+      "declaration": "var identifier: String? { get set }",
+      "availability": {
+        "iOS": "26.0",
+        "iPadOS": "26.0",
+        "macCatalyst": "26.0",
+        "visionOS": "26.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uibarbuttonitem/identifier",
+      "area": "UIKit/UIBarButtonItem"
+    },
+    {
+      "name": "UIBarButtonItem.isPaddingRemoved",
+      "kind": "property",
+      "declaration": "var isPaddingRemoved: Bool { get set }",
+      "availability": {
+        "iOS": "27.0",
+        "iPadOS": "27.0",
+        "macCatalyst": "27.0",
+        "visionOS": "27.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uibarbuttonitem/ispaddingremoved",
+      "area": "UIKit/UIBarButtonItem"
+    },
+    {
+      "name": "UIBarButtonItem.visibilityPriority",
+      "kind": "property",
+      "declaration": "var visibilityPriority: UIBarButtonItemVisibilityPriority { get set }",
+      "availability": {
+        "iOS": "27.0",
+        "iPadOS": "27.0",
+        "macCatalyst": "27.0",
+        "visionOS": "27.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uibarbuttonitem/visibilitypriority",
+      "area": "UIKit/UIBarButtonItem"
+    },
+    {
+      "name": "UIBarButtonItem.SystemItem:BitwiseCopyable",
+      "kind": "conformance",
+      "declaration": "extension UIBarButtonItem.SystemItem : BitwiseCopyable",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uibarbuttonitem/systemitem",
+      "area": "UIKit/UIBarButtonItem"
+    },
+    {
+      "name": "UIBarButtonItem.SystemItem:Equatable",
+      "kind": "conformance",
+      "declaration": "extension UIBarButtonItem.SystemItem : Equatable",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uibarbuttonitem/systemitem",
+      "area": "UIKit/UIBarButtonItem"
+    },
+    {
+      "name": "UIBarButtonItem.SystemItem:Hashable",
+      "kind": "conformance",
+      "declaration": "extension UIBarButtonItem.SystemItem : Hashable",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uibarbuttonitem/systemitem",
+      "area": "UIKit/UIBarButtonItem"
+    },
+    {
+      "name": "UIBarButtonItem.SystemItem:RawRepresentable",
+      "kind": "conformance",
+      "declaration": "extension UIBarButtonItem.SystemItem : RawRepresentable",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uibarbuttonitem/systemitem",
+      "area": "UIKit/UIBarButtonItem"
+    },
+    {
+      "name": "UIBarButtonItem.SystemItem:Sendable",
+      "kind": "conformance",
+      "declaration": "extension UIBarButtonItem.SystemItem : Sendable",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uibarbuttonitem/systemitem",
+      "area": "UIKit/UIBarButtonItem"
+    },
+    {
+      "name": "UIBarButtonItem.SystemItem:SendableMetatype",
+      "kind": "conformance",
+      "declaration": "extension UIBarButtonItem.SystemItem : SendableMetatype",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uibarbuttonitem/systemitem",
+      "area": "UIKit/UIBarButtonItem"
+    },
+    {
+      "name": "UIBarButtonItem.SystemItem.done",
+      "kind": "case",
+      "declaration": "case done",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uibarbuttonitem/systemitem/done",
+      "area": "UIKit/UIBarButtonItem"
+    },
+    {
+      "name": "UIBarButtonItem.SystemItem.cancel",
+      "kind": "case",
+      "declaration": "case cancel",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uibarbuttonitem/systemitem/cancel",
+      "area": "UIKit/UIBarButtonItem"
+    },
+    {
+      "name": "UIBarButtonItem.SystemItem.edit",
+      "kind": "case",
+      "declaration": "case edit",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uibarbuttonitem/systemitem/edit",
+      "area": "UIKit/UIBarButtonItem"
+    },
+    {
+      "name": "UIBarButtonItem.SystemItem.save",
+      "kind": "case",
+      "declaration": "case save",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uibarbuttonitem/systemitem/save",
+      "area": "UIKit/UIBarButtonItem"
+    },
+    {
+      "name": "UIBarButtonItem.SystemItem.add",
+      "kind": "case",
+      "declaration": "case add",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uibarbuttonitem/systemitem/add",
+      "area": "UIKit/UIBarButtonItem"
+    },
+    {
+      "name": "UIBarButtonItem.SystemItem.flexibleSpace",
+      "kind": "case",
+      "declaration": "case flexibleSpace",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uibarbuttonitem/systemitem/flexiblespace",
+      "area": "UIKit/UIBarButtonItem"
+    },
+    {
+      "name": "UIBarButtonItem.SystemItem.fixedSpace",
+      "kind": "case",
+      "declaration": "case fixedSpace",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uibarbuttonitem/systemitem/fixedspace",
+      "area": "UIKit/UIBarButtonItem"
+    },
+    {
+      "name": "UIBarButtonItem.SystemItem.compose",
+      "kind": "case",
+      "declaration": "case compose",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uibarbuttonitem/systemitem/compose",
+      "area": "UIKit/UIBarButtonItem"
+    },
+    {
+      "name": "UIBarButtonItem.SystemItem.reply",
+      "kind": "case",
+      "declaration": "case reply",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uibarbuttonitem/systemitem/reply",
+      "area": "UIKit/UIBarButtonItem"
+    },
+    {
+      "name": "UIBarButtonItem.SystemItem.action",
+      "kind": "case",
+      "declaration": "case action",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uibarbuttonitem/systemitem/action",
+      "area": "UIKit/UIBarButtonItem"
+    },
+    {
+      "name": "UIBarButtonItem.SystemItem.organize",
+      "kind": "case",
+      "declaration": "case organize",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uibarbuttonitem/systemitem/organize",
+      "area": "UIKit/UIBarButtonItem"
+    },
+    {
+      "name": "UIBarButtonItem.SystemItem.bookmarks",
+      "kind": "case",
+      "declaration": "case bookmarks",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uibarbuttonitem/systemitem/bookmarks",
+      "area": "UIKit/UIBarButtonItem"
+    },
+    {
+      "name": "UIBarButtonItem.SystemItem.search",
+      "kind": "case",
+      "declaration": "case search",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uibarbuttonitem/systemitem/search",
+      "area": "UIKit/UIBarButtonItem"
+    },
+    {
+      "name": "UIBarButtonItem.SystemItem.refresh",
+      "kind": "case",
+      "declaration": "case refresh",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uibarbuttonitem/systemitem/refresh",
+      "area": "UIKit/UIBarButtonItem"
+    },
+    {
+      "name": "UIBarButtonItem.SystemItem.stop",
+      "kind": "case",
+      "declaration": "case stop",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uibarbuttonitem/systemitem/stop",
+      "area": "UIKit/UIBarButtonItem"
+    },
+    {
+      "name": "UIBarButtonItem.SystemItem.camera",
+      "kind": "case",
+      "declaration": "case camera",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uibarbuttonitem/systemitem/camera",
+      "area": "UIKit/UIBarButtonItem"
+    },
+    {
+      "name": "UIBarButtonItem.SystemItem.trash",
+      "kind": "case",
+      "declaration": "case trash",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uibarbuttonitem/systemitem/trash",
+      "area": "UIKit/UIBarButtonItem"
+    },
+    {
+      "name": "UIBarButtonItem.SystemItem.play",
+      "kind": "case",
+      "declaration": "case play",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uibarbuttonitem/systemitem/play",
+      "area": "UIKit/UIBarButtonItem"
+    },
+    {
+      "name": "UIBarButtonItem.SystemItem.pause",
+      "kind": "case",
+      "declaration": "case pause",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uibarbuttonitem/systemitem/pause",
+      "area": "UIKit/UIBarButtonItem"
+    },
+    {
+      "name": "UIBarButtonItem.SystemItem.rewind",
+      "kind": "case",
+      "declaration": "case rewind",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uibarbuttonitem/systemitem/rewind",
+      "area": "UIKit/UIBarButtonItem"
+    },
+    {
+      "name": "UIBarButtonItem.SystemItem.fastForward",
+      "kind": "case",
+      "declaration": "case fastForward",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uibarbuttonitem/systemitem/fastforward",
+      "area": "UIKit/UIBarButtonItem"
+    },
+    {
+      "name": "UIBarButtonItem.SystemItem.undo",
+      "kind": "case",
+      "declaration": "case undo",
+      "availability": {
+        "iOS": "3.0",
+        "iPadOS": "3.0",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uibarbuttonitem/systemitem/undo",
+      "area": "UIKit/UIBarButtonItem"
+    },
+    {
+      "name": "UIBarButtonItem.SystemItem.redo",
+      "kind": "case",
+      "declaration": "case redo",
+      "availability": {
+        "iOS": "3.0",
+        "iPadOS": "3.0",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uibarbuttonitem/systemitem/redo",
+      "area": "UIKit/UIBarButtonItem"
+    },
+    {
+      "name": "UIBarButtonItem.SystemItem.close",
+      "kind": "case",
+      "declaration": "case close",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uibarbuttonitem/systemitem/close",
+      "area": "UIKit/UIBarButtonItem"
+    },
+    {
+      "name": "UIBarButtonItem.SystemItem.writingTools",
+      "kind": "case",
+      "declaration": "case writingTools",
+      "availability": {
+        "iOS": "18.2",
+        "iPadOS": "18.2",
+        "macCatalyst": "18.2",
+        "visionOS": "26.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uibarbuttonitem/systemitem/writingtools",
+      "area": "UIKit/UIBarButtonItem"
+    },
+    {
+      "name": "UIBarButtonItem.SystemItem.pageCurl",
+      "kind": "case",
+      "declaration": "case pageCurl",
+      "availability": {
+        "iOS": "4.0",
+        "iPadOS": "4.0",
+        "macCatalyst": "13.1"
+      },
+      "deprecated": true,
+      "url": "https://developer.apple.com/documentation/uikit/uibarbuttonitem/systemitem/pagecurl",
+      "area": "UIKit/UIBarButtonItem",
+      "deprecatedAt": {
+        "iOS": "11.0",
+        "iPadOS": "11.0",
+        "macCatalyst": "13.1"
+      }
+    },
+    {
+      "name": "UIBarButtonItem.SystemItem.init(rawValue:)",
+      "kind": "init",
+      "declaration": "init?(rawValue: Int)",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uibarbuttonitem/systemitem/init(rawvalue:)",
+      "area": "UIKit/UIBarButtonItem"
+    },
+    {
+      "name": "UIBarButtonItem.SystemItem.rawValue",
+      "kind": "property",
+      "declaration": "var rawValue: Int { get }",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uibarbuttonitem/systemitem",
+      "area": "UIKit/UIBarButtonItem"
+    },
+    {
+      "name": "UIBarButtonItem.Style:BitwiseCopyable",
+      "kind": "conformance",
+      "declaration": "extension UIBarButtonItem.Style : BitwiseCopyable",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uibarbuttonitem/style-swift.enum",
+      "area": "UIKit/UIBarButtonItem"
+    },
+    {
+      "name": "UIBarButtonItem.Style:Equatable",
+      "kind": "conformance",
+      "declaration": "extension UIBarButtonItem.Style : Equatable",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uibarbuttonitem/style-swift.enum",
+      "area": "UIKit/UIBarButtonItem"
+    },
+    {
+      "name": "UIBarButtonItem.Style:Hashable",
+      "kind": "conformance",
+      "declaration": "extension UIBarButtonItem.Style : Hashable",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uibarbuttonitem/style-swift.enum",
+      "area": "UIKit/UIBarButtonItem"
+    },
+    {
+      "name": "UIBarButtonItem.Style:RawRepresentable",
+      "kind": "conformance",
+      "declaration": "extension UIBarButtonItem.Style : RawRepresentable",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uibarbuttonitem/style-swift.enum",
+      "area": "UIKit/UIBarButtonItem"
+    },
+    {
+      "name": "UIBarButtonItem.Style:Sendable",
+      "kind": "conformance",
+      "declaration": "extension UIBarButtonItem.Style : Sendable",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uibarbuttonitem/style-swift.enum",
+      "area": "UIKit/UIBarButtonItem"
+    },
+    {
+      "name": "UIBarButtonItem.Style:SendableMetatype",
+      "kind": "conformance",
+      "declaration": "extension UIBarButtonItem.Style : SendableMetatype",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uibarbuttonitem/style-swift.enum",
+      "area": "UIKit/UIBarButtonItem"
+    },
+    {
+      "name": "UIBarButtonItem.Style.plain",
+      "kind": "case",
+      "declaration": "case plain",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uibarbuttonitem/style-swift.enum/plain",
+      "area": "UIKit/UIBarButtonItem"
+    },
+    {
+      "name": "UIBarButtonItem.Style.prominent",
+      "kind": "case",
+      "declaration": "case prominent",
+      "availability": {
+        "iOS": "26.0",
+        "iPadOS": "26.0",
+        "macCatalyst": "26.0",
+        "visionOS": "26.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uibarbuttonitem/style-swift.enum/prominent",
+      "area": "UIKit/UIBarButtonItem"
+    },
+    {
+      "name": "UIBarButtonItem.Style.bordered",
+      "kind": "case",
+      "declaration": "case bordered",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1"
+      },
+      "deprecated": true,
+      "url": "https://developer.apple.com/documentation/uikit/uibarbuttonitem/style-swift.enum/bordered",
+      "area": "UIKit/UIBarButtonItem",
+      "deprecatedAt": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "13.1"
+      }
+    },
+    {
+      "name": "UIBarButtonItem.Style.done",
+      "kind": "property",
+      "declaration": "static var done: UIBarButtonItem.Style { get }",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0"
+      },
+      "deprecated": true,
+      "url": "https://developer.apple.com/documentation/uikit/uibarbuttonitem/style-swift.enum/done",
+      "area": "UIKit/UIBarButtonItem",
+      "deprecatedAt": {
+        "iOS": "26.0",
+        "iPadOS": "26.0",
+        "macCatalyst": "26.0",
+        "visionOS": "26.0"
+      }
+    },
+    {
+      "name": "UIBarButtonItem.Style.init(rawValue:)",
+      "kind": "init",
+      "declaration": "init?(rawValue: Int)",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uibarbuttonitem/style-swift.enum/init(rawvalue:)",
+      "area": "UIKit/UIBarButtonItem"
+    },
+    {
+      "name": "UIBarButtonItem.Style.rawValue",
+      "kind": "property",
+      "declaration": "var rawValue: Int { get }",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uibarbuttonitem/style-swift.enum",
+      "area": "UIKit/UIBarButtonItem"
+    },
+    {
+      "name": "UIBarButtonItem.AxisBehavior:BitwiseCopyable",
+      "kind": "conformance",
+      "declaration": "extension UIBarButtonItem.AxisBehavior : BitwiseCopyable",
+      "availability": {
+        "iOS": "27.1",
+        "iPadOS": "27.1",
+        "macCatalyst": "27.1",
+        "visionOS": "27.1"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uibarbuttonitem/axisbehavior-swift.enum",
+      "area": "UIKit/UIBarButtonItem"
+    },
+    {
+      "name": "UIBarButtonItem.AxisBehavior:Equatable",
+      "kind": "conformance",
+      "declaration": "extension UIBarButtonItem.AxisBehavior : Equatable",
+      "availability": {
+        "iOS": "27.1",
+        "iPadOS": "27.1",
+        "macCatalyst": "27.1",
+        "visionOS": "27.1"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uibarbuttonitem/axisbehavior-swift.enum",
+      "area": "UIKit/UIBarButtonItem"
+    },
+    {
+      "name": "UIBarButtonItem.AxisBehavior:Hashable",
+      "kind": "conformance",
+      "declaration": "extension UIBarButtonItem.AxisBehavior : Hashable",
+      "availability": {
+        "iOS": "27.1",
+        "iPadOS": "27.1",
+        "macCatalyst": "27.1",
+        "visionOS": "27.1"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uibarbuttonitem/axisbehavior-swift.enum",
+      "area": "UIKit/UIBarButtonItem"
+    },
+    {
+      "name": "UIBarButtonItem.AxisBehavior:RawRepresentable",
+      "kind": "conformance",
+      "declaration": "extension UIBarButtonItem.AxisBehavior : RawRepresentable",
+      "availability": {
+        "iOS": "27.1",
+        "iPadOS": "27.1",
+        "macCatalyst": "27.1",
+        "visionOS": "27.1"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uibarbuttonitem/axisbehavior-swift.enum",
+      "area": "UIKit/UIBarButtonItem"
+    },
+    {
+      "name": "UIBarButtonItem.AxisBehavior:Sendable",
+      "kind": "conformance",
+      "declaration": "extension UIBarButtonItem.AxisBehavior : Sendable",
+      "availability": {
+        "iOS": "27.1",
+        "iPadOS": "27.1",
+        "macCatalyst": "27.1",
+        "visionOS": "27.1"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uibarbuttonitem/axisbehavior-swift.enum",
+      "area": "UIKit/UIBarButtonItem"
+    },
+    {
+      "name": "UIBarButtonItem.AxisBehavior:SendableMetatype",
+      "kind": "conformance",
+      "declaration": "extension UIBarButtonItem.AxisBehavior : SendableMetatype",
+      "availability": {
+        "iOS": "27.1",
+        "iPadOS": "27.1",
+        "macCatalyst": "27.1",
+        "visionOS": "27.1"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uibarbuttonitem/axisbehavior-swift.enum",
+      "area": "UIKit/UIBarButtonItem"
+    },
+    {
+      "name": "UIBarButtonItem.AxisBehavior.automatic",
+      "kind": "case",
+      "declaration": "case automatic",
+      "availability": {
+        "iOS": "27.1",
+        "iPadOS": "27.1",
+        "macCatalyst": "27.1",
+        "visionOS": "27.1"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uibarbuttonitem/axisbehavior-swift.enum/automatic",
+      "area": "UIKit/UIBarButtonItem"
+    },
+    {
+      "name": "UIBarButtonItem.AxisBehavior.horizontalOnly",
+      "kind": "case",
+      "declaration": "case horizontalOnly",
+      "availability": {
+        "iOS": "27.1",
+        "iPadOS": "27.1",
+        "macCatalyst": "27.1"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uibarbuttonitem/axisbehavior-swift.enum/horizontalonly",
+      "area": "UIKit/UIBarButtonItem"
+    },
+    {
+      "name": "UIBarButtonItem.AxisBehavior.verticalPreferred",
+      "kind": "case",
+      "declaration": "case verticalPreferred",
+      "availability": {
+        "iOS": "27.1",
+        "iPadOS": "27.1",
+        "macCatalyst": "27.1"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uibarbuttonitem/axisbehavior-swift.enum/verticalpreferred",
+      "area": "UIKit/UIBarButtonItem"
+    },
+    {
+      "name": "UIBarButtonItem.AxisBehavior.init(rawValue:)",
+      "kind": "init",
+      "declaration": "init?(rawValue: Int)",
+      "availability": {
+        "iOS": "27.1",
+        "iPadOS": "27.1",
+        "macCatalyst": "27.1",
+        "visionOS": "27.1"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uibarbuttonitem/axisbehavior-swift.enum/init(rawvalue:)",
+      "area": "UIKit/UIBarButtonItem"
+    },
+    {
+      "name": "UIBarButtonItem.AxisBehavior.rawValue",
+      "kind": "property",
+      "declaration": "var rawValue: Int { get }",
+      "availability": {
+        "iOS": "27.1",
+        "iPadOS": "27.1",
+        "macCatalyst": "27.1",
+        "visionOS": "27.1"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uibarbuttonitem/axisbehavior-swift.enum",
+      "area": "UIKit/UIBarButtonItem"
+    },
+    {
+      "name": "UIBarButtonItem.Badge:Equatable",
+      "kind": "conformance",
+      "declaration": "extension UIBarButtonItem.Badge : Equatable",
+      "availability": {
+        "iOS": "26.0",
+        "iPadOS": "26.0",
+        "macCatalyst": "26.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uibarbuttonitem/badge-swift.struct",
+      "area": "UIKit/UIBarButtonItem"
+    },
+    {
+      "name": "UIBarButtonItem.Badge:Sendable",
+      "kind": "conformance",
+      "declaration": "extension UIBarButtonItem.Badge : Sendable",
+      "availability": {
+        "iOS": "26.0",
+        "iPadOS": "26.0",
+        "macCatalyst": "26.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uibarbuttonitem/badge-swift.struct",
+      "area": "UIKit/UIBarButtonItem"
+    },
+    {
+      "name": "UIBarButtonItem.Badge:SendableMetatype",
+      "kind": "conformance",
+      "declaration": "extension UIBarButtonItem.Badge : SendableMetatype",
+      "availability": {
+        "iOS": "26.0",
+        "iPadOS": "26.0",
+        "macCatalyst": "26.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uibarbuttonitem/badge-swift.struct",
+      "area": "UIKit/UIBarButtonItem"
+    },
+    {
+      "name": "UIBarButtonItem.Badge.backgroundColor",
+      "kind": "property",
+      "declaration": "@MainActor var backgroundColor: UIColor?",
+      "availability": {
+        "iOS": "26.0",
+        "iPadOS": "26.0",
+        "macCatalyst": "26.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uibarbuttonitem/badge-swift.struct/backgroundcolor",
+      "area": "UIKit/UIBarButtonItem"
+    },
+    {
+      "name": "UIBarButtonItem.Badge.font",
+      "kind": "property",
+      "declaration": "@MainActor var font: UIFont?",
+      "availability": {
+        "iOS": "26.0",
+        "iPadOS": "26.0",
+        "macCatalyst": "26.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uibarbuttonitem/badge-swift.struct/font",
+      "area": "UIKit/UIBarButtonItem"
+    },
+    {
+      "name": "UIBarButtonItem.Badge.foregroundColor",
+      "kind": "property",
+      "declaration": "@MainActor var foregroundColor: UIColor?",
+      "availability": {
+        "iOS": "26.0",
+        "iPadOS": "26.0",
+        "macCatalyst": "26.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uibarbuttonitem/badge-swift.struct/foregroundcolor",
+      "area": "UIKit/UIBarButtonItem"
+    },
+    {
+      "name": "UIBarButtonItem.Badge.stringValue",
+      "kind": "property",
+      "declaration": "@MainActor var stringValue: String? { get }",
+      "availability": {
+        "iOS": "26.0",
+        "iPadOS": "26.0",
+        "macCatalyst": "26.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uibarbuttonitem/badge-swift.struct/stringvalue",
+      "area": "UIKit/UIBarButtonItem"
+    },
+    {
+      "name": "UIBarButtonItem.Badge.count(_:)",
+      "kind": "method",
+      "declaration": "@MainActor static func count(_ count: Int) -> UIBarButtonItem.Badge",
+      "availability": {
+        "iOS": "26.0",
+        "iPadOS": "26.0",
+        "macCatalyst": "26.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uibarbuttonitem/badge-swift.struct/count(_:)",
+      "area": "UIKit/UIBarButtonItem"
+    },
+    {
+      "name": "UIBarButtonItem.Badge.indicator()",
+      "kind": "method",
+      "declaration": "@MainActor static func indicator() -> UIBarButtonItem.Badge",
+      "availability": {
+        "iOS": "26.0",
+        "iPadOS": "26.0",
+        "macCatalyst": "26.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uibarbuttonitem/badge-swift.struct/indicator()",
+      "area": "UIKit/UIBarButtonItem"
+    },
+    {
+      "name": "UIBarButtonItem.Badge.string(_:)",
+      "kind": "method",
+      "declaration": "@MainActor static func string(_ string: String) -> UIBarButtonItem.Badge",
+      "availability": {
+        "iOS": "26.0",
+        "iPadOS": "26.0",
+        "macCatalyst": "26.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uibarbuttonitem/badge-swift.struct/string(_:)",
+      "area": "UIKit/UIBarButtonItem"
+    },
+    {
+      "name": "UIBarButtonItem.Badge.==(_:_:)",
+      "kind": "method",
+      "declaration": "static func == (lhs: UIBarButtonItem.Badge, rhs: UIBarButtonItem.Badge) -> Bool",
+      "requirementOf": "Equatable",
+      "availability": {
+        "iOS": "26.0",
+        "iPadOS": "26.0",
+        "macCatalyst": "26.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swift/equatable/==(_:_:)",
+      "area": "UIKit/UIBarButtonItem"
     }
   ]
 }
