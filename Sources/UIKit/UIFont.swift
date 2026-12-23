@@ -316,12 +316,9 @@ open class UIFont: NSObject, NSCopying, NSSecureCoding, @unchecked Sendable {
         if !isSystem { return face.xHeight * verticalScale }
         if isUnknownStyle { return pointSize * 6.275391 / 12 }
         if design == .monospaced {
-            // Recorded at these two weights: SystemFont/monospaced_factory_vertical_metrics.
-            switch weight {
-            case .regular: return pointSize * 1083 / 2048
-            case .bold: return pointSize * 1100 / 2048
-            default: nashiUnimplemented("UIFont.xHeight")
-            }
+            // Recorded at the named weights only: SystemFont/monospaced_factory_vertical_metrics.
+            guard let units = Weight.monospacedXHeightUnits[weight.rawValue] else { nashiUnimplemented("UIFont.xHeight") }
+            return pointSize * units / 2048
         }
         return pointSize * weight.xHeightUnits(at: pointSize) / 2048
     }
@@ -445,6 +442,11 @@ extension UIFont {
             (.heavy,      [1113.041, 1111.137, 1093.424, 1089.124]),
             (.black,      [1123.600, 1122.145, 1107.600, 1103.883]),
         ]
+
+        internal static let monospacedXHeightUnits: [CGFloat: CGFloat] = Dictionary(uniqueKeysWithValues: [
+            (Weight.ultraLight, 1077), (.thin, 1077), (.light, 1077), (.regular, 1083), (.medium, 1088),
+            (.semibold, 1093), (.bold, 1100), (.heavy, 1113), (.black, 1113)
+        ].map { ($0.0.rawValue, $0.1) })
 
         internal func xHeightUnits(at size: CGFloat) -> CGFloat {
             let sizes = Self.opticalSizes

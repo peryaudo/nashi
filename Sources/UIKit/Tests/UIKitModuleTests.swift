@@ -596,9 +596,17 @@ final class UIKitImportTests: XCTestCase {
             let bold = UIFont.monospacedSystemFont(ofSize: 17, weight: .regular).fontDescriptor.withSymbolicTraits(.traitBold)!
             precondition(oneWidth(digits + letters, UIFont(descriptor: bold, size: 17)))
             precondition(UIFont.monospacedSystemFont(ofSize: 0, weight: .regular).pointSize == 12)
+            let named: [(UIFont.Weight, CGFloat)] = [(.ultraLight, 1077), (.thin, 1077), (.light, 1077), (.regular, 1083),
+                (.medium, 1088), (.semibold, 1093), (.bold, 1100), (.heavy, 1113), (.black, 1113)]
+            for (weight, units) in named {
+                precondition(UIFont.monospacedSystemFont(ofSize: 17, weight: weight).xHeight == 17 * units / 2048)
+            }
             precondition(UIFont.monospacedDigitSystemFont(ofSize: -1, weight: .regular).pointSize == 12)
             print("measured")
             fflush(stdout)
+            if CommandLine.arguments.count > 1 {
+                _ = UIFont.monospacedSystemFont(ofSize: 17, weight: UIFont.Weight(0.1)).xHeight
+            }
             _ = UIFont.systemFont(ofSize: 17, weight: .regular, width: .condensed)
             }
             MainActor.assumeIsolated { check() }
@@ -607,14 +615,17 @@ final class UIKitImportTests: XCTestCase {
         XCTAssertTrue(compiled.ended.silentSuccess, compiled.ended.everything)
         guard compiled.ended.silentSuccess else { return }
         let fonts = repository.appendingPathComponent("ThirdParty/liberation-fonts")
-        let ran = try execute(["/usr/bin/env",
+        let settings = ["/usr/bin/env",
                                "NASHI_SYSTEM_FONT_REGULAR=\(fonts.appendingPathComponent("LiberationSans-Regular.ttf").path)",
                                "NASHI_SYSTEM_FONT_BOLD=\(fonts.appendingPathComponent("LiberationSans-Bold.ttf").path)",
                                "NASHI_SYSTEM_FONT_ITALIC=\(fonts.appendingPathComponent("LiberationSans-Italic.ttf").path)",
-                               compiled.program.path])
-        XCTAssertTrue(ran.signalled, ran.everything)
-        XCTAssertTrue(ran.everything.contains("measured"), ran.everything)
-        XCTAssertTrue(ran.everything.contains("UIFont.systemFont(ofSize:weight:width:)"), ran.everything)
+                               compiled.program.path]
+        for (arguments, member) in [([], "UIFont.systemFont(ofSize:weight:width:)"), (["x-height"], "UIFont.xHeight")] {
+            let ran = try execute(settings + arguments)
+            XCTAssertTrue(ran.signalled, ran.everything)
+            XCTAssertTrue(ran.everything.contains("measured"), ran.everything)
+            XCTAssertTrue(ran.everything.contains(member), ran.everything)
+        }
     }
 
     func testDynamicColorEquality() throws {

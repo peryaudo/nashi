@@ -200,8 +200,10 @@ The target has no Apple font. These are choices of Nashi, not statements about A
   included: there is no face of another width.
 - T11a. `monospacedSystemFont` reports the traits 17408, 17410 when bold, and converts to italic, 17409
   (`monospaced_factory_traits`, `monospaced_factory_italic_conversion`). Its ascender, descender, cap height, leading and
-  line height are the system font's; its x-height is 1083/2048 of the size at regular and 1100/2048 at bold
-  (`monospaced_factory_vertical_metrics`). At any other weight `xHeight` traps. It takes Liberation Mono, bold from
+  line height are the system font's. Its x-height, in 2048ths of the size, is 1077 from ultra-light to light, 1083 at
+  regular, 1088 at medium, 1093 at semibold (also after a bold conversion of the regular font), 1100 at bold and 1113 at
+  heavy and black (`monospaced_factory_vertical_metrics`); regular and bold are recorded at 12, 17 and 34 points, the others
+  at 17. `xHeight` traps at a weight that is none of the named ones, after the factory's clamping to their range. It takes Liberation Mono, bold from
   semibold up, and is named `NashiSystemMonospacedFont-` and the style.
 - T11b. `monospacedDigitSystemFont` reports the system font's traits, ascender and descender and is unequal to it
   (`monospaced_digit_factory_traits`, `monospaced_digit_factory_equality`). Its digits have one width and its letters do
@@ -212,9 +214,8 @@ The target has no Apple font. These are choices of Nashi, not statements about A
   `..._BOLD_ITALIC`, under the rules of T6; with neither a setting nor a staged file, the file beside the face of
   `NASHI_SYSTEM_FONT_ITALIC` is taken (ADR-0307).
 - The line widths of the three variants lie within the allowance (`variant_factory_line_sizes`).
-- Asked, not yet answered: the x-height of the monospaced system font at 17 points at the other seven named weights and
-  for the bold conversion of the regular one (`monospaced_factory_vertical_metrics`).
-- Not probed, for T11: NaN as a size; other widths than `.standard`; an italic conversion of the monospaced-digit variant; whether `systemFont(ofSize: 0)` converted to italic reports what `italicSystemFont(ofSize: 0)`
+- Not probed, for T11: the x-height of the monospaced system font at weights between or beyond the named ones, and at
+  other sizes than 17 for the weights other than regular and bold; NaN as a size; other widths than `.standard`; an italic conversion of the monospaced-digit variant; whether `systemFont(ofSize: 0)` converted to italic reports what `italicSystemFont(ofSize: 0)`
   does (the target gives both the same).
 - Holdout samples of the italic sizes and of the two fixed-width factories at other sizes and weights are under
   `conformance/holdout/`.
