@@ -10,7 +10,8 @@ What the area leaves out. The memo is `docs/spec/UIKit/StringMeasurement.md`.
 
 ## Unestablished cases
 
-The traps and choices listed under "Ended the process" and "Not probed" of the memo.
+The traps and choices listed under "Ended the process" and "Not probed" of the memo, the ones asked again and
+awaiting the oracle included.
 
 ## Left to later areas
 

@@ -216,12 +216,17 @@ limit, and a `minimumScaleFactor` between 0 and 1 (or NaN) on text that does not
 
 Text without `.font` (D12): it needs Helvetica, which is no test font. Right-to-left text and complex scripts: no test
 font settles them here.
-Also not probed, with what was chosen:
-- A height of 0 or below over several lines: "a\nb" in 100 by 0 and by -1.
-- Shrinking: "aaa bbb" and "aaaaaaa" with minima 0.5 and 0.9, widths 30, 40, 60, heights 20, 40, 1000.
-- The ellipsis: the longest prefix of the rest of the hard line that fits with U+2026 of the last kept character's font.
-  Liberation at 16 in fragment mode, "Hello, World Hello" at widths 40, 60, 90 and height 18; also "aa\nbb" at height 20.
-- Device metrics of several wrapped lines (taken as typographic, as for hard lines) and with a narrow width limit:
-  "Ag Ag" in Liberation at widths 20 and 1000.
-- A line end of another font after the last line: "aa\n" with the line feed in a larger font.
-- Kerning across a wrap: a line is shaped on its own.
+Asked again after review, awaiting the oracle; until it answers, the target traps or keeps its choice:
+
+- Shrinking: minima 0.3, 0.5 and 0.9, widths 30 to 60, heights 20, 40 and 1000, "aaa bbb" and "aaaaaaa" in both faces
+  (`context_shrink_square_words`, `context_shrink_square_long_word`, `context_shrink_proportional_words`,
+  `context_shrink_proportional_long_word`) and with a hard break (`context_shrink_hard_breaks`).
+- A height of 0 or below over several lines (`height_not_positive_several_lines`).
+- The ellipsis: its width and where the cut falls (`truncation_proportional_cut`, `truncation_hard_break`,
+  `truncation_cut_after_space`).
+- Device metrics of wrapped lines and of ink wider than the width limit (`glyph_bounds_wrapped_and_narrow`).
+- Tab stops at and past 336 (`tab_stops_far_positions`).
+- The default font's leading, on an empty string (`empty_default_font_leading`).
+- A line end of another font after the last line (`trailing_line_other_font`).
+
+Still not probed: kerning across a wrap; the target shapes each line on its own.
