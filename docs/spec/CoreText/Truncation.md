@@ -238,6 +238,14 @@ Public probes of `conformance/probes/CoreText/Truncation/`, by point.
 | J7, J8, J9 | justify_squeeze, justify_kerned_and_joined, justify_result_queries |
 | R1 | type_raw_values |
 
+## Added after the answers above, not yet answered
+
+These inputs were added to the probes named; the oracle has not answered them.
+
+| Inputs | Probes |
+|---|---|
+| Squeezing spaced text where a Latin letter beside an ideograph follows or precedes another letter in mid-line | justify_japanese |
+
 ## Not probed
 
 Trapping unless said otherwise:

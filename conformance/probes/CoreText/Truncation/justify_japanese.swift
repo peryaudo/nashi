@@ -165,4 +165,15 @@ func probe_CoreText_Truncation_justify_japanese(_ r: Recorder) {
             }
         }
     }
+    do {
+        guard let biz20 = checkedFont("BIZUDGothic-Regular", 20) else { return }
+        let texts: [(String, String)] = [("afterLetter", "xa\u{8A9E} \u{65E5}\u{672C}"), ("afterSpace", "x ya\u{8A9E}"), ("twice", "xa\u{8A9E} \u{65E5}a\u{672C}"), ("longWord", "\u{65E5}\u{672C} xyza\u{8A9E} \u{7AE0}"), ("letterBehind", "x\u{8A9E}ab \u{65E5}\u{672C}"), ("insideWord", "xa\u{8A9E}by \u{65E5}")]
+        for (name, text) in texts {
+            let line = makeLine(text, biz20)
+            describe(line, name + ".midLine.source")
+            for less in [1, 3, 4, 5, 6, 8, 20, 40] {
+                justify("\(name).midLine\(less)", line, 1, measured(line) - Double(less))
+            }
+        }
+    }
 }
