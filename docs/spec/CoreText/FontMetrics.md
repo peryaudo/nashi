@@ -180,10 +180,10 @@ The target takes the choice that assumes least, or reaches `nashiUnimplemented`,
   `nashiUnimplemented`. In a face of 2048 units the target gives x = 102 units as recorded in Liberation Sans. What
   the 102 is stays unknown: both faces' `OS/2` strikeout size is 102, and a twentieth of the em is 102.4. A face with
   such a glyph and another em or strikeout size would settle it; no test font is one.
-- Vertical rectangle of a composite glyph with an outline: the target treats it as a simple one. Settled by U+00E9
-  (glyph 171) of Liberation Sans.
-- The overall vertical rectangle of a composite glyph without an outline among others: the target unites every
-  rectangle that is not zero at the origin. Settled by glyphs 36 and 98 of Liberation Sans together.
+- Whether a composite glyph without an outline takes part in the overall vertical rectangle of several glyphs: the
+  target unites every rectangle that is not zero at the origin. With glyph 36 the recorded point lies inside the
+  letter's rectangle, so both rules give the recording. Glyphs 74 and 98 of Liberation Sans would tell them apart:
+  the point lies left of the rectangle of `g`.
 - Vertical rectangle of an empty glyph of a face without `glyf` outlines: `nashiUnimplemented`.
 - A face with vertical metrics whose `vmtx` advance or vertical origin differs from its typographic height and
   ascender (BIZ UDGothic has them equal for the recorded glyphs): the target takes `vmtx` for the advance and the
@@ -235,6 +235,8 @@ Public probes of `CoreText/FontMetrics`; `s` as above.
   glyphs, have zero size at (102, -h) in font units with `vertical`, for advances 569 and 410 in both faces, and the
   zero rectangle with `default`. Every empty glyph's `vertical` advance is its horizontal one
   (`empty_glyph_units_liberation_regular`, `empty_glyph_units_liberation_bold`, `empty_glyph_units_japanese`).
+  U+00E9 of Liberation Sans, a composite with an outline, is placed like a simple glyph; with glyph 36, in either
+  order, U+00A0 leaves the letter's rectangle as the overall one (`empty_glyph_units_liberation_regular`).
 - U19: a glyph number at or beyond the glyph count has zero advance and the zero rectangle, not the null one
   (`advance_of_glyph_at_count`, `advance_of_glyph_largest_number`, `rect_of_glyph_at_count`,
   `rect_of_glyph_largest_number`), with `vertical` too (`vertical_glyph_numbers_beyond_count`).
