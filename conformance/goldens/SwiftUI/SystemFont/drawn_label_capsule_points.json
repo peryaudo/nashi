@@ -1,0 +1,164 @@
+{
+  "probe": "SwiftUI/SystemFont/drawn_label_capsule_points",
+  "records": [
+    {
+      "key": "imageShapeFrames",
+      "kind": "geometry",
+      "value": [
+        [342.0, 62.0, 44.0, 44.0]
+      ]
+    },
+    {
+      "key": "imageContentFrames",
+      "kind": "geometry",
+      "value": {
+        "label": [349.0, 74.0, 30.0, 20.0]
+      }
+    },
+    {
+      "key": "imageTopInside0",
+      "kind": "sample",
+      "value": [0.984314, 0.984314, 1.0, 1.0]
+    },
+    {
+      "key": "imageLeadingInside0",
+      "kind": "sample",
+      "value": [0.984314, 0.984314, 1.0, 1.0]
+    },
+    {
+      "key": "imageTrailingInside0",
+      "kind": "sample",
+      "value": [0.984314, 0.984314, 1.0, 1.0]
+    },
+    {
+      "key": "imageAbove_label",
+      "kind": "sample",
+      "value": [0.984314, 0.984314, 1.0, 1.0]
+    },
+    {
+      "key": "imageBelow_label",
+      "kind": "sample",
+      "value": [0.984314, 0.984314, 1.0, 1.0]
+    },
+    {
+      "key": "narrowShapeFrames",
+      "kind": "geometry",
+      "value": [
+        [326.0, 62.0, 60.0, 44.0]
+      ]
+    },
+    {
+      "key": "narrowContentFrames",
+      "kind": "geometry",
+      "value": {
+        "label": [336.0, 74.0, 40.0, 20.0]
+      }
+    },
+    {
+      "key": "narrowTopInside0",
+      "kind": "sample",
+      "value": [0.988235, 0.988235, 1.0, 1.0]
+    },
+    {
+      "key": "narrowLeadingInside0",
+      "kind": "sample",
+      "value": [0.988235, 0.988235, 1.0, 1.0]
+    },
+    {
+      "key": "narrowTrailingInside0",
+      "kind": "sample",
+      "value": [0.988235, 0.988235, 1.0, 1.0]
+    },
+    {
+      "key": "narrowAbove_label",
+      "kind": "sample",
+      "value": [0.988235, 0.988235, 1.0, 1.0]
+    },
+    {
+      "key": "narrowBelow_label",
+      "kind": "sample",
+      "value": [0.988235, 0.988235, 1.0, 1.0]
+    },
+    {
+      "key": "wideShapeFrames",
+      "kind": "geometry",
+      "value": [
+        [266.0, 62.0, 120.0, 44.0]
+      ]
+    },
+    {
+      "key": "wideContentFrames",
+      "kind": "geometry",
+      "value": {
+        "label": [276.0, 74.0, 100.0, 20.0]
+      }
+    },
+    {
+      "key": "wideTopInside0",
+      "kind": "sample",
+      "value": [0.988235, 0.988235, 1.0, 1.0]
+    },
+    {
+      "key": "wideLeadingInside0",
+      "kind": "sample",
+      "value": [0.988235, 0.988235, 1.0, 1.0]
+    },
+    {
+      "key": "wideTrailingInside0",
+      "kind": "sample",
+      "value": [0.988235, 0.988235, 1.0, 1.0]
+    },
+    {
+      "key": "wideAbove_label",
+      "kind": "sample",
+      "value": [0.988235, 0.988235, 1.0, 1.0]
+    },
+    {
+      "key": "wideBelow_label",
+      "kind": "sample",
+      "value": [0.988235, 0.988235, 1.0, 1.0]
+    },
+    {
+      "key": "stackShapeFrames",
+      "kind": "geometry",
+      "value": [
+        [316.0, 62.0, 70.0, 44.0]
+      ]
+    },
+    {
+      "key": "stackContentFrames",
+      "kind": "geometry",
+      "value": {
+        "label": [326.0, 73.833333, 50.0, 20.333333]
+      }
+    },
+    {
+      "key": "stackTopInside0",
+      "kind": "sample",
+      "value": [0.984314, 0.984314, 1.0, 1.0]
+    },
+    {
+      "key": "stackLeadingInside0",
+      "kind": "sample",
+      "value": [0.984314, 0.984314, 1.0, 1.0]
+    },
+    {
+      "key": "stackTrailingInside0",
+      "kind": "sample",
+      "value": [0.984314, 0.984314, 1.0, 1.0]
+    },
+    {
+      "key": "stackAbove_label",
+      "kind": "sample",
+      "value": [0.984314, 0.984314, 1.0, 1.0]
+    },
+    {
+      "key": "stackBelow_label",
+      "kind": "sample",
+      "value": [0.984314, 0.984314, 1.0, 1.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d2950319d0d940b85d6fecac535a729e488b719f55b6e5f2bb4e6b979086c5a2"
+}
