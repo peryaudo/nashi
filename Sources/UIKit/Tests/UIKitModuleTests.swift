@@ -839,6 +839,28 @@ final class UIKitImportTests: XCTestCase {
         XCTAssertTrue(ran.silentSuccess, ran.everything)
     }
 
+    // docs/spec/UIKit/UITraitCollection.md, "Not probed".
+    func testTraitCollectionUnusualValues() throws {
+        let build = try ModuleBuild.made()
+        let source = """
+            import UIKit
+            struct Opaque { let number: Int }
+            struct OpaqueTrait: UITraitDefinition { static let defaultValue = Opaque(number: 0) }
+            let nan = UITraitCollection(displayScale: .nan)
+            precondition(nan.displayScale.isNaN && nan == nan)
+            precondition(nan != UITraitCollection(displayScale: .nan) && nan != UITraitCollection())
+            precondition(UITraitCollection(displayScale: -0.0) === UITraitCollection())
+            precondition(UITraitCollection(displayScale: .infinity).displayScale == .infinity)
+            let custom = UITraitCollection(OpaqueTrait.self, value: Opaque(number: 1))
+            precondition(custom[OpaqueTrait.self].number == 1 && custom == custom)
+            precondition(custom != UITraitCollection(OpaqueTrait.self, value: Opaque(number: 1)))
+            """
+        let compiled = try build.compile(source, name: "trait-collection-values", with: build.flags)
+        XCTAssertTrue(compiled.ended.silentSuccess, compiled.ended.everything)
+        let ran = try execute([compiled.program.path])
+        XCTAssertTrue(ran.silentSuccess, ran.everything)
+    }
+
     func testBitmapSamplingPixels() throws {
         try checkBitmapSampling(countWork: false)
     }

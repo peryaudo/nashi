@@ -144,8 +144,23 @@ open class UIFont: NSObject, NSCopying, NSSecureCoding, @unchecked Sendable {
     open class func preferredFont(
         forTextStyle style: UIFont.TextStyle, compatibleWith traitCollection: UITraitCollection?
     ) -> UIFont {
-        guard traitCollection == nil else { nashiUnimplemented("UIFont.preferredFont(forTextStyle:compatibleWith:)") }
-        return preferredFont(forTextStyle: style)
+        // Traits without a sized category, or none at all, mean the device's setting, not `current`'s.
+        guard let traitCollection, style.metricsAtDefaultSize != nil else { return preferredFont(forTextStyle: style) }
+        let category = UIContentSizeCategory.sized.firstIndex(of: traitCollection.preferredContentSizeCategory)
+            ?? TextStyle.largeCategory
+        guard let metrics = style.metrics(category: category) else {
+            nashiUnimplemented("UIFont.preferredFont(forTextStyle:compatibleWith:)")
+        }
+        var weight = style.baseWeight
+        if traitCollection.legibilityWeight == .bold {
+            // Only the styles the oracle gave the bold weight of (docs/spec/UIKit/UITraitCollection.md, U11).
+            switch style {
+            case .body, .title1: weight = .semibold
+            case .headline: weight = .heavy
+            default: nashiUnimplemented("UIFont.preferredFont(forTextStyle:compatibleWith:)")
+            }
+        }
+        return system(size: metrics.size, weight: weight, style: style, category: category)
     }
     open class func systemFont(ofSize fontSize: CGFloat) -> UIFont {
         system(size: fontSize >= 0 ? fontSize : 12, weight: .regular)

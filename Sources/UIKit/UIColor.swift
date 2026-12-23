@@ -137,7 +137,7 @@ open class UIColor: NSObject, NSCopying, @unchecked Sendable {
 
     open var cgColor: CGColor {
         if dynamicProvider != nil {
-            return resolvedColor(with: UITraitCollection(userInterfaceStyle: .light)).cgColor
+            return resolvedColor(with: .current).cgColor
         }
         guard let quartz else { preconditionFailure("UIColor has no color space") }
         return quartz
@@ -196,7 +196,9 @@ open class UIColor: NSObject, NSCopying, @unchecked Sendable {
         _ red: UnsafeMutablePointer<CGFloat>?, green: UnsafeMutablePointer<CGFloat>?,
         blue: UnsafeMutablePointer<CGFloat>?, alpha: UnsafeMutablePointer<CGFloat>?
     ) -> Bool {
-        if dynamicProvider != nil { nashiUnimplemented("UIColor.getRed for current traits") }
+        if dynamicProvider != nil {
+            return resolvedColor(with: .current).getRed(red, green: green, blue: blue, alpha: alpha)
+        }
         guard let values = rgbComponents() else { return false }
         red?.pointee = values[0]
         green?.pointee = values[1]

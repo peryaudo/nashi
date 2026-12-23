@@ -240,8 +240,8 @@ Compile probes
 ## Not probed
 
 - Dynamic color equality is taken up in "Equality of dynamic colors" below (E1–E10).
-- Dynamic color descriptions, copying, alpha replacement and component getters using current traits
-  remain unobserved. The target traps for description and debugDescription of dynamic colors. Interface
+- Dynamic color descriptions, copying and alpha replacement using current traits remain unobserved; for
+  `cgColor` and `getRed` see [UITraitCollection.md](UITraitCollection.md), U10. The target traps for description and debugDescription of dynamic colors. Interface
   level and accessibility contrast may also vary adaptable colors.
 - The behavior of cyclic provider chains remains unobserved.
 

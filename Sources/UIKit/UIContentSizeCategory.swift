@@ -38,12 +38,3 @@ public struct UIContentSizeCategory: RawRepresentable, Hashable, Sendable {
         .accessibilityExtraExtraExtraLarge,
     ]
 }
-
-extension UITraitCollection {
-    public convenience init(preferredContentSizeCategory: UIContentSizeCategory) {
-        let known = UIContentSizeCategory.sized.contains(preferredContentSizeCategory)
-        self.init(userInterfaceStyle: .unspecified,
-                  contentSizeCategory: known ? preferredContentSizeCategory : .unspecified)
-    }
-    public var preferredContentSizeCategory: UIContentSizeCategory { contentSizeCategory }
-}

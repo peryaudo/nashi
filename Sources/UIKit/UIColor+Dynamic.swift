@@ -1,38 +1,34 @@
 // SPDX-License-Identifier: Apache-2.0
 
-// Trait style and the standard palette (docs/spec/UIKit/UIColor.md, U33–U35).
+// The standard palette (docs/spec/UIKit/UIColor.md, U33–U35).
 
 internal import NashiRuntime
 
-public enum UIUserInterfaceStyle: Int, Equatable, Sendable {
-    case unspecified = 0
-    case light = 1
-    case dark = 2
-}
-
-@objc(UITraitCollection)
-open class UITraitCollection: NSObject, @unchecked Sendable {
-    public let userInterfaceStyle: UIUserInterfaceStyle
-
-    internal let contentSizeCategory: UIContentSizeCategory
-
-    public override init() { nashiUnimplemented("UITraitCollection.init()") }
-
-    public convenience init(userInterfaceStyle: UIUserInterfaceStyle) {
-        self.init(userInterfaceStyle: userInterfaceStyle, contentSizeCategory: .unspecified)
-    }
-
-    internal init(userInterfaceStyle: UIUserInterfaceStyle, contentSizeCategory: UIContentSizeCategory) {
-        self.userInterfaceStyle = userInterfaceStyle
-        self.contentSizeCategory = contentSizeCategory
-        super.init()
-    }
-}
-
 extension UIColor {
-    private static func adaptable(_ light: UIColor, _ dark: UIColor) -> UIColor {
+    // The variants of high contrast and of the elevated level, for the colors the oracle gave them of
+    // (docs/spec/UIKit/UITraitCollection.md, U10). No default stands in for one it did not.
+    private struct Variants: Sendable {
+        var highLight: UIColor?
+        var elevatedDark: UIColor?
+        var highElevatedDark: UIColor?
+    }
+
+    private static func adaptable(_ light: UIColor, _ dark: UIColor, _ variants: Variants = Variants()) -> UIColor {
         UIColor(dynamicProvider: { traits in
-            traits.userInterfaceStyle == .dark ? dark : light
+            let isDark = traits.userInterfaceStyle == .dark
+            let isHigh = traits.accessibilityContrast == .high
+            let isElevated = traits.userInterfaceLevel == .elevated
+            let color: UIColor?
+            switch (isDark, isHigh, isElevated) {
+            case (false, false, false): color = light
+            case (true, false, false): color = dark
+            case (false, true, false): color = variants.highLight
+            case (true, false, true): color = variants.elevatedDark
+            case (true, true, true): color = variants.highElevatedDark
+            default: color = nil
+            }
+            guard let color else { nashiUnimplemented("system colors in high contrast or at the elevated level") }
+            return color
         })
     }
 
@@ -53,7 +49,10 @@ extension UIColor {
     private static let adaptiveMint = adaptable(standardRGB(0, 200, 179), standardRGB(0, 218, 195))
     private static let adaptiveTeal = adaptable(standardRGB(0, 195, 208), standardRGB(0, 210, 224))
     private static let adaptiveCyan = adaptable(standardRGB(0, 192, 232), standardRGB(60, 211, 254))
-    private static let adaptiveBlue = adaptable(standardRGB(0, 136, 255), standardRGB(0, 145, 255))
+    private static let adaptiveBlue = adaptable(
+        standardRGB(0, 136, 255), standardRGB(0, 145, 255),
+        Variants(highLight: standardRGB(30, 110, 244), elevatedDark: standardRGB(0, 145, 255),
+                 highElevatedDark: standardRGB(92, 184, 255)))
     private static let adaptiveIndigo = adaptable(standardRGB(97, 85, 245), standardRGB(109, 124, 255))
     private static let adaptivePurple = adaptable(standardRGB(203, 48, 224), standardRGB(219, 52, 242))
     private static let adaptivePink = adaptable(standardRGB(255, 45, 85), standardRGB(255, 55, 95))
@@ -86,9 +85,14 @@ extension UIColor {
 
     private static let adaptiveLabel = adaptable(
         UIColor(cgColor: CGColor(genericGrayGamma2_2Gray: 0, alpha: 1)),
-        UIColor(cgColor: CGColor(genericGrayGamma2_2Gray: 1, alpha: 1)))
+        UIColor(cgColor: CGColor(genericGrayGamma2_2Gray: 1, alpha: 1)),
+        Variants(highLight: UIColor(cgColor: CGColor(genericGrayGamma2_2Gray: 0, alpha: 1)),
+                 elevatedDark: UIColor(cgColor: CGColor(genericGrayGamma2_2Gray: 1, alpha: 1)),
+                 highElevatedDark: UIColor(cgColor: CGColor(genericGrayGamma2_2Gray: 1, alpha: 1))))
     private static let adaptiveSecondaryLabel = adaptable(
-        standardRGB(60, 60, 67, alpha: 0.6), standardRGB(235, 235, 245, alpha: 0.6))
+        standardRGB(60, 60, 67, alpha: 0.6), standardRGB(235, 235, 245, alpha: 0.6),
+        Variants(highLight: standardRGB(60, 60, 67, alpha: 0.8), elevatedDark: standardRGB(235, 235, 245, alpha: 0.6),
+                 highElevatedDark: standardRGB(235, 235, 245, alpha: 178 / 255)))
     private static let adaptiveTertiaryLabel = adaptable(
         standardRGB(60, 60, 67, alpha: 76 / 255), standardRGB(235, 235, 245, alpha: 76 / 255))
     private static let adaptiveQuaternaryLabel = adaptable(
@@ -125,7 +129,9 @@ extension UIColor {
     public class var tertiarySystemFill: UIColor { adaptiveTertiaryFill }
     public class var quaternarySystemFill: UIColor { adaptiveQuaternaryFill }
 
-    private static let adaptiveBackground = adaptable(white, black)
+    private static let adaptiveBackground = adaptable(
+        white, black,
+        Variants(highLight: white, elevatedDark: extendedRGB(28, 28, 30), highElevatedDark: extendedRGB(36, 36, 38)))
     private static let adaptiveSecondaryBackground = adaptable(extendedRGB(242, 242, 247), extendedRGB(28, 28, 30))
     private static let adaptiveTertiaryBackground = adaptable(white, extendedRGB(44, 44, 46))
     private static let adaptiveGroupedBackground = adaptable(extendedRGB(242, 242, 247), black)

@@ -54132,6 +54132,102 @@
       "url": "https://developer.apple.com/documentation/uikit/uitraitdefinition-64c15/name",
       "area": "UIKit/UITraitCollection",
       "compileProbe": "UIKit/UITraitCollection/compile_UITraitDefinition_requirements"
+    },
+    {
+      "name": "UITraitCollection.encode(with:)",
+      "kind": "method",
+      "declaration": "func encode(with coder: NSCoder)",
+      "requirementOf": "NSCoding",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nscoding/encode(with:)",
+      "area": "UIKit/UITraitCollection",
+      "compileProbe": "UIKit/UITraitCollection/compile_UITraitCollection_coding"
+    },
+    {
+      "name": "UITraitCollection.supportsSecureCoding",
+      "kind": "property",
+      "declaration": "class var supportsSecureCoding: Bool { get }",
+      "requirementOf": "NSSecureCoding",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nssecurecoding/supportssecurecoding",
+      "area": "UIKit/UITraitCollection",
+      "compileProbe": "UIKit/UITraitCollection/compile_UITraitCollection_coding"
+    },
+    {
+      "name": "UITraitCollection.copy(with:)",
+      "kind": "method",
+      "declaration": "func copy(with zone: NSZone? = nil) -> Any",
+      "requirementOf": "NSCopying",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nscopying/copy(with:)",
+      "area": "UIKit/UITraitCollection",
+      "compileProbe": "UIKit/UITraitCollection/compile_UITraitCollection_coding"
+    },
+    {
+      "name": "UITraitCollection.isEqual(_:)",
+      "kind": "method",
+      "declaration": "func isEqual(_ object: Any?) -> Bool",
+      "requirementOf": "NSObjectProtocol",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/objectivec/nsobjectprotocol/isequal(_:)",
+      "area": "UIKit/UITraitCollection",
+      "compileProbe": "UIKit/UITraitCollection/compile_conformances_UITraitCollection"
+    },
+    {
+      "name": "UITraitCollection.hash",
+      "kind": "property",
+      "declaration": "var hash: Int { get }",
+      "requirementOf": "NSObjectProtocol",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/objectivec/nsobjectprotocol/hash",
+      "area": "UIKit/UITraitCollection",
+      "compileProbe": "UIKit/UITraitCollection/compile_conformances_UITraitCollection"
+    },
+    {
+      "name": "UITraitCollection.description",
+      "kind": "property",
+      "declaration": "var description: String { get }",
+      "requirementOf": "CustomStringConvertible",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swift/customstringconvertible/description",
+      "area": "UIKit/UITraitCollection",
+      "compileProbe": "UIKit/UITraitCollection/compile_conformances_UITraitCollection"
     }
   ]
 }

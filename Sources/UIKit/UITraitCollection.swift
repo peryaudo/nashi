@@ -1,135 +1,26 @@
 // SPDX-License-Identifier: Apache-2.0
 
 // Declarations of docs/spec/UIKit/UITraitCollection.md.
+import Foundation
+import NashiUIKitTypes
 internal import NashiRuntime
 
 public typealias UITrait = any UITraitDefinition.Type
 
-public enum UIUserInterfaceSizeClass: Sendable {
-    case unspecified
-    case compact
-    case regular
-
-    public init?(rawValue: Int) { nashiUnimplemented("UIUserInterfaceSizeClass.init(rawValue:)") }
-    public var rawValue: Int { nashiUnimplemented("UIUserInterfaceSizeClass.rawValue") }
-}
-
-public enum UIDisplayGamut: Sendable {
-    case unspecified
-    case SRGB
-    case P3
-
-    public init?(rawValue: Int) { nashiUnimplemented("UIDisplayGamut.init(rawValue:)") }
-    public var rawValue: Int { nashiUnimplemented("UIDisplayGamut.rawValue") }
-}
-
-public enum UIUserInterfaceIdiom: Sendable {
-    case unspecified
-    case phone
-    case pad
-    case tv
-    case carPlay
-    case mac
-    case vision
-
-    public init?(rawValue: Int) { nashiUnimplemented("UIUserInterfaceIdiom.init(rawValue:)") }
-    public var rawValue: Int { nashiUnimplemented("UIUserInterfaceIdiom.rawValue") }
-}
-
-public enum UIUserInterfaceLevel: Sendable {
-    case unspecified
-    case base
-    case elevated
-
-    public init?(rawValue: Int) { nashiUnimplemented("UIUserInterfaceLevel.init(rawValue:)") }
-    public var rawValue: Int { nashiUnimplemented("UIUserInterfaceLevel.rawValue") }
-}
-
-public enum UITraitEnvironmentLayoutDirection: Sendable {
-    case unspecified
-    case leftToRight
-    case rightToLeft
-
-    public init?(rawValue: Int) { nashiUnimplemented("UITraitEnvironmentLayoutDirection.init(rawValue:)") }
-    public var rawValue: Int { nashiUnimplemented("UITraitEnvironmentLayoutDirection.rawValue") }
-}
-
-public enum UIAccessibilityContrast: Sendable {
-    case unspecified
-    case normal
-    case high
-
-    public init?(rawValue: Int) { nashiUnimplemented("UIAccessibilityContrast.init(rawValue:)") }
-    public var rawValue: Int { nashiUnimplemented("UIAccessibilityContrast.rawValue") }
-}
-
-public enum UILegibilityWeight: Sendable {
-    case unspecified
-    case regular
-    case bold
-
-    public init?(rawValue: Int) { nashiUnimplemented("UILegibilityWeight.init(rawValue:)") }
-    public var rawValue: Int { nashiUnimplemented("UILegibilityWeight.rawValue") }
-}
-
-public enum UIUserInterfaceActiveAppearance: Sendable {
-    case unspecified
-    case inactive
-    case active
-
-    public init?(rawValue: Int) { nashiUnimplemented("UIUserInterfaceActiveAppearance.init(rawValue:)") }
-    public var rawValue: Int { nashiUnimplemented("UIUserInterfaceActiveAppearance.rawValue") }
-}
-
-public enum UINSToolbarItemPresentationSize: Sendable {
-    case regular
-    case small
-    case large
-    case unspecified
-
-    public init?(rawValue: Int) { nashiUnimplemented("UINSToolbarItemPresentationSize.init(rawValue:)") }
-    public var rawValue: Int { nashiUnimplemented("UINSToolbarItemPresentationSize.rawValue") }
-}
-
-public enum UIHDRHeadroomUsageLimit: Sendable {
-    case active
-    case inactive
-    case unspecified
-
-    public init?(rawValue: Int) { nashiUnimplemented("UIHDRHeadroomUsageLimit.init(rawValue:)") }
-    public var rawValue: Int { nashiUnimplemented("UIHDRHeadroomUsageLimit.rawValue") }
-}
-
-public enum UIForceTouchCapability: Sendable {
-    case unknown
-    case available
-    case unavailable
-
-    public init?(rawValue: Int) { nashiUnimplemented("UIForceTouchCapability.init(rawValue:)") }
-    public var rawValue: Int { nashiUnimplemented("UIForceTouchCapability.rawValue") }
-}
-
-public enum UIListEnvironment: Sendable {
-    case unspecified
-    case `none`
-    case plain
-    case grouped
-    case insetGrouped
-    case sidebar
-    case sidebarPlain
-
-    public init?(rawValue: Int) { nashiUnimplemented("UIListEnvironment.init(rawValue:)") }
-    public var rawValue: Int { nashiUnimplemented("UIListEnvironment.rawValue") }
-}
-
-public enum UISceneCaptureState: Sendable {
-    case active
-    case inactive
-    case unspecified
-
-    public init?(rawValue: Int) { nashiUnimplemented("UISceneCaptureState.init(rawValue:)") }
-    public var rawValue: Int { nashiUnimplemented("UISceneCaptureState.rawValue") }
-}
+public typealias UIUserInterfaceStyle = NashiUIKitTypes.UIUserInterfaceStyle
+public typealias UIUserInterfaceSizeClass = NashiUIKitTypes.UIUserInterfaceSizeClass
+public typealias UIDisplayGamut = NashiUIKitTypes.UIDisplayGamut
+public typealias UIUserInterfaceIdiom = NashiUIKitTypes.UIUserInterfaceIdiom
+public typealias UIUserInterfaceLevel = NashiUIKitTypes.UIUserInterfaceLevel
+public typealias UITraitEnvironmentLayoutDirection = NashiUIKitTypes.UITraitEnvironmentLayoutDirection
+public typealias UIAccessibilityContrast = NashiUIKitTypes.UIAccessibilityContrast
+public typealias UILegibilityWeight = NashiUIKitTypes.UILegibilityWeight
+public typealias UIUserInterfaceActiveAppearance = NashiUIKitTypes.UIUserInterfaceActiveAppearance
+public typealias UINSToolbarItemPresentationSize = NashiUIKitTypes.UINSToolbarItemPresentationSize
+public typealias UIHDRHeadroomUsageLimit = NashiUIKitTypes.UIHDRHeadroomUsageLimit
+public typealias UIForceTouchCapability = NashiUIKitTypes.UIForceTouchCapability
+public typealias UIListEnvironment = NashiUIKitTypes.UIListEnvironment
+public typealias UISceneCaptureState = NashiUIKitTypes.UISceneCaptureState
 
 public protocol UITraitDefinition {
     associatedtype Value
@@ -141,9 +32,9 @@ public protocol UITraitDefinition {
 }
 
 extension UITraitDefinition {
-    public static var affectsColorAppearance: Bool { nashiUnimplemented("UITraitDefinition.affectsColorAppearance") }
-    public static var identifier: String { nashiUnimplemented("UITraitDefinition.identifier") }
-    public static var name: String { nashiUnimplemented("UITraitDefinition.name") }
+    public static var affectsColorAppearance: Bool { false }
+    public static var identifier: String { "" }
+    public static var name: String { String(describing: Self.self) }
 }
 
 public protocol UIMutableTraits {
@@ -183,282 +74,374 @@ public protocol UIMutableTraits {
         where T : UITraitDefinition, T.Value : RawRepresentable, T.Value.RawValue == Double { get set }
 }
 
+private protocol SharedInstance {}
+
+extension SharedInstance {
+    // A class initializer cannot return another object; an initializer of a protocol can.
+    init(sharing instance: Self) { self = instance }
+}
+
+extension UITraitCollection: SharedInstance {}
+
+@objc(UITraitCollection)
+open class UITraitCollection: NSObject, NSCopying, NSSecureCoding, @unchecked Sendable {
+    internal let values: TraitValues
+
+    internal init(values: TraitValues) {
+        self.values = values
+        super.init()
+    }
+
+    public override convenience init() { self.init(shared: TraitValues()) }
+
+    /// The one living collection of `values` that the initializers without a closure or a merge give.
+    internal convenience init(shared values: TraitValues) {
+        if Self.self == UITraitCollection.self {
+            self.init(sharing: UITraitCollection.shared(values) as! Self)
+        } else {
+            self.init(values: values)
+        }
+    }
+
+    private convenience init<V>(_ path: WritableKeyPath<TraitValues, V>, _ value: V) {
+        var values = TraitValues()
+        values[keyPath: path] = value
+        self.init(shared: values)
+    }
+
+    private struct Weak { weak var collection: UITraitCollection? }
+    nonisolated(unsafe) private static var instances: [TraitValues: Weak] = [:]
+    private static let instancesLock = NSLock()
+
+    private static func shared(_ values: TraitValues) -> UITraitCollection {
+        instancesLock.withLock {
+            if let collection = instances[values]?.collection { return collection }
+            instances = instances.filter { $0.value.collection != nil }
+            let collection = UITraitCollection(values: values)
+            instances[values] = Weak(collection: collection)
+            return collection
+        }
+    }
+
+    public required init?(coder: NSCoder) {
+        var values = TraitValues()
+        for field in TraitField.all { field.decode(coder, &values) }
+        self.values = values
+        super.init()
+    }
+
+    public static var supportsSecureCoding: Bool { true }
+
+    open func encode(with coder: NSCoder) {
+        // A custom trait's value has no archived form here.
+        guard values.custom.isEmpty else { nashiUnimplemented("UITraitCollection.encode(with:) of custom traits") }
+        for field in TraitField.all { field.encode(values, coder) }
+    }
+
+    open func copy(with zone: NSZone? = nil) -> Any { self }
+
+    open override func isEqual(_ object: Any?) -> Bool {
+        guard let other = object as? UITraitCollection else { return false }
+        return other === self || other.values == values
+    }
+
+    open override var hash: Int { values.hashValue }
+
+    open override var description: String {
+        let traits = TraitField.all.filter { $0.isSpecified(values) }.map { field -> String in
+            guard field.trait == SystemTraits.UserInterfaceStyle.self else { return field.trait.name }
+            return "UserInterfaceStyle = " + (values.userInterfaceStyle == .dark ? "Dark" : "Light")
+        }
+        let address = Unmanaged.passUnretained(self).toOpaque()
+        return "<UITraitCollection: \(address); " + traits.joined(separator: ", ") + ">"
+    }
+}
+
 extension UITraitCollection {
     public typealias TraitMutations = (inout any UIMutableTraits) -> Void
 
+    private static let currentKey = "NashiCurrentTraitCollection"
+
+    private static var assigned: UITraitCollection? {
+        get { Thread.current.threadDictionary[currentKey] as? UITraitCollection }
+        set { Thread.current.threadDictionary[currentKey] = newValue }
+    }
+
     public class var current: UITraitCollection {
-        get { nashiUnimplemented("UITraitCollection.current") }
-        set { nashiUnimplemented("UITraitCollection.current") }
+        get { UITraitCollection(values: assigned?.values ?? .device) }
+        set {
+            var filled = TraitValues.filled
+            filled.merge(newValue.values)
+            assigned = UITraitCollection(values: filled)
+        }
     }
     public static var systemTraitsAffectingColorAppearance: [UITrait] {
-        nashiUnimplemented("UITraitCollection.systemTraitsAffectingColorAppearance")
+        [SystemTraits.UserInterfaceIdiom.self, SystemTraits.UserInterfaceStyle.self, SystemTraits.DisplayGamut.self,
+         SystemTraits.AccessibilityContrast.self, SystemTraits.UserInterfaceLevel.self, SystemTraits.Vibrancy.self,
+         SystemTraits.UserInterfaceRenderingMode.self, SystemTraits.SelectionIsKey.self]
     }
     public static var systemTraitsAffectingImageLookup: [UITrait] {
-        nashiUnimplemented("UITraitCollection.systemTraitsAffectingImageLookup")
+        [SystemTraits.UserInterfaceIdiom.self, SystemTraits.UserInterfaceStyle.self, SystemTraits.LayoutDirection.self,
+         SystemTraits.DisplayScale.self, SystemTraits.HorizontalSizeClass.self, SystemTraits.VerticalSizeClass.self,
+         SystemTraits.PreferredContentSizeCategory.self, SystemTraits.DisplayGamut.self,
+         SystemTraits.AccessibilityContrast.self, SystemTraits.LegibilityWeight.self, SystemTraits.ArtworkSubtype.self]
     }
-    public convenience init(mutations: UITraitCollection.TraitMutations) {
-        nashiUnimplemented("UITraitCollection.init(mutations:)")
-    }
-    public func modifyingTraits(_ mutations: UITraitCollection.TraitMutations) -> UITraitCollection {
-        nashiUnimplemented("UITraitCollection.modifyingTraits(_:)")
-    }
-    public func changedTraits(from traitCollection: UITraitCollection?) -> [UITrait] {
-        nashiUnimplemented("UITraitCollection.changedTraits(from:)")
-    }
+    public convenience init(mutations: UITraitCollection.TraitMutations) { self.init(values: Self.mutated(TraitValues(), mutations)) }
+    public func modifyingTraits(_ mutations: UITraitCollection.TraitMutations) -> UITraitCollection { UITraitCollection(values: Self.mutated(values, mutations)) }
+    public func changedTraits(from traitCollection: UITraitCollection?) -> [UITrait] { values.changedTraits(from: traitCollection?.values ?? TraitValues()) }
     public func hasDifferentColorAppearance(comparedTo traitCollection: UITraitCollection?) -> Bool {
-        nashiUnimplemented("UITraitCollection.hasDifferentColorAppearance(comparedTo:)")
+        guard let other = traitCollection?.values else { return true }
+        return values.changedTraits(from: other).contains { $0.affectsColorAppearance }
     }
     public func performAsCurrent(_ actions: () -> Void) {
-        nashiUnimplemented("UITraitCollection.performAsCurrent(_:)")
+        let previous = Self.assigned
+        Self.current = self
+        defer { Self.assigned = previous }
+        actions()
     }
-    public var horizontalSizeClass: UIUserInterfaceSizeClass {
-        nashiUnimplemented("UITraitCollection.horizontalSizeClass")
+    public var userInterfaceStyle: UIUserInterfaceStyle { values.userInterfaceStyle }
+    public var preferredContentSizeCategory: UIContentSizeCategory { values.preferredContentSizeCategory }
+    public var horizontalSizeClass: UIUserInterfaceSizeClass { values.horizontalSizeClass }
+    public var verticalSizeClass: UIUserInterfaceSizeClass { values.verticalSizeClass }
+    public var displayScale: CGFloat { values.displayScale }
+    public var displayGamut: UIDisplayGamut { values.displayGamut }
+    public var userInterfaceIdiom: UIUserInterfaceIdiom { values.userInterfaceIdiom }
+    public var userInterfaceLevel: UIUserInterfaceLevel { values.userInterfaceLevel }
+    public var layoutDirection: UITraitEnvironmentLayoutDirection { values.layoutDirection }
+    public var resolvesNaturalAlignmentWithBaseWritingDirection: Bool { values.resolvesNaturalAlignmentWithBaseWritingDirection ?? true }
+    public var accessibilityContrast: UIAccessibilityContrast { values.accessibilityContrast }
+    public var legibilityWeight: UILegibilityWeight { values.legibilityWeight }
+    public var activeAppearance: UIUserInterfaceActiveAppearance { values.activeAppearance }
+    public var toolbarItemPresentationSize: UINSToolbarItemPresentationSize { values.toolbarItemPresentationSize }
+    public var hdrHeadroomUsageLimit: UIHDRHeadroomUsageLimit { values.hdrHeadroomUsageLimit }
+    public var forceTouchCapability: UIForceTouchCapability { values.forceTouchCapability }
+    public var listEnvironment: UIListEnvironment { values.listEnvironment }
+    public var sceneCaptureState: UISceneCaptureState { values.sceneCaptureState }
+    public var imageDynamicRange: UIImage.DynamicRange { UIImage.DynamicRange(index: values.imageDynamicRange) }
+    public var typesettingLanguage: Locale.Language? { values.typesettingLanguage }
+    public var imageConfiguration: UIImage.Configuration { UIImage.Configuration() }
+    public convenience init(userInterfaceIdiom idiom: UIUserInterfaceIdiom) { self.init(\.userInterfaceIdiom, idiom) }
+    public convenience init(horizontalSizeClass: UIUserInterfaceSizeClass) { self.init(\.horizontalSizeClass, horizontalSizeClass) }
+    public convenience init(verticalSizeClass: UIUserInterfaceSizeClass) { self.init(\.verticalSizeClass, verticalSizeClass) }
+    public convenience init(accessibilityContrast: UIAccessibilityContrast) { self.init(\.accessibilityContrast, accessibilityContrast) }
+    public convenience init(userInterfaceLevel: UIUserInterfaceLevel) { self.init(\.userInterfaceLevel, userInterfaceLevel) }
+    public convenience init(legibilityWeight: UILegibilityWeight) { self.init(\.legibilityWeight, legibilityWeight) }
+    public convenience init(forceTouchCapability capability: UIForceTouchCapability) { self.init(\.forceTouchCapability, capability) }
+    public convenience init(userInterfaceStyle: UIUserInterfaceStyle) {
+        self.init(\.userInterfaceStyle, userInterfaceStyle)
     }
-    public var verticalSizeClass: UIUserInterfaceSizeClass {
-        nashiUnimplemented("UITraitCollection.verticalSizeClass")
+    public convenience init(preferredContentSizeCategory: UIContentSizeCategory) {
+        let known = UIContentSizeCategory.sized.contains(preferredContentSizeCategory)
+        self.init(\.preferredContentSizeCategory, known ? preferredContentSizeCategory : .unspecified)
     }
-    public var displayScale: CGFloat { nashiUnimplemented("UITraitCollection.displayScale") }
-    public var displayGamut: UIDisplayGamut { nashiUnimplemented("UITraitCollection.displayGamut") }
-    public var userInterfaceIdiom: UIUserInterfaceIdiom { nashiUnimplemented("UITraitCollection.userInterfaceIdiom") }
-    public var userInterfaceLevel: UIUserInterfaceLevel { nashiUnimplemented("UITraitCollection.userInterfaceLevel") }
-    public var layoutDirection: UITraitEnvironmentLayoutDirection {
-        nashiUnimplemented("UITraitCollection.layoutDirection")
-    }
-    public var resolvesNaturalAlignmentWithBaseWritingDirection: Bool {
-        nashiUnimplemented("UITraitCollection.resolvesNaturalAlignmentWithBaseWritingDirection")
-    }
-    public var accessibilityContrast: UIAccessibilityContrast {
-        nashiUnimplemented("UITraitCollection.accessibilityContrast")
-    }
-    public var legibilityWeight: UILegibilityWeight { nashiUnimplemented("UITraitCollection.legibilityWeight") }
-    public var activeAppearance: UIUserInterfaceActiveAppearance {
-        nashiUnimplemented("UITraitCollection.activeAppearance")
-    }
-    public var toolbarItemPresentationSize: UINSToolbarItemPresentationSize {
-        nashiUnimplemented("UITraitCollection.toolbarItemPresentationSize")
-    }
-    public var hdrHeadroomUsageLimit: UIHDRHeadroomUsageLimit {
-        nashiUnimplemented("UITraitCollection.hdrHeadroomUsageLimit")
-    }
-    public var forceTouchCapability: UIForceTouchCapability {
-        nashiUnimplemented("UITraitCollection.forceTouchCapability")
-    }
-    public var listEnvironment: UIListEnvironment { nashiUnimplemented("UITraitCollection.listEnvironment") }
-    public var sceneCaptureState: UISceneCaptureState { nashiUnimplemented("UITraitCollection.sceneCaptureState") }
-    public var imageDynamicRange: UIImage.DynamicRange { nashiUnimplemented("UITraitCollection.imageDynamicRange") }
-    public var typesettingLanguage: Locale.Language? { nashiUnimplemented("UITraitCollection.typesettingLanguage") }
-    public var imageConfiguration: UIImage.Configuration {
-        nashiUnimplemented("UITraitCollection.imageConfiguration")
-    }
-    public convenience init(userInterfaceIdiom idiom: UIUserInterfaceIdiom) {
-        nashiUnimplemented("UITraitCollection.init(userInterfaceIdiom:)")
-    }
-    public convenience init(horizontalSizeClass: UIUserInterfaceSizeClass) {
-        nashiUnimplemented("UITraitCollection.init(horizontalSizeClass:)")
-    }
-    public convenience init(verticalSizeClass: UIUserInterfaceSizeClass) {
-        nashiUnimplemented("UITraitCollection.init(verticalSizeClass:)")
-    }
-    public convenience init(accessibilityContrast: UIAccessibilityContrast) {
-        nashiUnimplemented("UITraitCollection.init(accessibilityContrast:)")
-    }
-    public convenience init(userInterfaceLevel: UIUserInterfaceLevel) {
-        nashiUnimplemented("UITraitCollection.init(userInterfaceLevel:)")
-    }
-    public convenience init(legibilityWeight: UILegibilityWeight) {
-        nashiUnimplemented("UITraitCollection.init(legibilityWeight:)")
-    }
-    public convenience init(forceTouchCapability capability: UIForceTouchCapability) {
-        nashiUnimplemented("UITraitCollection.init(forceTouchCapability:)")
-    }
-    public convenience init(displayScale scale: CGFloat) {
-        nashiUnimplemented("UITraitCollection.init(displayScale:)")
-    }
-    public convenience init(displayGamut: UIDisplayGamut) {
-        nashiUnimplemented("UITraitCollection.init(displayGamut:)")
-    }
-    public convenience init(layoutDirection: UITraitEnvironmentLayoutDirection) {
-        nashiUnimplemented("UITraitCollection.init(layoutDirection:)")
-    }
-    public convenience init(activeAppearance userInterfaceActiveAppearance: UIUserInterfaceActiveAppearance) {
-        nashiUnimplemented("UITraitCollection.init(activeAppearance:)")
-    }
-    public convenience init(toolbarItemPresentationSize: UINSToolbarItemPresentationSize) {
-        nashiUnimplemented("UITraitCollection.init(toolbarItemPresentationSize:)")
-    }
-    public convenience init(hdrHeadroomUsageLimit: UIHDRHeadroomUsageLimit) {
-        nashiUnimplemented("UITraitCollection.init(hdrHeadroomUsageLimit:)")
-    }
-    public convenience init(imageDynamicRange: UIImage.DynamicRange) {
-        nashiUnimplemented("UITraitCollection.init(imageDynamicRange:)")
-    }
-    public convenience init(listEnvironment: UIListEnvironment) {
-        nashiUnimplemented("UITraitCollection.init(listEnvironment:)")
-    }
+    public convenience init(displayScale scale: CGFloat) { self.init(\.displayScale, scale) }
+    public convenience init(displayGamut: UIDisplayGamut) { self.init(\.displayGamut, displayGamut) }
+    public convenience init(layoutDirection: UITraitEnvironmentLayoutDirection) { self.init(\.layoutDirection, layoutDirection) }
+    public convenience init(activeAppearance userInterfaceActiveAppearance: UIUserInterfaceActiveAppearance) { self.init(\.activeAppearance, userInterfaceActiveAppearance) }
+    public convenience init(toolbarItemPresentationSize: UINSToolbarItemPresentationSize) { self.init(\.toolbarItemPresentationSize, toolbarItemPresentationSize) }
+    public convenience init(hdrHeadroomUsageLimit: UIHDRHeadroomUsageLimit) { self.init(\.hdrHeadroomUsageLimit, hdrHeadroomUsageLimit) }
+    public convenience init(imageDynamicRange: UIImage.DynamicRange) { self.init(\.imageDynamicRange, imageDynamicRange.index) }
+    public convenience init(listEnvironment: UIListEnvironment) { self.init(\.listEnvironment, listEnvironment) }
     public convenience init(resolvesNaturalAlignmentWithBaseWritingDirection: Bool) {
-        nashiUnimplemented("UITraitCollection.init(resolvesNaturalAlignmentWithBaseWritingDirection:)")
+        self.init(\.resolvesNaturalAlignmentWithBaseWritingDirection, resolvesNaturalAlignmentWithBaseWritingDirection)
     }
-    public convenience init(sceneCaptureState: UISceneCaptureState) {
-        nashiUnimplemented("UITraitCollection.init(sceneCaptureState:)")
-    }
-    public convenience init(typesettingLanguage: Locale.Language?) {
-        nashiUnimplemented("UITraitCollection.init(typesettingLanguage:)")
-    }
-    public convenience init?(coder: NSCoder) { nashiUnimplemented("UITraitCollection.init(coder:)") }
+    public convenience init(sceneCaptureState: UISceneCaptureState) { self.init(\.sceneCaptureState, sceneCaptureState) }
+    public convenience init(typesettingLanguage: Locale.Language?) { self.init(\.typesettingLanguage, typesettingLanguage) }
     public func containsTraits(in trait: UITraitCollection?) -> Bool {
-        nashiUnimplemented("UITraitCollection.containsTraits(in:)")
+        guard let other = trait?.values else { return true }
+        return TraitField.all.allSatisfy { !$0.isSpecified(other) || $0.equal(values, other) }
     }
     public convenience init(traitsFrom traitCollections: [UITraitCollection]) {
-        nashiUnimplemented("UITraitCollection.init(traitsFrom:)")
-    }
-    public convenience init(traitsFromCollections traitCollections: [UITraitCollection]) {
-        nashiUnimplemented("UITraitCollection.init(traitsFromCollections:)")
-    }
-    public convenience init(HDRHeadroomUsageLimit hdrHeadroomUsageLimit: UIHDRHeadroomUsageLimit) {
-        nashiUnimplemented("UITraitCollection.init(HDRHeadroomUsageLimit:)")
+        if traitCollections.count == 1, Self.self == UITraitCollection.self {
+            self.init(sharing: traitCollections[0] as! Self)
+            return
+        }
+        var values = TraitValues()
+        for collection in traitCollections { values.merge(collection.values) }
+        if traitCollections.isEmpty { self.init(shared: values) } else { self.init(values: values) }
     }
     public convenience init<T>(_ trait: T.Type, value: T.Value)
         where T : UITraitDefinition, T.Value == Bool {
-        nashiUnimplemented("UITraitCollection.init(_:value:)")
+        var values = TraitValues()
+        values[custom: trait] = value
+        self.init(values: values)
     }
     public convenience init<T>(_ trait: T.Type, value: T.Value)
         where T : UITraitDefinition, T.Value == Int {
-        nashiUnimplemented("UITraitCollection.init(_:value:)")
+        var values = TraitValues()
+        values[custom: trait] = value
+        self.init(values: values)
     }
     public convenience init<T>(_ trait: T.Type, value: T.Value)
         where T : UITraitDefinition {
-        nashiUnimplemented("UITraitCollection.init(_:value:)")
+        var values = TraitValues()
+        values[custom: trait] = value
+        self.init(values: values)
     }
     public convenience init<T>(_ trait: T.Type, value: T.Value)
         where T : UITraitDefinition, T.Value == Int? {
-        nashiUnimplemented("UITraitCollection.init(_:value:)")
+        var values = TraitValues()
+        values[custom: trait] = value
+        self.init(values: values)
     }
     public convenience init<T>(_ trait: T.Type, value: T.Value)
         where T : UITraitDefinition, T.Value == Double? {
-        nashiUnimplemented("UITraitCollection.init(_:value:)")
+        var values = TraitValues()
+        values[custom: trait] = value
+        self.init(values: values)
     }
     public convenience init<T>(_ trait: T.Type, value: T.Value)
         where T : UITraitDefinition, T.Value == CGFloat {
-        nashiUnimplemented("UITraitCollection.init(_:value:)")
+        var values = TraitValues()
+        values[custom: trait] = value
+        self.init(values: values)
     }
     public convenience init<T>(_ trait: T.Type, value: T.Value)
         where T : UITraitDefinition, T.Value : RawRepresentable, T.Value.RawValue == Double {
-        nashiUnimplemented("UITraitCollection.init(_:value:)")
+        var values = TraitValues()
+        values[custom: trait] = value
+        self.init(values: values)
     }
     public convenience init<T>(_ trait: T.Type, value: T.Value)
         where T : UITraitDefinition, T.Value == Double {
-        nashiUnimplemented("UITraitCollection.init(_:value:)")
+        var values = TraitValues()
+        values[custom: trait] = value
+        self.init(values: values)
     }
     public convenience init<T>(_ trait: T.Type, value: T.Value)
         where T : UITraitDefinition, T.Value : RawRepresentable, T.Value.RawValue == CGFloat {
-        nashiUnimplemented("UITraitCollection.init(_:value:)")
+        var values = TraitValues()
+        values[custom: trait] = value
+        self.init(values: values)
     }
     public convenience init<T>(_ trait: T.Type, value: T.Value)
         where T : UITraitDefinition, T.Value : RawRepresentable {
-        nashiUnimplemented("UITraitCollection.init(_:value:)")
+        var values = TraitValues()
+        values[custom: trait] = value
+        self.init(values: values)
     }
     public convenience init<T>(_ trait: T.Type, value: T.Value)
         where T : UITraitDefinition, T.Value == CGFloat? {
-        nashiUnimplemented("UITraitCollection.init(_:value:)")
+        var values = TraitValues()
+        values[custom: trait] = value
+        self.init(values: values)
     }
     public convenience init<T>(_ trait: T.Type, value: T.Value)
         where T : UITraitDefinition, T.Value : RawRepresentable, T.Value.RawValue == Int {
-        nashiUnimplemented("UITraitCollection.init(_:value:)")
+        var values = TraitValues()
+        values[custom: trait] = value
+        self.init(values: values)
     }
     public func replacing<T>(_ trait: T.Type, value: T.Value) -> UITraitCollection
         where T : UITraitDefinition, T.Value : RawRepresentable, T.Value.RawValue == CGFloat {
-        nashiUnimplemented("UITraitCollection.replacing(_:value:)")
+        replacingCustom(trait, value)
     }
     public func replacing<T>(_ trait: T.Type, value: T.Value) -> UITraitCollection
         where T : UITraitDefinition, T.Value : RawRepresentable, T.Value.RawValue == Double {
-        nashiUnimplemented("UITraitCollection.replacing(_:value:)")
+        replacingCustom(trait, value)
     }
     public func replacing<T>(_ trait: T.Type, value: T.Value) -> UITraitCollection
         where T : UITraitDefinition, T.Value == Int {
-        nashiUnimplemented("UITraitCollection.replacing(_:value:)")
+        replacingCustom(trait, value)
     }
     public func replacing<T>(_ trait: T.Type, value: T.Value) -> UITraitCollection
         where T : UITraitDefinition, T.Value == Double {
-        nashiUnimplemented("UITraitCollection.replacing(_:value:)")
+        replacingCustom(trait, value)
     }
     public func replacing<T>(_ trait: T.Type, value: T.Value) -> UITraitCollection
         where T : UITraitDefinition {
-        nashiUnimplemented("UITraitCollection.replacing(_:value:)")
+        replacingCustom(trait, value)
     }
     public func replacing<T>(_ trait: T.Type, value: T.Value) -> UITraitCollection
         where T : UITraitDefinition, T.Value : RawRepresentable {
-        nashiUnimplemented("UITraitCollection.replacing(_:value:)")
+        replacingCustom(trait, value)
     }
     public func replacing<T>(_ trait: T.Type, value: T.Value) -> UITraitCollection
         where T : UITraitDefinition, T.Value == Double? {
-        nashiUnimplemented("UITraitCollection.replacing(_:value:)")
+        replacingCustom(trait, value)
     }
     public func replacing<T>(_ trait: T.Type, value: T.Value) -> UITraitCollection
         where T : UITraitDefinition, T.Value == CGFloat {
-        nashiUnimplemented("UITraitCollection.replacing(_:value:)")
+        replacingCustom(trait, value)
     }
     public func replacing<T>(_ trait: T.Type, value: T.Value) -> UITraitCollection
         where T : UITraitDefinition, T.Value : RawRepresentable, T.Value.RawValue == Int {
-        nashiUnimplemented("UITraitCollection.replacing(_:value:)")
+        replacingCustom(trait, value)
     }
     public func replacing<T>(_ trait: T.Type, value: T.Value) -> UITraitCollection
         where T : UITraitDefinition, T.Value == Int? {
-        nashiUnimplemented("UITraitCollection.replacing(_:value:)")
+        replacingCustom(trait, value)
     }
     public func replacing<T>(_ trait: T.Type, value: T.Value) -> UITraitCollection
         where T : UITraitDefinition, T.Value == Bool {
-        nashiUnimplemented("UITraitCollection.replacing(_:value:)")
+        replacingCustom(trait, value)
     }
     public func replacing<T>(_ trait: T.Type, value: T.Value) -> UITraitCollection
         where T : UITraitDefinition, T.Value == CGFloat? {
-        nashiUnimplemented("UITraitCollection.replacing(_:value:)")
+        replacingCustom(trait, value)
     }
     public subscript<T>(trait: T.Type) -> T.Value
         where T : UITraitDefinition, T.Value : RawRepresentable, T.Value.RawValue == CGFloat {
-        nashiUnimplemented("UITraitCollection.subscript(_:)")
+        values[custom: trait]
     }
     public subscript<T>(trait: T.Type) -> T.Value
         where T : UITraitDefinition, T.Value == Double? {
-        nashiUnimplemented("UITraitCollection.subscript(_:)")
+        values[custom: trait]
     }
     public subscript<T>(trait: T.Type) -> T.Value
         where T : UITraitDefinition, T.Value == Double {
-        nashiUnimplemented("UITraitCollection.subscript(_:)")
+        values[custom: trait]
     }
     public subscript<T>(trait: T.Type) -> T.Value
         where T : UITraitDefinition, T.Value == Int {
-        nashiUnimplemented("UITraitCollection.subscript(_:)")
+        values[custom: trait]
     }
     public subscript<T>(trait: T.Type) -> T.Value
         where T : UITraitDefinition, T.Value == Bool {
-        nashiUnimplemented("UITraitCollection.subscript(_:)")
+        values[custom: trait]
     }
     public subscript<T>(trait: T.Type) -> T.Value
         where T : UITraitDefinition {
-        nashiUnimplemented("UITraitCollection.subscript(_:)")
+        values[custom: trait]
     }
     public subscript<T>(trait: T.Type) -> T.Value
         where T : UITraitDefinition, T.Value : RawRepresentable, T.Value.RawValue == Int {
-        nashiUnimplemented("UITraitCollection.subscript(_:)")
+        values[custom: trait]
     }
     public subscript<T>(trait: T.Type) -> T.Value
         where T : UITraitDefinition, T.Value == CGFloat {
-        nashiUnimplemented("UITraitCollection.subscript(_:)")
+        values[custom: trait]
     }
     public subscript<T>(trait: T.Type) -> T.Value
         where T : UITraitDefinition, T.Value : RawRepresentable {
-        nashiUnimplemented("UITraitCollection.subscript(_:)")
+        values[custom: trait]
     }
     public subscript<T>(trait: T.Type) -> T.Value
         where T : UITraitDefinition, T.Value : RawRepresentable, T.Value.RawValue == Double {
-        nashiUnimplemented("UITraitCollection.subscript(_:)")
+        values[custom: trait]
     }
     public subscript<T>(trait: T.Type) -> T.Value
         where T : UITraitDefinition, T.Value == Int? {
-        nashiUnimplemented("UITraitCollection.subscript(_:)")
+        values[custom: trait]
     }
     public subscript<T>(trait: T.Type) -> T.Value
         where T : UITraitDefinition, T.Value == CGFloat? {
-        nashiUnimplemented("UITraitCollection.subscript(_:)")
+        values[custom: trait]
+    }
+
+    private static func mutated(_ values: TraitValues, _ mutations: TraitMutations) -> TraitValues {
+        var traits: any UIMutableTraits = MutableTraits(values: values)
+        mutations(&traits)
+        // The protocol is public: a closure can put its own conformance in place of what it was handed.
+        guard let result = traits as? MutableTraits else {
+            nashiUnimplemented("UITraitCollection mutations that replace the traits")
+        }
+        return result.values
+    }
+
+    private func replacingCustom<T: UITraitDefinition>(_ trait: T.Type, _ value: T.Value) -> UITraitCollection {
+        var replaced = values
+        replaced[custom: trait] = value
+        return UITraitCollection(values: replaced)
     }
 }

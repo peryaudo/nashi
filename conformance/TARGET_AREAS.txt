@@ -207,3 +207,5 @@ UIKit/TextAttributes
 QuartzCore/CATransaction
 CoreText/Truncation
 CoreText/Typesetter
+UIKit/UITraitCollection
+UIKit/SystemFontMetrics

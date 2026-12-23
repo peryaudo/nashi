@@ -18,9 +18,9 @@ recorded in the [UIColor section of the known-gaps document](../../known-gaps.md
 Successful named-color lookup remains unverified against the oracle, as
 recorded in `docs/known-gaps/nashi/Resources.md`.
 
-Dynamic color operations that depend on the current trait environment,
-and palette variations for accessibility contrast, interface level and a changed
-app tint, remain unobserved. See the UIColor spec memo.
+`cgColor` and `getRed` of a dynamic color use `UITraitCollection.current`; the other operations that
+depend on it, palette variations for a changed app tint, and the variations for accessibility contrast
+and interface level beyond those of docs/spec/UIKit/UITraitCollection.md (U10), remain unobserved.
 
 The E1–E10 dynamic equality probes all pass. The latest judge run reports
 221/233, with the twelve existing failures listed above. The equality rule and

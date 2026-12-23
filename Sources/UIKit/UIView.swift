@@ -1104,8 +1104,10 @@ open class UIView: UIResponder, @preconcurrency NSCoding {
     }
     internal var userInterfaceStyleHandler: (() -> Void)?
     internal var styleTraits: UITraitCollection {
-        // The one content size setting (docs/spec/UIKit/UIFontMetrics.md U7).
-        UITraitCollection(userInterfaceStyle: effectiveUserInterfaceStyle, contentSizeCategory: .large)
+        // The device's traits, with the one content size setting (docs/spec/UIKit/UIFontMetrics.md U7).
+        var values = TraitValues.device
+        values.userInterfaceStyle = effectiveUserInterfaceStyle
+        return UITraitCollection(values: values)
     }
     open var traitCollection: UITraitCollection { styleTraits }
     // Runs when the effective style may have changed: an override or a new superview.

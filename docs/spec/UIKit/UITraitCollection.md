@@ -106,47 +106,69 @@ The defaults the pages state [props]:
 - A trait type is the key of a subscript, of `init(_:value:)` and of `replacing(_:value:)`; `UITrait` is
   `any UITraitDefinition.Type` [trait].
 
-## Unspecified: confirm with a probe
+## Oracle answers
 
-- U1. For each single-trait initializer, what the other traits read: all unspecified, or some taken from the device or
-  from `current`. Probe the collection of each initializer through every getter.
-- U2. `userInterfaceStyle` of `UITraitCollection()` and of a collection made for another trait: `.unspecified`, or the
-  device's `.light`. The same question for `preferredContentSizeCategory` (`.unspecified` or `.large`),
-  `layoutDirection`, `accessibilityContrast`, `userInterfaceLevel`, `legibilityWeight`, `activeAppearance`,
-  `displayGamut`, `forceTouchCapability` and the newer traits.
-- U3. `init(traitsFrom:)`: whether an element holding a trait's unspecified value (for example
-  `userInterfaceStyle: .unspecified` after `.dark`) overrides the earlier one; what an empty array gives.
-- U4. `init(mutations:)`: whether the closure starts from unspecified values or from `current`'s; what reading a trait
-  in the closure gives before it is set; `modifyingTraits(_:)` keeping the receiver's other traits, and whether
-  setting a trait back to unspecified removes it.
-- U5. Equality and `hash`: two collections from the same initializer and arguments; a merged collection against one
-  made by mutations with the same traits; `init()` against `init(userInterfaceStyle: .unspecified)`; a collection
-  against one with an extra trait.
-- U6. `containsTraits(in:)`: nil; an empty argument; an argument whose trait is unspecified; a receiver without the
-  trait; direction (a.contains(b) against b.contains(a)).
-- U7. `current` outside any callback in a launched app, and in a test process: which traits it holds (the device's
-  style, idiom, scale, size classes, content size category) or none. What a set `current` reads back, the same object
-  or an equal one; a set partial collection (whether unspecified traits are filled in from the device).
-- U8. `performAsCurrent(_:)`: inside, is `current` the receiver itself, or the receiver's traits merged over the
-  previous `current` (receiver with only the style; read the idiom inside). Nesting, restoration after the closure,
-  and a `current` set inside the closure.
-- U9. `hasDifferentColorAppearance(comparedTo:)`: nil; light against dark; equal collections; unspecified style
-  against `.light`; a change of size class, idiom, contrast, level, gamut, legibility weight or content size category
-  alone.
-- U10. `resolvedColor(with:)` for a collection that does not specify the style (`.light`, or the style of `current`),
-  and what the dynamic provider receives (the collection passed, or a filled-in one). Whether the accessibility
-  contrast and user interface level change the system colors.
-- U11. `preferredFont(forTextStyle:compatibleWith:)`: nil and a collection without a category (the device's category,
-  or `current`'s, or `.large`); `.unspecified`; a category given by a merged collection or by mutations; a collection
-  with `legibilityWeight: .bold`.
-- U12. The raw values of the cases of every enumeration here, and `init(rawValue:)` for a value that is none of them.
-  No rule generates them; record each enumeration's cases whole. For `UIUserInterfaceStyle` see
-  TraitStyleInventory.md.
-- U13. The description of a collection, `copy()` identity, and secure-coding round trip.
-- U14. `changedTraits(from:)` (nil, order of the result), the `systemTraitsAffecting...` arrays (which traits), and
-  `imageConfiguration` of a collection.
-- U15. The defaults of `UITraitDefinition`'s `name`, `identifier` and `affectsColorAppearance`; a subscript read of a
-  custom trait that a collection does not specify.
+Each answer names the public probe under `conformance/probes/UIKit/UITraitCollection/` that shows it (iOS 26.2).
+
+- U1, U2. A collection holds only the traits it was given. The others read unspecified: scale 0, category
+  `.unspecified`, force touch `.unknown`, language nil, and `resolvesNaturalAlignmentWithBaseWritingDirection` true.
+  `userInterfaceStyle` is `.unspecified`, not the device's `.light`. A negative or fractional scale is kept
+  (`empty_collection_traits`, `empty_collection_newer_traits`, the `single_*` probes).
+- U3. An unspecified value in a later element does not override (`merge_unspecified_after_value`). An empty array
+  equals `init()`, and an array of one collection gives that collection itself (`merge_empty_and_single_element`).
+  A custom trait that two elements hold keeps the earlier value, against the documented rule
+  (`custom_trait_mutations_merge_and_equality`).
+- U4. `init(mutations:)` starts from unspecified values, inside `performAsCurrent` too
+  (`mutations_values_before_set`). `modifyingTraits(_:)` starts from the receiver
+  (`modifying_keeps_other_traits`), and a trait set back to unspecified is gone
+  (`modifying_sets_back_to_unspecified`).
+- U5. Collections of the same traits are equal with equal hashes, an unspecified value being no trait. The
+  initializers that take one trait, and `init()`, give the same object again; a merge and a mutation closure give
+  other objects (`equality_*`).
+- U6. `containsTraits(in:)` is true for nil and for every trait the argument leaves unspecified
+  (`contains_*`). It ignores custom traits (`custom_trait_mutations_merge_and_equality`).
+- U7. Outside a callback `current` is the device: light, large, compact by regular, phone, scale 3, normal contrast,
+  base level, regular weight, P3, left to right, active, force touch unavailable, headroom active, capture inactive,
+  standard range. Each read is a new, equal object (`current_outside_callbacks`). A collection made current takes
+  style, category, contrast, direction, gamut, idiom, level, scale and weight from the device where it lacks them,
+  but no size class, active appearance or force touch (`current_set_reads_back`), and is stored per thread
+  (`current_is_per_thread`).
+- U8. Inside `performAsCurrent(_:)`, `current` is the receiver filled as above, not merged over the previous
+  `current`; the previous one returns afterwards (`perform_*`).
+- U9. `hasDifferentColorAppearance(comparedTo:)` is true for nil. It is true when style, contrast, level, gamut, idiom
+  or list environment differ, unspecified counting as a value of its own, and false for size classes, category, scale,
+  direction, legibility weight and active appearance (`color_difference_*`). A custom trait counts when it affects
+  color appearance (`custom_trait_color_appearance`).
+- U10. `resolvedColor(with:)` hands the provider the collection passed, once (`resolved_color_without_style`).
+  `cgColor` and components use `current` (`dynamic_color_components_follow_current`). High contrast and the elevated
+  level change system colors (`resolved_system_colors_contrast_and_level`).
+- U11. Nil traits and traits without a category give the device's `large`, whatever `current` holds
+  (`preferred_font_without_category`, `preferred_font_unspecified_category`). With `legibilityWeight: .bold`, body and
+  title 1 are semibold and headline is heavy (`preferred_font_bold_legibility`).
+- U12. The raw values are those of `CoreGraphics/UIKitTypes.h` (`raw_values_of_*`). `init(rawValue:)` keeps any value
+  and never gives nil (`raw_value_initializer_outside_*`).
+- U13. `copy()` gives the receiver, the description names the style `UserInterfaceStyle` with `Dark`
+  (`description_and_copy`), and secure coding gives an equal collection (`secure_coding_round_trip`).
+- U14. `changedTraits(from:)` lists style, display scale, horizontal size class and category in that order, and nil
+  stands for an empty collection (`changed_traits_names_and_order`). The two trait lists are in `system_trait_lists`.
+  `imageConfiguration` carries the collection (`image_configuration_traits`).
+- U15. `name` defaults to the type's name, `identifier` to the empty string and `affectsColorAppearance` to false
+  (`custom_trait_requirement_defaults`). An unspecified custom trait reads its default value, and holding the default
+  is the same as not holding the trait (`custom_trait_mutations_merge_and_equality`).
+
+## Not probed
+
+- Merging custom traits: three elements, and values of other types. The earlier value is kept.
+- The order of traits `changedTraits(from:)` was not shown to order, among them custom ones (listed last, by name), and
+  the `name` and `identifier` of system traits beyond those recorded (taken from the trait type's name).
+- Whether the newer traits, force touch and toolbar size change color appearance. They do not here.
+- Which newer traits a collection made current takes from the device. It takes none.
+- A view's `traitCollection` in this area's terms; here it is the device's traits with the view's style.
+- A NaN display scale: kept as given, and the collection equals only itself.
+- Custom values that are not `Equatable` equal only themselves; archiving custom traits traps.
+- The description of traits other than the style.
+- System colors in high contrast or elevated level other than the recorded ones, and bold preferred fonts of other
+  styles: these trap.
 
 ## Probes
 

@@ -13,7 +13,10 @@ open class UIImage: NSObject, NSSecureCoding, NSItemProviderReading, NSItemProvi
     open class Configuration: NSObject {}
     open class SymbolConfiguration: Configuration {}
     public struct DynamicRange {
-        private init() { nashiUnimplemented("UIImage.DynamicRange.init()") }
+        // The cases await their api-docs entries (docs/known-gaps/UIKit/UITraitCollection.md).
+        internal let index: Int
+        internal static var unspecified: DynamicRange { DynamicRange(index: 0) }
+        internal static var standard: DynamicRange { DynamicRange(index: 1) }
     }
 
     @frozen public struct Orientation: RawRepresentable, Hashable, Sendable, BitwiseCopyable {
