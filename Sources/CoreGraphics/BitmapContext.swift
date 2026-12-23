@@ -95,10 +95,10 @@ public final class CGContext: Hashable {
     private var hidesSize = false
     // A layer's context draws as a bitmap context does and reports no bitmap (LayersAndConsumers U3).
     private var backsLayer = false
-    // The context of a layer made in a view's drawing has the view's scale, which its ctm leaves
-    // out, and applies the coverage of a filled rectangle twice (LayersAndConsumers U3, U8).
+    // The context of a layer made in a view's drawing has the view's scale, which its transforms
+    // leave out, and clips a fill to the fill's own bounds (LayersAndConsumers U3, U8).
     private var pixelsPerPoint: CGFloat = 1
-    private var squaresCoverage = false
+    private var isViewLayer = false
     // The view's scale, of the context that a view or its layer draws in.
     package var nashiViewScale: CGFloat?
     private var reportsNoBitmap: Bool { deferred || backsLayer }
@@ -206,7 +206,7 @@ public final class CGContext: Hashable {
         let pixelsWide = CGFloat(width) * scale, pixelsHigh = CGFloat(height) * scale
         // A layer made from a view's CGLayer, a scale below one, and sides that the scale does not take to
         // whole pixels are not observed.
-        guard !squaresCoverage, scale >= 1,
+        guard !isViewLayer, scale >= 1,
               pixelsWide == pixelsWide.rounded(), pixelsHigh == pixelsHigh.rounded(),
               storedBitsPerComponent == 8, let space = storedColorSpace else {
             nashiUnimplemented("CGLayer.init(_:size:auxiliaryInfo:)")
@@ -218,7 +218,7 @@ public final class CGContext: Hashable {
         context.backsLayer = true
         context.spaceless = spaceless
         if nashiViewScale != nil {
-            context.squaresCoverage = true
+            context.isViewLayer = true
             context.pixelsPerPoint = scale
             context.state.transform = CGAffineTransform(scaleX: scale, y: scale)
             context.patternBase = context.state.transform
@@ -246,6 +246,8 @@ public final class CGContext: Hashable {
 
     public var data: UnsafeMutableRawPointer? { backsLayer ? nil : storage }
     var deviceTransform: CGAffineTransform { state.transform }
+    // User space to the bitmap's pixels up to its flip, for what draws into a context from above.
+    package var nashiDeviceTransform: CGAffineTransform { state.transform }
     public var ctm: CGAffineTransform {
         pixelsPerPoint == 1 ? state.transform
             : state.transform.concatenating(CGAffineTransform(scaleX: 1 / pixelsPerPoint, y: 1 / pixelsPerPoint))
@@ -253,7 +255,9 @@ public final class CGContext: Hashable {
     // The device space of a bitmap has its origin at the top left (memo U11, U13
     // and U30 of UIGraphicsImageRenderer).
     public var userSpaceToDeviceSpaceTransform: CGAffineTransform {
-        deferred ? deviceTransform : deviceTransform.concatenating(CGAffineTransform(a: 1, b: 0, c: 0, d: -1, tx: 0,
+        // A view's layer reports no flip.
+        if isViewLayer { return ctm }
+        return deferred ? deviceTransform : deviceTransform.concatenating(CGAffineTransform(a: 1, b: 0, c: 0, d: -1, tx: 0,
                                                              ty: CGFloat(pixelHeight)))
     }
     private var deviceBounds: CGRect { CGRect(x: 0, y: 0, width: pixelWidth, height: pixelHeight) }
@@ -377,8 +381,7 @@ public final class CGContext: Hashable {
 
     private func drawRectangles(_ rects: [CGRect], clear: Bool) {
         beginPath()
-        draw(rectangles(rects), rule: .winding, clear: clear, pathFill: false,
-             squared: squaresCoverage && !clear)
+        draw(rectangles(rects), rule: .winding, clear: clear, pathFill: false)
     }
 
     var blendOperation: BlendOperation { BlendOperation(blendModeRawValue: state.blend.rawValue) }
@@ -476,7 +479,7 @@ public final class CGContext: Hashable {
     }
 
     func draw(_ shape: PathCore, rule: CGPathFillRule, clear: Bool, pathFill: Bool = true,
-              paint: Paint? = nil, squared: Bool = false) {
+              paint: Paint? = nil, stroked: Bool = false) {
         guard !shape.elements.isEmpty else { return }
         var paint = paint ?? state.fill
         if deferred && storedBitsPerComponent == 8 && !clear {
@@ -492,7 +495,11 @@ public final class CGContext: Hashable {
         }
         painted = true
         var coverage = rasterCoverage(shape.finiteContours, rule: rule, pathFill: pathFill)
-        if squared { coverage = coverage.map { roundedProduct($0, $0) } }
+        if isViewLayer && !clear && !stroked {
+            let bounds = PathCore.rectangle(shape.finiteContours.controlBounds)
+            let clipped = rasterCoverage(bounds, rule: .winding, pathFill: false)
+            coverage = zip(coverage, clipped).map { roundedProduct($0, $1) }
+        }
         if paint.patternSpace != nil && !clear {
             guard state.shadow == nil else { nashiUnimplemented("CGContext.setShadow(offset:blur:color:)") }
             guard storedBitsPerComponent != 32 else { nashiUnimplemented("CGContext.setFillColor(_:)") }

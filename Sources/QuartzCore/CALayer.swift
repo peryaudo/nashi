@@ -593,7 +593,7 @@ open class CALayer: NSObject, NSSecureCoding {
             }), leadingX + trailingX <= pixelWidth, leadingY + trailingY <= pixelHeight else {
                 nashiUnimplemented("CALayer.render(in:)")
             }
-            let transform = ctx.ctm
+            let transform = ctx.nashiDeviceTransform
             let deviceWidth = (transform.a * transform.a + transform.b * transform.b).squareRoot()
             let deviceHeight = (transform.c * transform.c + transform.d * transform.d).squareRoot()
             // UIImageView Q48: a tiled zero center at an outer edge leaves the
@@ -802,7 +802,7 @@ open class CALayer: NSObject, NSSecureCoding {
         let values = [center.origin.x, center.origin.y, center.size.width, center.size.height]
         guard values.allSatisfy({ $0.isFinite }), center.size.width >= 0, center.size.height >= 0,
               size.width > 0, size.height > 0 else { nashiUnimplemented("CALayer.render(in:)") }
-        let transform = ctx.ctm
+        let transform = ctx.nashiDeviceTransform
         let width = CGFloat(image.width), height = CGFloat(image.height)
         let horizontal = ContentsAxis(origin: crop.minX * width, length: crop.width * width,
             center: (center.origin.x, center.size.width), divided: center != unit, points: size.width,
@@ -886,7 +886,7 @@ open class CALayer: NSObject, NSSecureCoding {
         ctx.translateBy(x: 0, y: CGFloat(height))
         ctx.scaleBy(x: 1, y: -1)
         // Resampling a blur computed at one pixel per point is not observed.
-        let m = ctx.ctm
+        let m = ctx.nashiDeviceTransform
         guard abs(m.a) == 1 && m.b == 0 && m.c == 0 && abs(m.d) == 1
                 || m.a == 0 && abs(m.b) == 1 && abs(m.c) == 1 && m.d == 0,
               m.tx == m.tx.rounded(), m.ty == m.ty.rounded() else {

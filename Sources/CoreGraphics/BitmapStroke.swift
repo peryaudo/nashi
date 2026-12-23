@@ -143,6 +143,6 @@ extension CGContext {
                                          width: width, cap: state.lineCap, join: state.lineJoin,
                                          miterLimit: state.miterLimit, tolerance: tolerance)
         draw(outline.applying(deviceTransform), rule: .winding, clear: false, pathFill: false,
-             paint: state.stroke)
+             paint: state.stroke, stroked: true)
     }
 }

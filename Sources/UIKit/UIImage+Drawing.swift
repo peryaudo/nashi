@@ -90,7 +90,7 @@ extension UIImage {
         // U37, U39: with insets, the source is as wide and high as `size`, laid
         // on the stored axes from their origin, turned image or not.
         let region = caps == .zero ? nil : size
-        let ctm = context.ctm
+        let ctm = context.nashiDeviceTransform
         func axis(pixels: Int, extent: CGFloat?, length: CGFloat, deviceScale: CGFloat,
                   insets: (lead: CGFloat, trail: CGFloat)) -> ((CGFloat) -> LayerImageAxisSample)? {
             // A context coarser than the image takes only that many source pixels per point.

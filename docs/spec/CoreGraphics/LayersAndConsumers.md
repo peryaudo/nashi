@@ -115,11 +115,15 @@ Layers:
   pixel for each point whatever the scale, and is resampled when drawn (`ctm_scaled_source`,
   `size_source_ctm`). A layer made in a view's `draw(_:)` or in the `draw(in:)` of a view's own
   layer has the view's scale, 1.5 included, which its CTM and clip leave out
-  (`ctm_rotated_translated_source`, `size_source_ctm`). There a pixel that `fill(_:)` covers in part
-  takes the coverage twice: at the edge of a quarter, a half and three quarters 16, 63 and 143 of
-  255 and at a corner 16, on both axes, whether the layer is drawn into the view or into a bitmap
-  context; a translucent fill likewise. The edges of an ellipse and of a stroke are those of a direct
-  draw (`ctm_rotated_translated_source`).
+  (`ctm_rotated_translated_source`, `size_source_ctm`). There a fill covers a pixel by its
+  own coverage times that of the fill's bounding box in pixels, several rectangles filled at once
+  counting as one fill: at the edge of one upright rectangle that is the coverage squared, 16, 63
+  and 143 of 255 for a quarter, a half and three quarters, while an edge inside the box, as between
+  two rectangles or along a rotated or sheared one, keeps its own. A rectangle filled as a path and a
+  translucent fill do the same; the edges of an ellipse whose box is whole pixels, and of a stroke,
+  are those of a direct draw. `userSpaceToDeviceSpaceTransform` of a view's layer is its `ctm`,
+  without flip or scale; that of the other layers flips over the height
+  (`ctm_rotated_translated_source`, `size_source_ctm`).
 - U5. It starts with default fill color, alpha, blend mode, line width, shadow and clip
   (`state_fill_inheritance`, `state_clip_shadow_stroke`).
 - U6. A new layer is transparent, for an RGB and for a gray source (`new_layer_contents`).
@@ -178,33 +182,11 @@ Values and identity:
 - A layer made from a context of more than 8 bits per component traps.
 - A layer made from the context of a view's `CGLayer`, in a view at a scale below one, or with a side that the view's
   scale does not take to whole pixels traps: its pixels and CTM in each would settle it.
-- In a view's layer, a rectangle filled through a path, several or rotated rectangles, and the edges
-  of an image or a gradient: the target takes the coverage twice for `fill(_:)` alone. A shadow
-  traps.
+- In a view's layer, the box of a curve whose control points reach past it, of a fill in a pattern,
+  and the edges of an image or a gradient: the target takes the box of a fill's control points, and
+  draws images and gradients as elsewhere. A shadow traps.
 - A file URL that names a FIFO or a socket gives nil on the target.
 - What a finalize that fails leaves in a consumer: the target writes nothing.
-
-## Asked after the fourth answers
-
-Probe names are under `CoreGraphics/LayersAndConsumers`; no answer is recorded here yet.
-
-- A view's layer at scale 1: a corner, an ellipse, a stroke along half pixels and a translucent
-  fill, through the layer and directly (`ctm_rotated_translated_source`). The ellipse's values are
-  the curve rasterizer's: the probe now records only whether the layer's equal a direct fill's, and
-  the values of the direct fill are `CoreGraphics/EdgeCoverage/small_filled_ellipse_block`.
-- Layers of the contexts of a `CALayer`'s `draw(in:)`, of a view's backing layer (a `layerClass`
-  that overrides `draw(in:)`) at scales 1 and 2, and of a view's `draw(_:)` at scale 1.5
-  (`size_source_ctm`).
-
-## Asked after the sixth answers
-
-Probe names are under `CoreGraphics/LayersAndConsumers`; no answer is recorded here yet.
-
-- A view's layer at scales 1 and 2: `fill(_:)` of several rectangles, apart and meeting inside a
-  pixel, a rectangle under a rotated, a quarter-turned and a sheared CTM, and a rectangle filled as a
-  path, each beside a direct fill; and `userSpaceToDeviceSpaceTransform` beside `ctm`, fresh and
-  after a translation and a scale (`ctm_rotated_translated_source`).
-- `userSpaceToDeviceSpaceTransform` of the layers of the other sources (`size_source_ctm`).
 
 ## Ended the process
 
