@@ -189,7 +189,7 @@ Justification: where the room goes (s is the font size; U+0020 and U+00A0 are sp
   the size at 16, 20 and 40 points. A factor of 0.25, 0.5 or 0.99 gives nil when squeezing
   (`justify_squeeze`, `justify_far_widths`, `justify_space_kinds`).
   - Squeezing knows these characters (`justify_japanese`, `justify_japanese_punctuation`,
-    `justify_kerned_and_joined`). Letters: A to Z, a to z, the full stop, U+02E5, U+02E9, the quotes and dashes
+    `justify_kerned_and_joined`, `justify_squeeze`). Letters: every printable ASCII character, U+02E5, U+02E9, the quotes and dashes
     U+2010, U+2013 to U+2016, U+2018, U+2019, U+201C, U+201D, U+2025, U+2026, U+2212, the kana with U+309D,
     U+309E, U+30FD and U+30FE, and the fullwidth Latin letters. Ideographs, U+3005 among them. Punctuation
     marks: U+3001, U+3002, U+300C to U+3011, U+301C, U+30A0, U+30FB, U+30FC, U+FF01, U+FF08, U+FF09, U+FF0C,
@@ -254,14 +254,6 @@ Public probes of `conformance/probes/CoreText/Truncation/`, by point.
 | J7, J8, J9 | justify_squeeze, justify_kerned_and_joined, justify_result_queries |
 | R1 | type_raw_values |
 
-## Added after the answers above, not yet answered
-
-These inputs were added to the probes named; the oracle has not answered them.
-
-| Inputs | Probes |
-|---|---|
-| Squeezing text with the ASCII digits and every ASCII punctuation mark and symbol but the full stop, spaced and unspaced | justify_squeeze |
-
 ## Not probed
 
 Trapping unless said otherwise:
@@ -277,8 +269,7 @@ Trapping unless said otherwise:
   the end other than spaces and then line breaks; spaces of different gap sizes (the inputs of
   `source_justified` with spaces in a 32-point token ask 115 points of a 110-point line, which stays whole, so
   they make no such line).
-- Squeezing a line with any character J7 does not name (among them ASCII digits and punctuation other than the
-  full stop, accented letters, other scripts, half-width kana and other symbols and dashes); a gap between a
+- Squeezing a line with any character J7 does not name (among them accented letters, other scripts, half-width kana and other symbols and dashes); a gap between a
   fullwidth letter and a half-width Latin letter or a punctuation mark, or between a fullwidth digit and a
   kana, a half-width letter or a punctuation mark.
 - Tabs with the system font: not probed here, since the area measures with the test fonts only and the target

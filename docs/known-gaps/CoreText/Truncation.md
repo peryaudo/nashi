@@ -10,5 +10,5 @@ text.
 - Truncation by a paragraph style's line break mode in frames, and `CTTypesetter`.
 - The functions trap for the inputs under "Not probed" in [the memo](../../spec/CoreText/Truncation.md): among
   them spaces of two gap sizes in a justified line, tabs with the system font and squeezing lines with
-  characters no record names (ASCII digits and commas among them).
+  characters no record names (accented letters among them).
 - No public probe of the area is left failing.
