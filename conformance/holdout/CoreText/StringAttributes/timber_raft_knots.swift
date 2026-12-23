@@ -1,0 +1,94 @@
+// SPDX-License-Identifier: Apache-2.0
+import CoreText
+import CoreGraphics
+import Foundation
+import ProbeKit
+
+func probe_CoreText_StringAttributes_timber_raft_knots(_ r: Recorder) {
+    func fontURL(_ filename: String) -> URL {
+        if let bundled = Bundle.main.url(forResource: filename, withExtension: "ttf") {
+            return bundled
+        }
+        #if !canImport(Darwin)
+        // The target's host runs beneath the checkout and builds staged copies of the sources.
+        var directory = URL(fileURLWithPath: FileManager.default.currentDirectoryPath, isDirectory: true)
+        for _ in 0..<32 {
+            let candidate = directory.appendingPathComponent("conformance/fonts/" + filename + ".ttf")
+            if FileManager.default.fileExists(atPath: candidate.path) { return candidate }
+            let parent = directory.deletingLastPathComponent()
+            if parent.path == directory.path { break }
+            directory = parent
+        }
+        #endif
+        var source = URL(fileURLWithPath: #filePath)
+        for _ in 0..<4 { source.deleteLastPathComponent() }
+        let fromSource = source.appendingPathComponent("fonts/" + filename + ".ttf")
+        if FileManager.default.fileExists(atPath: fromSource.path) { return fromSource }
+        return URL(fileURLWithPath: "conformance/fonts/" + filename + ".ttf")
+    }
+    let regular = "LiberationSans", bold = "LiberationSans-Bold", gothic = "BIZUDGothic-Regular"
+    var registered: [URL] = []
+    for file in ["LiberationSans-Regular", "LiberationSans-Bold", "BIZUDGothic-Regular"] {
+        let url = fontURL(file)
+        if CTFontManagerRegisterFontsForURL(url as CFURL, .process, nil) {
+            registered.append(url)
+        }
+    }
+    defer {
+        for url in registered {
+            _ = CTFontManagerUnregisterFontsForURL(url as CFURL, .process, nil)
+        }
+    }
+    for name in [regular, bold, gothic] {
+        let made = CTFontCreateWithName(name as CFString, 12, nil)
+        if CTFontCopyPostScriptName(made) as String != name {
+            r.record("testFontAvailable", false)
+            return
+        }
+    }
+    func font(_ name: String, _ size: CGFloat) -> CTFont { CTFontCreateWithName(name as CFString, size, nil) }
+    typealias A = [NSAttributedString.Key: Any]
+    func key(_ name: CFString) -> NSAttributedString.Key { NSAttributedString.Key(name as String) }
+    func text(_ string: String, _ face: CTFont?, _ extra: A = [:]) -> NSMutableAttributedString {
+        var attributes = extra
+        if let face { attributes[NSAttributedString.Key(kCTFontAttributeName as String)] = face }
+        return NSMutableAttributedString(string: string, attributes: attributes)
+    }
+    func line(_ string: NSAttributedString) -> CTLine {
+        CTLineCreateWithAttributedString(string as CFAttributedString)
+    }
+    let blue = CGColor(red: 0.2, green: 0.3, blue: 0.9, alpha: 1)
+    // A 256 by 256 white bitmap; points are in its own coordinates, y upward from the bottom.
+    func canvas() -> CGContext {
+        let context = CGContext(data: nil, width: 256, height: 256, bitsPerComponent: 8, bytesPerRow: 0,
+                                space: CGColorSpaceCreateDeviceRGB(),
+                                bitmapInfo: CGImageAlphaInfo.premultipliedLast.rawValue)!
+        context.saveGState()
+        context.setFillColor(red: 1, green: 1, blue: 1, alpha: 1)
+        context.fill(CGRect(x: 0, y: 0, width: 256, height: 256))
+        context.restoreGState()
+        return context
+    }
+    func draw(_ string: NSAttributedString, _ context: CGContext, _ x: CGFloat = 20, _ y: CGFloat = 80) {
+        context.textPosition = CGPoint(x: x, y: y)
+        CTLineDraw(line(string), context)
+    }
+    func pixel(_ context: CGContext, _ x: Int, _ y: Int) -> [Double] {
+        let bytes = context.data!.assumingMemoryBound(to: UInt8.self)
+        let offset = (255 - y) * context.bytesPerRow + x * 4
+        return (0..<4).map { Double(bytes[offset + $0]) / 255 }
+    }
+    func sample(_ name: String, _ context: CGContext, _ points: [(Int, Int)]) {
+        r.record(name, points.map { pixel(context, $0.0, $0.1) }, as: .sample)
+    }
+    let cases: [(String, A)] = [("plain", [:]), ("fromContext", [key(kCTForegroundColorFromContextAttributeName): true]), ("foreground", [key(kCTForegroundColorAttributeName): blue])]
+    for (name, extra) in cases {
+        var attributes = extra
+        attributes[key(kCTStrokeWidthAttributeName)] = -6.0
+        let context = canvas()
+        context.setStrokeColor(red: 0.5, green: 0.5, blue: 0.1, alpha: 1)
+        context.setFillColor(red: 0.1, green: 0.5, blue: 0.5, alpha: 1)
+        draw(text("I", font(bold, 160), attributes), context)
+        sample(name, context, [(34, 130), (46, 130)])
+    }
+}
