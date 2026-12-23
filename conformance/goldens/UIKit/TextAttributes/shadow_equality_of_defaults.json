@@ -1,0 +1,28 @@
+{
+  "probe": "UIKit/TextAttributes/shadow_equality_of_defaults",
+  "records": [
+    {
+      "key": "identical",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "equal",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "hashEqual",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "setCount",
+      "kind": "value",
+      "value": 1
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "cb78a054c5fe1e6c810186cde7a7af8ed275127724d001b6d0af00730b123ee3"
+}

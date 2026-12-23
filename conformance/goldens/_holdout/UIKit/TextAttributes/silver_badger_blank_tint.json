@@ -1,0 +1,18 @@
+{
+  "probe": "UIKit/TextAttributes/silver_badger_blank_tint",
+  "records": [
+    {
+      "key": "isNil",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "equalsFresh",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1d6b1998ef28e003de7dc6cd5a979d88d8d34a648e129cdc89bd43e315a1b435"
+}

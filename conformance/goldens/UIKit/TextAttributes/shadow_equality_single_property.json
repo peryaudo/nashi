@@ -1,0 +1,48 @@
+{
+  "probe": "UIKit/TextAttributes/shadow_equality_single_property",
+  "records": [
+    {
+      "key": "offset",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "offset.hashEqual",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "blur",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "blur.hashEqual",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "color",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "color.hashEqual",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "nilColor",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "nilColor.hashEqual",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "4bb23ec1576ee50a2bd7ae5491c61c0e32c6e9fa18fc7a22406ca1def3f93a4d"
+}

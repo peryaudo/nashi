@@ -1,0 +1,38 @@
+{
+  "probe": "UIKit/TextAttributes/attachment_string_mutable",
+  "records": [
+    {
+      "key": "length",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "units",
+      "kind": "value",
+      "value": [65532]
+    },
+    {
+      "key": "keys",
+      "kind": "value",
+      "value": ["NSAttachment"]
+    },
+    {
+      "key": "same",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "appended",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "onLetter",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c80924b6cf097834579ce98202b5047302cd255ddb1970d791bafabc96227a73"
+}

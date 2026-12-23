@@ -1,0 +1,48 @@
+{
+  "probe": "UIKit/TextAttributes/attachment_nil_data_values",
+  "records": [
+    {
+      "key": "image",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "contents",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "fileType",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "fileWrapper",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "bounds",
+      "kind": "value",
+      "value": [0.0, 0.0, 0.0, 0.0]
+    },
+    {
+      "key": "allowsView",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "usesView",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "padding",
+      "kind": "value",
+      "value": 0.0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "63904f7989b85c8df392da022ac622d189b84eaff317863fcf500f235e79c801"
+}

@@ -1,0 +1,83 @@
+{
+  "probe": "UIKit/TextAttributes/raw_values_rendering_keys",
+  "records": [
+    {
+      "key": "font",
+      "kind": "value",
+      "value": "NSFont"
+    },
+    {
+      "key": "backgroundColor",
+      "kind": "value",
+      "value": "NSBackgroundColor"
+    },
+    {
+      "key": "baselineOffset",
+      "kind": "value",
+      "value": "NSBaselineOffset"
+    },
+    {
+      "key": "foregroundColor",
+      "kind": "value",
+      "value": "NSColor"
+    },
+    {
+      "key": "kern",
+      "kind": "value",
+      "value": "NSKern"
+    },
+    {
+      "key": "ligature",
+      "kind": "value",
+      "value": "NSLigature"
+    },
+    {
+      "key": "paragraphStyle",
+      "kind": "value",
+      "value": "NSParagraphStyle"
+    },
+    {
+      "key": "strikethroughColor",
+      "kind": "value",
+      "value": "NSStrikethroughColor"
+    },
+    {
+      "key": "strikethroughStyle",
+      "kind": "value",
+      "value": "NSStrikethrough"
+    },
+    {
+      "key": "strokeColor",
+      "kind": "value",
+      "value": "NSStrokeColor"
+    },
+    {
+      "key": "strokeWidth",
+      "kind": "value",
+      "value": "NSStrokeWidth"
+    },
+    {
+      "key": "tracking",
+      "kind": "value",
+      "value": "CTTracking"
+    },
+    {
+      "key": "underlineColor",
+      "kind": "value",
+      "value": "NSUnderlineColor"
+    },
+    {
+      "key": "underlineStyle",
+      "kind": "value",
+      "value": "NSUnderline"
+    },
+    {
+      "key": "writingDirection",
+      "kind": "value",
+      "value": "NSWritingDirection"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "9d876a426de59ab6c81aba16dfb7123a3e8cdcab36114990930ccb7cb0b62631"
+}

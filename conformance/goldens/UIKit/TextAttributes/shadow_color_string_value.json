@@ -1,0 +1,23 @@
+{
+  "probe": "UIKit/TextAttributes/shadow_color_string_value",
+  "records": [
+    {
+      "key": "isNil",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "string",
+      "kind": "value",
+      "value": "teal"
+    },
+    {
+      "key": "isUIColor",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7dda422becefe2436ce829a221688203ef89e2f295319b76fd6d3d2f88e5f8c5"
+}

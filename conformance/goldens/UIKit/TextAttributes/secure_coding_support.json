@@ -1,0 +1,18 @@
+{
+  "probe": "UIKit/TextAttributes/secure_coding_support",
+  "records": [
+    {
+      "key": "shadow",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "attachment",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "18e517ed5f5a282304a16c19cd632a1d6d393b61ee4f9855d4b3ab42628bc177"
+}

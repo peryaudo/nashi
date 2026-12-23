@@ -1,0 +1,18 @@
+{
+  "probe": "UIKit/TextAttributes/crimson_heron_translated_ruling",
+  "records": [
+    {
+      "key": "dot",
+      "kind": "value",
+      "value": 257
+    },
+    {
+      "key": "dashDotDot",
+      "kind": "value",
+      "value": 1025
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "da7d723e44d0beca3825fdff5f6b035a08710c58a70437a05778986f0abc1a24"
+}

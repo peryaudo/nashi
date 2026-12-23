@@ -1,0 +1,83 @@
+{
+  "probe": "UIKit/TextAttributes/raw_values_markdown_translation_keys",
+  "records": [
+    {
+      "key": "inlinePresentationIntent",
+      "kind": "value",
+      "value": "NSInlinePresentationIntent"
+    },
+    {
+      "key": "presentationIntentAttributeName",
+      "kind": "value",
+      "value": "NSPresentationIntent"
+    },
+    {
+      "key": "markdownSourcePosition",
+      "kind": "value",
+      "value": "NSMarkdownSourcePosition"
+    },
+    {
+      "key": "alternateDescription",
+      "kind": "value",
+      "value": "NSAlternateDescription"
+    },
+    {
+      "key": "imageURL",
+      "kind": "value",
+      "value": "NSImageURL"
+    },
+    {
+      "key": "languageIdentifier",
+      "kind": "value",
+      "value": "NSLanguage"
+    },
+    {
+      "key": "morphology",
+      "kind": "value",
+      "value": "NSMorphology"
+    },
+    {
+      "key": "inflectionRule",
+      "kind": "value",
+      "value": "NSInflect"
+    },
+    {
+      "key": "inflectionAlternative",
+      "kind": "value",
+      "value": "NSInflectionAlternative"
+    },
+    {
+      "key": "agreeWithArgument",
+      "kind": "value",
+      "value": "NSInflectionAgreementArgument"
+    },
+    {
+      "key": "agreeWithConcept",
+      "kind": "value",
+      "value": "NSInflectionAgreementConcept"
+    },
+    {
+      "key": "referentConcept",
+      "kind": "value",
+      "value": "NSInflectionReferentConcept"
+    },
+    {
+      "key": "localizedNumberFormat",
+      "kind": "value",
+      "value": "NSLocalizedNumberFormat"
+    },
+    {
+      "key": "listItemDelimiter",
+      "kind": "value",
+      "value": "NSListItemDelimiter"
+    },
+    {
+      "key": "writingToolsExclusionAttributeName",
+      "kind": "value",
+      "value": "WTWritingToolsPreserved"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "0062026300208f5d4bb95097dffe138120efe03cf23c2e92ea51dc06e253782a"
+}

@@ -1,0 +1,33 @@
+{
+  "probe": "UIKit/TextAttributes/attachment_bounds_null_and_nan",
+  "records": [
+    {
+      "key": "isNull",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "nullOrigin",
+      "kind": "value",
+      "value": ["+Infinity", "+Infinity"]
+    },
+    {
+      "key": "nullSize",
+      "kind": "value",
+      "value": [0.0, 0.0]
+    },
+    {
+      "key": "origin",
+      "kind": "value",
+      "value": ["NaN", 1.0]
+    },
+    {
+      "key": "size",
+      "kind": "value",
+      "value": ["+Infinity", 2.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a4ad2b5d9310fa187383d100903099cc4c5a59495ba50b2fb81450254a58f8cb"
+}

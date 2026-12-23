@@ -1,0 +1,28 @@
+{
+  "probe": "UIKit/TextAttributes/golden_marsh_glued_glyph",
+  "records": [
+    {
+      "key": "units",
+      "kind": "value",
+      "value": [110, 65532, 111]
+    },
+    {
+      "key": "keys",
+      "kind": "value",
+      "value": ["NSAttachment", "NSUnderline", "UITextItemTagAttribute"]
+    },
+    {
+      "key": "same",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "tag",
+      "kind": "value",
+      "value": "marker"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1175d3f1de9218d78c0d895f967533d6e4a45a8dc393963b4a261ccd4c3b5b41"
+}

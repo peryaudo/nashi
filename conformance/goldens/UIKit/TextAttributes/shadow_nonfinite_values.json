@@ -1,0 +1,28 @@
+{
+  "probe": "UIKit/TextAttributes/shadow_nonfinite_values",
+  "records": [
+    {
+      "key": "offset",
+      "kind": "value",
+      "value": ["NaN", "+Infinity"]
+    },
+    {
+      "key": "nanBlur",
+      "kind": "value",
+      "value": "NaN"
+    },
+    {
+      "key": "infiniteBlur",
+      "kind": "value",
+      "value": "+Infinity"
+    },
+    {
+      "key": "negativeInfiniteBlur",
+      "kind": "value",
+      "value": "-Infinity"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8aefe716f0a1e3a8be7e3b7c9506b813cc395c099dc599b72b6af58adfff2c32"
+}

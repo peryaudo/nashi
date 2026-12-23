@@ -1,0 +1,28 @@
+{
+  "probe": "UIKit/TextAttributes/attachment_string_contents",
+  "records": [
+    {
+      "key": "length",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "units",
+      "kind": "value",
+      "value": [65532]
+    },
+    {
+      "key": "keys",
+      "kind": "value",
+      "value": ["NSAttachment"]
+    },
+    {
+      "key": "same",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "3a7d7f1eea20670138a5eaceeadb739bac7549fc836b7b50e1c46e81f0fe41a4"
+}

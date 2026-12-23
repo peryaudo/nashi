@@ -1,0 +1,23 @@
+{
+  "probe": "UIKit/TextAttributes/adjacent_equal_shadow_ranges",
+  "records": [
+    {
+      "key": "effective",
+      "kind": "value",
+      "value": [0, 6]
+    },
+    {
+      "key": "longest",
+      "kind": "value",
+      "value": [0, 6]
+    },
+    {
+      "key": "firstAtEnd",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d911fcc38f75ccbc0ca45e25d834997e3c3e57c61a6dd15a906557144f709f17"
+}

@@ -1,0 +1,23 @@
+{
+  "probe": "UIKit/TextAttributes/ember_raven_crooked_frames",
+  "records": [
+    {
+      "key": "origin",
+      "kind": "value",
+      "value": [8.0, -2.0]
+    },
+    {
+      "key": "width",
+      "kind": "value",
+      "value": -1.0
+    },
+    {
+      "key": "height",
+      "kind": "value",
+      "value": 40.0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "466a4589825e29a91fba3b6640bfe48f15d7d1c25ec7e7acb26165aa00ca0e66"
+}

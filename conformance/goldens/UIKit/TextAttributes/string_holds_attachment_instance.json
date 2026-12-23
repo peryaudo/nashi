@@ -1,0 +1,28 @@
+{
+  "probe": "UIKit/TextAttributes/string_holds_attachment_instance",
+  "records": [
+    {
+      "key": "original",
+      "kind": "value",
+      "value": [1.0, 2.0, 3.0, 4.0]
+    },
+    {
+      "key": "original.same",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "copy",
+      "kind": "value",
+      "value": [1.0, 2.0, 3.0, 4.0]
+    },
+    {
+      "key": "copy.same",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "344f50b7fe4aef3f7a3375313ec24a619ee193eca7bcc2e354bf03ecc837740c"
+}

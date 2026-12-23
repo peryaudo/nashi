@@ -1,0 +1,28 @@
+{
+  "probe": "UIKit/TextAttributes/shadow_copy_of_subclass",
+  "records": [
+    {
+      "key": "same",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "isSubclass",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "blur",
+      "kind": "value",
+      "value": 5.0
+    },
+    {
+      "key": "tag",
+      "kind": "value",
+      "value": 0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "4dbcf3e61d4ab04ecbd81ec90dd32e78d93293747d7b34fdaa5241cc32d20caa"
+}

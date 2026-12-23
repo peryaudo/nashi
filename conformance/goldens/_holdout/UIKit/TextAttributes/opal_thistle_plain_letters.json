@@ -1,0 +1,18 @@
+{
+  "probe": "UIKit/TextAttributes/opal_thistle_plain_letters",
+  "records": [
+    {
+      "key": "string",
+      "kind": "value",
+      "value": "heLLlo"
+    },
+    {
+      "key": "indexes",
+      "kind": "value",
+      "value": [2, 3]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d14237363a29b99a00e5413fd53906d541f515dd46d40107429d6f1f6ba6a104"
+}

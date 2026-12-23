@@ -1,0 +1,28 @@
+{
+  "probe": "UIKit/TextAttributes/cobalt_sparrow_loaded_parcel",
+  "records": [
+    {
+      "key": "image",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "contents",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "fileType",
+      "kind": "value",
+      "value": "public.png"
+    },
+    {
+      "key": "bounds",
+      "kind": "value",
+      "value": [0.0, 0.0, 0.0, 0.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "5978419accde649fba4df045e45990ff62e99d041c4584a2f08040e4781bb9df"
+}

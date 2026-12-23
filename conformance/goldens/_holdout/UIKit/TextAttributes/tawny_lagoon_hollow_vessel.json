@@ -1,0 +1,38 @@
+{
+  "probe": "UIKit/TextAttributes/tawny_lagoon_hollow_vessel",
+  "records": [
+    {
+      "key": "image",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "contents",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "fileType",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "bounds",
+      "kind": "value",
+      "value": [0.0, 0.0, 0.0, 0.0]
+    },
+    {
+      "key": "allowsView",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "padding",
+      "kind": "value",
+      "value": 0.0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d04603691a2b6971e7caa8941745f4bb73ad85619a5daa21e48b1226736928f3"
+}

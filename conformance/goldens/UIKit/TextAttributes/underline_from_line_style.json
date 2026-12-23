@@ -1,0 +1,38 @@
+{
+  "probe": "UIKit/TextAttributes/underline_from_line_style",
+  "records": [
+    {
+      "key": "plain",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "dot",
+      "kind": "value",
+      "value": 257
+    },
+    {
+      "key": "dash",
+      "kind": "value",
+      "value": 513
+    },
+    {
+      "key": "dashDot",
+      "kind": "value",
+      "value": 769
+    },
+    {
+      "key": "dashDotDot",
+      "kind": "value",
+      "value": 1025
+    },
+    {
+      "key": "colored",
+      "kind": "value",
+      "value": 257
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "501393810fd210ee5d84cc512cd07b95b71f42245f5591e82368458b2cfb3147"
+}

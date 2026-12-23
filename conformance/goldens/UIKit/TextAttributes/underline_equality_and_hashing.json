@@ -1,0 +1,28 @@
+{
+  "probe": "UIKit/TextAttributes/underline_equality_and_hashing",
+  "records": [
+    {
+      "key": "equal",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "rebuilt",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "setCount",
+      "kind": "value",
+      "value": 4
+    },
+    {
+      "key": "order",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "6eecdcd522f22dcd5e038283b8495725cdf148ff0ab596cacac3becba2ab98d4"
+}

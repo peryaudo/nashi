@@ -1,0 +1,18 @@
+{
+  "probe": "UIKit/TextAttributes/string_equality_with_equal_shadows",
+  "records": [
+    {
+      "key": "equal",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "different",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a857a9f9e210e086ac5170d05a03243bb6c4d9482cb182333d85a3566dfe8b38"
+}

@@ -1,0 +1,33 @@
+{
+  "probe": "UIKit/TextAttributes/maple_ferry_twin_shades",
+  "records": [
+    {
+      "key": "same",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "sameHash",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "height",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "blur",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "color",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "fdeba3694e3fa3c2a268c22691070a8173558cd6bcd70a8e4c17ab7ca0f98019"
+}

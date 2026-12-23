@@ -1,0 +1,18 @@
+{
+  "probe": "UIKit/TextAttributes/string_holds_shadow_instance",
+  "records": [
+    {
+      "key": "added",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "made",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "5ef165698747d141d35f283e3a10018d174649449d99256198619227a7c8ff2c"
+}

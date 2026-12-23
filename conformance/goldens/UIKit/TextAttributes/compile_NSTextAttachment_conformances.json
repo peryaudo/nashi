@@ -1,0 +1,13 @@
+{
+  "probe": "UIKit/TextAttributes/compile_NSTextAttachment_conformances",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "4f61665b2e3ed5f856064b02d9c597d2ec49410e68ea9623a5aa656d601c67cc"
+}

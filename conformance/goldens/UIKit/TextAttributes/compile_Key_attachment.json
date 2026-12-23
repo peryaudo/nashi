@@ -1,0 +1,13 @@
+{
+  "probe": "UIKit/TextAttributes/compile_Key_attachment",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "09d1d89e39ee6ebdd13760c0b1d41c80a8654acec15ac6b88ccbe33dff018106"
+}

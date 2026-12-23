@@ -1,0 +1,38 @@
+{
+  "probe": "UIKit/TextAttributes/attachment_string_with_attributes",
+  "records": [
+    {
+      "key": "length",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "units",
+      "kind": "value",
+      "value": [65532]
+    },
+    {
+      "key": "keys",
+      "kind": "value",
+      "value": ["NSAttachment", "NSBaselineOffset", "NSKern"]
+    },
+    {
+      "key": "same",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "kern",
+      "kind": "value",
+      "value": 2.5
+    },
+    {
+      "key": "baseline",
+      "kind": "value",
+      "value": -1.0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "36c50c8e024f32f95c6491cb1fe69f03273f5c3aea4297910cf12a4a7e0a840d"
+}

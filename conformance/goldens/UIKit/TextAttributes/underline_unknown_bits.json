@@ -1,0 +1,68 @@
+{
+  "probe": "UIKit/TextAttributes/underline_unknown_bits",
+  "records": [
+    {
+      "key": "raw 16",
+      "kind": "value",
+      "value": 16
+    },
+    {
+      "key": "single 16",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "byWord 16",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "raw 65536",
+      "kind": "value",
+      "value": 65536
+    },
+    {
+      "key": "single 65536",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "byWord 65536",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "raw 1099511627776",
+      "kind": "value",
+      "value": 1099511627776
+    },
+    {
+      "key": "single 1099511627776",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "byWord 1099511627776",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "raw -1",
+      "kind": "value",
+      "value": -1
+    },
+    {
+      "key": "single -1",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "byWord -1",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1a2cbbd76986a0bf0a81fd4ee8e2fefa8326bce9f4b5a015715455e9560e31d9"
+}

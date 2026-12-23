@@ -1,0 +1,23 @@
+{
+  "probe": "UIKit/TextAttributes/raw_values_deprecated_keys",
+  "records": [
+    {
+      "key": "expansion",
+      "kind": "value",
+      "value": "NSExpansion"
+    },
+    {
+      "key": "obliqueness",
+      "kind": "value",
+      "value": "NSObliqueness"
+    },
+    {
+      "key": "verticalGlyphForm",
+      "kind": "value",
+      "value": "CTVerticalForms"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2fc34103052ba907db79f6a2ff2f08e722e3d3baf70f59f6c4a3bf9b09aa54ac"
+}

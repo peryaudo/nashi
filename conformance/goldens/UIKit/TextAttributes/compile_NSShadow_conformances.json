@@ -1,0 +1,13 @@
+{
+  "probe": "UIKit/TextAttributes/compile_NSShadow_conformances",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ebe0d168104c35fea9a41f1e5b03512c4674e1042b5a3f82c8e021c7ef7e8657"
+}

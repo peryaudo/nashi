@@ -1,0 +1,23 @@
+{
+  "probe": "UIKit/TextAttributes/attachment_bounds_negative_values",
+  "records": [
+    {
+      "key": "origin",
+      "kind": "value",
+      "value": [-3.0, -4.5]
+    },
+    {
+      "key": "width",
+      "kind": "value",
+      "value": -10.0
+    },
+    {
+      "key": "height",
+      "kind": "value",
+      "value": -20.0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "bbc8a4dc85aaf9dbec0060a6fb810f2d634446efcf883b86f0072bd0b9717dc1"
+}

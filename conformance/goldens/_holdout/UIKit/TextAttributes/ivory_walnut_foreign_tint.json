@@ -1,0 +1,23 @@
+{
+  "probe": "UIKit/TextAttributes/ivory_walnut_foreign_tint",
+  "records": [
+    {
+      "key": "isNil",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "number",
+      "kind": "value",
+      "value": 42
+    },
+    {
+      "key": "isUIColor",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f873e6fb5d30ccfcea0dbc5c0e579b79d79ba17722bed217fd8c9886d7ba5475"
+}

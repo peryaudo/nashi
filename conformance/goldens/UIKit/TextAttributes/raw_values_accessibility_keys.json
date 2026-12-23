@@ -1,0 +1,58 @@
+{
+  "probe": "UIKit/TextAttributes/raw_values_accessibility_keys",
+  "records": [
+    {
+      "key": "accessibilitySpeechAnnouncementPriority",
+      "kind": "value",
+      "value": "UIAccessibilitySpeechAttributeAnnouncementPriority"
+    },
+    {
+      "key": "accessibilitySpeechIPANotation",
+      "kind": "value",
+      "value": "UIAccessibilitySpeechAttributeIPANotation"
+    },
+    {
+      "key": "accessibilitySpeechLanguage",
+      "kind": "value",
+      "value": "UIAccessibilitySpeechAttributeLanguage"
+    },
+    {
+      "key": "accessibilitySpeechPitch",
+      "kind": "value",
+      "value": "UIAccessibilitySpeechAttributePitch"
+    },
+    {
+      "key": "accessibilitySpeechPunctuation",
+      "kind": "value",
+      "value": "UIAccessibilitySpeechAttributePunctuation"
+    },
+    {
+      "key": "accessibilitySpeechQueueAnnouncement",
+      "kind": "value",
+      "value": "UIAccessibilitySpeechAttributeQueueAnnouncement"
+    },
+    {
+      "key": "accessibilitySpeechSpellOut",
+      "kind": "value",
+      "value": "UIAccessibilitySpeechAttributeSpellOut"
+    },
+    {
+      "key": "accessibilityTextCustom",
+      "kind": "value",
+      "value": "UIAccessibilityTextAttributeCustom"
+    },
+    {
+      "key": "accessibilityTextHeadingLevel",
+      "kind": "value",
+      "value": "UIAccessibilityTextAttributeHeadingLevel"
+    },
+    {
+      "key": "UIAccessibilityTextAttributeContext",
+      "kind": "value",
+      "value": "UIAccessibilityTextAttributeContext"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "22a6b7e86cb8677b924558ceac8b858f2cb296257df5e1cd98f9cc2fe97c0c49"
+}

@@ -1,0 +1,53 @@
+{
+  "probe": "UIKit/TextAttributes/attachment_equality_and_hashing",
+  "records": [
+    {
+      "key": "empty",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "empty.hashEqual",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "empty.itself",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "image",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "image.hashEqual",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "image.itself",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "data",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "data.hashEqual",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "data.itself",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7cd5081a44e1c7fba4be6ae0b4321061dce99331ac6c71f2bb8e010a2d842776"
+}

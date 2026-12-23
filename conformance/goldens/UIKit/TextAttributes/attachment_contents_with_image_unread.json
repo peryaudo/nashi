@@ -1,0 +1,58 @@
+{
+  "probe": "UIKit/TextAttributes/attachment_contents_with_image_unread",
+  "records": [
+    {
+      "key": "loaded.image",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "loaded.contents",
+      "kind": "value",
+      "value": 74
+    },
+    {
+      "key": "loaded.sameBytes",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "loaded.fileType",
+      "kind": "value",
+      "value": "public.png"
+    },
+    {
+      "key": "loaded.hasWrapper",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "unread.image",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "unread.contents",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "unread.sameBytes",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "unread.fileType",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "unread.hasWrapper",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8ec40e99b1eeb38223d9840e7f1f75b4e96e87487a595199445fb6b32676b6e0"
+}

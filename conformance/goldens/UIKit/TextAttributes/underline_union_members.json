@@ -1,0 +1,48 @@
+{
+  "probe": "UIKit/TextAttributes/underline_union_members",
+  "records": [
+    {
+      "key": "raw",
+      "kind": "value",
+      "value": 33025
+    },
+    {
+      "key": "single",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "thick",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "double",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "dot",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "dash",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "dashDot",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "byWord",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "16cbc4db60075516713daca851a7cb3abee57b8674a092a6464c86f994542428"
+}

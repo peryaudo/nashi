@@ -1,0 +1,63 @@
+{
+  "probe": "UIKit/TextAttributes/attachment_setting_image",
+  "records": [
+    {
+      "key": "sameImage",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "replaced.image",
+      "kind": "value",
+      "value": [3.0, 2.0]
+    },
+    {
+      "key": "replaced.contents",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "replaced.sameBytes",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "replaced.fileType",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "replaced.hasWrapper",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "cleared.image",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "cleared.contents",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "cleared.sameBytes",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "cleared.fileType",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "cleared.hasWrapper",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "6fb7a9a218e7d2aaf6a6bbef9fece3497e96d2f6ac2a3b7f1f4fe634a9259744"
+}

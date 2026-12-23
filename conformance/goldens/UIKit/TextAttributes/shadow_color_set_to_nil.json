@@ -1,0 +1,18 @@
+{
+  "probe": "UIKit/TextAttributes/shadow_color_set_to_nil",
+  "records": [
+    {
+      "key": "cleared.isNil",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "clearedAgain.isNil",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b75a9688571eeaba6794085e3d0b37cea70bc266df468476d65339f126a849d4"
+}

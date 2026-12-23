@@ -1,0 +1,13 @@
+{
+  "probe": "UIKit/TextAttributes/compile_Key_translation",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c425705495120d3f5609b91df89970095b11f313650a6a14be1110aa8b69c8e6"
+}

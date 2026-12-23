@@ -1,0 +1,43 @@
+{
+  "probe": "UIKit/TextAttributes/shadow_default_values",
+  "records": [
+    {
+      "key": "offset",
+      "kind": "value",
+      "value": [0.0, 0.0]
+    },
+    {
+      "key": "blur",
+      "kind": "value",
+      "value": 0.0
+    },
+    {
+      "key": "color.isNil",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "color.isUIColor",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "color.model",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "color.space",
+      "kind": "value",
+      "value": "kCGColorSpaceExtendedSRGB"
+    },
+    {
+      "key": "color.components",
+      "kind": "color",
+      "value": [0.0, 0.0, 0.0, 0.333333]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d77c4a98183bf0c4f2c1849e21e0df0a17756f1b11f2096e8f813adb3db90ec2"
+}

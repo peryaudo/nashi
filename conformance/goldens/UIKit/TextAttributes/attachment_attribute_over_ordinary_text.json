@@ -1,0 +1,28 @@
+{
+  "probe": "UIKit/TextAttributes/attachment_attribute_over_ordinary_text",
+  "records": [
+    {
+      "key": "kept",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "range",
+      "kind": "value",
+      "value": [0, 3]
+    },
+    {
+      "key": "string",
+      "kind": "value",
+      "value": "abc"
+    },
+    {
+      "key": "madeKept",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c16c88b55448b38e59a7538e7f747851a48098942dba95bfc7209410f7d703e7"
+}

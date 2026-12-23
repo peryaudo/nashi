@@ -1,0 +1,18 @@
+{
+  "probe": "UIKit/TextAttributes/mossy_kettle_neighbor_shades",
+  "records": [
+    {
+      "key": "longest",
+      "kind": "value",
+      "value": [1, 6]
+    },
+    {
+      "key": "twinsEqual",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7ffadaf38fd255f0833c3a5576124c7bcc0261dfe37ac35e2ee74a491ca26d52"
+}

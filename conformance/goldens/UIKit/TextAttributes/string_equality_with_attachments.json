@@ -1,0 +1,18 @@
+{
+  "probe": "UIKit/TextAttributes/string_equality_with_attachments",
+  "records": [
+    {
+      "key": "shared",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "distinct",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "25f589a373455b1b646adad3567e123b940868acf2d23439e037ceed39c67ded"
+}

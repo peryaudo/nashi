@@ -1,0 +1,13 @@
+{
+  "probe": "UIKit/TextAttributes/compile_NSUnderlineStyle",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "aa22668be2156850bc7c22bbf6e988e70527a5f1577d097aee420796a45d315d"
+}

@@ -1,0 +1,38 @@
+{
+  "probe": "UIKit/TextAttributes/amber_harbor_stacked_lines",
+  "records": [
+    {
+      "key": "raw",
+      "kind": "value",
+      "value": 1033
+    },
+    {
+      "key": "single",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "thick",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "dash",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "trimmed",
+      "kind": "value",
+      "value": 1033
+    },
+    {
+      "key": "toggled",
+      "kind": "value",
+      "value": 33803
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "bc138b313c7555f0088d892bdd0965346452736ba3e9a63ea846798f8cb26d20"
+}

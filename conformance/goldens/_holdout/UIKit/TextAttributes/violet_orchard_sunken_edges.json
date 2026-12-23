@@ -1,0 +1,18 @@
+{
+  "probe": "UIKit/TextAttributes/violet_orchard_sunken_edges",
+  "records": [
+    {
+      "key": "offset",
+      "kind": "value",
+      "value": ["-Infinity", "NaN"]
+    },
+    {
+      "key": "blur",
+      "kind": "value",
+      "value": -0.25
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d326c730631fa45b626480d02e0dcf73bebf87857c3ce54b08f88e987b5b9d8c"
+}

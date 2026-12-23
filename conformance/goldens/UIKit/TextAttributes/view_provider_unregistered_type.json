@@ -1,0 +1,18 @@
+{
+  "probe": "UIKit/TextAttributes/view_provider_unregistered_type",
+  "records": [
+    {
+      "key": "isNil",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "emptyIsNil",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2ac4f6b30cf51a4fff45a31878055b93691a84b9175cca7d30d8221e046540c3"
+}

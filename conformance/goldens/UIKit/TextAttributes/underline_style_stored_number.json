@@ -1,0 +1,23 @@
+{
+  "probe": "UIKit/TextAttributes/underline_style_stored_number",
+  "records": [
+    {
+      "key": "int",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "number",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "style",
+      "kind": "value",
+      "value": null
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8d6833eaf6e2b95a2ea3188a6d29d5bdf172000fdb0692008ac5f8c9d2f5feba"
+}

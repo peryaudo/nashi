@@ -1,0 +1,38 @@
+{
+  "probe": "UIKit/TextAttributes/attachment_setting_same_contents",
+  "records": [
+    {
+      "key": "sameImage",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "same.image",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "same.contents",
+      "kind": "value",
+      "value": 74
+    },
+    {
+      "key": "same.sameBytes",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "same.fileType",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "same.hasWrapper",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "727dcc7916918d93c155fc6884b2173292a10573a84e6750a10feb65af40cd75"
+}

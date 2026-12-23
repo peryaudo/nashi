@@ -1,0 +1,28 @@
+{
+  "probe": "UIKit/TextAttributes/shadow_equality_of_look_alike_colors",
+  "records": [
+    {
+      "key": "rgbAgainstGray",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "distinctObjects",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "grayThirdAgainstDefault",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "rgbThirdAgainstDefault",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "88ddf269dbfae18dc420ad3d1c19d701c6892c0fa5f7f70dc836ea0641bff57e"
+}

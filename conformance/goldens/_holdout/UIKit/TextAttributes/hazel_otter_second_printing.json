@@ -1,0 +1,33 @@
+{
+  "probe": "UIKit/TextAttributes/hazel_otter_second_printing",
+  "records": [
+    {
+      "key": "same",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "equal",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "colorIsNil",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "originalBlur",
+      "kind": "value",
+      "value": 0.0
+    },
+    {
+      "key": "originalOffset",
+      "kind": "value",
+      "value": [-6.0, 4.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "855afc46d5bc62bae2f696116724aec3d25528bc3bb268d9cb3286c6d0ca6d49"
+}

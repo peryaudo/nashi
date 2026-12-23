@@ -1,0 +1,33 @@
+{
+  "probe": "UIKit/TextAttributes/attachment_subclass_initializers",
+  "records": [
+    {
+      "key": "plainTag",
+      "kind": "value",
+      "value": 3
+    },
+    {
+      "key": "plainImage",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "dataTag",
+      "kind": "value",
+      "value": 3
+    },
+    {
+      "key": "dataContents",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "character",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d97ada29e2b40f8f8b1e4bf367c08eaa5f8339fcca817304f8fa629dbb792e77"
+}

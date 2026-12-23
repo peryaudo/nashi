@@ -1,0 +1,48 @@
+{
+  "probe": "UIKit/TextAttributes/underline_set_operations",
+  "records": [
+    {
+      "key": "intersection",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "symmetric",
+      "kind": "value",
+      "value": 33280
+    },
+    {
+      "key": "subtracting",
+      "kind": "value",
+      "value": 512
+    },
+    {
+      "key": "inserted",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "memberAfterInsert",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "removed",
+      "kind": "value",
+      "value": 512
+    },
+    {
+      "key": "result",
+      "kind": "value",
+      "value": 3
+    },
+    {
+      "key": "isEmpty",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "db3900c18ab80cc47143acd7eada46ac6cc65d140dac6619fe5d6b78260ff160"
+}

@@ -1,0 +1,23 @@
+{
+  "probe": "UIKit/TextAttributes/frosty_acorn_guest_stewards",
+  "records": [
+    {
+      "key": "startsNil",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "one",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "two",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8a5cf5bdbfab7fc4bcbcf98c259a4d4dc35b4a7ee736e571f09b8652ccdf4995"
+}

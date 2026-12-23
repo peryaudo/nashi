@@ -1,0 +1,53 @@
+{
+  "probe": "UIKit/TextAttributes/raw_values_NSUnderlineStyle",
+  "records": [
+    {
+      "key": "empty",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "single",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "thick",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "double",
+      "kind": "value",
+      "value": 9
+    },
+    {
+      "key": "patternDot",
+      "kind": "value",
+      "value": 256
+    },
+    {
+      "key": "patternDash",
+      "kind": "value",
+      "value": 512
+    },
+    {
+      "key": "patternDashDot",
+      "kind": "value",
+      "value": 768
+    },
+    {
+      "key": "patternDashDotDot",
+      "kind": "value",
+      "value": 1024
+    },
+    {
+      "key": "byWord",
+      "kind": "value",
+      "value": 32768
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "9d032ba0c429f538ad5bc72b92ac6e623389262d81d91ce1551b455f2297e2ba"
+}

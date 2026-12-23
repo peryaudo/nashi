@@ -1,0 +1,28 @@
+{
+  "probe": "UIKit/TextAttributes/copper_lantern_leaning_shade",
+  "records": [
+    {
+      "key": "offset",
+      "kind": "value",
+      "value": [0.125, -11.0]
+    },
+    {
+      "key": "blur",
+      "kind": "value",
+      "value": 14.75
+    },
+    {
+      "key": "sameTint",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "components",
+      "kind": "color",
+      "value": [0.5, 0.25]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c2f8abc31b91a8e20ddb57b403a289a9b919c268a27f211d6272fb92ff80a650"
+}

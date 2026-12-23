@@ -1,0 +1,43 @@
+{
+  "probe": "UIKit/TextAttributes/dusty_compass_picture_swaps",
+  "records": [
+    {
+      "key": "sameInstance",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "startContents",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "startType",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "afterContents",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "contentsAfterImage",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "imageAfterType",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "contentsAfterType",
+      "kind": "value",
+      "value": null
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2e5dc435b8f1163bfaac6a1cb6514e8981767ce9a548ecd77677432323b7824a"
+}

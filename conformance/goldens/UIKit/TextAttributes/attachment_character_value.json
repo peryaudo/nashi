@@ -1,0 +1,18 @@
+{
+  "probe": "UIKit/TextAttributes/attachment_character_value",
+  "records": [
+    {
+      "key": "value",
+      "kind": "value",
+      "value": 65532
+    },
+    {
+      "key": "isObjectReplacement",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "90b89ac0b94e0f5851dbd932839596971b08cd67f18724b210cd577441a57e86"
+}

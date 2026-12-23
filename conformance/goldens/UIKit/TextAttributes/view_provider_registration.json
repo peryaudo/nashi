@@ -1,0 +1,28 @@
+{
+  "probe": "UIKit/TextAttributes/view_provider_registration",
+  "records": [
+    {
+      "key": "first",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "second",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "firstAfter",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "otherTypeIsNil",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "6860705906af86ddb171e78a8d4dfdff56df7261f948be4c8e1129075ab45063"
+}

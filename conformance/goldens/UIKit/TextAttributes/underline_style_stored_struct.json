@@ -1,0 +1,28 @@
+{
+  "probe": "UIKit/TextAttributes/underline_style_stored_struct",
+  "records": [
+    {
+      "key": "present",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "int",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "number",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "style",
+      "kind": "value",
+      "value": 1
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a6e437546968370d7e74ed9ed87728c3408d650bf97207cbb3edd90b6aaab564"
+}

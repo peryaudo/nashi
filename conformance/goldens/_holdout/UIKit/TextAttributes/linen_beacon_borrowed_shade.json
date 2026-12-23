@@ -1,0 +1,23 @@
+{
+  "probe": "UIKit/TextAttributes/linen_beacon_borrowed_shade",
+  "records": [
+    {
+      "key": "same",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "offset",
+      "kind": "value",
+      "value": [-5.0, 0.0]
+    },
+    {
+      "key": "partOffset",
+      "kind": "value",
+      "value": [-5.0, 0.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b01fb37fd3a68d9e815f5d31efc7c21a2235b0d9c5f424b59b5ea061727e39b3"
+}

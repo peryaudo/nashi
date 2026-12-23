@@ -1,0 +1,48 @@
+{
+  "probe": "UIKit/TextAttributes/quiet_meadow_stray_switches",
+  "records": [
+    {
+      "key": "raw 32",
+      "kind": "value",
+      "value": 32
+    },
+    {
+      "key": "double 32",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "raw 32775",
+      "kind": "value",
+      "value": 32775
+    },
+    {
+      "key": "double 32775",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "raw 2147483647",
+      "kind": "value",
+      "value": 2147483647
+    },
+    {
+      "key": "double 2147483647",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "raw -2",
+      "kind": "value",
+      "value": -2
+    },
+    {
+      "key": "double -2",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8cdce6a2abe0ea0b707f8b33bb39b1bae204249fbdec2edb1321201cf74dfe38"
+}

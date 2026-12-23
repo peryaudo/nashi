@@ -1,0 +1,53 @@
+{
+  "probe": "UIKit/TextAttributes/underline_containment_table",
+  "records": [
+    {
+      "key": "empty",
+      "kind": "value",
+      "value": [true, false, false, false, false, false, false, false, false]
+    },
+    {
+      "key": "single",
+      "kind": "value",
+      "value": [true, true, false, false, false, false, false, false, false]
+    },
+    {
+      "key": "thick",
+      "kind": "value",
+      "value": [true, false, true, false, false, false, false, false, false]
+    },
+    {
+      "key": "double",
+      "kind": "value",
+      "value": [true, true, false, true, false, false, false, false, false]
+    },
+    {
+      "key": "patternDot",
+      "kind": "value",
+      "value": [true, false, false, false, true, false, false, false, false]
+    },
+    {
+      "key": "patternDash",
+      "kind": "value",
+      "value": [true, false, false, false, false, true, false, false, false]
+    },
+    {
+      "key": "patternDashDot",
+      "kind": "value",
+      "value": [true, false, false, false, true, true, true, false, false]
+    },
+    {
+      "key": "patternDashDotDot",
+      "kind": "value",
+      "value": [true, false, false, false, false, false, false, true, false]
+    },
+    {
+      "key": "byWord",
+      "kind": "value",
+      "value": [true, false, false, false, false, false, false, false, true]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "576a9d46aaec49e5b740310f249f86c599098d34e9cab1335355b32f8cbc3bd8"
+}

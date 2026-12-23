@@ -1,0 +1,33 @@
+{
+  "probe": "UIKit/TextAttributes/attachment_string_with_competing_attachment",
+  "records": [
+    {
+      "key": "length",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "units",
+      "kind": "value",
+      "value": [65532]
+    },
+    {
+      "key": "keys",
+      "kind": "value",
+      "value": ["NSAttachment"]
+    },
+    {
+      "key": "same",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "isOther",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "4afda55948697d072d987da1c5177e7083b72b663ee496494d931a4399f88512"
+}

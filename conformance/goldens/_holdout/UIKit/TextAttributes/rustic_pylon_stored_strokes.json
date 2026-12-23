@@ -1,0 +1,28 @@
+{
+  "probe": "UIKit/TextAttributes/rustic_pylon_stored_strokes",
+  "records": [
+    {
+      "key": "int",
+      "kind": "value",
+      "value": 514
+    },
+    {
+      "key": "number",
+      "kind": "value",
+      "value": 514
+    },
+    {
+      "key": "heldInt",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "heldStyle",
+      "kind": "value",
+      "value": 514
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d8c55ef385887654b9f1a655cd960e6fd5e40f61b5709ce6837b9cae39e41eea"
+}

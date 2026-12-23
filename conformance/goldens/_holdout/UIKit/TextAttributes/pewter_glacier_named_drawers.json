@@ -1,0 +1,25 @@
+{
+  "probe": "UIKit/TextAttributes/pewter_glacier_named_drawers",
+  "records": [
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 6
+    },
+    {
+      "key": "byName",
+      "kind": "value",
+      "value": {
+        "NSBackgroundColor": "paper",
+        "NSColor": "ink",
+        "NSLanguage": "tongue",
+        "NSLink": "path",
+        "NSStrokeColor": "rim",
+        "UIAccessibilitySpeechAttributePitch": "tone"
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "db602095529efd581925c327d0dcef30391a395382db18b1672f8fd31dd4194e"
+}

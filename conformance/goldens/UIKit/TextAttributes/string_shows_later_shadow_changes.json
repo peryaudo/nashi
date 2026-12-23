@@ -1,0 +1,48 @@
+{
+  "probe": "UIKit/TextAttributes/string_shows_later_shadow_changes",
+  "records": [
+    {
+      "key": "original",
+      "kind": "value",
+      "value": 8.0
+    },
+    {
+      "key": "original.same",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "copy",
+      "kind": "value",
+      "value": 8.0
+    },
+    {
+      "key": "copy.same",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "mutableCopy",
+      "kind": "value",
+      "value": 8.0
+    },
+    {
+      "key": "mutableCopy.same",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "part",
+      "kind": "value",
+      "value": 8.0
+    },
+    {
+      "key": "part.same",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b6eec3c25371fd9c3ac8c9ab3835379bd32d2fd03f16d65994fda36803fee32b"
+}

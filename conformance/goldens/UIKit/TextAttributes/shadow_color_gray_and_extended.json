@@ -1,0 +1,83 @@
+{
+  "probe": "UIKit/TextAttributes/shadow_color_gray_and_extended",
+  "records": [
+    {
+      "key": "gray.isNil",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "gray.isUIColor",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "gray.model",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "gray.space",
+      "kind": "value",
+      "value": "kCGColorSpaceExtendedGray"
+    },
+    {
+      "key": "gray.components",
+      "kind": "color",
+      "value": [0.25, 0.75]
+    },
+    {
+      "key": "extended.isNil",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "extended.isUIColor",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "extended.model",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "extended.space",
+      "kind": "value",
+      "value": "kCGColorSpaceExtendedSRGB"
+    },
+    {
+      "key": "extended.components",
+      "kind": "color",
+      "value": [1.25, -0.25, 0.0, 1.0]
+    },
+    {
+      "key": "clear.isNil",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "clear.isUIColor",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "clear.model",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "clear.space",
+      "kind": "value",
+      "value": "kCGColorSpaceExtendedGray"
+    },
+    {
+      "key": "clear.components",
+      "kind": "color",
+      "value": [0.0, 0.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "225b2353e532ec4155dfcab5273632946b47048670a09b2ef93e492548378c51"
+}

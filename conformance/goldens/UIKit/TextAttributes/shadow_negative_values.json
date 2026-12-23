@@ -1,0 +1,18 @@
+{
+  "probe": "UIKit/TextAttributes/shadow_negative_values",
+  "records": [
+    {
+      "key": "offset",
+      "kind": "value",
+      "value": [-4.0, -0.5]
+    },
+    {
+      "key": "blur",
+      "kind": "value",
+      "value": -3.0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "6186d1bec201708f3edff4b7598cb24d3a27ce1963a9e6cc3c891cde735a7e2b"
+}
