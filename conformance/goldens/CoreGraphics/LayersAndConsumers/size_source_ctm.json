@@ -10,9 +10,164 @@
       "key": "translatedSize",
       "kind": "value",
       "value": [10.0, 6.0]
+    },
+    {
+      "key": "layer1SourceCTM",
+      "kind": "value",
+      "value": [1.0, 0.0, 0.0, -1.0, 0.0, 16.0]
+    },
+    {
+      "key": "layer1Size",
+      "kind": "value",
+      "value": [10.0, 8.0]
+    },
+    {
+      "key": "layer1CTM",
+      "kind": "value",
+      "value": [1.0, 0.0, 0.0, 1.0, 0.0, 0.0]
+    },
+    {
+      "key": "layer1Pixels",
+      "kind": "value",
+      "value": [16, 16]
+    },
+    {
+      "key": "layer1TopRow",
+      "kind": "sample",
+      "value": [0.0, 0.0, 1.0, 1.0, 1.0, 1.0, 0.498039, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0]
+    },
+    {
+      "key": "layer1BottomRow",
+      "kind": "sample",
+      "value": [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0]
+    },
+    {
+      "key": "viewLayer1SourceCTM",
+      "kind": "value",
+      "value": [1.0, 0.0, 0.0, -1.0, 0.0, 16.0]
+    },
+    {
+      "key": "viewLayer1Size",
+      "kind": "value",
+      "value": [10.0, 8.0]
+    },
+    {
+      "key": "viewLayer1CTM",
+      "kind": "value",
+      "value": [1.0, 0.0, 0.0, 1.0, 0.0, 0.0]
+    },
+    {
+      "key": "viewLayer1Pixels",
+      "kind": "value",
+      "value": [16, 16]
+    },
+    {
+      "key": "viewLayer1TopRow",
+      "kind": "sample",
+      "value": [0.0, 0.0, 1.0, 1.0, 1.0, 1.0, 0.247059, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0]
+    },
+    {
+      "key": "viewLayer1BottomRow",
+      "kind": "sample",
+      "value": [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0]
+    },
+    {
+      "key": "layer2SourceCTM",
+      "kind": "value",
+      "value": [2.0, 0.0, 0.0, -2.0, 0.0, 32.0]
+    },
+    {
+      "key": "layer2Size",
+      "kind": "value",
+      "value": [10.0, 8.0]
+    },
+    {
+      "key": "layer2CTM",
+      "kind": "value",
+      "value": [1.0, 0.0, 0.0, 1.0, 0.0, 0.0]
+    },
+    {
+      "key": "layer2Pixels",
+      "kind": "value",
+      "value": [32, 32]
+    },
+    {
+      "key": "layer2TopRow",
+      "kind": "sample",
+      "value": [0.0, 0.0, 0.0, 0.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 0.937255, 0.560784, 0.435294, 0.058824, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0]
+    },
+    {
+      "key": "layer2BottomRow",
+      "kind": "sample",
+      "value": [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0]
+    },
+    {
+      "key": "viewLayer2SourceCTM",
+      "kind": "value",
+      "value": [2.0, 0.0, 0.0, -2.0, 0.0, 32.0]
+    },
+    {
+      "key": "viewLayer2Size",
+      "kind": "value",
+      "value": [10.0, 8.0]
+    },
+    {
+      "key": "viewLayer2CTM",
+      "kind": "value",
+      "value": [1.0, 0.0, 0.0, 1.0, 0.0, 0.0]
+    },
+    {
+      "key": "viewLayer2Pixels",
+      "kind": "value",
+      "value": [32, 32]
+    },
+    {
+      "key": "viewLayer2TopRow",
+      "kind": "sample",
+      "value": [0.0, 0.0, 0.0, 0.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0]
+    },
+    {
+      "key": "viewLayer2BottomRow",
+      "kind": "sample",
+      "value": [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0]
+    },
+    {
+      "key": "fractionalScale",
+      "kind": "value",
+      "value": 1.5
+    },
+    {
+      "key": "fractionalViewSourceCTM",
+      "kind": "value",
+      "value": [1.5, 0.0, 0.0, -1.5, 0.0, 24.0]
+    },
+    {
+      "key": "fractionalViewSize",
+      "kind": "value",
+      "value": [10.0, 8.0]
+    },
+    {
+      "key": "fractionalViewCTM",
+      "kind": "value",
+      "value": [1.0, 0.0, 0.0, 1.0, 0.0, 0.0]
+    },
+    {
+      "key": "fractionalViewPixels",
+      "kind": "value",
+      "value": [24, 24]
+    },
+    {
+      "key": "fractionalViewTopRow",
+      "kind": "sample",
+      "value": [0.0, 0.0, 0.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 0.560784, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0]
+    },
+    {
+      "key": "fractionalViewBottomRow",
+      "kind": "sample",
+      "value": [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0]
     }
   ],
   "schema": 1,
   "screenshots": [],
-  "source_sha256": "16c5ab37a87c9338731542f486606f09ba1b6c2f35444338b9c1ef23dbc953b0"
+  "source_sha256": "bb75ee4e73acaefd6ecfb1122f646953c6960ef63a32cfb3cb301be9ef2e3557"
 }
