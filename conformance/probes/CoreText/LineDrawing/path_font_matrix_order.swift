@@ -167,6 +167,14 @@ func probe_CoreText_LineDrawing_path_font_matrix_order(_ r: Recorder) {
         ("lowered", CGAffineTransform(a: 1, b: -0.25, c: 0, d: 1, tx: 0, ty: 0)),
         ("backslanted", CGAffineTransform(a: 1, b: 0, c: -0.5, d: 1, tx: 0, ty: 0)),
         ("opposed", CGAffineTransform(a: 1, b: -0.25, c: 0.5, d: 1, tx: 0, ty: 0)),
+        // Turns beyond 45 degrees in both senses, then each shear, and both, larger than a.
+        ("steep", CGAffineTransform(a: 0.6, b: 0.8, c: -0.8, d: 0.6, tx: 0, ty: 0)),
+        ("steepBack", CGAffineTransform(a: 0.6, b: -0.8, c: 0.8, d: 0.6, tx: 0, ty: 0)),
+        ("raisedFar", CGAffineTransform(a: 1, b: 2, c: 0, d: 1, tx: 0, ty: 0)),
+        ("loweredFar", CGAffineTransform(a: 1, b: -2, c: 0, d: 1, tx: 0, ty: 0)),
+        ("slantedFar", CGAffineTransform(a: 1, b: 0, c: 2, d: 1, tx: 0, ty: 0)),
+        ("backslantedFar", CGAffineTransform(a: 1, b: 0, c: -2, d: 1, tx: 0, ty: 0)),
+        ("opposedFar", CGAffineTransform(a: 1, b: -2, c: 0.5, d: 1, tx: 0, ty: 0)),
     ]
     for (name, matrix) in signs {
         var copy = matrix

@@ -151,8 +151,8 @@ Later questions
   show, and the two clips intersect (`mode_painted_clips`).
 - U33. A frame of a font with a matrix (2, 1.5) lays out its lines by the scaled ascent, descent and leading,
   rounded as for any font, and draws them there (`frame_two_lines`).
-- U34. Every sign of a rotation or shear tried keeps U31: width and line bounds go by a, vertical metrics by d
-  (`path_font_matrix_order`).
+- U34. The rotations and shears answered here, all with |b| below a, keep U31: width and line bounds go by a,
+  vertical metrics by d (`path_font_matrix_order`). No rule is established for |b| of a or more (U45).
 - U35. A negative a or d mirrors the outline and what `CTFontDrawGlyphs` draws, and d = 0 flattens it so that
   nothing shows. Fonts that differ only in the matrix translation are equal (`path_font_matrix_order`).
 - U36. After `CTFrameDraw` of a font with a matrix the text position is the last line's origin
@@ -176,6 +176,14 @@ Later questions
 - U44. The rounding of U42 is downward in the bitmap's y-up pixels also under a CTM flipped as an iOS view's,
   under a quarter turn, at negative device coordinates and through `CTFrameDraw`
   (`glyphs_fractional_position`).
+
+## Asked, not yet answered
+
+The probes named record these; the goldens on hand do not hold the new records yet.
+
+- U45. Vertical metrics and line bounds of rotations beyond 45 degrees in both senses, and of shears with |b| or
+  |c| of 2, alone and together (`path_font_matrix_order`). U31 is not to be taken for these. The implementation
+  applies U31 to them without an answer.
 
 ## Not probed
 
