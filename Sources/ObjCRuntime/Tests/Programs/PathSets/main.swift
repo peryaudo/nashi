@@ -208,4 +208,146 @@ check(!upper.isEmpty && abs(upper.boundingBoxOfPath.minY - 300 / 7) < 1e-6
           && abs(upper.boundingBoxOfPath.maxY - whole.maxY) < 1e-6, "the loop above the crossing")
 keeps(crossing.lineSubtracting(above), CGRect(x: 0, y: 0, width: 100, height: 300.0 / 7), "below the crossing")
 
+// The rules the fuzzer's cases show (PathDerived, "Observed by the fuzzer").
+
+func elements(_ path: CGPath) -> [(type: CGPathElementType, points: [CGPoint])] {
+    var result: [(type: CGPathElementType, points: [CGPoint])] = []
+    path.applyWithBlock { pointer in
+        let element = pointer.pointee
+        let counts: [CGPathElementType: Int] = [.moveToPoint: 1, .addLineToPoint: 1, .addQuadCurveToPoint: 2,
+                                                .addCurveToPoint: 3, .closeSubpath: 0]
+        result.append((element.type, (0..<counts[element.type]!).map { element.points[$0] }))
+    }
+    return result
+}
+
+// The cubics of a path, each with its start.
+func cubics(_ path: CGPath) -> [[CGPoint]] {
+    var current = CGPoint.zero, start = CGPoint.zero
+    var result: [[CGPoint]] = []
+    for (type, points) in elements(path) {
+        if type == .addCurveToPoint { result.append([current] + points) }
+        if type == .moveToPoint { start = points[0] }
+        current = points.last ?? start
+    }
+    return result
+}
+
+// The point of a cubic's polar form; equal parameters give the curve's point.
+func blossom(_ p: [CGPoint], _ u: CGFloat, _ v: CGFloat, _ w: CGFloat) -> CGPoint {
+    var q = p
+    for t in [u, v, w] {
+        q = (0..<(q.count - 1)).map {
+            CGPoint(x: q[$0].x + (q[$0 + 1].x - q[$0].x) * t, y: q[$0].y + (q[$0 + 1].y - q[$0].y) * t)
+        }
+    }
+    return q[0]
+}
+
+// Cut at x = c, keeping the right side, every cubic of an operand that crosses
+// that line leaves in the answer the part that its `count` chords give.
+func partsOfChords(_ operand: CGPath, _ answer: CGPath, cut c: CGFloat, count: Int, _ name: String) {
+    var crossings = 0
+    for curve in cubics(operand) {
+        let ends = (0...count).map { i -> CGPoint in
+            let t = CGFloat(i) / CGFloat(count)
+            return blossom(curve, t, t, t)
+        }
+        for i in 0..<count where (ends[i].x - c) * (ends[i + 1].x - c) < 0 {
+            crossings += 1
+            let s = (c - ends[i].x) / (ends[i + 1].x - ends[i].x)
+            let t = (CGFloat(i) + s) / CGFloat(count)
+            let joint = CGPoint(x: c, y: ends[i].y + (ends[i + 1].y - ends[i].y) * s)
+            let (low, high): (CGFloat, CGFloat) = curve[0].x > c ? (0, t) : (t, 1)
+            var part = [blossom(curve, low, low, low), blossom(curve, low, low, high),
+                        blossom(curve, low, high, high), blossom(curve, high, high, high)]
+            part[curve[0].x > c ? 3 : 0] = joint
+            let found = cubics(answer).contains { candidate in
+                [candidate, candidate.reversed()].contains { points in
+                    zip(points, part).allSatisfy { abs($0.x - $1.x) < 1e-9 && abs($0.y - $1.y) < 1e-9 }
+                }
+            }
+            check(found, "\(name): the part that ends at \(joint.x) \(joint.y)")
+        }
+    }
+    check(crossings > 0, "\(name): a curve crosses the line")
+}
+
+func arcCircle(_ x: CGFloat, _ radius: CGFloat) -> CGPath {
+    let result = CGMutablePath()
+    result.addArc(center: CGPoint(x: x, y: 0), radius: radius, startAngle: 0, endAngle: 2 * .pi, clockwise: false)
+    result.closeSubpath()
+    return result
+}
+
+// Arcs of the radii of s1000, s1002 and s1011: 16 chords each, against a line
+// and against another arc.
+for radius: CGFloat in [7, 57, 96] {
+    let circle = arcCircle(0, radius)
+    let right = rect(radius * 0.3, -200, 400, 400)
+    partsOfChords(circle, circle.intersection(right), cut: radius * 0.3, count: 16, "radius \(radius) and a line")
+    // Mirror images cross on the line midway between their centers.
+    let both = circle.intersection(arcCircle(radius, radius))
+    partsOfChords(circle, both, cut: radius / 2, count: 16, "radius \(radius) and an arc")
+}
+// s1004: the longest second difference 225 takes 32 chords.
+let tall = CGMutablePath()
+tall.move(to: .zero)
+tall.addCurve(to: CGPoint(x: 300, y: 0), control1: CGPoint(x: 100, y: 225), control2: CGPoint(x: 200, y: 225))
+tall.closeSubpath()
+partsOfChords(tall, tall.intersection(rect(70, -10, 400, 400)), cut: 70, count: 32, "second difference 225")
+
+// A segment right after a close: the area operations take it as the contour that
+// runs from the closed subpath's start through its last point to the segment.
+func afterClose(_ name: String, start: CGPoint, inside: CGPoint?,
+                closed: (CGMutablePath) -> Void, segment: (CGMutablePath) -> Void) {
+    let raw = CGMutablePath()
+    closed(raw)
+    let last = elements(raw).last { !$0.points.isEmpty }!.points.last!
+    let retraced = raw.mutableCopy()!
+    raw.closeSubpath()
+    segment(raw)
+    retraced.closeSubpath()
+    retraced.move(to: start)
+    retraced.addLine(to: last)
+    segment(retraced)
+    let other = rect(-60, -60, 90, 90)
+    for rule in [CGPathFillRule.winding, .evenOdd] {
+        let answers: [(String, (CGPath) -> CGPath)] = [
+            ("normalized", { $0.normalized(using: rule) }),
+            ("union", { $0.union(other, using: rule) }),
+            ("intersection", { $0.intersection(other, using: rule) }),
+            ("subtracting", { $0.subtracting(other, using: rule) }),
+            ("symmetricDifference", { other.symmetricDifference($0, using: rule) }),
+        ]
+        for (operation, answer) in answers {
+            let got = elements(answer(raw)), expected = elements(answer(retraced))
+            check(!got.isEmpty && got.map(\.type) == expected.map(\.type) && got.map(\.points) == expected.map(\.points),
+                  "\(name) \(operation): \(got.count) elements, \(expected.count) expected")
+        }
+        if let inside { check(raw.normalized(using: rule).contains(inside, using: rule), "\(name): the wedge is filled") }
+    }
+}
+
+let square = CGRect(x: 0, y: 0, width: 50, height: 50)
+// The wedge from (0, 0) through (0, 50) to the line's end.
+afterClose("a line after a rectangle", start: .zero, inside: CGPoint(x: -30, y: 25),
+           closed: { $0.addRect(square) }, segment: { $0.addLine(to: CGPoint(x: -90, y: 25)) })
+// s1006: a cubic after a closed tangent arc.
+afterClose("a cubic after an arc", start: CGPoint(x: 5, y: -38), inside: nil,
+           closed: {
+               $0.move(to: CGPoint(x: 5, y: -38))
+               $0.addArc(tangent1End: CGPoint(x: -16, y: -78), tangent2End: CGPoint(x: -35, y: -17), radius: 49)
+           },
+           segment: {
+               $0.addCurve(to: CGPoint(x: -100, y: 46), control1: CGPoint(x: -39, y: -68),
+                           control2: CGPoint(x: -52, y: 18))
+           })
+// s1013 and s1015: an arc after a rectangle, which begins with a line.
+afterClose("an arc after a rectangle", start: .zero, inside: nil,
+           closed: { $0.addRect(square) },
+           segment: {
+               $0.addRelativeArc(center: CGPoint(x: -25, y: -30), radius: 35, startAngle: 0.8, delta: 2.9)
+           })
+
 print("checks: \(checks)")

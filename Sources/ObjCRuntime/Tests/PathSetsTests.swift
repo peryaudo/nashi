@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: Apache-2.0
 
 // The set operations of CGPath in the target's CoreGraphics, their regions against point
-// samples of the operands.
+// samples of the operands, and the rules its memo takes from the fuzzer's cases.
 
 import Foundation
 import XCTest
@@ -18,6 +18,6 @@ final class PathSetsTests: FrameworkTestCase {
         let ended = try execute(command, in: work)
         XCTAssertTrue(ended.silentSuccess, "status \(ended.status)\n\(ended.everything)")
         guard ended.silentSuccess else { return }
-        try expectChecks(387, of: program)
+        try expectChecks(439, of: program)
     }
 }

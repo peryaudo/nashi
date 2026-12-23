@@ -555,10 +555,10 @@ struct PathSets {
     }
 
     private func loops(_ operation: Operation, _ first: [[Bezier]], _ second: [[Bezier]],
-                       rule: CGPathFillRule) -> [Loop] {
+                       rule: CGPathFillRule, chords: (Bezier) -> Int) -> [Loop] {
         let mesh = Mesh()
-        let subjects = first.map { mesh.add($0, closed: true, chords: areaChords) }
-        let clips = second.map { mesh.add($0, closed: true, chords: areaChords) }
+        let subjects = first.map { mesh.add($0, closed: true, chords: chords) }
+        let clips = second.map { mesh.add($0, closed: true, chords: chords) }
         let rings = clip(operation.clipper, rule: rule, mesh: mesh,
                          subjects: subjects, lines: [], clips: clips).closed
         let loops = Self.joined(rings, joints: Self.joints(first + second)).compactMap { ring in
@@ -600,13 +600,14 @@ struct PathSets {
 
     func combined(_ operation: Operation, _ first: PathCore, _ second: PathCore, rule: CGPathFillRule) -> PathCore {
         path(loops(operation, contours(of: first, closingAll: true).map(\.curves),
-                   contours(of: second, closingAll: true).map(\.curves), rule: rule))
+                   contours(of: second, closingAll: true).map(\.curves), rule: rule, chords: areaChords))
     }
 
     // Each outline of the filled region with its holes. Deeper outlines come
     // first, then in the order of the answer (U55–U57).
     func components(of core: PathCore, rule: CGPathFillRule) -> [PathCore] {
-        let all = loops(.union, contours(of: core, closingAll: true).map(\.curves), [], rule: rule)
+        let all = loops(.union, contours(of: core, closingAll: true).map(\.curves), [], rule: rule,
+                        chords: areaChords)
         let outlines = all.filter { $0.area > 0 }
         let depths = outlines.indices.map { i in
             outlines.indices.filter { $0 != i && outlines[$0].surrounds(outlines[i]) }.count
@@ -626,7 +627,8 @@ struct PathSets {
     // in the line's own order. A line along the boundary is outside (U48–U53).
     func clippedLines(of line: PathCore, by other: PathCore, keepingInside: Bool,
                       rule: CGPathFillRule) -> PathCore {
-        let mask = loops(.union, contours(of: other, closingAll: true).map(\.curves), [], rule: rule)
+        let mask = loops(.union, contours(of: other, closingAll: true).map(\.curves), [], rule: rule,
+                         chords: lineChords)
         let receiver = contours(of: line, closingAll: false)
         // Without a region there is nothing to subtract from either (U54).
         if mask.isEmpty || receiver.isEmpty { return PathCore() }

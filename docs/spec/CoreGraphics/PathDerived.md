@@ -677,7 +677,7 @@ Read from the goldens named above; where they stop, the choice is Nashi's and is
   left to the close. Start, order and contact of contours follow "Order of an answer". A rectangle in
   an answer satisfies `isRect`. `intersects` is true where the intersection is not empty (U61).
 - Line operations (U48–U54): the parts of each segment inside the normalized mask, by Clipper2 on
-  chords within a millionth of the operands' size,
+  chords within a millionth of the operands' size, with the mask normalized on the same chords,
   in the receiver's order; `lineSubtracting` keeps the rest, and a part along a straight side of the
   mask is outside. A closed subpath left whole stays closed, a cut one goes on through its start.
   A mask without area gives an empty path for both. `contains` does not count the lines of the open
@@ -689,7 +689,8 @@ Read from the goldens named above; where they stop, the choice is Nashi's and is
 ## Observed by the fuzzer
 
 Oracle answers recorded as the fuzzer's regression cases by commit c7a50c93a0; the cases named here
-are not in the tree. They hold for the area operations; the line operations are not observed.
+are not in the tree. They hold for the area operations; the line operations are not observed. The
+two rules are held on paths of the same form by `Sources/ObjCRuntime/Tests/Programs/PathSets`.
 
 - Where curves cross, the answer is that of the chords: `s1000`, `s1002`, `s1011` (16 chords on arcs
   of radius 7 to 96) and `s1004` (32 chords on a cubic whose longest second difference is 225). Its
