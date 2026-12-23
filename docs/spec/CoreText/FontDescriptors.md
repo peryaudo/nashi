@@ -248,6 +248,10 @@ The set holds at most eighty public probes, so these share a probe with a neighb
 - U21: a bold copy of a font with the matrix a=2, d=3 and a nil matrix in `font_symbolic_copy_bold`.
 - U23: the whole set of each test face, as ranges by block of 4096 code points over planes 0 to 2 and the start of
   plane 14, in `character_set_of_liberation` and `character_set_of_japanese`.
+- U23, points the `cmap` does not map: the same two probes register copies of the regular faces under other names,
+  their `cmap` rebuilt as one format 12 subtable, and record membership of U+003A, U+200B, U+2010, U+2011, U+2060,
+  U+A789 and U+FEFF. `LiberationSans`: nothing removed (the control for the rebuild), without U+200B to U+200F,
+  without U+A789, without U+A789 and U+003A, without U+2010. `BIZUDGothic`: nothing removed, without U+003A.
 
 ## Not probed
 

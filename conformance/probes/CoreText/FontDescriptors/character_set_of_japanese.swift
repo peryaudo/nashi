@@ -155,4 +155,131 @@ func probe_CoreText_FontDescriptors_character_set_of_japanese(_ r: Recorder) {
     }
     ranges("BIZUDGothic-Regular", CTFontCopyCharacterSet(face("BIZUDGothic-Regular", 12)) as NSCharacterSet)
     ranges("BIZUDGothic-Bold", CTFontCopyCharacterSet(face("BIZUDGothic-Bold", 12)) as NSCharacterSet)
+    func edited(_ original: [UInt8], _ renames: [(String, String)], _ removed: Set<Int>) -> (bytes: [UInt8], map: [Int: Int]) {
+        var bytes = original
+        func u16(_ o: Int) -> Int { Int(bytes[o]) << 8 | Int(bytes[o + 1]) }
+        func u32(_ o: Int) -> Int { u16(o) << 16 | u16(o + 2) }
+        var records: [String: Int] = [:]
+        for index in 0..<u16(4) {
+            let record = 12 + index * 16
+            records[String(decoding: bytes[record..<record + 4], as: UTF8.self)] = record
+        }
+        let nameStart = u32(records["name"]! + 8)
+        let nameEnd = nameStart + u32(records["name"]! + 12)
+        for (old, new) in renames {
+            let wide = { (text: String) -> [UInt8] in text.utf8.flatMap { [UInt8(0), $0] } }
+            for (from, to) in [(Array(old.utf8), Array(new.utf8)), (wide(old), wide(new))] {
+                var at = nameStart
+                while at + from.count <= nameEnd {
+                    if bytes[at] == from[0] && bytes[at..<at + from.count].elementsEqual(from) {
+                        bytes.replaceSubrange(at..<at + from.count, with: to)
+                        at += from.count
+                    } else {
+                        at += 1
+                    }
+                }
+            }
+        }
+        let cmap = u32(records["cmap"]! + 8)
+        var wideTable: Int? = nil
+        var basicTable: Int? = nil
+        for index in 0..<u16(cmap + 2) {
+            let record = cmap + 4 + index * 8
+            let table = cmap + u32(record + 4)
+            if u16(record) == 3 && u16(record + 2) == 10 && u16(table) == 12 { wideTable = table }
+            if u16(record) == 3 && u16(record + 2) == 1 && u16(table) == 4 { basicTable = table }
+        }
+        var map: [Int: Int] = [:]
+        if let table = wideTable {
+            for group in 0..<u32(table + 12) {
+                let at = table + 16 + group * 12
+                let first = u32(at)
+                for point in first...u32(at + 4) { map[point] = u32(at + 8) + point - first }
+            }
+        } else if let table = basicTable {
+            let count = u16(table + 6) / 2
+            for segment in 0..<count {
+                let end = u16(table + 14 + segment * 2)
+                let start = u16(table + 16 + count * 2 + segment * 2)
+                let delta = u16(table + 16 + count * 4 + segment * 2)
+                let rangeAt = table + 16 + count * 6 + segment * 2
+                let range = u16(rangeAt)
+                if start == 0xFFFF { continue }
+                for point in start...end {
+                    var glyph = 0
+                    if range == 0 {
+                        glyph = (point + delta) & 0xFFFF
+                    } else {
+                        let raw = u16(rangeAt + range + (point - start) * 2)
+                        if raw != 0 { glyph = (raw + delta) & 0xFFFF }
+                    }
+                    if glyph != 0 { map[point] = glyph }
+                }
+            }
+        }
+        for point in removed { map[point] = nil }
+        var groups: [(Int, Int, Int)] = []
+        for point in map.keys.sorted() {
+            let glyph = map[point]!
+            if let last = groups.last, point == last.1 + 1, glyph == last.2 + point - last.0 {
+                groups[groups.count - 1].1 = point
+            } else {
+                groups.append((point, point, glyph))
+            }
+        }
+        var table: [UInt8] = []
+        func put16(_ value: Int) { table.append(UInt8((value >> 8) & 0xFF)); table.append(UInt8(value & 0xFF)) }
+        func put32(_ value: Int) { put16((value >> 16) & 0xFFFF); put16(value & 0xFFFF) }
+        put16(0); put16(2)
+        put16(0); put16(4); put32(20)
+        put16(3); put16(10); put32(20)
+        put16(12); put16(0); put32(16 + groups.count * 12); put32(0); put32(groups.count)
+        for group in groups { put32(group.0); put32(group.1); put32(group.2) }
+        while bytes.count % 4 != 0 { bytes.append(0) }
+        let offset = bytes.count
+        bytes.append(contentsOf: table)
+        var checksum: UInt32 = 0
+        for at in stride(from: 0, to: table.count, by: 4) {
+            var word: UInt32 = 0
+            for i in 0..<4 { word = word << 8 | UInt32(at + i < table.count ? table[at + i] : 0) }
+            checksum = checksum &+ word
+        }
+        for (field, value) in [(4, Int(checksum)), (8, offset), (12, table.count)] {
+            let at = records["cmap"]! + field
+            for i in 0..<4 { bytes[at + i] = UInt8((value >> (24 - i * 8)) & 0xFF) }
+        }
+        return (bytes, map)
+    }
+    func variant(_ label: String, _ file: String, _ renames: [(String, String)], _ removed: Set<Int>, _ postScript: String) {
+        guard let source = fontURL(file), let data = try? Data(contentsOf: source) else {
+            r.record(label + ".sourceRead", false)
+            return
+        }
+        let result = edited([UInt8](data), renames, removed)
+        let url = FileManager.default.temporaryDirectory.appendingPathComponent("nashi_cmap_" + label + ".ttf")
+        guard (try? Data(result.bytes).write(to: url)) != nil else {
+            r.record(label + ".written", false)
+            return
+        }
+        let added = CTFontManagerRegisterFontsForURL(url as CFURL, .process, nil)
+        defer {
+            #if canImport(Darwin)
+            if added { _ = CTFontManagerUnregisterFontsForURL(url as CFURL, .process, nil) }
+            #endif
+            try? FileManager.default.removeItem(at: url)
+        }
+        r.record(label + ".registered", added)
+        let font = CTFontCreateWithName(postScript as CFString, 12, nil)
+        let isEdited = CTFontCopyPostScriptName(font) as String == postScript
+        r.record(label + ".sameFace", isEdited)
+        guard isEdited else { return }
+        let set = CTFontCopyCharacterSet(font) as NSCharacterSet
+        for point in [0x3A, 0x200B, 0x2010, 0x2011, 0x2060, 0xA789, 0xFEFF] {
+            let key = label + ".u" + String(point, radix: 16)
+            r.record(key + ".mapped", result.map[point] != nil)
+            r.record(key + ".member", set.longCharacterIsMember(UInt32(point)))
+        }
+    }
+    variant("kept", "BIZUDGothic-Regular", [("BIZUDGothic", "BIZUDGothiq"), ("BIZ UDGothic", "BIZ UDGothiq")], [], "BIZUDGothiq-Regular")
+    variant("noColon", "BIZUDGothic-Regular", [("BIZUDGothic", "BIZUDGothiw"), ("BIZ UDGothic", "BIZ UDGothiw")], [0x3A], "BIZUDGothiw-Regular")
 }
