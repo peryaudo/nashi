@@ -86,3 +86,29 @@ Each line gives what the oracle records and what the target gives.
   last bits (for example `404d7e80b5843455` recorded, `404d7e80b5843453` on the target). The target
   uses the point transform of `mutableCopy(using:)`; no single order of fused and separate
   operations tried gives all recorded bits.
+
+## Open, not verified against the oracle
+
+The probe set of the set operations item is closed (PROMPT.md §7.6, Bound of the review). Each point
+below needs a new probe or a new oracle request.
+
+- Start vertex and contour order of merged or crossing polygons: no probe records whole element lists
+  for two rectangles merged along a side in both operand orders and at several places, merged
+  triangles and concave polygons, or two crossing contours mirrored and swapped. The goldens in
+  "Start vertex and order" above show differences but do not determine a rule.
+- When `symmetricDifference` and `normalized` give contours that touch at a vertex as one subpath:
+  no probe records element lists of two squares touching at one and at two corners produced by each
+  operation. The self-crossing cubic and the star under even-odd are each observed by one public
+  golden (`normalize_curve_crossing_cubic`, `normalize_star_evenOdd`), which do not determine the
+  rule.
+- `CGPath.contains(_:using:)` on `lineSubtracting` and `lineIntersection` results with several open
+  subpaths: no probe records points on and off each piece for horizontal, vertical and slanted
+  pieces in both directions under both rules.
+- `lineSubtracting` compared with its receiver by `==`: `equalsFirst` is false for a line wholly
+  outside the mask (`clip_lineSubtracting_outside`) and true for a slanted line that touches the
+  mask's corner (`clip_lineSubtracting_corner`). No probe records it for unchanged lines of several
+  positions and directions, so what decides it is not determined.
+- Set operations on nearly touching or nearly coincident curves: no probe records box, counts and
+  containment of a circle united and intersected with itself turned by 1e-9 and 1e-3, or with a
+  circle at tangent distance plus or minus 1e-9 and 1e-3. What "Nearly touching curves" above says
+  of the target is not compared with the oracle.
