@@ -123,8 +123,7 @@ The point size of a scaled font is that value rounded to the nearest whole numbe
 
 ## Ended the process
 
-Oracle result 001798004775793-530552bb. The process ended with `NSInvalidArgumentException`, whose reason says that a font
-returned by `UIFontMetrics` was used to make another scaled font (U14).
+Oracle result 001798004775793-530552bb. The process ended in each of the two calls below (U14).
 
 - Call: `scaledFont(for:compatibleWith:)` of `UIFontMetrics(forTextStyle: .body)`. Input: the result of the same call on
   `BIZUDGothic-Regular` at 17, with `large` traits.
