@@ -42,9 +42,22 @@ says so. Read from the topic lists under https://developer.apple.com/documentati
 ## Proportional Latin fonts
 
 The oracle's app holds the two Liberation Sans files, not registered with the system (ADR-0296), and the probes
-that name the font measure it. Still not verified against the oracle, as "Not probed" in the spec memo says: the
-result of `CTFontManagerUnregisterFontsForURL` and its effect, a kerning pair across a break that does not follow a
-space, and whether the pair of a last letter with its trailing space counts in the width that must fit.
+that name the font measure it.
+
+Open, not verified against the oracle (each needs a probe the closed set does not hold):
+
+- **`CTFontManagerUnregisterFontsForURL`, process scope.** No golden records its result or effect. To settle it:
+  register `LiberationSans-Regular.ttf` from its URL, make a font, unregister twice, and record for each call the
+  return value, whether the error was filled, and its domain and code; after the first call, whether
+  `CTFontCreateWithName("LiberationSans", 16)` still has that PostScript name, and the width of a line made with
+  the earlier font.
+- **Kerning across a break that follows no space.** The recorded paragraphs show it only after a trailing space;
+  the target keeps it here too. To settle it: frame "AVAVAVAVAVAV" in Liberation Sans 16 at a width that breaks
+  between characters, and record each line's range, typographic width and glyph count.
+- **The fit width before a trailing space that kerns with the last letter** (P-space, -37 units, 0.289 points
+  at 16). To settle it: "STOP A" in Liberation Sans 16 at the typographic width of the line "STOP", and 0.1 and
+  0.3 below it, with `CTFramesetterCreateFrame` and `CTFramesetterSuggestFrameSizeWithConstraints`; record the
+  line ranges, each line's width and trailing white space width, and the suggested size.
 
 ## Probe setup outside the single-font scope
 

@@ -300,11 +300,13 @@ using different strings and dimensions from the public probes.
 - `CTFontManagerUnregisterFontsForURL` ([unreg](https://developer.apple.com/documentation/coretext/ctfontmanagerunregisterfontsforurl(_:_:_:)),
   true on success, false otherwise): the probes ignore its result. The target returns true for a URL registered by
   the same path in the process scope and otherwise reaches `nashiUnimplemented`. Settled by the result and error of a
-  first and a second unregistration of one file, and by the lookup of its name afterwards.
+  first and a second unregistration of one file, by the lookup of its name afterwards, and by the width of a
+  line made with a font created before.
 - A kerning pair across a break that does not follow a space: the target keeps it in the width of the earlier line,
   as after a space. Settled by a frame that breaks "AVAVAVAV" in Liberation Sans between characters.
 - Whether the pair of a last letter with its trailing space counts in the width that must fit, and in the suggested
-  width. Settled by "STOP A" in Liberation Sans at widths just below and above that of "STOP".
+  width. Settled by "STOP A" in Liberation Sans 16 at the width of the line "STOP" and 0.1 and 0.3 below it
+  (the pair is 0.289 points).
 - Other default-ignorable characters. A BIZ line at size 20 containing `aaa\u{2060}bbb` would settle the glyph count
   and width for a word joiner; a frame of width 50 would settle its break behavior.
 
