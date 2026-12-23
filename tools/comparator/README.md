@@ -311,13 +311,23 @@ detached hierarchy, which it must then carry) instead of `frame`, and its `layer
 Elsewhere `rootFrame` is ignored.
 
 The comparison of an app's tree (`tools/app-scenario`) differs from that of a probe snapshot in
-four ways.
+five ways.
 
 - Labels (ADR-0275): for paired `UILabel` nodes carrying `text`, `frame`, `bounds`, `rootFrame`,
   `layer.bounds` and `accessibility.frame` have a per-component limit of max(5% of the absolute
   recorded component, 2 points). Integer and decimal spellings of these coordinates are treated
   as numbers. The text string and point size must match exactly. The usual rules apply to the
   remaining fields and to all other nodes.
+- Behind a text field's text (ADR-0275): a text field is a node of class `UITextField` or
+  `UISearchTextField`, or one whose `accessibility.traits` hold `searchField` (1024); a `<private>`
+  node can be one. Its text is its `accessibility.value`, a non-empty string that differs from its
+  `accessibility.label` (an empty field may repeat its placeholder as both). For paired nodes below
+  a text field with the same text on both sides, the x of `rootFrame` alone may differ by at most
+  max(5% of the recorded x's distance from the start of the text, 2 points). The text starts, in the
+  recording, at the left edge of the field's child that holds the node, or at the field's left edge
+  for a child of the field itself. A node below a nested text field answers to that field alone.
+  Its `y`, width, height and `frame`, the structure, the field itself, a `UILabel` carrying `text`
+  (the rule above) and every node outside a text field keep their rules.
 - Visibility under dropped views: each pair of public nodes also has, on each side, the product of
   `alpha` (0 where `isHidden`) over the `<private>` nodes between the node and its nearest public
   ancestor (1 if there is none). The two products are judged as `alpha` is, and a difference names

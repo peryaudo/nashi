@@ -7,7 +7,8 @@ of human-readable differences; an empty list means the two documents agree under
 Numbers are compared as exact decimals against the limits of the §7.3 table as they stand; no
 limit is widened for the 6-decimal rounding of recorded values (§7.1). An integer matches only the
 same integer in probe documents, so a tolerance never reaches a count or an index; the exceptions are
-the pixel bytes of a JPEG (`jpeg_fields`, ADR-0303, ADR-0308) and app scenario label coordinates (ADR-0275).
+the pixel bytes of a JPEG (`jpeg_fields`, ADR-0303, ADR-0308) and app scenario label coordinates and
+the x of what lies behind a text field's text (ADR-0275).
 """
 import decimal
 import json
@@ -17,6 +18,9 @@ from decimal import Context, Decimal
 FLOAT_TOLERANCE = Decimal("0.000001")
 KINDS = ("value", "geometry", "color", "sample", "text", "snapshot")
 PRIVATE = "<private>"
+# What makes a node of an app's tree a text field: its class, or the searchField accessibility trait.
+TEXT_FIELDS = frozenset(("UITextField", "UISearchTextField"))
+SEARCH_FIELD_TRAIT = 1 << 10
 GEOMETRY_KEYS = frozenset(("frame", "bounds", "position", "rootFrame"))
 # Without a recorded scale one pixel is taken at 3x, the smallest pixel of any iOS device.
 DEFAULT_SCALE = Decimal(3)
@@ -267,19 +271,45 @@ def product_name(shown):
     return next(name for name, value in NONFINITE.items() if str(value) == str(shown))
 
 
-def effective(nodes, side, app_tree, hoisted=False, shown=Decimal(1)):
+def left_edge(node):
+    frame = node.get("rootFrame")
+    return Decimal(frame[0]) if type(frame) is list and len(frame) == 4 and is_number(frame[0]) else None
+
+
+def field_below(node, field):
+    """What the children of `node` in an app's tree know of the text field over them: None, or its
+    text, where that text starts, and whether they are the field's own children. The text starts at
+    the left edge of the field's child that holds a node, or of the field for a child of it."""
+    entry = node.get("accessibility")
+    entry = entry if type(entry) is dict else {}
+    traits = entry.get("traits")
+    if node["class"] in TEXT_FIELDS or type(traits) is int and traits & SEARCH_FIELD_TRAIT:
+        text, start = entry.get("value"), left_edge(node)
+        # An empty field may give its placeholder as both label and value.
+        if type(text) is not str or not text or text == entry.get("label") or start is None:
+            return None
+        return text, start, True
+    if field is not None and field[2]:
+        start = left_edge(node)
+        return None if start is None else (field[0], start, False)
+    return field
+
+
+def effective(nodes, side, app_tree, hoisted=False, shown=Decimal(1), field=None):
     """The public nodes of a child list. A <private> node is replaced by its own effective
     children, which are marked as hoisted: their frames are compared in the common coordinate
     system defined by ProbeKit's schema. In an app's tree each node also carries the product
-    of `show_through` over the <private> nodes dropped above it."""
+    of `show_through` over the <private> nodes dropped above it, and what `field_below` gave for
+    the nodes above it."""
     result = []
     for node in nodes:
         check_node(node, side)
         if node["class"] == PRIVATE:
             below = show_through(shown, node, side) if app_tree else shown
-            result.extend(effective(node.get("children", []), side, app_tree, True, below))
+            result.extend(effective(node.get("children", []), side, app_tree, True, below,
+                                    field_below(node, field) if app_tree else None))
         else:
-            result.append((node, hoisted, shown))
+            result.append((node, hoisted, shown, field))
     return result
 
 
@@ -295,11 +325,24 @@ def node_fields(node, hoisted, all_frames=False):
     return fields
 
 
+def behind_text(golden, actual, fields):
+    """`actual` with the golden x in its rootFrame, if both nodes lie below a text field with the
+    same text and the two x differ by no more than the text's width may (ADR-0275)."""
+    g_field, a_field = fields
+    if g_field is None or a_field is None or g_field[0] != a_field[0]:
+        return actual
+    g, a = left_edge(golden), left_edge(actual)
+    if g is None or a is None or not numbers_match(*(CONTEXT.subtract(x, g_field[1]) for x in (g, a)),
+                                                   SYSTEM_FONT_SIZE):
+        return actual
+    return dict(actual, rootFrame=[golden["rootFrame"][0], *actual["rootFrame"][1:]])
+
+
 def compare_nodes(golden, actual, path, out, key_rule, app_tree):
     """Lists of unequal length stop with no node compared. An app's tree instead compares the
     leading nodes whose classes agree, and does so too for child lists of equal length whose class
     sequences differ. Equal-length root lists are compared pair by pair."""
-    classes = [[n["class"] for n, _, _ in nodes] for nodes in (golden, actual)]
+    classes = [[n["class"] for n, *_ in nodes] for nodes in (golden, actual)]
     if len(golden) != len(actual) or (app_tree and path.endswith(".children") and classes[0] != classes[1]):
         difference = "%s: expected nodes %s, got %s" % (path, show(classes[0]), show(classes[1]))
         if not app_tree:
@@ -309,7 +352,7 @@ def compare_nodes(golden, actual, path, out, key_rule, app_tree):
         pair = [show(names[front]) if front < len(names) else "no node" for names in classes]
         out.append("%s; first differing at [%d]: expected %s, got %s" % (difference, front, *pair))
         golden, actual = golden[:front], actual[:front]
-    for index, ((g, g_hoisted, g_shown), (a, a_hoisted, a_shown)) in enumerate(zip(golden, actual)):
+    for index, ((g, g_hoisted, g_shown, g_field), (a, a_hoisted, a_shown, a_field)) in enumerate(zip(golden, actual)):
         here = "%s[%d]" % (path, index)
         hoisted = g_hoisted or a_hoisted
         if hoisted and "rootFrame" not in g:
@@ -327,10 +370,13 @@ def compare_nodes(golden, actual, path, out, key_rule, app_tree):
                 else numbers_match(g_shown, a_shown, GENERIC)):
             out.append("%s: %s shows through its <private> views: expected alpha %s, got %s"
                        % (here, g["class"], *map(product_name, products)))
-        walk(node_fields(g, hoisted, label), node_fields(a, hoisted, label), here, out,
-             GENERIC, key_rule, path_rules)
-        compare_nodes(effective(g.get("children", []), "golden", app_tree),
-                      effective(a.get("children", []), "result", app_tree),
+        g_fields, a_fields = node_fields(g, hoisted, label), node_fields(a, hoisted, label)
+        if hoisted and not label:
+            a_fields = behind_text(g_fields, a_fields, (g_field, a_field))
+        walk(g_fields, a_fields, here, out, GENERIC, key_rule, path_rules)
+        below = [field_below(n, f) if app_tree else None for n, f in ((g, g_field), (a, a_field))]
+        compare_nodes(effective(g.get("children", []), "golden", app_tree, field=below[0]),
+                      effective(a.get("children", []), "result", app_tree, field=below[1]),
                       here + ".children", out, key_rule, app_tree)
 
 

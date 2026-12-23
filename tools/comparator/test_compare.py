@@ -822,6 +822,73 @@ class AppTrees(unittest.TestCase):
         self.assertEqual(self.replay(tree(100), tree(106)),
                          ["tree[0].children[0] UILabel.layer.bounds[2]: expected 100, got 106"])
 
+    def typed(self, x=115.0, *, start=58.0, value="Abc", label="Find", traits=1024, kind="<private>", caret={}, field={}):
+        """A window holding a text field: an icon, and a view from `start` holding the insertion point."""
+        def view(name, left, width, children=(), **fields):
+            frame = fields.pop("rootFrame", [left, 492.0, width, 22.0])
+            return self.node(name, children, rootFrame=frame, **fields)
+        inner = view("UIView", x, 2.0, **caret)
+        area = view("<private>", start, 230.0, [view("<private>", x, 2.0, [inner])])
+        entry = {"label": label, "value": value, "traits": traits, "frame": [17, 484, 308, 38]}
+        outer = view(kind, 17.0, 308.0, [view("UIImageView", 30.0, 20.0), area], **dict({"accessibility": entry}, **field))
+        return self.node("UIWindow", [outer])
+
+    def test_what_is_behind_a_fields_text_may_move_as_far_as_the_text_may_widen(self):
+        # 57 points behind the start of the text: 2.85 points. 10 points behind it: the 2 point floor.
+        for x, inside, outside in ((115.0, 2.85, 2.86), (68.0, 2.0, 2.01), (258.0, 10.0, 10.01)):
+            for sign in (1, -1):
+                with self.subTest(x=x, sign=sign):
+                    self.assertEqual(self.replay(self.typed(x), self.typed(x + sign * inside)), [])
+                    differences = self.replay(self.typed(x), self.typed(x + sign * outside))
+                    self.assertEqual(len(differences), 1, differences)
+                    self.assertIn(".rootFrame[0]: expected", differences[0])
+
+    def test_a_public_text_field_and_an_integer_spelling_are_judged_alike(self):
+        def tree(x):
+            return self.typed(x, kind="UITextField", traits=0)
+        self.assertEqual(self.replay(tree(115), tree(117.5)), [])
+        self.assertEqual(len(self.replay(tree(115), tree(118))), 1)
+
+    def test_nothing_but_the_x_of_the_root_frame_is_loosened_behind_text(self):
+        golden = self.typed()
+        for rootFrame in ([115.0, 493.0, 2.0, 22.0], [115.0, 492.0, 3.0, 22.0], [115.0, 492.0, 2.0, 23.0]):
+            with self.subTest(rootFrame=rootFrame):
+                differences = self.replay(golden, self.typed(caret={"rootFrame": rootFrame}))
+                self.assertEqual(len(differences), 1, differences)
+                self.assertIn(".rootFrame[", differences[0])
+        for x in ("NaN", "+Infinity", None):
+            with self.subTest(x=x):
+                self.assertEqual(len(self.replay(golden, self.typed(caret={"rootFrame": [x, 492.0, 2.0, 22.0]}))), 1)
+
+    def test_a_different_text_and_a_field_without_text_stay_strict(self):
+        strict = [({}, {"value": "Abd"}), ({"value": None}, {"value": None}), ({"value": ""}, {"value": ""}),
+                  ({"value": "Find"}, {"value": "Find"}), ({"traits": 64}, {"traits": 64}),
+                  ({}, {"field": {"accessibility": None}})]
+        for recorded, shown in strict:
+            with self.subTest(recorded=recorded, shown=shown):
+                differences = self.replay(self.typed(**recorded), self.typed(116.0 + 0.5, **shown))
+                self.assertTrue(any(".rootFrame[0]: expected 115.0, got 116.5" in d for d in differences), differences)
+
+    def test_the_text_itself_and_the_field_stay_strict(self):
+        differences = self.replay(self.typed(kind="UITextField"), self.typed(kind="UITextField", value="Abd"))
+        self.assertTrue(any("accessibility.value" in d for d in differences), differences)
+        under = self.node("<private>", [self.typed(kind="UITextField")["children"][0]])
+        moved = copy.deepcopy(under)
+        moved["children"][0]["rootFrame"][0] = 18.0
+        self.assertEqual(self.replay(self.node("UIWindow", [under]), self.node("UIWindow", [moved])),
+                         ["tree[0].children[0].rootFrame[0]: expected 17.0, got 18.0"])
+
+    def test_the_same_difference_outside_a_text_field_and_in_a_probe_fails(self):
+        def tree(x):
+            caret = self.node("UIView", rootFrame=[x, 492.0, 2.0, 22.0])
+            return self.node("UIWindow", [self.node("<private>", [caret], rootFrame=[58.0, 492.0, 230.0, 22.0])])
+        self.assertEqual(self.replay(tree(115.0), tree(117.0)),
+                         ["tree[0].children[0].rootFrame[0]: expected 115.0, got 117.0"])
+        differences = []
+        compare.compare_snapshot(raw(json.dumps(self.typed())), raw(json.dumps(self.typed(116.0))), "value",
+                                 differences, compare.absolute(compare.Decimal("0.5")))
+        self.assertTrue(any("rootFrame[0]: expected 115.0, got 116.0" in d for d in differences), differences)
+
     def test_every_difference_of_an_app_tree_is_listed(self):
         def tree(alpha):
             return self.node("UIWindow", [self.node("UIView", alpha=alpha) for _ in range(50)])
