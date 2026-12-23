@@ -3,15 +3,10 @@
 
 What the area leaves out. The memo is `docs/spec/UIKit/StringMeasurement.md`.
 
-## Failing public probe
-
-- `context_shrink_fragment`: how far `minimumScaleFactor` shrinks text that does not fit, and the height it then
-  reports, cannot be told from this one record. It waits for further probes; until then such measuring traps.
-
 ## Unestablished cases
 
-The traps and choices listed under "Ended the process" and "Not probed" of the memo, the ones asked again and
-awaiting the oracle included.
+The traps and choices listed under "Ended the process" and "Not probed" of the memo. The shrinking rule of the memo is
+inferred from records.
 
 ## Left to later areas
 

@@ -134,12 +134,15 @@ Unless a size or face is named, BIZ UDGothic regular at 20 (a character is 10 wi
   (untouched values or those of the call). A new context's three values. `minimumScaleFactor` read back for 0.5, -1 and
   2. With 0.5 and "aaa bbb" at width 40, plain and fragment: whether measuring shrinks the text and what the factor
   reads.
-- U13. `usesDeviceMetrics`, plain and fragment: "a", "Ag", ".", "A V", " ", "" and "aa\nbb", in Liberation at 16:
-  origin and size from the glyph images; what spaces and empty text give; which origin it has together with fragment
-  mode.
-- U14. `truncatesLastVisibleLine`, no paragraph style: "aaa bbb ccc ddd" at width 50 with heights 20, 40, 1000, and with
-  the option alone (without fragment mode, D8). Whether it applies, the returned width (with the ellipsis, or the limit)
-  and height. The same with a single long word.
+- U13. `usesDeviceMetrics` gives the union of the glyphs' ink, from the baseline in plain mode, whatever the width
+  limit, and with y 0 on one line in fragment mode; several lines in fragment mode, wrapped ones included, give the
+  typographic rectangle. A blank glyph is an empty rectangle at its position, which the union takes only after another
+  glyph: " " and "" give zero, "   " x and width 4.445313 (`glyph_bounds_plain`, `glyph_bounds_fragment`,
+  `glyph_bounds_blank`, `glyph_bounds_wrapped_and_narrow`).
+- U14. In fragment mode, when lines are dropped, `truncatesLastVisibleLine` ends the last kept line in the longest
+  prefix of the rest of its hard line that fits with U+2026, white space before the ellipsis left out. Without fragment
+  mode it does nothing (`truncation_height_limits`, `truncation_long_word`, `truncation_without_fragment_origin`,
+  `truncation_proportional_cut`, `truncation_hard_break`, `truncation_cut_after_space`).
 - U15. `usesFontLeading` or `truncatesLastVisibleLine` or `optionsResolvesNatural...` alone against plain (D5 to D9).
 - U16. Several fonts on one line: BIZ 20 "aa" then Liberation 16 "gg". The height as the largest ascent plus the
   largest descent (20.99) or the largest line height (20); the same with `usesFontLeading`; in plain mode the y of the
@@ -172,9 +175,9 @@ Probes are of `conformance/probes/UIKit/StringMeasurement/`; BIZ is BIZ UDGothic
 - U7. Fragment mode breaks at line break opportunities, and inside a word that is wider than the limit; trailing white
   space does not count in the fit. The width is the widest line with its trailing space, cut to the limit; the origin is
   (0, 0) (`wrap_word_widths`, `wrap_runs_of_spaces`, `wrap_long_word`, `wrap_punctuation`, `wrap_proportional`).
-- U8. A width of 0, a negative width, `.greatestFiniteMagnitude` and `.infinity` set no limit (`limit_zero_width`,
-  `limit_negative`, `limit_greatest_finite`, `limit_infinite`). On one line a height of 0 or below changes nothing
-  (`limit_zero_height`).
+- U8. A width of 0, a negative width, `.greatestFiniteMagnitude` and `.infinity` set no limit, and so does a height of
+  0. A negative height keeps one line (`limit_zero_width`, `limit_negative`, `limit_greatest_finite`,
+  `limit_infinite`, `limit_zero_height`, `height_not_positive_several_lines`).
 - U9. Only whole lines within the height are kept, and always one (`height_limit_wrapped`, `height_limit_hard_breaks`).
 - U10, U11. A line is ascent plus descent, unrounded. `usesFontLeading` adds the leading to every line, the last one
   included, and in plain mode lowers the origin by it. `UIFont.lineHeight` of Liberation leaves the leading out.
@@ -184,8 +187,7 @@ Probes are of `conformance/probes/UIKit/StringMeasurement/`; BIZ is BIZ UDGothic
 - U12. A new context reads 0, 0 and a zero rectangle, and `minimumScaleFactor` reads back what was set. After measuring,
   `actualScaleFactor` is 1 and `totalBounds` the returned rectangle; plain mode does not shrink
   (`context_new_values`, `context_minimum_readback`, `context_after_measuring`, `context_nil_or_new`,
-  `context_shrink_plain`). `context_shrink_fragment` records, for a minimum of 0.5 and "aaa bbb" in 40 by 20, the
-  rectangle 39.375 by 40 and the factor 0.5625. The rule behind it is not known: measuring that would need it traps.
+  `context_shrink_plain`). Fragment mode shrinks: "Shrinking" below.
 - U13. `usesDeviceMetrics` gives the union of the glyphs' ink, from the baseline in plain mode and with y 0 on one line
   in fragment mode; "aa\nbb" in fragment mode gives the typographic rectangle. A blank glyph is an empty rectangle at
   its position, which the union takes only after another glyph: " " and "" give zero, "   " x and width 4.445313
@@ -205,28 +207,39 @@ Probes are of `conformance/probes/UIKit/StringMeasurement/`; BIZ is BIZ UDGothic
   truncation and natural alignment; `init(rawValue:)` keeps other bits (`option_raw_values`, `option_init_other_bits`,
   `option_set_union`).
 
+- Tabs past the twelfth stop: a tab at or past 336 has no width (`tab_stops_far_positions`).
+- The default font has no leading (`empty_default_font_leading`).
+- An empty line after the last line end takes that line end's font (`trailing_line_other_font`).
+
+## Shrinking
+
+With a context whose `minimumScaleFactor` is between 0 and 1, fragment mode shrinks text whose wrapped lines are
+together higher than the height limit. What follows is inferred: it is a rule that gives every record of
+`context_shrink_square_words`, `context_shrink_square_long_word`, `context_shrink_proportional_words`,
+`context_shrink_proportional_long_word`, `context_shrink_hard_breaks` and `context_shrink_fragment`.
+
+- A factor `f` sets each point size to `f` times the size, to the nearest quarter point.
+- A factor fits when the lines at those sizes are no higher than the limit and none ends inside a word.
+- The factor is found by halving the range from the minimum to 1, until it is narrower than 0.01; while nothing above
+  the minimum has fitted, halving goes on to seven steps. `actualScaleFactor` is the lower end, not rounded.
+- The width is that of the widest line at that factor; if it does not fit even so, trailing white space is left out.
+- The height is that of all the lines before shrinking, whatever the limit.
+
 ## Ended the process
 
 No documented precondition is known. Every trap is `nashiUnimplemented` for behavior that is not established: text
-without a font that is not empty, another attribute, a character without a glyph, a tab at or past 336, a NaN limit,
-a height of 0 or below over several lines, `usesFontLeading` on the default font, device metrics wider than the width
-limit, and a `minimumScaleFactor` between 0 and 1 (or NaN) on text that does not fit its hard lines.
+without a font that is not empty, another attribute, a character without a glyph, a NaN limit, device metrics of one
+line wider than the width limit in fragment mode, and, where text would shrink, a NaN `minimumScaleFactor`, a negative
+height, truncation or device metrics.
 
 ## Not probed
 
 Text without `.font` (D12): it needs Helvetica, which is no test font. Right-to-left text and complex scripts: no test
 font settles them here.
-Asked again after review, awaiting the oracle; until it answers, the target traps or keeps its choice:
+Also not probed, with what was chosen:
 
-- Shrinking: minima 0.3, 0.5 and 0.9, widths 30 to 60, heights 20, 40 and 1000, "aaa bbb" and "aaaaaaa" in both faces
-  (`context_shrink_square_words`, `context_shrink_square_long_word`, `context_shrink_proportional_words`,
-  `context_shrink_proportional_long_word`) and with a hard break (`context_shrink_hard_breaks`).
-- A height of 0 or below over several lines (`height_not_positive_several_lines`).
-- The ellipsis: its width and where the cut falls (`truncation_proportional_cut`, `truncation_hard_break`,
-  `truncation_cut_after_space`).
-- Device metrics of wrapped lines and of ink wider than the width limit (`glyph_bounds_wrapped_and_narrow`).
-- Tab stops at and past 336 (`tab_stops_far_positions`).
-- The default font's leading, on an empty string (`empty_default_font_leading`).
-- A line end of another font after the last line (`trailing_line_other_font`).
-
-Still not probed: kerning across a wrap; the target shapes each line on its own.
+- Shrinking with `usesFontLeading`, several fonts or a minimum close to 1: the same rule, each font scaled on its own.
+- Shrinking an empty string: it is not shrunk.
+- Shrinking with a negative height, truncation or device metrics: trapped.
+- Device metrics of one line wider than the width limit in fragment mode: "a" in Liberation at width 5.
+- Kerning across a wrap: a line is shaped on its own.
