@@ -520,6 +520,9 @@ answers apart:
   `linear_rgb_staged_conversion` shows that their bits differ for RGB.
 - Where an encoded destination saturates: `convert_large_extended_gray_to_extended_srgb` brackets the
   start of the plateau between 1.13e16 and 1.14e16. Inputs between the two would narrow it.
+- The exp2 polynomial and the logarithm's rounding: dense `Float` sweeps of one channel from sRGB
+  into extended sRGB, and between extended linear gray and generic gray both ways
+  (`docs/known-gaps/CoreGraphics/CGColor.md`, "Open: the arithmetic of the power").
 
 ## Further oracle questions
 
