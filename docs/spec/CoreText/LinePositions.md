@@ -6,7 +6,7 @@ caret offsets, the bounds with options and the pen offset for flush text. For La
 font. Documentation statements are own-words summaries of the cited pages. Making a line, its typographic bounds,
 its string range and the test fonts' registration are in [LineMeasure.md](LineMeasure.md).
 
-State of this memo (2026-12-22): the oracle has answered U1 to U48, and not U49. Probe names below are public probes of this area.
+State of this memo (2026-12-22): the oracle has answered U1 to U49. Probe names below are public probes of this area.
 
 ## Sources
 
@@ -195,17 +195,14 @@ Pen offset
   (`pen_offset_factors`).
 - U48. A space between two marks at an end stops the run, and a wrapped frame line's marks hang by their
   advances in the line shaped alone (`bounds_hanging_punctuation_arrangements`).
-
-## Asked, not yet answered
-
-- U49. Removed characters in Liberation Sans in further arrangements: two at the start (`\u{AD}\u{200B}ab`), one
-  alone (`\u{AD}`) and one between a kerned pair (`A\u{AD}V`), with glyph counts, offsets, carets and hits:
-  `offset_composed_character`, `carets_composed_character`, `hit_composed_character`.
+- U49. Removed characters at a line's start share one caret pair and one glyph, however many they are. One that
+  is the whole line has that pair at 0, answers index 0 before it and 1 from x = 0 on. A pair kerns across a
+  removed character, whose edge is the pair's (`offset_composed_character`, `carets_composed_character`,
+  `hit_composed_character`).
 
 ## Not probed
 
-- Two or more removed characters at a line's start (each is taken to have its own caret pair and glyph), a line
-  of nothing else, and one behind a line separator.
+- A removed character behind a line separator.
 - Right-to-left and mixed-direction text, where the two offsets of D1 differ: the positional functions trap.
   Settled by a Hebrew string in Liberation Sans, both offsets at every index and every caret call.
 - Hanging with a mark of the classes [opts] names that U37 does not list (U+FE50 to U+FE52,

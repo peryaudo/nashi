@@ -23,7 +23,7 @@ public typealias CFOptionFlags = UInt
 
 /// A character of a line that a caret can stand before and behind: its string indexes, counted
 /// from the line's start, and its two edges. CR and LF are two of them; a character that shaping
-/// removes belongs to the one before it and is one of its own only at the line's start.
+/// removes belongs to the one before it, and those at the line's start are one of their own.
 private struct CaretUnit {
     let start: Int
     var end: Int
@@ -84,9 +84,9 @@ private extension CTLine {
         var index = 0
         func append(_ length: Int, separator: Bool, removed: Bool = false) {
             let unit = CaretUnit(start: index, end: index + length, isRemoved: removed)
-            if removed, let last = groups.last?.last, !last.isRemoved {
+            if removed, !groups.isEmpty {
                 groups[groups.count - 1][groups[groups.count - 1].count - 1].end += length
-            } else if removed || separator || advances[index] != nil || groups.isEmpty {
+            } else if separator || advances[index] != nil || groups.isEmpty {
                 // A separator has no glyph and never takes a share of the one before it.
                 groups.append([unit])
             } else {
@@ -226,8 +226,10 @@ public func CTLineGetStringIndexForPosition(_ line: CTLine, _ position: CGPoint)
     let units = line.caretUnits(member: "CTLineGetStringIndexForPosition(_:_:)")
     // The empty line answers the value of kCFNotFound.
     guard !units.isEmpty else { return -1 }
-    // Removed characters at the start answer with the one behind them. A NaN x passes every middle.
-    let passed = units.drop { $0.isRemoved }.prefix { !(position.x < ($0.leading + $0.trailing) / 2) }
+    // Removed characters at the start answer with what is behind them, if anything is. A NaN x
+    // passes every middle.
+    let answering = units.count > 1 && units[0].isRemoved ? units.dropFirst() : units[...]
+    let passed = answering.prefix { !(position.x < ($0.leading + $0.trailing) / 2) }
     return line.range.location + (passed.last?.end ?? 0)
 }
 

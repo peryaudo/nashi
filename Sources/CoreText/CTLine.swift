@@ -58,8 +58,8 @@ public class CTLine: Hashable {
             let visible = String(text.filter { !$0.isLineSeparator })
             let (advance, count) = font.measure(visible, following: following, member: member)
             width = advance
-            // A removed character with no glyph before it to join counts as a glyph itself.
-            glyphCount = count + visible.prefix(while: { $0.isRemovedByShaping }).count
+            // Removed characters with no glyph before them to join count as one glyph.
+            glyphCount = count + (visible.first?.isRemovedByShaping == true ? 1 : 0)
                 + text.filter { $0.isLineSeparator }.utf16.count
             let reversed = visible.reversed()
             let suffix = reversed.prefix(while: { $0.isTrailingSpace })
