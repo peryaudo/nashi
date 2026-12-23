@@ -68,4 +68,14 @@ func probe_CoreText_LinePositions_pen_offset_factors(_ r: Recorder) {
     let word = makeLine("Hello", biz20)
     describe(word, "word")
     pen(word, "word.pen", [-1, 0, 0.3, 0.5, 1, 2], 200)
+    func named(_ value: Double) -> Any {
+        if value.isNaN { return "nan" }
+        if value.isInfinite { return value > 0 ? "inf" : "-inf" }
+        return value
+    }
+    let factors: [CGFloat] = [CGFloat.nan, CGFloat.infinity, -CGFloat.infinity]
+    r.record("word.nonfiniteFactor", factors.map { named(CTLineGetPenOffsetForFlush(word, $0, 200)) })
+    for (tag, width) in [("nanWidth", Double.nan), ("infiniteWidth", Double.infinity), ("negativeInfiniteWidth", -Double.infinity)] {
+        r.record("word." + tag, ([0, 0.5, 1] as [CGFloat]).map { factor in named(CTLineGetPenOffsetForFlush(word, factor, width)) })
+    }
 }

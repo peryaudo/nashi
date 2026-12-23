@@ -32,7 +32,7 @@ func probe_CoreText_LinePositions_hit_composed_character(_ r: Recorder) {
         }
         #endif
     }
-    for file in ["BIZUDGothic-Regular"] {
+    for file in ["BIZUDGothic-Regular", "LiberationSans-Regular"] {
         guard let url = fontURL(file) else {
             r.record("testFontAvailable", false)
             return
@@ -77,4 +77,32 @@ func probe_CoreText_LinePositions_hit_composed_character(_ r: Recorder) {
     let selector = makeLine("\u{845B}\u{E0100}本", biz20)
     describe(selector, "selector")
     hits(selector, "selector.hits", steps(-1, 41, 2.5))
+    guard let lib16 = checkedFont("LiberationSans", 16) else { return }
+    let softInside = makeLine("a\u{AD}b", lib16)
+    describe(softInside, "softInside")
+    hits(softInside, "softInside.hits", steps(-1, 24, 0.625))
+    let softStart = makeLine("\u{AD}ab", lib16)
+    describe(softStart, "softStart")
+    hits(softStart, "softStart.hits", steps(-1, 24, 0.625))
+    let zeroInside = makeLine("a\u{200B}b", lib16)
+    describe(zeroInside, "zeroInside")
+    hits(zeroInside, "zeroInside.hits", steps(-1, 24, 0.625))
+    let zeroStart = makeLine("\u{200B}ab", lib16)
+    describe(zeroStart, "zeroStart")
+    hits(zeroStart, "zeroStart.hits", steps(-1, 24, 0.625))
+    let joinerInside = makeLine("a\u{2060}b", lib16)
+    describe(joinerInside, "joinerInside")
+    hits(joinerInside, "joinerInside.hits", steps(-1, 24, 0.625))
+    let joinerStart = makeLine("\u{2060}ab", lib16)
+    describe(joinerStart, "joinerStart")
+    hits(joinerStart, "joinerStart.hits", steps(-1, 24, 0.625))
+    let markInside = makeLine("a\u{FEFF}b", lib16)
+    describe(markInside, "markInside")
+    hits(markInside, "markInside.hits", steps(-1, 24, 0.625))
+    let markStart = makeLine("\u{FEFF}ab", lib16)
+    describe(markStart, "markStart")
+    hits(markStart, "markStart.hits", steps(-1, 24, 0.625))
+    let softKana = makeLine("\u{65E5}\u{AD}\u{672C}", biz20)
+    describe(softKana, "softKana")
+    hits(softKana, "softKana.hits", steps(-1, 41, 2.5))
 }

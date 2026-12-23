@@ -150,4 +150,29 @@ func probe_CoreText_LinePositions_bounds_hanging_punctuation_arrangements(_ r: R
     describe(kernQuotes, "kernQuotes")
     bounds(kernQuotes, "kernQuotes.none", [])
     bounds(kernQuotes, "kernQuotes.hanging", .useHangingPunctuation)
+    let splitTail = makeLine("ab. .", biz20)
+    describe(splitTail, "splitTail")
+    bounds(splitTail, "splitTail.none", [])
+    bounds(splitTail, "splitTail.hanging", .useHangingPunctuation)
+    let splitHead = makeLine(". \"ab", biz20)
+    describe(splitHead, "splitHead")
+    bounds(splitHead, "splitHead.none", [])
+    bounds(splitHead, "splitHead.hanging", .useHangingPunctuation)
+    let splitQuote = makeLine("ab\" .", biz20)
+    describe(splitQuote, "splitQuote")
+    bounds(splitQuote, "splitQuote.none", [])
+    bounds(splitQuote, "splitQuote.hanging", .useHangingPunctuation)
+    for (tag, text, width) in [("closing", "A\u{2019}\u{2019}A", 15), ("opening", "A\u{2018}\u{2018}A", 15), ("spaced", "ar. ar.", 30)] {
+        let string = NSAttributedString(string: text, attributes: [NSAttributedString.Key(kCTFontAttributeName as String): lib16]) as CFAttributedString
+        let path = CGPath(rect: CGRect(x: 0, y: 0, width: CGFloat(width), height: 200), transform: nil)
+        let frame = CTFramesetterCreateFrame(CTFramesetterCreateWithAttributedString(string), CFRangeMake(0, 0), path, nil)
+        let found = CTFrameGetLines(frame) as? [CTLine] ?? []
+        r.record(tag + ".lines", found.count)
+        for (number, line) in found.prefix(2).enumerated() {
+            let key = tag + String(number)
+            describe(line, key)
+            bounds(line, key + ".none", [])
+            bounds(line, key + ".hanging", .useHangingPunctuation)
+        }
+    }
 }

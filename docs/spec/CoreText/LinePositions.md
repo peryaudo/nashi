@@ -6,7 +6,7 @@ caret offsets, the bounds with options and the pen offset for flush text. For La
 font. Documentation statements are own-words summaries of the cited pages. Making a line, its typographic bounds,
 its string range and the test fonts' registration are in [LineMeasure.md](LineMeasure.md).
 
-State of this memo (2026-12-22): the oracle has answered U1 to U45. Probe names below are public probes of this area.
+State of this memo (2026-12-22): the oracle has answered U1 to U45, and not U46 to U48. Probe names below are public probes of this area.
 
 ## Sources
 
@@ -186,17 +186,22 @@ Pen offset
 - U45. U+3000 and U+00A0 at the end of a line are left out under hanging punctuation as a space is; 。 before a
   U+3000 stays in (`bounds_hanging_punctuation_arrangements`).
 
+## Asked, not yet answered
+
+- U46. Default ignorables that are a `Character` of their own (U+00AD, U+200B, U+2060, U+FEFF), inside a line and at
+  its start: `offset_composed_character`, `carets_composed_character`, `hit_composed_character`.
+- U47. NaN and infinite positions: `hit_latin_edges`. NaN and infinite flush factors and widths:
+  `pen_offset_factors`.
+- U48. Hanging punctuation where a space lies between two marks at an end, and on the lines of a wrapped frame
+  whose marks kern with what follows: `bounds_hanging_punctuation_arrangements`.
+
 ## Not probed
 
 - Right-to-left and mixed-direction text, where the two offsets of D1 differ: the positional functions trap.
   Settled by a Hebrew string in Liberation Sans, both offsets at every index and every caret call.
 - Hanging with a mark of the classes [opts] names that U37 does not list (U+FE50 to U+FE52,
   other dashes and quotation marks): traps. BIZ UDGothic and Liberation Sans lack U+2011 and U+FE50 to U+FE52.
-- Marks behind a space behind a mark: the run ends at the space.
-- Hanging beside kerning between a hanging mark and the text, and in a wrapped frame line: the line is shaped
-  alone.
 - Language extents in weights other than 400 and 700, and in italic or slanted faces: trap.
 - A font with optical bounds of its own (an `opbd` table): the test fonts have none.
-- NaN and infinite inputs: a NaN x answers the first index; a NaN flush factor or width gives 0.
 - A line without string access (D2, D5): no public way to make one is documented here.
 - An invalid line (D9): the Swift signature takes a non-optional line.

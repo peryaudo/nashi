@@ -32,7 +32,7 @@ func probe_CoreText_LinePositions_offset_composed_character(_ r: Recorder) {
         }
         #endif
     }
-    for file in ["BIZUDGothic-Regular"] {
+    for file in ["BIZUDGothic-Regular", "LiberationSans-Regular"] {
         guard let url = fontURL(file) else {
             r.record("testFontAvailable", false)
             return
@@ -78,4 +78,32 @@ func probe_CoreText_LinePositions_offset_composed_character(_ r: Recorder) {
     let selector = makeLine("\u{845B}\u{E0100}本", biz20)
     describe(selector, "selector")
     offsets(selector, "selector", [0, 1, 2, 3, 4])
+    guard let lib16 = checkedFont("LiberationSans", 16) else { return }
+    let softInside = makeLine("a\u{AD}b", lib16)
+    describe(softInside, "softInside")
+    offsets(softInside, "softInside", [0, 1, 2, 3])
+    let softStart = makeLine("\u{AD}ab", lib16)
+    describe(softStart, "softStart")
+    offsets(softStart, "softStart", [0, 1, 2, 3])
+    let zeroInside = makeLine("a\u{200B}b", lib16)
+    describe(zeroInside, "zeroInside")
+    offsets(zeroInside, "zeroInside", [0, 1, 2, 3])
+    let zeroStart = makeLine("\u{200B}ab", lib16)
+    describe(zeroStart, "zeroStart")
+    offsets(zeroStart, "zeroStart", [0, 1, 2, 3])
+    let joinerInside = makeLine("a\u{2060}b", lib16)
+    describe(joinerInside, "joinerInside")
+    offsets(joinerInside, "joinerInside", [0, 1, 2, 3])
+    let joinerStart = makeLine("\u{2060}ab", lib16)
+    describe(joinerStart, "joinerStart")
+    offsets(joinerStart, "joinerStart", [0, 1, 2, 3])
+    let markInside = makeLine("a\u{FEFF}b", lib16)
+    describe(markInside, "markInside")
+    offsets(markInside, "markInside", [0, 1, 2, 3])
+    let markStart = makeLine("\u{FEFF}ab", lib16)
+    describe(markStart, "markStart")
+    offsets(markStart, "markStart", [0, 1, 2, 3])
+    let softKana = makeLine("\u{65E5}\u{AD}\u{672C}", biz20)
+    describe(softKana, "softKana")
+    offsets(softKana, "softKana", [0, 1, 2, 3])
 }

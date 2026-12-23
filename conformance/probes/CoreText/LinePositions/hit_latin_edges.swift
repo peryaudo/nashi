@@ -71,4 +71,7 @@ func probe_CoreText_LinePositions_hit_latin_edges(_ r: Recorder) {
     let word = makeLine("Hello", biz20)
     describe(word, "word")
     hits(word, "word.hits", [-10, 0, 4.9, 5, 5.1, 9.9, 10, 10.1, 14.9, 15, 15.1, 50, 150])
+    hits(word, "word.nonfiniteX", [Double.nan, Double.infinity, -Double.infinity])
+    hits(word, "word.nanY", [2, 12, 48], Double.nan)
+    hits(word, "word.infiniteY", [2, 12, 48], Double.infinity)
 }
