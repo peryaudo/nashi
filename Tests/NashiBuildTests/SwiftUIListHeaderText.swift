@@ -62,16 +62,6 @@ private struct Screen {
         case "secondary-of-color": _ = screen(VStack { Text("Marsh").foregroundStyle(.secondary) }.foregroundStyle(.red))
         case "color-name": _ = screen(Text("Marsh").foregroundStyle(.blue))
         case "font-weight": _ = Font.Weight.medium
-        case "dark-switch": _ = screen(Toggle(isOn: .constant(true)) { Text("Marsh") }, dark: true)
-        case "dark-navigation": _ = screen(NavigationStack { List { Text("Marsh") }.navigationTitle("Quail") }, dark: true)
-        case "dark-control": darkWindow(holding: UISwitch(frame: .zero))
-        case "dark-bar": darkWindow(holding: UINavigationBar(frame: .zero))
-        case "dark-divider": _ = screen(Divider().colorScheme(.dark))
-        case "dark-progress": _ = screen(ProgressView().colorScheme(.dark))
-        case "dark-toggle": _ = screen(Toggle(isOn: .constant(true)) { Text("Marsh") }.colorScheme(.dark))
-        case "dark-slider": _ = screen(Slider(value: .constant(0.5)).colorScheme(.dark))
-        case "dark-picker":
-            _ = screen(Picker("Marsh", selection: .constant(0)) { Text("Quail").tag(0) }.pickerStyle(.segmented).colorScheme(.dark))
         case nil: checks()
         default: preconditionFailure("unknown case")
         }
@@ -90,12 +80,21 @@ private struct Screen {
         namedColors()
         dynamicBackground()
         unpaintedShapes()
+        // The target gives an app's own UISwitch no drawing in either style; laying it out is all.
+        _ = drawsInDarkWindow(UISwitch(frame: .zero))
+        let control = UIControl(frame: .zero)
+        control.backgroundColor = .red
+        precondition(drawsInDarkWindow(control), "An app's own control draws in a dark window")
+        let bar = UINavigationBar(frame: .zero)
+        bar.setItems([UINavigationItem(title: "Heron")], animated: false)
+        precondition(drawsInDarkWindow(bar), "A navigation bar draws in a dark window")
+        darkChrome()
     }
 
-    private static func screen<V: View>(_ root: V, dark: Bool = false) -> Screen {
+    private static func screen<V: View>(_ root: V, dark: Bool = false, height: CGFloat = 640) -> Screen {
         let read = Measurements()
         let host = UIHostingController(rootView: root.onPreferenceChange(Frames.self) { read.frames = $0 })
-        let window = UIWindow(frame: CGRect(x: 0, y: 0, width: 402, height: 640))
+        let window = UIWindow(frame: CGRect(x: 0, y: 0, width: 402, height: height))
         window.overrideUserInterfaceStyle = dark ? .dark : .light
         window.rootViewController = host
         window.makeKeyAndVisible()
@@ -182,11 +181,77 @@ private struct Screen {
         }
     }
 
-    private static func darkWindow(holding view: UIView) {
-        let window = UIWindow(frame: CGRect(x: 0, y: 0, width: 100, height: 100))
+    /// Lays out and renders a view in a window whose style is dark, and says whether it drew anything.
+    private static func drawsInDarkWindow(_ view: UIView) -> Bool {
+        let window = UIWindow(frame: CGRect(x: 0, y: 0, width: 200, height: 100))
         window.overrideUserInterfaceStyle = .dark
+        window.backgroundColor = .blue
+        view.frame = CGRect(x: 0, y: 0, width: 200, height: 44)
         window.addSubview(view)
+        window.isHidden = false
+        defer { window.isHidden = true }
         window.layoutIfNeeded()
+        let format = UIGraphicsImageRendererFormat()
+        format.scale = 1
+        let image = UIGraphicsImageRenderer(size: window.bounds.size, format: format).image { _ in
+            _ = window.drawHierarchy(in: window.bounds, afterScreenUpdates: true)
+        }
+        var bytes = [UInt8](repeating: 0, count: 200 * 100 * 4)
+        bytes.withUnsafeMutableBytes { buffer in
+            let context = CGContext(data: buffer.baseAddress, width: 200, height: 100, bitsPerComponent: 8,
+                                    bytesPerRow: 200 * 4, space: CGColorSpace(name: CGColorSpace.sRGB)!,
+                                    bitmapInfo: CGImageAlphaInfo.premultipliedLast.rawValue)!
+            context.draw(image.cgImage!, in: CGRect(x: 0, y: 0, width: 200, height: 100))
+        }
+        return stride(from: 0, to: 200 * 44 * 4, by: 4).contains { bytes[$0..<$0 + 3] != [0, 0, 255] }
+    }
+
+    /// SwiftUI's controls, divider and navigation stack draw under a dark color scheme, however it was set.
+    private static func darkChrome() {
+        func draws<V: View>(_ view: V, _ name: String) {
+            for dark in [false, true] {
+                // The padding keeps the background beside a view as wide as the screen.
+                let content = VStack { view.padding(4).measured("view") }
+                let result = dark ? screen(content, dark: true, height: 240) : screen(content.colorScheme(.dark), height: 240)
+                precondition(result.ink("view") != result.background(beside: "view"), "\(name) draws dark")
+            }
+        }
+        draws(Divider(), "Divider")
+        draws(Toggle(isOn: .constant(true)) { Text("Marsh") }, "Toggle")
+        draws(Slider(value: .constant(0.5)), "Slider")
+        // A spinner is slow to render to an image and the target gives a segmented control no pixels:
+        // the view the hosting view gains for each is what is checked.
+        func mounts<V: View>(_ view: V, _ name: String) {
+            for dark in [false, true] {
+                let host = UIHostingController(rootView: view.colorScheme(.dark))
+                let window = UIWindow(frame: CGRect(x: 0, y: 0, width: 100, height: 100))
+                window.overrideUserInterfaceStyle = dark ? .dark : .light
+                window.rootViewController = host
+                window.makeKeyAndVisible()
+                window.layoutIfNeeded()
+                precondition(!host.view.subviews.isEmpty, "\(name) lays out dark")
+                window.isHidden = true
+                window.rootViewController = nil
+            }
+        }
+        mounts(ProgressView(), "ProgressView")
+        mounts(Picker("Marsh", selection: .constant(0)) { Text("Quail").tag(0) }.pickerStyle(.segmented), "Picker")
+        let stack = NavigationStack {
+            List {
+                Section {
+                    Text("Marsh").measured("row")
+                } header: {
+                    Text("Quail").measured("header")
+                }
+            }.navigationTitle("Heron")
+        }
+        for result in [screen(stack, dark: true), screen(stack.colorScheme(.dark))] {
+            for key in ["row", "header"] {
+                let frame = result.frames[key]!
+                precondition(result.ink(key) != result.background(beside: key), "A stack's list draws its \(key)")
+                precondition(frame.width > 0 && frame.height > 0, "A stack's list lays out its \(key)")
+            }
+        }
     }
 
     /// A dynamic background follows the window's style, set before or after the view joins it.

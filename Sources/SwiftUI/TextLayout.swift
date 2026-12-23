@@ -64,11 +64,6 @@ extension EnvironmentValues {
         color.resolvedColor(with: UITraitCollection(userInterfaceStyle: colorScheme == .dark ? .dark : .light))
     }
 
-    /// What draws fixed light colors has no dark ones to draw.
-    internal func requireLightColors(_ member: String) {
-        if colorScheme == .dark { nashiUnimplemented(member) }
-    }
-
     /// The color of content drawn in its own style over the environment's, else in the level its place gives.
     internal func foregroundColor(own: ForegroundPaint? = nil) -> UIColor {
         let outer = foregroundPaint

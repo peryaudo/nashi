@@ -343,9 +343,6 @@ scheme of hosted content follows `overrideUserInterfaceStyle` of its view or of 
 
 - `Font.system(size:weight:design:)` with a size that is not finite or not above zero, or with a design other than the default.
 - The `ShapeStyle` colors other than `.black`, `.clear`, `.red` and `.white`, whose values no source read here gives, and the `Font.Weight` members `ultraLight`, `thin`, `medium`, `heavy` and `black`.
-- A view that draws light colors of its own, shown under a dark style: a control, a navigation bar (so a `NavigationStack`), a search bar, a text view, a template image. Dynamic
-  `backgroundColor`s resolve with the style.
-- What SwiftUI draws in fixed light colors, under a dark color scheme: `Divider`, `ProgressView`, `Toggle`, `Slider`, a segmented `Picker` and `NavigationStack` with its bar and search field.
 - `foregroundStyle(_:)` with a style other than a `Color`, `.primary` or `.secondary`; `.secondary` over a color set around it; `fill(_:style:)` with a hierarchical style.
 
 Not probed, with what the target does:
@@ -354,6 +351,8 @@ Not probed, with what the target does:
 - A separator before a plain section's first row: none. A snapshot of a plain list would settle it.
 - The row background in the dark style: `systemBackground` in the plain style, `secondarySystemGroupedBackground` otherwise. A sample point of a dark row would settle it.
 - A header of a section nested in a section, which is an ordinary row: it keeps the header's font and color. A recording of its text would settle it.
+- Under a dark style, controls, bars, search bars, text views, template images, `Divider`, `ProgressView`, `Toggle`, `Slider`, a segmented `Picker` and the chrome of a
+  `NavigationStack`: they keep the light colors the target draws them in; dynamic `backgroundColor`s follow the style. A dark snapshot of each would settle it.
 - `.secondary` outside a list header: `secondaryLabel`, one level below the label as in a header. A sample point of such a text would settle it.
 - An unpainted shape in a list header: the header's color. A sample point of such a shape would settle it.
 - `.primary` over a color set around it: that color. A sample point of such a text would settle it.
