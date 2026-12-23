@@ -439,3 +439,9 @@ or (252, 252, 255). The target draws no shape behind either: one recording of ea
 ### Not probed
 
 - The dark appearance, and a back button that shows a title.
+- The font and width of a bar button's text, and the 14 points on each side of it: the global frames of the label's text and of the shape for
+  `Text` labels `Close`, `Allow Push` and `Done` as the only item, on a root screen and in a sheet, beside the widths of those texts at
+  regular, medium and semibold weight would settle them.
+- The shape around several items: its frame and the labels' for two buttons with other titles and for three, from separate `toolbar` modifiers
+  and from one `ToolbarItemGroup`.
+- The shape around a label that is not a `Text`: its frame and the label's for colored rectangles 10, 40 and 100 wide.
