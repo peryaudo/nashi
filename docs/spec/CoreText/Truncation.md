@@ -189,11 +189,13 @@ Justification: where the room goes (s is the font size; U+0020 and U+00A0 are sp
     kana beside an ideograph) share the whole room without limit, and a line with none gets nil
     (`justify_japanese`, `justify_single_word`, `justify_japanese_punctuation`, `source_justified`).
   - Beside spaces, kana gaps shrink as Latin ones do. An ideograph or punctuation mark before a space makes a
-    gap that shrinks as a space does; in such a line all of these share the room equally. When that is more
-    than 11s/256 each, a gap from an ideograph to a Latin letter, and a gap from a Latin letter to an
-    ideograph together with the space before that letter, first take up to 11s/256 each of what is beyond
-    that. A full-width character before a space does not shrink where a Latin letter stands before it, and the
-    gap from a Latin letter that begins the line to an ideograph does not shrink (`justify_japanese`).
+    gap that shrinks as a space does, but not where a Latin letter stands before it. Where a line has
+    ideographs or punctuation, the spaces and these gaps shrink first, equally, each by up to 11s/256. Then a
+    gap between Latin letters shrinks by d, while d/2 is taken from each gap from an ideograph to a Latin
+    letter, from each gap from a Latin letter to an ideograph that does not stand before a space, and from
+    each space before a Latin letter, until d = 11s/128. A space before an ideograph or punctuation mark gives
+    no such d/2. The rest comes from the spaces and the gaps that shrink as they do, equally
+    (`justify_japanese`).
 - J8. Pair kerning stays, and joined glyphs stay joined (`justify_kerned_and_joined`).
 - J9. The range, glyph count, ascent, descent and leading are the source's (`justify_result_queries`). A source
   of several fonts is justified as one of one font but for the sizes of its gaps (`source_justified`). A glyph
@@ -238,14 +240,6 @@ Public probes of `conformance/probes/CoreText/Truncation/`, by point.
 | J7, J8, J9 | justify_squeeze, justify_kerned_and_joined, justify_result_queries |
 | R1 | type_raw_values |
 
-## Added after the answers above, not yet answered
-
-These inputs were added to the probes named; the oracle has not answered them.
-
-| Inputs | Probes |
-|---|---|
-| Squeezing spaced text where a Latin letter beside an ideograph follows or precedes another letter in mid-line | justify_japanese |
-
 ## Not probed
 
 Trapping unless said otherwise:
@@ -260,9 +254,10 @@ Trapping unless said otherwise:
   end; spaces of different gap sizes (the inputs of
   `source_justified` with spaces in a 32-point token ask 115 points of a 110-point line, which stays whole, so
   they make no such line); squeezing without spaces between Latin and Japanese characters or between
-  a kana and punctuation; squeezing letter gaps beside spaces other than between Latin letters or between kana,
-  and in a line with a gap that shrinks as a space a gap between Latin and Japanese characters other than those
-  above (among them a Latin letter after another letter, before an ideograph).
+  a kana and punctuation; squeezing letter gaps beside spaces other than between Latin letters or between kana
+  in a line without ideographs or punctuation; in a line with them, a gap between Latin and Japanese
+  characters other than between a Latin letter and an ideograph, a gap between kana, a space before kana,
+  and a space before a Latin letter where no letter gap shrinks.
 - Tabs with the system font: not probed here, since the area measures with the test fonts only and the target
   declares no call that makes a system `CTFont`. A tab in such a line stops with `nashiUnimplemented`.
 - Right-to-left, mixed-direction and complex scripts, and removed characters such as U+00AD: the positional

@@ -535,11 +535,6 @@ public func CTLineCreateJustifiedLine(
         guard let size = groups[index].glyphs.first?.font.size ?? line.font?.size else { nashiUnimplemented(member) }
         return size
     }
-    /// Whether the gap is between a Latin letter and an ideograph.
-    func mixes(_ index: Int) -> Bool {
-        let pair = (Script(groups[index].character), Script(groups[index + 1].character))
-        return pair == (.latin, .ideograph) || pair == (.ideograph, .latin)
-    }
     // A gap has the mean size of the glyphs beside it.
     func gap(_ index: Int) -> CGFloat { (size(index) + size(index + 1)) / 2 }
     let spaceSizes = Set((spaces + doubled + fullWidth).map(gap))
@@ -554,7 +549,9 @@ public func CTLineCreateJustifiedLine(
         added = Array(repeating: .nan, count: last)
         for index in letters { added[index] = gap(index) * (room.isNaN ? -11.0 / 128 : 37.0 / 128) }
     } else if room < 0 && spaces.count + doubled.count > 0
-                && (!fullWidth.isEmpty || letters.contains(where: { mixes($0) })) {
+                && (!fullWidth.isEmpty || letters.contains(where: {
+                    Script(groups[$0].character).isFullWidth || Script(groups[$0 + 1].character).isFullWidth
+                })) {
         guard doubled.isEmpty else { nashiUnimplemented(member) }
         func script(_ index: Int) -> Script { Script(groups[index].character) }
         // A full-width character before a space gives as a space does, but not one behind a Latin
@@ -567,30 +564,41 @@ public func CTLineCreateJustifiedLine(
                 gaps.append(index)
             }
         }
-        // Between full-width characters nothing moves. From an ideograph to a Latin letter the gap
-        // gives; from a Latin letter to an ideograph it gives only with a space before the letter,
-        // which gives as much again.
-        var narrowed: [[Int]] = []
-        for index in letters {
-            switch (script(index), script(index + 1)) {
-            case let (a, b) where a.isFullWidth && b.isFullWidth: continue
-            case (.ideograph, .latin): narrowed.append([index])
-            case (.latin, .ideograph) where index == first: continue
-            case (.latin, .ideograph) where spaces.contains(index - 1): narrowed.append([index, index - 1])
-            default: nashiUnimplemented(member)
-            }
-        }
-        // Spaces give up to their first limit, then those gaps up to as much, then the spaces.
+        // Those give up to their first limit. Then Latin letter gaps give d, and d/2 is given by a
+        // gap between a Latin letter and an ideograph (none where the ideograph stands before a
+        // space) and by a space before a Latin letter. The rest comes from the first ones.
         let quantum = unit * 11 / 256
         var amount = -room
-        let beyond = amount - CGFloat(gaps.count) * quantum
-        let targets = narrowed.flatMap { $0 }
-        if beyond > 0 && !targets.isEmpty {
-            let each = min(quantum, beyond / CGFloat(targets.count))
-            for index in targets { added[index] -= each }
-            amount -= each * CGFloat(targets.count)
+        if amount > CGFloat(gaps.count) * quantum {
+            var weights: [(index: Int, weight: CGFloat)] = []
+            for index in letters {
+                switch (script(index), script(index + 1)) {
+                case let (a, b) where a.isFullWidth && b.isFullWidth: continue
+                case (.latin, .latin): weights.append((index, gap(index) / unit))
+                case (.ideograph, .latin): weights.append((index, gap(index) / unit / 2))
+                case (.latin, .ideograph):
+                    if !fullWidth.contains(index + 1) { weights.append((index, gap(index) / unit / 2)) }
+                default: nashiUnimplemented(member)
+                }
+            }
+            let lettersGive = !weights.isEmpty
+            for index in spaces {
+                switch script(index + 1) {
+                case .latin:
+                    // Not recorded without a letter gap that gives.
+                    guard lettersGive else { nashiUnimplemented(member) }
+                    weights.append((index, 0.5))
+                case .ideograph, .punctuation: continue
+                default: nashiUnimplemented(member)
+                }
+            }
+            let total = weights.reduce(0) { $0 + $1.weight }
+            if total > 0 {
+                let each = min(unit * 11 / 128, (amount - CGFloat(gaps.count) * quantum) / total)
+                for (index, weight) in weights { added[index] -= each * weight }
+                amount -= each * total
+            }
         }
-        guard !gaps.isEmpty else { nashiUnimplemented(member) }
         for index in gaps { added[index] -= amount / CGFloat(gaps.count) }
     } else {
         if room < 0 && spaces.isEmpty && doubled.isEmpty {
