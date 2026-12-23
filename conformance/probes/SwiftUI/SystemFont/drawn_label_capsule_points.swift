@@ -157,7 +157,7 @@ func probe_SwiftUI_SystemFont_drawn_label_capsule_points(_ r: Recorder) {
     let pictured = Journal()
     observe(r, "image", pictured, NavigationStack {
         Listed().toolbar { ToolbarItem {
-            Button(action: {}, label: { Image(uiImage: picture).renderingMode(.original).background { Marker(journal: pictured, name: "label") } })
+            Button(action: {}, label: { Image(uiImage: picture.withRenderingMode(.alwaysOriginal)).background { Marker(journal: pictured, name: "label") } })
         } }
     })
     let narrow = Journal()
