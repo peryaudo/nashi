@@ -706,6 +706,9 @@ simulator's behavior is not observed.
   colors; the depth and color type for 2- and 4-bit gray, indexed images, gray with alpha and a
   `decode` array; `pHYs` and the JFIF density at scales that are not whole, and the Exif orientation
   and resolution tags; `pngData()` of a masked image and of a half-float image with extended range.
+  Also unrecorded are the lengths of the PNG chunks and the bytes of `iDOT`, `iCCP` and `eXIf`,
+  which would take each chunk's body for gray, mask, alpha-only, wide and RGBA images of two sizes,
+  and the JPEG `DQT` tables, which would take qualities 0, 0.1, 0.25, 0.5, 0.75, 0.9 and 1.
 - U48: encoding a genuine non-mask CGImage with alphaInfo.alphaOnly.
   The direct gray-space CGImage initializer returned nil in the initial
   UIImage oracle run. The optional nil-space CGContext initializer followed
