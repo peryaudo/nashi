@@ -48,9 +48,17 @@
         [0.0, 0.0, 31.140625, 53.625],
         [0.0, 0.0, 31.140625, 53.625]
       ]
+    },
+    {
+      "key": "cut.h18",
+      "kind": "value",
+      "value": [
+        [0.0, 0.0, 33.796875, 17.875],
+        [0.0, 0.0, 33.796875, 17.875]
+      ]
     }
   ],
   "schema": 1,
   "screenshots": [],
-  "source_sha256": "5185955ec03352f4e9260d482c39456fd3dd2faa132c7d6a5f4b27ae6de48b6b"
+  "source_sha256": "a5427cbafecf5ecaac3440c8037d1beffba76dee89dadcb56afff983eb03cfea"
 }
