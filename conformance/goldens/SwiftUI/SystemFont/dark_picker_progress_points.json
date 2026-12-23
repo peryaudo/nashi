@@ -1,0 +1,38 @@
+{
+  "probe": "SwiftUI/SystemFont/dark_picker_progress_points",
+  "records": [
+    {
+      "key": "trackPoint",
+      "kind": "sample",
+      "value": [0.109804, 0.109804, 0.121569, 1.0]
+    },
+    {
+      "key": "selectedPoint",
+      "kind": "sample",
+      "value": [0.352941, 0.352941, 0.372549, 1.0]
+    },
+    {
+      "key": "border1Brightest",
+      "kind": "sample",
+      "value": [0.352941, 0.352941, 0.372549, 1.0]
+    },
+    {
+      "key": "selectedTitleBrightest",
+      "kind": "sample",
+      "value": [1.0, 1.0, 1.0, 1.0]
+    },
+    {
+      "key": "unselectedTitleBrightest",
+      "kind": "sample",
+      "value": [1.0, 1.0, 1.0, 1.0]
+    },
+    {
+      "key": "spinnerBrightest",
+      "kind": "sample",
+      "value": [0.431373, 0.431373, 0.447059, 1.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a2ee84744f7726f7824a1b49224564accfcbfd59d00bc618860cfbd032a948c9"
+}
