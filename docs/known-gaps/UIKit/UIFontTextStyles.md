@@ -61,6 +61,10 @@ with both values per probe in [SystemFont](SystemFont.md):
 
 Height and vertical metrics of the system `UIFont` match.
 
+No record gives the `CTFont` of the system font: its metrics, its name, or the bounds and width of its `CTLine` for these
+strings. The `japanese_ctline_*` probes made a font by an unknown name, which is Helvetica. The target declares no
+constructor of the system `CTFont` (`CTFontCreateUIFontForLanguage`), so whether it could match those values is open.
+
 Limits that no record covers:
 
 - Only the weights regular and bold exist. An italic system font draws Japanese upright.

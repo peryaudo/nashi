@@ -55,14 +55,15 @@ character classes, with other sizes and strings. It has no preferred font.
 The face is BIZ UDGothic (ADR-0295); this is a choice of Nashi's, not an observation. Where it differs from A2, A4 and A5
 is listed in [the gaps of SystemFont](../../known-gaps/UIKit/SystemFont.md).
 
-- The system font (`UIFont`'s system factories and text styles, a `CTFont` whose name finds no registered font, SwiftUI's
-  system `Font`) draws each character with Liberation Sans if it has it, else with BIZ UDGothic. A SwiftUI named font
+- The system font (`UIFont`'s system factories and text styles, SwiftUI's system `Font`), and a `CTFont` whose name finds
+  no registered font, which on the simulator is Helvetica and not the system font (A4) but takes the same faces here, draws each character with Liberation Sans if it has it, else with BIZ UDGothic. A SwiftUI named font
   goes to its own face, then Liberation Sans, then BIZ UDGothic. A `UIFont` or `CTFont` by name does not cascade.
 - Semibold and heavier weights take BIZ UDGothic Bold, the others Regular; a `CTFont` takes Regular.
 - A width is the sum of the widths of the runs, each shaped in its own face. No kerning or shaping crosses two faces.
 - `ascender`, `descender`, `leading`, `lineHeight` and the height of measured text stay those of the Latin face (A1).
 - `CTLineGetTypographicBounds` takes ascent, descent and leading from the faces that serve the line (A5). Frames of a
-  `CTFramesetter` keep the line spacing of the font.
+  `CTFramesetter` keep the line spacing of the font. A5 is the record of that same call, a `CTFont` by an unknown name;
+  it says nothing of a `CTFont` of the system font, for which the target has no constructor.
 - The faces are the ones `nashi build` stages, or those `NASHI_SYSTEM_FONT_JAPANESE_REGULAR` and
   `NASHI_SYSTEM_FONT_JAPANESE_BOLD` name.
 
