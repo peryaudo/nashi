@@ -93,4 +93,11 @@ func probe_CoreText_LineDrawing_frame_two_lines(_ r: Recorder) {
     origins("origins", made)
     CTFrameDraw(made, context)
     sample("pixels", context, [(39, 165), (38, 90), (55, 70), (55, 90), (55, 165)])
+    guard checkedFont(48) != nil, let other = canvas() else { return }
+    var stretch = CGAffineTransform(a: 2, b: 0, c: 0, d: 1.5, tx: 0, ty: 0)
+    let stretched = CTFontCreateWithName("LiberationSans" as CFString, 48, &stretch)
+    let tall = frame("I\nI", stretched, CGRect(x: 10, y: 10, width: 230, height: 220))
+    origins("matrixFont.origins", tall)
+    CTFrameDraw(tall, other)
+    sample("matrixFont.pixels", other, [(23, 190), (23, 150), (23, 100), (23, 60), (40, 190)])
 }

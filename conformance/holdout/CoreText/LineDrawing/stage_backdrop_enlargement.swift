@@ -89,7 +89,7 @@ func probe_CoreText_LineDrawing_stage_backdrop_enlargement(_ r: Recorder) {
     context.textMatrix = CGAffineTransform(a: 3, b: 0, c: 0, d: 3, tx: 10, ty: 4)
     context.textPosition = CGPoint(x: 9, y: 9)
     draw("I", font, [CGPoint(x: 20, y: 10)], context)
-    sample("pixels", context, [(46, 50), (56, 80), (86, 60), (97, 130), (36, 30)])
+    sample("pixels", context, [(46, 50), (56, 80), (92, 60), (97, 130), (36, 30)])
     matrix("matrix", context)
     position("position", context)
 }

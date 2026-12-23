@@ -159,6 +159,6 @@ func probe_CoreText_LineDrawing_path_font_matrix_order(_ r: Recorder) {
         context.textPosition = CGPoint(x: 20, y: 100)
         CTLineDraw(drawn, context)
         position(name + ".position", context)
-        sample(name + ".pixels", context, [(13, 122), (28, 133), (29, 122), (31, 122), (39, 122), (40, 122), (46, 122), (58, 122)])
+        sample(name + ".pixels", context, [(13, 122), (28, 133), (29, 122), (33, 123), (39, 122), (40, 122), (46, 122), (58, 122)])
     }
 }

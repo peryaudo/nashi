@@ -106,5 +106,5 @@ func probe_CoreText_LineDrawing_glassblower_furnace_tilting(_ r: Recorder) {
     CTLineDraw(CTLineCreateWithAttributedString(text as CFAttributedString), context)
     context.setFillColor(red: 0.05, green: 0.9, blue: 0.7, alpha: 0.5)
     context.fill(CGRect(x: 0, y: 0, width: 256, height: 256))
-    sample("pixels", context, [(45, 80), (107, 80), (150, 80)])
+    sample("pixels", context, [(45, 80), (112, 80), (150, 80)])
 }

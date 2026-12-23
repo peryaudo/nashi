@@ -150,15 +150,22 @@ Later questions
 - U32. Under `.fillClip` the second color run of a line is painted after the first run clips, so it does not
   show, and the two clips intersect (`mode_painted_clips`).
 
+## Asked, not yet answered
+
+The probes named record these; the goldens on hand do not hold the new records yet.
+
+- U33. A frame of a font with a matrix (2, 1.5): the line origins, and where its lines are drawn
+  (`frame_two_lines`). The implementation does not implement such a frame.
+
 ## Not probed
 
 Each names what the implementation does and the inputs that would settle it.
 
 - A font matrix whose a or d is zero or negative: paths and `CTFontDrawGlyphs` apply it to outlines; its
   lines and vertical metrics are not implemented (draw and measure with a = -1, then d = 0).
-- The x height and frames of a font with a matrix, and the offset of a combining mark in a line of one, are not
-  observed: x height and frames are not implemented, and the offset goes by a and d (read the x height, lay out
-  a frame, and draw a mark, with the matrix (0.8, 0.6, -0.6, 0.8)).
+- The x height of a font with a matrix, and the offset of a combining mark in a line of one, are not observed:
+  the x height is not implemented, and the offset goes by a and d (read the x height and draw a mark with the
+  matrix (0.8, 0.6, -0.6, 0.8)).
 - Under a clip mode, a `CTFontDrawGlyphs` call without any outline leaves nothing to paint, as the space line
   does, and `strokeClip` and `fillStrokeClip` clip each color run before the next is painted, as `fillClip` does (a
   space glyph, and a line of two colors, then a fill).
