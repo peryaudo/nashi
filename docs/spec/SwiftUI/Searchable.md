@@ -169,6 +169,11 @@ No documentation page read above gives this geometry. The target applies it to a
   centred on its end. The upper material region is gone.
 - P4. The field holds the compact magnifier, a 2 by 22 insertion point after the text (text origin 124/3, y 8), two hidden selection ends at the text origin and an empty
   anchor 3 points below the insertion point; the clear image keeps its place from the trailing edge.
+- P4a. While the search is presented a second scroll view, private and in a private superview, is under the hosting view,
+  visible with alpha 1 (`SwiftUI/List/searchable_indicator_presented_state`, `searchable_second_scroll_class`,
+  `searchable_second_scroll_visibility`). The target makes the view that holds P4's insertion point, selection ends and
+  anchor that scroll view. That this view is the one iOS scrolls is not established; its frame and content size did not
+  agree between the oracle's runs.
 - P5. A hidden bar with one 45-point button lies below the screen. What it is for is unknown. The button's image view has its frame at (34/3, 35/3), 67/3 by 21, and its
   layer position at (67/6, 21/2), with an identity transform. The target gets both with an anchor point of (-1/134, -1/18); the recording does not hold the anchor point.
 - P6. A row removed by the filter keeps its cell, hidden. This also shows in `SwiftUI/SystemFont/search_transition_binding_update`, without a presented search.

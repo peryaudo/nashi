@@ -4162,7 +4162,8 @@ private struct NavigationScreenIdentity: Hashable {
 
 // What a focused search field adds: the insertion point, the two ends of a collapsed selection
 // and an empty anchor below the insertion point (docs/spec/SwiftUI/Searchable.md, "Presented search").
-@MainActor private final class NavigationSearchEditingView: UIView {
+// It is the second, private scroll view of a presented search (SwiftUI/List/searchable_second_scroll_class).
+@MainActor private final class NavigationSearchEditingView: UIScrollView {
     private let caret = UIView(frame: .zero)
     private let handles = [NavigationSearchSelectionHandle(frame: .zero), NavigationSearchSelectionHandle(frame: .zero)]
     private let anchor = UIView(frame: .zero)
@@ -4170,6 +4171,8 @@ private struct NavigationScreenIdentity: Hashable {
     override init(frame: CGRect) {
         super.init(frame: frame)
         isUserInteractionEnabled = false
+        clipsToBounds = false
+        contentInsetAdjustmentBehavior = .never
         caret.backgroundColor = UIColor(red: 0, green: 136 / 255, blue: 1, alpha: 1)
         addSubview(caret)
         for handle in handles { addSubview(handle) }

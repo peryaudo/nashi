@@ -293,9 +293,12 @@ Indicator length of content that fits
   (`SwiftUI/List/indicator_rows_rest`, `indicator_rows_change`). A changed bottom safe area and a presented search give
   it the S29 length, with the lower padding the larger of the bottom inset and 62, or the keyboard's inset
   (`indicator_bottom_inset`; for the keyboard, the app's step `search` below). `indicator_sheet` keeps 7 points while a
-  sheet covers the list and after dismissal. The presented search of fitting rows
-  and its second scroll view are asked by `searchable_indicator_presented_state` and the `searchable_second_scroll_*`
-  probes (all `SwiftUI/List`), which have no golden yet: nothing of them is established by a probe.
+  sheet covers the list and after dismissal. A presented search of three 50-point
+  rows gives the list the indicator frame (396, 115, 3, 289), content size 402 by 295 and adjusted insets 62 and 405
+  (`SwiftUI/List/searchable_indicator_presented_state`). A second scroll view is then under the hosting view (the same
+  probe), of a private class in a superview of a private class (`searchable_second_scroll_class`), not hidden and with
+  alpha 1 (`searchable_second_scroll_visibility`). The oracle's runs did not agree on its frame and bounds or its
+  content size (`searchable_second_scroll_frame`, `_content`, quarantined).
 - The recorded trees `apps/clean-architecture-swiftui/recorded-trees.json` show 229 in step `search` and 139 in `back`,
   and 543 2/3 in `flag` and `close`, after a sheet opened by a tap in the list, where `indicator_sheet` shows no change.
 - A touch takes the new frame, not the sheet (`Tests/HiddenIndicatorApp/recorded-trees.json`). A pushed large-title list

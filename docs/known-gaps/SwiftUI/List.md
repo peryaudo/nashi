@@ -270,23 +270,27 @@ content that change while the screen is covered. The overlay controls are not af
 
 ## The indicator of rows that fit
 
-Item `UIKit/HiddenIndicatorLength` (memo `docs/spec/UIKit/UIScrollView.md`, S31). The public `SwiftUI/List` judge
-reports 61/67 with one quarantined. Beside the four scrolling probes above, one fails and one is not judged:
+Item `UIKit/HiddenIndicatorLength` (memo `docs/spec/UIKit/UIScrollView.md`, S31). Item `SwiftUI/ListQuarantined` judged the
+public `SwiftUI/List` probes at 69/76 with two quarantined. Beside the four scrolling probes above, one fails:
 
 | Public probe | What differs or is waited for |
 |---|---|
-| `searchable_indicator_presented_state`, `searchable_second_scroll_class`, `_frame`, `_content`, `_visibility` | Asked again in place of the quarantined `indicator_search` ([below](#the-search-probes-asked-again)). No golden yet. The oracle once counted two scroll views while the search is presented, the target has one, and what the second one is stays open, so none is made up. |
 | `indicator_sheet` | The probe names `NavigationBarItem.TitleDisplayMode` through `navigationBarTitleDisplayMode(.large)`, which the target does not declare. |
+| `searchable_second_scroll_frame`, `searchable_second_scroll_content` | Quarantined, without a golden ([below](#the-second-scroll-view-of-a-presented-search)). |
 
-### The search probes asked again
+### The second scroll view of a presented search
 
-The oracle's runs agreed on `indicator_search` before it recorded the class, superview, frame, content size and visibility
-of the scroll views after the first (commit `04e72bce49`, golden removed by `adce0af826`), and did not agree once it did.
-The quarantine line did not say which record varied. That probe is discarded (ADR-0075). Its earlier records are now asked
-by `searchable_indicator_presented_state`, and the added ones by `searchable_second_scroll_class`,
-`searchable_second_scroll_frame`, `searchable_second_scroll_content` and `searchable_second_scroll_visibility`, one record
-family each. Until the oracle answers, what they record is open, not verified against the oracle. A probe of this group
-that the oracle's runs do not agree on stays quarantined, and its records stay open.
+`indicator_search` was quarantined after it came to describe the scroll views after the first. It is discarded (ADR-0075)
+and asked again in five probes, one record family each. Three have goldens and pass:
+`searchable_indicator_presented_state` (two scroll views while the search is presented),
+`searchable_second_scroll_class` (the second one and its superview are of private classes) and
+`searchable_second_scroll_visibility` (not hidden, alpha 1).
+
+The quarantine of `searchable_second_scroll_frame` (window frame and bounds) and `searchable_second_scroll_content`
+(content size) cannot be cleared: the oracle's three runs did not agree on them, so §7.2 gives them no golden. The
+quarantine lines do not say which record varied or why. On the target the second scroll view is the private view that holds
+the field's insertion point and selection ends. Its place in the hierarchy, frame, bounds and content size are not verified
+against the oracle.
 
 A touch in a list whose rows fit gives its indicator a new frame (`Tests/HiddenIndicatorApp/recorded-trees.json`,
 step `touch`). The same recording shows 24 points in step `push`, right after the list is pushed; the target keeps 7
