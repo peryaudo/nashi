@@ -28,9 +28,7 @@ says so. Read from the topic lists under https://developer.apple.com/documentati
   `CGFont`, with options, for a string, for the user interface, and as a changed copy; traits, variations,
   features, tables, character sets, glyph lookup, advances and bounds; the full, display and localized names;
   the bounding box, underline and slant metrics. A font matrix other than nil or the identity.
-- **Font manager**: everything but `CTFontManagerRegisterFontsForURL` in the process scope: registration of
-  several files, unregistration other than of a file registered in the process scope, the persistent and user scopes, descriptors from files or data, and error cases beyond the three
-  process registration errors observed in `registration_error_details`.
+- **Font manager**: what [FontRegistration](FontRegistration.md) lists.
 - `CTFontManagerScope.session` has an entry for macOS only and no declaration.
 - The type identifiers (`CTFontGetTypeID` and the like) and the functions of `CFArray`, `CFAttributedString` and
   `CFURL`.
@@ -56,11 +54,6 @@ that name the font measure it.
 
 Open, not verified against the oracle (each needs a probe the closed set does not hold):
 
-- **`CTFontManagerUnregisterFontsForURL`, process scope.** No golden records its result or effect. To settle it:
-  register `LiberationSans-Regular.ttf` from its URL, make a font, unregister twice, and record for each call the
-  return value, whether the error was filled, and its domain and code; after the first call, whether
-  `CTFontCreateWithName("LiberationSans", 16)` still has that PostScript name, and the width of a line made with
-  the earlier font.
 - **Kerning across a break that follows no space.** The recorded paragraphs show it only after a trailing space;
   the target keeps it here too. To settle it: frame "AVAVAVAVAVAV" in Liberation Sans 16 at a width that breaks
   between characters, and record each line's range, typographic width and glyph count.

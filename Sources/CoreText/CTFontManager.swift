@@ -22,25 +22,23 @@ public func CTFontManagerRegisterFontsForURL(
     _ fontURL: CFURL, _ scope: CTFontManagerScope,
     _ error: UnsafeMutablePointer<Unmanaged<CFError>?>?
 ) -> Bool {
-    guard scope == .process else { nashiUnimplemented("CTFontManagerRegisterFontsForURL(_:_:_:)") }
-    guard fontURL.isFileURL else {
-        nashiUnimplemented("CTFontManagerRegisterFontsForURL(_:_:_:)")
-    }
-    guard let failure = fontRegistry.register(fontURL.path) else { return true }
-    if let error {
-        let value = NSError(domain: "com.apple.CoreText.CTFontManagerErrorDomain", code: failure.rawValue, userInfo: nil)
-        error.pointee = Unmanaged.passRetained(unsafeBitCast(value, to: CFError.self))
-    }
-    return false
+    let failure = refusal(of: scope, member: "CTFontManagerRegisterFontsForURL(_:_:_:)") ?? register(fontURL)
+    return answer(failure, fontURL, error)
 }
 
 public func CTFontManagerUnregisterFontsForURL(
     _ fontURL: CFURL, _ scope: CTFontManagerScope,
     _ error: UnsafeMutablePointer<Unmanaged<CFError>?>?
 ) -> Bool {
-    // The error of a URL that nothing was registered from is not observed.
-    guard scope == .process, fontURL.isFileURL, fontRegistry.unregister(fontURL.path) else {
-        nashiUnimplemented("CTFontManagerUnregisterFontsForURL(_:_:_:)")
-    }
-    return true
+    let failure = refusal(of: scope, member: "CTFontManagerUnregisterFontsForURL(_:_:_:)") ?? unregister(fontURL)
+    return answer(failure, fontURL, error)
+}
+
+private func answer(
+    _ failure: CTFontManagerError?, _ url: URL, _ error: UnsafeMutablePointer<Unmanaged<CFError>?>?
+) -> Bool {
+    guard let failure else { return true }
+    // The pointer is left alone on success (error_pointer_prefilled_on_success).
+    error?.pointee = Unmanaged.passRetained(unsafeBitCast(fontError(failure, url), to: CFError.self))
+    return false
 }

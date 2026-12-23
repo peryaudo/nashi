@@ -4,8 +4,8 @@
 Spec memo for the font manager of Core Text: registering and unregistering font files, the names it then offers,
 and its errors. Documentation statements are own-words summaries of the cited pages.
 
-State of this memo (2026-12-23): written from the documentation and the goldens of CoreText/LineMeasure. No probe of
-this area has run.
+State of this memo (2026-12-23): written from the documentation, the goldens of CoreText/LineMeasure and those of
+this area.
 
 ## Sources
 
@@ -110,64 +110,92 @@ Goldens in `conformance/goldens/CoreText/LineMeasure/`.
 - A handler may run after the call returns or on another thread: wait for `done` with a time limit, and record
   whether it had been called when the call returned.
 
-## Unspecified: confirm with a probe
+## Oracle answers
+
+Goldens in `conformance/goldens/CoreText/FontRegistration/`; each answer names the probe of that name. All errors
+below, but the POSIX one, have the domain `com.apple.CoreText.CTFontManagerErrorDomain` (`error_constants`, the
+text of `kCTFontManagerErrorDomain`; `kCTFontManagerErrorFontURLsKey` is `CTFontManagerErrorFontURLs`) and hold
+under that key an array of one URL, and a localized description.
 
 Values
-- U1. The raw values of the 17 cases, and which cases have the codes 105, 101 and 104 of O2. `init(rawValue:)` for
-  -1, 0, 100 and numbers next to the recorded values of the cases that are no case's value: nil or which value.
-- U2. The text of `kCTFontManagerErrorDomain` and of `kCTFontManagerErrorFontURLsKey`; equality of the first with
-  the domain of O2.
+
+- U1. The raw values are 101 to 107 for the first seven cases of the table above, 201 to 203 for the next three and
+  301 to 307 for the last seven (`error_raw_values`). `init(rawValue:)` gives a value that keeps the number for
+  every integer tried: -5 to 1000, `Int.min` and `Int.max` (`error_raw_value_init`).
+- U2. Above.
 
 The handler
-- U3. One good file, two good files, an empty array, each with a handler: the number of calls, and per call the
-  number of errors and `done`; called before the return or after; on the main thread or not.
-- U4. One good file and one missing: whether the good one is registered; errors in one call or several; whether the
-  call with errors has `done` false and a final call follows.
-- U5. Returning false against true at the first error, with a bad URL first and a good one after it, and two bad
-  ones: number of calls, and whether the good file is registered.
-- U6. A nil handler: whether registration and unregistration still happen.
-- U7. What an error holds under the URLs key: URLs or descriptors (D3), how many, and whether the failures of one
-  cause share one error. Other keys of `userInfo`.
+
+- U3. One call, `done` true, before the call returns, on the calling thread; no errors for good files
+  (`register_array_one_file`, `register_array_two_files`, `register_array_handler_thread`,
+  `unregister_array_two_files`). An empty array, registering or unregistering: one error of `NSPOSIXErrorDomain`
+  22 with no `userInfo` (`register_array_empty`).
+- U4. The good file is registered; still one call (`register_array_one_missing`).
+- U5. The returned value changes nothing: a good file after a bad one is registered either way
+  (`register_handler_false_bad_first`, `register_handler_true_bad_first`, the two `two_bad` probes).
+- U6. A nil handler still registers and unregisters (`register_array_nil_handler`, `unregister_array_nil_handler`).
+- U7. One error for each failing URL, in the order of the input, each with its one URL (`error_urls_same_cause`,
+  `error_urls_mixed_causes`).
 
 Registration
-- U8. Error code of `RegisterFontURLs` and of `UnregisterFontURLs` for: a missing file; a text file; an empty file; a
-  directory; the same file registered before; one URL twice in one array; a file not registered. Also whether
-  each equals the code of the single-URL call.
-- U9. A copy of a registered test font at another path (same PostScript name): success, or which code; after it,
-  what unregistering the original and the copy answers.
-- U10. `enabled` false: whether the font is found by name and listed, what a second registration with true answers,
-  and what unregistration answers.
-- U11. A URL that is not a file URL (`https:`): result and code.
-- U12. A nil error pointer for a failing call: returns false, or the process ends. A pointer holding a value before
-  a successful call: left, or set to nil.
+
+- U8. Array and single-URL calls give the same code: missing file 101; text file, empty file or directory 104;
+  the same file again, also twice in one array, 105; unregistering what is not registered 201
+  (`register_array_*`, `unregister_array_not_registered`).
+- U9. A copy of a registered font at another path: 305. Unregistering the original succeeds and removes the name;
+  unregistering the copy then answers 201 (`copy_with_same_name`).
+- U10. With `enabled` false the font is found by name and listed, and registering it again with true answers 105;
+  unregistration succeeds (`disabled_registration`).
+- U11. An `https:` URL: 101, in both calls (`non_file_url`).
+- U12. With a nil error pointer the call returns false (`nil_error_pointer_failure`). A successful call leaves what
+  the pointer held (`error_pointer_prefilled_on_success`).
 
 Unregistration
-- U13. `UnregisterFontsForURL`, each with return value, error code and lookup by name afterwards: after a
-  registration; a second time; a file never registered; a missing file; a text file; a file deleted after its
-  registration; the same file through another path (a symbolic link).
-- U14. After a failed second registration, whether one unregistration removes the font or registrations are counted.
-- U15. A font made before the unregistration: its PostScript name and the width of a line made after it.
-- U16. Mixing the calls: registered by `RegisterFontURLs` and unregistered by `UnregisterFontsForURL`, and the
-  reverse (D4).
-- U17. Registering again after unregistering: whether it succeeds and the name is found.
+
+- U13. After a registration it succeeds and the name is gone; a second time, a file never registered, a missing
+  file, a text file and a symbolic link to the registered file give 201, and the registration stays. A file
+  deleted after its registration still unregisters (`unregister_*`).
+- U14. Registrations are not counted: one unregistration removes the font (`unregister_after_double_registration`).
+- U15. A font made before keeps its name and widths (`font_kept_after_unregistration`).
+- U16. The array and single-URL calls undo each other (`mixed_array_then_single`, `mixed_single_then_array`).
+- U17. Registering again succeeds (`register_again_after_unregister`).
 
 Scopes
-- U18. For each of `none`, `process`, `persistent` and `init(rawValue:)` 3: register a test font of the app bundle
-  with `RegisterFontsForURL` and `RegisterFontURLs`; success or code, whether the name is found. `user` is
-  `persistent` (O3). A scope is accepted when registration succeeds. `session` has no iOS declaration.
-- U19. Cross-scope: registered in `process`, unregistered in `persistent` and the reverse; one file registered in
-  both scopes: the second answer, and whether it stays findable after one is undone.
-- U20. A file outside the bundle (a copy in the temporary directory) in the persistent and process scopes: success,
-  or which code.
+
+- U18. `none` and `process` are accepted. `persistent` is refused: the single-URL calls, registering and
+  unregistering, answer 307; the array calls answer 302 with a localized failure reason. The raw value 3 is
+  refused with 307 by both (`scope_*`).
+- U19. A registration in `process` is not undone by `persistent`, which answers 307; after a refused persistent
+  registration `process` unregistration answers 201 (`cross_scope_*`, `both_scopes`).
+- U20. A file outside the bundle registers in the process scope and answers 307 in the persistent one
+  (`outside_bundle_*`).
 
 The lists
-- U21. Before registration, after it, and after unregistration: membership of the Liberation Sans names in both
-  lists, the count differences, and the occurrences of the family name with both faces registered.
-- U22. Whether the BIZ names of `UIAppFonts` are listed.
-- U23. Whether the names of a persistent registration and of one with `enabled` false are listed.
+
+- U21. A registered face adds its PostScript name and its family name, each once; two faces of one family add the
+  family once; unregistration removes them (`list_names_single_face`, `list_family_both_faces`).
+- U22. The fonts of `UIAppFonts` are listed (`list_bundled_app_fonts`).
+- U23. A font registered with `enabled` false is listed (`disabled_registration`); a persistent registration is
+  refused, so it adds nothing (`scope_persistent`).
 
 ## Not probed
 
+The target's choice is named with each; the inputs given would settle it.
+
+- The text of the localized description and failure reason: the probes record the keys only. The target's words are
+  its own. Record both strings of each error.
+- The order of the two lists. The target sorts by `String` order; only registered fonts are listed. Record the
+  relative order of two test families and of the faces of each.
+- `none` against `process`: whether one undoes the other's registration. The target treats them as one. Register in
+  one, unregister in the other.
+- `persistent` and the raw value 3 with a missing file or a file that is no font: the target answers for the scope.
+- The persistent array calls with two URLs: the target gives one error of 302 for each. An empty array in a refused
+  scope: the target gives the POSIX error.
+- A scope of raw value 4 or more: the target traps. Record codes for 4, 5 and `UInt32.max`.
+- A file that may not be read: the target answers 102 (D8's `insufficientPermissions`).
+- Unregistering a URL that is not a file URL: the target answers 201.
+- The same file by another spelling of its path: the target compares the path text, so registering it answers 305
+  and unregistering it 201, as for a symbolic link.
 - Unregistering a BIZ file of `UIAppFonts`: it would change the other probes of the run. A separate app with its own
   `UIAppFonts` font would settle it.
 - Collections (TTC, OTC) (D1): there is no test collection.

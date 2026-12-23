@@ -280,11 +280,13 @@ private struct GlyphOutline {
     }
 }
 
-// Domain and codes observed by registration_error_details (spec memo U4).
+// The codes of CTFontManagerError (docs/spec/CoreText/FontRegistration.md).
 public enum FontRegistrationFailure: Int {
     case fileNotFound = 101
+    case insufficientPermissions = 102
     case invalidFontData = 104
     case alreadyRegistered = 105
+    case duplicatedName = 305
 }
 
 // Each configured face is loaded lazily, at the first request for that face.
@@ -356,11 +358,12 @@ public final class FontRegistry: Sendable {
 
     public func register(_ path: String) -> FontRegistrationFailure? {
         guard let face = FontFace(path: path) else {
-            return access(path, F_OK) == 0 ? .invalidFontData : .fileNotFound
+            guard access(path, F_OK) == 0 else { return .fileNotFound }
+            return access(path, R_OK) == 0 ? .invalidFontData : .insufficientPermissions
         }
         return faces.withLock { faces in
             let key = face.postScript.lowercased()
-            guard faces[key] == nil else { return .alreadyRegistered }
+            if let other = faces[key] { return other.path == path ? .alreadyRegistered : .duplicatedName }
             faces[key] = (face, path)
             return nil
         }
@@ -373,6 +376,10 @@ public final class FontRegistry: Sendable {
             faces[key] = nil
             return true
         }
+    }
+
+    public func registeredFaces() -> [FontFace] {
+        faces.withLock { $0.values.map(\.face) }
     }
 
     public func lookup(_ name: String) -> FontFace? {

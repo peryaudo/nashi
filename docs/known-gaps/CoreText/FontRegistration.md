@@ -5,6 +5,15 @@ Font manager API that this area leaves out. None of it has an entry or a declara
 https://developer.apple.com/documentation/coretext/core-text-functions and
 https://developer.apple.com/documentation/coretext/core-text-constants on 2026-12-23.
 
+All public probes of the area pass.
+
+## Inputs that trap
+
+No golden or page read decides these, so they reach `nashiUnimplemented`:
+
+- a scope of a raw value above 3, in all four registration calls;
+- an element of `fontURLs` that is not a URL.
+
 ## Needs CGFont
 
 `CGFont` is not declared (see [CGContext](../CoreGraphics/CGContext.md)).
