@@ -87,4 +87,66 @@ func probe_CoreText_StringAttributes_tracking_grapheme_clusters(_ r: Recorder) {
     let spaced = line(text(pair, japanese, [key(kCTTrackingAttributeName): 10.0]))
     measure("surrogates.tracked", spaced)
     offsets("surrogates", spaced, pair.utf16.count)
+    func bounds(_ name: String, _ made: CTLine, _ options: CTLineBoundsOptions) {
+        let box = CTLineGetBoundsWithOptions(made, options)
+        r.record(name, box, as: .geometry)
+    }
+    // A 256 by 256 white bitmap; points are in its own coordinates, y upward from the bottom.
+    func canvas() -> CGContext {
+        let context = CGContext(data: nil, width: 256, height: 256, bitsPerComponent: 8, bytesPerRow: 0,
+                                space: CGColorSpaceCreateDeviceRGB(),
+                                bitmapInfo: CGImageAlphaInfo.premultipliedLast.rawValue)!
+        context.saveGState()
+        context.setFillColor(red: 1, green: 1, blue: 1, alpha: 1)
+        context.fill(CGRect(x: 0, y: 0, width: 256, height: 256))
+        context.restoreGState()
+        return context
+    }
+    func draw(_ string: NSAttributedString, _ context: CGContext, _ x: CGFloat = 20, _ y: CGFloat = 80) {
+        context.textPosition = CGPoint(x: x, y: y)
+        CTLineDraw(line(string), context)
+    }
+    // Where the ink of each horizontal band lies, as [first row, last row, first column, last column]
+    // from the bottom upward, so that a mark clear of its base has a band of its own.
+    func ink(_ name: String, _ context: CGContext) {
+        let bytes = context.data!.assumingMemoryBound(to: UInt8.self)
+        var bands: [[Int]] = []
+        var previous = -2
+        for y in 0..<256 {
+            let start = (255 - y) * context.bytesPerRow
+            var first = -1, last = -1
+            for x in 0..<256 where bytes[start + x * 4] < 128 {
+                if first < 0 { first = x }
+                last = x
+            }
+            if first < 0 { continue }
+            if y == previous + 1 {
+                let band = bands[bands.count - 1]
+                bands[bands.count - 1] = [band[0], y, min(band[2], first), max(band[3], last)]
+            } else {
+                bands.append([y, y, first, last])
+            }
+            previous = y
+        }
+        r.record(name, bands)
+    }
+    // "T" with a macron and "x" with a circumflex have no precomposed character.
+    for (name, each) in [("macron", "T\u{0304}a"), ("circumflex", "x\u{0302}a")] {
+        let cases: [(String, NSAttributedString.Key, Int, Int)] = [("tracking", key(kCTTrackingAttributeName), 0, 3),
+                                                                  ("kern", key(kCTKernAttributeName), 0, 3),
+                                                                  ("kernOnBase", key(kCTKernAttributeName), 0, 1),
+                                                                  ("kernOnMark", key(kCTKernAttributeName), 1, 1)]
+        var made: [(String, NSAttributedString)] = [("untracked", text(each, font(regular, 100)))]
+        for (spacing, attribute, location, length) in cases {
+            let string = text(each, font(regular, 100))
+            string.addAttribute(attribute, value: 30.0, range: NSRange(location: location, length: length))
+            made.append((spacing, string))
+        }
+        for (spacing, string) in made {
+            let context = canvas()
+            draw(string, context)
+            ink(name + "." + spacing + ".ink", context)
+            bounds(name + "." + spacing + ".path", line(string), .useGlyphPathBounds)
+        }
+    }
 }

@@ -112,4 +112,32 @@ func probe_CoreText_StringAttributes_underline_none_and_unknown(_ r: Recorder) {
         draw(text("I", font(regular, 128), [key(kCTUnderlineStyleAttributeName): raw]), context)
         column("raw" + String(raw), context, 24)
     }
+    func row(_ name: String, _ context: CGContext, _ y: Int) {
+        r.record(name, runs(256) { painted(context, $0, y) })
+    }
+    // The middle of the lowest painted stretch of a column, or 0 when the column is white.
+    func lowest(_ context: CGContext, _ x: Int) -> Int {
+        guard let first = runs(256, { painted(context, x, $0) }).first else { return 0 }
+        return (first[0] + first[1]) / 2
+    }
+    // The low four bits whole, then other bits alone and beside `single`.
+    for raw in 1...15 {
+        let context = canvas()
+        draw(text("I", font(regular, 128), [key(kCTUnderlineStyleAttributeName): raw]), context)
+        column("low" + String(raw), context, 24)
+    }
+    for pattern in [0x100, 0x200, 0x300, 0x400] {
+        let context = canvas()
+        draw(text("IIIIII", font(regular, 128), [key(kCTUnderlineStyleAttributeName): 8 | pattern]), context)
+        column("eight" + String(pattern) + ".column", context, 21)
+        row("eight" + String(pattern) + ".row", context, lowest(context, 21))
+    }
+    for bit in [0x10, 0x20, 0x40, 0x80, 0x800, 0x1000, 0x8000, 0x10000, 0x40000000] {
+        for (name, raw) in [("alone", bit), ("single", bit | 1)] {
+            let context = canvas()
+            draw(text("IIIIII", font(regular, 128), [key(kCTUnderlineStyleAttributeName): raw]), context)
+            column("bit" + String(bit) + "." + name + ".column", context, 21)
+            row("bit" + String(bit) + "." + name + ".row", context, lowest(context, 21))
+        }
+    }
 }

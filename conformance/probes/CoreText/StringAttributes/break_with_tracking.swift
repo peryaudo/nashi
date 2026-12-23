@@ -99,4 +99,18 @@ func probe_CoreText_StringAttributes_break_with_tracking(_ r: Recorder) {
         inspect("every" + String(width), framed(every, CGRect(x: 0, y: 0, width: CGFloat(width), height: 120)))
     }
     suggest("suggested", every, 75)
+    // A frame of exactly the size the framesetter suggests for the same string.
+    func fitted(_ name: String, _ string: NSAttributedString, _ width: CGFloat) {
+        let setter = CTFramesetterCreateWithAttributedString(string as CFAttributedString)
+        let size = CTFramesetterSuggestFrameSizeWithConstraints(setter, CFRangeMake(0, 0), nil,
+                                                               CGSize(width: width, height: 10000), nil)
+        r.record(name + ".size", [Double(size.width), Double(size.height)], as: .geometry)
+        inspect(name, framed(string, CGRect(origin: .zero, size: size)))
+    }
+    let wide = text("aaa bbb", face, [key(kCTTrackingAttributeName): 10.0])
+    fitted("oneLine", wide, 10000)
+    fitted("oneLineLast", last, 10000)
+    fitted("severalLines", every, 75)
+    fitted("severalWide", text("aaa bbb ccc", face, [key(kCTTrackingAttributeName): 10.0]), 80)
+    fitted("forced", text("aaa\nbbb", face, [key(kCTTrackingAttributeName): 10.0]), 10000)
 }

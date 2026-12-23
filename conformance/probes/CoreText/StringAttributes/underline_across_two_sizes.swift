@@ -114,4 +114,35 @@ func probe_CoreText_StringAttributes_underline_across_two_sizes(_ r: Recorder) {
     column("second", context, 37)
     let at = lowest(context, 22)
     row("row", context, at)
+    // A small underlined character beside a larger one that is not underlined, or otherwise.
+    let style = key(kCTUnderlineStyleAttributeName), shift = key(kCTBaselineOffsetAttributeName)
+    let single = Int(CTUnderlineStyle.single.rawValue), thick = Int(CTUnderlineStyle.thick.rawValue)
+    let cases: [(String, A, A)] = [("plain", [style: single], [:]),
+                                   ("raised", [style: single, shift: 20.0], [:]),
+                                   ("lowered", [style: single, shift: -12.0], [:]),
+                                   ("otherStyle", [style: single], [style: thick]),
+                                   ("otherOffset", [style: single], [style: single, shift: 20.0]),
+                                   ("raisedBoth", [style: single, shift: 20.0], [style: single])]
+    for (name, small, large) in cases {
+        let pair = text("I", font(regular, 48), small)
+        pair.append(text("I", font(regular, 128), large))
+        let drawn = canvas()
+        draw(pair, drawn)
+        column(name + ".small", drawn, 22)
+        column(name + ".large", drawn, 37)
+        row(name + ".row", drawn, lowest(drawn, 22))
+    }
+    for (name, offset) in [("largeFirst", 0.0), ("largeFirstRaised", 20.0)] {
+        let pair = text("I", font(regular, 128))
+        pair.append(text("I", font(regular, 48), [style: single, shift: offset]))
+        let drawn = canvas()
+        draw(pair, drawn)
+        column(name + ".small", drawn, 58)
+        row(name + ".row", drawn, lowest(drawn, 58))
+    }
+    for (name, offset) in [("alone", 0.0), ("aloneRaised", 20.0)] {
+        let drawn = canvas()
+        draw(text("I", font(regular, 48), [style: single, shift: offset]), drawn)
+        column(name, drawn, 22)
+    }
 }
