@@ -8,3 +8,7 @@ text.
   attributes other than the font; runs (`CTRun`, `CTLineGetGlyphRuns`), so a result's glyphs are not read one by
   one.
 - Truncation by a paragraph style's line break mode in frames, and `CTTypesetter`.
+- The inputs listed under "Not probed" in [the memo](../../spec/CoreText/Truncation.md), where the functions
+  trap: among them other white space at a cut, trailing white space with `start` or `middle`, the offsets of a
+  line truncated without a token, and justification with tabs, several fonts or consecutive spaces squeezed.
+- No public probe of the area is left failing.

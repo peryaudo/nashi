@@ -64,9 +64,15 @@ public class CTLine: Hashable {
     internal let visibleWidth: CGFloat
     internal let trailing: CGFloat
     internal let glyphCount: Int
-    internal var ascent: CGFloat { font.map(CTFontGetAscent) ?? 0 }
-    internal var descent: CGFloat { font.map(CTFontGetDescent) ?? 0 }
-    internal var leading: CGFloat { font.map(CTFontGetLeading) ?? 0 }
+    /// What a truncated or justified line is made of; nil for a line shaped from its text.
+    internal let composition: LineComposition?
+    internal var ascent: CGFloat { fonts.map(CTFontGetAscent).max() ?? 0 }
+    internal var descent: CGFloat { fonts.map(CTFontGetDescent).max() ?? 0 }
+    internal var leading: CGFloat { fonts.map(CTFontGetLeading).max() ?? 0 }
+    private var fonts: [CTFont] {
+        let drawn = composition?.fonts ?? []
+        return drawn.isEmpty ? font.map { [$0] } ?? [] : drawn
+    }
 
     /// `following` is what comes after the line in its paragraph.
     internal init(text: String, font: CTFont?, paints: [TextPaint], location: Int,
@@ -75,6 +81,7 @@ public class CTLine: Hashable {
         self.font = font
         self.paints = paints
         self.following = following
+        composition = nil
         range = CFRangeMake(location, text.utf16.count)
         if let font {
             let visible = String(text.filter { !$0.isLineSeparator })
@@ -96,9 +103,35 @@ public class CTLine: Hashable {
         }
     }
 
+    internal init(of source: CTLine, composition: LineComposition, length: Int, width: CGFloat, trailing: CGFloat) {
+        text = source.text
+        font = source.font
+        paints = source.paints
+        following = source.following
+        self.composition = composition
+        range = CFRangeMake(source.range.location, length)
+        self.width = width
+        self.trailing = trailing
+        visibleWidth = width - trailing
+        glyphCount = composition.glyphCount
+    }
+
+    internal init(copying source: CTLine) {
+        text = source.text
+        font = source.font
+        paints = source.paints
+        following = source.following
+        composition = source.composition
+        range = source.range
+        width = source.width
+        trailing = source.trailing
+        visibleWidth = source.visibleWidth
+        glyphCount = source.glyphCount
+    }
+
     public static func == (lhs: CTLine, rhs: CTLine) -> Bool {
         lhs.text == rhs.text && lhs.font == rhs.font && lhs.paints == rhs.paints &&
-            lhs.range.location == rhs.range.location
+            lhs.range.location == rhs.range.location && lhs.composition === rhs.composition
     }
 
     public func hash(into hasher: inout Hasher) {
@@ -118,7 +151,7 @@ public func CTLineGetTypographicBounds(
 ) -> Double {
     // The bounds are those of the faces that serve the line (docs/spec/UIKit/system-font-fallback.md).
     var bounds = (ascent: line.ascent, descent: line.descent, leading: line.leading)
-    if let font = line.font {
+    if line.composition == nil, let font = line.font {
         guard let runs = font.runs(String(line.text.filter { !$0.isLineSeparator })) else {
             nashiUnimplemented("CTLineGetTypographicBounds(_:_:_:_:)")
         }

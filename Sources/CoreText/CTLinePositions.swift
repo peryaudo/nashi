@@ -25,7 +25,7 @@ public typealias CFOptionFlags = UInt
 /// A character of a line that a caret can stand before and behind: its string indexes, counted
 /// from the line's start, and its two edges. CR and LF are two of them; a character that shaping
 /// removes belongs to the one before it, and those at the line's start are one of their own.
-private struct CaretUnit {
+internal struct CaretUnit {
     let start: Int
     var end: Int
     var isRemoved = false
@@ -39,7 +39,7 @@ private func isRightToLeft(_ scalar: Unicode.Scalar) -> Bool {
             U_RIGHT_TO_LEFT_OVERRIDE, U_RIGHT_TO_LEFT_ISOLATE].contains(direction)
 }
 
-private extension CTLine {
+internal extension CTLine {
     /// The line's glyphs as it shapes alone, without the kerning a wrapped line has with the next
     /// one, with clusters counted in the whole text of the line.
     func glyphs(member: String) -> [ShapedGlyph] {
@@ -76,6 +76,10 @@ private extension CTLine {
     /// The characters in visual order. Those that shaping joins into one glyph share its
     /// advance equally.
     func caretUnits(member: String) -> [CaretUnit] {
+        if let composition {
+            guard font?.hasIdentityMatrix != false else { nashiUnimplemented(member) }
+            return composition.caretUnits(member: member)
+        }
         guard let font else { return [] }
         var advances: [Int: CGFloat] = [:]
         var adjustments: [Int: CGFloat] = [:]
@@ -128,16 +132,22 @@ private extension CTLine {
 
     /// The union of the glyphs' ink. An empty box counts only until a later glyph replaces it.
     func glyphPathBounds(of kept: (Int) -> Bool, member: String) -> CGRect {
-        guard let font else { return .zero }
+        var boxes: [CGRect] = []
+        if let composition {
+            boxes = composition.inkBoxes(member: member)
+        } else if let font {
+            var x: CGFloat = 0
+            for glyph in glyphs(member: member) {
+                let ink = font.face.inkBox(glyph.glyph, member: member)
+                let box = CGRect(x: ink.x + x + glyph.offset.x, y: ink.y + glyph.offset.y,
+                                 width: ink.width, height: ink.height)
+                    .applying(CGAffineTransform(scaleX: font.scale, y: font.scale))
+                x += glyph.advance
+                if kept(glyph.cluster) { boxes.append(box) }
+            }
+        }
         var bounds: CGRect?
-        var x: CGFloat = 0
-        for glyph in glyphs(member: member) {
-            let ink = font.face.inkBox(glyph.glyph, member: member)
-            let box = CGRect(x: ink.x + x + glyph.offset.x, y: ink.y + glyph.offset.y,
-                             width: ink.width, height: ink.height)
-                .applying(CGAffineTransform(scaleX: font.scale, y: font.scale))
-            x += glyph.advance
-            guard kept(glyph.cluster) else { continue }
+        for box in boxes {
             if let union = bounds, !union.isEmpty {
                 if !box.isEmpty { bounds = union.union(box) }
             } else {
@@ -216,7 +226,12 @@ public func CTLineGetOffsetForStringIndex(
     if charIndex > line.range.location {
         let units = line.caretUnits(member: "CTLineGetOffsetForStringIndex(_:_:_:)")
         let index = charIndex - line.range.location
-        if let unit = units.first(where: { index < $0.end }) {
+        if line.composition?.unknownOffsets?.contains(index) == true {
+            nashiUnimplemented("CTLineGetOffsetForStringIndex(_:_:_:)")
+        }
+        if line.composition?.zeroOffsets?.contains(index) == true {
+            offset = 0
+        } else if let unit = units.first(where: { index < $0.end }) {
             offset = index == unit.start ? unit.leading : unit.trailing
         } else {
             offset = units.last?.trailing ?? 0
@@ -259,6 +274,10 @@ public func CTLineGetBoundsWithOptions(_ line: CTLine, _ options: CTLineBoundsOp
     guard let font = line.font else { return .zero }
     // Nor what it makes of any of the options' bounds.
     guard font.hasIdentityMatrix else { nashiUnimplemented(member) }
+    // Hanging punctuation and language extents of a truncated or justified line are not recorded.
+    if line.composition != nil && !options.isDisjoint(with: [.useHangingPunctuation, .includeLanguageExtents]) {
+        nashiUnimplemented(member)
+    }
     let hanging = options.contains(.useHangingPunctuation)
         ? line.hangingMarks(member: "CTLineGetBoundsWithOptions.useHangingPunctuation")
         : (leading: 0, trailing: line.range.length)

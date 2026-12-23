@@ -205,3 +205,4 @@ CoreGraphics/LayersAndConsumers
 CoreText/FontMetrics
 UIKit/TextAttributes
 QuartzCore/CATransaction
+CoreText/Truncation
