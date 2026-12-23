@@ -422,7 +422,8 @@ The text of the golden's button lies in the middle of the shape: its black pixel
 
 The target gives the only toolbar item of a screen, when it is a `Button<Text>`, a capsule of the layout that is 14 points wider than the
 text on each side and at least 44, so the text is in its middle and the capsule is 115.333333 wide for a text of 87.333333, ending 16 points
-from the bar's edge. Another button's capsule is 10 points wider than its label on each side and at least 44.
+from the bar's edge. Another button's capsule is 10 points wider than its label on each side and at least 44, but for an image label 4
+([below](#several-items-and-a-label-that-is-not-a-text)).
 
 The page of `sharedBackgroundVisibility(_:)` (https://developer.apple.com/documentation/swiftui/toolbarcontent/sharedbackgroundvisibility(_:),
 read 2026-12-23) says that in contexts such as the iOS navigation bar toolbar items are given a glass background, shared by the items of one
@@ -513,15 +514,22 @@ them.
 (251, 251, 255) or (252, 252, 255). The rule above gives 50 for the swatch. For the two buttons it gives one shape that ends at 386 as
 recorded and is 107.666667 wide, since the replacement font draws the two texts narrower.
 
-Three probes ask the simulator what these two goldens leave open; their goldens are not recorded yet. Each presents its screens in turn
-over a grouped list in the light style and records the frames of the bar's 44-point-high views, the global frame of each item's content or
-label, and points inside the shapes and above and below the middle of each noted frame (y 66 and 102).
+Three probes ask the simulator what these two goldens leave open. `drawn_label_capsule_points` records, for one button each, the shape and the
+label's global frame:
 
-- `nonbutton_item_capsule_points`: the only item as a `NavigationLink`, a `Text` and a colored rectangle, and a button beside a rectangle.
-- `several_item_capsule_points`: two buttons with a short and a long title, and three buttons, each from its own `toolbar` modifier.
-- `drawn_label_capsule_points`: button labels that are an image, a `Path` rectangle 40 and 100 wide, and an `HStack` of a text and a rectangle.
+| Label | Shape | Label frame |
+|---|---|---|
+| Image 30 by 20 | 44 by 44 at (342, 62) | 30 by 20 at (349, 74) |
+| `Path` rectangle 40 wide | 60 by 44 at (326, 62) | 40 by 20 at (336, 74) |
+| `Path` rectangle 100 wide | 120 by 44 at (266, 62) | 100 by 20 at (276, 74) |
+| `HStack` of a text and a rectangle 20 wide | 70 by 44 at (316, 62) | 50 by 20.333333 at (326, 73.833333) |
 
-Holdout samples observe the same kinds of screen with other titles and sizes.
+So a drawn label has 10 points on each side, and an image 30 wide has a shape 44 wide, narrower than that rule's 50. The target pads an image
+label by 4, the content view's inset, to at least 44.
+
+The goldens of `nonbutton_item_capsule_points` (a `NavigationLink`, a `Text`, a colored rectangle, and a button beside a rectangle) and
+`several_item_capsule_points` (two and three buttons with other titles) are not recorded: three oracle runs did not agree, and both are
+quarantined. Which record varied is not known.
 
 ### Not probed
 

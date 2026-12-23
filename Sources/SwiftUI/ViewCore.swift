@@ -633,6 +633,7 @@ extension Environment: MountProperty {
     fileprivate var keepsListConditionalSection = false
     fileprivate var barButton: BarButton?
     fileprivate var isHidden = false
+    fileprivate var isImage = false
     var shapePathInput: (revision: Int, rect: CGRect, path: Path)?
     var environmentInput: EnvironmentValues?
     var environmentOutput: EnvironmentValues?
@@ -920,12 +921,14 @@ private struct TextSpacing {
 // What a bar reads to pad a button through the views and modifiers around it.
 private struct BarButton {
     var isText: Bool
+    var isImage: Bool
 }
 
 @MainActor private struct ViewLayout {
     var barButton: BarButton?
     // A bar reads it through the views and modifiers around the hidden view.
     var isHidden = false
+    var isImage = false
     var count = 0
     var options: [PickerOption] = []
     var isModifierOutput = false
@@ -1516,13 +1519,15 @@ private struct SafeArea {
 
     fileprivate func build(_ view: any View, node: ViewNode, environment: EnvironmentValues, revision: Int) -> ViewLayout {
         var layout = buildContent(view, node: node, environment: environment, revision: revision)
-        // A view around a single other view is the button that view is, and as hidden.
+        // A view around a single other view is the button or image that view is, and as hidden.
         if layout.barButton == nil, node.visited.count == 1, let child = node.children[node.visited.first!] {
             layout.barButton = child.barButton
             layout.isHidden = layout.isHidden || child.isHidden
+            layout.isImage = layout.isImage || child.isImage
         }
         node.barButton = layout.barButton
         node.isHidden = layout.isHidden
+        node.isImage = layout.isImage
         return layout
     }
 
@@ -2219,6 +2224,7 @@ internal nonisolated struct LayeredLayoutView<Content: View, Background: View>: 
         }
         var result = layered(child, memberIndex: 0)
         result.barButton = child.barButton
+        result.isImage = child.isImage
         return result
     }
 }
@@ -2580,7 +2586,7 @@ extension Image: LayoutView {
     @MainActor fileprivate func layout(engine: ViewEngine, node: ViewNode, environment: EnvironmentValues, revision: Int) -> ViewLayout {
         let intrinsic = image.size
         let rendered = caps.map { image.resizableImage(withCapInsets: UIEdgeInsets(top: $0.top, left: $0.leading, bottom: $0.bottom, right: $0.trailing), resizingMode: mode == .stretch ? .stretch : .tile) } ?? image
-        return ViewLayout(count: 1, sizing: { offer in
+        return ViewLayout(isImage: true, count: 1, sizing: { offer in
             guard caps != nil else { return intrinsic }
             func dimension(_ value: CGFloat, ideal: CGFloat) -> CGFloat {
                 value.isNaN || value == .greatestFiniteMagnitude ? ideal : max(0, value)
@@ -2635,7 +2641,7 @@ internal nonisolated struct TapLayoutView<Content: View>: View, LayoutView {
         }
         if isButton {
             // Only `Button` tints the shapes of its label; a navigation link does not.
-            let button = tintsShapes ? BarButton(isText: Content.self == Text.self) : nil
+            let button = tintsShapes ? BarButton(isText: Content.self == Text.self, isImage: child.isImage) : nil
             if child.count == 0 {
                 return ViewLayout(barButton: button, count: 1, sizing: { _ in .zero }, zeroSpacingEdges: .all)
             }
@@ -3857,10 +3863,10 @@ extension Button: NavigationToolbarButton {}
     // Whether the label is evaluated again when it moves into the bar's host.
     var reevaluatesLabel: Bool { view is any NavigationToolbarButton }
 
-    // The text of a button alone in the bar stands 14 points inside the shape behind it, 4 outside
-    // the 10 of other buttons (NavigationStack memo, "The shape behind a text button").
+    // A text alone in the bar stands 14 points inside the shape behind it, the label of another button
+    // 10, an image and what is no button 4 (NavigationStack memo, "The shape behind a text button").
     func measure(_ layout: ViewLayout, width: CGFloat, alone: Bool) -> (size: CGSize, capsuleWidth: CGFloat) {
-        let inset: CGFloat = layout.barButton.map { alone && $0.isText ? 14 : 10 } ?? 4
+        let inset: CGFloat = layout.barButton.map { $0.isImage ? 4 : alone && $0.isText ? 14 : 10 } ?? 4
         let size = layout.size(CGSize(width: max(0, width - 32 - 2 * inset), height: 36))
         return (size, max(44, size.width + 2 * inset))
     }

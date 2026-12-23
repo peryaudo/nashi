@@ -7077,8 +7077,19 @@ final class UIKitNavigationTests: XCTestCase {
                     return NavigationStack {
                         List { Color.clear.frame(height: 44) }
                             .navigationTitle(" ")
-                            .toolbar { ToolbarItem { Button(action: {}, label: { Image(uiImage: image) }) } }
-                            .toolbar { ToolbarItem { Button(action: {}, label: { Path(CGRect(x: 0, y: 0, width: 20, height: 20)).frame(width: 20, height: 20) }) } }
+                            .toolbar { ToolbarItem { Button(action: {}, label: { Image(uiImage: image).background(Color.clear) }) } }
+                    }
+                }
+            }
+
+            struct Drawn: View {
+                var body: some View {
+                    NavigationStack {
+                        List { Color.clear.frame(height: 44) }
+                            .navigationTitle(" ")
+                            .toolbar { ToolbarItem { Button(action: {}, label: {
+                                Path(CGRect(x: 0, y: 0, width: 100, height: 20)).frame(width: 100, height: 20)
+                            }) } }
                             .toolbar { ToolbarItem { Button(action: {}, label: {
                                 HStack { Text("Shut"); Color(UIColor.red).frame(width: 20, height: 20) }
                             }) } }
@@ -7174,7 +7185,9 @@ final class UIKitNavigationTests: XCTestCase {
                     verifyItems(Bare(), items: 1, inset: 4)
                     verifyItems(Beside(), items: 1, inset: 4)
                     verifyItems(Linked(), items: 2, inset: 4)
-                    verifyItems(Pictured(), items: 3, inset: 10)
+                    // An image 30 wide has a shape 44 wide.
+                    verifyItems(Pictured(), items: 1, inset: 7)
+                    verifyItems(Drawn(), items: 2, inset: 10)
                     // The hidden items stand left of the shown one and are outside its shape.
                     let window = UIWindow(frame: UIScreen.main.bounds)
                     window.rootViewController = UIHostingController(rootView: Vanished())

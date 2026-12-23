@@ -311,10 +311,9 @@ text above calls one of them quarantined, it is history. What the last two asked
   against 43.666667 for the text in the replacement font; no golden records the oracle's text width or font there.
 - `paired_text_capsule_points` fails on `shapeFrames` alone: the oracle's shape around `Edit` and `Add` is 112 wide at x 274, the target's
   107.666667 at 278.333333, from the replacement font's text widths.
-- `swatch_label_capsule_points` does not build: the target declares no `Color.RGBColorSpace`, so no `Color(.sRGB, red:green:blue:)`, a type of
-  the area `SwiftUI/Color`. The shape it records, 50 wide around a label 30 wide,
-  is the one the target's rule gives; unit tests read such shapes around other labels. A circle label waits likewise: the target declares no
-  `Circle`, of the area `SwiftUI/Shapes`.
+- `drawn_label_capsule_points` does not build: it calls `Image.renderingMode(_:)` with `Image.TemplateRenderingMode.original`, which the target
+  does not declare (the area of `Image`). Unit tests read the shapes around an image, a path 100 wide and a stack.
+- The target declares no `Circle`, of the area `SwiftUI/Shapes`, so no shape around a circle label is read.
 - Open for `SwiftUI/ControlIcons`: `return_mark_dark_standing` fails on the mark's color, (25, 25, 29) on the oracle and the tint on the target.
   `return_mark_ink_tinted`, which records the same under a tint, does not build for the missing `Color.RGBColorSpace`.
 
@@ -325,9 +324,10 @@ is asked:
   sheet, no golden records the label text's global frame beside the shape's frame, for `t` = "Close", "Allow Push" and "Done", nor the
   widths of those texts as `Text(t).font(.body.weight(w))` for regular, medium and semibold. The label's font and the padding around it are
   therefore not established, and 28 points is the target's choice.
-- Two or more toolbar items. `paired_text_capsule_points` records one shape around `Edit` and `Add` from two `toolbar` modifiers. Not
-  recorded: the shape and label frames for two buttons with other titles, short and long, and for three buttons, each from separate
-  `toolbar` modifiers and from one `ToolbarItemGroup`.
-- A button whose label is not a `Text`. `swatch_label_capsule_points` records the shape for one swatch, 30 by 20, and not the label's frame.
-  Not recorded: the shape and label frames for colored rectangles 10, 40 and 100 wide. A probe asking them needs a color initializer that
-  the target declares, in place of `Color(.sRGB, red:green:blue:)`.
+- Two or more toolbar items. `paired_text_capsule_points` records one shape around `Edit` and `Add` from two `toolbar` modifiers.
+  `several_item_capsule_points`, which asks for other titles and three buttons, is quarantined (three oracle runs did not agree), and no probe asks
+  for a `ToolbarItemGroup`.
+- Items that are not buttons. `nonbutton_item_capsule_points` is quarantined (three oracle runs did not agree), so the shape around a
+  `NavigationLink`, a `Text` or a view, and its padding, are the target's own.
+- An image label. The one recording is an image 30 by 20 in a shape 44 wide; the target pads an image by 4 to at least 44. Wider images are
+  not recorded.
