@@ -93,6 +93,25 @@ public final class CGColor: @unchecked Sendable, Hashable {
         return CGColor(space: space, values: Array(values.dropLast()) + [alpha], clamp: false, pattern: pattern)
     }
 
+    // The power behind the oracle's Float components: exp2(exponent * log2(x))
+    // in Float, the fraction taken through the degree 7 Taylor polynomial of
+    // exp2 (spec memo, "The arithmetic of a conversion").
+    private static func power(_ x: Float, _ exponent: Float) -> Float {
+        if x.isNaN { return x }
+        if x <= 0 { return 0 }
+        let product = log2f(x) * exponent
+        if product >= 128 { return .infinity }
+        if product < -150 { return 0 }
+        let whole = rintf(product)
+        let fraction = product - whole
+        var sum: Float = 1.52527338e-5
+        for coefficient: Float in [1.54035304e-4, 1.33335581e-3, 9.61812911e-3, 5.55041087e-2,
+                                   2.40226507e-1, 6.93147181e-1, 1] {
+            sum = sum * fraction + coefficient
+        }
+        return Float(sign: .plus, exponent: Int(whole), significand: sum)
+    }
+
     private static func linear(_ value: Double, gray: Bool) -> Double {
         let magnitude = abs(value)
         let maximum = Double(Float.greatestFiniteMagnitude)
@@ -124,7 +143,7 @@ public final class CGColor: @unchecked Sendable, Hashable {
             } else if exponent == overflowBoundary {
                 result = .nan
             } else {
-                result = exp2f(exponent)
+                result = power(base, 2.4)
             }
         }
         return Double(copysignf(result, Float(value)))
@@ -137,7 +156,8 @@ public final class CGColor: @unchecked Sendable, Hashable {
     }
 
     private static func genericLinear(_ value: Double) -> Double {
-        value < 1 / 32 ? value / 16 : pow(value, 1.8)
+        let channel = Float(value)
+        return Double(channel < 1 / 32 ? channel / 16 : power(channel, 1.8))
     }
 
     // The direct generic RGB-to-gray matrix has its own measured coefficients
@@ -146,7 +166,7 @@ public final class CGColor: @unchecked Sendable, Hashable {
         let channels = rgb.map { value -> Float in
             let channel = Float(value)
             if channel <= 1 / 32 { return channel / 16 }
-            return exp2f(log2f(channel) * Float(1.8))
+            return power(channel, 1.8)
         }
         let redGreen = (0.6736297607421875 * channels[1])
             .addingProduct(0.241912841796875, channels[0])
@@ -156,7 +176,7 @@ public final class CGColor: @unchecked Sendable, Hashable {
     private static func genericEncoded(_ value: Double) -> Double {
         let channel = Float(value)
         if channel < 1 / 512 { return Double(channel * 16) }
-        return Double(exp2f(log2f(channel) * (1 / Float(1.8))))
+        return Double(power(channel, 1 / 1.8))
     }
 
     // The generic gray conversion uses a Float power and then the sRGB curve.
@@ -256,6 +276,15 @@ public final class CGColor: @unchecked Sendable, Hashable {
         if sourceGray && sourceGeneric && !destinationGeneric && !destination.isLinear {
             let value = CGFloat(Self.convertedGenericGray(input[0]))
             let components = Array(repeating: value, count: destination.numberOfComponents)
+            return CGColor(space: destination, values: components + [alpha], clamp: false)
+        }
+
+        // Encoded RGB spaces on the sRGB curve take each component through one
+        // power of 1.
+        if !sourceGray && !destinationGray && !sourceGeneric && !destinationGeneric &&
+            !space.isLinear && !destination.isLinear && fromP3 == toP3 {
+            var components = input.map { CGFloat(copysignf(Self.power(abs(Float($0)), 1), Float($0))) }
+            if destination.componentRange == .unit || toP3 { components = components.map(Self.clamp) }
             return CGColor(space: destination, values: components + [alpha], clamp: false)
         }
 

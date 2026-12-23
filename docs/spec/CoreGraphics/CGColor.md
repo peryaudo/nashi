@@ -488,10 +488,30 @@ function. This confirms that the device factories and named lookup use the same
 shared objects, as the implementation already does. Both new probes pass; the public
 judge of the class-import trial reported 242/335 PASS (93 FAIL).
 
+## The arithmetic of a conversion
+
+Found by computing candidates in `Float` against the bits of the goldens, all rows of a pair of
+spaces at once. No documentation page or Apple open source gives it.
+
+The power is exp2(exponent * log2(x)): a `Float` logarithm, a `Float` product, the nearest whole
+number taken off, and the degree 7 Taylor polynomial of exp2 on the rest, in unfused steps.
+`conversion_ramp_srgb_to_extended_srgb` shows the logarithm: two spaces on the sRGB curve are
+converted as x to the power 1, whose result carries the rounding of log2(x), so that neighboring
+inputs near 0.0031308 give one output. The target uses this one power for
+
+- an encoded RGB space into another on the sRGB curve,
+- the power 1.8 and its inverse of the generic spaces, the generic RGB-to-gray terms included,
+- the sRGB decoding into a linear space.
+
+It does not give every recorded bit: the exact polynomial, and how the logarithm rounds near a tie,
+are not determined. The other steps stay as the sections above state them, because no candidate
+made more probes pass: gray sources, luminance and the sRGB encoding are computed in `Double`, with
+one rounding to `Float`. `docs/known-gaps/CoreGraphics/CGColor.md` lists what differs.
+
 ## Not probed
 
-The ramps reject every complete decode and encode candidate tried, and the separate linear stages of
-U30 to U38 did not settle them either. Left for the color spaces of M6, with what would tell the answers apart:
+No candidate tried gives all recorded bits ("The arithmetic of a conversion"). What would tell the
+answers apart:
 
 - The `Float` arithmetic of the sRGB decoding and encoding: whether a candidate, the arithmetic of a color
   management library included, gives the recorded bits of `linear_srgb_decode`, `linear_rgb_encode`
