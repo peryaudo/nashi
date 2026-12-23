@@ -14645,6 +14645,21 @@
       "compileProbe": "UIKit/TouchEvents/compile_UIView_next"
     },
     {
+      "name": "UIView.traitCollection",
+      "kind": "property",
+      "declaration": "var traitCollection: UITraitCollection { get }",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uitraitenvironment/traitcollection",
+      "area": "UIKit/UIView",
+      "compileProbe": "SwiftUI/SystemFont/search_prompt_field_layout"
+    },
+    {
       "name": "UIWindow.next",
       "kind": "property",
       "declaration": "var next: UIResponder? { get }",
@@ -31820,6 +31835,21 @@
       "url": "https://developer.apple.com/documentation/uikit/uiview/init(coder:)",
       "area": "UIKit/UILabel",
       "compileProbe": "UIKit/UINavigationController/compile_UILabel_init_coder"
+    },
+    {
+      "name": "UILabel.textColor",
+      "kind": "property",
+      "declaration": "var textColor: UIColor! { get set }",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uilabel/textcolor",
+      "area": "UIKit/UILabel",
+      "compileProbe": "SwiftUI/SystemFont/search_prompt_field_layout"
     },
     {
       "name": "UIBarMetrics",

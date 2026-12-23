@@ -250,9 +250,11 @@ width rule for all inputs. See [NavigationStack](../../spec/SwiftUI/NavigationSt
     any backdrop. The material is not drawn (PROMPT.md §8, L5).
   - `search_prompt_inked_box`: the ink's left and top agree. Its right and bottom are 203 and 831.333333 on the oracle, 198.333333 and 832 on
     the target, whose font is a substitute. The oracle's right edge lies 3 points outside the label frame that `search_prompt_field_layout`
-    records (74.333333 + 125.666667), though the probe scans only inside the label it finds. The frame in that run is not recorded.
-  - `search_prompt_field_layout` does not build: the target declares neither `UILabel.textColor` nor `UIView.traitCollection`, and
-    `api-docs/UIKit.json` has no entry for either (PROMPT.md §2.3 and R13 allow no declaration without one).
+    records (74.333333 + 125.666667), though the probe scans only inside the label it finds. The probe now also records the field's and
+    that label's frames as read after the drawing; those two records are open, not verified against the oracle.
+  - `search_prompt_field_layout` does not build: the target declares neither `UILabel.textColor` nor `UIView.traitCollection`.
+    `api-docs/UIKit.json` now lists both, with this probe as their compile probe, and they await their declarations. Until then none of
+    its records is judged on the target.
   With these five the area judge reports 72/173 public probes passing, 99 failing and 2 quarantined.
 - `lone_text_button_points` is quarantined: three oracle runs did not agree.
 - `lone_narrow_button_points` fails at `at340` and `at389`, two points just outside the shape: the oracle records (235, 235, 240) and

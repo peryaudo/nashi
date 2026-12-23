@@ -100,6 +100,8 @@ func probe_SwiftUI_SystemFont_search_prompt_inked_box(_ r: Recorder) {
         guard let label else { return }
         let frame = box(field, in: window)
         let area = box(label, in: window)
+        r.record("fieldFrame", frame, as: .geometry)
+        r.record("labelFrame", area, as: .geometry)
         // The field ground on the label's middle row, 60 points before the field's trailing end.
         let ground = canvas.at(Int((frame[0] + frame[2] - 60) * 3), Int((area[1] + area[3] / 2) * 3))
         var left = Int.max, top = Int.max, right = Int.min, bottom = Int.min
