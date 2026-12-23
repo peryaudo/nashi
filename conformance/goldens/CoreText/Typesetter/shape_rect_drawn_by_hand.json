@@ -456,9 +456,128 @@
         ],
         "width": 80.0
       }
+    },
+    {
+      "key": "returned60.stringRange",
+      "kind": "value",
+      "value": [0, 79]
+    },
+    {
+      "key": "returned60.visibleRange",
+      "kind": "value",
+      "value": [0, 24]
+    },
+    {
+      "key": "returned60.count",
+      "kind": "value",
+      "value": 3
+    },
+    {
+      "key": "returned60.origins",
+      "kind": "geometry",
+      "value": [
+        [0.0, 42.0],
+        [0.0, 22.0],
+        [0.0, 2.0]
+      ]
+    },
+    {
+      "key": "returned60.ranges",
+      "kind": "value",
+      "value": [
+        [0, 8],
+        [8, 8],
+        [16, 8]
+      ]
+    },
+    {
+      "key": "returned60.trailing",
+      "kind": "geometry",
+      "value": [10.0, 10.0, 10.0]
+    },
+    {
+      "key": "returned60.lines",
+      "kind": "text",
+      "value": {
+        "height": 60.0,
+        "lines": [
+          {
+            "height": 20.0,
+            "range": [0, 8],
+            "width": 80.0
+          },
+          {
+            "height": 20.0,
+            "range": [8, 8],
+            "width": 80.0
+          },
+          {
+            "height": 20.0,
+            "range": [16, 8],
+            "width": 80.0
+          }
+        ],
+        "width": 80.0
+      }
+    },
+    {
+      "key": "turned60.stringRange",
+      "kind": "value",
+      "value": [0, 79]
+    },
+    {
+      "key": "turned60.visibleRange",
+      "kind": "value",
+      "value": [0, 16]
+    },
+    {
+      "key": "turned60.count",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "turned60.origins",
+      "kind": "geometry",
+      "value": [
+        [0.0, 22.0],
+        [0.0, 2.0]
+      ]
+    },
+    {
+      "key": "turned60.ranges",
+      "kind": "value",
+      "value": [
+        [0, 8],
+        [8, 8]
+      ]
+    },
+    {
+      "key": "turned60.trailing",
+      "kind": "geometry",
+      "value": [10.0, 10.0]
+    },
+    {
+      "key": "turned60.lines",
+      "kind": "text",
+      "value": {
+        "height": 40.0,
+        "lines": [
+          {
+            "height": 20.0,
+            "range": [0, 8],
+            "width": 80.0
+          },
+          {
+            "height": 20.0,
+            "range": [8, 8],
+            "width": 80.0
+          }
+        ],
+        "width": 80.0
+      }
     }
   ],
   "schema": 1,
   "screenshots": [],
-  "source_sha256": "36817f34b362e530af46afdbf9bb6f49a6dfa8f5331ea8df89ae74e5044ebb46"
+  "source_sha256": "2650c51eccb392b978ad2360bb876bdcd464de5341e972b3038ae4521cb5489a"
 }

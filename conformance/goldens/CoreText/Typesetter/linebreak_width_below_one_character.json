@@ -10,9 +10,75 @@
       "key": "fiveLater",
       "kind": "value",
       "value": 1
+    },
+    {
+      "key": "lf",
+      "kind": "value",
+      "value": [2, 1]
+    },
+    {
+      "key": "lf.frame",
+      "kind": "value",
+      "value": [
+        [0, 2],
+        [2, 1]
+      ]
+    },
+    {
+      "key": "spaceLf",
+      "kind": "value",
+      "value": [3, 1]
+    },
+    {
+      "key": "spaceLf.frame",
+      "kind": "value",
+      "value": [
+        [0, 3],
+        [3, 1]
+      ]
+    },
+    {
+      "key": "spacesCrlf",
+      "kind": "value",
+      "value": [5, 1]
+    },
+    {
+      "key": "spacesCrlf.frame",
+      "kind": "value",
+      "value": [
+        [0, 5],
+        [5, 1]
+      ]
+    },
+    {
+      "key": "lineSeparator",
+      "kind": "value",
+      "value": [2, 1]
+    },
+    {
+      "key": "lineSeparator.frame",
+      "kind": "value",
+      "value": [
+        [0, 2],
+        [2, 1]
+      ]
+    },
+    {
+      "key": "secondLetter",
+      "kind": "value",
+      "value": [1, 2, 1]
+    },
+    {
+      "key": "secondLetter.frame",
+      "kind": "value",
+      "value": [
+        [0, 1],
+        [1, 2],
+        [3, 1]
+      ]
     }
   ],
   "schema": 1,
   "screenshots": [],
-  "source_sha256": "4023021eef63e5b5a04e8d467ab5a38e3cca37ffb190441faaf013b9721f42b0"
+  "source_sha256": "aa9370dd6f03ccf796580f96d9c25c1b63fcfc77aa34a5d546d6a01cc1706fc6"
 }

@@ -15,9 +15,34 @@
       "key": "negative",
       "kind": "value",
       "value": 1
+    },
+    {
+      "key": "lf",
+      "kind": "value",
+      "value": [1, 1, 1]
+    },
+    {
+      "key": "spaceLf",
+      "kind": "value",
+      "value": [1, 1, 1, 1]
+    },
+    {
+      "key": "spacesCrlf",
+      "kind": "value",
+      "value": [1, 1, 1, 1, 1, 1]
+    },
+    {
+      "key": "lineSeparator",
+      "kind": "value",
+      "value": [1, 1, 1]
+    },
+    {
+      "key": "secondLetter",
+      "kind": "value",
+      "value": [1, 2, 1]
     }
   ],
   "schema": 1,
   "screenshots": [],
-  "source_sha256": "7924d0ad891284e871e03844ee9ed3c988f9660478120e6445751f5d1fec174f"
+  "source_sha256": "256ee59ba9cdd36b27f07f00628cf5414d3cbfccf063245210c585c557acfdd0"
 }
