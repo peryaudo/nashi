@@ -1,0 +1,18 @@
+{
+  "probe": "QuartzCore/CALayer/same_value_change_before_commit",
+  "records": [
+    {
+      "key": "commit",
+      "kind": "value",
+      "value": ["layoutSubviews view"]
+    },
+    {
+      "key": "flush",
+      "kind": "value",
+      "value": []
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "361fa84e65d25602c70e0d1d72c74052fbbdecadc473c19a84fb98b30cde75e1"
+}
