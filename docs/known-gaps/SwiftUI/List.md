@@ -275,15 +275,18 @@ reports 61/67 with one quarantined. Beside the four scrolling probes above, one 
 
 | Public probe | What differs or is waited for |
 |---|---|
-| `indicator_search` | Quarantined, without a golden ([below](#the-quarantined-search-probe)). The probe counted two scroll views while the search is presented, the target has one, and what the second one is stays open, so none is made up. |
+| `searchable_indicator_presented_state`, `searchable_second_scroll_class`, `_frame`, `_content`, `_visibility` | Asked again in place of the quarantined `indicator_search` ([below](#the-search-probes-asked-again)). No golden yet. The oracle once counted two scroll views while the search is presented, the target has one, and what the second one is stays open, so none is made up. |
 | `indicator_sheet` | The probe names `NavigationBarItem.TitleDisplayMode` through `navigationBarTitleDisplayMode(.large)`, which the target does not declare. |
 
-### The quarantined search probe
+### The search probes asked again
 
 The oracle's runs agreed on `indicator_search` before it recorded the class, superview, frame, content size and visibility
 of the scroll views after the first (commit `04e72bce49`, golden removed by `adce0af826`), and did not agree once it did.
-The quarantine line does not say which record varied. To clear it, the stable records and each of the added ones have to
-be asked in separate probes, so that a varying one does not suppress the rest.
+The quarantine line did not say which record varied. That probe is discarded (ADR-0075). Its earlier records are now asked
+by `searchable_indicator_presented_state`, and the added ones by `searchable_second_scroll_class`,
+`searchable_second_scroll_frame`, `searchable_second_scroll_content` and `searchable_second_scroll_visibility`, one record
+family each. Until the oracle answers, what they record is open, not verified against the oracle. A probe of this group
+that the oracle's runs do not agree on stays quarantined, and its records stay open.
 
 A touch in a list whose rows fit gives its indicator a new frame (`Tests/HiddenIndicatorApp/recorded-trees.json`,
 step `touch`). The same recording shows 24 points in step `push`, right after the list is pushed; the target keeps 7

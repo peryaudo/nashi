@@ -53,28 +53,6 @@ private func observe(_ r: Recorder, _ key: String, _ host: UIViewController) {
     r.record(key + "SafeArea", [s.top, s.left, s.bottom, s.right].map(Double.init), as: .geometry)
 }
 
-// Says what each scroll view after the first one is. A class without a documentation page is written as "<private>".
-@MainActor
-private func identify(_ r: Recorder, _ key: String, _ host: UIViewController, _ window: UIWindow) {
-    func name(_ view: UIView) -> String {
-        let name = String(describing: type(of: view))
-        return r.publicClassNames.contains(name) ? name : "<private>"
-    }
-    let others = descendants(host.view).compactMap { $0 as? UIScrollView }.dropFirst()
-    for (index, v) in others.enumerated() {
-        let prefix = key + "Other\(index)"
-        let f = v.convert(v.bounds, to: window)
-        let b = v.bounds
-        r.record(prefix + "Class", name(v))
-        r.record(prefix + "SuperviewClass", v.superview.map { name($0) })
-        r.record(prefix + "WindowFrame", [f.minX, f.minY, f.width, f.height].map(Double.init), as: .geometry)
-        r.record(prefix + "Bounds", [b.minX, b.minY, b.width, b.height].map(Double.init), as: .geometry)
-        r.record(prefix + "ContentSize", [v.contentSize.width, v.contentSize.height].map(Double.init), as: .geometry)
-        r.record(prefix + "IsHidden", v.isHidden)
-        r.record(prefix + "Alpha", Double(v.alpha), as: .geometry)
-    }
-}
-
 // Shows the screen in a window of its own, without animations, and restores the previous key window.
 @MainActor
 private func mounted(_ screen: Screen, _ use: (UIWindow, UIViewController) -> Void) {
@@ -99,7 +77,7 @@ private func mounted(_ screen: Screen, _ use: (UIWindow, UIViewController) -> Vo
 }
 
 @MainActor
-func probe_SwiftUI_List_indicator_search(_ r: Recorder) {
+func probe_SwiftUI_List_searchable_indicator_presented_state(_ r: Recorder) {
     mounted(Screen(journal: Journal(), initial: 3)) { window, host in
         observe(r, "before", host)
         let field = descendants(window).compactMap { $0 as? UISearchTextField }.first
@@ -108,7 +86,7 @@ func probe_SwiftUI_List_indicator_search(_ r: Recorder) {
         settle(window)
         r.record("editing", field?.isFirstResponder)
         observe(r, "presented", host)
-        identify(r, "presented", host, window)
         field?.resignFirstResponder()
+        settle(window)
     }
 }
