@@ -102,9 +102,6 @@ The point size of a scaled font is that value rounded to the nearest whole numbe
 ## Not probed
 
 - NaN and infinite values (Nashi: NaN stays NaN, an infinity stays itself) and NaN or infinite maximums (NaN is no limit).
-- Rounding under an unknown text style (Nashi: to thirds, as for the others).
-- Equality of results that differ only in the category asked for, or in two positive maximums that leave one size (Nashi:
-  equal across categories, unequal across maximums), and of results made with a negative maximum (Nashi: as zero).
 - A base whose scaled size rounds to zero (Nashi: the point size is zero).
 
 ## Probe coverage notes
@@ -139,4 +136,7 @@ descriptor, or a `preferredFont` font. The forms without traits were not probed 
   It follows the simulator's size setting, so it is recorded only under the oracle's standing setting.
 - `equality_across_text_styles`, `equality_across_base_sizes` and `equality_with_zero_maximum` record `==`, equal hashes and
   identity of pairs of scaled fonts, with the faces and point sizes of each pair.
+- `equality_across_categories`, `equality_across_positive_maximums` and `equality_with_negative_maximum` record the same for
+  one size reached from different categories, from two positive maximums, and with negative maximums.
+- `value_unknown_style_fractions` passes fractional values under an unknown text style, to show any rounding.
 
