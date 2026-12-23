@@ -1,0 +1,18 @@
+{
+  "probe": "UIKit/UINavigationController/bar_frame_set_by_app",
+  "records": [
+    {
+      "key": "set",
+      "kind": "geometry",
+      "value": [10.0, 100.0, 200.0, 60.0]
+    },
+    {
+      "key": "afterTurn",
+      "kind": "geometry",
+      "value": [0.0, 62.0, 320.0, 54.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "af0398c888fd7a551102dd34da3f5fad2fd1ffcfe5b8f38dc68c0bcd9bacb031"
+}
