@@ -3,6 +3,7 @@
 // UIColor from docs/spec/UIKit/UIColor.md. System color properties are in UIColor+Dynamic.swift.
 
 internal import NashiRuntime
+public import NashiFontBackend
 internal import Glibc
 
 @objc(UIColor)
@@ -385,4 +386,9 @@ open class UIColor: NSObject, NSCopying, @unchecked Sendable {
     open class var darkText: UIColor { fixeddarkText }
     private static let fixedlightText = UIColor(white: 1, alpha: 0.6)
     open class var lightText: UIColor { fixedlightText }
+}
+
+// Core Text takes a UIColor where it takes a CGColor (docs/spec/CoreText/StringAttributes.md).
+extension UIColor: TextColorProviding {
+    public var _nashiTextColor: CGColor { cgColor }
 }

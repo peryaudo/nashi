@@ -42,10 +42,12 @@ private func isRightToLeft(_ scalar: Unicode.Scalar) -> Bool {
 internal extension CTLine {
     /// The line's glyphs as it shapes alone, without the kerning a wrapped line has with the next
     /// one, with clusters counted in the whole text of the line.
-    func glyphs(member: String) -> [ShapedGlyph] {
-        guard let font else { return [] }
+    func glyphs(member: String) -> [LineGlyph] {
         // No answer says where a font matrix puts carets or ink.
+        guard let font else { return [] }
         guard font.hasIdentityMatrix else { nashiUnimplemented(member) }
+        // Glyphs without their attributes stand for a line that none of them space or move.
+        guard isPlain else { nashiUnimplemented(member) }
         // Nor what stands in a line for half a surrogate pair.
         guard !cuts else { nashiUnimplemented(member) }
         guard !text.unicodeScalars.contains(where: isRightToLeft) else { nashiUnimplemented(member) }
@@ -75,24 +77,34 @@ internal extension CTLine {
         }
     }
 
+    /// The glyphs as `glyphs(member:)` gives them, each with what its attributes add.
+    func styledGlyphs(member: String) -> [LineGlyph] {
+        guard let font else { return [] }
+        // Tabs and half a surrogate pair take the stops and the refusal of the plain glyphs.
+        if cuts || text.contains("\t") {
+            return glyphs(member: member).map {
+                LineGlyph(cluster: $0.cluster, glyph: $0.glyph, face: font.face, units: $0.advance,
+                          scale: font.scale, spacing: 0, adjustment: $0.adjustment, offset: $0.offset)
+            }
+        }
+        guard attributes.allSatisfy({ $0.font.hasIdentityMatrix }) else { nashiUnimplemented(member) }
+        guard !text.unicodeScalars.contains(where: isRightToLeft) else { nashiUnimplemented(member) }
+        return shapeLine(text, attributes, member: member)
+    }
+
     /// The characters in visual order. Those that shaping joins into one glyph share its
     /// advance equally.
     func caretUnits(member: String) -> [CaretUnit] {
         if let composition { return composition.caretUnits(member: member) }
-        guard let font else { return [] }
-        var advances: [Int: CGFloat] = [:]
-        var adjustments: [Int: CGFloat] = [:]
-        for glyph in glyphs(member: member) {
-            advances[glyph.cluster, default: 0] += glyph.advance
-            adjustments[glyph.cluster, default: 0] += glyph.adjustment
-        }
+        var clusters: [Int: [LineGlyph]] = [:]
+        for glyph in styledGlyphs(member: member) { clusters[glyph.cluster, default: []].append(glyph) }
         var groups: [[CaretUnit]] = []
         var index = 0
         func append(_ length: Int, separator: Bool, removed: Bool = false) {
             let unit = CaretUnit(start: index, end: index + length, isRemoved: removed)
             if removed, !groups.isEmpty {
                 groups[groups.count - 1][groups[groups.count - 1].count - 1].end += length
-            } else if separator || advances[index] != nil || groups.isEmpty {
+            } else if separator || clusters[index] != nil || groups.isEmpty {
                 // A separator has no glyph and never takes a share of the one before it.
                 groups.append([unit])
             } else {
@@ -110,15 +122,18 @@ internal extension CTLine {
             }
         }
         var units: [CaretUnit] = []
-        var pen: CGFloat = 0
+        var pen = Pen()
         var x: CGFloat = 0
         for (number, group) in groups.enumerated() {
-            let cluster = group[0].start..<group[group.count - 1].end
-            pen += cluster.reduce(0) { $0 + (advances[$1] ?? 0) }
-            // Inside the line the caret between two glyphs stands in the middle of their kerning.
-            let kern = number == groups.count - 1 ? 0 : cluster.reduce(0) { $0 + (adjustments[$1] ?? 0) }
+            let glyphs = (group[0].start..<group[group.count - 1].end).flatMap { clusters[$0] ?? [] }
+            for glyph in glyphs { pen.advance(glyph) }
+            // Inside the line the caret between two glyphs stands in the middle of what pair
+            // kerning, kern and tracking put between them; behind the last it leaves out what kern
+            // and tracking add. A separator's advance is all its own.
+            let last = glyphs.last.flatMap { $0.face == nil ? nil : $0.spacing } ?? 0
+            let between = glyphs.reduce(0) { $0 + $1.adjustment * $1.scale } + last
             let start = x
-            let width = (pen - kern / 2) * font.scale - start
+            let width = pen.x - (number == groups.count - 1 ? last : between / 2) - start
             for (place, var unit) in group.enumerated() {
                 unit.leading = x
                 x = start + width * CGFloat(place + 1) / CGFloat(group.count)
@@ -134,15 +149,17 @@ internal extension CTLine {
         var boxes: [CGRect] = []
         if let composition {
             boxes = composition.inkBoxes(member: member)
-        } else if let font {
-            var x: CGFloat = 0
-            for glyph in glyphs(member: member) {
-                let ink = font.face.inkBox(glyph.glyph, member: member)
-                let box = CGRect(x: ink.x + x + glyph.offset.x, y: ink.y + glyph.offset.y,
-                                 width: ink.width, height: ink.height)
-                    .applying(CGAffineTransform(scaleX: font.scale, y: font.scale))
-                x += glyph.advance
-                if kept(glyph.cluster) { boxes.append(box) }
+        } else {
+            var pen = Pen()
+            for glyph in styledGlyphs(member: member) {
+                let x = pen.x
+                pen.advance(glyph)
+                guard let face = glyph.face, kept(glyph.cluster) else { continue }
+                let ink = face.inkBox(glyph.glyph, member: member)
+                boxes.append(CGRect(x: x + (ink.x + glyph.offset.x) * glyph.scale,
+                                    y: (ink.y + glyph.offset.y) * glyph.scale
+                                        + attributes[glyph.cluster].baselineOffset,
+                                    width: ink.width * glyph.scale, height: ink.height * glyph.scale))
             }
         }
         var bounds: CGRect?
@@ -288,7 +305,9 @@ public func CTLineGetBoundsWithOptions(_ line: CTLine, _ options: CTLineBoundsOp
     let member = "CTLineGetBoundsWithOptions(_:_:)"
     guard let font = line.font else { return .zero }
     // Nor what it makes of any of the options' bounds.
-    guard font.hasIdentityMatrix else { nashiUnimplemented(member) }
+    guard font.hasIdentityMatrix, line.attributes.allSatisfy({ $0.font.hasIdentityMatrix }) else {
+        nashiUnimplemented(member)
+    }
     // Hanging punctuation and language extents of a truncated or justified line are not recorded.
     if line.composition != nil && !options.isDisjoint(with: [.useHangingPunctuation, .includeLanguageExtents]) {
         nashiUnimplemented(member)
@@ -303,24 +322,29 @@ public func CTLineGetBoundsWithOptions(_ line: CTLine, _ options: CTLineBoundsOp
     var x: CGFloat = 0
     var width = line.width
     if options.contains(.useHangingPunctuation) {
-        let glyphs = line.glyphs(member: member)
+        let glyphs = line.styledGlyphs(member: member)
         func advance(_ hangs: (Int) -> Bool) -> CGFloat {
-            glyphs.reduce(0) { hangs($1.cluster) ? $0 + $1.advance : $0 } * font.scale
+            penWidth(glyphs.filter { hangs($0.cluster) })
         }
         x = advance { $0 < hanging.leading }
         // A mark that is the whole line hangs at both ends and is taken off twice.
         width -= x + advance { $0 >= hanging.trailing }
     }
-    let leading = options.contains(.excludeTypographicLeading) ? 0 : line.leading
-    var bounds = CGRect(x: x, y: -(line.descent + leading), width: width,
-                        height: line.ascent + line.descent + leading)
+    // Baseline offsets move the glyphs' ink and not these bounds.
+    let fonts = line.unshiftedFonts
+    let ascent = fonts.map(CTFontGetAscent).max() ?? 0
+    let descent = fonts.map(CTFontGetDescent).max() ?? 0
+    let leading = options.contains(.excludeTypographicLeading) ? 0 : fonts.map(CTFontGetLeading).max() ?? 0
+    var bounds = CGRect(x: x, y: -(descent + leading), width: width,
+                        height: ascent + descent + leading)
     if options.contains(.includeLanguageExtents) {
-        // The leading is not counted.
+        // The leading is not counted. The margins are recorded for a line of one font.
+        guard line.attributes.allSatisfy({ $0.font == font }) else { nashiUnimplemented(member) }
         let (left, right, below, above) = languageMargins(font.face,
             member: "CTLineGetBoundsWithOptions.includeLanguageExtents")
-        bounds = CGRect(x: x - left * font.size, y: -line.descent - below * font.size,
+        bounds = CGRect(x: x - left * font.size, y: -descent - below * font.size,
                         width: width + (left + right) * font.size,
-                        height: line.ascent + line.descent + (below + above) * font.size)
+                        height: ascent + descent + (below + above) * font.size)
     }
     return bounds
 }

@@ -244,7 +244,7 @@ public final class FontFace: @unchecked Sendable {
     }
 
     // Every glyph HarfBuzz makes of UTF-16 text, whose code units the clusters count.
-    private func positioned(_ text: [UInt16], member: String)
+    private func positioned(_ text: [UInt16], features: [ShapingFeature] = [], member: String)
         -> [(info: hb_glyph_info_t, position: hb_glyph_position_t)] {
         guard let length = Int32(exactly: text.count) else { nashiUnimplemented(member) }
         let buffer = hb_buffer_create()!
@@ -252,7 +252,11 @@ public final class FontFace: @unchecked Sendable {
         hb_buffer_add_utf16(buffer, text, length, 0, length)
         hb_buffer_guess_segment_properties(buffer)
         hb_buffer_set_flags(buffer, HB_BUFFER_FLAG_REMOVE_DEFAULT_IGNORABLES)
-        hb_shape(font, buffer, nil, 0)
+        let settings = features.map { setting in
+            hb_feature_t(tag: setting.tag.utf8.reduce(0) { $0 << 8 | hb_tag_t($1) }, value: setting.value,
+                         start: UInt32(setting.range.lowerBound), end: UInt32(setting.range.upperBound))
+        }
+        hb_shape(font, buffer, settings, UInt32(settings.count))
         var count: UInt32 = 0
         let glyphs = hb_buffer_get_glyph_infos(buffer, &count)
         guard count > 0 else { return [] }
@@ -274,9 +278,10 @@ public final class FontFace: @unchecked Sendable {
 
     /// The glyphs of `text`, shaped together with `following` so that the last glyph keeps its
     /// kerning with what comes after it.
-    public func shape(_ text: String, following: String = "", member: String) -> [ShapedGlyph] {
+    public func shape(_ text: String, following: String = "", features: [ShapingFeature] = [],
+                      member: String) -> [ShapedGlyph] {
         let own = text.utf16.count
-        let shaped = positioned(Array((text + following).utf16), member: member)
+        let shaped = positioned(Array((text + following).utf16), features: features, member: member)
         // A mark with no base before it keeps its own advance.
         let bare: Bool
         switch text.unicodeScalars.first?.properties.generalCategory {
@@ -369,6 +374,30 @@ public final class FontFace: @unchecked Sendable {
         }
         return (boxes, pen)
     }
+}
+
+/// An OpenType feature set over a range of the shaped text's UTF-16 code units.
+public struct ShapingFeature {
+    let tag: String
+    let value: UInt32
+    let range: Range<Int>
+
+    public init(tag: String, value: UInt32, range: Range<Int>) {
+        self.tag = tag
+        self.value = value
+        self.range = range
+    }
+}
+
+// What an attributed string may hold, besides Core Text's and Core Graphics' own objects, where
+// Core Text takes a font or a color: UIKit's classes, which Core Text cannot name.
+public protocol TextFontProviding {
+    /// Nil for a font Core Text cannot serve.
+    var _nashiTextFont: (face: FontFace, size: CGFloat)? { get }
+}
+
+public protocol TextColorProviding {
+    var _nashiTextColor: CGColor { get }
 }
 
 /// One glyph of a shaped string, in font units. `cluster` counts UTF-16 code units.

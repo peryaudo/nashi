@@ -6,11 +6,14 @@ internal import NashiRuntime
 
 public class CTFramesetter: Hashable {
     internal let typesetter: CTTypesetter
+    /// The attributes of every UTF-16 unit of the text.
+    internal let attributes: [LineAttributes]
 
     internal init(_ typesetter: CTTypesetter, member: String) {
         self.typesetter = typesetter
+        attributes = lineStyle(typesetter.text, member: member).paints.map { $0.attributes }
         // Frames of a rotated or sheared font are not observed.
-        guard typesetter.font?.isUpright != false else { nashiUnimplemented(member) }
+        guard attributes.allSatisfy({ $0.font.isUpright }) else { nashiUnimplemented(member) }
     }
 
     public static func == (lhs: CTFramesetter, rhs: CTFramesetter) -> Bool { lhs === rhs }
@@ -24,25 +27,34 @@ public class CTFramesetter: Hashable {
         return CFRangeMake(requested.location, length)
     }
 
-    /// The lines of a rectangle of `width` and `height`.
+    /// The lines of a rectangle of `width` and `height`. `suggesting` breaks as the suggestion of
+    /// a size does, which lets the last character's tracking hang beyond the width.
     internal func layout(_ requested: CFRange, width: CGFloat, height: CGFloat, path: CGPath,
-                         member: String) -> CTFrame {
+                         suggesting: Bool = false, member: String) -> CTFrame {
         let range = range(requested)
-        guard let font = typesetter.font, range.length > 0, width >= 0, height > 0 else {
+        guard typesetter.font != nil, range.length > 0, width >= 0, height > 0 else {
             return CTFrame(range: range, lines: [], origins: [], path: path)
         }
-        let metrics = LineMetrics(font)
         var lines: [CTLine] = []
         var origins: [CGPoint] = []
+        var baselines: [CGFloat] = []
         var location = range.location
         let limit = range.location + range.length
         while location < limit {
-            let offset = metrics.ascent + CGFloat(lines.count) * metrics.step
-            guard offset + metrics.descent <= height else { break }
-            lines.append(line(&location, limit: limit, width: width, member: member).line)
-            origins.append(CGPoint(x: 0, y: height - offset))
+            let line = line(&location, limit: limit, width: width, suggesting: suggesting, member: member).line
+            // Baselines stand apart by the rounded metrics of the two lines.
+            var baseline = line.ascent.rounded()
+            if let last = lines.last, let above = baselines.last {
+                baseline += above + last.descent.rounded() + last.leading.rounded()
+            }
+            guard baseline + line.descent <= height else { break }
+            lines.append(line)
+            baselines.append(baseline)
+            origins.append(CGPoint(x: 0, y: height - baseline))
         }
-        return CTFrame(range: range, lines: lines, origins: origins, path: path)
+        let frame = CTFrame(range: range, lines: lines, origins: origins, path: path)
+        frame.baselines = baselines
+        return frame
     }
 
     /// The lines of any other path: each takes a band one line step high, from the top of the
@@ -52,6 +64,10 @@ public class CTFramesetter: Hashable {
         let bounds = path.boundingBox
         guard let font = typesetter.font, range.length > 0, !bounds.isNull else {
             return CTFrame(range: range, lines: [], origins: [], path: path)
+        }
+        // The bands of a shaped path are of one height.
+        guard attributes.allSatisfy({ $0.font == font && $0.baselineOffset == 0 }) else {
+            nashiUnimplemented(member)
         }
         let shape = PathShape(path)
         let metrics = LineMetrics(font)
@@ -85,10 +101,19 @@ public class CTFramesetter: Hashable {
     /// The line that starts at `location`, which moves past it, and whether it ends in a hard
     /// break. A stretch of a shaped path too narrow for one character stays empty.
     private func line(_ location: inout Int, limit: Int, width: CGFloat, emptyBelowOne: Bool = false,
-                      member: String) -> (line: CTLine, ends: Bool) {
+                      suggesting: Bool = false, member: String) -> (line: CTLine, ends: Bool) {
         let start = location
         var count = typesetter.breakCount(from: start, limit: limit, width: Double(width), cluster: false,
                                           member: member)
+        let hang = suggesting ? attributes[start..<limit].compactMap { $0.tracking }.max() ?? 0 : 0
+        if hang > 0 {
+            let longer = typesetter.breakCount(from: start, limit: limit, width: Double(width + hang),
+                                               cluster: false, member: member)
+            if longer > count,
+               typesetter.line(start..<start + longer, following: "", member: member).visibleWidth <= width {
+                count = longer
+            }
+        }
         if emptyBelowOne {
             let first = NSMaxRange(typesetter.composedCharacter(at: start).range)
             let alone = typesetter.line(start..<min(first, limit), following: "", member: member)
@@ -125,20 +150,18 @@ public func CTFramesetterSuggestFrameSizeWithConstraints(
     _ constraints: CGSize, _ fitRange: UnsafeMutablePointer<CFRange>?
 ) -> CGSize {
     // Nor is the size suggested for a font with a matrix.
-    guard frameAttributes == nil, framesetter.typesetter.font?.hasIdentityMatrix != false else {
+    guard frameAttributes == nil, framesetter.attributes.allSatisfy({ $0.font.hasIdentityMatrix }) else {
         nashiUnimplemented("CTFramesetterSuggestFrameSizeWithConstraints(_:_:_:_:_:)")
     }
     let frame = framesetter.layout(stringRange,
         width: constraints.width == 0 ? .greatestFiniteMagnitude : constraints.width,
         height: constraints.height == 0 ? .greatestFiniteMagnitude : constraints.height,
         path: CGPath(rect: .zero, transform: nil),
-        member: "CTFramesetterSuggestFrameSizeWithConstraints(_:_:_:_:_:)")
+        suggesting: true, member: "CTFramesetterSuggestFrameSizeWithConstraints(_:_:_:_:_:)")
     fitRange?.pointee = frame.visible
-    guard let first = frame.lines.first, let last = frame.lines.last else { return .zero }
+    guard let last = frame.lines.last, let baseline = frame.baselines.last else { return .zero }
     let width = frame.lines.map { $0.visibleWidth }.max() ?? 0
-    let step = first.ascent.rounded() + first.descent.rounded() + first.leading.rounded()
-    return CGSize(width: width,
-        height: (first.ascent.rounded() + CGFloat(frame.lines.count - 1) * step + last.descent).rounded(.up))
+    return CGSize(width: width, height: (baseline + last.descent).rounded(.up))
 }
 
 public func CTFramesetterCreateFrame(
@@ -160,6 +183,8 @@ public class CTFrame: Hashable {
     internal let origins: [CGPoint]
     // The caller's path itself, which it may go on changing.
     internal let path: CGPath
+    /// How far below the top of the frame each baseline lies.
+    internal var baselines: [CGFloat] = []
     // Where the line origins are measured from, when a path gave the frame.
     internal var pathOrigin = CGPoint.zero
     internal var visible: CFRange {

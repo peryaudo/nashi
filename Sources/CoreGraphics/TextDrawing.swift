@@ -38,24 +38,53 @@ private func snapped(_ glyph: GlyphOutline, to ctm: CGAffineTransform) -> [(UInt
 }
 
 // Internal Swift ABI entry point for CoreText: paints the glyphs of runs as the text drawing
-// mode says. A run with a color sets the fill color, which stays set. Under a clip mode each run
-// intersects the clip by itself, to nothing if it has no outline. The current path is left alone.
+// mode says. A run with a fill color sets the context's, which stays set. A run with a stroke
+// width is stroked with its stroke color whatever the mode, and filled first where the width is
+// negative; the context's stroke state is as before. Under a clip mode each run intersects the
+// clip by itself, to nothing if it has no outline. The current path is left alone.
 @_silgen_name("_NashiDrawGlyphRuns")
 @usableFromInline
 internal func nashiDrawGlyphRuns(_ context: CGContext,
-                                 _ runs: [(CGColor?, [(origin: CGPoint, commands: [(UInt8, [CGPoint])])])]) {
+                                 _ runs: [(CGColor?, CGFloat, CGColor?,
+                                           [(origin: CGPoint, commands: [(UInt8, [CGPoint])])])]) {
     let mode = context.state.textDrawingMode
-    let fills = [CGTextDrawingMode.fill, .fillStroke, .fillClip, .fillStrokeClip].contains(mode)
-    let strokes = [CGTextDrawingMode.stroke, .fillStroke, .strokeClip, .fillStrokeClip].contains(mode)
+    let modeFills = [CGTextDrawingMode.fill, .fillStroke, .fillClip, .fillStrokeClip].contains(mode)
+    let modeStrokes = [CGTextDrawingMode.stroke, .fillStroke, .strokeClip, .fillStrokeClip].contains(mode)
     let clips = [CGTextDrawingMode.fillClip, .strokeClip, .fillStrokeClip, .clip].contains(mode)
-    for (color, glyphs) in runs {
-        if let color { context.setFillColor(color) }
+    for (color, strokeWidth, strokeColor, glyphs) in runs {
+        let fills = strokeWidth == 0 ? modeFills : strokeWidth < 0
+        if let color, strokeWidth <= 0 { context.setFillColor(color) }
         guard context.finiteTransform else { continue }
         let commands = glyphs.flatMap { snapped($0, to: context.ctm) }
         let path = pathCore(from: commands)
         let shape = path.applying(context.ctm)
         if fills { context.draw(shape, rule: .winding, clear: false) }
-        if strokes && !commands.isEmpty { context.strokeUserPath(path, width: context.state.lineWidth) }
-        if clips { context.intersectClip(shape, bounds: shape.finiteContours.controlBounds, rule: .winding) }
+        if strokeWidth != 0 {
+            guard !clips else { nashiUnimplemented("CTLineDraw(_:_:)") }
+            context.saveGState()
+            if let strokeColor { context.setStrokeColor(strokeColor) }
+            if !commands.isEmpty { context.strokeUserPath(path, width: abs(strokeWidth)) }
+            context.restoreGState()
+        } else {
+            if modeStrokes && !commands.isEmpty { context.strokeUserPath(path, width: context.state.lineWidth) }
+            if clips { context.intersectClip(shape, bounds: shape.finiteContours.controlBounds, rule: .winding) }
+        }
+    }
+}
+
+// Internal Swift ABI entry point for CoreText: fills the rectangles of underlines, which move
+// with the device pixel their origin is snapped to, as glyphs do. A nil color is the context's
+// stroke color. The graphics state is as before.
+@_silgen_name("_NashiFillUnderlines")
+@usableFromInline
+internal func nashiFillUnderlines(_ context: CGContext,
+                                  _ runs: [(CGColor?, (origin: CGPoint, commands: [(UInt8, [CGPoint])]))]) {
+    guard context.finiteTransform else { return }
+    for (color, underline) in runs {
+        context.saveGState()
+        if let color { context.setFillColor(color) } else { context.state.fill = context.state.stroke }
+        context.draw(pathCore(from: snapped(underline, to: context.ctm)).applying(context.ctm),
+                     rule: .winding, clear: false)
+        context.restoreGState()
     }
 }

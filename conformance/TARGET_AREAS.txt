@@ -218,3 +218,4 @@ Network/PathMonitor
 Foundation/NSCacheLimits
 DeviceCheck/AppAttest
 AVFAudio/AVAudioSession
+CoreText/StringAttributes

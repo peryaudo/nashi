@@ -4,7 +4,7 @@
 import Foundation
 import CoreGraphics
 internal import NashiRuntime
-internal import NashiFontBackend
+public import NashiFontBackend
 
 // The app's own fonts (docs/spec/UIKit/AppFonts.md), whose paths Foundation reads.
 @_silgen_name("_NashiAppFontPaths")
@@ -524,5 +524,13 @@ extension NSString {
             }
         }.max() ?? 0
         return CGSize(width: width, height: CGFloat(lines.count) * font.lineHeight)
+    }
+}
+
+// Core Text takes a UIFont where it takes a CTFont (docs/spec/CoreText/StringAttributes.md).
+extension UIFont: TextFontProviding {
+    // A system font's fallback faces and what a descriptor adds are not carried over.
+    public var _nashiTextFont: (face: FontFace, size: CGFloat)? {
+        isSystem || adjustment != Adjustment() ? nil : (face, size)
     }
 }

@@ -5,7 +5,8 @@ Spec memo for the attributes of an attributed string that a `CTLine` and a `CTFr
 fonts, kerning, tracking, ligatures, baseline offset, superscript, foreground and stroke color, stroke width and
 underline, with the test fonts. Documentation statements are own-words summaries of the cited pages.
 
-State of this memo (2026-12-23): the oracle has not run for this area. Everything under "Unspecified" is open.
+State of this memo: the oracle ran for this area; "Observed" gives what its goldens record. Probe names are
+those of `conformance/probes/CoreText/StringAttributes/`.
 
 ## Sources
 
@@ -73,72 +74,95 @@ Underline
   Both types are `OptionSet`s with `init(rawValue: Int32)`.
 - D11. The underline color is a `CGColor`; default the foreground color. [uc]
 
-## Unspecified: confirm with a probe
-
-Record the raw values of U1 whole, one line per constant (R68): no rule generates them.
+## Observed
 
 Names and values
-- U1. The text of each of the nine attribute names and the `rawValue` of each of the eight underline constants;
-  `[]` and unknown bits through `init(rawValue:)`. Whether each name equals the raw value of the UIKit key of
-  like meaning (kern, ligature, tracking, baseline offset, stroke, underline).
-- U2. The accepted value types: a number given as `Int`, `Double`, `CGFloat` or `NSNumber` for kern, tracking,
-  ligature, superscript, baseline offset, stroke width and underline style (`style.rawValue` as `Int32`, as
-  `Int`, and the struct itself); a `CGColor` against a `UIColor` under each color name; a value of a wrong type
-  (ignored, default, or a crash).
-- U3. Which UIKit attributes a `CTLine` obeys when given by their keys: `.font` holding a `UIFont`,
-  `.foregroundColor` holding a `UIColor`, `.kern`, `.ligature`, `.tracking`, `.baselineOffset`, `.strokeWidth`,
-  `.strokeColor`, `.underlineStyle`. An unknown key: ignored or not.
+- O1. The names are `NSKern`, `NSLigature`, `CTTracking`, `CTBaselineOffset`, `CTSuperscript`, `CTStrokeColor`,
+  `NSStrokeWidth`, `NSUnderline`, `CTUnderlineColor` (`attribute_name_texts`). The UIKit keys for kern, ligature,
+  tracking, stroke width, underline style and font are equal to them; those for baseline offset, stroke,
+  underline and foreground color are not (`names_against_uikit_keys`).
+- O2. `single` 1, `thick` 2, `double` 9; the patterns 0, 256, 512, 768, 1024; unknown bits and -1 are kept
+  (`underline_constant_values`, `underline_raw_and_sets`).
+- O3. Numbers of type `Int`, `Double`, `CGFloat` and `NSNumber` are read alike, and the text "6" as a kern of 6;
+  a `CTUnderlineStyle` as the underline value draws nothing; a `UIColor` serves as a `CGColor` under each color
+  name (`value_types_*`).
+- O4. A line obeys `.font` holding a `UIFont`, `.foregroundColor`, `.kern`, `.ligature`, `.tracking`,
+  `.baselineOffset`, `.strokeWidth`, `.strokeColor` and `.underlineStyle` with `.underlineColor`
+  (`uikit_*`), and ignores an unknown key (`unknown_key_is_ignored`).
 
 Text without a font
-- U4. A line of a string with no font: typographic width, ascent, descent, leading, glyph count and frame line
-  height; whether they equal those of `CTFontCreateWithName("Helvetica", 12, nil)`; how the width compares with
-  Liberation Sans 12 for Latin text with and without kerning pairs ("Hello", "AVATAR", "office"). The same for
-  a string where only part has a font, and for a kern or color attribute with no font.
+- O5. It is laid out as with `CTFontCreateWithName("Helvetica", 12, nil)`: ascent 9.240234, descent 2.759766,
+  leading 0, line step 15 with a first baseline 12 below the top, "office" in 5 glyphs (`no_font_*`). Nashi has
+  no Helvetica and takes what it makes of that name, so these numbers differ ([gaps](../../known-gaps/CoreText/StringAttributes.md)).
 
 Several fonts
-- U5. Line ascent, descent and leading of runs in two sizes and two faces: each the maximum on its own, or those
-  of one font; also with a space or newline as the only character of the larger font.
-- U6. Kerning and ligatures across a boundary between two fonts, between equal fonts made twice, and across a
-  boundary that changes only a color, kern or underline ("AV", "fi").
-- U7. Frames with different fonts on different lines and on one line: line origins, suggested size, visible
-  range, and where a line breaks when a word is split over two fonts.
+- O6. Line ascent, descent and leading are each the largest of the runs', a space or newline counting with its
+  font (`mixed_two_sizes`, `mixed_two_faces`, `mixed_larger_font_on_blank`).
+- O7. Equal fonts, and a change of color, underline or baseline offset alone, keep pair kerning; another face
+  or size ends it (`boundary_*`). Frames space each baseline by the rounded descent and leading of the line
+  above and the rounded ascent of its own (`frame_*`, `baseline_offset_frame_origins`).
 
 Kerning and tracking
-- U8. Kern k on one character, on the last character of a line and on all: width, trailing whitespace width,
-  offsets of string indexes and hit testing. Whether a nonzero k replaces the font's pair kerning or adds to it
-  ("AV" in Liberation Sans), and what kern 0.0 does.
-- U9. Tracking t: whether it is added after every cluster including the last (width grows by n*t or (n-1)*t),
-  whether the last one counts as trailing whitespace, per grapheme cluster or per glyph ("T\u{0304}" and "fi"),
-  whether pair kerning stays, what 0.0 does, a negative t.
-- U10. Kern and tracking on one range: tracking only, or a sum; also tracking 0 with a kern.
-- U11. Line breaking with kern and tracking: whether a word fits when only its last character's added space
-  exceeds the width.
+- O8. A nonzero kern is added to the pair kerning; a kern of 0 turns the pair kerning of its character off.
+  The width counts the kern of every character, the last one included (`kern_*`). The caret between two
+  characters stands in the middle of kern and pair kerning; behind the last one the kern is left out.
+- O9. Tracking is added after every grapheme cluster, CR and LF each, and keeps pair kerning; with a tracking
+  attribute present, 0 included, the kern adds nothing, though a kern of 0 still ends pair kerning
+  (`tracking_*`, `kern_with_tracking`, `kern_and_tracking_on_different_ranges`). The tracking of the last
+  character before the trailing white space counts as trailing whitespace; a negative one gave 0 there.
+- O10. A frame breaks a line by the width that includes the last character's tracking; a suggested size let
+  that tracking hang beyond the constraint (`break_with_kern`, `break_with_tracking`).
 
 Ligatures
-- U12. Glyph count and width of "fi", "fl", "ffi" in Liberation Sans and BIZ UDGothic with no attribute, 0, 1
-  and 2; with tracking or kern present; offsets and hit testing within a ligature, if the fonts form any.
+- O11. Liberation Sans and BIZ UDGothic form none of "fi", "fl", "ffi" under 0, 1, 2 or no attribute
+  (`ligature_*`).
 
 Vertical position
-- U13. Baseline offset b: the width, the line's ascent, descent and leading (unchanged, or grown by b on one
-  side, also for b on part of a line or all of it), the line bounds with options, frame line origins, and the
-  drawn pixels.
-- U14. Superscript 1 and -1 in each test font, and 2 or -2: the width and metrics, whether the glyphs move or
-  shrink or are replaced, the pixels, and whether the sum with a baseline offset applies.
+- O12. A baseline offset b raises that run's ascent by b and lowers its descent by b, neither read below 0; the
+  width, offsets and typographic line bounds with options stay, glyph path bounds and pixels move
+  (`baseline_offset_*`).
+- O13. Superscript changes no metrics. A positive value changed the digit of BIZ UDGothic as its `sups`
+  feature does, a negative one that of Liberation Sans as `subs` does; 2 and 100 gave what 1 gives, -2 what 0
+  gives in BIZ UDGothic (`superscript_*`).
 
-Drawing
-- U15. Stroke width w: pixels with w > 0, w < 0 and 0; whether the pen is |w| percent of the point size and
-  centered on the outline; whether it changes advances, metrics or bounds; how the context's text drawing mode,
-  line width and stroke color interact with it, and what of the context's state is kept after drawing.
-- U16. Stroke color against foreground color, from-context and the context's fill and stroke colors when the
-  stroke color is absent, present, or present with stroke width 0.
-- U17. Underline with `single`, `thick`, `double`, `[]` and each modifier: the pixel rows painted below the
-  baseline and their thickness (against the font's underline position and thickness, for two sizes and faces),
-  its horizontal extent (trailing spaces, kern, tracking), one line or one per run across fonts and colors, under
-  a baseline offset or superscript, under a scaled text matrix and CTM, and whether glyph descenders break it.
-- U18. Underline color: absent (foreground, black, or with from-context the fill color), given with from-context
-  true, and under stroke widths.
-- U19. Frames: whether `CTFrameDraw` draws each of these as `CTLineDraw` does, and whether an underline or
-  stroke changes frame layout.
+Stroke
+- O14. A width w strokes with a pen of |w| percent of the font size centered on the outline; positive strokes
+  only, negative fills first. The context's drawing mode, line width and stroke color play no part, and its
+  stroke state and line width are as before afterwards. The stroke color is the attribute's, else the
+  foreground color, else black, also with from-context; with width 0 it paints nothing (`stroke_*`).
+
+Underline
+- O15. `[]`, 0x20 and a pattern without a style draw nothing (`underline_none_and_unknown`,
+  `underline_modifier_alone_and_thick`); 4 draws a line of 37 rows at 128 points.
+- O16. With the font's thickness T and its distance P below the baseline, the underline of `single` is T
+  rounded up thick, of `thick` 2T rounded up, of `double` two lines and a gap of 0.75 T rounded each. Its top is
+  T rounded up below the baseline, or higher than that lower so that its bottom is P rounded down. This rule
+  is read from `underline_single_two_sizes`, `underline_thick_and_double`, `underline_other_faces`.
+- O17. It spans the advances, kern and tracking included, without the trailing white space
+  (`underline_extent_*`), takes each run's color, and the thickness and place of the largest of the line's
+  fonts (`underline_across_two_colors`, `underline_across_two_sizes`). Superscript leaves it, a lowered baseline
+  moves it down with the glyphs (`underline_with_superscript`, `underline_with_baseline_offset`).
+- O18. Its color is the underline color, else the foreground color, else black; with from-context it is the
+  context's stroke color whatever the attributes say (`underline_color_*`).
+- O19. Under "gyp" nothing is painted 2 points from the start: the underline skips descenders
+  (`underline_beside_descenders`).
+- O20. At 128 points the patterns of `single`, in units of the thickness rounded up, are on and off lengths
+  3 3 (starting 2 units in), 9 5, 9 3 3 3 and 9 3 3 3 3 3 (each 1 unit in) (`underline_patterns`).
+  `double` with dots draws nothing (`underline_modifier_alone_and_thick`).
+
+## Not probed
+
+Nashi takes the following without an observation.
+- The gap the underline leaves around a descender is its own height on either side; only one column is recorded.
+- `clig`, `dlig` and `hlig` are turned off with `liga` for ligature 0 and tracking; 2 is taken as 1.
+- A superscript between -1 and 1 does nothing; a text that spells no number reads as 0.
+- A color of another kind under a stroke or underline name, a `UIFont` of the system or with descriptor
+  settings, and the keys of paragraph style, writing direction, attachment, language and run delegate trap.
+- Where both Core Text's and UIKit's key give a color or offset, Core Text's is taken.
+- Underlines of values other than 0, 0x20, `single`, `thick`, `double` and the cases of O20, patterns of `thick`
+  and `double`, raised underlines and those under a text matrix that scales or turns trap.
+- Separators take the kern or tracking of their character; the trailing width of a line with negative tracking
+  and white space is the spaces' advances.
 
 ## Ended the process
 
@@ -155,5 +179,4 @@ Oracle result `001798041410417-dade575d` (iOS simulator).
 
 ## Declarations
 
-In `Sources/CoreText/StringAttributes.swift`: the nine names, declared as computed variables until their values
-are recorded, and the two option types.
+In `Sources/CoreText/StringAttributes.swift`: the nine names and the two option types.
