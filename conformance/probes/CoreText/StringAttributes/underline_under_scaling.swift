@@ -188,4 +188,16 @@ func probe_CoreText_StringAttributes_underline_under_scaling(_ r: Recorder) {
             }
         }
     }
+    // The double line without a line bit, and multiples, under even scales.
+    for (face, faceName) in [(regular, "regular"), (gothic, "gothic")] {
+        for (sx, sy) in [(CGFloat(2), CGFloat(2)), (3, 3)] {
+            for raw in [8, 3, 5, 10] {
+                underline("clear." + faceName + "40.ctm" + String(Int(sx)) + "x" + String(Int(sy)) + ".raw" + String(raw),
+                          text("I I", font(face, 40), [key(kCTUnderlineStyleAttributeName): raw,
+                                                       key(kCTForegroundColorAttributeName): CGColor(red: 0, green: 0, blue: 0, alpha: 0),
+                                                       key(kCTUnderlineColorAttributeName): CGColor(red: 0, green: 0, blue: 0, alpha: 1)]),
+                          sx, sy)
+            }
+        }
+    }
 }

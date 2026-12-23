@@ -146,4 +146,27 @@ func probe_CoreText_StringAttributes_underline_beside_descenders(_ r: Recorder) 
             }
         }
     }
+    // The shortest piece kept beside a gap. Kerning the "I" of "Ig" changes the piece before the gap;
+    // kerning the first "g" of "gg" changes the piece between the two gaps, in steps of one point.
+    // Each entry is the kern, then the first and last pixel of every painted run of one underline row.
+    let sweeps: [(String, ClosedRange<Int>)] = [("Ig", -44 ... -14), ("gg", -18 ... 18)]
+    for (style, value) in [("single", CTUnderlineStyle.single), ("thick", CTUnderlineStyle.thick)] {
+        let reference = canvas()
+        draw(text("I", font(regular, 128), [key(kCTUnderlineStyleAttributeName): Int(value.rawValue)]), reference)
+        let height = lowest(reference, 23)
+        r.record(style + ".piece.height", height)
+        for (words, kerns) in sweeps {
+            var found: [[Int]] = []
+            for kern in kerns {
+                let string = text(words, font(regular, 128), [key(kCTUnderlineStyleAttributeName): Int(value.rawValue),
+                                                              key(kCTForegroundColorAttributeName): CGColor(red: 0, green: 0, blue: 0, alpha: 0),
+                                                              key(kCTUnderlineColorAttributeName): CGColor(red: 0, green: 0, blue: 0, alpha: 1)])
+                string.addAttribute(key(kCTKernAttributeName), value: Double(kern), range: NSRange(location: 0, length: 1))
+                let drawn = canvas()
+                draw(string, drawn)
+                found.append([kern] + runs(256) { painted(drawn, $0, height) }.flatMap { $0 })
+            }
+            r.record(words + "." + style + ".piece", found)
+        }
+    }
 }
