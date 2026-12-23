@@ -2838,6 +2838,181 @@ final class SwiftUIAppSceneTests: XCTestCase {
         XCTAssertTrue(ended.silentSuccess, ended.everything)
     }
 
+    func testSessionScreenshotDrawsTheSystemStripsWithTheClocksTime() throws {
+        let build = try ModuleBuild.made()
+        var flags = try Flags.read(repository.appendingPathComponent(".build/nashi-target"))
+        flags.swiftc_flags += ["-package-name", "NashiUI"]
+        let source = """
+            import UIKit
+            import ImageIO
+            import Foundation
+            import Glibc
+            func request(_ directory: String) -> [UInt8] {
+                let descriptor = open(directory, O_RDONLY | O_DIRECTORY)
+                let client = socket(AF_UNIX, Int32(SOCK_STREAM.rawValue), 0)
+                precondition(descriptor >= 0 && client >= 0)
+                var address = sockaddr_un()
+                address.sun_family = sa_family_t(AF_UNIX)
+                withUnsafeMutableBytes(of: &address.sun_path) {
+                    $0.copyBytes(from: "/proc/self/fd/\\(descriptor)/requests.sock".utf8)
+                }
+                let connected = withUnsafePointer(to: &address) {
+                    $0.withMemoryRebound(to: sockaddr.self, capacity: 1) {
+                        connect(client, $0, socklen_t(MemoryLayout<sockaddr_un>.size))
+                    }
+                }
+                var screenshot: UInt8 = 2
+                precondition(connected == 0 && send(client, &screenshot, 1, 0) == 1)
+                var response: [UInt8] = []
+                var chunk = [UInt8](repeating: 0, count: 65536)
+                while true {
+                    let count = recv(client, &chunk, chunk.count, 0)
+                    precondition(count >= 0)
+                    if count == 0 { break }
+                    response += chunk[0..<count]
+                }
+                close(client)
+                close(descriptor)
+                precondition(response.count > 9 && response[0] == 0, "no screenshot")
+                return Array(response[9...])
+            }
+            func bitmap(_ width: Int, _ height: Int) -> CGContext {
+                CGContext(data: nil, width: width, height: height, bitsPerComponent: 8, bytesPerRow: width * 4,
+                          space: CGColorSpaceCreateDeviceRGB(),
+                          bitmapInfo: CGBitmapInfo.byteOrder32Big.rawValue | CGImageAlphaInfo.premultipliedLast.rawValue)!
+            }
+            func pixel(_ context: CGContext, _ x: Int, _ y: Int) -> [Int] {
+                let bytes = context.data!.assumingMemoryBound(to: UInt8.self)
+                return (0..<3).map { Int(bytes[y * context.bytesPerRow + x * 4 + $0]) }
+            }
+            typealias Picture = [[Int]]
+            let width = 1206, height = 2622
+            func decode(_ png: [UInt8]) -> Picture {
+                let source = CGImageSourceCreateWithData(Data(png) as CFData, nil)!
+                let image = CGImageSourceCreateImageAtIndex(source, 0, nil)!
+                precondition(image.width == width && image.height == height)
+                let context = bitmap(width, height)
+                context.draw(image, in: CGRect(x: 0, y: 0, width: width, height: height))
+                return (0..<height).map { y in (0..<width).map { x in
+                    let c = pixel(context, x, y)
+                    return c[0] << 16 | c[1] << 8 | c[2]
+                } }
+            }
+            let white = 0xffffff, black = 0
+            // In pixels: the time, the three marks, the pill and the home indicator.
+            let time = (x: 130..<320, y: 60..<135)
+            let marks = [(x: 864..<924, y: 66..<130), (x: 942..<1002, y: 66..<130), (x: 1026..<1086, y: 66..<130)]
+            let pill = (x: 415..<791, y: 42..<152)
+            let indicator = (x: 393..<813, y: 2583..<2598)
+            func differences(_ a: Picture, _ b: Picture) -> [(Int, Int)] {
+                var found: [(Int, Int)] = []
+                for y in 0..<height where a[y] != b[y] {
+                    for x in 0..<width where a[y][x] != b[y][x] { found.append((x, y)) }
+                }
+                return found
+            }
+            func checkStrips(_ picture: Picture, ground: Int, ink: Int) {
+                for (x, y) in [(603, 96), (417, 96), (788, 96), (603, 43), (603, 150)] {
+                    precondition(picture[y][x] == black, "pill at \\(x), \\(y): \\(picture[y][x])")
+                }
+                for (x, y) in [(412, 96), (793, 96), (603, 40), (603, 154), (420, 45), (603, 2579), (603, 2601), (388, 2590), (818, 2590)] {
+                    precondition(picture[y][x] == ground, "ground at \\(x), \\(y): \\(picture[y][x])")
+                }
+                for x in [400, 603, 806] { precondition(picture[2590][x] == ink, "indicator at \\(x): \\(picture[2590][x])") }
+                for box in [time] + marks {
+                    let inked = box.y.reduce(0) { sum, y in sum + box.x.filter { picture[y][$0] == ink }.count }
+                    precondition(inked > 100, "nothing drawn at \\(box): \\(inked)")
+                }
+                // Nothing else of the picture changes.
+                let drawn = [time, pill, indicator] + marks
+                for y in 0..<height {
+                    for x in 0..<width where picture[y][x] != ground {
+                        precondition(drawn.contains { $0.x.contains(x) && $0.y.contains(y) }, "drawn at \\(x), \\(y)")
+                    }
+                }
+            }
+            @MainActor func set(_ hour: Int, _ minute: Int, _ locale: String, _ expected: String) {
+                StatusBarClock.now = { Date(timeIntervalSince1970: TimeInterval(hour * 3600 + minute * 60)) }
+                StatusBarClock.timeZone = { TimeZone(secondsFromGMT: 0)! }
+                StatusBarClock.locale = { Locale(identifier: locale) }
+                precondition(StatusBarClock.text == expected, "\\(locale): \\(StatusBarClock.text)")
+            }
+            func onMain<T>(_ body: @MainActor () -> T) -> T {
+                nonisolated(unsafe) var result: T?
+                DispatchQueue.main.sync { MainActor.assumeIsolated { result = body() } }
+                return result!
+            }
+            class Delegate: UIResponder, UIApplicationDelegate {
+                var window: UIWindow?
+                func application(_ application: UIApplication, didFinishLaunchingWithOptions options: [UIApplication.LaunchOptionsKey: Any]?) -> Bool {
+                    let window = UIWindow(frame: UIScreen.main.bounds)
+                    let controller = UIViewController()
+                    controller.view.backgroundColor = .white
+                    window.rootViewController = controller
+                    self.window = window
+                    window.makeKeyAndVisible()
+                    set(14, 5, "ko_KR", "2:05")
+                    set(13, 5, "ja_JP", "13:05")
+                    set(0, 5, "en_US", "12:05")
+                    set(13, 5, "en_US", "1:05")
+                    let directory = String(cString: getenv("NASHI_SESSION_DIRECTORY")!)
+                    Thread.detachNewThread {
+                        let first = decode(request(directory))
+                        checkStrips(first, ground: white, ink: black)
+                        precondition(differences(first, decode(request(directory))).isEmpty)
+                        for (hour, minute, locale, text) in [(14, 37, "en_US", "2:37"), (13, 5, "de_DE", "13:05")] {
+                            onMain { set(hour, minute, locale, text) }
+                            let other = decode(request(directory))
+                            checkStrips(other, ground: white, ink: black)
+                            let changed = differences(first, other)
+                            precondition(!changed.isEmpty, "the time did not change for \\(text)")
+                            precondition(changed.allSatisfy { time.x.contains($0.0) && time.y.contains($0.1) })
+                        }
+                        onMain {
+                            window.overrideUserInterfaceStyle = .dark
+                            controller.view.backgroundColor = .black
+                        }
+                        let dark = decode(request(directory))
+                        // The pill is black on this ground too.
+                        for x in [400, 603, 806] { precondition(dark[2590][x] == white, "indicator \\(dark[2590][x])") }
+                        for box in [time] + marks {
+                            precondition(box.y.contains { y in box.x.contains { dark[y][$0] == white } }, "no light \\(box)")
+                        }
+                        // Drawing the window is not a picture of the screen.
+                        onMain {
+                            let size = window.bounds.size
+                            let drawn = bitmap(Int(size.width), Int(size.height))
+                            drawn.translateBy(x: 0, y: size.height)
+                            drawn.scaleBy(x: 1, y: -1)
+                            UIGraphicsPushContext(drawn)
+                            precondition(window.drawHierarchy(in: window.bounds, afterScreenUpdates: true))
+                            UIGraphicsPopContext()
+                            for y in 0..<Int(size.height) {
+                                for x in 0..<Int(size.width) { precondition(pixel(drawn, x, y) == [0, 0, 0]) }
+                            }
+                        }
+                        try! FileManager.default.removeItem(atPath: directory)
+                        exit(0)
+                    }
+                    return true
+                }
+            }
+            var template = Array("/tmp/nashi-chrome-XXXXXX".utf8CString)
+            precondition(template.withUnsafeMutableBufferPointer { mkdtemp($0.baseAddress!) != nil })
+            setenv("NASHI_SESSION_DIRECTORY", String(decoding: template.dropLast().map { UInt8(bitPattern: $0) }, as: UTF8.self), 1)
+            _ = UIApplicationMain(CommandLine.argc, CommandLine.unsafeArgv, nil, NSStringFromClass(Delegate.self))
+            """
+        let (compiled, program) = try build.compile(source, name: "system-chrome", with: flags)
+        XCTAssertTrue(compiled.silentSuccess, compiled.everything)
+        guard compiled.silentSuccess else { return }
+        // The status bar's time is drawn in the system font, which nashi build stages beside an app.
+        let fonts = repository.appendingPathComponent("ThirdParty/liberation-fonts")
+        let ended = try execute(["/usr/bin/env",
+                                 "NASHI_SYSTEM_FONT_BOLD=\(fonts.appendingPathComponent("LiberationSans-Bold.ttf").path)",
+                                 program.path])
+        XCTAssertTrue(ended.silentSuccess, ended.everything)
+    }
+
     func testSessionScreenshotCutsTheSheetsBottomCorners() throws {
         let build = try ModuleBuild.made()
         let flags = try Flags.read(repository.appendingPathComponent(".build/nashi-target"))
@@ -2951,7 +3126,11 @@ final class SwiftUIAppSceneTests: XCTestCase {
         let (compiled, program) = try build.compile(source, name: "sheet-screenshot", with: flags)
         XCTAssertTrue(compiled.silentSuccess, compiled.everything)
         guard compiled.silentSuccess else { return }
-        let ended = try execute([program.path])
+        // The status bar's time is drawn in the system font, which nashi build stages beside an app.
+        let fonts = repository.appendingPathComponent("ThirdParty/liberation-fonts")
+        let ended = try execute(["/usr/bin/env",
+                                 "NASHI_SYSTEM_FONT_BOLD=\(fonts.appendingPathComponent("LiberationSans-Bold.ttf").path)",
+                                 program.path])
         XCTAssertTrue(ended.silentSuccess, ended.everything)
     }
 

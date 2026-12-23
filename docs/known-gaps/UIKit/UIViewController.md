@@ -50,6 +50,15 @@ the target follows the rule under I2 of the memo, which no recording confirms at
    and y 500 with heights 479, 480 and 600.
 4. The root's height threshold at other widths: widths 100 and 402, y 100, heights 479 and 480.
 
+## The status bar in screenshots
+
+The picture of the screen draws a status bar and a home indicator (`docs/spec/NashiHost/SessionRequests.md`) and follows the
+window's effective style alone. It follows no property by which an app hides them or asks for light or dark content, none of
+which the target implements: `prefersStatusBarHidden`, `childForStatusBarHidden`, `preferredStatusBarStyle`,
+`childForStatusBarStyle`, `modalPresentationCapturesStatusBarAppearance`, `setNeedsStatusBarAppearanceUpdate()`,
+`preferredStatusBarUpdateAnimation`, `prefersHomeIndicatorAutoHidden`, `childForHomeIndicatorAutoHidden`, SwiftUI's
+`statusBarHidden(_:)`, `persistentSystemOverlays(_:)` and `preferredColorScheme(_:)`, and the `Info.plist` keys of the status bar.
+
 ## Dimmed tint
 
 The rule is in the memo under "Tint behind a sheet". The target dims only for a sheet that the window's root controller
@@ -92,7 +101,7 @@ and is dimmed for every style. `UIView.tintAdjustmentMode` stays unimplemented.
 - Layout: the two margin members and their callback, `edgesForExtendedLayout`, `extendedLayoutIncludesOpaqueBars`,
   `updateViewConstraints()`, the property update pass. The safe area of `UIView` is in scope only as numbers: `safeAreaLayoutGuide`,
   `insetsLayoutMarginsFromSafeArea` and the margins are not.
-- The status bar, the home indicator, system gestures, pointer lock, focus, key commands, memory warnings, missing content,
+- The status bar (see "The status bar in screenshots"), the home indicator, system gestures, pointer lock, focus, key commands, memory warnings, missing content,
   extensions, scene accessories, interaction tracking, `ViewLoading`.
 - The responder chain beyond `next`, which `docs/spec/UIKit/TouchEvents.md` specifies.
 - The conformances to UIKit's protocols. The existing Foundation declaration of

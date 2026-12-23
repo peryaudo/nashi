@@ -9,7 +9,7 @@ internal import NashiFontBackend
 import QuartzCore
 
 @_silgen_name("_NashiFillGlyphOutlines")
-private func nashiFillGlyphOutlines(_ context: CGContext, _ commands: [(UInt8, [CGPoint])])
+internal func nashiFillGlyphOutlines(_ context: CGContext, _ commands: [(UInt8, [CGPoint])])
 
 /// Text and font storage, with single-line drawing for labels configured by their owner.
 @MainActor

@@ -165,6 +165,21 @@ The pinned device scale is recorded by `screen_metrics` in
 red and blue view interiors, their scaled frame edges and adjacent white pixels
 in the decoded PNG from a launched minimal app.
 
+Over that rendering UIKit's screenshot draws what the system shows at the edges of
+the screen (ADR-0301), and only there: offscreen drawing, the trees and public
+values do not change. At the top: the time at the left, the device's black pill,
+and fixed marks for signal, Wi-Fi and battery (icons by `SystemIconTable`); at
+the bottom the home indicator. The marks, the time and the indicator are black, or
+white when the window's effective style is dark. The time is the machine's, hours
+and minutes by the current locale and time zone without the day period, read
+through `StatusBarClock`, which a test sets. The pill's place and size, 376 by 110
+pixels centred 42 below the top, are measured on the simulator's pictures of the
+first app's `launch` and `flag` steps (bucket
+`shots/mac/549b181107a6e0b776acf2bdf61b64b39a1ec3e628b39c5e1d201efaa4bcfcd4/apps/clean-architecture-swiftui/24a788323d398db2870891fde41a6849c30b49230aae319a8508fadcff080831/`);
+the other places follow them by eye. Those pictures show no home indicator, so its
+140 by 5 points, 8 above the bottom, are Nashi's own. The time needs the system
+font's bold face, which `nashi build` stages beside an app.
+
 ## Input requests (version 1 additive extension)
 
 Request bytes 3 (tap) and 4 (type) are followed by a four-byte unsigned
