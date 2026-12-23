@@ -15,6 +15,7 @@
           "errors": [
             {
               "code": 201,
+              "description": "Font unregistration was unsuccessful.",
               "domain": "com.apple.CoreText.CTFontManagerErrorDomain",
               "keys": ["CTFontManagerErrorFontURLs", "NSLocalizedDescription"],
               "urls": ["LiberationSans-Regular.ttf"]
@@ -29,6 +30,7 @@
       "value": {
         "error": {
           "code": 201,
+          "description": "Font unregistration was unsuccessful.",
           "domain": "com.apple.CoreText.CTFontManagerErrorDomain",
           "keys": ["CTFontManagerErrorFontURLs", "NSLocalizedDescription"],
           "urls": ["LiberationSans-Regular.ttf"]
@@ -40,5 +42,5 @@
   ],
   "schema": 1,
   "screenshots": [],
-  "source_sha256": "b01471df7732f4238771ac787b76de96c43affd163e1a31e9cf989f8eba1650e"
+  "source_sha256": "d613444493182b68c49794037ada5a16788f79075544bb268596e06a2a2b6af5"
 }

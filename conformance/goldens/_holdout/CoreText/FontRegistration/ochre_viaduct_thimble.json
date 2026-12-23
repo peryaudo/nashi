@@ -1,0 +1,57 @@
+{
+  "probe": "CoreText/FontRegistration/ochre_viaduct_thimble",
+  "records": [
+    {
+      "key": "first",
+      "kind": "value",
+      "value": {
+        "hasError": false,
+        "success": true
+      }
+    },
+    {
+      "key": "other",
+      "kind": "value",
+      "value": {
+        "hasError": false,
+        "success": true
+      }
+    },
+    {
+      "key": "found",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "unknown",
+      "kind": "value",
+      "value": {
+        "error": {
+          "code": 307,
+          "domain": "com.apple.CoreText.CTFontManagerErrorDomain",
+          "keys": ["CTFontManagerErrorFontURLs", "NSLocalizedDescription"],
+          "urls": ["LiberationSans-Bold.ttf"]
+        },
+        "hasError": true,
+        "success": false
+      }
+    },
+    {
+      "key": "unknownUndo",
+      "kind": "value",
+      "value": {
+        "error": {
+          "code": 307,
+          "domain": "com.apple.CoreText.CTFontManagerErrorDomain",
+          "keys": ["CTFontManagerErrorFontURLs", "NSLocalizedDescription"],
+          "urls": ["LiberationSans-Bold.ttf"]
+        },
+        "hasError": true,
+        "success": false
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "225c7e1568141b84055a4a71bfa11b33c3ebc594636fb22edcd27cc011af6704"
+}

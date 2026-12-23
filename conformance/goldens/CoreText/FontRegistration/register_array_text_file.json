@@ -15,6 +15,7 @@
           "errors": [
             {
               "code": 104,
+              "description": "Font registration was unsuccessful.",
               "domain": "com.apple.CoreText.CTFontManagerErrorDomain",
               "keys": ["CTFontManagerErrorFontURLs", "NSLocalizedDescription"],
               "urls": ["words.ttf"]
@@ -29,6 +30,22 @@
       "value": {
         "error": {
           "code": 104,
+          "description": "Font registration was unsuccessful.",
+          "domain": "com.apple.CoreText.CTFontManagerErrorDomain",
+          "keys": ["CTFontManagerErrorFontURLs", "NSLocalizedDescription"],
+          "urls": ["words.ttf"]
+        },
+        "hasError": true,
+        "success": false
+      }
+    },
+    {
+      "key": "persistentSingle",
+      "kind": "value",
+      "value": {
+        "error": {
+          "code": 307,
+          "description": "Font registration was unsuccessful.",
           "domain": "com.apple.CoreText.CTFontManagerErrorDomain",
           "keys": ["CTFontManagerErrorFontURLs", "NSLocalizedDescription"],
           "urls": ["words.ttf"]
@@ -40,5 +57,5 @@
   ],
   "schema": 1,
   "screenshots": [],
-  "source_sha256": "0d87d6ca712b930d619c7871d5053024ba4edec76effe384b87a18065623b715"
+  "source_sha256": "300ec35d6a1242c264fb34ade997efa62e3c1ca18c93f6f6b2920ee85ac3dd1b"
 }

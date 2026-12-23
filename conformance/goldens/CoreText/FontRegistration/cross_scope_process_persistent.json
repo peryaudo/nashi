@@ -35,9 +35,49 @@
         "hasError": false,
         "success": true
       }
+    },
+    {
+      "key": "noneCase.register",
+      "kind": "value",
+      "value": {
+        "hasError": false,
+        "success": true
+      }
+    },
+    {
+      "key": "noneCase.otherScope",
+      "kind": "value",
+      "value": {
+        "hasError": false,
+        "success": true
+      }
+    },
+    {
+      "key": "noneCase.found",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "noneCase.ownScope",
+      "kind": "value",
+      "value": {
+        "error": {
+          "code": 201,
+          "domain": "com.apple.CoreText.CTFontManagerErrorDomain",
+          "keys": ["CTFontManagerErrorFontURLs", "NSLocalizedDescription"],
+          "urls": ["LiberationSans-Regular.ttf"]
+        },
+        "hasError": true,
+        "success": false
+      }
+    },
+    {
+      "key": "noneCase.foundAfter",
+      "kind": "value",
+      "value": false
     }
   ],
   "schema": 1,
   "screenshots": [],
-  "source_sha256": "fbc377f6c8d5fbb8e9d6f0477aa8479ee7a50bedf3f87c823d94595394be6888"
+  "source_sha256": "6a81a7580768af1117873b00075edbf88ab836c5e45a578283c188ef05f73967"
 }

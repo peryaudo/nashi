@@ -1,0 +1,23 @@
+{
+  "probe": "CoreText/FontRegistration/russet_anchor_pinwheel",
+  "records": [
+    {
+      "key": "in",
+      "kind": "value",
+      "value": [true, true]
+    },
+    {
+      "key": "boldBeforeBiz",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "liberationBeforeBiz",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f068ada03cfcaa5a83f275bf57d2cf40c1f34a33a6bd471310833f0e79f50004"
+}

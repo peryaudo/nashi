@@ -15,6 +15,7 @@
       "value": {
         "error": {
           "code": 305,
+          "description": "Font registration was unsuccessful.",
           "domain": "com.apple.CoreText.CTFontManagerErrorDomain",
           "keys": ["CTFontManagerErrorFontURLs", "NSLocalizedDescription"],
           "urls": ["twin.ttf"]
@@ -42,6 +43,7 @@
       "value": {
         "error": {
           "code": 201,
+          "description": "Font unregistration was unsuccessful.",
           "domain": "com.apple.CoreText.CTFontManagerErrorDomain",
           "keys": ["CTFontManagerErrorFontURLs", "NSLocalizedDescription"],
           "urls": ["twin.ttf"]
@@ -58,5 +60,5 @@
   ],
   "schema": 1,
   "screenshots": [],
-  "source_sha256": "dcab10a38276494ae41d2964bb6702d164aa1e3333854842fdae8de6f44f1f61"
+  "source_sha256": "d64f20cd64e380e8e0c77b2ff13ad4e17c20fbc5f83a97a3acb4838e2fdb3ab5"
 }

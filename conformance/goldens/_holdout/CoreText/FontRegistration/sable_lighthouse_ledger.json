@@ -1,0 +1,133 @@
+{
+  "probe": "CoreText/FontRegistration/sable_lighthouse_ledger",
+  "records": [
+    {
+      "key": "success.0",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "description.0",
+      "kind": "value",
+      "value": "Font registration was unsuccessful."
+    },
+    {
+      "key": "reason.0",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "code.0",
+      "kind": "value",
+      "value": 101
+    },
+    {
+      "key": "success.1",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "description.1",
+      "kind": "value",
+      "value": "Font registration was unsuccessful."
+    },
+    {
+      "key": "reason.1",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "code.1",
+      "kind": "value",
+      "value": 104
+    },
+    {
+      "key": "success.2",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "description.2",
+      "kind": "value",
+      "value": "Font unregistration was unsuccessful."
+    },
+    {
+      "key": "reason.2",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "code.2",
+      "kind": "value",
+      "value": 201
+    },
+    {
+      "key": "success.3",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "description.3",
+      "kind": "value",
+      "value": "Font registration was unsuccessful."
+    },
+    {
+      "key": "reason.3",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "code.3",
+      "kind": "value",
+      "value": 307
+    },
+    {
+      "key": "success.4",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "success.5",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "description.5",
+      "kind": "value",
+      "value": "Font registration was unsuccessful."
+    },
+    {
+      "key": "reason.5",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "code.5",
+      "kind": "value",
+      "value": 105
+    },
+    {
+      "key": "success.6",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "description.6",
+      "kind": "value",
+      "value": "Font registration was unsuccessful."
+    },
+    {
+      "key": "reason.6",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "code.6",
+      "kind": "value",
+      "value": 305
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2db96472166541c9b59ca5e563308bc41c2098a8f45e7a6195e8087c64ae639c"
+}

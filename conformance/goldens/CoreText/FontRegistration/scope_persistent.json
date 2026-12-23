@@ -7,6 +7,7 @@
       "value": {
         "error": {
           "code": 307,
+          "description": "Font registration was unsuccessful.",
           "domain": "com.apple.CoreText.CTFontManagerErrorDomain",
           "keys": ["CTFontManagerErrorFontURLs", "NSLocalizedDescription"],
           "urls": ["LiberationSans-Regular.ttf"]
@@ -31,6 +32,7 @@
       "value": {
         "error": {
           "code": 307,
+          "description": "Font unregistration was unsuccessful.",
           "domain": "com.apple.CoreText.CTFontManagerErrorDomain",
           "keys": ["CTFontManagerErrorFontURLs", "NSLocalizedDescription"],
           "urls": ["LiberationSans-Regular.ttf"]
@@ -53,8 +55,10 @@
           "errors": [
             {
               "code": 302,
+              "description": "The file could not be processed because the provider does not have a necessary entitlement.",
               "domain": "com.apple.CoreText.CTFontManagerErrorDomain",
               "keys": ["CTFontManagerErrorFontURLs", "NSLocalizedDescription", "NSLocalizedFailureReason"],
+              "reason": "Font registration was unsuccessful.",
               "urls": ["LiberationSans-Bold.ttf"]
             }
           ]
@@ -85,9 +89,59 @@
           "errors": [
             {
               "code": 302,
+              "description": "The file could not be processed because the provider does not have a necessary entitlement.",
               "domain": "com.apple.CoreText.CTFontManagerErrorDomain",
               "keys": ["CTFontManagerErrorFontURLs", "NSLocalizedDescription", "NSLocalizedFailureReason"],
+              "reason": "Font unregistration was unsuccessful.",
               "urls": ["LiberationSans-Bold.ttf"]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "twoRegister.count",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "twoRegister.calls",
+      "kind": "value",
+      "value": [
+        {
+          "done": true,
+          "errors": [
+            {
+              "code": 302,
+              "description": "2 files could not be processed because the provider does not have a necessary entitlement.",
+              "domain": "com.apple.CoreText.CTFontManagerErrorDomain",
+              "keys": ["CTFontManagerErrorFontURLs", "NSLocalizedDescription", "NSLocalizedFailureReason"],
+              "reason": "Font registration was unsuccessful.",
+              "urls": ["LiberationSans-Regular.ttf", "LiberationSans-Bold.ttf"]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "twoUnregister.count",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "twoUnregister.calls",
+      "kind": "value",
+      "value": [
+        {
+          "done": true,
+          "errors": [
+            {
+              "code": 302,
+              "description": "2 files could not be processed because the provider does not have a necessary entitlement.",
+              "domain": "com.apple.CoreText.CTFontManagerErrorDomain",
+              "keys": ["CTFontManagerErrorFontURLs", "NSLocalizedDescription", "NSLocalizedFailureReason"],
+              "reason": "Font unregistration was unsuccessful.",
+              "urls": ["LiberationSans-Regular.ttf", "LiberationSans-Bold.ttf"]
             }
           ]
         }
@@ -96,5 +150,5 @@
   ],
   "schema": 1,
   "screenshots": [],
-  "source_sha256": "4d4243d737fb69d8ad04cda83d3b965c8c26267058113f4c5c6e55fd0b0b8c99"
+  "source_sha256": "610187c8a488a1c1e3a4c77131bfee4bfe19fd4b88073086cac3eee74c4cc463"
 }

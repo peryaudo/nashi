@@ -7,6 +7,7 @@
       "value": {
         "error": {
           "code": 307,
+          "description": "Font registration was unsuccessful.",
           "domain": "com.apple.CoreText.CTFontManagerErrorDomain",
           "keys": ["CTFontManagerErrorFontURLs", "NSLocalizedDescription"],
           "urls": ["LiberationSans-Regular.ttf"]
@@ -26,6 +27,7 @@
       "value": {
         "error": {
           "code": 307,
+          "description": "Font unregistration was unsuccessful.",
           "domain": "com.apple.CoreText.CTFontManagerErrorDomain",
           "keys": ["CTFontManagerErrorFontURLs", "NSLocalizedDescription"],
           "urls": ["LiberationSans-Regular.ttf"]
@@ -48,6 +50,7 @@
           "errors": [
             {
               "code": 307,
+              "description": "Font registration was unsuccessful.",
               "domain": "com.apple.CoreText.CTFontManagerErrorDomain",
               "keys": ["CTFontManagerErrorFontURLs", "NSLocalizedDescription"],
               "urls": ["LiberationSans-Regular.ttf"]
@@ -60,9 +63,290 @@
       "key": "arrayFound",
       "kind": "value",
       "value": false
+    },
+    {
+      "key": "arrayUndone.count",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "arrayUndone.calls",
+      "kind": "value",
+      "value": [
+        {
+          "done": true,
+          "errors": [
+            {
+              "code": 307,
+              "description": "Font unregistration was unsuccessful.",
+              "domain": "com.apple.CoreText.CTFontManagerErrorDomain",
+              "keys": ["CTFontManagerErrorFontURLs", "NSLocalizedDescription"],
+              "urls": ["LiberationSans-Regular.ttf"]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "4.single",
+      "kind": "value",
+      "value": {
+        "error": {
+          "code": 307,
+          "description": "Font registration was unsuccessful.",
+          "domain": "com.apple.CoreText.CTFontManagerErrorDomain",
+          "keys": ["CTFontManagerErrorFontURLs", "NSLocalizedDescription"],
+          "urls": ["LiberationSans-Regular.ttf"]
+        },
+        "hasError": true,
+        "success": false
+      }
+    },
+    {
+      "key": "4.found",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "4.undone",
+      "kind": "value",
+      "value": {
+        "error": {
+          "code": 307,
+          "description": "Font unregistration was unsuccessful.",
+          "domain": "com.apple.CoreText.CTFontManagerErrorDomain",
+          "keys": ["CTFontManagerErrorFontURLs", "NSLocalizedDescription"],
+          "urls": ["LiberationSans-Regular.ttf"]
+        },
+        "hasError": true,
+        "success": false
+      }
+    },
+    {
+      "key": "4.array.count",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "4.array.calls",
+      "kind": "value",
+      "value": [
+        {
+          "done": true,
+          "errors": [
+            {
+              "code": 307,
+              "description": "Font registration was unsuccessful.",
+              "domain": "com.apple.CoreText.CTFontManagerErrorDomain",
+              "keys": ["CTFontManagerErrorFontURLs", "NSLocalizedDescription"],
+              "urls": ["LiberationSans-Regular.ttf"]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "4.arrayFound",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "4.arrayUndone.count",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "4.arrayUndone.calls",
+      "kind": "value",
+      "value": [
+        {
+          "done": true,
+          "errors": [
+            {
+              "code": 307,
+              "description": "Font unregistration was unsuccessful.",
+              "domain": "com.apple.CoreText.CTFontManagerErrorDomain",
+              "keys": ["CTFontManagerErrorFontURLs", "NSLocalizedDescription"],
+              "urls": ["LiberationSans-Regular.ttf"]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "5.single",
+      "kind": "value",
+      "value": {
+        "error": {
+          "code": 307,
+          "description": "Font registration was unsuccessful.",
+          "domain": "com.apple.CoreText.CTFontManagerErrorDomain",
+          "keys": ["CTFontManagerErrorFontURLs", "NSLocalizedDescription"],
+          "urls": ["LiberationSans-Regular.ttf"]
+        },
+        "hasError": true,
+        "success": false
+      }
+    },
+    {
+      "key": "5.found",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "5.undone",
+      "kind": "value",
+      "value": {
+        "error": {
+          "code": 307,
+          "description": "Font unregistration was unsuccessful.",
+          "domain": "com.apple.CoreText.CTFontManagerErrorDomain",
+          "keys": ["CTFontManagerErrorFontURLs", "NSLocalizedDescription"],
+          "urls": ["LiberationSans-Regular.ttf"]
+        },
+        "hasError": true,
+        "success": false
+      }
+    },
+    {
+      "key": "5.array.count",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "5.array.calls",
+      "kind": "value",
+      "value": [
+        {
+          "done": true,
+          "errors": [
+            {
+              "code": 307,
+              "description": "Font registration was unsuccessful.",
+              "domain": "com.apple.CoreText.CTFontManagerErrorDomain",
+              "keys": ["CTFontManagerErrorFontURLs", "NSLocalizedDescription"],
+              "urls": ["LiberationSans-Regular.ttf"]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "5.arrayFound",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "5.arrayUndone.count",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "5.arrayUndone.calls",
+      "kind": "value",
+      "value": [
+        {
+          "done": true,
+          "errors": [
+            {
+              "code": 307,
+              "description": "Font unregistration was unsuccessful.",
+              "domain": "com.apple.CoreText.CTFontManagerErrorDomain",
+              "keys": ["CTFontManagerErrorFontURLs", "NSLocalizedDescription"],
+              "urls": ["LiberationSans-Regular.ttf"]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "4294967295.single",
+      "kind": "value",
+      "value": {
+        "error": {
+          "code": 307,
+          "description": "Font registration was unsuccessful.",
+          "domain": "com.apple.CoreText.CTFontManagerErrorDomain",
+          "keys": ["CTFontManagerErrorFontURLs", "NSLocalizedDescription"],
+          "urls": ["LiberationSans-Regular.ttf"]
+        },
+        "hasError": true,
+        "success": false
+      }
+    },
+    {
+      "key": "4294967295.found",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "4294967295.undone",
+      "kind": "value",
+      "value": {
+        "error": {
+          "code": 307,
+          "description": "Font unregistration was unsuccessful.",
+          "domain": "com.apple.CoreText.CTFontManagerErrorDomain",
+          "keys": ["CTFontManagerErrorFontURLs", "NSLocalizedDescription"],
+          "urls": ["LiberationSans-Regular.ttf"]
+        },
+        "hasError": true,
+        "success": false
+      }
+    },
+    {
+      "key": "4294967295.array.count",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "4294967295.array.calls",
+      "kind": "value",
+      "value": [
+        {
+          "done": true,
+          "errors": [
+            {
+              "code": 307,
+              "description": "Font registration was unsuccessful.",
+              "domain": "com.apple.CoreText.CTFontManagerErrorDomain",
+              "keys": ["CTFontManagerErrorFontURLs", "NSLocalizedDescription"],
+              "urls": ["LiberationSans-Regular.ttf"]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "4294967295.arrayFound",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "4294967295.arrayUndone.count",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "4294967295.arrayUndone.calls",
+      "kind": "value",
+      "value": [
+        {
+          "done": true,
+          "errors": [
+            {
+              "code": 307,
+              "description": "Font unregistration was unsuccessful.",
+              "domain": "com.apple.CoreText.CTFontManagerErrorDomain",
+              "keys": ["CTFontManagerErrorFontURLs", "NSLocalizedDescription"],
+              "urls": ["LiberationSans-Regular.ttf"]
+            }
+          ]
+        }
+      ]
     }
   ],
   "schema": 1,
   "screenshots": [],
-  "source_sha256": "a46c63c7565661362ee8afe0abe167c44140e62774605feebfb854bddd1c307a"
+  "source_sha256": "d541bcd1aa4ae6557c4b566dcbdb1e5c38b1c406494dc71e2bf4c922763e9cf9"
 }

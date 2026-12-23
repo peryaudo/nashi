@@ -42,9 +42,39 @@
           ]
         }
       ]
+    },
+    {
+      "key": "persistentRegister.count",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "persistentRegister.calls",
+      "kind": "value",
+      "value": [
+        {
+          "done": true,
+          "errors": []
+        }
+      ]
+    },
+    {
+      "key": "persistentUnregister.count",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "persistentUnregister.calls",
+      "kind": "value",
+      "value": [
+        {
+          "done": true,
+          "errors": []
+        }
+      ]
     }
   ],
   "schema": 1,
   "screenshots": [],
-  "source_sha256": "824c47f66d20bcff5752a30b458d0df70b7af512a7a19fb46671d7c779b2e574"
+  "source_sha256": "8629e8cef4c7477f43ac8f0cc9020370ae63d6ef415ca72a88a64d089ccbdde3"
 }

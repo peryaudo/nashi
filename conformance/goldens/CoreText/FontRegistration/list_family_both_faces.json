@@ -25,9 +25,19 @@
       "key": "familiesAdded",
       "kind": "value",
       "value": 1
+    },
+    {
+      "key": "regularBeforeBold",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "bizBeforeLiberation",
+      "kind": "value",
+      "value": true
     }
   ],
   "schema": 1,
   "screenshots": [],
-  "source_sha256": "416001e5f5ca10ffe2acf23a36fc029060f03e0ab9ed5113c22555b9b7dea587"
+  "source_sha256": "10db8a70a9f4f2fed40f021a07cff27e8a3a408d7e823ca5a3051110fe694c68"
 }
