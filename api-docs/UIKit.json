@@ -40515,6 +40515,643 @@
       "url": "https://developer.apple.com/documentation/objectivec/nsobject-swift.class/init()",
       "area": "UIKit/TypeIndex",
       "compileProbe": null
+    },
+    {
+      "name": "UIFontMetrics",
+      "kind": "class",
+      "declaration": "class UIFontMetrics",
+      "availability": {
+        "iOS": "11.0",
+        "iPadOS": "11.0",
+        "macCatalyst": "13.1",
+        "tvOS": "11.0",
+        "visionOS": "1.0",
+        "watchOS": "4.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uifontmetrics",
+      "area": "UIKit/UIFontMetrics",
+      "membersTranscribed": true,
+      "compileProbe": null
+    },
+    {
+      "name": "UIFontMetrics:CVarArg",
+      "kind": "conformance",
+      "declaration": "extension UIFontMetrics : CVarArg",
+      "availability": {
+        "iOS": "11.0",
+        "iPadOS": "11.0",
+        "macCatalyst": "13.1",
+        "tvOS": "11.0",
+        "visionOS": "1.0",
+        "watchOS": "4.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uifontmetrics",
+      "area": "UIKit/UIFontMetrics",
+      "compileProbe": null
+    },
+    {
+      "name": "UIFontMetrics:CustomDebugStringConvertible",
+      "kind": "conformance",
+      "declaration": "extension UIFontMetrics : CustomDebugStringConvertible",
+      "availability": {
+        "iOS": "11.0",
+        "iPadOS": "11.0",
+        "macCatalyst": "13.1",
+        "tvOS": "11.0",
+        "visionOS": "1.0",
+        "watchOS": "4.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uifontmetrics",
+      "area": "UIKit/UIFontMetrics",
+      "compileProbe": null
+    },
+    {
+      "name": "UIFontMetrics:CustomStringConvertible",
+      "kind": "conformance",
+      "declaration": "extension UIFontMetrics : CustomStringConvertible",
+      "availability": {
+        "iOS": "11.0",
+        "iPadOS": "11.0",
+        "macCatalyst": "13.1",
+        "tvOS": "11.0",
+        "visionOS": "1.0",
+        "watchOS": "4.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uifontmetrics",
+      "area": "UIKit/UIFontMetrics",
+      "compileProbe": null
+    },
+    {
+      "name": "UIFontMetrics:Equatable",
+      "kind": "conformance",
+      "declaration": "extension UIFontMetrics : Equatable",
+      "availability": {
+        "iOS": "11.0",
+        "iPadOS": "11.0",
+        "macCatalyst": "13.1",
+        "tvOS": "11.0",
+        "visionOS": "1.0",
+        "watchOS": "4.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uifontmetrics",
+      "area": "UIKit/UIFontMetrics",
+      "compileProbe": null
+    },
+    {
+      "name": "UIFontMetrics:Hashable",
+      "kind": "conformance",
+      "declaration": "extension UIFontMetrics : Hashable",
+      "availability": {
+        "iOS": "11.0",
+        "iPadOS": "11.0",
+        "macCatalyst": "13.1",
+        "tvOS": "11.0",
+        "visionOS": "1.0",
+        "watchOS": "4.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uifontmetrics",
+      "area": "UIKit/UIFontMetrics",
+      "compileProbe": null
+    },
+    {
+      "name": "UIFontMetrics:NSObjectProtocol",
+      "kind": "conformance",
+      "declaration": "extension UIFontMetrics : NSObjectProtocol",
+      "availability": {
+        "iOS": "11.0",
+        "iPadOS": "11.0",
+        "macCatalyst": "13.1",
+        "tvOS": "11.0",
+        "visionOS": "1.0",
+        "watchOS": "4.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uifontmetrics",
+      "area": "UIKit/UIFontMetrics",
+      "compileProbe": null
+    },
+    {
+      "name": "UIFontMetrics:Sendable",
+      "kind": "conformance",
+      "declaration": "extension UIFontMetrics : Sendable",
+      "availability": {
+        "iOS": "11.0",
+        "iPadOS": "11.0",
+        "macCatalyst": "13.1",
+        "tvOS": "11.0",
+        "visionOS": "1.0",
+        "watchOS": "4.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uifontmetrics",
+      "area": "UIKit/UIFontMetrics",
+      "compileProbe": null
+    },
+    {
+      "name": "UIFontMetrics:SendableMetatype",
+      "kind": "conformance",
+      "declaration": "extension UIFontMetrics : SendableMetatype",
+      "availability": {
+        "iOS": "11.0",
+        "iPadOS": "11.0",
+        "macCatalyst": "13.1",
+        "tvOS": "11.0",
+        "visionOS": "1.0",
+        "watchOS": "4.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uifontmetrics",
+      "area": "UIKit/UIFontMetrics",
+      "compileProbe": null
+    },
+    {
+      "name": "UIFontMetrics.default",
+      "kind": "property",
+      "declaration": "class var `default`: UIFontMetrics { get }",
+      "availability": {
+        "iOS": "11.0",
+        "iPadOS": "11.0",
+        "macCatalyst": "13.1",
+        "tvOS": "11.0",
+        "visionOS": "1.0",
+        "watchOS": "4.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uifontmetrics/default",
+      "area": "UIKit/UIFontMetrics",
+      "compileProbe": null
+    },
+    {
+      "name": "UIFontMetrics.init(forTextStyle:)",
+      "kind": "init",
+      "declaration": "init(forTextStyle textStyle: UIFont.TextStyle)",
+      "availability": {
+        "iOS": "11.0",
+        "iPadOS": "11.0",
+        "macCatalyst": "13.1",
+        "tvOS": "11.0",
+        "visionOS": "1.0",
+        "watchOS": "4.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uifontmetrics/init(fortextstyle:)",
+      "area": "UIKit/UIFontMetrics",
+      "compileProbe": null
+    },
+    {
+      "name": "UIFontMetrics.scaledFont(for:)",
+      "kind": "method",
+      "declaration": "func scaledFont(for font: UIFont) -> UIFont",
+      "availability": {
+        "iOS": "11.0",
+        "iPadOS": "11.0",
+        "macCatalyst": "13.1",
+        "tvOS": "11.0",
+        "visionOS": "1.0",
+        "watchOS": "4.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uifontmetrics/scaledfont(for:)",
+      "area": "UIKit/UIFontMetrics",
+      "compileProbe": null
+    },
+    {
+      "name": "UIFontMetrics.scaledFont(for:compatibleWith:)",
+      "kind": "method",
+      "declaration": "func scaledFont(for font: UIFont, compatibleWith traitCollection: UITraitCollection?) -> UIFont",
+      "availability": {
+        "iOS": "11.0",
+        "iPadOS": "11.0",
+        "macCatalyst": "13.1",
+        "tvOS": "11.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uifontmetrics/scaledfont(for:compatiblewith:)",
+      "area": "UIKit/UIFontMetrics",
+      "compileProbe": null
+    },
+    {
+      "name": "UIFontMetrics.scaledFont(for:maximumPointSize:)",
+      "kind": "method",
+      "declaration": "func scaledFont(for font: UIFont, maximumPointSize: CGFloat) -> UIFont",
+      "availability": {
+        "iOS": "11.0",
+        "iPadOS": "11.0",
+        "macCatalyst": "13.1",
+        "tvOS": "11.0",
+        "visionOS": "1.0",
+        "watchOS": "4.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uifontmetrics/scaledfont(for:maximumpointsize:)",
+      "area": "UIKit/UIFontMetrics",
+      "compileProbe": null
+    },
+    {
+      "name": "UIFontMetrics.scaledFont(for:maximumPointSize:compatibleWith:)",
+      "kind": "method",
+      "declaration": "func scaledFont(for font: UIFont, maximumPointSize: CGFloat, compatibleWith traitCollection: UITraitCollection?) -> UIFont",
+      "availability": {
+        "iOS": "11.0",
+        "iPadOS": "11.0",
+        "macCatalyst": "13.1",
+        "tvOS": "11.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uifontmetrics/scaledfont(for:maximumpointsize:compatiblewith:)",
+      "area": "UIKit/UIFontMetrics",
+      "compileProbe": null
+    },
+    {
+      "name": "UIFontMetrics.scaledValue(for:)",
+      "kind": "method",
+      "declaration": "func scaledValue(for value: CGFloat) -> CGFloat",
+      "availability": {
+        "iOS": "11.0",
+        "iPadOS": "11.0",
+        "macCatalyst": "13.1",
+        "tvOS": "11.0",
+        "visionOS": "1.0",
+        "watchOS": "4.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uifontmetrics/scaledvalue(for:)",
+      "area": "UIKit/UIFontMetrics",
+      "compileProbe": null
+    },
+    {
+      "name": "UIFontMetrics.scaledValue(for:compatibleWith:)",
+      "kind": "method",
+      "declaration": "func scaledValue(for value: CGFloat, compatibleWith traitCollection: UITraitCollection?) -> CGFloat",
+      "availability": {
+        "iOS": "11.0",
+        "iPadOS": "11.0",
+        "macCatalyst": "13.1",
+        "tvOS": "11.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uifontmetrics/scaledvalue(for:compatiblewith:)",
+      "area": "UIKit/UIFontMetrics",
+      "compileProbe": null
+    },
+    {
+      "name": "UITraitCollection.init(preferredContentSizeCategory:)",
+      "kind": "init",
+      "declaration": "init(preferredContentSizeCategory: UIContentSizeCategory)",
+      "availability": {
+        "iOS": "10.0",
+        "iPadOS": "10.0",
+        "macCatalyst": "13.1",
+        "tvOS": "10.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uitraitcollection/init(preferredcontentsizecategory:)",
+      "area": "UIKit/UITraitCollection",
+      "compileProbe": null
+    },
+    {
+      "name": "UITraitCollection.preferredContentSizeCategory",
+      "kind": "property",
+      "declaration": "var preferredContentSizeCategory: UIContentSizeCategory { get }",
+      "availability": {
+        "iOS": "10.0",
+        "iPadOS": "10.0",
+        "macCatalyst": "13.1",
+        "tvOS": "10.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uitraitcollection/preferredcontentsizecategory",
+      "area": "UIKit/UITraitCollection",
+      "compileProbe": null
+    },
+    {
+      "name": "UIContentSizeCategory",
+      "kind": "struct",
+      "declaration": "struct UIContentSizeCategory",
+      "availability": {
+        "iOS": "7.0",
+        "iPadOS": "7.0",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uicontentsizecategory",
+      "area": "UIKit/UIContentSizeCategory",
+      "membersTranscribed": false,
+      "compileProbe": null
+    },
+    {
+      "name": "UIContentSizeCategory:Equatable",
+      "kind": "conformance",
+      "declaration": "extension UIContentSizeCategory : Equatable",
+      "availability": {
+        "iOS": "7.0",
+        "iPadOS": "7.0",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uicontentsizecategory",
+      "area": "UIKit/UIContentSizeCategory",
+      "compileProbe": null
+    },
+    {
+      "name": "UIContentSizeCategory:Hashable",
+      "kind": "conformance",
+      "declaration": "extension UIContentSizeCategory : Hashable",
+      "availability": {
+        "iOS": "7.0",
+        "iPadOS": "7.0",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uicontentsizecategory",
+      "area": "UIKit/UIContentSizeCategory",
+      "compileProbe": null
+    },
+    {
+      "name": "UIContentSizeCategory:RawRepresentable",
+      "kind": "conformance",
+      "declaration": "extension UIContentSizeCategory : RawRepresentable",
+      "availability": {
+        "iOS": "7.0",
+        "iPadOS": "7.0",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uicontentsizecategory",
+      "area": "UIKit/UIContentSizeCategory",
+      "compileProbe": null
+    },
+    {
+      "name": "UIContentSizeCategory:Sendable",
+      "kind": "conformance",
+      "declaration": "extension UIContentSizeCategory : Sendable",
+      "availability": {
+        "iOS": "7.0",
+        "iPadOS": "7.0",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uicontentsizecategory",
+      "area": "UIKit/UIContentSizeCategory",
+      "compileProbe": null
+    },
+    {
+      "name": "UIContentSizeCategory:SendableMetatype",
+      "kind": "conformance",
+      "declaration": "extension UIContentSizeCategory : SendableMetatype",
+      "availability": {
+        "iOS": "7.0",
+        "iPadOS": "7.0",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uicontentsizecategory",
+      "area": "UIKit/UIContentSizeCategory",
+      "compileProbe": null
+    },
+    {
+      "name": "UIContentSizeCategory.unspecified",
+      "kind": "property",
+      "declaration": "static let unspecified: UIContentSizeCategory",
+      "availability": {
+        "iOS": "10.0",
+        "iPadOS": "10.0",
+        "macCatalyst": "13.1",
+        "tvOS": "10.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uicontentsizecategory/unspecified",
+      "area": "UIKit/UIContentSizeCategory",
+      "compileProbe": null
+    },
+    {
+      "name": "UIContentSizeCategory.extraSmall",
+      "kind": "property",
+      "declaration": "static let extraSmall: UIContentSizeCategory",
+      "availability": {
+        "iOS": "7.0",
+        "iPadOS": "7.0",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uicontentsizecategory/extrasmall",
+      "area": "UIKit/UIContentSizeCategory",
+      "compileProbe": null
+    },
+    {
+      "name": "UIContentSizeCategory.small",
+      "kind": "property",
+      "declaration": "static let small: UIContentSizeCategory",
+      "availability": {
+        "iOS": "7.0",
+        "iPadOS": "7.0",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uicontentsizecategory/small",
+      "area": "UIKit/UIContentSizeCategory",
+      "compileProbe": null
+    },
+    {
+      "name": "UIContentSizeCategory.medium",
+      "kind": "property",
+      "declaration": "static let medium: UIContentSizeCategory",
+      "availability": {
+        "iOS": "7.0",
+        "iPadOS": "7.0",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uicontentsizecategory/medium",
+      "area": "UIKit/UIContentSizeCategory",
+      "compileProbe": null
+    },
+    {
+      "name": "UIContentSizeCategory.large",
+      "kind": "property",
+      "declaration": "static let large: UIContentSizeCategory",
+      "availability": {
+        "iOS": "7.0",
+        "iPadOS": "7.0",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uicontentsizecategory/large",
+      "area": "UIKit/UIContentSizeCategory",
+      "compileProbe": null
+    },
+    {
+      "name": "UIContentSizeCategory.extraLarge",
+      "kind": "property",
+      "declaration": "static let extraLarge: UIContentSizeCategory",
+      "availability": {
+        "iOS": "7.0",
+        "iPadOS": "7.0",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uicontentsizecategory/extralarge",
+      "area": "UIKit/UIContentSizeCategory",
+      "compileProbe": null
+    },
+    {
+      "name": "UIContentSizeCategory.extraExtraLarge",
+      "kind": "property",
+      "declaration": "static let extraExtraLarge: UIContentSizeCategory",
+      "availability": {
+        "iOS": "7.0",
+        "iPadOS": "7.0",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uicontentsizecategory/extraextralarge",
+      "area": "UIKit/UIContentSizeCategory",
+      "compileProbe": null
+    },
+    {
+      "name": "UIContentSizeCategory.extraExtraExtraLarge",
+      "kind": "property",
+      "declaration": "static let extraExtraExtraLarge: UIContentSizeCategory",
+      "availability": {
+        "iOS": "7.0",
+        "iPadOS": "7.0",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uicontentsizecategory/extraextraextralarge",
+      "area": "UIKit/UIContentSizeCategory",
+      "compileProbe": null
+    },
+    {
+      "name": "UIContentSizeCategory.accessibilityMedium",
+      "kind": "property",
+      "declaration": "static let accessibilityMedium: UIContentSizeCategory",
+      "availability": {
+        "iOS": "7.0",
+        "iPadOS": "7.0",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uicontentsizecategory/accessibilitymedium",
+      "area": "UIKit/UIContentSizeCategory",
+      "compileProbe": null
+    },
+    {
+      "name": "UIContentSizeCategory.accessibilityLarge",
+      "kind": "property",
+      "declaration": "static let accessibilityLarge: UIContentSizeCategory",
+      "availability": {
+        "iOS": "7.0",
+        "iPadOS": "7.0",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uicontentsizecategory/accessibilitylarge",
+      "area": "UIKit/UIContentSizeCategory",
+      "compileProbe": null
+    },
+    {
+      "name": "UIContentSizeCategory.accessibilityExtraLarge",
+      "kind": "property",
+      "declaration": "static let accessibilityExtraLarge: UIContentSizeCategory",
+      "availability": {
+        "iOS": "7.0",
+        "iPadOS": "7.0",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uicontentsizecategory/accessibilityextralarge",
+      "area": "UIKit/UIContentSizeCategory",
+      "compileProbe": null
+    },
+    {
+      "name": "UIContentSizeCategory.accessibilityExtraExtraLarge",
+      "kind": "property",
+      "declaration": "static let accessibilityExtraExtraLarge: UIContentSizeCategory",
+      "availability": {
+        "iOS": "7.0",
+        "iPadOS": "7.0",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uicontentsizecategory/accessibilityextraextralarge",
+      "area": "UIKit/UIContentSizeCategory",
+      "compileProbe": null
+    },
+    {
+      "name": "UIContentSizeCategory.accessibilityExtraExtraExtraLarge",
+      "kind": "property",
+      "declaration": "static let accessibilityExtraExtraExtraLarge: UIContentSizeCategory",
+      "availability": {
+        "iOS": "7.0",
+        "iPadOS": "7.0",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uicontentsizecategory/accessibilityextraextraextralarge",
+      "area": "UIKit/UIContentSizeCategory",
+      "compileProbe": null
+    },
+    {
+      "name": "UIContentSizeCategory.init(rawValue:)",
+      "kind": "init",
+      "declaration": "init(rawValue: String)",
+      "availability": {
+        "iOS": "7.0",
+        "iPadOS": "7.0",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uicontentsizecategory/init(rawvalue:)",
+      "area": "UIKit/UIContentSizeCategory",
+      "compileProbe": null
+    },
+    {
+      "name": "UIContentSizeCategory.rawValue",
+      "kind": "property",
+      "declaration": "var rawValue: String { get }",
+      "availability": {
+        "iOS": "7.0",
+        "iPadOS": "7.0",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swift/rawrepresentable/rawvalue-swift.property",
+      "area": "UIKit/UIContentSizeCategory",
+      "requirementOf": "RawRepresentable",
+      "compileProbe": null
     }
   ]
 }
