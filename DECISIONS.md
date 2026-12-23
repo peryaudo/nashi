@@ -1797,3 +1797,15 @@ expression is compiled in Foundation to reuse the overlay's locale-aware search.
 - Decision (3): the module `CoreFoundation` stays above `Foundation`. The trial's module below `CoreGraphics`, and the reference types for the other names, are not needed for data and are not taken here.
 - Consequences: members of `NSData` without a selector (those taking a `URL`, `enumerateBytes(_:)`) are in extensions and cannot be overridden. Inside the module `Foundation` an initializer of an `NSMutableData` subclass that is also implemented in Swift is found twice and has to be restated in the subclass.
 - Rejected: root classes that Foundation's classes subclass, and keeping the alias (both in the trial).
+
+## ADR-0302 — Material Symbols Rounded, as one bundle of SVG files beside UIKit
+
+- Purpose: choose the set of ADR-0299 and the way its outlines reach the product. Source: `docs/spec/UIKit/icon-set-trial.md`.
+- Decision: Material Symbols, Rounded style, of google/material-design-icons at commit `10ecc14790612ca8fd164e3f4ffe9c16fc50d5b7` (Apache-2.0; no release is tagged). `ThirdParty/material-symbols/` holds the static 24 px drawings of grade 0, seven weights, only for the (icon, fill) pairs the table names.
+- The drawings stand in one text file, `rounded-24px.svgs`, each upstream file unchanged on a line of its own after its upstream path (format: the directory's README). The thousands of tiny files would have to be written out one by one in a worker's commit; one file also keeps diffs readable and the content open to the license check.
+- `Sources/UIKit/build-module` copies the bundle beside `libUIKit.so` and the library reads it from there, so a run needs no network and no file outside the product; whoever places the library elsewhere takes the bundle with it. A reader of our own takes the one `<path>` of lines and quadratic curves that each drawing holds.
+- The entry point `SystemIcon` is `package`; `tools/build` gives SwiftUI the package name of UIKit (`NashiUI`).
+- Apple's nine weights go in order to the set's: ultraLight 100, thin 200, light 300, regular 400, medium 500, semibold 600, bold, heavy and black 700. This pairing is by name and was not compared by eye.
+- The table holds only names with an icon of the meaning; a `.fill` name takes the filled form, and `sidebar.right` the icon of `sidebar.left` mirrored.
+- Rejected: the 15 MB variable font through FreeType (untried, and larger); path data compiled into the library (a generator, for no gain); an archive such as tar (binary in git); a general SVG library for paths of this one shape.
+- Not verified: likeness beyond one reader's judgment; no comparison with Apple's icons was made.

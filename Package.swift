@@ -38,6 +38,11 @@ let package = Package(
         .target(name: "CNashiClipper", dependencies: ["Clipper2"], path: "Sources/CoreGraphics/Clipper",
                 sources: ["shim.cpp"], publicHeadersPath: ".", cxxSettings: [.define("USINGZ")]),
         .testTarget(name: "ClipperTests", dependencies: ["CNashiClipper"]),
+        // The table from Apple's symbol names to the icons of ThirdParty/material-symbols and the reader
+        // of their files (PROMPT.md §2.2 item 10). Sources/UIKit/build-module compiles the same sources
+        // into UIKit and copies the icons beside its library.
+        .target(name: "SystemIcons", path: "Sources/UIKit/SystemIcons", exclude: ["Tests"]),
+        .testTarget(name: "SystemIconsTests", dependencies: ["SystemIcons"], path: "Sources/UIKit/SystemIcons/Tests"),
         // The framework modules, each named as Apple's is (PROMPT.md §6.1).
         .target(name: "Combine", dependencies: ["NashiRuntime"]),
         // ObjectiveC (Sources/ObjCRuntime) and Foundation (Sources/Foundation) need Objective-C interop,

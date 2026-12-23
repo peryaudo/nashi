@@ -6218,3 +6218,125 @@ final class UIKitNavigationTests: XCTestCase {
         }
     }
 }
+
+final class SystemIconDrawingTests: XCTestCase {
+    /// The image of the entry point is, pixel for pixel, the fill of the outline the set's file holds,
+    /// placed by the view box, in the color and size asked for, mirrored when asked.
+    func testTheDrawnOutlineIsTheSets() throws {
+        let build = try ModuleBuild.made()
+        let reader = try String(contentsOf: repository.appendingPathComponent("Sources/UIKit/SystemIcons/SystemIconOutline.swift"),
+                                encoding: .utf8).replacingOccurrences(of: "package ", with: "")
+        let bundle = repository.appendingPathComponent("ThirdParty/material-symbols/rounded-24px.svgs").path
+        let source = """
+            import UIKit
+            \(reader)
+            func context() -> CGContext {
+                CGContext(data: nil, width: 96, height: 96, bitsPerComponent: 8, bytesPerRow: 384,
+                          space: CGColorSpaceCreateDeviceRGB(), bitmapInfo: CGImageAlphaInfo.premultipliedLast.rawValue)!
+            }
+            func bytes(_ context: CGContext) -> [UInt8] {
+                Array(UnsafeBufferPointer(start: context.data!.assumingMemoryBound(to: UInt8.self), count: 384 * 96))
+            }
+            func expected(_ icon: String, _ file: String, mirrored: Bool) -> [UInt8] {
+                let lines = try! String(contentsOfFile: "\(bundle)", encoding: .utf8).split(separator: "\\n")
+                let path = "symbols/web/" + icon + "/materialsymbolsrounded/" + file + "\\t"
+                let text = String(lines.first { $0.hasPrefix(path) }!.dropFirst(path.count))
+                let outline = try! SystemIconOutline(svg: text)
+                let target = context()
+                // The view box onto the 96 pixels of a bitmap whose y points up.
+                func place(_ p: SystemIconOutline.Point) -> CGPoint {
+                    let x = (p.x - outline.minX) / outline.width, y = (p.y - outline.minY) / outline.height
+                    return CGPoint(x: (mirrored ? 1 - x : x) * 96, y: 96 - y * 96)
+                }
+                for segment in outline.segments {
+                    switch segment {
+                    case .move(let p): target.move(to: place(p))
+                    case .line(let p): target.addLine(to: place(p))
+                    case .quad(let c, let p): target.addQuadCurve(to: place(p), control: place(c))
+                    case .close: target.closePath()
+                    }
+                }
+                target.setFillColor(UIColor.red.cgColor)
+                target.fillPath()
+                return bytes(target)
+            }
+            @MainActor func drawn(_ name: String, _ weight: UIFont.Weight, mirrored: Bool) -> [UInt8] {
+                let image = SystemIcon.image(named: name, weight: weight, size: 48, color: .red, scale: 2, mirrored: mirrored)!
+                precondition(image.size == CGSize(width: 48, height: 48) && image.scale == 2)
+                let target = context()
+                target.draw(image.cgImage!, in: CGRect(x: 0, y: 0, width: 96, height: 96))
+                return bytes(target)
+            }
+            MainActor.assumeIsolated {
+                let cases: [(String, UIFont.Weight, Bool, String, String)] = [
+                    ("xmark", .regular, false, "close", "close_24px.svg"),
+                    ("checkmark.circle.fill", .bold, false, "check_circle", "check_circle_wght700fill1_24px.svg"),
+                    ("chevron.right", .black, true, "chevron_right", "chevron_right_wght700_24px.svg"),
+                    ("chevron.right", .ultraLight, false, "chevron_right", "chevron_right_wght100_24px.svg"),
+                    ("sparkles", .light, false, "auto_awesome", "auto_awesome_wght300_24px.svg"),
+                    ("play.fill", UIFont.Weight(100), false, "play_arrow", "play_arrow_wght700fill1_24px.svg"),
+                ]
+                for (name, weight, mirrored, icon, file) in cases {
+                    let pixels = drawn(name, weight, mirrored: mirrored)
+                    precondition(pixels == expected(icon, file, mirrored: mirrored), name)
+                    precondition(stride(from: 0, to: pixels.count, by: 4).contains { pixels[$0..<$0 + 4].elementsEqual([255, 0, 0, 255]) }, name)
+                }
+                precondition(drawn("chevron.right", .regular, mirrored: true) != drawn("chevron.right", .regular, mirrored: false))
+                precondition(drawn("sidebar.right", .regular, mirrored: false) == expected("side_navigation", "side_navigation_24px.svg", mirrored: true))
+                precondition(drawn("sidebar.right", .regular, mirrored: true) == drawn("sidebar.left", .regular, mirrored: false))
+                precondition(drawn("xmark", .thin, mirrored: false) != drawn("xmark", .bold, mirrored: false))
+                let box = SystemIcon.path(named: "xmark", weight: .regular, in: CGRect(x: 10, y: 20, width: 24, height: 24))!.boundingBoxOfPath
+                precondition(CGRect(x: 10, y: 20, width: 24, height: 24).contains(box) && box.width > 8)
+                precondition(SystemIcon.image(named: "no.such.name", weight: .regular, size: 24, color: .red) == nil)
+                precondition(SystemIcon.image(named: "xmark", weight: UIFont.Weight(CGFloat.nan), size: 24, color: .red) == nil)
+                for size in [CGFloat(0), -1, .nan, .infinity, 1e300, 5000] {
+                    precondition(SystemIcon.image(named: "xmark", weight: .regular, size: size, color: .red, scale: 1) == nil)
+                }
+                for scale in [CGFloat(0), -1, .nan, .infinity] {
+                    precondition(SystemIcon.image(named: "xmark", weight: .regular, size: 24, color: .red, scale: scale) == nil)
+                }
+                for rect in [CGRect.zero, CGRect(x: 0, y: 0, width: CGFloat.infinity, height: 1), .null, CGRect(x: CGFloat.nan, y: 0, width: 1, height: 1)] {
+                    precondition(SystemIcon.path(named: "xmark", weight: .regular, in: rect) == nil)
+                }
+                print("drawn")
+            }
+            """
+        // The entry point is for the modules of this package name, UIKit and SwiftUI.
+        var flags = build.flags
+        flags.swiftc_flags += ["-package-name", "NashiUI"]
+        let compiled = try build.compile(source, name: "system-icon", with: flags)
+        XCTAssertTrue(compiled.ended.silentSuccess, compiled.ended.everything)
+        let ran = try execute([compiled.program.path])
+        XCTAssertEqual(ran.output, "drawn\n", ran.everything)
+        XCTAssertTrue(ran.status == 0 && !ran.signalled, ran.everything)
+    }
+
+    /// build-module takes the icons as a regular file alone and stops at anything else.
+    func testBuildModuleRefusesAnOddIconBundle() throws {
+        let build = try ModuleBuild.made()
+        let manager = FileManager.default
+        let cases: [(String, (URL) throws -> Void)] = [
+            ("missing", { _ in }),
+            ("link", { try manager.createSymbolicLink(atPath: $0.path, withDestinationPath: "/dev/null") }),
+            ("fifo", { XCTAssertEqual(mkfifo($0.path, 0o600), 0) }),
+            ("directory", { try manager.createDirectory(at: $0, withIntermediateDirectories: false) }),
+        ]
+        for (name, make) in cases {
+            let tree = try build.fresh("icons-" + name)
+            let sources = tree.appendingPathComponent("Sources/UIKit")
+            let set = tree.appendingPathComponent("ThirdParty/material-symbols")
+            for directory in [sources.appendingPathComponent("SystemIcons"), set] {
+                try manager.createDirectory(at: directory, withIntermediateDirectories: true)
+            }
+            try manager.copyItem(atPath: repository.appendingPathComponent("Sources/UIKit/build-module").path,
+                                 toPath: sources.appendingPathComponent("build-module").path)
+            try "".write(to: sources.appendingPathComponent("a.swift"), atomically: true, encoding: .utf8)
+            try "".write(to: sources.appendingPathComponent("SystemIcons/b.swift"), atomically: true, encoding: .utf8)
+            try make(set.appendingPathComponent("rounded-24px.svgs"))
+            let ended = try execute([sources.appendingPathComponent("build-module").path, "--frameworks", build.frameworks.path,
+                                     "--out", tree.appendingPathComponent("out").path])
+            XCTAssertEqual(ended.status, 1, ended.everything)
+            XCTAssertTrue(ended.errors.contains("is not a regular file; it holds the icons"), "\(name): \(ended.errors)")
+        }
+    }
+}

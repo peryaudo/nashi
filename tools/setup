@@ -28,6 +28,7 @@ if ! pkg-config --exists libgif; then
   printf '#include <gif_lib.h>\nint main(void) { int error; return DGifOpenFileName("", &error) != 0; }\n' | cc -x c - -o /dev/null -lgif || miss "giflib (install libgif-dev)"
 fi
 pkg-config --exists freetype2 pixman-1 || miss "FreeType and pixman (install libfreetype-dev and libpixman-1-dev)"
+[ -f ThirdParty/material-symbols/rounded-24px.svgs ] || miss "the icons of ThirdParty/material-symbols (part of the checkout; Sources/UIKit/build-module copies them beside UIKit)"
 command -v c++ >/dev/null || miss "a C++ compiler (for the pinned HarfBuzz and Clipper2 builds)"
 command -v ar >/dev/null || miss "ar (for the static libraries of the pinned HarfBuzz and Clipper2 builds)"
 command -v codex >/dev/null || miss "codex (harness/agent-run runs the implementer with it; `codex login` once)"

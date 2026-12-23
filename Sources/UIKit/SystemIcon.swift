@@ -1,0 +1,87 @@
+// SPDX-License-Identifier: Apache-2.0
+
+import Foundation
+import CoreGraphics
+internal import ObjectiveC
+
+/// The icon that stands for one of Apple's symbol names (PROMPT.md §2.2 item 10): the set's outline,
+/// changed only in size, color and mirroring. For UIKit and SwiftUI alone.
+@MainActor
+package enum SystemIcon {
+    private static let largestPixelSide: CGFloat = 4096
+
+    /// The outline with the set's square view box laid on `rect`, whose y points downward.
+    /// Nil for a name the table lacks, a NaN weight, or a rectangle that is empty or not finite.
+    package static func path(named name: String, weight: UIFont.Weight, in rect: CGRect, mirrored: Bool = false) -> CGPath? {
+        guard let entry = SystemIconTable.icon(for: name), !weight.rawValue.isNaN,
+              rect.origin.x.isFinite, rect.origin.y.isFinite, rect.width.isFinite, rect.height.isFinite,
+              rect.width > 0, rect.height > 0 else { return nil }
+        let outline = read(SystemIconTable.fileName(entry.icon, filled: entry.filled, weight: setWeight(weight)))
+        let flipped = mirrored != SystemIconTable.mirrored.contains(name)
+        func place(_ point: SystemIconOutline.Point) -> CGPoint {
+            let x = CGFloat((point.x - outline.minX) / outline.width)
+            let y = CGFloat((point.y - outline.minY) / outline.height)
+            return CGPoint(x: rect.minX + (flipped ? 1 - x : x) * rect.width, y: rect.minY + y * rect.height)
+        }
+        let path = CGMutablePath()
+        for segment in outline.segments {
+            switch segment {
+            case .move(let point): path.move(to: place(point))
+            case .line(let point): path.addLine(to: place(point))
+            case .quad(let control, let end): path.addQuadCurve(to: place(end), control: place(control))
+            case .close: path.closeSubpath()
+            }
+        }
+        return path
+    }
+
+    /// A square image of `size` points in `color`. Nil where `path` is nil, or when the image would
+    /// have no pixel or more than 4096 to a side.
+    package static func image(named name: String, weight: UIFont.Weight, size: CGFloat, color: UIColor,
+                             scale: CGFloat? = nil, mirrored: Bool = false) -> UIImage? {
+        let scale = scale ?? UIScreen.main.scale
+        let pixels = (size * scale).rounded(.up)
+        guard size > 0, scale > 0, pixels.isFinite, pixels >= 1, pixels <= largestPixelSide,
+              let outline = path(named: name, weight: weight,
+                                 in: CGRect(x: 0, y: 0, width: size * scale, height: size * scale), mirrored: mirrored),
+              let context = CGContext(data: nil, width: Int(pixels), height: Int(pixels), bitsPerComponent: 8,
+                                      bytesPerRow: 0, space: CGColorSpaceCreateDeviceRGB(),
+                                      bitmapInfo: CGImageAlphaInfo.premultipliedLast.rawValue) else { return nil }
+        context.translateBy(x: 0, y: pixels)
+        context.scaleBy(x: 1, y: -1)
+        context.addPath(outline)
+        context.setFillColor(color.cgColor)
+        context.fillPath()
+        return context.makeImage().map { UIImage(cgImage: $0, scale: scale, orientation: .up) }
+    }
+
+    /// The set's weight for Apple's: the nine named weights in order on its seven, the two heaviest
+    /// on the set's heaviest (ADR-0302).
+    private static func setWeight(_ weight: UIFont.Weight) -> Int {
+        let named: [(UIFont.Weight, Int)] = [(.ultraLight, 100), (.thin, 200), (.light, 300), (.regular, 400),
+                                             (.medium, 500), (.semibold, 600), (.bold, 700), (.heavy, 700), (.black, 700)]
+        return named.min { abs($0.0.rawValue - weight.rawValue) < abs($1.0.rawValue - weight.rawValue) }!.1
+    }
+
+    /// The bundle lies beside this library, where Sources/UIKit/build-module copies it.
+    private static let bundle: SystemIconBundle = {
+        guard let library = class_getImageName(UIImage.self) else {
+            fatalError("SystemIcon: the path of the UIKit library is unavailable")
+        }
+        let path = (String(cString: library) as NSString).deletingLastPathComponent + "/" + SystemIconBundle.fileName
+        do {
+            return try SystemIconBundle(text: String(contentsOfFile: path, encoding: .utf8))
+        } catch {
+            fatalError("SystemIcon: cannot read the icons \(path): \(error)")
+        }
+    }()
+
+    private static func read(_ file: String) -> SystemIconOutline {
+        guard let text = bundle.files[file] else { fatalError("SystemIcon: the icons lack \(file)") }
+        do {
+            return try SystemIconOutline(svg: String(text))
+        } catch {
+            fatalError("SystemIcon: cannot read the icon \(file): \(error)")
+        }
+    }
+}

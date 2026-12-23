@@ -68,6 +68,7 @@ inside it, where they show as a diff against the release placed there unmodified
 
 | liberation-fonts | 2.1.5 | OFL-1.1 | vendored | Ubuntu package fonts-liberation 1:2.1.5-3 (https://github.com/liberationfonts) | Liberation Sans Regular, Bold, Italic and Bold Italic system faces, `ThirdParty/liberation-fonts/LICENSE.txt`, ADR-0271 |
 | biz-udgothic | 1.05 | OFL-1.1 | vendored | Ubuntu package fonts-morisawa-bizud-gothic 1.05-2 (upstream https://github.com/googlefonts/morisawa-biz-ud-gothic) | BIZ UDGothic Regular and Bold, unmodified, the Japanese faces the system font falls back to, `ThirdParty/biz-udgothic/LICENSE.txt`, ADR-0295 |
+| material-symbols | 10ecc14790612ca8fd164e3f4ffe9c16fc50d5b7 (2026-10-23) | Apache-2.0 | vendored | https://github.com/google/material-design-icons | Rounded-style SVG icons that stand for Apple's system icons, `ThirdParty/material-symbols/LICENSE`, ADR-0302 |
 
 ## Linked libraries
 

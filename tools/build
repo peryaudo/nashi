@@ -156,7 +156,9 @@ def swift_module(module, files, out, flags, threads, log_path, private_flags=Non
     fresh(out)
     os.makedirs(include)
     os.makedirs(lib)
-    status = run([flags["swiftc"], "-target", flags["triple"], "-swift-version", SWIFT_VERSION, "-module-name", module,
+    # SwiftUI calls the package declarations of UIKit and QuartzCore (Sources/UIKit/build-module).
+    package = ["-package-name", "NashiUI"] if module == "SwiftUI" else []
+    status = run([flags["swiftc"], "-target", flags["triple"], "-swift-version", SWIFT_VERSION, "-module-name", module, *package,
                   "-parse-as-library", "-O", "-whole-module-optimization", *threads_option(threads), "-enable-library-evolution",
                   "-emit-module", "-emit-module-path", os.path.join(include, module + ".swiftmodule"), "-emit-library", "-module-link-name", module,
                   *flags["swiftc_flags"], *private_flags["swiftc_flags"],

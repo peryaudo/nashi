@@ -184,3 +184,37 @@ These trap or are undefined by the goldens; none has a public probe.
 - Review finding open, not verified against the oracle: `Sources/UIKit/UIImage+Drawing.swift`:11: UIImage.drawAsPattern(in:) of an image made with resizableImage(withCapInsets:resizingMode:): whether caps and resizing mode affect the pattern.
 - Review finding open, not verified against the oracle: `Sources/UIKit/UIImage.swift`:80: flipsForRightToLeftLayoutDirection of UIImage.animatedImage(with:duration:) when the first frame is a right-to-left flipping copy.
 - Review finding open, not verified against the oracle: `Sources/UIKit/UIImage+Named.swift`:82: `UIImage(named:in:compatibleWith:)` with traits that set a `displayScale` other than the screen's: the target ignores the scale and takes the largest present; the simulator's choice is not observed.
+
+## System icons without one in the set
+
+`Sources/UIKit/SystemIcons/SystemIconTable.swift` maps Apple's symbol names to icons of Material
+Symbols (`ThirdParty/material-symbols`, ADR-0302). No public member uses it yet. The names below are
+written as literals in the apps of `apps/` and have no fitting icon in the set, so the table lacks
+them. The count is of the `systemName:` and `systemImage:` arguments of the 20 pinned apps that hold
+the literal, alone or as a branch of a ternary or after `??`. Names built at run time are not counted.
+
+| Name | Uses |
+|---|---:|
+| `alternatingcurrent` | 1 |
+| `arrowtriangle.right.and.line.vertical.and.arrowtriangle.left.fill` | 1 |
+| `coloncurrencysign.square.fill` | 1 |
+| `drop.triangle.fill` | 1 |
+| `h.square.fill` | 1 |
+| `heart.circle.fill` | 1 |
+| `laptopcomputer.trianglebadge.exclamationmark` | 1 |
+| `moon.circle.fill` | 1 |
+| `newspaper.circle.fill` | 1 |
+| `number.circle` | 1 |
+| `pencil.tip.crop.circle` | 1 |
+| `person.2.crop.square.stack.fill` | 1 |
+| `person.crop.circle.badge.moon` | 1 |
+| `photo.circle.fill` | 1 |
+| `platter.filled.bottom.iphone` | 1 |
+| `rays` | 1 |
+| `selection.pin.in.out` | 1 |
+| `shareplay` | 1 |
+| `star.slash.fill` | 1 |
+| `sun.max.circle` | 1 |
+| `sun.max.circle.fill` | 1 |
+| `text.badge.star` | 1 |
+| `xmark.seal.fill` | 1 |

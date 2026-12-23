@@ -28,6 +28,13 @@ from Nashi's Apache-2.0 code:
     with the LLVM exceptions (Apache-2.0 WITH LLVM-exception),
     https://llvm.org/LICENSE.txt.
 
+Material Symbols, Rounded style (ThirdParty/material-symbols/), icons by
+Google, Apache License, Version 2.0 (ThirdParty/material-symbols/LICENSE),
+unmodified, from commit 10ecc14790612ca8fd164e3f4ffe9c16fc50d5b7 of
+https://github.com/google/material-design-icons. The files are copied
+beside the UIKit library, which draws them in the size and color asked
+for, mirrored where the layout asks.
+
 Third-party source kept in this repository and built into libraries of
 its own, beside Nashi's Apache-2.0 code:
   Clipper2 2.0.1 (ThirdParty/clipper2/), Copyright Angus Johnson
