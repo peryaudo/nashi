@@ -2566,8 +2566,9 @@ internal nonisolated struct CircularIndicator: View, LayoutView {
     @MainActor fileprivate func layout(engine: ViewEngine, node: ViewNode, environment: EnvironmentValues, revision: Int) -> ViewLayout {
         requireNoTint(environment)
         return ViewLayout(count: 1, sizing: { _ in CGSize(width: 20, height: 20) }, draw: { rect, _ in
-            // The light color stays as it was; the dark one is the dynamic secondary label (ADR-0301).
-            engine.drawIndicator(in: rect, color: environment.colorScheme == .dark ? environment.resolved(.secondaryLabel) : .gray)
+            // The dark color is SwiftUI/SystemFont/dark_picker_progress_points.
+            engine.drawIndicator(in: rect, color: environment.colorScheme == .dark
+                ? UIColor(red: 110.0 / 255, green: 110.0 / 255, blue: 114.0 / 255, alpha: 1) : .gray)
             return [:]
         })
     }
@@ -4743,18 +4744,13 @@ internal nonisolated struct NavigationToolbarView<Content: View, Items: ToolbarC
               !isEmptyToolbarContent(item.itemView) else { return child }
         let contentRemovals = engine.navigationScreen?.isVisible == false ? engine.takeRemovals(from: removalStart) : []
         let itemNode = node.child(1)
-        let itemLayout = engine.build(item.itemView, node: itemNode, environment: environment, revision: revision)
+        var itemEnvironment = environment
+        if engine.navigationScreen != nil && environment.colorScheme == .dark { itemEnvironment[DarkBarItemKey.self] = true }
+        let itemLayout = engine.build(item.itemView, node: itemNode, environment: itemEnvironment, revision: revision)
         engine.appendRemovals(contentRemovals)
         if let screen = engine.navigationScreen {
-            // A dark bar's button text is a little short of white (SwiftUI/SystemFont/dark_navigation_bar_points).
-            var barEnvironment = environment
-            var barLayout = itemLayout
-            if environment.colorScheme == .dark && environment.foregroundPaint == nil {
-                barEnvironment.foregroundPaint = .fixed(UIColor(white: 243.0 / 255, alpha: 1))
-                barLayout = engine.build(item.itemView, node: itemNode, environment: barEnvironment, revision: revision)
-            }
-            let input = NavigationToolbarInput(view: item.itemView, node: itemNode, environment: barEnvironment, revision: revision)
-            screen.toolbar.append(NavigationToolbarLayout(layout: barLayout, input: input))
+            let input = NavigationToolbarInput(view: item.itemView, node: itemNode, environment: itemEnvironment, revision: revision)
+            screen.toolbar.append(NavigationToolbarLayout(layout: itemLayout, input: input))
             return child
         }
         // An unattached toolbar still measures its content and contributes preferences (U7).

@@ -248,7 +248,7 @@ observed by pixels of `drawHierarchy`. Values are in steps of 255, over the blac
 | `Appearance/dark_lines_grounds_points` | a list's separator is (56, 56, 59), its row (28, 28, 30), its ground and an empty list's black; a `Divider` is (50, 50, 53) |
 | `Appearance/dark_toggle_slider_points` | a switch's track is (48, 209, 88) on and (70, 70, 73) off, its thumb white; a slider's thumb is white, its filled track (0, 145, 255), the rest (25, 25, 25) |
 | `SystemFont/dark_search_field_points` | none: the oracle's runs did not agree (quarantined) |
-| `SystemFont/dark_picker_progress_points` | not yet recorded: track, selected segment, one segment border and titles of a segmented picker, brightest spoke of `ProgressView` |
+| `SystemFont/dark_picker_progress_points` | a segmented picker's track is (28, 28, 31), its selected segment (90, 90, 95) and its titles white; the brightest spoke of `ProgressView` is (110, 110, 114) |
 
 The holdout samples the segmented picker and `ProgressView`, and the switches and the slider, with other inputs.
 

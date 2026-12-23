@@ -75,6 +75,11 @@ extension Font {
     }
 }
 
+/// Whether the view is in an item of a navigation bar under the dark style.
+internal enum DarkBarItemKey: EnvironmentKey {
+    static let defaultValue = false
+}
+
 extension EnvironmentValues {
     /// A dynamic color as it looks in this environment's color scheme.
     internal func resolved(_ color: UIColor) -> UIColor {
@@ -89,7 +94,9 @@ extension EnvironmentValues {
         case let .fixed(color): return resolved(color)
         case let .level(level):
             // A list's header starts one label level below other content.
-            let levels: [UIColor] = [.label, .secondaryLabel, .tertiaryLabel]
+            // A dark bar's label is a little short of white (SwiftUI/SystemFont/dark_navigation_bar_points).
+            let label = self[DarkBarItemKey.self] ? UIColor(white: 243.0 / 255, alpha: 1) : .label
+            let levels: [UIColor] = [label, .secondaryLabel, .tertiaryLabel]
             return resolved(levels[level + (self[ListHeaderKey.self] ? 1 : 0)])
         }
     }

@@ -121,7 +121,7 @@ private struct Screen {
             Text("MMM").tag(1)
         }.pickerStyle(.segmented)
         let selected = sample(picker) { CGPoint(x: $0.minX + 20, y: $0.midY) }
-        near(selected, [99, 99, 102], "A dark picker's selected segment")
+        near(selected, [90, 90, 95], "A dark picker's selected segment")
         let other = sample(picker) { CGPoint(x: $0.maxX - 20, y: $0.midY) }
         precondition(other != [0, 0, 0] && other != selected, "A dark picker's track: \(other)")
         let titles = screen(VStack { picker.frame(width: 300).measured("view") }, dark: true, height: 240)
@@ -134,6 +134,36 @@ private struct Screen {
         }, dark: true)
         let button = bar.frames["button"]!
         near(bar.color(button.minX - 8, button.midY), [25, 25, 25], "The shape behind a dark bar button")
+
+        // Hierarchical styles in a bar item are levels of the label color, not of the bar's own.
+        for dark in [false, true] {
+            let item = screen(NavigationStack {
+                Color.clear.toolbar {
+                    ToolbarItem {
+                        VStack {
+                            Text("MMM").measured("primary")
+                            Text("MMM").foregroundStyle(.secondary).measured("secondary")
+                            VStack { Text("MMM") }.foregroundStyle(.secondary).measured("container")
+                        }
+                    }
+                }
+            }, dark: dark)
+            func level(_ key: String) -> Int {
+                let frame = item.frames[key]!
+                let values = stride(from: frame.minY, to: frame.maxY, by: 1.0 / 3).flatMap { y in
+                    stride(from: frame.minX, to: frame.maxX, by: 1.0 / 3).map { item.color($0, y)[0] }
+                }
+                return dark ? values.max()! : values.min()!
+            }
+            let primary = level("primary"), secondary = level("secondary"), container = level("container")
+            if dark {
+                precondition(primary == 243 && secondary < primary && container == secondary,
+                             "Levels in a dark bar: \(primary) \(secondary) \(container)")
+            } else {
+                precondition(primary < secondary && container == secondary,
+                             "Levels in a light bar: \(primary) \(secondary) \(container)")
+            }
+        }
 
         let pushed = screen(NavigationStack(path: .constant([1])) {
             Color.clear.navigationDestination(for: Int.self) { _ in Color.clear }

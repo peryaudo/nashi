@@ -48,8 +48,6 @@ verified against the oracle (ADR-0301); each is a UIKit dynamic color resolved d
 | Search field and its close button | the bar button's fill and rim |
 | Magnifier, close mark | white |
 | Search prompt and query | `secondaryLabel`, `label` |
-| Segmented `Picker` track, selected segment, titles | `tertiarySystemFill`, `systemGray2`, `label` in the system font at 13 points |
-| `ProgressView` | `secondaryLabel` |
 | Back mark of UIKit's own `UINavigationBar` | its tint |
 
 A `Divider`'s color is observed over black only; the target draws it translucent, as UIKit's `separator` is. The light style draws

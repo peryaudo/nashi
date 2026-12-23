@@ -854,7 +854,11 @@ public final class CGContext: Hashable {
         let gray = pixelBytes == 2
         // Ending a layer under normal makes an RGB bitmap's skipped byte opaque.
         let skippedByte = skips ? mode.compositesSkippedByte && (gray || mode != .normal) : nil
+        // Under normal, a row the layer left transparent leaves an RGB bitmap with alpha as it is. A group
+        // is often a few pixels of a large bitmap, so such rows are not walked.
+        let empty = mode == .normal && !skips ? [UInt8](repeating: 0, count: pixelWidth * 4) : nil
         for row in 0..<pixelHeight {
+            if let empty, memcmp(layer.storage + row * pixelWidth * 4, empty, pixelWidth * 4) == 0 { continue }
             for x in 0..<pixelWidth {
                 var coverage = state.clip?[row * pixelWidth + x] ?? 255
                 if let mask = layer.mask { coverage = Self.coverageProduct(coverage, mask[row * pixelWidth + x]) }

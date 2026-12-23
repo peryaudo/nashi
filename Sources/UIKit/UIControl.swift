@@ -93,7 +93,7 @@ internal func nashiSetSegments(_ control: UISegmentedControl, _ titles: [String]
 }
 
 // The dark style's track, selected segment and titles, in a layer so that no view is added. The
-// look is not observed (ADR-0301); the colors are UIKit's dynamic ones.
+// colors are those of SwiftUI/SystemFont/dark_picker_progress_points.
 @_silgen_name("_NashiDrawDarkSegments")
 @usableFromInline
 @MainActor
@@ -120,7 +120,9 @@ internal func nashiDrawDarkSegments(_ control: UISegmentedControl) {
     for (index, segment) in zip(control.segmentTitles, control.segmentFrames).enumerated() {
         let (title, frame) = segment
         let selected = index == control.selectedSegmentIndex
-        if selected { fill(.systemGray2, capsule: frame.insetBy(dx: 2, dy: 2)) }
+        if selected {
+            fill(UIColor(red: 90.0 / 255, green: 90.0 / 255, blue: 95.0 / 255, alpha: 1), capsule: frame.insetBy(dx: 2, dy: 2))
+        }
         let font = UIFont.systemFont(ofSize: 13, weight: selected ? .semibold : .regular)
         let width = (font.runs(title) ?? [(font.face, title)]).reduce(0) {
             $0 + $1.face.drawnAdvance($1.text) * font.pointSize / CGFloat($1.face.units)
