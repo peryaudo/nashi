@@ -3,7 +3,7 @@ import XCTest
 
 // docs/spec/CoreGraphics/ColorSpaces.md, "Wide spaces": CGColor conversions among Display P3,
 // BT.2020, BT.709 and XYZ. The expected values are computed here from the published chromaticities
-// (ITU-R BT.709 and BT.2020, Display P3), the Bradford adaptation of ICC.1 and each space's curve.
+// (ITU-R BT.709 and BT.2020, Display P3), the Bradford transform of ICC.1 and each space's curve.
 final class ColorConversionTests: XCTestCase {
     func testWideSpacesConvertByTheirPublishedColorimetry() throws {
         let build = try ModuleBuild.made()
@@ -49,7 +49,7 @@ final class ColorConversionTests: XCTestCase {
             let bt2020 = toXYZ([(0.708, 0.292), (0.170, 0.797), (0.131, 0.046)])
             let bradford: Matrix = [[0.8951, 0.2664, -0.1614], [-0.7502, 1.7135, 0.0367], [0.0389, -0.0685, 1.0296]]
             let from = times(bradford, d50), to = times(bradford, d65)
-            let adaptation = product(inverse(bradford), product(
+            let whiteShift = product(inverse(bradford), product(
                 (0..<3).map { i in (0..<3).map { $0 == i ? to[i] / from[i] : 0 } }, bradford))
 
             func decodeSRGB(_ v: Double) -> Double { v <= 0.04045 ? v / 12.92 : pow((v + 0.055) / 1.055, 2.4) }
@@ -60,7 +60,7 @@ final class ColorConversionTests: XCTestCase {
             let display: (Double) -> Double = { pow($0, 2.4) }
             let media: (Double) -> Double = { pow($0, 502.0 / 256) }
             let fromP3 = product(inverse(bt709), p3), from2020 = product(inverse(bt709), bt2020)
-            let fromXYZ = product(inverse(bt709), adaptation)
+            let fromXYZ = product(inverse(bt709), whiteShift)
             let same: Matrix = [[1, 0, 0], [0, 1, 0], [0, 0, 1]]
             let spaces: [(CFString, (Double) -> Double, Matrix, Double)] = [
                 (CGColorSpace.displayP3, decodeSRGB, fromP3, 1e-4),

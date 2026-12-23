@@ -231,8 +231,8 @@ public final class CGColor: @unchecked Sendable, Hashable {
         [0.0690972894, 0.9195403951, 0.0113623156],
         [0.0163914389, 0.0880133079, 0.8955952532]]
 
-    // XYZ relative to D50 and linear sRGB, adapted by the Bradford transform
-    // (ICC.1, https://www.color.org/specification/ICC.1-2022-05.pdf, Annex E).
+    // XYZ relative to D50 and linear sRGB, between whose white points the Bradford
+    // transform leads (ICC.1, https://www.color.org/specification/ICC.1-2022-05.pdf, Annex E).
     private static let xyzToSRGB: [[Double]] = [
         [3.1338561, -1.6168667, -0.4906146],
         [-0.9787684, 1.9161415, 0.0334540],

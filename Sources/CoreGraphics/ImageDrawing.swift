@@ -66,6 +66,8 @@ struct ImagePixels {
     private let halfFloat: Bool
     private let colorimetry: Colorimetry
     private let target: Colorimetry
+    // Decided once: `pixel` asks it for every sample.
+    private let converts: Bool
     // A half-float source, or one with wider primaries, can hold colors outside sRGB.
     var hasWideRange: Bool { halfFloat || [.displayP3, .itur2020].contains(colorimetry.primaries) }
 
@@ -102,6 +104,7 @@ struct ImagePixels {
         self.table = table
         self.colorimetry = colorimetry
         self.target = target ?? colorimetry
+        converts = halfFloat || colorimetry != self.target
 
         let bits = image.bitsPerComponent
         let order = image.bitmapInfo.rawValue & 0x7000
@@ -247,7 +250,7 @@ struct ImagePixels {
             if premultiplied { color *= alpha }
         }
         if !premultiplied { color *= alpha }
-        if halfFloat || colorimetry != target {
+        if converts {
             // The premultiplied values convert, then stay within alpha
             // (UIGraphicsImageRenderer memo U33).
             let converted = CGColor.convertRGB([color.x, color.y, color.z], from: colorimetry, to: target)
