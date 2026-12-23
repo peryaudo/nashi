@@ -200,13 +200,18 @@ Also asked and not yet answered: a text style among user-given attributes, typed
 
 ## Ended the process
 
-- `UIFont(descriptor:size:)`, class method on a descriptor made with `init(fontAttributes:)` of a family and a traits
-  dictionary whose `weight` is a `UIFont.Weight` itself, not its raw number (size 16, bold, the first asked). The
-  simulator threw `NSInvalidArgumentException` for an unrecognized selector on the boxed Swift value while CoreText
-  matched the traits. Precondition: a value under a trait key that does not bridge to `NSNumber`; only the bold weight
-  was seen. One step short, `attributes_family_weight` compares that descriptor with the raw-number one and makes no
-  font; the nearest inputs, the raw numbers, are in the same probe. A font from symbolic traits given as a
-  `SymbolicTraits` value is not asked, for the same reason.
+Both are on a descriptor made with `init(fontAttributes:)` of a family and a traits dictionary whose `weight` is a
+`UIFont.Weight` itself, not its raw number (bold, the first asked). The simulator threw `NSInvalidArgumentException` for
+an unrecognized selector on the boxed Swift value while CoreText matched the traits.
+
+- `UIFont(descriptor:size:)`, class method, size 16.
+- `==` against the descriptor with the raw number, instance method `isEqual(_:)` of the typed descriptor, which hashes
+  the descriptor and so matches it.
+
+Precondition: a value under a trait key that does not bridge to `NSNumber`; only the bold weight was seen. One step
+short, `attributes_family_weight` reads the typed value back from `fontAttributes`; the nearest inputs, the raw numbers,
+are in the same probe. A font or a comparison of symbolic traits given as a `SymbolicTraits` value is not asked, for the
+same reason.
 
 ## Choices of Nashi
 
