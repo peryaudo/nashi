@@ -315,6 +315,18 @@ def selftest_width(units):
     return max(1, min(len(units), cpus, memory // SELFTEST_MEMORY))
 
 
+def build_for_tests():
+    """Builds what the tests run and cannot build themselves under their cap (tools/comparator/
+    jpeg_flow.py). The answer says whether it is there."""
+    import jpeg_flow
+    try:
+        jpeg_flow.build()
+    except jpeg_flow.Failed as error:
+        print("conform: %s" % error, file=sys.stderr)
+        return False
+    return True
+
+
 def selftest():
     """The tests run with their address space capped, so that a test that allocates without
     limit fails by itself instead of taking the session with it (PROMPT.md §4.8), and with the
@@ -334,6 +346,8 @@ def selftest():
     env[SERIAL] = "1"
     quiet = "--json" in sys.argv
     if os.environ.get(SERIAL):
+        if not build_for_tests():
+            return runner.FAILED
         for directory in selftest_directories():
             status = subprocess.run([sys.executable, "-B", "-m", "unittest", "discover", "-s", directory, "-p", TEST_PATTERN],
                                     env=env, stdout=subprocess.DEVNULL if quiet else None, preexec_fn=limit_memory).returncode
@@ -347,6 +361,8 @@ def selftest():
         return runner.FAILED
     width = selftest_width(units)
     if width is None:
+        return runner.FAILED
+    if not build_for_tests():
         return runner.FAILED
     # Started from this thread alone: preexec_fn is not safe in a process with other threads.
     started, ended, shown, first = {}, {}, 0, 0

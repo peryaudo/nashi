@@ -626,8 +626,11 @@ def examine(root, kind, probe_id, quarantine, results_dir):
         return FAIL, [build_error_detail(actual)], isinstance(detail, str) and bool(detail)
     if status != "ok":
         return FAIL, ["the probe did not finish on Linux: status %s %s" % (compare.show(status), compare.show(actual.get("detail", "")))], True
-    differences = compare.compare_documents(golden, actual, system_font=probe_id.split("/")[1] == "SystemFont",
-                                            jpeg=compare.jpeg_fields(probe_id, source))
+    try:
+        differences = compare.compare_documents(golden, actual, system_font=probe_id.split("/")[1] == "SystemFont",
+                                                jpeg=compare.jpeg_fields(probe_id, source))
+    except compare.SourceUnread as error:
+        raise ConformError(str(error))
     return (FAIL, differences, True) if differences else (PASS, [], True)
 
 

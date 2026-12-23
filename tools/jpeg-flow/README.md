@@ -1,0 +1,47 @@
+<!-- SPDX-License-Identifier: Apache-2.0 -->
+# tools/jpeg-flow
+
+Says, for each key a probe records, whether the value holds pixels read after decoding a JPEG and
+nothing else. `tools/comparator` asks it (`tools/comparator/jpeg_flow.py`; its rule is in the
+comparator's README, "Pixels of a JPEG"). It reads the source with swift-syntax (the toolchain's
+own copy, ADR-0019).
+
+    . harness/env.sh && swift build --product jpeg-flow && .build/debug/jpeg-flow <probe.swift>
+
+A path that is not a regular file (a symbolic link, a directory, a FIFO), a file that is not UTF-8,
+or one the parser reports syntax errors in stops the run with exit status 1 and one line on standard
+error; a wrong command line exits 2. On success the answer is one JSON object on standard output,
+exit status 0.
+
+## Format, version 1
+
+```
+{"format": 1, "records": [{"key": [<part>...], "jpeg": <bool>, "empty": <bool>}...]}
+```
+
+One record for each key the probe's `record(_:_:)` calls give, as far as the source tells: `key` is
+its text in parts, a string, or `null` for a part the source does not fix. `jpeg` is true when every
+value recorded under the key holds only pixels of a decoded JPEG; `empty` when every one holds no
+value at all (`nil`, `[]`). The calls of one key are one record.
+
+## What it follows
+
+The tool runs the probe over where pixels come from in place of pixels: it takes every branch,
+takes a loop twice and a function of the probe again for every call. A value is made of JPEG
+pixels, other pixels and numbers that are no pixels, and a file (`Data`) knows its format and what
+was written into it.
+
+- A file is a JPEG when it is a `base64Encoded` literal that starts `/9j/`, a list of integer
+  literals that starts 255, 216, 255, or what a destination of type `public.jpeg`,
+  `jpegData(compressionQuality:)` or a renderer's `jpegData` wrote.
+- Decoding a JPEG gives JPEG pixels. Decoding any other file gives the pixels it was written from, so
+  a JPEG taken over into a PNG stays one and a PNG that was never a JPEG does not.
+- Pixels are reached through `cgImage`, `dataProvider`, `data`, pointers, contexts the picture is
+  drawn into, lists and closures. Any other property (a size, a stride, an alpha kind, an
+  orientation, a color space) is a number of its own, and so is a file's own bytes.
+- A drawing of the probe's own, a named or system image, a picture of unknown origin, or a pixel
+  the probe writes are other pixels.
+
+What it does not understand it takes as no JPEG pixel, so a mistake of the tool makes a record
+exact, never loose. That holds for what it knows: code in a type the probe declares is not run,
+and its records are not seen.

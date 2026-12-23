@@ -1838,3 +1838,14 @@ expression is compiled in Foundation to reuse the overlay's locale-aware search.
 - Decision: `Sources/CoreGraphics/include/CoreGraphics/CFDictionary.h` declares `CFDictionaryRef` with `objc_bridge(NSDictionary)`, in the way ADR-0298 declares `CFData`; it replaces the alias `[AnyHashable: Any]` of ADR-0266. `ImageIO` converts to and from `[AnyHashable: Any]` at its public functions. No change of the compiler or its overlays is needed.
 - Consequences: as on iOS, a Swift dictionary reaches a `CFDictionary` parameter only through `as`, and the type has no subscript. It has no `Equatable` or `Hashable` conformance yet, and `CFMutableDictionary` and `CFArray` are not taken (docs/known-gaps/ImageIO/ImageDestination.md).
 - Rejected: a rule in `ImageIO` that guesses the type a literal would have had.
+
+## ADR-0308 — The JPEG fields follow from what the probe's source does
+
+- Purpose: ADR-0303's exception reaches every record of decoded JPEG pixels and no other.
+- 2026-12-23 (implementer, `harness/jpeg-fields`). Amends ADR-0304.
+- Situation: the choice of ADR-0304 (a base64 literal and a list of keys) left out probes that write their own JPEG or record pixels under other keys (ADR-0303, amendment of 2026-12-23).
+- Decision: `tools/jpeg-flow`, a reader of the source with swift-syntax, runs a probe over the origin of its pixels and says which keys record only pixels of a decoded JPEG; `tools/comparator/jpeg_flow.py` asks it. The tolerance stays 2 steps. The rule of ADR-0304 stays for a key that no record of the source gives. The tool is built by the comparator when stale; its own tests run under an address-space cap, under which SwiftPM does not end, so `tools/conform --selftest` builds it first.
+- Why: a record's origin is data flow (a picture written as PNG or JPEG, read through helper functions and contexts), which no pattern over the text tells apart; a reader by the compiler's parser follows R50. An unknown construct drops to exact.
+- Rejected: more keys and patterns in the regular expressions (they cannot tell `input_frame_0_drawn` of a PNG from `frame_0_drawn` of the JPEG written from it in one helper); a list of probes (it cannot name the holdout); recording the origin in ProbeKit (new goldens for every probe).
+- Not verified: probes that use constructs the tool does not know are judged exactly until one is named.
+- Reversal: delete `tools/jpeg-flow`, its target in `Package.swift`, `jpeg_flow.py`, and make `jpeg_fields` the literal rule.

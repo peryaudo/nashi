@@ -216,15 +216,22 @@ probe, or to strings, booleans, shapes and lengths. So a size, stride, alpha kin
 color space recorded in a field of its own stays exact.
 
 Which records count is decided from the probe's id and source, the same way for public and holdout
-probes (`compare.jpeg_fields`):
+probes (`compare.jpeg_fields`), from what the source does (ADR-0308). `tools/jpeg-flow` follows the
+pixels of the probe from the file they are decoded from to each `record` call (its README says what
+it follows): a key counts when every value it records holds pixels read after decoding a JPEG and
+nothing else, whatever the key. So a record that may hold pixels of another picture, pixels of a
+PNG that was never a JPEG, or any number beside the pixels (a size, a stride, a kind) is exact.
+
+A key that the tool finds in no record of the source is left to the rule on the source's pictures
+alone (`compare.literal_jpeg_fields`):
 
 | Probe | Record keys |
 |---|---|
 | The source gives a JPEG as `base64Encoded: "/9j/…` and can have no other picture or pixels (below) | `{image,thumbnail,partial,retained,complete}_{provider,drawn}`, `frame_<n>_{provider,drawn}`, `image_rows`, `rows`, `factor_<n>_rows` |
 | `ImageIO/ImageDestination/jpeg_to_png_…`, which encodes its own JPEG and records it written as a PNG | `frame_<n>_{provider,drawn}` |
 
-A record does not say which picture it comes from, so one of these anywhere in the source leaves
-the probe without such a field:
+There a record does not say which picture it comes from, so one of these anywhere in the source
+leaves the probe without such a key:
 
 - `base64Encoded:` followed by anything but a JPEG literal, or a base64 string of a PNG, GIF, WebP,
   TIFF or BMP;
@@ -234,8 +241,19 @@ the probe without such a field:
   gradient or `clear` call;
 - a picture from elsewhere: `named:`, `systemName`, `contentsOf`, `Bundle`.
 
-So a JPEG written as a list of bytes does not count either. A probe that records JPEG pixels under
-another key, or is left out by this list, is compared exactly until the rule names its case.
+#### What the rule on the source's doing added
+
+On the public goldens of 2026-12-23, records of the `value`, `color` and `sample` kinds that the
+rule on the source's pictures left exact and that now have the tolerance:
+
+| Area | Records | Probes |
+|---|---|---|
+| `ImageIO/ImageDestination` | 179 | 174 |
+| `ImageIO/ImageSource` | 5 | 3 |
+| `UIKit/UIGraphicsImageRenderer` | 6 | 1 |
+| `UIKit/UIImage` | 39 | 23 |
+
+No record lost it.
 
 #### The measurement
 

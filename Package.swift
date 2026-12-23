@@ -84,6 +84,12 @@ let package = Package(
         .executableTarget(name: "api-usage", dependencies: ["ApiUsageCore"], path: "tools/api-usage/Sources/api-usage",
                           swiftSettings: importsSwiftSyntax),
         .testTarget(name: "ApiUsageTests", dependencies: ["ApiUsageCore"], path: "tools/api-usage/Tests", swiftSettings: importsSwiftSyntax),
+        // Which records of a probe hold pixels of a decoded JPEG, for tools/comparator.
+        .executableTarget(name: "jpeg-flow", path: "tools/jpeg-flow/Sources/JpegFlow", swiftSettings: importsSwiftSyntax,
+                          linkerSettings: [
+                              .unsafeFlags(["-L", hostLibraries, "-Xlinker", "-rpath", "-Xlinker", hostLibraries]),
+                              .linkedLibrary("SwiftSyntax"), .linkedLibrary("SwiftParser"),
+                          ]),
         // The public declarations, silent stubs and comments of Swift sources, for tools/lint-integrity.
         .target(name: "SwiftDeclsCore", path: "tools/swift-decls/Sources/SwiftDeclsCore", swiftSettings: importsSwiftSyntax,
                 linkerSettings: [

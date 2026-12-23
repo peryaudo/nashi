@@ -7,7 +7,7 @@ of human-readable differences; an empty list means the two documents agree under
 Numbers are compared as exact decimals against the limits of the §7.3 table as they stand; no
 limit is widened for the 6-decimal rounding of recorded values (§7.1). An integer matches only the
 same integer in probe documents, so a tolerance never reaches a count or an index; the exceptions are
-the pixel bytes of a JPEG (`jpeg_fields`, ADR-0303) and app scenario label coordinates (ADR-0275).
+the pixel bytes of a JPEG (`jpeg_fields`, ADR-0303, ADR-0308) and app scenario label coordinates (ADR-0275).
 """
 import decimal
 import json
@@ -32,6 +32,10 @@ MAX_NUMBER_LENGTH = 64
 MAX_EXPONENT = 400
 # Arithmetic on anything larger than a document can hold stops with decimal.Overflow.
 CONTEXT = Context(prec=60, Emax=999, Emin=-999, traps=[decimal.InvalidOperation, decimal.DivisionByZero, decimal.Overflow])
+
+
+class SourceUnread(Exception):
+    """What a probe's source does with its pictures could not be found out."""
 
 
 class Malformed(Exception):
@@ -111,8 +115,26 @@ OTHER_PICTURE_SOURCES = tuple(re.compile(pattern) for pattern in (
 
 def jpeg_fields(probe_id, source):
     """The test of a record key for "holds pixels decoded from a JPEG" in this probe, whose
-    source is `source` (bytes). Only a source whose every picture is a base64 JPEG has such fields;
-    one that could hold a picture from anywhere else is compared exactly."""
+    source is `source` (bytes). What the source does with the key's value decides (tools/jpeg-flow);
+    for a key that no record of the source gives there, `literal_jpeg_fields` does. The source is
+    read only when a key is asked about; `SourceUnread` says it could not be."""
+    literal = literal_jpeg_fields(probe_id, source)
+
+    def loose(key):
+        # Imported when asked: the comparison itself stands without the reader of sources.
+        import jpeg_flow
+        try:
+            held = jpeg_flow.holds(source, key)
+        except jpeg_flow.Failed as error:
+            raise SourceUnread(str(error))
+        return literal(key) if held is None else held
+
+    return loose
+
+
+def literal_jpeg_fields(probe_id, source):
+    """The same by the source's pictures alone: only a source whose every picture is a base64 JPEG
+    has such keys; one that could hold a picture from anywhere else has none."""
     if probe_id.startswith(JPEG_TRANSCODES):
         pattern = TRANSCODED_KEY
     elif JPEG_DATA.search(source) and not any(other.search(source) for other in OTHER_PICTURE_SOURCES):
@@ -375,9 +397,17 @@ def compare_record(golden, actual, path, out, system_font, jpeg):
     envelope = [{k: v for k, v in record.items() if k not in ("value", "kind")} for record in (golden, actual)]
     walk(envelope[0], envelope[1], path, out)
     g, a, value_path = golden["value"], actual["value"], path + ".value"
-    if jpeg and kind in ("value", "color", "sample"):
-        walk(g, a, value_path, out, JPEG)
-    elif kind == "value":
+    found = []
+    compare_value(golden, g, a, kind, value_path, found, system_font)
+    # The tolerance of a JPEG widens those rules, so only a difference asks what the key holds.
+    if found and jpeg is not None and kind in ("value", "color", "sample") and jpeg(golden["key"]):
+        found = []
+        walk(g, a, value_path, found, JPEG)
+    out.extend(found)
+
+
+def compare_value(golden, g, a, kind, value_path, out, system_font):
+    if kind == "value":
         walk(g, a, value_path, out)
     elif kind == "color":
         walk(g, a, value_path, out, COLOR)
@@ -404,8 +434,7 @@ def compare_documents(golden, actual, system_font=False, jpeg=None):
             out.append("records: expected keys %s, got %s" % (show([r["key"] for r in g_records]), show([r["key"] for r in a_records])))
             return out
         for index, (g, a) in enumerate(zip(g_records, a_records)):
-            compare_record(g, a, "records[%d] %s" % (index, show(g["key"])), out, system_font,
-                           jpeg is not None and jpeg(g["key"]))
+            compare_record(g, a, "records[%d] %s" % (index, show(g["key"])), out, system_font, jpeg)
     except Malformed as error:
         out.append("malformed %s" % error)
     except decimal.DecimalException as error:
