@@ -45976,7 +45976,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/uikit/uitextfield/font",
-      "area": "UIKit/UITextField"
+      "area": "UIKit/UITextField",
+      "compileProbe": "UIKit/TextInput/textfield_font_after_nil"
     },
     {
       "name": "UITextField.textColor",
@@ -45990,7 +45991,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/uikit/uitextfield/textcolor",
-      "area": "UIKit/UITextField"
+      "area": "UIKit/UITextField",
+      "compileProbe": "UIKit/TextInput/textfield_default_appearance"
     },
     {
       "name": "UITextField.textAlignment",
@@ -46004,7 +46006,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/uikit/uitextfield/textalignment",
-      "area": "UIKit/UITextField"
+      "area": "UIKit/UITextField",
+      "compileProbe": "UIKit/TextInput/textfield_content_rects"
     },
     {
       "name": "UITextField.borderStyle",
@@ -46018,7 +46021,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/uikit/uitextfield/borderstyle-swift.property",
-      "area": "UIKit/UITextField"
+      "area": "UIKit/UITextField",
+      "compileProbe": "UIKit/TextInput/textfield_border_rects"
     },
     {
       "name": "UITextField.textRect(forBounds:)",
@@ -46032,7 +46036,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/uikit/uitextfield/textrect(forbounds:)",
-      "area": "UIKit/UITextField"
+      "area": "UIKit/UITextField",
+      "compileProbe": "UIKit/TextInput/textfield_border_rects"
     },
     {
       "name": "UITextField.placeholderRect(forBounds:)",
@@ -46046,7 +46051,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/uikit/uitextfield/placeholderrect(forbounds:)",
-      "area": "UIKit/UITextField"
+      "area": "UIKit/UITextField",
+      "compileProbe": "UIKit/TextInput/textfield_border_rects"
     },
     {
       "name": "UITextField.isSecureTextEntry",
@@ -46056,6 +46062,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/uikit/uitextinputtraits/issecuretextentry",
       "area": "UIKit/UITextField",
+      "compileProbe": "UIKit/TextInput/textfield_default_appearance",
       "requirementOf": "UITextInputTraits"
     },
     {
@@ -46066,6 +46073,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/uikit/uitextfield/borderstyle-swift.enum",
       "area": "UIKit/UITextField",
+      "compileProbe": "UIKit/TextInput/textfield_default_appearance",
       "membersTranscribed": true
     },
     {
@@ -46075,7 +46083,8 @@
       "availability": {},
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/uikit/uitextfield/borderstyle-swift.enum",
-      "area": "UIKit/UITextField"
+      "area": "UIKit/UITextField",
+      "compileProbe": "UIKit/TextInput/textfield_default_appearance"
     },
     {
       "name": "UITextField.BorderStyle:Equatable",
@@ -46084,7 +46093,8 @@
       "availability": {},
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/uikit/uitextfield/borderstyle-swift.enum",
-      "area": "UIKit/UITextField"
+      "area": "UIKit/UITextField",
+      "compileProbe": "UIKit/TextInput/textfield_default_appearance"
     },
     {
       "name": "UITextField.BorderStyle:Hashable",
@@ -46093,7 +46103,8 @@
       "availability": {},
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/uikit/uitextfield/borderstyle-swift.enum",
-      "area": "UIKit/UITextField"
+      "area": "UIKit/UITextField",
+      "compileProbe": "UIKit/TextInput/textfield_default_appearance"
     },
     {
       "name": "UITextField.BorderStyle:RawRepresentable",
@@ -46102,7 +46113,8 @@
       "availability": {},
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/uikit/uitextfield/borderstyle-swift.enum",
-      "area": "UIKit/UITextField"
+      "area": "UIKit/UITextField",
+      "compileProbe": "UIKit/TextInput/textfield_default_appearance"
     },
     {
       "name": "UITextField.BorderStyle:Sendable",
@@ -46111,7 +46123,8 @@
       "availability": {},
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/uikit/uitextfield/borderstyle-swift.enum",
-      "area": "UIKit/UITextField"
+      "area": "UIKit/UITextField",
+      "compileProbe": "UIKit/TextInput/textfield_default_appearance"
     },
     {
       "name": "UITextField.BorderStyle:SendableMetatype",
@@ -46120,7 +46133,8 @@
       "availability": {},
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/uikit/uitextfield/borderstyle-swift.enum",
-      "area": "UIKit/UITextField"
+      "area": "UIKit/UITextField",
+      "compileProbe": "UIKit/TextInput/textfield_default_appearance"
     },
     {
       "name": "UITextField.BorderStyle.none",
@@ -46129,7 +46143,8 @@
       "availability": {},
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/uikit/uitextfield/borderstyle-swift.enum/none",
-      "area": "UIKit/UITextField"
+      "area": "UIKit/UITextField",
+      "compileProbe": "UIKit/TextInput/textfield_default_appearance"
     },
     {
       "name": "UITextField.BorderStyle.line",
@@ -46138,7 +46153,8 @@
       "availability": {},
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/uikit/uitextfield/borderstyle-swift.enum/line",
-      "area": "UIKit/UITextField"
+      "area": "UIKit/UITextField",
+      "compileProbe": "UIKit/TextInput/textfield_default_appearance"
     },
     {
       "name": "UITextField.BorderStyle.bezel",
@@ -46147,7 +46163,8 @@
       "availability": {},
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/uikit/uitextfield/borderstyle-swift.enum/bezel",
-      "area": "UIKit/UITextField"
+      "area": "UIKit/UITextField",
+      "compileProbe": "UIKit/TextInput/textfield_default_appearance"
     },
     {
       "name": "UITextField.BorderStyle.roundedRect",
@@ -46156,7 +46173,8 @@
       "availability": {},
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/uikit/uitextfield/borderstyle-swift.enum/roundedrect",
-      "area": "UIKit/UITextField"
+      "area": "UIKit/UITextField",
+      "compileProbe": "UIKit/TextInput/textfield_default_appearance"
     },
     {
       "name": "UITextField.BorderStyle.init(rawValue:)",
@@ -46165,7 +46183,8 @@
       "availability": {},
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/uikit/uitextfield/borderstyle-swift.enum/init(rawvalue:)",
-      "area": "UIKit/UITextField"
+      "area": "UIKit/UITextField",
+      "compileProbe": "UIKit/TextInput/textfield_default_appearance"
     },
     {
       "name": "UITextField.BorderStyle.rawValue",
@@ -46175,6 +46194,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swift/rawrepresentable/rawvalue-swift.property",
       "area": "UIKit/UITextField",
+      "compileProbe": "UIKit/TextInput/textfield_default_appearance",
       "requirementOf": "RawRepresentable"
     }
   ]

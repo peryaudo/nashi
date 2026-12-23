@@ -31,6 +31,10 @@ What the area leaves out. The memo is `docs/spec/UIKit/TextInput.md`.
 - `textRect(forBounds:)` and `placeholderRect(forBounds:)` are unimplemented for `line`, `bezel` and `roundedRect`, so a
   field with a border traps when it draws a text, a placeholder or the insertion point. Without a border they are the
   bounds, which is not verified against the oracle.
+- The `textfield_*` probes of this area (memo, "Drawing") have no golden yet: the rectangles, the default appearance, the
+  font after `nil` and the placeholder's color are open, not verified against the oracle. Those that read a bordered
+  field's rectangles, or `BorderStyle.rawValue`, stop at `nashiUnimplemented` on the target until they are implemented.
+- `textColor = nil` is documented to raise and traps here; it is not probed.
 - `editingRect(forBounds:)`, `drawText(in:)`, `drawPlaceholder(in:)` and `borderRect(forBounds:)` are not declared; the
   text stays in `textRect(forBounds:)` while the field is edited.
 - A long text is clipped without an ellipsis; `natural` alignment does not follow a right-to-left text or layout.

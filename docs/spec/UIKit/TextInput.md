@@ -74,6 +74,20 @@ The members the field draws with, and where the documentation puts its picture (
 | `placeholderRect(forBounds:)` | U/uitextfield/placeholderrect(forbounds:) | Where the placeholder is drawn; not called for a `nil` or empty placeholder. |
 | `isSecureTextEntry` | U/uikit/uitextinputtraits/issecuretextentry | `false` by default; a field with `true` obscures what is entered. |
 
+These public probes ask the oracle about drawing; none has a golden yet, so nothing below is verified:
+
+| Probe | Records |
+|---|---|
+| `textfield_default_appearance` | A fresh field's `textColor` in the light and dark style, font name and size, alignment, border style, secure flag; names `BorderStyle`'s conformances and `init(rawValue:)`. |
+| `textfield_font_after_nil` | `font` after `nil`, on a fresh field and after another font. |
+| `textfield_border_rects` | Both rectangles for each border style at six bounds, among them empty and non-zero-origin ones. |
+| `textfield_large_font_rects` | Both rectangles with a 40 point test font. |
+| `textfield_content_rects` | Both rectangles with a placeholder, right alignment, text, and secure text. |
+| `textfield_editing_rects` | Both rectangles while first responder, empty and filled. |
+| `textfield_placeholder_pixels` | The darkest and lightest pixel in the placeholder's rectangle of a borderless field, on white and black, light and dark. |
+
+The font is the system's in the first two, at the content size category the simulator stands at.
+
 What the target does, none of it observed yet:
 
 - Without a border both rectangles are the bounds. With a border style they are unimplemented until a probe records them.
@@ -345,9 +359,8 @@ The gaps file names O1 and O2 under "Not verified against the oracle".
   `harness/tests/minimal_scenario.py`, see the TouchEvents memo): log each `insertText(_:)` argument per typed key.
 - `attributedText` after `text` is set (D11), and the field's display of the text.
 - `inputView`, `inputAccessoryView`, `reloadInputViews()`, and the keyboard showing on acquisition (D1, D2).
-- Drawing: `textRect(forBounds:)` and `placeholderRect(forBounds:)` of a fresh field for each border style at several
-  bounds sizes; the default `textColor`, `font`, `textAlignment`, `borderStyle` and `isSecureTextEntry`; the darkest
-  point of a placeholder in the light and dark style; `textColor` and `font` after `nil`.
+- `textColor` after `nil`: U/uitextfield/textcolor says the assignment raises, and a probe cannot go on past an
+  Objective-C exception, so none assigns it.
 
 ## Probe coverage
 
