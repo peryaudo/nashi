@@ -107,6 +107,11 @@ open class CATransaction: NSObject {
     nonisolated(unsafe) package static var nashiCommitTrees: (() -> Void)?
     /// Records a change of a layer tree, which the next commit carries out.
     package static func nashiNeedsCommit() { TransactionStack.current.openImplicit() }
+    /// The same for a property change, which a commit under way takes with it.
+    static func nashiLayerChanged() {
+        let stack = TransactionStack.current
+        if !stack.committing { stack.openImplicit() }
+    }
     /// Keeps the objects of a change alive until it is committed.
     static func nashiRetainUntilCommit(_ objects: [AnyObject]) {
         let stack = TransactionStack.current

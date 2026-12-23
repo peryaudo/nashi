@@ -44,6 +44,7 @@ open class CAMediaTimingFunction: NSObject, NSSecureCoding, SharedByName {
     }
     public required init?(coder: NSCoder) { nashiUnimplemented("CAMediaTimingFunction.init(coder:)") }
     open func encode(with coder: NSCoder) { nashiUnimplemented("CAMediaTimingFunction.encode(with:)") }
+    // https://developer.apple.com/documentation/foundation/nssecurecoding/supportssecurecoding
     open class var supportsSecureCoding: Bool { true }
 
     open override func isEqual(_ object: Any?) -> Bool {

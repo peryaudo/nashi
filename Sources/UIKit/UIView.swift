@@ -726,13 +726,15 @@ open class UIView: UIResponder, @preconcurrency NSCoding {
         let needsLayout = layoutPending
         layoutPending = false
         let attachmentLayout = owningController?.beginAttachmentLayout() == true
-        if needsLayout || attachmentLayout {
-            let controller = owningController.flatMap { $0.participatesInLayout ? $0 : nil }
-            controller?.viewWillLayoutSubviews()
-            layoutSubviews()
-            layoutBackingContents()
-            controller?.viewDidLayoutSubviews()
-        }
+        if needsLayout || attachmentLayout { backingLayer.layoutSublayers() }
+    }
+    // What the backing layer's default layoutSublayers() asks of its view.
+    package func nashiLayoutSublayers() {
+        let controller = owningController.flatMap { $0.participatesInLayout ? $0 : nil }
+        controller?.viewWillLayoutSubviews()
+        layoutSubviews()
+        layoutBackingContents()
+        controller?.viewDidLayoutSubviews()
     }
 
     // The drawing state is observed for plain views and the app's subclasses of

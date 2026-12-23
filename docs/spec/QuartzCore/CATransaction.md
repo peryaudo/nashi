@@ -152,30 +152,29 @@ Probe names are under `QuartzCore/CATransaction/`.
   (`control_points_named`, `control_points_outside_unit`).
 - U23. The raw values are the names; `init(name:)` gives one instance per name, and a function with the same
   points is `==` to it (`name_strings_and_equality`).
+- U18. Marked sibling views are laid out frontmost first, each with its subtree before the next sibling
+  (`layout_shown_sibling_order`).
+- U18. `setNeedsLayout()` on a view's backing layer lays the view out. A view's `layoutSubviews()` runs inside
+  its layer's `layoutSublayers()`, so an override in a `layerClass` runs around it
+  (`QuartzCore/CALayer/backing_layer_setNeedsLayout`, `backing_layer_layoutSublayers_override`).
+- U10. A layer property change that marks nothing opens a transaction that holds a later `commit()`
+  (`QuartzCore/CALayer/property_change_holds_later_commit`).
+- A navigation controller's layout turn replaces a frame the app gave its navigation bar
+  (`UIKit/UINavigationController/bar_frame_set_by_app`).
 - A layer attached in a transaction, and its parent, stay alive until the commit
   (`QuartzCore/CALayer/sublayers_lifetime`, `superlayer_lifetime`, `superlayer_lifetime_flushed`).
-
-## Awaiting an oracle answer
-
-The statements about the target say what these probes are to check; none is a fact about the simulator.
-
-- U18. Order of layout among marked sibling views and their children (`layout_shown_sibling_order`); the target
-  takes the frontmost sibling first.
-- U18. `setNeedsLayout()` on a view's backing layer, and a `layerClass` that overrides `layoutSublayers()`
-  (`QuartzCore/CALayer/backing_layer_setNeedsLayout`, `backing_layer_layoutSublayers_override`); the target
-  marks the view and does not call the override.
-- U10. Whether a layer property change that marks nothing opens a transaction that holds a later `commit()`
-  (`QuartzCore/CALayer/property_change_holds_later_commit`); the target opens none.
-- A frame an app gives a navigation bar, after a layout turn
-  (`UIKit/UINavigationController/bar_frame_set_by_app`).
 
 ## Not probed
 
 - Threads other than the main thread, and `lock()` contention: inputs would be two threads changing one layer.
 - Completion blocks waiting for animations: no animation is played in this area.
 - Archiving of `CAMediaTimingFunction` (`init(coder:)`, `NSCoding`): inputs would be an archive round trip.
-- `layoutSublayers()` of a backing layer called by the app: the target traps; inputs would be that call on a
-  view's layer.
+- `layoutSublayers()` of a backing layer called by the app: the target lays the view out; inputs would be that
+  call on a view's layer and a `layoutSubviews()` log.
+- A navigation bar that SwiftUI places keeps that frame through a later layout on the target; inputs would be
+  a hosted bar's frame before and after a layout turn.
+- A layer property set to the value it has: the target opens a transaction for it; inputs would be that,
+  `begin()`, a mark, `commit()` and a layout log.
 - `setValue(_:forKey:)` of the completion block key, and a duration that is neither number nor string: the
   target traps.
 - A flush or commit made from inside layout or drawing: the target leaves it to the next run loop turn.
@@ -199,7 +198,7 @@ The statements about the target say what these probes are to check; none is a fa
 
 ## Probe coverage
 
-Every public probe has a golden except those under "Awaiting an oracle answer". Each behavior probe starts with `flush()`, except those that only build
+Every public probe has a golden. Each behavior probe starts with `flush()`, except those that only build
 timing functions or names, and closes what it opens.
 
 Compile probes named in `api-docs/QuartzCore.json`: `compile_type_CATransaction`,
