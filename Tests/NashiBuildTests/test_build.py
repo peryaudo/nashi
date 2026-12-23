@@ -290,7 +290,7 @@ class BuildTests(unittest.TestCase):
             environment = {key: value for key, value in os.environ.items()
                            if not key.startswith("NASHI_SYSTEM_FONT_")}
             built = subprocess.run([REPOSITORY / "nashi", "build", package, "--json"],
-                                   env=environment, capture_output=True, text=True, timeout=120)
+                                   env=environment, capture_output=True, text=True, timeout=HANG_LIMIT)
             self.assertEqual(built.returncode, 0, built.stderr)
             paths = json.loads(built.stdout)
             fonts = REPOSITORY / "ThirdParty/biz-udgothic"
@@ -301,7 +301,7 @@ class BuildTests(unittest.TestCase):
 
             def run(mode, **settings):
                 return subprocess.run([paths["executable"], mode, REPOSITORY], cwd=scratch,
-                                      env=dict(environment, **settings), capture_output=True, text=True, timeout=10)
+                                      env=dict(environment, **settings), capture_output=True, text=True, timeout=HANG_LIMIT)
 
             def trapped(result, member):
                 self.assertNotEqual(result.returncode, 0)
@@ -2623,7 +2623,7 @@ precondition(germanSize.width > englishSize.width)
                  "-parse-as-library", *flags["swiftc_flags"],
                  str(HERE / "SwiftUIAccessibilityClientField.swift"),
                  *flags["link_flags"], "-o", str(executable)],
-                capture_output=True, text=True, timeout=120)
+                capture_output=True, text=True, timeout=HANG_LIMIT)
             self.assertEqual(compiled.returncode, 0, compiled.stderr)
             environment = dict(os.environ,
                                NASHI_SYSTEM_FONT_REGULAR=str(REPOSITORY / "conformance/fonts/LiberationSans-Regular.ttf"),
@@ -2631,7 +2631,7 @@ precondition(germanSize.width > englishSize.width)
 
             def command(*args, status=0):
                 result = subprocess.run([REPOSITORY / "nashi", *args], cwd=scratch, env=environment,
-                                        capture_output=True, text=True, timeout=30)
+                                        capture_output=True, text=True, timeout=HANG_LIMIT)
                 self.assertEqual(result.returncode, status, result.stderr)
                 return result.stdout
 
@@ -2967,7 +2967,7 @@ import CoreGraphics
             running = Path(scratch) / ".nashi/sessions" / session
             pid = int((running / "pid").read_text())
             try:
-                deadline = time.monotonic() + 30
+                deadline = time.monotonic() + HANG_LIMIT
                 log = ""
                 while "NASHI_LAUNCH_ACTIVE\n" not in log:
                     self.assertLess(time.monotonic(), deadline, log)

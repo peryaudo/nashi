@@ -6585,7 +6585,7 @@ final class UIKitNavigationTests: XCTestCase {
             let ended = try execute(["/usr/bin/env",
                 "NASHI_SYSTEM_FONT_REGULAR=\(fonts.appendingPathComponent("LiberationSans-Regular.ttf").path)",
                 "NASHI_SYSTEM_FONT_BOLD=\(fonts.appendingPathComponent("LiberationSans-Bold.ttf").path)",
-                program.path] + run, seconds: 20)
+                program.path] + run, seconds: hungProgramSeconds)
             XCTAssertEqual(ended.status, 0, ended.everything)
             XCTAssertEqual(ended.output, "shapes verified\n", ended.everything)
         }
