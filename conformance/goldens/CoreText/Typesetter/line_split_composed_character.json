@@ -70,9 +70,79 @@
         ],
         "width": 20.0
       }
+    },
+    {
+      "key": "leadingAcute.range",
+      "kind": "value",
+      "value": [0, 2]
+    },
+    {
+      "key": "leadingAcute.metrics",
+      "kind": "geometry",
+      "value": [17.597656, 2.402344, 0.0]
+    },
+    {
+      "key": "leadingAcute.glyphs",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "leadingAcute.trailing",
+      "kind": "geometry",
+      "value": 0.0
+    },
+    {
+      "key": "leadingAcute.measure",
+      "kind": "text",
+      "value": {
+        "height": 20.0,
+        "lines": [
+          {
+            "height": 20.0,
+            "range": [0, 2],
+            "width": 20.0
+          }
+        ],
+        "width": 20.0
+      }
+    },
+    {
+      "key": "loneHandakuten.range",
+      "kind": "value",
+      "value": [0, 1]
+    },
+    {
+      "key": "loneHandakuten.metrics",
+      "kind": "geometry",
+      "value": [17.597656, 2.402344, 0.0]
+    },
+    {
+      "key": "loneHandakuten.glyphs",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "loneHandakuten.trailing",
+      "kind": "geometry",
+      "value": 0.0
+    },
+    {
+      "key": "loneHandakuten.measure",
+      "kind": "text",
+      "value": {
+        "height": 20.0,
+        "lines": [
+          {
+            "height": 20.0,
+            "range": [0, 1],
+            "width": 20.0
+          }
+        ],
+        "width": 20.0
+      }
     }
   ],
   "schema": 1,
   "screenshots": [],
-  "source_sha256": "852f7aa6d23eec3ab9a1ae7f41a59ebaa883c0e1addd29efc42d1d1c93561698"
+  "source_sha256": "c4bd5ce1984fb656ed62a37d79c2650aa2595c2a77d6bf722504b0edab587448"
 }

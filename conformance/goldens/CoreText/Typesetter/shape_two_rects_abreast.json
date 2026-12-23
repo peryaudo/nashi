@@ -168,9 +168,93 @@
         ],
         "width": 80.0
       }
+    },
+    {
+      "key": "closedBesideOpen.stringRange",
+      "kind": "value",
+      "value": [0, 239]
+    },
+    {
+      "key": "closedBesideOpen.visibleRange",
+      "kind": "value",
+      "value": [0, 56]
+    },
+    {
+      "key": "closedBesideOpen.count",
+      "kind": "value",
+      "value": 6
+    },
+    {
+      "key": "closedBesideOpen.origins",
+      "kind": "geometry",
+      "value": [
+        [0.0, 42.0],
+        [80.0, 42.0],
+        [0.0, 22.0],
+        [80.0, 22.0],
+        [0.0, 2.0],
+        [80.0, 2.0]
+      ]
+    },
+    {
+      "key": "closedBesideOpen.ranges",
+      "kind": "value",
+      "value": [
+        [0, 8],
+        [8, 8],
+        [16, 8],
+        [24, 12],
+        [36, 8],
+        [44, 12]
+      ]
+    },
+    {
+      "key": "closedBesideOpen.trailing",
+      "kind": "geometry",
+      "value": [10.0, 10.0, 10.0, 10.0, 10.0, 10.0]
+    },
+    {
+      "key": "closedBesideOpen.lines",
+      "kind": "text",
+      "value": {
+        "height": 120.0,
+        "lines": [
+          {
+            "height": 20.0,
+            "range": [0, 8],
+            "width": 80.0
+          },
+          {
+            "height": 20.0,
+            "range": [8, 8],
+            "width": 80.0
+          },
+          {
+            "height": 20.0,
+            "range": [16, 8],
+            "width": 80.0
+          },
+          {
+            "height": 20.0,
+            "range": [24, 12],
+            "width": 120.0
+          },
+          {
+            "height": 20.0,
+            "range": [36, 8],
+            "width": 80.0
+          },
+          {
+            "height": 20.0,
+            "range": [44, 12],
+            "width": 120.0
+          }
+        ],
+        "width": 120.0
+      }
     }
   ],
   "schema": 1,
   "screenshots": [],
-  "source_sha256": "eb650c1c7f9852b926b66c0818ece9348a2faee56cf365c4912cc7d8d53331df"
+  "source_sha256": "f125e392524ce05195a07c1857068ca6dbf00adf754d71e50acb332c1c094d67"
 }
