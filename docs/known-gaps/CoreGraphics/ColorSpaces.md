@@ -156,3 +156,6 @@ The generic RGB and generic gray names and `CGColorSpaceGetName` have Objective-
 https://developer.apple.com/documentation/coregraphics/kcgcolorspacegenericgray,
 https://developer.apple.com/documentation/coregraphics/cgcolorspacegetname), so no Swift declaration of them
 is specified.
+
+- Review finding open, not verified against the oracle: `docs/known-gaps/CoreGraphics/ColorSpaces.md`:76: CGColor.converted(to:intent:options:) between the Display P3, BT.2020, BT.709, linear or XYZ spaces and the gray or generic RGB spaces, in either direction, and with NaN, infinite or very large components from these spaces, is not verified against the oracle.
+- Review finding open, not verified against the oracle: `Sources/CoreGraphics/ImageDrawing.swift`:325: CGContext.draw(_:in:byTiling:) of a BT.2020 or Display P3 image into a UIGraphicsImageRenderer context with the automatic range ends with nashiUnimplemented; the range and bytes the renderer gives there are not verified against the oracle.
