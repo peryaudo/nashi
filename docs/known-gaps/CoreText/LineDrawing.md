@@ -18,6 +18,8 @@
 - Review finding open, not verified against the oracle: `Sources/ObjCRuntime/FontBackend/FontBackend.swift`:156: CTLineDraw and CTFrameDraw of a line that mixes left-to-right and right-to-left text ("ab" followed by Hebrew letters in LiberationSans): the visual order of the glyphs.
 - Review finding open, not verified against the oracle: `Sources/CoreGraphics/TextDrawing.swift`:52: The context's fill color after CTLineDraw under the invisible, stroke, strokeClip and clip text drawing modes, with and without a foreground color attribute.
 - Review finding open, not verified against the oracle: `Sources/CoreText/LineDrawing.swift`:51: CTLineDraw when a foreground color range starts inside a grapheme ("T\u{0304}" with the mark in another color) or inside a ligature: which color each glyph or part takes.
-- Open, not verified against the oracle: vertical metrics and line bounds of a font whose matrix has |b| of a
-  or more, or a large shear (U45 of the memo; the records are in `path_font_matrix_order` and need an oracle
-  run). The implementation scales them by d there with no answer behind it.
+- Open, not verified against the oracle: the ascent, descent, leading, cap height and line bounds of a font
+  whose matrix has -b equal to a or d, or between them, as (0.7, -0.7, 0.7, 0.7) and (1, -1.5, 0, 2). The
+  recorded sign changes (U45 of the memo) all have a = d, so whether b is compared with a or with d, and what
+  happens at equality, is not established. The target traps on these metrics. Settling it takes new records and
+  an oracle run.
