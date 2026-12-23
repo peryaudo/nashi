@@ -184,7 +184,9 @@ Fonts
   A family without the asked symbolic trait gives its face with most of them: italic the regular face, bold italic the
   bold one (`font_from_family_and_symbolic_bold`). With no name or family, a symbolic bold trait gives
   `LiberationSans-Bold`, not the monospaced `BIZUDGothic-Bold`; a weight trait or a style alone gives the default
-  font, whose symbolic traits are the sans serif class (`font_from_empty_descriptor`).
+  font, whose symbolic traits are the sans serif class. Italic alone, which no registered face has, gives the italic
+  default font; monospace alone gives `BIZUDGothic-Regular`, with bold `BIZUDGothic-Bold`
+  (`font_from_empty_descriptor`).
 - U16. The call's matrix replaces the descriptor's; translation has no effect; `a` scales advances and `d` the
   ascent, also with a slant `c` (`font_matrix_from_call_and_descriptor`, `font_descriptor_with_matrix_round_trip`).
   With `b` = 0.5 the same holds; with the quarter turn (0, -1, 1, 0) ascent, descent and advance are 0
@@ -222,8 +224,9 @@ Font data
 - Whether U+2010 without U+002D brings U+2011: Nashi adds nothing. Glyph lookup of the unmapped members, which
   Nashi leaves unmapped.
 - Other metrics, glyph rectangles and outlines, a matrix and text layout of a vertically oriented font: Nashi traps.
-- Which registered face symbolic traits alone choose among several that serve: Nashi takes the fewest other traits,
-  then the PostScript name. What they give when no registered face has them: Nashi takes the default font.
+- Which registered face symbolic traits alone choose among several with as many other traits: Nashi takes the lowest
+  PostScript name. A bold trait that no registered face has: Nashi takes the bold default font, as for italic. The
+  descriptor of a bold or italic default font: Nashi traps.
 - A name beside a family or style it does not belong to, when a font is made: Nashi lets the name decide, as it does
   over traits.
 - A font made with features, feature settings, variation, baseline adjust or languages, or with a URL or display name

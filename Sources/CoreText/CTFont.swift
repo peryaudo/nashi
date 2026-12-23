@@ -139,7 +139,12 @@ public func CTFontGetXHeight(_ font: CTFont) -> CGFloat {
     guard font.hasIdentityMatrix, !font.options.isVertical else { nashiUnimplemented("CTFontGetXHeight(_:)") }
     return font.face.xHeight * font.scale
 }
-public func CTFontCopyPostScriptName(_ font: CTFont) -> CFString { font.isSystem ? "NashiSystemFont-Regular" : font.face.postScript }
+public func CTFontCopyPostScriptName(_ font: CTFont) -> CFString {
+    guard font.isSystem else { return font.face.postScript }
+    let selection = font.face.styleFields?.selection ?? 0
+    let style = (selection & 0x20 != 0 ? "Bold" : "") + (selection & 0x01 != 0 ? "Italic" : "")
+    return "NashiSystemFont-" + (style.isEmpty ? "Regular" : style)
+}
 public func CTFontCopyFamilyName(_ font: CTFont) -> CFString { font.isSystem ? "NashiSystemFont" : font.face.family }
 public let kCTFontAttributeName: CFString = "NSFont"
 

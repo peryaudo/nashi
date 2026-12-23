@@ -184,6 +184,22 @@ private func creationFace(_ descriptor: CTFontDescriptor, _ member: String) -> F
     return traitFace(descriptor, member)
 }
 
+// The default font, in the bold and italic that symbolic traits without a name or family ask for.
+private func defaultFace(_ descriptor: CTFontDescriptor) -> FontFace {
+    var asked: CTFontSymbolicTraits = []
+    if descriptor[kCTFontNameAttribute] == nil, descriptor[kCTFontFamilyNameAttribute] == nil,
+       let traits = descriptor[kCTFontTraitsAttribute] as? NSDictionary,
+       let number = traits[kCTFontSymbolicTrait] as? NSNumber {
+        asked = CTFontSymbolicTraits(rawValue: number.uint32Value)
+    }
+    switch (asked.contains(.traitBold), asked.contains(.traitItalic)) {
+    case (false, false): return SystemFontFaces.regular
+    case (true, false): return SystemFontFaces.bold
+    case (false, true): return SystemFontFaces.italic
+    case (true, true): return SystemFontFaces.boldItalic
+    }
+}
+
 private func options(_ descriptor: CTFontDescriptor, _ member: String) -> FontOptions {
     if unappliedKeys.contains(where: { descriptor[$0] != nil }) { nashiUnimplemented(member) }
     var options = FontOptions()
@@ -225,12 +241,16 @@ public func CTFontCreateWithFontDescriptor(
     let transform = matrix?.pointee ?? matrixAttribute(descriptor, member) ?? .identity
     let points = size > 0 ? size : descriptor.pointSize ?? 12
     guard points.isFinite else { nashiUnimplemented(member) }
-    return CTFont(face: face ?? SystemFontFaces.regular, size: points,
+    return CTFont(face: face ?? defaultFace(descriptor), size: points,
                   matrix: fontMatrix(transform, member), isSystem: face == nil,
                   options: options(descriptor, member))
 }
 
 public func CTFontCopyFontDescriptor(_ font: CTFont) -> CTFontDescriptor {
+    // A name does not bring the default font's bold or italic back.
+    if font.isSystem && CTFontCopyPostScriptName(font) != "NashiSystemFont-Regular" {
+        nashiUnimplemented("CTFontCopyFontDescriptor(_:)")
+    }
     var attributes: [String: Any] = [
         kCTFontNameAttribute: CTFontCopyPostScriptName(font),
         kCTFontSizeAttribute: NSNumber(value: Double(font.size)),
