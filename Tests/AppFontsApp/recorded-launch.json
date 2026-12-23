@@ -1,0 +1,24 @@
+{
+ "result": 1,
+ "ok": true,
+ "exit": 0,
+ "source_sha256": "44526f21209cc4db71c2e3e45930029934d9f83cb03d83f043174cb7e5d48245",
+ "oracle_env_sha256": "549b181107a6e0b776acf2bdf61b64b39a1ec3e628b39c5e1d201efaa4bcfcd4",
+ "lines": [
+  "UIFont LiberationSans: LiberationSans, Liberation Sans, width 151.181641",
+  "CTFont LiberationSans: LiberationSans, Liberation Sans, width 151.181641",
+  "UIFont LiberationSans-Bold: LiberationSans-Bold, Liberation Sans, width 164.462891",
+  "CTFont LiberationSans-Bold: LiberationSans-Bold, Liberation Sans, width 164.462891",
+  "UIFont BIZUDGothic-Bold: nil",
+  "CTFont BIZUDGothic-Bold: another font",
+  "UIFont BIZUDGothic-Regular: nil",
+  "CTFont BIZUDGothic-Regular: another font",
+  "registering the root file again: false",
+  "Font.custom LiberationSans: as for a name no font has",
+  "Font.custom LiberationSans-Bold: width 164.666667",
+  "Font.custom BIZUDGothic-Bold: as for a name no font has",
+  "Font.custom BIZUDGothic-Regular: as for a name no font has"
+ ],
+ "id": "001797990208097-564219c8",
+ "kind": "app-launch"
+}
