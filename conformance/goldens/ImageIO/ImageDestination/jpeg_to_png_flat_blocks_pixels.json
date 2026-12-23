@@ -1,0 +1,35 @@
+{
+  "probe": "ImageIO/ImageDestination/jpeg_to_png_flat_blocks_pixels",
+  "records": [
+    {
+      "key": "finalized",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "size",
+      "kind": "value",
+      "value": [48, 32]
+    },
+    {
+      "key": "layout",
+      "kind": "value",
+      "value": [8, 32, 5]
+    },
+    {
+      "key": "pixels",
+      "kind": "value",
+      "value": [
+        [194, 61, 110],
+        [80, 164, 100],
+        [50, 85, 185],
+        [190, 161, 70],
+        [159, 75, 126],
+        [95, 135, 85]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8bd497023d54bcb1a83602fb233b91cdadaae9b8e68aa1c0ba013f72c7f3ed78"
+}

@@ -1,0 +1,45 @@
+{
+  "probe": "ImageIO/ImageDestination/jpeg_to_png_flat_grid_pixels",
+  "records": [
+    {
+      "key": "finalized",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "size",
+      "kind": "value",
+      "value": [64, 64]
+    },
+    {
+      "key": "layout",
+      "kind": "value",
+      "value": [8, 32, 5]
+    },
+    {
+      "key": "pixels",
+      "kind": "value",
+      "value": [
+        [12, 34, 57],
+        [78, 91, 12],
+        [134, 56, 178],
+        [189, 212, 34],
+        [223, 111, 11],
+        [12, 221, 111],
+        [111, 11, 223],
+        [99, 98, 31],
+        [31, 99, 99],
+        [98, 31, 100],
+        [240, 119, 160],
+        [121, 240, 160],
+        [160, 121, 240],
+        [73, 137, 211],
+        [212, 73, 138],
+        [137, 211, 72]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "3b02505d9337c9291258dc472aac6ea8bb05e9ae243dc416d3060a935ab0726b"
+}
