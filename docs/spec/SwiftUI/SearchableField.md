@@ -358,8 +358,10 @@ observed.
 
 ## Not probed
 
-- The fill of the field over the grouped background, the darkest point in the magnifier's box and in the placeholder's, and the fill and
-  the magnifier's tint in the dark style: sample points of an empty field drawn by `drawHierarchy(in:afterScreenUpdates:)`.
+- Awaiting a golden: `SwiftUI/SystemFont/resting_prompt_ink` records the darkest point in the placeholder label's box, and
+  `SwiftUI/SystemFont/resting_glyph_and_capsule_points` the darkest point in the magnifier's box, two points of the capsule and one of the
+  grouped background, both of an empty light field with the prompt `Find`.
+- The fill and the magnifier's tint in the dark style: sample points of an empty field drawn by `drawHierarchy(in:afterScreenUpdates:)`.
 - The drawn color and baseline of the placeholder: sample points of an empty field with a prompt, drawn by `drawHierarchy(in:afterScreenUpdates:)`.
 - What sets the time at which the test runner's client arrives. Recordings of apps whose list comes at several times between 0.2 and 3 seconds
   after the first screen would bound it for one oracle run.

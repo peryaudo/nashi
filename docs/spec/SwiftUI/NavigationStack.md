@@ -396,3 +396,8 @@ from the bar's edge. In the light appearance it fills that capsule, 44 high, wit
 unchanged. No golden records a title narrower than 16 points; the target's shape is then 44 wide around the text.
 `toolbar_short_button_drawing` ("A") is quarantined: three oracle runs did not agree. The rim, the shadow and the dependence on the
 backdrop belong to the material and are not drawn (PROMPT.md §8, L5).
+
+Awaiting a golden: `SwiftUI/SystemFont/lone_text_button_points` records sample points beside and in the text `Allow Push` and on both
+sides of the shape's recorded ends, and `SwiftUI/SystemFont/lone_narrow_button_points` points along the bar's row at y 84 around the text
+`I`. Both build the button with a label closure; `toolbar_long_button_drawing` builds it from a title string, for which the target has no
+initializer, so it does not build there.

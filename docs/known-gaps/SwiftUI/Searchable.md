@@ -48,7 +48,8 @@ the material; editing views of a `UITextField` outside search (none are added); 
 ## A query written while no body reads it
 
 A state written after mount and passed to `searchable` only as a binding does not reach the field on the target: no body depends on the
-value, so none is evaluated again. The behavior on the oracle is not probed.
+value, so none is evaluated again. This is open, not verified against the oracle: a probe that writes such a state after mount and records
+the `text` of the `UISearchTextField` would settle it, and it needs a new oracle request.
 
 ## Feedback and degenerate input
 
