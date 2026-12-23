@@ -15,9 +15,59 @@
       "key": "font.size",
       "kind": "value",
       "value": 12.0
+    },
+    {
+      "key": "boldTraitOnly.testFont",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "boldTraitOnly.name",
+      "kind": "value",
+      "value": "LiberationSans-Bold"
+    },
+    {
+      "key": "boldTraitOnly.size",
+      "kind": "value",
+      "value": 22.0
+    },
+    {
+      "key": "boldTraitOnly.symbolicTraits",
+      "kind": "value",
+      "value": 2147483650
+    },
+    {
+      "key": "weightTraitOnly.testFont",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "weightTraitOnly.size",
+      "kind": "value",
+      "value": 22.0
+    },
+    {
+      "key": "weightTraitOnly.symbolicTraits",
+      "kind": "value",
+      "value": 2147483648
+    },
+    {
+      "key": "boldStyleOnly.testFont",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "boldStyleOnly.size",
+      "kind": "value",
+      "value": 22.0
+    },
+    {
+      "key": "boldStyleOnly.symbolicTraits",
+      "kind": "value",
+      "value": 2147483648
     }
   ],
   "schema": 1,
   "screenshots": [],
-  "source_sha256": "c501b4d881db345a01892419940069d12e0f87a20588b619201f8d42233d08ba"
+  "source_sha256": "72408f45e87e716f4ee135a618acd1b56358d991616e964d7555cee81e7ee452"
 }

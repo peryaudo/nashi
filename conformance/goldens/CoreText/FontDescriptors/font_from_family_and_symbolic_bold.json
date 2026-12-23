@@ -30,9 +30,49 @@
       "key": "font.advanceA",
       "kind": "value",
       "value": [12.999023, 0.0]
+    },
+    {
+      "key": "italic.testFont",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "italic.name",
+      "kind": "value",
+      "value": "LiberationSans"
+    },
+    {
+      "key": "italic.size",
+      "kind": "value",
+      "value": 22.0
+    },
+    {
+      "key": "italic.symbolicTraits",
+      "kind": "value",
+      "value": 2147483648
+    },
+    {
+      "key": "boldItalic.testFont",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "boldItalic.name",
+      "kind": "value",
+      "value": "LiberationSans-Bold"
+    },
+    {
+      "key": "boldItalic.size",
+      "kind": "value",
+      "value": 22.0
+    },
+    {
+      "key": "boldItalic.symbolicTraits",
+      "kind": "value",
+      "value": 2147483650
     }
   ],
   "schema": 1,
   "screenshots": [],
-  "source_sha256": "46732ba64431c85a2db052a1362a34baa535773cbda7cdb424db98c649e8c4d9"
+  "source_sha256": "4fafca76892fd2855d13dfc0c3462bbd846d0c4079a90426f31d6b97050b9303"
 }
