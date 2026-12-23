@@ -1440,12 +1440,8 @@ private struct SafeArea {
         defer { rendering = false; hasRendered = true }
         var currentView = view
         var currentFrame = rect
-        // Keep synchronous feedback bounded so a nonconverging layout can yield.
-        // This is a target work budget; the simulator's limit is unknown.
-        let passBudget = 1 << 10
-        var passes = 0
+        // Feedback runs until it rests: no recording shows a limit (ViewCore F2).
         repeat {
-            passes += 1
             renderRequested = false
             requestedFrame = nil
             passFollowsChange = changePending
@@ -1491,9 +1487,8 @@ private struct SafeArea {
                 currentView = host?.root ?? currentView
                 currentFrame = requestedFrame ?? currentFrame
             }
-        } while renderRequested && passes < passBudget
+        } while renderRequested
         passFollowsChange = false
-        if renderRequested { invalidate() }
         releaseAccessibilityWrites()
     }
 
