@@ -2,58 +2,287 @@
   "probe": "CoreText/FontDescriptors/font_with_cascade_list_and_orientation",
   "records": [
     {
-      "key": "font.nil",
-      "kind": "value",
-      "value": false
-    },
-    {
-      "key": "font.testFont",
+      "key": "LiberationSans.12.sameFace",
       "kind": "value",
       "value": true
     },
     {
-      "key": "font.size",
+      "key": "LiberationSans.12.ascent",
       "kind": "value",
-      "value": 20.0
+      "value": 11.074219
     },
     {
-      "key": "font.name",
+      "key": "LiberationSans.12.descent",
       "kind": "value",
-      "value": "LiberationSans"
+      "value": 11.074219
     },
     {
-      "key": "font.ascent",
+      "key": "LiberationSans.12.leading",
+      "kind": "value",
+      "value": 0.0
+    },
+    {
+      "key": "LiberationSans.12.box",
+      "kind": "value",
+      "value": [-6.527344, -3.638672, 22.148438, 15.398438]
+    },
+    {
+      "key": "LiberationSans.12.advances",
+      "kind": "value",
+      "value": [11.261719, 0.0, 11.261719, 0.0]
+    },
+    {
+      "key": "LiberationSans.12.horizontalAdvances",
+      "kind": "value",
+      "value": [8.003906, 0.0, 2.666016, 0.0]
+    },
+    {
+      "key": "LiberationSans.20.sameFace",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "LiberationSans.20.ascent",
       "kind": "value",
       "value": 18.457031
     },
     {
-      "key": "font.advanceA",
+      "key": "LiberationSans.20.descent",
       "kind": "value",
-      "value": [18.769531, 0.0]
+      "value": 18.457031
     },
     {
-      "key": "kanaFound",
+      "key": "LiberationSans.20.leading",
       "kind": "value",
-      "value": false
+      "value": 0.0
     },
     {
-      "key": "set",
+      "key": "LiberationSans.20.box",
       "kind": "value",
-      "value": {
-        "A": true,
-        "U2000B": false,
-        "UFFFF": false,
-        "eAcute": true,
-        "hiraganaA": false,
-        "lineFeed": true,
-        "lineSeparator": true,
-        "null": false,
-        "softHyphen": true,
-        "space": true
-      }
+      "value": [-10.878906, -6.064453, 36.914063, 25.664063]
+    },
+    {
+      "key": "LiberationSans.20.advances",
+      "kind": "value",
+      "value": [18.769531, 0.0, 18.769531, 0.0]
+    },
+    {
+      "key": "LiberationSans.20.horizontalAdvances",
+      "kind": "value",
+      "value": [13.339844, 0.0, 4.443359, 0.0]
+    },
+    {
+      "key": "LiberationSans-Bold.12.sameFace",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "LiberationSans-Bold.12.ascent",
+      "kind": "value",
+      "value": 10.716797
+    },
+    {
+      "key": "LiberationSans-Bold.12.descent",
+      "kind": "value",
+      "value": 10.716797
+    },
+    {
+      "key": "LiberationSans-Bold.12.leading",
+      "kind": "value",
+      "value": 0.0
+    },
+    {
+      "key": "LiberationSans-Bold.12.box",
+      "kind": "value",
+      "value": [-5.783203, -4.517578, 21.433594, 16.916016]
+    },
+    {
+      "key": "LiberationSans-Bold.12.advances",
+      "kind": "value",
+      "value": [11.261719, 0.0, 11.261719, 0.0]
+    },
+    {
+      "key": "LiberationSans-Bold.12.horizontalAdvances",
+      "kind": "value",
+      "value": [8.666016, 0.0, 3.333984, 0.0]
+    },
+    {
+      "key": "LiberationSans-Bold.20.sameFace",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "LiberationSans-Bold.20.ascent",
+      "kind": "value",
+      "value": 17.861328
+    },
+    {
+      "key": "LiberationSans-Bold.20.descent",
+      "kind": "value",
+      "value": 17.861328
+    },
+    {
+      "key": "LiberationSans-Bold.20.leading",
+      "kind": "value",
+      "value": 0.0
+    },
+    {
+      "key": "LiberationSans-Bold.20.box",
+      "kind": "value",
+      "value": [-9.638672, -7.529297, 35.722656, 28.193359]
+    },
+    {
+      "key": "LiberationSans-Bold.20.advances",
+      "kind": "value",
+      "value": [18.769531, 0.0, 18.769531, 0.0]
+    },
+    {
+      "key": "LiberationSans-Bold.20.horizontalAdvances",
+      "kind": "value",
+      "value": [14.443359, 0.0, 5.556641, 0.0]
+    },
+    {
+      "key": "BIZUDGothic-Regular.12.sameFace",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "BIZUDGothic-Regular.12.ascent",
+      "kind": "value",
+      "value": 6.0
+    },
+    {
+      "key": "BIZUDGothic-Regular.12.descent",
+      "kind": "value",
+      "value": 6.0
+    },
+    {
+      "key": "BIZUDGothic-Regular.12.leading",
+      "kind": "value",
+      "value": 0.0
+    },
+    {
+      "key": "BIZUDGothic-Regular.12.box",
+      "kind": "value",
+      "value": [0.0, -1.441406, 12.0, 12.0]
+    },
+    {
+      "key": "BIZUDGothic-Regular.12.advances",
+      "kind": "value",
+      "value": [12.0, 0.0, 12.0, 0.0]
+    },
+    {
+      "key": "BIZUDGothic-Regular.12.horizontalAdvances",
+      "kind": "value",
+      "value": [6.0, 0.0, 6.0, 0.0]
+    },
+    {
+      "key": "BIZUDGothic-Regular.20.sameFace",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "BIZUDGothic-Regular.20.ascent",
+      "kind": "value",
+      "value": 10.0
+    },
+    {
+      "key": "BIZUDGothic-Regular.20.descent",
+      "kind": "value",
+      "value": 10.0
+    },
+    {
+      "key": "BIZUDGothic-Regular.20.leading",
+      "kind": "value",
+      "value": 0.0
+    },
+    {
+      "key": "BIZUDGothic-Regular.20.box",
+      "kind": "value",
+      "value": [0.0, -2.402344, 20.0, 20.0]
+    },
+    {
+      "key": "BIZUDGothic-Regular.20.advances",
+      "kind": "value",
+      "value": [20.0, 0.0, 20.0, 0.0]
+    },
+    {
+      "key": "BIZUDGothic-Regular.20.horizontalAdvances",
+      "kind": "value",
+      "value": [10.0, 0.0, 10.0, 0.0]
+    },
+    {
+      "key": "BIZUDGothic-Bold.12.sameFace",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "BIZUDGothic-Bold.12.ascent",
+      "kind": "value",
+      "value": 6.046875
+    },
+    {
+      "key": "BIZUDGothic-Bold.12.descent",
+      "kind": "value",
+      "value": 6.046875
+    },
+    {
+      "key": "BIZUDGothic-Bold.12.leading",
+      "kind": "value",
+      "value": 0.0
+    },
+    {
+      "key": "BIZUDGothic-Bold.12.box",
+      "kind": "value",
+      "value": [-0.09375, -1.441406, 12.09375, 12.0]
+    },
+    {
+      "key": "BIZUDGothic-Bold.12.advances",
+      "kind": "value",
+      "value": [12.0, 0.0, 12.0, 0.0]
+    },
+    {
+      "key": "BIZUDGothic-Bold.12.horizontalAdvances",
+      "kind": "value",
+      "value": [6.0, 0.0, 6.0, 0.0]
+    },
+    {
+      "key": "BIZUDGothic-Bold.20.sameFace",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "BIZUDGothic-Bold.20.ascent",
+      "kind": "value",
+      "value": 10.078125
+    },
+    {
+      "key": "BIZUDGothic-Bold.20.descent",
+      "kind": "value",
+      "value": 10.078125
+    },
+    {
+      "key": "BIZUDGothic-Bold.20.leading",
+      "kind": "value",
+      "value": 0.0
+    },
+    {
+      "key": "BIZUDGothic-Bold.20.box",
+      "kind": "value",
+      "value": [-0.15625, -2.402344, 20.15625, 20.0]
+    },
+    {
+      "key": "BIZUDGothic-Bold.20.advances",
+      "kind": "value",
+      "value": [20.0, 0.0, 20.0, 0.0]
+    },
+    {
+      "key": "BIZUDGothic-Bold.20.horizontalAdvances",
+      "kind": "value",
+      "value": [10.0, 0.0, 10.0, 0.0]
     }
   ],
   "schema": 1,
   "screenshots": [],
-  "source_sha256": "dfcca6bb8f74053054e86ff42836677a0caab79ab24e15fd4251df33a850bf5f"
+  "source_sha256": "5c0cbbcced3ef578e5b96e5298f615697b2d797cee62a65ea374dd06a9c4f629"
 }

@@ -2,227 +2,47 @@
   "probe": "CoreText/FontDescriptors/copy_attribute_each_key_named_japanese",
   "records": [
     {
-      "key": "URL.present",
+      "key": "named.Languages.present",
       "kind": "value",
       "value": true
     },
     {
-      "key": "URL",
-      "kind": "value",
-      "value": {
-        "url": "BIZUDGothic-Regular.ttf"
-      }
-    },
-    {
-      "key": "Name.present",
-      "kind": "value",
-      "value": true
-    },
-    {
-      "key": "Name",
-      "kind": "value",
-      "value": "BIZUDGothic-Regular"
-    },
-    {
-      "key": "DisplayName.present",
-      "kind": "value",
-      "value": true
-    },
-    {
-      "key": "DisplayName",
-      "kind": "value",
-      "value": "BIZ UDGothic"
-    },
-    {
-      "key": "FamilyName.present",
-      "kind": "value",
-      "value": true
-    },
-    {
-      "key": "FamilyName",
-      "kind": "value",
-      "value": "BIZ UDGothic"
-    },
-    {
-      "key": "StyleName.present",
-      "kind": "value",
-      "value": true
-    },
-    {
-      "key": "StyleName",
-      "kind": "value",
-      "value": "Regular"
-    },
-    {
-      "key": "Traits.present",
-      "kind": "value",
-      "value": true
-    },
-    {
-      "key": "Traits",
-      "kind": "value",
-      "value": {
-        "NSCTFontProportionTrait": 0.0,
-        "NSCTFontSlantTrait": 0.0,
-        "NSCTFontSymbolicTrait": 1024.0,
-        "NSCTFontWeightTrait": 0.0
-      }
-    },
-    {
-      "key": "Variation.present",
-      "kind": "value",
-      "value": false
-    },
-    {
-      "key": "Size.present",
-      "kind": "value",
-      "value": true
-    },
-    {
-      "key": "Size",
-      "kind": "value",
-      "value": 20.0
-    },
-    {
-      "key": "Matrix.present",
-      "kind": "value",
-      "value": false
-    },
-    {
-      "key": "CascadeList.present",
-      "kind": "value",
-      "value": false
-    },
-    {
-      "key": "CharacterSet.present",
-      "kind": "value",
-      "value": true
-    },
-    {
-      "key": "CharacterSet",
-      "kind": "value",
-      "value": {
-        "characterSet": {
-          "A": true,
-          "U2000B": true,
-          "UFFFF": false,
-          "eAcute": true,
-          "hiraganaA": true,
-          "lineFeed": true,
-          "lineSeparator": true,
-          "null": false,
-          "softHyphen": true,
-          "space": true
-        }
-      }
-    },
-    {
-      "key": "Languages.present",
-      "kind": "value",
-      "value": true
-    },
-    {
-      "key": "Languages",
+      "key": "named.Languages",
       "kind": "value",
       "value": ["af", "agq", "ain", "ak", "apw", "arn", "asa", "ast", "az", "ba", "bas", "be", "bem", "bez", "bg", "blo", "bm", "br", "bs", "ca", "ce", "ceb", "cgg", "cho", "cic", "co", "cs", "cst", "cv", "cy", "da", "dav", "de", "dje", "dsb", "dua", "dyo", "ebu", "ee", "el", "en", "en", "eo", "es", "et", "eu", "ewo", "ff", "fi", "fil", "fo", "fr", "fur", "fy", "ga", "gaa", "gd", "gl", "gn", "gsw", "guz", "gv", "ha", "haw", "hch", "hr", "hsb", "ht", "hu", "ia", "id", "ie", "ig", "inh", "io", "is", "isc", "it", "ja", "ja", "ja", "jbo", "jgo", "jmc", "jv", "kab", "kaj", "kam", "kcg", "kde", "kea", "kgp", "khq", "ki", "kk", "kkj", "kl", "kln", "kpe", "ksb", "ksf", "ksh", "ku", "kw", "kxv", "ky", "lag", "lb", "lg", "lij", "lkt", "lmo", "ln", "lt", "lu", "luo", "lut", "luy", "lv", "mas", "mer", "mfe", "mg", "mgh", "mgo", "mi", "mic", "mk", "mn", "moh", "ms", "mt", "mua", "mus", "myv", "naq", "nb", "nd", "nds", "nez", "nl", "nmg", "nn", "nnh", "no", "nr", "nso", "nus", "nv", "ny", "nyn", "oc", "om", "os", "pcm", "pl", "pqm", "prg", "pt", "qu", "rej", "rm", "rn", "ro", "rof", "ru", "rw", "rwk", "sah", "saq", "sbp", "sc", "scn", "se", "seh", "ses", "sg", "shp", "sjd", "sje", "sju", "sk", "sl", "sm", "smn", "sn", "so", "sq", "sr", "ss", "st", "su", "sv", "sw", "szl", "teo", "tg", "tk", "tn", "to", "tok", "tr", "trv", "ts", "tt", "twq", "tzm", "uk", "uz", "ve", "vec", "vi", "vmw", "vun", "wa", "wae", "wo", "xh", "xog", "yav", "yo", "yrl", "za", "zu"]
     },
     {
-      "key": "BaselineAdjust.present",
-      "kind": "value",
-      "value": false
-    },
-    {
-      "key": "MacintoshEncodings.present",
-      "kind": "value",
-      "value": false
-    },
-    {
-      "key": "Features.present",
+      "key": "named.Features.present",
       "kind": "value",
       "value": true
     },
     {
-      "key": "Features.count",
+      "key": "named.Features.count",
       "kind": "value",
       "value": 13
     },
     {
-      "key": "FeatureSettings.present",
-      "kind": "value",
-      "value": false
-    },
-    {
-      "key": "FixedAdvance.present",
-      "kind": "value",
-      "value": false
-    },
-    {
-      "key": "Orientation.present",
-      "kind": "value",
-      "value": false
-    },
-    {
-      "key": "Format.present",
+      "key": "family.Languages.present",
       "kind": "value",
       "value": true
     },
     {
-      "key": "Format",
+      "key": "family.Languages",
       "kind": "value",
-      "value": 2.0
+      "value": ["af", "agq", "ak", "apw", "arn", "asa", "ast", "az", "az-Cyrl", "ba", "bas", "be", "bem", "bez", "bg", "bm", "br", "bs", "bs-Cyrl", "ca", "ce", "ceb", "cgg", "cho", "cic", "co", "cs", "cst", "cv", "cy", "da", "dav", "de", "de-AT", "de-CH", "de-DE", "dje", "dsb", "dua", "dyo", "ebu", "ee", "el", "en", "en-AU", "en-CA", "en-GB", "en-IE", "en-IN", "en-NZ", "en-SG", "en-US", "en-ZA", "eo", "es", "es-419", "es-AR", "es-BO", "es-CL", "es-CO", "es-CR", "es-DO", "es-EC", "es-ES", "es-GT", "es-HN", "es-MX", "es-NI", "es-PA", "es-PE", "es-PR", "es-PY", "es-SV", "es-US", "es-UY", "es-VE", "et", "eu", "ewo", "ff", "fi", "fil", "fo", "fr", "fr-BE", "fr-CA", "fr-CH", "fr-FR", "fur", "ga", "gaa", "gd", "gl", "gn", "gsw", "guz", "gv", "ha", "haw", "hch", "he", "hr", "hsb", "ht", "hu", "ia", "id", "ig", "inh", "io", "is", "isc", "it", "it-CH", "it-IT", "jbo", "jgo", "jmc", "jv", "kab", "kaj", "kam", "kcg", "kde", "kea", "khq", "ki", "kk", "kkj", "kl", "kln", "kpe", "ksb", "ksf", "ksh", "kw", "ky", "lag", "lb", "lg", "lkt", "ln", "lt", "lu", "luo", "lut", "luy", "lv", "mas", "mer", "mfe", "mg", "mgh", "mgo", "mi", "mic", "mk", "mn", "moh", "ms", "mt", "mua", "mus", "myv", "naq", "nb", "nd", "nez", "nl", "nl-BE", "nl-NL", "nmg", "nn", "nnh", "nr", "nso", "nus", "nv", "ny", "nyn", "oc", "om", "os", "pl", "pqm", "pt", "pt-BR", "pt-PT", "qu", "rm", "rn", "ro", "rof", "ru", "rw", "rwk", "sah", "saq", "sbp", "sc", "scn", "se", "seh", "ses", "sg", "shp", "sjd", "sje", "sju", "sk", "sl", "sm", "smn", "sn", "so", "sq", "sr", "sr-Latn", "ss", "st", "su", "sv", "sw", "sw-CD", "teo", "tg", "tk", "tn", "to", "tr", "trv", "ts", "tt", "tt-Cyrl", "twq", "tzm", "uk", "uz", "uz-Cyrl", "vai-Latn", "ve", "vi", "vun", "wa", "wo", "xh", "xog", "yav", "yi", "yo", "zu"]
     },
     {
-      "key": "RegistrationScope.present",
+      "key": "family.Features.present",
       "kind": "value",
       "value": true
     },
     {
-      "key": "RegistrationScope",
+      "key": "family.Features.count",
       "kind": "value",
-      "value": 0.0
-    },
-    {
-      "key": "Priority.present",
-      "kind": "value",
-      "value": true
-    },
-    {
-      "key": "Priority",
-      "kind": "value",
-      "value": 60000.0
-    },
-    {
-      "key": "Enabled.present",
-      "kind": "value",
-      "value": true
-    },
-    {
-      "key": "Enabled",
-      "kind": "value",
-      "value": 1.0
-    },
-    {
-      "key": "Downloadable.present",
-      "kind": "value",
-      "value": true
-    },
-    {
-      "key": "Downloadable",
-      "kind": "value",
-      "value": 0.0
-    },
-    {
-      "key": "Downloaded.present",
-      "kind": "value",
-      "value": true
-    },
-    {
-      "key": "Downloaded",
-      "kind": "value",
-      "value": 0.0
+      "value": 4
     }
   ],
   "schema": 1,
   "screenshots": [],
-  "source_sha256": "5d75c96fd3277dfd8a081d6200719dce859c0a2f6beeef668e872a3d7360472d"
+  "source_sha256": "90242e5395d93899d01b6e0568d7d7095000260e8e0421536a0c16bc2ebe2390"
 }

@@ -60,9 +60,69 @@
       "key": "resized.advanceA",
       "kind": "value",
       "value": [21.665039, 0.0]
+    },
+    {
+      "key": "stretched.nil",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "stretched.testFont",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "stretched.size",
+      "kind": "value",
+      "value": 18.0
+    },
+    {
+      "key": "stretched.name",
+      "kind": "value",
+      "value": "LiberationSans"
+    },
+    {
+      "key": "stretched.ascent",
+      "kind": "value",
+      "value": 48.884766
+    },
+    {
+      "key": "stretched.advanceA",
+      "kind": "value",
+      "value": [24.011719, 0.0]
+    },
+    {
+      "key": "stretchedBold.nil",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "stretchedBold.testFont",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "stretchedBold.size",
+      "kind": "value",
+      "value": 18.0
+    },
+    {
+      "key": "stretchedBold.name",
+      "kind": "value",
+      "value": "LiberationSans-Bold"
+    },
+    {
+      "key": "stretchedBold.ascent",
+      "kind": "value",
+      "value": 48.884766
+    },
+    {
+      "key": "stretchedBold.advanceA",
+      "kind": "value",
+      "value": [25.998047, 0.0]
     }
   ],
   "schema": 1,
   "screenshots": [],
-  "source_sha256": "e387e4779e6d827c5e1912000310c4858265bdf26abb5c0465359ed2b235e16f"
+  "source_sha256": "cbe0514b0bdc1dc0dba4aba1816d3ef28b93d17457c72dc7a16b0b19aaae7afd"
 }

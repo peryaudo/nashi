@@ -8,9 +8,209 @@
         "NSFontNameAttribute": "BIZUDGothic-Regular",
         "NSFontSizeAttribute": 20.0
       }
+    },
+    {
+      "key": "URL.present",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "URL",
+      "kind": "value",
+      "value": {
+        "url": "BIZUDGothic-Regular.ttf"
+      }
+    },
+    {
+      "key": "Name.present",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "Name",
+      "kind": "value",
+      "value": "BIZUDGothic-Regular"
+    },
+    {
+      "key": "DisplayName.present",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "DisplayName",
+      "kind": "value",
+      "value": "BIZ UDGothic"
+    },
+    {
+      "key": "FamilyName.present",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "FamilyName",
+      "kind": "value",
+      "value": "BIZ UDGothic"
+    },
+    {
+      "key": "StyleName.present",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "StyleName",
+      "kind": "value",
+      "value": "Regular"
+    },
+    {
+      "key": "Traits.present",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "Traits",
+      "kind": "value",
+      "value": {
+        "NSCTFontProportionTrait": 0.0,
+        "NSCTFontSlantTrait": 0.0,
+        "NSCTFontSymbolicTrait": 1024.0,
+        "NSCTFontWeightTrait": 0.0
+      }
+    },
+    {
+      "key": "Variation.present",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "Size.present",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "Size",
+      "kind": "value",
+      "value": 20.0
+    },
+    {
+      "key": "Matrix.present",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "CascadeList.present",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "CharacterSet.present",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "CharacterSet",
+      "kind": "value",
+      "value": {
+        "characterSet": {
+          "A": true,
+          "U2000B": true,
+          "UFFFF": false,
+          "eAcute": true,
+          "hiraganaA": true,
+          "lineFeed": true,
+          "lineSeparator": true,
+          "null": false,
+          "softHyphen": true,
+          "space": true
+        }
+      }
+    },
+    {
+      "key": "BaselineAdjust.present",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "MacintoshEncodings.present",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "FeatureSettings.present",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "FixedAdvance.present",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "Orientation.present",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "Format.present",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "Format",
+      "kind": "value",
+      "value": 2.0
+    },
+    {
+      "key": "RegistrationScope.present",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "RegistrationScope",
+      "kind": "value",
+      "value": 0.0
+    },
+    {
+      "key": "Priority.present",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "Priority",
+      "kind": "value",
+      "value": 60000.0
+    },
+    {
+      "key": "Enabled.present",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "Enabled",
+      "kind": "value",
+      "value": 1.0
+    },
+    {
+      "key": "Downloadable.present",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "Downloadable",
+      "kind": "value",
+      "value": 0.0
+    },
+    {
+      "key": "Downloaded.present",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "Downloaded",
+      "kind": "value",
+      "value": 0.0
     }
   ],
   "schema": 1,
   "screenshots": [],
-  "source_sha256": "8535d42a183c193372be4f1316d4f311aaef5729356c2f00941da690b58a6e4c"
+  "source_sha256": "1cc77eef90b275f605b0603b07bc2c8fd28824724a81c1194f07489a3c0fb69a"
 }
