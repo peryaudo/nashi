@@ -128,4 +128,15 @@ func probe_CoreText_StringAttributes_underline_under_scaling(_ r: Recorder) {
     CTLineDraw(line(text("I", font(regular, 64), attributes)), doubled)
     column("context2.column", doubled, 23)
     row("context2.row", doubled, lowest(doubled, 23))
+    // Uneven scales of the context; the text position (10, 40) falls on whole device pixels under each.
+    let scales: [(CGFloat, CGFloat)] = [(1, 2), (2, 1), (1.5, 1), (2, 1.5), (3, 2)]
+    for (sx, sy) in scales {
+        for size in [40, 64, 128] {
+            let context = canvas()
+            context.scaleBy(x: sx, y: sy)
+            context.textPosition = CGPoint(x: 10, y: 40)
+            CTLineDraw(line(text("I", font(regular, CGFloat(size)), attributes)), context)
+            column("ctm" + String(Double(sx)) + "x" + String(Double(sy)) + ".size" + String(size), context, Int(10 * sx) + 3)
+        }
+    }
 }

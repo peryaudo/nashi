@@ -92,4 +92,15 @@ func probe_CoreText_StringAttributes_no_font_frame_lines(_ r: Recorder) {
     let made = framed(text("Hello\nAVATAR\noffice", nil), CGRect(x: 0, y: 0, width: 200, height: 100))
     inspect("frame", made)
     suggest("suggested", text("Hello\nAVATAR\noffice", nil), 200)
+    let three = "Hello\nAVATAR\noffice"
+    for size in [10, 14, 17, 24, 36, 100] {
+        let named = text(three, CTFontCreateWithName("Helvetica" as CFString, CGFloat(size), nil))
+        inspect("helvetica" + String(size), framed(named, CGRect(x: 0, y: 0, width: 1000, height: 1000)))
+        suggest("helvetica" + String(size) + ".suggested", named, 1000)
+    }
+    let twelve = CTFontCreateWithName("Helvetica" as CFString, 12, nil)
+    for word in ["float", "office"] {
+        r.record(word + ".named.glyphs", CTLineGetGlyphCount(line(text(word, twelve))))
+        r.record(word + ".absent.glyphs", CTLineGetGlyphCount(line(text(word, nil))))
+    }
 }

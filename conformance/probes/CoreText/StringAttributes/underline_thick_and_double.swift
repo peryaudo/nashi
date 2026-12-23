@@ -117,4 +117,14 @@ func probe_CoreText_StringAttributes_underline_thick_and_double(_ r: Recorder) {
             }
         }
     }
+    for (name, face) in [("regular", regular), ("bold", bold), ("gothic", gothic)] {
+        for (size, x) in [(24, 21), (40, 21), (96, 23), (200, 26)] {
+            for raw in [8, 11, 12] {
+                // A higher baseline keeps the widest of these lines on the canvas.
+                let context = canvas()
+                draw(text("I", font(face, CGFloat(size)), [key(kCTUnderlineStyleAttributeName): raw]), context, 20, 120)
+                column(name + String(size) + ".raw" + String(raw), context, x)
+            }
+        }
+    }
 }

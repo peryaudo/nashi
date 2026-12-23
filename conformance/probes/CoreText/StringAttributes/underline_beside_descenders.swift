@@ -128,4 +128,22 @@ func probe_CoreText_StringAttributes_underline_beside_descenders(_ r: Recorder) 
             }
         }
     }
+    // With no paint for the glyphs, a row holds underline pixels only.
+    for (style, value) in styles {
+        let attributes: A = [key(kCTUnderlineStyleAttributeName): Int(value.rawValue),
+                             key(kCTForegroundColorAttributeName): CGColor(red: 0, green: 0, blue: 0, alpha: 0),
+                             key(kCTUnderlineColorAttributeName): CGColor(red: 0, green: 0, blue: 0, alpha: 1)]
+        let reference = canvas()
+        draw(text("I", font(regular, 128), attributes), reference)
+        let stretches = runs(80) { painted(reference, 23, $0) }
+        r.record(style + ".clear.solid", stretches)
+        let heights = stretches.flatMap { $0[0] == $0[1] ? [$0[0]] : $0 }
+        for words in ["gyp", "jq", "aga"] {
+            let drawn = canvas()
+            draw(text(words, font(regular, 128), attributes), drawn)
+            for (index, height) in heights.enumerated() {
+                row(words + "." + style + ".clear.row" + String(index), drawn, height)
+            }
+        }
+    }
 }
