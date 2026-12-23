@@ -16,6 +16,7 @@ public class CTFont: Hashable {
     internal let isSystem: Bool
     internal let size: CGFloat
     internal let matrix: CGAffineTransform
+    internal let options: FontOptions
     internal var scale: CGFloat { size / CGFloat(face.units) }
     internal var hasIdentityMatrix: Bool { matrix == .identity }
     // Widths go by the matrix's a and vertical metrics by its d, both observed positive (LineDrawing U31).
@@ -33,7 +34,9 @@ public class CTFont: Hashable {
         return -verticalScale
     }
 
-    internal init(face: FontFace, size: CGFloat, matrix: CGAffineTransform, isSystem: Bool = false) {
+    internal init(face: FontFace, size: CGFloat, matrix: CGAffineTransform, isSystem: Bool = false,
+                  options: FontOptions = FontOptions()) {
+        self.options = options
         self.face = face
         self.isSystem = isSystem
         self.size = size
@@ -41,7 +44,7 @@ public class CTFont: Hashable {
     }
 
     public static func == (lhs: CTFont, rhs: CTFont) -> Bool {
-        lhs.isSystem == rhs.isSystem && lhs.face.postScript == rhs.face.postScript && lhs.size == rhs.size && lhs.matrix == rhs.matrix
+        lhs.isSystem == rhs.isSystem && lhs.face.postScript == rhs.face.postScript && lhs.size == rhs.size && lhs.matrix == rhs.matrix && lhs.options == rhs.options
     }
 
     public func hash(into hasher: inout Hasher) {
@@ -52,7 +55,9 @@ public class CTFont: Hashable {
 
     // Only the system font cascades: docs/spec/UIKit/system-font-fallback.md.
     internal func runs(_ text: String) -> [(face: FontFace, text: String)]? {
-        face.runs(text, then: isSystem ? SystemFontFaces.cascade(bold: false) : []) {
+        // Layout with a restricted set, a fixed advance or a cascade list is not established.
+        guard options == FontOptions() else { return nil }
+        return face.runs(text, then: isSystem ? SystemFontFaces.cascade(bold: false) : []) {
             [$0.precomposedStringWithCanonicalMapping, $0.decomposedStringWithCanonicalMapping]
         }
     }
@@ -77,16 +82,21 @@ public func CTFontCreateWithName(
     _ name: CFString, _ size: CGFloat, _ matrix: UnsafePointer<CGAffineTransform>?
 ) -> CTFont {
     precondition(size.isFinite)
-    var transform = matrix?.pointee ?? .identity
-    // Glyph paths show that the matrix's translation does not move them (LineDrawing U10).
-    transform.tx = 0
-    transform.ty = 0
-    guard [transform.a, transform.b, transform.c, transform.d].allSatisfy({ $0.isFinite }) else {
-        nashiUnimplemented("CTFontCreateWithName(_:_:_:)")
-    }
+    let transform = fontMatrix(matrix?.pointee ?? .identity, "CTFontCreateWithName(_:_:_:)")
     let face = fontRegistry.lookup(name)
     return CTFont(face: face ?? SystemFontFaces.regular, size: size > 0 ? size : 12,
                   matrix: transform, isSystem: face == nil)
+}
+
+// Glyph paths show that the matrix's translation does not move them (LineDrawing U10).
+internal func fontMatrix(_ matrix: CGAffineTransform, _ member: String) -> CGAffineTransform {
+    var transform = matrix
+    transform.tx = 0
+    transform.ty = 0
+    guard [transform.a, transform.b, transform.c, transform.d].allSatisfy({ $0.isFinite }) else {
+        nashiUnimplemented(member)
+    }
+    return transform
 }
 
 public func CTFontGetSize(_ font: CTFont) -> CGFloat { font.size }
@@ -190,9 +200,12 @@ public func CTFontGetGlyphsForCharacters(
             scalar = 0x10000 + (scalar - 0xD800) << 10 + (UInt32(units[index + 1]) - 0xDC00)
             width = 2
         }
-        var glyph = font.face.nominalGlyph(scalar)
-        // Tab, the line breaks and the separators take the space glyph where the font maps none.
-        if glyph == nil, [0x09, 0x0A, 0x0D, 0x2028, 0x2029].contains(scalar) { glyph = font.face.nominalGlyph(0x20) }
+        var glyph: UInt16?
+        if font.options.characterSet?.longCharacterIsMember(scalar) != false {
+            glyph = font.face.nominalGlyph(scalar)
+            // Tab, the line breaks and the separators take the space glyph where the font maps none.
+            if glyph == nil, spaceGlyphScalars.contains(scalar) { glyph = font.face.nominalGlyph(0x20) }
+        }
         // A pair's glyph takes the first of its two slots.
         glyphs[index] = glyph ?? 0
         if width == 2 { glyphs[index + 1] = 0 }
@@ -209,8 +222,14 @@ public func CTFontGetAdvancesForGlyphs(
 ) -> Double {
     let member = "CTFontGetAdvancesForGlyphs(_:_:_:_:_:)"
     precondition(count >= 0)
-    guard font.hasIdentityMatrix else { nashiUnimplemented(member) }
     let vertical = orientation == .vertical
+    // A matrix's a widens the advances, with or without a slant (FontDescriptors U16).
+    guard font.hasIdentityMatrix || (!vertical && font.matrix.b == 0 && font.hasMeasurableMatrix) else {
+        nashiUnimplemented(member)
+    }
+    if font.options.fixedAdvance != nil, vertical || !font.hasIdentityMatrix {
+        nashiUnimplemented(member)
+    }
     var sum: CGFloat = 0
     for index in 0..<count {
         let glyph = glyphs[index]
@@ -222,7 +241,7 @@ public func CTFontGetAdvancesForGlyphs(
                 units = tableValue(font.face.verticalAdvance(glyph), member)
             }
         }
-        let advance = units * font.scale
+        let advance = font.options.fixedAdvance ?? units * font.horizontalScale
         advances?[index] = CGSize(width: advance, height: 0)
         sum += advance
     }
@@ -263,13 +282,22 @@ public func CTFontGetBoundingRectsForGlyphs(
 public func CTFontCreateCopyWithAttributes(
     _ font: CTFont, _ size: CGFloat, _ matrix: UnsafePointer<CGAffineTransform>?, _ attributes: CTFontDescriptor?
 ) -> CTFont {
+    let member = "CTFontCreateCopyWithAttributes(_:_:_:_:)"
     precondition(size.isFinite)
     let transform = matrix?.pointee ?? font.matrix
-    guard transform == .identity, attributes == nil else {
-        nashiUnimplemented("CTFontCreateCopyWithAttributes(_:_:_:_:)")
+    guard transform == .identity else { nashiUnimplemented(member) }
+    guard let attributes else {
+        return CTFont(face: font.face, size: size > 0 ? size : font.size, matrix: transform,
+                      isSystem: font.isSystem, options: font.options)
     }
-    return CTFont(face: font.face, size: size > 0 ? size : font.size, matrix: transform, isSystem: font.isSystem)
+    // Only another face by name, with or without a size, is established.
+    guard font.matrix == .identity, font.options == FontOptions(), attributes.string(kCTFontNameAttribute) != nil,
+          attributes.holdsOnly([kCTFontNameAttribute, kCTFontSizeAttribute]) else {
+        nashiUnimplemented(member)
+    }
+    return CTFontCreateWithFontDescriptor(attributes, size > 0 ? size : attributes.pointSize ?? font.size, nil)
 }
+
 public let kCTFontCopyrightNameKey: CFString = "CTFontCopyrightName"
 public let kCTFontFamilyNameKey: CFString = "CTFontFamilyName"
 public let kCTFontSubFamilyNameKey: CFString = "CTFontSubFamilyName"

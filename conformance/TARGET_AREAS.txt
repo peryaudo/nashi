@@ -210,3 +210,4 @@ CoreText/Typesetter
 UIKit/UITraitCollection
 UIKit/SystemFontMetrics
 UIKit/FeedbackGenerators
+CoreText/FontDescriptors

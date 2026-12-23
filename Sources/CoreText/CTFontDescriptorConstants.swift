@@ -3,175 +3,175 @@
 import Foundation
 internal import NashiRuntime
 
-public let kCTFontURLAttribute: CFString = { nashiUnimplemented("kCTFontURLAttribute") }()
-public let kCTFontNameAttribute: CFString = { nashiUnimplemented("kCTFontNameAttribute") }()
-public let kCTFontDisplayNameAttribute: CFString = { nashiUnimplemented("kCTFontDisplayNameAttribute") }()
-public let kCTFontFamilyNameAttribute: CFString = { nashiUnimplemented("kCTFontFamilyNameAttribute") }()
-public let kCTFontStyleNameAttribute: CFString = { nashiUnimplemented("kCTFontStyleNameAttribute") }()
-public let kCTFontTraitsAttribute: CFString = { nashiUnimplemented("kCTFontTraitsAttribute") }()
-public let kCTFontVariationAttribute: CFString = { nashiUnimplemented("kCTFontVariationAttribute") }()
-public let kCTFontSizeAttribute: CFString = { nashiUnimplemented("kCTFontSizeAttribute") }()
-public let kCTFontMatrixAttribute: CFString = { nashiUnimplemented("kCTFontMatrixAttribute") }()
-public let kCTFontCascadeListAttribute: CFString = { nashiUnimplemented("kCTFontCascadeListAttribute") }()
-public let kCTFontCharacterSetAttribute: CFString = { nashiUnimplemented("kCTFontCharacterSetAttribute") }()
-public let kCTFontLanguagesAttribute: CFString = { nashiUnimplemented("kCTFontLanguagesAttribute") }()
-public let kCTFontBaselineAdjustAttribute: CFString = { nashiUnimplemented("kCTFontBaselineAdjustAttribute") }()
-public let kCTFontMacintoshEncodingsAttribute: CFString = { nashiUnimplemented("kCTFontMacintoshEncodingsAttribute") }()
-public let kCTFontFeaturesAttribute: CFString = { nashiUnimplemented("kCTFontFeaturesAttribute") }()
-public let kCTFontFeatureSettingsAttribute: CFString = { nashiUnimplemented("kCTFontFeatureSettingsAttribute") }()
-public let kCTFontFixedAdvanceAttribute: CFString = { nashiUnimplemented("kCTFontFixedAdvanceAttribute") }()
-public let kCTFontOrientationAttribute: CFString = { nashiUnimplemented("kCTFontOrientationAttribute") }()
-public let kCTFontFormatAttribute: CFString = { nashiUnimplemented("kCTFontFormatAttribute") }()
-public let kCTFontRegistrationScopeAttribute: CFString = { nashiUnimplemented("kCTFontRegistrationScopeAttribute") }()
-public let kCTFontPriorityAttribute: CFString = { nashiUnimplemented("kCTFontPriorityAttribute") }()
-public let kCTFontEnabledAttribute: CFString = { nashiUnimplemented("kCTFontEnabledAttribute") }()
-public let kCTFontDownloadableAttribute: CFString = { nashiUnimplemented("kCTFontDownloadableAttribute") }()
-public let kCTFontDownloadedAttribute: CFString = { nashiUnimplemented("kCTFontDownloadedAttribute") }()
-public let kCTFontSymbolicTrait: CFString = { nashiUnimplemented("kCTFontSymbolicTrait") }()
-public let kCTFontWeightTrait: CFString = { nashiUnimplemented("kCTFontWeightTrait") }()
-public let kCTFontWidthTrait: CFString = { nashiUnimplemented("kCTFontWidthTrait") }()
-public let kCTFontSlantTrait: CFString = { nashiUnimplemented("kCTFontSlantTrait") }()
+public let kCTFontURLAttribute: CFString = "NSCTFontFileURLAttribute"
+public let kCTFontNameAttribute: CFString = "NSFontNameAttribute"
+public let kCTFontDisplayNameAttribute: CFString = "NSFontVisibleNameAttribute"
+public let kCTFontFamilyNameAttribute: CFString = "NSFontFamilyAttribute"
+public let kCTFontStyleNameAttribute: CFString = "NSFontFaceAttribute"
+public let kCTFontTraitsAttribute: CFString = "NSCTFontTraitsAttribute"
+public let kCTFontVariationAttribute: CFString = "NSCTFontVariationAttribute"
+public let kCTFontSizeAttribute: CFString = "NSFontSizeAttribute"
+public let kCTFontMatrixAttribute: CFString = "NSCTFontMatrixAttribute"
+public let kCTFontCascadeListAttribute: CFString = "NSCTFontCascadeListAttribute"
+public let kCTFontCharacterSetAttribute: CFString = "NSCTFontCharacterSetAttribute"
+public let kCTFontLanguagesAttribute: CFString = "NSCTFontLanguagesAttribute"
+public let kCTFontBaselineAdjustAttribute: CFString = "NSCTFontBaselineAdjustAttribute"
+public let kCTFontMacintoshEncodingsAttribute: CFString = "NSCTFontMacintoshEncodingsAttribute"
+public let kCTFontFeaturesAttribute: CFString = "NSCTFontFeaturesAttribute"
+public let kCTFontFeatureSettingsAttribute: CFString = "NSCTFontFeatureSettingsAttribute"
+public let kCTFontFixedAdvanceAttribute: CFString = "NSCTFontFixedAdvanceAttribute"
+public let kCTFontOrientationAttribute: CFString = "NSCTFontOrientationAttribute"
+public let kCTFontFormatAttribute: CFString = "NSCTFontFormatAttribute"
+public let kCTFontRegistrationScopeAttribute: CFString = "NSCTFontRegistrationScopeAttribute"
+public let kCTFontPriorityAttribute: CFString = "NSCTFontPriorityAttribute"
+public let kCTFontEnabledAttribute: CFString = "NSCTFontEnabledAttribute"
+public let kCTFontDownloadableAttribute: CFString = "NSCTFontDownloadableAttribute"
+public let kCTFontDownloadedAttribute: CFString = "NSCTFontDownloadedAttribute"
+public let kCTFontSymbolicTrait: CFString = "NSCTFontSymbolicTrait"
+public let kCTFontWeightTrait: CFString = "NSCTFontWeightTrait"
+public let kCTFontWidthTrait: CFString = "NSCTFontProportionTrait"
+public let kCTFontSlantTrait: CFString = "NSCTFontSlantTrait"
 
-public var kCTFontClassMaskShift: Int { nashiUnimplemented("kCTFontClassMaskShift") }
+public let kCTFontClassMaskShift: Int = 28
 
 @frozen public struct CTFontSymbolicTraits: OptionSet, Sendable, BitwiseCopyable {
     public let rawValue: UInt32
 
-    public init(rawValue: UInt32) { nashiUnimplemented("CTFontSymbolicTraits.init(rawValue:)") }
+    public init(rawValue: UInt32) { self.rawValue = rawValue }
 
-    public static var traitItalic: CTFontSymbolicTraits { nashiUnimplemented("CTFontSymbolicTraits.traitItalic") }
-    public static var traitBold: CTFontSymbolicTraits { nashiUnimplemented("CTFontSymbolicTraits.traitBold") }
-    public static var traitExpanded: CTFontSymbolicTraits { nashiUnimplemented("CTFontSymbolicTraits.traitExpanded") }
-    public static var traitCondensed: CTFontSymbolicTraits { nashiUnimplemented("CTFontSymbolicTraits.traitCondensed") }
-    public static var traitMonoSpace: CTFontSymbolicTraits { nashiUnimplemented("CTFontSymbolicTraits.traitMonoSpace") }
-    public static var traitVertical: CTFontSymbolicTraits { nashiUnimplemented("CTFontSymbolicTraits.traitVertical") }
-    public static var traitUIOptimized: CTFontSymbolicTraits { nashiUnimplemented("CTFontSymbolicTraits.traitUIOptimized") }
-    public static var traitColorGlyphs: CTFontSymbolicTraits { nashiUnimplemented("CTFontSymbolicTraits.traitColorGlyphs") }
-    public static var traitComposite: CTFontSymbolicTraits { nashiUnimplemented("CTFontSymbolicTraits.traitComposite") }
-    public static var traitClassMask: CTFontSymbolicTraits { nashiUnimplemented("CTFontSymbolicTraits.traitClassMask") }
+    public static var traitItalic: CTFontSymbolicTraits { .init(rawValue: 0x00000001) }
+    public static var traitBold: CTFontSymbolicTraits { .init(rawValue: 0x00000002) }
+    public static var traitExpanded: CTFontSymbolicTraits { .init(rawValue: 0x00000020) }
+    public static var traitCondensed: CTFontSymbolicTraits { .init(rawValue: 0x00000040) }
+    public static var traitMonoSpace: CTFontSymbolicTraits { .init(rawValue: 0x00000400) }
+    public static var traitVertical: CTFontSymbolicTraits { .init(rawValue: 0x00000800) }
+    public static var traitUIOptimized: CTFontSymbolicTraits { .init(rawValue: 0x00001000) }
+    public static var traitColorGlyphs: CTFontSymbolicTraits { .init(rawValue: 0x00002000) }
+    public static var traitComposite: CTFontSymbolicTraits { .init(rawValue: 0x00004000) }
+    public static var traitClassMask: CTFontSymbolicTraits { .init(rawValue: 0xF0000000) }
     @available(*, deprecated)
-    public static var italicTrait: CTFontSymbolicTraits { nashiUnimplemented("CTFontSymbolicTraits.italicTrait") }
+    public static var italicTrait: CTFontSymbolicTraits { .init(rawValue: 0x00000001) }
     @available(*, deprecated)
-    public static var boldTrait: CTFontSymbolicTraits { nashiUnimplemented("CTFontSymbolicTraits.boldTrait") }
+    public static var boldTrait: CTFontSymbolicTraits { .init(rawValue: 0x00000002) }
     @available(*, deprecated)
-    public static var expandedTrait: CTFontSymbolicTraits { nashiUnimplemented("CTFontSymbolicTraits.expandedTrait") }
+    public static var expandedTrait: CTFontSymbolicTraits { .init(rawValue: 0x00000020) }
     @available(*, deprecated)
-    public static var condensedTrait: CTFontSymbolicTraits { nashiUnimplemented("CTFontSymbolicTraits.condensedTrait") }
+    public static var condensedTrait: CTFontSymbolicTraits { .init(rawValue: 0x00000040) }
     @available(*, deprecated)
-    public static var monoSpaceTrait: CTFontSymbolicTraits { nashiUnimplemented("CTFontSymbolicTraits.monoSpaceTrait") }
+    public static var monoSpaceTrait: CTFontSymbolicTraits { .init(rawValue: 0x00000400) }
     @available(*, deprecated)
-    public static var verticalTrait: CTFontSymbolicTraits { nashiUnimplemented("CTFontSymbolicTraits.verticalTrait") }
+    public static var verticalTrait: CTFontSymbolicTraits { .init(rawValue: 0x00000800) }
     @available(*, deprecated)
-    public static var uiOptimizedTrait: CTFontSymbolicTraits { nashiUnimplemented("CTFontSymbolicTraits.uiOptimizedTrait") }
+    public static var uiOptimizedTrait: CTFontSymbolicTraits { .init(rawValue: 0x00001000) }
     @available(*, deprecated)
-    public static var colorGlyphsTrait: CTFontSymbolicTraits { nashiUnimplemented("CTFontSymbolicTraits.colorGlyphsTrait") }
+    public static var colorGlyphsTrait: CTFontSymbolicTraits { .init(rawValue: 0x00002000) }
     @available(*, deprecated)
-    public static var compositeTrait: CTFontSymbolicTraits { nashiUnimplemented("CTFontSymbolicTraits.compositeTrait") }
+    public static var compositeTrait: CTFontSymbolicTraits { .init(rawValue: 0x00004000) }
     @available(*, deprecated)
-    public static var classMaskTrait: CTFontSymbolicTraits { nashiUnimplemented("CTFontSymbolicTraits.classMaskTrait") }
+    public static var classMaskTrait: CTFontSymbolicTraits { .init(rawValue: 0xF0000000) }
 }
 
 @frozen public struct CTFontStylisticClass: OptionSet, Sendable, BitwiseCopyable {
     public let rawValue: UInt32
 
-    public init(rawValue: UInt32) { nashiUnimplemented("CTFontStylisticClass.init(rawValue:)") }
+    public init(rawValue: UInt32) { self.rawValue = rawValue }
 
-    public static var classOldStyleSerifs: CTFontStylisticClass { nashiUnimplemented("CTFontStylisticClass.classOldStyleSerifs") }
-    public static var classTransitionalSerifs: CTFontStylisticClass { nashiUnimplemented("CTFontStylisticClass.classTransitionalSerifs") }
-    public static var classModernSerifs: CTFontStylisticClass { nashiUnimplemented("CTFontStylisticClass.classModernSerifs") }
-    public static var classClarendonSerifs: CTFontStylisticClass { nashiUnimplemented("CTFontStylisticClass.classClarendonSerifs") }
-    public static var classSlabSerifs: CTFontStylisticClass { nashiUnimplemented("CTFontStylisticClass.classSlabSerifs") }
-    public static var classFreeformSerifs: CTFontStylisticClass { nashiUnimplemented("CTFontStylisticClass.classFreeformSerifs") }
-    public static var classSansSerif: CTFontStylisticClass { nashiUnimplemented("CTFontStylisticClass.classSansSerif") }
-    public static var classOrnamentals: CTFontStylisticClass { nashiUnimplemented("CTFontStylisticClass.classOrnamentals") }
-    public static var classScripts: CTFontStylisticClass { nashiUnimplemented("CTFontStylisticClass.classScripts") }
-    public static var classSymbolic: CTFontStylisticClass { nashiUnimplemented("CTFontStylisticClass.classSymbolic") }
+    public static var classOldStyleSerifs: CTFontStylisticClass { .init(rawValue: 0x10000000) }
+    public static var classTransitionalSerifs: CTFontStylisticClass { .init(rawValue: 0x20000000) }
+    public static var classModernSerifs: CTFontStylisticClass { .init(rawValue: 0x30000000) }
+    public static var classClarendonSerifs: CTFontStylisticClass { .init(rawValue: 0x40000000) }
+    public static var classSlabSerifs: CTFontStylisticClass { .init(rawValue: 0x50000000) }
+    public static var classFreeformSerifs: CTFontStylisticClass { .init(rawValue: 0x70000000) }
+    public static var classSansSerif: CTFontStylisticClass { .init(rawValue: 0x80000000) }
+    public static var classOrnamentals: CTFontStylisticClass { .init(rawValue: 0x90000000) }
+    public static var classScripts: CTFontStylisticClass { .init(rawValue: 0xA0000000) }
+    public static var classSymbolic: CTFontStylisticClass { .init(rawValue: 0xC0000000) }
     @available(*, deprecated)
-    public static var oldStyleSerifsClass: CTFontStylisticClass { nashiUnimplemented("CTFontStylisticClass.oldStyleSerifsClass") }
+    public static var oldStyleSerifsClass: CTFontStylisticClass { .init(rawValue: 0x10000000) }
     @available(*, deprecated)
-    public static var transitionalSerifsClass: CTFontStylisticClass { nashiUnimplemented("CTFontStylisticClass.transitionalSerifsClass") }
+    public static var transitionalSerifsClass: CTFontStylisticClass { .init(rawValue: 0x20000000) }
     @available(*, deprecated)
-    public static var modernSerifsClass: CTFontStylisticClass { nashiUnimplemented("CTFontStylisticClass.modernSerifsClass") }
+    public static var modernSerifsClass: CTFontStylisticClass { .init(rawValue: 0x30000000) }
     @available(*, deprecated)
-    public static var clarendonSerifsClass: CTFontStylisticClass { nashiUnimplemented("CTFontStylisticClass.clarendonSerifsClass") }
+    public static var clarendonSerifsClass: CTFontStylisticClass { .init(rawValue: 0x40000000) }
     @available(*, deprecated)
-    public static var slabSerifsClass: CTFontStylisticClass { nashiUnimplemented("CTFontStylisticClass.slabSerifsClass") }
+    public static var slabSerifsClass: CTFontStylisticClass { .init(rawValue: 0x50000000) }
     @available(*, deprecated)
-    public static var freeformSerifsClass: CTFontStylisticClass { nashiUnimplemented("CTFontStylisticClass.freeformSerifsClass") }
+    public static var freeformSerifsClass: CTFontStylisticClass { .init(rawValue: 0x70000000) }
     @available(*, deprecated)
-    public static var sansSerifClass: CTFontStylisticClass { nashiUnimplemented("CTFontStylisticClass.sansSerifClass") }
+    public static var sansSerifClass: CTFontStylisticClass { .init(rawValue: 0x80000000) }
     @available(*, deprecated)
-    public static var ornamentalsClass: CTFontStylisticClass { nashiUnimplemented("CTFontStylisticClass.ornamentalsClass") }
+    public static var ornamentalsClass: CTFontStylisticClass { .init(rawValue: 0x90000000) }
     @available(*, deprecated)
-    public static var scriptsClass: CTFontStylisticClass { nashiUnimplemented("CTFontStylisticClass.scriptsClass") }
+    public static var scriptsClass: CTFontStylisticClass { .init(rawValue: 0xA0000000) }
     @available(*, deprecated)
-    public static var symbolicClass: CTFontStylisticClass { nashiUnimplemented("CTFontStylisticClass.symbolicClass") }
+    public static var symbolicClass: CTFontStylisticClass { .init(rawValue: 0xC0000000) }
 }
 
 @frozen public struct CTFontTableOptions: OptionSet, Sendable, BitwiseCopyable {
     public let rawValue: UInt32
 
-    public init(rawValue: UInt32) { nashiUnimplemented("CTFontTableOptions.init(rawValue:)") }
+    public init(rawValue: UInt32) { self.rawValue = rawValue }
 
-    @available(iOS, introduced: 3.2, deprecated: 6.0)
+    @available(*, unavailable)
     public static var excludeSynthetic: CTFontTableOptions { nashiUnimplemented("CTFontTableOptions.excludeSynthetic") }
 }
 
 public typealias CTFontTableTag = FourCharCode
 
-public var kCTFontTableBASE: Int { nashiUnimplemented("kCTFontTableBASE") }
-public var kCTFontTableCFF: Int { nashiUnimplemented("kCTFontTableCFF") }
-public var kCTFontTableDSIG: Int { nashiUnimplemented("kCTFontTableDSIG") }
-public var kCTFontTableEBDT: Int { nashiUnimplemented("kCTFontTableEBDT") }
-public var kCTFontTableEBLC: Int { nashiUnimplemented("kCTFontTableEBLC") }
-public var kCTFontTableEBSC: Int { nashiUnimplemented("kCTFontTableEBSC") }
-public var kCTFontTableGDEF: Int { nashiUnimplemented("kCTFontTableGDEF") }
-public var kCTFontTableGPOS: Int { nashiUnimplemented("kCTFontTableGPOS") }
-public var kCTFontTableGSUB: Int { nashiUnimplemented("kCTFontTableGSUB") }
-public var kCTFontTableJSTF: Int { nashiUnimplemented("kCTFontTableJSTF") }
-public var kCTFontTableLTSH: Int { nashiUnimplemented("kCTFontTableLTSH") }
-public var kCTFontTableOS2: Int { nashiUnimplemented("kCTFontTableOS2") }
-public var kCTFontTablePCLT: Int { nashiUnimplemented("kCTFontTablePCLT") }
-public var kCTFontTableVDMX: Int { nashiUnimplemented("kCTFontTableVDMX") }
-public var kCTFontTableVORG: Int { nashiUnimplemented("kCTFontTableVORG") }
-public var kCTFontTableZapf: Int { nashiUnimplemented("kCTFontTableZapf") }
-public var kCTFontTableAcnt: Int { nashiUnimplemented("kCTFontTableAcnt") }
-public var kCTFontTableAvar: Int { nashiUnimplemented("kCTFontTableAvar") }
-public var kCTFontTableBdat: Int { nashiUnimplemented("kCTFontTableBdat") }
-public var kCTFontTableBhed: Int { nashiUnimplemented("kCTFontTableBhed") }
-public var kCTFontTableBloc: Int { nashiUnimplemented("kCTFontTableBloc") }
-public var kCTFontTableBsln: Int { nashiUnimplemented("kCTFontTableBsln") }
-public var kCTFontTableCmap: Int { nashiUnimplemented("kCTFontTableCmap") }
-public var kCTFontTableCvar: Int { nashiUnimplemented("kCTFontTableCvar") }
-public var kCTFontTableCvt: Int { nashiUnimplemented("kCTFontTableCvt") }
-public var kCTFontTableFdsc: Int { nashiUnimplemented("kCTFontTableFdsc") }
-public var kCTFontTableFeat: Int { nashiUnimplemented("kCTFontTableFeat") }
-public var kCTFontTableFmtx: Int { nashiUnimplemented("kCTFontTableFmtx") }
-public var kCTFontTableFpgm: Int { nashiUnimplemented("kCTFontTableFpgm") }
-public var kCTFontTableFvar: Int { nashiUnimplemented("kCTFontTableFvar") }
-public var kCTFontTableGasp: Int { nashiUnimplemented("kCTFontTableGasp") }
-public var kCTFontTableGlyf: Int { nashiUnimplemented("kCTFontTableGlyf") }
-public var kCTFontTableGvar: Int { nashiUnimplemented("kCTFontTableGvar") }
-public var kCTFontTableHdmx: Int { nashiUnimplemented("kCTFontTableHdmx") }
-public var kCTFontTableHead: Int { nashiUnimplemented("kCTFontTableHead") }
-public var kCTFontTableHhea: Int { nashiUnimplemented("kCTFontTableHhea") }
-public var kCTFontTableHmtx: Int { nashiUnimplemented("kCTFontTableHmtx") }
-public var kCTFontTableHsty: Int { nashiUnimplemented("kCTFontTableHsty") }
-public var kCTFontTableJust: Int { nashiUnimplemented("kCTFontTableJust") }
-public var kCTFontTableKern: Int { nashiUnimplemented("kCTFontTableKern") }
-public var kCTFontTableKerx: Int { nashiUnimplemented("kCTFontTableKerx") }
-public var kCTFontTableLcar: Int { nashiUnimplemented("kCTFontTableLcar") }
-public var kCTFontTableLoca: Int { nashiUnimplemented("kCTFontTableLoca") }
-public var kCTFontTableMaxp: Int { nashiUnimplemented("kCTFontTableMaxp") }
-public var kCTFontTableMort: Int { nashiUnimplemented("kCTFontTableMort") }
-public var kCTFontTableMorx: Int { nashiUnimplemented("kCTFontTableMorx") }
-public var kCTFontTableName: Int { nashiUnimplemented("kCTFontTableName") }
-public var kCTFontTableOpbd: Int { nashiUnimplemented("kCTFontTableOpbd") }
-public var kCTFontTablePost: Int { nashiUnimplemented("kCTFontTablePost") }
-public var kCTFontTablePrep: Int { nashiUnimplemented("kCTFontTablePrep") }
-public var kCTFontTableProp: Int { nashiUnimplemented("kCTFontTableProp") }
-public var kCTFontTableSbit: Int { nashiUnimplemented("kCTFontTableSbit") }
-public var kCTFontTableSbix: Int { nashiUnimplemented("kCTFontTableSbix") }
-public var kCTFontTableTrak: Int { nashiUnimplemented("kCTFontTableTrak") }
-public var kCTFontTableVhea: Int { nashiUnimplemented("kCTFontTableVhea") }
-public var kCTFontTableVmtx: Int { nashiUnimplemented("kCTFontTableVmtx") }
+public let kCTFontTableBASE: Int = 0x42415345
+public let kCTFontTableCFF: Int = 0x43464620
+public let kCTFontTableDSIG: Int = 0x44534947
+public let kCTFontTableEBDT: Int = 0x45424454
+public let kCTFontTableEBLC: Int = 0x45424C43
+public let kCTFontTableEBSC: Int = 0x45425343
+public let kCTFontTableGDEF: Int = 0x47444546
+public let kCTFontTableGPOS: Int = 0x47504F53
+public let kCTFontTableGSUB: Int = 0x47535542
+public let kCTFontTableJSTF: Int = 0x4A535446
+public let kCTFontTableLTSH: Int = 0x4C545348
+public let kCTFontTableOS2: Int = 0x4F532F32
+public let kCTFontTablePCLT: Int = 0x50434C54
+public let kCTFontTableVDMX: Int = 0x56444D58
+public let kCTFontTableVORG: Int = 0x564F5247
+public let kCTFontTableZapf: Int = 0x5A617066
+public let kCTFontTableAcnt: Int = 0x61636E74
+public let kCTFontTableAvar: Int = 0x61766172
+public let kCTFontTableBdat: Int = 0x62646174
+public let kCTFontTableBhed: Int = 0x62686564
+public let kCTFontTableBloc: Int = 0x626C6F63
+public let kCTFontTableBsln: Int = 0x62736C6E
+public let kCTFontTableCmap: Int = 0x636D6170
+public let kCTFontTableCvar: Int = 0x63766172
+public let kCTFontTableCvt: Int = 0x63767420
+public let kCTFontTableFdsc: Int = 0x66647363
+public let kCTFontTableFeat: Int = 0x66656174
+public let kCTFontTableFmtx: Int = 0x666D7478
+public let kCTFontTableFpgm: Int = 0x6670676D
+public let kCTFontTableFvar: Int = 0x66766172
+public let kCTFontTableGasp: Int = 0x67617370
+public let kCTFontTableGlyf: Int = 0x676C7966
+public let kCTFontTableGvar: Int = 0x67766172
+public let kCTFontTableHdmx: Int = 0x68646D78
+public let kCTFontTableHead: Int = 0x68656164
+public let kCTFontTableHhea: Int = 0x68686561
+public let kCTFontTableHmtx: Int = 0x686D7478
+public let kCTFontTableHsty: Int = 0x68737479
+public let kCTFontTableJust: Int = 0x6A757374
+public let kCTFontTableKern: Int = 0x6B65726E
+public let kCTFontTableKerx: Int = 0x6B657278
+public let kCTFontTableLcar: Int = 0x6C636172
+public let kCTFontTableLoca: Int = 0x6C6F6361
+public let kCTFontTableMaxp: Int = 0x6D617870
+public let kCTFontTableMort: Int = 0x6D6F7274
+public let kCTFontTableMorx: Int = 0x6D6F7278
+public let kCTFontTableName: Int = 0x6E616D65
+public let kCTFontTableOpbd: Int = 0x6F706264
+public let kCTFontTablePost: Int = 0x706F7374
+public let kCTFontTablePrep: Int = 0x70726570
+public let kCTFontTableProp: Int = 0x70726F70
+public let kCTFontTableSbit: Int = 0x73626974
+public let kCTFontTableSbix: Int = 0x73626978
+public let kCTFontTableTrak: Int = 0x7472616B
+public let kCTFontTableVhea: Int = 0x76686561
+public let kCTFontTableVmtx: Int = 0x766D7478

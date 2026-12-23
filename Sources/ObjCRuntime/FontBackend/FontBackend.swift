@@ -10,6 +10,7 @@ internal import CNashiHarfBuzz
 public final class FontFace: @unchecked Sendable {
     let face: OpaquePointer
     let font: OpaquePointer
+    public let path: String
     public let postScript: String
     public let family: String
     public let fullName: String
@@ -21,6 +22,7 @@ public final class FontFace: @unchecked Sendable {
     private init(_ other: FontFace, digitFace: FontFace) {
         face = hb_face_reference(other.face)
         font = hb_font_reference(other.font)
+        path = other.path
         postScript = other.postScript
         family = other.family
         fullName = other.fullName
@@ -63,6 +65,7 @@ public final class FontFace: @unchecked Sendable {
             return nil
         }
         self.face = face
+        self.path = path
         digitFace = nil
         units = hb_face_get_upem(face)
         font = hb_font_create(face)!

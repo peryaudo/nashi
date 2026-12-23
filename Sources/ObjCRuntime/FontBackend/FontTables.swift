@@ -104,4 +104,31 @@ extension FontFace {
         let left = CGFloat(extents.x_bearing), top = CGFloat(extents.y_bearing)
         return (CGPoint(x: left, y: top + CGFloat(extents.height)), CGPoint(x: left + CGFloat(extents.width), y: top))
     }
+
+    /// The `OS/2` table's weight class, width class, family class and selection flags.
+    public var styleFields: (weight: UInt16, width: UInt16, familyClass: UInt16, selection: UInt16)? {
+        words("OS/2", at: [4, 6, 30, 62]).map { ($0[0], $0[1], $0[2], $0[3]) }
+    }
+
+    /// Whether the `post` table marks the face as fixed pitch.
+    public var isFixedPitch: Bool? {
+        words("post", at: [12, 14]).map { $0 != [0, 0] }
+    }
+
+    public func hasTable(_ tag: UInt32) -> Bool {
+        var tags = [hb_tag_t](repeating: 0, count: Int(hb_face_get_table_tags(face, 0, nil, nil)))
+        var count = UInt32(tags.count)
+        hb_face_get_table_tags(face, 0, &count, &tags)
+        return tags.prefix(Int(count)).contains(tag)
+    }
+
+    /// The bytes of the file's table `tag`, or nil when it has none.
+    public func tableBytes(_ tag: UInt32) -> [UInt8]? {
+        guard hasTable(tag) else { return nil }
+        let blob = hb_face_reference_table(face, tag)!
+        defer { hb_blob_destroy(blob) }
+        var length: UInt32 = 0
+        guard let data = hb_blob_get_data(blob, &length) else { return [] }
+        return UnsafeRawBufferPointer(start: data, count: Int(length)).map { $0 }
+    }
 }

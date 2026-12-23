@@ -5,7 +5,7 @@ Spec memo for `CTFontDescriptor` (creation, copies, matching, equality, attribut
 traits and the other traits, and for the functions of `CTFont` that lead to and from a descriptor or give the
 font's glyph count, character set and tables. Documentation statements are own-words summaries of the cited pages.
 
-State of this memo (2026-12-23): written from the documentation. The oracle has not run for this area.
+State of this memo (2026-12-23): written from the documentation and the goldens of this area.
 
 ## Sources
 
@@ -125,73 +125,96 @@ constants and `excludeSynthetic`.
   table. Compare descriptors by their attributes key by key, not by description.
 - Calls with a wrong value type or a table the font lacks may end the process: one input per probe.
 
-## Unspecified: confirm with a probe
+## Observed
+
+Probes are of `CoreText/FontDescriptors`. "Unspecified" items below name what stays open.
 
 Domains
-- U1. The raw values of all symbolic traits and their deprecated names (which bit or bits each sets; whether
-  a deprecated name equals its `trait` namesake), of the classes (value in the top four bits, or unshifted 0 to
-  15), and `kCTFontClassMaskShift`. `init(rawValue:)` of a bit no name has keeps it.
-- U2. The text of the 24 attribute keys and 4 trait keys.
-- U3. The numbers of the 56 table tags: the four bytes of the table's name (padded with a space for `CFF`, `cvt`),
-  letter case as the constant spells it or as the table is spelled. `excludeSynthetic.rawValue`.
+- U1. The symbolic traits are italic 1, bold 2, expanded 32, condensed 64, mono space 1024, vertical 2048, UI
+  optimized 4096, color glyphs 8192, composite 16384, class mask `0xF0000000`; each deprecated name equals its
+  namesake (`symbolic_trait_raw_values`). A class is its number in the top four bits, `kCTFontClassMaskShift` 28
+  (`stylistic_class_raw_values`). Unnamed bits are kept (`option_set_unnamed_bits`).
+- U2. The key texts are those `attribute_key_strings` records; the width trait is `NSCTFontProportionTrait`.
+- U3. A tag is the four bytes of the table's name as the constant spells it, `CFF` and `cvt` padded with a space,
+  `OS2` being `OS/2` (`table_tag_values`).
 
 Creation and reading back
-- U4. `CreateWithNameAndSize("BIZUDGothic-Regular", 20)`: which keys `CopyAttributes` holds (name and size only, or
-  more); size 0, -1 and 12.5: whether the size key is present and its value.
-- U5. `CopyAttribute` on such a descriptor for each of the 24 keys: present or nil, the type and the value
-  (family, style, display name, URL, traits, format, scope, priority, enabled, matrix, languages, character set,
-  features). Whether reading derives from the matched font or only from what was put in.
-- U6. The same with an unknown key and with the key of a custom attribute put in (D3): kept and returned, or nil.
-- U7. `CreateWithAttributes` with an empty dictionary; with family only; family and style `Bold`; family and
-  symbolic traits; a number for size given as `Int` and as `Double`: the attributes read back are those given.
-- U8. A wrong type (size as a string, traits as a number): ignored, kept, or end of the process.
+- U4. Name and size only; a size of 0 or -1 leaves the size out (`name_and_size_attributes`,
+  `name_and_size_boundary_sizes`).
+- U5. `CopyAttributes` holds what was put in. `CopyAttribute` adds, from the face the descriptor stands for, name,
+  display name (the full name), family, style, URL, traits, character set, format 2, registration scope 0, priority
+  60000, enabled true, downloadable and downloaded false; size, matrix, variation, cascade list, baseline adjust,
+  Macintosh encodings, feature settings, fixed advance and orientation stay absent
+  (`copy_attribute_each_key_family`, `copy_attribute_each_key_named_japanese`). A family alone stands for its
+  regular face. Both probes also record the languages and the features, whose rules one face each does not give.
+- U6. A custom attribute is kept and returned, an unknown key is nil, and the descriptor of a font drops the custom
+  one (`unknown_and_custom_attribute_keys`).
+- U7. The given attributes are read back (`attributes_empty_dictionary`, `attributes_family_only`,
+  `attributes_family_and_style`, `attributes_family_and_symbolic_traits`, `attributes_size_int_and_double`).
+- U8. A size given as a string is kept and ignored by the font; traits given as a number are kept and read back
+  (`attributes_size_as_string`, `attributes_traits_as_number`). A name decides the face over symbolic traits beside
+  it (`attributes_traits_as_number`).
 
 Copies
-- U9. D4: adding a size and a name to a descriptor; adding a `traits` dictionary with one key: whether it replaces
-  the old dictionary or merges. Adding an empty dictionary: equal to the original or not. The original is unchanged.
-- U10. `CreateCopyWithFamily` from a BIZ regular and bold descriptor to `Liberation Sans` and back: the name of the
-  result, whether size survives, and what an unknown family and the own family give. From a name-only descriptor.
-- U11. `CreateCopyWithSymbolicTraits` on BIZ and Liberation: bold added, bold removed, mask 0, italic (no italic
-  test face) with value set and cleared, bold and italic together, a mask bit outside the value: nil or which font,
-  and which attributes the result holds.
+- U9. An added key replaces the old value, a `traits` dictionary whole; adding nothing gives an equal descriptor
+  (`copy_adds_size_and_name`, `copy_replaces_traits_dictionary`, `copy_with_empty_dictionary`).
+- U10. A family copy is the name of the face of that family with the same bold and italic; the size is dropped. An
+  unknown family gives nil (`family_copy_*`).
+- U11. A symbolic-trait copy is the name and the size, of the face whose bold and italic take the masked bits from the
+  value; nil without such a face. Bits of the value outside the mask are ignored. With mask 0 the original keeps its
+  attributes and gets a `traits` dictionary holding the value (`traits_copy_*`).
 
 Matching
-- U12. `CreateMatchingFontDescriptor` and `…Descriptors` for name, for family only (the number and order of the
-  results, for the test family), for family and bold, for a name not registered, and for a registered test name with
-  another family: nil, empty, a fallback or the font. The attributes a result holds. A mandatory set with a key the
-  descriptor lacks, with the family key, with an unmatched value.
-- U13. Whether a matched result equals `CTFontCopyFontDescriptor` of the font of that name.
+- U12. A match holds the name alone; the size is dropped. A family gives its regular face, and the list regular
+  before bold. A name not registered, a family the name does not belong to and an unmatched mandatory style give nil.
+  A mandatory key the descriptor lacks is ignored. An empty descriptor matches a font that is no test font and has no
+  size (`match_*`).
+- U13. It does not equal the font's descriptor, which has a size (`match_against_font_descriptor`).
 
 Equality
-- U14. `==` and hash of descriptors: two made alike; name against family and style naming one face; a size present
-  against absent; a descriptor and its normalized match; a descriptor and `CTFontCopyFontDescriptor` of its font.
-  Also `CFGetTypeID` against `CTFontDescriptorGetTypeID()` (the number itself is not recorded).
+- U14. Descriptors are equal when their attributes are (`equality_*`). The type identifier is the descriptor's and
+  not the font's (`descriptor_type_identifier`).
 
 Fonts
-- U15. `CTFontCreateWithFontDescriptor` with: size 0 and a sized descriptor, a given size over it, neither (12),
-  negative size; by name, by family only (which face), by family and style `Bold`, by family and symbolic bold, by
-  traits weight 0.4; with a name not found (whether a test font can come back); an empty descriptor.
-- U16. A matrix in the descriptor, one given to the call, both: the font's ascent and an advance. The translation.
-- U17. A `characterSet`, `fixedAdvance`, `cascadeList` or `orientation` in the descriptor: advances, glyph lookup of
-  a restricted character, and the character set of the font.
-- U18. `CTFontCopyFontDescriptor` of a font made by name, at sizes 12 and 20, and with a matrix: keys held and
-  values; whether size and matrix are included; whether a font made from it is equal to the first.
-- U19. `CTFontCreateCopyWithAttributes` with a descriptor (another face, size in the descriptor against the size
-  argument of 0 and of 16): which wins.
+- U15. The call's size, else the descriptor's, else 12; a negative size on an unsized descriptor gives 12. A name not
+  found and an empty descriptor give a font that is no test font (`font_from_*`, `font_default_and_negative_size`).
+- U16. The call's matrix replaces the descriptor's; translation has no effect; `a` scales advances and `d` the
+  ascent, also with a slant `c` (`font_matrix_from_call_and_descriptor`, `font_descriptor_with_matrix_round_trip`).
+- U17. A character set restricts glyph lookup and the font's character set; a fixed advance is each glyph's advance
+  as stated, not scaled (`font_with_character_set_attribute`, `font_with_fixed_advance_attribute`). A cascade list
+  changes neither lookup nor set; orientation 2 changes ascent and advances
+  (`font_with_cascade_list_and_orientation`).
+- U18. The descriptor of a font holds name and size, and the matrix as data when it is not the identity
+  (`font_descriptor_of_named_font_sizes`, `font_descriptor_with_matrix_round_trip`).
+- U19. The descriptor's face wins; its size counts only when the size argument is 0
+  (`font_copy_attributes_with_descriptor`).
 
 Traits
-- U20. `CTFontGetSymbolicTraits` and `CTFontCopyTraits` for the four test faces: the bits (bold, class bits, others)
-  and weight, width, slant; the keys of the dictionary and whether others than the four occur.
-- U21. `CTFontCreateCopyWithSymbolicTraits` and `…WithFamily` as U10 and U11, with size 0 and 30, on a font with a
-  matrix; whether the result of a mask of 0 equals the original.
+- U20. The four test faces have bold by face, mono space for BIZ, class 8 for Liberation, weight 0 or 0.4, width and
+  slant 0 (`symbolic_traits_of_test_faces`, `traits_dictionary_of_test_faces`). Nashi reads these from `OS/2`
+  (selection, class, weight 400 or 700, width 5) and `post`.
+- U21. A symbolic copy keeps size 0 and gives nil without a face; a mask of 0 gives an equal font. A family copy
+  without a matrix has **none**: the original's is dropped, which contradicts D17
+  (`font_symbolic_copy_bold`, `font_symbolic_copy_missing_and_empty`, `font_family_copy_with_matrix`).
 
 Font data
-- U22. `CTFontGetGlyphCount`: that of `maxp` (2620 Liberation, 13932 BIZ, [FontMetrics](FontMetrics.md)) or less.
-- U23. `CTFontCopyCharacterSet`: membership of `A`, U+00E9, U+3042, U+2000B, controls, U+2028, U+00AD, U+FFFF; the
-  size over the BMP and the planes; agreement with `CTFontGetGlyphsForCharacters` on the controls, which that call
-  answers with the space glyph in places.
-- U24. `CTFontCopyTable` for `head`, `maxp`, `name`, `OS/2`, `cmap`, a table the font lacks (`CFF`, `morx`), tag 0:
-  the bytes (equal to the file's), or nil; with `excludeSynthetic` the same or not.
+- U22. The counts are those of `maxp` (`glyph_counts_of_test_faces`).
+- U23. The set holds what the `cmap` maps and tab, the line breaks and the separators
+  (`character_set_of_liberation`, `character_set_against_glyph_lookup`). For `BIZUDGothic-Regular` the oracle's BMP
+  count is 11436, four more than that (`character_set_of_japanese`); which points they are is not recorded.
+- U24. The tables are the file's bytes; a table the font lacks and tag 0 give nil (`table_bytes_of_common_tags`,
+  `table_cmap_and_absent_tags`).
+
+## Unspecified: confirm with a probe
+
+- The languages and features of a face.
+- The points beyond the `cmap` in a face's character set.
+- The metrics of a font with the vertical orientation.
+- The weight trait of weight classes but 400 and 700, the width trait of width classes but 5, slant of a slanted face.
+- A symbolic-trait copy of a font with a matrix: Nashi keeps it, as D17 says.
+- Full or family names under the name attribute, traits in matching beside a name, a style or traits that no face of
+  a family has, without a mandatory key; other attributes on a matched or copied descriptor. Nashi traps on these.
+- Text layout with a character set, a fixed advance or a cascade list: Nashi traps.
 
 ## What the oracle's build refused
 
