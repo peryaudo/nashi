@@ -1,0 +1,27 @@
+{
+  "probe": "SwiftUI/SystemFont/crimson_lantern_leads_backward",
+  "records": [
+    {
+      "key": "markDarkest",
+      "kind": "sample",
+      "value": [0.098039, 0.098039, 0.109804, 1.0]
+    },
+    {
+      "key": "markFrames",
+      "kind": "geometry",
+      "value": [
+        [29.666667, 72.666667, 16.333333, 23.0]
+      ]
+    },
+    {
+      "key": "markTints",
+      "kind": "color",
+      "value": [
+        [0.7, 0.1, 0.15, 1.0]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "59b2f99ebaa58bee7e80a3fe467680d55b5a39bd3533878d3dc4cbc6c80c7e29"
+}

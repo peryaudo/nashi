@@ -1,0 +1,30 @@
+{
+  "probe": "SwiftUI/SystemFont/paired_text_capsule_points",
+  "records": [
+    {
+      "key": "shapeFrames",
+      "kind": "geometry",
+      "value": [
+        [274.0, 62.0, 112.0, 44.0]
+      ]
+    },
+    {
+      "key": "topInside0",
+      "kind": "sample",
+      "value": [0.984314, 0.984314, 1.0, 1.0]
+    },
+    {
+      "key": "bottomInside0",
+      "kind": "sample",
+      "value": [0.984314, 0.984314, 1.0, 1.0]
+    },
+    {
+      "key": "belowDarker0",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f4a77f743c8507edaaa444b314c54300ca0b35b0cbb26af9e4da18ea1ebbd26d"
+}

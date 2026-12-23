@@ -1,0 +1,35 @@
+{
+  "probe": "SwiftUI/SystemFont/swatch_label_capsule_points",
+  "records": [
+    {
+      "key": "shapeFrames",
+      "kind": "geometry",
+      "value": [
+        [336.0, 62.0, 50.0, 44.0]
+      ]
+    },
+    {
+      "key": "topInside0",
+      "kind": "sample",
+      "value": [0.988235, 0.988235, 1.0, 1.0]
+    },
+    {
+      "key": "bottomInside0",
+      "kind": "sample",
+      "value": [0.988235, 0.988235, 1.0, 1.0]
+    },
+    {
+      "key": "belowDarker0",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "swatchMiddle",
+      "kind": "sample",
+      "value": [0.2, 0.501961, 0.301961, 1.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "aa5fc013a57cee0279feb2432aed4c735aa2709b80ead850efad5d6af0b55e06"
+}

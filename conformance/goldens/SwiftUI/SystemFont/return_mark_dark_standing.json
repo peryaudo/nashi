@@ -1,0 +1,20 @@
+{
+  "probe": "SwiftUI/SystemFont/return_mark_dark_standing",
+  "records": [
+    {
+      "key": "markDarkest",
+      "kind": "sample",
+      "value": [0.098039, 0.098039, 0.113725, 1.0]
+    },
+    {
+      "key": "markFrames",
+      "kind": "geometry",
+      "value": [
+        [29.666667, 72.666667, 16.333333, 23.0]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d0a4b6a4e606706b444eb46b3d600ed86c58f9e141e3811186a163d733fecd6e"
+}

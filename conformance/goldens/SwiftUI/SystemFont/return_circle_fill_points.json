@@ -1,0 +1,38 @@
+{
+  "probe": "SwiftUI/SystemFont/return_circle_fill_points",
+  "records": [
+    {
+      "key": "leadingInside",
+      "kind": "sample",
+      "value": [0.984314, 0.984314, 1.0, 1.0]
+    },
+    {
+      "key": "trailingInside",
+      "kind": "sample",
+      "value": [0.984314, 0.984314, 1.0, 1.0]
+    },
+    {
+      "key": "topInside",
+      "kind": "sample",
+      "value": [0.984314, 0.984314, 1.0, 1.0]
+    },
+    {
+      "key": "bottomInside",
+      "kind": "sample",
+      "value": [0.984314, 0.984314, 1.0, 1.0]
+    },
+    {
+      "key": "cornerDarker",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "besideDarker",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e3763d48b2c82978244aa98949cbeaf0f7efe615498e3c67e1a13178fc689862"
+}

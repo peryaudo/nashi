@@ -1,0 +1,27 @@
+{
+  "probe": "SwiftUI/SystemFont/return_mark_ink_tinted",
+  "records": [
+    {
+      "key": "markDarkest",
+      "kind": "sample",
+      "value": [0.098039, 0.098039, 0.109804, 1.0]
+    },
+    {
+      "key": "markFrames",
+      "kind": "geometry",
+      "value": [
+        [29.666667, 72.666667, 16.333333, 23.0]
+      ]
+    },
+    {
+      "key": "markTints",
+      "kind": "color",
+      "value": [
+        [0.1, 0.55, 0.2, 1.0]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "84742f2cac82fe99a2e9cbbf6a87fa84c924393b56e6565859e8307938174702"
+}

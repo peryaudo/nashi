@@ -1,0 +1,60 @@
+{
+  "probe": "SwiftUI/SystemFont/sheet_close_fill_settled",
+  "records": [
+    {
+      "key": "shapeFrames",
+      "kind": "geometry",
+      "value": [
+        [311.0, 78.0, 75.0, 44.0]
+      ]
+    },
+    {
+      "key": "leadingInside",
+      "kind": "sample",
+      "value": [0.984314, 0.984314, 1.0, 1.0]
+    },
+    {
+      "key": "trailingInside",
+      "kind": "sample",
+      "value": [0.984314, 0.984314, 1.0, 1.0]
+    },
+    {
+      "key": "topInside",
+      "kind": "sample",
+      "value": [0.984314, 0.984314, 1.0, 1.0]
+    },
+    {
+      "key": "bottomInside",
+      "kind": "sample",
+      "value": [0.984314, 0.984314, 1.0, 1.0]
+    },
+    {
+      "key": "leadingDarker",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "trailingDarker",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "aboveDarker",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "belowDarker",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "textDarkest",
+      "kind": "sample",
+      "value": [0.0, 0.0, 0.0, 1.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "bc3fe96102f831190ca317f3bf23503e08bbcc8fa0b3b35fb86d3bedf1c793db"
+}

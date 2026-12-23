@@ -1,0 +1,60 @@
+{
+  "probe": "SwiftUI/SystemFont/quiet_harbor_raised_panel_drawing",
+  "records": [
+    {
+      "key": "shapeFrames",
+      "kind": "geometry",
+      "value": [
+        [290.333333, 78.0, 95.666667, 44.0]
+      ]
+    },
+    {
+      "key": "leadingInside",
+      "kind": "sample",
+      "value": [0.988235, 0.988235, 1.0, 1.0]
+    },
+    {
+      "key": "trailingInside",
+      "kind": "sample",
+      "value": [0.988235, 0.988235, 1.0, 1.0]
+    },
+    {
+      "key": "topInside",
+      "kind": "sample",
+      "value": [0.988235, 0.988235, 1.0, 1.0]
+    },
+    {
+      "key": "bottomInside",
+      "kind": "sample",
+      "value": [0.988235, 0.988235, 1.0, 1.0]
+    },
+    {
+      "key": "leadingDarker",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "trailingDarker",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "aboveDarker",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "belowDarker",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "textDarkest",
+      "kind": "sample",
+      "value": [0.0, 0.0, 0.0, 1.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "3f0dcaeead6c233fcbef38819870d64e33a7e33a11ef02d0cadad0e7886b148c"
+}
