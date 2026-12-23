@@ -139,10 +139,14 @@ def utf16_tail(value, limit=300):
     return data[-2 * limit:].decode("utf-16-le", "surrogatepass")
 
 
+class DuplicateKey(ValueError):
+    pass
+
+
 def unique_keys(pairs):
     result = dict(pairs)
     if len(result) != len(pairs):
-        raise ValueError("a key appears twice in one object")
+        raise DuplicateKey("a key appears twice in one object")
     return result
 
 
@@ -254,7 +258,7 @@ def oracle_record_args(oracle):
     return ""
 
 
-# harness/review-findings.md, version 3.
+# harness/review-findings.md, version 4.
 def utf16_order(value):
     """value with the keys of every object in the order of their UTF-16 code units, as fix.py sorts them."""
     if isinstance(value, list):
@@ -262,6 +266,11 @@ def utf16_order(value):
     if isinstance(value, dict):
         return {key: utf16_order(value[key]) for key in sorted(value, key=lambda k: k.encode("utf-16-be", "surrogatepass"))}
     return value
+
+
+# The exit status of harness/findings-holdout for a findings file refused for its content
+# (harness/review-findings.md).
+FINDINGS_REFUSED = 3
 
 
 def canonical(findings):

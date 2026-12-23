@@ -3,7 +3,7 @@
 import re
 
 from flow_common import (ALREADY_ANSWERED, ALREADY_ANSWERED_CURRENT, AREA, AUTHOR_GOAL, HANDOFF_WORK, HoldoutAnswer,
-                         QUARANTINED, REPEAT, TASK_LIMIT_BYTES, WORK, Finished, ItemStart, ProbeExchange, WithheldFinding,
+                         QUARANTINED, REPEAT, TASK_LIMIT_BYTES, WORK, FINDINGS_REFUSED, Finished, ItemStart, ProbeExchange, WithheldFinding,
                          area_error,
                          author_error, canonical, check_owner, compact, digest, finding_number_task, repeat_error,
                          open_point_error, open_points, oracle_path, oracle_record_args, parse_json, parsed, quote, text, utf16_tail, valid_paths,
@@ -683,19 +683,26 @@ class Item(ItemStart):
         warning = f"\n{REPEAT}" if state == "warn" else ""
         return self.fuzz_repair_task(module, f"{command} failed:\n{failure}{warning}")
 
-    def review_check(self, command, prefix):
+    def review_check(self, command, prefix, *, refusable=False):
+        """The answer of the command. With `refusable`, the diagnostic line of a findings file
+        refused for its content is returned as a string."""
         ran = self.run(self.wt, command)
         if not ran:
             self.defect(prefix + "the runner gave no answer")
+        if refusable and ran["exit"] == FINDINGS_REFUSED:
+            return ran["tail"].rstrip().rsplit("\n", 1)[-1]
         if ran["exit"] != 0:
             self.defect(prefix + f"exit {ran['exit']}: {utf16_tail(ran['tail'])}")
         return parsed(ran) or {}
 
     def naming_holdout(self, findings):
-        # harness/review-findings.md, version 3. Only the digest goes on the command line.
+        """The indexes of the findings that name a holdout probe, or why the findings file is refused."""
+        # harness/review-findings.md, version 4. Only the digest goes on the command line.
         expected = digest(canonical(findings))
         prefix = "the check of the review findings for holdout probe names gave no valid answer: "
-        answer = self.review_check(f"../../harness/findings-holdout {expected}", prefix)
+        answer = self.review_check(f"../../harness/findings-holdout {expected}", prefix, refusable=True)
+        if isinstance(answer, str):
+            return answer
         held = answer.get("holdout")
         if (type(answer.get("count")) is int and answer["count"] == len(findings)
                 and answer.get("digest") == expected and isinstance(held, list)
@@ -768,8 +775,20 @@ class Item(ItemStart):
             if not history or len(whole.encode("utf-8")) <= TASK_LIMIT_BYTES:
                 break
             del history[0]
+        held = set()
+
+        def validate(answer):
+            # A findings file refused for its content is an invalid answer (harness/agent-step.md).
+            nonlocal held
+            if reason := review_error(answer):
+                return reason
+            checked = self.naming_holdout(answer["findings"]) if answer["findings"] else set()
+            if isinstance(checked, str):
+                return checked
+            held = checked
+
         review = self.steps.agent("nashi-reviewer", whole,
-                                  self.phase, f"review {self.reviews}: {self.item}", REVIEW, validate=review_error)
+                                  self.phase, f"review {self.reviews}: {self.item}", REVIEW, validate=validate)
         findings = review["findings"]
         self.review_pending = False
         self.review_holdouts = ()
@@ -777,7 +796,6 @@ class Item(ItemStart):
         # In a closed set a finding that names a gaps file is recorded there and goes to no owner.
         barred = {i for i, f in enumerate(findings) if closed and "gaps" in f}
         must = [(i, f) for i, f in enumerate(findings) if f.get("mustFix") and i not in barred]
-        held = self.naming_holdout(findings) if findings else ()
         if barred:
             self.record_gaps(findings)
         self.record_review(state, findings, held, must)

@@ -46,6 +46,7 @@ HOOK = os.path.join(ROOT, ".claude", "hooks", "pretool.py")
 REVIEWER = os.path.join(ROOT, ".claude", "agents", "nashi-reviewer.md")
 ITEM = os.path.join(HARNESS, "item")
 FINDINGS_FILE = "conformance/holdout/.review-findings.json"
+REFUSED = 3  # harness/review-findings.md: a file refused for its content
 # The refusals provoked here are no worker's: in a worker's session the hook would add each of them
 # to the dispatcher's events.
 os.environ.pop("NASHI_AGENT_SESSION", None)
@@ -91,13 +92,18 @@ class ReviewSteps(Steps):
             return super().answer(role, prompt)
         self.reviews += 1
         scenario = self.scenario
-        findings = scenario["findings"] if self.reviews == 1 or scenario.get("repeat") else []
+        # "writes": the file's text at each of the first reviews, in place of the findings' JSON.
+        writes = scenario.get("writes", [])
+        given = self.reviews <= len(writes) + 1 if writes else self.reviews == 1
+        findings = scenario["findings"] if given or scenario.get("repeat") else []
         match = re.search(r"write the findings of your answer to (\S+), below the repository root, with the Write tool", prompt)
         if not match:
             raise AssertionError("the reviewer prompt names no findings file to write with the Write tool")
         target = os.path.join(scenario["root"], match[1])
         text = scenario.get("written", json.dumps(findings)) if self.reviews == 1 else json.dumps(findings)
-        if self.reviews > 1:
+        if self.reviews <= len(writes):
+            text = writes[self.reviews - 1]
+        if self.reviews > 1 and not writes:
             # Record the file before the next review replaces it.
             with open(target) as f:
                 self.events.append(dict(type="previous-review", findings=json.load(f)))
@@ -896,6 +902,70 @@ class WorkflowsKeepHoldoutNamesFromTheImplementerTest(Scratch):
                     reasons.add(reason)
             self.assertEqual(len(reasons), len(causes))
 
+    # Each names a holdout probe, so a cause that quoted the file would show it.
+    BAD_FILES = {
+        "not JSON": ('[{"problem": "%s"' % SECRET, "the findings are not JSON"),
+        "key twice": ('[{"problem": "%s", "problem": "b"}]' % SECRET,
+                      "the findings are not JSON: a key appears twice in one object"),
+        "shape": ('{"problem": "%s"}' % SECRET, "the findings are not a JSON array of objects"),
+    }
+
+    def drive_writes(self, path, args, **scenario):
+        steps = ReviewSteps(path, dict(root=self.root, findings=[FINDINGS[1]], unwritten=False, **scenario))
+        return self.run_with_holdout_check(steps, args)
+
+    def test_a_refused_findings_file_gets_the_reviewer_one_retry(self):
+        for path, args in self.cases():
+            for name, (text, kind) in self.BAD_FILES.items():
+                with self.subTest(workflow=os.path.basename(path), fault=name):
+                    out = self.drive_writes(path, args, writes=[text])
+                    self.assertEqual(out["result"]["status"], "landed", out["result"])
+                    first, retry, after_repair = prompts(out, "nashi-reviewer")
+                    cause = "The previous session gave no valid answer (findings-holdout: %s)." % kind
+                    self.assertNotIn("gave no valid answer", first)
+                    self.assertEqual(retry.split("\n")[-2], cause)
+                    self.assertNotIn("gave no valid answer", after_repair)
+                    review, = [p for p in prompts(out, "nashi-implementer") if "must-fix review findings" in p]
+                    self.assertEqual(json.loads(review.split("\n")[1]), [FINDINGS[1]])
+                    for surface in (retry, out["log"], json.dumps(out["result"])):
+                        self.assertNotIn(SECRET, surface)
+
+    def test_a_second_refused_findings_file_ends_the_item(self):
+        for path, args in self.cases():
+            for name, (text, kind) in self.BAD_FILES.items():
+                with self.subTest(workflow=os.path.basename(path), fault=name):
+                    out = self.drive_writes(path, args, writes=[text, text])
+                    cause = "findings-holdout: %s" % kind
+                    self.assertEqual(out["result"]["status"], "stuck", out["result"])
+                    self.assertEqual(out["result"]["reason"],
+                                     "the reviewer gave no answer twice (first: %s, second: %s)" % (cause, cause))
+                    self.assertEqual(len(prompts(out, "nashi-reviewer")), 2)
+                    self.assertFalse(any("must-fix review findings" in p for p in prompts(out, "nashi-implementer")))
+                    self.assertNotIn(SECRET, out["log"])
+
+    def test_the_other_failures_of_the_check_get_no_retry(self):
+        causes = {
+            "changed under its digest": (dict(written="[]"), "the digest of the findings read is not the one given"),
+            "missing file": (dict(unwritten=True), "cannot read %s" % FINDINGS_FILE),
+            "git": (dict(runner=dict(exit=2, json="", tail="findings-holdout: git add failed (exit 128): locked")),
+                    "exit 2: findings-holdout: git add failed"),
+            "crash": (dict(runner=dict(exit=1, json="", tail="Traceback")), "exit 1: Traceback"),
+        }
+        for path, args in self.cases():
+            for name, (scenario, words) in causes.items():
+                with self.subTest(workflow=os.path.basename(path), cause=name):
+                    steps = ReviewSteps(path, dict(dict(root=self.root, findings=[FINDINGS[1]], unwritten=False),
+                                                   **scenario))
+                    try:
+                        os.remove(os.path.join(self.wt, FINDINGS_FILE))
+                    except FileNotFoundError:
+                        pass
+                    out = self.run_with_holdout_check(steps, args)
+                    self.assertEqual(out["result"]["status"], "stuck", out["result"])
+                    self.assertIn("gave no valid answer: ", out["result"]["reason"])
+                    self.assertIn(words, out["result"]["reason"])
+                    self.assertEqual(len(prompts(out, "nashi-reviewer")), 1)
+
     def test_a_workflow_that_hands_every_code_finding_to_the_implementer_is_caught(self):
         path = os.path.join(WORKFLOWS, "fix.py")
         with open(path) as f:
@@ -1195,8 +1265,8 @@ class FindingsHoldoutScriptTest(Scratch):
         self.assertEqual(self.answer(self.check(FINDINGS[:2], cwd=other)), {"count": 2, "holdout": []})
         self.assertEqual(self.answer(self.check(FINDINGS[:2], cwd=os.path.join(self.wt, "conformance"))), {"count": 2, "holdout": [0]})
 
-    def refused(self, ran, words):
-        self.assertEqual(ran.returncode, 2, ran.stdout + ran.stderr)
+    def refused(self, ran, words, status=2):
+        self.assertEqual(ran.returncode, status, ran.stdout + ran.stderr)
         self.assertEqual(ran.stdout, "")
         self.assertIn(words, ran.stderr)
 
@@ -1243,7 +1313,17 @@ class FindingsHoldoutScriptTest(Scratch):
                             ('[{"line":NaN}]', "not JSON"), ('[{"line":Infinity}]', "not JSON"),
                             ('[{"a": {"k": 1, "k": 2}}]', "a key appears twice")):
             with self.subTest(text=text):
-                self.refused(self.check_text(text), words)
+                self.refused(self.check_text(text), words, status=REFUSED)
+
+    def test_a_refused_file_is_named_by_kind_and_never_quoted(self):
+        for text, kind in (('[{"%s": ' % SECRET, "not JSON"),
+                           ('[{"%s": 1, "%s": 2}]' % (SECRET, SECRET), "not JSON: a key appears twice in one object"),
+                           (SECRET.encode() + b"\xff", "not JSON: not UTF-8 text"),
+                           ('"%s"' % SECRET, "not a JSON array of objects")):
+            with self.subTest(kind=kind):
+                ran = self.check_text(text)
+                self.assertEqual((ran.returncode, ran.stdout, ran.stderr),
+                                 (REFUSED, "", "findings-holdout: the findings are %s\n" % kind))
 
     def test_a_missing_or_odd_findings_file_is_refused(self):
         target = os.path.join(self.wt, FINDINGS_FILE)
@@ -1278,15 +1358,17 @@ class FindingsHoldoutScriptTest(Scratch):
         at_limit = body + " " * (self.MAX_BYTES - len(body))
         self.assertEqual(len(at_limit.encode()), self.MAX_BYTES)
         self.assertEqual(self.answer(self.check_text(at_limit, argv=[digest_of(findings)])), {"count": 1, "holdout": []})
-        self.refused(self.check_text(at_limit + " ", argv=[digest_of(findings)]), "is larger than %d bytes" % self.MAX_BYTES)
-        self.refused(self.check_text(at_limit + " " * self.MAX_BYTES, argv=[digest_of(findings)]), "is larger than %d bytes" % self.MAX_BYTES)
+        self.refused(self.check_text(at_limit + " ", argv=[digest_of(findings)]), "is larger than %d bytes" % self.MAX_BYTES,
+                     status=REFUSED)
+        self.refused(self.check_text(at_limit + " " * self.MAX_BYTES, argv=[digest_of(findings)]),
+                     "is larger than %d bytes" % self.MAX_BYTES, status=REFUSED)
 
     def test_findings_nested_too_deeply_are_refused(self):
         # 2000 levels load but outrun the recursion of the canonical text; 100000 outrun json.loads.
         for depth in (2000, 100000):
             with self.subTest(depth=depth):
                 ran = self.check_text('[{"a": %s%s}]' % ("[" * depth, "]" * depth))
-                self.refused(ran, "the findings nest too deeply to be read")
+                self.refused(ran, "the findings nest too deeply to be read", status=REFUSED)
                 self.assertNotIn("Traceback", ran.stderr)
         shallow = [{"a": json.loads("[" * 50 + "]" * 50)}]
         self.assertEqual(self.answer(self.check(shallow)), {"count": 1, "holdout": []})

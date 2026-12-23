@@ -83,7 +83,11 @@ class Steps:
                 prompt = fresh_task
                 self.sessions.add(role)
         self.events.append(dict(type=role, prompt=prompt, mode=mode, handoff=fresh_task))
-        return self.answer(role, prompt)
+        answer = self.answer(role, prompt)
+        # run-flow validates every answer; fix.py checks the reviewer's findings file there.
+        if role == "nashi-reviewer" and validate and (problem := validate(answer)):
+            raise AssertionError(f"{role}: {problem}")
+        return answer
 
     def answer(self, role, prompt):
         if role == "nashi-probe-author":

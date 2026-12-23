@@ -1,11 +1,12 @@
 <!-- SPDX-License-Identifier: Apache-2.0 -->
-# The review findings file, version 3
+# The review findings file, version 4
 
 The contract (`.claude/agents/nashi-implementer.md` R51) between `harness/flows/fix.py`, the
 `nashi-reviewer` it starts, and `harness/findings-holdout`, which the flow runs before any
 must-fix finding is handed on (PROMPT.md §7.4). `harness/tests/test_findings_holdout.py` holds both sides
 to the example below. The version rises with every incompatible change of this file, in the same
-unit of work as the code that follows it. Version 3 orders keys by UTF-16 code units (version 2
+unit of work as the code that follows it. Version 4 gives a file refused for its content the exit
+status 3. Version 3 orders keys by UTF-16 code units (version 2
 left the order of keys unstated, and the two sides differed for keys above U+FFFF).
 
 ## The file
@@ -41,7 +42,7 @@ finding that names a holdout probe is recorded without its file and line, and a 
 names one is left out. A line already there is not added again. A new file starts with the SPDX
 comment and `# <Module>/<Area>`.
 It commits those files, prints `{"digest": "<16 hex>", "paths": [...]}` and exits 0, or exits 2 with
-a diagnostic.
+a diagnostic (3 for a file refused for its content, as below).
 
 ## The command
 
@@ -53,11 +54,20 @@ digits, so the command has the same short length whatever the findings hold.
 
 The script prints one JSON line `{"count": <n>, "holdout": [<i>, ...], "digest": "<16 hex>"}`:
 the number of findings in the file, the index in the file of each that names a holdout probe, and
-the digest of the findings it read. It prints nothing on stdout and exits 2 on a command line
-other than one such digest, on any file it cannot read as such an array (a symlink is not followed,
-and a file of more than 8 MiB or nested too deeply is refused), and when the digest of
-the findings it read is not the one given, so no caller gets an answer for findings whose digest
-it did not give.
+the digest of the findings it read. Otherwise it prints nothing on stdout. It exits 3 on a file
+it refuses for its content: more than 8 MiB, not UTF-8, not JSON, a key twice in one object, not
+an array of objects, or nested too deeply to read. Its stderr is then one line that names the kind
+of the fault and quotes nothing of the file, which may name holdout probes. It exits 2 on every
+other failure: a command line other than one such digest, a file that is missing or not a regular
+file (a symlink is not followed), and a digest of the findings it read that is not the one given,
+so no caller gets an answer for findings whose digest it did not give.
+
+## A refused file
+
+`fix.py` runs this command while it validates the reviewer's answer. Exit 3 makes that answer
+invalid: the reviewer gets the one retry of every invalid answer, with the line of stderr as its
+cause (`harness/agent-step.md`), and a second failure of the step ends the item. Every other
+failure ends the item at once. An answer without findings is not checked.
 
 ## The digest
 

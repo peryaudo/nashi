@@ -30,7 +30,7 @@ class HandoffSteps(Steps):
         self.lands = iter(lands)
 
     def agent(self, role, prompt, phase, label, schema=None, *, validate=None, fresh_task=None, sealed=False):
-        answer = super().agent(role, prompt, phase, label, schema, validate=validate, fresh_task=fresh_task)
+        answer = super().agent(role, prompt, phase, label, schema, fresh_task=fresh_task)
         if problem := validate(answer):
             raise AssertionError(f"{role}: {problem}")
         return answer
