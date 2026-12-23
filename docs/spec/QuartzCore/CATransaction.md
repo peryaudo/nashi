@@ -159,19 +159,15 @@ Probe names are under `QuartzCore/CATransaction/`.
   (`QuartzCore/CALayer/backing_layer_setNeedsLayout`, `backing_layer_layoutSublayers_override`).
 - U10. A layer property change that marks nothing opens a transaction that holds a later `commit()`
   (`QuartzCore/CALayer/property_change_holds_later_commit`).
+- U18. `layoutSublayers()` called by the app on a view's backing layer runs `layoutSubviews()` at once, and a
+  following flush lays out nothing (`QuartzCore/CALayer/backing_layer_layoutSublayers_direct_call`).
+- U10. Setting a layer property to the value it has opens no transaction: a following `commit()` lays out
+  (`QuartzCore/CALayer/same_value_change_before_commit`, with `borderWidth`; the target treats every layer
+  property so).
 - A navigation controller's layout turn replaces a frame the app gave its navigation bar
   (`UIKit/UINavigationController/bar_frame_set_by_app`).
 - A layer attached in a transaction, and its parent, stay alive until the commit
   (`QuartzCore/CALayer/sublayers_lifetime`, `superlayer_lifetime`, `superlayer_lifetime_flushed`).
-
-## Awaiting an oracle answer
-
-The statements about the target say what these probes are to check; none is a fact about the simulator.
-
-- U18. `layoutSublayers()` called by the app on a view's backing layer
-  (`QuartzCore/CALayer/backing_layer_layoutSublayers_direct_call`); the target lays the view out at once.
-- U10. Whether setting a layer property to the value it has opens a transaction
-  (`QuartzCore/CALayer/same_value_change_before_commit`); the target opens one.
 
 ## Not probed
 

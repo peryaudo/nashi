@@ -26,33 +26,33 @@ open class CALayer: NSObject, NSSecureCoding {
     open var position = CGPoint.zero {
         didSet {
             precondition(!position.x.isNaN && !position.y.isNaN)
-            modelChanged()
+            modelChanged(unless: position == oldValue)
         }
     }
     open var bounds = CGRect.zero {
         didSet {
             bounds = Self.standardize(bounds)
-            modelChanged()
+            modelChanged(unless: bounds == oldValue)
             // DrawRect Q18.
             if needsDisplayOnBoundsChange && bounds != oldValue { setNeedsDisplay() }
         }
     }
-    open var anchorPoint = CGPoint(x: 0.5, y: 0.5) { didSet { modelChanged() } }
-    open var anchorPointZ: CGFloat = 0 { didSet { modelChanged() } }
+    open var anchorPoint = CGPoint(x: 0.5, y: 0.5) { didSet { modelChanged(unless: anchorPoint == oldValue) } }
+    open var anchorPointZ: CGFloat = 0 { didSet { modelChanged(unless: anchorPointZ == oldValue) } }
     open var zPosition: CGFloat = 0 {
         didSet {
             let limit = CGFloat(Float.greatestFiniteMagnitude)
             if zPosition > limit { zPosition = limit }
             if zPosition < -limit { zPosition = -limit }
-            modelChanged()
+            modelChanged(unless: zPosition == oldValue)
         }
     }
-    open var transform = CATransform3DIdentity { didSet { modelChanged() } }
-    open var sublayerTransform = CATransform3DIdentity { didSet { modelChanged() } }
-    open var cornerRadius: CGFloat = 0 { didSet { modelChanged() } }
-    open var opacity: Float = 1 { didSet { modelChanged() } }
-    open var isHidden = false { didSet { modelChanged() } }
-    open var masksToBounds = false { didSet { modelChanged() } }
+    open var transform = CATransform3DIdentity { didSet { modelChanged(unless: CATransform3DEqualToTransform(transform, oldValue)) } }
+    open var sublayerTransform = CATransform3DIdentity { didSet { modelChanged(unless: CATransform3DEqualToTransform(sublayerTransform, oldValue)) } }
+    open var cornerRadius: CGFloat = 0 { didSet { modelChanged(unless: cornerRadius == oldValue) } }
+    open var opacity: Float = 1 { didSet { modelChanged(unless: opacity == oldValue) } }
+    open var isHidden = false { didSet { modelChanged(unless: isHidden == oldValue) } }
+    open var masksToBounds = false { didSet { modelChanged(unless: masksToBounds == oldValue) } }
     // Drawing that is no layer value: the black laid over the superlayer behind this layer,
     // and the outlines that cut this layer and its sublayers within the corner rectangles.
     // The screen's cut shows only in a picture of the screen.
@@ -61,12 +61,15 @@ open class CALayer: NSObject, NSSecureCoding {
     package var nashiScreenCornerCut: ((CGRect) -> (outline: CGPath, corners: [CGRect]))?
     // A shape on a bar's material casts a soft shadow and has a thin rim (MaterialEdge.swift).
     var nashiHasMaterialEdge = false
-    open var backgroundColor: CGColor? { didSet { modelChanged() } }
-    open var borderWidth: CGFloat = 0 { didSet { modelChanged() } }
-    open var borderColor: CGColor? = CGColor(srgbRed: 0, green: 0, blue: 0, alpha: 1) { didSet { modelChanged() } }
+    open var backgroundColor: CGColor? { didSet { modelChanged(unless: backgroundColor == oldValue) } }
+    open var borderWidth: CGFloat = 0 { didSet { modelChanged(unless: borderWidth == oldValue) } }
+    open var borderColor: CGColor? = CGColor(srgbRed: 0, green: 0, blue: 0, alpha: 1) { didSet { modelChanged(unless: borderColor == oldValue) } }
 
-    // Any change of the tree belongs to a transaction (property_change_holds_later_commit).
-    private func modelChanged() { CATransaction.nashiLayerChanged() }
+    // A change of the tree belongs to a transaction, an unchanged value does not
+    // (property_change_holds_later_commit, same_value_change_before_commit).
+    private func modelChanged(unless unchanged: Bool = false) {
+        if !unchanged { CATransaction.nashiLayerChanged() }
+    }
 
     private static func standardize(_ rect: CGRect) -> CGRect {
         let x = rect.origin.x, y = rect.origin.y
@@ -302,13 +305,13 @@ open class CALayer: NSObject, NSSecureCoding {
     open func presentation() -> Self? { nashiUnimplemented("CALayer.presentation()") }
     open func model() -> Self { nashiUnimplemented("CALayer.model()") }
     // LayerContents U1–U4 and UIImageView Q10–Q18.
-    open var contents: Any? { didSet { modelChanged() } }
-    open var contentsRect = CGRect(x: 0, y: 0, width: 1, height: 1) { didSet { modelChanged() } }
-    open var contentsCenter = CGRect(x: 0, y: 0, width: 1, height: 1) { didSet { modelChanged() } }
+    open var contents: Any? { didSet { modelChanged(unless: contents as AnyObject? === oldValue as AnyObject?) } }
+    open var contentsRect = CGRect(x: 0, y: 0, width: 1, height: 1) { didSet { modelChanged(unless: contentsRect == oldValue) } }
+    open var contentsCenter = CGRect(x: 0, y: 0, width: 1, height: 1) { didSet { modelChanged(unless: contentsCenter == oldValue) } }
     open var contentsGravity: CALayerContentsGravity = .resize {
         didSet {
             if !CALayerContentsGravity.values.contains(contentsGravity) { contentsGravity = .center }
-            modelChanged()
+            modelChanged(unless: contentsGravity == oldValue)
         }
     }
     package var contentsOrientation = CGAffineTransform.identity
@@ -439,16 +442,16 @@ open class CALayer: NSObject, NSSecureCoding {
         set { nashiUnimplemented("CALayer.backgroundFilters") }
     }
     // LayerContents U22 and U23: render(in:) takes neither filter from the layer.
-    open var magnificationFilter = CALayerContentsFilter.linear { didSet { modelChanged() } }
-    open var minificationFilter = CALayerContentsFilter.linear { didSet { modelChanged() } }
-    open var minificationFilterBias: Float = 0 { didSet { modelChanged() } }
+    open var magnificationFilter = CALayerContentsFilter.linear { didSet { modelChanged(unless: magnificationFilter == oldValue) } }
+    open var minificationFilter = CALayerContentsFilter.linear { didSet { modelChanged(unless: minificationFilter == oldValue) } }
+    open var minificationFilterBias: Float = 0 { didSet { modelChanged(unless: minificationFilterBias == oldValue) } }
     // LayerContents D16 and isOpaque_storage.
-    open var isOpaque: Bool = false { didSet { modelChanged() } }
+    open var isOpaque: Bool = false { didSet { modelChanged(unless: isOpaque == oldValue) } }
     // LayerContents U7: each flipped layer from this one to the root turns it over.
     open func contentsAreFlipped() -> Bool {
         ancestry.filter { $0.isGeometryFlipped }.count.isMultiple(of: 2)
     }
-    open var isGeometryFlipped = false { didSet { modelChanged() } }
+    open var isGeometryFlipped = false { didSet { modelChanged(unless: isGeometryFlipped == oldValue) } }
     open var drawsAsynchronously: Bool {
         get { nashiUnimplemented("CALayer.drawsAsynchronously") }
         set { nashiUnimplemented("CALayer.drawsAsynchronously") }
@@ -461,7 +464,7 @@ open class CALayer: NSObject, NSSecureCoding {
         get { nashiUnimplemented("CALayer.rasterizationScale") }
         set { nashiUnimplemented("CALayer.rasterizationScale") }
     }
-    open var contentsScale: CGFloat = 1 { didSet { modelChanged() } }
+    open var contentsScale: CGFloat = 1 { didSet { modelChanged(unless: contentsScale == oldValue) } }
     open func setNeedsDisplay() {
         displayPending = true
         CATransaction.nashiNeedsCommit()
@@ -469,7 +472,7 @@ open class CALayer: NSObject, NSSecureCoding {
     }
     // A view's layer redraws whole whatever the rectangle (DrawRect Q24–Q28).
     open func setNeedsDisplay(_ r: CGRect) { setNeedsDisplay() }
-    open var needsDisplayOnBoundsChange = false { didSet { modelChanged() } }
+    open var needsDisplayOnBoundsChange = false { didSet { modelChanged(unless: needsDisplayOnBoundsChange == oldValue) } }
     open func displayIfNeeded() { if displayPending && !displaying { display() } }
     open func needsDisplay() -> Bool { displayPending }
     open class func needsDisplay(forKey key: String) -> Bool { nashiUnimplemented("CALayer.needsDisplay(forKey:)") }
