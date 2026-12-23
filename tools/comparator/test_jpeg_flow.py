@@ -199,6 +199,27 @@ WRITES = {
         second.draw(png, in: CGRect(x: 0, y: 0, width: 1, height: 1))""",
 }
 
+# A destination spelled in other ways: its data `%(data)s` and the type `%(type)s` it writes.
+DESTINATION = b"""%(before)s
+        let data = %(data)s
+        let destination = CGImageDestinationCreateWithData(data%(cast)s, %(type)s, 1, nil)!
+        CGImageDestinationAddImage(destination, bitmap(), nil)
+        CGImageDestinationFinalize(destination)
+        observe(data as Data)"""
+SPELLINGS = {
+    "a uniform type": {b"before": b"", b"data": b"NSMutableData()", b"cast": b" as CFMutableData",
+                       b"type": b"UTType.%s.identifier as CFString"},
+    "a uniform type kept": {b"before": b"let kind = UTType.%s", b"data": b"NSMutableData()", b"cast": b" as CFMutableData",
+                            b"type": b"kind.identifier as CFString"},
+    "a mutable CFData": {b"before": b"", b"data": b"CFDataCreateMutable(nil, 0)!", b"cast": b"",
+                         b"type": b"\"public.%s\" as CFString"},
+}
+
+
+def spelled(parts, kind):
+    return source(DESTINATION % {name: part.replace(b"%s", kind) for name, part in parts.items()})
+
+
 # Sizes and counts that meet a pixel, each under the key "mixed".
 NUMBERS = {
     "a size added to a pixel": b"""r.record("mixed", Int(j[0]) + jpeg.width)""",
@@ -302,6 +323,15 @@ class Forms(unittest.TestCase):
             with self.subTest(form=name):
                 self.assert_exact(source(PIXELS % (MEMORY % body)), "mixed")
         self.assertEqual(self.judged(source(PIXELS % (MEMORY % b"(memory + 4).pointee = j[0]")), "mixed", [100], [102]), [])
+
+    def test_a_destination_in_other_spellings_keeps_a_jpeg_and_not_a_png(self):
+        for name, parts in SPELLINGS.items():
+            for key in ("frame_0_provider", "frame_0_drawn"):
+                with self.subTest(form=name, key=key):
+                    jpeg = spelled(parts, b"jpeg")
+                    self.assertEqual(self.judged(jpeg, key, [100], [102]), [])
+                    self.assertTrue(self.judged(jpeg, key, [100], [103]))
+                    self.assert_exact(spelled(parts, b"png"), key)
 
     def test_the_same_means_keep_pixels_of_one_jpeg(self):
         for name, body in KEPT.items():

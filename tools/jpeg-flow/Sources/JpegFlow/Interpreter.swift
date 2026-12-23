@@ -436,8 +436,10 @@ final class Interpreter {
     private func member(_ access: MemberAccessExprSyntax, _ scope: Scope) -> Value {
         let name = access.declName.baseName.text
         guard let base = access.base else { return .plain }
+        // A uniform type is its identifier, which names a file format.
+        if base.as(DeclReferenceExprSyntax.self)?.baseName.text == "UTType" { return .text("public." + name) }
         var value = evaluate(base, scope)
-        if Int(name) != nil || name == "self" { return value }
+        if Int(name) != nil || name == "self" || (name == "identifier" && !value.strings.isEmpty) { return value }
         if !Self.carriers.contains(name) { return .plain }
         value.isCollection = false
         if name == "pointee" { return Self.element(value) }
@@ -647,6 +649,10 @@ final class Interpreter {
             var result = Value.combined(arguments)
             result.isCollection = true
             return result
+        case "CFDataCreateMutable", "CFDataCreateMutableCopy":
+            let cell = Cell()
+            if name == "CFDataCreateMutableCopy" && arguments.count > 2 { cell.value = arguments[2].resolved }
+            return Value(cells: [cell])
         case "memcpy", "memmove":
             if arguments.count > 1 { copy(arguments[1], into: expressions[0], arguments[0], scope) }
             return .plain
