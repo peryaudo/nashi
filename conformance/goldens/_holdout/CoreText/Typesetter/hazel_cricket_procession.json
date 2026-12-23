@@ -1,0 +1,205 @@
+{
+  "probe": "CoreText/Typesetter/hazel_cricket_procession",
+  "records": [
+    {
+      "key": "first.stringRange",
+      "kind": "value",
+      "value": [0, 239]
+    },
+    {
+      "key": "first.visibleRange",
+      "kind": "value",
+      "value": [0, 36]
+    },
+    {
+      "key": "first.count",
+      "kind": "value",
+      "value": 6
+    },
+    {
+      "key": "first.origins",
+      "kind": "geometry",
+      "value": [
+        [50.710678, 103.421356],
+        [30.710678, 83.421356],
+        [10.710678, 63.421356],
+        [29.289322, 43.421356],
+        [49.289322, 23.421356],
+        [69.289322, 3.421356]
+      ]
+    },
+    {
+      "key": "first.ranges",
+      "kind": "value",
+      "value": [
+        [0, 4],
+        [4, 8],
+        [12, 12],
+        [24, 8],
+        [32, 4],
+        [36, 0]
+      ]
+    },
+    {
+      "key": "first.trailing",
+      "kind": "geometry",
+      "value": [10.0, 10.0, 10.0, 10.0, 10.0, 0.0]
+    },
+    {
+      "key": "first.lines",
+      "kind": "text",
+      "value": {
+        "height": 100.0,
+        "lines": [
+          {
+            "height": 20.0,
+            "range": [0, 4],
+            "width": 40.0
+          },
+          {
+            "height": 20.0,
+            "range": [4, 8],
+            "width": 80.0
+          },
+          {
+            "height": 20.0,
+            "range": [12, 12],
+            "width": 120.0
+          },
+          {
+            "height": 20.0,
+            "range": [24, 8],
+            "width": 80.0
+          },
+          {
+            "height": 20.0,
+            "range": [32, 4],
+            "width": 40.0
+          },
+          {
+            "height": 0.0,
+            "range": [36, 0],
+            "width": 0.0
+          }
+        ],
+        "width": 120.0
+      }
+    },
+    {
+      "key": "second.stringRange",
+      "kind": "value",
+      "value": [36, 203]
+    },
+    {
+      "key": "second.visibleRange",
+      "kind": "value",
+      "value": [36, 36]
+    },
+    {
+      "key": "second.count",
+      "kind": "value",
+      "value": 6
+    },
+    {
+      "key": "second.origins",
+      "kind": "geometry",
+      "value": [
+        [50.710678, 103.421356],
+        [30.710678, 83.421356],
+        [10.710678, 63.421356],
+        [29.289322, 43.421356],
+        [49.289322, 23.421356],
+        [69.289322, 3.421356]
+      ]
+    },
+    {
+      "key": "second.ranges",
+      "kind": "value",
+      "value": [
+        [36, 4],
+        [40, 8],
+        [48, 12],
+        [60, 8],
+        [68, 4],
+        [72, 0]
+      ]
+    },
+    {
+      "key": "second.trailing",
+      "kind": "geometry",
+      "value": [10.0, 10.0, 10.0, 10.0, 10.0, 0.0]
+    },
+    {
+      "key": "second.lines",
+      "kind": "text",
+      "value": {
+        "height": 100.0,
+        "lines": [
+          {
+            "height": 20.0,
+            "range": [36, 4],
+            "width": 40.0
+          },
+          {
+            "height": 20.0,
+            "range": [40, 8],
+            "width": 80.0
+          },
+          {
+            "height": 20.0,
+            "range": [48, 12],
+            "width": 120.0
+          },
+          {
+            "height": 20.0,
+            "range": [60, 8],
+            "width": 80.0
+          },
+          {
+            "height": 20.0,
+            "range": [68, 4],
+            "width": 40.0
+          },
+          {
+            "height": 0.0,
+            "range": [72, 0],
+            "width": 0.0
+          }
+        ],
+        "width": 120.0
+      }
+    },
+    {
+      "key": "flat.stringRange",
+      "kind": "value",
+      "value": [0, 3]
+    },
+    {
+      "key": "flat.visibleRange",
+      "kind": "value",
+      "value": [0, 0]
+    },
+    {
+      "key": "flat.count",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "flat.ranges",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "flat.lines",
+      "kind": "text",
+      "value": {
+        "height": 0.0,
+        "lines": [],
+        "width": 0.0
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "aa90e5897f184bdad0bbfeb179f35d30c9a28ff60e23bad5429beb2d180e37ce"
+}

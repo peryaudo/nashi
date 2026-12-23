@@ -1,0 +1,165 @@
+{
+  "probe": "CoreText/Typesetter/shape_without_room",
+  "records": [
+    {
+      "key": "empty.stringRange",
+      "kind": "value",
+      "value": [0, 7]
+    },
+    {
+      "key": "empty.visibleRange",
+      "kind": "value",
+      "value": [0, 0]
+    },
+    {
+      "key": "empty.count",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "empty.ranges",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "empty.lines",
+      "kind": "text",
+      "value": {
+        "height": 0.0,
+        "lines": [],
+        "width": 0.0
+      }
+    },
+    {
+      "key": "segment.stringRange",
+      "kind": "value",
+      "value": [0, 7]
+    },
+    {
+      "key": "segment.visibleRange",
+      "kind": "value",
+      "value": [0, 0]
+    },
+    {
+      "key": "segment.count",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "segment.ranges",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "segment.lines",
+      "kind": "text",
+      "value": {
+        "height": 0.0,
+        "lines": [],
+        "width": 0.0
+      }
+    },
+    {
+      "key": "flat.stringRange",
+      "kind": "value",
+      "value": [0, 7]
+    },
+    {
+      "key": "flat.visibleRange",
+      "kind": "value",
+      "value": [0, 5]
+    },
+    {
+      "key": "flat.count",
+      "kind": "value",
+      "value": 4
+    },
+    {
+      "key": "flat.origins",
+      "kind": "geometry",
+      "value": [
+        [0.0, 82.0],
+        [0.0, 62.0],
+        [0.0, 42.0],
+        [0.0, 22.0]
+      ]
+    },
+    {
+      "key": "flat.ranges",
+      "kind": "value",
+      "value": [
+        [0, 1],
+        [1, 1],
+        [2, 2],
+        [4, 1]
+      ]
+    },
+    {
+      "key": "flat.trailing",
+      "kind": "geometry",
+      "value": [0.0, 0.0, 10.0, 0.0]
+    },
+    {
+      "key": "flat.lines",
+      "kind": "text",
+      "value": {
+        "height": 80.0,
+        "lines": [
+          {
+            "height": 20.0,
+            "range": [0, 1],
+            "width": 10.0
+          },
+          {
+            "height": 20.0,
+            "range": [1, 1],
+            "width": 10.0
+          },
+          {
+            "height": 20.0,
+            "range": [2, 2],
+            "width": 20.0
+          },
+          {
+            "height": 20.0,
+            "range": [4, 1],
+            "width": 10.0
+          }
+        ],
+        "width": 20.0
+      }
+    },
+    {
+      "key": "tooSmall.stringRange",
+      "kind": "value",
+      "value": [0, 7]
+    },
+    {
+      "key": "tooSmall.visibleRange",
+      "kind": "value",
+      "value": [0, 0]
+    },
+    {
+      "key": "tooSmall.count",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "tooSmall.ranges",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "tooSmall.lines",
+      "kind": "text",
+      "value": {
+        "height": 0.0,
+        "lines": [],
+        "width": 0.0
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "9f418c72e887ba1f6a89118f290c0a2a6b865265c12889e6b344615ffc2d38a0"
+}
