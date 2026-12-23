@@ -6,7 +6,10 @@
 - `NSTextAttachment` does not declare its conformances to `NSTextAttachmentContainer`,
   `NSTextAttachmentLayout` and `UIAccessibilityContentSizeCategoryImageAdjusting`, nor their
   members. They rest on TextKit types and protocols that no area has transcribed.
-- `NSShadow` and `NSTextAttachment` archiving is not specified.
+- `NSShadow` and `NSTextAttachment` archiving is not specified; `encode(with:)` and `init(coder:)`
+  are unimplemented.
+- The object `fileWrapper` returns has no contents or file name, because Foundation declares no
+  member of `FileWrapper`. Setting a non-nil wrapper is unimplemented for the same reason.
 - The pages list every key under Foundation without saying which module of the SDK brings each.
   Nashi declares them all in UIKit, so a file that imports only Foundation sees none of the
   Markdown, translation, inflection and formatting keys.
@@ -17,7 +20,7 @@
   `writingDirection` and `adaptiveImageGlyph` are not part of this area.
 
 - `NSAttributedString.Key.suggestionHighlight` is documented, but the oracle's compiler has no
-  such member, so it has no api-docs entry.
+  such member, so it has no api-docs entry and is not declared.
 
 ## Public probes that stay failing
 

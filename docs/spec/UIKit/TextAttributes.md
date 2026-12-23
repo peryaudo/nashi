@@ -174,6 +174,68 @@ constant, one line each (R68).
 
 ## Oracle answers
 
+Probe names are in `conformance/probes/UIKit/TextAttributes/`.
+
+- U1. The raw values are the ones in `Sources/UIKit/TextAttributes.swift`, one line each:
+  `raw_values_rendering_keys`, `raw_values_text_keys`, `raw_values_accessibility_keys`,
+  `raw_values_markdown_translation_keys`, `raw_values_deprecated_keys`.
+- U2. `[]` 0, `single` 1, `thick` 2, `double` 9, `patternDot` 0x100, `patternDash` 0x200,
+  `patternDashDot` 0x300, `patternDashDotDot` 0x400, `byWord` 0x8000. Containment is that of the
+  bits, so `double` contains `single`, `thick` does not, and `patternDashDot` contains
+  `patternDot` and `patternDash`: `raw_values_NSUnderlineStyle`, `underline_containment_table`,
+  `underline_union_members`, `underline_set_operations`, `underline_equality_and_hashing`.
+- U3. Unknown bits and -1 are kept: `underline_unknown_bits`.
+- U4. Offset zero, blur 0, and a color with extended sRGB components 0, 0, 0, 0.333333:
+  `shadow_default_values`.
+- U5. Offset and blur are stored as given, also negative, NaN and infinite, though the page says
+  the blur must not be negative. A color reads back as the same object, nil reads nil, and a
+  string is kept: `shadow_negative_values`, `shadow_nonfinite_values`, `shadow_set_values`,
+  `shadow_color_set_to_nil`, `shadow_color_string_value`, `shadow_color_gray_and_extended`.
+- U6. `copy()` is a new object of the receiver's class with the same offset, blur and color
+  object; a subclass's own properties are not copied: `shadow_copy_of_shadow`,
+  `shadow_copy_of_subclass`.
+- U7. Offset, blur and color take part in equality. A new shadow equals one whose color is nil,
+  but not one set to black with alpha 1/3 in either color space. The hash follows offset and
+  blur and not the color: `shadow_equality_of_defaults`, `shadow_equality_single_property`,
+  `shadow_equality_of_look_alike_colors`. Nashi therefore compares the color that was set, which
+  a new shadow has none of.
+- U8. Both are true: `secure_coding_support`.
+- U9. Everything is nil or zero, and both view flags are true. `usesTextAttachmentView` is false
+  after `allowsTextAttachmentView` is set to false: `attachment_default_values`,
+  `attachment_nil_data_values`, `attachment_view_flag_and_padding`,
+  `attachment_subclass_initializers`.
+- U10. Data and type read back as given. `image` stays nil, also for PNG data with `public.png`.
+  There is a file wrapper only when both are present: `attachment_with_data_and_type`,
+  `attachment_with_data_only`, `attachment_with_type_only`, `attachment_with_unreadable_data`.
+- U11. `image` is the same instance, `bounds` zero, `contents` and `fileType` nil, and there is a
+  file wrapper: `attachment_with_image`.
+- U12. Setting `image` clears `contents` and `fileType`, and leaves a file wrapper only for a
+  non-nil image. Setting `contents` or `fileType`, also to the same value or nil, clears
+  `image`; setting `contents` keeps a `fileType`. Setting a file wrapper of a `note.txt` file
+  clears `image` and `contents` and gives the type `public.plain-text`:
+  `attachment_setting_image`, `attachment_setting_contents`, `attachment_setting_same_contents`,
+  `attachment_setting_file_type`, `attachment_setting_same_file_type`,
+  `attachment_contents_with_image_unread`, `attachment_setting_file_wrapper`.
+- U13. `bounds` is stored as given: `attachment_bounds_negative_values`,
+  `attachment_bounds_null_and_nan`.
+- U14. By identity: `attachment_equality_and_hashing`.
+- U15. 0xFFFC: `attachment_character_value`.
+- U16. An unregistered type, the empty string too, gives nil; the last registration wins:
+  `view_provider_unregistered_type`, `view_provider_registration`.
+- U17, U18. One U+FFFC with `.attachment` holding the same instance, plus the given attributes;
+  the `attachment` argument wins over `.attachment` in the dictionary:
+  `attachment_string_contents`, `attachment_string_mutable`, `attachment_string_with_attributes`,
+  `attachment_string_with_competing_attachment`, `attachment_string_with_empty_attributes`.
+- U19. The string, its copies and substrings hold the same instance and show later changes:
+  `string_holds_shadow_instance`, `string_holds_attachment_instance`,
+  `string_shows_later_shadow_changes`.
+- U20. Strings compare attribute values with their equality. Adjacent equal shadows make one
+  effective range that holds the first: `string_equality_with_equal_shadows`,
+  `string_equality_with_attachments`, `adjacent_equal_shadow_ranges`.
+- U21. It is kept: `attachment_attribute_over_ordinary_text`.
+- U22. The stored value keeps its type: a number casts to `Int` and `NSNumber` and not to the
+  struct, the struct only to the struct: `underline_style_stored_number`,
+  `underline_style_stored_struct`.
 - `suggestionHighlight` has a page (iOS 16.0, listed under Foundation), but the oracle's compiler
   reports that `NSAttributedString.Key` has no such member in a file importing Foundation, UIKit
   and CoreGraphics. It has no api-docs entry and is not to be declared.
@@ -202,12 +264,21 @@ protocols; neither is declared in Nashi (known gaps), so they are kept apart fro
 
 Archiving (`encode(with:)`, `init(coder:)`), `description`, the protocols' layout methods,
 macOS-only and later-than-oracle members, and everything an attribute does to measuring or
-drawing.
+drawing. Also the following, with what Nashi does and the input that would settle it.
+
+- `usesTextAttachmentView` of an attachment with an image, contents or a registered file type:
+  Nashi gives `allowsTextAttachmentView`. Read it in each of those states.
+- A new shadow against one given the color its own getter returned: Nashi says unequal, because
+  a color was set. Also a nil-color shadow as the receiver, and against a shadow with a color.
+- Shadows with NaN offset or blur compared with each other: Nashi says unequal.
+- The file wrapper handed out: Nashi gives the same object until a property is set. Read it
+  twice, and read its contents and preferred file name.
+- `fileWrapper = nil`: Nashi clears image, contents and type, as the page says of the setter.
 
 ## Declarations
 
-`Sources/UIKit/TextAttributes.swift` (`font` stays in `UIFont.swift`). Every body is
-`nashiUnimplemented`. `NSTextAttachment` declares `init()` as an override, because declaring the
-designated initializer would otherwise remove `NSObject`'s. `init(image:)` is a convenience
-initializer, so that subclasses inherit it. All keys are declared in UIKit, also those of
-Foundation.
+`Sources/UIKit/TextAttributes.swift` (`font` stays in `UIFont.swift`). Archiving, and setting a
+non-nil `fileWrapper`, are `nashiUnimplemented`. `NSTextAttachment` declares `init()` as an
+override, because declaring the designated initializer would otherwise remove `NSObject`'s.
+`init(image:)` is a convenience initializer, so that subclasses inherit it. All keys are
+declared in UIKit, also those of Foundation.

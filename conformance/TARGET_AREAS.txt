@@ -202,3 +202,4 @@ CoreText/FontRegistration
 UIKit/UIFontDescriptor
 CoreGraphics/LayersAndConsumers
 CoreText/FontMetrics
+UIKit/TextAttributes

@@ -177,6 +177,8 @@ public class NSFileSecurity: NSObject {
 @objc(NSFileWrapper)
 public class FileWrapper: NSObject {
     private init(unavailable: Void) { nashiUnimplemented("FileWrapper.init") }
+    // For NSTextAttachment.fileWrapper. No member of the wrapper is declared yet.
+    @_spi(Nashi) public init(nashiAttachment: Void) { super.init() }
 }
 
 @objc(NSValueTransformer)
