@@ -1,0 +1,38 @@
+{
+  "probe": "SwiftUI/SystemFont/toolbar_letter_button_painted_fill",
+  "records": [
+    {
+      "key": "at348",
+      "kind": "sample",
+      "value": [0.729412, 0.937255, 1.0, 1.0]
+    },
+    {
+      "key": "at352",
+      "kind": "sample",
+      "value": [0.729412, 0.937255, 1.0, 1.0]
+    },
+    {
+      "key": "at354",
+      "kind": "sample",
+      "value": [0.729412, 0.937255, 1.0, 1.0]
+    },
+    {
+      "key": "at374",
+      "kind": "sample",
+      "value": [0.729412, 0.937255, 1.0, 1.0]
+    },
+    {
+      "key": "at376",
+      "kind": "sample",
+      "value": [0.729412, 0.937255, 1.0, 1.0]
+    },
+    {
+      "key": "at380",
+      "kind": "sample",
+      "value": [0.729412, 0.937255, 1.0, 1.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "af3521d2fd39fec01583a1c96a1d00f5af8a46d45dea82ae41e0b9a62a644cf4"
+}

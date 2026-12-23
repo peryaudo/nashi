@@ -1,0 +1,28 @@
+{
+  "probe": "SwiftUI/SystemFont/search_prompt_inked_box",
+  "records": [
+    {
+      "key": "fieldCount",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "labelFound",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "inked",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "inkBounds",
+      "kind": "geometry",
+      "value": [75.666667, 815.666667, 203.0, 831.333333]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "3dfb5bad1ecd6b22b00f585f71d5f19a1bff1fabf43731757eef3dcf72e36ebe"
+}

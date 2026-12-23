@@ -1,0 +1,38 @@
+{
+  "probe": "SwiftUI/SystemFont/toolbar_letter_button_grouped_fill",
+  "records": [
+    {
+      "key": "at348",
+      "kind": "sample",
+      "value": [0.988235, 0.988235, 1.0, 1.0]
+    },
+    {
+      "key": "at352",
+      "kind": "sample",
+      "value": [0.988235, 0.988235, 1.0, 1.0]
+    },
+    {
+      "key": "at354",
+      "kind": "sample",
+      "value": [0.988235, 0.988235, 1.0, 1.0]
+    },
+    {
+      "key": "at374",
+      "kind": "sample",
+      "value": [0.988235, 0.988235, 1.0, 1.0]
+    },
+    {
+      "key": "at376",
+      "kind": "sample",
+      "value": [0.988235, 0.988235, 1.0, 1.0]
+    },
+    {
+      "key": "at380",
+      "kind": "sample",
+      "value": [0.988235, 0.988235, 1.0, 1.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "03a2792b66d21168780678746c482f7f0af8663cc1abf6fd5579f19faef36375"
+}
