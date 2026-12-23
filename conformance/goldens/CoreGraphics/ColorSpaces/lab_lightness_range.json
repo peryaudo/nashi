@@ -1,0 +1,88 @@
+{
+  "probe": "CoreGraphics/ColorSpaces/lab_lightness_range",
+  "records": [
+    {
+      "key": "l_m10.accepted",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "l_m10.components",
+      "kind": "value",
+      "value": [0.0, 0.0, 0.0, 1.0]
+    },
+    {
+      "key": "l_m10.srgb",
+      "kind": "color",
+      "value": [0.0, 0.0, 0.0, 1.0]
+    },
+    {
+      "key": "l_m10.extended",
+      "kind": "color",
+      "value": [0.0, 0.0, 0.0, 1.0]
+    },
+    {
+      "key": "l_0.accepted",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "l_0.components",
+      "kind": "value",
+      "value": [0.0, 0.0, 0.0, 1.0]
+    },
+    {
+      "key": "l_0.srgb",
+      "kind": "color",
+      "value": [0.0, 0.0, 0.0, 1.0]
+    },
+    {
+      "key": "l_0.extended",
+      "kind": "color",
+      "value": [0.0, 0.0, 0.0, 1.0]
+    },
+    {
+      "key": "l_100.accepted",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "l_100.components",
+      "kind": "value",
+      "value": [100.0, 0.0, 0.0, 1.0]
+    },
+    {
+      "key": "l_100.srgb",
+      "kind": "color",
+      "value": [1.0, 1.0, 1.0, 1.0]
+    },
+    {
+      "key": "l_100.extended",
+      "kind": "color",
+      "value": [1.0, 1.0, 1.0, 1.0]
+    },
+    {
+      "key": "l_150.accepted",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "l_150.components",
+      "kind": "value",
+      "value": [100.0, 0.0, 0.0, 1.0]
+    },
+    {
+      "key": "l_150.srgb",
+      "kind": "color",
+      "value": [1.0, 1.0, 1.0, 1.0]
+    },
+    {
+      "key": "l_150.extended",
+      "kind": "color",
+      "value": [1.0, 1.0, 1.0, 1.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "9f42de6c2a8cd2c9177efb79707d1dc4175fa5f9e105463e7a3e5f4dbdb998d2"
+}

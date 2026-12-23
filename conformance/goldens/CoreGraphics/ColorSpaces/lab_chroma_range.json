@@ -1,0 +1,288 @@
+{
+  "probe": "CoreGraphics/ColorSpaces/lab_chroma_range",
+  "records": [
+    {
+      "key": "a_m200.accepted",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "a_m200.components",
+      "kind": "value",
+      "value": [50.0, -128.0, 0.0, 1.0]
+    },
+    {
+      "key": "a_m200.srgb",
+      "kind": "color",
+      "value": [0.0, 0.608717, 0.453565, 1.0]
+    },
+    {
+      "key": "a_m200.extended",
+      "kind": "color",
+      "value": [-0.564731, 0.608717, 0.453565, 1.0]
+    },
+    {
+      "key": "a_m128.accepted",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "a_m128.components",
+      "kind": "value",
+      "value": [50.0, -128.0, 0.0, 1.0]
+    },
+    {
+      "key": "a_m128.srgb",
+      "kind": "color",
+      "value": [0.0, 0.608717, 0.453565, 1.0]
+    },
+    {
+      "key": "a_m128.extended",
+      "kind": "color",
+      "value": [-0.564731, 0.608717, 0.453565, 1.0]
+    },
+    {
+      "key": "a_m100.accepted",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "a_m100.components",
+      "kind": "value",
+      "value": [50.0, -100.0, 0.0, 1.0]
+    },
+    {
+      "key": "a_m100.srgb",
+      "kind": "color",
+      "value": [0.0, 0.592895, 0.455222, 1.0]
+    },
+    {
+      "key": "a_m100.extended",
+      "kind": "color",
+      "value": [-0.506054, 0.592895, 0.455222, 1.0]
+    },
+    {
+      "key": "a_100.accepted",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "a_100.components",
+      "kind": "value",
+      "value": [50.0, 100.0, 0.0, 1.0]
+    },
+    {
+      "key": "a_100.srgb",
+      "kind": "color",
+      "value": [0.998911, 0.0, 0.487738, 1.0]
+    },
+    {
+      "key": "a_100.extended",
+      "kind": "color",
+      "value": [0.998911, -0.292998, 0.487738, 1.0]
+    },
+    {
+      "key": "a_127.accepted",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "a_127.components",
+      "kind": "value",
+      "value": [50.0, 127.0, 0.0, 1.0]
+    },
+    {
+      "key": "a_127.srgb",
+      "kind": "color",
+      "value": [1.0, 0.0, 0.495555, 1.0]
+    },
+    {
+      "key": "a_127.extended",
+      "kind": "color",
+      "value": [1.124104, -0.444395, 0.495555, 1.0]
+    },
+    {
+      "key": "a_128.accepted",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "a_128.components",
+      "kind": "value",
+      "value": [50.0, 128.0, 0.0, 1.0]
+    },
+    {
+      "key": "a_128.srgb",
+      "kind": "color",
+      "value": [1.0, 0.0, 0.495862, 1.0]
+    },
+    {
+      "key": "a_128.extended",
+      "kind": "color",
+      "value": [1.128693, -0.449148, 0.495862, 1.0]
+    },
+    {
+      "key": "a_200.accepted",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "a_200.components",
+      "kind": "value",
+      "value": [50.0, 128.0, 0.0, 1.0]
+    },
+    {
+      "key": "a_200.srgb",
+      "kind": "color",
+      "value": [1.0, 0.0, 0.495862, 1.0]
+    },
+    {
+      "key": "a_200.extended",
+      "kind": "color",
+      "value": [1.128693, -0.449148, 0.495862, 1.0]
+    },
+    {
+      "key": "b_m200.accepted",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "b_m200.components",
+      "kind": "value",
+      "value": [50.0, 0.0, -128.0, 1.0]
+    },
+    {
+      "key": "b_m200.srgb",
+      "kind": "color",
+      "value": [0.0, 0.514362, 1.0, 1.0]
+    },
+    {
+      "key": "b_m200.extended",
+      "kind": "color",
+      "value": [-0.702909, 0.514362, 1.35528, 1.0]
+    },
+    {
+      "key": "b_m128.accepted",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "b_m128.components",
+      "kind": "value",
+      "value": [50.0, 0.0, -128.0, 1.0]
+    },
+    {
+      "key": "b_m128.srgb",
+      "kind": "color",
+      "value": [0.0, 0.514362, 1.0, 1.0]
+    },
+    {
+      "key": "b_m128.extended",
+      "kind": "color",
+      "value": [-0.702909, 0.514362, 1.35528, 1.0]
+    },
+    {
+      "key": "b_m100.accepted",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "b_m100.components",
+      "kind": "value",
+      "value": [50.0, 0.0, -100.0, 1.0]
+    },
+    {
+      "key": "b_m100.srgb",
+      "kind": "color",
+      "value": [0.0, 0.498478, 1.0, 1.0]
+    },
+    {
+      "key": "b_m100.extended",
+      "kind": "color",
+      "value": [-0.520005, 0.498478, 1.151254, 1.0]
+    },
+    {
+      "key": "b_100.accepted",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "b_100.components",
+      "kind": "value",
+      "value": [50.0, 0.0, 100.0, 1.0]
+    },
+    {
+      "key": "b_100.srgb",
+      "kind": "color",
+      "value": [0.549002, 0.459997, 0.0, 1.0]
+    },
+    {
+      "key": "b_100.extended",
+      "kind": "color",
+      "value": [0.549002, 0.459997, -0.219094, 1.0]
+    },
+    {
+      "key": "b_127.accepted",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "b_127.components",
+      "kind": "value",
+      "value": [50.0, 0.0, 127.0, 1.0]
+    },
+    {
+      "key": "b_127.srgb",
+      "kind": "color",
+      "value": [0.555659, 0.459424, 0.0, 1.0]
+    },
+    {
+      "key": "b_127.extended",
+      "kind": "color",
+      "value": [0.555659, 0.459424, -0.270319, 1.0]
+    },
+    {
+      "key": "b_128.accepted",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "b_128.components",
+      "kind": "value",
+      "value": [50.0, 0.0, 128.0, 1.0]
+    },
+    {
+      "key": "b_128.srgb",
+      "kind": "color",
+      "value": [0.555904, 0.459403, 0.0, 1.0]
+    },
+    {
+      "key": "b_128.extended",
+      "kind": "color",
+      "value": [0.555904, 0.459403, -0.272006, 1.0]
+    },
+    {
+      "key": "b_200.accepted",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "b_200.components",
+      "kind": "value",
+      "value": [50.0, 0.0, 128.0, 1.0]
+    },
+    {
+      "key": "b_200.srgb",
+      "kind": "color",
+      "value": [0.555904, 0.459403, 0.0, 1.0]
+    },
+    {
+      "key": "b_200.extended",
+      "kind": "color",
+      "value": [0.555904, 0.459403, -0.272006, 1.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "00da09a4467ff72f60e4f35796390b1d4c50f9a3a720f99eb49d09dec741fd30"
+}

@@ -1,0 +1,188 @@
+{
+  "probe": "CoreGraphics/ColorSpaces/lab_nonfinite_components",
+  "records": [
+    {
+      "key": "l_nan.accepted",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "l_nan.components",
+      "kind": "value",
+      "value": ["NaN", 0.0, 0.0, 1.0]
+    },
+    {
+      "key": "l_nan.srgb",
+      "kind": "value",
+      "value": ["NaN", "NaN", "NaN", 1.0]
+    },
+    {
+      "key": "l_nan.extended",
+      "kind": "value",
+      "value": ["NaN", "NaN", "NaN", 1.0]
+    },
+    {
+      "key": "l_positive.accepted",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "l_positive.components",
+      "kind": "value",
+      "value": [100.0, 0.0, 0.0, 1.0]
+    },
+    {
+      "key": "l_positive.srgb",
+      "kind": "color",
+      "value": [1.0, 1.0, 1.0, 1.0]
+    },
+    {
+      "key": "l_positive.extended",
+      "kind": "color",
+      "value": [1.0, 1.0, 1.0, 1.0]
+    },
+    {
+      "key": "l_negative.accepted",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "l_negative.components",
+      "kind": "value",
+      "value": [0.0, 0.0, 0.0, 1.0]
+    },
+    {
+      "key": "l_negative.srgb",
+      "kind": "color",
+      "value": [0.0, 0.0, 0.0, 1.0]
+    },
+    {
+      "key": "l_negative.extended",
+      "kind": "color",
+      "value": [0.0, 0.0, 0.0, 1.0]
+    },
+    {
+      "key": "a_nan.accepted",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "a_nan.components",
+      "kind": "value",
+      "value": [50.0, "NaN", 0.0, 1.0]
+    },
+    {
+      "key": "a_nan.srgb",
+      "kind": "value",
+      "value": ["NaN", "NaN", "NaN", 1.0]
+    },
+    {
+      "key": "a_nan.extended",
+      "kind": "value",
+      "value": ["NaN", "NaN", "NaN", 1.0]
+    },
+    {
+      "key": "a_positive.accepted",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "a_positive.components",
+      "kind": "value",
+      "value": [50.0, 128.0, 0.0, 1.0]
+    },
+    {
+      "key": "a_positive.srgb",
+      "kind": "color",
+      "value": [1.0, 0.0, 0.495862, 1.0]
+    },
+    {
+      "key": "a_positive.extended",
+      "kind": "color",
+      "value": [1.128693, -0.449148, 0.495862, 1.0]
+    },
+    {
+      "key": "a_negative.accepted",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "a_negative.components",
+      "kind": "value",
+      "value": [50.0, -128.0, 0.0, 1.0]
+    },
+    {
+      "key": "a_negative.srgb",
+      "kind": "color",
+      "value": [0.0, 0.608717, 0.453565, 1.0]
+    },
+    {
+      "key": "a_negative.extended",
+      "kind": "color",
+      "value": [-0.564731, 0.608717, 0.453565, 1.0]
+    },
+    {
+      "key": "b_nan.accepted",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "b_nan.components",
+      "kind": "value",
+      "value": [50.0, 0.0, "NaN", 1.0]
+    },
+    {
+      "key": "b_nan.srgb",
+      "kind": "value",
+      "value": ["NaN", "NaN", "NaN", 1.0]
+    },
+    {
+      "key": "b_nan.extended",
+      "kind": "value",
+      "value": ["NaN", "NaN", "NaN", 1.0]
+    },
+    {
+      "key": "b_positive.accepted",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "b_positive.components",
+      "kind": "value",
+      "value": [50.0, 0.0, 128.0, 1.0]
+    },
+    {
+      "key": "b_positive.srgb",
+      "kind": "color",
+      "value": [0.555904, 0.459403, 0.0, 1.0]
+    },
+    {
+      "key": "b_positive.extended",
+      "kind": "color",
+      "value": [0.555904, 0.459403, -0.272006, 1.0]
+    },
+    {
+      "key": "b_negative.accepted",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "b_negative.components",
+      "kind": "value",
+      "value": [50.0, 0.0, -128.0, 1.0]
+    },
+    {
+      "key": "b_negative.srgb",
+      "kind": "color",
+      "value": [0.0, 0.514362, 1.0, 1.0]
+    },
+    {
+      "key": "b_negative.extended",
+      "kind": "color",
+      "value": [-0.702909, 0.514362, 1.35528, 1.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "63e3f0ce84dfcb64bbbd9e1cb3c01e2f9a5a93f57a71e56e69afa47f2b0cdc09"
+}
