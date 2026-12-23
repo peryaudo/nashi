@@ -196,7 +196,8 @@ struct TextMeasurement {
             while end < paragraph.range.upperBound {
                 var visible = end + 1
                 while visible > start, Self.isSpace(characters[visible - 1]) { visible -= 1 }
-                if width(start..<visible) > limit {
+                let candidate = Line(range: start..<visible, terminator: nil, paragraphEnd: paragraph.paragraphEnd)
+                if width(candidate, trimmed: false) > limit {
                     if opportunity > start { end = opportunity } else { splitsWord = true }
                     if end == start { end += 1 }
                     break
@@ -299,7 +300,7 @@ struct TextMeasurement {
            wrappedHeight(to: limit.width, options: options).height > limit.height {
             return shrunk(to: limit, options: options, minimum: minimumScaleFactor)
         }
-        return (arranged(in: limit, options: options, trimmed: false), 1)
+        return (arranged(in: limit, options: options), 1)
     }
 
     /// The height of all the lines, whatever the limit, and whether one ends inside a word.
@@ -318,7 +319,7 @@ struct TextMeasurement {
     }
 
     /// The rectangle of the text at its own sizes.
-    private func arranged(in limit: CGSize, options: NSStringDrawingOptions, trimmed: Bool) -> CGRect {
+    private func arranged(in limit: CGSize, options: NSStringDrawingOptions) -> CGRect {
         let hard = hardLines
 
         guard options.contains(.usesLineFragmentOrigin) else {
@@ -327,7 +328,7 @@ struct TextMeasurement {
             if options.contains(.usesDeviceMetrics) { return ink(line.range) }
             let metrics = metrics(line)
             let gap = leading(metrics, options)
-            return CGRect(x: 0, y: -(metrics.descent + gap), width: min(width(line, trimmed: trimmed), limit.width),
+            return CGRect(x: 0, y: -(metrics.descent + gap), width: min(width(line, trimmed: false), limit.width),
                           height: metrics.ascent + metrics.descent + gap)
         }
 
@@ -341,11 +342,16 @@ struct TextMeasurement {
             height += heights[count]
             count += 1
         }
-        var widths = lines[..<count].map { width($0, trimmed: trimmed) }
-        if count < lines.count && options.contains(.truncatesLastVisibleLine) {
-            let (advance, metrics) = truncated(lines[count - 1], to: limit.width)
-            height += metrics.ascent + metrics.descent + leading(metrics, options) - heights[count - 1]
-            widths[count - 1] = advance
+        var widths = lines[..<count].map { width($0, trimmed: false) }
+        if count < lines.count {
+            if options.contains(.truncatesLastVisibleLine) {
+                let (advance, metrics) = truncated(lines[count - 1], to: limit.width)
+                height += metrics.ascent + metrics.descent + leading(metrics, options) - heights[count - 1]
+                widths[count - 1] = advance
+            } else if !options.contains(.usesDeviceMetrics) {
+                // The line before the dropped ones leaves its trailing white space out.
+                widths[count - 1] = width(lines[count - 1], trimmed: true)
+            }
         }
         if options.contains(.usesDeviceMetrics) && lines.count == 1 {
             var rect = ink(lines[0].range)
@@ -387,13 +393,11 @@ struct TextMeasurement {
             steps += 1
         }
         let text = scaled(by: low)
-        // Where even the minimum does not fit, typographic widths leave trailing white space out.
-        var rect = text.arranged(in: limit, options: options,
-                                 trimmed: !fits(text) && !options.contains(.usesDeviceMetrics))
+        var rect = text.arranged(in: limit, options: options)
         // The height stays that of the text before shrinking.
         rect.size.height = options.contains(.usesLineFragmentOrigin)
             ? wrappedHeight(to: limit.width, options: options).height
-            : arranged(in: limit, options: options, trimmed: false).height
+            : arranged(in: limit, options: options).height
         return (rect, low)
     }
 }

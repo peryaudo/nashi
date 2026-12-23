@@ -172,6 +172,8 @@ Probes are of `conformance/probes/UIKit/StringMeasurement/`; BIZ is BIZ UDGothic
 - U7. Fragment mode breaks at line break opportunities, and inside a word that is wider than the limit; trailing white
   space does not count in the fit. The width is the widest line with its trailing space, cut to the limit; the origin is
   (0, 0) (`wrap_word_widths`, `wrap_runs_of_spaces`, `wrap_long_word`, `wrap_punctuation`, `wrap_proportional`).
+  When a height limit drops later lines, the last kept line leaves its trailing space out of the width
+  (`dropped_lines_trailing_space_square`, `dropped_lines_trailing_space_proportional`).
 - U8. A width of 0, a negative width, `.greatestFiniteMagnitude` and `.infinity` set no limit, and so does a height of
   0. A negative height keeps one line (`limit_zero_width`, `limit_negative`, `limit_greatest_finite`,
   `limit_infinite`, `limit_zero_height`, `height_not_positive_several_lines`).
@@ -210,8 +212,7 @@ Probes are of `conformance/probes/UIKit/StringMeasurement/`; BIZ is BIZ UDGothic
 - The default font has no leading (`empty_default_font_leading`).
 - An empty line after the last line end takes that line end's font (`trailing_line_other_font`).
 - A wrapped line keeps the kerning of its last glyph with the next character of its hard line, in the same font
-  (`wrap_between_kerned_pairs`). Whether the fit at a break counts it is not told by that record; the target's fit
-  does not.
+  (`wrap_between_kerned_pairs`), and the fit at a break counts it (`wrap_fit_at_kerned_pair`).
 
 ## Shrinking
 
@@ -228,7 +229,7 @@ is inferred: it is a rule that gives every record of `context_shrink_square_word
   the minimum has fitted, halving goes on to seven steps. `actualScaleFactor` is the lower end, not rounded.
 - The rectangle is that of the text at those sizes, with the same options: whole lines within the height, truncation,
   leading, device metrics and the plain origin apply to it.
-- If it does not fit even so, typographic widths leave trailing white space out; device metrics do not.
+- Lines the height drops at that factor leave trailing white space out as in U7; device metrics do not.
 - The height is that of the text before shrinking: of all its lines in fragment mode, whatever the limit.
 
 ## Ended the process
@@ -247,8 +248,6 @@ Also not probed, with what was chosen:
 - Shrinking an empty string: it is not shrunk.
 - Device metrics of one line wider than the width limit in fragment mode: "a" in Liberation at width 5.
 
-Asked after a later review, awaiting the oracle; until it answers, the target keeps the choice named:
-
-- Whether the fit at a break counts the kerning with the next character (`wrap_fit_at_kerned_pair`): it does not.
-- The width of a line kept by a height limit that drops later lines, without shrinking or truncation
-  (`dropped_lines_trailing_space_square`, `dropped_lines_trailing_space_proportional`): the trailing space counts.
+- When a height limit drops lines: whether kept lines before the last one keep their trailing space in the width (they
+  do in the target), and the same with device metrics (the last keeps it too): "a    b c" in BIZ at width 40 and
+  height 40, where the first of two kept lines is the widest.
