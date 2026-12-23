@@ -103,4 +103,13 @@ func probe_CoreText_StringAttributes_underline_with_baseline_offset(_ r: Recorde
         draw(text("I", font(regular, 128), [key(kCTUnderlineStyleAttributeName): 1, key(kCTBaselineOffsetAttributeName): value]), context)
         column(name, context, 23)
     }
+    for (name, face) in [("regular", regular), ("bold", bold), ("gothic", gothic)] {
+        for size in [64, 128] {
+            for offset in [0, 1, 5, 10, 20, 40, -10] {
+                let context = canvas()
+                draw(text("I", font(face, CGFloat(size)), [key(kCTUnderlineStyleAttributeName): 1, key(kCTBaselineOffsetAttributeName): Double(offset)]), context)
+                column(name + String(size) + ".offset" + String(offset), context, size == 64 ? 22 : 23)
+            }
+        }
+    }
 }

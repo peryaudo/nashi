@@ -114,4 +114,18 @@ func probe_CoreText_StringAttributes_underline_under_scaling(_ r: Recorder) {
     CTLineDraw(line(text("I", font(regular, 64), attributes)), byContext)
     column("context.column", byContext, 32)
     row("context.row", byContext, lowest(byContext, 32))
+    let matrices: [(String, CGFloat)] = [("translated", 1), ("matrix15", 1.5), ("matrix3", 3)]
+    for (name, scale) in matrices {
+        let context = canvas()
+        context.textMatrix = CGAffineTransform(a: scale, b: 0, c: 0, d: scale, tx: 20, ty: 80)
+        CTLineDraw(line(text("I", font(regular, 64), attributes)), context)
+        column(name + ".column", context, 23)
+        row(name + ".row", context, lowest(context, 23))
+    }
+    let doubled = canvas()
+    doubled.scaleBy(x: 2, y: 2)
+    doubled.textPosition = CGPoint(x: 10, y: 40)
+    CTLineDraw(line(text("I", font(regular, 64), attributes)), doubled)
+    column("context2.column", doubled, 23)
+    row("context2.row", doubled, lowest(doubled, 23))
 }

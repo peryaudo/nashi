@@ -73,11 +73,18 @@ func probe_CoreText_StringAttributes_tracking_grapheme_clusters(_ r: Recorder) {
         r.record(name + ".offsets", (0...count).map { Double(CTLineGetOffsetForStringIndex(made, $0, nil)) }, as: .geometry)
     }
     let face = font(regular, 40)
-    let samples = [("macron", "T\u{0304}a"), ("acute", "e\u{0301}x"), ("surrogates", "a\u{1D400}b"), ("returns", "a\r\nb")]
+    let samples = [("macron", "T\u{0304}a"), ("acute", "e\u{0301}x"), ("returns", "a\r\nb")]
     for (name, each) in samples {
         measure(name + ".plain", line(text(each, face)))
         let made = line(text(each, face, [key(kCTTrackingAttributeName): 10.0]))
         measure(name + ".tracked", made)
         offsets(name, made, each.utf16.count)
     }
+    // U+20B9F is a surrogate pair that BIZ UDGothic covers.
+    let japanese = font(gothic, 40)
+    let pair = "a\u{20B9F}b"
+    measure("surrogates.plain", line(text(pair, japanese)))
+    let spaced = line(text(pair, japanese, [key(kCTTrackingAttributeName): 10.0]))
+    measure("surrogates.tracked", spaced)
+    offsets("surrogates", spaced, pair.utf16.count)
 }

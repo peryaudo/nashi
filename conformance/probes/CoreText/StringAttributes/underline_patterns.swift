@@ -119,4 +119,26 @@ func probe_CoreText_StringAttributes_underline_patterns(_ r: Recorder) {
         row(name + ".row", context, at)
         column(name + ".column", context, 23)
     }
+    // The solid underline of the same size and style gives the rows that the pattern is read at.
+    func whole(_ name: String, _ size: CGFloat, _ count: Int, _ style: CTUnderlineStyle, _ pattern: CTUnderlineStyleModifiers) {
+        let string = String(repeating: "I", count: count)
+        let reference = canvas()
+        draw(text(string, font(regular, size), [key(kCTUnderlineStyleAttributeName): Int(style.rawValue)]), reference)
+        let stretches = runs(80) { painted(reference, 21, $0) }
+        let context = canvas()
+        draw(text(string, font(regular, size), [key(kCTUnderlineStyleAttributeName): Int(style.rawValue | pattern.rawValue)]), context)
+        r.record(name + ".solid", stretches)
+        for (index, stretch) in stretches.enumerated() {
+            row(name + ".row" + String(index), context, (stretch[0] + stretch[1]) / 2)
+        }
+    }
+    for (name, pattern) in patterns {
+        for size in [40, 100] {
+            for count in [3, 6] {
+                whole(name + ".single" + String(size) + "x" + String(count), CGFloat(size), count, .single, pattern)
+            }
+        }
+        whole(name + ".thick", 100, 6, .thick, pattern)
+        whole(name + ".double", 100, 6, .double, pattern)
+    }
 }

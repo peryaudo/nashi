@@ -107,4 +107,14 @@ func probe_CoreText_StringAttributes_underline_thick_and_double(_ r: Recorder) {
             column(name + "." + style, context, Int(20 + size / 32))
         }
     }
+    let each: [(String, Int32)] = [("single", CTUnderlineStyle.single.rawValue), ("thick", CTUnderlineStyle.thick.rawValue), ("double", CTUnderlineStyle.double.rawValue)]
+    for (name, face) in [("regular", regular), ("bold", bold), ("gothic", gothic)] {
+        for (size, x) in [(24, 21), (40, 21), (96, 23), (200, 26)] {
+            for (style, raw) in each {
+                let context = canvas()
+                draw(text("I", font(face, CGFloat(size)), [key(kCTUnderlineStyleAttributeName): Int(raw)]), context)
+                column(name + String(size) + "." + style, context, x)
+            }
+        }
+    }
 }

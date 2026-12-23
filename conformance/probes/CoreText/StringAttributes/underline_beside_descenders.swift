@@ -111,4 +111,21 @@ func probe_CoreText_StringAttributes_underline_beside_descenders(_ r: Recorder) 
     draw(made, context)
     row("row", context, lowest(context, 22))
     column("column", context, 22)
+    let styles: [(String, CTUnderlineStyle)] = [("single", .single), ("thick", .thick), ("double", .double)]
+    for (style, value) in styles {
+        let attributes: A = [key(kCTUnderlineStyleAttributeName): Int(value.rawValue)]
+        let reference = canvas()
+        draw(text("I", font(regular, 128), attributes), reference)
+        let stretches = runs(80) { painted(reference, 23, $0) }
+        r.record(style + ".solid", stretches)
+        // Two heights of each stroke: its first and its last painted row.
+        let heights = stretches.flatMap { $0[0] == $0[1] ? [$0[0]] : $0 }
+        for words in ["gyp", "jq", "aga"] {
+            let drawn = canvas()
+            draw(text(words, font(regular, 128), attributes), drawn)
+            for (index, height) in heights.enumerated() {
+                row(words + "." + style + ".row" + String(index), drawn, height)
+            }
+        }
+    }
 }

@@ -107,4 +107,9 @@ func probe_CoreText_StringAttributes_underline_none_and_unknown(_ r: Recorder) {
             column(name + "." + style, context, Int(20 + size / 32))
         }
     }
+    for raw in [3, 4, 5, 10, 0x21] {
+        let context = canvas()
+        draw(text("I", font(regular, 128), [key(kCTUnderlineStyleAttributeName): raw]), context)
+        column("raw" + String(raw), context, 24)
+    }
 }
