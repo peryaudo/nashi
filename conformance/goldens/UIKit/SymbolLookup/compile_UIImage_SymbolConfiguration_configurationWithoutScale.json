@@ -1,0 +1,13 @@
+{
+  "probe": "UIKit/SymbolLookup/compile_UIImage_SymbolConfiguration_configurationWithoutScale",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "bb7338fd1fd4425287285bf0d87d5d9bb3b383e2031e612f21cea9db9a789325"
+}

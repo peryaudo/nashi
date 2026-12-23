@@ -1,0 +1,42 @@
+{
+  "probe": "UIKit/SymbolLookup/font_test_face",
+  "records": [
+    {
+      "key": "equalsPointSize",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "equalsRegular",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "trash",
+      "kind": "value",
+      "value": [
+        [25.333333, 28.666667, 1.666667, 0.0, -0.666667, 0.0, 5.0],
+        [25.333333, 28.666667, 1.666667, 0.0, -0.666667, 0.0, 5.0]
+      ]
+    },
+    {
+      "key": "circle",
+      "kind": "value",
+      "value": [
+        [27.0, 26.333333, -0.666667, 0.0, -0.666667, 0.0, 5.0],
+        [27.0, 26.333333, -0.666667, 0.0, -0.666667, 0.0, 5.0]
+      ]
+    },
+    {
+      "key": "chevron.right",
+      "kind": "value",
+      "value": [
+        [16.666667, 23.0, -2.333333, 0.0, -2.333333, 0.0, 3.333333],
+        [16.666667, 23.0, -2.333333, 0.0, -2.333333, 0.0, 3.333333]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "cdd6abedf61daf6cb58e7d20e19d44ef8d5b6edca0cb0d4b5bd6074c2e4c291e"
+}

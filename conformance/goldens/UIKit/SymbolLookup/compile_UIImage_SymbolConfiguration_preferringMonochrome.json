@@ -1,0 +1,13 @@
+{
+  "probe": "UIKit/SymbolLookup/compile_UIImage_SymbolConfiguration_preferringMonochrome",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2323c1d26b76fe23d55a55fd8953ef1bca001df913d498dc7f582ed08de07f3f"
+}

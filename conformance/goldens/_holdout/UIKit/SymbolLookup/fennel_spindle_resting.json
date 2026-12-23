@@ -1,0 +1,13 @@
+{
+  "probe": "UIKit/SymbolLookup/fennel_spindle_resting",
+  "records": [
+    {
+      "key": "values",
+      "kind": "value",
+      "value": [false, false, false, true, true]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2596a7d4e34a362cccd863939f2022d893bb099c199713c7b0174ed876f28ebb"
+}

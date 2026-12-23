@@ -1,0 +1,40 @@
+{
+  "probe": "UIKit/SymbolLookup/apply_over_configured",
+  "records": [
+    {
+      "key": "combined",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "image",
+      "kind": "value",
+      "value": {
+        "baseline": [4.0],
+        "insets": [-1.333333, 0.0, -4.333333, 0.0],
+        "scale": 3.0,
+        "size": [30.666667, 35.0],
+        "symbol": true
+      }
+    },
+    {
+      "key": "resized",
+      "kind": "value",
+      "value": {
+        "baseline": [1.333333],
+        "insets": [-0.666667, 0.0, -1.666667, 0.0],
+        "scale": 3.0,
+        "size": [11.0, 12.0],
+        "symbol": true
+      }
+    },
+    {
+      "key": "resizedConfiguration",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "804a171ea594ac3adc53e0ccfc03e3df845f2608ed0153d13d53ae1204b421cc"
+}

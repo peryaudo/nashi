@@ -1,0 +1,13 @@
+{
+  "probe": "UIKit/SymbolLookup/compile_UIImage_SymbolWeight_thin",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "59dbb9cb755f0418603f661d6f1f0d610dd3636f2450ad8989ace5eb56f029bc"
+}

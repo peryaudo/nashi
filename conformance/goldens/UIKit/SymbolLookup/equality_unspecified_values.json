@@ -1,0 +1,43 @@
+{
+  "probe": "UIKit/SymbolLookup/equality_unspecified_values",
+  "records": [
+    {
+      "key": "triple",
+      "kind": "value",
+      "value": [true, true, true, false]
+    },
+    {
+      "key": "pair",
+      "kind": "value",
+      "value": [true, true, true, false]
+    },
+    {
+      "key": "regular",
+      "kind": "value",
+      "value": [false, false, false, false]
+    },
+    {
+      "key": "regularAgainstNone",
+      "kind": "value",
+      "value": [false, false, false, false]
+    },
+    {
+      "key": "scaleDefault",
+      "kind": "value",
+      "value": [false, false, false, false]
+    },
+    {
+      "key": "scaleMedium",
+      "kind": "value",
+      "value": [false, false, false, false]
+    },
+    {
+      "key": "unspecifiedScale",
+      "kind": "value",
+      "value": [true, true, true, false]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8f2ad0012c3d3359b3340f663b7c9f44cab957f326a001c51709ac4b45603e14"
+}

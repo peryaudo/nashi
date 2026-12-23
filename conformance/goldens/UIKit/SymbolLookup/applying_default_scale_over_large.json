@@ -1,0 +1,49 @@
+{
+  "probe": "UIKit/SymbolLookup/applying_default_scale_over_large",
+  "records": [
+    {
+      "key": "equalsFirst",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "equalsSecond",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "identicalFirst",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "identicalSecond",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "large",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "defaultScale",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "image",
+      "kind": "value",
+      "value": {
+        "baseline": [3.666667],
+        "insets": [0.666667, 0.0, -0.333333, 0.0],
+        "scale": 3.0,
+        "size": [19.0, 20.666667],
+        "symbol": true
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7c98651437588f16e21a8050c6e456cd124283405bf248a1c8b06e83d86b030e"
+}

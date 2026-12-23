@@ -1,0 +1,13 @@
+{
+  "probe": "UIKit/SymbolLookup/compile_conformances_UIImage_SymbolConfiguration",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ac156fb5ff19744be6699bf7c33f8653e99d00394b4eb4c5a25f24398defac60"
+}

@@ -1,0 +1,128 @@
+{
+  "probe": "UIKit/SymbolLookup/moss_orchard_walking",
+  "records": [
+    {
+      "key": "doc.text.fill",
+      "kind": "value",
+      "value": [14.333333, 15.666667, 0.0, 0.0, 0.333333, 0.0, 3.333333]
+    },
+    {
+      "key": "video.slash",
+      "kind": "value",
+      "value": [19.0, 17.666667, 1.0, 0.0, 1.333333, 0.0, 4.333333]
+    },
+    {
+      "key": "person.fill.checkmark",
+      "kind": "value",
+      "value": [19.0, 13.666667, -0.666667, 0.0, -1.0, 0.0, 2.0]
+    },
+    {
+      "key": "poweroutlet.type.b.fill",
+      "kind": "value",
+      "value": [15.666667, 14.0, -0.666667, 0.0, -0.666667, 0.0, 2.333333]
+    },
+    {
+      "key": "keyboard",
+      "kind": "value",
+      "value": [19.333333, 12.333333, -1.333333, 0.0, -1.666667, 0.0, 1.333333]
+    },
+    {
+      "key": "keyboard.fill",
+      "kind": "value",
+      "value": [19.333333, 12.333333, -1.333333, 0.0, -1.666667, 0.0, 1.333333]
+    },
+    {
+      "key": "poweroutlet.type.b",
+      "kind": "value",
+      "value": [15.666667, 14.0, -0.666667, 0.0, -0.666667, 0.0, 2.333333]
+    },
+    {
+      "key": "qrcode.viewfinder",
+      "kind": "value",
+      "value": [16.0, 14.666667, -0.333333, 0.0, -0.333333, 0.0, 2.666667]
+    },
+    {
+      "key": "character.book.closed",
+      "kind": "value",
+      "value": [14.333333, 15.666667, 0.0, 0.0, 0.333333, 0.0, 3.333333]
+    },
+    {
+      "key": "globe",
+      "kind": "value",
+      "value": [15.0, 15.0, -0.333333, 0.0, 0.0, 0.0, 3.0]
+    },
+    {
+      "key": "list.dash.header.rectangle",
+      "kind": "value",
+      "value": [18.333333, 14.0, -0.666667, 0.0, -0.666667, 0.0, 2.333333]
+    },
+    {
+      "key": "c.circle",
+      "kind": "value",
+      "value": [15.0, 15.0, -0.333333, 0.0, 0.0, 0.0, 3.0]
+    },
+    {
+      "key": "doc.viewfinder",
+      "kind": "value",
+      "value": [16.0, 14.666667, -0.333333, 0.0, -0.333333, 0.0, 2.666667]
+    },
+    {
+      "key": "doc.badge.plus",
+      "kind": "value",
+      "value": [16.0, 18.0, 0.333333, 2.0, 2.333333, 0.0, 5.333333]
+    },
+    {
+      "key": "faxmachine",
+      "kind": "value",
+      "value": [18.0, 16.0, 0.333333, 0.0, 0.333333, 0.0, 3.333333]
+    },
+    {
+      "key": "3.circle",
+      "kind": "value",
+      "value": [15.0, 15.0, -0.333333, 0.0, 0.0, 0.0, 3.0]
+    },
+    {
+      "key": "shield.slash",
+      "kind": "value",
+      "value": [14.666667, 16.666667, 0.666667, 0.666667, 0.666667, 0.0, 3.666667]
+    },
+    {
+      "key": "info.circle",
+      "kind": "value",
+      "value": [15.0, 15.0, -0.333333, 0.0, 0.0, 0.0, 3.0]
+    },
+    {
+      "key": "flag",
+      "kind": "value",
+      "value": [14.666667, 14.666667, -0.333333, 0.0, -0.333333, 0.0, 2.666667]
+    },
+    {
+      "key": "stop.circle",
+      "kind": "value",
+      "value": [15.0, 15.0, -0.333333, 0.0, 0.0, 0.0, 3.0]
+    },
+    {
+      "key": "arrow.up.arrow.down.circle",
+      "kind": "value",
+      "value": [15.0, 15.0, -0.333333, 0.0, 0.0, 0.0, 3.0]
+    },
+    {
+      "key": "arrow.clockwise",
+      "kind": "value",
+      "value": [13.333333, 15.666667, 1.0, 0.0, -0.666667, 0.0, 2.333333]
+    },
+    {
+      "key": "eye",
+      "kind": "value",
+      "value": [20.333333, 13.0, -1.333333, 0.0, -1.0, 0.0, 2.0]
+    },
+    {
+      "key": "cloud.sun",
+      "kind": "value",
+      "value": [19.333333, 15.333333, 0.0, 0.0, 0.0, 0.666667, 3.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "16f16b14cf4bd7aef32faa66fc78ff33be144edf7e61042455273162f28381b3"
+}

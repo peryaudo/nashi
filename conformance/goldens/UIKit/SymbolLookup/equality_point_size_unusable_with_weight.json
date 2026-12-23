@@ -1,0 +1,35 @@
+{
+  "probe": "UIKit/SymbolLookup/equality_point_size_unusable_with_weight",
+  "records": [
+    {
+      "key": "zero",
+      "kind": "value",
+      "value": [
+        [false, false],
+        [true, true],
+        [false, false]
+      ]
+    },
+    {
+      "key": "negative",
+      "kind": "value",
+      "value": [
+        [false, false],
+        [true, true],
+        [false, false]
+      ]
+    },
+    {
+      "key": "nan",
+      "kind": "value",
+      "value": [
+        [false, false],
+        [true, true],
+        [false, false]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "3a0a42f2ec506a092b37bbb54a7155795968d992211dfcdcbbaceb0b77e95bd6"
+}

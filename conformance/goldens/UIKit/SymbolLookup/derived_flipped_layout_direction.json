@@ -1,0 +1,39 @@
+{
+  "probe": "UIKit/SymbolLookup/derived_flipped_layout_direction",
+  "records": [
+    {
+      "key": "image",
+      "kind": "value",
+      "value": {
+        "baseline": [8.666667],
+        "insets": [2.333333, 0.0, -1.0, 0.0],
+        "scale": 3.0,
+        "size": [44.0, 49.0],
+        "symbol": true
+      }
+    },
+    {
+      "key": "configuration",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "mode",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "flips",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "equal",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "09cfdc563f030aa90ad6a7794d5bac947ec3b2cda239fb40d6135d6988a2efd1"
+}

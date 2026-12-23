@@ -1,0 +1,18 @@
+{
+  "probe": "UIKit/SymbolLookup/apply_same_again",
+  "records": [
+    {
+      "key": "same",
+      "kind": "value",
+      "value": [true, true]
+    },
+    {
+      "key": "unspecified",
+      "kind": "value",
+      "value": [true, true]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "fe390a918213f0379c5f90787e7138e41620d0447f44b9b949f12dbeeb5d219c"
+}

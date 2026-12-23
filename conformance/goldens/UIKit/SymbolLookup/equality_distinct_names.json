@@ -1,0 +1,52 @@
+{
+  "probe": "UIKit/SymbolLookup/equality_distinct_names",
+  "records": [
+    {
+      "key": "gear",
+      "kind": "value",
+      "value": {
+        "configuredEqual": false,
+        "equal": false,
+        "hashEqual": false,
+        "identical": false,
+        "present": [true, true]
+      }
+    },
+    {
+      "key": "trash",
+      "kind": "value",
+      "value": {
+        "configuredEqual": false,
+        "equal": false,
+        "hashEqual": false,
+        "identical": false,
+        "present": [true, true]
+      }
+    },
+    {
+      "key": "chevron.right",
+      "kind": "value",
+      "value": {
+        "configuredEqual": false,
+        "equal": false,
+        "hashEqual": false,
+        "identical": false,
+        "present": [true, true]
+      }
+    },
+    {
+      "key": "doc.on.doc",
+      "kind": "value",
+      "value": {
+        "configuredEqual": false,
+        "equal": false,
+        "hashEqual": true,
+        "identical": false,
+        "present": [true, true]
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "5cb1567bd3a0484d05793f84b59b0af03c4f65588453f02bc9bc0a7b382c2e1f"
+}

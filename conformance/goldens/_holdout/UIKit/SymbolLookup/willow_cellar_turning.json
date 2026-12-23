@@ -1,0 +1,136 @@
+{
+  "probe": "UIKit/SymbolLookup/willow_cellar_turning",
+  "records": [
+    {
+      "key": "pin.slash",
+      "kind": "value",
+      "value": [
+        [95.666667, 111.0],
+        [95.666667, 119.333333]
+      ]
+    },
+    {
+      "key": "bird",
+      "kind": "value",
+      "value": [
+        [119.333333, 128.666667],
+        [119.333333, 119.333333]
+      ]
+    },
+    {
+      "key": "newspaper",
+      "kind": "value",
+      "value": [
+        [115.0, 100.0],
+        [115.0, 119.333333]
+      ]
+    },
+    {
+      "key": "dot.radiowaves.right",
+      "kind": "value",
+      "value": [
+        [84.0, 98.0],
+        [84.0, 119.333333]
+      ]
+    },
+    {
+      "key": "checkmark.seal",
+      "kind": "value",
+      "value": [
+        [103.333333, 106.666667],
+        [103.333333, 119.333333]
+      ]
+    },
+    {
+      "key": "2.circle",
+      "kind": "value",
+      "value": [
+        [97.0, 97.0],
+        [97.0, 119.333333]
+      ]
+    },
+    {
+      "key": "arrow.turn.down.right",
+      "kind": "value",
+      "value": [
+        [93.333333, 78.666667],
+        [93.333333, 119.333333]
+      ]
+    },
+    {
+      "key": "bolt.fill",
+      "kind": "value",
+      "value": [
+        [82.0, 112.0],
+        [82.0, 119.333333]
+      ]
+    },
+    {
+      "key": "folder.fill",
+      "kind": "value",
+      "value": [
+        [110.0, 90.0],
+        [110.0, 119.333333]
+      ]
+    },
+    {
+      "key": "filemenu.and.selection",
+      "kind": "value",
+      "value": [
+        [111.666667, 89.333333],
+        [111.666667, 119.333333]
+      ]
+    },
+    {
+      "key": "battery.100percent",
+      "kind": "value",
+      "value": [
+        [141.333333, 74.0],
+        [141.333333, 119.333333]
+      ]
+    },
+    {
+      "key": "cube",
+      "kind": "value",
+      "value": [
+        [102.666667, 107.666667],
+        [102.666667, 119.333333]
+      ]
+    },
+    {
+      "key": "square.stack",
+      "kind": "value",
+      "value": [
+        [91.666667, 118.0],
+        [91.666667, 119.333333]
+      ]
+    },
+    {
+      "key": "hand.raised.fill",
+      "kind": "value",
+      "value": [
+        [98.0, 104.666667],
+        [98.0, 119.333333]
+      ]
+    },
+    {
+      "key": "point.3.filled.connected.trianglepath.dotted",
+      "kind": "value",
+      "value": [
+        [111.0, 89.666667],
+        [111.0, 119.333333]
+      ]
+    },
+    {
+      "key": "leaf",
+      "kind": "value",
+      "value": [
+        [100.333333, 92.0],
+        [100.333333, 119.333333]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "42889a07bacb68ef22a770958e4081ccee9078d7746c123fed6363d67cd9f610"
+}

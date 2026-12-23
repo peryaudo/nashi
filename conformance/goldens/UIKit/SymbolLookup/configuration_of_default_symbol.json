@@ -1,0 +1,68 @@
+{
+  "probe": "UIKit/SymbolLookup/configuration_of_default_symbol",
+  "records": [
+    {
+      "key": "present",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "equalsUnspecified",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "isEqualUnspecified",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "isEqualNil",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "traitsNil",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "localeNil",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "equalsScaleMedium",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "equalsScaleDefault",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "equalsBody",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "configurationPresent",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "configurationIsSymbol",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "configurationEqualsSymbol",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2d750be848f9675252a0ddc36a7c01e18daae887373dd0a2f10b3ebc2fba27a4"
+}

@@ -1,0 +1,63 @@
+{
+  "probe": "UIKit/SymbolLookup/without_weight_from_text_style",
+  "records": [
+    {
+      "key": "source",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "unspecified",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "scaleSmall",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "scaleLarge",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "style",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "point",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "weight",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "pointScale",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "pointWeight",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "identical",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "image",
+      "kind": "value",
+      "value": [24.333333, 28.0, -1.666667, 0.0, -3.666667, 0.0, 3.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "61cefde43af02d34825bb7f792a278dc71dd642263929c241c468c16b08757e0"
+}

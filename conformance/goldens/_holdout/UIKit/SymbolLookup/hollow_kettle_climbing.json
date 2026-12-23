@@ -1,0 +1,13 @@
+{
+  "probe": "UIKit/SymbolLookup/hollow_kettle_climbing",
+  "records": [
+    {
+      "key": "values",
+      "kind": "value",
+      "value": [true, false, false, false, true, true]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2f31f5902f803f80a0ede478d51104925900d6ce0d34b6261dbaff3b7b7a55e1"
+}

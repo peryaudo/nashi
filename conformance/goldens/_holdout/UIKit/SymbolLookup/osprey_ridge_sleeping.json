@@ -1,0 +1,136 @@
+{
+  "probe": "UIKit/SymbolLookup/osprey_ridge_sleeping",
+  "records": [
+    {
+      "key": "lock",
+      "kind": "value",
+      "value": [
+        [20.666667, 25.0],
+        [20.666667, 20.333333]
+      ]
+    },
+    {
+      "key": "lock.shield",
+      "kind": "value",
+      "value": [
+        [23.0, 25.666667],
+        [23.0, 20.333333]
+      ]
+    },
+    {
+      "key": "key.icloud",
+      "kind": "value",
+      "value": [
+        [30.666667, 22.333333],
+        [30.666667, 20.333333]
+      ]
+    },
+    {
+      "key": "person.crop.circle.badge.xmark.fill",
+      "kind": "value",
+      "value": [
+        [29.0, 27.333333],
+        [25.666667, 20.333333]
+      ]
+    },
+    {
+      "key": "hand.draw.fill",
+      "kind": "value",
+      "value": [
+        [27.333333, 27.333333],
+        [26.666667, 20.333333]
+      ]
+    },
+    {
+      "key": "arrowshape.turn.up.left",
+      "kind": "value",
+      "value": [
+        [27.0, 23.666667],
+        [27.0, 20.333333]
+      ]
+    },
+    {
+      "key": "arrow.up.and.line.horizontal.and.arrow.down",
+      "kind": "value",
+      "value": [
+        [25.0, 29.0],
+        [25.0, 20.333333]
+      ]
+    },
+    {
+      "key": "cylinder.split.1x2",
+      "kind": "value",
+      "value": [
+        [23.666667, 26.333333],
+        [23.666667, 20.333333]
+      ]
+    },
+    {
+      "key": "ellipsis.bubble",
+      "kind": "value",
+      "value": [
+        [29.0, 26.0],
+        [29.0, 20.333333]
+      ]
+    },
+    {
+      "key": "text.pad.header",
+      "kind": "value",
+      "value": [
+        [26.666667, 23.666667],
+        [26.666667, 20.333333]
+      ]
+    },
+    {
+      "key": "crop",
+      "kind": "value",
+      "value": [
+        [28.666667, 27.333333],
+        [28.666667, 20.333333]
+      ]
+    },
+    {
+      "key": "exclamationmark.circle.fill",
+      "kind": "value",
+      "value": [
+        [25.666667, 25.666667],
+        [25.666667, 20.333333]
+      ]
+    },
+    {
+      "key": "square.grid.3x3.fill",
+      "kind": "value",
+      "value": [
+        [26.333333, 24.666667],
+        [26.333333, 20.333333]
+      ]
+    },
+    {
+      "key": "exclamationmark.shield.fill",
+      "kind": "value",
+      "value": [
+        [22.666667, 25.333333],
+        [22.666667, 20.333333]
+      ]
+    },
+    {
+      "key": "backward.end.fill",
+      "kind": "value",
+      "value": [
+        [24.666667, 20.333333],
+        [24.666667, 20.333333]
+      ]
+    },
+    {
+      "key": "sunset",
+      "kind": "value",
+      "value": [
+        [33.0, 28.666667],
+        [33.0, 20.333333]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1e45a339a5b4d9ca758836b2f637252172b671a0937c41b55edbd882d97e698a"
+}

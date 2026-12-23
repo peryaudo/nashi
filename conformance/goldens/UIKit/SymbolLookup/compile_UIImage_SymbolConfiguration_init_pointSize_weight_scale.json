@@ -1,0 +1,13 @@
+{
+  "probe": "UIKit/SymbolLookup/compile_UIImage_SymbolConfiguration_init_pointSize_weight_scale",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "3b8a37067b380cea4ffb80c0798bf1ca8e377e4ec6a1433777989c4e485ecc9f"
+}

@@ -1,0 +1,23 @@
+{
+  "probe": "UIKit/SymbolLookup/equality_configured_lookups",
+  "records": [
+    {
+      "key": "compatibleNil",
+      "kind": "value",
+      "value": [true, true, true]
+    },
+    {
+      "key": "scales",
+      "kind": "value",
+      "value": [false, false, false]
+    },
+    {
+      "key": "unspecified",
+      "kind": "value",
+      "value": [true, true]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7a495af41aea9c569c2eca9c4b89f40516c4c378e5bcbd68647a0525b4a60d0c"
+}

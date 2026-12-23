@@ -1,0 +1,38 @@
+{
+  "probe": "UIKit/SymbolLookup/identity_same_name",
+  "records": [
+    {
+      "key": "identical",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "equal",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "hashEqual",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "configuredIdentical",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "configuredEqual",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "configuredHashEqual",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "6e8bcbc4c69d92d52622ff7bbc7422b385575227c4dcad891631daef56193f77"
+}

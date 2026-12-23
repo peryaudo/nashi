@@ -1,0 +1,13 @@
+{
+  "probe": "UIKit/SymbolLookup/font_test_face_bold_equality",
+  "records": [
+    {
+      "key": "equals",
+      "kind": "value",
+      "value": [false, false, false, false, false, false]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "cd736602af96fa865e75eae463d03193a61ba960a73de7a07202abd6654151a9"
+}

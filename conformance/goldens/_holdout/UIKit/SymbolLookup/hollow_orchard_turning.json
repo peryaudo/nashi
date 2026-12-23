@@ -1,0 +1,13 @@
+{
+  "probe": "UIKit/SymbolLookup/hollow_orchard_turning",
+  "records": [
+    {
+      "key": "values",
+      "kind": "value",
+      "value": [0, 0, 0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b2c2b8064f24e290c20f5269de236e913cd4b554d3bd2a038768e778553ee1a6"
+}

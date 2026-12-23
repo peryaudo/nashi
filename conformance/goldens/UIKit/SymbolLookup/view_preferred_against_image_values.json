@@ -1,0 +1,49 @@
+{
+  "probe": "UIKit/SymbolLookup/view_preferred_against_image_values",
+  "records": [
+    {
+      "key": "samePointSize",
+      "kind": "value",
+      "value": [
+        [23.333333, 23.666667],
+        [23.333333, 22.666667],
+        [23.333333, 22.666667]
+      ]
+    },
+    {
+      "key": "scaleOnly",
+      "kind": "value",
+      "value": [
+        [30.333333, 23.666667],
+        [30.333333, 30.333333],
+        [23.333333, 22.666667]
+      ]
+    },
+    {
+      "key": "all",
+      "kind": "value",
+      "value": [
+        [19.0, 23.666667],
+        [19.0, 19.0],
+        [23.333333, 22.666667]
+      ]
+    },
+    {
+      "key": "imageSize",
+      "kind": "value",
+      "value": [23.333333, 22.666667]
+    },
+    {
+      "key": "pointOverScale",
+      "kind": "value",
+      "value": [
+        [31.666667, 40.666667],
+        [31.666667, 31.666667],
+        [15.666667, 15.666667]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "55e77038537f609ccd8d94e476489072a4b8968a22ae26f936bc9eb260bb425b"
+}

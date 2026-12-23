@@ -1,0 +1,33 @@
+{
+  "probe": "UIKit/SymbolLookup/default_right_to_left",
+  "records": [
+    {
+      "key": "chevron.forward",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "chevron.backward",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "chevron.right",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "arrow.right",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "trash",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "cafb15420df28146520487543a24d7f2bb29425f9126c33735798a3f09812080"
+}

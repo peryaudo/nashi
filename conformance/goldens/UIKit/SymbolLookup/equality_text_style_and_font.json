@@ -1,0 +1,28 @@
+{
+  "probe": "UIKit/SymbolLookup/equality_text_style_and_font",
+  "records": [
+    {
+      "key": "bodyPoint",
+      "kind": "value",
+      "value": [false, false, false, false]
+    },
+    {
+      "key": "bodyFont",
+      "kind": "value",
+      "value": [false, false, false, false]
+    },
+    {
+      "key": "fontPoint",
+      "kind": "value",
+      "value": [false, false, false, false]
+    },
+    {
+      "key": "textStyleScale",
+      "kind": "value",
+      "value": [true, true, true, false]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1b0cb9e1487782e2fb4aa8b312b978c1728b474327a9ddd8332085db5188b077"
+}

@@ -1,0 +1,39 @@
+{
+  "probe": "UIKit/SymbolLookup/applying_unspecified_over_values",
+  "records": [
+    {
+      "key": "equalsFirst",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "equalsSecond",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "identicalFirst",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "identicalSecond",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "image",
+      "kind": "value",
+      "value": {
+        "baseline": [10.666667],
+        "insets": [-8.333333, 0.0, -13.333333, 0.0],
+        "scale": 3.0,
+        "size": [84.333333, 97.666667],
+        "symbol": true
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "5560575bb13ce1639714e0477fb3ff450d8a911ebe8bc4d1c198b2971e4d0054"
+}

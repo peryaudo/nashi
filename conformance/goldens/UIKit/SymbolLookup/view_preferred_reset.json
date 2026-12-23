@@ -1,0 +1,35 @@
+{
+  "probe": "UIKit/SymbolLookup/view_preferred_reset",
+  "records": [
+    {
+      "key": "set",
+      "kind": "value",
+      "value": [
+        [65.666667, 71.333333],
+        [65.666667, 73.333333],
+        [19.0, 20.666667]
+      ]
+    },
+    {
+      "key": "start",
+      "kind": "value",
+      "value": [
+        [19.0, 20.333333],
+        [19.0, 20.666667],
+        [19.0, 20.666667]
+      ]
+    },
+    {
+      "key": "reset",
+      "kind": "value",
+      "value": [
+        [19.0, 20.333333],
+        [19.0, 20.666667],
+        [19.0, 20.666667]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b3c5b37393c328575865a2610a6e32a588a1213eb713d8b35c2fc2f8d138888a"
+}

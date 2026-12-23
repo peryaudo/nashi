@@ -1,0 +1,28 @@
+{
+  "probe": "UIKit/SymbolLookup/symbol_flag",
+  "records": [
+    {
+      "key": "symbol",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "configured",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "bitmap",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "empty",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b573337a76df0d97036ab8c44b979ac23eda159e9aa8fa09183cdb342d41de4a"
+}

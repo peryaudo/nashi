@@ -1,0 +1,13 @@
+{
+  "probe": "UIKit/SymbolLookup/compile_conformances_UIImage_SymbolColorRenderingMode",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "62b967f8c9c8452983b08eac5a101fcb5914dfd507c9c93464a3e146caeed1e7"
+}

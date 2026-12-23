@@ -1,0 +1,43 @@
+{
+  "probe": "UIKit/SymbolLookup/lookup_case_and_space_variants",
+  "records": [
+    {
+      "key": "0",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "1",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "2",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "3",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "4",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "5",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "6",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c3c225480f4d41356c8d8614b0f4b87ec0eac09136ffe42ee016a04667359495"
+}

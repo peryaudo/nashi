@@ -1,0 +1,13 @@
+{
+  "probe": "UIKit/SymbolLookup/quarry_lantern_resting",
+  "records": [
+    {
+      "key": "values",
+      "kind": "value",
+      "value": [true, true, true, false]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "292df1f8a632dad8786afbd8685f8935199093c0da8cd5479fc9399dd256025a"
+}

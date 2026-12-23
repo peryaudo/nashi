@@ -1,0 +1,33 @@
+{
+  "probe": "UIKit/SymbolLookup/hash_palette_configurations",
+  "records": [
+    {
+      "key": "redBlue",
+      "kind": "value",
+      "value": [true, true]
+    },
+    {
+      "key": "blueRed",
+      "kind": "value",
+      "value": [false, false]
+    },
+    {
+      "key": "red",
+      "kind": "value",
+      "value": [false, true]
+    },
+    {
+      "key": "green",
+      "kind": "value",
+      "value": [false, false]
+    },
+    {
+      "key": "hierarchical",
+      "kind": "value",
+      "value": [false, true]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "9897c460a9dc2c3758d116aa70411bba60e5111f86e762936a69c24a349e563e"
+}

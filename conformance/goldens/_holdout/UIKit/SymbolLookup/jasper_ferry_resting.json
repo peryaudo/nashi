@@ -1,0 +1,18 @@
+{
+  "probe": "UIKit/SymbolLookup/jasper_ferry_resting",
+  "records": [
+    {
+      "key": "photo",
+      "kind": "value",
+      "value": [false, true, true, false]
+    },
+    {
+      "key": "waveform",
+      "kind": "value",
+      "value": [false, true, true, false]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "bdbf7670bb38598781159cacc36187b3483d4aacbc8cdf75aeedb0d4b419def3"
+}

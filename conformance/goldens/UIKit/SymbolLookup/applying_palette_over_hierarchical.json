@@ -1,0 +1,44 @@
+{
+  "probe": "UIKit/SymbolLookup/applying_palette_over_hierarchical",
+  "records": [
+    {
+      "key": "equalsFirst",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "equalsSecond",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "identicalFirst",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "identicalSecond",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "palette",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "image",
+      "kind": "value",
+      "value": {
+        "baseline": [3.666667],
+        "insets": [0.666667, 0.0, -0.333333, 0.0],
+        "scale": 3.0,
+        "size": [19.0, 20.666667],
+        "symbol": true
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "eab5523202a762e6306ed0003ac3ec7c71f14c9fa87a34f7aa0da5a17757f428"
+}

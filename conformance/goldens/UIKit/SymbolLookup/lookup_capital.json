@@ -1,0 +1,23 @@
+{
+  "probe": "UIKit/SymbolLookup/lookup_capital",
+  "records": [
+    {
+      "key": "plain",
+      "kind": "value",
+      "value": "nil"
+    },
+    {
+      "key": "configured",
+      "kind": "value",
+      "value": "nil"
+    },
+    {
+      "key": "compatible",
+      "kind": "value",
+      "value": "nil"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e1aa39c0c9dd0dacfc19622b8df4e3c22cbfff9d6fda11da16e725352c56bd58"
+}

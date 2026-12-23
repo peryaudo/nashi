@@ -1,0 +1,128 @@
+{
+  "probe": "UIKit/SymbolLookup/fennel_mason_climbing",
+  "records": [
+    {
+      "key": "wifi.exclamationmark.circle",
+      "kind": "value",
+      "value": [20.0, 20.0, -0.333333, 0.0, 0.0, 0.0, 4.0]
+    },
+    {
+      "key": "forward.end.fill",
+      "kind": "value",
+      "value": [20.666667, 16.333333, -2.0, 0.0, -2.0, 0.0, 2.0]
+    },
+    {
+      "key": "arrow.triangle.2.circlepath.icloud",
+      "kind": "value",
+      "value": [24.333333, 17.666667, -0.666667, 0.0, -2.0, 0.0, 2.0]
+    },
+    {
+      "key": "at",
+      "kind": "value",
+      "value": [20.333333, 20.666667, -0.333333, 0.0, 0.666667, 0.0, 4.666667]
+    },
+    {
+      "key": "doc.on.doc.fill",
+      "kind": "value",
+      "value": [22.0, 25.333333, 1.666667, 0.0, 3.333333, 0.0, 7.333333]
+    },
+    {
+      "key": "xmark.bin",
+      "kind": "value",
+      "value": [24.666667, 18.333333, -1.333333, 0.0, -0.666667, 0.0, 3.333333]
+    },
+    {
+      "key": "arrow.uturn.right",
+      "kind": "value",
+      "value": [20.333333, 19.0, -0.666667, 0.0, -0.666667, 0.0, 3.333333]
+    },
+    {
+      "key": "pause.fill",
+      "kind": "value",
+      "value": [15.0, 17.333333, -1.666667, 0.0, -1.333333, 0.0, 2.666667]
+    },
+    {
+      "key": "speaker",
+      "kind": "value",
+      "value": [17.666667, 18.0, -1.333333, 0.0, -1.0, 0.0, 3.0]
+    },
+    {
+      "key": "chevron.up.circle",
+      "kind": "value",
+      "value": [20.0, 20.0, -0.333333, 0.0, 0.0, 0.0, 4.0]
+    },
+    {
+      "key": "minus.square.fill",
+      "kind": "value",
+      "value": [19.666667, 18.333333, -1.333333, 0.0, -0.666667, 0.0, 3.333333]
+    },
+    {
+      "key": "globe.europe.africa",
+      "kind": "value",
+      "value": [20.0, 20.0, -0.333333, 0.0, 0.0, 0.0, 4.0]
+    },
+    {
+      "key": "key",
+      "kind": "value",
+      "value": [15.666667, 24.0, 1.666667, 0.0, 2.0, 0.0, 6.0]
+    },
+    {
+      "key": "gobackward",
+      "kind": "value",
+      "value": [20.0, 22.0, 1.666667, 0.0, 0.0, 0.0, 4.0]
+    },
+    {
+      "key": "slowmo",
+      "kind": "value",
+      "value": [21.666667, 21.666667, 0.666667, 0.0, 0.666667, 0.0, 4.666667]
+    },
+    {
+      "key": "arrow.up.forward.square",
+      "kind": "value",
+      "value": [19.666667, 18.333333, -1.333333, 0.0, -0.666667, 0.0, 3.333333]
+    },
+    {
+      "key": "triangle.fill",
+      "kind": "value",
+      "value": [21.0, 19.0, -0.666667, 0.0, -0.666667, 0.0, 3.333333]
+    },
+    {
+      "key": "arrow.left.arrow.right",
+      "kind": "value",
+      "value": [20.666667, 23.0, 1.333333, 0.0, 1.333333, 0.0, 5.333333]
+    },
+    {
+      "key": "line.3.horizontal",
+      "kind": "value",
+      "value": [21.333333, 12.333333, -4.0, 0.0, -4.0, 0.0, 0.0]
+    },
+    {
+      "key": "exclamationmark.circle",
+      "kind": "value",
+      "value": [20.0, 20.0, -0.333333, 0.0, 0.0, 0.0, 4.0]
+    },
+    {
+      "key": "photo.fill",
+      "kind": "value",
+      "value": [24.0, 18.333333, -1.333333, 0.0, -0.666667, 0.0, 3.333333]
+    },
+    {
+      "key": "arrow.uturn.backward",
+      "kind": "value",
+      "value": [20.333333, 19.0, -0.666667, 0.0, -0.666667, 0.0, 3.333333]
+    },
+    {
+      "key": "rectangle.stack.badge.person.crop.fill",
+      "kind": "value",
+      "value": [25.333333, 24.333333, 1.0, 3.333333, 3.0, 0.0, 7.0]
+    },
+    {
+      "key": "quote.bubble.fill",
+      "kind": "value",
+      "value": [23.0, 20.666667, -0.333333, 0.0, 0.666667, 0.0, 4.666667]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "afffe86d0a88d895ae0547376c980dd3e84a9fc8dc7d1d2d94ec05ccba7f2d5a"
+}

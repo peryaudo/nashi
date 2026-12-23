@@ -1,0 +1,33 @@
+{
+  "probe": "UIKit/SymbolLookup/configuration_of_bitmap",
+  "records": [
+    {
+      "key": "symbolConfigurationNil",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "configurationNil",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "configurationIsSymbol",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "emptySymbolNil",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "emptyConfigurationNil",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "15a26af110ffb3508e4f923445c262aa4a91fe047ce2806f2e2eb8660ee95503"
+}

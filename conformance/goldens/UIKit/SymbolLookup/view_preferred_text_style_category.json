@@ -1,0 +1,31 @@
+{
+  "probe": "UIKit/SymbolLookup/view_preferred_text_style_category",
+  "records": [
+    {
+      "key": "large",
+      "kind": "value",
+      "value": [
+        [19.0, 20.333333],
+        [19.0, 20.666667],
+        [19.0, 20.666667]
+      ]
+    },
+    {
+      "key": "accessibility",
+      "kind": "value",
+      "value": [
+        [52.0, 56.0],
+        [52.0, 58.0],
+        [19.0, 20.666667]
+      ]
+    },
+    {
+      "key": "imageSize",
+      "kind": "value",
+      "value": [19.0, 20.666667]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "98f22ff8aa096209cd67506da65c5d504a210ff47918478eb7f4a6d0ef33920a"
+}

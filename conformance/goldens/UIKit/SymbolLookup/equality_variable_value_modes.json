@@ -1,0 +1,43 @@
+{
+  "probe": "UIKit/SymbolLookup/equality_variable_value_modes",
+  "records": [
+    {
+      "key": "0",
+      "kind": "value",
+      "value": [true, false, false, true]
+    },
+    {
+      "key": "applied0",
+      "kind": "value",
+      "value": [true, false]
+    },
+    {
+      "key": "1",
+      "kind": "value",
+      "value": [false, true, false, false]
+    },
+    {
+      "key": "applied1",
+      "kind": "value",
+      "value": [false, false]
+    },
+    {
+      "key": "2",
+      "kind": "value",
+      "value": [false, false, true, false]
+    },
+    {
+      "key": "applied2",
+      "kind": "value",
+      "value": [false, false]
+    },
+    {
+      "key": "latterWins",
+      "kind": "value",
+      "value": [false, true]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "59470d327213e185c5e5648642f04879ad7040fc4d68cad94bf03d13a434ef3b"
+}

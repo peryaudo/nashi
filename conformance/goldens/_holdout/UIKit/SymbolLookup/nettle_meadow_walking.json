@@ -1,0 +1,13 @@
+{
+  "probe": "UIKit/SymbolLookup/nettle_meadow_walking",
+  "records": [
+    {
+      "key": "point",
+      "kind": "value",
+      "value": [true, true, true, true]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "18ca96acb07cac92c161347d367948907a184b77bda545390ed6b30bc47722db"
+}

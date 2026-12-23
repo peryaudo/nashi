@@ -1,0 +1,47 @@
+{
+  "probe": "UIKit/SymbolLookup/default_modes",
+  "records": [
+    {
+      "key": "trash",
+      "kind": "value",
+      "value": {
+        "animated": false,
+        "cap": [0.0, 0.0, 0.0, 0.0],
+        "duration": 0.0,
+        "hdr": false,
+        "mode": 0,
+        "orientation": 0,
+        "resizing": 0
+      }
+    },
+    {
+      "key": "circle",
+      "kind": "value",
+      "value": {
+        "animated": false,
+        "cap": [0.0, 0.0, 0.0, 0.0],
+        "duration": 0.0,
+        "hdr": false,
+        "mode": 0,
+        "orientation": 0,
+        "resizing": 0
+      }
+    },
+    {
+      "key": "checkmark.circle.fill",
+      "kind": "value",
+      "value": {
+        "animated": false,
+        "cap": [0.0, 0.0, 0.0, 0.0],
+        "duration": 0.0,
+        "hdr": false,
+        "mode": 0,
+        "orientation": 0,
+        "resizing": 0
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "80409816f731c08e0ae53dc021aa3ebd05ab571ef8ab733ecb83e333afdcbc4d"
+}

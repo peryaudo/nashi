@@ -1,0 +1,136 @@
+{
+  "probe": "UIKit/SymbolLookup/fennel_harbor_sleeping",
+  "records": [
+    {
+      "key": "questionmark",
+      "kind": "value",
+      "value": [
+        [17.333333, 24.0],
+        [17.333333, 26.333333]
+      ]
+    },
+    {
+      "key": "play.circle.fill",
+      "kind": "value",
+      "value": [
+        [26.0, 25.333333],
+        [26.0, 26.333333]
+      ]
+    },
+    {
+      "key": "pin.fill",
+      "kind": "value",
+      "value": [
+        [25.666667, 28.666667],
+        [25.666667, 26.333333]
+      ]
+    },
+    {
+      "key": "arrow.clockwise.icloud",
+      "kind": "value",
+      "value": [
+        [31.333333, 22.333333],
+        [31.333333, 26.333333]
+      ]
+    },
+    {
+      "key": "checkmark.square.fill",
+      "kind": "value",
+      "value": [
+        [25.333333, 23.333333],
+        [25.333333, 26.333333]
+      ]
+    },
+    {
+      "key": "photo.badge.plus",
+      "kind": "value",
+      "value": [
+        [34.333333, 26.666667],
+        [31.0, 26.333333]
+      ]
+    },
+    {
+      "key": "xmark.octagon.fill",
+      "kind": "value",
+      "value": [
+        [27.666667, 24.666667],
+        [27.666667, 26.333333]
+      ]
+    },
+    {
+      "key": "chevron.backward",
+      "kind": "value",
+      "value": [
+        [16.0, 22.0],
+        [16.0, 26.333333]
+      ]
+    },
+    {
+      "key": "tray.full",
+      "kind": "value",
+      "value": [
+        [30.666667, 22.0],
+        [30.666667, 26.333333]
+      ]
+    },
+    {
+      "key": "laptopcomputer.and.arrow.down",
+      "kind": "value",
+      "value": [
+        [36.333333, 24.666667],
+        [36.333333, 26.333333]
+      ]
+    },
+    {
+      "key": "checkmark.shield",
+      "kind": "value",
+      "value": [
+        [23.333333, 25.333333],
+        [23.333333, 26.333333]
+      ]
+    },
+    {
+      "key": "network.slash",
+      "kind": "value",
+      "value": [
+        [25.666667, 27.666667],
+        [25.666667, 26.333333]
+      ]
+    },
+    {
+      "key": "rectangle",
+      "kind": "value",
+      "value": [
+        [30.666667, 23.333333],
+        [30.666667, 26.333333]
+      ]
+    },
+    {
+      "key": "person",
+      "kind": "value",
+      "value": [
+        [24.333333, 23.333333],
+        [24.333333, 26.333333]
+      ]
+    },
+    {
+      "key": "person.badge.plus",
+      "kind": "value",
+      "value": [
+        [28.333333, 28.333333],
+        [24.333333, 26.333333]
+      ]
+    },
+    {
+      "key": "trash.circle",
+      "kind": "value",
+      "value": [
+        [26.0, 25.333333],
+        [26.0, 26.333333]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "66718853ccbaa6ffd9316d533023be6168779d05cd02f698839dfa74c812c300"
+}

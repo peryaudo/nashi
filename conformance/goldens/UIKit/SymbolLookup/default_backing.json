@@ -1,0 +1,58 @@
+{
+  "probe": "UIKit/SymbolLookup/default_backing",
+  "records": [
+    {
+      "key": "trash",
+      "kind": "value",
+      "value": {
+        "ciImage": false,
+        "pixels": [49, 56],
+        "scale": 3.0,
+        "size": [19.0, 20.666667]
+      }
+    },
+    {
+      "key": "circle",
+      "kind": "value",
+      "value": {
+        "ciImage": false,
+        "pixels": [51, 51],
+        "scale": 3.0,
+        "size": [19.666667, 19.0]
+      }
+    },
+    {
+      "key": "chevron.right",
+      "kind": "value",
+      "value": {
+        "ciImage": false,
+        "pixels": [25, 44],
+        "scale": 3.0,
+        "size": [12.666667, 16.666667]
+      }
+    },
+    {
+      "key": "bell.badge",
+      "kind": "value",
+      "value": {
+        "ciImage": false,
+        "pixels": [48, 56],
+        "scale": 3.0,
+        "size": [19.0, 20.666667]
+      }
+    },
+    {
+      "key": "ellipsis",
+      "kind": "value",
+      "value": {
+        "ciImage": false,
+        "pixels": [47, 10],
+        "scale": 3.0,
+        "size": [18.333333, 5.333333]
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "235d557fcd902ecbef3565b9a8b1575d3671c618064f41ef6fbd5c60478e5b4a"
+}

@@ -1,0 +1,114 @@
+{
+  "probe": "UIKit/SymbolLookup/default_matches_configuration",
+  "records": [
+    {
+      "key": "trash",
+      "kind": "value",
+      "value": {
+        "body": [
+          [19.0, 20.666667],
+          false
+        ],
+        "default": {
+          "baseline": [3.666667],
+          "insets": [0.666667, 0.0, -0.333333, 0.0],
+          "scale": 3.0,
+          "size": [19.0, 20.666667],
+          "symbol": true
+        },
+        "large": [
+          [24.0, 28.0],
+          false
+        ],
+        "medium": [
+          [19.0, 20.666667],
+          false
+        ],
+        "point16": [
+          [18.0, 19.666667],
+          false
+        ],
+        "point17": [
+          [19.0, 20.666667],
+          false
+        ],
+        "point20": [
+          [21.666667, 24.666667],
+          false
+        ],
+        "regular": [
+          [19.0, 20.666667],
+          false
+        ],
+        "scaleDefault": [
+          [19.0, 20.666667],
+          false
+        ],
+        "small": [
+          [15.0, 16.666667],
+          false
+        ],
+        "weightUnspecified": [
+          [19.0, 20.666667],
+          true
+        ]
+      }
+    },
+    {
+      "key": "circle",
+      "kind": "value",
+      "value": {
+        "body": [
+          [19.666667, 19.0],
+          false
+        ],
+        "default": {
+          "baseline": [3.333333],
+          "insets": [-0.666667, 0.0, -0.666667, 0.0],
+          "scale": 3.0,
+          "size": [19.666667, 19.0],
+          "symbol": true
+        },
+        "large": [
+          [25.666667, 25.666667],
+          false
+        ],
+        "medium": [
+          [19.666667, 19.0],
+          false
+        ],
+        "point16": [
+          [18.666667, 18.0],
+          false
+        ],
+        "point17": [
+          [19.666667, 19.0],
+          false
+        ],
+        "point20": [
+          [23.333333, 22.666667],
+          false
+        ],
+        "regular": [
+          [19.666667, 19.0],
+          false
+        ],
+        "scaleDefault": [
+          [19.666667, 19.0],
+          false
+        ],
+        "small": [
+          [15.666667, 15.666667],
+          false
+        ],
+        "weightUnspecified": [
+          [19.666667, 19.0],
+          true
+        ]
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "47842bf0379e3b8a326ff7581cb2c8ef49e18d86fdba0b8db8b63063209f4712"
+}

@@ -1,0 +1,133 @@
+{
+  "probe": "UIKit/SymbolLookup/font_weight_to_symbol_weight",
+  "records": [
+    {
+      "key": "0",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "1",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "2",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "3",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "4",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "5",
+      "kind": "value",
+      "value": 3
+    },
+    {
+      "key": "6",
+      "kind": "value",
+      "value": 3
+    },
+    {
+      "key": "7",
+      "kind": "value",
+      "value": 3
+    },
+    {
+      "key": "8",
+      "kind": "value",
+      "value": 3
+    },
+    {
+      "key": "9",
+      "kind": "value",
+      "value": 4
+    },
+    {
+      "key": "10",
+      "kind": "value",
+      "value": 4
+    },
+    {
+      "key": "11",
+      "kind": "value",
+      "value": 4
+    },
+    {
+      "key": "12",
+      "kind": "value",
+      "value": 4
+    },
+    {
+      "key": "13",
+      "kind": "value",
+      "value": 4
+    },
+    {
+      "key": "14",
+      "kind": "value",
+      "value": 5
+    },
+    {
+      "key": "15",
+      "kind": "value",
+      "value": 5
+    },
+    {
+      "key": "16",
+      "kind": "value",
+      "value": 6
+    },
+    {
+      "key": "17",
+      "kind": "value",
+      "value": 6
+    },
+    {
+      "key": "18",
+      "kind": "value",
+      "value": 7
+    },
+    {
+      "key": "19",
+      "kind": "value",
+      "value": 7
+    },
+    {
+      "key": "20",
+      "kind": "value",
+      "value": 7
+    },
+    {
+      "key": "21",
+      "kind": "value",
+      "value": 8
+    },
+    {
+      "key": "22",
+      "kind": "value",
+      "value": 8
+    },
+    {
+      "key": "23",
+      "kind": "value",
+      "value": 9
+    },
+    {
+      "key": "24",
+      "kind": "value",
+      "value": 9
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2ac7bd068d5df5250e1f53456b0779b733886412b423fde52bf2984f2ca063f2"
+}

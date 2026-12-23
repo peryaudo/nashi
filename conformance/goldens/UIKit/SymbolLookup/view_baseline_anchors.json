@@ -1,0 +1,48 @@
+{
+  "probe": "UIKit/SymbolLookup/view_baseline_anchors",
+  "records": [
+    {
+      "key": "trash17",
+      "kind": "value",
+      "value": [
+        [19.0, 20.666667],
+        66.333333,
+        66.333333,
+        3.666667
+      ]
+    },
+    {
+      "key": "trash40",
+      "kind": "value",
+      "value": [
+        [44.0, 49.0],
+        88.0,
+        88.0,
+        8.666667
+      ]
+    },
+    {
+      "key": "circle17",
+      "kind": "value",
+      "value": [
+        [19.666667, 19.0],
+        66.333333,
+        66.333333,
+        3.333333
+      ]
+    },
+    {
+      "key": "circle40",
+      "kind": "value",
+      "value": [
+        [46.666667, 45.333333],
+        88.0,
+        88.0,
+        8.333333
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "61b04b3a3445c25d2fb7b2d449abdf12fdc2b01b1aa0ba56d59ef8d2346066d5"
+}

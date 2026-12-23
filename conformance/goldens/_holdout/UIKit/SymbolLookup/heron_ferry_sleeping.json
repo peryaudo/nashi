@@ -1,0 +1,18 @@
+{
+  "probe": "UIKit/SymbolLookup/heron_ferry_sleeping",
+  "records": [
+    {
+      "key": "locale",
+      "kind": "value",
+      "value": "de_DE"
+    },
+    {
+      "key": "values",
+      "kind": "value",
+      "value": [false, true, true, true]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "4d55d96d844a43d5650b89240f3e0c5c0383fba8a3e97f285504ec7b3ee3b30b"
+}

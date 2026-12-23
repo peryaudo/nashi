@@ -1,0 +1,53 @@
+{
+  "probe": "UIKit/SymbolLookup/applying_traits_priority",
+  "records": [
+    {
+      "key": "lightOverDark",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "unsetOverDark",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "unsetScale",
+      "kind": "value",
+      "value": 2.0
+    },
+    {
+      "key": "bothUnset",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "categoryOverDark",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "addedCategory",
+      "kind": "value",
+      "value": "UICTContentSizeCategoryL"
+    },
+    {
+      "key": "largeOverSmall",
+      "kind": "value",
+      "value": "UICTContentSizeCategoryL"
+    },
+    {
+      "key": "unsetOverSmall",
+      "kind": "value",
+      "value": "UICTContentSizeCategoryXS"
+    },
+    {
+      "key": "categoriesBothUnsetStyle",
+      "kind": "value",
+      "value": 0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f8041719dcd4c43b9fec8254dc9faeebc0aa5fdb29e2a456058c1879019cd378"
+}

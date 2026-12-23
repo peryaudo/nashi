@@ -1,0 +1,39 @@
+{
+  "probe": "UIKit/SymbolLookup/derived_alignment_insets",
+  "records": [
+    {
+      "key": "image",
+      "kind": "value",
+      "value": {
+        "baseline": [8.666667],
+        "insets": [1.0, 2.0, 3.0, 4.0],
+        "scale": 3.0,
+        "size": [44.0, 49.0],
+        "symbol": true
+      }
+    },
+    {
+      "key": "configuration",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "mode",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "flips",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "equal",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "5fb6507146f8102d00af8da306a038f10e5a5df9cf7596d92883b2134e377a5a"
+}

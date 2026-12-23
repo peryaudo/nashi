@@ -1,0 +1,136 @@
+{
+  "probe": "UIKit/SymbolLookup/cobalt_orchard_turning",
+  "records": [
+    {
+      "key": "storefront",
+      "kind": "value",
+      "value": [
+        [87.0, 76.333333],
+        [87.0, 75.333333]
+      ]
+    },
+    {
+      "key": "figure.wave",
+      "kind": "value",
+      "value": [
+        [48.333333, 77.333333],
+        [48.333333, 75.333333]
+      ]
+    },
+    {
+      "key": "circle",
+      "kind": "value",
+      "value": [
+        [74.333333, 71.666667],
+        [74.333333, 75.333333]
+      ]
+    },
+    {
+      "key": "shield.checkered",
+      "kind": "value",
+      "value": [
+        [67.333333, 71.0],
+        [67.333333, 75.333333]
+      ]
+    },
+    {
+      "key": "fork.knife",
+      "kind": "value",
+      "value": [
+        [58.333333, 80.333333],
+        [58.333333, 75.333333]
+      ]
+    },
+    {
+      "key": "inset.filled.leadinghalf.rectangle",
+      "kind": "value",
+      "value": [
+        [88.666667, 65.333333],
+        [88.666667, 75.333333]
+      ]
+    },
+    {
+      "key": "chart.pie.fill",
+      "kind": "value",
+      "value": [
+        [74.333333, 71.666667],
+        [74.333333, 75.333333]
+      ]
+    },
+    {
+      "key": "envelope",
+      "kind": "value",
+      "value": [
+        [90.333333, 62.0],
+        [90.333333, 75.333333]
+      ]
+    },
+    {
+      "key": "hands.sparkles.fill",
+      "kind": "value",
+      "value": [
+        [88.666667, 95.333333],
+        [88.666667, 75.333333]
+      ]
+    },
+    {
+      "key": "externaldrive.fill.badge.icloud",
+      "kind": "value",
+      "value": [
+        [100.666667, 67.666667],
+        [87.0, 75.333333]
+      ]
+    },
+    {
+      "key": "pencil.line",
+      "kind": "value",
+      "value": [
+        [72.666667, 68.0],
+        [72.666667, 75.333333]
+      ]
+    },
+    {
+      "key": "repeat.circle.fill",
+      "kind": "value",
+      "value": [
+        [74.333333, 71.666667],
+        [74.333333, 75.333333]
+      ]
+    },
+    {
+      "key": "person.2",
+      "kind": "value",
+      "value": [
+        [101.666667, 70.0],
+        [101.666667, 75.333333]
+      ]
+    },
+    {
+      "key": "repeat",
+      "kind": "value",
+      "value": [
+        [81.666667, 63.666667],
+        [81.666667, 75.333333]
+      ]
+    },
+    {
+      "key": "briefcase",
+      "kind": "value",
+      "value": [
+        [87.333333, 68.333333],
+        [87.333333, 75.333333]
+      ]
+    },
+    {
+      "key": "photo.badge.plus.fill",
+      "kind": "value",
+      "value": [
+        [98.0, 75.333333],
+        [88.333333, 75.333333]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f2c608e23bc9e9c3ca15205ac4a782fba455d131aba39fb90f6748e1b0ee113e"
+}

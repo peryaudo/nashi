@@ -1,0 +1,28 @@
+{
+  "probe": "UIKit/SymbolLookup/copy_symbol_configuration",
+  "records": [
+    {
+      "key": "identical",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "equal",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "symbolClass",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "secureCoding",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "67d72849d35049b25816d53b172768573c028a50b93b974a58541fa6ae168f39"
+}

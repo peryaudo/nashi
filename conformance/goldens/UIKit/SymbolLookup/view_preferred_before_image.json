@@ -1,0 +1,45 @@
+{
+  "probe": "UIKit/SymbolLookup/view_preferred_before_image",
+  "records": [
+    {
+      "key": "empty",
+      "kind": "value",
+      "value": [
+        [-1.0, -1.0],
+        [0.0, 0.0],
+        [0.0, 0.0]
+      ]
+    },
+    {
+      "key": "assigned",
+      "kind": "value",
+      "value": [
+        [52.333333, 40.666667],
+        [52.333333, 52.333333],
+        [0.0, 0.0]
+      ]
+    },
+    {
+      "key": "imageSize",
+      "kind": "value",
+      "value": [19.666667, 19.0]
+    },
+    {
+      "key": "imageConfigurationUnchanged",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "unconfigured",
+      "kind": "value",
+      "value": [
+        [19.666667, 20.333333],
+        [19.666667, 19.0],
+        [0.0, 0.0]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e25432498fedfcfc767d01a4d13f7f4da45fba394d65aa30b115beefac6fde42"
+}

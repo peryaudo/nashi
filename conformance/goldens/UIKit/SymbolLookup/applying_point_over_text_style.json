@@ -1,0 +1,44 @@
+{
+  "probe": "UIKit/SymbolLookup/applying_point_over_text_style",
+  "records": [
+    {
+      "key": "equalsFirst",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "equalsSecond",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "identicalFirst",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "identicalSecond",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "pointOnly",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "image",
+      "kind": "value",
+      "value": {
+        "baseline": [2.333333],
+        "insets": [0.666667, 0.0, -0.333333, 0.0],
+        "scale": 3.0,
+        "size": [12.0, 13.333333],
+        "symbol": true
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "afef518fdf84e6b81c3e0ef498b5e39d881431226b17d739bd85dc4be7545de5"
+}

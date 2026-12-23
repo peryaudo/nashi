@@ -1,0 +1,28 @@
+{
+  "probe": "UIKit/SymbolLookup/font_intermediate_weight_equality",
+  "records": [
+    {
+      "key": "0.1",
+      "kind": "value",
+      "value": [false, false, false, true, false, false, false, false, false]
+    },
+    {
+      "key": "0.15",
+      "kind": "value",
+      "value": [false, false, false, true, false, false, false, false, false]
+    },
+    {
+      "key": "0.27",
+      "kind": "value",
+      "value": [false, false, false, false, true, false, false, false, false]
+    },
+    {
+      "key": "0.35",
+      "kind": "value",
+      "value": [false, false, false, false, false, true, false, false, false]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "93420ed5f096cc43b681441a8bd555bf9456314ca98e25506e0fb327219e557e"
+}

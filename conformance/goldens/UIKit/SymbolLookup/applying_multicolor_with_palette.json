@@ -1,0 +1,49 @@
+{
+  "probe": "UIKit/SymbolLookup/applying_multicolor_with_palette",
+  "records": [
+    {
+      "key": "equalsFirst",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "equalsSecond",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "identicalFirst",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "identicalSecond",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "palette",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "multicolor",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "image",
+      "kind": "value",
+      "value": {
+        "baseline": [3.666667],
+        "insets": [0.666667, 0.0, -0.333333, 0.0],
+        "scale": 3.0,
+        "size": [19.0, 20.666667],
+        "symbol": true
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ce53a9eeebf6ef172eb2d1a875eb4f87f52fc2cc3da80a67ea6b1a0c3a892d1c"
+}

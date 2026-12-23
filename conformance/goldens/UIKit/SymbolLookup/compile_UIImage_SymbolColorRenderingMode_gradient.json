@@ -1,0 +1,13 @@
+{
+  "probe": "UIKit/SymbolLookup/compile_UIImage_SymbolColorRenderingMode_gradient",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e3f2e294bbb6b29d6cd8d804499beb0778426a5de04734d827093bbc8ad47bdc"
+}

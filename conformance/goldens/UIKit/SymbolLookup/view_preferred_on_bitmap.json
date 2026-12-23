@@ -1,0 +1,35 @@
+{
+  "probe": "UIKit/SymbolLookup/view_preferred_on_bitmap",
+  "records": [
+    {
+      "key": "bitmap",
+      "kind": "value",
+      "value": [
+        [12.0, 8.0],
+        [12.0, 8.0],
+        [12.0, 8.0]
+      ]
+    },
+    {
+      "key": "symbol",
+      "kind": "value",
+      "value": [
+        [65.666667, 71.333333],
+        [65.666667, 73.333333],
+        [12.0, 8.0]
+      ]
+    },
+    {
+      "key": "back",
+      "kind": "value",
+      "value": [
+        [12.0, 8.0],
+        [12.0, 8.0],
+        [12.0, 8.0]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "556645cff7a7c3d9f40a8616aa3ffb7d97e56b7f5671fd9082f96323cb5e3ccc"
+}

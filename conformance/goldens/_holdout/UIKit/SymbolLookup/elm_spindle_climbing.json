@@ -1,0 +1,136 @@
+{
+  "probe": "UIKit/SymbolLookup/elm_spindle_climbing",
+  "records": [
+    {
+      "key": "livephoto.slash",
+      "kind": "value",
+      "value": [
+        [21.666667, 21.0],
+        [21.666667, 20.333333]
+      ]
+    },
+    {
+      "key": "arrow.up.arrow.down",
+      "kind": "value",
+      "value": [
+        [23.666667, 18.333333],
+        [23.666667, 20.333333]
+      ]
+    },
+    {
+      "key": "video.fill",
+      "kind": "value",
+      "value": [
+        [24.666667, 15.666667],
+        [24.666667, 20.333333]
+      ]
+    },
+    {
+      "key": "square.and.arrow.up",
+      "kind": "value",
+      "value": [
+        [19.0, 22.0],
+        [19.0, 20.333333]
+      ]
+    },
+    {
+      "key": "chevron.left.forwardslash.chevron.right",
+      "kind": "value",
+      "value": [
+        [27.333333, 18.0],
+        [27.333333, 20.333333]
+      ]
+    },
+    {
+      "key": "sidebar.left",
+      "kind": "value",
+      "value": [
+        [23.666667, 17.333333],
+        [23.666667, 20.333333]
+      ]
+    },
+    {
+      "key": "rectangle.compress.vertical",
+      "kind": "value",
+      "value": [
+        [22.0, 22.666667],
+        [22.0, 20.333333]
+      ]
+    },
+    {
+      "key": "tray.fill",
+      "kind": "value",
+      "value": [
+        [23.666667, 16.333333],
+        [23.666667, 20.333333]
+      ]
+    },
+    {
+      "key": "record.circle",
+      "kind": "value",
+      "value": [
+        [19.666667, 19.0],
+        [19.666667, 20.333333]
+      ]
+    },
+    {
+      "key": "arrow.up",
+      "kind": "value",
+      "value": [
+        [16.666667, 18.0],
+        [16.666667, 20.333333]
+      ]
+    },
+    {
+      "key": "exclamationmark.bubble",
+      "kind": "value",
+      "value": [
+        [22.333333, 19.333333],
+        [22.333333, 20.333333]
+      ]
+    },
+    {
+      "key": "xmark.square",
+      "kind": "value",
+      "value": [
+        [19.333333, 17.333333],
+        [19.333333, 20.333333]
+      ]
+    },
+    {
+      "key": "tag",
+      "kind": "value",
+      "value": [
+        [22.666667, 21.0],
+        [22.666667, 20.333333]
+      ]
+    },
+    {
+      "key": "wand.and.stars",
+      "kind": "value",
+      "value": [
+        [21.333333, 18.666667],
+        [21.333333, 20.333333]
+      ]
+    },
+    {
+      "key": "rectangle.on.rectangle",
+      "kind": "value",
+      "value": [
+        [24.666667, 19.0],
+        [24.666667, 20.333333]
+      ]
+    },
+    {
+      "key": "apps.iphone",
+      "kind": "value",
+      "value": [
+        [17.333333, 19.666667],
+        [17.333333, 20.333333]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "509dba993a34bf1266bc5ffe4e0fb49be5558b5eb2ff16bdcea0548146aefb14"
+}

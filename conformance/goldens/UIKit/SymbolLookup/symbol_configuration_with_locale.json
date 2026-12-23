@@ -1,0 +1,38 @@
+{
+  "probe": "UIKit/SymbolLookup/symbol_configuration_with_locale",
+  "records": [
+    {
+      "key": "symbolClass",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "locale",
+      "kind": "value",
+      "value": "fr_FR"
+    },
+    {
+      "key": "equal",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "isEqual",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "receiverLocale",
+      "kind": "value",
+      "value": "nil"
+    },
+    {
+      "key": "cleared",
+      "kind": "value",
+      "value": "nil"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "92b296f37c9385ac711d902a5a6f3666d577e5d7db20577db4675887e999457b"
+}

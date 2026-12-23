@@ -1,0 +1,39 @@
+{
+  "probe": "UIKit/SymbolLookup/derived_baseline_offset",
+  "records": [
+    {
+      "key": "image",
+      "kind": "value",
+      "value": {
+        "baseline": [5.0],
+        "insets": [2.333333, 0.0, -1.0, 0.0],
+        "scale": 3.0,
+        "size": [44.0, 49.0],
+        "symbol": true
+      }
+    },
+    {
+      "key": "configuration",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "mode",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "flips",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "equal",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "73556c3ab65509d1501dd6a1c4fffe7a65699e55637e6aa5956320a40817e869"
+}

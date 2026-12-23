@@ -1,0 +1,18 @@
+{
+  "probe": "UIKit/SymbolLookup/kestrel_spindle_walking",
+  "records": [
+    {
+      "key": "values",
+      "kind": "value",
+      "value": [false, true]
+    },
+    {
+      "key": "back",
+      "kind": "value",
+      "value": [true, false]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "dc6ebf2489bc9b5dd4beb3c078e4886e60e5a89fddbe3ec6fd572c7db19c52b4"
+}

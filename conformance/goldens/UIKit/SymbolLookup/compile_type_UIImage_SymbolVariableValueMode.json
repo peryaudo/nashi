@@ -1,0 +1,13 @@
+{
+  "probe": "UIKit/SymbolLookup/compile_type_UIImage_SymbolVariableValueMode",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "dc7c12e94dec993b4fe577aefd821d732ef0cf3fd6f2ce3e1ca2c29e484a32a3"
+}

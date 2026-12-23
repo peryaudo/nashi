@@ -1,0 +1,13 @@
+{
+  "probe": "UIKit/SymbolLookup/compile_type_UIImage_SymbolScale",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e593db6721c1715e74dc436d221e398c7099ff626e751c5da6a8e108c7fcd877"
+}

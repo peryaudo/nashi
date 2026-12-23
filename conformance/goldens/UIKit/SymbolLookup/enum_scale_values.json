@@ -1,0 +1,43 @@
+{
+  "probe": "UIKit/SymbolLookup/enum_scale_values",
+  "records": [
+    {
+      "key": "raw",
+      "kind": "value",
+      "value": [-1, 0, 1, 2, 3]
+    },
+    {
+      "key": "init-2",
+      "kind": "value",
+      "value": -2
+    },
+    {
+      "key": "init-1",
+      "kind": "value",
+      "value": -1
+    },
+    {
+      "key": "init0",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "init3",
+      "kind": "value",
+      "value": 3
+    },
+    {
+      "key": "init4",
+      "kind": "value",
+      "value": 4
+    },
+    {
+      "key": "init99",
+      "kind": "value",
+      "value": 99
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "cb9f9a3842bc61f1d553f12097515edbd7920746ced9deb0438adad18f93bbf2"
+}

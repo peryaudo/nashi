@@ -1,0 +1,33 @@
+{
+  "probe": "UIKit/SymbolLookup/equality_same_initializer",
+  "records": [
+    {
+      "key": "pointSize",
+      "kind": "value",
+      "value": [true, true, true, false]
+    },
+    {
+      "key": "weight",
+      "kind": "value",
+      "value": [true, true, true, false]
+    },
+    {
+      "key": "scale",
+      "kind": "value",
+      "value": [true, true, true, false]
+    },
+    {
+      "key": "textStyle",
+      "kind": "value",
+      "value": [true, true, true, false]
+    },
+    {
+      "key": "different",
+      "kind": "value",
+      "value": [false, false, false, false]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b435acfaa54e454446cd2d181248489faad90cfd2cccd3b3de5aa1c14ccd3fff"
+}

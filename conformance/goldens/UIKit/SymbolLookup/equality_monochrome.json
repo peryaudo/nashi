@@ -1,0 +1,53 @@
+{
+  "probe": "UIKit/SymbolLookup/equality_monochrome",
+  "records": [
+    {
+      "key": "monochromeUnspecified",
+      "kind": "value",
+      "value": [false, false, true, false]
+    },
+    {
+      "key": "monochromeTwice",
+      "kind": "value",
+      "value": [true, true, true, false]
+    },
+    {
+      "key": "multicolorUnspecified",
+      "kind": "value",
+      "value": [false, false, true, false]
+    },
+    {
+      "key": "multicolorTwice",
+      "kind": "value",
+      "value": [true, true, true, false]
+    },
+    {
+      "key": "monoMulti",
+      "kind": "value",
+      "value": [false, false, true, false]
+    },
+    {
+      "key": "paletteSame",
+      "kind": "value",
+      "value": [true, true, true, false]
+    },
+    {
+      "key": "paletteOrder",
+      "kind": "value",
+      "value": [false, false, false, false]
+    },
+    {
+      "key": "hierarchicalSame",
+      "kind": "value",
+      "value": [true, true, true, false]
+    },
+    {
+      "key": "hierarchicalPalette",
+      "kind": "value",
+      "value": [false, false, true, false]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b0af751e8f37e7d12b204a962bc5cbe5c6739e370b548bb2940a63d6046a0b90"
+}

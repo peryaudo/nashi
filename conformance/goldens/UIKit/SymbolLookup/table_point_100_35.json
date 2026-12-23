@@ -1,0 +1,41 @@
+{
+  "probe": "UIKit/SymbolLookup/table_point_100_35",
+  "records": [
+    {
+      "key": "wallet.fill",
+      "kind": "value",
+      "value": [
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        []
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a127685acf3d9dca17589b5d9304b26cca78cd35834c2b761b6d75699770dacf"
+}

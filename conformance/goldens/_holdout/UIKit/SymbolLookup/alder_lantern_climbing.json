@@ -1,0 +1,13 @@
+{
+  "probe": "UIKit/SymbolLookup/alder_lantern_climbing",
+  "records": [
+    {
+      "key": "values",
+      "kind": "value",
+      "value": [true, false, true, false, true]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "35f2cebda47a98dd7e6cc06a686ed759a0233ae8ca7d616a60c31d4e45df5946"
+}

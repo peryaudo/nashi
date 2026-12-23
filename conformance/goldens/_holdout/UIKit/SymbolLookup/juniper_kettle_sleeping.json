@@ -1,0 +1,13 @@
+{
+  "probe": "UIKit/SymbolLookup/juniper_kettle_sleeping",
+  "records": [
+    {
+      "key": "style",
+      "kind": "value",
+      "value": [false, true, true, true]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "0b8f5560f2a895c8f151d328496f18e0df507836429c7036bee727b8c741ccec"
+}

@@ -1,0 +1,18 @@
+{
+  "probe": "UIKit/SymbolLookup/applying_nil_argument",
+  "records": [
+    {
+      "key": "identical",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "equal",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "55c9b149d6977ddb13468ee198fcd21571222eb055db1fa301fb0d37a2f2bdbb"
+}

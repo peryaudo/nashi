@@ -1,0 +1,42 @@
+{
+  "probe": "UIKit/SymbolLookup/font_system_bold",
+  "records": [
+    {
+      "key": "equal",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "isEqual",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "trash",
+      "kind": "value",
+      "value": [
+        [25.333333, 29.0, 2.333333, 0.0, 0.333333, 0.0, 5.666667],
+        [25.333333, 29.0, 2.333333, 0.0, 0.333333, 0.0, 5.666667]
+      ]
+    },
+    {
+      "key": "circle",
+      "kind": "value",
+      "value": [
+        [27.0, 27.0, 0.333333, 0.0, 0.333333, 0.0, 5.666667],
+        [27.0, 27.0, 0.333333, 0.0, 0.333333, 0.0, 5.666667]
+      ]
+    },
+    {
+      "key": "chevron.right",
+      "kind": "value",
+      "value": [
+        [17.666667, 23.666667, -1.333333, 0.0, -1.333333, 0.0, 4.0],
+        [17.666667, 23.666667, -1.333333, 0.0, -1.333333, 0.0, 4.0]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "102c10cdea292afacdcd2149b8febe308fb451ff87c7908c03a7fbede52fab4a"
+}

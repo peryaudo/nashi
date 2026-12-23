@@ -1,0 +1,13 @@
+{
+  "probe": "UIKit/SymbolLookup/marble_lantern_turning",
+  "records": [
+    {
+      "key": "size",
+      "kind": "value",
+      "value": [23.666667, 17.333333]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a4701e5c4dddefd04d4222550c13c8dbcb9e894c3f8f9d30cb07fba7e761737f"
+}

@@ -1,0 +1,18 @@
+{
+  "probe": "UIKit/SymbolLookup/ember_lantern_resting",
+  "records": [
+    {
+      "key": "values",
+      "kind": "value",
+      "value": [false, true]
+    },
+    {
+      "key": "applied",
+      "kind": "value",
+      "value": [true, false, false]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "86348420dd0375d54ee646c96a8592539663da4fb568ef92d079c7b395c5be8d"
+}

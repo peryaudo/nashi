@@ -1,0 +1,58 @@
+{
+  "probe": "UIKit/SymbolLookup/enum_mode_values",
+  "records": [
+    {
+      "key": "colorRaw",
+      "kind": "value",
+      "value": [0, 1, 2]
+    },
+    {
+      "key": "variableRaw",
+      "kind": "value",
+      "value": [0, 1, 2]
+    },
+    {
+      "key": "color-1",
+      "kind": "value",
+      "value": -1
+    },
+    {
+      "key": "variable-1",
+      "kind": "value",
+      "value": -1
+    },
+    {
+      "key": "color0",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "variable0",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "color3",
+      "kind": "value",
+      "value": 3
+    },
+    {
+      "key": "variable3",
+      "kind": "value",
+      "value": 3
+    },
+    {
+      "key": "color99",
+      "kind": "value",
+      "value": 99
+    },
+    {
+      "key": "variable99",
+      "kind": "value",
+      "value": 99
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "80d0ea222e61fc8b94c03997de5d6ffe4557ad119f21808cd204fa23138f4726"
+}

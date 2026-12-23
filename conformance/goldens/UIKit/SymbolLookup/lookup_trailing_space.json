@@ -1,0 +1,23 @@
+{
+  "probe": "UIKit/SymbolLookup/lookup_trailing_space",
+  "records": [
+    {
+      "key": "plain",
+      "kind": "value",
+      "value": "nil"
+    },
+    {
+      "key": "configured",
+      "kind": "value",
+      "value": "nil"
+    },
+    {
+      "key": "compatible",
+      "kind": "value",
+      "value": "nil"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "3e85a42295fdf1b6efb4cf9ed3d39b67617219110e34e810aca145fd816c3b2c"
+}

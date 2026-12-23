@@ -1,0 +1,28 @@
+{
+  "probe": "UIKit/SymbolLookup/osprey_mason_turning",
+  "records": [
+    {
+      "key": "template",
+      "kind": "value",
+      "value": [true, false, false, true]
+    },
+    {
+      "key": "templateBaseline",
+      "kind": "value",
+      "value": 6.0
+    },
+    {
+      "key": "shifted",
+      "kind": "value",
+      "value": [true, false, false, true]
+    },
+    {
+      "key": "shiftedBaseline",
+      "kind": "value",
+      "value": -2.0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "185bcb65efdb00ffad0d29813e575220b7029bac894c3c02c7c8a0bf18a177b7"
+}

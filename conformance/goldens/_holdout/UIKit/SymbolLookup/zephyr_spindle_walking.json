@@ -1,0 +1,18 @@
+{
+  "probe": "UIKit/SymbolLookup/zephyr_spindle_walking",
+  "records": [
+    {
+      "key": "values",
+      "kind": "value",
+      "value": [true, false, false]
+    },
+    {
+      "key": "mode",
+      "kind": "value",
+      "value": 1
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d4bf2b83c86313663febe56a448716386de77b5c7102d605067339db3f1b1d48"
+}

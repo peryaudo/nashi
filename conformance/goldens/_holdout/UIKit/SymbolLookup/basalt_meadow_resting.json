@@ -1,0 +1,23 @@
+{
+  "probe": "UIKit/SymbolLookup/basalt_meadow_resting",
+  "records": [
+    {
+      "key": "scale",
+      "kind": "value",
+      "value": [-1, 0, 3]
+    },
+    {
+      "key": "kept",
+      "kind": "value",
+      "value": [42, -7]
+    },
+    {
+      "key": "fontWeights",
+      "kind": "value",
+      "value": [0.56, -0.6, 0.3]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e312e40a25aff62ff5099724cc29375f76823c63cf6f2c635cb14c7a50196047"
+}

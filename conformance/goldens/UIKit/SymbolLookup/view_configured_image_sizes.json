@@ -1,0 +1,32 @@
+{
+  "probe": "UIKit/SymbolLookup/view_configured_image_sizes",
+  "records": [
+    {
+      "key": "trash",
+      "kind": "value",
+      "value": [
+        [50.0, 56.333333],
+        [
+          [50.0, 40.666667],
+          [50.0, 56.333333],
+          [50.0, 56.333333]
+        ]
+      ]
+    },
+    {
+      "key": "circle",
+      "kind": "value",
+      "value": [
+        [52.333333, 52.333333],
+        [
+          [52.333333, 40.666667],
+          [52.333333, 52.333333],
+          [52.333333, 52.333333]
+        ]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e8b42ffcc08acde1ba48feea59104b9e65ede9ee5e9da4d0eb307e818b2b73ff"
+}

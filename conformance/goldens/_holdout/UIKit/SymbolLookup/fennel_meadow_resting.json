@@ -1,0 +1,128 @@
+{
+  "probe": "UIKit/SymbolLookup/fennel_meadow_resting",
+  "records": [
+    {
+      "key": "pencil.slash",
+      "kind": "value",
+      "value": [17.333333, 16.333333, -1.666667, 0.0, -2.333333, 0.0, 1.666667]
+    },
+    {
+      "key": "arrow.down.right.and.arrow.up.left",
+      "kind": "value",
+      "value": [20.333333, 18.666667, -1.0, 0.0, -0.666667, 0.0, 3.333333]
+    },
+    {
+      "key": "message",
+      "kind": "value",
+      "value": [22.0, 18.333333, -0.333333, 0.0, -1.666667, 0.0, 2.333333]
+    },
+    {
+      "key": "tray",
+      "kind": "value",
+      "value": [23.666667, 16.333333, -2.0, 0.0, -2.0, 0.0, 2.0]
+    },
+    {
+      "key": "speaker.wave.2.fill",
+      "kind": "value",
+      "value": [24.0, 16.666667, -2.0, 0.0, -1.666667, 0.0, 2.333333]
+    },
+    {
+      "key": "5.arrow.trianglehead.counterclockwise",
+      "kind": "value",
+      "value": [19.666667, 21.0, 1.333333, 0.0, -0.666667, 0.0, 3.333333]
+    },
+    {
+      "key": "link",
+      "kind": "value",
+      "value": [21.333333, 20.666667, 0.0, 0.0, 0.333333, 0.0, 4.333333]
+    },
+    {
+      "key": "magnifyingglass",
+      "kind": "value",
+      "value": [20.333333, 18.666667, -1.0, 0.0, -0.666667, 0.0, 3.333333]
+    },
+    {
+      "key": "chevron.down.2",
+      "kind": "value",
+      "value": [18.666667, 17.666667, -1.333333, 0.0, -1.333333, 0.0, 2.666667]
+    },
+    {
+      "key": "box.truck",
+      "kind": "value",
+      "value": [28.333333, 20.0, -0.333333, 0.0, 0.0, 0.0, 4.0]
+    },
+    {
+      "key": "text.book.closed",
+      "kind": "value",
+      "value": [18.0, 20.0, -0.333333, 0.0, 0.0, 0.0, 4.0]
+    },
+    {
+      "key": "ant",
+      "kind": "value",
+      "value": [18.333333, 22.0, 1.0, 0.0, 0.666667, 0.0, 4.666667]
+    },
+    {
+      "key": "face.smiling.inverse",
+      "kind": "value",
+      "value": [19.666667, 19.0, -0.666667, 0.0, -0.666667, 0.0, 3.333333]
+    },
+    {
+      "key": "slider.horizontal.3",
+      "kind": "value",
+      "value": [21.0, 16.333333, -2.0, 0.0, -2.0, 0.0, 2.0]
+    },
+    {
+      "key": "cellularbars",
+      "kind": "value",
+      "value": [25.333333, 16.666667, -2.0, 0.0, -1.666667, 0.0, 2.333333]
+    },
+    {
+      "key": "gauge.with.dots.needle.bottom.100percent",
+      "kind": "value",
+      "value": [19.666667, 19.0, -0.666667, 0.0, -0.666667, 0.0, 3.333333]
+    },
+    {
+      "key": "face.smiling",
+      "kind": "value",
+      "value": [19.666667, 19.0, -0.666667, 0.0, -0.666667, 0.0, 3.333333]
+    },
+    {
+      "key": "cup.and.saucer.fill",
+      "kind": "value",
+      "value": [25.666667, 18.333333, -1.0, 0.0, -1.0, 0.0, 3.0]
+    },
+    {
+      "key": "lock.open",
+      "kind": "value",
+      "value": [21.333333, 18.333333, -1.0, 0.0, -1.0, 0.0, 3.0]
+    },
+    {
+      "key": "chart.bar.fill",
+      "kind": "value",
+      "value": [25.0, 17.666667, -1.333333, 0.0, -1.333333, 0.0, 2.666667]
+    },
+    {
+      "key": "trash.slash",
+      "kind": "value",
+      "value": [18.333333, 20.666667, 0.666667, 0.0, -0.333333, 0.0, 3.666667]
+    },
+    {
+      "key": "checkmark.icloud",
+      "kind": "value",
+      "value": [23.666667, 16.666667, -1.333333, 0.0, -2.333333, 0.0, 1.666667]
+    },
+    {
+      "key": "text.append",
+      "kind": "value",
+      "value": [21.0, 16.666667, -2.0, 0.0, -1.666667, 0.0, 2.333333]
+    },
+    {
+      "key": "shippingbox",
+      "kind": "value",
+      "value": [21.0, 20.333333, -0.333333, 0.0, 0.333333, 0.0, 4.333333]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "39e1078989fc6a0063e0162aad16db845ad6763d84972131586c7ee18d240743"
+}

@@ -1,0 +1,33 @@
+{
+  "probe": "UIKit/SymbolLookup/plain_configuration_locale",
+  "records": [
+    {
+      "key": "locale",
+      "kind": "value",
+      "value": "ja_JP"
+    },
+    {
+      "key": "traitsNil",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "symbolClass",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "nilLocale",
+      "kind": "value",
+      "value": "nil"
+    },
+    {
+      "key": "nilTraits",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b353cb4f70d46ee81784cbb5ddb2b7ff5e01c0979b688fe623c157b3120ed83a"
+}

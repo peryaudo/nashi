@@ -1,0 +1,43 @@
+{
+  "probe": "UIKit/SymbolLookup/drift_kettle_walking",
+  "records": [
+    {
+      "key": "0",
+      "kind": "value",
+      "value": [true, true, true]
+    },
+    {
+      "key": "1",
+      "kind": "value",
+      "value": [true, true, true]
+    },
+    {
+      "key": "2",
+      "kind": "value",
+      "value": [true, true, true]
+    },
+    {
+      "key": "3",
+      "kind": "value",
+      "value": [true, true, true]
+    },
+    {
+      "key": "4",
+      "kind": "value",
+      "value": [true, true, true]
+    },
+    {
+      "key": "5",
+      "kind": "value",
+      "value": [true, true, true]
+    },
+    {
+      "key": "6",
+      "kind": "value",
+      "value": [true, true, true]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "90bbd672b401aa17ac3a44dbdf080d15e3c1027c5d374b80837e28e27141d1e1"
+}

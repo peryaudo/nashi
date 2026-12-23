@@ -1,0 +1,58 @@
+{
+  "probe": "UIKit/SymbolLookup/weight_to_font_weight",
+  "records": [
+    {
+      "key": "0",
+      "kind": "value",
+      "value": 0.0
+    },
+    {
+      "key": "1",
+      "kind": "value",
+      "value": -0.8
+    },
+    {
+      "key": "2",
+      "kind": "value",
+      "value": -0.6
+    },
+    {
+      "key": "3",
+      "kind": "value",
+      "value": -0.4
+    },
+    {
+      "key": "4",
+      "kind": "value",
+      "value": 0.0
+    },
+    {
+      "key": "5",
+      "kind": "value",
+      "value": 0.23
+    },
+    {
+      "key": "6",
+      "kind": "value",
+      "value": 0.3
+    },
+    {
+      "key": "7",
+      "kind": "value",
+      "value": 0.4
+    },
+    {
+      "key": "8",
+      "kind": "value",
+      "value": 0.56
+    },
+    {
+      "key": "9",
+      "kind": "value",
+      "value": 0.62
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "deb1edbaa383c7ad1510941f8ef034065a5a6d416bb7fd9cceec7fdbef3835dc"
+}

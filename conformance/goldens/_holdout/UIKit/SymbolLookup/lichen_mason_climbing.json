@@ -1,0 +1,23 @@
+{
+  "probe": "UIKit/SymbolLookup/lichen_mason_climbing",
+  "records": [
+    {
+      "key": "calendar",
+      "kind": "value",
+      "value": [true, true, true, true]
+    },
+    {
+      "key": "link",
+      "kind": "value",
+      "value": [true, true, true, true]
+    },
+    {
+      "key": "different",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "6ec7138891a34931025c2bbb6ab2a90f825aead86cfec7048aee6468c036b61e"
+}

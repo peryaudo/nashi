@@ -1,0 +1,136 @@
+{
+  "probe": "UIKit/SymbolLookup/tallow_orchard_resting",
+  "records": [
+    {
+      "key": "rectangle.leftthird.inset.filled",
+      "kind": "value",
+      "value": [
+        [39.0, 29.333333],
+        [39.0, 33.333333]
+      ]
+    },
+    {
+      "key": "rectangle.expand.vertical",
+      "kind": "value",
+      "value": [
+        [37.666667, 36.666667],
+        [37.666667, 33.333333]
+      ]
+    },
+    {
+      "key": "book.closed",
+      "kind": "value",
+      "value": [
+        [29.666667, 33.333333],
+        [29.666667, 33.333333]
+      ]
+    },
+    {
+      "key": "exclamationmark.triangle",
+      "kind": "value",
+      "value": [
+        [34.0, 30.0],
+        [34.0, 33.333333]
+      ]
+    },
+    {
+      "key": "shield.checkerboard",
+      "kind": "value",
+      "value": [
+        [29.666667, 31.666667],
+        [29.666667, 33.333333]
+      ]
+    },
+    {
+      "key": "sun.min.fill",
+      "kind": "value",
+      "value": [
+        [32.0, 31.333333],
+        [32.0, 33.333333]
+      ]
+    },
+    {
+      "key": "person.crop.circle.badge.plus",
+      "kind": "value",
+      "value": [
+        [37.333333, 34.0],
+        [32.666667, 33.333333]
+      ]
+    },
+    {
+      "key": "checklist.unchecked",
+      "kind": "value",
+      "value": [
+        [37.333333, 31.666667],
+        [37.333333, 33.333333]
+      ]
+    },
+    {
+      "key": "star.fill",
+      "kind": "value",
+      "value": [
+        [36.333333, 33.333333],
+        [36.333333, 33.333333]
+      ]
+    },
+    {
+      "key": "rectangle.stack.badge.minus",
+      "kind": "value",
+      "value": [
+        [40.0, 38.333333],
+        [35.666667, 33.333333]
+      ]
+    },
+    {
+      "key": "tray.and.arrow.up",
+      "kind": "value",
+      "value": [
+        [39.0, 36.333333],
+        [39.0, 33.333333]
+      ]
+    },
+    {
+      "key": "plusminus.circle.fill",
+      "kind": "value",
+      "value": [
+        [32.666667, 32.0],
+        [32.666667, 33.333333]
+      ]
+    },
+    {
+      "key": "list.clipboard.fill",
+      "kind": "value",
+      "value": [
+        [29.666667, 39.0],
+        [29.666667, 33.333333]
+      ]
+    },
+    {
+      "key": "circlebadge.fill",
+      "kind": "value",
+      "value": [
+        [25.666667, 25.0],
+        [25.666667, 33.333333]
+      ]
+    },
+    {
+      "key": "checkmark.icloud.fill",
+      "kind": "value",
+      "value": [
+        [39.333333, 28.0],
+        [39.333333, 33.333333]
+      ]
+    },
+    {
+      "key": "rectangle.and.pencil.and.ellipsis",
+      "kind": "value",
+      "value": [
+        [47.666667, 33.333333],
+        [47.666667, 33.333333]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ef454d7fe03eebb00e6e0e7dcf8e6d3e37503954fa663847a9592112821dd070"
+}

@@ -1,0 +1,33 @@
+{
+  "probe": "UIKit/SymbolLookup/applying_plain_traits",
+  "records": [
+    {
+      "key": "symbolClass",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "equalsReceiver",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "style",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "reversedSymbolClass",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "reversedStyle",
+      "kind": "value",
+      "value": 2
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7808fd3c8cb2c5e9dd5b31fa9d0cd21284d59ae2ac6fa468d7c89c20780bd630"
+}

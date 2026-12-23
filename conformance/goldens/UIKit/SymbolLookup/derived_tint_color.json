@@ -1,0 +1,39 @@
+{
+  "probe": "UIKit/SymbolLookup/derived_tint_color",
+  "records": [
+    {
+      "key": "image",
+      "kind": "value",
+      "value": {
+        "baseline": [8.666667],
+        "insets": [2.333333, 0.0, -1.0, 0.0],
+        "scale": 3.0,
+        "size": [44.0, 49.0],
+        "symbol": true
+      }
+    },
+    {
+      "key": "configuration",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "mode",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "flips",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "equal",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "01ef3537bedc725b14c4c6d706d771e88cc26b64ef21d93ebf70b973366ce341"
+}

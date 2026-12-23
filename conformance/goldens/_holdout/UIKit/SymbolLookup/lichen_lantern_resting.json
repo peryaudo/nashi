@@ -1,0 +1,18 @@
+{
+  "probe": "UIKit/SymbolLookup/lichen_lantern_resting",
+  "records": [
+    {
+      "key": "values",
+      "kind": "value",
+      "value": [true, false]
+    },
+    {
+      "key": "style",
+      "kind": "value",
+      "value": 2
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "742f7b28a6ff3216562bcc359ac654513b7a08bf701c27caf2d53a1c5d7dcb35"
+}

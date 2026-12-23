@@ -1,0 +1,33 @@
+{
+  "probe": "UIKit/SymbolLookup/configuration_of_configured_symbol",
+  "records": [
+    {
+      "key": "equalsGiven",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "isEqualGiven",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "identicalGiven",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "configurationEqualsGiven",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "traitsNil",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "3f776214f5e76b110e5df23ef3f2f54b6c381adaf50dc97e6561a1a820e44edb"
+}

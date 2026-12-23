@@ -1,0 +1,23 @@
+{
+  "probe": "UIKit/SymbolLookup/lookup_empty",
+  "records": [
+    {
+      "key": "plain",
+      "kind": "value",
+      "value": "nil"
+    },
+    {
+      "key": "configured",
+      "kind": "value",
+      "value": "nil"
+    },
+    {
+      "key": "compatible",
+      "kind": "value",
+      "value": "nil"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "3ccef4531f8eae2a08e86f66838ca9fb8df4d725a247117477153b54bd22935c"
+}

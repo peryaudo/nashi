@@ -1,0 +1,18 @@
+{
+  "probe": "UIKit/SymbolLookup/russet_mason_walking",
+  "records": [
+    {
+      "key": "values",
+      "kind": "value",
+      "value": [false, false, false]
+    },
+    {
+      "key": "mode",
+      "kind": "value",
+      "value": 0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "3794d396efbd81748c394193614bab7ef914aabeb6790b5383fc3ab8fe143660"
+}

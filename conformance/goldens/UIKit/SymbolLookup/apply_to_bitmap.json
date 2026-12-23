@@ -1,0 +1,28 @@
+{
+  "probe": "UIKit/SymbolLookup/apply_to_bitmap",
+  "records": [
+    {
+      "key": "bitmap",
+      "kind": "value",
+      "value": {
+        "equal": false,
+        "identical": false,
+        "present": true,
+        "size": [12.0, 8.0]
+      }
+    },
+    {
+      "key": "empty",
+      "kind": "value",
+      "value": {
+        "equal": false,
+        "identical": false,
+        "present": true,
+        "size": [0.0, 0.0]
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "96dfa65764886b63ddf5a966bd6e2307b4076ff8049c9240958f6ca83563cbd3"
+}

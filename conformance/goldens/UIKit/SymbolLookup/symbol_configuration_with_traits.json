@@ -1,0 +1,43 @@
+{
+  "probe": "UIKit/SymbolLookup/symbol_configuration_with_traits",
+  "records": [
+    {
+      "key": "symbolClass",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "style",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "equal",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "isEqual",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "receiverTraitsNil",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "nilTraits",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "nilTraitsIdentical",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a815efdaffebcbbf1adfe8e5a7687a3c2abe9f8b0b2cd4a19d8e04aa064f82b6"
+}

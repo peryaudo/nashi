@@ -1,0 +1,28 @@
+{
+  "probe": "UIKit/SymbolLookup/view_preferred_default",
+  "records": [
+    {
+      "key": "nil",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "identical",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "equal",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "cleared",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "6d86c5cd5d9e3b015e1c738301c5c139170882f79fa850cdbc4862e0a5aae76d"
+}

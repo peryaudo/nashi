@@ -1,0 +1,23 @@
+{
+  "probe": "UIKit/SymbolLookup/cedar_lantern_turning",
+  "records": [
+    {
+      "key": "default",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "values",
+      "kind": "value",
+      "value": [true, true]
+    },
+    {
+      "key": "reset",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "851e30869df964d8508feeaa9bee8f0f221c248462a7288fa2584e02402b2562"
+}

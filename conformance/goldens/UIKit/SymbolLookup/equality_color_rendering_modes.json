@@ -1,0 +1,43 @@
+{
+  "probe": "UIKit/SymbolLookup/equality_color_rendering_modes",
+  "records": [
+    {
+      "key": "0",
+      "kind": "value",
+      "value": [true, false, false, true, false]
+    },
+    {
+      "key": "applied0",
+      "kind": "value",
+      "value": [true, false]
+    },
+    {
+      "key": "1",
+      "kind": "value",
+      "value": [false, true, false, false, false]
+    },
+    {
+      "key": "applied1",
+      "kind": "value",
+      "value": [false, false]
+    },
+    {
+      "key": "2",
+      "kind": "value",
+      "value": [false, false, true, false, false]
+    },
+    {
+      "key": "applied2",
+      "kind": "value",
+      "value": [false, false]
+    },
+    {
+      "key": "latterWins",
+      "kind": "value",
+      "value": [false, true]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f06e8e599056aad89b89f36ba9a85cfaf69aa319f41060d362dd74f409ae23d3"
+}

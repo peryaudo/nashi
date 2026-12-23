@@ -1,0 +1,50 @@
+{
+  "probe": "UIKit/SymbolLookup/apply_to_symbol",
+  "records": [
+    {
+      "key": "result",
+      "kind": "value",
+      "value": {
+        "baseline": [8.666667],
+        "insets": [0.333333, 0.0, 0.333333, 0.0],
+        "scale": 3.0,
+        "size": [41.333333, 41.333333],
+        "symbol": true
+      }
+    },
+    {
+      "key": "configuration",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "identical",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "receiver",
+      "kind": "value",
+      "value": {
+        "baseline": [3.333333],
+        "insets": [-0.666667, 0.0, -0.666667, 0.0],
+        "scale": 3.0,
+        "size": [19.666667, 19.0],
+        "symbol": true
+      }
+    },
+    {
+      "key": "receiverUnspecified",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "equalsLookup",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "93ffa12326126d56cb75d3d20b20abe3205e66cf8ec2a3f0ad4a768350c380e9"
+}

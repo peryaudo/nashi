@@ -1,0 +1,38 @@
+{
+  "probe": "UIKit/SymbolLookup/enum_weight_values",
+  "records": [
+    {
+      "key": "raw",
+      "kind": "value",
+      "value": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]
+    },
+    {
+      "key": "init-1",
+      "kind": "value",
+      "value": -1
+    },
+    {
+      "key": "init0",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "init9",
+      "kind": "value",
+      "value": 9
+    },
+    {
+      "key": "init10",
+      "kind": "value",
+      "value": 10
+    },
+    {
+      "key": "init99",
+      "kind": "value",
+      "value": 99
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "9bb1f8ff0fc4d69bcb0aae012d918c0e0f0fb33d9410cd960678aca209394284"
+}

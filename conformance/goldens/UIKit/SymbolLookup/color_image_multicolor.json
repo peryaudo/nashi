@@ -1,0 +1,40 @@
+{
+  "probe": "UIKit/SymbolLookup/color_image_multicolor",
+  "records": [
+    {
+      "key": "trash",
+      "kind": "value",
+      "value": {
+        "equalsPlain": false,
+        "image": {
+          "baseline": [3.666667],
+          "insets": [0.666667, 0.0, -0.333333, 0.0],
+          "scale": 3.0,
+          "size": [19.0, 20.666667],
+          "symbol": true
+        },
+        "mode": 0,
+        "sameConfiguration": false
+      }
+    },
+    {
+      "key": "person.badge.plus",
+      "kind": "value",
+      "value": {
+        "equalsPlain": false,
+        "image": {
+          "baseline": [6.666667],
+          "insets": [-1.666667, 0.0, 2.666667, 3.0],
+          "scale": 3.0,
+          "size": [22.0, 21.333333],
+          "symbol": true
+        },
+        "mode": 0,
+        "sameConfiguration": false
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a0aac4cda85a0ad5a408805c8a34e13b5b080f8b99c2bd87a8678b3108cdcabb"
+}

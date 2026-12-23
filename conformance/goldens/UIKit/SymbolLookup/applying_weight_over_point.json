@@ -1,0 +1,44 @@
+{
+  "probe": "UIKit/SymbolLookup/applying_weight_over_point",
+  "records": [
+    {
+      "key": "equalsFirst",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "equalsSecond",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "identicalFirst",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "identicalSecond",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "combined",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "image",
+      "kind": "value",
+      "value": {
+        "baseline": [25.666667],
+        "insets": [11.333333, 0.0, 1.666667, 0.0],
+        "scale": 3.0,
+        "size": [116.666667, 132.333333],
+        "symbol": true
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "4f773cdd1a8ede7233d3ca55467a8c3fac2f4c9625e9848aa41cb8a45afa1aed"
+}

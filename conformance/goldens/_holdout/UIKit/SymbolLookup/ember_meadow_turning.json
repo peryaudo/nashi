@@ -1,0 +1,128 @@
+{
+  "probe": "UIKit/SymbolLookup/ember_meadow_turning",
+  "records": [
+    {
+      "key": "internaldrive.fill",
+      "kind": "value",
+      "value": [38.333333, 27.0, -3.333333, 0.0, -3.0, 0.0, 3.666667]
+    },
+    {
+      "key": "drop.fill",
+      "kind": "value",
+      "value": [23.666667, 32.0, -0.666667, 0.0, -0.666667, 0.0, 6.0]
+    },
+    {
+      "key": "photo.on.rectangle.angled",
+      "kind": "value",
+      "value": [41.666667, 33.333333, 0.666667, 0.0, -0.666667, 0.0, 6.0]
+    },
+    {
+      "key": "bell.and.waves.left.and.right",
+      "kind": "value",
+      "value": [53.666667, 32.333333, -0.666667, 0.0, -0.333333, 0.0, 6.333333]
+    },
+    {
+      "key": "icloud.and.arrow.down",
+      "kind": "value",
+      "value": [39.333333, 37.333333, -0.333333, 0.0, 4.333333, 0.0, 11.0]
+    },
+    {
+      "key": "chevron.right",
+      "kind": "value",
+      "value": [20.666667, 28.0, -2.666667, 0.0, -2.666667, 0.0, 4.0]
+    },
+    {
+      "key": "3.circle.fill",
+      "kind": "value",
+      "value": [32.666667, 32.0, -0.666667, 0.0, -0.666667, 0.0, 6.0]
+    },
+    {
+      "key": "goforward.10",
+      "kind": "value",
+      "value": [32.666667, 35.0, 2.333333, 0.0, -0.666667, 0.0, 6.0]
+    },
+    {
+      "key": "chevron.compact.up",
+      "kind": "value",
+      "value": [31.333333, 11.0, -11.0, 0.0, -11.333333, 0.0, -4.666667]
+    },
+    {
+      "key": "person.crop.circle",
+      "kind": "value",
+      "value": [32.666667, 32.0, -0.666667, 0.0, -0.666667, 0.0, 6.0]
+    },
+    {
+      "key": "text.document",
+      "kind": "value",
+      "value": [29.666667, 33.333333, 0.0, 0.0, 0.0, 0.0, 6.666667]
+    },
+    {
+      "key": "ellipsis.circle.fill",
+      "kind": "value",
+      "value": [32.666667, 32.0, -0.666667, 0.0, -0.666667, 0.0, 6.0]
+    },
+    {
+      "key": "person.circle.fill",
+      "kind": "value",
+      "value": [32.666667, 32.0, -0.666667, 0.0, -0.666667, 0.0, 6.0]
+    },
+    {
+      "key": "chevron.forward",
+      "kind": "value",
+      "value": [20.666667, 28.0, -2.666667, 0.0, -2.666667, 0.0, 4.0]
+    },
+    {
+      "key": "document.badge.gearshape",
+      "kind": "value",
+      "value": [34.333333, 38.0, 0.0, 4.333333, 4.666667, 0.0, 11.333333]
+    },
+    {
+      "key": "speaker.slash",
+      "kind": "value",
+      "value": [29.333333, 33.333333, -1.0, 0.333333, 1.0, 1.0, 7.666667]
+    },
+    {
+      "key": "1.circle.fill",
+      "kind": "value",
+      "value": [32.666667, 32.0, -0.666667, 0.0, -0.666667, 0.0, 6.0]
+    },
+    {
+      "key": "icloud.and.arrow.up",
+      "kind": "value",
+      "value": [39.333333, 36.333333, -0.333333, 0.0, 3.333333, 0.0, 10.0]
+    },
+    {
+      "key": "house.fill",
+      "kind": "value",
+      "value": [39.333333, 33.0, 0.0, 0.0, -0.333333, 0.0, 6.333333]
+    },
+    {
+      "key": "square.on.square.dashed",
+      "kind": "value",
+      "value": [35.666667, 32.666667, -0.333333, 0.0, -0.333333, 0.0, 6.333333]
+    },
+    {
+      "key": "globe.americas.fill",
+      "kind": "value",
+      "value": [32.666667, 32.0, -0.666667, 0.0, -0.666667, 0.0, 6.0]
+    },
+    {
+      "key": "bubbles.and.sparkles",
+      "kind": "value",
+      "value": [35.666667, 32.0, -0.666667, 0.0, -0.666667, 0.0, 6.0]
+    },
+    {
+      "key": "text.below.photo",
+      "kind": "value",
+      "value": [35.0, 39.0, 2.666667, 0.0, 3.0, 0.0, 9.666667]
+    },
+    {
+      "key": "birthday.cake",
+      "kind": "value",
+      "value": [38.333333, 35.333333, 1.0, 0.0, 1.0, 0.0, 7.666667]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "89b198dd5df893faa5a4c13bdb275351482f41e069ec415e310cf4adb509d7ba"
+}

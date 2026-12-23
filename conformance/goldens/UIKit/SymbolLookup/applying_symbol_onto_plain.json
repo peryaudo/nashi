@@ -1,0 +1,38 @@
+{
+  "probe": "UIKit/SymbolLookup/applying_symbol_onto_plain",
+  "records": [
+    {
+      "key": "symbolClass",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "equalsArgument",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "equalsReceiver",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "style",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "imageConfigurationEqualsArgument",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "imageUnspecified",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "42a9ad4f6d3161b4dc5e21fdf67e29a594ba08137d5f900f8429df2af89281d2"
+}
