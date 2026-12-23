@@ -38,7 +38,7 @@ extension NSString {
                              context: NSStringDrawingContext?) -> CGRect {
         TextMeasurement(self as String, attributes: attributes,
                         member: "NSString.boundingRect(with:options:attributes:context:)")
-            .bounds(size, options: options, context: context)
+            .bounds(size, options: options, context: context, shrinks: false)
     }
 }
 
@@ -49,7 +49,7 @@ extension NSAttributedString {
     public func boundingRect(with size: CGSize, options: NSStringDrawingOptions = [],
                              context: NSStringDrawingContext?) -> CGRect {
         TextMeasurement(self, member: "NSAttributedString.boundingRect(with:options:context:)")
-            .bounds(size, options: options, context: context)
+            .bounds(size, options: options, context: context, shrinks: true)
     }
 }
 
@@ -243,17 +243,27 @@ struct TextMeasurement {
     /// The last visible line cut to end in an ellipsis: its advance and its metrics.
     private func truncated(_ line: Line, to limit: CGFloat) -> (width: CGFloat, metrics: Metrics) {
         let start = line.range.lowerBound
-        var end = line.paragraphEnd
-        while true {
+        func cut(at end: Int) -> (width: CGFloat, fonts: [UIFont]) {
+            var end = end
             // White space before the ellipsis is left out.
             while end > start, Self.isSpace(characters[end - 1]) { end -= 1 }
             let font = end > start ? fonts[end - 1] : fonts[min(start, fonts.count - 1)]
-            let advance = width(Array(characters[start..<end]) + ["\u{2026}"], Array(fonts[start..<end]) + [font])
-            if advance <= limit || end == start {
-                return (advance, metrics(Array(fonts[start..<end]) + [font]))
-            }
-            end -= 1
+            let cutFonts = Array(fonts[start..<end]) + [font]
+            return (width(Array(characters[start..<end]) + ["\u{2026}"], cutFonts), cutFonts)
         }
+        // Doubling and then halving shapes only prefixes near the length that fits, however
+        // long the hard line is.
+        var fitting = start
+        var tooLong = line.paragraphEnd + 1
+        var step = max(1, line.range.count)
+        while fitting + 1 < tooLong {
+            let end = tooLong > line.paragraphEnd
+                ? min(start + step, line.paragraphEnd) : fitting + (tooLong - fitting) / 2
+            if cut(at: end).width <= limit { fitting = end } else { tooLong = end }
+            step *= 2
+        }
+        let result = cut(at: fitting)
+        return (result.width, metrics(result.fonts))
     }
 
     /// The rectangle of the ink of one line, from its baseline origin.
@@ -279,11 +289,15 @@ struct TextMeasurement {
     }
 
     func size() -> CGSize {
-        bounds(CGSize(width: CGFloat.infinity, height: .infinity), options: .usesLineFragmentOrigin, context: nil).size
+        bounds(CGSize(width: CGFloat.infinity, height: .infinity), options: .usesLineFragmentOrigin,
+               context: nil, shrinks: false).size
     }
 
-    func bounds(_ limit: CGSize, options: NSStringDrawingOptions, context: NSStringDrawingContext?) -> CGRect {
-        let (rect, scale) = layout(limit, options: options, minimumScaleFactor: context?.minimumScaleFactor ?? 0)
+    /// `shrinks` is whether the method honors the context's minimum scale factor.
+    func bounds(_ limit: CGSize, options: NSStringDrawingOptions, context: NSStringDrawingContext?,
+                shrinks: Bool) -> CGRect {
+        let minimum = shrinks ? context?.minimumScaleFactor ?? 0 : 0
+        let (rect, scale) = layout(limit, options: options, minimumScaleFactor: minimum)
         context?.usedScaleFactor = scale
         context?.usedBounds = rect
         return rect
@@ -335,6 +349,18 @@ struct TextMeasurement {
         let lines = hard.flatMap { wrapped($0, to: limit.width).lines }
         let heights = lines.map { height($0, options) }
 
+        // Device metrics take every line whatever the height, and the ink of a single one.
+        if options.contains(.usesDeviceMetrics) {
+            if lines.count == 1 {
+                var rect = ink(lines[0].range)
+                guard rect.width <= limit.width else { nashiUnimplemented(member) }
+                rect.origin.y = 0
+                return rect
+            }
+            return CGRect(x: 0, y: 0, width: lines.map { min(width($0, trimmed: false), limit.width) }.max()!,
+                          height: heights.reduce(0, +))
+        }
+
         // Only whole lines within the height are kept, and always one.
         var height = heights[0]
         var count = 1
@@ -348,16 +374,10 @@ struct TextMeasurement {
                 let (advance, metrics) = truncated(lines[count - 1], to: limit.width)
                 height += metrics.ascent + metrics.descent + leading(metrics, options) - heights[count - 1]
                 widths[count - 1] = advance
-            } else if !options.contains(.usesDeviceMetrics) {
+            } else {
                 // The line before the dropped ones leaves its trailing white space out.
                 widths[count - 1] = width(lines[count - 1], trimmed: true)
             }
-        }
-        if options.contains(.usesDeviceMetrics) && lines.count == 1 {
-            var rect = ink(lines[0].range)
-            guard rect.width <= limit.width else { nashiUnimplemented(member) }
-            rect.origin.y = 0
-            return rect
         }
         return CGRect(x: 0, y: 0, width: widths.map { min($0, limit.width) }.max()!, height: height)
     }

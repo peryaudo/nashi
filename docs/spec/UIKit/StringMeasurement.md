@@ -157,7 +157,8 @@ Unless a size or face is named, BIZ UDGothic regular at 20 (a character is 10 wi
 Probes are of `conformance/probes/UIKit/StringMeasurement/`; BIZ is BIZ UDGothic, Liberation is Liberation Sans.
 
 - U1, U19. `size()` equals `size(withAttributes:)` for one font, mutable strings included, and the two `boundingRect`
-  methods agree (`size_single_line`, `size_multiple_lines`, `size_mutable_after_append`, `string_matches_attributed`).
+  methods agree (`size_single_line`, `size_multiple_lines`, `size_mutable_after_append`, `string_matches_attributed`),
+  but for shrinking: the `NSString` method does not shrink, and returns a factor of 1 (`context_shrink_both_methods`).
 - U2. An empty attributed string, whatever attributes it was made with, and an empty `NSString` without attributes are
   0 by 13.8 with a descent of 2.759766; an empty `NSString` with BIZ at 20 is 0 by 20 (`empty_size`, `empty_bounds`).
 - U3. "\n", "\r", "\r\n" (once), U+000C, U+0085, U+2028 and U+2029 end a line, and a line end at the end of the text
@@ -192,7 +193,8 @@ Probes are of `conformance/probes/UIKit/StringMeasurement/`; BIZ is BIZ UDGothic
   limit, and with y 0 on one line in fragment mode; several lines in fragment mode, wrapped ones included, give the
   typographic rectangle. A blank glyph is an empty rectangle at its position, which the union takes only after another
   glyph: " " and "" give zero, "   " x and width 4.445313 (`glyph_bounds_plain`, `glyph_bounds_fragment`,
-  `glyph_bounds_blank`, `glyph_bounds_wrapped_and_narrow`).
+  `glyph_bounds_blank`, `glyph_bounds_wrapped_and_narrow`). Those several lines are all of them,
+  whatever the height limit, each with its trailing space (`glyph_bounds_wrapped_and_narrow`).
 - U14. In fragment mode, when lines are dropped, `truncatesLastVisibleLine` ends the last kept line in the longest
   prefix of the rest of its hard line that fits with U+2026, white space before the ellipsis left out. Without fragment
   mode it does nothing (`truncation_height_limits`, `truncation_long_word`, `truncation_without_fragment_origin`,
@@ -217,27 +219,28 @@ Probes are of `conformance/probes/UIKit/StringMeasurement/`; BIZ is BIZ UDGothic
 
 ## Shrinking
 
-With a context whose `minimumScaleFactor` is between 0 and 1, text shrinks whose lines are together higher than the
-height limit: all wrapped lines in fragment mode, the one line otherwise. A negative height is never met. What follows
-is inferred: it is a rule that gives every record of `context_shrink_square_words`, `context_shrink_square_long_word`,
-`context_shrink_proportional_words`, `context_shrink_proportional_long_word`, `context_shrink_hard_breaks`,
-`context_shrink_fragment`, `context_shrink_negative_height`, `context_shrink_two_fonts`, `context_shrink_with_leading`,
-`context_shrink_with_truncation` and `context_shrink_with_glyph_bounds`.
+With a context whose `minimumScaleFactor` is between 0 and 1, the attributed string's method shrinks text whose lines
+are together higher than the height limit: all wrapped lines in fragment mode, the one line otherwise. A negative height
+is never met. What follows is inferred: it is a rule that gives every record of `context_shrink_square_words`,
+`context_shrink_square_long_word`, `context_shrink_proportional_words`, `context_shrink_proportional_long_word`,
+`context_shrink_hard_breaks`, `context_shrink_fragment`, `context_shrink_negative_height`, `context_shrink_two_fonts`,
+`context_shrink_with_leading`, `context_shrink_with_truncation`, `context_shrink_with_glyph_bounds` and
+`context_shrink_both_methods`.
 
 - A factor `f` sets each point size to `f` times the size, to the nearest quarter point.
 - A factor fits when the lines at those sizes are no higher than the limit and none ends inside a word.
 - The factor is found by halving the range from the minimum to 1, until it is narrower than 0.01; while nothing above
   the minimum has fitted, halving goes on to seven steps. `actualScaleFactor` is the lower end, not rounded.
 - The rectangle is that of the text at those sizes, with the same options: whole lines within the height, truncation,
-  leading, device metrics and the plain origin apply to it.
-- Lines the height drops at that factor leave trailing white space out as in U7; device metrics do not.
+  leading, device metrics and the plain origin apply to it, as U7, U13 and U14 say.
+- An empty string is not shrunk, and the `NSString` method shrinks nothing (`context_shrink_both_methods`).
 - The height is that of the text before shrinking: of all its lines in fragment mode, whatever the limit.
 
 ## Ended the process
 
 No documented precondition is known. Every trap is `nashiUnimplemented` for behavior that is not established: text
 without a font that is not empty, another attribute, a character without a glyph, a NaN limit, device metrics of one
-line wider than the width limit in fragment mode, and a NaN `minimumScaleFactor` on text that does not fit.
+line wider than the width limit in fragment mode, and, in the attributed string's method, a NaN `minimumScaleFactor` on text that does not fit.
 
 ## Not probed
 
@@ -246,11 +249,5 @@ font settles them here.
 Also not probed, with what was chosen:
 
 - Device metrics of one line wider than the width limit in fragment mode: "a" in Liberation at width 5.
-
-Asked after another review, awaiting the oracle; until it answers, the target keeps the choice named:
-
-- Shrinking through the `NSString` method beside the attributed one, with minima up to 0.99 where nothing fits
-  (`context_shrink_both_methods`): the two agree and follow "Shrinking".
-- Shrinking an empty string (`context_shrink_both_methods`): it is not shrunk.
-- With device metrics and no context, when a height limit drops lines (`glyph_bounds_wrapped_and_narrow`): the last
-  kept line keeps its trailing space, as `context_shrink_with_glyph_bounds` records for shrunk text.
+- Device metrics with `truncatesLastVisibleLine` over several lines: no line is dropped, so none is cut. "aaa bbb ccc"
+  in Liberation at 16 at width 40 and height 18.
