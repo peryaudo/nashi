@@ -64,3 +64,4 @@ Neither has an `api-docs` entry.
   (https://developer.apple.com/documentation/testing/attachableasimage), later than the pinned 26.3, so no
   compile probe can be recorded.
 - 2026-12-18 The functions of `CFData` and `CFURL`: they belong to the area `CoreFoundation/Basics`.
+- Review finding open, not verified against the oracle: `Sources/CoreGraphics/CGImage.swift`:90: Whether later changes of an NSMutableData are seen through CGImage(maskWidth:) with bitsPerPixel 8 and fewer bitsPerComponent, or through cropping(to:) at a whole-byte offset, of an image over it. The target copies the bytes when these are made.
