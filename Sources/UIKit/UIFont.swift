@@ -252,9 +252,9 @@ open class UIFont: NSObject, NSCopying, NSSecureCoding, @unchecked Sendable {
         hasher.combine(category)
         hasher.combine(boldFactory)
         hasher.combine(isNavigationFont)
-        // Not the base size: the fonts of two base sizes are unequal and hash alike (U11).
+        // Not the base size or a negative maximum: fonts differing in one are unequal and hash alike (U11).
         hasher.combine(scaling?.textStyle)
-        hasher.combine(scaling?.maximumPointSize)
+        hasher.combine(scaling?.maximumPointSize.flatMap { $0 > 0 ? $0 : nil })
         return hasher.finalize()
     }
 }

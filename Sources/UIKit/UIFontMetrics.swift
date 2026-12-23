@@ -74,10 +74,11 @@ open class UIFontMetrics: NSObject, @unchecked Sendable {
         if font.isScaled {
             fatalError("NSInvalidArgumentException: a font returned by UIFontMetrics was scaled again")
         }
-        // A maximum that is not positive (or is NaN) is no limit.
-        let maximum = maximumPointSize.flatMap { $0 > 0 ? $0 : nil }
-        let size = scaled(font.pointSize, traits: traits).rounded()
-        return font.scaled(to: maximum.map { min(size, $0) } ?? size, by: textStyle, maximumPointSize: maximum)
+        // Only a positive maximum limits the size. A negative one still tells the result apart (U13).
+        let maximum = maximumPointSize.flatMap { $0 == 0 || $0.isNaN ? nil : $0 }
+        var size = scaled(font.pointSize, traits: traits).rounded()
+        if let maximum, maximum > 0 { size = min(size, maximum) }
+        return font.scaled(to: size, by: textStyle, maximumPointSize: maximum)
     }
 }
 

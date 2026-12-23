@@ -90,7 +90,12 @@ The point size of a scaled font is that value rounded to the nearest whole numbe
   (`maximum_above_scaled_size`). `lineHeight` of a named font excludes its leading (`font_metrics_bold_extra_small`).
   Results of different text styles' metrics are unequal and hash differently (`equality_across_text_styles`). Results
   from base sizes 17 and 17.3 that round to one point size are unequal and hash alike (`equality_across_base_sizes`). A
-  maximum of zero gives the same object as no maximum (`equality_with_zero_maximum`).
+  maximum of zero gives the same object as no maximum (`equality_with_zero_maximum`). One size reached from different
+  categories gives one object (`equality_across_categories`). Two positive maximums that leave one size give unequal
+  results with different hashes, and so do one such maximum and none (`equality_across_positive_maximums`). A negative
+  maximum gives a result unequal to the uncapped one and to that of another negative maximum, with equal hashes
+  (`equality_with_negative_maximum`).
+- Fractional values under an unknown text style are rounded to thirds (`value_unknown_style_fractions`).
 - A view's `preferredContentSizeCategory` is `large`, detached or in a key window (`category_of_detached_view`,
   `category_of_view_in_key_window`).
 - U12: a system, bold system or preferred base keeps its face and takes the new size; a preferred font's leading grows in
@@ -101,7 +106,8 @@ The point size of a scaled font is that value rounded to the nearest whole numbe
 
 ## Not probed
 
-- NaN and infinite values (Nashi: NaN stays NaN, an infinity stays itself) and NaN or infinite maximums (NaN is no limit).
+- NaN and infinite values (Nashi: NaN stays NaN, an infinity stays itself) and NaN or infinite maximums (Nashi: NaN is as
+  zero, negative infinity as a negative maximum, positive infinity as a positive one).
 - A base whose scaled size rounds to zero (Nashi: the point size is zero).
 
 ## Probe coverage notes
