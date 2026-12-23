@@ -1423,7 +1423,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/coretext/ctfontmanagerregisterfonturls(_:_:_:_:)",
       "area": "CoreText/FontRegistration",
-      "compileProbe": null
+      "compileProbe": "CoreText/FontRegistration/compile_CTFontManagerRegisterFontURLs"
     },
     {
       "name": "CTFontManagerUnregisterFontURLs(_:_:_:)",
@@ -1441,7 +1441,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/coretext/ctfontmanagerunregisterfonturls(_:_:_:)",
       "area": "CoreText/FontRegistration",
-      "compileProbe": null
+      "compileProbe": "CoreText/FontRegistration/compile_CTFontManagerUnregisterFontURLs"
     },
     {
       "name": "CTFontManagerCopyAvailablePostScriptNames()",
@@ -1459,7 +1459,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/coretext/ctfontmanagercopyavailablepostscriptnames()",
       "area": "CoreText/FontRegistration",
-      "compileProbe": null
+      "compileProbe": "CoreText/FontRegistration/compile_CTFontManagerCopyAvailablePostScriptNames"
     },
     {
       "name": "CTFontManagerCopyAvailableFontFamilyNames()",
@@ -1477,7 +1477,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/coretext/ctfontmanagercopyavailablefontfamilynames()",
       "area": "CoreText/FontRegistration",
-      "compileProbe": null
+      "compileProbe": "CoreText/FontRegistration/compile_CTFontManagerCopyAvailableFontFamilyNames"
     },
     {
       "name": "kCTFontManagerErrorDomain",
@@ -1495,7 +1495,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/coretext/kctfontmanagererrordomain",
       "area": "CoreText/FontRegistration",
-      "compileProbe": null
+      "compileProbe": "CoreText/FontRegistration/error_constants"
     },
     {
       "name": "kCTFontManagerErrorFontURLsKey",
@@ -1513,7 +1513,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/coretext/kctfontmanagererrorfonturlskey",
       "area": "CoreText/FontRegistration",
-      "compileProbe": null
+      "compileProbe": "CoreText/FontRegistration/error_constants"
     },
     {
       "name": "CTFontManagerError",
@@ -1523,7 +1523,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/coretext/ctfontmanagererror",
       "area": "CoreText/FontRegistration",
-      "compileProbe": null,
+      "compileProbe": "CoreText/FontRegistration/compile_type_CTFontManagerError",
       "membersTranscribed": true
     },
     {
@@ -1534,7 +1534,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/coretext/ctfontmanagererror",
       "area": "CoreText/FontRegistration",
-      "compileProbe": null
+      "compileProbe": "CoreText/FontRegistration/compile_conformances_CTFontManagerError"
     },
     {
       "name": "CTFontManagerError:Equatable",
@@ -1544,7 +1544,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/coretext/ctfontmanagererror",
       "area": "CoreText/FontRegistration",
-      "compileProbe": null
+      "compileProbe": "CoreText/FontRegistration/compile_conformances_CTFontManagerError"
     },
     {
       "name": "CTFontManagerError:Hashable",
@@ -1554,7 +1554,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/coretext/ctfontmanagererror",
       "area": "CoreText/FontRegistration",
-      "compileProbe": null
+      "compileProbe": "CoreText/FontRegistration/compile_conformances_CTFontManagerError"
     },
     {
       "name": "CTFontManagerError:RawRepresentable",
@@ -1564,7 +1564,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/coretext/ctfontmanagererror",
       "area": "CoreText/FontRegistration",
-      "compileProbe": null
+      "compileProbe": "CoreText/FontRegistration/compile_conformances_CTFontManagerError"
     },
     {
       "name": "CTFontManagerError:Sendable",
@@ -1574,7 +1574,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/coretext/ctfontmanagererror",
       "area": "CoreText/FontRegistration",
-      "compileProbe": null
+      "compileProbe": "CoreText/FontRegistration/compile_conformances_CTFontManagerError"
     },
     {
       "name": "CTFontManagerError.fileNotFound",
@@ -1584,7 +1584,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/coretext/ctfontmanagererror/filenotfound",
       "area": "CoreText/FontRegistration",
-      "compileProbe": null
+      "compileProbe": "CoreText/FontRegistration/error_raw_values"
     },
     {
       "name": "CTFontManagerError.insufficientPermissions",
@@ -1594,7 +1594,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/coretext/ctfontmanagererror/insufficientpermissions",
       "area": "CoreText/FontRegistration",
-      "compileProbe": null
+      "compileProbe": "CoreText/FontRegistration/error_raw_values"
     },
     {
       "name": "CTFontManagerError.unrecognizedFormat",
@@ -1604,7 +1604,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/coretext/ctfontmanagererror/unrecognizedformat",
       "area": "CoreText/FontRegistration",
-      "compileProbe": null
+      "compileProbe": "CoreText/FontRegistration/error_raw_values"
     },
     {
       "name": "CTFontManagerError.invalidFontData",
@@ -1614,7 +1614,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/coretext/ctfontmanagererror/invalidfontdata",
       "area": "CoreText/FontRegistration",
-      "compileProbe": null
+      "compileProbe": "CoreText/FontRegistration/error_raw_values"
     },
     {
       "name": "CTFontManagerError.alreadyRegistered",
@@ -1624,7 +1624,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/coretext/ctfontmanagererror/alreadyregistered",
       "area": "CoreText/FontRegistration",
-      "compileProbe": null
+      "compileProbe": "CoreText/FontRegistration/error_raw_values"
     },
     {
       "name": "CTFontManagerError.exceededResourceLimit",
@@ -1634,7 +1634,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/coretext/ctfontmanagererror/exceededresourcelimit",
       "area": "CoreText/FontRegistration",
-      "compileProbe": null
+      "compileProbe": "CoreText/FontRegistration/error_raw_values"
     },
     {
       "name": "CTFontManagerError.assetNotFound",
@@ -1644,7 +1644,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/coretext/ctfontmanagererror/assetnotfound",
       "area": "CoreText/FontRegistration",
-      "compileProbe": null
+      "compileProbe": "CoreText/FontRegistration/error_raw_values"
     },
     {
       "name": "CTFontManagerError.notRegistered",
@@ -1654,7 +1654,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/coretext/ctfontmanagererror/notregistered",
       "area": "CoreText/FontRegistration",
-      "compileProbe": null
+      "compileProbe": "CoreText/FontRegistration/error_raw_values"
     },
     {
       "name": "CTFontManagerError.inUse",
@@ -1664,7 +1664,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/coretext/ctfontmanagererror/inuse",
       "area": "CoreText/FontRegistration",
-      "compileProbe": null
+      "compileProbe": "CoreText/FontRegistration/error_raw_values"
     },
     {
       "name": "CTFontManagerError.systemRequired",
@@ -1674,7 +1674,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/coretext/ctfontmanagererror/systemrequired",
       "area": "CoreText/FontRegistration",
-      "compileProbe": null
+      "compileProbe": "CoreText/FontRegistration/error_raw_values"
     },
     {
       "name": "CTFontManagerError.registrationFailed",
@@ -1684,7 +1684,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/coretext/ctfontmanagererror/registrationfailed",
       "area": "CoreText/FontRegistration",
-      "compileProbe": null
+      "compileProbe": "CoreText/FontRegistration/error_raw_values"
     },
     {
       "name": "CTFontManagerError.missingEntitlement",
@@ -1694,7 +1694,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/coretext/ctfontmanagererror/missingentitlement",
       "area": "CoreText/FontRegistration",
-      "compileProbe": null
+      "compileProbe": "CoreText/FontRegistration/error_raw_values"
     },
     {
       "name": "CTFontManagerError.insufficientInfo",
@@ -1704,7 +1704,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/coretext/ctfontmanagererror/insufficientinfo",
       "area": "CoreText/FontRegistration",
-      "compileProbe": null
+      "compileProbe": "CoreText/FontRegistration/error_raw_values"
     },
     {
       "name": "CTFontManagerError.cancelledByUser",
@@ -1714,7 +1714,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/coretext/ctfontmanagererror/cancelledbyuser",
       "area": "CoreText/FontRegistration",
-      "compileProbe": null
+      "compileProbe": "CoreText/FontRegistration/error_raw_values"
     },
     {
       "name": "CTFontManagerError.duplicatedName",
@@ -1724,7 +1724,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/coretext/ctfontmanagererror/duplicatedname",
       "area": "CoreText/FontRegistration",
-      "compileProbe": null
+      "compileProbe": "CoreText/FontRegistration/error_raw_values"
     },
     {
       "name": "CTFontManagerError.invalidFilePath",
@@ -1734,7 +1734,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/coretext/ctfontmanagererror/invalidfilepath",
       "area": "CoreText/FontRegistration",
-      "compileProbe": null
+      "compileProbe": "CoreText/FontRegistration/error_raw_values"
     },
     {
       "name": "CTFontManagerError.unsupportedScope",
@@ -1744,7 +1744,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/coretext/ctfontmanagererror/unsupportedscope",
       "area": "CoreText/FontRegistration",
-      "compileProbe": null
+      "compileProbe": "CoreText/FontRegistration/error_raw_values"
     },
     {
       "name": "CTFontManagerError.init(rawValue:)",
@@ -1754,7 +1754,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/coretext/ctfontmanagererror/init(rawvalue:)",
       "area": "CoreText/FontRegistration",
-      "compileProbe": null
+      "compileProbe": "CoreText/FontRegistration/error_raw_value_init"
     },
     {
       "name": "CTFontManagerError.rawValue",
@@ -1765,7 +1765,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swift/rawrepresentable/rawvalue-swift.property",
       "area": "CoreText/FontRegistration",
-      "compileProbe": null
+      "compileProbe": "CoreText/FontRegistration/error_raw_values"
     }
   ]
 }
