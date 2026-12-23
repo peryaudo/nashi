@@ -35,17 +35,18 @@ internal func lineStyle(_ text: NSAttributedString, member: String) -> (font: CT
               NSMaxRange(range) > location else {
             nashiUnimplemented(member)
         }
-        var color = CGColor(gray: 0, alpha: 1)
+        var color: CGColor?
         if let value = attributes[colorKey] {
             guard let given = value as? CGColor else { nashiUnimplemented(member) }
             color = given
         }
-        var fromContext = false
+        var fromContext: Bool?
         if let value = attributes[contextKey] {
             guard let flag = value as? Bool else { nashiUnimplemented(member) }
             fromContext = flag
         }
-        paints += repeatElement(fromContext ? .context : .color(color), count: NSMaxRange(range) - location)
+        paints += repeatElement(TextPaint(color: color, fromContext: fromContext),
+                                count: NSMaxRange(range) - location)
         selected = font
         location = NSMaxRange(range)
     }

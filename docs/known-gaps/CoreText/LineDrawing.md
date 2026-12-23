@@ -15,3 +15,5 @@
 - 2026-12-22 (impl): of fonts with a matrix, those with a or d not positive have no lines or vertical
   metrics, rotated and sheared ones no frames, and x height and suggested frame sizes are unimplemented for any
   (the memo, "Not probed").
+- 2026-12-22 (impl): `line_scaled_matrix` is left failing: its `shearedFont` line has a combining mark, whose
+  place in a sheared font the goldens do not establish (U40), so `CTLineDraw` traps there.

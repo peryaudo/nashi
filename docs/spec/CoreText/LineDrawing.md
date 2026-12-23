@@ -151,24 +151,22 @@ Later questions
   show, and the two clips intersect (`mode_painted_clips`).
 - U33. A frame of a font with a matrix (2, 1.5) lays out its lines by the scaled ascent, descent and leading,
   rounded as for any font, and draws them there (`frame_two_lines`).
-
-## Asked, not yet answered
-
-The probes named record these; the goldens on hand do not hold the new records yet.
-
-- U34. U31's vertical metrics and line bounds for other signs of `b` and `c`: a rotation the other way, each
-  shear alone with a negative factor, and two shears of opposite sign (`path_font_matrix_order`). U31's
-  statement that they follow `d` is not to be taken for these until the goldens are on hand.
-- U35. A font matrix with `a` or `d` negative, or `d` zero: the path's box and what `CTFontDrawGlyphs` draws
-  (`path_font_matrix_order`). Whether fonts differing only in the matrix translation are equal (same probe).
-- U36. The text position and matrix after `CTFrameDraw` of a font with a matrix (`frame_two_lines`).
-- U37. Under `.clip`: a `CTFontDrawGlyphs` call of a space glyph or of count 0, and two ranges that both take the
-  context's color but differ in their color attribute. Whether drawing invisibly after a clip was made leaves
-  the clip as it was (`mode_clip_joins_glyphs`).
-- U38. A line of two colors under `.strokeClip` and `.fillStrokeClip` (`mode_painted_clips`).
-- U39. Whether a text matrix or a font matrix of scale 2 scales the stroke width (`mode_line_stroke`).
-- U40. The offset of a combining mark in a line of a stretched and of a sheared font, and the width and end
-  position of a line whose two colors split a kerning pair (`line_scaled_matrix`).
+- U34. Every sign of a rotation or shear tried keeps U31: width and line bounds go by a, vertical metrics by d
+  (`path_font_matrix_order`).
+- U35. A negative a or d mirrors the outline and what `CTFontDrawGlyphs` draws, and d = 0 flattens it so that
+  nothing shows. Fonts that differ only in the matrix translation are equal (`path_font_matrix_order`).
+- U36. After `CTFrameDraw` of a font with a matrix the text position is the last line's origin
+  (`frame_two_lines`).
+- U37. Under `.clip` a space glyph leaves nothing to paint, count 0 changes nothing, and drawing invisibly
+  afterwards keeps the clip. Ranges that differ only in a color attribute intersect, though the context's color
+  draws both (`mode_clip_joins_glyphs`).
+- U38. Under `.strokeClip` and `.fillStrokeClip` too the first run clips before the second is painted
+  (`mode_painted_clips`).
+- U39. Neither a text matrix nor a font matrix of scale 2 scales the stroke width (`mode_line_stroke`).
+- U40. In a font stretched by (2, 1.5) a mark's offset is stretched with it. In a font sheared with c = 1 the
+  mark is drawn neither at its unsheared offset nor at the offset passed through the matrix; the three samples
+  do not say where, so a line of a rotated or sheared font with an offset glyph is not implemented. Two colors
+  that split a kerning pair keep the width and end position (`line_scaled_matrix`).
 
 ## Not probed
 

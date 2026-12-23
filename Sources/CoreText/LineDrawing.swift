@@ -15,10 +15,11 @@ public let kCTForegroundColorFromContextAttributeName: CFString = "CTForegroundC
 @_silgen_name("_NashiDrawGlyphRuns")
 private func nashiDrawGlyphRuns(_ context: CGContext, _ runs: [(CGColor?, [(UInt8, [CGPoint])])])
 
-/// The color a UTF-16 unit of a line is drawn in.
-internal enum TextPaint: Equatable {
-    case context
-    case color(CGColor)
+/// The color attributes of a UTF-16 unit of a line. Units that differ in either are drawn as
+/// separate runs, even in the same color (U37).
+internal struct TextPaint: Equatable {
+    let color: CGColor?
+    let fromContext: Bool?
 }
 
 private extension CTFont {
@@ -52,6 +53,8 @@ public func CTLineDraw(_ line: CTLine, _ context: CGContext) {
     }
     var runs: [(paint: TextPaint, commands: [(UInt8, [CGPoint])])] = []
     for glyph in font.face.shape(visible, following: line.following, member: member) {
+        // How a rotated or sheared font moves a glyph the shaper offset is not established (U40).
+        guard glyph.offset == .zero || font.isUpright else { nashiUnimplemented(member) }
         let paint = paints[glyph.cluster]
         if runs.last?.paint != paint { runs.append((paint, [])) }
         // The text matrix shapes the glyph; the advances do not pass through it (U15).
@@ -62,8 +65,8 @@ public func CTLineDraw(_ line: CTLine, _ context: CGContext) {
     }
     if !runs.isEmpty {
         nashiDrawGlyphRuns(context, runs.map { run in
-            if case .color(let color) = run.paint { return (color, run.commands) }
-            return (nil, run.commands)
+            let color = run.paint.fromContext == true ? nil : run.paint.color ?? CGColor(gray: 0, alpha: 1)
+            return (color, run.commands)
         })
     }
     // A line of a font with a matrix leaves the position (U26).
