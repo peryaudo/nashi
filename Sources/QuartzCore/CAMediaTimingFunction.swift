@@ -16,7 +16,7 @@ public struct CAMediaTimingFunctionName: RawRepresentable, Hashable, Sendable {
 }
 
 // One instance stands for each name, so the initializer for a name replaces itself.
-private protocol SharedByName {}
+protocol SharedByName {}
 extension SharedByName {
     init(shared instance: AnyObject) { self = instance as! Self }
 }

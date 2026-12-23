@@ -3,7 +3,7 @@
 
 Spec memo for the animation objects of Core Animation as values: what a new object holds, setting and
 reading, key-value access, default values and copies. Statements under "Documented behavior" are own-words
-summaries of the cited pages. The oracle has not run for this area.
+summaries of the cited pages; "Observed" states what the public probes of the area record.
 
 ## Sources
 
@@ -119,59 +119,61 @@ Other types
 - `CAFrameRateRange` has `minimum`, `maximum`, an optional `preferred`, `init()`,
   `init(minimum:maximum:preferred:)` with `preferred` nil by default, and `default`; it is `Equatable` [FR].
 
-## Unspecified: confirm with a probe
+## Observed
 
-- U1. What a new object of each of the seven classes, `CAAnimation` and `CAPropertyAnimation` among them,
-  answers for every property of its class and its superclasses. Record all, whether or not a default is
-  documented above: a documented value may differ, a transition or group may differ in `duration`, and the
-  optional arrays may be nil or empty. `preferredFrameRateRange`, `allowsOverdamping`,
-  `perceptualDuration`, `bounce` and `settlingDuration` of a new spring have no documented value.
-- U2. The raw value of every constant of the string-backed types above. The domain is finite: record it
-  whole. Also: does a value built from that string equal the constant.
-- U3. Whether values outside the documented ranges are stored as given, clamped or rejected: negative
-  `duration`, `speed`, `repeatCount`; `repeatCount` and `repeatDuration` both set, read back; progresses
-  -1 and 2, and end below start; unsorted `keyTimes`; three of `fromValue`, `byValue`, `toValue`; `mass`,
-  `stiffness` 0 and negative, negative `damping`. A rejection may end the process: put each doubtful input
-  in its own probe.
-- U4. `settlingDuration` over damping below, at and above critical (`damping² = 4 · mass · stiffness`),
-  several masses and stiffnesses, and initial velocities of both signs and 0, to full precision. Also
-  whether `duration`, `fromValue`, `toValue`, `speed` or `allowsOverdamping` change it, with the page's
-  example among the inputs.
-- U5. Whether `allowsOverdamping` false changes what `damping` or `settlingDuration` answer for a damping
-  above critical.
-- U6. `init(perceptualDuration:bounce:)` with bounce -0.5, 0, 0.3, 1 and durations 0.3, 0.5, 2: `mass`,
-  `stiffness`, `damping`, `duration`, `settlingDuration`, `allowsOverdamping`. For bounce ≥ 0 the candidate
-  dampings (1 - bounce) · 4π / duration and 1 - 4π · bounce / duration differ; for bounce < 0 so do
-  4π / (duration + 4π · bounce) and 4π / (duration · (1 + bounce)). Also what `perceptualDuration` and
-  `bounce` answer on a spring made with `init(keyPath:)`, before and after setting the three parameters,
-  and on either spring after a parameter is changed. Bounce ±1 and beyond, and duration 0, are edge inputs.
-- U7. `value(forKey:)` of each property: the class of the box (`NSNumber`, `String`, the object, nil for
-  `preferredFrameRateRange` or an `NSValue`), and which spellings answer: `removedOnCompletion` and
-  `isRemovedOnCompletion`, `additive` and `isAdditive`, `cumulative` and `isCumulative`.
-- U8. `setValue(_:forKey:)`: whether the typed property then answers the value; a number given as `String`;
-  nil for a scalar key; a string under `fillMode`, `type` or `calculationMode` that names no constant; a
-  read-only key (`settlingDuration`). Wrong types may end the process.
-- U9. An arbitrary key: nil before it is set, the same object after, nil again after setting nil; and the
-  same through `value(forKeyPath:)` with a dotted key over a stored dictionary or point.
-- U10. `defaultValue(forKey:)` on each class for every property name of that class and its superclasses
-  (a finite domain: record it whole) and for an unset key. A nil answer and a zero object are different.
-- U11. An app subclass that overrides `defaultValue(forKey:)`: whether `value(forKey:)` of an arbitrary key
-  and of `duration`, `speed`, a custom `removedOnCompletion`, and the typed getters, then answer the
-  override; what setting the value, then nil, does.
-- U12. `copy()`: whether the result has the class of the original (an app subclass too), which values and
-  arbitrary keys it holds, whether `delegate`, `timingFunction`, `valueFunction`, the arrays and the
-  animations of a group are the same instances, whether a later change of either side is seen by the other,
-  and what becomes of a stored property of an app subclass.
-- U13. `==` and `hash`: two new objects with equal values, and an object and its copy.
-- U14. Whether the delegate is retained (a weak reference after the last other one goes), and released when
-  the delegate is replaced or the animation freed; whether a copy retains it.
-- U15. `shouldArchiveValue(forKey:)` for a property, an arbitrary key and a key at its default, on each class.
-- U16. `CAValueFunction(name:)` for each name (record all), for an unknown raw value (nil or not), and
-  whether two calls give one instance or equal ones.
-- U17. `CAFrameRateRange()`, `.default` and a new animation's range: the three members, `preferred` nil or
-  0, and `==` between them; `preferred` 0 passed in; minimum above maximum, which may end the process.
-- U18. Whether `init(keyPath: nil)`, `init()` and `init(keyPath:)` of each subclass give the same defaults
-  but for `keyPath`.
+Probe names are under `QuartzCore/AnimationObjects/`. The numbers are those of the questions first asked.
+
+- U1, U18 (`defaults_*`): every class and initializer starts with the timing values above, no timing function or
+  delegate, removal on, a frame rate range of 0, 0 and no preference; the property, basic, keyframe, group and
+  transition members start nil, false, `linear`, `fade`, 0 and 1. A group's `animations` is nil. A spring has
+  mass 1, stiffness 100, damping 10, velocity 0, `allowsOverdamping` false, `settlingDuration` 1.4727,
+  `perceptualDuration` 0.628319, `bounce` 0.5 (`defaults_spring`).
+- U2 (`constants_*`, `value_function_names`): each raw value is the constant's name, except the rotation modes,
+  `auto` and `autoReverse`. A value built from the string equals the constant.
+- U3 (`stored_*`, `spring_*`): timing values, progresses, key times and all three of from, by and to are stored as
+  given. A new spring given mass 0 or -2, stiffness 0 or -50, or damping -3 still answers the default.
+- U4, U5: see "Settling". `duration` does not change `settlingDuration`; `speed` 4 divides it by 4
+  (`settling_beside_timing_and_values`). `damping` answers what was set whatever `allowsOverdamping` is.
+- U6 (`perceptual_*`): mass 1, stiffness (2π / duration)², damping (1 - bounce) · 4π / duration for bounce ≥ 0 and
+  4π / (duration · (1 + bounce)) below, `allowsOverdamping` true, and `duration` set to the settling duration.
+  Bounce 1.5 leaves damping 10; bounce -1 and duration 0 give infinite damping and a settling duration of 0.
+  `perceptualDuration` is 2π · √(mass / stiffness) and `bounce` is 1 - ζ up to ζ = 1 and 1/ζ - 1 above, both from
+  the present parameters (ζ = damping / (2 · √(stiffness · mass))).
+- U7, U8 (`kvc_*`): numbers come as `NSNumber`, the string-backed types as strings, structures as `NSValue`.
+  `removedOnCompletion`, `additive`, `cumulative` answer with and without `is`. Writing by key sets the typed
+  property; the string "2.5" sets a duration of 2.5, nil zeroes a duration, an unknown constant string is kept,
+  and a write to `settlingDuration` does not change it.
+- U9: an arbitrary key is nil until set, answers the same object, and is nil again after nil. A dotted key path
+  reads into a stored dictionary.
+- U10 (`default_values_*`): only `removedOnCompletion` (true; `isRemovedOnCompletion` answers nil), `speed` 1,
+  `fillMode`, `calculationMode`, `type`, `endProgress` 1, and a spring's mass, stiffness, damping and
+  `allowsOverdamping` have a default; every other key answers nil.
+- U11 (`default_override_*`): a subclass's override supplies the typed getter and the value by key of a property
+  with nothing set, but not the value of an arbitrary key.
+- U12, U13 (`copy_*`): a copy has the original's class, its values and arbitrary keys, and shares the same objects;
+  later changes do not cross. A subclass's stored property starts afresh. Equality and hash are by identity.
+- U14 (`delegate_retention*`): the animation and its copy retain the delegate until it is replaced or they die.
+- U15 (`should_archive_value`): false for a property never set and for a key never set, true for an arbitrary key
+  that has a value. The simulator contradicts the documented default of true [A].
+- U16 (`value_function_*`): one instance per name; nil for an unknown name.
+- U17 (`frame_rate_range_*`): `init()` and `default` are 0, 0, nil; a preference of 0 reads nil and equals none.
+
+## Settling
+
+Fitted to `settling_by_*`, `set_spring_parameters`, `perceptual_*` and `defaults_spring`; no page states it.
+With m, k, c the parameters, v the initial velocity, β = c / 2m, ω = √(k / m), ζ as above. The spring starts one
+unit from rest.
+
+- c = 0: the greatest finite `Float`. c infinite: 0.
+- ζ < 1: ln(1000 · (1 + |β - v| / √(ω² - β²))) / β.
+- ζ = 1, or ζ > 1 with `allowsOverdamping` false: the first tenth of a second at which
+  |(1 + (ω - v) t) · e^(-ωt)| stays below 0.001.
+- ζ > 1 with `allowsOverdamping` true and v = 0: the same search over e^(-βt) · (cosh wt - (β / w) sinh wt),
+  w = √(β² - ω²). The sign of the second term is opposite to the released spring's equation of motion; the
+  recordings follow this form.
+- The answer is divided by `speed`.
+
+"Stays": at ζ = 1.00005 the distance passes zero near 0.1 s and the answer is 0.9 s (`settling_by_damping`).
 
 ## Ended the process
 
@@ -186,6 +188,20 @@ In oracle request 001798050696565-c824906b:
 
 ## Not probed
 
+Nashi's choice, and the input that would settle it:
+
+- A starting velocity on an overdamped spring that may overdamp: traps. Damping 25 and 100 with
+  `allowsOverdamping` true and velocities ±5 and ±100.
+- A search past 10 000 s, a `speed` of 0 or below, an infinite mass, stiffness or velocity: `settlingDuration`
+  traps. A very weak critical spring; speeds 0 and -1; each infinity.
+- Speeds other than 4 are taken to divide too: speed 0.5.
+- Whether a zero crossing before the last swing counts at critical damping: damping 20 with velocity 20.
+- A refused spring parameter keeps the value held: mass 2, then -1.
+- `bounce` of an overdamped spring that may not overdamp follows the same formula: damping 40, default flag.
+- A negative perceptual duration or a NaN bounce: traps.
+- Setting nil by key removes the value, so a property with a default answers it: `speed`, `fillMode`.
+- `isRemovedOnCompletion` written by key is an arbitrary key; only `removedOnCompletion` sets the property.
+- `shouldArchiveValue` is true for a property that was set: `duration` after `duration = 2`.
 - `run(forKey:object:arguments:)`: with a layer it would add the animation, which is outside the area; the
   input would be a detached layer and a key, then the layer's `animationKeys()`.
 - The delegate's two calls, which need an animation on a layer in a shown window.

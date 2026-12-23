@@ -7,12 +7,12 @@ internal import NashiRuntime
 
 public struct CAMediaTimingFillMode: RawRepresentable, Hashable, Sendable {
     public let rawValue: String
-    public init(rawValue: String) { nashiUnimplemented("CAMediaTimingFillMode.init(rawValue:)") }
+    public init(rawValue: String) { self.rawValue = rawValue }
 
-    public static var removed: CAMediaTimingFillMode { nashiUnimplemented("CAMediaTimingFillMode.removed") }
-    public static var forwards: CAMediaTimingFillMode { nashiUnimplemented("CAMediaTimingFillMode.forwards") }
-    public static var backwards: CAMediaTimingFillMode { nashiUnimplemented("CAMediaTimingFillMode.backwards") }
-    public static var both: CAMediaTimingFillMode { nashiUnimplemented("CAMediaTimingFillMode.both") }
+    public static var removed: CAMediaTimingFillMode { .init(rawValue: "removed") }
+    public static var forwards: CAMediaTimingFillMode { .init(rawValue: "forwards") }
+    public static var backwards: CAMediaTimingFillMode { .init(rawValue: "backwards") }
+    public static var both: CAMediaTimingFillMode { .init(rawValue: "both") }
 }
 
 public protocol CAMediaTiming {
@@ -38,282 +38,462 @@ public protocol CAMediaTiming {
 public struct CAFrameRateRange: Equatable, Sendable, BitwiseCopyable {
     public var minimum: Float
     public var maximum: Float
+    // Zero stands for no preference, so a range that states 0 equals one that states none.
+    private var preference: Float
     public var preferred: Float? {
-        get { nashiUnimplemented("CAFrameRateRange.preferred") }
-        set { nashiUnimplemented("CAFrameRateRange.preferred") }
+        get { preference == 0 ? nil : preference }
+        set { preference = newValue ?? 0 }
     }
 
-    public init() { nashiUnimplemented("CAFrameRateRange.init()") }
+    public init() { self.init(minimum: 0, maximum: 0) }
     public init(minimum: Float, maximum: Float, preferred: Float? = nil) {
-        nashiUnimplemented("CAFrameRateRange.init(minimum:maximum:preferred:)")
+        self.minimum = minimum
+        self.maximum = maximum
+        preference = preferred ?? 0
     }
 
-    public static var `default`: CAFrameRateRange { nashiUnimplemented("CAFrameRateRange.default") }
+    public static var `default`: CAFrameRateRange { CAFrameRateRange() }
+}
+
+private let frameRateRangeEncoding = "{CAFrameRateRange=fff}"
+
+// The number a stored or default value stands for; nil for anything else.
+private func number(_ value: Any?) -> Double? {
+    switch value {
+    case let value as Bool: return value ? 1 : 0
+    case let value as Float: return Double(value)
+    case let value as Double: return value
+    case let value as CGFloat: return Double(value)
+    case let value as Int: return Double(value)
+    case let value as NSNumber: return value.doubleValue
+    default: return nil
+    }
 }
 
 @objc(CAAnimation)
 open class CAAnimation: NSObject, NSSecureCoding, NSCopying, CAMediaTiming, CAAction {
-    public override init() { super.init() }
-    public required init?(coder: NSCoder) { nashiUnimplemented("CAAnimation.init(coder:)") }
-    open func encode(with coder: NSCoder) { nashiUnimplemented("CAAnimation.encode(with:)") }
-    open class var supportsSecureCoding: Bool { nashiUnimplemented("CAAnimation.supportsSecureCoding") }
-    open func copy(with zone: NSZone? = nil) -> Any { nashiUnimplemented("CAAnimation.copy(with:)") }
+    // The values set so far, by the key that names them. A property with no value here
+    // answers its class's default, and nil or zero without one.
+    private var storage: [String: Any] = [:]
 
-    open class func defaultValue(forKey key: String) -> Any? { nashiUnimplemented("CAAnimation.defaultValue(forKey:)") }
-    open func shouldArchiveValue(forKey key: String) -> Bool { nashiUnimplemented("CAAnimation.shouldArchiveValue(forKey:)") }
+    // A convenience initializer, so that `init()` stays the inherited one.
+    public required convenience init?(coder: NSCoder) { nashiUnimplemented("CAAnimation.init(coder:)") }
+    open func encode(with coder: NSCoder) { nashiUnimplemented("CAAnimation.encode(with:)") }
+    // https://developer.apple.com/documentation/foundation/nssecurecoding/supportssecurecoding
+    open class var supportsSecureCoding: Bool { true }
+
+    open func copy(with zone: NSZone? = nil) -> Any {
+        let copy = (type(of: self) as NSObject.Type).init() as! CAAnimation
+        copy.storage = storage
+        return copy
+    }
+
+    open class func defaultValue(forKey key: String) -> Any? { classDefault(key) }
+    // What each class states of its own, apart from what an app's subclass overrides.
+    class func classDefault(_ key: String) -> Any? {
+        switch key {
+        case "removedOnCompletion": return NSNumber(value: true)
+        case "speed": return NSNumber(value: Float(1))
+        case "fillMode": return CAMediaTimingFillMode.removed.rawValue
+        default: return nil
+        }
+    }
+
+    open func shouldArchiveValue(forKey key: String) -> Bool { storage[key] != nil }
     open func run(forKey event: String, object anObject: Any, arguments dict: [AnyHashable: Any]?) {
         nashiUnimplemented("CAAnimation.run(forKey:object:arguments:)")
     }
 
-    open var beginTime: CFTimeInterval {
-        get { nashiUnimplemented("CAAnimation.beginTime") }
-        set { nashiUnimplemented("CAAnimation.beginTime") }
+    // What Foundation's key-value coding asks of an object that holds keys it has no property for.
+    @objc(nashiValueForUndefinedKey:) private func keyedValue(_ key: String) -> Any? { storage[key] }
+    @objc(nashiSetValue:forUndefinedKey:) private func setKeyedValue(_ value: Any?, _ key: String) {
+        storage[key] = value
     }
-    open var timeOffset: CFTimeInterval {
-        get { nashiUnimplemented("CAAnimation.timeOffset") }
-        set { nashiUnimplemented("CAAnimation.timeOffset") }
+    @objc(nashiSetNilValueForKey:) private func removeKeyedValue(_ key: String) { storage[key] = nil }
+
+    fileprivate func object(_ key: String) -> Any? { storage[key] ?? type(of: self).defaultValue(forKey: key) }
+    // A cast of no value to Any would give an Any holding nil, so `object` serves those.
+    fileprivate func stored<T>(_ key: String) -> T? { object(key) as? T }
+    fileprivate func storedNumber(_ key: String) -> Double { number(object(key)) ?? 0 }
+    fileprivate func store(_ value: Any?, _ key: String) { storage[key] = value }
+
+    @objc open var beginTime: CFTimeInterval {
+        get { storedNumber("beginTime") }
+        set { store(newValue, "beginTime") }
     }
-    open var repeatCount: Float {
-        get { nashiUnimplemented("CAAnimation.repeatCount") }
-        set { nashiUnimplemented("CAAnimation.repeatCount") }
+    @objc open var timeOffset: CFTimeInterval {
+        get { storedNumber("timeOffset") }
+        set { store(newValue, "timeOffset") }
     }
-    open var repeatDuration: CFTimeInterval {
-        get { nashiUnimplemented("CAAnimation.repeatDuration") }
-        set { nashiUnimplemented("CAAnimation.repeatDuration") }
+    @objc open var repeatCount: Float {
+        get { Float(storedNumber("repeatCount")) }
+        set { store(newValue, "repeatCount") }
     }
-    open var duration: CFTimeInterval {
-        get { nashiUnimplemented("CAAnimation.duration") }
-        set { nashiUnimplemented("CAAnimation.duration") }
+    @objc open var repeatDuration: CFTimeInterval {
+        get { storedNumber("repeatDuration") }
+        set { store(newValue, "repeatDuration") }
     }
-    open var speed: Float {
-        get { nashiUnimplemented("CAAnimation.speed") }
-        set { nashiUnimplemented("CAAnimation.speed") }
+    @objc open var duration: CFTimeInterval {
+        get { storedNumber("duration") }
+        set { store(newValue, "duration") }
     }
-    open var autoreverses: Bool {
-        get { nashiUnimplemented("CAAnimation.autoreverses") }
-        set { nashiUnimplemented("CAAnimation.autoreverses") }
+    @objc open var speed: Float {
+        get { Float(storedNumber("speed")) }
+        set { store(newValue, "speed") }
+    }
+    @objc open var autoreverses: Bool {
+        get { storedNumber("autoreverses") != 0 }
+        set { store(newValue, "autoreverses") }
     }
     open var fillMode: CAMediaTimingFillMode {
-        get { nashiUnimplemented("CAAnimation.fillMode") }
-        set { nashiUnimplemented("CAAnimation.fillMode") }
+        get { CAMediaTimingFillMode(rawValue: stored("fillMode") ?? "") }
+        set { store(newValue.rawValue, "fillMode") }
     }
-    open var timingFunction: CAMediaTimingFunction? {
-        get { nashiUnimplemented("CAAnimation.timingFunction") }
-        set { nashiUnimplemented("CAAnimation.timingFunction") }
+    @objc(fillMode) private func keyedFillMode() -> String { fillMode.rawValue }
+    @objc(setFillMode:) private func setKeyedFillMode(_ value: String?) { store(value, "fillMode") }
+
+    @objc open var timingFunction: CAMediaTimingFunction? {
+        get { stored("timingFunction") }
+        set { store(newValue, "timingFunction") }
     }
-    open var delegate: (any CAAnimationDelegate)? {
-        get { nashiUnimplemented("CAAnimation.delegate") }
-        set { nashiUnimplemented("CAAnimation.delegate") }
+    @objc open var delegate: (any CAAnimationDelegate)? {
+        get { stored("delegate") }
+        set { store(newValue, "delegate") }
     }
-    open var isRemovedOnCompletion: Bool {
-        get { nashiUnimplemented("CAAnimation.isRemovedOnCompletion") }
-        set { nashiUnimplemented("CAAnimation.isRemovedOnCompletion") }
+    @objc open var isRemovedOnCompletion: Bool {
+        @objc(isRemovedOnCompletion) get { storedNumber("removedOnCompletion") != 0 }
+        @objc(setRemovedOnCompletion:) set { store(newValue, "removedOnCompletion") }
     }
     open var preferredFrameRateRange: CAFrameRateRange {
-        get { nashiUnimplemented("CAAnimation.preferredFrameRateRange") }
-        set { nashiUnimplemented("CAAnimation.preferredFrameRateRange") }
+        get { stored("preferredFrameRateRange") ?? .default }
+        set {
+            precondition(!(newValue.maximum < newValue.minimum), "Invalid frame rate range")
+            store(newValue, "preferredFrameRateRange")
+        }
+    }
+    @objc(preferredFrameRateRange) private func keyedFrameRateRange() -> NSValue {
+        let range = preferredFrameRateRange
+        var fields = (range.minimum, range.maximum, range.preferred ?? 0)
+        return NSValue(bytes: &fields, objCType: frameRateRangeEncoding)
+    }
+    @objc(setPreferredFrameRateRange:) private func setKeyedFrameRateRange(_ value: NSValue?) {
+        guard let value, String(cString: value.objCType) == frameRateRangeEncoding else {
+            nashiUnimplemented("CAAnimation.setValue(_:forKey:)")
+        }
+        var fields: (Float, Float, Float) = (0, 0, 0)
+        value.getValue(&fields, size: MemoryLayout.size(ofValue: fields))
+        preferredFrameRateRange = CAFrameRateRange(minimum: fields.0, maximum: fields.1, preferred: fields.2)
     }
 }
 
 public struct CAValueFunctionName: RawRepresentable, Hashable, Sendable {
     public let rawValue: String
-    public init(rawValue: String) { nashiUnimplemented("CAValueFunctionName.init(rawValue:)") }
+    public init(rawValue: String) { self.rawValue = rawValue }
 
-    public static var rotateX: CAValueFunctionName { nashiUnimplemented("CAValueFunctionName.rotateX") }
-    public static var rotateY: CAValueFunctionName { nashiUnimplemented("CAValueFunctionName.rotateY") }
-    public static var rotateZ: CAValueFunctionName { nashiUnimplemented("CAValueFunctionName.rotateZ") }
-    public static var scale: CAValueFunctionName { nashiUnimplemented("CAValueFunctionName.scale") }
-    public static var scaleX: CAValueFunctionName { nashiUnimplemented("CAValueFunctionName.scaleX") }
-    public static var scaleY: CAValueFunctionName { nashiUnimplemented("CAValueFunctionName.scaleY") }
-    public static var scaleZ: CAValueFunctionName { nashiUnimplemented("CAValueFunctionName.scaleZ") }
-    public static var translate: CAValueFunctionName { nashiUnimplemented("CAValueFunctionName.translate") }
-    public static var translateX: CAValueFunctionName { nashiUnimplemented("CAValueFunctionName.translateX") }
-    public static var translateY: CAValueFunctionName { nashiUnimplemented("CAValueFunctionName.translateY") }
-    public static var translateZ: CAValueFunctionName { nashiUnimplemented("CAValueFunctionName.translateZ") }
+    public static var rotateX: CAValueFunctionName { .init(rawValue: "rotateX") }
+    public static var rotateY: CAValueFunctionName { .init(rawValue: "rotateY") }
+    public static var rotateZ: CAValueFunctionName { .init(rawValue: "rotateZ") }
+    public static var scale: CAValueFunctionName { .init(rawValue: "scale") }
+    public static var scaleX: CAValueFunctionName { .init(rawValue: "scaleX") }
+    public static var scaleY: CAValueFunctionName { .init(rawValue: "scaleY") }
+    public static var scaleZ: CAValueFunctionName { .init(rawValue: "scaleZ") }
+    public static var translate: CAValueFunctionName { .init(rawValue: "translate") }
+    public static var translateX: CAValueFunctionName { .init(rawValue: "translateX") }
+    public static var translateY: CAValueFunctionName { .init(rawValue: "translateY") }
+    public static var translateZ: CAValueFunctionName { .init(rawValue: "translateZ") }
 }
 
 @objc(CAValueFunction)
-open class CAValueFunction: NSObject, NSSecureCoding {
-    public convenience init?(name: CAValueFunctionName) { nashiUnimplemented("CAValueFunction.init(name:)") }
+open class CAValueFunction: NSObject, NSSecureCoding, SharedByName {
+    private let functionName: String
+
+    private init(function: CAValueFunctionName) {
+        functionName = function.rawValue
+        super.init()
+    }
+
+    nonisolated(unsafe) private static let instances: [CAValueFunctionName: CAValueFunction] = Dictionary(
+        uniqueKeysWithValues: [
+            CAValueFunctionName.rotateX, .rotateY, .rotateZ, .scale, .scaleX, .scaleY, .scaleZ,
+            .translate, .translateX, .translateY, .translateZ,
+        ].map { ($0, CAValueFunction(function: $0)) })
+
+    public convenience init?(name: CAValueFunctionName) {
+        guard let instance = Self.instances[name] else { return nil }
+        self.init(shared: instance)
+    }
     public required init?(coder: NSCoder) { nashiUnimplemented("CAValueFunction.init(coder:)") }
     open func encode(with coder: NSCoder) { nashiUnimplemented("CAValueFunction.encode(with:)") }
-    open class var supportsSecureCoding: Bool { nashiUnimplemented("CAValueFunction.supportsSecureCoding") }
+    // https://developer.apple.com/documentation/foundation/nssecurecoding/supportssecurecoding
+    open class var supportsSecureCoding: Bool { true }
 
-    open var name: CAValueFunctionName { nashiUnimplemented("CAValueFunction.name") }
+    open var name: CAValueFunctionName { CAValueFunctionName(rawValue: functionName) }
 }
 
 @objc(CAPropertyAnimation)
-open class CAPropertyAnimation: CAAnimation, @unchecked Sendable {
-    public convenience init(keyPath path: String?) { nashiUnimplemented("CAPropertyAnimation.init(keyPath:)") }
+open class CAPropertyAnimation: CAAnimation {
+    public convenience init(keyPath path: String?) {
+        self.init()
+        keyPath = path
+    }
 
-    open var keyPath: String? {
-        get { nashiUnimplemented("CAPropertyAnimation.keyPath") }
-        set { nashiUnimplemented("CAPropertyAnimation.keyPath") }
+    @objc open var keyPath: String? {
+        get { stored("keyPath") }
+        set { store(newValue, "keyPath") }
     }
-    open var isAdditive: Bool {
-        get { nashiUnimplemented("CAPropertyAnimation.isAdditive") }
-        set { nashiUnimplemented("CAPropertyAnimation.isAdditive") }
+    @objc open var isAdditive: Bool {
+        @objc(isAdditive) get { storedNumber("additive") != 0 }
+        @objc(setAdditive:) set { store(newValue, "additive") }
     }
-    open var isCumulative: Bool {
-        get { nashiUnimplemented("CAPropertyAnimation.isCumulative") }
-        set { nashiUnimplemented("CAPropertyAnimation.isCumulative") }
+    @objc open var isCumulative: Bool {
+        @objc(isCumulative) get { storedNumber("cumulative") != 0 }
+        @objc(setCumulative:) set { store(newValue, "cumulative") }
     }
-    open var valueFunction: CAValueFunction? {
-        get { nashiUnimplemented("CAPropertyAnimation.valueFunction") }
-        set { nashiUnimplemented("CAPropertyAnimation.valueFunction") }
+    @objc open var valueFunction: CAValueFunction? {
+        get { stored("valueFunction") }
+        set { store(newValue, "valueFunction") }
     }
 }
 
 @objc(CABasicAnimation)
-open class CABasicAnimation: CAPropertyAnimation, @unchecked Sendable {
-    open var fromValue: Any? {
-        get { nashiUnimplemented("CABasicAnimation.fromValue") }
-        set { nashiUnimplemented("CABasicAnimation.fromValue") }
+open class CABasicAnimation: CAPropertyAnimation {
+    @objc open var fromValue: Any? {
+        get { object("fromValue") }
+        set { store(newValue, "fromValue") }
     }
-    open var toValue: Any? {
-        get { nashiUnimplemented("CABasicAnimation.toValue") }
-        set { nashiUnimplemented("CABasicAnimation.toValue") }
+    @objc open var toValue: Any? {
+        get { object("toValue") }
+        set { store(newValue, "toValue") }
     }
-    open var byValue: Any? {
-        get { nashiUnimplemented("CABasicAnimation.byValue") }
-        set { nashiUnimplemented("CABasicAnimation.byValue") }
+    @objc open var byValue: Any? {
+        get { object("byValue") }
+        set { store(newValue, "byValue") }
     }
 }
 
 public struct CAAnimationCalculationMode: RawRepresentable, Hashable, Sendable {
     public let rawValue: String
-    public init(rawValue: String) { nashiUnimplemented("CAAnimationCalculationMode.init(rawValue:)") }
+    public init(rawValue: String) { self.rawValue = rawValue }
 
-    public static var linear: CAAnimationCalculationMode { nashiUnimplemented("CAAnimationCalculationMode.linear") }
-    public static var discrete: CAAnimationCalculationMode { nashiUnimplemented("CAAnimationCalculationMode.discrete") }
-    public static var paced: CAAnimationCalculationMode { nashiUnimplemented("CAAnimationCalculationMode.paced") }
-    public static var cubic: CAAnimationCalculationMode { nashiUnimplemented("CAAnimationCalculationMode.cubic") }
-    public static var cubicPaced: CAAnimationCalculationMode { nashiUnimplemented("CAAnimationCalculationMode.cubicPaced") }
+    public static var linear: CAAnimationCalculationMode { .init(rawValue: "linear") }
+    public static var discrete: CAAnimationCalculationMode { .init(rawValue: "discrete") }
+    public static var paced: CAAnimationCalculationMode { .init(rawValue: "paced") }
+    public static var cubic: CAAnimationCalculationMode { .init(rawValue: "cubic") }
+    public static var cubicPaced: CAAnimationCalculationMode { .init(rawValue: "cubicPaced") }
 }
 
 public struct CAAnimationRotationMode: RawRepresentable, Hashable, Sendable {
     public let rawValue: String
-    public init(rawValue: String) { nashiUnimplemented("CAAnimationRotationMode.init(rawValue:)") }
+    public init(rawValue: String) { self.rawValue = rawValue }
 
-    public static var rotateAuto: CAAnimationRotationMode { nashiUnimplemented("CAAnimationRotationMode.rotateAuto") }
-    public static var rotateAutoReverse: CAAnimationRotationMode { nashiUnimplemented("CAAnimationRotationMode.rotateAutoReverse") }
+    public static var rotateAuto: CAAnimationRotationMode { .init(rawValue: "auto") }
+    public static var rotateAutoReverse: CAAnimationRotationMode { .init(rawValue: "autoReverse") }
 }
 
 @objc(CAKeyframeAnimation)
-open class CAKeyframeAnimation: CAPropertyAnimation, @unchecked Sendable {
-    open var values: [Any]? {
-        get { nashiUnimplemented("CAKeyframeAnimation.values") }
-        set { nashiUnimplemented("CAKeyframeAnimation.values") }
+open class CAKeyframeAnimation: CAPropertyAnimation {
+    override class func classDefault(_ key: String) -> Any? {
+        key == "calculationMode" ? CAAnimationCalculationMode.linear.rawValue : super.classDefault(key)
+    }
+
+    @objc open var values: [Any]? {
+        get { stored("values") }
+        set { store(newValue, "values") }
     }
     open var path: CGPath? {
-        get { nashiUnimplemented("CAKeyframeAnimation.path") }
-        set { nashiUnimplemented("CAKeyframeAnimation.path") }
+        get { stored("path") }
+        set { store(newValue, "path") }
     }
-    open var keyTimes: [NSNumber]? {
-        get { nashiUnimplemented("CAKeyframeAnimation.keyTimes") }
-        set { nashiUnimplemented("CAKeyframeAnimation.keyTimes") }
+    @objc(path) private func keyedPath() -> Any? { path }
+    @objc(setPath:) private func setKeyedPath(_ value: Any?) { store(value, "path") }
+
+    @objc open var keyTimes: [NSNumber]? {
+        get { stored("keyTimes") }
+        set { store(newValue, "keyTimes") }
     }
-    open var timingFunctions: [CAMediaTimingFunction]? {
-        get { nashiUnimplemented("CAKeyframeAnimation.timingFunctions") }
-        set { nashiUnimplemented("CAKeyframeAnimation.timingFunctions") }
+    @objc open var timingFunctions: [CAMediaTimingFunction]? {
+        get { stored("timingFunctions") }
+        set { store(newValue, "timingFunctions") }
     }
     open var calculationMode: CAAnimationCalculationMode {
-        get { nashiUnimplemented("CAKeyframeAnimation.calculationMode") }
-        set { nashiUnimplemented("CAKeyframeAnimation.calculationMode") }
+        get { CAAnimationCalculationMode(rawValue: stored("calculationMode") ?? "") }
+        set { store(newValue.rawValue, "calculationMode") }
+    }
+    @objc(calculationMode) private func keyedCalculationMode() -> String { calculationMode.rawValue }
+    @objc(setCalculationMode:) private func setKeyedCalculationMode(_ value: String?) {
+        store(value, "calculationMode")
     }
     open var rotationMode: CAAnimationRotationMode? {
-        get { nashiUnimplemented("CAKeyframeAnimation.rotationMode") }
-        set { nashiUnimplemented("CAKeyframeAnimation.rotationMode") }
+        get { (stored("rotationMode") as String?).map(CAAnimationRotationMode.init(rawValue:)) }
+        set { store(newValue?.rawValue, "rotationMode") }
     }
-    open var tensionValues: [NSNumber]? {
-        get { nashiUnimplemented("CAKeyframeAnimation.tensionValues") }
-        set { nashiUnimplemented("CAKeyframeAnimation.tensionValues") }
+    @objc(rotationMode) private func keyedRotationMode() -> String? { rotationMode?.rawValue }
+    @objc(setRotationMode:) private func setKeyedRotationMode(_ value: String?) { store(value, "rotationMode") }
+
+    @objc open var tensionValues: [NSNumber]? {
+        get { stored("tensionValues") }
+        set { store(newValue, "tensionValues") }
     }
-    open var continuityValues: [NSNumber]? {
-        get { nashiUnimplemented("CAKeyframeAnimation.continuityValues") }
-        set { nashiUnimplemented("CAKeyframeAnimation.continuityValues") }
+    @objc open var continuityValues: [NSNumber]? {
+        get { stored("continuityValues") }
+        set { store(newValue, "continuityValues") }
     }
-    open var biasValues: [NSNumber]? {
-        get { nashiUnimplemented("CAKeyframeAnimation.biasValues") }
-        set { nashiUnimplemented("CAKeyframeAnimation.biasValues") }
+    @objc open var biasValues: [NSNumber]? {
+        get { stored("biasValues") }
+        set { store(newValue, "biasValues") }
     }
 }
 
 @objc(CASpringAnimation)
-open class CASpringAnimation: CABasicAnimation, @unchecked Sendable {
-    public convenience init(perceptualDuration: CFTimeInterval, bounce: CGFloat) {
-        nashiUnimplemented("CASpringAnimation.init(perceptualDuration:bounce:)")
+open class CASpringAnimation: CABasicAnimation {
+    override class func classDefault(_ key: String) -> Any? {
+        switch key {
+        case "mass": return NSNumber(value: 1.0)
+        case "stiffness": return NSNumber(value: 100.0)
+        case "damping": return NSNumber(value: 10.0)
+        case "allowsOverdamping": return NSNumber(value: false)
+        default: return super.classDefault(key)
+        }
     }
 
-    open var mass: CGFloat {
-        get { nashiUnimplemented("CASpringAnimation.mass") }
-        set { nashiUnimplemented("CASpringAnimation.mass") }
+    public convenience init(perceptualDuration: CFTimeInterval, bounce: CGFloat) {
+        self.init()
+        guard perceptualDuration >= 0, !bounce.isNaN else {
+            nashiUnimplemented("CASpringAnimation.init(perceptualDuration:bounce:)")
+        }
+        let frequency = 2 * Double.pi / perceptualDuration
+        let bounce = Double(bounce)
+        allowsOverdamping = true
+        stiffness = CGFloat(frequency * frequency)
+        // A damping the setter refuses, as a bounce above 1 gives, leaves the default.
+        damping = CGFloat(bounce < 0
+            ? 4 * Double.pi / (perceptualDuration * (1 + bounce))
+            : (1 - bounce) * 4 * Double.pi / perceptualDuration)
+        duration = settlingDuration
     }
-    open var stiffness: CGFloat {
-        get { nashiUnimplemented("CASpringAnimation.stiffness") }
-        set { nashiUnimplemented("CASpringAnimation.stiffness") }
+
+    // The setters of the three parameters keep the value they hold when offered one out of range.
+    @objc open var mass: CGFloat {
+        get { CGFloat(storedNumber("mass")) }
+        set { if newValue > 0 { store(newValue, "mass") } }
     }
-    open var damping: CGFloat {
-        get { nashiUnimplemented("CASpringAnimation.damping") }
-        set { nashiUnimplemented("CASpringAnimation.damping") }
+    @objc open var stiffness: CGFloat {
+        get { CGFloat(storedNumber("stiffness")) }
+        set { if newValue > 0 { store(newValue, "stiffness") } }
     }
-    open var initialVelocity: CGFloat {
-        get { nashiUnimplemented("CASpringAnimation.initialVelocity") }
-        set { nashiUnimplemented("CASpringAnimation.initialVelocity") }
+    @objc open var damping: CGFloat {
+        get { CGFloat(storedNumber("damping")) }
+        set { if newValue >= 0 { store(newValue, "damping") } }
     }
-    open var settlingDuration: CFTimeInterval { nashiUnimplemented("CASpringAnimation.settlingDuration") }
-    open var allowsOverdamping: Bool {
-        get { nashiUnimplemented("CASpringAnimation.allowsOverdamping") }
-        set { nashiUnimplemented("CASpringAnimation.allowsOverdamping") }
+    @objc open var initialVelocity: CGFloat {
+        get { CGFloat(storedNumber("initialVelocity")) }
+        set { store(newValue, "initialVelocity") }
     }
-    open var perceptualDuration: CFTimeInterval { nashiUnimplemented("CASpringAnimation.perceptualDuration") }
-    open var bounce: CGFloat { nashiUnimplemented("CASpringAnimation.bounce") }
+    @objc open var settlingDuration: CFTimeInterval {
+        let rate = Double(speed)
+        guard rate > 0 else { nashiUnimplemented("CASpringAnimation.settlingDuration") }
+        return nashiSettlingDuration(
+            mass: Double(mass), stiffness: Double(stiffness), damping: Double(damping),
+            initialVelocity: Double(initialVelocity), allowsOverdamping: allowsOverdamping) / rate
+    }
+    @objc open var allowsOverdamping: Bool {
+        get { storedNumber("allowsOverdamping") != 0 }
+        set { store(newValue, "allowsOverdamping") }
+    }
+    @objc open var perceptualDuration: CFTimeInterval {
+        2 * Double.pi * (Double(mass) / Double(stiffness)).squareRoot()
+    }
+    @objc open var bounce: CGFloat {
+        let ratio = Double(damping) / (2 * (Double(stiffness) * Double(mass)).squareRoot())
+        return CGFloat(ratio <= 1 ? 1 - ratio : 1 / ratio - 1)
+    }
 }
 
 @objc(CAAnimationGroup)
-open class CAAnimationGroup: CAAnimation, @unchecked Sendable {
-    open var animations: [CAAnimation]? {
-        get { nashiUnimplemented("CAAnimationGroup.animations") }
-        set { nashiUnimplemented("CAAnimationGroup.animations") }
+open class CAAnimationGroup: CAAnimation {
+    @objc open var animations: [CAAnimation]? {
+        get { stored("animations") }
+        set { store(newValue, "animations") }
     }
 }
 
 public struct CATransitionType: RawRepresentable, Hashable, Sendable {
     public let rawValue: String
-    public init(rawValue: String) { nashiUnimplemented("CATransitionType.init(rawValue:)") }
+    public init(rawValue: String) { self.rawValue = rawValue }
 
-    public static var fade: CATransitionType { nashiUnimplemented("CATransitionType.fade") }
-    public static var moveIn: CATransitionType { nashiUnimplemented("CATransitionType.moveIn") }
-    public static var push: CATransitionType { nashiUnimplemented("CATransitionType.push") }
-    public static var reveal: CATransitionType { nashiUnimplemented("CATransitionType.reveal") }
+    public static var fade: CATransitionType { .init(rawValue: "fade") }
+    public static var moveIn: CATransitionType { .init(rawValue: "moveIn") }
+    public static var push: CATransitionType { .init(rawValue: "push") }
+    public static var reveal: CATransitionType { .init(rawValue: "reveal") }
 }
 
 public struct CATransitionSubtype: RawRepresentable, Hashable, Sendable {
     public let rawValue: String
-    public init(rawValue: String) { nashiUnimplemented("CATransitionSubtype.init(rawValue:)") }
+    public init(rawValue: String) { self.rawValue = rawValue }
 
-    public static var fromRight: CATransitionSubtype { nashiUnimplemented("CATransitionSubtype.fromRight") }
-    public static var fromLeft: CATransitionSubtype { nashiUnimplemented("CATransitionSubtype.fromLeft") }
-    public static var fromTop: CATransitionSubtype { nashiUnimplemented("CATransitionSubtype.fromTop") }
-    public static var fromBottom: CATransitionSubtype { nashiUnimplemented("CATransitionSubtype.fromBottom") }
+    public static var fromRight: CATransitionSubtype { .init(rawValue: "fromRight") }
+    public static var fromLeft: CATransitionSubtype { .init(rawValue: "fromLeft") }
+    public static var fromTop: CATransitionSubtype { .init(rawValue: "fromTop") }
+    public static var fromBottom: CATransitionSubtype { .init(rawValue: "fromBottom") }
 }
 
 @objc(CATransition)
-open class CATransition: CAAnimation, @unchecked Sendable {
+open class CATransition: CAAnimation {
+    override class func classDefault(_ key: String) -> Any? {
+        switch key {
+        case "type": return CATransitionType.fade.rawValue
+        case "endProgress": return NSNumber(value: Float(1))
+        default: return super.classDefault(key)
+        }
+    }
+
     open var type: CATransitionType {
-        get { nashiUnimplemented("CATransition.type") }
-        set { nashiUnimplemented("CATransition.type") }
+        get { CATransitionType(rawValue: stored("type") ?? "") }
+        set { store(newValue.rawValue, "type") }
     }
+    @objc(type) private func keyedType() -> String { type.rawValue }
+    @objc(setType:) private func setKeyedType(_ value: String?) { store(value, "type") }
+
     open var subtype: CATransitionSubtype? {
-        get { nashiUnimplemented("CATransition.subtype") }
-        set { nashiUnimplemented("CATransition.subtype") }
+        get { (stored("subtype") as String?).map(CATransitionSubtype.init(rawValue:)) }
+        set { store(newValue?.rawValue, "subtype") }
     }
-    open var startProgress: Float {
-        get { nashiUnimplemented("CATransition.startProgress") }
-        set { nashiUnimplemented("CATransition.startProgress") }
+    @objc(subtype) private func keyedSubtype() -> String? { subtype?.rawValue }
+    @objc(setSubtype:) private func setKeyedSubtype(_ value: String?) { store(value, "subtype") }
+
+    @objc open var startProgress: Float {
+        get { Float(storedNumber("startProgress")) }
+        set { store(newValue, "startProgress") }
     }
-    open var endProgress: Float {
-        get { nashiUnimplemented("CATransition.endProgress") }
-        set { nashiUnimplemented("CATransition.endProgress") }
+    @objc open var endProgress: Float {
+        get { Float(storedNumber("endProgress")) }
+        set { store(newValue, "endProgress") }
+    }
+}
+
+// A matrix that becomes an object is an NSValue
+// (https://developer.apple.com/library/archive/documentation/Cocoa/Conceptual/CoreAnimation_guide/Key-ValueCodingExtensions/Key-ValueCodingExtensions.html).
+private let transformEncoding = "{CATransform3D=dddddddddddddddd}"
+
+extension CATransform3D: _ObjectiveCBridgeable {
+    public func _bridgeToObjectiveC() -> NSValue {
+        withUnsafeBytes(of: self) { NSValue(bytes: $0.baseAddress!, objCType: transformEncoding) }
+    }
+    public static func _forceBridgeFromObjectiveC(_ source: NSValue, result: inout CATransform3D?) {
+        result = _unconditionallyBridgeFromObjectiveC(source)
+    }
+    public static func _conditionallyBridgeFromObjectiveC(_ source: NSValue, result: inout CATransform3D?) -> Bool {
+        guard String(cString: source.objCType) == transformEncoding else { return false }
+        var item = CATransform3D()
+        withUnsafeMutableBytes(of: &item) { source.getValue($0.baseAddress!, size: $0.count) }
+        result = item
+        return true
+    }
+    public static func _unconditionallyBridgeFromObjectiveC(_ source: NSValue?) -> CATransform3D {
+        var result: CATransform3D?
+        guard let source, _conditionallyBridgeFromObjectiveC(source, result: &result), let result else {
+            fatalError("CATransform3D: the object must be an NSValue holding a CATransform3D")
+        }
+        return result
     }
 }

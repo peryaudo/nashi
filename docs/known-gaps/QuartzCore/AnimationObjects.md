@@ -13,3 +13,5 @@
   The values are stored and read only. `QuartzCore/LayerAnimations` takes up explicit animations.
 - `CALayer` does not yet conform to `CAMediaTiming`; the area leaves `CALayer` unchanged.
 - Archiving an animation or a value function (`init(coder:)`, `encode(with:)`).
+- `CASpringAnimation.settlingDuration` traps for an overdamped spring that may overdamp and has a starting
+  velocity, and for the other unrecorded inputs under "Not probed" in the memo.

@@ -147,6 +147,13 @@ void _NashiSetKeyObjectIvar(id object, Ivar ivar, id value) {
     object_setIvarWithStrongDefault(object, ivar, value);
 }
 
+// A framework class that holds any key, as Core Animation's animations do, answers these.
+@protocol NashiKeyContainer
+- (id)nashiValueForUndefinedKey:(NSString *)key;
+- (void)nashiSetValue:(id)value forUndefinedKey:(NSString *)key;
+- (void)nashiSetNilValueForKey:(NSString *)key;
+@end
+
 @interface NSObject (NashiKeyValueStructConversions)
 - (NSRange)rangeValue;
 - (CGPoint)pointValue;
@@ -391,14 +398,24 @@ static id destination(id object, NSString *path, NSString **key) {
 
 // U1, T5. Raising these exceptions requires NSException.
 - (id)valueForUndefinedKey:(NSString *)key {
+    if ([self respondsToSelector:@selector(nashiValueForUndefinedKey:)])
+        return [(id<NashiKeyContainer>)self nashiValueForUndefinedKey:key];
     NASHI_UNIMPLEMENTED("NSObject.value(forUndefinedKey:)");
 }
 
 - (void)setValue:(id)value forUndefinedKey:(NSString *)key {
+    if ([self respondsToSelector:@selector(nashiSetValue:forUndefinedKey:)]) {
+        [(id<NashiKeyContainer>)self nashiSetValue:value forUndefinedKey:key];
+        return;
+    }
     NASHI_UNIMPLEMENTED("NSObject.setValue(_:forUndefinedKey:)");
 }
 
 - (void)setNilValueForKey:(NSString *)key {
+    if ([self respondsToSelector:@selector(nashiSetNilValueForKey:)]) {
+        [(id<NashiKeyContainer>)self nashiSetNilValueForKey:key];
+        return;
+    }
     NASHI_UNIMPLEMENTED("NSObject.setNilValueForKey(_:)");
 }
 
