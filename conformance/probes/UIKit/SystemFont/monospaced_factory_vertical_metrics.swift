@@ -17,4 +17,15 @@ func probe_UIKit_SystemFont_monospaced_factory_vertical_metrics(_ r: Recorder) {
             r.record(key + ".lineHeight", Double(font.lineHeight))
         }
     }
+    let others: [(String, UIFont.Weight)] = [
+        ("ultraLight", .ultraLight), ("thin", .thin), ("light", .light), ("medium", .medium),
+        ("semibold", .semibold), ("heavy", .heavy), ("black", .black)
+    ]
+    for (name, weight) in others {
+        let font = UIFont.monospacedSystemFont(ofSize: 17, weight: weight)
+        r.record("\(name)17.xHeight", Double(font.xHeight))
+    }
+    let regular = UIFont.monospacedSystemFont(ofSize: 17, weight: .regular)
+    let converted = regular.fontDescriptor.withSymbolicTraits(.traitBold)
+    r.record("converted17.xHeight", converted.map { Double(UIFont(descriptor: $0, size: 17).xHeight) })
 }

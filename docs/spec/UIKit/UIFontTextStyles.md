@@ -212,9 +212,9 @@ The target has no Apple font. These are choices of Nashi, not statements about A
   `..._BOLD_ITALIC`, under the rules of T6; with neither a setting nor a staged file, the file beside the face of
   `NASHI_SYSTEM_FONT_ITALIC` is taken (ADR-0307).
 - The line widths of the three variants lie within the allowance (`variant_factory_line_sizes`).
-- Not probed, for T11: NaN as a size; other widths than `.standard`; the x-height of the monospaced system font at other
-  weights than regular and bold (each named weight, and the bold conversion of a regular one); an italic conversion of the
-  monospaced-digit variant; whether `systemFont(ofSize: 0)` converted to italic reports what `italicSystemFont(ofSize: 0)`
+- Asked, not yet answered: the x-height of the monospaced system font at 17 points at the other seven named weights and
+  for the bold conversion of the regular one (`monospaced_factory_vertical_metrics`).
+- Not probed, for T11: NaN as a size; other widths than `.standard`; an italic conversion of the monospaced-digit variant; whether `systemFont(ofSize: 0)` converted to italic reports what `italicSystemFont(ofSize: 0)`
   does (the target gives both the same).
 - Holdout samples of the italic sizes and of the two fixed-width factories at other sizes and weights are under
   `conformance/holdout/`.

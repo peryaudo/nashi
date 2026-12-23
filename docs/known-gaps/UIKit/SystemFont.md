@@ -70,4 +70,7 @@ metrics. The widths of their lines match. In em:
   the process: the product's fonts have no face of another width.
 - The monospaced system font and the digits of the fixed-width-digit one are Liberation Mono: the recorded strings are
   within the allowance, though the advances are not Apple's.
-- `xHeight` of the monospaced system font at a weight other than regular or bold ends the process: none is recorded.
+- `xHeight` of the monospaced system font at a weight other than regular or bold ends the process.
+  `monospaced_factory_vertical_metrics` asks for it at 17 points at the other seven named weights and after a bold
+  conversion, so the whole probe ends the target's process until the target has those values. The oracle's answer for
+  them is not yet recorded, so they are not verified against the oracle.
