@@ -1,0 +1,38 @@
+{
+  "probe": "SwiftUI/SystemFont/dusky_otter_marsh_reeds",
+  "records": [
+    {
+      "key": "trackPoint",
+      "kind": "sample",
+      "value": [0.109804, 0.109804, 0.121569, 1.0]
+    },
+    {
+      "key": "selectedPoint",
+      "kind": "sample",
+      "value": [0.352941, 0.352941, 0.372549, 1.0]
+    },
+    {
+      "key": "border1Brightest",
+      "kind": "sample",
+      "value": [0.352941, 0.352941, 0.372549, 1.0]
+    },
+    {
+      "key": "selectedTitleBrightest",
+      "kind": "sample",
+      "value": [1.0, 1.0, 1.0, 1.0]
+    },
+    {
+      "key": "unselectedTitleBrightest",
+      "kind": "sample",
+      "value": [1.0, 1.0, 1.0, 1.0]
+    },
+    {
+      "key": "spinnerBrightest",
+      "kind": "sample",
+      "value": [0.431373, 0.431373, 0.447059, 1.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b3321ab777ba1e3a166ebb322bfa5f8debd183f1fd6369121596ee81f07f1b1e"
+}

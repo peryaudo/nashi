@@ -1,0 +1,68 @@
+{
+  "probe": "SwiftUI/SystemFont/dark_back_button_points",
+  "records": [
+    {
+      "key": "plainLeadingInside",
+      "kind": "sample",
+      "value": [0.098039, 0.098039, 0.098039, 1.0]
+    },
+    {
+      "key": "plainTrailingInside",
+      "kind": "sample",
+      "value": [0.098039, 0.098039, 0.098039, 1.0]
+    },
+    {
+      "key": "plainTopInside",
+      "kind": "sample",
+      "value": [0.098039, 0.098039, 0.098039, 1.0]
+    },
+    {
+      "key": "plainBottomInside",
+      "kind": "sample",
+      "value": [0.098039, 0.098039, 0.098039, 1.0]
+    },
+    {
+      "key": "plainOutside",
+      "kind": "sample",
+      "value": [0.0, 0.0, 0.0, 1.0]
+    },
+    {
+      "key": "plainMarkBrightest",
+      "kind": "sample",
+      "value": [0.956863, 0.952941, 0.956863, 1.0]
+    },
+    {
+      "key": "tintedLeadingInside",
+      "kind": "sample",
+      "value": [0.098039, 0.098039, 0.098039, 1.0]
+    },
+    {
+      "key": "tintedTrailingInside",
+      "kind": "sample",
+      "value": [0.098039, 0.098039, 0.098039, 1.0]
+    },
+    {
+      "key": "tintedTopInside",
+      "kind": "sample",
+      "value": [0.098039, 0.098039, 0.098039, 1.0]
+    },
+    {
+      "key": "tintedBottomInside",
+      "kind": "sample",
+      "value": [0.098039, 0.098039, 0.098039, 1.0]
+    },
+    {
+      "key": "tintedOutside",
+      "kind": "sample",
+      "value": [0.0, 0.0, 0.0, 1.0]
+    },
+    {
+      "key": "tintedMarkBrightest",
+      "kind": "sample",
+      "value": [0.956863, 0.952941, 0.956863, 1.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d0fae034c176e546d3098f114aee8e2ec18fb442f8336c72385429adb18bbd28"
+}

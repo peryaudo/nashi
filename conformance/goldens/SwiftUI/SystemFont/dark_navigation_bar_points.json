@@ -1,0 +1,43 @@
+{
+  "probe": "SwiftUI/SystemFont/dark_navigation_bar_points",
+  "records": [
+    {
+      "key": "trailingInside",
+      "kind": "sample",
+      "value": [0.098039, 0.098039, 0.098039, 1.0]
+    },
+    {
+      "key": "topInside",
+      "kind": "sample",
+      "value": [0.098039, 0.098039, 0.098039, 1.0]
+    },
+    {
+      "key": "bottomInside",
+      "kind": "sample",
+      "value": [0.098039, 0.098039, 0.098039, 1.0]
+    },
+    {
+      "key": "outsideAbove",
+      "kind": "sample",
+      "value": [0.0, 0.0, 0.0, 1.0]
+    },
+    {
+      "key": "topRim",
+      "kind": "sample",
+      "value": [0.196078, 0.196078, 0.196078, 1.0]
+    },
+    {
+      "key": "buttonTextBrightest",
+      "kind": "sample",
+      "value": [0.952941, 0.952941, 0.952941, 1.0]
+    },
+    {
+      "key": "titleBrightest",
+      "kind": "sample",
+      "value": [1.0, 1.0, 1.0, 1.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b3304093a3b4a86d2752283224391e82664d970091c685f99763cd6686828faf"
+}
