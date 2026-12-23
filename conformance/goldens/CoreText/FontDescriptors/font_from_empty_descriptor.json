@@ -65,9 +65,64 @@
       "key": "boldStyleOnly.symbolicTraits",
       "kind": "value",
       "value": 2147483648
+    },
+    {
+      "key": "italicOnly.testFont",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "italicOnly.size",
+      "kind": "value",
+      "value": 22.0
+    },
+    {
+      "key": "italicOnly.symbolicTraits",
+      "kind": "value",
+      "value": 2147483649
+    },
+    {
+      "key": "monoSpaceOnly.testFont",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "monoSpaceOnly.name",
+      "kind": "value",
+      "value": "BIZUDGothic-Regular"
+    },
+    {
+      "key": "monoSpaceOnly.size",
+      "kind": "value",
+      "value": 22.0
+    },
+    {
+      "key": "monoSpaceOnly.symbolicTraits",
+      "kind": "value",
+      "value": 1024
+    },
+    {
+      "key": "boldMonoSpace.testFont",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "boldMonoSpace.name",
+      "kind": "value",
+      "value": "BIZUDGothic-Bold"
+    },
+    {
+      "key": "boldMonoSpace.size",
+      "kind": "value",
+      "value": 22.0
+    },
+    {
+      "key": "boldMonoSpace.symbolicTraits",
+      "kind": "value",
+      "value": 1026
     }
   ],
   "schema": 1,
   "screenshots": [],
-  "source_sha256": "72408f45e87e716f4ee135a618acd1b56358d991616e964d7555cee81e7ee452"
+  "source_sha256": "a49c1fde0e7604c3a7e9754ad1ad503d775c9ef4350ebc4c6d7a81dca7db773f"
 }
