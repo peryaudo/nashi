@@ -495,12 +495,14 @@ private final class StandIn {
             (foundation.appendingPathComponent("Root/Stand.m"), "#include <Foundation/Stand.h>\nint stand_in_unused(void) { return 0; }\n"),
             (foundation.appendingPathComponent("Root/ValueTypes.swift"), "@_exported import FoundationEssentials\n@_exported import FoundationInternationalization\n"),
             // The three modules above the value types. The font backend of the build takes CGFloat
-            // and CGPoint from CoreGraphics.
+            // and the plain geometry types from CoreGraphics.
             (modules.appendingPathComponent("CoreGraphics/include/CoreGraphics.modulemap"), "module CoreGraphics { header \"CoreGraphics/Stand.h\" }\n"),
             (modules.appendingPathComponent("CoreGraphics/include/CoreGraphics/Stand.h"), "int stand_graphics(void);\n"),
             (modules.appendingPathComponent("CoreGraphics/Stand.swift"),
              "public typealias CGFloat = Double\n"
-             + "public struct CGPoint { public var x, y: CGFloat; public init(x: CGFloat, y: CGFloat) { self.x = x; self.y = y }; public static var zero: CGPoint { CGPoint(x: 0, y: 0) } }\n"),
+             + "public struct CGPoint { public var x, y: CGFloat; public init(x: CGFloat, y: CGFloat) { self.x = x; self.y = y }; public static var zero: CGPoint { CGPoint(x: 0, y: 0) } }\n"
+             + "public struct CGSize { public var width, height: CGFloat; public init(width: CGFloat, height: CGFloat) { self.width = width; self.height = height }; public static var zero: CGSize { CGSize(width: 0, height: 0) } }\n"
+             + "public struct CGRect { public var origin: CGPoint; public var size: CGSize; public init(origin: CGPoint, size: CGSize) { self.origin = origin; self.size = size }; public init(x: CGFloat, y: CGFloat, width: CGFloat, height: CGFloat) { self.init(origin: CGPoint(x: x, y: y), size: CGSize(width: width, height: height)) }; public static var zero: CGRect { CGRect(x: 0, y: 0, width: 0, height: 0) } }\n"),
             // The C interface to Clipper2 that CoreGraphics is linked with.
             (modules.appendingPathComponent("CoreGraphics/Clipper/module.modulemap"), "module CNashiClipper { header \"shim.h\" }\n"),
             (modules.appendingPathComponent("CoreGraphics/Clipper/shim.h"), "int stand_clip(void);\n"),
