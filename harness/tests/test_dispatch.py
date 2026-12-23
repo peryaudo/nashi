@@ -3278,6 +3278,39 @@ class CheckSignatureTest(unittest.TestCase):
                 self.report.write_text(self.check([(command, raw)]))
                 self.assert_units([[command, unit]])
 
+    def test_a_long_output_gives_the_report_and_the_replay_the_same_units(self):
+        check = load_check()
+        write(self.root / HELD, "")
+        build = "tools/build --build-tests"
+        named = f"Sources/Demo/A.swift:1:1: error: no {Path(HELD).stem}"
+        first, second = "Sources/Demo/B.swift:3:9: error: no b", "Sources/Demo/C.swift:7:1: error: no c"
+        long = [f"$ /w/item/bin/swiftc {'x' * 900}" for _ in range(30)]
+        absolute = f"/w/item/{second}"
+        step = "tools/build: error: swift build ended with status 1"
+        warnings = [f"Sources/Demo/Old.swift:{n}:1: warning: {'w' * 90}" for n in range(300)]
+        traceback = ["Traceback (most recent call last):", *['  File "/x", line 1, in f'] * 900]
+        lint = LINTS[1]
+        for name, command, lines, expected in (
+                ("diagnostics cut off", build, [named, second, first, *long, absolute, step], [first]),
+                ("diagnostic across the cut", build, [first, "x" * (20000 - 10)], [first]),
+                ("last line cut off", build, [step, *warnings], [step]),
+                ("traceback header cut off", build, [*traceback, "ValueError: bad", *warnings[:5]], ["ValueError: bad"]),
+                ("exception cut off", build, [*traceback[:3], "ValueError: bad", *warnings], ["ValueError: bad"]),
+                ("lint traceback across the cut", lint, ["license-check: first", *traceback, "KeyError: 1"],
+                 ["license-check: first", "KeyError: 1"]),
+                ("lint traceback cut off", lint, [*traceback[:9], "KeyError: 1", "", *[
+                    "During handling of the above exception, another exception occurred:"], "",
+                    *traceback, "OSError: 2"], ["OSError: 2"]),
+                ("lint header across the cut", lint, [traceback[0], "  " + "x" * 19990, "KeyError: 1"],
+                 ["KeyError: 1"])):
+            with self.subTest(name=name):
+                raw = "\n".join(lines)
+                self.assertGreater(len(raw), 20000)
+                rendered = check.failed_output(command, raw, check.HoldoutNames(self.root))
+                for body in (rendered, check.public_output(command, raw, None)):
+                    self.report.write_text(self.check([(command, body)]))
+                    self.assert_units([[command, unit] for unit in expected])
+
     def test_a_suite_counts_only_without_a_named_case(self):
         command = "conformance/ProbeKit/check-suites Suite"
         missing = ("check-suites: the build log shows no result for the suite {}; is its test target still in "

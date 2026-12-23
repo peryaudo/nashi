@@ -100,9 +100,10 @@ def failure_units(records, preland, held):
         names = details(command, lines, preland)
         fields = {held.safe(name) for name in names}
         # Every line of a lint is already a name, so a lint that names nothing printed no error.
-        if not names and not lint_lines(command, preland) and (line := error_line(lines)):
-            field = held.safe(line)
-            fields = {steady(line) if field == line else field}
+        # A report leaves out the lines that name a holdout probe, so a replay's output must too.
+        if (not names and not lint_lines(command, preland)
+                and (line := error_line([line for line in lines if not held.named(line)]))):
+            fields = {steady(line)}
         command = held.safe(command)
         if fields:
             units.update((command, field) for field in fields)

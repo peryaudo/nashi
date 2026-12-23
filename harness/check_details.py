@@ -139,23 +139,29 @@ def without_tracebacks(lines):
                 inside = False
                 exception = len(kept)
                 kept.append(line)
-        elif line in TRACEBACK_CHAIN and exception is not None:
-            del kept[exception]
-            exception = None
+        elif line in TRACEBACK_CHAIN:
+            if exception is not None:
+                del kept[exception]
+                exception = None
         else:
             kept.append(line)
     return kept
 
 
+def last_exception(lines):
+    """The exception's line of the last Python traceback, or None."""
+    if TRACEBACK not in lines:
+        return None
+    after = lines[len(lines) - lines[::-1].index(TRACEBACK):]
+    return next((line.strip() for line in after if line and not line[0].isspace()), None)
+
+
 def error_line(lines):
     """The line that stands for a failure that names no test, probe or area, or None."""
     lines = [line for line in without_unittest_chatter(lines) if not BUILD_SUMMARY.match(line)]
-    if TRACEBACK in lines:
-        # Output after the last traceback does not replace its exception.
-        after = lines[len(lines) - lines[::-1].index(TRACEBACK):]
-        exception = next((line for line in after if line and not line[0].isspace()), None)
-        if exception and not PROGRESS.match(exception):
-            return exception.strip()
+    # Output after the last traceback does not replace its exception.
+    if (exception := last_exception(lines)) and not PROGRESS.match(exception):
+        return exception
     if found := [line.strip() for line in lines if DIAGNOSED.match(line.strip())]:
         # Parallel compiles report in any order. tools/build lists every error first, by its path
         # in the checkout; the log's tail repeats only some, by their absolute paths.
@@ -163,7 +169,7 @@ def error_line(lines):
     for line in reversed(lines):
         if (line.strip() and not PROGRESS.match(line)
                 # Source excerpts, commands, warnings, the runner's notes and the judges' markers.
-                and not re.match(r"\s*\d*\s*\||\s*\$ |harness/limited: |make check: |[^:\s][^:]*:\d+:\d+: (?:warning|note): ",
+                and not re.match(r"\s*\d*\s*\||\s*(?:\$ |make check:)|harness/limited: |[^:\s][^:]*:\d+:\d+: (?:warning|note): ",
                                  line)):
             return line.strip()
 
@@ -263,10 +269,32 @@ def failed_output(command, text, held):
         return text
 
     start = text.rfind("\n", 0, cut) + 1
-    prefix = "".join(line + "\n" for line in text[:start].split("\n") if details(command, [line], False))
-    # Never split a failure or let a fragment look like a new diagnostic.
     end = text.find("\n", cut)
     boundary = text[start:end if end >= 0 else None]
-    if start == cut or details(command, [boundary], False):
-        return prefix + CUT + "\n" + text[start:]
-    return prefix + CUT + " " + text[cut:]
+    # Never split a failure or let a fragment look like a new diagnostic.
+    whole = start == cut or details(command, [boundary], False)
+    head = text[:start if whole else start + len(boundary) + 1].split("\n")
+    prefix = kept_lines(command, text.split("\n"), head)
+    return "".join(line + "\n" for line in prefix) + CUT + ("\n" + text[start:] if whole else " " + text[cut:])
+
+
+def kept_lines(command, lines, head):
+    """What of `head`, the part of `lines` that is cut off, the units still need."""
+    if lint_lines(command, False):
+        said = set(without_tracebacks(lines))
+        prefix = [line for line in head if line in said and details(command, [line], False)]
+        # The tail's frames are no units only below their traceback's header.
+        if TRACEBACK in head and all(not line or line[0].isspace()
+                                     for line in head[len(head) - head[::-1].index(TRACEBACK):]):
+            prefix.append(TRACEBACK)
+        return prefix
+    chosen = None if details(command, lines, False) else error_line(lines)
+    traced = chosen is not None and chosen == last_exception(lines)
+    prefix = []
+    for line in head:
+        if details(command, [line], False) or (traced and line == TRACEBACK):
+            prefix.append(line)
+        elif line.strip() == chosen:
+            prefix.append(line)
+            chosen = None
+    return prefix

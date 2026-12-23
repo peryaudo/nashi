@@ -65,7 +65,8 @@ definition of` line: of several, the first in sorting order, among those
 with a relative path if there are any. Without any of these it is the last
 line. Blank lines, progress lines, source excerpts, `$ ` command lines,
 warnings and notes, `harness/limited: ` notes and `make check:` markers are
-passed over, as is the summary `tools/build` ends with. The error line loses what is local to one run:
+passed over, as is the summary `tools/build` ends with and any line that
+names a holdout probe. The error line loses what is local to one run:
 directories become `<path>/`, temporary names `tmp<id>`, and addresses
 and long hexadecimal or digit ids `<id>`. A lint whose lines all
 contribute nothing counts by its command alone.
@@ -104,7 +105,10 @@ For a failed command, `tools/check` keeps the last 20000 characters
 after stripping trailing newlines. Before that tail it prints every
 earlier failure line in order, then one line starting with
 `make check: ... earlier output omitted ...`. A failure straddling the
-cut stays whole at the start of the tail. A fragment of ordinary output
+cut stays whole at the start of the tail. The [error line](#error-line)
+of a command that names nothing is kept before the marker like a failure
+line, so a report and a replay's complete output give the same unit. A
+fragment of ordinary output
 continues on the marker line. The reader ignores that line, even for
 lints. Output within the limit has no marker.
 The live app-scenario command retains its complete diagnostic instead.
