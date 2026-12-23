@@ -31,9 +31,6 @@ The target has no declaration of a type in the signature, so the compile probes 
 
 ## Without an entry
 
-- `UIFontDescriptor` (https://developer.apple.com/documentation/uikit/uifontdescriptor) beyond `pointSize`, `postscriptName`, `symbolicTraits`,
-  `withSymbolicTraits(_:)`, `traitBold` and `traitItalic`: its initializers, attributes, matching, designs, the text-style factories, its
-  conformances and its archiving. The type is under the area `UIKit/UIFontDescriptor`, with `membersTranscribed` false.
 - `UIFontMetrics` and dynamic type: other content size categories, and the change of a font when the category changes. SwiftUI's text styles
   alone follow `sizeCategory` (the memo's "Content size categories").
 - Text measurement beyond one string in one font without a width limit: `NSString.boundingRect(with:options:attributes:context:)`,

@@ -45,8 +45,7 @@ The other member pages of `UIFont` were read for their declarations only. Each i
 - `NSString.size(withAttributes:)` is here because the `SystemFont/` tolerance of PROMPT.md §7.3 applies to a text measurement,
   and no other API of this area measures text.
 - Ownership (ADR-0186): this area holds `UIFont`, `UIFont.TextStyle`, `UIFont.Weight` and `UIFont.Width` whole.
-  `UIFontDescriptor` and its `SymbolicTraits` stand under `UIKit/UIFontDescriptor` with `membersTranscribed` false, and only the
-  members named here are entered.
+  `UIFontDescriptor` and its nested types belong to [UIFontDescriptor](UIFontDescriptor.md).
 - What must match on the target, by the goal as ADR-0261's amendment on result n515 bounds it, is M1-M4 below. Everything
   else in this memo describes what the oracle records. Its probes stay with their goldens and get no further ones. Since
   `fix UIKit/SystemFontMetricsModel` the target matches them too (`xHeight` and `capHeight`, fractional and very large sizes,

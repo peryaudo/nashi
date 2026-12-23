@@ -27537,7 +27537,7 @@
       "url": "https://developer.apple.com/documentation/uikit/uifontdescriptor",
       "area": "UIKit/UIFontDescriptor",
       "compileProbe": "UIKit/UIFontTextStyles/compile_type_UIFontDescriptor",
-      "membersTranscribed": false
+      "membersTranscribed": true
     },
     {
       "name": "UIFontDescriptor.pointSize",
@@ -27618,7 +27618,7 @@
       "url": "https://developer.apple.com/documentation/uikit/uifontdescriptor/symbolictraits-swift.struct",
       "area": "UIKit/UIFontDescriptor",
       "compileProbe": "UIKit/UIFontTextStyles/compile_type_UIFontDescriptor_SymbolicTraits",
-      "membersTranscribed": false
+      "membersTranscribed": true
     },
     {
       "name": "UIFontDescriptor.SymbolicTraits:BitwiseCopyable",
@@ -41675,6 +41675,1634 @@
       "url": "https://developer.apple.com/documentation/uikit/nsstringdrawingcontext",
       "area": "UIKit/StringMeasurement",
       "compileProbe": "UIKit/StringMeasurement/compile_conformances_NSStringDrawingContext"
+    },
+    {
+      "name": "UIFontDescriptor.init(fontAttributes:)",
+      "kind": "init",
+      "declaration": "init(fontAttributes attributes: [UIFontDescriptor.AttributeName : Any] = [:])",
+      "availability": {
+        "iOS": "7.0",
+        "iPadOS": "7.0",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uifontdescriptor/init(fontattributes:)",
+      "area": "UIKit/UIFontDescriptor",
+      "compileProbe": "UIKit/UIFontDescriptor/compile_UIFontDescriptor_creation"
+    },
+    {
+      "name": "UIFontDescriptor.init()",
+      "kind": "init",
+      "declaration": "convenience init()",
+      "availability": {
+        "iOS": "7.0",
+        "iPadOS": "7.0",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uifontdescriptor/init()",
+      "area": "UIKit/UIFontDescriptor",
+      "compileProbe": "UIKit/UIFontDescriptor/compile_UIFontDescriptor_creation"
+    },
+    {
+      "name": "UIFontDescriptor.init(name:size:)",
+      "kind": "init",
+      "declaration": "init(name fontName: String, size: CGFloat)",
+      "availability": {
+        "iOS": "7.0",
+        "iPadOS": "7.0",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uifontdescriptor/init(name:size:)",
+      "area": "UIKit/UIFontDescriptor",
+      "compileProbe": "UIKit/UIFontDescriptor/compile_UIFontDescriptor_creation"
+    },
+    {
+      "name": "UIFontDescriptor.init(name:matrix:)",
+      "kind": "init",
+      "declaration": "init(name fontName: String, matrix: CGAffineTransform)",
+      "availability": {
+        "iOS": "7.0",
+        "iPadOS": "7.0",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uifontdescriptor/init(name:matrix:)",
+      "area": "UIKit/UIFontDescriptor",
+      "compileProbe": "UIKit/UIFontDescriptor/compile_UIFontDescriptor_creation"
+    },
+    {
+      "name": "UIFontDescriptor.preferredFontDescriptor(withTextStyle:)",
+      "kind": "method",
+      "declaration": "class func preferredFontDescriptor(withTextStyle style: UIFont.TextStyle) -> UIFontDescriptor",
+      "availability": {
+        "iOS": "7.0",
+        "iPadOS": "7.0",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uifontdescriptor/preferredfontdescriptor(withtextstyle:)",
+      "area": "UIKit/UIFontDescriptor",
+      "compileProbe": "UIKit/UIFontDescriptor/compile_UIFontDescriptor_creation"
+    },
+    {
+      "name": "UIFontDescriptor.preferredFontDescriptor(withTextStyle:compatibleWith:)",
+      "kind": "method",
+      "declaration": "class func preferredFontDescriptor(withTextStyle style: UIFont.TextStyle, compatibleWith traitCollection: UITraitCollection?) -> UIFontDescriptor",
+      "availability": {
+        "iOS": "10.0",
+        "iPadOS": "10.0",
+        "macCatalyst": "13.1",
+        "tvOS": "10.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uifontdescriptor/preferredfontdescriptor(withtextstyle:compatiblewith:)",
+      "area": "UIKit/UIFontDescriptor",
+      "compileProbe": "UIKit/UIFontDescriptor/compile_UIFontDescriptor_creation"
+    },
+    {
+      "name": "UIFontDescriptor.addingAttributes(_:)",
+      "kind": "method",
+      "declaration": "func addingAttributes(_ attributes: [UIFontDescriptor.AttributeName : Any] = [:]) -> UIFontDescriptor",
+      "availability": {
+        "iOS": "7.0",
+        "iPadOS": "7.0",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uifontdescriptor/addingattributes(_:)",
+      "area": "UIKit/UIFontDescriptor",
+      "compileProbe": "UIKit/UIFontDescriptor/compile_UIFontDescriptor_variants"
+    },
+    {
+      "name": "UIFontDescriptor.withDesign(_:)",
+      "kind": "method",
+      "declaration": "func withDesign(_ design: UIFontDescriptor.SystemDesign) -> UIFontDescriptor?",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.1",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "5.2"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uifontdescriptor/withdesign(_:)",
+      "area": "UIKit/UIFontDescriptor",
+      "compileProbe": "UIKit/UIFontDescriptor/compile_UIFontDescriptor_variants"
+    },
+    {
+      "name": "UIFontDescriptor.withFamily(_:)",
+      "kind": "method",
+      "declaration": "func withFamily(_ newFamily: String) -> UIFontDescriptor",
+      "availability": {
+        "iOS": "7.0",
+        "iPadOS": "7.0",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uifontdescriptor/withfamily(_:)",
+      "area": "UIKit/UIFontDescriptor",
+      "compileProbe": "UIKit/UIFontDescriptor/compile_UIFontDescriptor_variants"
+    },
+    {
+      "name": "UIFontDescriptor.withFace(_:)",
+      "kind": "method",
+      "declaration": "func withFace(_ newFace: String) -> UIFontDescriptor",
+      "availability": {
+        "iOS": "7.0",
+        "iPadOS": "7.0",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uifontdescriptor/withface(_:)",
+      "area": "UIKit/UIFontDescriptor",
+      "compileProbe": "UIKit/UIFontDescriptor/compile_UIFontDescriptor_variants"
+    },
+    {
+      "name": "UIFontDescriptor.withMatrix(_:)",
+      "kind": "method",
+      "declaration": "func withMatrix(_ matrix: CGAffineTransform) -> UIFontDescriptor",
+      "availability": {
+        "iOS": "7.0",
+        "iPadOS": "7.0",
+        "macCatalyst": "7.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uifontdescriptor/withmatrix(_:)",
+      "area": "UIKit/UIFontDescriptor",
+      "compileProbe": "UIKit/UIFontDescriptor/compile_UIFontDescriptor_variants"
+    },
+    {
+      "name": "UIFontDescriptor.withSize(_:)",
+      "kind": "method",
+      "declaration": "func withSize(_ newPointSize: CGFloat) -> UIFontDescriptor",
+      "availability": {
+        "iOS": "7.0",
+        "iPadOS": "7.0",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uifontdescriptor/withsize(_:)",
+      "area": "UIKit/UIFontDescriptor",
+      "compileProbe": "UIKit/UIFontDescriptor/compile_UIFontDescriptor_variants"
+    },
+    {
+      "name": "UIFontDescriptor.matchingFontDescriptors(withMandatoryKeys:)",
+      "kind": "method",
+      "declaration": "func matchingFontDescriptors(withMandatoryKeys mandatoryKeys: Set<UIFontDescriptor.AttributeName>?) -> [UIFontDescriptor]",
+      "availability": {
+        "iOS": "7.0",
+        "iPadOS": "7.0",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uifontdescriptor/matchingfontdescriptors(withmandatorykeys:)",
+      "area": "UIKit/UIFontDescriptor",
+      "compileProbe": "UIKit/UIFontDescriptor/compile_UIFontDescriptor_queries"
+    },
+    {
+      "name": "UIFontDescriptor.fontAttributes",
+      "kind": "property",
+      "declaration": "var fontAttributes: [UIFontDescriptor.AttributeName : Any] { get }",
+      "availability": {
+        "iOS": "7.0",
+        "iPadOS": "7.0",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uifontdescriptor/fontattributes",
+      "area": "UIKit/UIFontDescriptor",
+      "compileProbe": "UIKit/UIFontDescriptor/compile_UIFontDescriptor_queries"
+    },
+    {
+      "name": "UIFontDescriptor.matrix",
+      "kind": "property",
+      "declaration": "var matrix: CGAffineTransform { get }",
+      "availability": {
+        "iOS": "7.0",
+        "iPadOS": "7.0",
+        "macCatalyst": "7.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uifontdescriptor/matrix",
+      "area": "UIKit/UIFontDescriptor",
+      "compileProbe": "UIKit/UIFontDescriptor/compile_UIFontDescriptor_queries"
+    },
+    {
+      "name": "UIFontDescriptor.object(forKey:)",
+      "kind": "method",
+      "declaration": "func object(forKey anAttribute: UIFontDescriptor.AttributeName) -> Any?",
+      "availability": {
+        "iOS": "7.0",
+        "iPadOS": "7.0",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uifontdescriptor/object(forkey:)",
+      "area": "UIKit/UIFontDescriptor",
+      "compileProbe": "UIKit/UIFontDescriptor/compile_UIFontDescriptor_queries"
+    },
+    {
+      "name": "UIFontDescriptor.init(coder:)",
+      "kind": "init",
+      "declaration": "init?(coder: NSCoder)",
+      "availability": {
+        "iOS": "7.0",
+        "iPadOS": "7.0",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uifontdescriptor/init(coder:)",
+      "area": "UIKit/UIFontDescriptor",
+      "compileProbe": "UIKit/UIFontDescriptor/compile_conformances_UIFontDescriptor"
+    },
+    {
+      "name": "UIFontDescriptor:CVarArg",
+      "kind": "conformance",
+      "declaration": "extension UIFontDescriptor : CVarArg",
+      "availability": {
+        "iOS": "7.0",
+        "iPadOS": "7.0",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uifontdescriptor",
+      "area": "UIKit/UIFontDescriptor",
+      "compileProbe": "UIKit/UIFontDescriptor/compile_conformances_UIFontDescriptor"
+    },
+    {
+      "name": "UIFontDescriptor:CustomDebugStringConvertible",
+      "kind": "conformance",
+      "declaration": "extension UIFontDescriptor : CustomDebugStringConvertible",
+      "availability": {
+        "iOS": "7.0",
+        "iPadOS": "7.0",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uifontdescriptor",
+      "area": "UIKit/UIFontDescriptor",
+      "compileProbe": "UIKit/UIFontDescriptor/compile_conformances_UIFontDescriptor"
+    },
+    {
+      "name": "UIFontDescriptor:CustomStringConvertible",
+      "kind": "conformance",
+      "declaration": "extension UIFontDescriptor : CustomStringConvertible",
+      "availability": {
+        "iOS": "7.0",
+        "iPadOS": "7.0",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uifontdescriptor",
+      "area": "UIKit/UIFontDescriptor",
+      "compileProbe": "UIKit/UIFontDescriptor/compile_conformances_UIFontDescriptor"
+    },
+    {
+      "name": "UIFontDescriptor:Equatable",
+      "kind": "conformance",
+      "declaration": "extension UIFontDescriptor : Equatable",
+      "availability": {
+        "iOS": "7.0",
+        "iPadOS": "7.0",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uifontdescriptor",
+      "area": "UIKit/UIFontDescriptor",
+      "compileProbe": "UIKit/UIFontDescriptor/compile_conformances_UIFontDescriptor"
+    },
+    {
+      "name": "UIFontDescriptor:Hashable",
+      "kind": "conformance",
+      "declaration": "extension UIFontDescriptor : Hashable",
+      "availability": {
+        "iOS": "7.0",
+        "iPadOS": "7.0",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uifontdescriptor",
+      "area": "UIKit/UIFontDescriptor",
+      "compileProbe": "UIKit/UIFontDescriptor/compile_conformances_UIFontDescriptor"
+    },
+    {
+      "name": "UIFontDescriptor:NSCoding",
+      "kind": "conformance",
+      "declaration": "extension UIFontDescriptor : NSCoding",
+      "availability": {
+        "iOS": "7.0",
+        "iPadOS": "7.0",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uifontdescriptor",
+      "area": "UIKit/UIFontDescriptor",
+      "compileProbe": "UIKit/UIFontDescriptor/compile_conformances_UIFontDescriptor"
+    },
+    {
+      "name": "UIFontDescriptor:NSCopying",
+      "kind": "conformance",
+      "declaration": "extension UIFontDescriptor : NSCopying",
+      "availability": {
+        "iOS": "7.0",
+        "iPadOS": "7.0",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uifontdescriptor",
+      "area": "UIKit/UIFontDescriptor",
+      "compileProbe": "UIKit/UIFontDescriptor/compile_conformances_UIFontDescriptor"
+    },
+    {
+      "name": "UIFontDescriptor:NSObjectProtocol",
+      "kind": "conformance",
+      "declaration": "extension UIFontDescriptor : NSObjectProtocol",
+      "availability": {
+        "iOS": "7.0",
+        "iPadOS": "7.0",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uifontdescriptor",
+      "area": "UIKit/UIFontDescriptor",
+      "compileProbe": "UIKit/UIFontDescriptor/compile_conformances_UIFontDescriptor"
+    },
+    {
+      "name": "UIFontDescriptor:NSSecureCoding",
+      "kind": "conformance",
+      "declaration": "extension UIFontDescriptor : NSSecureCoding",
+      "availability": {
+        "iOS": "7.0",
+        "iPadOS": "7.0",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uifontdescriptor",
+      "area": "UIKit/UIFontDescriptor",
+      "compileProbe": "UIKit/UIFontDescriptor/compile_conformances_UIFontDescriptor"
+    },
+    {
+      "name": "UIFontDescriptor:Sendable",
+      "kind": "conformance",
+      "declaration": "extension UIFontDescriptor : Sendable",
+      "availability": {
+        "iOS": "7.0",
+        "iPadOS": "7.0",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uifontdescriptor",
+      "area": "UIKit/UIFontDescriptor",
+      "compileProbe": "UIKit/UIFontDescriptor/compile_conformances_UIFontDescriptor"
+    },
+    {
+      "name": "UIFontDescriptor:SendableMetatype",
+      "kind": "conformance",
+      "declaration": "extension UIFontDescriptor : SendableMetatype",
+      "availability": {
+        "iOS": "7.0",
+        "iPadOS": "7.0",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uifontdescriptor",
+      "area": "UIKit/UIFontDescriptor",
+      "compileProbe": "UIKit/UIFontDescriptor/compile_conformances_UIFontDescriptor"
+    },
+    {
+      "name": "UIFontDescriptor.supportsSecureCoding",
+      "kind": "property",
+      "declaration": "class var supportsSecureCoding: Bool { get }",
+      "requirementOf": "NSSecureCoding",
+      "availability": {
+        "iOS": "7.0",
+        "iPadOS": "7.0",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nssecurecoding/supportssecurecoding",
+      "area": "UIKit/UIFontDescriptor",
+      "compileProbe": "UIKit/UIFontDescriptor/compile_conformances_UIFontDescriptor"
+    },
+    {
+      "name": "UIFontDescriptor.encode(with:)",
+      "kind": "method",
+      "declaration": "func encode(with coder: NSCoder)",
+      "requirementOf": "NSCoding",
+      "availability": {
+        "iOS": "7.0",
+        "iPadOS": "7.0",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nscoding/encode(with:)",
+      "area": "UIKit/UIFontDescriptor",
+      "compileProbe": "UIKit/UIFontDescriptor/compile_conformances_UIFontDescriptor"
+    },
+    {
+      "name": "UIFontDescriptor.copy(with:)",
+      "kind": "method",
+      "declaration": "func copy(with zone: NSZone? = nil) -> Any",
+      "requirementOf": "NSCopying",
+      "availability": {
+        "iOS": "7.0",
+        "iPadOS": "7.0",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nscopying/copy(with:)",
+      "area": "UIKit/UIFontDescriptor",
+      "compileProbe": "UIKit/UIFontDescriptor/compile_conformances_UIFontDescriptor"
+    },
+    {
+      "name": "UIFontDescriptor.isEqual(_:)",
+      "kind": "method",
+      "declaration": "func isEqual(_ object: Any?) -> Bool",
+      "requirementOf": "NSObjectProtocol",
+      "availability": {
+        "iOS": "7.0",
+        "iPadOS": "7.0",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/objectivec/nsobjectprotocol/isequal(_:)",
+      "area": "UIKit/UIFontDescriptor",
+      "compileProbe": "UIKit/UIFontDescriptor/compile_conformances_UIFontDescriptor"
+    },
+    {
+      "name": "UIFontDescriptor.hash",
+      "kind": "property",
+      "declaration": "var hash: Int { get }",
+      "requirementOf": "NSObjectProtocol",
+      "availability": {
+        "iOS": "7.0",
+        "iPadOS": "7.0",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/objectivec/nsobjectprotocol/hash",
+      "area": "UIKit/UIFontDescriptor",
+      "compileProbe": "UIKit/UIFontDescriptor/compile_conformances_UIFontDescriptor"
+    },
+    {
+      "name": "UIFontDescriptor.SymbolicTraits.traitExpanded",
+      "kind": "property",
+      "declaration": "static var traitExpanded: UIFontDescriptor.SymbolicTraits { get }",
+      "availability": {
+        "iOS": "7.0",
+        "iPadOS": "7.0",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uifontdescriptor/symbolictraits-swift.struct/traitexpanded",
+      "area": "UIKit/UIFontDescriptor",
+      "compileProbe": "UIKit/UIFontDescriptor/compile_UIFontDescriptor_SymbolicTraits_constants"
+    },
+    {
+      "name": "UIFontDescriptor.SymbolicTraits.traitCondensed",
+      "kind": "property",
+      "declaration": "static var traitCondensed: UIFontDescriptor.SymbolicTraits { get }",
+      "availability": {
+        "iOS": "7.0",
+        "iPadOS": "7.0",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uifontdescriptor/symbolictraits-swift.struct/traitcondensed",
+      "area": "UIKit/UIFontDescriptor",
+      "compileProbe": "UIKit/UIFontDescriptor/compile_UIFontDescriptor_SymbolicTraits_constants"
+    },
+    {
+      "name": "UIFontDescriptor.SymbolicTraits.traitMonoSpace",
+      "kind": "property",
+      "declaration": "static var traitMonoSpace: UIFontDescriptor.SymbolicTraits { get }",
+      "availability": {
+        "iOS": "7.0",
+        "iPadOS": "7.0",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uifontdescriptor/symbolictraits-swift.struct/traitmonospace",
+      "area": "UIKit/UIFontDescriptor",
+      "compileProbe": "UIKit/UIFontDescriptor/compile_UIFontDescriptor_SymbolicTraits_constants"
+    },
+    {
+      "name": "UIFontDescriptor.SymbolicTraits.traitVertical",
+      "kind": "property",
+      "declaration": "static var traitVertical: UIFontDescriptor.SymbolicTraits { get }",
+      "availability": {
+        "iOS": "7.0",
+        "iPadOS": "7.0",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uifontdescriptor/symbolictraits-swift.struct/traitvertical",
+      "area": "UIKit/UIFontDescriptor",
+      "compileProbe": "UIKit/UIFontDescriptor/compile_UIFontDescriptor_SymbolicTraits_constants"
+    },
+    {
+      "name": "UIFontDescriptor.SymbolicTraits.traitUIOptimized",
+      "kind": "property",
+      "declaration": "static var traitUIOptimized: UIFontDescriptor.SymbolicTraits { get }",
+      "availability": {
+        "iOS": "7.0",
+        "iPadOS": "7.0",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uifontdescriptor/symbolictraits-swift.struct/traituioptimized",
+      "area": "UIKit/UIFontDescriptor",
+      "compileProbe": "UIKit/UIFontDescriptor/compile_UIFontDescriptor_SymbolicTraits_constants"
+    },
+    {
+      "name": "UIFontDescriptor.SymbolicTraits.traitTightLeading",
+      "kind": "property",
+      "declaration": "static var traitTightLeading: UIFontDescriptor.SymbolicTraits { get }",
+      "availability": {
+        "iOS": "7.0",
+        "iPadOS": "7.0",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uifontdescriptor/symbolictraits-swift.struct/traittightleading",
+      "area": "UIKit/UIFontDescriptor",
+      "compileProbe": "UIKit/UIFontDescriptor/compile_UIFontDescriptor_SymbolicTraits_constants"
+    },
+    {
+      "name": "UIFontDescriptor.SymbolicTraits.traitLooseLeading",
+      "kind": "property",
+      "declaration": "static var traitLooseLeading: UIFontDescriptor.SymbolicTraits { get }",
+      "availability": {
+        "iOS": "7.0",
+        "iPadOS": "7.0",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uifontdescriptor/symbolictraits-swift.struct/traitlooseleading",
+      "area": "UIKit/UIFontDescriptor",
+      "compileProbe": "UIKit/UIFontDescriptor/compile_UIFontDescriptor_SymbolicTraits_constants"
+    },
+    {
+      "name": "UIFontDescriptor.SymbolicTraits.classMask",
+      "kind": "property",
+      "declaration": "static var classMask: UIFontDescriptor.SymbolicTraits { get }",
+      "availability": {
+        "iOS": "7.0",
+        "iPadOS": "7.0",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uifontdescriptor/symbolictraits-swift.struct/classmask",
+      "area": "UIKit/UIFontDescriptor",
+      "compileProbe": "UIKit/UIFontDescriptor/compile_UIFontDescriptor_SymbolicTraits_constants"
+    },
+    {
+      "name": "UIFontDescriptor.SymbolicTraits.classOldStyleSerifs",
+      "kind": "property",
+      "declaration": "static var classOldStyleSerifs: UIFontDescriptor.SymbolicTraits { get }",
+      "availability": {
+        "iOS": "7.0",
+        "iPadOS": "7.0",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uifontdescriptor/symbolictraits-swift.struct/classoldstyleserifs",
+      "area": "UIKit/UIFontDescriptor",
+      "compileProbe": "UIKit/UIFontDescriptor/compile_UIFontDescriptor_SymbolicTraits_constants"
+    },
+    {
+      "name": "UIFontDescriptor.SymbolicTraits.classTransitionalSerifs",
+      "kind": "property",
+      "declaration": "static var classTransitionalSerifs: UIFontDescriptor.SymbolicTraits { get }",
+      "availability": {
+        "iOS": "7.0",
+        "iPadOS": "7.0",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uifontdescriptor/symbolictraits-swift.struct/classtransitionalserifs",
+      "area": "UIKit/UIFontDescriptor",
+      "compileProbe": "UIKit/UIFontDescriptor/compile_UIFontDescriptor_SymbolicTraits_constants"
+    },
+    {
+      "name": "UIFontDescriptor.SymbolicTraits.classModernSerifs",
+      "kind": "property",
+      "declaration": "static var classModernSerifs: UIFontDescriptor.SymbolicTraits { get }",
+      "availability": {
+        "iOS": "7.0",
+        "iPadOS": "7.0",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uifontdescriptor/symbolictraits-swift.struct/classmodernserifs",
+      "area": "UIKit/UIFontDescriptor",
+      "compileProbe": "UIKit/UIFontDescriptor/compile_UIFontDescriptor_SymbolicTraits_constants"
+    },
+    {
+      "name": "UIFontDescriptor.SymbolicTraits.classClarendonSerifs",
+      "kind": "property",
+      "declaration": "static var classClarendonSerifs: UIFontDescriptor.SymbolicTraits { get }",
+      "availability": {
+        "iOS": "7.0",
+        "iPadOS": "7.0",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uifontdescriptor/symbolictraits-swift.struct/classclarendonserifs",
+      "area": "UIKit/UIFontDescriptor",
+      "compileProbe": "UIKit/UIFontDescriptor/compile_UIFontDescriptor_SymbolicTraits_constants"
+    },
+    {
+      "name": "UIFontDescriptor.SymbolicTraits.classSlabSerifs",
+      "kind": "property",
+      "declaration": "static var classSlabSerifs: UIFontDescriptor.SymbolicTraits { get }",
+      "availability": {
+        "iOS": "7.0",
+        "iPadOS": "7.0",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uifontdescriptor/symbolictraits-swift.struct/classslabserifs",
+      "area": "UIKit/UIFontDescriptor",
+      "compileProbe": "UIKit/UIFontDescriptor/compile_UIFontDescriptor_SymbolicTraits_constants"
+    },
+    {
+      "name": "UIFontDescriptor.SymbolicTraits.classFreeformSerifs",
+      "kind": "property",
+      "declaration": "static var classFreeformSerifs: UIFontDescriptor.SymbolicTraits { get }",
+      "availability": {
+        "iOS": "7.0",
+        "iPadOS": "7.0",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uifontdescriptor/symbolictraits-swift.struct/classfreeformserifs",
+      "area": "UIKit/UIFontDescriptor",
+      "compileProbe": "UIKit/UIFontDescriptor/compile_UIFontDescriptor_SymbolicTraits_constants"
+    },
+    {
+      "name": "UIFontDescriptor.SymbolicTraits.classSansSerif",
+      "kind": "property",
+      "declaration": "static var classSansSerif: UIFontDescriptor.SymbolicTraits { get }",
+      "availability": {
+        "iOS": "7.0",
+        "iPadOS": "7.0",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uifontdescriptor/symbolictraits-swift.struct/classsansserif",
+      "area": "UIKit/UIFontDescriptor",
+      "compileProbe": "UIKit/UIFontDescriptor/compile_UIFontDescriptor_SymbolicTraits_constants"
+    },
+    {
+      "name": "UIFontDescriptor.SymbolicTraits.classOrnamentals",
+      "kind": "property",
+      "declaration": "static var classOrnamentals: UIFontDescriptor.SymbolicTraits { get }",
+      "availability": {
+        "iOS": "7.0",
+        "iPadOS": "7.0",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uifontdescriptor/symbolictraits-swift.struct/classornamentals",
+      "area": "UIKit/UIFontDescriptor",
+      "compileProbe": "UIKit/UIFontDescriptor/compile_UIFontDescriptor_SymbolicTraits_constants"
+    },
+    {
+      "name": "UIFontDescriptor.SymbolicTraits.classScripts",
+      "kind": "property",
+      "declaration": "static var classScripts: UIFontDescriptor.SymbolicTraits { get }",
+      "availability": {
+        "iOS": "7.0",
+        "iPadOS": "7.0",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uifontdescriptor/symbolictraits-swift.struct/classscripts",
+      "area": "UIKit/UIFontDescriptor",
+      "compileProbe": "UIKit/UIFontDescriptor/compile_UIFontDescriptor_SymbolicTraits_constants"
+    },
+    {
+      "name": "UIFontDescriptor.SymbolicTraits.classSymbolic",
+      "kind": "property",
+      "declaration": "static var classSymbolic: UIFontDescriptor.SymbolicTraits { get }",
+      "availability": {
+        "iOS": "7.0",
+        "iPadOS": "7.0",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uifontdescriptor/symbolictraits-swift.struct/classsymbolic",
+      "area": "UIKit/UIFontDescriptor",
+      "compileProbe": "UIKit/UIFontDescriptor/compile_UIFontDescriptor_SymbolicTraits_constants"
+    },
+    {
+      "name": "UIFontDescriptor.Class",
+      "kind": "typealias",
+      "declaration": "typealias Class = Int",
+      "availability": {
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uifontdescriptor/class",
+      "area": "UIKit/UIFontDescriptor",
+      "compileProbe": "UIKit/UIFontDescriptor/compile_UIFontDescriptor_Class"
+    },
+    {
+      "name": "UIFontDescriptor.AttributeName",
+      "kind": "struct",
+      "declaration": "struct AttributeName",
+      "availability": {
+        "watchOS": "4.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uifontdescriptor/attributename",
+      "area": "UIKit/UIFontDescriptor",
+      "compileProbe": "UIKit/UIFontDescriptor/compile_UIFontDescriptor_AttributeName",
+      "membersTranscribed": true
+    },
+    {
+      "name": "UIFontDescriptor.AttributeName:Equatable",
+      "kind": "conformance",
+      "declaration": "extension UIFontDescriptor.AttributeName : Equatable",
+      "availability": {
+        "watchOS": "4.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uifontdescriptor/attributename",
+      "area": "UIKit/UIFontDescriptor",
+      "compileProbe": "UIKit/UIFontDescriptor/compile_UIFontDescriptor_AttributeName"
+    },
+    {
+      "name": "UIFontDescriptor.AttributeName:Hashable",
+      "kind": "conformance",
+      "declaration": "extension UIFontDescriptor.AttributeName : Hashable",
+      "availability": {
+        "watchOS": "4.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uifontdescriptor/attributename",
+      "area": "UIKit/UIFontDescriptor",
+      "compileProbe": "UIKit/UIFontDescriptor/compile_UIFontDescriptor_AttributeName"
+    },
+    {
+      "name": "UIFontDescriptor.AttributeName:RawRepresentable",
+      "kind": "conformance",
+      "declaration": "extension UIFontDescriptor.AttributeName : RawRepresentable",
+      "availability": {
+        "watchOS": "4.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uifontdescriptor/attributename",
+      "area": "UIKit/UIFontDescriptor",
+      "compileProbe": "UIKit/UIFontDescriptor/compile_UIFontDescriptor_AttributeName"
+    },
+    {
+      "name": "UIFontDescriptor.AttributeName:Sendable",
+      "kind": "conformance",
+      "declaration": "extension UIFontDescriptor.AttributeName : Sendable",
+      "availability": {
+        "watchOS": "4.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uifontdescriptor/attributename",
+      "area": "UIKit/UIFontDescriptor",
+      "compileProbe": "UIKit/UIFontDescriptor/compile_UIFontDescriptor_AttributeName"
+    },
+    {
+      "name": "UIFontDescriptor.AttributeName:SendableMetatype",
+      "kind": "conformance",
+      "declaration": "extension UIFontDescriptor.AttributeName : SendableMetatype",
+      "availability": {
+        "watchOS": "4.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uifontdescriptor/attributename",
+      "area": "UIKit/UIFontDescriptor",
+      "compileProbe": "UIKit/UIFontDescriptor/compile_UIFontDescriptor_AttributeName"
+    },
+    {
+      "name": "UIFontDescriptor.AttributeName.init(rawValue:)",
+      "kind": "init",
+      "declaration": "init(rawValue: String)",
+      "availability": {
+        "watchOS": "4.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uifontdescriptor/attributename/init(rawvalue:)",
+      "area": "UIKit/UIFontDescriptor",
+      "compileProbe": "UIKit/UIFontDescriptor/compile_UIFontDescriptor_AttributeName"
+    },
+    {
+      "name": "UIFontDescriptor.AttributeName.rawValue",
+      "kind": "property",
+      "declaration": "var rawValue: String { get }",
+      "requirementOf": "RawRepresentable",
+      "availability": {
+        "watchOS": "4.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swift/rawrepresentable/rawvalue-swift.property",
+      "area": "UIKit/UIFontDescriptor",
+      "compileProbe": "UIKit/UIFontDescriptor/compile_UIFontDescriptor_AttributeName"
+    },
+    {
+      "name": "UIFontDescriptor.AttributeName.cascadeList",
+      "kind": "property",
+      "declaration": "static let cascadeList: UIFontDescriptor.AttributeName",
+      "availability": {
+        "iOS": "7.0",
+        "iPadOS": "7.0",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uifontdescriptor/attributename/cascadelist",
+      "area": "UIKit/UIFontDescriptor",
+      "compileProbe": "UIKit/UIFontDescriptor/compile_UIFontDescriptor_AttributeName"
+    },
+    {
+      "name": "UIFontDescriptor.AttributeName.characterSet",
+      "kind": "property",
+      "declaration": "static let characterSet: UIFontDescriptor.AttributeName",
+      "availability": {
+        "iOS": "7.0",
+        "iPadOS": "7.0",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uifontdescriptor/attributename/characterset",
+      "area": "UIKit/UIFontDescriptor",
+      "compileProbe": "UIKit/UIFontDescriptor/compile_UIFontDescriptor_AttributeName"
+    },
+    {
+      "name": "UIFontDescriptor.AttributeName.face",
+      "kind": "property",
+      "declaration": "static let face: UIFontDescriptor.AttributeName",
+      "availability": {
+        "iOS": "7.0",
+        "iPadOS": "7.0",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uifontdescriptor/attributename/face",
+      "area": "UIKit/UIFontDescriptor",
+      "compileProbe": "UIKit/UIFontDescriptor/compile_UIFontDescriptor_AttributeName"
+    },
+    {
+      "name": "UIFontDescriptor.AttributeName.family",
+      "kind": "property",
+      "declaration": "static let family: UIFontDescriptor.AttributeName",
+      "availability": {
+        "iOS": "7.0",
+        "iPadOS": "7.0",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uifontdescriptor/attributename/family",
+      "area": "UIKit/UIFontDescriptor",
+      "compileProbe": "UIKit/UIFontDescriptor/compile_UIFontDescriptor_AttributeName"
+    },
+    {
+      "name": "UIFontDescriptor.AttributeName.featureSettings",
+      "kind": "property",
+      "declaration": "static let featureSettings: UIFontDescriptor.AttributeName",
+      "availability": {
+        "iOS": "7.0",
+        "iPadOS": "7.0",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uifontdescriptor/attributename/featuresettings",
+      "area": "UIKit/UIFontDescriptor",
+      "compileProbe": "UIKit/UIFontDescriptor/compile_UIFontDescriptor_AttributeName"
+    },
+    {
+      "name": "UIFontDescriptor.AttributeName.fixedAdvance",
+      "kind": "property",
+      "declaration": "static let fixedAdvance: UIFontDescriptor.AttributeName",
+      "availability": {
+        "iOS": "7.0",
+        "iPadOS": "7.0",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uifontdescriptor/attributename/fixedadvance",
+      "area": "UIKit/UIFontDescriptor",
+      "compileProbe": "UIKit/UIFontDescriptor/compile_UIFontDescriptor_AttributeName"
+    },
+    {
+      "name": "UIFontDescriptor.AttributeName.matrix",
+      "kind": "property",
+      "declaration": "static let matrix: UIFontDescriptor.AttributeName",
+      "availability": {
+        "iOS": "7.0",
+        "iPadOS": "7.0",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uifontdescriptor/attributename/matrix",
+      "area": "UIKit/UIFontDescriptor",
+      "compileProbe": "UIKit/UIFontDescriptor/compile_UIFontDescriptor_AttributeName"
+    },
+    {
+      "name": "UIFontDescriptor.AttributeName.name",
+      "kind": "property",
+      "declaration": "static let name: UIFontDescriptor.AttributeName",
+      "availability": {
+        "iOS": "7.0",
+        "iPadOS": "7.0",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uifontdescriptor/attributename/name",
+      "area": "UIKit/UIFontDescriptor",
+      "compileProbe": "UIKit/UIFontDescriptor/compile_UIFontDescriptor_AttributeName"
+    },
+    {
+      "name": "UIFontDescriptor.AttributeName.size",
+      "kind": "property",
+      "declaration": "static let size: UIFontDescriptor.AttributeName",
+      "availability": {
+        "iOS": "7.0",
+        "iPadOS": "7.0",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uifontdescriptor/attributename/size",
+      "area": "UIKit/UIFontDescriptor",
+      "compileProbe": "UIKit/UIFontDescriptor/compile_UIFontDescriptor_AttributeName"
+    },
+    {
+      "name": "UIFontDescriptor.AttributeName.textStyle",
+      "kind": "property",
+      "declaration": "static let textStyle: UIFontDescriptor.AttributeName",
+      "availability": {
+        "iOS": "7.0",
+        "iPadOS": "7.0",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uifontdescriptor/attributename/textstyle",
+      "area": "UIKit/UIFontDescriptor",
+      "compileProbe": "UIKit/UIFontDescriptor/compile_UIFontDescriptor_AttributeName"
+    },
+    {
+      "name": "UIFontDescriptor.AttributeName.traits",
+      "kind": "property",
+      "declaration": "static let traits: UIFontDescriptor.AttributeName",
+      "availability": {
+        "iOS": "7.0",
+        "iPadOS": "7.0",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uifontdescriptor/attributename/traits",
+      "area": "UIKit/UIFontDescriptor",
+      "compileProbe": "UIKit/UIFontDescriptor/compile_UIFontDescriptor_AttributeName"
+    },
+    {
+      "name": "UIFontDescriptor.AttributeName.visibleName",
+      "kind": "property",
+      "declaration": "static let visibleName: UIFontDescriptor.AttributeName",
+      "availability": {
+        "iOS": "7.0",
+        "iPadOS": "7.0",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uifontdescriptor/attributename/visiblename",
+      "area": "UIKit/UIFontDescriptor",
+      "compileProbe": "UIKit/UIFontDescriptor/compile_UIFontDescriptor_AttributeName"
+    },
+    {
+      "name": "UIFontDescriptor.TraitKey",
+      "kind": "struct",
+      "declaration": "struct TraitKey",
+      "availability": {
+        "watchOS": "4.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uifontdescriptor/traitkey",
+      "area": "UIKit/UIFontDescriptor",
+      "compileProbe": "UIKit/UIFontDescriptor/compile_UIFontDescriptor_TraitKey",
+      "membersTranscribed": true
+    },
+    {
+      "name": "UIFontDescriptor.TraitKey:Equatable",
+      "kind": "conformance",
+      "declaration": "extension UIFontDescriptor.TraitKey : Equatable",
+      "availability": {
+        "watchOS": "4.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uifontdescriptor/traitkey",
+      "area": "UIKit/UIFontDescriptor",
+      "compileProbe": "UIKit/UIFontDescriptor/compile_UIFontDescriptor_TraitKey"
+    },
+    {
+      "name": "UIFontDescriptor.TraitKey:Hashable",
+      "kind": "conformance",
+      "declaration": "extension UIFontDescriptor.TraitKey : Hashable",
+      "availability": {
+        "watchOS": "4.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uifontdescriptor/traitkey",
+      "area": "UIKit/UIFontDescriptor",
+      "compileProbe": "UIKit/UIFontDescriptor/compile_UIFontDescriptor_TraitKey"
+    },
+    {
+      "name": "UIFontDescriptor.TraitKey:RawRepresentable",
+      "kind": "conformance",
+      "declaration": "extension UIFontDescriptor.TraitKey : RawRepresentable",
+      "availability": {
+        "watchOS": "4.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uifontdescriptor/traitkey",
+      "area": "UIKit/UIFontDescriptor",
+      "compileProbe": "UIKit/UIFontDescriptor/compile_UIFontDescriptor_TraitKey"
+    },
+    {
+      "name": "UIFontDescriptor.TraitKey:Sendable",
+      "kind": "conformance",
+      "declaration": "extension UIFontDescriptor.TraitKey : Sendable",
+      "availability": {
+        "watchOS": "4.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uifontdescriptor/traitkey",
+      "area": "UIKit/UIFontDescriptor",
+      "compileProbe": "UIKit/UIFontDescriptor/compile_UIFontDescriptor_TraitKey"
+    },
+    {
+      "name": "UIFontDescriptor.TraitKey:SendableMetatype",
+      "kind": "conformance",
+      "declaration": "extension UIFontDescriptor.TraitKey : SendableMetatype",
+      "availability": {
+        "watchOS": "4.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uifontdescriptor/traitkey",
+      "area": "UIKit/UIFontDescriptor",
+      "compileProbe": "UIKit/UIFontDescriptor/compile_UIFontDescriptor_TraitKey"
+    },
+    {
+      "name": "UIFontDescriptor.TraitKey.init(rawValue:)",
+      "kind": "init",
+      "declaration": "init(rawValue: String)",
+      "availability": {
+        "watchOS": "4.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uifontdescriptor/traitkey/init(rawvalue:)",
+      "area": "UIKit/UIFontDescriptor",
+      "compileProbe": "UIKit/UIFontDescriptor/compile_UIFontDescriptor_TraitKey"
+    },
+    {
+      "name": "UIFontDescriptor.TraitKey.rawValue",
+      "kind": "property",
+      "declaration": "var rawValue: String { get }",
+      "requirementOf": "RawRepresentable",
+      "availability": {
+        "watchOS": "4.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swift/rawrepresentable/rawvalue-swift.property",
+      "area": "UIKit/UIFontDescriptor",
+      "compileProbe": "UIKit/UIFontDescriptor/compile_UIFontDescriptor_TraitKey"
+    },
+    {
+      "name": "UIFontDescriptor.TraitKey.slant",
+      "kind": "property",
+      "declaration": "static let slant: UIFontDescriptor.TraitKey",
+      "availability": {
+        "iOS": "7.0",
+        "iPadOS": "7.0",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uifontdescriptor/traitkey/slant",
+      "area": "UIKit/UIFontDescriptor",
+      "compileProbe": "UIKit/UIFontDescriptor/compile_UIFontDescriptor_TraitKey"
+    },
+    {
+      "name": "UIFontDescriptor.TraitKey.symbolic",
+      "kind": "property",
+      "declaration": "static let symbolic: UIFontDescriptor.TraitKey",
+      "availability": {
+        "iOS": "7.0",
+        "iPadOS": "7.0",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uifontdescriptor/traitkey/symbolic",
+      "area": "UIKit/UIFontDescriptor",
+      "compileProbe": "UIKit/UIFontDescriptor/compile_UIFontDescriptor_TraitKey"
+    },
+    {
+      "name": "UIFontDescriptor.TraitKey.weight",
+      "kind": "property",
+      "declaration": "static let weight: UIFontDescriptor.TraitKey",
+      "availability": {
+        "iOS": "7.0",
+        "iPadOS": "7.0",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uifontdescriptor/traitkey/weight",
+      "area": "UIKit/UIFontDescriptor",
+      "compileProbe": "UIKit/UIFontDescriptor/compile_UIFontDescriptor_TraitKey"
+    },
+    {
+      "name": "UIFontDescriptor.TraitKey.width",
+      "kind": "property",
+      "declaration": "static let width: UIFontDescriptor.TraitKey",
+      "availability": {
+        "iOS": "7.0",
+        "iPadOS": "7.0",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uifontdescriptor/traitkey/width",
+      "area": "UIKit/UIFontDescriptor",
+      "compileProbe": "UIKit/UIFontDescriptor/compile_UIFontDescriptor_TraitKey"
+    },
+    {
+      "name": "UIFontDescriptor.FeatureKey",
+      "kind": "struct",
+      "declaration": "struct FeatureKey",
+      "availability": {
+        "watchOS": "4.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uifontdescriptor/featurekey",
+      "area": "UIKit/UIFontDescriptor",
+      "compileProbe": "UIKit/UIFontDescriptor/compile_UIFontDescriptor_FeatureKey",
+      "membersTranscribed": true
+    },
+    {
+      "name": "UIFontDescriptor.FeatureKey:Equatable",
+      "kind": "conformance",
+      "declaration": "extension UIFontDescriptor.FeatureKey : Equatable",
+      "availability": {
+        "watchOS": "4.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uifontdescriptor/featurekey",
+      "area": "UIKit/UIFontDescriptor",
+      "compileProbe": "UIKit/UIFontDescriptor/compile_UIFontDescriptor_FeatureKey"
+    },
+    {
+      "name": "UIFontDescriptor.FeatureKey:Hashable",
+      "kind": "conformance",
+      "declaration": "extension UIFontDescriptor.FeatureKey : Hashable",
+      "availability": {
+        "watchOS": "4.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uifontdescriptor/featurekey",
+      "area": "UIKit/UIFontDescriptor",
+      "compileProbe": "UIKit/UIFontDescriptor/compile_UIFontDescriptor_FeatureKey"
+    },
+    {
+      "name": "UIFontDescriptor.FeatureKey:RawRepresentable",
+      "kind": "conformance",
+      "declaration": "extension UIFontDescriptor.FeatureKey : RawRepresentable",
+      "availability": {
+        "watchOS": "4.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uifontdescriptor/featurekey",
+      "area": "UIKit/UIFontDescriptor",
+      "compileProbe": "UIKit/UIFontDescriptor/compile_UIFontDescriptor_FeatureKey"
+    },
+    {
+      "name": "UIFontDescriptor.FeatureKey:Sendable",
+      "kind": "conformance",
+      "declaration": "extension UIFontDescriptor.FeatureKey : Sendable",
+      "availability": {
+        "watchOS": "4.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uifontdescriptor/featurekey",
+      "area": "UIKit/UIFontDescriptor",
+      "compileProbe": "UIKit/UIFontDescriptor/compile_UIFontDescriptor_FeatureKey"
+    },
+    {
+      "name": "UIFontDescriptor.FeatureKey:SendableMetatype",
+      "kind": "conformance",
+      "declaration": "extension UIFontDescriptor.FeatureKey : SendableMetatype",
+      "availability": {
+        "watchOS": "4.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uifontdescriptor/featurekey",
+      "area": "UIKit/UIFontDescriptor",
+      "compileProbe": "UIKit/UIFontDescriptor/compile_UIFontDescriptor_FeatureKey"
+    },
+    {
+      "name": "UIFontDescriptor.FeatureKey.init(rawValue:)",
+      "kind": "init",
+      "declaration": "init(rawValue: String)",
+      "availability": {
+        "watchOS": "4.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uifontdescriptor/featurekey/init(rawvalue:)",
+      "area": "UIKit/UIFontDescriptor",
+      "compileProbe": "UIKit/UIFontDescriptor/compile_UIFontDescriptor_FeatureKey"
+    },
+    {
+      "name": "UIFontDescriptor.FeatureKey.init(_:)",
+      "kind": "init",
+      "declaration": "init(_ rawValue: String)",
+      "availability": {
+        "watchOS": "4.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uifontdescriptor/featurekey/init(_:)",
+      "area": "UIKit/UIFontDescriptor",
+      "compileProbe": "UIKit/UIFontDescriptor/compile_UIFontDescriptor_FeatureKey"
+    },
+    {
+      "name": "UIFontDescriptor.FeatureKey.rawValue",
+      "kind": "property",
+      "declaration": "var rawValue: String { get }",
+      "requirementOf": "RawRepresentable",
+      "availability": {
+        "watchOS": "4.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swift/rawrepresentable/rawvalue-swift.property",
+      "area": "UIKit/UIFontDescriptor",
+      "compileProbe": "UIKit/UIFontDescriptor/compile_UIFontDescriptor_FeatureKey"
+    },
+    {
+      "name": "UIFontDescriptor.FeatureKey.type",
+      "kind": "property",
+      "declaration": "static let type: UIFontDescriptor.FeatureKey",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uifontdescriptor/featurekey/type",
+      "area": "UIKit/UIFontDescriptor",
+      "compileProbe": "UIKit/UIFontDescriptor/compile_UIFontDescriptor_FeatureKey"
+    },
+    {
+      "name": "UIFontDescriptor.FeatureKey.selector",
+      "kind": "property",
+      "declaration": "static let selector: UIFontDescriptor.FeatureKey",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uifontdescriptor/featurekey/selector",
+      "area": "UIKit/UIFontDescriptor",
+      "compileProbe": "UIKit/UIFontDescriptor/compile_UIFontDescriptor_FeatureKey"
+    },
+    {
+      "name": "UIFontDescriptor.FeatureKey.featureIdentifier",
+      "kind": "property",
+      "declaration": "static let featureIdentifier: UIFontDescriptor.FeatureKey",
+      "availability": {
+        "iOS": "7.0",
+        "iPadOS": "7.0",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": true,
+      "url": "https://developer.apple.com/documentation/uikit/uifontdescriptor/featurekey/featureidentifier",
+      "area": "UIKit/UIFontDescriptor",
+      "compileProbe": "UIKit/UIFontDescriptor/compile_UIFontDescriptor_FeatureKey"
+    },
+    {
+      "name": "UIFontDescriptor.FeatureKey.typeIdentifier",
+      "kind": "property",
+      "declaration": "static let typeIdentifier: UIFontDescriptor.FeatureKey",
+      "availability": {
+        "iOS": "7.0",
+        "iPadOS": "7.0",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": true,
+      "url": "https://developer.apple.com/documentation/uikit/uifontdescriptor/featurekey/typeidentifier",
+      "area": "UIKit/UIFontDescriptor",
+      "compileProbe": "UIKit/UIFontDescriptor/compile_UIFontDescriptor_FeatureKey"
+    },
+    {
+      "name": "UIFontDescriptor.SystemDesign",
+      "kind": "struct",
+      "declaration": "struct SystemDesign",
+      "availability": {
+        "watchOS": "5.2"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uifontdescriptor/systemdesign",
+      "area": "UIKit/UIFontDescriptor",
+      "compileProbe": "UIKit/UIFontDescriptor/compile_UIFontDescriptor_SystemDesign",
+      "membersTranscribed": true
+    },
+    {
+      "name": "UIFontDescriptor.SystemDesign:Equatable",
+      "kind": "conformance",
+      "declaration": "extension UIFontDescriptor.SystemDesign : Equatable",
+      "availability": {
+        "watchOS": "5.2"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uifontdescriptor/systemdesign",
+      "area": "UIKit/UIFontDescriptor",
+      "compileProbe": "UIKit/UIFontDescriptor/compile_UIFontDescriptor_SystemDesign"
+    },
+    {
+      "name": "UIFontDescriptor.SystemDesign:Hashable",
+      "kind": "conformance",
+      "declaration": "extension UIFontDescriptor.SystemDesign : Hashable",
+      "availability": {
+        "watchOS": "5.2"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uifontdescriptor/systemdesign",
+      "area": "UIKit/UIFontDescriptor",
+      "compileProbe": "UIKit/UIFontDescriptor/compile_UIFontDescriptor_SystemDesign"
+    },
+    {
+      "name": "UIFontDescriptor.SystemDesign:RawRepresentable",
+      "kind": "conformance",
+      "declaration": "extension UIFontDescriptor.SystemDesign : RawRepresentable",
+      "availability": {
+        "watchOS": "5.2"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uifontdescriptor/systemdesign",
+      "area": "UIKit/UIFontDescriptor",
+      "compileProbe": "UIKit/UIFontDescriptor/compile_UIFontDescriptor_SystemDesign"
+    },
+    {
+      "name": "UIFontDescriptor.SystemDesign:Sendable",
+      "kind": "conformance",
+      "declaration": "extension UIFontDescriptor.SystemDesign : Sendable",
+      "availability": {
+        "watchOS": "5.2"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uifontdescriptor/systemdesign",
+      "area": "UIKit/UIFontDescriptor",
+      "compileProbe": "UIKit/UIFontDescriptor/compile_UIFontDescriptor_SystemDesign"
+    },
+    {
+      "name": "UIFontDescriptor.SystemDesign:SendableMetatype",
+      "kind": "conformance",
+      "declaration": "extension UIFontDescriptor.SystemDesign : SendableMetatype",
+      "availability": {
+        "watchOS": "5.2"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uifontdescriptor/systemdesign",
+      "area": "UIKit/UIFontDescriptor",
+      "compileProbe": "UIKit/UIFontDescriptor/compile_UIFontDescriptor_SystemDesign"
+    },
+    {
+      "name": "UIFontDescriptor.SystemDesign.init(rawValue:)",
+      "kind": "init",
+      "declaration": "init(rawValue: String)",
+      "availability": {
+        "watchOS": "5.2"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uifontdescriptor/systemdesign/init(rawvalue:)",
+      "area": "UIKit/UIFontDescriptor",
+      "compileProbe": "UIKit/UIFontDescriptor/compile_UIFontDescriptor_SystemDesign"
+    },
+    {
+      "name": "UIFontDescriptor.SystemDesign.rawValue",
+      "kind": "property",
+      "declaration": "var rawValue: String { get }",
+      "requirementOf": "RawRepresentable",
+      "availability": {
+        "watchOS": "5.2"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swift/rawrepresentable/rawvalue-swift.property",
+      "area": "UIKit/UIFontDescriptor",
+      "compileProbe": "UIKit/UIFontDescriptor/compile_UIFontDescriptor_SystemDesign"
+    },
+    {
+      "name": "UIFontDescriptor.SystemDesign.default",
+      "kind": "property",
+      "declaration": "static let `default`: UIFontDescriptor.SystemDesign",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.1",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "5.2"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uifontdescriptor/systemdesign/default",
+      "area": "UIKit/UIFontDescriptor",
+      "compileProbe": "UIKit/UIFontDescriptor/compile_UIFontDescriptor_SystemDesign"
+    },
+    {
+      "name": "UIFontDescriptor.SystemDesign.rounded",
+      "kind": "property",
+      "declaration": "static let rounded: UIFontDescriptor.SystemDesign",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.1",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "5.2"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uifontdescriptor/systemdesign/rounded",
+      "area": "UIKit/UIFontDescriptor",
+      "compileProbe": "UIKit/UIFontDescriptor/compile_UIFontDescriptor_SystemDesign"
+    },
+    {
+      "name": "UIFontDescriptor.SystemDesign.monospaced",
+      "kind": "property",
+      "declaration": "static let monospaced: UIFontDescriptor.SystemDesign",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.1",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "7.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uifontdescriptor/systemdesign/monospaced",
+      "area": "UIKit/UIFontDescriptor",
+      "compileProbe": "UIKit/UIFontDescriptor/compile_UIFontDescriptor_SystemDesign"
+    },
+    {
+      "name": "UIFontDescriptor.SystemDesign.serif",
+      "kind": "property",
+      "declaration": "static let serif: UIFontDescriptor.SystemDesign",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.1",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "7.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uifontdescriptor/systemdesign/serif",
+      "area": "UIKit/UIFontDescriptor",
+      "compileProbe": "UIKit/UIFontDescriptor/compile_UIFontDescriptor_SystemDesign"
     }
   ]
 }
