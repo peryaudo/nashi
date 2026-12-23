@@ -245,9 +245,12 @@ Text without `.font` (D12): it needs Helvetica, which is no test font. Right-to-
 font settles them here.
 Also not probed, with what was chosen:
 
-- Shrinking with a minimum close to 1: the same rule.
-- Shrinking an empty string: it is not shrunk.
 - Device metrics of one line wider than the width limit in fragment mode: "a" in Liberation at width 5.
-- With device metrics, when a height limit drops lines: the last kept line keeps its trailing space in the target,
-  as `context_shrink_with_glyph_bounds` records for shrunk text. Without a context: "aaa bbb ccc" in Liberation at 16 at
-  width 40 and height 36.
+
+Asked after another review, awaiting the oracle; until it answers, the target keeps the choice named:
+
+- Shrinking through the `NSString` method beside the attributed one, with minima up to 0.99 where nothing fits
+  (`context_shrink_both_methods`): the two agree and follow "Shrinking".
+- Shrinking an empty string (`context_shrink_both_methods`): it is not shrunk.
+- With device metrics and no context, when a height limit drops lines (`glyph_bounds_wrapped_and_narrow`): the last
+  kept line keeps its trailing space, as `context_shrink_with_glyph_bounds` records for shrunk text.

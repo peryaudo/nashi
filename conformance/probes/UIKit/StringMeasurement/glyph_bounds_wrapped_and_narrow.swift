@@ -88,4 +88,8 @@ func probe_UIKit_StringMeasurement_glyph_bounds_wrapped_and_narrow(_ r: Recorder
                                               bounds(attributed("Ag Ag", sans), width, 1000, combined)])
         }
     }
+    for height: CGFloat in [18, 36] {
+        r.record("dropped.h\(Int(height))", [stringBounds("aaa bbb ccc", sans, 40, height, [fragment, .usesDeviceMetrics]),
+                                            bounds(attributed("aaa bbb ccc", sans), 40, height, [fragment, .usesDeviceMetrics])])
+    }
 }
