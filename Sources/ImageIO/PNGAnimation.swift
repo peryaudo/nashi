@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: Apache-2.0
 import CoreGraphics
+internal import FoundationEssentials
 internal import CNashiImageCodecs
 internal import NashiRuntime
 
@@ -15,26 +16,26 @@ struct PNGAnimation {
         let blend: UInt8
         /// Seconds, as the frame control states them.
         let delay: Double
-        var compressed: [CFData] = []
+        var compressed: [Data] = []
     }
     let width: Int
     let height: Int
     let loopCount: Int
-    private let header: CFData
-    private let sharedChunks: CFData
+    private let header: Data
+    private let sharedChunks: Data
     private let separateDefault: Bool
     let frames: [Frame]
 
-    private static func integer(_ bytes: CFData, _ offset: Int) -> Int {
+    private static func integer(_ bytes: Data, _ offset: Int) -> Int {
         (0..<4).reduce(0) { ($0 << 8) | Int(bytes[offset + $1]) }
     }
 
-    init?(_ data: CFData) {
+    init?(_ data: Data) {
         guard data.count >= 33 else { return nil }
-        let data = CFData(data)
+        let data = Data(data)
         var offset = 8
-        var header = CFData()
-        var shared = CFData()
+        var header = Data()
+        var shared = Data()
         var frames: [Frame] = []
         var animated = false
         var loopCount = 0
@@ -91,12 +92,12 @@ struct PNGAnimation {
         self.separateDefault = separateDefault
     }
 
-    private static func encoded(_ value: Int) -> CFData {
-        CFData((0..<4).reversed().map { UInt8(truncatingIfNeeded: value >> ($0 * 8)) })
+    private static func encoded(_ value: Int) -> Data {
+        Data((0..<4).reversed().map { UInt8(truncatingIfNeeded: value >> ($0 * 8)) })
     }
 
-    private static func chunk(_ kind: String, _ body: CFData) -> CFData {
-        var payload = CFData(kind.utf8)
+    private static func chunk(_ kind: String, _ body: Data) -> Data {
+        var payload = Data(kind.utf8)
         payload.append(body)
         let crc = payload.withUnsafeBytes { nashi_png_chunk_crc($0.bindMemory(to: UInt8.self).baseAddress, $0.count) }
         var result = encoded(body.count)
@@ -105,15 +106,15 @@ struct PNGAnimation {
         return result
     }
 
-    private func frameData(_ frame: Frame) -> CFData {
+    private func frameData(_ frame: Frame) -> Data {
         var frameHeader = header
         frameHeader.replaceSubrange(0..<4, with: Self.encoded(frame.width))
         frameHeader.replaceSubrange(4..<8, with: Self.encoded(frame.height))
-        var data = CFData([137,80,78,71,13,10,26,10])
+        var data = Data([137,80,78,71,13,10,26,10])
         data.append(Self.chunk("IHDR", frameHeader))
         data.append(sharedChunks)
         for compressed in frame.compressed { data.append(Self.chunk("IDAT", compressed)) }
-        data.append(Self.chunk("IEND", CFData()))
+        data.append(Self.chunk("IEND", Data()))
         return data
     }
 
@@ -130,11 +131,11 @@ struct PNGAnimation {
         let (row, rowOverflow) = width.multipliedReportingOverflow(by: 4)
         let (size, sizeOverflow) = row.multipliedReportingOverflow(by: height)
         guard !rowOverflow, !sizeOverflow else { return nil }
-        var canvas = CFData(count: size)
+        var canvas = Data(count: size)
         for number in 0...frameIndex {
             let frame = frames[number]
             guard let image = decodeSourceImage(frameData(frame), type: "public.png", straightAlpha: true),
-                  let bytes = image.dataProvider?.data else { return nil }
+                  let bytes = image.dataProvider?.nashiBytes else { return nil }
             guard image.bitsPerComponent == 8, image.bitsPerPixel == 32,
                   image.colorSpace?.model == .rgb else {
                 nashiUnimplemented("CGImageSourceCreateImageAtIndex")
@@ -178,7 +179,7 @@ struct PNGAnimation {
                 canvas[offset + channel] = UInt8((Int(canvas[offset + channel]) * alpha + 127) / 255)
             }
         }
-        guard let provider = CGDataProvider(data: canvas), let space = CGColorSpace(name: CGColorSpace.sRGB) else { return nil }
+        guard let provider = CGDataProvider(bytes: canvas), let space = CGColorSpace(name: CGColorSpace.sRGB) else { return nil }
         return CGImage(width: width, height: height, bitsPerComponent: 8, bitsPerPixel: 32,
                        bytesPerRow: row, space: space, bitmapInfo: CGBitmapInfo(rawValue: 1),
                        provider: provider, decode: nil, shouldInterpolate: true, intent: .defaultIntent)

@@ -76,12 +76,6 @@ public class NSPointerArray: NSObject {
     private init(unavailable: Void) { nashiUnimplemented("NSPointerArray.init") }
 }
 
-@objc(NSPurgeableData)
-public class NSPurgeableData: NSMutableData {
-    private init(unavailable: Void) { nashiUnimplemented("NSPurgeableData.init") }
-    public required init?(coder: NSCoder) { nashiUnimplemented("NSPurgeableData.init(coder:)") }
-}
-
 @objc(NSListFormatter)
 public class ListFormatter: Formatter {
     private init(unavailable: Void) { nashiUnimplemented("ListFormatter.init") }

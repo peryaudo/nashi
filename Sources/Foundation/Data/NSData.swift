@@ -4,8 +4,7 @@
 // https://developer.apple.com/documentation/foundation/nsmutabledata and the pages of the
 // members, with the selectors of the Objective-C side of the same pages; they answer as
 // docs/spec/Foundation/ValueClasses.md records (below "memo") and docs/spec/Foundation/Data.md.
-// The members that take a block have no selector, as in NSDictionary, nor have those that take a
-// URL, which has no class to stand for it in Objective-C here. What reads, writes, searches and
+// include/Foundation/NSData.h declares the classes and their selectors. What reads, writes, searches and
 // encodes is the value type's. `description` and `debugDescription` are added in DataSupport.m.
 // The object a Data converts to and the value taken back from it are in
 // ThirdParty/swift-foundation/Sources/Foundation/DataReference.swift; the conformance to
@@ -23,8 +22,10 @@ private func requireArgument(_ holds: Bool, _ message: @autoclosure () -> String
     }
 }
 
-@objc(NSData)
-open class NSData: NSObject, NSCopying, NSMutableCopying, NSSecureCoding {
+extension NSData: NSSecureCoding {}
+
+@objc @implementation
+extension NSData {
     /// Who gives the bytes back when the object goes.
     fileprivate enum Holder {
         case allocation
@@ -34,13 +35,11 @@ open class NSData: NSObject, NSCopying, NSMutableCopying, NSSecureCoding {
     }
 
     /// The bytes; nil while the object has none. A mutable object's are always its own allocation.
-    fileprivate var contents: UnsafeMutableRawPointer?
-    fileprivate var storedLength = 0
-    private var holder = Holder.allocation
-
-    public override init() {
-        super.init()
-    }
+    fileprivate final var contents: UnsafeMutableRawPointer?
+    fileprivate final var storedLength = 0
+    fileprivate final var holder = Holder.allocation
+    /// The bytes a mutable object's allocation has room for.
+    fileprivate final var capacity = 0
 
     @objc(initWithBytes:length:)
     public init(bytes: UnsafeRawPointer?, length: Int) {
@@ -91,19 +90,6 @@ open class NSData: NSObject, NSCopying, NSMutableCopying, NSSecureCoding {
         keep(try Data(_contentsOfFile: path, options: readOptionsMask))
     }
 
-    public init?(contentsOf url: URL) {
-        super.init()
-        guard let data = try? Data(contentsOf: url) else {
-            return nil
-        }
-        keep(data)
-    }
-
-    public init(contentsOf url: URL, options readOptionsMask: NSData.ReadingOptions = []) throws {
-        super.init()
-        keep(try Data(contentsOf: url, options: readOptionsMask))
-    }
-
     @available(iOS, introduced: 2.0, deprecated: 8.0, message: "Use init(contentsOfFile:options:) with .mappedIfSafe")
     @objc(initWithContentsOfMappedFile:)
     public init?(contentsOfMappedFile path: String) {
@@ -116,7 +102,7 @@ open class NSData: NSObject, NSCopying, NSMutableCopying, NSSecureCoding {
 
     @available(iOS, introduced: 2.0, deprecated: 8.0, message: "Use init(contentsOfFile:options:) with .mappedIfSafe")
     @objc(dataWithContentsOfMappedFile:)
-    open class func dataWithContentsOfMappedFile(_ path: String) -> Any? {
+    public class func dataWithContentsOfMappedFile(_ path: String) -> Any? {
         (try? Data(_contentsOfFile: path, options: .alwaysMapped)).map { NSData(data: $0) }
     }
 
@@ -138,26 +124,8 @@ open class NSData: NSObject, NSCopying, NSMutableCopying, NSSecureCoding {
         keep(data)
     }
 
-    @objc(initWithCoder:)
-    public required init?(coder: NSCoder) {
-        // NSCoding.md Y16, Y18. Copy the bytes before calling the coder again.
-        super.init()
-        guard coder.allowsKeyedCoding else {
-            guard let data = coder.decodeData(), coder.error == nil else { return nil }
-            keep(data)
-            return
-        }
-        var length = 0
-        let inline = coder.containsValue(forKey: "NS.data")
-        let bytes = coder.decodeBytes(forKey: inline ? "NS.data" : "NS.bytes", returnedLength: &length)
-        guard length >= 0, bytes != nil || length == 0, coder.error == nil else { return nil }
-        keepCopy(of: bytes, length)
-        if !inline { _ = coder.decodeBool(forKey: "NS.zeroing") }
-        guard coder.error == nil else { return nil }
-    }
-
     @objc(encodeWithCoder:)
-    open func encode(with coder: NSCoder) {
+    public func encode(with coder: NSCoder) {
         let snapshot = self as Data
         guard coder.allowsKeyedCoding else {
             coder.encode(snapshot)
@@ -177,9 +145,24 @@ open class NSData: NSObject, NSCopying, NSMutableCopying, NSSecureCoding {
     }
 
     /// True for both classes (docs/spec/Foundation/ValueClasses.md, R1).
-    @objc
-    open class var supportsSecureCoding: Bool {
+    public class var supportsSecureCoding: Bool {
         true
+    }
+
+    /// NSCoding.md Y16, Y18. Copies the bytes before calling the coder again.
+    fileprivate final func decode(_ coder: NSCoder) -> Bool {
+        guard coder.allowsKeyedCoding else {
+            guard let data = coder.decodeData(), coder.error == nil else { return false }
+            keep(data)
+            return true
+        }
+        var length = 0
+        let inline = coder.containsValue(forKey: "NS.data")
+        let bytes = coder.decodeBytes(forKey: inline ? "NS.data" : "NS.bytes", returnedLength: &length)
+        guard length >= 0, bytes != nil || length == 0, coder.error == nil else { return false }
+        keepCopy(of: bytes, length)
+        if !inline { _ = coder.decodeBool(forKey: "NS.zeroing") }
+        return coder.error == nil
     }
 
     deinit {
@@ -193,7 +176,7 @@ open class NSData: NSObject, NSCopying, NSMutableCopying, NSSecureCoding {
         }
     }
 
-    private func keepCopy(of bytes: UnsafeRawPointer?, _ length: Int) {
+    private final func keepCopy(of bytes: UnsafeRawPointer?, _ length: Int) {
         guard let bytes, length > 0 else {
             return
         }
@@ -207,7 +190,7 @@ open class NSData: NSObject, NSCopying, NSMutableCopying, NSSecureCoding {
 
     /// Takes a buffer over without a copy. An empty object needs none and a mutable one copies it
     /// (memo, C5 and C6): both give the buffer back at once.
-    private func take(_ bytes: UnsafeMutableRawPointer, _ length: Int, _ holder: Holder) {
+    private final func take(_ bytes: UnsafeMutableRawPointer, _ length: Int, _ holder: Holder) {
         if length > 0 && !(self is NSMutableData) {
             contents = bytes
             storedLength = length
@@ -223,7 +206,7 @@ open class NSData: NSObject, NSCopying, NSMutableCopying, NSSecureCoding {
     }
 
     /// The contents of a value: an immutable object shares the storage of one that is not inline.
-    private func keep(_ data: Data) {
+    private final func keep(_ data: Data) {
         if !(self is NSMutableData), let storage = data._bridgedStorage, storage.copyWillRetain, let base = storage.base, !storage.range.isEmpty {
             contents = UnsafeMutableRawPointer(mutating: base + storage.range.lowerBound)
             storedLength = storage.range.count
@@ -248,7 +231,7 @@ open class NSData: NSObject, NSCopying, NSMutableCopying, NSSecureCoding {
     }
 
     /// The bytes as a value that shares them, for the time of the call.
-    private func withValue<Result>(_ body: (Data) throws -> Result) rethrows -> Result {
+    fileprivate final func withValue<Result>(_ body: (Data) throws -> Result) rethrows -> Result {
         let length = self.length
         guard length > 0 else {
             return try body(Data())
@@ -257,7 +240,7 @@ open class NSData: NSObject, NSCopying, NSMutableCopying, NSSecureCoding {
     }
 
     /// Ends the process for a range that is not inside the bytes, the exception the pages name.
-    private func requireInside(_ range: NSRange, _ member: StaticString) {
+    private final func requireInside(_ range: NSRange, _ member: StaticString) {
         let length = self.length
         guard range.location >= 0, range.length >= 0, range.location <= length, range.length <= length - range.location else {
             fatalError("NSRangeException: \(member): range {\(range.location), \(range.length)} exceeds data length \(length)")
@@ -266,12 +249,12 @@ open class NSData: NSObject, NSCopying, NSMutableCopying, NSSecureCoding {
 
     @available(iOS, introduced: 2.0, deprecated: 8.0, message: "Use getBytes(_:length:) instead")
     @objc(getBytes:)
-    open func getBytes(_ buffer: UnsafeMutableRawPointer) {
+    public func getBytes(_ buffer: UnsafeMutableRawPointer) {
         getBytes(buffer, length: length)
     }
 
     @objc(getBytes:length:)
-    open func getBytes(_ buffer: UnsafeMutableRawPointer, length: Int) {
+    public func getBytes(_ buffer: UnsafeMutableRawPointer, length: Int) {
         requireArgument(length >= 0, "NSData.getBytes(_:length:): the length is negative")
         let copied = Swift.min(length, self.length)
         if copied > 0 {
@@ -280,28 +263,22 @@ open class NSData: NSObject, NSCopying, NSMutableCopying, NSSecureCoding {
     }
 
     @objc(getBytes:range:)
-    open func getBytes(_ buffer: UnsafeMutableRawPointer, range: NSRange) {
+    public func getBytes(_ buffer: UnsafeMutableRawPointer, range: NSRange) {
         requireInside(range, "NSData.getBytes(_:range:)")
         if range.length > 0 {
             buffer.copyMemory(from: bytes + range.location, byteCount: range.length)
         }
     }
 
-    /// The bytes lie in one region, so the block is called once, for an empty object too (memo, G5).
-    open func enumerateBytes(_ block: (UnsafeRawPointer, NSRange, UnsafeMutablePointer<ObjCBool>) -> Void) {
-        var stop = ObjCBool(false)
-        block(bytes, NSRange(location: 0, length: length), &stop)
-    }
-
     @objc(subdataWithRange:)
-    open func subdata(with range: NSRange) -> Data {
+    public func subdata(with range: NSRange) -> Data {
         requireInside(range, "NSData.subdata(with:)")
         return range.length == 0 ? Data() : Data(bytes: bytes + range.location, count: range.length)
     }
 
     /// The location counts from the start of the data, not of the search range (memo, G9).
     @objc(rangeOfData:options:range:)
-    open func range(of dataToFind: Data, options mask: NSData.SearchOptions = [], in searchRange: NSRange) -> NSRange {
+    public func range(of dataToFind: Data, options mask: NSData.SearchOptions = [], in searchRange: NSRange) -> NSRange {
         requireInside(searchRange, "NSData.range(of:options:in:)")
         guard !dataToFind.isEmpty, searchRange.length >= dataToFind.count else {
             return NSRange(location: NSNotFound, length: 0)
@@ -316,13 +293,13 @@ open class NSData: NSObject, NSCopying, NSMutableCopying, NSSecureCoding {
     // Equality, hash, copying
 
     @objc(isEqualToData:)
-    open func isEqual(to other: Data) -> Bool {
+    public func isEqual(to other: Data) -> Bool {
         let length = self.length
         return other.count == length && (length == 0 || other.withUnsafeBytes { memcmp(bytes, $0.baseAddress!, length) == 0 })
     }
 
     /// Equal to any NSData, of either class, or Data with the same bytes (Data.md, N16).
-    open override func isEqual(_ object: Any?) -> Bool {
+    public override func isEqual(_ object: Any?) -> Bool {
         guard let other = object as? NSData else {
             return false
         }
@@ -347,52 +324,73 @@ open class NSData: NSObject, NSCopying, NSMutableCopying, NSSecureCoding {
 
     /// An immutable object is its own copy.
     @objc(copyWithZone:)
-    open func copy(with zone: NSZone? = nil) -> Any {
+    public func copy(with zone: NSZone? = nil) -> Any {
         self
     }
 
     @objc(mutableCopyWithZone:)
-    open func mutableCopy(with zone: NSZone? = nil) -> Any {
+    public func mutableCopy(with zone: NSZone? = nil) -> Any {
         NSMutableData(bytes: length == 0 ? nil : bytes, length: length)
     }
 
     // Base64
 
     @objc(base64EncodedStringWithOptions:)
-    open func base64EncodedString(options: NSData.Base64EncodingOptions = []) -> String {
+    public func base64EncodedString(options: NSData.Base64EncodingOptions = []) -> String {
         withValue { $0.base64EncodedString(options: NSData.lineOptions(options)) }
     }
 
     @objc(base64EncodedDataWithOptions:)
-    open func base64EncodedData(options: NSData.Base64EncodingOptions = []) -> Data {
+    public func base64EncodedData(options: NSData.Base64EncodingOptions = []) -> Data {
         withValue { $0.base64EncodedData(options: NSData.lineOptions(options)) }
     }
 
     // Writing
 
     @objc(writeToFile:atomically:)
-    open func write(toFile path: String, atomically useAuxiliaryFile: Bool) -> Bool {
+    public func write(toFile path: String, atomically useAuxiliaryFile: Bool) -> Bool {
         (try? write(toFile: path, options: useAuxiliaryFile ? .atomic : [])) != nil
     }
 
     @objc(writeToFile:options:error:)
-    open func write(toFile path: String, options writeOptionsMask: NSData.WritingOptions = []) throws {
+    public func write(toFile path: String, options writeOptionsMask: NSData.WritingOptions = []) throws {
         NSData.requireCombinable(writeOptionsMask, "NSData.write(toFile:options:)")
         try withValue { try $0._write(toFile: path, options: writeOptionsMask) }
     }
 
-    open func write(to url: URL, atomically: Bool) -> Bool {
+    fileprivate static func requireCombinable(_ options: NSData.WritingOptions, _ member: StaticString) {
+        requireArgument(!options.contains(.atomic) || !options.contains(.withoutOverwriting),
+                     "\(member): .atomic and .withoutOverwriting cannot be combined")
+    }
+}
+
+// The members without a selector: a URL has no class to stand for it in Objective-C here, and
+// these take a block or a URL.
+extension NSData {
+    public convenience init?(contentsOf url: URL) {
+        guard let data = try? Data(contentsOf: url) else {
+            return nil
+        }
+        self.init(data: data)
+    }
+
+    public convenience init(contentsOf url: URL, options readOptionsMask: NSData.ReadingOptions = []) throws {
+        self.init(data: try Data(contentsOf: url, options: readOptionsMask))
+    }
+
+    /// The bytes lie in one region, so the block is called once, for an empty object too (memo, G5).
+    public func enumerateBytes(_ block: (UnsafeRawPointer, NSRange, UnsafeMutablePointer<ObjCBool>) -> Void) {
+        var stop = ObjCBool(false)
+        block(bytes, NSRange(location: 0, length: length), &stop)
+    }
+
+    public func write(to url: URL, atomically: Bool) -> Bool {
         (try? write(to: url, options: atomically ? .atomic : [])) != nil
     }
 
-    open func write(to url: URL, options writeOptionsMask: NSData.WritingOptions = []) throws {
+    public func write(to url: URL, options writeOptionsMask: NSData.WritingOptions = []) throws {
         NSData.requireCombinable(writeOptionsMask, "NSData.write(to:options:)")
         try withValue { try $0.write(to: url, options: writeOptionsMask) }
-    }
-
-    private static func requireCombinable(_ options: NSData.WritingOptions, _ member: StaticString) {
-        requireArgument(!options.contains(.atomic) || !options.contains(.withoutOverwriting),
-                     "\(member): .atomic and .withoutOverwriting cannot be combined")
     }
 }
 
@@ -404,140 +402,28 @@ extension NSData {
     public typealias SearchOptions = Data.SearchOptions
 }
 
-/// Its primitives are `length` with its setter and `mutableBytes`; every other member is made of
-/// them (memo, D2), so that a subclass that overrides them has the rest.
-@objc(NSMutableData)
-open class NSMutableData: NSData {
-    // docs/spec/Foundation/ValueClasses.md, R1. Both data classes support secure coding.
-    open override class var supportsSecureCoding: Bool { true }
+/// `-initWithCoder:` of DataSupport.m, which is in Objective-C for the reason `-init` is: false
+/// when nothing could be read.
+@_cdecl("_NashiDataDecode")
+internal func decode(_ data: NSData, _ coder: NSCoder) -> Bool {
+    data.decode(coder)
+}
 
-    /// The bytes the allocation has room for.
-    private var capacity = 0
+/// What `-init` of DataSupport.m gives a new object: an override of `init()` in Swift would be
+/// found twice by a subclass of NSMutableData.
+@_cdecl("_NashiDataSetUp")
+internal func setUp(_ data: NSData) {
+    data.holder = .allocation
+}
 
-    /// The capacity is a hint (memo, D7): what cannot be had now is taken when it is needed.
-    @objc(initWithCapacity:)
-    public init?(capacity: Int) {
-        requireArgument(capacity >= 0, "NSMutableData.init(capacity:): the capacity is negative")
-        super.init()
-        if capacity > 0, let allocation = malloc(capacity) {
-            contents = allocation
-            self.capacity = capacity
-        }
-    }
+// NSMutableData. DataSupport.m implements its selectors, so that it inherits the initializers of
+// NSData as a class of Objective-C does, and calls these. Its primitives are `length` with its
+// setter and `mutableBytes`; every other member is made of them (memo, D2), so that a subclass
+// that overrides them has the rest.
 
-    /// Nil when there is no memory for that many bytes.
-    @objc(initWithLength:)
-    public init?(length: Int) {
-        requireArgument(length >= 0, "NSMutableData.init(length:): the length is negative")
-        super.init()
-        guard let allocation = calloc(Swift.max(length, 1), 1) else {
-            return nil
-        }
-        contents = allocation
-        capacity = Swift.max(length, 1)
-        storedLength = length
-    }
-
-    // The initializers of NSData, which a class with designated initializers of its own does not
-    // inherit by itself.
-
-    public override init() {
-        super.init()
-    }
-
-    @objc(initWithBytes:length:)
-    public override init(bytes: UnsafeRawPointer?, length: Int) {
-        super.init(bytes: bytes, length: length)
-    }
-
-    @objc(initWithBytesNoCopy:length:)
-    public override init(bytesNoCopy bytes: UnsafeMutableRawPointer, length: Int) {
-        super.init(bytesNoCopy: bytes, length: length)
-    }
-
-    @objc(initWithBytesNoCopy:length:freeWhenDone:)
-    public override init(bytesNoCopy bytes: UnsafeMutableRawPointer, length: Int, freeWhenDone b: Bool) {
-        super.init(bytesNoCopy: bytes, length: length, freeWhenDone: b)
-    }
-
-    public override init(bytesNoCopy bytes: UnsafeMutableRawPointer, length: Int, deallocator: ((UnsafeMutableRawPointer, Int) -> Void)? = nil) {
-        super.init(bytesNoCopy: bytes, length: length, deallocator: deallocator)
-    }
-
-    @objc(initWithData:)
-    public override init(data: Data) {
-        super.init(data: data)
-    }
-
-    @objc(initWithContentsOfFile:)
-    public override init?(contentsOfFile path: String) {
-        super.init(contentsOfFile: path)
-    }
-
-    @objc(initWithContentsOfFile:options:error:)
-    public override init(contentsOfFile path: String, options readOptionsMask: NSData.ReadingOptions = []) throws {
-        try super.init(contentsOfFile: path, options: readOptionsMask)
-    }
-
-    public override init?(contentsOf url: URL) {
-        super.init(contentsOf: url)
-    }
-
-    public override init(contentsOf url: URL, options readOptionsMask: NSData.ReadingOptions = []) throws {
-        try super.init(contentsOf: url, options: readOptionsMask)
-    }
-
-    @available(iOS, introduced: 2.0, deprecated: 8.0, message: "Use init(contentsOfFile:options:) with .mappedIfSafe")
-    @objc(initWithContentsOfMappedFile:)
-    public override init?(contentsOfMappedFile path: String) {
-        super.init(contentsOfMappedFile: path)
-    }
-
-    @objc(initWithBase64EncodedString:options:)
-    public override init?(base64Encoded base64String: String, options: NSData.Base64DecodingOptions = []) {
-        super.init(base64Encoded: base64String, options: options)
-    }
-
-    @objc(initWithBase64EncodedData:options:)
-    public override init?(base64Encoded base64Data: Data, options: NSData.Base64DecodingOptions = []) {
-        super.init(base64Encoded: base64Data, options: options)
-    }
-
-    @objc(initWithCoder:)
-    public required init?(coder: NSCoder) {
-        super.init(coder: coder)
-    }
-
-    /// Bytes added are zero, those cut off and added again among them.
-    @objc(length)
-    open override var length: Int {
-        get {
-            storedLength
-        }
-        set {
-            requireArgument(newValue >= 0, "NSMutableData.length: the length is negative")
-            if newValue > storedLength {
-                reserve(newValue)
-                memset(contents! + storedLength, 0, newValue - storedLength)
-            }
-            storedLength = newValue
-        }
-    }
-
-    /// An empty mutable object has an allocation, so its pointer is not null (Data.md, N1).
-    @objc(mutableBytes)
-    open var mutableBytes: UnsafeMutableRawPointer {
-        reserve(1)
-        return contents!
-    }
-
-    @objc(bytes)
-    open override var bytes: UnsafeRawPointer {
-        UnsafeRawPointer(mutableBytes)
-    }
-
+extension NSMutableData {
     /// Makes room for `needed` bytes, growing by half so that a run of appends stays linear.
-    private func reserve(_ needed: Int) {
+    fileprivate func reserve(_ needed: Int) {
         let held = Swift.max(capacity, storedLength)
         guard needed > held || contents == nil else {
             return
@@ -555,7 +441,7 @@ open class NSMutableData: NSData {
 
     /// Puts `added` bytes from `source`, or zeros without one, in place of the `removed` bytes at
     /// `location`, which the callers keep inside the contents. The source may lie in the contents.
-    private func replace(at location: Int, removing removed: Int, with source: UnsafeRawPointer?, count added: Int) {
+    fileprivate func replace(at location: Int, removing removed: Int, with source: UnsafeRawPointer?, count added: Int) {
         let old = length
         let (total, overflow) = (old - removed).addingReportingOverflow(added)
         requireArgument(!overflow, "NSMutableData: the length of the data is too large")
@@ -592,63 +478,101 @@ open class NSMutableData: NSData {
 
     /// How many bytes of the range are in the contents; a location past the end ends the process,
     /// the exception the pages name.
-    private func held(_ range: NSRange, _ member: StaticString) -> Int {
+    fileprivate func held(_ range: NSRange, _ member: StaticString) -> Int {
         let length = self.length
         guard range.location >= 0, range.length >= 0, range.location <= length else {
             fatalError("NSRangeException: \(member): range {\(range.location), \(range.length)} exceeds data length \(length)")
         }
         return Swift.min(range.length, length - range.location)
     }
+}
 
-    @objc(appendBytes:length:)
-    open func append(_ bytes: UnsafeRawPointer, length: Int) {
-        requireArgument(length >= 0, "NSMutableData.append(_:length:): the length is negative")
-        replace(at: self.length, removing: 0, with: bytes, count: length)
+/// The capacity is a hint (memo, D7): what cannot be had now is taken when it is needed.
+@_cdecl("_NashiDataReserveHint")
+internal func reserveHint(_ data: NSMutableData, _ capacity: Int) {
+    requireArgument(capacity >= 0, "NSMutableData.init(capacity:): the capacity is negative")
+    if capacity > 0, let allocation = malloc(capacity) {
+        data.contents = allocation
+        data.capacity = capacity
     }
+}
 
-    @objc(appendData:)
-    open func append(_ other: Data) {
-        other.withUnsafeBytes { replace(at: length, removing: 0, with: $0.baseAddress, count: $0.count) }
+/// False when there is no memory for that many bytes.
+@_cdecl("_NashiDataZeroFill")
+internal func zeroFill(_ data: NSMutableData, _ length: Int) -> Bool {
+    requireArgument(length >= 0, "NSMutableData.init(length:): the length is negative")
+    guard let allocation = calloc(Swift.max(length, 1), 1) else {
+        return false
     }
+    data.contents = allocation
+    data.capacity = Swift.max(length, 1)
+    data.storedLength = length
+    return true
+}
 
-    @objc(increaseLengthBy:)
-    open func increaseLength(by extraLength: Int) {
-        requireArgument(extraLength >= 0, "NSMutableData.increaseLength(by:): the extra length is negative")
-        replace(at: length, removing: 0, with: nil, count: extraLength)
+/// Bytes added are zero, those cut off and added again among them.
+@_cdecl("_NashiDataSetLength")
+internal func setLength(_ data: NSMutableData, _ length: Int) {
+    requireArgument(length >= 0, "NSMutableData.length: the length is negative")
+    if length > data.storedLength {
+        data.reserve(length)
+        memset(data.contents! + data.storedLength, 0, length - data.storedLength)
     }
+    data.storedLength = length
+}
 
-    /// A range that ends past the end lengthens the object.
-    @objc(replaceBytesInRange:withBytes:)
-    open func replaceBytes(in range: NSRange, withBytes bytes: UnsafeRawPointer) {
-        let removed = held(range, "NSMutableData.replaceBytes(in:withBytes:)")
-        replace(at: range.location, removing: removed, with: bytes, count: range.length)
-    }
+/// An empty mutable object has an allocation, so its pointer is not null (Data.md, N1).
+@_cdecl("_NashiDataMutableBytes")
+internal func mutableBytes(_ data: NSMutableData) -> UnsafeMutableRawPointer {
+    data.reserve(1)
+    return data.contents!
+}
 
-    /// Without a buffer the bytes put in are zeros (memo, M5).
-    @objc(replaceBytesInRange:withBytes:length:)
-    open func replaceBytes(in range: NSRange, withBytes replacementBytes: UnsafeRawPointer?, length replacementLength: Int) {
-        requireArgument(replacementLength >= 0, "NSMutableData.replaceBytes(in:withBytes:length:): the length is negative")
-        let removed = held(range, "NSMutableData.replaceBytes(in:withBytes:length:)")
-        replace(at: range.location, removing: removed, with: replacementBytes, count: replacementLength)
-    }
+@_cdecl("_NashiDataAppend")
+internal func append(_ data: NSMutableData, _ bytes: UnsafeRawPointer, _ length: Int) {
+    requireArgument(length >= 0, "NSMutableData.append(_:length:): the length is negative")
+    data.replace(at: data.length, removing: 0, with: bytes, count: length)
+}
 
-    /// A range that ends past the end lengthens the object.
-    @objc(resetBytesInRange:)
-    open func resetBytes(in range: NSRange) {
-        let removed = held(range, "NSMutableData.resetBytes(in:)")
-        replace(at: range.location, removing: removed, with: nil, count: range.length)
-    }
+@_cdecl("_NashiDataAppendData")
+internal func appendData(_ data: NSMutableData, _ other: NSData) {
+    data.replace(at: data.length, removing: 0, with: other.length == 0 ? nil : other.bytes, count: other.length)
+}
 
-    @objc(setData:)
-    open func setData(_ data: Data) {
-        data.withUnsafeBytes { replace(at: 0, removing: length, with: $0.baseAddress, count: $0.count) }
-    }
+@_cdecl("_NashiDataIncreaseLength")
+internal func increaseLength(_ data: NSMutableData, _ extraLength: Int) {
+    requireArgument(extraLength >= 0, "NSMutableData.increaseLength(by:): the extra length is negative")
+    data.replace(at: data.length, removing: 0, with: nil, count: extraLength)
+}
 
-    /// A copy of a mutable object is an immutable one with its own bytes.
-    @objc(copyWithZone:)
-    open override func copy(with zone: NSZone? = nil) -> Any {
-        NSData(bytes: length == 0 ? nil : bytes, length: length)
-    }
+/// A range that ends past the end lengthens the object.
+@_cdecl("_NashiDataReplaceRange")
+internal func replaceRange(_ data: NSMutableData, _ location: Int, _ length: Int, _ bytes: UnsafeRawPointer) {
+    let range = NSRange(location: location, length: length)
+    let removed = data.held(range, "NSMutableData.replaceBytes(in:withBytes:)")
+    data.replace(at: location, removing: removed, with: bytes, count: length)
+}
+
+/// Without a buffer the bytes put in are zeros (memo, M5).
+@_cdecl("_NashiDataReplaceRangeWithLength")
+internal func replaceRange(_ data: NSMutableData, _ location: Int, _ length: Int, _ bytes: UnsafeRawPointer?, _ count: Int) {
+    requireArgument(count >= 0, "NSMutableData.replaceBytes(in:withBytes:length:): the length is negative")
+    let range = NSRange(location: location, length: length)
+    let removed = data.held(range, "NSMutableData.replaceBytes(in:withBytes:length:)")
+    data.replace(at: location, removing: removed, with: bytes, count: count)
+}
+
+/// A range that ends past the end lengthens the object.
+@_cdecl("_NashiDataResetRange")
+internal func resetRange(_ data: NSMutableData, _ location: Int, _ length: Int) {
+    let range = NSRange(location: location, length: length)
+    let removed = data.held(range, "NSMutableData.resetBytes(in:)")
+    data.replace(at: location, removing: removed, with: nil, count: length)
+}
+
+@_cdecl("_NashiDataSet")
+internal func setData(_ data: NSMutableData, _ other: NSData) {
+    data.replace(at: 0, removing: data.length, with: other.length == 0 ? nil : other.bytes, count: other.length)
 }
 
 extension Data.Deallocator {

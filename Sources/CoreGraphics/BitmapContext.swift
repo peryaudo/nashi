@@ -1562,7 +1562,7 @@ public extension CGContext {
         // The image of a 32-bit floating-point bitmap is not determined.
         guard storedBitsPerComponent != 32 else { nashiUnimplemented("CGContext.makeImage()") }
         let bytes = Data(bytes: storage, count: storedBytesPerRow * pixelHeight)
-        guard let provider = CGDataProvider(data: bytes) else { return nil }
+        guard let provider = CGDataProvider(bytes: bytes) else { return nil }
         if storedAlphaInfo == .alphaOnly {
             return [CGFloat(1), 0].withUnsafeBufferPointer {
                 CGImage(maskWidth: pixelWidth, height: pixelHeight, bitsPerComponent: storedBitsPerComponent,
@@ -1583,7 +1583,7 @@ public extension CGContext {
         let opaque = storedAlphaInfo == .noneSkipLast
         let pixelBytes = opaque ? 1 : 2
         let stride = (pixelWidth * pixelBytes + 31) & ~31
-        guard let provider = CGDataProvider(data: Data(count: stride * pixelHeight)) else { return nil }
+        guard let provider = CGDataProvider(bytes: Data(count: stride * pixelHeight)) else { return nil }
         return CGImage(width: pixelWidth, height: pixelHeight, bitsPerComponent: 8, bitsPerPixel: pixelBytes * 8,
                        bytesPerRow: stride, space: CGColorSpace(name: CGColorSpace.genericGrayGamma2_2)!,
                        bitmapInfo: CGBitmapInfo(rawValue: (opaque ? CGImageAlphaInfo.none : .premultipliedLast).rawValue),

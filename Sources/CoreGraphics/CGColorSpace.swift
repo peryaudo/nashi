@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: Apache-2.0
 
 // Color spaces (docs/spec/CoreGraphics/ColorSpaces.md).
-public import FoundationEssentials
+internal import FoundationEssentials
 internal import NashiRuntime
 
 // As in Foundation's NSNumber, a convenience initializer can return a shared instance.
@@ -186,7 +186,7 @@ public final class CGColorSpace: @unchecked Sendable, Hashable, SharedInstanceIn
     }
 
     public convenience init?(iccProfileData data: CFData) {
-        self.init(iccData: data)
+        self.init(iccData: data.nashiData)
     }
 
     // U56: a pattern space cannot be the base of another.
@@ -236,7 +236,7 @@ public final class CGColorSpace: @unchecked Sendable, Hashable, SharedInstanceIn
         case .indexed, .pattern: return nil
         case .profile(let profile): bytes = profile
         }
-        return Data(bytes: bytes, count: bytes.count)
+        return CFData.nashiCopy(of: Data(bytes: bytes, count: bytes.count))
     }
 
     public var iccData: CFData? { copyICCData() }

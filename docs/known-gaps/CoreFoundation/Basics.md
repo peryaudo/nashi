@@ -1,14 +1,7 @@
 <!-- SPDX-License-Identifier: Apache-2.0 -->
 # CoreFoundation/Basics
 
-Two public probes fail. They need `CFData` to be a reference to the `NSMutableData` it was
-made from, and it is the value type `Data` (ADR-0266, ADR-0282). They wait for `CoreFoundation/TypesTrial`,
-which decides the types.
-
-| Probe | What differs |
-|---|---|
-| `byte_pointer_of_empty` | `mutable_nil`: an empty `NSMutableData` becomes an empty `Data`, whose pointer is nil. |
-| `mutable_data_held_then_appended` | `after_length`, `after_bytes`: the value does not see a later append. |
+No public probe fails.
 
 ## Probes of other areas that import these functions
 
@@ -19,7 +12,7 @@ that import `CoreFoundation`, scoped or whole.
 | Area | Import it | Build | Pass | Most of the rest waits for |
 |---|---|---|---|---|
 | `Combine/FoundationIntegration` | 3 | 0 | 0 | `CFStringCreateWithCString` |
-| `CoreFoundation/Basics` | 40 | 39 | 37 | the two probes above |
+| `CoreFoundation/Basics` | 40 | 39 | 37 | nothing since ADR-0298 |
 | `CoreGraphics/BlendModes` | 2 | 1 | 1 | a `CoreGraphics` call signature |
 | `CoreGraphics/CGContext` | 82 | 9 | 9 | `CGContext` members and types |
 | `CoreGraphics/CGImageInventory` | 53 | 18 | 18 | `CGImageComponentInfo` and other `CGImage` members |

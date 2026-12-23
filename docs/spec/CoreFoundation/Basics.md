@@ -52,18 +52,15 @@ when `CFGetTypeID(number) == CFBooleanGetTypeID()`, and as a JSON number otherwi
 
 ## Requirements on the target
 
-- The names keep their present underlying types: `CFData` is `Data`, `CFDictionary` is
-  `[AnyHashable: Any]`, `CFTypeRef` is `AnyObject` (ADR-0266). A value reaches `CFGetTypeID` through
-  `as CFTypeRef`, which on the target bridges a `Data` to an `NSData`, a `Bool` to an `NSNumber`.
+- `CFData` and `CFMutableData` are the reference types that `NSData`, `NSMutableData` and `Data` bridge
+  with (ADR-0298); `CFDictionary` is `[AnyHashable: Any]` and `CFTypeRef` is `AnyObject` (ADR-0266). A
+  value reaches `CFGetTypeID` through `as CFTypeRef`, which on the target bridges a `Data` to an `NSData`,
+  a `Bool` to an `NSNumber`.
 - A number that stands for a Boolean, including a Swift `Bool` taken out of a dictionary after
   `as NSDictionary`, has the identifier `CFBooleanGetTypeID()`; other numbers do not, whatever their value.
 - A `Data` bridged to an object has the identifier `CFDataGetTypeID()`.
-- The pointer of `CFDataGetBytePtr` stays valid and shows the data's bytes as long as the caller holds the
-  value, not only during the call. Existing probes call it on the value of `CGDataProvider.data` and read
-  through the pointer afterwards. A pointer obtained inside a `withUnsafeBytes` closure does not satisfy
-  this by itself: it is only promised for the closure's duration.
-- A `CFData` passed to `CFGetTypeID` without `as CFTypeRef` compiles with Apple's SDK and must on the
-  target. `CoreFoundation/TypesTrial` decides the types.
+- The pointer of `CFDataGetBytePtr` is that of the object's own bytes: it stays valid as long as the
+  caller holds the object, and shows what is appended without moving the bytes.
 
 ## Unspecified, answered by the oracle
 
@@ -124,12 +121,7 @@ Each name is a probe of `conformance/probes/CoreFoundation/Basics/`.
   Each other Swift class of CoreGraphics, CoreText and ImageIO has a number of its own, which for an image
   source is the one `CGImageSourceGetTypeID()` answers (`ImageIO/ImageSource/source_identity`). Every
   other object, of a class that descends from `NSObject` or not, has one common number (U10, U11).
-- `CFData` is a value here, so `CFGetTypeID` also takes one directly, as `data as CFData` is written for
-  Apple's SDK.
-- A data value of no more bytes than the value's own size may hold them inside itself, where no pointer
-  outlives the call. `CFDataGetBytePtr` keeps one copy of each such content for the life of the process,
-  and nothing of a larger buffer a short slice is part of; longer data gives the pointer to its storage.
-- `CFData` is a value type: it keeps neither the identity of an `NSMutableData` (U8, U6).
+- An empty immutable object holds no bytes and gives a nil pointer, an empty mutable one a pointer (U6).
 
 ## Not probed
 

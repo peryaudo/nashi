@@ -3,8 +3,8 @@
 
 ## Target conformance
 
-`make build` passed with zero errors and one CoreText deprecation warning. The latest `make conform FILTER=CoreGraphics/CGImage`
-reported `CoreGraphics/CGImage: public 360/367 PASS (7 FAIL)`. All ordinary crop probes pass,
+`make build` passed. The latest `make conform FILTER=CoreGraphics/CGImage`
+reported `CoreGraphics/CGImage: public 363/367 PASS (4 FAIL)`. All ordinary crop probes pass,
 including the nonzero-index Data slice readback and crop.
 The following probes remain unedited.
 
@@ -12,20 +12,9 @@ Non-finite crop input (allowed by the item goal).
 
 - `crop_nan`
 
-Mutable CFData requires preserving the bridged NSData reference. These two probes are accepted gaps
-in the CGImageOnTarget item goal. The current Data alias copies the value.
-A C reference declaration with an Objective-C bridge attribute still leaves `Data as CFData` and
-`NSMutableData as CFData` rejected by the target compiler. The bridge needs a reference representation
-shared with Foundation without breaking its Data value semantics.
+Reflected class names differ from the Objective-C class names. The current CFURL alias is a value
+declared in `Sources/CoreGraphics/CFTypes.swift`, and the other three are Swift classes of Nashi.
 
-- `provider_mutable_false`
-- `provider_mutable_true`
-
-Reflected class names differ from the Objective-C class names. The current CFData and CFURL aliases are values
-declared together in `Sources/CoreGraphics/CFTypes.swift`. Their reference representations are deferred to
-`CoreFoundation/TypesTrial`.
-
-- `reflected_CFData`
 - `reflected_CFURL`
 - `reflected_CGDataProvider`
 - `reflected_CGImage`
@@ -60,5 +49,4 @@ Neither has an `api-docs` entry.
 - 2026-12-18 `AttachableAsImage` of `CGImage`: a protocol of the Testing framework that needs Xcode 26.4
   (https://developer.apple.com/documentation/testing/attachableasimage), later than the pinned 26.3, so no
   compile probe can be recorded.
-- 2026-12-18 The functions of `CFData` and `CFURL`, which are names with their conformances only; they
-  belong to a module `CoreFoundation`, which the target lacks.
+- 2026-12-18 The functions of `CFData` and `CFURL`: they belong to the area `CoreFoundation/Basics`.

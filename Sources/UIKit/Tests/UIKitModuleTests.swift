@@ -584,7 +584,7 @@ final class UIKitImportTests: XCTestCase {
             let image = CGImage(width: 4, height: 4, bitsPerComponent: 8, bitsPerPixel: 32,
                                 bytesPerRow: 16, space: CGColorSpaceCreateDeviceRGB(),
                                 bitmapInfo: CGBitmapInfo(rawValue: CGImageAlphaInfo.premultipliedLast.rawValue),
-                                provider: CGDataProvider(data: bytes)!, decode: nil,
+                                provider: CGDataProvider(data: bytes as CFData)!, decode: nil,
                                 shouldInterpolate: true, intent: .defaultIntent)!
             for size in [2, 5, 4] {
                 let ctx = CGContext(data: nil, width: size, height: size, bitsPerComponent: 8,
@@ -643,7 +643,7 @@ final class UIKitImportTests: XCTestCase {
             let image = CGImage(width: 1, height: 1, bitsPerComponent: 8, bitsPerPixel: 32,
                                 bytesPerRow: 4, space: CGColorSpaceCreateDeviceRGB(),
                                 bitmapInfo: CGBitmapInfo(rawValue: CGImageAlphaInfo.premultipliedLast.rawValue),
-                                provider: CGDataProvider(data: Data([128, 64, 32, 192]))!, decode: nil,
+                                provider: CGDataProvider(data: Data([128, 64, 32, 192]) as CFData)!, decode: nil,
                                 shouldInterpolate: false, intent: .defaultIntent)!
             let last = CGImageAlphaInfo.premultipliedLast.rawValue
             let first = CGImageAlphaInfo.premultipliedFirst.rawValue
@@ -679,7 +679,7 @@ final class UIKitImportTests: XCTestCase {
                 let image = CGImage(width: 2, height: 2, bitsPerComponent: 8, bitsPerPixel: 32,
                                     bytesPerRow: 8, space: CGColorSpaceCreateDeviceRGB(),
                                     bitmapInfo: CGBitmapInfo(rawValue: CGImageAlphaInfo.premultipliedLast.rawValue),
-                                    provider: CGDataProvider(data: bytes)!, decode: nil,
+                                    provider: CGDataProvider(data: bytes as CFData)!, decode: nil,
                                     shouldInterpolate: false, intent: .defaultIntent)!
                 let view = UIImageView(image: UIImage(cgImage: image))
                 precondition(view.layer.contents as? CGImage === image)
@@ -736,7 +736,7 @@ final class UIKitImportTests: XCTestCase {
                 return CGImage(width: width, height: height, bitsPerComponent: 8, bitsPerPixel: 32,
                                bytesPerRow: width * 4, space: CGColorSpaceCreateDeviceRGB(),
                                bitmapInfo: CGBitmapInfo(rawValue: CGImageAlphaInfo.premultipliedLast.rawValue),
-                               provider: CGDataProvider(data: Data(bytes))!, decode: nil,
+                               provider: CGDataProvider(data: Data(bytes) as CFData)!, decode: nil,
                                shouldInterpolate: false, intent: .defaultIntent)!
             }
             func drawn(_ width: Int = 16, _ height: Int = 12, _ draw: () -> Void) -> [UInt8] {
@@ -848,7 +848,7 @@ final class UIKitImportTests: XCTestCase {
                 let image = CGImage(width: 2, height: 1, bitsPerComponent: 8, bitsPerPixel: 32,
                                     bytesPerRow: 8, space: CGColorSpaceCreateDeviceRGB(),
                                     bitmapInfo: CGBitmapInfo(rawValue: CGImageAlphaInfo.premultipliedLast.rawValue),
-                                    provider: CGDataProvider(data: data)!, decode: nil,
+                                    provider: CGDataProvider(data: data as CFData)!, decode: nil,
                                     shouldInterpolate: false, intent: .defaultIntent)!
                 let bitmap = UIImage(cgImage: image)
                 let ctx = CGContext(data: nil, width: 2, height: 1, bitsPerComponent: 8,
@@ -1123,7 +1123,7 @@ final class UIKitImportTests: XCTestCase {
                 let image = CGImage(width: 8, height: 6, bitsPerComponent: 8, bitsPerPixel: 32,
                                     bytesPerRow: 32, space: CGColorSpaceCreateDeviceRGB(),
                                     bitmapInfo: CGBitmapInfo(rawValue: CGImageAlphaInfo.premultipliedLast.rawValue),
-                                    provider: CGDataProvider(data: Data(bytes))!, decode: nil,
+                                    provider: CGDataProvider(data: Data(bytes) as CFData)!, decode: nil,
                                     shouldInterpolate: false, intent: .defaultIntent)!
                 func row(_ insets: UIEdgeInsets, _ mode: UIImage.ResizingMode) -> [[UInt8]] {
                     let view = UIImageView(frame: CGRect(x: 0, y: 0, width: 16, height: 12))
@@ -1170,7 +1170,7 @@ final class UIKitImportTests: XCTestCase {
                 let image = CGImage(width: 8, height: 6, bitsPerComponent: 8, bitsPerPixel: 32,
                                     bytesPerRow: 32, space: CGColorSpaceCreateDeviceRGB(),
                                     bitmapInfo: CGBitmapInfo(rawValue: CGImageAlphaInfo.premultipliedLast.rawValue),
-                                    provider: CGDataProvider(data: Data(bytes))!, decode: nil,
+                                    provider: CGDataProvider(data: Data(bytes) as CFData)!, decode: nil,
                                     shouldInterpolate: false, intent: .defaultIntent)!
                 // A pixel of the source, or between two of them.
                 func color(_ x: Int, _ y: Int) -> [Int] { [15 + x * 30, 10 + y * 40, (x + y) % 2 * 200] }
@@ -1237,7 +1237,7 @@ final class UIKitImportTests: XCTestCase {
                 let image = CGImage(width: 32, height: 32, bitsPerComponent: 8, bitsPerPixel: 32,
                                     bytesPerRow: 128, space: CGColorSpaceCreateDeviceRGB(),
                                     bitmapInfo: CGBitmapInfo(rawValue: CGImageAlphaInfo.premultipliedLast.rawValue),
-                                    provider: CGDataProvider(data: Data(bytes))!, decode: nil,
+                                    provider: CGDataProvider(data: Data(bytes) as CFData)!, decode: nil,
                                     shouldInterpolate: true, intent: .defaultIntent)!
                 let caps = UIEdgeInsets(top: 16, left: 16, bottom: 16, right: 16)
                 let view = UIImageView(frame: CGRect(x: 0, y: 0, width: 96, height: 80))
@@ -1298,7 +1298,7 @@ final class UIKitImportTests: XCTestCase {
                     let image = CGImage(width: 32, height: pixelHeight, bitsPerComponent: 8, bitsPerPixel: 32,
                                         bytesPerRow: 128, space: CGColorSpaceCreateDeviceRGB(),
                                         bitmapInfo: CGBitmapInfo(rawValue: CGImageAlphaInfo.premultipliedLast.rawValue),
-                                        provider: CGDataProvider(data: bytes)!, decode: nil,
+                                        provider: CGDataProvider(data: bytes as CFData)!, decode: nil,
                                         shouldInterpolate: true, intent: .defaultIntent)!
                     let caps = UIEdgeInsets(top: CGFloat(verticalCap) / scale, left: CGFloat(horizontalCap) / scale,
                                             bottom: CGFloat(verticalCap) / scale, right: CGFloat(horizontalCap) / scale)
@@ -1355,7 +1355,7 @@ final class UIKitImportTests: XCTestCase {
                 let image = CGImage(width: 32, height: 32, bitsPerComponent: 8, bitsPerPixel: 32,
                                     bytesPerRow: 128, space: CGColorSpaceCreateDeviceRGB(),
                                     bitmapInfo: CGBitmapInfo(rawValue: CGImageAlphaInfo.premultipliedLast.rawValue),
-                                    provider: CGDataProvider(data: Data(bytes))!, decode: nil,
+                                    provider: CGDataProvider(data: Data(bytes) as CFData)!, decode: nil,
                                     shouldInterpolate: true, intent: .defaultIntent)!
                 let view = UIImageView(image: UIImage(cgImage: image).resizableImage(withCapInsets:
                     UIEdgeInsets(top: 8, left: 8, bottom: 8, right: 8)))

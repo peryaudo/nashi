@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: Apache-2.0
 module CoreGraphics {
+    header "CoreGraphics/CFData.h"
     header "CoreGraphics/CGGeometry.h"
     header "CoreGraphics/CGColor.h"
     header "CoreGraphics/CGImage.h"

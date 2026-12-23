@@ -4,7 +4,7 @@ public import CoreGraphics
 @_exported import typealias Foundation.CFArray
 internal import CNashiImageCodecs
 internal import NashiRuntime
-public import FoundationEssentials
+internal import FoundationEssentials
 
 extension CGImageSourceStatus: RawRepresentable {
     public init?(rawValue: Int32) {
@@ -114,7 +114,7 @@ public let kCGImagePropertyExifPixelYDimension: CFString = "PixelYDimension"
 // Source identity and type recognition follow memo U6–U12, incremental state U57.
 public final class CGImageSource: Hashable {
     fileprivate let received: ImageSourceData
-    var data: CFData { received.bytes }
+    var data: Data { received.bytes }
     fileprivate let incremental: Bool
     fileprivate var final: Bool
     fileprivate var updated = false
@@ -135,7 +135,7 @@ public final class CGImageSource: Hashable {
         }
         return animationStorage
     }
-    fileprivate func replace(_ data: CFData, final: Bool) {
+    fileprivate func replace(_ data: Data, final: Bool) {
         received.bytes = data
         updated = true
         establishedType = recognizedType == nil ? nil : establishedType ?? recognizedType
@@ -143,7 +143,7 @@ public final class CGImageSource: Hashable {
         cached.removeAll()
         animationStorage = nil
     }
-    fileprivate init(_ data: CFData, incremental: Bool) {
+    fileprivate init(_ data: Data, incremental: Bool) {
         received = ImageSourceData(data)
         self.incremental = incremental
         self.final = !incremental
@@ -164,15 +164,15 @@ public final class CGImageSource: Hashable {
 }
 
 public func CGImageSourceCreateWithData(_ data: CFData, _ options: CFDictionary?) -> CGImageSource? {
-    CGImageSource(data, incremental: false)
+    CGImageSource(data.nashiData, incremental: false)
 }
 public func CGImageSourceCreateIncremental(_ options: CFDictionary?) -> CGImageSource {
-    CGImageSource(CFData(), incremental: true)
+    CGImageSource(Data(), incremental: true)
 }
 public func CGImageSourceUpdateData(_ source: CGImageSource, _ data: CFData, _ final: Bool) {
     // U57: shorter data that does not end the source is passed over.
-    guard source.incremental && !source.final && (final || data.count >= source.data.count) else { return }
-    source.replace(data, final: final)
+    guard source.incremental && !source.final && (final || data.nashiLength >= source.data.count) else { return }
+    source.replace(data.nashiData, final: final)
 }
 public func CGImageSourceGetType(_ source: CGImageSource) -> CFString? { source.type }
 public func CGImageSourceGetTypeID() -> CFTypeID { UInt(bitPattern: ObjectIdentifier(CGImageSource.self)) }
@@ -288,7 +288,7 @@ public func CGImageSourceCreateImageAtIndex(_ source: CGImageSource, _ index: In
     return image
 }
 
-func decodeSourceImage(_ data: CFData, type: CFString?, factor: Int = 1, straightAlpha: Bool = false, allowTruncatedJPEG: Bool = false) -> CGImage? {
+func decodeSourceImage(_ data: Data, type: CFString?, factor: Int = 1, straightAlpha: Bool = false, allowTruncatedJPEG: Bool = false) -> CGImage? {
     var decoded = NashiSourcePixels()
     let success = data.withUnsafeBytes { bytes in
         switch type {
@@ -306,7 +306,7 @@ func decodeSourceImage(_ data: CFData, type: CFString?, factor: Int = 1, straigh
     guard let pixels = decoded.pixels else { return nil }
     let width = Int(decoded.width), height = Int(decoded.height)
     let stride = Int(decoded.stride), depth = Int(decoded.depth)
-    let data = CFData(bytes: pixels, count: stride * height)
+    let data = Data(bytes: pixels, count: stride * height)
     let space: CGColorSpace?
     if decoded.palette_count != 0 {
         let base = CGColorSpace(name: CGColorSpace.sRGB)!
@@ -319,7 +319,7 @@ func decodeSourceImage(_ data: CFData, type: CFString?, factor: Int = 1, straigh
                               decoded.cmyk != 0 ? CGColorSpace.genericCMYK :
                               decoded.display_p3 != 0 ? CGColorSpace.displayP3 : CGColorSpace.sRGB)
     }
-    guard let provider = CGDataProvider(data: data), let space else { return nil }
+    guard let provider = CGDataProvider(bytes: data), let space else { return nil }
     // U24: CMYK JPEG samples have reversed decode intervals with or without an Adobe marker.
     let decode: [CGFloat] = decoded.cmyk != 0 ? [1, 0, 1, 0, 1, 0, 1, 0] : []
     return decode.withUnsafeBufferPointer { values in
@@ -341,17 +341,17 @@ protocol ImageSourceAnimation: AnyObject {
 // A transparent RGBA canvas, or nil if it has no pixels or no memory. A small
 // file can declare any screen, so the size is first asked for with calloc,
 // which can fail where Data's initializers trap.
-func emptySourceCanvas(width: Int, height: Int) -> CFData? {
+func emptySourceCanvas(width: Int, height: Int) -> Data? {
     let (pixels, overflow) = width.multipliedReportingOverflow(by: height)
     let (size, sizeOverflow) = pixels.multipliedReportingOverflow(by: 4)
     guard width > 0, height > 0, !overflow, !sizeOverflow, let memory = calloc(size, 1) else { return nil }
     defer { free(memory) }
-    return CFData(bytes: memory, count: size)
+    return Data(bytes: memory, count: size)
 }
 
 // U46–U47: a composed canvas keeps straight alpha unless it is opaque.
-func sourceCanvasImage(_ canvas: CFData, width: Int, height: Int, opaque: Bool) -> CGImage? {
-    guard let provider = CGDataProvider(data: canvas), let space = CGColorSpace(name: CGColorSpace.sRGB) else { return nil }
+func sourceCanvasImage(_ canvas: Data, width: Int, height: Int, opaque: Bool) -> CGImage? {
+    guard let provider = CGDataProvider(bytes: canvas), let space = CGColorSpace(name: CGColorSpace.sRGB) else { return nil }
     let alpha: CGImageAlphaInfo = opaque ? .noneSkipLast : .last
     return CGImage(width: width, height: height, bitsPerComponent: 8, bitsPerPixel: 32,
                    bytesPerRow: width * 4, space: space, bitmapInfo: CGBitmapInfo(rawValue: alpha.rawValue),

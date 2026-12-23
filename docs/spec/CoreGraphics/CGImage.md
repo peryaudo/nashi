@@ -714,14 +714,19 @@ Data providers
 - U31. `cf_roundtrip` confirms the five casts compile with Foundation, preserves [2,7,19] and
   https://example.invalid/a, and records true for CFData equality and hash agreement.
 
-The target shares the `CFData = Data` and `CFURL = URL` declarations in CoreGraphics' `CFTypes.swift`
-with Foundation and CoreText. The mutable CFData and reflected-name differences remain listed in the
-area's known gaps pending `CoreFoundation/TypesTrial`.
+On the target `CFData` and `CFMutableData` are imported reference types bridged with `NSData` and
+`NSMutableData` (ADR-0298), so a provider made of one retains it and reads it at each use (U14), and
+its `data` is that object. `CFURL = URL` stays an alias; the remaining reflected-name differences are
+listed in the area's known gaps.
 
 ## Not probed
 
 Each is "Unspecified: confirm with a probe"; the inputs named would settle it.
 
+- A provider's mutable data whose length changes after the provider or an image is made: append to it,
+  or shorten it below what the image needs, then read `data` and the image's pixels. The target reads
+  the object as it is at each use; drawing takes bytes past its end as zero.
+- Whether `data` of a provider made of a `CFData` is that object or a copy: compare `===`.
 - CMYK, indexed and Lab images: their spaces have no entries yet (`docs/known-gaps.md`,
   CoreGraphics/CGColor). One image per layout once they do.
 - U17, `copy(colorSpace:)` when the source's actual alphaInfo is alphaOnly. The raw initializer

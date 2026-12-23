@@ -76,7 +76,7 @@ struct ImagePixels {
         halfFloat = image.bitmapInfo.contains(.floatComponents) && image.bitsPerComponent == 16
         self.paint = paint
         let cropped = image.croppedBits
-        guard let bytes = (cropped?.provider ?? image.dataProvider)?.data else { return nil }
+        guard let bytes = (cropped?.provider ?? image.dataProvider)?.nashiBytes else { return nil }
         self.bytes = bytes
         stride = cropped?.stride ?? image.bytesPerRow
         bitOffset = cropped?.offset ?? 0

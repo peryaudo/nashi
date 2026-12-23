@@ -578,7 +578,7 @@ private extension View {
             precondition(allImages.count == 7 && allImages.contains { $0 === titleImage },
                          "The scroll view must paint the four row texts, the two marks and the large title")
             precondition((drawn + marks + [titleImage]).allSatisfy { image in
-                guard let bytes = image.dataProvider?.data else { return false }
+                guard let bytes = image.dataProvider?.data as Data? else { return false }
                 return bytes.contains { $0 != 0 }
             }, "Each image must contain painted pixels")
             precondition(drawn[0].dataProvider!.data != drawn[2].dataProvider!.data)

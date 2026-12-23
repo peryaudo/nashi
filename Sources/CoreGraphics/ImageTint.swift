@@ -25,7 +25,7 @@ package func nashiTintedImage(_ image: CGImage, color: CGColor) -> CGImage {
         for channel in 0..<3 { bytes[pixel + channel] = UInt8((premultiplied[channel] * coverage).rounded()) }
         bytes[pixel + 3] = UInt8((alpha * coverage).rounded())
     }
-    guard let provider = CGDataProvider(data: Data(bytes) as CFData),
+    guard let provider = CGDataProvider(bytes: Data(bytes)),
           let tinted = CGImage(width: width, height: height, bitsPerComponent: 8, bitsPerPixel: 32,
                                bytesPerRow: width * 4, space: space,
                                bitmapInfo: CGBitmapInfo(rawValue: CGImageAlphaInfo.premultipliedLast.rawValue),

@@ -302,7 +302,7 @@ private func addText(_ keyword: String, _ text: String, to properties: inout Ima
     properties.set(key, text, in: kCGImagePropertyPNGDictionary)
 }
 
-private func pngImageProperties(_ data: CFData, index: Int, factor: Int) -> CFDictionary {
+private func pngImageProperties(_ data: Data, index: Int, factor: Int) -> CFDictionary {
     let chunks = PNGChunk.all([UInt8](data))
     // U56: without a sound header the dictionary is empty.
     guard let header = chunks.first, header.kind == "IHDR", header.body.count == 13, header.intact else { return [:] }
@@ -394,7 +394,7 @@ private func clampedDelay(_ delay: Double) -> Double { max(delay, 0.05) }
 
 // MARK: - JPEG
 
-private func jpegHeader(_ data: CFData) -> (header: NashiJPEGHeader, exif: [UInt8]?, iptc: [UInt8]?)? {
+private func jpegHeader(_ data: Data) -> (header: NashiJPEGHeader, exif: [UInt8]?, iptc: [UInt8]?)? {
     var header = NashiJPEGHeader()
     let read = data.withUnsafeBytes {
         nashi_jpeg_header($0.bindMemory(to: UInt8.self).baseAddress, $0.count, &header)
@@ -410,7 +410,7 @@ private func jpegHeader(_ data: CFData) -> (header: NashiJPEGHeader, exif: [UInt
     return (header, exif, iptc)
 }
 
-private func jpegImageProperties(_ data: CFData, factor: Int) -> CFDictionary {
+private func jpegImageProperties(_ data: Data, factor: Int) -> CFDictionary {
     guard let (header, exif, iptc) = jpegHeader(data) else { return [:] }
     var width = Int(header.width), height = Int(header.height)
     if width / factor > 0 && height / factor > 0 {
@@ -455,13 +455,13 @@ private func jpegImageProperties(_ data: CFData, factor: Int) -> CFDictionary {
 // MARK: - Sources
 
 /// The dictionary of one image of a PNG or JPEG source. `factor` is the subsample factor.
-func sourceImageProperties(_ data: CFData, type: CFString, index: Int, factor: Int) -> CFDictionary {
+func sourceImageProperties(_ data: Data, type: CFString, index: Int, factor: Int) -> CFDictionary {
     type == "public.png" ? pngImageProperties(data, index: index, factor: factor)
                          : jpegImageProperties(data, factor: factor)
 }
 
 /// The dictionary of a PNG or JPEG container.
-func sourceContainerProperties(_ data: CFData, type: CFString) -> CFDictionary {
+func sourceContainerProperties(_ data: Data, type: CFString) -> CFDictionary {
     var properties = ImageProperties()
     properties.set(kCGImagePropertyFileSize, data.count)
     // U22: an animated PNG adds its canvas, delays and loop count.
@@ -478,7 +478,7 @@ func sourceContainerProperties(_ data: CFData, type: CFString) -> CFDictionary {
 }
 
 /// The orientation that the Exif data of a PNG or JPEG states, or 0.
-func sourceExifOrientation(_ data: CFData, type: CFString?) -> Int {
+func sourceExifOrientation(_ data: Data, type: CFString?) -> Int {
     let exif: [UInt8]?
     switch type {
     case "public.png": exif = PNGChunk.all([UInt8](data)).first { $0.kind == "eXIf" }?.body

@@ -14,7 +14,7 @@ private func displayP3Raster(_ image: CGImage) -> Raster? {
           image.bitsPerComponent == 16, image.bitsPerPixel == 64,
           image.bitmapInfo.rawValue & 0x7000 == 4096,
           alphaInfo == .premultipliedLast || alphaInfo == .noneSkipLast,
-          let data = image.dataProvider?.data else { return nil }
+          let data = image.dataProvider?.nashiBytes else { return nil }
     var raster = Raster(width: image.width, height: image.height, colors: 3,
                         hasAlpha: alphaInfo == .premultipliedLast, premultiplied: true, depth: 16)
     raster.displayP3 = true
@@ -40,7 +40,7 @@ private func floatGrayRaster(_ image: CGImage) -> Raster? {
     let order = image.bitmapInfo.rawValue & 0x7000
     guard image.colorSpace == CGColorSpaceCreateDeviceGray(), image.decode == nil, image.alphaInfo == .none,
           image.bitsPerComponent == 32, image.bitsPerPixel == 32, [0, 8192, 16384].contains(order),
-          let data = image.dataProvider?.data else { return nil }
+          let data = image.dataProvider?.nashiBytes else { return nil }
     var raster = Raster(width: image.width, height: image.height, colors: 1,
                         hasAlpha: false, premultiplied: false, depth: 16)
     for y in 0..<image.height {

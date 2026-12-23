@@ -2,7 +2,8 @@
 
 // CoreFoundation is built by Sources/ObjCRuntime/build-frameworks. It shows the Core Foundation
 // type names that CoreGraphics declares, and declares functions over them.
-@_exported import typealias CoreGraphics.CFData
+@_exported import class CoreGraphics.CFData
+@_exported import class CoreGraphics.CFMutableData
 @_exported import typealias CoreGraphics.CFDictionary
 @_exported import typealias CoreGraphics.CFIndex
 @_exported import typealias CoreGraphics.CFString
@@ -10,9 +11,8 @@
 @_exported import typealias CoreGraphics.CFTypeRef
 @_exported import typealias CoreGraphics.CFURL
 internal import Foundation
-public import FoundationEssentials
+internal import FoundationEssentials
 internal import NashiRuntime
-internal import Synchronization
 
 /// The types of the values that several classes stand for. The numbers are Nashi's own; only their equality
 /// means anything (docs/spec/CoreFoundation/Basics.md).
@@ -59,13 +59,6 @@ public func CFGetTypeID(_ cf: CFTypeRef!) -> CFTypeID {
     return type.rawValue
 }
 
-/// `data as CFData` is an object on iOS and a value here (ADR-0266).
-@_disfavoredOverload
-public func CFGetTypeID(_ cf: CFData!) -> CFTypeID {
-    guard let cf else { nashiUnimplemented("CFGetTypeID") }
-    return CFGetTypeID(cf as AnyObject)
-}
-
 public func CFBooleanGetTypeID() -> CFTypeID {
     ObjectType.boolean.rawValue
 }
@@ -76,33 +69,10 @@ public func CFDataGetTypeID() -> CFTypeID {
 
 public func CFDataGetLength(_ theData: CFData!) -> CFIndex {
     guard let theData else { nashiUnimplemented("CFDataGetLength") }
-    return theData.count
+    return theData.nashiLength
 }
-
-/// Copies of the bytes that a data value may hold inside itself, one for each content, never
-/// freed: a pointer to them stays valid however long the caller holds the value.
-private let shortContents = Mutex<[[UInt8]: UInt]>([:])
 
 public func CFDataGetBytePtr(_ theData: CFData!) -> UnsafePointer<UInt8>! {
     guard let theData else { nashiUnimplemented("CFDataGetBytePtr") }
-    if theData.isEmpty {
-        return nil
-    }
-    // Longer bytes cannot lie in the value: they are in storage that the value keeps alive.
-    if theData.count > MemoryLayout<Data>.size {
-        return theData.withUnsafeBytes { $0.bindMemory(to: UInt8.self).baseAddress }
-    }
-    // A key of its own: a short `Data` may be a slice that keeps a larger buffer alive.
-    let bytes = [UInt8](theData)
-    let address = shortContents.withLock { contents in
-        if let address = contents[bytes] {
-            return address
-        }
-        let copy = UnsafeMutablePointer<UInt8>.allocate(capacity: bytes.count)
-        copy.initialize(from: bytes, count: bytes.count)
-        let address = UInt(bitPattern: copy)
-        contents[bytes] = address
-        return address
-    }
-    return UnsafePointer(bitPattern: address)
+    return theData.nashiBytePointer?.assumingMemoryBound(to: UInt8.self)
 }

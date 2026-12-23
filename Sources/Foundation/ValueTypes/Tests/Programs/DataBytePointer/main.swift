@@ -13,8 +13,10 @@ func read(_ part: (Data) -> Data) {
         freed += 1
     })
     let value = part(whole)
-    let pointer = CFDataGetBytePtr(value)!
+    let object = value as CFData
+    let pointer = CFDataGetBytePtr(object)!
     precondition(Array(UnsafeBufferPointer(start: pointer, count: value.count)) == Array(value))
+    withExtendedLifetime(object) {}
 }
 
 read { $0[5..<9] }

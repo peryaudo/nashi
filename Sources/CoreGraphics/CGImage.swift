@@ -88,7 +88,7 @@ public final class CGImage: Hashable, @unchecked Sendable {
         var source = provider
         var stride = bytesPerRow
         if bitsPerPixel != bitsPerComponent {
-            guard let data = provider.data, let row = Self.rowBytes(maskWidth, bitsPerComponent) else { return nil }
+            guard let data = provider.nashiBytes, let row = Self.rowBytes(maskWidth, bitsPerComponent) else { return nil }
             stride = row
             var packed = Data(count: row * height)
             for y in 0..<height {
@@ -98,7 +98,7 @@ public final class CGImage: Hashable, @unchecked Sendable {
                     packed[y * row + bit / 8] |= sample << (8 - bitsPerComponent - bit % 8)
                 }
             }
-            guard let converted = CGDataProvider(data: packed) else { return nil }
+            guard let converted = CGDataProvider(bytes: packed) else { return nil }
             source = converted
         }
         self.init(width: maskWidth, height: height, component: bitsPerComponent, pixel: bitsPerComponent, stride: stride, space: nil, bitmap: [], provider: source, decode: decode, interpolate: shouldInterpolate, intent: .defaultIntent)
@@ -183,7 +183,7 @@ public final class CGImage: Hashable, @unchecked Sendable {
             nashiUnimplemented("CGImage.cropping(to:)")
         }
         let x = Int(crop.minX), y = Int(crop.minY), w = Int(crop.width), h = Int(crop.height)
-        guard let row = Self.rowBytes(w, bitsPerPixel), let bytes = dataProvider?.data else { return nil }
+        guard let row = Self.rowBytes(w, bitsPerPixel), let bytes = dataProvider?.nashiBytes else { return nil }
         let start = y * bytesPerRow + x * bitsPerPixel / 8
         let shift = x * bitsPerPixel % 8
         var stride = bytesPerRow
@@ -198,7 +198,7 @@ public final class CGImage: Hashable, @unchecked Sendable {
             cropped = Self.repack(bytes, start: start, sourceStride: bytesPerRow,
                                   packedStride: packedRow, height: h, shift: shift)
         }
-        guard let provider = CGDataProvider(data: cropped) else { return nil }
+        guard let provider = CGDataProvider(bytes: cropped) else { return nil }
         let result = duplicate(space: colorSpace, width: w, height: h, stride: stride, provider: provider)
         if case .image(let mask, let origin) = maskState {
             result.maskState = .image(mask, crop: ((origin?.x ?? 0) + x, (origin?.y ?? 0) + y))

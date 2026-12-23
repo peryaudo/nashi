@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: Apache-2.0
 import CoreGraphics
+internal import FoundationEssentials
 internal import CNashiImageCodecs
 internal import NashiRuntime
 
@@ -17,9 +18,9 @@ final class WebPAnimation: ImageSourceAnimation {
     private var delays: [Double] = []
     private var decoder: OpaquePointer?
     private var composed = 0
-    private var canvas: CFData?
+    private var canvas: Data?
 
-    init(_ data: CFData) {
+    init(_ data: Data) {
         bytes = .allocate(capacity: data.count)
         _ = bytes.initialize(from: data)
         var input = WebPData(bytes: UnsafePointer(bytes.baseAddress), size: bytes.count)
@@ -110,7 +111,7 @@ final class WebPAnimation: ImageSourceAnimation {
                 return nil
             }
             composed += 1
-            if composed > index { canvas = CFData(bytes: buffer, count: width * height * 4) }
+            if composed > index { canvas = Data(bytes: buffer, count: width * height * 4) }
         }
         guard let canvas else { return nil }
         let opaque = !declaresAlpha && stride(from: 3, to: canvas.count, by: 4).allSatisfy { canvas[$0] == 255 }

@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: Apache-2.0
 import CoreGraphics
+internal import FoundationEssentials
 internal import CNashiImageCodecs
 internal import NashiRuntime
 
@@ -109,12 +110,12 @@ final class GIFAnimation: ImageSourceAnimation {
     private var loopCount = 1
     private var ended = false
     private var reader: Reader?
-    private var canvas: CFData?
+    private var canvas: Data?
     private var composed = 0
     // The canvas the next image is drawn on, after the last one's disposal.
-    private var disposed: CFData?
+    private var disposed: Data?
 
-    init(_ data: CFData) {
+    init(_ data: Data) {
         bytes = [UInt8](data)
         var foreignProfile = false
         var delays: [Double?] = []

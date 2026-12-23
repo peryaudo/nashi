@@ -77,7 +77,12 @@ final class ValueTypesTests: XCTestCase {
         try expectChecks(5, of: try FrameworkBuild.made().program("GeometryValues", in: valueTypePrograms))
     }
 
-    /// The bytes `CFDataGetBytePtr` keeps for a short part of a buffer do not keep the buffer.
+    func testCFDataIsTheFoundationObjectItWasMadeFrom() throws {
+        try expectChecks(11, of: try FrameworkBuild.made().program("DataBridge", in: valueTypePrograms, linkOptions: ["-lCoreFoundation"]))
+    }
+
+    /// A pointer taken from a slice of a buffer is valid while its data object is, and the buffer
+    /// is given back when both are gone.
     func testTheBytePointerOfAShortSliceDoesNotKeepItsBuffer() throws {
         try expectChecks(2, of: try FrameworkBuild.made().program("DataBytePointer", in: valueTypePrograms, linkOptions: ["-lCoreFoundation"]))
     }

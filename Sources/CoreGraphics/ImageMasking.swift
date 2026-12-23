@@ -58,7 +58,7 @@ private struct CoveragePlane {
 
     // An image mask whose drawing lets through these values.
     func imageMask(interpolate: Bool, api: String) -> CGImage {
-        guard let provider = CGDataProvider(data: Data(values.map { 255 - $0 })),
+        guard let provider = CGDataProvider(bytes: Data(values.map { 255 - $0 })),
               let image = CGImage(maskWidth: width, height: height, bitsPerComponent: 8, bitsPerPixel: 8,
                                   bytesPerRow: width, provider: provider, decode: nil,
                                   shouldInterpolate: interpolate) else { nashiUnimplemented(api) }
@@ -197,7 +197,7 @@ extension CGImage {
                 }
             }
         }
-        guard let provider = CGDataProvider(data: Data(bytes)),
+        guard let provider = CGDataProvider(bytes: Data(bytes)),
               let image = CGImage(width: outputWidth, height: outputHeight, bitsPerComponent: 8,
                                   bitsPerPixel: channels * 8, bytesPerRow: row, space: outputSpace,
                                   bitmapInfo: CGBitmapInfo(rawValue: CGImageAlphaInfo.premultipliedLast.rawValue),

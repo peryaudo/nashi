@@ -1068,7 +1068,7 @@ def build(out, swiftc, timeout, third_party, official, foundation_sources, earli
     steps.append(Step(lambda: swift_library("ImageIO", "ImageIO", image_sources, codec_flags), threads, steps[-1:]))
     core_foundation_directory = os.path.join(modules, "CoreFoundation")
     core_foundation_sources = [os.path.join(core_foundation_directory, name) for name in tree_files(core_foundation_directory, ".swift")]
-    steps.append(Step(lambda: swift_library("CoreFoundation", "CoreFoundation", core_foundation_sources, []), threads, steps[-1:]))
+    steps.append(Step(lambda: swift_library("CoreFoundation", "CoreFoundation", core_foundation_sources, ["-package-name", "NashiUI"]), threads, steps[-1:]))
     codec_test = os.path.join(HERE, "Tests", "Programs", "ImageCodecs", "main.c")
     steps.append(Step(lambda: run([clang, "-target", triple, "-Wall", "-Werror",
                                   "-I", os.path.join(SOURCES, "ImageIO", "Codecs"), *codec_cflags,

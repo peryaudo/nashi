@@ -586,6 +586,9 @@ dictionaries, layouts and sample values.
   dictionaries of a GIF or WebP with an ICC profile.
 
 - Memory use, decoding time, and when decoding happens: no public value shows it.
+- Whether a source sees later changes to the mutable data it was created or updated with: the target
+  copies the bytes at the call. Change an `NSMutableData` after `CGImageSourceCreateWithData` and after
+  `CGImageSourceUpdateData`, then read the count, the status and the image.
 - A GIF whose first frame has transparent pixels or does not cover the screen
   (the target gives straight alpha), one whose first frame names a transparent
   color it does not use (opaque), and a later frame without a transparent color

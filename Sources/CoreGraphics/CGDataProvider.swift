@@ -6,25 +6,37 @@ import Glibc
 public final class CGDataProvider: Hashable {
     private let read: () -> Data?
     private let release: () -> Void
+    /// The data object the provider was made of, which it retains and reads at each use.
+    private let object: CFData?
     private let suppliedInfo: UnsafeMutableRawPointer?
     private let internalInfo: Bool
-    internal let length: Int?
+    internal var length: Int? { object.map { $0.nashiLength } ?? fixedLength }
+    private let fixedLength: Int?
     internal var imageOwners = 0
     private let deferReleaseOnRead: Bool
     public var info: UnsafeMutableRawPointer? {
         internalInfo ? Unmanaged.passUnretained(self).toOpaque() : suppliedInfo
     }
     public var data: CFData? {
-        let result = read()
+        if let object { return object }
+        return read().map { retained(CFData.nashiCopy(of: $0)) }
+    }
+    /// The bytes as they are now.
+    package var nashiBytes: Data? {
+        if let object { return object.nashiData }
+        return read().map { retained($0) }
+    }
+    private func retained<Result>(_ result: Result) -> Result {
         // Memo U23 and U25: successful standalone pointer reads hold the provider
         // until the enclosing autorelease pool drains. Images own the source themselves.
-        if result != nil, deferReleaseOnRead, imageOwners == 0 {
+        if deferReleaseOnRead, imageOwners == 0 {
             _ = Unmanaged.passRetained(self).autorelease()
         }
         return result
     }
-    private init(length: Int?, info: UnsafeMutableRawPointer?, internalInfo: Bool, deferReleaseOnRead: Bool = false, read: @escaping () -> Data?, release: @escaping () -> Void = {}) {
-        self.length = length
+    private init(length: Int?, info: UnsafeMutableRawPointer?, internalInfo: Bool, deferReleaseOnRead: Bool = false, object: CFData? = nil, read: @escaping () -> Data?, release: @escaping () -> Void = {}) {
+        self.fixedLength = length
+        self.object = object
         self.suppliedInfo = info
         self.internalInfo = internalInfo
         self.deferReleaseOnRead = deferReleaseOnRead
@@ -35,6 +47,10 @@ public final class CGDataProvider: Hashable {
     public static func == (lhs: CGDataProvider, rhs: CGDataProvider) -> Bool { lhs === rhs }
     public func hash(into hasher: inout Hasher) { hasher.combine(ObjectIdentifier(self)) }
     public convenience init?(data: CFData) {
+        guard data.nashiLength > 0 else { return nil }
+        self.init(length: nil, info: nil, internalInfo: true, object: data, read: { nil })
+    }
+    package convenience init?(bytes data: Data) {
         guard !data.isEmpty else { return nil }
         // Data slices can retain their original indices, while provider bytes start at zero.
         let bytes = data.startIndex == 0 ? data : data.withUnsafeBytes { Data($0) }
@@ -53,13 +69,13 @@ public final class CGDataProvider: Hashable {
         var bytes = Data(count: Int(status.st_size))
         let count = bytes.withUnsafeMutableBytes { fread($0.baseAddress!, 1, $0.count, file) }
         guard count == bytes.count else { return nil }
-        self.init(data: bytes)
+        self.init(bytes: bytes)
     }
     public convenience init?(url: CFURL) {
         guard url.isFileURL else { return nil }
         let path = url.path
-        guard let provider = path.withCString({ CGDataProvider(filename: $0) }), let data = provider.data else { return nil }
-        self.init(data: data)
+        guard let provider = path.withCString({ CGDataProvider(filename: $0) }), let data = provider.nashiBytes else { return nil }
+        self.init(bytes: data)
     }
     public convenience init?(directInfo: UnsafeMutableRawPointer?, size: off_t, callbacks: UnsafePointer<CGDataProviderDirectCallbacks>) {
         let cb = callbacks.pointee
@@ -111,7 +127,7 @@ public final class CGDataProvider: Hashable {
             let bytes = read()
             cb.releaseInfo?(sequentialInfo)
             guard let bytes else { return nil }
-            self.init(data: bytes)
+            self.init(bytes: bytes)
         } else {
             self.init(length: nil, info: sequentialInfo, internalInfo: false, read: read, release: { cb.releaseInfo?(sequentialInfo) })
         }
