@@ -259,7 +259,21 @@ width rule for all inputs. See [NavigationStack](../../spec/SwiftUI/NavigationSt
   x 200, so the first run scanned a different box. The three runs inside each request agreed, so §7.2 did not quarantine the probe. The
   cause is not known and no record of one request shows it. The values of `inkBounds` and `labelFrame` here, and of `labelFrames` in
   `search_prompt_field_layout`, are each one request's observation and may change on the next.
-- `lone_text_button_points` is quarantined: three oracle runs did not agree.
+- `lone_text_button_points` stays quarantined (§7.2): three runs of the simulator did not agree on its records, so it has no
+  golden. It draws the window of a screen over a grouped list whose only toolbar item is
+  `Button(action: {}, label: { Text("Allow Push") })`, and samples at y 84: `besideText` at x 277, `leadingInside` at 273,
+  `leadingOutside` at 268, `trailingInside` at 383.666667 and `trailingOutside` at 388.666667, with `textDarkest`, the darkest
+  pixel of the box 87.333333 by 20 at (284.666667, 74). Which record varied is not known. These steady probes, each with a golden,
+  record the button's shape in its place:
+  - `toolbar_long_button_drawing` takes the same title, through `Button("Allow Push") {}`, over the grouped list and over a painted
+    background: the bar's views (the shape's are 115.333333 by 44 at (270.666667, 62), with a corner radius of 22 on one), the
+    outline of what the item changes, and full pixel lines, among them the row at y 84, which crosses all five sample positions and the
+    text. It does not build on the target, which declares no `Button.init(_:action:)` with a title string.
+  - `lone_narrow_button_points` takes `Button(action:label:)` with `Text("I")`, and records points inside and outside the shape at y 84.
+  - `toolbar_letter_button_layout`, `toolbar_letter_button_grouped_fill` and `toolbar_letter_button_painted_fill` take
+    `Text("A")`, and record the bar's views and the shape's fill over the grouped list and a painted color.
+
+  The last four record the shape of a short title, not of this one. See [NavigationStack](../../spec/SwiftUI/NavigationStack.md).
 - `lone_narrow_button_points` fails at `at340` and `at389`, two points just outside the shape: the oracle records (235, 235, 240) and
   (236, 236, 241), the material's shadow over the grouped background, and the target gives the background (242, 242, 247). The shadow is not
   drawn (PROMPT.md §8, L5). Its six points inside the shape agree.
