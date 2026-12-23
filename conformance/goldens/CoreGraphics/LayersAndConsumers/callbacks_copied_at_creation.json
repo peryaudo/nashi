@@ -1,0 +1,23 @@
+{
+  "probe": "CoreGraphics/LayersAndConsumers/callbacks_copied_at_creation",
+  "records": [
+    {
+      "key": "finalized",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "originalWrote",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "originalReleased",
+      "kind": "value",
+      "value": 1
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "9659b84f44b17c88bb1abbcd8836a9035119a4a7b79414e53b7e913bcfb27b08"
+}

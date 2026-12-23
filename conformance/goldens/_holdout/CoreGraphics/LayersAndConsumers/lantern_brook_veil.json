@@ -1,0 +1,19 @@
+{
+  "probe": "CoreGraphics/LayersAndConsumers/lantern_brook_veil",
+  "records": [
+    {
+      "key": "pixels",
+      "kind": "sample",
+      "value": [
+        [0.74902, 1.0, 0.627451, 1.0],
+        [1.0, 0.74902, 0.627451, 1.0],
+        [1.0, 0.0, 0.498039, 1.0],
+        [0.0, 1.0, 0.498039, 1.0],
+        [1.0, 1.0, 0.501961, 1.0]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d73f279a93423d20a892d707044ad7e28022e58e10f936a7b75e89e00872bcdf"
+}

@@ -1,0 +1,25 @@
+{
+  "probe": "CoreGraphics/LayersAndConsumers/other_destination",
+  "records": [
+    {
+      "key": "gray",
+      "kind": "sample",
+      "value": [
+        [0.647059]
+      ]
+    },
+    {
+      "key": "scaled",
+      "kind": "sample",
+      "value": [
+        [1.0, 0.501961, 0.0, 1.0],
+        [1.0, 0.501961, 0.0, 1.0],
+        [0.0, 0.0, 0.0, 0.0],
+        [0.0, 0.0, 0.0, 0.0]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "89204f606ff4716ece1c9dda3960dbb7b306f6eb7ea173bba83a25383a3c092c"
+}

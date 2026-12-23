@@ -1,0 +1,33 @@
+{
+  "probe": "CoreGraphics/LayersAndConsumers/release_timing",
+  "records": [
+    {
+      "key": "unused",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "heldByDestination",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "finalized",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "afterFinalize",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "afterDestination",
+      "kind": "value",
+      "value": 2
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "238eae074dbf12e87b4210c2f1ab8df26e931c554512f420016dbb382f752caa"
+}

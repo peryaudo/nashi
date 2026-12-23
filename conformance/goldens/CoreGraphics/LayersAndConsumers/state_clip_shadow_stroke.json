@@ -1,0 +1,24 @@
+{
+  "probe": "CoreGraphics/LayersAndConsumers/state_clip_shadow_stroke",
+  "records": [
+    {
+      "key": "clip",
+      "kind": "geometry",
+      "value": [0.0, 0.0, 24.0, 24.0]
+    },
+    {
+      "key": "pixels",
+      "kind": "sample",
+      "value": [
+        [0.0, 0.498039, 0.0, 0.498039],
+        [0.0, 0.0, 0.0, 0.0],
+        [0.0, 0.0, 0.0, 0.0],
+        [0.0, 0.0, 0.0, 0.0],
+        [0.0, 0.0, 0.0, 0.0]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b1ceca4b83df143c130613bbcd2855eefa8c50d25b5d3dabe0a807c7dafd9309"
+}

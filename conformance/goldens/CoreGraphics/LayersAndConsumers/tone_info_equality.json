@@ -1,0 +1,58 @@
+{
+  "probe": "CoreGraphics/LayersAndConsumers/tone_info_equality",
+  "records": [
+    {
+      "key": "none",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "samePayload",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "otherPayload",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "otherCase",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "levels",
+      "kind": "value",
+      "value": 3
+    },
+    {
+      "key": "ranges",
+      "kind": "value",
+      "value": 3
+    },
+    {
+      "key": "options",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "exr",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "itu",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "infos",
+      "kind": "value",
+      "value": 6
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "11ca60a8bf8fa4ee6c957e9db403f950f732a636cc8968deae6821171126492c"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "CoreGraphics/LayersAndConsumers/compile_CGContentToneMappingInfo_LightLevel",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "bf43027d4d28700d613b29655cc0e511d73f4133a571be20f7472ebe96583c10"
+}

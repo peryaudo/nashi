@@ -1,0 +1,13 @@
+{
+  "probe": "CoreGraphics/LayersAndConsumers/compile_CGContentToneMappingInfo_DynamicRange",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "720a8c280e4664996e63cfb2b52d2440d21a8dfc5b3a3dbfba3d0b3c476d6d6b"
+}

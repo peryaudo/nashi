@@ -1,0 +1,18 @@
+{
+  "probe": "CoreGraphics/LayersAndConsumers/callbacks_overreported_writes",
+  "records": [
+    {
+      "key": "finalized",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "askedExactlyAll",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "5be4eb5ad67dbfeb960d46df8e410b48cdbc9cca09a67390e44030e2e6855b75"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "CoreGraphics/LayersAndConsumers/compile_CGLayer",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "aace2ccda8efe8903ac6b0c6b5fa46a1cc063190e970e1d695850eaef7a6e7f6"
+}

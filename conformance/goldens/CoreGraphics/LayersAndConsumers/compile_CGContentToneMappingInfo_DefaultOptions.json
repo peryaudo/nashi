@@ -1,0 +1,13 @@
+{
+  "probe": "CoreGraphics/LayersAndConsumers/compile_CGContentToneMappingInfo_DefaultOptions",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7e9b6ceb28d320da2ea4ce5663a8dc82ed15fe33b85f37224041578e3f5e172d"
+}

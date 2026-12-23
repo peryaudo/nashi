@@ -1,0 +1,68 @@
+{
+  "probe": "CoreGraphics/LayersAndConsumers/context_format_gray_alpha",
+  "records": [
+    {
+      "key": "grayDimensions",
+      "kind": "value",
+      "value": [0, 0, 0, 0, 0]
+    },
+    {
+      "key": "grayBitmapInfo",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "grayAlphaInfo",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "graySpaceModel",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "grayComponents",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "grayHasData",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "maskDimensions",
+      "kind": "value",
+      "value": [0, 0, 0, 0, 0]
+    },
+    {
+      "key": "maskBitmapInfo",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "maskAlphaInfo",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "maskSpaceModel",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "maskComponents",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "maskHasData",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "3ad69f5587647847afbf5207549771fef6d8e0fdc787686a8678c376029e3284"
+}

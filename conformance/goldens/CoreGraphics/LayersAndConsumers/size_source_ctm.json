@@ -1,0 +1,18 @@
+{
+  "probe": "CoreGraphics/LayersAndConsumers/size_source_ctm",
+  "records": [
+    {
+      "key": "scaledSize",
+      "kind": "value",
+      "value": [10.0, 6.0]
+    },
+    {
+      "key": "translatedSize",
+      "kind": "value",
+      "value": [10.0, 6.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "16c5ab37a87c9338731542f486606f09ba1b6c2f35444338b9c1ef23dbc953b0"
+}

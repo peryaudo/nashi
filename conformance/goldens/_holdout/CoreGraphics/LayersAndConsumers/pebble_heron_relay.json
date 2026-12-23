@@ -1,0 +1,48 @@
+{
+  "probe": "CoreGraphics/LayersAndConsumers/pebble_heron_relay",
+  "records": [
+    {
+      "key": "callsAtCreation",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "releasedEarly",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "callsAfterAdd",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "finalized",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "releasedAfterFinalize",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "releasedAfterAll",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "wrote",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "signature",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "73c1bbc04bdb36f4fc7c6c4702fb6871e908411d430bae816232262fdb4cd98d"
+}

@@ -1,0 +1,53 @@
+{
+  "probe": "CoreGraphics/LayersAndConsumers/meadow_hollow_extents",
+  "records": [
+    {
+      "key": "flatNil",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "flatSize",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "flatPixels",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "inwardNil",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "inwardSize",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "inwardPixels",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "oddNil",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "oddSize",
+      "kind": "value",
+      "value": [6.0, 3.0]
+    },
+    {
+      "key": "oddPixels",
+      "kind": "value",
+      "value": [0, 0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "fbe770c23f5ef510327ba6272f88ae97035e6ff45c2f1094159456df48f03424"
+}

@@ -1,0 +1,58 @@
+{
+  "probe": "CoreGraphics/LayersAndConsumers/callbacks_partial_writes",
+  "records": [
+    {
+      "key": "zeroFinalized",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "zeroCalledAgain",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "zeroGaveUp",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "zeroSecondIsRemainder",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "zeroTookAll",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "fiveFinalized",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "fiveCalledAgain",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "fiveGaveUp",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "fiveSecondIsRemainder",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "fiveTookAll",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8302d702817e4e7c17ed632599748842a2bd5f53881defe49424481ce6850cff"
+}

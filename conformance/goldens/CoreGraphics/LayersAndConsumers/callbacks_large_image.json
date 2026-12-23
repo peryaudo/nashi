@@ -1,0 +1,23 @@
+{
+  "probe": "CoreGraphics/LayersAndConsumers/callbacks_large_image",
+  "records": [
+    {
+      "key": "finalized",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "severalCalls",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "largestCall",
+      "kind": "value",
+      "value": 233058
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "67c9f2a6671f282b21e84ca84d08593eefd474665fc8885f446de034d350b2a1"
+}

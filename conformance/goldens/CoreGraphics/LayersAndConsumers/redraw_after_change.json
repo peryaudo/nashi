@@ -1,0 +1,18 @@
+{
+  "probe": "CoreGraphics/LayersAndConsumers/redraw_after_change",
+  "records": [
+    {
+      "key": "pixels",
+      "kind": "sample",
+      "value": [
+        [1.0, 0.0, 0.0, 1.0],
+        [1.0, 0.0, 0.0, 1.0],
+        [0.0, 0.0, 1.0, 1.0],
+        [1.0, 0.0, 0.0, 1.0]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f1771cdaf58f7e66c7674d08050d293fa0994d1a332cf213ff20f26e65d880f3"
+}

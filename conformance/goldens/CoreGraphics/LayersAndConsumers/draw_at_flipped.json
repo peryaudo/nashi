@@ -1,0 +1,20 @@
+{
+  "probe": "CoreGraphics/LayersAndConsumers/draw_at_flipped",
+  "records": [
+    {
+      "key": "pixels",
+      "kind": "sample",
+      "value": [
+        [1.0, 0.0, 0.0, 1.0],
+        [1.0, 0.0, 0.0, 1.0],
+        [0.0, 0.0, 0.0, 0.0],
+        [0.0, 0.0, 0.0, 0.0],
+        [0.0, 0.0, 0.0, 0.0],
+        [0.0, 0.0, 0.0, 0.0]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f8742a934decc81204c59fa62a70949ae5b36ece7d7b4400035c210f3eb5cdfc"
+}

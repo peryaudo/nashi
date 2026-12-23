@@ -1,0 +1,28 @@
+{
+  "probe": "CoreGraphics/LayersAndConsumers/data_arrival",
+  "records": [
+    {
+      "key": "atCreation",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "afterAdd",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "finalized",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "sameAsCreateWithData",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "9b1bbd185b6f8e32d56536a1cf4f7ee59e447ab09246a9491e8a40abe0fe7871"
+}

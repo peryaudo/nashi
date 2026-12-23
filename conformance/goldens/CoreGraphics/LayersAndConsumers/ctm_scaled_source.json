@@ -1,0 +1,38 @@
+{
+  "probe": "CoreGraphics/LayersAndConsumers/ctm_scaled_source",
+  "records": [
+    {
+      "key": "identityCTM",
+      "kind": "value",
+      "value": [1.0, 0.0, 0.0, 1.0, 0.0, 0.0]
+    },
+    {
+      "key": "identityPixels",
+      "kind": "value",
+      "value": [0, 0]
+    },
+    {
+      "key": "doubleCTM",
+      "kind": "value",
+      "value": [1.0, 0.0, 0.0, 1.0, 0.0, 0.0]
+    },
+    {
+      "key": "doublePixels",
+      "kind": "value",
+      "value": [0, 0]
+    },
+    {
+      "key": "unevenCTM",
+      "kind": "value",
+      "value": [1.0, 0.0, 0.0, 1.0, 0.0, 0.0]
+    },
+    {
+      "key": "unevenPixels",
+      "kind": "value",
+      "value": [0, 0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "351715c9f63a963f20de3dc9fdb3f29d1a24368f51907dc73c382bdbd7d04166"
+}

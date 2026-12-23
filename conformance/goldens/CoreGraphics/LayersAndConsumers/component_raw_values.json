@@ -1,0 +1,48 @@
+{
+  "probe": "CoreGraphics/LayersAndConsumers/component_raw_values",
+  "records": [
+    {
+      "key": "unknown",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "integer8Bit",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "integer10Bit",
+      "kind": "value",
+      "value": 6
+    },
+    {
+      "key": "integer16Bit",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "integer32Bit",
+      "kind": "value",
+      "value": 3
+    },
+    {
+      "key": "float16Bit",
+      "kind": "value",
+      "value": 5
+    },
+    {
+      "key": "float32Bit",
+      "kind": "value",
+      "value": 4
+    },
+    {
+      "key": "fromRaw",
+      "kind": "value",
+      "value": ["unknown", "integer8Bit", "integer16Bit", "integer32Bit", "float32Bit", "float16Bit", "integer10Bit", "other"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1c0e7a9777d85abb1e977d8ef7252761f24a4d8636119b9ddfb4c2aea2c94841"
+}

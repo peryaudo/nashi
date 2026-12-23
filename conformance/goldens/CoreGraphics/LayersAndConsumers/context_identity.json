@@ -1,0 +1,23 @@
+{
+  "probe": "CoreGraphics/LayersAndConsumers/context_identity",
+  "records": [
+    {
+      "key": "nil",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "same",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "isSource",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "4ae319f0f9b3069ad8356c897728356934c2af7851467448b1c6b3c580ad165a"
+}

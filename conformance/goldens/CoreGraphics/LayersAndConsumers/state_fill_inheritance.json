@@ -1,0 +1,15 @@
+{
+  "probe": "CoreGraphics/LayersAndConsumers/state_fill_inheritance",
+  "records": [
+    {
+      "key": "pixel",
+      "kind": "sample",
+      "value": [
+        [0.0, 0.0, 0.0, 1.0]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "55ba65fe5a867e34fa24e650e5017d72b317a28a7c2a9f4e491d3fc2fa4301ad"
+}

@@ -1,0 +1,53 @@
+{
+  "probe": "CoreGraphics/LayersAndConsumers/option_defaults",
+  "records": [
+    {
+      "key": "empty",
+      "kind": "value",
+      "value": ["relative 0.0", "standard"]
+    },
+    {
+      "key": "rangeGiven",
+      "kind": "value",
+      "value": ["relative 0.0", "high"]
+    },
+    {
+      "key": "levelGiven",
+      "kind": "value",
+      "value": ["nits 400", "standard"]
+    },
+    {
+      "key": "exrEmpty",
+      "kind": "value",
+      "value": [0.0, 0.0, 5.0, 0.0]
+    },
+    {
+      "key": "exrDefogGiven",
+      "kind": "value",
+      "value": [0.25, 0.0, 5.0, 0.0]
+    },
+    {
+      "key": "exrKneeGiven",
+      "kind": "value",
+      "value": [0.0, 0.0, 5.0, -1.5]
+    },
+    {
+      "key": "ituEmpty",
+      "kind": "value",
+      "value": [true, true, true, true]
+    },
+    {
+      "key": "ituFirstGiven",
+      "kind": "value",
+      "value": [false, true, true, true]
+    },
+    {
+      "key": "ituLastGiven",
+      "kind": "value",
+      "value": [true, true, true, false]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "739bc5f1ec6e28724d97a23243700fbb8ed199b6661bd59572042e8c53952670"
+}

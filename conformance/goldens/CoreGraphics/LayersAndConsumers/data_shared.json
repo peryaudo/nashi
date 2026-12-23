@@ -1,0 +1,58 @@
+{
+  "probe": "CoreGraphics/LayersAndConsumers/data_shared",
+  "records": [
+    {
+      "key": "first",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "second",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "oneConsumerOnce",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "oneConsumerTwice",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "oneConsumerEmpty",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "third",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "fourth",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "twoConsumersOnce",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "twoConsumersTwice",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "twoConsumersEmpty",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b8f6fe0528513580aab87ea54ffa8a5aac39b54fb8448c8e8fd60d830a817043"
+}

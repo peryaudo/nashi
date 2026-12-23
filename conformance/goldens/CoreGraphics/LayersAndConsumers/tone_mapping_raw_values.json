@@ -1,0 +1,43 @@
+{
+  "probe": "CoreGraphics/LayersAndConsumers/tone_mapping_raw_values",
+  "records": [
+    {
+      "key": "default",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "imageSpecificLumaScaling",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "referenceWhiteBased",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "ituRecommended",
+      "kind": "value",
+      "value": 3
+    },
+    {
+      "key": "exrGamma",
+      "kind": "value",
+      "value": 4
+    },
+    {
+      "key": "none",
+      "kind": "value",
+      "value": 5
+    },
+    {
+      "key": "fromRaw",
+      "kind": "value",
+      "value": ["default", "imageSpecificLumaScaling", "referenceWhiteBased", "ituRecommended", "exrGamma", "none", "other", "other"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "70d06b74f77a5bab6628dfe8573127569dfd00b5816586a0a00d3880d9891c8b"
+}

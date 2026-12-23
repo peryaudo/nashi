@@ -1,0 +1,33 @@
+{
+  "probe": "CoreGraphics/LayersAndConsumers/saddle_marsh_ledger",
+  "records": [
+    {
+      "key": "atCreation",
+      "kind": "value",
+      "value": 1000
+    },
+    {
+      "key": "grewAtAdd",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "finalized",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "prefixKept",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "lengthIsSum",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7b989bba921e66830791500d5ca8d708973495254dcd0cfeb998f4a1aabe4372"
+}

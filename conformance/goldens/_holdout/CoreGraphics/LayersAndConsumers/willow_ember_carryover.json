@@ -1,0 +1,16 @@
+{
+  "probe": "CoreGraphics/LayersAndConsumers/willow_ember_carryover",
+  "records": [
+    {
+      "key": "pixels",
+      "kind": "sample",
+      "value": [
+        [0.0, 0.0, 0.0, 1.0],
+        [0.0, 0.0, 0.0, 1.0]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f5267c8e424af903aad478248974be13e2c29504524057d4c31db7088c0f0af9"
+}

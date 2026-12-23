@@ -1,0 +1,38 @@
+{
+  "probe": "CoreGraphics/LayersAndConsumers/ctm_rotated_translated_source",
+  "records": [
+    {
+      "key": "movedCTM",
+      "kind": "value",
+      "value": [1.0, 0.0, 0.0, 1.0, 0.0, 0.0]
+    },
+    {
+      "key": "movedPixels",
+      "kind": "value",
+      "value": [0, 0]
+    },
+    {
+      "key": "turnedCTM",
+      "kind": "value",
+      "value": [1.0, 0.0, 0.0, 1.0, 0.0, 0.0]
+    },
+    {
+      "key": "turnedPixels",
+      "kind": "value",
+      "value": [0, 0]
+    },
+    {
+      "key": "flippedCTM",
+      "kind": "value",
+      "value": [1.0, 0.0, 0.0, 1.0, 0.0, 0.0]
+    },
+    {
+      "key": "flippedPixels",
+      "kind": "value",
+      "value": [0, 0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f0610242aa27cecbb8c96f0637932cc7d90559d0fe0e0c0bb2af730f6f50b6e7"
+}

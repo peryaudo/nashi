@@ -1,0 +1,18 @@
+{
+  "probe": "CoreGraphics/LayersAndConsumers/draw_into_own_context",
+  "records": [
+    {
+      "key": "pixels",
+      "kind": "sample",
+      "value": [
+        [1.0, 0.0, 0.0, 1.0],
+        [1.0, 0.0, 0.0, 1.0],
+        [0.0, 0.0, 0.0, 0.0],
+        [0.0, 0.0, 0.0, 0.0]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "50b33e4c38e8126b8a254cff14599620c882fbfa68aa27ea064b418456e636eb"
+}

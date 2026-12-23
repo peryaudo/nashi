@@ -1,0 +1,28 @@
+{
+  "probe": "CoreGraphics/LayersAndConsumers/callbacks_arrival",
+  "records": [
+    {
+      "key": "atCreation",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "afterAdd",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "finalized",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "sameAsCreateWithData",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "65d1dd38f19670cdee4cecc553a23099c0f1da17a1180806b5976a583da6d481"
+}

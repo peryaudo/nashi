@@ -1,0 +1,48 @@
+{
+  "probe": "CoreGraphics/LayersAndConsumers/url_file_lifecycle",
+  "records": [
+    {
+      "key": "created",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "sizeAtCreation",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "sizeAfterUnused",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "createdOverExisting",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "sizeOverExisting",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "finalized",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "replaced",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "appended",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "33966f290f60f8e3c3c6db14a22769b5ae47b65489e8e34c5ed7f2c7959c4d32"
+}

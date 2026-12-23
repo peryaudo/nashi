@@ -1,0 +1,22 @@
+{
+  "probe": "CoreGraphics/LayersAndConsumers/harbor_thistle_offset",
+  "records": [
+    {
+      "key": "pixels",
+      "kind": "sample",
+      "value": [
+        [0.0, 0.247059, 0.247059, 0.247059],
+        [0.0, 1.0, 1.0, 1.0],
+        [0.0, 0.74902, 0.74902, 0.74902],
+        [0.0, 0.0, 0.0, 0.0],
+        [0.0, 0.0, 0.0, 0.0],
+        [0.247059, 0.752941, 1.0, 1.0],
+        [0.0, 1.0, 1.0, 1.0],
+        [0.0, 0.4, 0.4, 0.4]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "521cbd1915486c658d2d2fe695e3c91ef108f9e1f35cfd4b91cb4ea66a18613d"
+}

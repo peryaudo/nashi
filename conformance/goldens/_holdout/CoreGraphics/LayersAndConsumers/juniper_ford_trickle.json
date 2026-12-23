@@ -1,0 +1,23 @@
+{
+  "probe": "CoreGraphics/LayersAndConsumers/juniper_ford_trickle",
+  "records": [
+    {
+      "key": "finalized",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "askedAgain",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "gaveUp",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f2f7fb4baa6eb5d57e71782b11f1969a0fb7c1849320d4573556c20a70bddf0a"
+}

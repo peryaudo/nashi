@@ -1,0 +1,33 @@
+{
+  "probe": "CoreGraphics/LayersAndConsumers/data_existing_bytes",
+  "records": [
+    {
+      "key": "lengthAtCreation",
+      "kind": "value",
+      "value": 3
+    },
+    {
+      "key": "finalized",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "prefixKept",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "appended",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "replaced",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e05f0b5bc2882d748c0d69b171678e2b6530bacb904aa0ea3d69ee4e9130130e"
+}

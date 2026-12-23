@@ -1,0 +1,28 @@
+{
+  "probe": "CoreGraphics/LayersAndConsumers/url_unwritable",
+  "records": [
+    {
+      "key": "webURL",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "missingFolder",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "folderMade",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "fileMade",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "01988fd9b51abfefe2c315a738cec17dd88519d42fa8e11eae7f6efd1b4f780c"
+}

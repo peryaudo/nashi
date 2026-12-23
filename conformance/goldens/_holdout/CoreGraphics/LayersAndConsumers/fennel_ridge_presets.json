@@ -1,0 +1,43 @@
+{
+  "probe": "CoreGraphics/LayersAndConsumers/fennel_ridge_presets",
+  "records": [
+    {
+      "key": "differs",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "matches",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "cases",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "acrossCases",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "afterChange",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "gamma",
+      "kind": "value",
+      "value": [0.0, 2.0, 3.0, 0.0]
+    },
+    {
+      "key": "flags",
+      "kind": "value",
+      "value": [true, false, false, true]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "9522dbcf9015e78e6149a69c1c90e6c4b050da2f1dffa4e97c8e63bac04838a5"
+}

@@ -1,0 +1,18 @@
+{
+  "probe": "CoreGraphics/LayersAndConsumers/callbacks_empty_init",
+  "records": [
+    {
+      "key": "noPutBytes",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "noRelease",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "cbb8cd68e638f77de70da2e7bc8d0d29692dce1616e1fa5e76a525204c74bef0"
+}

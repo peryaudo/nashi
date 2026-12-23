@@ -1,0 +1,28 @@
+{
+  "probe": "CoreGraphics/LayersAndConsumers/alder_summit_scroll",
+  "records": [
+    {
+      "key": "sizeAtCreation",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "sizeAfterAdd",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "finalized",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "onlyImage",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7c40c16274d418a2e3e1c3362f7ce5a03dc457cec438732229c5fc989ada768c"
+}

@@ -1,0 +1,48 @@
+{
+  "probe": "CoreGraphics/LayersAndConsumers/context_pixel_rounding",
+  "records": [
+    {
+      "key": "quarter",
+      "kind": "value",
+      "value": [0, 0]
+    },
+    {
+      "key": "quarterSize",
+      "kind": "value",
+      "value": [11.0, 4.0]
+    },
+    {
+      "key": "half",
+      "kind": "value",
+      "value": [0, 0]
+    },
+    {
+      "key": "halfSize",
+      "kind": "value",
+      "value": [11.0, 4.0]
+    },
+    {
+      "key": "threeQuarters",
+      "kind": "value",
+      "value": [0, 0]
+    },
+    {
+      "key": "threeQuartersSize",
+      "kind": "value",
+      "value": [11.0, 4.0]
+    },
+    {
+      "key": "sliver",
+      "kind": "value",
+      "value": [0, 0]
+    },
+    {
+      "key": "sliverSize",
+      "kind": "value",
+      "value": [1.0, 1.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "818844355536205adccd4f2774205ec37189770595d3b005012c173c27d9e27d"
+}

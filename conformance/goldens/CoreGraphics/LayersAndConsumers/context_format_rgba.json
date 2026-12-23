@@ -1,0 +1,38 @@
+{
+  "probe": "CoreGraphics/LayersAndConsumers/context_format_rgba",
+  "records": [
+    {
+      "key": "layerDimensions",
+      "kind": "value",
+      "value": [0, 0, 0, 0, 0]
+    },
+    {
+      "key": "layerBitmapInfo",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "layerAlphaInfo",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "layerSpaceModel",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "layerComponents",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "layerHasData",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7c101b789850781db0667d9919a2185e7ff0c9247d02a771542d76f69ab9f46a"
+}

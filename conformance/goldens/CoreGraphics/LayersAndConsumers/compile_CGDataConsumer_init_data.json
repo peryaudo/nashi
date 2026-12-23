@@ -1,0 +1,13 @@
+{
+  "probe": "CoreGraphics/LayersAndConsumers/compile_CGDataConsumer_init_data",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a82adf4c3ead7f413fa60ffed2c4641eb006c416eeb5a4e3be9f79ba96d4681a"
+}

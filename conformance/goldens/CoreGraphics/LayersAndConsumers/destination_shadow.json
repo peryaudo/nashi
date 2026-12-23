@@ -1,0 +1,20 @@
+{
+  "probe": "CoreGraphics/LayersAndConsumers/destination_shadow",
+  "records": [
+    {
+      "key": "pixels",
+      "kind": "sample",
+      "value": [
+        [0.501961, 0.0, 0.0, 0.501961],
+        [0.752941, 0.0, 0.0, 0.752941],
+        [0.0, 0.0, 0.0, 0.0],
+        [0.0, 0.0, 0.0, 0.752941],
+        [0.0, 0.0, 0.0, 0.501961],
+        [0.0, 0.0, 0.0, 0.0]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "37b34f0d088b9a232337f686332bd7a61d6ae07db6f8f8d10e133ccf23dc5ad6"
+}

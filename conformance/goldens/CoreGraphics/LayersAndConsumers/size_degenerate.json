@@ -1,0 +1,83 @@
+{
+  "probe": "CoreGraphics/LayersAndConsumers/size_degenerate",
+  "records": [
+    {
+      "key": "zeroBothNil",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "zeroBothSize",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "zeroBothPixels",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "zeroWidthNil",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "zeroWidthSize",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "zeroWidthPixels",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "zeroHeightNil",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "zeroHeightSize",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "zeroHeightPixels",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "negativeNil",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "negativeSize",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "negativePixels",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "fractionNil",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "fractionSize",
+      "kind": "value",
+      "value": [11.0, 4.0]
+    },
+    {
+      "key": "fractionPixels",
+      "kind": "value",
+      "value": [0, 0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "655240210f37fd3e818e0669fe1e9a5899cef33af85ec5856869ab201c14a324"
+}

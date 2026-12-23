@@ -1,0 +1,58 @@
+{
+  "probe": "CoreGraphics/LayersAndConsumers/type_identity",
+  "records": [
+    {
+      "key": "layerID",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "consumerID",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "distinct",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "layerSelf",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "layerTwin",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "consumerSelf",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "consumerTwin",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "layerHash",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "layers",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "consumers",
+      "kind": "value",
+      "value": 2
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a8b9643a4fa95d7d6a25f80ca52710d4f158a6fed3ce64bc0278b0d6a08006e5"
+}

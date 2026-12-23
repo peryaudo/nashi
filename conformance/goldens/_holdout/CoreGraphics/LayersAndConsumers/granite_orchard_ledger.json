@@ -1,0 +1,23 @@
+{
+  "probe": "CoreGraphics/LayersAndConsumers/granite_orchard_ledger",
+  "records": [
+    {
+      "key": "dimensions",
+      "kind": "value",
+      "value": [0, 0, 0, 0, 0]
+    },
+    {
+      "key": "layout",
+      "kind": "value",
+      "value": [0, 0]
+    },
+    {
+      "key": "space",
+      "kind": "value",
+      "value": [null, null]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "653c22ef2489e0e73c114a388cd5bf0d4655119081f66cee90826514a66ad416"
+}
