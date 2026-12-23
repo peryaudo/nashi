@@ -72,3 +72,10 @@ Their pages name no iOS, so `availability.iOS` is null and they have no compile 
   https://developer.apple.com/documentation/quartzcore/calayer/tonemapmode-swift.struct/automatic. Their
   compile probes `compile_CALayer_ToneMapMode_automatic`, `compile_CALayer_ToneMapMode_never` and
   `compile_CALayer_ToneMapMode_ifSupported` record compiled=true.
+
+## Open, not verified against the oracle
+
+- `display()` and a commit of a marked standalone `CALayer` subclass that overrides `draw(in:)`, with empty
+  bounds and with bounds of 10.5 x 0.25. The target skips drawing on empty bounds and rounds the pixel size
+  up. Inputs: those bounds, then whether `draw(in:)` is called, its clip bounding box and the size of
+  `contents`.
