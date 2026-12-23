@@ -220,6 +220,51 @@ public final class CGColor: @unchecked Sendable, Hashable {
         [0.0331941989, 0.9668058011, 0],
         [0.0170826307, 0.0723974407, 0.9105199286]]
 
+    // Linear BT.2020 to and from linear sRGB (both D65), by the primaries of
+    // ITU-R BT.2020 and BT.709 (https://www.itu.int/rec/R-REC-BT.2087).
+    private static let itur2020ToSRGB: [[Double]] = [
+        [1.6604910021, -0.5876411388, -0.0728498633],
+        [-0.1245504745, 1.1328998971, -0.0083494226],
+        [-0.0181507634, -0.1005788980, 1.1187296614]]
+    private static let sRGBToITUR2020: [[Double]] = [
+        [0.6274038959, 0.3292830384, 0.0433130657],
+        [0.0690972894, 0.9195403951, 0.0113623156],
+        [0.0163914389, 0.0880133079, 0.8955952532]]
+
+    // XYZ relative to D50 and linear sRGB, adapted by the Bradford transform
+    // (ICC.1, https://www.color.org/specification/ICC.1-2022-05.pdf, Annex E).
+    private static let xyzToSRGB: [[Double]] = [
+        [3.1338561, -1.6168667, -0.4906146],
+        [-0.9787684, 1.9161415, 0.0334540],
+        [0.0719453, -0.2289914, 1.4052427]]
+    private static let sRGBToXYZ: [[Double]] = [
+        [0.4360747, 0.3850649, 0.1430804],
+        [0.2225045, 0.7168786, 0.0606169],
+        [0.0139322, 0.0971045, 0.7141733]]
+
+    private static func toSRGB(_ rgb: [Double], from primaries: Colorimetry.Primaries) -> [Double] {
+        switch primaries {
+        case .sRGB: return rgb
+        case .displayP3: return apply(p3ToSRGB, rgb)
+        case .itur2020: return apply(itur2020ToSRGB, rgb)
+        case .xyz: return apply(xyzToSRGB, rgb)
+        }
+    }
+
+    private static func fromSRGB(_ rgb: [Double], to primaries: Colorimetry.Primaries) -> [Double] {
+        switch primaries {
+        case .sRGB: return rgb
+        case .displayP3: return apply(sRGBToP3, rgb)
+        case .itur2020: return apply(sRGBToITUR2020, rgb)
+        case .xyz: return apply(sRGBToXYZ, rgb)
+        }
+    }
+
+    // A pure power curve, mirrored for negative extended values.
+    private static func power(_ value: Double, gamma: Double) -> Double {
+        copysign(pow(abs(value), gamma), value)
+    }
+
     private static func apply(_ matrix: [[Double]], _ rgb: [Double]) -> [Double] {
         matrix.map { $0[0] * rgb[0] + $0[1] * rgb[1] + $0[2] * rgb[2] }
     }
@@ -243,22 +288,22 @@ public final class CGColor: @unchecked Sendable, Hashable {
             destination = requested
         }
         if space == requested && requested == destination { return self }
-        if let table = space.colorTable, let base = space.baseColorSpace, base.converts {
+        // How a table byte scales into XYZ is not established.
+        if let table = space.colorTable, let base = space.baseColorSpace,
+           let colorimetry = base.colorimetry, colorimetry.primaries != .xyz {
             // Index 0 converts as the first entry and any other as the last (ColorSpaces X8).
             let count = base.numberOfComponents
             let entry = values[0] == 0 ? table.prefix(count) : table.suffix(count)
             let color = CGColor(space: base, values: entry.map { CGFloat($0) / 255 } + [alpha])
             return color.converted(to: requested, intent: intent, options: options)
         }
-        let fromP3 = space.name == CGColorSpace.displayP3
-        let toP3 = destination.name == CGColorSpace.displayP3
         // A conversion into linear generic RGB from another space is not recorded.
-        guard space.converts || fromP3, destination.converts || toP3,
-              destination != CGColorSpace.linearGenericRGB,
-              [CGColorSpaceModel.rgb, .monochrome].contains(space.model),
-              [CGColorSpaceModel.rgb, .monochrome].contains(destination.model) else {
+        guard let source = space.colorimetry, let target = destination.colorimetry,
+              destination != CGColorSpace.linearGenericRGB else {
             nashiUnimplemented("CGColor.converted(to:intent:options:)")
         }
+        let samePrimaries = source.primaries == target.primaries
+        let sameCurve = source.linear == target.linear && source.gamma == target.gamma
         let input = values.dropLast().map { Double($0) }
         let sourceGray = space.model == .monochrome
         let destinationGray = destination.model == .monochrome
@@ -267,13 +312,12 @@ public final class CGColor: @unchecked Sendable, Hashable {
         let destinationGeneric = destination == CGColorSpace.genericRGB || destination == CGColorSpace.genericGray
 
         // The device and corresponding bounded named space share their components.
-        if sourceGray == destinationGray && !sourceGeneric && !destinationGeneric && fromP3 == toP3 &&
-            space.componentRange == .unit && destination.componentRange == .unit &&
-            space.isLinear == destination.isLinear {
+        if sourceGray == destinationGray && !sourceGeneric && !destinationGeneric && samePrimaries &&
+            sameCurve && space.componentRange == .unit && destination.componentRange == .unit {
             return CGColor(space: destination, values: values, clamp: false)
         }
 
-        if sourceGray && sourceGeneric && !destinationGeneric && !destination.isLinear {
+        if sourceGray && sourceGeneric && !destinationGeneric && !target.linear && target.gamma == nil {
             let value = CGFloat(Self.convertedGenericGray(input[0]))
             let components = Array(repeating: value, count: destination.numberOfComponents)
             return CGColor(space: destination, values: components + [alpha], clamp: false)
@@ -282,23 +326,25 @@ public final class CGColor: @unchecked Sendable, Hashable {
         // Encoded RGB spaces on the sRGB curve take each component through one
         // power of 1.
         if !sourceGray && !destinationGray && !sourceGeneric && !destinationGeneric &&
-            !space.isLinear && !destination.isLinear && fromP3 == toP3 {
+            !source.linear && !target.linear && source.gamma == nil && target.gamma == nil && samePrimaries {
             var components = input.map { CGFloat(copysignf(Self.power(abs(Float($0)), 1), Float($0))) }
-            if destination.componentRange == .unit || toP3 { components = components.map(Self.clamp) }
+            if destination.componentRange == .unit { components = components.map(Self.clamp) }
             return CGColor(space: destination, values: components + [alpha], clamp: false)
         }
 
         var channels: [Double]
-        if space.isLinear {
+        if source.linear {
             channels = input.map { Double(Float($0)) }
         } else if sourceGeneric {
             channels = input.map(Self.genericLinear)
-        } else if destination.isLinear {
+        } else if let gamma = source.gamma {
+            channels = input.map { Self.power($0, gamma: gamma) }
+        } else if target.linear {
             channels = input.map(Self.decodedLinearSpace)
         } else {
             channels = input.map { Self.linear($0, gray: sourceGray) }
         }
-        if fromP3 { channels = Self.apply(Self.p3ToSRGB, channels) }
+        if !samePrimaries { channels = Self.toSRGB(channels, from: source.primaries) }
         if sourceGray && !destinationGray {
             channels = Array(repeating: channels[0], count: 3)
         } else if space == CGColorSpace.linearGenericRGB || space == CGColorSpace.genericRGB && !destinationGray {
@@ -315,10 +361,19 @@ public final class CGColor: @unchecked Sendable, Hashable {
         } else if destination == CGColorSpace.genericRGB && !sourceGray {
             channels = Self.toGenericRGB(channels)
         }
-        if toP3 { channels = Self.apply(Self.sRGBToP3, channels) }
-        let encoded = destination.isLinear ? channels : channels.map(destinationGeneric ? Self.genericEncoded : Self.encoded)
+        if !samePrimaries { channels = Self.fromSRGB(channels, to: target.primaries) }
+        let encoded: [Double]
+        if target.linear {
+            encoded = channels
+        } else if destinationGeneric {
+            encoded = channels.map(Self.genericEncoded)
+        } else if let gamma = target.gamma {
+            encoded = channels.map { Self.power($0, gamma: 1 / gamma) }
+        } else {
+            encoded = channels.map(Self.encoded)
+        }
         var components = encoded.map { CGFloat(Float($0)) }
-        if destination.componentRange == .unit || toP3 { components = components.map(Self.clamp) }
+        if destination.componentRange == .unit { components = components.map(Self.clamp) }
         return CGColor(space: destination, values: components + [alpha], clamp: false)
     }
 

@@ -1,8 +1,8 @@
 <!-- SPDX-License-Identifier: Apache-2.0 -->
 # CoreGraphics/ColorSpaces gaps
 
-`make conform FILTER=CoreGraphics/ColorSpaces` reports `public 303/329 PASS (10 FAIL, 16 TRAP)`
-(2026-12-21). The 26 public probes left, by cause:
+`make conform FILTER=CoreGraphics/ColorSpaces` reports `public 304/329 PASS (10 FAIL, 15 TRAP)`
+(2026-12-23). The 25 public probes left, by cause:
 
 ## Profile bytes (6 FAIL)
 
@@ -13,22 +13,61 @@ description tag, of 220 to 276 bytes. Apple's profiles are Apple's data and are 
 (memo, "How to record"), so the counts cannot be reproduced. Nashi's profiles carry no colorant,
 curve or table tags, so another color library cannot convert colors with them.
 
-## Conversion arithmetic, outside the item (16 TRAP)
+## Conversion arithmetic (15 TRAP)
 
 The oracle records converted components; the target ends with `nashiUnimplemented`.
 
-- `CGColor.converted(to:intent:options:)` from Display P3, BT.2020, BT.709, HDR and other wide
-  spaces, generic CMYK and generic XYZ: `icc_color_roundtrip_1`,
-  `icc_color_roundtrip_2`, `icc_color_roundtrip_3`, `icc_color_roundtrip_4`,
-  `icc_color_roundtrip_5`, `icc_color_roundtrip_cmyk`, `icc_color_roundtrip_xyz`.
-  Display P3 has since gained a conversion among RGB and gray spaces
-  (`UIKit/UIGraphicsImageRenderer`); the counts and causes here were not judged again with it.
+- `CGColor.converted(to:intent:options:)` from the PQ and HLG spaces, ACEScg, Adobe RGB (1998),
+  DCI-P3 and ROMM RGB, which `CoreGraphics/WideSpaceConversions` did not name, and from generic
+  CMYK, which needs the bytes of Apple's profile (PROMPT.md §2.1.8). The same member traps into
+  these spaces. Each probe ends at the first of its inputs that traps. Components (0.2, 0.4, 0.6)
+  converted to sRGB, as the oracle records them, all with alpha 1:
+
+  | Probe | Space | Oracle |
+  |---|---|---|
+  | `icc_color_roundtrip_1` | `displayP3_HLG` | [0.073432, 0.315366, 0.485191] |
+  | `icc_color_roundtrip_1` | `displayP3_PQ_EOTF` | [0, 0.313532, 0.815602] |
+  | `icc_color_roundtrip_2` | `acescgLinear` | [0.227459, 0.682851, 0.81834] |
+  | `icc_color_roundtrip_2` | `adobeRGB1998` | [0, 0.400497, 0.612443] |
+  | `icc_color_roundtrip_3` | `dcip3` | [0.034025, 0.340358, 0.568525] |
+  | `icc_color_roundtrip_3` | `rommrgb` | [0, 0.509488, 0.689594] |
+  | `icc_color_roundtrip_3` | `itur_2020_HLG` | [0, 0.320965, 0.48502] |
+  | `icc_color_roundtrip_3` | `itur_2020_PQ_EOTF` | [0, 0.315971, 0.819629] |
+  | `icc_color_roundtrip_4` | `displayP3_PQ` | [0, 0.313532, 0.815602] |
+  | `icc_color_roundtrip_4` | `itur_2020_PQ` | [0, 0.315971, 0.819629] |
+  | `icc_color_roundtrip_4` | `itur_2100_HLG` | [0, 0.320965, 0.48502] |
+  | `icc_color_roundtrip_5` | `itur_2100_PQ` | [0, 0.315971, 0.819629] |
+  | `icc_color_roundtrip_5` | `itur_709_HLG` | [0.150611, 0.311358, 0.47262] |
+  | `icc_color_roundtrip_5` | `itur_709_PQ` | [0.06943, 0.311412, 0.794295] |
+  | `icc_color_roundtrip_cmyk` | `genericCMYK` (0.2, 0.4, 0.6, 0.1) | [0.692492, 0.537545, 0.390251] |
+
 - The same member from an indexed color over generic Lab: `indexed_conversion_lab_above_range`,
   `indexed_conversion_lab_below_range`, `indexed_conversion_lab_nan`,
   `indexed_conversion_lab_negative_infinity`, `indexed_conversion_lab_positive_infinity`,
-  `indexed_conversion_lab_table_1`, `indexed_conversion_lab_table_2`.
+  `indexed_conversion_lab_table_1`, `indexed_conversion_lab_table_2`. An indexed color over generic
+  XYZ traps too, since how its bytes scale is not established (no public probe).
 - `CGColor.init(colorSpace:components:)` in a Lab space, whose component ranges and clamping are
   not established: `icc_color_roundtrip_lab`, `indexed_lab_color`.
+
+## Conversions that differ within the tolerance
+
+The members below convert, and their components differ from the oracle's by less than the 1/255 the
+judge allows. Components (0.2, 0.4, 0.6) to sRGB:
+
+| Source | Oracle | Target |
+|---|---|---|
+| `displayP3`, `extendedDisplayP3` | [0.103986, 0.405943, 0.616995] | [0.104056, 0.405932, 0.617002] |
+| `linearDisplayP3`, `extendedLinearDisplayP3` | [0.430159, 0.671465, 0.81154] | [0.430182, 0.671457, 0.811546] |
+| `coreMedia709` | [0.22824, 0.444014, 0.640007] | [0.228240, 0.444014, 0.640007] |
+| `itur_2020`, `extendedITUR_2020` | [0, 0.381971, 0.598476] | [0, 0.381961, 0.598481] |
+| `itur_2020_sRGBGamma` | [0, 0.415172, 0.620004] | [0, 0.415162, 0.620009] |
+| `linearITUR_2020`, `extendedLinearITUR_2020` | [0.255986, 0.682343, 0.813734] | [0.256050, 0.682333, 0.813739] |
+| `genericXYZ` | [0, 0.792261, 0.88921] | [0, 0.792250, 0.889060] |
+| `genericRGBLinear` | [0.479634, 0.666693, 0.798431] | [0.479110, 0.667160, 0.798325] |
+
+Of these probes only `icc_color_roundtrip_xyz` passes; the other rows are behind a trap above.
+`Sources/UIKit/Tests/ColorConversionTests.swift` checks every row but the last against the recorded
+values.
 
 ## Base space of a space without one (4 FAIL)
 

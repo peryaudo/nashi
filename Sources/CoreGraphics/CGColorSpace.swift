@@ -15,6 +15,15 @@ extension SharedInstanceInitializable {
 
 private enum Transfer { case pq, hlg }
 
+/// What CGColor converts a space by (memo, "Wide spaces").
+struct Colorimetry {
+    enum Primaries { case sRGB, displayP3, itur2020, xyz }
+    var primaries = Primaries.sRGB
+    var linear = false
+    /// The exponent of a pure power curve; nil is the sRGB curve, or a generic space's own.
+    var gamma: Double?
+}
+
 // The named spaces that share their linearized and extended variants (memo, V1).
 private enum Family {
     case sRGB, displayP3, itur2020, gray
@@ -49,6 +58,13 @@ private struct Definition {
     var standard: String?
     var device = false
     var converts = false
+    var primaries = Colorimetry.Primaries.sRGB
+    var gamma: Double?
+    var convertsVariants = false
+
+    var colorimetry: Colorimetry? {
+        converts ? Colorimetry(primaries: primaries, linear: linear, gamma: gamma) : nil
+    }
 
     // ICC recreation of these gives a new unnamed space (memo, I4).
     var recreatedAsCopy: Bool {
@@ -62,15 +78,17 @@ private struct Definition {
             change(&result)
             result.wide = result.wide || family == .displayP3 || family == .itur2020
                 || result.extended && model == .rgb
-            result.converts = result.converts || family == .gray
-                || family == .sRGB && !result.unnamedExtended && result.transfer == nil
+            if family == .displayP3 { result.primaries = .displayP3 }
+            if family == .itur2020 { result.primaries = .itur2020 }
+            result.converts = result.converts || family != .unshared && family != .none
+                && result.transfer == nil
             return result
         }
         func extended(_ name: String, of standard: Definition, linear: Bool = false) -> Definition {
             Definition(name: "kCGColorSpace" + name, model: standard.model, family: standard.family,
                                 wide: standard.wide || standard.model == .rgb, linear: linear, extended: true,
                                 profileVersion: standard.profileVersion, standard: standard.name,
-                                converts: standard.converts)
+                                converts: standard.converts, primaries: standard.primaries, gamma: standard.gamma)
         }
         let sRGB = space("SRGB", .rgb, .sRGB) { $0.profileVersion = 2 }
         let gray = space("GenericGrayGamma2_2", .monochrome, .gray) { $0.profileVersion = 2 }
@@ -78,7 +96,7 @@ private struct Definition {
         let linearGray = space("LinearGray", .monochrome, .gray) { $0.linear = true; $0.profileVersion = 2 }
         let displayP3 = space("DisplayP3", .rgb, .displayP3)
         let linearDisplayP3 = space("LinearDisplayP3", .rgb, .displayP3) { $0.linear = true }
-        let itur2020 = space("ITUR_2020", .rgb, .itur2020)
+        let itur2020 = space("ITUR_2020", .rgb, .itur2020) { $0.gamma = 2.4 }
         let linearITUR2020 = space("LinearITUR_2020", .rgb, .itur2020) { $0.linear = true }
         let spaces = [
             sRGB, gray, linearSRGB, linearGray, displayP3, linearDisplayP3, itur2020, linearITUR2020,
@@ -94,11 +112,13 @@ private struct Definition {
             space("DisplayP3_PQ", .rgb, .displayP3) { $0.transfer = .pq },
             space("ITUR_2100_HLG", .rgb, .itur2020) { $0.transfer = .hlg },
             space("ITUR_2100_PQ", .rgb, .itur2020) { $0.transfer = .pq },
-            space("ITUR_2020_sRGBGamma", .rgb, .itur2020) { $0.unnamedExtended = true },
-            space("ITUR_709", .rgb, .sRGB) { $0.unnamedExtended = true },
+            space("ITUR_2020_sRGBGamma", .rgb, .itur2020) { $0.unnamedExtended = true; $0.convertsVariants = true },
+            space("ITUR_709", .rgb, .sRGB) { $0.unnamedExtended = true; $0.gamma = 2.4; $0.convertsVariants = true },
             space("ITUR_709_HLG", .rgb, .sRGB) { $0.transfer = .hlg },
             space("ITUR_709_PQ", .rgb, .sRGB) { $0.transfer = .pq },
-            space("CoreMedia709") { $0.profileVersion = 2 },
+            space("CoreMedia709") {
+                $0.profileVersion = 2; $0.converts = true; $0.gamma = 502.0 / 256; $0.convertsVariants = true
+            },
             space("ACESCGLinear") { $0.wide = true },
             space("AdobeRGB1998") { $0.wide = true; $0.profileVersion = 2 },
             space("DCIP3") { $0.wide = true },
@@ -107,7 +127,9 @@ private struct Definition {
             space("GenericRGBLinear") { $0.linear = true; $0.profileVersion = 2; $0.converts = true },
             space("GenericGray", .monochrome) { $0.profileVersion = 2; $0.converts = true },
             space("GenericCMYK", .cmyk, .none) { $0.profileVersion = 2 },
-            space("GenericXYZ", .XYZ, .none) { $0.extended = true; $0.profileVersion = 2 },
+            space("GenericXYZ", .XYZ, .none) {
+                $0.extended = true; $0.linear = true; $0.profileVersion = 2; $0.converts = true; $0.primaries = .xyz
+            },
             space("GenericLab", .lab, .none) { $0.profileVersion = 2 },
             space("DeviceRGB", .rgb, .none) { $0.device = true; $0.converts = true },
             space("DeviceGray", .monochrome, .none) { $0.device = true; $0.converts = true },
@@ -304,19 +326,16 @@ public final class CGColorSpace: @unchecked Sendable, Hashable, SharedInstanceIn
         }
     }
 
-    // Whether CGColor has the conversion arithmetic of the space.
-    var converts: Bool {
+    // nil when CGColor has no conversion arithmetic for the space.
+    var colorimetry: Colorimetry? {
         switch kind {
-        case .system(let definition): return definition.converts
-        case .recreated(let definition): return definition.converts
-        case .derived, .indexed, .profile, .pattern: return false
-        }
-    }
-
-    var isLinear: Bool {
-        switch kind {
-        case .system(let definition), .recreated(let definition): return definition.linear
-        case .derived, .indexed, .profile, .pattern: return false
+        case .system(let definition), .recreated(let definition): return definition.colorimetry
+        case .derived(let definition, let variant):
+            guard definition.convertsVariants else { return nil }
+            let linear = variant != .extended
+            return Colorimetry(primaries: definition.primaries, linear: linear,
+                               gamma: linear ? nil : definition.gamma)
+        case .indexed, .profile, .pattern: return nil
         }
     }
 

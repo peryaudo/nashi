@@ -55,8 +55,9 @@ use those spaces as inputs of the new members.
 
 Outside the area, listed in `docs/known-gaps/CoreGraphics/ColorSpaces.md`: calibrated, Lab,
 property-list, platform-reference and data-provider initializers, `copyPropertyList()`, `typeID`, and the
-`Codable` and CoreVideo conformances. Conversion of colors between the new spaces is not part of the
-item's goal either; the few conversions asked for below only identify a space or a table entry.
+`Codable` and CoreVideo conformances. Conversion of colors between the new spaces was not part of the
+item's goal either; the few conversions asked for below only identify a space or a table entry. The
+item `CoreGraphics/WideSpaceConversions` adds some of them ("Wide spaces").
 
 How the entries were transcribed:
 
@@ -489,3 +490,41 @@ causes termination. The recreated sRGB and Display P3 probes
 and guard its presence before reading properties. The recreated indexed probe (`variant_recreated_indexed_4`)
 records a present sRGB base. Pattern spaces and other ICC-created non-indexed
 spaces remain untested.
+
+## Wide spaces
+
+What `CGColor.converted(to:intent:options:)` does from and to Display P3, BT.2020, BT.709, their
+extended and linear forms, and generic XYZ. A color is decoded by its space's curve, taken to linear
+sRGB, taken to the destination's primaries and encoded by the destination's curve.
+
+Published colorimetry
+- BT.2020 and BT.709 primaries with D65: ITU-R BT.2087, https://www.itu.int/rec/R-REC-BT.2087.
+  Display P3: https://www.w3.org/TR/css-color-4/.
+- Generic XYZ is taken relative to D50, the profile connection space of ICC.1, and adapted to D65 by
+  the Bradford transform of its Annex E, https://www.color.org/specification/ICC.1-2022-05.pdf. The
+  luminance weights of the gray conversions are the same D50 row.
+
+Curves, each read from the goldens of `icc_color_roundtrip_*`, components (0.2, 0.4, 0.6) to sRGB
+- Display P3 and `itur_2020_sRGBGamma` use the sRGB curve (`icc_color_roundtrip_1`, `_4`).
+- `itur_709` and `itur_2020`, with its extended form, use the pure power 2.4 of the display curve of
+  ITU-R BT.1886 (https://www.itu.int/rec/R-REC-BT.1886), not the camera curve of BT.709 and BT.2020:
+  `itur_709` gives [0.156, 0.367, 0.578], which is 1.055 x - 0.055 (`icc_color_roundtrip_3`, `_4`).
+- `coreMedia709` uses the power 502/256, 1.961 as a version 2 ICC curve holds it
+  (`icc_color_roundtrip_4`).
+- The linear forms and XYZ have no curve (`icc_color_roundtrip_xyz`, `_5`).
+
+The unnamed variants of `itur_709`, `coreMedia709` and `itur_2020_sRGBGamma` take their space's
+primaries, and its curve unless linearized. A space with a unit range clips; an extended one does not.
+
+Not probed, with the choice made
+- A conversion into any of these spaces but Display P3. The target applies the inverse matrix and
+  curve. Converting sRGB primaries, white and (0.2, 0.4, 0.6) into each would settle it.
+- Negative and above-one components of the extended forms with a power curve. The target mirrors
+  the power for negative values, as the sRGB curve is mirrored. Components -0.5 and 1.5 of
+  `extendedITUR_2020` and of the extended `itur_709` and `coreMedia709` would settle it.
+- The unnamed variants. Converting (0.2, 0.4, 0.6) from each to sRGB would settle it.
+- NaN, infinite and very large components in these spaces. The target's arithmetic carries them;
+  an infinity can become NaN in a matrix. The inputs of U28 and U31 from each space would settle it.
+- Indexed spaces over generic XYZ: the scale of a table byte. The target traps.
+- Image drawing from samples in BT.2020, BT.709, linear or XYZ spaces, and bitmap contexts in these
+  spaces, stay unimplemented.
