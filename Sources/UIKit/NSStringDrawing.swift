@@ -129,7 +129,7 @@ struct TextMeasurement {
     /// Calls `body` with each stretch of one font between tabs and the position it starts at,
     /// and returns the advance of the whole. `body` returns the advance of its stretch.
     private func walk(_ text: [Character], _ textFonts: [UIFont],
-                      _ body: (String, UIFont, CGFloat) -> CGFloat) -> CGFloat {
+                      _ body: (String, UIFont, CGFloat, Range<Int>) -> CGFloat) -> CGFloat {
         var x: CGFloat = 0
         var start = 0
         while start < text.count {
@@ -147,20 +147,37 @@ struct TextMeasurement {
             guard font.face.supports(stretch, canonicalForms: {
                 [$0.precomposedStringWithCanonicalMapping, $0.decomposedStringWithCanonicalMapping]
             }) else { nashiUnimplemented(member) }
-            x += body(stretch, font, x)
+            x += body(stretch, font, x, start..<end)
             start = end
         }
         return x
     }
 
-    private func width(_ text: [Character], _ textFonts: [UIFont]) -> CGFloat {
-        walk(text, textFonts) { stretch, font, _ in
-            font.face.measure(stretch, member: member).0 * font.pointSize / CGFloat(font.face.units)
+    /// The advance of `text`; its last glyph is kerned against `following`, if any.
+    private func width(_ text: [Character], _ textFonts: [UIFont],
+                       following: (character: Character, font: UIFont)? = nil) -> CGFloat {
+        walk(text, textFonts) { stretch, font, _, range in
+            var next = ""
+            if let following, range.upperBound == text.count, following.font.isEqual(font),
+               following.character != "\t", following.character != "\u{000B}" {
+                next = String(following.character)
+            }
+            return font.face.measure(stretch, following: next, member: member).0
+                * font.pointSize / CGFloat(font.face.units)
         }
     }
 
     private func width(_ range: Range<Int>) -> CGFloat {
         width(Array(characters[range]), Array(fonts[range]))
+    }
+
+    /// The width of a wrapped line, which keeps the kerning with the rest of its hard line.
+    private func width(_ line: Line, trimmed: Bool) -> CGFloat {
+        var end = line.range.upperBound
+        while trimmed, end > line.range.lowerBound, Self.isSpace(characters[end - 1]) { end -= 1 }
+        let start = line.range.lowerBound
+        return width(Array(characters[start..<end]), Array(fonts[start..<end]),
+                     following: end < line.paragraphEnd ? (characters[end], fonts[end]) : nil)
     }
 
     /// The lines of one hard line, and whether one of them had to end inside a word.
@@ -241,7 +258,7 @@ struct TextMeasurement {
     /// The rectangle of the ink of one line, from its baseline origin.
     private func ink(_ range: Range<Int>) -> CGRect {
         var union = CGRect.zero
-        _ = walk(Array(characters[range]), Array(fonts[range])) { stretch, font, x in
+        _ = walk(Array(characters[range]), Array(fonts[range])) { stretch, font, x, _ in
             let scale = font.pointSize / CGFloat(font.face.units)
             let (boxes, advance) = font.face.inkBoxes(stretch, member: member)
             for box in boxes {
@@ -275,49 +292,68 @@ struct TextMeasurement {
                         minimumScaleFactor: CGFloat) -> (CGRect, scale: CGFloat) {
         guard !limit.width.isNaN, !limit.height.isNaN else { nashiUnimplemented(member) }
         // A width that is not positive sets no limit, and neither does a height of zero.
-        let widthLimit = limit.width > 0 ? limit.width : .infinity
-        let heightLimit = limit.height == 0 ? .infinity : limit.height
+        let limit = CGSize(width: limit.width > 0 ? limit.width : .infinity,
+                           height: limit.height == 0 ? .infinity : limit.height)
+        // A minimum outside 0...1 asks for no shrinking; NaN is not known to ask for anything.
+        if !(minimumScaleFactor <= 0 || minimumScaleFactor >= 1), !characters.isEmpty,
+           wrappedHeight(to: limit.width, options: options).height > limit.height {
+            return shrunk(to: limit, options: options, minimum: minimumScaleFactor)
+        }
+        return (arranged(in: limit, options: options, trimmed: false), 1)
+    }
+
+    /// The height of all the lines, whatever the limit, and whether one ends inside a word.
+    /// Without fragment origin there is one line, which is not wrapped.
+    private func wrappedHeight(to width: CGFloat,
+                               options: NSStringDrawingOptions) -> (height: CGFloat, splitsWord: Bool) {
+        guard options.contains(.usesLineFragmentOrigin) else { return (height(hardLines[0], options), false) }
+        var total: CGFloat = 0
+        var splits = false
+        for paragraph in hardLines {
+            let (lines, splitsWord) = wrapped(paragraph, to: width)
+            splits = splits || splitsWord
+            for line in lines { total += height(line, options) }
+        }
+        return (total, splits)
+    }
+
+    /// The rectangle of the text at its own sizes.
+    private func arranged(in limit: CGSize, options: NSStringDrawingOptions, trimmed: Bool) -> CGRect {
         let hard = hardLines
 
         guard options.contains(.usesLineFragmentOrigin) else {
             // One line from its baseline: the first, whatever the height allows.
             let line = hard[0]
-            if options.contains(.usesDeviceMetrics) { return (ink(line.range), 1) }
+            if options.contains(.usesDeviceMetrics) { return ink(line.range) }
             let metrics = metrics(line)
             let gap = leading(metrics, options)
-            return (CGRect(x: 0, y: -(metrics.descent + gap), width: min(width(line.range), widthLimit),
-                           height: metrics.ascent + metrics.descent + gap), 1)
+            return CGRect(x: 0, y: -(metrics.descent + gap), width: min(width(line, trimmed: trimmed), limit.width),
+                          height: metrics.ascent + metrics.descent + gap)
         }
 
-        let lines = hard.flatMap { wrapped($0, to: widthLimit).lines }
+        let lines = hard.flatMap { wrapped($0, to: limit.width).lines }
         let heights = lines.map { height($0, options) }
-        let fullHeight = heights.reduce(0, +)
-        // A minimum outside 0...1 asks for no shrinking; NaN is not known to ask for anything.
-        if !(minimumScaleFactor <= 0 || minimumScaleFactor >= 1), !characters.isEmpty, fullHeight > heightLimit {
-            return shrunk(to: CGSize(width: widthLimit, height: heightLimit), options: options,
-                          minimum: minimumScaleFactor, unshrunkHeight: fullHeight)
-        }
 
         // Only whole lines within the height are kept, and always one.
         var height = heights[0]
         var count = 1
-        while count < lines.count, height + heights[count] <= heightLimit {
+        while count < lines.count, height + heights[count] <= limit.height {
             height += heights[count]
             count += 1
         }
-        var widths = lines[..<count].map { width($0.range) }
+        var widths = lines[..<count].map { width($0, trimmed: trimmed) }
         if count < lines.count && options.contains(.truncatesLastVisibleLine) {
-            let (advance, metrics) = truncated(lines[count - 1], to: widthLimit)
+            let (advance, metrics) = truncated(lines[count - 1], to: limit.width)
             height += metrics.ascent + metrics.descent + leading(metrics, options) - heights[count - 1]
             widths[count - 1] = advance
         }
         if options.contains(.usesDeviceMetrics) && lines.count == 1 {
             var rect = ink(lines[0].range)
-            guard rect.width <= widthLimit else { nashiUnimplemented(member) }
+            guard rect.width <= limit.width else { nashiUnimplemented(member) }
             rect.origin.y = 0
-            return (rect, 1)
+            return rect
         }
-        return (CGRect(x: 0, y: 0, width: widths.map { min($0, widthLimit) }.max()!, height: height), 1)
+        return CGRect(x: 0, y: 0, width: widths.map { min($0, limit.width) }.max()!, height: height)
     }
 
     /// The same text with every point size multiplied by `scale`, to the nearest quarter point.
@@ -333,20 +369,12 @@ struct TextMeasurement {
 
     /// The fit of docs/spec/UIKit/StringMeasurement.md, "Shrinking": the largest factor found by
     /// halving at which the text fits the height without ending a line inside a word.
-    private func shrunk(to limit: CGSize, options: NSStringDrawingOptions, minimum: CGFloat,
-                        unshrunkHeight: CGFloat) -> (CGRect, scale: CGFloat) {
-        guard !minimum.isNaN, limit.height > 0,
-              !options.contains(.truncatesLastVisibleLine), !options.contains(.usesDeviceMetrics) else {
-            nashiUnimplemented("NSStringDrawingContext.minimumScaleFactor")
-        }
+    private func shrunk(to limit: CGSize, options: NSStringDrawingOptions,
+                        minimum: CGFloat) -> (CGRect, scale: CGFloat) {
+        guard !minimum.isNaN else { nashiUnimplemented("NSStringDrawingContext.minimumScaleFactor") }
         func fits(_ text: TextMeasurement) -> Bool {
-            var height: CGFloat = 0
-            for paragraph in text.hardLines {
-                let (lines, splitsWord) = text.wrapped(paragraph, to: limit.width)
-                if splitsWord { return false }
-                for line in lines { height += text.height(line, options) }
-            }
-            return height <= limit.height
+            let wrapped = text.wrappedHeight(to: limit.width, options: options)
+            return !wrapped.splitsWord && wrapped.height <= limit.height
         }
         var low = minimum
         var high: CGFloat = 1
@@ -359,14 +387,13 @@ struct TextMeasurement {
             steps += 1
         }
         let text = scaled(by: low)
-        // Where even the minimum does not fit, the width leaves trailing white space out.
-        let trimmed = !fits(text)
-        let widest = text.hardLines.flatMap { text.wrapped($0, to: limit.width).lines }.map { line in
-            var end = line.range.upperBound
-            while trimmed, end > line.range.lowerBound, Self.isSpace(text.characters[end - 1]) { end -= 1 }
-            return min(text.width(line.range.lowerBound..<end), limit.width)
-        }.max()!
-        // The height stays that of the lines before shrinking.
-        return (CGRect(x: 0, y: 0, width: widest, height: unshrunkHeight), low)
+        // Where even the minimum does not fit, typographic widths leave trailing white space out.
+        var rect = text.arranged(in: limit, options: options,
+                                 trimmed: !fits(text) && !options.contains(.usesDeviceMetrics))
+        // The height stays that of the text before shrinking.
+        rect.size.height = options.contains(.usesLineFragmentOrigin)
+            ? wrappedHeight(to: limit.width, options: options).height
+            : arranged(in: limit, options: options, trimmed: false).height
+        return (rect, low)
     }
 }
