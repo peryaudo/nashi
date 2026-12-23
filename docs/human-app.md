@@ -142,7 +142,8 @@ format, and `@Query(sort:)` (SwiftData).
 ### Background and notifications (3 of 8)
 
 `UIBackgroundTaskIdentifier` with `beginBackgroundTask` and `endBackgroundTask`;
-`UNMutableNotificationContent` with `UNNotificationSound`; `UNCalendarNotificationTrigger` with `add(_:)` of a request.
+`UNMutableNotificationContent` with `UNNotificationSound`; `UNCalendarNotificationTrigger`; the
+initializer of `UNNotificationRequest`, so that no request can be made for `add(_:)`.
 
 ## What is declared and traps
 
@@ -153,9 +154,12 @@ Members that pass the type-check and stop the app when it reaches them, in the o
 | First tinted container | `View.tint(_:)`: a navigation stack, navigation link, toggle, slider, picker, progress view, search field or a shape in a button label traps under a tint; the app tints its root view | S |
 | Reader | `UIViewController.setNeedsUpdateOfSupportedInterfaceOrientations()` | S |
 | Reader | `LocalizedStringKey.StringInterpolation.appendInterpolation(_:)` given a `Text` | S |
+| Reader | `ShapeStyle.secondary` on a `Text` inside a view with a color foreground style (only the first level of a color is drawn) | S |
 | After the first reply | `UNUserNotificationCenter.requestAuthorization` with options other than alert and sound | S |
-| Background | `UNUserNotificationCenter.add(_:)`, `removePendingNotificationRequests`, `removeDeliveredNotifications` | S |
 | Settings | `ModelContext.delete(model:where:includeSubclasses:)` | R |
+| Background | `UNUserNotificationCenter.add(_:)`, `removePendingNotificationRequests`, `removeDeliveredNotifications` | S |
+| Notification fires while the app is open | `UNNotificationPresentationOptions.init(rawValue:)`, reached by the empty literal the delegate passes to its completion handler | S |
+| Notification tapped | `UNNotificationResponse.notification`, `UNNotification.request`, `UNNotificationRequest.content`, `UNNotificationContent.userInfo` | S |
 
 The rest of the SwiftData use runs (R): a container on disk and in memory for the app's 6 model
 types, fetches with sort descriptors and predicates, insert, save and delete of an object.
@@ -210,7 +214,7 @@ stays for later items. The order is build, then launch, then the screens, then t
 | 7 | `SwiftUI/ObservableEnvironment` | `@Bindable`, `environment(_:)` and `@Environment(Type.self)` work with observable objects. | no |
 | 8 | `SwiftUI/EnvironmentActions` | `scenePhase`, `dismiss`, `openURL`, reduce motion and `preferredColorScheme` work. | no |
 | 9 | `SwiftUI/Color` | The component initializers, `mix` and `opacity` as a `Color` and as a style work. | yes |
-| 10 | `SwiftUI/Tint` | The drawings that trap under a tint draw with it. | no |
+| 10 | `SwiftUI/Tint` | The drawings that trap under a tint draw with it, and `secondary` over a color foreground style draws. | no |
 | 11 | `SwiftUI/AssetImages` | `Image` by asset name, `scaledToFit`, `scaledToFill` and template images work. | no |
 | 12 | `SwiftUI/ShapeKinds` | `Circle`, `Capsule`, `UnevenRoundedRectangle`, ellipse paths, stroke widths, `strokeBorder`, `LinearGradient`, `AnyShapeStyle` and `clipShape` work. | no |
 | 13 | `SwiftUI/ViewEffects` | The visual modifiers of the start screen and the reader work, overlays and backgrounds in all their forms. | no |
@@ -240,7 +244,7 @@ stays for later items. The order is build, then launch, then the screens, then t
 | 37 | `SwiftData/BatchDelete` | `delete(model:)` removes the objects as the oracle records. | no |
 | 38 | `CryptoKit/SHA256` | `SHA256` gives the digests, by Apple's `swift-crypto`. | no |
 | 39 | `DeviceCheck/AppAttest` | `DCAppAttestService` answers as on the simulator. | no |
-| 40 | `UserNotifications/LocalNotifications` | Content with its sound, calendar triggers, add and remove, permission with badge and an answer in a session, delivery by the virtual clock. | no |
+| 40 | `UserNotifications/LocalNotifications` | Content with its sound, calendar triggers, the request initializer, add and remove, permission with badge and an answer in a session, delivery by the virtual clock, and the tap and foreground presentation callbacks: the response, its notification, request, content with `userInfo`, and the presentation options. | no |
 | 41 | `harness/xcodegen-recording` | The oracle records an app described by XcodeGen, with launch arguments and rotation. | no |
 | 42 | `app/Fizzlemo/Scenario` | The trees of a scenario through every screen match the oracle's, with stand-in answers. | no |
 | 43 | `harness/network-audio-libraries` | `libcurl` and `miniaudio` are in the target's build. | yes |
