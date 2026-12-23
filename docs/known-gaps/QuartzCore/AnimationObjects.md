@@ -15,3 +15,5 @@
 - Archiving an animation or a value function (`init(coder:)`, `encode(with:)`).
 - `CASpringAnimation.settlingDuration` and `init(perceptualDuration:bounce:)` trap for the inputs the memo
   names so under "Not probed".
+- Review finding open, not verified against the oracle: `Sources/QuartzCore/CAAnimation.swift`:115: `value(forKey:)` for `type`, `calculationMode` or `endProgress` on a new animation whose class has no such property (for example `type` on `CABasicAnimation`): Nashi answers nil although `defaultValue(forKey:)` answers a value.
+- Review finding open, not verified against the oracle: `Sources/QuartzCore/CASpringSettling.swift`:10: `CASpringAnimation.settlingDuration` and `init(perceptualDuration:bounce:)` for a heavily overdamped spring with `allowsOverdamping` true that rests later than 10 000 s (for example perceptualDuration 0.5, bounce -0.9999): Nashi traps.
