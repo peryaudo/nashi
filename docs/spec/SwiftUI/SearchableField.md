@@ -283,18 +283,20 @@ runner, [recorded-trees.json](../../../Tests/ClientArrivesApp/recorded-trees.jso
 
 | Step | Milliseconds since the app's initializer |
 |---|---|
-| `accessibilityEnabled` first read false, the progress view appeared | 538.3, 538.4 |
-| no search field | 639.5 |
-| `accessibilityEnabled` changed to true | 1686.7 |
-| the load ended | 3645.1 |
-| `accessibilityEnabled` read true again, the list appeared | 3706.4, 3706.5 |
-| image first read in the field, 20.666667 x 19.333333 | 3882.8 |
+| `accessibilityEnabled` first read false, the progress view appeared | 564.0, 564.2 |
+| no search field | 686.3 |
+| `accessibilityEnabled` changed to true | 1739.5 |
+| the load ended | 3730.2 |
+| `accessibilityEnabled` read true again, the list appeared | 3788.4, 3788.5 |
+| image first read in the field, 20.666667 x 19.333333 | 3937.8 |
 
 The value changed while the progress view ran and the task was asleep, about 2 seconds before the load ended. **The field that is presented after
-the client arrived keeps the larger image**: the log has no later size, and the recorded tree of the step has 20.666667 by 19.333333.
+the client arrived keeps the larger image**: the log has no later size, and the recorded tree of the step has 20.666667 by 19.333333. The same recording has
+`waitHeldAtFirstReading` false: the list was not there at the runner's first reading. Replayed on the target (a scratch copy with a
+package manifest added), the step's tree matches; the log differs in its times and has no second reading of false.
 
 So in the two recordings under the runner, how long an app loads decides what its searchable screen ends as: the client arrived after the field
-of the launch-order app, whose list came about 0.2 seconds after its first screen, and before the field of this app. The value changed 1148 ms
+of the launch-order app, whose list came about 0.2 seconds after its first screen, and before the field of this app. The value changed 1176 ms
 after it was first read here and 1240 ms in the launch-order scenario; no step of either app precedes the change. The two recordings do not
 determine what sets that time.
 
