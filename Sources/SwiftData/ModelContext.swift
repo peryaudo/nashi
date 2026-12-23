@@ -367,7 +367,40 @@ public class ModelContext: Equatable {
                 }
             }
         }
+        reconcileConcurrentToOnes(in: &projected, changes: &changes)
         return changes
+    }
+
+    // A changed to-one reference decides which of its inverse collections list
+    // the model, including one another context added it to since it was read.
+    private func reconcileConcurrentToOnes(
+        in projected: inout [UUID: MemoryRecord], changes: inout MembershipChanges
+    ) {
+        for model in modelsToUpdate {
+            let token = model.persistentModelID.token
+            guard let saved = container.record(for: model.persistentModelID),
+                  let current = projected[token] else { continue }
+            for key in model.memory.changedKeys {
+                guard (Swift.type(of: key).valueType as? any ModelReference.Type)?.multiple != true,
+                      let targetType = destination(Swift.type(of: key).valueType),
+                      let inverse = inverseProperty(for: key, owner: saved.type, target: targetType),
+                      (Swift.type(of: inverse.keypath).valueType as? any ModelReference.Type)?.multiple == true
+                else { continue }
+                let pending = current.relationshipTokens[key] ?? []
+                for previous in saved.relationshipTokens[key] ?? [] where !pending.contains(previous) {
+                    guard let links = projected[previous]?.relationshipTokens[inverse.keypath],
+                          links.contains(token) else { continue }
+                    changes.replace(previous, inverse.keypath, links.filter { $0 != token }, in: &projected)
+                }
+                for partner in pending {
+                    guard let record = projected[partner] else { continue }
+                    let links = record.relationshipTokens[inverse.keypath] ?? []
+                    if !links.contains(token) {
+                        changes.replace(partner, inverse.keypath, links + [token], in: &projected)
+                    }
+                }
+            }
+        }
     }
 
     private func validateRequiredRelationships(_ deleted: [any PersistentModel], repairs: [InverseRepair]) throws -> MembershipChanges {

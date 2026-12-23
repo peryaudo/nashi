@@ -51,12 +51,10 @@ Implemented and probed in this area: what the sections "Documented behavior" and
 Every other member of a type the area owns is declared and traps; the list is in
 [the gaps file](../../known-gaps/SwiftData/Store.md).
 
-The area requires its behavior for one writer at a time: each context saves or rolls back before
-another one edits, another context sees what was saved, and the inverse of a relationship is kept
-within a context. How competing edits of two contexts are reconciled is recorded below as far as it
-was observed; matching it is not required here, and
-[the gaps file](../../known-gaps/SwiftData/Store.md#saves-of-two-contexts-with-competing-edits)
-lists the probes concerned. `SwiftData/StoreConcurrentContexts` takes it up.
+Each context saves or rolls back on its own, another context sees what was saved, and the inverse
+of a relationship is kept within a context. How a save reconciles with what another context saved
+since the saving context read it is stated under
+[Reconciliation of competing saves](#reconciliation-of-competing-saves), as far as it was observed.
 
 The area owns, and `api-docs` has whole: `Schema`, `Schema.Version`, `Schema.Attribute` and its `Option`,
 `Schema.Relationship` and its `Option`, `Schema.Entity`, `Schema.PropertyMetadata`, `SchemaProperty`,
@@ -299,6 +297,12 @@ only type-check them, within closures that are never called.
   context saved, with the deletion alone, and with an optional inverse: which
   name is stored.
 - The variants listed under "Unspecified" beyond the observations below remain unprobed.
+- Competing saves of a one-to-one or many-to-many relationship: two contexts point one model at
+  different partners, or edit the same to-many membership from both ends; record the second save's
+  outcome and both sides of every partner in a third context.
+- A to-one reference assigned again, after another context moved the model and saved, to the parent
+  the context already holds: record the second save's outcome, the model's stored parent and both
+  parents' memberships.
 - Whether two in-memory containers alive at once can disturb each other in a probe process; U5's pair of
   containers with equal configurations settles it and should be recorded first.
 - Constraint counts of relationships (`minimumModelCount`, `maximumModelCount`): a to-many with a minimum of 1
@@ -882,6 +886,25 @@ with that restoration before modifying stored values.
 reassignment via the optional relationship. The oracle quarantined the
 probe because three runs disagreed, so its results do not establish behavior.
 
+## Reconciliation of competing saves
+
+What the probes of the three following sections record, taken together. No save refreshes the
+other context's held view.
+
+1. A model the saving context marks changed stores the attributes that context holds, stale or not.
+2. A to-many membership it changed is stored as it holds it. A member another context added is
+   unlinked (its parent becomes nil); one another context moved or removed comes back; a deleted
+   record does not come back.
+3. Where a member's reference back is required, rule 2 cannot unlink it: the save throws
+   NSCocoaErrorDomain 1570.
+4. A to-one reference it changed, whose inverse is to-many, decides: the model is listed by that
+   parent alone, or by none, also when the other context moved it to a parent the saving context
+   never changed.
+5. Removing a required reference is rejected with `SwiftDataError.modelValidationFailure` before
+   any of the stored state is compared.
+6. A parent whose membership only gains a child through the child's required initializer is not
+   marked changed: the addition joins the stored membership.
+
 ## Cross-context membership changes
 
 The following U13 probes observe concurrent membership saves. These results
@@ -1078,6 +1101,9 @@ third context. The goldens record the following.
 For these inputs the to-one value of the later save therefore decides, and
 every stored inverse follows it, including that of a parent the saving
 context did not touch.
+
+The implementation applies this to every changed to-one reference with a to-many inverse, also to
+one assigned the value the context already held. A to-one inverse keeps no such rule.
 
 ## Unique collisions with required and unpaired references
 

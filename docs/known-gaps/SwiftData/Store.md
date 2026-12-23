@@ -66,49 +66,17 @@ constraints remain outside the implemented runtime behavior.
 
 ## Saves of two contexts with competing edits
 
-The area is required to match for one writer at a time. Two contexts that changed the same models or
-the same relationship before either saved are outside it. The probes below hold what the oracle
-records of such saves; they stay unchanged with their goldens, may fail on the target and get no
-further probes here. `SwiftData/StoreConcurrentContexts` takes up the rule of reconciliation. The
-memo gives the answers in more detail under its headings on cross-context changes.
+The observed cases are matched; the rule is in the memo under
+[Reconciliation of competing saves](../../spec/SwiftData/Store.md#reconciliation-of-competing-saves).
 
-| Probe (`context_` + name) | What the oracle records |
-|---|---|
-| `disjoint_changes` | the later save succeeds and stores its whole attribute snapshot; the other context's change to another property is lost |
-| `attribute_relationship_changes`, `relationship_attribute_changes` | the later save succeeds; both children are related in either order; the stored name is the one the later context held, stale or not |
-| `update_deleted` | the later save succeeds; the deleted record does not come back |
-| `concurrent_append_optional`, `concurrent_to_one_optional` | the later save succeeds and its membership is stored; the other context's child stays, with a nil parent |
-| `concurrent_append_required` | the later save throws NSCocoaErrorDomain 1570; the first save stands |
-| `concurrent_to_one_required` | the later save succeeds; both children are stored with their parent |
-| `stale_append_after_move`, `stale_to_one_after_move` | the later save succeeds; the moved child is back with its original parent |
-| `stale_append_after_removal` | the later save succeeds; the removed membership is back |
-| `stale_append_after_deletion` | the later save succeeds; the deleted child does not come back |
-| `required_remove_after_append`, `required_remove_before_append`, `required_remove_after_remote_move`, `required_remove_after_remote_delete` | the save of the removal throws `SwiftDataError.modelValidationFailure`; the other context's save stands |
-| `concurrent_move_optional`, `concurrent_move_required` | the later save succeeds; the child is stored under its parent of the later save only |
-| `concurrent_move_then_clear` | the later save succeeds; the child is stored without a parent, and no parent lists it |
-
-`make conform FILTER=SwiftData/Store` judged the target: 221/224 public probes
-passed and three failed. All the judged one-writer probes
-and all competing-edit probes in the table except the following three passed.
-The judge reported these differences in the fresh reader's `storedMembership`:
-
-| Probe | Target answer at the reported mismatch | Oracle answer |
-|---|---|---|
-| `context_concurrent_move_optional` | the parent with code 2 lists one child | zero children |
-| `context_concurrent_move_required` | the parent with code 2 lists one child | zero children |
-| `context_concurrent_move_then_clear` | the parent with code 2 lists one child | zero children |
-
-All three differences occur at `storedMembership[1]`. The judge reported the
-first difference in each probe; subsequent values have not been verified.
-
-Not observed: competing edits of one-to-one, many-to-many or unpaired relationships, a deletion
-against other changes than those above, competing values of a unique attribute, and more than two
-contexts.
+Not observed, and not claimed to match: competing edits of one-to-one, many-to-many or unpaired
+relationships, a to-one reference assigned again the parent already held, a deletion against other
+changes than those probed, competing values of a unique attribute, and more than two contexts. A
+one-to-one save leaves the partner another context linked still referring to the moved model.
 
 ## Open, without a probe
 
-The set of probes of this area is closed. These points are open for
-`SwiftData/StoreConcurrentContexts`; the memo gives their inputs under "Not probed".
+The memo gives the inputs under "Not probed".
 
 - After `context_sequential_required_child_parent_fetch` the held parent's array no longer shows the
   pending child. The target restores pending required inverse additions for save validation and storage,
