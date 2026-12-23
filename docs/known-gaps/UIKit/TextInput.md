@@ -28,10 +28,11 @@ What the area leaves out. The memo is `docs/spec/UIKit/TextInput.md`.
 
 ## The text field's drawing
 
-- `textfield_default_appearance` and `textfield_font_after_nil` fail: they record the system font's `fontName`
-  (`.SFUI-Regular`, `.SFUI-Semibold`), which the target does not match (`NashiSystemFont-`, memo UIFontTextStyles T7).
+- The rewritten `textfield_default_appearance` and `textfield_font_after_nil` and the new `textfield_border_edges` have no
+  current golden: what they ask is open, not verified against the oracle.
 - `textRect(forBounds:)` and `placeholderRect(forBounds:)` trap for a `bezel` field with a height above 0 and below 5,
-  and `UITextField.BorderStyle`'s `rawValue` and `init(rawValue:)` trap for every case but `none`; neither is recorded.
+  and `UITextField.BorderStyle`'s `rawValue` and `init(rawValue:)` trap for every case but `none`;
+  `textfield_border_edges` asks for both.
 - `textColor = nil` is documented to raise and traps here; it is not probed.
 - `editingRect(forBounds:)`, `drawText(in:)`, `drawPlaceholder(in:)` and `borderRect(forBounds:)` are not declared; the
   text stays in `textRect(forBounds:)` while the field is edited.

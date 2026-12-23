@@ -77,10 +77,14 @@ The members the field draws with, and where the documentation puts its picture (
 What the oracle recorded (public probes of this area; screen scale 3):
 
 - `textfield_default_appearance`: a fresh field's `textColor` resolves to black in the light style and white in the dark
-  one (the target gives `UIColor.label`), against the documented black. The font is `.SFUI-Regular` at 17 points, the
+  one (the target gives `UIColor.label`), against the documented black. The font is the system's at 17 points, the
   alignment `natural` (raw value 4), against the documented left, the border style `none` (raw value 0) and
   `isSecureTextEntry` false.
 - `textfield_font_after_nil`: after `nil`, `font` is the 17 point system font again, on a fresh field and after a bold one.
+  Both probes now record the size and `==` against `preferredFont(forTextStyle: .body)` or the assigned font, since the
+  target does not match a system font's name (UIFontTextStyles T7); the answers to the `==` records are not recorded yet.
+- `textfield_border_edges` asks for the raw values and `init(rawValue:)` from -1 to 4, both rectangles of a `bezel` field
+  100 wide and 1, 3, 4 and 5 high, and `placeholderRect` of a subclass whose `textRect` is the right half; not answered yet.
 - `textfield_border_rects`, `textfield_large_font_rects`, `textfield_content_rects`, `textfield_editing_rects`: the two
   rectangles. `textRect` is the bounds less these insets; neither font, alignment, text, secure entry nor focus changes it.
 

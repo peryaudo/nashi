@@ -39,7 +39,7 @@ func probe_UIKit_TextInput_cedar_meadow_inventory(_ r: Recorder) {
     r.record("textColorLight", rgba(textColor, .light))
     r.record("textColorDark", rgba(textColor, .dark))
     let font: UIFont? = field.font
-    r.record("fontName", font?.fontName ?? "nil")
+    r.record("fontIsBody", font == UIFont.preferredFont(forTextStyle: .body))
     r.record("fontSize", Double(font?.pointSize ?? -1))
     let alignment: NSTextAlignment = field.textAlignment
     r.record("alignment", alignment.rawValue)
