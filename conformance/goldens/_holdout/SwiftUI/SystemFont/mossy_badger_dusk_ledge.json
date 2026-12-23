@@ -1,0 +1,58 @@
+{
+  "probe": "SwiftUI/SystemFont/mossy_badger_dusk_ledge",
+  "records": [
+    {
+      "key": "over59",
+      "kind": "sample",
+      "value": [0.933333, 0.933333, 0.952941, 1.0]
+    },
+    {
+      "key": "over54",
+      "kind": "sample",
+      "value": [0.937255, 0.937255, 0.956863, 1.0]
+    },
+    {
+      "key": "over50",
+      "kind": "sample",
+      "value": [0.941176, 0.941176, 0.960784, 1.0]
+    },
+    {
+      "key": "under109",
+      "kind": "sample",
+      "value": [0.909804, 0.909804, 0.929412, 1.0]
+    },
+    {
+      "key": "under115",
+      "kind": "sample",
+      "value": [0.921569, 0.921569, 0.937255, 1.0]
+    },
+    {
+      "key": "under122",
+      "kind": "sample",
+      "value": [0.929412, 0.929412, 0.94902, 1.0]
+    },
+    {
+      "key": "under131",
+      "kind": "sample",
+      "value": [0.941176, 0.941176, 0.960784, 1.0]
+    },
+    {
+      "key": "leading336",
+      "kind": "sample",
+      "value": [0.929412, 0.929412, 0.94902, 1.0]
+    },
+    {
+      "key": "leading328",
+      "kind": "sample",
+      "value": [0.937255, 0.937255, 0.956863, 1.0]
+    },
+    {
+      "key": "leading318",
+      "kind": "sample",
+      "value": [0.945098, 0.945098, 0.964706, 1.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "24607b90f7bc86ec9f6ad0c32467552253adbad263959ba59760737f679ee301"
+}
