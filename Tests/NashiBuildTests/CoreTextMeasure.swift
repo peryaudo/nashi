@@ -193,6 +193,44 @@ func testUnregisterTwice() {
     precondition(failure.code == CTFontManagerError.notRegistered.rawValue && failure.code == 201)
     precondition(failure.userInfo[kCTFontManagerErrorFontURLsKey as String] as? [URL] == [url])
 }
+// Draws a line at (0, 40) on white and answers the RGB of every pixel that is not white, with its column.
+func inkOfLine(_ text: NSAttributedString) -> [(x: Int, r: UInt8, g: UInt8, b: UInt8)] {
+    let context = CGContext(data: nil, width: 256, height: 256, bitsPerComponent: 8, bytesPerRow: 0,
+        space: CGColorSpaceCreateDeviceRGB(), bitmapInfo: CGImageAlphaInfo.premultipliedLast.rawValue)!
+    context.setFillColor(red: 1, green: 1, blue: 1, alpha: 1)
+    context.fill(CGRect(x: 0, y: 0, width: 256, height: 256))
+    context.textPosition = CGPoint(x: 0, y: 40)
+    CTLineDraw(CTLineCreateWithAttributedString(text), context)
+    let bytes = context.data!.assumingMemoryBound(to: UInt8.self)
+    var ink: [(x: Int, r: UInt8, g: UInt8, b: UInt8)] = []
+    for row in 0..<256 {
+        for x in 0..<256 {
+            let at = row * context.bytesPerRow + x * 4
+            if bytes[at] != 255 || bytes[at + 1] != 255 || bytes[at + 2] != 255 {
+                ink.append((x, bytes[at], bytes[at + 1], bytes[at + 2]))
+            }
+        }
+    }
+    return ink
+}
+// Color ranges follow characters that take more UTF-8 bytes than UTF-16 units, and a fallback
+// face draws what the system font's own lacks.
+func testDrawingColors() {
+    let url = URL(fileURLWithPath: CommandLine.arguments[2])
+    _ = CTFontManagerRegisterFontsForURL(url, .process, nil)
+    let font = CTFontCreateWithName("BIZUDGothic-Regular", 128, nil)
+    precondition(CTFontCopyPostScriptName(font) == "BIZUDGothic-Regular")
+    let system = CTFontCreateWithName("MissingFont", 128, nil)
+    for (string, font) in [("\u{3042}\u{3044}", font), ("\u{3042}\u{3044}", system)] {
+        let text = NSMutableAttributedString(string: string, attributes: [NSAttributedString.Key(kCTFontAttributeName): font])
+        text.addAttribute(NSAttributedString.Key(kCTForegroundColorAttributeName as String),
+            value: CGColor(red: 1, green: 0, blue: 0, alpha: 1), range: NSRange(location: 0, length: 1))
+        let ink = inkOfLine(text)
+        let first = ink.filter { $0.x < 128 }, second = ink.filter { $0.x >= 128 }
+        precondition(!first.isEmpty && first.allSatisfy { $0.r > $0.g && $0.r > $0.b }, "first glyph is not red")
+        precondition(!second.isEmpty && second.allSatisfy { $0.r == $0.g && $0.g == $0.b }, "second glyph is not black")
+    }
+}
 func testUnsupported(_ mode: String) {
     let url = URL(fileURLWithPath: CommandLine.arguments[1])
     precondition(CTFontManagerRegisterFontsForURL(url, .process, nil))
@@ -200,6 +238,17 @@ func testUnsupported(_ mode: String) {
     let key = NSAttributedString.Key(kCTFontAttributeName)
     let attributed = NSMutableAttributedString(string: "AB", attributes: [key: font])
     switch mode {
+    case "matrixOffset", "matrixIndex", "matrixCarets", "matrixBounds", "matrixLanguageExtents":
+        var stretch = CGAffineTransform(a: 2, b: 0, c: 0, d: 1.5, tx: 0, ty: 0)
+        let stretched = CTFontCreateWithName("LiberationSans", 16, &stretch)
+        let line = CTLineCreateWithAttributedString(NSAttributedString(string: "AB", attributes: [key: stretched]))
+        switch mode {
+        case "matrixOffset": _ = CTLineGetOffsetForStringIndex(line, 1, nil)
+        case "matrixIndex": _ = CTLineGetStringIndexForPosition(line, .zero)
+        case "matrixCarets": CTLineEnumerateCaretOffsets(line) { _, _, _, _ in }
+        case "matrixBounds": _ = CTLineGetBoundsWithOptions(line, .useGlyphPathBounds)
+        default: _ = CTLineGetBoundsWithOptions(line, .includeLanguageExtents)
+        }
     case "hangingUnrecorded", "rightToLeft":
         let text = mode == "hangingUnrecorded" ? "A\u{2212}" : "\u{5D0}\u{5D1}"
         let line = CTLineCreateWithAttributedString(NSAttributedString(string: text, attributes: [key: font]))
@@ -259,4 +308,5 @@ if CommandLine.arguments.count == 4 {
     testMeasurement()
     testPositionExtremes()
     testHangingMarks()
+    testDrawingColors()
 }

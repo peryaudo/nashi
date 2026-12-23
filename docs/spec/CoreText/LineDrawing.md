@@ -192,6 +192,10 @@ Each names what the implementation does and the inputs that would settle it.
   implemented (lay out "I\nI" with (0.8, 0.6, -0.6, 0.8), and ask the size with (2, 1.5)).
 - The sign of the vertical metrics where -b equals a or d, or lies between them, is not observed: they are not
   implemented there (the metrics of fonts (0.7, -0.7, 0.7, 0.7) and (1, -1.5, 0, 2)).
+- The caret offsets, string indexes and option bounds of a line of a font with a matrix are not observed: those
+  members are not implemented for one (`docs/spec/CoreText/LinePositions.md` members on fonts (2, 0, 0, 1.5)).
+- A character the system font's face lacks is drawn by the face that measures it; which color and place the
+  simulator gives such a glyph is not observed (a line of Latin and kana in the system font).
 - A CTM without an inverse rounds nothing. The text of UIKit and SwiftUI does not go through the rounding of U42.
 - A negative glyph or character count, a non-finite position, matrix or font size, a drawing mode beyond 7, and
   an attribute value of another type are not implemented.

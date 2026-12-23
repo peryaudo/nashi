@@ -24,3 +24,5 @@
   happens at equality, is not established. The target traps on these metrics. Settling it takes new records and
   an oracle run.
 - Review finding open, not verified against the oracle: `Sources/CoreText/LineDrawing.swift`:69: CTLineDraw of a line whose first range has a foreground color attribute and whose second range has kCTForegroundColorFromContextAttributeName true, with a context fill color differing from both: the color of the second range.
+- 2026-12-23 (impl): `CTLineGetOffsetForStringIndex`, `CTLineGetStringIndexForPosition`,
+  `CTLineEnumerateCaretOffsets` and `CTLineGetBoundsWithOptions` are unimplemented for a font with a matrix.

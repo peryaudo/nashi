@@ -25,9 +25,13 @@ internal struct TextPaint: Equatable {
 
 private extension CTFont {
     /// A glyph's contours at the font's size and under its matrix, moved by `transform` after both.
-    func outline(_ glyph: UInt32, applying transform: CGAffineTransform) -> [(UInt8, [CGPoint])] {
-        let whole = CGAffineTransform(scaleX: scale, y: scale).concatenating(matrix).concatenating(transform)
-        return face.outline(glyph).map { kind, points in (kind, points.map { $0.applying(whole) }) }
+    /// `served` is the face whose glyph it is, when that is not the font's own.
+    func outline(_ glyph: UInt32, of served: FontFace? = nil,
+                 applying transform: CGAffineTransform) -> [(UInt8, [CGPoint])] {
+        let drawn = served ?? face
+        let units = size / CGFloat(drawn.units)
+        let whole = CGAffineTransform(scaleX: units, y: units).concatenating(matrix).concatenating(transform)
+        return drawn.outline(glyph).map { kind, points in (kind, points.map { $0.applying(whole) }) }
     }
 }
 
@@ -41,28 +45,49 @@ public func CTLineDraw(_ line: CTLine, _ context: CGContext) {
     guard let font = line.font, !line.text.isEmpty else { return }
     let matrix = context.textMatrix
     guard matrix.isFinite else { nashiUnimplemented(member) }
-    // The paint of every UTF-8 byte of the text without its line separators.
+    // The paint of every UTF-16 unit of the text without its line separators, as glyph clusters
+    // count them. A character that shaping removes takes the paint of the one behind it, whose
+    // cluster starts at it.
     var visible = ""
     var paints: [TextPaint] = []
     var unit = 0
+    var removed = 0
     for character in line.text {
+        let length = character.utf16.count
         if !character.isLineSeparator {
             visible.append(character)
-            paints += repeatElement(line.paints[unit], count: character.utf8.count)
+            if character.isRemovedByShaping {
+                removed += length
+            } else {
+                for place in paints.indices.suffix(removed) { paints[place] = line.paints[unit] }
+                removed = 0
+            }
+            paints += line.paints[unit..<unit + length]
         }
-        unit += character.utf16.count
+        unit += length
     }
+    guard let faces = font.runs(visible) else { nashiUnimplemented(member) }
+    // What follows is context for the last face's run only, as `measure` has it.
+    let next = font.runs(line.following)?.first
     var runs: [(paint: TextPaint, glyphs: [(origin: CGPoint, commands: [(UInt8, [CGPoint])])])] = []
-    for glyph in font.face.shape(visible, following: line.following, member: member) {
-        let paint = paints[glyph.cluster]
-        if runs.last?.paint != paint { runs.append((paint, [])) }
-        // A font matrix moves a shaper offset by its b and twice its c (U41).
-        let x = glyph.origin.x * font.horizontalScale + 2 * font.matrix.c * glyph.offset.y * font.scale
-        let y = glyph.origin.y * font.verticalScale + font.matrix.b * glyph.offset.y * font.scale
-        let origin = CGPoint(x: matrix.tx + x, y: matrix.ty + y)
-        // The text matrix shapes the glyph; the advances do not pass through it (U15).
-        let move = matrix.withoutTranslation.concatenating(CGAffineTransform(translationX: origin.x, y: origin.y))
-        runs[runs.count - 1].glyphs.append((origin, font.outline(glyph.glyph, applying: move)))
+    var pen: CGFloat = 0
+    var start = 0
+    for (number, served) in faces.enumerated() {
+        let joins = number == faces.count - 1 && next?.face.postScript == served.face.postScript
+        let units = font.size / CGFloat(served.face.units)
+        for glyph in served.face.shape(served.text, following: joins ? next?.text ?? "" : "", member: member) {
+            let paint = paints[start + glyph.cluster]
+            if runs.last?.paint != paint { runs.append((paint, [])) }
+            // A font matrix moves a shaper offset by its b and twice its c (U41).
+            let x = (pen + glyph.offset.x * units) * font.matrix.a + 2 * font.matrix.c * glyph.offset.y * units
+            let y = (font.matrix.b + font.matrix.d) * glyph.offset.y * units
+            let origin = CGPoint(x: matrix.tx + x, y: matrix.ty + y)
+            // The text matrix shapes the glyph; the advances do not pass through it (U15).
+            let move = matrix.withoutTranslation.concatenating(CGAffineTransform(translationX: origin.x, y: origin.y))
+            runs[runs.count - 1].glyphs.append((origin, font.outline(glyph.glyph, of: served.face, applying: move)))
+            pen += glyph.advance * units
+        }
+        start += served.text.utf16.count
     }
     if !runs.isEmpty {
         nashiDrawGlyphRuns(context, runs.map { run in

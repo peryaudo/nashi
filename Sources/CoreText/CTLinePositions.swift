@@ -44,6 +44,8 @@ private extension CTLine {
     /// one, with clusters counted in the whole text of the line.
     func glyphs(member: String) -> [ShapedGlyph] {
         guard let font else { return [] }
+        // No answer says where a font matrix puts carets or ink.
+        guard font.hasIdentityMatrix else { nashiUnimplemented(member) }
         guard !text.unicodeScalars.contains(where: isRightToLeft) else { nashiUnimplemented(member) }
         var visible = ""
         var indexes: [Int] = []
@@ -255,6 +257,8 @@ public func CTLineEnumerateCaretOffsets(
 public func CTLineGetBoundsWithOptions(_ line: CTLine, _ options: CTLineBoundsOptions) -> CGRect {
     let member = "CTLineGetBoundsWithOptions(_:_:)"
     guard let font = line.font else { return .zero }
+    // Nor what it makes of any of the options' bounds.
+    guard font.hasIdentityMatrix else { nashiUnimplemented(member) }
     let hanging = options.contains(.useHangingPunctuation)
         ? line.hangingMarks(member: "CTLineGetBoundsWithOptions.useHangingPunctuation")
         : (leading: 0, trailing: line.range.length)

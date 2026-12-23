@@ -189,7 +189,8 @@ class BuildTests(unittest.TestCase):
                        REPOSITORY / "conformance/fonts/BIZUDGothic-Regular.ttf"]
             environment = dict(os.environ,
                                NASHI_SYSTEM_FONT_REGULAR=str(REPOSITORY / "conformance/fonts/LiberationSans-Regular.ttf"),
-                               NASHI_SYSTEM_FONT_BOLD=str(REPOSITORY / "conformance/fonts/LiberationSans-Bold.ttf"))
+                               NASHI_SYSTEM_FONT_BOLD=str(REPOSITORY / "conformance/fonts/LiberationSans-Bold.ttf"),
+                               NASHI_SYSTEM_FONT_JAPANESE_REGULAR=str(REPOSITORY / "conformance/fonts/BIZUDGothic-Regular.ttf"))
             result = subprocess.run(command, env=environment, capture_output=True, text=True, timeout=HANG_LIMIT)
             self.assertEqual(result.returncode, 0, result.stderr)
             self.assertEqual(result.stdout, "")
@@ -227,7 +228,12 @@ class BuildTests(unittest.TestCase):
                                  ("narrowSpace", "CTLineCreateWithAttributedString(_:)"),
                                  ("ellipse", "CTFramesetterCreateFrame(_:_:_:_:)"),
                                  ("hangingUnrecorded", "CTLineGetBoundsWithOptions.useHangingPunctuation"),
-                                 ("rightToLeft", "CTLineGetOffsetForStringIndex(_:_:_:)")):
+                                 ("rightToLeft", "CTLineGetOffsetForStringIndex(_:_:_:)"),
+                                 ("matrixOffset", "CTLineGetOffsetForStringIndex(_:_:_:)"),
+                                 ("matrixIndex", "CTLineGetStringIndexForPosition(_:_:)"),
+                                 ("matrixCarets", "CTLineEnumerateCaretOffsets(_:_:)"),
+                                 ("matrixBounds", "CTLineGetBoundsWithOptions(_:_:)"),
+                                 ("matrixLanguageExtents", "CTLineGetBoundsWithOptions(_:_:)")):
                 with self.subTest(mode=mode):
                     rejected = subprocess.run([*command, mode], cwd=scratch, env=environment,
                                               capture_output=True, text=True, timeout=HANG_LIMIT)
