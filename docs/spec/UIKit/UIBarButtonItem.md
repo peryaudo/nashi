@@ -132,3 +132,12 @@ Navigation item
 
 No golden of this area exists. The compile probes of `UIBarButtonItem` and `UIBarButtonItem.init()` under `UIKit/UINavigationController`
 establish compilation only. No public call taps a bar button item in the oracle's host app, so B5, B8 and B12 are not observed there.
+
+## Ended the process
+
+On a plain `UIBarItem()` (the object is made; its class is `UIBarItem` itself), the oracle host ended with an
+unrecognized-selector `NSInvalidArgumentException` at the `title` getter (`base_item_defaults`) and at the `image` setter
+(`image_slots_and_insets_readback`). Precondition: the receiver is the abstract base class rather than a concrete subclass
+of the system, which answers these accessors [BI]. The other accessors were not called on it. `base_item_defaults` now stops
+one step short, asking `responds(to:)` for each accessor without calling it; `image_slots_and_insets_readback` uses a
+`UIBarButtonItem` typed as `UIBarItem`, the nearest input. Item 1 under "Unspecified" is read from these.

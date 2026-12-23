@@ -5,7 +5,7 @@ import ProbeKit
 
 @MainActor
 func probe_UIKit_UIBarButtonItem_image_slots_and_insets_readback(_ r: Recorder) {
-    let item = UIBarItem()
+    let item: UIBarItem = UIBarButtonItem()
     let pictures = [UIImage(), UIImage(), UIImage()]
     item.image = pictures[0]
     item.landscapeImagePhone = pictures[1]
