@@ -8,8 +8,10 @@ struct Flags: OptionSet {
     static let jpeg = Flags(rawValue: 1)
     /// Pixels of any other origin: a drawing, a list of bytes, a picture that was never a JPEG.
     static let other = Flags(rawValue: 2)
-    /// Numbers that are no pixels: sizes, strides, kinds, literals.
+    /// Numbers that are no pixels: sizes, counts, strides, kinds, and whatever is not known.
     static let plain = Flags(rawValue: 4)
+    /// Numbers the source writes out, which may scale or offset a pixel.
+    static let constant = Flags(rawValue: 8)
     static let pixels: Flags = [.jpeg, .other]
 }
 
@@ -39,6 +41,8 @@ struct Value {
     var strings: [Pattern] = []
     var functions: [Function] = []
     var isContext = false
+    /// A pointer or buffer, which code not known may write through.
+    var isBuffer = false
     var isCollection = false
 
     static var plain: Value { Value(flags: .plain) }
@@ -70,6 +74,7 @@ struct Value {
             functions.append(function)
         }
         isContext = isContext || other.isContext
+        isBuffer = isBuffer || other.isBuffer
         isCollection = isCollection || other.isCollection
     }
 
@@ -108,12 +113,12 @@ struct Value {
     }
 
     /// The values of an expression's parts when they make one value of another kind (a number from
-    /// bytes, a picture from a picture): what is no pixel drops out beside pixels, unless a list is
-    /// put together.
+    /// bytes, a picture from a picture): a number the source writes out drops out beside pixels,
+    /// unless a list is put together. A size or a count stays, and makes the value no pixel.
     static func combined(_ values: [Value], keepingPlain: Bool = false) -> Value {
         var result = Value()
         for value in values { result.merge(value) }
-        if !keepingPlain, !result.pixels.isEmpty { result.flags.remove(.plain) }
+        if !keepingPlain, !result.pixels.isEmpty { result.flags.remove(.constant) }
         if !keepingPlain && result.flags.isEmpty && result.pixels.isEmpty && !values.isEmpty { result.flags = .plain }
         return result
     }

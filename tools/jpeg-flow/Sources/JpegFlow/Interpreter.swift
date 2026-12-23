@@ -33,6 +33,8 @@ final class Interpreter {
     private var current: [Cell] = []
     private var running: [SyntaxIdentifier] = []
     private var returns: [Value] = []
+    /// The parameters of the function run last, as it left them; nil when it was not run.
+    private var left: [Value]?
 
     func run(_ file: SourceFileSyntax) {
         let global = Scope(nil)
@@ -168,7 +170,7 @@ final class Interpreter {
         }
         if expression.is(IntegerLiteralExprSyntax.self) || expression.is(FloatLiteralExprSyntax.self)
             || expression.is(BooleanLiteralExprSyntax.self) {
-            return .plain
+            return Value(flags: .constant)
         }
         if expression.is(NilLiteralExprSyntax.self) { return Value() }
         if let string = expression.as(StringLiteralExprSyntax.self) { return literal(string, scope) }
@@ -282,14 +284,20 @@ final class Interpreter {
             assign(elements[..<index].first, value, scope)
             return Value()
         }
+        if let index = elements.firstIndex(where: { $0.is(UnresolvedTernaryExprSyntax.self) }),
+           let ternary = elements[index].as(UnresolvedTernaryExprSyntax.self) {
+            let condition = elements[..<index].filter { !$0.is(BinaryOperatorExprSyntax.self) }.map { evaluate($0, scope) }
+            var result = Value.combined([evaluate(ternary.thenExpression, scope),
+                                         operators(Array(elements[(index + 1)...]), scope)], keepingPlain: true)
+            // What pixels decide is a number about them, as a count of them is.
+            if condition.contains(where: { !$0.pixels.isEmpty }) { result.flags.insert(.plain) }
+            return result
+        }
         var operands: [Value] = []
         var names: [String] = []
         for element in elements {
             if let binary = element.as(BinaryOperatorExprSyntax.self) {
                 names.append(binary.operator.text)
-            } else if let ternary = element.as(UnresolvedTernaryExprSyntax.self) {
-                names.append("?:")
-                operands.append(evaluate(ternary.thenExpression, scope))
             } else if element.is(UnresolvedAsExprSyntax.self) || element.is(UnresolvedIsExprSyntax.self)
                         || element.is(TypeExprSyntax.self) {
                 continue
@@ -301,16 +309,13 @@ final class Interpreter {
             if operands.count > 1 { assign(elements.first, Value.combined(Array(operands), keepingPlain: operands[0].isCollection), scope) }
             return Value()
         }
-        if names.contains(where: { ["==", "!=", "<", ">", "<=", ">=", "===", "!==", "&&", "||"].contains($0) })
-            && !names.contains("?:") {
+        if names.contains(where: { ["==", "!=", "<", ">", "<=", ">=", "===", "!==", "&&", "||"].contains($0) }) {
             return .plain
         }
         if operands.count == 1 { return operands[0] }
-        if names.contains("??") || names.contains("?:") {
-            // The condition of `?:` is the first operand and gives the value nothing.
-            let chosen = names.contains("?:") ? Array(operands.dropFirst()) : operands
-            return Value.combined(chosen, keepingPlain: true)
-        }
+        if names.contains("??") { return Value.combined(operands, keepingPlain: true) }
+        // A pointer moved along is the same pointer, however far.
+        if names.allSatisfy({ $0 == "+" || $0 == "-" }), let pointer = operands.first(where: { $0.isBuffer }) { return pointer }
         var result = Value.combined(operands, keepingPlain: operands.contains { $0.isCollection })
         if names.allSatisfy({ $0 == "+" }) && operands.contains(where: { !$0.strings.isEmpty }) {
             result.strings = operands.reduce([[]]) { Self.join($0, $1.resolved.strings) }
@@ -323,7 +328,9 @@ final class Interpreter {
         guard var expression = target else { return }
         let property = expression.as(MemberAccessExprSyntax.self)?.declName.baseName.text
         while true {
-            if let inner = expression.as(SubscriptCallExprSyntax.self) {
+            if let inner = expression.as(InOutExprSyntax.self) {
+                expression = inner.expression
+            } else if let inner = expression.as(SubscriptCallExprSyntax.self) {
                 expression = inner.calledExpression
             } else if let inner = expression.as(MemberAccessExprSyntax.self), let base = inner.base {
                 expression = base
@@ -340,6 +347,8 @@ final class Interpreter {
             // Setting a property of a context changes how it draws, not what it holds.
             if held.isContext, let property, property != "pointee" { return }
             var added = value
+            // A variable set again without a pixel holds a number of the probe's own, as a counter does.
+            if added.pixels.isEmpty { added.flags.insert(.plain) }
             // Writing numbers into pixels held elsewhere makes them pixels of the probe's own.
             if let cell = held.cells.first {
                 if added.pixels.isEmpty && !held.pixels.isEmpty { added.flags = .other }
@@ -351,6 +360,34 @@ final class Interpreter {
             for element in tuple.elements { assign(element.expression, value, scope) }
         } else {
             _ = evaluate(expression, scope)
+        }
+    }
+
+    /// Code not followed may have written anything into `value` and the variable that holds it.
+    private func spoil(_ expression: ExprSyntax, _ value: Value, with written: [Value], _ scope: Scope) {
+        var added = Value.combined(written, keepingPlain: true)
+        added.flags.insert(.other)
+        added.functions = []
+        added.strings = []
+        for cell in value.cells { cell.value.flags.insert(.other) }
+        var root = expression
+        while true {
+            if let inner = root.as(InOutExprSyntax.self) {
+                root = inner.expression
+            } else if let inner = root.as(SubscriptCallExprSyntax.self) {
+                root = inner.calledExpression
+            } else if let inner = root.as(MemberAccessExprSyntax.self), let base = inner.base {
+                root = base
+            } else if let inner = root.as(ForceUnwrapExprSyntax.self) {
+                root = inner.expression
+            } else if let inner = root.as(OptionalChainingExprSyntax.self) {
+                root = inner.expression
+            } else {
+                break
+            }
+        }
+        if let name = root.as(DeclReferenceExprSyntax.self), let owner = scope.owner(name.baseName.text) {
+            owner.values[name.baseName.text]?.merge(added)
         }
     }
 
@@ -366,6 +403,7 @@ final class Interpreter {
         var value = evaluate(base, scope)
         if Int(name) != nil || name == "self" { return value }
         if !Self.carriers.contains(name) { return .plain }
+        if name == "mutableBytes" || name == "baseAddress" || (name == "data" && value.isContext) { value.isBuffer = true }
         value.isCollection = false
         return value
     }
@@ -385,6 +423,7 @@ final class Interpreter {
 
     private func apply(_ function: Function, _ arguments: [Value]) -> Value {
         if running.filter({ $0 == function.body.id }).count > 1 || running.count > 24 {
+            left = nil
             return Value.combined(arguments)
         }
         let scope = Scope(function.scope)
@@ -418,6 +457,24 @@ final class Interpreter {
         running.removeLast()
         var result = Value()
         for value in values { result.merge(value) }
+        left = function.parameters.map { scope.values[$0.name] ?? Value() }
+        return result
+    }
+
+    /// A call of functions of the probe, whose `inout` parameters go back to the caller.
+    private func callOwn(_ functions: [Function], _ expressions: [ExprSyntax], _ arguments: [Value], _ scope: Scope) -> Value {
+        var result = Value()
+        for function in functions {
+            result.merge(apply(function, arguments))
+            let parameters = left
+            for (index, expression) in expressions.enumerated() where expression.is(InOutExprSyntax.self) {
+                if let parameters, index < parameters.count {
+                    assign(expression, parameters[index], scope)
+                } else {
+                    spoil(expression, arguments[index], with: arguments, scope)
+                }
+            }
+        }
         return result
     }
 
@@ -450,18 +507,13 @@ final class Interpreter {
         }
         if let name = callee.as(DeclReferenceExprSyntax.self) {
             let text = name.baseName.text
-            if let held = scope[text], !held.functions.isEmpty {
-                var result = Value()
-                for function in held.functions { result.merge(apply(function, arguments)) }
-                return result
-            }
+            if let held = scope[text], !held.functions.isEmpty { return callOwn(held.functions, expressions, arguments, scope) }
             return global(text, labels, expressions, arguments, scope)
         }
         let value = evaluate(callee, scope)
-        if !value.functions.isEmpty {
-            var result = Value()
-            for function in value.functions { result.merge(apply(function, arguments)) }
-            return result
+        if !value.functions.isEmpty { return callOwn(value.functions, expressions, arguments, scope) }
+        for (expression, argument) in zip(expressions, arguments) where expression.is(InOutExprSyntax.self) {
+            spoil(expression, argument, with: arguments, scope)
         }
         return invoke([value] + arguments)
     }
@@ -528,6 +580,11 @@ final class Interpreter {
 
     private func global(_ name: String, _ labels: [String], _ expressions: [ExprSyntax], _ arguments: [Value],
                         _ scope: Scope) -> Value {
+        // How much of a buffer is taken says nothing about what it holds.
+        let taken = labels.indices.filter { !["count", "capacity", "length"].contains(labels[$0]) }
+        let labels = taken.map { labels[$0] }
+        let expressions = taken.map { expressions[$0] }
+        let arguments = taken.map { arguments[$0] }
         let first = arguments.first ?? .plain
         let label = labels.first ?? ""
         switch name {
@@ -627,11 +684,29 @@ final class Interpreter {
              "CGImageSourceGetStatusAtIndex", "CGImageSourceCopyProperties", "CGImageSourceCopyPropertiesAtIndex",
              "CGImageDestinationFinalize", "CGImageDestinationSetProperties", "CGColor", "CGColorSpace", "stride":
             return .plain
+        case "CFDataGetBytePtr":
+            var result = first
+            result.isBuffer = true
+            return result
         default:
             for argument in arguments where argument.isContext { draw(.other, into: argument.cells) }
-            return invoke(arguments)
+            if !Self.readers.contains(name) {
+                for (expression, argument) in zip(expressions, arguments)
+                where expression.is(InOutExprSyntax.self) || argument.isBuffer || !argument.cells.isEmpty {
+                    spoil(expression, argument, with: arguments, scope)
+                }
+            }
+            var result = invoke(arguments)
+            if name.hasPrefix("UnsafeMutable") { result.isBuffer = true }
+            return result
         }
     }
+
+    /// Calls that write into nothing they are given.
+    private static let readers: Set<String> = [
+        "Array", "Double", "Float", "CGFloat", "Int", "Int32", "Int64", "UInt", "UInt8", "UInt16", "UInt32",
+        "UnsafeBufferPointer", "UnsafeRawBufferPointer", "max", "min", "abs", "zip", "print",
+    ]
 
     /// Members of a context that put no picture into it.
     private static let settings: Set<String> = [
@@ -687,25 +762,39 @@ final class Interpreter {
             draw(.other, into: current)
         }
         switch name {
+        case "allocate":
+            var result = invoke(arguments)
+            result.isBuffer = true
+            return result
         case "map", "compactMap", "flatMap", "forEach", "withUnsafeBytes", "withUnsafeMutableBytes",
              "withUnsafeBufferPointer", "withUnsafeMutableBufferPointer":
             var element = receiver
             element.isCollection = false
+            let mutable = name.hasPrefix("withUnsafeMutable")
+            if mutable { element.isBuffer = true }
             var result = Value()
             for function in first.functions {
                 result.merge(apply(function, Array(repeating: element, count: max(function.parameters.count, 1))))
             }
             if first.functions.isEmpty { result = invoke([receiver] + arguments) }
+            // What is written through the pointer is not followed.
+            if mutable { spoil(base, receiver, with: [receiver], scope) }
             if name.hasSuffix("ap") || name.hasSuffix("Map") { result.isCollection = true }
             return result
-        case "assumingMemoryBound", "bindMemory", "prefix", "suffix", "dropFirst", "dropLast", "joined", "sorted",
+        case "assumingMemoryBound", "bindMemory", "load", "loadUnaligned", "filter", "prefix", "suffix", "dropFirst", "dropLast", "joined", "sorted",
              "reversed", "enumerated", "subdata", "advanced", "copy", "cropping", "withRenderingMode",
              "withHorizontallyFlippedOrientation", "resizableImage", "preparingForDisplay", "preparingThumbnail",
              "imageFlippedForRightToLeftLayoutDirection", "withAlignmentRectInsets", "withConfiguration",
              "byPreparingForDisplay", "byPreparingThumbnail":
             var result = receiver
             for function in arguments.flatMap(\.functions) { _ = apply(function, [receiver]) }
+            if name == "assumingMemoryBound" || name == "bindMemory" { result.isBuffer = true }
             result.isContext = false
+            return result
+        case "reduce":
+            // A sum, a count or a choice among pixels: a number about them.
+            var result = invoke([receiver] + arguments)
+            result.flags.insert(.plain)
             return result
         case "contains", "elementsEqual", "isEqual", "starts", "count", "firstIndex", "lastIndex":
             _ = invoke([receiver] + arguments)
@@ -715,6 +804,12 @@ final class Interpreter {
             result.flags.insert(.other)
             return result
         default:
+            // A method not known may change what it is called on and the buffers it is given.
+            if !receiver.isContext { spoil(base, receiver, with: [receiver] + arguments, scope) }
+            for (expression, argument) in zip(expressions, arguments)
+            where expression.is(InOutExprSyntax.self) || argument.isBuffer || !argument.cells.isEmpty {
+                spoil(expression, argument, with: [receiver] + arguments, scope)
+            }
             return invoke([receiver] + arguments)
         }
     }

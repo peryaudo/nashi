@@ -117,6 +117,65 @@ NEVER = {
         r.record("frame_0_drawn", [bytes[0], bytes[1]])""",
 }
 
+# JPEG pixels `j` and PNG pixels `p` of the picture `jpeg`, and what the body records of them.
+PIXELS = b"""let jpeg = CGImageSourceCreateImageAtIndex(CGImageSourceCreateWithData(written(bitmap(), "public.jpeg" as CFString) as CFData, nil)!, 0, nil)!
+        let png = CGImageSourceCreateImageAtIndex(CGImageSourceCreateWithData(written(bitmap(), "public.png" as CFString) as CFData, nil)!, 0, nil)!
+        let j = Array(jpeg.dataProvider!.data! as Data)
+        let p = Array(png.dataProvider!.data! as Data)
+        %s"""
+
+# Ways a variable that holds JPEG pixels comes to hold others, each under the key "mixed".
+MUTATIONS = {
+    "an inout parameter": b"""func add(_ target: inout [UInt8], _ more: [UInt8]) { target += more }
+        var both = j
+        add(&both, p)
+        r.record("mixed", both)""",
+    "a mutating method": b"""var copy = j
+        copy.replaceSubrange(0..<4, with: p[0..<4])
+        r.record("mixed", copy)""",
+    "a buffer of the variable": b"""var swapped = j
+        swapped.withUnsafeMutableBytes { p.copyBytes(to: $0) }
+        r.record("mixed", swapped)""",
+    "a captured variable": b"""var target = j
+        func change() { target.replaceSubrange(0..<4, with: p[0..<4]) }
+        change()
+        r.record("mixed", target)""",
+    "an inout argument of code not known": b"""var target = j
+        var more = p
+        swap(&target, &more)
+        r.record("mixed", target)""",
+    "a pointer into a context": b"""let c = CGContext(data: nil, width: 1, height: 1, bitsPerComponent: 8, bytesPerRow: 0, space: s, bitmapInfo: i)!
+        c.draw(jpeg, in: CGRect(x: 0, y: 0, width: 1, height: 1))
+        let memory = c.data!.assumingMemoryBound(to: UInt8.self)
+        memcpy(memory, p, 4)
+        r.record("mixed", [memory[0], memory[1]])""",
+}
+
+# Sizes and counts that meet a pixel, each under the key "mixed".
+NUMBERS = {
+    "a size added to a pixel": b"""r.record("mixed", Int(j[0]) + jpeg.width)""",
+    "the larger of a size and a pixel": b"""r.record("mixed", max(jpeg.width, Int(j[0])))""",
+    "a count by reduce": b"""r.record("mixed", j.reduce(0) { $0 + ($1 > 128 ? 1 : 0) })""",
+    "a count by a loop": b"""var n = 0
+        for v in j { if v > 128 { n += 1 } }
+        r.record("mixed", [Int(j[0]), n])""",
+    "a count by a choice": b"""r.record("mixed", j.map { $0 > 128 ? 1 : 0 })""",
+}
+
+# What the same means leave of the JPEG: the cases above are exact for what they do, not for their form.
+KEPT = {
+    "an inout parameter": b"""func add(_ target: inout [UInt8], _ more: [UInt8]) { target += more }
+        var both = j
+        add(&both, j)
+        r.record("mixed", both)""",
+    "a method that reads": b"""r.record("mixed", j.filter { $0 > 0 })""",
+    "a pixel scaled and moved": b"""r.record("mixed", [Int(j[0]) + 1, Int(j[1]) * 2])""",
+    "a pointer moved by a size": b"""let c = CGContext(data: nil, width: 1, height: 1, bitsPerComponent: 8, bytesPerRow: 0, space: s, bitmapInfo: i)!
+        c.draw(jpeg, in: CGRect(x: 0, y: 0, width: 1, height: 1))
+        let base = c.data!.assumingMemoryBound(to: UInt8.self)
+        r.record("mixed", Array(UnsafeBufferPointer(start: base + jpeg.bytesPerRow, count: jpeg.width)))""",
+}
+
 ROW = [20, 20, 20, 255, 20, 20, 20, 255, 230, 230, 230, 255]
 
 
@@ -158,6 +217,21 @@ class Forms(unittest.TestCase):
         for name, body in NEVER.items():
             with self.subTest(case=name):
                 self.assert_exact(source(body), "frame_0_drawn")
+
+    def test_a_variable_changed_by_what_is_not_followed_is_exact(self):
+        for name, body in MUTATIONS.items():
+            with self.subTest(form=name):
+                self.assert_exact(source(PIXELS % body), "mixed")
+
+    def test_a_size_or_a_count_that_meets_a_pixel_is_exact(self):
+        for name, body in NUMBERS.items():
+            with self.subTest(form=name):
+                self.assert_exact(source(PIXELS % body), "mixed")
+
+    def test_the_same_means_keep_pixels_of_one_jpeg(self):
+        for name, body in KEPT.items():
+            with self.subTest(form=name):
+                self.assertEqual(self.judged(source(PIXELS % body), "mixed", [100], [102]), [])
 
     def test_a_source_that_does_not_parse_stops(self):
         with self.assertRaises(jpeg_flow.Failed):

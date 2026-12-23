@@ -42,6 +42,13 @@ was written into it.
 - A drawing of the probe's own, a named or system image, a picture of unknown origin, or a pixel
   the probe writes are other pixels.
 
-What it does not understand it takes as no JPEG pixel, so a mistake of the tool makes a record
-exact, never loose. That holds for what it knows: code in a type the probe declares is not run,
-and its records are not seen.
+- A number the source writes out may scale or move a pixel. A size or a count beside a pixel, in one
+  operation, call or list, is no pixel: so is what `reduce` gives, what a choice on a pixel picks,
+  and a variable set again without a pixel.
+- Assignments, `append` and its kin, and `inout` parameters of the probe's functions are followed.
+  Any other method call may change the variable it is called on, and code not known may write
+  into its `inout` and buffer arguments: what may be changed so is no JPEG pixel from then on, and
+  so is a variable whose mutable buffer is taken.
+
+What it does not understand it means to take as no JPEG pixel, so that a record is exact. Code in
+a type the probe declares is not run, and its records are not seen.
