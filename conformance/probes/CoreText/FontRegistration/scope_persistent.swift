@@ -117,6 +117,25 @@ func probe_CoreText_FontRegistration_scope_persistent(_ r: Recorder) {
         r.record(key + ".count", log.calls.count)
         r.record(key + ".calls", log.calls)
     }
+    let fixture = FileManager.default.temporaryDirectory.appendingPathComponent("nashi-fontreg-scope_persistent", isDirectory: true)
+    try? FileManager.default.removeItem(at: fixture)
+    do {
+        try FileManager.default.createDirectory(at: fixture, withIntermediateDirectories: true)
+    } catch {
+        r.record("fixtureCreated", false)
+        return
+    }
+    defer { try? FileManager.default.removeItem(at: fixture) }
+    func write(_ filename: String, _ bytes: [UInt8]) -> URL {
+        let url = fixture.appendingPathComponent(filename)
+        do { try Data(bytes).write(to: url) } catch { r.record("fixtureWritten", false) }
+        return url
+    }
+    func copy(_ source: URL, _ filename: String) -> URL {
+        let url = fixture.appendingPathComponent(filename)
+        do { try FileManager.default.copyItem(at: source, to: url) } catch { r.record("fixtureCopied", false) }
+        return url
+    }
     func postScriptNames() -> [String] {
         ((CTFontManagerCopyAvailablePostScriptNames() as NSArray) as? [String]) ?? []
     }
@@ -158,4 +177,14 @@ func probe_CoreText_FontRegistration_scope_persistent(_ r: Recorder) {
     CTFontManagerUnregisterFontURLs([regular, bold] as CFArray, .persistent, handler(neither))
     settle(neither, 0.15)
     report(neither, "twoUnregister")
+    let third = copy(bold, "third.ttf")
+    defer { cleanup([third]) }
+    let triple = Log()
+    CTFontManagerRegisterFontURLs([regular, bold, third] as CFArray, .persistent, true, handler(triple))
+    settle(triple, 0.15)
+    report(triple, "threeRegister")
+    let release = Log()
+    CTFontManagerUnregisterFontURLs([regular, bold, third] as CFArray, .persistent, handler(release))
+    settle(release, 0.15)
+    report(release, "threeUnregister")
 }

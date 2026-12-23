@@ -11,6 +11,11 @@ func probe_CoreText_FontRegistration_register_array_empty(_ r: Recorder) {
             "code": error.code,
             "keys": error.userInfo.keys.sorted()
         ]
+        for (key, label) in [("NSLocalizedDescription", "description"), ("NSLocalizedFailureReason", "reason")] {
+            if let text = error.userInfo[key] as? String {
+                result[label] = text.split(separator: " ").map { $0.contains("/") ? "<path>" : String($0) }.joined(separator: " ")
+            }
+        }
         if let value = error.userInfo[kCTFontManagerErrorFontURLsKey as String] {
             if let elements = value as? [Any] {
                 result["urls"] = elements.map { element -> String in
@@ -80,4 +85,16 @@ func probe_CoreText_FontRegistration_register_array_empty(_ r: Recorder) {
     CTFontManagerUnregisterFontURLs([URL]() as CFArray, .persistent, handler(dropped))
     settle(dropped, 0.2)
     report(dropped, "persistentUnregister")
+    var scopes: [(String, CTFontManagerScope)] = [("none", .none)]
+    if let three = CTFontManagerScope(rawValue: 3) { scopes.append(("three", three)) }
+    for (key, scope) in scopes {
+        let added = Log()
+        CTFontManagerRegisterFontURLs([URL]() as CFArray, scope, true, handler(added))
+        settle(added, 0.1)
+        report(added, key + ".register")
+        let removed = Log()
+        CTFontManagerUnregisterFontURLs([URL]() as CFArray, scope, handler(removed))
+        settle(removed, 0.1)
+        report(removed, key + ".unregister")
+    }
 }

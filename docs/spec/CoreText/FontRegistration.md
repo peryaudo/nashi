@@ -190,6 +190,15 @@ The lists
 - U23. A font registered with `enabled` false is listed (`disabled_registration`); a persistent registration is
   refused, so it adds nothing (`scope_persistent`).
 
+## Asked, not yet answered
+
+The goldens predate these records; the target's present choice is named with each.
+
+- An empty array in the scope `none` and the raw value 3 (`register_array_empty`). The target gives the POSIX error
+  for `none` and no error for 3.
+- Three test-font URLs in the persistent array calls (`scope_persistent`). The target gives one error of 302 and
+  writes "3 files" in its description.
+
 ## Not probed
 
 The target's choice is named with each; the inputs given would settle it.
@@ -197,9 +206,6 @@ The target's choice is named with each; the inputs given would settle it.
 - The order of the lists beyond the two pairs of U21. The target sorts by `String` order; only registered fonts
   are listed. Record names that differ in letter case or hold digits.
 - A scope of a raw value from 6 to `UInt32.max` - 1: the target answers 307, as for the sampled values.
-- An empty array in the scope `none`: the target gives the POSIX error, as in `process`. In a scope of raw value 3
-  or more: the target gives no error, as in `persistent`.
-- The persistent array calls with three or more URLs, or one URL twice: the target counts the URLs of the array.
 - The description of 102: the target gives the unsuccessful sentence of the call.
 - The raw value 3 or more with a missing file or a file that is no font: the target answers for the scope.
 - A file that may not be read: the target answers 102 (D8's `insufficientPermissions`).
