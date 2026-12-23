@@ -3205,7 +3205,7 @@ final class SwiftUIAppSceneTests: XCTestCase {
     }
 
     // Pixels of a bar's own views: the text of a lone button in the middle of its shape, the
-    // search field's fill, its placeholder's color and its magnifier, a thin outline in the image view's tint.
+    // search field's fill, its placeholder's color and its magnifier, the icon set's thin one in the image view's tint.
     func testNavigationBarButtonAndSearchFieldContentPixels() throws {
         let build = try ModuleBuild.made()
         let flags = try Flags.read(repository.appendingPathComponent(".build/nashi-target"))
@@ -3253,7 +3253,7 @@ final class SwiftUIAppSceneTests: XCTestCase {
                     }
                     return found
                 }
-                // Darker than the field's fill by far: a glyph or an outline has been drawn there.
+                // Darker than the field's fill by far: a glyph or an icon has been drawn there.
                 func marked(_ view: UIView, _ read: (Double, Double) -> [Int]) -> Bool { darkest(of: view, read).reduce(0, +) < 600 }
                 func parts() -> (bar: UINavigationBar, field: UISearchTextField, prompt: UILabel, icon: UIImageView)? {
                     guard let bar = views(window).compactMap({ $0 as? UINavigationBar }).first(where: { !$0.isHidden }),
@@ -6251,7 +6251,23 @@ final class UIKitNavigationTests: XCTestCase {
                 precondition(near(button.frame, 16, 0, 44, 44))
                 precondition(bar.hitTest(CGPoint(x: 38, y: 22), with: nil) === button)
 
-                // The chevron points to the leading edge and takes the inherited tint.
+                // In the light style the chevron points to the leading edge and has the recorded dark color
+                // (SwiftUI/SystemFont/return_mark_ink_tinted), whatever tint the image view reports.
+                @MainActor func isRecorded(_ tip: [UInt8]) -> Bool {
+                    zip(tip, [25, 25, 29, 255]).allSatisfy { abs(Int($0) - $1) <= 1 }
+                }
+                for color in [UIColor.red, UIColor.green] {
+                    bar.tintColor = color
+                    window.layoutIfNeeded()
+                    let tip = pixel(shown, 2, 11.5), outside = pixel(shown, 14, 11.5)
+                    precondition(shown.tintColor == color)
+                    precondition(isRecorded(tip), "\(tip)")
+                    precondition(outside[3] == 0, "\(outside)")
+                }
+                bar.tintColor = nil
+
+                // The dark style, which is not observed, paints the inherited tint.
+                window.overrideUserInterfaceStyle = .dark
                 for (color, channel) in [(UIColor.red, 0), (UIColor.green, 1)] {
                     bar.tintColor = color
                     window.layoutIfNeeded()
@@ -6287,6 +6303,10 @@ final class UIKitNavigationTests: XCTestCase {
                 window.tintColor = nil
                 window.rootViewController = navigation
                 precondition(isDefault(shownTip()), "\(shownTip())")
+
+                // The return to the light style paints the recorded color again.
+                window.overrideUserInterfaceStyle = .unspecified
+                precondition(isRecorded(shownTip()), "\(shownTip())")
 
                 above.navigationItem.hidesBackButton = true
                 window.layoutIfNeeded()

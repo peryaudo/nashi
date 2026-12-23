@@ -1784,34 +1784,22 @@ private struct SafeArea {
         colorLayers.append(layer)
     }
 
-    /// Nashi's own chevron at the trailing edge of a linked list row, pointing away from the leading edge.
-    /// Its box, insets and color are those of the SwiftUI/List/link_mark_* recordings.
+    /// The set's chevron at the trailing edge of a linked list row, pointing away from the leading edge
+    /// (PROMPT.md §2.2 item 10). Its box, insets and color are those of the SwiftUI/List/link_mark_* recordings.
     fileprivate func drawDisclosureMark(in row: CGRect, enabled: Bool, environment: EnvironmentValues) {
         let size = CGSize(width: 7, height: 12)
         let scale = UIScreen.main.scale
-        let context = CGContext(data: nil, width: Int((size.width * scale).rounded()), height: Int((size.height * scale).rounded()),
-                                bitsPerComponent: 8, bytesPerRow: 0, space: CGColorSpaceCreateDeviceRGB(),
-                                bitmapInfo: CGImageAlphaInfo.premultipliedLast.rawValue)!
         let rightToLeft = environment.layoutDirection == .rightToLeft
-        context.scaleBy(x: scale, y: scale)
-        if rightToLeft {
-            context.translateBy(x: size.width, y: 0)
-            context.scaleBy(x: -1, y: 1)
-        }
         let traits = UITraitCollection(userInterfaceStyle: environment.colorScheme == .dark ? .dark : .light)
         let color = UIColor.tertiaryLabel.resolvedColor(with: traits).cgColor
-        context.setFillColor(enabled ? color : color.copy(alpha: color.alpha / 2)!)
-        context.move(to: .zero)
-        for point in [(2, 0), (7, 5.5), (7, 6.5), (2, 12), (0, 12), (5, 6.5), (5, 5.5)] as [(CGFloat, CGFloat)] {
-            context.addLine(to: CGPoint(x: point.0, y: point.1))
-        }
-        context.closePath()
-        context.fillPath()
+        let mark = SystemIcon.image(named: "chevron.right", weight: .regular, size: size,
+                                    fitting: CGRect(origin: .zero, size: size),
+                                    color: enabled ? color : color.copy(alpha: color.alpha / 2)!,
+                                    scale: scale, mirrored: rightToLeft)!
         // The recorded insets differ by a pixel between the two directions.
         let x = rightToLeft ? row.minX + 8 / 3 : row.maxX - 7 / 3 - size.width
         let origin = CGPoint(x: (x * scale).rounded() / scale, y: ((row.midY - size.height / 2) * scale).rounded() / scale)
-        drawImage(UIImage(cgImage: context.makeImage()!, scale: scale, orientation: .up),
-                  in: CGRect(origin: origin, size: size))
+        drawImage(mark, in: CGRect(origin: origin, size: size))
     }
 
     fileprivate func drawIndicator(in rect: CGRect) {
@@ -4148,22 +4136,11 @@ private struct NavigationScreenIdentity: Hashable {
         if !touches.isEmpty { session?.dismiss() }
     }
 
+    // The set's cross where the recorded image showed its ink, in a box 14 points square.
     private static func closeImage() -> UIImage? {
-        // A cross drawn locally at the recorded image's extent.
-        guard let context = CGContext(data: nil, width: 68, height: 64, bitsPerComponent: 8, bytesPerRow: 0,
-                                      space: CGColorSpaceCreateDeviceRGB(), bitmapInfo: CGImageAlphaInfo.premultipliedLast.rawValue) else { return nil }
-        context.scaleBy(x: 3, y: 3)
-        context.setFillColor(gray: 0, alpha: 1)
-        for (start, end) in [(CGPoint(x: 4, y: 3), CGPoint(x: 18, y: 17)), (CGPoint(x: 18, y: 3), CGPoint(x: 4, y: 17))] {
-            context.move(to: CGPoint(x: start.x, y: start.y + 1))
-            context.addLine(to: CGPoint(x: start.x + (end.x > start.x ? 1 : -1), y: start.y))
-            context.addLine(to: CGPoint(x: end.x, y: end.y - 1))
-            context.addLine(to: CGPoint(x: end.x - (end.x > start.x ? 1 : -1), y: end.y))
-            context.closePath()
-            context.fillPath()
-        }
-        guard let image = context.makeImage() else { return nil }
-        return UIImage(cgImage: context.makeImage()!, scale: 3, orientation: .up)
+        SystemIcon.image(named: "xmark", weight: .regular, size: CGSize(width: CGFloat(68) / 3, height: CGFloat(64) / 3),
+                         fitting: CGRect(x: 4, y: CGFloat(13) / 3, width: 14, height: 14),
+                         color: UIColor.black.cgColor, scale: 3)
     }
 }
 
@@ -4285,8 +4262,8 @@ private struct NavigationScreenIdentity: Hashable {
         layoutMagnifier()
         if !value.isEmpty, clearAccessory == nil {
             let accessory = NavigationSearchClearAccessory(frame: .zero)
-            accessory.imageView.image = Self.clearImage()
             let size = previousQuery == nil ? CGSize(width: 20, height: 20) : CGSize(width: CGFloat(59) / 3, height: 19)
+            accessory.imageView.image = Self.clearImage(size: size)
             accessory.frame.size = size
             accessory.imageView.frame = CGRect(origin: .zero, size: size)
             if previousQuery == nil { field.insertSubview(accessory, at: 0) }
@@ -4339,47 +4316,18 @@ private struct NavigationScreenIdentity: Hashable {
             : CGRect(x: 13, y: 9, width: CGFloat(62) / 3, height: CGFloat(58) / 3)
     }
 
-    private static func clearImage() -> UIImage? {
-        guard let context = CGContext(data: nil, width: 60, height: 60, bitsPerComponent: 8, bytesPerRow: 0,
-                                      space: CGColorSpaceCreateDeviceRGB(), bitmapInfo: CGImageAlphaInfo.premultipliedLast.rawValue) else { return nil }
-        context.scaleBy(x: 3, y: 3)
-        context.setFillColor(gray: 0.55, alpha: 1)
-        context.addEllipse(in: CGRect(x: 0, y: 0, width: 20, height: 20))
-        context.fillPath()
-        context.setFillColor(gray: 1, alpha: 1)
-        context.move(to: CGPoint(x: 5, y: 6))
-        context.addLine(to: CGPoint(x: 6, y: 5))
-        context.addLine(to: CGPoint(x: 15, y: 14))
-        context.addLine(to: CGPoint(x: 14, y: 15))
-        context.closePath()
-        context.fillPath()
-        context.move(to: CGPoint(x: 14, y: 5))
-        context.addLine(to: CGPoint(x: 15, y: 6))
-        context.addLine(to: CGPoint(x: 6, y: 15))
-        context.addLine(to: CGPoint(x: 5, y: 14))
-        context.closePath()
-        context.fillPath()
-        guard let image = context.makeImage() else { return nil }
-        return UIImage(cgImage: context.makeImage()!, scale: 3, orientation: .up)
+    // The set's filled circle with a cross cut out of it, as large as the image view allows.
+    private static func clearImage(size: CGSize) -> UIImage? {
+        SystemIcon.image(named: "xmark.circle.fill", weight: .regular, size: size,
+                         fitting: CGRect(origin: .zero, size: size),
+                         color: UIColor(white: 0.55, alpha: 1).cgColor, scale: 3)
     }
 
+    // The set's magnifying glass, thin, as large as the image view's larger recorded box allows.
     private static func magnifierImage(tint: UIColor) -> UIImage? {
-        // A thin ring and handle drawn locally, using the search icon's observed extent.
-        guard let context = CGContext(data: nil, width: 62, height: 58, bitsPerComponent: 8, bytesPerRow: 0,
-                                      space: CGColorSpaceCreateDeviceRGB(), bitmapInfo: CGImageAlphaInfo.premultipliedLast.rawValue) else { return nil }
-        context.scaleBy(x: 3, y: 3)
-        context.setFillColor(tint.cgColor)
-        context.addEllipse(in: CGRect(x: 0, y: 4, width: 15, height: 15))
-        context.addEllipse(in: CGRect(x: 1.5, y: 5.5, width: 12, height: 12))
-        context.fillPath(using: .evenOdd)
-        context.move(to: CGPoint(x: 11.75, y: 6.2))
-        context.addLine(to: CGPoint(x: 12.8, y: 7.25))
-        context.addLine(to: CGPoint(x: 19.55, y: 1.25))
-        context.addLine(to: CGPoint(x: 18.5, y: 0.2))
-        context.closePath()
-        context.fillPath()
-        guard let image = context.makeImage() else { return nil }
-        return UIImage(cgImage: context.makeImage()!, scale: 3, orientation: .up)
+        let size = CGSize(width: CGFloat(62) / 3, height: CGFloat(58) / 3)
+        return SystemIcon.image(named: "magnifyingglass", weight: .light, size: size,
+                                fitting: CGRect(origin: .zero, size: size), color: tint.cgColor, scale: 3)
     }
 }
 

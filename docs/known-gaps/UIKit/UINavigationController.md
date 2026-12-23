@@ -42,8 +42,10 @@ An entry named here has no specified behavior: it is inventory. "Traps" means `n
   observation places the indicator beside a text, so none is drawn there either.
 - Behind a back button without a text is a circle of 44 points in the light appearance
   ([memo](../../spec/SwiftUI/NavigationStack.md#the-shape-behind-the-back-button)); its fill is compared at four points by `SwiftUI/SystemFont/return_circle_fill_points`.
-- The chevron is Nashi's own path. Its shape and pixels are compared with no observation. The image is painted in the tint as an
-  ordinary image, since `CALayer` does not render template contents; the oracle's `image` and `renderingMode` are not recorded.
+- The chevron is an icon of Material Symbols (PROMPT.md §2.2 item 10), not Apple's symbol; its shape is compared with no observation.
+  In the light style it is painted in the recorded darkest color, under any tint; in the dark style, which is not observed, in the tint.
+  It is painted as an ordinary image, since `CALayer` does not render template contents; the oracle's `image` and `renderingMode` are not
+  recorded.
 - The hidden image view has no image. Its white tint and the white view beside it are fixed; no dark-style observation exists.
 - The indicator is not mirrored for right-to-left layout.
 

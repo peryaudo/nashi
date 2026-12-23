@@ -432,8 +432,11 @@ dependence on the backdrop belong to the material and are not drawn (PROMPT.md ย
 observation records.
 
 `SwiftUI/SystemFont/return_mark_dark_standing` records the darkest point of the mark's box as (25, 25, 29), and `return_mark_ink_tinted`
-records (25, 25, 28) with a tint on the stack, under which the image view's `tintColor` is that tint. The target paints the mark in the image
-view's tint; its color is open for `SwiftUI/ControlIcons`.
+records (25, 25, 28) with a tint on the stack, under which the image view's `tintColor` is that tint. The target's mark is the icon that the
+table of `Sources/UIKit/SystemIcons` gives `chevron.backward`, from Material Symbols (PROMPT.md ยง2.2 item 10), as large as the image view
+allows. In the light style it paints it (25, 25, 29), whatever the tint. Not probed: the mark in the dark style, where the target paints the
+image view's tint, and under `UINavigationBar.tintColor` in UIKit; the darkest or lightest point of the mark's box in each would settle
+them.
 
 ### Several items, and a label that is not a `Text`
 

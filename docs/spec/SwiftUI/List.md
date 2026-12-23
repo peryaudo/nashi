@@ -374,7 +374,8 @@ Not probed, with what the target does:
 - In the dark style the ground is black and the card (28, 28, 30), the colors of `systemGroupedBackground` and `secondarySystemGroupedBackground`
   (`link_mark_dark`).
 
-The target draws a path of its own in that box, taken from no Apple symbol, as a layer rather than a view.
+The target draws in that box, as a layer rather than a view, the icon that the table of `Sources/UIKit/SystemIcons` gives `chevron.right`,
+from Material Symbols (PROMPT.md §2.2 item 10), mirrored from right to left.
 
 | Probe | Question |
 |---|---|
@@ -386,7 +387,7 @@ The target draws a path of its own in that box, taken from no Apple symbol, as a
 
 A box is that of the pixels standing out from the card by at least half as much as the strongest one, so that it does not turn on how an edge is
 anti-aliased. The direction is recorded only as the side on which the middle third of the box lies against the other two thirds, and no profile
-of pixels is kept: the target's mark is a path of its own, and a system drawing is not compared pixel by pixel. The holdout set samples light
+of pixels is kept: the target's mark is an icon of another set, and a system drawing is not compared pixel by pixel. The holdout set samples light
 rows of other content heights in both layout directions; it does not sample the dark style, inactive links or links that are part of a row.
 
 Not probed: the mark's color in a disabled row under the dark style (the target halves it there too), the mark of a link that is a section's

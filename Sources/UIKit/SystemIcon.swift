@@ -55,6 +55,33 @@ package enum SystemIcon {
         return context.makeImage().map { UIImage(cgImage: $0, scale: scale, orientation: .up) }
     }
 
+    /// An image of `size` points that holds the icon in `color`, its outline scaled evenly to the largest
+    /// extent that lies in `box` (points, y downward) and centered there. Nil where `path` is nil, or when
+    /// the image would have no pixel or more than 4096 to a side.
+    package static func image(named name: String, weight: UIFont.Weight, size: CGSize, fitting box: CGRect,
+                             color: CGColor, scale: CGFloat, mirrored: Bool = false) -> UIImage? {
+        let width = (size.width * scale).rounded(), height = (size.height * scale).rounded()
+        guard scale > 0, width >= 1, height >= 1, width <= largestPixelSide, height <= largestPixelSide,
+              box.width > 0, box.height > 0, box.width.isFinite, box.height.isFinite,
+              box.origin.x.isFinite, box.origin.y.isFinite,
+              let unit = path(named: name, weight: weight, in: CGRect(x: 0, y: 0, width: 1, height: 1), mirrored: mirrored)
+        else { return nil }
+        let ink = unit.boundingBoxOfPath
+        let side = min(box.width / ink.width, box.height / ink.height)
+        let view = CGRect(x: box.midX - side * ink.midX, y: box.midY - side * ink.midY, width: side, height: side)
+        let pixels = CGRect(x: view.minX * scale, y: view.minY * scale, width: side * scale, height: side * scale)
+        guard let outline = path(named: name, weight: weight, in: pixels, mirrored: mirrored),
+              let context = CGContext(data: nil, width: Int(width), height: Int(height), bitsPerComponent: 8,
+                                      bytesPerRow: 0, space: CGColorSpaceCreateDeviceRGB(),
+                                      bitmapInfo: CGImageAlphaInfo.premultipliedLast.rawValue) else { return nil }
+        context.translateBy(x: 0, y: height)
+        context.scaleBy(x: 1, y: -1)
+        context.addPath(outline)
+        context.setFillColor(color)
+        context.fillPath()
+        return context.makeImage().map { UIImage(cgImage: $0, scale: scale, orientation: .up) }
+    }
+
     /// The set's weight for Apple's: the nine named weights in order on its seven, the two heaviest
     /// on the set's heaviest (ADR-0302).
     private static func setWeight(_ weight: UIFont.Weight) -> Int {

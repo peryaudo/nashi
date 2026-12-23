@@ -32,27 +32,21 @@ internal final class NavigationBackIndicator: UIView {
     override func tintColorDidChange() { setNeedsLayout() }
     override func didMoveToSuperview() { setNeedsLayout() }
     override func didMoveToWindow() { setNeedsLayout() }
-    override func layoutSubviews() { glyph.image = chevron() }
+    override func userInterfaceStyleDidChange() {
+        super.userInterfaceStyleDidChange()
+        setNeedsLayout()
+    }
+    override func layoutSubviews() { glyph.image = mark() }
 
-    // Nashi's own chevron. Template images are not rendered yet, so the tint is painted in.
-    private func chevron() -> UIImage? {
-        let scale = window?.screen.scale ?? UIScreen.main.scale
-        let width = (glyph.bounds.width * scale).rounded(), height = (glyph.bounds.height * scale).rounded()
-        guard let pixelWidth = Int(exactly: width), let pixelHeight = Int(exactly: height),
-              let context = CGContext(data: nil, width: pixelWidth, height: pixelHeight, bitsPerComponent: 8,
-                                      bytesPerRow: 0, space: CGColorSpaceCreateDeviceRGB(),
-                                      bitmapInfo: CGImageAlphaInfo.premultipliedLast.rawValue) else { return nil }
-        let arm = width / 4
-        context.setFillColor(tintColor.cgColor)
-        context.move(to: CGPoint(x: 0, y: height / 2))
-        context.addLine(to: CGPoint(x: width - arm, y: 0))
-        context.addLine(to: CGPoint(x: width, y: arm))
-        context.addLine(to: CGPoint(x: 2 * arm, y: height / 2))
-        context.addLine(to: CGPoint(x: width, y: height - arm))
-        context.addLine(to: CGPoint(x: width - arm, y: height))
-        context.closePath()
-        context.fillPath()
-        return context.makeImage().map { UIImage(cgImage: $0, scale: scale, orientation: .up) }
+    // The set's chevron in the image view's whole box (PROMPT.md §2.2 item 10). In the light style it
+    // has the darkest color of SwiftUI/SystemFont/return_mark_dark_standing, under a tint too
+    // (return_mark_ink_tinted); the dark style, which is not observed, keeps the tint.
+    private func mark() -> UIImage? {
+        let color = effectiveUserInterfaceStyle == .dark
+            ? tintColor.cgColor : UIColor(red: 25.0 / 255, green: 25.0 / 255, blue: 29.0 / 255, alpha: 1).cgColor
+        return SystemIcon.image(named: "chevron.backward", weight: .regular, size: glyph.bounds.size,
+                                fitting: glyph.bounds, color: color,
+                                scale: window?.screen.scale ?? UIScreen.main.scale)
     }
 }
 

@@ -349,8 +349,11 @@ trees give the views of the field no background color and no corner radius, so t
 on the backdrop belong to the material and are not drawn (PROMPT.md §8, L5).
 
 The recorded trees give the magnifier's `UIImageView` the tint (0, 0, 0, 1) in the light style
-(`SwiftUI/SystemFont/resting_searchable_titled`). The target paints in that view's tint a thin outline of its own, a ring and a handle of
-1.5 points (PROMPT.md §2.1.8).
+(`SwiftUI/SystemFont/resting_searchable_titled`). The target paints in that view's tint the icon that the table of
+`Sources/UIKit/SystemIcons` gives `magnifyingglass`, from Material Symbols (PROMPT.md §2.2 item 10), in its light weight and as large as
+the larger recorded box of the image view allows. The clear mark beside a query is its `xmark.circle.fill`, gray, as large as the image
+view allows, and the mark of the close button of a presented search ([Searchable](Searchable.md)) is its `xmark`, black, 14 points
+square. Their drawings, and the gray of the clear mark, are compared with no observation.
 
 ## The placeholder's drawing
 
