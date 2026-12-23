@@ -198,6 +198,94 @@ open class UIApplication: UIResponder {
     }
     open var applicationState: UIApplication.State { state }
 
+    // The members of docs/spec/UIKit/UIApplication.md that have no behavior yet.
+    nonisolated open class var didEnterBackgroundNotification: NSNotification.Name { nashiUnimplemented("UIApplication.didEnterBackgroundNotification") }
+    nonisolated open class var willEnterForegroundNotification: NSNotification.Name { nashiUnimplemented("UIApplication.willEnterForegroundNotification") }
+    nonisolated open class var willTerminateNotification: NSNotification.Name { nashiUnimplemented("UIApplication.willTerminateNotification") }
+    nonisolated open class var didReceiveMemoryWarningNotification: NSNotification.Name { nashiUnimplemented("UIApplication.didReceiveMemoryWarningNotification") }
+    nonisolated open class var significantTimeChangeNotification: NSNotification.Name { nashiUnimplemented("UIApplication.significantTimeChangeNotification") }
+    nonisolated open class var protectedDataDidBecomeAvailableNotification: NSNotification.Name { nashiUnimplemented("UIApplication.protectedDataDidBecomeAvailableNotification") }
+    nonisolated open class var protectedDataWillBecomeUnavailableNotification: NSNotification.Name { nashiUnimplemented("UIApplication.protectedDataWillBecomeUnavailableNotification") }
+    nonisolated open class var userDidTakeScreenshotNotification: NSNotification.Name { nashiUnimplemented("UIApplication.userDidTakeScreenshotNotification") }
+    nonisolated open class var backgroundRefreshStatusDidChangeNotification: NSNotification.Name { nashiUnimplemented("UIApplication.backgroundRefreshStatusDidChangeNotification") }
+    nonisolated open class var openNotificationSettingsURLString: String { nashiUnimplemented("UIApplication.openNotificationSettingsURLString") }
+    nonisolated open class var openDefaultApplicationsSettingsURLString: String { nashiUnimplemented("UIApplication.openDefaultApplicationsSettingsURLString") }
+    public class var backgroundFetchIntervalMinimum: TimeInterval { nashiUnimplemented("UIApplication.backgroundFetchIntervalMinimum") }
+    public class var backgroundFetchIntervalNever: TimeInterval { nashiUnimplemented("UIApplication.backgroundFetchIntervalNever") }
+    public class var invalidInterfaceOrientationException: NSExceptionName { nashiUnimplemented("UIApplication.invalidInterfaceOrientationException") }
+    public class var stateRestorationBundleVersionKey: String { nashiUnimplemented("UIApplication.stateRestorationBundleVersionKey") }
+    public class var stateRestorationSystemVersionKey: String { nashiUnimplemented("UIApplication.stateRestorationSystemVersionKey") }
+    public class var stateRestorationTimestampKey: String { nashiUnimplemented("UIApplication.stateRestorationTimestampKey") }
+    public class var stateRestorationUserInterfaceIdiomKey: String { nashiUnimplemented("UIApplication.stateRestorationUserInterfaceIdiomKey") }
+    public class var stateRestorationViewControllerStoryboardKey: String { nashiUnimplemented("UIApplication.stateRestorationViewControllerStoryboardKey") }
+    open var isIdleTimerDisabled: Bool {
+        get { nashiUnimplemented("UIApplication.isIdleTimerDisabled") }
+        set { nashiUnimplemented("UIApplication.isIdleTimerDisabled") }
+    }
+    open var applicationSupportsShakeToEdit: Bool {
+        get { nashiUnimplemented("UIApplication.applicationSupportsShakeToEdit") }
+        set { nashiUnimplemented("UIApplication.applicationSupportsShakeToEdit") }
+    }
+    open var supportsMultipleScenes: Bool { nashiUnimplemented("UIApplication.supportsMultipleScenes") }
+    open var openSessions: Set<UISceneSession> { nashiUnimplemented("UIApplication.openSessions") }
+    open var isRegisteredForRemoteNotifications: Bool { nashiUnimplemented("UIApplication.isRegisteredForRemoteNotifications") }
+    nonisolated open var isProtectedDataAvailable: Bool { nashiUnimplemented("UIApplication.isProtectedDataAvailable") }
+    nonisolated open var backgroundTimeRemaining: TimeInterval { nashiUnimplemented("UIApplication.backgroundTimeRemaining") }
+    open var supportsAlternateIcons: Bool { nashiUnimplemented("UIApplication.supportsAlternateIcons") }
+    open var alternateIconName: String? { nashiUnimplemented("UIApplication.alternateIconName") }
+    open var preferredContentSizeCategory: UIContentSizeCategory { nashiUnimplemented("UIApplication.preferredContentSizeCategory") }
+    nonisolated open func beginBackgroundTask(expirationHandler handler: (@MainActor @Sendable () -> Void)? = nil) -> UIBackgroundTaskIdentifier { nashiUnimplemented("UIApplication.beginBackgroundTask(expirationHandler:)") }
+    nonisolated open func beginBackgroundTask(withName taskName: String?, expirationHandler handler: (@MainActor @Sendable () -> Void)? = nil) -> UIBackgroundTaskIdentifier { nashiUnimplemented("UIApplication.beginBackgroundTask(withName:expirationHandler:)") }
+    nonisolated open func endBackgroundTask(_ identifier: UIBackgroundTaskIdentifier) { nashiUnimplemented("UIApplication.endBackgroundTask(_:)") }
+    nonisolated open func isDefault(_ category: UIApplication.Category) throws -> Bool { nashiUnimplemented("UIApplication.isDefault(_:)") }
+    open func setAlternateIconName(_ alternateIconName: String?, completionHandler: (@Sendable ((any Error)?) -> Void)? = nil) { nashiUnimplemented("UIApplication.setAlternateIconName(_:completionHandler:)") }
+    open func setAlternateIconName(_ alternateIconName: String?) async throws { nashiUnimplemented("UIApplication.setAlternateIconName(_:)") }
+    open func requestSceneSessionRefresh(_ sceneSession: UISceneSession) { nashiUnimplemented("UIApplication.requestSceneSessionRefresh(_:)") }
+    open func registerForRemoteNotifications() { nashiUnimplemented("UIApplication.registerForRemoteNotifications()") }
+    open func unregisterForRemoteNotifications() { nashiUnimplemented("UIApplication.unregisterForRemoteNotifications()") }
+    open func extendStateRestoration() { nashiUnimplemented("UIApplication.extendStateRestoration()") }
+    open func completeStateRestoration() { nashiUnimplemented("UIApplication.completeStateRestoration()") }
+    open func ignoreSnapshotOnNextApplicationLaunch() { nashiUnimplemented("UIApplication.ignoreSnapshotOnNextApplicationLaunch()") }
+    open func beginReceivingRemoteControlEvents() { nashiUnimplemented("UIApplication.beginReceivingRemoteControlEvents()") }
+    open func endReceivingRemoteControlEvents() { nashiUnimplemented("UIApplication.endReceivingRemoteControlEvents()") }
+
+    // Deprecated members.
+    nonisolated open func canOpenURL(_ url: URL) -> Bool { nashiUnimplemented("UIApplication.canOpenURL(_:)") }
+    open func openURL(_ url: URL) -> Bool { nashiUnimplemented("UIApplication.openURL(_:)") }
+    open var applicationIconBadgeNumber: Int {
+        get { nashiUnimplemented("UIApplication.applicationIconBadgeNumber") }
+        set { nashiUnimplemented("UIApplication.applicationIconBadgeNumber") }
+    }
+    open var isNetworkActivityIndicatorVisible: Bool {
+        get { nashiUnimplemented("UIApplication.isNetworkActivityIndicatorVisible") }
+        set { nashiUnimplemented("UIApplication.isNetworkActivityIndicatorVisible") }
+    }
+    open var isStatusBarHidden: Bool {
+        get { nashiUnimplemented("UIApplication.isStatusBarHidden") }
+        set { nashiUnimplemented("UIApplication.isStatusBarHidden") }
+    }
+    open var statusBarHidden: Bool {
+        get { nashiUnimplemented("UIApplication.statusBarHidden") }
+        set { nashiUnimplemented("UIApplication.statusBarHidden") }
+    }
+    open var isIgnoringInteractionEvents: Bool { nashiUnimplemented("UIApplication.isIgnoringInteractionEvents") }
+    open var keyWindow: UIWindow? { nashiUnimplemented("UIApplication.keyWindow") }
+    open var statusBarFrame: CGRect { nashiUnimplemented("UIApplication.statusBarFrame") }
+    open var statusBarOrientationAnimationDuration: TimeInterval { nashiUnimplemented("UIApplication.statusBarOrientationAnimationDuration") }
+    open func beginIgnoringInteractionEvents() { nashiUnimplemented("UIApplication.beginIgnoringInteractionEvents()") }
+    open func endIgnoringInteractionEvents() { nashiUnimplemented("UIApplication.endIgnoringInteractionEvents()") }
+    open func cancelAllLocalNotifications() { nashiUnimplemented("UIApplication.cancelAllLocalNotifications()") }
+    open func clearKeepAliveTimeout() { nashiUnimplemented("UIApplication.clearKeepAliveTimeout()") }
+    open func setMinimumBackgroundFetchInterval(_ minimumBackgroundFetchInterval: TimeInterval) { nashiUnimplemented("UIApplication.setMinimumBackgroundFetchInterval(_:)") }
+    open func setKeepAliveTimeout(_ timeout: TimeInterval, handler keepAliveHandler: (() -> Void)? = nil) -> Bool { nashiUnimplemented("UIApplication.setKeepAliveTimeout(_:handler:)") }
+    open func setNewsstandIconImage(_ image: UIImage?) { nashiUnimplemented("UIApplication.setNewsstandIconImage(_:)") }
+    nonisolated open class var willChangeStatusBarFrameNotification: NSNotification.Name { nashiUnimplemented("UIApplication.willChangeStatusBarFrameNotification") }
+    nonisolated open class var didChangeStatusBarFrameNotification: NSNotification.Name { nashiUnimplemented("UIApplication.didChangeStatusBarFrameNotification") }
+    nonisolated open class var willChangeStatusBarOrientationNotification: NSNotification.Name { nashiUnimplemented("UIApplication.willChangeStatusBarOrientationNotification") }
+    nonisolated open class var didChangeStatusBarOrientationNotification: NSNotification.Name { nashiUnimplemented("UIApplication.didChangeStatusBarOrientationNotification") }
+    nonisolated open class var statusBarFrameUserInfoKey: String { nashiUnimplemented("UIApplication.statusBarFrameUserInfoKey") }
+    nonisolated open class var statusBarOrientationUserInfoKey: String { nashiUnimplemented("UIApplication.statusBarOrientationUserInfoKey") }
+
     nonisolated open class var didFinishLaunchingNotification: NSNotification.Name {
         NSNotification.Name(rawValue: "UIApplicationDidFinishLaunchingNotification")
     }
@@ -379,6 +467,112 @@ public protocol UIApplicationDelegate: NSObjectProtocol {
 
     @objc(application:configurationForConnectingSceneSession:options:)
     optional func application(_ application: UIApplication, configurationForConnecting connectingSceneSession: UISceneSession, options: UIScene.ConnectionOptions) -> UISceneConfiguration
+
+    // Requirements of docs/spec/UIKit/UIApplication.md. A requirement has no body.
+    @objc(applicationDidFinishLaunching:)
+    optional func applicationDidFinishLaunching(_ application: UIApplication)
+
+    @objc(applicationWillResignActive:)
+    optional func applicationWillResignActive(_ application: UIApplication)
+
+    @objc(applicationDidEnterBackground:)
+    optional func applicationDidEnterBackground(_ application: UIApplication)
+
+    @objc(applicationWillEnterForeground:)
+    optional func applicationWillEnterForeground(_ application: UIApplication)
+
+    @objc(applicationWillTerminate:)
+    optional func applicationWillTerminate(_ application: UIApplication)
+
+    @objc(applicationProtectedDataDidBecomeAvailable:)
+    optional func applicationProtectedDataDidBecomeAvailable(_ application: UIApplication)
+
+    @objc(applicationProtectedDataWillBecomeUnavailable:)
+    optional func applicationProtectedDataWillBecomeUnavailable(_ application: UIApplication)
+
+    @objc(applicationDidReceiveMemoryWarning:)
+    optional func applicationDidReceiveMemoryWarning(_ application: UIApplication)
+
+    @objc(applicationSignificantTimeChange:)
+    optional func applicationSignificantTimeChange(_ application: UIApplication)
+
+    @objc(applicationShouldRequestHealthAuthorization:)
+    optional func applicationShouldRequestHealthAuthorization(_ application: UIApplication)
+
+    @objc(applicationShouldAutomaticallyLocalizeKeyCommands:)
+    optional func applicationShouldAutomaticallyLocalizeKeyCommands(_ application: UIApplication) -> Bool
+
+    @objc(application:didDiscardSceneSessions:)
+    optional func application(_ application: UIApplication, didDiscardSceneSessions sceneSessions: Set<UISceneSession>)
+
+    @objc(application:shouldSaveSecureApplicationState:)
+    optional func application(_ application: UIApplication, shouldSaveSecureApplicationState coder: NSCoder) -> Bool
+
+    @objc(application:shouldRestoreSecureApplicationState:)
+    optional func application(_ application: UIApplication, shouldRestoreSecureApplicationState coder: NSCoder) -> Bool
+
+    @objc(application:shouldSaveApplicationState:)
+    optional func application(_ application: UIApplication, shouldSaveApplicationState coder: NSCoder) -> Bool
+
+    @objc(application:shouldRestoreApplicationState:)
+    optional func application(_ application: UIApplication, shouldRestoreApplicationState coder: NSCoder) -> Bool
+
+    @objc(application:viewControllerWithRestorationIdentifierPath:coder:)
+    optional func application(_ application: UIApplication, viewControllerWithRestorationIdentifierPath identifierComponents: [String], coder: NSCoder) -> UIViewController?
+
+    @objc(application:willEncodeRestorableStateWithCoder:)
+    optional func application(_ application: UIApplication, willEncodeRestorableStateWith coder: NSCoder)
+
+    @objc(application:didDecodeRestorableStateWithCoder:)
+    optional func application(_ application: UIApplication, didDecodeRestorableStateWith coder: NSCoder)
+
+    @objc(application:handleEventsForBackgroundURLSession:completionHandler:)
+    optional func application(_ application: UIApplication, handleEventsForBackgroundURLSession identifier: String, completionHandler: @escaping () -> Void)
+
+    @objc(application:didRegisterForRemoteNotificationsWithDeviceToken:)
+    optional func application(_ application: UIApplication, didRegisterForRemoteNotificationsWithDeviceToken deviceToken: Data)
+
+    @objc(application:didFailToRegisterForRemoteNotificationsWithError:)
+    optional func application(_ application: UIApplication, didFailToRegisterForRemoteNotificationsWithError error: any Error)
+
+    @objc(application:didReceiveRemoteNotification:)
+    optional func application(_ application: UIApplication, didReceiveRemoteNotification userInfo: [AnyHashable: Any])
+
+    @objc(application:handleActionWithIdentifier:forRemoteNotification:completionHandler:)
+    optional func application(_ application: UIApplication, handleActionWithIdentifier identifier: String?, forRemoteNotification userInfo: [AnyHashable: Any], completionHandler: @escaping () -> Void)
+
+    @objc(application:handleActionWithIdentifier:forRemoteNotification:withResponseInfo:completionHandler:)
+    optional func application(_ application: UIApplication, handleActionWithIdentifier identifier: String?, forRemoteNotification userInfo: [AnyHashable: Any], withResponseInfo responseInfo: [AnyHashable: Any], completionHandler: @escaping () -> Void)
+
+    @objc(application:handleWatchKitExtensionRequest:reply:)
+    optional func application(_ application: UIApplication, handleWatchKitExtensionRequest userInfo: [AnyHashable: Any]?, reply: @escaping ([AnyHashable: Any]?) -> Void)
+
+    @objc(application:shouldAllowExtensionPointIdentifier:)
+    optional func application(_ application: UIApplication, shouldAllowExtensionPointIdentifier extensionPointIdentifier: UIApplication.ExtensionPointIdentifier) -> Bool
+
+    @objc(application:handleOpenURL:)
+    optional func application(_ application: UIApplication, handleOpen url: URL) -> Bool
+
+    @objc(application:openURL:sourceApplication:annotation:)
+    optional func application(_ application: UIApplication, open url: URL, sourceApplication: String?, annotation: Any) -> Bool
+
+    @objc(application:openURL:options:)
+    optional func application(_ app: UIApplication, open url: URL, options: [UIApplication.OpenURLOptionsKey: Any]) -> Bool
+
+    @objc(application:willChangeStatusBarFrame:)
+    optional func application(_ application: UIApplication, willChangeStatusBarFrame newStatusBarFrame: CGRect)
+
+    @objc(application:didChangeStatusBarFrame:)
+    optional func application(_ application: UIApplication, didChangeStatusBarFrame oldStatusBarFrame: CGRect)
+
+    @objc(application:willContinueUserActivityWithType:)
+    optional func application(_ application: UIApplication, willContinueUserActivityWithType userActivityType: String) -> Bool
+
+    @objc(application:didUpdateUserActivity:)
+    optional func application(_ application: UIApplication, didUpdate userActivity: NSUserActivity)
+
+    @objc(application:didFailToContinueUserActivityWithType:error:)
+    optional func application(_ application: UIApplication, didFailToContinueUserActivityWithType userActivityType: String, error: any Error)
 
     @objc optional var window: UIWindow? { get set }
 }
