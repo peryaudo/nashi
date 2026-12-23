@@ -28,3 +28,6 @@ Not specified by this area:
 
 - The system trait types (`UITraitUserInterfaceStyle`, `UITraitPreferredContentSizeCategory` and the rest), which the
   target apps name when they register for trait changes, and `UITraitBridgedEnvironmentKey`.
+- Review finding open, not verified against the oracle: `Sources/UIKit/UITraitCollection.swift`:172: `UITraitCollection.current` is not set to a view's traits during its drawing and layout callbacks (`draw(_:)`, `layoutSubviews()`), so in a view whose style differs from the device's it reads the device's traits.
+- Review finding open, not verified against the oracle: `Sources/UIKit/UITraitCollection.swift`:155: `UITraitCollection.description` for a `userInterfaceStyle` other than `.dark`, including `.light` and raw values outside the cases, is unverified.
+- Review finding open, not verified against the oracle: `Sources/UIKit/UITraitValues.swift`:230: `changedTraits(from:)` between collections that differ in `hdrHeadroomUsageLimit`: the trait's place in the list and its `name` and `identifier` are unverified.

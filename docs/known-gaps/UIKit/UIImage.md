@@ -266,3 +266,5 @@ is at hand. Names built at run time are not counted.
 | `w.square.fill` | 0 | 1 |
 | `xmark.seal` | 0 | 1 |
 | `xmark.seal.fill` | 1 | 1 |
+
+- Review finding open, not verified against the oracle: `Sources/UIKit/UIImage.swift`:13: Equality and hashing of `UIImage.Configuration`, for example of two reads of `UITraitCollection.imageConfiguration` from one collection, are unverified.
