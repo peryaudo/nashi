@@ -305,8 +305,8 @@ text above calls one of them quarantined, it is history. What the last two asked
 ## The shapes behind the bar's buttons
 
 - `sheet_close_fill_settled` fails on `shapeFrames` alone: the oracle's shape around `Close` is 75 wide at x 311, the target's 71.666667 at
-  314.333333. The target's shape is 28 points wider than its own text, which the replacement font draws narrower than 47; no golden records the
-  text's width or font there.
+  314.333333. The target's shape is 28 points wider than its own text. That leaves 47 points of the oracle's 75 for the text in Apple's font,
+  against 43.666667 for the text in the replacement font; no golden records the oracle's text width or font there.
 - `paired_text_capsule_points` fails on `shapeFrames` alone: the oracle's shape around `Edit` and `Add` is 112 wide at x 274, the target's
   107.666667 at 278.333333, from the replacement font's text widths.
 - `swatch_label_capsule_points` does not build: the target declares no `Color.RGBColorSpace`, so no `Color(.sRGB, red:green:blue:)`, a type of
