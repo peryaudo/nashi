@@ -41,6 +41,11 @@ func probe_CoreText_FontRegistration_scope_persistent(_ r: Recorder) {
             "code": error.code,
             "keys": error.userInfo.keys.sorted()
         ]
+        for (key, label) in [("NSLocalizedDescription", "description"), ("NSLocalizedFailureReason", "reason")] {
+            if let text = error.userInfo[key] as? String {
+                result[label] = text.split(separator: " ").map { $0.contains("/") ? "<path>" : String($0) }.joined(separator: " ")
+            }
+        }
         if let value = error.userInfo[kCTFontManagerErrorFontURLsKey as String] {
             if let elements = value as? [Any] {
                 result["urls"] = elements.map { element -> String in
@@ -144,4 +149,13 @@ func probe_CoreText_FontRegistration_scope_persistent(_ r: Recorder) {
     CTFontManagerUnregisterFontURLs([bold] as CFArray, scope, handler(undo))
     settle(undo, 0.2)
     report(undo, "arrayUndone")
+
+    let both = Log()
+    CTFontManagerRegisterFontURLs([regular, bold] as CFArray, .persistent, true, handler(both))
+    settle(both, 0.15)
+    report(both, "twoRegister")
+    let neither = Log()
+    CTFontManagerUnregisterFontURLs([regular, bold] as CFArray, .persistent, handler(neither))
+    settle(neither, 0.15)
+    report(neither, "twoUnregister")
 }

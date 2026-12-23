@@ -104,9 +104,11 @@ Goldens in `conformance/goldens/CoreText/LineMeasure/`.
 - Every probe undoes each registration it made, in every scope it used, before it ends, whatever the answers. A
   persistent registration outlives the process: unregister at the start too.
 - Of the two lists record only whether `LiberationSans`, `LiberationSans-Bold`, `Liberation Sans` and the BIZ names
-  are in them, how often each occurs, and differences of counts. Never a list or a total.
+  are in them, how often each occurs, differences of counts, and which of two test names comes first. Never a
+  list or a total.
 - Of a URL record the last path component or its index in the input, never a path. Of an error record domain, code
-  and the keys of `userInfo`, not its description.
+  and the keys of `userInfo`. The localized description and failure reason are recorded under the run's standing
+  language (`en_US_POSIX`), which fixes them for the process; a word that holds a path is replaced by `<path>`.
 - A handler may run after the call returns or on another thread: wait for `done` with a time limit, and record
   whether it had been called when the call returned.
 
@@ -178,20 +180,26 @@ The lists
 - U23. A font registered with `enabled` false is listed (`disabled_registration`); a persistent registration is
   refused, so it adds nothing (`scope_persistent`).
 
+## Asked, not yet answered
+
+The goldens predate these records; the target's present choice is named with each.
+
+- The localized description and failure reason of the codes 101, 104, 105, 201, 302, 305 and 307. The target's
+  words are its own.
+- `none` against `process`: whether one undoes the other's registration (`cross_scope_*`). The target treats them
+  as one.
+- The raw values 4, 5 and `UInt32.max` in the four calls (`scope_raw_three`). The target traps.
+- The persistent scope with a missing file or a text file (`register_array_missing_file`,
+  `register_array_text_file`), two URLs (`scope_persistent`) and an empty array (`register_array_empty`). The
+  target answers for the scope, gives one error of 302 for each URL and the POSIX error for the empty array.
+- Which of two test families, and of two faces, comes first in the lists (`list_family_both_faces`). The target
+  sorts both by `String` order.
+
 ## Not probed
 
 The target's choice is named with each; the inputs given would settle it.
 
-- The text of the localized description and failure reason: the probes record the keys only. The target's words are
-  its own. Record both strings of each error.
-- The order of the two lists. The target sorts by `String` order; only registered fonts are listed. Record the
-  relative order of two test families and of the faces of each.
-- `none` against `process`: whether one undoes the other's registration. The target treats them as one. Register in
-  one, unregister in the other.
-- `persistent` and the raw value 3 with a missing file or a file that is no font: the target answers for the scope.
-- The persistent array calls with two URLs: the target gives one error of 302 for each. An empty array in a refused
-  scope: the target gives the POSIX error.
-- A scope of raw value 4 or more: the target traps. Record codes for 4, 5 and `UInt32.max`.
+- The raw value 3 with a missing file or a file that is no font: the target answers for the scope.
 - A file that may not be read: the target answers 102 (D8's `insufficientPermissions`).
 - Unregistering a URL that is not a file URL: the target answers 201.
 - The same file by another spelling of its path: the target compares the path text, so registering it answers 305

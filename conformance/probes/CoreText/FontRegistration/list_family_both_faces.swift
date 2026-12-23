@@ -108,7 +108,7 @@ func probe_CoreText_FontRegistration_list_family_both_faces(_ r: Recorder) {
     let psBefore = postScriptNames().count
     let familiesBefore = familyNames().count
     let log = Log()
-    CTFontManagerRegisterFontURLs([regular, bold] as CFArray, .process, true, handler(log))
+    CTFontManagerRegisterFontURLs([bold, regular] as CFArray, .process, true, handler(log))
     settle(log)
     let ps = postScriptNames()
     let families = familyNames()
@@ -117,4 +117,10 @@ func probe_CoreText_FontRegistration_list_family_both_faces(_ r: Recorder) {
     r.record("family", occurrences(families, "Liberation Sans"))
     r.record("psAdded", ps.count - psBefore)
     r.record("familiesAdded", families.count - familiesBefore)
+    if let first = ps.firstIndex(of: "LiberationSans"), let second = ps.firstIndex(of: "LiberationSans-Bold") {
+        r.record("regularBeforeBold", first < second)
+    }
+    if let first = families.firstIndex(of: "BIZ UDGothic"), let second = families.firstIndex(of: "Liberation Sans") {
+        r.record("bizBeforeLiberation", first < second)
+    }
 }

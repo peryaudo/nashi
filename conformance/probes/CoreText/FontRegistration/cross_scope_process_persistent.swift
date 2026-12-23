@@ -80,4 +80,10 @@ func probe_CoreText_FontRegistration_cross_scope_process_persistent(_ r: Recorde
     r.record("otherScope", unregisterOne(regular, .persistent))
     r.record("found", found("LiberationSans"))
     r.record("ownScope", unregisterOne(regular, .process))
+    cleanup([regular])
+    r.record("noneCase.register", registerOne(regular, .process))
+    r.record("noneCase.otherScope", unregisterOne(regular, .none))
+    r.record("noneCase.found", found("LiberationSans"))
+    r.record("noneCase.ownScope", unregisterOne(regular, .process))
+    r.record("noneCase.foundAfter", found("LiberationSans"))
 }

@@ -41,6 +41,11 @@ func probe_CoreText_FontRegistration_scope_raw_three(_ r: Recorder) {
             "code": error.code,
             "keys": error.userInfo.keys.sorted()
         ]
+        for (key, label) in [("NSLocalizedDescription", "description"), ("NSLocalizedFailureReason", "reason")] {
+            if let text = error.userInfo[key] as? String {
+                result[label] = text.split(separator: " ").map { $0.contains("/") ? "<path>" : String($0) }.joined(separator: " ")
+            }
+        }
         if let value = error.userInfo[kCTFontManagerErrorFontURLsKey as String] {
             if let elements = value as? [Any] {
                 result["urls"] = elements.map { element -> String in
@@ -117,17 +122,25 @@ func probe_CoreText_FontRegistration_scope_raw_three(_ r: Recorder) {
     cleanup([regular, bold])
     defer { cleanup([regular, bold]) }
 
-    guard let scope = CTFontManagerScope(rawValue: 3) else {
-        r.record("scopeValue", false)
-        return
+    for raw: UInt32 in [3, 4, 5, UInt32.max] {
+        let prefix = raw == 3 ? "" : String(raw) + "."
+        guard let scope = CTFontManagerScope(rawValue: raw) else {
+            r.record(prefix + "scopeValue", false)
+            continue
+        }
+        r.record(prefix + "single", registerOne(regular, scope))
+        r.record(prefix + "found", found("LiberationSans"))
+        r.record(prefix + "undone", unregisterOne(regular, scope))
+        let log = Log()
+        CTFontManagerRegisterFontURLs([regular] as CFArray, scope, true, handler(log))
+        settle(log, 0.1)
+        report(log, prefix + "array")
+        r.record(prefix + "arrayFound", found("LiberationSans"))
+        let undo = Log()
+        CTFontManagerUnregisterFontURLs([regular] as CFArray, scope, handler(undo))
+        settle(undo, 0.1)
+        report(undo, prefix + "arrayUndone")
+        _ = CTFontManagerUnregisterFontsForURL(regular as CFURL, scope, nil)
+        cleanup([regular])
     }
-    defer { _ = CTFontManagerUnregisterFontsForURL(regular as CFURL, scope, nil) }
-    r.record("single", registerOne(regular, scope))
-    r.record("found", found("LiberationSans"))
-    r.record("undone", unregisterOne(regular, scope))
-    let log = Log()
-    CTFontManagerRegisterFontURLs([regular] as CFArray, scope, true, handler(log))
-    settle(log)
-    report(log, "array")
-    r.record("arrayFound", found("LiberationSans"))
 }

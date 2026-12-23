@@ -20,6 +20,11 @@ func probe_CoreText_FontRegistration_register_array_missing_file(_ r: Recorder) 
             "code": error.code,
             "keys": error.userInfo.keys.sorted()
         ]
+        for (key, label) in [("NSLocalizedDescription", "description"), ("NSLocalizedFailureReason", "reason")] {
+            if let text = error.userInfo[key] as? String {
+                result[label] = text.split(separator: " ").map { $0.contains("/") ? "<path>" : String($0) }.joined(separator: " ")
+            }
+        }
         if let value = error.userInfo[kCTFontManagerErrorFontURLsKey as String] {
             if let elements = value as? [Any] {
                 result["urls"] = elements.map { element -> String in
@@ -116,5 +121,7 @@ func probe_CoreText_FontRegistration_register_array_missing_file(_ r: Recorder) 
     settle(log)
     report(log, "array")
     r.record("single", registerOne(url, .process))
+    cleanup([url])
+    r.record("persistentSingle", registerOne(url, .persistent))
     cleanup([url])
 }

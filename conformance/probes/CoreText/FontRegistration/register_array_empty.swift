@@ -72,4 +72,12 @@ func probe_CoreText_FontRegistration_register_array_empty(_ r: Recorder) {
     CTFontManagerUnregisterFontURLs([URL]() as CFArray, .process, handler(other))
     settle(other)
     report(other, "unregister")
+    let kept = Log()
+    CTFontManagerRegisterFontURLs([URL]() as CFArray, .persistent, true, handler(kept))
+    settle(kept, 0.2)
+    report(kept, "persistentRegister")
+    let dropped = Log()
+    CTFontManagerUnregisterFontURLs([URL]() as CFArray, .persistent, handler(dropped))
+    settle(dropped, 0.2)
+    report(dropped, "persistentUnregister")
 }
