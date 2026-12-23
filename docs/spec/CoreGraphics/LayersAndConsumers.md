@@ -160,3 +160,16 @@ Values and identity:
 ## Oracle answers
 
 None yet.
+
+## Ended the process
+
+- A `CGDataConsumer` made by `init(info:cbks:)` with `putBytes` nil, a `releaseConsumer` and a
+  non-nil `info`, held only inside an autorelease pool that then drains, with nothing written to it:
+  the oracle host's process ended, with no message, in each of two runs. The report does not say
+  whether the initializer or the consumer's release was the ending call. No general precondition can
+  be given.
+- One step short: the same initializer with the consumer never released
+  (`callbacks_without_writer_held`, with and without `releaseConsumer`).
+- Nearest inputs: `putBytes` present with `releaseConsumer` nil and `info` nil, released after
+  writing (`callbacks_nil_info`); both callbacks present, released unused (`release_timing`).
+
