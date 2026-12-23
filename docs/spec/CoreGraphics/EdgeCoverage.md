@@ -57,11 +57,13 @@ was absent on the target. The target implementation now declares both antialiasi
 uses the U2–U5 rectangle coverage rules, U9–U10 source color rounding and U12 clip mask
 multiplication. `make conform FILTER=CoreGraphics/EdgeCoverage` reported 36/56 PASS (20 FAIL)
 on the Nashi target. All controls, compile probes, axis-aligned and rotated rectangle probes
-pass. The remaining curved-edge differences are recorded in `docs/known-gaps/CoreGraphics/EdgeCoverage.md`.
+pass. Curved edges follow `docs/spec/CoreGraphics/CurveCoverage.md`; with them the area reports
+56/57 PASS, and the one left is in `docs/known-gaps/CoreGraphics/EdgeCoverage.md`.
 
 The axis-aligned rectangle rule recognizes the four geometric corners, including when the
 outline is implicitly closed or includes redundant collinear vertices. The FreeType outline
-rasterizer selected in ADR-0253 handles other contours, including slanted edges and curves.
+rasterizer selected in ADR-0253 handles other contours, including slanted edges and curves
+(curves as chords, CurveCoverage memo).
 On straight-edged outlines it renders at 16 times device resolution (1/1024 device pixel
 coordinate steps) and averages coverage back to device pixels, using clipped raster tiles of at
 most 2048 by 2048 samples. Tile traversal is restricted to the outline's pixel bounds within
@@ -73,7 +75,7 @@ substantially finer coordinates than the 1/255 byte coverage scale of U6, regard
 count or contour closure. The existing dense-contour
 fallback, needed beyond FreeType's outline capacity, uses the same coordinate precision.
 All six rotated-rectangle probes differ by at most one byte from their goldens in the revised
-target run. Curved edges retain native FreeType coordinates.
+target run.
 A regression run of
 `make conform FILTER=CoreGraphics/BitmapContext` reported 227/230 PASS (3 FAIL),
 with the same three nonfinite extent failures recorded in that area's known gaps.
@@ -225,11 +227,12 @@ statement of how CoreGraphics computes; another rule with the same bytes is not 
   bytes at the top left are 19, 139, 213, 243 and 19, 139, 212, 243. Bytes that mirror each other
   can differ by 1: row 4 of (2, 4) has 139 at column 2 and 138 at column 13. The sums of alpha over
   255 are 105.99, 112.87 and 112.87 pixels, where true quarter ellipses give 106.27, 113.13 and
-  113.13. The Bézier control points and their subdivision are open.
+  113.13. A model of the control points and chords that fits these probes to 1 byte is in the
+  CurveCoverage memo (R0–R2).
 - U8 (B9, `u8_circle_explicit_path`). `fillEllipse(in:)` and filling `CGPath(ellipseIn:)` agree in
   every pixel. The top nonempty row is 36, 131, 179, 179, 131, 36 in columns 5 through 10. Mirrored
   bytes can differ by 1 (row 6, columns 2 and 13: 14 and 13). The sum of alpha is 94.45 pixels, a
-  true circle's 95.03. The control points and their subdivision are open.
+  true circle's 95.03. The CurveCoverage memo's R0–R2 fit this to 1 byte.
 - U9, U10. One rule reproduces the single fills whose coverage byte k is known from an opaque
   twin: B2, B6, B8, B10, B12 and `u9_*`. First the premultiplied color becomes bytes,
   S = ⌊255 × component × alpha⌉ and ⌊255 × alpha⌉ for alpha. Then each byte of the pixel is
@@ -404,8 +407,8 @@ inputs that would settle it, except where the cell says that another golden answ
 
 ## Not probed
 
-- The control points and the subdivision of circles and rounded corners (U7, U8): would need the
-  same shapes as explicit Bézier paths with candidate control points, compared with B7 and B9.
+- The curve construction, chords and coverage (U7, U8) beyond the fit of the CurveCoverage memo,
+  which lists the inputs that would tell its candidates apart.
 - Whether a curve's approximation depends on the flatness [FL]: would need B9 at several values.
 - What decides the last unit on slanted and curved edges (U6): would need single triangles whose
   area in a pixel is known and steps by less than 1/255. Equivalent rotated rectangles made
