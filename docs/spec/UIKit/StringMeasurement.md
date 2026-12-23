@@ -194,7 +194,8 @@ Probes are of `conformance/probes/UIKit/StringMeasurement/`; BIZ is BIZ UDGothic
   typographic rectangle. A blank glyph is an empty rectangle at its position, which the union takes only after another
   glyph: " " and "" give zero, "   " x and width 4.445313 (`glyph_bounds_plain`, `glyph_bounds_fragment`,
   `glyph_bounds_blank`, `glyph_bounds_wrapped_and_narrow`). Those several lines are all of them,
-  whatever the height limit, each with its trailing space (`glyph_bounds_wrapped_and_narrow`).
+  whatever the height limit, each with its trailing space; with `truncatesLastVisibleLine` as well, the height limit
+  drops and cuts lines as in U14 and the rectangle is typographic (`glyph_bounds_wrapped_and_narrow`).
 - U14. In fragment mode, when lines are dropped, `truncatesLastVisibleLine` ends the last kept line in the longest
   prefix of the rest of its hard line that fits with U+2026, white space before the ellipsis left out. Without fragment
   mode it does nothing (`truncation_height_limits`, `truncation_long_word`, `truncation_without_fragment_origin`,
@@ -249,8 +250,3 @@ font settles them here.
 Also not probed, with what was chosen:
 
 - Device metrics of one line wider than the width limit in fragment mode: "a" in Liberation at width 5.
-
-Asked after the latest review, awaiting the oracle; until it answers, the target keeps the choice named:
-
-- Device metrics with `truncatesLastVisibleLine` under a height limit smaller than the wrapped lines
-  (`glyph_bounds_wrapped_and_narrow`): no line is dropped, so none is cut.

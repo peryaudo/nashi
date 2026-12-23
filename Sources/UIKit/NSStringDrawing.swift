@@ -349,14 +349,15 @@ struct TextMeasurement {
         let lines = hard.flatMap { wrapped($0, to: limit.width).lines }
         let heights = lines.map { height($0, options) }
 
-        // Device metrics take every line whatever the height, and the ink of a single one.
-        if options.contains(.usesDeviceMetrics) {
-            if lines.count == 1 {
-                var rect = ink(lines[0].range)
-                guard rect.width <= limit.width else { nashiUnimplemented(member) }
-                rect.origin.y = 0
-                return rect
-            }
+        // Device metrics give a single line's ink. Of several lines they take every one whatever
+        // the height, unless the last visible one is to be cut.
+        if options.contains(.usesDeviceMetrics) && lines.count == 1 {
+            var rect = ink(lines[0].range)
+            guard rect.width <= limit.width else { nashiUnimplemented(member) }
+            rect.origin.y = 0
+            return rect
+        }
+        if options.contains(.usesDeviceMetrics) && !options.contains(.truncatesLastVisibleLine) {
             return CGRect(x: 0, y: 0, width: lines.map { min(width($0, trimmed: false), limit.width) }.max()!,
                           height: heights.reduce(0, +))
         }
