@@ -143,6 +143,75 @@ private func observeShapes(_ r: Recorder, _ current: CGContext) {
     }
 }
 
+// Fills of rectangles other than one upright one: through a layer of the view's context, and into a
+// bitmap context of the same scale directly. And the two transforms the layer's context reports.
+private func observeFills(_ r: Recorder, _ current: CGContext, _ scale: Int) {
+    func flippedBitmap() -> CGContext {
+        let c = CGContext(data: nil, width: 16 * scale, height: 16 * scale, bitsPerComponent: 8, bytesPerRow: 0, space: CGColorSpaceCreateDeviceRGB(), bitmapInfo: CGImageAlphaInfo.premultipliedLast.rawValue)!
+        c.translateBy(x: 0, y: CGFloat(16 * scale))
+        c.scaleBy(x: CGFloat(scale), y: CGFloat(-scale))
+        return c
+    }
+    // The alpha of the pixels of the 8 by 8 points from (2, 2), row by row.
+    func block(_ c: CGContext) -> [Double] {
+        let bytes = c.data!.assumingMemoryBound(to: UInt8.self)
+        let range = (2 * scale)..<(10 * scale)
+        return range.flatMap { y in range.map { x in Double(bytes[y * c.bytesPerRow + x * 4 + 3]) / 255 } }
+    }
+    let fills: [(String, (CGContext) -> Void)] = [
+        // Two apart, and two that meet in the middle of a pixel.
+        ("apart", { $0.fill([CGRect(x: 0, y: 0, width: 2.25, height: 4.5), CGRect(x: 4, y: 0, width: 2.5, height: 4.5)]) }),
+        ("meeting", { $0.fill([CGRect(x: 0, y: 0, width: 2.25, height: 4.5), CGRect(x: 2.25, y: 0, width: 2.25, height: 4.5)]) }),
+        ("rotated", { c in
+            c.translateBy(x: 3, y: 0)
+            c.rotate(by: 0.5)
+            c.fill(CGRect(x: 0, y: 0, width: 5, height: 4))
+        }),
+        ("quarterTurn", { c in
+            c.translateBy(x: 6, y: 0)
+            c.rotate(by: .pi / 2)
+            c.fill(CGRect(x: 0, y: 0, width: 4.5, height: 4.5))
+        }),
+        ("sheared", { c in
+            c.concatenate(CGAffineTransform(a: 1, b: 0, c: 0.5, d: 1, tx: 0, ty: 0))
+            c.fill(CGRect(x: 0, y: 0, width: 4.5, height: 4.5))
+        }),
+        ("path", { c in
+            c.addRect(CGRect(x: 0, y: 0, width: 4.5, height: 4.5))
+            c.fillPath()
+        }),
+    ]
+    for (label, fill) in fills {
+        let name = "view\(scale)" + label
+        let layer = CGLayer(current, size: CGSize(width: 10, height: 8), auxiliaryInfo: nil)!
+        let inner = layer.context!
+        inner.setFillColor(red: 1, green: 0, blue: 0, alpha: 1)
+        inner.saveGState()
+        fill(inner)
+        inner.restoreGState()
+        let drawn = flippedBitmap()
+        drawn.draw(layer, at: CGPoint(x: 2, y: 2))
+        r.record(name + "Layer", block(drawn), as: .sample)
+        let direct = flippedBitmap()
+        direct.translateBy(x: 2, y: 2)
+        direct.setFillColor(red: 1, green: 0, blue: 0, alpha: 1)
+        fill(direct)
+        r.record(name + "Direct", block(direct), as: .sample)
+        withExtendedLifetime((drawn, direct)) {}
+    }
+    let inner = CGLayer(current, size: CGSize(width: 10, height: 8), auxiliaryInfo: nil)!.context!
+    func record(_ name: String) {
+        let t = inner.userSpaceToDeviceSpaceTransform
+        let m = inner.ctm
+        r.record("view\(scale)" + name + "Device", [t.a, t.b, t.c, t.d, t.tx, t.ty])
+        r.record("view\(scale)" + name + "User", [m.a, m.b, m.c, m.d, m.tx, m.ty])
+    }
+    record("Fresh")
+    inner.translateBy(x: 3, y: 1)
+    inner.scaleBy(x: 2, y: 0.5)
+    record("Moved")
+}
+
 @MainActor
 private final class LayerDrawingView: UIView {
     var observe: ((CGContext) -> Void)?
@@ -185,6 +254,9 @@ func probe_CoreGraphics_LayersAndConsumers_ctm_rotated_translated_source(_ r: Re
             observeEdges(r, $0, scale)
             if scale == 1 {
                 observeShapes(r, $0)
+            }
+            if scale < 3 {
+                observeFills(r, $0, scale)
             }
         }
         view.layer.setNeedsDisplay()

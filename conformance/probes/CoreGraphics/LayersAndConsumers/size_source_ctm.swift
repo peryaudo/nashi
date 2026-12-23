@@ -16,6 +16,8 @@ private func observeSource(_ r: Recorder, _ name: String, _ source: CGContext, _
     let inner = layer.context!
     let t = inner.ctm
     r.record(name + "Size", layer.size)
+    let d = inner.userSpaceToDeviceSpaceTransform
+    r.record(name + "DeviceTransform", [d.a, d.b, d.c, d.d, d.tx, d.ty])
     r.record(name + "CTM", [t.a, t.b, t.c, t.d, t.tx, t.ty])
     inner.setFillColor(red: 1, green: 0, blue: 0, alpha: 1)
     inner.fill(CGRect(x: 0, y: 0, width: 4.5, height: 4.5))

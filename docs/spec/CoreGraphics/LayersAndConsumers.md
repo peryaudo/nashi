@@ -196,6 +196,16 @@ Probe names are under `CoreGraphics/LayersAndConsumers`; no answer is recorded h
   that overrides `draw(in:)`) at scales 1 and 2, and of a view's `draw(_:)` at scale 1.5
   (`size_source_ctm`).
 
+## Asked after the sixth answers
+
+Probe names are under `CoreGraphics/LayersAndConsumers`; no answer is recorded here yet.
+
+- A view's layer at scales 1 and 2: `fill(_:)` of several rectangles, apart and meeting inside a
+  pixel, a rectangle under a rotated, a quarter-turned and a sheared CTM, and a rectangle filled as a
+  path, each beside a direct fill; and `userSpaceToDeviceSpaceTransform` beside `ctm`, fresh and
+  after a translation and a scale (`ctm_rotated_translated_source`).
+- `userSpaceToDeviceSpaceTransform` of the layers of the other sources (`size_source_ctm`).
+
 ## Ended the process
 
 - A `CGDataConsumer` made by `init(info:cbks:)` with `putBytes` nil, a `releaseConsumer` and a
