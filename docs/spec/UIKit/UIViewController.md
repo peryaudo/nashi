@@ -288,6 +288,7 @@ the question stays there as the description of its probe. In a log, "A > B" mean
   window's top inset is 62 when its bottom is below the screen's, and otherwise 62 minus its y, held to 0 through 62; its bottom
   inset is its overlap with the bottom strip. A root's insets are its overlap with the strips, except that its top is 62 from
   height 480 on, and they are recalculated only when its size changes.
+  This rule is inferred from the geometries above. The inputs listed as open in the gaps file are not verified against the oracle.
 - I3. Hiding the window keeps the insets, and additional insets still count (`hidden_safe_area`). In no window before appearance they are zero,
   also with additional insets (`unattached_safe_area`). The detached manual-layout case A11 gives the observed exception.
 - I4. Additional insets are added edge by edge, at once in the setter, and the sum can be negative (`additional_before_show`,
@@ -872,6 +873,7 @@ the oracle records and what the target gives for the probes that exist.
   time for setup, teardown and recording under R19. The completed
   single-animation pairs are the available observations for the two
   corresponding callback sequences.
+  Raising `CALayer.speed` of the window's layer before `present` is untried (open, not verified against the oracle).
 - A18 does not measure insertion during an animated modal appearance or manual appearance. Use the same markers and
   callback records as A18 with those inputs.
 - The detached manual-layout inset in A11 was observed for a zero-sized outer view. Other detached view sizes and additional insets

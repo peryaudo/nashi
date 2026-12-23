@@ -35,6 +35,25 @@ reported (see "Target diagnostics"); a later judge's output replaces it.
    - Oracle: the edge is stored as assigned, and the same edge of the root's safe area has the same non-finite value, at once and after layout (I4).
    - Target: all twelve pass. For a non-finite frame neither side is recorded.
 
+## Open, not verified against the oracle
+
+The probe set of `UIKit/UIViewControllerWindowInsets` is closed (PROMPT.md §7.6), so these have no probe and no golden. The
+safe-area points are about `UIView.safeAreaInsets` of the root and the window, with both frames and bounds recorded; for them
+the target follows the rule under I2 of the memo, which no recording confirms at these inputs.
+
+1. The end of an animated dismissal requested directly after an animated presentation. An untried way to reach it within
+   the time limit is to raise the public `CALayer.speed` of the window's layer (to 4, say) after the root has appeared and before
+   `present`, then record the same events, `completed`, `clear` and the speed. Whether UIKit honors the speed for these
+   transitions is not known, so it is not established that the oracle cannot record the end. Entry 1 above stays.
+2. Fractional sizes at width 300, x 40, y 100: heights 479.25, 479.5 and 479.75 (the root's top threshold) and 774.25 and 774.5
+   (the window's top change at the bottom of the screen).
+3. Short windows over the top strip at width 300, x 40: initial y 0, 20 and 40 with heights 40, 100, 200, 400 and 479, each
+   moved to y 300 without resizing and then resized by 1 point there. It is open whether an origin-only move keeps the root's
+   insets at these sizes and what the resize gives.
+4. Windows reaching past the bottom of the screen at width 300, x 40: y 700 and 800 with heights 40, 200, 300, 479 and 480,
+   and y 500 with heights 479, 480 and 600.
+5. The root's height threshold at other widths: widths 100 and 402, y 100, heights 479 and 480.
+
 ## Dimmed tint
 
 The rule is in the memo under "Tint behind a sheet". The target dims only for a sheet that the window's root controller
