@@ -4,7 +4,7 @@
 - 2026-12-19 (spec) The C functions that derive a path (`CGPathCreateCopyByStrokingPath`, `CGPathCreateCopyByDashingPath`, `CGPathCreateCopyByUnioningPath`, `CGPathIntersectsPath` and the others cited in `docs/spec/CoreGraphics/PathDerived.md`, "Sources") have no `api-docs` entry: their pages show an Objective-C declaration only, and the thirteen members of `CGPath` cover what they do.
 
 - 2026-12-22 (set operations) `make conform FILTER=CoreGraphics/PathDerived` judges the area on the
-  target: public 304/344 PASS. The 40 that do not pass are named below.
+  target: public 328/360 PASS. The 32 that do not pass are named below.
 
 ## Set operations
 
@@ -13,36 +13,28 @@ curves flattened to a millionth of the operands' size. Every probe of theirs tha
 here with what the oracle records and what the target gives. Paths are written as move, line, curve
 and close.
 
-Start vertex and order. The region and the elements agree; where a contour starts, or which contour
-comes first, does not. Apple's rule is not determined: convex polygons start at their rightmost,
-then highest vertex on the target, which the goldens of rectangles that meet nothing show, but
-merged rectangles start elsewhere in them.
+Start vertex, order, contact and points. The rules are in the memo, "Order of an answer". Regions and
+boxes agree. What no rule covers:
 
-- `set_union_side`, `set_symmetricDifference_side`, `components_side`: oracle starts `M(0 0) L(200 0)`,
-  target `M(200 100) L(0 100)`.
-- `set_union_sliver_milli`, `set_union_sliver_tenth`: oracle starts `M(0 0)`, target at the upper
-  right corner.
-- `set_union_partial_side`, `set_symmetricDifference_partial_side`: oracle starts `M(0 100) L(0 0)`,
-  target `M(100 25) L(200 25)`.
-- `set_symmetricDifference_clockwise`: first contour, oracle from (150, 150), target from (150, 50).
-- `normalize_crossing`, `normalize_stability_crossing`, `components_crossing`: oracle gives the right
-  triangle first, target the left one.
-
-Points and contours. Regions agree.
-
-- `set_union_sliver_nano`, `set_union_sliver_micro`: the oracle keeps a fifth point on the left side
-  (`L(0 100) L(0 100)`, `L(1e-06 100) L(0 100)`), target four.
-- `set_intersection_nested_winding`, `set_intersection_nested_reverse_winding`,
-  `set_subtracting_nested_winding`: the oracle keeps the point (75, 40) inside a straight side,
-  target one line.
-- `set_symmetricDifference_nested_winding`, `..._nested_evenOdd`, `..._nested_reverse_winding`,
-  `..._nested_reverse_evenOdd`, `set_symmetricDifference_half_plane`, `normalize_star_evenOdd`,
-  `normalize_curve_crossing_cubic`: the oracle runs contours that touch at a vertex as one (one or
-  two subpaths), target as separate ones (two to five). For the crossing cubic the oracle records one
-  subpath of 1 line and 3 cubics with box height 74.981963, target two subpaths of 3 cubics and
-  height 75.
-- `set_intersection_half_plane`, `normalize_curve_quadratic`: the oracle has a line element the
-  target leaves to the close (counts 1 line, target 0).
+- Operands with collinear overlapping sides. `set_union_side`, `set_symmetricDifference_side`,
+  `components_side`, `set_union_sliver_milli`, `set_union_sliver_tenth`, `set_union_partial_side`,
+  `set_symmetricDifference_partial_side`, `order_shared_full_side`, `order_shared_partial_side`,
+  `order_shared_sliver_sides`: the start vertex differs (`set_union_side` records `M(0 0)`, the target
+  `M(200 100)`).
+- `set_union_sliver_nano`, `set_union_sliver_micro`, `order_shared_sliver_sides`: the oracle repeats a
+  point, the target does not.
+- A point inside a straight side. `set_intersection_nested_winding`,
+  `set_intersection_nested_reverse_winding`, `set_subtracting_nested_winding`,
+  `set_symmetricDifference_nested_winding`, `set_symmetricDifference_nested_reverse_winding`,
+  `order_straight_side_points`: the oracle keeps (75, 40) or (25, 40), the target gives one line.
+- Two lowest runs. `order_straight_side_points` (`lowY`): the oracle starts after the rightmost run,
+  the target after the leftmost.
+- `order_touching_other_shapes` (`holeTwoCorners`): one contour on the oracle, another walk on the
+  target.
+- `normalize_curve_crossing_cubic`: elements' counts agree, box height 74.981963 recorded, 75 on the
+  target. Apple's curves differ where the cubic crosses itself.
+- `components_crossing`: the elements agree; `contains` of (50, 50), the apex of the left triangle,
+  is false on the oracle and true on the target. It belongs to `CGPath.contains(_:using:)`.
 
 Values.
 
@@ -58,9 +50,6 @@ Values.
   corner, target false, as for every other line the mask leaves whole.
 - `clip_lineSubtracting_reverse`: oracle contains (25, 50) and (75, 50), which lie on neither piece;
   target does not.
-- `clip_lineIntersection_self_crossing`: oracle contains (25, 50), target does not.
-- `clip_lineSubtracting_self_crossing`: oracle contains (25, 50), target does not. Which open
-  subpaths Apple closes is not settled, as under `pattern_closed`.
 
 Nearly touching curves. Operands whose curves nearly run along one another, such as a circle and the
 same circle turned by 1e-9, give a region right within the flattening tolerance, but as thousands of
@@ -78,10 +67,6 @@ Each line gives what the oracle records and what the target gives.
 - `pattern_circle`: first box value -99.038681, target -99.005666. `pattern_cubic`: control box
   height 75.049736, target 75.0. Apple's measure of arc length is not determined (U27); the target
   measures the true length.
-- `pattern_closed`, `pattern_corner`: (15, 2), (35, 2) and (55, 2) are recorded inside the dashed
-  path, target outside. The recorded elements agree; the difference is in `CGPath.contains(_:using:)`
-  on several open subpaths, which the target closes each. Which subpaths Apple closes is not settled
-  by these two goldens.
 - `transform_circle_rotation`, `transform_rectangle_rotation`: rotated coordinates differ in their
   last bits (for example `404d7e80b5843455` recorded, `404d7e80b5843453` on the target). The target
   uses the point transform of `mutableCopy(using:)`; no single order of fused and separate
@@ -92,12 +77,8 @@ Each line gives what the oracle records and what the target gives.
 The probe set of the set operations item is closed (PROMPT.md §7.6, Bound of the review). Each point
 below needs a new probe or a new oracle request.
 
-- Start vertex, contour order, contours that touch and points on straight sides: the `order_*`
-  probes (U63–U69 of the memo) ask them for polygons and await the oracle. No probe records the
-  start or order of merged or separate contours that hold curves.
-- When contours that hold curves and touch at a vertex come out as one subpath: the self-crossing
-  cubic is observed by one public golden (`normalize_curve_crossing_cubic`), which does not
-  determine the rule.
+- Start vertex, contour order and contact of contours that hold curves: the `order_*` probes ask
+  polygons only.
 - `CGPath.contains(_:using:)` on `lineSubtracting` and `lineIntersection` results with several open
   subpaths: no probe records points on and off each piece for horizontal, vertical and slanted
   pieces in both directions under both rules.

@@ -44,7 +44,7 @@ extension CGPath {
     }
 
     public func componentsSeparated(using rule: CGPathFillRule = .winding) -> [CGPath] {
-        PathSets(self).components(of: core, rule: rule).map(Self.derived)
+        PathSets(self).components(of: core, rule: rule).map(Self.region)
     }
 
     public func normalized(using rule: CGPathFillRule = .winding) -> CGPath {
@@ -80,13 +80,21 @@ extension CGPath {
     }
 
     private func combined(_ operation: PathSets.Operation, with other: CGPath, rule: CGPathFillRule) -> CGPath {
-        Self.derived(PathSets(self, other).combined(operation, core, other.core, rule: rule))
+        Self.region(PathSets(self, other).combined(operation, core, other.core, rule: rule))
     }
 
     private func clipped(by other: CGPath, keepingInside: Bool, rule: CGPathFillRule) -> CGPath {
         let result = Self.derived(PathSets(self, other).clippedLines(of: core, by: other.core,
                                                                     keepingInside: keepingInside, rule: rule))
         result.isClippedLine = !result.isEmpty
+        return result
+    }
+
+    // A region's answer is unequal to a built path with the same elements
+    // (PathDerived U29, U34, U39).
+    private static func region(_ core: PathCore) -> CGPath {
+        let result = derived(core)
+        result.isRegion = !result.isEmpty
         return result
     }
 

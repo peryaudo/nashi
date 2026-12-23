@@ -44,22 +44,41 @@ struct PathSets {
             } / 2
         }
 
-        // A convex polygon starts at its rightmost, then highest vertex as an
-        // outline, at its leftmost, then lowest one as a hole (PathDerived U29,
-        // U30, U32, U37, U40, U56). Others keep the start Clipper2 gives.
-        mutating func startConvex() {
-            let area = self.area
-            guard curves.indices.allSatisfy({ i in
-                let a = curves[i], b = curves[(i + 1) % curves.count]
-                return a.points.count == 2 && b.points.count == 2
-                    && (a.points[1] - a.points[0]).cross(b.points[1] - b.points[0]) * area >= 0
-            }) else { return }
-            let order = curves.indices.sorted {
-                let a = curves[$0].points[0], b = curves[$1].points[0]
-                return (a.x, a.y) < (b.x, b.y)
+        // The contour starts at the vertex after the right end of the leftmost
+        // run of its lowest vertices (PathDerived "Order of an answer").
+        mutating func startAboveLowest() {
+            let count = curves.count
+            let points = curves.map { Mesh.rounded($0.points[0]) }
+            var end = points.indices.min { (points[$0].y, points[$0].x) < (points[$1].y, points[$1].x) }!
+            for _ in 0..<count {
+                let next = (end + 1) % count, previous = (end + count - 1) % count
+                if curves[end].points.count == 2 && points[next].y == points[end].y && points[next].x > points[end].x {
+                    end = next
+                } else if curves[previous].points.count == 2 && points[previous].y == points[end].y
+                            && points[previous].x > points[end].x {
+                    end = previous
+                } else {
+                    break
+                }
             }
-            let first = area > 0 ? order.last! : order.first!
+            let first = (end + 1) % count
             curves = Array(curves[first...] + curves[..<first])
+        }
+
+        // Where a contour comes among an answer's: higher tops first, level ones
+        // in the order of the input segment they lie on, then from the left.
+        func rank(in mesh: Mesh) -> (Int64, Int, Int64) {
+            let points = curves.map { Mesh.rounded($0.points[0]) }
+            let top = points.map(\.y).max()!
+            let left = points.indices.filter { points[$0].y == top }.min { points[$0].x < points[$1].x }!
+            var at = curves[left].points[0]
+            let count = curves.count
+            for next in [(left + 1) % count, (left + count - 1) % count] where points[next].y == top {
+                at = (at + curves[next].points[0]) * 0.5
+                break
+            }
+            let segment = mesh.chords.firstIndex { $0.nearest(at).distance <= PathSets.slack }
+            return (-top, segment ?? mesh.chords.count, points[left].x)
         }
 
         // The winding number about a point, or nil for a point on the polygon.
@@ -337,6 +356,98 @@ struct PathSets {
         }
     }
 
+    // Where two contours meet at a crossing of the input, they are one if one
+    // region lies above the point and the other below it, and two otherwise.
+    // Where the input turns, or a horizontal ray meets a slanted one, Clipper2's
+    // choice stays.
+    private static func joined(_ rings: [[NashiClipPoint]], joints: Joints) -> [[NashiClipPoint]] {
+        let points = rings.flatMap { $0 }
+        var previous: [Int] = [], following: [Int] = []
+        for ring in rings {
+            let first = previous.count
+            for i in ring.indices {
+                previous.append(first + (i + ring.count - 1) % ring.count)
+                following.append(first + (i + 1) % ring.count)
+            }
+        }
+        var passages: [Key: [Int]] = [:]
+        for (i, point) in points.enumerated() { passages[Key(x: point.x, y: point.y), default: []].append(i) }
+
+        var next = following
+        for (at, pair) in passages where pair.count == 2 && !joints.corners.contains(at) {
+            func ray(_ i: Int) -> (x: Double, y: Double) {
+                var x = Double(points[i].x - at.x), y = Double(points[i].y - at.y)
+                // Along a curve through its joint, the tangent and not the chord.
+                if let tangent = joints.tangents[at] {
+                    let tx = Double(tangent.x), ty = Double(tangent.y)
+                    let along = x * tx + y * ty
+                    if abs(x * ty - y * tx) < 0.1 * abs(along) { (x, y) = along > 0 ? (tx, ty) : (-tx, -ty) }
+                }
+                return (x, y)
+            }
+            let rays = (pair.map { following[$0] } + pair.map { previous[$0] }).map(ray)
+            if rays.contains(where: { $0.y == 0 }) && rays.contains(where: { $0.x != 0 && $0.y != 0 }) { continue }
+            let ends = rays.map { (angle: atan2($0.y, $0.x), above: $0.y > 0 || $0.y == 0 && $0.x < 0) }
+            let out = Array(ends[..<2]), into = Array(ends[2...])
+            guard Set((out + into).map(\.angle)).count == 4 else { continue }
+            // The incoming ray that closes the region counterclockwise of an outgoing one.
+            func closing(_ i: Int) -> Int? {
+                func turn(_ angle: Double) -> Double {
+                    angle > out[i].angle ? angle - out[i].angle : angle - out[i].angle + 2 * .pi
+                }
+                let first = (out + into).map(\.angle).filter { $0 != out[i].angle }.min { turn($0) < turn($1) }
+                return into.firstIndex { $0.angle == first }
+            }
+            guard let a = closing(0), let b = closing(1), a != b else { continue }
+            let joins = out[0].above == into[a].above && out[1].above == into[b].above
+                && out[0].above != out[1].above
+            // Each passage keeps its own region unless the two are joined.
+            if (a == 0) == joins { next.swapAt(pair[0], pair[1]) }
+        }
+
+        var seen = Array(repeating: false, count: points.count)
+        var result: [[NashiClipPoint]] = []
+        for start in points.indices where !seen[start] {
+            var ring: [NashiClipPoint] = []
+            var i = start
+            while !seen[i] {
+                seen[i] = true
+                ring.append(points[i])
+                i = next[i]
+            }
+            result.append(ring)
+        }
+        return result
+    }
+
+    // The points where the elements of the input meet: those where a contour
+    // changes direction, and the direction of a curve that goes on through one.
+    private struct Joints {
+        var corners: Set<Key> = []
+        var tangents: [Key: CGPoint] = [:]
+    }
+
+    private static func joints(_ contours: [[Bezier]]) -> Joints {
+        var result = Joints()
+        for contour in contours {
+            for (i, curve) in contour.enumerated() {
+                let before = contour[(i + contour.count - 1) % contour.count]
+                let start = curve.points[0], end = before.points.last!
+                let arriving = end - before.points.last { $0 != end }!
+                let leaving = curve.points.first { $0 != start }! - start
+                let point = Mesh.rounded(start)
+                let key = Key(x: point.x, y: point.y)
+                if abs(arriving.cross(leaving)) > 1e-9 * arriving.magnitude * leaving.magnitude
+                    || arriving.x * leaving.x + arriving.y * leaving.y < 0 {
+                    result.corners.insert(key)
+                } else if before.points.count > 2 || curve.points.count > 2 {
+                    result.tangents[key] = leaving
+                }
+            }
+        }
+        return result
+    }
+
     private func restored(_ ring: [NashiClipPoint], mesh: Mesh) -> Loop? {
         var runs: [Run] = []
         for (index, u) in ring.enumerated() {
@@ -428,12 +539,14 @@ struct PathSets {
         let mesh = Mesh()
         let subjects = first.map { mesh.add($0, closed: true, tolerance: tolerance) }
         let clips = second.map { mesh.add($0, closed: true, tolerance: tolerance) }
-        return clip(operation.clipper, rule: rule, mesh: mesh, subjects: subjects, lines: [], clips: clips)
-            .closed.compactMap { ring in
-                var loop = restored(ring, mesh: mesh)
-                loop?.startConvex()
-                return loop
-            }
+        let rings = clip(operation.clipper, rule: rule, mesh: mesh,
+                         subjects: subjects, lines: [], clips: clips).closed
+        let loops = Self.joined(rings, joints: Self.joints(first + second)).compactMap { ring in
+            var loop = restored(ring, mesh: mesh)
+            loop?.startAboveLowest()
+            return loop
+        }
+        return loops.map { ($0, $0.rank(in: mesh)) }.sorted { $0.1 < $1.1 }.map(\.0)
     }
 
     // MARK: - Answers
@@ -471,7 +584,7 @@ struct PathSets {
     }
 
     // Each outline of the filled region with its holes. Deeper outlines come
-    // first, then the higher ones (U55–U57).
+    // first, then in the order of the answer (U55–U57).
     func components(of core: PathCore, rule: CGPathFillRule) -> [PathCore] {
         let all = loops(.union, contours(of: core, closingAll: true).map(\.curves), [], rule: rule)
         let outlines = all.filter { $0.area > 0 }
@@ -483,10 +596,8 @@ struct PathSets {
             let owner = outlines.indices.filter { outlines[$0].surrounds(hole) }.max { depths[$0] < depths[$1] }
             if let owner { members[owner].append(hole) }
         }
-        return outlines.indices.sorted {
-            let a = outlines[$0].bounds, b = outlines[$1].bounds
-            return (depths[$1], b.maxY, a.minX, $0) < (depths[$0], a.maxY, b.minX, $1)
-        }.map { path(members[$0]) }
+        return outlines.indices.sorted { (depths[$1], $0) < (depths[$0], $1) }
+            .map { path(members[$0]) }
     }
 
     // MARK: - Lines

@@ -320,7 +320,7 @@ All derived paths
 
 Start vertex, contour order and points on straight sides. Each probe records, for every case, the
 number of subpaths and the whole element list. "High" and "low" are larger and smaller coordinates.
-No rule is stated until the oracle has answered.
+The answers are under "Order of an answer".
 
 - U63. Start vertex of one convex contour under `normalized`: a quadrilateral with four different
   extreme vertices and its two mirror images, with every vertex first in both directions; triangles
@@ -603,6 +603,47 @@ quadratic, cubic, close. The goldens retain the full numerical records.
   and the result records before and after later mutations agree.
   `independence_{stroke,union}`.
 
+### Order of an answer
+
+What the goldens of U63–U69 record, with the older ones of U29–U47. "Top", "lowest", "above" and
+"below" go by y; "left" and "right" by x.
+
+- Start and direction of the input do not matter. Outlines have positive signed area, holes negative
+  (`order_start_convex_quadrilateral`, `order_start_concave_turns`).
+- A contour starts at the vertex after the right end of the leftmost run of its lowest vertices, going
+  its own way; a run is one vertex or vertices joined by horizontal lines. So a rectangle starts at its
+  top right corner and a rectangular hole at its bottom left
+  (`order_start_convex_{quadrilateral,flat_sides}`, `order_start_concave_{shapes,turns}`,
+  `order_merged_squares_{high,low}`, `order_crossing_{triangles,bowtie}`). `normalize_curve_quadratic`
+  and `set_intersection_half_plane` record the line counts this start gives curved contours.
+- Contours come with the higher top first. Level ones come in the order of the input, receiver first,
+  and two that lie on one input segment from the left (`order_contours_{two_apart,several}`,
+  `order_touching_square_corners`, `order_crossing_bowtie`, `components_corner`).
+- Where the input paths cross at a point two contours share, they are one contour if one region there
+  lies wholly above the point and the other wholly below it, a ray to the left counting as above and
+  one to the right as below; otherwise they stay two. Along a curve the ray is the tangent
+  (`order_crossing_{triangles,bowtie}`, `order_merged_squares_{high,low}`,
+  `normalize_star_evenOdd`, `set_symmetricDifference_nested_evenOdd`,
+  `set_symmetricDifference_half_plane`). Where an input path turns at the point, contours stay as the
+  clipping leaves them (`order_touching_other_shapes`, `apexAlongY`, `holeOnCorner`). So they do
+  where a horizontal ray meets a slanted one, which no golden records.
+- A nonempty answer is unequal to a built path with the same elements (U29, U34, U39).
+- `componentsSeparated` keeps this order among outlines of one depth.
+
+Not covered by a rule; the goldens record it and the target differs:
+
+- Operands with collinear sides that overlap, a shared side or a sliver (`order_shared_{full_side,
+  partial_side,sliver_sides}`): the start and the repeated points differ from case to case, and a
+  union and a symmetric difference of the same region can differ.
+- A point where an input side inside the region meets a horizontal side of the answer is kept at the
+  lower side of the nested squares cut by a horizontal band and dropped at the upper one
+  (`order_straight_side_points`). One arrangement does not say what decides it.
+- A contour with two separate lowest runs: a notched polygon alone starts after the leftmost
+  (`order_start_concave_shapes`, `opensLowY`), the same shape left by a subtraction and a hole of a
+  union after the rightmost (`order_straight_side_points`, `lowY`). The target takes the leftmost.
+- A hole that touches its outline at two corners where both turn (`holeTwoCorners`) is recorded as one
+  contour, which the clipping does not give.
+
 ## Implemented rules
 
 Read from the goldens named above; where they stop, the choice is Nashi's and is listed under
@@ -624,14 +665,13 @@ Read from the goldens named above; where they stop, the choice is Nashi's and is
   power of two with n² · |threshold| ≥ d(d−1)/8 · M, M the longest second difference of the
   control points. A NaN or infinite threshold gives n = 1, zero gives n = 2^17
   (`flatten_threshold_zero`). A recognized rectangle stays one, without the builder's equality.
-- Set operations (U29–U47): Clipper2 (ADR-0289) on each curve cut at equal parameter steps into
+- Set operations (U29–U47, U63–U69): Clipper2 (ADR-0289) on each curve cut at equal parameter steps into
   chords within a millionth of the operands' size. Vertices carry tags naming their chords, and a
   run of edges on one curve becomes that part of the curve; where two curves cross, the point is
   refined on both. Open subpaths are closed, contours with non-finite points left out (U42, U47).
   Quadratics come out as cubics (U34), collinear lines as one. The line back to a contour's start is
-  left to the close. A convex polygon starts at its rightmost, then highest vertex, a hole at its
-  leftmost, then lowest; other contours start where Clipper2 starts them. A rectangle in an answer
-  satisfies `isRect`. `intersects` is true where the intersection is not empty (U61).
+  left to the close. Start, order and contact of contours follow "Order of an answer". A rectangle in
+  an answer satisfies `isRect`. `intersects` is true where the intersection is not empty (U61).
 - Line operations (U48–U54): the parts of each segment inside the normalized mask, by Clipper2,
   in the receiver's order; `lineSubtracting` keeps the rest, and a part along a straight side of the
   mask is outside. A closed subpath left whole stays closed, a cut one goes on through its start.
@@ -639,7 +679,7 @@ Read from the goldens named above; where they stop, the choice is Nashi's and is
   subpaths of such a result (`clip_lineIntersection_cross`), and the result is unequal to a built
   path with the same elements (`clip_lineIntersection_inside`).
 - Components (U55–U57): the contours of the normalized path, each outline with its holes; deeper
-  outlines first, then higher, then further left.
+  outlines first, then in the order of the answer.
 
 ## Ended the process
 
@@ -665,9 +705,13 @@ stands for its input only.
   with a pattern of infinite length, and a segment whose length overflows.
 - The most chords for a positive threshold: the target stops at 2^17 per curve, as for zero.
 - `copy(using:)` with an infinite transform: only NaN is recorded to give nil.
-- The start vertex and order of contours in an answer that the operation cut or merged, and whether
-  contours that touch at a vertex are one: element lists of further crossing, merged and touching
-  polygons would settle it.
+- The start, order and contact of contours that hold curves: whole element lists of merged, separate
+  and self-crossing curved contours, with lowest points at and between their joints, would settle it.
+- Contours that touch where a horizontal side crosses a slanted one: a self-crossing quadrilateral
+  with one horizontal and one slanted side through the point, in each mirror image, would settle it.
+- Level contours from several input segments, holes of several outlines, and a top that is a crossing
+  point: further arrangements of U67.
+- The cases listed as not covered under "Order of an answer".
 - Set operations on curves that nearly touch or nearly coincide: boxes, counts and containment of a
   circle with itself turned by 1e-9 and 1e-3, and with a circle tangent to it.
 - Components: the order of several holes and of components beyond the arrangements of U55–U57, and
