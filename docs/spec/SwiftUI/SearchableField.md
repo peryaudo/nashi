@@ -361,7 +361,7 @@ square. Their drawings, and the gray of the clear mark, are compared with no obs
 An empty field draws its prompt. `SwiftUI/SystemFont/resting_prompt_ink` records the darkest point in the placeholder label's box in the
 light style as (113, 113, 115). The target draws the prompt in that color, opaque. It is darker than what `UIColor.placeholderText`
 (https://developer.apple.com/documentation/uikit/uicolor/placeholdertext) gives over the capsule. In the dark style, which is not observed,
-the target draws the prompt in `UIColor.placeholderText`.
+the target draws the prompt in `UIColor.secondaryLabel`.
 
 An earlier probe, `search_prompt_drawing`, asked for the field's layout and the prompt's pixels together and was discarded after three oracle
 runs did not agree (ADR-0075). `SwiftUI/SystemFont/search_prompt_field_layout` records one field at (33, 803), 336 by 38, with one label,

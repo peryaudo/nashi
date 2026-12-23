@@ -24,7 +24,8 @@ https://developer.apple.com/documentation/swiftui, whose topic lists name the re
 - Row and section settings: `listRowInsets`, `listRowSpacing`, `listSectionSpacing`, `listSectionMargins`, `listRowBackground`, `listRowSeparator` and `listSectionSeparator` with their tints, `listItemTint`,
   `headerProminence`, `badge`, the section index, hover effects; `defaultMinListRowHeight` and `defaultMinListHeaderHeight` in the environment.
 - The look and the touch region of a `Button` or a `NavigationLink` in a row, other than the disclosure mark.
-- Open, not verified against the oracle: the separators and an empty list's background in the dark style, which keep their light colors.
+- Not verified against the oracle: the separators and an empty list's background in the dark style. The target draws `UIColor.separator` and
+  `UIColor.systemBackground` resolved dark.
 - Open, not verified against the oracle: the mark of a link used as a section's header, and of a link holding a `Text` beside other content; the
   mark's color in a disabled row under the dark style.
 - Open, on the target only, cause not examined: after a tap on a value link in a row of a `List` in a `NavigationStack` without a path, an injected
@@ -45,8 +46,7 @@ The behavior is in [the memo](../../spec/SwiftUI/List.md#section-header-text-m14
   gives 95.333.
 - A plain list's header does not stay at the top while its section scrolls on the target (S7 records that the header leaves the visible set; a pinned header is not probed).
 - A foreground style reaches SwiftUI's text and unpainted shapes only; text fields, controls, bar titles and bar buttons keep their own colors.
-- Under a dark style, SwiftUI content and dynamic backgrounds follow it, but controls, bars, search bars, text views, template images, `Divider`, `ProgressView`,
-  `Toggle`, `Slider`, a segmented `Picker` and the chrome of a `NavigationStack` are drawn in their light colors. The scroll indicator, invisible at rest, keeps
+- The system's parts under a dark style are not observed ([Appearance](Appearance.md#the-dark-style)). The scroll indicator, invisible at rest, keeps
   its light value.
 - Open, not verified against the oracle (the probe set is closed): the values of `.blue`, `.brown`, `.cyan`, `.gray`, `.green`, `.indigo`, `.mint`, `.orange`, `.pink`, `.purple`, `.teal` and `.yellow`, and
   the drawing of the `Font.Weight` members `ultraLight`, `thin`, `medium`, `heavy` and `black`. All are declared and trap.

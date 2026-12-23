@@ -270,12 +270,11 @@ private final class NavigationBackButton: UIView {
         updateShape()
     }
 
-    // The shape is recorded in the light appearance only (NavigationStack memo, "The shape behind the back button").
     private func updateShape() {
         shape?.removeFromSuperlayer()
         shape = nil
-        guard showsShape, styleTraits.userInterfaceStyle != .dark else { return }
-        let added = nashiMakeBarShapeLayer(bounds)
+        guard showsShape else { return }
+        let added = nashiMakeBarShapeLayer(bounds, dark: styleTraits.userInterfaceStyle == .dark)
         layer.insertSublayer(added, at: 0)
         shape = added
     }
@@ -289,11 +288,14 @@ private final class NavigationBackButton: UIView {
 // The fill, round ends, shadow and rim of the shape behind a bar's button and of the search field.
 @_silgen_name("_NashiMakeBarShapeLayer")
 @usableFromInline
-@MainActor internal func nashiMakeBarShapeLayer(_ frame: CGRect) -> CALayer {
+@MainActor internal func nashiMakeBarShapeLayer(_ frame: CGRect, dark: Bool) -> CALayer {
     let shape = CALayer()
     shape.frame = frame
     shape.cornerRadius = frame.height / 2
-    shape.backgroundColor = UIColor(red: 251/255, green: 251/255, blue: 1, alpha: 1).cgColor
+    // The light fill is recorded; the dark one is the dynamic secondary background (ADR-0301).
+    let fill = dark ? UIColor.secondarySystemBackground.resolvedColor(with: UITraitCollection(userInterfaceStyle: .dark))
+        : UIColor(red: 251/255, green: 251/255, blue: 1, alpha: 1)
+    shape.backgroundColor = fill.cgColor
     nashiSetLayerMaterialEdge(shape)
     return shape
 }

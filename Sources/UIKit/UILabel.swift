@@ -113,9 +113,9 @@ internal func nashiMakeNavigationLabel(_ frame: CGRect) -> UILabel {
 // docs/spec/UIKit/AccessibilityBasics.md, D2.
 @MainActor private final class SearchPlaceholderLabel: UILabel {
     // The darkest point of a prompt in the light style (SearchableField memo, "The placeholder's drawing").
-    // The dark style is not observed and keeps the documented placeholder color.
+    // The dark style is not observed; the secondary label stays readable on the dark field.
     static let promptColor = UIColor { traits in
-        traits.userInterfaceStyle == .dark ? UIColor.placeholderText.resolvedColor(with: traits)
+        traits.userInterfaceStyle == .dark ? UIColor.secondaryLabel.resolvedColor(with: traits)
             : UIColor(red: 113 / 255, green: 113 / 255, blue: 115 / 255, alpha: 1)
     }
     var showsQuery = false

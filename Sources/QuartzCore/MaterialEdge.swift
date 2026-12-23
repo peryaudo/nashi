@@ -80,13 +80,14 @@ extension CALayer {
         nashiCompositeAlphaField(ctx, field, columns, rows, CGRect(x: left, y: top, width: width, height: height))
     }
 
-    // A white line just inside the shape's edge.
+    // A white line just inside the shape's edge, faint on a dark fill.
     func renderMaterialRim(in ctx: CGContext) {
         guard drawsMaterialEdge else { return }
         let line = bounds.insetBy(dx: rimWidth / 2, dy: rimWidth / 2)
         let radius = max(0, min(materialRadius - rimWidth / 2, line.width / 2, line.height / 2))
         ctx.saveGState()
-        ctx.setStrokeColor(CGColor(srgbRed: 1, green: 1, blue: 1, alpha: 1))
+        let darkFill = (backgroundColor?.components?.first ?? 1) < 0.5
+        ctx.setStrokeColor(CGColor(srgbRed: 1, green: 1, blue: 1, alpha: darkFill ? 0.12 : 1))
         ctx.setLineWidth(rimWidth)
         ctx.addPath(CGPath(roundedRect: line, cornerWidth: radius, cornerHeight: radius, transform: nil))
         ctx.strokePath()

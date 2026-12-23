@@ -4,7 +4,9 @@
 // docs/known-gaps/SwiftUI/FormControls.md.
 import Foundation
 import CoreGraphics
+import QuartzCore
 internal import NashiRuntime
+internal import NashiFontBackend
 
 @MainActor
 @objc(UIControl)
@@ -88,4 +90,52 @@ internal func nashiConfigureHostedSwitch(_ control: UISwitch) {
 internal func nashiSetSegments(_ control: UISegmentedControl, _ titles: [String], _ frames: [CGRect]) {
     control.segmentTitles = titles
     control.segmentFrames = frames
+}
+
+// The dark style's track, selected segment and titles, in a layer so that no view is added. The
+// look is not observed (ADR-0301); the colors are UIKit's dynamic ones.
+@_silgen_name("_NashiDrawDarkSegments")
+@usableFromInline
+@MainActor
+internal func nashiDrawDarkSegments(_ control: UISegmentedControl) {
+    let size = CGSize(width: control.bounds.width, height: control.segmentFrames.map(\.maxY).max() ?? 0)
+    let scale = UIScreen.main.scale
+    guard size.width > 0, size.height > 0, size.width.isFinite, size.height.isFinite,
+          size.width * scale <= 16_384, size.height * scale <= 16_384 else { return }
+    guard let context = CGContext(data: nil, width: Int((size.width * scale).rounded(.up)),
+                                  height: Int((size.height * scale).rounded(.up)), bitsPerComponent: 8,
+                                  bytesPerRow: 0, space: CGColorSpaceCreateDeviceRGB(),
+                                  bitmapInfo: CGImageAlphaInfo.premultipliedLast.rawValue)
+    else { nashiUnimplemented("UISegmentedControl drawing") }
+    context.scaleBy(x: scale, y: scale)
+    let traits = UITraitCollection(userInterfaceStyle: .dark)
+    func fill(_ color: UIColor, capsule rect: CGRect) {
+        guard rect.width > 0, rect.height > 0 else { return }
+        context.setFillColor(color.resolvedColor(with: traits).cgColor)
+        let radius = min(rect.width, rect.height) / 2
+        context.addPath(CGPath(roundedRect: rect, cornerWidth: radius, cornerHeight: radius, transform: nil))
+        context.fillPath()
+    }
+    fill(.tertiarySystemFill, capsule: CGRect(origin: .zero, size: size))
+    for (index, segment) in zip(control.segmentTitles, control.segmentFrames).enumerated() {
+        let (title, frame) = segment
+        let selected = index == control.selectedSegmentIndex
+        if selected { fill(.systemGray2, capsule: frame.insetBy(dx: 2, dy: 2)) }
+        let font = UIFont.systemFont(ofSize: 13, weight: selected ? .semibold : .regular)
+        let width = (font.runs(title) ?? [(font.face, title)]).reduce(0) {
+            $0 + $1.face.drawnAdvance($1.text) * font.pointSize / CGFloat($1.face.units)
+        }
+        context.saveGState()
+        context.clip(to: frame)
+        context.setFillColor(UIColor.label.resolvedColor(with: traits).cgColor)
+        context.translateBy(x: max(frame.minX, frame.midX - width / 2),
+                            y: size.height - frame.midY - (font.ascender + font.descender) / 2)
+        if !title.isEmpty { nashiFillText(title, font: font, in: context, member: "UISegmentedControl drawing") }
+        context.restoreGState()
+    }
+    let layer = CALayer()
+    layer.frame = CGRect(origin: .zero, size: size)
+    layer.contentsScale = scale
+    layer.contents = context.makeImage()
+    control.layer.addSublayer(layer)
 }

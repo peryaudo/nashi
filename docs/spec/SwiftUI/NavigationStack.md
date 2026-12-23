@@ -489,13 +489,14 @@ fitted to both shapes with equal weight (root mean square 0.9 step around the wi
 the narrow shape. The shadow reaches past the bar's edge, as the recorded columns do.
 
 Just inside the edge the same rows and columns record (255, 255, 255) over 2/3 point and then (252, 252, 255); the target strokes a white
-line 2/3 point wide there. Neither the shadow nor the rim is observed in the dark appearance.
+line 2/3 point wide there. Neither the shadow nor the rim is observed in the dark appearance. There the target fills the shapes with
+`UIColor.secondarySystemBackground` and strokes the line in white at alpha 0.12 (ADR-0301).
 
 ## The shape behind the back button
 
 The first app's `country` step records the views of the back button without a text as 44 by 44 at (16, 62), with a corner radius of 22, and
 its mark's image view as 16.333333 by 23 at (29.666667, 72.666667). `SwiftUI/SystemFont/return_circle_fill_points` records (251, 251, 255) at
-four points inside the circle and darker pixels at a corner of its box and beside it. The target fills that circle in the light appearance with
+four points inside the circle and darker pixels at a corner of its box and beside it. The target fills that circle with
 the fill of the text button's shape, as a layer, on every bar that shows such a button, SwiftUI's or UIKit's, with its
 [shadow and rim](#the-shadow-and-the-rim). The dependence on the backdrop belongs to the material and is not drawn (PROMPT.md §8, L5). No shape is drawn beside a back title, which no
 observation records.

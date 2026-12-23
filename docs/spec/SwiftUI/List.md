@@ -351,8 +351,8 @@ Not probed, with what the target does:
 - A separator before a plain section's first row: none. A snapshot of a plain list would settle it.
 - The row background in the dark style: `systemBackground` in the plain style, `secondarySystemGroupedBackground` otherwise. A sample point of a dark row would settle it.
 - A header of a section nested in a section, which is an ordinary row: it keeps the header's font and color. A recording of its text would settle it.
-- Under a dark style, controls, bars, search bars, text views, template images, `Divider`, `ProgressView`, `Toggle`, `Slider`, a segmented `Picker` and the chrome of a
-  `NavigationStack`: they keep the light colors the target draws them in; dynamic `backgroundColor`s follow the style. A dark snapshot of each would settle it.
+- Under a dark style, the colors of controls, bars, the search field, `Divider`, `ProgressView`, `Toggle`, `Slider`, a segmented `Picker` and the chrome of a
+  `NavigationStack`: the target draws the [dark colors named in the gaps](../../known-gaps/SwiftUI/Appearance.md#the-dark-style). A dark snapshot of each would settle it.
 - `.secondary` outside a list header: `secondaryLabel`, one level below the label as in a header. A sample point of such a text would settle it.
 - An unpainted shape in a list header: the header's color. A sample point of such a shape would settle it.
 - `.primary` over a color set around it: that color. A sample point of such a text would settle it.
@@ -392,4 +392,4 @@ rows of other content heights in both layout directions; it does not sample the 
 
 Not probed: the mark's color in a disabled row under the dark style (the target halves it there too), the mark of a link that is a section's
 header, and of a link holding a `Text` beside other content. In the dark style the separators and an empty list's background are not recorded;
-the target keeps their light colors.
+the target draws `UIColor.separator` and `UIColor.systemBackground` resolved dark.

@@ -1811,7 +1811,7 @@ private struct SafeArea {
         drawImage(mark, in: CGRect(origin: origin, size: size))
     }
 
-    fileprivate func drawIndicator(in rect: CGRect) {
+    fileprivate func drawIndicator(in rect: CGRect, color: UIColor) {
         guard !HiddenLayout.active, let host else { return }
         let destination = drawingView ?? host
         let container = IndicatorContainer(frame: destination.convert(rect, from: host.window))
@@ -1823,7 +1823,7 @@ private struct SafeArea {
         for index in 0..<12 {
             let angle = CGFloat(index) * .pi / 6
             let spoke = CALayer()
-            spoke.backgroundColor = UIColor.gray.cgColor
+            spoke.backgroundColor = color.cgColor
             spoke.opacity = Float(index + 1) / 12
             spoke.cornerRadius = 1
             spoke.frame = CGRect(x: 9 + 7 * cos(angle), y: 9 + 7 * sin(angle), width: 2, height: 2)
@@ -2566,7 +2566,8 @@ internal nonisolated struct CircularIndicator: View, LayoutView {
     @MainActor fileprivate func layout(engine: ViewEngine, node: ViewNode, environment: EnvironmentValues, revision: Int) -> ViewLayout {
         requireNoTint(environment)
         return ViewLayout(count: 1, sizing: { _ in CGSize(width: 20, height: 20) }, draw: { rect, _ in
-            engine.drawIndicator(in: rect)
+            // The light color stays as it was; the dark one is the dynamic secondary label (ADR-0301).
+            engine.drawIndicator(in: rect, color: environment.colorScheme == .dark ? environment.resolved(.secondaryLabel) : .gray)
             return [:]
         })
     }
@@ -3638,6 +3639,10 @@ private func nashiConfigureHostedSwitch(_ control: UISwitch)
 @MainActor
 private func nashiSetSegments(_ control: UISegmentedControl, _ titles: [String], _ frames: [CGRect])
 
+@_silgen_name("_NashiDrawDarkSegments")
+@MainActor
+private func nashiDrawDarkSegments(_ control: UISegmentedControl)
+
 @MainActor private func formPart(in parent: UIView, frame: CGRect, color: UIColor? = nil, radius: CGFloat = 0) -> UIView {
     let part = UIView(frame: frame)
     part.backgroundColor = color
@@ -3659,7 +3664,7 @@ extension Divider: LayoutView {
         return ViewLayout(count: 1, sizing: { offer in
             vertical ? CGSize(width: pixel, height: idealDimension(offer.height)) : CGSize(width: idealDimension(offer.width), height: pixel)
         }, draw: { rect, _ in
-            engine.drawColor(.gray, in: rect)
+            engine.drawColor(environment.colorScheme == .dark ? environment.resolved(.opaqueSeparator) : .gray, in: rect)
             return [:]
         })
     }
@@ -3700,8 +3705,11 @@ extension Toggle: LayoutView {
             }
             node.previousSwitchValue = value
             let bounds = CGRect(origin: .zero, size: controlRect.size)
-            let gray = UIColor(red: 60.0 / 255, green: 60.0 / 255, blue: 67.0 / 255, alpha: 76.0 / 255)
-            let green = UIColor(red: 52.0 / 255, green: 199.0 / 255, blue: 89.0 / 255, alpha: 1)
+            let dark = environment.colorScheme == .dark
+            let gray = dark ? environment.resolved(.tertiaryLabel)
+                : UIColor(red: 60.0 / 255, green: 60.0 / 255, blue: 67.0 / 255, alpha: 76.0 / 255)
+            let green = dark ? environment.resolved(.systemGreen)
+                : UIColor(red: 52.0 / 255, green: 199.0 / 255, blue: 89.0 / 255, alpha: 1)
             _ = formPart(in: control, frame: bounds, color: gray, radius: 14)
             let overlay = formPart(in: control, frame: bounds, color: value && !node.switchHasChanged ? green : nil, radius: 14)
             let fill = UIImageView(frame: CGRect(x: value ? 0 : -9 * bounds.width, y: 0, width: 10 * bounds.width, height: 31))
@@ -3754,7 +3762,8 @@ extension Slider: LayoutView {
             _ = formPart(in: slider, frame: CGRect(x: 0, y: 21.5, width: rect.width, height: 3))
             let radius: CGFloat = rect.width > 0 ? 3 : 0
             let track = formPart(in: slider, frame: CGRect(x: 0, y: 12.5, width: rect.width, height: 6), radius: radius)
-            _ = formPart(in: track, frame: track.bounds, color: UIColor(white: 0, alpha: 0.1))
+            _ = formPart(in: track, frame: track.bounds, color: environment.colorScheme == .dark
+                ? environment.resolved(.systemFill) : UIColor(white: 0, alpha: 0.1))
             // The filled part ends at the thumb's center, but is empty at the minimum and whole at the maximum.
             // In a slider without width it is as high as the value (FormControls slider_narrower_than_thumb).
             let filled = rect.width == 0 || fraction == 0 ? 0 : fraction == 1 ? rect.width : max(0, inset + offset)
@@ -3833,6 +3842,7 @@ extension Picker: LayoutView {
             let overlay = formPart(in: control, frame: control.bounds)
             if let selectedFrame { formThumb(in: overlay, frame: selectedFrame) }
             _ = formPart(in: overlay, frame: overlay.bounds)
+            if environment.colorScheme == .dark { nashiDrawDarkSegments(control) }
             return [:]
         })
     }
@@ -4105,7 +4115,6 @@ private struct NavigationScreenIdentity: Hashable {
         offscreenBar?.button.frame = CGRect(x: max(0, bounds.width - 32) - 45, y: 5, width: 45, height: 45)
         if closeButton == nil {
             let circle = NavigationSearchCloseCapsule(frame: .zero)
-            circle.backgroundColor = .white
             circle.layer.cornerRadius = NavigationSearchView.height / 2
             nashiSetLayerMaterialEdge(circle.layer)
             let button = NavigationSearchCloseButton(frame: CGRect(x: 5, y: 5, width: 38, height: 38))
@@ -4113,6 +4122,10 @@ private struct NavigationScreenIdentity: Hashable {
             addSubview(circle)
             closeButton = button
         }
+        let dark = traitCollection.userInterfaceStyle == .dark
+        closeButton?.superview?.backgroundColor = dark
+            ? UIColor.secondarySystemBackground.resolvedColor(with: traitCollection) : .white
+        closeButton?.draw(dark: dark)
         closeButton?.session = search.session
         closeButton?.superview?.frame = CGRect(x: bounds.width - NavigationSearchView.presentedMargin - NavigationSearchView.height,
                                                y: NavigationSearchView.topMargin,
@@ -4165,22 +4178,28 @@ private struct NavigationScreenIdentity: Hashable {
 
     override init(frame: CGRect) {
         super.init(frame: frame)
-        imageView.image = Self.closeImage()
         imageView.isUserInteractionEnabled = false
         addSubview(imageView)
     }
 
     required init?(coder: NSCoder) { nashiUnimplemented("NavigationSearchCloseButton.init(coder:)") }
 
+    private var drawnDark: Bool?
+    func draw(dark: Bool) {
+        guard drawnDark != dark else { return }
+        drawnDark = dark
+        imageView.image = Self.closeImage(color: dark ? .white : .black)
+    }
+
     override func touchesEnded(_ touches: Set<UITouch>, with event: UIEvent?) {
         if !touches.isEmpty { session?.dismiss() }
     }
 
     // The set's cross where the recorded image showed its ink, in a box 14 points square.
-    private static func closeImage() -> UIImage? {
+    private static func closeImage(color: UIColor) -> UIImage? {
         SystemIcon.image(named: "xmark", weight: .regular, size: CGSize(width: CGFloat(68) / 3, height: CGFloat(64) / 3),
                          fitting: CGRect(x: 4, y: CGFloat(13) / 3, width: 14, height: 14),
-                         color: UIColor.black.cgColor, scale: 3)
+                         color: color.cgColor, scale: 3)
     }
 }
 
@@ -4294,7 +4313,8 @@ private struct NavigationScreenIdentity: Hashable {
         label.text = value.isEmpty ? search.prompt : value
         nashiSetSearchLabelShowsQuery(label, !value.isEmpty)
         fill?.removeFromSuperlayer()
-        let shape = nashiMakeBarShapeLayer(bounds)
+        let dark = traitCollection.userInterfaceStyle == .dark
+        let shape = nashiMakeBarShapeLayer(bounds, dark: dark)
         layer.insertSublayer(shape, at: 0)
         fill = shape
         field.frame = bounds.insetBy(dx: 5, dy: 5)
@@ -4348,9 +4368,11 @@ private struct NavigationScreenIdentity: Hashable {
     }
 
     private func layoutMagnifier() {
-        if paintedTint != icon.tintColor {
-            paintedTint = icon.tintColor
-            icon.image = Self.magnifierImage(tint: icon.tintColor)
+        // The field's own black would not show on the dark fill; any other tint is painted as it is.
+        let tint: UIColor = traitCollection.userInterfaceStyle == .dark && icon.tintColor == .black ? .white : icon.tintColor
+        if paintedTint != tint {
+            paintedTint = tint
+            icon.image = Self.magnifierImage(tint: tint)
         }
         icon.frame = usesCompactMagnifier
             ? CGRect(x: 13, y: CGFloat(28) / 3, width: CGFloat(61) / 3, height: CGFloat(56) / 3)
@@ -4384,7 +4406,7 @@ private func nashiKeyboardIsUp() -> Bool
 // Internal Swift ABI entry points defined in UIKit's navigation implementation.
 @_silgen_name("_NashiMakeBarShapeLayer")
 @MainActor
-private func nashiMakeBarShapeLayer(_ frame: CGRect) -> CALayer
+private func nashiMakeBarShapeLayer(_ frame: CGRect, dark: Bool) -> CALayer
 
 @_silgen_name("_NashiSetLayerMaterialEdge")
 private func nashiSetLayerMaterialEdge(_ layer: CALayer)
@@ -4576,13 +4598,13 @@ private func nashiMakeHostedNavigationController(_ bar: UINavigationBar) -> UINa
     private var buttonShape: NavigationButtonShapeView?
 
     // The one shape behind the bar's buttons, under their views (NavigationStack memo, "The shape behind a text button").
-    func showsItemShape(_ frame: CGRect?) {
+    func showsItemShape(_ frame: CGRect?, dark: Bool) {
         buttonShape?.removeFromSuperview()
         buttonShape = nil
         guard let frame, let lowest = bar.subviews.first(where: { $0 is NavigationToolbarHostingView }) else { return }
         let shape = NavigationButtonShapeView(frame: frame)
         shape.isUserInteractionEnabled = false
-        shape.layer.addSublayer(nashiMakeBarShapeLayer(shape.bounds))
+        shape.layer.addSublayer(nashiMakeBarShapeLayer(shape.bounds, dark: dark))
         bar.insertSubview(shape, belowSubview: lowest)
         buttonShape = shape
     }
@@ -5044,7 +5066,6 @@ internal nonisolated struct NavigationStackView<Root: View>: View, LayoutView {
             var visibleToolbarIDs: Set<ObjectIdentifier> = []
             // The span of the shown items' capsules, shaped as one.
             var itemSpan = CGRect.null
-            var isLight = true
             for (index, key) in screenKeys.enumerated() {
                 if let value = mount.preferences[key] { merge(&preferences, value) }
                 let shown = index == screenKeys.count - 1 && barHeight > 0
@@ -5070,8 +5091,6 @@ internal nonisolated struct NavigationStackView<Root: View>: View, LayoutView {
                         if layout.count > 0 && !layout.isHidden {
                             let capsule = CGRect(x: trailing - capsuleWidth, y: barFrame.minY, width: capsuleWidth, height: 44)
                             itemSpan = itemSpan.union(mount.bar.convert(capsule, from: host.window))
-                            // The shape is recorded in the light appearance only.
-                            isLight = isLight && item.input.environment.colorScheme == .light
                         }
                     } else {
                         let render = { HiddenLayout.$active.withValue(true) { layout.render(in: frame) } }
@@ -5099,7 +5118,7 @@ internal nonisolated struct NavigationStackView<Root: View>: View, LayoutView {
             mount.previousToolbars = Dictionary(uniqueKeysWithValues: zip(screenKeys, screens.map { $0.toolbar.map(\.input) }))
             for (key, view) in mount.toolbarViews where !visibleToolbarIDs.contains(key) { view.removeFromSuperview() }
             mount.toolbarViews = mount.toolbarViews.filter { visibleToolbarIDs.contains($0.key) }
-            mount.showsItemShape(isLight && !itemSpan.isNull ? itemSpan : nil)
+            mount.showsItemShape(itemSpan.isNull ? nil : itemSpan, dark: environment.colorScheme == .dark)
             if barHeight > 0 && hasBack && !HiddenLayout.active {
                 let back = CGRect(x: barFrame.minX + 16, y: barFrame.minY, width: 44, height: 44)
                 engine.tapRegions.append(.init(node: ObjectIdentifier(node), rect: back, count: 1, action: .button { mount.back() }))

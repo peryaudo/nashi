@@ -45,8 +45,7 @@ At most the probes of the first review round cover these. Such probes may fail o
   Their radius of 62 points is read from one picture of one screen, and is not established for another screen size.
 - `drawn_mask_control` does not build on the target: it names `CALayer.cornerCurve` with `.continuous`, of the type `CALayerCornerCurve`, which the target does not declare
   ([QuartzCore/CALayer](../QuartzCore/CALayer.md)). The corner radius of a view's own mask is drawn as before.
-- The dark style changes only the dimming, `UIView.backgroundColor` given a dynamic color, a `UILabel` the target draws and SwiftUI's `colorScheme`; the colors the target's controls and bars are drawn with stay
-  the light ones.
+- The dark colors of the controls and bars in a sheet are not observed ([Appearance](Appearance.md#the-dark-style)).
 
 ## The first app's pushed screens
 

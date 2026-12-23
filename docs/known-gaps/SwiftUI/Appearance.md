@@ -38,6 +38,27 @@ These get at most the probes that the first review round holds, and those may fa
 - Feedback that does not come to rest: an offset or an overlay that follows its own measured frame, and `repeatForever`.
 - Non-finite and degenerate input: an opacity below 0, above 1 or NaN; an offset, a delay or a duration that is negative, infinite or NaN.
 
+## The dark style
+
+None of these colors is verified against the oracle (ADR-0301). Each is a UIKit dynamic color resolved dark unless a value is given.
+
+| Part | Dark color on the target |
+|---|---|
+| Navigation bar title and button text | `label` |
+| Shape behind a bar button, the back button, the search field and its close button | `secondarySystemBackground`, with a white rim at alpha 0.12 |
+| Back mark, magnifier, close mark | the image view's tint, white, white |
+| Search prompt and query | `secondaryLabel`, `label` |
+| List separators, empty list | `separator`, `systemBackground` |
+| `Divider` | `opaqueSeparator` |
+| `Toggle` on and off | `systemGreen`, `tertiaryLabel` |
+| `Slider` unfilled track | `systemFill` |
+| Segmented `Picker` track, selected segment, titles | `tertiarySystemFill`, `systemGray2`, `label` in the system font at 13 points |
+| `ProgressView` | `secondaryLabel` |
+
+The light style draws neither the thumbs of `Toggle` and `Slider` nor anything of a segmented `Picker` ([FormControls](FormControls.md));
+the dark style draws the picker and no thumbs. A color scheme set in the environment alone does not reach the parts UIKit's traits color:
+the bar's titles, the back button and the search field. Views of UIKit that SwiftUI does not host are outside this list.
+
 ## Public judge
 
 The revised public run reports 51/53 PASS. The style-overload compile and type checks pass, and the color substitutions resolve the earlier compilation failures. Two settled-animation comparisons still differ:
