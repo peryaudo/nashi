@@ -24,8 +24,6 @@ https://developer.apple.com/documentation/swiftui, whose topic lists name the re
 - Row and section settings: `listRowInsets`, `listRowSpacing`, `listSectionSpacing`, `listSectionMargins`, `listRowBackground`, `listRowSeparator` and `listSectionSeparator` with their tints, `listItemTint`,
   `headerProminence`, `badge`, the section index, hover effects; `defaultMinListRowHeight` and `defaultMinListHeaderHeight` in the environment.
 - The look and the touch region of a `Button` or a `NavigationLink` in a row, other than the disclosure mark.
-- `link_mark_partial_rows` is left failing: it draws `Color.red` and `Color.blue`. The target does not declare `Color.blue` and cannot resolve
-  `Color.red` (both belong to `SwiftUI/Color`). With concrete colors temporarily standing in for both, it passed.
 - Open, not verified against the oracle: the separators and an empty list's background in the dark style, which keep their light colors.
 - Open, not verified against the oracle: the mark of a link used as a section's header, and of a link holding a `Text` beside other content; the
   mark's color in a disabled row under the dark style.
