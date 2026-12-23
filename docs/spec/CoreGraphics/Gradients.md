@@ -565,6 +565,13 @@ Choices Nashi makes where nothing above decides:
   goldens are not explained together by cutting or rounding `t` or `N*t` to a multiple of
   2^-k (k from 8 to 32), by a table of 2^n or 2^n - 1 parameters, or by snapping the
   geometry's points to a 2^-k pixel grid (k from 3 to 24).
+  `quantization_boundary_linear_short`, `quantization_boundary_linear_middle`,
+  `quantization_boundary_linear_columns` and `quantization_boundary_radial_concentric` record
+  offsets -0.01 and 0 to 0.01 in steps of 0.00025 at boundaries `b` of ramps of lengths 24, 48,
+  64, 128 and 256 (radial: 64 and 128), with stops black, black, white, white at 0,
+  (b - 0.5)/N, (b + 0.5)/N and 1, so the lower cell draws black and the upper one white.
+  This assumes the two-stop cell count N also holds for these four stops: a byte at -0.01 or
+  +0.01 other than 0 or 255 respectively would contradict it. They have no golden yet.
 - U15. Whether the bounding-box-relative rounding table also fits other
   directions, clips and transforms: record equivalent interior strips
   for vertical, reversed and diagonal linear ramps, and for linear and
