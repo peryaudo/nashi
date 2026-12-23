@@ -169,6 +169,20 @@ Probe names are under `QuartzCore/CATransaction/`.
 - A layer attached in a transaction, and its parent, stay alive until the commit
   (`QuartzCore/CALayer/sublayers_lifetime`, `superlayer_lifetime`, `superlayer_lifetime_flushed`).
 
+## Awaiting an oracle answer
+
+The statements about the target say what these probes are to check; none is a fact about the simulator. All
+probes are under `QuartzCore/CALayer/`.
+
+- U18. Whether a flush lays out a plain layer of a shown window again after its bounds size or position
+  changes, or a sublayer is added or removed (`plain_layer_resize_then_flush`, `plain_layer_move_then_flush`,
+  `plain_layer_child_added_then_flush`, `plain_layer_child_removed_then_flush`); the target marks a layer
+  for layout only when it is new or on `setNeedsLayout()`.
+- U20. What a flush does for a marked layer of the class `CALayer` itself (`marked_base_class_layer_flush`;
+  the target traps in its `display()`), for a subclass that overrides only `draw(in:)`
+  (`marked_drawing_layer_flush`), and for such a class as the `layerClass` of a view without `draw(_:)`
+  (`view_drawing_layer_class_flush`; the target never displays it).
+
 ## Not probed
 
 - Threads other than the main thread, and `lock()` contention: inputs would be two threads changing one layer.
@@ -179,7 +193,6 @@ Probe names are under `QuartzCore/CATransaction/`.
 - `setValue(_:forKey:)` of the completion block key, and a duration that is neither number nor string: the
   target traps.
 - A flush or commit made from inside layout or drawing: the target leaves it to the next run loop turn.
-- A marked layer of the class `CALayer` itself in a shown window: its `display()` traps as it does when called.
 - An `unlock()` without a `lock()`: its inputs would change the process-wide lock that later probes of the
   same process use, with no way to restore it.
 - `getControlPoint(at:values:)` with an index outside 0...3: documented as outside the range [F]; the input
