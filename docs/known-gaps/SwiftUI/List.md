@@ -283,3 +283,4 @@ there until a touch.
 - Review finding open, not verified against the oracle: `Sources/SwiftUI/ViewCore.swift`:2812: The vertical indicator frame of a searchable List whose rows fit, with its search not presented, after a touch on the list or a change of its content offset.
 - Review finding open, not verified against the oracle: `Sources/SwiftUI/ViewCore.swift`:3380: The pixels of a Rectangle filled with .red or Color.red.
 - Review finding open, not verified against the oracle: `Sources/SwiftUI/SwiftUI.swift`:974: The color of a Text with foregroundStyle(.primary) inside a view with foregroundStyle(.secondary).
+- Review finding open, not verified against the oracle: `docs/spec/SwiftUI/List.md`:339: The position and side insets of the separator that closes the last row of a section in a plain List; no golden in the tree records it.
