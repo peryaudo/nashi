@@ -100,14 +100,14 @@ traps. Single-line navigation title drawing is implemented. Ordinary label drawi
 ## What the advance widths of the system font decide
 
 The replacement face has other advance widths than the system font, so these are judged in `UIKit/SystemFont` by the probes named
-`navigation_font_*` and may fail there. Widths are in points, as the goldens record them.
+`navigation_font_*`. On 2026-12-22 all of them pass except the two in the table below, which fail only by those advance widths: the
+rule that places the labels is the one stated in the memo under "Layout rule of the title and back labels". No metrics model of the
+system font's advances is planned for them (DECISIONS.md, the entry that rejects it for the first screen). Widths are in points, as
+the goldens record them.
 
-- Frames and measured widths of title and back labels: `navigation_font_labels_*`, `navigation_font_value_*`,
-  `navigation_font_large_known_layout_*`, `navigation_font_back_unknown_layout_*`.
-- Hit frame of a back button with a text: `navigation_font_hits_*`.
-- The width at which a back title is taken or dropped: `navigation_font_fit_*`, `navigation_font_hits_fit_*`, `navigation_font_hits_wide_back`. With
-  the 288 2/3-point button and the 34.47-point inline title the oracle drops the back title at a bar of 379 points and takes it at 380. The target
-  applies the same rule to its own widths, so its boundary may lie elsewhere.
+- The width at which a back title is taken or dropped follows the label widths. With the 288 2/3-point button and the 34.47-point
+  inline title the oracle drops the back title at a bar of 379 points and takes it at 380. The `navigation_font_fit_*` and
+  `navigation_font_hits_*` probes pass, but for other strings the target's boundary may lie elsewhere.
 
 | Outside the tolerance | Oracle: text measured / label / side margin | Target |
 |---|---|---|
@@ -121,7 +121,8 @@ frame values in the table follow from the bar's three-pixel-per-point rounding a
 
 On the oracle an animated replacement, or an unanimated push made while an animated one runs, returns before the stack has reached its end:
 the goldens of commit `db7445c7e9` give C, D, A, B at the return of the replacement by D, A, B, and A, B after the second of the mixed pushes.
-The target ends each change at once and does not reproduce that state. `replace_animated` and `mixed_pushes_one_turn` record the settled state;
+The target ends each change at once and does not reproduce that state: the cause is that it has no transition with a duration (see
+"Transitions" above). `replace_animated` and `mixed_pushes_one_turn` record the settled state and pass;
 `push_animated` and `pop_animated` also read the stack at the return, where the oracle already gives the new one. No current probe reads an
 unfinished stack.
 

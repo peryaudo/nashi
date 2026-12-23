@@ -557,6 +557,34 @@ Both windows are hidden and detached at the end of their respective observations
 0.24 seconds. No font name or private class is needed to calculate the fit. A failure to calibrate or find the leading control is
 recorded explicitly. The fresh oracle goldens record the calibrated fit relations. The target public judge passes all of the revised font-relative fit probes and `hits_wide_back`, in addition to the revised `labels_embedded_newline` probe.
 
+### Layout rule of the title and back labels
+
+Points at scale 3; `ceil3(v)` is `ceil(v * 3) / 3` and `floor3(v)` is `floor(v * 3) / 3`. `W` is the bar's width and `M`
+its side margin. The goldens named below are those of `UIKit/SystemFont/navigation_font_*`.
+
+- `M` is 16 on a bar no wider than the pinned 402-point screen and 20 on a wider one (`fit_width_402`, `fit_chapter_fine_403`).
+- Inline title: the label is `ceil3(text width)` wide, at most `W - left - M`, and 62/3 high at y 35/3. `left` is `M`, or with a back
+  button its trailing edge plus 12. The label's x is `floor3((W - width) / 2)`, moved to lie between `left` and `W - M - width`.
+  `labels_root` records margins 172 2/3 and 173 for a 56 1/3 label, `labels_custom_back_title` 168 2/3 and 169 for 64 1/3, and
+  `labels_long_title_pushed` margins 72 and 16 for a 314 label.
+- Large title: x is `M` (`value_root_titled_large`: leading margin 16), the label is `ceil3(text width)` wide within the margins and
+  122/3 high. In large-title mode its container is the bar's width and 52 high, at the bar's bottom.
+- Back button without a shown title: 44 by 44 at x `M`.
+- Back button with a title: with `w = ceil3(text width)` in the 17-point back font, the button is `max(81 1/3, w + 51 1/3)` wide.
+  The label is `w` wide at x `34 1/3 + e` within the button, `e` being half the width the 81 1/3 minimum adds, rounded up to a third
+  (`hits_one_character_back`, `hits_short_back`, `hits_long_back`; `labels_custom_back_title` records a leading margin of 50 1/3).
+- The title is shown only if `button width + inline title width + 2 * (M + 12) <= W`; otherwise the button is the 44-point square
+  and no back label exists. The `fit_*` goldens bracket this as given under "The fit rule and the label fonts".
+
+The rule takes text widths as inputs. Where the replacement face's advances differ from the system font's, the label widths, the
+centered x, the button width and the fitting decision differ with them; the two probes where that exceeds the tolerance are listed
+in the known gaps.
+
+Not probed: whether a back title is taken under a large title, where the inline title is transparent (push a controller with
+`backButtonTitle` onto a large-title bar and record the back label at widths around the rule's boundary), and which string the fit
+rule reserves for an inline title that is shown quoted or cut to its first line (the same fit with a whitespace-only title and with
+one that holds a line break).
+
 ### Label drawing
 
 The launch of `clean-architecture-swiftui` creates a large title label in the
