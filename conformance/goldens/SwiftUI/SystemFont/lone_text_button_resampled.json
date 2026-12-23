@@ -1,0 +1,38 @@
+{
+  "probe": "SwiftUI/SystemFont/lone_text_button_resampled",
+  "records": [
+    {
+      "key": "besideText",
+      "kind": "sample",
+      "value": [0.984314, 0.984314, 1.0, 1.0]
+    },
+    {
+      "key": "textDarkest",
+      "kind": "sample",
+      "value": [0.0, 0.0, 0.0, 1.0]
+    },
+    {
+      "key": "leadingInside",
+      "kind": "sample",
+      "value": [0.984314, 0.984314, 1.0, 1.0]
+    },
+    {
+      "key": "leadingOutside",
+      "kind": "sample",
+      "value": [0.92549, 0.92549, 0.941176, 1.0]
+    },
+    {
+      "key": "trailingInside",
+      "kind": "sample",
+      "value": [0.984314, 0.984314, 1.0, 1.0]
+    },
+    {
+      "key": "trailingOutside",
+      "kind": "sample",
+      "value": [0.92549, 0.92549, 0.941176, 1.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "5ffae5abc2b7fb4ed3efb55527feb86afbf2adfea19e5b94233f00295d6d1dfd"
+}

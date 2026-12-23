@@ -1,0 +1,33 @@
+{
+  "probe": "SwiftUI/SystemFont/bronze_kettle_waking_lens",
+  "records": [
+    {
+      "key": "fieldCount",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "labelFound",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "imageFound",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "imageDarkest",
+      "kind": "sample",
+      "value": [0.0, 0.0, 0.0, 1.0]
+    },
+    {
+      "key": "insideTrailing",
+      "kind": "sample",
+      "value": [0.988235, 0.988235, 1.0, 1.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "dd0dca11f8afba46c0a090191f184ebe47e329509898fd9d91005114aea6d09a"
+}
