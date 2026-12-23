@@ -1,0 +1,13 @@
+{
+  "probe": "UIKit/UIFontMetrics/value_traits_without_category",
+  "records": [
+    {
+      "key": "values",
+      "kind": "value",
+      "value": [0.0, 17.333333, -17.333333, 1000.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f8e73bab438afdaf4d9cdbabafddd41a77ede0a5ceb197fd3c0f5c0ea1647f5b"
+}

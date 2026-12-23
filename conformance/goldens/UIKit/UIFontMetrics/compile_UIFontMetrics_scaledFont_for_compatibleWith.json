@@ -1,0 +1,13 @@
+{
+  "probe": "UIKit/UIFontMetrics/compile_UIFontMetrics_scaledFont_for_compatibleWith",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "19bb165579c73b12e0b2b4eb277575fed811096c7ecf0bd46ea4bfc70b598902"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "UIKit/UIFontMetrics/compile_UIFontMetrics_default",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "4d43223f6e314ffadbed1bd4823d7b26afc1383e5634946f0f58e98af51eb74a"
+}

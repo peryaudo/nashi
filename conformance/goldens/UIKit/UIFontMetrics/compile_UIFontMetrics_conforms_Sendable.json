@@ -1,0 +1,13 @@
+{
+  "probe": "UIKit/UIFontMetrics/compile_UIFontMetrics_conforms_Sendable",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1a64e56637aefa60cc492371e72d4319be0474b2664eccc0a5f4ad90d70fbb0f"
+}

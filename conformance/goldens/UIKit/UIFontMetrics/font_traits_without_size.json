@@ -1,0 +1,23 @@
+{
+  "probe": "UIKit/UIFontMetrics/font_traits_without_size",
+  "records": [
+    {
+      "key": "nil",
+      "kind": "value",
+      "value": [17.0, 14.958008, -2.041992, 17.0, 0.0, 13.007324, 9.197266]
+    },
+    {
+      "key": "withoutCategory",
+      "kind": "value",
+      "value": [17.0, 14.958008, -2.041992, 17.0, 0.0, 13.007324, 9.197266]
+    },
+    {
+      "key": "unspecified",
+      "kind": "value",
+      "value": [17.0, 14.958008, -2.041992, 17.0, 0.0, 13.007324, 9.197266]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "5de8c0026df932d035bdc84e26c19687922f73e49b78c7d45ef7fa591cbae645"
+}

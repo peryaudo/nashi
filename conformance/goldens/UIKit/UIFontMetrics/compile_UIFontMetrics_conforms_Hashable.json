@@ -1,0 +1,13 @@
+{
+  "probe": "UIKit/UIFontMetrics/compile_UIFontMetrics_conforms_Hashable",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "cdbfc40a0eac2d8d9abb3338077668e0e40e7d5eda9ed996d01b4efa9047ac0e"
+}

@@ -1,0 +1,18 @@
+{
+  "probe": "UIKit/UIFontMetrics/maximum_zero_and_negative",
+  "records": [
+    {
+      "key": "uncapped",
+      "kind": "value",
+      "value": 48.0
+    },
+    {
+      "key": "capped",
+      "kind": "value",
+      "value": [48.0, 48.0, 48.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b81dd868ccb84ebce178fb74e92e92f5c5bfe887c3a88ee5b0b0074077e4c252"
+}

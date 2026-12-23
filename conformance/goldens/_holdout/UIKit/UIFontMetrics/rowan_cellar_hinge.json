@@ -1,0 +1,23 @@
+{
+  "probe": "UIKit/UIFontMetrics/rowan_cellar_hinge",
+  "records": [
+    {
+      "key": "metrics",
+      "kind": "value",
+      "value": [20.0, 19.042969, -4.824219, 23.867188, 0.0, 14.091797, 10.439453]
+    },
+    {
+      "key": "isBold",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "equalsFactory",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "66958e01ece61a2bc164fd2d7fb93d5f49a6501f53ea2c3a05b4e9f3ec999180"
+}

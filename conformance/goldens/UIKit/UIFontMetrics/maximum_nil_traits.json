@@ -1,0 +1,13 @@
+{
+  "probe": "UIKit/UIFontMetrics/maximum_nil_traits",
+  "records": [
+    {
+      "key": "sizes",
+      "kind": "value",
+      "value": [10.0, 17.0, 17.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c3b95feb393328309092123238c90533b762e6338e4faa29862b2043ea58eaf6"
+}

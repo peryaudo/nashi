@@ -1,0 +1,43 @@
+{
+  "probe": "UIKit/UIFontMetrics/object_identity",
+  "records": [
+    {
+      "key": "defaultDefault",
+      "kind": "value",
+      "value": [true, true, true]
+    },
+    {
+      "key": "initInit",
+      "kind": "value",
+      "value": [false, false, false]
+    },
+    {
+      "key": "styleStyle",
+      "kind": "value",
+      "value": [false, false, false]
+    },
+    {
+      "key": "defaultInit",
+      "kind": "value",
+      "value": [false, false, false]
+    },
+    {
+      "key": "defaultStyle",
+      "kind": "value",
+      "value": [false, false, false]
+    },
+    {
+      "key": "initStyle",
+      "kind": "value",
+      "value": [false, false, false]
+    },
+    {
+      "key": "bodyHeadline",
+      "kind": "value",
+      "value": [false, false, false]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e61a552e9919de6a1949622c73c749fcd5f9e0898c9e830f0766202cd5591a05"
+}

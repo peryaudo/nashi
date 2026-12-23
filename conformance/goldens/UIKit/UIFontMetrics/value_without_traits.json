@@ -1,0 +1,48 @@
+{
+  "probe": "UIKit/UIFontMetrics/value_without_traits",
+  "records": [
+    {
+      "key": "body",
+      "kind": "value",
+      "value": [0.0, 17.333333, -17.333333, 1000.0]
+    },
+    {
+      "key": "bodyLarge",
+      "kind": "value",
+      "value": [0.0, 17.333333, -17.333333, 1000.0]
+    },
+    {
+      "key": "headline",
+      "kind": "value",
+      "value": [0.0, 17.333333, -17.333333, 1000.0]
+    },
+    {
+      "key": "headlineLarge",
+      "kind": "value",
+      "value": [0.0, 17.333333, -17.333333, 1000.0]
+    },
+    {
+      "key": "caption2",
+      "kind": "value",
+      "value": [0.0, 17.333333, -17.333333, 1000.0]
+    },
+    {
+      "key": "caption2Large",
+      "kind": "value",
+      "value": [0.0, 17.333333, -17.333333, 1000.0]
+    },
+    {
+      "key": "largeTitle",
+      "kind": "value",
+      "value": [0.0, 17.333333, -17.333333, 1000.0]
+    },
+    {
+      "key": "largeTitleLarge",
+      "kind": "value",
+      "value": [0.0, 17.333333, -17.333333, 1000.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "63962e5ceef4f03fb6ce6c0722bec870850db5946b5450118856a9bb29fbc76d"
+}

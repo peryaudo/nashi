@@ -1,0 +1,38 @@
+{
+  "probe": "UIKit/UIFontMetrics/marble_stair_landing",
+  "records": [
+    {
+      "key": "callout",
+      "kind": "value",
+      "value": [3.333333, -23.666667, 640.666667]
+    },
+    {
+      "key": "calloutNil",
+      "kind": "value",
+      "value": [3.333333, -23.666667, 640.666667]
+    },
+    {
+      "key": "title3",
+      "kind": "value",
+      "value": [3.333333, -23.666667, 640.666667]
+    },
+    {
+      "key": "title3Nil",
+      "kind": "value",
+      "value": [3.333333, -23.666667, 640.666667]
+    },
+    {
+      "key": "footnote",
+      "kind": "value",
+      "value": [3.333333, -23.666667, 640.666667]
+    },
+    {
+      "key": "footnoteNil",
+      "kind": "value",
+      "value": [3.333333, -23.666667, 640.666667]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b33d6f0b8725e6c10fb51ad1b5c2c2ad7f9599c9732a3b3e349be484dd70963f"
+}

@@ -1,0 +1,73 @@
+{
+  "probe": "UIKit/UIFontMetrics/category_raw_values",
+  "records": [
+    {
+      "key": "unspecified",
+      "kind": "value",
+      "value": "_UICTContentSizeCategoryUnspecified"
+    },
+    {
+      "key": "extraSmall",
+      "kind": "value",
+      "value": "UICTContentSizeCategoryXS"
+    },
+    {
+      "key": "small",
+      "kind": "value",
+      "value": "UICTContentSizeCategoryS"
+    },
+    {
+      "key": "medium",
+      "kind": "value",
+      "value": "UICTContentSizeCategoryM"
+    },
+    {
+      "key": "large",
+      "kind": "value",
+      "value": "UICTContentSizeCategoryL"
+    },
+    {
+      "key": "extraLarge",
+      "kind": "value",
+      "value": "UICTContentSizeCategoryXL"
+    },
+    {
+      "key": "extraExtraLarge",
+      "kind": "value",
+      "value": "UICTContentSizeCategoryXXL"
+    },
+    {
+      "key": "extraExtraExtraLarge",
+      "kind": "value",
+      "value": "UICTContentSizeCategoryXXXL"
+    },
+    {
+      "key": "accessibilityMedium",
+      "kind": "value",
+      "value": "UICTContentSizeCategoryAccessibilityM"
+    },
+    {
+      "key": "accessibilityLarge",
+      "kind": "value",
+      "value": "UICTContentSizeCategoryAccessibilityL"
+    },
+    {
+      "key": "accessibilityExtraLarge",
+      "kind": "value",
+      "value": "UICTContentSizeCategoryAccessibilityXL"
+    },
+    {
+      "key": "accessibilityExtraExtraLarge",
+      "kind": "value",
+      "value": "UICTContentSizeCategoryAccessibilityXXL"
+    },
+    {
+      "key": "accessibilityExtraExtraExtraLarge",
+      "kind": "value",
+      "value": "UICTContentSizeCategoryAccessibilityXXXL"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f9718bc1273ab24005587853afc7def9e82fb11a0e032b0e2eb9e039582f5280"
+}

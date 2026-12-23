@@ -1,0 +1,68 @@
+{
+  "probe": "UIKit/UIFontMetrics/value_table_title3",
+  "records": [
+    {
+      "key": "extraSmall",
+      "kind": "value",
+      "value": [880.0, 88.0, 15.0]
+    },
+    {
+      "key": "small",
+      "kind": "value",
+      "value": [920.0, 92.0, 15.666667]
+    },
+    {
+      "key": "medium",
+      "kind": "value",
+      "value": [960.0, 96.0, 16.333333]
+    },
+    {
+      "key": "large",
+      "kind": "value",
+      "value": [1000.0, 100.0, 17.0]
+    },
+    {
+      "key": "extraLarge",
+      "kind": "value",
+      "value": [1120.0, 112.0, 19.0]
+    },
+    {
+      "key": "extraExtraLarge",
+      "kind": "value",
+      "value": [1200.0, 120.0, 20.333333]
+    },
+    {
+      "key": "extraExtraExtraLarge",
+      "kind": "value",
+      "value": [1280.0, 128.0, 21.666667]
+    },
+    {
+      "key": "accessibilityMedium",
+      "kind": "value",
+      "value": [1520.0, 152.0, 26.0]
+    },
+    {
+      "key": "accessibilityLarge",
+      "kind": "value",
+      "value": [1760.0, 176.0, 30.0]
+    },
+    {
+      "key": "accessibilityExtraLarge",
+      "kind": "value",
+      "value": [2040.0, 204.0, 34.666667]
+    },
+    {
+      "key": "accessibilityExtraExtraLarge",
+      "kind": "value",
+      "value": [2320.0, 232.0, 39.333333]
+    },
+    {
+      "key": "accessibilityExtraExtraExtraLarge",
+      "kind": "value",
+      "value": [2600.0, 260.0, 44.333333]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "5b89eac44c16b80d1242a2cde6985dec8d409f238254279d5e34472dc32677f9"
+}

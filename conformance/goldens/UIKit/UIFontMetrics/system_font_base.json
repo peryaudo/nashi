@@ -1,0 +1,23 @@
+{
+  "probe": "UIKit/UIFontMetrics/system_font_base",
+  "records": [
+    {
+      "key": "metrics",
+      "kind": "value",
+      "value": [48.0, 45.703125, -11.578125, 57.28125, 0.0, 33.820313, 24.375]
+    },
+    {
+      "key": "isBold",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "equalsFactory",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "69fec371427b7b6d2e73ab5ba9855c17a198556839a4883c579e3eb33f172152"
+}

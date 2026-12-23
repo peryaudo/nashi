@@ -1,0 +1,18 @@
+{
+  "probe": "UIKit/UIFontMetrics/lantern_ferry_crossing",
+  "records": [
+    {
+      "key": "values",
+      "kind": "value",
+      "value": [23.666667, 640.0]
+    },
+    {
+      "key": "empty",
+      "kind": "value",
+      "value": [23.666667, 640.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "76b8c30d1e5a1f6a4791dcf03a14f3543973254a34cccd29572a8600f5d3b2ad"
+}

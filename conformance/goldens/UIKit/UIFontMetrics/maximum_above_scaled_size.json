@@ -1,0 +1,23 @@
+{
+  "probe": "UIKit/UIFontMetrics/maximum_above_scaled_size",
+  "records": [
+    {
+      "key": "uncapped",
+      "kind": "value",
+      "value": [48.0, 42.234375, -5.765625, 48.0, 0.0, 36.726563, 25.96875]
+    },
+    {
+      "key": "capped",
+      "kind": "value",
+      "value": [48.0, 42.234375, -5.765625, 48.0, 0.0, 36.726563, 25.96875]
+    },
+    {
+      "key": "equal",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "4639ff483878c56bd137a15c3bc728a23969e036ed0cbdeea39be2d6d0c3e5c3"
+}

@@ -1,0 +1,18 @@
+{
+  "probe": "UIKit/UIFontMetrics/sorrel_field_gatepost",
+  "records": [
+    {
+      "key": "uncapped",
+      "kind": "value",
+      "value": 50.0
+    },
+    {
+      "key": "capped",
+      "kind": "value",
+      "value": [9.5, 23.0, 26.75, 50.0, 50.0, 50.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "9dab44624e6a6a49e61fcfd63b8fb52d76634eb4f677ff3939a9bd15747ad735"
+}

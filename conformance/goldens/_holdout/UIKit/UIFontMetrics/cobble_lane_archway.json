@@ -1,0 +1,43 @@
+{
+  "probe": "UIKit/UIFontMetrics/cobble_lane_archway",
+  "records": [
+    {
+      "key": "fontName",
+      "kind": "value",
+      "value": "LiberationSans"
+    },
+    {
+      "key": "familyName",
+      "kind": "value",
+      "value": "Liberation Sans"
+    },
+    {
+      "key": "metrics",
+      "kind": "value",
+      "value": [53.0, 47.979492, -11.231445, 59.210938, 1.733887, 36.463379, 28.000977]
+    },
+    {
+      "key": "namedMetrics",
+      "kind": "value",
+      "value": [53.0, 47.979492, -11.231445, 59.210938, 1.733887, 36.463379, 28.000977]
+    },
+    {
+      "key": "equalsNamed",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "identicalBase",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "equalsBase",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1e1f1401a8266bc608b918b1087e57fb5ebbdf22a2a519365482864ebcce5aae"
+}

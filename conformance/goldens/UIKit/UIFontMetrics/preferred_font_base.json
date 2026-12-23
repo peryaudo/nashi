@@ -1,0 +1,18 @@
+{
+  "probe": "UIKit/UIFontMetrics/preferred_font_base",
+  "records": [
+    {
+      "key": "base",
+      "kind": "value",
+      "value": [17.0, 16.186523, -4.100586, 20.287109, 1.712891, 11.978027, 8.948242]
+    },
+    {
+      "key": "metrics",
+      "kind": "value",
+      "value": [31.0, 29.516602, -7.477539, 36.994141, 3.123506, 21.842285, 15.742188]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "4e7f2716d84bcec3a310a7a1036d94baabefa690f512690a694314b971da1b96"
+}

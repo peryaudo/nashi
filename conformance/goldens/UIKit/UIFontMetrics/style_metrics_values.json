@@ -1,0 +1,73 @@
+{
+  "probe": "UIKit/UIFontMetrics/style_metrics_values",
+  "records": [
+    {
+      "key": "largeTitle",
+      "kind": "value",
+      "value": 1390.333333
+    },
+    {
+      "key": "title1",
+      "kind": "value",
+      "value": 1500.0
+    },
+    {
+      "key": "title2",
+      "kind": "value",
+      "value": 1678.666667
+    },
+    {
+      "key": "title3",
+      "kind": "value",
+      "value": 1760.0
+    },
+    {
+      "key": "headline",
+      "kind": "value",
+      "value": 1818.333333
+    },
+    {
+      "key": "subheadline",
+      "kind": "value",
+      "value": 1800.0
+    },
+    {
+      "key": "body",
+      "kind": "value",
+      "value": 1818.333333
+    },
+    {
+      "key": "callout",
+      "kind": "value",
+      "value": 1857.0
+    },
+    {
+      "key": "footnote",
+      "kind": "value",
+      "value": 1833.333333
+    },
+    {
+      "key": "caption1",
+      "kind": "value",
+      "value": 2000.0
+    },
+    {
+      "key": "caption2",
+      "kind": "value",
+      "value": 2230.666667
+    },
+    {
+      "key": "extraLargeTitle",
+      "kind": "value",
+      "value": 1238.0
+    },
+    {
+      "key": "extraLargeTitle2",
+      "kind": "value",
+      "value": 1294.0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a24072b765d6bc36e1e364e2349416bba7279d6e1bee6e334d72f3722868acb4"
+}

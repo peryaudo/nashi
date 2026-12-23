@@ -1,0 +1,23 @@
+{
+  "probe": "UIKit/UIFontMetrics/quartz_ridge_signpost",
+  "records": [
+    {
+      "key": "sameStyle",
+      "kind": "value",
+      "value": [false, false, false]
+    },
+    {
+      "key": "otherStyle",
+      "kind": "value",
+      "value": [false, false, false]
+    },
+    {
+      "key": "itself",
+      "kind": "value",
+      "value": [true, true, true]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "6a53a7e3b096e8d4206a6e9fff3ae890285b7f84644927049e79e22e347a3486"
+}

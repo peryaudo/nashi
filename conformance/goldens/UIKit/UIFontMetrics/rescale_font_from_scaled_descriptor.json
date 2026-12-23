@@ -1,0 +1,13 @@
+{
+  "probe": "UIKit/UIFontMetrics/rescale_font_from_scaled_descriptor",
+  "records": [
+    {
+      "key": "pointSize",
+      "kind": "value",
+      "value": 17.0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "435caa0112d9e3b993958392e7e7d355cec120432712aae754c9e41efd1b0252"
+}

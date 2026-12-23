@@ -1,0 +1,13 @@
+{
+  "probe": "UIKit/UIFontMetrics/value_inputs_accessibility_largest",
+  "records": [
+    {
+      "key": "values",
+      "kind": "value",
+      "value": [2.666667, 5.666667, 48.0, 281.666667, 2818.333333, 34790.333333]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b03b05c22b17a2b361fd762f717ebddfba6b02470f7726dd35ceed2530144d47"
+}

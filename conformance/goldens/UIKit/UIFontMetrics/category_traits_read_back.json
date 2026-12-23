@@ -1,0 +1,33 @@
+{
+  "probe": "UIKit/UIFontMetrics/category_traits_read_back",
+  "records": [
+    {
+      "key": "unspecified",
+      "kind": "value",
+      "value": "_UICTContentSizeCategoryUnspecified"
+    },
+    {
+      "key": "extraSmall",
+      "kind": "value",
+      "value": "UICTContentSizeCategoryXS"
+    },
+    {
+      "key": "large",
+      "kind": "value",
+      "value": "UICTContentSizeCategoryL"
+    },
+    {
+      "key": "accessibilityExtraExtraExtraLarge",
+      "kind": "value",
+      "value": "UICTContentSizeCategoryAccessibilityXXXL"
+    },
+    {
+      "key": "unknown",
+      "kind": "value",
+      "value": "_UICTContentSizeCategoryUnspecified"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e852e098404f9dd3afdba84a612495ca7b1ab57f495271ec901e3f3567e7f5dd"
+}

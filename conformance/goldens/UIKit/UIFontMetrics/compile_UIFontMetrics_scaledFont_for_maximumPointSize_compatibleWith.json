@@ -1,0 +1,13 @@
+{
+  "probe": "UIKit/UIFontMetrics/compile_UIFontMetrics_scaledFont_for_maximumPointSize_compatibleWith",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "38a64ae3004a0b27b7e68364e019293c66cf66effc4a918a0cec68d353367217"
+}

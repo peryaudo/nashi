@@ -1,0 +1,13 @@
+{
+  "probe": "UIKit/UIFontMetrics/saffron_kettle_whistle",
+  "records": [
+    {
+      "key": "values",
+      "kind": "value",
+      "value": [3.333333, 30.0, -23.666667, 0.333333, 640.666667]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "eb6057ac9117190dcadec74531b6f273a6dc5df99a643bdacb3cfc1f7876c0ef"
+}

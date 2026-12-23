@@ -1,0 +1,18 @@
+{
+  "probe": "UIKit/UIFontMetrics/heather_slope_cairn",
+  "records": [
+    {
+      "key": "small",
+      "kind": "value",
+      "value": [150.0, 15.0]
+    },
+    {
+      "key": "extraExtraExtraLarge",
+      "kind": "value",
+      "value": [210.0, 21.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "0efe86a07b38886f32e75d7c80fa08ff80857269f30bf9f1f481a55b3d66f923"
+}

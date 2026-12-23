@@ -1,0 +1,33 @@
+{
+  "probe": "UIKit/UIFontMetrics/hazel_pond_jetty",
+  "records": [
+    {
+      "key": "plain",
+      "kind": "value",
+      "value": [13.0, 11.768555, -2.754883, 14.523438, 0.425293, 8.943848, 6.868164]
+    },
+    {
+      "key": "large",
+      "kind": "value",
+      "value": [13.0, 11.768555, -2.754883, 14.523438, 0.425293, 8.943848, 6.868164]
+    },
+    {
+      "key": "equal",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "identicalBase",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "equalsBase",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f8632b5c3a097cdb4624333e79d665585bb6f694adb40f78a3e9732497d254dd"
+}

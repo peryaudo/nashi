@@ -1,0 +1,18 @@
+{
+  "probe": "UIKit/UIFontMetrics/value_fractions_scaled",
+  "records": [
+    {
+      "key": "extraLarge",
+      "kind": "value",
+      "value": [0.0, 0.666667, 1.0, 11.333333, 19.0, 109.333333]
+    },
+    {
+      "key": "accessibilityLarge",
+      "kind": "value",
+      "value": [0.333333, 1.0, 1.666667, 19.0, 31.333333, 182.333333]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ca773007f1a98fb545cce04ae6ba1ff9ee0664345e0012d6d2b631bb467b47b1"
+}

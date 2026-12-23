@@ -1,0 +1,23 @@
+{
+  "probe": "UIKit/UIFontMetrics/font_width_scaled",
+  "records": [
+    {
+      "key": "extraSmall",
+      "kind": "value",
+      "value": [114.243164, 16.757813]
+    },
+    {
+      "key": "large",
+      "kind": "value",
+      "value": [129.475586, 18.992188]
+    },
+    {
+      "key": "accessibilityLarge",
+      "kind": "value",
+      "value": [236.102539, 34.632813]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2c417187d446e7bfd226e1ed8d6f10c207b99c7ef07e80d73d0a88a126daeae7"
+}

@@ -1,0 +1,18 @@
+{
+  "probe": "UIKit/UIFontMetrics/maximum_between_base_and_scaled",
+  "records": [
+    {
+      "key": "uncapped",
+      "kind": "value",
+      "value": 48.0
+    },
+    {
+      "key": "capped",
+      "kind": "value",
+      "value": [18.0, 30.0, 40.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "42e04286c3d758477c976c5c1cbf8037f0294f2fc733335245acaa62a439f750"
+}

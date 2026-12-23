@@ -1,0 +1,13 @@
+{
+  "probe": "UIKit/UIFontMetrics/juniper_meadow_stile",
+  "records": [
+    {
+      "key": "values",
+      "kind": "value",
+      "value": [6.666667, 63.666667, 547.666667, 1403.666667, -52.0, 0.0, 0.333333]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "5119823c093e3e3c1df83bf0f18af9b97d225189c00bbb08c69b48de6aae2b57"
+}

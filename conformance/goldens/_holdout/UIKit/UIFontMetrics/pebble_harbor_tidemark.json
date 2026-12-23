@@ -1,0 +1,68 @@
+{
+  "probe": "UIKit/UIFontMetrics/pebble_harbor_tidemark",
+  "records": [
+    {
+      "key": "extraSmall",
+      "kind": "value",
+      "value": [569.0, 20.333333]
+    },
+    {
+      "key": "small",
+      "kind": "value",
+      "value": [569.0, 20.333333]
+    },
+    {
+      "key": "medium",
+      "kind": "value",
+      "value": [569.0, 20.333333]
+    },
+    {
+      "key": "large",
+      "kind": "value",
+      "value": [640.0, 23.0]
+    },
+    {
+      "key": "extraLarge",
+      "kind": "value",
+      "value": [711.0, 25.666667]
+    },
+    {
+      "key": "extraExtraLarge",
+      "kind": "value",
+      "value": [782.333333, 28.0]
+    },
+    {
+      "key": "extraExtraExtraLarge",
+      "kind": "value",
+      "value": [853.333333, 30.666667]
+    },
+    {
+      "key": "accessibilityMedium",
+      "kind": "value",
+      "value": [1031.0, 37.0]
+    },
+    {
+      "key": "accessibilityLarge",
+      "kind": "value",
+      "value": [1173.333333, 42.333333]
+    },
+    {
+      "key": "accessibilityExtraLarge",
+      "kind": "value",
+      "value": [1422.333333, 51.0]
+    },
+    {
+      "key": "accessibilityExtraExtraLarge",
+      "kind": "value",
+      "value": [1635.666667, 58.666667]
+    },
+    {
+      "key": "accessibilityExtraExtraExtraLarge",
+      "kind": "value",
+      "value": [1849.0, 66.333333]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "3e6fc2d11fb0c20ab96193cb1077e87e679dddab2182ef0d54d8232e017b7bd3"
+}

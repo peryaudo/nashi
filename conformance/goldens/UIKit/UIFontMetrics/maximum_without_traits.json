@@ -1,0 +1,28 @@
+{
+  "probe": "UIKit/UIFontMetrics/maximum_without_traits",
+  "records": [
+    {
+      "key": "font0",
+      "kind": "value",
+      "value": [10.0, 8.798828, -1.201172, 10.0, 0.0, 7.651367, 5.410156]
+    },
+    {
+      "key": "font1",
+      "kind": "value",
+      "value": [17.0, 14.958008, -2.041992, 17.0, 0.0, 13.007324, 9.197266]
+    },
+    {
+      "key": "font2",
+      "kind": "value",
+      "value": [17.0, 14.958008, -2.041992, 17.0, 0.0, 13.007324, 9.197266]
+    },
+    {
+      "key": "font3",
+      "kind": "value",
+      "value": [17.0, 14.958008, -2.041992, 17.0, 0.0, 13.007324, 9.197266]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a0086c3cb03ae0305798555901bf5feb5a215b9d216e2c463dbf9b4f060b5d26"
+}

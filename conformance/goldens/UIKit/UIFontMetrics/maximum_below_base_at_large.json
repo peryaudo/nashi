@@ -1,0 +1,18 @@
+{
+  "probe": "UIKit/UIFontMetrics/maximum_below_base_at_large",
+  "records": [
+    {
+      "key": "uncapped",
+      "kind": "value",
+      "value": 17.0
+    },
+    {
+      "key": "capped",
+      "kind": "value",
+      "value": [17.0, 17.0, 16.9, 10.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1be92e578a7442e7ece3f3c8c13c4d98491d97b53b89a5928e774a6698c86294"
+}

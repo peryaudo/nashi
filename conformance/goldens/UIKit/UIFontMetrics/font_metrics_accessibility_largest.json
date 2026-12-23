@@ -1,0 +1,43 @@
+{
+  "probe": "UIKit/UIFontMetrics/font_metrics_accessibility_largest",
+  "records": [
+    {
+      "key": "fontName",
+      "kind": "value",
+      "value": "BIZUDGothic-Regular"
+    },
+    {
+      "key": "familyName",
+      "kind": "value",
+      "value": "BIZ UDGothic"
+    },
+    {
+      "key": "metrics",
+      "kind": "value",
+      "value": [48.0, 42.234375, -5.765625, 48.0, 0.0, 36.726563, 25.96875]
+    },
+    {
+      "key": "namedMetrics",
+      "kind": "value",
+      "value": [48.0, 42.234375, -5.765625, 48.0, 0.0, 36.726563, 25.96875]
+    },
+    {
+      "key": "equalsNamed",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "identicalBase",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "equalsBase",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d72b2b9a7fe677a4d83fb44443f3b51f6713dcd3dcaeabc78f60cb661ea2e287"
+}

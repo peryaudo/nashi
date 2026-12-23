@@ -1,0 +1,43 @@
+{
+  "probe": "UIKit/UIFontMetrics/font_metrics_bold_extra_small",
+  "records": [
+    {
+      "key": "fontName",
+      "kind": "value",
+      "value": "LiberationSans-Bold"
+    },
+    {
+      "key": "familyName",
+      "kind": "value",
+      "value": "Liberation Sans"
+    },
+    {
+      "key": "metrics",
+      "kind": "value",
+      "value": [15.0, 13.579102, -3.178711, 16.757813, 0.490723, 10.319824, 7.924805]
+    },
+    {
+      "key": "namedMetrics",
+      "kind": "value",
+      "value": [15.0, 13.579102, -3.178711, 16.757813, 0.490723, 10.319824, 7.924805]
+    },
+    {
+      "key": "equalsNamed",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "identicalBase",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "equalsBase",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "5b3df259baba72645445b44e8fb8bf711595aba259cf4c4b6d3e30c43078963c"
+}

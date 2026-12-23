@@ -1,0 +1,13 @@
+{
+  "probe": "UIKit/UIFontMetrics/value_inputs_extra_small",
+  "records": [
+    {
+      "key": "values",
+      "kind": "value",
+      "value": [1.0, 1.666667, 14.666667, 86.333333, 863.666667, 10661.666667]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "0bb434c559bc3789afb10ac3bdaaa893ffc6ab14f33b927dd97c19a170b3e14d"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "UIKit/UIFontMetrics/value_nil_traits",
+  "records": [
+    {
+      "key": "values",
+      "kind": "value",
+      "value": [0.0, 17.333333, -17.333333, 1000.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e7c6f860876b33bc55506a83705b65311de524dfbfce91aed7dbf0c93a1daf56"
+}

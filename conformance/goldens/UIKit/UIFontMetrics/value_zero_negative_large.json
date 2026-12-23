@@ -1,0 +1,13 @@
+{
+  "probe": "UIKit/UIFontMetrics/value_zero_negative_large",
+  "records": [
+    {
+      "key": "values",
+      "kind": "value",
+      "value": [0.0, 17.333333, -17.333333, 0.0, 0.0, 1000.0, -1000.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f42d7fc5c52337a48cdf0e65a247871a0621e0863b965c71bc048c4b06f7207d"
+}

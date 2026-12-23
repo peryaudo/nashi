@@ -1,0 +1,13 @@
+{
+  "probe": "UIKit/UIFontMetrics/value_fractions_at_large",
+  "records": [
+    {
+      "key": "values",
+      "kind": "value",
+      "value": [0.0, 0.666667, 1.0, 10.666667, 17.333333, 100.333333]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ef26f659b9b76d28e2c9a59f38ea377f18252bdafef7181c20d46cdcb77691aa"
+}

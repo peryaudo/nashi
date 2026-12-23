@@ -1,0 +1,13 @@
+{
+  "probe": "UIKit/UIFontMetrics/value_unknown_style",
+  "records": [
+    {
+      "key": "values",
+      "kind": "value",
+      "value": [17.0, 1000.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "22932468351c19a5db9726e9aab4331825805a26c13d89b85aa0679e65565757"
+}

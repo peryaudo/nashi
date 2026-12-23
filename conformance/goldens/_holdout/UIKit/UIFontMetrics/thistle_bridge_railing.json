@@ -1,0 +1,58 @@
+{
+  "probe": "UIKit/UIFontMetrics/thistle_bridge_railing",
+  "records": [
+    {
+      "key": "small",
+      "kind": "value",
+      "value": [13.0, 26.0, 57.0]
+    },
+    {
+      "key": "smallValues",
+      "kind": "value",
+      "value": [13.0, 26.333333, 57.333333]
+    },
+    {
+      "key": "medium",
+      "kind": "value",
+      "value": [13.0, 27.0, 59.0]
+    },
+    {
+      "key": "mediumValues",
+      "kind": "value",
+      "value": [13.333333, 27.333333, 59.333333]
+    },
+    {
+      "key": "extraExtraLarge",
+      "kind": "value",
+      "value": [15.0, 31.0, 68.0]
+    },
+    {
+      "key": "extraExtraLargeValues",
+      "kind": "value",
+      "value": [15.333333, 31.333333, 68.333333]
+    },
+    {
+      "key": "accessibilityExtraLarge",
+      "kind": "value",
+      "value": [23.0, 47.0, 102.0]
+    },
+    {
+      "key": "accessibilityExtraLargeValues",
+      "kind": "value",
+      "value": [23.0, 47.0, 102.333333]
+    },
+    {
+      "key": "accessibilityExtraExtraLarge",
+      "kind": "value",
+      "value": [25.0, 50.0, 109.0]
+    },
+    {
+      "key": "accessibilityExtraExtraLargeValues",
+      "kind": "value",
+      "value": [24.666667, 50.333333, 109.333333]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ea396f759a567f53f4dfb045562405d8b394413d0b55d262781fd3f1bbf5afff"
+}
