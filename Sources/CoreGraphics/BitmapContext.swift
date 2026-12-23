@@ -91,22 +91,20 @@ public final class CGContext: Hashable {
     var painted = false
     // UIKit or a layer made the context and gave it its flip and scale.
     package var hasOwnedBaseSpace = false
-    // The context a CALayer displays into.
-    package var nashiDisplaysLayer = false
     // The context a view draws in reports no size (UIKit/DrawRect Q22).
     private var hidesSize = false
     // A layer's context draws as a bitmap context does and reports no bitmap (LayersAndConsumers U3).
     private var backsLayer = false
     // The context of a layer made in a view's drawing has the view's scale, which its ctm leaves
-    // out, and applies the coverage of a shape twice (LayersAndConsumers U3, U8).
+    // out, and applies the coverage of a filled rectangle twice (LayersAndConsumers U3, U8).
     private var pixelsPerPoint: CGFloat = 1
     private var squaresCoverage = false
-    // The scale a view's context has when its drawing begins.
-    private var viewScale: CGFloat = 1
+    // The view's scale, of the context that a view or its layer draws in.
+    package var nashiViewScale: CGFloat?
     private var reportsNoBitmap: Bool { deferred || backsLayer }
     fileprivate func beginViewDrawing() {
         hidesSize = true
-        viewScale = state.transform.a
+        nashiViewScale = state.transform.a
         painted = false
     }
     fileprivate var drewSinceViewDrawingBegan: Bool { painted }
@@ -201,26 +199,25 @@ public final class CGContext: Hashable {
             | CGBitmapInfo.floatComponents.rawValue | CGBitmapInfo.byteOrder16Little.rawValue)
     }
 
-    // The context of a layer made from this one: in a view's drawing with the view's scale, and
-    // otherwise with one pixel for each point, whatever the scale of this context.
+    // The context of a layer made from this one: in the drawing of a view or of its layer with the
+    // view's scale, and otherwise with one pixel for each point, whatever the scale of this context.
     func layerContext(width: Int, height: Int) -> CGContext? {
-        let scale = hidesSize ? viewScale : 1
-        // A layer of a CALayer's context, of a view's layer or of a view at a fractional scale is
-        // not observed.
-        guard !nashiDisplaysLayer, !squaresCoverage, scale >= 1, scale == scale.rounded(),
-              storedBitsPerComponent == 8, let space = storedColorSpace,
-              let pointPixels = Int(exactly: scale) else {
+        let scale = nashiViewScale ?? 1
+        let pixelsWide = CGFloat(width) * scale, pixelsHigh = CGFloat(height) * scale
+        // A layer made from a view's CGLayer, a scale below one, and sides that the scale does not take to
+        // whole pixels are not observed.
+        guard !squaresCoverage, scale >= 1,
+              pixelsWide == pixelsWide.rounded(), pixelsHigh == pixelsHigh.rounded(),
+              storedBitsPerComponent == 8, let space = storedColorSpace else {
             nashiUnimplemented("CGLayer.init(_:size:auxiliaryInfo:)")
         }
-        let (pixelsWide, wideOverflow) = width.multipliedReportingOverflow(by: pointPixels)
-        let (pixelsHigh, highOverflow) = height.multipliedReportingOverflow(by: pointPixels)
         let alpha = storedAlphaInfo == .alphaOnly ? CGImageAlphaInfo.alphaOnly : .premultipliedLast
-        guard !wideOverflow, !highOverflow,
-              let context = CGContext(data: nil, width: pixelsWide, height: pixelsHigh, bitsPerComponent: 8,
+        guard let wide = Int(exactly: pixelsWide), let high = Int(exactly: pixelsHigh),
+              let context = CGContext(data: nil, width: wide, height: high, bitsPerComponent: 8,
                                       bytesPerRow: 0, space: space, bitmapInfo: alpha.rawValue) else { return nil }
         context.backsLayer = true
         context.spaceless = spaceless
-        if hidesSize {
+        if nashiViewScale != nil {
             context.squaresCoverage = true
             context.pixelsPerPoint = scale
             context.state.transform = CGAffineTransform(scaleX: scale, y: scale)
@@ -380,7 +377,8 @@ public final class CGContext: Hashable {
 
     private func drawRectangles(_ rects: [CGRect], clear: Bool) {
         beginPath()
-        draw(rectangles(rects), rule: .winding, clear: clear, pathFill: false)
+        draw(rectangles(rects), rule: .winding, clear: clear, pathFill: false,
+             squared: squaresCoverage && !clear)
     }
 
     var blendOperation: BlendOperation { BlendOperation(blendModeRawValue: state.blend.rawValue) }
@@ -478,7 +476,7 @@ public final class CGContext: Hashable {
     }
 
     func draw(_ shape: PathCore, rule: CGPathFillRule, clear: Bool, pathFill: Bool = true,
-              paint: Paint? = nil) {
+              paint: Paint? = nil, squared: Bool = false) {
         guard !shape.elements.isEmpty else { return }
         var paint = paint ?? state.fill
         if deferred && storedBitsPerComponent == 8 && !clear {
@@ -494,7 +492,7 @@ public final class CGContext: Hashable {
         }
         painted = true
         var coverage = rasterCoverage(shape.finiteContours, rule: rule, pathFill: pathFill)
-        if squaresCoverage && !clear { coverage = coverage.map { roundedProduct($0, $0) } }
+        if squared { coverage = coverage.map { roundedProduct($0, $0) } }
         if paint.patternSpace != nil && !clear {
             guard state.shadow == nil else { nashiUnimplemented("CGContext.setShadow(offset:blur:color:)") }
             guard storedBitsPerComponent != 32 else { nashiUnimplemented("CGContext.setFillColor(_:)") }

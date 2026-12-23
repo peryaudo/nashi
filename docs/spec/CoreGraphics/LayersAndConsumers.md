@@ -111,12 +111,15 @@ Layers:
   `scale_double`). Its CTM is the identity whatever the source's (`ctm_scaled_source`,
   `ctm_rotated_translated_source`). So it is for the contexts of `UIGraphicsImageRenderer`,
   `UIGraphicsBeginImageContextWithOptions` and a view's `draw(_:)` (`ctm_scaled_source`,
-  `ctm_rotated_translated_source`). A renderer's and an image context's layer has one pixel for each
-  point whatever the scale, and is resampled when drawn. A view's layer has the view's scale at
-  scales 1 to 3, which its CTM and clip leave out, and a pixel that a filled rectangle covers in part
-  holds the direct fill's coverage squared: of a quarter, a half and three quarters, 16, 63 and 143
-  of 255, on both axes, whether the layer is drawn into the view or into a bitmap context
-  (`ctm_rotated_translated_source`).
+  `ctm_rotated_translated_source`). A renderer's, an image context's and a standalone `CALayer`'s layer has one
+  pixel for each point whatever the scale, and is resampled when drawn (`ctm_scaled_source`,
+  `size_source_ctm`). A layer made in a view's `draw(_:)` or in the `draw(in:)` of a view's own
+  layer has the view's scale, 1.5 included, which its CTM and clip leave out
+  (`ctm_rotated_translated_source`, `size_source_ctm`). There a pixel that `fill(_:)` covers in part
+  takes the coverage twice: at the edge of a quarter, a half and three quarters 16, 63 and 143 of
+  255 and at a corner 16, on both axes, whether the layer is drawn into the view or into a bitmap
+  context; a translucent fill likewise. The edges of an ellipse and of a stroke are those of a direct
+  draw (`ctm_rotated_translated_source`).
 - U5. It starts with default fill color, alpha, blend mode, line width, shadow and clip
   (`state_fill_inheritance`, `state_clip_shadow_stroke`).
 - U6. A new layer is transparent, for an RGB and for a gray source (`new_layer_contents`).
@@ -173,11 +176,11 @@ Values and identity:
 - Layer size: a NaN or infinite side, or one beyond `Int`, gives nil on the target.
 - `auxiliaryInfo` other than nil is ignored.
 - A layer made from a context of more than 8 bits per component traps.
-- A layer made while a `CALayer` draws, from a view's layer, or in a view at a fractional scale
-  traps: the layer's pixels and CTM in each would settle it.
-- In a view's layer the target squares the coverage of every filled or stroked shape. Recorded for
-  an opaque rectangle's edge only: a corner, a curve, a stroke, a translucent color, an image edge
-  and a shadow (which traps) would settle the rest.
+- A layer made from the context of a view's `CGLayer`, in a view at a scale below one, or with a side that the view's
+  scale does not take to whole pixels traps: its pixels and CTM in each would settle it.
+- In a view's layer, a rectangle filled through a path, several or rotated rectangles, and the edges
+  of an image or a gradient: the target takes the coverage twice for `fill(_:)` alone. A shadow
+  traps.
 - A file URL that names a FIFO or a socket gives nil on the target.
 - What a finalize that fails leaves in a consumer: the target writes nothing.
 

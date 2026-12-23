@@ -350,7 +350,7 @@ open class CALayer: NSObject, NSSecureCoding {
                                       bitmapInfo: (isOpaque ? CGImageAlphaInfo.noneSkipLast : .premultipliedLast).rawValue)
         else { nashiUnimplemented("CALayer.display()") }
         context.hasOwnedBaseSpace = true
-        context.nashiDisplaysLayer = true
+        if backingView != nil { context.nashiViewScale = contentsScale }
         // Layer coordinates start at the first row of the image.
         context.translateBy(x: 0, y: height)
         context.scaleBy(x: contentsScale, y: -contentsScale)
