@@ -249,5 +249,8 @@ font settles them here.
 Also not probed, with what was chosen:
 
 - Device metrics of one line wider than the width limit in fragment mode: "a" in Liberation at width 5.
-- Device metrics with `truncatesLastVisibleLine` over several lines: no line is dropped, so none is cut. "aaa bbb ccc"
-  in Liberation at 16 at width 40 and height 18.
+
+Asked after the latest review, awaiting the oracle; until it answers, the target keeps the choice named:
+
+- Device metrics with `truncatesLastVisibleLine` under a height limit smaller than the wrapped lines
+  (`glyph_bounds_wrapped_and_narrow`): no line is dropped, so none is cut.

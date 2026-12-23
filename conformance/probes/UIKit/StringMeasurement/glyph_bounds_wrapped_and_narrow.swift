@@ -92,4 +92,7 @@ func probe_UIKit_StringMeasurement_glyph_bounds_wrapped_and_narrow(_ r: Recorder
         r.record("dropped.h\(Int(height))", [stringBounds("aaa bbb ccc", sans, 40, height, [fragment, .usesDeviceMetrics]),
                                             bounds(attributed("aaa bbb ccc", sans), 40, height, [fragment, .usesDeviceMetrics])])
     }
+    let cut: NSStringDrawingOptions = [fragment, .usesDeviceMetrics, .truncatesLastVisibleLine]
+    r.record("cut.h18", [stringBounds("aaa bbb ccc", sans, 40, 18, cut),
+                         bounds(attributed("aaa bbb ccc", sans), 40, 18, cut)])
 }
