@@ -276,7 +276,6 @@ public `SwiftUI/List` probes at 69/76 with two quarantined. Beside the four scro
 | Public probe | What differs or is waited for |
 |---|---|
 | `indicator_sheet` | The probe names `NavigationBarItem.TitleDisplayMode` through `navigationBarTitleDisplayMode(.large)`, which the target does not declare. |
-| `searchable_second_scroll_frame`, `searchable_second_scroll_content` | Quarantined, without a golden ([below](#the-second-scroll-view-of-a-presented-search)). |
 
 ### The second scroll view of a presented search
 
@@ -286,11 +285,14 @@ and asked again in five probes, one record family each. Three have goldens and p
 `searchable_second_scroll_class` (the second one and its superview are of private classes) and
 `searchable_second_scroll_visibility` (not hidden, alpha 1).
 
-The quarantine of `searchable_second_scroll_frame` (window frame and bounds) and `searchable_second_scroll_content`
-(content size) cannot be cleared: the oracle's three runs did not agree on them, so §7.2 gives them no golden. The
-quarantine lines do not say which record varied or why. On the target the second scroll view is the private view that holds
-the field's insertion point and selection ends. Its place in the hierarchy, frame, bounds and content size are not verified
-against the oracle.
+`SwiftUI/List/searchable_second_scroll_frame` (window frame and bounds) and
+`SwiftUI/List/searchable_second_scroll_content` (content size) stay quarantined (§7.2), and the oracle is not asked
+again. Both record that second view, a private one, which the target takes to be the view that holds the insertion
+point and selection ends of the presented search; that the simulator's view is the same one is not established. The
+oracle's three runs did not agree on either probe, so neither has a golden; the quarantine lines do not say which record
+varied or why. No app can depend on these values: no public API hands out this view or promises that it exists, and the
+probes come by it only by walking the subviews of the hosting view and casting to `UIScrollView`. The target's place in
+the hierarchy, frame, bounds and content size for it are not verified against the oracle.
 
 A touch in a list whose rows fit gives its indicator a new frame (`Tests/HiddenIndicatorApp/recorded-trees.json`,
 step `touch`). The same recording shows 24 points in step `push`, right after the list is pushed; the target keeps 7
