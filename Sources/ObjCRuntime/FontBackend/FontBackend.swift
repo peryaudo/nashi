@@ -436,14 +436,15 @@ public final class FontRegistry: Sendable {
         return faces.withLock { faces in faces.values.contains { $0.face.subfamily.lowercased() == subfamily } }
     }
 
-    public func variant(of face: FontFace, bold: Bool, italic: Bool) -> FontFace? {
+    /// The registered faces of the face's family with the style, by PostScript name.
+    public func variants(of face: FontFace, bold: Bool, italic: Bool) -> [FontFace] {
         faces.withLock { faces in
             faces.values.map(\.face).filter {
                 let subfamily = $0.subfamily.lowercased()
                 return $0.family == face.family
                     && subfamily.contains("bold") == bold
                     && subfamily.contains("italic") == italic
-            }.sorted { $0.postScript < $1.postScript }.first
+            }.sorted { $0.postScript < $1.postScript }
         }
     }
 }

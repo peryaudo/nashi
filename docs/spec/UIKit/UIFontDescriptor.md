@@ -227,7 +227,9 @@ Not statements about Apple.
 - A trait value that is no number ends the process wherever the traits are matched or compared, as under "Ended the
   process".
 - A known text style makes the preferred font of that style at the descriptor's size. Its `postscriptName`, derived
-  attributes and matching, and any attribute beside it other than a name and a size, end the process.
+  attributes, matching and `withDesign`, and any attribute beside it other than a name and a size, end the process.
+- Weights are known only of regular, bold, italic and bold italic faces: choosing or listing among several faces
+  of which one is another ends the process. A family with a regular face still gives it when nothing else is asked.
 - A system font's `fontName` is `NashiSystemFont-` and its style (T7 of [UIFontTextStyles](UIFontTextStyles.md)).
 - A listed descriptor names a face by its name, with or without a size; text that neither the face nor the list has ends the
   process.
@@ -247,7 +249,9 @@ Not statements about Apple.
 
 - A face without a family: which font it names depends on the fonts installed on the simulator.
   `variant_face_on_name` records it, and `variant_face_on_family` asks the descriptor's keys and `pointSize` alone.
-- A weight trait with `withDesign`.
+- A weight trait with `withDesign`, and `withDesign` of a descriptor with a text style among its attributes.
+- A family with faces other than the four: weight and width traits, symbolic traits and matching would settle which
+  face each takes.
 - A user-given text style other than headline as its raw string or beside a name, and any style beside a family or
   traits.
 - The line height of text that a cascade list serves, and a listed descriptor at another size than the font.

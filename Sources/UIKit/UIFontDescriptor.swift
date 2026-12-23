@@ -153,8 +153,9 @@ open class UIFontDescriptor: NSObject, NSCopying, NSSecureCoding, @unchecked Sen
             if style == present.intersection([.traitBold, .traitItalic]) {
                 selected = face
             } else {
-                guard let found = fontRegistry.variant(
-                    of: face, bold: style.contains(.traitBold), italic: style.contains(.traitItalic)) else { return nil }
+                let variants = fontRegistry.variants(
+                    of: face, bold: style.contains(.traitBold), italic: style.contains(.traitItalic))
+                guard let found = only(variants, member) else { return nil }
                 selected = found
             }
             attributes[.face] = nil
@@ -226,7 +227,14 @@ open class UIFontDescriptor: NSObject, NSCopying, NSSecureCoding, @unchecked Sen
     }
 
     open func withDesign(_ design: UIFontDescriptor.SystemDesign) -> UIFontDescriptor? {
-        guard case .system(var system) = source else { return nil }
+        guard case .system(var system) = source else {
+            // A text style among the attributes names a system font; its design has not been observed.
+            if case .attributes(let attributes) = source,
+               textStyle(attributes, "UIFontDescriptor.withDesign(_:)") != nil {
+                nashiUnimplemented("UIFontDescriptor.withDesign(_:)")
+            }
+            return nil
+        }
         system.design = design
         system.traitsFollowDesign = false
         system.preferred = false
@@ -313,6 +321,7 @@ open class UIFontDescriptor: NSObject, NSCopying, NSSecureCoding, @unchecked Sen
                   symbolic.isSubset(of: [.traitBold, .traitItalic]) else { nashiUnimplemented(member) }
             faces = faces.filter { symbolic.isSubset(of: traits(of: $0)) }
         }
+        _ = only(faces, member)
         return faces.map { UIFontDescriptor(fontAttributes: [.name: $0.postScript]) }
     }
 
@@ -481,7 +490,11 @@ open class UIFontDescriptor: NSObject, NSCopying, NSSecureCoding, @unchecked Sen
             let faces = fontRegistry.faces(family: family).filter(agrees)
             guard !faces.isEmpty else { return .none }
             guard subfamily == nil, let requested = traitDictionary(attributes, member) else {
-                return .face(faces[0])
+                if subfamily == nil, let regular = faces.first(where: { $0.subfamily.lowercased() == "regular" }) {
+                    return .face(regular)
+                }
+                guard let face = only(faces, member) else { return .none }
+                return .face(face)
             }
             guard Set(requested.keys).isSubset(of: [.symbolic, .weight, .width]) else { nashiUnimplemented(member) }
             var candidates = faces
@@ -494,7 +507,7 @@ open class UIFontDescriptor: NSObject, NSCopying, NSSecureCoding, @unchecked Sen
                 guard wanted.isFinite else { nashiUnimplemented(member) }
                 candidates.sort { abs(weight(of: $0) - wanted) < abs(weight(of: $1) - wanted) }
             }
-            guard let face = candidates.first else { nashiUnimplemented(member) }
+            guard let face = only(candidates, member) else { nashiUnimplemented(member) }
             return .face(face)
         }
         if let subfamily {
@@ -507,6 +520,15 @@ open class UIFontDescriptor: NSObject, NSCopying, NSSecureCoding, @unchecked Sen
         }
         guard attributes[.traits] == nil else { nashiUnimplemented(member) }
         return .unnamed
+    }
+
+    /// The first of the candidates. Among several, which one the simulator takes is known only of
+    /// regular, bold, italic and bold italic faces.
+    private func only(_ faces: [FontFace], _ member: String) -> FontFace? {
+        guard faces.count < 2 || faces.allSatisfy({
+            ["regular", "bold", "italic", "bold italic"].contains($0.subfamily.lowercased())
+        }) else { nashiUnimplemented(member) }
+        return faces.first
     }
 
     private func traits(of face: FontFace) -> SymbolicTraits {
