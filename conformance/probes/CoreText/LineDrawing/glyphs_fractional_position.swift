@@ -68,13 +68,6 @@ func probe_CoreText_LineDrawing_glyphs_fractional_position(_ r: Recorder) {
         }
         r.record(key, values, as: .sample)
     }
-    func matrix(_ key: String, _ context: CGContext) {
-        let m = context.textMatrix
-        r.record(key, [Double(m.a), Double(m.b), Double(m.c), Double(m.d), Double(m.tx), Double(m.ty)], as: .geometry)
-    }
-    func position(_ key: String, _ context: CGContext) {
-        r.record(key, context.textPosition, as: .geometry)
-    }
     func glyphs(_ text: String, _ font: CTFont) -> [CGGlyph] {
         let units = Array(text.utf16)
         var out = [CGGlyph](repeating: 0, count: units.count)
@@ -84,6 +77,18 @@ func probe_CoreText_LineDrawing_glyphs_fractional_position(_ r: Recorder) {
     func draw(_ text: String, _ font: CTFont, _ positions: [CGPoint], _ context: CGContext) {
         let found = glyphs(text, font)
         CTFontDrawGlyphs(font, found, positions, found.count, context)
+    }
+    func frame(_ text: String, _ font: CTFont, _ rect: CGRect) -> CTFrame {
+        let attributes: [NSAttributedString.Key: Any] = [NSAttributedString.Key(kCTFontAttributeName as String): font]
+        let setter = CTFramesetterCreateWithAttributedString(
+            NSAttributedString(string: text, attributes: attributes) as CFAttributedString)
+        return CTFramesetterCreateFrame(setter, CFRangeMake(0, 0), CGPath(rect: rect, transform: nil), nil)
+    }
+    func origins(_ key: String, _ frame: CTFrame) {
+        guard let lines = CTFrameGetLines(frame) as? [CTLine], !lines.isEmpty else { r.record(key, 0); return }
+        var points = [CGPoint](repeating: .zero, count: lines.count)
+        CTFrameGetLineOrigins(frame, CFRangeMake(0, 0), &points)
+        r.record(key, points.map { [Double($0.x), Double($0.y)] }, as: .geometry)
     }
     guard let font = checkedFont(128), let context = canvas() else { return }
     draw("I", font, [CGPoint(x: 20.5, y: 30.25)], context)
@@ -121,5 +126,38 @@ func probe_CoreText_LineDrawing_glyphs_fractional_position(_ r: Recorder) {
             found.append([100 + moved.x - whole.x, 100 + moved.y - whole.y])
         }
         r.record(key, found, as: .geometry)
+    }
+    // The same under other CTMs: each ink centroid less that of the glyph at whole user coordinates, added to the
+    // device place of those whole coordinates.
+    func placed(_ key: String, _ whole: CGPoint, _ paint: (CGContext, CGFloat) -> Void) {
+        var centres: [(x: Double, y: Double)] = []
+        for fraction: CGFloat in [0, 0.25, 0.75] {
+            guard let context = canvas() else { return }
+            paint(context, fraction)
+            centres.append(inkCentre(context))
+        }
+        r.record(key, centres.dropFirst().map { [Double(whole.x) + $0.x - centres[0].x, Double(whole.y) + $0.y - centres[0].y] }, as: .geometry)
+    }
+    guard let font = checkedFont(64) else { return }
+    // Flipped as iOS views are: user (100, 100) is at device (100, 156).
+    placed("flippedOrigin", CGPoint(x: 100, y: 156)) { context, fraction in
+        context.translateBy(x: 0, y: 256)
+        context.scaleBy(x: 1, y: -1)
+        draw("I", font, [CGPoint(x: 100 + fraction, y: 100 + fraction)], context)
+    }
+    // Turned a quarter: user (100, 100) is at device (156, 100).
+    placed("turnedOrigin", CGPoint(x: 156, y: 100)) { context, fraction in
+        context.translateBy(x: 256, y: 0)
+        context.rotate(by: CGFloat.pi / 2)
+        draw("I", font, [CGPoint(x: 100 + fraction, y: 100 + fraction)], context)
+    }
+    // Negative device coordinates, with a glyph whose ink lies wholly inside the bitmap from there.
+    placed("negativeOrigin", CGPoint(x: 100, y: 100)) { context, fraction in
+        let place = fraction == 0 ? CGPoint(x: 100, y: 100) : CGPoint(x: -2 + fraction, y: -10 + fraction)
+        draw("-", font, [place], context)
+    }
+    // Through a frame whose path starts at a fraction.
+    placed("frameOrigin", CGPoint(x: 100, y: 100)) { context, fraction in
+        CTFrameDraw(frame("I", font, CGRect(x: 100 + fraction, y: 40 + fraction, width: 120, height: 160)), context)
     }
 }

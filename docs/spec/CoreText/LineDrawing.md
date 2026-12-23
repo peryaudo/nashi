@@ -174,6 +174,14 @@ Later questions
   not rounded.
 - U43. The answers for `b` = 0.25 and -0.25 are those of U41 (`line_scaled_matrix`).
 
+## Asked, not yet answered
+
+The probes named record these; the goldens on hand do not hold the new records yet.
+
+- U44. The rounding of U42 under a CTM flipped as an iOS view's, under a quarter turn, at negative device
+  coordinates, and through `CTFrameDraw`: the ink's origin of one glyph at fractions 0.25 and 0.75
+  (`glyphs_fractional_position`). The implementation rounds downward in the bitmap's y-up pixels.
+
 ## Not probed
 
 Each names what the implementation does and the inputs that would settle it.
@@ -183,9 +191,7 @@ Each names what the implementation does and the inputs that would settle it.
 - The x height of a font with a matrix is not implemented (read it with the matrix (0.8, 0.6, -0.6, 0.8)).
 - A frame of a rotated or sheared font, and the frame size suggested for a font with any matrix, are not
   implemented (lay out "I\nI" with (0.8, 0.6, -0.6, 0.8), and ask the size with (2, 1.5)).
-- The rounding of U42 under a rotated or flipped CTM, at negative device coordinates and through `CTFrameDraw`
-  is taken to be the same, downward in the bitmap's y-up pixels (one glyph at fractional positions under each).
-  A CTM without an inverse rounds nothing. The text of UIKit and SwiftUI does not go through this rounding.
+- A CTM without an inverse rounds nothing. The text of UIKit and SwiftUI does not go through the rounding of U42.
 - A negative glyph or character count, a non-finite position, matrix or font size, a drawing mode beyond 7, and
   an attribute value of another type are not implemented.
 
