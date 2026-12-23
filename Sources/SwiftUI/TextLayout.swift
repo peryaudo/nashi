@@ -37,9 +37,8 @@ extension Font {
                                       category: ContentSizeCategory.allCases.firstIndex(of: sizeCategory)!)
         }
         if fixedSize != nil {
-            if emphasis || explicitWeight == .bold || explicitWeight == .semibold,
-               let descriptor = base.fontDescriptor.withSymbolicTraits(.traitBold) {
-                return UIFont(descriptor: descriptor, size: base.pointSize)
+            if emphasis || explicitWeight == .bold || explicitWeight == .semibold {
+                return bold(base)
             }
             return base
         }
@@ -50,6 +49,19 @@ extension Font {
             return UIFont(descriptor: descriptor, size: base.pointSize)
         }
         return base
+    }
+
+    // A descriptor traps when a family has several bold faces, since which one iOS takes is not observed.
+    // Text renders all the same, in the first of them by PostScript name.
+    private func bold(_ base: UIFont) -> UIFont {
+        guard fontRegistry.lookup(name) != nil, let face = fontRegistry.lookup(base.fontName) else {
+            guard let descriptor = base.fontDescriptor.withSymbolicTraits(.traitBold) else { return base }
+            return UIFont(descriptor: descriptor, size: base.pointSize)
+        }
+        let subfamily = face.subfamily.lowercased()
+        if subfamily.contains("bold") && !subfamily.contains("italic") { return base }
+        guard let variant = fontRegistry.variants(of: face, bold: true, italic: false).first else { return base }
+        return UIFont(name: variant.postScript, size: base.pointSize) ?? base
     }
 
     internal func resolved(_ sizeCategory: ContentSizeCategory = .large) -> (font: UIFont, face: FontFace) {

@@ -230,6 +230,8 @@ Not statements about Apple.
   attributes, matching and `withDesign`, and any attribute beside it other than a name and a size, end the process.
 - Weights are known only of regular, bold, italic and bold italic faces: choosing or listing among several faces
   of which one is another ends the process. A family with a regular face still gives it when nothing else is asked.
+  SwiftUI's bold of an app font does not ask a descriptor: among several bold faces it draws the first by PostScript
+  name.
 - A system font's `fontName` is `NashiSystemFont-` and its style (T7 of [UIFontTextStyles](UIFontTextStyles.md)).
 - A listed descriptor names a face by its name, with or without a size; text that neither the face nor the list has ends the
   process.
