@@ -226,7 +226,7 @@ class BuildTests(unittest.TestCase):
                                  ("unmappedLine", "CTLineCreateWithAttributedString(_:)"),
                                  ("unmappedFrame", "CTFramesetterCreateWithAttributedString(_:)"),
                                  ("narrowSpace", "CTLineCreateWithAttributedString(_:)"),
-                                 ("ellipse", "CTFramesetterCreateFrame(_:_:_:_:)"),
+                                 ("frameAttributes", "CTFramesetterCreateFrame(_:_:_:_:)"),
                                  ("hangingUnrecorded", "CTLineGetBoundsWithOptions.useHangingPunctuation"),
                                  ("rightToLeft", "CTLineGetOffsetForStringIndex(_:_:_:)"),
                                  ("matrixOffset", "CTLineGetOffsetForStringIndex(_:_:_:)"),

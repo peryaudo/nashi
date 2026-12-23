@@ -51,6 +51,17 @@ func testMeasurement() {
         CTFrameGetLineOrigins(bundledFrame, CFRangeMake(0, 0), $0.baseAddress!)
     }
     precondition(origins == [CGPoint(x: 0, y: 17), CGPoint(x: 0, y: 2)])
+    // A frame in a path other than a rectangle, as the CoreText/Typesetter probe
+    // shape_diamond_and_oval records it for this circle.
+    let circle = CGPath(ellipseIn: CGRect(x: 0, y: 0, width: 120, height: 120), transform: nil)
+    let solid = NSAttributedString(string: String(repeating: "a", count: 200),
+        attributes: [NSAttributedString.Key(kCTFontAttributeName): CTFontCreateWithName("BIZUDGothic-Regular", 20, nil)])
+    let circleFrame = CTFramesetterCreateFrame(CTFramesetterCreateWithAttributedString(solid), CFRangeMake(0, 0),
+        circle, nil)
+    precondition(CTFrameGetPath(circleFrame) === circle)
+    precondition((CTFrameGetLines(circleFrame) as! [CTLine]).map {
+        [CTLineGetStringRange($0).location, CTLineGetStringRange($0).length]
+    } == [[0, 8], [8, 11], [19, 11], [30, 8]])
     // ICU line boundaries keep a numeric expression together when the earlier
     // space offers a break. The width would otherwise admit its first separator.
     for (text, width) in [("x 2026-12-19", 51.0), ("x 12/34", 37.0)] {
@@ -361,10 +372,10 @@ func testUnsupported(_ mode: String) {
         } else {
             _ = CTLineCreateWithAttributedString(unsupported)
         }
-    case "ellipse":
+    case "frameAttributes":
         let setter = CTFramesetterCreateWithAttributedString(attributed)
         let ellipse = CGPath(ellipseIn: CGRect(x: 0, y: 0, width: 100, height: 100), transform: nil)
-        _ = CTFramesetterCreateFrame(setter, CFRangeMake(0, 0), ellipse, nil)
+        _ = CTFramesetterCreateFrame(setter, CFRangeMake(0, 0), ellipse, NSDictionary() as CFDictionary)
     default:
         preconditionFailure("unknown test mode")
     }
