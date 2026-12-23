@@ -41,7 +41,7 @@ In the order the build would meet them:
    `DeviceCheck`, `Network` and `Security`.
 6. **Macros** (T). `@Observable`, `@Model`, `#Predicate` and `@Query` without arguments expand.
    `@Query` with a sort argument does not.
-7. **Declarations** (T). 129 of 233 checks fail, listed below.
+7. **Declarations** (T). 131 of 235 checks fail, listed below.
 
 The local package compiles for the target without a diagnostic (T). Its decoding of the two
 bundled files, its playing of every scene, its scheduling and its request coding run (R).
@@ -50,7 +50,7 @@ bundled files, its playing of every scene, its scheduling and its request coding
 
 | Module | Failed checks | Checks |
 | --- | ---: | ---: |
-| SwiftUI | 120 | 179 |
+| SwiftUI | 122 | 181 |
 | UIKit | 5 | 9 |
 | UserNotifications | 2 | 8 |
 | SwiftData | 1 | 16 |
@@ -107,13 +107,13 @@ protocol `ButtonStyle`; `EnvironmentValues.openURL`.
 background, separator, separator tint); `scrollContentBackground`, `contentMargins`,
 `safeAreaInset`, `toolbar(_:for:)`, `fixedSize`, `textCase`, `lineLimit`, `buttonStyle`.
 
-### The full-screen reader (23 of 30)
+### The full-screen reader (24 of 31)
 
 | Type | Not declared |
 | --- | --- |
-| `View` | `statusBarHidden`, `persistentSystemOverlays`, `buttonStyle` (bordered forms), `controlSize`, `position`, `zIndex`, `lineSpacing`, `minimumScaleFactor`, `brightness`, `saturation`, `navigationBarTitleDisplayMode` |
+| `View` | `clipShape`, `statusBarHidden`, `persistentSystemOverlays`, `buttonStyle` (bordered forms), `controlSize`, `position`, `zIndex`, `lineSpacing`, `minimumScaleFactor`, `brightness`, `saturation`, `navigationBarTitleDisplayMode` |
 | Containers | `Menu`, `LazyVStack`, `ScrollViewReader` with `scrollTo` |
-| Others | `AnyShapeStyle`, `@Bindable` on a view, `TimelineView.periodic`, `EnvironmentValues.dismiss`, `ToolbarItemPlacement.confirmationAction`, a public `Transaction` initializer |
+| Others | `AnyShapeStyle`, `@Bindable` on a view, `TimelineView.periodic`, `EnvironmentValues.dismiss`, `ToolbarItemPlacement.confirmationAction`, a public `Transaction` initializer, `Transaction.disablesAnimations`, `withTransaction(_:_:)` |
 | UIKit | `UIApplication.isIdleTimerDisabled`, `UIWindowScene.requestGeometryUpdate` |
 
 ### The conversation list (4 of 8)
@@ -130,9 +130,9 @@ background, separator, separator tint); `scrollContentBackground`, `contentMargi
 Modules missing at the first request (C): `CryptoKit` (`SHA256.hash(data:)` and its digest) and
 `DeviceCheck` (`DCAppAttestService`: `shared`, `isSupported` and 3 asynchronous methods).
 
-### The profile sheet (1 of 2)
+### The profile sheet (2 of 3)
 
-`LabeledContent`.
+`LabeledContent`; `VerticalAlignment.firstTextBaseline`.
 
 ### Settings (6 of 11)
 
@@ -142,7 +142,7 @@ format, and `@Query(sort:)` (SwiftData).
 ### Background and notifications (3 of 8)
 
 `UIBackgroundTaskIdentifier` with `beginBackgroundTask` and `endBackgroundTask`;
-`UNMutableNotificationContent`; `UNCalendarNotificationTrigger` with `add(_:)` of a request.
+`UNMutableNotificationContent` with `UNNotificationSound`; `UNCalendarNotificationTrigger` with `add(_:)` of a request.
 
 ## What is declared and traps
 
@@ -212,12 +212,12 @@ stays for later items. The order is build, then launch, then the screens, then t
 | 9 | `SwiftUI/Color` | The component initializers, `mix` and `opacity` as a `Color` and as a style work. | yes |
 | 10 | `SwiftUI/Tint` | The drawings that trap under a tint draw with it. | no |
 | 11 | `SwiftUI/AssetImages` | `Image` by asset name, `scaledToFit`, `scaledToFill` and template images work. | no |
-| 12 | `SwiftUI/ShapeKinds` | `Circle`, `Capsule`, `UnevenRoundedRectangle`, ellipse paths, stroke widths, `strokeBorder`, `LinearGradient` and `AnyShapeStyle` work. | no |
+| 12 | `SwiftUI/ShapeKinds` | `Circle`, `Capsule`, `UnevenRoundedRectangle`, ellipse paths, stroke widths, `strokeBorder`, `LinearGradient`, `AnyShapeStyle` and `clipShape` work. | no |
 | 13 | `SwiftUI/ViewEffects` | The visual modifiers of the start screen and the reader work, overlays and backgrounds in all their forms. | no |
 | 14 | `SwiftUI/AccessibilityModifiers` | The 6 accessibility modifiers reach the tree. | no |
-| 15 | `SwiftUI/CustomFonts` | `custom(_:size:relativeTo:)`, `TextStyle`, `monospacedDigit` and baseline alignment work. | no |
+| 15 | `SwiftUI/CustomFonts` | `custom(_:size:relativeTo:)`, `TextStyle`, `monospacedDigit` and `firstTextBaseline` alignment work. | no |
 | 16 | `SwiftUI/NamedSystemFonts` | A font of iOS asked for by name measures as the oracle records, drawn with an OFL font. | no |
-| 17 | `SwiftUI/Animations` | Timing curves, springs, delay, repetition, transitions and `animation(_:value:)` run on the virtual clock. | no |
+| 17 | `SwiftUI/Animations` | Timing curves, springs, delay, repetition, transitions, `animation(_:value:)`, `withTransaction` and `Transaction` with `disablesAnimations` work on the virtual clock. | no |
 | 18 | `SwiftUI/TimelineCanvas` | `TimelineView` and `Canvas` draw by the virtual clock. | no |
 | 19 | `Foundation/NSCacheLimits` | `totalCostLimit` and cost are kept. | no |
 | 20 | `UIKit/SymbolImages` | System icons by name in UIKit. | yes |
@@ -240,7 +240,7 @@ stays for later items. The order is build, then launch, then the screens, then t
 | 37 | `SwiftData/BatchDelete` | `delete(model:)` removes the objects as the oracle records. | no |
 | 38 | `CryptoKit/SHA256` | `SHA256` gives the digests, by Apple's `swift-crypto`. | no |
 | 39 | `DeviceCheck/AppAttest` | `DCAppAttestService` answers as on the simulator. | no |
-| 40 | `UserNotifications/LocalNotifications` | Content, calendar triggers, add and remove, permission with badge and an answer in a session, delivery by the virtual clock. | no |
+| 40 | `UserNotifications/LocalNotifications` | Content with its sound, calendar triggers, add and remove, permission with badge and an answer in a session, delivery by the virtual clock. | no |
 | 41 | `harness/xcodegen-recording` | The oracle records an app described by XcodeGen, with launch arguments and rotation. | no |
 | 42 | `app/Fizzlemo/Scenario` | The trees of a scenario through every screen match the oracle's, with stand-in answers. | no |
 | 43 | `harness/network-audio-libraries` | `libcurl` and `miniaudio` are in the target's build. | yes |
