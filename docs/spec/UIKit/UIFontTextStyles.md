@@ -192,6 +192,18 @@ The target has no Apple font. These are choices of Nashi, not statements about A
   itself. What the system font does for characters those faces lack is [system-font-fallback](system-font-fallback.md). `nashi build` bundles the four defaults and their license; `nashi run` hands its own environment on to the app. The tools that run an app for comparison
   (`tools/app-scenario` and its like) are outside this area; `fix harness/app-scenario-fonts` in `BACKLOG.md` makes them give it.
 
+- T11. `italicSystemFont` takes the italic face at regular weight. `monospacedDigitSystemFont` takes the face of T4 for its
+  weight with `tnum` and no kerning on a digit, and keeps the system font's vertical metrics. `monospacedSystemFont` takes
+  Liberation Mono, bold from semibold up, reports that face's vertical metrics and the monospace trait, and is named
+  `NashiSystemMonospacedFont-` and the style. `systemFont(ofSize:weight:width:)` is `systemFont(ofSize:weight:)` at
+  `.standard` and traps at any other width, NaN included: there is no face of another width. An italic monospaced font traps
+  (ADR-0307). Each variant is unequal to the plain system font of its size and weight.
+- T12. The monospaced faces are named by `NASHI_SYSTEM_FONT_MONOSPACED_REGULAR` and `..._BOLD`, under the rules of T6; with
+  neither a setting nor a staged file, the file beside the face of `NASHI_SYSTEM_FONT_ITALIC` is taken (ADR-0307).
+- Not probed, for T11: a size that is not above 0 or is NaN (`italicSystemFont` takes `systemFont(ofSize:)`'s rule, the two
+  weighted factories `systemFont(ofSize:weight:)`'s); the traits and equality of each variant; the vertical metrics of the
+  italic and monospaced fonts at several sizes and weights; an italic conversion of the two monospaced variants.
+
 ## How the probes are to record
 
 - System-font text goes under `conformance/probes/UIKit/SystemFont/`, as `text` records: only those are judged by the loose

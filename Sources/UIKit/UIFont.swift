@@ -17,6 +17,9 @@ open class UIFont: NSObject, NSCopying, NSSecureCoding, @unchecked Sendable {
     internal let weight: Weight
     internal let face: FontFace
     internal let isSystem: Bool
+    internal enum Design: Hashable { case proportional, monospacedDigits, monospaced }
+    /// Which of the system font's families a system font is.
+    internal let design: Design
     internal let style: TextStyle?
     /// The content size category the style was resolved for.
     internal let category: Int
@@ -73,13 +76,14 @@ open class UIFont: NSObject, NSCopying, NSSecureCoding, @unchecked Sendable {
         }
     }
 
-    private init(size: CGFloat, weight: Weight, face: FontFace, isSystem: Bool,
+    private init(size: CGFloat, weight: Weight, face: FontFace, isSystem: Bool, design: Design = .proportional,
                  style: TextStyle? = nil, category: Int = TextStyle.largeCategory,
                  boldFactory: Bool = false, isNavigationFont: Bool = false, scaling: Scaling? = nil,
                  adjustment: Adjustment = Adjustment()) {
         self.adjustment = adjustment
         self.face = face
         self.isSystem = isSystem
+        self.design = design
         self.size = size
         self.weight = weight
         self.style = style
@@ -94,7 +98,7 @@ open class UIFont: NSObject, NSCopying, NSSecureCoding, @unchecked Sendable {
 
     /// This font at `pointSize` as the result of the metrics of `textStyle` with the cap `maximumPointSize`.
     internal func scaled(to pointSize: CGFloat, by textStyle: TextStyle, maximumPointSize: CGFloat?) -> UIFont {
-        let made = UIFont(size: pointSize, weight: weight, face: face, isSystem: isSystem, style: style,
+        let made = UIFont(size: pointSize, weight: weight, face: face, isSystem: isSystem, design: design, style: style,
                           category: category, boldFactory: boldFactory, isNavigationFont: isNavigationFont,
                           scaling: Scaling(textStyle: textStyle, basePointSize: size,
                                            maximumPointSize: maximumPointSize),
@@ -116,7 +120,7 @@ open class UIFont: NSObject, NSCopying, NSSecureCoding, @unchecked Sendable {
     public convenience init(descriptor: UIFontDescriptor, size pointSize: CGFloat) {
         let font = descriptor.makeFont(size: pointSize)
         self.init(size: font.size,
-                  weight: font.weight, face: font.face, isSystem: font.isSystem, style: font.style, category: font.category, boldFactory: font.boldFactory, isNavigationFont: font.isNavigationFont, adjustment: font.adjustment)
+                  weight: font.weight, face: font.face, isSystem: font.isSystem, design: font.design, style: font.style, category: font.category, boldFactory: font.boldFactory, isNavigationFont: font.isNavigationFont, adjustment: font.adjustment)
     }
     private static func weight(of face: FontFace) -> Weight {
         face.subfamily.lowercased().contains("bold") ? .bold : .regular
@@ -127,7 +131,8 @@ open class UIFont: NSObject, NSCopying, NSSecureCoding, @unchecked Sendable {
     internal func adjusted(size newSize: CGFloat, leading: CGFloat) -> UIFont {
         var adjustment = adjustment
         adjustment.leading = leading
-        return UIFont(size: newSize, weight: weight, face: face, isSystem: isSystem, style: style, category: category,
+        return UIFont(size: newSize, weight: weight, face: face, isSystem: isSystem, design: design, style: style,
+                      category: category,
                       boldFactory: boldFactory, isNavigationFont: isNavigationFont, adjustment: adjustment)
     }
     public required init?(coder: NSCoder) { nashiUnimplemented("UIFont.init(coder:)") }
@@ -150,19 +155,31 @@ open class UIFont: NSObject, NSCopying, NSSecureCoding, @unchecked Sendable {
     }
     open class func systemFont(
         ofSize fontSize: CGFloat, weight: UIFont.Weight, width: UIFont.Width
-    ) -> UIFont { nashiUnimplemented("UIFont.systemFont(ofSize:weight:width:)") }
+    ) -> UIFont {
+        // The product has no face of another width.
+        guard width == .standard else { nashiUnimplemented("UIFont.systemFont(ofSize:weight:width:)") }
+        return systemFont(ofSize: fontSize, weight: weight)
+    }
     open class func boldSystemFont(ofSize fontSize: CGFloat) -> UIFont { system(size: fontSize >= 0 ? fontSize : 12, weight: .semibold, boldFactory: true) }
 
     internal static func system(size: CGFloat, weight: Weight, style: TextStyle? = nil,
-                                category: Int = TextStyle.largeCategory, boldFactory: Bool = false, italic: Bool = false, isNavigationFont: Bool = false) -> UIFont {
+                                category: Int = TextStyle.largeCategory, boldFactory: Bool = false, italic: Bool = false, isNavigationFont: Bool = false,
+                                design: Design = .proportional) -> UIFont {
         let effectiveWeight = weight.clampedToSystemRange
+        let bold = effectiveWeight >= .semibold
         let face: FontFace
-        if italic {
-            face = effectiveWeight >= .semibold ? SystemFontFaces.boldItalic : SystemFontFaces.italic
-        } else {
-            face = effectiveWeight >= .semibold ? SystemFontFaces.bold : SystemFontFaces.regular
+        switch design {
+        case .proportional where italic: face = bold ? SystemFontFaces.boldItalic : SystemFontFaces.italic
+        case .proportional: face = bold ? SystemFontFaces.bold : SystemFontFaces.regular
+        case .monospacedDigits where italic:
+            face = bold ? SystemFontFaces.tabularBoldItalic : SystemFontFaces.tabularItalic
+        case .monospacedDigits: face = bold ? SystemFontFaces.tabularBold : SystemFontFaces.tabularRegular
+        case .monospaced:
+            // The product has no italic monospaced face.
+            guard !italic else { nashiUnimplemented("UIFontDescriptor.withSymbolicTraits(_:)") }
+            face = bold ? SystemFontFaces.monospacedBold : SystemFontFaces.monospacedRegular
         }
-        return UIFont(size: size, weight: effectiveWeight, face: face, isSystem: true, style: style, category: category, boldFactory: boldFactory, isNavigationFont: isNavigationFont)
+        return UIFont(size: size, weight: effectiveWeight, face: face, isSystem: true, design: design, style: style, category: category, boldFactory: boldFactory, isNavigationFont: isNavigationFont)
     }
     // Navigation labels use a distinct font configuration (N35 descriptor observations).
     internal static func navigationFont(ofSize size: CGFloat, weight: Weight) -> UIFont {
@@ -196,7 +213,7 @@ open class UIFont: NSObject, NSCopying, NSSecureCoding, @unchecked Sendable {
         var result: UIFontDescriptor.SymbolicTraits = []
         if weight >= .semibold { result.insert(.traitBold) }
         if face.subfamily.lowercased().contains("italic") { result.insert(.traitItalic) }
-        if !isSystem && face.hasFixedLatinAdvance {
+        if design == .monospaced || (!isSystem && face.hasFixedLatinAdvance) {
             result.insert(UIFontDescriptor.SymbolicTraits(rawValue: 1 << 10))
         }
         return result
@@ -232,15 +249,18 @@ open class UIFont: NSObject, NSCopying, NSSecureCoding, @unchecked Sendable {
             newWeight = weight >= .semibold ? .regular : weight
         }
         if newWeight == weight && italic == traits.contains(.traitItalic) { return self }
-        return Self.system(size: size, weight: newWeight, style: style, category: category, italic: italic, isNavigationFont: isNavigationFont)
+        return Self.system(size: size, weight: newWeight, style: style, category: category, italic: italic,
+                           isNavigationFont: isNavigationFont, design: design)
     }
 
-    open class func italicSystemFont(ofSize fontSize: CGFloat) -> UIFont { nashiUnimplemented("UIFont.italicSystemFont(ofSize:)") }
+    open class func italicSystemFont(ofSize fontSize: CGFloat) -> UIFont {
+        system(size: fontSize >= 0 ? fontSize : 12, weight: .regular, italic: true)
+    }
     open class func monospacedSystemFont(ofSize fontSize: CGFloat, weight: UIFont.Weight) -> UIFont {
-        nashiUnimplemented("UIFont.monospacedSystemFont(ofSize:weight:)")
+        system(size: fontSize <= 0 ? 12 : fontSize, weight: weight, design: .monospaced)
     }
     open class func monospacedDigitSystemFont(ofSize fontSize: CGFloat, weight: UIFont.Weight) -> UIFont {
-        nashiUnimplemented("UIFont.monospacedDigitSystemFont(ofSize:weight:)")
+        system(size: fontSize <= 0 ? 12 : fontSize, weight: weight, design: .monospacedDigits)
     }
     open func withSize(_ fontSize: CGFloat) -> UIFont {
         adjusted(size: fontSize > 0 ? fontSize : pointSize, leading: adjustment.leading)
@@ -258,7 +278,7 @@ open class UIFont: NSObject, NSCopying, NSSecureCoding, @unchecked Sendable {
         // Nashi's name for its system font (T7 of docs/spec/UIKit/UIFontTextStyles.md).
         guard !isSystem else {
             let style = face.subfamily.filter { $0 != " " }
-            return "NashiSystemFont-" + style
+            return (design == .monospaced ? "NashiSystemMonospacedFont-" : "NashiSystemFont-") + style
         }
         return face.postScript
     }
@@ -267,31 +287,33 @@ open class UIFont: NSObject, NSCopying, NSSecureCoding, @unchecked Sendable {
 
     private var scale: CGFloat { size / CGFloat(face.units) }
     private var verticalScale: CGFloat { scale * (adjustment.matrix?.d ?? 1) }
+    /// Named fonts and the monospaced system font have the vertical metrics of their faces.
+    private var hasFaceMetrics: Bool { !isSystem || design == .monospaced }
     private var isUnknownStyle: Bool { style != nil && style?.metricsAtDefaultSize == nil }
 
     open var ascender: CGFloat {
-        if !isSystem { return face.ascender * verticalScale }
+        if hasFaceMetrics { return face.ascender * verticalScale }
         if isUnknownStyle { return pointSize * 11.040234 / 12 }
         return pointSize * 1950 / 2048
     }
     open var descender: CGFloat {
-        if !isSystem { return face.descender * verticalScale }
+        if hasFaceMetrics { return face.descender * verticalScale }
         if isUnknownStyle { return -pointSize * 2.759766 / 12 }
         return -pointSize * 494 / 2048
     }
     open var leading: CGFloat {
-        if !isSystem { return face.leading * verticalScale }
+        if hasFaceMetrics { return face.leading * verticalScale }
         guard let metrics = style?.metrics(category: category) else { return 0 * pointSize }
         return metrics.leading * pointSize / metrics.size + adjustment.leading
     }
     open var capHeight: CGFloat {
-        if !isSystem { return face.capHeight * verticalScale }
+        if hasFaceMetrics { return face.capHeight * verticalScale }
         if isUnknownStyle { return pointSize * 8.607422 / 12 }
         return pointSize * 1443 / 2048
     }
     open var xHeight: CGFloat {
         guard pointSize.isFinite else { return .nan }
-        if !isSystem { return face.xHeight * verticalScale }
+        if hasFaceMetrics { return face.xHeight * verticalScale }
         if isUnknownStyle { return pointSize * 6.275391 / 12 }
         return pointSize * weight.xHeightUnits(at: pointSize) / 2048
     }
@@ -309,13 +331,14 @@ open class UIFont: NSObject, NSCopying, NSSecureCoding, @unchecked Sendable {
     open func copy(with zone: NSZone? = nil) -> Any { self }
     open override func isEqual(_ object: Any?) -> Bool {
         guard let other = object as? UIFont else { return false }
-        return size == other.size && face.postScript == other.face.postScript && isSystem == other.isSystem && weight == other.weight && style == other.style && category == other.category && boldFactory == other.boldFactory && isNavigationFont == other.isNavigationFont && scaling == other.scaling && adjustment == other.adjustment
+        return size == other.size && face.postScript == other.face.postScript && isSystem == other.isSystem && design == other.design && weight == other.weight && style == other.style && category == other.category && boldFactory == other.boldFactory && isNavigationFont == other.isNavigationFont && scaling == other.scaling && adjustment == other.adjustment
     }
     open override var hash: Int {
         var hasher = Hasher()
         hasher.combine(size)
         hasher.combine(face.postScript)
         hasher.combine(isSystem)
+        hasher.combine(design)
         hasher.combine(weight)
         hasher.combine(style)
         hasher.combine(category)

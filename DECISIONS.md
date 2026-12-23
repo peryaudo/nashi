@@ -1822,3 +1822,12 @@ expression is compiled in Foundation to reuse the overlay's locale-aware search.
 - Why 2: libjpeg-turbo alone differs from the goldens by at most 2 at full size (131 bytes of 43932 by exactly 2). Reduced decoding differs by up to 21; those cases are named in `docs/known-gaps/ImageIO/ImageSource.md` and not covered.
 - Why the source and not a list of probes: a list cannot name holdout probes outside the paths kept from implementers. The source decides for both sets alike, and a probe it cannot place is compared exactly.
 - Reversal: delete the rule and its call in `tools/comparator/judge.py`.
+
+## ADR-0307 — Liberation Mono is the monospaced system face; the system font's width and digit variants
+
+- Purpose: let `italicSystemFont`, `monospacedSystemFont`, `monospacedDigitSystemFont` and `systemFont(ofSize:weight:width:)` give fonts that measure and draw (`fix UIKit/SystemFontVariants`).
+- The product had no monospaced face. Liberation Mono 2.1.5 Regular and Bold are vendored unmodified in `ThirdParty/liberation-fonts/`, from the Ubuntu package fonts-liberation 1:2.1.5-3 that the Sans faces come from: OFL 1.1 under the same license file (PROMPT.md §2.2 items 4, 6, 7), widely used, maintained, nothing to build, no network. `nashi build` stages them with the Sans faces.
+- `NASHI_SYSTEM_FONT_MONOSPACED_REGULAR` and `NASHI_SYSTEM_FONT_MONOSPACED_BOLD` override them, with the diagnostics of ADR-0271. Without a setting or a staged file, the file of the same name beside the face of `NASHI_SYSTEM_FONT_ITALIC` is taken: the probe host has no bundle and already names that directory (ADR-0294).
+- Digits of one width are the Sans faces shaped with `tnum` and without kerning on a digit.
+- The monospaced system font reports the vertical metrics of its face, since none of Apple's are recorded. The product has no italic monospaced face and no face of a width other than standard; both requests trap.
+- Rejected: Liberation Sans glyphs forced to one advance (not a monospaced design); another monospaced family (a second upstream for no gain); Liberation Sans Narrow as a condensed width (its license is not on the allowlist for this release line).

@@ -29,8 +29,8 @@ font of its own.
 
 ## What the target cannot match
 
-- The condensed, monospaced and vertical variants of the system font, and the faces of the designs `rounded`,
-  `monospaced` and `serif`: the setting of the system font
+- The condensed and vertical variants of the system font, a monospaced one made by a descriptor's trait or design, and
+  the faces of the designs `rounded`, `monospaced` and `serif`: the setting of the system font
   (`docs/spec/UIKit/UIFontTextStyles.md`, T6) gives none, and no Apple font can be used. Their names, metrics and
   text widths are not recorded either.
 - `fontAttributes` of a system font's descriptor, and its `object(forKey:)` for any key but size, text style and a

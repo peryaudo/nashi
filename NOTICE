@@ -301,9 +301,9 @@ THIRD_PARTY_NOTICES.md:
   authorization of the copyright holder.
   ----------------------------------------------------------------------
 
-Liberation Sans 2.1.5 (ThirdParty/liberation-fonts/):
-  Regular, Bold, Italic and Bold Italic; digitized data copyright (c)
-  2010 Google Corporation, copyright (c) 2012 Red Hat, Inc.;
+Liberation Sans and Liberation Mono 2.1.5 (ThirdParty/liberation-fonts/):
+  Sans Regular, Bold, Italic and Bold Italic, Mono Regular and Bold; digitized
+  data copyright (c) 2010 Google Corporation, copyright (c) 2012 Red Hat, Inc.;
   SIL Open Font License 1.1 (ThirdParty/liberation-fonts/LICENSE.txt).
 
 BIZ UDGothic 1.05 (ThirdParty/biz-udgothic/):

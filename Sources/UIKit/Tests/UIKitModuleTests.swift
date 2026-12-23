@@ -536,6 +536,73 @@ final class UIKitImportTests: XCTestCase {
         XCTAssertTrue(ran.everything.contains("a font returned by UIFontMetrics was scaled again"), ran.everything)
     }
 
+    func testSystemFontVariantsMeasureWithTheirFacesAndAWidthTraps() throws {
+        let build = try ModuleBuild.made()
+        let source = """
+            import UIKit
+            func width(_ text: String, _ font: UIFont) -> CGFloat { (text as NSString).size(withAttributes: [.font: font]).width }
+            func oneWidth(_ texts: [String], _ font: UIFont) -> Bool { Set(texts.map { width($0, font) }).count == 1 }
+            @MainActor func check() {
+            let digits = (0...9).map { String(repeating: String($0), count: 8) }
+            let letters = ["iiiiiiii", "MMMMMMMM", "WWWWWWWW", "........"]
+            let plain = UIFont.systemFont(ofSize: 17)
+            // The face kerns a pair of ones, which equal digit widths must undo.
+            precondition(width("11111111", plain) < width("00000000", plain))
+            let italic = UIFont.italicSystemFont(ofSize: 17)
+            precondition(italic.pointSize == 17 && italic.fontDescriptor.symbolicTraits == .traitItalic)
+            precondition(italic.fontName == "NashiSystemFont-Italic" && italic != plain)
+            precondition(italic == UIFont.italicSystemFont(ofSize: 17) && italic.hash == UIFont.italicSystemFont(ofSize: 17).hash)
+            precondition(width("Waffle", italic) > 0)
+            precondition(UIFont.italicSystemFont(ofSize: 0).pointSize == 0)
+            for size: CGFloat in [-1, .nan] { precondition(UIFont.italicSystemFont(ofSize: size).pointSize == 12) }
+            for weight: UIFont.Weight in [.regular, .bold] {
+                let mono = UIFont.monospacedSystemFont(ofSize: 17, weight: weight)
+                precondition(oneWidth(digits + letters, mono), "monospaced")
+                var traits: UIFontDescriptor.SymbolicTraits = .traitMonoSpace
+                if weight == .bold { traits.insert(.traitBold) }
+                precondition(mono.fontDescriptor.symbolicTraits == traits, "\\(mono.fontDescriptor.symbolicTraits.rawValue)")
+                precondition(mono == UIFont.monospacedSystemFont(ofSize: 17, weight: weight))
+                precondition(mono != UIFont.systemFont(ofSize: 17, weight: weight))
+                precondition(mono == UIFont(descriptor: mono.fontDescriptor, size: 17))
+                precondition(oneWidth(digits + letters, mono.withSize(30)))
+                precondition(oneWidth(digits + letters, UIFontMetrics.default.scaledFont(
+                    for: mono, compatibleWith: UITraitCollection(preferredContentSizeCategory: .extraExtraLarge))))
+                precondition(mono.ascender > 0 && mono.descender < 0 && mono.lineHeight == mono.ascender - mono.descender)
+
+                let tabular = UIFont.monospacedDigitSystemFont(ofSize: 17, weight: weight)
+                precondition(oneWidth(digits, tabular), "digits")
+                precondition(!oneWidth(letters, tabular))
+                precondition(tabular == UIFont.monospacedDigitSystemFont(ofSize: 17, weight: weight))
+                precondition(tabular != UIFont.systemFont(ofSize: 17, weight: weight))
+                precondition(tabular.ascender == UIFont.systemFont(ofSize: 17, weight: weight).ascender)
+                precondition(oneWidth(digits, tabular.withSize(30)))
+                precondition(UIFont.systemFont(ofSize: 17, weight: weight, width: .standard)
+                             == UIFont.systemFont(ofSize: 17, weight: weight))
+            }
+            let bold = UIFont.monospacedSystemFont(ofSize: 17, weight: .regular).fontDescriptor.withSymbolicTraits(.traitBold)!
+            precondition(oneWidth(digits + letters, UIFont(descriptor: bold, size: 17)))
+            precondition(UIFont.monospacedSystemFont(ofSize: 0, weight: .regular).pointSize == 12)
+            precondition(UIFont.monospacedDigitSystemFont(ofSize: -1, weight: .regular).pointSize == 12)
+            print("measured")
+            fflush(stdout)
+            _ = UIFont.systemFont(ofSize: 17, weight: .regular, width: .condensed)
+            }
+            MainActor.assumeIsolated { check() }
+            """
+        let compiled = try build.compile(source, name: "system-font-variants", with: build.flags)
+        XCTAssertTrue(compiled.ended.silentSuccess, compiled.ended.everything)
+        guard compiled.ended.silentSuccess else { return }
+        let fonts = repository.appendingPathComponent("ThirdParty/liberation-fonts")
+        let ran = try execute(["/usr/bin/env",
+                               "NASHI_SYSTEM_FONT_REGULAR=\(fonts.appendingPathComponent("LiberationSans-Regular.ttf").path)",
+                               "NASHI_SYSTEM_FONT_BOLD=\(fonts.appendingPathComponent("LiberationSans-Bold.ttf").path)",
+                               "NASHI_SYSTEM_FONT_ITALIC=\(fonts.appendingPathComponent("LiberationSans-Italic.ttf").path)",
+                               compiled.program.path])
+        XCTAssertTrue(ran.signalled, ran.everything)
+        XCTAssertTrue(ran.everything.contains("measured"), ran.everything)
+        XCTAssertTrue(ran.everything.contains("UIFont.systemFont(ofSize:weight:width:)"), ran.everything)
+    }
+
     func testDynamicColorEquality() throws {
         let build = try ModuleBuild.made()
         let source = """

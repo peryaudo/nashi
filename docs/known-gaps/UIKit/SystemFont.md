@@ -63,3 +63,12 @@ metrics. The widths of their lines match. In em:
 | Kana line | 0.880, 0.120, 0.5 | 0.880, 0.120, 0 |
 | Kanji line | 1.060, 0.340, 0 | 0.880, 0.120, 0 |
 | Mixed line | 1.060, 0.340, 0.5 | 0.905, 0.212, 0.033 |
+
+## Variants of the system font
+
+- `systemFont(ofSize:weight:width:)` at `.compressed`, `.condensed`, `.expanded` or any other width than `.standard` ends
+  the process: the product's fonts have no face of another width.
+- An italic monospaced system font (`withSymbolicTraits` on `monospacedSystemFont`'s descriptor) ends the process: there
+  is no italic monospaced face.
+- The monospaced system font is Liberation Mono with that face's vertical metrics; advances and line heights differ from
+  Apple's face, and none are recorded. T11 of the [memo](../../spec/UIKit/UIFontTextStyles.md) lists what is not probed.

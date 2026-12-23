@@ -15,6 +15,33 @@ public final class FontFace: @unchecked Sendable {
     public let fullName: String
     public let subfamily: String
     public let units: UInt32
+    private let tabularDigits: Bool
+
+    private init(tabularDigitsOf other: FontFace) {
+        face = hb_face_reference(other.face)
+        font = hb_font_reference(other.font)
+        postScript = other.postScript
+        family = other.family
+        fullName = other.fullName
+        subfamily = other.subfamily
+        units = other.units
+        tabularDigits = true
+    }
+
+    /// The face with every ASCII digit at one advance: tabular figures, and no kerning after a digit.
+    public func withTabularDigits() -> FontFace { FontFace(tabularDigitsOf: self) }
+
+    // `codeUnits` are those the buffer was filled from, whose offsets are its clusters.
+    private func shapeBuffer<Units: Sequence>(_ buffer: OpaquePointer, codeUnits: Units)
+            where Units.Element: BinaryInteger {
+        guard tabularDigits else { return hb_shape(font, buffer, nil, 0) }
+        var features = [hb_feature_t(tag: hb_tag_from_string("tnum", -1), value: 1, start: 0, end: .max)]
+        for (offset, unit) in codeUnits.enumerated() where unit >= 0x30 && unit <= 0x39 {
+            features.append(hb_feature_t(tag: hb_tag_from_string("kern", -1), value: 0,
+                                         start: UInt32(offset), end: UInt32(offset + 1)))
+        }
+        hb_shape(font, buffer, features, UInt32(features.count))
+    }
 
     public init?(path: String) {
         var status = stat()
@@ -27,6 +54,7 @@ public final class FontFace: @unchecked Sendable {
             return nil
         }
         self.face = face
+        tabularDigits = false
         units = hb_face_get_upem(face)
         font = hb_font_create(face)!
         hb_ot_font_set_funcs(font)
@@ -153,7 +181,7 @@ public final class FontFace: @unchecked Sendable {
         hb_buffer_add_utf8(buffer, text, length, 0, length)
         hb_buffer_guess_segment_properties(buffer)
         hb_buffer_set_flags(buffer, HB_BUFFER_FLAG_REMOVE_DEFAULT_IGNORABLES)
-        hb_shape(font, buffer, nil, 0)
+        shapeBuffer(buffer, codeUnits: text.utf8)
         var count: UInt32 = 0
         guard let glyphs = hb_buffer_get_glyph_infos(buffer, &count),
               let positions = hb_buffer_get_glyph_positions(buffer, nil) else { return [] }
@@ -199,7 +227,7 @@ public final class FontFace: @unchecked Sendable {
         hb_buffer_add_utf16(buffer, shaped, length, 0, length)
         hb_buffer_guess_segment_properties(buffer)
         hb_buffer_set_flags(buffer, HB_BUFFER_FLAG_REMOVE_DEFAULT_IGNORABLES)
-        hb_shape(font, buffer, nil, 0)
+        shapeBuffer(buffer, codeUnits: shaped)
         var count: UInt32 = 0
         let glyphs = hb_buffer_get_glyph_infos(buffer, &count)
         guard count > 0 else { return [] }
@@ -243,7 +271,7 @@ public final class FontFace: @unchecked Sendable {
         hb_buffer_add_utf8(buffer, text, length, 0, length)
         hb_buffer_guess_segment_properties(buffer)
         hb_buffer_set_flags(buffer, HB_BUFFER_FLAG_REMOVE_DEFAULT_IGNORABLES)
-        hb_shape(font, buffer, nil, 0)
+        shapeBuffer(buffer, codeUnits: text.utf8)
         var count: UInt32 = 0
         let glyphs = hb_buffer_get_glyph_infos(buffer, &count)
         guard count > 0 else { return ([], 0) }
@@ -307,6 +335,14 @@ public enum SystemFontFaces {
     public static let italic = required("NASHI_SYSTEM_FONT_ITALIC", style: "Italic")
     public static let boldItalic = required("NASHI_SYSTEM_FONT_BOLD_ITALIC", style: "BoldItalic")
 
+    public static let tabularRegular = regular.withTabularDigits()
+    public static let tabularBold = bold.withTabularDigits()
+    public static let tabularItalic = italic.withTabularDigits()
+    public static let tabularBoldItalic = boldItalic.withTabularDigits()
+
+    public static let monospacedRegular = monospaced("NASHI_SYSTEM_FONT_MONOSPACED_REGULAR", style: "Regular")
+    public static let monospacedBold = monospaced("NASHI_SYSTEM_FONT_MONOSPACED_BOLD", style: "Bold")
+
     // docs/spec/UIKit/system-font-fallback.md. Nil when no setting names the face and the
     // app carries none: the caller then traps on the character it cannot serve.
     private static let japaneseRegular = load("NASHI_SYSTEM_FONT_JAPANESE_REGULAR",
@@ -323,6 +359,19 @@ public enum SystemFontFaces {
         let (face, path) = load(variable, bundled: ".nashi-system-fonts/LiberationSans-\(style).ttf")
         guard let face else { fatalError("\(variable) is absent and no readable default font exists at \(path)") }
         return face
+    }
+
+    // ADR-0307: with neither a setting nor a staged file, the file beside the italic system face.
+    private static func monospaced(_ variable: String, style: String) -> FontFace {
+        let file = "LiberationMono-\(style).ttf"
+        let (face, path) = load(variable, bundled: ".nashi-system-fonts/" + file)
+        if let face { return face }
+        if let italic = getenv("NASHI_SYSTEM_FONT_ITALIC").map({ String(cString: $0) }),
+           italic.hasPrefix("/"), let slash = italic.lastIndex(of: "/"),
+           let beside = FontFace(path: italic[...slash] + file) {
+            return beside
+        }
+        fatalError("\(variable) is absent and no readable default font exists at \(path)")
     }
 
     // The face a setting names, else the one staged with the app; the path is the one tried.
