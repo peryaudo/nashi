@@ -11849,7 +11849,14 @@ class CodexHookTest(unittest.TestCase):
                 for command in (f"cat {path}", f"echo x > {path}", f"git status --short -- {path}",
                                 f"git diff -- {path}", f"git show :2:{path}",
                                 f"rg -n -C 4 '<<<<<<<|=======|>>>>>>>' {path}",
-                                f"grep -n -F '<<<<<<<' {path}", f"sed -n 638,647p {path}"):
+                                f"grep -n -F '<<<<<<<' {path}", f"sed -n 638,647p {path}",
+                                f"grep -n -E '^(<<<<<<<|>>>>>>>)' {path}",
+                                f"grep -E -n '^(<<<<<<<|>>>>>>>)' {path}",
+                                f"grep -n -E -A 2 -B 2 '<{{7}}' {path}",
+                                f"grep -E -n -C 2 --context 1 '<{{7}}' {path}",
+                                f"grep -n --after-context 2 -E --before-context 2 '<{{7}}' {path}",
+                                f"sed -n '1505,1525p;1630,1650p' {path}",
+                                f'sed -n "1,2p;3,4p;5,6p" {path}'):
                     check(self.bash(command, self.WT), expected)
                 event = (self.patch(f"Update File: {path}") if hook == "codex.py" else
                          dict(tool_name="Edit", cwd=self.WT, tool_input=dict(file_path=path)))
@@ -11871,6 +11878,22 @@ class CodexHookTest(unittest.TestCase):
                             f"rg -n 'x' {owned}\r",
                             f"sed -n 1,2p {owned}; cat {neighbor}",
                             f"sed -n '1,2p;w {neighbor}' {owned}"):
+                check(self.bash(command, self.WT), 2)
+            holdout = "conformance/holdout/Demo/Zed/held.swift"
+            for read in ("grep -n -E 'x'", "grep -E -n 'x'", "sed -n '1,2p;3,4p'"):
+                for command in (f"{read} {neighbor}", f"{read} {holdout}", f"{read} {owned} {neighbor}",
+                                f"{read} {owned} > {neighbor}", f"{read} < {owned}",
+                                f"{read} {owned}; cat {neighbor}", f"{read} {owned} && git add -- {owned}",
+                                f"{read} {owned} && git rebase --continue"):
+                    check(self.bash(command, self.WT), 2)
+            for command in (f'grep -n -E "$(cat {neighbor})" {owned}', f'grep -E -n "`cat {neighbor}`" {owned}',
+                            f'grep -n -E "$HOME" {owned}', f"grep -E -n x* {owned}",
+                            f"grep -E 'x' {owned}", f"grep -nE 'x' {owned}", f"grep -En 'x' {owned}",
+                            f"rg -E -n 'x' {owned}", f"rg -n -E 'x' {owned}",
+                            f"sed -n 1,2p;3,4p {owned}", f"sed -n '1,2p;' {owned}",
+                            f"sed -n '1,2p;w {neighbor};3,4p' {owned}", f'sed -n "1,2p;$p" {owned}',
+                            f"sed -n -i '1,2p;3,4p' {owned}", f"sed -i -n '1,2p;3,4p' {owned}",
+                            f"sed -n '1,2p;3,4p' -i {owned}"):
                 check(self.bash(command, self.WT), 2)
             check(self.bash(f"grep -n -F '$(cat x); * | >' {owned}", self.WT), 0)
             check(self.bash(f"grep -n -F 'first\nsecond' {owned}", self.WT), 0)

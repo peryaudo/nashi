@@ -528,15 +528,18 @@ def check_rebase_search(tokens, cwd):
     prog, *args = tokens
     message = "during a rebase resolution, use a quoted search pattern or a literal sed range and assigned files"
     if prog == "sed":
-        if len(args) < 3 or args[0] != "-n" or not re.fullmatch(r"""(['"]?)[0-9]+,[0-9]+p\1""", args[1]):
+        if len(args) < 3 or args[0] != "-n" or not re.fullmatch(r"""(['"])[0-9]+,[0-9]+p(?:;[0-9]+,[0-9]+p)*\1|[0-9]+,[0-9]+p""", args[1]):
             deny(message)
         paths = args[2:]
     else:
+        flags = REBASE_FIXED_OPTIONS + (("-E",) if prog == "grep" else ())
+        if prog == "grep" and args[:2] == ["-E", "-n"]:
+            args[:2] = ["-n", "-E"]
         if not args or args.pop(0) != "-n":
             deny(message)
-        while args and args[0] in {*REBASE_FIXED_OPTIONS, *REBASE_CONTEXT_OPTIONS}:
+        while args and args[0] in {*flags, *REBASE_CONTEXT_OPTIONS}:
             option = args.pop(0)
-            if option not in REBASE_FIXED_OPTIONS and (
+            if option not in flags and (
                     not args or not re.fullmatch(r"[0-9]+", args.pop(0))):
                 deny(message)
         end_options = args[:1] == ["--"]
