@@ -36,9 +36,45 @@
           ]
         }
       ]
+    },
+    {
+      "key": "unregisterSingle",
+      "kind": "value",
+      "value": {
+        "error": {
+          "code": 201,
+          "domain": "com.apple.CoreText.CTFontManagerErrorDomain",
+          "keys": ["CTFontManagerErrorFontURLs", "NSLocalizedDescription"],
+          "urls": ["nashi-face.ttf"]
+        },
+        "hasError": true,
+        "success": false
+      }
+    },
+    {
+      "key": "unregisterArray.count",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "unregisterArray.calls",
+      "kind": "value",
+      "value": [
+        {
+          "done": true,
+          "errors": [
+            {
+              "code": 201,
+              "domain": "com.apple.CoreText.CTFontManagerErrorDomain",
+              "keys": ["CTFontManagerErrorFontURLs", "NSLocalizedDescription"],
+              "urls": ["nashi-face.ttf"]
+            }
+          ]
+        }
+      ]
     }
   ],
   "schema": 1,
   "screenshots": [],
-  "source_sha256": "f367155032f7fcfcbcd2c1cc00cd1d532fa6a533c68d918be497ccf4c4526882"
+  "source_sha256": "b82e34f5aa2d342e0091503665d6f621f0755b06d1b5f6aa38899f600a2d1f11"
 }

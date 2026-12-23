@@ -27,9 +27,61 @@
       "key": "found",
       "kind": "value",
       "value": true
+    },
+    {
+      "key": "dottedKept",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "registerLink",
+      "kind": "value",
+      "value": {
+        "error": {
+          "code": 305,
+          "domain": "com.apple.CoreText.CTFontManagerErrorDomain",
+          "keys": ["CTFontManagerErrorFontURLs", "NSLocalizedDescription"],
+          "urls": ["link.ttf"]
+        },
+        "hasError": true,
+        "success": false
+      }
+    },
+    {
+      "key": "registerDotted",
+      "kind": "value",
+      "value": {
+        "error": {
+          "code": 305,
+          "domain": "com.apple.CoreText.CTFontManagerErrorDomain",
+          "keys": ["CTFontManagerErrorFontURLs", "NSLocalizedDescription"],
+          "urls": ["original.ttf"]
+        },
+        "hasError": true,
+        "success": false
+      }
+    },
+    {
+      "key": "unregisterDotted",
+      "kind": "value",
+      "value": {
+        "error": {
+          "code": 201,
+          "domain": "com.apple.CoreText.CTFontManagerErrorDomain",
+          "keys": ["CTFontManagerErrorFontURLs", "NSLocalizedDescription"],
+          "urls": ["original.ttf"]
+        },
+        "hasError": true,
+        "success": false
+      }
+    },
+    {
+      "key": "foundAfterDotted",
+      "kind": "value",
+      "value": true
     }
   ],
   "schema": 1,
   "screenshots": [],
-  "source_sha256": "261a5ed08b77e5fcc8dc5a06324e79fa97644b176dbfd0d095e1b0658f44b37c"
+  "source_sha256": "d00a82de55c53b5192c7d0c2d2c8dbd71fcd8da07bc47eba5b56b90358e058c5"
 }

@@ -53,9 +53,67 @@
         "hasError": true,
         "success": false
       }
+    },
+    {
+      "key": "locked.modeSet",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "locked.single",
+      "kind": "value",
+      "value": {
+        "error": {
+          "code": 104,
+          "description": "Font registration was unsuccessful.",
+          "domain": "com.apple.CoreText.CTFontManagerErrorDomain",
+          "keys": ["CTFontManagerErrorFontURLs", "NSLocalizedDescription"],
+          "urls": ["locked.ttf"]
+        },
+        "hasError": true,
+        "success": false
+      }
+    },
+    {
+      "key": "locked.array.count",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "locked.array.calls",
+      "kind": "value",
+      "value": [
+        {
+          "done": true,
+          "errors": [
+            {
+              "code": 104,
+              "description": "Font registration was unsuccessful.",
+              "domain": "com.apple.CoreText.CTFontManagerErrorDomain",
+              "keys": ["CTFontManagerErrorFontURLs", "NSLocalizedDescription"],
+              "urls": ["locked.ttf"]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "locked.unregister",
+      "kind": "value",
+      "value": {
+        "error": {
+          "code": 201,
+          "description": "Font unregistration was unsuccessful.",
+          "domain": "com.apple.CoreText.CTFontManagerErrorDomain",
+          "keys": ["CTFontManagerErrorFontURLs", "NSLocalizedDescription"],
+          "urls": ["locked.ttf"]
+        },
+        "hasError": true,
+        "success": false
+      }
     }
   ],
   "schema": 1,
   "screenshots": [],
-  "source_sha256": "300ec35d6a1242c264fb34ade997efa62e3c1ca18c93f6f6b2920ee85ac3dd1b"
+  "source_sha256": "e84838b8812649eb59b6ed03ae36357a8c321430b51ec84ee5bc747b21d210da"
 }
