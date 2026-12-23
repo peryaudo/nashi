@@ -40,7 +40,8 @@ These get at most the probes that the first review round holds, and those may fa
 
 ## The dark style
 
-None of these colors is verified against the oracle (ADR-0301). Each is a UIKit dynamic color resolved dark unless a value is given.
+None of these colors is verified against the oracle (ADR-0301); the probes that ask are listed in the
+[memo](../../spec/SwiftUI/Appearance.md#dark-style-of-the-systems-parts-m10) and have no answer yet. Each is a UIKit dynamic color resolved dark unless a value is given.
 
 | Part | Dark color on the target |
 |---|---|

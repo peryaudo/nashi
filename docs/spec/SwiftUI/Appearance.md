@@ -236,6 +236,22 @@ at mounting, by closure execution and equality; spring-driven frame changes at
 rest remain to be settled by a bounded oracle observation. Delayed frame updates
 use a 0.1-second linear animation with a 0.2-second delay to leave settling margin.
 
+## Dark style of the system's parts (M10)
+
+`UIUserInterfaceStyle.dark` set on the window ([overrideUserInterfaceStyle](https://developer.apple.com/documentation/uikit/uiview/overrideuserinterfacestyle)) is
+observed by pixels of `drawHierarchy`. No oracle answer is recorded yet.
+
+| Public probe | Records |
+|---|---|
+| `SystemFont/dark_navigation_bar_points` | inside, outside and rim points of a text button's shape; brightest pixel of its text and of the large title |
+| `SystemFont/dark_back_button_points` | four points inside the back button's circle, one outside and the brightest pixel of the mark, with and without `tint(.red)` |
+| `SystemFont/dark_search_field_points` | fill points of the field, brightest pixel at the magnifier, the prompt or query and the clear mark |
+| `SystemFont/dark_segmented_spinner_points` | track, selected segment, segment borders, titles of a segmented picker; brightest spoke of `ProgressView` |
+| `Appearance/dark_lines_grounds_points` | a list's separator, row and ground, a `Divider`, an empty list's ground |
+| `Appearance/dark_toggle_slider_points` | points of both switch states and of a slider's thumb and tracks |
+
+The holdout samples the segmented picker and `ProgressView`, and the switches and the slider, with other inputs.
+
 ## Oracle answers used in the implementation
 
 - F4 (`offset_right_to_left`): positive horizontal offset moves to the left in RTL.
