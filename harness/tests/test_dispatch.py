@@ -11879,7 +11879,7 @@ class CodexHookTest(unittest.TestCase):
                             f"sed -n 1,2p {owned}; cat {neighbor}",
                             f"sed -n '1,2p;w {neighbor}' {owned}"):
                 check(self.bash(command, self.WT), 2)
-            holdout = "conformance/holdout/Demo/Zed/held.swift"
+            holdout = "conformance/holdout"  # the bare directory: no probe is named
             for read in ("grep -n -E 'x'", "grep -E -n 'x'", "sed -n '1,2p;3,4p'"):
                 for command in (f"{read} {neighbor}", f"{read} {holdout}", f"{read} {owned} {neighbor}",
                                 f"{read} {owned} > {neighbor}", f"{read} < {owned}",
