@@ -587,6 +587,23 @@ sys.exit(int(os.environ["CONFORM_STATUS"]))
 
 
 class Nightly(unittest.TestCase):
+    def test_the_exception_of_a_long_traceback_after_a_progress_line_is_kept(self):
+        command = nightly()
+        progress = "conform: 3000 probes are more than one build holds (2048); they are built in 2 parts"
+        build = "First failing build:\nconformance/probes/M/A/first.swift:2:5: error: cannot find 'missingAPI'"
+        frames = "".join('  File "/tree/tools/conform", line %d, in step\n    step()\n' % number for number in range(400))
+        stderr = "%s\n%s\nTraceback (most recent call last):\n%sKeyError: 'the actual cause'\n" % (progress, build, frames)
+        said = command.cause(stderr)
+        self.assertTrue(said.startswith(progress + "\n" + build + "\nTraceback (most recent call last):\n"), said[:500])
+        self.assertTrue(said.endswith("\n    step()\nKeyError: 'the actual cause'"), said[-500:])
+        self.assertIn("\n[...]\n", said)
+        self.assertLess(len(said), len(progress) + 2 * command.CAUSE + 10)
+        for status, body in ((1, ""), (-9, "")):
+            with self.subTest(status=status), mock.patch.object(command.subprocess, "run",
+                    return_value=subprocess.CompletedProcess([], status, body, stderr)), \
+                    self.assertRaisesRegex(command.JudgeFailed, "KeyError: 'the actual cause'"):
+                command.conform("/tree")
+
     def test_the_cause_of_a_failed_judge_is_cut_only_at_the_end_of_a_part_and_without_a_message_is_the_end(self):
         command = nightly()
         long = "conform: " + "x" * command.CAUSE

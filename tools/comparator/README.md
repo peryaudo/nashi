@@ -457,7 +457,8 @@ valid report) ends the nightly with status 1 and, in place of the line above, th
 whole. `reason` gives the status, then the last line of the judge's standard error that begins
 `conform: ` (the sentence that names the cause), then what follows it (the first failing build or
 the judge's other output), each of the two cut at its end after 4096 characters and marked
-` [...]`. Without such a line it gives the last 4096 characters of the standard error. Nothing
+` [...]`. When a Python traceback follows that line, what follows keeps its first and its last
+4096 characters, with `[...]` between them, so that the exception is kept. Without such a line it gives the last 4096 characters of the standard error. Nothing
 is installed, and the nightly's worktree is removed.
 
 ## STATUS.json

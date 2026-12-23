@@ -83,12 +83,20 @@ def cause(stderr):
     """Of the standard error of tools/conform: its last message, which begins with the sentence
     that names the cause, and after it the first failing build or the judge's other output
     (tools/comparator/README.md, "Nightly record"). Each is cut at its end, never the sentence
-    for what follows it. Without a message of the judge, the end of what it printed."""
+    for what follows it; a traceback after the message keeps its end too, where the exception
+    is. Without a message of the judge, the end of what it printed."""
     lines = stderr.rstrip("\n").split("\n")
     for index in range(len(lines) - 1, -1, -1):
         if lines[index].startswith("conform: "):
-            parts = lines[index], "\n".join(lines[index + 1:])
-            return "\n".join(part if len(part) <= CAUSE else part[:CAUSE] + " [...]" for part in parts if part)
+            message, rest = lines[index], "\n".join(lines[index + 1:])
+            if len(message) > CAUSE:
+                message = message[:CAUSE] + " [...]"
+            if "Traceback (most recent call last):" in lines[index + 1:]:
+                if len(rest) > 2 * CAUSE:
+                    rest = rest[:CAUSE] + "\n[...]\n" + rest[-CAUSE:]
+            elif len(rest) > CAUSE:
+                rest = rest[:CAUSE] + " [...]"
+            return "\n".join(part for part in (message, rest) if part)
     return stderr[-CAUSE:]
 
 
