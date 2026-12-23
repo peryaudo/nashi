@@ -6,10 +6,15 @@ import os
 import pty
 import shutil
 import subprocess
+import sys
 import tempfile
 import unittest
 
-DEV = Path(__file__).resolve().parents[2] / "dev"
+ROOT = Path(__file__).resolve().parents[2]
+sys.path.append(str(ROOT / "harness"))
+from hang_limit import HANG_LIMIT
+
+DEV = ROOT / "dev"
 
 
 class DevGuards(unittest.TestCase):
@@ -25,7 +30,7 @@ class DevGuards(unittest.TestCase):
         try:
             stream = slave if terminal else subprocess.DEVNULL
             done = subprocess.run(["bash", self.root / "dev", *args], cwd=self.root, stdin=stream, stdout=slave,
-                                  stderr=subprocess.PIPE, text=True, timeout=300)
+                                  stderr=subprocess.PIPE, text=True, timeout=HANG_LIMIT)
             os.set_blocking(master, False)
             try:
                 output = os.read(master, 65536).decode()
