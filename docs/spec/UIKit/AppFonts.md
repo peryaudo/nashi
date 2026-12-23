@@ -43,20 +43,23 @@ name `UIFont` finds, and for another name whether it is as wide as with a name n
 `Tests/NashiBuildTests/test_build.py` compares the target's log with the oracle's recording,
 `Tests/AppFontsApp/recorded-launch.json`.
 
-The recording shows R1 to R3 for these four names: the face at the root and the one in `Fonts` are found by
-`UIFont` and `CTFontCreateWithName`, the file the bundle does not hold and the one named without its folder
-are not, and registering the root file again fails. `Font.custom` uses both faces (151.333333 and 164.666667
-wide) and shows the other two names as it shows a name no font has. The target's log is the same, line for
-line.
+For these four names, the recording shows that the face at the root and the one in `Fonts` are found by
+`UIFont` and `CTFontCreateWithName` from `App.init` on, that the file the bundle does not hold and the one named
+without its folder are not, and that registering the root file again fails. `Font.custom` with the face in
+`Fonts` is 164.666667 wide, and shows the other two names as it shows a name no font has. The target's log is
+the same, line for line.
 
-A first recording, of the app before it logged the width of every face `UIFont` finds, showed `Text` in
-`LiberationSans` as wide as `Text` in
-a name no font has, for this string at size 20. So what SwiftUI shows for an unknown name may have the
-advances of that face; Nashi uses the system font, and this area does not settle it
+The width of `Font.custom` with `LiberationSans`, 151.333333, does not show that SwiftUI uses that face: a
+first recording, of the app before it logged the width of every face `UIFont` finds, showed this `Text` as
+wide as one in a name no font has, for this string at size 20. So what SwiftUI shows for an unknown name may
+have the advances of that face; Nashi uses the system font, and this area does not settle it
 ([Text](../SwiftUI/Text.md) F6).
 
 ## Not probed
 
+- The rest of R3: whether an entry that follows one naming no readable font file is registered, as Nashi does.
+  Both such entries of the app are the last ones. A launch of an app that names a missing file before one the
+  bundle holds would settle it.
 - An entry that is not a string, a value that is not an array, an entry with `..` or an absolute path, and an
   entry that differs from the file only in case. Nashi ignores what is not a string and an entry with `..`,
   reads an absolute path below the resource directory, and follows the file system for case. A launch of an
