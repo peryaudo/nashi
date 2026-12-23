@@ -178,6 +178,7 @@ open class NSTextAttachment: NSObject, NSSecureCoding {
         get { storedImage }
         set {
             storedImage = newValue
+            guard newValue != nil else { return }
             storedContents = nil
             storedType = nil
         }

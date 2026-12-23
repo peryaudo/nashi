@@ -205,8 +205,9 @@ Probe names are in `conformance/probes/UIKit/TextAttributes/`.
   the blur must not be negative. A color reads back as the same object, nil reads nil, and a
   string is kept: `shadow_negative_values`, `shadow_nonfinite_values`, `shadow_set_values`,
   `shadow_color_set_to_nil`, `shadow_color_string_value`, `shadow_color_gray_and_extended`.
-  The setter sends the value `copyWithZone:` (see "Ended the process"); what a mutable string
-  reads back after it is appended to is recorded in `shadow_color_string_value`.
+  The setter sends the value `copyWithZone:` (see "Ended the process") and keeps the result: a
+  mutable string appended to after it was set reads back as another object with the old content:
+  `shadow_color_string_value`.
 - U6. `copy()` is a new object of the receiver's class with the same offset, blur and color
   object; a subclass's own properties are not copied: `shadow_copy_of_shadow`,
   `shadow_copy_of_subclass`.
@@ -229,10 +230,11 @@ Probe names are in `conformance/probes/UIKit/TextAttributes/`.
   `attachment_with_data_only`, `attachment_with_type_only`, `attachment_with_unreadable_data`.
 - U11. `image` is the same instance, `bounds` zero, `contents` and `fileType` nil, and there is a
   file wrapper: `attachment_with_image`.
-- U12. Setting `image` clears `contents` and `fileType`, and leaves a file wrapper only for a
-  non-nil image. Setting `contents` or `fileType`, also to the same value or nil, clears
-  `image`; setting `contents` keeps a `fileType`. Setting a file wrapper of a `note.txt` file
-  clears `image` and `contents` and gives the type `public.plain-text`:
+- U12. Setting a non-nil `image` clears `contents` and `fileType`. `image = nil` on a fresh
+  attachment from data and a type keeps both, and the file wrapper. Setting `contents` or
+  `fileType`, also to the same value or nil, clears `image`; setting `contents` keeps a
+  `fileType`, and setting `fileType` keeps `contents`. Setting a file wrapper of a `note.txt`
+  file clears `image` and `contents` and gives the type `public.plain-text`:
   `attachment_setting_image`, `attachment_setting_contents`, `attachment_setting_same_contents`,
   `attachment_setting_file_type`, `attachment_setting_same_file_type`,
   `attachment_contents_with_image_unread`, `attachment_setting_file_wrapper`.
