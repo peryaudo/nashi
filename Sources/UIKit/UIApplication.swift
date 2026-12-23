@@ -70,6 +70,7 @@ open class UIApplication: UIResponder {
         public static var eventAttribution: Self { Self(rawValue: "UIApplicationOpenExternalURLOptionsEventAttributionKey") }
     }
 
+    // The recorded text: docs/spec/UIKit/UIApplication.md, U13.
     nonisolated public class var openSettingsURLString: String { "app-settings:" }
     @MainActor @preconcurrency open var windows: [UIWindow] { windowReferences.compactMap(\.value) }
 
