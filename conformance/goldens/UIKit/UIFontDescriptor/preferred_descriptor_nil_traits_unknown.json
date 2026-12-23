@@ -18,9 +18,169 @@
       "key": "unknownIsBody",
       "kind": "value",
       "value": false
+    },
+    {
+      "key": "typed_alone_made",
+      "kind": "value",
+      "value": [0.0, 2.0, 12.0]
+    },
+    {
+      "key": "typed_alone_madeEquals",
+      "kind": "value",
+      "value": [false, false, false]
+    },
+    {
+      "key": "typed_alone_added",
+      "kind": "value",
+      "value": [0.0, 2.0, 12.0]
+    },
+    {
+      "key": "typed_alone_addedEquals",
+      "kind": "value",
+      "value": [false, false, false]
+    },
+    {
+      "key": "typed_name_made",
+      "kind": "value",
+      "value": [0.0, 2.0, 12.0]
+    },
+    {
+      "key": "typed_name_madeEquals",
+      "kind": "value",
+      "value": [false, false, false]
+    },
+    {
+      "key": "typed_name_added",
+      "kind": "value",
+      "value": [0.0, 2.0, 12.0]
+    },
+    {
+      "key": "typed_name_addedEquals",
+      "kind": "value",
+      "value": [false, false, false]
+    },
+    {
+      "key": "typed_size_made",
+      "kind": "value",
+      "value": [31.0, 2.0, 31.0]
+    },
+    {
+      "key": "typed_size_madeEquals",
+      "kind": "value",
+      "value": [false, false, false]
+    },
+    {
+      "key": "typed_size_added",
+      "kind": "value",
+      "value": [31.0, 2.0, 31.0]
+    },
+    {
+      "key": "typed_size_addedEquals",
+      "kind": "value",
+      "value": [false, false, false]
+    },
+    {
+      "key": "typed_nameSize_made",
+      "kind": "value",
+      "value": [31.0, 2.0, 31.0]
+    },
+    {
+      "key": "typed_nameSize_madeEquals",
+      "kind": "value",
+      "value": [false, false, false]
+    },
+    {
+      "key": "typed_nameSize_added",
+      "kind": "value",
+      "value": [31.0, 2.0, 31.0]
+    },
+    {
+      "key": "typed_nameSize_addedEquals",
+      "kind": "value",
+      "value": [false, false, false]
+    },
+    {
+      "key": "raw_alone_made",
+      "kind": "value",
+      "value": [0.0, 2.0, 12.0]
+    },
+    {
+      "key": "raw_alone_madeEquals",
+      "kind": "value",
+      "value": [false, false, false]
+    },
+    {
+      "key": "raw_alone_added",
+      "kind": "value",
+      "value": [0.0, 2.0, 12.0]
+    },
+    {
+      "key": "raw_alone_addedEquals",
+      "kind": "value",
+      "value": [false, false, false]
+    },
+    {
+      "key": "raw_name_made",
+      "kind": "value",
+      "value": [0.0, 2.0, 12.0]
+    },
+    {
+      "key": "raw_name_madeEquals",
+      "kind": "value",
+      "value": [false, false, false]
+    },
+    {
+      "key": "raw_name_added",
+      "kind": "value",
+      "value": [0.0, 2.0, 12.0]
+    },
+    {
+      "key": "raw_name_addedEquals",
+      "kind": "value",
+      "value": [false, false, false]
+    },
+    {
+      "key": "raw_size_made",
+      "kind": "value",
+      "value": [31.0, 2.0, 31.0]
+    },
+    {
+      "key": "raw_size_madeEquals",
+      "kind": "value",
+      "value": [false, false, false]
+    },
+    {
+      "key": "raw_size_added",
+      "kind": "value",
+      "value": [31.0, 2.0, 31.0]
+    },
+    {
+      "key": "raw_size_addedEquals",
+      "kind": "value",
+      "value": [false, false, false]
+    },
+    {
+      "key": "raw_nameSize_made",
+      "kind": "value",
+      "value": [31.0, 2.0, 31.0]
+    },
+    {
+      "key": "raw_nameSize_madeEquals",
+      "kind": "value",
+      "value": [false, false, false]
+    },
+    {
+      "key": "raw_nameSize_added",
+      "kind": "value",
+      "value": [31.0, 2.0, 31.0]
+    },
+    {
+      "key": "raw_nameSize_addedEquals",
+      "kind": "value",
+      "value": [false, false, false]
     }
   ],
   "schema": 1,
   "screenshots": [],
-  "source_sha256": "f2cbc6515b73ab0ae35687f75d4f49ef8fda76ed9c25c1e9229d0e1ea460a1e9"
+  "source_sha256": "ad15dab4d790409ca0547359c8282bbd879296003d3abbd27de2bec384b9edc0"
 }
