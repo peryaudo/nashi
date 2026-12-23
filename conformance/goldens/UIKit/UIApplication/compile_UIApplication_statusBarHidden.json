@@ -1,0 +1,13 @@
+{
+  "probe": "UIKit/UIApplication/compile_UIApplication_statusBarHidden",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "baa13c302c566bf2a9da2433c411d8c2173e0b62de335ebcec7d9987b71406d3"
+}
